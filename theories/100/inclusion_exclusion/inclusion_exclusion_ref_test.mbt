@@ -23,46 +23,46 @@ test "100/inclusion_exclusion matches 100/inclusion_exclusion.ml" {
   log.capture_stdout()
   // BEGIN generated theorem list
   log.attempt("SUBSET_INSERT_EXISTS", () => {
-    sthm(@inclusion_exclusion.subset_insert_exists())
+    sthm(@inclusion_exclusion.thm("SUBSET_INSERT_EXISTS"))
   })
   log.attempt("INCLUSION_EXCLUSION_REAL_RESTRICTED_INDEXED", () => {
-    sthm(@inclusion_exclusion.inclusion_exclusion_real_restricted_indexed())
+    sthm(@inclusion_exclusion.thm("INCLUSION_EXCLUSION_REAL_RESTRICTED_INDEXED"))
   })
   log.attempt("INCLUSION_EXCLUSION_REAL_RESTRICTED", () => {
-    sthm(@inclusion_exclusion.inclusion_exclusion_real_restricted())
+    sthm(@inclusion_exclusion.thm("INCLUSION_EXCLUSION_REAL_RESTRICTED"))
   })
   log.attempt("INCLUSION_EXCLUSION_REAL_INDEXED", () => {
-    sthm(@inclusion_exclusion.inclusion_exclusion_real_indexed())
+    sthm(@inclusion_exclusion.thm("INCLUSION_EXCLUSION_REAL_INDEXED"))
   })
   log.attempt("INCLUSION_EXCLUSION_REAL", () => {
-    sthm(@inclusion_exclusion.inclusion_exclusion_real())
+    sthm(@inclusion_exclusion.thm("INCLUSION_EXCLUSION_REAL"))
   })
   log.attempt("INCLUSION_EXCLUSION", () => {
-    sthm(@inclusion_exclusion.inclusion_exclusion())
+    sthm(@inclusion_exclusion.thm("INCLUSION_EXCLUSION"))
   })
   log.attempt("INCLUSION_EXCLUSION_USUAL", () => {
-    sthm(@inclusion_exclusion.inclusion_exclusion_usual())
+    sthm(@inclusion_exclusion.thm("INCLUSION_EXCLUSION_USUAL"))
   })
   log.attempt("FINITE_SUBSETS_RESTRICT", () => {
-    sthm(@inclusion_exclusion.finite_subsets_restrict())
+    sthm(@inclusion_exclusion.thm("FINITE_SUBSETS_RESTRICT"))
   })
   log.attempt("CARD_ADJUST_LEMMA", () => {
-    sthm(@inclusion_exclusion.card_adjust_lemma())
+    sthm(@inclusion_exclusion.thm("CARD_ADJUST_LEMMA"))
   })
   log.attempt("CARD_SUBSETS_STEP", () => {
-    sthm(@inclusion_exclusion.card_subsets_step())
+    sthm(@inclusion_exclusion.thm("CARD_SUBSETS_STEP"))
   })
   log.attempt("CARD_SUBSUPERSETS_EVEN_ODD", () => {
-    sthm(@inclusion_exclusion.card_subsupersets_even_odd())
+    sthm(@inclusion_exclusion.thm("CARD_SUBSUPERSETS_EVEN_ODD"))
   })
   log.attempt("SUM_ALTERNATING_CANCELS", () => {
-    sthm(@inclusion_exclusion.sum_alternating_cancels())
+    sthm(@inclusion_exclusion.thm("SUM_ALTERNATING_CANCELS"))
   })
   log.attempt("INCLUSION_EXCLUSION_SYMMETRIC", () => {
-    sthm(@inclusion_exclusion.inclusion_exclusion_symmetric())
+    sthm(@inclusion_exclusion.thm("INCLUSION_EXCLUSION_SYMMETRIC"))
   })
   log.attempt("INCLUSION_EXCLUSION_MOBIUS", () => {
-    sthm(@inclusion_exclusion.inclusion_exclusion_mobius())
+    sthm(@inclusion_exclusion.thm("INCLUSION_EXCLUSION_MOBIUS"))
   })
   // END generated theorem list
   let tm = @term_syntax.parse_term

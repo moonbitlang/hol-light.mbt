@@ -19,20 +19,6 @@ pub fn mk_realintconst(@num.Num) -> @hol_light_kernel.Term raise
 
 pub fn rat_of_term(@hol_light_kernel.Term) -> @num.Num raise
 
-pub fn real_abs_neg() -> @hol_light_kernel.Thm
-
-pub fn real_abs_num() -> @hol_light_kernel.Thm
-
-pub fn real_add_ac() -> @hol_light_kernel.Thm
-
-pub fn real_add_rid() -> @hol_light_kernel.Thm
-
-pub fn real_add_rinv() -> @hol_light_kernel.Thm
-
-pub fn real_eq_add_lcancel() -> @hol_light_kernel.Thm
-
-pub fn real_eq_add_rcancel() -> @hol_light_kernel.Thm
-
 pub fn real_int_abs_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
 pub fn real_int_add_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
@@ -65,31 +51,9 @@ pub fn real_int_reduce_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm rai
 
 pub fn real_int_sub_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn real_le_lneg() -> @hol_light_kernel.Thm
-
-pub fn real_le_neg2() -> @hol_light_kernel.Thm
-
-pub fn real_le_rneg() -> @hol_light_kernel.Thm
-
-pub fn real_mul_lneg() -> @hol_light_kernel.Thm
-
-pub fn real_mul_lzero() -> @hol_light_kernel.Thm
-
-pub fn real_mul_rneg() -> @hol_light_kernel.Thm
-
-pub fn real_mul_rzero() -> @hol_light_kernel.Thm
-
-pub fn real_neg_0() -> @hol_light_kernel.Thm
-
-pub fn real_neg_add() -> @hol_light_kernel.Thm
-
-pub fn real_neg_neg() -> @hol_light_kernel.Thm
-
-pub fn real_of_num_pow() -> @hol_light_kernel.Thm
-
-pub fn real_pow_neg() -> @hol_light_kernel.Thm
-
 pub fn term_of_rat(@num.Num) -> @hol_light_kernel.Term raise
+
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

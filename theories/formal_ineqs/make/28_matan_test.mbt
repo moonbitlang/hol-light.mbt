@@ -14,52 +14,52 @@ test "Formal_ineqs/trig/matan matches Formal_ineqs/trig/matan.ml" {
   log.show_theory_trace("Formal_ineqs/trig/matan")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("Matan.matan", () => sthm(@matan.matan()))
-  log.attempt("Matan.dmatan", () => sthm(@matan.dmatan()))
-  log.attempt("Matan.ddmatan", () => sthm(@matan.ddmatan()))
-  log.attempt("Matan.log_matan_series", () => sthm(@matan.log_matan_series()))
+  log.attempt("Matan.matan", () => sthm(@matan.thm("matan")))
+  log.attempt("Matan.dmatan", () => sthm(@matan.thm("dmatan")))
+  log.attempt("Matan.ddmatan", () => sthm(@matan.thm("ddmatan")))
+  log.attempt("Matan.log_matan_series", () => sthm(@matan.thm("log_matan_series")))
   log.attempt("Matan.matan_power_series", () => {
-    sthm(@matan.matan_power_series())
+    sthm(@matan.thm("matan_power_series"))
   })
-  log.attempt("Matan.matan_abs1_bound", () => sthm(@matan.matan_abs1_bound()))
+  log.attempt("Matan.matan_abs1_bound", () => sthm(@matan.thm("matan_abs1_bound")))
   log.attempt("Matan.matan_has_derivative_gt0", () => {
-    sthm(@matan.matan_has_derivative_gt0())
+    sthm(@matan.thm("matan_has_derivative_gt0"))
   })
   log.attempt("Matan.matan_real_derivative_gt0", () => {
-    sthm(@matan.matan_real_derivative_gt0())
+    sthm(@matan.thm("matan_real_derivative_gt0"))
   })
   log.attempt("Matan.matan_real_derivative_abs1", () => {
-    sthm(@matan.matan_real_derivative_abs1())
+    sthm(@matan.thm("matan_real_derivative_abs1"))
   })
   log.attempt("Matan.matan_real_derivative_abs1_bound", () => {
-    sthm(@matan.matan_real_derivative_abs1_bound())
+    sthm(@matan.thm("matan_real_derivative_abs1_bound"))
   })
   log.attempt("Matan.matan_has_derivative2_gt0", () => {
-    sthm(@matan.matan_has_derivative2_gt0())
+    sthm(@matan.thm("matan_has_derivative2_gt0"))
   })
   log.attempt("Matan.matan_second_derivative_gt0", () => {
-    sthm(@matan.matan_second_derivative_gt0())
+    sthm(@matan.thm("matan_second_derivative_gt0"))
   })
   log.attempt("Matan.matan_second_derivative_abs1", () => {
-    sthm(@matan.matan_second_derivative_abs1())
+    sthm(@matan.thm("matan_second_derivative_abs1"))
   })
   log.attempt("Matan.matan_second_derivative_abs1_alt", () => {
-    sthm(@matan.matan_second_derivative_abs1_alt())
+    sthm(@matan.thm("matan_second_derivative_abs1_alt"))
   })
   log.attempt("Matan.matan_d2_bound_ge1_high", () => {
-    sthm(@matan.matan_d2_bound_ge1_high())
+    sthm(@matan.thm("matan_d2_bound_ge1_high"))
   })
   log.attempt("Matan.matan_d2_bound_ge1_low", () => {
-    sthm(@matan.matan_d2_bound_ge1_low())
+    sthm(@matan.thm("matan_d2_bound_ge1_low"))
   })
-  log.attempt("Matan.matan_d2_bound_01", () => sthm(@matan.matan_d2_bound_01()))
+  log.attempt("Matan.matan_d2_bound_01", () => sthm(@matan.thm("matan_d2_bound_01")))
   log.attempt("Matan.matan_d2_bound_neg_low", () => {
-    sthm(@matan.matan_d2_bound_neg_low())
+    sthm(@matan.thm("matan_d2_bound_neg_low"))
   })
   log.attempt("Matan.matan_d2_bound_neg_high", () => {
-    sthm(@matan.matan_d2_bound_neg_high())
+    sthm(@matan.thm("matan_d2_bound_neg_high"))
   })
-  log.attempt("Matan.matan_d2_bound", () => sthm(@matan.matan_d2_bound()))
+  log.attempt("Matan.matan_d2_bound", () => sthm(@matan.thm("matan_d2_bound")))
   // END generated theorem list
   let _ = @term_syntax.parse_term
   log.attempt("types", () => {

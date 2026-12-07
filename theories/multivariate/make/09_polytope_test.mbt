@@ -25,885 +25,885 @@ test "Multivariate/polytope matches Multivariate/polytope.ml" {
   log.show_theory_trace("Multivariate/polytope")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("face_of", () => sthm(@polytope.face_of()))
+  log.attempt("face_of", () => sthm(@polytope.thm("face_of")))
   log.attempt("FACE_OF_TRANSLATION_EQ", () => {
-    sthm(@polytope.face_of_translation_eq())
+    sthm(@polytope.thm("FACE_OF_TRANSLATION_EQ"))
   })
   log.attempt("FACE_OF_LINEAR_IMAGE", () => {
-    sthm(@polytope.face_of_linear_image())
+    sthm(@polytope.thm("FACE_OF_LINEAR_IMAGE"))
   })
-  log.attempt("FACE_OF_REFL", () => sthm(@polytope.face_of_refl()))
-  log.attempt("FACE_OF_REFL_EQ", () => sthm(@polytope.face_of_refl_eq()))
-  log.attempt("EMPTY_FACE_OF", () => sthm(@polytope.empty_face_of()))
-  log.attempt("FACE_OF_EMPTY", () => sthm(@polytope.face_of_empty()))
-  log.attempt("FACE_OF_TRANS", () => sthm(@polytope.face_of_trans()))
-  log.attempt("FACE_OF_FACE", () => sthm(@polytope.face_of_face()))
-  log.attempt("FACE_OF_SUBSET", () => sthm(@polytope.face_of_subset()))
-  log.attempt("FACE_OF_SLICE", () => sthm(@polytope.face_of_slice()))
-  log.attempt("FACE_OF_INTER", () => sthm(@polytope.face_of_inter()))
-  log.attempt("FACE_OF_INTERS", () => sthm(@polytope.face_of_inters()))
-  log.attempt("FACE_OF_INTER_INTER", () => sthm(@polytope.face_of_inter_inter()))
-  log.attempt("FACE_OF_STILLCONVEX", () => sthm(@polytope.face_of_stillconvex()))
+  log.attempt("FACE_OF_REFL", () => sthm(@polytope.thm("FACE_OF_REFL")))
+  log.attempt("FACE_OF_REFL_EQ", () => sthm(@polytope.thm("FACE_OF_REFL_EQ")))
+  log.attempt("EMPTY_FACE_OF", () => sthm(@polytope.thm("EMPTY_FACE_OF")))
+  log.attempt("FACE_OF_EMPTY", () => sthm(@polytope.thm("FACE_OF_EMPTY")))
+  log.attempt("FACE_OF_TRANS", () => sthm(@polytope.thm("FACE_OF_TRANS")))
+  log.attempt("FACE_OF_FACE", () => sthm(@polytope.thm("FACE_OF_FACE")))
+  log.attempt("FACE_OF_SUBSET", () => sthm(@polytope.thm("FACE_OF_SUBSET")))
+  log.attempt("FACE_OF_SLICE", () => sthm(@polytope.thm("FACE_OF_SLICE")))
+  log.attempt("FACE_OF_INTER", () => sthm(@polytope.thm("FACE_OF_INTER")))
+  log.attempt("FACE_OF_INTERS", () => sthm(@polytope.thm("FACE_OF_INTERS")))
+  log.attempt("FACE_OF_INTER_INTER", () => sthm(@polytope.thm("FACE_OF_INTER_INTER")))
+  log.attempt("FACE_OF_STILLCONVEX", () => sthm(@polytope.thm("FACE_OF_STILLCONVEX")))
   log.attempt("FACE_OF_INTER_SUPPORTING_HYPERPLANE_LE_STRONG", () => {
-    sthm(@polytope.face_of_inter_supporting_hyperplane_le_strong())
+    sthm(@polytope.thm("FACE_OF_INTER_SUPPORTING_HYPERPLANE_LE_STRONG"))
   })
   log.attempt("FACE_OF_INTER_SUPPORTING_HYPERPLANE_GE_STRONG", () => {
-    sthm(@polytope.face_of_inter_supporting_hyperplane_ge_strong())
+    sthm(@polytope.thm("FACE_OF_INTER_SUPPORTING_HYPERPLANE_GE_STRONG"))
   })
   log.attempt("FACE_OF_INTER_SUPPORTING_HYPERPLANE_LE", () => {
-    sthm(@polytope.face_of_inter_supporting_hyperplane_le())
+    sthm(@polytope.thm("FACE_OF_INTER_SUPPORTING_HYPERPLANE_LE"))
   })
   log.attempt("FACE_OF_INTER_SUPPORTING_HYPERPLANE_GE", () => {
-    sthm(@polytope.face_of_inter_supporting_hyperplane_ge())
+    sthm(@polytope.thm("FACE_OF_INTER_SUPPORTING_HYPERPLANE_GE"))
   })
-  log.attempt("FACE_OF_IMP_SUBSET", () => sthm(@polytope.face_of_imp_subset()))
-  log.attempt("FACE_OF_IMP_CONVEX", () => sthm(@polytope.face_of_imp_convex()))
-  log.attempt("FACE_OF_IMP_CLOSED", () => sthm(@polytope.face_of_imp_closed()))
-  log.attempt("FACE_OF_IMP_COMPACT", () => sthm(@polytope.face_of_imp_compact()))
+  log.attempt("FACE_OF_IMP_SUBSET", () => sthm(@polytope.thm("FACE_OF_IMP_SUBSET")))
+  log.attempt("FACE_OF_IMP_CONVEX", () => sthm(@polytope.thm("FACE_OF_IMP_CONVEX")))
+  log.attempt("FACE_OF_IMP_CLOSED", () => sthm(@polytope.thm("FACE_OF_IMP_CLOSED")))
+  log.attempt("FACE_OF_IMP_COMPACT", () => sthm(@polytope.thm("FACE_OF_IMP_COMPACT")))
   log.attempt("FACE_OF_INTER_SUBFACE", () => {
-    sthm(@polytope.face_of_inter_subface())
+    sthm(@polytope.thm("FACE_OF_INTER_SUBFACE"))
   })
-  log.attempt("SUBSET_OF_FACE_OF", () => sthm(@polytope.subset_of_face_of()))
-  log.attempt("FACE_OF_EQ", () => sthm(@polytope.face_of_eq()))
+  log.attempt("SUBSET_OF_FACE_OF", () => sthm(@polytope.thm("SUBSET_OF_FACE_OF")))
+  log.attempt("FACE_OF_EQ", () => sthm(@polytope.thm("FACE_OF_EQ")))
   log.attempt("FACE_OF_DISJOINT_RELATIVE_INTERIOR", () => {
-    sthm(@polytope.face_of_disjoint_relative_interior())
+    sthm(@polytope.thm("FACE_OF_DISJOINT_RELATIVE_INTERIOR"))
   })
   log.attempt("FACE_OF_DISJOINT_INTERIOR", () => {
-    sthm(@polytope.face_of_disjoint_interior())
+    sthm(@polytope.thm("FACE_OF_DISJOINT_INTERIOR"))
   })
   log.attempt("SUBSET_OF_FACE_OF_AFFINE_HULL", () => {
-    sthm(@polytope.subset_of_face_of_affine_hull())
+    sthm(@polytope.thm("SUBSET_OF_FACE_OF_AFFINE_HULL"))
   })
   log.attempt("AFFINE_HULL_FACE_OF_DISJOINT_RELATIVE_INTERIOR", () => {
-    sthm(@polytope.affine_hull_face_of_disjoint_relative_interior())
+    sthm(@polytope.thm("AFFINE_HULL_FACE_OF_DISJOINT_RELATIVE_INTERIOR"))
   })
   log.attempt("FACE_OF_SUBSET_RELATIVE_BOUNDARY", () => {
-    sthm(@polytope.face_of_subset_relative_boundary())
+    sthm(@polytope.thm("FACE_OF_SUBSET_RELATIVE_BOUNDARY"))
   })
   log.attempt("FACE_OF_SUBSET_RELATIVE_FRONTIER", () => {
-    sthm(@polytope.face_of_subset_relative_frontier())
+    sthm(@polytope.thm("FACE_OF_SUBSET_RELATIVE_FRONTIER"))
   })
   log.attempt("FACE_OF_SUBSET_RELATIVE_FRONTIER_AFF_DIM", () => {
-    sthm(@polytope.face_of_subset_relative_frontier_aff_dim())
+    sthm(@polytope.thm("FACE_OF_SUBSET_RELATIVE_FRONTIER_AFF_DIM"))
   })
   log.attempt("FACE_OF_SUBSET_FRONTIER_AFF_DIM", () => {
-    sthm(@polytope.face_of_subset_frontier_aff_dim())
+    sthm(@polytope.thm("FACE_OF_SUBSET_FRONTIER_AFF_DIM"))
   })
-  log.attempt("FACE_OF_AFF_DIM_LT", () => sthm(@polytope.face_of_aff_dim_lt()))
+  log.attempt("FACE_OF_AFF_DIM_LT", () => sthm(@polytope.thm("FACE_OF_AFF_DIM_LT")))
   log.attempt("FACE_OF_CONVEX_HULLS", () => {
-    sthm(@polytope.face_of_convex_hulls())
+    sthm(@polytope.thm("FACE_OF_CONVEX_HULLS"))
   })
   log.attempt("FACE_OF_CONVEX_HULL_INSERT", () => {
-    sthm(@polytope.face_of_convex_hull_insert())
+    sthm(@polytope.thm("FACE_OF_CONVEX_HULL_INSERT"))
   })
   log.attempt("FACE_OF_AFFINE_TRIVIAL", () => {
-    sthm(@polytope.face_of_affine_trivial())
+    sthm(@polytope.thm("FACE_OF_AFFINE_TRIVIAL"))
   })
-  log.attempt("FACE_OF_AFFINE_EQ", () => sthm(@polytope.face_of_affine_eq()))
+  log.attempt("FACE_OF_AFFINE_EQ", () => sthm(@polytope.thm("FACE_OF_AFFINE_EQ")))
   log.attempt("INTERS_FACES_FINITE_BOUND", () => {
-    sthm(@polytope.inters_faces_finite_bound())
+    sthm(@polytope.thm("INTERS_FACES_FINITE_BOUND"))
   })
   log.attempt("INTERS_FACES_FINITE_ALTBOUND", () => {
-    sthm(@polytope.inters_faces_finite_altbound())
+    sthm(@polytope.thm("INTERS_FACES_FINITE_ALTBOUND"))
   })
   log.attempt("FACES_OF_TRANSLATION", () => {
-    sthm(@polytope.faces_of_translation())
+    sthm(@polytope.thm("FACES_OF_TRANSLATION"))
   })
   log.attempt("FACES_OF_LINEAR_IMAGE", () => {
-    sthm(@polytope.faces_of_linear_image())
+    sthm(@polytope.thm("FACES_OF_LINEAR_IMAGE"))
   })
-  log.attempt("FACE_OF_CONIC", () => sthm(@polytope.face_of_conic()))
-  log.attempt("FACE_OF_PCROSS", () => sthm(@polytope.face_of_pcross()))
+  log.attempt("FACE_OF_CONIC", () => sthm(@polytope.thm("FACE_OF_CONIC")))
+  log.attempt("FACE_OF_PCROSS", () => sthm(@polytope.thm("FACE_OF_PCROSS")))
   log.attempt("FACE_OF_PCROSS_DECOMP", () => {
-    sthm(@polytope.face_of_pcross_decomp())
+    sthm(@polytope.thm("FACE_OF_PCROSS_DECOMP"))
   })
-  log.attempt("FACE_OF_PCROSS_EQ", () => sthm(@polytope.face_of_pcross_eq()))
+  log.attempt("FACE_OF_PCROSS_EQ", () => sthm(@polytope.thm("FACE_OF_PCROSS_EQ")))
   log.attempt("HYPERPLANE_FACE_OF_HALFSPACE_LE", () => {
-    sthm(@polytope.hyperplane_face_of_halfspace_le())
+    sthm(@polytope.thm("HYPERPLANE_FACE_OF_HALFSPACE_LE"))
   })
   log.attempt("HYPERPLANE_FACE_OF_HALFSPACE_GE", () => {
-    sthm(@polytope.hyperplane_face_of_halfspace_ge())
+    sthm(@polytope.thm("HYPERPLANE_FACE_OF_HALFSPACE_GE"))
   })
   log.attempt("FACE_OF_HALFSPACE_LE", () => {
-    sthm(@polytope.face_of_halfspace_le())
+    sthm(@polytope.thm("FACE_OF_HALFSPACE_LE"))
   })
   log.attempt("FACE_OF_HALFSPACE_GE", () => {
-    sthm(@polytope.face_of_halfspace_ge())
+    sthm(@polytope.thm("FACE_OF_HALFSPACE_GE"))
   })
   log.attempt("RELATIVE_BOUNDARY_POINT_IN_PROPER_FACE", () => {
-    sthm(@polytope.relative_boundary_point_in_proper_face())
+    sthm(@polytope.thm("RELATIVE_BOUNDARY_POINT_IN_PROPER_FACE"))
   })
   log.attempt("RELATIVE_FRONTIER_OF_CONVEX_CLOSED", () => {
-    sthm(@polytope.relative_frontier_of_convex_closed())
+    sthm(@polytope.thm("RELATIVE_FRONTIER_OF_CONVEX_CLOSED"))
   })
   log.attempt("IN_RELATIVE_INTERIOR_OF_FACE", () => {
-    sthm(@polytope.in_relative_interior_of_face())
+    sthm(@polytope.thm("IN_RELATIVE_INTERIOR_OF_FACE"))
   })
   log.attempt("CONVEX_FACIAL_PARTITION", () => {
-    sthm(@polytope.convex_facial_partition())
+    sthm(@polytope.thm("CONVEX_FACIAL_PARTITION"))
   })
   log.attempt("IN_RELATIVE_INTERIOR_OF_UNIQUE_FACE", () => {
-    sthm(@polytope.in_relative_interior_of_unique_face())
+    sthm(@polytope.thm("IN_RELATIVE_INTERIOR_OF_UNIQUE_FACE"))
   })
   log.attempt("RELATIVE_INTERIOR_SUBSET_OF_PROPER_FACE", () => {
-    sthm(@polytope.relative_interior_subset_of_proper_face())
+    sthm(@polytope.thm("RELATIVE_INTERIOR_SUBSET_OF_PROPER_FACE"))
   })
   log.attempt("CONVEX_RELATIVE_BOUNDARY_SUBSET_OF_PROPER_FACE", () => {
-    sthm(@polytope.convex_relative_boundary_subset_of_proper_face())
+    sthm(@polytope.thm("CONVEX_RELATIVE_BOUNDARY_SUBSET_OF_PROPER_FACE"))
   })
   log.attempt("RELATIVE_FRONTIER_FACIAL_PARTITION_ALT", () => {
-    sthm(@polytope.relative_frontier_facial_partition_alt())
+    sthm(@polytope.thm("RELATIVE_FRONTIER_FACIAL_PARTITION_ALT"))
   })
   log.attempt("RELATIVE_FRONTIER_FACIAL_PARTITION", () => {
-    sthm(@polytope.relative_frontier_facial_partition())
+    sthm(@polytope.thm("RELATIVE_FRONTIER_FACIAL_PARTITION"))
   })
   log.attempt("FRONTIER_OF_CONVEX_CLOSED", () => {
-    sthm(@polytope.frontier_of_convex_closed())
+    sthm(@polytope.thm("FRONTIER_OF_CONVEX_CLOSED"))
   })
   log.attempt("FACE_OF_INTER_AS_INTER_OF_FACE", () => {
-    sthm(@polytope.face_of_inter_as_inter_of_face())
+    sthm(@polytope.thm("FACE_OF_INTER_AS_INTER_OF_FACE"))
   })
-  log.attempt("exposed_face_of", () => sthm(@polytope.exposed_face_of()))
+  log.attempt("exposed_face_of", () => sthm(@polytope.thm("exposed_face_of")))
   log.attempt("EXPOSED_FACE_OF_IMP_FACE_OF", () => {
-    sthm(@polytope.exposed_face_of_imp_face_of())
+    sthm(@polytope.thm("EXPOSED_FACE_OF_IMP_FACE_OF"))
   })
   log.attempt("EMPTY_EXPOSED_FACE_OF", () => {
-    sthm(@polytope.empty_exposed_face_of())
+    sthm(@polytope.thm("EMPTY_EXPOSED_FACE_OF"))
   })
   log.attempt("EXPOSED_FACE_OF_REFL_EQ", () => {
-    sthm(@polytope.exposed_face_of_refl_eq())
+    sthm(@polytope.thm("EXPOSED_FACE_OF_REFL_EQ"))
   })
   log.attempt("EXPOSED_FACE_OF_REFL", () => {
-    sthm(@polytope.exposed_face_of_refl())
+    sthm(@polytope.thm("EXPOSED_FACE_OF_REFL"))
   })
-  log.attempt("EXPOSED_FACE_OF", () => sthm(@polytope.exposed_face_of_v1()))
+  log.attempt("EXPOSED_FACE_OF", () => sthm(@polytope.thm("EXPOSED_FACE_OF")))
   log.attempt("EXPOSED_FACE_OF_TRANSLATION_EQ", () => {
-    sthm(@polytope.exposed_face_of_translation_eq())
+    sthm(@polytope.thm("EXPOSED_FACE_OF_TRANSLATION_EQ"))
   })
   log.attempt("EXPOSED_FACE_OF_LINEAR_IMAGE", () => {
-    sthm(@polytope.exposed_face_of_linear_image())
+    sthm(@polytope.thm("EXPOSED_FACE_OF_LINEAR_IMAGE"))
   })
   log.attempt("EXPOSED_FACE_OF_INTER_SUPPORTING_HYPERPLANE_LE", () => {
-    sthm(@polytope.exposed_face_of_inter_supporting_hyperplane_le())
+    sthm(@polytope.thm("EXPOSED_FACE_OF_INTER_SUPPORTING_HYPERPLANE_LE"))
   })
   log.attempt("EXPOSED_FACE_OF_INTER_SUPPORTING_HYPERPLANE_GE", () => {
-    sthm(@polytope.exposed_face_of_inter_supporting_hyperplane_ge())
+    sthm(@polytope.thm("EXPOSED_FACE_OF_INTER_SUPPORTING_HYPERPLANE_GE"))
   })
   log.attempt("EXPOSED_FACE_OF_INTER", () => {
-    sthm(@polytope.exposed_face_of_inter())
+    sthm(@polytope.thm("EXPOSED_FACE_OF_INTER"))
   })
   log.attempt("EXPOSED_FACE_OF_INTERS", () => {
-    sthm(@polytope.exposed_face_of_inters())
+    sthm(@polytope.thm("EXPOSED_FACE_OF_INTERS"))
   })
   log.attempt("EXPOSED_FACE_OF_SUMS", () => {
-    sthm(@polytope.exposed_face_of_sums())
+    sthm(@polytope.thm("EXPOSED_FACE_OF_SUMS"))
   })
   log.attempt("EXPOSED_FACE_OF_PARALLEL", () => {
-    sthm(@polytope.exposed_face_of_parallel())
+    sthm(@polytope.thm("EXPOSED_FACE_OF_PARALLEL"))
   })
   log.attempt("RELATIVE_BOUNDARY_POINT_IN_EXPOSED_FACE", () => {
-    sthm(@polytope.relative_boundary_point_in_exposed_face())
+    sthm(@polytope.thm("RELATIVE_BOUNDARY_POINT_IN_EXPOSED_FACE"))
   })
-  log.attempt("extreme_point_of", () => sthm(@polytope.extreme_point_of()))
+  log.attempt("extreme_point_of", () => sthm(@polytope.thm("extreme_point_of")))
   log.attempt("EXTREME_POINT_RELATIVE_FRONTIER", () => {
-    sthm(@polytope.extreme_point_relative_frontier())
+    sthm(@polytope.thm("EXTREME_POINT_RELATIVE_FRONTIER"))
   })
   log.attempt("EXTREME_POINT_OF_STILLCONVEX_IMP", () => {
-    sthm(@polytope.extreme_point_of_stillconvex_imp())
+    sthm(@polytope.thm("EXTREME_POINT_OF_STILLCONVEX_IMP"))
   })
   log.attempt("EXTREME_POINTS_OF_STILLCONVEX", () => {
-    sthm(@polytope.extreme_points_of_stillconvex())
+    sthm(@polytope.thm("EXTREME_POINTS_OF_STILLCONVEX"))
   })
   log.attempt("EXTREME_POINT_OF_STILLCONVEX", () => {
-    sthm(@polytope.extreme_point_of_stillconvex())
+    sthm(@polytope.thm("EXTREME_POINT_OF_STILLCONVEX"))
   })
-  log.attempt("FACE_OF_SING", () => sthm(@polytope.face_of_sing()))
-  log.attempt("FACE_OF_AFF_DIM_0", () => sthm(@polytope.face_of_aff_dim_0()))
+  log.attempt("FACE_OF_SING", () => sthm(@polytope.thm("FACE_OF_SING")))
+  log.attempt("FACE_OF_AFF_DIM_0", () => sthm(@polytope.thm("FACE_OF_AFF_DIM_0")))
   log.attempt("EXTREME_POINT_NOT_IN_RELATIVE_INTERIOR", () => {
-    sthm(@polytope.extreme_point_not_in_relative_interior())
+    sthm(@polytope.thm("EXTREME_POINT_NOT_IN_RELATIVE_INTERIOR"))
   })
   log.attempt("EXTREME_POINT_NOT_IN_INTERIOR", () => {
-    sthm(@polytope.extreme_point_not_in_interior())
+    sthm(@polytope.thm("EXTREME_POINT_NOT_IN_INTERIOR"))
   })
   log.attempt("EXTREME_POINT_IN_RELATIVE_FRONTIER", () => {
-    sthm(@polytope.extreme_point_in_relative_frontier())
+    sthm(@polytope.thm("EXTREME_POINT_IN_RELATIVE_FRONTIER"))
   })
   log.attempt("EXTREME_POINT_IN_FRONTIER", () => {
-    sthm(@polytope.extreme_point_in_frontier())
+    sthm(@polytope.thm("EXTREME_POINT_IN_FRONTIER"))
   })
   log.attempt("EXTREME_POINT_OF_FACE", () => {
-    sthm(@polytope.extreme_point_of_face())
+    sthm(@polytope.thm("EXTREME_POINT_OF_FACE"))
   })
   log.attempt("EXTREME_POINT_OF_MIDPOINT", () => {
-    sthm(@polytope.extreme_point_of_midpoint())
+    sthm(@polytope.thm("EXTREME_POINT_OF_MIDPOINT"))
   })
   log.attempt("EXTREME_POINT_OF_CONVEX_HULL", () => {
-    sthm(@polytope.extreme_point_of_convex_hull())
+    sthm(@polytope.thm("EXTREME_POINT_OF_CONVEX_HULL"))
   })
   log.attempt("EXTREME_POINTS_OF_CONVEX_HULL", () => {
-    sthm(@polytope.extreme_points_of_convex_hull())
+    sthm(@polytope.thm("EXTREME_POINTS_OF_CONVEX_HULL"))
   })
   log.attempt("EXTREME_POINT_OF_EMPTY", () => {
-    sthm(@polytope.extreme_point_of_empty())
+    sthm(@polytope.thm("EXTREME_POINT_OF_EMPTY"))
   })
   log.attempt("EXTREME_POINT_OF_SING", () => {
-    sthm(@polytope.extreme_point_of_sing())
+    sthm(@polytope.thm("EXTREME_POINT_OF_SING"))
   })
   log.attempt("EXTREME_POINT_OF_TRANSLATION_EQ", () => {
-    sthm(@polytope.extreme_point_of_translation_eq())
+    sthm(@polytope.thm("EXTREME_POINT_OF_TRANSLATION_EQ"))
   })
   log.attempt("EXTREME_POINT_OF_LINEAR_IMAGE", () => {
-    sthm(@polytope.extreme_point_of_linear_image())
+    sthm(@polytope.thm("EXTREME_POINT_OF_LINEAR_IMAGE"))
   })
   log.attempt("EXTREME_POINTS_OF_TRANSLATION", () => {
-    sthm(@polytope.extreme_points_of_translation())
+    sthm(@polytope.thm("EXTREME_POINTS_OF_TRANSLATION"))
   })
   log.attempt("EXTREME_POINT_OF_INTER", () => {
-    sthm(@polytope.extreme_point_of_inter())
+    sthm(@polytope.thm("EXTREME_POINT_OF_INTER"))
   })
   log.attempt("EXTREME_POINT_OF_INTER_GEN", () => {
-    sthm(@polytope.extreme_point_of_inter_gen())
+    sthm(@polytope.thm("EXTREME_POINT_OF_INTER_GEN"))
   })
   log.attempt("EXTREME_POINTS_OF_LINEAR_IMAGE", () => {
-    sthm(@polytope.extreme_points_of_linear_image())
+    sthm(@polytope.thm("EXTREME_POINTS_OF_LINEAR_IMAGE"))
   })
   log.attempt("EXTREME_POINT_OF_INTER_SUPPORTING_HYPERPLANE_LE", () => {
-    sthm(@polytope.extreme_point_of_inter_supporting_hyperplane_le())
+    sthm(@polytope.thm("EXTREME_POINT_OF_INTER_SUPPORTING_HYPERPLANE_LE"))
   })
   log.attempt("EXTREME_POINT_OF_INTER_SUPPORTING_HYPERPLANE_GE", () => {
-    sthm(@polytope.extreme_point_of_inter_supporting_hyperplane_ge())
+    sthm(@polytope.thm("EXTREME_POINT_OF_INTER_SUPPORTING_HYPERPLANE_GE"))
   })
   log.attempt("EXPOSED_POINT_OF_INTER_SUPPORTING_HYPERPLANE_LE", () => {
-    sthm(@polytope.exposed_point_of_inter_supporting_hyperplane_le())
+    sthm(@polytope.thm("EXPOSED_POINT_OF_INTER_SUPPORTING_HYPERPLANE_LE"))
   })
   log.attempt("EXPOSED_POINT_OF_INTER_SUPPORTING_HYPERPLANE_GE", () => {
-    sthm(@polytope.exposed_point_of_inter_supporting_hyperplane_ge())
+    sthm(@polytope.thm("EXPOSED_POINT_OF_INTER_SUPPORTING_HYPERPLANE_GE"))
   })
   log.attempt("EXPOSED_POINT_OF_FURTHEST_POINT", () => {
-    sthm(@polytope.exposed_point_of_furthest_point())
+    sthm(@polytope.thm("EXPOSED_POINT_OF_FURTHEST_POINT"))
   })
   log.attempt("COLLINEAR_EXTREME_POINTS", () => {
-    sthm(@polytope.collinear_extreme_points())
+    sthm(@polytope.thm("COLLINEAR_EXTREME_POINTS"))
   })
   log.attempt("EXTREME_POINT_OF_CONIC", () => {
-    sthm(@polytope.extreme_point_of_conic())
+    sthm(@polytope.thm("EXTREME_POINT_OF_CONIC"))
   })
   log.attempt("EXTREME_POINT_OF_CONVEX_HULL_INSERT", () => {
-    sthm(@polytope.extreme_point_of_convex_hull_insert())
+    sthm(@polytope.thm("EXTREME_POINT_OF_CONVEX_HULL_INSERT"))
   })
-  log.attempt("FACE_OF_CONIC_HULL", () => sthm(@polytope.face_of_conic_hull()))
+  log.attempt("FACE_OF_CONIC_HULL", () => sthm(@polytope.thm("FACE_OF_CONIC_HULL")))
   log.attempt("FACE_OF_CONIC_HULL_REV", () => {
-    sthm(@polytope.face_of_conic_hull_rev())
+    sthm(@polytope.thm("FACE_OF_CONIC_HULL_REV"))
   })
   log.attempt("EXTREME_POINT_OF_CONIC_HULL", () => {
-    sthm(@polytope.extreme_point_of_conic_hull())
+    sthm(@polytope.thm("EXTREME_POINT_OF_CONIC_HULL"))
   })
   log.attempt("FACE_OF_CONIC_HULL_EQ", () => {
-    sthm(@polytope.face_of_conic_hull_eq())
+    sthm(@polytope.thm("FACE_OF_CONIC_HULL_EQ"))
   })
   log.attempt("EXTREME_POINT_OF_CBALL", () => {
-    sthm(@polytope.extreme_point_of_cball())
+    sthm(@polytope.thm("EXTREME_POINT_OF_CBALL"))
   })
   log.attempt("CLOSED_IN_CONIC_HULL", () => {
-    sthm(@polytope.closed_in_conic_hull())
+    sthm(@polytope.thm("CLOSED_IN_CONIC_HULL"))
   })
-  log.attempt("CLOSED_CONIC_HULL", () => sthm(@polytope.closed_conic_hull()))
-  log.attempt("CONIC_CLOSURE", () => sthm(@polytope.conic_closure()))
-  log.attempt("CLOSURE_CONIC_HULL", () => sthm(@polytope.closure_conic_hull()))
+  log.attempt("CLOSED_CONIC_HULL", () => sthm(@polytope.thm("CLOSED_CONIC_HULL")))
+  log.attempt("CONIC_CLOSURE", () => sthm(@polytope.thm("CONIC_CLOSURE")))
+  log.attempt("CLOSURE_CONIC_HULL", () => sthm(@polytope.thm("CLOSURE_CONIC_HULL")))
   log.attempt("OPEN_IN_SAME_CONIC_HULL", () => {
-    sthm(@polytope.open_in_same_conic_hull())
+    sthm(@polytope.thm("OPEN_IN_SAME_CONIC_HULL"))
   })
-  log.attempt("OPEN_CONIC_HULL", () => sthm(@polytope.open_conic_hull()))
-  log.attempt("OPEN_IN_CONIC_HULL", () => sthm(@polytope.open_in_conic_hull()))
+  log.attempt("OPEN_CONIC_HULL", () => sthm(@polytope.thm("OPEN_CONIC_HULL")))
+  log.attempt("OPEN_IN_CONIC_HULL", () => sthm(@polytope.thm("OPEN_IN_CONIC_HULL")))
   log.attempt("CONIC_INTERIOR_INSERT", () => {
-    sthm(@polytope.conic_interior_insert())
+    sthm(@polytope.thm("CONIC_INTERIOR_INSERT"))
   })
-  log.attempt("CONIC_INTERIOR", () => sthm(@polytope.conic_interior()))
+  log.attempt("CONIC_INTERIOR", () => sthm(@polytope.thm("CONIC_INTERIOR")))
   log.attempt("CONIC_RELATIVE_INTERIOR_INSERT", () => {
-    sthm(@polytope.conic_relative_interior_insert())
+    sthm(@polytope.thm("CONIC_RELATIVE_INTERIOR_INSERT"))
   })
   log.attempt("CONIC_RELATIVE_INTERIOR", () => {
-    sthm(@polytope.conic_relative_interior())
+    sthm(@polytope.thm("CONIC_RELATIVE_INTERIOR"))
   })
   log.attempt("CONIC_HULL_RELATIVE_INTERIOR_SUBSET", () => {
-    sthm(@polytope.conic_hull_relative_interior_subset())
+    sthm(@polytope.thm("CONIC_HULL_RELATIVE_INTERIOR_SUBSET"))
   })
   log.attempt("CONIC_SUBSET_AS_CONIC_HULL", () => {
-    sthm(@polytope.conic_subset_as_conic_hull())
+    sthm(@polytope.thm("CONIC_SUBSET_AS_CONIC_HULL"))
   })
   log.attempt("RELATIVE_INTERIOR_CONIC_HULL", () => {
-    sthm(@polytope.relative_interior_conic_hull())
+    sthm(@polytope.thm("RELATIVE_INTERIOR_CONIC_HULL"))
   })
   log.attempt("CONIC_HULL_RELATIVE_INTERIOR", () => {
-    sthm(@polytope.conic_hull_relative_interior())
+    sthm(@polytope.thm("CONIC_HULL_RELATIVE_INTERIOR"))
   })
-  log.attempt("CONIC_HULL_DIFF", () => sthm(@polytope.conic_hull_diff()))
-  log.attempt("CONIC_HULL_INTER", () => sthm(@polytope.conic_hull_inter()))
+  log.attempt("CONIC_HULL_DIFF", () => sthm(@polytope.thm("CONIC_HULL_DIFF")))
+  log.attempt("CONIC_HULL_INTER", () => sthm(@polytope.thm("CONIC_HULL_INTER")))
   log.attempt("INTER_CONIC_HULL_SUBSETS_CONVEX_RELATIVE_FRONTIER", () => {
-    sthm(@polytope.inter_conic_hull_subsets_convex_relative_frontier())
+    sthm(@polytope.thm("INTER_CONIC_HULL_SUBSETS_CONVEX_RELATIVE_FRONTIER"))
   })
   log.attempt("RELATIVE_FRONTIER_CONIC_HULL", () => {
-    sthm(@polytope.relative_frontier_conic_hull())
+    sthm(@polytope.thm("RELATIVE_FRONTIER_CONIC_HULL"))
   })
   log.attempt("CONIC_HULL_RELATIVE_FRONTIER", () => {
-    sthm(@polytope.conic_hull_relative_frontier())
+    sthm(@polytope.thm("CONIC_HULL_RELATIVE_FRONTIER"))
   })
-  log.attempt("INTER_CONIC_HULL", () => sthm(@polytope.inter_conic_hull()))
+  log.attempt("INTER_CONIC_HULL", () => sthm(@polytope.thm("INTER_CONIC_HULL")))
   log.attempt("RELATIVE_INTERIOR_CONIC_HULL_0", () => {
-    sthm(@polytope.relative_interior_conic_hull_0())
+    sthm(@polytope.thm("RELATIVE_INTERIOR_CONIC_HULL_0"))
   })
-  log.attempt("facet_of", () => sthm(@polytope.facet_of()))
-  log.attempt("FACET_OF_EMPTY", () => sthm(@polytope.facet_of_empty()))
-  log.attempt("FACET_OF_REFL", () => sthm(@polytope.facet_of_refl()))
+  log.attempt("facet_of", () => sthm(@polytope.thm("facet_of")))
+  log.attempt("FACET_OF_EMPTY", () => sthm(@polytope.thm("FACET_OF_EMPTY")))
+  log.attempt("FACET_OF_REFL", () => sthm(@polytope.thm("FACET_OF_REFL")))
   log.attempt("FACET_OF_IMP_FACE_OF", () => {
-    sthm(@polytope.facet_of_imp_face_of())
+    sthm(@polytope.thm("FACET_OF_IMP_FACE_OF"))
   })
-  log.attempt("FACET_OF_IMP_SUBSET", () => sthm(@polytope.facet_of_imp_subset()))
-  log.attempt("FACET_OF_IMP_PROPER", () => sthm(@polytope.facet_of_imp_proper()))
+  log.attempt("FACET_OF_IMP_SUBSET", () => sthm(@polytope.thm("FACET_OF_IMP_SUBSET")))
+  log.attempt("FACET_OF_IMP_PROPER", () => sthm(@polytope.thm("FACET_OF_IMP_PROPER")))
   log.attempt("FACET_OF_TRANSLATION_EQ", () => {
-    sthm(@polytope.facet_of_translation_eq())
+    sthm(@polytope.thm("FACET_OF_TRANSLATION_EQ"))
   })
   log.attempt("FACET_OF_LINEAR_IMAGE", () => {
-    sthm(@polytope.facet_of_linear_image())
+    sthm(@polytope.thm("FACET_OF_LINEAR_IMAGE"))
   })
   log.attempt("HYPERPLANE_FACET_OF_HALFSPACE_LE", () => {
-    sthm(@polytope.hyperplane_facet_of_halfspace_le())
+    sthm(@polytope.thm("HYPERPLANE_FACET_OF_HALFSPACE_LE"))
   })
   log.attempt("HYPERPLANE_FACET_OF_HALFSPACE_GE", () => {
-    sthm(@polytope.hyperplane_facet_of_halfspace_ge())
+    sthm(@polytope.thm("HYPERPLANE_FACET_OF_HALFSPACE_GE"))
   })
   log.attempt("FACET_OF_HALFSPACE_LE", () => {
-    sthm(@polytope.facet_of_halfspace_le())
+    sthm(@polytope.thm("FACET_OF_HALFSPACE_LE"))
   })
   log.attempt("FACET_OF_HALFSPACE_GE", () => {
-    sthm(@polytope.facet_of_halfspace_ge())
+    sthm(@polytope.thm("FACET_OF_HALFSPACE_GE"))
   })
-  log.attempt("EXPOSED_FACET_OF", () => sthm(@polytope.exposed_facet_of()))
+  log.attempt("EXPOSED_FACET_OF", () => sthm(@polytope.thm("EXPOSED_FACET_OF")))
   log.attempt("OPEN_IN_RELATIVE_FRONTIER_INTERIOR_FACET", () => {
-    sthm(@polytope.open_in_relative_frontier_interior_facet())
+    sthm(@polytope.thm("OPEN_IN_RELATIVE_FRONTIER_INTERIOR_FACET"))
   })
   log.attempt("CLOSED_EXTREME_POINTS_2D", () => {
-    sthm(@polytope.closed_extreme_points_2d())
+    sthm(@polytope.thm("CLOSED_EXTREME_POINTS_2D"))
   })
-  log.attempt("edge_of", () => sthm(@polytope.edge_of()))
+  log.attempt("edge_of", () => sthm(@polytope.thm("edge_of")))
   log.attempt("EDGE_OF_TRANSLATION_EQ", () => {
-    sthm(@polytope.edge_of_translation_eq())
+    sthm(@polytope.thm("EDGE_OF_TRANSLATION_EQ"))
   })
   log.attempt("EDGE_OF_LINEAR_IMAGE", () => {
-    sthm(@polytope.edge_of_linear_image())
+    sthm(@polytope.thm("EDGE_OF_LINEAR_IMAGE"))
   })
-  log.attempt("EDGE_OF_IMP_SUBSET", () => sthm(@polytope.edge_of_imp_subset()))
+  log.attempt("EDGE_OF_IMP_SUBSET", () => sthm(@polytope.thm("EDGE_OF_IMP_SUBSET")))
   log.attempt("EXTREME_POINT_EXISTS_CONVEX", () => {
-    sthm(@polytope.extreme_point_exists_convex())
+    sthm(@polytope.thm("EXTREME_POINT_EXISTS_CONVEX"))
   })
-  log.attempt("KREIN_MILMAN", () => sthm(@polytope.krein_milman()))
+  log.attempt("KREIN_MILMAN", () => sthm(@polytope.thm("KREIN_MILMAN")))
   log.attempt("KREIN_MILMAN_MINKOWSKI", () => {
-    sthm(@polytope.krein_milman_minkowski())
+    sthm(@polytope.thm("KREIN_MILMAN_MINKOWSKI"))
   })
-  log.attempt("KREIN_MILMAN_EQ", () => sthm(@polytope.krein_milman_eq()))
+  log.attempt("KREIN_MILMAN_EQ", () => sthm(@polytope.thm("KREIN_MILMAN_EQ")))
   log.attempt("KREIN_MILMAN_POLYTOPE", () => {
-    sthm(@polytope.krein_milman_polytope())
+    sthm(@polytope.thm("KREIN_MILMAN_POLYTOPE"))
   })
   log.attempt("EXTREME_POINTS_OF_CONVEX_HULL_EQ", () => {
-    sthm(@polytope.extreme_points_of_convex_hull_eq())
+    sthm(@polytope.thm("EXTREME_POINTS_OF_CONVEX_HULL_EQ"))
   })
   log.attempt("EXTREME_POINT_OF_CONVEX_HULL_EQ", () => {
-    sthm(@polytope.extreme_point_of_convex_hull_eq())
+    sthm(@polytope.thm("EXTREME_POINT_OF_CONVEX_HULL_EQ"))
   })
   log.attempt("EXTREME_POINT_OF_CONVEX_HULL_CONVEX_INDEPENDENT", () => {
-    sthm(@polytope.extreme_point_of_convex_hull_convex_independent())
+    sthm(@polytope.thm("EXTREME_POINT_OF_CONVEX_HULL_CONVEX_INDEPENDENT"))
   })
   log.attempt("EXTREME_POINT_OF_CONVEX_HULL_AFFINE_INDEPENDENT", () => {
-    sthm(@polytope.extreme_point_of_convex_hull_affine_independent())
+    sthm(@polytope.thm("EXTREME_POINT_OF_CONVEX_HULL_AFFINE_INDEPENDENT"))
   })
   log.attempt("EXTREME_POINTS_OF_CONVEX_HULL_AFFINE_INDEPENDENT", () => {
-    sthm(@polytope.extreme_points_of_convex_hull_affine_independent())
+    sthm(@polytope.thm("EXTREME_POINTS_OF_CONVEX_HULL_AFFINE_INDEPENDENT"))
   })
   log.attempt("SIMPLEX_VERTICES_UNIQUE", () => {
-    sthm(@polytope.simplex_vertices_unique())
+    sthm(@polytope.thm("SIMPLEX_VERTICES_UNIQUE"))
   })
   log.attempt("EXTREME_POINT_OF_CONVEX_HULL_2", () => {
-    sthm(@polytope.extreme_point_of_convex_hull_2())
+    sthm(@polytope.thm("EXTREME_POINT_OF_CONVEX_HULL_2"))
   })
   log.attempt("EXTREME_POINT_OF_SEGMENT", () => {
-    sthm(@polytope.extreme_point_of_segment())
+    sthm(@polytope.thm("EXTREME_POINT_OF_SEGMENT"))
   })
   log.attempt("FACE_OF_CONVEX_HULL_SUBSET", () => {
-    sthm(@polytope.face_of_convex_hull_subset())
+    sthm(@polytope.thm("FACE_OF_CONVEX_HULL_SUBSET"))
   })
   log.attempt("FACE_OF_CONVEX_HULL_AFFINE_INDEPENDENT", () => {
-    sthm(@polytope.face_of_convex_hull_affine_independent())
+    sthm(@polytope.thm("FACE_OF_CONVEX_HULL_AFFINE_INDEPENDENT"))
   })
   log.attempt("FACET_OF_CONVEX_HULL_AFFINE_INDEPENDENT", () => {
-    sthm(@polytope.facet_of_convex_hull_affine_independent())
+    sthm(@polytope.thm("FACET_OF_CONVEX_HULL_AFFINE_INDEPENDENT"))
   })
   log.attempt("FACET_OF_CONVEX_HULL_AFFINE_INDEPENDENT_ALT", () => {
-    sthm(@polytope.facet_of_convex_hull_affine_independent_alt())
+    sthm(@polytope.thm("FACET_OF_CONVEX_HULL_AFFINE_INDEPENDENT_ALT"))
   })
-  log.attempt("SEGMENT_FACE_OF", () => sthm(@polytope.segment_face_of()))
-  log.attempt("SEGMENT_EDGE_OF", () => sthm(@polytope.segment_edge_of()))
+  log.attempt("SEGMENT_FACE_OF", () => sthm(@polytope.thm("SEGMENT_FACE_OF")))
+  log.attempt("SEGMENT_EDGE_OF", () => sthm(@polytope.thm("SEGMENT_EDGE_OF")))
   log.attempt("EXTREME_POINT_OF_CONVEX_HULL_INSERT_EQ", () => {
-    sthm(@polytope.extreme_point_of_convex_hull_insert_eq())
+    sthm(@polytope.thm("EXTREME_POINT_OF_CONVEX_HULL_INSERT_EQ"))
   })
   log.attempt("FACE_OF_CONVEX_HULL_INSERT_EQ", () => {
-    sthm(@polytope.face_of_convex_hull_insert_eq())
+    sthm(@polytope.thm("FACE_OF_CONVEX_HULL_INSERT_EQ"))
   })
   log.attempt("CONVEX_HULL_REDUNDANT_SUBSET_GEN", () => {
-    sthm(@polytope.convex_hull_redundant_subset_gen())
+    sthm(@polytope.thm("CONVEX_HULL_REDUNDANT_SUBSET_GEN"))
   })
   log.attempt("CONVEX_HULL_REDUNDANT_SUBSET", () => {
-    sthm(@polytope.convex_hull_redundant_subset())
+    sthm(@polytope.thm("CONVEX_HULL_REDUNDANT_SUBSET"))
   })
   log.attempt("CONVEX_HULL_REDUNDANT_SUBSET_REV", () => {
-    sthm(@polytope.convex_hull_redundant_subset_rev())
+    sthm(@polytope.thm("CONVEX_HULL_REDUNDANT_SUBSET_REV"))
   })
   log.attempt("CONVEX_HULL_INSERT_REDUNDANT_POINT", () => {
-    sthm(@polytope.convex_hull_insert_redundant_point())
+    sthm(@polytope.thm("CONVEX_HULL_INSERT_REDUNDANT_POINT"))
   })
   log.attempt("CONVEX_HULL_REDUNDANT_POINT", () => {
-    sthm(@polytope.convex_hull_redundant_point())
+    sthm(@polytope.thm("CONVEX_HULL_REDUNDANT_POINT"))
   })
   log.attempt("HAUSDIST_FRONTIERS_CONVEX", () => {
-    sthm(@polytope.hausdist_frontiers_convex())
+    sthm(@polytope.thm("HAUSDIST_FRONTIERS_CONVEX"))
   })
   log.attempt("HAUSDIST_STILL_OUTSIDE", () => {
-    sthm(@polytope.hausdist_still_outside())
+    sthm(@polytope.thm("HAUSDIST_STILL_OUTSIDE"))
   })
   log.attempt("HAUSDIST_STILL_INSIDE", () => {
-    sthm(@polytope.hausdist_still_inside())
+    sthm(@polytope.thm("HAUSDIST_STILL_INSIDE"))
   })
   log.attempt("HAUSDIST_STILL_INSIDE_INTERIOR", () => {
-    sthm(@polytope.hausdist_still_inside_interior())
+    sthm(@polytope.thm("HAUSDIST_STILL_INSIDE_INTERIOR"))
   })
   log.attempt("HAUSDIST_STILL_NONEMPTY_INTERIOR", () => {
-    sthm(@polytope.hausdist_still_nonempty_interior())
+    sthm(@polytope.thm("HAUSDIST_STILL_NONEMPTY_INTERIOR"))
   })
   log.attempt("HAUSDIST_STILL_SAME_PLACE_STRONG", () => {
-    sthm(@polytope.hausdist_still_same_place_strong())
+    sthm(@polytope.thm("HAUSDIST_STILL_SAME_PLACE_STRONG"))
   })
   log.attempt("HAUSDIST_STILL_SAME_PLACE", () => {
-    sthm(@polytope.hausdist_still_same_place())
+    sthm(@polytope.thm("HAUSDIST_STILL_SAME_PLACE"))
   })
   log.attempt("HAUSDIST_STILL_SAME_PLACE_CONIC_HULL_STRONG", () => {
-    sthm(@polytope.hausdist_still_same_place_conic_hull_strong())
+    sthm(@polytope.thm("HAUSDIST_STILL_SAME_PLACE_CONIC_HULL_STRONG"))
   })
   log.attempt("HAUSDIST_STILL_SAME_PLACE_CONIC_HULL", () => {
-    sthm(@polytope.hausdist_still_same_place_conic_hull())
+    sthm(@polytope.thm("HAUSDIST_STILL_SAME_PLACE_CONIC_HULL"))
   })
   log.attempt("CONVEX_SYMDIFF_CLOSE_TO_FRONTIER", () => {
-    sthm(@polytope.convex_symdiff_close_to_frontier())
+    sthm(@polytope.thm("CONVEX_SYMDIFF_CLOSE_TO_FRONTIER"))
   })
-  log.attempt("polytope", () => sthm(@polytope.polytope()))
+  log.attempt("polytope", () => sthm(@polytope.thm("polytope")))
   log.attempt("POLYTOPE_TRANSLATION_EQ", () => {
-    sthm(@polytope.polytope_translation_eq())
+    sthm(@polytope.thm("POLYTOPE_TRANSLATION_EQ"))
   })
   log.attempt("POLYTOPE_LINEAR_IMAGE", () => {
-    sthm(@polytope.polytope_linear_image())
+    sthm(@polytope.thm("POLYTOPE_LINEAR_IMAGE"))
   })
   log.attempt("POLYTOPE_LINEAR_IMAGE_EQ", () => {
-    sthm(@polytope.polytope_linear_image_eq())
+    sthm(@polytope.thm("POLYTOPE_LINEAR_IMAGE_EQ"))
   })
-  log.attempt("POLYTOPE_EMPTY", () => sthm(@polytope.polytope_empty()))
-  log.attempt("POLYTOPE_NEGATIONS", () => sthm(@polytope.polytope_negations()))
+  log.attempt("POLYTOPE_EMPTY", () => sthm(@polytope.thm("POLYTOPE_EMPTY")))
+  log.attempt("POLYTOPE_NEGATIONS", () => sthm(@polytope.thm("POLYTOPE_NEGATIONS")))
   log.attempt("POLYTOPE_CONVEX_HULL", () => {
-    sthm(@polytope.polytope_convex_hull())
+    sthm(@polytope.thm("POLYTOPE_CONVEX_HULL"))
   })
-  log.attempt("POLYTOPE_SEGMENT", () => sthm(@polytope.polytope_segment()))
-  log.attempt("POLYTOPE_PCROSS", () => sthm(@polytope.polytope_pcross()))
-  log.attempt("POLYTOPE_PCROSS_EQ", () => sthm(@polytope.polytope_pcross_eq()))
+  log.attempt("POLYTOPE_SEGMENT", () => sthm(@polytope.thm("POLYTOPE_SEGMENT")))
+  log.attempt("POLYTOPE_PCROSS", () => sthm(@polytope.thm("POLYTOPE_PCROSS")))
+  log.attempt("POLYTOPE_PCROSS_EQ", () => sthm(@polytope.thm("POLYTOPE_PCROSS_EQ")))
   log.attempt("FACE_OF_POLYTOPE_POLYTOPE", () => {
-    sthm(@polytope.face_of_polytope_polytope())
+    sthm(@polytope.thm("FACE_OF_POLYTOPE_POLYTOPE"))
   })
   log.attempt("FINITE_POLYTOPE_FACES", () => {
-    sthm(@polytope.finite_polytope_faces())
+    sthm(@polytope.thm("FINITE_POLYTOPE_FACES"))
   })
   log.attempt("FINITE_POLYTOPE_FACETS", () => {
-    sthm(@polytope.finite_polytope_facets())
+    sthm(@polytope.thm("FINITE_POLYTOPE_FACETS"))
   })
-  log.attempt("POLYTOPE_INTERVAL", () => sthm(@polytope.polytope_interval()))
-  log.attempt("POLYTOPE_SING", () => sthm(@polytope.polytope_sing()))
-  log.attempt("POLYTOPE_SCALING", () => sthm(@polytope.polytope_scaling()))
-  log.attempt("POLYTOPE_SCALING_EQ", () => sthm(@polytope.polytope_scaling_eq()))
+  log.attempt("POLYTOPE_INTERVAL", () => sthm(@polytope.thm("POLYTOPE_INTERVAL")))
+  log.attempt("POLYTOPE_SING", () => sthm(@polytope.thm("POLYTOPE_SING")))
+  log.attempt("POLYTOPE_SCALING", () => sthm(@polytope.thm("POLYTOPE_SCALING")))
+  log.attempt("POLYTOPE_SCALING_EQ", () => sthm(@polytope.thm("POLYTOPE_SCALING_EQ")))
   log.attempt("POLYTOPE_AFFINITY_EQ", () => {
-    sthm(@polytope.polytope_affinity_eq())
+    sthm(@polytope.thm("POLYTOPE_AFFINITY_EQ"))
   })
-  log.attempt("POLYTOPE_AFFINITY", () => sthm(@polytope.polytope_affinity()))
-  log.attempt("POLYTOPE_SUMS", () => sthm(@polytope.polytope_sums()))
+  log.attempt("POLYTOPE_AFFINITY", () => sthm(@polytope.thm("POLYTOPE_AFFINITY")))
+  log.attempt("POLYTOPE_SUMS", () => sthm(@polytope.thm("POLYTOPE_SUMS")))
   log.attempt("POLYTOPE_IMP_COMPACT", () => {
-    sthm(@polytope.polytope_imp_compact())
+    sthm(@polytope.thm("POLYTOPE_IMP_COMPACT"))
   })
-  log.attempt("POLYTOPE_IMP_CONVEX", () => sthm(@polytope.polytope_imp_convex()))
-  log.attempt("POLYTOPE_IMP_CLOSED", () => sthm(@polytope.polytope_imp_closed()))
+  log.attempt("POLYTOPE_IMP_CONVEX", () => sthm(@polytope.thm("POLYTOPE_IMP_CONVEX")))
+  log.attempt("POLYTOPE_IMP_CLOSED", () => sthm(@polytope.thm("POLYTOPE_IMP_CLOSED")))
   log.attempt("POLYTOPE_IMP_BOUNDED", () => {
-    sthm(@polytope.polytope_imp_bounded())
+    sthm(@polytope.thm("POLYTOPE_IMP_BOUNDED"))
   })
-  log.attempt("POLYTOPE_1", () => sthm(@polytope.polytope_1()))
-  log.attempt("POLYTOPE_AFF_DIM_1", () => sthm(@polytope.polytope_aff_dim_1()))
+  log.attempt("POLYTOPE_1", () => sthm(@polytope.thm("POLYTOPE_1")))
+  log.attempt("POLYTOPE_AFF_DIM_1", () => sthm(@polytope.thm("POLYTOPE_AFF_DIM_1")))
   log.attempt("FACE_OF_POLYTOPE_INSERT_EQ", () => {
-    sthm(@polytope.face_of_polytope_insert_eq())
+    sthm(@polytope.thm("FACE_OF_POLYTOPE_INSERT_EQ"))
   })
   log.attempt("CONVEX_INNER_APPROXIMATION", () => {
-    sthm(@polytope.convex_inner_approximation())
+    sthm(@polytope.thm("CONVEX_INNER_APPROXIMATION"))
   })
   log.attempt("CONVEX_OUTER_APPROXIMATION", () => {
-    sthm(@polytope.convex_outer_approximation())
+    sthm(@polytope.thm("CONVEX_OUTER_APPROXIMATION"))
   })
   log.attempt("CONVEX_INNER_POLYTOPE", () => {
-    sthm(@polytope.convex_inner_polytope())
+    sthm(@polytope.thm("CONVEX_INNER_POLYTOPE"))
   })
   log.attempt("CONVEX_OUTER_POLYTOPE", () => {
-    sthm(@polytope.convex_outer_polytope())
+    sthm(@polytope.thm("CONVEX_OUTER_POLYTOPE"))
   })
-  log.attempt("polyhedron", () => sthm(@polytope.polyhedron()))
-  log.attempt("POLYHEDRON_INTER", () => sthm(@polytope.polyhedron_inter()))
-  log.attempt("POLYHEDRON_UNIV", () => sthm(@polytope.polyhedron_univ()))
+  log.attempt("polyhedron", () => sthm(@polytope.thm("polyhedron")))
+  log.attempt("POLYHEDRON_INTER", () => sthm(@polytope.thm("POLYHEDRON_INTER")))
+  log.attempt("POLYHEDRON_UNIV", () => sthm(@polytope.thm("POLYHEDRON_UNIV")))
   log.attempt("POLYHEDRON_POSITIVE_ORTHANT", () => {
-    sthm(@polytope.polyhedron_positive_orthant())
+    sthm(@polytope.thm("POLYHEDRON_POSITIVE_ORTHANT"))
   })
-  log.attempt("POLYHEDRON_INTERS", () => sthm(@polytope.polyhedron_inters()))
-  log.attempt("POLYHEDRON_EMPTY", () => sthm(@polytope.polyhedron_empty()))
+  log.attempt("POLYHEDRON_INTERS", () => sthm(@polytope.thm("POLYHEDRON_INTERS")))
+  log.attempt("POLYHEDRON_EMPTY", () => sthm(@polytope.thm("POLYHEDRON_EMPTY")))
   log.attempt("POLYHEDRON_HALFSPACE_LE", () => {
-    sthm(@polytope.polyhedron_halfspace_le())
+    sthm(@polytope.thm("POLYHEDRON_HALFSPACE_LE"))
   })
   log.attempt("POLYHEDRON_HALFSPACE_GE", () => {
-    sthm(@polytope.polyhedron_halfspace_ge())
+    sthm(@polytope.thm("POLYHEDRON_HALFSPACE_GE"))
   })
   log.attempt("POLYHEDRON_HYPERPLANE", () => {
-    sthm(@polytope.polyhedron_hyperplane())
+    sthm(@polytope.thm("POLYHEDRON_HYPERPLANE"))
   })
   log.attempt("AFFINE_IMP_POLYHEDRON", () => {
-    sthm(@polytope.affine_imp_polyhedron())
+    sthm(@polytope.thm("AFFINE_IMP_POLYHEDRON"))
   })
   log.attempt("POLYHEDRON_IMP_CLOSED", () => {
-    sthm(@polytope.polyhedron_imp_closed())
+    sthm(@polytope.thm("POLYHEDRON_IMP_CLOSED"))
   })
   log.attempt("POLYHEDRON_IMP_CONVEX", () => {
-    sthm(@polytope.polyhedron_imp_convex())
+    sthm(@polytope.thm("POLYHEDRON_IMP_CONVEX"))
   })
   log.attempt("POLYHEDRON_AFFINE_HULL", () => {
-    sthm(@polytope.polyhedron_affine_hull())
+    sthm(@polytope.thm("POLYHEDRON_AFFINE_HULL"))
   })
   log.attempt("POLYHEDRON_INTER_AFFINE", () => {
-    sthm(@polytope.polyhedron_inter_affine())
+    sthm(@polytope.thm("POLYHEDRON_INTER_AFFINE"))
   })
   log.attempt("POLYHEDRON_INTER_AFFINE_PARALLEL", () => {
-    sthm(@polytope.polyhedron_inter_affine_parallel())
+    sthm(@polytope.thm("POLYHEDRON_INTER_AFFINE_PARALLEL"))
   })
   log.attempt("POLYHEDRON_INTER_AFFINE_PARALLEL_MINIMAL", () => {
-    sthm(@polytope.polyhedron_inter_affine_parallel_minimal())
+    sthm(@polytope.thm("POLYHEDRON_INTER_AFFINE_PARALLEL_MINIMAL"))
   })
   log.attempt("POLYHEDRON_INTER_AFFINE_MINIMAL", () => {
-    sthm(@polytope.polyhedron_inter_affine_minimal())
+    sthm(@polytope.thm("POLYHEDRON_INTER_AFFINE_MINIMAL"))
   })
   log.attempt("RELATIVE_INTERIOR_POLYHEDRON_EXPLICIT", () => {
-    sthm(@polytope.relative_interior_polyhedron_explicit())
+    sthm(@polytope.thm("RELATIVE_INTERIOR_POLYHEDRON_EXPLICIT"))
   })
   log.attempt("FACET_OF_POLYHEDRON_EXPLICIT", () => {
-    sthm(@polytope.facet_of_polyhedron_explicit())
+    sthm(@polytope.thm("FACET_OF_POLYHEDRON_EXPLICIT"))
   })
   log.attempt("FACE_OF_POLYHEDRON_SUBSET_EXPLICIT", () => {
-    sthm(@polytope.face_of_polyhedron_subset_explicit())
+    sthm(@polytope.thm("FACE_OF_POLYHEDRON_SUBSET_EXPLICIT"))
   })
   log.attempt("FACE_OF_POLYHEDRON_EXPLICIT", () => {
-    sthm(@polytope.face_of_polyhedron_explicit())
+    sthm(@polytope.thm("FACE_OF_POLYHEDRON_EXPLICIT"))
   })
-  log.attempt("FACET_OF_POLYHEDRON", () => sthm(@polytope.facet_of_polyhedron()))
-  log.attempt("FACE_OF_POLYHEDRON", () => sthm(@polytope.face_of_polyhedron()))
+  log.attempt("FACET_OF_POLYHEDRON", () => sthm(@polytope.thm("FACET_OF_POLYHEDRON")))
+  log.attempt("FACE_OF_POLYHEDRON", () => sthm(@polytope.thm("FACE_OF_POLYHEDRON")))
   log.attempt("FACE_OF_POLYHEDRON_SUBSET_FACET", () => {
-    sthm(@polytope.face_of_polyhedron_subset_facet())
+    sthm(@polytope.thm("FACE_OF_POLYHEDRON_SUBSET_FACET"))
   })
   log.attempt("FACE_OF_POLYHEDRON_FACE_OF_FACET", () => {
-    sthm(@polytope.face_of_polyhedron_face_of_facet())
+    sthm(@polytope.thm("FACE_OF_POLYHEDRON_FACE_OF_FACET"))
   })
   log.attempt("EXPOSED_FACE_OF_POLYHEDRON", () => {
-    sthm(@polytope.exposed_face_of_polyhedron())
+    sthm(@polytope.thm("EXPOSED_FACE_OF_POLYHEDRON"))
   })
   log.attempt("FACE_OF_POLYHEDRON_POLYHEDRON", () => {
-    sthm(@polytope.face_of_polyhedron_polyhedron())
+    sthm(@polytope.thm("FACE_OF_POLYHEDRON_POLYHEDRON"))
   })
   log.attempt("FINITE_POLYHEDRON_FACES", () => {
-    sthm(@polytope.finite_polyhedron_faces())
+    sthm(@polytope.thm("FINITE_POLYHEDRON_FACES"))
   })
   log.attempt("FINITE_POLYHEDRON_EXPOSED_FACES", () => {
-    sthm(@polytope.finite_polyhedron_exposed_faces())
+    sthm(@polytope.thm("FINITE_POLYHEDRON_EXPOSED_FACES"))
   })
   log.attempt("FINITE_POLYHEDRON_EXTREME_POINTS", () => {
-    sthm(@polytope.finite_polyhedron_extreme_points())
+    sthm(@polytope.thm("FINITE_POLYHEDRON_EXTREME_POINTS"))
   })
   log.attempt("FINITE_POLYHEDRON_FACETS", () => {
-    sthm(@polytope.finite_polyhedron_facets())
+    sthm(@polytope.thm("FINITE_POLYHEDRON_FACETS"))
   })
   log.attempt("RELATIVE_INTERIOR_OF_POLYHEDRON", () => {
-    sthm(@polytope.relative_interior_of_polyhedron())
+    sthm(@polytope.thm("RELATIVE_INTERIOR_OF_POLYHEDRON"))
   })
   log.attempt("RELATIVE_BOUNDARY_OF_POLYHEDRON", () => {
-    sthm(@polytope.relative_boundary_of_polyhedron())
+    sthm(@polytope.thm("RELATIVE_BOUNDARY_OF_POLYHEDRON"))
   })
   log.attempt("RELATIVE_FRONTIER_OF_POLYHEDRON", () => {
-    sthm(@polytope.relative_frontier_of_polyhedron())
+    sthm(@polytope.thm("RELATIVE_FRONTIER_OF_POLYHEDRON"))
   })
   log.attempt("RELATIVE_FRONTIER_OF_POLYHEDRON_ALT", () => {
-    sthm(@polytope.relative_frontier_of_polyhedron_alt())
+    sthm(@polytope.thm("RELATIVE_FRONTIER_OF_POLYHEDRON_ALT"))
   })
   log.attempt("FACETS_OF_POLYHEDRON_EXPLICIT_DISTINCT", () => {
-    sthm(@polytope.facets_of_polyhedron_explicit_distinct())
+    sthm(@polytope.thm("FACETS_OF_POLYHEDRON_EXPLICIT_DISTINCT"))
   })
   log.attempt("POLYHEDRON_MINIMAL_LEMMA", () => {
-    sthm(@polytope.polyhedron_minimal_lemma())
+    sthm(@polytope.thm("POLYHEDRON_MINIMAL_LEMMA"))
   })
-  log.attempt("POLYHEDRON", () => sthm(@polytope.polyhedron_v1()))
+  log.attempt("POLYHEDRON", () => sthm(@polytope.thm("POLYHEDRON")))
   log.attempt("POLYHEDRON_EQ_FINITE_EXPOSED_FACES", () => {
-    sthm(@polytope.polyhedron_eq_finite_exposed_faces())
+    sthm(@polytope.thm("POLYHEDRON_EQ_FINITE_EXPOSED_FACES"))
   })
   log.attempt("POLYHEDRON_EQ_FINITE_FACES", () => {
-    sthm(@polytope.polyhedron_eq_finite_faces())
+    sthm(@polytope.thm("POLYHEDRON_EQ_FINITE_FACES"))
   })
   log.attempt("POLYHEDRON_TRANSLATION_EQ", () => {
-    sthm(@polytope.polyhedron_translation_eq())
+    sthm(@polytope.thm("POLYHEDRON_TRANSLATION_EQ"))
   })
   log.attempt("POLYHEDRON_LINEAR_IMAGE_EQ", () => {
-    sthm(@polytope.polyhedron_linear_image_eq())
+    sthm(@polytope.thm("POLYHEDRON_LINEAR_IMAGE_EQ"))
   })
   log.attempt("POLYHEDRON_NEGATIONS", () => {
-    sthm(@polytope.polyhedron_negations())
+    sthm(@polytope.thm("POLYHEDRON_NEGATIONS"))
   })
   log.attempt("POLYHEDRON_LINEAR_PREIMAGE", () => {
-    sthm(@polytope.polyhedron_linear_preimage())
+    sthm(@polytope.thm("POLYHEDRON_LINEAR_PREIMAGE"))
   })
   log.attempt("POLYTOPE_EQ_BOUNDED_POLYHEDRON", () => {
-    sthm(@polytope.polytope_eq_bounded_polyhedron())
+    sthm(@polytope.thm("POLYTOPE_EQ_BOUNDED_POLYHEDRON"))
   })
-  log.attempt("POLYTOPE_INTER", () => sthm(@polytope.polytope_inter()))
+  log.attempt("POLYTOPE_INTER", () => sthm(@polytope.thm("POLYTOPE_INTER")))
   log.attempt("POLYTOPE_INTER_POLYHEDRON", () => {
-    sthm(@polytope.polytope_inter_polyhedron())
+    sthm(@polytope.thm("POLYTOPE_INTER_POLYHEDRON"))
   })
   log.attempt("POLYHEDRON_INTER_POLYTOPE", () => {
-    sthm(@polytope.polyhedron_inter_polytope())
+    sthm(@polytope.thm("POLYHEDRON_INTER_POLYTOPE"))
   })
   log.attempt("POLYTOPE_IMP_POLYHEDRON", () => {
-    sthm(@polytope.polytope_imp_polyhedron())
+    sthm(@polytope.thm("POLYTOPE_IMP_POLYHEDRON"))
   })
   log.attempt("POLYTOPE_FACET_EXISTS", () => {
-    sthm(@polytope.polytope_facet_exists())
+    sthm(@polytope.thm("POLYTOPE_FACET_EXISTS"))
   })
-  log.attempt("POLYHEDRON_INTERVAL", () => sthm(@polytope.polyhedron_interval()))
+  log.attempt("POLYHEDRON_INTERVAL", () => sthm(@polytope.thm("POLYHEDRON_INTERVAL")))
   log.attempt("POLYHEDRON_CONVEX_HULL", () => {
-    sthm(@polytope.polyhedron_convex_hull())
+    sthm(@polytope.thm("POLYHEDRON_CONVEX_HULL"))
   })
   log.attempt("POLYTOPE_UNION_CONVEX_HULL_FACETS", () => {
-    sthm(@polytope.polytope_union_convex_hull_facets())
+    sthm(@polytope.thm("POLYTOPE_UNION_CONVEX_HULL_FACETS"))
   })
   log.attempt("POLYHEDRON_CONVEX_CONE_HULL", () => {
-    sthm(@polytope.polyhedron_convex_cone_hull())
+    sthm(@polytope.thm("POLYHEDRON_CONVEX_CONE_HULL"))
   })
   log.attempt("CLOSED_CONVEX_CONE_HULL", () => {
-    sthm(@polytope.closed_convex_cone_hull())
+    sthm(@polytope.thm("CLOSED_CONVEX_CONE_HULL"))
   })
   log.attempt("POLYHEDRON_CONVEX_CONE_HULL_POLYTOPE", () => {
-    sthm(@polytope.polyhedron_convex_cone_hull_polytope())
+    sthm(@polytope.thm("POLYHEDRON_CONVEX_CONE_HULL_POLYTOPE"))
   })
   log.attempt("POLYHEDRON_CONIC_HULL_POLYTOPE", () => {
-    sthm(@polytope.polyhedron_conic_hull_polytope())
+    sthm(@polytope.thm("POLYHEDRON_CONIC_HULL_POLYTOPE"))
   })
   log.attempt("CLOSED_CONIC_HULL_STRONG", () => {
-    sthm(@polytope.closed_conic_hull_strong())
+    sthm(@polytope.thm("CLOSED_CONIC_HULL_STRONG"))
   })
   log.attempt("CLOSED_CONVEX_CONE_HULL_STRONG", () => {
-    sthm(@polytope.closed_convex_cone_hull_strong())
+    sthm(@polytope.thm("CLOSED_CONVEX_CONE_HULL_STRONG"))
   })
   log.attempt("FINITELY_GENERATED_CONIC_POLYHEDRON", () => {
-    sthm(@polytope.finitely_generated_conic_polyhedron())
+    sthm(@polytope.thm("FINITELY_GENERATED_CONIC_POLYHEDRON"))
   })
   log.attempt("POLYHEDRON_POLYTOPE_SUMS", () => {
-    sthm(@polytope.polyhedron_polytope_sums())
+    sthm(@polytope.thm("POLYHEDRON_POLYTOPE_SUMS"))
   })
   log.attempt("POLYHEDRON_AS_CONE_PLUS_CONV", () => {
-    sthm(@polytope.polyhedron_as_cone_plus_conv())
+    sthm(@polytope.thm("POLYHEDRON_AS_CONE_PLUS_CONV"))
   })
   log.attempt("POLYHEDRON_LINEAR_IMAGE", () => {
-    sthm(@polytope.polyhedron_linear_image())
+    sthm(@polytope.thm("POLYHEDRON_LINEAR_IMAGE"))
   })
-  log.attempt("POLYHEDRON_SUMS", () => sthm(@polytope.polyhedron_sums()))
+  log.attempt("POLYHEDRON_SUMS", () => sthm(@polytope.thm("POLYHEDRON_SUMS")))
   log.attempt("POLYHEDRAL_CONVEX_CONE", () => {
-    sthm(@polytope.polyhedral_convex_cone())
+    sthm(@polytope.thm("POLYHEDRAL_CONVEX_CONE"))
   })
-  log.attempt("FARKAS_LEMMA", () => sthm(@polytope.farkas_lemma()))
-  log.attempt("FARKAS_LEMMA_ALT", () => sthm(@polytope.farkas_lemma_alt()))
+  log.attempt("FARKAS_LEMMA", () => sthm(@polytope.thm("FARKAS_LEMMA")))
+  log.attempt("FARKAS_LEMMA_ALT", () => sthm(@polytope.thm("FARKAS_LEMMA_ALT")))
   log.attempt("SEPARATING_HYPERPLANE_POLYHEDRA", () => {
-    sthm(@polytope.separating_hyperplane_polyhedra())
+    sthm(@polytope.thm("SEPARATING_HYPERPLANE_POLYHEDRA"))
   })
   log.attempt("RELATIVE_BOUNDARY_OF_CONVEX_HULL", () => {
-    sthm(@polytope.relative_boundary_of_convex_hull())
+    sthm(@polytope.thm("RELATIVE_BOUNDARY_OF_CONVEX_HULL"))
   })
   log.attempt("FRONTIER_OF_CONVEX_HULL", () => {
-    sthm(@polytope.frontier_of_convex_hull())
+    sthm(@polytope.thm("FRONTIER_OF_CONVEX_HULL"))
   })
   log.attempt("RELATIVE_BOUNDARY_OF_TRIANGLE", () => {
-    sthm(@polytope.relative_boundary_of_triangle())
+    sthm(@polytope.thm("RELATIVE_BOUNDARY_OF_TRIANGLE"))
   })
   log.attempt("RELATIVE_FRONTIER_OF_TRIANGLE", () => {
-    sthm(@polytope.relative_frontier_of_triangle())
+    sthm(@polytope.thm("RELATIVE_FRONTIER_OF_TRIANGLE"))
   })
   log.attempt("FRONTIER_OF_TRIANGLE", () => {
-    sthm(@polytope.frontier_of_triangle())
+    sthm(@polytope.thm("FRONTIER_OF_TRIANGLE"))
   })
-  log.attempt("INSIDE_OF_TRIANGLE", () => sthm(@polytope.inside_of_triangle()))
+  log.attempt("INSIDE_OF_TRIANGLE", () => sthm(@polytope.thm("INSIDE_OF_TRIANGLE")))
   log.attempt("INTERIOR_OF_TRIANGLE", () => {
-    sthm(@polytope.interior_of_triangle())
+    sthm(@polytope.thm("INTERIOR_OF_TRIANGLE"))
   })
   log.attempt("POLYHEDRON_RIDGE_TWO_FACETS", () => {
-    sthm(@polytope.polyhedron_ridge_two_facets())
+    sthm(@polytope.thm("POLYHEDRON_RIDGE_TWO_FACETS"))
   })
   log.attempt("POLYTOPE_VERTEX_LOWER_BOUND", () => {
-    sthm(@polytope.polytope_vertex_lower_bound())
+    sthm(@polytope.thm("POLYTOPE_VERTEX_LOWER_BOUND"))
   })
   log.attempt("POLYTOPE_FACET_LOWER_BOUND", () => {
-    sthm(@polytope.polytope_facet_lower_bound())
+    sthm(@polytope.thm("POLYTOPE_FACET_LOWER_BOUND"))
   })
-  log.attempt("simplex", () => sthm(@polytope.simplex()))
+  log.attempt("simplex", () => sthm(@polytope.thm("simplex")))
   log.attempt("SIMPLEX_TRANSLATION_EQ", () => {
-    sthm(@polytope.simplex_translation_eq())
+    sthm(@polytope.thm("SIMPLEX_TRANSLATION_EQ"))
   })
   log.attempt("SIMPLEX_LINEAR_IMAGE_EQ", () => {
-    sthm(@polytope.simplex_linear_image_eq())
+    sthm(@polytope.thm("SIMPLEX_LINEAR_IMAGE_EQ"))
   })
-  log.attempt("SIMPLEX", () => sthm(@polytope.simplex_v1()))
-  log.attempt("SIMPLEX_CONVEX_HULL", () => sthm(@polytope.simplex_convex_hull()))
+  log.attempt("SIMPLEX", () => sthm(@polytope.thm("SIMPLEX")))
+  log.attempt("SIMPLEX_CONVEX_HULL", () => sthm(@polytope.thm("SIMPLEX_CONVEX_HULL")))
   log.attempt("SIMPLEX_IMP_POLYTOPE", () => {
-    sthm(@polytope.simplex_imp_polytope())
+    sthm(@polytope.thm("SIMPLEX_IMP_POLYTOPE"))
   })
   log.attempt("SIMPLEX_IMP_POLYHEDRON", () => {
-    sthm(@polytope.simplex_imp_polyhedron())
+    sthm(@polytope.thm("SIMPLEX_IMP_POLYHEDRON"))
   })
-  log.attempt("SIMPLEX_IMP_CONVEX", () => sthm(@polytope.simplex_imp_convex()))
-  log.attempt("SIMPLEX_IMP_COMPACT", () => sthm(@polytope.simplex_imp_compact()))
-  log.attempt("SIMPLEX_IMP_CLOSED", () => sthm(@polytope.simplex_imp_closed()))
-  log.attempt("SIMPLEX_DIM_GE", () => sthm(@polytope.simplex_dim_ge()))
-  log.attempt("SIMPLEX_EMPTY", () => sthm(@polytope.simplex_empty()))
-  log.attempt("SIMPLEX_MINUS_1", () => sthm(@polytope.simplex_minus_1()))
-  log.attempt("AFF_DIM_SIMPLEX", () => sthm(@polytope.aff_dim_simplex()))
+  log.attempt("SIMPLEX_IMP_CONVEX", () => sthm(@polytope.thm("SIMPLEX_IMP_CONVEX")))
+  log.attempt("SIMPLEX_IMP_COMPACT", () => sthm(@polytope.thm("SIMPLEX_IMP_COMPACT")))
+  log.attempt("SIMPLEX_IMP_CLOSED", () => sthm(@polytope.thm("SIMPLEX_IMP_CLOSED")))
+  log.attempt("SIMPLEX_DIM_GE", () => sthm(@polytope.thm("SIMPLEX_DIM_GE")))
+  log.attempt("SIMPLEX_EMPTY", () => sthm(@polytope.thm("SIMPLEX_EMPTY")))
+  log.attempt("SIMPLEX_MINUS_1", () => sthm(@polytope.thm("SIMPLEX_MINUS_1")))
+  log.attempt("AFF_DIM_SIMPLEX", () => sthm(@polytope.thm("AFF_DIM_SIMPLEX")))
   log.attempt("SIMPLEX_EXTREME_POINTS", () => {
-    sthm(@polytope.simplex_extreme_points())
+    sthm(@polytope.thm("SIMPLEX_EXTREME_POINTS"))
   })
   log.attempt("SIMPLEX_FACE_OF_SIMPLEX", () => {
-    sthm(@polytope.simplex_face_of_simplex())
+    sthm(@polytope.thm("SIMPLEX_FACE_OF_SIMPLEX"))
   })
   log.attempt("FACE_OF_SIMPLEX_SUBSET", () => {
-    sthm(@polytope.face_of_simplex_subset())
+    sthm(@polytope.thm("FACE_OF_SIMPLEX_SUBSET"))
   })
   log.attempt("SUBSET_FACE_OF_SIMPLEX", () => {
-    sthm(@polytope.subset_face_of_simplex())
+    sthm(@polytope.thm("SUBSET_FACE_OF_SIMPLEX"))
   })
-  log.attempt("FACES_OF_SIMPLEX", () => sthm(@polytope.faces_of_simplex()))
+  log.attempt("FACES_OF_SIMPLEX", () => sthm(@polytope.thm("FACES_OF_SIMPLEX")))
   log.attempt("HAS_SIZE_FACES_OF_SIMPLEX", () => {
-    sthm(@polytope.has_size_faces_of_simplex())
+    sthm(@polytope.thm("HAS_SIZE_FACES_OF_SIMPLEX"))
   })
   log.attempt("FINITE_FACES_OF_SIMPLEX", () => {
-    sthm(@polytope.finite_faces_of_simplex())
+    sthm(@polytope.thm("FINITE_FACES_OF_SIMPLEX"))
   })
   log.attempt("CARD_FACES_OF_SIMPLEX", () => {
-    sthm(@polytope.card_faces_of_simplex())
+    sthm(@polytope.thm("CARD_FACES_OF_SIMPLEX"))
   })
-  log.attempt("CHOOSE_SIMPLEX", () => sthm(@polytope.choose_simplex()))
+  log.attempt("CHOOSE_SIMPLEX", () => sthm(@polytope.thm("CHOOSE_SIMPLEX")))
   log.attempt("CHOOSE_SURROUNDING_SIMPLEX", () => {
-    sthm(@polytope.choose_surrounding_simplex())
+    sthm(@polytope.thm("CHOOSE_SURROUNDING_SIMPLEX"))
   })
   log.attempt("CHOOSE_SURROUNDING_SIMPLEX_FULL", () => {
-    sthm(@polytope.choose_surrounding_simplex_full())
+    sthm(@polytope.thm("CHOOSE_SURROUNDING_SIMPLEX_FULL"))
   })
-  log.attempt("CHOOSE_POLYTOPE", () => sthm(@polytope.choose_polytope()))
-  log.attempt("SIMPLEX_SING", () => sthm(@polytope.simplex_sing()))
-  log.attempt("SIMPLEX_ZERO", () => sthm(@polytope.simplex_zero()))
+  log.attempt("CHOOSE_POLYTOPE", () => sthm(@polytope.thm("CHOOSE_POLYTOPE")))
+  log.attempt("SIMPLEX_SING", () => sthm(@polytope.thm("SIMPLEX_SING")))
+  log.attempt("SIMPLEX_ZERO", () => sthm(@polytope.thm("SIMPLEX_ZERO")))
   log.attempt("SIMPLEX_SEGMENT_CASES", () => {
-    sthm(@polytope.simplex_segment_cases())
+    sthm(@polytope.thm("SIMPLEX_SEGMENT_CASES"))
   })
-  log.attempt("SIMPLEX_SEGMENT", () => sthm(@polytope.simplex_segment()))
+  log.attempt("SIMPLEX_SEGMENT", () => sthm(@polytope.thm("SIMPLEX_SEGMENT")))
   log.attempt("POLYTOPE_LOWDIM_IMP_SIMPLEX", () => {
-    sthm(@polytope.polytope_lowdim_imp_simplex())
+    sthm(@polytope.thm("POLYTOPE_LOWDIM_IMP_SIMPLEX"))
   })
   log.attempt("SIMPLEX_INSERT_DIMPLUS1", () => {
-    sthm(@polytope.simplex_insert_dimplus1())
+    sthm(@polytope.thm("SIMPLEX_INSERT_DIMPLUS1"))
   })
-  log.attempt("SIMPLEX_INSERT", () => sthm(@polytope.simplex_insert()))
-  log.attempt("SIMPLEX_ALT", () => sthm(@polytope.simplex_alt()))
-  log.attempt("SIMPLEX_ALT1", () => sthm(@polytope.simplex_alt1()))
+  log.attempt("SIMPLEX_INSERT", () => sthm(@polytope.thm("SIMPLEX_INSERT")))
+  log.attempt("SIMPLEX_ALT", () => sthm(@polytope.thm("SIMPLEX_ALT")))
+  log.attempt("SIMPLEX_ALT1", () => sthm(@polytope.thm("SIMPLEX_ALT1")))
   log.attempt("SIMPLEX_0_NOT_IN_AFFINE_HULL", () => {
-    sthm(@polytope.simplex_0_not_in_affine_hull())
+    sthm(@polytope.thm("SIMPLEX_0_NOT_IN_AFFINE_HULL"))
   })
   log.attempt("SIMPLEX_EXTREME_POINTS_NONEMPTY", () => {
-    sthm(@polytope.simplex_extreme_points_nonempty())
+    sthm(@polytope.thm("SIMPLEX_EXTREME_POINTS_NONEMPTY"))
   })
-  log.attempt("simplicial_complex", () => sthm(@polytope.simplicial_complex()))
-  log.attempt("triangulation", () => sthm(@polytope.triangulation()))
+  log.attempt("simplicial_complex", () => sthm(@polytope.thm("simplicial_complex")))
+  log.attempt("triangulation", () => sthm(@polytope.thm("triangulation")))
   log.attempt("SIMPLICIAL_COMPLEX_TRANSLATION", () => {
-    sthm(@polytope.simplicial_complex_translation())
+    sthm(@polytope.thm("SIMPLICIAL_COMPLEX_TRANSLATION"))
   })
   log.attempt("SIMPLICIAL_COMPLEX_LINEAR_IMAGE", () => {
-    sthm(@polytope.simplicial_complex_linear_image())
+    sthm(@polytope.thm("SIMPLICIAL_COMPLEX_LINEAR_IMAGE"))
   })
   log.attempt("TRIANGULATION_TRANSLATION", () => {
-    sthm(@polytope.triangulation_translation())
+    sthm(@polytope.thm("TRIANGULATION_TRANSLATION"))
   })
   log.attempt("TRIANGULATION_LINEAR_IMAGE", () => {
-    sthm(@polytope.triangulation_linear_image())
+    sthm(@polytope.thm("TRIANGULATION_LINEAR_IMAGE"))
   })
   log.attempt("SIMPLICIAL_COMPLEX_IMP_TRIANGULATION", () => {
-    sthm(@polytope.simplicial_complex_imp_triangulation())
+    sthm(@polytope.thm("SIMPLICIAL_COMPLEX_IMP_TRIANGULATION"))
   })
   log.attempt("TRIANGULATION_SUBSET", () => {
-    sthm(@polytope.triangulation_subset())
+    sthm(@polytope.thm("TRIANGULATION_SUBSET"))
   })
-  log.attempt("TRIANGULATION_UNION", () => sthm(@polytope.triangulation_union()))
+  log.attempt("TRIANGULATION_UNION", () => sthm(@polytope.thm("TRIANGULATION_UNION")))
   log.attempt("TRIANGULATION_INTER_SIMPLEX", () => {
-    sthm(@polytope.triangulation_inter_simplex())
+    sthm(@polytope.thm("TRIANGULATION_INTER_SIMPLEX"))
   })
   log.attempt("TRIANGULATION_SIMPLICIAL_COMPLEX", () => {
-    sthm(@polytope.triangulation_simplicial_complex())
+    sthm(@polytope.thm("TRIANGULATION_SIMPLICIAL_COMPLEX"))
   })
   log.attempt("TRIANGULATION_SIMPLEX_FACES", () => {
-    sthm(@polytope.triangulation_simplex_faces())
+    sthm(@polytope.thm("TRIANGULATION_SIMPLEX_FACES"))
   })
   log.attempt("TRIANGULATION_SIMPLEX_FACETS", () => {
-    sthm(@polytope.triangulation_simplex_facets())
+    sthm(@polytope.thm("TRIANGULATION_SIMPLEX_FACETS"))
   })
   log.attempt("CELL_COMPLEX_DISJOINT_RELATIVE_INTERIORS", () => {
-    sthm(@polytope.cell_complex_disjoint_relative_interiors())
+    sthm(@polytope.thm("CELL_COMPLEX_DISJOINT_RELATIVE_INTERIORS"))
   })
   log.attempt("TRIANGULATION_DISJOINT_RELATIVE_INTERIORS", () => {
-    sthm(@polytope.triangulation_disjoint_relative_interiors())
+    sthm(@polytope.thm("TRIANGULATION_DISJOINT_RELATIVE_INTERIORS"))
   })
   log.attempt("SIMPLICIAL_COMPLEX_DISJOINT_RELATIVE_INTERIORS", () => {
-    sthm(@polytope.simplicial_complex_disjoint_relative_interiors())
+    sthm(@polytope.thm("SIMPLICIAL_COMPLEX_DISJOINT_RELATIVE_INTERIORS"))
   })
   log.attempt("NOT_IN_AFFINE_HULL_SURFACE_TRIANGULATION", () => {
-    sthm(@polytope.not_in_affine_hull_surface_triangulation())
+    sthm(@polytope.thm("NOT_IN_AFFINE_HULL_SURFACE_TRIANGULATION"))
   })
   log.attempt("TRIANGULATION_SUBFACES", () => {
-    sthm(@polytope.triangulation_subfaces())
+    sthm(@polytope.thm("TRIANGULATION_SUBFACES"))
   })
   log.attempt("CELL_COMPLEX_SUBDIVISION_EXISTS", () => {
-    sthm(@polytope.cell_complex_subdivision_exists())
+    sthm(@polytope.thm("CELL_COMPLEX_SUBDIVISION_EXISTS"))
   })
   log.attempt("SIMPLICIAL_SUBDIVISION_OF_CELL_COMPLEX_LOWDIM", () => {
-    sthm(@polytope.simplicial_subdivision_of_cell_complex_lowdim())
+    sthm(@polytope.thm("SIMPLICIAL_SUBDIVISION_OF_CELL_COMPLEX_LOWDIM"))
   })
   log.attempt("SIMPLICIAL_SUBDIVISION_OF_CELL_COMPLEX", () => {
-    sthm(@polytope.simplicial_subdivision_of_cell_complex())
+    sthm(@polytope.thm("SIMPLICIAL_SUBDIVISION_OF_CELL_COMPLEX"))
   })
   log.attempt("FINE_SIMPLICIAL_SUBDIVISION_OF_CELL_COMPLEX", () => {
-    sthm(@polytope.fine_simplicial_subdivision_of_cell_complex())
+    sthm(@polytope.thm("FINE_SIMPLICIAL_SUBDIVISION_OF_CELL_COMPLEX"))
   })
   log.attempt("REGULAR_CLOSED_UNIONS_FAT_CELLS_UNIV", () => {
-    sthm(@polytope.regular_closed_unions_fat_cells_univ())
+    sthm(@polytope.thm("REGULAR_CLOSED_UNIONS_FAT_CELLS_UNIV"))
   })
   log.attempt("CONVEX_UNIONS_FULLDIM_CELLS", () => {
-    sthm(@polytope.convex_unions_fulldim_cells())
+    sthm(@polytope.thm("CONVEX_UNIONS_FULLDIM_CELLS"))
   })
   log.attempt("TRIANGULAR_SUBDIVISION_OF_CELL_COMPLEX", () => {
-    sthm(@polytope.triangular_subdivision_of_cell_complex())
+    sthm(@polytope.thm("TRIANGULAR_SUBDIVISION_OF_CELL_COMPLEX"))
   })
   log.attempt("FINE_TRIANGULAR_SUBDIVISION_OF_CELL_COMPLEX", () => {
-    sthm(@polytope.fine_triangular_subdivision_of_cell_complex())
+    sthm(@polytope.thm("FINE_TRIANGULAR_SUBDIVISION_OF_CELL_COMPLEX"))
   })
   // END generated theorem list
   let _ = @term_syntax.parse_term

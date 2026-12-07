@@ -4,15 +4,15 @@
 let thm_store : @theory.Store = @theory.store("EC/projective")
 
 ///|
-/// projective_point
-fn step_1() -> Unit raise {
-  thm_store.set("projective_point", @define.define_(@term_syntax.parse_term("(projective_point : (Ring[_], (_, _, _)) -> Bool)((f : Ring[_]), ((x : _), (y : _), (z : _))) == (IN(x, ring_carrier(f)) && IN(y, ring_carrier(f)) && IN(z, ring_carrier(f)))")))
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
 }
 
 ///|
-/// `projective_point`
-pub fn projective_point() -> @kernel.Thm {
-  thm_store.get("projective_point")
+/// projective_point
+fn step_1() -> Unit raise {
+  thm_store.set("projective_point", @define.define_(@term_syntax.parse_term("(projective_point : (Ring[_], (_, _, _)) -> Bool)((f : Ring[_]), ((x : _), (y : _), (z : _))) == (IN(x, ring_carrier(f)) && IN(y, ring_carrier(f)) && IN(z, ring_carrier(f)))")))
 }
 
 ///|
@@ -22,21 +22,9 @@ fn step_2() -> Unit raise {
 }
 
 ///|
-/// `projective_curve`
-pub fn projective_curve() -> @kernel.Thm {
-  thm_store.get("projective_curve")
-}
-
-///|
 /// weierstrass_of_projective
 fn step_3() -> Unit raise {
   thm_store.set("weierstrass_of_projective", @define.define_(@term_syntax.parse_term("(weierstrass_of_projective : (Ring[A], (A, A, A)) -> Option[(A, A)])((f : Ring[A]), ((x : A), (y : A), (z : A))) == (if z == ring_0(f) { NONE } else { SOME((ring_div(f, x, z), ring_div(f, y, z))) })")))
-}
-
-///|
-/// `weierstrass_of_projective`
-pub fn weierstrass_of_projective() -> @kernel.Thm {
-  thm_store.get("weierstrass_of_projective")
 }
 
 ///|
@@ -46,21 +34,9 @@ fn step_4() -> Unit raise {
 }
 
 ///|
-/// `projective_of_weierstrass`
-pub fn projective_of_weierstrass() -> @kernel.Thm {
-  thm_store.get("projective_of_weierstrass")
-}
-
-///|
 /// projective_eq
 fn step_5() -> Unit raise {
   thm_store.set("projective_eq", @define.define_(@term_syntax.parse_term("(projective_eq : (Ring[A], (A, A, A), (A, A, A)) -> Bool)((f : Ring[A]), ((x : A), (y : A), (z : A)), ((x' : A), (y' : A), (z' : A))) == ((z == ring_0(f)) == (z' == ring_0(f)) && ring_mul(f, x, z') == ring_mul(f, x', z) && ring_mul(f, y, z') == ring_mul(f, y', z))")))
-}
-
-///|
-/// `projective_eq`
-pub fn projective_eq() -> @kernel.Thm {
-  thm_store.get("projective_eq")
 }
 
 ///|
@@ -70,21 +46,9 @@ fn step_6() -> Unit raise {
 }
 
 ///|
-/// `projective_0`
-pub fn projective_0() -> @kernel.Thm {
-  thm_store.get("projective_0")
-}
-
-///|
 /// projective_neg
 fn step_7() -> Unit raise {
   thm_store.set("projective_neg", @pair.new_definition(@term_syntax.parse_term("(projective_neg : ((Ring[A], A, A), (A, A, A)) -> (A, A, A))(((f : Ring[A]), (a : A), (b : A)), ((x : A), (y : A), (z : A))) == (x, ring_neg(f, y), z)")))
-}
-
-///|
-/// `projective_neg`
-pub fn projective_neg() -> @kernel.Thm {
-  thm_store.get("projective_neg")
 }
 
 ///|
@@ -94,90 +58,54 @@ fn step_8() -> Unit raise {
 }
 
 ///|
-/// `projective_add`
-pub fn projective_add() -> @kernel.Thm {
-  thm_store.get("projective_add")
-}
-
-///|
 /// PROJECTIVE_CURVE_IMP_POINT
 fn step_9() -> Unit raise {
-  let t1 = @simp.simp_tac(@list.List([projective_curve(), projective_point()]))
-  let t2 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@ind_types.forall_option_thm(), @pair.forall_pair_thm()])), t1)
+  let t1 = @simp.simp_tac(@list.List([thm_store.get("projective_curve"), thm_store.get("projective_point")]))
+  let t2 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@ind_types.thm("FORALL_OPTION_THM"), @pair.thm("FORALL_PAIR_THM")])), t1)
   thm_store.set("PROJECTIVE_CURVE_IMP_POINT", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[_], ∀ a : _, ∀ b : _, ∀ p : (_, _, _), projective_curve((f, a, b), p) → projective_point(f, p)"), t2))
-}
-
-///|
-/// `PROJECTIVE_CURVE_IMP_POINT`
-pub fn projective_curve_imp_point() -> @kernel.Thm {
-  thm_store.get("PROJECTIVE_CURVE_IMP_POINT")
 }
 
 ///|
 /// PROJECTIVE_OF_WEIERSTRASS_POINT_EQ
 fn step_10() -> Unit raise {
-  let t4 = @simp.simp_tac(@list.List([projective_point(), @ringtheory.ring_0_v1(), @ringtheory.ring_1_v1()]))
-  let t3 = @simp.rewrite_tac(@list.List([@weierstrass.weierstrass_point(), projective_of_weierstrass()]))
-  let t5 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@ind_types.forall_option_thm(), @pair.forall_pair_thm()])), t3), t4)
+  let t4 = @simp.simp_tac(@list.List([thm_store.get("projective_point"), @ringtheory.thm("RING_0"), @ringtheory.thm("RING_1")]))
+  let t3 = @simp.rewrite_tac(@list.List([@weierstrass.thm("weierstrass_point"), thm_store.get("projective_of_weierstrass")]))
+  let t5 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@ind_types.thm("FORALL_OPTION_THM"), @pair.thm("FORALL_PAIR_THM")])), t3), t4)
   thm_store.set("PROJECTIVE_OF_WEIERSTRASS_POINT_EQ", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ p : Option[(A, A)], projective_point(f, projective_of_weierstrass(f, p)) == weierstrass_point(f, p)"), t5))
-}
-
-///|
-/// `PROJECTIVE_OF_WEIERSTRASS_POINT_EQ`
-pub fn projective_of_weierstrass_point_eq() -> @kernel.Thm {
-  thm_store.get("PROJECTIVE_OF_WEIERSTRASS_POINT_EQ")
 }
 
 ///|
 /// PROJECTIVE_OF_WEIERSTRASS_POINT
 fn step_11() -> Unit raise {
-  let t6 = @simp.rewrite_tac(@list.List([projective_of_weierstrass_point_eq()]))
+  let t6 = @simp.rewrite_tac(@list.List([thm_store.get("PROJECTIVE_OF_WEIERSTRASS_POINT_EQ")]))
   thm_store.set("PROJECTIVE_OF_WEIERSTRASS_POINT", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ p : Option[(A, A)], weierstrass_point(f, p) → projective_point(f, projective_of_weierstrass(f, p))"), t6))
-}
-
-///|
-/// `PROJECTIVE_OF_WEIERSTRASS_POINT`
-pub fn projective_of_weierstrass_point() -> @kernel.Thm {
-  thm_store.get("PROJECTIVE_OF_WEIERSTRASS_POINT")
 }
 
 ///|
 /// WEIERSTRASS_OF_PROJECTIVE_POINT
 fn step_12() -> Unit raise {
-  let t8 = @simp.asm_simp_tac(@list.List([@weierstrass.weierstrass_point(), @ringtheory.ring_div_v1()]))
+  let t8 = @simp.asm_simp_tac(@list.List([@weierstrass.thm("weierstrass_point"), @ringtheory.thm("RING_DIV")]))
   let t7 = @tactics.repeat_tac(@tactics.gen_tac)
-  let t9 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([@pair.forall_pair_thm(), weierstrass_of_projective(), projective_point()])), t7), @class.cond_cases_tac), t8)
+  let t9 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([@pair.thm("FORALL_PAIR_THM"), thm_store.get("weierstrass_of_projective"), thm_store.get("projective_point")])), t7), @class.cond_cases_tac), t8)
   thm_store.set("WEIERSTRASS_OF_PROJECTIVE_POINT", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ p : (A, A, A), projective_point(f, p) → weierstrass_point(f, weierstrass_of_projective(f, p))"), t9))
-}
-
-///|
-/// `WEIERSTRASS_OF_PROJECTIVE_POINT`
-pub fn weierstrass_of_projective_point() -> @kernel.Thm {
-  thm_store.get("WEIERSTRASS_OF_PROJECTIVE_POINT")
 }
 
 ///|
 /// PROJECTIVE_OF_WEIERSTRASS_EQ
 fn step_13() -> Unit raise {
-  let t11 = @simp.simp_tac(@list.List([@pair.pair_eq()]))
-  let t10 = @simp.rewrite_tac(@list.List([projective_of_weierstrass(), @ind_types.option_distinct(), @ind_types.option_inj()]))
-  let t12 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@ind_types.forall_option_thm(), @pair.forall_pair_thm(), @ringtheory.field()])), t10), t11)
+  let t11 = @simp.simp_tac(@list.List([@pair.thm("PAIR_EQ")]))
+  let t10 = @simp.rewrite_tac(@list.List([thm_store.get("projective_of_weierstrass"), @ind_types.thm("option_DISTINCT"), @ind_types.thm("option_INJ")]))
+  let t12 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@ind_types.thm("FORALL_OPTION_THM"), @pair.thm("FORALL_PAIR_THM"), @ringtheory.thm("field")])), t10), t11)
   thm_store.set("PROJECTIVE_OF_WEIERSTRASS_EQ", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ p : Option[(A, A)], ∀ q : Option[(A, A)], field(f) → (projective_of_weierstrass(f, p) == projective_of_weierstrass(f, q)) == (p == q)"), t12))
-}
-
-///|
-/// `PROJECTIVE_OF_WEIERSTRASS_EQ`
-pub fn projective_of_weierstrass_eq() -> @kernel.Thm {
-  thm_store.get("PROJECTIVE_OF_WEIERSTRASS_EQ")
 }
 
 ///|
 /// WEIERSTRASS_OF_PROJECTIVE_EQ
 fn step_14() -> Unit raise {
-  let t29 = @simp.asm_simp_tac(@list.List([@ringtheory.ring_inv_v1(), @ringtheory.field_imp_integral_domain()]))
-  let t24 = @simp.asm_rewrite_tac(@list.List([@ringtheory.ring_div()]))
-  let t20 = @simp.rewrite_rule(@list.List([@theorems.conj_assoc()]))(@ringtheory.field_mul_linv())
-  let t21 = @drule.match_mp(@simp.once_rewrite_rule(@list.List([@theorems.imp_conj_alt()]))(t20))
+  let t29 = @simp.asm_simp_tac(@list.List([@ringtheory.thm("RING_INV"), @ringtheory.thm("FIELD_IMP_INTEGRAL_DOMAIN")]))
+  let t24 = @simp.asm_rewrite_tac(@list.List([@ringtheory.thm("ring_div")]))
+  let t20 = @simp.rewrite_rule(@list.List([@theorems.thm("CONJ_ASSOC")]))(@ringtheory.thm("FIELD_MUL_LINV"))
+  let t21 = @drule.match_mp(@simp.once_rewrite_rule(@list.List([@theorems.thm("IMP_CONJ_ALT")]))(t20))
   let t23 = @tactics.repeat_tac(@tactics.first_x_assum(fn(x22 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     (fn(x17 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
       let s18 = @tactics.mp_tac(x17)
@@ -186,11 +114,11 @@ fn step_14() -> Unit raise {
       }
     })(t21(x22))
   }))
-  let t16 = @simp.asm_simp_tac(@list.List([@ringtheory.ring_mul_rzero(), @pair.pair_eq()]))
-  let t15 = @tactics.repeat_tac(@tactics.then_tac(@class.cond_cases_tac, @simp.asm_rewrite_tac(@list.List([@ind_types.option_inj(), @ind_types.option_distinct()]))))
+  let t16 = @simp.asm_simp_tac(@list.List([@ringtheory.thm("RING_MUL_RZERO"), @pair.thm("PAIR_EQ")]))
+  let t15 = @tactics.repeat_tac(@tactics.then_tac(@class.cond_cases_tac, @simp.asm_rewrite_tac(@list.List([@ind_types.thm("option_INJ"), @ind_types.thm("option_DISTINCT")]))))
   let t14 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t13 = @simp.rewrite_tac(@list.List([weierstrass_of_projective(), projective_eq()]))
-  let t30 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@pair.forall_pair_thm(), projective_point()])), t13), t14), t15), t16), t23), t24), fn(x28 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
+  let t13 = @simp.rewrite_tac(@list.List([thm_store.get("weierstrass_of_projective"), thm_store.get("projective_eq")]))
+  let t30 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@pair.thm("FORALL_PAIR_THM"), thm_store.get("projective_point")])), t13), t14), t15), t16), t23), t24), fn(x28 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
     (fn(x27 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
       (fn(x25 : @kernel.Term) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
         @tactics.match_mp_tac(@ringtheory.integral_domain_rule(x25))
@@ -203,42 +131,24 @@ fn step_14() -> Unit raise {
 }
 
 ///|
-/// `WEIERSTRASS_OF_PROJECTIVE_EQ`
-pub fn weierstrass_of_projective_eq() -> @kernel.Thm {
-  thm_store.get("WEIERSTRASS_OF_PROJECTIVE_EQ")
-}
-
-///|
 /// WEIERSTRASS_OF_PROJECTIVE_OF_WEIERSTRASS
 fn step_15() -> Unit raise {
-  let t31 = @simp.simp_tac(@list.List([weierstrass_of_projective(), projective_of_weierstrass(), @weierstrass.weierstrass_point(), @ringtheory.ring_div_1()]))
-  let t32 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@ind_types.forall_option_thm(), @pair.forall_pair_thm(), @ringtheory.field()])), t31)
+  let t31 = @simp.simp_tac(@list.List([thm_store.get("weierstrass_of_projective"), thm_store.get("projective_of_weierstrass"), @weierstrass.thm("weierstrass_point"), @ringtheory.thm("RING_DIV_1")]))
+  let t32 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@ind_types.thm("FORALL_OPTION_THM"), @pair.thm("FORALL_PAIR_THM"), @ringtheory.thm("field")])), t31)
   thm_store.set("WEIERSTRASS_OF_PROJECTIVE_OF_WEIERSTRASS", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ p : Option[(A, A)], field(f) && weierstrass_point(f, p) → weierstrass_of_projective(f, projective_of_weierstrass(f, p)) == p"), t32))
-}
-
-///|
-/// `WEIERSTRASS_OF_PROJECTIVE_OF_WEIERSTRASS`
-pub fn weierstrass_of_projective_of_weierstrass() -> @kernel.Thm {
-  thm_store.get("WEIERSTRASS_OF_PROJECTIVE_OF_WEIERSTRASS")
 }
 
 ///|
 /// PROJECTIVE_OF_WEIERSTRASS_OF_PROJECTIVE
 fn step_16() -> Unit raise {
-  let t33 = @simp.simp_tac(@list.List([@equal.gsym(weierstrass_of_projective_eq()), weierstrass_of_projective_of_weierstrass(), projective_of_weierstrass_point_eq(), weierstrass_of_projective_point()]))
+  let t33 = @simp.simp_tac(@list.List([@equal.gsym(thm_store.get("WEIERSTRASS_OF_PROJECTIVE_EQ")), thm_store.get("WEIERSTRASS_OF_PROJECTIVE_OF_WEIERSTRASS"), thm_store.get("PROJECTIVE_OF_WEIERSTRASS_POINT_EQ"), thm_store.get("WEIERSTRASS_OF_PROJECTIVE_POINT")]))
   thm_store.set("PROJECTIVE_OF_WEIERSTRASS_OF_PROJECTIVE", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ p : (A, A, A), field(f) && projective_point(f, p) → projective_eq(f, projective_of_weierstrass(f, weierstrass_of_projective(f, p)), p)"), t33))
-}
-
-///|
-/// `PROJECTIVE_OF_WEIERSTRASS_OF_PROJECTIVE`
-pub fn projective_of_weierstrass_of_projective() -> @kernel.Thm {
-  thm_store.get("PROJECTIVE_OF_WEIERSTRASS_OF_PROJECTIVE")
 }
 
 ///|
 /// PROJECTIVE_OF_WEIERSTRASS_CURVE_EQ
 fn step_17() -> Unit raise {
-  let t46 = @simp.asm_simp_tac(@list.List([@ringtheory.field_imp_integral_domain()]))
+  let t46 = @simp.asm_simp_tac(@list.List([@ringtheory.thm("FIELD_IMP_INTEGRAL_DOMAIN")]))
   let t41 = @tactics.repeat_tac(@tactics.first_x_assum(fn(x40 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     (fn(x37 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
       let s38 = @tactics.mp_tac(x37)
@@ -248,9 +158,9 @@ fn step_17() -> Unit raise {
     })(@equal.sym(x40))
   }))
   let t36 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t35 = @simp.simp_tac(@list.List([projective_curve(), @ringtheory.ring_0_v1(), @ringtheory.ring_1_v1()]))
-  let t34 = @simp.rewrite_tac(@list.List([@weierstrass.weierstrass_curve(), projective_of_weierstrass()]))
-  let t47 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@ind_types.forall_option_thm(), @pair.forall_pair_thm(), @weierstrass.weierstrass_point()])), t34), t35), t36), t41), fn(x45 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
+  let t35 = @simp.simp_tac(@list.List([thm_store.get("projective_curve"), @ringtheory.thm("RING_0"), @ringtheory.thm("RING_1")]))
+  let t34 = @simp.rewrite_tac(@list.List([@weierstrass.thm("weierstrass_curve"), thm_store.get("projective_of_weierstrass")]))
+  let t47 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@ind_types.thm("FORALL_OPTION_THM"), @pair.thm("FORALL_PAIR_THM"), @weierstrass.thm("weierstrass_point")])), t34), t35), t36), t41), fn(x45 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
     (fn(x44 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
       (fn(x42 : @kernel.Term) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
         @tactics.match_mp_tac(@ringtheory.integral_domain_rule(x42))
@@ -263,31 +173,19 @@ fn step_17() -> Unit raise {
 }
 
 ///|
-/// `PROJECTIVE_OF_WEIERSTRASS_CURVE_EQ`
-pub fn projective_of_weierstrass_curve_eq() -> @kernel.Thm {
-  thm_store.get("PROJECTIVE_OF_WEIERSTRASS_CURVE_EQ")
-}
-
-///|
 /// PROJECTIVE_OF_WEIERSTRASS_CURVE
 fn step_18() -> Unit raise {
-  let t48 = @meson.meson_tac(@list.List([projective_of_weierstrass_curve_eq(), @weierstrass.weierstrass_curve_imp_point()]))
+  let t48 = @meson.meson_tac(@list.List([thm_store.get("PROJECTIVE_OF_WEIERSTRASS_CURVE_EQ"), @weierstrass.thm("WEIERSTRASS_CURVE_IMP_POINT")]))
   thm_store.set("PROJECTIVE_OF_WEIERSTRASS_CURVE", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ p : Option[(A, A)], field(f) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && weierstrass_curve((f, a, b), p) → projective_curve((f, a, b), projective_of_weierstrass(f, p))"), t48))
-}
-
-///|
-/// `PROJECTIVE_OF_WEIERSTRASS_CURVE`
-pub fn projective_of_weierstrass_curve() -> @kernel.Thm {
-  thm_store.get("PROJECTIVE_OF_WEIERSTRASS_CURVE")
 }
 
 ///|
 /// WEIERSTRASS_OF_PROJECTIVE_CURVE
 fn step_19() -> Unit raise {
-  let t68 = @simp.asm_simp_tac(@list.List([@ringtheory.ring_inv_v1(), @ringtheory.field_imp_integral_domain()]))
-  let t63 = @simp.asm_rewrite_tac(@list.List([@ringtheory.ring_div()]))
-  let t59 = @simp.rewrite_rule(@list.List([@theorems.conj_assoc()]))(@ringtheory.field_mul_linv())
-  let t60 = @drule.match_mp(@simp.once_rewrite_rule(@list.List([@theorems.imp_conj_alt()]))(t59))
+  let t68 = @simp.asm_simp_tac(@list.List([@ringtheory.thm("RING_INV"), @ringtheory.thm("FIELD_IMP_INTEGRAL_DOMAIN")]))
+  let t63 = @simp.asm_rewrite_tac(@list.List([@ringtheory.thm("ring_div")]))
+  let t59 = @simp.rewrite_rule(@list.List([@theorems.thm("CONJ_ASSOC")]))(@ringtheory.thm("FIELD_MUL_LINV"))
+  let t60 = @drule.match_mp(@simp.once_rewrite_rule(@list.List([@theorems.thm("IMP_CONJ_ALT")]))(t59))
   let t62 = @tactics.repeat_tac(@tactics.first_x_assum(fn(x61 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     (fn(x56 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
       let s57 = @tactics.mp_tac(x56)
@@ -304,9 +202,9 @@ fn step_19() -> Unit raise {
       }
     })(@equal.sym(x54))
   }))
-  let t50 = @simp.asm_simp_tac(@list.List([@weierstrass.weierstrass_curve(), @ringtheory.ring_div_v1()]))
+  let t50 = @simp.asm_simp_tac(@list.List([@weierstrass.thm("weierstrass_curve"), @ringtheory.thm("RING_DIV")]))
   let t49 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t69 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([@pair.forall_pair_thm(), weierstrass_of_projective(), projective_curve()])), t49), @class.cond_cases_tac), t50), t55), t62), t63), fn(x67 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
+  let t69 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([@pair.thm("FORALL_PAIR_THM"), thm_store.get("weierstrass_of_projective"), thm_store.get("projective_curve")])), t49), @class.cond_cases_tac), t50), t55), t62), t63), fn(x67 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
     (fn(x66 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
       (fn(x64 : @kernel.Term) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
         @tactics.match_mp_tac(@ringtheory.integral_domain_rule(x64))
@@ -319,15 +217,9 @@ fn step_19() -> Unit raise {
 }
 
 ///|
-/// `WEIERSTRASS_OF_PROJECTIVE_CURVE`
-pub fn weierstrass_of_projective_curve() -> @kernel.Thm {
-  thm_store.get("WEIERSTRASS_OF_PROJECTIVE_CURVE")
-}
-
-///|
 /// PROJECTIVE_POINT_NEG
 fn step_20() -> Unit raise {
-  let t81 = @simp.asm_simp_tac(@list.List([@ringtheory.field_imp_integral_domain()]))
+  let t81 = @simp.asm_simp_tac(@list.List([@ringtheory.thm("FIELD_IMP_INTEGRAL_DOMAIN")]))
   let t76 = @tactics.repeat_tac(@tactics.first_x_assum(fn(x75 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     (fn(x72 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
       let s73 = @tactics.mp_tac(x72)
@@ -338,7 +230,7 @@ fn step_20() -> Unit raise {
   }))
   let t71 = @tactics.try_tac(@ringtheory.ring_carrier_tac)
   let t70 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t82 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@pair.forall_pair_thm(), projective_neg(), projective_point()])), t70), t71), t76), fn(x80 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
+  let t82 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@pair.thm("FORALL_PAIR_THM"), thm_store.get("projective_neg"), thm_store.get("projective_point")])), t70), t71), t76), fn(x80 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
     (fn(x79 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
       (fn(x77 : @kernel.Term) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
         @tactics.match_mp_tac(@ringtheory.integral_domain_rule(x77))
@@ -351,15 +243,9 @@ fn step_20() -> Unit raise {
 }
 
 ///|
-/// `PROJECTIVE_POINT_NEG`
-pub fn projective_point_neg() -> @kernel.Thm {
-  thm_store.get("PROJECTIVE_POINT_NEG")
-}
-
-///|
 /// PROJECTIVE_CURVE_NEG
 fn step_21() -> Unit raise {
-  let t94 = @simp.asm_simp_tac(@list.List([@ringtheory.field_imp_integral_domain()]))
+  let t94 = @simp.asm_simp_tac(@list.List([@ringtheory.thm("FIELD_IMP_INTEGRAL_DOMAIN")]))
   let t89 = @tactics.repeat_tac(@tactics.first_x_assum(fn(x88 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     (fn(x85 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
       let s86 = @tactics.mp_tac(x85)
@@ -370,7 +256,7 @@ fn step_21() -> Unit raise {
   }))
   let t84 = @tactics.try_tac(@ringtheory.ring_carrier_tac)
   let t83 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t95 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@pair.forall_pair_thm(), projective_neg(), projective_curve()])), t83), t84), t89), fn(x93 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
+  let t95 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@pair.thm("FORALL_PAIR_THM"), thm_store.get("projective_neg"), thm_store.get("projective_curve")])), t83), t84), t89), fn(x93 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
     (fn(x92 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
       (fn(x90 : @kernel.Term) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
         @tactics.match_mp_tac(@ringtheory.integral_domain_rule(x90))
@@ -383,31 +269,19 @@ fn step_21() -> Unit raise {
 }
 
 ///|
-/// `PROJECTIVE_CURVE_NEG`
-pub fn projective_curve_neg() -> @kernel.Thm {
-  thm_store.get("PROJECTIVE_CURVE_NEG")
-}
-
-///|
 /// WEIERSTRASS_OF_PROJECTIVE_NEG
 fn step_22() -> Unit raise {
-  let t97 = @simp.asm_rewrite_tac(@list.List([@weierstrass.weierstrass_neg(), @ind_types.option_inj(), @pair.pair_eq()]))
+  let t97 = @simp.asm_rewrite_tac(@list.List([@weierstrass.thm("weierstrass_neg"), @ind_types.thm("option_INJ"), @pair.thm("PAIR_EQ")]))
   let t96 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t98 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@pair.forall_pair_thm(), projective_neg(), weierstrass_of_projective(), projective_point()])), t96), @class.cond_cases_tac), t97), @ringtheory.field_tac)
+  let t98 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@pair.thm("FORALL_PAIR_THM"), thm_store.get("projective_neg"), thm_store.get("weierstrass_of_projective"), thm_store.get("projective_point")])), t96), @class.cond_cases_tac), t97), @ringtheory.field_tac)
   thm_store.set("WEIERSTRASS_OF_PROJECTIVE_NEG", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ p : (A, A, A), field(f) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && projective_point(f, p) → weierstrass_of_projective(f, projective_neg((f, a, b), p)) == weierstrass_neg((f, a, b), weierstrass_of_projective(f, p))"), t98))
-}
-
-///|
-/// `WEIERSTRASS_OF_PROJECTIVE_NEG`
-pub fn weierstrass_of_projective_neg() -> @kernel.Thm {
-  thm_store.get("WEIERSTRASS_OF_PROJECTIVE_NEG")
 }
 
 ///|
 /// PROJECTIVE_EQ_NEG
 fn step_23() -> Unit raise {
-  let t107 = @simp.asm_simp_tac(@list.List([weierstrass_of_projective_neg()]))
-  let t106 = @simp.asm_simp_tac(@list.List([@equal.gsym(weierstrass_of_projective_eq()), projective_point_neg()]))
+  let t107 = @simp.asm_simp_tac(@list.List([thm_store.get("WEIERSTRASS_OF_PROJECTIVE_NEG")]))
+  let t106 = @simp.asm_simp_tac(@list.List([@equal.gsym(thm_store.get("WEIERSTRASS_OF_PROJECTIVE_EQ")), thm_store.get("PROJECTIVE_POINT_NEG")]))
   let t105 = @tactics.repeat_tac(@tactics.disch_then(@tactics.conjuncts_then2(fn(x99 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s100 = @tactics.assume_tac(x99)
     fn(x101 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
@@ -424,58 +298,34 @@ fn step_23() -> Unit raise {
 }
 
 ///|
-/// `PROJECTIVE_EQ_NEG`
-pub fn projective_eq_neg() -> @kernel.Thm {
-  thm_store.get("PROJECTIVE_EQ_NEG")
-}
-
-///|
 /// WEIERSTRASS_OF_PROJECTIVE_NEG_OF_WEIERSTRASS
 fn step_24() -> Unit raise {
-  let t109 = @simp.simp_tac(@list.List([weierstrass_of_projective_neg(), projective_of_weierstrass_point(), weierstrass_of_projective_of_weierstrass()]))
+  let t109 = @simp.simp_tac(@list.List([thm_store.get("WEIERSTRASS_OF_PROJECTIVE_NEG"), thm_store.get("PROJECTIVE_OF_WEIERSTRASS_POINT"), thm_store.get("WEIERSTRASS_OF_PROJECTIVE_OF_WEIERSTRASS")]))
   thm_store.set("WEIERSTRASS_OF_PROJECTIVE_NEG_OF_WEIERSTRASS", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ p : Option[(A, A)], field(f) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && weierstrass_point(f, p) → weierstrass_of_projective(f, projective_neg((f, a, b), projective_of_weierstrass(f, p))) == weierstrass_neg((f, a, b), p)"), t109))
-}
-
-///|
-/// `WEIERSTRASS_OF_PROJECTIVE_NEG_OF_WEIERSTRASS`
-pub fn weierstrass_of_projective_neg_of_weierstrass() -> @kernel.Thm {
-  thm_store.get("WEIERSTRASS_OF_PROJECTIVE_NEG_OF_WEIERSTRASS")
 }
 
 ///|
 /// PROJECTIVE_OF_WEIERSTRASS_NEG
 fn step_25() -> Unit raise {
-  let t110 = @simp.simp_tac(@list.List([@equal.gsym(weierstrass_of_projective_eq()), projective_of_weierstrass_point(), projective_point_neg(), @weierstrass.weierstrass_point_neg(), weierstrass_of_projective_neg(), weierstrass_of_projective_of_weierstrass()]))
+  let t110 = @simp.simp_tac(@list.List([@equal.gsym(thm_store.get("WEIERSTRASS_OF_PROJECTIVE_EQ")), thm_store.get("PROJECTIVE_OF_WEIERSTRASS_POINT"), thm_store.get("PROJECTIVE_POINT_NEG"), @weierstrass.thm("WEIERSTRASS_POINT_NEG"), thm_store.get("WEIERSTRASS_OF_PROJECTIVE_NEG"), thm_store.get("WEIERSTRASS_OF_PROJECTIVE_OF_WEIERSTRASS")]))
   thm_store.set("PROJECTIVE_OF_WEIERSTRASS_NEG", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ p : Option[(A, A)], field(f) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && weierstrass_point(f, p) → projective_eq(f, projective_of_weierstrass(f, weierstrass_neg((f, a, b), p)), projective_neg((f, a, b), projective_of_weierstrass(f, p)))"), t110))
-}
-
-///|
-/// `PROJECTIVE_OF_WEIERSTRASS_NEG`
-pub fn projective_of_weierstrass_neg() -> @kernel.Thm {
-  thm_store.get("PROJECTIVE_OF_WEIERSTRASS_NEG")
 }
 
 ///|
 /// PROJECTIVE_POINT_ADD
 fn step_26() -> Unit raise {
   let t114 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t113 = @tactics.repeat_tac(@tactics.then_tac(@class.cond_cases_tac, @simp.asm_rewrite_tac(@list.List([projective_add(), projective_point(), projective_eq(), @pair.let_def(), @pair.let_end_def()]))))
+  let t113 = @tactics.repeat_tac(@tactics.then_tac(@class.cond_cases_tac, @simp.asm_rewrite_tac(@list.List([thm_store.get("projective_add"), thm_store.get("projective_point"), thm_store.get("projective_eq"), @pair.thm("LET_DEF"), @pair.thm("LET_END_DEF")]))))
   let t112 = @tactics.try_tac(@ringtheory.ring_carrier_tac)
   let t111 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t115 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@pair.forall_pair_thm(), projective_add(), projective_point(), projective_0(), projective_eq(), @pair.let_def(), @pair.let_end_def()])), t111), t112), t113), t114), @ringtheory.ring_carrier_tac)
+  let t115 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@pair.thm("FORALL_PAIR_THM"), thm_store.get("projective_add"), thm_store.get("projective_point"), thm_store.get("projective_0"), thm_store.get("projective_eq"), @pair.thm("LET_DEF"), @pair.thm("LET_END_DEF")])), t111), t112), t113), t114), @ringtheory.ring_carrier_tac)
   thm_store.set("PROJECTIVE_POINT_ADD", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ p : (A, A, A), ∀ q : (A, A, A), field(f) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && projective_point(f, p) && projective_point(f, q) → projective_point(f, projective_add((f, a, b), p, q))"), t115))
-}
-
-///|
-/// `PROJECTIVE_POINT_ADD`
-pub fn projective_point_add() -> @kernel.Thm {
-  thm_store.get("PROJECTIVE_POINT_ADD")
 }
 
 ///|
 /// PROJECTIVE_CURVE_ADD
 fn step_27() -> Unit raise {
-  let t130 = @simp.asm_simp_tac(@list.List([@ringtheory.field_imp_integral_domain()]))
+  let t130 = @simp.asm_simp_tac(@list.List([@ringtheory.thm("FIELD_IMP_INTEGRAL_DOMAIN")]))
   let t125 = @tactics.repeat_tac(@tactics.first_x_assum(fn(x124 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     (fn(x121 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
       let s122 = @tactics.mp_tac(x121)
@@ -486,10 +336,10 @@ fn step_27() -> Unit raise {
   }))
   let t120 = @tactics.try_tac(@ringtheory.ring_carrier_tac)
   let t119 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t118 = @tactics.repeat_tac(@tactics.then_tac(@class.cond_cases_tac, @simp.asm_rewrite_tac(@list.List([projective_add(), projective_curve(), projective_eq(), @pair.let_def(), @pair.let_end_def()]))))
+  let t118 = @tactics.repeat_tac(@tactics.then_tac(@class.cond_cases_tac, @simp.asm_rewrite_tac(@list.List([thm_store.get("projective_add"), thm_store.get("projective_curve"), thm_store.get("projective_eq"), @pair.thm("LET_DEF"), @pair.thm("LET_END_DEF")]))))
   let t117 = @tactics.try_tac(@ringtheory.ring_carrier_tac)
   let t116 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t131 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@pair.forall_pair_thm(), projective_add(), projective_curve(), projective_0(), projective_eq(), @pair.let_def(), @pair.let_end_def()])), t116), t117), t118), t119), t120), t125), fn(x129 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
+  let t131 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@pair.thm("FORALL_PAIR_THM"), thm_store.get("projective_add"), thm_store.get("projective_curve"), thm_store.get("projective_0"), thm_store.get("projective_eq"), @pair.thm("LET_DEF"), @pair.thm("LET_END_DEF")])), t116), t117), t118), t119), t120), t125), fn(x129 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
     (fn(x128 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
       (fn(x126 : @kernel.Term) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
         @tactics.match_mp_tac(@ringtheory.integral_domain_rule(x126))
@@ -502,12 +352,6 @@ fn step_27() -> Unit raise {
 }
 
 ///|
-/// `PROJECTIVE_CURVE_ADD`
-pub fn projective_curve_add() -> @kernel.Thm {
-  thm_store.get("PROJECTIVE_CURVE_ADD")
-}
-
-///|
 /// WEIERSTRASS_OF_PROJECTIVE_ADD
 fn step_28() -> Unit raise {
   let t156 = @tactics.first_x_assum(@tactics.conjuncts_then(fn(x153 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
@@ -517,18 +361,18 @@ fn step_28() -> Unit raise {
     }
   }))
   let t157 = @tactics.repeat_tac(@tactics.orelse_tac(@tactics.first_x_assum(@tactics.disj_cases_tac), t156))
-  let t152 = @tactics.rule_assum_tac(@simp.rewrite_rule(@list.List([@class.de_morgan_thm()])))
-  let t151 = @simp.rewrite_tac(@list.List([@ind_types.option_distinct(), @ind_types.option_inj(), @pair.pair_eq()]))
+  let t152 = @tactics.rule_assum_tac(@simp.rewrite_rule(@list.List([@class.thm("DE_MORGAN_THM")])))
+  let t151 = @simp.rewrite_tac(@list.List([@ind_types.thm("option_DISTINCT"), @ind_types.thm("option_INJ"), @pair.thm("PAIR_EQ")]))
   let t150 = @tactics.repeat_tac(@tactics.then_tac(@class.cond_cases_tac, @simp.asm_rewrite_tac(@list.List([]))))
-  let t149 = @simp.rewrite_tac(@list.List([weierstrass_of_projective()]))
+  let t149 = @simp.rewrite_tac(@list.List([thm_store.get("weierstrass_of_projective")]))
   let t148 = @tactics.repeat_tac(@pair.let_tac)
-  let t147 = @simp.rewrite_tac(@list.List([@pair.let_def(), @pair.let_end_def()]))
+  let t147 = @simp.rewrite_tac(@list.List([@pair.thm("LET_DEF"), @pair.thm("LET_END_DEF")]))
   let t146 = @tactics.repeat_tac(@tactics.then_tac(@class.cond_cases_tac, @simp.asm_rewrite_tac(@list.List([]))))
-  let t145 = @simp.asm_rewrite_tac(@list.List([projective_eq(), projective_neg(), projective_0()]))
-  let t144 = @simp.asm_rewrite_tac(@list.List([weierstrass_of_projective(), @weierstrass.weierstrass_add()]))
+  let t145 = @simp.asm_rewrite_tac(@list.List([thm_store.get("projective_eq"), thm_store.get("projective_neg"), thm_store.get("projective_0")]))
+  let t144 = @simp.asm_rewrite_tac(@list.List([thm_store.get("weierstrass_of_projective"), @weierstrass.thm("weierstrass_add")]))
   let t142 = @term_syntax.parse_term("(z2 : A) == ring_0((f : Ring[A]))")
   let t143 = @tactics.map_every(@class.asm_cases_tac, @list.List([@term_syntax.parse_term("(z1 : A) == ring_0((f : Ring[A]))"), t142]))
-  let t141 = @simp.rewrite_tac(@list.List([weierstrass_of_projective(), projective_add()]))
+  let t141 = @simp.rewrite_tac(@list.List([thm_store.get("weierstrass_of_projective"), thm_store.get("projective_add")]))
   let t132 = @term_syntax.parse_term("(z2 : A)")
   let t133 = @term_syntax.parse_term("(y2 : A)")
   let t134 = @term_syntax.parse_term("(x2 : A)")
@@ -538,21 +382,15 @@ fn step_28() -> Unit raise {
   let t138 = @term_syntax.parse_term("(b : A)")
   let t139 = @term_syntax.parse_term("(a : A)")
   let t140 = @tactics.map_every(@tactics.x_gen_tac, @list.List([@term_syntax.parse_term("(f : Ring[A])"), t139, t138, t137, t136, t135, t134, t133, t132]))
-  let t158 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@misc.field_char_not23(), @pair.forall_pair_thm(), projective_point()])), t140), @tactics.strip_tac), t141), t143), t144), t145), t146), t147), t148), t149), t150), t151), t152), t157), @ringtheory.field_tac), @misc.not_ring_char_divides_tac)
+  let t158 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@misc.thm("FIELD_CHAR_NOT23"), @pair.thm("FORALL_PAIR_THM"), thm_store.get("projective_point")])), t140), @tactics.strip_tac), t141), t143), t144), t145), t146), t147), t148), t149), t150), t151), t152), t157), @ringtheory.field_tac), @misc.not_ring_char_divides_tac)
   thm_store.set("WEIERSTRASS_OF_PROJECTIVE_ADD", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ p : (A, A, A), ∀ q : (A, A, A), field(f) && !(ring_char(f) == 2) && !(ring_char(f) == 3) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && projective_point(f, p) && projective_point(f, q) → weierstrass_of_projective(f, projective_add((f, a, b), p, q)) == weierstrass_add((f, a, b), weierstrass_of_projective(f, p), weierstrass_of_projective(f, q))"), t158))
-}
-
-///|
-/// `WEIERSTRASS_OF_PROJECTIVE_ADD`
-pub fn weierstrass_of_projective_add() -> @kernel.Thm {
-  thm_store.get("WEIERSTRASS_OF_PROJECTIVE_ADD")
 }
 
 ///|
 /// PROJECTIVE_EQ_ADD
 fn step_29() -> Unit raise {
-  let t167 = @simp.asm_simp_tac(@list.List([weierstrass_of_projective_add()]))
-  let t166 = @simp.asm_simp_tac(@list.List([@equal.gsym(weierstrass_of_projective_eq()), projective_point_add()]))
+  let t167 = @simp.asm_simp_tac(@list.List([thm_store.get("WEIERSTRASS_OF_PROJECTIVE_ADD")]))
+  let t166 = @simp.asm_simp_tac(@list.List([@equal.gsym(thm_store.get("WEIERSTRASS_OF_PROJECTIVE_EQ")), thm_store.get("PROJECTIVE_POINT_ADD")]))
   let t165 = @tactics.replicate_tac(9, @tactics.disch_then(@tactics.conjuncts_then2(fn(x159 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s160 = @tactics.assume_tac(x159)
     fn(x161 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
@@ -569,35 +407,17 @@ fn step_29() -> Unit raise {
 }
 
 ///|
-/// `PROJECTIVE_EQ_ADD`
-pub fn projective_eq_add() -> @kernel.Thm {
-  thm_store.get("PROJECTIVE_EQ_ADD")
-}
-
-///|
 /// WEIERSTRASS_OF_PROJECTIVE_ADD_OF_WEIERSTRASS
 fn step_30() -> Unit raise {
-  let t169 = @simp.simp_tac(@list.List([weierstrass_of_projective_add(), projective_of_weierstrass_point(), weierstrass_of_projective_of_weierstrass()]))
+  let t169 = @simp.simp_tac(@list.List([thm_store.get("WEIERSTRASS_OF_PROJECTIVE_ADD"), thm_store.get("PROJECTIVE_OF_WEIERSTRASS_POINT"), thm_store.get("WEIERSTRASS_OF_PROJECTIVE_OF_WEIERSTRASS")]))
   thm_store.set("WEIERSTRASS_OF_PROJECTIVE_ADD_OF_WEIERSTRASS", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ p : Option[(A, A)], ∀ q : Option[(A, A)], field(f) && !(ring_char(f) == 2) && !(ring_char(f) == 3) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && weierstrass_point(f, p) && weierstrass_point(f, q) → weierstrass_of_projective(f, projective_add((f, a, b), projective_of_weierstrass(f, p), projective_of_weierstrass(f, q))) == weierstrass_add((f, a, b), p, q)"), t169))
-}
-
-///|
-/// `WEIERSTRASS_OF_PROJECTIVE_ADD_OF_WEIERSTRASS`
-pub fn weierstrass_of_projective_add_of_weierstrass() -> @kernel.Thm {
-  thm_store.get("WEIERSTRASS_OF_PROJECTIVE_ADD_OF_WEIERSTRASS")
 }
 
 ///|
 /// PROJECTIVE_OF_WEIERSTRASS_ADD
 fn step_31() -> Unit raise {
-  let t170 = @simp.simp_tac(@list.List([@equal.gsym(weierstrass_of_projective_eq()), projective_of_weierstrass_point(), projective_point_add(), @weierstrass.weierstrass_point_add(), weierstrass_of_projective_add(), weierstrass_of_projective_of_weierstrass()]))
+  let t170 = @simp.simp_tac(@list.List([@equal.gsym(thm_store.get("WEIERSTRASS_OF_PROJECTIVE_EQ")), thm_store.get("PROJECTIVE_OF_WEIERSTRASS_POINT"), thm_store.get("PROJECTIVE_POINT_ADD"), @weierstrass.thm("WEIERSTRASS_POINT_ADD"), thm_store.get("WEIERSTRASS_OF_PROJECTIVE_ADD"), thm_store.get("WEIERSTRASS_OF_PROJECTIVE_OF_WEIERSTRASS")]))
   thm_store.set("PROJECTIVE_OF_WEIERSTRASS_ADD", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ p : Option[(A, A)], ∀ q : Option[(A, A)], field(f) && !(ring_char(f) == 2) && !(ring_char(f) == 3) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && weierstrass_point(f, p) && weierstrass_point(f, q) → projective_eq(f, projective_of_weierstrass(f, weierstrass_add((f, a, b), p, q)), projective_add((f, a, b), projective_of_weierstrass(f, p), projective_of_weierstrass(f, q)))"), t170))
-}
-
-///|
-/// `PROJECTIVE_OF_WEIERSTRASS_ADD`
-pub fn projective_of_weierstrass_add() -> @kernel.Thm {
-  thm_store.get("PROJECTIVE_OF_WEIERSTRASS_ADD")
 }
 
 ///|

@@ -27,66 +27,66 @@ test "EC/family25519 matches EC/family25519.ml" {
   log.show_theory_trace("EC/family25519")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("c_25519", () => sthm(@family25519.c_25519()))
+  log.attempt("c_25519", () => sthm(@family25519.thm("c_25519")))
   log.attempt("curve25519_of_edwards25519", () => {
-    sthm(@family25519.curve25519_of_edwards25519())
+    sthm(@family25519.thm("curve25519_of_edwards25519"))
   })
   log.attempt("edwards25519_of_curve25519", () => {
-    sthm(@family25519.edwards25519_of_curve25519())
+    sthm(@family25519.thm("edwards25519_of_curve25519"))
   })
   log.attempt("MCURVE_OF_ECURVE_25519", () => {
-    sthm(@family25519.mcurve_of_ecurve_25519())
+    sthm(@family25519.thm("MCURVE_OF_ECURVE_25519"))
   })
   log.attempt("GROUP_ISOMORPHISMS_EDWARDS25519_CURVE25519", () => {
-    sthm(@family25519.group_isomorphisms_edwards25519_curve25519())
+    sthm(@family25519.thm("GROUP_ISOMORPHISMS_EDWARDS25519_CURVE25519"))
   })
   log.attempt("ISOMORPHIC_GROUPS_EDWARDS25519_CURVE25519", () => {
-    sthm(@family25519.isomorphic_groups_edwards25519_curve25519())
+    sthm(@family25519.thm("ISOMORPHIC_GROUPS_EDWARDS25519_CURVE25519"))
   })
   log.attempt("ISOMORPHIC_GROUPS_CURVE25519_EDWARDS25519", () => {
-    sthm(@family25519.isomorphic_groups_curve25519_edwards25519())
+    sthm(@family25519.thm("ISOMORPHIC_GROUPS_CURVE25519_EDWARDS25519"))
   })
   log.attempt("CURVE25519_OF_EDWARDS25519_E25519", () => {
-    sthm(@family25519.curve25519_of_edwards25519_e25519())
+    sthm(@family25519.thm("CURVE25519_OF_EDWARDS25519_E25519"))
   })
   log.attempt("CURVE25519_OF_EDWARDS25519_EE25519", () => {
-    sthm(@family25519.curve25519_of_edwards25519_ee25519())
+    sthm(@family25519.thm("CURVE25519_OF_EDWARDS25519_EE25519"))
   })
   log.attempt("EDWARDS25519_OF_CURVE25519_C25519", () => {
-    sthm(@family25519.edwards25519_of_curve25519_c25519())
+    sthm(@family25519.thm("EDWARDS25519_OF_CURVE25519_C25519"))
   })
   log.attempt("EDWARDS25519_OF_CURVE25519_CC25519", () => {
-    sthm(@family25519.edwards25519_of_curve25519_cc25519())
+    sthm(@family25519.thm("EDWARDS25519_OF_CURVE25519_CC25519"))
   })
   log.attempt("wei25519_of_curve25519", () => {
-    sthm(@family25519.wei25519_of_curve25519())
+    sthm(@family25519.thm("wei25519_of_curve25519"))
   })
   log.attempt("curve25519_of_wei25519", () => {
-    sthm(@family25519.curve25519_of_wei25519())
+    sthm(@family25519.thm("curve25519_of_wei25519"))
   })
   log.attempt("WCURVE_OF_MCURVE_25519", () => {
-    sthm(@family25519.wcurve_of_mcurve_25519())
+    sthm(@family25519.thm("WCURVE_OF_MCURVE_25519"))
   })
   log.attempt("GROUP_ISOMORPHISMS_CURVE25519_WEI25519", () => {
-    sthm(@family25519.group_isomorphisms_curve25519_wei25519())
+    sthm(@family25519.thm("GROUP_ISOMORPHISMS_CURVE25519_WEI25519"))
   })
   log.attempt("ISOMORPHIC_GROUPS_CURVE25519_WEI25519", () => {
-    sthm(@family25519.isomorphic_groups_curve25519_wei25519())
+    sthm(@family25519.thm("ISOMORPHIC_GROUPS_CURVE25519_WEI25519"))
   })
   log.attempt("ISOMORPHIC_GROUPS_WEI25519_CURVE25519", () => {
-    sthm(@family25519.isomorphic_groups_wei25519_curve25519())
+    sthm(@family25519.thm("ISOMORPHIC_GROUPS_WEI25519_CURVE25519"))
   })
   log.attempt("WEI25519_OF_CURVE25519_C25519", () => {
-    sthm(@family25519.wei25519_of_curve25519_c25519())
+    sthm(@family25519.thm("WEI25519_OF_CURVE25519_C25519"))
   })
   log.attempt("WEI25519_OF_CURVE25519_CC25519", () => {
-    sthm(@family25519.wei25519_of_curve25519_cc25519())
+    sthm(@family25519.thm("WEI25519_OF_CURVE25519_CC25519"))
   })
   log.attempt("CURVE25519_OF_WEI25519_G25519", () => {
-    sthm(@family25519.curve25519_of_wei25519_g25519())
+    sthm(@family25519.thm("CURVE25519_OF_WEI25519_G25519"))
   })
   log.attempt("CURVE25519_OF_WEI25519_GG25519", () => {
-    sthm(@family25519.curve25519_of_wei25519_gg25519())
+    sthm(@family25519.thm("CURVE25519_OF_WEI25519_GG25519"))
   })
   // END generated theorem list
   let tm = @term_syntax.parse_term

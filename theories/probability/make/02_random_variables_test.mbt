@@ -29,104 +29,104 @@ test "Probability/random_variables matches Probability/random_variables.ml" {
   log.show_theory_trace("Probability/random_variables")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("random_variable", () => sthm(@random_variables.random_variable()))
+  log.attempt("random_variable", () => sthm(@random_variables.thm("random_variable")))
   log.attempt("RANDOM_VARIABLE_CONST", () => {
-    sthm(@random_variables.random_variable_const())
+    sthm(@random_variables.thm("RANDOM_VARIABLE_CONST"))
   })
-  log.attempt("indicator_fn", () => sthm(@random_variables.indicator_fn()))
+  log.attempt("indicator_fn", () => sthm(@random_variables.thm("indicator_fn")))
   log.attempt("RV_PREIMAGE_LT_EQ_UNIONS", () => {
-    sthm(@random_variables.rv_preimage_lt_eq_unions())
+    sthm(@random_variables.thm("RV_PREIMAGE_LT_EQ_UNIONS"))
   })
-  log.attempt("RV_PREIMAGE_LE", () => sthm(@random_variables.rv_preimage_le()))
-  log.attempt("RV_PREIMAGE_LT", () => sthm(@random_variables.rv_preimage_lt()))
-  log.attempt("RV_PREIMAGE_GE", () => sthm(@random_variables.rv_preimage_ge()))
-  log.attempt("RV_PREIMAGE_GT", () => sthm(@random_variables.rv_preimage_gt()))
+  log.attempt("RV_PREIMAGE_LE", () => sthm(@random_variables.thm("RV_PREIMAGE_LE")))
+  log.attempt("RV_PREIMAGE_LT", () => sthm(@random_variables.thm("RV_PREIMAGE_LT")))
+  log.attempt("RV_PREIMAGE_GE", () => sthm(@random_variables.thm("RV_PREIMAGE_GE")))
+  log.attempt("RV_PREIMAGE_GT", () => sthm(@random_variables.thm("RV_PREIMAGE_GT")))
   log.attempt("RV_PREIMAGE_REAL_INTERVAL", () => {
-    sthm(@random_variables.rv_preimage_real_interval())
+    sthm(@random_variables.thm("RV_PREIMAGE_REAL_INTERVAL"))
   })
   log.attempt("REAL_OPEN_COUNTABLE_UNION_REAL_INTERVAL", () => {
-    sthm(@random_variables.real_open_countable_union_real_interval())
+    sthm(@random_variables.thm("REAL_OPEN_COUNTABLE_UNION_REAL_INTERVAL"))
   })
   log.attempt("RV_PREIMAGE_REAL_OPEN", () => {
-    sthm(@random_variables.rv_preimage_real_open())
+    sthm(@random_variables.thm("RV_PREIMAGE_REAL_OPEN"))
   })
   log.attempt("RANDOM_VARIABLE_PREIMAGE_BOREL_IN", () => {
-    sthm(@random_variables.random_variable_preimage_borel_in())
+    sthm(@random_variables.thm("RANDOM_VARIABLE_PREIMAGE_BOREL_IN"))
   })
   log.attempt("RANDOM_VARIABLE_BOREL_MEASURABLE_COMPOSE", () => {
-    sthm(@random_variables.random_variable_borel_measurable_compose())
+    sthm(@random_variables.thm("RANDOM_VARIABLE_BOREL_MEASURABLE_COMPOSE"))
   })
   log.attempt("RANDOM_VARIABLE_CONTINUOUS_MAP_COMPOSE", () => {
-    sthm(@random_variables.random_variable_continuous_map_compose())
+    sthm(@random_variables.thm("RANDOM_VARIABLE_CONTINUOUS_MAP_COMPOSE"))
   })
   log.attempt("RANDOM_VARIABLE_GT_SUFFICIENT", () => {
-    sthm(@random_variables.random_variable_gt_sufficient())
+    sthm(@random_variables.thm("RANDOM_VARIABLE_GT_SUFFICIENT"))
   })
-  log.attempt("RV_LIMIT_GT_EQ", () => sthm(@random_variables.rv_limit_gt_eq()))
+  log.attempt("RV_LIMIT_GT_EQ", () => sthm(@random_variables.thm("RV_LIMIT_GT_EQ")))
   log.attempt("RANDOM_VARIABLE_LIMIT", () => {
-    sthm(@random_variables.random_variable_limit())
+    sthm(@random_variables.thm("RANDOM_VARIABLE_LIMIT"))
   })
   log.attempt("RANDOM_VARIABLE_NEG", () => {
-    sthm(@random_variables.random_variable_neg())
+    sthm(@random_variables.thm("RANDOM_VARIABLE_NEG"))
   })
   log.attempt("RANDOM_VARIABLE_SCALE", () => {
-    sthm(@random_variables.random_variable_scale())
+    sthm(@random_variables.thm("RANDOM_VARIABLE_SCALE"))
   })
   log.attempt("PROB_INDEXED_UNION_IN_EVENTS", () => {
-    sthm(@random_variables.prob_indexed_union_in_events())
+    sthm(@random_variables.thm("PROB_INDEXED_UNION_IN_EVENTS"))
   })
   log.attempt("PROB_INDEXED_INTER_IN_EVENTS", () => {
-    sthm(@random_variables.prob_indexed_inter_in_events())
+    sthm(@random_variables.thm("PROB_INDEXED_INTER_IN_EVENTS"))
   })
   log.attempt("PROB_FINITE_INDEXED_UNION_IN_EVENTS", () => {
-    sthm(@random_variables.prob_finite_indexed_union_in_events())
+    sthm(@random_variables.thm("PROB_FINITE_INDEXED_UNION_IN_EVENTS"))
   })
   log.attempt("PROB_FINITE_SUBADDITIVE", () => {
-    sthm(@random_variables.prob_finite_subadditive())
+    sthm(@random_variables.thm("PROB_FINITE_SUBADDITIVE"))
   })
-  log.attempt("INCREASING_MONO", () => sthm(@random_variables.increasing_mono()))
+  log.attempt("INCREASING_MONO", () => sthm(@random_variables.thm("INCREASING_MONO")))
   log.attempt("INCREASING_UNION_DECOMP", () => {
-    sthm(@random_variables.increasing_union_decomp())
+    sthm(@random_variables.thm("INCREASING_UNION_DECOMP"))
   })
   log.attempt("INCREASING_A0_DISJOINT_DIFFS", () => {
-    sthm(@random_variables.increasing_a0_disjoint_diffs())
+    sthm(@random_variables.thm("INCREASING_A0_DISJOINT_DIFFS"))
   })
   log.attempt("PROB_CONTINUITY_FROM_BELOW", () => {
-    sthm(@random_variables.prob_continuity_from_below())
+    sthm(@random_variables.thm("PROB_CONTINUITY_FROM_BELOW"))
   })
   log.attempt("PROB_CONTINUITY_FROM_ABOVE", () => {
-    sthm(@random_variables.prob_continuity_from_above())
+    sthm(@random_variables.thm("PROB_CONTINUITY_FROM_ABOVE"))
   })
-  log.attempt("distribution", () => sthm(@random_variables.distribution()))
+  log.attempt("distribution", () => sthm(@random_variables.thm("distribution")))
   log.attempt("DISTRIBUTION_IN_EVENTS", () => {
-    sthm(@random_variables.distribution_in_events())
+    sthm(@random_variables.thm("DISTRIBUTION_IN_EVENTS"))
   })
   log.attempt("DISTRIBUTION_POS", () => {
-    sthm(@random_variables.distribution_pos())
+    sthm(@random_variables.thm("DISTRIBUTION_POS"))
   })
   log.attempt("DISTRIBUTION_LE_1", () => {
-    sthm(@random_variables.distribution_le_1())
+    sthm(@random_variables.thm("DISTRIBUTION_LE_1"))
   })
   log.attempt("DISTRIBUTION_UNIV", () => {
-    sthm(@random_variables.distribution_univ())
+    sthm(@random_variables.thm("DISTRIBUTION_UNIV"))
   })
   log.attempt("DISTRIBUTION_EMPTY", () => {
-    sthm(@random_variables.distribution_empty())
+    sthm(@random_variables.thm("DISTRIBUTION_EMPTY"))
   })
   log.attempt("DISTRIBUTION_MONO", () => {
-    sthm(@random_variables.distribution_mono())
+    sthm(@random_variables.thm("DISTRIBUTION_MONO"))
   })
   log.attempt("DISTRIBUTION_COUNTABLY_ADDITIVE", () => {
-    sthm(@random_variables.distribution_countably_additive())
+    sthm(@random_variables.thm("DISTRIBUTION_COUNTABLY_ADDITIVE"))
   })
   log.attempt("JOINT_RECTANGLE_IN_EVENTS", () => {
-    sthm(@random_variables.joint_rectangle_in_events())
+    sthm(@random_variables.thm("JOINT_RECTANGLE_IN_EVENTS"))
   })
   log.attempt("joint_distribution_fn", () => {
-    sthm(@random_variables.joint_distribution_fn())
+    sthm(@random_variables.thm("joint_distribution_fn"))
   })
   log.attempt("JOINT_DISTRIBUTION_SYM", () => {
-    sthm(@random_variables.joint_distribution_sym())
+    sthm(@random_variables.thm("JOINT_DISTRIBUTION_SYM"))
   })
   // END generated theorem list
   let _ = @term_syntax.parse_term

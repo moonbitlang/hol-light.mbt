@@ -4,9 +4,15 @@
 let thm_store : @theory.Store = @theory.store("Formal_ineqs/list/list_conversions")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// MY_RULE
 fn step_1() -> Unit raise {
-  let t1 = @simp.pure_rewrite_rule(@list.List([@equal.gsym(@theorems.imp_imp())]))
+  let t1 = @simp.pure_rewrite_rule(@list.List([@equal.gsym(@theorems.thm("IMP_IMP"))]))
   my_rule_c.set(fn(x3 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x2 : @kernel.Thm) -> @kernel.Thm raise {
       @bool.undisch_all(t1(x2))
@@ -26,7 +32,7 @@ pub fn my_rule(x : @kernel.Thm) -> @kernel.Thm raise {
 ///|
 /// MY_RULE_NUM
 fn step_2() -> Unit raise {
-  let t5 = @simp.pure_rewrite_rule(@list.List([@equal.gsym(@theorems.imp_imp())]))
+  let t5 = @simp.pure_rewrite_rule(@list.List([@equal.gsym(@theorems.thm("IMP_IMP"))]))
   my_rule_num_c.set(fn(x7 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x6 : @kernel.Thm) -> @kernel.Thm raise {
       (fn(x4 : @kernel.Thm) -> @kernel.Thm raise {
@@ -48,14 +54,8 @@ pub fn my_rule_num(x : @kernel.Thm) -> @kernel.Thm raise {
 ///|
 /// HD_A_CONS
 fn step_3() -> Unit raise {
-  let t8 = @simp.rewrite_tac(@list.List([@lists.hd()]))
+  let t8 = @simp.rewrite_tac(@list.List([@lists.thm("HD")]))
   thm_store.set("HD_A_CONS", @tactics.prove(@term_syntax.parse_term("HD(CONS((h : A), (t : List[A]))) == h"), t8))
-}
-
-///|
-/// `HD_A_CONS` (not in the signature of its module)
-pub fn hd_a_cons() -> @kernel.Thm {
-  thm_store.get("HD_A_CONS")
 }
 
 ///|
@@ -70,7 +70,7 @@ pub fn eval_hd(x9 : @kernel.Term) -> @kernel.Thm raise {
   let t_var = @kernel.mk_var("t", list_ty)
   ((x10 : @kernel.Thm) => @kernel.inst_rule(@list.List([(h_tm, h_var), (t_tm, t_var)]), x10))((fn(x12 : @kernel.Thm) -> @kernel.Thm {
     ((x11 : @kernel.Thm) => @kernel.inst_type(@list.List([(ty, @kernel.aty)]), x11))(x12)
-  })(hd_a_cons()))
+  })(thm_store.get("HD_A_CONS")))
 }
 
 ///|
@@ -91,7 +91,7 @@ pub fn hd_conv(x13 : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// EL_0'
 fn step_4() -> Unit raise {
-  let t17 = @simp.rewrite_tac(@list.List([@lists.el(), @lists.hd()]))
+  let t17 = @simp.rewrite_tac(@list.List([@lists.thm("EL"), @lists.thm("HD")]))
   let t18 = (@term_syntax.parse_term("EL(0, CONS((h : A), (t : List[A]))) == h"), t17)
   thm_store.set("EL_0'", my_rule_num((fn(x16 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x16.0, x16.1)
@@ -99,15 +99,9 @@ fn step_4() -> Unit raise {
 }
 
 ///|
-/// `EL_0'` (not in the signature of its module)
-pub fn el_0_p() -> @kernel.Thm {
-  thm_store.get("EL_0'")
-}
-
-///|
 /// EL_n'
 fn step_5() -> Unit raise {
-  let t27 = @simp.asm_rewrite_tac(@list.List([@lists.el(), @lists.tl()]))
+  let t27 = @simp.asm_rewrite_tac(@list.List([@lists.thm("EL"), @lists.thm("TL")]))
   let t26 = @list.List([@tactics.then_tac(@tactics.repeat_tac(@tactics.pop_assum(fn(x23 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s24 = @tactics.mp_tac(x23)
     fn(x25 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
@@ -127,12 +121,6 @@ fn step_5() -> Unit raise {
 }
 
 ///|
-/// `EL_n'` (not in the signature of its module)
-pub fn el_n_p() -> @kernel.Thm {
-  thm_store.get("EL_n'")
-}
-
-///|
 /// `eval_el`
 pub fn eval_el(x30 : @kernel.Term, x31 : @kernel.Term) -> @kernel.Thm raise {
   let n_tm = x30
@@ -146,8 +134,8 @@ pub fn eval_el(x30 : @kernel.Term, x31 : @kernel.Term) -> @kernel.Thm raise {
   let inst_t : (@kernel.Thm) -> @kernel.Thm raise = fn(x35 : @kernel.Thm) -> @kernel.Thm {
     ((x34 : @kernel.Thm) => @kernel.inst_type(@list.List([(ty, @kernel.aty)]), x34))(x35)
   }
-  let t36 = inst_t(el_n_p())
-  let (el_0, el_n) = (inst_t(el_0_p()), t36)
+  let t36 = inst_t(thm_store.get("EL_n'"))
+  let (el_0, el_n) = (inst_t(thm_store.get("EL_0'")), t36)
   let t37 = @kernel.mk_var("t", list_ty)
   let (h_var, t_var) = (@kernel.mk_var("h", ty), t37)
   fn el_conv_raw(x38 : @kernel.Term, x39 : @kernel.Term) -> @kernel.Thm raise {
@@ -194,26 +182,14 @@ pub fn el_conv(x47 : @kernel.Term) -> @kernel.Thm raise {
 /// FST'
 fn step_6() -> Unit raise {
   let t49 = @term_syntax.parse_term("(y : B)")
-  thm_store.set("FST'", @bool.ispecl(@list.List([@term_syntax.parse_term("(x : A)"), t49]), @pair.fst()))
-}
-
-///|
-/// `FST'` (not in the signature of its module)
-pub fn fst_p() -> @kernel.Thm {
-  thm_store.get("FST'")
+  thm_store.set("FST'", @bool.ispecl(@list.List([@term_syntax.parse_term("(x : A)"), t49]), @pair.thm("FST")))
 }
 
 ///|
 /// SND'
 fn step_7() -> Unit raise {
   let t50 = @term_syntax.parse_term("(y : B)")
-  thm_store.set("SND'", @bool.ispecl(@list.List([@term_syntax.parse_term("(x : A)"), t50]), @pair.snd()))
-}
-
-///|
-/// `SND'` (not in the signature of its module)
-pub fn snd_p() -> @kernel.Thm {
-  thm_store.get("SND'")
+  thm_store.set("SND'", @bool.ispecl(@list.List([@term_syntax.parse_term("(x : A)"), t50]), @pair.thm("SND")))
 }
 
 ///|
@@ -227,7 +203,7 @@ pub fn fst_conv(x51 : @kernel.Term) -> @kernel.Thm raise {
   let (x_var, y_var) = (@kernel.mk_var("x", x_ty), t53)
   ((x54 : @kernel.Thm) => @kernel.inst_rule(@list.List([(x_tm, x_var), (y_tm, y_var)]), x54))((fn(x56 : @kernel.Thm) -> @kernel.Thm {
     ((x55 : @kernel.Thm) => @kernel.inst_type(@list.List([(x_ty, @kernel.aty), (y_ty, @basics.bty)]), x55))(x56)
-  })(fst_p()))
+  })(thm_store.get("FST'")))
 }
 
 ///|
@@ -241,13 +217,13 @@ pub fn snd_conv(x57 : @kernel.Term) -> @kernel.Thm raise {
   let (x_var, y_var) = (@kernel.mk_var("x", x_ty), t59)
   ((x60 : @kernel.Thm) => @kernel.inst_rule(@list.List([(x_tm, x_var), (y_tm, y_var)]), x60))((fn(x62 : @kernel.Thm) -> @kernel.Thm {
     ((x61 : @kernel.Thm) => @kernel.inst_type(@list.List([(x_ty, @kernel.aty), (y_ty, @basics.bty)]), x61))(x62)
-  })(snd_p()))
+  })(thm_store.get("SND'")))
 }
 
 ///|
 /// LENGTH_0'
 fn step_8() -> Unit raise {
-  let t64 = @simp.rewrite_tac(@list.List([@lists.length()]))
+  let t64 = @simp.rewrite_tac(@list.List([@lists.thm("LENGTH")]))
   let t65 = (@term_syntax.parse_term("(LENGTH : (List[A]) -> Num)((NIL : List[A])) == 0"), t64)
   thm_store.set("LENGTH_0'", my_rule_num((fn(x63 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x63.0, x63.1)
@@ -255,22 +231,10 @@ fn step_8() -> Unit raise {
 }
 
 ///|
-/// `LENGTH_0'` (not in the signature of its module)
-pub fn length_0_p() -> @kernel.Thm {
-  thm_store.get("LENGTH_0'")
-}
-
-///|
 /// LENGTH_CONS'
 fn step_9() -> Unit raise {
-  let t66 = @simp.rewrite_tac(@list.List([@lists.length()]))
+  let t66 = @simp.rewrite_tac(@list.List([@lists.thm("LENGTH")]))
   thm_store.set("LENGTH_CONS'", @tactics.prove(@term_syntax.parse_term("LENGTH(CONS((h : A), (t : List[A]))) == SUC(LENGTH(t))"), t66))
-}
-
-///|
-/// `LENGTH_CONS'` (not in the signature of its module)
-pub fn length_cons_p() -> @kernel.Thm {
-  thm_store.get("LENGTH_CONS'")
 }
 
 ///|
@@ -286,8 +250,8 @@ pub fn eval_length(x67 : @kernel.Term) -> @kernel.Thm raise {
   let inst_t : (@kernel.Thm) -> @kernel.Thm raise = fn(x71 : @kernel.Thm) -> @kernel.Thm {
     ((x70 : @kernel.Thm) => @kernel.inst_type(@list.List([(ty, @kernel.aty)]), x70))(x71)
   }
-  let t72 = inst_t(length_cons_p())
-  let (length_empty, length_cons) = (inst_t(length_0_p()), t72)
+  let t72 = inst_t(thm_store.get("LENGTH_CONS'"))
+  let (length_empty, length_cons) = (inst_t(thm_store.get("LENGTH_0'")), t72)
   let t73 = @kernel.mk_var("t", list_ty)
   let (h_var, t_var) = (@kernel.mk_var("h", ty), t73)
   fn length_conv_raw(x74 : @kernel.Term) -> @kernel.Thm raise {
@@ -325,27 +289,15 @@ pub fn length_conv(x75 : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// ZIP_0'
 fn step_10() -> Unit raise {
-  let t78 = @simp.rewrite_tac(@list.List([@lists.zip()]))
+  let t78 = @simp.rewrite_tac(@list.List([@lists.thm("ZIP")]))
   thm_store.set("ZIP_0'", @tactics.prove(@term_syntax.parse_term("(ZIP : (List[A], List[B]) -> List[(A, B)])((NIL : List[A]), (NIL : List[B])) == (NIL : List[(A, B)])"), t78))
-}
-
-///|
-/// `ZIP_0'` (not in the signature of its module)
-pub fn zip_0_p() -> @kernel.Thm {
-  thm_store.get("ZIP_0'")
 }
 
 ///|
 /// ZIP_CONS'
 fn step_11() -> Unit raise {
-  let t79 = @simp.rewrite_tac(@list.List([@lists.zip()]))
+  let t79 = @simp.rewrite_tac(@list.List([@lists.thm("ZIP")]))
   thm_store.set("ZIP_CONS'", @tactics.prove(@term_syntax.parse_term("ZIP(CONS((h1 : A), (t1 : List[A])), CONS((h2 : B), (t2 : List[B]))) == CONS((h1, h2), ZIP(t1, t2))"), t79))
-}
-
-///|
-/// `ZIP_CONS'` (not in the signature of its module)
-pub fn zip_cons_p() -> @kernel.Thm {
-  thm_store.get("ZIP_CONS'")
 }
 
 ///|
@@ -368,8 +320,8 @@ pub fn eval_zip(x80 : @kernel.Term, x81 : @kernel.Term) -> @kernel.Thm raise {
   let inst_t : (@kernel.Thm) -> @kernel.Thm raise = fn(x87 : @kernel.Thm) -> @kernel.Thm {
     ((x86 : @kernel.Thm) => @kernel.inst_type(@list.List([(ty1, @kernel.aty), (ty2, @basics.bty)]), x86))(x87)
   }
-  let t88 = inst_t(zip_cons_p())
-  let (zip0, zip_cons) = (inst_t(zip_0_p()), t88)
+  let t88 = inst_t(thm_store.get("ZIP_CONS'"))
+  let (zip0, zip_cons) = (inst_t(thm_store.get("ZIP_0'")), t88)
   let t89 = @kernel.mk_var("t1", list1_ty)
   let (h1_var, t1_var) = (@kernel.mk_var("h1", ty1), t89)
   let t90 = @kernel.mk_var("t2", list2_ty)
@@ -401,20 +353,14 @@ pub fn eval_zip(x80 : @kernel.Term, x81 : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// ALL_0'
 fn step_12() -> Unit raise {
-  let t96 = @simp.rewrite_tac(@list.List([@lists.all()]))
+  let t96 = @simp.rewrite_tac(@list.List([@lists.thm("ALL")]))
   thm_store.set("ALL_0'", @tactics.prove(@term_syntax.parse_term("ALL((P : (A) -> Bool), NIL) == true"), t96))
-}
-
-///|
-/// `ALL_0'` (not in the signature of its module)
-pub fn all_0_p() -> @kernel.Thm {
-  thm_store.get("ALL_0'")
 }
 
 ///|
 /// ALL_CONS_T'
 fn step_13() -> Unit raise {
-  let t98 = @simp.rewrite_tac(@list.List([@lists.all()]))
+  let t98 = @simp.rewrite_tac(@list.List([@lists.thm("ALL")]))
   let t99 = (@term_syntax.parse_term("(P : (A) -> Bool)((h : A)) == true && ALL(P, (t : List[A])) == true → ALL(P, CONS(h, t)) == true"), t98)
   thm_store.set("ALL_CONS_T'", my_rule((fn(x97 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x97.0, x97.1)
@@ -422,15 +368,9 @@ fn step_13() -> Unit raise {
 }
 
 ///|
-/// `ALL_CONS_T'` (not in the signature of its module)
-pub fn all_cons_t_p() -> @kernel.Thm {
-  thm_store.get("ALL_CONS_T'")
-}
-
-///|
 /// ALL_CONS_F2'
 fn step_14() -> Unit raise {
-  let t101 = @simp.simp_tac(@list.List([@lists.all()]))
+  let t101 = @simp.simp_tac(@list.List([@lists.thm("ALL")]))
   let t102 = (@term_syntax.parse_term("ALL((P : (A) -> Bool), (t : List[A])) == false → ALL(P, CONS((h : A), t)) == false"), t101)
   thm_store.set("ALL_CONS_F2'", my_rule((fn(x100 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x100.0, x100.1)
@@ -438,25 +378,13 @@ fn step_14() -> Unit raise {
 }
 
 ///|
-/// `ALL_CONS_F2'` (not in the signature of its module)
-pub fn all_cons_f2_p() -> @kernel.Thm {
-  thm_store.get("ALL_CONS_F2'")
-}
-
-///|
 /// ALL_CONS_F1'
 fn step_15() -> Unit raise {
-  let t104 = @simp.simp_tac(@list.List([@lists.all()]))
+  let t104 = @simp.simp_tac(@list.List([@lists.thm("ALL")]))
   let t105 = (@term_syntax.parse_term("(P : (A) -> Bool)((h : A)) == false → ALL(P, CONS(h, (t : List[A]))) == false"), t104)
   thm_store.set("ALL_CONS_F1'", my_rule((fn(x103 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x103.0, x103.1)
   })(t105)))
-}
-
-///|
-/// `ALL_CONS_F1'` (not in the signature of its module)
-pub fn all_cons_f1_p() -> @kernel.Thm {
-  thm_store.get("ALL_CONS_F1'")
 }
 
 ///|
@@ -476,10 +404,10 @@ pub fn all_conv_univ(x106 : (@kernel.Term) -> @kernel.Thm raise, x107 : @kernel.
   let inst_t : (@kernel.Thm) -> @kernel.Thm raise = fn(x111 : @kernel.Thm) -> @kernel.Thm {
     ((x110 : @kernel.Thm) => @kernel.inst_type(@list.List([(ty, @kernel.aty)]), x110))(x111)
   }
-  let t112 = inst_t(all_cons_f2_p())
-  let t113 = inst_t(all_cons_f1_p())
-  let t114 = inst_t(all_cons_t_p())
-  let (all_0, all_t, all_f1, all_f2) = (inst_t(all_0_p()), t114, t113, t112)
+  let t112 = inst_t(thm_store.get("ALL_CONS_F2'"))
+  let t113 = inst_t(thm_store.get("ALL_CONS_F1'"))
+  let t114 = inst_t(thm_store.get("ALL_CONS_T'"))
+  let (all_0, all_t, all_f1, all_f2) = (inst_t(thm_store.get("ALL_0'")), t114, t113, t112)
   let t115 = @kernel.mk_var("t", list_ty)
   let (h_var, t_var) = (@kernel.mk_var("h", ty), t115)
   let p_var = @kernel.mk_var("P", p_ty)
@@ -516,20 +444,14 @@ pub fn all_conv_univ(x106 : (@kernel.Term) -> @kernel.Thm raise, x107 : @kernel.
 ///|
 /// ALL2_0'
 fn step_16() -> Unit raise {
-  let t125 = @simp.rewrite_tac(@list.List([@lists.all2()]))
+  let t125 = @simp.rewrite_tac(@list.List([@lists.thm("ALL2")]))
   thm_store.set("ALL2_0'", @tactics.prove(@term_syntax.parse_term("ALL2((P : (A, B) -> Bool), NIL, NIL) == true"), t125))
-}
-
-///|
-/// `ALL2_0'` (not in the signature of its module)
-pub fn all2_0_p() -> @kernel.Thm {
-  thm_store.get("ALL2_0'")
 }
 
 ///|
 /// ALL2_CONS_T'
 fn step_17() -> Unit raise {
-  let t127 = @simp.rewrite_tac(@list.List([@lists.all2()]))
+  let t127 = @simp.rewrite_tac(@list.List([@lists.thm("ALL2")]))
   let t128 = (@term_syntax.parse_term("(P : (A, B) -> Bool)((h1 : A), (h2 : B)) == true && ALL2(P, (t1 : List[A]), (t2 : List[B])) == true → ALL2(P, CONS(h1, t1), CONS(h2, t2)) == true"), t127)
   thm_store.set("ALL2_CONS_T'", my_rule((fn(x126 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x126.0, x126.1)
@@ -537,15 +459,9 @@ fn step_17() -> Unit raise {
 }
 
 ///|
-/// `ALL2_CONS_T'` (not in the signature of its module)
-pub fn all2_cons_t_p() -> @kernel.Thm {
-  thm_store.get("ALL2_CONS_T'")
-}
-
-///|
 /// ALL2_CONS_F2'
 fn step_18() -> Unit raise {
-  let t130 = @simp.simp_tac(@list.List([@lists.all2()]))
+  let t130 = @simp.simp_tac(@list.List([@lists.thm("ALL2")]))
   let t131 = (@term_syntax.parse_term("ALL2((P : (A, B) -> Bool), (t1 : List[A]), (t2 : List[B])) == false → ALL2(P, CONS((h1 : A), t1), CONS((h2 : B), t2)) == false"), t130)
   thm_store.set("ALL2_CONS_F2'", my_rule((fn(x129 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x129.0, x129.1)
@@ -553,25 +469,13 @@ fn step_18() -> Unit raise {
 }
 
 ///|
-/// `ALL2_CONS_F2'` (not in the signature of its module)
-pub fn all2_cons_f2_p() -> @kernel.Thm {
-  thm_store.get("ALL2_CONS_F2'")
-}
-
-///|
 /// ALL2_CONS_F1'
 fn step_19() -> Unit raise {
-  let t133 = @simp.simp_tac(@list.List([@lists.all2()]))
+  let t133 = @simp.simp_tac(@list.List([@lists.thm("ALL2")]))
   let t134 = (@term_syntax.parse_term("(P : (A, B) -> Bool)((h1 : A), (h2 : B)) == false → ALL2(P, CONS(h1, (t1 : List[A])), CONS(h2, (t2 : List[B]))) == false"), t133)
   thm_store.set("ALL2_CONS_F1'", my_rule((fn(x132 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x132.0, x132.1)
   })(t134)))
-}
-
-///|
-/// `ALL2_CONS_F1'` (not in the signature of its module)
-pub fn all2_cons_f1_p() -> @kernel.Thm {
-  thm_store.get("ALL2_CONS_F1'")
 }
 
 ///|
@@ -598,10 +502,10 @@ pub fn all2_conv_univ(x135 : (@kernel.Term) -> @kernel.Thm raise, x136 : @kernel
   let inst_t : (@kernel.Thm) -> @kernel.Thm raise = fn(x142 : @kernel.Thm) -> @kernel.Thm {
     ((x141 : @kernel.Thm) => @kernel.inst_type(@list.List([(ty1, @kernel.aty), (ty2, @basics.bty)]), x141))(x142)
   }
-  let t143 = inst_t(all2_cons_f2_p())
-  let t144 = inst_t(all2_cons_f1_p())
-  let t145 = inst_t(all2_cons_t_p())
-  let (all2_0, all2_t, all2_f1, all2_f2) = (inst_t(all2_0_p()), t145, t144, t143)
+  let t143 = inst_t(thm_store.get("ALL2_CONS_F2'"))
+  let t144 = inst_t(thm_store.get("ALL2_CONS_F1'"))
+  let t145 = inst_t(thm_store.get("ALL2_CONS_T'"))
+  let (all2_0, all2_t, all2_f1, all2_f2) = (inst_t(thm_store.get("ALL2_0'")), t145, t144, t143)
   let t146 = @kernel.mk_var("t1", list1_ty)
   let (h1_var, t1_var) = (@kernel.mk_var("h1", ty1), t146)
   let t147 = @kernel.mk_var("t2", list2_ty)
@@ -647,40 +551,22 @@ pub fn all2_conv_univ(x135 : (@kernel.Term) -> @kernel.Thm raise, x136 : @kernel
 ///|
 /// MEM_A_EMPTY
 fn step_20() -> Unit raise {
-  let t159 = @simp.rewrite_tac(@list.List([@lists.mem()]))
+  let t159 = @simp.rewrite_tac(@list.List([@lists.thm("MEM")]))
   thm_store.set("MEM_A_EMPTY", @tactics.prove(@term_syntax.parse_term("MEM((x : A), NIL) == false"), t159))
-}
-
-///|
-/// `MEM_A_EMPTY` (not in the signature of its module)
-pub fn mem_a_empty() -> @kernel.Thm {
-  thm_store.get("MEM_A_EMPTY")
 }
 
 ///|
 /// MEM_A_HD
 fn step_21() -> Unit raise {
-  let t160 = @simp.simp_tac(@list.List([@lists.mem()]))
+  let t160 = @simp.simp_tac(@list.List([@lists.thm("MEM")]))
   thm_store.set("MEM_A_HD", my_rule(@tactics.prove(@term_syntax.parse_term("((x : A) == (h : A)) == true → MEM(x, CONS(h, (t : List[A]))) == true"), t160)))
-}
-
-///|
-/// `MEM_A_HD` (not in the signature of its module)
-pub fn mem_a_hd() -> @kernel.Thm {
-  thm_store.get("MEM_A_HD")
 }
 
 ///|
 /// MEM_A_TL
 fn step_22() -> Unit raise {
-  let t161 = @simp.simp_tac(@list.List([@lists.mem()]))
+  let t161 = @simp.simp_tac(@list.List([@lists.thm("MEM")]))
   thm_store.set("MEM_A_TL", my_rule(@tactics.prove(@term_syntax.parse_term("((x : A) == (h : A)) == false → MEM(x, CONS(h, (t : List[A]))) == MEM(x, t)"), t161)))
-}
-
-///|
-/// `MEM_A_TL` (not in the signature of its module)
-pub fn mem_a_tl() -> @kernel.Thm {
-  thm_store.get("MEM_A_TL")
 }
 
 ///|
@@ -693,9 +579,9 @@ pub fn eval_mem_univ(x162 : (@kernel.Term) -> @kernel.Thm raise, x163 : @kernel.
   let inst_t : (@kernel.Thm) -> @kernel.Thm raise = fn(x166 : @kernel.Thm) -> @kernel.Thm {
     ((x165 : @kernel.Thm) => @kernel.inst_type(@list.List([(ty, @kernel.aty)]), x165))(x166)
   }
-  let t167 = inst_t(mem_a_tl())
-  let t168 = inst_t(mem_a_hd())
-  let (mem_empty, mem_hd, mem_tl) = (inst_t(mem_a_empty()), t168, t167)
+  let t167 = inst_t(thm_store.get("MEM_A_TL"))
+  let t168 = inst_t(thm_store.get("MEM_A_HD"))
+  let (mem_empty, mem_hd, mem_tl) = (inst_t(thm_store.get("MEM_A_EMPTY")), t168, t167)
   let t169 = @kernel.mk_var("h", ty)
   let (x_var, h_var) = (@kernel.mk_var("x", ty), t169)
   let t_var = @kernel.mk_var("t", @kernel.mk_type("list", @list.List([ty])))
@@ -740,20 +626,14 @@ pub fn mem_conv_univ(x171 : (@kernel.Term) -> @kernel.Thm raise, x172 : @kernel.
 ///|
 /// FILTER_A_EMPTY
 fn step_23() -> Unit raise {
-  let t174 = @simp.rewrite_tac(@list.List([@lists.filter()]))
+  let t174 = @simp.rewrite_tac(@list.List([@lists.thm("FILTER")]))
   thm_store.set("FILTER_A_EMPTY", @tactics.prove(@term_syntax.parse_term("FILTER((P : (A) -> Bool), NIL) == NIL"), t174))
-}
-
-///|
-/// `FILTER_A_EMPTY` (not in the signature of its module)
-pub fn filter_a_empty() -> @kernel.Thm {
-  thm_store.get("FILTER_A_EMPTY")
 }
 
 ///|
 /// FILTER_A_HD
 fn step_24() -> Unit raise {
-  let t176 = @simp.simp_tac(@list.List([@lists.filter()]))
+  let t176 = @simp.simp_tac(@list.List([@lists.thm("FILTER")]))
   let t177 = (@term_syntax.parse_term("(P : (A) -> Bool)((h : A)) == true → FILTER(P, CONS(h, (t : List[A]))) == CONS(h, FILTER(P, t))"), t176)
   thm_store.set("FILTER_A_HD", my_rule((fn(x175 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x175.0, x175.1)
@@ -761,25 +641,13 @@ fn step_24() -> Unit raise {
 }
 
 ///|
-/// `FILTER_A_HD` (not in the signature of its module)
-pub fn filter_a_hd() -> @kernel.Thm {
-  thm_store.get("FILTER_A_HD")
-}
-
-///|
 /// FILTER_A_TL
 fn step_25() -> Unit raise {
-  let t179 = @simp.simp_tac(@list.List([@lists.filter()]))
+  let t179 = @simp.simp_tac(@list.List([@lists.thm("FILTER")]))
   let t180 = (@term_syntax.parse_term("(P : (A) -> Bool)((h : A)) == false → FILTER(P, CONS(h, (t : List[A]))) == FILTER(P, t)"), t179)
   thm_store.set("FILTER_A_TL", my_rule((fn(x178 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x178.0, x178.1)
   })(t180)))
-}
-
-///|
-/// `FILTER_A_TL` (not in the signature of its module)
-pub fn filter_a_tl() -> @kernel.Thm {
-  thm_store.get("FILTER_A_TL")
 }
 
 ///|
@@ -798,9 +666,9 @@ pub fn filter_conv_univ(x181 : (@kernel.Term) -> @kernel.Thm raise, x182 : @kern
   let inst_t : (@kernel.Thm) -> @kernel.Thm raise = fn(x186 : @kernel.Thm) -> @kernel.Thm {
     ((x185 : @kernel.Thm) => @kernel.inst_type(@list.List([(ty, @kernel.aty)]), x185))(x186)
   }
-  let t187 = inst_t(filter_a_tl())
-  let t188 = inst_t(filter_a_hd())
-  let (filter_empty, filter_hd, filter_tl) = (inst_t(filter_a_empty()), t188, t187)
+  let t187 = inst_t(thm_store.get("FILTER_A_TL"))
+  let t188 = inst_t(thm_store.get("FILTER_A_HD"))
+  let (filter_empty, filter_hd, filter_tl) = (inst_t(thm_store.get("FILTER_A_EMPTY")), t188, t187)
   let p_var = @kernel.mk_var("P", p_ty)
   let h_var = @kernel.mk_var("h", ty)
   let t_var = @kernel.mk_var("t", @kernel.mk_type("list", @list.List([ty])))
@@ -832,27 +700,15 @@ pub fn filter_conv_univ(x181 : (@kernel.Term) -> @kernel.Thm raise, x182 : @kern
 ///|
 /// MAP_AB_EMPTY
 fn step_26() -> Unit raise {
-  let t190 = @simp.rewrite_tac(@list.List([@lists.map()]))
+  let t190 = @simp.rewrite_tac(@list.List([@lists.thm("MAP")]))
   thm_store.set("MAP_AB_EMPTY", @tactics.prove(@term_syntax.parse_term("MAP((f : (A) -> B), NIL) == NIL"), t190))
-}
-
-///|
-/// `MAP_AB_EMPTY` (not in the signature of its module)
-pub fn map_ab_empty() -> @kernel.Thm {
-  thm_store.get("MAP_AB_EMPTY")
 }
 
 ///|
 /// MAP_AB_CONS
 fn step_27() -> Unit raise {
-  let t191 = @simp.rewrite_tac(@list.List([@lists.map()]))
+  let t191 = @simp.rewrite_tac(@list.List([@lists.thm("MAP")]))
   thm_store.set("MAP_AB_CONS", @tactics.prove(@term_syntax.parse_term("MAP((f : (A) -> B), CONS((h : A), (t : List[A]))) == CONS(f(h), MAP(f, t))"), t191))
-}
-
-///|
-/// `MAP_AB_CONS` (not in the signature of its module)
-pub fn map_ab_cons() -> @kernel.Thm {
-  thm_store.get("MAP_AB_CONS")
 }
 
 ///|
@@ -872,8 +728,8 @@ pub fn map_conv_univ(x192 : (@kernel.Term) -> @kernel.Thm raise, x193 : @kernel.
       ((x195 : @kernel.Thm) => @kernel.inst_type(@list.List([(a_type, @kernel.aty), (b_type, @basics.bty)]), x195))(x196)
     })(x197))
   }
-  let t198 = inst_t(map_ab_cons())
-  let (map_empty, map_cons) = (inst_t(map_ab_empty()), t198)
+  let t198 = inst_t(thm_store.get("MAP_AB_CONS"))
+  let (map_empty, map_cons) = (inst_t(thm_store.get("MAP_AB_EMPTY")), t198)
   fn map_conv_raw(x199 : @kernel.Term) -> @kernel.Thm raise {
     let list_tm_1 = x199
     if @kernel.is_comb(list_tm_1) {
@@ -895,27 +751,15 @@ pub fn map_conv_univ(x192 : (@kernel.Term) -> @kernel.Thm raise, x193 : @kernel.
 ///|
 /// ALL_A_HD
 fn step_28() -> Unit raise {
-  let t200 = @simp.simp_tac(@list.List([@lists.all()]))
+  let t200 = @simp.simp_tac(@list.List([@lists.thm("ALL")]))
   thm_store.set("ALL_A_HD", @bool.undisch_all(@tactics.prove(@term_syntax.parse_term("ALL((P : (A) -> Bool), CONS((h : A), (t : List[A]))) → P(h)"), t200)))
-}
-
-///|
-/// `ALL_A_HD` (not in the signature of its module)
-pub fn all_a_hd() -> @kernel.Thm {
-  thm_store.get("ALL_A_HD")
 }
 
 ///|
 /// ALL_A_TL
 fn step_29() -> Unit raise {
-  let t201 = @simp.simp_tac(@list.List([@lists.all()]))
+  let t201 = @simp.simp_tac(@list.List([@lists.thm("ALL")]))
   thm_store.set("ALL_A_TL", @bool.undisch_all(@tactics.prove(@term_syntax.parse_term("ALL((P : (A) -> Bool), CONS((h : A), (t : List[A]))) → ALL(P, t)"), t201)))
-}
-
-///|
-/// `ALL_A_TL` (not in the signature of its module)
-pub fn all_a_tl() -> @kernel.Thm {
-  thm_store.get("ALL_A_TL")
 }
 
 ///|
@@ -939,8 +783,8 @@ pub fn get_all(x202 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
       ((x206 : @kernel.Thm) => @kernel.inst_type(@list.List([(ty, @kernel.aty)]), x206))(x207)
     })(x208))
   }
-  let t209 = inst_t(all_a_tl())
-  let (all_hd, all_tl) = (inst_t(all_a_hd()), t209)
+  let t209 = inst_t(thm_store.get("ALL_A_TL"))
+  let (all_hd, all_tl) = (inst_t(thm_store.get("ALL_A_HD")), t209)
   fn get_all_raw(x210 : @kernel.Thm, x211 : @kernel.Term) -> @list.List[@kernel.Thm] raise {
     let all_th = x210
     let list_tm_1 = x211
@@ -980,8 +824,8 @@ pub fn select_all(x213 : @kernel.Thm, x214 : @list.List[Int64]) -> @list.List[@k
       ((x218 : @kernel.Thm) => @kernel.inst_type(@list.List([(ty, @kernel.aty)]), x218))(x219)
     })(x220))
   }
-  let t221 = inst_t(all_a_tl())
-  let (all_hd, all_tl) = (inst_t(all_a_hd()), t221)
+  let t221 = inst_t(thm_store.get("ALL_A_TL"))
+  let (all_hd, all_tl) = (inst_t(thm_store.get("ALL_A_HD")), t221)
   fn get_all_raw(x222 : @kernel.Thm, x223 : @kernel.Term, x224 : @list.List[Int64], x225 : Int64) -> @list.List[@kernel.Thm] raise {
     let all_th = x222
     let list_tm_1 = x223
@@ -1009,40 +853,22 @@ pub fn select_all(x213 : @kernel.Thm, x214 : @list.List[Int64]) -> @list.List[@k
 ///|
 /// SET_OF_LIST_A_EMPTY
 fn step_30() -> Unit raise {
-  let t227 = @simp.rewrite_tac(@list.List([@sets.set_of_list()]))
+  let t227 = @simp.rewrite_tac(@list.List([@sets.thm("set_of_list")]))
   thm_store.set("SET_OF_LIST_A_EMPTY", @tactics.prove(@term_syntax.parse_term("(set_of_list : (List[A], A) -> Bool)((NIL : List[A])) == ({} : (A) -> Bool)"), t227))
-}
-
-///|
-/// `SET_OF_LIST_A_EMPTY` (not in the signature of its module)
-pub fn set_of_list_a_empty() -> @kernel.Thm {
-  thm_store.get("SET_OF_LIST_A_EMPTY")
 }
 
 ///|
 /// SET_OF_LIST_A_H
 fn step_31() -> Unit raise {
-  let t228 = @simp.rewrite_tac(@list.List([@sets.set_of_list()]))
+  let t228 = @simp.rewrite_tac(@list.List([@sets.thm("set_of_list")]))
   thm_store.set("SET_OF_LIST_A_H", @tactics.prove(@term_syntax.parse_term("set_of_list([(h : A)]) == {h}"), t228))
-}
-
-///|
-/// `SET_OF_LIST_A_H` (not in the signature of its module)
-pub fn set_of_list_a_h() -> @kernel.Thm {
-  thm_store.get("SET_OF_LIST_A_H")
 }
 
 ///|
 /// SET_OF_LIST_A_CONS
 fn step_32() -> Unit raise {
-  let t229 = @simp.rewrite_tac(@list.List([@sets.set_of_list()]))
+  let t229 = @simp.rewrite_tac(@list.List([@sets.thm("set_of_list")]))
   thm_store.set("SET_OF_LIST_A_CONS", @tactics.prove(@term_syntax.parse_term("set_of_list(CONS((h : A), (t : List[A]))) == INSERT(h, set_of_list(t))"), t229))
-}
-
-///|
-/// `SET_OF_LIST_A_CONS` (not in the signature of its module)
-pub fn set_of_list_a_cons() -> @kernel.Thm {
-  thm_store.get("SET_OF_LIST_A_CONS")
 }
 
 ///|
@@ -1061,8 +887,8 @@ pub fn set_of_list_conv(x230 : @kernel.Term) -> @kernel.Thm raise {
   let inst_t : (@kernel.Thm) -> @kernel.Thm raise = fn(x234 : @kernel.Thm) -> @kernel.Thm {
     ((x233 : @kernel.Thm) => @kernel.inst_type(@list.List([(ty, @kernel.aty)]), x233))(x234)
   }
-  let t235 = inst_t(set_of_list_a_cons())
-  let (set_of_list_h, set_of_list_cons) = (inst_t(set_of_list_a_h()), t235)
+  let t235 = inst_t(thm_store.get("SET_OF_LIST_A_CONS"))
+  let (set_of_list_h, set_of_list_cons) = (inst_t(thm_store.get("SET_OF_LIST_A_H")), t235)
   fn set_of_list_conv_raw(x236 : @kernel.Term, x237 : @kernel.Term) -> @kernel.Thm raise {
     let h_tm = x236
     let t_tm = x237
@@ -1079,7 +905,7 @@ pub fn set_of_list_conv(x230 : @kernel.Term) -> @kernel.Thm raise {
     let (h_tm_1, t_tm_1) = @kernel.dest_comb(list_tm)
     set_of_list_conv_raw(@kernel.rand(h_tm_1), t_tm_1)
   } else {
-    inst_t(set_of_list_a_empty())
+    inst_t(thm_store.get("SET_OF_LIST_A_EMPTY"))
   }
 }
 

@@ -6,11 +6,9 @@ import {
 }
 
 // Values
-pub fn arithmetic_progression() -> @hol_light_kernel.Thm
-
-pub fn arithmetic_progression_lemma() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
+
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

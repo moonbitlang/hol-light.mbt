@@ -15,44 +15,44 @@ test "Formal_ineqs/arith/float_theory matches Formal_ineqs/arith/float_theory.ml
   log.capture_stdout()
   // BEGIN generated theorem list
   log.attempt("Float_theory.min_exp_def", () => {
-    sthm(@float_theory.min_exp_def())
+    sthm(@float_theory.thm("min_exp_def"))
   })
-  log.attempt("Float_theory.float", () => sthm(@float_theory.float()))
+  log.attempt("Float_theory.float", () => sthm(@float_theory.thm("float")))
   log.attempt("Float_theory.arith_base_def", () => {
-    sthm(@float_theory.arith_base_def())
+    sthm(@float_theory.thm("arith_base_def"))
   })
   log.attempt("Float_theory.arith_base_neq0", () => {
-    sthm(@float_theory.arith_base_neq0())
+    sthm(@float_theory.thm("arith_base_neq0"))
   })
-  log.attempt("Float_theory.float_alt", () => sthm(@float_theory.float_alt()))
+  log.attempt("Float_theory.float_alt", () => sthm(@float_theory.thm("float_alt")))
   log.attempt("Float_theory.FLOAT_OF_NUM", () => {
-    sthm(@float_theory.float_of_num())
+    sthm(@float_theory.thm("FLOAT_OF_NUM"))
   })
-  log.attempt("Float_theory.FLOAT_NEG", () => sthm(@float_theory.float_neg()))
+  log.attempt("Float_theory.FLOAT_NEG", () => sthm(@float_theory.thm("FLOAT_NEG")))
   log.attempt("Float_theory.FLOAT_NEG_F", () => {
-    sthm(@float_theory.float_neg_f())
+    sthm(@float_theory.thm("FLOAT_NEG_F"))
   })
   log.attempt("Float_theory.FLOAT_NEG_T", () => {
-    sthm(@float_theory.float_neg_t())
+    sthm(@float_theory.thm("FLOAT_NEG_T"))
   })
   log.attempt("Float_theory.FLOAT_F_POS", () => {
-    sthm(@float_theory.float_f_pos())
+    sthm(@float_theory.thm("FLOAT_F_POS"))
   })
   log.attempt("Float_theory.FLOAT_T_NEG", () => {
-    sthm(@float_theory.float_t_neg())
+    sthm(@float_theory.thm("FLOAT_T_NEG"))
   })
-  log.attempt("Float_theory.FLOAT_EQ_0", () => sthm(@float_theory.float_eq_0()))
+  log.attempt("Float_theory.FLOAT_EQ_0", () => sthm(@float_theory.thm("FLOAT_EQ_0")))
   log.attempt("Float_theory.FLOAT_F_bound", () => {
-    sthm(@float_theory.float_f_bound())
+    sthm(@float_theory.thm("FLOAT_F_bound"))
   })
   log.attempt("Float_theory.FLOAT_T_bound", () => {
-    sthm(@float_theory.float_t_bound())
+    sthm(@float_theory.thm("FLOAT_T_bound"))
   })
   log.attempt("Float_theory.FLOAT_INTERVAL_FT_IMP_0", () => {
-    sthm(@float_theory.float_interval_ft_imp_0())
+    sthm(@float_theory.thm("FLOAT_INTERVAL_FT_IMP_0"))
   })
-  log.attempt("Float_theory.FLOAT_0", () => sthm(@float_theory.float_0()))
-  log.attempt("Float_theory.FLOAT_ABS", () => sthm(@float_theory.float_abs()))
+  log.attempt("Float_theory.FLOAT_0", () => sthm(@float_theory.thm("FLOAT_0")))
+  log.attempt("Float_theory.FLOAT_ABS", () => sthm(@float_theory.thm("FLOAT_ABS")))
   // END generated theorem list
   let _ = @term_syntax.parse_term
   log.attempt("types", () => {

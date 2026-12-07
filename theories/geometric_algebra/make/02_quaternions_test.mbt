@@ -30,16 +30,16 @@ test "Geometric_Algebra/quaternions matches Geometric_Algebra/quaternions.ml" {
   log.show_theory_trace("Geometric_Algebra/quaternions")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("DIMINDEX_GA010", () => sthm(@quaternions.dimindex_ga010()))
+  log.attempt("DIMINDEX_GA010", () => sthm(@quaternions.thm("DIMINDEX_GA010")))
   log.attempt("COMPLEX_PRODUCT_GA010", () => {
-    sthm(@quaternions.complex_product_ga010())
+    sthm(@quaternions.thm("COMPLEX_PRODUCT_GA010"))
   })
-  log.attempt("DIMINDEX_GA020", () => sthm(@quaternions.dimindex_ga020()))
+  log.attempt("DIMINDEX_GA020", () => sthm(@quaternions.thm("DIMINDEX_GA020")))
   log.attempt("QUAT_PRODUCT_GA020", () => {
-    sthm(@quaternions.quat_product_ga020())
+    sthm(@quaternions.thm("QUAT_PRODUCT_GA020"))
   })
-  log.attempt("geomalg_300_quat", () => sthm(@quaternions.geomalg_300_quat()))
-  log.attempt("CNJ_QUAT", () => sthm(@quaternions.cnj_quat()))
+  log.attempt("geomalg_300_quat", () => sthm(@quaternions.thm("geomalg_300_quat")))
+  log.attempt("CNJ_QUAT", () => sthm(@quaternions.thm("CNJ_QUAT")))
   // END generated theorem list
   let _ = @term_syntax.parse_term
   log.attempt("types", () => {

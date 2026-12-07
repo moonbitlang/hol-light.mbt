@@ -4,6 +4,12 @@
 let thm_store : @theory.Store = @theory.store("Library/binomial")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// binom
 fn step_1() -> Unit raise {
   thm_store.set("binom",
@@ -14,17 +20,11 @@ fn step_1() -> Unit raise {
 }
 
 ///|
-/// `binom`
-pub fn binom() -> @kernel.Thm {
-  thm_store.get("binom")
-}
-
-///|
 /// BINOM_0
 fn step_2() -> Unit raise {
   let t1 = @tactics.then_tac(
     @nums.induct_tac,
-    @simp.rewrite_tac(@list.List([binom(), @nums.not_suc()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("binom"), @nums.thm("NOT_SUC")])),
   )
   thm_store.set("BINOM_0",
     @tactics.prove(
@@ -35,22 +35,16 @@ fn step_2() -> Unit raise {
 }
 
 ///|
-/// `BINOM_0`
-pub fn binom_0() -> @kernel.Thm {
-  thm_store.get("BINOM_0")
-}
-
-///|
 /// BINOM_LT
 fn step_3() -> Unit raise {
   let t3 = @simp.asm_simp_tac(
     @list.List([
       @int.arith_rule(@term_syntax.parse_term("(n : Num) < (k : Num) → n < SUC(k)")),
-      @calc_num.arith(),
+      @calc_num.thm("ARITH"),
     ]),
   )
   let t2 = @simp.rewrite_tac(
-    @list.List([binom(), @calc_num.arith(), @arith.lt_suc(), @arith.lt()]),
+    @list.List([thm_store.get("binom"), @calc_num.thm("ARITH"), @arith.thm("LT_SUC"), @arith.thm("LT")]),
   )
   let t4 = @tactics.then_tac(
     @tactics.then_tac(@tactics.then_tac(@nums.induct_tac, @nums.induct_tac), t2),
@@ -62,33 +56,21 @@ fn step_3() -> Unit raise {
 }
 
 ///|
-/// `BINOM_LT`
-pub fn binom_lt() -> @kernel.Thm {
-  thm_store.get("BINOM_LT")
-}
-
-///|
 /// BINOM_REFL
 fn step_4() -> Unit raise {
   let t5 = @tactics.then_tac(
     @nums.induct_tac,
     @simp.asm_simp_tac(
-      @list.List([binom(), binom_lt(), @arith.lt(), @calc_num.arith()]),
+      @list.List([thm_store.get("binom"), thm_store.get("BINOM_LT"), @arith.thm("LT"), @calc_num.thm("ARITH")]),
     ),
   )
   thm_store.set("BINOM_REFL", @tactics.prove(@term_syntax.parse_term("∀ n : Num, binom((n, n)) == 1"), t5))
 }
 
 ///|
-/// `BINOM_REFL`
-pub fn binom_refl() -> @kernel.Thm {
-  thm_store.get("BINOM_REFL")
-}
-
-///|
 /// BINOM_1
 fn step_5() -> Unit raise {
-  let t6 = @simp.asm_rewrite_tac(@list.List([binom()]))
+  let t6 = @simp.asm_rewrite_tac(@list.List([thm_store.get("binom")]))
   let t7 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -105,17 +87,11 @@ fn step_5() -> Unit raise {
 }
 
 ///|
-/// `BINOM_1`
-pub fn binom_1() -> @kernel.Thm {
-  thm_store.get("BINOM_1")
-}
-
-///|
 /// BINOM_FACT
 fn step_6() -> Unit raise {
   let t21 = @tactics.conv_tac(@grobner.num_ring)
   let t20 = @simp.rewrite_tac(
-    @list.List([@arith.add_clauses(), @arith.fact(), binom()]),
+    @list.List([@arith.thm("ADD_CLAUSES"), @arith.thm("FACT"), thm_store.get("binom")]),
   )
   let t19 = @tactics.pop_assum(fn(
     x16 : @kernel.Thm,
@@ -234,10 +210,10 @@ fn step_6() -> Unit raise {
   })
   let t8 = @simp.rewrite_tac(
     @list.List([
-      @arith.add_clauses(),
-      @arith.fact(),
-      @arith.mult_clauses(),
-      binom(),
+      @arith.thm("ADD_CLAUSES"),
+      @arith.thm("FACT"),
+      @arith.thm("MULT_CLAUSES"),
+      thm_store.get("binom"),
     ]),
   )
   let t22 = @tactics.then_tac(
@@ -250,10 +226,10 @@ fn step_6() -> Unit raise {
                 @nums.induct_tac,
                 @simp.rewrite_tac(
                   @list.List([
-                    @arith.fact(),
-                    @arith.add_clauses(),
-                    @arith.mult_clauses(),
-                    binom_refl(),
+                    @arith.thm("FACT"),
+                    @arith.thm("ADD_CLAUSES"),
+                    @arith.thm("MULT_CLAUSES"),
+                    thm_store.get("BINOM_REFL"),
                   ]),
                 ),
               ),
@@ -278,25 +254,19 @@ fn step_6() -> Unit raise {
 }
 
 ///|
-/// `BINOM_FACT`
-pub fn binom_fact() -> @kernel.Thm {
-  thm_store.get("BINOM_FACT")
-}
-
-///|
 /// BINOM_EQ_0
 fn step_7() -> Unit raise {
   let t33 = @simp.asm_rewrite_tac(
     @list.List([
-      @equal.gsym(@arith.lt_nz()),
-      @arith.mult_clauses(),
-      @arith.fact_lt(),
+      @equal.gsym(@arith.thm("LT_NZ")),
+      @arith.thm("MULT_CLAUSES"),
+      @arith.thm("FACT_LT"),
     ]),
   )
   let t31 = @term_syntax.parse_term("(k : Num)")
   let t32 = @tactics.mp_tac(
     @equal.sym(
-      @bool.specl(@list.List([@term_syntax.parse_term("(d : Num)"), t31]), binom_fact()),
+      @bool.specl(@list.List([@term_syntax.parse_term("(d : Num)"), t31]), thm_store.get("BINOM_FACT")),
     ),
   )
   let t30 = @tactics.disch_then(
@@ -347,14 +317,14 @@ fn step_7() -> Unit raise {
       }
     }),
   )
-  let t26 = @simp.once_rewrite_tac(@list.List([@arith.add_sym()]))
-  let t25 = @simp.rewrite_tac(@list.List([@arith.not_lt(), @arith.le_exists()]))
+  let t26 = @simp.once_rewrite_tac(@list.List([@arith.thm("ADD_SYM")]))
+  let t25 = @simp.rewrite_tac(@list.List([@arith.thm("NOT_LT"), @arith.thm("LE_EXISTS")]))
   let t24 = @simp.once_rewrite_tac(
-    @list.List([@equal.gsym(@class.contrapos_thm())]),
+    @list.List([@equal.gsym(@class.thm("CONTRAPOS_THM"))]),
   )
   let t23 = @list.List([
     @tactics.all_tac,
-    @meson.meson_tac(@list.List([binom_lt()])),
+    @meson.meson_tac(@list.List([thm_store.get("BINOM_LT")])),
   ])
   let t34 = @tactics.then_tac(
     @tactics.then_tac(
@@ -390,19 +360,13 @@ fn step_7() -> Unit raise {
 }
 
 ///|
-/// `BINOM_EQ_0`
-pub fn binom_eq_0() -> @kernel.Thm {
-  thm_store.get("BINOM_EQ_0")
-}
-
-///|
 /// BINOM_PENULT
 fn step_8() -> Unit raise {
   let t39 = @simp.rewrite_tac(
-    @list.List([@arith.add(), @arith.add_0(), @arith.add_suc(), @nums.suc_inj()]),
+    @list.List([@arith.thm("ADD"), @arith.thm("ADD_0"), @arith.thm("ADD_SUC"), @nums.thm("SUC_INJ")]),
   )
   let t40 = @list.List([
-    @simp.rewrite_tac(@list.List([binom_eq_0(), @arith.lt()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("BINOM_EQ_0"), @arith.thm("LT")])),
     t39,
   ])
   let t38 = @tactics.subgoal_then(@term_syntax.parse_term("binom(((n : Num), SUC(n))) == 0"), fn(
@@ -455,7 +419,7 @@ fn step_8() -> Unit raise {
     @tactics.then_tac(
       @tactics.then_tac(
         @nums.induct_tac,
-        @simp.asm_rewrite_tac(@list.List([binom(), @arith.one(), binom_refl()])),
+        @simp.asm_rewrite_tac(@list.List([thm_store.get("binom"), @arith.thm("ONE"), thm_store.get("BINOM_REFL")])),
       ),
       t38,
     ),
@@ -467,15 +431,9 @@ fn step_8() -> Unit raise {
 }
 
 ///|
-/// `BINOM_PENULT`
-pub fn binom_penult() -> @kernel.Thm {
-  thm_store.get("BINOM_PENULT")
-}
-
-///|
 /// BINOM_GE_TOP
 fn step_9() -> Unit raise {
-  let t55 = @simp.rewrite_tac(@list.List([binom_eq_0()]))
+  let t55 = @simp.rewrite_tac(@list.List([thm_store.get("BINOM_EQ_0")]))
   let t54 = @tactics.match_mp_tac(
     @int.arith_rule(
       @term_syntax.parse_term("!((c : Num) == 0) → (n : Num) <= (b : Num) → n + 1 <= c + b"),
@@ -550,13 +508,13 @@ fn step_9() -> Unit raise {
       }
     })(((x51 : @kernel.Thm) => @bool.spec(t50, x51))(x52))
   })
-  let t46 = @simp.rewrite_tac(@list.List([@arith.add1(), @arith.le_refl()]))
+  let t46 = @simp.rewrite_tac(@list.List([@arith.thm("ADD1"), @arith.thm("LE_REFL")]))
   let t45 = @simp.asm_simp_tac(
-    @list.List([binom_1(), @calc_num.arith_suc(), binom()]),
+    @list.List([thm_store.get("BINOM_1"), @calc_num.thm("ARITH_SUC"), thm_store.get("binom")]),
   )
   let t44 = @class.asm_cases_tac(@term_syntax.parse_term("(m : Num) == 0"))
   let t43 = @tactics.conv_tac(@calc_num.num_reduce_conv)
-  let t42 = @simp.rewrite_tac(@list.List([binom()]))
+  let t42 = @simp.rewrite_tac(@list.List([thm_store.get("binom")]))
   let t56 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -603,16 +561,10 @@ fn step_9() -> Unit raise {
 }
 
 ///|
-/// `BINOM_GE_TOP`
-pub fn binom_ge_top() -> @kernel.Thm {
-  thm_store.get("BINOM_GE_TOP")
-}
-
-///|
 /// BINOM_TOP_STEP
 fn step_10() -> Unit raise {
   let t83 = @tactics.conv_tac(@grobner.num_ring)
-  let t82 = @simp.rewrite_tac(@list.List([@arith.lt_nz()]))
+  let t82 = @simp.rewrite_tac(@list.List([@arith.thm("LT_NZ")]))
   let t80 = @term_syntax.parse_term("(k : Num)")
   let t81 = @tactics.map_every(
     fn(
@@ -637,31 +589,31 @@ fn step_10() -> Unit raise {
       ) -> @kernel.Thm raise,
     ) raise) raise {
       let t = x78
-      @tactics.mp_tac(@bool.spec(t, @arith.fact_lt()))
+      @tactics.mp_tac(@bool.spec(t, @arith.thm("FACT_LT")))
     },
     @list.List([@term_syntax.parse_term("(d : Num)"), t80]),
   )
   let t77 = @simp.rewrite_tac(
     @list.List([
-      @equal.gsym(@arith.add1()),
-      @arith.add_clauses(),
-      @arith.fact(),
-      @arith.add_ac(),
+      @equal.gsym(@arith.thm("ADD1")),
+      @arith.thm("ADD_CLAUSES"),
+      @arith.thm("FACT"),
+      @arith.thm("ADD_AC"),
     ]),
   )
   let t75 = @term_syntax.parse_term("(k : Num)")
   let t76 = @tactics.mp_tac(
-    @bool.specl(@list.List([@term_syntax.parse_term("(d : Num)"), t75]), binom_fact()),
+    @bool.specl(@list.List([@term_syntax.parse_term("(d : Num)"), t75]), thm_store.get("BINOM_FACT")),
   )
   let t73 = @term_syntax.parse_term("(k : Num)")
   let t74 = @tactics.mp_tac(
-    @bool.specl(@list.List([@term_syntax.parse_term("(d : Num) + 1"), t73]), binom_fact()),
+    @bool.specl(@list.List([@term_syntax.parse_term("(d : Num) + 1"), t73]), thm_store.get("BINOM_FACT")),
   )
   let t72 = @simp.rewrite_tac(
     @list.List([
-      @equal.gsym(@arith.add_assoc()),
-      @arith.add_sub(),
-      @arith.add_sub2(),
+      @equal.gsym(@arith.thm("ADD_ASSOC")),
+      @arith.thm("ADD_SUB"),
+      @arith.thm("ADD_SUB2"),
     ]),
   )
   let t71 = @tactics.disch_then(
@@ -713,7 +665,7 @@ fn step_10() -> Unit raise {
     }),
   )
   let t65 = @simp.rewrite_rule(
-    @list.List([@arith.not_lt(), @arith.le_exists()]),
+    @list.List([@arith.thm("NOT_LT"), @arith.thm("LE_EXISTS")]),
   )
   let t67 = @tactics.first_x_assum(fn(
     x66 : @kernel.Thm,
@@ -784,7 +736,7 @@ fn step_10() -> Unit raise {
     })(t65(x66))
   })
   let t60 = @simp.asm_simp_tac(
-    @list.List([binom_lt(), @arith.sub_refl(), @arith.mult_clauses()]),
+    @list.List([thm_store.get("BINOM_LT"), @arith.thm("SUB_REFL"), @arith.thm("MULT_CLAUSES")]),
   )
   let t58 = @drule.match_mp(
     @int.arith_rule(@term_syntax.parse_term("(n : Num) < (k : Num) → n + 1 == k || n + 1 < k")),
@@ -862,16 +814,10 @@ fn step_10() -> Unit raise {
 }
 
 ///|
-/// `BINOM_TOP_STEP`
-pub fn binom_top_step() -> @kernel.Thm {
-  thm_store.get("BINOM_TOP_STEP")
-}
-
-///|
 /// BINOM_BOTTOM_STEP
 fn step_11() -> Unit raise {
   let t111 = @tactics.conv_tac(@grobner.num_ring)
-  let t110 = @simp.rewrite_tac(@list.List([@arith.lt_nz()]))
+  let t110 = @simp.rewrite_tac(@list.List([@arith.thm("LT_NZ")]))
   let t108 = @term_syntax.parse_term("(k : Num)")
   let t109 = @tactics.map_every(
     fn(
@@ -896,31 +842,31 @@ fn step_11() -> Unit raise {
       ) -> @kernel.Thm raise,
     ) raise) raise {
       let t = x106
-      @tactics.mp_tac(@bool.spec(t, @arith.fact_lt()))
+      @tactics.mp_tac(@bool.spec(t, @arith.thm("FACT_LT")))
     },
     @list.List([@term_syntax.parse_term("(d : Num)"), t108]),
   )
   let t105 = @simp.rewrite_tac(
     @list.List([
-      @equal.gsym(@arith.add1()),
-      @arith.add_clauses(),
-      @arith.fact(),
-      @arith.add_ac(),
+      @equal.gsym(@arith.thm("ADD1")),
+      @arith.thm("ADD_CLAUSES"),
+      @arith.thm("FACT"),
+      @arith.thm("ADD_AC"),
     ]),
   )
   let t103 = @term_syntax.parse_term("(k : Num) + 1")
   let t104 = @tactics.mp_tac(
-    @bool.specl(@list.List([@term_syntax.parse_term("(d : Num)"), t103]), binom_fact()),
+    @bool.specl(@list.List([@term_syntax.parse_term("(d : Num)"), t103]), thm_store.get("BINOM_FACT")),
   )
   let t101 = @term_syntax.parse_term("(k : Num)")
   let t102 = @tactics.mp_tac(
-    @bool.specl(@list.List([@term_syntax.parse_term("(d : Num) + 1"), t101]), binom_fact()),
+    @bool.specl(@list.List([@term_syntax.parse_term("(d : Num) + 1"), t101]), thm_store.get("BINOM_FACT")),
   )
   let t100 = @simp.rewrite_tac(
     @list.List([
-      @equal.gsym(@arith.add_assoc()),
-      @arith.add_sub(),
-      @arith.add_sub2(),
+      @equal.gsym(@arith.thm("ADD_ASSOC")),
+      @arith.thm("ADD_SUB"),
+      @arith.thm("ADD_SUB2"),
     ]),
   )
   let t99 = @tactics.disch_then(
@@ -972,7 +918,7 @@ fn step_11() -> Unit raise {
     }),
   )
   let t93 = @simp.rewrite_rule(
-    @list.List([@arith.not_lt(), @arith.le_exists()]),
+    @list.List([@arith.thm("NOT_LT"), @arith.thm("LE_EXISTS")]),
   )
   let t95 = @tactics.first_x_assum(fn(
     x94 : @kernel.Thm,
@@ -1043,7 +989,7 @@ fn step_11() -> Unit raise {
     })(t93(x94))
   })
   let t88 = @simp.asm_simp_tac(
-    @list.List([binom_lt(), @arith.sub_refl(), @arith.mult_clauses()]),
+    @list.List([thm_store.get("BINOM_LT"), @arith.thm("SUB_REFL"), @arith.thm("MULT_CLAUSES")]),
   )
   let t86 = @drule.match_mp(
     @int.arith_rule(@term_syntax.parse_term("(n : Num) < (k : Num) + 1 → n == k || n < k")),
@@ -1121,12 +1067,6 @@ fn step_11() -> Unit raise {
 }
 
 ///|
-/// `BINOM_BOTTOM_STEP`
-pub fn binom_bottom_step() -> @kernel.Thm {
-  thm_store.get("BINOM_BOTTOM_STEP")
-}
-
-///|
 /// HAS_SIZE_RESTRICTED_POWERSET
 fn step_12() -> Unit raise {
   let t114 = @meson.asm_meson_tac(@list.List([]))
@@ -1143,19 +1083,19 @@ fn step_12() -> Unit raise {
     t115,
   )
   let t122 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
-  let t121 = @tactics.mp_tac(@nums.suc_inj())
-  let t120 = @simp.simp_tac(@list.List([@sets.card_clauses()]))
+  let t121 = @tactics.mp_tac(@nums.thm("SUC_INJ"))
+  let t120 = @simp.simp_tac(@list.List([@sets.thm("CARD_CLAUSES")]))
   let t119 = @simp.once_rewrite_tac(
     @list.List([
       @class.taut(@term_syntax.parse_term("((p : Bool) && (q : Bool) && (r : Bool)) == !(p && q → !r)")),
     ]),
   )
   let t118 = @simp.rewrite_tac(
-    @list.List([@sets.has_size(), @sets.finite_insert()]),
+    @list.List([@sets.thm("HAS_SIZE"), @sets.thm("FINITE_INSERT")]),
   )
   let t117 = @simp.rewrite_tac(
     @list.List([
-      @sets.in_elim_thm(),
+      @sets.thm("IN_ELIM_THM"),
       @sets.set_rule(
         @term_syntax.parse_term("{(y : _) | IN(y, UNION((t : (_) -> Bool), IMAGE((f : (_) -> _), (s : (_) -> Bool)))) && (P : (_) -> Bool)(y)} == UNION({(y : _) | IN(y, t) && P(y)}, IMAGE(f, {(x : _) | IN(x, s) && P(f(x))}))"),
       ),
@@ -1174,8 +1114,8 @@ fn step_12() -> Unit raise {
                     @simp.rewrite_tac(
                       @list.List([
                         @simp.rewrite_rule(
-                          @list.List([@sets.extension(), @sets.in_elim_thm()]),
-                        )(@sets.powerset_clauses()),
+                          @list.List([@sets.thm("EXTENSION"), @sets.thm("IN_ELIM_THM")]),
+                        )(@sets.thm("POWERSET_CLAUSES")),
                       ]),
                     ),
                     t116,
@@ -1203,14 +1143,14 @@ fn step_12() -> Unit raise {
   let t157 = @sets.set_tac(@list.List([]))
   let t156 = @tactics.undisch_tac(@term_syntax.parse_term("!IN((a : A), (t : (A) -> Bool))"))
   let t155 = @simp.rewrite_tac(
-    @list.List([@sets.in_image(), @sets.in_elim_thm(), @sets.has_size_suc()]),
+    @list.List([@sets.thm("IN_IMAGE"), @sets.thm("IN_ELIM_THM"), @sets.thm("HAS_SIZE_SUC")]),
   )
   let t154 = @simp.rewrite_tac(
     @list.List([
-      @sets.disjoint(),
-      @sets.extension(),
-      @sets.in_inter(),
-      @sets.not_in_empty(),
+      @sets.thm("DISJOINT"),
+      @sets.thm("EXTENSION"),
+      @sets.thm("IN_INTER"),
+      @sets.thm("NOT_IN_EMPTY"),
     ]),
   )
   let t152 = @sets.set_tac(@list.List([]))
@@ -1220,7 +1160,7 @@ fn step_12() -> Unit raise {
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.then_tac(
-          @tactics.match_mp_tac(@sets.has_size_image_inj()),
+          @tactics.match_mp_tac(@sets.thm("HAS_SIZE_IMAGE_INJ")),
           t150,
         ),
         t151,
@@ -1230,7 +1170,7 @@ fn step_12() -> Unit raise {
     @tactics.all_tac,
   ])
   let t149 = @simp.asm_simp_tac(@list.List([]))
-  let t148 = @tactics.match_mp_tac(@sets.has_size_union())
+  let t148 = @tactics.match_mp_tac(@sets.thm("HAS_SIZE_UNION"))
   let t147 = @simp.asm_simp_tac(@list.List([setstep_lemma]))
   let t146 = @tactics.first_x_assum(fn(
     x143 : @kernel.Thm,
@@ -1283,7 +1223,7 @@ fn step_12() -> Unit raise {
     @tactics.x_gen_tac,
     @list.List([@term_syntax.parse_term("(a : A)"), t141]),
   )
-  let t140 = @simp.rewrite_tac(@list.List([@theorems.left_imp_exists_thm()]))
+  let t140 = @simp.rewrite_tac(@list.List([@theorems.thm("LEFT_IMP_EXISTS_THM")]))
   let t139 = @simp.gen_rewrite_tac(
     fn(
       x136 : (@kernel.Term) -> @kernel.Thm raise,
@@ -1291,7 +1231,7 @@ fn step_12() -> Unit raise {
       let s137 = @equal.land_conv(x136)
       fn(x138 : @kernel.Term) -> @kernel.Thm raise { s137(x138) }
     },
-    @list.List([@sets.has_size_clauses()]),
+    @list.List([@sets.thm("HAS_SIZE_CLAUSES")]),
   )
   let t134 = @term_syntax.parse_term("(m : Num)")
   let t135 = @tactics.map_every(
@@ -1302,19 +1242,19 @@ fn step_12() -> Unit raise {
   let t132 = @tactics.then_tac(
     @simp.simp_tac(
       @list.List([
-        @sets.has_size_0(),
-        @sets.subset_empty(),
-        @sets.has_size_suc(),
+        @sets.thm("HAS_SIZE_0"),
+        @sets.thm("SUBSET_EMPTY"),
+        @sets.thm("HAS_SIZE_SUC"),
       ]),
     ),
     t131,
   )
   let t130 = @sets.set_tac(@list.List([]))
   let t129 = @simp.rewrite_tac(
-    @list.List([@sets.not_in_empty(), @sets.has_size_0()]),
+    @list.List([@sets.thm("NOT_IN_EMPTY"), @sets.thm("HAS_SIZE_0")]),
   )
   let t128 = @simp.simp_tac(
-    @list.List([@sets.extension(), @sets.in_sing(), @sets.in_elim_thm()]),
+    @list.List([@sets.thm("EXTENSION"), @sets.thm("IN_SING"), @sets.thm("IN_ELIM_THM")]),
   )
   let t127 = @tactics.exists_tac(@term_syntax.parse_term("({} : (A) -> Bool)"))
   let t126 = @tactics.conv_tac(@sets.has_size_conv)
@@ -1336,7 +1276,7 @@ fn step_12() -> Unit raise {
     @tactics.all_tac,
   ])
   let t125 = @tactics.repeat_tac(@tactics.conj_tac)
-  let t124 = @simp.rewrite_tac(@list.List([binom()]))
+  let t124 = @simp.rewrite_tac(@list.List([thm_store.get("binom")]))
   let t158 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -1407,16 +1347,10 @@ fn step_12() -> Unit raise {
 }
 
 ///|
-/// `HAS_SIZE_RESTRICTED_POWERSET`
-pub fn has_size_restricted_powerset() -> @kernel.Thm {
-  thm_store.get("HAS_SIZE_RESTRICTED_POWERSET")
-}
-
-///|
 /// CARD_RESTRICTED_POWERSET
 fn step_13() -> Unit raise {
-  let t169 = @simp.simp_tac(@list.List([@sets.has_size()]))
-  let t166 = @drule.match_mp(has_size_restricted_powerset())
+  let t169 = @simp.simp_tac(@list.List([@sets.thm("HAS_SIZE")]))
+  let t166 = @drule.match_mp(thm_store.get("HAS_SIZE_RESTRICTED_POWERSET"))
   let t163 = @term_syntax.parse_term("(k : Num)")
   let t168 = @tactics.disch_then(fn(
     x167 : @kernel.Thm,
@@ -1508,7 +1442,7 @@ fn step_13() -> Unit raise {
       })(((x164 : @kernel.Thm) => @bool.spec(t163, x164))(x165))
     })(t166(x167))
   })
-  let t159 = @simp.rewrite_tac(@list.List([@sets.finite_has_size()]))
+  let t159 = @simp.rewrite_tac(@list.List([@sets.thm("FINITE_HAS_SIZE")]))
   let t170 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t159),
@@ -1525,54 +1459,48 @@ fn step_13() -> Unit raise {
 }
 
 ///|
-/// `CARD_RESTRICTED_POWERSET`
-pub fn card_restricted_powerset() -> @kernel.Thm {
-  thm_store.get("CARD_RESTRICTED_POWERSET")
-}
-
-///|
 /// BINOMIAL_THEOREM
 fn step_14() -> Unit raise {
-  let t186 = @simp.rewrite_tac(@list.List([@arith.mult_ac()]))
+  let t186 = @simp.rewrite_tac(@list.List([@arith.thm("MULT_AC")]))
   let t185 = @simp.simp_tac(
     @list.List([
-      @calc_num.arith(),
+      @calc_num.thm("ARITH"),
       @int.arith_rule(@term_syntax.parse_term("(k : Num) <= (n : Num) → SUC(n) - k == SUC(n - k)")),
-      @arith.exp(),
+      @arith.thm("EXP"),
     ]),
   )
   let t184 = @simp.simp_tac(
     @list.List([
-      binom_lt(),
-      @arith.lt(),
-      @arith.mult_clauses(),
-      @arith.add_clauses(),
-      @arith.sub_0(),
-      @arith.exp(),
-      binom(),
+      thm_store.get("BINOM_LT"),
+      @arith.thm("LT"),
+      @arith.thm("MULT_CLAUSES"),
+      @arith.thm("ADD_CLAUSES"),
+      @arith.thm("SUB_0"),
+      @arith.thm("EXP"),
+      thm_store.get("binom"),
     ]),
   )
   let t183 = @simp.simp_tac(
-    @list.List([@iterate.nsum_clauses_left(), @arith.le_0()]),
+    @list.List([@iterate.thm("NSUM_CLAUSES_LEFT"), @arith.thm("LE_0")]),
   )
   let t182 = @simp.rewrite_tac(
     @list.List([
-      @iterate.nsum_clauses_numseg(),
-      @equal.gsym(@arith.add1()),
-      @arith.le_suc(),
-      @arith.le_0(),
+      @iterate.thm("NSUM_CLAUSES_NUMSEG"),
+      @equal.gsym(@arith.thm("ADD1")),
+      @arith.thm("LE_SUC"),
+      @arith.thm("LE_0"),
     ]),
   )
   let t180 = @term_syntax.parse_term("nsum(op_dot_dot((m : Num) + 1, (n : Num) + 1), (i : Num) => (f : (Num) -> Num)(i))")
   let t181 = @simp.simp_tac(
     @list.List([
-      @arith.add1(),
-      @equal.sym(@simp.rewrite_conv(@list.List([@iterate.nsum_offset()]))(t180)),
+      @arith.thm("ADD1"),
+      @equal.sym(@simp.rewrite_conv(@list.List([@iterate.thm("NSUM_OFFSET")]))(t180)),
     ]),
   )
-  let t178 = @simp.rewrite_tac(@list.List([@equal.gsym(@arith.exp())]))
+  let t178 = @simp.rewrite_tac(@list.List([@equal.gsym(@arith.thm("EXP"))]))
   let t179 = @list.List([
-    @simp.rewrite_tac(@list.List([@arith.mult_ac(), @arith.sub_suc()])),
+    @simp.rewrite_tac(@list.List([@arith.thm("MULT_AC"), @arith.thm("SUB_SUC")])),
     t178,
   ])
   let t177 = @tactics.match_mp_tac(
@@ -1582,34 +1510,34 @@ fn step_14() -> Unit raise {
   )
   let t176 = @simp.rewrite_tac(
     @list.List([
-      @arith.right_add_distrib(),
-      @iterate.nsum_add_numseg(),
-      @arith.mult_clauses(),
-      @arith.sub_0(),
+      @arith.thm("RIGHT_ADD_DISTRIB"),
+      @iterate.thm("NSUM_ADD_NUMSEG"),
+      @arith.thm("MULT_CLAUSES"),
+      @arith.thm("SUB_0"),
     ]),
   )
-  let t174 = @equal.gsym(@iterate.nsum_lmul())
+  let t174 = @equal.gsym(@iterate.thm("NSUM_LMUL"))
   let t175 = @simp.asm_rewrite_tac(
-    @list.List([@arith.exp(), binom(), @equal.gsym(@arith.add1()), t174]),
+    @list.List([@arith.thm("EXP"), thm_store.get("binom"), @equal.gsym(@arith.thm("ADD1")), t174]),
   )
   let t173 = @simp.simp_tac(
     @list.List([
-      @iterate.nsum_clauses_left(),
-      @arith.add1(),
+      @iterate.thm("NSUM_CLAUSES_LEFT"),
+      @arith.thm("ADD1"),
       @int.arith_rule(@term_syntax.parse_term("0 <= (n : Num) + 1")),
-      @iterate.nsum_offset(),
+      @iterate.thm("NSUM_OFFSET"),
     ]),
   )
   let t172 = @simp.rewrite_tac(
     @list.List([
-      @iterate.nsum_sing_numseg(),
-      binom(),
-      @arith.sub_refl(),
-      @arith.exp(),
-      @arith.mult_clauses(),
+      @iterate.thm("NSUM_SING_NUMSEG"),
+      thm_store.get("binom"),
+      @arith.thm("SUB_REFL"),
+      @arith.thm("EXP"),
+      @arith.thm("MULT_CLAUSES"),
     ]),
   )
-  let t171 = @simp.asm_rewrite_tac(@list.List([@arith.exp()]))
+  let t171 = @simp.asm_rewrite_tac(@list.List([@arith.thm("EXP")]))
   let t187 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -1665,54 +1593,48 @@ fn step_14() -> Unit raise {
 }
 
 ///|
-/// `BINOMIAL_THEOREM`
-pub fn binomial_theorem() -> @kernel.Thm {
-  thm_store.get("BINOMIAL_THEOREM")
-}
-
-///|
 /// REAL_BINOMIAL_THEOREM
 fn step_15() -> Unit raise {
-  let t203 = @simp.rewrite_tac(@list.List([@real.real_mul_ac()]))
+  let t203 = @simp.rewrite_tac(@list.List([@real.thm("REAL_MUL_AC")]))
   let t202 = @simp.simp_tac(
     @list.List([
-      @calc_num.arith(),
+      @calc_num.thm("ARITH"),
       @int.arith_rule(@term_syntax.parse_term("(k : Num) <= (n : Num) → SUC(n) - k == SUC(n - k)")),
-      @realax.real_pow(),
+      @realax.thm("real_pow"),
     ]),
   )
   let t201 = @simp.simp_tac(
     @list.List([
-      @iterate.sum_clauses_left(),
-      @arith.le_0(),
-      binom_lt(),
-      @arith.lt(),
-      @realax.real_mul_lid(),
-      @arith.sub_0(),
-      @realax.real_pow(),
-      binom(),
-      @calc_int.real_mul_lzero(),
-      @calc_int.real_add_rid(),
+      @iterate.thm("SUM_CLAUSES_LEFT"),
+      @arith.thm("LE_0"),
+      thm_store.get("BINOM_LT"),
+      @arith.thm("LT"),
+      @realax.thm("REAL_MUL_LID"),
+      @arith.thm("SUB_0"),
+      @realax.thm("real_pow"),
+      thm_store.get("binom"),
+      @calc_int.thm("REAL_MUL_LZERO"),
+      @calc_int.thm("REAL_ADD_RID"),
     ]),
   )
   let t200 = @simp.rewrite_tac(
     @list.List([
-      @iterate.sum_clauses_numseg(),
-      @equal.gsym(@arith.add1()),
-      @arith.le_suc(),
-      @arith.le_0(),
+      @iterate.thm("SUM_CLAUSES_NUMSEG"),
+      @equal.gsym(@arith.thm("ADD1")),
+      @arith.thm("LE_SUC"),
+      @arith.thm("LE_0"),
     ]),
   )
   let t198 = @term_syntax.parse_term("sum(op_dot_dot((m : Num) + 1, (n : Num) + 1), (i : Num) => (f : (Num) -> Real)(i))")
   let t199 = @simp.simp_tac(
     @list.List([
-      @arith.add1(),
-      @equal.sym(@simp.rewrite_conv(@list.List([@iterate.sum_offset()]))(t198)),
+      @arith.thm("ADD1"),
+      @equal.sym(@simp.rewrite_conv(@list.List([@iterate.thm("SUM_OFFSET")]))(t198)),
     ]),
   )
-  let t196 = @simp.simp_tac(@list.List([@equal.gsym(@realax.real_pow())]))
+  let t196 = @simp.simp_tac(@list.List([@equal.gsym(@realax.thm("real_pow"))]))
   let t197 = @list.List([
-    @simp.simp_tac(@list.List([@real.real_mul_ac(), @arith.sub_suc()])),
+    @simp.simp_tac(@list.List([@real.thm("REAL_MUL_AC"), @arith.thm("SUB_SUC")])),
     t196,
   ])
   let t195 = @tactics.match_mp_tac(
@@ -1722,37 +1644,37 @@ fn step_15() -> Unit raise {
   )
   let t194 = @simp.rewrite_tac(
     @list.List([
-      @real.real_add_rdistrib(),
-      @iterate.sum_add_numseg(),
-      @realax.real_mul_lid(),
-      @arith.sub_0(),
+      @real.thm("REAL_ADD_RDISTRIB"),
+      @iterate.thm("SUM_ADD_NUMSEG"),
+      @realax.thm("REAL_MUL_LID"),
+      @arith.thm("SUB_0"),
     ]),
   )
   let t193 = @simp.rewrite_tac(
-    @list.List([@equal.gsym(@realax.real_of_num_add())]),
+    @list.List([@equal.gsym(@realax.thm("REAL_OF_NUM_ADD"))]),
   )
-  let t191 = @equal.gsym(@iterate.sum_lmul())
+  let t191 = @equal.gsym(@iterate.thm("SUM_LMUL"))
   let t192 = @simp.asm_rewrite_tac(
-    @list.List([@realax.real_pow(), binom(), @equal.gsym(@arith.add1()), t191]),
+    @list.List([@realax.thm("real_pow"), thm_store.get("binom"), @equal.gsym(@arith.thm("ADD1")), t191]),
   )
   let t190 = @simp.simp_tac(
     @list.List([
-      @iterate.sum_clauses_left(),
-      @arith.add1(),
+      @iterate.thm("SUM_CLAUSES_LEFT"),
+      @arith.thm("ADD1"),
       @int.arith_rule(@term_syntax.parse_term("0 <= (n : Num) + 1")),
-      @iterate.sum_offset(),
+      @iterate.thm("SUM_OFFSET"),
     ]),
   )
   let t189 = @simp.rewrite_tac(
     @list.List([
-      @iterate.sum_sing_numseg(),
-      binom(),
-      @arith.sub_refl(),
-      @realax.real_pow(),
-      @realax.real_mul_lid(),
+      @iterate.thm("SUM_SING_NUMSEG"),
+      thm_store.get("binom"),
+      @arith.thm("SUB_REFL"),
+      @realax.thm("real_pow"),
+      @realax.thm("REAL_MUL_LID"),
     ]),
   )
-  let t188 = @simp.asm_rewrite_tac(@list.List([@realax.real_pow()]))
+  let t188 = @simp.asm_rewrite_tac(@list.List([@realax.thm("real_pow")]))
   let t204 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -1808,34 +1730,28 @@ fn step_15() -> Unit raise {
 }
 
 ///|
-/// `REAL_BINOMIAL_THEOREM`
-pub fn real_binomial_theorem() -> @kernel.Thm {
-  thm_store.get("REAL_BINOMIAL_THEOREM")
-}
-
-///|
 /// BINOM_TOP_STEP_REAL
 fn step_16() -> Unit raise {
   let t218 = @tactics.conv_tac(@calc_rat.real_field)
   let t217 = @simp.rewrite_tac(
-    @list.List([@equal.gsym(@realax.real_of_num_le())]),
+    @list.List([@equal.gsym(@realax.thm("REAL_OF_NUM_LE"))]),
   )
   let t216 = @tactics.undisch_tac(@term_syntax.parse_term("(k : Num) <= (n : Num)"))
-  let t212 = @equal.gsym(@real.real_of_num_sub())
-  let t213 = @equal.gsym(@realax.real_of_num_add())
-  let t214 = @equal.gsym(@realax.real_of_num_mul())
+  let t212 = @equal.gsym(@real.thm("REAL_OF_NUM_SUB"))
+  let t213 = @equal.gsym(@realax.thm("REAL_OF_NUM_ADD"))
+  let t214 = @equal.gsym(@realax.thm("REAL_OF_NUM_MUL"))
   let t215 = @simp.asm_simp_tac(
-    @list.List([@equal.gsym(@realax.real_of_num_eq()), t214, t213, t212]),
+    @list.List([@equal.gsym(@realax.thm("REAL_OF_NUM_EQ")), t214, t213, t212]),
   )
   let t210 = @term_syntax.parse_term("(k : Num)")
   let t211 = @tactics.mp_tac(
     @bool.specl(
       @list.List([@term_syntax.parse_term("(n : Num)"), t210]),
-      binom_top_step(),
+      thm_store.get("BINOM_TOP_STEP"),
     ),
   )
   let t209 = @simp.asm_simp_tac(
-    @list.List([binom_lt(), @calc_int.real_mul_rzero()]),
+    @list.List([thm_store.get("BINOM_LT"), @calc_int.thm("REAL_MUL_RZERO")]),
   )
   let t206 = @drule.match_mp(
     @int.arith_rule(
@@ -1865,7 +1781,7 @@ fn step_16() -> Unit raise {
   ) raise) raise {
     @tactics.strip_assume_tac(t206(x207))
   })
-  let t205 = @simp.asm_rewrite_tac(@list.List([binom_refl()]))
+  let t205 = @simp.asm_rewrite_tac(@list.List([thm_store.get("BINOM_REFL")]))
   let t219 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -1903,20 +1819,14 @@ fn step_16() -> Unit raise {
 }
 
 ///|
-/// `BINOM_TOP_STEP_REAL`
-pub fn binom_top_step_real() -> @kernel.Thm {
-  thm_store.get("BINOM_TOP_STEP_REAL")
-}
-
-///|
 /// BINOM_BOTTOM_STEP_REAL
 fn step_17() -> Unit raise {
   let t226 = @tactics.conv_tac(@calc_rat.real_field)
-  let t222 = @equal.gsym(@real.real_of_num_sub())
-  let t223 = @equal.gsym(@realax.real_of_num_add())
-  let t224 = @equal.gsym(@realax.real_of_num_mul())
+  let t222 = @equal.gsym(@real.thm("REAL_OF_NUM_SUB"))
+  let t223 = @equal.gsym(@realax.thm("REAL_OF_NUM_ADD"))
+  let t224 = @equal.gsym(@realax.thm("REAL_OF_NUM_MUL"))
   let t225 = @simp.asm_simp_tac(
-    @list.List([@equal.gsym(@realax.real_of_num_eq()), t224, t223, t222]),
+    @list.List([@equal.gsym(@realax.thm("REAL_OF_NUM_EQ")), t224, t223, t222]),
   )
   let t221 = @term_syntax.parse_term("(k : Num)")
   let t227 = @tactics.then_tac(
@@ -1924,7 +1834,7 @@ fn step_17() -> Unit raise {
       @tactics.mp_tac(
         @bool.specl(
           @list.List([@term_syntax.parse_term("(n : Num)"), t221]),
-          binom_bottom_step(),
+          thm_store.get("BINOM_BOTTOM_STEP"),
         ),
       ),
       t225,
@@ -1934,9 +1844,9 @@ fn step_17() -> Unit raise {
   let t228 = @list.List([
     @simp.asm_simp_tac(
       @list.List([
-        binom_lt(),
+        thm_store.get("BINOM_LT"),
         @int.arith_rule(@term_syntax.parse_term("(n : Num) < (k : Num) → n < k + 1")),
-        @calc_int.real_mul_rzero(),
+        @calc_int.thm("REAL_MUL_RZERO"),
       ]),
     ),
     t227,
@@ -1957,21 +1867,15 @@ fn step_17() -> Unit raise {
 }
 
 ///|
-/// `BINOM_BOTTOM_STEP_REAL`
-pub fn binom_bottom_step_real() -> @kernel.Thm {
-  thm_store.get("BINOM_BOTTOM_STEP_REAL")
-}
-
-///|
 /// REAL_OF_NUM_BINOM
 fn step_18() -> Unit raise {
   let t242 = @simp.rewrite_tac(
-    @list.List([@realax.real_of_num_mul(), @arith.mult_ac()]),
+    @list.List([@realax.thm("REAL_OF_NUM_MUL"), @arith.thm("MULT_AC")]),
   )
-  let t241 = @simp.rewrite_tac(@list.List([@equal.gsym(binom_fact())]))
-  let t240 = @simp.once_rewrite_tac(@list.List([@arith.add_sym()]))
-  let t239 = @simp.rewrite_tac(@list.List([@arith.add_sub2()]))
-  let t235 = @simp.rewrite_rule(@list.List([@arith.le_exists()]))
+  let t241 = @simp.rewrite_tac(@list.List([@equal.gsym(thm_store.get("BINOM_FACT"))]))
+  let t240 = @simp.once_rewrite_tac(@list.List([@arith.thm("ADD_SYM")]))
+  let t239 = @simp.rewrite_tac(@list.List([@arith.thm("ADD_SUB2")]))
+  let t235 = @simp.rewrite_rule(@list.List([@arith.thm("LE_EXISTS")]))
   let t236 = @tactics.choose_then(fn(
     x232 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -2043,14 +1947,14 @@ fn step_18() -> Unit raise {
   })
   let t231 = @simp.simp_tac(
     @list.List([
-      @real.real_eq_rdiv_eq(),
-      @real.real_lt_mul(),
-      @real.real_of_num_lt(),
-      @arith.fact_lt(),
+      @real.thm("REAL_EQ_RDIV_EQ"),
+      @real.thm("REAL_LT_MUL"),
+      @real.thm("REAL_OF_NUM_LT"),
+      @arith.thm("FACT_LT"),
     ]),
   )
   let t230 = @simp.asm_simp_tac(
-    @list.List([binom_lt(), @equal.gsym(@arith.not_le())]),
+    @list.List([thm_store.get("BINOM_LT"), @equal.gsym(@arith.thm("NOT_LE"))]),
   )
   let t243 = @tactics.then_tac(
     @tactics.then_tac(
@@ -2086,18 +1990,12 @@ fn step_18() -> Unit raise {
 }
 
 ///|
-/// `REAL_OF_NUM_BINOM`
-pub fn real_of_num_binom() -> @kernel.Thm {
-  thm_store.get("REAL_OF_NUM_BINOM")
-}
-
-///|
 /// BINOM_BOTH_STEP_REAL
 fn step_19() -> Unit raise {
   let t253 = @tactics.conv_tac(@calc_rat.real_field)
-  let t251 = @equal.gsym(@realax.real_of_num_eq())
+  let t251 = @equal.gsym(@realax.thm("REAL_OF_NUM_EQ"))
   let t252 = @simp.rewrite_tac(
-    @list.List([@equal.gsym(@realax.real_of_num_add()), t251]),
+    @list.List([@equal.gsym(@realax.thm("REAL_OF_NUM_ADD")), t251]),
   )
   let t250 = @tactics.pop_assum(fn(
     x247 : @kernel.Thm,
@@ -2145,8 +2043,8 @@ fn step_19() -> Unit raise {
       s248(x249)
     }
   })
-  let t246 = @simp.asm_rewrite_tac(@list.List([binom_refl()]))
-  let t245 = @simp.rewrite_tac(@list.List([@arith.eq_add_rcancel()]))
+  let t246 = @simp.asm_rewrite_tac(@list.List([thm_store.get("BINOM_REFL")]))
+  let t245 = @simp.rewrite_tac(@list.List([@arith.thm("EQ_ADD_RCANCEL")]))
   let t244 = @tactics.repeat_tac(@tactics.gen_tac)
   let t254 = @tactics.then_tac(
     @tactics.then_tac(
@@ -2156,7 +2054,7 @@ fn step_19() -> Unit raise {
             @tactics.then_tac(
               @tactics.then_tac(
                 @simp.rewrite_tac(
-                  @list.List([binom_top_step_real(), binom_bottom_step_real()]),
+                  @list.List([thm_store.get("BINOM_TOP_STEP_REAL"), thm_store.get("BINOM_BOTTOM_STEP_REAL")]),
                 ),
                 t244,
               ),
@@ -2181,23 +2079,17 @@ fn step_19() -> Unit raise {
 }
 
 ///|
-/// `BINOM_BOTH_STEP_REAL`
-pub fn binom_both_step_real() -> @kernel.Thm {
-  thm_store.get("BINOM_BOTH_STEP_REAL")
-}
-
-///|
 /// BINOM_BOTH_STEP
 fn step_20() -> Unit raise {
   let t257 = @tactics.conv_tac(@calc_rat.real_field)
   let t256 = @simp.rewrite_tac(
-    @list.List([binom_both_step_real(), @equal.gsym(@realax.real_of_num_add())]),
+    @list.List([thm_store.get("BINOM_BOTH_STEP_REAL"), @equal.gsym(@realax.thm("REAL_OF_NUM_ADD"))]),
   )
-  let t255 = @equal.gsym(@realax.real_of_num_mul())
+  let t255 = @equal.gsym(@realax.thm("REAL_OF_NUM_MUL"))
   let t258 = @tactics.then_tac(
     @tactics.then_tac(
       @simp.rewrite_tac(
-        @list.List([@equal.gsym(@realax.real_of_num_eq()), t255]),
+        @list.List([@equal.gsym(@realax.thm("REAL_OF_NUM_EQ")), t255]),
       ),
       t256,
     ),
@@ -2212,20 +2104,14 @@ fn step_20() -> Unit raise {
 }
 
 ///|
-/// `BINOM_BOTH_STEP`
-pub fn binom_both_step() -> @kernel.Thm {
-  thm_store.get("BINOM_BOTH_STEP")
-}
-
-///|
 /// BINOM_BOTH_STEP_DOWN
 fn step_21() -> Unit raise {
-  let t261 = @simp.rewrite_tac(@list.List([@arith.mult_clauses()]))
+  let t261 = @simp.rewrite_tac(@list.List([@arith.thm("MULT_CLAUSES")]))
   let t260 = @simp.rewrite_tac(
-    @list.List([@arith.suc_sub1(), @arith.add1(), binom_both_step()]),
+    @list.List([@arith.thm("SUC_SUB1"), @arith.thm("ADD1"), thm_store.get("BINOM_BOTH_STEP")]),
   )
   let t259 = @simp.simp_tac(
-    @list.List([binom_lt(), @arith.lt_0(), @arith.lt_refl(), @calc_num.arith()]),
+    @list.List([thm_store.get("BINOM_LT"), @arith.thm("LT_0"), @arith.thm("LT_REFL"), @calc_num.thm("ARITH")]),
   )
   let t262 = @tactics.then_tac(
     @tactics.then_tac(
@@ -2243,26 +2129,20 @@ fn step_21() -> Unit raise {
 }
 
 ///|
-/// `BINOM_BOTH_STEP_DOWN`
-pub fn binom_both_step_down() -> @kernel.Thm {
-  thm_store.get("BINOM_BOTH_STEP_DOWN")
-}
-
-///|
 /// BINOM
 fn step_22() -> Unit raise {
-  let t278 = @simp.rewrite_tac(@list.List([@arith.mult_ac()]))
+  let t278 = @simp.rewrite_tac(@list.List([@arith.thm("MULT_AC")]))
   let t277 = @simp.rewrite_tac(
-    @list.List([@equal.gsym(binom_fact()), @arith.add_sub()]),
+    @list.List([@equal.gsym(thm_store.get("BINOM_FACT")), @arith.thm("ADD_SUB")]),
   )
-  let t276 = @simp.once_rewrite_tac(@list.List([@arith.add_sym()]))
+  let t276 = @simp.once_rewrite_tac(@list.List([@arith.thm("ADD_SYM")]))
   let t272 = @simp.gen_rewrite_rule(
     fn(
       x271 : (@kernel.Term) -> @kernel.Thm raise,
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x271
     },
-    @list.List([@arith.le_exists()]),
+    @list.List([@arith.thm("LE_EXISTS")]),
   )
   let t273 = @tactics.choose_then(fn(
     x268 : @kernel.Thm,
@@ -2334,13 +2214,13 @@ fn step_22() -> Unit raise {
     t273(t272(x274))
   })
   let t267 = @simp.simp_tac(
-    @list.List([@arith.lt_mult(), @arith.fact_lt(), @arith.add_clauses()]),
+    @list.List([@arith.thm("LT_MULT"), @arith.thm("FACT_LT"), @arith.thm("ADD_CLAUSES")]),
   )
   let t266 = @tactics.exists_tac(@term_syntax.parse_term("0"))
-  let t265 = @tactics.match_mp_tac(@arith.div_uniq())
+  let t265 = @tactics.match_mp_tac(@arith.thm("DIV_UNIQ"))
   let t264 = @tactics.conv_tac(@equal.sym_conv)
   let t263 = @simp.asm_simp_tac(
-    @list.List([binom_eq_0(), @equal.gsym(@arith.not_le())]),
+    @list.List([thm_store.get("BINOM_EQ_0"), @equal.gsym(@arith.thm("NOT_LE"))]),
   )
   let t279 = @tactics.then_tac(
     @tactics.then_tac(
@@ -2379,12 +2259,6 @@ fn step_22() -> Unit raise {
       t279,
     ),
   )
-}
-
-///|
-/// `BINOM`
-pub fn binom_v1() -> @kernel.Thm {
-  thm_store.get("BINOM")
 }
 
 ///|
@@ -2444,7 +2318,7 @@ fn step_23() -> Unit raise {
         @kernel.rand(@equal.lhand(x286))
       })(@kernel.rand(x287))
     },
-    binom_both_step_down(),
+    thm_store.get("BINOM_BOTH_STEP_DOWN"),
   )
   let t281 = @tactics.conv_tac(@int.number_rule)
   let t282 = @list.List([
@@ -2644,18 +2518,12 @@ fn step_23() -> Unit raise {
 }
 
 ///|
-/// `DIVIDES_GCD_BINOM`
-pub fn divides_gcd_binom() -> @kernel.Thm {
-  thm_store.get("DIVIDES_GCD_BINOM")
-}
-
-///|
 /// DIVIDES_COPRIME_BINOM
 fn step_24() -> Unit raise {
   let t302 = @meson.meson_tac(
     @list.List([
-      divides_gcd_binom(),
-      @arith.mult_clauses(),
+      thm_store.get("DIVIDES_GCD_BINOM"),
+      @arith.thm("MULT_CLAUSES"),
       @int.number_rule(@term_syntax.parse_term("coprime(((n : Num), (k : Num))) == (gcd((n, k)) == 1)")),
     ]),
   )
@@ -2668,18 +2536,12 @@ fn step_24() -> Unit raise {
 }
 
 ///|
-/// `DIVIDES_COPRIME_BINOM`
-pub fn divides_coprime_binom() -> @kernel.Thm {
-  thm_store.get("DIVIDES_COPRIME_BINOM")
-}
-
-///|
 /// DIVIDES_PRIME_BINOM
 fn step_25() -> Unit raise {
   let t310 = @meson.asm_meson_tac(
-    @list.List([@int.prime_coprime_eq_nondivisible()]),
+    @list.List([@int.thm("PRIME_COPRIME_EQ_NONDIVISIBLE")]),
   )
-  let t308 = @drule.match_mp(@int.divides_le())
+  let t308 = @drule.match_mp(@int.thm("DIVIDES_LE"))
   let t311 = @list.List([
     @tactics.then_tac(
       @tactics.first_assum(fn(
@@ -2755,7 +2617,7 @@ fn step_25() -> Unit raise {
     t310,
   ])
   let t304 = @class.asm_cases_tac(@term_syntax.parse_term("divides((p : Num), (n : Num))"))
-  let t303 = @tactics.match_mp_tac(divides_coprime_binom())
+  let t303 = @tactics.match_mp_tac(thm_store.get("DIVIDES_COPRIME_BINOM"))
   let t312 = @tactics.thenl(
     @tactics.then_tac(
       @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t303),
@@ -2772,16 +2634,10 @@ fn step_25() -> Unit raise {
 }
 
 ///|
-/// `DIVIDES_PRIME_BINOM`
-pub fn divides_prime_binom() -> @kernel.Thm {
-  thm_store.get("DIVIDES_PRIME_BINOM")
-}
-
-///|
 /// BINOM_SYM
 fn step_26() -> Unit raise {
   let t317 = @simp.rewrite_tac(
-    @list.List([@realax.real_of_num_mul(), @arith.mult_sym()]),
+    @list.List([@realax.thm("REAL_OF_NUM_MUL"), @arith.thm("MULT_SYM")]),
   )
   let t316 = @simp.asm_simp_tac(
     @list.List([
@@ -2792,11 +2648,11 @@ fn step_26() -> Unit raise {
     @list.List([@int.arith_rule(@term_syntax.parse_term("(n : Num) - (k : Num) <= n"))]),
   )
   let t314 = @simp.rewrite_tac(
-    @list.List([@equal.gsym(@realax.real_of_num_eq()), real_of_num_binom()]),
+    @list.List([@equal.gsym(@realax.thm("REAL_OF_NUM_EQ")), thm_store.get("REAL_OF_NUM_BINOM")]),
   )
   let t313 = @simp.asm_simp_tac(
     @list.List([
-      binom(),
+      thm_store.get("binom"),
       @int.arith_rule(@term_syntax.parse_term("!((k : Num) <= (n : Num)) → n - k == 0")),
     ]),
   )
@@ -2828,17 +2684,11 @@ fn step_26() -> Unit raise {
 }
 
 ///|
-/// `BINOM_SYM`
-pub fn binom_sym() -> @kernel.Thm {
-  thm_store.get("BINOM_SYM")
-}
-
-///|
 /// BINOM_MUL_SHIFT
 fn step_27() -> Unit raise {
   let t338 = @tactics.conv_tac(@calc_rat.real_field)
   let t337 = @simp.rewrite_tac(
-    @list.List([@equal.gsym(@realax.real_of_num_eq())]),
+    @list.List([@equal.gsym(@realax.thm("REAL_OF_NUM_EQ"))]),
   )
   let t332 = @term_syntax.parse_term("(m : Num) - (k : Num)")
   let t333 = @term_syntax.parse_term("(n : Num) - (k : Num)")
@@ -2919,7 +2769,7 @@ fn step_27() -> Unit raise {
             fn(x329 : @kernel.Thm) -> @kernel.Thm raise {
               @bool.spec(x328, x329)
             }
-          })(x330)(@arith.fact_nz())
+          })(x330)(@arith.thm("FACT_NZ"))
         })(x331),
       )
     },
@@ -2933,7 +2783,7 @@ fn step_27() -> Unit raise {
     ]),
   )
   let t323 = @tactics.rule_assum_tac(
-    @simp.rewrite_rule(@list.List([@arith.not_lt()])),
+    @simp.rewrite_rule(@list.List([@arith.thm("NOT_LT")])),
   )
   let t339 = @tactics.then_tac(
     @tactics.then_tac(
@@ -2973,8 +2823,8 @@ fn step_27() -> Unit raise {
             @class.cond_cases_tac,
             @simp.asm_rewrite_tac(
               @list.List([
-                @calc_int.real_mul_lzero(),
-                @calc_int.real_mul_rzero(),
+                @calc_int.thm("REAL_MUL_LZERO"),
+                @calc_int.thm("REAL_MUL_RZERO"),
               ]),
             ),
           ),
@@ -2986,12 +2836,12 @@ fn step_27() -> Unit raise {
     t339,
   ])
   let t321 = @class.asm_cases_tac(@term_syntax.parse_term("(n : Num) < (m : Num)"))
-  let t319 = @equal.gsym(@realax.real_of_num_mul())
+  let t319 = @equal.gsym(@realax.thm("REAL_OF_NUM_MUL"))
   let t320 = @simp.simp_tac(
     @list.List([
-      @equal.gsym(@realax.real_of_num_eq()),
+      @equal.gsym(@realax.thm("REAL_OF_NUM_EQ")),
       t319,
-      real_of_num_binom(),
+      thm_store.get("REAL_OF_NUM_BINOM"),
     ]),
   )
   let t341 = @tactics.thenl(
@@ -3010,19 +2860,13 @@ fn step_27() -> Unit raise {
 }
 
 ///|
-/// `BINOM_MUL_SHIFT`
-pub fn binom_mul_shift() -> @kernel.Thm {
-  thm_store.get("BINOM_MUL_SHIFT")
-}
-
-///|
 /// APPELL_SEQUENCE
 fn step_28() -> Unit raise {
   let t355 = @simp.asm_simp_tac(
     @list.List([
-      @realax.real_of_num_mul(),
-      @realax.real_of_num_eq(),
-      binom_mul_shift(),
+      @realax.thm("REAL_OF_NUM_MUL"),
+      @realax.thm("REAL_OF_NUM_EQ"),
+      thm_store.get("BINOM_MUL_SHIFT"),
     ]),
   )
   let t354 = @tactics.match_mp_tac(
@@ -3048,10 +2892,10 @@ fn step_28() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac),
   ])
   let t350 = @simp.rewrite_tac(
-    @list.List([@pair.pair_eq(), @iterate.in_numseg()]),
+    @list.List([@pair.thm("PAIR_EQ"), @iterate.thm("IN_NUMSEG")]),
   )
   let t349 = @simp.rewrite_tac(
-    @list.List([@sets.forall_in_gspec(), @sets.in_elim_pair_thm()]),
+    @list.List([@sets.thm("FORALL_IN_GSPEC"), @sets.thm("IN_ELIM_PAIR_THM")]),
   )
   let t348 = @tactics.exists_tac(
     @term_syntax.parse_term("GABS((f : ((Num, Num)) -> (Num, Num)) => ∀ x : Num, ∀ y : Num, GEQ(f((x, y)), (x + y, x)))"),
@@ -3059,15 +2903,15 @@ fn step_28() -> Unit raise {
   let t347 = @tactics.exists_tac(
     @term_syntax.parse_term("GABS((f : ((Num, Num)) -> (Num, Num)) => ∀ x : Num, ∀ y : Num, GEQ(f((x, y)), (y, x - y)))"),
   )
-  let t346 = @tactics.match_mp_tac(@iterate.sum_eq_general_inverses())
+  let t346 = @tactics.match_mp_tac(@iterate.thm("SUM_EQ_GENERAL_INVERSES"))
   let t345 = @simp.simp_tac(
-    @list.List([@iterate.sum_sum_product(), @iterate.finite_numseg()]),
+    @list.List([@iterate.thm("SUM_SUM_PRODUCT"), @iterate.thm("FINITE_NUMSEG")]),
   )
-  let t343 = @equal.gsym(@iterate.sum_rmul())
+  let t343 = @equal.gsym(@iterate.thm("SUM_RMUL"))
   let t344 = @simp.rewrite_tac(
-    @list.List([@equal.gsym(@iterate.sum_lmul()), t343]),
+    @list.List([@equal.gsym(@iterate.thm("SUM_LMUL")), t343]),
   )
-  let t342 = @simp.rewrite_tac(@list.List([real_binomial_theorem()]))
+  let t342 = @simp.rewrite_tac(@list.List([thm_store.get("REAL_BINOMIAL_THEOREM")]))
   let t356 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -3120,20 +2964,14 @@ fn step_28() -> Unit raise {
 }
 
 ///|
-/// `APPELL_SEQUENCE`
-pub fn appell_sequence() -> @kernel.Thm {
-  thm_store.get("APPELL_SEQUENCE")
-}
-
-///|
 /// NUM_BINOM_CONV
 fn step_29() -> Unit raise {
   let t361 = @simp.rewrite_tac(
     @list.List([
-      @arith.add1(),
-      @equal.gsym(binom_top_step()),
-      @arith.eq_mult_lcancel(),
-      @arith.sub_eq_0(),
+      @arith.thm("ADD1"),
+      @equal.gsym(thm_store.get("BINOM_TOP_STEP")),
+      @arith.thm("EQ_MULT_LCANCEL"),
+      @arith.thm("SUB_EQ_0"),
     ]),
   )
   let t362 = @tactics.then_tac(
@@ -3214,14 +3052,14 @@ fn step_29() -> Unit raise {
     @term_syntax.parse_term("binom(((n : Num), (k : Num))) == (y : Num) → k <= n → SUC(n) * y == (n + 1 - k) * (x : Num) → binom((SUC(n), k)) == x"),
     t362,
   )
-  let t363 = @simp.rewrite_tac(@list.List([binom_lt()]))
+  let t363 = @simp.rewrite_tac(@list.List([thm_store.get("BINOM_LT")]))
   let pth_0 = @tactics.prove(
     @term_syntax.parse_term("(n : Num) < (k : Num) → binom((n, k)) == 0"),
     t363,
   )
-  let t364 = @simp.rewrite_tac(@list.List([binom_refl()]))
+  let t364 = @simp.rewrite_tac(@list.List([thm_store.get("BINOM_REFL")]))
   let pth_1 = @tactics.prove(@term_syntax.parse_term("binom(((n : Num), n)) == 1"), t364)
-  let t365 = @meson.meson_tac(@list.List([binom_sym()]))
+  let t365 = @meson.meson_tac(@list.List([thm_store.get("BINOM_SYM")]))
   let pth_swap = @tactics.prove(
     @term_syntax.parse_term("(k : Num) <= (n : Num) → binom((n, k)) == binom((n, n - k))"),
     t365,

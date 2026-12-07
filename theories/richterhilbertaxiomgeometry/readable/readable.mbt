@@ -4,6 +4,12 @@
 let thm_store : @theory.Store = @theory.store("RichterHilbertAxiomGeometry/readable")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// `parse_qproof`
 pub fn parse_qproof(x1 : String) -> String raise {
   let s = x1
@@ -165,7 +171,7 @@ pub fn assume_(x64 : String, x65 : String, x66 : ((@list.List[(String, @kernel.T
       s74(x75)
     }
   }), tac)])
-  let t72 = @bool.spec(t, @class.excluded_middle())
+  let t72 = @bool.spec(t, @class.thm("EXCLUDED_MIDDLE"))
   @tactics.then_tac(@tactics.thenl(@tactics.disj_cases_then(fn(x69 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s70 = ((x68 : @kernel.Thm) => @tactics.label_tac(lab, x68))(x69)
     fn(x71 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
@@ -196,7 +202,7 @@ pub fn conj_tac(x81 : String, x82 : ((@list.List[(String, @kernel.Thm)], @kernel
   let string = x81
   let tac = x82
   if (string == "Right") {
-    @tactics.thenl(@tactics.then_tac(@simp.once_rewrite_tac(@list.List([@theorems.conj_sym()])), @tactics.conj_tac), @list.List([tac, @tactics.all_tac]))
+    @tactics.thenl(@tactics.then_tac(@simp.once_rewrite_tac(@list.List([@theorems.thm("CONJ_SYM")])), @tactics.conj_tac), @list.List([tac, @tactics.all_tac]))
   } else {
     if (string == "Left") {
       @tactics.thenl(@tactics.conj_tac, @list.List([tac, @tactics.all_tac]))
@@ -489,12 +495,6 @@ fn step_23() -> Unit raise {
 }
 
 ///|
-/// `SKOLEM_THM_GEN`
-pub fn skolem_thm_gen() -> @kernel.Thm {
-  thm_store.get("SKOLEM_THM_GEN")
-}
-
-///|
 /// MOD_MOD_REFL'
 fn step_25() -> Unit raise {
   thm_store.set("MOD_MOD_REFL'", prove(
@@ -507,28 +507,22 @@ fn step_25() -> Unit raise {
           TermsRule(
             tms => th => @bool.specl(tms, th),
             ["m", "n", "1"],
-            Thm("MOD_MOD", () => @arith.mod_mod()),
+            Thm("MOD_MOD", () => @arith.thm("MOD_MOD")),
           ),
         ),
         by(
           fol,
           [
             Label("H1"),
-            Thm("MULT_CLAUSES", () => @arith.mult_clauses()),
-            Thm("MULT_EQ_0", () => @arith.mult_eq_0()),
-            Thm("ONE", () => @arith.one()),
-            Thm("NOT_SUC", () => @nums.not_suc()),
+            Thm("MULT_CLAUSES", () => @arith.thm("MULT_CLAUSES")),
+            Thm("MULT_EQ_0", () => @arith.thm("MULT_EQ_0")),
+            Thm("ONE", () => @arith.thm("ONE")),
+            Thm("NOT_SUC", () => @nums.thm("NOT_SUC")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `MOD_MOD_REFL'`
-pub fn mod_mod_refl_p() -> @kernel.Thm {
-  thm_store.get("MOD_MOD_REFL'")
 }
 
 ///|
@@ -538,7 +532,7 @@ fn step_33() -> Unit raise {
     "∀ p : Num, ∀ q : Num, p * p == 2 * (q * q) → q == 0",
     steps_then(
       [
-        by_thm(@tactics.match_mp_tac, Thm("num_WF", () => @arith.num_wf())),
+        by_thm(@tactics.match_mp_tac, Thm("num_WF", () => @arith.thm("num_WF"))),
         intro_tac("forall p, A, forall q, B"),
         have("EVEN(p * p) == EVEN(2 * (q * q))", "", by(fol, [Label("B")])),
         have(
@@ -548,8 +542,8 @@ fn step_33() -> Unit raise {
             fol,
             [
               Prev,
-              Thm("EVEN_DOUBLE", () => @arith.even_double()),
-              Thm("EVEN_MULT", () => @arith.even_mult()),
+              Thm("EVEN_DOUBLE", () => @arith.thm("EVEN_DOUBLE")),
+              Thm("EVEN_MULT", () => @arith.thm("EVEN_MULT")),
             ],
           ),
         ),
@@ -557,7 +551,7 @@ fn step_33() -> Unit raise {
           "m",
           "∃ m : Num, p == 2 * m",
           "C",
-          by(fol, [Prev, Thm("EVEN_EXISTS", () => @arith.even_exists())]),
+          by(fol, [Prev, Thm("EVEN_EXISTS", () => @arith.thm("EVEN_EXISTS"))]),
         ),
       ],
       case_split(
@@ -581,7 +575,7 @@ fn step_33() -> Unit raise {
                 have(
                   "p * p <= q * q",
                   "",
-                  by(fol, [Prev, Thm("LE_MULT2", () => @arith.le_mult2())]),
+                  by(fol, [Prev, Thm("LE_MULT2", () => @arith.thm("LE_MULT2"))]),
                 ),
                 have("q * q == 0", "", by(arithmetic, [Prev, Label("B")])),
                 by(num_ring, [Prev]),
@@ -592,12 +586,6 @@ fn step_33() -> Unit raise {
       ),
     ),
   ))
-}
-
-///|
-/// `NSQRT_2`
-pub fn nsqrt_2_v1() -> @kernel.Thm {
-  thm_store.get("NSQRT_2#v1")
 }
 
 ///|
@@ -612,7 +600,7 @@ fn step_43() -> Unit raise {
   ignore(@tactics.e(
     steps(
       [
-        by_thm(@tactics.match_mp_tac, Thm("num_WF", () => @arith.num_wf())),
+        by_thm(@tactics.match_mp_tac, Thm("num_WF", () => @arith.thm("num_WF"))),
         intro_tac("forall p, A, forall q, B"),
         have("EVEN(p * p) == EVEN(2 * (q * q))", "", @tactics.all_tac),
       ],
@@ -639,8 +627,8 @@ fn step_45() -> Unit raise {
             fol,
             [
               Prev,
-              Thm("EVEN_DOUBLE", () => @arith.even_double()),
-              Thm("EVEN_MULT", () => @arith.even_mult()),
+              Thm("EVEN_DOUBLE", () => @arith.thm("EVEN_DOUBLE")),
+              Thm("EVEN_MULT", () => @arith.thm("EVEN_MULT")),
             ],
           ),
         ),
@@ -648,7 +636,7 @@ fn step_45() -> Unit raise {
           "m",
           "∃ m : Num, p == 2 * m",
           "C",
-          steps([by(fol, [Prev, Thm("EVEN_EXISTS", () => @arith.even_exists())])]),
+          steps([by(fol, [Prev, Thm("EVEN_EXISTS", () => @arith.thm("EVEN_EXISTS"))])]),
         ),
       ],
     ),
@@ -694,7 +682,7 @@ fn step_48() -> Unit raise {
         have(
           "p * p <= q * q",
           "",
-          by(fol, [Prev, Thm("LE_MULT2", () => @arith.le_mult2())]),
+          by(fol, [Prev, Thm("LE_MULT2", () => @arith.thm("LE_MULT2"))]),
         ),
         have("q * q == 0", "", by(arithmetic, [Prev, Label("B")])),
         by(num_ring, [Prev]),
@@ -710,12 +698,6 @@ fn step_49() -> Unit raise {
 }
 
 ///|
-/// `NSQRT_2`
-pub fn nsqrt_2() -> @kernel.Thm {
-  thm_store.get("NSQRT_2")
-}
-
-///|
 /// EXP_2
 fn step_50() -> Unit raise {
   thm_store.set("EXP_2", prove(
@@ -723,33 +705,21 @@ fn step_50() -> Unit raise {
     by(
       rewrite,
       [
-        Thm("BIT0_THM", () => @arith.bit0_thm()),
-        Thm("BIT1_THM", () => @arith.bit1_thm()),
-        Thm("EXP", () => @arith.exp()),
-        Thm("EXP_ADD", () => @arith.exp_add()),
-        Thm("MULT_CLAUSES", () => @arith.mult_clauses()),
-        Thm("ADD_CLAUSES", () => @arith.add_clauses()),
+        Thm("BIT0_THM", () => @arith.thm("BIT0_THM")),
+        Thm("BIT1_THM", () => @arith.thm("BIT1_THM")),
+        Thm("EXP", () => @arith.thm("EXP")),
+        Thm("EXP_ADD", () => @arith.thm("EXP_ADD")),
+        Thm("MULT_CLAUSES", () => @arith.thm("MULT_CLAUSES")),
+        Thm("ADD_CLAUSES", () => @arith.thm("ADD_CLAUSES")),
       ],
     ),
   ))
 }
 
 ///|
-/// `EXP_2`
-pub fn exp_2() -> @kernel.Thm {
-  thm_store.get("EXP_2")
-}
-
-///|
 /// binom
 fn step_57() -> Unit raise {
   thm_store.set("binom", @define.define_(@term_syntax.parse_term("(∀ n : Num, (binom : ((Num, Num)) -> Num)((n, 0)) == 1) && (∀ k : Num, binom((0, SUC(k))) == 0) && (∀ n : Num, ∀ k : Num, binom((SUC(n), SUC(k))) == binom((n, SUC(k))) + binom((n, k)))")))
-}
-
-///|
-/// `binom`
-pub fn binom() -> @kernel.Thm {
-  thm_store.get("binom")
 }
 
 ///|
@@ -764,28 +734,22 @@ fn step_58() -> Unit raise {
         by(
           rewrite,
           [
-            Thm("binom", () => binom()),
-            Thm("ARITH", () => @calc_num.arith()),
-            Thm("LT_SUC", () => @arith.lt_suc()),
-            Thm("LT", () => @arith.lt()),
+            Thm("binom", () => thm_store.get("binom")),
+            Thm("ARITH", () => @calc_num.thm("ARITH")),
+            Thm("LT_SUC", () => @arith.thm("LT_SUC")),
+            Thm("LT", () => @arith.thm("LT")),
           ],
         ),
         by(
           @simp.asm_simp_tac,
           [
             TermRule(@int.arith_rule, "n < k → n < SUC(k)"),
-            Thm("ARITH", () => @calc_num.arith()),
+            Thm("ARITH", () => @calc_num.thm("ARITH")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `BINOM_LT`
-pub fn binom_lt() -> @kernel.Thm {
-  thm_store.get("BINOM_LT")
 }
 
 ///|
@@ -801,22 +765,22 @@ fn step_66() -> Unit raise {
           by(
             simplify,
             [
-              Thm("LE_0", () => @arith.le_0()),
-              Thm("ADD1", () => @arith.add1()),
-              Thm("NSUM_CLAUSES_LEFT", () => @iterate.nsum_clauses_left()),
-              Thm("NSUM_OFFSET", () => @iterate.nsum_offset()),
+              Thm("LE_0", () => @arith.thm("LE_0")),
+              Thm("ADD1", () => @arith.thm("ADD1")),
+              Thm("NSUM_CLAUSES_LEFT", () => @iterate.thm("NSUM_CLAUSES_LEFT")),
+              Thm("NSUM_OFFSET", () => @iterate.thm("NSUM_OFFSET")),
             ],
           ),
         ),
-        by_thm(@tactics.match_mp_tac, Thm("num_INDUCTION", () => @nums.num_induction())),
+        by_thm(@tactics.match_mp_tac, Thm("num_INDUCTION", () => @nums.thm("num_INDUCTION"))),
         by(
           simplify,
           [
-            Thm("EXP", () => @arith.exp()),
-            Thm("NSUM_SING_NUMSEG", () => @iterate.nsum_sing_numseg()),
-            Thm("binom", () => binom()),
-            Thm("SUB_0", () => @arith.sub_0()),
-            Thm("MULT_CLAUSES", () => @arith.mult_clauses()),
+            Thm("EXP", () => @arith.thm("EXP")),
+            Thm("NSUM_SING_NUMSEG", () => @iterate.thm("NSUM_SING_NUMSEG")),
+            Thm("binom", () => thm_store.get("binom")),
+            Thm("SUB_0", () => @arith.thm("SUB_0")),
+            Thm("MULT_CLAUSES", () => @arith.thm("MULT_CLAUSES")),
           ],
         ),
         intro_tac("forall n, nThm"),
@@ -824,26 +788,26 @@ fn step_66() -> Unit raise {
           rewrite,
           [
             Label("Nsum0SUC"),
-            Thm("binom", () => binom()),
-            Thm("RIGHT_ADD_DISTRIB", () => @arith.right_add_distrib()),
-            Thm("NSUM_ADD_NUMSEG", () => @iterate.nsum_add_numseg()),
-            Rule(@equal.gsym, Thm("NSUM_LMUL", () => @iterate.nsum_lmul())),
-            Thm("ADD_ASSOC", () => @arith.add_assoc()),
+            Thm("binom", () => thm_store.get("binom")),
+            Thm("RIGHT_ADD_DISTRIB", () => @arith.thm("RIGHT_ADD_DISTRIB")),
+            Thm("NSUM_ADD_NUMSEG", () => @iterate.thm("NSUM_ADD_NUMSEG")),
+            Rule(@equal.gsym, Thm("NSUM_LMUL", () => @iterate.thm("NSUM_LMUL"))),
+            Thm("ADD_ASSOC", () => @arith.thm("ADD_ASSOC")),
           ],
         ),
-        by(rewriter, [Thm("ADD_SYM", () => @arith.add_sym())]),
+        by(rewriter, [Thm("ADD_SYM", () => @arith.thm("ADD_SYM"))]),
         by(
           rewriterldepth,
-          [Thm("SUB_SUC", () => @arith.sub_suc()), Thm("EXP", () => @arith.exp())],
+          [Thm("SUB_SUC", () => @arith.thm("SUB_SUC")), Thm("EXP", () => @arith.thm("EXP"))],
         ),
         by(
           rewrite,
           [
-            Thm("MULT_AC", () => @arith.mult_ac()),
-            Thm("EQ_ADD_LCANCEL", () => @arith.eq_add_lcancel()),
+            Thm("MULT_AC", () => @arith.thm("MULT_AC")),
+            Thm("EQ_ADD_LCANCEL", () => @arith.thm("EQ_ADD_LCANCEL")),
             ThmsTermRule(
               ths => tm => @meson.meson(ths, tm),
-              [Thm("binom", () => binom())],
+              [Thm("binom", () => thm_store.get("binom"))],
               "1 == binom((n, 0))",
             ),
             Rule(@equal.gsym, Label("Nsum0SUC")),
@@ -852,32 +816,26 @@ fn step_66() -> Unit raise {
         by(
           simplify,
           [
-            Thm("NSUM_CLAUSES_RIGHT", () => @iterate.nsum_clauses_right()),
+            Thm("NSUM_CLAUSES_RIGHT", () => @iterate.thm("NSUM_CLAUSES_RIGHT")),
             TermRule(@int.arith_rule, "0 < SUC(n) && 0 <= SUC(n)"),
-            Thm("LT", () => @arith.lt()),
-            Thm("BINOM_LT", () => binom_lt()),
-            Thm("MULT_CLAUSES", () => @arith.mult_clauses()),
-            Thm("ADD_CLAUSES", () => @arith.add_clauses()),
-            Thm("SUC_SUB1", () => @arith.suc_sub1()),
+            Thm("LT", () => @arith.thm("LT")),
+            Thm("BINOM_LT", () => thm_store.get("BINOM_LT")),
+            Thm("MULT_CLAUSES", () => @arith.thm("MULT_CLAUSES")),
+            Thm("ADD_CLAUSES", () => @arith.thm("ADD_CLAUSES")),
+            Thm("SUC_SUB1", () => @arith.thm("SUC_SUB1")),
           ],
         ),
         by(
           simplify,
           [
             TermRule(@int.arith_rule, "(k : Num) <= n → SUC(n) - k == SUC(n - k)"),
-            Thm("EXP", () => @arith.exp()),
-            Thm("MULT_AC", () => @arith.mult_ac()),
+            Thm("EXP", () => @arith.thm("EXP")),
+            Thm("MULT_AC", () => @arith.thm("MULT_AC")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `BINOMIAL_THEOREM`
-pub fn binomial_theorem() -> @kernel.Thm {
-  thm_store.get("BINOMIAL_THEOREM")
 }
 
 ///|

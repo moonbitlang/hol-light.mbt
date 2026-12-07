@@ -6,17 +6,9 @@ import {
 }
 
 // Values
-pub fn ccbrt() -> @hol_light_kernel.Thm
-
-pub fn ccbrt_v1() -> @hol_light_kernel.Thm
-
-pub fn cubic() -> @hol_light_kernel.Thm
-
-pub fn cubic_basic() -> @hol_light_kernel.Thm
-
-pub fn cubic_reduction() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
+
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

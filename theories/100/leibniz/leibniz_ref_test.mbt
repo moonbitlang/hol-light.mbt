@@ -23,21 +23,21 @@ test "100/leibniz matches 100/leibniz.ml" {
   log.capture_stdout()
   // BEGIN generated theorem list
   log.attempt("ALTERNATING_SUM_BOUNDS", () => {
-    sthm(@leibniz.alternating_sum_bounds())
+    sthm(@leibniz.thm("ALTERNATING_SUM_BOUNDS"))
   })
   log.attempt("ALTERNATING_SUM_BOUND", () => {
-    sthm(@leibniz.alternating_sum_bound())
+    sthm(@leibniz.thm("ALTERNATING_SUM_BOUND"))
   })
   log.attempt("SUMMABLE_ALTERNATING", () => {
-    sthm(@leibniz.summable_alternating())
+    sthm(@leibniz.thm("SUMMABLE_ALTERNATING"))
   })
-  log.attempt("REAL_ATN_POWSER_ALT", () => sthm(@leibniz.real_atn_powser_alt()))
-  log.attempt("SUMMABLE_LEIBNIZ", () => sthm(@leibniz.summable_leibniz()))
-  log.attempt("SUM_DIFFERENCES", () => sthm(@leibniz.sum_differences()))
-  log.attempt("SUM_REARRANGE_LEMMA", () => sthm(@leibniz.sum_rearrange_lemma()))
-  log.attempt("SUM_BOUNDS_LEMMA", () => sthm(@leibniz.sum_bounds_lemma()))
-  log.attempt("SUM_BOUND_LEMMA", () => sthm(@leibniz.sum_bound_lemma()))
-  log.attempt("LEIBNIZ_PI", () => sthm(@leibniz.leibniz_pi()))
+  log.attempt("REAL_ATN_POWSER_ALT", () => sthm(@leibniz.thm("REAL_ATN_POWSER_ALT")))
+  log.attempt("SUMMABLE_LEIBNIZ", () => sthm(@leibniz.thm("SUMMABLE_LEIBNIZ")))
+  log.attempt("SUM_DIFFERENCES", () => sthm(@leibniz.thm("SUM_DIFFERENCES")))
+  log.attempt("SUM_REARRANGE_LEMMA", () => sthm(@leibniz.thm("SUM_REARRANGE_LEMMA")))
+  log.attempt("SUM_BOUNDS_LEMMA", () => sthm(@leibniz.thm("SUM_BOUNDS_LEMMA")))
+  log.attempt("SUM_BOUND_LEMMA", () => sthm(@leibniz.thm("SUM_BOUND_LEMMA")))
+  log.attempt("LEIBNIZ_PI", () => sthm(@leibniz.thm("LEIBNIZ_PI")))
   // END generated theorem list
   let tm = @term_syntax.parse_term
   log.attempt("types", () => {

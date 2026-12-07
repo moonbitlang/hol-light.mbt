@@ -21,7 +21,7 @@ test "Rqe/rqe_tactics_ext matches Rqe/rqe_tactics_ext.ml" {
   log.show_theory_trace("Rqe/rqe_tactics_ext")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("lem", () => sthm(@rqe_tactics_ext.lem()))
+  log.attempt("lem", () => sthm(@rqe_tactics_ext.thm("lem")))
   // END generated theorem list
   let _ = @term_syntax.parse_term
   log.attempt("types", () => {

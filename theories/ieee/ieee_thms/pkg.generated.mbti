@@ -6,73 +6,11 @@ import {
 }
 
 // Values
-pub fn ieee_format_disj_exp() -> @hol_light_kernel.Thm
-
-pub fn ieee_format_emin_le_emax() -> @hol_light_kernel.Thm
-
-pub fn ieee_format_prec_ipow_eq_exp() -> @hol_light_kernel.Thm
-
-pub fn ieee_format_prec_le_1() -> @hol_light_kernel.Thm
-
-pub fn ieee_format_prec_lt_0() -> @hol_light_kernel.Thm
-
-pub fn ieee_format_prec_lt_1() -> @hol_light_kernel.Thm
-
-pub fn ieee_format_prec_minus_1() -> @hol_light_kernel.Thm
-
-pub fn ieee_format_prec_ne_0() -> @hol_light_kernel.Thm
-
-pub fn ieee_format_radix_even() -> @hol_light_kernel.Thm
-
-pub fn ieee_format_radix_ipow_add_exp() -> @hol_light_kernel.Thm
-
-pub fn ieee_format_radix_ipow_le_0() -> @hol_light_kernel.Thm
-
-pub fn ieee_format_radix_ipow_lt_0() -> @hol_light_kernel.Thm
-
-pub fn ieee_format_radix_ipow_neq_0() -> @hol_light_kernel.Thm
-
-pub fn ieee_format_radix_le_2() -> @hol_light_kernel.Thm
-
-pub fn ieee_format_radix_lt_0() -> @hol_light_kernel.Thm
-
-pub fn ieee_format_radix_lt_1() -> @hol_light_kernel.Thm
-
-pub fn ieee_format_radix_ne_0() -> @hol_light_kernel.Thm
-
-pub fn ieee_format_split() -> @hol_light_kernel.Thm
-
-pub fn ieee_format_to_fformat() -> @hol_light_kernel.Thm
-
-pub fn ieee_format_to_flformat() -> @hol_light_kernel.Thm
-
-pub fn ieee_format_valid() -> @hol_light_kernel.Thm
-
-pub fn ieee_format_valid_imp_emin_le_emax() -> @hol_light_kernel.Thm
-
-pub fn ieee_format_valid_imp_prec_lt_1() -> @hol_light_kernel.Thm
-
-pub fn ieee_format_valid_imp_radix_even() -> @hol_light_kernel.Thm
-
-pub fn ieee_format_valid_imp_radix_lt_1() -> @hol_light_kernel.Thm
-
-pub fn ieee_max_ieee_is_ieee() -> @hol_light_kernel.Thm
-
-pub fn ieee_max_ieee_le_0() -> @hol_light_kernel.Thm
-
-pub fn ieee_radix_exp_prec_lt_1() -> @hol_light_kernel.Thm
-
-pub fn ieee_round_near_abs_err() -> @hol_light_kernel.Thm
-
-pub fn ieee_round_near_rel_err() -> @hol_light_kernel.Thm
-
-pub fn ieee_round_near_rel_err_v1() -> @hol_light_kernel.Thm
-
-pub fn ieee_round_zero_abs_err() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
 pub fn load_alone() -> Unit
+
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

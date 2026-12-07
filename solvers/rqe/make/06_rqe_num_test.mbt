@@ -22,8 +22,8 @@ test "Rqe/rqe_num matches Rqe/rqe_num.ml" {
   log.show_theory_trace("Rqe/rqe_num")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("nmax", () => sthm(@rqe_num.nmax()))
-  log.attempt("SUC_1", () => sthm(@rqe_num.suc_1()))
+  log.attempt("nmax", () => sthm(@rqe_num.thm("nmax")))
+  log.attempt("SUC_1", () => sthm(@rqe_num.thm("SUC_1")))
   // END generated theorem list
   let _ = @term_syntax.parse_term
   log.attempt("types", () => {

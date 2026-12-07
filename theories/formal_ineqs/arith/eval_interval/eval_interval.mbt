@@ -3,7 +3,7 @@
 ///|
 /// mk_float_interval_decimal
 fn step_1() -> Unit raise {
-  let decimal_p = @bool.spec_all(@calc_rat.decimal())
+  let decimal_p = @bool.spec_all(@calc_rat.thm("DECIMAL"))
   mk_float_interval_decimal_c.set(fn(x1 : Int64) -> ((@kernel.Term) -> @kernel.Thm raise) {
     let pp = x1
     fn(x2 : @kernel.Term) -> @kernel.Thm raise {
@@ -454,7 +454,7 @@ pub fn eval_interval_fun_list(x79 : Int64, x80 : (@list.List[IntervalFun], @list
 ///|
 /// interval_to_float_interval
 fn step_5() -> Unit raise {
-  let t86 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@interval_arith.interval_arith()])), @calc_rat.real_arith_tac)
+  let t86 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@interval_arith.thm("interval_arith")])), @calc_rat.real_arith_tac)
   let t87 = (@term_syntax.parse_term("interval_arith((x : Real), ((lo : Real), (hi : Real))) → interval_arith(lo, ((a : Real), (y : Real))) → interval_arith(hi, ((z : Real), (b : Real))) → interval_arith(x, (a, b))"), t86)
   let th = @bool.undisch_all((fn(x85 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x85.0, x85.1)

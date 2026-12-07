@@ -4,6 +4,12 @@
 let thm_store : @theory.Store = @theory.store("Library/symmetric_group")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// symmetric_group
 fn step_1() -> Unit raise {
   thm_store.set("symmetric_group",
@@ -14,37 +20,31 @@ fn step_1() -> Unit raise {
 }
 
 ///|
-/// `symmetric_group`
-pub fn symmetric_group() -> @kernel.Thm {
-  thm_store.get("symmetric_group")
-}
-
-///|
 /// SYMMETRIC_GROUP
 fn step_2() -> Unit raise {
-  let t4 = @meson.meson_tac(@list.List([@permutations.permutes_inverses_o()]))
+  let t4 = @meson.meson_tac(@list.List([@permutations.thm("PERMUTES_INVERSES_o")]))
   let t3 = @simp.simp_tac(
     @list.List([
-      @trivia.o_assoc(),
-      @trivia.i_o_id(),
-      @sets.in_elim_thm(),
-      @permutations.permutes_compose(),
-      @permutations.permutes_i(),
-      @permutations.permutes_inverse(),
+      @trivia.thm("o_ASSOC"),
+      @trivia.thm("I_O_ID"),
+      @sets.thm("IN_ELIM_THM"),
+      @permutations.thm("PERMUTES_COMPOSE"),
+      @permutations.thm("PERMUTES_I"),
+      @permutations.thm("PERMUTES_INVERSE"),
     ]),
   )
   let t2 = @simp.rewrite_tac(
     @list.List([
-      symmetric_group(),
-      @equal.gsym(@bool.conjunct2(@grouptheory.group_tybij())),
+      thm_store.get("symmetric_group"),
+      @equal.gsym(@bool.conjunct2(@grouptheory.thm("group_tybij"))),
     ]),
   )
   let t1 = @simp.rewrite_tac(
     @list.List([
-      @grouptheory.group_carrier(),
-      @grouptheory.group_id(),
-      @grouptheory.group_inv(),
-      @grouptheory.group_mul(),
+      @grouptheory.thm("group_carrier"),
+      @grouptheory.thm("group_id"),
+      @grouptheory.thm("group_inv"),
+      @grouptheory.thm("group_mul"),
     ]),
   )
   let t5 = @tactics.then_tac(
@@ -53,8 +53,8 @@ fn step_2() -> Unit raise {
         @tactics.then_tac(
           @simp.rewrite_tac(
             @list.List([
-              @theorems.and_forall_thm(),
-              @equal.gsym(@pair.pair_eq()),
+              @theorems.thm("AND_FORALL_THM"),
+              @equal.gsym(@pair.thm("PAIR_EQ")),
             ]),
           ),
           t1,
@@ -74,16 +74,10 @@ fn step_2() -> Unit raise {
 }
 
 ///|
-/// `SYMMETRIC_GROUP`
-pub fn symmetric_group_v1() -> @kernel.Thm {
-  thm_store.get("SYMMETRIC_GROUP")
-}
-
-///|
 /// FINITE_SYMMETRIC_GROUP
 fn step_3() -> Unit raise {
   let t6 = @simp.simp_tac(
-    @list.List([symmetric_group_v1(), @permutations.finite_permutations()]),
+    @list.List([thm_store.get("SYMMETRIC_GROUP"), @permutations.thm("FINITE_PERMUTATIONS")]),
   )
   thm_store.set("FINITE_SYMMETRIC_GROUP",
     @tactics.prove(
@@ -94,16 +88,10 @@ fn step_3() -> Unit raise {
 }
 
 ///|
-/// `FINITE_SYMMETRIC_GROUP`
-pub fn finite_symmetric_group() -> @kernel.Thm {
-  thm_store.get("FINITE_SYMMETRIC_GROUP")
-}
-
-///|
 /// CARD_SYMMETRIC_GROUP
 fn step_4() -> Unit raise {
   let t7 = @simp.simp_tac(
-    @list.List([symmetric_group_v1(), @permutations.card_permutations()]),
+    @list.List([thm_store.get("SYMMETRIC_GROUP"), @permutations.thm("CARD_PERMUTATIONS")]),
   )
   thm_store.set("CARD_SYMMETRIC_GROUP",
     @tactics.prove(
@@ -114,15 +102,9 @@ fn step_4() -> Unit raise {
 }
 
 ///|
-/// `CARD_SYMMETRIC_GROUP`
-pub fn card_symmetric_group() -> @kernel.Thm {
-  thm_store.get("CARD_SYMMETRIC_GROUP")
-}
-
-///|
 /// SYMMETRIC_GROUP_MUL
 fn step_5() -> Unit raise {
-  let t8 = @simp.rewrite_tac(@list.List([symmetric_group_v1()]))
+  let t8 = @simp.rewrite_tac(@list.List([thm_store.get("SYMMETRIC_GROUP")]))
   thm_store.set("SYMMETRIC_GROUP_MUL",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, ∀ p : (A) -> A, ∀ q : (A) -> A, group_mul(symmetric_group(s), p, q) == o(p, q)"),
@@ -132,15 +114,9 @@ fn step_5() -> Unit raise {
 }
 
 ///|
-/// `SYMMETRIC_GROUP_MUL`
-pub fn symmetric_group_mul() -> @kernel.Thm {
-  thm_store.get("SYMMETRIC_GROUP_MUL")
-}
-
-///|
 /// SYMMETRIC_GROUP_INV
 fn step_6() -> Unit raise {
-  let t9 = @simp.rewrite_tac(@list.List([symmetric_group_v1()]))
+  let t9 = @simp.rewrite_tac(@list.List([thm_store.get("SYMMETRIC_GROUP")]))
   thm_store.set("SYMMETRIC_GROUP_INV",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, ∀ p : (A) -> A, group_inv(symmetric_group(s), p) == inverse(p)"),
@@ -150,15 +126,9 @@ fn step_6() -> Unit raise {
 }
 
 ///|
-/// `SYMMETRIC_GROUP_INV`
-pub fn symmetric_group_inv() -> @kernel.Thm {
-  thm_store.get("SYMMETRIC_GROUP_INV")
-}
-
-///|
 /// SYMMETRIC_GROUP_ID
 fn step_7() -> Unit raise {
-  let t10 = @simp.rewrite_tac(@list.List([symmetric_group_v1()]))
+  let t10 = @simp.rewrite_tac(@list.List([thm_store.get("SYMMETRIC_GROUP")]))
   thm_store.set("SYMMETRIC_GROUP_ID",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, group_id(symmetric_group(s)) == I"),
@@ -168,19 +138,13 @@ fn step_7() -> Unit raise {
 }
 
 ///|
-/// `SYMMETRIC_GROUP_ID`
-pub fn symmetric_group_id() -> @kernel.Thm {
-  thm_store.get("SYMMETRIC_GROUP_ID")
-}
-
-///|
 /// SWAP_IN_SYMMETRIC_GROUP
 fn step_8() -> Unit raise {
   let t11 = @simp.simp_tac(
     @list.List([
-      symmetric_group_v1(),
-      @sets.in_elim_thm(),
-      @permutations.permutes_swap(),
+      thm_store.get("SYMMETRIC_GROUP"),
+      @sets.thm("IN_ELIM_THM"),
+      @permutations.thm("PERMUTES_SWAP"),
     ]),
   )
   thm_store.set("SWAP_IN_SYMMETRIC_GROUP",
@@ -192,19 +156,13 @@ fn step_8() -> Unit raise {
 }
 
 ///|
-/// `SWAP_IN_SYMMETRIC_GROUP`
-pub fn swap_in_symmetric_group() -> @kernel.Thm {
-  thm_store.get("SWAP_IN_SYMMETRIC_GROUP")
-}
-
-///|
 /// THREE_CYCLE_IN_SYMMETRIC
 fn step_9() -> Unit raise {
   let t12 = @simp.simp_tac(
     @list.List([
-      symmetric_group_v1(),
-      @sets.in_elim_thm(),
-      @permutations.permutes_three_cycle(),
+      thm_store.get("SYMMETRIC_GROUP"),
+      @sets.thm("IN_ELIM_THM"),
+      @permutations.thm("PERMUTES_THREE_CYCLE"),
     ]),
   )
   thm_store.set("THREE_CYCLE_IN_SYMMETRIC",
@@ -216,18 +174,12 @@ fn step_9() -> Unit raise {
 }
 
 ///|
-/// `THREE_CYCLE_IN_SYMMETRIC`
-pub fn three_cycle_in_symmetric() -> @kernel.Thm {
-  thm_store.get("THREE_CYCLE_IN_SYMMETRIC")
-}
-
-///|
 /// CAYLEY_THEOREM_EXPLICIT
 fn step_10() -> Unit raise {
   let t25 = @simp.asm_rewrite_tac(@list.List([]))
   let t20 = @tactics.repeat_tac(@tactics.strip_tac)
   let t19 = @simp.asm_simp_tac(
-    @list.List([@grouptheory.group_mul_v1(), @grouptheory.group_inv_v1()]),
+    @list.List([@grouptheory.thm("GROUP_MUL"), @grouptheory.thm("GROUP_INV")]),
   )
   let t18 = @tactics.exists_tac(
     @term_syntax.parse_term("group_mul((G : Group[A]), group_inv(G, (a : A)))"),
@@ -237,29 +189,29 @@ fn step_10() -> Unit raise {
     @tactics.all_tac,
     @meson.meson_tac(
       @list.List([
-        @grouptheory.group_mul_assoc(),
-        @grouptheory.group_mul_rid(),
-        @grouptheory.group_mul_v1(),
-        @grouptheory.group_id_v1(),
+        @grouptheory.thm("GROUP_MUL_ASSOC"),
+        @grouptheory.thm("GROUP_MUL_RID"),
+        @grouptheory.thm("GROUP_MUL"),
+        @grouptheory.thm("GROUP_ID"),
       ]),
     ),
   ])
   let t15 = @simp.simp_tac(
     @list.List([
-      @permutations.permutes_inverse_function(),
-      @equal.gsym(@theorems.conj_assoc()),
+      @permutations.thm("PERMUTES_INVERSE_FUNCTION"),
+      @equal.gsym(@theorems.thm("CONJ_ASSOC")),
     ]),
   )
   let t14 = @simp.rewrite_tac(
     @list.List([
-      @class.fun_eq_thm(),
-      @trivia.o_thm(),
-      @sets.in_elim_thm(),
-      @trivia.i_thm(),
+      @class.thm("FUN_EQ_THM"),
+      @trivia.thm("o_THM"),
+      @sets.thm("IN_ELIM_THM"),
+      @trivia.thm("I_THM"),
     ]),
   )
   let t13 = @simp.rewrite_tac(
-    @list.List([@sets.subset(), @sets.forall_in_image(), symmetric_group_v1()]),
+    @list.List([@sets.thm("SUBSET"), @sets.thm("FORALL_IN_IMAGE"), thm_store.get("SYMMETRIC_GROUP")]),
   )
   let t26 = @tactics.then_tac(
     @tactics.then_tac(
@@ -277,8 +229,8 @@ fn step_10() -> Unit raise {
                             @tactics.gen_tac,
                             @simp.rewrite_tac(
                               @list.List([
-                                @grouptheory.group_monomorphism_alt(),
-                                @grouptheory.group_homomorphism_v1(),
+                                @grouptheory.thm("GROUP_MONOMORPHISM_ALT"),
+                                @grouptheory.thm("GROUP_HOMOMORPHISM"),
                               ]),
                             ),
                           ),
@@ -387,18 +339,12 @@ fn step_10() -> Unit raise {
 }
 
 ///|
-/// `CAYLEY_THEOREM_EXPLICIT`
-pub fn cayley_theorem_explicit() -> @kernel.Thm {
-  thm_store.get("CAYLEY_THEOREM_EXPLICIT")
-}
-
-///|
 /// CAYLEY_THEOREM
 fn step_11() -> Unit raise {
   let t31 = @simp.rewrite_tac(
     @list.List([
-      @grouptheory.group_isomorphism_onto_image(),
-      cayley_theorem_explicit(),
+      @grouptheory.thm("GROUP_ISOMORPHISM_ONTO_IMAGE"),
+      thm_store.get("CAYLEY_THEOREM_EXPLICIT"),
     ]),
   )
   let t30 = @tactics.exists_tac(
@@ -406,19 +352,19 @@ fn step_11() -> Unit raise {
   )
   let t32 = @tactics.then_tac(
     @tactics.then_tac(
-      @simp.rewrite_tac(@list.List([@grouptheory.isomorphic_group()])),
+      @simp.rewrite_tac(@list.List([@grouptheory.thm("isomorphic_group")])),
       t30,
     ),
     t31,
   )
-  let t29 = @simp.rewrite_tac(@list.List([cayley_theorem_explicit()]))
+  let t29 = @simp.rewrite_tac(@list.List([thm_store.get("CAYLEY_THEOREM_EXPLICIT")]))
   let t28 = @tactics.match_mp_tac(
-    @grouptheory.group_monomorphism_imp_homomorphism(),
+    @grouptheory.thm("GROUP_MONOMORPHISM_IMP_HOMOMORPHISM"),
   )
   let t33 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(
-        @tactics.match_mp_tac(@grouptheory.subgroup_group_image()),
+        @tactics.match_mp_tac(@grouptheory.thm("SUBGROUP_GROUP_IMAGE")),
         t28,
       ),
       t29,
@@ -434,7 +380,7 @@ fn step_11() -> Unit raise {
         @tactics.then_tac(
           @tactics.gen_tac,
           @simp.once_rewrite_tac(
-            @list.List([@grouptheory.isomorphic_group_sym()]),
+            @list.List([@grouptheory.thm("ISOMORPHIC_GROUP_SYM")]),
           ),
         ),
         t27,
@@ -452,22 +398,16 @@ fn step_11() -> Unit raise {
 }
 
 ///|
-/// `CAYLEY_THEOREM`
-pub fn cayley_theorem() -> @kernel.Thm {
-  thm_store.get("CAYLEY_THEOREM")
-}
-
-///|
 /// SYMMETRIC_GROUP_ACTION
 fn step_12() -> Unit raise {
-  let t37 = @simp.rewrite_tac(@list.List([@trivia.o_thm()]))
+  let t37 = @simp.rewrite_tac(@list.List([@trivia.thm("o_THM")]))
   let t38 = @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t37)
   let t39 = @tactics.then_tac(
     @tactics.gen_tac,
-    @simp.rewrite_tac(@list.List([@trivia.i_thm()])),
+    @simp.rewrite_tac(@list.List([@trivia.thm("I_THM")])),
   )
   let t40 = @list.List([
-    @meson.meson_tac(@list.List([@permutations.permutes_in_image()])),
+    @meson.meson_tac(@list.List([@permutations.thm("PERMUTES_IN_IMAGE")])),
     t39,
     t38,
   ])
@@ -480,9 +420,9 @@ fn step_12() -> Unit raise {
           @tactics.gen_tac,
           @simp.rewrite_tac(
             @list.List([
-              @grouptheory.group_action(),
-              symmetric_group_v1(),
-              @sets.in_elim_thm(),
+              @grouptheory.thm("group_action"),
+              thm_store.get("SYMMETRIC_GROUP"),
+              @sets.thm("IN_ELIM_THM"),
             ]),
           ),
         ),
@@ -501,19 +441,13 @@ fn step_12() -> Unit raise {
 }
 
 ///|
-/// `SYMMETRIC_GROUP_ACTION`
-pub fn symmetric_group_action() -> @kernel.Thm {
-  thm_store.get("SYMMETRIC_GROUP_ACTION")
-}
-
-///|
 /// CHAIN_STEP_THREE_CYCLES_GEN
 fn step_13() -> Unit raise {
   let t78 = @simp.asm_rewrite_tac(@list.List([]))
   let t77 = @meson.asm_meson_tac(@list.List([]))
   let t79 = @list.List([
     @tactics.then_tac(
-      @tactics.match_mp_tac(@permutations.three_cycle_commutator()),
+      @tactics.match_mp_tac(@permutations.thm("THREE_CYCLE_COMMUTATOR")),
       t77,
     ),
     t78,
@@ -575,7 +509,7 @@ fn step_13() -> Unit raise {
   let t70 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(H : Group[(A) -> A])"), t69, t68, t67]),
-      @grouptheory.abelian_quotient_commutator(),
+      @grouptheory.thm("ABELIAN_QUOTIENT_COMMUTATOR"),
     ),
   )
   let t62 = @term_syntax.parse_term("(d : A)")
@@ -584,14 +518,14 @@ fn step_13() -> Unit raise {
   let t65 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(a : A)"), t64, t63, t62]),
-      @sets.card_le_4(),
+      @sets.thm("CARD_LE_4"),
     ),
   )
   let t61 = @simp.rewrite_tac(
-    @list.List([@sets.finite_insert(), @sets.finite_empty()]),
+    @list.List([@sets.thm("FINITE_INSERT"), @sets.thm("FINITE_EMPTY")]),
   )
   let t58 = @drule.match_mp(
-    @simp.rewrite_rule(@list.List([@theorems.imp_conj()]))(@sets.card_subset()),
+    @simp.rewrite_rule(@list.List([@theorems.thm("IMP_CONJ")]))(@sets.thm("CARD_SUBSET")),
   )
   let t60 = @tactics.disch_then(fn(
     x59 : @kernel.Thm,
@@ -690,14 +624,14 @@ fn step_13() -> Unit raise {
   let t52 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(a : A)"), t51, t50]),
-      @sets.card_le_3(),
+      @sets.thm("CARD_LE_3"),
     ),
   )
   let t49 = @simp.rewrite_tac(
-    @list.List([@sets.finite_insert(), @sets.finite_empty()]),
+    @list.List([@sets.thm("FINITE_INSERT"), @sets.thm("FINITE_EMPTY")]),
   )
   let t46 = @drule.match_mp(
-    @simp.rewrite_rule(@list.List([@theorems.imp_conj()]))(@sets.card_subset()),
+    @simp.rewrite_rule(@list.List([@theorems.thm("IMP_CONJ")]))(@sets.thm("CARD_SUBSET")),
   )
   let t48 = @tactics.disch_then(fn(
     x47 : @kernel.Thm,
@@ -834,26 +768,20 @@ fn step_13() -> Unit raise {
 }
 
 ///|
-/// `CHAIN_STEP_THREE_CYCLES_GEN`
-pub fn chain_step_three_cycles_gen() -> @kernel.Thm {
-  thm_store.get("CHAIN_STEP_THREE_CYCLES_GEN")
-}
-
-///|
 /// NOT_SOLVABLE_SYMMETRIC_GROUP
 fn step_14() -> Unit raise {
   let t192 = @meson.asm_meson_tac(
-    @list.List([@permutations.three_cycle_not_i()]),
+    @list.List([@permutations.thm("THREE_CYCLE_NOT_I")]),
   )
   let t189 = @term_syntax.parse_term("(z : A)")
   let t190 = @term_syntax.parse_term("(y : A)")
   let t191 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(x : A)"), t190, t189]),
-      @permutations.three_cycle_not_i(),
+      @permutations.thm("THREE_CYCLE_NOT_I"),
     ),
   )
-  let t188 = @simp.asm_rewrite_tac(@list.List([@sets.in_sing()]))
+  let t188 = @simp.asm_rewrite_tac(@list.List([@sets.thm("IN_SING")]))
   let t182 = @term_syntax.parse_term("(z : A)")
   let t183 = @term_syntax.parse_term("(y : A)")
   let t184 = @list.List([@term_syntax.parse_term("(x : A)"), t183, t182])
@@ -929,14 +857,14 @@ fn step_14() -> Unit raise {
   let t177 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(x : A)"), t176]),
-      @sets.card_le_2(),
+      @sets.thm("CARD_LE_2"),
     ),
   )
   let t175 = @simp.rewrite_tac(
-    @list.List([@sets.finite_insert(), @sets.finite_empty()]),
+    @list.List([@sets.thm("FINITE_INSERT"), @sets.thm("FINITE_EMPTY")]),
   )
   let t172 = @drule.match_mp(
-    @simp.rewrite_rule(@list.List([@theorems.imp_conj()]))(@sets.card_subset()),
+    @simp.rewrite_rule(@list.List([@theorems.thm("IMP_CONJ")]))(@sets.thm("CARD_SUBSET")),
   )
   let t174 = @tactics.disch_then(fn(
     x173 : @kernel.Thm,
@@ -1031,13 +959,13 @@ fn step_14() -> Unit raise {
     @tactics.strip_assume_tac,
   )
   let t166 = @tactics.mp_tac(
-    @bool.ispec(@term_syntax.parse_term("(x : A)"), @sets.card_sing()),
+    @bool.ispec(@term_syntax.parse_term("(x : A)"), @sets.thm("CARD_SING")),
   )
   let t165 = @simp.rewrite_tac(
-    @list.List([@sets.finite_insert(), @sets.finite_empty()]),
+    @list.List([@sets.thm("FINITE_INSERT"), @sets.thm("FINITE_EMPTY")]),
   )
   let t162 = @drule.match_mp(
-    @simp.rewrite_rule(@list.List([@theorems.imp_conj()]))(@sets.card_subset()),
+    @simp.rewrite_rule(@list.List([@theorems.thm("IMP_CONJ")]))(@sets.thm("CARD_SUBSET")),
   )
   let t164 = @tactics.disch_then(fn(
     x163 : @kernel.Thm,
@@ -1132,7 +1060,7 @@ fn step_14() -> Unit raise {
     @tactics.strip_assume_tac,
   )
   let t156 = @tactics.rule_assum_tac(
-    @simp.rewrite_rule(@list.List([@sets.card_clauses()])),
+    @simp.rewrite_rule(@list.List([@sets.thm("CARD_CLAUSES")])),
   )
   let t155 = @tactics.disch_then(fn(
     x152 : @kernel.Thm,
@@ -1184,7 +1112,7 @@ fn step_14() -> Unit raise {
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.then_tac(
-          @simp.rewrite_tac(@list.List([@sets.member_not_empty()])),
+          @simp.rewrite_tac(@list.List([@sets.thm("MEMBER_NOT_EMPTY")])),
           t155,
         ),
         t156,
@@ -1197,7 +1125,7 @@ fn step_14() -> Unit raise {
     @term_syntax.parse_term("∃ x : A, IN(x, (s : (A) -> Bool))"),
     @tactics.strip_assume_tac,
   )
-  let t150 = @simp.rewrite_tac(@list.List([@arith.le_refl()]))
+  let t150 = @simp.rewrite_tac(@list.List([@arith.thm("LE_REFL")]))
   let t147 = @term_syntax.parse_term("(k : Num)")
   let t193 = @tactics.then_tac(
     @tactics.then_tac(
@@ -1346,16 +1274,16 @@ fn step_14() -> Unit raise {
   let t139 = @simp.asm_rewrite_tac(@list.List([]))
   let t140 = @tactics.then_tac(
     @simp.asm_simp_tac(
-      @list.List([@grouptheory.carrier_subgroup_generated_subgroup()]),
+      @list.List([@grouptheory.thm("CARRIER_SUBGROUP_GENERATED_SUBGROUP")]),
     ),
     t139,
   )
   let t141 = @simp.rewrite_tac(
-    @list.List([@grouptheory.subgroup_generated_v1(), symmetric_group_v1()]),
+    @list.List([@grouptheory.thm("SUBGROUP_GENERATED"), thm_store.get("SYMMETRIC_GROUP")]),
   )
   let t142 = @list.List([
     @simp.rewrite_tac(
-      @list.List([@grouptheory.subgroup_generated_v1(), symmetric_group_v1()]),
+      @list.List([@grouptheory.thm("SUBGROUP_GENERATED"), thm_store.get("SYMMETRIC_GROUP")]),
     ),
     t141,
     t140,
@@ -1365,7 +1293,7 @@ fn step_14() -> Unit raise {
   let t136 = @tactics.exists_tac(
     @term_syntax.parse_term("subgroup_generated(symmetric_group((s : (A) -> Bool)), (c : (Num, (A) -> A) -> Bool)((i : Num)))"),
   )
-  let t135 = @tactics.match_mp_tac(chain_step_three_cycles_gen())
+  let t135 = @tactics.match_mp_tac(thm_store.get("CHAIN_STEP_THREE_CYCLES_GEN"))
   let t134 = @list.List([@simp.asm_rewrite_tac(@list.List([])), @tactics.all_tac])
   let t132 = @meson.asm_meson_tac(@list.List([]))
   let t131 = @simp.asm_rewrite_tac(@list.List([]))
@@ -1381,7 +1309,7 @@ fn step_14() -> Unit raise {
               t130,
               t129,
             ]),
-            @grouptheory.subgroup_of_subgroup_generated_subgroup_eq(),
+            @grouptheory.thm("SUBGROUP_OF_SUBGROUP_GENERATED_SUBGROUP_EQ"),
           ),
         ),
         t131,
@@ -1396,7 +1324,7 @@ fn step_14() -> Unit raise {
   )
   let t127 = @list.List([
     @meson.asm_meson_tac(
-      @list.List([@grouptheory.normal_subgroup_imp_subgroup()]),
+      @list.List([@grouptheory.thm("NORMAL_SUBGROUP_IMP_SUBGROUP")]),
     ),
     @tactics.all_tac,
   ])
@@ -1836,8 +1764,8 @@ fn step_14() -> Unit raise {
     ),
     t142,
   )
-  let t96 = @simp.simp_tac(@list.List([three_cycle_in_symmetric()]))
-  let t95 = @simp.rewrite_tac(@list.List([@grouptheory.carrier_subgroup_of()]))
+  let t96 = @simp.simp_tac(@list.List([thm_store.get("THREE_CYCLE_IN_SYMMETRIC")]))
+  let t95 = @simp.rewrite_tac(@list.List([@grouptheory.thm("CARRIER_SUBGROUP_OF")]))
   let t194 = @list.List([
     @tactics.thenl(
       @nums.induct_tac,
@@ -1912,14 +1840,14 @@ fn step_14() -> Unit raise {
   let t90 = @tactics.disch_then(
     @tactics.x_choose_then(@term_syntax.parse_term("(k : Num)"))(t89),
   )
-  let t88 = @simp.rewrite_tac(@list.List([symmetric_group_id()]))
+  let t88 = @simp.rewrite_tac(@list.List([thm_store.get("SYMMETRIC_GROUP_ID")]))
   let t85 = @simp.gen_rewrite_rule(
     fn(
       x84 : (@kernel.Term) -> @kernel.Thm raise,
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x84
     },
-    @list.List([@grouptheory.solvable_group()]),
+    @list.List([@grouptheory.thm("solvable_group")]),
   )
   let t87 = @tactics.first_x_assum(fn(
     x86 : @kernel.Thm,
@@ -2011,15 +1939,9 @@ fn step_14() -> Unit raise {
 }
 
 ///|
-/// `NOT_SOLVABLE_SYMMETRIC_GROUP`
-pub fn not_solvable_symmetric_group() -> @kernel.Thm {
-  thm_store.get("NOT_SOLVABLE_SYMMETRIC_GROUP")
-}
-
-///|
 /// POINT_TRANSPOSITIONS_GENERATE_ALL
 fn step_15() -> Unit raise {
-  let t207 = @meson.asm_meson_tac(@list.List([@permutations.swap_triple_alt()]))
+  let t207 = @meson.asm_meson_tac(@list.List([@permutations.thm("SWAP_TRIPLE_ALT")]))
   let t206 = @tactics.subgoal_then(
     @term_syntax.parse_term("swap(((x : A), (y : A))) == o(swap(((a : A), x)), o(swap((a, y)), swap((a, x))))"),
     fn(
@@ -2070,12 +1992,12 @@ fn step_15() -> Unit raise {
     },
   )
   let t202 = @list.List([
-    @meson.asm_meson_tac(@list.List([@permutations.swap_refl()])),
+    @meson.asm_meson_tac(@list.List([@permutations.thm("SWAP_REFL")])),
     @tactics.all_tac,
   ])
   let t201 = @class.asm_cases_tac(@term_syntax.parse_term("(x : A) == (y : A)"))
   let t200 = @list.List([
-    @meson.asm_meson_tac(@list.List([@permutations.swap_sym()])),
+    @meson.asm_meson_tac(@list.List([@permutations.thm("SWAP_SYM")])),
     @tactics.all_tac,
   ])
   let t199 = @class.asm_cases_tac(@term_syntax.parse_term("(y : A) == (a : A)"))
@@ -2093,8 +2015,8 @@ fn step_15() -> Unit raise {
                   @tactics.then_tac(
                     @simp.rewrite_tac(
                       @list.List([
-                        @grouptheory.subgroup_of(),
-                        symmetric_group_v1(),
+                        @grouptheory.thm("subgroup_of"),
+                        thm_store.get("SYMMETRIC_GROUP"),
                       ]),
                     ),
                     t196,
@@ -2124,12 +2046,6 @@ fn step_15() -> Unit raise {
 }
 
 ///|
-/// `POINT_TRANSPOSITIONS_GENERATE_ALL`
-pub fn point_transpositions_generate_all() -> @kernel.Thm {
-  thm_store.get("POINT_TRANSPOSITIONS_GENERATE_ALL")
-}
-
-///|
 /// RESTRICT_SYMMETRIC_GROUP_HOMOMORPHISM
 fn step_16() -> Unit raise {
   let t240 = @simp.asm_simp_tac(@list.List([]))
@@ -2139,7 +2055,7 @@ fn step_16() -> Unit raise {
   let t239 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(s : (A) -> Bool)"), t238, t237, t236]),
-      @permutations.restrict_compose(),
+      @permutations.thm("RESTRICT_COMPOSE"),
     ),
   )
   let t235 = @term_syntax.parse_term("(g : (A) -> A)")
@@ -2162,7 +2078,7 @@ fn step_16() -> Unit raise {
   let t233 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(s : (A) -> Bool)"), t232, t231]),
-      @permutations.restrict_inverse(),
+      @permutations.thm("RESTRICT_INVERSE"),
     ),
   )
   let t242 = @tactics.then_tac(
@@ -2175,14 +2091,14 @@ fn step_16() -> Unit raise {
     ),
     t234,
   )
-  let t243 = @simp.rewrite_tac(@list.List([@permutations.restrict_i()]))
+  let t243 = @simp.rewrite_tac(@list.List([@permutations.thm("RESTRICT_I")]))
   let t230 = @simp.asm_simp_tac(@list.List([]))
   let t227 = @term_syntax.parse_term("(f : (A) -> A)")
   let t228 = @term_syntax.parse_term("(t : (A) -> Bool)")
   let t229 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(s : (A) -> Bool)"), t228, t227]),
-      @permutations.restrict_permutes_subset(),
+      @permutations.thm("RESTRICT_PERMUTES_SUBSET"),
     ),
   )
   let t226 = @tactics.x_gen_tac(@term_syntax.parse_term("(f : (A) -> A)"))
@@ -2193,9 +2109,9 @@ fn step_16() -> Unit raise {
           @tactics.then_tac(
             @simp.rewrite_tac(
               @list.List([
-                @sets.subset(),
-                @sets.forall_in_image(),
-                @sets.in_elim_thm(),
+                @sets.thm("SUBSET"),
+                @sets.thm("FORALL_IN_IMAGE"),
+                @sets.thm("IN_ELIM_THM"),
               ]),
             ),
             t226,
@@ -2213,18 +2129,18 @@ fn step_16() -> Unit raise {
   let t225 = @tactics.repeat_tac(@tactics.conj_tac)
   let t224 = @tactics.conv_tac(@equal.depth_conv(@equal.beta_conv))
   let t223 = @simp.rewrite_tac(
-    @list.List([@grouptheory.subgroup_generated_v1(), symmetric_group_v1()]),
+    @list.List([@grouptheory.thm("SUBGROUP_GENERATED"), thm_store.get("SYMMETRIC_GROUP")]),
   )
   let t222 = @simp.asm_rewrite_tac(@list.List([]))
-  let t221 = @simp.rewrite_tac(@list.List([@grouptheory.group_homomorphism()]))
+  let t221 = @simp.rewrite_tac(@list.List([@grouptheory.thm("group_homomorphism")]))
   let t219 = @meson.asm_meson_tac(@list.List([]))
   let t218 = @tactics.rule_assum_tac(
     @simp.rewrite_rule(
       @list.List([
-        @grouptheory.subgroup_of(),
-        symmetric_group_v1(),
-        @sets.subset(),
-        @sets.in_elim_thm(),
+        @grouptheory.thm("subgroup_of"),
+        thm_store.get("SYMMETRIC_GROUP"),
+        @sets.thm("SUBSET"),
+        @sets.thm("IN_ELIM_THM"),
       ]),
     ),
   )
@@ -2289,7 +2205,7 @@ fn step_16() -> Unit raise {
   )
   let t213 = @list.List([
     @simp.asm_simp_tac(
-      @list.List([@grouptheory.carrier_subgroup_generated_subgroup()]),
+      @list.List([@grouptheory.thm("CARRIER_SUBGROUP_GENERATED_SUBGROUP")]),
     ),
     @tactics.all_tac,
   ])
@@ -2382,23 +2298,17 @@ fn step_16() -> Unit raise {
 }
 
 ///|
-/// `RESTRICT_SYMMETRIC_GROUP_HOMOMORPHISM`
-pub fn restrict_symmetric_group_homomorphism() -> @kernel.Thm {
-  thm_store.get("RESTRICT_SYMMETRIC_GROUP_HOMOMORPHISM")
-}
-
-///|
 /// SUBGROUP_RESTRICT_PERMUTES
 fn step_17() -> Unit raise {
   let t277 = @simp.asm_rewrite_tac(@list.List([]))
   let t278 = @tactics.then_tac(
-    @tactics.match_mp_tac(@permutations.permutes_compose()),
+    @tactics.match_mp_tac(@permutations.thm("PERMUTES_COMPOSE")),
     t277,
   )
   let t276 = @simp.asm_rewrite_tac(@list.List([]))
-  let t275 = @tactics.match_mp_tac(@grouptheory.in_subgroup_mul())
+  let t275 = @tactics.match_mp_tac(@grouptheory.thm("IN_SUBGROUP_MUL"))
   let t274 = @list.List([
-    @simp.rewrite_tac(@list.List([symmetric_group_v1()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("SYMMETRIC_GROUP")])),
     @tactics.all_tac,
   ])
   let t273 = @tactics.subgoal_then(
@@ -2452,14 +2362,14 @@ fn step_17() -> Unit raise {
   )
   let t268 = @simp.asm_rewrite_tac(@list.List([]))
   let t267 = @tactics.exists_tac(@term_syntax.parse_term("(t : (A) -> Bool)"))
-  let t266 = @tactics.match_mp_tac(@permutations.permutes_subset())
+  let t266 = @tactics.match_mp_tac(@permutations.thm("PERMUTES_SUBSET"))
   let t269 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.then_tac(
           @tactics.then_tac(
             @simp.rewrite_tac(
-              @list.List([symmetric_group_v1(), @sets.in_elim_thm()]),
+              @list.List([thm_store.get("SYMMETRIC_GROUP"), @sets.thm("IN_ELIM_THM")]),
             ),
             @tactics.conj_tac,
           ),
@@ -2509,12 +2419,12 @@ fn step_17() -> Unit raise {
   )
   let t262 = @simp.asm_rewrite_tac(@list.List([]))
   let t263 = @tactics.then_tac(
-    @tactics.match_mp_tac(@permutations.permutes_inverse()),
+    @tactics.match_mp_tac(@permutations.thm("PERMUTES_INVERSE")),
     t262,
   )
-  let t261 = @meson.asm_meson_tac(@list.List([@grouptheory.in_subgroup_inv()]))
+  let t261 = @meson.asm_meson_tac(@list.List([@grouptheory.thm("IN_SUBGROUP_INV")]))
   let t260 = @list.List([
-    @simp.rewrite_tac(@list.List([symmetric_group_v1()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("SYMMETRIC_GROUP")])),
     @tactics.all_tac,
   ])
   let t259 = @tactics.subgoal_then(
@@ -2568,13 +2478,13 @@ fn step_17() -> Unit raise {
   )
   let t254 = @simp.asm_rewrite_tac(@list.List([]))
   let t253 = @tactics.exists_tac(@term_syntax.parse_term("(t : (A) -> Bool)"))
-  let t252 = @tactics.match_mp_tac(@permutations.permutes_subset())
+  let t252 = @tactics.match_mp_tac(@permutations.thm("PERMUTES_SUBSET"))
   let t255 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.then_tac(
           @simp.rewrite_tac(
-            @list.List([symmetric_group_v1(), @sets.in_elim_thm()]),
+            @list.List([thm_store.get("SYMMETRIC_GROUP"), @sets.thm("IN_ELIM_THM")]),
           ),
           t252,
         ),
@@ -2658,10 +2568,10 @@ fn step_17() -> Unit raise {
     ),
     t264,
   )
-  let t282 = @simp.rewrite_tac(@list.List([@permutations.permutes_i()]))
+  let t282 = @simp.rewrite_tac(@list.List([@permutations.thm("PERMUTES_I")]))
   let t283 = @list.List([
     @meson.asm_meson_tac(
-      @list.List([@grouptheory.subgroup_of(), symmetric_group_v1()]),
+      @list.List([@grouptheory.thm("subgroup_of"), thm_store.get("SYMMETRIC_GROUP")]),
     ),
     t282,
     t281,
@@ -2669,13 +2579,13 @@ fn step_17() -> Unit raise {
   ])
   let t248 = @tactics.repeat_tac(@tactics.conj_tac)
   let t247 = @simp.rewrite_tac(
-    @list.List([@sets.in_inter(), @sets.in_elim_thm()]),
+    @list.List([@sets.thm("IN_INTER"), @sets.thm("IN_ELIM_THM")]),
   )
   let t246 = @simp.rewrite_tac(
     @list.List([
-      @grouptheory.subgroup_of(),
-      symmetric_group_v1(),
-      @sets.inter_subset(),
+      @grouptheory.thm("subgroup_of"),
+      thm_store.get("SYMMETRIC_GROUP"),
+      @sets.thm("INTER_SUBSET"),
     ]),
   )
   let t284 = @tactics.thenl(
@@ -2697,23 +2607,17 @@ fn step_17() -> Unit raise {
 }
 
 ///|
-/// `SUBGROUP_RESTRICT_PERMUTES`
-pub fn subgroup_restrict_permutes() -> @kernel.Thm {
-  thm_store.get("SUBGROUP_RESTRICT_PERMUTES")
-}
-
-///|
 /// ALL_TRANSPOSITIONS_GENERATE_SYMMETRIC
 fn step_18() -> Unit raise {
   let t295 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
-  let t294 = @simp.rewrite_tac(@list.List([symmetric_group_v1()]))
+  let t294 = @simp.rewrite_tac(@list.List([thm_store.get("SYMMETRIC_GROUP")]))
   let t291 = @simp.gen_rewrite_rule(
     fn(
       x290 : (@kernel.Term) -> @kernel.Thm raise,
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x290
     },
-    @list.List([@grouptheory.subgroup_of()]),
+    @list.List([@grouptheory.thm("subgroup_of")]),
   )
   let t293 = @tactics.first_x_assum(fn(
     x292 : @kernel.Thm,
@@ -2783,9 +2687,9 @@ fn step_18() -> Unit raise {
       }
     })(t291(x292))
   })
-  let t286 = @tactics.match_mp_tac(@permutations.permutes_induct_strong())
+  let t286 = @tactics.match_mp_tac(@permutations.thm("PERMUTES_INDUCT_STRONG"))
   let t285 = @simp.rewrite_tac(
-    @list.List([symmetric_group_v1(), @sets.subset(), @sets.in_elim_thm()]),
+    @list.List([thm_store.get("SYMMETRIC_GROUP"), @sets.thm("SUBSET"), @sets.thm("IN_ELIM_THM")]),
   )
   let t296 = @tactics.then_tac(
     @tactics.then_tac(
@@ -2809,16 +2713,10 @@ fn step_18() -> Unit raise {
 }
 
 ///|
-/// `ALL_TRANSPOSITIONS_GENERATE_SYMMETRIC`
-pub fn all_transpositions_generate_symmetric() -> @kernel.Thm {
-  thm_store.get("ALL_TRANSPOSITIONS_GENERATE_SYMMETRIC")
-}
-
-///|
 /// SYMMETRIC_GROUP_POW
 fn step_19() -> Unit raise {
   let t297 = @simp.asm_rewrite_tac(
-    @list.List([@grouptheory.group_pow(), symmetric_group_v1()]),
+    @list.List([@grouptheory.thm("group_pow"), thm_store.get("SYMMETRIC_GROUP")]),
   )
   let t298 = @tactics.then_tac(
     @tactics.then_tac(
@@ -2839,24 +2737,18 @@ fn step_19() -> Unit raise {
 }
 
 ///|
-/// `SYMMETRIC_GROUP_POW`
-pub fn symmetric_group_pow() -> @kernel.Thm {
-  thm_store.get("SYMMETRIC_GROUP_POW")
-}
-
-///|
 /// SYMMETRIC_GROUP_POW_IN
 fn step_20() -> Unit raise {
   let t300 = @meson.asm_meson_tac(
-    @list.List([@permutations.permutes_in_image()]),
+    @list.List([@permutations.thm("PERMUTES_IN_IMAGE")]),
   )
   let t301 = @list.List([@meson.meson_tac(@list.List([])), t300])
   let t299 = @simp.rewrite_tac(
     @list.List([
-      @grouptheory.group_pow(),
-      symmetric_group_v1(),
-      @trivia.i_thm(),
-      @trivia.o_thm(),
+      @grouptheory.thm("group_pow"),
+      thm_store.get("SYMMETRIC_GROUP"),
+      @trivia.thm("I_THM"),
+      @trivia.thm("o_THM"),
     ]),
   )
   let t302 = @tactics.thenl(
@@ -2878,32 +2770,26 @@ fn step_20() -> Unit raise {
 }
 
 ///|
-/// `SYMMETRIC_GROUP_POW_IN`
-pub fn symmetric_group_pow_in() -> @kernel.Thm {
-  thm_store.get("SYMMETRIC_GROUP_POW_IN")
-}
-
-///|
 /// PRIME_ORDER_PERM_NO_FIXPOINT
 fn step_21() -> Unit raise {
   let t358 = @meson.asm_meson_tac(
     @list.List([
-      @prime.prime_0(),
-      @prime.prime_1(),
+      @prime.thm("PRIME_0"),
+      @prime.thm("PRIME_1"),
       @int.arith_rule(
         @term_syntax.parse_term("!((p : Num) == 0) && !(p == 1) → !(p <= p - 1)"),
       ),
     ]),
   )
   let t359 = @tactics.then_tac(
-    @simp.asm_simp_tac(@list.List([@prime.divides_fact_prime()])),
+    @simp.asm_simp_tac(@list.List([@prime.thm("DIVIDES_FACT_PRIME")])),
     t358,
   )
   let t357 = @simp.asm_simp_tac(
     @list.List([
-      card_symmetric_group(),
-      @sets.finite_delete(),
-      @sets.card_delete(),
+      thm_store.get("CARD_SYMMETRIC_GROUP"),
+      @sets.thm("FINITE_DELETE"),
+      @sets.thm("CARD_DELETE"),
     ]),
   )
   let t356 = @simp.asm_rewrite_tac(@list.List([]))
@@ -2911,12 +2797,12 @@ fn step_21() -> Unit raise {
   let t355 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("symmetric_group(DELETE((s : (A) -> Bool), (a : A)))"), t354]),
-      @grouptheory.group_element_order_divides_group_order(),
+      @grouptheory.thm("GROUP_ELEMENT_ORDER_DIVIDES_GROUP_ORDER"),
     ),
   )
   let t353 = @list.List([
     @simp.asm_simp_tac(
-      @list.List([finite_symmetric_group(), @sets.finite_delete()]),
+      @list.List([thm_store.get("FINITE_SYMMETRIC_GROUP"), @sets.thm("FINITE_DELETE")]),
     ),
     @tactics.all_tac,
   ])
@@ -3036,15 +2922,15 @@ fn step_21() -> Unit raise {
     ),
     t360,
   )
-  let t346 = @meson.asm_meson_tac(@list.List([@prime.prime_1()]))
-  let t345 = @simp.rewrite_tac(@list.List([symmetric_group_v1()]))
+  let t346 = @meson.asm_meson_tac(@list.List([@prime.thm("PRIME_1")]))
+  let t345 = @simp.rewrite_tac(@list.List([thm_store.get("SYMMETRIC_GROUP")]))
   let t344 = @tactics.mp_tac(
     @bool.ispec(
       @term_syntax.parse_term("symmetric_group((s : (A) -> Bool))"),
-      @grouptheory.group_element_order_id(),
+      @grouptheory.thm("GROUP_ELEMENT_ORDER_ID"),
     ),
   )
-  let t343 = @simp.asm_rewrite_tac(@list.List([symmetric_group_v1()]))
+  let t343 = @simp.asm_rewrite_tac(@list.List([thm_store.get("SYMMETRIC_GROUP")]))
   let t342 = @term_syntax.parse_term("(sigma : (A) -> A)")
   let t362 = @list.List([
     @tactics.then_tac(
@@ -3058,7 +2944,7 @@ fn step_21() -> Unit raise {
                     @term_syntax.parse_term("symmetric_group(DELETE((s : (A) -> Bool), (a : A)))"),
                     t342,
                   ]),
-                  @grouptheory.group_element_order_eq_1(),
+                  @grouptheory.thm("GROUP_ELEMENT_ORDER_EQ_1"),
                 ),
               ),
               t343,
@@ -3075,7 +2961,7 @@ fn step_21() -> Unit raise {
   ])
   let t341 = @tactics.disch_then(@tactics.disj_cases_tac)
   let t340 = @list.List([
-    @meson.asm_meson_tac(@list.List([@int.prime()])),
+    @meson.asm_meson_tac(@list.List([@int.thm("prime")])),
     @tactics.all_tac,
   ])
   let t339 = @tactics.subgoal_then(
@@ -3129,7 +3015,7 @@ fn step_21() -> Unit raise {
   )
   let t335 = @list.List([
     @simp.asm_simp_tac(
-      @list.List([@equal.gsym(@grouptheory.group_pow_eq_id())]),
+      @list.List([@equal.gsym(@grouptheory.thm("GROUP_POW_EQ_ID"))]),
     ),
     @tactics.all_tac,
   ])
@@ -3182,7 +3068,7 @@ fn step_21() -> Unit raise {
       }
     },
   )
-  let t329 = @simp.asm_rewrite_tac(@list.List([symmetric_group_v1()]))
+  let t329 = @simp.asm_rewrite_tac(@list.List([thm_store.get("SYMMETRIC_GROUP")]))
   let t326 = @term_syntax.parse_term("CARD((s : (A) -> Bool))")
   let t327 = @term_syntax.parse_term("(sigma : (A) -> A)")
   let t328 = @term_syntax.parse_term("(s : (A) -> Bool)")
@@ -3191,7 +3077,7 @@ fn step_21() -> Unit raise {
       @tactics.mp_tac(
         @bool.ispecl(
           @list.List([@term_syntax.parse_term("DELETE((s : (A) -> Bool), (a : A))"), t328, t327, t326]),
-          symmetric_group_pow(),
+          thm_store.get("SYMMETRIC_GROUP_POW"),
         ),
       ),
       t329,
@@ -3250,10 +3136,10 @@ fn step_21() -> Unit raise {
   let t321 = @list.List([
     @simp.asm_simp_tac(
       @list.List([
-        @grouptheory.group_pow_eq_id(),
-        symmetric_group_v1(),
-        @sets.in_elim_thm(),
-        @prime.divides_refl(),
+        @grouptheory.thm("GROUP_POW_EQ_ID"),
+        thm_store.get("SYMMETRIC_GROUP"),
+        @sets.thm("IN_ELIM_THM"),
+        @prime.thm("DIVIDES_REFL"),
       ]),
     ),
     @tactics.all_tac,
@@ -3309,7 +3195,7 @@ fn step_21() -> Unit raise {
   )
   let t316 = @list.List([
     @simp.asm_rewrite_tac(
-      @list.List([symmetric_group_v1(), @sets.in_elim_thm()]),
+      @list.List([thm_store.get("SYMMETRIC_GROUP"), @sets.thm("IN_ELIM_THM")]),
     ),
     @tactics.all_tac,
   ])
@@ -3363,7 +3249,7 @@ fn step_21() -> Unit raise {
     },
   )
   let t310 = @meson.asm_meson_tac(@list.List([]))
-  let t309 = @simp.rewrite_tac(@list.List([@sets.in_diff(), @sets.in_delete()]))
+  let t309 = @simp.rewrite_tac(@list.List([@sets.thm("IN_DIFF"), @sets.thm("IN_DELETE")]))
   let t308 = @simp.asm_rewrite_tac(@list.List([]))
   let t307 = @tactics.exists_tac(@term_syntax.parse_term("(s : (A) -> Bool)"))
   let t311 = @list.List([
@@ -3371,7 +3257,7 @@ fn step_21() -> Unit raise {
       @tactics.then_tac(
         @tactics.then_tac(
           @tactics.then_tac(
-            @tactics.match_mp_tac(@permutations.permutes_superset()),
+            @tactics.match_mp_tac(@permutations.thm("PERMUTES_SUPERSET")),
             t307,
           ),
           t308,
@@ -3483,31 +3369,25 @@ fn step_21() -> Unit raise {
 }
 
 ///|
-/// `PRIME_ORDER_PERM_NO_FIXPOINT`
-pub fn prime_order_perm_no_fixpoint() -> @kernel.Thm {
-  thm_store.get("PRIME_ORDER_PERM_NO_FIXPOINT")
-}
-
-///|
 /// PRIME_ORDER_POW_PERM
 fn step_22() -> Unit raise {
-  let t377 = @simp.rewrite_tac(@list.List([@arith.div_1()]))
+  let t377 = @simp.rewrite_tac(@list.List([@arith.thm("DIV_1")]))
   let t376 = @simp.asm_rewrite_tac(@list.List([]))
   let t374 = @term_syntax.parse_term("(d : Num)")
   let t375 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("CARD((s : (A) -> Bool))"), t374]),
-      @int.divides_le(),
+      @int.thm("DIVIDES_LE"),
     ),
   )
-  let t373 = @simp.asm_simp_tac(@list.List([@prime.prime_coprime_eq()]))
+  let t373 = @simp.asm_simp_tac(@list.List([@prime.thm("PRIME_COPRIME_EQ")]))
   let t378 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.then_tac(
           @tactics.then_tac(
             @tactics.then_tac(
-              @simp.rewrite_tac(@list.List([@equal.gsym(@prime.coprime_gcd())])),
+              @simp.rewrite_tac(@list.List([@equal.gsym(@prime.thm("COPRIME_GCD"))])),
               t373,
             ),
             @tactics.disch_tac,
@@ -3573,14 +3453,14 @@ fn step_22() -> Unit raise {
     @list.List([@int.arith_rule(@term_syntax.parse_term("0 < (d : Num) → !(d == 0)"))]),
   )
   let t367 = @simp.asm_rewrite_tac(
-    @list.List([symmetric_group_v1(), @sets.in_elim_thm()]),
+    @list.List([thm_store.get("SYMMETRIC_GROUP"), @sets.thm("IN_ELIM_THM")]),
   )
   let t364 = @term_syntax.parse_term("(d : Num)")
   let t365 = @term_syntax.parse_term("(sigma : (A) -> A)")
   let t366 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("symmetric_group((s : (A) -> Bool))"), t365, t364]),
-      @grouptheory.group_element_order_pow_gen(),
+      @grouptheory.thm("GROUP_ELEMENT_ORDER_POW_GEN"),
     ),
   )
   let t379 = @tactics.thenl(
@@ -3605,27 +3485,21 @@ fn step_22() -> Unit raise {
 }
 
 ///|
-/// `PRIME_ORDER_POW_PERM`
-pub fn prime_order_pow_perm() -> @kernel.Thm {
-  thm_store.get("PRIME_ORDER_POW_PERM")
-}
-
-///|
 /// PRIME_ORDER_PERM_ORBIT
 fn step_23() -> Unit raise {
-  let t483 = @simp.rewrite_tac(@list.List([@sets.card_numseg_lt()]))
+  let t483 = @simp.rewrite_tac(@list.List([@sets.thm("CARD_NUMSEG_LT")]))
   let t482 = @simp.asm_rewrite_tac(@list.List([]))
   let t479 = @term_syntax.parse_term("(a : A)")
   let t480 = @term_syntax.parse_term("group_pow(symmetric_group((s : (A) -> Bool)), (sigma : (A) -> A), (d : Num))")
   let t481 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(s : (A) -> Bool)"), t480, t479]),
-      prime_order_perm_no_fixpoint(),
+      thm_store.get("PRIME_ORDER_PERM_NO_FIXPOINT"),
     ),
   )
   let t477 = @simp.asm_rewrite_tac(@list.List([]))
   let t478 = @list.List([
-    @tactics.then_tac(@tactics.match_mp_tac(prime_order_pow_perm()), t477),
+    @tactics.then_tac(@tactics.match_mp_tac(thm_store.get("PRIME_ORDER_POW_PERM")), t477),
     @tactics.all_tac,
   ])
   let t476 = @tactics.subgoal_then(
@@ -3678,7 +3552,7 @@ fn step_23() -> Unit raise {
     },
   )
   let t471 = @simp.asm_rewrite_tac(
-    @list.List([symmetric_group_v1(), @sets.in_elim_thm()]),
+    @list.List([thm_store.get("SYMMETRIC_GROUP"), @sets.thm("IN_ELIM_THM")]),
   )
   let t469 = @term_syntax.parse_term("(d : Num)")
   let t470 = @term_syntax.parse_term("(sigma : (A) -> A)")
@@ -3691,7 +3565,7 @@ fn step_23() -> Unit raise {
             t470,
             t469,
           ]),
-          @grouptheory.group_pow_v1(),
+          @grouptheory.thm("GROUP_POW"),
         ),
       ),
       t471,
@@ -3797,7 +3671,7 @@ fn step_23() -> Unit raise {
     let t455 = @equal.ap_thm(th_3, @term_syntax.parse_term("(a : A)"))
     @simp.rewrite_tac(
       @list.List([
-        @equal.gsym(@simp.rewrite_rule(@list.List([@trivia.o_thm()]))(t455)),
+        @equal.gsym(@simp.rewrite_rule(@list.List([@trivia.thm("o_THM")]))(t455)),
       ]),
     )
   })
@@ -3849,7 +3723,7 @@ fn step_23() -> Unit raise {
     )
   })
   let t447 = @simp.asm_rewrite_tac(
-    @list.List([symmetric_group_v1(), @sets.in_elim_thm()]),
+    @list.List([thm_store.get("SYMMETRIC_GROUP"), @sets.thm("IN_ELIM_THM")]),
   )
   let t445 = @term_syntax.parse_term("(j : Num)")
   let t446 = @term_syntax.parse_term("(sigma : (A) -> A)")
@@ -3862,7 +3736,7 @@ fn step_23() -> Unit raise {
             t446,
             t445,
           ]),
-          @grouptheory.group_pow_v1(),
+          @grouptheory.thm("GROUP_POW"),
         ),
       ),
       t447,
@@ -3876,11 +3750,11 @@ fn step_23() -> Unit raise {
         @term_syntax.parse_term("group_pow(symmetric_group((s : (A) -> Bool)), (sigma : (A) -> A), (j : Num))"),
         t443,
       ]),
-      @permutations.permutes_injective(),
+      @permutations.thm("PERMUTES_INJECTIVE"),
     ),
   )
   let t442 = @simp.rewrite_tac(
-    @list.List([symmetric_group_v1(), @trivia.o_thm()]),
+    @list.List([thm_store.get("SYMMETRIC_GROUP"), @trivia.thm("o_THM")]),
   )
   let t441 = @simp.asm_simp_tac(
     @list.List([
@@ -3890,7 +3764,7 @@ fn step_23() -> Unit raise {
     ]),
   )
   let t440 = @simp.asm_rewrite_tac(
-    @list.List([symmetric_group_v1(), @sets.in_elim_thm()]),
+    @list.List([thm_store.get("SYMMETRIC_GROUP"), @sets.thm("IN_ELIM_THM")]),
   )
   let t436 = @term_syntax.parse_term("(i : Num) - (j : Num)")
   let t437 = @term_syntax.parse_term("(j : Num)")
@@ -3903,7 +3777,7 @@ fn step_23() -> Unit raise {
         t437,
         t436,
       ]),
-      @grouptheory.group_pow_add(),
+      @grouptheory.thm("GROUP_POW_ADD"),
     ),
   )
   let t462 = @tactics.thenl(
@@ -3981,7 +3855,7 @@ fn step_23() -> Unit raise {
     let t431 = @equal.ap_thm(th_1, @term_syntax.parse_term("(a : A)"))
     @simp.rewrite_tac(
       @list.List([
-        @equal.gsym(@simp.rewrite_rule(@list.List([@trivia.o_thm()]))(t431)),
+        @equal.gsym(@simp.rewrite_rule(@list.List([@trivia.thm("o_THM")]))(t431)),
       ]),
     )
   })
@@ -4033,7 +3907,7 @@ fn step_23() -> Unit raise {
     )
   })
   let t423 = @simp.asm_rewrite_tac(
-    @list.List([symmetric_group_v1(), @sets.in_elim_thm()]),
+    @list.List([thm_store.get("SYMMETRIC_GROUP"), @sets.thm("IN_ELIM_THM")]),
   )
   let t421 = @term_syntax.parse_term("(i : Num)")
   let t422 = @term_syntax.parse_term("(sigma : (A) -> A)")
@@ -4046,7 +3920,7 @@ fn step_23() -> Unit raise {
             t422,
             t421,
           ]),
-          @grouptheory.group_pow_v1(),
+          @grouptheory.thm("GROUP_POW"),
         ),
       ),
       t423,
@@ -4060,11 +3934,11 @@ fn step_23() -> Unit raise {
         @term_syntax.parse_term("group_pow(symmetric_group((s : (A) -> Bool)), (sigma : (A) -> A), (i : Num))"),
         t419,
       ]),
-      @permutations.permutes_injective(),
+      @permutations.thm("PERMUTES_INJECTIVE"),
     ),
   )
   let t418 = @simp.rewrite_tac(
-    @list.List([symmetric_group_v1(), @trivia.o_thm()]),
+    @list.List([thm_store.get("SYMMETRIC_GROUP"), @trivia.thm("o_THM")]),
   )
   let t417 = @simp.asm_simp_tac(
     @list.List([
@@ -4072,7 +3946,7 @@ fn step_23() -> Unit raise {
     ]),
   )
   let t416 = @simp.asm_rewrite_tac(
-    @list.List([symmetric_group_v1(), @sets.in_elim_thm()]),
+    @list.List([thm_store.get("SYMMETRIC_GROUP"), @sets.thm("IN_ELIM_THM")]),
   )
   let t412 = @term_syntax.parse_term("(j : Num) - (i : Num)")
   let t413 = @term_syntax.parse_term("(i : Num)")
@@ -4085,7 +3959,7 @@ fn step_23() -> Unit raise {
         t413,
         t412,
       ]),
-      @grouptheory.group_pow_add(),
+      @grouptheory.thm("GROUP_POW_ADD"),
     ),
   )
   let t463 = @list.List([
@@ -4202,7 +4076,7 @@ fn step_23() -> Unit raise {
     @list.List([@term_syntax.parse_term("(i : Num)"), t404]),
   )
   let t403 = @simp.rewrite_tac(
-    @list.List([@sets.finite_numseg_lt(), @sets.in_elim_thm()]),
+    @list.List([@sets.thm("FINITE_NUMSEG_LT"), @sets.thm("IN_ELIM_THM")]),
   )
   let t484 = @list.List([
     @tactics.then_tac(
@@ -4219,7 +4093,7 @@ fn step_23() -> Unit raise {
                           @tactics.then_tac(
                             @tactics.then_tac(
                               @tactics.then_tac(
-                                @tactics.match_mp_tac(@sets.card_image_inj()),
+                                @tactics.match_mp_tac(@sets.thm("CARD_IMAGE_INJ")),
                                 t403,
                               ),
                               t405,
@@ -4253,9 +4127,9 @@ fn step_23() -> Unit raise {
   let t402 = @tactics.exists_tac(
     @term_syntax.parse_term("CARD({(k : Num) | k < CARD((s : (A) -> Bool))})"),
   )
-  let t401 = @tactics.match_mp_tac(@theorems.eq_trans())
+  let t401 = @tactics.match_mp_tac(@theorems.thm("EQ_TRANS"))
   let t399 = @simp.asm_rewrite_tac(@list.List([]))
-  let t398 = @tactics.match_mp_tac(symmetric_group_pow_in())
+  let t398 = @tactics.match_mp_tac(thm_store.get("SYMMETRIC_GROUP_POW_IN"))
   let t397 = @simp.asm_rewrite_tac(@list.List([]))
   let t396 = @tactics.repeat_tac(@tactics.strip_tac)
   let t400 = @list.List([
@@ -4264,7 +4138,7 @@ fn step_23() -> Unit raise {
         @tactics.then_tac(
           @tactics.then_tac(
             @simp.rewrite_tac(
-              @list.List([@sets.subset(), @sets.in_image(), @sets.in_elim_thm()]),
+              @list.List([@sets.thm("SUBSET"), @sets.thm("IN_IMAGE"), @sets.thm("IN_ELIM_THM")]),
             ),
             t396,
           ),
@@ -4277,7 +4151,7 @@ fn step_23() -> Unit raise {
     @tactics.all_tac,
   ])
   let t395 = @simp.asm_rewrite_tac(@list.List([]))
-  let t394 = @tactics.match_mp_tac(@sets.card_subset_eq())
+  let t394 = @tactics.match_mp_tac(@sets.thm("CARD_SUBSET_EQ"))
   let t392 = @meson.meson_tac(@list.List([]))
   let t391 = @simp.asm_rewrite_tac(@list.List([]))
   let t387 = @term_syntax.parse_term("(x : A)")
@@ -4356,9 +4230,9 @@ fn step_23() -> Unit raise {
         @tactics.then_tac(
           @simp.rewrite_tac(
             @list.List([
-              @sets.extension(),
-              @sets.in_image(),
-              @sets.in_elim_thm(),
+              @sets.thm("EXTENSION"),
+              @sets.thm("IN_IMAGE"),
+              @sets.thm("IN_ELIM_THM"),
             ]),
           ),
           t390,
@@ -4457,19 +4331,13 @@ fn step_23() -> Unit raise {
 }
 
 ///|
-/// `PRIME_ORDER_PERM_ORBIT`
-pub fn prime_order_perm_orbit() -> @kernel.Thm {
-  thm_store.get("PRIME_ORDER_PERM_ORBIT")
-}
-
-///|
 /// SWAP_CONJUGATE_IN_SUBGROUP
 fn step_24() -> Unit raise {
   let t511 = @simp.asm_rewrite_tac(@list.List([]))
-  let t510 = @tactics.match_mp_tac(@grouptheory.in_subgroup_pow())
+  let t510 = @tactics.match_mp_tac(@grouptheory.thm("IN_SUBGROUP_POW"))
   let t509 = @simp.asm_rewrite_tac(@list.List([]))
-  let t508 = @tactics.match_mp_tac(@grouptheory.in_subgroup_conjugation())
-  let t506 = @simp.rewrite_tac(@list.List([@trivia.o_assoc()]))
+  let t508 = @tactics.match_mp_tac(@grouptheory.thm("IN_SUBGROUP_CONJUGATION"))
+  let t506 = @simp.rewrite_tac(@list.List([@trivia.thm("o_ASSOC")]))
   let t505 = @tactics.disch_then(fn(
     x503 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -4506,7 +4374,7 @@ fn step_24() -> Unit raise {
         t499,
         t498,
       ]),
-      @permutations.swap_conjugate(),
+      @permutations.thm("SWAP_CONJUGATE"),
     ),
   )
   let t507 = @list.List([
@@ -4516,9 +4384,9 @@ fn step_24() -> Unit raise {
           @tactics.then_tac(
             @simp.rewrite_tac(
               @list.List([
-                @grouptheory.group_conjugation(),
-                symmetric_group_v1(),
-                @trivia.o_assoc(),
+                @grouptheory.thm("group_conjugation"),
+                thm_store.get("SYMMETRIC_GROUP"),
+                @trivia.thm("o_ASSOC"),
               ]),
             ),
             t501,
@@ -4581,7 +4449,7 @@ fn step_24() -> Unit raise {
     },
   )
   let t492 = @simp.asm_rewrite_tac(
-    @list.List([symmetric_group_v1(), @sets.in_elim_thm()]),
+    @list.List([thm_store.get("SYMMETRIC_GROUP"), @sets.thm("IN_ELIM_THM")]),
   )
   let t490 = @term_syntax.parse_term("(k : Num)")
   let t491 = @term_syntax.parse_term("(sigma : (A) -> A)")
@@ -4594,7 +4462,7 @@ fn step_24() -> Unit raise {
             t491,
             t490,
           ]),
-          @grouptheory.group_pow_v1(),
+          @grouptheory.thm("GROUP_POW"),
         ),
       ),
       t492,
@@ -4681,26 +4549,20 @@ fn step_24() -> Unit raise {
 }
 
 ///|
-/// `SWAP_CONJUGATE_IN_SUBGROUP`
-pub fn swap_conjugate_in_subgroup() -> @kernel.Thm {
-  thm_store.get("SWAP_CONJUGATE_IN_SUBGROUP")
-}
-
-///|
 /// TRANSPOSITION_PCYCLE_GENERATES
 fn step_25() -> Unit raise {
   let t753 = @simp.asm_rewrite_tac(@list.List([]))
-  let t752 = @tactics.match_mp_tac(@grouptheory.in_subgroup_mul())
+  let t752 = @tactics.match_mp_tac(@grouptheory.thm("IN_SUBGROUP_MUL"))
   let t751 = @simp.asm_rewrite_tac(@list.List([]))
-  let t750 = @tactics.match_mp_tac(@grouptheory.in_subgroup_mul())
+  let t750 = @tactics.match_mp_tac(@grouptheory.thm("IN_SUBGROUP_MUL"))
   let t748 = @meson.asm_meson_tac(@list.List([]))
-  let t747 = @tactics.match_mp_tac(@permutations.swap_triple())
+  let t747 = @tactics.match_mp_tac(@permutations.thm("SWAP_TRIPLE"))
   let t746 = @tactics.conv_tac(@equal.sym_conv)
   let t749 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.then_tac(
-          @simp.rewrite_tac(@list.List([symmetric_group_v1()])),
+          @simp.rewrite_tac(@list.List([thm_store.get("SYMMETRIC_GROUP")])),
           t746,
         ),
         t747,
@@ -4760,7 +4622,7 @@ fn step_25() -> Unit raise {
   )
   let t738 = @simp.asm_rewrite_tac(@list.List([]))
   let t739 = @tactics.then_tac(
-    @tactics.match_mp_tac(swap_conjugate_in_subgroup()),
+    @tactics.match_mp_tac(thm_store.get("SWAP_CONJUGATE_IN_SUBGROUP")),
     t738,
   )
   let t737 = @simp.asm_rewrite_tac(@list.List([]))
@@ -4790,7 +4652,7 @@ fn step_25() -> Unit raise {
   })
   let t732 = @list.List([
     @simp.asm_rewrite_tac(
-      @list.List([symmetric_group_v1(), @sets.in_elim_thm()]),
+      @list.List([thm_store.get("SYMMETRIC_GROUP"), @sets.thm("IN_ELIM_THM")]),
     ),
     @tactics.all_tac,
   ])
@@ -4798,11 +4660,11 @@ fn step_25() -> Unit raise {
   let t731 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("symmetric_group((s : (A) -> Bool))"), t730]),
-      @grouptheory.group_pow_1(),
+      @grouptheory.thm("GROUP_POW_1"),
     ),
   )
   let t729 = @simp.rewrite_tac(
-    @list.List([symmetric_group_v1(), @trivia.o_thm()]),
+    @list.List([thm_store.get("SYMMETRIC_GROUP"), @trivia.thm("o_THM")]),
   )
   let t728 = @tactics.disch_then(fn(
     x726 : @kernel.Thm,
@@ -4830,7 +4692,7 @@ fn step_25() -> Unit raise {
   })
   let t725 = @list.List([
     @simp.asm_rewrite_tac(
-      @list.List([symmetric_group_v1(), @sets.in_elim_thm()]),
+      @list.List([thm_store.get("SYMMETRIC_GROUP"), @sets.thm("IN_ELIM_THM")]),
     ),
     @tactics.all_tac,
   ])
@@ -4845,16 +4707,16 @@ fn step_25() -> Unit raise {
         t722,
         t721,
       ]),
-      @grouptheory.group_pow_add(),
+      @grouptheory.thm("GROUP_POW_ADD"),
     ),
   )
-  let t720 = @simp.rewrite_tac(@list.List([@arith.add1()]))
+  let t720 = @simp.rewrite_tac(@list.List([@arith.thm("ADD1")]))
   let t719 = @list.List([
     @simp.rewrite_tac(
       @list.List([
-        @grouptheory.group_pow(),
-        symmetric_group_v1(),
-        @trivia.o_thm(),
+        @grouptheory.thm("group_pow"),
+        thm_store.get("SYMMETRIC_GROUP"),
+        @trivia.thm("o_THM"),
       ]),
     ),
     @tactics.all_tac,
@@ -5131,7 +4993,7 @@ fn step_25() -> Unit raise {
       @tactics.mp_tac(
         @bool.ispecl(
           @list.List([@term_syntax.parse_term("(s : (A) -> Bool)"), t702, t701]),
-          prime_order_perm_no_fixpoint(),
+          thm_store.get("PRIME_ORDER_PERM_NO_FIXPOINT"),
         ),
       ),
       t703,
@@ -5196,7 +5058,7 @@ fn step_25() -> Unit raise {
       @tactics.mp_tac(
         @bool.ispecl(
           @list.List([@term_syntax.parse_term("(s : (A) -> Bool)"), t691, t690]),
-          prime_order_pow_perm(),
+          thm_store.get("PRIME_ORDER_POW_PERM"),
         ),
       ),
       t692,
@@ -5204,7 +5066,7 @@ fn step_25() -> Unit raise {
     @int.asm_arith_tac,
   )
   let t689 = @simp.asm_rewrite_tac(
-    @list.List([symmetric_group_v1(), @sets.in_elim_thm()]),
+    @list.List([thm_store.get("SYMMETRIC_GROUP"), @sets.thm("IN_ELIM_THM")]),
   )
   let t687 = @term_syntax.parse_term("SUC((k : Num))")
   let t688 = @term_syntax.parse_term("(tau : (A) -> A)")
@@ -5220,7 +5082,7 @@ fn step_25() -> Unit raise {
                 t688,
                 t687,
               ]),
-              @grouptheory.group_pow_v1(),
+              @grouptheory.thm("GROUP_POW"),
             ),
           ),
           t689,
@@ -5236,15 +5098,15 @@ fn step_25() -> Unit raise {
   let t685 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(s : (A) -> Bool)"), t684, t683]),
-      prime_order_perm_no_fixpoint(),
+      thm_store.get("PRIME_ORDER_PERM_NO_FIXPOINT"),
     ),
   )
   let t682 = @list.List([
     @simp.rewrite_tac(
       @list.List([
-        @grouptheory.group_pow(),
-        symmetric_group_v1(),
-        @trivia.o_thm(),
+        @grouptheory.thm("group_pow"),
+        thm_store.get("SYMMETRIC_GROUP"),
+        @trivia.thm("o_THM"),
       ]),
     ),
     @tactics.all_tac,
@@ -5375,7 +5237,7 @@ fn step_25() -> Unit raise {
       @tactics.mp_tac(
         @bool.ispecl(
           @list.List([@term_syntax.parse_term("(s : (A) -> Bool)"), t668, t667]),
-          prime_order_pow_perm(),
+          thm_store.get("PRIME_ORDER_POW_PERM"),
         ),
       ),
       t669,
@@ -5383,7 +5245,7 @@ fn step_25() -> Unit raise {
     @int.asm_arith_tac,
   )
   let t666 = @simp.asm_rewrite_tac(
-    @list.List([symmetric_group_v1(), @sets.in_elim_thm()]),
+    @list.List([thm_store.get("SYMMETRIC_GROUP"), @sets.thm("IN_ELIM_THM")]),
   )
   let t664 = @term_syntax.parse_term("(k : Num)")
   let t665 = @term_syntax.parse_term("(tau : (A) -> A)")
@@ -5399,7 +5261,7 @@ fn step_25() -> Unit raise {
                 t665,
                 t664,
               ]),
-              @grouptheory.group_pow_v1(),
+              @grouptheory.thm("GROUP_POW"),
             ),
           ),
           t666,
@@ -5415,7 +5277,7 @@ fn step_25() -> Unit raise {
   let t662 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(s : (A) -> Bool)"), t661, t660]),
-      prime_order_perm_no_fixpoint(),
+      thm_store.get("PRIME_ORDER_PERM_NO_FIXPOINT"),
     ),
   )
   let t673 = @list.List([
@@ -5475,7 +5337,7 @@ fn step_25() -> Unit raise {
     }
   })
   let t654 = @simp.asm_rewrite_tac(@list.List([]))
-  let t653 = @tactics.match_mp_tac(symmetric_group_pow_in())
+  let t653 = @tactics.match_mp_tac(thm_store.get("SYMMETRIC_GROUP_POW_IN"))
   let t655 = @list.List([
     @tactics.then_tac(@tactics.then_tac(@simp.expand_tac("x0"), t653), t654),
     @tactics.all_tac,
@@ -5532,9 +5394,9 @@ fn step_25() -> Unit raise {
   let t647 = @list.List([
     @simp.rewrite_tac(
       @list.List([
-        @grouptheory.group_pow(),
-        symmetric_group_v1(),
-        @trivia.o_thm(),
+        @grouptheory.thm("group_pow"),
+        thm_store.get("SYMMETRIC_GROUP"),
+        @trivia.thm("o_THM"),
       ]),
     ),
     @tactics.all_tac,
@@ -5647,11 +5509,11 @@ fn step_25() -> Unit raise {
   let t637 = @list.List([
     @simp.asm_rewrite_tac(
       @list.List([
-        @arith.one(),
-        @grouptheory.group_pow(),
-        symmetric_group_v1(),
-        @trivia.o_thm(),
-        @trivia.i_thm(),
+        @arith.thm("ONE"),
+        @grouptheory.thm("group_pow"),
+        thm_store.get("SYMMETRIC_GROUP"),
+        @trivia.thm("o_THM"),
+        @trivia.thm("I_THM"),
       ]),
     ),
     @tactics.all_tac,
@@ -5714,12 +5576,12 @@ fn step_25() -> Unit raise {
   )
   let t626 = @meson.asm_meson_tac(@list.List([]))
   let t625 = @simp.asm_rewrite_tac(
-    @list.List([@grouptheory.group_pow(), symmetric_group_v1(), @trivia.i_thm()]),
+    @list.List([@grouptheory.thm("group_pow"), thm_store.get("SYMMETRIC_GROUP"), @trivia.thm("I_THM")]),
   )
   let t624 = @tactics.undisch_tac(
     @term_syntax.parse_term("group_pow(symmetric_group((s : (A) -> Bool)), (tau : (A) -> A), (n : Num), (a : A)) == (c : A)"),
   )
-  let t623 = @simp.asm_rewrite_tac(@list.List([@arith.lt_nz()]))
+  let t623 = @simp.asm_rewrite_tac(@list.List([@arith.thm("LT_NZ")]))
   let t627 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(
@@ -5794,7 +5656,7 @@ fn step_25() -> Unit raise {
   let t616 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(s : (A) -> Bool)"), t615, t614, t613]),
-      prime_order_perm_orbit(),
+      thm_store.get("PRIME_ORDER_PERM_ORBIT"),
     ),
   )
   let t612 = @list.List([@simp.asm_rewrite_tac(@list.List([])), @tactics.all_tac])
@@ -5845,7 +5707,7 @@ fn step_25() -> Unit raise {
     }
   })
   let t606 = @simp.asm_rewrite_tac(@list.List([]))
-  let t605 = @tactics.match_mp_tac(@grouptheory.in_subgroup_pow())
+  let t605 = @tactics.match_mp_tac(@grouptheory.thm("IN_SUBGROUP_POW"))
   let t607 = @list.List([
     @tactics.then_tac(@tactics.then_tac(@simp.expand_tac("tau"), t605), t606),
     @tactics.all_tac,
@@ -5953,7 +5815,7 @@ fn step_25() -> Unit raise {
   let t592 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(s : (A) -> Bool)"), t591, t590]),
-      prime_order_pow_perm(),
+      thm_store.get("PRIME_ORDER_POW_PERM"),
     ),
   )
   let t594 = @list.List([
@@ -6010,14 +5872,14 @@ fn step_25() -> Unit raise {
     },
   )
   let t584 = @simp.asm_rewrite_tac(
-    @list.List([symmetric_group_v1(), @sets.in_elim_thm()]),
+    @list.List([thm_store.get("SYMMETRIC_GROUP"), @sets.thm("IN_ELIM_THM")]),
   )
   let t581 = @term_syntax.parse_term("(m : Num)")
   let t582 = @term_syntax.parse_term("(sigma : (A) -> A)")
   let t583 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("symmetric_group((s : (A) -> Bool))"), t582, t581]),
-      @grouptheory.group_pow_v1(),
+      @grouptheory.thm("GROUP_POW"),
     ),
   )
   let t585 = @list.List([
@@ -6078,12 +5940,12 @@ fn step_25() -> Unit raise {
   )
   let t574 = @meson.asm_meson_tac(@list.List([]))
   let t573 = @simp.asm_rewrite_tac(
-    @list.List([@grouptheory.group_pow(), symmetric_group_v1(), @trivia.i_thm()]),
+    @list.List([@grouptheory.thm("group_pow"), thm_store.get("SYMMETRIC_GROUP"), @trivia.thm("I_THM")]),
   )
   let t572 = @tactics.undisch_tac(
     @term_syntax.parse_term("group_pow(symmetric_group((s : (A) -> Bool)), (sigma : (A) -> A), (m : Num), (a : A)) == (b : A)"),
   )
-  let t571 = @simp.asm_rewrite_tac(@list.List([@arith.lt_nz()]))
+  let t571 = @simp.asm_rewrite_tac(@list.List([@arith.thm("LT_NZ")]))
   let t575 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(
@@ -6158,7 +6020,7 @@ fn step_25() -> Unit raise {
   let t564 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(s : (A) -> Bool)"), t563, t562, t561]),
-      prime_order_perm_orbit(),
+      thm_store.get("PRIME_ORDER_PERM_ORBIT"),
     ),
   )
   let t560 = @tactics.x_gen_tac(@term_syntax.parse_term("(c : A)"))
@@ -6169,7 +6031,7 @@ fn step_25() -> Unit raise {
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.then_tac(
-          @tactics.match_mp_tac(@grouptheory.in_subgroup_mul()),
+          @tactics.match_mp_tac(@grouptheory.thm("IN_SUBGROUP_MUL")),
           t554,
         ),
         @tactics.conj_tac,
@@ -6184,15 +6046,15 @@ fn step_25() -> Unit raise {
     t557,
   ])
   let t552 = @simp.asm_rewrite_tac(@list.List([]))
-  let t551 = @tactics.match_mp_tac(@grouptheory.in_subgroup_mul())
+  let t551 = @tactics.match_mp_tac(@grouptheory.thm("IN_SUBGROUP_MUL"))
   let t549 = @meson.asm_meson_tac(@list.List([]))
-  let t548 = @tactics.match_mp_tac(@permutations.swap_triple_alt())
+  let t548 = @tactics.match_mp_tac(@permutations.thm("SWAP_TRIPLE_ALT"))
   let t547 = @tactics.conv_tac(@equal.sym_conv)
   let t550 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.then_tac(
-          @simp.rewrite_tac(@list.List([symmetric_group_v1()])),
+          @simp.rewrite_tac(@list.List([thm_store.get("SYMMETRIC_GROUP")])),
           t547,
         ),
         t548,
@@ -6255,7 +6117,7 @@ fn step_25() -> Unit raise {
   let t542 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(
-        @simp.asm_rewrite_tac(@list.List([@permutations.swap_sym()])),
+        @simp.asm_rewrite_tac(@list.List([@permutations.thm("SWAP_SYM")])),
         t540,
       ),
       t541,
@@ -6364,11 +6226,11 @@ fn step_25() -> Unit raise {
     },
   )
   let t529 = @simp.asm_rewrite_tac(@list.List([]))
-  let t528 = @tactics.match_mp_tac(all_transpositions_generate_symmetric())
+  let t528 = @tactics.match_mp_tac(thm_store.get("ALL_TRANSPOSITIONS_GENERATE_SYMMETRIC"))
   let t526 = @simp.asm_rewrite_tac(@list.List([]))
   let t525 = @tactics.disch_then(@tactics.match_mp_tac)
   let t524 = @simp.asm_rewrite_tac(
-    @list.List([symmetric_group_v1(), @sets.in_elim_thm(), @sets.subset()]),
+    @list.List([thm_store.get("SYMMETRIC_GROUP"), @sets.thm("IN_ELIM_THM"), @sets.thm("SUBSET")]),
   )
   let t520 = @term_syntax.parse_term("(h : ((A) -> A) -> Bool)")
   let t523 = @tactics.disch_then(fn(
@@ -6447,7 +6309,7 @@ fn step_25() -> Unit raise {
             @tactics.mp_tac(
               @bool.ispec(
                 @term_syntax.parse_term("symmetric_group((s : (A) -> Bool))"),
-                @grouptheory.subgroup_of_imp_subset(),
+                @grouptheory.thm("SUBGROUP_OF_IMP_SUBSET"),
               ),
             ),
             t523,
@@ -6697,12 +6559,6 @@ fn step_25() -> Unit raise {
 }
 
 ///|
-/// `TRANSPOSITION_PCYCLE_GENERATES`
-pub fn transposition_pcycle_generates() -> @kernel.Thm {
-  thm_store.get("TRANSPOSITION_PCYCLE_GENERATES")
-}
-
-///|
 /// TRANSITIVE_TRANSPOSITION_GENERATES_SYMMETRIC
 fn step_26() -> Unit raise {
   let t840 = @simp.asm_rewrite_tac(@list.List([]))
@@ -6757,7 +6613,7 @@ fn step_26() -> Unit raise {
     },
     @list.List([@term_syntax.parse_term("(sigma : (A) -> A)"), t838, t837]),
   )
-  let t833 = @tactics.match_mp_tac(transposition_pcycle_generates())
+  let t833 = @tactics.match_mp_tac(thm_store.get("TRANSPOSITION_PCYCLE_GENERATES"))
   let t832 = @list.List([@meson.asm_meson_tac(@list.List([])), @tactics.all_tac])
   let t831 = @tactics.subgoal_then(@term_syntax.parse_term("IN((sigma : (A) -> A), (h : ((A) -> A) -> Bool))"), fn(
     x828 : @kernel.Thm,
@@ -6806,7 +6662,7 @@ fn step_26() -> Unit raise {
     }
   })
   let t826 = @simp.rewrite_tac(
-    @list.List([@grouptheory.group_element_order_subgroup_generated()]),
+    @list.List([@grouptheory.thm("GROUP_ELEMENT_ORDER_SUBGROUP_GENERATED")]),
   )
   let t825 = @simp.expand_tac("H")
   let t827 = @list.List([
@@ -6881,14 +6737,14 @@ fn step_26() -> Unit raise {
   let t817 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(H : Group[(A) -> A])"), t816]),
-      @grouptheory.cauchy_group_theorem(),
+      @grouptheory.thm("CAUCHY_GROUP_THEOREM"),
     ),
   )
-  let t814 = @meson.asm_meson_tac(@list.List([@arith.mult_sym()]))
+  let t814 = @meson.asm_meson_tac(@list.List([@arith.thm("MULT_SYM")]))
   let t813 = @tactics.exists_tac(
     @term_syntax.parse_term("CARD(group_stabilizer((H : Group[(A) -> A]), (f : (A) -> A) => (x : A) => f(x), (a : A)))"),
   )
-  let t812 = @simp.rewrite_tac(@list.List([@int.divides()]))
+  let t812 = @simp.rewrite_tac(@list.List([@int.thm("divides")]))
   let t811 = @simp.asm_rewrite_tac(@list.List([]))
   let t808 = @term_syntax.parse_term("(a : A)")
   let t809 = @term_syntax.parse_term("(f : (A) -> A) => (x : A) => f(x)")
@@ -6907,7 +6763,7 @@ fn step_26() -> Unit raise {
                     t809,
                     t808,
                   ]),
-                  @grouptheory.orbit_stabilizer_mul(),
+                  @grouptheory.thm("ORBIT_STABILIZER_MUL"),
                 ),
               ),
               t811,
@@ -7060,7 +6916,7 @@ fn step_26() -> Unit raise {
               @tactics.then_tac(
                 @tactics.then_tac(
                   @simp.rewrite_tac(
-                    @list.List([@sets.subset(), @grouptheory.in_group_orbit()]),
+                    @list.List([@sets.thm("SUBSET"), @grouptheory.thm("IN_GROUP_ORBIT")]),
                   ),
                   t787,
                 ),
@@ -7079,13 +6935,13 @@ fn step_26() -> Unit raise {
     t800,
   )
   let t802 = @list.List([
-    @simp.rewrite_tac(@list.List([@grouptheory.group_orbit_subset()])),
+    @simp.rewrite_tac(@list.List([@grouptheory.thm("GROUP_ORBIT_SUBSET")])),
     t801,
   ])
   let t803 = @list.List([
     @tactics.thenl(
       @tactics.then_tac(
-        @simp.rewrite_tac(@list.List([@equal.gsym(@sets.subset_antisym_eq())])),
+        @simp.rewrite_tac(@list.List([@equal.gsym(@sets.thm("SUBSET_ANTISYM_EQ"))])),
         @tactics.conj_tac,
       ),
       t802,
@@ -7141,8 +6997,8 @@ fn step_26() -> Unit raise {
       }
     },
   )
-  let t781 = @simp.rewrite_tac(@list.List([symmetric_group_action()]))
-  let t780 = @tactics.match_mp_tac(@grouptheory.group_action_from_subgroup())
+  let t781 = @simp.rewrite_tac(@list.List([thm_store.get("SYMMETRIC_GROUP_ACTION")]))
+  let t780 = @tactics.match_mp_tac(@grouptheory.thm("GROUP_ACTION_FROM_SUBGROUP"))
   let t782 = @list.List([
     @tactics.then_tac(@tactics.then_tac(@simp.expand_tac("H"), t780), t781),
     @tactics.all_tac,
@@ -7248,7 +7104,7 @@ fn step_26() -> Unit raise {
   )
   let t769 = @simp.asm_rewrite_tac(@list.List([]))
   let t768 = @tactics.match_mp_tac(
-    @grouptheory.carrier_subgroup_generated_subgroup(),
+    @grouptheory.thm("CARRIER_SUBGROUP_GENERATED_SUBGROUP"),
   )
   let t770 = @list.List([
     @tactics.then_tac(@tactics.then_tac(@simp.expand_tac("H"), t768), t769),
@@ -7307,16 +7163,16 @@ fn step_26() -> Unit raise {
     @term_syntax.parse_term("(H : Group[(A) -> A]) == subgroup_generated(symmetric_group((s : (A) -> Bool)), (h : ((A) -> A) -> Bool))"),
   )
   let t761 = @meson.asm_meson_tac(
-    @list.List([@grouptheory.subgroup_of_imp_subset()]),
+    @list.List([@grouptheory.thm("SUBGROUP_OF_IMP_SUBSET")]),
   )
-  let t760 = @simp.asm_simp_tac(@list.List([finite_symmetric_group()]))
+  let t760 = @simp.asm_simp_tac(@list.List([thm_store.get("FINITE_SYMMETRIC_GROUP")]))
   let t759 = @tactics.exists_tac(
     @term_syntax.parse_term("group_carrier(symmetric_group((s : (A) -> Bool)))"),
   )
   let t762 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(
-        @tactics.then_tac(@tactics.match_mp_tac(@sets.finite_subset()), t759),
+        @tactics.then_tac(@tactics.match_mp_tac(@sets.thm("FINITE_SUBSET")), t759),
         t760,
       ),
       t761,
@@ -7456,12 +7312,6 @@ fn step_26() -> Unit raise {
       t841,
     ),
   )
-}
-
-///|
-/// `TRANSITIVE_TRANSPOSITION_GENERATES_SYMMETRIC`
-pub fn transitive_transposition_generates_symmetric() -> @kernel.Thm {
-  thm_store.get("TRANSITIVE_TRANSPOSITION_GENERATES_SYMMETRIC")
 }
 
 ///|

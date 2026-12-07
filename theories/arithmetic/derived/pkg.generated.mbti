@@ -8,265 +8,39 @@ import {
 }
 
 // Values
-pub fn add_assum() -> @hol_light_kernel.Thm
-
-pub fn alliff() -> @hol_light_kernel.Thm
-
-pub fn allimp() -> @hol_light_kernel.Thm
-
-pub fn alpha() -> @hol_light_kernel.Thm
-
-pub fn and_left() -> @hol_light_kernel.Thm
-
-pub fn and_pair() -> @hol_light_kernel.Thm
-
-pub fn and_right() -> @hol_light_kernel.Thm
-
-pub fn ante_conj() -> @hol_light_kernel.Thm
-
-pub fn ante_disj() -> @hol_light_kernel.Thm
-
-pub fn assume_() -> @hol_light_kernel.Thm
-
-pub fn axiom_addimp() -> @hol_light_kernel.Thm
-
-pub fn axiom_allimp() -> @hol_light_kernel.Thm
-
-pub fn axiom_and() -> @hol_light_kernel.Thm
-
-pub fn axiom_distribimp() -> @hol_light_kernel.Thm
-
-pub fn axiom_doubleneg() -> @hol_light_kernel.Thm
-
-pub fn axiom_eqrefl() -> @hol_light_kernel.Thm
-
-pub fn axiom_exists() -> @hol_light_kernel.Thm
-
-pub fn axiom_existseq() -> @hol_light_kernel.Thm
-
-pub fn axiom_funcong() -> @hol_light_kernel.Thm
-
-pub fn axiom_iffimp1() -> @hol_light_kernel.Thm
-
-pub fn axiom_iffimp2() -> @hol_light_kernel.Thm
-
-pub fn axiom_impall() -> @hol_light_kernel.Thm
-
-pub fn axiom_impiff() -> @hol_light_kernel.Thm
-
-pub fn axiom_not() -> @hol_light_kernel.Thm
-
-pub fn axiom_or() -> @hol_light_kernel.Thm
-
-pub fn axiom_predcong() -> @hol_light_kernel.Thm
-
-pub fn axiom_true() -> @hol_light_kernel.Thm
-
-pub fn bool_cases() -> @hol_light_kernel.Thm
-
-pub fn complexity() -> @hol_light_kernel.Thm
-
-pub fn complexity_formsubst() -> @hol_light_kernel.Thm
-
-pub fn cong_add() -> @hol_light_kernel.Thm
-
-pub fn cong_eq() -> @hol_light_kernel.Thm
-
-pub fn cong_le() -> @hol_light_kernel.Thm
-
-pub fn cong_lt() -> @hol_light_kernel.Thm
-
-pub fn cong_mul() -> @hol_light_kernel.Thm
-
-pub fn cong_suc() -> @hol_light_kernel.Thm
-
-pub fn contrad() -> @hol_light_kernel.Thm
-
-pub fn contrapos() -> @hol_light_kernel.Thm
-
-pub fn contrapos_eq() -> @hol_light_kernel.Thm
-
-pub fn deduction() -> @hol_light_kernel.Thm
-
-pub fn deduction_lemma() -> @hol_light_kernel.Thm
-
-pub fn eq_sym() -> @hol_light_kernel.Thm
-
-pub fn eq_sym_rule() -> @hol_light_kernel.Thm
-
-pub fn eq_trans() -> @hol_light_kernel.Thm
-
-pub fn eq_trans_imp() -> @hol_light_kernel.Thm
-
-pub fn eq_trans_rule() -> @hol_light_kernel.Thm
-
-pub fn ex_falso() -> @hol_light_kernel.Thm
-
-pub fn exiff() -> @hol_light_kernel.Thm
-
-pub fn eximp() -> @hol_light_kernel.Thm
-
-pub fn exists_imp() -> @hol_light_kernel.Thm
-
-pub fn exists_intro() -> @hol_light_kernel.Thm
-
 pub fn formsubst_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn formsubst_twice() -> @hol_light_kernel.Thm
-
-pub fn formsubst_twice_general() -> @hol_light_kernel.Thm
-
-pub fn fv_subset_vars() -> @hol_light_kernel.Thm
-
 pub fn fv_theorems() -> @ref.Ref[@list.List[@hol_light_kernel.Thm]]
-
-pub fn gen() -> @hol_light_kernel.Thm
-
-pub fn gen_right() -> @hol_light_kernel.Thm
 
 pub fn gen_rule(Int64, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
 pub fn gen_tac(Int64) -> ((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
 
-pub fn genimp() -> @hol_light_kernel.Thm
-
 pub fn gens_tac(@list.List[Int64], (@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
-
-pub fn ichoose() -> @hol_light_kernel.Thm
-
-pub fn icongruence() -> @hol_light_kernel.Thm
-
-pub fn icongruence_general() -> @hol_light_kernel.Thm
-
-pub fn icongruence_var() -> @hol_light_kernel.Thm
-
-pub fn iexists() -> @hol_light_kernel.Thm
-
-pub fn iff_def() -> @hol_light_kernel.Thm
-
-pub fn iff_imp1() -> @hol_light_kernel.Thm
-
-pub fn iff_imp2() -> @hol_light_kernel.Thm
-
-pub fn iff_refl() -> @hol_light_kernel.Thm
-
-pub fn iff_sym() -> @hol_light_kernel.Thm
-
-pub fn iff_trans() -> @hol_light_kernel.Thm
-
-pub fn imp_add_assum() -> @hol_light_kernel.Thm
-
-pub fn imp_add_concl() -> @hol_light_kernel.Thm
-
-pub fn imp_antisym() -> @hol_light_kernel.Thm
-
-pub fn imp_contr() -> @hol_light_kernel.Thm
-
-pub fn imp_contrf() -> @hol_light_kernel.Thm
-
-pub fn imp_false_rule() -> @hol_light_kernel.Thm
-
-pub fn imp_insert() -> @hol_light_kernel.Thm
-
-pub fn imp_mono_th() -> @hol_light_kernel.Thm
-
-pub fn imp_refl() -> @hol_light_kernel.Thm
-
-pub fn imp_swap() -> @hol_light_kernel.Thm
-
-pub fn imp_swap_th() -> @hol_light_kernel.Thm
-
-pub fn imp_trans() -> @hol_light_kernel.Thm
-
-pub fn imp_trans2() -> @hol_light_kernel.Thm
-
-pub fn imp_trans_chain_2() -> @hol_light_kernel.Thm
-
-pub fn imp_trans_th() -> @hol_light_kernel.Thm
-
-pub fn imp_true_rule() -> @hol_light_kernel.Thm
-
-pub fn imp_truefalse() -> @hol_light_kernel.Thm
-
-pub fn imp_unduplicate() -> @hol_light_kernel.Thm
-
-pub fn impex() -> @hol_light_kernel.Thm
 
 pub fn in_fv_rule(@list.List[@hol_light_kernel.Thm], @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
 pub fn instantiate_rule(@list.List[(@hol_light_kernel.Term, Int64)], @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
-pub fn instantiation() -> @hol_light_kernel.Thm
-
-pub fn ispec() -> @hol_light_kernel.Thm
-
-pub fn ispec_lemma() -> @hol_light_kernel.Thm
-
-pub fn isubst() -> @hol_light_kernel.Thm
-
-pub fn isubst_general() -> @hol_light_kernel.Thm
-
-pub fn isubst_var() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
 pub fn load_alone() -> Unit
 
-pub fn meta_and() -> @hol_light_kernel.Thm
-
-pub fn modusponens() -> @hol_light_kernel.Thm
-
-pub fn negatef() -> @hol_light_kernel.Thm
-
-pub fn negativef() -> @hol_light_kernel.Thm
-
-pub fn not_not() -> @hol_light_kernel.Thm
-
-pub fn not_not_false() -> @hol_light_kernel.Thm
-
-pub fn or_left() -> @hol_light_kernel.Thm
-
-pub fn or_right() -> @hol_light_kernel.Thm
-
-pub fn proves_mono() -> @hol_light_kernel.Thm
-
 pub fn safe_for_rule(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn shunt() -> @hol_light_kernel.Thm
-
-pub fn spec() -> @hol_light_kernel.Thm
 
 pub fn spec_all_rule(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
-pub fn spec_right() -> @hol_light_kernel.Thm
-
 pub fn spec_rule(@hol_light_kernel.Term, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
-
-pub fn spec_var() -> @hol_light_kernel.Thm
 
 pub fn spec_var_rule(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
 pub fn specl_rule(@list.List[@hol_light_kernel.Term], @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
-pub fn subalpha() -> @hol_light_kernel.Thm
-
-pub fn subspec() -> @hol_light_kernel.Thm
-
 pub fn termsubst_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn termsubst_numeral() -> @hol_light_kernel.Thm
-
-pub fn termsubst_twice() -> @hol_light_kernel.Thm
-
-pub fn termsubst_twice_general() -> @hol_light_kernel.Thm
-
-pub fn truth() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 pub fn valmod_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn vars() -> @hol_light_kernel.Thm
-
-pub fn vars_finite() -> @hol_light_kernel.Thm
 
 // Errors
 

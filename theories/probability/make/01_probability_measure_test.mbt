@@ -29,236 +29,236 @@ test "Probability/measure matches Probability/measure.ml" {
   log.show_theory_trace("Probability/measure")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("sigma_algebra", () => sthm(@probability_measure.sigma_algebra()))
+  log.attempt("sigma_algebra", () => sthm(@probability_measure.thm("sigma_algebra")))
   log.attempt("SIGMA_ALGEBRA_SUBSET", () => {
-    sthm(@probability_measure.sigma_algebra_subset())
+    sthm(@probability_measure.thm("SIGMA_ALGEBRA_SUBSET"))
   })
   log.attempt("SIGMA_ALGEBRA_CARRIER", () => {
-    sthm(@probability_measure.sigma_algebra_carrier())
+    sthm(@probability_measure.thm("SIGMA_ALGEBRA_CARRIER"))
   })
   log.attempt("SIGMA_ALGEBRA_EMPTY", () => {
-    sthm(@probability_measure.sigma_algebra_empty())
+    sthm(@probability_measure.thm("SIGMA_ALGEBRA_EMPTY"))
   })
   log.attempt("SIGMA_ALGEBRA_COMPL", () => {
-    sthm(@probability_measure.sigma_algebra_compl())
+    sthm(@probability_measure.thm("SIGMA_ALGEBRA_COMPL"))
   })
   log.attempt("SIGMA_ALGEBRA_UNION_COUNTABLE", () => {
-    sthm(@probability_measure.sigma_algebra_union_countable())
+    sthm(@probability_measure.thm("SIGMA_ALGEBRA_UNION_COUNTABLE"))
   })
   log.attempt("SIGMA_ALGEBRA_UNION", () => {
-    sthm(@probability_measure.sigma_algebra_union())
+    sthm(@probability_measure.thm("SIGMA_ALGEBRA_UNION"))
   })
   log.attempt("SIGMA_ALGEBRA_INTER", () => {
-    sthm(@probability_measure.sigma_algebra_inter())
+    sthm(@probability_measure.thm("SIGMA_ALGEBRA_INTER"))
   })
   log.attempt("SIGMA_ALGEBRA_DIFF", () => {
-    sthm(@probability_measure.sigma_algebra_diff())
+    sthm(@probability_measure.thm("SIGMA_ALGEBRA_DIFF"))
   })
   log.attempt("SIGMA_ALGEBRA_UNIONS_FINITE", () => {
-    sthm(@probability_measure.sigma_algebra_unions_finite())
+    sthm(@probability_measure.thm("SIGMA_ALGEBRA_UNIONS_FINITE"))
   })
   log.attempt("INTERS_COMPL_UNIONS", () => {
-    sthm(@probability_measure.inters_compl_unions())
+    sthm(@probability_measure.thm("INTERS_COMPL_UNIONS"))
   })
   log.attempt("SIGMA_ALGEBRA_INTERS_FINITE", () => {
-    sthm(@probability_measure.sigma_algebra_inters_finite())
+    sthm(@probability_measure.thm("SIGMA_ALGEBRA_INTERS_FINITE"))
   })
   log.attempt("SIGMA_ALGEBRA_INTERS_COUNTABLE", () => {
-    sthm(@probability_measure.sigma_algebra_inters_countable())
+    sthm(@probability_measure.thm("SIGMA_ALGEBRA_INTERS_COUNTABLE"))
   })
   log.attempt("SIGMA_ALGEBRA_SYM_DIFF", () => {
-    sthm(@probability_measure.sigma_algebra_sym_diff())
+    sthm(@probability_measure.thm("SIGMA_ALGEBRA_SYM_DIFF"))
   })
   log.attempt("BOREL_IN_SIGMA_ALGEBRA", () => {
-    sthm(@probability_measure.borel_in_sigma_algebra())
+    sthm(@probability_measure.thm("BOREL_IN_SIGMA_ALGEBRA"))
   })
   log.attempt("prob_space_tybij", () => {
-    sthm(@probability_measure.prob_space_tybij())
+    sthm(@probability_measure.thm("prob_space_tybij"))
   })
-  log.attempt("prob_events", () => sthm(@probability_measure.prob_events()))
-  log.attempt("prob", () => sthm(@probability_measure.prob()))
-  log.attempt("prob_carrier", () => sthm(@probability_measure.prob_carrier()))
+  log.attempt("prob_events", () => sthm(@probability_measure.thm("prob_events")))
+  log.attempt("prob", () => sthm(@probability_measure.thm("prob")))
+  log.attempt("prob_carrier", () => sthm(@probability_measure.thm("prob_carrier")))
   log.attempt("PROB_SPACE_EXTRACT", () => {
-    sthm(@probability_measure.prob_space_extract())
+    sthm(@probability_measure.thm("PROB_SPACE_EXTRACT"))
   })
   log.attempt("PROB_SPACE_SIGMA_ALGEBRA", () => {
-    sthm(@probability_measure.prob_space_sigma_algebra())
+    sthm(@probability_measure.thm("PROB_SPACE_SIGMA_ALGEBRA"))
   })
-  log.attempt("PROB_POSITIVE", () => sthm(@probability_measure.prob_positive()))
-  log.attempt("PROB_SPACE", () => sthm(@probability_measure.prob_space()))
-  log.attempt("PROB_EMPTY", () => sthm(@probability_measure.prob_empty()))
+  log.attempt("PROB_POSITIVE", () => sthm(@probability_measure.thm("PROB_POSITIVE")))
+  log.attempt("PROB_SPACE", () => sthm(@probability_measure.thm("PROB_SPACE")))
+  log.attempt("PROB_EMPTY", () => sthm(@probability_measure.thm("PROB_EMPTY")))
   log.attempt("PROB_COUNTABLY_ADDITIVE", () => {
-    sthm(@probability_measure.prob_countably_additive())
+    sthm(@probability_measure.thm("PROB_COUNTABLY_ADDITIVE"))
   })
   log.attempt("PROB_CARRIER_IN_EVENTS", () => {
-    sthm(@probability_measure.prob_carrier_in_events())
+    sthm(@probability_measure.thm("PROB_CARRIER_IN_EVENTS"))
   })
   log.attempt("PROB_EMPTY_IN_EVENTS", () => {
-    sthm(@probability_measure.prob_empty_in_events())
+    sthm(@probability_measure.thm("PROB_EMPTY_IN_EVENTS"))
   })
   log.attempt("PROB_COMPL_IN_EVENTS", () => {
-    sthm(@probability_measure.prob_compl_in_events())
+    sthm(@probability_measure.thm("PROB_COMPL_IN_EVENTS"))
   })
   log.attempt("PROB_UNION_IN_EVENTS", () => {
-    sthm(@probability_measure.prob_union_in_events())
+    sthm(@probability_measure.thm("PROB_UNION_IN_EVENTS"))
   })
   log.attempt("PROB_INTER_IN_EVENTS", () => {
-    sthm(@probability_measure.prob_inter_in_events())
+    sthm(@probability_measure.thm("PROB_INTER_IN_EVENTS"))
   })
   log.attempt("PROB_DIFF_IN_EVENTS", () => {
-    sthm(@probability_measure.prob_diff_in_events())
+    sthm(@probability_measure.thm("PROB_DIFF_IN_EVENTS"))
   })
   log.attempt("PROB_EVENT_SUBSET", () => {
-    sthm(@probability_measure.prob_event_subset())
+    sthm(@probability_measure.thm("PROB_EVENT_SUBSET"))
   })
-  log.attempt("PROB_ADDITIVE", () => sthm(@probability_measure.prob_additive()))
-  log.attempt("PROB_COMPL", () => sthm(@probability_measure.prob_compl()))
-  log.attempt("PROB_LE_1", () => sthm(@probability_measure.prob_le_1()))
-  log.attempt("PROB_MONO", () => sthm(@probability_measure.prob_mono()))
-  log.attempt("PROB_UNION", () => sthm(@probability_measure.prob_union()))
-  log.attempt("PROB_UNION_3", () => sthm(@probability_measure.prob_union_3()))
+  log.attempt("PROB_ADDITIVE", () => sthm(@probability_measure.thm("PROB_ADDITIVE")))
+  log.attempt("PROB_COMPL", () => sthm(@probability_measure.thm("PROB_COMPL")))
+  log.attempt("PROB_LE_1", () => sthm(@probability_measure.thm("PROB_LE_1")))
+  log.attempt("PROB_MONO", () => sthm(@probability_measure.thm("PROB_MONO")))
+  log.attempt("PROB_UNION", () => sthm(@probability_measure.thm("PROB_UNION")))
+  log.attempt("PROB_UNION_3", () => sthm(@probability_measure.thm("PROB_UNION_3")))
   log.attempt("PROB_SUBADDITIVE", () => {
-    sthm(@probability_measure.prob_subadditive())
+    sthm(@probability_measure.thm("PROB_SUBADDITIVE"))
   })
   log.attempt("PROB_SUBADDITIVE_3", () => {
-    sthm(@probability_measure.prob_subadditive_3())
+    sthm(@probability_measure.thm("PROB_SUBADDITIVE_3"))
   })
   log.attempt("PROB_INCLUSION_EXCLUSION", () => {
-    sthm(@probability_measure.prob_inclusion_exclusion())
+    sthm(@probability_measure.thm("PROB_INCLUSION_EXCLUSION"))
   })
   log.attempt("PROB_SUBADDITIVE_FINITE", () => {
-    sthm(@probability_measure.prob_subadditive_finite())
+    sthm(@probability_measure.thm("PROB_SUBADDITIVE_FINITE"))
   })
-  log.attempt("PROB_DIFF", () => sthm(@probability_measure.prob_diff()))
+  log.attempt("PROB_DIFF", () => sthm(@probability_measure.thm("PROB_DIFF")))
   log.attempt("PROB_DIFF_SUBSET", () => {
-    sthm(@probability_measure.prob_diff_subset())
+    sthm(@probability_measure.thm("PROB_DIFF_SUBSET"))
   })
   log.attempt("PROB_COUNTABLE_UNION_IN_EVENTS", () => {
-    sthm(@probability_measure.prob_countable_union_in_events())
+    sthm(@probability_measure.thm("PROB_COUNTABLE_UNION_IN_EVENTS"))
   })
   log.attempt("PROB_FINITE_UNION_IN_EVENTS", () => {
-    sthm(@probability_measure.prob_finite_union_in_events())
+    sthm(@probability_measure.thm("PROB_FINITE_UNION_IN_EVENTS"))
   })
   log.attempt("PROB_COUNTABLE_INTERS_IN_EVENTS", () => {
-    sthm(@probability_measure.prob_countable_inters_in_events())
+    sthm(@probability_measure.thm("PROB_COUNTABLE_INTERS_IN_EVENTS"))
   })
-  log.attempt("cond_prob", () => sthm(@probability_measure.cond_prob()))
-  log.attempt("BAYES_THEOREM", () => sthm(@probability_measure.bayes_theorem()))
+  log.attempt("cond_prob", () => sthm(@probability_measure.thm("cond_prob")))
+  log.attempt("BAYES_THEOREM", () => sthm(@probability_measure.thm("BAYES_THEOREM")))
   log.attempt("COND_PROB_BOUNDS", () => {
-    sthm(@probability_measure.cond_prob_bounds())
+    sthm(@probability_measure.thm("COND_PROB_BOUNDS"))
   })
   log.attempt("PROB_TOTAL_TWO", () => {
-    sthm(@probability_measure.prob_total_two())
+    sthm(@probability_measure.thm("PROB_TOTAL_TWO"))
   })
   log.attempt("PROB_ZERO_UNION", () => {
-    sthm(@probability_measure.prob_zero_union())
+    sthm(@probability_measure.thm("PROB_ZERO_UNION"))
   })
   log.attempt("PROB_ONE_INTER", () => {
-    sthm(@probability_measure.prob_one_inter())
+    sthm(@probability_measure.thm("PROB_ONE_INTER"))
   })
   log.attempt("PROB_ZERO_INTER", () => {
-    sthm(@probability_measure.prob_zero_inter())
+    sthm(@probability_measure.thm("PROB_ZERO_INTER"))
   })
   log.attempt("PROB_ONE_UNION", () => {
-    sthm(@probability_measure.prob_one_union())
+    sthm(@probability_measure.thm("PROB_ONE_UNION"))
   })
   log.attempt("PROB_INTER_LOWER_BOUND", () => {
-    sthm(@probability_measure.prob_inter_lower_bound())
+    sthm(@probability_measure.thm("PROB_INTER_LOWER_BOUND"))
   })
   log.attempt("PROB_SYMMETRIC_DIFFERENCE", () => {
-    sthm(@probability_measure.prob_symmetric_difference())
+    sthm(@probability_measure.thm("PROB_SYMMETRIC_DIFFERENCE"))
   })
   log.attempt("signed_measure", () => {
-    sthm(@probability_measure.signed_measure())
+    sthm(@probability_measure.thm("signed_measure"))
   })
-  log.attempt("positive_set", () => sthm(@probability_measure.positive_set()))
-  log.attempt("negative_set", () => sthm(@probability_measure.negative_set()))
+  log.attempt("positive_set", () => sthm(@probability_measure.thm("positive_set")))
+  log.attempt("negative_set", () => sthm(@probability_measure.thm("negative_set")))
   log.attempt("SIGNED_MEASURE_EMPTY", () => {
-    sthm(@probability_measure.signed_measure_empty())
+    sthm(@probability_measure.thm("SIGNED_MEASURE_EMPTY"))
   })
   log.attempt("SIGNED_MEASURE_FINITELY_ADDITIVE", () => {
-    sthm(@probability_measure.signed_measure_finitely_additive())
+    sthm(@probability_measure.thm("SIGNED_MEASURE_FINITELY_ADDITIVE"))
   })
   log.attempt("SIGNED_MEASURE_DIFF", () => {
-    sthm(@probability_measure.signed_measure_diff())
+    sthm(@probability_measure.thm("SIGNED_MEASURE_DIFF"))
   })
   log.attempt("PROB_IS_SIGNED_MEASURE", () => {
-    sthm(@probability_measure.prob_is_signed_measure())
+    sthm(@probability_measure.thm("PROB_IS_SIGNED_MEASURE"))
   })
   log.attempt("POSITIVE_SET_EMPTY", () => {
-    sthm(@probability_measure.positive_set_empty())
+    sthm(@probability_measure.thm("POSITIVE_SET_EMPTY"))
   })
   log.attempt("NEGATIVE_SET_EMPTY", () => {
-    sthm(@probability_measure.negative_set_empty())
+    sthm(@probability_measure.thm("NEGATIVE_SET_EMPTY"))
   })
   log.attempt("POSITIVE_SET_SUBSET", () => {
-    sthm(@probability_measure.positive_set_subset())
+    sthm(@probability_measure.thm("POSITIVE_SET_SUBSET"))
   })
   log.attempt("NEGATIVE_SET_SUBSET", () => {
-    sthm(@probability_measure.negative_set_subset())
+    sthm(@probability_measure.thm("NEGATIVE_SET_SUBSET"))
   })
   log.attempt("POSITIVE_SET_UNION", () => {
-    sthm(@probability_measure.positive_set_union())
+    sthm(@probability_measure.thm("POSITIVE_SET_UNION"))
   })
   log.attempt("NEGATIVE_SET_UNION", () => {
-    sthm(@probability_measure.negative_set_union())
+    sthm(@probability_measure.thm("NEGATIVE_SET_UNION"))
   })
   log.attempt("IMAGE_NUMSEG_IN_EVENTS", () => {
-    sthm(@probability_measure.image_numseg_in_events())
+    sthm(@probability_measure.thm("IMAGE_NUMSEG_IN_EVENTS"))
   })
   log.attempt("POSITIVE_SET_COUNTABLE_UNION", () => {
-    sthm(@probability_measure.positive_set_countable_union())
+    sthm(@probability_measure.thm("POSITIVE_SET_COUNTABLE_UNION"))
   })
   log.attempt("POSITIVE_SET_MONOTONE", () => {
-    sthm(@probability_measure.positive_set_monotone())
+    sthm(@probability_measure.thm("POSITIVE_SET_MONOTONE"))
   })
   log.attempt("NOT_POSITIVE_HAS_NEG_INV", () => {
-    sthm(@probability_measure.not_positive_has_neg_inv())
+    sthm(@probability_measure.thm("NOT_POSITIVE_HAS_NEG_INV"))
   })
   log.attempt("EXTRACT_POSITIVE_SUBSET", () => {
-    sthm(@probability_measure.extract_positive_subset())
+    sthm(@probability_measure.thm("EXTRACT_POSITIVE_SUBSET"))
   })
   log.attempt("SUP_POSITIVE_MEASURE_BOUNDED", () => {
-    sthm(@probability_measure.sup_positive_measure_bounded())
+    sthm(@probability_measure.thm("SUP_POSITIVE_MEASURE_BOUNDED"))
   })
   log.attempt("HAHN_DECOMPOSITION", () => {
-    sthm(@probability_measure.hahn_decomposition())
+    sthm(@probability_measure.thm("HAHN_DECOMPOSITION"))
   })
-  log.attempt("hahn_pos_set", () => sthm(@probability_measure.hahn_pos_set()))
+  log.attempt("hahn_pos_set", () => sthm(@probability_measure.thm("hahn_pos_set")))
   log.attempt("HAHN_POS_SET_WORKS", () => {
-    sthm(@probability_measure.hahn_pos_set_works())
+    sthm(@probability_measure.thm("HAHN_POS_SET_WORKS"))
   })
-  log.attempt("jordan_pos", () => sthm(@probability_measure.jordan_pos()))
-  log.attempt("jordan_neg", () => sthm(@probability_measure.jordan_neg()))
+  log.attempt("jordan_pos", () => sthm(@probability_measure.thm("jordan_pos")))
+  log.attempt("jordan_neg", () => sthm(@probability_measure.thm("jordan_neg")))
   log.attempt("JORDAN_POS_NONNEG", () => {
-    sthm(@probability_measure.jordan_pos_nonneg())
+    sthm(@probability_measure.thm("JORDAN_POS_NONNEG"))
   })
   log.attempt("JORDAN_NEG_NONNEG", () => {
-    sthm(@probability_measure.jordan_neg_nonneg())
+    sthm(@probability_measure.thm("JORDAN_NEG_NONNEG"))
   })
   log.attempt("JORDAN_DECOMPOSITION", () => {
-    sthm(@probability_measure.jordan_decomposition())
+    sthm(@probability_measure.thm("JORDAN_DECOMPOSITION"))
   })
   log.attempt("absolutely_continuous", () => {
-    sthm(@probability_measure.absolutely_continuous())
+    sthm(@probability_measure.thm("absolutely_continuous"))
   })
   log.attempt("ABSOLUTELY_CONTINUOUS_SUBSET", () => {
-    sthm(@probability_measure.absolutely_continuous_subset())
+    sthm(@probability_measure.thm("ABSOLUTELY_CONTINUOUS_SUBSET"))
   })
   log.attempt("ABSOLUTELY_CONTINUOUS_JORDAN", () => {
-    sthm(@probability_measure.absolutely_continuous_jordan())
+    sthm(@probability_measure.thm("ABSOLUTELY_CONTINUOUS_JORDAN"))
   })
   log.attempt("JORDAN_POS_SIGNED_MEASURE", () => {
-    sthm(@probability_measure.jordan_pos_signed_measure())
+    sthm(@probability_measure.thm("JORDAN_POS_SIGNED_MEASURE"))
   })
   log.attempt("JORDAN_NEG_SIGNED_MEASURE", () => {
-    sthm(@probability_measure.jordan_neg_signed_measure())
+    sthm(@probability_measure.thm("JORDAN_NEG_SIGNED_MEASURE"))
   })
   log.attempt("JORDAN_POS_ABSOLUTELY_CONTINUOUS", () => {
-    sthm(@probability_measure.jordan_pos_absolutely_continuous())
+    sthm(@probability_measure.thm("JORDAN_POS_ABSOLUTELY_CONTINUOUS"))
   })
   log.attempt("JORDAN_NEG_ABSOLUTELY_CONTINUOUS", () => {
-    sthm(@probability_measure.jordan_neg_absolutely_continuous())
+    sthm(@probability_measure.thm("JORDAN_NEG_ABSOLUTELY_CONTINUOUS"))
   })
   // END generated theorem list
   let _ = @term_syntax.parse_term

@@ -4,6 +4,12 @@
 let thm_store : @theory.Store = @theory.store("Library/integer")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// Library/integer.ml:7
 fn step_1() -> Unit raise {
   @int.prioritize_int(())
@@ -18,12 +24,6 @@ fn step_2() -> Unit raise {
 }
 
 ///|
-/// `INT_DIVIDES_REFL`
-pub fn int_divides_refl() -> @kernel.Thm {
-  thm_store.get("INT_DIVIDES_REFL")
-}
-
-///|
 /// INT_DIVIDES_TRANS
 fn step_3() -> Unit raise {
   thm_store.set("INT_DIVIDES_TRANS",
@@ -31,12 +31,6 @@ fn step_3() -> Unit raise {
       @term_syntax.parse_term("∀ x : Int, ∀ y : Int, ∀ z : Int, divides(x, y) && divides(y, z) → divides(x, z)"),
     ),
   )
-}
-
-///|
-/// `INT_DIVIDES_TRANS`
-pub fn int_divides_trans() -> @kernel.Thm {
-  thm_store.get("INT_DIVIDES_TRANS")
 }
 
 ///|
@@ -50,12 +44,6 @@ fn step_4() -> Unit raise {
 }
 
 ///|
-/// `INT_DIVIDES_ADD`
-pub fn int_divides_add() -> @kernel.Thm {
-  thm_store.get("INT_DIVIDES_ADD")
-}
-
-///|
 /// INT_DIVIDES_SUB
 fn step_5() -> Unit raise {
   thm_store.set("INT_DIVIDES_SUB",
@@ -66,21 +54,9 @@ fn step_5() -> Unit raise {
 }
 
 ///|
-/// `INT_DIVIDES_SUB`
-pub fn int_divides_sub() -> @kernel.Thm {
-  thm_store.get("INT_DIVIDES_SUB")
-}
-
-///|
 /// INT_DIVIDES_0
 fn step_6() -> Unit raise {
   thm_store.set("INT_DIVIDES_0", @int.integer_rule(@term_syntax.parse_term("∀ d : Int, divides(d, int_of_num(0))")))
-}
-
-///|
-/// `INT_DIVIDES_0`
-pub fn int_divides_0() -> @kernel.Thm {
-  thm_store.get("INT_DIVIDES_0")
 }
 
 ///|
@@ -89,12 +65,6 @@ fn step_7() -> Unit raise {
   thm_store.set("INT_DIVIDES_ZERO",
     @int.integer_rule(@term_syntax.parse_term("∀ x : Int, divides(int_of_num(0), x) == (x == int_of_num(0))")),
   )
-}
-
-///|
-/// `INT_DIVIDES_ZERO`
-pub fn int_divides_zero() -> @kernel.Thm {
-  thm_store.get("INT_DIVIDES_ZERO")
 }
 
 ///|
@@ -108,12 +78,6 @@ fn step_8() -> Unit raise {
 }
 
 ///|
-/// `INT_DIVIDES_LNEG`
-pub fn int_divides_lneg() -> @kernel.Thm {
-  thm_store.get("INT_DIVIDES_LNEG")
-}
-
-///|
 /// INT_DIVIDES_RNEG
 fn step_9() -> Unit raise {
   thm_store.set("INT_DIVIDES_RNEG",
@@ -121,12 +85,6 @@ fn step_9() -> Unit raise {
       @term_syntax.parse_term("∀ d : Int, ∀ x : Int, divides(d, -x) == divides(d, x)"),
     ),
   )
-}
-
-///|
-/// `INT_DIVIDES_RNEG`
-pub fn int_divides_rneg() -> @kernel.Thm {
-  thm_store.get("INT_DIVIDES_RNEG")
 }
 
 ///|
@@ -140,12 +98,6 @@ fn step_10() -> Unit raise {
 }
 
 ///|
-/// `INT_DIVIDES_RMUL`
-pub fn int_divides_rmul() -> @kernel.Thm {
-  thm_store.get("INT_DIVIDES_RMUL")
-}
-
-///|
 /// INT_DIVIDES_LMUL
 fn step_11() -> Unit raise {
   thm_store.set("INT_DIVIDES_LMUL",
@@ -156,21 +108,9 @@ fn step_11() -> Unit raise {
 }
 
 ///|
-/// `INT_DIVIDES_LMUL`
-pub fn int_divides_lmul() -> @kernel.Thm {
-  thm_store.get("INT_DIVIDES_LMUL")
-}
-
-///|
 /// INT_DIVIDES_1
 fn step_12() -> Unit raise {
   thm_store.set("INT_DIVIDES_1", @int.integer_rule(@term_syntax.parse_term("∀ x : Int, divides(int_of_num(1), x)")))
-}
-
-///|
-/// `INT_DIVIDES_1`
-pub fn int_divides_1() -> @kernel.Thm {
-  thm_store.get("INT_DIVIDES_1")
 }
 
 ///|
@@ -184,12 +124,6 @@ fn step_13() -> Unit raise {
 }
 
 ///|
-/// `INT_DIVIDES_ADD_REVR`
-pub fn int_divides_add_revr() -> @kernel.Thm {
-  thm_store.get("INT_DIVIDES_ADD_REVR")
-}
-
-///|
 /// INT_DIVIDES_ADD_REVL
 fn step_14() -> Unit raise {
   thm_store.set("INT_DIVIDES_ADD_REVL",
@@ -197,12 +131,6 @@ fn step_14() -> Unit raise {
       @term_syntax.parse_term("∀ d : Int, ∀ a : Int, ∀ b : Int, divides(d, b) && divides(d, a + b) → divides(d, a)"),
     ),
   )
-}
-
-///|
-/// `INT_DIVIDES_ADD_REVL`
-pub fn int_divides_add_revl() -> @kernel.Thm {
-  thm_store.get("INT_DIVIDES_ADD_REVL")
 }
 
 ///|
@@ -216,12 +144,6 @@ fn step_15() -> Unit raise {
 }
 
 ///|
-/// `INT_DIVIDES_MUL_L`
-pub fn int_divides_mul_l() -> @kernel.Thm {
-  thm_store.get("INT_DIVIDES_MUL_L")
-}
-
-///|
 /// INT_DIVIDES_MUL_R
 fn step_16() -> Unit raise {
   thm_store.set("INT_DIVIDES_MUL_R",
@@ -229,12 +151,6 @@ fn step_16() -> Unit raise {
       @term_syntax.parse_term("∀ a : Int, ∀ b : Int, ∀ c : Int, divides(a, b) → divides(a * c, b * c)"),
     ),
   )
-}
-
-///|
-/// `INT_DIVIDES_MUL_R`
-pub fn int_divides_mul_r() -> @kernel.Thm {
-  thm_store.get("INT_DIVIDES_MUL_R")
 }
 
 ///|
@@ -248,12 +164,6 @@ fn step_17() -> Unit raise {
 }
 
 ///|
-/// `INT_DIVIDES_LMUL2`
-pub fn int_divides_lmul2() -> @kernel.Thm {
-  thm_store.get("INT_DIVIDES_LMUL2")
-}
-
-///|
 /// INT_DIVIDES_RMUL2
 fn step_18() -> Unit raise {
   thm_store.set("INT_DIVIDES_RMUL2",
@@ -261,12 +171,6 @@ fn step_18() -> Unit raise {
       @term_syntax.parse_term("∀ d : Int, ∀ a : Int, ∀ x : Int, divides(d * x, a) → divides(d, a)"),
     ),
   )
-}
-
-///|
-/// `INT_DIVIDES_RMUL2`
-pub fn int_divides_rmul2() -> @kernel.Thm {
-  thm_store.get("INT_DIVIDES_RMUL2")
 }
 
 ///|
@@ -280,12 +184,6 @@ fn step_19() -> Unit raise {
 }
 
 ///|
-/// `INT_DIVIDES_CMUL2`
-pub fn int_divides_cmul2() -> @kernel.Thm {
-  thm_store.get("INT_DIVIDES_CMUL2")
-}
-
-///|
 /// INT_DIVIDES_LMUL2_EQ
 fn step_20() -> Unit raise {
   thm_store.set("INT_DIVIDES_LMUL2_EQ",
@@ -293,12 +191,6 @@ fn step_20() -> Unit raise {
       @term_syntax.parse_term("∀ a : Int, ∀ b : Int, ∀ c : Int, !(c == int_of_num(0)) → divides(c * a, c * b) == divides(a, b)"),
     ),
   )
-}
-
-///|
-/// `INT_DIVIDES_LMUL2_EQ`
-pub fn int_divides_lmul2_eq() -> @kernel.Thm {
-  thm_store.get("INT_DIVIDES_LMUL2_EQ")
 }
 
 ///|
@@ -312,12 +204,6 @@ fn step_21() -> Unit raise {
 }
 
 ///|
-/// `INT_DIVIDES_RMUL2_EQ`
-pub fn int_divides_rmul2_eq() -> @kernel.Thm {
-  thm_store.get("INT_DIVIDES_RMUL2_EQ")
-}
-
-///|
 /// INT_DIVIDES_MUL2
 fn step_22() -> Unit raise {
   thm_store.set("INT_DIVIDES_MUL2",
@@ -328,17 +214,11 @@ fn step_22() -> Unit raise {
 }
 
 ///|
-/// `INT_DIVIDES_MUL2`
-pub fn int_divides_mul2() -> @kernel.Thm {
-  thm_store.get("INT_DIVIDES_MUL2")
-}
-
-///|
 /// INT_DIVIDES_POW
 fn step_23() -> Unit raise {
-  let t1 = @meson.meson_tac(@list.List([@int.int_pow_mul()]))
+  let t1 = @meson.meson_tac(@list.List([@int.thm("INT_POW_MUL")]))
   let t2 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([@int.int_divides()])),
+    @simp.rewrite_tac(@list.List([@int.thm("int_divides")])),
     t1,
   )
   thm_store.set("INT_DIVIDES_POW",
@@ -350,18 +230,12 @@ fn step_23() -> Unit raise {
 }
 
 ///|
-/// `INT_DIVIDES_POW`
-pub fn int_divides_pow() -> @kernel.Thm {
-  thm_store.get("INT_DIVIDES_POW")
-}
-
-///|
 /// INT_DIVIDES_POW2
 fn step_24() -> Unit raise {
   let t3 = @tactics.then_tac(
     @tactics.then_tac(
       @nums.induct_tac,
-      @simp.rewrite_tac(@list.List([@nums.not_suc(), @int.int_pow_v1()])),
+      @simp.rewrite_tac(@list.List([@nums.thm("NOT_SUC"), @int.thm("INT_POW")])),
     ),
     @int.integer_tac,
   )
@@ -374,15 +248,9 @@ fn step_24() -> Unit raise {
 }
 
 ///|
-/// `INT_DIVIDES_POW2`
-pub fn int_divides_pow2() -> @kernel.Thm {
-  thm_store.get("INT_DIVIDES_POW2")
-}
-
-///|
 /// INT_DIVIDES_RPOW
 fn step_25() -> Unit raise {
-  let t4 = @simp.simp_tac(@list.List([int_divides_rmul(), @int.int_pow_v1()]))
+  let t4 = @simp.simp_tac(@list.List([thm_store.get("INT_DIVIDES_RMUL"), @int.thm("INT_POW")]))
   let t5 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac),
@@ -399,15 +267,9 @@ fn step_25() -> Unit raise {
 }
 
 ///|
-/// `INT_DIVIDES_RPOW`
-pub fn int_divides_rpow() -> @kernel.Thm {
-  thm_store.get("INT_DIVIDES_RPOW")
-}
-
-///|
 /// INT_DIVIDES_RPOW_SUC
 fn step_26() -> Unit raise {
-  let t6 = @simp.simp_tac(@list.List([int_divides_rpow(), @nums.not_suc()]))
+  let t6 = @simp.simp_tac(@list.List([thm_store.get("INT_DIVIDES_RPOW"), @nums.thm("NOT_SUC")]))
   thm_store.set("INT_DIVIDES_RPOW_SUC",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : Int, ∀ y : Int, ∀ n : Num, divides(x, y) → divides(x, pow(y, SUC(n)))"),
@@ -417,21 +279,15 @@ fn step_26() -> Unit raise {
 }
 
 ///|
-/// `INT_DIVIDES_RPOW_SUC`
-pub fn int_divides_rpow_suc() -> @kernel.Thm {
-  thm_store.get("INT_DIVIDES_RPOW_SUC")
-}
-
-///|
 /// INT_DIVIDES_POW_LE_IMP
 fn step_27() -> Unit raise {
   let t7 = @tactics.conv_tac(@int.integer_rule)
   let t8 = @tactics.then_tac(
     @simp.simp_tac(
       @list.List([
-        @arith.le_exists(),
-        @int.int_pow_add(),
-        @theorems.left_imp_exists_thm(),
+        @arith.thm("LE_EXISTS"),
+        @int.thm("INT_POW_ADD"),
+        @theorems.thm("LEFT_IMP_EXISTS_THM"),
       ]),
     ),
     t7,
@@ -445,16 +301,10 @@ fn step_27() -> Unit raise {
 }
 
 ///|
-/// `INT_DIVIDES_POW_LE_IMP`
-pub fn int_divides_pow_le_imp() -> @kernel.Thm {
-  thm_store.get("INT_DIVIDES_POW_LE_IMP")
-}
-
-///|
 /// INT_DIVIDES_ANTISYM_DIVISORS
 fn step_28() -> Unit raise {
   let t9 = @meson.meson_tac(
-    @list.List([int_divides_refl(), int_divides_trans()]),
+    @list.List([thm_store.get("INT_DIVIDES_REFL"), thm_store.get("INT_DIVIDES_TRANS")]),
   )
   thm_store.set("INT_DIVIDES_ANTISYM_DIVISORS",
     @tactics.prove(
@@ -465,16 +315,10 @@ fn step_28() -> Unit raise {
 }
 
 ///|
-/// `INT_DIVIDES_ANTISYM_DIVISORS`
-pub fn int_divides_antisym_divisors() -> @kernel.Thm {
-  thm_store.get("INT_DIVIDES_ANTISYM_DIVISORS")
-}
-
-///|
 /// INT_DIVIDES_ANTISYM_MULTIPLES
 fn step_29() -> Unit raise {
   let t10 = @meson.meson_tac(
-    @list.List([int_divides_refl(), int_divides_trans()]),
+    @list.List([thm_store.get("INT_DIVIDES_REFL"), thm_store.get("INT_DIVIDES_TRANS")]),
   )
   thm_store.set("INT_DIVIDES_ANTISYM_MULTIPLES",
     @tactics.prove(
@@ -485,17 +329,11 @@ fn step_29() -> Unit raise {
 }
 
 ///|
-/// `INT_DIVIDES_ANTISYM_MULTIPLES`
-pub fn int_divides_antisym_multiples() -> @kernel.Thm {
-  thm_store.get("INT_DIVIDES_ANTISYM_MULTIPLES")
-}
-
-///|
 /// INT_DIVIDES_ONE_POS
 fn step_30() -> Unit raise {
-  let t21 = @simp.asm_simp_tac(@list.List([@int.int_abs_v1()]))
+  let t21 = @simp.asm_simp_tac(@list.List([@int.thm("INT_ABS")]))
   let t20 = @simp.simp_tac(
-    @list.List([@int.int_abs_num(), @int.int_abs_mul_1()]),
+    @list.List([@int.thm("INT_ABS_NUM"), @int.thm("INT_ABS_MUL_1")]),
   )
   let t15 = @term_syntax.parse_term("abs")
   let t19 = @tactics.disch_then(
@@ -591,7 +429,7 @@ fn step_30() -> Unit raise {
     }),
   )
   let t11 = @list.List([
-    @simp.rewrite_tac(@list.List([@int.int_divides()])),
+    @simp.rewrite_tac(@list.List([@int.thm("int_divides")])),
     @int.integer_tac,
   ])
   let t22 = @tactics.then_tac(
@@ -619,19 +457,13 @@ fn step_30() -> Unit raise {
 }
 
 ///|
-/// `INT_DIVIDES_ONE_POS`
-pub fn int_divides_one_pos() -> @kernel.Thm {
-  thm_store.get("INT_DIVIDES_ONE_POS")
-}
-
-///|
 /// INT_DIVIDES_ONE_ABS
 fn step_31() -> Unit raise {
   let t23 = @meson.meson_tac(
     @list.List([
-      @int.int_divides_labs(),
-      int_divides_one_pos(),
-      @int.int_abs_pos(),
+      @int.thm("INT_DIVIDES_LABS"),
+      thm_store.get("INT_DIVIDES_ONE_POS"),
+      @int.thm("INT_ABS_POS"),
     ]),
   )
   thm_store.set("INT_DIVIDES_ONE_ABS",
@@ -640,16 +472,10 @@ fn step_31() -> Unit raise {
 }
 
 ///|
-/// `INT_DIVIDES_ONE_ABS`
-pub fn int_divides_one_abs() -> @kernel.Thm {
-  thm_store.get("INT_DIVIDES_ONE_ABS")
-}
-
-///|
 /// INT_DIVIDES_ONE
 fn step_32() -> Unit raise {
   let t24 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([int_divides_one_abs()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("INT_DIVIDES_ONE_ABS")])),
     @int.int_arith_tac,
   )
   thm_store.set("INT_DIVIDES_ONE",
@@ -661,25 +487,19 @@ fn step_32() -> Unit raise {
 }
 
 ///|
-/// `INT_DIVIDES_ONE`
-pub fn int_divides_one() -> @kernel.Thm {
-  thm_store.get("INT_DIVIDES_ONE")
-}
-
-///|
 /// INT_DIVIDES_ANTISYM_ASSOCIATED
 fn step_33() -> Unit raise {
   let t27 = @meson.asm_meson_tac(
     @list.List([
-      @int.int_divides(),
-      int_divides_refl(),
+      @int.thm("int_divides"),
+      thm_store.get("INT_DIVIDES_REFL"),
       @int.integer_rule(
         @term_syntax.parse_term("(y : Int) == (x : Int) * (d : Int) && x == y * (e : Int) && !(y == int_of_num(0)) → divides(d, int_of_num(1))"),
       ),
     ]),
   )
   let t26 = @simp.asm_simp_tac(
-    @list.List([int_divides_zero(), @int.int_mul_lzero()]),
+    @list.List([thm_store.get("INT_DIVIDES_ZERO"), @int.thm("INT_MUL_LZERO")]),
   )
   let t25 = @class.asm_cases_tac(@term_syntax.parse_term("(x : Int) == int_of_num(0)"))
   let t28 = @tactics.then_tac(
@@ -707,25 +527,19 @@ fn step_33() -> Unit raise {
 }
 
 ///|
-/// `INT_DIVIDES_ANTISYM_ASSOCIATED`
-pub fn int_divides_antisym_associated() -> @kernel.Thm {
-  thm_store.get("INT_DIVIDES_ANTISYM_ASSOCIATED")
-}
-
-///|
 /// INT_DIVIDES_ANTISYM
 fn step_34() -> Unit raise {
   let t29 = @simp.rewrite_tac(
     @list.List([
-      @theorems.right_or_distrib(),
-      @theorems.exists_or_thm(),
-      @theorems.unwind_thm2(),
+      @theorems.thm("RIGHT_OR_DISTRIB"),
+      @theorems.thm("EXISTS_OR_THM"),
+      @theorems.thm("UNWIND_THM2"),
     ]),
   )
   let t30 = @tactics.then_tac(
     @tactics.then_tac(
       @simp.rewrite_tac(
-        @list.List([int_divides_antisym_associated(), int_divides_one()]),
+        @list.List([thm_store.get("INT_DIVIDES_ANTISYM_ASSOCIATED"), thm_store.get("INT_DIVIDES_ONE")]),
       ),
       t29,
     ),
@@ -740,16 +554,10 @@ fn step_34() -> Unit raise {
 }
 
 ///|
-/// `INT_DIVIDES_ANTISYM`
-pub fn int_divides_antisym() -> @kernel.Thm {
-  thm_store.get("INT_DIVIDES_ANTISYM")
-}
-
-///|
 /// INT_DIVIDES_ANTISYM_ABS
 fn step_35() -> Unit raise {
   let t31 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([int_divides_antisym()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("INT_DIVIDES_ANTISYM")])),
     @int.int_arith_tac,
   )
   thm_store.set("INT_DIVIDES_ANTISYM_ABS",
@@ -761,16 +569,10 @@ fn step_35() -> Unit raise {
 }
 
 ///|
-/// `INT_DIVIDES_ANTISYM_ABS`
-pub fn int_divides_antisym_abs() -> @kernel.Thm {
-  thm_store.get("INT_DIVIDES_ANTISYM_ABS")
-}
-
-///|
 /// INT_DIVIDES_ANTISYM_POS
 fn step_36() -> Unit raise {
   let t32 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([int_divides_antisym_abs()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("INT_DIVIDES_ANTISYM_ABS")])),
     @int.int_arith_tac,
   )
   thm_store.set("INT_DIVIDES_ANTISYM_POS",
@@ -782,39 +584,21 @@ fn step_36() -> Unit raise {
 }
 
 ///|
-/// `INT_DIVIDES_ANTISYM_POS`
-pub fn int_divides_antisym_pos() -> @kernel.Thm {
-  thm_store.get("INT_DIVIDES_ANTISYM_POS")
-}
-
-///|
 /// INT_GCD_POS
 fn step_37() -> Unit raise {
-  let t33 = @simp.rewrite_tac(@list.List([@int.int_gcd()]))
+  let t33 = @simp.rewrite_tac(@list.List([@int.thm("int_gcd")]))
   thm_store.set("INT_GCD_POS",
     @tactics.prove(@term_syntax.parse_term("∀ a : Int, ∀ b : Int, int_of_num(0) <= gcd((a, b))"), t33),
   )
 }
 
 ///|
-/// `INT_GCD_POS`
-pub fn int_gcd_pos() -> @kernel.Thm {
-  thm_store.get("INT_GCD_POS")
-}
-
-///|
 /// INT_ABS_GCD
 fn step_38() -> Unit raise {
-  let t34 = @simp.rewrite_tac(@list.List([@int.int_abs_v1(), int_gcd_pos()]))
+  let t34 = @simp.rewrite_tac(@list.List([@int.thm("INT_ABS"), thm_store.get("INT_GCD_POS")]))
   thm_store.set("INT_ABS_GCD",
     @tactics.prove(@term_syntax.parse_term("∀ a : Int, ∀ b : Int, abs(gcd((a, b))) == gcd((a, b))"), t34),
   )
-}
-
-///|
-/// `INT_ABS_GCD`
-pub fn int_abs_gcd() -> @kernel.Thm {
-  thm_store.get("INT_ABS_GCD")
 }
 
 ///|
@@ -829,17 +613,11 @@ fn step_39() -> Unit raise {
 }
 
 ///|
-/// `INT_GCD_DIVIDES`
-pub fn int_gcd_divides() -> @kernel.Thm {
-  thm_store.get("INT_GCD_DIVIDES")
-}
-
-///|
 /// INT_COPRIME_GCD
 fn step_40() -> Unit raise {
   let t35 = @tactics.then_tac(
     @simp.simp_tac(
-      @list.List([@equal.gsym(int_divides_one_pos()), int_gcd_pos()]),
+      @list.List([@equal.gsym(thm_store.get("INT_DIVIDES_ONE_POS")), thm_store.get("INT_GCD_POS")]),
     ),
     @int.integer_tac,
   )
@@ -849,12 +627,6 @@ fn step_40() -> Unit raise {
       t35,
     ),
   )
-}
-
-///|
-/// `INT_COPRIME_GCD`
-pub fn int_coprime_gcd() -> @kernel.Thm {
-  thm_store.get("INT_COPRIME_GCD")
 }
 
 ///|
@@ -869,12 +641,6 @@ fn step_41() -> Unit raise {
 }
 
 ///|
-/// `INT_GCD_BEZOUT`
-pub fn int_gcd_bezout() -> @kernel.Thm {
-  thm_store.get("INT_GCD_BEZOUT")
-}
-
-///|
 /// INT_DIVIDES_GCD
 fn step_42() -> Unit raise {
   thm_store.set("INT_DIVIDES_GCD",
@@ -883,12 +649,6 @@ fn step_42() -> Unit raise {
       @int.integer_tac,
     ),
   )
-}
-
-///|
-/// `INT_DIVIDES_GCD`
-pub fn int_divides_gcd() -> @kernel.Thm {
-  thm_store.get("INT_DIVIDES_GCD")
 }
 
 ///|
@@ -902,25 +662,19 @@ fn step_43() -> Unit raise {
 }
 
 ///|
-/// `INT_GCD`
-pub fn int_gcd() -> @kernel.Thm {
-  thm_store.get("INT_GCD")
-}
-
-///|
 /// INT_GCD_UNIQUE
 fn step_44() -> Unit raise {
   let t39 = @tactics.first_x_assum(@tactics.match_mp_tac)
   let t38 = @tactics.repeat_tac(@tactics.strip_tac)
   let t37 = @simp.asm_simp_tac(
     @list.List([
-      int_gcd_pos(),
-      @equal.gsym(int_divides_antisym_pos()),
-      int_divides_gcd(),
+      thm_store.get("INT_GCD_POS"),
+      @equal.gsym(thm_store.get("INT_DIVIDES_ANTISYM_POS")),
+      thm_store.get("INT_DIVIDES_GCD"),
     ]),
   )
   let t36 = @list.List([
-    @meson.meson_tac(@list.List([int_gcd(), int_gcd_pos()])),
+    @meson.meson_tac(@list.List([thm_store.get("INT_GCD"), thm_store.get("INT_GCD_POS")])),
     @tactics.all_tac,
   ])
   let t40 = @tactics.then_tac(
@@ -951,16 +705,10 @@ fn step_44() -> Unit raise {
 }
 
 ///|
-/// `INT_GCD_UNIQUE`
-pub fn int_gcd_unique() -> @kernel.Thm {
-  thm_store.get("INT_GCD_UNIQUE")
-}
-
-///|
 /// INT_GCD_UNIQUE_ABS
 fn step_45() -> Unit raise {
   let t41 = @simp.rewrite_tac(
-    @list.List([int_gcd_unique(), @int.int_abs_pos(), @int.int_divides_abs()]),
+    @list.List([thm_store.get("INT_GCD_UNIQUE"), @int.thm("INT_ABS_POS"), @int.thm("INT_DIVIDES_ABS")]),
   )
   thm_store.set("INT_GCD_UNIQUE_ABS",
     @tactics.prove(
@@ -971,16 +719,10 @@ fn step_45() -> Unit raise {
 }
 
 ///|
-/// `INT_GCD_UNIQUE_ABS`
-pub fn int_gcd_unique_abs() -> @kernel.Thm {
-  thm_store.get("INT_GCD_UNIQUE_ABS")
-}
-
-///|
 /// INT_GCD_REFL
 fn step_46() -> Unit raise {
   let t42 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([int_gcd_unique_abs()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("INT_GCD_UNIQUE_ABS")])),
     @int.integer_tac,
   )
   thm_store.set("INT_GCD_REFL",
@@ -989,17 +731,11 @@ fn step_46() -> Unit raise {
 }
 
 ///|
-/// `INT_GCD_REFL`
-pub fn int_gcd_refl() -> @kernel.Thm {
-  thm_store.get("INT_GCD_REFL")
-}
-
-///|
 /// INT_GCD_SYM
 fn step_47() -> Unit raise {
   let t43 = @tactics.then_tac(
     @simp.simp_tac(
-      @list.List([int_gcd_pos(), @equal.gsym(int_divides_antisym_pos())]),
+      @list.List([thm_store.get("INT_GCD_POS"), @equal.gsym(thm_store.get("INT_DIVIDES_ANTISYM_POS"))]),
     ),
     @int.integer_tac,
   )
@@ -1009,17 +745,11 @@ fn step_47() -> Unit raise {
 }
 
 ///|
-/// `INT_GCD_SYM`
-pub fn int_gcd_sym() -> @kernel.Thm {
-  thm_store.get("INT_GCD_SYM")
-}
-
-///|
 /// INT_GCD_ASSOC
 fn step_48() -> Unit raise {
   let t44 = @tactics.then_tac(
     @simp.simp_tac(
-      @list.List([int_gcd_pos(), @equal.gsym(int_divides_antisym_pos())]),
+      @list.List([thm_store.get("INT_GCD_POS"), @equal.gsym(thm_store.get("INT_DIVIDES_ANTISYM_POS"))]),
     ),
     @int.integer_tac,
   )
@@ -1032,16 +762,10 @@ fn step_48() -> Unit raise {
 }
 
 ///|
-/// `INT_GCD_ASSOC`
-pub fn int_gcd_assoc() -> @kernel.Thm {
-  thm_store.get("INT_GCD_ASSOC")
-}
-
-///|
 /// INT_GCD_1
 fn step_49() -> Unit raise {
   let t45 = @simp.simp_tac(
-    @list.List([int_gcd_unique(), @int.int_pos(), int_divides_1()]),
+    @list.List([thm_store.get("INT_GCD_UNIQUE"), @int.thm("INT_POS"), thm_store.get("INT_DIVIDES_1")]),
   )
   thm_store.set("INT_GCD_1",
     @tactics.prove(
@@ -1052,16 +776,10 @@ fn step_49() -> Unit raise {
 }
 
 ///|
-/// `INT_GCD_1`
-pub fn int_gcd_1() -> @kernel.Thm {
-  thm_store.get("INT_GCD_1")
-}
-
-///|
 /// INT_GCD_0
 fn step_50() -> Unit raise {
   let t46 = @tactics.then_tac(
-    @simp.simp_tac(@list.List([int_gcd_unique_abs()])),
+    @simp.simp_tac(@list.List([thm_store.get("INT_GCD_UNIQUE_ABS")])),
     @int.integer_tac,
   )
   thm_store.set("INT_GCD_0",
@@ -1070,12 +788,6 @@ fn step_50() -> Unit raise {
       t46,
     ),
   )
-}
-
-///|
-/// `INT_GCD_0`
-pub fn int_gcd_0() -> @kernel.Thm {
-  thm_store.get("INT_GCD_0")
 }
 
 ///|
@@ -1090,20 +802,14 @@ fn step_51() -> Unit raise {
 }
 
 ///|
-/// `INT_GCD_EQ_0`
-pub fn int_gcd_eq_0() -> @kernel.Thm {
-  thm_store.get("INT_GCD_EQ_0")
-}
-
-///|
 /// INT_GCD_ABS
 fn step_52() -> Unit raise {
   let t47 = @simp.rewrite_tac(
     @list.List([
-      int_gcd_unique(),
-      @int.int_divides_abs(),
-      int_gcd_pos(),
-      int_gcd(),
+      thm_store.get("INT_GCD_UNIQUE"),
+      @int.thm("INT_DIVIDES_ABS"),
+      thm_store.get("INT_GCD_POS"),
+      thm_store.get("INT_GCD"),
     ]),
   )
   thm_store.set("INT_GCD_ABS#v1",
@@ -1115,16 +821,10 @@ fn step_52() -> Unit raise {
 }
 
 ///|
-/// `INT_GCD_ABS`
-pub fn int_gcd_abs_v1() -> @kernel.Thm {
-  thm_store.get("INT_GCD_ABS#v1")
-}
-
-///|
 /// INT_GCD_MULTIPLE
 fn step_53() -> Unit raise {
   let t48 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([int_gcd_unique_abs()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("INT_GCD_UNIQUE_ABS")])),
     @int.integer_tac,
   )
   int_gcd_multiple_c.set(
@@ -1150,7 +850,7 @@ pub fn int_gcd_multiple() -> (@kernel.Term, @tactics.Tactic) {
 /// INT_GCD_ADD
 fn step_54() -> Unit raise {
   let t49 = @tactics.then_tac(
-    @simp.simp_tac(@list.List([int_gcd_unique(), int_gcd_pos()])),
+    @simp.simp_tac(@list.List([thm_store.get("INT_GCD_UNIQUE"), thm_store.get("INT_GCD_POS")])),
     @int.integer_tac,
   )
   thm_store.set("INT_GCD_ADD",
@@ -1162,16 +862,10 @@ fn step_54() -> Unit raise {
 }
 
 ///|
-/// `INT_GCD_ADD`
-pub fn int_gcd_add() -> @kernel.Thm {
-  thm_store.get("INT_GCD_ADD")
-}
-
-///|
 /// INT_GCD_SUB
 fn step_55() -> Unit raise {
   let t50 = @tactics.then_tac(
-    @simp.simp_tac(@list.List([int_gcd_unique(), int_gcd_pos()])),
+    @simp.simp_tac(@list.List([thm_store.get("INT_GCD_UNIQUE"), thm_store.get("INT_GCD_POS")])),
     @int.integer_tac,
   )
   thm_store.set("INT_GCD_SUB",
@@ -1183,24 +877,18 @@ fn step_55() -> Unit raise {
 }
 
 ///|
-/// `INT_GCD_SUB`
-pub fn int_gcd_sub() -> @kernel.Thm {
-  thm_store.get("INT_GCD_SUB")
-}
-
-///|
 /// INT_DIVIDES_GCD_LEFT
 fn step_56() -> Unit raise {
   let t51 = @meson.meson_tac(
-    @list.List([int_divides_refl(), int_divides_trans()]),
+    @list.List([thm_store.get("INT_DIVIDES_REFL"), thm_store.get("INT_DIVIDES_TRANS")]),
   )
   let t52 = @tactics.then_tac(
     @simp.simp_tac(
       @list.List([
-        int_gcd_unique(),
-        @int.int_abs_pos(),
-        @int.int_divides_abs(),
-        int_divides_refl(),
+        thm_store.get("INT_GCD_UNIQUE"),
+        @int.thm("INT_ABS_POS"),
+        @int.thm("INT_DIVIDES_ABS"),
+        thm_store.get("INT_DIVIDES_REFL"),
       ]),
     ),
     t51,
@@ -1214,24 +902,18 @@ fn step_56() -> Unit raise {
 }
 
 ///|
-/// `INT_DIVIDES_GCD_LEFT`
-pub fn int_divides_gcd_left() -> @kernel.Thm {
-  thm_store.get("INT_DIVIDES_GCD_LEFT")
-}
-
-///|
 /// INT_DIVIDES_GCD_RIGHT
 fn step_57() -> Unit raise {
   let t53 = @meson.meson_tac(
-    @list.List([int_divides_refl(), int_divides_trans()]),
+    @list.List([thm_store.get("INT_DIVIDES_REFL"), thm_store.get("INT_DIVIDES_TRANS")]),
   )
   let t54 = @tactics.then_tac(
     @simp.simp_tac(
       @list.List([
-        int_gcd_unique(),
-        @int.int_abs_pos(),
-        @int.int_divides_abs(),
-        int_divides_refl(),
+        thm_store.get("INT_GCD_UNIQUE"),
+        @int.thm("INT_ABS_POS"),
+        @int.thm("INT_DIVIDES_ABS"),
+        thm_store.get("INT_DIVIDES_REFL"),
       ]),
     ),
     t53,
@@ -1245,15 +927,9 @@ fn step_57() -> Unit raise {
 }
 
 ///|
-/// `INT_DIVIDES_GCD_RIGHT`
-pub fn int_divides_gcd_right() -> @kernel.Thm {
-  thm_store.get("INT_DIVIDES_GCD_RIGHT")
-}
-
-///|
 /// INT_GCD_EQ
 fn step_58() -> Unit raise {
-  let t60 = @simp.rewrite_tac(@list.List([int_gcd_divides()]))
+  let t60 = @simp.rewrite_tac(@list.List([thm_store.get("INT_GCD_DIVIDES")]))
   let t59 = @tactics.first_x_assum(fn(
     x57 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -1279,10 +955,10 @@ fn step_58() -> Unit raise {
     @simp.rewrite_tac(@list.List([@equal.gsym(th)]))
   })
   let t56 = @simp.asm_rewrite_tac(
-    @list.List([int_divides_gcd(), int_gcd_divides()]),
+    @list.List([thm_store.get("INT_DIVIDES_GCD"), thm_store.get("INT_GCD_DIVIDES")]),
   )
   let t55 = @simp.simp_tac(
-    @list.List([@equal.gsym(int_divides_antisym_pos()), int_gcd_pos()]),
+    @list.List([@equal.gsym(thm_store.get("INT_DIVIDES_ANTISYM_POS")), thm_store.get("INT_GCD_POS")]),
   )
   let t61 = @tactics.then_tac(
     @tactics.then_tac(
@@ -1303,15 +979,9 @@ fn step_58() -> Unit raise {
 }
 
 ///|
-/// `INT_GCD_EQ`
-pub fn int_gcd_eq() -> @kernel.Thm {
-  thm_store.get("INT_GCD_EQ")
-}
-
-///|
 /// INT_GCD_LNEG
 fn step_59() -> Unit raise {
-  let t62 = @tactics.match_mp_tac(int_gcd_eq())
+  let t62 = @tactics.match_mp_tac(thm_store.get("INT_GCD_EQ"))
   let t63 = @tactics.then_tac(
     @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t62),
     @int.integer_tac,
@@ -1322,15 +992,9 @@ fn step_59() -> Unit raise {
 }
 
 ///|
-/// `INT_GCD_LNEG`
-pub fn int_gcd_lneg() -> @kernel.Thm {
-  thm_store.get("INT_GCD_LNEG")
-}
-
-///|
 /// INT_GCD_RNEG
 fn step_60() -> Unit raise {
-  let t64 = @tactics.match_mp_tac(int_gcd_eq())
+  let t64 = @tactics.match_mp_tac(thm_store.get("INT_GCD_EQ"))
   let t65 = @tactics.then_tac(
     @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t64),
     @int.integer_tac,
@@ -1341,15 +1005,9 @@ fn step_60() -> Unit raise {
 }
 
 ///|
-/// `INT_GCD_RNEG`
-pub fn int_gcd_rneg() -> @kernel.Thm {
-  thm_store.get("INT_GCD_RNEG")
-}
-
-///|
 /// INT_GCD_NEG
 fn step_61() -> Unit raise {
-  let t66 = @simp.rewrite_tac(@list.List([int_gcd_lneg(), int_gcd_rneg()]))
+  let t66 = @simp.rewrite_tac(@list.List([thm_store.get("INT_GCD_LNEG"), thm_store.get("INT_GCD_RNEG")]))
   thm_store.set("INT_GCD_NEG",
     @tactics.prove(
       @term_syntax.parse_term("(∀ a : Int, ∀ b : Int, gcd((-a, b)) == gcd((a, b))) && (∀ a : Int, ∀ b : Int, gcd((a, -b)) == gcd((a, b)))"),
@@ -1359,17 +1017,11 @@ fn step_61() -> Unit raise {
 }
 
 ///|
-/// `INT_GCD_NEG`
-pub fn int_gcd_neg() -> @kernel.Thm {
-  thm_store.get("INT_GCD_NEG")
-}
-
-///|
 /// INT_GCD_LABS
 fn step_62() -> Unit raise {
-  let t67 = @meson.meson_tac(@list.List([int_gcd_lneg()]))
+  let t67 = @meson.meson_tac(@list.List([thm_store.get("INT_GCD_LNEG")]))
   let t68 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([@int.int_abs_v1()])),
+    @simp.rewrite_tac(@list.List([@int.thm("INT_ABS")])),
     t67,
   )
   thm_store.set("INT_GCD_LABS",
@@ -1378,17 +1030,11 @@ fn step_62() -> Unit raise {
 }
 
 ///|
-/// `INT_GCD_LABS`
-pub fn int_gcd_labs() -> @kernel.Thm {
-  thm_store.get("INT_GCD_LABS")
-}
-
-///|
 /// INT_GCD_RABS
 fn step_63() -> Unit raise {
-  let t69 = @meson.meson_tac(@list.List([int_gcd_rneg()]))
+  let t69 = @meson.meson_tac(@list.List([thm_store.get("INT_GCD_RNEG")]))
   let t70 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([@int.int_abs_v1()])),
+    @simp.rewrite_tac(@list.List([@int.thm("INT_ABS")])),
     t69,
   )
   thm_store.set("INT_GCD_RABS",
@@ -1397,15 +1043,9 @@ fn step_63() -> Unit raise {
 }
 
 ///|
-/// `INT_GCD_RABS`
-pub fn int_gcd_rabs() -> @kernel.Thm {
-  thm_store.get("INT_GCD_RABS")
-}
-
-///|
 /// INT_GCD_ABS
 fn step_64() -> Unit raise {
-  let t71 = @simp.rewrite_tac(@list.List([int_gcd_labs(), int_gcd_rabs()]))
+  let t71 = @simp.rewrite_tac(@list.List([thm_store.get("INT_GCD_LABS"), thm_store.get("INT_GCD_RABS")]))
   thm_store.set("INT_GCD_ABS",
     @tactics.prove(
       @term_syntax.parse_term("(∀ a : Int, ∀ b : Int, gcd((abs(a), b)) == gcd((a, b))) && (∀ a : Int, ∀ b : Int, gcd((a, abs(b))) == gcd((a, b)))"),
@@ -1415,23 +1055,17 @@ fn step_64() -> Unit raise {
 }
 
 ///|
-/// `INT_GCD_ABS`
-pub fn int_gcd_abs() -> @kernel.Thm {
-  thm_store.get("INT_GCD_ABS")
-}
-
-///|
 /// INT_GCD_LMUL
 fn step_65() -> Unit raise {
   let t74 = @tactics.conv_tac(@int.integer_rule)
   let t73 = @simp.rewrite_tac(
-    @list.List([@equal.gsym(int_divides_antisym_abs())]),
+    @list.List([@equal.gsym(thm_store.get("INT_DIVIDES_ANTISYM_ABS"))]),
   )
-  let t72 = @simp.rewrite_tac(@list.List([@equal.gsym(@int.int_abs_mul())]))
+  let t72 = @simp.rewrite_tac(@list.List([@equal.gsym(@int.thm("INT_ABS_MUL"))]))
   let t75 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
-        @simp.once_rewrite_tac(@list.List([@equal.gsym(int_abs_gcd())])),
+        @simp.once_rewrite_tac(@list.List([@equal.gsym(thm_store.get("INT_ABS_GCD"))])),
         t72,
       ),
       t73,
@@ -1447,17 +1081,11 @@ fn step_65() -> Unit raise {
 }
 
 ///|
-/// `INT_GCD_LMUL`
-pub fn int_gcd_lmul() -> @kernel.Thm {
-  thm_store.get("INT_GCD_LMUL")
-}
-
-///|
 /// INT_GCD_RMUL
 fn step_66() -> Unit raise {
-  let t76 = @simp.rewrite_tac(@list.List([int_gcd_lmul()]))
+  let t76 = @simp.rewrite_tac(@list.List([thm_store.get("INT_GCD_LMUL")]))
   let t77 = @tactics.then_tac(
-    @simp.once_rewrite_tac(@list.List([@int.int_mul_sym()])),
+    @simp.once_rewrite_tac(@list.List([@int.thm("INT_MUL_SYM")])),
     t76,
   )
   thm_store.set("INT_GCD_RMUL",
@@ -1469,23 +1097,17 @@ fn step_66() -> Unit raise {
 }
 
 ///|
-/// `INT_GCD_RMUL`
-pub fn int_gcd_rmul() -> @kernel.Thm {
-  thm_store.get("INT_GCD_RMUL")
-}
-
-///|
 /// INT_GCD_COPRIME_LMUL
 fn step_67() -> Unit raise {
   let t80 = @tactics.conv_tac(@int.integer_rule)
   let t79 = @simp.rewrite_tac(
-    @list.List([@equal.gsym(int_divides_antisym_abs())]),
+    @list.List([@equal.gsym(thm_store.get("INT_DIVIDES_ANTISYM_ABS"))]),
   )
-  let t78 = @simp.rewrite_tac(@list.List([@equal.gsym(@int.int_abs_mul())]))
+  let t78 = @simp.rewrite_tac(@list.List([@equal.gsym(@int.thm("INT_ABS_MUL"))]))
   let t81 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
-        @simp.once_rewrite_tac(@list.List([@equal.gsym(int_abs_gcd())])),
+        @simp.once_rewrite_tac(@list.List([@equal.gsym(thm_store.get("INT_ABS_GCD"))])),
         t78,
       ),
       t79,
@@ -1501,17 +1123,11 @@ fn step_67() -> Unit raise {
 }
 
 ///|
-/// `INT_GCD_COPRIME_LMUL`
-pub fn int_gcd_coprime_lmul() -> @kernel.Thm {
-  thm_store.get("INT_GCD_COPRIME_LMUL")
-}
-
-///|
 /// INT_GCD_COPRIME_RMUL
 fn step_68() -> Unit raise {
-  let t82 = @simp.rewrite_tac(@list.List([int_gcd_coprime_lmul()]))
+  let t82 = @simp.rewrite_tac(@list.List([thm_store.get("INT_GCD_COPRIME_LMUL")]))
   let t83 = @tactics.then_tac(
-    @simp.once_rewrite_tac(@list.List([int_gcd_sym()])),
+    @simp.once_rewrite_tac(@list.List([thm_store.get("INT_GCD_SYM")])),
     t82,
   )
   thm_store.set("INT_GCD_COPRIME_RMUL",
@@ -1523,23 +1139,17 @@ fn step_68() -> Unit raise {
 }
 
 ///|
-/// `INT_GCD_COPRIME_RMUL`
-pub fn int_gcd_coprime_rmul() -> @kernel.Thm {
-  thm_store.get("INT_GCD_COPRIME_RMUL")
-}
-
-///|
 /// INT_GCD_COPRIME_DIVIDES_LMUL
 fn step_69() -> Unit raise {
   let t86 = @tactics.conv_tac(@int.integer_rule)
   let t85 = @simp.rewrite_tac(
-    @list.List([@equal.gsym(int_divides_antisym_abs())]),
+    @list.List([@equal.gsym(thm_store.get("INT_DIVIDES_ANTISYM_ABS"))]),
   )
-  let t84 = @simp.rewrite_tac(@list.List([@equal.gsym(@int.int_abs_mul())]))
+  let t84 = @simp.rewrite_tac(@list.List([@equal.gsym(@int.thm("INT_ABS_MUL"))]))
   let t87 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
-        @simp.once_rewrite_tac(@list.List([@equal.gsym(int_abs_gcd())])),
+        @simp.once_rewrite_tac(@list.List([@equal.gsym(thm_store.get("INT_ABS_GCD"))])),
         t84,
       ),
       t85,
@@ -1555,17 +1165,11 @@ fn step_69() -> Unit raise {
 }
 
 ///|
-/// `INT_GCD_COPRIME_DIVIDES_LMUL`
-pub fn int_gcd_coprime_divides_lmul() -> @kernel.Thm {
-  thm_store.get("INT_GCD_COPRIME_DIVIDES_LMUL")
-}
-
-///|
 /// INT_GCD_COPRIME_DIVIDES_RMUL
 fn step_70() -> Unit raise {
-  let t88 = @simp.rewrite_tac(@list.List([int_gcd_coprime_divides_lmul()]))
+  let t88 = @simp.rewrite_tac(@list.List([thm_store.get("INT_GCD_COPRIME_DIVIDES_LMUL")]))
   let t89 = @tactics.then_tac(
-    @simp.once_rewrite_tac(@list.List([int_gcd_sym()])),
+    @simp.once_rewrite_tac(@list.List([thm_store.get("INT_GCD_SYM")])),
     t88,
   )
   thm_store.set("INT_GCD_COPRIME_DIVIDES_RMUL",
@@ -1577,22 +1181,16 @@ fn step_70() -> Unit raise {
 }
 
 ///|
-/// `INT_GCD_COPRIME_DIVIDES_RMUL`
-pub fn int_gcd_coprime_divides_rmul() -> @kernel.Thm {
-  thm_store.get("INT_GCD_COPRIME_DIVIDES_RMUL")
-}
-
-///|
 /// INT_GCD_COPRIME_EXISTS
 fn step_71() -> Unit raise {
   let t100 = @tactics.conv_tac(@int.integer_rule)
   let t99 = @tactics.conv_tac(@int.int_reduce_conv)
-  let t98 = @simp.asm_rewrite_tac(@list.List([int_gcd_0()]))
+  let t98 = @simp.asm_rewrite_tac(@list.List([thm_store.get("INT_GCD_0")]))
   let t97 = @tactics.repeat_tac(
     @tactics.exists_tac(@term_syntax.parse_term("int_of_num(1)")),
   )
   let t96 = @tactics.rule_assum_tac(
-    @simp.rewrite_rule(@list.List([int_gcd_eq_0()])),
+    @simp.rewrite_rule(@list.List([thm_store.get("INT_GCD_EQ_0")])),
   )
   let t94 = @tactics.conv_tac(@int.integer_rule)
   let t95 = @list.List([
@@ -1676,16 +1274,10 @@ fn step_71() -> Unit raise {
 }
 
 ///|
-/// `INT_GCD_COPRIME_EXISTS`
-pub fn int_gcd_coprime_exists() -> @kernel.Thm {
-  thm_store.get("INT_GCD_COPRIME_EXISTS")
-}
-
-///|
 /// INT_ABS_LCM
 fn step_72() -> Unit raise {
   let t102 = @simp.rewrite_tac(
-    @list.List([@int.int_abs_v1(), @int.int_lcm_pos()]),
+    @list.List([@int.thm("INT_ABS"), @int.thm("INT_LCM_POS")]),
   )
   thm_store.set("INT_ABS_LCM",
     @tactics.prove(@term_syntax.parse_term("∀ a : Int, ∀ b : Int, abs(lcm((a, b))) == lcm((a, b))"), t102),
@@ -1693,15 +1285,9 @@ fn step_72() -> Unit raise {
 }
 
 ///|
-/// `INT_ABS_LCM`
-pub fn int_abs_lcm() -> @kernel.Thm {
-  thm_store.get("INT_ABS_LCM")
-}
-
-///|
 /// INT_LCM_EQ_0
 fn step_73() -> Unit raise {
-  let t103 = @simp.rewrite_tac(@list.List([@int.int_divides_lcm_gcd()]))
+  let t103 = @simp.rewrite_tac(@list.List([@int.thm("INT_DIVIDES_LCM_GCD")]))
   let t104 = @tactics.then_tac(
     @tactics.then_tac(
       @simp.rewrite_tac(
@@ -1722,16 +1308,10 @@ fn step_73() -> Unit raise {
 }
 
 ///|
-/// `INT_LCM_EQ_0`
-pub fn int_lcm_eq_0() -> @kernel.Thm {
-  thm_store.get("INT_LCM_EQ_0")
-}
-
-///|
 /// INT_DIVIDES_LCM
 fn step_74() -> Unit raise {
   let t105 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([@int.int_divides_lcm_gcd()])),
+    @simp.rewrite_tac(@list.List([@int.thm("INT_DIVIDES_LCM_GCD")])),
     @int.integer_tac,
   )
   thm_store.set("INT_DIVIDES_LCM",
@@ -1743,15 +1323,9 @@ fn step_74() -> Unit raise {
 }
 
 ///|
-/// `INT_DIVIDES_LCM`
-pub fn int_divides_lcm() -> @kernel.Thm {
-  thm_store.get("INT_DIVIDES_LCM")
-}
-
-///|
 /// INT_LCM_0
 fn step_75() -> Unit raise {
-  let t106 = @simp.rewrite_tac(@list.List([int_lcm_eq_0()]))
+  let t106 = @simp.rewrite_tac(@list.List([thm_store.get("INT_LCM_EQ_0")]))
   thm_store.set("INT_LCM_0",
     @tactics.prove(
       @term_syntax.parse_term("(∀ n : Int, lcm((int_of_num(0), n)) == int_of_num(0)) && (∀ n : Int, lcm((n, int_of_num(0))) == int_of_num(0))"),
@@ -1761,26 +1335,20 @@ fn step_75() -> Unit raise {
 }
 
 ///|
-/// `INT_LCM_0`
-pub fn int_lcm_0() -> @kernel.Thm {
-  thm_store.get("INT_LCM_0")
-}
-
-///|
 /// INT_LCM_1
 fn step_76() -> Unit raise {
   let t107 = @simp.asm_rewrite_tac(
-    @list.List([@int.int_div_1(), @int.int_abs_num()]),
+    @list.List([@int.thm("INT_DIV_1"), @int.thm("INT_ABS_NUM")]),
   )
   let t108 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
         @simp.simp_tac(
           @list.List([
-            @int.int_lcm(),
-            @int.int_mul_lid(),
-            @int.int_mul_rid(),
-            int_gcd_1(),
+            @int.thm("int_lcm"),
+            @int.thm("INT_MUL_LID"),
+            @int.thm("INT_MUL_RID"),
+            thm_store.get("INT_GCD_1"),
           ]),
         ),
         @tactics.gen_tac,
@@ -1798,25 +1366,19 @@ fn step_76() -> Unit raise {
 }
 
 ///|
-/// `INT_LCM_1`
-pub fn int_lcm_1() -> @kernel.Thm {
-  thm_store.get("INT_LCM_1")
-}
-
-///|
 /// INT_LCM_UNIQUE_ABS
 fn step_77() -> Unit raise {
   let t112 = @meson.meson_tac(
-    @list.List([int_divides_refl(), int_divides_trans()]),
+    @list.List([thm_store.get("INT_DIVIDES_REFL"), thm_store.get("INT_DIVIDES_TRANS")]),
   )
-  let t111 = @simp.rewrite_tac(@list.List([@int.int_lcm_divides()]))
+  let t111 = @simp.rewrite_tac(@list.List([@int.thm("INT_LCM_DIVIDES")]))
   let t110 = @simp.rewrite_tac(
     @list.List([
-      @equal.gsym(int_divides_antisym_abs()),
-      int_divides_antisym_multiples(),
+      @equal.gsym(thm_store.get("INT_DIVIDES_ANTISYM_ABS")),
+      thm_store.get("INT_DIVIDES_ANTISYM_MULTIPLES"),
     ]),
   )
-  let t109 = @simp.once_rewrite_tac(@list.List([@equal.gsym(int_abs_lcm())]))
+  let t109 = @simp.once_rewrite_tac(@list.List([@equal.gsym(thm_store.get("INT_ABS_LCM"))]))
   let t113 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -1836,22 +1398,16 @@ fn step_77() -> Unit raise {
 }
 
 ///|
-/// `INT_LCM_UNIQUE_ABS`
-pub fn int_lcm_unique_abs() -> @kernel.Thm {
-  thm_store.get("INT_LCM_UNIQUE_ABS")
-}
-
-///|
 /// INT_LCM_UNIQUE
 fn step_78() -> Unit raise {
   let t115 = @term_syntax.parse_term("(b : Int)")
   let t116 = @tactics.mp_tac(
     @bool.specl(
       @list.List([@term_syntax.parse_term("(a : Int)"), t115]),
-      @int.int_lcm_pos(),
+      @int.thm("INT_LCM_POS"),
     ),
   )
-  let t114 = @simp.rewrite_tac(@list.List([@equal.gsym(int_lcm_unique_abs())]))
+  let t114 = @simp.rewrite_tac(@list.List([@equal.gsym(thm_store.get("INT_LCM_UNIQUE_ABS"))]))
   let t117 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t114),
@@ -1868,22 +1424,16 @@ fn step_78() -> Unit raise {
 }
 
 ///|
-/// `INT_LCM_UNIQUE`
-pub fn int_lcm_unique() -> @kernel.Thm {
-  thm_store.get("INT_LCM_UNIQUE")
-}
-
-///|
 /// INT_LCM_EQ
 fn step_79() -> Unit raise {
-  let t120 = @simp.asm_rewrite_tac(@list.List([@int.int_lcm_divides()]))
+  let t120 = @simp.asm_rewrite_tac(@list.List([@int.thm("INT_LCM_DIVIDES")]))
   let t119 = @simp.rewrite_tac(
     @list.List([
-      @equal.gsym(int_divides_antisym_abs()),
-      int_divides_antisym_multiples(),
+      @equal.gsym(thm_store.get("INT_DIVIDES_ANTISYM_ABS")),
+      thm_store.get("INT_DIVIDES_ANTISYM_MULTIPLES"),
     ]),
   )
-  let t118 = @simp.once_rewrite_tac(@list.List([@equal.gsym(int_abs_lcm())]))
+  let t118 = @simp.once_rewrite_tac(@list.List([@equal.gsym(thm_store.get("INT_ABS_LCM"))]))
   let t121 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t118),
@@ -1900,26 +1450,20 @@ fn step_79() -> Unit raise {
 }
 
 ///|
-/// `INT_LCM_EQ`
-pub fn int_lcm_eq() -> @kernel.Thm {
-  thm_store.get("INT_LCM_EQ")
-}
-
-///|
 /// INT_LCM_REFL
 fn step_80() -> Unit raise {
   let t123 = @simp.asm_simp_tac(
-    @list.List([@int.int_div_mul(), @int.int_abs_zero()]),
+    @list.List([@int.thm("INT_DIV_MUL"), @int.thm("INT_ABS_ZERO")]),
   )
   let t122 = @simp.asm_rewrite_tac(
-    @list.List([@int.int_abs_num(), @int.int_abs_mul()]),
+    @list.List([@int.thm("INT_ABS_NUM"), @int.thm("INT_ABS_MUL")]),
   )
   let t124 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.then_tac(
           @simp.rewrite_tac(
-            @list.List([@int.int_lcm(), int_gcd_refl(), @int.int_entire()]),
+            @list.List([@int.thm("int_lcm"), thm_store.get("INT_GCD_REFL"), @int.thm("INT_ENTIRE")]),
           ),
           @tactics.gen_tac,
         ),
@@ -1935,16 +1479,10 @@ fn step_80() -> Unit raise {
 }
 
 ///|
-/// `INT_LCM_REFL`
-pub fn int_lcm_refl() -> @kernel.Thm {
-  thm_store.get("INT_LCM_REFL")
-}
-
-///|
 /// INT_LCM_SYM
 fn step_81() -> Unit raise {
   let t125 = @simp.rewrite_tac(
-    @list.List([@int.int_lcm(), int_gcd_sym(), @int.int_mul_sym()]),
+    @list.List([@int.thm("int_lcm"), thm_store.get("INT_GCD_SYM"), @int.thm("INT_MUL_SYM")]),
   )
   thm_store.set("INT_LCM_SYM",
     @tactics.prove(@term_syntax.parse_term("∀ m : Int, ∀ n : Int, lcm((m, n)) == lcm((n, m))"), t125),
@@ -1952,23 +1490,17 @@ fn step_81() -> Unit raise {
 }
 
 ///|
-/// `INT_LCM_SYM`
-pub fn int_lcm_sym() -> @kernel.Thm {
-  thm_store.get("INT_LCM_SYM")
-}
-
-///|
 /// INT_LCM_ASSOC
 fn step_82() -> Unit raise {
-  let t129 = @simp.rewrite_tac(@list.List([@theorems.conj_assoc()]))
-  let t128 = @simp.rewrite_tac(@list.List([@int.int_lcm_divides()]))
+  let t129 = @simp.rewrite_tac(@list.List([@theorems.thm("CONJ_ASSOC")]))
+  let t128 = @simp.rewrite_tac(@list.List([@int.thm("INT_LCM_DIVIDES")]))
   let t127 = @simp.rewrite_tac(
     @list.List([
-      @equal.gsym(int_divides_antisym_abs()),
-      int_divides_antisym_multiples(),
+      @equal.gsym(thm_store.get("INT_DIVIDES_ANTISYM_ABS")),
+      thm_store.get("INT_DIVIDES_ANTISYM_MULTIPLES"),
     ]),
   )
-  let t126 = @simp.once_rewrite_tac(@list.List([@equal.gsym(int_abs_lcm())]))
+  let t126 = @simp.once_rewrite_tac(@list.List([@equal.gsym(thm_store.get("INT_ABS_LCM"))]))
   let t130 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -1988,21 +1520,15 @@ fn step_82() -> Unit raise {
 }
 
 ///|
-/// `INT_LCM_ASSOC`
-pub fn int_lcm_assoc() -> @kernel.Thm {
-  thm_store.get("INT_LCM_ASSOC")
-}
-
-///|
 /// INT_LCM_LNEG
 fn step_83() -> Unit raise {
   let t131 = @simp.simp_tac(
     @list.List([
-      @int.int_lcm(),
-      @int.int_mul_lneg(),
-      @int.int_abs_neg(),
-      int_gcd_lneg(),
-      @int.int_neg_eq_0(),
+      @int.thm("int_lcm"),
+      @int.thm("INT_MUL_LNEG"),
+      @int.thm("INT_ABS_NEG"),
+      thm_store.get("INT_GCD_LNEG"),
+      @int.thm("INT_NEG_EQ_0"),
     ]),
   )
   thm_store.set("INT_LCM_LNEG",
@@ -2011,21 +1537,15 @@ fn step_83() -> Unit raise {
 }
 
 ///|
-/// `INT_LCM_LNEG`
-pub fn int_lcm_lneg() -> @kernel.Thm {
-  thm_store.get("INT_LCM_LNEG")
-}
-
-///|
 /// INT_LCM_RNEG
 fn step_84() -> Unit raise {
   let t132 = @simp.simp_tac(
     @list.List([
-      @int.int_lcm(),
-      @int.int_mul_rneg(),
-      @int.int_abs_neg(),
-      int_gcd_rneg(),
-      @int.int_neg_eq_0(),
+      @int.thm("int_lcm"),
+      @int.thm("INT_MUL_RNEG"),
+      @int.thm("INT_ABS_NEG"),
+      thm_store.get("INT_GCD_RNEG"),
+      @int.thm("INT_NEG_EQ_0"),
     ]),
   )
   thm_store.set("INT_LCM_RNEG",
@@ -2034,15 +1554,9 @@ fn step_84() -> Unit raise {
 }
 
 ///|
-/// `INT_LCM_RNEG`
-pub fn int_lcm_rneg() -> @kernel.Thm {
-  thm_store.get("INT_LCM_RNEG")
-}
-
-///|
 /// INT_LCM_NEG
 fn step_85() -> Unit raise {
-  let t133 = @simp.rewrite_tac(@list.List([int_lcm_lneg(), int_lcm_rneg()]))
+  let t133 = @simp.rewrite_tac(@list.List([thm_store.get("INT_LCM_LNEG"), thm_store.get("INT_LCM_RNEG")]))
   thm_store.set("INT_LCM_NEG",
     @tactics.prove(
       @term_syntax.parse_term("(∀ a : Int, ∀ b : Int, lcm((-a, b)) == lcm((a, b))) && (∀ a : Int, ∀ b : Int, lcm((a, -b)) == lcm((a, b)))"),
@@ -2052,17 +1566,11 @@ fn step_85() -> Unit raise {
 }
 
 ///|
-/// `INT_LCM_NEG`
-pub fn int_lcm_neg() -> @kernel.Thm {
-  thm_store.get("INT_LCM_NEG")
-}
-
-///|
 /// INT_LCM_LABS
 fn step_86() -> Unit raise {
-  let t134 = @meson.meson_tac(@list.List([int_lcm_lneg()]))
+  let t134 = @meson.meson_tac(@list.List([thm_store.get("INT_LCM_LNEG")]))
   let t135 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([@int.int_abs_v1()])),
+    @simp.rewrite_tac(@list.List([@int.thm("INT_ABS")])),
     t134,
   )
   thm_store.set("INT_LCM_LABS",
@@ -2071,17 +1579,11 @@ fn step_86() -> Unit raise {
 }
 
 ///|
-/// `INT_LCM_LABS`
-pub fn int_lcm_labs() -> @kernel.Thm {
-  thm_store.get("INT_LCM_LABS")
-}
-
-///|
 /// INT_LCM_RABS
 fn step_87() -> Unit raise {
-  let t136 = @meson.meson_tac(@list.List([int_lcm_rneg()]))
+  let t136 = @meson.meson_tac(@list.List([thm_store.get("INT_LCM_RNEG")]))
   let t137 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([@int.int_abs_v1()])),
+    @simp.rewrite_tac(@list.List([@int.thm("INT_ABS")])),
     t136,
   )
   thm_store.set("INT_LCM_RABS",
@@ -2090,15 +1592,9 @@ fn step_87() -> Unit raise {
 }
 
 ///|
-/// `INT_LCM_RABS`
-pub fn int_lcm_rabs() -> @kernel.Thm {
-  thm_store.get("INT_LCM_RABS")
-}
-
-///|
 /// INT_LCM_ABS
 fn step_88() -> Unit raise {
-  let t138 = @simp.rewrite_tac(@list.List([int_lcm_labs(), int_lcm_rabs()]))
+  let t138 = @simp.rewrite_tac(@list.List([thm_store.get("INT_LCM_LABS"), thm_store.get("INT_LCM_RABS")]))
   thm_store.set("INT_LCM_ABS",
     @tactics.prove(
       @term_syntax.parse_term("(∀ a : Int, ∀ b : Int, lcm((abs(a), b)) == lcm((a, b))) && (∀ a : Int, ∀ b : Int, lcm((a, abs(b))) == lcm((a, b)))"),
@@ -2108,26 +1604,20 @@ fn step_88() -> Unit raise {
 }
 
 ///|
-/// `INT_LCM_ABS`
-pub fn int_lcm_abs() -> @kernel.Thm {
-  thm_store.get("INT_LCM_ABS")
-}
-
-///|
 /// INT_LCM_LMUL
 fn step_89() -> Unit raise {
   let t147 = @simp.rewrite_tac(
-    @list.List([@int.int_abs_mul(), @int.int_mul_ac()]),
+    @list.List([@int.thm("INT_ABS_MUL"), @int.thm("INT_MUL_AC")]),
   )
   let t146 = @simp.rewrite_tac(
     @list.List([
-      int_gcd_lmul(),
-      @int.int_mul_lcm_gcd(),
+      thm_store.get("INT_GCD_LMUL"),
+      @int.thm("INT_MUL_LCM_GCD"),
       @int.int_arith(@term_syntax.parse_term("(x : Int) * (a : Int) * (x * (b : Int)) == x * (x * (a * b))")),
     ]),
   )
   let t145 = @simp.asm_rewrite_tac(
-    @list.List([int_gcd_eq_0(), @int.int_entire(), @int.int_mul_lcm_gcd()]),
+    @list.List([thm_store.get("INT_GCD_EQ_0"), @int.thm("INT_ENTIRE"), @int.thm("INT_MUL_LCM_GCD")]),
   )
   let t144 = @tactics.exists_tac(@term_syntax.parse_term("gcd(((c : Int) * (a : Int), c * (b : Int)))"))
   let t143 = @tactics.match_mp_tac(
@@ -2137,10 +1627,10 @@ fn step_89() -> Unit raise {
   )
   let t142 = @simp.asm_rewrite_tac(
     @list.List([
-      @int.int_mul_lzero(),
-      @int.int_mul_rzero(),
-      @int.int_abs_num(),
-      int_lcm_0(),
+      @int.thm("INT_MUL_LZERO"),
+      @int.thm("INT_MUL_RZERO"),
+      @int.thm("INT_ABS_NUM"),
+      thm_store.get("INT_LCM_0"),
     ]),
   )
   let t139 = @term_syntax.parse_term("(c : Int) == int_of_num(0)")
@@ -2177,17 +1667,11 @@ fn step_89() -> Unit raise {
 }
 
 ///|
-/// `INT_LCM_LMUL`
-pub fn int_lcm_lmul() -> @kernel.Thm {
-  thm_store.get("INT_LCM_LMUL")
-}
-
-///|
 /// INT_LCM_RMUL
 fn step_90() -> Unit raise {
-  let t149 = @simp.rewrite_tac(@list.List([int_lcm_lmul()]))
+  let t149 = @simp.rewrite_tac(@list.List([thm_store.get("INT_LCM_LMUL")]))
   let t150 = @tactics.then_tac(
-    @simp.once_rewrite_tac(@list.List([@int.int_mul_sym()])),
+    @simp.once_rewrite_tac(@list.List([@int.thm("INT_MUL_SYM")])),
     t149,
   )
   thm_store.set("INT_LCM_RMUL",
@@ -2199,20 +1683,14 @@ fn step_90() -> Unit raise {
 }
 
 ///|
-/// `INT_LCM_RMUL`
-pub fn int_lcm_rmul() -> @kernel.Thm {
-  thm_store.get("INT_LCM_RMUL")
-}
-
-///|
 /// INT_COPRIME
 fn step_91() -> Unit raise {
   let t151 = @simp.rewrite_tac(
     @list.List([
-      int_coprime_gcd(),
-      int_gcd_unique(),
-      @int.int_pos(),
-      int_divides_1(),
+      thm_store.get("INT_COPRIME_GCD"),
+      thm_store.get("INT_GCD_UNIQUE"),
+      @int.thm("INT_POS"),
+      thm_store.get("INT_DIVIDES_1"),
     ]),
   )
   thm_store.set("INT_COPRIME",
@@ -2224,16 +1702,10 @@ fn step_91() -> Unit raise {
 }
 
 ///|
-/// `INT_COPRIME`
-pub fn int_coprime() -> @kernel.Thm {
-  thm_store.get("INT_COPRIME")
-}
-
-///|
 /// INT_COPRIME_ALT
 fn step_92() -> Unit raise {
   let t152 = @meson.meson_tac(
-    @list.List([int_divides_1(), int_divides_trans(), int_coprime()]),
+    @list.List([thm_store.get("INT_DIVIDES_1"), thm_store.get("INT_DIVIDES_TRANS"), thm_store.get("INT_COPRIME")]),
   )
   thm_store.set("INT_COPRIME_ALT",
     @tactics.prove(
@@ -2241,12 +1713,6 @@ fn step_92() -> Unit raise {
       t152,
     ),
   )
-}
-
-///|
-/// `INT_COPRIME_ALT`
-pub fn int_coprime_alt() -> @kernel.Thm {
-  thm_store.get("INT_COPRIME_ALT")
 }
 
 ///|
@@ -2261,12 +1727,6 @@ fn step_93() -> Unit raise {
 }
 
 ///|
-/// `INT_COPRIME_SYM`
-pub fn int_coprime_sym() -> @kernel.Thm {
-  thm_store.get("INT_COPRIME_SYM")
-}
-
-///|
 /// INT_COPRIME_DIVPROD
 fn step_94() -> Unit raise {
   thm_store.set("INT_COPRIME_DIVPROD",
@@ -2275,12 +1735,6 @@ fn step_94() -> Unit raise {
       @int.integer_tac,
     ),
   )
-}
-
-///|
-/// `INT_COPRIME_DIVPROD`
-pub fn int_coprime_divprod() -> @kernel.Thm {
-  thm_store.get("INT_COPRIME_DIVPROD")
 }
 
 ///|
@@ -2295,12 +1749,6 @@ fn step_95() -> Unit raise {
 }
 
 ///|
-/// `INT_COPRIME_1`
-pub fn int_coprime_1() -> @kernel.Thm {
-  thm_store.get("INT_COPRIME_1")
-}
-
-///|
 /// INT_GCD_COPRIME
 fn step_96() -> Unit raise {
   thm_store.set("INT_GCD_COPRIME",
@@ -2309,12 +1757,6 @@ fn step_96() -> Unit raise {
       @int.integer_tac,
     ),
   )
-}
-
-///|
-/// `INT_GCD_COPRIME`
-pub fn int_gcd_coprime() -> @kernel.Thm {
-  thm_store.get("INT_GCD_COPRIME")
 }
 
 ///|
@@ -2329,12 +1771,6 @@ fn step_97() -> Unit raise {
 }
 
 ///|
-/// `INT_COPRIME_0`
-pub fn int_coprime_0() -> @kernel.Thm {
-  thm_store.get("INT_COPRIME_0")
-}
-
-///|
 /// INT_COPRIME_MUL
 fn step_98() -> Unit raise {
   thm_store.set("INT_COPRIME_MUL",
@@ -2343,12 +1779,6 @@ fn step_98() -> Unit raise {
       @int.integer_tac,
     ),
   )
-}
-
-///|
-/// `INT_COPRIME_MUL`
-pub fn int_coprime_mul() -> @kernel.Thm {
-  thm_store.get("INT_COPRIME_MUL")
 }
 
 ///|
@@ -2363,12 +1793,6 @@ fn step_99() -> Unit raise {
 }
 
 ///|
-/// `INT_COPRIME_LMUL2`
-pub fn int_coprime_lmul2() -> @kernel.Thm {
-  thm_store.get("INT_COPRIME_LMUL2")
-}
-
-///|
 /// INT_COPRIME_RMUL2
 fn step_100() -> Unit raise {
   thm_store.set("INT_COPRIME_RMUL2",
@@ -2377,12 +1801,6 @@ fn step_100() -> Unit raise {
       @int.integer_tac,
     ),
   )
-}
-
-///|
-/// `INT_COPRIME_RMUL2`
-pub fn int_coprime_rmul2() -> @kernel.Thm {
-  thm_store.get("INT_COPRIME_RMUL2")
 }
 
 ///|
@@ -2397,12 +1815,6 @@ fn step_101() -> Unit raise {
 }
 
 ///|
-/// `INT_COPRIME_LMUL`
-pub fn int_coprime_lmul() -> @kernel.Thm {
-  thm_store.get("INT_COPRIME_LMUL")
-}
-
-///|
 /// INT_COPRIME_RMUL
 fn step_102() -> Unit raise {
   thm_store.set("INT_COPRIME_RMUL",
@@ -2411,12 +1823,6 @@ fn step_102() -> Unit raise {
       @int.integer_tac,
     ),
   )
-}
-
-///|
-/// `INT_COPRIME_RMUL`
-pub fn int_coprime_rmul() -> @kernel.Thm {
-  thm_store.get("INT_COPRIME_RMUL")
 }
 
 ///|
@@ -2431,12 +1837,6 @@ fn step_103() -> Unit raise {
 }
 
 ///|
-/// `INT_COPRIME_REFL`
-pub fn int_coprime_refl() -> @kernel.Thm {
-  thm_store.get("INT_COPRIME_REFL")
-}
-
-///|
 /// INT_COPRIME_PLUS1
 fn step_104() -> Unit raise {
   thm_store.set("INT_COPRIME_PLUS1",
@@ -2445,12 +1845,6 @@ fn step_104() -> Unit raise {
       @int.integer_tac,
     ),
   )
-}
-
-///|
-/// `INT_COPRIME_PLUS1`
-pub fn int_coprime_plus1() -> @kernel.Thm {
-  thm_store.get("INT_COPRIME_PLUS1")
 }
 
 ///|
@@ -2465,21 +1859,15 @@ fn step_105() -> Unit raise {
 }
 
 ///|
-/// `INT_COPRIME_MINUS1`
-pub fn int_coprime_minus1() -> @kernel.Thm {
-  thm_store.get("INT_COPRIME_MINUS1")
-}
-
-///|
 /// INT_COPRIME_RPOW
 fn step_106() -> Unit raise {
   let t154 = @tactics.conv_tac(@class.taut)
   let t153 = @simp.asm_simp_tac(
     @list.List([
-      @int.int_pow_v1(),
-      int_coprime_1(),
-      int_coprime_rmul(),
-      @nums.not_suc(),
+      @int.thm("INT_POW"),
+      thm_store.get("INT_COPRIME_1"),
+      thm_store.get("INT_COPRIME_RMUL"),
+      @nums.thm("NOT_SUC"),
     ]),
   )
   let t155 = @tactics.then_tac(
@@ -2501,17 +1889,11 @@ fn step_106() -> Unit raise {
 }
 
 ///|
-/// `INT_COPRIME_RPOW`
-pub fn int_coprime_rpow() -> @kernel.Thm {
-  thm_store.get("INT_COPRIME_RPOW")
-}
-
-///|
 /// INT_COPRIME_LPOW
 fn step_107() -> Unit raise {
-  let t156 = @simp.rewrite_tac(@list.List([int_coprime_rpow()]))
+  let t156 = @simp.rewrite_tac(@list.List([thm_store.get("INT_COPRIME_RPOW")]))
   let t157 = @tactics.then_tac(
-    @simp.once_rewrite_tac(@list.List([int_coprime_sym()])),
+    @simp.once_rewrite_tac(@list.List([thm_store.get("INT_COPRIME_SYM")])),
     t156,
   )
   thm_store.set("INT_COPRIME_LPOW",
@@ -2523,16 +1905,10 @@ fn step_107() -> Unit raise {
 }
 
 ///|
-/// `INT_COPRIME_LPOW`
-pub fn int_coprime_lpow() -> @kernel.Thm {
-  thm_store.get("INT_COPRIME_LPOW")
-}
-
-///|
 /// INT_COPRIME_POW2
 fn step_108() -> Unit raise {
   let t158 = @simp.rewrite_tac(
-    @list.List([int_coprime_rpow(), int_coprime_lpow(), @theorems.disj_aci()]),
+    @list.List([thm_store.get("INT_COPRIME_RPOW"), thm_store.get("INT_COPRIME_LPOW"), @theorems.thm("DISJ_ACI")]),
   )
   thm_store.set("INT_COPRIME_POW2",
     @tactics.prove(
@@ -2543,15 +1919,9 @@ fn step_108() -> Unit raise {
 }
 
 ///|
-/// `INT_COPRIME_POW2`
-pub fn int_coprime_pow2() -> @kernel.Thm {
-  thm_store.get("INT_COPRIME_POW2")
-}
-
-///|
 /// INT_COPRIME_POW
 fn step_109() -> Unit raise {
-  let t159 = @simp.simp_tac(@list.List([int_coprime_rpow()]))
+  let t159 = @simp.simp_tac(@list.List([thm_store.get("INT_COPRIME_RPOW")]))
   thm_store.set("INT_COPRIME_POW",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ a : Int, ∀ d : Int, coprime((d, a)) → coprime((d, pow(a, n)))"),
@@ -2561,16 +1931,10 @@ fn step_109() -> Unit raise {
 }
 
 ///|
-/// `INT_COPRIME_POW`
-pub fn int_coprime_pow() -> @kernel.Thm {
-  thm_store.get("INT_COPRIME_POW")
-}
-
-///|
 /// INT_COPRIME_POW_IMP
 fn step_110() -> Unit raise {
   let t160 = @meson.meson_tac(
-    @list.List([int_coprime_pow(), int_coprime_sym()]),
+    @list.List([thm_store.get("INT_COPRIME_POW"), thm_store.get("INT_COPRIME_SYM")]),
   )
   thm_store.set("INT_COPRIME_POW_IMP",
     @tactics.prove(
@@ -2581,23 +1945,17 @@ fn step_110() -> Unit raise {
 }
 
 ///|
-/// `INT_COPRIME_POW_IMP`
-pub fn int_coprime_pow_imp() -> @kernel.Thm {
-  thm_store.get("INT_COPRIME_POW_IMP")
-}
-
-///|
 /// INT_GCD_POW
 fn step_111() -> Unit raise {
   let t168 = @simp.asm_simp_tac(
     @list.List([
-      @bool.eq_imp_rule(@bool.spec_all(int_coprime_gcd())).0,
-      int_coprime_pow2(),
-      @int.int_pow_one(),
+      @bool.eq_imp_rule(@bool.spec_all(thm_store.get("INT_COPRIME_GCD"))).0,
+      thm_store.get("INT_COPRIME_POW2"),
+      @int.thm("INT_POW_ONE"),
     ]),
   )
   let t167 = @simp.rewrite_tac(
-    @list.List([@int.int_pow_mul(), int_gcd_rmul(), @int.int_abs_pow()]),
+    @list.List([@int.thm("INT_POW_MUL"), thm_store.get("INT_GCD_RMUL"), @int.thm("INT_ABS_POW")]),
   )
   let t166 = @simp.once_asm_rewrite_tac(@list.List([]))
   let t164 = @term_syntax.parse_term("(b' : Int)")
@@ -2605,12 +1963,12 @@ fn step_111() -> Unit raise {
     @tactics.x_gen_tac,
     @list.List([@term_syntax.parse_term("(a' : Int)"), t164]),
   )
-  let t163 = @simp.rewrite_tac(@list.List([@theorems.left_imp_exists_thm()]))
+  let t163 = @simp.rewrite_tac(@list.List([@theorems.thm("LEFT_IMP_EXISTS_THM")]))
   let t161 = @term_syntax.parse_term("(b : Int)")
   let t162 = @tactics.mp_tac(
     @bool.specl(
       @list.List([@term_syntax.parse_term("(a : Int)"), t161]),
-      int_gcd_coprime_exists(),
+      thm_store.get("INT_GCD_COPRIME_EXISTS"),
     ),
   )
   let t169 = @tactics.then_tac(
@@ -2641,22 +1999,16 @@ fn step_111() -> Unit raise {
 }
 
 ///|
-/// `INT_GCD_POW`
-pub fn int_gcd_pow() -> @kernel.Thm {
-  thm_store.get("INT_GCD_POW")
-}
-
-///|
 /// INT_LCM_POW
 fn step_112() -> Unit raise {
   let t179 = @simp.rewrite_tac(
-    @list.List([@int.int_mul_lcm_gcd(), @int.int_abs_pow()]),
+    @list.List([@int.thm("INT_MUL_LCM_GCD"), @int.thm("INT_ABS_POW")]),
   )
   let t178 = @simp.rewrite_tac(
-    @list.List([int_gcd_pow(), @equal.gsym(@int.int_pow_mul())]),
+    @list.List([thm_store.get("INT_GCD_POW"), @equal.gsym(@int.thm("INT_POW_MUL"))]),
   )
   let t177 = @simp.asm_rewrite_tac(
-    @list.List([int_gcd_eq_0(), @int.int_pow_eq_0(), @int.int_mul_lcm_gcd()]),
+    @list.List([thm_store.get("INT_GCD_EQ_0"), @int.thm("INT_POW_EQ_0"), @int.thm("INT_MUL_LCM_GCD")]),
   )
   let t176 = @tactics.exists_tac(
     @term_syntax.parse_term("gcd((pow((a : Int), (n : Num)), pow((b : Int), n)))"),
@@ -2667,7 +2019,7 @@ fn step_112() -> Unit raise {
     ),
   )
   let t174 = @simp.asm_rewrite_tac(
-    @list.List([@int.int_pow_zero(), int_lcm_0()]),
+    @list.List([@int.thm("INT_POW_ZERO"), thm_store.get("INT_LCM_0")]),
   )
   let t172 = @term_syntax.parse_term("(b : Int) == int_of_num(0)")
   let t173 = @tactics.map_every(
@@ -2676,10 +2028,10 @@ fn step_112() -> Unit raise {
   )
   let t171 = @simp.asm_rewrite_tac(
     @list.List([
-      @int.int_pow_v1(),
-      int_lcm_1(),
-      @int.int_pow_one(),
-      @int.int_abs_num(),
+      @int.thm("INT_POW"),
+      thm_store.get("INT_LCM_1"),
+      @int.thm("INT_POW_ONE"),
+      @int.thm("INT_ABS_NUM"),
     ]),
   )
   let t170 = @class.asm_cases_tac(@term_syntax.parse_term("(n : Num) == 0"))
@@ -2717,19 +2069,13 @@ fn step_112() -> Unit raise {
 }
 
 ///|
-/// `INT_LCM_POW`
-pub fn int_lcm_pow() -> @kernel.Thm {
-  thm_store.get("INT_LCM_POW")
-}
-
-///|
 /// INT_DIVISION_DECOMP
 fn step_113() -> Unit raise {
-  let t189 = @meson.meson_tac(@list.List([int_divides_refl()]))
-  let t188 = @simp.rewrite_tac(@list.List([@int.int_mul_lzero()]))
+  let t189 = @meson.meson_tac(@list.List([thm_store.get("INT_DIVIDES_REFL")]))
+  let t188 = @simp.rewrite_tac(@list.List([@int.thm("INT_MUL_LZERO")]))
   let t187 = @list.List([
     @simp.simp_tac(
-      @list.List([int_gcd_eq_0(), int_gcd_0(), @int.int_abs_num()]),
+      @list.List([thm_store.get("INT_GCD_EQ_0"), thm_store.get("INT_GCD_0"), @int.thm("INT_ABS_NUM")]),
     ),
     @int.integer_tac,
   ])
@@ -2808,12 +2154,6 @@ fn step_113() -> Unit raise {
 }
 
 ///|
-/// `INT_DIVISION_DECOMP`
-pub fn int_division_decomp() -> @kernel.Thm {
-  thm_store.get("INT_DIVISION_DECOMP")
-}
-
-///|
 /// INT_DIVIDES_MUL
 fn step_114() -> Unit raise {
   thm_store.set("INT_DIVIDES_MUL",
@@ -2822,12 +2162,6 @@ fn step_114() -> Unit raise {
       @int.integer_tac,
     ),
   )
-}
-
-///|
-/// `INT_DIVIDES_MUL`
-pub fn int_divides_mul() -> @kernel.Thm {
-  thm_store.get("INT_DIVIDES_MUL")
 }
 
 ///|
@@ -2842,12 +2176,6 @@ fn step_115() -> Unit raise {
 }
 
 ///|
-/// `INT_CHINESE_REMAINDER`
-pub fn int_chinese_remainder() -> @kernel.Thm {
-  thm_store.get("INT_CHINESE_REMAINDER")
-}
-
-///|
 /// INT_CHINESE_REMAINDER_USUAL
 fn step_116() -> Unit raise {
   thm_store.set("INT_CHINESE_REMAINDER_USUAL",
@@ -2856,12 +2184,6 @@ fn step_116() -> Unit raise {
       @int.integer_tac,
     ),
   )
-}
-
-///|
-/// `INT_CHINESE_REMAINDER_USUAL`
-pub fn int_chinese_remainder_usual() -> @kernel.Thm {
-  thm_store.get("INT_CHINESE_REMAINDER_USUAL")
 }
 
 ///|
@@ -2876,12 +2198,6 @@ fn step_117() -> Unit raise {
 }
 
 ///|
-/// `INT_COPRIME_DIVISORS`
-pub fn int_coprime_divisors() -> @kernel.Thm {
-  thm_store.get("INT_COPRIME_DIVISORS")
-}
-
-///|
 /// INT_COPRIME_LNEG
 fn step_118() -> Unit raise {
   thm_store.set("INT_COPRIME_LNEG",
@@ -2890,12 +2206,6 @@ fn step_118() -> Unit raise {
       @int.integer_tac,
     ),
   )
-}
-
-///|
-/// `INT_COPRIME_LNEG`
-pub fn int_coprime_lneg() -> @kernel.Thm {
-  thm_store.get("INT_COPRIME_LNEG")
 }
 
 ///|
@@ -2910,12 +2220,6 @@ fn step_119() -> Unit raise {
 }
 
 ///|
-/// `INT_COPRIME_RNEG`
-pub fn int_coprime_rneg() -> @kernel.Thm {
-  thm_store.get("INT_COPRIME_RNEG")
-}
-
-///|
 /// INT_COPRIME_NEG
 fn step_120() -> Unit raise {
   thm_store.set("INT_COPRIME_NEG",
@@ -2927,17 +2231,11 @@ fn step_120() -> Unit raise {
 }
 
 ///|
-/// `INT_COPRIME_NEG`
-pub fn int_coprime_neg() -> @kernel.Thm {
-  thm_store.get("INT_COPRIME_NEG")
-}
-
-///|
 /// INT_COPRIME_LABS
 fn step_121() -> Unit raise {
-  let t191 = @meson.meson_tac(@list.List([int_coprime_lneg()]))
+  let t191 = @meson.meson_tac(@list.List([thm_store.get("INT_COPRIME_LNEG")]))
   let t192 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([@int.int_abs_v1()])),
+    @simp.rewrite_tac(@list.List([@int.thm("INT_ABS")])),
     t191,
   )
   thm_store.set("INT_COPRIME_LABS",
@@ -2949,17 +2247,11 @@ fn step_121() -> Unit raise {
 }
 
 ///|
-/// `INT_COPRIME_LABS`
-pub fn int_coprime_labs() -> @kernel.Thm {
-  thm_store.get("INT_COPRIME_LABS")
-}
-
-///|
 /// INT_COPRIME_RABS
 fn step_122() -> Unit raise {
-  let t193 = @meson.meson_tac(@list.List([int_coprime_rneg()]))
+  let t193 = @meson.meson_tac(@list.List([thm_store.get("INT_COPRIME_RNEG")]))
   let t194 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([@int.int_abs_v1()])),
+    @simp.rewrite_tac(@list.List([@int.thm("INT_ABS")])),
     t193,
   )
   thm_store.set("INT_COPRIME_RABS",
@@ -2971,16 +2263,10 @@ fn step_122() -> Unit raise {
 }
 
 ///|
-/// `INT_COPRIME_RABS`
-pub fn int_coprime_rabs() -> @kernel.Thm {
-  thm_store.get("INT_COPRIME_RABS")
-}
-
-///|
 /// INT_COPRIME_ABS
 fn step_123() -> Unit raise {
   let t195 = @simp.rewrite_tac(
-    @list.List([int_coprime_labs(), int_coprime_rabs()]),
+    @list.List([thm_store.get("INT_COPRIME_LABS"), thm_store.get("INT_COPRIME_RABS")]),
   )
   thm_store.set("INT_COPRIME_ABS",
     @tactics.prove(
@@ -2988,12 +2274,6 @@ fn step_123() -> Unit raise {
       t195,
     ),
   )
-}
-
-///|
-/// `INT_COPRIME_ABS`
-pub fn int_coprime_abs() -> @kernel.Thm {
-  thm_store.get("INT_COPRIME_ABS")
 }
 
 ///|
@@ -3008,12 +2288,6 @@ fn step_124() -> Unit raise {
 }
 
 ///|
-/// `INT_CONG_MOD_0`
-pub fn int_cong_mod_0() -> @kernel.Thm {
-  thm_store.get("INT_CONG_MOD_0")
-}
-
-///|
 /// INT_CONG_MOD_1
 fn step_125() -> Unit raise {
   thm_store.set("INT_CONG_MOD_1",
@@ -3022,12 +2296,6 @@ fn step_125() -> Unit raise {
       @int.integer_tac,
     ),
   )
-}
-
-///|
-/// `INT_CONG_MOD_1`
-pub fn int_cong_mod_1() -> @kernel.Thm {
-  thm_store.get("INT_CONG_MOD_1")
 }
 
 ///|
@@ -3042,16 +2310,10 @@ fn step_126() -> Unit raise {
 }
 
 ///|
-/// `INT_CONG`
-pub fn int_cong() -> @kernel.Thm {
-  thm_store.get("INT_CONG")
-}
-
-///|
 /// INT_CONG_MOD_ABS
 fn step_127() -> Unit raise {
   let t196 = @simp.rewrite_tac(
-    @list.List([int_cong(), @int.int_divides_labs()]),
+    @list.List([thm_store.get("INT_CONG"), @int.thm("INT_DIVIDES_LABS")]),
   )
   thm_store.set("INT_CONG_MOD_ABS",
     @tactics.prove(
@@ -3059,12 +2321,6 @@ fn step_127() -> Unit raise {
       t196,
     ),
   )
-}
-
-///|
-/// `INT_CONG_MOD_ABS`
-pub fn int_cong_mod_abs() -> @kernel.Thm {
-  thm_store.get("INT_CONG_MOD_ABS")
 }
 
 ///|
@@ -3079,12 +2335,6 @@ fn step_128() -> Unit raise {
 }
 
 ///|
-/// `INT_CONG_MUL_LCANCEL`
-pub fn int_cong_mul_lcancel() -> @kernel.Thm {
-  thm_store.get("INT_CONG_MUL_LCANCEL")
-}
-
-///|
 /// INT_CONG_MUL_RCANCEL
 fn step_129() -> Unit raise {
   thm_store.set("INT_CONG_MUL_RCANCEL",
@@ -3093,12 +2343,6 @@ fn step_129() -> Unit raise {
       @int.integer_tac,
     ),
   )
-}
-
-///|
-/// `INT_CONG_MUL_RCANCEL`
-pub fn int_cong_mul_rcancel() -> @kernel.Thm {
-  thm_store.get("INT_CONG_MUL_RCANCEL")
 }
 
 ///|
@@ -3112,12 +2356,6 @@ fn step_130() -> Unit raise {
 }
 
 ///|
-/// `INT_CONG_MULT_LCANCEL_ALL`
-pub fn int_cong_mult_lcancel_all() -> @kernel.Thm {
-  thm_store.get("INT_CONG_MULT_LCANCEL_ALL")
-}
-
-///|
 /// INT_CONG_LMUL
 fn step_131() -> Unit raise {
   thm_store.set("INT_CONG_LMUL",
@@ -3128,12 +2366,6 @@ fn step_131() -> Unit raise {
 }
 
 ///|
-/// `INT_CONG_LMUL`
-pub fn int_cong_lmul() -> @kernel.Thm {
-  thm_store.get("INT_CONG_LMUL")
-}
-
-///|
 /// INT_CONG_RMUL
 fn step_132() -> Unit raise {
   thm_store.set("INT_CONG_RMUL",
@@ -3141,12 +2373,6 @@ fn step_132() -> Unit raise {
       @term_syntax.parse_term("∀ x : Int, ∀ y : Int, ∀ a : Int, ∀ n : Int, op_eq_eq(x, y, mod(n)) → op_eq_eq(x * a, y * a, mod(n))"),
     ),
   )
-}
-
-///|
-/// `INT_CONG_RMUL`
-pub fn int_cong_rmul() -> @kernel.Thm {
-  thm_store.get("INT_CONG_RMUL")
 }
 
 ///|
@@ -3161,12 +2387,6 @@ fn step_133() -> Unit raise {
 }
 
 ///|
-/// `INT_CONG_REFL`
-pub fn int_cong_refl() -> @kernel.Thm {
-  thm_store.get("INT_CONG_REFL")
-}
-
-///|
 /// INT_EQ_IMP_CONG
 fn step_134() -> Unit raise {
   thm_store.set("INT_EQ_IMP_CONG",
@@ -3175,12 +2395,6 @@ fn step_134() -> Unit raise {
       @int.integer_tac,
     ),
   )
-}
-
-///|
-/// `INT_EQ_IMP_CONG`
-pub fn int_eq_imp_cong() -> @kernel.Thm {
-  thm_store.get("INT_EQ_IMP_CONG")
 }
 
 ///|
@@ -3195,12 +2409,6 @@ fn step_135() -> Unit raise {
 }
 
 ///|
-/// `INT_CONG_SYM`
-pub fn int_cong_sym() -> @kernel.Thm {
-  thm_store.get("INT_CONG_SYM")
-}
-
-///|
 /// INT_CONG_TRANS
 fn step_136() -> Unit raise {
   thm_store.set("INT_CONG_TRANS",
@@ -3209,12 +2417,6 @@ fn step_136() -> Unit raise {
       @int.integer_tac,
     ),
   )
-}
-
-///|
-/// `INT_CONG_TRANS`
-pub fn int_cong_trans() -> @kernel.Thm {
-  thm_store.get("INT_CONG_TRANS")
 }
 
 ///|
@@ -3229,12 +2431,6 @@ fn step_137() -> Unit raise {
 }
 
 ///|
-/// `INT_CONG_ADD`
-pub fn int_cong_add() -> @kernel.Thm {
-  thm_store.get("INT_CONG_ADD")
-}
-
-///|
 /// INT_CONG_SUB
 fn step_138() -> Unit raise {
   thm_store.set("INT_CONG_SUB",
@@ -3243,12 +2439,6 @@ fn step_138() -> Unit raise {
       @int.integer_tac,
     ),
   )
-}
-
-///|
-/// `INT_CONG_SUB`
-pub fn int_cong_sub() -> @kernel.Thm {
-  thm_store.get("INT_CONG_SUB")
 }
 
 ///|
@@ -3263,16 +2453,10 @@ fn step_139() -> Unit raise {
 }
 
 ///|
-/// `INT_CONG_MUL`
-pub fn int_cong_mul() -> @kernel.Thm {
-  thm_store.get("INT_CONG_MUL")
-}
-
-///|
 /// INT_CONG_POW
 fn step_140() -> Unit raise {
   let t197 = @simp.asm_simp_tac(
-    @list.List([int_cong_mul(), @int.int_pow_v1(), int_cong_refl()]),
+    @list.List([thm_store.get("INT_CONG_MUL"), @int.thm("INT_POW"), thm_store.get("INT_CONG_REFL")]),
   )
   let t198 = @tactics.then_tac(
     @tactics.then_tac(@tactics.gen_tac, @nums.induct_tac),
@@ -3287,15 +2471,9 @@ fn step_140() -> Unit raise {
 }
 
 ///|
-/// `INT_CONG_POW`
-pub fn int_cong_pow() -> @kernel.Thm {
-  thm_store.get("INT_CONG_POW")
-}
-
-///|
 /// INT_CONG_MUL_1
 fn step_141() -> Unit raise {
-  let t199 = @meson.meson_tac(@list.List([int_cong_mul(), @int.int_mul_lid()]))
+  let t199 = @meson.meson_tac(@list.List([thm_store.get("INT_CONG_MUL"), @int.thm("INT_MUL_LID")]))
   thm_store.set("INT_CONG_MUL_1",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Int, ∀ x : Int, ∀ y : Int, op_eq_eq(x, int_of_num(1), mod(n)) && op_eq_eq(y, int_of_num(1), mod(n)) → op_eq_eq(x * y, int_of_num(1), mod(n))"),
@@ -3305,27 +2483,15 @@ fn step_141() -> Unit raise {
 }
 
 ///|
-/// `INT_CONG_MUL_1`
-pub fn int_cong_mul_1() -> @kernel.Thm {
-  thm_store.get("INT_CONG_MUL_1")
-}
-
-///|
 /// INT_CONG_POW_1
 fn step_142() -> Unit raise {
-  let t200 = @meson.meson_tac(@list.List([int_cong_pow(), @int.int_pow_one()]))
+  let t200 = @meson.meson_tac(@list.List([thm_store.get("INT_CONG_POW"), @int.thm("INT_POW_ONE")]))
   thm_store.set("INT_CONG_POW_1",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Int, ∀ k : Num, ∀ n : Int, op_eq_eq(a, int_of_num(1), mod(n)) → op_eq_eq(pow(a, k), int_of_num(1), mod(n))"),
       t200,
     ),
   )
-}
-
-///|
-/// `INT_CONG_POW_1`
-pub fn int_cong_pow_1() -> @kernel.Thm {
-  thm_store.get("INT_CONG_POW_1")
 }
 
 ///|
@@ -3340,12 +2506,6 @@ fn step_143() -> Unit raise {
 }
 
 ///|
-/// `INT_CONG_MUL_LCANCEL_EQ`
-pub fn int_cong_mul_lcancel_eq() -> @kernel.Thm {
-  thm_store.get("INT_CONG_MUL_LCANCEL_EQ")
-}
-
-///|
 /// INT_CONG_MUL_RCANCEL_EQ
 fn step_144() -> Unit raise {
   thm_store.set("INT_CONG_MUL_RCANCEL_EQ",
@@ -3354,12 +2514,6 @@ fn step_144() -> Unit raise {
       @int.integer_tac,
     ),
   )
-}
-
-///|
-/// `INT_CONG_MUL_RCANCEL_EQ`
-pub fn int_cong_mul_rcancel_eq() -> @kernel.Thm {
-  thm_store.get("INT_CONG_MUL_RCANCEL_EQ")
 }
 
 ///|
@@ -3374,12 +2528,6 @@ fn step_145() -> Unit raise {
 }
 
 ///|
-/// `INT_CONG_ADD_LCANCEL_EQ`
-pub fn int_cong_add_lcancel_eq() -> @kernel.Thm {
-  thm_store.get("INT_CONG_ADD_LCANCEL_EQ")
-}
-
-///|
 /// INT_CONG_ADD_RCANCEL_EQ
 fn step_146() -> Unit raise {
   thm_store.set("INT_CONG_ADD_RCANCEL_EQ",
@@ -3388,12 +2536,6 @@ fn step_146() -> Unit raise {
       @int.integer_tac,
     ),
   )
-}
-
-///|
-/// `INT_CONG_ADD_RCANCEL_EQ`
-pub fn int_cong_add_rcancel_eq() -> @kernel.Thm {
-  thm_store.get("INT_CONG_ADD_RCANCEL_EQ")
 }
 
 ///|
@@ -3408,12 +2550,6 @@ fn step_147() -> Unit raise {
 }
 
 ///|
-/// `INT_CONG_ADD_RCANCEL`
-pub fn int_cong_add_rcancel() -> @kernel.Thm {
-  thm_store.get("INT_CONG_ADD_RCANCEL")
-}
-
-///|
 /// INT_CONG_ADD_LCANCEL
 fn step_148() -> Unit raise {
   thm_store.set("INT_CONG_ADD_LCANCEL",
@@ -3422,12 +2558,6 @@ fn step_148() -> Unit raise {
       @int.integer_tac,
     ),
   )
-}
-
-///|
-/// `INT_CONG_ADD_LCANCEL`
-pub fn int_cong_add_lcancel() -> @kernel.Thm {
-  thm_store.get("INT_CONG_ADD_LCANCEL")
 }
 
 ///|
@@ -3442,12 +2572,6 @@ fn step_149() -> Unit raise {
 }
 
 ///|
-/// `INT_CONG_ADD_LCANCEL_EQ_0`
-pub fn int_cong_add_lcancel_eq_0() -> @kernel.Thm {
-  thm_store.get("INT_CONG_ADD_LCANCEL_EQ_0")
-}
-
-///|
 /// INT_CONG_ADD_RCANCEL_EQ_0
 fn step_150() -> Unit raise {
   thm_store.set("INT_CONG_ADD_RCANCEL_EQ_0",
@@ -3456,12 +2580,6 @@ fn step_150() -> Unit raise {
       @int.integer_tac,
     ),
   )
-}
-
-///|
-/// `INT_CONG_ADD_RCANCEL_EQ_0`
-pub fn int_cong_add_rcancel_eq_0() -> @kernel.Thm {
-  thm_store.get("INT_CONG_ADD_RCANCEL_EQ_0")
 }
 
 ///|
@@ -3476,12 +2594,6 @@ fn step_151() -> Unit raise {
 }
 
 ///|
-/// `INT_CONG_INT_DIVIDES_MODULUS`
-pub fn int_cong_int_divides_modulus() -> @kernel.Thm {
-  thm_store.get("INT_CONG_INT_DIVIDES_MODULUS")
-}
-
-///|
 /// INT_CONG_0_DIVIDES
 fn step_152() -> Unit raise {
   thm_store.set("INT_CONG_0_DIVIDES",
@@ -3490,12 +2602,6 @@ fn step_152() -> Unit raise {
       @int.integer_tac,
     ),
   )
-}
-
-///|
-/// `INT_CONG_0_DIVIDES`
-pub fn int_cong_0_divides() -> @kernel.Thm {
-  thm_store.get("INT_CONG_0_DIVIDES")
 }
 
 ///|
@@ -3510,12 +2616,6 @@ fn step_153() -> Unit raise {
 }
 
 ///|
-/// `INT_CONG_1_DIVIDES`
-pub fn int_cong_1_divides() -> @kernel.Thm {
-  thm_store.get("INT_CONG_1_DIVIDES")
-}
-
-///|
 /// INT_CONG_DIVIDES
 fn step_154() -> Unit raise {
   thm_store.set("INT_CONG_DIVIDES",
@@ -3524,12 +2624,6 @@ fn step_154() -> Unit raise {
       @int.integer_tac,
     ),
   )
-}
-
-///|
-/// `INT_CONG_DIVIDES`
-pub fn int_cong_divides() -> @kernel.Thm {
-  thm_store.get("INT_CONG_DIVIDES")
 }
 
 ///|
@@ -3544,16 +2638,10 @@ fn step_155() -> Unit raise {
 }
 
 ///|
-/// `INT_CONG_COPRIME`
-pub fn int_cong_coprime() -> @kernel.Thm {
-  thm_store.get("INT_CONG_COPRIME")
-}
-
-///|
 /// INT_COPRIME_RREM
 fn step_156() -> Unit raise {
   let t201 = @meson.meson_tac(
-    @list.List([int_cong_coprime(), @int.int_cong_rrem(), int_cong_refl()]),
+    @list.List([thm_store.get("INT_CONG_COPRIME"), @int.thm("INT_CONG_RREM"), thm_store.get("INT_CONG_REFL")]),
   )
   thm_store.set("INT_COPRIME_RREM",
     @tactics.prove(
@@ -3564,16 +2652,10 @@ fn step_156() -> Unit raise {
 }
 
 ///|
-/// `INT_COPRIME_RREM`
-pub fn int_coprime_rrem() -> @kernel.Thm {
-  thm_store.get("INT_COPRIME_RREM")
-}
-
-///|
 /// INT_COPRIME_LREM
 fn step_157() -> Unit raise {
   let t202 = @meson.meson_tac(
-    @list.List([int_coprime_rrem(), int_coprime_sym()]),
+    @list.List([thm_store.get("INT_COPRIME_RREM"), thm_store.get("INT_COPRIME_SYM")]),
   )
   thm_store.set("INT_COPRIME_LREM",
     @tactics.prove(
@@ -3584,16 +2666,10 @@ fn step_157() -> Unit raise {
 }
 
 ///|
-/// `INT_COPRIME_LREM`
-pub fn int_coprime_lrem() -> @kernel.Thm {
-  thm_store.get("INT_COPRIME_LREM")
-}
-
-///|
 /// INT_CONG_GCD_RIGHT
 fn step_158() -> Unit raise {
   let t203 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([int_gcd_unique(), int_gcd_pos()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("INT_GCD_UNIQUE"), thm_store.get("INT_GCD_POS")])),
     @int.integer_tac,
   )
   thm_store.set("INT_CONG_GCD_RIGHT",
@@ -3605,16 +2681,10 @@ fn step_158() -> Unit raise {
 }
 
 ///|
-/// `INT_CONG_GCD_RIGHT`
-pub fn int_cong_gcd_right() -> @kernel.Thm {
-  thm_store.get("INT_CONG_GCD_RIGHT")
-}
-
-///|
 /// INT_CONG_GCD_LEFT
 fn step_159() -> Unit raise {
   let t204 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([int_gcd_unique(), int_gcd_pos()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("INT_GCD_UNIQUE"), thm_store.get("INT_GCD_POS")])),
     @int.integer_tac,
   )
   thm_store.set("INT_CONG_GCD_LEFT",
@@ -3623,12 +2693,6 @@ fn step_159() -> Unit raise {
       t204,
     ),
   )
-}
-
-///|
-/// `INT_CONG_GCD_LEFT`
-pub fn int_cong_gcd_left() -> @kernel.Thm {
-  thm_store.get("INT_CONG_GCD_LEFT")
 }
 
 ///|
@@ -3643,12 +2707,6 @@ fn step_160() -> Unit raise {
 }
 
 ///|
-/// `INT_CONG_TO_1`
-pub fn int_cong_to_1() -> @kernel.Thm {
-  thm_store.get("INT_CONG_TO_1")
-}
-
-///|
 /// INT_CONG_SOLVE
 fn step_161() -> Unit raise {
   thm_store.set("INT_CONG_SOLVE",
@@ -3657,12 +2715,6 @@ fn step_161() -> Unit raise {
       @int.integer_tac,
     ),
   )
-}
-
-///|
-/// `INT_CONG_SOLVE`
-pub fn int_cong_solve() -> @kernel.Thm {
-  thm_store.get("INT_CONG_SOLVE")
 }
 
 ///|
@@ -3677,12 +2729,6 @@ fn step_162() -> Unit raise {
 }
 
 ///|
-/// `INT_CONG_SOLVE_EQ`
-pub fn int_cong_solve_eq() -> @kernel.Thm {
-  thm_store.get("INT_CONG_SOLVE_EQ")
-}
-
-///|
 /// INT_CONG_SOLVE_UNIQUE
 fn step_163() -> Unit raise {
   thm_store.set("INT_CONG_SOLVE_UNIQUE",
@@ -3691,12 +2737,6 @@ fn step_163() -> Unit raise {
       @int.integer_tac,
     ),
   )
-}
-
-///|
-/// `INT_CONG_SOLVE_UNIQUE`
-pub fn int_cong_solve_unique() -> @kernel.Thm {
-  thm_store.get("INT_CONG_SOLVE_UNIQUE")
 }
 
 ///|
@@ -3711,12 +2751,6 @@ fn step_164() -> Unit raise {
 }
 
 ///|
-/// `INT_CONG_CHINESE`
-pub fn int_cong_chinese() -> @kernel.Thm {
-  thm_store.get("INT_CONG_CHINESE")
-}
-
-///|
 /// INT_CHINESE_REMAINDER_COPRIME
 fn step_165() -> Unit raise {
   thm_store.set("INT_CHINESE_REMAINDER_COPRIME",
@@ -3725,12 +2759,6 @@ fn step_165() -> Unit raise {
       @int.integer_tac,
     ),
   )
-}
-
-///|
-/// `INT_CHINESE_REMAINDER_COPRIME`
-pub fn int_chinese_remainder_coprime() -> @kernel.Thm {
-  thm_store.get("INT_CHINESE_REMAINDER_COPRIME")
 }
 
 ///|
@@ -3745,12 +2773,6 @@ fn step_166() -> Unit raise {
 }
 
 ///|
-/// `INT_CHINESE_REMAINDER_COPRIME_UNIQUE`
-pub fn int_chinese_remainder_coprime_unique() -> @kernel.Thm {
-  thm_store.get("INT_CHINESE_REMAINDER_COPRIME_UNIQUE")
-}
-
-///|
 /// SOLVABLE_GCD
 fn step_167() -> Unit raise {
   thm_store.set("SOLVABLE_GCD",
@@ -3762,15 +2784,9 @@ fn step_167() -> Unit raise {
 }
 
 ///|
-/// `SOLVABLE_GCD`
-pub fn solvable_gcd() -> @kernel.Thm {
-  thm_store.get("SOLVABLE_GCD")
-}
-
-///|
 /// INT_LINEAR_CONG_POS
 fn step_168() -> Unit raise {
-  let t208 = @simp.rewrite_tac(@list.List([@int.int_divides_rabs()]))
+  let t208 = @simp.rewrite_tac(@list.List([@int.thm("INT_DIVIDES_RABS")]))
   let t209 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.match_mp_tac(
@@ -3782,8 +2798,8 @@ fn step_168() -> Unit raise {
     ),
     @int.integer_tac,
   )
-  let t207 = @tactics.match_mp_tac(@int.int_le_lmul())
-  let t206 = @simp.rewrite_tac(@list.List([@int.int_abs_mul()]))
+  let t207 = @tactics.match_mp_tac(@int.thm("INT_LE_LMUL"))
+  let t206 = @simp.rewrite_tac(@list.List([@int.thm("INT_ABS_MUL")]))
   let t210 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(
@@ -3818,27 +2834,21 @@ fn step_168() -> Unit raise {
 }
 
 ///|
-/// `INT_LINEAR_CONG_POS`
-pub fn int_linear_cong_pos() -> @kernel.Thm {
-  thm_store.get("INT_LINEAR_CONG_POS")
-}
-
-///|
 /// INT_CONG_SOLVE_POS
 fn step_169() -> Unit raise {
   let t214 = @list.List([
     @int.int_arith_tac,
     @meson.asm_meson_tac(
       @list.List([
-        int_linear_cong_pos(),
-        int_cong_solve(),
-        int_cong_trans(),
-        int_cong_sym(),
+        thm_store.get("INT_LINEAR_CONG_POS"),
+        thm_store.get("INT_CONG_SOLVE"),
+        thm_store.get("INT_CONG_TRANS"),
+        thm_store.get("INT_CONG_SYM"),
       ]),
     ),
   ])
   let t213 = @simp.asm_rewrite_tac(
-    @list.List([int_coprime_0(), int_divides_one()]),
+    @list.List([thm_store.get("INT_COPRIME_0"), thm_store.get("INT_DIVIDES_ONE")]),
   )
   let t212 = @class.asm_cases_tac(@term_syntax.parse_term("(n : Int) == int_of_num(0)"))
   let t215 = @tactics.thenl(
@@ -3857,18 +2867,12 @@ fn step_169() -> Unit raise {
 }
 
 ///|
-/// `INT_CONG_SOLVE_POS`
-pub fn int_cong_solve_pos() -> @kernel.Thm {
-  thm_store.get("INT_CONG_SOLVE_POS")
-}
-
-///|
 /// INT_CONG_IMP_EQ
 fn step_170() -> Unit raise {
-  let t238 = @tactics.match_mp_tac(@int.int_le_mul())
-  let t237 = @simp.rewrite_tac(@list.List([@class.de_morgan_thm()]))
+  let t238 = @tactics.match_mp_tac(@int.thm("INT_LE_MUL"))
+  let t237 = @simp.rewrite_tac(@list.List([@class.thm("DE_MORGAN_THM")]))
   let t236 = @simp.once_rewrite_tac(
-    @list.List([@equal.gsym(@class.contrapos_thm())]),
+    @list.List([@equal.gsym(@class.thm("CONTRAPOS_THM"))]),
   )
   let t235 = @simp.rewrite_tac(
     @list.List([
@@ -3878,7 +2882,7 @@ fn step_170() -> Unit raise {
     ]),
   )
   let t234 = @simp.rewrite_tac(
-    @list.List([@int.int_abs_mul(), @int.int_entire()]),
+    @list.List([@int.thm("INT_ABS_MUL"), @int.thm("INT_ENTIRE")]),
   )
   let t231 = @drule.match_mp(
     @int.arith_rule(
@@ -4002,7 +3006,7 @@ fn step_170() -> Unit raise {
     }),
   )
   let t223 = @simp.once_rewrite_tac(
-    @list.List([@int.int_congruent(), @equal.gsym(@int.int_sub_0())]),
+    @list.List([@int.thm("int_congruent"), @equal.gsym(@int.thm("INT_SUB_0"))]),
   )
   let t222 = @tactics.disch_then(
     @tactics.conjuncts_then2(
@@ -4143,16 +3147,10 @@ fn step_170() -> Unit raise {
 }
 
 ///|
-/// `INT_CONG_IMP_EQ`
-pub fn int_cong_imp_eq() -> @kernel.Thm {
-  thm_store.get("INT_CONG_IMP_EQ")
-}
-
-///|
 /// INT_CONG_DIV
 fn step_171() -> Unit raise {
   let t240 = @metis.metis_tac(
-    @list.List([@int.int_cong_div2(), @int.int_div_mul(), @int.int_lt_le()]),
+    @list.List([@int.thm("INT_CONG_DIV2"), @int.thm("INT_DIV_MUL"), @int.thm("INT_LT_LE")]),
   )
   thm_store.set("INT_CONG_DIV",
     @tactics.prove(
@@ -4160,12 +3158,6 @@ fn step_171() -> Unit raise {
       t240,
     ),
   )
-}
-
-///|
-/// `INT_CONG_DIV`
-pub fn int_cong_div() -> @kernel.Thm {
-  thm_store.get("INT_CONG_DIV")
 }
 
 ///|
@@ -4220,9 +3212,9 @@ fn step_172() -> Unit raise {
       }
     }),
   )
-  let t244 = @tactics.match_mp_tac(int_cong_div())
+  let t244 = @tactics.match_mp_tac(thm_store.get("INT_CONG_DIV"))
   let t243 = @simp.asm_rewrite_tac(@list.List([]))
-  let t242 = @simp.asm_simp_tac(@list.List([int_coprime_0(), int_cong_mod_1()]))
+  let t242 = @simp.asm_simp_tac(@list.List([thm_store.get("INT_COPRIME_0"), thm_store.get("INT_CONG_MOD_1")]))
   let t241 = @class.asm_cases_tac(@term_syntax.parse_term("(m : Int) == int_of_num(0)"))
   let t250 = @tactics.then_tac(
     @tactics.then_tac(
@@ -4252,12 +3244,6 @@ fn step_172() -> Unit raise {
 }
 
 ///|
-/// `INT_CONG_DIV_COPRIME`
-pub fn int_cong_div_coprime() -> @kernel.Thm {
-  thm_store.get("INT_CONG_DIV_COPRIME")
-}
-
-///|
 /// INT_CRT_STRONG
 fn step_173() -> Unit raise {
   thm_store.set("INT_CRT_STRONG",
@@ -4266,12 +3252,6 @@ fn step_173() -> Unit raise {
       @int.integer_tac,
     ),
   )
-}
-
-///|
-/// `INT_CRT_STRONG`
-pub fn int_crt_strong() -> @kernel.Thm {
-  thm_store.get("INT_CRT_STRONG")
 }
 
 ///|
@@ -4286,12 +3266,6 @@ fn step_174() -> Unit raise {
 }
 
 ///|
-/// `INT_CRT_STRONG_IFF`
-pub fn int_crt_strong_iff() -> @kernel.Thm {
-  thm_store.get("INT_CRT_STRONG_IFF")
-}
-
-///|
 /// EVEN_SQUARE_MOD4
 fn step_175() -> Unit raise {
   thm_store.set("EVEN_SQUARE_MOD4",
@@ -4300,12 +3274,6 @@ fn step_175() -> Unit raise {
       @int.integer_tac,
     ),
   )
-}
-
-///|
-/// `EVEN_SQUARE_MOD4`
-pub fn even_square_mod4() -> @kernel.Thm {
-  thm_store.get("EVEN_SQUARE_MOD4")
 }
 
 ///|
@@ -4320,15 +3288,9 @@ fn step_176() -> Unit raise {
 }
 
 ///|
-/// `ODD_SQUARE_MOD4`
-pub fn odd_square_mod4() -> @kernel.Thm {
-  thm_store.get("ODD_SQUARE_MOD4")
-}
-
-///|
 /// INT_DIVIDES_LE
 fn step_177() -> Unit raise {
-  let t264 = @tactics.match_mp_tac(@int.int_le_mul())
+  let t264 = @tactics.match_mp_tac(@int.thm("INT_LE_MUL"))
   let t263 = @simp.asm_rewrite_tac(@list.List([]))
   let t262 = @class.asm_cases_tac(@term_syntax.parse_term("(z : Int) == int_of_num(0)"))
   let t261 = @simp.asm_rewrite_tac(@list.List([]))
@@ -4339,7 +3301,7 @@ fn step_177() -> Unit raise {
     ]),
   )
   let t258 = @simp.rewrite_tac(
-    @list.List([@int.int_abs_mul(), @int.int_entire()]),
+    @list.List([@int.thm("INT_ABS_MUL"), @int.thm("INT_ENTIRE")]),
   )
   let t257 = @tactics.disch_then(fn(
     x254 : @kernel.Thm,
@@ -4405,8 +3367,8 @@ fn step_177() -> Unit raise {
                     @tactics.then_tac(
                       @simp.rewrite_tac(
                         @list.List([
-                          @int.int_divides(),
-                          @theorems.left_imp_exists_thm(),
+                          @int.thm("int_divides"),
+                          @theorems.thm("LEFT_IMP_EXISTS_THM"),
                         ]),
                       ),
                       t253,
@@ -4438,43 +3400,37 @@ fn step_177() -> Unit raise {
 }
 
 ///|
-/// `INT_DIVIDES_LE`
-pub fn int_divides_le() -> @kernel.Thm {
-  thm_store.get("INT_DIVIDES_LE")
-}
-
-///|
 /// INT_DIVIDES_POW_LE
 fn step_178() -> Unit raise {
   let t275 = @tactics.then_tac(
     @simp.simp_tac(
       @list.List([
-        @arith.le_exists(),
-        @theorems.left_imp_exists_thm(),
-        @int.int_pow_add(),
+        @arith.thm("LE_EXISTS"),
+        @theorems.thm("LEFT_IMP_EXISTS_THM"),
+        @int.thm("INT_POW_ADD"),
       ]),
     ),
     @int.integer_tac,
   )
   let t274 = @meson.asm_meson_tac(
     @list.List([
-      @int.int_pow_mono_lt(),
+      @int.thm("INT_POW_MONO_LT"),
       @int.arith_rule(@term_syntax.parse_term("int_of_num(2) <= (x : Int) → int_of_num(1) < x")),
     ]),
   )
   let t273 = @simp.rewrite_tac(
-    @list.List([@int.int_not_le(), @arith.not_le(), @int.int_abs_pow()]),
+    @list.List([@int.thm("INT_NOT_LE"), @arith.thm("NOT_LE"), @int.thm("INT_ABS_POW")]),
   )
   let t272 = @simp.once_rewrite_tac(
-    @list.List([@equal.gsym(@class.contrapos_thm())]),
+    @list.List([@equal.gsym(@class.thm("CONTRAPOS_THM"))]),
   )
   let t271 = @simp.asm_simp_tac(
     @list.List([
-      @int.int_pow_eq_0(),
+      @int.thm("INT_POW_EQ_0"),
       @int.int_arith(@term_syntax.parse_term("int_of_num(2) <= abs((p : Int)) → !(p == int_of_num(0))")),
     ]),
   )
-  let t269 = @drule.match_mp(int_divides_le())
+  let t269 = @drule.match_mp(thm_store.get("INT_DIVIDES_LE"))
   let t276 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(
@@ -4571,12 +3527,6 @@ fn step_178() -> Unit raise {
 }
 
 ///|
-/// `INT_DIVIDES_POW_LE`
-pub fn int_divides_pow_le() -> @kernel.Thm {
-  thm_store.get("INT_DIVIDES_POW_LE")
-}
-
-///|
 /// int_prime
 fn step_179() -> Unit raise {
   thm_store.set("int_prime",
@@ -4587,16 +3537,10 @@ fn step_179() -> Unit raise {
 }
 
 ///|
-/// `int_prime`
-pub fn int_prime() -> @kernel.Thm {
-  thm_store.get("int_prime")
-}
-
-///|
 /// INT_PRIME_NEG
 fn step_180() -> Unit raise {
   let t278 = @simp.rewrite_tac(
-    @list.List([int_prime(), int_divides_rneg(), @int.int_abs_neg()]),
+    @list.List([thm_store.get("int_prime"), thm_store.get("INT_DIVIDES_RNEG"), @int.thm("INT_ABS_NEG")]),
   )
   thm_store.set("INT_PRIME_NEG",
     @tactics.prove(
@@ -4607,20 +3551,14 @@ fn step_180() -> Unit raise {
 }
 
 ///|
-/// `INT_PRIME_NEG`
-pub fn int_prime_neg() -> @kernel.Thm {
-  thm_store.get("INT_PRIME_NEG")
-}
-
-///|
 /// INT_PRIME_ABS
 fn step_181() -> Unit raise {
-  let t279 = @simp.asm_rewrite_tac(@list.List([int_prime_neg()]))
+  let t279 = @simp.asm_rewrite_tac(@list.List([thm_store.get("INT_PRIME_NEG")]))
   let t280 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.gen_tac,
-        @simp.rewrite_tac(@list.List([@int.int_abs_v1()])),
+        @simp.rewrite_tac(@list.List([@int.thm("INT_ABS")])),
       ),
       @class.cond_cases_tac,
     ),
@@ -4635,16 +3573,10 @@ fn step_181() -> Unit raise {
 }
 
 ///|
-/// `INT_PRIME_ABS`
-pub fn int_prime_abs() -> @kernel.Thm {
-  thm_store.get("INT_PRIME_ABS")
-}
-
-///|
 /// INT_PRIME_GE_2
 fn step_182() -> Unit raise {
   let t281 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([int_prime()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("int_prime")])),
     @int.int_arith_tac,
   )
   thm_store.set("INT_PRIME_GE_2",
@@ -4653,16 +3585,10 @@ fn step_182() -> Unit raise {
 }
 
 ///|
-/// `INT_PRIME_GE_2`
-pub fn int_prime_ge_2() -> @kernel.Thm {
-  thm_store.get("INT_PRIME_GE_2")
-}
-
-///|
 /// INT_PRIME_0
 fn step_183() -> Unit raise {
   let t282 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([int_prime()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("int_prime")])),
     @int.int_arith_tac,
   )
   thm_store.set("INT_PRIME_0",
@@ -4671,16 +3597,10 @@ fn step_183() -> Unit raise {
 }
 
 ///|
-/// `INT_PRIME_0`
-pub fn int_prime_0() -> @kernel.Thm {
-  thm_store.get("INT_PRIME_0")
-}
-
-///|
 /// INT_PRIME_1
 fn step_184() -> Unit raise {
   let t283 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([int_prime()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("int_prime")])),
     @int.int_arith_tac,
   )
   thm_store.set("INT_PRIME_1",
@@ -4689,15 +3609,9 @@ fn step_184() -> Unit raise {
 }
 
 ///|
-/// `INT_PRIME_1`
-pub fn int_prime_1() -> @kernel.Thm {
-  thm_store.get("INT_PRIME_1")
-}
-
-///|
 /// INT_PRIME_2
 fn step_185() -> Unit raise {
-  let t292 = @drule.match_mp(int_divides_le())
+  let t292 = @drule.match_mp(thm_store.get("INT_DIVIDES_LE"))
   let t294 = @tactics.disch_then(fn(
     x293 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -4767,7 +3681,7 @@ fn step_185() -> Unit raise {
     })(t292(x293))
   })
   let t288 = @tactics.conv_tac(@int.int_reduce_conv)
-  let t287 = @simp.asm_rewrite_tac(@list.List([int_divides_zero()]))
+  let t287 = @simp.asm_rewrite_tac(@list.List([thm_store.get("INT_DIVIDES_ZERO")]))
   let t286 = @class.asm_cases_tac(@term_syntax.parse_term("(x : Int) == int_of_num(0)"))
   let t285 = @tactics.x_gen_tac(@term_syntax.parse_term("(x : Int)"))
   let t284 = @tactics.conv_tac(@int.int_reduce_conv)
@@ -4778,7 +3692,7 @@ fn step_185() -> Unit raise {
           @tactics.then_tac(
             @tactics.then_tac(
               @tactics.then_tac(
-                @simp.rewrite_tac(@list.List([int_prime()])),
+                @simp.rewrite_tac(@list.List([thm_store.get("int_prime")])),
                 t284,
               ),
               t285,
@@ -4797,12 +3711,6 @@ fn step_185() -> Unit raise {
 }
 
 ///|
-/// `INT_PRIME_2`
-pub fn int_prime_2() -> @kernel.Thm {
-  thm_store.get("INT_PRIME_2")
-}
-
-///|
 /// INT_PRIME_FACTOR
 fn step_186() -> Unit raise {
   let t337 = @tactics.undisch_tac(@term_syntax.parse_term("divides((y : Int), (x : Int))"))
@@ -4811,7 +3719,7 @@ fn step_186() -> Unit raise {
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.then_tac(
-          @tactics.match_mp_tac(@theorems.mono_exists()),
+          @tactics.match_mp_tac(@theorems.thm("MONO_EXISTS")),
           @tactics.gen_tac,
         ),
         t336,
@@ -4820,7 +3728,7 @@ fn step_186() -> Unit raise {
     ),
     @int.integer_tac,
   )
-  let t334 = @drule.match_mp(int_divides_le())
+  let t334 = @drule.match_mp(thm_store.get("INT_DIVIDES_LE"))
   let t339 = @list.List([
     @tactics.then_tac(
       @tactics.first_x_assum(fn(
@@ -4972,9 +3880,9 @@ fn step_186() -> Unit raise {
   )
   let t321 = @simp.rewrite_tac(
     @list.List([
-      @class.not_forall_thm(),
-      @class.not_imp(),
-      @class.de_morgan_thm(),
+      @class.thm("NOT_FORALL_THM"),
+      @class.thm("NOT_IMP"),
+      @class.thm("DE_MORGAN_THM"),
     ]),
   )
   let t320 = @simp.asm_simp_tac(
@@ -4991,7 +3899,7 @@ fn step_186() -> Unit raise {
       let s315 = @equal.rand_conv(x314)
       fn(x316 : @kernel.Term) -> @kernel.Thm raise { s315(x316) }
     },
-    @list.List([int_prime()]),
+    @list.List([thm_store.get("int_prime")]),
   )
   let t319 = @tactics.first_x_assum(fn(
     x318 : @kernel.Thm,
@@ -5061,7 +3969,7 @@ fn step_186() -> Unit raise {
       }
     })(t317(x318))
   })
-  let t309 = @simp.asm_rewrite_tac(@list.List([int_prime_2(), int_divides_0()]))
+  let t309 = @simp.asm_rewrite_tac(@list.List([thm_store.get("INT_PRIME_2"), thm_store.get("INT_DIVIDES_0")]))
   let t310 = @list.List([
     @tactics.then_tac(@tactics.exists_tac(@term_syntax.parse_term("int_of_num(2)")), t309),
     @tactics.all_tac,
@@ -5133,7 +4041,7 @@ fn step_186() -> Unit raise {
   let t300 = @class.asm_cases_tac(@term_syntax.parse_term("int_prime((x : Int))"))
   let t299 = @tactics.repeat_tac(@tactics.strip_tac)
   let t298 = @tactics.x_gen_tac(@term_syntax.parse_term("(x : Int)"))
-  let t297 = @simp.rewrite_tac(@list.List([@int.int_abs_pos()]))
+  let t297 = @simp.rewrite_tac(@list.List([@int.thm("INT_ABS_POS")]))
   let t296 = @tactics.exists_tac(@term_syntax.parse_term("abs"))
   let t340 = @tactics.thenl(
     @tactics.then_tac(
@@ -5152,7 +4060,7 @@ fn step_186() -> Unit raise {
                               @tactics.then_tac(
                                 @tactics.then_tac(
                                   @tactics.then_tac(
-                                    @tactics.match_mp_tac(@int.wf_int_measure()),
+                                    @tactics.match_mp_tac(@int.thm("WF_INT_MEASURE")),
                                     t296,
                                   ),
                                   t297,
@@ -5196,15 +4104,9 @@ fn step_186() -> Unit raise {
 }
 
 ///|
-/// `INT_PRIME_FACTOR`
-pub fn int_prime_factor() -> @kernel.Thm {
-  thm_store.get("INT_PRIME_FACTOR")
-}
-
-///|
 /// INT_PRIME_FACTOR_LT
 fn step_187() -> Unit raise {
-  let t352 = @drule.match_mp(int_prime_ge_2())
+  let t352 = @drule.match_mp(thm_store.get("INT_PRIME_GE_2"))
   let t354 = @tactics.first_assum(fn(
     x353 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -5296,14 +4198,14 @@ fn step_187() -> Unit raise {
   ) raise) {
     @tactics.all_tac
   })
-  let t346 = @simp.asm_rewrite_tac(@list.List([@int.int_mul_rzero()]))
+  let t346 = @simp.asm_rewrite_tac(@list.List([@int.thm("INT_MUL_RZERO")]))
   let t345 = @class.asm_cases_tac(@term_syntax.parse_term("(m : Int) == int_of_num(0)"))
   let t344 = @tactics.undisch_tac(@term_syntax.parse_term("!((n : Int) == int_of_num(0))"))
-  let t343 = @tactics.match_mp_tac(@int.int_lt_mul())
+  let t343 = @tactics.match_mp_tac(@int.thm("INT_LT_MUL"))
   let t342 = @tactics.match_mp_tac(
     @int.int_arith(@term_syntax.parse_term("int_of_num(0) < (m : Int) * ((p : Int) - int_of_num(1)) → m < p * m")),
   )
-  let t341 = @simp.asm_rewrite_tac(@list.List([@int.int_abs_mul()]))
+  let t341 = @simp.asm_rewrite_tac(@list.List([@int.thm("INT_ABS_MUL")]))
   let t355 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.thenl(
@@ -5347,22 +4249,16 @@ fn step_187() -> Unit raise {
 }
 
 ///|
-/// `INT_PRIME_FACTOR_LT`
-pub fn int_prime_factor_lt() -> @kernel.Thm {
-  thm_store.get("INT_PRIME_FACTOR_LT")
-}
-
-///|
 /// INT_PRIME_FACTOR_INDUCT
 fn step_188() -> Unit raise {
   let t388 = @meson.asm_meson_tac(
-    @list.List([int_prime_factor_lt(), @int.int_entire()]),
+    @list.List([thm_store.get("INT_PRIME_FACTOR_LT"), @int.thm("INT_ENTIRE")]),
   )
   let t387 = @tactics.first_x_assum(@tactics.match_mp_tac)
   let t386 = @simp.asm_rewrite_tac(@list.List([]))
   let t385 = @tactics.disch_then(@tactics.match_mp_tac)
   let t384 = @tactics.rule_assum_tac(
-    @simp.rewrite_rule(@list.List([@int.int_entire(), @class.de_morgan_thm()])),
+    @simp.rewrite_rule(@list.List([@int.thm("INT_ENTIRE"), @class.thm("DE_MORGAN_THM")])),
   )
   let t379 = @term_syntax.parse_term("(d : Int)")
   let t380 = @list.List([@term_syntax.parse_term("(p : Int)"), t379])
@@ -5440,7 +4336,7 @@ fn step_188() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x371
     },
-    @list.List([@int.int_divides()]),
+    @list.List([@int.thm("int_divides")]),
   )
   let t373 = @tactics.x_choose_then(@term_syntax.parse_term("(d : Int)"))(fn(
     x368 : @kernel.Thm,
@@ -5511,7 +4407,7 @@ fn step_188() -> Unit raise {
   ) raise) raise {
     t373(t372(x374))
   })
-  let t364 = @drule.match_mp(int_prime_factor())
+  let t364 = @drule.match_mp(thm_store.get("INT_PRIME_FACTOR"))
   let t365 = @tactics.x_choose_then(@term_syntax.parse_term("(p : Int)"))(
     @tactics.strip_assume_tac,
   )
@@ -5552,9 +4448,9 @@ fn step_188() -> Unit raise {
   let t361 = @simp.asm_rewrite_tac(@list.List([]))
   let t360 = @class.asm_cases_tac(@term_syntax.parse_term("(n : Int) == int_of_num(0)"))
   let t359 = @tactics.x_gen_tac(@term_syntax.parse_term("(n : Int)"))
-  let t358 = @simp.rewrite_tac(@list.List([@int.int_abs_pos()]))
+  let t358 = @simp.rewrite_tac(@list.List([@int.thm("INT_ABS_POS")]))
   let t357 = @tactics.exists_tac(@term_syntax.parse_term("abs"))
-  let t356 = @tactics.match_mp_tac(@int.wf_int_measure())
+  let t356 = @tactics.match_mp_tac(@int.thm("WF_INT_MEASURE"))
   let t389 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -5618,30 +4514,24 @@ fn step_188() -> Unit raise {
 }
 
 ///|
-/// `INT_PRIME_FACTOR_INDUCT`
-pub fn int_prime_factor_induct() -> @kernel.Thm {
-  thm_store.get("INT_PRIME_FACTOR_INDUCT")
-}
-
-///|
 /// INT_DIVIDES_FACT
 fn step_189() -> Unit raise {
   let t397 = @meson.asm_meson_tac(
-    @list.List([@int.int_divides_labs(), int_divides_refl()]),
+    @list.List([@int.thm("INT_DIVIDES_LABS"), thm_store.get("INT_DIVIDES_REFL")]),
   )
-  let t396 = @tactics.match_mp_tac(int_divides_rmul())
-  let t395 = @simp.asm_simp_tac(@list.List([int_divides_lmul()]))
+  let t396 = @tactics.match_mp_tac(thm_store.get("INT_DIVIDES_RMUL"))
+  let t395 = @simp.asm_simp_tac(@list.List([thm_store.get("INT_DIVIDES_LMUL")]))
   let t394 = @tactics.repeat_tac(@tactics.strip_tac)
   let t393 = @simp.rewrite_tac(
-    @list.List([@int.int_of_num_suc(), @equal.gsym(@int.int_of_num_mul())]),
+    @list.List([@int.thm("INT_OF_NUM_SUC"), @equal.gsym(@int.thm("INT_OF_NUM_MUL"))]),
   )
   let t391 = @int.int_arith(@term_syntax.parse_term("((x : Int) < int_of_num((m : Num)) + int_of_num(1)) == (x <= int_of_num(m))"))
   let t392 = @simp.rewrite_tac(
-    @list.List([@equal.gsym(@int.int_of_num_suc()), t391]),
+    @list.List([@equal.gsym(@int.thm("INT_OF_NUM_SUC")), t391]),
   )
   let t390 = @simp.rewrite_tac(
     @list.List([
-      @arith.fact(),
+      @arith.thm("FACT"),
       @int.int_arith(@term_syntax.parse_term("((x : Int) <= int_of_num((n : Num))) == (x == int_of_num(n) || x < int_of_num(n))")),
     ]),
   )
@@ -5679,17 +4569,11 @@ fn step_189() -> Unit raise {
 }
 
 ///|
-/// `INT_DIVIDES_FACT`
-pub fn int_divides_fact() -> @kernel.Thm {
-  thm_store.get("INT_DIVIDES_FACT")
-}
-
-///|
 /// INT_EUCLID_BOUND
 fn step_190() -> Unit raise {
-  let t423 = @meson.asm_meson_tac(@list.List([int_prime_neg(), int_prime_1()]))
+  let t423 = @meson.asm_meson_tac(@list.List([thm_store.get("INT_PRIME_NEG"), thm_store.get("INT_PRIME_1")]))
   let t424 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([int_divides_one()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("INT_DIVIDES_ONE")])),
     t423,
   )
   let t425 = @list.List([
@@ -5794,7 +4678,7 @@ fn step_190() -> Unit raise {
   })
   let t415 = @simp.asm_simp_tac(
     @list.List([
-      int_prime_ge_2(),
+      thm_store.get("INT_PRIME_GE_2"),
       @int.int_arith(@term_syntax.parse_term("int_of_num(2) <= (p : Int) → int_of_num(1) <= p")),
     ]),
   )
@@ -5802,15 +4686,15 @@ fn step_190() -> Unit raise {
   let t414 = @tactics.mp_tac(
     @bool.specl(
       @list.List([@term_syntax.parse_term("(n : Num)"), t413]),
-      int_divides_fact(),
+      thm_store.get("INT_DIVIDES_FACT"),
     ),
   )
-  let t412 = @simp.rewrite_tac(@list.List([@equal.gsym(@int.int_not_le())]))
-  let t409 = @equal.gsym(@int.int_of_num_suc())
+  let t412 = @simp.rewrite_tac(@list.List([@equal.gsym(@int.thm("INT_NOT_LE"))]))
+  let t409 = @equal.gsym(@int.thm("INT_OF_NUM_SUC"))
   let t410 = @simp.rewrite_tac(
-    @list.List([@equal.gsym(@int.int_of_num_add()), t409]),
+    @list.List([@equal.gsym(@int.thm("INT_OF_NUM_ADD")), t409]),
   )
-  let t407 = @drule.match_mp(int_divides_le())
+  let t407 = @drule.match_mp(thm_store.get("INT_DIVIDES_LE"))
   let t411 = @list.List([
     @tactics.all_tac,
     @tactics.then_tac(
@@ -5888,7 +4772,7 @@ fn step_190() -> Unit raise {
       @int.int_arith_tac,
     ),
   ])
-  let t403 = @simp.asm_rewrite_tac(@list.List([int_prime_abs()]))
+  let t403 = @simp.asm_rewrite_tac(@list.List([thm_store.get("INT_PRIME_ABS")]))
   let t402 = @tactics.exists_tac(@term_syntax.parse_term("abs((p : Int))"))
   let t401 = @tactics.disch_then(
     @tactics.x_choose_then(@term_syntax.parse_term("(p : Int)"))(
@@ -5897,13 +4781,13 @@ fn step_190() -> Unit raise {
   )
   let t400 = @simp.rewrite_tac(
     @list.List([
-      @arith.eq_add_rcancel_0(),
-      @arith.fact_nz(),
-      @equal.gsym(@int.int_of_num_add()),
+      @arith.thm("EQ_ADD_RCANCEL_0"),
+      @arith.thm("FACT_NZ"),
+      @equal.gsym(@int.thm("INT_OF_NUM_ADD")),
     ]),
   )
   let t399 = @simp.rewrite_tac(
-    @list.List([@int.int_of_num_add(), @int.int_abs_num(), @int.int_of_num_eq()]),
+    @list.List([@int.thm("INT_OF_NUM_ADD"), @int.thm("INT_ABS_NUM"), @int.thm("INT_OF_NUM_EQ")]),
   )
   let t426 = @tactics.thenl(
     @tactics.then_tac(
@@ -5924,7 +4808,7 @@ fn step_190() -> Unit raise {
                                 @tactics.mp_tac(
                                   @bool.spec(
                                     @term_syntax.parse_term("int_of_num(FACT((n : Num))) + int_of_num(1)"),
-                                    int_prime_factor(),
+                                    thm_store.get("INT_PRIME_FACTOR"),
                                   ),
                                 ),
                               ),
@@ -5962,12 +4846,6 @@ fn step_190() -> Unit raise {
       t426,
     ),
   )
-}
-
-///|
-/// `INT_EUCLID_BOUND`
-pub fn int_euclid_bound() -> @kernel.Thm {
-  thm_store.get("INT_EUCLID_BOUND")
 }
 
 ///|
@@ -6022,7 +4900,7 @@ fn step_191() -> Unit raise {
     }),
   )
   let t438 = @simp.simp_tac(@list.List([]))
-  let t437 = @tactics.match_mp_tac(@theorems.mono_exists())
+  let t437 = @tactics.match_mp_tac(@theorems.thm("MONO_EXISTS"))
   let t436 = @tactics.disch_then(fn(
     x434 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -6048,14 +4926,14 @@ fn step_191() -> Unit raise {
     @tactics.then_tac(@tactics.disch_tac, @tactics.mp_tac(th))
   })
   let t433 = @tactics.x_gen_tac(@term_syntax.parse_term("(m : Num)"))
-  let t432 = @tactics.match_mp_tac(@theorems.mono_forall())
-  let t431 = @tactics.mp_tac(int_euclid_bound())
+  let t432 = @tactics.match_mp_tac(@theorems.thm("MONO_FORALL"))
+  let t431 = @tactics.mp_tac(thm_store.get("INT_EUCLID_BOUND"))
   let t430 = @simp.asm_rewrite_tac(
-    @list.List([@theorems.or_exists_thm(), @theorems.left_imp_exists_thm()]),
+    @list.List([@theorems.thm("OR_EXISTS_THM"), @theorems.thm("LEFT_IMP_EXISTS_THM")]),
   )
-  let t429 = @simp.rewrite_tac(@list.List([@int.int_gt_v1()]))
+  let t429 = @simp.rewrite_tac(@list.List([@int.thm("INT_GT")]))
   let t428 = @tactics.x_gen_tac(@term_syntax.parse_term("(n : Int)"))
-  let t427 = @tactics.match_mp_tac(@theorems.mono_forall())
+  let t427 = @tactics.match_mp_tac(@theorems.thm("MONO_FORALL"))
   let t443 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -6068,7 +4946,7 @@ fn step_191() -> Unit raise {
                     @tactics.then_tac(
                       @tactics.then_tac(
                         @tactics.then_tac(
-                          @tactics.mp_tac(@int.int_image()),
+                          @tactics.mp_tac(@int.thm("INT_IMAGE")),
                           t427,
                         ),
                         t428,
@@ -6099,40 +4977,34 @@ fn step_191() -> Unit raise {
 }
 
 ///|
-/// `INT_EUCLID`
-pub fn int_euclid() -> @kernel.Thm {
-  thm_store.get("INT_EUCLID")
-}
-
-///|
 /// INT_PRIMES_INFINITE
 fn step_192() -> Unit raise {
   let t455 = @simp.rewrite_tac(
-    @list.List([@int.int_of_num_eq(), @sets.in_elim_thm()]),
+    @list.List([@int.thm("INT_OF_NUM_EQ"), @sets.thm("IN_ELIM_THM")]),
   )
   let t454 = @term_syntax.parse_term("{(p : Int) | int_prime(p)}")
   let t456 = @tactics.then_tac(
     @tactics.mp_tac(
       @bool.ispecl(
         @list.List([@term_syntax.parse_term("int_of_num"), t454]),
-        @sets.finite_image_inj(),
+        @sets.thm("FINITE_IMAGE_INJ"),
       ),
     ),
     t455,
   )
   let t453 = @simp.simp_tac(@list.List([]))
-  let t452 = @tactics.match_mp_tac(@theorems.mono_exists())
-  let t451 = @tactics.match_mp_tac(@theorems.mono_forall())
-  let t450 = @tactics.mp_tac(int_euclid_bound())
+  let t452 = @tactics.match_mp_tac(@theorems.thm("MONO_EXISTS"))
+  let t451 = @tactics.match_mp_tac(@theorems.thm("MONO_FORALL"))
+  let t450 = @tactics.mp_tac(thm_store.get("INT_EUCLID_BOUND"))
   let t449 = @simp.rewrite_tac(
-    @list.List([@equal.gsym(@int.int_of_num_lt()), @int.int_exists_pos()]),
+    @list.List([@equal.gsym(@int.thm("INT_OF_NUM_LT")), @int.thm("INT_EXISTS_POS")]),
   )
   let t448 = @simp.rewrite_tac(
     @list.List([
-      @class.not_exists_thm(),
-      @class.not_forall_thm(),
-      @class.not_imp(),
-      @arith.not_le(),
+      @class.thm("NOT_EXISTS_THM"),
+      @class.thm("NOT_FORALL_THM"),
+      @class.thm("NOT_IMP"),
+      @arith.thm("NOT_LE"),
     ]),
   )
   let t457 = @list.List([
@@ -6146,7 +5018,7 @@ fn step_192() -> Unit raise {
                   @tactics.then_tac(
                     @tactics.then_tac(
                       @simp.rewrite_tac(
-                        @list.List([@sets.num_finite(), @sets.in_elim_thm()]),
+                        @list.List([@sets.thm("num_FINITE"), @sets.thm("IN_ELIM_THM")]),
                       ),
                       t448,
                     ),
@@ -6169,7 +5041,7 @@ fn step_192() -> Unit raise {
     t456,
   ])
   let t447 = @simp.rewrite_tac(
-    @list.List([@sets.infinite(), @class.contrapos_thm()]),
+    @list.List([@sets.thm("INFINITE"), @class.thm("CONTRAPOS_THM")]),
   )
   let t458 = @tactics.thenl(
     @tactics.then_tac(
@@ -6232,19 +5104,13 @@ fn step_192() -> Unit raise {
 }
 
 ///|
-/// `INT_PRIMES_INFINITE`
-pub fn int_primes_infinite() -> @kernel.Thm {
-  thm_store.get("INT_PRIMES_INFINITE")
-}
-
-///|
 /// INT_COPRIME_PRIME
 fn step_193() -> Unit raise {
   let t459 = @meson.meson_tac(
-    @list.List([int_divides_one(), int_prime_neg(), int_prime_1()]),
+    @list.List([thm_store.get("INT_DIVIDES_ONE"), thm_store.get("INT_PRIME_NEG"), thm_store.get("INT_PRIME_1")]),
   )
   let t460 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([int_coprime()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("INT_COPRIME")])),
     t459,
   )
   thm_store.set("INT_COPRIME_PRIME",
@@ -6256,17 +5122,11 @@ fn step_193() -> Unit raise {
 }
 
 ///|
-/// `INT_COPRIME_PRIME`
-pub fn int_coprime_prime() -> @kernel.Thm {
-  thm_store.get("INT_COPRIME_PRIME")
-}
-
-///|
 /// INT_COPRIME_PRIME_EQ
 fn step_194() -> Unit raise {
-  let t473 = @meson.asm_meson_tac(@list.List([int_divides_trans()]))
+  let t473 = @meson.asm_meson_tac(@list.List([thm_store.get("INT_DIVIDES_TRANS")]))
   let t472 = @tactics.exists_tac(@term_syntax.parse_term("(p : Int)"))
-  let t469 = @drule.match_mp(int_prime_factor())
+  let t469 = @drule.match_mp(thm_store.get("INT_PRIME_FACTOR"))
   let t467 = @term_syntax.parse_term("(p : Int)")
   let t471 = @tactics.first_assum(fn(
     x470 : @kernel.Thm,
@@ -6296,16 +5156,16 @@ fn step_194() -> Unit raise {
       @tactics.strip_assume_tac,
     ),
   )
-  let t465 = @simp.rewrite_tac(@list.List([@class.not_imp()]))
-  let t464 = @simp.once_rewrite_tac(@list.List([@class.not_forall_thm()]))
+  let t465 = @simp.rewrite_tac(@list.List([@class.thm("NOT_IMP")]))
+  let t464 = @simp.once_rewrite_tac(@list.List([@class.thm("NOT_FORALL_THM")]))
   let t463 = @simp.rewrite_tac(
-    @list.List([int_coprime(), int_divides_one_abs()]),
+    @list.List([thm_store.get("INT_COPRIME"), thm_store.get("INT_DIVIDES_ONE_ABS")]),
   )
   let t462 = @simp.once_rewrite_tac(
-    @list.List([@equal.gsym(@class.contrapos_thm())]),
+    @list.List([@equal.gsym(@class.thm("CONTRAPOS_THM"))]),
   )
   let t461 = @list.List([
-    @meson.meson_tac(@list.List([int_coprime_prime()])),
+    @meson.meson_tac(@list.List([thm_store.get("INT_COPRIME_PRIME")])),
     @tactics.all_tac,
   ])
   let t474 = @tactics.then_tac(
@@ -6348,19 +5208,13 @@ fn step_194() -> Unit raise {
 }
 
 ///|
-/// `INT_COPRIME_PRIME_EQ`
-pub fn int_coprime_prime_eq() -> @kernel.Thm {
-  thm_store.get("INT_COPRIME_PRIME_EQ")
-}
-
-///|
 /// INT_PRIME_COPRIME
 fn step_195() -> Unit raise {
   let t495 = @meson.asm_meson_tac(
     @list.List([
-      int_divides_trans(),
-      @int.int_divides_labs(),
-      @int.int_divides_rabs(),
+      thm_store.get("INT_DIVIDES_TRANS"),
+      @int.thm("INT_DIVIDES_LABS"),
+      @int.thm("INT_DIVIDES_RABS"),
     ]),
   )
   let t494 = @simp.asm_rewrite_tac(@list.List([]))
@@ -6461,7 +5315,7 @@ fn step_195() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x482
     },
-    @list.List([int_prime()]),
+    @list.List([thm_store.get("int_prime")]),
   )
   let t485 = @tactics.first_x_assum(fn(
     x484 : @kernel.Thm,
@@ -6538,15 +5392,15 @@ fn step_195() -> Unit raise {
   )
   let t477 = @simp.rewrite_tac(
     @list.List([
-      @class.not_forall_thm(),
-      @class.not_imp(),
-      int_divides_one_abs(),
+      @class.thm("NOT_FORALL_THM"),
+      @class.thm("NOT_IMP"),
+      thm_store.get("INT_DIVIDES_ONE_ABS"),
     ]),
   )
   let t476 = @tactics.match_mp_tac(
     @class.taut(@term_syntax.parse_term("(!(b : Bool) → (a : Bool)) → a || b")),
   )
-  let t475 = @simp.rewrite_tac(@list.List([int_coprime()]))
+  let t475 = @simp.rewrite_tac(@list.List([thm_store.get("INT_COPRIME")]))
   let t496 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -6578,19 +5432,13 @@ fn step_195() -> Unit raise {
 }
 
 ///|
-/// `INT_PRIME_COPRIME`
-pub fn int_prime_coprime() -> @kernel.Thm {
-  thm_store.get("INT_PRIME_COPRIME")
-}
-
-///|
 /// INT_PRIME_COPRIME_EQ
 fn step_196() -> Unit raise {
   let t499 = @meson.asm_meson_tac(
-    @list.List([int_divides_refl(), int_prime_1(), int_prime_abs()]),
+    @list.List([thm_store.get("INT_DIVIDES_REFL"), thm_store.get("INT_PRIME_1"), thm_store.get("INT_PRIME_ABS")]),
   )
   let t498 = @simp.asm_simp_tac(
-    @list.List([int_prime_coprime(), int_coprime(), int_divides_one_abs()]),
+    @list.List([thm_store.get("INT_PRIME_COPRIME"), thm_store.get("INT_COPRIME"), thm_store.get("INT_DIVIDES_ONE_ABS")]),
   )
   let t497 = @tactics.match_mp_tac(
     @class.taut(@term_syntax.parse_term("((b : Bool) || (a : Bool)) && !(a && b) → a == !b")),
@@ -6611,18 +5459,12 @@ fn step_196() -> Unit raise {
 }
 
 ///|
-/// `INT_PRIME_COPRIME_EQ`
-pub fn int_prime_coprime_eq() -> @kernel.Thm {
-  thm_store.get("INT_PRIME_COPRIME_EQ")
-}
-
-///|
 /// INT_COPRIME_PRIMEPOW
 fn step_197() -> Unit raise {
-  let t502 = @simp.simp_tac(@list.List([int_prime_coprime_eq()]))
-  let t501 = @simp.once_rewrite_tac(@list.List([int_coprime_sym()]))
+  let t502 = @simp.simp_tac(@list.List([thm_store.get("INT_PRIME_COPRIME_EQ")]))
+  let t501 = @simp.once_rewrite_tac(@list.List([thm_store.get("INT_COPRIME_SYM")]))
   let t503 = @tactics.then_tac(
-    @tactics.then_tac(@simp.simp_tac(@list.List([int_coprime_rpow()])), t501),
+    @tactics.then_tac(@simp.simp_tac(@list.List([thm_store.get("INT_COPRIME_RPOW")])), t501),
     t502,
   )
   thm_store.set("INT_COPRIME_PRIMEPOW",
@@ -6631,12 +5473,6 @@ fn step_197() -> Unit raise {
       t503,
     ),
   )
-}
-
-///|
-/// `INT_COPRIME_PRIMEPOW`
-pub fn int_coprime_primepow() -> @kernel.Thm {
-  thm_store.get("INT_COPRIME_PRIMEPOW")
 }
 
 ///|
@@ -6651,12 +5487,6 @@ fn step_198() -> Unit raise {
 }
 
 ///|
-/// `INT_COPRIME_BEZOUT`
-pub fn int_coprime_bezout() -> @kernel.Thm {
-  thm_store.get("INT_COPRIME_BEZOUT")
-}
-
-///|
 /// INT_COPRIME_BEZOUT_ALT
 fn step_199() -> Unit raise {
   thm_store.set("INT_COPRIME_BEZOUT_ALT",
@@ -6668,19 +5498,13 @@ fn step_199() -> Unit raise {
 }
 
 ///|
-/// `INT_COPRIME_BEZOUT_ALT`
-pub fn int_coprime_bezout_alt() -> @kernel.Thm {
-  thm_store.get("INT_COPRIME_BEZOUT_ALT")
-}
-
-///|
 /// INT_BEZOUT_PRIME
 fn step_200() -> Unit raise {
   let t504 = @meson.meson_tac(
     @list.List([
-      int_coprime_bezout_alt(),
-      int_coprime_sym(),
-      int_prime_coprime_eq(),
+      thm_store.get("INT_COPRIME_BEZOUT_ALT"),
+      thm_store.get("INT_COPRIME_SYM"),
+      thm_store.get("INT_PRIME_COPRIME_EQ"),
     ]),
   )
   thm_store.set("INT_BEZOUT_PRIME",
@@ -6692,15 +5516,9 @@ fn step_200() -> Unit raise {
 }
 
 ///|
-/// `INT_BEZOUT_PRIME`
-pub fn int_bezout_prime() -> @kernel.Thm {
-  thm_store.get("INT_BEZOUT_PRIME")
-}
-
-///|
 /// INT_PRIME_DIVPROD
 fn step_201() -> Unit raise {
-  let t505 = @simp.simp_tac(@list.List([@equal.gsym(int_prime_coprime_eq())]))
+  let t505 = @simp.simp_tac(@list.List([@equal.gsym(thm_store.get("INT_PRIME_COPRIME_EQ"))]))
   let t506 = @tactics.then_tac(
     @tactics.then_tac(
       @simp.once_rewrite_tac(
@@ -6723,16 +5541,10 @@ fn step_201() -> Unit raise {
 }
 
 ///|
-/// `INT_PRIME_DIVPROD`
-pub fn int_prime_divprod() -> @kernel.Thm {
-  thm_store.get("INT_PRIME_DIVPROD")
-}
-
-///|
 /// INT_PRIME_DIVPROD_EQ
 fn step_202() -> Unit raise {
   let t507 = @meson.meson_tac(
-    @list.List([int_prime_divprod(), int_divides_lmul(), int_divides_rmul()]),
+    @list.List([thm_store.get("INT_PRIME_DIVPROD"), thm_store.get("INT_DIVIDES_LMUL"), thm_store.get("INT_DIVIDES_RMUL")]),
   )
   thm_store.set("INT_PRIME_DIVPROD_EQ",
     @tactics.prove(
@@ -6743,19 +5555,13 @@ fn step_202() -> Unit raise {
 }
 
 ///|
-/// `INT_PRIME_DIVPROD_EQ`
-pub fn int_prime_divprod_eq() -> @kernel.Thm {
-  thm_store.get("INT_PRIME_DIVPROD_EQ")
-}
-
-///|
 /// INT_PRIME_DIVPOW
 fn step_203() -> Unit raise {
   let t516 = @simp.asm_simp_tac(
-    @list.List([@equal.gsym(int_prime_coprime_eq()), int_coprime_pow()]),
+    @list.List([@equal.gsym(thm_store.get("INT_PRIME_COPRIME_EQ")), thm_store.get("INT_COPRIME_POW")]),
   )
   let t515 = @simp.once_rewrite_tac(
-    @list.List([@equal.gsym(@class.contrapos_thm())]),
+    @list.List([@equal.gsym(@class.thm("CONTRAPOS_THM"))]),
   )
   let t514 = @tactics.disch_then(
     @tactics.conjuncts_then2(
@@ -6869,16 +5675,10 @@ fn step_203() -> Unit raise {
 }
 
 ///|
-/// `INT_PRIME_DIVPOW`
-pub fn int_prime_divpow() -> @kernel.Thm {
-  thm_store.get("INT_PRIME_DIVPOW")
-}
-
-///|
 /// INT_PRIME_DIVPOW_N
 fn step_204() -> Unit raise {
   let t518 = @meson.meson_tac(
-    @list.List([int_prime_divpow(), int_divides_pow()]),
+    @list.List([thm_store.get("INT_PRIME_DIVPOW"), thm_store.get("INT_DIVIDES_POW")]),
   )
   thm_store.set("INT_PRIME_DIVPOW_N",
     @tactics.prove(
@@ -6886,12 +5686,6 @@ fn step_204() -> Unit raise {
       t518,
     ),
   )
-}
-
-///|
-/// `INT_PRIME_DIVPOW_N`
-pub fn int_prime_divpow_n() -> @kernel.Thm {
-  thm_store.get("INT_PRIME_DIVPOW_N")
 }
 
 ///|
@@ -6906,15 +5700,9 @@ fn step_205() -> Unit raise {
 }
 
 ///|
-/// `INT_COPRIME_SOS`
-pub fn int_coprime_sos() -> @kernel.Thm {
-  thm_store.get("INT_COPRIME_SOS")
-}
-
-///|
 /// INT_PRIME_IMP_NZ
 fn step_206() -> Unit raise {
-  let t522 = @drule.match_mp(int_prime_ge_2())
+  let t522 = @drule.match_mp(thm_store.get("INT_PRIME_GE_2"))
   let t524 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.gen_tac,
@@ -6995,19 +5783,13 @@ fn step_206() -> Unit raise {
 }
 
 ///|
-/// `INT_PRIME_IMP_NZ`
-pub fn int_prime_imp_nz() -> @kernel.Thm {
-  thm_store.get("INT_PRIME_IMP_NZ")
-}
-
-///|
 /// INT_DISTINCT_PRIME_COPRIME
 fn step_207() -> Unit raise {
   let t525 = @meson.meson_tac(
-    @list.List([int_coprime_sym(), int_prime_coprime_eq()]),
+    @list.List([thm_store.get("INT_COPRIME_SYM"), thm_store.get("INT_PRIME_COPRIME_EQ")]),
   )
   let t526 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([@equal.gsym(int_divides_antisym_abs())])),
+    @simp.rewrite_tac(@list.List([@equal.gsym(thm_store.get("INT_DIVIDES_ANTISYM_ABS"))])),
     t525,
   )
   thm_store.set("INT_DISTINCT_PRIME_COPRIME",
@@ -7019,15 +5801,9 @@ fn step_207() -> Unit raise {
 }
 
 ///|
-/// `INT_DISTINCT_PRIME_COPRIME`
-pub fn int_distinct_prime_coprime() -> @kernel.Thm {
-  thm_store.get("INT_DISTINCT_PRIME_COPRIME")
-}
-
-///|
 /// INT_PRIME_COPRIME_LT
 fn step_208() -> Unit raise {
-  let t532 = @drule.match_mp(int_divides_le())
+  let t532 = @drule.match_mp(thm_store.get("INT_DIVIDES_LE"))
   let t534 = @tactics.disch_then(fn(
     x533 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -7097,13 +5873,13 @@ fn step_208() -> Unit raise {
     })(t532(x533))
   })
   let t528 = @tactics.repeat_tac(@tactics.gen_tac)
-  let t527 = @simp.simp_tac(@list.List([int_prime_coprime_eq()]))
+  let t527 = @simp.simp_tac(@list.List([thm_store.get("INT_PRIME_COPRIME_EQ")]))
   let t535 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.then_tac(
           @tactics.then_tac(
-            @simp.once_rewrite_tac(@list.List([int_coprime_sym()])),
+            @simp.once_rewrite_tac(@list.List([thm_store.get("INT_COPRIME_SYM")])),
             t527,
           ),
           t528,
@@ -7123,26 +5899,20 @@ fn step_208() -> Unit raise {
 }
 
 ///|
-/// `INT_PRIME_COPRIME_LT`
-pub fn int_prime_coprime_lt() -> @kernel.Thm {
-  thm_store.get("INT_PRIME_COPRIME_LT")
-}
-
-///|
 /// INT_DIVIDES_PRIME_PRIME
 fn step_209() -> Unit raise {
   let t537 = @simp.simp_tac(
-    @list.List([@equal.gsym(int_divides_antisym_abs())]),
+    @list.List([@equal.gsym(thm_store.get("INT_DIVIDES_ANTISYM_ABS"))]),
   )
   let t536 = @simp.asm_simp_tac(
     @list.List([
-      @equal.gsym(int_prime_coprime_eq()),
-      int_distinct_prime_coprime(),
+      @equal.gsym(thm_store.get("INT_PRIME_COPRIME_EQ")),
+      thm_store.get("INT_DISTINCT_PRIME_COPRIME"),
     ]),
   )
   let t538 = @list.List([
     @tactics.then_tac(
-      @simp.once_rewrite_tac(@list.List([@equal.gsym(@class.contrapos_thm())])),
+      @simp.once_rewrite_tac(@list.List([@equal.gsym(@class.thm("CONTRAPOS_THM"))])),
       t536,
     ),
     t537,
@@ -7160,16 +5930,10 @@ fn step_209() -> Unit raise {
 }
 
 ///|
-/// `INT_DIVIDES_PRIME_PRIME`
-pub fn int_divides_prime_prime() -> @kernel.Thm {
-  thm_store.get("INT_DIVIDES_PRIME_PRIME")
-}
-
-///|
 /// INT_COPRIME_POW_DIVPROD
 fn step_210() -> Unit raise {
   let t540 = @meson.meson_tac(
-    @list.List([int_coprime_divprod(), int_coprime_pow(), int_coprime_sym()]),
+    @list.List([thm_store.get("INT_COPRIME_DIVPROD"), thm_store.get("INT_COPRIME_POW"), thm_store.get("INT_COPRIME_SYM")]),
   )
   thm_store.set("INT_COPRIME_POW_DIVPROD",
     @tactics.prove(
@@ -7180,16 +5944,10 @@ fn step_210() -> Unit raise {
 }
 
 ///|
-/// `INT_COPRIME_POW_DIVPROD`
-pub fn int_coprime_pow_divprod() -> @kernel.Thm {
-  thm_store.get("INT_COPRIME_POW_DIVPROD")
-}
-
-///|
 /// INT_PRIME_COPRIME_CASES
 fn step_211() -> Unit raise {
   let t541 = @meson.meson_tac(
-    @list.List([int_coprime_prime(), int_prime_coprime_eq()]),
+    @list.List([thm_store.get("INT_COPRIME_PRIME"), thm_store.get("INT_PRIME_COPRIME_EQ")]),
   )
   thm_store.set("INT_PRIME_COPRIME_CASES",
     @tactics.prove(
@@ -7200,19 +5958,13 @@ fn step_211() -> Unit raise {
 }
 
 ///|
-/// `INT_PRIME_COPRIME_CASES`
-pub fn int_prime_coprime_cases() -> @kernel.Thm {
-  thm_store.get("INT_PRIME_COPRIME_CASES")
-}
-
-///|
 /// INT_PRIME_DIVPROD_POW
 fn step_212() -> Unit raise {
   let t542 = @meson.meson_tac(
     @list.List([
-      int_coprime_pow_divprod(),
-      int_prime_coprime_cases(),
-      @int.int_mul_sym(),
+      thm_store.get("INT_COPRIME_POW_DIVPROD"),
+      thm_store.get("INT_PRIME_COPRIME_CASES"),
+      @int.thm("INT_MUL_SYM"),
     ]),
   )
   thm_store.set("INT_PRIME_DIVPROD_POW",
@@ -7224,18 +5976,12 @@ fn step_212() -> Unit raise {
 }
 
 ///|
-/// `INT_PRIME_DIVPROD_POW`
-pub fn int_prime_divprod_pow() -> @kernel.Thm {
-  thm_store.get("INT_PRIME_DIVPROD_POW")
-}
-
-///|
 /// INT_DIVIDES_POW2_REV
 fn step_213() -> Unit raise {
   let t564 = @meson.asm_meson_tac(
-    @list.List([int_divides_pow2(), int_divides_trans(), int_divides_1()]),
+    @list.List([thm_store.get("INT_DIVIDES_POW2"), thm_store.get("INT_DIVIDES_TRANS"), thm_store.get("INT_DIVIDES_1")]),
   )
-  let t563 = @simp.asm_simp_tac(@list.List([int_coprime_pow2()]))
+  let t563 = @simp.asm_simp_tac(@list.List([thm_store.get("INT_COPRIME_POW2")]))
   let t560 = @drule.match_mp(
     @int.integer_rule(
       @term_syntax.parse_term("divides((a : Int), (b : Int)) → coprime((a, b)) → divides(a, int_of_num(1))"),
@@ -7310,9 +6056,9 @@ fn step_213() -> Unit raise {
     })(t560(x561))
   })
   let t556 = @simp.asm_simp_tac(
-    @list.List([@int.int_pow_eq_0(), int_divides_rmul2_eq()]),
+    @list.List([@int.thm("INT_POW_EQ_0"), thm_store.get("INT_DIVIDES_RMUL2_EQ")]),
   )
-  let t555 = @simp.rewrite_tac(@list.List([@int.int_pow_mul()]))
+  let t555 = @simp.rewrite_tac(@list.List([@int.thm("INT_POW_MUL")]))
   let t554 = @simp.once_asm_rewrite_tac(@list.List([]))
   let t553 = @tactics.disch_then(
     @tactics.conjuncts_then2(
@@ -7414,11 +6160,11 @@ fn step_213() -> Unit raise {
   let t546 = @tactics.mp_tac(
     @bool.specl(
       @list.List([@term_syntax.parse_term("(a : Int)"), t545]),
-      int_gcd_coprime_exists(),
+      thm_store.get("INT_GCD_COPRIME_EXISTS"),
     ),
   )
   let t544 = @list.List([
-    @meson.asm_meson_tac(@list.List([int_gcd_eq_0(), int_divides_refl()])),
+    @meson.asm_meson_tac(@list.List([thm_store.get("INT_GCD_EQ_0"), thm_store.get("INT_DIVIDES_REFL")])),
     @tactics.all_tac,
   ])
   let t543 = @class.asm_cases_tac(@term_syntax.parse_term("gcd(((a : Int), (b : Int))) == int_of_num(0)"))
@@ -7465,16 +6211,10 @@ fn step_213() -> Unit raise {
 }
 
 ///|
-/// `INT_DIVIDES_POW2_REV`
-pub fn int_divides_pow2_rev() -> @kernel.Thm {
-  thm_store.get("INT_DIVIDES_POW2_REV")
-}
-
-///|
 /// INT_DIVIDES_POW2_EQ
 fn step_214() -> Unit raise {
   let t566 = @meson.meson_tac(
-    @list.List([int_divides_pow2_rev(), int_divides_pow()]),
+    @list.List([thm_store.get("INT_DIVIDES_POW2_REV"), thm_store.get("INT_DIVIDES_POW")]),
   )
   thm_store.set("INT_DIVIDES_POW2_EQ",
     @tactics.prove(
@@ -7485,20 +6225,14 @@ fn step_214() -> Unit raise {
 }
 
 ///|
-/// `INT_DIVIDES_POW2_EQ`
-pub fn int_divides_pow2_eq() -> @kernel.Thm {
-  thm_store.get("INT_DIVIDES_POW2_EQ")
-}
-
-///|
 /// INT_POW_MUL_EXISTS
 fn step_215() -> Unit raise {
   let t585 = @meson.meson_tac(@list.List([]))
   let t584 = @simp.asm_simp_tac(
     @list.List([
-      @int.int_pow_mul(),
-      @int.int_eq_mul_lcancel(),
-      @int.int_pow_eq_0(),
+      @int.thm("INT_POW_MUL"),
+      @int.thm("INT_EQ_MUL_LCANCEL"),
+      @int.thm("INT_POW_EQ_0"),
     ]),
   )
   let t583 = @tactics.first_x_assum(fn(
@@ -7617,9 +6351,9 @@ fn step_215() -> Unit raise {
       }
     }),
   )
-  let t574 = @simp.rewrite_tac(@list.List([@int.int_divides()]))
+  let t574 = @simp.rewrite_tac(@list.List([@int.thm("int_divides")]))
   let t573 = @list.List([
-    @meson.asm_meson_tac(@list.List([@int.int_divides(), @int.int_mul_sym()])),
+    @meson.asm_meson_tac(@list.List([@int.thm("int_divides"), @int.thm("INT_MUL_SYM")])),
     @tactics.all_tac,
   ])
   let t572 = @simp.asm_rewrite_tac(@list.List([]))
@@ -7628,11 +6362,11 @@ fn step_215() -> Unit raise {
   let t571 = @tactics.mp_tac(
     @bool.specl(
       @list.List([@term_syntax.parse_term("(k : Num)"), t570, t569]),
-      int_divides_pow2_rev(),
+      thm_store.get("INT_DIVIDES_POW2_REV"),
     ),
   )
   let t568 = @simp.asm_simp_tac(
-    @list.List([@int.int_pow_v1(), @int.int_mul_lid()]),
+    @list.List([@int.thm("INT_POW"), @int.thm("INT_MUL_LID")]),
   )
   let t567 = @class.asm_cases_tac(@term_syntax.parse_term("(k : Num) == 0"))
   let t586 = @tactics.then_tac(
@@ -7681,12 +6415,6 @@ fn step_215() -> Unit raise {
 }
 
 ///|
-/// `INT_POW_MUL_EXISTS`
-pub fn int_pow_mul_exists() -> @kernel.Thm {
-  thm_store.get("INT_POW_MUL_EXISTS")
-}
-
-///|
 /// INT_COPRIME_POW_ABS
 fn step_216() -> Unit raise {
   let t666 = @meson.meson_tac(@list.List([]))
@@ -7695,9 +6423,9 @@ fn step_216() -> Unit raise {
       @tactics.strip_tac,
       @simp.asm_rewrite_tac(
         @list.List([
-          @int.int_abs_pow(),
-          @equal.gsym(@int.int_pow_mul()),
-          @int.int_abs_mul(),
+          @int.thm("INT_ABS_POW"),
+          @equal.gsym(@int.thm("INT_POW_MUL")),
+          @int.thm("INT_ABS_MUL"),
         ]),
       ),
     ),
@@ -7773,7 +6501,7 @@ fn step_216() -> Unit raise {
     })(@equal.sym(x663))
   })
   let t659 = @simp.asm_simp_tac(
-    @list.List([@int.int_pow_eq_0(), int_prime_imp_nz()]),
+    @list.List([@int.thm("INT_POW_EQ_0"), thm_store.get("INT_PRIME_IMP_NZ")]),
   )
   let t658 = @tactics.exists_tac(@term_syntax.parse_term("pow((p : Int), (n : Num))"))
   let t668 = @tactics.thenl(
@@ -7945,10 +6673,10 @@ fn step_216() -> Unit raise {
   ])
   let t640 = @simp.asm_simp_tac(
     @list.List([
-      int_coprime_rmul(),
-      int_coprime_lmul(),
-      int_coprime_lpow(),
-      int_coprime_rpow(),
+      thm_store.get("INT_COPRIME_RMUL"),
+      thm_store.get("INT_COPRIME_LMUL"),
+      thm_store.get("INT_COPRIME_LPOW"),
+      thm_store.get("INT_COPRIME_RPOW"),
     ]),
   )
   let t637 = @simp.gen_rewrite_rule(
@@ -7957,7 +6685,7 @@ fn step_216() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x636
     },
-    @list.List([int_coprime_sym()]),
+    @list.List([thm_store.get("INT_COPRIME_SYM")]),
   )
   let t639 = @tactics.first_x_assum(fn(
     x638 : @kernel.Thm,
@@ -8077,10 +6805,10 @@ fn step_216() -> Unit raise {
       }),
     ),
   )
-  let t628 = @simp.rewrite_tac(@list.List([@int.int_divides()]))
+  let t628 = @simp.rewrite_tac(@list.List([@int.thm("int_divides")]))
   let t627 = @list.List([
     @meson.asm_meson_tac(
-      @list.List([int_prime_divprod_pow(), @int.int_divides()]),
+      @list.List([thm_store.get("INT_PRIME_DIVPROD_POW"), @int.thm("int_divides")]),
     ),
     @tactics.all_tac,
   ])
@@ -8145,7 +6873,7 @@ fn step_216() -> Unit raise {
                   @tactics.thenl(
                     @tactics.then_tac(
                       @tactics.then_tac(
-                        @simp.rewrite_tac(@list.List([@int.int_pow_mul()])),
+                        @simp.rewrite_tac(@list.List([@int.thm("INT_POW_MUL")])),
                         t622,
                       ),
                       t626,
@@ -8168,14 +6896,14 @@ fn step_216() -> Unit raise {
     ),
     t668,
   )
-  let t621 = @meson.meson_tac(@list.List([@int.int_pow_one()]))
+  let t621 = @meson.meson_tac(@list.List([@int.thm("INT_POW_ONE")]))
   let t620 = @simp.simp_tac(
     @list.List([
-      @int.int_pow_one(),
-      @int.int_abs_pow(),
-      @int.int_abs_neg(),
-      @int.int_abs_num(),
-      @int.int_abs_mul_1(),
+      @int.thm("INT_POW_ONE"),
+      @int.thm("INT_ABS_POW"),
+      @int.thm("INT_ABS_NEG"),
+      @int.thm("INT_ABS_NUM"),
+      @int.thm("INT_ABS_MUL_1"),
     ]),
   )
   let t616 = @term_syntax.parse_term("abs")
@@ -8254,9 +6982,9 @@ fn step_216() -> Unit raise {
     ),
     t621,
   )
-  let t612 = @meson.meson_tac(@list.List([@int.int_pow_one()]))
+  let t612 = @meson.meson_tac(@list.List([@int.thm("INT_POW_ONE")]))
   let t611 = @simp.simp_tac(
-    @list.List([@int.int_pow_one(), @int.int_abs_num(), @int.int_abs_mul_1()]),
+    @list.List([@int.thm("INT_POW_ONE"), @int.thm("INT_ABS_NUM"), @int.thm("INT_ABS_MUL_1")]),
   )
   let t607 = @term_syntax.parse_term("abs")
   let t610 = @tactics.first_x_assum(fn(
@@ -8335,10 +7063,10 @@ fn step_216() -> Unit raise {
     t612,
   )
   let t603 = @meson.asm_meson_tac(
-    @list.List([@int.int_pow_one(), @int.int_pow_zero()]),
+    @list.List([@int.thm("INT_POW_ONE"), @int.thm("INT_POW_ZERO")]),
   )
   let t602 = @simp.asm_simp_tac(
-    @list.List([int_coprime_0(), int_divides_one_abs(), @int.int_abs_num()]),
+    @list.List([thm_store.get("INT_COPRIME_0"), thm_store.get("INT_DIVIDES_ONE_ABS"), @int.thm("INT_ABS_NUM")]),
   )
   let t601 = @tactics.disch_then(
     @tactics.conjuncts_then2(
@@ -8392,7 +7120,7 @@ fn step_216() -> Unit raise {
     ),
   )
   let t597 = @simp.asm_rewrite_tac(
-    @list.List([@int.int_pow_zero(), @int.int_entire()]),
+    @list.List([@int.thm("INT_POW_ZERO"), @int.thm("INT_ENTIRE")]),
   )
   let t672 = @list.List([
     @tactics.then_tac(
@@ -8410,13 +7138,13 @@ fn step_216() -> Unit raise {
     t669,
   ])
   let t596 = @tactics.repeat_tac(@tactics.conj_tac)
-  let t595 = @tactics.match_mp_tac(int_prime_factor_induct())
+  let t595 = @tactics.match_mp_tac(thm_store.get("INT_PRIME_FACTOR_INDUCT"))
   let t593 = @meson.meson_tac(
-    @list.List([@int.int_abs_mul_1(), @int.int_abs_num()]),
+    @list.List([@int.thm("INT_ABS_MUL_1"), @int.thm("INT_ABS_NUM")]),
   )
   let t594 = @list.List([
     @tactics.then_tac(
-      @simp.asm_rewrite_tac(@list.List([@int.int_pow_v1()])),
+      @simp.asm_rewrite_tac(@list.List([@int.thm("INT_POW")])),
       t593,
     ),
     @tactics.all_tac,
@@ -8428,7 +7156,7 @@ fn step_216() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x590
     },
-    @list.List([@theorems.swap_forall_thm()]),
+    @list.List([@theorems.thm("SWAP_FORALL_THM")]),
   )
   let t673 = @tactics.thenl(
     @tactics.then_tac(
@@ -8445,7 +7173,7 @@ fn step_216() -> Unit raise {
                     let s588 = @equal.binder_conv(x587)
                     fn(x589 : @kernel.Term) -> @kernel.Thm raise { s588(x589) }
                   },
-                  @list.List([@theorems.swap_forall_thm()]),
+                  @list.List([@theorems.thm("SWAP_FORALL_THM")]),
                 ),
               ),
               t591,
@@ -8469,33 +7197,27 @@ fn step_216() -> Unit raise {
 }
 
 ///|
-/// `INT_COPRIME_POW_ABS`
-pub fn int_coprime_pow_abs() -> @kernel.Thm {
-  thm_store.get("INT_COPRIME_POW_ABS")
-}
-
-///|
 /// INT_COPRIME_POW_ODD
 fn step_217() -> Unit raise {
   let t682 = @meson.asm_meson_tac(
-    @list.List([@int.int_pow_neg(), @int.int_neg_neg(), @arith.not_odd()]),
+    @list.List([@int.thm("INT_POW_NEG"), @int.thm("INT_NEG_NEG"), @arith.thm("NOT_ODD")]),
   )
-  let t681 = @simp.rewrite_tac(@list.List([@int.int_abs_v1()]))
-  let t680 = @tactics.match_mp_tac(@theorems.mono_and())
+  let t681 = @simp.rewrite_tac(@list.List([@int.thm("INT_ABS")]))
+  let t680 = @tactics.match_mp_tac(@theorems.thm("MONO_AND"))
   let t679 = @simp.rewrite_tac(
     @list.List([
-      @theorems.right_exists_and_thm(),
-      @theorems.left_exists_and_thm(),
+      @theorems.thm("RIGHT_EXISTS_AND_THM"),
+      @theorems.thm("LEFT_EXISTS_AND_THM"),
     ]),
   )
-  let t678 = @simp.asm_rewrite_tac(@list.List([@int.int_abs_v1()]))
+  let t678 = @simp.asm_rewrite_tac(@list.List([@int.thm("INT_ABS")]))
   let t674 = @term_syntax.parse_term("(c : Int)")
   let t675 = @term_syntax.parse_term("(b : Int)")
   let t676 = @term_syntax.parse_term("(a : Int)")
   let t677 = @tactics.mp_tac(
     @bool.specl(
       @list.List([@term_syntax.parse_term("(n : Num)"), t676, t675, t674]),
-      int_coprime_pow_abs(),
+      thm_store.get("INT_COPRIME_POW_ABS"),
     ),
   )
   let t683 = @tactics.then_tac(
@@ -8523,23 +7245,17 @@ fn step_217() -> Unit raise {
 }
 
 ///|
-/// `INT_COPRIME_POW_ODD`
-pub fn int_coprime_pow_odd() -> @kernel.Thm {
-  thm_store.get("INT_COPRIME_POW_ODD")
-}
-
-///|
 /// INT_DIVIDES_PRIME_POW_LE
 fn step_218() -> Unit raise {
   let t696 = @meson.asm_meson_tac(
     @list.List([
-      int_divides_pow_le(),
-      int_prime_ge_2(),
-      int_prime_divpow(),
-      @int.int_abs_abs(),
-      int_prime_abs(),
-      int_divides_pow2(),
-      int_divides_prime_prime(),
+      thm_store.get("INT_DIVIDES_POW_LE"),
+      thm_store.get("INT_PRIME_GE_2"),
+      thm_store.get("INT_PRIME_DIVPOW"),
+      @int.thm("INT_ABS_ABS"),
+      thm_store.get("INT_PRIME_ABS"),
+      thm_store.get("INT_DIVIDES_POW2"),
+      thm_store.get("INT_DIVIDES_PRIME_PRIME"),
     ]),
   )
   let t695 = @list.List([
@@ -8551,7 +7267,7 @@ fn step_218() -> Unit raise {
     ),
     @tactics.all_tac,
   ])
-  let t694 = @simp.rewrite_tac(@list.List([@int.int_abs_pow()]))
+  let t694 = @simp.rewrite_tac(@list.List([@int.thm("INT_ABS_POW")]))
   let t693 = @simp.gen_rewrite_tac(
     fn(
       x690 : (@kernel.Term) -> @kernel.Thm raise,
@@ -8559,7 +7275,7 @@ fn step_218() -> Unit raise {
       let s691 = @equal.land_conv(x690)
       fn(x692 : @kernel.Term) -> @kernel.Thm raise { s691(x692) }
     },
-    @list.List([@equal.gsym(@int.int_divides_rabs())]),
+    @list.List([@equal.gsym(@int.thm("INT_DIVIDES_RABS"))]),
   )
   let t689 = @simp.gen_rewrite_tac(
     fn(
@@ -8568,10 +7284,10 @@ fn step_218() -> Unit raise {
       let s687 = @equal.land_conv(x686)
       fn(x688 : @kernel.Term) -> @kernel.Thm raise { s687(x688) }
     },
-    @list.List([@equal.gsym(@int.int_divides_labs())]),
+    @list.List([@equal.gsym(@int.thm("INT_DIVIDES_LABS"))]),
   )
   let t685 = @simp.asm_rewrite_tac(
-    @list.List([@int.int_pow_v1(), int_divides_1()]),
+    @list.List([@int.thm("INT_POW"), thm_store.get("INT_DIVIDES_1")]),
   )
   let t684 = @class.asm_cases_tac(@term_syntax.parse_term("(m : Num) == 0"))
   let t697 = @tactics.then_tac(
@@ -8605,18 +7321,12 @@ fn step_218() -> Unit raise {
 }
 
 ///|
-/// `INT_DIVIDES_PRIME_POW_LE`
-pub fn int_divides_prime_pow_le() -> @kernel.Thm {
-  thm_store.get("INT_DIVIDES_PRIME_POW_LE")
-}
-
-///|
 /// INT_EQ_PRIME_POW_ABS
 fn step_219() -> Unit raise {
   let t705 = @simp.asm_rewrite_tac(@list.List([]))
   let t704 = @class.asm_cases_tac(@term_syntax.parse_term("abs((p : Int)) == abs((q : Int))"))
   let t703 = @simp.asm_simp_tac(
-    @list.List([int_divides_prime_pow_le(), int_prime_abs()]),
+    @list.List([thm_store.get("INT_DIVIDES_PRIME_POW_LE"), thm_store.get("INT_PRIME_ABS")]),
   )
   let t702 = @simp.gen_rewrite_tac(
     fn(
@@ -8625,9 +7335,9 @@ fn step_219() -> Unit raise {
       let s700 = @equal.land_conv(x699)
       fn(x701 : @kernel.Term) -> @kernel.Thm raise { s700(x701) }
     },
-    @list.List([@equal.gsym(int_divides_antisym_abs())]),
+    @list.List([@equal.gsym(thm_store.get("INT_DIVIDES_ANTISYM_ABS"))]),
   )
-  let t698 = @simp.rewrite_tac(@list.List([@equal.gsym(@int.int_abs_pow())]))
+  let t698 = @simp.rewrite_tac(@list.List([@equal.gsym(@int.thm("INT_ABS_POW"))]))
   let t706 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -8653,22 +7363,16 @@ fn step_219() -> Unit raise {
 }
 
 ///|
-/// `INT_EQ_PRIME_POW_ABS`
-pub fn int_eq_prime_pow_abs() -> @kernel.Thm {
-  thm_store.get("INT_EQ_PRIME_POW_ABS")
-}
-
-///|
 /// INT_EQ_PRIME_POW_POS
 fn step_220() -> Unit raise {
-  let t711 = @simp.asm_simp_tac(@list.List([@int.int_abs_v1()]))
+  let t711 = @simp.asm_simp_tac(@list.List([@int.thm("INT_ABS")]))
   let t707 = @term_syntax.parse_term("(n : Num)")
   let t708 = @term_syntax.parse_term("(m : Num)")
   let t709 = @term_syntax.parse_term("(q : Int)")
   let t710 = @tactics.mp_tac(
     @bool.specl(
       @list.List([@term_syntax.parse_term("(p : Int)"), t709, t708, t707]),
-      int_eq_prime_pow_abs(),
+      thm_store.get("INT_EQ_PRIME_POW_ABS"),
     ),
   )
   let t712 = @tactics.then_tac(
@@ -8684,12 +7388,6 @@ fn step_220() -> Unit raise {
 }
 
 ///|
-/// `INT_EQ_PRIME_POW_POS`
-pub fn int_eq_prime_pow_pos() -> @kernel.Thm {
-  thm_store.get("INT_EQ_PRIME_POW_POS")
-}
-
-///|
 /// INT_DIVIDES_FACT_PRIME
 fn step_221() -> Unit raise {
   let t716 = @int.int_arith(@term_syntax.parse_term("abs(int_of_num((n : Num)) + int_of_num(1)) == int_of_num(n) + int_of_num(1)"))
@@ -8699,20 +7397,20 @@ fn step_221() -> Unit raise {
   )
   let t719 = @meson.asm_meson_tac(
     @list.List([
-      int_divides_le(),
+      thm_store.get("INT_DIVIDES_LE"),
       @int.int_arith(@term_syntax.parse_term("(x : Int) <= (n : Int) → x <= n + int_of_num(1)")),
-      int_divides_refl(),
-      @int.int_divides_labs(),
+      thm_store.get("INT_DIVIDES_REFL"),
+      @int.thm("INT_DIVIDES_LABS"),
       t718,
       t717,
       t716,
     ]),
   )
-  let t715 = @simp.rewrite_tac(@list.List([@equal.gsym(@int.int_of_num_suc())]))
+  let t715 = @simp.rewrite_tac(@list.List([@equal.gsym(@int.thm("INT_OF_NUM_SUC"))]))
   let t720 = @tactics.then_tac(
     @tactics.then_tac(
       @simp.asm_simp_tac(
-        @list.List([int_prime_divprod_eq(), @equal.gsym(@int.int_of_num_mul())]),
+        @list.List([thm_store.get("INT_PRIME_DIVPROD_EQ"), @equal.gsym(@int.thm("INT_OF_NUM_MUL"))]),
       ),
       t715,
     ),
@@ -8720,10 +7418,10 @@ fn step_221() -> Unit raise {
   )
   let t714 = @meson.asm_meson_tac(
     @list.List([
-      int_divides_one(),
-      int_prime_neg(),
-      int_prime_0(),
-      int_prime_1(),
+      thm_store.get("INT_DIVIDES_ONE"),
+      thm_store.get("INT_PRIME_NEG"),
+      thm_store.get("INT_PRIME_0"),
+      thm_store.get("INT_PRIME_1"),
     ]),
   )
   let t721 = @list.List([
@@ -8737,7 +7435,7 @@ fn step_221() -> Unit raise {
     ),
     t720,
   ])
-  let t713 = @simp.rewrite_tac(@list.List([@arith.fact()]))
+  let t713 = @simp.rewrite_tac(@list.List([@arith.thm("FACT")]))
   let t722 = @tactics.thenl(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -8754,12 +7452,6 @@ fn step_221() -> Unit raise {
       t722,
     ),
   )
-}
-
-///|
-/// `INT_DIVIDES_FACT_PRIME`
-pub fn int_divides_fact_prime() -> @kernel.Thm {
-  thm_store.get("INT_DIVIDES_FACT_PRIME")
 }
 
 ///|

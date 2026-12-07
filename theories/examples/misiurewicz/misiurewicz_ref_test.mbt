@@ -31,36 +31,36 @@ test "Examples/misiurewicz matches Examples/misiurewicz.ml" {
   log.capture_stdout()
   // BEGIN generated theorem list
   log.attempt("HAS_COMPLEX_DERIVATIVE_CEXP_COMPOSE", () => {
-    sthm(@misiurewicz.has_complex_derivative_cexp_compose())
+    sthm(@misiurewicz.thm("HAS_COMPLEX_DERIVATIVE_CEXP_COMPOSE"))
   })
   log.attempt("COMPLEX_DIFFERENTIABLE_CEXP_COMPOSE", () => {
-    sthm(@misiurewicz.complex_differentiable_cexp_compose())
+    sthm(@misiurewicz.thm("COMPLEX_DIFFERENTIABLE_CEXP_COMPOSE"))
   })
   log.attempt("COMPLEX_DERIVATIVE_CEXP_COMPOSE", () => {
-    sthm(@misiurewicz.complex_derivative_cexp_compose())
+    sthm(@misiurewicz.thm("COMPLEX_DERIVATIVE_CEXP_COMPOSE"))
   })
   log.attempt("COMPLEX_DIFFERENTIABLE_ITER_CEXP", () => {
-    sthm(@misiurewicz.complex_differentiable_iter_cexp())
+    sthm(@misiurewicz.thm("COMPLEX_DIFFERENTIABLE_ITER_CEXP"))
   })
   log.attempt("CONTINUOUS_ITER_CEXP", () => {
-    sthm(@misiurewicz.continuous_iter_cexp())
+    sthm(@misiurewicz.thm("CONTINUOUS_ITER_CEXP"))
   })
   log.attempt("HOLOMORPHIC_ON_ITER_CEXP", () => {
-    sthm(@misiurewicz.holomorphic_on_iter_cexp())
+    sthm(@misiurewicz.thm("HOLOMORPHIC_ON_ITER_CEXP"))
   })
   log.attempt("CONTINUOUS_ON_ITER_CEXP", () => {
-    sthm(@misiurewicz.continuous_on_iter_cexp())
+    sthm(@misiurewicz.thm("CONTINUOUS_ON_ITER_CEXP"))
   })
-  log.attempt("LEMMA_1", () => sthm(@misiurewicz.lemma_1()))
-  log.attempt("LEMMA_2a", () => sthm(@misiurewicz.lemma_2a()))
-  log.attempt("LEMMA_2b", () => sthm(@misiurewicz.lemma_2b()))
-  log.attempt("LEMMA_3", () => sthm(@misiurewicz.lemma_3()))
-  log.attempt("LEMMA_4", () => sthm(@misiurewicz.lemma_4()))
-  log.attempt("LEMMA_5", () => sthm(@misiurewicz.lemma_5()))
-  log.attempt("LEMMA_6", () => sthm(@misiurewicz.lemma_6()))
-  log.attempt("THEOREM", () => sthm(@misiurewicz.theorem()))
-  log.attempt("STRONG", () => sthm(@misiurewicz.strong()))
-  log.attempt("COROLLARY", () => sthm(@misiurewicz.corollary()))
+  log.attempt("LEMMA_1", () => sthm(@misiurewicz.thm("LEMMA_1")))
+  log.attempt("LEMMA_2a", () => sthm(@misiurewicz.thm("LEMMA_2a")))
+  log.attempt("LEMMA_2b", () => sthm(@misiurewicz.thm("LEMMA_2b")))
+  log.attempt("LEMMA_3", () => sthm(@misiurewicz.thm("LEMMA_3")))
+  log.attempt("LEMMA_4", () => sthm(@misiurewicz.thm("LEMMA_4")))
+  log.attempt("LEMMA_5", () => sthm(@misiurewicz.thm("LEMMA_5")))
+  log.attempt("LEMMA_6", () => sthm(@misiurewicz.thm("LEMMA_6")))
+  log.attempt("THEOREM", () => sthm(@misiurewicz.thm("THEOREM")))
+  log.attempt("STRONG", () => sthm(@misiurewicz.thm("STRONG")))
+  log.attempt("COROLLARY", () => sthm(@misiurewicz.thm("COROLLARY")))
   // END generated theorem list
   let tm = @term_syntax.parse_term
   log.attempt("types", () => {

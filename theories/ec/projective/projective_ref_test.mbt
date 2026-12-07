@@ -25,82 +25,82 @@ test "EC/projective matches EC/projective.ml" {
   log.show_theory_trace("EC/projective")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("projective_point", () => sthm(@projective.projective_point()))
-  log.attempt("projective_curve", () => sthm(@projective.projective_curve()))
+  log.attempt("projective_point", () => sthm(@projective.thm("projective_point")))
+  log.attempt("projective_curve", () => sthm(@projective.thm("projective_curve")))
   log.attempt("weierstrass_of_projective", () => {
-    sthm(@projective.weierstrass_of_projective())
+    sthm(@projective.thm("weierstrass_of_projective"))
   })
   log.attempt("projective_of_weierstrass", () => {
-    sthm(@projective.projective_of_weierstrass())
+    sthm(@projective.thm("projective_of_weierstrass"))
   })
-  log.attempt("projective_eq", () => sthm(@projective.projective_eq()))
-  log.attempt("projective_0", () => sthm(@projective.projective_0()))
-  log.attempt("projective_neg", () => sthm(@projective.projective_neg()))
-  log.attempt("projective_add", () => sthm(@projective.projective_add()))
+  log.attempt("projective_eq", () => sthm(@projective.thm("projective_eq")))
+  log.attempt("projective_0", () => sthm(@projective.thm("projective_0")))
+  log.attempt("projective_neg", () => sthm(@projective.thm("projective_neg")))
+  log.attempt("projective_add", () => sthm(@projective.thm("projective_add")))
   log.attempt("PROJECTIVE_CURVE_IMP_POINT", () => {
-    sthm(@projective.projective_curve_imp_point())
+    sthm(@projective.thm("PROJECTIVE_CURVE_IMP_POINT"))
   })
   log.attempt("PROJECTIVE_OF_WEIERSTRASS_POINT_EQ", () => {
-    sthm(@projective.projective_of_weierstrass_point_eq())
+    sthm(@projective.thm("PROJECTIVE_OF_WEIERSTRASS_POINT_EQ"))
   })
   log.attempt("PROJECTIVE_OF_WEIERSTRASS_POINT", () => {
-    sthm(@projective.projective_of_weierstrass_point())
+    sthm(@projective.thm("PROJECTIVE_OF_WEIERSTRASS_POINT"))
   })
   log.attempt("WEIERSTRASS_OF_PROJECTIVE_POINT", () => {
-    sthm(@projective.weierstrass_of_projective_point())
+    sthm(@projective.thm("WEIERSTRASS_OF_PROJECTIVE_POINT"))
   })
   log.attempt("PROJECTIVE_OF_WEIERSTRASS_EQ", () => {
-    sthm(@projective.projective_of_weierstrass_eq())
+    sthm(@projective.thm("PROJECTIVE_OF_WEIERSTRASS_EQ"))
   })
   log.attempt("WEIERSTRASS_OF_PROJECTIVE_EQ", () => {
-    sthm(@projective.weierstrass_of_projective_eq())
+    sthm(@projective.thm("WEIERSTRASS_OF_PROJECTIVE_EQ"))
   })
   log.attempt("WEIERSTRASS_OF_PROJECTIVE_OF_WEIERSTRASS", () => {
-    sthm(@projective.weierstrass_of_projective_of_weierstrass())
+    sthm(@projective.thm("WEIERSTRASS_OF_PROJECTIVE_OF_WEIERSTRASS"))
   })
   log.attempt("PROJECTIVE_OF_WEIERSTRASS_OF_PROJECTIVE", () => {
-    sthm(@projective.projective_of_weierstrass_of_projective())
+    sthm(@projective.thm("PROJECTIVE_OF_WEIERSTRASS_OF_PROJECTIVE"))
   })
   log.attempt("PROJECTIVE_OF_WEIERSTRASS_CURVE_EQ", () => {
-    sthm(@projective.projective_of_weierstrass_curve_eq())
+    sthm(@projective.thm("PROJECTIVE_OF_WEIERSTRASS_CURVE_EQ"))
   })
   log.attempt("PROJECTIVE_OF_WEIERSTRASS_CURVE", () => {
-    sthm(@projective.projective_of_weierstrass_curve())
+    sthm(@projective.thm("PROJECTIVE_OF_WEIERSTRASS_CURVE"))
   })
   log.attempt("WEIERSTRASS_OF_PROJECTIVE_CURVE", () => {
-    sthm(@projective.weierstrass_of_projective_curve())
+    sthm(@projective.thm("WEIERSTRASS_OF_PROJECTIVE_CURVE"))
   })
   log.attempt("PROJECTIVE_POINT_NEG", () => {
-    sthm(@projective.projective_point_neg())
+    sthm(@projective.thm("PROJECTIVE_POINT_NEG"))
   })
   log.attempt("PROJECTIVE_CURVE_NEG", () => {
-    sthm(@projective.projective_curve_neg())
+    sthm(@projective.thm("PROJECTIVE_CURVE_NEG"))
   })
   log.attempt("WEIERSTRASS_OF_PROJECTIVE_NEG", () => {
-    sthm(@projective.weierstrass_of_projective_neg())
+    sthm(@projective.thm("WEIERSTRASS_OF_PROJECTIVE_NEG"))
   })
-  log.attempt("PROJECTIVE_EQ_NEG", () => sthm(@projective.projective_eq_neg()))
+  log.attempt("PROJECTIVE_EQ_NEG", () => sthm(@projective.thm("PROJECTIVE_EQ_NEG")))
   log.attempt("WEIERSTRASS_OF_PROJECTIVE_NEG_OF_WEIERSTRASS", () => {
-    sthm(@projective.weierstrass_of_projective_neg_of_weierstrass())
+    sthm(@projective.thm("WEIERSTRASS_OF_PROJECTIVE_NEG_OF_WEIERSTRASS"))
   })
   log.attempt("PROJECTIVE_OF_WEIERSTRASS_NEG", () => {
-    sthm(@projective.projective_of_weierstrass_neg())
+    sthm(@projective.thm("PROJECTIVE_OF_WEIERSTRASS_NEG"))
   })
   log.attempt("PROJECTIVE_POINT_ADD", () => {
-    sthm(@projective.projective_point_add())
+    sthm(@projective.thm("PROJECTIVE_POINT_ADD"))
   })
   log.attempt("PROJECTIVE_CURVE_ADD", () => {
-    sthm(@projective.projective_curve_add())
+    sthm(@projective.thm("PROJECTIVE_CURVE_ADD"))
   })
   log.attempt("WEIERSTRASS_OF_PROJECTIVE_ADD", () => {
-    sthm(@projective.weierstrass_of_projective_add())
+    sthm(@projective.thm("WEIERSTRASS_OF_PROJECTIVE_ADD"))
   })
-  log.attempt("PROJECTIVE_EQ_ADD", () => sthm(@projective.projective_eq_add()))
+  log.attempt("PROJECTIVE_EQ_ADD", () => sthm(@projective.thm("PROJECTIVE_EQ_ADD")))
   log.attempt("WEIERSTRASS_OF_PROJECTIVE_ADD_OF_WEIERSTRASS", () => {
-    sthm(@projective.weierstrass_of_projective_add_of_weierstrass())
+    sthm(@projective.thm("WEIERSTRASS_OF_PROJECTIVE_ADD_OF_WEIERSTRASS"))
   })
   log.attempt("PROJECTIVE_OF_WEIERSTRASS_ADD", () => {
-    sthm(@projective.projective_of_weierstrass_add())
+    sthm(@projective.thm("PROJECTIVE_OF_WEIERSTRASS_ADD"))
   })
   // END generated theorem list
   let tm = @term_syntax.parse_term

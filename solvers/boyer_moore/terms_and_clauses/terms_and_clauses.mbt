@@ -4,6 +4,12 @@
 let thm_store : @theory.Store = @theory.store("Boyer_Moore/terms_and_clauses")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// `SUBST_CONV`
 pub fn subst_conv(x1 : @list.List[(@kernel.Thm, @kernel.Term)], x2 : @kernel.Term, x3 : @kernel.Term) -> @kernel.Thm raise {
   let thvars = x1
@@ -31,7 +37,7 @@ fn step_1() -> Unit raise {
     let tm = x9
     (@kernel.type_of(tm) == boolty)
   }, x10)
-  let t13 = @bool.conjuncts_rule(@bool.spec(@term_syntax.parse_term("(b : Bool)"), @theorems.eq_clauses()))
+  let t13 = @bool.conjuncts_rule(@bool.spec(@term_syntax.parse_term("(b : Bool)"), @theorems.thm("EQ_CLAUSES")))
   let t11 = @term_syntax.parse_term("(b : Bool)")
   let clist = @lib.map((x12 : @kernel.Thm) => @bool.gen(t11, x12), t13)
   let tb = @lib.hd(clist)
@@ -139,21 +145,9 @@ pub fn rewrite_explicit_value(x27 : @kernel.Term) -> @kernel.Thm raise {
 }
 
 ///|
-/// `COND_T`
-pub fn cond_t() -> @kernel.Thm {
-  thm_store.get("COND_T")
-}
-
-///|
-/// `COND_F`
-pub fn cond_f() -> @kernel.Thm {
-  thm_store.get("COND_F")
-}
-
-///|
 /// COND_T, COND_F
 fn step_2() -> Unit raise {
-  match @bool.conjuncts_rule(@bool.spec_all(@class.cond_clauses())) {
+  match @bool.conjuncts_rule(@bool.spec_all(@class.thm("COND_CLAUSES"))) {
     More(cond_t, tail=More(cond_f, tail=Empty)) => {
       thm_store.set("COND_T", cond_t)
       thm_store.set("COND_F", cond_f)
@@ -173,24 +167,12 @@ fn step_3() -> Unit raise {
 }
 
 ///|
-/// `COND_LEFT`
-pub fn cond_left() -> @kernel.Thm {
-  thm_store.get("COND_LEFT")
-}
-
-///|
 /// COND_RIGHT
 fn step_4() -> Unit raise {
   let t35 = @simp.rewrite_tac(@list.List([]))
   let t34 = @class.bool_cases_tac(@term_syntax.parse_term("(b : Bool)"))
   let t36 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t34), t35)
   thm_store.set("COND_RIGHT", @tactics.prove(@term_syntax.parse_term("∀ b : Bool, ∀ y : X, ∀ y' : X, ∀ x : X, (!b → y == y') → (if b { x } else { y }) == (if b { x } else { y' })"), t36))
-}
-
-///|
-/// `COND_RIGHT`
-pub fn cond_right() -> @kernel.Thm {
-  thm_store.get("COND_RIGHT")
 }
 
 ///|
@@ -202,23 +184,11 @@ fn step_5() -> Unit raise {
 }
 
 ///|
-/// `COND_RIGHT_F`
-pub fn cond_right_f() -> @kernel.Thm {
-  thm_store.get("COND_RIGHT_F")
-}
-
-///|
 /// COND_T_F
 fn step_6() -> Unit raise {
   let t39 = @simp.rewrite_tac(@list.List([]))
   let t40 = @tactics.then_tac(@class.bool_cases_tac(@term_syntax.parse_term("(b : Bool)")), t39)
   thm_store.set("COND_T_F", @tactics.prove(@term_syntax.parse_term("(if (b : Bool) { true } else { false }) == b"), t40))
-}
-
-///|
-/// `COND_T_F`
-pub fn cond_t_f() -> @kernel.Thm {
-  thm_store.get("COND_T_F")
 }
 
 ///|
@@ -233,24 +203,24 @@ pub fn rewrite_conditional(x41 : (@list.List[@kernel.Term]) -> ((@kernel.Term) -
     let (b_p, (x, y)) = @class.dest_cond(tm1)
     if @support.is_t(b_p) {
       let t44 = rewrite(assumps)
-      @kernel.trans(th1, @equal.thenc(@simp.rewr_conv(cond_t()), t44)(tm1))
+      @kernel.trans(th1, @equal.thenc(@simp.rewr_conv(thm_store.get("COND_T")), t44)(tm1))
     } else {
       if @support.is_f(b_p) {
         let t45 = rewrite(assumps)
-        @kernel.trans(th1, @equal.thenc(@simp.rewr_conv(cond_f()), t45)(tm1))
+        @kernel.trans(th1, @equal.thenc(@simp.rewr_conv(thm_store.get("COND_F")), t45)(tm1))
       } else {
         let th2 = @bool.disch(b_p, rewrite(assumps.prepend(b_p))(x))
         let x_p = @kernel.rand(@kernel.rand(@kernel.concl(th2)))
-        let th3 = @bool.mp(@bool.ispecl(@list.List([b_p, x, x_p, y]), cond_left()), th2)
+        let th3 = @bool.mp(@bool.ispecl(@list.List([b_p, x, x_p, y]), thm_store.get("COND_LEFT")), th2)
         let _ = @equal.rhs(@kernel.concl(th3))
         let notb_p = @bool.mk_neg(b_p)
         let th4 = @bool.disch(notb_p, rewrite(assumps.prepend(notb_p))(y))
         let y_p = @kernel.rand(@kernel.rand(@kernel.concl(th4)))
-        let th5 = @bool.mp(@bool.ispecl(@list.List([b_p, y, y_p, x_p]), cond_right()), th4)
+        let th5 = @bool.mp(@bool.ispecl(@list.List([b_p, y, y_p, x_p]), thm_store.get("COND_RIGHT")), th4)
         let t47 = @equal.rhs(@kernel.concl(th5))
-        let t48 = @equal.try_conv(@simp.rewr_conv(cond_t_f()))
-        let t46 = @simp.rewr_conv(cond_right_f())
-        let th6 = @equal.orelsec(@equal.orelsec(@simp.rewr_conv(@class.cond_id()), t46), t48)(t47)
+        let t48 = @equal.try_conv(@simp.rewr_conv(thm_store.get("COND_T_F")))
+        let t46 = @simp.rewr_conv(thm_store.get("COND_RIGHT_F"))
+        let th6 = @equal.orelsec(@equal.orelsec(@simp.rewr_conv(@class.thm("COND_ID")), t46), t48)(t47)
         @kernel.trans(@kernel.trans(@kernel.trans(th1, th3), th5), th6)
       }
     }
@@ -269,12 +239,6 @@ fn step_7() -> Unit raise {
 }
 
 ///|
-/// `EQ_T`
-pub fn eq_t() -> @kernel.Thm {
-  thm_store.get("EQ_T")
-}
-
-///|
 /// EQ_EQ
 fn step_8() -> Unit raise {
   let t52 = @simp.rewrite_tac(@list.List([]))
@@ -284,23 +248,11 @@ fn step_8() -> Unit raise {
 }
 
 ///|
-/// `EQ_EQ`
-pub fn eq_eq() -> @kernel.Thm {
-  thm_store.get("EQ_EQ")
-}
-
-///|
 /// EQ_F
 fn step_9() -> Unit raise {
   let t54 = @simp.rewrite_tac(@list.List([]))
   let t55 = @tactics.then_tac(@class.bool_cases_tac(@term_syntax.parse_term("(x : Bool)")), t54)
   thm_store.set("EQ_F", @tactics.prove(@term_syntax.parse_term("((x : Bool) == false) == (if x { false } else { true })"), t55))
-}
-
-///|
-/// `EQ_F`
-pub fn eq_f() -> @kernel.Thm {
-  thm_store.get("EQ_F")
 }
 
 ///|
@@ -348,15 +300,15 @@ pub fn rewrite_equality(x62 : (@list.List[@kernel.Term]) -> ((@list.List[@kernel
     let tm1 = @equal.rhs(@kernel.concl(th1))
     let (l, r) = @kernel.dest_eq(tm1)
     if (l == r) {
-      @kernel.trans(th1, @bool.eqt_intro(@bool.ispec(l, @theorems.eq_refl())))
+      @kernel.trans(th1, @bool.eqt_intro(@bool.ispec(l, @theorems.thm("EQ_REFL"))))
     } else {
       try {
         @kernel.trans(th1, prove_terms_not_eq(l, r))
       } catch {
         Failure(_) => {
-          let t68 = @equal.try_conv(@simp.rewr_conv(eq_f()))
-          let t67 = @simp.rewr_conv(eq_eq())
-          let th2 = @equal.orelsec(@equal.orelsec(@simp.rewr_conv(eq_t()), t67), t68)(tm1)
+          let t68 = @equal.try_conv(@simp.rewr_conv(thm_store.get("EQ_F")))
+          let t67 = @simp.rewr_conv(thm_store.get("EQ_EQ"))
+          let th2 = @equal.orelsec(@equal.orelsec(@simp.rewr_conv(thm_store.get("EQ_T")), t67), t68)(tm1)
           let th3 = rewrite_with_lemmas(rewrite, hyp_chain, assumps, @equal.rhs(@kernel.concl(th2)))
           @kernel.trans(@kernel.trans(th1, th2), th3)
         }
@@ -528,10 +480,10 @@ pub fn move_cond_up_conv(x94 : @kernel.Term) -> @kernel.Thm raise {
         if @kernel.is_comb(tm) {
           let (op, arg) = @kernel.dest_comb(tm)
           if @class.is_cond(op) {
-            @equal.thenc(@simp.rewr_conv(@class.cond_rator()), move_cond_up_conv)(tm)
+            @equal.thenc(@simp.rewr_conv(@class.thm("COND_RATOR")), move_cond_up_conv)(tm)
           } else {
             if @class.is_cond(arg) {
-              @equal.thenc(@simp.rewr_conv(@class.cond_rand()), move_cond_up_conv)(tm)
+              @equal.thenc(@simp.rewr_conv(@class.thm("COND_RAND")), move_cond_up_conv)(tm)
             } else {
               let t98 = @equal.rand_conv(move_cond_up_conv)
               let th = @equal.thenc(@equal.rator_conv(move_cond_up_conv), t98)(tm)
@@ -563,12 +515,6 @@ fn step_10() -> Unit raise {
 }
 
 ///|
-/// `COND_OR`
-pub fn cond_or() -> @kernel.Thm {
-  thm_store.get("COND_OR")
-}
-
-///|
 /// `MOVE_NOT_THRU_CONDS_CONV`
 pub fn move_not_thru_conds_conv(x101 : @kernel.Term) -> @kernel.Thm raise {
   let tm = x101
@@ -577,9 +523,9 @@ pub fn move_not_thru_conds_conv(x101 : @kernel.Term) -> @kernel.Thm raise {
       if @class.is_cond(@kernel.rand(tm)) {
         let t103 = @equal.rand_conv(move_not_thru_conds_conv)
         let t102 = @equal.rator_conv(@equal.rand_conv(move_not_thru_conds_conv))
-        @equal.thenc(@equal.thenc(@simp.rewr_conv(@class.cond_rand()), t102), t103)(tm)
+        @equal.thenc(@equal.thenc(@simp.rewr_conv(@class.thm("COND_RAND")), t102), t103)(tm)
       } else {
-        @equal.try_conv(@simp.rewr_conv(@clausal_form.not_not_norm()))(tm)
+        @equal.try_conv(@simp.rewr_conv(@clausal_form.thm("NOT_NOT_NORM")))(tm)
       }
     } else {
       @equal.all_conv(tm)
@@ -596,8 +542,8 @@ pub fn expand_one_cond_conv(x104 : @kernel.Term) -> @kernel.Thm raise {
   let tm = x104
   try {
     let t106 = @equal.rator_conv(@equal.rand_conv(@equal.rator_conv(@equal.rand_conv(move_not_thru_conds_conv))))
-    let t105 = @simp.rewr_conv(@clausal_form.cond_expand())
-    @equal.thenc(@equal.orelsec(@simp.rewr_conv(cond_or()), t105), t106)(tm)
+    let t105 = @simp.rewr_conv(@clausal_form.thm("COND_EXPAND"))
+    @equal.thenc(@equal.orelsec(@simp.rewr_conv(thm_store.get("COND_OR")), t105), t106)(tm)
   } catch {
     Failure(_) => raise Failure("EXPAND_ONE_COND_CONV")
     e => raise e
@@ -613,7 +559,7 @@ pub fn or_over_ands_conv(x107 : (@kernel.Term) -> @kernel.Thm raise, x108 : @ker
     if @basics.is_conj(@kernel.rand(tm)) {
       let t112 = @equal.rand_conv((x111 : @kernel.Term) => or_over_ands_conv(conv, x111))
       let t110 = @equal.rator_conv(@equal.rand_conv((x109 : @kernel.Term) => or_over_ands_conv(conv, x109)))
-      @equal.thenc(@equal.thenc(@simp.rewr_conv(@clausal_form.left_or_over_and()), t110), t112)(tm)
+      @equal.thenc(@equal.thenc(@simp.rewr_conv(@clausal_form.thm("LEFT_OR_OVER_AND")), t110), t112)(tm)
     } else {
       conv(tm)
     }
@@ -670,10 +616,10 @@ pub fn simplify_one_literal(x122 : Int64, x123 : @kernel.Term) -> ((@kernel.Thm,
       let tm_2 = @equal.rhs(@kernel.concl(th))
       let th_p = @equal.ap_term(@term_syntax.parse_term("op_tilde"), th)
       if @support.is_t(tm_2) {
-        @kernel.trans(th_p, @lib.el(1, @bool.conjuncts_rule(@class.not_clauses())))
+        @kernel.trans(th_p, @lib.el(1, @bool.conjuncts_rule(@class.thm("NOT_CLAUSES"))))
       } else {
         if @support.is_f(tm_2) {
-          @kernel.trans(th_p, @lib.el(2, @bool.conjuncts_rule(@class.not_clauses())))
+          @kernel.trans(th_p, @lib.el(2, @bool.conjuncts_rule(@class.thm("NOT_CLAUSES"))))
         } else {
           th_p
         }
@@ -857,15 +803,9 @@ pub fn hl_simplify_heuristic(x158 : @list.List[@kernel.Thm], x159 : (@kernel.Ter
 ///|
 /// NOT_EQ_F
 fn step_11() -> Unit raise {
-  let t162 = @lib.el(1, @bool.conjuncts_rule(@class.not_clauses()))
-  let t161 = @bool.spec_all(@theorems.refl_clause())
+  let t162 = @lib.el(1, @bool.conjuncts_rule(@class.thm("NOT_CLAUSES")))
+  let t161 = @bool.spec_all(@theorems.thm("REFL_CLAUSE"))
   thm_store.set("NOT_EQ_F", @bool.gen_all(@kernel.trans(@equal.ap_term(@term_syntax.parse_term("op_tilde"), t161), t162)))
-}
-
-///|
-/// `NOT_EQ_F`
-pub fn not_eq_f() -> @kernel.Thm {
-  thm_store.get("NOT_EQ_F")
 }
 
 ///|
@@ -904,8 +844,8 @@ pub fn subst_heuristic(x163 : @kernel.Term, x164 : Bool) -> ((@list.List[(@kerne
           e => raise e
         })
         let t171 = subst_conv(@list.List([(@kernel.assume_rule(eq), v_1)]), tm, tm)
-        let th2 = @equal.subs(@list.List([@bool.ispec(t_1, not_eq_f())]), t171)
-        let th3 = @bool.spec(eq, @class.excluded_middle())
+        let th2 = @equal.subs(@list.List([@bool.ispec(t_1, thm_store.get("NOT_EQ_F"))]), t171)
+        let th3 = @bool.spec(eq, @class.thm("EXCLUDED_MIDDLE"))
         let tm_p = @equal.rhs(@kernel.concl(th2))
         let proof : (@kernel.Thm) -> @kernel.Thm raise = fn(x172 : @kernel.Thm) -> @kernel.Thm raise {
           let th = x172

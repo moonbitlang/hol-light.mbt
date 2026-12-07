@@ -4,6 +4,12 @@
 let thm_store : @theory.Store = @theory.store("100/quartic")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// 100/quartic.ml:1
 fn step_1() -> Unit raise {
   @realax.prioritize_real(())
@@ -17,22 +23,10 @@ fn step_2() -> Unit raise {
 }
 
 ///|
-/// `QUARTIC_1`
-pub fn quartic_1_v1() -> @kernel.Thm {
-  thm_store.get("QUARTIC_1#v1")
-}
-
-///|
 /// QUARTIC_2
 fn step_3() -> Unit raise {
   let t2 = @tactics.conv_tac(@calc_rat.real_ring)
   thm_store.set("QUARTIC_2", @tactics.prove(@term_syntax.parse_term("pow((y : Real), 3) - (b : Real) * pow(y, 2) + (((a : Real) * (c : Real) - real_of_num(4) * (d : Real)) * y - pow(a, 2) * d + (real_of_num(4) * (b * d) - pow(c, 2))) == real_of_num(0) && pow((R : Real), 2) == pow(a, 2) / real_of_num(4) - b + y && R == real_of_num(0) && pow((s : Real), 2) == pow(y, 2) - real_of_num(4) * d && pow((D : Real), 2) == real_of_num(3) * (pow(a, 2) / real_of_num(4)) - real_of_num(2) * b + real_of_num(2) * s && (x : Real) == -a / real_of_num(4) + (R / real_of_num(2) - D / real_of_num(2)) → pow(x, 4) + (a * pow(x, 3) + (b * pow(x, 2) + (c * x + d))) == real_of_num(0)"), t2))
-}
-
-///|
-/// `QUARTIC_2`
-pub fn quartic_2() -> @kernel.Thm {
-  thm_store.get("QUARTIC_2")
 }
 
 ///|
@@ -43,22 +37,10 @@ fn step_4() -> Unit raise {
 }
 
 ///|
-/// `QUARTIC_3`
-pub fn quartic_3() -> @kernel.Thm {
-  thm_store.get("QUARTIC_3")
-}
-
-///|
 /// QUARTIC_4
 fn step_5() -> Unit raise {
   let t4 = @tactics.conv_tac(@calc_rat.real_ring)
   thm_store.set("QUARTIC_4", @tactics.prove(@term_syntax.parse_term("pow((y : Real), 3) - (b : Real) * pow(y, 2) + (((a : Real) * (c : Real) - real_of_num(4) * (d : Real)) * y - pow(a, 2) * d + (real_of_num(4) * (b * d) - pow(c, 2))) == real_of_num(0) && pow((R : Real), 2) == pow(a, 2) / real_of_num(4) - b + y && R == real_of_num(0) && pow((s : Real), 2) == pow(y, 2) - real_of_num(4) * d && pow((E : Real), 2) == real_of_num(3) * (pow(a, 2) / real_of_num(4)) - real_of_num(2) * b - real_of_num(2) * s && (x : Real) == -a / real_of_num(4) - R / real_of_num(2) - E / real_of_num(2) → pow(x, 4) + (a * pow(x, 3) + (b * pow(x, 2) + (c * x + d))) == real_of_num(0)"), t4))
-}
-
-///|
-/// `QUARTIC_4`
-pub fn quartic_4() -> @kernel.Thm {
-  thm_store.get("QUARTIC_4")
 }
 
 ///|
@@ -69,22 +51,10 @@ fn step_6() -> Unit raise {
 }
 
 ///|
-/// `QUARTIC_1'`
-pub fn quartic_1_p() -> @kernel.Thm {
-  thm_store.get("QUARTIC_1'")
-}
-
-///|
 /// QUARTIC_2'
 fn step_7() -> Unit raise {
   let t6 = @tactics.conv_tac(@calc_rat.real_field)
   thm_store.set("QUARTIC_2'", @tactics.prove(@term_syntax.parse_term("pow((y : Real), 3) - (b : Real) * pow(y, 2) + (((a : Real) * (c : Real) - real_of_num(4) * (d : Real)) * y - pow(a, 2) * d + (real_of_num(4) * (b * d) - pow(c, 2))) == real_of_num(0) && pow((R : Real), 2) == pow(a, 2) / real_of_num(4) - b + y && !(R == real_of_num(0)) && pow((D : Real), 2) == real_of_num(3) * (pow(a, 2) / real_of_num(4)) - pow(R, 2) - real_of_num(2) * b + (real_of_num(4) * (a * b) - real_of_num(8) * c - pow(a, 3)) / (real_of_num(4) * R) && (x : Real) == -a / real_of_num(4) + (R / real_of_num(2) - D / real_of_num(2)) → pow(x, 4) + (a * pow(x, 3) + (b * pow(x, 2) + (c * x + d))) == real_of_num(0)"), t6))
-}
-
-///|
-/// `QUARTIC_2'`
-pub fn quartic_2_p() -> @kernel.Thm {
-  thm_store.get("QUARTIC_2'")
 }
 
 ///|
@@ -95,22 +65,10 @@ fn step_8() -> Unit raise {
 }
 
 ///|
-/// `QUARTIC_3'`
-pub fn quartic_3_p() -> @kernel.Thm {
-  thm_store.get("QUARTIC_3'")
-}
-
-///|
 /// QUARTIC_4'
 fn step_9() -> Unit raise {
   let t8 = @tactics.conv_tac(@calc_rat.real_field)
   thm_store.set("QUARTIC_4'", @tactics.prove(@term_syntax.parse_term("pow((y : Real), 3) - (b : Real) * pow(y, 2) + (((a : Real) * (c : Real) - real_of_num(4) * (d : Real)) * y - pow(a, 2) * d + (real_of_num(4) * (b * d) - pow(c, 2))) == real_of_num(0) && pow((R : Real), 2) == pow(a, 2) / real_of_num(4) - b + y && !(R == real_of_num(0)) && pow((E : Real), 2) == real_of_num(3) * (pow(a, 2) / real_of_num(4)) - pow(R, 2) - real_of_num(2) * b - (real_of_num(4) * (a * b) - real_of_num(8) * c - pow(a, 3)) / (real_of_num(4) * R) && (x : Real) == -a / real_of_num(4) - R / real_of_num(2) - E / real_of_num(2) → pow(x, 4) + (a * pow(x, 3) + (b * pow(x, 2) + (c * x + d))) == real_of_num(0)"), t8))
-}
-
-///|
-/// `QUARTIC_4'`
-pub fn quartic_4_p() -> @kernel.Thm {
-  thm_store.get("QUARTIC_4'")
 }
 
 ///|
@@ -121,22 +79,10 @@ fn step_10() -> Unit raise {
 }
 
 ///|
-/// `QUARTIC_1`
-pub fn quartic_1_v2() -> @kernel.Thm {
-  thm_store.get("QUARTIC_1#v2")
-}
-
-///|
 /// QUARTIC_1
 fn step_11() -> Unit raise {
   let t10 = @tactics.conv_tac(@calc_rat.real_field)
   thm_store.set("QUARTIC_1", @tactics.prove(@term_syntax.parse_term("pow((y : Real), 3) - (b : Real) * pow(y, 2) + (((a : Real) * (c : Real) - real_of_num(4) * (d : Real)) * y - pow(a, 2) * d + (real_of_num(4) * (b * d) - pow(c, 2))) == real_of_num(0) && pow((R : Real), 2) == pow(a, 2) / real_of_num(4) - b + y && pow((s : Real), 2) == pow(y, 2) - real_of_num(4) * d && pow((D : Real), 2) == (if R == real_of_num(0) { real_of_num(3) * (pow(a, 2) / real_of_num(4)) - real_of_num(2) * b + real_of_num(2) * s } else { real_of_num(3) * (pow(a, 2) / real_of_num(4)) - pow(R, 2) - real_of_num(2) * b + (real_of_num(4) * (a * b) - real_of_num(8) * c - pow(a, 3)) / (real_of_num(4) * R) }) && pow((E : Real), 2) == (if R == real_of_num(0) { real_of_num(3) * (pow(a, 2) / real_of_num(4)) - real_of_num(2) * b - real_of_num(2) * s } else { real_of_num(3) * (pow(a, 2) / real_of_num(4)) - pow(R, 2) - real_of_num(2) * b - (real_of_num(4) * (a * b) - real_of_num(8) * c - pow(a, 3)) / (real_of_num(4) * R) }) && ((x : Real) == -a / real_of_num(4) + (R / real_of_num(2) + D / real_of_num(2)) || x == -a / real_of_num(4) - R / real_of_num(2) + E / real_of_num(2)) → pow(x, 4) + (a * pow(x, 3) + (b * pow(x, 2) + (c * x + d))) == real_of_num(0)"), t10))
-}
-
-///|
-/// `QUARTIC_1`
-pub fn quartic_1() -> @kernel.Thm {
-  thm_store.get("QUARTIC_1")
 }
 
 ///|
@@ -154,12 +100,6 @@ fn step_12() -> Unit raise {
 }
 
 ///|
-/// `QUARTIC_CASES`
-pub fn quartic_cases_v1() -> @kernel.Thm {
-  thm_store.get("QUARTIC_CASES#v1")
-}
-
-///|
 /// QUARTIC_CASES
 fn step_13() -> Unit raise {
   let t21 = @tactics.conv_tac(@calc_rat.real_field)
@@ -174,22 +114,10 @@ fn step_13() -> Unit raise {
 }
 
 ///|
-/// `QUARTIC_CASES`
-pub fn quartic_cases_v2() -> @kernel.Thm {
-  thm_store.get("QUARTIC_CASES#v2")
-}
-
-///|
 /// QUARTIC_CASES
 fn step_14() -> Unit raise {
   let t23 = @tactics.conv_tac(@calc_rat.real_field)
   thm_store.set("QUARTIC_CASES", @tactics.prove(@term_syntax.parse_term("pow((y : Real), 3) - (b : Real) * pow(y, 2) + (((a : Real) * (c : Real) - real_of_num(4) * (d : Real)) * y - pow(a, 2) * d + (real_of_num(4) * (b * d) - pow(c, 2))) == real_of_num(0) && pow((R : Real), 2) == pow(a, 2) / real_of_num(4) - b + y && pow((s : Real), 2) == pow(y, 2) - real_of_num(4) * d && pow((D : Real), 2) == (if R == real_of_num(0) { real_of_num(3) * (pow(a, 2) / real_of_num(4)) - real_of_num(2) * b + real_of_num(2) * s } else { real_of_num(3) * (pow(a, 2) / real_of_num(4)) - pow(R, 2) - real_of_num(2) * b + (real_of_num(4) * (a * b) - real_of_num(8) * c - pow(a, 3)) / (real_of_num(4) * R) }) && pow((E : Real), 2) == (if R == real_of_num(0) { real_of_num(3) * (pow(a, 2) / real_of_num(4)) - real_of_num(2) * b - real_of_num(2) * s } else { real_of_num(3) * (pow(a, 2) / real_of_num(4)) - pow(R, 2) - real_of_num(2) * b - (real_of_num(4) * (a * b) - real_of_num(8) * c - pow(a, 3)) / (real_of_num(4) * R) }) → (pow((x : Real), 4) + (a * pow(x, 3) + (b * pow(x, 2) + (c * x + d))) == real_of_num(0)) == (x == -a / real_of_num(4) + (R / real_of_num(2) + D / real_of_num(2)) || x == -a / real_of_num(4) + (R / real_of_num(2) - D / real_of_num(2)) || x == -a / real_of_num(4) - R / real_of_num(2) + E / real_of_num(2) || x == -a / real_of_num(4) - R / real_of_num(2) - E / real_of_num(2))"), t23))
-}
-
-///|
-/// `QUARTIC_CASES`
-pub fn quartic_cases() -> @kernel.Thm {
-  thm_store.get("QUARTIC_CASES")
 }
 
 ///|

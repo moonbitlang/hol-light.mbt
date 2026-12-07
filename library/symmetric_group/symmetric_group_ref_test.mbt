@@ -23,79 +23,79 @@ test "Library/symmetric_group matches Library/symmetric_group.ml" {
   log.show_theory_trace("Library/symmetric_group")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("symmetric_group", () => sthm(@symmetric_group.symmetric_group()))
+  log.attempt("symmetric_group", () => sthm(@symmetric_group.thm("symmetric_group")))
   log.attempt("SYMMETRIC_GROUP", () => {
-    sthm(@symmetric_group.symmetric_group_v1())
+    sthm(@symmetric_group.thm("SYMMETRIC_GROUP"))
   })
   log.attempt("FINITE_SYMMETRIC_GROUP", () => {
-    sthm(@symmetric_group.finite_symmetric_group())
+    sthm(@symmetric_group.thm("FINITE_SYMMETRIC_GROUP"))
   })
   log.attempt("CARD_SYMMETRIC_GROUP", () => {
-    sthm(@symmetric_group.card_symmetric_group())
+    sthm(@symmetric_group.thm("CARD_SYMMETRIC_GROUP"))
   })
   log.attempt("SYMMETRIC_GROUP_MUL", () => {
-    sthm(@symmetric_group.symmetric_group_mul())
+    sthm(@symmetric_group.thm("SYMMETRIC_GROUP_MUL"))
   })
   log.attempt("SYMMETRIC_GROUP_INV", () => {
-    sthm(@symmetric_group.symmetric_group_inv())
+    sthm(@symmetric_group.thm("SYMMETRIC_GROUP_INV"))
   })
   log.attempt("SYMMETRIC_GROUP_ID", () => {
-    sthm(@symmetric_group.symmetric_group_id())
+    sthm(@symmetric_group.thm("SYMMETRIC_GROUP_ID"))
   })
   log.attempt("SWAP_IN_SYMMETRIC_GROUP", () => {
-    sthm(@symmetric_group.swap_in_symmetric_group())
+    sthm(@symmetric_group.thm("SWAP_IN_SYMMETRIC_GROUP"))
   })
   log.attempt("THREE_CYCLE_IN_SYMMETRIC", () => {
-    sthm(@symmetric_group.three_cycle_in_symmetric())
+    sthm(@symmetric_group.thm("THREE_CYCLE_IN_SYMMETRIC"))
   })
   log.attempt("CAYLEY_THEOREM_EXPLICIT", () => {
-    sthm(@symmetric_group.cayley_theorem_explicit())
+    sthm(@symmetric_group.thm("CAYLEY_THEOREM_EXPLICIT"))
   })
-  log.attempt("CAYLEY_THEOREM", () => sthm(@symmetric_group.cayley_theorem()))
+  log.attempt("CAYLEY_THEOREM", () => sthm(@symmetric_group.thm("CAYLEY_THEOREM")))
   log.attempt("SYMMETRIC_GROUP_ACTION", () => {
-    sthm(@symmetric_group.symmetric_group_action())
+    sthm(@symmetric_group.thm("SYMMETRIC_GROUP_ACTION"))
   })
   log.attempt("CHAIN_STEP_THREE_CYCLES_GEN", () => {
-    sthm(@symmetric_group.chain_step_three_cycles_gen())
+    sthm(@symmetric_group.thm("CHAIN_STEP_THREE_CYCLES_GEN"))
   })
   log.attempt("NOT_SOLVABLE_SYMMETRIC_GROUP", () => {
-    sthm(@symmetric_group.not_solvable_symmetric_group())
+    sthm(@symmetric_group.thm("NOT_SOLVABLE_SYMMETRIC_GROUP"))
   })
   log.attempt("POINT_TRANSPOSITIONS_GENERATE_ALL", () => {
-    sthm(@symmetric_group.point_transpositions_generate_all())
+    sthm(@symmetric_group.thm("POINT_TRANSPOSITIONS_GENERATE_ALL"))
   })
   log.attempt("RESTRICT_SYMMETRIC_GROUP_HOMOMORPHISM", () => {
-    sthm(@symmetric_group.restrict_symmetric_group_homomorphism())
+    sthm(@symmetric_group.thm("RESTRICT_SYMMETRIC_GROUP_HOMOMORPHISM"))
   })
   log.attempt("SUBGROUP_RESTRICT_PERMUTES", () => {
-    sthm(@symmetric_group.subgroup_restrict_permutes())
+    sthm(@symmetric_group.thm("SUBGROUP_RESTRICT_PERMUTES"))
   })
   log.attempt("ALL_TRANSPOSITIONS_GENERATE_SYMMETRIC", () => {
-    sthm(@symmetric_group.all_transpositions_generate_symmetric())
+    sthm(@symmetric_group.thm("ALL_TRANSPOSITIONS_GENERATE_SYMMETRIC"))
   })
   log.attempt("SYMMETRIC_GROUP_POW", () => {
-    sthm(@symmetric_group.symmetric_group_pow())
+    sthm(@symmetric_group.thm("SYMMETRIC_GROUP_POW"))
   })
   log.attempt("SYMMETRIC_GROUP_POW_IN", () => {
-    sthm(@symmetric_group.symmetric_group_pow_in())
+    sthm(@symmetric_group.thm("SYMMETRIC_GROUP_POW_IN"))
   })
   log.attempt("PRIME_ORDER_PERM_NO_FIXPOINT", () => {
-    sthm(@symmetric_group.prime_order_perm_no_fixpoint())
+    sthm(@symmetric_group.thm("PRIME_ORDER_PERM_NO_FIXPOINT"))
   })
   log.attempt("PRIME_ORDER_POW_PERM", () => {
-    sthm(@symmetric_group.prime_order_pow_perm())
+    sthm(@symmetric_group.thm("PRIME_ORDER_POW_PERM"))
   })
   log.attempt("PRIME_ORDER_PERM_ORBIT", () => {
-    sthm(@symmetric_group.prime_order_perm_orbit())
+    sthm(@symmetric_group.thm("PRIME_ORDER_PERM_ORBIT"))
   })
   log.attempt("SWAP_CONJUGATE_IN_SUBGROUP", () => {
-    sthm(@symmetric_group.swap_conjugate_in_subgroup())
+    sthm(@symmetric_group.thm("SWAP_CONJUGATE_IN_SUBGROUP"))
   })
   log.attempt("TRANSPOSITION_PCYCLE_GENERATES", () => {
-    sthm(@symmetric_group.transposition_pcycle_generates())
+    sthm(@symmetric_group.thm("TRANSPOSITION_PCYCLE_GENERATES"))
   })
   log.attempt("TRANSITIVE_TRANSPOSITION_GENERATES_SYMMETRIC", () => {
-    sthm(@symmetric_group.transitive_transposition_generates_symmetric())
+    sthm(@symmetric_group.thm("TRANSITIVE_TRANSPOSITION_GENERATES_SYMMETRIC"))
   })
   // END generated theorem list
   let tm = @term_syntax.parse_term

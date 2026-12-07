@@ -34,7 +34,7 @@ test "Int32 Fibonacci equivalence includes wrapping overflow" {
     ),
   )
   // n loop iterations, with state (a, b) and simultaneous update (b, a + b).
-  let loop_def = @recursion.new_recursive_definition(@nums.num_recursion())(
+  let loop_def = @recursion.new_recursive_definition(@nums.thm("num_RECURSION"))(
     @term_syntax.parse_term(
       "(∀ a : Word[32], ∀ b : Word[32], (fib32_loop : (Num, Word[32], Word[32]) -> Word[32])(0, a, b) == a) && (∀ n : Num, ∀ a : Word[32], ∀ b : Word[32], fib32_loop(SUC(n), a, b) == fib32_loop(n, b, word_add(a, b)))",
     ),
@@ -53,13 +53,13 @@ test "Int32 Fibonacci equivalence includes wrapping overflow" {
     @tactics.then_tac(
       @nums.induct_tac,
       @simp.asm_rewrite_tac(
-        @list.List([loop_def, @equal.gsym(recurrence), @arith.add_clauses()]),
+        @list.List([loop_def, @equal.gsym(recurrence), @arith.thm("ADD_CLAUSES")]),
       ),
     ),
   )
   let n = @term_syntax.parse_term("(n : Num)")
   let at_zero = @simp.rewrite_rule(
-    @list.List([recursive, @arith.add_clauses()]),
+    @list.List([recursive, @arith.thm("ADD_CLAUSES")]),
   )(
     @bool.gen(
       n,

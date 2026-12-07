@@ -6,65 +6,11 @@ import {
 }
 
 // Values
-pub fn appell_sequence() -> @hol_light_kernel.Thm
-
-pub fn binom() -> @hol_light_kernel.Thm
-
-pub fn binom_0() -> @hol_light_kernel.Thm
-
-pub fn binom_1() -> @hol_light_kernel.Thm
-
-pub fn binom_both_step() -> @hol_light_kernel.Thm
-
-pub fn binom_both_step_down() -> @hol_light_kernel.Thm
-
-pub fn binom_both_step_real() -> @hol_light_kernel.Thm
-
-pub fn binom_bottom_step() -> @hol_light_kernel.Thm
-
-pub fn binom_bottom_step_real() -> @hol_light_kernel.Thm
-
-pub fn binom_eq_0() -> @hol_light_kernel.Thm
-
-pub fn binom_fact() -> @hol_light_kernel.Thm
-
-pub fn binom_ge_top() -> @hol_light_kernel.Thm
-
-pub fn binom_lt() -> @hol_light_kernel.Thm
-
-pub fn binom_mul_shift() -> @hol_light_kernel.Thm
-
-pub fn binom_penult() -> @hol_light_kernel.Thm
-
-pub fn binom_refl() -> @hol_light_kernel.Thm
-
-pub fn binom_sym() -> @hol_light_kernel.Thm
-
-pub fn binom_top_step() -> @hol_light_kernel.Thm
-
-pub fn binom_top_step_real() -> @hol_light_kernel.Thm
-
-pub fn binom_v1() -> @hol_light_kernel.Thm
-
-pub fn binomial_theorem() -> @hol_light_kernel.Thm
-
-pub fn card_restricted_powerset() -> @hol_light_kernel.Thm
-
-pub fn divides_coprime_binom() -> @hol_light_kernel.Thm
-
-pub fn divides_gcd_binom() -> @hol_light_kernel.Thm
-
-pub fn divides_prime_binom() -> @hol_light_kernel.Thm
-
-pub fn has_size_restricted_powerset() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
 pub fn num_binom_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn real_binomial_theorem() -> @hol_light_kernel.Thm
-
-pub fn real_of_num_binom() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

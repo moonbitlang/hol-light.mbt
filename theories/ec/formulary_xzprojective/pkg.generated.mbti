@@ -8,13 +8,7 @@ import {
 // Values
 pub fn load() -> Unit
 
-pub fn mladd_1987_m() -> @hol_light_kernel.Thm
-
-pub fn mladd_1987_m_v1() -> @hol_light_kernel.Thm
-
-pub fn okeya_sakurai_1() -> @hol_light_kernel.Thm
-
-pub fn okeya_sakurai_1_v1() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

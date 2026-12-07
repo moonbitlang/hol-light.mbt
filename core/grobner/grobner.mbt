@@ -602,7 +602,7 @@ fn step_1() -> Unit raise {
         if pol_6 == @list.List([]) {
           (1L, @num.num_1, @list.List([]))
         } else {
-          let vars_p = vars_4.prepend(@kernel.concl(@bool.truth()))
+          let vars_p = vars_4.prepend(@kernel.concl(@bool.thm("TRUTH")))
           let grob_z = @list.List([
             (
               @num.num_1,
@@ -767,7 +767,7 @@ fn step_1() -> Unit raise {
   }
   let t203 = @simp.asm_simp_tac(@list.List([]))
   let t202 = @simp.once_rewrite_tac(
-    @list.List([@equal.gsym(@class.contrapos_thm())]),
+    @list.List([@equal.gsym(@class.thm("CONTRAPOS_THM"))]),
   )
   let t195 = @term_syntax.parse_term("(c : A)")
   let t196 = @term_syntax.parse_term("(d : A)")
@@ -843,7 +843,7 @@ fn step_1() -> Unit raise {
   })
   let t191 = @tactics.repeat_tac(@tactics.gen_tac)
   let t190 = @simp.asm_rewrite_tac(
-    @list.List([@equal.gsym(@class.de_morgan_thm())]),
+    @list.List([@equal.gsym(@class.thm("DE_MORGAN_THM"))]),
   )
   let t204 = @tactics.then_tac(
     @tactics.then_tac(
@@ -939,16 +939,16 @@ fn step_1() -> Unit raise {
         fn(x216 : @kernel.Term) -> @kernel.Thm raise { s215(x216) }
       },
       @list.List([
-        @theorems.and_forall_thm(),
-        @theorems.left_and_forall_thm(),
-        @theorems.right_and_forall_thm(),
-        @class.left_or_forall_thm(),
-        @class.right_or_forall_thm(),
-        @theorems.or_exists_thm(),
-        @theorems.left_or_exists_thm(),
-        @theorems.right_or_exists_thm(),
-        @theorems.left_and_exists_thm(),
-        @theorems.right_and_exists_thm(),
+        @theorems.thm("AND_FORALL_THM"),
+        @theorems.thm("LEFT_AND_FORALL_THM"),
+        @theorems.thm("RIGHT_AND_FORALL_THM"),
+        @class.thm("LEFT_OR_FORALL_THM"),
+        @class.thm("RIGHT_OR_FORALL_THM"),
+        @theorems.thm("OR_EXISTS_THM"),
+        @theorems.thm("LEFT_OR_EXISTS_THM"),
+        @theorems.thm("RIGHT_OR_EXISTS_THM"),
+        @theorems.thm("LEFT_AND_EXISTS_THM"),
+        @theorems.thm("RIGHT_AND_EXISTS_THM"),
       ]),
     )
     let t213 = if @bool.is_iff(
@@ -2596,24 +2596,24 @@ fn step_2() -> Unit raise {
   )
   let pre_elim_thm_p_p = @equal.conv_rule(
     @equal.rand_conv(@canon.nnf_conv),
-    @arith.pre_elim_thm(),
+    @arith.thm("PRE_ELIM_THM"),
   )
   let sub_elim_thm_p_p = @equal.conv_rule(
     @equal.rand_conv(@canon.nnf_conv),
-    @arith.sub_elim_thm(),
+    @arith.thm("SUB_ELIM_THM"),
   )
   let divmod_elim_thm_p_p = @equal.conv_rule(
     @equal.rand_conv(@canon.nnf_conv),
-    @arith.divmod_elim_thm(),
+    @arith.thm("DIVMOD_ELIM_THM"),
   )
   let t389 = @simp.rewrite_tac(
-    @list.List([@arith.not_even(), @arith.not_odd()]),
+    @list.List([@arith.thm("NOT_EVEN"), @arith.thm("NOT_ODD")]),
   )
-  let t387 = @equal.gsym(@arith.odd_exists())
-  let t388 = @equal.gsym(@arith.even_exists())
+  let t387 = @equal.gsym(@arith.thm("ODD_EXISTS"))
+  let t388 = @equal.gsym(@arith.thm("EVEN_EXISTS"))
   let t390 = @tactics.then_tac(
     @simp.rewrite_tac(
-      @list.List([@equal.gsym(@class.not_exists_thm()), t388, t387]),
+      @list.List([@equal.gsym(@class.thm("NOT_EXISTS_THM")), t388, t387]),
     ),
     t389,
   )
@@ -2658,7 +2658,7 @@ fn step_2() -> Unit raise {
         let ty = @kernel.type_of(t_2)
         let v = @basics.genvar(ty)
         let p = @kernel.mk_abs(v, @basics.subst(@list.List([(v, t_2)]), tm_2))
-        let th0 = if pos { pre_elim_thm_p_p } else { @arith.pre_elim_thm_p() }
+        let th0 = if pos { pre_elim_thm_p_p } else { @arith.thm("PRE_ELIM_THM'") }
         let th1 = @kernel.inst_rule(
           @list.List([(p, p_tm), (@kernel.rand(t_2), n_tm)]),
           th0,
@@ -2691,7 +2691,7 @@ fn step_2() -> Unit raise {
             let th0_1 = if pos {
               sub_elim_thm_p_p
             } else {
-              @arith.sub_elim_thm_p()
+              @arith.thm("SUB_ELIM_THM'")
             }
             let t402 = (@kernel.rand(t_4), b_tm)
             let th1_1 = @kernel.inst_rule(
@@ -2732,7 +2732,7 @@ fn step_2() -> Unit raise {
                 let th0_2 = if pos {
                   divmod_elim_thm_p_p
                 } else {
-                  @arith.divmod_elim_thm_p()
+                  @arith.thm("DIVMOD_ELIM_THM'")
                 }
                 let th1_2 = @kernel.inst_rule(
                   @list.List([(p_2, q_tm), (x, m_tm), (y, n_tm)]),
@@ -2810,20 +2810,20 @@ pub fn num_simplify_conv(x : @kernel.Term) -> @kernel.Thm raise {
 fn step_3() -> Unit raise {
   let t421 = @simp.rewrite_tac(
     @list.List([
-      @arith.eq_add_lcancel(),
-      @arith.eq_add_lcancel_0(),
-      @arith.mult_eq_0(),
+      @arith.thm("EQ_ADD_LCANCEL"),
+      @arith.thm("EQ_ADD_LCANCEL_0"),
+      @arith.thm("MULT_EQ_0"),
     ]),
   )
   let t419 = @term_syntax.parse_term("(a : Num) + ((b : Num) + ((c : Num) + ((d : Num) + (e : Num)))) == a + (c + (e + (b + d)))")
   let t420 = @simp.once_rewrite_tac(
-    @list.List([@theorems.ac(@arith.add_ac())(t419)]),
+    @list.List([@theorems.ac(@arith.thm("ADD_AC"))(t419)]),
   )
   let t418 = @simp.rewrite_tac(
     @list.List([
-      @arith.left_add_distrib(),
-      @arith.right_add_distrib(),
-      @equal.gsym(@arith.add_assoc()),
+      @arith.thm("LEFT_ADD_DISTRIB"),
+      @arith.thm("RIGHT_ADD_DISTRIB"),
+      @equal.gsym(@arith.thm("ADD_ASSOC")),
     ]),
   )
   let t422 = @tactics.then_tac(
@@ -2864,9 +2864,9 @@ fn step_3() -> Unit raise {
     t422,
   )
   let t435 = @meson.asm_meson_tac(
-    @list.List([num_integral_lemma, @arith.add_sym(), @arith.mult_sym()]),
+    @list.List([num_integral_lemma, @arith.thm("ADD_SYM"), @arith.thm("MULT_SYM")]),
   )
-  let t431 = @simp.rewrite_rule(@list.List([@arith.le_exists()]))
+  let t431 = @simp.rewrite_rule(@list.List([@arith.thm("LE_EXISTS")]))
   let t432 = @tactics.choose_then(fn(
     x428 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -2942,14 +2942,14 @@ fn step_3() -> Unit raise {
   let t427 = @tactics.disj_cases_tac(
     @bool.specl(
       @list.List([@term_syntax.parse_term("(y : Num)"), t426]),
-      @arith.le_cases(),
+      @arith.thm("LE_CASES"),
     ),
   )
   let t424 = @term_syntax.parse_term("(x : Num)")
   let t425 = @tactics.disj_cases_tac(
     @bool.specl(
       @list.List([@term_syntax.parse_term("(w : Num)"), t424]),
-      @arith.le_cases(),
+      @arith.thm("LE_CASES"),
     ),
   )
   let t423 = @tactics.repeat_tac(@tactics.gen_tac)
@@ -2959,7 +2959,7 @@ fn step_3() -> Unit raise {
         @tactics.then_tac(
           @tactics.then_tac(
             @simp.rewrite_tac(
-              @list.List([@arith.mult_clauses(), @arith.eq_add_lcancel()]),
+              @list.List([@arith.thm("MULT_CLAUSES"), @arith.thm("EQ_ADD_LCANCEL")]),
             ),
             t423,
           ),
@@ -2994,7 +2994,7 @@ fn step_3() -> Unit raise {
       t438,
       t437,
       num_integral,
-      @bool.truth(),
+      @bool.thm("TRUTH"),
       @normalizer.num_normalize_conv,
     ),
   )
@@ -3007,7 +3007,7 @@ fn step_3() -> Unit raise {
         let s444 = @equal.depth_conv(x443)
         fn(x445 : @kernel.Term) -> @kernel.Thm raise { s444(x445) }
       },
-      @list.List([@arith.add1()]),
+      @list.List([@arith.thm("ADD1")]),
     ),
   )
   let t_tm = @term_syntax.parse_term("true")

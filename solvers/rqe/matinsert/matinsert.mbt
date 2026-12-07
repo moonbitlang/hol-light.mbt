@@ -17,10 +17,10 @@ fn step_1() -> Unit raise {
         } else {
           @defs.dest_interpsign(@lib.hd(isigns_thms))
         }
-        let const_thm_p = @drule.match_mp(@bool.ispec(set, @matinsert_thms.matinsert_lem0()))(const_thm)
-        let const_thm_p_p = @simp.pure_rewrite_rule(@list.List([@equal.gsym(@defs.interpsign())]))(const_thm_p)
+        let const_thm_p = @drule.match_mp(@bool.ispec(set, @matinsert_thms.thm("matinsert_lem0")))(const_thm)
+        let const_thm_p_p = @simp.pure_rewrite_rule(@list.List([@equal.gsym(@defs.thm("interpsign"))]))(const_thm_p)
         let isigns_thms_p = @rqe_lib.insertat(i, const_thm_p_p, isigns_thms)
-        let isigns_thms_p_p = if (isigns_thm == @bool.truth()) {
+        let isigns_thms_p_p = if (isigns_thm == @bool.thm("TRUTH")) {
           @lib.butlast(isigns_thms_p)
         } else {
           isigns_thms_p
@@ -51,7 +51,7 @@ pub fn[TA] matinsert_v1(x4 : @list.List[@kernel.Term], x5 : Int64, x6 : @kernel.
   let const_thm_p = @bool.gen(@lib.hd(vars), const_thm)
   let (rol_thm, all2_thm) = @defs.interpmat_thms(mat_thm)
   let part_thm = @defs.partition_line_conv(@kernel.dest_comb(@kernel.concl(rol_thm)).1)
-  let isigns_thms = @bool.conjuncts_rule(@simp.rewrite_rule(@list.List([@lists.all2(), part_thm]))(all2_thm))
+  let isigns_thms = @bool.conjuncts_rule(@simp.rewrite_rule(@list.List([@lists.thm("ALL2"), part_thm]))(all2_thm))
   let isigns_thms_p = @lib.map(rowinsert(i)(const_thm_p), isigns_thms)
   let all2_thm_p = @defs.mk_all2_interpsigns(part_thm, isigns_thms_p)
   let mat_thm_p = @defs.mk_interpmat_thm(rol_thm, all2_thm_p)
@@ -131,7 +131,7 @@ fn step_4() -> Unit raise {
   pl_length_c.set(fn(x18 : @kernel.Term) -> @kernel.Thm raise {
     let pts = x18
     let lpts = @kernel.mk_comb(len_tm, @kernel.mk_comb(pl_tm, pts))
-    let lthm = @num_calc_simp.arith_simp_conv(@list.List([@work_thms.partition_line_length(), @lists.length()]))(lpts)
+    let lthm = @num_calc_simp.arith_simp_conv(@list.List([@work_thms.thm("PARTITION_LINE_LENGTH"), @lists.thm("LENGTH")]))(lpts)
     let pts_p = @kernel.dest_eq(@kernel.concl(lthm)).1
     let n = @nums.dest_small_numeral(pts_p)
     let suc_thm = mk_suc_v1(n)

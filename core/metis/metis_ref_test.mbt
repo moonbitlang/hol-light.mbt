@@ -41,7 +41,7 @@ test "metis matches metis.ml" {
   pv(
     "lemma",
     "∀ p : Bool, ∀ q : Bool, p && q → q && p",
-    @metis.metis_tac(@list.singleton(@theorems.conj_sym())),
+    @metis.metis_tac(@list.singleton(@theorems.thm("CONJ_SYM"))),
   )
   pv(
     "group",

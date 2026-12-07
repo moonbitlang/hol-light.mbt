@@ -22,83 +22,83 @@ test "Library/components matches Library/components.ml" {
   log.show_theory_trace("Library/components")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("component_tybij", () => sthm(@components.component_tybij()))
-  log.attempt("COMPONENT_INJ", () => sthm(@components.component_inj()))
-  log.attempt("FORALL_COMPONENT", () => sthm(@components.forall_component()))
-  log.attempt("EXISTS_COMPONENT", () => sthm(@components.exists_component()))
-  log.attempt("read_def", () => sthm(@components.read_def()))
-  log.attempt("write_def", () => sthm(@components.write_def()))
-  log.attempt("read", () => sthm(@components.read()))
-  log.attempt("write", () => sthm(@components.write()))
-  log.attempt("COMPONENT_EQ", () => sthm(@components.component_eq()))
-  log.attempt("entirety", () => sthm(@components.entirety()))
-  log.attempt("READ_ENTIRETY", () => sthm(@components.read_entirety()))
-  log.attempt("WRITE_ENTIRETY", () => sthm(@components.write_entirety()))
+  log.attempt("component_tybij", () => sthm(@components.thm("component_tybij")))
+  log.attempt("COMPONENT_INJ", () => sthm(@components.thm("COMPONENT_INJ")))
+  log.attempt("FORALL_COMPONENT", () => sthm(@components.thm("FORALL_COMPONENT")))
+  log.attempt("EXISTS_COMPONENT", () => sthm(@components.thm("EXISTS_COMPONENT")))
+  log.attempt("read_def", () => sthm(@components.thm("read_def")))
+  log.attempt("write_def", () => sthm(@components.thm("write_def")))
+  log.attempt("read", () => sthm(@components.thm("read")))
+  log.attempt("write", () => sthm(@components.thm("write")))
+  log.attempt("COMPONENT_EQ", () => sthm(@components.thm("COMPONENT_EQ")))
+  log.attempt("entirety", () => sthm(@components.thm("entirety")))
+  log.attempt("READ_ENTIRETY", () => sthm(@components.thm("READ_ENTIRETY")))
+  log.attempt("WRITE_ENTIRETY", () => sthm(@components.thm("WRITE_ENTIRETY")))
   log.attempt("READ_WRITE_ENTIRETY", () => {
-    sthm(@components.read_write_entirety())
+    sthm(@components.thm("READ_WRITE_ENTIRETY"))
   })
-  log.attempt("component_compose", () => sthm(@components.component_compose()))
+  log.attempt("component_compose", () => sthm(@components.thm("component_compose")))
   log.attempt("COMPONENT_COMPOSE_ASSOC", () => {
-    sthm(@components.component_compose_assoc())
+    sthm(@components.thm("COMPONENT_COMPOSE_ASSOC"))
   })
   log.attempt("READ_COMPONENT_COMPOSE", () => {
-    sthm(@components.read_component_compose())
+    sthm(@components.thm("READ_COMPONENT_COMPOSE"))
   })
   log.attempt("WRITE_COMPONENT_COMPOSE", () => {
-    sthm(@components.write_component_compose())
+    sthm(@components.thm("WRITE_COMPONENT_COMPOSE"))
   })
-  log.attempt("COMPOSE_ENTIRETY", () => sthm(@components.compose_entirety()))
+  log.attempt("COMPOSE_ENTIRETY", () => sthm(@components.thm("COMPOSE_ENTIRETY")))
   log.attempt("READ_WRITE_COMPONENT_COMPOSE", () => {
-    sthm(@components.read_write_component_compose())
+    sthm(@components.thm("READ_WRITE_COMPONENT_COMPOSE"))
   })
-  log.attempt("read_over_write", () => sthm(@components.read_over_write()))
-  log.attempt("write_over_write", () => sthm(@components.write_over_write()))
-  log.attempt("write_over_read", () => sthm(@components.write_over_read()))
+  log.attempt("read_over_write", () => sthm(@components.thm("read_over_write")))
+  log.attempt("write_over_write", () => sthm(@components.thm("write_over_write")))
+  log.attempt("write_over_read", () => sthm(@components.thm("write_over_read")))
   log.attempt("weak_read_over_write", () => {
-    sthm(@components.weak_read_over_write())
+    sthm(@components.thm("weak_read_over_write"))
   })
-  log.attempt("valid_component", () => sthm(@components.valid_component()))
+  log.attempt("valid_component", () => sthm(@components.thm("valid_component")))
   log.attempt("VALID_COMPONENT_COMPOSE", () => {
-    sthm(@components.valid_component_compose())
+    sthm(@components.thm("VALID_COMPONENT_COMPOSE"))
   })
   log.attempt("VALID_COMPONENT_ENTIRETY", () => {
-    sthm(@components.valid_component_entirety())
+    sthm(@components.thm("VALID_COMPONENT_ENTIRETY"))
   })
   log.attempt("weakly_valid_component", () => {
-    sthm(@components.weakly_valid_component())
+    sthm(@components.thm("weakly_valid_component"))
   })
   log.attempt("VALID_IMP_WEAKLY_VALID_COMPONENT", () => {
-    sthm(@components.valid_imp_weakly_valid_component())
+    sthm(@components.thm("VALID_IMP_WEAKLY_VALID_COMPONENT"))
   })
   log.attempt("WEAKLY_VALID_COMPONENT_ENTIRETY", () => {
-    sthm(@components.weakly_valid_component_entirety())
+    sthm(@components.thm("WEAKLY_VALID_COMPONENT_ENTIRETY"))
   })
   log.attempt("strongly_valid_component", () => {
-    sthm(@components.strongly_valid_component())
+    sthm(@components.thm("strongly_valid_component"))
   })
   log.attempt("STRONGLY_VALID_IMP_VALID_COMPONENT", () => {
-    sthm(@components.strongly_valid_imp_valid_component())
+    sthm(@components.thm("STRONGLY_VALID_IMP_VALID_COMPONENT"))
   })
   log.attempt("STRONGLY_VALID_COMPONENT_COMPOSE", () => {
-    sthm(@components.strongly_valid_component_compose())
+    sthm(@components.thm("STRONGLY_VALID_COMPONENT_COMPOSE"))
   })
   log.attempt("STRONGLY_VALID_COMPONENT_ENTIRETY", () => {
-    sthm(@components.strongly_valid_component_entirety())
+    sthm(@components.thm("STRONGLY_VALID_COMPONENT_ENTIRETY"))
   })
   log.attempt("extensionally_valid_component", () => {
-    sthm(@components.extensionally_valid_component())
+    sthm(@components.thm("extensionally_valid_component"))
   })
   log.attempt("STRONGLY_VALID_IMP_EXTENSIONALLY_VALID_COMPONENT", () => {
-    sthm(@components.strongly_valid_imp_extensionally_valid_component())
+    sthm(@components.thm("STRONGLY_VALID_IMP_EXTENSIONALLY_VALID_COMPONENT"))
   })
   log.attempt("EXTENSIONALLY_VALID_COMPONENT_ENTIRETY", () => {
-    sthm(@components.extensionally_valid_component_entirety())
+    sthm(@components.thm("EXTENSIONALLY_VALID_COMPONENT_ENTIRETY"))
   })
   log.attempt("orthogonal_components", () => {
-    sthm(@components.orthogonal_components())
+    sthm(@components.thm("orthogonal_components"))
   })
   log.attempt("ORTHOGONAL_COMPONENTS_SYM", () => {
-    sthm(@components.orthogonal_components_sym())
+    sthm(@components.thm("ORTHOGONAL_COMPONENTS_SYM"))
   })
   // END generated theorem list
   let tm = @term_syntax.parse_term

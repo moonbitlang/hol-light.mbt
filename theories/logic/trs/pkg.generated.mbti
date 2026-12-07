@@ -6,31 +6,11 @@ import {
 }
 
 // Values
-pub fn convergent_delete_left() -> @hol_light_kernel.Thm
-
-pub fn convergent_modify() -> @hol_light_kernel.Thm
-
-pub fn convergent_modify_lemma() -> @hol_light_kernel.Thm
-
-pub fn convergent_modify_lemma_v1() -> @hol_light_kernel.Thm
-
-pub fn equivalent_joinable_modify() -> @hol_light_kernel.Thm
-
-pub fn equivalent_modify() -> @hol_light_kernel.Thm
-
-pub fn equivalent_modify_right() -> @hol_light_kernel.Thm
-
-pub fn equivalent_rstc_modify() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
 pub fn load_alone() -> Unit
 
-pub fn trs_cases() -> @hol_light_kernel.Thm
-
-pub fn trs_induct() -> @hol_light_kernel.Thm
-
-pub fn trs_rules() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

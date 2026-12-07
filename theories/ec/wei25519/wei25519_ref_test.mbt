@@ -26,42 +26,42 @@ test "EC/wei25519 matches EC/wei25519.ml" {
   log.show_theory_trace("EC/wei25519")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("p_25519", () => sthm(@wei25519.p_25519()))
-  log.attempt("n_25519", () => sthm(@wei25519.n_25519()))
-  log.attempt("a_25519", () => sthm(@wei25519.a_25519()))
-  log.attempt("b_25519", () => sthm(@wei25519.b_25519()))
-  log.attempt("G_25519", () => sthm(@wei25519.g_25519()))
-  log.attempt("GG_25519", () => sthm(@wei25519.gg_25519()))
-  log.attempt("P_25519", () => sthm(@wei25519.p_25519_v1()))
-  log.attempt("N_25519", () => sthm(@wei25519.n_25519_v1()))
-  log.attempt("PRIME_P25519", () => sthm(@wei25519.prime_p25519()))
-  log.attempt("PRIME_N25519", () => sthm(@wei25519.prime_n25519()))
-  log.attempt("wei25519_group", () => sthm(@wei25519.wei25519_group()))
-  log.attempt("WEI25519_GROUP", () => sthm(@wei25519.wei25519_group_v1()))
+  log.attempt("p_25519", () => sthm(@wei25519.thm("p_25519")))
+  log.attempt("n_25519", () => sthm(@wei25519.thm("n_25519")))
+  log.attempt("a_25519", () => sthm(@wei25519.thm("a_25519")))
+  log.attempt("b_25519", () => sthm(@wei25519.thm("b_25519")))
+  log.attempt("G_25519", () => sthm(@wei25519.thm("G_25519")))
+  log.attempt("GG_25519", () => sthm(@wei25519.thm("GG_25519")))
+  log.attempt("P_25519", () => sthm(@wei25519.thm("P_25519")))
+  log.attempt("N_25519", () => sthm(@wei25519.thm("N_25519")))
+  log.attempt("PRIME_P25519", () => sthm(@wei25519.thm("PRIME_P25519")))
+  log.attempt("PRIME_N25519", () => sthm(@wei25519.thm("PRIME_N25519")))
+  log.attempt("wei25519_group", () => sthm(@wei25519.thm("wei25519_group")))
+  log.attempt("WEI25519_GROUP", () => sthm(@wei25519.thm("WEI25519_GROUP")))
   log.attempt("FINITE_GROUP_CARRIER_WEI25519", () => {
-    sthm(@wei25519.finite_group_carrier_wei25519())
+    sthm(@wei25519.thm("FINITE_GROUP_CARRIER_WEI25519"))
   })
   log.attempt("GENERATOR_IN_GROUP_CARRIER_WEI25519", () => {
-    sthm(@wei25519.generator_in_group_carrier_wei25519())
+    sthm(@wei25519.thm("GENERATOR_IN_GROUP_CARRIER_WEI25519"))
   })
   log.attempt("GROUP_ELEMENT_ORDER_WEI25519_G25519", () => {
-    sthm(@wei25519.group_element_order_wei25519_g25519())
+    sthm(@wei25519.thm("GROUP_ELEMENT_ORDER_WEI25519_G25519"))
   })
   log.attempt("FULLGENERATOR_IN_GROUP_CARRIER_WEI25519", () => {
-    sthm(@wei25519.fullgenerator_in_group_carrier_wei25519())
+    sthm(@wei25519.thm("FULLGENERATOR_IN_GROUP_CARRIER_WEI25519"))
   })
   log.attempt("GROUP_ELEMENT_ORDER_WEI25519_GG25519", () => {
-    sthm(@wei25519.group_element_order_wei25519_gg25519())
+    sthm(@wei25519.thm("GROUP_ELEMENT_ORDER_WEI25519_GG25519"))
   })
-  log.attempt("SIZE_WEI25519_GROUP", () => sthm(@wei25519.size_wei25519_group()))
+  log.attempt("SIZE_WEI25519_GROUP", () => sthm(@wei25519.thm("SIZE_WEI25519_GROUP")))
   log.attempt("GENERATED_WEI25519_GROUP", () => {
-    sthm(@wei25519.generated_wei25519_group())
+    sthm(@wei25519.thm("GENERATED_WEI25519_GROUP"))
   })
   log.attempt("CYCLIC_WEI25519_GROUP", () => {
-    sthm(@wei25519.cyclic_wei25519_group())
+    sthm(@wei25519.thm("CYCLIC_WEI25519_GROUP"))
   })
   log.attempt("ABELIAN_WEI25519_GROUP", () => {
-    sthm(@wei25519.abelian_wei25519_group())
+    sthm(@wei25519.thm("ABELIAN_WEI25519_GROUP"))
   })
   // END generated theorem list
   let tm = @term_syntax.parse_term

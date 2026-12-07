@@ -7,153 +7,17 @@ import {
 }
 
 // Values
-pub fn century_anchor() -> @hol_light_kernel.Thm
-
-pub fn century_base_all() -> @hol_light_kernel.Thm
-
 pub fn compute_cumdays(Int64) -> @hol_light_kernel.Thm raise
 
 pub fn compute_year_doomsday(Int64) -> @hol_light_kernel.Thm raise
 
-pub fn cumdays_400() -> @hol_light_kernel.Thm
-
-pub fn cumdays_before() -> @hol_light_kernel.Thm
-
-pub fn cumdays_before_step() -> @hol_light_kernel.Thm
-
-pub fn cumulative_days() -> @hol_light_kernel.Thm
-
-pub fn cumulative_days_400_mod7() -> @hol_light_kernel.Thm
-
-pub fn cumulative_days_suc() -> @hol_light_kernel.Thm
-
-pub fn day_1776_7_4() -> @hol_light_kernel.Thm
-
-pub fn day_1966_12_14() -> @hol_light_kernel.Thm
-
-pub fn day_1969_7_20() -> @hol_light_kernel.Thm
-
-pub fn day_1989_11_9() -> @hol_light_kernel.Thm
-
-pub fn day_2000_1_1() -> @hol_light_kernel.Thm
-
-pub fn day_2005_03_25() -> @hol_light_kernel.Thm
-
-pub fn day_2026_3_26() -> @hol_light_kernel.Thm
-
-pub fn day_induct() -> @hol_light_kernel.Thm
-
-pub fn day_number() -> @hol_light_kernel.Thm
-
-pub fn day_of_week() -> @hol_light_kernel.Thm
-
-pub fn day_of_week_400_period() -> @hol_light_kernel.Thm
-
-pub fn day_of_year() -> @hol_light_kernel.Thm
-
-pub fn day_recursion() -> @hol_light_kernel.Thm
-
-pub fn dayname() -> @hol_light_kernel.Thm
-
-pub fn days_in_month() -> @hol_light_kernel.Thm
-
-pub fn days_in_month_pos() -> @hol_light_kernel.Thm
-
-pub fn days_in_month_upper() -> @hol_light_kernel.Thm
-
-pub fn days_in_year() -> @hol_light_kernel.Thm
-
-pub fn days_in_year_sum() -> @hol_light_kernel.Thm
-
-pub fn doomsday() -> @hol_light_kernel.Thm
-
-pub fn doomsday_0() -> @hol_light_kernel.Thm
-
-pub fn doomsday_100() -> @hol_light_kernel.Thm
-
-pub fn doomsday_200() -> @hol_light_kernel.Thm
-
-pub fn doomsday_300() -> @hol_light_kernel.Thm
-
-pub fn doomsday_400_period() -> @hol_light_kernel.Thm
-
-pub fn doomsday_algorithm() -> @hol_light_kernel.Thm
-
-pub fn doomsday_algorithm_correct() -> @hol_light_kernel.Thm
-
-pub fn doomsday_correct() -> @hol_light_kernel.Thm
-
-pub fn doomsday_date() -> @hol_light_kernel.Thm
-
-pub fn doomsday_date_bound() -> @hol_light_kernel.Thm
-
-pub fn doomsday_day() -> @hol_light_kernel.Thm
-
 pub fn doomsday_day_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn doomsday_day_correct() -> @hol_light_kernel.Thm
-
-pub fn doomsday_same_weekday() -> @hol_light_kernel.Thm
-
-pub fn doomsday_step() -> @hol_light_kernel.Thm
-
-pub fn dow_from_doomsday() -> @hol_light_kernel.Thm
-
-pub fn dow_period() -> @hol_light_kernel.Thm
-
-pub fn dow_shift() -> @hol_light_kernel.Thm
-
-pub fn leap_year() -> @hol_light_kernel.Thm
-
-pub fn leap_year_2000() -> @hol_light_kernel.Thm
-
-pub fn leap_year_2024() -> @hol_light_kernel.Thm
-
-pub fn leap_year_2400() -> @hol_light_kernel.Thm
-
-pub fn leap_year_400_period() -> @hol_light_kernel.Thm
-
-pub fn leap_year_in_century() -> @hol_light_kernel.Thm
-
-pub fn leap_year_mod() -> @hol_light_kernel.Thm
 
 pub fn load() -> Unit
 
-pub fn mod_add_eq_compat() -> @hol_light_kernel.Thm
-
 pub fn month_cases_tac((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
 
-pub fn not_leap_year_1900() -> @hol_light_kernel.Thm
-
-pub fn not_leap_year_2023() -> @hol_light_kernel.Thm
-
-pub fn not_leap_year_2100() -> @hol_light_kernel.Thm
-
-pub fn valid_date() -> @hol_light_kernel.Thm
-
-pub fn valid_doomsday() -> @hol_light_kernel.Thm
-
-pub fn within_century() -> @hol_light_kernel.Thm
-
-pub fn year_doomsday() -> @hol_light_kernel.Thm
-
-pub fn year_doomsday_0() -> @hol_light_kernel.Thm
-
-pub fn year_doomsday_100() -> @hol_light_kernel.Thm
-
-pub fn year_doomsday_200() -> @hol_light_kernel.Thm
-
-pub fn year_doomsday_300() -> @hol_light_kernel.Thm
-
-pub fn year_doomsday_400() -> @hol_light_kernel.Thm
-
-pub fn year_doomsday_400_period() -> @hol_light_kernel.Thm
-
-pub fn year_doomsday_eq_doomsday() -> @hol_light_kernel.Thm
-
-pub fn year_doomsday_eq_dow() -> @hol_light_kernel.Thm
-
-pub fn year_doomsday_step() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

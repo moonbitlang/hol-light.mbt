@@ -30,401 +30,401 @@ test "Multivariate/moretop matches Multivariate/moretop.ml" {
   log.capture_stdout()
   // BEGIN generated theorem list
   log.attempt("INJECTIVE_EQ_1D_OPEN_MAP_UNIV", () => {
-    sthm(@moretop.injective_eq_1d_open_map_univ())
+    sthm(@moretop.thm("INJECTIVE_EQ_1D_OPEN_MAP_UNIV"))
   })
   log.attempt("NONSURJECTIVE_DIFFERENTIABLE_SPHEREMAP_LOWDIM", () => {
-    sthm(@moretop.nonsurjective_differentiable_spheremap_lowdim())
+    sthm(@moretop.thm("NONSURJECTIVE_DIFFERENTIABLE_SPHEREMAP_LOWDIM"))
   })
   log.attempt("INESSENTIAL_SPHEREMAP_LOWDIM_GEN", () => {
-    sthm(@moretop.inessential_spheremap_lowdim_gen())
+    sthm(@moretop.thm("INESSENTIAL_SPHEREMAP_LOWDIM_GEN"))
   })
   log.attempt("INESSENTIAL_SPHEREMAP_LOWDIM", () => {
-    sthm(@moretop.inessential_spheremap_lowdim())
+    sthm(@moretop.thm("INESSENTIAL_SPHEREMAP_LOWDIM"))
   })
   log.attempt("HOMEOMORPHIC_SPHERES_EQ", () => {
-    sthm(@moretop.homeomorphic_spheres_eq())
+    sthm(@moretop.thm("HOMEOMORPHIC_SPHERES_EQ"))
   })
   log.attempt("HOMOTOPY_EQUIVALENT_SPHERES_EQ", () => {
-    sthm(@moretop.homotopy_equivalent_spheres_eq())
+    sthm(@moretop.thm("HOMOTOPY_EQUIVALENT_SPHERES_EQ"))
   })
   log.attempt("SIMPLY_CONNECTED_SPHERE_GEN", () => {
-    sthm(@moretop.simply_connected_sphere_gen())
+    sthm(@moretop.thm("SIMPLY_CONNECTED_SPHERE_GEN"))
   })
   log.attempt("SIMPLY_CONNECTED_SPHERE", () => {
-    sthm(@moretop.simply_connected_sphere())
+    sthm(@moretop.thm("SIMPLY_CONNECTED_SPHERE"))
   })
   log.attempt("SIMPLY_CONNECTED_PUNCTURED_CONVEX", () => {
-    sthm(@moretop.simply_connected_punctured_convex())
+    sthm(@moretop.thm("SIMPLY_CONNECTED_PUNCTURED_CONVEX"))
   })
   log.attempt("SIMPLY_CONNECTED_PUNCTURED_UNIVERSE", () => {
-    sthm(@moretop.simply_connected_punctured_universe())
+    sthm(@moretop.thm("SIMPLY_CONNECTED_PUNCTURED_UNIVERSE"))
   })
   log.attempt("SIMPLY_CONNECTED_CONVEX_DIFF_FINITE", () => {
-    sthm(@moretop.simply_connected_convex_diff_finite())
+    sthm(@moretop.thm("SIMPLY_CONNECTED_CONVEX_DIFF_FINITE"))
   })
   log.attempt("ODD_MAP_HOMOTOPY_LEMMA", () => {
-    sthm(@moretop.odd_map_homotopy_lemma())
+    sthm(@moretop.thm("ODD_MAP_HOMOTOPY_LEMMA"))
   })
   log.attempt("BORSUK_ODD_MAPPING_GEN", () => {
-    sthm(@moretop.borsuk_odd_mapping_gen())
+    sthm(@moretop.thm("BORSUK_ODD_MAPPING_GEN"))
   })
-  log.attempt("BORSUK_ODD_MAPPING", () => sthm(@moretop.borsuk_odd_mapping()))
+  log.attempt("BORSUK_ODD_MAPPING", () => sthm(@moretop.thm("BORSUK_ODD_MAPPING")))
   log.attempt("BORSUK_ULAM_NOT_NULLHOMOTOPIC_GEN", () => {
-    sthm(@moretop.borsuk_ulam_not_nullhomotopic_gen())
+    sthm(@moretop.thm("BORSUK_ULAM_NOT_NULLHOMOTOPIC_GEN"))
   })
   log.attempt("BORSUK_ULAM_NOT_NULLHOMOTOPIC", () => {
-    sthm(@moretop.borsuk_ulam_not_nullhomotopic())
+    sthm(@moretop.thm("BORSUK_ULAM_NOT_NULLHOMOTOPIC"))
   })
   log.attempt("BORSUK_ULAM_SURJECTIVE_GEN", () => {
-    sthm(@moretop.borsuk_ulam_surjective_gen())
+    sthm(@moretop.thm("BORSUK_ULAM_SURJECTIVE_GEN"))
   })
   log.attempt("BORSUK_ULAM_SURJECTIVE", () => {
-    sthm(@moretop.borsuk_ulam_surjective())
+    sthm(@moretop.thm("BORSUK_ULAM_SURJECTIVE"))
   })
   log.attempt("BORSUK_ULAM_ZERO_GEN", () => {
-    sthm(@moretop.borsuk_ulam_zero_gen())
+    sthm(@moretop.thm("BORSUK_ULAM_ZERO_GEN"))
   })
-  log.attempt("BORSUK_ULAM_ZERO", () => sthm(@moretop.borsuk_ulam_zero()))
+  log.attempt("BORSUK_ULAM_ZERO", () => sthm(@moretop.thm("BORSUK_ULAM_ZERO")))
   log.attempt("BORSUK_ULAM_ANTIPODAL_SUBSPACE", () => {
-    sthm(@moretop.borsuk_ulam_antipodal_subspace())
+    sthm(@moretop.thm("BORSUK_ULAM_ANTIPODAL_SUBSPACE"))
   })
   log.attempt("BORSUK_ULAM_ANTIPODAL_GEN", () => {
-    sthm(@moretop.borsuk_ulam_antipodal_gen())
+    sthm(@moretop.thm("BORSUK_ULAM_ANTIPODAL_GEN"))
   })
   log.attempt("BORSUK_ULAM_ANTIPODAL", () => {
-    sthm(@moretop.borsuk_ulam_antipodal())
+    sthm(@moretop.thm("BORSUK_ULAM_ANTIPODAL"))
   })
   log.attempt("BORSUK_ULAM_FRONTIER_MAP_GEN", () => {
-    sthm(@moretop.borsuk_ulam_frontier_map_gen())
+    sthm(@moretop.thm("BORSUK_ULAM_FRONTIER_MAP_GEN"))
   })
   log.attempt("BORSUK_ULAM_FRONTIER_MAP", () => {
-    sthm(@moretop.borsuk_ulam_frontier_map())
+    sthm(@moretop.thm("BORSUK_ULAM_FRONTIER_MAP"))
   })
   log.attempt("LUSTERNIK_SCHNIRELMANN", () => {
-    sthm(@moretop.lusternik_schnirelmann())
+    sthm(@moretop.thm("LUSTERNIK_SCHNIRELMANN"))
   })
   log.attempt("HAM_SANDWICH_THEOREM", () => {
-    sthm(@moretop.ham_sandwich_theorem())
+    sthm(@moretop.thm("HAM_SANDWICH_THEOREM"))
   })
   log.attempt("EXTEND_MAP_CELL_COMPLEX_TO_SPHERE", () => {
-    sthm(@moretop.extend_map_cell_complex_to_sphere())
+    sthm(@moretop.thm("EXTEND_MAP_CELL_COMPLEX_TO_SPHERE"))
   })
   log.attempt("EXTEND_MAP_CELL_COMPLEX_TO_SPHERE_COFINITE", () => {
-    sthm(@moretop.extend_map_cell_complex_to_sphere_cofinite())
+    sthm(@moretop.thm("EXTEND_MAP_CELL_COMPLEX_TO_SPHERE_COFINITE"))
   })
   log.attempt("EXTEND_MAP_AFFINE_TO_SPHERE_COFINITE_SIMPLE", () => {
-    sthm(@moretop.extend_map_affine_to_sphere_cofinite_simple())
+    sthm(@moretop.thm("EXTEND_MAP_AFFINE_TO_SPHERE_COFINITE_SIMPLE"))
   })
   log.attempt("EXTEND_MAP_AFFINE_TO_SPHERE_COFINITE_GEN", () => {
-    sthm(@moretop.extend_map_affine_to_sphere_cofinite_gen())
+    sthm(@moretop.thm("EXTEND_MAP_AFFINE_TO_SPHERE_COFINITE_GEN"))
   })
   log.attempt("EXTEND_MAP_AFFINE_TO_SPHERE_COFINITE", () => {
-    sthm(@moretop.extend_map_affine_to_sphere_cofinite())
+    sthm(@moretop.thm("EXTEND_MAP_AFFINE_TO_SPHERE_COFINITE"))
   })
   log.attempt("EXTEND_MAP_UNIV_TO_SPHERE_COFINITE", () => {
-    sthm(@moretop.extend_map_univ_to_sphere_cofinite())
+    sthm(@moretop.thm("EXTEND_MAP_UNIV_TO_SPHERE_COFINITE"))
   })
   log.attempt("EXTEND_MAP_UNIV_TO_SPHERE_NO_BOUNDED_COMPONENT", () => {
-    sthm(@moretop.extend_map_univ_to_sphere_no_bounded_component())
+    sthm(@moretop.thm("EXTEND_MAP_UNIV_TO_SPHERE_NO_BOUNDED_COMPONENT"))
   })
   log.attempt("EXTEND_MAP_SPHERE_TO_SPHERE_GEN", () => {
-    sthm(@moretop.extend_map_sphere_to_sphere_gen())
+    sthm(@moretop.thm("EXTEND_MAP_SPHERE_TO_SPHERE_GEN"))
   })
   log.attempt("EXTEND_MAP_SPHERE_TO_SPHERE", () => {
-    sthm(@moretop.extend_map_sphere_to_sphere())
+    sthm(@moretop.thm("EXTEND_MAP_SPHERE_TO_SPHERE"))
   })
   log.attempt("EXTEND_MAP_SPHERE_TO_SPHERE_COFINITE_GEN", () => {
-    sthm(@moretop.extend_map_sphere_to_sphere_cofinite_gen())
+    sthm(@moretop.thm("EXTEND_MAP_SPHERE_TO_SPHERE_COFINITE_GEN"))
   })
   log.attempt("EXTEND_MAP_SPHERE_TO_SPHERE_COFINITE", () => {
-    sthm(@moretop.extend_map_sphere_to_sphere_cofinite())
+    sthm(@moretop.thm("EXTEND_MAP_SPHERE_TO_SPHERE_COFINITE"))
   })
   log.attempt("CONTINUOUS_ON_BORSUK_MAP", () => {
-    sthm(@moretop.continuous_on_borsuk_map())
+    sthm(@moretop.thm("CONTINUOUS_ON_BORSUK_MAP"))
   })
   log.attempt("BORSUK_MAP_INTO_SPHERE", () => {
-    sthm(@moretop.borsuk_map_into_sphere())
+    sthm(@moretop.thm("BORSUK_MAP_INTO_SPHERE"))
   })
   log.attempt("BORSUK_MAPS_HOMOTOPIC_IN_PATH_COMPONENT", () => {
-    sthm(@moretop.borsuk_maps_homotopic_in_path_component())
+    sthm(@moretop.thm("BORSUK_MAPS_HOMOTOPIC_IN_PATH_COMPONENT"))
   })
   log.attempt("NON_EXTENSIBLE_BORSUK_MAP", () => {
-    sthm(@moretop.non_extensible_borsuk_map())
+    sthm(@moretop.thm("NON_EXTENSIBLE_BORSUK_MAP"))
   })
   log.attempt("BORSUK_MAP_ESSENTIAL_BOUNDED_COMPONENT", () => {
-    sthm(@moretop.borsuk_map_essential_bounded_component())
+    sthm(@moretop.thm("BORSUK_MAP_ESSENTIAL_BOUNDED_COMPONENT"))
   })
   log.attempt("HOMOTOPIC_BORSUK_MAPS_IN_BOUNDED_COMPONENT", () => {
-    sthm(@moretop.homotopic_borsuk_maps_in_bounded_component())
+    sthm(@moretop.thm("HOMOTOPIC_BORSUK_MAPS_IN_BOUNDED_COMPONENT"))
   })
   log.attempt("BORSUK_MAPS_HOMOTOPIC_IN_CONNECTED_COMPONENT_EQ", () => {
-    sthm(@moretop.borsuk_maps_homotopic_in_connected_component_eq())
+    sthm(@moretop.thm("BORSUK_MAPS_HOMOTOPIC_IN_CONNECTED_COMPONENT_EQ"))
   })
   log.attempt("BORSUK_SEPARATION_THEOREM_GEN", () => {
-    sthm(@moretop.borsuk_separation_theorem_gen())
+    sthm(@moretop.thm("BORSUK_SEPARATION_THEOREM_GEN"))
   })
   log.attempt("BORSUK_SEPARATION_THEOREM", () => {
-    sthm(@moretop.borsuk_separation_theorem())
+    sthm(@moretop.thm("BORSUK_SEPARATION_THEOREM"))
   })
   log.attempt("HOMOTOPY_EQUIVALENT_SEPARATION", () => {
-    sthm(@moretop.homotopy_equivalent_separation())
+    sthm(@moretop.thm("HOMOTOPY_EQUIVALENT_SEPARATION"))
   })
   log.attempt("JORDAN_BROUWER_NONSEPARATION_STRONG", () => {
-    sthm(@moretop.jordan_brouwer_nonseparation_strong())
+    sthm(@moretop.thm("JORDAN_BROUWER_NONSEPARATION_STRONG"))
   })
   log.attempt("JORDAN_BROUWER_ACCESSIBILITY", () => {
-    sthm(@moretop.jordan_brouwer_accessibility())
+    sthm(@moretop.thm("JORDAN_BROUWER_ACCESSIBILITY"))
   })
   log.attempt("HOMOTOPY_EQUIVALENT_SEPARATION_SPHERE", () => {
-    sthm(@moretop.homotopy_equivalent_separation_sphere())
+    sthm(@moretop.thm("HOMOTOPY_EQUIVALENT_SEPARATION_SPHERE"))
   })
   log.attempt("CONNECTED_COMPLEMENT_CONTRACTIBLE", () => {
-    sthm(@moretop.connected_complement_contractible())
+    sthm(@moretop.thm("CONNECTED_COMPLEMENT_CONTRACTIBLE"))
   })
   log.attempt("CONNECTED_COMPLEMENT_SIMPLE_PATH_IMAGE", () => {
-    sthm(@moretop.connected_complement_simple_path_image())
+    sthm(@moretop.thm("CONNECTED_COMPLEMENT_SIMPLE_PATH_IMAGE"))
   })
   log.attempt("PATH_CONNECTED_PSUPERSET_COMPLEMENT_SIMPLE_PATH_IMAGE", () => {
-    sthm(@moretop.path_connected_psuperset_complement_simple_path_image())
+    sthm(@moretop.thm("PATH_CONNECTED_PSUPERSET_COMPLEMENT_SIMPLE_PATH_IMAGE"))
   })
   log.attempt("REAL_CONTINUOUS_ON_INVERSE", () => {
-    sthm(@moretop.real_continuous_on_inverse())
+    sthm(@moretop.thm("REAL_CONTINUOUS_ON_INVERSE"))
   })
   log.attempt("REAL_CONTINUOUS_ON_INVERSE_ALT", () => {
-    sthm(@moretop.real_continuous_on_inverse_alt())
+    sthm(@moretop.thm("REAL_CONTINUOUS_ON_INVERSE_ALT"))
   })
   log.attempt("SIMPLY_CONNECTED_SPHERE_EQ", () => {
-    sthm(@moretop.simply_connected_sphere_eq())
+    sthm(@moretop.thm("SIMPLY_CONNECTED_SPHERE_EQ"))
   })
   log.attempt("SIMPLY_CONNECTED_PUNCTURED_UNIVERSE_EQ", () => {
-    sthm(@moretop.simply_connected_punctured_universe_eq())
+    sthm(@moretop.thm("SIMPLY_CONNECTED_PUNCTURED_UNIVERSE_EQ"))
   })
   log.attempt("NOT_SIMPLY_CONNECTED_CIRCLE", () => {
-    sthm(@moretop.not_simply_connected_circle())
+    sthm(@moretop.thm("NOT_SIMPLY_CONNECTED_CIRCLE"))
   })
   log.attempt("COVERING_SPACE_CEXP_PUNCTURED_PLANE", () => {
-    sthm(@moretop.covering_space_cexp_punctured_plane())
+    sthm(@moretop.thm("COVERING_SPACE_CEXP_PUNCTURED_PLANE"))
   })
   log.attempt("INESSENTIAL_EQ_CONTINUOUS_LOGARITHM", () => {
-    sthm(@moretop.inessential_eq_continuous_logarithm())
+    sthm(@moretop.thm("INESSENTIAL_EQ_CONTINUOUS_LOGARITHM"))
   })
   log.attempt("INESSENTIAL_IMP_CONTINUOUS_LOGARITHM_CIRCLE", () => {
-    sthm(@moretop.inessential_imp_continuous_logarithm_circle())
+    sthm(@moretop.thm("INESSENTIAL_IMP_CONTINUOUS_LOGARITHM_CIRCLE"))
   })
   log.attempt("INESSENTIAL_EQ_CONTINUOUS_LOGARITHM_CIRCLE", () => {
-    sthm(@moretop.inessential_eq_continuous_logarithm_circle())
+    sthm(@moretop.thm("INESSENTIAL_EQ_CONTINUOUS_LOGARITHM_CIRCLE"))
   })
   log.attempt("HOMOTOPIC_CIRCLEMAPS_DIV", () => {
-    sthm(@moretop.homotopic_circlemaps_div())
+    sthm(@moretop.thm("HOMOTOPIC_CIRCLEMAPS_DIV"))
   })
   log.attempt("HOMOTOPIC_CIRCLEMAPS_DIV_1", () => {
-    sthm(@moretop.homotopic_circlemaps_div_1())
+    sthm(@moretop.thm("HOMOTOPIC_CIRCLEMAPS_DIV_1"))
   })
   log.attempt("CONTINUOUS_LOGARITHM_ON_CONTRACTIBLE", () => {
-    sthm(@moretop.continuous_logarithm_on_contractible())
+    sthm(@moretop.thm("CONTINUOUS_LOGARITHM_ON_CONTRACTIBLE"))
   })
   log.attempt("CONTINUOUS_LOGARITHM_ON_SIMPLY_CONNECTED", () => {
-    sthm(@moretop.continuous_logarithm_on_simply_connected())
+    sthm(@moretop.thm("CONTINUOUS_LOGARITHM_ON_SIMPLY_CONNECTED"))
   })
   log.attempt("CONTINUOUS_LOGARITHM_ON_CBALL", () => {
-    sthm(@moretop.continuous_logarithm_on_cball())
+    sthm(@moretop.thm("CONTINUOUS_LOGARITHM_ON_CBALL"))
   })
   log.attempt("CONTINUOUS_LOGARITHM_ON_BALL", () => {
-    sthm(@moretop.continuous_logarithm_on_ball())
+    sthm(@moretop.thm("CONTINUOUS_LOGARITHM_ON_BALL"))
   })
   log.attempt("CONTINUOUS_SQRT_ON_CONTRACTIBLE", () => {
-    sthm(@moretop.continuous_sqrt_on_contractible())
+    sthm(@moretop.thm("CONTINUOUS_SQRT_ON_CONTRACTIBLE"))
   })
   log.attempt("CONTINUOUS_SQRT_ON_SIMPLY_CONNECTED", () => {
-    sthm(@moretop.continuous_sqrt_on_simply_connected())
+    sthm(@moretop.thm("CONTINUOUS_SQRT_ON_SIMPLY_CONNECTED"))
   })
   log.attempt("CONTRACTIBLE_IMP_HOLOMORPHIC_LOG", () => {
-    sthm(@moretop.contractible_imp_holomorphic_log())
+    sthm(@moretop.thm("CONTRACTIBLE_IMP_HOLOMORPHIC_LOG"))
   })
   log.attempt("SIMPLY_CONNECTED_IMP_HOLOMORPHIC_LOG", () => {
-    sthm(@moretop.simply_connected_imp_holomorphic_log())
+    sthm(@moretop.thm("SIMPLY_CONNECTED_IMP_HOLOMORPHIC_LOG"))
   })
   log.attempt("CONTRACTIBLE_IMP_HOLOMORPHIC_SQRT", () => {
-    sthm(@moretop.contractible_imp_holomorphic_sqrt())
+    sthm(@moretop.thm("CONTRACTIBLE_IMP_HOLOMORPHIC_SQRT"))
   })
   log.attempt("SIMPLY_CONNECTED_IMP_HOLOMORPHIC_SQRT", () => {
-    sthm(@moretop.simply_connected_imp_holomorphic_sqrt())
+    sthm(@moretop.thm("SIMPLY_CONNECTED_IMP_HOLOMORPHIC_SQRT"))
   })
   log.attempt("CONTRACTIBLE_IMP_HOLOMORPHIC_ACS", () => {
-    sthm(@moretop.contractible_imp_holomorphic_acs())
+    sthm(@moretop.thm("CONTRACTIBLE_IMP_HOLOMORPHIC_ACS"))
   })
   log.attempt("CONTRACTIBLE_IMP_HOLOMORPHIC_ACS_BOUNDED", () => {
-    sthm(@moretop.contractible_imp_holomorphic_acs_bounded())
+    sthm(@moretop.thm("CONTRACTIBLE_IMP_HOLOMORPHIC_ACS_BOUNDED"))
   })
   log.attempt("INESSENTIAL_NEIGHBOURHOOD_EXTENSION_LOGARITHM", () => {
-    sthm(@moretop.inessential_neighbourhood_extension_logarithm())
+    sthm(@moretop.thm("INESSENTIAL_NEIGHBOURHOOD_EXTENSION_LOGARITHM"))
   })
-  log.attempt("borsukian", () => sthm(@moretop.borsukian()))
+  log.attempt("borsukian", () => sthm(@moretop.thm("borsukian")))
   log.attempt("BORSUKIAN_RETRACTION_GEN", () => {
-    sthm(@moretop.borsukian_retraction_gen())
+    sthm(@moretop.thm("BORSUKIAN_RETRACTION_GEN"))
   })
   log.attempt("RETRACT_OF_BORSUKIAN", () => {
-    sthm(@moretop.retract_of_borsukian())
+    sthm(@moretop.thm("RETRACT_OF_BORSUKIAN"))
   })
   log.attempt("HOMEOMORPHIC_BORSUKIAN", () => {
-    sthm(@moretop.homeomorphic_borsukian())
+    sthm(@moretop.thm("HOMEOMORPHIC_BORSUKIAN"))
   })
   log.attempt("HOMEOMORPHIC_BORSUKIAN_EQ", () => {
-    sthm(@moretop.homeomorphic_borsukian_eq())
+    sthm(@moretop.thm("HOMEOMORPHIC_BORSUKIAN_EQ"))
   })
   log.attempt("BORSUKIAN_TRANSLATION", () => {
-    sthm(@moretop.borsukian_translation())
+    sthm(@moretop.thm("BORSUKIAN_TRANSLATION"))
   })
   log.attempt("BORSUKIAN_INJECTIVE_LINEAR_IMAGE", () => {
-    sthm(@moretop.borsukian_injective_linear_image())
+    sthm(@moretop.thm("BORSUKIAN_INJECTIVE_LINEAR_IMAGE"))
   })
   log.attempt("HOMEOMORPHISM_BORSUKIANNESS", () => {
-    sthm(@moretop.homeomorphism_borsukianness())
+    sthm(@moretop.thm("HOMEOMORPHISM_BORSUKIANNESS"))
   })
   log.attempt("HOMOTOPY_EQUIVALENT_BORSUKIANNESS", () => {
-    sthm(@moretop.homotopy_equivalent_borsukianness())
+    sthm(@moretop.thm("HOMOTOPY_EQUIVALENT_BORSUKIANNESS"))
   })
-  log.attempt("BORSUKIAN_ALT", () => sthm(@moretop.borsukian_alt()))
+  log.attempt("BORSUKIAN_ALT", () => sthm(@moretop.thm("BORSUKIAN_ALT")))
   log.attempt("BORSUKIAN_CONTINUOUS_LOGARITHM", () => {
-    sthm(@moretop.borsukian_continuous_logarithm())
+    sthm(@moretop.thm("BORSUKIAN_CONTINUOUS_LOGARITHM"))
   })
   log.attempt("BORSUKIAN_CONTINUOUS_LOGARITHM_CIRCLE", () => {
-    sthm(@moretop.borsukian_continuous_logarithm_circle())
+    sthm(@moretop.thm("BORSUKIAN_CONTINUOUS_LOGARITHM_CIRCLE"))
   })
   log.attempt("BORSUKIAN_CONTINUOUS_LOGARITHM_CIRCLE_CX", () => {
-    sthm(@moretop.borsukian_continuous_logarithm_circle_cx())
+    sthm(@moretop.thm("BORSUKIAN_CONTINUOUS_LOGARITHM_CIRCLE_CX"))
   })
-  log.attempt("BORSUKIAN_CIRCLE", () => sthm(@moretop.borsukian_circle()))
+  log.attempt("BORSUKIAN_CIRCLE", () => sthm(@moretop.thm("BORSUKIAN_CIRCLE")))
   log.attempt("BORSUKIAN_CIRCLE_ALT", () => {
-    sthm(@moretop.borsukian_circle_alt())
+    sthm(@moretop.thm("BORSUKIAN_CIRCLE_ALT"))
   })
   log.attempt("CONTRACTIBLE_IMP_BORSUKIAN", () => {
-    sthm(@moretop.contractible_imp_borsukian())
+    sthm(@moretop.thm("CONTRACTIBLE_IMP_BORSUKIAN"))
   })
-  log.attempt("CONIC_IMP_BORSUKIAN", () => sthm(@moretop.conic_imp_borsukian()))
+  log.attempt("CONIC_IMP_BORSUKIAN", () => sthm(@moretop.thm("CONIC_IMP_BORSUKIAN")))
   log.attempt("SIMPLY_CONNECTED_IMP_BORSUKIAN", () => {
-    sthm(@moretop.simply_connected_imp_borsukian())
+    sthm(@moretop.thm("SIMPLY_CONNECTED_IMP_BORSUKIAN"))
   })
   log.attempt("STARLIKE_IMP_BORSUKIAN", () => {
-    sthm(@moretop.starlike_imp_borsukian())
+    sthm(@moretop.thm("STARLIKE_IMP_BORSUKIAN"))
   })
-  log.attempt("BORSUKIAN_EMPTY", () => sthm(@moretop.borsukian_empty()))
-  log.attempt("BORSUKIAN_UNIV", () => sthm(@moretop.borsukian_univ()))
+  log.attempt("BORSUKIAN_EMPTY", () => sthm(@moretop.thm("BORSUKIAN_EMPTY")))
+  log.attempt("BORSUKIAN_UNIV", () => sthm(@moretop.thm("BORSUKIAN_UNIV")))
   log.attempt("CONVEX_IMP_BORSUKIAN", () => {
-    sthm(@moretop.convex_imp_borsukian())
+    sthm(@moretop.thm("CONVEX_IMP_BORSUKIAN"))
   })
-  log.attempt("BORSUKIAN_1_GEN", () => sthm(@moretop.borsukian_1_gen()))
-  log.attempt("BORSUKIAN_1", () => sthm(@moretop.borsukian_1()))
-  log.attempt("BORSUKIAN_SPHERE", () => sthm(@moretop.borsukian_sphere()))
+  log.attempt("BORSUKIAN_1_GEN", () => sthm(@moretop.thm("BORSUKIAN_1_GEN")))
+  log.attempt("BORSUKIAN_1", () => sthm(@moretop.thm("BORSUKIAN_1")))
+  log.attempt("BORSUKIAN_SPHERE", () => sthm(@moretop.thm("BORSUKIAN_SPHERE")))
   log.attempt("BORSUKIAN_OPEN_UNION", () => {
-    sthm(@moretop.borsukian_open_union())
+    sthm(@moretop.thm("BORSUKIAN_OPEN_UNION"))
   })
   log.attempt("BORSUKIAN_CLOSED_UNION", () => {
-    sthm(@moretop.borsukian_closed_union())
+    sthm(@moretop.thm("BORSUKIAN_CLOSED_UNION"))
   })
   log.attempt("BORSUKIAN_SEPARATION_COMPACT", () => {
-    sthm(@moretop.borsukian_separation_compact())
+    sthm(@moretop.thm("BORSUKIAN_SEPARATION_COMPACT"))
   })
   log.attempt("BORSUKIAN_COMPONENTWISE_EQ", () => {
-    sthm(@moretop.borsukian_componentwise_eq())
+    sthm(@moretop.thm("BORSUKIAN_COMPONENTWISE_EQ"))
   })
   log.attempt("BORSUKIAN_COMPONENTWISE", () => {
-    sthm(@moretop.borsukian_componentwise())
+    sthm(@moretop.thm("BORSUKIAN_COMPONENTWISE"))
   })
   log.attempt("BORSUKIAN_MONOTONE_IMAGE_COMPACT", () => {
-    sthm(@moretop.borsukian_monotone_image_compact())
+    sthm(@moretop.thm("BORSUKIAN_MONOTONE_IMAGE_COMPACT"))
   })
   log.attempt("BORSUKIAN_OPEN_MAP_IMAGE_COMPACT", () => {
-    sthm(@moretop.borsukian_open_map_image_compact())
+    sthm(@moretop.thm("BORSUKIAN_OPEN_MAP_IMAGE_COMPACT"))
   })
-  log.attempt("unicoherent", () => sthm(@moretop.unicoherent()))
+  log.attempt("unicoherent", () => sthm(@moretop.thm("unicoherent")))
   log.attempt("HOMEOMORPHIC_UNICOHERENT", () => {
-    sthm(@moretop.homeomorphic_unicoherent())
+    sthm(@moretop.thm("HOMEOMORPHIC_UNICOHERENT"))
   })
   log.attempt("HOMEOMORPHIC_UNICOHERENT_EQ", () => {
-    sthm(@moretop.homeomorphic_unicoherent_eq())
+    sthm(@moretop.thm("HOMEOMORPHIC_UNICOHERENT_EQ"))
   })
   log.attempt("UNICOHERENT_TRANSLATION", () => {
-    sthm(@moretop.unicoherent_translation())
+    sthm(@moretop.thm("UNICOHERENT_TRANSLATION"))
   })
   log.attempt("UNICOHERENT_INJECTIVE_LINEAR_IMAGE", () => {
-    sthm(@moretop.unicoherent_injective_linear_image())
+    sthm(@moretop.thm("UNICOHERENT_INJECTIVE_LINEAR_IMAGE"))
   })
   log.attempt("HOMEOMORPHISM_UNICOHERENCE", () => {
-    sthm(@moretop.homeomorphism_unicoherence())
+    sthm(@moretop.thm("HOMEOMORPHISM_UNICOHERENCE"))
   })
   log.attempt("BORSUKIAN_IMP_UNICOHERENT", () => {
-    sthm(@moretop.borsukian_imp_unicoherent())
+    sthm(@moretop.thm("BORSUKIAN_IMP_UNICOHERENT"))
   })
   log.attempt("CONTRACTIBLE_IMP_UNICOHERENT", () => {
-    sthm(@moretop.contractible_imp_unicoherent())
+    sthm(@moretop.thm("CONTRACTIBLE_IMP_UNICOHERENT"))
   })
   log.attempt("CONVEX_IMP_UNICOHERENT", () => {
-    sthm(@moretop.convex_imp_unicoherent())
+    sthm(@moretop.thm("CONVEX_IMP_UNICOHERENT"))
   })
-  log.attempt("UNICOHERENT_UNIV", () => sthm(@moretop.unicoherent_univ()))
+  log.attempt("UNICOHERENT_UNIV", () => sthm(@moretop.thm("UNICOHERENT_UNIV")))
   log.attempt("UNICOHERENT_MONOTONE_IMAGE_COMPACT", () => {
-    sthm(@moretop.unicoherent_monotone_image_compact())
+    sthm(@moretop.thm("UNICOHERENT_MONOTONE_IMAGE_COMPACT"))
   })
   log.attempt("CONNECTED_FRONTIER_SIMPLE", () => {
-    sthm(@moretop.connected_frontier_simple())
+    sthm(@moretop.thm("CONNECTED_FRONTIER_SIMPLE"))
   })
   log.attempt("CONNECTED_FRONTIER_COMPONENT_COMPLEMENT", () => {
-    sthm(@moretop.connected_frontier_component_complement())
+    sthm(@moretop.thm("CONNECTED_FRONTIER_COMPONENT_COMPLEMENT"))
   })
   log.attempt("CONNECTED_FRONTIER_DISJOINT", () => {
-    sthm(@moretop.connected_frontier_disjoint())
+    sthm(@moretop.thm("CONNECTED_FRONTIER_DISJOINT"))
   })
   log.attempt("SEPARATION_BY_COMPONENT_CLOSED_POINTWISE", () => {
-    sthm(@moretop.separation_by_component_closed_pointwise())
+    sthm(@moretop.thm("SEPARATION_BY_COMPONENT_CLOSED_POINTWISE"))
   })
   log.attempt("SEPARATION_BY_COMPONENT_CLOSED", () => {
-    sthm(@moretop.separation_by_component_closed())
+    sthm(@moretop.thm("SEPARATION_BY_COMPONENT_CLOSED"))
   })
   log.attempt("SEPARATION_BY_UNION_CLOSED_POINTWISE", () => {
-    sthm(@moretop.separation_by_union_closed_pointwise())
+    sthm(@moretop.thm("SEPARATION_BY_UNION_CLOSED_POINTWISE"))
   })
   log.attempt("SEPARATION_BY_UNION_CLOSED", () => {
-    sthm(@moretop.separation_by_union_closed())
+    sthm(@moretop.thm("SEPARATION_BY_UNION_CLOSED"))
   })
   log.attempt("OPEN_UNICOHERENT_UNIV", () => {
-    sthm(@moretop.open_unicoherent_univ())
+    sthm(@moretop.thm("OPEN_UNICOHERENT_UNIV"))
   })
   log.attempt("SEPARATION_BY_COMPONENT_OPEN", () => {
-    sthm(@moretop.separation_by_component_open())
+    sthm(@moretop.thm("SEPARATION_BY_COMPONENT_OPEN"))
   })
   log.attempt("SEPARATION_BY_UNION_OPEN", () => {
-    sthm(@moretop.separation_by_union_open())
+    sthm(@moretop.thm("SEPARATION_BY_UNION_OPEN"))
   })
   log.attempt("CONNECTED_INTER_DISJOINT_OPEN_FRONTIERS", () => {
-    sthm(@moretop.connected_inter_disjoint_open_frontiers())
+    sthm(@moretop.thm("CONNECTED_INTER_DISJOINT_OPEN_FRONTIERS"))
   })
   log.attempt("NONSEPARATION_BY_COMPONENT_EQ", () => {
-    sthm(@moretop.nonseparation_by_component_eq())
+    sthm(@moretop.thm("NONSEPARATION_BY_COMPONENT_EQ"))
   })
   log.attempt("CONNECTED_COMMON_FRONTIER_DOMAINS", () => {
-    sthm(@moretop.connected_common_frontier_domains())
+    sthm(@moretop.thm("CONNECTED_COMMON_FRONTIER_DOMAINS"))
   })
   log.attempt("LOCALLY_CONNECTED_FRONTIER_ANR", () => {
-    sthm(@moretop.locally_connected_frontier_anr())
+    sthm(@moretop.thm("LOCALLY_CONNECTED_FRONTIER_ANR"))
   })
   log.attempt("INESSENTIAL_EQ_EXTENSIBLE", () => {
-    sthm(@moretop.inessential_eq_extensible())
+    sthm(@moretop.thm("INESSENTIAL_EQ_EXTENSIBLE"))
   })
   log.attempt("INESSENTIAL_SPHEREMAP_2", () => {
-    sthm(@moretop.inessential_spheremap_2())
+    sthm(@moretop.thm("INESSENTIAL_SPHEREMAP_2"))
   })
-  log.attempt("JANISZEWSKI", () => sthm(@moretop.janiszewski()))
-  log.attempt("JANISZEWSKI_GEN", () => sthm(@moretop.janiszewski_gen()))
+  log.attempt("JANISZEWSKI", () => sthm(@moretop.thm("JANISZEWSKI")))
+  log.attempt("JANISZEWSKI_GEN", () => sthm(@moretop.thm("JANISZEWSKI_GEN")))
   log.attempt("JANISZEWSKI_CONNECTED", () => {
-    sthm(@moretop.janiszewski_connected())
+    sthm(@moretop.thm("JANISZEWSKI_CONNECTED"))
   })
-  log.attempt("JANISZEWSKI_DUAL", () => sthm(@moretop.janiszewski_dual()))
+  log.attempt("JANISZEWSKI_DUAL", () => sthm(@moretop.thm("JANISZEWSKI_DUAL")))
   log.attempt("THETA_CURVE_INSIDE_CASES", () => {
-    sthm(@moretop.theta_curve_inside_cases())
+    sthm(@moretop.thm("THETA_CURVE_INSIDE_CASES"))
   })
   log.attempt("SPLIT_INSIDE_SIMPLE_CLOSED_CURVE", () => {
-    sthm(@moretop.split_inside_simple_closed_curve())
+    sthm(@moretop.thm("SPLIT_INSIDE_SIMPLE_CLOSED_CURVE"))
   })
   // END generated theorem list
   let _ = @term_syntax.parse_term

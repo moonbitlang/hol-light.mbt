@@ -6,17 +6,9 @@ import {
 }
 
 // Values
-pub fn factor_1x4_lemma() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
-pub fn magic_derivative() -> @hol_light_kernel.Thm
-
-pub fn polylog_converges() -> @hol_light_kernel.Thm
-
-pub fn polylog_derivative() -> @hol_light_kernel.Thm
-
-pub fn polylog_thm() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

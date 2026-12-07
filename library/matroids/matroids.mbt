@@ -4,6 +4,12 @@
 let thm_store : @theory.Store = @theory.store("Library/matroids")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// matroid_tybij
 fn step_1() -> Unit raise {
   let t1 = @sets.set_tac(@list.List([]))
@@ -21,12 +27,6 @@ fn step_1() -> Unit raise {
 }
 
 ///|
-/// `matroid_tybij`
-pub fn matroid_tybij() -> @kernel.Thm {
-  thm_store.get("matroid_tybij")
-}
-
-///|
 /// matroid_set
 fn step_2() -> Unit raise {
   thm_store.set("matroid_set",
@@ -34,12 +34,6 @@ fn step_2() -> Unit raise {
       @term_syntax.parse_term("(matroid_set : (Matroid[A], A) -> Bool) == ((m : Matroid[A]) => FST(dest_matroid(m)))"),
     ),
   )
-}
-
-///|
-/// `matroid_set`
-pub fn matroid_set() -> @kernel.Thm {
-  thm_store.get("matroid_set")
 }
 
 ///|
@@ -53,61 +47,19 @@ fn step_3() -> Unit raise {
 }
 
 ///|
-/// `matroid_span`
-pub fn matroid_span() -> @kernel.Thm {
-  thm_store.get("matroid_span")
-}
-
-///|
-/// `MATROID_SPAN_SUBSET`
-pub fn matroid_span_subset() -> @kernel.Thm {
-  thm_store.get("MATROID_SPAN_SUBSET")
-}
-
-///|
-/// `MATROID_SPAN_SUPERSET`
-pub fn matroid_span_superset() -> @kernel.Thm {
-  thm_store.get("MATROID_SPAN_SUPERSET")
-}
-
-///|
-/// `MATROID_SPAN_MONO`
-pub fn matroid_span_mono() -> @kernel.Thm {
-  thm_store.get("MATROID_SPAN_MONO")
-}
-
-///|
-/// `MATROID_SPAN_SPAN`
-pub fn matroid_span_span() -> @kernel.Thm {
-  thm_store.get("MATROID_SPAN_SPAN")
-}
-
-///|
-/// `MATROID_SPAN_FINITARY`
-pub fn matroid_span_finitary() -> @kernel.Thm {
-  thm_store.get("MATROID_SPAN_FINITARY")
-}
-
-///|
-/// `MATROID_SPAN_EXCHANGE`
-pub fn matroid_span_exchange() -> @kernel.Thm {
-  thm_store.get("MATROID_SPAN_EXCHANGE")
-}
-
-///|
 /// MATROID_SPAN_SUBSET, MATROID_SPAN_SUPERSET, MATROID_SPAN_MONO, MATROID_SPAN_SPAN, MATROID_SPAN_FINITARY, MATROID_SPAN_EXCHANGE
 fn step_4() -> Unit raise {
-  let t11 = @bool.conjunct2(matroid_tybij())
+  let t11 = @bool.conjunct2(thm_store.get("matroid_tybij"))
   let t12 = @bool.spec(@term_syntax.parse_term("dest_matroid((m : Matroid[A]))"), t11)
-  let t6 = @simp.once_rewrite_rule(@list.List([@class.fun_eq_thm()]))
+  let t6 = @simp.once_rewrite_rule(@list.List([@class.thm("FUN_EQ_THM")]))
   let t7 = @simp.rewrite_rule(@list.List([]))
   let t10 = @lib.map(
     fn(x9 : @kernel.Thm) -> @kernel.Thm raise {
       (fn(x8 : @kernel.Thm) -> @kernel.Thm raise { t7(t6(x8)) })(@equal.sym(x9))
     },
-    @list.List([matroid_set(), matroid_span()]),
+    @list.List([thm_store.get("matroid_set"), thm_store.get("matroid_span")]),
   )
-  let t13 = @simp.rewrite_rule(t10.prepend(@bool.conjunct1(matroid_tybij())))(
+  let t13 = @simp.rewrite_rule(t10.prepend(@bool.conjunct1(thm_store.get("matroid_tybij"))))(
     t12,
   )
   let t3 = @term_syntax.parse_term("(m : Matroid[A])")
@@ -147,7 +99,7 @@ fn step_4() -> Unit raise {
 /// MATROID_SPAN_INC
 fn step_5() -> Unit raise {
   let t14 = @meson.meson_tac(
-    @list.List([matroid_span_superset(), @sets.subset()]),
+    @list.List([thm_store.get("MATROID_SPAN_SUPERSET"), @sets.thm("SUBSET")]),
   )
   thm_store.set("MATROID_SPAN_INC",
     @tactics.prove(
@@ -158,21 +110,15 @@ fn step_5() -> Unit raise {
 }
 
 ///|
-/// `MATROID_SPAN_INC`
-pub fn matroid_span_inc() -> @kernel.Thm {
-  thm_store.get("MATROID_SPAN_INC")
-}
-
-///|
 /// SUBSET_MATROID_SPAN
 fn step_6() -> Unit raise {
   let t15 = @meson.meson_tac(
     @list.List([
-      matroid_span_mono(),
-      matroid_span_span(),
-      matroid_span_subset(),
-      matroid_span_superset(),
-      @sets.subset_trans(),
+      thm_store.get("MATROID_SPAN_MONO"),
+      thm_store.get("MATROID_SPAN_SPAN"),
+      thm_store.get("MATROID_SPAN_SUBSET"),
+      thm_store.get("MATROID_SPAN_SUPERSET"),
+      @sets.thm("SUBSET_TRANS"),
     ]),
   )
   thm_store.set("SUBSET_MATROID_SPAN",
@@ -184,19 +130,13 @@ fn step_6() -> Unit raise {
 }
 
 ///|
-/// `SUBSET_MATROID_SPAN`
-pub fn subset_matroid_span() -> @kernel.Thm {
-  thm_store.get("SUBSET_MATROID_SPAN")
-}
-
-///|
 /// MATROID_SPAN_MINIMAL
 fn step_7() -> Unit raise {
   let t16 = @meson.meson_tac(
     @list.List([
-      subset_matroid_span(),
-      matroid_span_subset(),
-      @sets.subset_trans(),
+      thm_store.get("SUBSET_MATROID_SPAN"),
+      thm_store.get("MATROID_SPAN_SUBSET"),
+      @sets.thm("SUBSET_TRANS"),
     ]),
   )
   thm_store.set("MATROID_SPAN_MINIMAL",
@@ -208,23 +148,17 @@ fn step_7() -> Unit raise {
 }
 
 ///|
-/// `MATROID_SPAN_MINIMAL`
-pub fn matroid_span_minimal() -> @kernel.Thm {
-  thm_store.get("MATROID_SPAN_MINIMAL")
-}
-
-///|
 /// MATROID_SPAN_SET
 fn step_8() -> Unit raise {
   let t17 = @meson.meson_tac(
     @list.List([
-      matroid_span_superset(),
-      @sets.subset_refl(),
-      matroid_span_subset(),
+      thm_store.get("MATROID_SPAN_SUPERSET"),
+      @sets.thm("SUBSET_REFL"),
+      thm_store.get("MATROID_SPAN_SUBSET"),
     ]),
   )
   let t18 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([@equal.gsym(@sets.subset_antisym_eq())])),
+    @simp.rewrite_tac(@list.List([@equal.gsym(@sets.thm("SUBSET_ANTISYM_EQ"))])),
     t17,
   )
   thm_store.set("MATROID_SPAN_SET",
@@ -236,16 +170,10 @@ fn step_8() -> Unit raise {
 }
 
 ///|
-/// `MATROID_SPAN_SET`
-pub fn matroid_span_set() -> @kernel.Thm {
-  thm_store.get("MATROID_SPAN_SET")
-}
-
-///|
 /// MATROID_SPAN_EQ
 fn step_9() -> Unit raise {
   let t19 = @simp.simp_tac(
-    @list.List([@equal.gsym(@sets.subset_antisym_eq()), subset_matroid_span()]),
+    @list.List([@equal.gsym(@sets.thm("SUBSET_ANTISYM_EQ")), thm_store.get("SUBSET_MATROID_SPAN")]),
   )
   thm_store.set("MATROID_SPAN_EQ",
     @tactics.prove(
@@ -256,16 +184,10 @@ fn step_9() -> Unit raise {
 }
 
 ///|
-/// `MATROID_SPAN_EQ`
-pub fn matroid_span_eq() -> @kernel.Thm {
-  thm_store.get("MATROID_SPAN_EQ")
-}
-
-///|
 /// MATROID_SPAN_EQ_SET
 fn step_10() -> Unit raise {
   let t20 = @meson.meson_tac(
-    @list.List([matroid_span_eq(), @sets.subset_refl(), matroid_span_set()]),
+    @list.List([thm_store.get("MATROID_SPAN_EQ"), @sets.thm("SUBSET_REFL"), thm_store.get("MATROID_SPAN_SET")]),
   )
   thm_store.set("MATROID_SPAN_EQ_SET",
     @tactics.prove(
@@ -276,19 +198,13 @@ fn step_10() -> Unit raise {
 }
 
 ///|
-/// `MATROID_SPAN_EQ_SET`
-pub fn matroid_span_eq_set() -> @kernel.Thm {
-  thm_store.get("MATROID_SPAN_EQ_SET")
-}
-
-///|
 /// MATROID_SPAN_SUBSET_EQ
 fn step_11() -> Unit raise {
   let t21 = @meson.meson_tac(
     @list.List([
-      matroid_span_eq(),
-      @sets.subset_trans(),
-      matroid_span_superset(),
+      thm_store.get("MATROID_SPAN_EQ"),
+      @sets.thm("SUBSET_TRANS"),
+      thm_store.get("MATROID_SPAN_SUPERSET"),
     ]),
   )
   thm_store.set("MATROID_SPAN_SUBSET_EQ",
@@ -300,21 +216,15 @@ fn step_11() -> Unit raise {
 }
 
 ///|
-/// `MATROID_SPAN_SUBSET_EQ`
-pub fn matroid_span_subset_eq() -> @kernel.Thm {
-  thm_store.get("MATROID_SPAN_SUBSET_EQ")
-}
-
-///|
 /// MATROID_SPAN_INTER_SUBSET
 fn step_12() -> Unit raise {
   let t24 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
-  let t23 = @tactics.match_mp_tac(matroid_span_mono())
+  let t23 = @tactics.match_mp_tac(thm_store.get("MATROID_SPAN_MONO"))
   let t22 = @tactics.repeat_tac(@tactics.strip_tac)
   let t25 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
-        @simp.rewrite_tac(@list.List([@sets.subset_inter()])),
+        @simp.rewrite_tac(@list.List([@sets.thm("SUBSET_INTER")])),
         t22,
       ),
       t23,
@@ -330,33 +240,27 @@ fn step_12() -> Unit raise {
 }
 
 ///|
-/// `MATROID_SPAN_INTER_SUBSET`
-pub fn matroid_span_inter_subset() -> @kernel.Thm {
-  thm_store.get("MATROID_SPAN_INTER_SUBSET")
-}
-
-///|
 /// MATROID_SPAN_UNION
 fn step_13() -> Unit raise {
   let t30 = @simp.asm_simp_tac(
     @list.List([
-      @sets.union_subset(),
-      matroid_span_subset(),
-      matroid_span_mono(),
-      @sets.subset_union(),
+      @sets.thm("UNION_SUBSET"),
+      thm_store.get("MATROID_SPAN_SUBSET"),
+      thm_store.get("MATROID_SPAN_MONO"),
+      @sets.thm("SUBSET_UNION"),
     ]),
   )
   let t29 = @simp.asm_simp_tac(
     @list.List([
-      matroid_span_superset(),
+      thm_store.get("MATROID_SPAN_SUPERSET"),
       @sets.set_rule(
         @term_syntax.parse_term("SUBSET((s : (_) -> Bool), (s' : (_) -> Bool)) && SUBSET((t : (_) -> Bool), (t' : (_) -> Bool)) → SUBSET(UNION(s, t), UNION(s', t'))"),
       ),
     ]),
   )
-  let t27 = @tactics.match_mp_tac(matroid_span_minimal())
-  let t28 = @list.List([@tactics.match_mp_tac(matroid_span_mono()), t27])
-  let t26 = @tactics.match_mp_tac(@sets.subset_antisym())
+  let t27 = @tactics.match_mp_tac(thm_store.get("MATROID_SPAN_MINIMAL"))
+  let t28 = @list.List([@tactics.match_mp_tac(thm_store.get("MATROID_SPAN_MONO")), t27])
+  let t26 = @tactics.match_mp_tac(@sets.thm("SUBSET_ANTISYM"))
   let t31 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.thenl(
@@ -379,19 +283,13 @@ fn step_13() -> Unit raise {
 }
 
 ///|
-/// `MATROID_SPAN_UNION`
-pub fn matroid_span_union() -> @kernel.Thm {
-  thm_store.get("MATROID_SPAN_UNION")
-}
-
-///|
 /// MATROID_SPAN_UNION_LEFT
 fn step_14() -> Unit raise {
   let t32 = @meson.asm_meson_tac(
     @list.List([
-      matroid_span_union(),
-      matroid_span_span(),
-      matroid_span_subset(),
+      thm_store.get("MATROID_SPAN_UNION"),
+      thm_store.get("MATROID_SPAN_SPAN"),
+      thm_store.get("MATROID_SPAN_SUBSET"),
     ]),
   )
   thm_store.set("MATROID_SPAN_UNION_LEFT",
@@ -403,19 +301,13 @@ fn step_14() -> Unit raise {
 }
 
 ///|
-/// `MATROID_SPAN_UNION_LEFT`
-pub fn matroid_span_union_left() -> @kernel.Thm {
-  thm_store.get("MATROID_SPAN_UNION_LEFT")
-}
-
-///|
 /// MATROID_SPAN_UNION_RIGHT
 fn step_15() -> Unit raise {
   let t33 = @meson.asm_meson_tac(
     @list.List([
-      matroid_span_union(),
-      matroid_span_span(),
-      matroid_span_subset(),
+      thm_store.get("MATROID_SPAN_UNION"),
+      thm_store.get("MATROID_SPAN_SPAN"),
+      thm_store.get("MATROID_SPAN_SUBSET"),
     ]),
   )
   thm_store.set("MATROID_SPAN_UNION_RIGHT",
@@ -427,21 +319,15 @@ fn step_15() -> Unit raise {
 }
 
 ///|
-/// `MATROID_SPAN_UNION_RIGHT`
-pub fn matroid_span_union_right() -> @kernel.Thm {
-  thm_store.get("MATROID_SPAN_UNION_RIGHT")
-}
-
-///|
 /// MATROID_SPAN_UNION_SUBSET
 fn step_16() -> Unit raise {
   let t36 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
-  let t35 = @tactics.match_mp_tac(matroid_span_mono())
+  let t35 = @tactics.match_mp_tac(thm_store.get("MATROID_SPAN_MONO"))
   let t34 = @tactics.repeat_tac(@tactics.strip_tac)
   let t37 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
-        @simp.rewrite_tac(@list.List([@sets.union_subset()])),
+        @simp.rewrite_tac(@list.List([@sets.thm("UNION_SUBSET")])),
         t34,
       ),
       t35,
@@ -457,16 +343,10 @@ fn step_16() -> Unit raise {
 }
 
 ///|
-/// `MATROID_SPAN_UNION_SUBSET`
-pub fn matroid_span_union_subset() -> @kernel.Thm {
-  thm_store.get("MATROID_SPAN_UNION_SUBSET")
-}
-
-///|
 /// MATROID_SPAN_EXCHANGE_DELETE
 fn step_17() -> Unit raise {
   let t45 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
-  let t44 = @tactics.match_mp_tac(matroid_span_mono())
+  let t44 = @tactics.match_mp_tac(thm_store.get("MATROID_SPAN_MONO"))
   let t41 = @drule.match_mp(
     @sets.set_rule(@term_syntax.parse_term("IN((x : _), (s : (_) -> Bool)) → SUBSET(s, (t : (_) -> Bool)) → IN(x, t)")),
   )
@@ -498,7 +378,7 @@ fn step_17() -> Unit raise {
     @tactics.all_tac,
   ])
   let t39 = @simp.asm_rewrite_tac(@list.List([]))
-  let t38 = @tactics.match_mp_tac(matroid_span_exchange())
+  let t38 = @tactics.match_mp_tac(thm_store.get("MATROID_SPAN_EXCHANGE"))
   let t46 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -527,24 +407,18 @@ fn step_17() -> Unit raise {
 }
 
 ///|
-/// `MATROID_SPAN_EXCHANGE_DELETE`
-pub fn matroid_span_exchange_delete() -> @kernel.Thm {
-  thm_store.get("MATROID_SPAN_EXCHANGE_DELETE")
-}
-
-///|
 /// MATROID_SPAN_UNION_EQ
 fn step_18() -> Unit raise {
-  let t51 = @meson.asm_meson_tac(@list.List([matroid_span_superset()]))
+  let t51 = @meson.asm_meson_tac(@list.List([thm_store.get("MATROID_SPAN_SUPERSET")]))
   let t50 = @simp.asm_rewrite_tac(
-    @list.List([@sets.union_subset(), @sets.subset_union()]),
+    @list.List([@sets.thm("UNION_SUBSET"), @sets.thm("SUBSET_UNION")]),
   )
   let t47 = @term_syntax.parse_term("UNION((s : (A) -> Bool), (t : (A) -> Bool))")
   let t48 = @term_syntax.parse_term("(t : (A) -> Bool)")
   let t49 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(m : Matroid[A])"), t48, t47]),
-      matroid_span_subset_eq(),
+      thm_store.get("MATROID_SPAN_SUBSET_EQ"),
     ),
   )
   let t52 = @tactics.then_tac(
@@ -563,16 +437,10 @@ fn step_18() -> Unit raise {
 }
 
 ///|
-/// `MATROID_SPAN_UNION_EQ`
-pub fn matroid_span_union_eq() -> @kernel.Thm {
-  thm_store.get("MATROID_SPAN_UNION_EQ")
-}
-
-///|
 /// MATROID_SPAN_INSERT_EQ
 fn step_19() -> Unit raise {
   let t53 = @meson.meson_tac(
-    @list.List([@equal.gsym(@sets.sing_subset()), matroid_span_union_eq()]),
+    @list.List([@equal.gsym(@sets.thm("SING_SUBSET")), thm_store.get("MATROID_SPAN_UNION_EQ")]),
   )
   let t54 = @tactics.then_tac(
     @simp.once_rewrite_tac(
@@ -591,17 +459,11 @@ fn step_19() -> Unit raise {
 }
 
 ///|
-/// `MATROID_SPAN_INSERT_EQ`
-pub fn matroid_span_insert_eq() -> @kernel.Thm {
-  thm_store.get("MATROID_SPAN_INSERT_EQ")
-}
-
-///|
 /// MATROID_SPAN_DELETE_EQ
 fn step_20() -> Unit raise {
   let t55 = @meson.asm_meson_tac(
     @list.List([
-      matroid_span_superset(),
+      thm_store.get("MATROID_SPAN_SUPERSET"),
       @sets.set_rule(
         @term_syntax.parse_term("IN((x : _), (s : (_) -> Bool)) → SUBSET(s, (t : (_) -> Bool)) == (IN(x, t) && SUBSET(DELETE(s, x), t))"),
       ),
@@ -609,7 +471,7 @@ fn step_20() -> Unit raise {
   )
   let t56 = @tactics.then_tac(
     @simp.simp_tac(
-      @list.List([matroid_span_subset_eq(), @sets.delete_subset()]),
+      @list.List([thm_store.get("MATROID_SPAN_SUBSET_EQ"), @sets.thm("DELETE_SUBSET")]),
     ),
     t55,
   )
@@ -622,16 +484,10 @@ fn step_20() -> Unit raise {
 }
 
 ///|
-/// `MATROID_SPAN_DELETE_EQ`
-pub fn matroid_span_delete_eq() -> @kernel.Thm {
-  thm_store.get("MATROID_SPAN_DELETE_EQ")
-}
-
-///|
 /// MATROID_SPAN_TRANS
 fn step_21() -> Unit raise {
   let t57 = @meson.meson_tac(
-    @list.List([@sets.subset(), matroid_span_subset(), matroid_span_insert_eq()]),
+    @list.List([@sets.thm("SUBSET"), thm_store.get("MATROID_SPAN_SUBSET"), thm_store.get("MATROID_SPAN_INSERT_EQ")]),
   )
   thm_store.set("MATROID_SPAN_TRANS",
     @tactics.prove(
@@ -642,18 +498,12 @@ fn step_21() -> Unit raise {
 }
 
 ///|
-/// `MATROID_SPAN_TRANS`
-pub fn matroid_span_trans() -> @kernel.Thm {
-  thm_store.get("MATROID_SPAN_TRANS")
-}
-
-///|
 /// MATROID_SPAN_FINITARY_GEN
 fn step_22() -> Unit raise {
   let t84 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
-  let t83 = @tactics.match_mp_tac(matroid_span_mono())
+  let t83 = @tactics.match_mp_tac(thm_store.get("MATROID_SPAN_MONO"))
   let t79 = @drule.match_mp(
-    @simp.rewrite_rule(@list.List([@theorems.imp_conj()]))(@sets.subset_trans()),
+    @simp.rewrite_rule(@list.List([@theorems.thm("IMP_CONJ")]))(@sets.thm("SUBSET_TRANS")),
   )
   let t81 = @tactics.first_x_assum(fn(
     x80 : @kernel.Thm,
@@ -708,21 +558,21 @@ fn step_22() -> Unit raise {
     t81,
   ])
   let t76 = @simp.asm_rewrite_tac(
-    @list.List([@sets.finite_union(), @sets.union_subset()]),
+    @list.List([@sets.thm("FINITE_UNION"), @sets.thm("UNION_SUBSET")]),
   )
   let t75 = @tactics.exists_tac(@term_syntax.parse_term("UNION((t : (A) -> Bool), (u : (A) -> Bool))"))
   let t74 = @tactics.x_gen_tac(@term_syntax.parse_term("(u : (A) -> Bool)"))
-  let t73 = @simp.asm_rewrite_tac(@list.List([@theorems.left_imp_exists_thm()]))
+  let t73 = @simp.asm_rewrite_tac(@list.List([@theorems.thm("LEFT_IMP_EXISTS_THM")]))
   let t70 = @term_syntax.parse_term("(x : A)")
   let t71 = @term_syntax.parse_term("(s : (A) -> Bool)")
   let t72 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(m : Matroid[A])"), t71, t70]),
-      matroid_span_finitary(),
+      thm_store.get("MATROID_SPAN_FINITARY"),
     ),
   )
   let t69 = @tactics.x_gen_tac(@term_syntax.parse_term("(t : (A) -> Bool)"))
-  let t68 = @simp.asm_rewrite_tac(@list.List([@theorems.left_imp_exists_thm()]))
+  let t68 = @simp.asm_rewrite_tac(@list.List([@theorems.thm("LEFT_IMP_EXISTS_THM")]))
   let t67 = @tactics.disch_then(
     @tactics.conjuncts_then2(
       fn(
@@ -780,20 +630,20 @@ fn step_22() -> Unit raise {
     @list.List([@term_syntax.parse_term("(x : A)"), t62]),
   )
   let t61 = @list.List([
-    @meson.meson_tac(@list.List([@sets.finite_empty(), @sets.empty_subset()])),
+    @meson.meson_tac(@list.List([@sets.thm("FINITE_EMPTY"), @sets.thm("EMPTY_SUBSET")])),
     @tactics.all_tac,
   ])
   let t60 = @simp.rewrite_tac(
     @list.List([
-      @sets.empty_subset(),
-      @sets.insert_subset(),
-      @theorems.imp_imp(),
-      @equal.gsym(@theorems.conj_assoc()),
+      @sets.thm("EMPTY_SUBSET"),
+      @sets.thm("INSERT_SUBSET"),
+      @theorems.thm("IMP_IMP"),
+      @equal.gsym(@theorems.thm("CONJ_ASSOC")),
     ]),
   )
-  let t59 = @tactics.match_mp_tac(@sets.finite_induct_strong())
+  let t59 = @tactics.match_mp_tac(@sets.thm("FINITE_INDUCT_STRONG"))
   let t58 = @simp.rewrite_tac(
-    @list.List([@theorems.imp_conj(), @theorems.right_forall_imp_thm()]),
+    @list.List([@theorems.thm("IMP_CONJ"), @theorems.thm("RIGHT_FORALL_IMP_THM")]),
   )
   let t85 = @tactics.then_tac(
     @tactics.then_tac(
@@ -870,22 +720,16 @@ fn step_22() -> Unit raise {
 }
 
 ///|
-/// `MATROID_SPAN_FINITARY_GEN`
-pub fn matroid_span_finitary_gen() -> @kernel.Thm {
-  thm_store.get("MATROID_SPAN_FINITARY_GEN")
-}
-
-///|
 /// MATROID_SPAN_FINITARY_MINIMAL
 fn step_23() -> Unit raise {
   let t108 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
   let t109 = @list.List([
-    @meson.asm_meson_tac(@list.List([@sets.finite_subset()])),
+    @meson.asm_meson_tac(@list.List([@sets.thm("FINITE_SUBSET")])),
     t108,
   ])
-  let t106 = @tactics.match_mp_tac(@theorems.mono_exists())
+  let t106 = @tactics.match_mp_tac(@theorems.thm("MONO_EXISTS"))
   let t107 = @list.List([
-    @meson.asm_meson_tac(@list.List([@sets.subset_refl()])),
+    @meson.asm_meson_tac(@list.List([@sets.thm("SUBSET_REFL")])),
     t106,
   ])
   let t105 = @simp.rewrite_tac(@list.List([]))
@@ -958,8 +802,8 @@ fn step_23() -> Unit raise {
       }
     })(((x102 : @kernel.Thm) => @bool.spec(t101, x102))(x103))
   })
-  let t97 = @simp.rewrite_tac(@list.List([@wf.wf()]))
-  let t94 = @drule.match_mp(@sets.wf_psubset())
+  let t97 = @simp.rewrite_tac(@list.List([@wf.thm("WF")]))
+  let t94 = @drule.match_mp(@sets.thm("WF_PSUBSET"))
   let t96 = @tactics.first_assum(fn(
     x95 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -1039,7 +883,7 @@ fn step_23() -> Unit raise {
   let t88 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(m : Matroid[A])"), t87, t86]),
-      matroid_span_finitary(),
+      thm_store.get("MATROID_SPAN_FINITARY"),
     ),
   )
   let t110 = @tactics.thenl(
@@ -1091,12 +935,6 @@ fn step_23() -> Unit raise {
 }
 
 ///|
-/// `MATROID_SPAN_FINITARY_MINIMAL`
-pub fn matroid_span_finitary_minimal() -> @kernel.Thm {
-  thm_store.get("MATROID_SPAN_FINITARY_MINIMAL")
-}
-
-///|
 /// matroid_spanning
 fn step_24() -> Unit raise {
   thm_store.set("matroid_spanning",
@@ -1104,12 +942,6 @@ fn step_24() -> Unit raise {
       @term_syntax.parse_term("(matroid_spanning : (Matroid[A], (A) -> Bool) -> Bool)((m : Matroid[A]), (s : (A) -> Bool)) == (SUBSET(s, matroid_set(m)) && matroid_span(m, s) == matroid_set(m))"),
     ),
   )
-}
-
-///|
-/// `matroid_spanning`
-pub fn matroid_spanning() -> @kernel.Thm {
-  thm_store.get("matroid_spanning")
 }
 
 ///|
@@ -1123,12 +955,6 @@ fn step_25() -> Unit raise {
 }
 
 ///|
-/// `matroid_independent`
-pub fn matroid_independent() -> @kernel.Thm {
-  thm_store.get("matroid_independent")
-}
-
-///|
 /// matroid_basis
 fn step_26() -> Unit raise {
   thm_store.set("matroid_basis",
@@ -1136,12 +962,6 @@ fn step_26() -> Unit raise {
       @term_syntax.parse_term("(matroid_basis : (Matroid[A], (A) -> Bool) -> Bool)((m : Matroid[A]), (s : (A) -> Bool)) == (matroid_spanning(m, s) && matroid_independent(m, s))"),
     ),
   )
-}
-
-///|
-/// `matroid_basis`
-pub fn matroid_basis() -> @kernel.Thm {
-  thm_store.get("matroid_basis")
 }
 
 ///|
@@ -1155,15 +975,9 @@ fn step_27() -> Unit raise {
 }
 
 ///|
-/// `matroid_dependent`
-pub fn matroid_dependent() -> @kernel.Thm {
-  thm_store.get("matroid_dependent")
-}
-
-///|
 /// MATROID_SPANNING_IMP_SUBSET
 fn step_28() -> Unit raise {
-  let t111 = @simp.simp_tac(@list.List([matroid_spanning()]))
+  let t111 = @simp.simp_tac(@list.List([thm_store.get("matroid_spanning")]))
   thm_store.set("MATROID_SPANNING_IMP_SUBSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Matroid[A], ∀ s : (A) -> Bool, matroid_spanning(m, s) → SUBSET(s, matroid_set(m))"),
@@ -1173,15 +987,9 @@ fn step_28() -> Unit raise {
 }
 
 ///|
-/// `MATROID_SPANNING_IMP_SUBSET`
-pub fn matroid_spanning_imp_subset() -> @kernel.Thm {
-  thm_store.get("MATROID_SPANNING_IMP_SUBSET")
-}
-
-///|
 /// MATROID_INDEPENDENT_IMP_SUBSET
 fn step_29() -> Unit raise {
-  let t112 = @simp.simp_tac(@list.List([matroid_independent()]))
+  let t112 = @simp.simp_tac(@list.List([thm_store.get("matroid_independent")]))
   thm_store.set("MATROID_INDEPENDENT_IMP_SUBSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Matroid[A], ∀ s : (A) -> Bool, matroid_independent(m, s) → SUBSET(s, matroid_set(m))"),
@@ -1191,15 +999,9 @@ fn step_29() -> Unit raise {
 }
 
 ///|
-/// `MATROID_INDEPENDENT_IMP_SUBSET`
-pub fn matroid_independent_imp_subset() -> @kernel.Thm {
-  thm_store.get("MATROID_INDEPENDENT_IMP_SUBSET")
-}
-
-///|
 /// MATROID_DEPENDENT_IMP_SUBSET
 fn step_30() -> Unit raise {
-  let t113 = @simp.simp_tac(@list.List([matroid_dependent()]))
+  let t113 = @simp.simp_tac(@list.List([thm_store.get("matroid_dependent")]))
   thm_store.set("MATROID_DEPENDENT_IMP_SUBSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Matroid[A], ∀ s : (A) -> Bool, matroid_dependent(m, s) → SUBSET(s, matroid_set(m))"),
@@ -1209,15 +1011,9 @@ fn step_30() -> Unit raise {
 }
 
 ///|
-/// `MATROID_DEPENDENT_IMP_SUBSET`
-pub fn matroid_dependent_imp_subset() -> @kernel.Thm {
-  thm_store.get("MATROID_DEPENDENT_IMP_SUBSET")
-}
-
-///|
 /// MATROID_BASIS_IMP_SUBSET
 fn step_31() -> Unit raise {
-  let t114 = @simp.simp_tac(@list.List([matroid_basis(), matroid_spanning()]))
+  let t114 = @simp.simp_tac(@list.List([thm_store.get("matroid_basis"), thm_store.get("matroid_spanning")]))
   thm_store.set("MATROID_BASIS_IMP_SUBSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Matroid[A], ∀ s : (A) -> Bool, matroid_basis(m, s) → SUBSET(s, matroid_set(m))"),
@@ -1227,17 +1023,11 @@ fn step_31() -> Unit raise {
 }
 
 ///|
-/// `MATROID_BASIS_IMP_SUBSET`
-pub fn matroid_basis_imp_subset() -> @kernel.Thm {
-  thm_store.get("MATROID_BASIS_IMP_SUBSET")
-}
-
-///|
 /// MATROID_SPANNING_ALT
 fn step_32() -> Unit raise {
-  let t115 = @meson.meson_tac(@list.List([matroid_span_eq_set()]))
+  let t115 = @meson.meson_tac(@list.List([thm_store.get("MATROID_SPAN_EQ_SET")]))
   let t116 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([matroid_spanning()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("matroid_spanning")])),
     t115,
   )
   thm_store.set("MATROID_SPANNING_ALT",
@@ -1249,16 +1039,10 @@ fn step_32() -> Unit raise {
 }
 
 ///|
-/// `MATROID_SPANNING_ALT`
-pub fn matroid_spanning_alt() -> @kernel.Thm {
-  thm_store.get("MATROID_SPANNING_ALT")
-}
-
-///|
 /// MATROID_SPANNING_SET
 fn step_33() -> Unit raise {
   let t117 = @simp.simp_tac(
-    @list.List([matroid_spanning(), @sets.subset_refl(), matroid_span_set()]),
+    @list.List([thm_store.get("matroid_spanning"), @sets.thm("SUBSET_REFL"), thm_store.get("MATROID_SPAN_SET")]),
   )
   thm_store.set("MATROID_SPANNING_SET",
     @tactics.prove(
@@ -1269,17 +1053,11 @@ fn step_33() -> Unit raise {
 }
 
 ///|
-/// `MATROID_SPANNING_SET`
-pub fn matroid_spanning_set() -> @kernel.Thm {
-  thm_store.get("MATROID_SPANNING_SET")
-}
-
-///|
 /// MATROID_INDEPENDENT
 fn step_34() -> Unit raise {
   let t118 = @sets.set_tac(@list.List([]))
   let t119 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([matroid_dependent(), matroid_independent()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("matroid_dependent"), thm_store.get("matroid_independent")])),
     t118,
   )
   thm_store.set("MATROID_INDEPENDENT",
@@ -1291,17 +1069,11 @@ fn step_34() -> Unit raise {
 }
 
 ///|
-/// `MATROID_INDEPENDENT`
-pub fn matroid_independent_v1() -> @kernel.Thm {
-  thm_store.get("MATROID_INDEPENDENT")
-}
-
-///|
 /// MATROID_DEPENDENT
 fn step_35() -> Unit raise {
   let t120 = @sets.set_tac(@list.List([]))
   let t121 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([matroid_dependent(), matroid_independent()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("matroid_dependent"), thm_store.get("matroid_independent")])),
     t120,
   )
   thm_store.set("MATROID_DEPENDENT",
@@ -1313,19 +1085,13 @@ fn step_35() -> Unit raise {
 }
 
 ///|
-/// `MATROID_DEPENDENT`
-pub fn matroid_dependent_v1() -> @kernel.Thm {
-  thm_store.get("MATROID_DEPENDENT")
-}
-
-///|
 /// MATROID_INDEPENDENT_EMPTY
 fn step_36() -> Unit raise {
   let t122 = @simp.rewrite_tac(
     @list.List([
-      matroid_independent(),
-      @sets.not_in_empty(),
-      @sets.empty_subset(),
+      thm_store.get("matroid_independent"),
+      @sets.thm("NOT_IN_EMPTY"),
+      @sets.thm("EMPTY_SUBSET"),
     ]),
   )
   thm_store.set("MATROID_INDEPENDENT_EMPTY",
@@ -1337,12 +1103,6 @@ fn step_36() -> Unit raise {
 }
 
 ///|
-/// `MATROID_INDEPENDENT_EMPTY`
-pub fn matroid_independent_empty() -> @kernel.Thm {
-  thm_store.get("MATROID_INDEPENDENT_EMPTY")
-}
-
-///|
 /// MATROID_INDEPENDENT_MONO
 fn step_37() -> Unit raise {
   let t136 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
@@ -1351,7 +1111,7 @@ fn step_37() -> Unit raise {
   let t135 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(m : Matroid[A])"), t134, t133]),
-      matroid_span_mono(),
+      thm_store.get("MATROID_SPAN_MONO"),
     ),
   )
   let t129 = @term_syntax.parse_term("(x : A)")
@@ -1428,7 +1188,7 @@ fn step_37() -> Unit raise {
     @tactics.asm_tac(@sets.set_tac)(@list.List([])),
     @tactics.all_tac,
   ])
-  let t123 = @simp.rewrite_tac(@list.List([matroid_independent()]))
+  let t123 = @simp.rewrite_tac(@list.List([thm_store.get("matroid_independent")]))
   let t137 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -1463,18 +1223,12 @@ fn step_37() -> Unit raise {
 }
 
 ///|
-/// `MATROID_INDEPENDENT_MONO`
-pub fn matroid_independent_mono() -> @kernel.Thm {
-  thm_store.get("MATROID_INDEPENDENT_MONO")
-}
-
-///|
 /// MATROID_INDEPENDENT_FINITARY
 fn step_38() -> Unit raise {
   let t175 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
-  let t174 = @tactics.match_mp_tac(@theorems.eq_imp())
+  let t174 = @tactics.match_mp_tac(@theorems.thm("EQ_IMP"))
   let t173 = @simp.asm_rewrite_tac(
-    @list.List([@sets.in_insert(), @class.contrapos_thm()]),
+    @list.List([@sets.thm("IN_INSERT"), @class.thm("CONTRAPOS_THM")]),
   )
   let t167 = @term_syntax.parse_term("(x : A)")
   let t171 = @tactics.disch_then(fn(
@@ -1570,7 +1324,7 @@ fn step_38() -> Unit raise {
   let t163 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
   let t172 = @list.List([
     @tactics.then_tac(
-      @simp.asm_rewrite_tac(@list.List([@sets.finite_insert()])),
+      @simp.asm_rewrite_tac(@list.List([@sets.thm("FINITE_INSERT")])),
       t163,
     ),
     t171,
@@ -1743,26 +1497,26 @@ fn step_38() -> Unit raise {
     ),
   )
   let t148 = @tactics.x_gen_tac(@term_syntax.parse_term("(t : (A) -> Bool)"))
-  let t146 = @simp.rewrite_tac(@list.List([@theorems.left_imp_exists_thm()]))
+  let t146 = @simp.rewrite_tac(@list.List([@theorems.thm("LEFT_IMP_EXISTS_THM")]))
   let t147 = @list.List([@tactics.asm_tac(@sets.set_tac)(@list.List([])), t146])
   let t143 = @term_syntax.parse_term("(x : A)")
   let t144 = @term_syntax.parse_term("DELETE((s : (A) -> Bool), (x : A))")
   let t145 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(m : Matroid[A])"), t144, t143]),
-      matroid_span_finitary(),
+      thm_store.get("MATROID_SPAN_FINITARY"),
     ),
   )
   let t142 = @tactics.repeat_tac(@tactics.strip_tac)
   let t141 = @tactics.x_gen_tac(@term_syntax.parse_term("(x : A)"))
   let t140 = @simp.asm_rewrite_tac(@list.List([]))
   let t138 = @tactics.then_tac(
-    @simp.asm_rewrite_tac(@list.List([matroid_independent()])),
+    @simp.asm_rewrite_tac(@list.List([thm_store.get("matroid_independent")])),
     @tactics.strip_tac,
   )
   let t139 = @list.List([
     @meson.asm_meson_tac(
-      @list.List([matroid_independent_mono(), matroid_independent_imp_subset()]),
+      @list.List([thm_store.get("MATROID_INDEPENDENT_MONO"), thm_store.get("MATROID_INDEPENDENT_IMP_SUBSET")]),
     ),
     t138,
   ])
@@ -1830,12 +1584,6 @@ fn step_38() -> Unit raise {
 }
 
 ///|
-/// `MATROID_INDEPENDENT_FINITARY`
-pub fn matroid_independent_finitary() -> @kernel.Thm {
-  thm_store.get("MATROID_INDEPENDENT_FINITARY")
-}
-
-///|
 /// MATROID_DEPENDENT_FINITARY
 fn step_39() -> Unit raise {
   let t186 = @sets.set_tac(@list.List([]))
@@ -1857,9 +1605,9 @@ fn step_39() -> Unit raise {
         })(x184),
       )
     },
-    @list.List([matroid_independent_finitary()]),
+    @list.List([thm_store.get("MATROID_INDEPENDENT_FINITARY")]),
   )
-  let t177 = @simp.rewrite_tac(@list.List([matroid_dependent()]))
+  let t177 = @simp.rewrite_tac(@list.List([thm_store.get("matroid_dependent")]))
   let t187 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t177),
@@ -1873,12 +1621,6 @@ fn step_39() -> Unit raise {
       t187,
     ),
   )
-}
-
-///|
-/// `MATROID_DEPENDENT_FINITARY`
-pub fn matroid_dependent_finitary() -> @kernel.Thm {
-  thm_store.get("MATROID_DEPENDENT_FINITARY")
 }
 
 ///|
@@ -1896,7 +1638,7 @@ fn step_40() -> Unit raise {
   let t207 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(m : Matroid[A])"), t206, t205, t204]),
-      matroid_span_exchange(),
+      thm_store.get("MATROID_SPAN_EXCHANGE"),
     ),
   )
   let t203 = @simp.asm_simp_tac(
@@ -1915,7 +1657,7 @@ fn step_40() -> Unit raise {
   )
   let t201 = @class.asm_cases_tac(@term_syntax.parse_term("(b : A) == (a : A)"))
   let t199 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
-  let t198 = @tactics.match_mp_tac(matroid_span_mono())
+  let t198 = @tactics.match_mp_tac(thm_store.get("MATROID_SPAN_MONO"))
   let t200 = @list.List([
     @tactics.all_tac,
     @tactics.then_tac(
@@ -1956,9 +1698,9 @@ fn step_40() -> Unit raise {
   let t190 = @class.asm_cases_tac(@term_syntax.parse_term("IN((a : A), matroid_set((m : Matroid[A])))"))
   let t189 = @simp.rewrite_tac(
     @list.List([
-      matroid_independent(),
-      @sets.insert_subset(),
-      @sets.forall_in_insert(),
+      thm_store.get("matroid_independent"),
+      @sets.thm("INSERT_SUBSET"),
+      @sets.thm("FORALL_IN_INSERT"),
     ]),
   )
   let t188 = @simp.asm_simp_tac(
@@ -2039,26 +1781,20 @@ fn step_40() -> Unit raise {
 }
 
 ///|
-/// `MATROID_INDEPENDENT_INSERT`
-pub fn matroid_independent_insert() -> @kernel.Thm {
-  thm_store.get("MATROID_INDEPENDENT_INSERT")
-}
-
-///|
 /// MATROID_SPAN_PSUBSET_INDEPENDENT
 fn step_41() -> Unit raise {
-  let t241 = @tactics.asm_tac(@sets.set_tac)(@list.List([matroid_span_inc()]))
+  let t241 = @tactics.asm_tac(@sets.set_tac)(@list.List([thm_store.get("MATROID_SPAN_INC")]))
   let t238 = @term_syntax.parse_term("DELETE((t : (A) -> Bool), (x : A))")
   let t239 = @term_syntax.parse_term("(s : (A) -> Bool)")
   let t240 = @tactics.mp_tac(
     @bool.specl(
       @list.List([@term_syntax.parse_term("(m : Matroid[A])"), t239, t238]),
-      matroid_span_mono(),
+      thm_store.get("MATROID_SPAN_MONO"),
     ),
   )
   let t237 = @tactics.exists_tac(@term_syntax.parse_term("(x : A)"))
   let t236 = @simp.asm_simp_tac(
-    @list.List([@sets.psubset_alt(), matroid_span_mono()]),
+    @list.List([@sets.thm("PSUBSET_ALT"), thm_store.get("MATROID_SPAN_MONO")]),
   )
   let t232 = @simp.gen_rewrite_rule(
     fn(
@@ -2066,7 +1802,7 @@ fn step_41() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x231
     },
-    @list.List([matroid_independent()]),
+    @list.List([thm_store.get("matroid_independent")]),
   )
   let t228 = @term_syntax.parse_term("(x : A)")
   let t233 = @tactics.conjuncts_then2(
@@ -2267,7 +2003,7 @@ fn step_41() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x214
     },
-    @list.List([@sets.psubset_alt()]),
+    @list.List([@sets.thm("PSUBSET_ALT")]),
   )
   let t217 = @tactics.first_x_assum(fn(
     x216 : @kernel.Thm,
@@ -2368,16 +2104,10 @@ fn step_41() -> Unit raise {
 }
 
 ///|
-/// `MATROID_SPAN_PSUBSET_INDEPENDENT`
-pub fn matroid_span_psubset_independent() -> @kernel.Thm {
-  thm_store.get("MATROID_SPAN_PSUBSET_INDEPENDENT")
-}
-
-///|
 /// MATROID_SPAN_PSUBSET_EXPLICIT
 fn step_42() -> Unit raise {
   let t255 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
-  let t252 = @drule.match_mp(matroid_independent_imp_subset())
+  let t252 = @drule.match_mp(thm_store.get("MATROID_INDEPENDENT_IMP_SUBSET"))
   let t254 = @tactics.first_assum(fn(
     x253 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -2451,7 +2181,7 @@ fn step_42() -> Unit raise {
   let t248 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(m : Matroid[A])"), t247, t246]),
-      subset_matroid_span(),
+      thm_store.get("SUBSET_MATROID_SPAN"),
     ),
   )
   let t243 = @term_syntax.parse_term("(t : (A) -> Bool)")
@@ -2459,7 +2189,7 @@ fn step_42() -> Unit raise {
   let t245 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(m : Matroid[A])"), t244, t243]),
-      matroid_span_psubset_independent(),
+      thm_store.get("MATROID_SPAN_PSUBSET_INDEPENDENT"),
     ),
   )
   let t256 = @tactics.then_tac(
@@ -2481,12 +2211,6 @@ fn step_42() -> Unit raise {
 }
 
 ///|
-/// `MATROID_SPAN_PSUBSET_EXPLICIT`
-pub fn matroid_span_psubset_explicit() -> @kernel.Thm {
-  thm_store.get("MATROID_SPAN_PSUBSET_EXPLICIT")
-}
-
-///|
 /// MATROID_SPANNING_SUBSET_INDEPENDENT
 fn step_43() -> Unit raise {
   let t280 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
@@ -2495,7 +2219,7 @@ fn step_43() -> Unit raise {
   let t279 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(m : Matroid[A])"), t278, t277]),
-      matroid_span_mono(),
+      thm_store.get("MATROID_SPAN_MONO"),
     ),
   )
   let t273 = @term_syntax.parse_term("(a : A)")
@@ -2623,7 +2347,7 @@ fn step_43() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x263
     },
-    @list.List([matroid_independent()]),
+    @list.List([thm_store.get("matroid_independent")]),
   )
   let t266 = @tactics.first_x_assum(fn(
     x265 : @kernel.Thm,
@@ -2694,7 +2418,7 @@ fn step_43() -> Unit raise {
     })(t264(x265))
   })
   let t259 = @tactics.x_gen_tac(@term_syntax.parse_term("(a : A)"))
-  let t258 = @simp.rewrite_tac(@list.List([@sets.subset()]))
+  let t258 = @simp.rewrite_tac(@list.List([@sets.thm("SUBSET")]))
   let t257 = @tactics.repeat_tac(@tactics.strip_tac)
   let t281 = @tactics.then_tac(
     @tactics.then_tac(
@@ -2705,7 +2429,7 @@ fn step_43() -> Unit raise {
               @tactics.then_tac(
                 @tactics.then_tac(
                   @simp.simp_tac(
-                    @list.List([@equal.gsym(@sets.subset_antisym_eq())]),
+                    @list.List([@equal.gsym(@sets.thm("SUBSET_ANTISYM_EQ"))]),
                   ),
                   t257,
                 ),
@@ -2732,19 +2456,13 @@ fn step_43() -> Unit raise {
 }
 
 ///|
-/// `MATROID_SPANNING_SUBSET_INDEPENDENT`
-pub fn matroid_spanning_subset_independent() -> @kernel.Thm {
-  thm_store.get("MATROID_SPANNING_SUBSET_INDEPENDENT")
-}
-
-///|
 /// MATROID_SPANNING_PSUBSET_INDEPENDENT
 fn step_44() -> Unit raise {
   let t287 = @meson.asm_meson_tac(
     @list.List([
-      matroid_span_subset(),
-      matroid_spanning(),
-      matroid_independent(),
+      thm_store.get("MATROID_SPAN_SUBSET"),
+      thm_store.get("matroid_spanning"),
+      thm_store.get("matroid_independent"),
     ]),
   )
   let t286 = @tactics.match_mp_tac(
@@ -2756,7 +2474,7 @@ fn step_44() -> Unit raise {
   let t284 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(m : Matroid[A])"), t283, t282]),
-      matroid_span_psubset_independent(),
+      thm_store.get("MATROID_SPAN_PSUBSET_INDEPENDENT"),
     ),
   )
   let t288 = @tactics.then_tac(
@@ -2778,23 +2496,17 @@ fn step_44() -> Unit raise {
 }
 
 ///|
-/// `MATROID_SPANNING_PSUBSET_INDEPENDENT`
-pub fn matroid_spanning_psubset_independent() -> @kernel.Thm {
-  thm_store.get("MATROID_SPANNING_PSUBSET_INDEPENDENT")
-}
-
-///|
 /// MATROID_MAXIMAL_INDEPENDENT_SUBSET_SPAN
 fn step_45() -> Unit raise {
   let t309 = @meson.asm_meson_tac(
-    @list.List([@sets.subset(), @sets.insert_subset(), matroid_span_superset()]),
+    @list.List([@sets.thm("SUBSET"), @sets.thm("INSERT_SUBSET"), thm_store.get("MATROID_SPAN_SUPERSET")]),
   )
   let t308 = @simp.asm_rewrite_tac(
     @list.List([
       @sets.set_rule(@term_syntax.parse_term("PSUBSET((s : (_) -> Bool), INSERT((x : _), s)) == !IN(x, s)")),
     ]),
   )
-  let t307 = @simp.asm_rewrite_tac(@list.List([matroid_independent_insert()]))
+  let t307 = @simp.asm_rewrite_tac(@list.List([thm_store.get("MATROID_INDEPENDENT_INSERT")]))
   let t303 = @term_syntax.parse_term("INSERT((x : A), (s : (A) -> Bool))")
   let t306 = @tactics.first_x_assum(fn(
     x305 : @kernel.Thm,
@@ -2865,11 +2577,11 @@ fn step_45() -> Unit raise {
     })(((x304 : @kernel.Thm) => @bool.spec(t303, x304))(x305))
   })
   let t299 = @tactics.x_gen_tac(@term_syntax.parse_term("(x : A)"))
-  let t298 = @simp.rewrite_tac(@list.List([@sets.subset()]))
-  let t297 = @simp.asm_simp_tac(@list.List([subset_matroid_span()]))
-  let t296 = @simp.asm_simp_tac(@list.List([matroid_span_mono()]))
-  let t295 = @tactics.match_mp_tac(@sets.subset_antisym())
-  let t292 = @drule.match_mp(matroid_independent_imp_subset())
+  let t298 = @simp.rewrite_tac(@list.List([@sets.thm("SUBSET")]))
+  let t297 = @simp.asm_simp_tac(@list.List([thm_store.get("SUBSET_MATROID_SPAN")]))
+  let t296 = @simp.asm_simp_tac(@list.List([thm_store.get("MATROID_SPAN_MONO")]))
+  let t295 = @tactics.match_mp_tac(@sets.thm("SUBSET_ANTISYM"))
+  let t292 = @drule.match_mp(thm_store.get("MATROID_INDEPENDENT_IMP_SUBSET"))
   let t294 = @tactics.first_assum(fn(
     x293 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -2984,21 +2696,15 @@ fn step_45() -> Unit raise {
 }
 
 ///|
-/// `MATROID_MAXIMAL_INDEPENDENT_SUBSET_SPAN`
-pub fn matroid_maximal_independent_subset_span() -> @kernel.Thm {
-  thm_store.get("MATROID_MAXIMAL_INDEPENDENT_SUBSET_SPAN")
-}
-
-///|
 /// MATROID_BASIS_EQ_MAXIMAL_INDEPENDENT
 fn step_46() -> Unit raise {
-  let t322 = @simp.asm_simp_tac(@list.List([@sets.subset_refl()]))
-  let t321 = @tactics.match_mp_tac(matroid_maximal_independent_subset_span())
+  let t322 = @simp.asm_simp_tac(@list.List([@sets.thm("SUBSET_REFL")]))
+  let t321 = @tactics.match_mp_tac(thm_store.get("MATROID_MAXIMAL_INDEPENDENT_SUBSET_SPAN"))
   let t320 = @simp.once_rewrite_tac(
-    @list.List([@equal.gsym(matroid_span_set())]),
+    @list.List([@equal.gsym(thm_store.get("MATROID_SPAN_SET"))]),
   )
-  let t319 = @simp.asm_rewrite_tac(@list.List([matroid_spanning()]))
-  let t316 = @drule.match_mp(matroid_independent_imp_subset())
+  let t319 = @simp.asm_rewrite_tac(@list.List([thm_store.get("matroid_spanning")]))
+  let t316 = @drule.match_mp(thm_store.get("MATROID_INDEPENDENT_IMP_SUBSET"))
   let t318 = @tactics.first_assum(fn(
     x317 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -3069,11 +2775,11 @@ fn step_46() -> Unit raise {
   })
   let t311 = @tactics.then_tac(
     @tactics.strip_tac,
-    @simp.asm_rewrite_tac(@list.List([matroid_basis()])),
+    @simp.asm_rewrite_tac(@list.List([thm_store.get("matroid_basis")])),
   )
   let t312 = @list.List([
     @meson.asm_meson_tac(
-      @list.List([matroid_spanning_psubset_independent(), matroid_basis()]),
+      @list.List([thm_store.get("MATROID_SPANNING_PSUBSET_INDEPENDENT"), thm_store.get("matroid_basis")]),
     ),
     t311,
   ])
@@ -3108,16 +2814,10 @@ fn step_46() -> Unit raise {
 }
 
 ///|
-/// `MATROID_BASIS_EQ_MAXIMAL_INDEPENDENT`
-pub fn matroid_basis_eq_maximal_independent() -> @kernel.Thm {
-  thm_store.get("MATROID_BASIS_EQ_MAXIMAL_INDEPENDENT")
-}
-
-///|
 /// MATROID_BASIS_EQ_MINIMAL_SPANNING
 fn step_47() -> Unit raise {
   let t344 = @meson.asm_meson_tac(
-    @list.List([matroid_span_delete_eq(), matroid_spanning()]),
+    @list.List([thm_store.get("MATROID_SPAN_DELETE_EQ"), thm_store.get("matroid_spanning")]),
   )
   let t343 = @tactics.repeat_tac(
     @tactics.thenl(
@@ -3129,7 +2829,7 @@ fn step_47() -> Unit raise {
     ),
   )
   let t342 = @simp.rewrite_tac(
-    @list.List([matroid_spanning(), @class.not_imp()]),
+    @list.List([thm_store.get("matroid_spanning"), @class.thm("NOT_IMP")]),
   )
   let t338 = @term_syntax.parse_term("DELETE((s : (A) -> Bool), (x : A))")
   let t341 = @tactics.first_x_assum(fn(
@@ -3202,8 +2902,8 @@ fn step_47() -> Unit raise {
   })
   let t334 = @tactics.repeat_tac(@tactics.strip_tac)
   let t333 = @tactics.x_gen_tac(@term_syntax.parse_term("(x : A)"))
-  let t332 = @simp.asm_rewrite_tac(@list.List([matroid_independent()]))
-  let t329 = @drule.match_mp(matroid_spanning_imp_subset())
+  let t332 = @simp.asm_rewrite_tac(@list.List([thm_store.get("matroid_independent")]))
+  let t329 = @drule.match_mp(thm_store.get("MATROID_SPANNING_IMP_SUBSET"))
   let t331 = @tactics.first_assum(fn(
     x330 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -3274,11 +2974,11 @@ fn step_47() -> Unit raise {
   })
   let t324 = @tactics.then_tac(
     @tactics.strip_tac,
-    @simp.asm_rewrite_tac(@list.List([matroid_basis()])),
+    @simp.asm_rewrite_tac(@list.List([thm_store.get("matroid_basis")])),
   )
   let t325 = @list.List([
     @meson.asm_meson_tac(
-      @list.List([matroid_spanning_psubset_independent(), matroid_basis()]),
+      @list.List([thm_store.get("MATROID_SPANNING_PSUBSET_INDEPENDENT"), thm_store.get("matroid_basis")]),
     ),
     t324,
   ])
@@ -3322,20 +3022,14 @@ fn step_47() -> Unit raise {
 }
 
 ///|
-/// `MATROID_BASIS_EQ_MINIMAL_SPANNING`
-pub fn matroid_basis_eq_minimal_spanning() -> @kernel.Thm {
-  thm_store.get("MATROID_BASIS_EQ_MINIMAL_SPANNING")
-}
-
-///|
 /// MATROID_INDEPENDENT_CHAIN
 fn step_48() -> Unit raise {
-  let t354 = @meson.asm_meson_tac(@list.List([matroid_independent_mono()]))
+  let t354 = @meson.asm_meson_tac(@list.List([thm_store.get("MATROID_INDEPENDENT_MONO")]))
   let t352 = @term_syntax.parse_term("(s : (A) -> Bool)")
   let t353 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(c : ((A) -> Bool) -> Bool)"), t352]),
-      @sets.finite_subset_unions_chain(),
+      @sets.thm("FINITE_SUBSET_UNIONS_CHAIN"),
     ),
   )
   let t350 = @tactics.then_tac(
@@ -3346,17 +3040,17 @@ fn step_48() -> Unit raise {
   let t351 = @list.List([
     @tactics.then_tac(
       @tactics.rule_assum_tac(
-        @simp.rewrite_rule(@list.List([matroid_independent()])),
+        @simp.rewrite_rule(@list.List([thm_store.get("matroid_independent")])),
       ),
       t349,
     ),
     t350,
   ])
   let t348 = @simp.once_rewrite_tac(
-    @list.List([matroid_independent_finitary()]),
+    @list.List([thm_store.get("MATROID_INDEPENDENT_FINITARY")]),
   )
   let t347 = @simp.asm_rewrite_tac(
-    @list.List([@sets.unions_0(), matroid_independent_empty()]),
+    @list.List([@sets.thm("UNIONS_0"), thm_store.get("MATROID_INDEPENDENT_EMPTY")]),
   )
   let t346 = @class.asm_cases_tac(@term_syntax.parse_term("(c : ((A) -> Bool) -> Bool) == {}"))
   let t355 = @tactics.then_tac(
@@ -3387,20 +3081,14 @@ fn step_48() -> Unit raise {
 }
 
 ///|
-/// `MATROID_INDEPENDENT_CHAIN`
-pub fn matroid_independent_chain() -> @kernel.Thm {
-  thm_store.get("MATROID_INDEPENDENT_CHAIN")
-}
-
-///|
 /// MATROID_SPAN_CHAIN
 fn step_49() -> Unit raise {
-  let t373 = @tactics.asm_tac(@sets.set_tac)(@list.List([matroid_span_mono()]))
+  let t373 = @tactics.asm_tac(@sets.set_tac)(@list.List([thm_store.get("MATROID_SPAN_MONO")]))
   let t371 = @term_syntax.parse_term("(t : (A) -> Bool)")
   let t372 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(c : ((A) -> Bool) -> Bool)"), t371]),
-      @sets.finite_subset_unions_chain(),
+      @sets.thm("FINITE_SUBSET_UNIONS_CHAIN"),
     ),
   )
   let t370 = @tactics.disch_then(
@@ -3408,10 +3096,10 @@ fn step_49() -> Unit raise {
       @tactics.strip_assume_tac,
     ),
   )
-  let t369 = @simp.asm_rewrite_tac(@list.List([@sets.unions_subset()]))
+  let t369 = @simp.asm_rewrite_tac(@list.List([@sets.thm("UNIONS_SUBSET")]))
   let t366 = @drule.match_mp(
-    @simp.rewrite_rule(@list.List([@theorems.imp_conj_alt()]))(
-      matroid_span_finitary(),
+    @simp.rewrite_rule(@list.List([@theorems.thm("IMP_CONJ_ALT")]))(
+      thm_store.get("MATROID_SPAN_FINITARY"),
     ),
   )
   let t368 = @tactics.first_x_assum(fn(
@@ -3483,13 +3171,13 @@ fn step_49() -> Unit raise {
     })(t366(x367))
   })
   let t360 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
-  let t359 = @tactics.match_mp_tac(matroid_span_mono())
+  let t359 = @tactics.match_mp_tac(thm_store.get("MATROID_SPAN_MONO"))
   let t358 = @tactics.repeat_tac(@tactics.strip_tac)
   let t361 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
         @simp.rewrite_tac(
-          @list.List([@sets.unions_subset(), @sets.forall_in_gspec()]),
+          @list.List([@sets.thm("UNIONS_SUBSET"), @sets.thm("FORALL_IN_GSPEC")]),
         ),
         t358,
       ),
@@ -3500,12 +3188,12 @@ fn step_49() -> Unit raise {
   let t357 = @tactics.x_gen_tac(@term_syntax.parse_term("(a : A)"))
   let t362 = @list.List([
     @tactics.then_tac(
-      @tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.subset()])), t357),
+      @tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.thm("SUBSET")])), t357),
       @tactics.disch_tac,
     ),
     t361,
   ])
-  let t356 = @tactics.match_mp_tac(@sets.subset_antisym())
+  let t356 = @tactics.match_mp_tac(@sets.thm("SUBSET_ANTISYM"))
   let t374 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -3537,21 +3225,15 @@ fn step_49() -> Unit raise {
 }
 
 ///|
-/// `MATROID_SPAN_CHAIN`
-pub fn matroid_span_chain() -> @kernel.Thm {
-  thm_store.get("MATROID_SPAN_CHAIN")
-}
-
-///|
 /// MATROID_INTERMEDIATE_SPAN
 fn step_50() -> Unit raise {
   let t407 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
   let t408 = @list.List([
-    @meson.asm_meson_tac(@list.List([matroid_span_inc()])),
+    @meson.asm_meson_tac(@list.List([thm_store.get("MATROID_SPAN_INC")])),
     t407,
   ])
   let t406 = @simp.asm_rewrite_tac(@list.List([]))
-  let t405 = @simp.asm_rewrite_tac(@list.List([matroid_independent_insert()]))
+  let t405 = @simp.asm_rewrite_tac(@list.List([thm_store.get("MATROID_INDEPENDENT_INSERT")]))
   let t401 = @term_syntax.parse_term("INSERT((x : A), (b : (A) -> Bool))")
   let t404 = @tactics.first_x_assum(fn(
     x403 : @kernel.Thm,
@@ -3629,7 +3311,7 @@ fn step_50() -> Unit raise {
           @tactics.then_tac(
             @tactics.then_tac(
               @tactics.then_tac(
-                @simp.rewrite_tac(@list.List([@sets.subset()])),
+                @simp.rewrite_tac(@list.List([@sets.thm("SUBSET")])),
                 t397,
               ),
               @tactics.disch_tac,
@@ -3644,12 +3326,12 @@ fn step_50() -> Unit raise {
     ),
     t408,
   )
-  let t396 = @simp.asm_simp_tac(@list.List([matroid_span_superset()]))
-  let t395 = @simp.asm_rewrite_tac(@list.List([@sets.union_subset()]))
+  let t396 = @simp.asm_simp_tac(@list.List([thm_store.get("MATROID_SPAN_SUPERSET")]))
+  let t395 = @simp.asm_rewrite_tac(@list.List([@sets.thm("UNION_SUBSET")]))
   let t394 = @term_syntax.parse_term("UNION((s : (A) -> Bool), (t : (A) -> Bool))")
   let t410 = @list.List([
     @tactics.then_tac(
-      @tactics.then_tac(@tactics.trans_tac(@sets.subset_trans())(t394), t395),
+      @tactics.then_tac(@tactics.trans_tac(@sets.thm("SUBSET_TRANS"))(t394), t395),
       t396,
     ),
     t409,
@@ -3661,9 +3343,9 @@ fn step_50() -> Unit raise {
       @tactics.all_tac,
     ]),
   )
-  let t392 = @tactics.match_mp_tac(matroid_span_minimal())
-  let t391 = @tactics.match_mp_tac(@sets.subset_antisym())
-  let t388 = @drule.match_mp(matroid_independent_imp_subset())
+  let t392 = @tactics.match_mp_tac(thm_store.get("MATROID_SPAN_MINIMAL"))
+  let t391 = @tactics.match_mp_tac(@sets.thm("SUBSET_ANTISYM"))
+  let t388 = @drule.match_mp(thm_store.get("MATROID_INDEPENDENT_IMP_SUBSET"))
   let t390 = @tactics.first_assum(fn(
     x389 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -3735,12 +3417,12 @@ fn step_50() -> Unit raise {
   let t384 = @simp.asm_rewrite_tac(@list.List([]))
   let t381 = @tactics.x_gen_tac(@term_syntax.parse_term("(b : (A) -> Bool)"))
   let t382 = @tactics.then_tac(
-    @tactics.match_mp_tac(@theorems.mono_exists()),
+    @tactics.match_mp_tac(@theorems.thm("MONO_EXISTS")),
     t381,
   )
   let t380 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
   let t379 = @simp.asm_simp_tac(
-    @list.List([matroid_independent_chain(), @sets.union_subset()]),
+    @list.List([thm_store.get("MATROID_INDEPENDENT_CHAIN"), @sets.thm("UNION_SUBSET")]),
   )
   let t378 = @tactics.x_gen_tac(@term_syntax.parse_term("(c : ((A) -> Bool) -> Bool)"))
   let t377 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
@@ -3773,7 +3455,7 @@ fn step_50() -> Unit raise {
   let t375 = @tactics.mp_tac(
     @bool.ispec(
       @term_syntax.parse_term("(u : (A) -> Bool) => SUBSET((s : (A) -> Bool), u) && SUBSET(u, UNION(s, (t : (A) -> Bool))) && matroid_independent((m : Matroid[A]), u)"),
-      @wo.zl_subsets_unions_nonempty(),
+      @wo.thm("ZL_SUBSETS_UNIONS_NONEMPTY"),
     ),
   )
   let t411 = @tactics.thenl(
@@ -3822,28 +3504,22 @@ fn step_50() -> Unit raise {
 }
 
 ///|
-/// `MATROID_INTERMEDIATE_SPAN`
-pub fn matroid_intermediate_span() -> @kernel.Thm {
-  thm_store.get("MATROID_INTERMEDIATE_SPAN")
-}
-
-///|
 /// MATROID_INTERMEDIATE_BASIS
 fn step_51() -> Unit raise {
-  let t416 = @meson.asm_meson_tac(@list.List([matroid_independent()]))
+  let t416 = @meson.asm_meson_tac(@list.List([thm_store.get("matroid_independent")]))
   let t413 = @term_syntax.parse_term("(t : (A) -> Bool)")
   let t414 = @term_syntax.parse_term("(s : (A) -> Bool)")
   let t415 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(m : Matroid[A])"), t414, t413]),
-      matroid_intermediate_span(),
+      thm_store.get("MATROID_INTERMEDIATE_SPAN"),
     ),
   )
   let t412 = @tactics.repeat_tac(@tactics.strip_tac)
   let t417 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
-        @simp.rewrite_tac(@list.List([matroid_spanning(), matroid_basis()])),
+        @simp.rewrite_tac(@list.List([thm_store.get("matroid_spanning"), thm_store.get("matroid_basis")])),
         t412,
       ),
       t415,
@@ -3859,22 +3535,16 @@ fn step_51() -> Unit raise {
 }
 
 ///|
-/// `MATROID_INTERMEDIATE_BASIS`
-pub fn matroid_intermediate_basis() -> @kernel.Thm {
-  thm_store.get("MATROID_INTERMEDIATE_BASIS")
-}
-
-///|
 /// MATROID_INDEPENDENT_EXTENDS_TO_BASIS
 fn step_52() -> Unit raise {
   let t422 = @meson.meson_tac(@list.List([]))
-  let t421 = @simp.asm_rewrite_tac(@list.List([matroid_spanning_set()]))
+  let t421 = @simp.asm_rewrite_tac(@list.List([thm_store.get("MATROID_SPANNING_SET")]))
   let t418 = @term_syntax.parse_term("matroid_set((m : Matroid[A]))")
   let t419 = @term_syntax.parse_term("(s : (A) -> Bool)")
   let t420 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(m : Matroid[A])"), t419, t418]),
-      matroid_intermediate_basis(),
+      thm_store.get("MATROID_INTERMEDIATE_BASIS"),
     ),
   )
   let t423 = @tactics.then_tac(
@@ -3893,18 +3563,12 @@ fn step_52() -> Unit raise {
 }
 
 ///|
-/// `MATROID_INDEPENDENT_EXTENDS_TO_BASIS`
-pub fn matroid_independent_extends_to_basis() -> @kernel.Thm {
-  thm_store.get("MATROID_INDEPENDENT_EXTENDS_TO_BASIS")
-}
-
-///|
 /// MATROID_BASIS_EXISTS
 fn step_53() -> Unit raise {
   let t424 = @meson.meson_tac(
     @list.List([
-      matroid_independent_extends_to_basis(),
-      matroid_independent_empty(),
+      thm_store.get("MATROID_INDEPENDENT_EXTENDS_TO_BASIS"),
+      thm_store.get("MATROID_INDEPENDENT_EMPTY"),
     ]),
   )
   thm_store.set("MATROID_BASIS_EXISTS",
@@ -3916,24 +3580,18 @@ fn step_53() -> Unit raise {
 }
 
 ///|
-/// `MATROID_BASIS_EXISTS`
-pub fn matroid_basis_exists() -> @kernel.Thm {
-  thm_store.get("MATROID_BASIS_EXISTS")
-}
-
-///|
 /// MATROID_SPANNING_CONTAINS_BASIS
 fn step_54() -> Unit raise {
   let t429 = @meson.meson_tac(@list.List([]))
   let t428 = @simp.asm_rewrite_tac(
-    @list.List([matroid_independent_empty(), @sets.union_empty()]),
+    @list.List([thm_store.get("MATROID_INDEPENDENT_EMPTY"), @sets.thm("UNION_EMPTY")]),
   )
   let t425 = @term_syntax.parse_term("(s : (A) -> Bool)")
   let t426 = @term_syntax.parse_term("({} : (A) -> Bool)")
   let t427 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(m : Matroid[A])"), t426, t425]),
-      matroid_intermediate_basis(),
+      thm_store.get("MATROID_INTERMEDIATE_BASIS"),
     ),
   )
   let t430 = @tactics.then_tac(
@@ -3952,21 +3610,15 @@ fn step_54() -> Unit raise {
 }
 
 ///|
-/// `MATROID_SPANNING_CONTAINS_BASIS`
-pub fn matroid_spanning_contains_basis() -> @kernel.Thm {
-  thm_store.get("MATROID_SPANNING_CONTAINS_BASIS")
-}
-
-///|
 /// MATROID_SPAN_DEPENDENCE
 fn step_55() -> Unit raise {
   let t444 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
-  let t443 = @tactics.match_mp_tac(@theorems.mono_exists())
+  let t443 = @tactics.match_mp_tac(@theorems.thm("MONO_EXISTS"))
   let t442 = @simp.asm_rewrite_tac(
     @list.List([
-      matroid_independent_empty(),
-      @sets.empty_subset(),
-      @sets.union_empty(),
+      thm_store.get("MATROID_INDEPENDENT_EMPTY"),
+      @sets.thm("EMPTY_SUBSET"),
+      @sets.thm("UNION_EMPTY"),
     ]),
   )
   let t439 = @term_syntax.parse_term("(s : (A) -> Bool)")
@@ -3974,7 +3626,7 @@ fn step_55() -> Unit raise {
   let t441 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(m : Matroid[A])"), t440, t439]),
-      matroid_intermediate_span(),
+      thm_store.get("MATROID_INTERMEDIATE_SPAN"),
     ),
   )
   let t438 = @simp.asm_rewrite_tac(@list.List([]))
@@ -3982,11 +3634,11 @@ fn step_55() -> Unit raise {
   let t436 = @list.List([
     @tactics.disch_tac,
     @meson.asm_meson_tac(
-      @list.List([matroid_span_mono(), matroid_span_inc(), @sets.subset()]),
+      @list.List([thm_store.get("MATROID_SPAN_MONO"), thm_store.get("MATROID_SPAN_INC"), @sets.thm("SUBSET")]),
     ),
   ])
   let t435 = @simp.rewrite_tac(
-    @list.List([@class.not_imp(), @equal.gsym(@theorems.conj_assoc())]),
+    @list.List([@class.thm("NOT_IMP"), @equal.gsym(@theorems.thm("CONJ_ASSOC"))]),
   )
   let t434 = @simp.simp_tac(
     @list.List([
@@ -4001,9 +3653,9 @@ fn step_55() -> Unit raise {
       @class.taut(@term_syntax.parse_term("((p : Bool) && (q : Bool) && (r : Bool)) == !(q → !(p && r))")),
     ]),
   )
-  let t432 = @simp.asm_rewrite_tac(@list.List([@sets.insert_subset()]))
+  let t432 = @simp.asm_rewrite_tac(@list.List([@sets.thm("INSERT_SUBSET")]))
   let t431 = @simp.rewrite_tac(
-    @list.List([matroid_independent_insert(), matroid_dependent()]),
+    @list.List([thm_store.get("MATROID_INDEPENDENT_INSERT"), thm_store.get("matroid_dependent")]),
   )
   let t445 = @tactics.then_tac(
     @tactics.then_tac(
@@ -4054,12 +3706,6 @@ fn step_55() -> Unit raise {
 }
 
 ///|
-/// `MATROID_SPAN_DEPENDENCE`
-pub fn matroid_span_dependence() -> @kernel.Thm {
-  thm_store.get("MATROID_SPAN_DEPENDENCE")
-}
-
-///|
 /// MATROID_STEINITZ_EXCHANGE
 fn step_56() -> Unit raise {
   let t525 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
@@ -4068,7 +3714,7 @@ fn step_56() -> Unit raise {
     @tactics.thenl(
       @tactics.conj_tac,
       @list.List([
-        @tactics.asm_tac(@sets.set_tac)(@list.List([matroid_span_subset()])),
+        @tactics.asm_tac(@sets.set_tac)(@list.List([thm_store.get("MATROID_SPAN_SUBSET")])),
         @tactics.all_tac,
       ]),
     ),
@@ -4078,55 +3724,55 @@ fn step_56() -> Unit raise {
       @sets.set_rule(@term_syntax.parse_term("IN((y : _), (v : (_) -> Bool)) → INSERT(y, DELETE(v, y)) == v")),
     ]),
   )
-  let t521 = @tactics.match_mp_tac(matroid_span_exchange())
+  let t521 = @tactics.match_mp_tac(thm_store.get("MATROID_SPAN_EXCHANGE"))
   let t518 = @tactics.asm_tac(@sets.set_tac)(
-    @list.List([matroid_span_subset()]),
+    @list.List([thm_store.get("MATROID_SPAN_SUBSET")]),
   )
-  let t519 = @tactics.then_tac(@tactics.match_mp_tac(matroid_span_mono()), t518)
+  let t519 = @tactics.then_tac(@tactics.match_mp_tac(thm_store.get("MATROID_SPAN_MONO")), t518)
   let t520 = @list.List([
-    @simp.rewrite_tac(@list.List([@sets.sing_subset()])),
+    @simp.rewrite_tac(@list.List([@sets.thm("SING_SUBSET")])),
     t519,
   ])
   let t516 = @term_syntax.parse_term("matroid_span((m : Matroid[A]), INSERT((x : A), DELETE((v : (A) -> Bool), (y : A))))")
-  let t517 = @tactics.trans_tac(@sets.subset_trans())(t516)
+  let t517 = @tactics.trans_tac(@sets.thm("SUBSET_TRANS"))(t516)
   let t514 = @tactics.asm_tac(@sets.set_tac)(
-    @list.List([matroid_span_subset()]),
+    @list.List([thm_store.get("MATROID_SPAN_SUBSET")]),
   )
   let t515 = @list.List([
     @tactics.all_tac,
-    @tactics.then_tac(@tactics.match_mp_tac(matroid_span_superset()), t514),
+    @tactics.then_tac(@tactics.match_mp_tac(thm_store.get("MATROID_SPAN_SUPERSET")), t514),
   ])
-  let t512 = @simp.once_rewrite_tac(@list.List([@sets.union_subset()]))
+  let t512 = @simp.once_rewrite_tac(@list.List([@sets.thm("UNION_SUBSET")]))
   let t513 = @list.List([@sets.set_tac(@list.List([])), t512])
   let t510 = @term_syntax.parse_term("UNION({(y : A)}, UNION(DIFF((t : (A) -> Bool), INSERT(y, (u : (A) -> Bool))), INSERT((x : A), (s : (A) -> Bool))))")
-  let t511 = @tactics.trans_tac(@sets.subset_trans())(t510)
+  let t511 = @tactics.trans_tac(@sets.thm("SUBSET_TRANS"))(t510)
   let t509 = @list.List([
-    @tactics.asm_tac(@sets.set_tac)(@list.List([matroid_span_subset()])),
+    @tactics.asm_tac(@sets.set_tac)(@list.List([thm_store.get("MATROID_SPAN_SUBSET")])),
     @tactics.all_tac,
   ])
-  let t508 = @tactics.match_mp_tac(matroid_span_minimal())
+  let t508 = @tactics.match_mp_tac(thm_store.get("MATROID_SPAN_MINIMAL"))
   let t507 = @list.List([
-    @simp.asm_simp_tac(@list.List([matroid_span_superset()])),
+    @simp.asm_simp_tac(@list.List([thm_store.get("MATROID_SPAN_SUPERSET")])),
     @tactics.all_tac,
   ])
   let t505 = @term_syntax.parse_term("matroid_span((m : Matroid[A]), UNION(DIFF((t : (A) -> Bool), (u : (A) -> Bool)), (s : (A) -> Bool)))")
-  let t506 = @tactics.trans_tac(@sets.subset_trans())(t505)
+  let t506 = @tactics.trans_tac(@sets.thm("SUBSET_TRANS"))(t505)
   let t504 = @list.List([
-    @tactics.asm_tac(@sets.set_tac)(@list.List([matroid_span_subset()])),
+    @tactics.asm_tac(@sets.set_tac)(@list.List([thm_store.get("MATROID_SPAN_SUBSET")])),
     @tactics.all_tac,
   ])
   let t503 = @list.List([
-    @tactics.asm_tac(@sets.set_tac)(@list.List([matroid_span_superset()])),
+    @tactics.asm_tac(@sets.set_tac)(@list.List([thm_store.get("MATROID_SPAN_SUPERSET")])),
     @tactics.all_tac,
   ])
-  let t502 = @tactics.match_mp_tac(matroid_span_minimal())
-  let t501 = @tactics.match_mp_tac(@sets.subset_antisym())
+  let t502 = @tactics.match_mp_tac(thm_store.get("MATROID_SPAN_MINIMAL"))
+  let t501 = @tactics.match_mp_tac(@sets.thm("SUBSET_ANTISYM"))
   let t500 = @simp.asm_simp_tac(
     @list.List([
-      @sets.insert_subset(),
-      @sets.has_size(),
-      @sets.card_clauses(),
-      @sets.finite_insert(),
+      @sets.thm("INSERT_SUBSET"),
+      @sets.thm("HAS_SIZE"),
+      @sets.thm("CARD_CLAUSES"),
+      @sets.thm("FINITE_INSERT"),
     ]),
   )
   let t499 = @simp.abbrev_tac(@term_syntax.parse_term("(n : Num) == CARD((s : (A) -> Bool))"))
@@ -4136,7 +3782,7 @@ fn step_56() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x495
     },
-    @list.List([@sets.has_size()]),
+    @list.List([@sets.thm("HAS_SIZE")]),
   )
   let t498 = @tactics.first_x_assum(fn(
     x497 : @kernel.Thm,
@@ -4164,10 +3810,10 @@ fn step_56() -> Unit raise {
   let t494 = @tactics.exists_tac(@term_syntax.parse_term("INSERT((y : A), (u : (A) -> Bool))"))
   let t493 = @tactics.x_gen_tac(@term_syntax.parse_term("(y : A)"))
   let t491 = @simp.rewrite_tac(
-    @list.List([@sets.in_diff(), @theorems.left_imp_exists_thm()]),
+    @list.List([@sets.thm("IN_DIFF"), @theorems.thm("LEFT_IMP_EXISTS_THM")]),
   )
   let t490 = @meson.asm_meson_tac(
-    @list.List([matroid_span_mono(), @sets.subset()]),
+    @list.List([thm_store.get("MATROID_SPAN_MONO"), @sets.thm("SUBSET")]),
   )
   let t489 = @simp.asm_simp_tac(
     @list.List([
@@ -4177,7 +3823,7 @@ fn step_56() -> Unit raise {
     ]),
   )
   let t488 = @simp.rewrite_tac(
-    @list.List([@sets.forall_in_insert(), @sets.insert_subset()]),
+    @list.List([@sets.thm("FORALL_IN_INSERT"), @sets.thm("INSERT_SUBSET")]),
   )
   let t486 = @simp.gen_rewrite_rule(
     fn(
@@ -4185,7 +3831,7 @@ fn step_56() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x485
     },
-    @list.List([matroid_independent()]),
+    @list.List([thm_store.get("matroid_independent")]),
   )
   let t492 = @list.List([
     @tactics.then_tac(
@@ -4343,10 +3989,10 @@ fn step_56() -> Unit raise {
   })
   let t474 = @tactics.x_gen_tac(@term_syntax.parse_term("(v : (A) -> Bool)"))
   let t472 = @simp.asm_rewrite_tac(
-    @list.List([@theorems.left_imp_exists_thm()]),
+    @list.List([@theorems.thm("LEFT_IMP_EXISTS_THM")]),
   )
   let t473 = @list.List([
-    @tactics.asm_tac(@sets.set_tac)(@list.List([matroid_span_subset()])),
+    @tactics.asm_tac(@sets.set_tac)(@list.List([thm_store.get("MATROID_SPAN_SUBSET")])),
     t472,
   ])
   let t471 = @simp.asm_rewrite_tac(@list.List([]))
@@ -4355,7 +4001,7 @@ fn step_56() -> Unit raise {
   let t470 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(m : Matroid[A])"), t469, t468]),
-      matroid_span_finitary_minimal(),
+      thm_store.get("MATROID_SPAN_FINITARY_MINIMAL"),
     ),
   )
   let t466 = @tactics.disch_then(
@@ -4366,7 +4012,7 @@ fn step_56() -> Unit raise {
   let t467 = @list.List([
     @meson.asm_meson_tac(
       @list.List([
-        matroid_independent_mono(),
+        thm_store.get("MATROID_INDEPENDENT_MONO"),
         @sets.set_rule(@term_syntax.parse_term("SUBSET((s : (_) -> Bool), INSERT((x : _), s))")),
       ]),
     ),
@@ -4453,8 +4099,8 @@ fn step_56() -> Unit raise {
       })(x464),
     )
   })
-  let t456 = @simp.rewrite_tac(@list.List([@sets.insert_subset()]))
-  let t453 = @simp.rewrite_tac(@list.List([@theorems.imp_imp()]))
+  let t456 = @simp.rewrite_tac(@list.List([@sets.thm("INSERT_SUBSET")]))
+  let t453 = @simp.rewrite_tac(@list.List([@theorems.thm("IMP_IMP")]))
   let t452 = @term_syntax.parse_term("(s : (A) -> Bool)")
   let t454 = @tactics.then_tac(
     @tactics.map_every(
@@ -4465,7 +4111,7 @@ fn step_56() -> Unit raise {
   )
   let t451 = @sets.set_tac(@list.List([]))
   let t450 = @simp.rewrite_tac(
-    @list.List([@sets.has_size(), @sets.finite_empty(), @sets.empty_subset()]),
+    @list.List([@sets.thm("HAS_SIZE"), @sets.thm("FINITE_EMPTY"), @sets.thm("EMPTY_SUBSET")]),
   )
   let t449 = @tactics.exists_tac(@term_syntax.parse_term("({} : (A) -> Bool)"))
   let t455 = @list.List([
@@ -4481,9 +4127,9 @@ fn step_56() -> Unit raise {
     ),
     t454,
   ])
-  let t448 = @tactics.match_mp_tac(@sets.finite_induct_strong())
+  let t448 = @tactics.match_mp_tac(@sets.thm("FINITE_INDUCT_STRONG"))
   let t447 = @simp.rewrite_tac(
-    @list.List([@theorems.right_forall_imp_thm(), @theorems.imp_conj()]),
+    @list.List([@theorems.thm("RIGHT_FORALL_IMP_THM"), @theorems.thm("IMP_CONJ")]),
   )
   let t526 = @tactics.then_tac(
     @tactics.then_tac(
@@ -4548,7 +4194,7 @@ fn step_56() -> Unit raise {
                                                                                                             x446
                                                                                                           },
                                                                                                           @list.List([
-                                                                                                              @theorems.swap_forall_thm(),
+                                                                                                              @theorems.thm("SWAP_FORALL_THM"),
                                                                                                             ],
                                                                                                           ),
                                                                                                         ),
@@ -4662,41 +4308,35 @@ fn step_56() -> Unit raise {
 }
 
 ///|
-/// `MATROID_STEINITZ_EXCHANGE`
-pub fn matroid_steinitz_exchange() -> @kernel.Thm {
-  thm_store.get("MATROID_STEINITZ_EXCHANGE")
-}
-
-///|
 /// MATROID_INDEPENDENT_CARD_LE_SPAN_FINITE
 fn step_57() -> Unit raise {
   let t540 = @meson.asm_meson_tac(
     @list.List([
-      @sets.finite_subset(),
-      @sets.card_subset(),
+      @sets.thm("FINITE_SUBSET"),
+      @sets.thm("CARD_SUBSET"),
       @int.arith_rule(@term_syntax.parse_term("(m : Num) <= (n : Num) → !(n + 1 == m)")),
     ]),
   )
   let t541 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
   let t542 = @list.List([
-    @meson.asm_meson_tac(@list.List([matroid_independent_mono()])),
+    @meson.asm_meson_tac(@list.List([thm_store.get("MATROID_INDEPENDENT_MONO")])),
     t541,
     t540,
   ])
   let t539 = @tactics.repeat_tac(@tactics.conj_tac)
   let t538 = @simp.asm_rewrite_tac(
-    @list.List([@class.not_imp(), @sets.has_size()]),
+    @list.List([@class.thm("NOT_IMP"), @sets.thm("HAS_SIZE")]),
   )
   let t535 = @term_syntax.parse_term("(t : (A) -> Bool)")
   let t536 = @term_syntax.parse_term("(u : (A) -> Bool)")
   let t537 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(m : Matroid[A])"), t536, t535]),
-      matroid_steinitz_exchange(),
+      thm_store.get("MATROID_STEINITZ_EXCHANGE"),
     ),
   )
-  let t532 = @drule.match_mp(@sets.choose_subset_strong())
-  let t529 = @simp.rewrite_rule(@list.List([@sets.has_size()]))
+  let t532 = @drule.match_mp(@sets.thm("CHOOSE_SUBSET_STRONG"))
+  let t529 = @simp.rewrite_rule(@list.List([@sets.thm("HAS_SIZE")]))
   let t530 = @tactics.x_choose_then(@term_syntax.parse_term("(u : (A) -> Bool)"))(
     @tactics.strip_assume_tac,
   )
@@ -4788,20 +4428,14 @@ fn step_57() -> Unit raise {
 }
 
 ///|
-/// `MATROID_INDEPENDENT_CARD_LE_SPAN_FINITE`
-pub fn matroid_independent_card_le_span_finite() -> @kernel.Thm {
-  thm_store.get("MATROID_INDEPENDENT_CARD_LE_SPAN_FINITE")
-}
-
-///|
 /// MATROID_EQ_SPANS_FINITE
 fn step_58() -> Unit raise {
   let t544 = @meson.meson_tac(
     @list.List([
-      subset_matroid_span(),
-      @sets.subset_refl(),
-      matroid_independent(),
-      matroid_independent_card_le_span_finite(),
+      thm_store.get("SUBSET_MATROID_SPAN"),
+      @sets.thm("SUBSET_REFL"),
+      thm_store.get("matroid_independent"),
+      thm_store.get("MATROID_INDEPENDENT_CARD_LE_SPAN_FINITE"),
     ]),
   )
   thm_store.set("MATROID_EQ_SPANS_FINITE",
@@ -4813,25 +4447,19 @@ fn step_58() -> Unit raise {
 }
 
 ///|
-/// `MATROID_EQ_SPANS_FINITE`
-pub fn matroid_eq_spans_finite() -> @kernel.Thm {
-  thm_store.get("MATROID_EQ_SPANS_FINITE")
-}
-
-///|
 /// MATROID_EQ_SPANS_SIZE
 fn step_59() -> Unit raise {
   let t545 = @meson.meson_tac(
     @list.List([
-      subset_matroid_span(),
-      @sets.subset_refl(),
-      matroid_independent(),
-      matroid_independent_card_le_span_finite(),
-      @arith.le_antisym(),
+      thm_store.get("SUBSET_MATROID_SPAN"),
+      @sets.thm("SUBSET_REFL"),
+      thm_store.get("matroid_independent"),
+      thm_store.get("MATROID_INDEPENDENT_CARD_LE_SPAN_FINITE"),
+      @arith.thm("LE_ANTISYM"),
     ]),
   )
   let t546 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([@sets.has_size()])),
+    @simp.rewrite_tac(@list.List([@sets.thm("HAS_SIZE")])),
     t545,
   )
   thm_store.set("MATROID_EQ_SPANS_SIZE",
@@ -4843,17 +4471,11 @@ fn step_59() -> Unit raise {
 }
 
 ///|
-/// `MATROID_EQ_SPANS_SIZE`
-pub fn matroid_eq_spans_size() -> @kernel.Thm {
-  thm_store.get("MATROID_EQ_SPANS_SIZE")
-}
-
-///|
 /// MATROID_BASES_FINITE
 fn step_60() -> Unit raise {
-  let t547 = @meson.meson_tac(@list.List([matroid_eq_spans_finite()]))
+  let t547 = @meson.meson_tac(@list.List([thm_store.get("MATROID_EQ_SPANS_FINITE")]))
   let t548 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([matroid_basis(), matroid_spanning()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("matroid_basis"), thm_store.get("matroid_spanning")])),
     t547,
   )
   thm_store.set("MATROID_BASES_FINITE",
@@ -4865,17 +4487,11 @@ fn step_60() -> Unit raise {
 }
 
 ///|
-/// `MATROID_BASES_FINITE`
-pub fn matroid_bases_finite() -> @kernel.Thm {
-  thm_store.get("MATROID_BASES_FINITE")
-}
-
-///|
 /// MATROID_BASES_SIZE
 fn step_61() -> Unit raise {
-  let t549 = @meson.meson_tac(@list.List([matroid_eq_spans_size()]))
+  let t549 = @meson.meson_tac(@list.List([thm_store.get("MATROID_EQ_SPANS_SIZE")]))
   let t550 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([matroid_basis(), matroid_spanning()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("matroid_basis"), thm_store.get("matroid_spanning")])),
     t549,
   )
   thm_store.set("MATROID_BASES_SIZE",
@@ -4887,29 +4503,23 @@ fn step_61() -> Unit raise {
 }
 
 ///|
-/// `MATROID_BASES_SIZE`
-pub fn matroid_bases_size() -> @kernel.Thm {
-  thm_store.get("MATROID_BASES_SIZE")
-}
-
-///|
 /// MATROID_INDEPENDENT_CARD_LE_SPAN
 fn step_62() -> Unit raise {
-  let t599 = @simp.asm_simp_tac(@list.List([@card.card_le_finite_infinite()]))
+  let t599 = @simp.asm_simp_tac(@list.List([@card.thm("CARD_LE_FINITE_INFINITE")]))
   let t598 = @simp.asm_simp_tac(
     @list.List([
-      @sets.simple_image(),
-      @card.card_le_image(),
-      @sets.forall_in_image(),
+      @sets.thm("SIMPLE_IMAGE"),
+      @card.thm("CARD_LE_IMAGE"),
+      @sets.thm("FORALL_IN_IMAGE"),
     ]),
   )
-  let t597 = @tactics.match_mp_tac(@card.card_le_unions())
+  let t597 = @tactics.match_mp_tac(@card.thm("CARD_LE_UNIONS"))
   let t596 = @tactics.match_mp_tac(
-    @simp.rewrite_rule(@list.List([@theorems.imp_conj_alt()]))(
-      @card.card_le_trans(),
+    @simp.rewrite_rule(@list.List([@theorems.thm("IMP_CONJ_ALT")]))(
+      @card.thm("CARD_LE_TRANS"),
     ),
   )
-  let t594 = @drule.match_mp(@card.card_le_subset())
+  let t594 = @drule.match_mp(@card.thm("CARD_LE_SUBSET"))
   let t600 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -4992,9 +4602,9 @@ fn step_62() -> Unit raise {
   )
   let t590 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
   let t589 = @tactics.rule_assum_tac(
-    @simp.rewrite_rule(@list.List([matroid_independent()])),
+    @simp.rewrite_rule(@list.List([thm_store.get("matroid_independent")])),
   )
-  let t588 = @tactics.match_mp_tac(matroid_span_mono())
+  let t588 = @tactics.match_mp_tac(thm_store.get("MATROID_SPAN_MONO"))
   let t585 = @drule.match_mp(
     @sets.set_rule(@term_syntax.parse_term("IN((x : _), (t : (_) -> Bool)) → SUBSET(t, (s : (_) -> Bool)) → IN(x, s)")),
   )
@@ -5092,12 +4702,12 @@ fn step_62() -> Unit raise {
     })(((x581 : @kernel.Thm) => @bool.spec(t580, x581))(x582))
   })
   let t576 = @tactics.x_gen_tac(@term_syntax.parse_term("(x : A)"))
-  let t575 = @simp.rewrite_tac(@list.List([@sets.subset()]))
+  let t575 = @simp.rewrite_tac(@list.List([@sets.thm("SUBSET")]))
   let t574 = @list.List([
-    @tactics.asm_tac(@sets.set_tac)(@list.List([matroid_independent()])),
+    @tactics.asm_tac(@sets.set_tac)(@list.List([thm_store.get("matroid_independent")])),
     @tactics.all_tac,
   ])
-  let t573 = @tactics.match_mp_tac(matroid_span_minimal())
+  let t573 = @tactics.match_mp_tac(thm_store.get("MATROID_SPAN_MINIMAL"))
   let t601 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(
@@ -5249,12 +4859,12 @@ fn step_62() -> Unit raise {
     t600,
   ])
   let t567 = @meson.asm_meson_tac(
-    @list.List([matroid_span_superset(), @sets.subset()]),
+    @list.List([thm_store.get("MATROID_SPAN_SUPERSET"), @sets.thm("SUBSET")]),
   )
   let t568 = @list.List([
     @tactics.then_tac(
       @simp.rewrite_tac(
-        @list.List([@sets.unions_subset(), @sets.forall_in_gspec()]),
+        @list.List([@sets.thm("UNIONS_SUBSET"), @sets.thm("FORALL_IN_GSPEC")]),
       ),
       t567,
     ),
@@ -5271,7 +4881,7 @@ fn step_62() -> Unit raise {
   let t564 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(m : Matroid[A])"), t563, t562]),
-      matroid_span_psubset_independent(),
+      thm_store.get("MATROID_SPAN_PSUBSET_INDEPENDENT"),
     ),
   )
   let t559 = @term_syntax.parse_term("(k : (A, A) -> Bool)")
@@ -5279,12 +4889,12 @@ fn step_62() -> Unit raise {
     @tactics.x_choose_tac(t559, x560)
   })
   let t557 = @simp.rewrite_tac(
-    @list.List([@class.right_imp_exists_thm(), @class.skolem_thm()]),
+    @list.List([@class.thm("RIGHT_IMP_EXISTS_THM"), @class.thm("SKOLEM_THM")]),
   )
   let t556 = @meson.asm_meson_tac(
-    @list.List([matroid_span_superset(), matroid_independent(), @sets.subset()]),
+    @list.List([thm_store.get("MATROID_SPAN_SUPERSET"), thm_store.get("matroid_independent"), @sets.thm("SUBSET")]),
   )
-  let t555 = @tactics.match_mp_tac(matroid_span_finitary())
+  let t555 = @tactics.match_mp_tac(thm_store.get("MATROID_SPAN_FINITARY"))
   let t558 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t555),
@@ -5378,29 +4988,29 @@ fn step_62() -> Unit raise {
   )
   let t615 = @meson.asm_meson_tac(@list.List([]))
   let t614 = @tactics.match_mp_tac(lemma)
-  let t613 = @simp.asm_simp_tac(@list.List([@card.card_le_subset()]))
+  let t613 = @simp.asm_simp_tac(@list.List([@card.thm("CARD_LE_SUBSET")]))
   let t611 = @term_syntax.parse_term("(b : (A) -> Bool)")
-  let t612 = @tactics.trans_tac(@card.card_le_trans())(t611)
+  let t612 = @tactics.trans_tac(@card.thm("CARD_LE_TRANS"))(t611)
   let t610 = @tactics.x_gen_tac(@term_syntax.parse_term("(b : (A) -> Bool)"))
   let t609 = @simp.asm_rewrite_tac(
-    @list.List([@theorems.left_imp_exists_thm()]),
+    @list.List([@theorems.thm("LEFT_IMP_EXISTS_THM")]),
   )
   let t606 = @term_syntax.parse_term("(t : (A) -> Bool)")
   let t607 = @term_syntax.parse_term("(s : (A) -> Bool)")
   let t608 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(m : Matroid[A])"), t607, t606]),
-      matroid_intermediate_span(),
+      thm_store.get("MATROID_INTERMEDIATE_SPAN"),
     ),
   )
   let t604 = @tactics.rule_assum_tac(
-    @simp.rewrite_rule(@list.List([@equal.gsym(@sets.infinite())])),
+    @simp.rewrite_rule(@list.List([@equal.gsym(@sets.thm("INFINITE"))])),
   )
   let t605 = @list.List([
     @meson.asm_meson_tac(
       @list.List([
-        matroid_independent_card_le_span_finite(),
-        @card.card_le_card(),
+        thm_store.get("MATROID_INDEPENDENT_CARD_LE_SPAN_FINITE"),
+        @card.thm("CARD_LE_CARD"),
       ]),
     ),
     t604,
@@ -5446,21 +5056,15 @@ fn step_62() -> Unit raise {
 }
 
 ///|
-/// `MATROID_INDEPENDENT_CARD_LE_SPAN`
-pub fn matroid_independent_card_le_span() -> @kernel.Thm {
-  thm_store.get("MATROID_INDEPENDENT_CARD_LE_SPAN")
-}
-
-///|
 /// MATROID_INDEPENDENT_CARD_LE_SPANNING
 fn step_63() -> Unit raise {
-  let t619 = @meson.asm_meson_tac(@list.List([matroid_independent()]))
-  let t618 = @tactics.match_mp_tac(matroid_independent_card_le_span())
+  let t619 = @meson.asm_meson_tac(@list.List([thm_store.get("matroid_independent")]))
+  let t618 = @tactics.match_mp_tac(thm_store.get("MATROID_INDEPENDENT_CARD_LE_SPAN"))
   let t617 = @tactics.repeat_tac(@tactics.strip_tac)
   let t620 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
-        @simp.rewrite_tac(@list.List([matroid_spanning()])),
+        @simp.rewrite_tac(@list.List([thm_store.get("matroid_spanning")])),
         t617,
       ),
       t618,
@@ -5476,25 +5080,19 @@ fn step_63() -> Unit raise {
 }
 
 ///|
-/// `MATROID_INDEPENDENT_CARD_LE_SPANNING`
-pub fn matroid_independent_card_le_spanning() -> @kernel.Thm {
-  thm_store.get("MATROID_INDEPENDENT_CARD_LE_SPANNING")
-}
-
-///|
 /// MATROID_EQ_SPANS_CARD_EQ
 fn step_64() -> Unit raise {
   let t621 = @meson.meson_tac(
     @list.List([
-      matroid_independent_card_le_span(),
-      matroid_independent(),
-      matroid_span_superset(),
+      thm_store.get("MATROID_INDEPENDENT_CARD_LE_SPAN"),
+      thm_store.get("matroid_independent"),
+      thm_store.get("MATROID_SPAN_SUPERSET"),
     ]),
   )
   let t622 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.gen_tac,
-      @simp.rewrite_tac(@list.List([@equal.gsym(@card.card_le_antisym())])),
+      @simp.rewrite_tac(@list.List([@equal.gsym(@card.thm("CARD_LE_ANTISYM"))])),
     ),
     t621,
   )
@@ -5507,17 +5105,11 @@ fn step_64() -> Unit raise {
 }
 
 ///|
-/// `MATROID_EQ_SPANS_CARD_EQ`
-pub fn matroid_eq_spans_card_eq() -> @kernel.Thm {
-  thm_store.get("MATROID_EQ_SPANS_CARD_EQ")
-}
-
-///|
 /// MATROID_BASES_CARD_EQ
 fn step_65() -> Unit raise {
-  let t623 = @meson.meson_tac(@list.List([matroid_eq_spans_card_eq()]))
+  let t623 = @meson.meson_tac(@list.List([thm_store.get("MATROID_EQ_SPANS_CARD_EQ")]))
   let t624 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([matroid_basis(), matroid_spanning()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("matroid_basis"), thm_store.get("matroid_spanning")])),
     t623,
   )
   thm_store.set("MATROID_BASES_CARD_EQ",
@@ -5529,16 +5121,10 @@ fn step_65() -> Unit raise {
 }
 
 ///|
-/// `MATROID_BASES_CARD_EQ`
-pub fn matroid_bases_card_eq() -> @kernel.Thm {
-  thm_store.get("MATROID_BASES_CARD_EQ")
-}
-
-///|
 /// MATROID_INDEPENDENT_SPANNING_FINITE
 fn step_66() -> Unit raise {
   let t625 = @meson.meson_tac(
-    @list.List([@card.card_le_finite(), matroid_independent_card_le_spanning()]),
+    @list.List([@card.thm("CARD_LE_FINITE"), thm_store.get("MATROID_INDEPENDENT_CARD_LE_SPANNING")]),
   )
   thm_store.set("MATROID_INDEPENDENT_SPANNING_FINITE",
     @tactics.prove(
@@ -5549,16 +5135,10 @@ fn step_66() -> Unit raise {
 }
 
 ///|
-/// `MATROID_INDEPENDENT_SPANNING_FINITE`
-pub fn matroid_independent_spanning_finite() -> @kernel.Thm {
-  thm_store.get("MATROID_INDEPENDENT_SPANNING_FINITE")
-}
-
-///|
 /// MATROID_DEPENDENT_FINITARY_MINIMAL
 fn step_67() -> Unit raise {
   let t660 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
-  let t659 = @simp.rewrite_tac(@list.List([matroid_dependent()]))
+  let t659 = @simp.rewrite_tac(@list.List([thm_store.get("matroid_dependent")]))
   let t655 = @term_syntax.parse_term("(v : (A) -> Bool)")
   let t658 = @tactics.first_x_assum(fn(
     x657 : @kernel.Thm,
@@ -5634,15 +5214,15 @@ fn step_67() -> Unit raise {
       @tactics.conj_tac,
       @list.List([
         @meson.asm_meson_tac(
-          @list.List([@sets.finite_subset(), @sets.subset()]),
+          @list.List([@sets.thm("FINITE_SUBSET"), @sets.thm("SUBSET")]),
         ),
         @tactics.all_tac,
       ]),
     ),
   )
-  let t648 = @tactics.match_mp_tac(@theorems.mono_exists())
+  let t648 = @tactics.match_mp_tac(@theorems.thm("MONO_EXISTS"))
   let t649 = @list.List([
-    @meson.asm_meson_tac(@list.List([@sets.subset_refl()])),
+    @meson.asm_meson_tac(@list.List([@sets.thm("SUBSET_REFL")])),
     t648,
   ])
   let t647 = @simp.rewrite_tac(@list.List([]))
@@ -5715,8 +5295,8 @@ fn step_67() -> Unit raise {
       }
     })(((x644 : @kernel.Thm) => @bool.spec(t643, x644))(x645))
   })
-  let t639 = @simp.rewrite_tac(@list.List([@wf.wf()]))
-  let t636 = @drule.match_mp(@sets.wf_psubset())
+  let t639 = @simp.rewrite_tac(@list.List([@wf.thm("WF")]))
+  let t636 = @drule.match_mp(@sets.thm("WF_PSUBSET"))
   let t638 = @tactics.first_assum(fn(
     x637 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -5843,7 +5423,7 @@ fn step_67() -> Unit raise {
   let t627 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(m : Matroid[A])"), t626]),
-      matroid_dependent_finitary(),
+      thm_store.get("MATROID_DEPENDENT_FINITARY"),
     ),
   )
   let t661 = @tactics.then_tac(
@@ -5907,12 +5487,6 @@ fn step_67() -> Unit raise {
 }
 
 ///|
-/// `MATROID_DEPENDENT_FINITARY_MINIMAL`
-pub fn matroid_dependent_finitary_minimal() -> @kernel.Thm {
-  thm_store.get("MATROID_DEPENDENT_FINITARY_MINIMAL")
-}
-
-///|
 /// MATROID_MINIMALLY_DEPENDENT
 fn step_68() -> Unit raise {
   let t694 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
@@ -5923,7 +5497,7 @@ fn step_68() -> Unit raise {
   )
   let t692 = @simp.asm_simp_tac(
     @list.List([
-      @sets.in_delete(),
+      @sets.thm("IN_DELETE"),
       @sets.set_rule(
         @term_syntax.parse_term("IN((a : _), (s : (_) -> Bool)) && IN((b : _), s) && !(a == b) → INSERT(a, DIFF(s, {a, b})) == DELETE(s, b) && INSERT(b, DIFF(s, {a, b})) == DELETE(s, a)"),
       ),
@@ -6022,7 +5596,7 @@ fn step_68() -> Unit raise {
   })
   let t683 = @simp.asm_rewrite_tac(
     @list.List([
-      matroid_independent(),
+      thm_store.get("matroid_independent"),
       @sets.set_rule(@term_syntax.parse_term("PSUBSET(DELETE((s : (_) -> Bool), (a : _)), s) == IN(a, s)")),
     ]),
   )
@@ -6101,7 +5675,7 @@ fn step_68() -> Unit raise {
   let t675 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(m : Matroid[A])"), t674, t673, t672]),
-      matroid_span_exchange(),
+      thm_store.get("MATROID_SPAN_EXCHANGE"),
     ),
   )
   let t671 = @list.List([@meson.asm_meson_tac(@list.List([])), @tactics.all_tac])
@@ -6114,13 +5688,13 @@ fn step_68() -> Unit raise {
     @tactics.all_tac,
     @tactics.asm_tac(@sets.set_tac)(@list.List([])),
   ])
-  let t666 = @simp.asm_rewrite_tac(@list.List([@sets.not_in_empty()]))
+  let t666 = @simp.asm_rewrite_tac(@list.List([@sets.thm("NOT_IN_EMPTY")]))
   let t665 = @class.asm_cases_tac(@term_syntax.parse_term("(s : (A) -> Bool) == {}"))
   let t664 = @simp.asm_rewrite_tac(@list.List([]))
   let t663 = @class.asm_cases_tac(
     @term_syntax.parse_term("SUBSET((s : (A) -> Bool), matroid_set((m : Matroid[A])))"),
   )
-  let t662 = @simp.rewrite_tac(@list.List([matroid_dependent_v1()]))
+  let t662 = @simp.rewrite_tac(@list.List([thm_store.get("MATROID_DEPENDENT")]))
   let t695 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -6188,16 +5762,10 @@ fn step_68() -> Unit raise {
 }
 
 ///|
-/// `MATROID_MINIMALLY_DEPENDENT`
-pub fn matroid_minimally_dependent() -> @kernel.Thm {
-  thm_store.get("MATROID_MINIMALLY_DEPENDENT")
-}
-
-///|
 /// MATROID_MINIMALLY_DEPENDENT_SUBSET
 fn step_69() -> Unit raise {
-  let t702 = @meson.meson_tac(@list.List([matroid_minimally_dependent()]))
-  let t699 = @drule.match_mp(matroid_dependent_finitary_minimal())
+  let t702 = @meson.meson_tac(@list.List([thm_store.get("MATROID_MINIMALLY_DEPENDENT")]))
+  let t699 = @drule.match_mp(thm_store.get("MATROID_DEPENDENT_FINITARY_MINIMAL"))
   let t701 = @tactics.first_assum(fn(
     x700 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -6279,12 +5847,6 @@ fn step_69() -> Unit raise {
 }
 
 ///|
-/// `MATROID_MINIMALLY_DEPENDENT_SUBSET`
-pub fn matroid_minimally_dependent_subset() -> @kernel.Thm {
-  thm_store.get("MATROID_MINIMALLY_DEPENDENT_SUBSET")
-}
-
-///|
 /// matroid_subspace
 fn step_70() -> Unit raise {
   thm_store.set("matroid_subspace",
@@ -6295,15 +5857,9 @@ fn step_70() -> Unit raise {
 }
 
 ///|
-/// `matroid_subspace`
-pub fn matroid_subspace() -> @kernel.Thm {
-  thm_store.get("matroid_subspace")
-}
-
-///|
 /// MATROID_SUBSPACE_IMP_SUBSET
 fn step_71() -> Unit raise {
-  let t704 = @simp.simp_tac(@list.List([matroid_subspace()]))
+  let t704 = @simp.simp_tac(@list.List([thm_store.get("matroid_subspace")]))
   thm_store.set("MATROID_SUBSPACE_IMP_SUBSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Matroid[A], ∀ s : (A) -> Bool, matroid_subspace(m, s) → SUBSET(s, matroid_set(m))"),
@@ -6313,16 +5869,10 @@ fn step_71() -> Unit raise {
 }
 
 ///|
-/// `MATROID_SUBSPACE_IMP_SUBSET`
-pub fn matroid_subspace_imp_subset() -> @kernel.Thm {
-  thm_store.get("MATROID_SUBSPACE_IMP_SUBSET")
-}
-
-///|
 /// MATROID_SUBSPACE_SET
 fn step_72() -> Unit raise {
   let t705 = @simp.rewrite_tac(
-    @list.List([matroid_subspace(), @sets.subset_refl(), matroid_span_set()]),
+    @list.List([thm_store.get("matroid_subspace"), @sets.thm("SUBSET_REFL"), thm_store.get("MATROID_SPAN_SET")]),
   )
   thm_store.set("MATROID_SUBSPACE_SET",
     @tactics.prove(
@@ -6333,16 +5883,10 @@ fn step_72() -> Unit raise {
 }
 
 ///|
-/// `MATROID_SUBSPACE_SET`
-pub fn matroid_subspace_set() -> @kernel.Thm {
-  thm_store.get("MATROID_SUBSPACE_SET")
-}
-
-///|
 /// MATROID_SUBSPACE_SPAN
 fn step_73() -> Unit raise {
   let t706 = @simp.simp_tac(
-    @list.List([matroid_subspace(), matroid_span_subset(), matroid_span_span()]),
+    @list.List([thm_store.get("matroid_subspace"), thm_store.get("MATROID_SPAN_SUBSET"), thm_store.get("MATROID_SPAN_SPAN")]),
   )
   thm_store.set("MATROID_SUBSPACE_SPAN",
     @tactics.prove(
@@ -6353,18 +5897,12 @@ fn step_73() -> Unit raise {
 }
 
 ///|
-/// `MATROID_SUBSPACE_SPAN`
-pub fn matroid_subspace_span() -> @kernel.Thm {
-  thm_store.get("MATROID_SUBSPACE_SPAN")
-}
-
-///|
 /// MATROID_SUBSPACE
 fn step_74() -> Unit raise {
-  let t707 = @meson.meson_tac(@list.List([matroid_span_superset()]))
+  let t707 = @meson.meson_tac(@list.List([thm_store.get("MATROID_SPAN_SUPERSET")]))
   let t708 = @tactics.then_tac(
     @simp.rewrite_tac(
-      @list.List([matroid_subspace(), @equal.gsym(@sets.subset_antisym_eq())]),
+      @list.List([thm_store.get("matroid_subspace"), @equal.gsym(@sets.thm("SUBSET_ANTISYM_EQ"))]),
     ),
     t707,
   )
@@ -6377,16 +5915,10 @@ fn step_74() -> Unit raise {
 }
 
 ///|
-/// `MATROID_SUBSPACE`
-pub fn matroid_subspace_v1() -> @kernel.Thm {
-  thm_store.get("MATROID_SUBSPACE")
-}
-
-///|
 /// MATROID_SUBSPACE_INTERS
 fn step_75() -> Unit raise {
   let t730 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
-  let t729 = @tactics.match_mp_tac(matroid_span_mono())
+  let t729 = @tactics.match_mp_tac(thm_store.get("MATROID_SPAN_MONO"))
   let t728 = @tactics.disch_then(
     @tactics.conjuncts_then2(
       fn(
@@ -6581,10 +6113,10 @@ fn step_75() -> Unit raise {
   )
   let t712 = @list.List([@tactics.asm_tac(@sets.set_tac)(@list.List([])), t711])
   let t710 = @tactics.rule_assum_tac(
-    @simp.rewrite_rule(@list.List([matroid_subspace()])),
+    @simp.rewrite_rule(@list.List([thm_store.get("matroid_subspace")])),
   )
   let t709 = @simp.rewrite_tac(
-    @list.List([matroid_subspace_v1(), @sets.subset_inters()]),
+    @list.List([thm_store.get("MATROID_SUBSPACE"), @sets.thm("SUBSET_INTERS")]),
   )
   let t731 = @tactics.then_tac(
     @tactics.then_tac(
@@ -6623,17 +6155,11 @@ fn step_75() -> Unit raise {
 }
 
 ///|
-/// `MATROID_SUBSPACE_INTERS`
-pub fn matroid_subspace_inters() -> @kernel.Thm {
-  thm_store.get("MATROID_SUBSPACE_INTERS")
-}
-
-///|
 /// MATROID_SUBSPACE_INTER
 fn step_76() -> Unit raise {
   let t734 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
-  let t733 = @tactics.match_mp_tac(matroid_subspace_inters())
-  let t732 = @simp.rewrite_tac(@list.List([@equal.gsym(@sets.inters_2())]))
+  let t733 = @tactics.match_mp_tac(thm_store.get("MATROID_SUBSPACE_INTERS"))
+  let t732 = @simp.rewrite_tac(@list.List([@equal.gsym(@sets.thm("INTERS_2"))]))
   let t735 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t732),
@@ -6650,20 +6176,14 @@ fn step_76() -> Unit raise {
 }
 
 ///|
-/// `MATROID_SUBSPACE_INTER`
-pub fn matroid_subspace_inter() -> @kernel.Thm {
-  thm_store.get("MATROID_SUBSPACE_INTER")
-}
-
-///|
 /// MATROID_SPAN_INTER_SPANS
 fn step_77() -> Unit raise {
   let t736 = @meson.meson_tac(
     @list.List([
-      matroid_subspace(),
-      matroid_span_span(),
-      matroid_span_subset(),
-      matroid_subspace_inter(),
+      thm_store.get("matroid_subspace"),
+      thm_store.get("MATROID_SPAN_SPAN"),
+      thm_store.get("MATROID_SPAN_SUBSET"),
+      thm_store.get("MATROID_SUBSPACE_INTER"),
     ]),
   )
   thm_store.set("MATROID_SPAN_INTER_SPANS",
@@ -6675,18 +6195,12 @@ fn step_77() -> Unit raise {
 }
 
 ///|
-/// `MATROID_SPAN_INTER_SPANS`
-pub fn matroid_span_inter_spans() -> @kernel.Thm {
-  thm_store.get("MATROID_SPAN_INTER_SPANS")
-}
-
-///|
 /// MATROID_SUBSPACE_CHAIN
 fn step_78() -> Unit raise {
   let t738 = @sets.set_tac(@list.List([]))
-  let t737 = @simp.asm_simp_tac(@list.List([matroid_span_chain()]))
+  let t737 = @simp.asm_simp_tac(@list.List([thm_store.get("MATROID_SPAN_CHAIN")]))
   let t739 = @tactics.then_tac(
-    @tactics.then_tac(@simp.rewrite_tac(@list.List([matroid_subspace()])), t737),
+    @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("matroid_subspace")])), t737),
     t738,
   )
   thm_store.set("MATROID_SUBSPACE_CHAIN",
@@ -6698,19 +6212,13 @@ fn step_78() -> Unit raise {
 }
 
 ///|
-/// `MATROID_SUBSPACE_CHAIN`
-pub fn matroid_subspace_chain() -> @kernel.Thm {
-  thm_store.get("MATROID_SUBSPACE_CHAIN")
-}
-
-///|
 /// MATROID_SPAN_SUBSPACE
 fn step_79() -> Unit raise {
   let t740 = @meson.meson_tac(
-    @list.List([matroid_span_minimal(), matroid_subspace()]),
+    @list.List([thm_store.get("MATROID_SPAN_MINIMAL"), thm_store.get("matroid_subspace")]),
   )
   let t741 = @tactics.then_tac(
-    @simp.simp_tac(@list.List([@equal.gsym(@sets.subset_antisym_eq())])),
+    @simp.simp_tac(@list.List([@equal.gsym(@sets.thm("SUBSET_ANTISYM_EQ"))])),
     t740,
   )
   thm_store.set("MATROID_SPAN_SUBSPACE",
@@ -6722,15 +6230,9 @@ fn step_79() -> Unit raise {
 }
 
 ///|
-/// `MATROID_SPAN_SUBSPACE`
-pub fn matroid_span_subspace() -> @kernel.Thm {
-  thm_store.get("MATROID_SPAN_SUBSPACE")
-}
-
-///|
 /// MATROID_SPAN_EQ_SELF
 fn step_80() -> Unit raise {
-  let t742 = @simp.simp_tac(@list.List([matroid_subspace()]))
+  let t742 = @simp.simp_tac(@list.List([thm_store.get("matroid_subspace")]))
   thm_store.set("MATROID_SPAN_EQ_SELF",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Matroid[A], ∀ s : (A) -> Bool, SUBSET(s, matroid_set(m)) → (matroid_span(m, s) == s) == matroid_subspace(m, s)"),
@@ -6740,15 +6242,9 @@ fn step_80() -> Unit raise {
 }
 
 ///|
-/// `MATROID_SPAN_EQ_SELF`
-pub fn matroid_span_eq_self() -> @kernel.Thm {
-  thm_store.get("MATROID_SPAN_EQ_SELF")
-}
-
-///|
 /// MATROID_SPAN_OF_SUBSPACE
 fn step_81() -> Unit raise {
-  let t743 = @simp.simp_tac(@list.List([matroid_subspace()]))
+  let t743 = @simp.simp_tac(@list.List([thm_store.get("matroid_subspace")]))
   thm_store.set("MATROID_SPAN_OF_SUBSPACE",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Matroid[A], ∀ s : (A) -> Bool, matroid_subspace(m, s) → matroid_span(m, s) == s"),
@@ -6758,16 +6254,10 @@ fn step_81() -> Unit raise {
 }
 
 ///|
-/// `MATROID_SPAN_OF_SUBSPACE`
-pub fn matroid_span_of_subspace() -> @kernel.Thm {
-  thm_store.get("MATROID_SPAN_OF_SUBSPACE")
-}
-
-///|
 /// MATROID_SPAN_SUBSET_SUBSPACE
 fn step_82() -> Unit raise {
   let t744 = @meson.meson_tac(
-    @list.List([matroid_subspace(), matroid_span_mono()]),
+    @list.List([thm_store.get("matroid_subspace"), thm_store.get("MATROID_SPAN_MONO")]),
   )
   thm_store.set("MATROID_SPAN_SUBSET_SUBSPACE",
     @tactics.prove(
@@ -6775,12 +6265,6 @@ fn step_82() -> Unit raise {
       t744,
     ),
   )
-}
-
-///|
-/// `MATROID_SPAN_SUBSET_SUBSPACE`
-pub fn matroid_span_subset_subspace() -> @kernel.Thm {
-  thm_store.get("MATROID_SPAN_SUBSET_SUBSPACE")
 }
 
 ///|
@@ -6794,22 +6278,16 @@ fn step_83() -> Unit raise {
 }
 
 ///|
-/// `submatroid`
-pub fn submatroid() -> @kernel.Thm {
-  thm_store.get("submatroid")
-}
-
-///|
 /// SUBMATROID_GEN
 fn step_84() -> Unit raise {
   let t770 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
-  let t764 = @tactics.match_mp_tac(matroid_span_exchange())
-  let t765 = @tactics.match_mp_tac(matroid_span_finitary())
-  let t766 = @tactics.match_mp_tac(matroid_span_span())
-  let t767 = @tactics.match_mp_tac(matroid_span_mono())
-  let t768 = @tactics.match_mp_tac(matroid_span_superset())
+  let t764 = @tactics.match_mp_tac(thm_store.get("MATROID_SPAN_EXCHANGE"))
+  let t765 = @tactics.match_mp_tac(thm_store.get("MATROID_SPAN_FINITARY"))
+  let t766 = @tactics.match_mp_tac(thm_store.get("MATROID_SPAN_SPAN"))
+  let t767 = @tactics.match_mp_tac(thm_store.get("MATROID_SPAN_MONO"))
+  let t768 = @tactics.match_mp_tac(thm_store.get("MATROID_SPAN_SUPERSET"))
   let t769 = @list.List([
-    @tactics.match_mp_tac(matroid_span_minimal()),
+    @tactics.match_mp_tac(thm_store.get("MATROID_SPAN_MINIMAL")),
     t768,
     t767,
     t766,
@@ -6817,19 +6295,19 @@ fn step_84() -> Unit raise {
     t764,
   ])
   let t763 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t762 = @simp.rewrite_tac(@list.List([@sets.inter_subset()]))
+  let t762 = @simp.rewrite_tac(@list.List([@sets.thm("INTER_SUBSET")]))
   let t760 = @term_syntax.parse_term("INTER(matroid_set((m : Matroid[A])), (s : (A) -> Bool))")
   let t761 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(m : Matroid[A])"), t760]),
-      matroid_span_subset(),
+      thm_store.get("MATROID_SPAN_SUBSET"),
     ),
   )
   let t759 = @simp.rewrite_tac(
-    @list.List([@equal.gsym(@bool.conjunct2(matroid_tybij()))]),
+    @list.List([@equal.gsym(@bool.conjunct2(thm_store.get("matroid_tybij")))]),
   )
   let t758 = @simp.rewrite_tac(
-    @list.List([@equal.gsym(@pair.pair_eq()), submatroid()]),
+    @list.List([@equal.gsym(@pair.thm("PAIR_EQ")), thm_store.get("submatroid")]),
   )
   let t757 = @simp.gen_rewrite_tac(
     fn(
@@ -6860,7 +6338,7 @@ fn step_84() -> Unit raise {
         })(x756),
       )
     },
-    @list.List([matroid_set(), matroid_span()]),
+    @list.List([thm_store.get("matroid_set"), thm_store.get("matroid_span")]),
   )
   let t745 = @tactics.repeat_tac(@tactics.gen_tac)
   let t771 = @tactics.then_tac(
@@ -6872,7 +6350,7 @@ fn step_84() -> Unit raise {
               @tactics.then_tac(
                 @tactics.then_tac(
                   @tactics.then_tac(
-                    @simp.rewrite_tac(@list.List([@theorems.and_forall_thm()])),
+                    @simp.rewrite_tac(@list.List([@theorems.thm("AND_FORALL_THM")])),
                     t745,
                   ),
                   t757,
@@ -6900,22 +6378,16 @@ fn step_84() -> Unit raise {
 }
 
 ///|
-/// `SUBMATROID_GEN`
-pub fn submatroid_gen() -> @kernel.Thm {
-  thm_store.get("SUBMATROID_GEN")
-}
-
-///|
 /// SUBMATROID
 fn step_85() -> Unit raise {
   let t772 = @simp.simp_tac(
     @list.List([
-      matroid_subspace(),
+      thm_store.get("matroid_subspace"),
       @sets.set_rule(@term_syntax.parse_term("SUBSET((s : (_) -> Bool), (u : (_) -> Bool)) → INTER(u, s) == s")),
     ]),
   )
   let t773 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([submatroid_gen()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("SUBMATROID_GEN")])),
     t772,
   )
   thm_store.set("SUBMATROID",
@@ -6927,19 +6399,13 @@ fn step_85() -> Unit raise {
 }
 
 ///|
-/// `SUBMATROID`
-pub fn submatroid_v1() -> @kernel.Thm {
-  thm_store.get("SUBMATROID")
-}
-
-///|
 /// SUBMATROID_SPAN
 fn step_86() -> Unit raise {
   let t774 = @simp.simp_tac(
     @list.List([
-      submatroid(),
-      matroid_span_span(),
-      matroid_span_subset(),
+      thm_store.get("submatroid"),
+      thm_store.get("MATROID_SPAN_SPAN"),
+      thm_store.get("MATROID_SPAN_SUBSET"),
       @sets.set_rule(@term_syntax.parse_term("SUBSET((t : (_) -> Bool), (s : (_) -> Bool)) → INTER(s, t) == t")),
     ]),
   )
@@ -6952,16 +6418,10 @@ fn step_86() -> Unit raise {
 }
 
 ///|
-/// `SUBMATROID_SPAN`
-pub fn submatroid_span() -> @kernel.Thm {
-  thm_store.get("SUBMATROID_SPAN")
-}
-
-///|
 /// SUBMATROID_SUBSET
 fn step_87() -> Unit raise {
   let t775 = @meson.meson_tac(
-    @list.List([submatroid_span(), submatroid_v1(), matroid_subspace_span()]),
+    @list.List([thm_store.get("SUBMATROID_SPAN"), thm_store.get("SUBMATROID"), thm_store.get("MATROID_SUBSPACE_SPAN")]),
   )
   thm_store.set("SUBMATROID_SUBSET",
     @tactics.prove(
@@ -6972,25 +6432,19 @@ fn step_87() -> Unit raise {
 }
 
 ///|
-/// `SUBMATROID_SUBSET`
-pub fn submatroid_subset() -> @kernel.Thm {
-  thm_store.get("SUBMATROID_SUBSET")
-}
-
-///|
 /// SUBMATROID_SET
 fn step_88() -> Unit raise {
   let t776 = @simp.rewrite_tac(
     @list.List([
-      matroid_set(),
-      matroid_span(),
-      @pair.pair(),
-      @bool.conjunct1(matroid_tybij()),
+      thm_store.get("matroid_set"),
+      thm_store.get("matroid_span"),
+      @pair.thm("PAIR"),
+      @bool.conjunct1(thm_store.get("matroid_tybij")),
     ]),
   )
   let t777 = @tactics.then_tac(
     @simp.rewrite_tac(
-      @list.List([submatroid(), @sets.inter_idempot(), matroid_span_set()]),
+      @list.List([thm_store.get("submatroid"), @sets.thm("INTER_IDEMPOT"), thm_store.get("MATROID_SPAN_SET")]),
     ),
     t776,
   )
@@ -7003,19 +6457,13 @@ fn step_88() -> Unit raise {
 }
 
 ///|
-/// `SUBMATROID_SET`
-pub fn submatroid_set() -> @kernel.Thm {
-  thm_store.get("SUBMATROID_SET")
-}
-
-///|
 /// MATROID_INDEPENDENT_SUBMATROID
 fn step_89() -> Unit raise {
   let t778 = @meson.meson_tac(
-    @list.List([matroid_span_subset(), @sets.subset_trans()]),
+    @list.List([thm_store.get("MATROID_SPAN_SUBSET"), @sets.thm("SUBSET_TRANS")]),
   )
   let t779 = @tactics.then_tac(
-    @simp.simp_tac(@list.List([matroid_independent(), submatroid_subset()])),
+    @simp.simp_tac(@list.List([thm_store.get("matroid_independent"), thm_store.get("SUBMATROID_SUBSET")])),
     t778,
   )
   thm_store.set("MATROID_INDEPENDENT_SUBMATROID",
@@ -7027,16 +6475,10 @@ fn step_89() -> Unit raise {
 }
 
 ///|
-/// `MATROID_INDEPENDENT_SUBMATROID`
-pub fn matroid_independent_submatroid() -> @kernel.Thm {
-  thm_store.get("MATROID_INDEPENDENT_SUBMATROID")
-}
-
-///|
 /// MATROID_SPANNING_SUBMATROID
 fn step_90() -> Unit raise {
   let t780 = @simp.simp_tac(
-    @list.List([matroid_spanning(), submatroid_subset()]),
+    @list.List([thm_store.get("matroid_spanning"), thm_store.get("SUBMATROID_SUBSET")]),
   )
   thm_store.set("MATROID_SPANNING_SUBMATROID",
     @tactics.prove(
@@ -7047,16 +6489,10 @@ fn step_90() -> Unit raise {
 }
 
 ///|
-/// `MATROID_SPANNING_SUBMATROID`
-pub fn matroid_spanning_submatroid() -> @kernel.Thm {
-  thm_store.get("MATROID_SPANNING_SUBMATROID")
-}
-
-///|
 /// MATROID_SPANNING_SUBMATROID_SELF
 fn step_91() -> Unit raise {
   let t781 = @simp.simp_tac(
-    @list.List([matroid_spanning_submatroid(), matroid_span_superset()]),
+    @list.List([thm_store.get("MATROID_SPANNING_SUBMATROID"), thm_store.get("MATROID_SPAN_SUPERSET")]),
   )
   thm_store.set("MATROID_SPANNING_SUBMATROID_SELF",
     @tactics.prove(
@@ -7067,20 +6503,14 @@ fn step_91() -> Unit raise {
 }
 
 ///|
-/// `MATROID_SPANNING_SUBMATROID_SELF`
-pub fn matroid_spanning_submatroid_self() -> @kernel.Thm {
-  thm_store.get("MATROID_SPANNING_SUBMATROID_SELF")
-}
-
-///|
 /// MATROID_BASIS_SUBMATROID
 fn step_92() -> Unit raise {
   let t783 = @meson.meson_tac(@list.List([]))
   let t782 = @simp.simp_tac(
-    @list.List([matroid_independent_submatroid(), matroid_spanning_submatroid()]),
+    @list.List([thm_store.get("MATROID_INDEPENDENT_SUBMATROID"), thm_store.get("MATROID_SPANNING_SUBMATROID")]),
   )
   let t784 = @tactics.then_tac(
-    @tactics.then_tac(@simp.rewrite_tac(@list.List([matroid_basis()])), t782),
+    @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("matroid_basis")])), t782),
     t783,
   )
   thm_store.set("MATROID_BASIS_SUBMATROID",
@@ -7092,17 +6522,11 @@ fn step_92() -> Unit raise {
 }
 
 ///|
-/// `MATROID_BASIS_SUBMATROID`
-pub fn matroid_basis_submatroid() -> @kernel.Thm {
-  thm_store.get("MATROID_BASIS_SUBMATROID")
-}
-
-///|
 /// MATROID_SUBSET_CONTAINS_BASIS
 fn step_93() -> Unit raise {
   let t798 = @meson.meson_tac(@list.List([]))
-  let t797 = @simp.asm_simp_tac(@list.List([matroid_basis_submatroid()]))
-  let t794 = @drule.match_mp(matroid_spanning_contains_basis())
+  let t797 = @simp.asm_simp_tac(@list.List([thm_store.get("MATROID_BASIS_SUBMATROID")]))
+  let t794 = @drule.match_mp(thm_store.get("MATROID_SPANNING_CONTAINS_BASIS"))
   let t796 = @tactics.disch_then(fn(
     x795 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -7171,7 +6595,7 @@ fn step_93() -> Unit raise {
       }
     })(t794(x795))
   })
-  let t788 = @drule.match_mp(matroid_spanning_submatroid_self())
+  let t788 = @drule.match_mp(thm_store.get("MATROID_SPANNING_SUBMATROID_SELF"))
   let t790 = @tactics.first_assum(fn(
     x789 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -7259,18 +6683,12 @@ fn step_93() -> Unit raise {
 }
 
 ///|
-/// `MATROID_SUBSET_CONTAINS_BASIS`
-pub fn matroid_subset_contains_basis() -> @kernel.Thm {
-  thm_store.get("MATROID_SUBSET_CONTAINS_BASIS")
-}
-
-///|
 /// MATROID_STEINITZ_EXCHANGE_FINITE
 fn step_94() -> Unit raise {
   let t831 = @tactics.asm_tac(@sets.set_tac)(
-    @list.List([matroid_span_subset()]),
+    @list.List([thm_store.get("MATROID_SPAN_SUBSET")]),
   )
-  let t830 = @tactics.match_mp_tac(matroid_span_mono())
+  let t830 = @tactics.match_mp_tac(thm_store.get("MATROID_SPAN_MONO"))
   let t828 = @tactics.first_x_assum(fn(
     x823 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -7371,7 +6789,7 @@ fn step_94() -> Unit raise {
       }
     })(@equal.sym(x821))
   })
-  let t817 = @simp.asm_simp_tac(@list.List([matroid_independent_imp_subset()]))
+  let t817 = @simp.asm_simp_tac(@list.List([thm_store.get("MATROID_INDEPENDENT_IMP_SUBSET")]))
   let t815 = @term_syntax.parse_term("(t : (A) -> Bool)")
   let t816 = @term_syntax.parse_term("(s : (A) -> Bool)")
   let t829 = @list.List([
@@ -7380,7 +6798,7 @@ fn step_94() -> Unit raise {
         @tactics.mp_tac(
           @bool.ispecl(
             @list.List([@term_syntax.parse_term("(m : Matroid[A])"), t816, t815]),
-            matroid_span_union_eq(),
+            thm_store.get("MATROID_SPAN_UNION_EQ"),
           ),
         ),
         t817,
@@ -7389,7 +6807,7 @@ fn step_94() -> Unit raise {
     ),
     t828,
   ])
-  let t814 = @tactics.match_mp_tac(@sets.subset_antisym())
+  let t814 = @tactics.match_mp_tac(@sets.thm("SUBSET_ANTISYM"))
   let t813 = @list.List([
     @tactics.asm_tac(@sets.set_tac)(@list.List([])),
     @tactics.all_tac,
@@ -7397,24 +6815,24 @@ fn step_94() -> Unit raise {
   let t812 = @simp.asm_rewrite_tac(@list.List([]))
   let t809 = @tactics.x_gen_tac(@term_syntax.parse_term("(u : (A) -> Bool)"))
   let t810 = @tactics.then_tac(
-    @tactics.then_tac(@tactics.match_mp_tac(@theorems.mono_exists()), t809),
+    @tactics.then_tac(@tactics.match_mp_tac(@theorems.thm("MONO_EXISTS")), t809),
     @tactics.strip_tac,
   )
   let t811 = @list.List([
     @meson.asm_meson_tac(
-      @list.List([matroid_independent_card_le_span_finite()]),
+      @list.List([thm_store.get("MATROID_INDEPENDENT_CARD_LE_SPAN_FINITE")]),
     ),
     t810,
   ])
   let t808 = @simp.asm_simp_tac(
-    @list.List([@sets.card_subset(), @sets.subset_union()]),
+    @list.List([@sets.thm("CARD_SUBSET"), @sets.thm("SUBSET_UNION")]),
   )
   let t805 = @term_syntax.parse_term("UNION((s : (A) -> Bool), (t : (A) -> Bool))")
   let t806 = @term_syntax.parse_term("(b : (A) -> Bool)")
   let t807 = @tactics.mp_tac(
     @bool.specl(
       @list.List([@term_syntax.parse_term("CARD((t : (A) -> Bool))"), t806, t805]),
-      @sets.choose_subset_between(),
+      @sets.thm("CHOOSE_SUBSET_BETWEEN"),
     ),
   )
   let t804 = @tactics.disch_then(
@@ -7424,11 +6842,11 @@ fn step_94() -> Unit raise {
   )
   let t803 = @simp.asm_simp_tac(
     @list.List([
-      matroid_independent_submatroid(),
-      submatroid_v1(),
-      matroid_basis(),
-      matroid_spanning_submatroid(),
-      matroid_span_superset(),
+      thm_store.get("MATROID_INDEPENDENT_SUBMATROID"),
+      thm_store.get("SUBMATROID"),
+      thm_store.get("matroid_basis"),
+      thm_store.get("MATROID_SPANNING_SUBMATROID"),
+      thm_store.get("MATROID_SPAN_SUPERSET"),
     ]),
   )
   let t800 = @term_syntax.parse_term("(t : (A) -> Bool)")
@@ -7436,7 +6854,7 @@ fn step_94() -> Unit raise {
   let t802 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("submatroid((m : Matroid[A]), (t : (A) -> Bool))"), t801, t800]),
-      matroid_intermediate_basis(),
+      thm_store.get("MATROID_INTERMEDIATE_BASIS"),
     ),
   )
   let t832 = @tactics.then_tac(
@@ -7494,23 +6912,17 @@ fn step_94() -> Unit raise {
 }
 
 ///|
-/// `MATROID_STEINITZ_EXCHANGE_FINITE`
-pub fn matroid_steinitz_exchange_finite() -> @kernel.Thm {
-  thm_store.get("MATROID_STEINITZ_EXCHANGE_FINITE")
-}
-
-///|
 /// MATROID_STEINITZ_EXCHANGE_ALT
 fn step_95() -> Unit raise {
-  let t843 = @meson.asm_meson_tac(@list.List([@sets.card_subset()]))
-  let t842 = @tactics.match_mp_tac(@arith.sub_add())
+  let t843 = @meson.asm_meson_tac(@list.List([@sets.thm("CARD_SUBSET")]))
+  let t842 = @tactics.match_mp_tac(@arith.thm("SUB_ADD"))
   let t841 = @simp.asm_simp_tac(
-    @list.List([@sets.subset_diff(), @sets.card_diff(), @sets.finite_diff()]),
+    @list.List([@sets.thm("SUBSET_DIFF"), @sets.thm("CARD_DIFF"), @sets.thm("FINITE_DIFF")]),
   )
   let t840 = @tactics.rule_assum_tac(
-    @simp.rewrite_rule(@list.List([@sets.has_size()])),
+    @simp.rewrite_rule(@list.List([@sets.thm("HAS_SIZE")])),
   )
-  let t839 = @simp.once_rewrite_tac(@list.List([@sets.union_comm()]))
+  let t839 = @simp.once_rewrite_tac(@list.List([@sets.thm("UNION_COMM")]))
   let t838 = @tactics.exists_tac(@term_syntax.parse_term("DIFF((t : (A) -> Bool), (u : (A) -> Bool))"))
   let t836 = @tactics.disch_then(
     @tactics.x_choose_then(@term_syntax.parse_term("(u : (A) -> Bool)"))(
@@ -7519,7 +6931,7 @@ fn step_95() -> Unit raise {
   )
   let t837 = @list.List([
     @meson.asm_meson_tac(
-      @list.List([matroid_independent_card_le_span_finite()]),
+      @list.List([thm_store.get("MATROID_INDEPENDENT_CARD_LE_SPAN_FINITE")]),
     ),
     t836,
   ])
@@ -7528,7 +6940,7 @@ fn step_95() -> Unit raise {
   let t835 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(m : Matroid[A])"), t834, t833]),
-      matroid_steinitz_exchange(),
+      thm_store.get("MATROID_STEINITZ_EXCHANGE"),
     ),
   )
   let t844 = @tactics.then_tac(
@@ -7568,12 +6980,6 @@ fn step_95() -> Unit raise {
 }
 
 ///|
-/// `MATROID_STEINITZ_EXCHANGE_ALT`
-pub fn matroid_steinitz_exchange_alt() -> @kernel.Thm {
-  thm_store.get("MATROID_STEINITZ_EXCHANGE_ALT")
-}
-
-///|
 /// matroid_finite_dimensional
 fn step_96() -> Unit raise {
   thm_store.set("matroid_finite_dimensional",
@@ -7581,12 +6987,6 @@ fn step_96() -> Unit raise {
       @term_syntax.parse_term("(matroid_finite_dimensional : (Matroid[A]) -> Bool)((m : Matroid[A])) == (∃ b : (A) -> Bool, FINITE(b) && matroid_spanning(m, b))"),
     ),
   )
-}
-
-///|
-/// `matroid_finite_dimensional`
-pub fn matroid_finite_dimensional() -> @kernel.Thm {
-  thm_store.get("matroid_finite_dimensional")
 }
 
 ///|
@@ -7600,12 +7000,6 @@ fn step_97() -> Unit raise {
 }
 
 ///|
-/// `matroid_dimension`
-pub fn matroid_dimension() -> @kernel.Thm {
-  thm_store.get("matroid_dimension")
-}
-
-///|
 /// matroid_finite_dim
 fn step_98() -> Unit raise {
   thm_store.set("matroid_finite_dim",
@@ -7613,12 +7007,6 @@ fn step_98() -> Unit raise {
       @term_syntax.parse_term("(matroid_finite_dim : (Matroid[A], (A) -> Bool) -> Bool)((m : Matroid[A]), (s : (A) -> Bool)) == (SUBSET(s, matroid_set(m)) && matroid_finite_dimensional(submatroid(m, s)))"),
     ),
   )
-}
-
-///|
-/// `matroid_finite_dim`
-pub fn matroid_finite_dim() -> @kernel.Thm {
-  thm_store.get("matroid_finite_dim")
 }
 
 ///|
@@ -7632,15 +7020,9 @@ fn step_99() -> Unit raise {
 }
 
 ///|
-/// `matroid_dim`
-pub fn matroid_dim() -> @kernel.Thm {
-  thm_store.get("matroid_dim")
-}
-
-///|
 /// MATROID_FINITE_DIM_IMP_SUBSET
 fn step_100() -> Unit raise {
-  let t845 = @simp.simp_tac(@list.List([matroid_finite_dim()]))
+  let t845 = @simp.simp_tac(@list.List([thm_store.get("matroid_finite_dim")]))
   thm_store.set("MATROID_FINITE_DIM_IMP_SUBSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Matroid[A], ∀ s : (A) -> Bool, matroid_finite_dim(m, s) → SUBSET(s, matroid_set(m))"),
@@ -7650,16 +7032,10 @@ fn step_100() -> Unit raise {
 }
 
 ///|
-/// `MATROID_FINITE_DIM_IMP_SUBSET`
-pub fn matroid_finite_dim_imp_subset() -> @kernel.Thm {
-  thm_store.get("MATROID_FINITE_DIM_IMP_SUBSET")
-}
-
-///|
 /// MATROID_FINITE_DIM_SET
 fn step_101() -> Unit raise {
   let t846 = @simp.rewrite_tac(
-    @list.List([matroid_finite_dim(), submatroid_set(), @sets.subset_refl()]),
+    @list.List([thm_store.get("matroid_finite_dim"), thm_store.get("SUBMATROID_SET"), @sets.thm("SUBSET_REFL")]),
   )
   thm_store.set("MATROID_FINITE_DIM_SET",
     @tactics.prove(
@@ -7670,15 +7046,9 @@ fn step_101() -> Unit raise {
 }
 
 ///|
-/// `MATROID_FINITE_DIM_SET`
-pub fn matroid_finite_dim_set() -> @kernel.Thm {
-  thm_store.get("MATROID_FINITE_DIM_SET")
-}
-
-///|
 /// MATROID_DIM_SET
 fn step_102() -> Unit raise {
-  let t847 = @simp.rewrite_tac(@list.List([matroid_dim(), submatroid_set()]))
+  let t847 = @simp.rewrite_tac(@list.List([thm_store.get("matroid_dim"), thm_store.get("SUBMATROID_SET")]))
   thm_store.set("MATROID_DIM_SET",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Matroid[A], matroid_dim(m, matroid_set(m)) == matroid_dimension(m)"),
@@ -7688,19 +7058,13 @@ fn step_102() -> Unit raise {
 }
 
 ///|
-/// `MATROID_DIM_SET`
-pub fn matroid_dim_set() -> @kernel.Thm {
-  thm_store.get("MATROID_DIM_SET")
-}
-
-///|
 /// MATROID_FINITE_DIM_SPAN_EQ
 fn step_103() -> Unit raise {
   let t848 = @meson.meson_tac(
-    @list.List([submatroid_span(), matroid_span_subset()]),
+    @list.List([thm_store.get("SUBMATROID_SPAN"), thm_store.get("MATROID_SPAN_SUBSET")]),
   )
   let t849 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([matroid_finite_dim()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("matroid_finite_dim")])),
     t848,
   )
   thm_store.set("MATROID_FINITE_DIM_SPAN_EQ",
@@ -7712,15 +7076,9 @@ fn step_103() -> Unit raise {
 }
 
 ///|
-/// `MATROID_FINITE_DIM_SPAN_EQ`
-pub fn matroid_finite_dim_span_eq() -> @kernel.Thm {
-  thm_store.get("MATROID_FINITE_DIM_SPAN_EQ")
-}
-
-///|
 /// MATROID_FINITE_DIM_SPAN
 fn step_104() -> Unit raise {
-  let t850 = @meson.meson_tac(@list.List([matroid_finite_dim_span_eq()]))
+  let t850 = @meson.meson_tac(@list.List([thm_store.get("MATROID_FINITE_DIM_SPAN_EQ")]))
   thm_store.set("MATROID_FINITE_DIM_SPAN",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Matroid[A], ∀ s : (A) -> Bool, SUBSET(s, matroid_set(m)) → matroid_finite_dim(m, matroid_span(m, s)) == matroid_finite_dim(m, s)"),
@@ -7730,15 +7088,9 @@ fn step_104() -> Unit raise {
 }
 
 ///|
-/// `MATROID_FINITE_DIM_SPAN`
-pub fn matroid_finite_dim_span() -> @kernel.Thm {
-  thm_store.get("MATROID_FINITE_DIM_SPAN")
-}
-
-///|
 /// MATROID_DIM_SPAN
 fn step_105() -> Unit raise {
-  let t851 = @simp.simp_tac(@list.List([matroid_dim(), submatroid_span()]))
+  let t851 = @simp.simp_tac(@list.List([thm_store.get("matroid_dim"), thm_store.get("SUBMATROID_SPAN")]))
   thm_store.set("MATROID_DIM_SPAN",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Matroid[A], ∀ s : (A) -> Bool, SUBSET(s, matroid_set(m)) → matroid_dim(m, matroid_span(m, s)) == matroid_dim(m, s)"),
@@ -7748,18 +7100,12 @@ fn step_105() -> Unit raise {
 }
 
 ///|
-/// `MATROID_DIM_SPAN`
-pub fn matroid_dim_span() -> @kernel.Thm {
-  thm_store.get("MATROID_DIM_SPAN")
-}
-
-///|
 /// MATROID_FINITE_DIMENSIONAL
 fn step_106() -> Unit raise {
-  let t852 = @meson.meson_tac(@list.List([matroid_span_eq_set()]))
+  let t852 = @meson.meson_tac(@list.List([thm_store.get("MATROID_SPAN_EQ_SET")]))
   let t853 = @tactics.then_tac(
     @simp.rewrite_tac(
-      @list.List([matroid_finite_dimensional(), matroid_spanning()]),
+      @list.List([thm_store.get("matroid_finite_dimensional"), thm_store.get("matroid_spanning")]),
     ),
     t852,
   )
@@ -7772,23 +7118,17 @@ fn step_106() -> Unit raise {
 }
 
 ///|
-/// `MATROID_FINITE_DIMENSIONAL`
-pub fn matroid_finite_dimensional_v1() -> @kernel.Thm {
-  thm_store.get("MATROID_FINITE_DIMENSIONAL")
-}
-
-///|
 /// MATROID_FINITE_DIMENSIONAL_BASIS
 fn step_107() -> Unit raise {
   let t854 = @meson.meson_tac(
     @list.List([
-      matroid_spanning_contains_basis(),
-      @sets.finite_subset(),
-      matroid_basis(),
+      thm_store.get("MATROID_SPANNING_CONTAINS_BASIS"),
+      @sets.thm("FINITE_SUBSET"),
+      thm_store.get("matroid_basis"),
     ]),
   )
   let t855 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([matroid_finite_dimensional()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("matroid_finite_dimensional")])),
     t854,
   )
   thm_store.set("MATROID_FINITE_DIMENSIONAL_BASIS",
@@ -7800,19 +7140,13 @@ fn step_107() -> Unit raise {
 }
 
 ///|
-/// `MATROID_FINITE_DIMENSIONAL_BASIS`
-pub fn matroid_finite_dimensional_basis() -> @kernel.Thm {
-  thm_store.get("MATROID_FINITE_DIMENSIONAL_BASIS")
-}
-
-///|
 /// MATROID_FINITE_DIMENSIONAL_CONTAINS_BASIS
 fn step_108() -> Unit raise {
-  let t863 = @meson.asm_meson_tac(@list.List([matroid_bases_finite()]))
+  let t863 = @meson.asm_meson_tac(@list.List([thm_store.get("MATROID_BASES_FINITE")]))
   let t862 = @tactics.rule_assum_tac(
-    @simp.rewrite_rule(@list.List([matroid_finite_dimensional_basis()])),
+    @simp.rewrite_rule(@list.List([thm_store.get("MATROID_FINITE_DIMENSIONAL_BASIS")])),
   )
-  let t859 = @drule.match_mp(matroid_spanning_contains_basis())
+  let t859 = @drule.match_mp(thm_store.get("MATROID_SPANNING_CONTAINS_BASIS"))
   let t861 = @tactics.first_assum(fn(
     x860 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -7897,19 +7231,13 @@ fn step_108() -> Unit raise {
 }
 
 ///|
-/// `MATROID_FINITE_DIMENSIONAL_CONTAINS_BASIS`
-pub fn matroid_finite_dimensional_contains_basis() -> @kernel.Thm {
-  thm_store.get("MATROID_FINITE_DIMENSIONAL_CONTAINS_BASIS")
-}
-
-///|
 /// MATROID_FINITE_DIMENSIONAL_ANY
 fn step_109() -> Unit raise {
   let t865 = @meson.meson_tac(
     @list.List([
-      matroid_finite_dimensional_basis(),
-      matroid_bases_finite(),
-      matroid_basis_exists(),
+      thm_store.get("MATROID_FINITE_DIMENSIONAL_BASIS"),
+      thm_store.get("MATROID_BASES_FINITE"),
+      thm_store.get("MATROID_BASIS_EXISTS"),
     ]),
   )
   thm_store.set("MATROID_FINITE_DIMENSIONAL_ANY",
@@ -7921,47 +7249,23 @@ fn step_109() -> Unit raise {
 }
 
 ///|
-/// `MATROID_FINITE_DIMENSIONAL_ANY`
-pub fn matroid_finite_dimensional_any() -> @kernel.Thm {
-  thm_store.get("MATROID_FINITE_DIMENSIONAL_ANY")
-}
-
-///|
-/// `MATROID_FINITE_DIM`
-pub fn matroid_finite_dim_v1() -> @kernel.Thm {
-  thm_store.get("MATROID_FINITE_DIM")
-}
-
-///|
-/// `MATROID_FINITE_DIM_SUBSET`
-pub fn matroid_finite_dim_subset() -> @kernel.Thm {
-  thm_store.get("MATROID_FINITE_DIM_SUBSET")
-}
-
-///|
-/// `MATROID_FINITE_DIM_BASIS`
-pub fn matroid_finite_dim_basis() -> @kernel.Thm {
-  thm_store.get("MATROID_FINITE_DIM_BASIS")
-}
-
-///|
 /// MATROID_FINITE_DIM, MATROID_FINITE_DIM_SUBSET, MATROID_FINITE_DIM_BASIS
 fn step_110() -> Unit raise {
   let t892 = @tactics.asm_tac(@sets.set_tac)(
-    @list.List([matroid_span_subset(), matroid_span_superset()]),
+    @list.List([thm_store.get("MATROID_SPAN_SUBSET"), thm_store.get("MATROID_SPAN_SUPERSET")]),
   )
   let t889 = @term_syntax.parse_term("(c : (A) -> Bool)")
   let t890 = @term_syntax.parse_term("(b : (A) -> Bool)")
   let t891 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(m : Matroid[A])"), t890, t889]),
-      matroid_independent_card_le_span_finite(),
+      thm_store.get("MATROID_INDEPENDENT_CARD_LE_SPAN_FINITE"),
     ),
   )
   let t888 = @simp.asm_rewrite_tac(@list.List([]))
   let t887 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t886 = @tactics.match_mp_tac(@theorems.mono_exists())
-  let t883 = @drule.match_mp(matroid_subset_contains_basis())
+  let t886 = @tactics.match_mp_tac(@theorems.thm("MONO_EXISTS"))
+  let t883 = @drule.match_mp(thm_store.get("MATROID_SUBSET_CONTAINS_BASIS"))
   let t885 = @tactics.first_assum(fn(
     x884 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -8031,7 +7335,7 @@ fn step_110() -> Unit raise {
     })(t883(x884))
   })
   let t879 = @list.List([
-    @tactics.asm_tac(@sets.set_tac)(@list.List([matroid_span_subset()])),
+    @tactics.asm_tac(@sets.set_tac)(@list.List([thm_store.get("MATROID_SPAN_SUBSET")])),
     @tactics.disch_tac,
   ])
   let t878 = @tactics.match_mp_tac(
@@ -8043,41 +7347,41 @@ fn step_110() -> Unit raise {
     ),
   )
   let t876 = @meson.meson_tac(
-    @list.List([subset_matroid_span(), matroid_span_subset(), @sets.subset()]),
+    @list.List([thm_store.get("SUBSET_MATROID_SPAN"), thm_store.get("MATROID_SPAN_SUBSET"), @sets.thm("SUBSET")]),
   )
   let t874 = @meson.meson_tac(
     @list.List([
-      matroid_span_minimal(),
-      matroid_span_superset(),
-      @sets.subset_trans(),
+      thm_store.get("MATROID_SPAN_MINIMAL"),
+      thm_store.get("MATROID_SPAN_SUPERSET"),
+      @sets.thm("SUBSET_TRANS"),
     ]),
   )
   let t877 = @list.List([
     @tactics.then_tac(
-      @simp.rewrite_tac(@list.List([@equal.gsym(@sets.subset_antisym_eq())])),
+      @simp.rewrite_tac(@list.List([@equal.gsym(@sets.thm("SUBSET_ANTISYM_EQ"))])),
       t874,
     ),
     t876,
     t875,
   ])
   let t873 = @tactics.repeat_tac(@tactics.conj_tac)
-  let t872 = @simp.rewrite_tac(@list.List([@class.not_imp()]))
+  let t872 = @simp.rewrite_tac(@list.List([@class.thm("NOT_IMP")]))
   let t871 = @simp.simp_tac(
     @list.List([
-      matroid_finite_dimensional(),
-      submatroid_subset(),
-      matroid_spanning_submatroid(),
+      thm_store.get("matroid_finite_dimensional"),
+      thm_store.get("SUBMATROID_SUBSET"),
+      thm_store.get("MATROID_SPANNING_SUBMATROID"),
     ]),
   )
   let t870 = @simp.rewrite_tac(
     @list.List([
       @simp.once_rewrite_rule(
         @list.List([@class.taut(@term_syntax.parse_term("((p : Bool) && (q : Bool)) == !(p → !q)"))]),
-      )(matroid_finite_dim()),
+      )(thm_store.get("matroid_finite_dim")),
     ]),
   )
   let t869 = @list.List([
-    @tactics.asm_tac(@sets.set_tac)(@list.List([matroid_span_superset()])),
+    @tactics.asm_tac(@sets.set_tac)(@list.List([thm_store.get("MATROID_SPAN_SUPERSET")])),
     @tactics.all_tac,
   ])
   let t868 = @tactics.match_mp_tac(
@@ -8105,7 +7409,7 @@ fn step_110() -> Unit raise {
                                   @tactics.then_tac(
                                     @tactics.then_tac(
                                       @simp.rewrite_tac(
-                                        @list.List([@theorems.and_forall_thm()]),
+                                        @list.List([@theorems.thm("AND_FORALL_THM")]),
                                       ),
                                       t867,
                                     ),
@@ -8199,9 +7503,9 @@ fn step_111() -> Unit raise {
   let t896 = @tactics.then_tac(
     @simp.rewrite_tac(
       @list.List([
-        matroid_finite_dimensional(),
-        matroid_spanning(),
-        matroid_finite_dim_v1(),
+        thm_store.get("matroid_finite_dimensional"),
+        thm_store.get("matroid_spanning"),
+        thm_store.get("MATROID_FINITE_DIM"),
       ]),
     ),
     t895,
@@ -8215,17 +7519,11 @@ fn step_111() -> Unit raise {
 }
 
 ///|
-/// `MATROID_FINITE_DIMENSIONAL_DIM`
-pub fn matroid_finite_dimensional_dim() -> @kernel.Thm {
-  thm_store.get("MATROID_FINITE_DIMENSIONAL_DIM")
-}
-
-///|
 /// FINITE_IMP_MATROID_FINITE_DIM
 fn step_112() -> Unit raise {
-  let t897 = @meson.meson_tac(@list.List([matroid_span_superset()]))
+  let t897 = @meson.meson_tac(@list.List([thm_store.get("MATROID_SPAN_SUPERSET")]))
   let t898 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([matroid_finite_dim_v1()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("MATROID_FINITE_DIM")])),
     t897,
   )
   thm_store.set("FINITE_IMP_MATROID_FINITE_DIM",
@@ -8237,16 +7535,10 @@ fn step_112() -> Unit raise {
 }
 
 ///|
-/// `FINITE_IMP_MATROID_FINITE_DIM`
-pub fn finite_imp_matroid_finite_dim() -> @kernel.Thm {
-  thm_store.get("FINITE_IMP_MATROID_FINITE_DIM")
-}
-
-///|
 /// MATROID_FINITE_DIM_FINITE
 fn step_113() -> Unit raise {
   let t899 = @meson.meson_tac(
-    @list.List([matroid_finite_dim(), finite_imp_matroid_finite_dim()]),
+    @list.List([thm_store.get("matroid_finite_dim"), thm_store.get("FINITE_IMP_MATROID_FINITE_DIM")]),
   )
   thm_store.set("MATROID_FINITE_DIM_FINITE",
     @tactics.prove(
@@ -8257,19 +7549,13 @@ fn step_113() -> Unit raise {
 }
 
 ///|
-/// `MATROID_FINITE_DIM_FINITE`
-pub fn matroid_finite_dim_finite() -> @kernel.Thm {
-  thm_store.get("MATROID_FINITE_DIM_FINITE")
-}
-
-///|
 /// MATROID_FINITE_DIM_EMPTY
 fn step_114() -> Unit raise {
   let t900 = @simp.simp_tac(
     @list.List([
-      finite_imp_matroid_finite_dim(),
-      @sets.empty_subset(),
-      @sets.finite_empty(),
+      thm_store.get("FINITE_IMP_MATROID_FINITE_DIM"),
+      @sets.thm("EMPTY_SUBSET"),
+      @sets.thm("FINITE_EMPTY"),
     ]),
   )
   thm_store.set("MATROID_FINITE_DIM_EMPTY",
@@ -8281,17 +7567,11 @@ fn step_114() -> Unit raise {
 }
 
 ///|
-/// `MATROID_FINITE_DIM_EMPTY`
-pub fn matroid_finite_dim_empty() -> @kernel.Thm {
-  thm_store.get("MATROID_FINITE_DIM_EMPTY")
-}
-
-///|
 /// MATROID_FINITE_DIM_MONO
 fn step_115() -> Unit raise {
   let t901 = @sets.set_tac(@list.List([]))
   let t902 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([matroid_finite_dim_v1()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("MATROID_FINITE_DIM")])),
     t901,
   )
   thm_store.set("MATROID_FINITE_DIM_MONO",
@@ -8303,24 +7583,18 @@ fn step_115() -> Unit raise {
 }
 
 ///|
-/// `MATROID_FINITE_DIM_MONO`
-pub fn matroid_finite_dim_mono() -> @kernel.Thm {
-  thm_store.get("MATROID_FINITE_DIM_MONO")
-}
-
-///|
 /// MATROID_FINITE_DIM_UNION
 fn step_116() -> Unit raise {
   let t909 = @meson.asm_meson_tac(
     @list.List([
-      matroid_span_mono(),
-      @sets.union_subset(),
-      @sets.subset_trans(),
-      @sets.subset_union(),
+      thm_store.get("MATROID_SPAN_MONO"),
+      @sets.thm("UNION_SUBSET"),
+      @sets.thm("SUBSET_TRANS"),
+      @sets.thm("SUBSET_UNION"),
     ]),
   )
   let t908 = @simp.asm_rewrite_tac(
-    @list.List([@sets.union_subset(), @sets.finite_union()]),
+    @list.List([@sets.thm("UNION_SUBSET"), @sets.thm("FINITE_UNION")]),
   )
   let t907 = @tactics.exists_tac(@term_syntax.parse_term("UNION((b : (A) -> Bool), (c : (A) -> Bool))"))
   let t905 = @tactics.x_choose_then(@term_syntax.parse_term("(c : (A) -> Bool)"))(
@@ -8334,10 +7608,10 @@ fn step_116() -> Unit raise {
       t905,
     ),
   )
-  let t903 = @simp.rewrite_tac(@list.List([matroid_finite_dim_v1()]))
+  let t903 = @simp.rewrite_tac(@list.List([thm_store.get("MATROID_FINITE_DIM")]))
   let t904 = @list.List([
     @meson.meson_tac(
-      @list.List([matroid_finite_dim_mono(), @sets.subset_union()]),
+      @list.List([thm_store.get("MATROID_FINITE_DIM_MONO"), @sets.thm("SUBSET_UNION")]),
     ),
     t903,
   ])
@@ -8372,20 +7646,14 @@ fn step_116() -> Unit raise {
 }
 
 ///|
-/// `MATROID_FINITE_DIM_UNION`
-pub fn matroid_finite_dim_union() -> @kernel.Thm {
-  thm_store.get("MATROID_FINITE_DIM_UNION")
-}
-
-///|
 /// MATROID_FINITE_DIM_INSERT
 fn step_117() -> Unit raise {
   let t912 = @simp.simp_tac(
     @list.List([
-      matroid_finite_dim_union(),
-      matroid_finite_dim_finite(),
-      @sets.finite_sing(),
-      @sets.sing_subset(),
+      thm_store.get("MATROID_FINITE_DIM_UNION"),
+      thm_store.get("MATROID_FINITE_DIM_FINITE"),
+      @sets.thm("FINITE_SING"),
+      @sets.thm("SING_SUBSET"),
     ]),
   )
   let t911 = @simp.once_rewrite_tac(
@@ -8404,16 +7672,10 @@ fn step_117() -> Unit raise {
 }
 
 ///|
-/// `MATROID_FINITE_DIM_INSERT`
-pub fn matroid_finite_dim_insert() -> @kernel.Thm {
-  thm_store.get("MATROID_FINITE_DIM_INSERT")
-}
-
-///|
 /// MATROID_DIMENSION_ALT
 fn step_118() -> Unit raise {
   let t916 = @meson.meson_tac(
-    @list.List([matroid_bases_size(), matroid_basis_exists()]),
+    @list.List([thm_store.get("MATROID_BASES_SIZE"), thm_store.get("MATROID_BASIS_EXISTS")]),
   )
   let t915 = @simp.gen_rewrite_tac(
     fn(
@@ -8421,14 +7683,14 @@ fn step_118() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x914
     },
-    @list.List([@class.fun_eq_thm()]),
+    @list.List([@class.thm("FUN_EQ_THM")]),
   )
   let t917 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.then_tac(
           @tactics.gen_tac,
-          @simp.rewrite_tac(@list.List([matroid_dimension()])),
+          @simp.rewrite_tac(@list.List([thm_store.get("matroid_dimension")])),
         ),
         @tactics.ap_term_tac,
       ),
@@ -8445,22 +7707,16 @@ fn step_118() -> Unit raise {
 }
 
 ///|
-/// `MATROID_DIMENSION_ALT`
-pub fn matroid_dimension_alt() -> @kernel.Thm {
-  thm_store.get("MATROID_DIMENSION_ALT")
-}
-
-///|
 /// MATROID_DIM_BASIS
 fn step_119() -> Unit raise {
   let t928 = @meson.asm_meson_tac(
     @list.List([
-      matroid_eq_spans_size(),
-      matroid_span_superset(),
-      @sets.subset_trans(),
+      thm_store.get("MATROID_EQ_SPANS_SIZE"),
+      thm_store.get("MATROID_SPAN_SUPERSET"),
+      @sets.thm("SUBSET_TRANS"),
     ]),
   )
-  let t925 = @drule.match_mp(matroid_subset_contains_basis())
+  let t925 = @drule.match_mp(thm_store.get("MATROID_SUBSET_CONTAINS_BASIS"))
   let t927 = @tactics.first_assum(fn(
     x926 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -8535,10 +7791,10 @@ fn step_119() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x920
     },
-    @list.List([@class.fun_eq_thm()]),
+    @list.List([@class.thm("FUN_EQ_THM")]),
   )
   let t919 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t918 = @simp.simp_tac(@list.List([matroid_basis_submatroid()]))
+  let t918 = @simp.simp_tac(@list.List([thm_store.get("MATROID_BASIS_SUBMATROID")]))
   let t929 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -8546,7 +7802,7 @@ fn step_119() -> Unit raise {
           @tactics.then_tac(
             @tactics.then_tac(
               @simp.rewrite_tac(
-                @list.List([matroid_dim(), matroid_dimension_alt()]),
+                @list.List([thm_store.get("matroid_dim"), thm_store.get("MATROID_DIMENSION_ALT")]),
               ),
               t918,
             ),
@@ -8569,22 +7825,16 @@ fn step_119() -> Unit raise {
 }
 
 ///|
-/// `MATROID_DIM_BASIS`
-pub fn matroid_dim_basis() -> @kernel.Thm {
-  thm_store.get("MATROID_DIM_BASIS")
-}
-
-///|
 /// MATROID_DIM_ALT
 fn step_120() -> Unit raise {
   let t932 = @meson.asm_meson_tac(
-    @list.List([matroid_span_eq(), matroid_span_minimal(), @sets.subset_trans()]),
+    @list.List([thm_store.get("MATROID_SPAN_EQ"), thm_store.get("MATROID_SPAN_MINIMAL"), @sets.thm("SUBSET_TRANS")]),
   )
   let t931 = @tactics.replicate_tac(
     2,
     @tactics.then_tac(@tactics.ap_term_tac, @tactics.abs_tac),
   )
-  let t930 = @simp.asm_simp_tac(@list.List([matroid_dim_basis()]))
+  let t930 = @simp.asm_simp_tac(@list.List([thm_store.get("MATROID_DIM_BASIS")]))
   let t933 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t930),
@@ -8601,19 +7851,13 @@ fn step_120() -> Unit raise {
 }
 
 ///|
-/// `MATROID_DIM_ALT`
-pub fn matroid_dim_alt() -> @kernel.Thm {
-  thm_store.get("MATROID_DIM_ALT")
-}
-
-///|
 /// MATROID_DIMENSION_UNIQUE
 fn step_121() -> Unit raise {
   let t934 = @meson.meson_tac(
-    @list.List([matroid_bases_size(), @sets.has_size()]),
+    @list.List([thm_store.get("MATROID_BASES_SIZE"), @sets.thm("HAS_SIZE")]),
   )
   let t935 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([matroid_dimension()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("matroid_dimension")])),
     t934,
   )
   thm_store.set("MATROID_DIMENSION_UNIQUE",
@@ -8625,16 +7869,10 @@ fn step_121() -> Unit raise {
 }
 
 ///|
-/// `MATROID_DIMENSION_UNIQUE`
-pub fn matroid_dimension_unique() -> @kernel.Thm {
-  thm_store.get("MATROID_DIMENSION_UNIQUE")
-}
-
-///|
 /// MATROID_DIMENSION_EQ_CARD
 fn step_122() -> Unit raise {
   let t936 = @meson.meson_tac(
-    @list.List([matroid_dimension_unique(), @sets.has_size()]),
+    @list.List([thm_store.get("MATROID_DIMENSION_UNIQUE"), @sets.thm("HAS_SIZE")]),
   )
   thm_store.set("MATROID_DIMENSION_EQ_CARD",
     @tactics.prove(
@@ -8645,19 +7883,13 @@ fn step_122() -> Unit raise {
 }
 
 ///|
-/// `MATROID_DIMENSION_EQ_CARD`
-pub fn matroid_dimension_eq_card() -> @kernel.Thm {
-  thm_store.get("MATROID_DIMENSION_EQ_CARD")
-}
-
-///|
 /// MATROID_DIM_UNIQUE_ALT
 fn step_123() -> Unit raise {
-  let t946 = @meson.asm_meson_tac(@list.List([matroid_span_superset()]))
-  let t944 = @simp.asm_simp_tac(@list.List([matroid_basis_submatroid()]))
+  let t946 = @meson.asm_meson_tac(@list.List([thm_store.get("MATROID_SPAN_SUPERSET")]))
+  let t944 = @simp.asm_simp_tac(@list.List([thm_store.get("MATROID_BASIS_SUBMATROID")]))
   let t945 = @list.List([
     @meson.asm_meson_tac(
-      @list.List([matroid_span_subset(), @sets.subset_trans()]),
+      @list.List([thm_store.get("MATROID_SPAN_SUBSET"), @sets.thm("SUBSET_TRANS")]),
     ),
     t944,
   ])
@@ -8711,8 +7943,8 @@ fn step_123() -> Unit raise {
     },
   )
   let t939 = @tactics.exists_tac(@term_syntax.parse_term("(b : (A) -> Bool)"))
-  let t938 = @tactics.match_mp_tac(matroid_dimension_unique())
-  let t937 = @simp.rewrite_tac(@list.List([matroid_dim()]))
+  let t938 = @tactics.match_mp_tac(thm_store.get("MATROID_DIMENSION_UNIQUE"))
+  let t937 = @simp.rewrite_tac(@list.List([thm_store.get("matroid_dim")]))
   let t947 = @tactics.then_tac(
     @tactics.thenl(
       @tactics.then_tac(
@@ -8738,18 +7970,12 @@ fn step_123() -> Unit raise {
 }
 
 ///|
-/// `MATROID_DIM_UNIQUE_ALT`
-pub fn matroid_dim_unique_alt() -> @kernel.Thm {
-  thm_store.get("MATROID_DIM_UNIQUE_ALT")
-}
-
-///|
 /// MATROID_DIM_UNIQUE
 fn step_124() -> Unit raise {
   let t957 = @meson.asm_meson_tac(
-    @list.List([matroid_span_eq(), matroid_span_subset(), @sets.subset_trans()]),
+    @list.List([thm_store.get("MATROID_SPAN_EQ"), thm_store.get("MATROID_SPAN_SUBSET"), @sets.thm("SUBSET_TRANS")]),
   )
-  let t954 = @drule.match_mp(matroid_independent_imp_subset())
+  let t954 = @drule.match_mp(thm_store.get("MATROID_INDEPENDENT_IMP_SUBSET"))
   let t956 = @tactics.first_assum(fn(
     x955 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -8820,7 +8046,7 @@ fn step_124() -> Unit raise {
   })
   let t950 = @simp.asm_rewrite_tac(@list.List([]))
   let t949 = @tactics.exists_tac(@term_syntax.parse_term("(b : (A) -> Bool)"))
-  let t948 = @tactics.match_mp_tac(matroid_dim_unique_alt())
+  let t948 = @tactics.match_mp_tac(thm_store.get("MATROID_DIM_UNIQUE_ALT"))
   let t958 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -8843,15 +8069,9 @@ fn step_124() -> Unit raise {
 }
 
 ///|
-/// `MATROID_DIM_UNIQUE`
-pub fn matroid_dim_unique() -> @kernel.Thm {
-  thm_store.get("MATROID_DIM_UNIQUE")
-}
-
-///|
 /// MATROID_SPAN_DIM_EQ
 fn step_125() -> Unit raise {
-  let t959 = @meson.meson_tac(@list.List([matroid_dim_span()]))
+  let t959 = @meson.meson_tac(@list.List([thm_store.get("MATROID_DIM_SPAN")]))
   thm_store.set("MATROID_SPAN_DIM_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Matroid[A], ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, SUBSET(s, matroid_set(m)) && SUBSET(t, matroid_set(m)) && matroid_span(m, s) == matroid_span(m, t) → matroid_dim(m, s) == matroid_dim(m, t)"),
@@ -8861,16 +8081,10 @@ fn step_125() -> Unit raise {
 }
 
 ///|
-/// `MATROID_SPAN_DIM_EQ`
-pub fn matroid_span_dim_eq() -> @kernel.Thm {
-  thm_store.get("MATROID_SPAN_DIM_EQ")
-}
-
-///|
 /// MATROID_SPAN_INSERT_REFL
 fn step_126() -> Unit raise {
   let t960 = @meson.meson_tac(
-    @list.List([matroid_span_insert_eq(), matroid_span_subset(), @sets.subset()]),
+    @list.List([thm_store.get("MATROID_SPAN_INSERT_EQ"), thm_store.get("MATROID_SPAN_SUBSET"), @sets.thm("SUBSET")]),
   )
   thm_store.set("MATROID_SPAN_INSERT_REFL",
     @tactics.prove(
@@ -8881,20 +8095,14 @@ fn step_126() -> Unit raise {
 }
 
 ///|
-/// `MATROID_SPAN_INSERT_REFL`
-pub fn matroid_span_insert_refl() -> @kernel.Thm {
-  thm_store.get("MATROID_SPAN_INSERT_REFL")
-}
-
-///|
 /// MATROID_BASIS_EXISTS_DIMENSION
 fn step_127() -> Unit raise {
   let t961 = @meson.meson_tac(
-    @list.List([matroid_dimension_unique(), @sets.has_size()]),
+    @list.List([thm_store.get("MATROID_DIMENSION_UNIQUE"), @sets.thm("HAS_SIZE")]),
   )
   let t962 = @tactics.then_tac(
     @simp.rewrite_tac(
-      @list.List([matroid_finite_dimensional_basis(), @sets.has_size()]),
+      @list.List([thm_store.get("MATROID_FINITE_DIMENSIONAL_BASIS"), @sets.thm("HAS_SIZE")]),
     ),
     t961,
   )
@@ -8907,23 +8115,17 @@ fn step_127() -> Unit raise {
 }
 
 ///|
-/// `MATROID_BASIS_EXISTS_DIMENSION`
-pub fn matroid_basis_exists_dimension() -> @kernel.Thm {
-  thm_store.get("MATROID_BASIS_EXISTS_DIMENSION")
-}
-
-///|
 /// MATROID_BASIS_EXISTS_DIM
 fn step_128() -> Unit raise {
-  let t967 = @meson.meson_tac(@list.List([matroid_dim()]))
+  let t967 = @meson.meson_tac(@list.List([thm_store.get("matroid_dim")]))
   let t966 = @simp.asm_simp_tac(
-    @list.List([matroid_basis_exists_dimension(), matroid_basis_submatroid()]),
+    @list.List([thm_store.get("MATROID_BASIS_EXISTS_DIMENSION"), thm_store.get("MATROID_BASIS_SUBMATROID")]),
   )
   let t965 = @simp.asm_rewrite_tac(@list.List([]))
   let t964 = @class.asm_cases_tac(
     @term_syntax.parse_term("SUBSET((s : (A) -> Bool), matroid_set((m : Matroid[A])))"),
   )
-  let t963 = @simp.rewrite_tac(@list.List([matroid_finite_dim()]))
+  let t963 = @simp.rewrite_tac(@list.List([thm_store.get("matroid_finite_dim")]))
   let t968 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -8946,23 +8148,17 @@ fn step_128() -> Unit raise {
 }
 
 ///|
-/// `MATROID_BASIS_EXISTS_DIM`
-pub fn matroid_basis_exists_dim() -> @kernel.Thm {
-  thm_store.get("MATROID_BASIS_EXISTS_DIM")
-}
-
-///|
 /// MATROID_CONTAINS_BASIS_DIM
 fn step_129() -> Unit raise {
   let t972 = @meson.asm_meson_tac(
-    @list.List([matroid_dim_unique_alt(), @sets.has_size(), @sets.subset()]),
+    @list.List([thm_store.get("MATROID_DIM_UNIQUE_ALT"), @sets.thm("HAS_SIZE"), @sets.thm("SUBSET")]),
   )
   let t971 = @simp.asm_rewrite_tac(@list.List([]))
   let t970 = @class.asm_cases_tac(
     @term_syntax.parse_term("SUBSET((s : (A) -> Bool), matroid_set((m : Matroid[A])))"),
   )
   let t969 = @simp.rewrite_tac(
-    @list.List([matroid_finite_dim_basis(), @sets.has_size()]),
+    @list.List([thm_store.get("MATROID_FINITE_DIM_BASIS"), @sets.thm("HAS_SIZE")]),
   )
   let t973 = @tactics.then_tac(
     @tactics.then_tac(
@@ -8983,16 +8179,10 @@ fn step_129() -> Unit raise {
 }
 
 ///|
-/// `MATROID_CONTAINS_BASIS_DIM`
-pub fn matroid_contains_basis_dim() -> @kernel.Thm {
-  thm_store.get("MATROID_CONTAINS_BASIS_DIM")
-}
-
-///|
 /// MATROID_DIM_EQ_CARD_GEN
 fn step_130() -> Unit raise {
   let t974 = @meson.meson_tac(
-    @list.List([matroid_dim_unique(), @sets.has_size()]),
+    @list.List([thm_store.get("MATROID_DIM_UNIQUE"), @sets.thm("HAS_SIZE")]),
   )
   thm_store.set("MATROID_DIM_EQ_CARD_GEN",
     @tactics.prove(
@@ -9003,20 +8193,14 @@ fn step_130() -> Unit raise {
 }
 
 ///|
-/// `MATROID_DIM_EQ_CARD_GEN`
-pub fn matroid_dim_eq_card_gen() -> @kernel.Thm {
-  thm_store.get("MATROID_DIM_EQ_CARD_GEN")
-}
-
-///|
 /// MATROID_DIM_EQ_CARD
 fn step_131() -> Unit raise {
   let t975 = @meson.meson_tac(
     @list.List([
-      matroid_dim_eq_card_gen(),
-      matroid_independent_imp_subset(),
-      @sets.subset_refl(),
-      matroid_span_superset(),
+      thm_store.get("MATROID_DIM_EQ_CARD_GEN"),
+      thm_store.get("MATROID_INDEPENDENT_IMP_SUBSET"),
+      @sets.thm("SUBSET_REFL"),
+      thm_store.get("MATROID_SPAN_SUPERSET"),
     ]),
   )
   thm_store.set("MATROID_DIM_EQ_CARD",
@@ -9028,35 +8212,29 @@ fn step_131() -> Unit raise {
 }
 
 ///|
-/// `MATROID_DIM_EQ_CARD`
-pub fn matroid_dim_eq_card() -> @kernel.Thm {
-  thm_store.get("MATROID_DIM_EQ_CARD")
-}
-
-///|
 /// MATROID_DIMENSION_LE
 fn step_132() -> Unit raise {
   let t991 = @meson.asm_meson_tac(
-    @list.List([@sets.finite_subset(), @sets.subset_trans()]),
+    @list.List([@sets.thm("FINITE_SUBSET"), @sets.thm("SUBSET_TRANS")]),
   )
-  let t990 = @simp.asm_rewrite_tac(@list.List([matroid_spanning_alt()]))
+  let t990 = @simp.asm_rewrite_tac(@list.List([thm_store.get("MATROID_SPANNING_ALT")]))
   let t989 = @simp.asm_rewrite_tac(
-    @list.List([matroid_basis(), @sets.has_size()]),
+    @list.List([thm_store.get("matroid_basis"), @sets.thm("HAS_SIZE")]),
   )
   let t988 = @tactics.exists_tac(@term_syntax.parse_term("(c : (A) -> Bool)"))
-  let t987 = @tactics.match_mp_tac(matroid_dimension_unique())
+  let t987 = @tactics.match_mp_tac(thm_store.get("MATROID_DIMENSION_UNIQUE"))
   let t985 = @meson.asm_meson_tac(
-    @list.List([@sets.card_subset(), @arith.le_trans()]),
+    @list.List([@sets.thm("CARD_SUBSET"), @arith.thm("LE_TRANS")]),
   )
-  let t986 = @list.List([@tactics.match_mp_tac(@arith.eq_imp_le()), t985])
+  let t986 = @list.List([@tactics.match_mp_tac(@arith.thm("EQ_IMP_LE")), t985])
   let t983 = @term_syntax.parse_term("CARD((c : (A) -> Bool))")
-  let t984 = @tactics.trans_tac(@arith.le_trans())(t983)
+  let t984 = @tactics.trans_tac(@arith.thm("LE_TRANS"))(t983)
   let t982 = @tactics.disch_then(
     @tactics.x_choose_then(@term_syntax.parse_term("(c : (A) -> Bool)"))(
       @tactics.strip_assume_tac,
     ),
   )
-  let t979 = @drule.match_mp(matroid_subset_contains_basis())
+  let t979 = @drule.match_mp(thm_store.get("MATROID_SUBSET_CONTAINS_BASIS"))
   let t981 = @tactics.first_assum(fn(
     x980 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -9165,16 +8343,10 @@ fn step_132() -> Unit raise {
 }
 
 ///|
-/// `MATROID_DIMENSION_LE`
-pub fn matroid_dimension_le() -> @kernel.Thm {
-  thm_store.get("MATROID_DIMENSION_LE")
-}
-
-///|
 /// MATROID_DIMENSION_FINITE_LE
 fn step_133() -> Unit raise {
   let t993 = @meson.meson_tac(
-    @list.List([matroid_dimension_le(), matroid_finite_dimensional_v1()]),
+    @list.List([thm_store.get("MATROID_DIMENSION_LE"), thm_store.get("MATROID_FINITE_DIMENSIONAL")]),
   )
   thm_store.set("MATROID_DIMENSION_FINITE_LE",
     @tactics.prove(
@@ -9185,21 +8357,15 @@ fn step_133() -> Unit raise {
 }
 
 ///|
-/// `MATROID_DIMENSION_FINITE_LE`
-pub fn matroid_dimension_finite_le() -> @kernel.Thm {
-  thm_store.get("MATROID_DIMENSION_FINITE_LE")
-}
-
-///|
 /// MATROID_DIM_LE
 fn step_134() -> Unit raise {
-  let t1013 = @simp.asm_simp_tac(@list.List([matroid_span_superset()]))
+  let t1013 = @simp.asm_simp_tac(@list.List([thm_store.get("MATROID_SPAN_SUPERSET")]))
   let t1010 = @term_syntax.parse_term("(c : (A) -> Bool)")
   let t1011 = @term_syntax.parse_term("(s : (A) -> Bool)")
   let t1012 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(m : Matroid[A])"), t1011, t1010]),
-      matroid_dim_eq_card_gen(),
+      thm_store.get("MATROID_DIM_EQ_CARD_GEN"),
     ),
   )
   let t1009 = @list.List([
@@ -9211,7 +8377,7 @@ fn step_134() -> Unit raise {
   let t1008 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(m : Matroid[A])"), t1007, t1006]),
-      matroid_independent_card_le_span_finite(),
+      thm_store.get("MATROID_INDEPENDENT_CARD_LE_SPAN_FINITE"),
     ),
   )
   let t1005 = @tactics.disch_then(
@@ -9219,7 +8385,7 @@ fn step_134() -> Unit raise {
       @tactics.strip_assume_tac,
     ),
   )
-  let t1001 = @drule.match_mp(matroid_subset_contains_basis())
+  let t1001 = @drule.match_mp(thm_store.get("MATROID_SUBSET_CONTAINS_BASIS"))
   let t1003 = @tactics.first_assum(fn(
     x1002 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -9290,7 +8456,7 @@ fn step_134() -> Unit raise {
   })
   let t1004 = @list.List([
     @meson.asm_meson_tac(
-      @list.List([matroid_span_subset(), @sets.subset_trans()]),
+      @list.List([thm_store.get("MATROID_SPAN_SUBSET"), @sets.thm("SUBSET_TRANS")]),
     ),
     t1003,
   ])
@@ -9380,16 +8546,10 @@ fn step_134() -> Unit raise {
 }
 
 ///|
-/// `MATROID_DIM_LE`
-pub fn matroid_dim_le() -> @kernel.Thm {
-  thm_store.get("MATROID_DIM_LE")
-}
-
-///|
 /// MATROID_DIM_FINITE_LE
 fn step_135() -> Unit raise {
   let t1015 = @meson.meson_tac(
-    @list.List([matroid_dim_le(), matroid_finite_dim_v1()]),
+    @list.List([thm_store.get("MATROID_DIM_LE"), thm_store.get("MATROID_FINITE_DIM")]),
   )
   thm_store.set("MATROID_DIM_FINITE_LE",
     @tactics.prove(
@@ -9400,16 +8560,10 @@ fn step_135() -> Unit raise {
 }
 
 ///|
-/// `MATROID_DIM_FINITE_LE`
-pub fn matroid_dim_finite_le() -> @kernel.Thm {
-  thm_store.get("MATROID_DIM_FINITE_LE")
-}
-
-///|
 /// MATROID_DIM_LE_CARD_GEN
 fn step_136() -> Unit raise {
   let t1016 = @meson.meson_tac(
-    @list.List([matroid_dim_le(), @arith.le_refl(), @sets.has_size()]),
+    @list.List([thm_store.get("MATROID_DIM_LE"), @arith.thm("LE_REFL"), @sets.thm("HAS_SIZE")]),
   )
   thm_store.set("MATROID_DIM_LE_CARD_GEN",
     @tactics.prove(
@@ -9420,16 +8574,10 @@ fn step_136() -> Unit raise {
 }
 
 ///|
-/// `MATROID_DIM_LE_CARD_GEN`
-pub fn matroid_dim_le_card_gen() -> @kernel.Thm {
-  thm_store.get("MATROID_DIM_LE_CARD_GEN")
-}
-
-///|
 /// MATROID_DIM_LE_CARD
 fn step_137() -> Unit raise {
   let t1017 = @meson.meson_tac(
-    @list.List([matroid_dim_le_card_gen(), matroid_span_superset()]),
+    @list.List([thm_store.get("MATROID_DIM_LE_CARD_GEN"), thm_store.get("MATROID_SPAN_SUPERSET")]),
   )
   thm_store.set("MATROID_DIM_LE_CARD",
     @tactics.prove(
@@ -9440,22 +8588,16 @@ fn step_137() -> Unit raise {
 }
 
 ///|
-/// `MATROID_DIM_LE_CARD`
-pub fn matroid_dim_le_card() -> @kernel.Thm {
-  thm_store.get("MATROID_DIM_LE_CARD")
-}
-
-///|
 /// MATROID_DIMENSION_GE_FINITE_CARD
 fn step_138() -> Unit raise {
   let t1018 = @meson.asm_meson_tac(
     @list.List([
-      matroid_independent_card_le_span_finite(),
-      matroid_basis(),
-      matroid_finite_dimensional_basis(),
-      matroid_spanning(),
-      matroid_independent_imp_subset(),
-      matroid_dimension_eq_card(),
+      thm_store.get("MATROID_INDEPENDENT_CARD_LE_SPAN_FINITE"),
+      thm_store.get("matroid_basis"),
+      thm_store.get("MATROID_FINITE_DIMENSIONAL_BASIS"),
+      thm_store.get("matroid_spanning"),
+      thm_store.get("MATROID_INDEPENDENT_IMP_SUBSET"),
+      thm_store.get("MATROID_DIMENSION_EQ_CARD"),
     ]),
   )
   thm_store.set("MATROID_DIMENSION_GE_FINITE_CARD",
@@ -9467,16 +8609,10 @@ fn step_138() -> Unit raise {
 }
 
 ///|
-/// `MATROID_DIMENSION_GE_FINITE_CARD`
-pub fn matroid_dimension_ge_finite_card() -> @kernel.Thm {
-  thm_store.get("MATROID_DIMENSION_GE_FINITE_CARD")
-}
-
-///|
 /// MATROID_DIMENSION_GE
 fn step_139() -> Unit raise {
   let t1019 = @meson.meson_tac(
-    @list.List([matroid_dimension_ge_finite_card(), @arith.le_trans()]),
+    @list.List([thm_store.get("MATROID_DIMENSION_GE_FINITE_CARD"), @arith.thm("LE_TRANS")]),
   )
   thm_store.set("MATROID_DIMENSION_GE",
     @tactics.prove(
@@ -9487,15 +8623,9 @@ fn step_139() -> Unit raise {
 }
 
 ///|
-/// `MATROID_DIMENSION_GE`
-pub fn matroid_dimension_ge() -> @kernel.Thm {
-  thm_store.get("MATROID_DIMENSION_GE")
-}
-
-///|
 /// MATROID_DIMENSION_GE_CARD
 fn step_140() -> Unit raise {
-  let t1020 = @meson.meson_tac(@list.List([matroid_dimension_ge_finite_card()]))
+  let t1020 = @meson.meson_tac(@list.List([thm_store.get("MATROID_DIMENSION_GE_FINITE_CARD")]))
   thm_store.set("MATROID_DIMENSION_GE_CARD",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Matroid[A], ∀ b : (A) -> Bool, matroid_finite_dimensional(m) && matroid_independent(m, b) → CARD(b) <= matroid_dimension(m)"),
@@ -9505,24 +8635,18 @@ fn step_140() -> Unit raise {
 }
 
 ///|
-/// `MATROID_DIMENSION_GE_CARD`
-pub fn matroid_dimension_ge_card() -> @kernel.Thm {
-  thm_store.get("MATROID_DIMENSION_GE_CARD")
-}
-
-///|
 /// MATROID_DIM_GE_FINITE_CARD
 fn step_141() -> Unit raise {
   let t1023 = @meson.asm_meson_tac(
     @list.List([
-      matroid_finite_dim(),
-      matroid_independent_submatroid(),
-      matroid_span_superset(),
-      @sets.subset_trans(),
+      thm_store.get("matroid_finite_dim"),
+      thm_store.get("MATROID_INDEPENDENT_SUBMATROID"),
+      thm_store.get("MATROID_SPAN_SUPERSET"),
+      @sets.thm("SUBSET_TRANS"),
     ]),
   )
-  let t1022 = @tactics.match_mp_tac(matroid_dimension_ge_finite_card())
-  let t1021 = @simp.rewrite_tac(@list.List([matroid_dim()]))
+  let t1022 = @tactics.match_mp_tac(thm_store.get("MATROID_DIMENSION_GE_FINITE_CARD"))
+  let t1021 = @simp.rewrite_tac(@list.List([thm_store.get("matroid_dim")]))
   let t1024 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -9545,16 +8669,10 @@ fn step_141() -> Unit raise {
 }
 
 ///|
-/// `MATROID_DIM_GE_FINITE_CARD`
-pub fn matroid_dim_ge_finite_card() -> @kernel.Thm {
-  thm_store.get("MATROID_DIM_GE_FINITE_CARD")
-}
-
-///|
 /// MATROID_DIM_GE
 fn step_142() -> Unit raise {
   let t1025 = @meson.meson_tac(
-    @list.List([matroid_dim_ge_finite_card(), @arith.le_trans()]),
+    @list.List([thm_store.get("MATROID_DIM_GE_FINITE_CARD"), @arith.thm("LE_TRANS")]),
   )
   thm_store.set("MATROID_DIM_GE",
     @tactics.prove(
@@ -9565,16 +8683,10 @@ fn step_142() -> Unit raise {
 }
 
 ///|
-/// `MATROID_DIM_GE`
-pub fn matroid_dim_ge() -> @kernel.Thm {
-  thm_store.get("MATROID_DIM_GE")
-}
-
-///|
 /// MATROID_DIM_GE_CARD_GEN
 fn step_143() -> Unit raise {
   let t1026 = @meson.meson_tac(
-    @list.List([matroid_dim_ge_finite_card(), @arith.le_trans()]),
+    @list.List([thm_store.get("MATROID_DIM_GE_FINITE_CARD"), @arith.thm("LE_TRANS")]),
   )
   thm_store.set("MATROID_DIM_GE_CARD_GEN",
     @tactics.prove(
@@ -9585,16 +8697,10 @@ fn step_143() -> Unit raise {
 }
 
 ///|
-/// `MATROID_DIM_GE_CARD_GEN`
-pub fn matroid_dim_ge_card_gen() -> @kernel.Thm {
-  thm_store.get("MATROID_DIM_GE_CARD_GEN")
-}
-
-///|
 /// MATROID_DIM_GE_CARD
 fn step_144() -> Unit raise {
   let t1027 = @meson.meson_tac(
-    @list.List([matroid_dim_ge_card_gen(), @sets.subset_refl()]),
+    @list.List([thm_store.get("MATROID_DIM_GE_CARD_GEN"), @sets.thm("SUBSET_REFL")]),
   )
   thm_store.set("MATROID_DIM_GE_CARD",
     @tactics.prove(
@@ -9605,16 +8711,10 @@ fn step_144() -> Unit raise {
 }
 
 ///|
-/// `MATROID_DIM_GE_CARD`
-pub fn matroid_dim_ge_card() -> @kernel.Thm {
-  thm_store.get("MATROID_DIM_GE_CARD")
-}
-
-///|
 /// FINITE_IMP_MATROID_FINITE_DIM_SPAN
 fn step_145() -> Unit raise {
   let t1028 = @meson.meson_tac(
-    @list.List([matroid_finite_dim_span(), finite_imp_matroid_finite_dim()]),
+    @list.List([thm_store.get("MATROID_FINITE_DIM_SPAN"), thm_store.get("FINITE_IMP_MATROID_FINITE_DIM")]),
   )
   thm_store.set("FINITE_IMP_MATROID_FINITE_DIM_SPAN",
     @tactics.prove(
@@ -9625,16 +8725,10 @@ fn step_145() -> Unit raise {
 }
 
 ///|
-/// `FINITE_IMP_MATROID_FINITE_DIM_SPAN`
-pub fn finite_imp_matroid_finite_dim_span() -> @kernel.Thm {
-  thm_store.get("FINITE_IMP_MATROID_FINITE_DIM_SPAN")
-}
-
-///|
 /// MATROID_INDEPENDENT_IMP_FINITE
 fn step_146() -> Unit raise {
   let t1029 = @meson.meson_tac(
-    @list.List([matroid_dim_ge_finite_card(), @sets.subset_refl()]),
+    @list.List([thm_store.get("MATROID_DIM_GE_FINITE_CARD"), @sets.thm("SUBSET_REFL")]),
   )
   thm_store.set("MATROID_INDEPENDENT_IMP_FINITE",
     @tactics.prove(
@@ -9645,35 +8739,17 @@ fn step_146() -> Unit raise {
 }
 
 ///|
-/// `MATROID_INDEPENDENT_IMP_FINITE`
-pub fn matroid_independent_imp_finite() -> @kernel.Thm {
-  thm_store.get("MATROID_INDEPENDENT_IMP_FINITE")
-}
-
-///|
-/// `MATROID_DIM_EQ_FINITE_CARD_EQ`
-pub fn matroid_dim_eq_finite_card_eq() -> @kernel.Thm {
-  thm_store.get("MATROID_DIM_EQ_FINITE_CARD_EQ")
-}
-
-///|
-/// `MATROID_DIM_GE_FINITE_CARD_EQ`
-pub fn matroid_dim_ge_finite_card_eq() -> @kernel.Thm {
-  thm_store.get("MATROID_DIM_GE_FINITE_CARD_EQ")
-}
-
-///|
 /// MATROID_DIM_EQ_FINITE_CARD_EQ, MATROID_DIM_GE_FINITE_CARD_EQ
 fn step_147() -> Unit raise {
   let t1046 = @meson.asm_meson_tac(
     @list.List([
-      matroid_span_superset(),
-      @sets.subset(),
-      @sets.psubset(),
-      @sets.finite_subset(),
-      @sets.card_psubset(),
-      @arith.not_lt(),
-      @arith.le_trans(),
+      thm_store.get("MATROID_SPAN_SUPERSET"),
+      @sets.thm("SUBSET"),
+      @sets.thm("PSUBSET"),
+      @sets.thm("FINITE_SUBSET"),
+      @sets.thm("CARD_PSUBSET"),
+      @arith.thm("NOT_LT"),
+      @arith.thm("LE_TRANS"),
     ]),
   )
   let t1043 = @term_syntax.parse_term("(t : (A) -> Bool)")
@@ -9681,7 +8757,7 @@ fn step_147() -> Unit raise {
   let t1045 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(m : Matroid[A])"), t1044, t1043]),
-      matroid_dim_le_card_gen(),
+      thm_store.get("MATROID_DIM_LE_CARD_GEN"),
     ),
   )
   let t1042 = @tactics.repeat_tac(@tactics.strip_tac)
@@ -9711,34 +8787,34 @@ fn step_147() -> Unit raise {
   })
   let t1038 = @simp.asm_simp_tac(
     @list.List([
-      matroid_basis_submatroid(),
-      matroid_spanning_submatroid(),
-      matroid_span_superset(),
+      thm_store.get("MATROID_BASIS_SUBMATROID"),
+      thm_store.get("MATROID_SPANNING_SUBMATROID"),
+      thm_store.get("MATROID_SPAN_SUPERSET"),
     ]),
   )
   let t1036 = @term_syntax.parse_term("(s : (A) -> Bool)")
   let t1037 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("submatroid((m : Matroid[A]), (s : (A) -> Bool))"), t1036]),
-      matroid_basis_eq_minimal_spanning(),
+      thm_store.get("MATROID_BASIS_EQ_MINIMAL_SPANNING"),
     ),
   )
   let t1034 = @tactics.then_tac(
     @tactics.strip_tac,
-    @simp.asm_simp_tac(@list.List([finite_imp_matroid_finite_dim()])),
+    @simp.asm_simp_tac(@list.List([thm_store.get("FINITE_IMP_MATROID_FINITE_DIM")])),
   )
   let t1035 = @list.List([
     @meson.meson_tac(
       @list.List([
-        matroid_finite_dim_imp_subset(),
-        matroid_independent_imp_finite(),
-        @sets.subset_refl(),
-        matroid_dim_eq_card(),
+        thm_store.get("MATROID_FINITE_DIM_IMP_SUBSET"),
+        thm_store.get("MATROID_INDEPENDENT_IMP_FINITE"),
+        @sets.thm("SUBSET_REFL"),
+        thm_store.get("MATROID_DIM_EQ_CARD"),
       ]),
     ),
     t1034,
   ])
-  let t1033 = @simp.simp_tac(@list.List([@arith.le_refl()]))
+  let t1033 = @simp.simp_tac(@list.List([@arith.thm("LE_REFL")]))
   let t1032 = @tactics.match_mp_tac(
     @class.taut(
       @term_syntax.parse_term("((p : Bool) → (q : Bool)) && ((r : Bool) → p) && (q → r) → p == r && q == r"),
@@ -9758,7 +8834,7 @@ fn step_147() -> Unit raise {
                       @tactics.then_tac(
                         @tactics.then_tac(
                           @simp.rewrite_tac(
-                            @list.List([@theorems.and_forall_thm()]),
+                            @list.List([@theorems.thm("AND_FORALL_THM")]),
                           ),
                           t1031,
                         ),
@@ -9825,11 +8901,11 @@ fn step_147() -> Unit raise {
 fn step_148() -> Unit raise {
   let t1050 = @simp.rewrite_tac(
     @list.List([
-      matroid_independent_empty(),
-      @sets.has_size(),
-      @sets.finite_rules(),
-      @sets.card_clauses(),
-      @sets.empty_subset(),
+      thm_store.get("MATROID_INDEPENDENT_EMPTY"),
+      @sets.thm("HAS_SIZE"),
+      @sets.thm("FINITE_RULES"),
+      @sets.thm("CARD_CLAUSES"),
+      @sets.thm("EMPTY_SUBSET"),
     ]),
   )
   let t1049 = @tactics.exists_tac(@term_syntax.parse_term("({} : (A) -> Bool)"))
@@ -9837,7 +8913,7 @@ fn step_148() -> Unit raise {
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.gen_tac,
-        @tactics.match_mp_tac(matroid_dim_unique()),
+        @tactics.match_mp_tac(thm_store.get("MATROID_DIM_UNIQUE")),
       ),
       t1049,
     ),
@@ -9852,38 +8928,32 @@ fn step_148() -> Unit raise {
 }
 
 ///|
-/// `MATROID_DIM_EMPTY`
-pub fn matroid_dim_empty() -> @kernel.Thm {
-  thm_store.get("MATROID_DIM_EMPTY")
-}
-
-///|
 /// MATROID_DIM_INSERT
 fn step_149() -> Unit raise {
   let t1080 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
   let t1081 = @tactics.then_tac(
-    @tactics.match_mp_tac(matroid_span_mono()),
+    @tactics.match_mp_tac(thm_store.get("MATROID_SPAN_MONO")),
     t1080,
   )
   let t1082 = @list.List([
-    @simp.asm_simp_tac(@list.List([matroid_span_superset()])),
+    @simp.asm_simp_tac(@list.List([thm_store.get("MATROID_SPAN_SUPERSET")])),
     t1081,
   ])
   let t1078 = @term_syntax.parse_term("matroid_span((m : Matroid[A]), (b : (A) -> Bool))")
-  let t1079 = @tactics.trans_tac(@sets.subset_trans())(t1078)
+  let t1079 = @tactics.trans_tac(@sets.thm("SUBSET_TRANS"))(t1078)
   let t1076 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
   let t1077 = @list.List([
-    @tactics.then_tac(@tactics.match_mp_tac(matroid_span_inc()), t1076),
+    @tactics.then_tac(@tactics.match_mp_tac(thm_store.get("MATROID_SPAN_INC")), t1076),
     @tactics.all_tac,
   ])
-  let t1074 = @simp.rewrite_tac(@list.List([@arith.add1()]))
+  let t1074 = @simp.rewrite_tac(@list.List([@arith.thm("ADD1")]))
   let t1075 = @list.List([
-    @meson.asm_meson_tac(@list.List([matroid_span_superset(), @sets.subset()])),
+    @meson.asm_meson_tac(@list.List([thm_store.get("MATROID_SPAN_SUPERSET"), @sets.thm("SUBSET")])),
     t1074,
   ])
   let t1073 = @simp.asm_rewrite_tac(@list.List([]))
   let t1072 = @simp.asm_simp_tac(
-    @list.List([@sets.card_clauses(), @sets.insert_subset()]),
+    @list.List([@sets.thm("CARD_CLAUSES"), @sets.thm("INSERT_SUBSET")]),
   )
   let t1071 = @list.List([
     @tactics.asm_tac(@sets.set_tac)(@list.List([])),
@@ -9891,16 +8961,16 @@ fn step_149() -> Unit raise {
   ])
   let t1070 = @simp.asm_rewrite_tac(
     @list.List([
-      @sets.has_size(),
-      @sets.finite_insert(),
-      matroid_independent_insert(),
+      @sets.thm("HAS_SIZE"),
+      @sets.thm("FINITE_INSERT"),
+      thm_store.get("MATROID_INDEPENDENT_INSERT"),
     ]),
   )
   let t1069 = @tactics.exists_tac(@term_syntax.parse_term("INSERT((x : A), (b : (A) -> Bool))"))
-  let t1068 = @tactics.match_mp_tac(matroid_dim_unique())
+  let t1068 = @tactics.match_mp_tac(thm_store.get("MATROID_DIM_UNIQUE"))
   let t1067 = @tactics.x_gen_tac(@term_syntax.parse_term("(b : (A) -> Bool)"))
   let t1066 = @simp.asm_rewrite_tac(
-    @list.List([@theorems.left_imp_exists_thm(), @sets.has_size()]),
+    @list.List([@theorems.thm("LEFT_IMP_EXISTS_THM"), @sets.thm("HAS_SIZE")]),
   )
   let t1062 = @simp.gen_rewrite_rule(
     fn(
@@ -9908,7 +8978,7 @@ fn step_149() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x1061
     },
-    @list.List([matroid_contains_basis_dim()]),
+    @list.List([thm_store.get("MATROID_CONTAINS_BASIS_DIM")]),
   )
   let t1064 = @tactics.first_assum(fn(
     x1063 : @kernel.Thm,
@@ -9981,16 +9051,16 @@ fn step_149() -> Unit raise {
   let t1065 = @list.List([
     @meson.asm_meson_tac(
       @list.List([
-        matroid_span_insert_refl(),
-        matroid_span_dim_eq(),
-        @sets.insert_subset(),
-        matroid_span_subset(),
-        @sets.subset(),
+        thm_store.get("MATROID_SPAN_INSERT_REFL"),
+        thm_store.get("MATROID_SPAN_DIM_EQ"),
+        @sets.thm("INSERT_SUBSET"),
+        thm_store.get("MATROID_SPAN_SUBSET"),
+        @sets.thm("SUBSET"),
       ]),
     ),
     t1064,
   ])
-  let t1055 = @drule.match_mp(matroid_finite_dim_imp_subset())
+  let t1055 = @drule.match_mp(thm_store.get("MATROID_FINITE_DIM_IMP_SUBSET"))
   let t1057 = @tactics.first_assum(fn(
     x1056 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -10131,30 +9201,24 @@ fn step_149() -> Unit raise {
 }
 
 ///|
-/// `MATROID_DIM_INSERT`
-pub fn matroid_dim_insert() -> @kernel.Thm {
-  thm_store.get("MATROID_DIM_INSERT")
-}
-
-///|
 /// MATROID_DIM_SUBSET
 fn step_150() -> Unit raise {
   let t1105 = @tactics.asm_tac(@sets.set_tac)(
-    @list.List([matroid_dim_span(), matroid_span_superset()]),
+    @list.List([thm_store.get("MATROID_DIM_SPAN"), thm_store.get("MATROID_SPAN_SUPERSET")]),
   )
-  let t1104 = @simp.asm_rewrite_tac(@list.List([@arith.le_refl()]))
+  let t1104 = @simp.asm_rewrite_tac(@list.List([@arith.thm("LE_REFL")]))
   let t1102 = @term_syntax.parse_term("(t : (A) -> Bool)")
   let t1103 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(m : Matroid[A])"), t1102]),
-      matroid_dim_span(),
+      thm_store.get("MATROID_DIM_SPAN"),
     ),
   )
   let t1100 = @term_syntax.parse_term("(b : (A) -> Bool)")
   let t1101 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(m : Matroid[A])"), t1100]),
-      matroid_dim_eq_card(),
+      thm_store.get("MATROID_DIM_EQ_CARD"),
     ),
   )
   let t1096 = @term_syntax.parse_term("CARD((b : (A) -> Bool))")
@@ -10163,7 +9227,7 @@ fn step_150() -> Unit raise {
   let t1099 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(m : Matroid[A])"), t1098, t1097, t1096]),
-      matroid_dim_finite_le(),
+      thm_store.get("MATROID_DIM_FINITE_LE"),
     ),
   )
   let t1095 = @tactics.disch_then(
@@ -10245,7 +9309,7 @@ fn step_150() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x1087
     },
-    @list.List([matroid_finite_dim_basis()]),
+    @list.List([thm_store.get("MATROID_FINITE_DIM_BASIS")]),
   )
   let t1090 = @tactics.first_x_assum(fn(
     x1089 : @kernel.Thm,
@@ -10343,20 +9407,14 @@ fn step_150() -> Unit raise {
 }
 
 ///|
-/// `MATROID_DIM_SUBSET`
-pub fn matroid_dim_subset() -> @kernel.Thm {
-  thm_store.get("MATROID_DIM_SUBSET")
-}
-
-///|
 /// MATROID_DIM_SUBSET_ALT
 fn step_151() -> Unit raise {
   let t1107 = @meson.meson_tac(
     @list.List([
-      matroid_dim_subset(),
-      matroid_finite_dim_span(),
-      matroid_dim_span(),
-      matroid_finite_dim_imp_subset(),
+      thm_store.get("MATROID_DIM_SUBSET"),
+      thm_store.get("MATROID_FINITE_DIM_SPAN"),
+      thm_store.get("MATROID_DIM_SPAN"),
+      thm_store.get("MATROID_FINITE_DIM_IMP_SUBSET"),
     ]),
   )
   thm_store.set("MATROID_DIM_SUBSET_ALT",
@@ -10368,20 +9426,14 @@ fn step_151() -> Unit raise {
 }
 
 ///|
-/// `MATROID_DIM_SUBSET_ALT`
-pub fn matroid_dim_subset_alt() -> @kernel.Thm {
-  thm_store.get("MATROID_DIM_SUBSET_ALT")
-}
-
-///|
 /// MATROID_DIM_SPAN_SUBSET
 fn step_152() -> Unit raise {
   let t1108 = @meson.meson_tac(
     @list.List([
-      matroid_span_minimal(),
-      matroid_dim_span(),
-      matroid_dim_subset_alt(),
-      matroid_finite_dim_imp_subset(),
+      thm_store.get("MATROID_SPAN_MINIMAL"),
+      thm_store.get("MATROID_DIM_SPAN"),
+      thm_store.get("MATROID_DIM_SUBSET_ALT"),
+      thm_store.get("MATROID_FINITE_DIM_IMP_SUBSET"),
     ]),
   )
   thm_store.set("MATROID_DIM_SPAN_SUBSET",
@@ -10393,46 +9445,40 @@ fn step_152() -> Unit raise {
 }
 
 ///|
-/// `MATROID_DIM_SPAN_SUBSET`
-pub fn matroid_dim_span_subset() -> @kernel.Thm {
-  thm_store.get("MATROID_DIM_SPAN_SUBSET")
-}
-
-///|
 /// MATROID_DIM_SPAN_PSUBSET
 fn step_153() -> Unit raise {
   let t1141 = @meson.asm_meson_tac(
-    @list.List([matroid_span_superset(), @sets.subset_trans()]),
+    @list.List([thm_store.get("MATROID_SPAN_SUPERSET"), @sets.thm("SUBSET_TRANS")]),
   )
   let t1140 = @simp.asm_simp_tac(
-    @list.List([matroid_finite_dim_span(), @sets.insert_subset()]),
+    @list.List([thm_store.get("MATROID_FINITE_DIM_SPAN"), @sets.thm("INSERT_SUBSET")]),
   )
-  let t1139 = @tactics.match_mp_tac(matroid_dim_subset())
+  let t1139 = @tactics.match_mp_tac(thm_store.get("MATROID_DIM_SUBSET"))
   let t1138 = @list.List([
     @tactics.all_tac,
-    @meson.asm_meson_tac(@list.List([matroid_dim_span(), @arith.le_refl()])),
+    @meson.asm_meson_tac(@list.List([thm_store.get("MATROID_DIM_SPAN"), @arith.thm("LE_REFL")])),
   ])
   let t1136 = @term_syntax.parse_term("matroid_dim((m : Matroid[A]), matroid_span(m, (t : (A) -> Bool)))")
-  let t1137 = @tactics.trans_tac(@arith.le_trans())(t1136)
+  let t1137 = @tactics.trans_tac(@arith.thm("LE_TRANS"))(t1136)
   let t1135 = @list.List([
     @simp.asm_simp_tac(
       @list.List([
-        matroid_dim_insert(),
+        thm_store.get("MATROID_DIM_INSERT"),
         @int.arith_rule(@term_syntax.parse_term("(n : Num) < n + 1")),
       ]),
     ),
     @tactics.all_tac,
   ])
   let t1133 = @term_syntax.parse_term("matroid_dim((m : Matroid[A]), INSERT((a : A), (s : (A) -> Bool)))")
-  let t1134 = @tactics.trans_tac(@arith.lte_trans())(t1133)
+  let t1134 = @tactics.trans_tac(@arith.thm("LTE_TRANS"))(t1133)
   let t1132 = @list.List([
     @tactics.all_tac,
-    @meson.asm_meson_tac(@list.List([matroid_span_subset(), @sets.subset()])),
+    @meson.asm_meson_tac(@list.List([thm_store.get("MATROID_SPAN_SUBSET"), @sets.thm("SUBSET")])),
   ])
   let t1131 = @class.asm_cases_tac(@term_syntax.parse_term("IN((a : A), matroid_set((m : Matroid[A])))"))
   let t1130 = @list.List([
     @meson.asm_meson_tac(
-      @list.List([matroid_finite_dim_span(), matroid_finite_dim_mono()]),
+      @list.List([thm_store.get("MATROID_FINITE_DIM_SPAN"), thm_store.get("MATROID_FINITE_DIM_MONO")]),
     ),
     @tactics.all_tac,
   ])
@@ -10544,7 +9590,7 @@ fn step_153() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x1118
     },
-    @list.List([@sets.psubset_alt()]),
+    @list.List([@sets.thm("PSUBSET_ALT")]),
   )
   let t1121 = @tactics.first_x_assum(fn(
     x1120 : @kernel.Thm,
@@ -10614,7 +9660,7 @@ fn step_153() -> Unit raise {
       }
     })(t1119(x1120))
   })
-  let t1112 = @drule.match_mp(matroid_finite_dim_imp_subset())
+  let t1112 = @drule.match_mp(thm_store.get("MATROID_FINITE_DIM_IMP_SUBSET"))
   let t1114 = @tactics.first_assum(fn(
     x1113 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -10741,16 +9787,10 @@ fn step_153() -> Unit raise {
 }
 
 ///|
-/// `MATROID_DIM_SPAN_PSUBSET`
-pub fn matroid_dim_span_psubset() -> @kernel.Thm {
-  thm_store.get("MATROID_DIM_SPAN_PSUBSET")
-}
-
-///|
 /// MATROID_DIM_SPAN_EQ_GEN
 fn step_154() -> Unit raise {
   let t1143 = @meson.meson_tac(
-    @list.List([matroid_dim_span_psubset(), @sets.psubset(), @arith.not_lt()]),
+    @list.List([thm_store.get("MATROID_DIM_SPAN_PSUBSET"), @sets.thm("PSUBSET"), @arith.thm("NOT_LT")]),
   )
   thm_store.set("MATROID_DIM_SPAN_EQ_GEN",
     @tactics.prove(
@@ -10761,16 +9801,10 @@ fn step_154() -> Unit raise {
 }
 
 ///|
-/// `MATROID_DIM_SPAN_EQ_GEN`
-pub fn matroid_dim_span_eq_gen() -> @kernel.Thm {
-  thm_store.get("MATROID_DIM_SPAN_EQ_GEN")
-}
-
-///|
 /// MATROID_DIM_SPAN_EQ
 fn step_155() -> Unit raise {
   let t1144 = @meson.meson_tac(
-    @list.List([matroid_dim_span_psubset(), @sets.psubset(), @arith.lt_refl()]),
+    @list.List([thm_store.get("MATROID_DIM_SPAN_PSUBSET"), @sets.thm("PSUBSET"), @arith.thm("LT_REFL")]),
   )
   thm_store.set("MATROID_DIM_SPAN_EQ",
     @tactics.prove(
@@ -10781,22 +9815,16 @@ fn step_155() -> Unit raise {
 }
 
 ///|
-/// `MATROID_DIM_SPAN_EQ`
-pub fn matroid_dim_span_eq() -> @kernel.Thm {
-  thm_store.get("MATROID_DIM_SPAN_EQ")
-}
-
-///|
 /// MATROID_DIM_EQ_SPAN
 fn step_156() -> Unit raise {
   let t1146 = @meson.asm_meson_tac(
     @list.List([
-      matroid_span_mono(),
-      matroid_finite_dim_imp_subset(),
-      @sets.subset(),
+      thm_store.get("MATROID_SPAN_MONO"),
+      thm_store.get("MATROID_FINITE_DIM_IMP_SUBSET"),
+      @sets.thm("SUBSET"),
     ]),
   )
-  let t1145 = @tactics.match_mp_tac(matroid_dim_span_eq_gen())
+  let t1145 = @tactics.match_mp_tac(thm_store.get("MATROID_DIM_SPAN_EQ_GEN"))
   let t1147 = @tactics.then_tac(
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1145),
     t1146,
@@ -10810,38 +9838,32 @@ fn step_156() -> Unit raise {
 }
 
 ///|
-/// `MATROID_DIM_EQ_SPAN`
-pub fn matroid_dim_eq_span() -> @kernel.Thm {
-  thm_store.get("MATROID_DIM_EQ_SPAN")
-}
-
-///|
 /// MATROID_CHOOSE_SUBSET
 fn step_157() -> Unit raise {
   let t1156 = @meson.asm_meson_tac(
     @list.List([
-      matroid_finite_dim_basis(),
-      matroid_span_dim_eq(),
-      @sets.subset(),
+      thm_store.get("MATROID_FINITE_DIM_BASIS"),
+      thm_store.get("MATROID_SPAN_DIM_EQ"),
+      @sets.thm("SUBSET"),
     ]),
   )
   let t1155 = @simp.asm_simp_tac(
-    @list.List([@equal.gsym(matroid_dim_eq_card())]),
+    @list.List([@equal.gsym(thm_store.get("MATROID_DIM_EQ_CARD"))]),
   )
   let t1154 = @list.List([
     @tactics.disch_tac,
     @meson.asm_meson_tac(
-      @list.List([matroid_independent_mono(), @sets.subset()]),
+      @list.List([thm_store.get("MATROID_INDEPENDENT_MONO"), @sets.thm("SUBSET")]),
     ),
   ])
   let t1152 = @term_syntax.parse_term("(b : (A) -> Bool)")
   let t1153 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(n : Num)"), t1152]),
-      @sets.choose_subset_strong(),
+      @sets.thm("CHOOSE_SUBSET_STRONG"),
     ),
   )
-  let t1148 = @drule.match_mp(matroid_subset_contains_basis())
+  let t1148 = @drule.match_mp(thm_store.get("MATROID_SUBSET_CONTAINS_BASIS"))
   let t1149 = @tactics.x_choose_then(@term_syntax.parse_term("(b : (A) -> Bool)"))(
     @tactics.strip_assume_tac,
   )
@@ -10893,22 +9915,16 @@ fn step_157() -> Unit raise {
 }
 
 ///|
-/// `MATROID_CHOOSE_SUBSET`
-pub fn matroid_choose_subset() -> @kernel.Thm {
-  thm_store.get("MATROID_CHOOSE_SUBSET")
-}
-
-///|
 /// MATROID_CHOOSE_SUBSPACE
 fn step_158() -> Unit raise {
   let t1170 = @simp.asm_simp_tac(
     @list.List([
-      matroid_subspace_span(),
-      matroid_span_mono(),
-      matroid_dim_eq_card(),
-      matroid_finite_dim_span(),
-      matroid_dim_span(),
-      finite_imp_matroid_finite_dim(),
+      thm_store.get("MATROID_SUBSPACE_SPAN"),
+      thm_store.get("MATROID_SPAN_MONO"),
+      thm_store.get("MATROID_DIM_EQ_CARD"),
+      thm_store.get("MATROID_FINITE_DIM_SPAN"),
+      thm_store.get("MATROID_DIM_SPAN"),
+      thm_store.get("FINITE_IMP_MATROID_FINITE_DIM"),
     ]),
   )
   let t1169 = @list.List([
@@ -10967,8 +9983,8 @@ fn step_158() -> Unit raise {
   let t1164 = @tactics.exists_tac(
     @term_syntax.parse_term("matroid_span((m : Matroid[A]), (b : (A) -> Bool))"),
   )
-  let t1161 = @drule.match_mp(matroid_choose_subset())
-  let t1158 = @simp.rewrite_rule(@list.List([@sets.has_size()]))
+  let t1161 = @drule.match_mp(thm_store.get("MATROID_CHOOSE_SUBSET"))
+  let t1158 = @simp.rewrite_rule(@list.List([@sets.thm("HAS_SIZE")]))
   let t1159 = @tactics.x_choose_then(@term_syntax.parse_term("(b : (A) -> Bool)"))(
     @tactics.strip_assume_tac,
   )
@@ -11045,20 +10061,14 @@ fn step_158() -> Unit raise {
 }
 
 ///|
-/// `MATROID_CHOOSE_SUBSPACE`
-pub fn matroid_choose_subspace() -> @kernel.Thm {
-  thm_store.get("MATROID_CHOOSE_SUBSPACE")
-}
-
-///|
 /// MATROID_LOWDIM_EXPAND_BASIS
 fn step_159() -> Unit raise {
   let t1205 = @meson.asm_meson_tac(
-    @list.List([matroid_span_mono(), @sets.subset(), matroid_basis_imp_subset()]),
+    @list.List([thm_store.get("MATROID_SPAN_MONO"), @sets.thm("SUBSET"), thm_store.get("MATROID_BASIS_IMP_SUBSET")]),
   )
   let t1206 = @list.List([
     @meson.asm_meson_tac(
-      @list.List([matroid_basis(), matroid_independent_mono()]),
+      @list.List([thm_store.get("matroid_basis"), thm_store.get("MATROID_INDEPENDENT_MONO")]),
     ),
     t1205,
   ])
@@ -11069,7 +10079,7 @@ fn step_159() -> Unit raise {
       @tactics.then_tac(
         @tactics.then_tac(
           @tactics.then_tac(
-            @tactics.match_mp_tac(@theorems.mono_exists()),
+            @tactics.match_mp_tac(@theorems.thm("MONO_EXISTS")),
             t1203,
           ),
           @tactics.strip_tac,
@@ -11081,11 +10091,11 @@ fn step_159() -> Unit raise {
     t1206,
   )
   let t1201 = @meson.asm_meson_tac(
-    @list.List([matroid_dimension_unique(), @sets.has_size()]),
+    @list.List([thm_store.get("MATROID_DIMENSION_UNIQUE"), @sets.thm("HAS_SIZE")]),
   )
   let t1202 = @list.List([
     @meson.asm_meson_tac(
-      @list.List([matroid_finite_dimensional(), matroid_basis()]),
+      @list.List([thm_store.get("matroid_finite_dimensional"), thm_store.get("matroid_basis")]),
     ),
     t1201,
   ])
@@ -11181,9 +10191,9 @@ fn step_159() -> Unit raise {
           @list.List([
             @meson.asm_meson_tac(
               @list.List([
-                matroid_dim_eq_card(),
-                matroid_span_dim_eq(),
-                @sets.subset(),
+                thm_store.get("MATROID_DIM_EQ_CARD"),
+                thm_store.get("MATROID_SPAN_DIM_EQ"),
+                @sets.thm("SUBSET"),
               ]),
             ),
             t1200,
@@ -11201,10 +10211,10 @@ fn step_159() -> Unit raise {
   let t1190 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(n : Num)"), t1189, t1188]),
-      @sets.choose_subset_between(),
+      @sets.thm("CHOOSE_SUBSET_BETWEEN"),
     ),
   )
-  let t1184 = @drule.match_mp(matroid_independent_extends_to_basis())
+  let t1184 = @drule.match_mp(thm_store.get("MATROID_INDEPENDENT_EXTENDS_TO_BASIS"))
   let t1185 = @tactics.x_choose_then(@term_syntax.parse_term("(d : (A) -> Bool)"))(
     @tactics.strip_assume_tac,
   )
@@ -11242,7 +10252,7 @@ fn step_159() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x1178
     },
-    @list.List([matroid_finite_dim_basis()]),
+    @list.List([thm_store.get("MATROID_FINITE_DIM_BASIS")]),
   )
   let t1180 = @tactics.conjuncts_then2(
     fn(
@@ -11389,25 +10399,19 @@ fn step_159() -> Unit raise {
 }
 
 ///|
-/// `MATROID_LOWDIM_EXPAND_BASIS`
-pub fn matroid_lowdim_expand_basis() -> @kernel.Thm {
-  thm_store.get("MATROID_LOWDIM_EXPAND_BASIS")
-}
-
-///|
 /// MATROID_LOWDIM_EXPAND_DIMENSION
 fn step_160() -> Unit raise {
   let t1219 = @simp.asm_simp_tac(
     @list.List([
-      matroid_dim_eq_card(),
-      finite_imp_matroid_finite_dim(),
-      matroid_independent_imp_subset(),
+      thm_store.get("MATROID_DIM_EQ_CARD"),
+      thm_store.get("FINITE_IMP_MATROID_FINITE_DIM"),
+      thm_store.get("MATROID_INDEPENDENT_IMP_SUBSET"),
     ]),
   )
-  let t1218 = @simp.rewrite_tac(@list.List([@sets.has_size()]))
+  let t1218 = @simp.rewrite_tac(@list.List([@sets.thm("HAS_SIZE")]))
   let t1217 = @tactics.x_gen_tac(@term_syntax.parse_term("(t : (A) -> Bool)"))
-  let t1216 = @tactics.match_mp_tac(@theorems.mono_exists())
-  let t1213 = @drule.match_mp(matroid_lowdim_expand_basis())
+  let t1216 = @tactics.match_mp_tac(@theorems.thm("MONO_EXISTS"))
+  let t1213 = @drule.match_mp(thm_store.get("MATROID_LOWDIM_EXPAND_BASIS"))
   let t1215 = @tactics.first_assum(fn(
     x1214 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -11504,12 +10508,6 @@ fn step_160() -> Unit raise {
       t1220,
     ),
   )
-}
-
-///|
-/// `MATROID_LOWDIM_EXPAND_DIMENSION`
-pub fn matroid_lowdim_expand_dimension() -> @kernel.Thm {
-  thm_store.get("MATROID_LOWDIM_EXPAND_DIMENSION")
 }
 
 ///|

@@ -4,9 +4,15 @@
 let thm_store : @theory.Store = @theory.store("lists")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// LIST_INDUCT_TAC
 fn step_1() -> Unit raise {
-  let t1 = @tactics.match_accept_tac(@ind_types.list_induct())
+  let t1 = @tactics.match_accept_tac(@ind_types.thm("list_INDUCT"))
   let list_induct = @tactics.prove(
     @term_syntax.parse_term("∀ P : (List[A]) -> Bool, P(NIL) && (∀ h : A, ∀ t : List[A], P(t) → P(CONS(h, t))) → (∀ l : List[A], P(l))"),
     t1,
@@ -41,26 +47,14 @@ pub fn list_induct_tac(x : @tactics.Goal) -> @tactics.Goalstate raise {
 /// HD
 fn step_2() -> Unit raise {
   let t3 = @term_syntax.parse_term("(HD : (List[A]) -> A)(CONS((h : A), (t : List[A]))) == h")
-  thm_store.set("HD", @recursion.new_recursive_definition(@ind_types.list_recursion())(t3))
-}
-
-///|
-/// `HD`
-pub fn hd() -> @kernel.Thm {
-  thm_store.get("HD")
+  thm_store.set("HD", @recursion.new_recursive_definition(@ind_types.thm("list_RECURSION"))(t3))
 }
 
 ///|
 /// TL
 fn step_3() -> Unit raise {
   let t4 = @term_syntax.parse_term("(TL : (List[A]) -> List[A])(CONS((h : A), (t : List[A]))) == t")
-  thm_store.set("TL", @recursion.new_recursive_definition(@ind_types.list_recursion())(t4))
-}
-
-///|
-/// `TL`
-pub fn tl() -> @kernel.Thm {
-  thm_store.get("TL")
+  thm_store.set("TL", @recursion.new_recursive_definition(@ind_types.thm("list_RECURSION"))(t4))
 }
 
 ///|
@@ -68,14 +62,8 @@ pub fn tl() -> @kernel.Thm {
 fn step_4() -> Unit raise {
   let t5 = @term_syntax.parse_term("(∀ l : List[A], (APPEND : (List[A], List[A]) -> List[A])(NIL, l) == l) && (∀ h : A, ∀ t : List[A], ∀ l : List[A], APPEND(CONS(h, t), l) == CONS(h, APPEND(t, l)))")
   thm_store.set("APPEND",
-    @recursion.new_recursive_definition(@ind_types.list_recursion())(t5),
+    @recursion.new_recursive_definition(@ind_types.thm("list_RECURSION"))(t5),
   )
-}
-
-///|
-/// `APPEND`
-pub fn append() -> @kernel.Thm {
-  thm_store.get("APPEND")
 }
 
 ///|
@@ -83,14 +71,8 @@ pub fn append() -> @kernel.Thm {
 fn step_5() -> Unit raise {
   let t6 = @term_syntax.parse_term("(REVERSE : (List[A]) -> List[A])(NIL) == NIL && REVERSE(CONS((x : A), (l : List[A]))) == APPEND(REVERSE(l), [x])")
   thm_store.set("REVERSE",
-    @recursion.new_recursive_definition(@ind_types.list_recursion())(t6),
+    @recursion.new_recursive_definition(@ind_types.thm("list_RECURSION"))(t6),
   )
-}
-
-///|
-/// `REVERSE`
-pub fn reverse() -> @kernel.Thm {
-  thm_store.get("REVERSE")
 }
 
 ///|
@@ -98,14 +80,8 @@ pub fn reverse() -> @kernel.Thm {
 fn step_6() -> Unit raise {
   let t7 = @term_syntax.parse_term("(LENGTH : (List[A]) -> Num)(NIL) == 0 && (∀ h : A, ∀ t : List[A], LENGTH(CONS(h, t)) == SUC(LENGTH(t)))")
   thm_store.set("LENGTH",
-    @recursion.new_recursive_definition(@ind_types.list_recursion())(t7),
+    @recursion.new_recursive_definition(@ind_types.thm("list_RECURSION"))(t7),
   )
-}
-
-///|
-/// `LENGTH`
-pub fn length() -> @kernel.Thm {
-  thm_store.get("LENGTH")
 }
 
 ///|
@@ -113,14 +89,8 @@ pub fn length() -> @kernel.Thm {
 fn step_7() -> Unit raise {
   let t8 = @term_syntax.parse_term("(∀ f : (A) -> B, (MAP : ((A) -> B, List[A]) -> List[B])(f, NIL) == NIL) && (∀ f : (A) -> B, ∀ h : A, ∀ t : List[A], MAP(f, CONS(h, t)) == CONS(f(h), MAP(f, t)))")
   thm_store.set("MAP",
-    @recursion.new_recursive_definition(@ind_types.list_recursion())(t8),
+    @recursion.new_recursive_definition(@ind_types.thm("list_RECURSION"))(t8),
   )
-}
-
-///|
-/// `MAP`
-pub fn map() -> @kernel.Thm {
-  thm_store.get("MAP")
 }
 
 ///|
@@ -128,14 +98,8 @@ pub fn map() -> @kernel.Thm {
 fn step_8() -> Unit raise {
   let t9 = @term_syntax.parse_term("(LAST : (List[A]) -> A)(CONS((h : A), (t : List[A]))) == (if t == NIL { h } else { LAST(t) })")
   thm_store.set("LAST",
-    @recursion.new_recursive_definition(@ind_types.list_recursion())(t9),
+    @recursion.new_recursive_definition(@ind_types.thm("list_RECURSION"))(t9),
   )
-}
-
-///|
-/// `LAST`
-pub fn last() -> @kernel.Thm {
-  thm_store.get("LAST")
 }
 
 ///|
@@ -143,14 +107,8 @@ pub fn last() -> @kernel.Thm {
 fn step_9() -> Unit raise {
   let t10 = @term_syntax.parse_term("(BUTLAST : (List[A]) -> List[A])(NIL) == NIL && BUTLAST(CONS((h : A), (t : List[A]))) == (if t == NIL { NIL } else { CONS(h, BUTLAST(t)) })")
   thm_store.set("BUTLAST",
-    @recursion.new_recursive_definition(@ind_types.list_recursion())(t10),
+    @recursion.new_recursive_definition(@ind_types.thm("list_RECURSION"))(t10),
   )
-}
-
-///|
-/// `BUTLAST`
-pub fn butlast() -> @kernel.Thm {
-  thm_store.get("BUTLAST")
 }
 
 ///|
@@ -158,14 +116,8 @@ pub fn butlast() -> @kernel.Thm {
 fn step_10() -> Unit raise {
   let t11 = @term_syntax.parse_term("(REPLICATE : (Num, A) -> List[A])(0, (x : A)) == NIL && REPLICATE(SUC((n : Num)), x) == CONS(x, REPLICATE(n, x))")
   thm_store.set("REPLICATE",
-    @recursion.new_recursive_definition(@nums.num_recursion())(t11),
+    @recursion.new_recursive_definition(@nums.thm("num_RECURSION"))(t11),
   )
-}
-
-///|
-/// `REPLICATE`
-pub fn replicate() -> @kernel.Thm {
-  thm_store.get("REPLICATE")
 }
 
 ///|
@@ -173,14 +125,8 @@ pub fn replicate() -> @kernel.Thm {
 fn step_11() -> Unit raise {
   let t12 = @term_syntax.parse_term("(NULL : (List[A]) -> Bool)(NIL) == true && NULL(CONS((h : A), (t : List[A]))) == false")
   thm_store.set("NULL",
-    @recursion.new_recursive_definition(@ind_types.list_recursion())(t12),
+    @recursion.new_recursive_definition(@ind_types.thm("list_RECURSION"))(t12),
   )
-}
-
-///|
-/// `NULL`
-pub fn null() -> @kernel.Thm {
-  thm_store.get("NULL")
 }
 
 ///|
@@ -188,14 +134,8 @@ pub fn null() -> @kernel.Thm {
 fn step_12() -> Unit raise {
   let t13 = @term_syntax.parse_term("(ALL : ((A) -> Bool, List[A]) -> Bool)((P : (A) -> Bool), NIL) == true && ALL(P, CONS((h : A), (t : List[A]))) == (P(h) && ALL(P, t))")
   thm_store.set("ALL",
-    @recursion.new_recursive_definition(@ind_types.list_recursion())(t13),
+    @recursion.new_recursive_definition(@ind_types.thm("list_RECURSION"))(t13),
   )
-}
-
-///|
-/// `ALL`
-pub fn all() -> @kernel.Thm {
-  thm_store.get("ALL")
 }
 
 ///|
@@ -203,14 +143,8 @@ pub fn all() -> @kernel.Thm {
 fn step_13() -> Unit raise {
   let t14 = @term_syntax.parse_term("(EX : ((A) -> Bool, List[A]) -> Bool)((P : (A) -> Bool), NIL) == false && EX(P, CONS((h : A), (t : List[A]))) == (P(h) || EX(P, t))")
   thm_store.set("EX",
-    @recursion.new_recursive_definition(@ind_types.list_recursion())(t14),
+    @recursion.new_recursive_definition(@ind_types.thm("list_RECURSION"))(t14),
   )
-}
-
-///|
-/// `EX`
-pub fn ex() -> @kernel.Thm {
-  thm_store.get("EX")
 }
 
 ///|
@@ -218,14 +152,8 @@ pub fn ex() -> @kernel.Thm {
 fn step_14() -> Unit raise {
   let t15 = @term_syntax.parse_term("(ITLIST : ((A, B) -> B, List[A], B) -> B)((f : (A, B) -> B), NIL, (b : B)) == b && ITLIST(f, CONS((h : A), (t : List[A])), b) == f(h, ITLIST(f, t, b))")
   thm_store.set("ITLIST",
-    @recursion.new_recursive_definition(@ind_types.list_recursion())(t15),
+    @recursion.new_recursive_definition(@ind_types.thm("list_RECURSION"))(t15),
   )
-}
-
-///|
-/// `ITLIST`
-pub fn itlist() -> @kernel.Thm {
-  thm_store.get("ITLIST")
 }
 
 ///|
@@ -233,14 +161,8 @@ pub fn itlist() -> @kernel.Thm {
 fn step_15() -> Unit raise {
   let t16 = @term_syntax.parse_term("(MEM : (A, List[A]) -> Bool)((x : A), NIL) == false && MEM(x, CONS((h : A), (t : List[A]))) == (x == h || MEM(x, t))")
   thm_store.set("MEM",
-    @recursion.new_recursive_definition(@ind_types.list_recursion())(t16),
+    @recursion.new_recursive_definition(@ind_types.thm("list_RECURSION"))(t16),
   )
-}
-
-///|
-/// `MEM`
-pub fn mem() -> @kernel.Thm {
-  thm_store.get("MEM")
 }
 
 ///|
@@ -248,21 +170,15 @@ pub fn mem() -> @kernel.Thm {
 fn step_16() -> Unit raise {
   let t17 = @term_syntax.parse_term("(ALL2 : ((A, B) -> Bool, List[A], List[B]) -> Bool)((P : (A, B) -> Bool), NIL, (l2 : List[B])) == (l2 == NIL) && ALL2(P, CONS((h1 : A), (t1 : List[A])), l2) == (if l2 == NIL { false } else { P(h1, HD(l2)) && ALL2(P, t1, TL(l2)) })")
   thm_store.set("ALL2_DEF",
-    @recursion.new_recursive_definition(@ind_types.list_recursion())(t17),
+    @recursion.new_recursive_definition(@ind_types.thm("list_RECURSION"))(t17),
   )
-}
-
-///|
-/// `ALL2_DEF`
-pub fn all2_def() -> @kernel.Thm {
-  thm_store.get("ALL2_DEF")
 }
 
 ///|
 /// ALL2
 fn step_17() -> Unit raise {
   let t18 = @simp.rewrite_tac(
-    @list.List([@ind_types.distinctness("list"), all2_def(), hd(), tl()]),
+    @list.List([@ind_types.distinctness("list"), thm_store.get("ALL2_DEF"), thm_store.get("HD"), thm_store.get("TL")]),
   )
   thm_store.set("ALL2",
     @tactics.prove(
@@ -273,30 +189,18 @@ fn step_17() -> Unit raise {
 }
 
 ///|
-/// `ALL2`
-pub fn all2() -> @kernel.Thm {
-  thm_store.get("ALL2")
-}
-
-///|
 /// MAP2_DEF
 fn step_18() -> Unit raise {
   let t19 = @term_syntax.parse_term("(MAP2 : ((A, B) -> C, List[A], List[B]) -> List[C])((f : (A, B) -> C), NIL, (l : List[B])) == NIL && MAP2(f, CONS((h1 : A), (t1 : List[A])), l) == CONS(f(h1, HD(l)), MAP2(f, t1, TL(l)))")
   thm_store.set("MAP2_DEF",
-    @recursion.new_recursive_definition(@ind_types.list_recursion())(t19),
+    @recursion.new_recursive_definition(@ind_types.thm("list_RECURSION"))(t19),
   )
-}
-
-///|
-/// `MAP2_DEF`
-pub fn map2_def() -> @kernel.Thm {
-  thm_store.get("MAP2_DEF")
 }
 
 ///|
 /// MAP2
 fn step_19() -> Unit raise {
-  let t20 = @simp.rewrite_tac(@list.List([map2_def(), hd(), tl()]))
+  let t20 = @simp.rewrite_tac(@list.List([thm_store.get("MAP2_DEF"), thm_store.get("HD"), thm_store.get("TL")]))
   thm_store.set("MAP2",
     @tactics.prove(
       @term_syntax.parse_term("MAP2((f : (A, B) -> C), NIL, NIL) == NIL && MAP2(f, CONS((h1 : A), (t1 : List[A])), CONS((h2 : B), (t2 : List[B]))) == CONS(f(h1, h2), MAP2(f, t1, t2))"),
@@ -306,22 +210,10 @@ fn step_19() -> Unit raise {
 }
 
 ///|
-/// `MAP2`
-pub fn map2() -> @kernel.Thm {
-  thm_store.get("MAP2")
-}
-
-///|
 /// EL
 fn step_20() -> Unit raise {
   let t21 = @term_syntax.parse_term("(EL : (Num, List[A]) -> A)(0, (l : List[A])) == HD(l) && EL(SUC((n : Num)), l) == EL(n, TL(l))")
-  thm_store.set("EL", @recursion.new_recursive_definition(@nums.num_recursion())(t21))
-}
-
-///|
-/// `EL`
-pub fn el() -> @kernel.Thm {
-  thm_store.get("EL")
+  thm_store.set("EL", @recursion.new_recursive_definition(@nums.thm("num_RECURSION"))(t21))
 }
 
 ///|
@@ -329,14 +221,8 @@ pub fn el() -> @kernel.Thm {
 fn step_21() -> Unit raise {
   let t22 = @term_syntax.parse_term("(FILTER : ((A) -> Bool, List[A]) -> List[A])((P : (A) -> Bool), NIL) == NIL && FILTER(P, CONS((h : A), (t : List[A]))) == (if P(h) { CONS(h, FILTER(P, t)) } else { FILTER(P, t) })")
   thm_store.set("FILTER",
-    @recursion.new_recursive_definition(@ind_types.list_recursion())(t22),
+    @recursion.new_recursive_definition(@ind_types.thm("list_RECURSION"))(t22),
   )
-}
-
-///|
-/// `FILTER`
-pub fn filter() -> @kernel.Thm {
-  thm_store.get("FILTER")
 }
 
 ///|
@@ -344,14 +230,8 @@ pub fn filter() -> @kernel.Thm {
 fn step_22() -> Unit raise {
   let t23 = @term_syntax.parse_term("(ASSOC : (A, List[(A, B)]) -> B)((a : A), CONS((h : (A, B)), (t : List[(A, B)]))) == (if FST(h) == a { SND(h) } else { ASSOC(a, t) })")
   thm_store.set("ASSOC",
-    @recursion.new_recursive_definition(@ind_types.list_recursion())(t23),
+    @recursion.new_recursive_definition(@ind_types.thm("list_RECURSION"))(t23),
   )
-}
-
-///|
-/// `ASSOC`
-pub fn assoc() -> @kernel.Thm {
-  thm_store.get("ASSOC")
 }
 
 ///|
@@ -359,20 +239,14 @@ pub fn assoc() -> @kernel.Thm {
 fn step_23() -> Unit raise {
   let t24 = @term_syntax.parse_term("(ITLIST2 : ((A, B, C) -> C, List[A], List[B], C) -> C)((f : (A, B, C) -> C), NIL, (l2 : List[B]), (b : C)) == b && ITLIST2(f, CONS((h1 : A), (t1 : List[A])), l2, b) == f(h1, HD(l2), ITLIST2(f, t1, TL(l2), b))")
   thm_store.set("ITLIST2_DEF",
-    @recursion.new_recursive_definition(@ind_types.list_recursion())(t24),
+    @recursion.new_recursive_definition(@ind_types.thm("list_RECURSION"))(t24),
   )
-}
-
-///|
-/// `ITLIST2_DEF`
-pub fn itlist2_def() -> @kernel.Thm {
-  thm_store.get("ITLIST2_DEF")
 }
 
 ///|
 /// ITLIST2
 fn step_24() -> Unit raise {
-  let t25 = @simp.rewrite_tac(@list.List([itlist2_def(), hd(), tl()]))
+  let t25 = @simp.rewrite_tac(@list.List([thm_store.get("ITLIST2_DEF"), thm_store.get("HD"), thm_store.get("TL")]))
   thm_store.set("ITLIST2",
     @tactics.prove(
       @term_syntax.parse_term("ITLIST2((f : (A, B, C) -> C), NIL, NIL, (b : C)) == b && ITLIST2(f, CONS((h1 : A), (t1 : List[A])), CONS((h2 : B), (t2 : List[B])), b) == f(h1, h2, ITLIST2(f, t1, t2, b))"),
@@ -382,30 +256,18 @@ fn step_24() -> Unit raise {
 }
 
 ///|
-/// `ITLIST2`
-pub fn itlist2() -> @kernel.Thm {
-  thm_store.get("ITLIST2")
-}
-
-///|
 /// ZIP_DEF
 fn step_25() -> Unit raise {
   let t26 = @term_syntax.parse_term("(ZIP : (List[A], List[B]) -> List[(A, B)])(NIL, (l2 : List[B])) == NIL && ZIP(CONS((h1 : A), (t1 : List[A])), l2) == CONS((h1, HD(l2)), ZIP(t1, TL(l2)))")
   thm_store.set("ZIP_DEF",
-    @recursion.new_recursive_definition(@ind_types.list_recursion())(t26),
+    @recursion.new_recursive_definition(@ind_types.thm("list_RECURSION"))(t26),
   )
-}
-
-///|
-/// `ZIP_DEF`
-pub fn zip_def() -> @kernel.Thm {
-  thm_store.get("ZIP_DEF")
 }
 
 ///|
 /// ZIP
 fn step_26() -> Unit raise {
-  let t27 = @simp.rewrite_tac(@list.List([zip_def(), hd(), tl()]))
+  let t27 = @simp.rewrite_tac(@list.List([thm_store.get("ZIP_DEF"), thm_store.get("HD"), thm_store.get("TL")]))
   thm_store.set("ZIP",
     @tactics.prove(
       @term_syntax.parse_term("(ZIP : (List[A], List[B]) -> List[(A, B)])((NIL : List[A]), (NIL : List[B])) == (NIL : List[(A, B)]) && (ZIP : (List[A], List[B]) -> List[(A, B)])((CONS : (A, List[A]) -> List[A])((h1 : A), (t1 : List[A])), (CONS : (B, List[B]) -> List[B])((h2 : B), (t2 : List[B]))) == (CONS : ((A, B), List[(A, B)]) -> List[(A, B)])((h1, h2), (ZIP : (List[A], List[B]) -> List[(A, B)])(t1, t2))"),
@@ -415,24 +277,12 @@ fn step_26() -> Unit raise {
 }
 
 ///|
-/// `ZIP`
-pub fn zip() -> @kernel.Thm {
-  thm_store.get("ZIP")
-}
-
-///|
 /// ALLPAIRS
 fn step_27() -> Unit raise {
   let t28 = @term_syntax.parse_term("(ALLPAIRS : ((A, B) -> Bool, List[A], List[B]) -> Bool)((f : (A, B) -> Bool), NIL, (l : List[B])) == true && ALLPAIRS(f, CONS((h : A), (t : List[A])), l) == (ALL(f(h), l) && ALLPAIRS(f, t, l))")
   thm_store.set("ALLPAIRS",
-    @recursion.new_recursive_definition(@ind_types.list_recursion())(t28),
+    @recursion.new_recursive_definition(@ind_types.thm("list_RECURSION"))(t28),
   )
-}
-
-///|
-/// `ALLPAIRS`
-pub fn allpairs() -> @kernel.Thm {
-  thm_store.get("ALLPAIRS")
 }
 
 ///|
@@ -440,14 +290,8 @@ pub fn allpairs() -> @kernel.Thm {
 fn step_28() -> Unit raise {
   let t29 = @term_syntax.parse_term("(PAIRWISE : ((A, A) -> Bool, List[A]) -> Bool)((r : (A, A) -> Bool), NIL) == true && PAIRWISE(r, CONS((h : A), (t : List[A]))) == (ALL(r(h), t) && PAIRWISE(r, t))")
   thm_store.set("PAIRWISE",
-    @recursion.new_recursive_definition(@ind_types.list_recursion())(t29),
+    @recursion.new_recursive_definition(@ind_types.thm("list_RECURSION"))(t29),
   )
-}
-
-///|
-/// `PAIRWISE`
-pub fn pairwise() -> @kernel.Thm {
-  thm_store.get("PAIRWISE")
 }
 
 ///|
@@ -455,14 +299,8 @@ pub fn pairwise() -> @kernel.Thm {
 fn step_29() -> Unit raise {
   let t30 = @term_syntax.parse_term("(list_of_seq : ((Num) -> A, Num) -> List[A])((s : (Num) -> A), 0) == NIL && list_of_seq(s, SUC((n : Num))) == APPEND(list_of_seq(s, n), [s(n)])")
   thm_store.set("list_of_seq",
-    @recursion.new_recursive_definition(@nums.num_recursion())(t30),
+    @recursion.new_recursive_definition(@nums.thm("num_RECURSION"))(t30),
   )
-}
-
-///|
-/// `list_of_seq`
-pub fn list_of_seq() -> @kernel.Thm {
-  thm_store.get("list_of_seq")
 }
 
 ///|
@@ -475,15 +313,9 @@ fn step_30() -> Unit raise {
 }
 
 ///|
-/// `NOT_CONS_NIL`
-pub fn not_cons_nil() -> @kernel.Thm {
-  thm_store.get("NOT_CONS_NIL")
-}
-
-///|
 /// LAST_CLAUSES
 fn step_31() -> Unit raise {
-  let t32 = @simp.rewrite_tac(@list.List([last(), not_cons_nil()]))
+  let t32 = @simp.rewrite_tac(@list.List([thm_store.get("LAST"), thm_store.get("NOT_CONS_NIL")]))
   thm_store.set("LAST_CLAUSES",
     @tactics.prove(
       @term_syntax.parse_term("LAST([(h : A)]) == h && LAST(CONS(h, CONS((k : A), (t : List[A])))) == LAST(CONS(k, t))"),
@@ -493,17 +325,11 @@ fn step_31() -> Unit raise {
 }
 
 ///|
-/// `LAST_CLAUSES`
-pub fn last_clauses() -> @kernel.Thm {
-  thm_store.get("LAST_CLAUSES")
-}
-
-///|
 /// APPEND_NIL
 fn step_32() -> Unit raise {
   let t33 = @tactics.then_tac(
     list_induct_tac,
-    @simp.asm_rewrite_tac(@list.List([append()])),
+    @simp.asm_rewrite_tac(@list.List([thm_store.get("APPEND")])),
   )
   thm_store.set("APPEND_NIL",
     @tactics.prove(@term_syntax.parse_term("∀ l : List[A], APPEND(l, NIL) == l"), t33),
@@ -511,17 +337,11 @@ fn step_32() -> Unit raise {
 }
 
 ///|
-/// `APPEND_NIL`
-pub fn append_nil() -> @kernel.Thm {
-  thm_store.get("APPEND_NIL")
-}
-
-///|
 /// APPEND_ASSOC
 fn step_33() -> Unit raise {
   let t34 = @tactics.then_tac(
     list_induct_tac,
-    @simp.asm_rewrite_tac(@list.List([append()])),
+    @simp.asm_rewrite_tac(@list.List([thm_store.get("APPEND")])),
   )
   thm_store.set("APPEND_ASSOC",
     @tactics.prove(
@@ -532,18 +352,12 @@ fn step_33() -> Unit raise {
 }
 
 ///|
-/// `APPEND_ASSOC`
-pub fn append_assoc() -> @kernel.Thm {
-  thm_store.get("APPEND_ASSOC")
-}
-
-///|
 /// REVERSE_APPEND
 fn step_34() -> Unit raise {
   let t35 = @tactics.then_tac(
     list_induct_tac,
     @simp.asm_rewrite_tac(
-      @list.List([append(), reverse(), append_nil(), append_assoc()]),
+      @list.List([thm_store.get("APPEND"), thm_store.get("REVERSE"), thm_store.get("APPEND_NIL"), thm_store.get("APPEND_ASSOC")]),
     ),
   )
   thm_store.set("REVERSE_APPEND",
@@ -555,17 +369,11 @@ fn step_34() -> Unit raise {
 }
 
 ///|
-/// `REVERSE_APPEND`
-pub fn reverse_append() -> @kernel.Thm {
-  thm_store.get("REVERSE_APPEND")
-}
-
-///|
 /// REVERSE_REVERSE
 fn step_35() -> Unit raise {
   let t36 = @tactics.then_tac(
     list_induct_tac,
-    @simp.asm_rewrite_tac(@list.List([reverse(), reverse_append(), append()])),
+    @simp.asm_rewrite_tac(@list.List([thm_store.get("REVERSE"), thm_store.get("REVERSE_APPEND"), thm_store.get("APPEND")])),
   )
   thm_store.set("REVERSE_REVERSE",
     @tactics.prove(@term_syntax.parse_term("∀ l : List[A], REVERSE(REVERSE(l)) == l"), t36),
@@ -573,27 +381,15 @@ fn step_35() -> Unit raise {
 }
 
 ///|
-/// `REVERSE_REVERSE`
-pub fn reverse_reverse() -> @kernel.Thm {
-  thm_store.get("REVERSE_REVERSE")
-}
-
-///|
 /// REVERSE_EQ_EMPTY
 fn step_36() -> Unit raise {
-  let t37 = @meson.meson_tac(@list.List([reverse_reverse(), reverse()]))
+  let t37 = @meson.meson_tac(@list.List([thm_store.get("REVERSE_REVERSE"), thm_store.get("REVERSE")]))
   thm_store.set("REVERSE_EQ_EMPTY",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : List[A], (REVERSE(l) == NIL) == (l == NIL)"),
       t37,
     ),
   )
-}
-
-///|
-/// `REVERSE_EQ_EMPTY`
-pub fn reverse_eq_empty() -> @kernel.Thm {
-  thm_store.get("REVERSE_EQ_EMPTY")
 }
 
 ///|
@@ -609,19 +405,13 @@ fn step_37() -> Unit raise {
 }
 
 ///|
-/// `CONS_11`
-pub fn cons_11() -> @kernel.Thm {
-  thm_store.get("CONS_11")
-}
-
-///|
 /// list_CASES
 fn step_38() -> Unit raise {
   let t39 = @meson.meson_tac(@list.List([]))
   let t40 = @tactics.then_tac(
     @tactics.then_tac(
       list_induct_tac,
-      @simp.rewrite_tac(@list.List([cons_11(), not_cons_nil()])),
+      @simp.rewrite_tac(@list.List([thm_store.get("CONS_11"), thm_store.get("NOT_CONS_NIL")])),
     ),
     t39,
   )
@@ -634,22 +424,16 @@ fn step_38() -> Unit raise {
 }
 
 ///|
-/// `list_CASES`
-pub fn list_cases() -> @kernel.Thm {
-  thm_store.get("list_CASES")
-}
-
-///|
 /// LIST_EQ
 fn step_39() -> Unit raise {
   let t51 = @simp.rewrite_tac(
     @list.List([
-      el(),
-      hd(),
-      tl(),
-      @arith.lt_0(),
-      @arith.lt_suc(),
-      @theorems.conj_aci(),
+      thm_store.get("EL"),
+      thm_store.get("HD"),
+      thm_store.get("TL"),
+      @arith.thm("LT_0"),
+      @arith.thm("LT_SUC"),
+      @theorems.thm("CONJ_ACI"),
     ]),
   )
   let t50 = @simp.gen_rewrite_tac(
@@ -672,19 +456,19 @@ fn step_39() -> Unit raise {
     },
     @list.List([
       @meson.meson(
-        @list.List([@nums.num_cases()]),
+        @list.List([@nums.thm("num_CASES")]),
         @term_syntax.parse_term("(∀ n : Num, (P : (Num) -> Bool)(n)) == (P(0) && (∀ n : Num, P(SUC(n))))"),
       ),
     ]),
   )
-  let t42 = @simp.asm_rewrite_tac(@list.List([@nums.suc_inj()]))
+  let t42 = @simp.asm_rewrite_tac(@list.List([@nums.thm("SUC_INJ")]))
   let t41 = @simp.rewrite_tac(
     @list.List([
-      not_cons_nil(),
-      cons_11(),
-      length(),
-      @bool.conjunct1(@arith.lt()),
-      @nums.not_suc(),
+      thm_store.get("NOT_CONS_NIL"),
+      thm_store.get("CONS_11"),
+      thm_store.get("LENGTH"),
+      @bool.conjunct1(@arith.thm("LT")),
+      @nums.thm("NOT_SUC"),
     ]),
   )
   let t52 = @tactics.then_tac(
@@ -706,18 +490,12 @@ fn step_39() -> Unit raise {
 }
 
 ///|
-/// `LIST_EQ`
-pub fn list_eq() -> @kernel.Thm {
-  thm_store.get("LIST_EQ")
-}
-
-///|
 /// LENGTH_APPEND
 fn step_40() -> Unit raise {
   let t53 = @tactics.then_tac(
     list_induct_tac,
     @simp.asm_rewrite_tac(
-      @list.List([append(), length(), @arith.add_clauses()]),
+      @list.List([thm_store.get("APPEND"), thm_store.get("LENGTH"), @arith.thm("ADD_CLAUSES")]),
     ),
   )
   thm_store.set("LENGTH_APPEND",
@@ -729,15 +507,9 @@ fn step_40() -> Unit raise {
 }
 
 ///|
-/// `LENGTH_APPEND`
-pub fn length_append() -> @kernel.Thm {
-  thm_store.get("LENGTH_APPEND")
-}
-
-///|
 /// MAP_APPEND
 fn step_41() -> Unit raise {
-  let t54 = @simp.asm_rewrite_tac(@list.List([map(), append()]))
+  let t54 = @simp.asm_rewrite_tac(@list.List([thm_store.get("MAP"), thm_store.get("APPEND")]))
   let t55 = @tactics.then_tac(
     @tactics.then_tac(@tactics.gen_tac, list_induct_tac),
     t54,
@@ -751,17 +523,11 @@ fn step_41() -> Unit raise {
 }
 
 ///|
-/// `MAP_APPEND`
-pub fn map_append() -> @kernel.Thm {
-  thm_store.get("MAP_APPEND")
-}
-
-///|
 /// LENGTH_MAP
 fn step_42() -> Unit raise {
   let t56 = @tactics.then_tac(
     list_induct_tac,
-    @simp.asm_rewrite_tac(@list.List([map(), length()])),
+    @simp.asm_rewrite_tac(@list.List([thm_store.get("MAP"), thm_store.get("LENGTH")])),
   )
   thm_store.set("LENGTH_MAP",
     @tactics.prove(
@@ -772,17 +538,11 @@ fn step_42() -> Unit raise {
 }
 
 ///|
-/// `LENGTH_MAP`
-pub fn length_map() -> @kernel.Thm {
-  thm_store.get("LENGTH_MAP")
-}
-
-///|
 /// LENGTH_EQ_NIL
 fn step_43() -> Unit raise {
   let t57 = @tactics.then_tac(
     list_induct_tac,
-    @simp.rewrite_tac(@list.List([length(), not_cons_nil(), @nums.not_suc()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("LENGTH"), thm_store.get("NOT_CONS_NIL"), @nums.thm("NOT_SUC")])),
   )
   thm_store.set("LENGTH_EQ_NIL",
     @tactics.prove(
@@ -793,22 +553,16 @@ fn step_43() -> Unit raise {
 }
 
 ///|
-/// `LENGTH_EQ_NIL`
-pub fn length_eq_nil() -> @kernel.Thm {
-  thm_store.get("LENGTH_EQ_NIL")
-}
-
-///|
 /// LENGTH_EQ_CONS
 fn step_44() -> Unit raise {
   let t59 = @meson.meson_tac(@list.List([]))
-  let t58 = @simp.asm_rewrite_tac(@list.List([@nums.suc_inj(), cons_11()]))
+  let t58 = @simp.asm_rewrite_tac(@list.List([@nums.thm("SUC_INJ"), thm_store.get("CONS_11")]))
   let t60 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
         list_induct_tac,
         @simp.rewrite_tac(
-          @list.List([length(), @nums.not_suc(), not_cons_nil()]),
+          @list.List([thm_store.get("LENGTH"), @nums.thm("NOT_SUC"), thm_store.get("NOT_CONS_NIL")]),
         ),
       ),
       t58,
@@ -824,21 +578,15 @@ fn step_44() -> Unit raise {
 }
 
 ///|
-/// `LENGTH_EQ_CONS`
-pub fn length_eq_cons() -> @kernel.Thm {
-  thm_store.get("LENGTH_EQ_CONS")
-}
-
-///|
 /// LENGTH_REVERSE
 fn step_45() -> Unit raise {
   let t61 = @simp.rewrite_tac(
-    @list.List([@arith.add_clauses(), @arith.mult_clauses()]),
+    @list.List([@arith.thm("ADD_CLAUSES"), @arith.thm("MULT_CLAUSES")]),
   )
   let t62 = @tactics.then_tac(
     @tactics.then_tac(
       list_induct_tac,
-      @simp.asm_rewrite_tac(@list.List([reverse(), length_append(), length()])),
+      @simp.asm_rewrite_tac(@list.List([thm_store.get("REVERSE"), thm_store.get("LENGTH_APPEND"), thm_store.get("LENGTH")])),
     ),
     t61,
   )
@@ -851,15 +599,9 @@ fn step_45() -> Unit raise {
 }
 
 ///|
-/// `LENGTH_REVERSE`
-pub fn length_reverse() -> @kernel.Thm {
-  thm_store.get("LENGTH_REVERSE")
-}
-
-///|
 /// MAP_o
 fn step_46() -> Unit raise {
-  let t63 = @simp.asm_rewrite_tac(@list.List([map(), @trivia.o_thm()]))
+  let t63 = @simp.asm_rewrite_tac(@list.List([thm_store.get("MAP"), @trivia.thm("o_THM")]))
   let t64 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac),
@@ -876,16 +618,10 @@ fn step_46() -> Unit raise {
 }
 
 ///|
-/// `MAP_o`
-pub fn map_o() -> @kernel.Thm {
-  thm_store.get("MAP_o")
-}
-
-///|
 /// MAP_EQ
 fn step_47() -> Unit raise {
   let t66 = @meson.asm_meson_tac(@list.List([]))
-  let t65 = @simp.rewrite_tac(@list.List([map(), all()]))
+  let t65 = @simp.rewrite_tac(@list.List([thm_store.get("MAP"), thm_store.get("ALL")]))
   let t67 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -905,16 +641,10 @@ fn step_47() -> Unit raise {
 }
 
 ///|
-/// `MAP_EQ`
-pub fn map_eq() -> @kernel.Thm {
-  thm_store.get("MAP_EQ")
-}
-
-///|
 /// ALL_IMP
 fn step_48() -> Unit raise {
   let t69 = @meson.asm_meson_tac(@list.List([]))
-  let t68 = @simp.rewrite_tac(@list.List([mem(), all()]))
+  let t68 = @simp.rewrite_tac(@list.List([thm_store.get("MEM"), thm_store.get("ALL")]))
   let t70 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -934,16 +664,10 @@ fn step_48() -> Unit raise {
 }
 
 ///|
-/// `ALL_IMP`
-pub fn all_imp() -> @kernel.Thm {
-  thm_store.get("ALL_IMP")
-}
-
-///|
 /// NOT_EX
 fn step_49() -> Unit raise {
   let t71 = @simp.asm_rewrite_tac(
-    @list.List([ex(), all(), @class.de_morgan_thm()]),
+    @list.List([thm_store.get("EX"), thm_store.get("ALL"), @class.thm("DE_MORGAN_THM")]),
   )
   let t72 = @tactics.then_tac(
     @tactics.then_tac(@tactics.gen_tac, list_induct_tac),
@@ -958,16 +682,10 @@ fn step_49() -> Unit raise {
 }
 
 ///|
-/// `NOT_EX`
-pub fn not_ex() -> @kernel.Thm {
-  thm_store.get("NOT_EX")
-}
-
-///|
 /// NOT_ALL
 fn step_50() -> Unit raise {
   let t73 = @simp.asm_rewrite_tac(
-    @list.List([ex(), all(), @class.de_morgan_thm()]),
+    @list.List([thm_store.get("EX"), thm_store.get("ALL"), @class.thm("DE_MORGAN_THM")]),
   )
   let t74 = @tactics.then_tac(
     @tactics.then_tac(@tactics.gen_tac, list_induct_tac),
@@ -982,15 +700,9 @@ fn step_50() -> Unit raise {
 }
 
 ///|
-/// `NOT_ALL`
-pub fn not_all() -> @kernel.Thm {
-  thm_store.get("NOT_ALL")
-}
-
-///|
 /// ALL_MAP
 fn step_51() -> Unit raise {
-  let t75 = @simp.asm_rewrite_tac(@list.List([all(), map(), @trivia.o_thm()]))
+  let t75 = @simp.asm_rewrite_tac(@list.List([thm_store.get("ALL"), thm_store.get("MAP"), @trivia.thm("o_THM")]))
   let t76 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac),
@@ -1007,12 +719,6 @@ fn step_51() -> Unit raise {
 }
 
 ///|
-/// `ALL_MAP`
-pub fn all_map() -> @kernel.Thm {
-  thm_store.get("ALL_MAP")
-}
-
-///|
 /// ALL_EQ
 fn step_52() -> Unit raise {
   let t78 = @simp.asm_rewrite_tac(@list.List([]))
@@ -1023,7 +729,7 @@ fn step_52() -> Unit raise {
         @tactics.then_tac(
           @tactics.then_tac(
             list_induct_tac,
-            @simp.rewrite_tac(@list.List([all()])),
+            @simp.rewrite_tac(@list.List([thm_store.get("ALL")])),
           ),
           @tactics.strip_tac,
         ),
@@ -1042,17 +748,11 @@ fn step_52() -> Unit raise {
 }
 
 ///|
-/// `ALL_EQ`
-pub fn all_eq() -> @kernel.Thm {
-  thm_store.get("ALL_EQ")
-}
-
-///|
 /// ALL_T
 fn step_53() -> Unit raise {
   let t80 = @tactics.then_tac(
     list_induct_tac,
-    @simp.asm_rewrite_tac(@list.List([all()])),
+    @simp.asm_rewrite_tac(@list.List([thm_store.get("ALL")])),
   )
   thm_store.set("ALL_T",
     @tactics.prove(@term_syntax.parse_term("∀ l : List[A], ALL((x : A) => true, l)"), t80),
@@ -1060,16 +760,10 @@ fn step_53() -> Unit raise {
 }
 
 ///|
-/// `ALL_T`
-pub fn all_t() -> @kernel.Thm {
-  thm_store.get("ALL_T")
-}
-
-///|
 /// MAP_EQ_ALL2
 fn step_54() -> Unit raise {
   let t82 = @meson.asm_meson_tac(@list.List([]))
-  let t81 = @simp.asm_rewrite_tac(@list.List([map(), all2(), cons_11()]))
+  let t81 = @simp.asm_rewrite_tac(@list.List([thm_store.get("MAP"), thm_store.get("ALL2"), thm_store.get("CONS_11")]))
   let t83 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(@tactics.gen_tac, @tactics.repeat_tac(list_induct_tac)),
@@ -1086,15 +780,9 @@ fn step_54() -> Unit raise {
 }
 
 ///|
-/// `MAP_EQ_ALL2`
-pub fn map_eq_all2() -> @kernel.Thm {
-  thm_store.get("MAP_EQ_ALL2")
-}
-
-///|
 /// ALL2_MAP
 fn step_55() -> Unit raise {
-  let t84 = @simp.asm_rewrite_tac(@list.List([all2(), map(), all()]))
+  let t84 = @simp.asm_rewrite_tac(@list.List([thm_store.get("ALL2"), thm_store.get("MAP"), thm_store.get("ALL")]))
   let t85 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac),
@@ -1111,12 +799,6 @@ fn step_55() -> Unit raise {
 }
 
 ///|
-/// `ALL2_MAP`
-pub fn all2_map() -> @kernel.Thm {
-  thm_store.get("ALL2_MAP")
-}
-
-///|
 /// MAP_EQ_DEGEN
 fn step_56() -> Unit raise {
   let t89 = @simp.asm_rewrite_tac(@list.List([]))
@@ -1129,7 +811,7 @@ fn step_56() -> Unit raise {
         @tactics.then_tac(
           @tactics.then_tac(
             list_induct_tac,
-            @simp.rewrite_tac(@list.List([all(), map(), cons_11()])),
+            @simp.rewrite_tac(@list.List([thm_store.get("ALL"), thm_store.get("MAP"), thm_store.get("CONS_11")])),
           ),
           t86,
         ),
@@ -1148,22 +830,16 @@ fn step_56() -> Unit raise {
 }
 
 ///|
-/// `MAP_EQ_DEGEN`
-pub fn map_eq_degen() -> @kernel.Thm {
-  thm_store.get("MAP_EQ_DEGEN")
-}
-
-///|
 /// ALL2_AND_RIGHT
 fn step_57() -> Unit raise {
-  let t92 = @simp.rewrite_tac(@list.List([@theorems.conj_aci()]))
-  let t91 = @simp.asm_rewrite_tac(@list.List([all(), all2()]))
+  let t92 = @simp.rewrite_tac(@list.List([@theorems.thm("CONJ_ACI")]))
+  let t91 = @simp.asm_rewrite_tac(@list.List([thm_store.get("ALL"), thm_store.get("ALL2")]))
   let t93 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.then_tac(
           list_induct_tac,
-          @simp.asm_rewrite_tac(@list.List([all(), all2()])),
+          @simp.asm_rewrite_tac(@list.List([thm_store.get("ALL"), thm_store.get("ALL2")])),
         ),
         list_induct_tac,
       ),
@@ -1180,15 +856,9 @@ fn step_57() -> Unit raise {
 }
 
 ///|
-/// `ALL2_AND_RIGHT`
-pub fn all2_and_right() -> @kernel.Thm {
-  thm_store.get("ALL2_AND_RIGHT")
-}
-
-///|
 /// ITLIST_APPEND
 fn step_58() -> Unit raise {
-  let t94 = @simp.asm_rewrite_tac(@list.List([itlist(), append()]))
+  let t94 = @simp.asm_rewrite_tac(@list.List([thm_store.get("ITLIST"), thm_store.get("APPEND")]))
   let t95 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac),
@@ -1205,15 +875,9 @@ fn step_58() -> Unit raise {
 }
 
 ///|
-/// `ITLIST_APPEND`
-pub fn itlist_append() -> @kernel.Thm {
-  thm_store.get("ITLIST_APPEND")
-}
-
-///|
 /// ITLIST_EXTRA
 fn step_59() -> Unit raise {
-  let t96 = @simp.rewrite_tac(@list.List([itlist_append(), itlist()]))
+  let t96 = @simp.rewrite_tac(@list.List([thm_store.get("ITLIST_APPEND"), thm_store.get("ITLIST")]))
   thm_store.set("ITLIST_EXTRA",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A, B) -> B, ∀ l : List[A], ITLIST(f, APPEND(l, [(a : A)]), (b : B)) == ITLIST(f, l, f(a, b))"),
@@ -1223,16 +887,10 @@ fn step_59() -> Unit raise {
 }
 
 ///|
-/// `ITLIST_EXTRA`
-pub fn itlist_extra() -> @kernel.Thm {
-  thm_store.get("ITLIST_EXTRA")
-}
-
-///|
 /// ALL_MP
 fn step_60() -> Unit raise {
   let t98 = @meson.asm_meson_tac(@list.List([]))
-  let t97 = @simp.rewrite_tac(@list.List([all()]))
+  let t97 = @simp.rewrite_tac(@list.List([thm_store.get("ALL")]))
   let t99 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -1252,15 +910,9 @@ fn step_60() -> Unit raise {
 }
 
 ///|
-/// `ALL_MP`
-pub fn all_mp() -> @kernel.Thm {
-  thm_store.get("ALL_MP")
-}
-
-///|
 /// AND_ALL
 fn step_61() -> Unit raise {
-  let t100 = @simp.asm_rewrite_tac(@list.List([all(), @theorems.conj_aci()]))
+  let t100 = @simp.asm_rewrite_tac(@list.List([thm_store.get("ALL"), @theorems.thm("CONJ_ACI")]))
   let t101 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.conv_tac(@equal.once_depth_conv(@equal.sym_conv)),
@@ -1277,16 +929,10 @@ fn step_61() -> Unit raise {
 }
 
 ///|
-/// `AND_ALL`
-pub fn and_all() -> @kernel.Thm {
-  thm_store.get("AND_ALL")
-}
-
-///|
 /// EX_IMP
 fn step_62() -> Unit raise {
   let t103 = @meson.asm_meson_tac(@list.List([]))
-  let t102 = @simp.rewrite_tac(@list.List([mem(), ex()]))
+  let t102 = @simp.rewrite_tac(@list.List([thm_store.get("MEM"), thm_store.get("EX")]))
   let t104 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -1306,16 +952,10 @@ fn step_62() -> Unit raise {
 }
 
 ///|
-/// `EX_IMP`
-pub fn ex_imp() -> @kernel.Thm {
-  thm_store.get("EX_IMP")
-}
-
-///|
 /// ALL_MEM
 fn step_63() -> Unit raise {
   let t106 = @meson.asm_meson_tac(@list.List([]))
-  let t105 = @simp.rewrite_tac(@list.List([all(), mem()]))
+  let t105 = @simp.rewrite_tac(@list.List([thm_store.get("ALL"), thm_store.get("MEM")]))
   let t107 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(@tactics.gen_tac, list_induct_tac),
@@ -1332,17 +972,11 @@ fn step_63() -> Unit raise {
 }
 
 ///|
-/// `ALL_MEM`
-pub fn all_mem() -> @kernel.Thm {
-  thm_store.get("ALL_MEM")
-}
-
-///|
 /// LENGTH_REPLICATE
 fn step_64() -> Unit raise {
   let t108 = @tactics.then_tac(
     @nums.induct_tac,
-    @simp.asm_rewrite_tac(@list.List([length(), replicate()])),
+    @simp.asm_rewrite_tac(@list.List([thm_store.get("LENGTH"), thm_store.get("REPLICATE")])),
   )
   thm_store.set("LENGTH_REPLICATE",
     @tactics.prove(
@@ -1353,19 +987,13 @@ fn step_64() -> Unit raise {
 }
 
 ///|
-/// `LENGTH_REPLICATE`
-pub fn length_replicate() -> @kernel.Thm {
-  thm_store.get("LENGTH_REPLICATE")
-}
-
-///|
 /// MEM_REPLICATE
 fn step_65() -> Unit raise {
   let t109 = @meson.meson_tac(@list.List([]))
   let t110 = @tactics.then_tac(
     @tactics.then_tac(
       @nums.induct_tac,
-      @simp.asm_rewrite_tac(@list.List([mem(), replicate(), @nums.not_suc()])),
+      @simp.asm_rewrite_tac(@list.List([thm_store.get("MEM"), thm_store.get("REPLICATE"), @nums.thm("NOT_SUC")])),
     ),
     t109,
   )
@@ -1378,15 +1006,9 @@ fn step_65() -> Unit raise {
 }
 
 ///|
-/// `MEM_REPLICATE`
-pub fn mem_replicate() -> @kernel.Thm {
-  thm_store.get("MEM_REPLICATE")
-}
-
-///|
 /// EX_MAP
 fn step_66() -> Unit raise {
-  let t111 = @simp.asm_rewrite_tac(@list.List([map(), ex(), @trivia.o_thm()]))
+  let t111 = @simp.asm_rewrite_tac(@list.List([thm_store.get("MAP"), thm_store.get("EX"), @trivia.thm("o_THM")]))
   let t112 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac),
@@ -1403,16 +1025,10 @@ fn step_66() -> Unit raise {
 }
 
 ///|
-/// `EX_MAP`
-pub fn ex_map() -> @kernel.Thm {
-  thm_store.get("EX_MAP")
-}
-
-///|
 /// EXISTS_EX
 fn step_67() -> Unit raise {
   let t114 = @meson.asm_meson_tac(@list.List([]))
-  let t113 = @simp.asm_rewrite_tac(@list.List([ex()]))
+  let t113 = @simp.asm_rewrite_tac(@list.List([thm_store.get("EX")]))
   let t115 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(@tactics.gen_tac, list_induct_tac),
@@ -1429,16 +1045,10 @@ fn step_67() -> Unit raise {
 }
 
 ///|
-/// `EXISTS_EX`
-pub fn exists_ex() -> @kernel.Thm {
-  thm_store.get("EXISTS_EX")
-}
-
-///|
 /// FORALL_ALL
 fn step_68() -> Unit raise {
   let t117 = @meson.asm_meson_tac(@list.List([]))
-  let t116 = @simp.asm_rewrite_tac(@list.List([all()]))
+  let t116 = @simp.asm_rewrite_tac(@list.List([thm_store.get("ALL")]))
   let t118 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(@tactics.gen_tac, list_induct_tac),
@@ -1455,16 +1065,10 @@ fn step_68() -> Unit raise {
 }
 
 ///|
-/// `FORALL_ALL`
-pub fn forall_all() -> @kernel.Thm {
-  thm_store.get("FORALL_ALL")
-}
-
-///|
 /// MEM_APPEND
 fn step_69() -> Unit raise {
   let t119 = @simp.asm_rewrite_tac(
-    @list.List([mem(), append(), @theorems.disj_aci()]),
+    @list.List([thm_store.get("MEM"), thm_store.get("APPEND"), @theorems.thm("DISJ_ACI")]),
   )
   let t120 = @tactics.then_tac(
     @tactics.then_tac(@tactics.gen_tac, list_induct_tac),
@@ -1479,16 +1083,10 @@ fn step_69() -> Unit raise {
 }
 
 ///|
-/// `MEM_APPEND`
-pub fn mem_append() -> @kernel.Thm {
-  thm_store.get("MEM_APPEND")
-}
-
-///|
 /// MEM_MAP
 fn step_70() -> Unit raise {
   let t122 = @meson.meson_tac(@list.List([]))
-  let t121 = @simp.asm_rewrite_tac(@list.List([mem(), map()]))
+  let t121 = @simp.asm_rewrite_tac(@list.List([thm_store.get("MEM"), thm_store.get("MAP")]))
   let t123 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -1508,16 +1106,10 @@ fn step_70() -> Unit raise {
 }
 
 ///|
-/// `MEM_MAP`
-pub fn mem_map() -> @kernel.Thm {
-  thm_store.get("MEM_MAP")
-}
-
-///|
 /// FILTER_APPEND
 fn step_71() -> Unit raise {
-  let t125 = @simp.asm_rewrite_tac(@list.List([append()]))
-  let t124 = @simp.asm_rewrite_tac(@list.List([filter(), append()]))
+  let t125 = @simp.asm_rewrite_tac(@list.List([thm_store.get("APPEND")]))
+  let t124 = @simp.asm_rewrite_tac(@list.List([thm_store.get("FILTER"), thm_store.get("APPEND")]))
   let t126 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -1540,17 +1132,11 @@ fn step_71() -> Unit raise {
 }
 
 ///|
-/// `FILTER_APPEND`
-pub fn filter_append() -> @kernel.Thm {
-  thm_store.get("FILTER_APPEND")
-}
-
-///|
 /// FILTER_MAP
 fn step_72() -> Unit raise {
-  let t128 = @simp.rewrite_tac(@list.List([map()]))
+  let t128 = @simp.rewrite_tac(@list.List([thm_store.get("MAP")]))
   let t127 = @simp.asm_rewrite_tac(
-    @list.List([map(), filter(), @trivia.o_thm()]),
+    @list.List([thm_store.get("MAP"), thm_store.get("FILTER"), @trivia.thm("o_THM")]),
   )
   let t129 = @tactics.then_tac(
     @tactics.then_tac(
@@ -1574,17 +1160,11 @@ fn step_72() -> Unit raise {
 }
 
 ///|
-/// `FILTER_MAP`
-pub fn filter_map() -> @kernel.Thm {
-  thm_store.get("FILTER_MAP")
-}
-
-///|
 /// MEM_FILTER
 fn step_73() -> Unit raise {
   let t132 = @meson.asm_meson_tac(@list.List([]))
-  let t131 = @simp.asm_rewrite_tac(@list.List([mem()]))
-  let t130 = @simp.asm_rewrite_tac(@list.List([mem(), filter()]))
+  let t131 = @simp.asm_rewrite_tac(@list.List([thm_store.get("MEM")]))
+  let t130 = @simp.asm_rewrite_tac(@list.List([thm_store.get("MEM"), thm_store.get("FILTER")]))
   let t133 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -1610,17 +1190,11 @@ fn step_73() -> Unit raise {
 }
 
 ///|
-/// `MEM_FILTER`
-pub fn mem_filter() -> @kernel.Thm {
-  thm_store.get("MEM_FILTER")
-}
-
-///|
 /// LENGTH_FILTER
 fn step_74() -> Unit raise {
-  let t136 = @meson.asm_meson_tac(@list.List([@arith.le_trans(), @arith.le()]))
-  let t135 = @simp.asm_rewrite_tac(@list.List([length(), @arith.le_suc()]))
-  let t134 = @simp.asm_rewrite_tac(@list.List([filter(), @arith.le_refl()]))
+  let t136 = @meson.asm_meson_tac(@list.List([@arith.thm("LE_TRANS"), @arith.thm("LE")]))
+  let t135 = @simp.asm_rewrite_tac(@list.List([thm_store.get("LENGTH"), @arith.thm("LE_SUC")]))
+  let t134 = @simp.asm_rewrite_tac(@list.List([thm_store.get("FILTER"), @arith.thm("LE_REFL")]))
   let t137 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -1643,16 +1217,10 @@ fn step_74() -> Unit raise {
 }
 
 ///|
-/// `LENGTH_FILTER`
-pub fn length_filter() -> @kernel.Thm {
-  thm_store.get("LENGTH_FILTER")
-}
-
-///|
 /// EX_MEM
 fn step_75() -> Unit raise {
   let t139 = @meson.asm_meson_tac(@list.List([]))
-  let t138 = @simp.asm_rewrite_tac(@list.List([ex(), mem()]))
+  let t138 = @simp.asm_rewrite_tac(@list.List([thm_store.get("EX"), thm_store.get("MEM")]))
   let t140 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(@tactics.gen_tac, list_induct_tac),
@@ -1669,22 +1237,16 @@ fn step_75() -> Unit raise {
 }
 
 ///|
-/// `EX_MEM`
-pub fn ex_mem() -> @kernel.Thm {
-  thm_store.get("EX_MEM")
-}
-
-///|
 /// MAP_FST_ZIP
 fn step_76() -> Unit raise {
   let t141 = @simp.asm_simp_tac(
     @list.List([
-      length(),
-      @nums.suc_inj(),
-      map(),
-      @pair.fst(),
-      zip(),
-      @nums.not_suc(),
+      thm_store.get("LENGTH"),
+      @nums.thm("SUC_INJ"),
+      thm_store.get("MAP"),
+      @pair.thm("FST"),
+      thm_store.get("ZIP"),
+      @nums.thm("NOT_SUC"),
     ]),
   )
   let t142 = @tactics.then_tac(
@@ -1700,22 +1262,16 @@ fn step_76() -> Unit raise {
 }
 
 ///|
-/// `MAP_FST_ZIP`
-pub fn map_fst_zip() -> @kernel.Thm {
-  thm_store.get("MAP_FST_ZIP")
-}
-
-///|
 /// MAP_SND_ZIP
 fn step_77() -> Unit raise {
   let t143 = @simp.asm_simp_tac(
     @list.List([
-      length(),
-      @nums.suc_inj(),
-      map(),
-      @pair.fst(),
-      zip(),
-      @nums.not_suc(),
+      thm_store.get("LENGTH"),
+      @nums.thm("SUC_INJ"),
+      thm_store.get("MAP"),
+      @pair.thm("FST"),
+      thm_store.get("ZIP"),
+      @nums.thm("NOT_SUC"),
     ]),
   )
   let t144 = @tactics.then_tac(
@@ -1731,16 +1287,10 @@ fn step_77() -> Unit raise {
 }
 
 ///|
-/// `MAP_SND_ZIP`
-pub fn map_snd_zip() -> @kernel.Thm {
-  thm_store.get("MAP_SND_ZIP")
-}
-
-///|
 /// LENGTH_ZIP
 fn step_78() -> Unit raise {
   let t145 = @simp.asm_simp_tac(
-    @list.List([length(), @nums.not_suc(), zip(), @nums.suc_inj()]),
+    @list.List([thm_store.get("LENGTH"), @nums.thm("NOT_SUC"), thm_store.get("ZIP"), @nums.thm("SUC_INJ")]),
   )
   let t146 = @tactics.then_tac(
     @tactics.repeat_tac(@tactics.orelse_tac(list_induct_tac, @tactics.gen_tac)),
@@ -1755,15 +1305,9 @@ fn step_78() -> Unit raise {
 }
 
 ///|
-/// `LENGTH_ZIP`
-pub fn length_zip() -> @kernel.Thm {
-  thm_store.get("LENGTH_ZIP")
-}
-
-///|
 /// MEM_ASSOC
 fn step_79() -> Unit raise {
-  let t148 = @meson.asm_meson_tac(@list.List([@pair.pair(), @pair.fst()]))
+  let t148 = @meson.asm_meson_tac(@list.List([@pair.thm("PAIR"), @pair.thm("FST")]))
   let t147 = @simp.asm_rewrite_tac(@list.List([]))
   let t149 = @tactics.then_tac(
     @tactics.then_tac(
@@ -1771,7 +1315,7 @@ fn step_79() -> Unit raise {
         @tactics.then_tac(
           @tactics.then_tac(
             list_induct_tac,
-            @simp.asm_rewrite_tac(@list.List([mem(), map(), assoc()])),
+            @simp.asm_rewrite_tac(@list.List([thm_store.get("MEM"), thm_store.get("MAP"), thm_store.get("ASSOC")])),
           ),
           @tactics.gen_tac,
         ),
@@ -1790,16 +1334,10 @@ fn step_79() -> Unit raise {
 }
 
 ///|
-/// `MEM_ASSOC`
-pub fn mem_assoc() -> @kernel.Thm {
-  thm_store.get("MEM_ASSOC")
-}
-
-///|
 /// ALL_APPEND
 fn step_80() -> Unit raise {
   let t150 = @simp.asm_rewrite_tac(
-    @list.List([all(), append(), @equal.gsym(@theorems.conj_assoc())]),
+    @list.List([thm_store.get("ALL"), thm_store.get("APPEND"), @equal.gsym(@theorems.thm("CONJ_ASSOC"))]),
   )
   let t151 = @tactics.then_tac(
     @tactics.then_tac(@tactics.gen_tac, list_induct_tac),
@@ -1814,21 +1352,15 @@ fn step_80() -> Unit raise {
 }
 
 ///|
-/// `ALL_APPEND`
-pub fn all_append() -> @kernel.Thm {
-  thm_store.get("ALL_APPEND")
-}
-
-///|
 /// MEM_EL
 fn step_81() -> Unit raise {
-  let t152 = @simp.asm_simp_tac(@list.List([el(), hd(), @arith.lt_suc(), tl()]))
+  let t152 = @simp.asm_simp_tac(@list.List([thm_store.get("EL"), thm_store.get("HD"), @arith.thm("LT_SUC"), thm_store.get("TL")]))
   let t153 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
         list_induct_tac,
         @simp.rewrite_tac(
-          @list.List([mem(), @bool.conjunct1(@arith.lt()), length()]),
+          @list.List([thm_store.get("MEM"), @bool.conjunct1(@arith.thm("LT")), thm_store.get("LENGTH")]),
         ),
       ),
       @nums.induct_tac,
@@ -1844,16 +1376,10 @@ fn step_81() -> Unit raise {
 }
 
 ///|
-/// `MEM_EL`
-pub fn mem_el() -> @kernel.Thm {
-  thm_store.get("MEM_EL")
-}
-
-///|
 /// MEM_EXISTS_EL
 fn step_82() -> Unit raise {
   let t158 = @simp.rewrite_tac(
-    @list.List([@arith.lt_suc(), @arith.lt_0(), el(), hd(), tl()]),
+    @list.List([@arith.thm("LT_SUC"), @arith.thm("LT_0"), thm_store.get("EL"), thm_store.get("HD"), thm_store.get("TL")]),
   )
   let t157 = @simp.gen_rewrite_tac(
     fn(
@@ -1864,7 +1390,7 @@ fn step_82() -> Unit raise {
     },
     @list.List([
       @meson.meson(
-        @list.List([@nums.num_cases()]),
+        @list.List([@nums.thm("num_CASES")]),
         @term_syntax.parse_term("(∃ i : Num, (P : (Num) -> Bool)(i)) == (P(0) || (∃ i : Num, P(SUC(i))))"),
       ),
     ]),
@@ -1875,7 +1401,7 @@ fn step_82() -> Unit raise {
         @tactics.then_tac(
           list_induct_tac,
           @simp.asm_rewrite_tac(
-            @list.List([length(), el(), mem(), @bool.conjunct1(@arith.lt())]),
+            @list.List([thm_store.get("LENGTH"), thm_store.get("EL"), thm_store.get("MEM"), @bool.conjunct1(@arith.thm("LT"))]),
           ),
         ),
         @tactics.gen_tac,
@@ -1893,17 +1419,11 @@ fn step_82() -> Unit raise {
 }
 
 ///|
-/// `MEM_EXISTS_EL`
-pub fn mem_exists_el() -> @kernel.Thm {
-  thm_store.get("MEM_EXISTS_EL")
-}
-
-///|
 /// ALL_EL
 fn step_83() -> Unit raise {
   let t160 = @meson.meson_tac(@list.List([]))
   let t161 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([@equal.gsym(all_mem()), mem_exists_el()])),
+    @simp.rewrite_tac(@list.List([@equal.gsym(thm_store.get("ALL_MEM")), thm_store.get("MEM_EXISTS_EL")])),
     t160,
   )
   thm_store.set("ALL_EL",
@@ -1915,15 +1435,9 @@ fn step_83() -> Unit raise {
 }
 
 ///|
-/// `ALL_EL`
-pub fn all_el() -> @kernel.Thm {
-  thm_store.get("ALL_EL")
-}
-
-///|
 /// ALL2_MAP2
 fn step_84() -> Unit raise {
-  let t162 = @simp.asm_rewrite_tac(@list.List([all2(), map()]))
+  let t162 = @simp.asm_rewrite_tac(@list.List([thm_store.get("ALL2"), thm_store.get("MAP")]))
   let t163 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -1943,16 +1457,10 @@ fn step_84() -> Unit raise {
 }
 
 ///|
-/// `ALL2_MAP2`
-pub fn all2_map2() -> @kernel.Thm {
-  thm_store.get("ALL2_MAP2")
-}
-
-///|
 /// AND_ALL2
 fn step_85() -> Unit raise {
-  let t166 = @simp.rewrite_tac(@list.List([@theorems.conj_aci()]))
-  let t165 = @simp.asm_rewrite_tac(@list.List([all2()]))
+  let t166 = @simp.rewrite_tac(@list.List([@theorems.thm("CONJ_ACI")]))
+  let t165 = @simp.asm_rewrite_tac(@list.List([thm_store.get("ALL2")]))
   let t164 = @tactics.conv_tac(@equal.once_depth_conv(@equal.sym_conv))
   let t167 = @tactics.then_tac(
     @tactics.then_tac(
@@ -1979,17 +1487,11 @@ fn step_85() -> Unit raise {
 }
 
 ///|
-/// `AND_ALL2`
-pub fn and_all2() -> @kernel.Thm {
-  thm_store.get("AND_ALL2")
-}
-
-///|
 /// ALLPAIRS_SYM
 fn step_86() -> Unit raise {
   let t170 = @meson.asm_meson_tac(@list.List([]))
-  let t169 = @simp.asm_rewrite_tac(@list.List([allpairs(), all()]))
-  let t168 = @simp.rewrite_tac(@list.List([allpairs()]))
+  let t169 = @simp.asm_rewrite_tac(@list.List([thm_store.get("ALLPAIRS"), thm_store.get("ALL")]))
+  let t168 = @simp.rewrite_tac(@list.List([thm_store.get("ALLPAIRS")]))
   let t171 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -2012,17 +1514,11 @@ fn step_86() -> Unit raise {
 }
 
 ///|
-/// `ALLPAIRS_SYM`
-pub fn allpairs_sym() -> @kernel.Thm {
-  thm_store.get("ALLPAIRS_SYM")
-}
-
-///|
 /// ALLPAIRS_MEM
 fn step_87() -> Unit raise {
   let t173 = @meson.asm_meson_tac(@list.List([]))
   let t172 = @simp.rewrite_tac(
-    @list.List([allpairs(), @equal.gsym(all_mem()), mem()]),
+    @list.List([thm_store.get("ALLPAIRS"), @equal.gsym(thm_store.get("ALL_MEM")), thm_store.get("MEM")]),
   )
   let t174 = @tactics.then_tac(
     @tactics.then_tac(
@@ -2040,17 +1536,11 @@ fn step_87() -> Unit raise {
 }
 
 ///|
-/// `ALLPAIRS_MEM`
-pub fn allpairs_mem() -> @kernel.Thm {
-  thm_store.get("ALLPAIRS_MEM")
-}
-
-///|
 /// ALLPAIRS_MAP
 fn step_88() -> Unit raise {
   let t175 = @meson.meson_tac(@list.List([]))
   let t176 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([@equal.gsym(allpairs_mem()), mem_map()])),
+    @simp.rewrite_tac(@list.List([@equal.gsym(thm_store.get("ALLPAIRS_MEM")), thm_store.get("MEM_MAP")])),
     t175,
   )
   thm_store.set("ALLPAIRS_MAP",
@@ -2062,18 +1552,12 @@ fn step_88() -> Unit raise {
 }
 
 ///|
-/// `ALLPAIRS_MAP`
-pub fn allpairs_map() -> @kernel.Thm {
-  thm_store.get("ALLPAIRS_MAP")
-}
-
-///|
 /// ALLPAIRS_EQ
 fn step_89() -> Unit raise {
   let t178 = @meson.meson_tac(@list.List([]))
-  let t177 = @equal.gsym(all_mem())
+  let t177 = @equal.gsym(thm_store.get("ALL_MEM"))
   let t179 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([@equal.gsym(allpairs_mem()), t177])),
+    @simp.rewrite_tac(@list.List([@equal.gsym(thm_store.get("ALLPAIRS_MEM")), t177])),
     t178,
   )
   thm_store.set("ALLPAIRS_EQ",
@@ -2085,15 +1569,9 @@ fn step_89() -> Unit raise {
 }
 
 ///|
-/// `ALLPAIRS_EQ`
-pub fn allpairs_eq() -> @kernel.Thm {
-  thm_store.get("ALLPAIRS_EQ")
-}
-
-///|
 /// ALL2_ALL
 fn step_90() -> Unit raise {
-  let t180 = @simp.asm_rewrite_tac(@list.List([all2(), all()]))
+  let t180 = @simp.asm_rewrite_tac(@list.List([thm_store.get("ALL2"), thm_store.get("ALL")]))
   let t181 = @tactics.then_tac(
     @tactics.then_tac(@tactics.gen_tac, list_induct_tac),
     t180,
@@ -2107,19 +1585,13 @@ fn step_90() -> Unit raise {
 }
 
 ///|
-/// `ALL2_ALL`
-pub fn all2_all() -> @kernel.Thm {
-  thm_store.get("ALL2_ALL")
-}
-
-///|
 /// APPEND_EQ_NIL
 fn step_91() -> Unit raise {
   let t182 = @simp.rewrite_tac(
     @list.List([
-      @equal.gsym(length_eq_nil()),
-      length_append(),
-      @arith.add_eq_0(),
+      @equal.gsym(thm_store.get("LENGTH_EQ_NIL")),
+      thm_store.get("LENGTH_APPEND"),
+      @arith.thm("ADD_EQ_0"),
     ]),
   )
   thm_store.set("APPEND_EQ_NIL",
@@ -2131,17 +1603,11 @@ fn step_91() -> Unit raise {
 }
 
 ///|
-/// `APPEND_EQ_NIL`
-pub fn append_eq_nil() -> @kernel.Thm {
-  thm_store.get("APPEND_EQ_NIL")
-}
-
-///|
 /// APPEND_LCANCEL
 fn step_92() -> Unit raise {
   let t183 = @tactics.then_tac(
     list_induct_tac,
-    @simp.asm_rewrite_tac(@list.List([append(), cons_11()])),
+    @simp.asm_rewrite_tac(@list.List([thm_store.get("APPEND"), thm_store.get("CONS_11")])),
   )
   thm_store.set("APPEND_LCANCEL",
     @tactics.prove(
@@ -2152,20 +1618,14 @@ fn step_92() -> Unit raise {
 }
 
 ///|
-/// `APPEND_LCANCEL`
-pub fn append_lcancel() -> @kernel.Thm {
-  thm_store.get("APPEND_LCANCEL")
-}
-
-///|
 /// APPEND_RCANCEL
 fn step_93() -> Unit raise {
-  let t184 = @simp.rewrite_tac(@list.List([reverse_append(), append_lcancel()]))
+  let t184 = @simp.rewrite_tac(@list.List([thm_store.get("REVERSE_APPEND"), thm_store.get("APPEND_LCANCEL")]))
   let t185 = @tactics.then_tac(
     @simp.once_rewrite_tac(
       @list.List([
         @meson.meson(
-          @list.List([reverse_reverse()]),
+          @list.List([thm_store.get("REVERSE_REVERSE")]),
           @term_syntax.parse_term("((l : List[_]) == (l' : List[_])) == (REVERSE(l) == REVERSE(l'))"),
         ),
       ]),
@@ -2181,21 +1641,15 @@ fn step_93() -> Unit raise {
 }
 
 ///|
-/// `APPEND_RCANCEL`
-pub fn append_rcancel() -> @kernel.Thm {
-  thm_store.get("APPEND_RCANCEL")
-}
-
-///|
 /// LENGTH_MAP2
 fn step_94() -> Unit raise {
   let t186 = @simp.asm_simp_tac(
     @list.List([
-      length(),
-      not_cons_nil(),
-      @nums.not_suc(),
-      map2(),
-      @nums.suc_inj(),
+      thm_store.get("LENGTH"),
+      thm_store.get("NOT_CONS_NIL"),
+      @nums.thm("NOT_SUC"),
+      thm_store.get("MAP2"),
+      @nums.thm("SUC_INJ"),
     ]),
   )
   let t187 = @tactics.then_tac(
@@ -2214,19 +1668,13 @@ fn step_94() -> Unit raise {
 }
 
 ///|
-/// `LENGTH_MAP2`
-pub fn length_map2() -> @kernel.Thm {
-  thm_store.get("LENGTH_MAP2")
-}
-
-///|
 /// EL_MAP2
 fn step_95() -> Unit raise {
   let t189 = @simp.asm_simp_tac(
-    @list.List([length(), map2(), el(), hd(), tl(), @arith.lt_suc()]),
+    @list.List([thm_store.get("LENGTH"), thm_store.get("MAP2"), thm_store.get("EL"), thm_store.get("HD"), thm_store.get("TL"), @arith.thm("LT_SUC")]),
   )
   let t188 = @simp.asm_simp_tac(
-    @list.List([length(), @bool.conjunct1(@arith.lt())]),
+    @list.List([thm_store.get("LENGTH"), @bool.conjunct1(@arith.thm("LT"))]),
   )
   let t190 = @tactics.then_tac(
     @tactics.then_tac(
@@ -2250,15 +1698,9 @@ fn step_95() -> Unit raise {
 }
 
 ///|
-/// `EL_MAP2`
-pub fn el_map2() -> @kernel.Thm {
-  thm_store.get("EL_MAP2")
-}
-
-///|
 /// MAP_EQ_NIL
 fn step_96() -> Unit raise {
-  let t191 = @simp.rewrite_tac(@list.List([map(), not_cons_nil()]))
+  let t191 = @simp.rewrite_tac(@list.List([thm_store.get("MAP"), thm_store.get("NOT_CONS_NIL")]))
   let t192 = @tactics.then_tac(
     @tactics.then_tac(@tactics.gen_tac, list_induct_tac),
     t191,
@@ -2272,21 +1714,15 @@ fn step_96() -> Unit raise {
 }
 
 ///|
-/// `MAP_EQ_NIL`
-pub fn map_eq_nil() -> @kernel.Thm {
-  thm_store.get("MAP_EQ_NIL")
-}
-
-///|
 /// INJECTIVE_MAP
 fn step_97() -> Unit raise {
   let t204 = @meson.asm_meson_tac(@list.List([]))
-  let t203 = @simp.asm_simp_tac(@list.List([map(), not_cons_nil(), cons_11()]))
+  let t203 = @simp.asm_simp_tac(@list.List([thm_store.get("MAP"), thm_store.get("NOT_CONS_NIL"), thm_store.get("CONS_11")]))
   let t205 = @tactics.then_tac(
     @tactics.then_tac(@tactics.repeat_tac(list_induct_tac), t203),
     t204,
   )
-  let t202 = @simp.asm_rewrite_tac(@list.List([map(), cons_11()]))
+  let t202 = @simp.asm_rewrite_tac(@list.List([thm_store.get("MAP"), thm_store.get("CONS_11")]))
   let t197 = @term_syntax.parse_term("[(y : A)]")
   let t198 = @list.List([@term_syntax.parse_term("[(x : A)]"), t197])
   let t201 = @tactics.first_x_assum(fn(
@@ -2390,20 +1826,14 @@ fn step_97() -> Unit raise {
 }
 
 ///|
-/// `INJECTIVE_MAP`
-pub fn injective_map() -> @kernel.Thm {
-  thm_store.get("INJECTIVE_MAP")
-}
-
-///|
 /// SURJECTIVE_MAP
 fn step_98() -> Unit raise {
-  let t219 = @meson.asm_meson_tac(@list.List([map()]))
-  let t217 = @tactics.match_mp_tac(@ind_types.list_induct())
+  let t219 = @meson.asm_meson_tac(@list.List([thm_store.get("MAP")]))
+  let t217 = @tactics.match_mp_tac(@ind_types.thm("list_INDUCT"))
   let t216 = @simp.rewrite_tac(
-    @list.List([map(), cons_11(), not_cons_nil(), map_eq_nil()]),
+    @list.List([thm_store.get("MAP"), thm_store.get("CONS_11"), thm_store.get("NOT_CONS_NIL"), thm_store.get("MAP_EQ_NIL")]),
   )
-  let t215 = @simp.rewrite_tac(@list.List([@theorems.left_imp_exists_thm()]))
+  let t215 = @simp.rewrite_tac(@list.List([@theorems.thm("LEFT_IMP_EXISTS_THM")]))
   let t211 = @term_syntax.parse_term("[(y : B)]")
   let t214 = @tactics.first_x_assum(fn(
     x213 : @kernel.Thm,
@@ -2505,17 +1935,11 @@ fn step_98() -> Unit raise {
 }
 
 ///|
-/// `SURJECTIVE_MAP`
-pub fn surjective_map() -> @kernel.Thm {
-  thm_store.get("SURJECTIVE_MAP")
-}
-
-///|
 /// MAP_ID
 fn step_99() -> Unit raise {
   let t221 = @tactics.then_tac(
     list_induct_tac,
-    @simp.asm_rewrite_tac(@list.List([map()])),
+    @simp.asm_rewrite_tac(@list.List([thm_store.get("MAP")])),
   )
   thm_store.set("MAP_ID",
     @tactics.prove(@term_syntax.parse_term("∀ l : List[A], MAP((x : A) => x, l) == l"), t221),
@@ -2523,30 +1947,18 @@ fn step_99() -> Unit raise {
 }
 
 ///|
-/// `MAP_ID`
-pub fn map_id() -> @kernel.Thm {
-  thm_store.get("MAP_ID")
-}
-
-///|
 /// MAP_I
 fn step_100() -> Unit raise {
   let t222 = @simp.rewrite_tac(
-    @list.List([@class.fun_eq_thm(), @trivia.i_def(), map_id()]),
+    @list.List([@class.thm("FUN_EQ_THM"), @trivia.thm("I_DEF"), thm_store.get("MAP_ID")]),
   )
   thm_store.set("MAP_I", @tactics.prove(@term_syntax.parse_term("(MAP : ((A) -> A, List[A]) -> List[A])((I : (A) -> A)) == (I : (List[A]) -> List[A])"), t222))
 }
 
 ///|
-/// `MAP_I`
-pub fn map_i() -> @kernel.Thm {
-  thm_store.get("MAP_I")
-}
-
-///|
 /// BUTLAST_CLAUSES
 fn step_101() -> Unit raise {
-  let t223 = @simp.rewrite_tac(@list.List([butlast(), not_cons_nil()]))
+  let t223 = @simp.rewrite_tac(@list.List([thm_store.get("BUTLAST"), thm_store.get("NOT_CONS_NIL")]))
   thm_store.set("BUTLAST_CLAUSES",
     @tactics.prove(
       @term_syntax.parse_term("(BUTLAST : (List[A]) -> List[A])((NIL : List[A])) == (NIL : List[A]) && (∀ a : A, (BUTLAST : (List[A]) -> List[A])([a]) == (NIL : List[A])) && (∀ a : A, ∀ h : A, ∀ t : List[A], (BUTLAST : (List[A]) -> List[A])((CONS : (A, List[A]) -> List[A])(a, (CONS : (A, List[A]) -> List[A])(h, t))) == (CONS : (A, List[A]) -> List[A])(a, (BUTLAST : (List[A]) -> List[A])((CONS : (A, List[A]) -> List[A])(h, t))))"),
@@ -2556,23 +1968,17 @@ fn step_101() -> Unit raise {
 }
 
 ///|
-/// `BUTLAST_CLAUSES`
-pub fn butlast_clauses() -> @kernel.Thm {
-  thm_store.get("BUTLAST_CLAUSES")
-}
-
-///|
 /// BUTLAST_APPEND
 fn step_102() -> Unit raise {
   let t224 = @simp.asm_simp_tac(
-    @list.List([append(), butlast(), append_eq_nil()]),
+    @list.List([thm_store.get("APPEND"), thm_store.get("BUTLAST"), thm_store.get("APPEND_EQ_NIL")]),
   )
   let t225 = @tactics.then_tac(
     @tactics.then_tac(
       @simp.simp_tac(
         @list.List([
-          @class.cond_rand(),
-          append_nil(),
+          @class.thm("COND_RAND"),
+          thm_store.get("APPEND_NIL"),
           @meson.meson(
             @list.List([]),
             @term_syntax.parse_term("(if (p : Bool) { true } else { (q : Bool) }) == (!p → q)"),
@@ -2592,20 +1998,14 @@ fn step_102() -> Unit raise {
 }
 
 ///|
-/// `BUTLAST_APPEND`
-pub fn butlast_append() -> @kernel.Thm {
-  thm_store.get("BUTLAST_APPEND")
-}
-
-///|
 /// APPEND_BUTLAST_LAST
 fn step_103() -> Unit raise {
-  let t226 = @simp.asm_simp_tac(@list.List([append()]))
+  let t226 = @simp.asm_simp_tac(@list.List([thm_store.get("APPEND")]))
   let t227 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
         list_induct_tac,
-        @simp.rewrite_tac(@list.List([last(), butlast(), not_cons_nil()])),
+        @simp.rewrite_tac(@list.List([thm_store.get("LAST"), thm_store.get("BUTLAST"), thm_store.get("NOT_CONS_NIL")])),
       ),
       @class.cond_cases_tac,
     ),
@@ -2620,19 +2020,13 @@ fn step_103() -> Unit raise {
 }
 
 ///|
-/// `APPEND_BUTLAST_LAST`
-pub fn append_butlast_last() -> @kernel.Thm {
-  thm_store.get("APPEND_BUTLAST_LAST")
-}
-
-///|
 /// LAST_APPEND
 fn step_104() -> Unit raise {
   let t228 = @meson.meson_tac(@list.List([]))
   let t229 = @tactics.then_tac(
     @tactics.then_tac(
       list_induct_tac,
-      @simp.asm_rewrite_tac(@list.List([append(), last(), append_eq_nil()])),
+      @simp.asm_rewrite_tac(@list.List([thm_store.get("APPEND"), thm_store.get("LAST"), thm_store.get("APPEND_EQ_NIL")])),
     ),
     t228,
   )
@@ -2645,18 +2039,12 @@ fn step_104() -> Unit raise {
 }
 
 ///|
-/// `LAST_APPEND`
-pub fn last_append() -> @kernel.Thm {
-  thm_store.get("LAST_APPEND")
-}
-
-///|
 /// LENGTH_TL
 fn step_105() -> Unit raise {
   let t230 = @tactics.then_tac(
     list_induct_tac,
     @simp.rewrite_tac(
-      @list.List([length(), tl(), @calc_num.arith(), @arith.suc_sub1()]),
+      @list.List([thm_store.get("LENGTH"), thm_store.get("TL"), @calc_num.thm("ARITH"), @arith.thm("SUC_SUB1")]),
     ),
   )
   thm_store.set("LENGTH_TL",
@@ -2668,18 +2056,12 @@ fn step_105() -> Unit raise {
 }
 
 ///|
-/// `LENGTH_TL`
-pub fn length_tl() -> @kernel.Thm {
-  thm_store.get("LENGTH_TL")
-}
-
-///|
 /// LAST_REVERSE
 fn step_106() -> Unit raise {
   let t231 = @tactics.then_tac(
     list_induct_tac,
     @simp.rewrite_tac(
-      @list.List([hd(), reverse(), last(), last_append(), not_cons_nil()]),
+      @list.List([thm_store.get("HD"), thm_store.get("REVERSE"), thm_store.get("LAST"), thm_store.get("LAST_APPEND"), thm_store.get("NOT_CONS_NIL")]),
     ),
   )
   thm_store.set("LAST_REVERSE",
@@ -2691,16 +2073,10 @@ fn step_106() -> Unit raise {
 }
 
 ///|
-/// `LAST_REVERSE`
-pub fn last_reverse() -> @kernel.Thm {
-  thm_store.get("LAST_REVERSE")
-}
-
-///|
 /// HD_REVERSE
 fn step_107() -> Unit raise {
   let t232 = @meson.meson_tac(
-    @list.List([last_reverse(), reverse_reverse(), reverse_eq_empty()]),
+    @list.List([thm_store.get("LAST_REVERSE"), thm_store.get("REVERSE_REVERSE"), thm_store.get("REVERSE_EQ_EMPTY")]),
   )
   thm_store.set("HD_REVERSE",
     @tactics.prove(
@@ -2711,26 +2087,20 @@ fn step_107() -> Unit raise {
 }
 
 ///|
-/// `HD_REVERSE`
-pub fn hd_reverse() -> @kernel.Thm {
-  thm_store.get("HD_REVERSE")
-}
-
-///|
 /// EL_APPEND
 fn step_108() -> Unit raise {
   let t234 = @simp.asm_rewrite_tac(
-    @list.List([tl(), @arith.lt_suc(), @arith.sub_suc()]),
+    @list.List([thm_store.get("TL"), @arith.thm("LT_SUC"), @arith.thm("SUB_SUC")]),
   )
   let t233 = @simp.rewrite_tac(
     @list.List([
-      hd(),
-      append(),
-      length(),
-      @arith.sub_0(),
-      el(),
-      @arith.lt_0(),
-      @bool.conjunct1(@arith.lt()),
+      thm_store.get("HD"),
+      thm_store.get("APPEND"),
+      thm_store.get("LENGTH"),
+      @arith.thm("SUB_0"),
+      thm_store.get("EL"),
+      @arith.thm("LT_0"),
+      @bool.conjunct1(@arith.thm("LT")),
     ]),
   )
   let t235 = @tactics.then_tac(
@@ -2738,7 +2108,7 @@ fn step_108() -> Unit raise {
       @tactics.then_tac(
         @tactics.then_tac(
           @nums.induct_tac,
-          @simp.rewrite_tac(@list.List([el()])),
+          @simp.rewrite_tac(@list.List([thm_store.get("EL")])),
         ),
         list_induct_tac,
       ),
@@ -2755,24 +2125,12 @@ fn step_108() -> Unit raise {
 }
 
 ///|
-/// `EL_APPEND`
-pub fn el_append() -> @kernel.Thm {
-  thm_store.get("EL_APPEND")
-}
-
-///|
 /// EL_TL
 fn step_109() -> Unit raise {
-  let t236 = @simp.rewrite_tac(@list.List([@equal.gsym(@arith.add1()), el()]))
+  let t236 = @simp.rewrite_tac(@list.List([@equal.gsym(@arith.thm("ADD1")), thm_store.get("EL")]))
   thm_store.set("EL_TL",
     @tactics.prove(@term_syntax.parse_term("∀ n : Num, EL(n, TL((l : List[A]))) == EL(n + 1, l)"), t236),
   )
-}
-
-///|
-/// `EL_TL`
-pub fn el_tl() -> @kernel.Thm {
-  thm_store.get("EL_TL")
 }
 
 ///|
@@ -2781,7 +2139,7 @@ fn step_110() -> Unit raise {
   let t237 = @tactics.then_tac(
     @nums.induct_tac,
     @simp.rewrite_tac(
-      @list.List([el(), hd(), tl(), @nums.not_suc(), @arith.suc_sub1()]),
+      @list.List([thm_store.get("EL"), thm_store.get("HD"), thm_store.get("TL"), @nums.thm("NOT_SUC"), @arith.thm("SUC_SUB1")]),
     ),
   )
   thm_store.set("EL_CONS",
@@ -2793,23 +2151,17 @@ fn step_110() -> Unit raise {
 }
 
 ///|
-/// `EL_CONS`
-pub fn el_cons() -> @kernel.Thm {
-  thm_store.get("EL_CONS")
-}
-
-///|
 /// LAST_EL
 fn step_111() -> Unit raise {
   let t238 = @simp.asm_simp_tac(
-    @list.List([length(), el(), hd(), el_cons(), length_eq_nil()]),
+    @list.List([thm_store.get("LENGTH"), thm_store.get("EL"), thm_store.get("HD"), thm_store.get("EL_CONS"), thm_store.get("LENGTH_EQ_NIL")]),
   )
   let t239 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.then_tac(
           list_induct_tac,
-          @simp.rewrite_tac(@list.List([last(), length(), @arith.suc_sub1()])),
+          @simp.rewrite_tac(@list.List([thm_store.get("LAST"), thm_store.get("LENGTH"), @arith.thm("SUC_SUB1")])),
         ),
         @tactics.disch_tac,
       ),
@@ -2826,17 +2178,11 @@ fn step_111() -> Unit raise {
 }
 
 ///|
-/// `LAST_EL`
-pub fn last_el() -> @kernel.Thm {
-  thm_store.get("LAST_EL")
-}
-
-///|
 /// HD_APPEND
 fn step_112() -> Unit raise {
   let t240 = @tactics.then_tac(
     list_induct_tac,
-    @simp.rewrite_tac(@list.List([hd(), append(), not_cons_nil()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("HD"), thm_store.get("APPEND"), thm_store.get("NOT_CONS_NIL")])),
   )
   thm_store.set("HD_APPEND",
     @tactics.prove(
@@ -2847,17 +2193,11 @@ fn step_112() -> Unit raise {
 }
 
 ///|
-/// `HD_APPEND`
-pub fn hd_append() -> @kernel.Thm {
-  thm_store.get("HD_APPEND")
-}
-
-///|
 /// CONS_HD_TL
 fn step_113() -> Unit raise {
   let t241 = @tactics.then_tac(
     list_induct_tac,
-    @simp.rewrite_tac(@list.List([not_cons_nil(), hd(), tl()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("NOT_CONS_NIL"), thm_store.get("HD"), thm_store.get("TL")])),
   )
   thm_store.set("CONS_HD_TL",
     @tactics.prove(
@@ -2868,24 +2208,18 @@ fn step_113() -> Unit raise {
 }
 
 ///|
-/// `CONS_HD_TL`
-pub fn cons_hd_tl() -> @kernel.Thm {
-  thm_store.get("CONS_HD_TL")
-}
-
-///|
 /// EL_MAP
 fn step_114() -> Unit raise {
   let t242 = @simp.asm_rewrite_tac(
     @list.List([
-      length(),
-      @bool.conjunct1(@arith.lt()),
-      @arith.lt_0(),
-      el(),
-      hd(),
-      tl(),
-      map(),
-      @arith.lt_suc(),
+      thm_store.get("LENGTH"),
+      @bool.conjunct1(@arith.thm("LT")),
+      @arith.thm("LT_0"),
+      thm_store.get("EL"),
+      thm_store.get("HD"),
+      thm_store.get("TL"),
+      thm_store.get("MAP"),
+      @arith.thm("LT_SUC"),
     ]),
   )
   let t243 = @tactics.then_tac(
@@ -2904,15 +2238,9 @@ fn step_114() -> Unit raise {
 }
 
 ///|
-/// `EL_MAP`
-pub fn el_map() -> @kernel.Thm {
-  thm_store.get("EL_MAP")
-}
-
-///|
 /// MAP_REVERSE
 fn step_115() -> Unit raise {
-  let t244 = @simp.asm_rewrite_tac(@list.List([map(), reverse(), map_append()]))
+  let t244 = @simp.asm_rewrite_tac(@list.List([thm_store.get("MAP"), thm_store.get("REVERSE"), thm_store.get("MAP_APPEND")]))
   let t245 = @tactics.then_tac(
     @tactics.then_tac(@tactics.gen_tac, list_induct_tac),
     t244,
@@ -2926,16 +2254,10 @@ fn step_115() -> Unit raise {
 }
 
 ///|
-/// `MAP_REVERSE`
-pub fn map_reverse() -> @kernel.Thm {
-  thm_store.get("MAP_REVERSE")
-}
-
-///|
 /// ALL_FILTER
 fn step_116() -> Unit raise {
-  let t247 = @simp.asm_rewrite_tac(@list.List([all()]))
-  let t246 = @simp.rewrite_tac(@list.List([all(), filter()]))
+  let t247 = @simp.asm_rewrite_tac(@list.List([thm_store.get("ALL")]))
+  let t246 = @simp.rewrite_tac(@list.List([thm_store.get("ALL"), thm_store.get("FILTER")]))
   let t248 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -2958,15 +2280,9 @@ fn step_116() -> Unit raise {
 }
 
 ///|
-/// `ALL_FILTER`
-pub fn all_filter() -> @kernel.Thm {
-  thm_store.get("ALL_FILTER")
-}
-
-///|
 /// APPEND_SING
 fn step_117() -> Unit raise {
-  let t249 = @simp.rewrite_tac(@list.List([append()]))
+  let t249 = @simp.rewrite_tac(@list.List([thm_store.get("APPEND")]))
   thm_store.set("APPEND_SING",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : A, ∀ t : List[A], APPEND([h], t) == CONS(h, t)"),
@@ -2976,26 +2292,20 @@ fn step_117() -> Unit raise {
 }
 
 ///|
-/// `APPEND_SING`
-pub fn append_sing() -> @kernel.Thm {
-  thm_store.get("APPEND_SING")
-}
-
-///|
 /// MEM_APPEND_DECOMPOSE_LEFT
 fn step_118() -> Unit raise {
-  let t257 = @meson.asm_meson_tac(@list.List([mem(), append()]))
+  let t257 = @meson.asm_meson_tac(@list.List([thm_store.get("MEM"), thm_store.get("APPEND")]))
   let t256 = @class.asm_cases_tac(@term_syntax.parse_term("(x : A) == (y : A)"))
   let t254 = @term_syntax.parse_term("(l : List[A])")
   let t255 = @tactics.map_every(
     @tactics.x_gen_tac,
     @list.List([@term_syntax.parse_term("(y : A)"), t254]),
   )
-  let t253 = @simp.rewrite_tac(@list.List([mem()]))
-  let t252 = @tactics.match_mp_tac(@ind_types.list_induct())
+  let t253 = @simp.rewrite_tac(@list.List([thm_store.get("MEM")]))
+  let t252 = @tactics.match_mp_tac(@ind_types.thm("list_INDUCT"))
   let t251 = @tactics.x_gen_tac(@term_syntax.parse_term("(x : A)"))
   let t250 = @simp.simp_tac(
-    @list.List([@theorems.left_imp_exists_thm(), mem_append(), mem()]),
+    @list.List([@theorems.thm("LEFT_IMP_EXISTS_THM"), thm_store.get("MEM_APPEND"), thm_store.get("MEM")]),
   )
   let t258 = @tactics.then_tac(
     @tactics.then_tac(
@@ -3034,18 +2344,12 @@ fn step_118() -> Unit raise {
 }
 
 ///|
-/// `MEM_APPEND_DECOMPOSE_LEFT`
-pub fn mem_append_decompose_left() -> @kernel.Thm {
-  thm_store.get("MEM_APPEND_DECOMPOSE_LEFT")
-}
-
-///|
 /// MEM_APPEND_DECOMPOSE
 fn step_119() -> Unit raise {
   let t261 = @meson.meson_tac(@list.List([]))
-  let t260 = @simp.once_rewrite_tac(@list.List([mem_append_decompose_left()]))
+  let t260 = @simp.once_rewrite_tac(@list.List([thm_store.get("MEM_APPEND_DECOMPOSE_LEFT")]))
   let t259 = @simp.simp_tac(
-    @list.List([@theorems.left_imp_exists_thm(), mem_append(), mem()]),
+    @list.List([@theorems.thm("LEFT_IMP_EXISTS_THM"), thm_store.get("MEM_APPEND"), thm_store.get("MEM")]),
   )
   let t262 = @tactics.then_tac(
     @tactics.then_tac(
@@ -3072,29 +2376,23 @@ fn step_119() -> Unit raise {
 }
 
 ///|
-/// `MEM_APPEND_DECOMPOSE`
-pub fn mem_append_decompose() -> @kernel.Thm {
-  thm_store.get("MEM_APPEND_DECOMPOSE")
-}
-
-///|
 /// PAIRWISE_APPEND
 fn step_120() -> Unit raise {
   let t264 = @meson.meson_tac(@list.List([]))
   let t263 = @simp.rewrite_tac(
     @list.List([
-      append(),
-      pairwise(),
-      mem(),
-      all_append(),
-      @equal.gsym(all_mem()),
+      thm_store.get("APPEND"),
+      thm_store.get("PAIRWISE"),
+      thm_store.get("MEM"),
+      thm_store.get("ALL_APPEND"),
+      @equal.gsym(thm_store.get("ALL_MEM")),
     ]),
   )
   let t265 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.gen_tac,
-        @tactics.match_mp_tac(@ind_types.list_induct()),
+        @tactics.match_mp_tac(@ind_types.thm("list_INDUCT")),
       ),
       t263,
     ),
@@ -3109,16 +2407,10 @@ fn step_120() -> Unit raise {
 }
 
 ///|
-/// `PAIRWISE_APPEND`
-pub fn pairwise_append() -> @kernel.Thm {
-  thm_store.get("PAIRWISE_APPEND")
-}
-
-///|
 /// PAIRWISE_MAP
 fn step_121() -> Unit raise {
   let t266 = @simp.asm_rewrite_tac(
-    @list.List([pairwise(), map(), all_map(), @trivia.o_def()]),
+    @list.List([thm_store.get("PAIRWISE"), thm_store.get("MAP"), thm_store.get("ALL_MAP"), @trivia.thm("o_DEF")]),
   )
   let t267 = @tactics.then_tac(
     @tactics.then_tac(
@@ -3136,19 +2428,13 @@ fn step_121() -> Unit raise {
 }
 
 ///|
-/// `PAIRWISE_MAP`
-pub fn pairwise_map() -> @kernel.Thm {
-  thm_store.get("PAIRWISE_MAP")
-}
-
-///|
 /// PAIRWISE_IMPLIES
 fn step_122() -> Unit raise {
   let t270 = @meson.meson_tac(@list.List([]))
   let t269 = @simp.rewrite_tac(
-    @list.List([pairwise(), @equal.gsym(all_mem()), mem()]),
+    @list.List([thm_store.get("PAIRWISE"), @equal.gsym(thm_store.get("ALL_MEM")), thm_store.get("MEM")]),
   )
-  let t268 = @tactics.match_mp_tac(@ind_types.list_induct())
+  let t268 = @tactics.match_mp_tac(@ind_types.thm("list_INDUCT"))
   let t271 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -3168,23 +2454,17 @@ fn step_122() -> Unit raise {
 }
 
 ///|
-/// `PAIRWISE_IMPLIES`
-pub fn pairwise_implies() -> @kernel.Thm {
-  thm_store.get("PAIRWISE_IMPLIES")
-}
-
-///|
 /// PAIRWISE_TRANSITIVE
 fn step_123() -> Unit raise {
   let t275 = @meson.asm_meson_tac(@list.List([]))
   let t274 = @tactics.match_mp_tac(
-    @simp.rewrite_rule(@list.List([@theorems.imp_conj()]))(all_imp()),
+    @simp.rewrite_rule(@list.List([@theorems.thm("IMP_CONJ")]))(thm_store.get("ALL_IMP")),
   )
   let t272 = @class.taut(
     @term_syntax.parse_term("(((p : Bool) && (q : Bool) && (r : Bool) && (s : Bool)) == (p && r && s)) == (p && s → r → q)"),
   )
   let t273 = @simp.rewrite_tac(
-    @list.List([pairwise(), all(), @equal.gsym(@theorems.conj_assoc()), t272]),
+    @list.List([thm_store.get("PAIRWISE"), thm_store.get("ALL"), @equal.gsym(@theorems.thm("CONJ_ASSOC")), t272]),
   )
   let t276 = @tactics.then_tac(
     @tactics.then_tac(
@@ -3205,16 +2485,10 @@ fn step_123() -> Unit raise {
 }
 
 ///|
-/// `PAIRWISE_TRANSITIVE`
-pub fn pairwise_transitive() -> @kernel.Thm {
-  thm_store.get("PAIRWISE_TRANSITIVE")
-}
-
-///|
 /// LENGTH_LIST_OF_SEQ
 fn step_124() -> Unit raise {
   let t277 = @simp.asm_rewrite_tac(
-    @list.List([list_of_seq(), length(), length_append(), @arith.add_clauses()]),
+    @list.List([thm_store.get("list_of_seq"), thm_store.get("LENGTH"), thm_store.get("LENGTH_APPEND"), @arith.thm("ADD_CLAUSES")]),
   )
   let t278 = @tactics.then_tac(
     @tactics.then_tac(@tactics.gen_tac, @nums.induct_tac),
@@ -3229,20 +2503,14 @@ fn step_124() -> Unit raise {
 }
 
 ///|
-/// `LENGTH_LIST_OF_SEQ`
-pub fn length_list_of_seq() -> @kernel.Thm {
-  thm_store.get("LENGTH_LIST_OF_SEQ")
-}
-
-///|
 /// EL_LIST_OF_SEQ
 fn step_125() -> Unit raise {
   let t281 = @simp.asm_simp_tac(
-    @list.List([@arith.sub_refl(), el(), hd(), @arith.lt_refl()]),
+    @list.List([@arith.thm("SUB_REFL"), thm_store.get("EL"), thm_store.get("HD"), @arith.thm("LT_REFL")]),
   )
   let t280 = @tactics.repeat_tac(@tactics.strip_tac)
   let t279 = @simp.rewrite_tac(
-    @list.List([list_of_seq(), @arith.lt(), el_append(), length_list_of_seq()]),
+    @list.List([thm_store.get("list_of_seq"), @arith.thm("LT"), thm_store.get("EL_APPEND"), thm_store.get("LENGTH_LIST_OF_SEQ")]),
   )
   let t282 = @tactics.then_tac(
     @tactics.then_tac(
@@ -3250,7 +2518,7 @@ fn step_125() -> Unit raise {
         @tactics.then_tac(
           @tactics.then_tac(
             @tactics.gen_tac,
-            @simp.once_rewrite_tac(@list.List([@theorems.swap_forall_thm()])),
+            @simp.once_rewrite_tac(@list.List([@theorems.thm("SWAP_FORALL_THM")])),
           ),
           @nums.induct_tac,
         ),
@@ -3269,16 +2537,10 @@ fn step_125() -> Unit raise {
 }
 
 ///|
-/// `EL_LIST_OF_SEQ`
-pub fn el_list_of_seq() -> @kernel.Thm {
-  thm_store.get("EL_LIST_OF_SEQ")
-}
-
-///|
 /// LIST_OF_SEQ_EQ_NIL
 fn step_126() -> Unit raise {
   let t283 = @simp.rewrite_tac(
-    @list.List([@equal.gsym(length_eq_nil()), length_list_of_seq(), length()]),
+    @list.List([@equal.gsym(thm_store.get("LENGTH_EQ_NIL")), thm_store.get("LENGTH_LIST_OF_SEQ"), thm_store.get("LENGTH")]),
   )
   thm_store.set("LIST_OF_SEQ_EQ_NIL",
     @tactics.prove(
@@ -3289,16 +2551,10 @@ fn step_126() -> Unit raise {
 }
 
 ///|
-/// `LIST_OF_SEQ_EQ_NIL`
-pub fn list_of_seq_eq_nil() -> @kernel.Thm {
-  thm_store.get("LIST_OF_SEQ_EQ_NIL")
-}
-
-///|
 /// LIST_OF_SEQ_EQ_SELF
 fn step_127() -> Unit raise {
   let t284 = @simp.simp_tac(
-    @list.List([list_eq(), length_list_of_seq(), el_list_of_seq()]),
+    @list.List([thm_store.get("LIST_EQ"), thm_store.get("LENGTH_LIST_OF_SEQ"), thm_store.get("EL_LIST_OF_SEQ")]),
   )
   thm_store.set("LIST_OF_SEQ_EQ_SELF",
     @tactics.prove(
@@ -3309,16 +2565,10 @@ fn step_127() -> Unit raise {
 }
 
 ///|
-/// `LIST_OF_SEQ_EQ_SELF`
-pub fn list_of_seq_eq_self() -> @kernel.Thm {
-  thm_store.get("LIST_OF_SEQ_EQ_SELF")
-}
-
-///|
 /// LENGTH_EQ_LIST_OF_SEQ
 fn step_128() -> Unit raise {
   let t285 = @meson.meson_tac(
-    @list.List([list_of_seq_eq_self(), length_list_of_seq()]),
+    @list.List([thm_store.get("LIST_OF_SEQ_EQ_SELF"), thm_store.get("LENGTH_LIST_OF_SEQ")]),
   )
   thm_store.set("LENGTH_EQ_LIST_OF_SEQ",
     @tactics.prove(
@@ -3329,16 +2579,10 @@ fn step_128() -> Unit raise {
 }
 
 ///|
-/// `LENGTH_EQ_LIST_OF_SEQ`
-pub fn length_eq_list_of_seq() -> @kernel.Thm {
-  thm_store.get("LENGTH_EQ_LIST_OF_SEQ")
-}
-
-///|
 /// MAP_LIST_OF_SEQ
 fn step_129() -> Unit raise {
   let t286 = @simp.asm_rewrite_tac(
-    @list.List([map(), list_of_seq(), map_append(), @trivia.o_thm()]),
+    @list.List([thm_store.get("MAP"), thm_store.get("list_of_seq"), thm_store.get("MAP_APPEND"), @trivia.thm("o_THM")]),
   )
   let t287 = @tactics.then_tac(
     @tactics.then_tac(
@@ -3356,25 +2600,19 @@ fn step_129() -> Unit raise {
 }
 
 ///|
-/// `MAP_LIST_OF_SEQ`
-pub fn map_list_of_seq() -> @kernel.Thm {
-  thm_store.get("MAP_LIST_OF_SEQ")
-}
-
-///|
 /// LIST_OF_SEQ
 fn step_130() -> Unit raise {
   let t291 = @simp.asm_simp_tac(
     @list.List([
-      @arith.lt_suc(),
-      @arith.suc_sub1(),
-      el_list_of_seq(),
-      @trivia.o_thm(),
+      @arith.thm("LT_SUC"),
+      @arith.thm("SUC_SUB1"),
+      thm_store.get("EL_LIST_OF_SEQ"),
+      @trivia.thm("o_THM"),
     ]),
   )
-  let t290 = @simp.asm_simp_tac(@list.List([@nums.not_suc(), el_list_of_seq()]))
+  let t290 = @simp.asm_simp_tac(@list.List([@nums.thm("NOT_SUC"), thm_store.get("EL_LIST_OF_SEQ")]))
   let t289 = @simp.rewrite_tac(
-    @list.List([list_eq(), length_list_of_seq(), length(), el_cons()]),
+    @list.List([thm_store.get("LIST_EQ"), thm_store.get("LENGTH_LIST_OF_SEQ"), thm_store.get("LENGTH"), thm_store.get("EL_CONS")]),
   )
   let t288 = @tactics.repeat_tac(@tactics.gen_tac)
   let t292 = @tactics.then_tac(
@@ -3382,7 +2620,7 @@ fn step_130() -> Unit raise {
       @tactics.then_tac(
         @tactics.then_tac(
           @tactics.then_tac(
-            @simp.rewrite_tac(@list.List([@bool.conjunct1(list_of_seq())])),
+            @simp.rewrite_tac(@list.List([@bool.conjunct1(thm_store.get("list_of_seq"))])),
             t288,
           ),
           t289,
@@ -3399,12 +2637,6 @@ fn step_130() -> Unit raise {
       t292,
     ),
   )
-}
-
-///|
-/// `LIST_OF_SEQ`
-pub fn list_of_seq_v1() -> @kernel.Thm {
-  thm_store.get("LIST_OF_SEQ")
 }
 
 ///|
@@ -3465,7 +2697,7 @@ pub fn mk_flist(x299 : @list.List[@kernel.Term]) -> @kernel.Term raise {
 /// MONO_ALL
 fn step_131() -> Unit raise {
   let t302 = @meson.asm_meson_tac(@list.List([]))
-  let t301 = @simp.asm_rewrite_tac(@list.List([all()]))
+  let t301 = @simp.asm_rewrite_tac(@list.List([thm_store.get("ALL")]))
   let t300 = @term_syntax.parse_term("(l : List[A])")
   let t303 = @tactics.then_tac(
     @tactics.then_tac(
@@ -3489,17 +2721,11 @@ fn step_131() -> Unit raise {
 }
 
 ///|
-/// `MONO_ALL`
-pub fn mono_all() -> @kernel.Thm {
-  thm_store.get("MONO_ALL")
-}
-
-///|
 /// MONO_ALL2
 fn step_132() -> Unit raise {
   let t309 = @meson.asm_meson_tac(@list.List([]))
   let t308 = @simp.rewrite_tac(@list.List([]))
-  let t307 = @simp.rewrite_tac(@list.List([all2_def()]))
+  let t307 = @simp.rewrite_tac(@list.List([thm_store.get("ALL2_DEF")]))
   let t305 = @term_syntax.parse_term("(l : List[A])")
   let t306 = @tactics.spec_tac(@term_syntax.parse_term("(l : List[A])"), t305)
   let t304 = @term_syntax.parse_term("(l' : List[B])")
@@ -3537,15 +2763,9 @@ fn step_132() -> Unit raise {
 }
 
 ///|
-/// `MONO_ALL2`
-pub fn mono_all2() -> @kernel.Thm {
-  thm_store.get("MONO_ALL2")
-}
-
-///|
 /// lists.ml:734
 fn step_133() -> Unit {
-  @ind_defs.monotonicity_theorems().val = @list.List([mono_all(), mono_all2()]).concat(
+  @ind_defs.monotonicity_theorems().val = @list.List([thm_store.get("MONO_ALL"), thm_store.get("MONO_ALL2")]).concat(
     @ind_defs.monotonicity_theorems().val,
   )
   ()
@@ -3573,7 +2793,7 @@ pub fn list_conv(
 ///|
 /// LENGTH_CONV
 fn step_134() -> Unit raise {
-  let t314 = @simp.rewrite_tac(@list.List([length(), @arith.add_clauses()]))
+  let t314 = @simp.rewrite_tac(@list.List([thm_store.get("LENGTH"), @arith.thm("ADD_CLAUSES")]))
   let pthc = @tactics.prove(
     @term_syntax.parse_term("(LENGTH : (List[A]) -> Num)((t : List[A])) == (LENGTH : (List[A]) -> Num)(t) + 0 && (LENGTH : (List[A]) -> Num)((NIL : List[A])) + (n : Num) == n && (LENGTH : (List[A]) -> Num)((CONS : (A, List[A]) -> List[A])((h : A), t)) + n == (LENGTH : (List[A]) -> Num)(t) + SUC(n)"),
     t314,
@@ -3677,7 +2897,7 @@ pub fn length_conv(x : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// EL_CONV
 fn step_135() -> Unit raise {
-  let t326 = @simp.simp_tac(@list.List([el(), hd(), tl()]))
+  let t326 = @simp.simp_tac(@list.List([thm_store.get("EL"), thm_store.get("HD"), thm_store.get("TL")]))
   let pthc = @tactics.prove(
     @term_syntax.parse_term("EL(0, CONS((h : A), (t : List[A]))) == h && ((n : Num) == SUC((m : Num)) → EL(n, CONS(h, t)) == EL(m, t))"),
     t326,
@@ -3782,7 +3002,7 @@ pub fn el_conv(x : @kernel.Term) -> @kernel.Thm raise {
 /// REVERSE_CONV
 fn step_136() -> Unit raise {
   let t338 = @simp.simp_tac(
-    @list.List([append(), append_nil(), reverse(), @equal.gsym(append_assoc())]),
+    @list.List([thm_store.get("APPEND"), thm_store.get("APPEND_NIL"), thm_store.get("REVERSE"), @equal.gsym(thm_store.get("APPEND_ASSOC"))]),
   )
   let pthc = @tactics.prove(
     @term_syntax.parse_term("(l : List[A]) == APPEND(l, NIL) && APPEND(REVERSE(NIL), l) == l && APPEND(REVERSE(CONS((h : A), (t : List[A]))), l) == APPEND(REVERSE(t), CONS(h, l))"),
@@ -3875,10 +3095,10 @@ pub fn reverse_conv(x : @kernel.Term) -> @kernel.Thm raise {
 fn step_137() -> Unit raise {
   let t350 = @simp.simp_tac(
     @list.List([
-      append(),
-      append_nil(),
-      list_of_seq(),
-      @equal.gsym(append_assoc()),
+      thm_store.get("APPEND"),
+      thm_store.get("APPEND_NIL"),
+      thm_store.get("list_of_seq"),
+      @equal.gsym(thm_store.get("APPEND_ASSOC")),
     ]),
   )
   let pthc = @tactics.prove(
@@ -4004,18 +3224,6 @@ let list_of_seq_conv_c : @lib.Cell[@equal.Conv] = @lib.Cell::new(
 /// `LIST_OF_SEQ_CONV`
 pub fn list_of_seq_conv(x : @kernel.Term) -> @kernel.Thm raise {
   list_of_seq_conv_c.get()(x)
-}
-
-///|
-/// `char_INDUCT`
-pub fn char_induct() -> @kernel.Thm {
-  thm_store.get("char_INDUCT")
-}
-
-///|
-/// `char_RECURSION`
-pub fn char_recursion() -> @kernel.Thm {
-  thm_store.get("char_RECURSION")
 }
 
 ///|
@@ -4386,7 +3594,7 @@ fn step_140() -> Unit raise {
   let niltm = @term_syntax.parse_term("(NIL : List[Char])")
   let nil_eq_thm = @bool.eqt_intro(@kernel.refl(niltm))
   let t428 = @meson.meson_tac(@list.List([]))
-  let t429 = @tactics.then_tac(@simp.rewrite_tac(@list.List([cons_11()])), t428)
+  let t429 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("CONS_11")])), t428)
   let t430 = (
     @term_syntax.parse_term("(CONS((x : Char), (xs : List[Char])) == CONS(x, (ys : List[Char]))) == (xs == ys) && ((x == (y : Char)) == false → (CONS(x, xs) == CONS(y, ys)) == false)"),
     t429,
@@ -4419,7 +3627,7 @@ fn step_140() -> Unit raise {
       @tactics.prove(x427.0, x427.1)
     })(t430),
   )
-  let t432 = @simp.rewrite_tac(@list.List([not_cons_nil()]))
+  let t432 = @simp.rewrite_tac(@list.List([thm_store.get("NOT_CONS_NIL")]))
   let t433 = (
     @term_syntax.parse_term("(NIL == CONS((x : Char), (xs : List[Char]))) == false && (CONS(x, xs) == NIL) == false"),
     t432,

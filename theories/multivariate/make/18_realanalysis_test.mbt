@@ -28,3733 +28,3733 @@ test "Multivariate/realanalysis matches Multivariate/realanalysis.ml" {
   log.show_theory_trace("Multivariate/realanalysis")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("REAL_OPEN", () => sthm(@realanalysis.real_open()))
-  log.attempt("REAL_CLOSED", () => sthm(@realanalysis.real_closed()))
-  log.attempt("REAL_BOUNDED", () => sthm(@realanalysis.real_bounded()))
+  log.attempt("REAL_OPEN", () => sthm(@realanalysis.thm("REAL_OPEN")))
+  log.attempt("REAL_CLOSED", () => sthm(@realanalysis.thm("REAL_CLOSED")))
+  log.attempt("REAL_BOUNDED", () => sthm(@realanalysis.thm("REAL_BOUNDED")))
   log.attempt("REAL_BOUNDED_POS_LT", () => {
-    sthm(@realanalysis.real_bounded_pos_lt())
+    sthm(@realanalysis.thm("REAL_BOUNDED_POS_LT"))
   })
   log.attempt("REAL_BOUNDED_SUBSET", () => {
-    sthm(@realanalysis.real_bounded_subset())
+    sthm(@realanalysis.thm("REAL_BOUNDED_SUBSET"))
   })
   log.attempt("REAL_BOUNDED_UNION", () => {
-    sthm(@realanalysis.real_bounded_union())
+    sthm(@realanalysis.thm("REAL_BOUNDED_UNION"))
   })
   log.attempt("REAL_BOUNDED_SUBSET_OPEN_INTERVAL_SYMMETRIC", () => {
-    sthm(@realanalysis.real_bounded_subset_open_interval_symmetric())
+    sthm(@realanalysis.thm("REAL_BOUNDED_SUBSET_OPEN_INTERVAL_SYMMETRIC"))
   })
   log.attempt("REAL_BOUNDED_SUBSET_OPEN_INTERVAL", () => {
-    sthm(@realanalysis.real_bounded_subset_open_interval())
+    sthm(@realanalysis.thm("REAL_BOUNDED_SUBSET_OPEN_INTERVAL"))
   })
   log.attempt("REAL_BOUNDED_SUBSET_CLOSED_INTERVAL_SYMMETRIC", () => {
-    sthm(@realanalysis.real_bounded_subset_closed_interval_symmetric())
+    sthm(@realanalysis.thm("REAL_BOUNDED_SUBSET_CLOSED_INTERVAL_SYMMETRIC"))
   })
   log.attempt("REAL_BOUNDED_SUBSET_CLOSED_INTERVAL", () => {
-    sthm(@realanalysis.real_bounded_subset_closed_interval())
+    sthm(@realanalysis.thm("REAL_BOUNDED_SUBSET_CLOSED_INTERVAL"))
   })
-  log.attempt("real_compact", () => sthm(@realanalysis.real_compact()))
-  log.attempt("tendsto_real", () => sthm(@realanalysis.tendsto_real()))
-  log.attempt("reallim", () => sthm(@realanalysis.reallim()))
-  log.attempt("TENDSTO_REAL", () => sthm(@realanalysis.tendsto_real_v1()))
-  log.attempt("REAL_TENDSTO", () => sthm(@realanalysis.real_tendsto()))
-  log.attempt("REALLIM_COMPLEX", () => sthm(@realanalysis.reallim_complex()))
-  log.attempt("REALLIM_TRIVIAL", () => sthm(@realanalysis.reallim_trivial()))
-  log.attempt("REALLIM_UNIQUE", () => sthm(@realanalysis.reallim_unique()))
-  log.attempt("REALLIM_CONST", () => sthm(@realanalysis.reallim_const()))
-  log.attempt("REALLIM_LMUL", () => sthm(@realanalysis.reallim_lmul()))
-  log.attempt("REALLIM_RMUL", () => sthm(@realanalysis.reallim_rmul()))
-  log.attempt("REALLIM_LMUL_EQ", () => sthm(@realanalysis.reallim_lmul_eq()))
-  log.attempt("REALLIM_RMUL_EQ", () => sthm(@realanalysis.reallim_rmul_eq()))
-  log.attempt("REALLIM_NEG", () => sthm(@realanalysis.reallim_neg()))
-  log.attempt("REALLIM_NEG_EQ", () => sthm(@realanalysis.reallim_neg_eq()))
-  log.attempt("REALLIM_ADD", () => sthm(@realanalysis.reallim_add()))
-  log.attempt("REALLIM_SUB", () => sthm(@realanalysis.reallim_sub()))
-  log.attempt("REALLIM_MUL", () => sthm(@realanalysis.reallim_mul()))
-  log.attempt("REALLIM_INV", () => sthm(@realanalysis.reallim_inv()))
-  log.attempt("REALLIM_DIV", () => sthm(@realanalysis.reallim_div()))
-  log.attempt("REALLIM_ABS", () => sthm(@realanalysis.reallim_abs()))
-  log.attempt("REALLIM_POW", () => sthm(@realanalysis.reallim_pow()))
-  log.attempt("REALLIM_MAX", () => sthm(@realanalysis.reallim_max()))
-  log.attempt("REALLIM_MIN", () => sthm(@realanalysis.reallim_min()))
-  log.attempt("REALLIM_NULL", () => sthm(@realanalysis.reallim_null()))
-  log.attempt("REALLIM_NULL_ADD", () => sthm(@realanalysis.reallim_null_add()))
-  log.attempt("REALLIM_NULL_LMUL", () => sthm(@realanalysis.reallim_null_lmul()))
-  log.attempt("REALLIM_NULL_RMUL", () => sthm(@realanalysis.reallim_null_rmul()))
-  log.attempt("REALLIM_NULL_POW", () => sthm(@realanalysis.reallim_null_pow()))
+  log.attempt("real_compact", () => sthm(@realanalysis.thm("real_compact")))
+  log.attempt("tendsto_real", () => sthm(@realanalysis.thm("tendsto_real")))
+  log.attempt("reallim", () => sthm(@realanalysis.thm("reallim")))
+  log.attempt("TENDSTO_REAL", () => sthm(@realanalysis.thm("TENDSTO_REAL")))
+  log.attempt("REAL_TENDSTO", () => sthm(@realanalysis.thm("REAL_TENDSTO")))
+  log.attempt("REALLIM_COMPLEX", () => sthm(@realanalysis.thm("REALLIM_COMPLEX")))
+  log.attempt("REALLIM_TRIVIAL", () => sthm(@realanalysis.thm("REALLIM_TRIVIAL")))
+  log.attempt("REALLIM_UNIQUE", () => sthm(@realanalysis.thm("REALLIM_UNIQUE")))
+  log.attempt("REALLIM_CONST", () => sthm(@realanalysis.thm("REALLIM_CONST")))
+  log.attempt("REALLIM_LMUL", () => sthm(@realanalysis.thm("REALLIM_LMUL")))
+  log.attempt("REALLIM_RMUL", () => sthm(@realanalysis.thm("REALLIM_RMUL")))
+  log.attempt("REALLIM_LMUL_EQ", () => sthm(@realanalysis.thm("REALLIM_LMUL_EQ")))
+  log.attempt("REALLIM_RMUL_EQ", () => sthm(@realanalysis.thm("REALLIM_RMUL_EQ")))
+  log.attempt("REALLIM_NEG", () => sthm(@realanalysis.thm("REALLIM_NEG")))
+  log.attempt("REALLIM_NEG_EQ", () => sthm(@realanalysis.thm("REALLIM_NEG_EQ")))
+  log.attempt("REALLIM_ADD", () => sthm(@realanalysis.thm("REALLIM_ADD")))
+  log.attempt("REALLIM_SUB", () => sthm(@realanalysis.thm("REALLIM_SUB")))
+  log.attempt("REALLIM_MUL", () => sthm(@realanalysis.thm("REALLIM_MUL")))
+  log.attempt("REALLIM_INV", () => sthm(@realanalysis.thm("REALLIM_INV")))
+  log.attempt("REALLIM_DIV", () => sthm(@realanalysis.thm("REALLIM_DIV")))
+  log.attempt("REALLIM_ABS", () => sthm(@realanalysis.thm("REALLIM_ABS")))
+  log.attempt("REALLIM_POW", () => sthm(@realanalysis.thm("REALLIM_POW")))
+  log.attempt("REALLIM_MAX", () => sthm(@realanalysis.thm("REALLIM_MAX")))
+  log.attempt("REALLIM_MIN", () => sthm(@realanalysis.thm("REALLIM_MIN")))
+  log.attempt("REALLIM_NULL", () => sthm(@realanalysis.thm("REALLIM_NULL")))
+  log.attempt("REALLIM_NULL_ADD", () => sthm(@realanalysis.thm("REALLIM_NULL_ADD")))
+  log.attempt("REALLIM_NULL_LMUL", () => sthm(@realanalysis.thm("REALLIM_NULL_LMUL")))
+  log.attempt("REALLIM_NULL_RMUL", () => sthm(@realanalysis.thm("REALLIM_NULL_RMUL")))
+  log.attempt("REALLIM_NULL_POW", () => sthm(@realanalysis.thm("REALLIM_NULL_POW")))
   log.attempt("REALLIM_NULL_LMUL_EQ", () => {
-    sthm(@realanalysis.reallim_null_lmul_eq())
+    sthm(@realanalysis.thm("REALLIM_NULL_LMUL_EQ"))
   })
   log.attempt("REALLIM_NULL_RMUL_EQ", () => {
-    sthm(@realanalysis.reallim_null_rmul_eq())
+    sthm(@realanalysis.thm("REALLIM_NULL_RMUL_EQ"))
   })
-  log.attempt("REALLIM_NULL_NEG", () => sthm(@realanalysis.reallim_null_neg()))
-  log.attempt("REALLIM_NULL_SUB", () => sthm(@realanalysis.reallim_null_sub()))
-  log.attempt("REALLIM_RE", () => sthm(@realanalysis.reallim_re()))
-  log.attempt("REALLIM_IM", () => sthm(@realanalysis.reallim_im()))
+  log.attempt("REALLIM_NULL_NEG", () => sthm(@realanalysis.thm("REALLIM_NULL_NEG")))
+  log.attempt("REALLIM_NULL_SUB", () => sthm(@realanalysis.thm("REALLIM_NULL_SUB")))
+  log.attempt("REALLIM_RE", () => sthm(@realanalysis.thm("REALLIM_RE")))
+  log.attempt("REALLIM_IM", () => sthm(@realanalysis.thm("REALLIM_IM")))
   log.attempt("REALLIM_TRANSFORM_EVENTUALLY", () => {
-    sthm(@realanalysis.reallim_transform_eventually())
+    sthm(@realanalysis.thm("REALLIM_TRANSFORM_EVENTUALLY"))
   })
-  log.attempt("REALLIM_TRANSFORM", () => sthm(@realanalysis.reallim_transform()))
+  log.attempt("REALLIM_TRANSFORM", () => sthm(@realanalysis.thm("REALLIM_TRANSFORM")))
   log.attempt("REALLIM_TRANSFORM_EQ", () => {
-    sthm(@realanalysis.reallim_transform_eq())
+    sthm(@realanalysis.thm("REALLIM_TRANSFORM_EQ"))
   })
-  log.attempt("REAL_SEQ_OFFSET", () => sthm(@realanalysis.real_seq_offset()))
+  log.attempt("REAL_SEQ_OFFSET", () => sthm(@realanalysis.thm("REAL_SEQ_OFFSET")))
   log.attempt("REAL_SEQ_OFFSET_REV", () => {
-    sthm(@realanalysis.real_seq_offset_rev())
+    sthm(@realanalysis.thm("REAL_SEQ_OFFSET_REV"))
   })
   log.attempt("REALLIM_TRANSFORM_STRADDLE", () => {
-    sthm(@realanalysis.reallim_transform_straddle())
+    sthm(@realanalysis.thm("REALLIM_TRANSFORM_STRADDLE"))
   })
   log.attempt("REAL_CONVERGENT_IMP_BOUNDED", () => {
-    sthm(@realanalysis.real_convergent_imp_bounded())
+    sthm(@realanalysis.thm("REAL_CONVERGENT_IMP_BOUNDED"))
   })
-  log.attempt("REALLIM_NULL_ABS", () => sthm(@realanalysis.reallim_null_abs()))
-  log.attempt("REALLIM_WITHIN_LE", () => sthm(@realanalysis.reallim_within_le()))
-  log.attempt("REALLIM_WITHIN", () => sthm(@realanalysis.reallim_within()))
-  log.attempt("REALLIM_AT", () => sthm(@realanalysis.reallim_at()))
+  log.attempt("REALLIM_NULL_ABS", () => sthm(@realanalysis.thm("REALLIM_NULL_ABS")))
+  log.attempt("REALLIM_WITHIN_LE", () => sthm(@realanalysis.thm("REALLIM_WITHIN_LE")))
+  log.attempt("REALLIM_WITHIN", () => sthm(@realanalysis.thm("REALLIM_WITHIN")))
+  log.attempt("REALLIM_AT", () => sthm(@realanalysis.thm("REALLIM_AT")))
   log.attempt("REALLIM_AT_INFINITY", () => {
-    sthm(@realanalysis.reallim_at_infinity())
+    sthm(@realanalysis.thm("REALLIM_AT_INFINITY"))
   })
   log.attempt("REALLIM_AT_INFINITY_COMPLEX_0", () => {
-    sthm(@realanalysis.reallim_at_infinity_complex_0())
+    sthm(@realanalysis.thm("REALLIM_AT_INFINITY_COMPLEX_0"))
   })
   log.attempt("REALLIM_SEQUENTIALLY", () => {
-    sthm(@realanalysis.reallim_sequentially())
+    sthm(@realanalysis.thm("REALLIM_SEQUENTIALLY"))
   })
   log.attempt("REALLIM_EVENTUALLY", () => {
-    sthm(@realanalysis.reallim_eventually())
+    sthm(@realanalysis.thm("REALLIM_EVENTUALLY"))
   })
-  log.attempt("LIM_COMPONENTWISE", () => sthm(@realanalysis.lim_componentwise()))
-  log.attempt("REALLIM_UBOUND", () => sthm(@realanalysis.reallim_ubound()))
-  log.attempt("REALLIM_LBOUND", () => sthm(@realanalysis.reallim_lbound()))
-  log.attempt("REALLIM_LE", () => sthm(@realanalysis.reallim_le()))
-  log.attempt("REALLIM_CONST_EQ", () => sthm(@realanalysis.reallim_const_eq()))
-  log.attempt("REALLIM_SUM", () => sthm(@realanalysis.reallim_sum()))
-  log.attempt("REALLIM_NULL_SUM", () => sthm(@realanalysis.reallim_null_sum()))
+  log.attempt("LIM_COMPONENTWISE", () => sthm(@realanalysis.thm("LIM_COMPONENTWISE")))
+  log.attempt("REALLIM_UBOUND", () => sthm(@realanalysis.thm("REALLIM_UBOUND")))
+  log.attempt("REALLIM_LBOUND", () => sthm(@realanalysis.thm("REALLIM_LBOUND")))
+  log.attempt("REALLIM_LE", () => sthm(@realanalysis.thm("REALLIM_LE")))
+  log.attempt("REALLIM_CONST_EQ", () => sthm(@realanalysis.thm("REALLIM_CONST_EQ")))
+  log.attempt("REALLIM_SUM", () => sthm(@realanalysis.thm("REALLIM_SUM")))
+  log.attempt("REALLIM_NULL_SUM", () => sthm(@realanalysis.thm("REALLIM_NULL_SUM")))
   log.attempt("REALLIM_NULL_COMPARISON", () => {
-    sthm(@realanalysis.reallim_null_comparison())
+    sthm(@realanalysis.thm("REALLIM_NULL_COMPARISON"))
   })
   log.attempt("CONVERGENT_REAL_BOUNDED_MONOTONE", () => {
-    sthm(@realanalysis.convergent_real_bounded_monotone())
+    sthm(@realanalysis.thm("CONVERGENT_REAL_BOUNDED_MONOTONE"))
   })
   log.attempt("REALLIM_EVENTUALLY_UBOUND", () => {
-    sthm(@realanalysis.reallim_eventually_ubound())
+    sthm(@realanalysis.thm("REALLIM_EVENTUALLY_UBOUND"))
   })
   log.attempt("REALLIM_EVENTUALLY_LBOUND", () => {
-    sthm(@realanalysis.reallim_eventually_lbound())
+    sthm(@realanalysis.thm("REALLIM_EVENTUALLY_LBOUND"))
   })
   log.attempt("REALLIM_SEQUENTIALLY_WITHIN", () => {
-    sthm(@realanalysis.reallim_sequentially_within())
+    sthm(@realanalysis.thm("REALLIM_SEQUENTIALLY_WITHIN"))
   })
-  log.attempt("real_sums", () => sthm(@realanalysis.real_sums()))
-  log.attempt("real_infsum", () => sthm(@realanalysis.real_infsum()))
-  log.attempt("real_summable", () => sthm(@realanalysis.real_summable()))
-  log.attempt("REAL_SUMS", () => sthm(@realanalysis.real_sums_v1()))
-  log.attempt("REAL_SUMS_RE", () => sthm(@realanalysis.real_sums_re()))
-  log.attempt("REAL_SUMS_IM", () => sthm(@realanalysis.real_sums_im()))
-  log.attempt("REAL_SUMS_COMPLEX", () => sthm(@realanalysis.real_sums_complex()))
-  log.attempt("REAL_SUMMABLE", () => sthm(@realanalysis.real_summable_v1()))
+  log.attempt("real_sums", () => sthm(@realanalysis.thm("real_sums")))
+  log.attempt("real_infsum", () => sthm(@realanalysis.thm("real_infsum")))
+  log.attempt("real_summable", () => sthm(@realanalysis.thm("real_summable")))
+  log.attempt("REAL_SUMS", () => sthm(@realanalysis.thm("REAL_SUMS")))
+  log.attempt("REAL_SUMS_RE", () => sthm(@realanalysis.thm("REAL_SUMS_RE")))
+  log.attempt("REAL_SUMS_IM", () => sthm(@realanalysis.thm("REAL_SUMS_IM")))
+  log.attempt("REAL_SUMS_COMPLEX", () => sthm(@realanalysis.thm("REAL_SUMS_COMPLEX")))
+  log.attempt("REAL_SUMMABLE", () => sthm(@realanalysis.thm("REAL_SUMMABLE")))
   log.attempt("REAL_SUMMABLE_COMPLEX", () => {
-    sthm(@realanalysis.real_summable_complex())
+    sthm(@realanalysis.thm("REAL_SUMMABLE_COMPLEX"))
   })
   log.attempt("REAL_SERIES_CAUCHY", () => {
-    sthm(@realanalysis.real_series_cauchy())
+    sthm(@realanalysis.thm("REAL_SERIES_CAUCHY"))
   })
   log.attempt("REAL_SUMMABLE_CAUCHY", () => {
-    sthm(@realanalysis.real_summable_cauchy())
+    sthm(@realanalysis.thm("REAL_SUMMABLE_CAUCHY"))
   })
   log.attempt("REAL_SUMS_SUMMABLE", () => {
-    sthm(@realanalysis.real_sums_summable())
+    sthm(@realanalysis.thm("REAL_SUMS_SUMMABLE"))
   })
-  log.attempt("REAL_SUMS_INFSUM", () => sthm(@realanalysis.real_sums_infsum()))
+  log.attempt("REAL_SUMS_INFSUM", () => sthm(@realanalysis.thm("REAL_SUMS_INFSUM")))
   log.attempt("REAL_INFSUM_COMPLEX", () => {
-    sthm(@realanalysis.real_infsum_complex())
+    sthm(@realanalysis.thm("REAL_INFSUM_COMPLEX"))
   })
-  log.attempt("REAL_SERIES_FROM", () => sthm(@realanalysis.real_series_from()))
+  log.attempt("REAL_SERIES_FROM", () => sthm(@realanalysis.thm("REAL_SERIES_FROM")))
   log.attempt("REAL_SERIES_UNIQUE", () => {
-    sthm(@realanalysis.real_series_unique())
+    sthm(@realanalysis.thm("REAL_SERIES_UNIQUE"))
   })
   log.attempt("REAL_INFSUM_UNIQUE", () => {
-    sthm(@realanalysis.real_infsum_unique())
+    sthm(@realanalysis.thm("REAL_INFSUM_UNIQUE"))
   })
   log.attempt("REAL_SERIES_FINITE", () => {
-    sthm(@realanalysis.real_series_finite())
+    sthm(@realanalysis.thm("REAL_SERIES_FINITE"))
   })
   log.attempt("REAL_SUMMABLE_FINITE", () => {
-    sthm(@realanalysis.real_summable_finite())
+    sthm(@realanalysis.thm("REAL_SUMMABLE_FINITE"))
   })
   log.attempt("REAL_SUMMABLE_IFF_EVENTUALLY", () => {
-    sthm(@realanalysis.real_summable_iff_eventually())
+    sthm(@realanalysis.thm("REAL_SUMMABLE_IFF_EVENTUALLY"))
   })
   log.attempt("REAL_SUMMABLE_EQ_EVENTUALLY", () => {
-    sthm(@realanalysis.real_summable_eq_eventually())
+    sthm(@realanalysis.thm("REAL_SUMMABLE_EQ_EVENTUALLY"))
   })
   log.attempt("REAL_SUMMABLE_IFF_COFINITE", () => {
-    sthm(@realanalysis.real_summable_iff_cofinite())
+    sthm(@realanalysis.thm("REAL_SUMMABLE_IFF_COFINITE"))
   })
   log.attempt("REAL_SUMMABLE_EQ_COFINITE", () => {
-    sthm(@realanalysis.real_summable_eq_cofinite())
+    sthm(@realanalysis.thm("REAL_SUMMABLE_EQ_COFINITE"))
   })
   log.attempt("REAL_SUMMABLE_FROM_ELSEWHERE", () => {
-    sthm(@realanalysis.real_summable_from_elsewhere())
+    sthm(@realanalysis.thm("REAL_SUMMABLE_FROM_ELSEWHERE"))
   })
   log.attempt("REAL_SUMMABLE_FROM_ELSEWHERE_EQ", () => {
-    sthm(@realanalysis.real_summable_from_elsewhere_eq())
+    sthm(@realanalysis.thm("REAL_SUMMABLE_FROM_ELSEWHERE_EQ"))
   })
   log.attempt("REAL_SERIES_GOESTOZERO", () => {
-    sthm(@realanalysis.real_series_goestozero())
+    sthm(@realanalysis.thm("REAL_SERIES_GOESTOZERO"))
   })
   log.attempt("REAL_SUMMABLE_IMP_TOZERO", () => {
-    sthm(@realanalysis.real_summable_imp_tozero())
+    sthm(@realanalysis.thm("REAL_SUMMABLE_IMP_TOZERO"))
   })
   log.attempt("REAL_SUMMABLE_IMP_BOUNDED", () => {
-    sthm(@realanalysis.real_summable_imp_bounded())
+    sthm(@realanalysis.thm("REAL_SUMMABLE_IMP_BOUNDED"))
   })
   log.attempt("REAL_SUMMABLE_IMP_REAL_SUMS_BOUNDED", () => {
-    sthm(@realanalysis.real_summable_imp_real_sums_bounded())
+    sthm(@realanalysis.thm("REAL_SUMMABLE_IMP_REAL_SUMS_BOUNDED"))
   })
-  log.attempt("REAL_SERIES_0", () => sthm(@realanalysis.real_series_0()))
-  log.attempt("REAL_SERIES_ADD", () => sthm(@realanalysis.real_series_add()))
-  log.attempt("REAL_SERIES_SUB", () => sthm(@realanalysis.real_series_sub()))
-  log.attempt("REAL_SERIES_LMUL", () => sthm(@realanalysis.real_series_lmul()))
-  log.attempt("REAL_SERIES_RMUL", () => sthm(@realanalysis.real_series_rmul()))
-  log.attempt("REAL_SERIES_NEG", () => sthm(@realanalysis.real_series_neg()))
-  log.attempt("REAL_SUMS_IFF", () => sthm(@realanalysis.real_sums_iff()))
-  log.attempt("REAL_SUMS_EQ", () => sthm(@realanalysis.real_sums_eq()))
+  log.attempt("REAL_SERIES_0", () => sthm(@realanalysis.thm("REAL_SERIES_0")))
+  log.attempt("REAL_SERIES_ADD", () => sthm(@realanalysis.thm("REAL_SERIES_ADD")))
+  log.attempt("REAL_SERIES_SUB", () => sthm(@realanalysis.thm("REAL_SERIES_SUB")))
+  log.attempt("REAL_SERIES_LMUL", () => sthm(@realanalysis.thm("REAL_SERIES_LMUL")))
+  log.attempt("REAL_SERIES_RMUL", () => sthm(@realanalysis.thm("REAL_SERIES_RMUL")))
+  log.attempt("REAL_SERIES_NEG", () => sthm(@realanalysis.thm("REAL_SERIES_NEG")))
+  log.attempt("REAL_SUMS_IFF", () => sthm(@realanalysis.thm("REAL_SUMS_IFF")))
+  log.attempt("REAL_SUMS_EQ", () => sthm(@realanalysis.thm("REAL_SUMS_EQ")))
   log.attempt("REAL_SERIES_FINITE_SUPPORT", () => {
-    sthm(@realanalysis.real_series_finite_support())
+    sthm(@realanalysis.thm("REAL_SERIES_FINITE_SUPPORT"))
   })
-  log.attempt("REAL_SERIES_DIFFS", () => sthm(@realanalysis.real_series_diffs()))
+  log.attempt("REAL_SERIES_DIFFS", () => sthm(@realanalysis.thm("REAL_SERIES_DIFFS")))
   log.attempt("REAL_SERIES_TRIVIAL", () => {
-    sthm(@realanalysis.real_series_trivial())
+    sthm(@realanalysis.thm("REAL_SERIES_TRIVIAL"))
   })
   log.attempt("REAL_SERIES_RESTRICT", () => {
-    sthm(@realanalysis.real_series_restrict())
+    sthm(@realanalysis.thm("REAL_SERIES_RESTRICT"))
   })
-  log.attempt("REAL_SERIES_SUM", () => sthm(@realanalysis.real_series_sum()))
-  log.attempt("REAL_SUMS_REINDEX", () => sthm(@realanalysis.real_sums_reindex()))
-  log.attempt("REAL_SERIES_EVEN", () => sthm(@realanalysis.real_series_even()))
-  log.attempt("REAL_SERIES_ODD", () => sthm(@realanalysis.real_series_odd()))
-  log.attempt("REAL_INFSUM", () => sthm(@realanalysis.real_infsum_v1()))
+  log.attempt("REAL_SERIES_SUM", () => sthm(@realanalysis.thm("REAL_SERIES_SUM")))
+  log.attempt("REAL_SUMS_REINDEX", () => sthm(@realanalysis.thm("REAL_SUMS_REINDEX")))
+  log.attempt("REAL_SERIES_EVEN", () => sthm(@realanalysis.thm("REAL_SERIES_EVEN")))
+  log.attempt("REAL_SERIES_ODD", () => sthm(@realanalysis.thm("REAL_SERIES_ODD")))
+  log.attempt("REAL_INFSUM", () => sthm(@realanalysis.thm("REAL_INFSUM")))
   log.attempt("REAL_PARTIAL_SUMS_LE_INFSUM", () => {
-    sthm(@realanalysis.real_partial_sums_le_infsum())
+    sthm(@realanalysis.thm("REAL_PARTIAL_SUMS_LE_INFSUM"))
   })
   log.attempt("REAL_PARTIAL_SUMS_LE_INFSUM_GEN", () => {
-    sthm(@realanalysis.real_partial_sums_le_infsum_gen())
+    sthm(@realanalysis.thm("REAL_PARTIAL_SUMS_LE_INFSUM_GEN"))
   })
   log.attempt("REAL_SERIES_TERMS_TOZERO", () => {
-    sthm(@realanalysis.real_series_terms_tozero())
+    sthm(@realanalysis.thm("REAL_SERIES_TERMS_TOZERO"))
   })
-  log.attempt("REAL_SERIES_LE", () => sthm(@realanalysis.real_series_le()))
-  log.attempt("REAL_SERIES_POS", () => sthm(@realanalysis.real_series_pos()))
-  log.attempt("REAL_SERIES_BOUND", () => sthm(@realanalysis.real_series_bound()))
+  log.attempt("REAL_SERIES_LE", () => sthm(@realanalysis.thm("REAL_SERIES_LE")))
+  log.attempt("REAL_SERIES_POS", () => sthm(@realanalysis.thm("REAL_SERIES_POS")))
+  log.attempt("REAL_SERIES_BOUND", () => sthm(@realanalysis.thm("REAL_SERIES_BOUND")))
   log.attempt("REAL_SERIES_COMPARISON_BOUND", () => {
-    sthm(@realanalysis.real_series_comparison_bound())
+    sthm(@realanalysis.thm("REAL_SERIES_COMPARISON_BOUND"))
   })
-  log.attempt("REAL_SERIES_MUL", () => sthm(@realanalysis.real_series_mul()))
+  log.attempt("REAL_SERIES_MUL", () => sthm(@realanalysis.thm("REAL_SERIES_MUL")))
   log.attempt("REAL_SERIES_MUL_UNIQUE", () => {
-    sthm(@realanalysis.real_series_mul_unique())
+    sthm(@realanalysis.thm("REAL_SERIES_MUL_UNIQUE"))
   })
-  log.attempt("REAL_SUMMABLE_0", () => sthm(@realanalysis.real_summable_0()))
-  log.attempt("REAL_SUMMABLE_ADD", () => sthm(@realanalysis.real_summable_add()))
-  log.attempt("REAL_SUMMABLE_SUB", () => sthm(@realanalysis.real_summable_sub()))
+  log.attempt("REAL_SUMMABLE_0", () => sthm(@realanalysis.thm("REAL_SUMMABLE_0")))
+  log.attempt("REAL_SUMMABLE_ADD", () => sthm(@realanalysis.thm("REAL_SUMMABLE_ADD")))
+  log.attempt("REAL_SUMMABLE_SUB", () => sthm(@realanalysis.thm("REAL_SUMMABLE_SUB")))
   log.attempt("REAL_SUMMABLE_LMUL", () => {
-    sthm(@realanalysis.real_summable_lmul())
+    sthm(@realanalysis.thm("REAL_SUMMABLE_LMUL"))
   })
   log.attempt("REAL_SUMMABLE_RMUL", () => {
-    sthm(@realanalysis.real_summable_rmul())
+    sthm(@realanalysis.thm("REAL_SUMMABLE_RMUL"))
   })
-  log.attempt("REAL_SUMMABLE_NEG", () => sthm(@realanalysis.real_summable_neg()))
-  log.attempt("REAL_SUMMABLE_IFF", () => sthm(@realanalysis.real_summable_iff()))
-  log.attempt("REAL_SUMMABLE_EQ", () => sthm(@realanalysis.real_summable_eq()))
+  log.attempt("REAL_SUMMABLE_NEG", () => sthm(@realanalysis.thm("REAL_SUMMABLE_NEG")))
+  log.attempt("REAL_SUMMABLE_IFF", () => sthm(@realanalysis.thm("REAL_SUMMABLE_IFF")))
+  log.attempt("REAL_SUMMABLE_EQ", () => sthm(@realanalysis.thm("REAL_SUMMABLE_EQ")))
   log.attempt("REAL_SERIES_SUBSET", () => {
-    sthm(@realanalysis.real_series_subset())
+    sthm(@realanalysis.thm("REAL_SERIES_SUBSET"))
   })
   log.attempt("REAL_SUMMABLE_SUBSET", () => {
-    sthm(@realanalysis.real_summable_subset())
+    sthm(@realanalysis.thm("REAL_SUMMABLE_SUBSET"))
   })
   log.attempt("REAL_SUMMABLE_TRIVIAL", () => {
-    sthm(@realanalysis.real_summable_trivial())
+    sthm(@realanalysis.thm("REAL_SUMMABLE_TRIVIAL"))
   })
   log.attempt("REAL_SUMMABLE_RESTRICT", () => {
-    sthm(@realanalysis.real_summable_restrict())
+    sthm(@realanalysis.thm("REAL_SUMMABLE_RESTRICT"))
   })
   log.attempt("REAL_SUMS_FINITE_DIFF", () => {
-    sthm(@realanalysis.real_sums_finite_diff())
+    sthm(@realanalysis.thm("REAL_SUMS_FINITE_DIFF"))
   })
   log.attempt("REAL_SUMS_FINITE_UNION", () => {
-    sthm(@realanalysis.real_sums_finite_union())
+    sthm(@realanalysis.thm("REAL_SUMS_FINITE_UNION"))
   })
-  log.attempt("REAL_SUMS_OFFSET", () => sthm(@realanalysis.real_sums_offset()))
+  log.attempt("REAL_SUMS_OFFSET", () => sthm(@realanalysis.thm("REAL_SUMS_OFFSET")))
   log.attempt("REAL_SUMS_OFFSET_REV", () => {
-    sthm(@realanalysis.real_sums_offset_rev())
+    sthm(@realanalysis.thm("REAL_SUMS_OFFSET_REV"))
   })
   log.attempt("REAL_SUMMABLE_EVEN", () => {
-    sthm(@realanalysis.real_summable_even())
+    sthm(@realanalysis.thm("REAL_SUMMABLE_EVEN"))
   })
-  log.attempt("REAL_SUMMABLE_ODD", () => sthm(@realanalysis.real_summable_odd()))
-  log.attempt("REAL_INFSUM_0", () => sthm(@realanalysis.real_infsum_0()))
-  log.attempt("REAL_INFSUM_ADD", () => sthm(@realanalysis.real_infsum_add()))
-  log.attempt("REAL_INFSUM_SUB", () => sthm(@realanalysis.real_infsum_sub()))
-  log.attempt("REAL_INFSUM_LMUL", () => sthm(@realanalysis.real_infsum_lmul()))
-  log.attempt("REAL_INFSUM_RMUL", () => sthm(@realanalysis.real_infsum_rmul()))
-  log.attempt("REAL_INFSUM_NEG", () => sthm(@realanalysis.real_infsum_neg()))
-  log.attempt("REAL_INFSUM_EQ", () => sthm(@realanalysis.real_infsum_eq()))
+  log.attempt("REAL_SUMMABLE_ODD", () => sthm(@realanalysis.thm("REAL_SUMMABLE_ODD")))
+  log.attempt("REAL_INFSUM_0", () => sthm(@realanalysis.thm("REAL_INFSUM_0")))
+  log.attempt("REAL_INFSUM_ADD", () => sthm(@realanalysis.thm("REAL_INFSUM_ADD")))
+  log.attempt("REAL_INFSUM_SUB", () => sthm(@realanalysis.thm("REAL_INFSUM_SUB")))
+  log.attempt("REAL_INFSUM_LMUL", () => sthm(@realanalysis.thm("REAL_INFSUM_LMUL")))
+  log.attempt("REAL_INFSUM_RMUL", () => sthm(@realanalysis.thm("REAL_INFSUM_RMUL")))
+  log.attempt("REAL_INFSUM_NEG", () => sthm(@realanalysis.thm("REAL_INFSUM_NEG")))
+  log.attempt("REAL_INFSUM_EQ", () => sthm(@realanalysis.thm("REAL_INFSUM_EQ")))
   log.attempt("REAL_INFSUM_RESTRICT", () => {
-    sthm(@realanalysis.real_infsum_restrict())
+    sthm(@realanalysis.thm("REAL_INFSUM_RESTRICT"))
   })
-  log.attempt("REAL_INFSUM_EVEN", () => sthm(@realanalysis.real_infsum_even()))
-  log.attempt("REAL_INFSUM_ODD", () => sthm(@realanalysis.real_infsum_odd()))
+  log.attempt("REAL_INFSUM_EVEN", () => sthm(@realanalysis.thm("REAL_INFSUM_EVEN")))
+  log.attempt("REAL_INFSUM_ODD", () => sthm(@realanalysis.thm("REAL_INFSUM_ODD")))
   log.attempt("REAL_SERIES_CAUCHY_UNIFORM", () => {
-    sthm(@realanalysis.real_series_cauchy_uniform())
+    sthm(@realanalysis.thm("REAL_SERIES_CAUCHY_UNIFORM"))
   })
   log.attempt("REAL_SERIES_COMPARISON", () => {
-    sthm(@realanalysis.real_series_comparison())
+    sthm(@realanalysis.thm("REAL_SERIES_COMPARISON"))
   })
   log.attempt("REAL_SUMMABLE_COMPARISON", () => {
-    sthm(@realanalysis.real_summable_comparison())
+    sthm(@realanalysis.thm("REAL_SUMMABLE_COMPARISON"))
   })
   log.attempt("REAL_SERIES_COMPARISON_UNIFORM", () => {
-    sthm(@realanalysis.real_series_comparison_uniform())
+    sthm(@realanalysis.thm("REAL_SERIES_COMPARISON_UNIFORM"))
   })
   log.attempt("REAL_SUMMABLE_POS_SUBSET", () => {
-    sthm(@realanalysis.real_summable_pos_subset())
+    sthm(@realanalysis.thm("REAL_SUMMABLE_POS_SUBSET"))
   })
-  log.attempt("REAL_SERIES_RATIO", () => sthm(@realanalysis.real_series_ratio()))
+  log.attempt("REAL_SERIES_RATIO", () => sthm(@realanalysis.thm("REAL_SERIES_RATIO")))
   log.attempt("BOUNDED_PARTIAL_REAL_SUMS", () => {
-    sthm(@realanalysis.bounded_partial_real_sums())
+    sthm(@realanalysis.thm("BOUNDED_PARTIAL_REAL_SUMS"))
   })
   log.attempt("REAL_SERIES_DIRICHLET", () => {
-    sthm(@realanalysis.real_series_dirichlet())
+    sthm(@realanalysis.thm("REAL_SERIES_DIRICHLET"))
   })
   log.attempt("REAL_SERIES_ABSCONV_IMP_CONV", () => {
-    sthm(@realanalysis.real_series_absconv_imp_conv())
+    sthm(@realanalysis.thm("REAL_SERIES_ABSCONV_IMP_CONV"))
   })
   log.attempt("SERIES_NORMCONV_IMP_CONV", () => {
-    sthm(@realanalysis.series_normconv_imp_conv())
+    sthm(@realanalysis.thm("SERIES_NORMCONV_IMP_CONV"))
   })
-  log.attempt("REAL_SUMS_GP", () => sthm(@realanalysis.real_sums_gp()))
-  log.attempt("REAL_SUMMABLE_GP", () => sthm(@realanalysis.real_summable_gp()))
+  log.attempt("REAL_SUMS_GP", () => sthm(@realanalysis.thm("REAL_SUMS_GP")))
+  log.attempt("REAL_SUMMABLE_GP", () => sthm(@realanalysis.thm("REAL_SUMMABLE_GP")))
   log.attempt("REAL_SUMMABLE_ZETA", () => {
-    sthm(@realanalysis.real_summable_zeta())
+    sthm(@realanalysis.thm("REAL_SUMMABLE_ZETA"))
   })
   log.attempt("REAL_SUMMABLE_ZETA_INTEGER", () => {
-    sthm(@realanalysis.real_summable_zeta_integer())
+    sthm(@realanalysis.thm("REAL_SUMMABLE_ZETA_INTEGER"))
   })
-  log.attempt("REAL_ABEL_LEMMA", () => sthm(@realanalysis.real_abel_lemma()))
+  log.attempt("REAL_ABEL_LEMMA", () => sthm(@realanalysis.thm("REAL_ABEL_LEMMA")))
   log.attempt("REAL_POWER_SERIES_CONV_IMP_ABSCONV", () => {
-    sthm(@realanalysis.real_power_series_conv_imp_absconv())
+    sthm(@realanalysis.thm("REAL_POWER_SERIES_CONV_IMP_ABSCONV"))
   })
   log.attempt("POWER_REAL_SERIES_CONV_IMP_ABSCONV_WEAK", () => {
-    sthm(@realanalysis.power_real_series_conv_imp_absconv_weak())
+    sthm(@realanalysis.thm("POWER_REAL_SERIES_CONV_IMP_ABSCONV_WEAK"))
   })
   log.attempt("REAL_SUMMABLE_MUL_LEFT", () => {
-    sthm(@realanalysis.real_summable_mul_left())
+    sthm(@realanalysis.thm("REAL_SUMMABLE_MUL_LEFT"))
   })
   log.attempt("REAL_SUMMABLE_MUL_RIGHT", () => {
-    sthm(@realanalysis.real_summable_mul_right())
+    sthm(@realanalysis.thm("REAL_SUMMABLE_MUL_RIGHT"))
   })
-  log.attempt("atreal", () => sthm(@realanalysis.atreal()))
-  log.attempt("ATREAL", () => sthm(@realanalysis.atreal_v1()))
-  log.attempt("NETLIMIT_ATREAL", () => sthm(@realanalysis.netlimit_atreal()))
+  log.attempt("atreal", () => sthm(@realanalysis.thm("atreal")))
+  log.attempt("ATREAL", () => sthm(@realanalysis.thm("ATREAL")))
+  log.attempt("NETLIMIT_ATREAL", () => sthm(@realanalysis.thm("NETLIMIT_ATREAL")))
   log.attempt("NETLIMIT_WITHINREAL", () => {
-    sthm(@realanalysis.netlimit_withinreal())
+    sthm(@realanalysis.thm("NETLIMIT_WITHINREAL"))
   })
-  log.attempt("WITHINREAL_UNIV", () => sthm(@realanalysis.withinreal_univ()))
-  log.attempt("EVENTUALLY_ATREAL", () => sthm(@realanalysis.eventually_atreal()))
+  log.attempt("WITHINREAL_UNIV", () => sthm(@realanalysis.thm("WITHINREAL_UNIV")))
+  log.attempt("EVENTUALLY_ATREAL", () => sthm(@realanalysis.thm("EVENTUALLY_ATREAL")))
   log.attempt("TRIVIAL_LIMIT_ATREAL", () => {
-    sthm(@realanalysis.trivial_limit_atreal())
+    sthm(@realanalysis.thm("TRIVIAL_LIMIT_ATREAL"))
   })
   log.attempt("EVENTUALLY_WITHINREAL", () => {
-    sthm(@realanalysis.eventually_withinreal())
+    sthm(@realanalysis.thm("EVENTUALLY_WITHINREAL"))
   })
   log.attempt("EVENTUALLY_WITHINREAL_LE", () => {
-    sthm(@realanalysis.eventually_withinreal_le())
+    sthm(@realanalysis.thm("EVENTUALLY_WITHINREAL_LE"))
   })
-  log.attempt("LIM_WITHINREAL_LE", () => sthm(@realanalysis.lim_withinreal_le()))
-  log.attempt("LIM_WITHINREAL", () => sthm(@realanalysis.lim_withinreal()))
-  log.attempt("LIM_ATREAL", () => sthm(@realanalysis.lim_atreal()))
+  log.attempt("LIM_WITHINREAL_LE", () => sthm(@realanalysis.thm("LIM_WITHINREAL_LE")))
+  log.attempt("LIM_WITHINREAL", () => sthm(@realanalysis.thm("LIM_WITHINREAL")))
+  log.attempt("LIM_ATREAL", () => sthm(@realanalysis.thm("LIM_ATREAL")))
   log.attempt("REALLIM_WITHINREAL_LE", () => {
-    sthm(@realanalysis.reallim_withinreal_le())
+    sthm(@realanalysis.thm("REALLIM_WITHINREAL_LE"))
   })
   log.attempt("REALLIM_WITHINREAL", () => {
-    sthm(@realanalysis.reallim_withinreal())
+    sthm(@realanalysis.thm("REALLIM_WITHINREAL"))
   })
-  log.attempt("REALLIM_ATREAL", () => sthm(@realanalysis.reallim_atreal()))
+  log.attempt("REALLIM_ATREAL", () => sthm(@realanalysis.thm("REALLIM_ATREAL")))
   log.attempt("REALLIM_AT_POSINFINITY", () => {
-    sthm(@realanalysis.reallim_at_posinfinity())
+    sthm(@realanalysis.thm("REALLIM_AT_POSINFINITY"))
   })
   log.attempt("REALLIM_AT_NEGINFINITY", () => {
-    sthm(@realanalysis.reallim_at_neginfinity())
+    sthm(@realanalysis.thm("REALLIM_AT_NEGINFINITY"))
   })
   log.attempt("LIM_ATREAL_WITHINREAL", () => {
-    sthm(@realanalysis.lim_atreal_withinreal())
+    sthm(@realanalysis.thm("LIM_ATREAL_WITHINREAL"))
   })
-  log.attempt("REALLIM_AT_WITHIN", () => sthm(@realanalysis.reallim_at_within()))
+  log.attempt("REALLIM_AT_WITHIN", () => sthm(@realanalysis.thm("REALLIM_AT_WITHIN")))
   log.attempt("REALLIM_ATREAL_WITHINREAL", () => {
-    sthm(@realanalysis.reallim_atreal_withinreal())
+    sthm(@realanalysis.thm("REALLIM_ATREAL_WITHINREAL"))
   })
   log.attempt("REALLIM_WITHIN_SUBSET", () => {
-    sthm(@realanalysis.reallim_within_subset())
+    sthm(@realanalysis.thm("REALLIM_WITHIN_SUBSET"))
   })
   log.attempt("REALLIM_WITHINREAL_SUBSET", () => {
-    sthm(@realanalysis.reallim_withinreal_subset())
+    sthm(@realanalysis.thm("REALLIM_WITHINREAL_SUBSET"))
   })
   log.attempt("LIM_WITHINREAL_SUBSET", () => {
-    sthm(@realanalysis.lim_withinreal_subset())
+    sthm(@realanalysis.thm("LIM_WITHINREAL_SUBSET"))
   })
-  log.attempt("REALLIM_ATREAL_ID", () => sthm(@realanalysis.reallim_atreal_id()))
+  log.attempt("REALLIM_ATREAL_ID", () => sthm(@realanalysis.thm("REALLIM_ATREAL_ID")))
   log.attempt("REALLIM_WITHINREAL_ID", () => {
-    sthm(@realanalysis.reallim_withinreal_id())
+    sthm(@realanalysis.thm("REALLIM_WITHINREAL_ID"))
   })
   log.attempt("LIM_TRANSFORM_WITHINREAL_SET", () => {
-    sthm(@realanalysis.lim_transform_withinreal_set())
+    sthm(@realanalysis.thm("LIM_TRANSFORM_WITHINREAL_SET"))
   })
   log.attempt("REALLIM_TRANSFORM_WITHIN_SET", () => {
-    sthm(@realanalysis.reallim_transform_within_set())
+    sthm(@realanalysis.thm("REALLIM_TRANSFORM_WITHIN_SET"))
   })
   log.attempt("REALLIM_TRANSFORM_WITHINREAL_SET", () => {
-    sthm(@realanalysis.reallim_transform_withinreal_set())
+    sthm(@realanalysis.thm("REALLIM_TRANSFORM_WITHINREAL_SET"))
   })
   log.attempt("REALLIM_TRANSFORM_WITHIN_SET_IMP", () => {
-    sthm(@realanalysis.reallim_transform_within_set_imp())
+    sthm(@realanalysis.thm("REALLIM_TRANSFORM_WITHIN_SET_IMP"))
   })
   log.attempt("LIM_TRANSFORM_WITHINREAL_SET_IMP", () => {
-    sthm(@realanalysis.lim_transform_withinreal_set_imp())
+    sthm(@realanalysis.thm("LIM_TRANSFORM_WITHINREAL_SET_IMP"))
   })
   log.attempt("REALLIM_TRANSFORM_WITHINREAL_SET_IMP", () => {
-    sthm(@realanalysis.reallim_transform_withinreal_set_imp())
+    sthm(@realanalysis.thm("REALLIM_TRANSFORM_WITHINREAL_SET_IMP"))
   })
   log.attempt("REALLIM_COMPOSE_WITHIN", () => {
-    sthm(@realanalysis.reallim_compose_within())
+    sthm(@realanalysis.thm("REALLIM_COMPOSE_WITHIN"))
   })
   log.attempt("REALLIM_COMPOSE_AT", () => {
-    sthm(@realanalysis.reallim_compose_at())
+    sthm(@realanalysis.thm("REALLIM_COMPOSE_AT"))
   })
   log.attempt("ALTERNATING_SUM_BOUNDS", () => {
-    sthm(@realanalysis.alternating_sum_bounds())
+    sthm(@realanalysis.thm("ALTERNATING_SUM_BOUNDS"))
   })
   log.attempt("ALTERNATING_SUM_BOUND", () => {
-    sthm(@realanalysis.alternating_sum_bound())
+    sthm(@realanalysis.thm("ALTERNATING_SUM_BOUND"))
   })
   log.attempt("REAL_SUMMABLE_ALTERNATING_SERIES", () => {
-    sthm(@realanalysis.real_summable_alternating_series())
+    sthm(@realanalysis.thm("REAL_SUMMABLE_ALTERNATING_SERIES"))
   })
   log.attempt("TRIVIAL_LIMIT_WITHINREAL_WITHIN", () => {
-    sthm(@realanalysis.trivial_limit_withinreal_within())
+    sthm(@realanalysis.thm("TRIVIAL_LIMIT_WITHINREAL_WITHIN"))
   })
   log.attempt("TRIVIAL_LIMIT_WITHINREAL_WITHINCOMPLEX", () => {
-    sthm(@realanalysis.trivial_limit_withinreal_withincomplex())
+    sthm(@realanalysis.thm("TRIVIAL_LIMIT_WITHINREAL_WITHINCOMPLEX"))
   })
   log.attempt("LIM_WITHINREAL_WITHINCOMPLEX", () => {
-    sthm(@realanalysis.lim_withinreal_withincomplex())
+    sthm(@realanalysis.thm("LIM_WITHINREAL_WITHINCOMPLEX"))
   })
   log.attempt("LIM_ATREAL_ATCOMPLEX", () => {
-    sthm(@realanalysis.lim_atreal_atcomplex())
+    sthm(@realanalysis.thm("LIM_ATREAL_ATCOMPLEX"))
   })
   log.attempt("LIM_WITHINREAL_WITHIN", () => {
-    sthm(@realanalysis.lim_withinreal_within())
+    sthm(@realanalysis.thm("LIM_WITHINREAL_WITHIN"))
   })
-  log.attempt("LIM_ATREAL_AT", () => sthm(@realanalysis.lim_atreal_at()))
+  log.attempt("LIM_ATREAL_AT", () => sthm(@realanalysis.thm("LIM_ATREAL_AT")))
   log.attempt("REALLIM_WITHINREAL_WITHIN", () => {
-    sthm(@realanalysis.reallim_withinreal_within())
+    sthm(@realanalysis.thm("REALLIM_WITHINREAL_WITHIN"))
   })
-  log.attempt("REALLIM_ATREAL_AT", () => sthm(@realanalysis.reallim_atreal_at()))
+  log.attempt("REALLIM_ATREAL_AT", () => sthm(@realanalysis.thm("REALLIM_ATREAL_AT")))
   log.attempt("REALLIM_WITHIN_OPEN", () => {
-    sthm(@realanalysis.reallim_within_open())
+    sthm(@realanalysis.thm("REALLIM_WITHIN_OPEN"))
   })
   log.attempt("LIM_WITHIN_REAL_OPEN", () => {
-    sthm(@realanalysis.lim_within_real_open())
+    sthm(@realanalysis.thm("LIM_WITHIN_REAL_OPEN"))
   })
   log.attempt("REALLIM_WITHIN_REAL_OPEN", () => {
-    sthm(@realanalysis.reallim_within_real_open())
+    sthm(@realanalysis.thm("REALLIM_WITHIN_REAL_OPEN"))
   })
-  log.attempt("LIM_ATREAL_ZERO", () => sthm(@realanalysis.lim_atreal_zero()))
-  log.attempt("REALLIM_AT_ZERO", () => sthm(@realanalysis.reallim_at_zero()))
+  log.attempt("LIM_ATREAL_ZERO", () => sthm(@realanalysis.thm("LIM_ATREAL_ZERO")))
+  log.attempt("REALLIM_AT_ZERO", () => sthm(@realanalysis.thm("REALLIM_AT_ZERO")))
   log.attempt("REALLIM_ATREAL_ZERO", () => {
-    sthm(@realanalysis.reallim_atreal_zero())
+    sthm(@realanalysis.thm("REALLIM_ATREAL_ZERO"))
   })
   log.attempt("LIM_CONG_WITHINREAL", () => {
-    sthm(@realanalysis.lim_cong_withinreal())
+    sthm(@realanalysis.thm("LIM_CONG_WITHINREAL"))
   })
-  log.attempt("LIM_CONG_ATREAL", () => sthm(@realanalysis.lim_cong_atreal()))
+  log.attempt("LIM_CONG_ATREAL", () => sthm(@realanalysis.thm("LIM_CONG_ATREAL")))
   log.attempt("REALLIM_CONG_WITHIN", () => {
-    sthm(@realanalysis.reallim_cong_within())
+    sthm(@realanalysis.thm("REALLIM_CONG_WITHIN"))
   })
-  log.attempt("REALLIM_CONG_AT", () => sthm(@realanalysis.reallim_cong_at()))
+  log.attempt("REALLIM_CONG_AT", () => sthm(@realanalysis.thm("REALLIM_CONG_AT")))
   log.attempt("REALLIM_CONG_WITHINREAL", () => {
-    sthm(@realanalysis.reallim_cong_withinreal())
+    sthm(@realanalysis.thm("REALLIM_CONG_WITHINREAL"))
   })
   log.attempt("REALLIM_CONG_ATREAL", () => {
-    sthm(@realanalysis.reallim_cong_atreal())
+    sthm(@realanalysis.thm("REALLIM_CONG_ATREAL"))
   })
   log.attempt("REAL_ABEL_LIMIT_THEOREM", () => {
-    sthm(@realanalysis.real_abel_limit_theorem())
+    sthm(@realanalysis.thm("REAL_ABEL_LIMIT_THEOREM"))
   })
-  log.attempt("real_continuous", () => sthm(@realanalysis.real_continuous()))
+  log.attempt("real_continuous", () => sthm(@realanalysis.thm("real_continuous")))
   log.attempt("REAL_CONTINUOUS_TRIVIAL_LIMIT", () => {
-    sthm(@realanalysis.real_continuous_trivial_limit())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_TRIVIAL_LIMIT"))
   })
   log.attempt("REAL_CONTINUOUS_WITHIN", () => {
-    sthm(@realanalysis.real_continuous_within())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_WITHIN"))
   })
   log.attempt("REAL_CONTINUOUS_AT", () => {
-    sthm(@realanalysis.real_continuous_at())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_AT"))
   })
   log.attempt("REAL_CONTINUOUS_WITHINREAL", () => {
-    sthm(@realanalysis.real_continuous_withinreal())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_WITHINREAL"))
   })
   log.attempt("REAL_CONTINUOUS_ATREAL", () => {
-    sthm(@realanalysis.real_continuous_atreal())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_ATREAL"))
   })
   log.attempt("CONTINUOUS_WITHINREAL", () => {
-    sthm(@realanalysis.continuous_withinreal())
+    sthm(@realanalysis.thm("CONTINUOUS_WITHINREAL"))
   })
-  log.attempt("CONTINUOUS_ATREAL", () => sthm(@realanalysis.continuous_atreal()))
+  log.attempt("CONTINUOUS_ATREAL", () => sthm(@realanalysis.thm("CONTINUOUS_ATREAL")))
   log.attempt("real_continuous_within", () => {
-    sthm(@realanalysis.real_continuous_within_v1())
+    sthm(@realanalysis.thm("real_continuous_within"))
   })
   log.attempt("real_continuous_at", () => {
-    sthm(@realanalysis.real_continuous_at_v1())
+    sthm(@realanalysis.thm("real_continuous_at"))
   })
   log.attempt("real_continuous_withinreal", () => {
-    sthm(@realanalysis.real_continuous_withinreal_v1())
+    sthm(@realanalysis.thm("real_continuous_withinreal"))
   })
   log.attempt("real_continuous_atreal", () => {
-    sthm(@realanalysis.real_continuous_atreal_v1())
+    sthm(@realanalysis.thm("real_continuous_atreal"))
   })
   log.attempt("REAL_CONTINUOUS_AT_WITHIN", () => {
-    sthm(@realanalysis.real_continuous_at_within())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_AT_WITHIN"))
   })
   log.attempt("REAL_CONTINUOUS_ATREAL_WITHINREAL", () => {
-    sthm(@realanalysis.real_continuous_atreal_withinreal())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_ATREAL_WITHINREAL"))
   })
   log.attempt("REAL_CONTINUOUS_WITHINREAL_SUBSET", () => {
-    sthm(@realanalysis.real_continuous_withinreal_subset())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_WITHINREAL_SUBSET"))
   })
   log.attempt("REAL_CONTINUOUS_WITHIN_SUBSET", () => {
-    sthm(@realanalysis.real_continuous_within_subset())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_WITHIN_SUBSET"))
   })
   log.attempt("CONTINUOUS_WITHINREAL_SUBSET", () => {
-    sthm(@realanalysis.continuous_withinreal_subset())
+    sthm(@realanalysis.thm("CONTINUOUS_WITHINREAL_SUBSET"))
   })
   log.attempt("continuous_withinreal", () => {
-    sthm(@realanalysis.continuous_withinreal_v1())
+    sthm(@realanalysis.thm("continuous_withinreal"))
   })
   log.attempt("continuous_atreal", () => {
-    sthm(@realanalysis.continuous_atreal_v1())
+    sthm(@realanalysis.thm("continuous_atreal"))
   })
   log.attempt("CONTINUOUS_ATREAL_WITHINREAL", () => {
-    sthm(@realanalysis.continuous_atreal_withinreal())
+    sthm(@realanalysis.thm("CONTINUOUS_ATREAL_WITHINREAL"))
   })
   log.attempt("CONTINUOUS_CX_ATREAL", () => {
-    sthm(@realanalysis.continuous_cx_atreal())
+    sthm(@realanalysis.thm("CONTINUOUS_CX_ATREAL"))
   })
   log.attempt("CONTINUOUS_CX_WITHINREAL", () => {
-    sthm(@realanalysis.continuous_cx_withinreal())
+    sthm(@realanalysis.thm("CONTINUOUS_CX_WITHINREAL"))
   })
   log.attempt("REAL_CONTINUOUS_TRANSFORM_WITHIN", () => {
-    sthm(@realanalysis.real_continuous_transform_within())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_TRANSFORM_WITHIN"))
   })
   log.attempt("REAL_CONTINUOUS_TRANSFORM_WITHINREAL", () => {
-    sthm(@realanalysis.real_continuous_transform_withinreal())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_TRANSFORM_WITHINREAL"))
   })
   log.attempt("REAL_CONTINUOUS_TRANSFORM_AT", () => {
-    sthm(@realanalysis.real_continuous_transform_at())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_TRANSFORM_AT"))
   })
   log.attempt("REAL_CONTINUOUS_TRANSFORM_ATREAL", () => {
-    sthm(@realanalysis.real_continuous_transform_atreal())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_TRANSFORM_ATREAL"))
   })
   log.attempt("REAL_CONTINUOUS_CONST", () => {
-    sthm(@realanalysis.real_continuous_const())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_CONST"))
   })
   log.attempt("REAL_CONTINUOUS_LMUL", () => {
-    sthm(@realanalysis.real_continuous_lmul())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_LMUL"))
   })
   log.attempt("REAL_CONTINUOUS_RMUL", () => {
-    sthm(@realanalysis.real_continuous_rmul())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_RMUL"))
   })
   log.attempt("REAL_CONTINUOUS_NEG", () => {
-    sthm(@realanalysis.real_continuous_neg())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_NEG"))
   })
   log.attempt("REAL_CONTINUOUS_ADD", () => {
-    sthm(@realanalysis.real_continuous_add())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_ADD"))
   })
   log.attempt("REAL_CONTINUOUS_SUB", () => {
-    sthm(@realanalysis.real_continuous_sub())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_SUB"))
   })
   log.attempt("REAL_CONTINUOUS_MUL", () => {
-    sthm(@realanalysis.real_continuous_mul())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_MUL"))
   })
   log.attempt("REAL_CONTINUOUS_INV", () => {
-    sthm(@realanalysis.real_continuous_inv())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_INV"))
   })
   log.attempt("REAL_CONTINUOUS_DIV", () => {
-    sthm(@realanalysis.real_continuous_div())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_DIV"))
   })
   log.attempt("REAL_CONTINUOUS_POW", () => {
-    sthm(@realanalysis.real_continuous_pow())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_POW"))
   })
   log.attempt("REAL_CONTINUOUS_ABS", () => {
-    sthm(@realanalysis.real_continuous_abs())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_ABS"))
   })
   log.attempt("REAL_CONTINUOUS_MAX", () => {
-    sthm(@realanalysis.real_continuous_max())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_MAX"))
   })
   log.attempt("REAL_CONTINUOUS_MIN", () => {
-    sthm(@realanalysis.real_continuous_min())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_MIN"))
   })
   log.attempt("REAL_CONTINUOUS_WITHIN_ID", () => {
-    sthm(@realanalysis.real_continuous_within_id())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_WITHIN_ID"))
   })
   log.attempt("REAL_CONTINUOUS_AT_ID", () => {
-    sthm(@realanalysis.real_continuous_at_id())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_AT_ID"))
   })
   log.attempt("REAL_CONTINUOUS_INV_WITHIN", () => {
-    sthm(@realanalysis.real_continuous_inv_within())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_INV_WITHIN"))
   })
   log.attempt("REAL_CONTINUOUS_INV_AT", () => {
-    sthm(@realanalysis.real_continuous_inv_at())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_INV_AT"))
   })
   log.attempt("REAL_CONTINUOUS_INV_WITHINREAL", () => {
-    sthm(@realanalysis.real_continuous_inv_withinreal())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_INV_WITHINREAL"))
   })
   log.attempt("REAL_CONTINUOUS_INV_ATREAL", () => {
-    sthm(@realanalysis.real_continuous_inv_atreal())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_INV_ATREAL"))
   })
   log.attempt("REAL_CONTINUOUS_DIV_WITHIN", () => {
-    sthm(@realanalysis.real_continuous_div_within())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_DIV_WITHIN"))
   })
   log.attempt("REAL_CONTINUOUS_DIV_AT", () => {
-    sthm(@realanalysis.real_continuous_div_at())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_DIV_AT"))
   })
   log.attempt("REAL_CONTINUOUS_DIV_WITHINREAL", () => {
-    sthm(@realanalysis.real_continuous_div_withinreal())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_DIV_WITHINREAL"))
   })
   log.attempt("REAL_CONTINUOUS_DIV_ATREAL", () => {
-    sthm(@realanalysis.real_continuous_div_atreal())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_DIV_ATREAL"))
   })
   log.attempt("REAL_CONTINUOUS_WITHINREAL_COMPOSE", () => {
-    sthm(@realanalysis.real_continuous_withinreal_compose())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_WITHINREAL_COMPOSE"))
   })
   log.attempt("REAL_CONTINUOUS_ATREAL_COMPOSE", () => {
-    sthm(@realanalysis.real_continuous_atreal_compose())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_ATREAL_COMPOSE"))
   })
   log.attempt("REAL_CONTINUOUS_WITHIN_COMPOSE", () => {
-    sthm(@realanalysis.real_continuous_within_compose())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_WITHIN_COMPOSE"))
   })
   log.attempt("REAL_CONTINUOUS_AT_COMPOSE", () => {
-    sthm(@realanalysis.real_continuous_at_compose())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_AT_COMPOSE"))
   })
   log.attempt("REAL_CONTINUOUS_CONTINUOUS_WITHIN_COMPOSE", () => {
-    sthm(@realanalysis.real_continuous_continuous_within_compose())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_CONTINUOUS_WITHIN_COMPOSE"))
   })
   log.attempt("REAL_CONTINUOUS_CONTINUOUS_AT_COMPOSE", () => {
-    sthm(@realanalysis.real_continuous_continuous_at_compose())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_CONTINUOUS_AT_COMPOSE"))
   })
   log.attempt("REAL_CONTINUOUS_CONTINUOUS_WITHINREAL_COMPOSE", () => {
-    sthm(@realanalysis.real_continuous_continuous_withinreal_compose())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_CONTINUOUS_WITHINREAL_COMPOSE"))
   })
   log.attempt("REAL_CONTINUOUS_CONTINUOUS_ATREAL_COMPOSE", () => {
-    sthm(@realanalysis.real_continuous_continuous_atreal_compose())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_CONTINUOUS_ATREAL_COMPOSE"))
   })
   log.attempt("CONTINUOUS_REAL_CONTINUOUS_WITHINREAL_COMPOSE", () => {
-    sthm(@realanalysis.continuous_real_continuous_withinreal_compose())
+    sthm(@realanalysis.thm("CONTINUOUS_REAL_CONTINUOUS_WITHINREAL_COMPOSE"))
   })
   log.attempt("CONTINUOUS_REAL_CONTINUOUS_ATREAL_COMPOSE", () => {
-    sthm(@realanalysis.continuous_real_continuous_atreal_compose())
+    sthm(@realanalysis.thm("CONTINUOUS_REAL_CONTINUOUS_ATREAL_COMPOSE"))
   })
   log.attempt("CONTINUOUS_WITHINREAL_COMPOSE", () => {
-    sthm(@realanalysis.continuous_withinreal_compose())
+    sthm(@realanalysis.thm("CONTINUOUS_WITHINREAL_COMPOSE"))
   })
   log.attempt("CONTINUOUS_ATREAL_COMPOSE", () => {
-    sthm(@realanalysis.continuous_atreal_compose())
+    sthm(@realanalysis.thm("CONTINUOUS_ATREAL_COMPOSE"))
   })
   log.attempt("CONTINUOUS_REAL_CONTINUOUS_WITHIN_COMPOSE", () => {
-    sthm(@realanalysis.continuous_real_continuous_within_compose())
+    sthm(@realanalysis.thm("CONTINUOUS_REAL_CONTINUOUS_WITHIN_COMPOSE"))
   })
   log.attempt("CONTINUOUS_REAL_CONTINUOUS_AT_COMPOSE", () => {
-    sthm(@realanalysis.continuous_real_continuous_at_compose())
+    sthm(@realanalysis.thm("CONTINUOUS_REAL_CONTINUOUS_AT_COMPOSE"))
   })
   log.attempt("real_continuous_on", () => {
-    sthm(@realanalysis.real_continuous_on())
+    sthm(@realanalysis.thm("real_continuous_on"))
   })
   log.attempt("REAL_CONTINUOUS_ON_EQ_CONTINUOUS_WITHIN", () => {
-    sthm(@realanalysis.real_continuous_on_eq_continuous_within())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_ON_EQ_CONTINUOUS_WITHIN"))
   })
   log.attempt("REAL_CONTINUOUS_ON_SUBSET", () => {
-    sthm(@realanalysis.real_continuous_on_subset())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_ON_SUBSET"))
   })
   log.attempt("REAL_CONTINUOUS_ON_COMPOSE", () => {
-    sthm(@realanalysis.real_continuous_on_compose())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_ON_COMPOSE"))
   })
   log.attempt("REAL_CONTINUOUS_ON", () => {
-    sthm(@realanalysis.real_continuous_on_v1())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_ON"))
   })
   log.attempt("REAL_CONTINUOUS_ON_CONST", () => {
-    sthm(@realanalysis.real_continuous_on_const())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_ON_CONST"))
   })
   log.attempt("REAL_CONTINUOUS_ON_ID", () => {
-    sthm(@realanalysis.real_continuous_on_id())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_ON_ID"))
   })
   log.attempt("REAL_CONTINUOUS_ON_LMUL", () => {
-    sthm(@realanalysis.real_continuous_on_lmul())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_ON_LMUL"))
   })
   log.attempt("REAL_CONTINUOUS_ON_RMUL", () => {
-    sthm(@realanalysis.real_continuous_on_rmul())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_ON_RMUL"))
   })
   log.attempt("REAL_CONTINUOUS_ON_NEG", () => {
-    sthm(@realanalysis.real_continuous_on_neg())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_ON_NEG"))
   })
   log.attempt("REAL_CONTINUOUS_ON_ADD", () => {
-    sthm(@realanalysis.real_continuous_on_add())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_ON_ADD"))
   })
   log.attempt("REAL_CONTINUOUS_ON_SUB", () => {
-    sthm(@realanalysis.real_continuous_on_sub())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_ON_SUB"))
   })
   log.attempt("REAL_CONTINUOUS_ON_MUL", () => {
-    sthm(@realanalysis.real_continuous_on_mul())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_ON_MUL"))
   })
   log.attempt("REAL_CONTINUOUS_ON_POW", () => {
-    sthm(@realanalysis.real_continuous_on_pow())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_ON_POW"))
   })
   log.attempt("REAL_CONTINUOUS_ON_INV", () => {
-    sthm(@realanalysis.real_continuous_on_inv())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_ON_INV"))
   })
   log.attempt("REAL_CONTINUOUS_ON_DIV", () => {
-    sthm(@realanalysis.real_continuous_on_div())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_ON_DIV"))
   })
   log.attempt("REAL_CONTINUOUS_ON_ABS", () => {
-    sthm(@realanalysis.real_continuous_on_abs())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_ON_ABS"))
   })
   log.attempt("REAL_CONTINUOUS_ON_MAX", () => {
-    sthm(@realanalysis.real_continuous_on_max())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_ON_MAX"))
   })
   log.attempt("REAL_CONTINUOUS_ON_MIN", () => {
-    sthm(@realanalysis.real_continuous_on_min())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_ON_MIN"))
   })
   log.attempt("REAL_CONTINUOUS_ON_EQ", () => {
-    sthm(@realanalysis.real_continuous_on_eq())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_ON_EQ"))
   })
   log.attempt("REAL_CONTINUOUS_ON_UNION", () => {
-    sthm(@realanalysis.real_continuous_on_union())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_ON_UNION"))
   })
   log.attempt("REAL_CONTINUOUS_ON_UNION_OPEN", () => {
-    sthm(@realanalysis.real_continuous_on_union_open())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_ON_UNION_OPEN"))
   })
   log.attempt("REAL_CONTINUOUS_ON_CASES", () => {
-    sthm(@realanalysis.real_continuous_on_cases())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_ON_CASES"))
   })
   log.attempt("REAL_CONTINUOUS_ON_CASES_OPEN", () => {
-    sthm(@realanalysis.real_continuous_on_cases_open())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_ON_CASES_OPEN"))
   })
   log.attempt("REAL_CONTINUOUS_SUM", () => {
-    sthm(@realanalysis.real_continuous_sum())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_SUM"))
   })
   log.attempt("REAL_CONTINUOUS_PRODUCT", () => {
-    sthm(@realanalysis.real_continuous_product())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_PRODUCT"))
   })
   log.attempt("REAL_CONTINUOUS_ON_SUM", () => {
-    sthm(@realanalysis.real_continuous_on_sum())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_ON_SUM"))
   })
   log.attempt("REAL_CONTINUOUS_ON_PRODUCT", () => {
-    sthm(@realanalysis.real_continuous_on_product())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_ON_PRODUCT"))
   })
   log.attempt("REALLIM_CONTINUOUS_FUNCTION", () => {
-    sthm(@realanalysis.reallim_continuous_function())
+    sthm(@realanalysis.thm("REALLIM_CONTINUOUS_FUNCTION"))
   })
   log.attempt("LIM_REAL_CONTINUOUS_FUNCTION", () => {
-    sthm(@realanalysis.lim_real_continuous_function())
+    sthm(@realanalysis.thm("LIM_REAL_CONTINUOUS_FUNCTION"))
   })
   log.attempt("REALLIM_REAL_CONTINUOUS_FUNCTION", () => {
-    sthm(@realanalysis.reallim_real_continuous_function())
+    sthm(@realanalysis.thm("REALLIM_REAL_CONTINUOUS_FUNCTION"))
   })
   log.attempt("REAL_CONTINUOUS_ON_EQ_REAL_CONTINUOUS_AT", () => {
-    sthm(@realanalysis.real_continuous_on_eq_real_continuous_at())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_ON_EQ_REAL_CONTINUOUS_AT"))
   })
   log.attempt("REAL_CONTINUOUS_ATTAINS_SUP", () => {
-    sthm(@realanalysis.real_continuous_attains_sup())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_ATTAINS_SUP"))
   })
   log.attempt("REAL_CONTINUOUS_ATTAINS_INF", () => {
-    sthm(@realanalysis.real_continuous_attains_inf())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_ATTAINS_INF"))
   })
   log.attempt("REAL_CONTINUOUS_AGREE_ON_CLOSURE_INTERVAL", () => {
-    sthm(@realanalysis.real_continuous_agree_on_closure_interval())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_AGREE_ON_CLOSURE_INTERVAL"))
   })
   log.attempt("real_uniformly_continuous_on", () => {
-    sthm(@realanalysis.real_uniformly_continuous_on())
+    sthm(@realanalysis.thm("real_uniformly_continuous_on"))
   })
   log.attempt("REAL_UNIFORMLY_CONTINUOUS_ON", () => {
-    sthm(@realanalysis.real_uniformly_continuous_on_v1())
+    sthm(@realanalysis.thm("REAL_UNIFORMLY_CONTINUOUS_ON"))
   })
   log.attempt("REAL_UNIFORMLY_CONTINUOUS_IMP_REAL_CONTINUOUS", () => {
-    sthm(@realanalysis.real_uniformly_continuous_imp_real_continuous())
+    sthm(@realanalysis.thm("REAL_UNIFORMLY_CONTINUOUS_IMP_REAL_CONTINUOUS"))
   })
   log.attempt("REAL_UNIFORMLY_CONTINUOUS_ON_SEQUENTIALLY", () => {
-    sthm(@realanalysis.real_uniformly_continuous_on_sequentially())
+    sthm(@realanalysis.thm("REAL_UNIFORMLY_CONTINUOUS_ON_SEQUENTIALLY"))
   })
   log.attempt("REAL_UNIFORMLY_CONTINUOUS_ON_SUBSET", () => {
-    sthm(@realanalysis.real_uniformly_continuous_on_subset())
+    sthm(@realanalysis.thm("REAL_UNIFORMLY_CONTINUOUS_ON_SUBSET"))
   })
   log.attempt("REAL_UNIFORMLY_CONTINUOUS_ON_COMPOSE", () => {
-    sthm(@realanalysis.real_uniformly_continuous_on_compose())
+    sthm(@realanalysis.thm("REAL_UNIFORMLY_CONTINUOUS_ON_COMPOSE"))
   })
   log.attempt("REAL_UNIFORMLY_CONTINUOUS_ON_CONST", () => {
-    sthm(@realanalysis.real_uniformly_continuous_on_const())
+    sthm(@realanalysis.thm("REAL_UNIFORMLY_CONTINUOUS_ON_CONST"))
   })
   log.attempt("REAL_UNIFORMLY_CONTINUOUS_ON_LMUL", () => {
-    sthm(@realanalysis.real_uniformly_continuous_on_lmul())
+    sthm(@realanalysis.thm("REAL_UNIFORMLY_CONTINUOUS_ON_LMUL"))
   })
   log.attempt("REAL_UNIFORMLY_CONTINUOUS_ON_RMUL", () => {
-    sthm(@realanalysis.real_uniformly_continuous_on_rmul())
+    sthm(@realanalysis.thm("REAL_UNIFORMLY_CONTINUOUS_ON_RMUL"))
   })
   log.attempt("REAL_UNIFORMLY_CONTINUOUS_ON_ID", () => {
-    sthm(@realanalysis.real_uniformly_continuous_on_id())
+    sthm(@realanalysis.thm("REAL_UNIFORMLY_CONTINUOUS_ON_ID"))
   })
   log.attempt("REAL_UNIFORMLY_CONTINUOUS_ON_NEG", () => {
-    sthm(@realanalysis.real_uniformly_continuous_on_neg())
+    sthm(@realanalysis.thm("REAL_UNIFORMLY_CONTINUOUS_ON_NEG"))
   })
   log.attempt("REAL_UNIFORMLY_CONTINUOUS_ON_ADD", () => {
-    sthm(@realanalysis.real_uniformly_continuous_on_add())
+    sthm(@realanalysis.thm("REAL_UNIFORMLY_CONTINUOUS_ON_ADD"))
   })
   log.attempt("REAL_UNIFORMLY_CONTINUOUS_ON_SUB", () => {
-    sthm(@realanalysis.real_uniformly_continuous_on_sub())
+    sthm(@realanalysis.thm("REAL_UNIFORMLY_CONTINUOUS_ON_SUB"))
   })
   log.attempt("REAL_UNIFORMLY_CONTINUOUS_ON_SUM", () => {
-    sthm(@realanalysis.real_uniformly_continuous_on_sum())
+    sthm(@realanalysis.thm("REAL_UNIFORMLY_CONTINUOUS_ON_SUM"))
   })
   log.attempt("REAL_COMPACT_UNIFORMLY_CONTINUOUS", () => {
-    sthm(@realanalysis.real_compact_uniformly_continuous())
+    sthm(@realanalysis.thm("REAL_COMPACT_UNIFORMLY_CONTINUOUS"))
   })
   log.attempt("REAL_COMPACT_CONTINUOUS_IMAGE", () => {
-    sthm(@realanalysis.real_compact_continuous_image())
+    sthm(@realanalysis.thm("REAL_COMPACT_CONTINUOUS_IMAGE"))
   })
-  log.attempt("REAL_DINI", () => sthm(@realanalysis.real_dini()))
+  log.attempt("REAL_DINI", () => sthm(@realanalysis.thm("REAL_DINI")))
   log.attempt("CONTINUOUS_COMPONENTWISE", () => {
-    sthm(@realanalysis.continuous_componentwise())
+    sthm(@realanalysis.thm("CONTINUOUS_COMPONENTWISE"))
   })
   log.attempt("REAL_CONTINUOUS_COMPLEX_COMPONENTS_AT", () => {
-    sthm(@realanalysis.real_continuous_complex_components_at())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_COMPLEX_COMPONENTS_AT"))
   })
   log.attempt("REAL_CONTINUOUS_COMPLEX_COMPONENTS_WITHIN", () => {
-    sthm(@realanalysis.real_continuous_complex_components_within())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_COMPLEX_COMPONENTS_WITHIN"))
   })
   log.attempt("REAL_CONTINUOUS_NORM_AT", () => {
-    sthm(@realanalysis.real_continuous_norm_at())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_NORM_AT"))
   })
   log.attempt("REAL_CONTINUOUS_NORM_WITHIN", () => {
-    sthm(@realanalysis.real_continuous_norm_within())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_NORM_WITHIN"))
   })
   log.attempt("REAL_CONTINUOUS_DIST_AT", () => {
-    sthm(@realanalysis.real_continuous_dist_at())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_DIST_AT"))
   })
   log.attempt("REAL_CONTINUOUS_DIST_WITHIN", () => {
-    sthm(@realanalysis.real_continuous_dist_within())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_DIST_WITHIN"))
   })
   log.attempt("has_real_derivative", () => {
-    sthm(@realanalysis.has_real_derivative())
+    sthm(@realanalysis.thm("has_real_derivative"))
   })
   log.attempt("real_differentiable", () => {
-    sthm(@realanalysis.real_differentiable())
+    sthm(@realanalysis.thm("real_differentiable"))
   })
-  log.attempt("real_derivative", () => sthm(@realanalysis.real_derivative()))
+  log.attempt("real_derivative", () => sthm(@realanalysis.thm("real_derivative")))
   log.attempt("higher_real_derivative", () => {
-    sthm(@realanalysis.higher_real_derivative())
+    sthm(@realanalysis.thm("higher_real_derivative"))
   })
   log.attempt("real_differentiable_on", () => {
-    sthm(@realanalysis.real_differentiable_on())
+    sthm(@realanalysis.thm("real_differentiable_on"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_WITHINREAL", () => {
-    sthm(@realanalysis.has_real_derivative_withinreal())
+    sthm(@realanalysis.thm("HAS_REAL_DERIVATIVE_WITHINREAL"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_ATREAL", () => {
-    sthm(@realanalysis.has_real_derivative_atreal())
+    sthm(@realanalysis.thm("HAS_REAL_DERIVATIVE_ATREAL"))
   })
   log.attempt("HAS_REAL_FRECHET_DERIVATIVE_WITHIN", () => {
-    sthm(@realanalysis.has_real_frechet_derivative_within())
+    sthm(@realanalysis.thm("HAS_REAL_FRECHET_DERIVATIVE_WITHIN"))
   })
   log.attempt("HAS_REAL_FRECHET_DERIVATIVE_AT", () => {
-    sthm(@realanalysis.has_real_frechet_derivative_at())
+    sthm(@realanalysis.thm("HAS_REAL_FRECHET_DERIVATIVE_AT"))
   })
   log.attempt("HAS_REAL_VECTOR_DERIVATIVE_WITHIN", () => {
-    sthm(@realanalysis.has_real_vector_derivative_within())
+    sthm(@realanalysis.thm("HAS_REAL_VECTOR_DERIVATIVE_WITHIN"))
   })
   log.attempt("HAS_REAL_VECTOR_DERIVATIVE_AT", () => {
-    sthm(@realanalysis.has_real_vector_derivative_at())
+    sthm(@realanalysis.thm("HAS_REAL_VECTOR_DERIVATIVE_AT"))
   })
   log.attempt("REAL_DIFFERENTIABLE_AT", () => {
-    sthm(@realanalysis.real_differentiable_at())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_AT"))
   })
   log.attempt("REAL_DIFFERENTIABLE_WITHIN", () => {
-    sthm(@realanalysis.real_differentiable_within())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_WITHIN"))
   })
   log.attempt("REAL_DIFFERENTIABLE_ON", () => {
-    sthm(@realanalysis.real_differentiable_on_v1())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_ON"))
   })
   log.attempt("HAS_REAL_COMPLEX_DERIVATIVE_WITHIN", () => {
-    sthm(@realanalysis.has_real_complex_derivative_within())
+    sthm(@realanalysis.thm("HAS_REAL_COMPLEX_DERIVATIVE_WITHIN"))
   })
   log.attempt("HAS_REAL_COMPLEX_DERIVATIVE_AT", () => {
-    sthm(@realanalysis.has_real_complex_derivative_at())
+    sthm(@realanalysis.thm("HAS_REAL_COMPLEX_DERIVATIVE_AT"))
   })
   log.attempt("REAL_DIFFERENTIABLE_ON_DIFFERENTIABLE", () => {
-    sthm(@realanalysis.real_differentiable_on_differentiable())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_ON_DIFFERENTIABLE"))
   })
   log.attempt("REAL_DIFFERENTIABLE_ON_REAL_OPEN", () => {
-    sthm(@realanalysis.real_differentiable_on_real_open())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_ON_REAL_OPEN"))
   })
   log.attempt("REAL_DIFFERENTIABLE_ON_IMP_DIFFERENTIABLE_WITHIN", () => {
-    sthm(@realanalysis.real_differentiable_on_imp_differentiable_within())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_ON_IMP_DIFFERENTIABLE_WITHIN"))
   })
   log.attempt("REAL_DIFFERENTIABLE_ON_IMP_DIFFERENTIABLE_ATREAL", () => {
-    sthm(@realanalysis.real_differentiable_on_imp_differentiable_atreal())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_ON_IMP_DIFFERENTIABLE_ATREAL"))
   })
   log.attempt("HAS_COMPLEX_REAL_DERIVATIVE_WITHIN_GEN", () => {
-    sthm(@realanalysis.has_complex_real_derivative_within_gen())
+    sthm(@realanalysis.thm("HAS_COMPLEX_REAL_DERIVATIVE_WITHIN_GEN"))
   })
   log.attempt("HAS_COMPLEX_REAL_DERIVATIVE_AT_GEN", () => {
-    sthm(@realanalysis.has_complex_real_derivative_at_gen())
+    sthm(@realanalysis.thm("HAS_COMPLEX_REAL_DERIVATIVE_AT_GEN"))
   })
   log.attempt("HAS_COMPLEX_REAL_DERIVATIVE_WITHIN", () => {
-    sthm(@realanalysis.has_complex_real_derivative_within())
+    sthm(@realanalysis.thm("HAS_COMPLEX_REAL_DERIVATIVE_WITHIN"))
   })
   log.attempt("HAS_COMPLEX_REAL_DERIVATIVE_AT", () => {
-    sthm(@realanalysis.has_complex_real_derivative_at())
+    sthm(@realanalysis.thm("HAS_COMPLEX_REAL_DERIVATIVE_AT"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_FROM_COMPLEX_AT", () => {
-    sthm(@realanalysis.has_real_derivative_from_complex_at())
+    sthm(@realanalysis.thm("HAS_REAL_DERIVATIVE_FROM_COMPLEX_AT"))
   })
   log.attempt("REAL_DIFFERENTIABLE_FROM_COMPLEX_AT", () => {
-    sthm(@realanalysis.real_differentiable_from_complex_at())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_FROM_COMPLEX_AT"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_CARATHEODORY_ATREAL", () => {
-    sthm(@realanalysis.has_real_derivative_caratheodory_atreal())
+    sthm(@realanalysis.thm("HAS_REAL_DERIVATIVE_CARATHEODORY_ATREAL"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_CARATHEODORY_WITHINREAL", () => {
-    sthm(@realanalysis.has_real_derivative_caratheodory_withinreal())
+    sthm(@realanalysis.thm("HAS_REAL_DERIVATIVE_CARATHEODORY_WITHINREAL"))
   })
   log.attempt("REAL_DIFFERENTIABLE_CARATHEODORY_ATREAL", () => {
-    sthm(@realanalysis.real_differentiable_caratheodory_atreal())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_CARATHEODORY_ATREAL"))
   })
   log.attempt("REAL_DIFFERENTIABLE_CARATHEODORY_WITHINREAL", () => {
-    sthm(@realanalysis.real_differentiable_caratheodory_withinreal())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_CARATHEODORY_WITHINREAL"))
   })
   log.attempt("IS_REALINTERVAL_CONVEX", () => {
-    sthm(@realanalysis.is_realinterval_convex())
+    sthm(@realanalysis.thm("IS_REALINTERVAL_CONVEX"))
   })
   log.attempt("IS_REALINTERVAL_CONNECTED", () => {
-    sthm(@realanalysis.is_realinterval_connected())
+    sthm(@realanalysis.thm("IS_REALINTERVAL_CONNECTED"))
   })
   log.attempt("TRIVIAL_LIMIT_WITHIN_REALINTERVAL", () => {
-    sthm(@realanalysis.trivial_limit_within_realinterval())
+    sthm(@realanalysis.thm("TRIVIAL_LIMIT_WITHIN_REALINTERVAL"))
   })
   log.attempt("IS_REAL_INTERVAL_CASES", () => {
-    sthm(@realanalysis.is_real_interval_cases())
+    sthm(@realanalysis.thm("IS_REAL_INTERVAL_CASES"))
   })
   log.attempt("IS_REALINTERVAL_CLAUSES", () => {
-    sthm(@realanalysis.is_realinterval_clauses())
+    sthm(@realanalysis.thm("IS_REALINTERVAL_CLAUSES"))
   })
-  log.attempt("REAL_CONVEX", () => sthm(@realanalysis.real_convex()))
-  log.attempt("REAL_CONVEX_ALT", () => sthm(@realanalysis.real_convex_alt()))
+  log.attempt("REAL_CONVEX", () => sthm(@realanalysis.thm("REAL_CONVEX")))
+  log.attempt("REAL_CONVEX_ALT", () => sthm(@realanalysis.thm("REAL_CONVEX_ALT")))
   log.attempt("REAL_MIDPOINT_IN_CONVEX", () => {
-    sthm(@realanalysis.real_midpoint_in_convex())
+    sthm(@realanalysis.thm("REAL_MIDPOINT_IN_CONVEX"))
   })
   log.attempt("IS_REALINTERVAL_CONVEX_COMPLEX", () => {
-    sthm(@realanalysis.is_realinterval_convex_complex())
+    sthm(@realanalysis.thm("IS_REALINTERVAL_CONVEX_COMPLEX"))
   })
   log.attempt("IMAGE_AFFINITY_REAL_INTERVAL", () => {
-    sthm(@realanalysis.image_affinity_real_interval())
+    sthm(@realanalysis.thm("IMAGE_AFFINITY_REAL_INTERVAL"))
   })
   log.attempt("IMAGE_STRETCH_REAL_INTERVAL", () => {
-    sthm(@realanalysis.image_stretch_real_interval())
+    sthm(@realanalysis.thm("IMAGE_STRETCH_REAL_INTERVAL"))
   })
   log.attempt("REAL_INTERVAL_TRANSLATION", () => {
-    sthm(@realanalysis.real_interval_translation())
+    sthm(@realanalysis.thm("REAL_INTERVAL_TRANSLATION"))
   })
   log.attempt("REAL_CONTINUOUS_CONTINUOUS", () => {
-    sthm(@realanalysis.real_continuous_continuous())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_CONTINUOUS"))
   })
   log.attempt("REAL_CONTINUOUS_CONTINUOUS1", () => {
-    sthm(@realanalysis.real_continuous_continuous1())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_CONTINUOUS1"))
   })
   log.attempt("REAL_CONTINUOUS_CONTINUOUS_ATREAL", () => {
-    sthm(@realanalysis.real_continuous_continuous_atreal())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_CONTINUOUS_ATREAL"))
   })
   log.attempt("REAL_CONTINUOUS_CONTINUOUS_WITHINREAL", () => {
-    sthm(@realanalysis.real_continuous_continuous_withinreal())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_CONTINUOUS_WITHINREAL"))
   })
   log.attempt("REAL_COMPLEX_CONTINUOUS_WITHINREAL", () => {
-    sthm(@realanalysis.real_complex_continuous_withinreal())
+    sthm(@realanalysis.thm("REAL_COMPLEX_CONTINUOUS_WITHINREAL"))
   })
   log.attempt("REAL_COMPLEX_CONTINUOUS_ATREAL", () => {
-    sthm(@realanalysis.real_complex_continuous_atreal())
+    sthm(@realanalysis.thm("REAL_COMPLEX_CONTINUOUS_ATREAL"))
   })
   log.attempt("CONTINUOUS_CONTINUOUS_WITHINREAL", () => {
-    sthm(@realanalysis.continuous_continuous_withinreal())
+    sthm(@realanalysis.thm("CONTINUOUS_CONTINUOUS_WITHINREAL"))
   })
   log.attempt("CONTINUOUS_CONTINUOUS_ATREAL", () => {
-    sthm(@realanalysis.continuous_continuous_atreal())
+    sthm(@realanalysis.thm("CONTINUOUS_CONTINUOUS_ATREAL"))
   })
   log.attempt("REAL_CONTINUOUS_REAL_CONTINUOUS_WITHINREAL", () => {
-    sthm(@realanalysis.real_continuous_real_continuous_withinreal())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_REAL_CONTINUOUS_WITHINREAL"))
   })
   log.attempt("REAL_CONTINUOUS_REAL_CONTINUOUS_ATREAL", () => {
-    sthm(@realanalysis.real_continuous_real_continuous_atreal())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_REAL_CONTINUOUS_ATREAL"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_IMP_CONTINUOUS_WITHINREAL", () => {
-    sthm(@realanalysis.has_real_derivative_imp_continuous_withinreal())
+    sthm(@realanalysis.thm("HAS_REAL_DERIVATIVE_IMP_CONTINUOUS_WITHINREAL"))
   })
   log.attempt("REAL_DIFFERENTIABLE_IMP_CONTINUOUS_WITHINREAL", () => {
-    sthm(@realanalysis.real_differentiable_imp_continuous_withinreal())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_IMP_CONTINUOUS_WITHINREAL"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_IMP_CONTINUOUS_ATREAL", () => {
-    sthm(@realanalysis.has_real_derivative_imp_continuous_atreal())
+    sthm(@realanalysis.thm("HAS_REAL_DERIVATIVE_IMP_CONTINUOUS_ATREAL"))
   })
   log.attempt("REAL_DIFFERENTIABLE_IMP_CONTINUOUS_ATREAL", () => {
-    sthm(@realanalysis.real_differentiable_imp_continuous_atreal())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_IMP_CONTINUOUS_ATREAL"))
   })
   log.attempt("REAL_DIFFERENTIABLE_ON_IMP_REAL_CONTINUOUS_ON", () => {
-    sthm(@realanalysis.real_differentiable_on_imp_real_continuous_on())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_ON_IMP_REAL_CONTINUOUS_ON"))
   })
   log.attempt("REAL_CONTINUOUS_AT_COMPONENT", () => {
-    sthm(@realanalysis.real_continuous_at_component())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_AT_COMPONENT"))
   })
   log.attempt("REAL_CONTINUOUS_AT_TRANSLATION", () => {
-    sthm(@realanalysis.real_continuous_at_translation())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_AT_TRANSLATION"))
   })
   log.attempt("REAL_CONTINUOUS_AT_LINEAR_IMAGE", () => {
-    sthm(@realanalysis.real_continuous_at_linear_image())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_AT_LINEAR_IMAGE"))
   })
   log.attempt("REAL_CONTINUOUS_AT_ARG", () => {
-    sthm(@realanalysis.real_continuous_at_arg())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_AT_ARG"))
   })
   log.attempt("REAL_CONTINUOUS_TRANSFORM_WITHIN_SET_IMP", () => {
-    sthm(@realanalysis.real_continuous_transform_within_set_imp())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_TRANSFORM_WITHIN_SET_IMP"))
   })
   log.attempt("CONTINUOUS_TRANSFORM_WITHINREAL_SET_IMP", () => {
-    sthm(@realanalysis.continuous_transform_withinreal_set_imp())
+    sthm(@realanalysis.thm("CONTINUOUS_TRANSFORM_WITHINREAL_SET_IMP"))
   })
   log.attempt("REAL_CONTINUOUS_TRANSFORM_WITHINREAL_SET_IMP", () => {
-    sthm(@realanalysis.real_continuous_transform_withinreal_set_imp())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_TRANSFORM_WITHINREAL_SET_IMP"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_WITHIN_SUBSET", () => {
-    sthm(@realanalysis.has_real_derivative_within_subset())
+    sthm(@realanalysis.thm("HAS_REAL_DERIVATIVE_WITHIN_SUBSET"))
   })
   log.attempt("REAL_DIFFERENTIABLE_ON_SUBSET", () => {
-    sthm(@realanalysis.real_differentiable_on_subset())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_ON_SUBSET"))
   })
   log.attempt("REAL_DIFFERENTIABLE_WITHIN_SUBSET", () => {
-    sthm(@realanalysis.real_differentiable_within_subset())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_WITHIN_SUBSET"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_ATREAL_WITHIN", () => {
-    sthm(@realanalysis.has_real_derivative_atreal_within())
+    sthm(@realanalysis.thm("HAS_REAL_DERIVATIVE_ATREAL_WITHIN"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_WITHIN_REAL_OPEN", () => {
-    sthm(@realanalysis.has_real_derivative_within_real_open())
+    sthm(@realanalysis.thm("HAS_REAL_DERIVATIVE_WITHIN_REAL_OPEN"))
   })
   log.attempt("REAL_DIFFERENTIABLE_ATREAL_WITHIN", () => {
-    sthm(@realanalysis.real_differentiable_atreal_within())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_ATREAL_WITHIN"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_TRANSFORM_WITHIN", () => {
-    sthm(@realanalysis.has_real_derivative_transform_within())
+    sthm(@realanalysis.thm("HAS_REAL_DERIVATIVE_TRANSFORM_WITHIN"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_TRANSFORM_ATREAL", () => {
-    sthm(@realanalysis.has_real_derivative_transform_atreal())
+    sthm(@realanalysis.thm("HAS_REAL_DERIVATIVE_TRANSFORM_ATREAL"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_ZERO_CONSTANT", () => {
-    sthm(@realanalysis.has_real_derivative_zero_constant())
+    sthm(@realanalysis.thm("HAS_REAL_DERIVATIVE_ZERO_CONSTANT"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_ZERO_UNIQUE", () => {
-    sthm(@realanalysis.has_real_derivative_zero_unique())
+    sthm(@realanalysis.thm("HAS_REAL_DERIVATIVE_ZERO_UNIQUE"))
   })
   log.attempt("REAL_DIFF_CHAIN_WITHIN", () => {
-    sthm(@realanalysis.real_diff_chain_within())
+    sthm(@realanalysis.thm("REAL_DIFF_CHAIN_WITHIN"))
   })
   log.attempt("REAL_DIFF_CHAIN_ATREAL", () => {
-    sthm(@realanalysis.real_diff_chain_atreal())
+    sthm(@realanalysis.thm("REAL_DIFF_CHAIN_ATREAL"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_CHAIN", () => {
-    sthm(@realanalysis.has_real_derivative_chain())
+    sthm(@realanalysis.thm("HAS_REAL_DERIVATIVE_CHAIN"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_CHAIN_UNIV", () => {
-    sthm(@realanalysis.has_real_derivative_chain_univ())
+    sthm(@realanalysis.thm("HAS_REAL_DERIVATIVE_CHAIN_UNIV"))
   })
   log.attempt("REAL_DERIVATIVE_UNIQUE_ATREAL", () => {
-    sthm(@realanalysis.real_derivative_unique_atreal())
+    sthm(@realanalysis.thm("REAL_DERIVATIVE_UNIQUE_ATREAL"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_DERIVATIVE", () => {
-    sthm(@realanalysis.has_real_derivative_derivative())
+    sthm(@realanalysis.thm("HAS_REAL_DERIVATIVE_DERIVATIVE"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_DIFFERENTIABLE", () => {
-    sthm(@realanalysis.has_real_derivative_differentiable())
+    sthm(@realanalysis.thm("HAS_REAL_DERIVATIVE_DIFFERENTIABLE"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_LMUL_WITHIN", () => {
-    sthm(@realanalysis.has_real_derivative_lmul_within())
+    sthm(@realanalysis.thm("HAS_REAL_DERIVATIVE_LMUL_WITHIN"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_LMUL_ATREAL", () => {
-    sthm(@realanalysis.has_real_derivative_lmul_atreal())
+    sthm(@realanalysis.thm("HAS_REAL_DERIVATIVE_LMUL_ATREAL"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_RMUL_WITHIN", () => {
-    sthm(@realanalysis.has_real_derivative_rmul_within())
+    sthm(@realanalysis.thm("HAS_REAL_DERIVATIVE_RMUL_WITHIN"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_RMUL_ATREAL", () => {
-    sthm(@realanalysis.has_real_derivative_rmul_atreal())
+    sthm(@realanalysis.thm("HAS_REAL_DERIVATIVE_RMUL_ATREAL"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_CDIV_WITHIN", () => {
-    sthm(@realanalysis.has_real_derivative_cdiv_within())
+    sthm(@realanalysis.thm("HAS_REAL_DERIVATIVE_CDIV_WITHIN"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_CDIV_ATREAL", () => {
-    sthm(@realanalysis.has_real_derivative_cdiv_atreal())
+    sthm(@realanalysis.thm("HAS_REAL_DERIVATIVE_CDIV_ATREAL"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_ID", () => {
-    sthm(@realanalysis.has_real_derivative_id())
+    sthm(@realanalysis.thm("HAS_REAL_DERIVATIVE_ID"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_CONST", () => {
-    sthm(@realanalysis.has_real_derivative_const())
+    sthm(@realanalysis.thm("HAS_REAL_DERIVATIVE_CONST"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_NEG", () => {
-    sthm(@realanalysis.has_real_derivative_neg())
+    sthm(@realanalysis.thm("HAS_REAL_DERIVATIVE_NEG"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_ADD", () => {
-    sthm(@realanalysis.has_real_derivative_add())
+    sthm(@realanalysis.thm("HAS_REAL_DERIVATIVE_ADD"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_SUB", () => {
-    sthm(@realanalysis.has_real_derivative_sub())
+    sthm(@realanalysis.thm("HAS_REAL_DERIVATIVE_SUB"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_MUL_WITHIN", () => {
-    sthm(@realanalysis.has_real_derivative_mul_within())
+    sthm(@realanalysis.thm("HAS_REAL_DERIVATIVE_MUL_WITHIN"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_MUL_ATREAL", () => {
-    sthm(@realanalysis.has_real_derivative_mul_atreal())
+    sthm(@realanalysis.thm("HAS_REAL_DERIVATIVE_MUL_ATREAL"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_POW_WITHIN", () => {
-    sthm(@realanalysis.has_real_derivative_pow_within())
+    sthm(@realanalysis.thm("HAS_REAL_DERIVATIVE_POW_WITHIN"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_POW_ATREAL", () => {
-    sthm(@realanalysis.has_real_derivative_pow_atreal())
+    sthm(@realanalysis.thm("HAS_REAL_DERIVATIVE_POW_ATREAL"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_INV_BASIC", () => {
-    sthm(@realanalysis.has_real_derivative_inv_basic())
+    sthm(@realanalysis.thm("HAS_REAL_DERIVATIVE_INV_BASIC"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_INV_WITHIN", () => {
-    sthm(@realanalysis.has_real_derivative_inv_within())
+    sthm(@realanalysis.thm("HAS_REAL_DERIVATIVE_INV_WITHIN"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_INV_ATREAL", () => {
-    sthm(@realanalysis.has_real_derivative_inv_atreal())
+    sthm(@realanalysis.thm("HAS_REAL_DERIVATIVE_INV_ATREAL"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_DIV_WITHIN", () => {
-    sthm(@realanalysis.has_real_derivative_div_within())
+    sthm(@realanalysis.thm("HAS_REAL_DERIVATIVE_DIV_WITHIN"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_DIV_ATREAL", () => {
-    sthm(@realanalysis.has_real_derivative_div_atreal())
+    sthm(@realanalysis.thm("HAS_REAL_DERIVATIVE_DIV_ATREAL"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_SUM", () => {
-    sthm(@realanalysis.has_real_derivative_sum())
+    sthm(@realanalysis.thm("HAS_REAL_DERIVATIVE_SUM"))
   })
   log.attempt("REAL_DIFFERENTIABLE_CONST", () => {
-    sthm(@realanalysis.real_differentiable_const())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_CONST"))
   })
   log.attempt("REAL_DIFFERENTIABLE_ID", () => {
-    sthm(@realanalysis.real_differentiable_id())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_ID"))
   })
   log.attempt("REAL_DIFFERENTIABLE_NEG", () => {
-    sthm(@realanalysis.real_differentiable_neg())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_NEG"))
   })
   log.attempt("REAL_DIFFERENTIABLE_ADD", () => {
-    sthm(@realanalysis.real_differentiable_add())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_ADD"))
   })
   log.attempt("REAL_DIFFERENTIABLE_SUB", () => {
-    sthm(@realanalysis.real_differentiable_sub())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_SUB"))
   })
   log.attempt("REAL_DIFFERENTIABLE_INV_WITHIN", () => {
-    sthm(@realanalysis.real_differentiable_inv_within())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_INV_WITHIN"))
   })
   log.attempt("REAL_DIFFERENTIABLE_MUL_WITHIN", () => {
-    sthm(@realanalysis.real_differentiable_mul_within())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_MUL_WITHIN"))
   })
   log.attempt("REAL_DIFFERENTIABLE_DIV_WITHIN", () => {
-    sthm(@realanalysis.real_differentiable_div_within())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_DIV_WITHIN"))
   })
   log.attempt("REAL_DIFFERENTIABLE_POW_WITHIN", () => {
-    sthm(@realanalysis.real_differentiable_pow_within())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_POW_WITHIN"))
   })
   log.attempt("REAL_DIFFERENTIABLE_TRANSFORM_WITHIN", () => {
-    sthm(@realanalysis.real_differentiable_transform_within())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_TRANSFORM_WITHIN"))
   })
   log.attempt("REAL_DIFFERENTIABLE_TRANSFORM", () => {
-    sthm(@realanalysis.real_differentiable_transform())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_TRANSFORM"))
   })
   log.attempt("REAL_DIFFERENTIABLE_EQ", () => {
-    sthm(@realanalysis.real_differentiable_eq())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_EQ"))
   })
   log.attempt("REAL_DIFFERENTIABLE_INV_ATREAL", () => {
-    sthm(@realanalysis.real_differentiable_inv_atreal())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_INV_ATREAL"))
   })
   log.attempt("REAL_DIFFERENTIABLE_MUL_ATREAL", () => {
-    sthm(@realanalysis.real_differentiable_mul_atreal())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_MUL_ATREAL"))
   })
   log.attempt("REAL_DIFFERENTIABLE_DIV_ATREAL", () => {
-    sthm(@realanalysis.real_differentiable_div_atreal())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_DIV_ATREAL"))
   })
   log.attempt("REAL_DIFFERENTIABLE_POW_ATREAL", () => {
-    sthm(@realanalysis.real_differentiable_pow_atreal())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_POW_ATREAL"))
   })
   log.attempt("REAL_DIFFERENTIABLE_TRANSFORM_ATREAL", () => {
-    sthm(@realanalysis.real_differentiable_transform_atreal())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_TRANSFORM_ATREAL"))
   })
   log.attempt("REAL_DIFFERENTIABLE_COMPOSE_WITHIN", () => {
-    sthm(@realanalysis.real_differentiable_compose_within())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_COMPOSE_WITHIN"))
   })
   log.attempt("REAL_DIFFERENTIABLE_COMPOSE_ATREAL", () => {
-    sthm(@realanalysis.real_differentiable_compose_atreal())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_COMPOSE_ATREAL"))
   })
   log.attempt("REAL_DIFFERENTIABLE_ON_CONST", () => {
-    sthm(@realanalysis.real_differentiable_on_const())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_ON_CONST"))
   })
   log.attempt("REAL_DIFFERENTIABLE_ON_ID", () => {
-    sthm(@realanalysis.real_differentiable_on_id())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_ON_ID"))
   })
   log.attempt("REAL_DIFFERENTIABLE_ON_COMPOSE", () => {
-    sthm(@realanalysis.real_differentiable_on_compose())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_ON_COMPOSE"))
   })
   log.attempt("REAL_DIFFERENTIABLE_ON_NEG", () => {
-    sthm(@realanalysis.real_differentiable_on_neg())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_ON_NEG"))
   })
   log.attempt("REAL_DIFFERENTIABLE_ON_ADD", () => {
-    sthm(@realanalysis.real_differentiable_on_add())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_ON_ADD"))
   })
   log.attempt("REAL_DIFFERENTIABLE_ON_SUB", () => {
-    sthm(@realanalysis.real_differentiable_on_sub())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_ON_SUB"))
   })
   log.attempt("REAL_DIFFERENTIABLE_ON_MUL", () => {
-    sthm(@realanalysis.real_differentiable_on_mul())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_ON_MUL"))
   })
   log.attempt("REAL_DIFFERENTIABLE_ON_INV", () => {
-    sthm(@realanalysis.real_differentiable_on_inv())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_ON_INV"))
   })
   log.attempt("REAL_DIFFERENTIABLE_ON_DIV", () => {
-    sthm(@realanalysis.real_differentiable_on_div())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_ON_DIV"))
   })
   log.attempt("REAL_DIFFERENTIABLE_ON_POW", () => {
-    sthm(@realanalysis.real_differentiable_on_pow())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_ON_POW"))
   })
   log.attempt("REAL_DIFFERENTIABLE_ON_SUM", () => {
-    sthm(@realanalysis.real_differentiable_on_sum())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_ON_SUM"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_EXP", () => {
-    sthm(@realanalysis.has_real_derivative_exp())
+    sthm(@realanalysis.thm("HAS_REAL_DERIVATIVE_EXP"))
   })
   log.attempt("REAL_DIFFERENTIABLE_AT_EXP", () => {
-    sthm(@realanalysis.real_differentiable_at_exp())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_AT_EXP"))
   })
   log.attempt("REAL_DIFFERENTIABLE_WITHIN_EXP", () => {
-    sthm(@realanalysis.real_differentiable_within_exp())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_WITHIN_EXP"))
   })
   log.attempt("REAL_CONTINUOUS_AT_EXP", () => {
-    sthm(@realanalysis.real_continuous_at_exp())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_AT_EXP"))
   })
   log.attempt("REAL_CONTINUOUS_WITHIN_EXP", () => {
-    sthm(@realanalysis.real_continuous_within_exp())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_WITHIN_EXP"))
   })
   log.attempt("REAL_CONTINUOUS_ON_EXP", () => {
-    sthm(@realanalysis.real_continuous_on_exp())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_ON_EXP"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_SIN", () => {
-    sthm(@realanalysis.has_real_derivative_sin())
+    sthm(@realanalysis.thm("HAS_REAL_DERIVATIVE_SIN"))
   })
   log.attempt("REAL_DIFFERENTIABLE_AT_SIN", () => {
-    sthm(@realanalysis.real_differentiable_at_sin())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_AT_SIN"))
   })
   log.attempt("REAL_DIFFERENTIABLE_WITHIN_SIN", () => {
-    sthm(@realanalysis.real_differentiable_within_sin())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_WITHIN_SIN"))
   })
   log.attempt("REAL_CONTINUOUS_AT_SIN", () => {
-    sthm(@realanalysis.real_continuous_at_sin())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_AT_SIN"))
   })
   log.attempt("REAL_CONTINUOUS_WITHIN_SIN", () => {
-    sthm(@realanalysis.real_continuous_within_sin())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_WITHIN_SIN"))
   })
   log.attempt("REAL_CONTINUOUS_ON_SIN", () => {
-    sthm(@realanalysis.real_continuous_on_sin())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_ON_SIN"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_COS", () => {
-    sthm(@realanalysis.has_real_derivative_cos())
+    sthm(@realanalysis.thm("HAS_REAL_DERIVATIVE_COS"))
   })
   log.attempt("REAL_DIFFERENTIABLE_AT_COS", () => {
-    sthm(@realanalysis.real_differentiable_at_cos())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_AT_COS"))
   })
   log.attempt("REAL_DIFFERENTIABLE_WITHIN_COS", () => {
-    sthm(@realanalysis.real_differentiable_within_cos())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_WITHIN_COS"))
   })
   log.attempt("REAL_CONTINUOUS_AT_COS", () => {
-    sthm(@realanalysis.real_continuous_at_cos())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_AT_COS"))
   })
   log.attempt("REAL_CONTINUOUS_WITHIN_COS", () => {
-    sthm(@realanalysis.real_continuous_within_cos())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_WITHIN_COS"))
   })
   log.attempt("REAL_CONTINUOUS_ON_COS", () => {
-    sthm(@realanalysis.real_continuous_on_cos())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_ON_COS"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_TAN", () => {
-    sthm(@realanalysis.has_real_derivative_tan())
+    sthm(@realanalysis.thm("HAS_REAL_DERIVATIVE_TAN"))
   })
   log.attempt("REAL_DIFFERENTIABLE_AT_TAN", () => {
-    sthm(@realanalysis.real_differentiable_at_tan())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_AT_TAN"))
   })
   log.attempt("REAL_DIFFERENTIABLE_WITHIN_TAN", () => {
-    sthm(@realanalysis.real_differentiable_within_tan())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_WITHIN_TAN"))
   })
   log.attempt("REAL_CONTINUOUS_AT_TAN", () => {
-    sthm(@realanalysis.real_continuous_at_tan())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_AT_TAN"))
   })
   log.attempt("REAL_CONTINUOUS_WITHIN_TAN", () => {
-    sthm(@realanalysis.real_continuous_within_tan())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_WITHIN_TAN"))
   })
   log.attempt("REAL_CONTINUOUS_ON_TAN", () => {
-    sthm(@realanalysis.real_continuous_on_tan())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_ON_TAN"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_LOG", () => {
-    sthm(@realanalysis.has_real_derivative_log())
+    sthm(@realanalysis.thm("HAS_REAL_DERIVATIVE_LOG"))
   })
   log.attempt("REAL_DIFFERENTIABLE_AT_LOG", () => {
-    sthm(@realanalysis.real_differentiable_at_log())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_AT_LOG"))
   })
   log.attempt("REAL_DIFFERENTIABLE_WITHIN_LOG", () => {
-    sthm(@realanalysis.real_differentiable_within_log())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_WITHIN_LOG"))
   })
   log.attempt("REAL_CONTINUOUS_AT_LOG", () => {
-    sthm(@realanalysis.real_continuous_at_log())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_AT_LOG"))
   })
   log.attempt("REAL_CONTINUOUS_WITHIN_LOG", () => {
-    sthm(@realanalysis.real_continuous_within_log())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_WITHIN_LOG"))
   })
   log.attempt("REAL_CONTINUOUS_ON_LOG", () => {
-    sthm(@realanalysis.real_continuous_on_log())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_ON_LOG"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_SQRT", () => {
-    sthm(@realanalysis.has_real_derivative_sqrt())
+    sthm(@realanalysis.thm("HAS_REAL_DERIVATIVE_SQRT"))
   })
   log.attempt("REAL_DIFFERENTIABLE_AT_SQRT", () => {
-    sthm(@realanalysis.real_differentiable_at_sqrt())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_AT_SQRT"))
   })
   log.attempt("REAL_DIFFERENTIABLE_WITHIN_SQRT", () => {
-    sthm(@realanalysis.real_differentiable_within_sqrt())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_WITHIN_SQRT"))
   })
   log.attempt("REAL_CONTINUOUS_AT_SQRT", () => {
-    sthm(@realanalysis.real_continuous_at_sqrt())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_AT_SQRT"))
   })
   log.attempt("REAL_CONTINUOUS_WITHIN_SQRT", () => {
-    sthm(@realanalysis.real_continuous_within_sqrt())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_WITHIN_SQRT"))
   })
   log.attempt("REAL_CONTINUOUS_WITHIN_SQRT_COMPOSE", () => {
-    sthm(@realanalysis.real_continuous_within_sqrt_compose())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_WITHIN_SQRT_COMPOSE"))
   })
   log.attempt("REAL_CONTINUOUS_AT_SQRT_COMPOSE", () => {
-    sthm(@realanalysis.real_continuous_at_sqrt_compose())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_AT_SQRT_COMPOSE"))
   })
   log.attempt("CONTINUOUS_WITHINREAL_SQRT_COMPOSE", () => {
-    sthm(@realanalysis.continuous_withinreal_sqrt_compose())
+    sthm(@realanalysis.thm("CONTINUOUS_WITHINREAL_SQRT_COMPOSE"))
   })
   log.attempt("CONTINUOUS_ATREAL_SQRT_COMPOSE", () => {
-    sthm(@realanalysis.continuous_atreal_sqrt_compose())
+    sthm(@realanalysis.thm("CONTINUOUS_ATREAL_SQRT_COMPOSE"))
   })
   log.attempt("REAL_CONTINUOUS_WITHINREAL_SQRT_COMPOSE", () => {
-    sthm(@realanalysis.real_continuous_withinreal_sqrt_compose())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_WITHINREAL_SQRT_COMPOSE"))
   })
   log.attempt("REAL_CONTINUOUS_ATREAL_SQRT_COMPOSE", () => {
-    sthm(@realanalysis.real_continuous_atreal_sqrt_compose())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_ATREAL_SQRT_COMPOSE"))
   })
   log.attempt("REAL_CONTINUOUS_ON_SQRT", () => {
-    sthm(@realanalysis.real_continuous_on_sqrt())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_ON_SQRT"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_ATN", () => {
-    sthm(@realanalysis.has_real_derivative_atn())
+    sthm(@realanalysis.thm("HAS_REAL_DERIVATIVE_ATN"))
   })
   log.attempt("REAL_DIFFERENTIABLE_AT_ATN", () => {
-    sthm(@realanalysis.real_differentiable_at_atn())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_AT_ATN"))
   })
   log.attempt("REAL_DIFFERENTIABLE_WITHIN_ATN", () => {
-    sthm(@realanalysis.real_differentiable_within_atn())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_WITHIN_ATN"))
   })
   log.attempt("REAL_CONTINUOUS_AT_ATN", () => {
-    sthm(@realanalysis.real_continuous_at_atn())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_AT_ATN"))
   })
   log.attempt("REAL_CONTINUOUS_WITHIN_ATN", () => {
-    sthm(@realanalysis.real_continuous_within_atn())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_WITHIN_ATN"))
   })
   log.attempt("REAL_CONTINUOUS_ON_ATN", () => {
-    sthm(@realanalysis.real_continuous_on_atn())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_ON_ATN"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_ASN_COS", () => {
-    sthm(@realanalysis.has_real_derivative_asn_cos())
+    sthm(@realanalysis.thm("HAS_REAL_DERIVATIVE_ASN_COS"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_ASN", () => {
-    sthm(@realanalysis.has_real_derivative_asn())
+    sthm(@realanalysis.thm("HAS_REAL_DERIVATIVE_ASN"))
   })
   log.attempt("REAL_DIFFERENTIABLE_AT_ASN", () => {
-    sthm(@realanalysis.real_differentiable_at_asn())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_AT_ASN"))
   })
   log.attempt("REAL_DIFFERENTIABLE_WITHIN_ASN", () => {
-    sthm(@realanalysis.real_differentiable_within_asn())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_WITHIN_ASN"))
   })
   log.attempt("REAL_CONTINUOUS_AT_ASN", () => {
-    sthm(@realanalysis.real_continuous_at_asn())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_AT_ASN"))
   })
   log.attempt("REAL_CONTINUOUS_WITHIN_ASN", () => {
-    sthm(@realanalysis.real_continuous_within_asn())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_WITHIN_ASN"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_ACS_SIN", () => {
-    sthm(@realanalysis.has_real_derivative_acs_sin())
+    sthm(@realanalysis.thm("HAS_REAL_DERIVATIVE_ACS_SIN"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_ACS", () => {
-    sthm(@realanalysis.has_real_derivative_acs())
+    sthm(@realanalysis.thm("HAS_REAL_DERIVATIVE_ACS"))
   })
   log.attempt("REAL_DIFFERENTIABLE_AT_ACS", () => {
-    sthm(@realanalysis.real_differentiable_at_acs())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_AT_ACS"))
   })
   log.attempt("REAL_DIFFERENTIABLE_WITHIN_ACS", () => {
-    sthm(@realanalysis.real_differentiable_within_acs())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_WITHIN_ACS"))
   })
   log.attempt("REAL_CONTINUOUS_AT_ACS", () => {
-    sthm(@realanalysis.real_continuous_at_acs())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_AT_ACS"))
   })
   log.attempt("REAL_CONTINUOUS_WITHIN_ACS", () => {
-    sthm(@realanalysis.real_continuous_within_acs())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_WITHIN_ACS"))
   })
   log.attempt("DIFFERENTIABLE_NORM_AT", () => {
-    sthm(@realanalysis.differentiable_norm_at())
+    sthm(@realanalysis.thm("DIFFERENTIABLE_NORM_AT"))
   })
   log.attempt("DIFFERENTIABLE_ON_NORM", () => {
-    sthm(@realanalysis.differentiable_on_norm())
+    sthm(@realanalysis.thm("DIFFERENTIABLE_ON_NORM"))
   })
   log.attempt("REAL_CONTINUOUS_WITHIN_ASN_STRONG", () => {
-    sthm(@realanalysis.real_continuous_within_asn_strong())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_WITHIN_ASN_STRONG"))
   })
   log.attempt("REAL_CONTINUOUS_ON_ASN", () => {
-    sthm(@realanalysis.real_continuous_on_asn())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_ON_ASN"))
   })
   log.attempt("REAL_CONTINUOUS_WITHIN_ACS_STRONG", () => {
-    sthm(@realanalysis.real_continuous_within_acs_strong())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_WITHIN_ACS_STRONG"))
   })
   log.attempt("REAL_CONTINUOUS_ON_ACS", () => {
-    sthm(@realanalysis.real_continuous_on_acs())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_ON_ACS"))
   })
   log.attempt("REALLIM_1_OVER_N_OFFSET", () => {
-    sthm(@realanalysis.reallim_1_over_n_offset())
+    sthm(@realanalysis.thm("REALLIM_1_OVER_N_OFFSET"))
   })
-  log.attempt("REALLIM_1_OVER_N", () => sthm(@realanalysis.reallim_1_over_n()))
+  log.attempt("REALLIM_1_OVER_N", () => sthm(@realanalysis.thm("REALLIM_1_OVER_N")))
   log.attempt("REALLIM_1_OVER_POW", () => {
-    sthm(@realanalysis.reallim_1_over_pow())
+    sthm(@realanalysis.thm("REALLIM_1_OVER_POW"))
   })
   log.attempt("REALLIM_LOG_OVER_N", () => {
-    sthm(@realanalysis.reallim_log_over_n())
+    sthm(@realanalysis.thm("REALLIM_LOG_OVER_N"))
   })
   log.attempt("REALLIM_1_OVER_LOG", () => {
-    sthm(@realanalysis.reallim_1_over_log())
+    sthm(@realanalysis.thm("REALLIM_1_OVER_LOG"))
   })
-  log.attempt("REALLIM_POWN", () => sthm(@realanalysis.reallim_pown()))
+  log.attempt("REALLIM_POWN", () => sthm(@realanalysis.thm("REALLIM_POWN")))
   log.attempt("REALLIM_X_TIMES_LOG", () => {
-    sthm(@realanalysis.reallim_x_times_log())
+    sthm(@realanalysis.thm("REALLIM_X_TIMES_LOG"))
   })
-  log.attempt("REALLIM_ROOT_REFL", () => sthm(@realanalysis.reallim_root_refl()))
+  log.attempt("REALLIM_ROOT_REFL", () => sthm(@realanalysis.thm("REALLIM_ROOT_REFL")))
   log.attempt("REALLIM_SIN_OVER_X", () => {
-    sthm(@realanalysis.reallim_sin_over_x())
+    sthm(@realanalysis.thm("REALLIM_SIN_OVER_X"))
   })
   log.attempt("REALLIM_RPOW_COMPOSE", () => {
-    sthm(@realanalysis.reallim_rpow_compose())
+    sthm(@realanalysis.thm("REALLIM_RPOW_COMPOSE"))
   })
   log.attempt("REAL_CONTINUOUS_RPOW_COMPOSE_WITHIN", () => {
-    sthm(@realanalysis.real_continuous_rpow_compose_within())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_RPOW_COMPOSE_WITHIN"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_RPOW", () => {
-    sthm(@realanalysis.has_real_derivative_rpow())
+    sthm(@realanalysis.thm("HAS_REAL_DERIVATIVE_RPOW"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_RPOW_RIGHT", () => {
-    sthm(@realanalysis.has_real_derivative_rpow_right())
+    sthm(@realanalysis.thm("HAS_REAL_DERIVATIVE_RPOW_RIGHT"))
   })
   log.attempt("REAL_DIFFERENTIABLE_AT_RPOW", () => {
-    sthm(@realanalysis.real_differentiable_at_rpow())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_AT_RPOW"))
   })
   log.attempt("REAL_DIFFERENTIABLE_AT_RPOW_RIGHT", () => {
-    sthm(@realanalysis.real_differentiable_at_rpow_right())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_AT_RPOW_RIGHT"))
   })
   log.attempt("REAL_CONTINUOUS_AT_RPOW", () => {
-    sthm(@realanalysis.real_continuous_at_rpow())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_AT_RPOW"))
   })
   log.attempt("REAL_CONTINUOUS_WITHIN_RPOW", () => {
-    sthm(@realanalysis.real_continuous_within_rpow())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_WITHIN_RPOW"))
   })
   log.attempt("REAL_CONTINUOUS_ON_RPOW", () => {
-    sthm(@realanalysis.real_continuous_on_rpow())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_ON_RPOW"))
   })
   log.attempt("REAL_CONTINUOUS_AT_RPOW_RIGHT", () => {
-    sthm(@realanalysis.real_continuous_at_rpow_right())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_AT_RPOW_RIGHT"))
   })
-  log.attempt("REALLIM_RPOW", () => sthm(@realanalysis.reallim_rpow()))
+  log.attempt("REALLIM_RPOW", () => sthm(@realanalysis.thm("REALLIM_RPOW")))
   log.attempt("REALLIM_NULL_POW_EQ", () => {
-    sthm(@realanalysis.reallim_null_pow_eq())
+    sthm(@realanalysis.thm("REALLIM_NULL_POW_EQ"))
   })
   log.attempt("LIM_NULL_COMPLEX_POW_EQ", () => {
-    sthm(@realanalysis.lim_null_complex_pow_eq())
+    sthm(@realanalysis.thm("LIM_NULL_COMPLEX_POW_EQ"))
   })
-  log.attempt("LIM_NULL_RPOW", () => sthm(@realanalysis.lim_null_rpow()))
+  log.attempt("LIM_NULL_RPOW", () => sthm(@realanalysis.thm("LIM_NULL_RPOW")))
   log.attempt("HAS_REAL_DERIVATIVE_FRAC", () => {
-    sthm(@realanalysis.has_real_derivative_frac())
+    sthm(@realanalysis.thm("HAS_REAL_DERIVATIVE_FRAC"))
   })
   log.attempt("REAL_DIFFERENTIABLE_FRAC", () => {
-    sthm(@realanalysis.real_differentiable_frac())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_FRAC"))
   })
   log.attempt("REAL_DIFFERENTIABLE_POLYNOMIAL_FUNCTION_ATREAL", () => {
-    sthm(@realanalysis.real_differentiable_polynomial_function_atreal())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_POLYNOMIAL_FUNCTION_ATREAL"))
   })
   log.attempt("REAL_DIFFERENTIABLE_POLYNOMIAL_FUNCTION_WITHIN", () => {
-    sthm(@realanalysis.real_differentiable_polynomial_function_within())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_POLYNOMIAL_FUNCTION_WITHIN"))
   })
   log.attempt("REAL_DIFFERENTIABLE_ON_POLYNOMIAL_FUNCTION", () => {
-    sthm(@realanalysis.real_differentiable_on_polynomial_function())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_ON_POLYNOMIAL_FUNCTION"))
   })
   log.attempt("REAL_CONTINUOUS_POLYNOMIAL_FUNCTION_ATREAL", () => {
-    sthm(@realanalysis.real_continuous_polynomial_function_atreal())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_POLYNOMIAL_FUNCTION_ATREAL"))
   })
   log.attempt("REAL_CONTINUOUS_POLYNOMIAL_FUNCTION_WITHIN", () => {
-    sthm(@realanalysis.real_continuous_polynomial_function_within())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_POLYNOMIAL_FUNCTION_WITHIN"))
   })
   log.attempt("REAL_CONTINUOUS_ON_POLYNOMIAL_FUNCTION", () => {
-    sthm(@realanalysis.real_continuous_on_polynomial_function())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_ON_POLYNOMIAL_FUNCTION"))
   })
   log.attempt("REAL_IVT_INCREASING", () => {
-    sthm(@realanalysis.real_ivt_increasing())
+    sthm(@realanalysis.thm("REAL_IVT_INCREASING"))
   })
   log.attempt("REAL_IVT_DECREASING", () => {
-    sthm(@realanalysis.real_ivt_decreasing())
+    sthm(@realanalysis.thm("REAL_IVT_DECREASING"))
   })
   log.attempt("IS_REALINTERVAL_CONTINUOUS_IMAGE", () => {
-    sthm(@realanalysis.is_realinterval_continuous_image())
+    sthm(@realanalysis.thm("IS_REALINTERVAL_CONTINUOUS_IMAGE"))
   })
   log.attempt("REAL_DERIVATIVE_POS_LEFT_MINIMUM", () => {
-    sthm(@realanalysis.real_derivative_pos_left_minimum())
+    sthm(@realanalysis.thm("REAL_DERIVATIVE_POS_LEFT_MINIMUM"))
   })
   log.attempt("REAL_DERIVATIVE_NEG_LEFT_MAXIMUM", () => {
-    sthm(@realanalysis.real_derivative_neg_left_maximum())
+    sthm(@realanalysis.thm("REAL_DERIVATIVE_NEG_LEFT_MAXIMUM"))
   })
   log.attempt("REAL_DERIVATIVE_POS_RIGHT_MAXIMUM", () => {
-    sthm(@realanalysis.real_derivative_pos_right_maximum())
+    sthm(@realanalysis.thm("REAL_DERIVATIVE_POS_RIGHT_MAXIMUM"))
   })
   log.attempt("REAL_DERIVATIVE_NEG_RIGHT_MINIMUM", () => {
-    sthm(@realanalysis.real_derivative_neg_right_minimum())
+    sthm(@realanalysis.thm("REAL_DERIVATIVE_NEG_RIGHT_MINIMUM"))
   })
   log.attempt("REAL_DERIVATIVE_ZERO_MAXMIN", () => {
-    sthm(@realanalysis.real_derivative_zero_maxmin())
+    sthm(@realanalysis.thm("REAL_DERIVATIVE_ZERO_MAXMIN"))
   })
-  log.attempt("REAL_ROLLE", () => sthm(@realanalysis.real_rolle()))
-  log.attempt("REAL_MVT", () => sthm(@realanalysis.real_mvt()))
-  log.attempt("REAL_MVT_SIMPLE", () => sthm(@realanalysis.real_mvt_simple()))
+  log.attempt("REAL_ROLLE", () => sthm(@realanalysis.thm("REAL_ROLLE")))
+  log.attempt("REAL_MVT", () => sthm(@realanalysis.thm("REAL_MVT")))
+  log.attempt("REAL_MVT_SIMPLE", () => sthm(@realanalysis.thm("REAL_MVT_SIMPLE")))
   log.attempt("REAL_MVT_VERY_SIMPLE", () => {
-    sthm(@realanalysis.real_mvt_very_simple())
+    sthm(@realanalysis.thm("REAL_MVT_VERY_SIMPLE"))
   })
-  log.attempt("REAL_ROLLE_SIMPLE", () => sthm(@realanalysis.real_rolle_simple()))
-  log.attempt("REAL_MVT_CAUCHY", () => sthm(@realanalysis.real_mvt_cauchy()))
-  log.attempt("LHOSPITAL", () => sthm(@realanalysis.lhospital()))
+  log.attempt("REAL_ROLLE_SIMPLE", () => sthm(@realanalysis.thm("REAL_ROLLE_SIMPLE")))
+  log.attempt("REAL_MVT_CAUCHY", () => sthm(@realanalysis.thm("REAL_MVT_CAUCHY")))
+  log.attempt("LHOSPITAL", () => sthm(@realanalysis.thm("LHOSPITAL")))
   log.attempt("REAL_DERIVATIVE_IVT_INCREASING", () => {
-    sthm(@realanalysis.real_derivative_ivt_increasing())
+    sthm(@realanalysis.thm("REAL_DERIVATIVE_IVT_INCREASING"))
   })
   log.attempt("REAL_DERIVATIVE_IVT_DECREASING", () => {
-    sthm(@realanalysis.real_derivative_ivt_decreasing())
+    sthm(@realanalysis.thm("REAL_DERIVATIVE_IVT_DECREASING"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_INVERSE_BASIC", () => {
-    sthm(@realanalysis.has_real_derivative_inverse_basic())
+    sthm(@realanalysis.thm("HAS_REAL_DERIVATIVE_INVERSE_BASIC"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_INVERSE_STRONG", () => {
-    sthm(@realanalysis.has_real_derivative_inverse_strong())
+    sthm(@realanalysis.thm("HAS_REAL_DERIVATIVE_INVERSE_STRONG"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_INVERSE_STRONG_X", () => {
-    sthm(@realanalysis.has_real_derivative_inverse_strong_x())
+    sthm(@realanalysis.thm("HAS_REAL_DERIVATIVE_INVERSE_STRONG_X"))
   })
-  log.attempt("has_limsup", () => sthm(@realanalysis.has_limsup()))
-  log.attempt("has_liminf", () => sthm(@realanalysis.has_liminf()))
+  log.attempt("has_limsup", () => sthm(@realanalysis.thm("has_limsup")))
+  log.attempt("has_liminf", () => sthm(@realanalysis.thm("has_liminf")))
   log.attempt("HAS_LIMSUP_TRANSFORM", () => {
-    sthm(@realanalysis.has_limsup_transform())
+    sthm(@realanalysis.thm("HAS_LIMSUP_TRANSFORM"))
   })
   log.attempt("HAS_LIMSUP_EVENTUALLY_UBOUND", () => {
-    sthm(@realanalysis.has_limsup_eventually_ubound())
+    sthm(@realanalysis.thm("HAS_LIMSUP_EVENTUALLY_UBOUND"))
   })
   log.attempt("REALLIM_IMP_HAS_LIMSUP", () => {
-    sthm(@realanalysis.reallim_imp_has_limsup())
+    sthm(@realanalysis.thm("REALLIM_IMP_HAS_LIMSUP"))
   })
   log.attempt("HAS_LIMSUP_IMP_UBOUND_LE", () => {
-    sthm(@realanalysis.has_limsup_imp_ubound_le())
+    sthm(@realanalysis.thm("HAS_LIMSUP_IMP_UBOUND_LE"))
   })
   log.attempt("HAS_LIMSUP_NOT_UBOUND", () => {
-    sthm(@realanalysis.has_limsup_not_ubound())
+    sthm(@realanalysis.thm("HAS_LIMSUP_NOT_UBOUND"))
   })
-  log.attempt("HAS_LIMSUP", () => sthm(@realanalysis.has_limsup_v1()))
-  log.attempt("LIMSUP_EXISTS", () => sthm(@realanalysis.limsup_exists()))
-  log.attempt("HAS_LIMSUP_LE", () => sthm(@realanalysis.has_limsup_le()))
-  log.attempt("HAS_LIMSUP_UBOUND", () => sthm(@realanalysis.has_limsup_ubound()))
+  log.attempt("HAS_LIMSUP", () => sthm(@realanalysis.thm("HAS_LIMSUP")))
+  log.attempt("LIMSUP_EXISTS", () => sthm(@realanalysis.thm("LIMSUP_EXISTS")))
+  log.attempt("HAS_LIMSUP_LE", () => sthm(@realanalysis.thm("HAS_LIMSUP_LE")))
+  log.attempt("HAS_LIMSUP_UBOUND", () => sthm(@realanalysis.thm("HAS_LIMSUP_UBOUND")))
   log.attempt("HAS_LIMSUP_SEQUENTIALLY", () => {
-    sthm(@realanalysis.has_limsup_sequentially())
+    sthm(@realanalysis.thm("HAS_LIMSUP_SEQUENTIALLY"))
   })
   log.attempt("HAS_LIMSUP_SEQUENTIALLY_WITHIN", () => {
-    sthm(@realanalysis.has_limsup_sequentially_within())
+    sthm(@realanalysis.thm("HAS_LIMSUP_SEQUENTIALLY_WITHIN"))
   })
   log.attempt("HAS_LIMSUP_SEQUENTIALLY_IMP_REALLIM_SUP", () => {
-    sthm(@realanalysis.has_limsup_sequentially_imp_reallim_sup())
+    sthm(@realanalysis.thm("HAS_LIMSUP_SEQUENTIALLY_IMP_REALLIM_SUP"))
   })
   log.attempt("HAS_LIMSUP_SEQUENTIALLY_REALLIM_SUP", () => {
-    sthm(@realanalysis.has_limsup_sequentially_reallim_sup())
+    sthm(@realanalysis.thm("HAS_LIMSUP_SEQUENTIALLY_REALLIM_SUP"))
   })
-  log.attempt("HAS_LIMSUP_AT", () => sthm(@realanalysis.has_limsup_at()))
+  log.attempt("HAS_LIMSUP_AT", () => sthm(@realanalysis.thm("HAS_LIMSUP_AT")))
   log.attempt("HAS_LIMSUP_AT_REALLIM_SUP", () => {
-    sthm(@realanalysis.has_limsup_at_reallim_sup())
+    sthm(@realanalysis.thm("HAS_LIMSUP_AT_REALLIM_SUP"))
   })
   log.attempt("HAS_LIMSUP_MUL_REALLIM_RIGHT", () => {
-    sthm(@realanalysis.has_limsup_mul_reallim_right())
+    sthm(@realanalysis.thm("HAS_LIMSUP_MUL_REALLIM_RIGHT"))
   })
   log.attempt("HAS_LIMSUP_MUL_REALLIM_LEFT", () => {
-    sthm(@realanalysis.has_limsup_mul_reallim_left())
+    sthm(@realanalysis.thm("HAS_LIMSUP_MUL_REALLIM_LEFT"))
   })
   log.attempt("HAS_LIMSUP_SEQUENTIALLY_WITHIN_LBOUND_ZERO", () => {
-    sthm(@realanalysis.has_limsup_sequentially_within_lbound_zero())
+    sthm(@realanalysis.thm("HAS_LIMSUP_SEQUENTIALLY_WITHIN_LBOUND_ZERO"))
   })
   log.attempt("HAS_LIMINF_TRANSFORM", () => {
-    sthm(@realanalysis.has_liminf_transform())
+    sthm(@realanalysis.thm("HAS_LIMINF_TRANSFORM"))
   })
   log.attempt("HAS_LIMINF_EVENTUALLY_LBOUND", () => {
-    sthm(@realanalysis.has_liminf_eventually_lbound())
+    sthm(@realanalysis.thm("HAS_LIMINF_EVENTUALLY_LBOUND"))
   })
   log.attempt("REALLIM_IMP_HAS_LIMINF", () => {
-    sthm(@realanalysis.reallim_imp_has_liminf())
+    sthm(@realanalysis.thm("REALLIM_IMP_HAS_LIMINF"))
   })
   log.attempt("HAS_LIMINF_IMP_LBOUND_LE", () => {
-    sthm(@realanalysis.has_liminf_imp_lbound_le())
+    sthm(@realanalysis.thm("HAS_LIMINF_IMP_LBOUND_LE"))
   })
   log.attempt("HAS_LIMINF_NOT_LBOUND", () => {
-    sthm(@realanalysis.has_liminf_not_lbound())
+    sthm(@realanalysis.thm("HAS_LIMINF_NOT_LBOUND"))
   })
-  log.attempt("HAS_LIMINF", () => sthm(@realanalysis.has_liminf_v1()))
-  log.attempt("LIMINF_EXISTS", () => sthm(@realanalysis.liminf_exists()))
-  log.attempt("HAS_LIMINF_LE", () => sthm(@realanalysis.has_liminf_le()))
-  log.attempt("HAS_LIMINF_LBOUND", () => sthm(@realanalysis.has_liminf_lbound()))
+  log.attempt("HAS_LIMINF", () => sthm(@realanalysis.thm("HAS_LIMINF")))
+  log.attempt("LIMINF_EXISTS", () => sthm(@realanalysis.thm("LIMINF_EXISTS")))
+  log.attempt("HAS_LIMINF_LE", () => sthm(@realanalysis.thm("HAS_LIMINF_LE")))
+  log.attempt("HAS_LIMINF_LBOUND", () => sthm(@realanalysis.thm("HAS_LIMINF_LBOUND")))
   log.attempt("HAS_LIMINF_SEQUENTIALLY", () => {
-    sthm(@realanalysis.has_liminf_sequentially())
+    sthm(@realanalysis.thm("HAS_LIMINF_SEQUENTIALLY"))
   })
   log.attempt("HAS_LIMINF_SEQUENTIALLY_WITHIN", () => {
-    sthm(@realanalysis.has_liminf_sequentially_within())
+    sthm(@realanalysis.thm("HAS_LIMINF_SEQUENTIALLY_WITHIN"))
   })
   log.attempt("HAS_LIMINF_SEQUENTIALLY_IMP_REALLIM_INF", () => {
-    sthm(@realanalysis.has_liminf_sequentially_imp_reallim_inf())
+    sthm(@realanalysis.thm("HAS_LIMINF_SEQUENTIALLY_IMP_REALLIM_INF"))
   })
   log.attempt("HAS_LIMINF_SEQUENTIALLY_REALLIM_INF", () => {
-    sthm(@realanalysis.has_liminf_sequentially_reallim_inf())
+    sthm(@realanalysis.thm("HAS_LIMINF_SEQUENTIALLY_REALLIM_INF"))
   })
-  log.attempt("HAS_LIMINF_AT", () => sthm(@realanalysis.has_liminf_at()))
+  log.attempt("HAS_LIMINF_AT", () => sthm(@realanalysis.thm("HAS_LIMINF_AT")))
   log.attempt("HAS_LIMINF_AT_REALLIM_INF", () => {
-    sthm(@realanalysis.has_liminf_at_reallim_inf())
+    sthm(@realanalysis.thm("HAS_LIMINF_AT_REALLIM_INF"))
   })
   log.attempt("REAL_SERIES_ROOT_TEST", () => {
-    sthm(@realanalysis.real_series_root_test())
+    sthm(@realanalysis.thm("REAL_SERIES_ROOT_TEST"))
   })
-  log.attempt("SERIES_ROOT_TEST", () => sthm(@realanalysis.series_root_test()))
+  log.attempt("SERIES_ROOT_TEST", () => sthm(@realanalysis.thm("SERIES_ROOT_TEST")))
   log.attempt("CAUCHY_HADAMARD_RADIUS_ABSCONV", () => {
-    sthm(@realanalysis.cauchy_hadamard_radius_absconv())
+    sthm(@realanalysis.thm("CAUCHY_HADAMARD_RADIUS_ABSCONV"))
   })
   log.attempt("CAUCHY_HADAMARD_RADIUS", () => {
-    sthm(@realanalysis.cauchy_hadamard_radius())
+    sthm(@realanalysis.thm("CAUCHY_HADAMARD_RADIUS"))
   })
   log.attempt("CAUCHY_HADAMARD_RADIUS_ABSCONV_DERIVATIVE", () => {
-    sthm(@realanalysis.cauchy_hadamard_radius_absconv_derivative())
+    sthm(@realanalysis.thm("CAUCHY_HADAMARD_RADIUS_ABSCONV_DERIVATIVE"))
   })
   log.attempt("CAUCHY_HADAMARD_RADIUS_DERIVATIVE", () => {
-    sthm(@realanalysis.cauchy_hadamard_radius_derivative())
+    sthm(@realanalysis.thm("CAUCHY_HADAMARD_RADIUS_DERIVATIVE"))
   })
   log.attempt("REAL_CAUCHY_HADAMARD_RADIUS_ABSCONV", () => {
-    sthm(@realanalysis.real_cauchy_hadamard_radius_absconv())
+    sthm(@realanalysis.thm("REAL_CAUCHY_HADAMARD_RADIUS_ABSCONV"))
   })
   log.attempt("REAL_CAUCHY_HADAMARD_RADIUS", () => {
-    sthm(@realanalysis.real_cauchy_hadamard_radius())
+    sthm(@realanalysis.thm("REAL_CAUCHY_HADAMARD_RADIUS"))
   })
   log.attempt("REAL_CAUCHY_HADAMARD_RADIUS_ABSCONV_DERIVATIVE", () => {
-    sthm(@realanalysis.real_cauchy_hadamard_radius_absconv_derivative())
+    sthm(@realanalysis.thm("REAL_CAUCHY_HADAMARD_RADIUS_ABSCONV_DERIVATIVE"))
   })
   log.attempt("REAL_CAUCHY_HADAMARD_RADIUS_DERIVATIVE", () => {
-    sthm(@realanalysis.real_cauchy_hadamard_radius_derivative())
+    sthm(@realanalysis.thm("REAL_CAUCHY_HADAMARD_RADIUS_DERIVATIVE"))
   })
   log.attempt("CAUCHY_HADAMARD_RADIUS_UNIFORM", () => {
-    sthm(@realanalysis.cauchy_hadamard_radius_uniform())
+    sthm(@realanalysis.thm("CAUCHY_HADAMARD_RADIUS_UNIFORM"))
   })
   log.attempt("CAUCHY_HADAMARD_RADIUS_UNIFORM_DERIVATIVE", () => {
-    sthm(@realanalysis.cauchy_hadamard_radius_uniform_derivative())
+    sthm(@realanalysis.thm("CAUCHY_HADAMARD_RADIUS_UNIFORM_DERIVATIVE"))
   })
   log.attempt("REAL_CAUCHY_HADAMARD_RADIUS_UNIFORM", () => {
-    sthm(@realanalysis.real_cauchy_hadamard_radius_uniform())
+    sthm(@realanalysis.thm("REAL_CAUCHY_HADAMARD_RADIUS_UNIFORM"))
   })
   log.attempt("REAL_CAUCHY_HADAMARD_RADIUS_UNIFORM_DERIVATIVE", () => {
-    sthm(@realanalysis.real_cauchy_hadamard_radius_uniform_derivative())
+    sthm(@realanalysis.thm("REAL_CAUCHY_HADAMARD_RADIUS_UNIFORM_DERIVATIVE"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_SEQUENCE", () => {
-    sthm(@realanalysis.has_real_derivative_sequence())
+    sthm(@realanalysis.thm("HAS_REAL_DERIVATIVE_SEQUENCE"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_SERIES", () => {
-    sthm(@realanalysis.has_real_derivative_series())
+    sthm(@realanalysis.thm("HAS_REAL_DERIVATIVE_SERIES"))
   })
   log.attempt("REAL_DIFFERENTIABLE_BOUND", () => {
-    sthm(@realanalysis.real_differentiable_bound())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_BOUND"))
   })
   log.attempt("REAL_TAYLOR_MVT_POS", () => {
-    sthm(@realanalysis.real_taylor_mvt_pos())
+    sthm(@realanalysis.thm("REAL_TAYLOR_MVT_POS"))
   })
   log.attempt("REAL_TAYLOR_MVT_NEG", () => {
-    sthm(@realanalysis.real_taylor_mvt_neg())
+    sthm(@realanalysis.thm("REAL_TAYLOR_MVT_NEG"))
   })
-  log.attempt("REAL_TAYLOR", () => sthm(@realanalysis.real_taylor()))
+  log.attempt("REAL_TAYLOR", () => sthm(@realanalysis.thm("REAL_TAYLOR")))
   log.attempt("REAL_SUM_INTEGRAL_UBOUND_INCREASING", () => {
-    sthm(@realanalysis.real_sum_integral_ubound_increasing())
+    sthm(@realanalysis.thm("REAL_SUM_INTEGRAL_UBOUND_INCREASING"))
   })
   log.attempt("REAL_SUM_INTEGRAL_UBOUND_DECREASING", () => {
-    sthm(@realanalysis.real_sum_integral_ubound_decreasing())
+    sthm(@realanalysis.thm("REAL_SUM_INTEGRAL_UBOUND_DECREASING"))
   })
   log.attempt("REAL_SUM_INTEGRAL_LBOUND_INCREASING", () => {
-    sthm(@realanalysis.real_sum_integral_lbound_increasing())
+    sthm(@realanalysis.thm("REAL_SUM_INTEGRAL_LBOUND_INCREASING"))
   })
   log.attempt("REAL_SUM_INTEGRAL_LBOUND_DECREASING", () => {
-    sthm(@realanalysis.real_sum_integral_lbound_decreasing())
+    sthm(@realanalysis.thm("REAL_SUM_INTEGRAL_LBOUND_DECREASING"))
   })
   log.attempt("REAL_SUM_INTEGRAL_BOUNDS_INCREASING", () => {
-    sthm(@realanalysis.real_sum_integral_bounds_increasing())
+    sthm(@realanalysis.thm("REAL_SUM_INTEGRAL_BOUNDS_INCREASING"))
   })
   log.attempt("REAL_SUM_INTEGRAL_BOUNDS_DECREASING", () => {
-    sthm(@realanalysis.real_sum_integral_bounds_decreasing())
+    sthm(@realanalysis.thm("REAL_SUM_INTEGRAL_BOUNDS_DECREASING"))
   })
   log.attempt("HAS_ABSOLUTE_INTEGRAL_CHANGE_OF_VARIABLES_1_ALT", () => {
-    sthm(@realanalysis.has_absolute_integral_change_of_variables_1_alt())
+    sthm(@realanalysis.thm("HAS_ABSOLUTE_INTEGRAL_CHANGE_OF_VARIABLES_1_ALT"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_CHANGE_OF_VARIABLES_1_ALT", () => {
-    sthm(@realanalysis.absolutely_integrable_change_of_variables_1_alt())
+    sthm(@realanalysis.thm("ABSOLUTELY_INTEGRABLE_CHANGE_OF_VARIABLES_1_ALT"))
   })
   log.attempt("REALLIM_POSINFINITY_SEQUENTIALLY", () => {
-    sthm(@realanalysis.reallim_posinfinity_sequentially())
+    sthm(@realanalysis.thm("REALLIM_POSINFINITY_SEQUENTIALLY"))
   })
   log.attempt("LIM_ZERO_POSINFINITY", () => {
-    sthm(@realanalysis.lim_zero_posinfinity())
+    sthm(@realanalysis.thm("LIM_ZERO_POSINFINITY"))
   })
   log.attempt("LIM_ZERO_NEGINFINITY", () => {
-    sthm(@realanalysis.lim_zero_neginfinity())
+    sthm(@realanalysis.thm("LIM_ZERO_NEGINFINITY"))
   })
   log.attempt("REALLIM_ZERO_POSINFINITY", () => {
-    sthm(@realanalysis.reallim_zero_posinfinity())
+    sthm(@realanalysis.thm("REALLIM_ZERO_POSINFINITY"))
   })
   log.attempt("REALLIM_ZERO_NEGINFINITY", () => {
-    sthm(@realanalysis.reallim_zero_neginfinity())
+    sthm(@realanalysis.thm("REALLIM_ZERO_NEGINFINITY"))
   })
   log.attempt("closed_real_segment", () => {
-    sthm(@realanalysis.closed_real_segment())
+    sthm(@realanalysis.thm("closed_real_segment"))
   })
-  log.attempt("open_real_segment", () => sthm(@realanalysis.open_real_segment()))
-  log.attempt("real_segment", () => sthm(@realanalysis.real_segment()))
+  log.attempt("open_real_segment", () => sthm(@realanalysis.thm("open_real_segment")))
+  log.attempt("real_segment", () => sthm(@realanalysis.thm("real_segment")))
   log.attempt("REAL_SEGMENT_SEGMENT", () => {
-    sthm(@realanalysis.real_segment_segment())
+    sthm(@realanalysis.thm("REAL_SEGMENT_SEGMENT"))
   })
   log.attempt("SEGMENT_REAL_SEGMENT", () => {
-    sthm(@realanalysis.segment_real_segment())
+    sthm(@realanalysis.thm("SEGMENT_REAL_SEGMENT"))
   })
   log.attempt("IMAGE_LIFT_REAL_SEGMENT", () => {
-    sthm(@realanalysis.image_lift_real_segment())
+    sthm(@realanalysis.thm("IMAGE_LIFT_REAL_SEGMENT"))
   })
   log.attempt("REAL_SEGMENT_INTERVAL", () => {
-    sthm(@realanalysis.real_segment_interval())
+    sthm(@realanalysis.thm("REAL_SEGMENT_INTERVAL"))
   })
   log.attempt("REAL_INTERVAL_SUBSET_REAL_SEGMENT", () => {
-    sthm(@realanalysis.real_interval_subset_real_segment())
+    sthm(@realanalysis.thm("REAL_INTERVAL_SUBSET_REAL_SEGMENT"))
   })
   log.attempt("REAL_CONTINUOUS_INJECTIVE_IFF_MONOTONIC", () => {
-    sthm(@realanalysis.real_continuous_injective_iff_monotonic())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_INJECTIVE_IFF_MONOTONIC"))
   })
   log.attempt("ENDS_IN_REAL_SEGMENT", () => {
-    sthm(@realanalysis.ends_in_real_segment())
+    sthm(@realanalysis.thm("ENDS_IN_REAL_SEGMENT"))
   })
   log.attempt("IS_REAL_INTERVAL_CONTAINS_SEGMENT", () => {
-    sthm(@realanalysis.is_real_interval_contains_segment())
+    sthm(@realanalysis.thm("IS_REAL_INTERVAL_CONTAINS_SEGMENT"))
   })
   log.attempt("IS_REALINTERVAL_CONTAINS_SEGMENT_EQ", () => {
-    sthm(@realanalysis.is_realinterval_contains_segment_eq())
+    sthm(@realanalysis.thm("IS_REALINTERVAL_CONTAINS_SEGMENT_EQ"))
   })
   log.attempt("IS_REALINTERVAL_CONTAINS_SEGMENT_IMP", () => {
-    sthm(@realanalysis.is_realinterval_contains_segment_imp())
+    sthm(@realanalysis.thm("IS_REALINTERVAL_CONTAINS_SEGMENT_IMP"))
   })
   log.attempt("IS_REALINTERVAL_SEGMENT", () => {
-    sthm(@realanalysis.is_realinterval_segment())
+    sthm(@realanalysis.thm("IS_REALINTERVAL_SEGMENT"))
   })
-  log.attempt("IN_REAL_SEGMENT", () => sthm(@realanalysis.in_real_segment()))
+  log.attempt("IN_REAL_SEGMENT", () => sthm(@realanalysis.thm("IN_REAL_SEGMENT")))
   log.attempt("FLOOR_CONTINUOUS_MONOTONE_FLOOR", () => {
-    sthm(@realanalysis.floor_continuous_monotone_floor())
+    sthm(@realanalysis.thm("FLOOR_CONTINUOUS_MONOTONE_FLOOR"))
   })
-  log.attempt("real_convex_on", () => sthm(@realanalysis.real_convex_on()))
+  log.attempt("real_convex_on", () => sthm(@realanalysis.thm("real_convex_on")))
   log.attempt("REAL_CONVEX_ON_EMPTY", () => {
-    sthm(@realanalysis.real_convex_on_empty())
+    sthm(@realanalysis.thm("REAL_CONVEX_ON_EMPTY"))
   })
-  log.attempt("REAL_CONVEX_ON", () => sthm(@realanalysis.real_convex_on_v1()))
-  log.attempt("REAL_CONVEX_ON_EQ", () => sthm(@realanalysis.real_convex_on_eq()))
+  log.attempt("REAL_CONVEX_ON", () => sthm(@realanalysis.thm("REAL_CONVEX_ON")))
+  log.attempt("REAL_CONVEX_ON_EQ", () => sthm(@realanalysis.thm("REAL_CONVEX_ON_EQ")))
   log.attempt("REAL_CONVEX_ON_SING", () => {
-    sthm(@realanalysis.real_convex_on_sing())
+    sthm(@realanalysis.thm("REAL_CONVEX_ON_SING"))
   })
   log.attempt("REAL_CONVEX_ON_SUBSET", () => {
-    sthm(@realanalysis.real_convex_on_subset())
+    sthm(@realanalysis.thm("REAL_CONVEX_ON_SUBSET"))
   })
   log.attempt("REAL_CONVEX_ON_CONST", () => {
-    sthm(@realanalysis.real_convex_on_const())
+    sthm(@realanalysis.thm("REAL_CONVEX_ON_CONST"))
   })
-  log.attempt("REAL_CONVEX_ADD", () => sthm(@realanalysis.real_convex_add()))
-  log.attempt("REAL_CONVEX_LMUL", () => sthm(@realanalysis.real_convex_lmul()))
-  log.attempt("REAL_CONVEX_RMUL", () => sthm(@realanalysis.real_convex_rmul()))
+  log.attempt("REAL_CONVEX_ADD", () => sthm(@realanalysis.thm("REAL_CONVEX_ADD")))
+  log.attempt("REAL_CONVEX_LMUL", () => sthm(@realanalysis.thm("REAL_CONVEX_LMUL")))
+  log.attempt("REAL_CONVEX_RMUL", () => sthm(@realanalysis.thm("REAL_CONVEX_RMUL")))
   log.attempt("REAL_CONVEX_ON_SUM", () => {
-    sthm(@realanalysis.real_convex_on_sum())
+    sthm(@realanalysis.thm("REAL_CONVEX_ON_SUM"))
   })
   log.attempt("REAL_CONVEX_CONVEX_COMPOSE", () => {
-    sthm(@realanalysis.real_convex_convex_compose())
+    sthm(@realanalysis.thm("REAL_CONVEX_CONVEX_COMPOSE"))
   })
   log.attempt("REAL_CONVEX_COMPOSE", () => {
-    sthm(@realanalysis.real_convex_compose())
+    sthm(@realanalysis.thm("REAL_CONVEX_COMPOSE"))
   })
-  log.attempt("REAL_CONVEX_LOWER", () => sthm(@realanalysis.real_convex_lower()))
+  log.attempt("REAL_CONVEX_LOWER", () => sthm(@realanalysis.thm("REAL_CONVEX_LOWER")))
   log.attempt("REAL_CONVEX_LOWER_REAL_SEGMENT", () => {
-    sthm(@realanalysis.real_convex_lower_real_segment())
+    sthm(@realanalysis.thm("REAL_CONVEX_LOWER_REAL_SEGMENT"))
   })
   log.attempt("REAL_CONVEX_LOWER_REAL_INTERVAL", () => {
-    sthm(@realanalysis.real_convex_lower_real_interval())
+    sthm(@realanalysis.thm("REAL_CONVEX_LOWER_REAL_INTERVAL"))
   })
   log.attempt("REAL_CONVEX_LOCAL_GLOBAL_MINIMUM", () => {
-    sthm(@realanalysis.real_convex_local_global_minimum())
+    sthm(@realanalysis.thm("REAL_CONVEX_LOCAL_GLOBAL_MINIMUM"))
   })
   log.attempt("REAL_CONVEX_DISTANCE", () => {
-    sthm(@realanalysis.real_convex_distance())
+    sthm(@realanalysis.thm("REAL_CONVEX_DISTANCE"))
   })
   log.attempt("REAL_CONVEX_ON_JENSEN", () => {
-    sthm(@realanalysis.real_convex_on_jensen())
+    sthm(@realanalysis.thm("REAL_CONVEX_ON_JENSEN"))
   })
   log.attempt("REAL_CONVEX_ON_IMP_JENSEN", () => {
-    sthm(@realanalysis.real_convex_on_imp_jensen())
+    sthm(@realanalysis.thm("REAL_CONVEX_ON_IMP_JENSEN"))
   })
   log.attempt("REAL_CONVEX_ON_CONTINUOUS", () => {
-    sthm(@realanalysis.real_convex_on_continuous())
+    sthm(@realanalysis.thm("REAL_CONVEX_ON_CONTINUOUS"))
   })
   log.attempt("REAL_CONVEX_ON_LEFT_SECANT_MUL", () => {
-    sthm(@realanalysis.real_convex_on_left_secant_mul())
+    sthm(@realanalysis.thm("REAL_CONVEX_ON_LEFT_SECANT_MUL"))
   })
   log.attempt("REAL_CONVEX_ON_RIGHT_SECANT_MUL", () => {
-    sthm(@realanalysis.real_convex_on_right_secant_mul())
+    sthm(@realanalysis.thm("REAL_CONVEX_ON_RIGHT_SECANT_MUL"))
   })
   log.attempt("REAL_CONVEX_ON_LEFT_SECANT", () => {
-    sthm(@realanalysis.real_convex_on_left_secant())
+    sthm(@realanalysis.thm("REAL_CONVEX_ON_LEFT_SECANT"))
   })
   log.attempt("REAL_CONVEX_ON_RIGHT_SECANT", () => {
-    sthm(@realanalysis.real_convex_on_right_secant())
+    sthm(@realanalysis.thm("REAL_CONVEX_ON_RIGHT_SECANT"))
   })
   log.attempt("REAL_CONVEX_ON_DERIVATIVE_SECANT_IMP", () => {
-    sthm(@realanalysis.real_convex_on_derivative_secant_imp())
+    sthm(@realanalysis.thm("REAL_CONVEX_ON_DERIVATIVE_SECANT_IMP"))
   })
   log.attempt("REAL_CONVEX_ON_SECANT_DERIVATIVE_IMP", () => {
-    sthm(@realanalysis.real_convex_on_secant_derivative_imp())
+    sthm(@realanalysis.thm("REAL_CONVEX_ON_SECANT_DERIVATIVE_IMP"))
   })
   log.attempt("REAL_CONVEX_ON_DERIVATIVES_IMP", () => {
-    sthm(@realanalysis.real_convex_on_derivatives_imp())
+    sthm(@realanalysis.thm("REAL_CONVEX_ON_DERIVATIVES_IMP"))
   })
   log.attempt("REAL_CONVEX_ON_DERIVATIVE_INCREASING_IMP", () => {
-    sthm(@realanalysis.real_convex_on_derivative_increasing_imp())
+    sthm(@realanalysis.thm("REAL_CONVEX_ON_DERIVATIVE_INCREASING_IMP"))
   })
   log.attempt("REAL_CONVEX_ON_DERIVATIVE_SECANT", () => {
-    sthm(@realanalysis.real_convex_on_derivative_secant())
+    sthm(@realanalysis.thm("REAL_CONVEX_ON_DERIVATIVE_SECANT"))
   })
   log.attempt("REAL_CONVEX_ON_SECANT_DERIVATIVE", () => {
-    sthm(@realanalysis.real_convex_on_secant_derivative())
+    sthm(@realanalysis.thm("REAL_CONVEX_ON_SECANT_DERIVATIVE"))
   })
   log.attempt("REAL_CONVEX_ON_DERIVATIVES", () => {
-    sthm(@realanalysis.real_convex_on_derivatives())
+    sthm(@realanalysis.thm("REAL_CONVEX_ON_DERIVATIVES"))
   })
   log.attempt("REAL_CONVEX_ON_DERIVATIVE_INCREASING", () => {
-    sthm(@realanalysis.real_convex_on_derivative_increasing())
+    sthm(@realanalysis.thm("REAL_CONVEX_ON_DERIVATIVE_INCREASING"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_INCREASING_IMP", () => {
-    sthm(@realanalysis.has_real_derivative_increasing_imp())
+    sthm(@realanalysis.thm("HAS_REAL_DERIVATIVE_INCREASING_IMP"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_INCREASING", () => {
-    sthm(@realanalysis.has_real_derivative_increasing())
+    sthm(@realanalysis.thm("HAS_REAL_DERIVATIVE_INCREASING"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_STRICTLY_INCREASING_IMP", () => {
-    sthm(@realanalysis.has_real_derivative_strictly_increasing_imp())
+    sthm(@realanalysis.thm("HAS_REAL_DERIVATIVE_STRICTLY_INCREASING_IMP"))
   })
   log.attempt("REAL_CONVEX_ON_SECOND_DERIVATIVE", () => {
-    sthm(@realanalysis.real_convex_on_second_derivative())
+    sthm(@realanalysis.thm("REAL_CONVEX_ON_SECOND_DERIVATIVE"))
   })
   log.attempt("REAL_CONVEX_ON_ASYM", () => {
-    sthm(@realanalysis.real_convex_on_asym())
+    sthm(@realanalysis.thm("REAL_CONVEX_ON_ASYM"))
   })
   log.attempt("REAL_CONVEX_ON_EXP", () => {
-    sthm(@realanalysis.real_convex_on_exp())
+    sthm(@realanalysis.thm("REAL_CONVEX_ON_EXP"))
   })
   log.attempt("REAL_CONVEX_ON_RPOW", () => {
-    sthm(@realanalysis.real_convex_on_rpow())
+    sthm(@realanalysis.thm("REAL_CONVEX_ON_RPOW"))
   })
   log.attempt("REAL_CONVEX_ON_RPOW_NEG", () => {
-    sthm(@realanalysis.real_convex_on_rpow_neg())
+    sthm(@realanalysis.thm("REAL_CONVEX_ON_RPOW_NEG"))
   })
   log.attempt("REAL_CONVEX_ON_RPOW_INTEGER", () => {
-    sthm(@realanalysis.real_convex_on_rpow_integer())
+    sthm(@realanalysis.thm("REAL_CONVEX_ON_RPOW_INTEGER"))
   })
   log.attempt("REAL_CONVEX_ON_REAL_INV", () => {
-    sthm(@realanalysis.real_convex_on_real_inv())
+    sthm(@realanalysis.thm("REAL_CONVEX_ON_REAL_INV"))
   })
   log.attempt("CONVEX_ON_REAL_POW", () => {
-    sthm(@realanalysis.convex_on_real_pow())
+    sthm(@realanalysis.thm("CONVEX_ON_REAL_POW"))
   })
   log.attempt("REAL_CONVEX_ON_REAL_POW", () => {
-    sthm(@realanalysis.real_convex_on_real_pow())
+    sthm(@realanalysis.thm("REAL_CONVEX_ON_REAL_POW"))
   })
   log.attempt("REAL_CONVEX_ON_LOG", () => {
-    sthm(@realanalysis.real_convex_on_log())
+    sthm(@realanalysis.thm("REAL_CONVEX_ON_LOG"))
   })
   log.attempt("REAL_CONTINUOUS_MIDPOINT_CONVEX", () => {
-    sthm(@realanalysis.real_continuous_midpoint_convex())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_MIDPOINT_CONVEX"))
   })
-  log.attempt("AGM_GEN", () => sthm(@realanalysis.agm_gen()))
-  log.attempt("AGM_RPOW", () => sthm(@realanalysis.agm_rpow()))
-  log.attempt("AGM_ROOT", () => sthm(@realanalysis.agm_root()))
-  log.attempt("AGM_SQRT", () => sthm(@realanalysis.agm_sqrt()))
-  log.attempt("AGM", () => sthm(@realanalysis.agm()))
-  log.attempt("AGM_2", () => sthm(@realanalysis.agm_2()))
-  log.attempt("YOUNG_INEQUALITY", () => sthm(@realanalysis.young_inequality()))
-  log.attempt("HOELDER", () => sthm(@realanalysis.hoelder()))
+  log.attempt("AGM_GEN", () => sthm(@realanalysis.thm("AGM_GEN")))
+  log.attempt("AGM_RPOW", () => sthm(@realanalysis.thm("AGM_RPOW")))
+  log.attempt("AGM_ROOT", () => sthm(@realanalysis.thm("AGM_ROOT")))
+  log.attempt("AGM_SQRT", () => sthm(@realanalysis.thm("AGM_SQRT")))
+  log.attempt("AGM", () => sthm(@realanalysis.thm("AGM")))
+  log.attempt("AGM_2", () => sthm(@realanalysis.thm("AGM_2")))
+  log.attempt("YOUNG_INEQUALITY", () => sthm(@realanalysis.thm("YOUNG_INEQUALITY")))
+  log.attempt("HOELDER", () => sthm(@realanalysis.thm("HOELDER")))
   log.attempt("RPOW_MINUS1_QUOTIENT_LT", () => {
-    sthm(@realanalysis.rpow_minus1_quotient_lt())
+    sthm(@realanalysis.thm("RPOW_MINUS1_QUOTIENT_LT"))
   })
   log.attempt("RPOW_MINUS1_QUOTIENT_LE", () => {
-    sthm(@realanalysis.rpow_minus1_quotient_le())
+    sthm(@realanalysis.thm("RPOW_MINUS1_QUOTIENT_LE"))
   })
   log.attempt("REAL_EXP_LIMIT_RPOW_LT", () => {
-    sthm(@realanalysis.real_exp_limit_rpow_lt())
+    sthm(@realanalysis.thm("REAL_EXP_LIMIT_RPOW_LT"))
   })
   log.attempt("REAL_EXP_LIMIT_RPOW_LE", () => {
-    sthm(@realanalysis.real_exp_limit_rpow_le())
+    sthm(@realanalysis.thm("REAL_EXP_LIMIT_RPOW_LE"))
   })
-  log.attempt("REAL_LE_X_SINH", () => sthm(@realanalysis.real_le_x_sinh()))
-  log.attempt("REAL_LE_ABS_SINH", () => sthm(@realanalysis.real_le_abs_sinh()))
-  log.attempt("log_convex_on", () => sthm(@realanalysis.log_convex_on()))
+  log.attempt("REAL_LE_X_SINH", () => sthm(@realanalysis.thm("REAL_LE_X_SINH")))
+  log.attempt("REAL_LE_ABS_SINH", () => sthm(@realanalysis.thm("REAL_LE_ABS_SINH")))
+  log.attempt("log_convex_on", () => sthm(@realanalysis.thm("log_convex_on")))
   log.attempt("LOG_CONVEX_ON_EMPTY", () => {
-    sthm(@realanalysis.log_convex_on_empty())
+    sthm(@realanalysis.thm("LOG_CONVEX_ON_EMPTY"))
   })
   log.attempt("LOG_CONVEX_ON_SUBSET", () => {
-    sthm(@realanalysis.log_convex_on_subset())
+    sthm(@realanalysis.thm("LOG_CONVEX_ON_SUBSET"))
   })
-  log.attempt("LOG_CONVEX_ON_EQ", () => sthm(@realanalysis.log_convex_on_eq()))
+  log.attempt("LOG_CONVEX_ON_EQ", () => sthm(@realanalysis.thm("LOG_CONVEX_ON_EQ")))
   log.attempt("LOG_CONVEX_IMP_POS", () => {
-    sthm(@realanalysis.log_convex_imp_pos())
+    sthm(@realanalysis.thm("LOG_CONVEX_IMP_POS"))
   })
   log.attempt("LOG_CONVEX_ON_CONVEX", () => {
-    sthm(@realanalysis.log_convex_on_convex())
+    sthm(@realanalysis.thm("LOG_CONVEX_ON_CONVEX"))
   })
-  log.attempt("LOG_CONVEX_ON", () => sthm(@realanalysis.log_convex_on_v1()))
+  log.attempt("LOG_CONVEX_ON", () => sthm(@realanalysis.thm("LOG_CONVEX_ON")))
   log.attempt("LOG_CONVEX_IMP_CONVEX", () => {
-    sthm(@realanalysis.log_convex_imp_convex())
+    sthm(@realanalysis.thm("LOG_CONVEX_IMP_CONVEX"))
   })
-  log.attempt("LOG_CONVEX_ADD", () => sthm(@realanalysis.log_convex_add()))
-  log.attempt("LOG_CONVEX_MUL", () => sthm(@realanalysis.log_convex_mul()))
+  log.attempt("LOG_CONVEX_ADD", () => sthm(@realanalysis.thm("LOG_CONVEX_ADD")))
+  log.attempt("LOG_CONVEX_MUL", () => sthm(@realanalysis.thm("LOG_CONVEX_MUL")))
   log.attempt("MIDPOINT_LOG_CONVEX", () => {
-    sthm(@realanalysis.midpoint_log_convex())
+    sthm(@realanalysis.thm("MIDPOINT_LOG_CONVEX"))
   })
-  log.attempt("LOG_CONVEX_CONST", () => sthm(@realanalysis.log_convex_const()))
+  log.attempt("LOG_CONVEX_CONST", () => sthm(@realanalysis.thm("LOG_CONVEX_CONST")))
   log.attempt("LOG_CONVEX_ON_SING", () => {
-    sthm(@realanalysis.log_convex_on_sing())
+    sthm(@realanalysis.thm("LOG_CONVEX_ON_SING"))
   })
   log.attempt("LOG_CONVEX_PRODUCT", () => {
-    sthm(@realanalysis.log_convex_product())
+    sthm(@realanalysis.thm("LOG_CONVEX_PRODUCT"))
   })
   log.attempt("real_log_convex_on", () => {
-    sthm(@realanalysis.real_log_convex_on())
+    sthm(@realanalysis.thm("real_log_convex_on"))
   })
   log.attempt("REAL_LOG_CONVEX_ON_EMPTY", () => {
-    sthm(@realanalysis.real_log_convex_on_empty())
+    sthm(@realanalysis.thm("REAL_LOG_CONVEX_ON_EMPTY"))
   })
   log.attempt("REAL_LOG_CONVEX_ON_SUBSET", () => {
-    sthm(@realanalysis.real_log_convex_on_subset())
+    sthm(@realanalysis.thm("REAL_LOG_CONVEX_ON_SUBSET"))
   })
   log.attempt("REAL_LOG_CONVEX_LOG_CONVEX", () => {
-    sthm(@realanalysis.real_log_convex_log_convex())
+    sthm(@realanalysis.thm("REAL_LOG_CONVEX_LOG_CONVEX"))
   })
   log.attempt("REAL_LOG_CONVEX_ON_EQ", () => {
-    sthm(@realanalysis.real_log_convex_on_eq())
+    sthm(@realanalysis.thm("REAL_LOG_CONVEX_ON_EQ"))
   })
   log.attempt("REAL_LOG_CONVEX_ON_SING", () => {
-    sthm(@realanalysis.real_log_convex_on_sing())
+    sthm(@realanalysis.thm("REAL_LOG_CONVEX_ON_SING"))
   })
   log.attempt("REAL_LOG_CONVEX_IMP_POS", () => {
-    sthm(@realanalysis.real_log_convex_imp_pos())
+    sthm(@realanalysis.thm("REAL_LOG_CONVEX_IMP_POS"))
   })
   log.attempt("REAL_LOG_CONVEX_ON_CONVEX", () => {
-    sthm(@realanalysis.real_log_convex_on_convex())
+    sthm(@realanalysis.thm("REAL_LOG_CONVEX_ON_CONVEX"))
   })
   log.attempt("REAL_LOG_CONVEX_ON", () => {
-    sthm(@realanalysis.real_log_convex_on_v1())
+    sthm(@realanalysis.thm("REAL_LOG_CONVEX_ON"))
   })
   log.attempt("REAL_LOG_CONVEX_IMP_CONVEX", () => {
-    sthm(@realanalysis.real_log_convex_imp_convex())
+    sthm(@realanalysis.thm("REAL_LOG_CONVEX_IMP_CONVEX"))
   })
   log.attempt("REAL_LOG_CONVEX_ADD", () => {
-    sthm(@realanalysis.real_log_convex_add())
+    sthm(@realanalysis.thm("REAL_LOG_CONVEX_ADD"))
   })
   log.attempt("REAL_LOG_CONVEX_MUL", () => {
-    sthm(@realanalysis.real_log_convex_mul())
+    sthm(@realanalysis.thm("REAL_LOG_CONVEX_MUL"))
   })
   log.attempt("MIDPOINT_REAL_LOG_CONVEX", () => {
-    sthm(@realanalysis.midpoint_real_log_convex())
+    sthm(@realanalysis.thm("MIDPOINT_REAL_LOG_CONVEX"))
   })
   log.attempt("REAL_LOG_CONVEX_CONST", () => {
-    sthm(@realanalysis.real_log_convex_const())
+    sthm(@realanalysis.thm("REAL_LOG_CONVEX_CONST"))
   })
   log.attempt("REAL_LOG_CONVEX_PRODUCT", () => {
-    sthm(@realanalysis.real_log_convex_product())
+    sthm(@realanalysis.thm("REAL_LOG_CONVEX_PRODUCT"))
   })
   log.attempt("REAL_LOG_CONVEX_RPOW_RIGHT", () => {
-    sthm(@realanalysis.real_log_convex_rpow_right())
+    sthm(@realanalysis.thm("REAL_LOG_CONVEX_RPOW_RIGHT"))
   })
   log.attempt("REAL_LOG_CONVEX_LIM", () => {
-    sthm(@realanalysis.real_log_convex_lim())
+    sthm(@realanalysis.thm("REAL_LOG_CONVEX_LIM"))
   })
-  log.attempt("has_real_integral", () => sthm(@realanalysis.has_real_integral()))
+  log.attempt("has_real_integral", () => sthm(@realanalysis.thm("has_real_integral")))
   log.attempt("real_integrable_on", () => {
-    sthm(@realanalysis.real_integrable_on())
+    sthm(@realanalysis.thm("real_integrable_on"))
   })
-  log.attempt("real_integral", () => sthm(@realanalysis.real_integral()))
-  log.attempt("real_negligible", () => sthm(@realanalysis.real_negligible()))
+  log.attempt("real_integral", () => sthm(@realanalysis.thm("real_integral")))
+  log.attempt("real_negligible", () => sthm(@realanalysis.thm("real_negligible")))
   log.attempt("absolutely_real_integrable_on", () => {
-    sthm(@realanalysis.absolutely_real_integrable_on())
+    sthm(@realanalysis.thm("absolutely_real_integrable_on"))
   })
-  log.attempt("has_real_measure", () => sthm(@realanalysis.has_real_measure()))
-  log.attempt("real_measurable", () => sthm(@realanalysis.real_measurable()))
-  log.attempt("real_measure", () => sthm(@realanalysis.real_measure()))
+  log.attempt("has_real_measure", () => sthm(@realanalysis.thm("has_real_measure")))
+  log.attempt("real_measurable", () => sthm(@realanalysis.thm("real_measurable")))
+  log.attempt("real_measure", () => sthm(@realanalysis.thm("real_measure")))
   log.attempt("HAS_REAL_INTEGRAL", () => {
-    sthm(@realanalysis.has_real_integral_v1())
+    sthm(@realanalysis.thm("HAS_REAL_INTEGRAL"))
   })
   log.attempt("REAL_INTEGRABLE_INTEGRAL", () => {
-    sthm(@realanalysis.real_integrable_integral())
+    sthm(@realanalysis.thm("REAL_INTEGRABLE_INTEGRAL"))
   })
   log.attempt("HAS_REAL_INTEGRAL_INTEGRABLE", () => {
-    sthm(@realanalysis.has_real_integral_integrable())
+    sthm(@realanalysis.thm("HAS_REAL_INTEGRAL_INTEGRABLE"))
   })
   log.attempt("HAS_REAL_INTEGRAL_INTEGRAL", () => {
-    sthm(@realanalysis.has_real_integral_integral())
+    sthm(@realanalysis.thm("HAS_REAL_INTEGRAL_INTEGRAL"))
   })
   log.attempt("HAS_REAL_INTEGRAL_UNIQUE", () => {
-    sthm(@realanalysis.has_real_integral_unique())
+    sthm(@realanalysis.thm("HAS_REAL_INTEGRAL_UNIQUE"))
   })
   log.attempt("REAL_INTEGRAL_UNIQUE", () => {
-    sthm(@realanalysis.real_integral_unique())
+    sthm(@realanalysis.thm("REAL_INTEGRAL_UNIQUE"))
   })
   log.attempt("HAS_REAL_INTEGRAL_INTEGRABLE_INTEGRAL", () => {
-    sthm(@realanalysis.has_real_integral_integrable_integral())
+    sthm(@realanalysis.thm("HAS_REAL_INTEGRAL_INTEGRABLE_INTEGRAL"))
   })
   log.attempt("REAL_INTEGRAL_EQ_HAS_INTEGRAL", () => {
-    sthm(@realanalysis.real_integral_eq_has_integral())
+    sthm(@realanalysis.thm("REAL_INTEGRAL_EQ_HAS_INTEGRAL"))
   })
   log.attempt("REAL_INTEGRABLE_ON", () => {
-    sthm(@realanalysis.real_integrable_on_v1())
+    sthm(@realanalysis.thm("REAL_INTEGRABLE_ON"))
   })
   log.attempt("ABSOLUTELY_REAL_INTEGRABLE_ON", () => {
-    sthm(@realanalysis.absolutely_real_integrable_on_v1())
+    sthm(@realanalysis.thm("ABSOLUTELY_REAL_INTEGRABLE_ON"))
   })
-  log.attempt("REAL_INTEGRAL", () => sthm(@realanalysis.real_integral_v1()))
+  log.attempt("REAL_INTEGRAL", () => sthm(@realanalysis.thm("REAL_INTEGRAL")))
   log.attempt("HAS_REAL_INTEGRAL_ALT", () => {
-    sthm(@realanalysis.has_real_integral_alt())
+    sthm(@realanalysis.thm("HAS_REAL_INTEGRAL_ALT"))
   })
   log.attempt("HAS_REAL_INTEGRAL_IS_0", () => {
-    sthm(@realanalysis.has_real_integral_is_0())
+    sthm(@realanalysis.thm("HAS_REAL_INTEGRAL_IS_0"))
   })
   log.attempt("HAS_REAL_INTEGRAL_0", () => {
-    sthm(@realanalysis.has_real_integral_0())
+    sthm(@realanalysis.thm("HAS_REAL_INTEGRAL_0"))
   })
   log.attempt("HAS_REAL_INTEGRAL_0_EQ", () => {
-    sthm(@realanalysis.has_real_integral_0_eq())
+    sthm(@realanalysis.thm("HAS_REAL_INTEGRAL_0_EQ"))
   })
   log.attempt("HAS_REAL_INTEGRAL_LINEAR", () => {
-    sthm(@realanalysis.has_real_integral_linear())
+    sthm(@realanalysis.thm("HAS_REAL_INTEGRAL_LINEAR"))
   })
   log.attempt("HAS_REAL_INTEGRAL_LMUL", () => {
-    sthm(@realanalysis.has_real_integral_lmul())
+    sthm(@realanalysis.thm("HAS_REAL_INTEGRAL_LMUL"))
   })
   log.attempt("HAS_REAL_INTEGRAL_RMUL", () => {
-    sthm(@realanalysis.has_real_integral_rmul())
+    sthm(@realanalysis.thm("HAS_REAL_INTEGRAL_RMUL"))
   })
   log.attempt("HAS_REAL_INTEGRAL_NEG", () => {
-    sthm(@realanalysis.has_real_integral_neg())
+    sthm(@realanalysis.thm("HAS_REAL_INTEGRAL_NEG"))
   })
   log.attempt("HAS_REAL_INTEGRAL_ADD", () => {
-    sthm(@realanalysis.has_real_integral_add())
+    sthm(@realanalysis.thm("HAS_REAL_INTEGRAL_ADD"))
   })
   log.attempt("HAS_REAL_INTEGRAL_SUB", () => {
-    sthm(@realanalysis.has_real_integral_sub())
+    sthm(@realanalysis.thm("HAS_REAL_INTEGRAL_SUB"))
   })
-  log.attempt("REAL_INTEGRAL_0", () => sthm(@realanalysis.real_integral_0()))
-  log.attempt("REAL_INTEGRAL_ADD", () => sthm(@realanalysis.real_integral_add()))
+  log.attempt("REAL_INTEGRAL_0", () => sthm(@realanalysis.thm("REAL_INTEGRAL_0")))
+  log.attempt("REAL_INTEGRAL_ADD", () => sthm(@realanalysis.thm("REAL_INTEGRAL_ADD")))
   log.attempt("REAL_INTEGRAL_LMUL", () => {
-    sthm(@realanalysis.real_integral_lmul())
+    sthm(@realanalysis.thm("REAL_INTEGRAL_LMUL"))
   })
   log.attempt("REAL_INTEGRAL_RMUL", () => {
-    sthm(@realanalysis.real_integral_rmul())
+    sthm(@realanalysis.thm("REAL_INTEGRAL_RMUL"))
   })
-  log.attempt("REAL_INTEGRAL_NEG", () => sthm(@realanalysis.real_integral_neg()))
-  log.attempt("REAL_INTEGRAL_SUB", () => sthm(@realanalysis.real_integral_sub()))
-  log.attempt("REAL_INTEGRABLE_0", () => sthm(@realanalysis.real_integrable_0()))
+  log.attempt("REAL_INTEGRAL_NEG", () => sthm(@realanalysis.thm("REAL_INTEGRAL_NEG")))
+  log.attempt("REAL_INTEGRAL_SUB", () => sthm(@realanalysis.thm("REAL_INTEGRAL_SUB")))
+  log.attempt("REAL_INTEGRABLE_0", () => sthm(@realanalysis.thm("REAL_INTEGRABLE_0")))
   log.attempt("REAL_INTEGRABLE_ADD", () => {
-    sthm(@realanalysis.real_integrable_add())
+    sthm(@realanalysis.thm("REAL_INTEGRABLE_ADD"))
   })
   log.attempt("REAL_INTEGRABLE_LMUL", () => {
-    sthm(@realanalysis.real_integrable_lmul())
+    sthm(@realanalysis.thm("REAL_INTEGRABLE_LMUL"))
   })
   log.attempt("REAL_INTEGRABLE_RMUL", () => {
-    sthm(@realanalysis.real_integrable_rmul())
+    sthm(@realanalysis.thm("REAL_INTEGRABLE_RMUL"))
   })
   log.attempt("REAL_INTEGRABLE_LMUL_EQ", () => {
-    sthm(@realanalysis.real_integrable_lmul_eq())
+    sthm(@realanalysis.thm("REAL_INTEGRABLE_LMUL_EQ"))
   })
   log.attempt("REAL_INTEGRABLE_RMUL_EQ", () => {
-    sthm(@realanalysis.real_integrable_rmul_eq())
+    sthm(@realanalysis.thm("REAL_INTEGRABLE_RMUL_EQ"))
   })
   log.attempt("REAL_INTEGRABLE_NEG", () => {
-    sthm(@realanalysis.real_integrable_neg())
+    sthm(@realanalysis.thm("REAL_INTEGRABLE_NEG"))
   })
   log.attempt("REAL_INTEGRABLE_NEG_EQ", () => {
-    sthm(@realanalysis.real_integrable_neg_eq())
+    sthm(@realanalysis.thm("REAL_INTEGRABLE_NEG_EQ"))
   })
   log.attempt("REAL_INTEGRABLE_SUB", () => {
-    sthm(@realanalysis.real_integrable_sub())
+    sthm(@realanalysis.thm("REAL_INTEGRABLE_SUB"))
   })
   log.attempt("REAL_INTEGRABLE_LINEAR", () => {
-    sthm(@realanalysis.real_integrable_linear())
+    sthm(@realanalysis.thm("REAL_INTEGRABLE_LINEAR"))
   })
   log.attempt("REAL_INTEGRAL_LINEAR", () => {
-    sthm(@realanalysis.real_integral_linear())
+    sthm(@realanalysis.thm("REAL_INTEGRAL_LINEAR"))
   })
   log.attempt("HAS_REAL_INTEGRAL_SUM", () => {
-    sthm(@realanalysis.has_real_integral_sum())
+    sthm(@realanalysis.thm("HAS_REAL_INTEGRAL_SUM"))
   })
-  log.attempt("REAL_INTEGRAL_SUM", () => sthm(@realanalysis.real_integral_sum()))
+  log.attempt("REAL_INTEGRAL_SUM", () => sthm(@realanalysis.thm("REAL_INTEGRAL_SUM")))
   log.attempt("REAL_INTEGRABLE_SUM", () => {
-    sthm(@realanalysis.real_integrable_sum())
+    sthm(@realanalysis.thm("REAL_INTEGRABLE_SUM"))
   })
   log.attempt("HAS_REAL_INTEGRAL_EQ", () => {
-    sthm(@realanalysis.has_real_integral_eq())
+    sthm(@realanalysis.thm("HAS_REAL_INTEGRAL_EQ"))
   })
   log.attempt("REAL_INTEGRABLE_EQ", () => {
-    sthm(@realanalysis.real_integrable_eq())
+    sthm(@realanalysis.thm("REAL_INTEGRABLE_EQ"))
   })
   log.attempt("HAS_REAL_INTEGRAL_EQ_EQ", () => {
-    sthm(@realanalysis.has_real_integral_eq_eq())
+    sthm(@realanalysis.thm("HAS_REAL_INTEGRAL_EQ_EQ"))
   })
   log.attempt("HAS_REAL_INTEGRAL_NULL", () => {
-    sthm(@realanalysis.has_real_integral_null())
+    sthm(@realanalysis.thm("HAS_REAL_INTEGRAL_NULL"))
   })
   log.attempt("HAS_REAL_INTEGRAL_NULL_EQ", () => {
-    sthm(@realanalysis.has_real_integral_null_eq())
+    sthm(@realanalysis.thm("HAS_REAL_INTEGRAL_NULL_EQ"))
   })
   log.attempt("REAL_INTEGRAL_NULL", () => {
-    sthm(@realanalysis.real_integral_null())
+    sthm(@realanalysis.thm("REAL_INTEGRAL_NULL"))
   })
   log.attempt("REAL_INTEGRABLE_ON_NULL", () => {
-    sthm(@realanalysis.real_integrable_on_null())
+    sthm(@realanalysis.thm("REAL_INTEGRABLE_ON_NULL"))
   })
   log.attempt("HAS_REAL_INTEGRAL_EMPTY", () => {
-    sthm(@realanalysis.has_real_integral_empty())
+    sthm(@realanalysis.thm("HAS_REAL_INTEGRAL_EMPTY"))
   })
   log.attempt("HAS_REAL_INTEGRAL_EMPTY_EQ", () => {
-    sthm(@realanalysis.has_real_integral_empty_eq())
+    sthm(@realanalysis.thm("HAS_REAL_INTEGRAL_EMPTY_EQ"))
   })
   log.attempt("REAL_INTEGRABLE_ON_EMPTY", () => {
-    sthm(@realanalysis.real_integrable_on_empty())
+    sthm(@realanalysis.thm("REAL_INTEGRABLE_ON_EMPTY"))
   })
   log.attempt("REAL_INTEGRAL_EMPTY", () => {
-    sthm(@realanalysis.real_integral_empty())
+    sthm(@realanalysis.thm("REAL_INTEGRAL_EMPTY"))
   })
   log.attempt("HAS_REAL_INTEGRAL_REFL", () => {
-    sthm(@realanalysis.has_real_integral_refl())
+    sthm(@realanalysis.thm("HAS_REAL_INTEGRAL_REFL"))
   })
   log.attempt("REAL_INTEGRABLE_ON_REFL", () => {
-    sthm(@realanalysis.real_integrable_on_refl())
+    sthm(@realanalysis.thm("REAL_INTEGRABLE_ON_REFL"))
   })
   log.attempt("REAL_INTEGRAL_REFL", () => {
-    sthm(@realanalysis.real_integral_refl())
+    sthm(@realanalysis.thm("REAL_INTEGRAL_REFL"))
   })
   log.attempt("HAS_REAL_INTEGRAL_CONST", () => {
-    sthm(@realanalysis.has_real_integral_const())
+    sthm(@realanalysis.thm("HAS_REAL_INTEGRAL_CONST"))
   })
   log.attempt("REAL_INTEGRABLE_CONST", () => {
-    sthm(@realanalysis.real_integrable_const())
+    sthm(@realanalysis.thm("REAL_INTEGRABLE_CONST"))
   })
   log.attempt("REAL_INTEGRAL_CONST", () => {
-    sthm(@realanalysis.real_integral_const())
+    sthm(@realanalysis.thm("REAL_INTEGRAL_CONST"))
   })
   log.attempt("HAS_REAL_INTEGRAL_BOUND", () => {
-    sthm(@realanalysis.has_real_integral_bound())
+    sthm(@realanalysis.thm("HAS_REAL_INTEGRAL_BOUND"))
   })
   log.attempt("HAS_REAL_INTEGRAL_LE", () => {
-    sthm(@realanalysis.has_real_integral_le())
+    sthm(@realanalysis.thm("HAS_REAL_INTEGRAL_LE"))
   })
-  log.attempt("REAL_INTEGRAL_LE", () => sthm(@realanalysis.real_integral_le()))
+  log.attempt("REAL_INTEGRAL_LE", () => sthm(@realanalysis.thm("REAL_INTEGRAL_LE")))
   log.attempt("HAS_REAL_INTEGRAL_POS", () => {
-    sthm(@realanalysis.has_real_integral_pos())
+    sthm(@realanalysis.thm("HAS_REAL_INTEGRAL_POS"))
   })
-  log.attempt("REAL_INTEGRAL_POS", () => sthm(@realanalysis.real_integral_pos()))
+  log.attempt("REAL_INTEGRAL_POS", () => sthm(@realanalysis.thm("REAL_INTEGRAL_POS")))
   log.attempt("HAS_REAL_INTEGRAL_ISNEG", () => {
-    sthm(@realanalysis.has_real_integral_isneg())
+    sthm(@realanalysis.thm("HAS_REAL_INTEGRAL_ISNEG"))
   })
   log.attempt("HAS_REAL_INTEGRAL_LBOUND", () => {
-    sthm(@realanalysis.has_real_integral_lbound())
+    sthm(@realanalysis.thm("HAS_REAL_INTEGRAL_LBOUND"))
   })
   log.attempt("HAS_REAL_INTEGRAL_UBOUND", () => {
-    sthm(@realanalysis.has_real_integral_ubound())
+    sthm(@realanalysis.thm("HAS_REAL_INTEGRAL_UBOUND"))
   })
   log.attempt("REAL_INTEGRAL_LBOUND", () => {
-    sthm(@realanalysis.real_integral_lbound())
+    sthm(@realanalysis.thm("REAL_INTEGRAL_LBOUND"))
   })
   log.attempt("REAL_INTEGRAL_UBOUND", () => {
-    sthm(@realanalysis.real_integral_ubound())
+    sthm(@realanalysis.thm("REAL_INTEGRAL_UBOUND"))
   })
   log.attempt("REAL_INTEGRABLE_UNIFORM_LIMIT", () => {
-    sthm(@realanalysis.real_integrable_uniform_limit())
+    sthm(@realanalysis.thm("REAL_INTEGRABLE_UNIFORM_LIMIT"))
   })
   log.attempt("HAS_REAL_INTEGRAL_NEGLIGIBLE", () => {
-    sthm(@realanalysis.has_real_integral_negligible())
+    sthm(@realanalysis.thm("HAS_REAL_INTEGRAL_NEGLIGIBLE"))
   })
   log.attempt("HAS_REAL_INTEGRAL_SPIKE", () => {
-    sthm(@realanalysis.has_real_integral_spike())
+    sthm(@realanalysis.thm("HAS_REAL_INTEGRAL_SPIKE"))
   })
   log.attempt("HAS_REAL_INTEGRAL_SPIKE_EQ", () => {
-    sthm(@realanalysis.has_real_integral_spike_eq())
+    sthm(@realanalysis.thm("HAS_REAL_INTEGRAL_SPIKE_EQ"))
   })
   log.attempt("REAL_INTEGRABLE_SPIKE", () => {
-    sthm(@realanalysis.real_integrable_spike())
+    sthm(@realanalysis.thm("REAL_INTEGRABLE_SPIKE"))
   })
   log.attempt("REAL_INTEGRABLE_SPIKE_EQ", () => {
-    sthm(@realanalysis.real_integrable_spike_eq())
+    sthm(@realanalysis.thm("REAL_INTEGRABLE_SPIKE_EQ"))
   })
   log.attempt("REAL_INTEGRAL_SPIKE", () => {
-    sthm(@realanalysis.real_integral_spike())
+    sthm(@realanalysis.thm("REAL_INTEGRAL_SPIKE"))
   })
   log.attempt("REAL_NEGLIGIBLE_SUBSET", () => {
-    sthm(@realanalysis.real_negligible_subset())
+    sthm(@realanalysis.thm("REAL_NEGLIGIBLE_SUBSET"))
   })
   log.attempt("REAL_NEGLIGIBLE_DIFF", () => {
-    sthm(@realanalysis.real_negligible_diff())
+    sthm(@realanalysis.thm("REAL_NEGLIGIBLE_DIFF"))
   })
   log.attempt("REAL_NEGLIGIBLE_INTER", () => {
-    sthm(@realanalysis.real_negligible_inter())
+    sthm(@realanalysis.thm("REAL_NEGLIGIBLE_INTER"))
   })
   log.attempt("REAL_NEGLIGIBLE_UNION", () => {
-    sthm(@realanalysis.real_negligible_union())
+    sthm(@realanalysis.thm("REAL_NEGLIGIBLE_UNION"))
   })
   log.attempt("REAL_NEGLIGIBLE_UNION_EQ", () => {
-    sthm(@realanalysis.real_negligible_union_eq())
+    sthm(@realanalysis.thm("REAL_NEGLIGIBLE_UNION_EQ"))
   })
   log.attempt("REAL_NEGLIGIBLE_SING", () => {
-    sthm(@realanalysis.real_negligible_sing())
+    sthm(@realanalysis.thm("REAL_NEGLIGIBLE_SING"))
   })
   log.attempt("REAL_NEGLIGIBLE_INSERT", () => {
-    sthm(@realanalysis.real_negligible_insert())
+    sthm(@realanalysis.thm("REAL_NEGLIGIBLE_INSERT"))
   })
   log.attempt("REAL_NEGLIGIBLE_EMPTY", () => {
-    sthm(@realanalysis.real_negligible_empty())
+    sthm(@realanalysis.thm("REAL_NEGLIGIBLE_EMPTY"))
   })
   log.attempt("REAL_NEGLIGIBLE_FINITE", () => {
-    sthm(@realanalysis.real_negligible_finite())
+    sthm(@realanalysis.thm("REAL_NEGLIGIBLE_FINITE"))
   })
   log.attempt("REAL_NEGLIGIBLE_UNIONS", () => {
-    sthm(@realanalysis.real_negligible_unions())
+    sthm(@realanalysis.thm("REAL_NEGLIGIBLE_UNIONS"))
   })
   log.attempt("REAL_OPEN_NOT_REAL_NEGLIGIBLE", () => {
-    sthm(@realanalysis.real_open_not_real_negligible())
+    sthm(@realanalysis.thm("REAL_OPEN_NOT_REAL_NEGLIGIBLE"))
   })
   log.attempt("HAS_REAL_INTEGRAL_SPIKE_FINITE", () => {
-    sthm(@realanalysis.has_real_integral_spike_finite())
+    sthm(@realanalysis.thm("HAS_REAL_INTEGRAL_SPIKE_FINITE"))
   })
   log.attempt("HAS_REAL_INTEGRAL_SPIKE_FINITE_EQ", () => {
-    sthm(@realanalysis.has_real_integral_spike_finite_eq())
+    sthm(@realanalysis.thm("HAS_REAL_INTEGRAL_SPIKE_FINITE_EQ"))
   })
   log.attempt("REAL_INTEGRABLE_SPIKE_FINITE", () => {
-    sthm(@realanalysis.real_integrable_spike_finite())
+    sthm(@realanalysis.thm("REAL_INTEGRABLE_SPIKE_FINITE"))
   })
   log.attempt("REAL_NEGLIGIBLE_FRONTIER_INTERVAL", () => {
-    sthm(@realanalysis.real_negligible_frontier_interval())
+    sthm(@realanalysis.thm("REAL_NEGLIGIBLE_FRONTIER_INTERVAL"))
   })
   log.attempt("HAS_REAL_INTEGRAL_SPIKE_INTERIOR", () => {
-    sthm(@realanalysis.has_real_integral_spike_interior())
+    sthm(@realanalysis.thm("HAS_REAL_INTEGRAL_SPIKE_INTERIOR"))
   })
   log.attempt("HAS_REAL_INTEGRAL_SPIKE_INTERIOR_EQ", () => {
-    sthm(@realanalysis.has_real_integral_spike_interior_eq())
+    sthm(@realanalysis.thm("HAS_REAL_INTEGRAL_SPIKE_INTERIOR_EQ"))
   })
   log.attempt("REAL_INTEGRABLE_SPIKE_INTERIOR", () => {
-    sthm(@realanalysis.real_integrable_spike_interior())
+    sthm(@realanalysis.thm("REAL_INTEGRABLE_SPIKE_INTERIOR"))
   })
-  log.attempt("REAL_INTEGRAL_EQ", () => sthm(@realanalysis.real_integral_eq()))
+  log.attempt("REAL_INTEGRAL_EQ", () => sthm(@realanalysis.thm("REAL_INTEGRAL_EQ")))
   log.attempt("REAL_INTEGRAL_EQ_0", () => {
-    sthm(@realanalysis.real_integral_eq_0())
+    sthm(@realanalysis.thm("REAL_INTEGRAL_EQ_0"))
   })
   log.attempt("REAL_INTEGRABLE_CONTINUOUS", () => {
-    sthm(@realanalysis.real_integrable_continuous())
+    sthm(@realanalysis.thm("REAL_INTEGRABLE_CONTINUOUS"))
   })
   log.attempt("REAL_FUNDAMENTAL_THEOREM_OF_CALCULUS", () => {
-    sthm(@realanalysis.real_fundamental_theorem_of_calculus())
+    sthm(@realanalysis.thm("REAL_FUNDAMENTAL_THEOREM_OF_CALCULUS"))
   })
   log.attempt("REAL_INTEGRABLE_SUBINTERVAL", () => {
-    sthm(@realanalysis.real_integrable_subinterval())
+    sthm(@realanalysis.thm("REAL_INTEGRABLE_SUBINTERVAL"))
   })
   log.attempt("HAS_REAL_INTEGRAL_COMBINE", () => {
-    sthm(@realanalysis.has_real_integral_combine())
+    sthm(@realanalysis.thm("HAS_REAL_INTEGRAL_COMBINE"))
   })
   log.attempt("REAL_INTEGRAL_COMBINE", () => {
-    sthm(@realanalysis.real_integral_combine())
+    sthm(@realanalysis.thm("REAL_INTEGRAL_COMBINE"))
   })
   log.attempt("REAL_INTEGRABLE_COMBINE", () => {
-    sthm(@realanalysis.real_integrable_combine())
+    sthm(@realanalysis.thm("REAL_INTEGRABLE_COMBINE"))
   })
   log.attempt("REAL_INTEGRABLE_ON_LITTLE_SUBINTERVALS", () => {
-    sthm(@realanalysis.real_integrable_on_little_subintervals())
+    sthm(@realanalysis.thm("REAL_INTEGRABLE_ON_LITTLE_SUBINTERVALS"))
   })
   log.attempt("REAL_INTEGRAL_HAS_REAL_DERIVATIVE_POINTWISE", () => {
-    sthm(@realanalysis.real_integral_has_real_derivative_pointwise())
+    sthm(@realanalysis.thm("REAL_INTEGRAL_HAS_REAL_DERIVATIVE_POINTWISE"))
   })
   log.attempt("REAL_INTEGRAL_HAS_REAL_DERIVATIVE", () => {
-    sthm(@realanalysis.real_integral_has_real_derivative())
+    sthm(@realanalysis.thm("REAL_INTEGRAL_HAS_REAL_DERIVATIVE"))
   })
   log.attempt("REAL_ANTIDERIVATIVE_CONTINUOUS", () => {
-    sthm(@realanalysis.real_antiderivative_continuous())
+    sthm(@realanalysis.thm("REAL_ANTIDERIVATIVE_CONTINUOUS"))
   })
   log.attempt("REAL_ANTIDERIVATIVE_INTEGRAL_CONTINUOUS", () => {
-    sthm(@realanalysis.real_antiderivative_integral_continuous())
+    sthm(@realanalysis.thm("REAL_ANTIDERIVATIVE_INTEGRAL_CONTINUOUS"))
   })
   log.attempt("HAS_REAL_INTEGRAL_AFFINITY", () => {
-    sthm(@realanalysis.has_real_integral_affinity())
+    sthm(@realanalysis.thm("HAS_REAL_INTEGRAL_AFFINITY"))
   })
   log.attempt("REAL_INTEGRABLE_AFFINITY", () => {
-    sthm(@realanalysis.real_integrable_affinity())
+    sthm(@realanalysis.thm("REAL_INTEGRABLE_AFFINITY"))
   })
   log.attempt("HAS_REAL_INTEGRAL_STRETCH", () => {
-    sthm(@realanalysis.has_real_integral_stretch())
+    sthm(@realanalysis.thm("HAS_REAL_INTEGRAL_STRETCH"))
   })
   log.attempt("REAL_INTEGRABLE_STRETCH", () => {
-    sthm(@realanalysis.real_integrable_stretch())
+    sthm(@realanalysis.thm("REAL_INTEGRABLE_STRETCH"))
   })
   log.attempt("HAS_REAL_INTEGRAL_REFLECT_LEMMA", () => {
-    sthm(@realanalysis.has_real_integral_reflect_lemma())
+    sthm(@realanalysis.thm("HAS_REAL_INTEGRAL_REFLECT_LEMMA"))
   })
   log.attempt("HAS_REAL_INTEGRAL_REFLECT", () => {
-    sthm(@realanalysis.has_real_integral_reflect())
+    sthm(@realanalysis.thm("HAS_REAL_INTEGRAL_REFLECT"))
   })
   log.attempt("REAL_INTEGRABLE_REFLECT", () => {
-    sthm(@realanalysis.real_integrable_reflect())
+    sthm(@realanalysis.thm("REAL_INTEGRABLE_REFLECT"))
   })
   log.attempt("REAL_INTEGRAL_REFLECT", () => {
-    sthm(@realanalysis.real_integral_reflect())
+    sthm(@realanalysis.thm("REAL_INTEGRAL_REFLECT"))
   })
   log.attempt("HAS_REAL_INTEGRAL_REFLECT_GEN", () => {
-    sthm(@realanalysis.has_real_integral_reflect_gen())
+    sthm(@realanalysis.thm("HAS_REAL_INTEGRAL_REFLECT_GEN"))
   })
   log.attempt("REAL_INTEGRABLE_REFLECT_GEN", () => {
-    sthm(@realanalysis.real_integrable_reflect_gen())
+    sthm(@realanalysis.thm("REAL_INTEGRABLE_REFLECT_GEN"))
   })
   log.attempt("REAL_INTEGRAL_REFLECT_GEN", () => {
-    sthm(@realanalysis.real_integral_reflect_gen())
+    sthm(@realanalysis.thm("REAL_INTEGRAL_REFLECT_GEN"))
   })
   log.attempt("REAL_FUNDAMENTAL_THEOREM_OF_CALCULUS_INTERIOR", () => {
-    sthm(@realanalysis.real_fundamental_theorem_of_calculus_interior())
+    sthm(@realanalysis.thm("REAL_FUNDAMENTAL_THEOREM_OF_CALCULUS_INTERIOR"))
   })
   log.attempt("REAL_FUNDAMENTAL_THEOREM_OF_CALCULUS_INTERIOR_STRONG", () => {
-    sthm(@realanalysis.real_fundamental_theorem_of_calculus_interior_strong())
+    sthm(@realanalysis.thm("REAL_FUNDAMENTAL_THEOREM_OF_CALCULUS_INTERIOR_STRONG"))
   })
   log.attempt("REAL_FUNDAMENTAL_THEOREM_OF_CALCULUS_STRONG", () => {
-    sthm(@realanalysis.real_fundamental_theorem_of_calculus_strong())
+    sthm(@realanalysis.thm("REAL_FUNDAMENTAL_THEOREM_OF_CALCULUS_STRONG"))
   })
   log.attempt("REAL_INDEFINITE_INTEGRAL_CONTINUOUS_RIGHT", () => {
-    sthm(@realanalysis.real_indefinite_integral_continuous_right())
+    sthm(@realanalysis.thm("REAL_INDEFINITE_INTEGRAL_CONTINUOUS_RIGHT"))
   })
   log.attempt("REAL_INDEFINITE_INTEGRAL_CONTINUOUS_LEFT", () => {
-    sthm(@realanalysis.real_indefinite_integral_continuous_left())
+    sthm(@realanalysis.thm("REAL_INDEFINITE_INTEGRAL_CONTINUOUS_LEFT"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_ZERO_UNIQUE_STRONG_INTERVAL", () => {
-    sthm(@realanalysis.has_real_derivative_zero_unique_strong_interval())
+    sthm(@realanalysis.thm("HAS_REAL_DERIVATIVE_ZERO_UNIQUE_STRONG_INTERVAL"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_ZERO_UNIQUE_STRONG_CONVEX", () => {
-    sthm(@realanalysis.has_real_derivative_zero_unique_strong_convex())
+    sthm(@realanalysis.thm("HAS_REAL_DERIVATIVE_ZERO_UNIQUE_STRONG_CONVEX"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_INDEFINITE_INTEGRAL", () => {
-    sthm(@realanalysis.has_real_derivative_indefinite_integral())
+    sthm(@realanalysis.thm("HAS_REAL_DERIVATIVE_INDEFINITE_INTEGRAL"))
   })
   log.attempt("REAL_ABSOLUTE_INTEGRAL_IMP_AE_DERIVATIVE", () => {
-    sthm(@realanalysis.real_absolute_integral_imp_ae_derivative())
+    sthm(@realanalysis.thm("REAL_ABSOLUTE_INTEGRAL_IMP_AE_DERIVATIVE"))
   })
   log.attempt("HAS_REAL_INTEGRAL_RESTRICT", () => {
-    sthm(@realanalysis.has_real_integral_restrict())
+    sthm(@realanalysis.thm("HAS_REAL_INTEGRAL_RESTRICT"))
   })
   log.attempt("HAS_REAL_INTEGRAL_RESTRICT_UNIV", () => {
-    sthm(@realanalysis.has_real_integral_restrict_univ())
+    sthm(@realanalysis.thm("HAS_REAL_INTEGRAL_RESTRICT_UNIV"))
   })
   log.attempt("HAS_REAL_INTEGRAL_SPIKE_SET_EQ", () => {
-    sthm(@realanalysis.has_real_integral_spike_set_eq())
+    sthm(@realanalysis.thm("HAS_REAL_INTEGRAL_SPIKE_SET_EQ"))
   })
   log.attempt("HAS_REAL_INTEGRAL_SPIKE_SET", () => {
-    sthm(@realanalysis.has_real_integral_spike_set())
+    sthm(@realanalysis.thm("HAS_REAL_INTEGRAL_SPIKE_SET"))
   })
   log.attempt("REAL_INTEGRABLE_SPIKE_SET", () => {
-    sthm(@realanalysis.real_integrable_spike_set())
+    sthm(@realanalysis.thm("REAL_INTEGRABLE_SPIKE_SET"))
   })
   log.attempt("REAL_INTEGRABLE_SPIKE_SET_EQ", () => {
-    sthm(@realanalysis.real_integrable_spike_set_eq())
+    sthm(@realanalysis.thm("REAL_INTEGRABLE_SPIKE_SET_EQ"))
   })
   log.attempt("REAL_INTEGRAL_SPIKE_SET", () => {
-    sthm(@realanalysis.real_integral_spike_set())
+    sthm(@realanalysis.thm("REAL_INTEGRAL_SPIKE_SET"))
   })
   log.attempt("HAS_REAL_INTEGRAL_OPEN_INTERVAL", () => {
-    sthm(@realanalysis.has_real_integral_open_interval())
+    sthm(@realanalysis.thm("HAS_REAL_INTEGRAL_OPEN_INTERVAL"))
   })
   log.attempt("REAL_INTEGRABLE_ON_OPEN_INTERVAL", () => {
-    sthm(@realanalysis.real_integrable_on_open_interval())
+    sthm(@realanalysis.thm("REAL_INTEGRABLE_ON_OPEN_INTERVAL"))
   })
   log.attempt("REAL_INTEGRAL_OPEN_INTERVAL", () => {
-    sthm(@realanalysis.real_integral_open_interval())
+    sthm(@realanalysis.thm("REAL_INTEGRAL_OPEN_INTERVAL"))
   })
   log.attempt("HAS_REAL_INTEGRAL_ON_SUPERSET", () => {
-    sthm(@realanalysis.has_real_integral_on_superset())
+    sthm(@realanalysis.thm("HAS_REAL_INTEGRAL_ON_SUPERSET"))
   })
   log.attempt("REAL_INTEGRABLE_ON_SUPERSET", () => {
-    sthm(@realanalysis.real_integrable_on_superset())
+    sthm(@realanalysis.thm("REAL_INTEGRABLE_ON_SUPERSET"))
   })
   log.attempt("REAL_INTEGRABLE_RESTRICT_UNIV", () => {
-    sthm(@realanalysis.real_integrable_restrict_univ())
+    sthm(@realanalysis.thm("REAL_INTEGRABLE_RESTRICT_UNIV"))
   })
   log.attempt("REAL_INTEGRAL_RESTRICT_UNIV", () => {
-    sthm(@realanalysis.real_integral_restrict_univ())
+    sthm(@realanalysis.thm("REAL_INTEGRAL_RESTRICT_UNIV"))
   })
   log.attempt("REAL_INTEGRAL_RESTRICT", () => {
-    sthm(@realanalysis.real_integral_restrict())
+    sthm(@realanalysis.thm("REAL_INTEGRAL_RESTRICT"))
   })
   log.attempt("HAS_REAL_INTEGRAL_RESTRICT_INTER", () => {
-    sthm(@realanalysis.has_real_integral_restrict_inter())
+    sthm(@realanalysis.thm("HAS_REAL_INTEGRAL_RESTRICT_INTER"))
   })
   log.attempt("REAL_INTEGRAL_RESTRICT_INTER", () => {
-    sthm(@realanalysis.real_integral_restrict_inter())
+    sthm(@realanalysis.thm("REAL_INTEGRAL_RESTRICT_INTER"))
   })
   log.attempt("REAL_INTEGRABLE_RESTRICT_INTER", () => {
-    sthm(@realanalysis.real_integrable_restrict_inter())
+    sthm(@realanalysis.thm("REAL_INTEGRABLE_RESTRICT_INTER"))
   })
   log.attempt("REAL_NEGLIGIBLE_ON_INTERVALS", () => {
-    sthm(@realanalysis.real_negligible_on_intervals())
+    sthm(@realanalysis.thm("REAL_NEGLIGIBLE_ON_INTERVALS"))
   })
   log.attempt("HAS_REAL_INTEGRAL_SUBSET_LE", () => {
-    sthm(@realanalysis.has_real_integral_subset_le())
+    sthm(@realanalysis.thm("HAS_REAL_INTEGRAL_SUBSET_LE"))
   })
   log.attempt("REAL_INTEGRAL_SUBSET_LE", () => {
-    sthm(@realanalysis.real_integral_subset_le())
+    sthm(@realanalysis.thm("REAL_INTEGRAL_SUBSET_LE"))
   })
   log.attempt("REAL_INTEGRABLE_ON_SUBINTERVAL", () => {
-    sthm(@realanalysis.real_integrable_on_subinterval())
+    sthm(@realanalysis.thm("REAL_INTEGRABLE_ON_SUBINTERVAL"))
   })
   log.attempt("REAL_INTEGRABLE_ON_SUBINTERVAL_GEN", () => {
-    sthm(@realanalysis.real_integrable_on_subinterval_gen())
+    sthm(@realanalysis.thm("REAL_INTEGRABLE_ON_SUBINTERVAL_GEN"))
   })
   log.attempt("REAL_INTEGRABLE_STRADDLE", () => {
-    sthm(@realanalysis.real_integrable_straddle())
+    sthm(@realanalysis.thm("REAL_INTEGRABLE_STRADDLE"))
   })
   log.attempt("HAS_REAL_INTEGRAL_STRADDLE_NULL", () => {
-    sthm(@realanalysis.has_real_integral_straddle_null())
+    sthm(@realanalysis.thm("HAS_REAL_INTEGRAL_STRADDLE_NULL"))
   })
   log.attempt("HAS_REAL_INTEGRAL_UNION", () => {
-    sthm(@realanalysis.has_real_integral_union())
+    sthm(@realanalysis.thm("HAS_REAL_INTEGRAL_UNION"))
   })
   log.attempt("HAS_REAL_INTEGRAL_UNIONS", () => {
-    sthm(@realanalysis.has_real_integral_unions())
+    sthm(@realanalysis.thm("HAS_REAL_INTEGRAL_UNIONS"))
   })
   log.attempt("REAL_INDEFINITE_INTEGRAL_CONTINUOUS", () => {
-    sthm(@realanalysis.real_indefinite_integral_continuous())
+    sthm(@realanalysis.thm("REAL_INDEFINITE_INTEGRAL_CONTINUOUS"))
   })
   log.attempt("REAL_MONOTONE_CONVERGENCE_INCREASING", () => {
-    sthm(@realanalysis.real_monotone_convergence_increasing())
+    sthm(@realanalysis.thm("REAL_MONOTONE_CONVERGENCE_INCREASING"))
   })
   log.attempt("REAL_MONOTONE_CONVERGENCE_DECREASING", () => {
-    sthm(@realanalysis.real_monotone_convergence_decreasing())
+    sthm(@realanalysis.thm("REAL_MONOTONE_CONVERGENCE_DECREASING"))
   })
   log.attempt("REAL_BEPPO_LEVI_INCREASING", () => {
-    sthm(@realanalysis.real_beppo_levi_increasing())
+    sthm(@realanalysis.thm("REAL_BEPPO_LEVI_INCREASING"))
   })
   log.attempt("REAL_BEPPO_LEVI_DECREASING", () => {
-    sthm(@realanalysis.real_beppo_levi_decreasing())
+    sthm(@realanalysis.thm("REAL_BEPPO_LEVI_DECREASING"))
   })
   log.attempt("REAL_BEPPO_LEVI_MONOTONE_CONVERGENCE_INCREASING", () => {
-    sthm(@realanalysis.real_beppo_levi_monotone_convergence_increasing())
+    sthm(@realanalysis.thm("REAL_BEPPO_LEVI_MONOTONE_CONVERGENCE_INCREASING"))
   })
   log.attempt("REAL_BEPPO_LEVI_MONOTONE_CONVERGENCE_DECREASING", () => {
-    sthm(@realanalysis.real_beppo_levi_monotone_convergence_decreasing())
+    sthm(@realanalysis.thm("REAL_BEPPO_LEVI_MONOTONE_CONVERGENCE_DECREASING"))
   })
   log.attempt("REAL_INTEGRAL_ABS_BOUND_INTEGRAL", () => {
-    sthm(@realanalysis.real_integral_abs_bound_integral())
+    sthm(@realanalysis.thm("REAL_INTEGRAL_ABS_BOUND_INTEGRAL"))
   })
   log.attempt("ABSOLUTELY_REAL_INTEGRABLE_LE", () => {
-    sthm(@realanalysis.absolutely_real_integrable_le())
+    sthm(@realanalysis.thm("ABSOLUTELY_REAL_INTEGRABLE_LE"))
   })
   log.attempt("ABSOLUTELY_REAL_INTEGRABLE_ON_EMPTY", () => {
-    sthm(@realanalysis.absolutely_real_integrable_on_empty())
+    sthm(@realanalysis.thm("ABSOLUTELY_REAL_INTEGRABLE_ON_EMPTY"))
   })
   log.attempt("ABSOLUTELY_REAL_INTEGRABLE_0", () => {
-    sthm(@realanalysis.absolutely_real_integrable_0())
+    sthm(@realanalysis.thm("ABSOLUTELY_REAL_INTEGRABLE_0"))
   })
   log.attempt("ABSOLUTELY_REAL_INTEGRABLE_CONST", () => {
-    sthm(@realanalysis.absolutely_real_integrable_const())
+    sthm(@realanalysis.thm("ABSOLUTELY_REAL_INTEGRABLE_CONST"))
   })
   log.attempt("ABSOLUTELY_REAL_INTEGRABLE_LMUL", () => {
-    sthm(@realanalysis.absolutely_real_integrable_lmul())
+    sthm(@realanalysis.thm("ABSOLUTELY_REAL_INTEGRABLE_LMUL"))
   })
   log.attempt("ABSOLUTELY_REAL_INTEGRABLE_RMUL", () => {
-    sthm(@realanalysis.absolutely_real_integrable_rmul())
+    sthm(@realanalysis.thm("ABSOLUTELY_REAL_INTEGRABLE_RMUL"))
   })
   log.attempt("ABSOLUTELY_REAL_INTEGRABLE_NEG", () => {
-    sthm(@realanalysis.absolutely_real_integrable_neg())
+    sthm(@realanalysis.thm("ABSOLUTELY_REAL_INTEGRABLE_NEG"))
   })
   log.attempt("ABSOLUTELY_REAL_INTEGRABLE_ABS", () => {
-    sthm(@realanalysis.absolutely_real_integrable_abs())
+    sthm(@realanalysis.thm("ABSOLUTELY_REAL_INTEGRABLE_ABS"))
   })
   log.attempt("ABSOLUTELY_REAL_INTEGRABLE_ON_SUBINTERVAL", () => {
-    sthm(@realanalysis.absolutely_real_integrable_on_subinterval())
+    sthm(@realanalysis.thm("ABSOLUTELY_REAL_INTEGRABLE_ON_SUBINTERVAL"))
   })
   log.attempt("ABSOLUTELY_REAL_INTEGRABLE_RESTRICT_UNIV", () => {
-    sthm(@realanalysis.absolutely_real_integrable_restrict_univ())
+    sthm(@realanalysis.thm("ABSOLUTELY_REAL_INTEGRABLE_RESTRICT_UNIV"))
   })
   log.attempt("ABSOLUTELY_REAL_INTEGRABLE_ADD", () => {
-    sthm(@realanalysis.absolutely_real_integrable_add())
+    sthm(@realanalysis.thm("ABSOLUTELY_REAL_INTEGRABLE_ADD"))
   })
   log.attempt("ABSOLUTELY_REAL_INTEGRABLE_SUB", () => {
-    sthm(@realanalysis.absolutely_real_integrable_sub())
+    sthm(@realanalysis.thm("ABSOLUTELY_REAL_INTEGRABLE_SUB"))
   })
   log.attempt("ABSOLUTELY_REAL_INTEGRABLE_LINEAR", () => {
-    sthm(@realanalysis.absolutely_real_integrable_linear())
+    sthm(@realanalysis.thm("ABSOLUTELY_REAL_INTEGRABLE_LINEAR"))
   })
   log.attempt("ABSOLUTELY_REAL_INTEGRABLE_SUM", () => {
-    sthm(@realanalysis.absolutely_real_integrable_sum())
+    sthm(@realanalysis.thm("ABSOLUTELY_REAL_INTEGRABLE_SUM"))
   })
   log.attempt("ABSOLUTELY_REAL_INTEGRABLE_MAX", () => {
-    sthm(@realanalysis.absolutely_real_integrable_max())
+    sthm(@realanalysis.thm("ABSOLUTELY_REAL_INTEGRABLE_MAX"))
   })
   log.attempt("ABSOLUTELY_REAL_INTEGRABLE_MIN", () => {
-    sthm(@realanalysis.absolutely_real_integrable_min())
+    sthm(@realanalysis.thm("ABSOLUTELY_REAL_INTEGRABLE_MIN"))
   })
   log.attempt("ABSOLUTELY_REAL_INTEGRABLE_IMP_INTEGRABLE", () => {
-    sthm(@realanalysis.absolutely_real_integrable_imp_integrable())
+    sthm(@realanalysis.thm("ABSOLUTELY_REAL_INTEGRABLE_IMP_INTEGRABLE"))
   })
   log.attempt("ABSOLUTELY_REAL_INTEGRABLE_CONTINUOUS", () => {
-    sthm(@realanalysis.absolutely_real_integrable_continuous())
+    sthm(@realanalysis.thm("ABSOLUTELY_REAL_INTEGRABLE_CONTINUOUS"))
   })
   log.attempt("NONNEGATIVE_ABSOLUTELY_REAL_INTEGRABLE", () => {
-    sthm(@realanalysis.nonnegative_absolutely_real_integrable())
+    sthm(@realanalysis.thm("NONNEGATIVE_ABSOLUTELY_REAL_INTEGRABLE"))
   })
   log.attempt("ABSOLUTELY_REAL_INTEGRABLE_INTEGRABLE_BOUND", () => {
-    sthm(@realanalysis.absolutely_real_integrable_integrable_bound())
+    sthm(@realanalysis.thm("ABSOLUTELY_REAL_INTEGRABLE_INTEGRABLE_BOUND"))
   })
   log.attempt("ABSOLUTELY_REAL_INTEGRABLE_ABSOLUTELY_REAL_INTEGRABLE_BOUND", () => {
     sthm(
-      @realanalysis.absolutely_real_integrable_absolutely_real_integrable_bound(),
+      @realanalysis.thm("ABSOLUTELY_REAL_INTEGRABLE_ABSOLUTELY_REAL_INTEGRABLE_BOUND"),
     )
   })
   log.attempt("ABSOLUTELY_REAL_INTEGRABLE_ABSOLUTELY_REAL_INTEGRABLE_UBOUND", () => {
     sthm(
-      @realanalysis.absolutely_real_integrable_absolutely_real_integrable_ubound(),
+      @realanalysis.thm("ABSOLUTELY_REAL_INTEGRABLE_ABSOLUTELY_REAL_INTEGRABLE_UBOUND"),
     )
   })
   log.attempt("ABSOLUTELY_REAL_INTEGRABLE_ABSOLUTELY_REAL_INTEGRABLE_LBOUND", () => {
     sthm(
-      @realanalysis.absolutely_real_integrable_absolutely_real_integrable_lbound(),
+      @realanalysis.thm("ABSOLUTELY_REAL_INTEGRABLE_ABSOLUTELY_REAL_INTEGRABLE_LBOUND"),
     )
   })
   log.attempt("ABSOLUTELY_REAL_INTEGRABLE_INF", () => {
-    sthm(@realanalysis.absolutely_real_integrable_inf())
+    sthm(@realanalysis.thm("ABSOLUTELY_REAL_INTEGRABLE_INF"))
   })
   log.attempt("ABSOLUTELY_REAL_INTEGRABLE_SUP", () => {
-    sthm(@realanalysis.absolutely_real_integrable_sup())
+    sthm(@realanalysis.thm("ABSOLUTELY_REAL_INTEGRABLE_SUP"))
   })
   log.attempt("REAL_DOMINATED_CONVERGENCE", () => {
-    sthm(@realanalysis.real_dominated_convergence())
+    sthm(@realanalysis.thm("REAL_DOMINATED_CONVERGENCE"))
   })
   log.attempt("HAS_REAL_MEASURE_HAS_MEASURE", () => {
-    sthm(@realanalysis.has_real_measure_has_measure())
+    sthm(@realanalysis.thm("HAS_REAL_MEASURE_HAS_MEASURE"))
   })
   log.attempt("REAL_MEASURABLE_MEASURABLE", () => {
-    sthm(@realanalysis.real_measurable_measurable())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_MEASURABLE"))
   })
   log.attempt("REAL_MEASURE_MEASURE", () => {
-    sthm(@realanalysis.real_measure_measure())
+    sthm(@realanalysis.thm("REAL_MEASURE_MEASURE"))
   })
   log.attempt("HAS_REAL_MEASURE_MEASURE", () => {
-    sthm(@realanalysis.has_real_measure_measure())
+    sthm(@realanalysis.thm("HAS_REAL_MEASURE_MEASURE"))
   })
   log.attempt("HAS_REAL_MEASURE_UNIQUE", () => {
-    sthm(@realanalysis.has_real_measure_unique())
+    sthm(@realanalysis.thm("HAS_REAL_MEASURE_UNIQUE"))
   })
   log.attempt("REAL_MEASURE_UNIQUE", () => {
-    sthm(@realanalysis.real_measure_unique())
+    sthm(@realanalysis.thm("REAL_MEASURE_UNIQUE"))
   })
   log.attempt("HAS_REAL_MEASURE_REAL_MEASURABLE_REAL_MEASURE", () => {
-    sthm(@realanalysis.has_real_measure_real_measurable_real_measure())
+    sthm(@realanalysis.thm("HAS_REAL_MEASURE_REAL_MEASURABLE_REAL_MEASURE"))
   })
   log.attempt("HAS_REAL_MEASURE_IMP_REAL_MEASURABLE", () => {
-    sthm(@realanalysis.has_real_measure_imp_real_measurable())
+    sthm(@realanalysis.thm("HAS_REAL_MEASURE_IMP_REAL_MEASURABLE"))
   })
   log.attempt("HAS_REAL_MEASURE", () => {
-    sthm(@realanalysis.has_real_measure_v1())
+    sthm(@realanalysis.thm("HAS_REAL_MEASURE"))
   })
-  log.attempt("REAL_MEASURABLE", () => sthm(@realanalysis.real_measurable_v1()))
+  log.attempt("REAL_MEASURABLE", () => sthm(@realanalysis.thm("REAL_MEASURABLE")))
   log.attempt("REAL_MEASURABLE_REAL_INTEGRABLE", () => {
-    sthm(@realanalysis.real_measurable_real_integrable())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_REAL_INTEGRABLE"))
   })
   log.attempt("REAL_MEASURE_REAL_INTEGRAL", () => {
-    sthm(@realanalysis.real_measure_real_integral())
+    sthm(@realanalysis.thm("REAL_MEASURE_REAL_INTEGRAL"))
   })
   log.attempt("REAL_MEASURE_REAL_INTEGRAL_UNIV", () => {
-    sthm(@realanalysis.real_measure_real_integral_univ())
+    sthm(@realanalysis.thm("REAL_MEASURE_REAL_INTEGRAL_UNIV"))
   })
   log.attempt("REAL_INTEGRAL_REAL_MEASURE", () => {
-    sthm(@realanalysis.real_integral_real_measure())
+    sthm(@realanalysis.thm("REAL_INTEGRAL_REAL_MEASURE"))
   })
   log.attempt("REAL_INTEGRAL_REAL_MEASURE_UNIV", () => {
-    sthm(@realanalysis.real_integral_real_measure_univ())
+    sthm(@realanalysis.thm("REAL_INTEGRAL_REAL_MEASURE_UNIV"))
   })
   log.attempt("HAS_REAL_MEASURE_REAL_INTERVAL", () => {
-    sthm(@realanalysis.has_real_measure_real_interval())
+    sthm(@realanalysis.thm("HAS_REAL_MEASURE_REAL_INTERVAL"))
   })
   log.attempt("REAL_MEASURABLE_REAL_INTERVAL", () => {
-    sthm(@realanalysis.real_measurable_real_interval())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_REAL_INTERVAL"))
   })
   log.attempt("REAL_MEASURE_REAL_INTERVAL", () => {
-    sthm(@realanalysis.real_measure_real_interval())
+    sthm(@realanalysis.thm("REAL_MEASURE_REAL_INTERVAL"))
   })
   log.attempt("REAL_MEASURABLE_REAL_SEGMENT", () => {
-    sthm(@realanalysis.real_measurable_real_segment())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_REAL_SEGMENT"))
   })
   log.attempt("REAL_MEASURE_REAL_SEGMENT", () => {
-    sthm(@realanalysis.real_measure_real_segment())
+    sthm(@realanalysis.thm("REAL_MEASURE_REAL_SEGMENT"))
   })
   log.attempt("REAL_MEASURABLE_INTER", () => {
-    sthm(@realanalysis.real_measurable_inter())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_INTER"))
   })
   log.attempt("REAL_MEASURABLE_UNION", () => {
-    sthm(@realanalysis.real_measurable_union())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_UNION"))
   })
   log.attempt("HAS_REAL_MEASURE_DISJOINT_UNION", () => {
-    sthm(@realanalysis.has_real_measure_disjoint_union())
+    sthm(@realanalysis.thm("HAS_REAL_MEASURE_DISJOINT_UNION"))
   })
   log.attempt("REAL_MEASURE_DISJOINT_UNION", () => {
-    sthm(@realanalysis.real_measure_disjoint_union())
+    sthm(@realanalysis.thm("REAL_MEASURE_DISJOINT_UNION"))
   })
   log.attempt("HAS_REAL_MEASURE_POS_LE", () => {
-    sthm(@realanalysis.has_real_measure_pos_le())
+    sthm(@realanalysis.thm("HAS_REAL_MEASURE_POS_LE"))
   })
   log.attempt("REAL_MEASURE_POS_LE", () => {
-    sthm(@realanalysis.real_measure_pos_le())
+    sthm(@realanalysis.thm("REAL_MEASURE_POS_LE"))
   })
   log.attempt("HAS_REAL_MEASURE_SUBSET", () => {
-    sthm(@realanalysis.has_real_measure_subset())
+    sthm(@realanalysis.thm("HAS_REAL_MEASURE_SUBSET"))
   })
   log.attempt("REAL_MEASURE_SUBSET", () => {
-    sthm(@realanalysis.real_measure_subset())
+    sthm(@realanalysis.thm("REAL_MEASURE_SUBSET"))
   })
   log.attempt("HAS_REAL_MEASURE_0", () => {
-    sthm(@realanalysis.has_real_measure_0())
+    sthm(@realanalysis.thm("HAS_REAL_MEASURE_0"))
   })
-  log.attempt("REAL_MEASURE_EQ_0", () => sthm(@realanalysis.real_measure_eq_0()))
+  log.attempt("REAL_MEASURE_EQ_0", () => sthm(@realanalysis.thm("REAL_MEASURE_EQ_0")))
   log.attempt("HAS_REAL_MEASURE_EMPTY", () => {
-    sthm(@realanalysis.has_real_measure_empty())
+    sthm(@realanalysis.thm("HAS_REAL_MEASURE_EMPTY"))
   })
   log.attempt("REAL_MEASURE_EMPTY", () => {
-    sthm(@realanalysis.real_measure_empty())
+    sthm(@realanalysis.thm("REAL_MEASURE_EMPTY"))
   })
   log.attempt("REAL_MEASURABLE_EMPTY", () => {
-    sthm(@realanalysis.real_measurable_empty())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_EMPTY"))
   })
   log.attempt("REAL_MEASURABLE_REAL_MEASURE_EQ_0", () => {
-    sthm(@realanalysis.real_measurable_real_measure_eq_0())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_REAL_MEASURE_EQ_0"))
   })
   log.attempt("REAL_MEASURABLE_REAL_MEASURE_POS_LT", () => {
-    sthm(@realanalysis.real_measurable_real_measure_pos_lt())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_REAL_MEASURE_POS_LT"))
   })
   log.attempt("REAL_NEGLIGIBLE_REAL_INTERVAL", () => {
-    sthm(@realanalysis.real_negligible_real_interval())
+    sthm(@realanalysis.thm("REAL_NEGLIGIBLE_REAL_INTERVAL"))
   })
   log.attempt("REAL_MEASURABLE_UNIONS", () => {
-    sthm(@realanalysis.real_measurable_unions())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_UNIONS"))
   })
   log.attempt("HAS_REAL_MEASURE_DIFF_SUBSET", () => {
-    sthm(@realanalysis.has_real_measure_diff_subset())
+    sthm(@realanalysis.thm("HAS_REAL_MEASURE_DIFF_SUBSET"))
   })
   log.attempt("REAL_MEASURABLE_DIFF", () => {
-    sthm(@realanalysis.real_measurable_diff())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_DIFF"))
   })
   log.attempt("REAL_MEASURE_DIFF_SUBSET", () => {
-    sthm(@realanalysis.real_measure_diff_subset())
+    sthm(@realanalysis.thm("REAL_MEASURE_DIFF_SUBSET"))
   })
   log.attempt("HAS_REAL_MEASURE_UNION_REAL_NEGLIGIBLE", () => {
-    sthm(@realanalysis.has_real_measure_union_real_negligible())
+    sthm(@realanalysis.thm("HAS_REAL_MEASURE_UNION_REAL_NEGLIGIBLE"))
   })
   log.attempt("HAS_REAL_MEASURE_DIFF_REAL_NEGLIGIBLE", () => {
-    sthm(@realanalysis.has_real_measure_diff_real_negligible())
+    sthm(@realanalysis.thm("HAS_REAL_MEASURE_DIFF_REAL_NEGLIGIBLE"))
   })
   log.attempt("HAS_REAL_MEASURE_UNION_REAL_NEGLIGIBLE_EQ", () => {
-    sthm(@realanalysis.has_real_measure_union_real_negligible_eq())
+    sthm(@realanalysis.thm("HAS_REAL_MEASURE_UNION_REAL_NEGLIGIBLE_EQ"))
   })
   log.attempt("HAS_REAL_MEASURE_DIFF_REAL_NEGLIGIBLE_EQ", () => {
-    sthm(@realanalysis.has_real_measure_diff_real_negligible_eq())
+    sthm(@realanalysis.thm("HAS_REAL_MEASURE_DIFF_REAL_NEGLIGIBLE_EQ"))
   })
   log.attempt("HAS_REAL_MEASURE_ALMOST", () => {
-    sthm(@realanalysis.has_real_measure_almost())
+    sthm(@realanalysis.thm("HAS_REAL_MEASURE_ALMOST"))
   })
   log.attempt("HAS_REAL_MEASURE_ALMOST_EQ", () => {
-    sthm(@realanalysis.has_real_measure_almost_eq())
+    sthm(@realanalysis.thm("HAS_REAL_MEASURE_ALMOST_EQ"))
   })
   log.attempt("REAL_MEASURABLE_ALMOST", () => {
-    sthm(@realanalysis.real_measurable_almost())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_ALMOST"))
   })
   log.attempt("HAS_REAL_MEASURE_REAL_NEGLIGIBLE_UNION", () => {
-    sthm(@realanalysis.has_real_measure_real_negligible_union())
+    sthm(@realanalysis.thm("HAS_REAL_MEASURE_REAL_NEGLIGIBLE_UNION"))
   })
   log.attempt("REAL_MEASURE_REAL_NEGLIGIBLE_UNION", () => {
-    sthm(@realanalysis.real_measure_real_negligible_union())
+    sthm(@realanalysis.thm("REAL_MEASURE_REAL_NEGLIGIBLE_UNION"))
   })
   log.attempt("HAS_REAL_MEASURE_REAL_NEGLIGIBLE_SYMDIFF", () => {
-    sthm(@realanalysis.has_real_measure_real_negligible_symdiff())
+    sthm(@realanalysis.thm("HAS_REAL_MEASURE_REAL_NEGLIGIBLE_SYMDIFF"))
   })
   log.attempt("REAL_MEASURABLE_REAL_NEGLIGIBLE_SYMDIFF", () => {
-    sthm(@realanalysis.real_measurable_real_negligible_symdiff())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_REAL_NEGLIGIBLE_SYMDIFF"))
   })
   log.attempt("REAL_MEASURE_REAL_NEGLIGIBLE_SYMDIFF", () => {
-    sthm(@realanalysis.real_measure_real_negligible_symdiff())
+    sthm(@realanalysis.thm("REAL_MEASURE_REAL_NEGLIGIBLE_SYMDIFF"))
   })
   log.attempt("HAS_REAL_MEASURE_REAL_NEGLIGIBLE_UNIONS", () => {
-    sthm(@realanalysis.has_real_measure_real_negligible_unions())
+    sthm(@realanalysis.thm("HAS_REAL_MEASURE_REAL_NEGLIGIBLE_UNIONS"))
   })
   log.attempt("REAL_MEASURE_REAL_NEGLIGIBLE_UNIONS", () => {
-    sthm(@realanalysis.real_measure_real_negligible_unions())
+    sthm(@realanalysis.thm("REAL_MEASURE_REAL_NEGLIGIBLE_UNIONS"))
   })
   log.attempt("HAS_REAL_MEASURE_DISJOINT_UNIONS", () => {
-    sthm(@realanalysis.has_real_measure_disjoint_unions())
+    sthm(@realanalysis.thm("HAS_REAL_MEASURE_DISJOINT_UNIONS"))
   })
   log.attempt("REAL_MEASURE_DISJOINT_UNIONS", () => {
-    sthm(@realanalysis.real_measure_disjoint_unions())
+    sthm(@realanalysis.thm("REAL_MEASURE_DISJOINT_UNIONS"))
   })
   log.attempt("HAS_REAL_MEASURE_REAL_NEGLIGIBLE_UNIONS_IMAGE", () => {
-    sthm(@realanalysis.has_real_measure_real_negligible_unions_image())
+    sthm(@realanalysis.thm("HAS_REAL_MEASURE_REAL_NEGLIGIBLE_UNIONS_IMAGE"))
   })
   log.attempt("REAL_MEASURE_REAL_NEGLIGIBLE_UNIONS_IMAGE", () => {
-    sthm(@realanalysis.real_measure_real_negligible_unions_image())
+    sthm(@realanalysis.thm("REAL_MEASURE_REAL_NEGLIGIBLE_UNIONS_IMAGE"))
   })
   log.attempt("HAS_REAL_MEASURE_DISJOINT_UNIONS_IMAGE", () => {
-    sthm(@realanalysis.has_real_measure_disjoint_unions_image())
+    sthm(@realanalysis.thm("HAS_REAL_MEASURE_DISJOINT_UNIONS_IMAGE"))
   })
   log.attempt("REAL_MEASURE_DISJOINT_UNIONS_IMAGE", () => {
-    sthm(@realanalysis.real_measure_disjoint_unions_image())
+    sthm(@realanalysis.thm("REAL_MEASURE_DISJOINT_UNIONS_IMAGE"))
   })
   log.attempt("HAS_REAL_MEASURE_REAL_NEGLIGIBLE_UNIONS_IMAGE_STRONG", () => {
-    sthm(@realanalysis.has_real_measure_real_negligible_unions_image_strong())
+    sthm(@realanalysis.thm("HAS_REAL_MEASURE_REAL_NEGLIGIBLE_UNIONS_IMAGE_STRONG"))
   })
   log.attempt("REAL_MEASURE_REAL_NEGLIGIBLE_UNIONS_IMAGE_STRONG", () => {
-    sthm(@realanalysis.real_measure_real_negligible_unions_image_strong())
+    sthm(@realanalysis.thm("REAL_MEASURE_REAL_NEGLIGIBLE_UNIONS_IMAGE_STRONG"))
   })
   log.attempt("HAS_REAL_MEASURE_DISJOINT_UNIONS_IMAGE_STRONG", () => {
-    sthm(@realanalysis.has_real_measure_disjoint_unions_image_strong())
+    sthm(@realanalysis.thm("HAS_REAL_MEASURE_DISJOINT_UNIONS_IMAGE_STRONG"))
   })
   log.attempt("REAL_MEASURE_DISJOINT_UNIONS_IMAGE_STRONG", () => {
-    sthm(@realanalysis.real_measure_disjoint_unions_image_strong())
+    sthm(@realanalysis.thm("REAL_MEASURE_DISJOINT_UNIONS_IMAGE_STRONG"))
   })
   log.attempt("REAL_MEASURE_UNION", () => {
-    sthm(@realanalysis.real_measure_union())
+    sthm(@realanalysis.thm("REAL_MEASURE_UNION"))
   })
   log.attempt("REAL_MEASURE_UNION_LE", () => {
-    sthm(@realanalysis.real_measure_union_le())
+    sthm(@realanalysis.thm("REAL_MEASURE_UNION_LE"))
   })
   log.attempt("REAL_MEASURE_UNIONS_LE", () => {
-    sthm(@realanalysis.real_measure_unions_le())
+    sthm(@realanalysis.thm("REAL_MEASURE_UNIONS_LE"))
   })
   log.attempt("REAL_MEASURE_UNIONS_LE_IMAGE", () => {
-    sthm(@realanalysis.real_measure_unions_le_image())
+    sthm(@realanalysis.thm("REAL_MEASURE_UNIONS_LE_IMAGE"))
   })
   log.attempt("REAL_NEGLIGIBLE_OUTER", () => {
-    sthm(@realanalysis.real_negligible_outer())
+    sthm(@realanalysis.thm("REAL_NEGLIGIBLE_OUTER"))
   })
   log.attempt("REAL_NEGLIGIBLE_OUTER_LE", () => {
-    sthm(@realanalysis.real_negligible_outer_le())
+    sthm(@realanalysis.thm("REAL_NEGLIGIBLE_OUTER_LE"))
   })
   log.attempt("REAL_MEASURABLE_INNER_OUTER", () => {
-    sthm(@realanalysis.real_measurable_inner_outer())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_INNER_OUTER"))
   })
   log.attempt("HAS_REAL_MEASURE_INNER_OUTER", () => {
-    sthm(@realanalysis.has_real_measure_inner_outer())
+    sthm(@realanalysis.thm("HAS_REAL_MEASURE_INNER_OUTER"))
   })
   log.attempt("HAS_REAL_MEASURE_INNER_OUTER_LE", () => {
-    sthm(@realanalysis.has_real_measure_inner_outer_le())
+    sthm(@realanalysis.thm("HAS_REAL_MEASURE_INNER_OUTER_LE"))
   })
   log.attempt("HAS_REAL_MEASURE_AFFINITY", () => {
-    sthm(@realanalysis.has_real_measure_affinity())
+    sthm(@realanalysis.thm("HAS_REAL_MEASURE_AFFINITY"))
   })
   log.attempt("HAS_REAL_MEASURE_SCALING", () => {
-    sthm(@realanalysis.has_real_measure_scaling())
+    sthm(@realanalysis.thm("HAS_REAL_MEASURE_SCALING"))
   })
   log.attempt("HAS_REAL_MEASURE_TRANSLATION", () => {
-    sthm(@realanalysis.has_real_measure_translation())
+    sthm(@realanalysis.thm("HAS_REAL_MEASURE_TRANSLATION"))
   })
   log.attempt("REAL_NEGLIGIBLE_TRANSLATION", () => {
-    sthm(@realanalysis.real_negligible_translation())
+    sthm(@realanalysis.thm("REAL_NEGLIGIBLE_TRANSLATION"))
   })
   log.attempt("HAS_REAL_MEASURE_TRANSLATION_EQ", () => {
-    sthm(@realanalysis.has_real_measure_translation_eq())
+    sthm(@realanalysis.thm("HAS_REAL_MEASURE_TRANSLATION_EQ"))
   })
   log.attempt("REAL_NEGLIGIBLE_TRANSLATION_REV", () => {
-    sthm(@realanalysis.real_negligible_translation_rev())
+    sthm(@realanalysis.thm("REAL_NEGLIGIBLE_TRANSLATION_REV"))
   })
   log.attempt("REAL_NEGLIGIBLE_TRANSLATION_EQ", () => {
-    sthm(@realanalysis.real_negligible_translation_eq())
+    sthm(@realanalysis.thm("REAL_NEGLIGIBLE_TRANSLATION_EQ"))
   })
   log.attempt("REAL_MEASURABLE_TRANSLATION", () => {
-    sthm(@realanalysis.real_measurable_translation())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_TRANSLATION"))
   })
   log.attempt("REAL_MEASURE_TRANSLATION", () => {
-    sthm(@realanalysis.real_measure_translation())
+    sthm(@realanalysis.thm("REAL_MEASURE_TRANSLATION"))
   })
   log.attempt("HAS_REAL_MEASURE_SCALING_EQ", () => {
-    sthm(@realanalysis.has_real_measure_scaling_eq())
+    sthm(@realanalysis.thm("HAS_REAL_MEASURE_SCALING_EQ"))
   })
   log.attempt("REAL_MEASURABLE_SCALING", () => {
-    sthm(@realanalysis.real_measurable_scaling())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_SCALING"))
   })
   log.attempt("REAL_MEASURABLE_SCALING_EQ", () => {
-    sthm(@realanalysis.real_measurable_scaling_eq())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_SCALING_EQ"))
   })
   log.attempt("REAL_MEASURE_SCALING", () => {
-    sthm(@realanalysis.real_measure_scaling())
+    sthm(@realanalysis.thm("REAL_MEASURE_SCALING"))
   })
   log.attempt("HAS_REAL_MEASURE_NESTED_UNIONS", () => {
-    sthm(@realanalysis.has_real_measure_nested_unions())
+    sthm(@realanalysis.thm("HAS_REAL_MEASURE_NESTED_UNIONS"))
   })
   log.attempt("REAL_MEASURABLE_NESTED_UNIONS", () => {
-    sthm(@realanalysis.real_measurable_nested_unions())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_NESTED_UNIONS"))
   })
   log.attempt("HAS_REAL_MEASURE_COUNTABLE_REAL_NEGLIGIBLE_UNIONS", () => {
-    sthm(@realanalysis.has_real_measure_countable_real_negligible_unions())
+    sthm(@realanalysis.thm("HAS_REAL_MEASURE_COUNTABLE_REAL_NEGLIGIBLE_UNIONS"))
   })
   log.attempt("REAL_NEGLIGIBLE_COUNTABLE_UNIONS", () => {
-    sthm(@realanalysis.real_negligible_countable_unions())
+    sthm(@realanalysis.thm("REAL_NEGLIGIBLE_COUNTABLE_UNIONS"))
   })
   log.attempt("REAL_MEASURABLE_COUNTABLE_UNIONS_STRONG", () => {
-    sthm(@realanalysis.real_measurable_countable_unions_strong())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_COUNTABLE_UNIONS_STRONG"))
   })
   log.attempt("HAS_REAL_MEASURE_COUNTABLE_REAL_NEGLIGIBLE_UNIONS_BOUNDED", () => {
     sthm(
-      @realanalysis.has_real_measure_countable_real_negligible_unions_bounded(),
+      @realanalysis.thm("HAS_REAL_MEASURE_COUNTABLE_REAL_NEGLIGIBLE_UNIONS_BOUNDED"),
     )
   })
   log.attempt("REAL_MEASURABLE_COUNTABLE_UNIONS", () => {
-    sthm(@realanalysis.real_measurable_countable_unions())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_COUNTABLE_UNIONS"))
   })
   log.attempt("REAL_MEASURABLE_COUNTABLE_UNIONS_BOUNDED", () => {
-    sthm(@realanalysis.real_measurable_countable_unions_bounded())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_COUNTABLE_UNIONS_BOUNDED"))
   })
   log.attempt("REAL_MEASURABLE_COUNTABLE_INTERS", () => {
-    sthm(@realanalysis.real_measurable_countable_inters())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_COUNTABLE_INTERS"))
   })
   log.attempt("REAL_NEGLIGIBLE_COUNTABLE", () => {
-    sthm(@realanalysis.real_negligible_countable())
+    sthm(@realanalysis.thm("REAL_NEGLIGIBLE_COUNTABLE"))
   })
   log.attempt("REAL_MEASURABLE_COMPACT", () => {
-    sthm(@realanalysis.real_measurable_compact())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_COMPACT"))
   })
   log.attempt("REAL_MEASURABLE_OPEN", () => {
-    sthm(@realanalysis.real_measurable_open())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_OPEN"))
   })
   log.attempt("HAS_REAL_INTEGRAL_NEGLIGIBLE_EQ", () => {
-    sthm(@realanalysis.has_real_integral_negligible_eq())
+    sthm(@realanalysis.thm("HAS_REAL_INTEGRAL_NEGLIGIBLE_EQ"))
   })
   log.attempt("HAS_REAL_INTEGRAL_AREA_UNDER_CURVE_UNIV", () => {
-    sthm(@realanalysis.has_real_integral_area_under_curve_univ())
+    sthm(@realanalysis.thm("HAS_REAL_INTEGRAL_AREA_UNDER_CURVE_UNIV"))
   })
   log.attempt("HAS_REAL_INTEGRAL_AREA_UNDER_CURVE", () => {
-    sthm(@realanalysis.has_real_integral_area_under_curve())
+    sthm(@realanalysis.thm("HAS_REAL_INTEGRAL_AREA_UNDER_CURVE"))
   })
   log.attempt("REAL_INTEGRATION_BY_PARTS", () => {
-    sthm(@realanalysis.real_integration_by_parts())
+    sthm(@realanalysis.thm("REAL_INTEGRATION_BY_PARTS"))
   })
   log.attempt("REAL_INTEGRATION_BY_PARTS_SIMPLE", () => {
-    sthm(@realanalysis.real_integration_by_parts_simple())
+    sthm(@realanalysis.thm("REAL_INTEGRATION_BY_PARTS_SIMPLE"))
   })
   log.attempt("REAL_INTEGRABLE_BY_PARTS", () => {
-    sthm(@realanalysis.real_integrable_by_parts())
+    sthm(@realanalysis.thm("REAL_INTEGRABLE_BY_PARTS"))
   })
   log.attempt("REAL_INTEGRABLE_BY_PARTS_EQ", () => {
-    sthm(@realanalysis.real_integrable_by_parts_eq())
+    sthm(@realanalysis.thm("REAL_INTEGRABLE_BY_PARTS_EQ"))
   })
   log.attempt("ABSOLUTE_REAL_INTEGRATION_BY_PARTS", () => {
-    sthm(@realanalysis.absolute_real_integration_by_parts())
+    sthm(@realanalysis.thm("ABSOLUTE_REAL_INTEGRATION_BY_PARTS"))
   })
   log.attempt("ABSOLUTE_REAL_INTEGRATION_BY_PARTS_SUM", () => {
-    sthm(@realanalysis.absolute_real_integration_by_parts_sum())
+    sthm(@realanalysis.thm("ABSOLUTE_REAL_INTEGRATION_BY_PARTS_SUM"))
   })
   log.attempt("ABSOLUTELY_REAL_INTEGRABLE_IMPROPER_SIMPLE", () => {
-    sthm(@realanalysis.absolutely_real_integrable_improper_simple())
+    sthm(@realanalysis.thm("ABSOLUTELY_REAL_INTEGRABLE_IMPROPER_SIMPLE"))
   })
   log.attempt("HAS_REAL_INTEGRAL_SUBSTITUTION_STRONG", () => {
-    sthm(@realanalysis.has_real_integral_substitution_strong())
+    sthm(@realanalysis.thm("HAS_REAL_INTEGRAL_SUBSTITUTION_STRONG"))
   })
   log.attempt("HAS_REAL_INTEGRAL_SUBSTITUTION", () => {
-    sthm(@realanalysis.has_real_integral_substitution())
+    sthm(@realanalysis.thm("HAS_REAL_INTEGRAL_SUBSTITUTION"))
   })
   log.attempt("REAL_INTEGRAL_SUBSTITUTION", () => {
-    sthm(@realanalysis.real_integral_substitution())
+    sthm(@realanalysis.thm("REAL_INTEGRAL_SUBSTITUTION"))
   })
   log.attempt("HAS_REAL_INTEGRAL_SUBSTITUTION_SIMPLE", () => {
-    sthm(@realanalysis.has_real_integral_substitution_simple())
+    sthm(@realanalysis.thm("HAS_REAL_INTEGRAL_SUBSTITUTION_SIMPLE"))
   })
   log.attempt("REAL_INTEGRAL_SUBSTITUTION_SIMPLE", () => {
-    sthm(@realanalysis.real_integral_substitution_simple())
+    sthm(@realanalysis.thm("REAL_INTEGRAL_SUBSTITUTION_SIMPLE"))
   })
-  log.attempt("slice", () => sthm(@realanalysis.slice()))
-  log.attempt("IN_SLICE", () => sthm(@realanalysis.in_slice()))
+  log.attempt("slice", () => sthm(@realanalysis.thm("slice")))
+  log.attempt("IN_SLICE", () => sthm(@realanalysis.thm("IN_SLICE")))
   log.attempt("INTERVAL_INTER_HYPERPLANE", () => {
-    sthm(@realanalysis.interval_inter_hyperplane())
+    sthm(@realanalysis.thm("INTERVAL_INTER_HYPERPLANE"))
   })
-  log.attempt("SLICE_INTERVAL", () => sthm(@realanalysis.slice_interval()))
-  log.attempt("SLICE_DIFF", () => sthm(@realanalysis.slice_diff()))
-  log.attempt("SLICE_UNIV", () => sthm(@realanalysis.slice_univ()))
-  log.attempt("SLICE_EMPTY", () => sthm(@realanalysis.slice_empty()))
-  log.attempt("SLICE_SUBSET", () => sthm(@realanalysis.slice_subset()))
-  log.attempt("SLICE_UNIONS", () => sthm(@realanalysis.slice_unions()))
-  log.attempt("SLICE_UNION", () => sthm(@realanalysis.slice_union()))
-  log.attempt("SLICE_INTER", () => sthm(@realanalysis.slice_inter()))
-  log.attempt("CONVEX_SLICE", () => sthm(@realanalysis.convex_slice()))
-  log.attempt("COMPACT_SLICE", () => sthm(@realanalysis.compact_slice()))
-  log.attempt("CLOSED_SLICE", () => sthm(@realanalysis.closed_slice()))
-  log.attempt("OPEN_SLICE", () => sthm(@realanalysis.open_slice()))
-  log.attempt("BOUNDED_SLICE", () => sthm(@realanalysis.bounded_slice()))
-  log.attempt("SLICE_CBALL", () => sthm(@realanalysis.slice_cball()))
-  log.attempt("SLICE_BALL", () => sthm(@realanalysis.slice_ball()))
+  log.attempt("SLICE_INTERVAL", () => sthm(@realanalysis.thm("SLICE_INTERVAL")))
+  log.attempt("SLICE_DIFF", () => sthm(@realanalysis.thm("SLICE_DIFF")))
+  log.attempt("SLICE_UNIV", () => sthm(@realanalysis.thm("SLICE_UNIV")))
+  log.attempt("SLICE_EMPTY", () => sthm(@realanalysis.thm("SLICE_EMPTY")))
+  log.attempt("SLICE_SUBSET", () => sthm(@realanalysis.thm("SLICE_SUBSET")))
+  log.attempt("SLICE_UNIONS", () => sthm(@realanalysis.thm("SLICE_UNIONS")))
+  log.attempt("SLICE_UNION", () => sthm(@realanalysis.thm("SLICE_UNION")))
+  log.attempt("SLICE_INTER", () => sthm(@realanalysis.thm("SLICE_INTER")))
+  log.attempt("CONVEX_SLICE", () => sthm(@realanalysis.thm("CONVEX_SLICE")))
+  log.attempt("COMPACT_SLICE", () => sthm(@realanalysis.thm("COMPACT_SLICE")))
+  log.attempt("CLOSED_SLICE", () => sthm(@realanalysis.thm("CLOSED_SLICE")))
+  log.attempt("OPEN_SLICE", () => sthm(@realanalysis.thm("OPEN_SLICE")))
+  log.attempt("BOUNDED_SLICE", () => sthm(@realanalysis.thm("BOUNDED_SLICE")))
+  log.attempt("SLICE_CBALL", () => sthm(@realanalysis.thm("SLICE_CBALL")))
+  log.attempt("SLICE_BALL", () => sthm(@realanalysis.thm("SLICE_BALL")))
   log.attempt("FUBINI_CLOSED_INTERVAL", () => {
-    sthm(@realanalysis.fubini_closed_interval())
+    sthm(@realanalysis.thm("FUBINI_CLOSED_INTERVAL"))
   })
   log.attempt("MEASURABLE_OUTER_INTERVALS_BOUNDED_EXPLICIT_SPECIAL", () => {
-    sthm(@realanalysis.measurable_outer_intervals_bounded_explicit_special())
+    sthm(@realanalysis.thm("MEASURABLE_OUTER_INTERVALS_BOUNDED_EXPLICIT_SPECIAL"))
   })
   log.attempt("REAL_MONOTONE_CONVERGENCE_INCREASING_AE", () => {
-    sthm(@realanalysis.real_monotone_convergence_increasing_ae())
+    sthm(@realanalysis.thm("REAL_MONOTONE_CONVERGENCE_INCREASING_AE"))
   })
   log.attempt("FUBINI_SIMPLE_LEMMA", () => {
-    sthm(@realanalysis.fubini_simple_lemma())
+    sthm(@realanalysis.thm("FUBINI_SIMPLE_LEMMA"))
   })
-  log.attempt("FUBINI_SIMPLE", () => sthm(@realanalysis.fubini_simple()))
-  log.attempt("FUBINI_SIMPLE_ALT", () => sthm(@realanalysis.fubini_simple_alt()))
+  log.attempt("FUBINI_SIMPLE", () => sthm(@realanalysis.thm("FUBINI_SIMPLE")))
+  log.attempt("FUBINI_SIMPLE_ALT", () => sthm(@realanalysis.thm("FUBINI_SIMPLE_ALT")))
   log.attempt("FUBINI_SIMPLE_COMPACT_STRONG", () => {
-    sthm(@realanalysis.fubini_simple_compact_strong())
+    sthm(@realanalysis.thm("FUBINI_SIMPLE_COMPACT_STRONG"))
   })
   log.attempt("FUBINI_SIMPLE_COMPACT", () => {
-    sthm(@realanalysis.fubini_simple_compact())
+    sthm(@realanalysis.thm("FUBINI_SIMPLE_COMPACT"))
   })
   log.attempt("FUBINI_SIMPLE_CONVEX_STRONG", () => {
-    sthm(@realanalysis.fubini_simple_convex_strong())
+    sthm(@realanalysis.thm("FUBINI_SIMPLE_CONVEX_STRONG"))
   })
   log.attempt("FUBINI_SIMPLE_CONVEX", () => {
-    sthm(@realanalysis.fubini_simple_convex())
+    sthm(@realanalysis.thm("FUBINI_SIMPLE_CONVEX"))
   })
   log.attempt("FUBINI_SIMPLE_OPEN_STRONG", () => {
-    sthm(@realanalysis.fubini_simple_open_strong())
+    sthm(@realanalysis.thm("FUBINI_SIMPLE_OPEN_STRONG"))
   })
   log.attempt("FUBINI_SIMPLE_OPEN", () => {
-    sthm(@realanalysis.fubini_simple_open())
+    sthm(@realanalysis.thm("FUBINI_SIMPLE_OPEN"))
   })
   log.attempt("REAL_OPEN_SET_RATIONAL", () => {
-    sthm(@realanalysis.real_open_set_rational())
+    sthm(@realanalysis.thm("REAL_OPEN_SET_RATIONAL"))
   })
   log.attempt("REAL_OPEN_RATIONAL", () => {
-    sthm(@realanalysis.real_open_rational())
+    sthm(@realanalysis.thm("REAL_OPEN_RATIONAL"))
   })
   log.attempt("REAL_OPEN_SET_EXISTS_RATIONAL", () => {
-    sthm(@realanalysis.real_open_set_exists_rational())
+    sthm(@realanalysis.thm("REAL_OPEN_SET_EXISTS_RATIONAL"))
   })
   log.attempt("REAL_OPEN_EXISTS_RATIONAL", () => {
-    sthm(@realanalysis.real_open_exists_rational())
+    sthm(@realanalysis.thm("REAL_OPEN_EXISTS_RATIONAL"))
   })
   log.attempt("CONTINUOUS_ON_CONST_DYADIC_RATIONALS", () => {
-    sthm(@realanalysis.continuous_on_const_dyadic_rationals())
+    sthm(@realanalysis.thm("CONTINUOUS_ON_CONST_DYADIC_RATIONALS"))
   })
   log.attempt("REAL_CONTINUOUS_ON_CONST_DYADIC_RATIONALS", () => {
-    sthm(@realanalysis.real_continuous_on_const_dyadic_rationals())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_ON_CONST_DYADIC_RATIONALS"))
   })
   log.attempt("REAL_CONTINUOUS_ADDITIVE_IMP_LINEAR", () => {
-    sthm(@realanalysis.real_continuous_additive_imp_linear())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_ADDITIVE_IMP_LINEAR"))
   })
   log.attempt("REAL_CONTINUOUS_FLOOR", () => {
-    sthm(@realanalysis.real_continuous_floor())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_FLOOR"))
   })
   log.attempt("REAL_CONTINUOUS_FRAC", () => {
-    sthm(@realanalysis.real_continuous_frac())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_FRAC"))
   })
   log.attempt("REAL_CONTINUOUS_ON_COMPOSE_FRAC", () => {
-    sthm(@realanalysis.real_continuous_on_compose_frac())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_ON_COMPOSE_FRAC"))
   })
   log.attempt("REAL_TIETZE_PERIODIC_INTERVAL", () => {
-    sthm(@realanalysis.real_tietze_periodic_interval())
+    sthm(@realanalysis.thm("REAL_TIETZE_PERIODIC_INTERVAL"))
   })
   log.attempt("REAL_CONTINUOUS_ADDITIVE_EXTEND", () => {
-    sthm(@realanalysis.real_continuous_additive_extend())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_ADDITIVE_EXTEND"))
   })
   log.attempt("REAL_CONTINUOUS_ADDITIVE_IMP_LINEAR_INTERVAL", () => {
-    sthm(@realanalysis.real_continuous_additive_imp_linear_interval())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_ADDITIVE_IMP_LINEAR_INTERVAL"))
   })
-  log.attempt("STEINHAUS_TRIVIAL", () => sthm(@realanalysis.steinhaus_trivial()))
-  log.attempt("REAL_STEINHAUS", () => sthm(@realanalysis.real_steinhaus()))
-  log.attempt("bernstein", () => sthm(@realanalysis.bernstein()))
-  log.attempt("BERNSTEIN_POS", () => sthm(@realanalysis.bernstein_pos()))
-  log.attempt("SUM_BERNSTEIN", () => sthm(@realanalysis.sum_bernstein()))
-  log.attempt("BERNSTEIN_LEMMA", () => sthm(@realanalysis.bernstein_lemma()))
+  log.attempt("STEINHAUS_TRIVIAL", () => sthm(@realanalysis.thm("STEINHAUS_TRIVIAL")))
+  log.attempt("REAL_STEINHAUS", () => sthm(@realanalysis.thm("REAL_STEINHAUS")))
+  log.attempt("bernstein", () => sthm(@realanalysis.thm("bernstein")))
+  log.attempt("BERNSTEIN_POS", () => sthm(@realanalysis.thm("BERNSTEIN_POS")))
+  log.attempt("SUM_BERNSTEIN", () => sthm(@realanalysis.thm("SUM_BERNSTEIN")))
+  log.attempt("BERNSTEIN_LEMMA", () => sthm(@realanalysis.thm("BERNSTEIN_LEMMA")))
   log.attempt("BERNSTEIN_WEIERSTRASS", () => {
-    sthm(@realanalysis.bernstein_weierstrass())
+    sthm(@realanalysis.thm("BERNSTEIN_WEIERSTRASS"))
   })
   log.attempt("STONE_WEIERSTRASS_ALT", () => {
-    sthm(@realanalysis.stone_weierstrass_alt())
+    sthm(@realanalysis.thm("STONE_WEIERSTRASS_ALT"))
   })
-  log.attempt("STONE_WEIERSTRASS", () => sthm(@realanalysis.stone_weierstrass()))
+  log.attempt("STONE_WEIERSTRASS", () => sthm(@realanalysis.thm("STONE_WEIERSTRASS")))
   log.attempt("REAL_STONE_WEIERSTRASS_ALT", () => {
-    sthm(@realanalysis.real_stone_weierstrass_alt())
+    sthm(@realanalysis.thm("REAL_STONE_WEIERSTRASS_ALT"))
   })
   log.attempt("REAL_STONE_WEIERSTRASS", () => {
-    sthm(@realanalysis.real_stone_weierstrass())
+    sthm(@realanalysis.thm("REAL_STONE_WEIERSTRASS"))
   })
   log.attempt("COMPLEX_STONE_WEIERSTRASS_ALT", () => {
-    sthm(@realanalysis.complex_stone_weierstrass_alt())
+    sthm(@realanalysis.thm("COMPLEX_STONE_WEIERSTRASS_ALT"))
   })
   log.attempt("COMPLEX_STONE_WEIERSTRASS", () => {
-    sthm(@realanalysis.complex_stone_weierstrass())
+    sthm(@realanalysis.thm("COMPLEX_STONE_WEIERSTRASS"))
   })
   log.attempt("real_polynomial_function_RULES", () => {
-    sthm(@realanalysis.real_polynomial_function_rules())
+    sthm(@realanalysis.thm("real_polynomial_function_RULES"))
   })
   log.attempt("real_polynomial_function_INDUCT", () => {
-    sthm(@realanalysis.real_polynomial_function_induct())
+    sthm(@realanalysis.thm("real_polynomial_function_INDUCT"))
   })
   log.attempt("real_polynomial_function_CASES", () => {
-    sthm(@realanalysis.real_polynomial_function_cases())
+    sthm(@realanalysis.thm("real_polynomial_function_CASES"))
   })
   log.attempt("REAL_POLYNOMIAL_FUNCTION_ADD", () => {
-    sthm(@realanalysis.real_polynomial_function_add())
+    sthm(@realanalysis.thm("REAL_POLYNOMIAL_FUNCTION_ADD"))
   })
   log.attempt("REAL_POLYNOMIAL_FUNCTION_MUL", () => {
-    sthm(@realanalysis.real_polynomial_function_mul())
+    sthm(@realanalysis.thm("REAL_POLYNOMIAL_FUNCTION_MUL"))
   })
   log.attempt("REAL_POLYNOMIAL_FUNCTION_NEG", () => {
-    sthm(@realanalysis.real_polynomial_function_neg())
+    sthm(@realanalysis.thm("REAL_POLYNOMIAL_FUNCTION_NEG"))
   })
   log.attempt("REAL_POLYNOMIAL_FUNCTION_SUB", () => {
-    sthm(@realanalysis.real_polynomial_function_sub())
+    sthm(@realanalysis.thm("REAL_POLYNOMIAL_FUNCTION_SUB"))
   })
   log.attempt("REAL_POLYNOMIAL_FUNCTION_SUM", () => {
-    sthm(@realanalysis.real_polynomial_function_sum())
+    sthm(@realanalysis.thm("REAL_POLYNOMIAL_FUNCTION_SUM"))
   })
   log.attempt("REAL_POLYNOMIAL_FUNCTION_PRODUCT", () => {
-    sthm(@realanalysis.real_polynomial_function_product())
+    sthm(@realanalysis.thm("REAL_POLYNOMIAL_FUNCTION_PRODUCT"))
   })
   log.attempt("REAL_POLYNOMIAL_FUNCTION_POW", () => {
-    sthm(@realanalysis.real_polynomial_function_pow())
+    sthm(@realanalysis.thm("REAL_POLYNOMIAL_FUNCTION_POW"))
   })
   log.attempt("POLYNOMIAL_FUNCTION_LIFT", () => {
-    sthm(@realanalysis.polynomial_function_lift())
+    sthm(@realanalysis.thm("POLYNOMIAL_FUNCTION_LIFT"))
   })
   log.attempt("POLYNOMIAL_FUNCTION_DROP", () => {
-    sthm(@realanalysis.polynomial_function_drop())
+    sthm(@realanalysis.thm("POLYNOMIAL_FUNCTION_DROP"))
   })
   log.attempt("REAL_POLYNOMIAL_FUNCTION_EXPLICIT", () => {
-    sthm(@realanalysis.real_polynomial_function_explicit())
+    sthm(@realanalysis.thm("REAL_POLYNOMIAL_FUNCTION_EXPLICIT"))
   })
   log.attempt("REAL_POLYNOMIAL_FUNCTION_EXPLICIT_NZ", () => {
-    sthm(@realanalysis.real_polynomial_function_explicit_nz())
+    sthm(@realanalysis.thm("REAL_POLYNOMIAL_FUNCTION_EXPLICIT_NZ"))
   })
   log.attempt("REAL_POLYNOMIAL_FUNCTION_EXPLICIT_UNIV", () => {
-    sthm(@realanalysis.real_polynomial_function_explicit_univ())
+    sthm(@realanalysis.thm("REAL_POLYNOMIAL_FUNCTION_EXPLICIT_UNIV"))
   })
   log.attempt("REAL_CONTINUOUS_REAL_POLYMONIAL_FUNCTION", () => {
-    sthm(@realanalysis.real_continuous_real_polymonial_function())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_REAL_POLYMONIAL_FUNCTION"))
   })
   log.attempt("STONE_WEIERSTRASS_REAL_POLYNOMIAL_FUNCTION", () => {
-    sthm(@realanalysis.stone_weierstrass_real_polynomial_function())
+    sthm(@realanalysis.thm("STONE_WEIERSTRASS_REAL_POLYNOMIAL_FUNCTION"))
   })
   log.attempt("REAL_STONE_WEIERSTRASS_POLYNOMIAL_FUNCTION", () => {
-    sthm(@realanalysis.real_stone_weierstrass_polynomial_function())
+    sthm(@realanalysis.thm("REAL_STONE_WEIERSTRASS_POLYNOMIAL_FUNCTION"))
   })
   log.attempt("vector_polynomial_function", () => {
-    sthm(@realanalysis.vector_polynomial_function())
+    sthm(@realanalysis.thm("vector_polynomial_function"))
   })
   log.attempt("REAL_POLYNOMIAL_FUNCTION_DROP", () => {
-    sthm(@realanalysis.real_polynomial_function_drop())
+    sthm(@realanalysis.thm("REAL_POLYNOMIAL_FUNCTION_DROP"))
   })
   log.attempt("VECTOR_POLYNOMIAL_FUNCTION_LIFT", () => {
-    sthm(@realanalysis.vector_polynomial_function_lift())
+    sthm(@realanalysis.thm("VECTOR_POLYNOMIAL_FUNCTION_LIFT"))
   })
   log.attempt("VECTOR_POLYNOMIAL_FUNCTION_CONST", () => {
-    sthm(@realanalysis.vector_polynomial_function_const())
+    sthm(@realanalysis.thm("VECTOR_POLYNOMIAL_FUNCTION_CONST"))
   })
   log.attempt("VECTOR_POLYNOMIAL_FUNCTION_ID", () => {
-    sthm(@realanalysis.vector_polynomial_function_id())
+    sthm(@realanalysis.thm("VECTOR_POLYNOMIAL_FUNCTION_ID"))
   })
   log.attempt("VECTOR_POLYNOMIAL_FUNCTION_COMPONENT", () => {
-    sthm(@realanalysis.vector_polynomial_function_component())
+    sthm(@realanalysis.thm("VECTOR_POLYNOMIAL_FUNCTION_COMPONENT"))
   })
   log.attempt("VECTOR_POLYNOMIAL_FUNCTION_ADD", () => {
-    sthm(@realanalysis.vector_polynomial_function_add())
+    sthm(@realanalysis.thm("VECTOR_POLYNOMIAL_FUNCTION_ADD"))
   })
   log.attempt("VECTOR_POLYNOMIAL_FUNCTION_MUL", () => {
-    sthm(@realanalysis.vector_polynomial_function_mul())
+    sthm(@realanalysis.thm("VECTOR_POLYNOMIAL_FUNCTION_MUL"))
   })
   log.attempt("VECTOR_POLYNOMIAL_FUNCTION_CMUL", () => {
-    sthm(@realanalysis.vector_polynomial_function_cmul())
+    sthm(@realanalysis.thm("VECTOR_POLYNOMIAL_FUNCTION_CMUL"))
   })
   log.attempt("VECTOR_POLYNOMIAL_FUNCTION_NEG", () => {
-    sthm(@realanalysis.vector_polynomial_function_neg())
+    sthm(@realanalysis.thm("VECTOR_POLYNOMIAL_FUNCTION_NEG"))
   })
   log.attempt("VECTOR_POLYNOMIAL_FUNCTION_SUB", () => {
-    sthm(@realanalysis.vector_polynomial_function_sub())
+    sthm(@realanalysis.thm("VECTOR_POLYNOMIAL_FUNCTION_SUB"))
   })
   log.attempt("VECTOR_POLYNOMIAL_FUNCTION_VSUM", () => {
-    sthm(@realanalysis.vector_polynomial_function_vsum())
+    sthm(@realanalysis.thm("VECTOR_POLYNOMIAL_FUNCTION_VSUM"))
   })
   log.attempt("REAL_VECTOR_POLYNOMIAL_FUNCTION_o", () => {
-    sthm(@realanalysis.real_vector_polynomial_function_o())
+    sthm(@realanalysis.thm("REAL_VECTOR_POLYNOMIAL_FUNCTION_o"))
   })
   log.attempt("VECTOR_POLYNOMIAL_FUNCTION_o", () => {
-    sthm(@realanalysis.vector_polynomial_function_o())
+    sthm(@realanalysis.thm("VECTOR_POLYNOMIAL_FUNCTION_o"))
   })
   log.attempt("VECTOR_POLYNOMIAL_FUNCTION_REFLECT", () => {
-    sthm(@realanalysis.vector_polynomial_function_reflect())
+    sthm(@realanalysis.thm("VECTOR_POLYNOMIAL_FUNCTION_REFLECT"))
   })
   log.attempt("REAL_POLYNOMIAL_FUNCTION_1", () => {
-    sthm(@realanalysis.real_polynomial_function_1())
+    sthm(@realanalysis.thm("REAL_POLYNOMIAL_FUNCTION_1"))
   })
   log.attempt("CONTINUOUS_VECTOR_POLYNOMIAL_FUNCTION", () => {
-    sthm(@realanalysis.continuous_vector_polynomial_function())
+    sthm(@realanalysis.thm("CONTINUOUS_VECTOR_POLYNOMIAL_FUNCTION"))
   })
   log.attempt("CONTINUOUS_ON_VECTOR_POLYNOMIAL_FUNCTION", () => {
-    sthm(@realanalysis.continuous_on_vector_polynomial_function())
+    sthm(@realanalysis.thm("CONTINUOUS_ON_VECTOR_POLYNOMIAL_FUNCTION"))
   })
   log.attempt("REAL_POLY_DERIVATIVE", () => {
-    sthm(@realanalysis.real_poly_derivative())
+    sthm(@realanalysis.thm("REAL_POLY_DERIVATIVE"))
   })
   log.attempt("HAS_VECTOR_DERIVATIVE_VECTOR_POLYNOMIAL_FUNCTION", () => {
-    sthm(@realanalysis.has_vector_derivative_vector_polynomial_function())
+    sthm(@realanalysis.thm("HAS_VECTOR_DERIVATIVE_VECTOR_POLYNOMIAL_FUNCTION"))
   })
   log.attempt("STONE_WEIERSTRASS_VECTOR_POLYNOMIAL_FUNCTION", () => {
-    sthm(@realanalysis.stone_weierstrass_vector_polynomial_function())
+    sthm(@realanalysis.thm("STONE_WEIERSTRASS_VECTOR_POLYNOMIAL_FUNCTION"))
   })
   log.attempt("STONE_WEIERSTRASS_VECTOR_POLYNOMIAL_FUNCTION_SUBSPACE", () => {
-    sthm(@realanalysis.stone_weierstrass_vector_polynomial_function_subspace())
+    sthm(@realanalysis.thm("STONE_WEIERSTRASS_VECTOR_POLYNOMIAL_FUNCTION_SUBSPACE"))
   })
   log.attempt("STONE_WEIERSTRASS_VECTOR_POLYNOMIAL_FUNCTION_AFFINE", () => {
-    sthm(@realanalysis.stone_weierstrass_vector_polynomial_function_affine())
+    sthm(@realanalysis.thm("STONE_WEIERSTRASS_VECTOR_POLYNOMIAL_FUNCTION_AFFINE"))
   })
   log.attempt("PATH_VECTOR_POLYNOMIAL_FUNCTION", () => {
-    sthm(@realanalysis.path_vector_polynomial_function())
+    sthm(@realanalysis.thm("PATH_VECTOR_POLYNOMIAL_FUNCTION"))
   })
   log.attempt("RECTIFIABLE_PATH_VECTOR_POLYNOMIAL_FUNCTION", () => {
-    sthm(@realanalysis.rectifiable_path_vector_polynomial_function())
+    sthm(@realanalysis.thm("RECTIFIABLE_PATH_VECTOR_POLYNOMIAL_FUNCTION"))
   })
   log.attempt("PATH_APPROX_VECTOR_POLYNOMIAL_FUNCTION", () => {
-    sthm(@realanalysis.path_approx_vector_polynomial_function())
+    sthm(@realanalysis.thm("PATH_APPROX_VECTOR_POLYNOMIAL_FUNCTION"))
   })
   log.attempt("CONNECTED_OPEN_VECTOR_POLYNOMIAL_CONNECTED", () => {
-    sthm(@realanalysis.connected_open_vector_polynomial_connected())
+    sthm(@realanalysis.thm("CONNECTED_OPEN_VECTOR_POLYNOMIAL_CONNECTED"))
   })
   log.attempt("LIPSCHITZ_REAL_POLYNOMIAL_FUNCTION", () => {
-    sthm(@realanalysis.lipschitz_real_polynomial_function())
+    sthm(@realanalysis.thm("LIPSCHITZ_REAL_POLYNOMIAL_FUNCTION"))
   })
   log.attempt("LIPSCHITZ_VECTOR_POLYNOMIAL_FUNCTION", () => {
-    sthm(@realanalysis.lipschitz_vector_polynomial_function())
+    sthm(@realanalysis.thm("LIPSCHITZ_VECTOR_POLYNOMIAL_FUNCTION"))
   })
   log.attempt("DIFFERENTIABLE_REAL_POLYNOMIAL_FUNCTION_AT", () => {
-    sthm(@realanalysis.differentiable_real_polynomial_function_at())
+    sthm(@realanalysis.thm("DIFFERENTIABLE_REAL_POLYNOMIAL_FUNCTION_AT"))
   })
   log.attempt("DIFFERENTIABLE_ON_REAL_POLYNOMIAL_FUNCTION", () => {
-    sthm(@realanalysis.differentiable_on_real_polynomial_function())
+    sthm(@realanalysis.thm("DIFFERENTIABLE_ON_REAL_POLYNOMIAL_FUNCTION"))
   })
   log.attempt("DIFFERENTIABLE_VECTOR_POLYNOMIAL_FUNCTION", () => {
-    sthm(@realanalysis.differentiable_vector_polynomial_function())
+    sthm(@realanalysis.thm("DIFFERENTIABLE_VECTOR_POLYNOMIAL_FUNCTION"))
   })
   log.attempt("DIFFERENTIABLE_ON_VECTOR_POLYNOMIAL_FUNCTION", () => {
-    sthm(@realanalysis.differentiable_on_vector_polynomial_function())
+    sthm(@realanalysis.thm("DIFFERENTIABLE_ON_VECTOR_POLYNOMIAL_FUNCTION"))
   })
   log.attempt("CLOSED_ALGEBRAIC_VARIETY", () => {
-    sthm(@realanalysis.closed_algebraic_variety())
+    sthm(@realanalysis.thm("CLOSED_ALGEBRAIC_VARIETY"))
   })
   log.attempt("NEGLIGIBLE_ALGEBRAIC_VARIETY", () => {
-    sthm(@realanalysis.negligible_algebraic_variety())
+    sthm(@realanalysis.thm("NEGLIGIBLE_ALGEBRAIC_VARIETY"))
   })
   log.attempt("EMPTY_INTERIOR_ALGEBRAIC_VARIETY", () => {
-    sthm(@realanalysis.empty_interior_algebraic_variety())
+    sthm(@realanalysis.thm("EMPTY_INTERIOR_ALGEBRAIC_VARIETY"))
   })
   log.attempt("NOWHERE_DENSE_ALGEBRAIC_VARIETY", () => {
-    sthm(@realanalysis.nowhere_dense_algebraic_variety())
+    sthm(@realanalysis.thm("NOWHERE_DENSE_ALGEBRAIC_VARIETY"))
   })
-  log.attempt("bernoulli", () => sthm(@realanalysis.bernoulli()))
-  log.attempt("BERNOULLI", () => sthm(@realanalysis.bernoulli_v1()))
+  log.attempt("bernoulli", () => sthm(@realanalysis.thm("bernoulli")))
+  log.attempt("BERNOULLI", () => sthm(@realanalysis.thm("BERNOULLI")))
   log.attempt("BERNOULLI_EXPANSION", () => {
-    sthm(@realanalysis.bernoulli_expansion())
+    sthm(@realanalysis.thm("BERNOULLI_EXPANSION"))
   })
-  log.attempt("BERNOULLI_ALT", () => sthm(@realanalysis.bernoulli_alt()))
-  log.attempt("BERNOULLI_ADD", () => sthm(@realanalysis.bernoulli_add()))
-  log.attempt("bernoulli_number", () => sthm(@realanalysis.bernoulli_number()))
+  log.attempt("BERNOULLI_ALT", () => sthm(@realanalysis.thm("BERNOULLI_ALT")))
+  log.attempt("BERNOULLI_ADD", () => sthm(@realanalysis.thm("BERNOULLI_ADD")))
+  log.attempt("bernoulli_number", () => sthm(@realanalysis.thm("bernoulli_number")))
   log.attempt("BERNOULLI_NUMBER", () => {
-    sthm(@realanalysis.bernoulli_number_v1())
+    sthm(@realanalysis.thm("BERNOULLI_NUMBER"))
   })
   log.attempt("BERNOULLI_NUMBER_ALT", () => {
-    sthm(@realanalysis.bernoulli_number_alt())
+    sthm(@realanalysis.thm("BERNOULLI_NUMBER_ALT"))
   })
   log.attempt("BERNOULLI_SUB_ADD1", () => {
-    sthm(@realanalysis.bernoulli_sub_add1())
+    sthm(@realanalysis.thm("BERNOULLI_SUB_ADD1"))
   })
-  log.attempt("BERNOULLI_1", () => sthm(@realanalysis.bernoulli_1()))
-  log.attempt("SUM_OF_POWERS", () => sthm(@realanalysis.sum_of_powers()))
+  log.attempt("BERNOULLI_1", () => sthm(@realanalysis.thm("BERNOULLI_1")))
+  log.attempt("SUM_OF_POWERS", () => sthm(@realanalysis.thm("SUM_OF_POWERS")))
   log.attempt("HAS_REAL_DERIVATIVE_BERNOULLI", () => {
-    sthm(@realanalysis.has_real_derivative_bernoulli())
+    sthm(@realanalysis.thm("HAS_REAL_DERIVATIVE_BERNOULLI"))
   })
   log.attempt("REAL_DIFFERENTIABLE_ON_BERNOULLI", () => {
-    sthm(@realanalysis.real_differentiable_on_bernoulli())
+    sthm(@realanalysis.thm("REAL_DIFFERENTIABLE_ON_BERNOULLI"))
   })
   log.attempt("REAL_CONTINUOUS_ON_BERNOULLI", () => {
-    sthm(@realanalysis.real_continuous_on_bernoulli())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_ON_BERNOULLI"))
   })
   log.attempt("HAS_REAL_INTEGRAL_BERNOULLI", () => {
-    sthm(@realanalysis.has_real_integral_bernoulli())
+    sthm(@realanalysis.thm("HAS_REAL_INTEGRAL_BERNOULLI"))
   })
   log.attempt("POLYNOMIAL_FUNCTION_BERNOULLI", () => {
-    sthm(@realanalysis.polynomial_function_bernoulli())
+    sthm(@realanalysis.thm("POLYNOMIAL_FUNCTION_BERNOULLI"))
   })
-  log.attempt("BERNOULLI_UNIQUE", () => sthm(@realanalysis.bernoulli_unique()))
-  log.attempt("BERNOULLI_RAABE_2", () => sthm(@realanalysis.bernoulli_raabe_2()))
-  log.attempt("BERNOULLI_HALF", () => sthm(@realanalysis.bernoulli_half()))
-  log.attempt("BERNOULLI_REFLECT", () => sthm(@realanalysis.bernoulli_reflect()))
-  log.attempt("BERNOULLI_1_0", () => sthm(@realanalysis.bernoulli_1_0()))
+  log.attempt("BERNOULLI_UNIQUE", () => sthm(@realanalysis.thm("BERNOULLI_UNIQUE")))
+  log.attempt("BERNOULLI_RAABE_2", () => sthm(@realanalysis.thm("BERNOULLI_RAABE_2")))
+  log.attempt("BERNOULLI_HALF", () => sthm(@realanalysis.thm("BERNOULLI_HALF")))
+  log.attempt("BERNOULLI_REFLECT", () => sthm(@realanalysis.thm("BERNOULLI_REFLECT")))
+  log.attempt("BERNOULLI_1_0", () => sthm(@realanalysis.thm("BERNOULLI_1_0")))
   log.attempt("BERNOULLI_NUMBER_ZERO", () => {
-    sthm(@realanalysis.bernoulli_number_zero())
+    sthm(@realanalysis.thm("BERNOULLI_NUMBER_ZERO"))
   })
   log.attempt("BERNOULLI_EVEN_BOUND", () => {
-    sthm(@realanalysis.bernoulli_even_bound())
+    sthm(@realanalysis.thm("BERNOULLI_EVEN_BOUND"))
   })
   log.attempt("BERNOULLI_NUMBER_EQ_0", () => {
-    sthm(@realanalysis.bernoulli_number_eq_0())
+    sthm(@realanalysis.thm("BERNOULLI_NUMBER_EQ_0"))
   })
-  log.attempt("BERNOULLI_BOUND", () => sthm(@realanalysis.bernoulli_bound()))
+  log.attempt("BERNOULLI_BOUND", () => sthm(@realanalysis.thm("BERNOULLI_BOUND")))
   log.attempt("ABSOLUTELY_INTEGRABLE_ON_MUL_BERNOULLI_FRAC", () => {
-    sthm(@realanalysis.absolutely_integrable_on_mul_bernoulli_frac())
+    sthm(@realanalysis.thm("ABSOLUTELY_INTEGRABLE_ON_MUL_BERNOULLI_FRAC"))
   })
   log.attempt("REAL_EULER_MACLAURIN", () => {
-    sthm(@realanalysis.real_euler_maclaurin())
+    sthm(@realanalysis.thm("REAL_EULER_MACLAURIN"))
   })
   log.attempt("REAL_EULER_MACLAURIN_ANTIDERIVATIVE", () => {
-    sthm(@realanalysis.real_euler_maclaurin_antiderivative())
+    sthm(@realanalysis.thm("REAL_EULER_MACLAURIN_ANTIDERIVATIVE"))
   })
   log.attempt("COMPLEX_EULER_MACLAURIN_ANTIDERIVATIVE", () => {
-    sthm(@realanalysis.complex_euler_maclaurin_antiderivative())
+    sthm(@realanalysis.thm("COMPLEX_EULER_MACLAURIN_ANTIDERIVATIVE"))
   })
-  log.attempt("NEGLIGIBLE_REAL", () => sthm(@realanalysis.negligible_real()))
+  log.attempt("NEGLIGIBLE_REAL", () => sthm(@realanalysis.thm("NEGLIGIBLE_REAL")))
   log.attempt("MEASURABLE_ON_COMPLEX_MUL", () => {
-    sthm(@realanalysis.measurable_on_complex_mul())
+    sthm(@realanalysis.thm("MEASURABLE_ON_COMPLEX_MUL"))
   })
   log.attempt("MEASURABLE_ON_COMPLEX_INV", () => {
-    sthm(@realanalysis.measurable_on_complex_inv())
+    sthm(@realanalysis.thm("MEASURABLE_ON_COMPLEX_INV"))
   })
   log.attempt("MEASURABLE_ON_COMPLEX_DIV", () => {
-    sthm(@realanalysis.measurable_on_complex_div())
+    sthm(@realanalysis.thm("MEASURABLE_ON_COMPLEX_DIV"))
   })
   log.attempt("MEASURABLE_ON_CPRODUCT", () => {
-    sthm(@realanalysis.measurable_on_cproduct())
+    sthm(@realanalysis.thm("MEASURABLE_ON_CPRODUCT"))
   })
   log.attempt("MEASURABLE_ON_CLOG", () => {
-    sthm(@realanalysis.measurable_on_clog())
+    sthm(@realanalysis.thm("MEASURABLE_ON_CLOG"))
   })
   log.attempt("MEASURABLE_ON_CPOW", () => {
-    sthm(@realanalysis.measurable_on_cpow())
+    sthm(@realanalysis.thm("MEASURABLE_ON_CPOW"))
   })
   log.attempt("real_measurable_on", () => {
-    sthm(@realanalysis.real_measurable_on())
+    sthm(@realanalysis.thm("real_measurable_on"))
   })
   log.attempt("real_lebesgue_measurable", () => {
-    sthm(@realanalysis.real_lebesgue_measurable())
+    sthm(@realanalysis.thm("real_lebesgue_measurable"))
   })
   log.attempt("REAL_MEASURABLE_ON_UNIV", () => {
-    sthm(@realanalysis.real_measurable_on_univ())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_ON_UNIV"))
   })
   log.attempt("REAL_LEBESGUE_MEASURABLE", () => {
-    sthm(@realanalysis.real_lebesgue_measurable_v1())
+    sthm(@realanalysis.thm("REAL_LEBESGUE_MEASURABLE"))
   })
   log.attempt("REAL_MEASURABLE_BOUNDED_BY_INTEGRABLE_IMP_INTEGRABLE", () => {
-    sthm(@realanalysis.real_measurable_bounded_by_integrable_imp_integrable())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_BOUNDED_BY_INTEGRABLE_IMP_INTEGRABLE"))
   })
   log.attempt("REAL_MEASURABLE_BOUNDED_AE_BY_INTEGRABLE_IMP_INTEGRABLE", () => {
     sthm(
-      @realanalysis.real_measurable_bounded_ae_by_integrable_imp_integrable(),
+      @realanalysis.thm("REAL_MEASURABLE_BOUNDED_AE_BY_INTEGRABLE_IMP_INTEGRABLE"),
     )
   })
   log.attempt(
     "REAL_MEASURABLE_BOUNDED_BY_INTEGRABLE_IMP_ABSOLUTELY_INTEGRABLE",
     () => {
       sthm(
-        @realanalysis.real_measurable_bounded_by_integrable_imp_absolutely_integrable(),
+        @realanalysis.thm("REAL_MEASURABLE_BOUNDED_BY_INTEGRABLE_IMP_ABSOLUTELY_INTEGRABLE"),
       )
     },
   )
   log.attempt("INTEGRABLE_SUBINTERVALS_IMP_REAL_MEASURABLE", () => {
-    sthm(@realanalysis.integrable_subintervals_imp_real_measurable())
+    sthm(@realanalysis.thm("INTEGRABLE_SUBINTERVALS_IMP_REAL_MEASURABLE"))
   })
   log.attempt("INTEGRABLE_IMP_REAL_MEASURABLE", () => {
-    sthm(@realanalysis.integrable_imp_real_measurable())
+    sthm(@realanalysis.thm("INTEGRABLE_IMP_REAL_MEASURABLE"))
   })
   log.attempt("ABSOLUTELY_REAL_INTEGRABLE_REAL_MEASURABLE", () => {
-    sthm(@realanalysis.absolutely_real_integrable_real_measurable())
+    sthm(@realanalysis.thm("ABSOLUTELY_REAL_INTEGRABLE_REAL_MEASURABLE"))
   })
   log.attempt("CONTINUOUS_IMP_REAL_MEASURABLE_ON_CLOSED_SUBSET", () => {
-    sthm(@realanalysis.continuous_imp_real_measurable_on_closed_subset())
+    sthm(@realanalysis.thm("CONTINUOUS_IMP_REAL_MEASURABLE_ON_CLOSED_SUBSET"))
   })
   log.attempt("REAL_MEASURABLE_ON_COMPOSE_CONTINUOUS", () => {
-    sthm(@realanalysis.real_measurable_on_compose_continuous())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_ON_COMPOSE_CONTINUOUS"))
   })
   log.attempt("REAL_MEASURABLE_ON_COMPOSE_CONTINUOUS_0", () => {
-    sthm(@realanalysis.real_measurable_on_compose_continuous_0())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_ON_COMPOSE_CONTINUOUS_0"))
   })
   log.attempt("REAL_MEASURABLE_ON_COMPOSE_CONTINUOUS_OPEN_INTERVAL", () => {
-    sthm(@realanalysis.real_measurable_on_compose_continuous_open_interval())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_ON_COMPOSE_CONTINUOUS_OPEN_INTERVAL"))
   })
   log.attempt("REAL_MEASURABLE_ON_COMPOSE_CONTINUOUS_CLOSED_SET", () => {
-    sthm(@realanalysis.real_measurable_on_compose_continuous_closed_set())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_ON_COMPOSE_CONTINUOUS_CLOSED_SET"))
   })
   log.attempt("REAL_MEASURABLE_ON_COMPOSE_CONTINUOUS_CLOSED_SET_0", () => {
-    sthm(@realanalysis.real_measurable_on_compose_continuous_closed_set_0())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_ON_COMPOSE_CONTINUOUS_CLOSED_SET_0"))
   })
   log.attempt("CONTINUOUS_IMP_REAL_MEASURABLE_ON", () => {
-    sthm(@realanalysis.continuous_imp_real_measurable_on())
+    sthm(@realanalysis.thm("CONTINUOUS_IMP_REAL_MEASURABLE_ON"))
   })
   log.attempt("REAL_MEASURABLE_ON_CONST", () => {
-    sthm(@realanalysis.real_measurable_on_const())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_ON_CONST"))
   })
   log.attempt("REAL_MEASURABLE_ON_0", () => {
-    sthm(@realanalysis.real_measurable_on_0())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_ON_0"))
   })
   log.attempt("REAL_MEASURABLE_ON_LMUL", () => {
-    sthm(@realanalysis.real_measurable_on_lmul())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_ON_LMUL"))
   })
   log.attempt("REAL_MEASURABLE_ON_RMUL", () => {
-    sthm(@realanalysis.real_measurable_on_rmul())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_ON_RMUL"))
   })
   log.attempt("REAL_MEASURABLE_ON_NEG", () => {
-    sthm(@realanalysis.real_measurable_on_neg())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_ON_NEG"))
   })
   log.attempt("REAL_MEASURABLE_ON_NEG_EQ", () => {
-    sthm(@realanalysis.real_measurable_on_neg_eq())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_ON_NEG_EQ"))
   })
   log.attempt("REAL_MEASURABLE_ON_ABS", () => {
-    sthm(@realanalysis.real_measurable_on_abs())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_ON_ABS"))
   })
   log.attempt("REAL_MEASURABLE_ON_ADD", () => {
-    sthm(@realanalysis.real_measurable_on_add())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_ON_ADD"))
   })
   log.attempt("REAL_MEASURABLE_ON_SUB", () => {
-    sthm(@realanalysis.real_measurable_on_sub())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_ON_SUB"))
   })
   log.attempt("REAL_MEASURABLE_ON_MAX", () => {
-    sthm(@realanalysis.real_measurable_on_max())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_ON_MAX"))
   })
   log.attempt("REAL_MEASURABLE_ON_MIN", () => {
-    sthm(@realanalysis.real_measurable_on_min())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_ON_MIN"))
   })
   log.attempt("REAL_MEASURABLE_ON_MUL", () => {
-    sthm(@realanalysis.real_measurable_on_mul())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_ON_MUL"))
   })
   log.attempt("REAL_MEASURABLE_ON_SPIKE_SET", () => {
-    sthm(@realanalysis.real_measurable_on_spike_set())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_ON_SPIKE_SET"))
   })
   log.attempt("REAL_MEASURABLE_ON_RESTRICT", () => {
-    sthm(@realanalysis.real_measurable_on_restrict())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_ON_RESTRICT"))
   })
   log.attempt("REAL_MEASURABLE_ON_LIMIT", () => {
-    sthm(@realanalysis.real_measurable_on_limit())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_ON_LIMIT"))
   })
   log.attempt("ABSOLUTELY_REAL_INTEGRABLE_BOUNDED_MEASURABLE_PRODUCT", () => {
-    sthm(@realanalysis.absolutely_real_integrable_bounded_measurable_product())
+    sthm(@realanalysis.thm("ABSOLUTELY_REAL_INTEGRABLE_BOUNDED_MEASURABLE_PRODUCT"))
   })
   log.attempt("REAL_COMPLEX_MEASURABLE_ON", () => {
-    sthm(@realanalysis.real_complex_measurable_on())
+    sthm(@realanalysis.thm("REAL_COMPLEX_MEASURABLE_ON"))
   })
   log.attempt("REAL_MEASURABLE_ON_INV", () => {
-    sthm(@realanalysis.real_measurable_on_inv())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_ON_INV"))
   })
   log.attempt("REAL_MEASURABLE_ON_DIV", () => {
-    sthm(@realanalysis.real_measurable_on_div())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_ON_DIV"))
   })
   log.attempt("REAL_MEASURABLE_ON_RPOW", () => {
-    sthm(@realanalysis.real_measurable_on_rpow())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_ON_RPOW"))
   })
   log.attempt("MEASURABLE_ON_LIFT_RPOW", () => {
-    sthm(@realanalysis.measurable_on_lift_rpow())
+    sthm(@realanalysis.thm("MEASURABLE_ON_LIFT_RPOW"))
   })
   log.attempt("REAL_MEASURABLE_IMP_REAL_LEBESGUE_MEASURABLE", () => {
-    sthm(@realanalysis.real_measurable_imp_real_lebesgue_measurable())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_IMP_REAL_LEBESGUE_MEASURABLE"))
   })
   log.attempt("REAL_LEBESGUE_MEASURABLE_EMPTY", () => {
-    sthm(@realanalysis.real_lebesgue_measurable_empty())
+    sthm(@realanalysis.thm("REAL_LEBESGUE_MEASURABLE_EMPTY"))
   })
   log.attempt("REAL_LEBESGUE_MEASURABLE_UNIV", () => {
-    sthm(@realanalysis.real_lebesgue_measurable_univ())
+    sthm(@realanalysis.thm("REAL_LEBESGUE_MEASURABLE_UNIV"))
   })
   log.attempt("REAL_LEBESGUE_MEASURABLE_COMPACT", () => {
-    sthm(@realanalysis.real_lebesgue_measurable_compact())
+    sthm(@realanalysis.thm("REAL_LEBESGUE_MEASURABLE_COMPACT"))
   })
   log.attempt("REAL_LEBESGUE_MEASURABLE_INTERVAL", () => {
-    sthm(@realanalysis.real_lebesgue_measurable_interval())
+    sthm(@realanalysis.thm("REAL_LEBESGUE_MEASURABLE_INTERVAL"))
   })
   log.attempt("REAL_LEBESGUE_MEASURABLE_INTER", () => {
-    sthm(@realanalysis.real_lebesgue_measurable_inter())
+    sthm(@realanalysis.thm("REAL_LEBESGUE_MEASURABLE_INTER"))
   })
   log.attempt("REAL_LEBESGUE_MEASURABLE_UNION", () => {
-    sthm(@realanalysis.real_lebesgue_measurable_union())
+    sthm(@realanalysis.thm("REAL_LEBESGUE_MEASURABLE_UNION"))
   })
   log.attempt("REAL_LEBESGUE_MEASURABLE_COMPL", () => {
-    sthm(@realanalysis.real_lebesgue_measurable_compl())
+    sthm(@realanalysis.thm("REAL_LEBESGUE_MEASURABLE_COMPL"))
   })
   log.attempt("REAL_LEBESGUE_MEASURABLE_DIFF", () => {
-    sthm(@realanalysis.real_lebesgue_measurable_diff())
+    sthm(@realanalysis.thm("REAL_LEBESGUE_MEASURABLE_DIFF"))
   })
   log.attempt("REAL_LEBESGUE_MEASURABLE_ON_SUBINTERVALS", () => {
-    sthm(@realanalysis.real_lebesgue_measurable_on_subintervals())
+    sthm(@realanalysis.thm("REAL_LEBESGUE_MEASURABLE_ON_SUBINTERVALS"))
   })
   log.attempt("REAL_LEBESGUE_MEASURABLE_CLOSED", () => {
-    sthm(@realanalysis.real_lebesgue_measurable_closed())
+    sthm(@realanalysis.thm("REAL_LEBESGUE_MEASURABLE_CLOSED"))
   })
   log.attempt("REAL_LEBESGUE_MEASURABLE_OPEN", () => {
-    sthm(@realanalysis.real_lebesgue_measurable_open())
+    sthm(@realanalysis.thm("REAL_LEBESGUE_MEASURABLE_OPEN"))
   })
   log.attempt("REAL_LEBESGUE_MEASURABLE_UNIONS", () => {
-    sthm(@realanalysis.real_lebesgue_measurable_unions())
+    sthm(@realanalysis.thm("REAL_LEBESGUE_MEASURABLE_UNIONS"))
   })
   log.attempt("REAL_LEBESGUE_MEASURABLE_COUNTABLE_UNIONS_EXPLICIT", () => {
-    sthm(@realanalysis.real_lebesgue_measurable_countable_unions_explicit())
+    sthm(@realanalysis.thm("REAL_LEBESGUE_MEASURABLE_COUNTABLE_UNIONS_EXPLICIT"))
   })
   log.attempt("REAL_LEBESGUE_MEASURABLE_COUNTABLE_UNIONS", () => {
-    sthm(@realanalysis.real_lebesgue_measurable_countable_unions())
+    sthm(@realanalysis.thm("REAL_LEBESGUE_MEASURABLE_COUNTABLE_UNIONS"))
   })
   log.attempt("REAL_LEBESGUE_MEASURABLE_COUNTABLE_INTERS", () => {
-    sthm(@realanalysis.real_lebesgue_measurable_countable_inters())
+    sthm(@realanalysis.thm("REAL_LEBESGUE_MEASURABLE_COUNTABLE_INTERS"))
   })
   log.attempt("REAL_LEBESGUE_MEASURABLE_COUNTABLE_INTERS_EXPLICIT", () => {
-    sthm(@realanalysis.real_lebesgue_measurable_countable_inters_explicit())
+    sthm(@realanalysis.thm("REAL_LEBESGUE_MEASURABLE_COUNTABLE_INTERS_EXPLICIT"))
   })
   log.attempt("REAL_LEBESGUE_MEASURABLE_INTERS", () => {
-    sthm(@realanalysis.real_lebesgue_measurable_inters())
+    sthm(@realanalysis.thm("REAL_LEBESGUE_MEASURABLE_INTERS"))
   })
   log.attempt("REAL_LEBESGUE_MEASURABLE_IFF_MEASURABLE", () => {
-    sthm(@realanalysis.real_lebesgue_measurable_iff_measurable())
+    sthm(@realanalysis.thm("REAL_LEBESGUE_MEASURABLE_IFF_MEASURABLE"))
   })
   log.attempt("REAL_MEASURABLE_ON_LEBESGUE_MEASURABLE_SUBSET", () => {
-    sthm(@realanalysis.real_measurable_on_lebesgue_measurable_subset())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_ON_LEBESGUE_MEASURABLE_SUBSET"))
   })
   log.attempt("REAL_MEASURABLE_ON_MEASURABLE_SUBSET", () => {
-    sthm(@realanalysis.real_measurable_on_measurable_subset())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_ON_MEASURABLE_SUBSET"))
   })
   log.attempt("REAL_CONTINUOUS_IMP_REAL_MEASURABLE_ON_CLOSED_SUBSET", () => {
-    sthm(@realanalysis.real_continuous_imp_real_measurable_on_closed_subset())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_IMP_REAL_MEASURABLE_ON_CLOSED_SUBSET"))
   })
   log.attempt(
     "REAL_CONTINUOUS_AE_IMP_MEASURABLE_ON_LEBESGUE_MEASURABLE_SUBSET",
     () => {
       sthm(
-        @realanalysis.real_continuous_ae_imp_measurable_on_lebesgue_measurable_subset(),
+        @realanalysis.thm("REAL_CONTINUOUS_AE_IMP_MEASURABLE_ON_LEBESGUE_MEASURABLE_SUBSET"),
       )
     },
   )
   log.attempt("REAL_MEASURABLE_ON_CASES", () => {
-    sthm(@realanalysis.real_measurable_on_cases())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_ON_CASES"))
   })
   log.attempt("REAL_MEASURABLE_ON_PREIMAGE_HALFSPACE_LT", () => {
-    sthm(@realanalysis.real_measurable_on_preimage_halfspace_lt())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_ON_PREIMAGE_HALFSPACE_LT"))
   })
   log.attempt("REAL_MEASURABLE_ON_PREIMAGE_HALFSPACE_LE", () => {
-    sthm(@realanalysis.real_measurable_on_preimage_halfspace_le())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_ON_PREIMAGE_HALFSPACE_LE"))
   })
   log.attempt("REAL_MEASURABLE_ON_PREIMAGE_HALFSPACE_GT", () => {
-    sthm(@realanalysis.real_measurable_on_preimage_halfspace_gt())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_ON_PREIMAGE_HALFSPACE_GT"))
   })
   log.attempt("REAL_MEASURABLE_ON_PREIMAGE_HALFSPACE_GE", () => {
-    sthm(@realanalysis.real_measurable_on_preimage_halfspace_ge())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_ON_PREIMAGE_HALFSPACE_GE"))
   })
   log.attempt("REAL_MEASURABLE_ON_PREIMAGE_OPEN_INTERVAL", () => {
-    sthm(@realanalysis.real_measurable_on_preimage_open_interval())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_ON_PREIMAGE_OPEN_INTERVAL"))
   })
   log.attempt("REAL_MEASURABLE_ON_PREIMAGE_CLOSED_INTERVAL", () => {
-    sthm(@realanalysis.real_measurable_on_preimage_closed_interval())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_ON_PREIMAGE_CLOSED_INTERVAL"))
   })
   log.attempt("REAL_MEASURABLE_ON_PREIMAGE_OPEN", () => {
-    sthm(@realanalysis.real_measurable_on_preimage_open())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_ON_PREIMAGE_OPEN"))
   })
   log.attempt("REAL_MEASURABLE_ON_PREIMAGE_CLOSED", () => {
-    sthm(@realanalysis.real_measurable_on_preimage_closed())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_ON_PREIMAGE_CLOSED"))
   })
   log.attempt("REAL_MEASURABLE_ON_SIMPLE_FUNCTION_LIMIT", () => {
-    sthm(@realanalysis.real_measurable_on_simple_function_limit())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_ON_SIMPLE_FUNCTION_LIMIT"))
   })
   log.attempt("REAL_LEBESGUE_MEASURABLE_PREIMAGE_OPEN", () => {
-    sthm(@realanalysis.real_lebesgue_measurable_preimage_open())
+    sthm(@realanalysis.thm("REAL_LEBESGUE_MEASURABLE_PREIMAGE_OPEN"))
   })
   log.attempt("REAL_LEBESGUE_MEASURABLE_PREIMAGE_CLOSED", () => {
-    sthm(@realanalysis.real_lebesgue_measurable_preimage_closed())
+    sthm(@realanalysis.thm("REAL_LEBESGUE_MEASURABLE_PREIMAGE_CLOSED"))
   })
   log.attempt("REAL_CONTINUOUS_MEASURE_IN_HALFSPACE_LE", () => {
-    sthm(@realanalysis.real_continuous_measure_in_halfspace_le())
+    sthm(@realanalysis.thm("REAL_CONTINUOUS_MEASURE_IN_HALFSPACE_LE"))
   })
   log.attempt("REAL_SECOND_MEAN_VALUE_THEOREM_FULL", () => {
-    sthm(@realanalysis.real_second_mean_value_theorem_full())
+    sthm(@realanalysis.thm("REAL_SECOND_MEAN_VALUE_THEOREM_FULL"))
   })
   log.attempt("REAL_SECOND_MEAN_VALUE_THEOREM", () => {
-    sthm(@realanalysis.real_second_mean_value_theorem())
+    sthm(@realanalysis.thm("REAL_SECOND_MEAN_VALUE_THEOREM"))
   })
   log.attempt("REAL_SECOND_MEAN_VALUE_THEOREM_GEN_FULL", () => {
-    sthm(@realanalysis.real_second_mean_value_theorem_gen_full())
+    sthm(@realanalysis.thm("REAL_SECOND_MEAN_VALUE_THEOREM_GEN_FULL"))
   })
   log.attempt("REAL_SECOND_MEAN_VALUE_THEOREM_GEN", () => {
-    sthm(@realanalysis.real_second_mean_value_theorem_gen())
+    sthm(@realanalysis.thm("REAL_SECOND_MEAN_VALUE_THEOREM_GEN"))
   })
   log.attempt("REAL_SECOND_MEAN_VALUE_THEOREM_BONNET_FULL", () => {
-    sthm(@realanalysis.real_second_mean_value_theorem_bonnet_full())
+    sthm(@realanalysis.thm("REAL_SECOND_MEAN_VALUE_THEOREM_BONNET_FULL"))
   })
   log.attempt("REAL_SECOND_MEAN_VALUE_THEOREM_BONNET", () => {
-    sthm(@realanalysis.real_second_mean_value_theorem_bonnet())
+    sthm(@realanalysis.thm("REAL_SECOND_MEAN_VALUE_THEOREM_BONNET"))
   })
   log.attempt("REAL_INTEGRABLE_INCREASING_PRODUCT", () => {
-    sthm(@realanalysis.real_integrable_increasing_product())
+    sthm(@realanalysis.thm("REAL_INTEGRABLE_INCREASING_PRODUCT"))
   })
   log.attempt("REAL_INTEGRABLE_INCREASING_PRODUCT_UNIV", () => {
-    sthm(@realanalysis.real_integrable_increasing_product_univ())
+    sthm(@realanalysis.thm("REAL_INTEGRABLE_INCREASING_PRODUCT_UNIV"))
   })
   log.attempt("REAL_INTEGRABLE_INCREASING", () => {
-    sthm(@realanalysis.real_integrable_increasing())
+    sthm(@realanalysis.thm("REAL_INTEGRABLE_INCREASING"))
   })
   log.attempt("REAL_INTEGRABLE_DECREASING_PRODUCT", () => {
-    sthm(@realanalysis.real_integrable_decreasing_product())
+    sthm(@realanalysis.thm("REAL_INTEGRABLE_DECREASING_PRODUCT"))
   })
   log.attempt("REAL_INTEGRABLE_DECREASING_PRODUCT_UNIV", () => {
-    sthm(@realanalysis.real_integrable_decreasing_product_univ())
+    sthm(@realanalysis.thm("REAL_INTEGRABLE_DECREASING_PRODUCT_UNIV"))
   })
   log.attempt("REAL_INTEGRABLE_DECREASING", () => {
-    sthm(@realanalysis.real_integrable_decreasing())
+    sthm(@realanalysis.thm("REAL_INTEGRABLE_DECREASING"))
   })
   log.attempt("REAL_MEASURABLE_ON_INCREASING_UNIV", () => {
-    sthm(@realanalysis.real_measurable_on_increasing_univ())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_ON_INCREASING_UNIV"))
   })
   log.attempt("REAL_MEASURABLE_ON_INCREASING", () => {
-    sthm(@realanalysis.real_measurable_on_increasing())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_ON_INCREASING"))
   })
   log.attempt("REAL_MEASURABLE_ON_DECREASING_UNIV", () => {
-    sthm(@realanalysis.real_measurable_on_decreasing_univ())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_ON_DECREASING_UNIV"))
   })
   log.attempt("REAL_MEASURABLE_ON_DECREASING", () => {
-    sthm(@realanalysis.real_measurable_on_decreasing())
+    sthm(@realanalysis.thm("REAL_MEASURABLE_ON_DECREASING"))
   })
   log.attempt("ABSOLUTELY_REAL_INTEGRABLE_INCREASING_PRODUCT", () => {
-    sthm(@realanalysis.absolutely_real_integrable_increasing_product())
+    sthm(@realanalysis.thm("ABSOLUTELY_REAL_INTEGRABLE_INCREASING_PRODUCT"))
   })
   log.attempt("ABSOLUTELY_REAL_INTEGRABLE_INCREASING", () => {
-    sthm(@realanalysis.absolutely_real_integrable_increasing())
+    sthm(@realanalysis.thm("ABSOLUTELY_REAL_INTEGRABLE_INCREASING"))
   })
   log.attempt("ABSOLUTELY_REAL_INTEGRABLE_DECREASING_PRODUCT", () => {
-    sthm(@realanalysis.absolutely_real_integrable_decreasing_product())
+    sthm(@realanalysis.thm("ABSOLUTELY_REAL_INTEGRABLE_DECREASING_PRODUCT"))
   })
   log.attempt("ABSOLUTELY_REAL_INTEGRABLE_DECREASING", () => {
-    sthm(@realanalysis.absolutely_real_integrable_decreasing())
+    sthm(@realanalysis.thm("ABSOLUTELY_REAL_INTEGRABLE_DECREASING"))
   })
   log.attempt("has_bounded_real_variation_on", () => {
-    sthm(@realanalysis.has_bounded_real_variation_on())
+    sthm(@realanalysis.thm("has_bounded_real_variation_on"))
   })
-  log.attempt("real_variation", () => sthm(@realanalysis.real_variation()))
+  log.attempt("real_variation", () => sthm(@realanalysis.thm("real_variation")))
   log.attempt("HAS_BOUNDED_REAL_VARIATION_ON_EQ", () => {
-    sthm(@realanalysis.has_bounded_real_variation_on_eq())
+    sthm(@realanalysis.thm("HAS_BOUNDED_REAL_VARIATION_ON_EQ"))
   })
   log.attempt("HAS_BOUNDED_REAL_VARIATION_ON_SUBSET", () => {
-    sthm(@realanalysis.has_bounded_real_variation_on_subset())
+    sthm(@realanalysis.thm("HAS_BOUNDED_REAL_VARIATION_ON_SUBSET"))
   })
   log.attempt("HAS_BOUNDED_REAL_VARIATION_ON_LMUL", () => {
-    sthm(@realanalysis.has_bounded_real_variation_on_lmul())
+    sthm(@realanalysis.thm("HAS_BOUNDED_REAL_VARIATION_ON_LMUL"))
   })
   log.attempt("HAS_BOUNDED_REAL_VARIATION_ON_RMUL", () => {
-    sthm(@realanalysis.has_bounded_real_variation_on_rmul())
+    sthm(@realanalysis.thm("HAS_BOUNDED_REAL_VARIATION_ON_RMUL"))
   })
   log.attempt("HAS_BOUNDED_REAL_VARIATION_ON_NEG", () => {
-    sthm(@realanalysis.has_bounded_real_variation_on_neg())
+    sthm(@realanalysis.thm("HAS_BOUNDED_REAL_VARIATION_ON_NEG"))
   })
   log.attempt("HAS_BOUNDED_REAL_VARIATION_ON_ADD", () => {
-    sthm(@realanalysis.has_bounded_real_variation_on_add())
+    sthm(@realanalysis.thm("HAS_BOUNDED_REAL_VARIATION_ON_ADD"))
   })
   log.attempt("HAS_BOUNDED_REAL_VARIATION_ON_SUB", () => {
-    sthm(@realanalysis.has_bounded_real_variation_on_sub())
+    sthm(@realanalysis.thm("HAS_BOUNDED_REAL_VARIATION_ON_SUB"))
   })
   log.attempt("HAS_BOUNDED_REAL_VARIATION_ON_NULL", () => {
-    sthm(@realanalysis.has_bounded_real_variation_on_null())
+    sthm(@realanalysis.thm("HAS_BOUNDED_REAL_VARIATION_ON_NULL"))
   })
   log.attempt("HAS_BOUNDED_REAL_VARIATION_ON_EMPTY", () => {
-    sthm(@realanalysis.has_bounded_real_variation_on_empty())
+    sthm(@realanalysis.thm("HAS_BOUNDED_REAL_VARIATION_ON_EMPTY"))
   })
   log.attempt("HAS_BOUNDED_REAL_VARIATION_ON_ABS", () => {
-    sthm(@realanalysis.has_bounded_real_variation_on_abs())
+    sthm(@realanalysis.thm("HAS_BOUNDED_REAL_VARIATION_ON_ABS"))
   })
   log.attempt("HAS_BOUNDED_REAL_VARIATION_ON_MAX", () => {
-    sthm(@realanalysis.has_bounded_real_variation_on_max())
+    sthm(@realanalysis.thm("HAS_BOUNDED_REAL_VARIATION_ON_MAX"))
   })
   log.attempt("HAS_BOUNDED_REAL_VARIATION_ON_MIN", () => {
-    sthm(@realanalysis.has_bounded_real_variation_on_min())
+    sthm(@realanalysis.thm("HAS_BOUNDED_REAL_VARIATION_ON_MIN"))
   })
   log.attempt("HAS_BOUNDED_REAL_VARIATION_ON_IMP_BOUNDED_ON_INTERVAL", () => {
-    sthm(@realanalysis.has_bounded_real_variation_on_imp_bounded_on_interval())
+    sthm(@realanalysis.thm("HAS_BOUNDED_REAL_VARIATION_ON_IMP_BOUNDED_ON_INTERVAL"))
   })
   log.attempt("HAS_BOUNDED_REAL_VARIATION_ON_MUL", () => {
-    sthm(@realanalysis.has_bounded_real_variation_on_mul())
+    sthm(@realanalysis.thm("HAS_BOUNDED_REAL_VARIATION_ON_MUL"))
   })
   log.attempt("REAL_VARIATION_POS_LE", () => {
-    sthm(@realanalysis.real_variation_pos_le())
+    sthm(@realanalysis.thm("REAL_VARIATION_POS_LE"))
   })
   log.attempt("REAL_VARIATION_GE_ABS_FUNCTION", () => {
-    sthm(@realanalysis.real_variation_ge_abs_function())
+    sthm(@realanalysis.thm("REAL_VARIATION_GE_ABS_FUNCTION"))
   })
   log.attempt("REAL_VARIATION_GE_FUNCTION", () => {
-    sthm(@realanalysis.real_variation_ge_function())
+    sthm(@realanalysis.thm("REAL_VARIATION_GE_FUNCTION"))
   })
   log.attempt("REAL_VARIATION_MONOTONE", () => {
-    sthm(@realanalysis.real_variation_monotone())
+    sthm(@realanalysis.thm("REAL_VARIATION_MONOTONE"))
   })
   log.attempt("REAL_VARIATION_NEG", () => {
-    sthm(@realanalysis.real_variation_neg())
+    sthm(@realanalysis.thm("REAL_VARIATION_NEG"))
   })
   log.attempt("REAL_VARIATION_TRIANGLE", () => {
-    sthm(@realanalysis.real_variation_triangle())
+    sthm(@realanalysis.thm("REAL_VARIATION_TRIANGLE"))
   })
   log.attempt("HAS_BOUNDED_REAL_VARIATION_ON_COMBINE", () => {
-    sthm(@realanalysis.has_bounded_real_variation_on_combine())
+    sthm(@realanalysis.thm("HAS_BOUNDED_REAL_VARIATION_ON_COMBINE"))
   })
   log.attempt("REAL_VARIATION_COMBINE", () => {
-    sthm(@realanalysis.real_variation_combine())
+    sthm(@realanalysis.thm("REAL_VARIATION_COMBINE"))
   })
   log.attempt("REAL_VARIATION_MINUS_FUNCTION_MONOTONE", () => {
-    sthm(@realanalysis.real_variation_minus_function_monotone())
+    sthm(@realanalysis.thm("REAL_VARIATION_MINUS_FUNCTION_MONOTONE"))
   })
   log.attempt("INCREASING_BOUNDED_REAL_VARIATION", () => {
-    sthm(@realanalysis.increasing_bounded_real_variation())
+    sthm(@realanalysis.thm("INCREASING_BOUNDED_REAL_VARIATION"))
   })
   log.attempt("INCREASING_REAL_VARIATION", () => {
-    sthm(@realanalysis.increasing_real_variation())
+    sthm(@realanalysis.thm("INCREASING_REAL_VARIATION"))
   })
   log.attempt("HAS_BOUNDED_REAL_VARIATION_AFFINITY2_EQ", () => {
-    sthm(@realanalysis.has_bounded_real_variation_affinity2_eq())
+    sthm(@realanalysis.thm("HAS_BOUNDED_REAL_VARIATION_AFFINITY2_EQ"))
   })
   log.attempt("REAL_VARIATION_AFFINITY2", () => {
-    sthm(@realanalysis.real_variation_affinity2())
+    sthm(@realanalysis.thm("REAL_VARIATION_AFFINITY2"))
   })
   log.attempt("HAS_BOUNDED_REAL_VARIATION_AFFINITY_EQ", () => {
-    sthm(@realanalysis.has_bounded_real_variation_affinity_eq())
+    sthm(@realanalysis.thm("HAS_BOUNDED_REAL_VARIATION_AFFINITY_EQ"))
   })
   log.attempt("REAL_VARIATION_AFFINITY", () => {
-    sthm(@realanalysis.real_variation_affinity())
+    sthm(@realanalysis.thm("REAL_VARIATION_AFFINITY"))
   })
   log.attempt("HAS_BOUNDED_REAL_VARIATION_TRANSLATION2_EQ", () => {
-    sthm(@realanalysis.has_bounded_real_variation_translation2_eq())
+    sthm(@realanalysis.thm("HAS_BOUNDED_REAL_VARIATION_TRANSLATION2_EQ"))
   })
   log.attempt("REAL_VARIATION_TRANSLATION2", () => {
-    sthm(@realanalysis.real_variation_translation2())
+    sthm(@realanalysis.thm("REAL_VARIATION_TRANSLATION2"))
   })
   log.attempt("HAS_BOUNDED_REAL_VARIATION_TRANSLATION_EQ", () => {
-    sthm(@realanalysis.has_bounded_real_variation_translation_eq())
+    sthm(@realanalysis.thm("HAS_BOUNDED_REAL_VARIATION_TRANSLATION_EQ"))
   })
   log.attempt("REAL_VARIATION_TRANSLATION", () => {
-    sthm(@realanalysis.real_variation_translation())
+    sthm(@realanalysis.thm("REAL_VARIATION_TRANSLATION"))
   })
   log.attempt("HAS_BOUNDED_REAL_VARIATION_TRANSLATION_EQ_INTERVAL", () => {
-    sthm(@realanalysis.has_bounded_real_variation_translation_eq_interval())
+    sthm(@realanalysis.thm("HAS_BOUNDED_REAL_VARIATION_TRANSLATION_EQ_INTERVAL"))
   })
   log.attempt("REAL_VARIATION_TRANSLATION_INTERVAL", () => {
-    sthm(@realanalysis.real_variation_translation_interval())
+    sthm(@realanalysis.thm("REAL_VARIATION_TRANSLATION_INTERVAL"))
   })
   log.attempt("HAS_BOUNDED_REAL_VARIATION_TRANSLATION", () => {
-    sthm(@realanalysis.has_bounded_real_variation_translation())
+    sthm(@realanalysis.thm("HAS_BOUNDED_REAL_VARIATION_TRANSLATION"))
   })
   log.attempt("HAS_BOUNDED_REAL_VARIATION_REFLECT2_EQ", () => {
-    sthm(@realanalysis.has_bounded_real_variation_reflect2_eq())
+    sthm(@realanalysis.thm("HAS_BOUNDED_REAL_VARIATION_REFLECT2_EQ"))
   })
   log.attempt("REAL_VARIATION_REFLECT2", () => {
-    sthm(@realanalysis.real_variation_reflect2())
+    sthm(@realanalysis.thm("REAL_VARIATION_REFLECT2"))
   })
   log.attempt("HAS_BOUNDED_REAL_VARIATION_REFLECT_EQ", () => {
-    sthm(@realanalysis.has_bounded_real_variation_reflect_eq())
+    sthm(@realanalysis.thm("HAS_BOUNDED_REAL_VARIATION_REFLECT_EQ"))
   })
   log.attempt("REAL_VARIATION_REFLECT", () => {
-    sthm(@realanalysis.real_variation_reflect())
+    sthm(@realanalysis.thm("REAL_VARIATION_REFLECT"))
   })
   log.attempt("HAS_BOUNDED_REAL_VARIATION_REFLECT_EQ_INTERVAL", () => {
-    sthm(@realanalysis.has_bounded_real_variation_reflect_eq_interval())
+    sthm(@realanalysis.thm("HAS_BOUNDED_REAL_VARIATION_REFLECT_EQ_INTERVAL"))
   })
   log.attempt("REAL_VARIATION_REFLECT_INTERVAL", () => {
-    sthm(@realanalysis.real_variation_reflect_interval())
+    sthm(@realanalysis.thm("REAL_VARIATION_REFLECT_INTERVAL"))
   })
   log.attempt("HAS_BOUNDED_REAL_VARIATION_DARBOUX", () => {
-    sthm(@realanalysis.has_bounded_real_variation_darboux())
+    sthm(@realanalysis.thm("HAS_BOUNDED_REAL_VARIATION_DARBOUX"))
   })
   log.attempt("HAS_BOUNDED_REAL_VARIATION_DARBOUX_STRICT", () => {
-    sthm(@realanalysis.has_bounded_real_variation_darboux_strict())
+    sthm(@realanalysis.thm("HAS_BOUNDED_REAL_VARIATION_DARBOUX_STRICT"))
   })
   log.attempt("INCREASING_LEFT_LIMIT", () => {
-    sthm(@realanalysis.increasing_left_limit())
+    sthm(@realanalysis.thm("INCREASING_LEFT_LIMIT"))
   })
   log.attempt("DECREASING_LEFT_LIMIT", () => {
-    sthm(@realanalysis.decreasing_left_limit())
+    sthm(@realanalysis.thm("DECREASING_LEFT_LIMIT"))
   })
   log.attempt("INCREASING_RIGHT_LIMIT", () => {
-    sthm(@realanalysis.increasing_right_limit())
+    sthm(@realanalysis.thm("INCREASING_RIGHT_LIMIT"))
   })
   log.attempt("DECREASING_RIGHT_LIMIT", () => {
-    sthm(@realanalysis.decreasing_right_limit())
+    sthm(@realanalysis.thm("DECREASING_RIGHT_LIMIT"))
   })
   log.attempt("HAS_BOUNDED_REAL_VARIATION_LEFT_LIMIT", () => {
-    sthm(@realanalysis.has_bounded_real_variation_left_limit())
+    sthm(@realanalysis.thm("HAS_BOUNDED_REAL_VARIATION_LEFT_LIMIT"))
   })
   log.attempt("HAS_BOUNDED_REAL_VARIATION_RIGHT_LIMIT", () => {
-    sthm(@realanalysis.has_bounded_real_variation_right_limit())
+    sthm(@realanalysis.thm("HAS_BOUNDED_REAL_VARIATION_RIGHT_LIMIT"))
   })
   log.attempt("REAL_VARIATION_CONTINUOUS_LEFT", () => {
-    sthm(@realanalysis.real_variation_continuous_left())
+    sthm(@realanalysis.thm("REAL_VARIATION_CONTINUOUS_LEFT"))
   })
   log.attempt("REAL_VARIATION_CONTINUOUS_RIGHT", () => {
-    sthm(@realanalysis.real_variation_continuous_right())
+    sthm(@realanalysis.thm("REAL_VARIATION_CONTINUOUS_RIGHT"))
   })
   log.attempt("REAL_VARIATION_CONTINUOUS", () => {
-    sthm(@realanalysis.real_variation_continuous())
+    sthm(@realanalysis.thm("REAL_VARIATION_CONTINUOUS"))
   })
   log.attempt("HAS_BOUNDED_REAL_VARIATION_DARBOUX_STRONG", () => {
-    sthm(@realanalysis.has_bounded_real_variation_darboux_strong())
+    sthm(@realanalysis.thm("HAS_BOUNDED_REAL_VARIATION_DARBOUX_STRONG"))
   })
   log.attempt("HAS_BOUNDED_REAL_VARIATION_COUNTABLE_DISCONTINUITIES", () => {
-    sthm(@realanalysis.has_bounded_real_variation_countable_discontinuities())
+    sthm(@realanalysis.thm("HAS_BOUNDED_REAL_VARIATION_COUNTABLE_DISCONTINUITIES"))
   })
   log.attempt("REAL_INTEGRABLE_REAL_BOUNDED_VARIATION_PRODUCT", () => {
-    sthm(@realanalysis.real_integrable_real_bounded_variation_product())
+    sthm(@realanalysis.thm("REAL_INTEGRABLE_REAL_BOUNDED_VARIATION_PRODUCT"))
   })
   log.attempt("REAL_LEBESGUE_DIFFERENTIATION_THEOREM", () => {
-    sthm(@realanalysis.real_lebesgue_differentiation_theorem())
+    sthm(@realanalysis.thm("REAL_LEBESGUE_DIFFERENTIATION_THEOREM"))
   })
   log.attempt("REAL_LEBESGUE_DIFFERENTIATION_THEOREM_ALT", () => {
-    sthm(@realanalysis.real_lebesgue_differentiation_theorem_alt())
+    sthm(@realanalysis.thm("REAL_LEBESGUE_DIFFERENTIATION_THEOREM_ALT"))
   })
   log.attempt("REAL_LEBESGUE_DIFFERENTIATION_THEOREM_INCREASING", () => {
-    sthm(@realanalysis.real_lebesgue_differentiation_theorem_increasing())
+    sthm(@realanalysis.thm("REAL_LEBESGUE_DIFFERENTIATION_THEOREM_INCREASING"))
   })
   log.attempt("REAL_LEBESGUE_DIFFERENTIATION_THEOREM_DECREASING", () => {
-    sthm(@realanalysis.real_lebesgue_differentiation_theorem_decreasing())
+    sthm(@realanalysis.thm("REAL_LEBESGUE_DIFFERENTIATION_THEOREM_DECREASING"))
   })
   log.attempt("LEBESGUE_DENSITY_THEOREM", () => {
-    sthm(@realanalysis.lebesgue_density_theorem())
+    sthm(@realanalysis.thm("LEBESGUE_DENSITY_THEOREM"))
   })
   // END generated theorem list
   let _ = @term_syntax.parse_term

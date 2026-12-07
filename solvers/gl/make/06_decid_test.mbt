@@ -22,26 +22,26 @@ test "GL/decid matches GL/decid.ml" {
   log.show_theory_trace("GL/decid")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("HOLDS_NNFC_UNFOLD", () => sthm(@decid.holds_nnfc_unfold()))
-  log.attempt("COMPLETENESS_NUM", () => sthm(@decid.completeness_num()))
+  log.attempt("HOLDS_NNFC_UNFOLD", () => sthm(@decid.thm("HOLDS_NNFC_UNFOLD")))
+  log.attempt("COMPLETENESS_NUM", () => sthm(@decid.thm("COMPLETENESS_NUM")))
   log.attempt("GL_second_incompleteness_theorem", () => {
-    sthm(@decid.gl_second_incompleteness_theorem())
+    sthm(@decid.thm("GL_second_incompleteness_theorem"))
   })
-  log.attempt("GL_PA_ignorance", () => sthm(@decid.gl_pa_ignorance()))
+  log.attempt("GL_PA_ignorance", () => sthm(@decid.thm("GL_PA_ignorance")))
   log.attempt("GL_PA_undecidability_of_consistency", () => {
-    sthm(@decid.gl_pa_undecidability_of_consistency())
+    sthm(@decid.thm("GL_PA_undecidability_of_consistency"))
   })
   log.attempt("GL_undecidability_of_Godels_formula", () => {
-    sthm(@decid.gl_undecidability_of_godels_formula())
+    sthm(@decid.thm("GL_undecidability_of_Godels_formula"))
   })
   log.attempt("GL_reflection_and_iterated_consistency", () => {
-    sthm(@decid.gl_reflection_and_iterated_consistency())
+    sthm(@decid.thm("GL_reflection_and_iterated_consistency"))
   })
   log.attempt("GL_Godel_sentence_equiconsistent_consistency", () => {
-    sthm(@decid.gl_godel_sentence_equiconsistent_consistency())
+    sthm(@decid.thm("GL_Godel_sentence_equiconsistent_consistency"))
   })
   log.attempt("GL_arithmetical_fixpoint", () => {
-    sthm(@decid.gl_arithmetical_fixpoint())
+    sthm(@decid.thm("GL_arithmetical_fixpoint"))
   })
   // END generated theorem list
   let _ = @term_syntax.parse_term

@@ -4,6 +4,12 @@
 let thm_store : @theory.Store = @theory.store("Formal_ineqs/arith/arith_num")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// arith_base
 fn step_1() -> Unit {
   arith_base_c.set(@arith_options.base().val)
@@ -133,12 +139,6 @@ fn step_9() -> Unit raise {
 }
 
 ///|
-/// `Arith_num.num_def`
-pub fn num_def() -> @kernel.Thm {
-  thm_store.get("num_def")
-}
-
-///|
 /// num_const
 fn step_10() -> Unit raise {
   num_const_c.set(@kernel.mk_const(num_name(), @list.List([])))
@@ -156,26 +156,14 @@ pub fn num_const() -> @kernel.Term {
 ///|
 /// num_def_sym
 fn step_11() -> Unit raise {
-  thm_store.set("num_def_sym", @equal.sym(num_def()))
-}
-
-///|
-/// `num_def_sym` (not in the signature of its module)
-pub fn num_def_sym() -> @kernel.Thm {
-  thm_store.get("num_def_sym")
+  thm_store.set("num_def_sym", @equal.sym(thm_store.get("num_def")))
 }
 
 ///|
 /// NUM_THM
 fn step_12() -> Unit raise {
-  let t2 = @simp.rewrite_tac(@list.List([num_def(), @nums.numeral()]))
+  let t2 = @simp.rewrite_tac(@list.List([thm_store.get("num_def"), @nums.thm("NUMERAL")]))
   thm_store.set("NUM_THM", @tactics.prove(@basics.mk_eq(@kernel.mk_comb(num_const(), @misc_vars.n_var_num()), @misc_vars.n_var_num()), t2))
-}
-
-///|
-/// `Arith_num.NUM_THM`
-pub fn num_thm() -> @kernel.Thm {
-  thm_store.get("NUM_THM")
 }
 
 ///|
@@ -301,12 +289,6 @@ fn step_19() -> Unit raise {
 }
 
 ///|
-/// `b0_def` (not in the signature of its module)
-pub fn b0_def() -> @kernel.Thm {
-  thm_store.get("b0_def")
-}
-
-///|
 /// b0_const
 fn step_20() -> Unit raise {
   b0_const_c.set(@lib.array_get(const_array(), 0))
@@ -354,29 +336,17 @@ pub fn max_const() -> @kernel.Term {
 ///|
 /// ADD_0_n
 fn step_23() -> Unit raise {
-  let t10 = @simp.rewrite_tac(@list.List([@equal.gsym(@calc_num.arith_add()), @arith.add_clauses()]))
-  let t11 = @tactics.then_tac(@simp.once_rewrite_tac(@list.List([@equal.gsym(@nums.numeral())])), t10)
+  let t10 = @simp.rewrite_tac(@list.List([@equal.gsym(@calc_num.thm("ARITH_ADD")), @arith.thm("ADD_CLAUSES")]))
+  let t11 = @tactics.then_tac(@simp.once_rewrite_tac(@list.List([@equal.gsym(@nums.thm("NUMERAL"))])), t10)
   thm_store.set("ADD_0_n", @tactics.prove(@term_syntax.parse_term("_0 + (n : Num) == n"), t11))
-}
-
-///|
-/// `ADD_0_n` (not in the signature of its module)
-pub fn add_0_n() -> @kernel.Thm {
-  thm_store.get("ADD_0_n")
 }
 
 ///|
 /// ADD_n_0
 fn step_24() -> Unit raise {
-  let t12 = @simp.rewrite_tac(@list.List([@equal.gsym(@calc_num.arith_add()), @arith.add_clauses()]))
-  let t13 = @tactics.then_tac(@simp.once_rewrite_tac(@list.List([@equal.gsym(@nums.numeral())])), t12)
+  let t12 = @simp.rewrite_tac(@list.List([@equal.gsym(@calc_num.thm("ARITH_ADD")), @arith.thm("ADD_CLAUSES")]))
+  let t13 = @tactics.then_tac(@simp.once_rewrite_tac(@list.List([@equal.gsym(@nums.thm("NUMERAL"))])), t12)
   thm_store.set("ADD_n_0", @tactics.prove(@term_syntax.parse_term("(n : Num) + _0 == n"), t13))
-}
-
-///|
-/// `ADD_n_0` (not in the signature of its module)
-pub fn add_n_0() -> @kernel.Thm {
-  thm_store.get("ADD_n_0")
 }
 
 ///|
@@ -386,21 +356,15 @@ fn step_25() -> Unit raise {
     let th = x19
     @simp.once_rewrite_tac(@list.List([th]))
   })
-  let t18 = @list.List([@simp.rewrite_tac(@list.List([@nums.numeral()])), @tactics.all_tac])
+  let t18 = @list.List([@simp.rewrite_tac(@list.List([@nums.thm("NUMERAL")])), @tactics.all_tac])
   let t17 = @tactics.subgoal_then(@term_syntax.parse_term("_0 == 0"), fn(x14 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s15 = @tactics.mp_tac(x14)
     fn(x16 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
       s15(x16)
     }
   })
-  let t22 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@simp.rewrite_tac(@list.List([@nums.numeral()])), t17), t18), t21), @int.arith_tac)
+  let t22 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@simp.rewrite_tac(@list.List([@nums.thm("NUMERAL")])), t17), t18), t21), @int.arith_tac)
   thm_store.set("MUL_n_0", @tactics.prove(@term_syntax.parse_term("(n : Num) * _0 == 0"), t22))
-}
-
-///|
-/// `MUL_n_0` (not in the signature of its module)
-pub fn mul_n_0() -> @kernel.Thm {
-  thm_store.get("MUL_n_0")
 }
 
 ///|
@@ -411,7 +375,7 @@ pub fn def_thm(x23 : Int64) -> @kernel.Thm raise {
   let bi0 = @kernel.mk_comb(@lib.array_get(const_array(), @lib.int64_to_int(i)), @misc_vars.zero_const())
   let b0n = @kernel.mk_comb(@lib.array_get(const_array(), 0), @misc_vars.n_var_num())
   let rhs = @basics.mk_binop(@misc_vars.add_op_num(), bi0, b0n)
-  let t25 = @simp.rewrite_tac(@list.List([mul_n_0(), @arith.add_clauses()]))
+  let t25 = @simp.rewrite_tac(@list.List([thm_store.get("MUL_n_0"), @arith.thm("ADD_CLAUSES")]))
   let t24 = @lib.array_get(def_array(), 0)
   let t26 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@lib.array_get(def_array(), @lib.int64_to_int(i)), t24])), t25), @int.arith_tac)
   @tactics.prove(@basics.mk_eq(bin, rhs), t26)
@@ -435,28 +399,16 @@ pub fn def_thm_array() -> FixedArray[@kernel.Thm] {
 ///|
 /// B0_0
 fn step_27() -> Unit raise {
-  let t27 = @simp.rewrite_tac(@list.List([b0_def(), mul_n_0(), @arith.add_clauses(), @nums.numeral()]))
+  let t27 = @simp.rewrite_tac(@list.List([thm_store.get("b0_def"), thm_store.get("MUL_n_0"), @arith.thm("ADD_CLAUSES"), @nums.thm("NUMERAL")]))
   thm_store.set("B0_0", @tactics.prove(@basics.mk_eq(@kernel.mk_comb(b0_const(), @misc_vars.zero_const()), @misc_vars.zero_const()), t27))
-}
-
-///|
-/// `B0_0` (not in the signature of its module)
-pub fn b0_0() -> @kernel.Thm {
-  thm_store.get("B0_0")
 }
 
 ///|
 /// B0_EXPLICIT
 fn step_28() -> Unit raise {
-  let t29 = @simp.rewrite_tac(@list.List([b0_def(), @arith.add_clauses()]))
+  let t29 = @simp.rewrite_tac(@list.List([thm_store.get("b0_def"), @arith.thm("ADD_CLAUSES")]))
   let t28 = @basics.mk_binop(@misc_vars.mul_op_num(), max_const(), @misc_vars.n_var_num())
   thm_store.set("B0_EXPLICIT", @tactics.prove(@basics.mk_eq(@kernel.mk_comb(b0_const(), @misc_vars.n_var_num()), t28), t29))
-}
-
-///|
-/// `B0_EXPLICIT` (not in the signature of its module)
-pub fn b0_explicit() -> @kernel.Thm {
-  thm_store.get("B0_EXPLICIT")
 }
 
 ///|
@@ -723,47 +675,23 @@ fn step_40() -> Unit raise {
 }
 
 ///|
-/// `DIV_BASE` (not in the signature of its module)
-pub fn div_base() -> @kernel.Thm {
-  thm_store.get("DIV_BASE")
-}
-
-///|
 /// ZERO_EQ_ZERO
 fn step_41() -> Unit raise {
   let t47 = @term_syntax.parse_term("0 == _0")
-  let t48 = @simp.rewrite_conv(@list.List([@nums.numeral()]))
+  let t48 = @simp.rewrite_conv(@list.List([@nums.thm("NUMERAL")]))
   thm_store.set("ZERO_EQ_ZERO", @bool.eqt_elim(t48(t47)))
-}
-
-///|
-/// `ZERO_EQ_ZERO` (not in the signature of its module)
-pub fn zero_eq_zero() -> @kernel.Thm {
-  thm_store.get("ZERO_EQ_ZERO")
 }
 
 ///|
 /// SYM_ZERO_EQ_ZERO
 fn step_42() -> Unit raise {
-  thm_store.set("SYM_ZERO_EQ_ZERO", @equal.sym(zero_eq_zero()))
-}
-
-///|
-/// `SYM_ZERO_EQ_ZERO` (not in the signature of its module)
-pub fn sym_zero_eq_zero() -> @kernel.Thm {
-  thm_store.get("SYM_ZERO_EQ_ZERO")
+  thm_store.set("SYM_ZERO_EQ_ZERO", @equal.sym(thm_store.get("ZERO_EQ_ZERO")))
 }
 
 ///|
 /// SYM_NUM_THM
 fn step_43() -> Unit raise {
-  thm_store.set("SYM_NUM_THM", @equal.sym(num_thm()))
-}
-
-///|
-/// `SYM_NUM_THM` (not in the signature of its module)
-pub fn sym_num_thm() -> @kernel.Thm {
-  thm_store.get("SYM_NUM_THM")
+  thm_store.set("SYM_NUM_THM", @equal.sym(thm_store.get("NUM_THM")))
 }
 
 ///|
@@ -773,13 +701,13 @@ pub fn numeral_to_num_conv(x49 : @kernel.Term) -> @kernel.Thm raise {
   fn raw_conv(x50 : @kernel.Term) -> @kernel.Thm raise {
     let tm_1 = x50
     if (@kernel.rand(tm_1) == @misc_vars.zero_const()) {
-      zero_eq_zero()
+      thm_store.get("ZERO_EQ_ZERO")
     } else {
       let th_div = @calc_num.num_div_conv(@basics.mk_binop(@misc_vars.div_op_num(), tm_1, max_const()))
       let th_mod = @calc_num.num_mod_conv(@basics.mk_binop(mod_op_num(), tm_1, max_const()))
       let q_tm = @kernel.rand(@kernel.concl(th_div))
       let r_tm = @kernel.rand(@kernel.concl(th_mod))
-      let th0 = @kernel.inst_rule(@list.List([(tm_1, @misc_vars.m_var_num()), (q_tm, @misc_vars.q_var_num()), (r_tm, @misc_vars.r_var_num())]), div_base())
+      let th0 = @kernel.inst_rule(@list.List([(tm_1, @misc_vars.m_var_num()), (q_tm, @misc_vars.q_var_num()), (r_tm, @misc_vars.r_var_num())]), thm_store.get("DIV_BASE"))
       let th1 = @misc_functions.my_prove_hyp(th_mod, @misc_functions.my_prove_hyp(th_div, th0))
       let r = @nums.dest_small_numeral(r_tm)
       let th2 = @kernel.inst_rule(@list.List([(q_tm, @misc_vars.n_var_num())]), @lib.array_get(th_num_conv(), @lib.int64_to_int(r)))
@@ -798,7 +726,7 @@ pub fn numeral_to_num_conv(x49 : @kernel.Term) -> @kernel.Thm raise {
   } else {
     let th0_1 = raw_conv(tm)
     let n_tm = @kernel.rand(@kernel.concl(th0_1))
-    @kernel.trans(th0_1, @kernel.inst_rule(@list.List([(n_tm, @misc_vars.n_var_num())]), sym_num_thm()))
+    @kernel.trans(th0_1, @kernel.inst_rule(@list.List([(n_tm, @misc_vars.n_var_num())]), thm_store.get("SYM_NUM_THM")))
   }
 }
 
@@ -847,7 +775,7 @@ pub fn num_to_numeral_conv(x59 : @kernel.Term) -> @kernel.Thm raise {
   fn raw_conv(x60 : @kernel.Term) -> @kernel.Thm raise {
     let tm_1 = x60
     if (tm_1 == @misc_vars.zero_const()) {
-      sym_zero_eq_zero()
+      thm_store.get("SYM_ZERO_EQ_ZERO")
     } else {
       let (b_tm, n_tm) = @kernel.dest_comb(tm_1)
       let n_th = raw_conv(n_tm)
@@ -872,7 +800,7 @@ pub fn num_to_numeral_conv(x59 : @kernel.Term) -> @kernel.Thm raise {
   })(@kernel.dest_const(ltm_1)) != num_name()) {
     raise Failure("NUM_TO_NUMERAL_CONV")
   } else {
-    let num_th = @kernel.inst_rule(@list.List([(rtm_1, @misc_vars.n_var_num())]), num_thm())
+    let num_th = @kernel.inst_rule(@list.List([(rtm_1, @misc_vars.n_var_num())]), thm_store.get("NUM_THM"))
     let th0_1 = raw_conv(rtm_1)
     @kernel.trans(num_th, th0_1)
   }
@@ -881,29 +809,17 @@ pub fn num_to_numeral_conv(x59 : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// SUC_NUM
 fn step_46() -> Unit raise {
-  let t64 = @simp.rewrite_tac(@list.List([num_def(), @nums.numeral()]))
+  let t64 = @simp.rewrite_tac(@list.List([thm_store.get("num_def"), @nums.thm("NUMERAL")]))
   let t63 = @kernel.mk_comb(num_const(), @kernel.mk_comb(@misc_vars.suc_op_num(), @misc_vars.n_var_num()))
   thm_store.set("SUC_NUM", @tactics.prove(@basics.mk_eq(@kernel.mk_comb(@misc_vars.suc_op_num(), @kernel.mk_comb(num_const(), @misc_vars.n_var_num())), t63), t64))
 }
 
 ///|
-/// `SUC_NUM` (not in the signature of its module)
-pub fn suc_num() -> @kernel.Thm {
-  thm_store.get("SUC_NUM")
-}
-
-///|
 /// SUC_0
 fn step_47() -> Unit raise {
-  let t66 = @simp.rewrite_tac(@list.List([@lib.array_get(def_array(), 1), mul_n_0(), @calc_num.arith_suc(), @nums.numeral(), @calc_num.arith_add()]))
+  let t66 = @simp.rewrite_tac(@list.List([@lib.array_get(def_array(), 1), thm_store.get("MUL_n_0"), @calc_num.thm("ARITH_SUC"), @nums.thm("NUMERAL"), @calc_num.thm("ARITH_ADD")]))
   let t65 = @kernel.mk_comb(@lib.array_get(const_array(), 1), @misc_vars.zero_const())
   thm_store.set("SUC_0", @tactics.prove(@basics.mk_eq(@term_syntax.parse_term("SUC(_0)"), t65), t66))
-}
-
-///|
-/// `SUC_0` (not in the signature of its module)
-pub fn suc_0() -> @kernel.Thm {
-  thm_store.get("SUC_0")
 }
 
 ///|
@@ -985,12 +901,6 @@ fn step_51() -> Unit raise {
 }
 
 ///|
-/// `SUC_MAX` (not in the signature of its module)
-pub fn suc_max() -> @kernel.Thm {
-  thm_store.get("SUC_MAX")
-}
-
-///|
 /// bit_max_name
 fn step_52() -> Unit raise {
   bit_max_name_c.set(@lib.array_get(names_array(), @lib.int64_to_int((maximum() - 1L))))
@@ -1011,12 +921,12 @@ pub fn raw_suc_conv_hash(x73 : @kernel.Term) -> @kernel.Thm raise {
   let tm = x73
   let otm = @kernel.rand(tm)
   if (otm == @misc_vars.zero_const()) {
-    suc_0()
+    thm_store.get("SUC_0")
   } else {
     let (btm, ntm) = @kernel.dest_comb(otm)
     let cn = @kernel.dest_const(btm).0
     if (cn == bit_max_name()) {
-      let th = @kernel.inst_rule(@list.List([(ntm, @misc_vars.n_var_num())]), suc_max())
+      let th = @kernel.inst_rule(@list.List([(ntm, @misc_vars.n_var_num())]), thm_store.get("SUC_MAX"))
       let (ltm, rtm) = @kernel.dest_comb(@kernel.rand(@kernel.concl(th)))
       @kernel.trans(th, @equal.ap_term(ltm, raw_suc_conv_hash(rtm)))
     } else {
@@ -1031,7 +941,7 @@ pub fn raw_suc_conv_hash(x73 : @kernel.Term) -> @kernel.Thm raise {
 pub fn num_suc_hash_conv(x74 : @kernel.Term) -> @kernel.Thm raise {
   let tm = x74
   let ntm = @kernel.rand(@kernel.rand(tm))
-  let th = @kernel.inst_rule(@list.List([(ntm, @misc_vars.n_var_num())]), suc_num())
+  let th = @kernel.inst_rule(@list.List([(ntm, @misc_vars.n_var_num())]), thm_store.get("SUC_NUM"))
   let (lhs, rhs) = @kernel.dest_eq(@kernel.concl(th))
   if (lhs != tm) {
     raise Failure("NUM_SUC_HASH_CONV")
@@ -1044,57 +954,33 @@ pub fn num_suc_hash_conv(x74 : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// EQ_0_NUM
 fn step_53() -> Unit raise {
-  let t77 = @simp.rewrite_tac(@list.List([num_def(), @nums.numeral()]))
+  let t77 = @simp.rewrite_tac(@list.List([thm_store.get("num_def"), @nums.thm("NUMERAL")]))
   let t76 = @term_syntax.parse_term("(n : Num) == _0")
   let t75 = @term_syntax.parse_term("_0")
   thm_store.set("EQ_0_NUM", @tactics.prove(@basics.mk_eq(@basics.mk_eq(@kernel.mk_comb(num_const(), @misc_vars.n_var_num()), t75), t76), t77))
 }
 
 ///|
-/// `EQ_0_NUM` (not in the signature of its module)
-pub fn eq_0_num() -> @kernel.Thm {
-  thm_store.get("EQ_0_NUM")
-}
-
-///|
 /// EQ_B0_0
 fn step_54() -> Unit raise {
-  let t80 = @simp.rewrite_tac(@list.List([b0_def(), @arith.add_clauses(), @nums.numeral(), @simp.rewrite_rule(@list.List([@nums.numeral()]))(@arith.mult_eq_0()), @calc_num.arith_eq()]))
+  let t80 = @simp.rewrite_tac(@list.List([thm_store.get("b0_def"), @arith.thm("ADD_CLAUSES"), @nums.thm("NUMERAL"), @simp.rewrite_rule(@list.List([@nums.thm("NUMERAL")]))(@arith.thm("MULT_EQ_0")), @calc_num.thm("ARITH_EQ")]))
   let t79 = @term_syntax.parse_term("(n : Num) == _0")
   let t78 = @term_syntax.parse_term("_0")
   thm_store.set("EQ_B0_0", @tactics.prove(@basics.mk_eq(@basics.mk_eq(@kernel.mk_comb(b0_const(), @misc_vars.n_var_num()), t78), t79), t80))
 }
 
 ///|
-/// `EQ_B0_0` (not in the signature of its module)
-pub fn eq_b0_0() -> @kernel.Thm {
-  thm_store.get("EQ_B0_0")
-}
-
-///|
 /// EQ_0_0
 fn step_55() -> Unit raise {
-  let t81 = @simp.rewrite_tac(@list.List([@calc_num.arith_eq()]))
+  let t81 = @simp.rewrite_tac(@list.List([@calc_num.thm("ARITH_EQ")]))
   thm_store.set("EQ_0_0", @tactics.prove(@term_syntax.parse_term("(_0 == _0) == true"), t81))
-}
-
-///|
-/// `EQ_0_0` (not in the signature of its module)
-pub fn eq_0_0() -> @kernel.Thm {
-  thm_store.get("EQ_0_0")
 }
 
 ///|
 /// eq_0_lemma
 fn step_56() -> Unit raise {
   let t82 = @int.arith_rule(@term_syntax.parse_term("((a : Num) + (b : Num) == 0) == (a == 0 && b == 0)"))
-  thm_store.set("eq_0_lemma", @simp.rewrite_rule(@list.List([@nums.numeral()]))(t82))
-}
-
-///|
-/// `eq_0_lemma` (not in the signature of its module)
-pub fn eq_0_lemma() -> @kernel.Thm {
-  thm_store.get("eq_0_lemma")
+  thm_store.set("eq_0_lemma", @simp.rewrite_rule(@list.List([@nums.thm("NUMERAL")]))(t82))
 }
 
 ///|
@@ -1102,7 +988,7 @@ pub fn eq_0_lemma() -> @kernel.Thm {
 pub fn eq_0_i(x83 : Int64) -> @kernel.Thm raise {
   let i = x83
   let concl = @basics.mk_eq(@basics.mk_eq(@kernel.mk_comb(@lib.array_get(const_array(), @lib.int64_to_int(i)), @misc_vars.n_var_num()), @misc_vars.zero_const()), @misc_vars.f_const())
-  @tactics.prove(concl, @simp.rewrite_tac(@list.List([@lib.array_get(def_array(), @lib.int64_to_int(i)), eq_0_lemma(), @nums.numeral(), @calc_num.arith_eq()])))
+  @tactics.prove(concl, @simp.rewrite_tac(@list.List([@lib.array_get(def_array(), @lib.int64_to_int(i)), thm_store.get("eq_0_lemma"), @nums.thm("NUMERAL"), @calc_num.thm("ARITH_EQ")])))
 }
 
 ///|
@@ -1111,7 +997,7 @@ fn step_57() -> Unit raise {
   th_eq0_array_c.set(@lib.array_init(maximum(), fn(x84 : Int64) -> @kernel.Thm raise {
     let i = x84
     if (i == 0L) {
-      eq_0_0()
+      thm_store.get("EQ_0_0")
     } else {
       eq_0_i(i)
     }
@@ -1167,14 +1053,14 @@ fn step_59() -> Unit raise {
 pub fn raw_eq0_hash_conv(x88 : @kernel.Term) -> @kernel.Thm raise {
   let rtm = x88
   if (rtm == @misc_vars.zero_const()) {
-    eq_0_0()
+    thm_store.get("EQ_0_0")
   } else {
     let (b_tm, n_tm) = @kernel.dest_comb(rtm)
     let cn = (fn(x89 : (String, @kernel.HolType)) -> String {
       x89.0
     })(@kernel.dest_const(b_tm))
     if (cn == b0_name()) {
-      let th0 = @kernel.inst_rule(@list.List([(n_tm, @misc_vars.n_var_num())]), eq_b0_0())
+      let th0 = @kernel.inst_rule(@list.List([(n_tm, @misc_vars.n_var_num())]), thm_store.get("EQ_B0_0"))
       let th1 = raw_eq0_hash_conv(n_tm)
       @kernel.trans(th0, th1)
     } else {
@@ -1189,42 +1075,30 @@ pub fn raw_eq0_hash_conv(x88 : @kernel.Term) -> @kernel.Thm raise {
 pub fn num_eq0_hash_conv(x90 : @kernel.Term) -> @kernel.Thm raise {
   let rtm = x90
   let n_tm = @kernel.rand(rtm)
-  let th = @kernel.inst_rule(@list.List([(n_tm, @misc_vars.n_var_num())]), eq_0_num())
+  let th = @kernel.inst_rule(@list.List([(n_tm, @misc_vars.n_var_num())]), thm_store.get("EQ_0_NUM"))
   @kernel.trans(th, raw_eq0_hash_conv(n_tm))
 }
 
 ///|
 /// PRE_NUM
 fn step_60() -> Unit raise {
-  let t92 = @simp.rewrite_tac(@list.List([num_def(), @nums.numeral()]))
+  let t92 = @simp.rewrite_tac(@list.List([thm_store.get("num_def"), @nums.thm("NUMERAL")]))
   let t91 = @kernel.mk_comb(num_const(), @kernel.mk_comb(@misc_vars.pre_op_num(), @misc_vars.n_var_num()))
   thm_store.set("PRE_NUM", @tactics.prove(@basics.mk_eq(@kernel.mk_comb(@misc_vars.pre_op_num(), @kernel.mk_comb(num_const(), @misc_vars.n_var_num())), t91), t92))
 }
 
 ///|
-/// `PRE_NUM` (not in the signature of its module)
-pub fn pre_num() -> @kernel.Thm {
-  thm_store.get("PRE_NUM")
-}
-
-///|
 /// PRE_0
 fn step_61() -> Unit raise {
-  let t93 = @simp.simp_tac(@list.List([@nums.numeral()]))
-  let t94 = @tactics.then_tac(@tactics.mp_tac(@bool.conjunct1(@arith.pre())), t93)
+  let t93 = @simp.simp_tac(@list.List([@nums.thm("NUMERAL")]))
+  let t94 = @tactics.then_tac(@tactics.mp_tac(@bool.conjunct1(@arith.thm("PRE"))), t93)
   thm_store.set("PRE_0", @tactics.prove(@term_syntax.parse_term("PRE(_0) == _0"), t94))
-}
-
-///|
-/// `PRE_0` (not in the signature of its module)
-pub fn pre_0() -> @kernel.Thm {
-  thm_store.get("PRE_0")
 }
 
 ///|
 /// PRE_B1_0
 fn step_62() -> Unit raise {
-  let t98 = @simp.rewrite_tac(@list.List([@lib.array_get(def_array(), 1), mul_n_0(), @calc_num.arith_add(), @nums.numeral(), @calc_num.arith_pre(), @calc_num.arith_eq()]))
+  let t98 = @simp.rewrite_tac(@list.List([@lib.array_get(def_array(), 1), thm_store.get("MUL_n_0"), @calc_num.thm("ARITH_ADD"), @nums.thm("NUMERAL"), @calc_num.thm("ARITH_PRE"), @calc_num.thm("ARITH_EQ")]))
   let t97 = @term_syntax.parse_term("_0")
   let t95 = @term_syntax.parse_term("_0")
   let t96 = @kernel.mk_comb(@lib.array_get(const_array(), 1), t95)
@@ -1232,20 +1106,14 @@ fn step_62() -> Unit raise {
 }
 
 ///|
-/// `PRE_B1_0` (not in the signature of its module)
-pub fn pre_b1_0() -> @kernel.Thm {
-  thm_store.get("PRE_B1_0")
-}
-
-///|
 /// PRE_B0_n0
 fn step_63() -> Unit raise {
-  let t106 = @simp.rewrite_tac(@list.List([@nums.numeral(), @calc_num.arith_pre()]))
+  let t106 = @simp.rewrite_tac(@list.List([@nums.thm("NUMERAL"), @calc_num.thm("ARITH_PRE")]))
   let t105 = @tactics.disch_then(fn(x103 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     let th = x103
-    @simp.rewrite_tac(@list.List([th, mul_n_0()]))
+    @simp.rewrite_tac(@list.List([th, thm_store.get("MUL_n_0")]))
   })
-  let t107 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([b0_explicit()])), t105), t106)
+  let t107 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("B0_EXPLICIT")])), t105), t106)
   let t101 = @term_syntax.parse_term("_0")
   let t100 = @kernel.mk_comb(b0_const(), @term_syntax.parse_term("(n : Num)"))
   let t102 = @basics.mk_eq(@kernel.mk_comb(@term_syntax.parse_term("PRE"), t100), t101)
@@ -1256,21 +1124,15 @@ fn step_63() -> Unit raise {
 }
 
 ///|
-/// `PRE_B0_n0` (not in the signature of its module)
-pub fn pre_b0_n0() -> @kernel.Thm {
-  thm_store.get("PRE_B0_n0")
-}
-
-///|
 /// PRE_B0_n1
 fn step_64() -> Unit raise {
-  let t116 = @tactics.then_tac(@simp.rewrite_tac(@list.List([b0_explicit(), @lib.array_get(def_array(), @lib.int64_to_int((maximum() - 1L)))])), @int.arith_tac)
+  let t116 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("B0_EXPLICIT"), @lib.array_get(def_array(), @lib.int64_to_int((maximum() - 1L)))])), @int.arith_tac)
   let t113 = @term_syntax.parse_term("PRE((n : Num))")
   let t114 = @kernel.mk_comb(@lib.array_get(const_array(), @lib.int64_to_int((maximum() - 1L))), t113)
   let t112 = @kernel.mk_comb(b0_const(), @term_syntax.parse_term("(n : Num)"))
   let t115 = @basics.mk_eq(@kernel.mk_comb(@term_syntax.parse_term("PRE"), t112), t114)
   let t117 = (@bool.mk_imp(@term_syntax.parse_term("((n : Num) == 0) == false"), t115), t116)
-  let t109 = @simp.pure_rewrite_rule(@list.List([@nums.numeral()]))
+  let t109 = @simp.pure_rewrite_rule(@list.List([@nums.thm("NUMERAL")]))
   thm_store.set("PRE_B0_n1", (fn(x110 : @kernel.Thm) -> @kernel.Thm raise {
     @bool.undisch_all(t109(x110))
   })((fn(x111 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
@@ -1279,25 +1141,13 @@ fn step_64() -> Unit raise {
 }
 
 ///|
-/// `PRE_B0_n1` (not in the signature of its module)
-pub fn pre_b0_n1() -> @kernel.Thm {
-  thm_store.get("PRE_B0_n1")
-}
-
-///|
 /// PRE_lemma
 fn step_65() -> Unit raise {
   let t120 = @term_syntax.parse_term("((n : Num) == 0) == false → (SUC((m : Num)) == n) == (PRE(n) == m)")
-  let t118 = @simp.pure_rewrite_rule(@list.List([@nums.numeral()]))
+  let t118 = @simp.pure_rewrite_rule(@list.List([@nums.thm("NUMERAL")]))
   thm_store.set("PRE_lemma", (fn(x119 : @kernel.Thm) -> @kernel.Thm raise {
     @bool.undisch_all(t118(x119))
   })(@int.arith_rule(t120)))
-}
-
-///|
-/// `PRE_lemma` (not in the signature of its module)
-pub fn pre_lemma() -> @kernel.Thm {
-  thm_store.get("PRE_lemma")
 }
 
 ///|
@@ -1310,7 +1160,7 @@ pub fn pre_th(x121 : Int64) -> @kernel.Thm raise {
   let suc_th_1 = raw_suc_conv_hash(suc_tm)
   let n_tm = @kernel.rand(@kernel.concl(suc_th_1))
   let n0_th = raw_eq0_hash_conv(n_tm)
-  let th0 = @kernel.inst_rule(@list.List([(pre_tm, @misc_vars.m_var_num()), (n_tm, @misc_vars.n_var_num())]), pre_lemma())
+  let th0 = @kernel.inst_rule(@list.List([(pre_tm, @misc_vars.m_var_num()), (n_tm, @misc_vars.n_var_num())]), thm_store.get("PRE_lemma"))
   @misc_functions.my_prove_hyp(n0_th, @kernel.eq_mp(th0, suc_th_1))
 }
 
@@ -1393,39 +1243,33 @@ fn step_70() -> Unit raise {
 }
 
 ///|
-/// `b1_pre_thm` (not in the signature of its module)
-pub fn b1_pre_thm() -> @kernel.Thm {
-  thm_store.get("b1_pre_thm")
-}
-
-///|
 /// `raw_pre_hash_conv`
 pub fn raw_pre_hash_conv(x126 : @kernel.Term) -> @kernel.Thm raise {
   let tm = x126
   let otm = @kernel.rand(tm)
   if (otm == @misc_vars.zero_const()) {
-    pre_0()
+    thm_store.get("PRE_0")
   } else {
     let (btm, ntm) = @kernel.dest_comb(otm)
     let cn = @kernel.dest_const(btm).0
     if (cn == b0_name()) {
       let n_th = raw_eq0_hash_conv(ntm)
       if (@kernel.rand(@kernel.concl(n_th)) == @misc_vars.f_const()) {
-        let th0 = @kernel.inst_rule(@list.List([(ntm, @misc_vars.n_var_num())]), pre_b0_n1())
+        let th0 = @kernel.inst_rule(@list.List([(ntm, @misc_vars.n_var_num())]), thm_store.get("PRE_B0_n1"))
         let th1 = @misc_functions.my_prove_hyp(n_th, th0)
         let (ltm, rtm) = @kernel.dest_comb(@kernel.rand(@kernel.concl(th1)))
         let th2 = raw_pre_hash_conv(rtm)
         @kernel.trans(th1, @equal.ap_term(ltm, th2))
       } else {
-        let th = @kernel.inst_rule(@list.List([(ntm, @misc_vars.n_var_num())]), pre_b0_n0())
+        let th = @kernel.inst_rule(@list.List([(ntm, @misc_vars.n_var_num())]), thm_store.get("PRE_B0_n0"))
         @misc_functions.my_prove_hyp(n_th, th)
       }
     } else {
       if (cn == b1_name()) {
         if (ntm == @misc_vars.zero_const()) {
-          pre_b1_0()
+          thm_store.get("PRE_B1_0")
         } else {
-          @kernel.inst_rule(@list.List([(ntm, @misc_vars.n_var_num())]), b1_pre_thm())
+          @kernel.inst_rule(@list.List([(ntm, @misc_vars.n_var_num())]), thm_store.get("b1_pre_thm"))
         }
       } else {
         @kernel.inst_rule(@list.List([(ntm, @misc_vars.n_var_num())]), (match th_pre_table().get(cn) { Some(v) => v
@@ -1440,7 +1284,7 @@ pub fn raw_pre_hash_conv(x126 : @kernel.Term) -> @kernel.Thm raise {
 pub fn num_pre_hash_conv(x127 : @kernel.Term) -> @kernel.Thm raise {
   let tm = x127
   let ntm = @kernel.rand(@kernel.rand(tm))
-  let th = @kernel.inst_rule(@list.List([(ntm, @misc_vars.n_var_num())]), pre_num())
+  let th = @kernel.inst_rule(@list.List([(ntm, @misc_vars.n_var_num())]), thm_store.get("PRE_NUM"))
   let (lhs, rhs) = @kernel.dest_eq(@kernel.concl(th))
   if (lhs != tm) {
     raise Failure("NUM_PRE_HASH_CONV")
@@ -1468,50 +1312,32 @@ pub fn gt0_table() -> Map[String, @kernel.Thm] {
 ///|
 /// GT0_NUM
 fn step_72() -> Unit raise {
-  let t129 = @simp.rewrite_tac(@list.List([@nums.numeral()]))
+  let t129 = @simp.rewrite_tac(@list.List([@nums.thm("NUMERAL")]))
   let t130 = (@term_syntax.parse_term("(0 < NUMERAL((n : Num))) == (_0 < n)"), t129)
-  let t131 = @simp.rewrite_rule(@list.List([@equal.gsym(num_def())]))
+  let t131 = @simp.rewrite_rule(@list.List([@equal.gsym(thm_store.get("num_def"))]))
   thm_store.set("GT0_NUM", t131((fn(x128 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x128.0, x128.1)
   })(t130)))
 }
 
 ///|
-/// `GT0_NUM` (not in the signature of its module)
-pub fn gt0_num() -> @kernel.Thm {
-  thm_store.get("GT0_NUM")
-}
-
-///|
 /// gt0_0
 fn step_73() -> Unit raise {
-  let t132 = @simp.rewrite_tac(@list.List([@calc_num.arith_lt()]))
+  let t132 = @simp.rewrite_tac(@list.List([@calc_num.thm("ARITH_LT")]))
   thm_store.set("gt0_0", @tactics.prove(@term_syntax.parse_term("(_0 < _0) == false"), t132))
-}
-
-///|
-/// `gt0_0` (not in the signature of its module)
-pub fn gt0_0() -> @kernel.Thm {
-  thm_store.get("gt0_0")
 }
 
 ///|
 /// gt0_b0
 fn step_74() -> Unit raise {
-  let t136 = @tactics.then_tac(@simp.rewrite_tac(@list.List([b0_def()])), @int.arith_tac)
+  let t136 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("b0_def")])), @int.arith_tac)
   let t135 = @term_syntax.parse_term("0 < (n : Num)")
   let t134 = @kernel.mk_comb(b0_const(), @misc_vars.n_var_num())
   let t137 = (@basics.mk_eq(@basics.mk_binop(@misc_vars.lt_op_num(), @term_syntax.parse_term("0"), t134), t135), t136)
-  let t138 = @simp.rewrite_rule(@list.List([@nums.numeral()]))
+  let t138 = @simp.rewrite_rule(@list.List([@nums.thm("NUMERAL")]))
   thm_store.set("gt0_b0", t138((fn(x133 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x133.0, x133.1)
   })(t137)))
-}
-
-///|
-/// `gt0_b0` (not in the signature of its module)
-pub fn gt0_b0() -> @kernel.Thm {
-  thm_store.get("gt0_b0")
 }
 
 ///|
@@ -1521,7 +1347,7 @@ pub fn gt0_th(x139 : Int64) -> @kernel.Thm raise {
   let bi = @lib.array_get(const_array(), @lib.int64_to_int(i))
   let concl = @basics.mk_eq(@basics.mk_binop(@misc_vars.lt_op_num(), @misc_vars.zero_num(), @kernel.mk_comb(bi, @misc_vars.n_var_num())), @misc_vars.t_const())
   let proof : ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise = @tactics.then_tac(@simp.rewrite_tac(@list.List([@lib.array_get(def_array(), @lib.int64_to_int(i))])), @int.arith_tac)
-  let t141 = @simp.pure_rewrite_rule(@list.List([@nums.numeral()]))
+  let t141 = @simp.pure_rewrite_rule(@list.List([@nums.thm("NUMERAL")]))
   t141((fn(x140 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x140.0, x140.1)
   })((concl, proof)))
@@ -1552,14 +1378,14 @@ fn step_75() -> Unit raise {
 pub fn raw_gt0_hash_conv(x145 : @kernel.Term) -> @kernel.Thm raise {
   let rtm = x145
   if (rtm == @misc_vars.zero_const()) {
-    gt0_0()
+    thm_store.get("gt0_0")
   } else {
     let (b_tm, n_tm) = @kernel.dest_comb(rtm)
     let cn = (fn(x146 : (String, @kernel.HolType)) -> String {
       x146.0
     })(@kernel.dest_const(b_tm))
     if (cn == b0_name()) {
-      let th0 = @kernel.inst_rule(@list.List([(n_tm, @misc_vars.n_var_num())]), gt0_b0())
+      let th0 = @kernel.inst_rule(@list.List([(n_tm, @misc_vars.n_var_num())]), thm_store.get("gt0_b0"))
       let th1 = raw_gt0_hash_conv(n_tm)
       @kernel.trans(th0, th1)
     } else {
@@ -1574,25 +1400,19 @@ pub fn raw_gt0_hash_conv(x145 : @kernel.Term) -> @kernel.Thm raise {
 pub fn num_gt0_hash_conv(x147 : @kernel.Term) -> @kernel.Thm raise {
   let rtm = x147
   let n_tm = @kernel.rand(rtm)
-  let th = @kernel.inst_rule(@list.List([(n_tm, @misc_vars.n_var_num())]), gt0_num())
+  let th = @kernel.inst_rule(@list.List([(n_tm, @misc_vars.n_var_num())]), thm_store.get("GT0_NUM"))
   @kernel.trans(th, raw_gt0_hash_conv(n_tm))
 }
 
 ///|
 /// EQ_NUM
 fn step_76() -> Unit raise {
-  let t149 = @simp.rewrite_tac(@list.List([@nums.numeral()]))
+  let t149 = @simp.rewrite_tac(@list.List([@nums.thm("NUMERAL")]))
   let t150 = (@term_syntax.parse_term("(NUMERAL((m : Num)) == NUMERAL((n : Num))) == (m == n)"), t149)
-  let t151 = @simp.rewrite_rule(@list.List([@equal.sym(num_def())]))
+  let t151 = @simp.rewrite_rule(@list.List([@equal.sym(thm_store.get("num_def"))]))
   thm_store.set("EQ_NUM", t151((fn(x148 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x148.0, x148.1)
   })(t150)))
-}
-
-///|
-/// `EQ_NUM` (not in the signature of its module)
-pub fn eq_num() -> @kernel.Thm {
-  thm_store.get("EQ_NUM")
 }
 
 ///|
@@ -1600,9 +1420,9 @@ pub fn eq_num() -> @kernel.Thm {
 fn step_77() -> Unit raise {
   let t194 = @simp.asm_rewrite_tac(@list.List([]))
   let t193 = @tactics.undisch_tac(@term_syntax.parse_term("(m : Num) * (b : Num) + (i : Num) == (n : Num) * b + (j : Num)"))
-  let t192 = @simp.rewrite_tac(@list.List([@arith.add_0()]))
+  let t192 = @simp.rewrite_tac(@list.List([@arith.thm("ADD_0")]))
   let t190 = @simp.asm_rewrite_tac(@list.List([]))
-  let t188 = @drule.match_mp(@arith.div_eq_0())
+  let t188 = @drule.match_mp(@arith.thm("DIV_EQ_0"))
   let t191 = @list.List([@tactics.then_tac(@tactics.first_assum(fn(x189 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     (fn(x185 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
       let s186 = @tactics.assume_tac(x185)
@@ -1619,7 +1439,7 @@ fn step_77() -> Unit raise {
     let th = x179
     @simp.rewrite_tac(@list.List([th]))
   })
-  let t176 = @drule.match_mp(@bool.conjunct1(@arith.div_mult_add()))
+  let t176 = @drule.match_mp(@bool.conjunct1(@arith.thm("DIV_MULT_ADD")))
   let t178 = @tactics.first_assum(fn(x177 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     (fn(x173 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
       let s174 = @tactics.mp_tac(x173)
@@ -1638,7 +1458,7 @@ fn step_77() -> Unit raise {
       }
     })(((x169 : @kernel.Thm) => @equal.ap_term(t168, x169))(x170))
   })
-  let t164 = @simp.rewrite_tac(@list.List([@class.contrapos_thm()]))
+  let t164 = @simp.rewrite_tac(@list.List([@class.thm("CONTRAPOS_THM")]))
   let t163 = @list.List([@tactics.then_tac(@tactics.pop_assum(fn(x160 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s161 = @tactics.mp_tac(x160)
     fn(x162 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
@@ -1797,18 +1617,12 @@ fn step_80() -> Unit raise {
 ///|
 /// eq_0_sym
 fn step_81() -> Unit raise {
-  let t219 = @simp.rewrite_tac(@list.List([@theorems.eq_sym_eq()]))
+  let t219 = @simp.rewrite_tac(@list.List([@theorems.thm("EQ_SYM_EQ")]))
   let t220 = (@term_syntax.parse_term("(0 == (n : Num)) == (n == 0)"), t219)
-  let t221 = @simp.rewrite_rule(@list.List([@nums.numeral()]))
+  let t221 = @simp.rewrite_rule(@list.List([@nums.thm("NUMERAL")]))
   thm_store.set("eq_0_sym", t221((fn(x218 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x218.0, x218.1)
   })(t220)))
-}
-
-///|
-/// `eq_0_sym` (not in the signature of its module)
-pub fn eq_0_sym() -> @kernel.Thm {
-  thm_store.get("eq_0_sym")
 }
 
 ///|
@@ -1822,7 +1636,7 @@ pub fn raw_eq_hash_conv(x222 : @kernel.Term) -> @kernel.Thm raise {
   } else {
     if @kernel.is_const(ltm_1) {
       let th0 = raw_eq0_hash_conv(rtm)
-      let th1 = @kernel.inst_rule(@list.List([(rtm, @misc_vars.n_var_num())]), eq_0_sym())
+      let th1 = @kernel.inst_rule(@list.List([(rtm, @misc_vars.n_var_num())]), thm_store.get("eq_0_sym"))
       @kernel.trans(th1, th0)
     } else {
       let (bm_tm, m_tm) = @kernel.dest_comb(ltm_1)
@@ -1852,7 +1666,7 @@ pub fn num_eq_hash_conv(x225 : @kernel.Term) -> @kernel.Thm raise {
   let (atm, rtm) = @kernel.dest_comb(tm)
   let ltm = @kernel.rand(atm)
   let t226 = (@kernel.rand(rtm), @misc_vars.n_var_num())
-  let th = @kernel.inst_rule(@list.List([(@kernel.rand(ltm), @misc_vars.m_var_num()), t226]), eq_num())
+  let th = @kernel.inst_rule(@list.List([(@kernel.rand(ltm), @misc_vars.m_var_num()), t226]), thm_store.get("EQ_NUM"))
   let rtm_1 = @kernel.rand(@kernel.concl(th))
   @kernel.trans(th, raw_eq_hash_conv(rtm_1))
 }
@@ -1860,35 +1674,23 @@ pub fn num_eq_hash_conv(x225 : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// LT_NUM
 fn step_82() -> Unit raise {
-  let t228 = @simp.rewrite_tac(@list.List([@nums.numeral()]))
+  let t228 = @simp.rewrite_tac(@list.List([@nums.thm("NUMERAL")]))
   let t229 = (@term_syntax.parse_term("(NUMERAL((m : Num)) < NUMERAL((n : Num))) == (m < n)"), t228)
-  let t230 = @simp.rewrite_rule(@list.List([@equal.sym(num_def())]))
+  let t230 = @simp.rewrite_rule(@list.List([@equal.sym(thm_store.get("num_def"))]))
   thm_store.set("LT_NUM", t230((fn(x227 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x227.0, x227.1)
   })(t229)))
 }
 
 ///|
-/// `LT_NUM` (not in the signature of its module)
-pub fn lt_num() -> @kernel.Thm {
-  thm_store.get("LT_NUM")
-}
-
-///|
 /// LE_NUM
 fn step_83() -> Unit raise {
-  let t232 = @simp.rewrite_tac(@list.List([@nums.numeral()]))
+  let t232 = @simp.rewrite_tac(@list.List([@nums.thm("NUMERAL")]))
   let t233 = (@term_syntax.parse_term("(NUMERAL((m : Num)) <= NUMERAL((n : Num))) == (m <= n)"), t232)
-  let t234 = @simp.rewrite_rule(@list.List([@equal.sym(num_def())]))
+  let t234 = @simp.rewrite_rule(@list.List([@equal.sym(thm_store.get("num_def"))]))
   thm_store.set("LE_NUM", t234((fn(x231 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x231.0, x231.1)
   })(t233)))
-}
-
-///|
-/// `LE_NUM` (not in the signature of its module)
-pub fn le_num() -> @kernel.Thm {
-  thm_store.get("LE_NUM")
 }
 
 ///|
@@ -1898,7 +1700,7 @@ fn step_84() -> Unit raise {
     let th = x239
     @simp.pure_once_rewrite_tac(@list.List([th]))
   })
-  let t238 = @list.List([@simp.rewrite_tac(@list.List([@nums.numeral()])), @tactics.all_tac])
+  let t238 = @list.List([@simp.rewrite_tac(@list.List([@nums.thm("NUMERAL")])), @tactics.all_tac])
   let t242 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.subgoal_then(@term_syntax.parse_term("_0 == 0"), fn(x235 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s236 = @tactics.mp_tac(x235)
     fn(x237 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
@@ -1909,19 +1711,13 @@ fn step_84() -> Unit raise {
 }
 
 ///|
-/// `LT_n_0` (not in the signature of its module)
-pub fn lt_n_0() -> @kernel.Thm {
-  thm_store.get("LT_n_0")
-}
-
-///|
 /// LE_0_n
 fn step_85() -> Unit raise {
   let t249 = @tactics.disch_then(fn(x247 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     let th = x247
     @simp.pure_once_rewrite_tac(@list.List([th]))
   })
-  let t246 = @list.List([@simp.rewrite_tac(@list.List([@nums.numeral()])), @tactics.all_tac])
+  let t246 = @list.List([@simp.rewrite_tac(@list.List([@nums.thm("NUMERAL")])), @tactics.all_tac])
   let t250 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.subgoal_then(@term_syntax.parse_term("_0 == 0"), fn(x243 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s244 = @tactics.mp_tac(x243)
     fn(x245 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
@@ -1932,33 +1728,15 @@ fn step_85() -> Unit raise {
 }
 
 ///|
-/// `LE_0_n` (not in the signature of its module)
-pub fn le_0_n() -> @kernel.Thm {
-  thm_store.get("LE_0_n")
-}
-
-///|
 /// SUC_LT_THM
 fn step_86() -> Unit raise {
   thm_store.set("SUC_LT_THM", @int.arith_rule(@term_syntax.parse_term("(SUC((m : Num)) < SUC((n : Num))) == (m < n)")))
 }
 
 ///|
-/// `SUC_LT_THM` (not in the signature of its module)
-pub fn suc_lt_thm() -> @kernel.Thm {
-  thm_store.get("SUC_LT_THM")
-}
-
-///|
 /// SUC_LE_THM
 fn step_87() -> Unit raise {
   thm_store.set("SUC_LE_THM", @int.arith_rule(@term_syntax.parse_term("(SUC((m : Num)) <= SUC((n : Num))) == (m <= n)")))
-}
-
-///|
-/// `SUC_LE_THM` (not in the signature of its module)
-pub fn suc_le_thm() -> @kernel.Thm {
-  thm_store.get("SUC_LE_THM")
 }
 
 ///|
@@ -1969,16 +1747,16 @@ pub fn gen_0_lt_bi(x251 : Int64) -> @kernel.Thm raise {
   let lt_tm = @basics.mk_binop(@misc_vars.lt_op_num(), @misc_vars.zero_num(), bin)
   if (i > 0L) {
     let t255 = (lt_tm, @tactics.then_tac(@simp.rewrite_tac(@list.List([@lib.array_get(def_array(), @lib.int64_to_int(i))])), @int.arith_tac))
-    let t252 = @simp.pure_rewrite_rule(@list.List([@nums.numeral()]))
+    let t252 = @simp.pure_rewrite_rule(@list.List([@nums.thm("NUMERAL")]))
     (fn(x253 : @kernel.Thm) -> @kernel.Thm raise {
       t252(@bool.eqt_intro(x253))
     })((fn(x254 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
       @tactics.prove(x254.0, x254.1)
     })(t255))
   } else {
-    let t257 = @tactics.then_tac(@simp.rewrite_tac(@list.List([b0_explicit()])), @int.arith_tac)
+    let t257 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("B0_EXPLICIT")])), @int.arith_tac)
     let t258 = (@basics.mk_eq(lt_tm, @term_syntax.parse_term("0 < (n : Num)")), t257)
-    let t259 = @simp.pure_rewrite_rule(@list.List([@nums.numeral()]))
+    let t259 = @simp.pure_rewrite_rule(@list.List([@nums.thm("NUMERAL")]))
     t259((fn(x256 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
       @tactics.prove(x256.0, x256.1)
     })(t258))
@@ -2049,7 +1827,7 @@ pub fn gen_next_lt_thm(x266 : @kernel.Thm) -> @kernel.Thm raise {
     @kernel.concl(x268)
   })(th))
   let m_tm = @kernel.rand(ltm)
-  let th0 = @kernel.inst_rule(@list.List([(m_tm, @misc_vars.m_var_num()), (n_tm, @misc_vars.n_var_num())]), suc_lt_thm())
+  let th0 = @kernel.inst_rule(@list.List([(m_tm, @misc_vars.m_var_num()), (n_tm, @misc_vars.n_var_num())]), thm_store.get("SUC_LT_THM"))
   let suc_m = raw_suc_conv_hash(@kernel.mk_comb(@misc_vars.suc_op_num(), m_tm))
   let suc_n = raw_suc_conv_hash(@kernel.mk_comb(@misc_vars.suc_op_num(), n_tm))
   let th1 = @equal.sym(@kernel.mk_comb_rule(@equal.ap_term(@misc_vars.lt_op_num(), suc_m), suc_n))
@@ -2170,14 +1948,14 @@ pub fn gen_bi_le_0(x281 : Int64) -> @kernel.Thm raise {
   if (i > 0L) {
     let t283 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@lib.array_get(def_array(), @lib.int64_to_int(i))])), @int.arith_tac)
     let t284 = (@basics.mk_eq(lt_tm, @misc_vars.f_const()), t283)
-    let t285 = @simp.pure_rewrite_rule(@list.List([@nums.numeral()]))
+    let t285 = @simp.pure_rewrite_rule(@list.List([@nums.thm("NUMERAL")]))
     t285((fn(x282 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
       @tactics.prove(x282.0, x282.1)
     })(t284))
   } else {
-    let t287 = @tactics.then_tac(@simp.rewrite_tac(@list.List([b0_explicit()])), @int.arith_tac)
+    let t287 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("B0_EXPLICIT")])), @int.arith_tac)
     let t288 = (@basics.mk_eq(lt_tm, @term_syntax.parse_term("(n : Num) <= 0")), t287)
-    let t289 = @simp.pure_rewrite_rule(@list.List([@nums.numeral()]))
+    let t289 = @simp.pure_rewrite_rule(@list.List([@nums.thm("NUMERAL")]))
     t289((fn(x286 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
       @tactics.prove(x286.0, x286.1)
     })(t288))
@@ -2248,7 +2026,7 @@ pub fn gen_next_le_thm(x296 : @kernel.Thm) -> @kernel.Thm raise {
     @kernel.concl(x298)
   })(th))
   let m_tm = @kernel.rand(ltm)
-  let th0 = @kernel.inst_rule(@list.List([(m_tm, @misc_vars.m_var_num()), (n_tm, @misc_vars.n_var_num())]), suc_le_thm())
+  let th0 = @kernel.inst_rule(@list.List([(m_tm, @misc_vars.m_var_num()), (n_tm, @misc_vars.n_var_num())]), thm_store.get("SUC_LE_THM"))
   let suc_m = raw_suc_conv_hash(@kernel.mk_comb(@misc_vars.suc_op_num(), m_tm))
   let suc_n = raw_suc_conv_hash(@kernel.mk_comb(@misc_vars.suc_op_num(), n_tm))
   let th1 = @equal.sym(@kernel.mk_comb_rule(@equal.ap_term(@misc_vars.le_op_num(), suc_m), suc_n))
@@ -2367,7 +2145,7 @@ pub fn raw_lt_hash_conv(x311 : @kernel.Term) -> @kernel.Thm raise {
   let (ltm, rtm) = @kernel.dest_comb(tm)
   let ltm_1 = @kernel.rand(ltm)
   if @kernel.is_const(rtm) {
-    @kernel.inst_rule(@list.List([(ltm_1, @misc_vars.n_var_num())]), lt_n_0())
+    @kernel.inst_rule(@list.List([(ltm_1, @misc_vars.n_var_num())]), thm_store.get("LT_n_0"))
   } else {
     if @kernel.is_const(ltm_1) {
       let (bn_tm, n_tm) = @kernel.dest_comb(rtm)
@@ -2423,7 +2201,7 @@ pub fn raw_le_hash_conv(x321 : @kernel.Term) -> @kernel.Thm raise {
   let (ltm_2, rtm_1) = @kernel.dest_comb(tm_1)
   let ltm_3 = @kernel.rand(ltm_2)
   if @kernel.is_const(ltm_3) {
-    @kernel.inst_rule(@list.List([(rtm_1, @misc_vars.n_var_num())]), le_0_n())
+    @kernel.inst_rule(@list.List([(rtm_1, @misc_vars.n_var_num())]), thm_store.get("LE_0_n"))
   } else {
     if @kernel.is_const(rtm_1) {
       let (bn_tm_2, n_tm_2) = @kernel.dest_comb(ltm_3)
@@ -2479,7 +2257,7 @@ pub fn num_lt_hash_conv(x331 : @kernel.Term) -> @kernel.Thm raise {
   let (atm, rtm) = @kernel.dest_comb(tm)
   let ltm = @kernel.rand(atm)
   let t332 = (@kernel.rand(rtm), @misc_vars.n_var_num())
-  let th = @kernel.inst_rule(@list.List([(@kernel.rand(ltm), @misc_vars.m_var_num()), t332]), lt_num())
+  let th = @kernel.inst_rule(@list.List([(@kernel.rand(ltm), @misc_vars.m_var_num()), t332]), thm_store.get("LT_NUM"))
   let rtm_1 = @kernel.rand(@kernel.concl(th))
   @kernel.trans(th, raw_lt_hash_conv(rtm_1))
 }
@@ -2491,7 +2269,7 @@ pub fn num_le_hash_conv(x333 : @kernel.Term) -> @kernel.Thm raise {
   let (atm, rtm) = @kernel.dest_comb(tm)
   let ltm = @kernel.rand(atm)
   let t334 = (@kernel.rand(rtm), @misc_vars.n_var_num())
-  let th = @kernel.inst_rule(@list.List([(@kernel.rand(ltm), @misc_vars.m_var_num()), t334]), le_num())
+  let th = @kernel.inst_rule(@list.List([(@kernel.rand(ltm), @misc_vars.m_var_num()), t334]), thm_store.get("LE_NUM"))
   let rtm_1 = @kernel.rand(@kernel.concl(th))
   @kernel.trans(th, raw_le_hash_conv(rtm_1))
 }
@@ -2499,85 +2277,49 @@ pub fn num_le_hash_conv(x333 : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// ADD_NUM
 fn step_98() -> Unit raise {
-  let t336 = @simp.rewrite_tac(@list.List([@nums.numeral()]))
+  let t336 = @simp.rewrite_tac(@list.List([@nums.thm("NUMERAL")]))
   let t337 = (@term_syntax.parse_term("NUMERAL((m : Num)) + NUMERAL((n : Num)) == NUMERAL(m + n)"), t336)
-  let t338 = @simp.rewrite_rule(@list.List([@equal.gsym(num_def())]))
+  let t338 = @simp.rewrite_rule(@list.List([@equal.gsym(thm_store.get("num_def"))]))
   thm_store.set("ADD_NUM", t338((fn(x335 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x335.0, x335.1)
   })(t337)))
 }
 
 ///|
-/// `ADD_NUM` (not in the signature of its module)
-pub fn add_num() -> @kernel.Thm {
-  thm_store.get("ADD_NUM")
-}
-
-///|
 /// CADD_0_n
 fn step_99() -> Unit raise {
-  let t339 = @simp.rewrite_tac(@list.List([add_0_n()]))
+  let t339 = @simp.rewrite_tac(@list.List([thm_store.get("ADD_0_n")]))
   thm_store.set("CADD_0_n", @tactics.prove(@term_syntax.parse_term("SUC(_0 + (n : Num)) == SUC(n)"), t339))
-}
-
-///|
-/// `CADD_0_n` (not in the signature of its module)
-pub fn cadd_0_n() -> @kernel.Thm {
-  thm_store.get("CADD_0_n")
 }
 
 ///|
 /// CADD_n_0
 fn step_100() -> Unit raise {
-  let t340 = @simp.rewrite_tac(@list.List([add_n_0()]))
+  let t340 = @simp.rewrite_tac(@list.List([thm_store.get("ADD_n_0")]))
   thm_store.set("CADD_n_0", @tactics.prove(@term_syntax.parse_term("SUC((n : Num) + _0) == SUC(n)"), t340))
-}
-
-///|
-/// `CADD_n_0` (not in the signature of its module)
-pub fn cadd_n_0() -> @kernel.Thm {
-  thm_store.get("CADD_n_0")
 }
 
 ///|
 /// B0_SUC
 fn step_101() -> Unit raise {
-  let t342 = @tactics.then_tac(@simp.rewrite_tac(@list.List([b0_explicit()])), @int.arith_tac)
+  let t342 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("B0_EXPLICIT")])), @int.arith_tac)
   let t341 = @basics.mk_binop(@misc_vars.add_op_num(), max_const(), @kernel.mk_comb(b0_const(), @misc_vars.n_var_num()))
   thm_store.set("B0_SUC", @tactics.prove(@basics.mk_eq(@kernel.mk_comb(b0_const(), @kernel.mk_comb(@misc_vars.suc_op_num(), @misc_vars.n_var_num())), t341), t342))
 }
 
 ///|
-/// `B0_SUC` (not in the signature of its module)
-pub fn b0_suc() -> @kernel.Thm {
-  thm_store.get("B0_SUC")
-}
-
-///|
 /// B0_ADD
 fn step_102() -> Unit raise {
-  let t345 = @tactics.then_tac(@simp.rewrite_tac(@list.List([b0_explicit()])), @int.arith_tac)
+  let t345 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("B0_EXPLICIT")])), @int.arith_tac)
   let t344 = @kernel.mk_comb(b0_const(), @basics.mk_binop(@misc_vars.add_op_num(), @misc_vars.m_var_num(), @misc_vars.n_var_num()))
   let t343 = @kernel.mk_comb(b0_const(), @misc_vars.n_var_num())
   thm_store.set("B0_ADD", @tactics.prove(@basics.mk_eq(@basics.mk_binop(@misc_vars.add_op_num(), @kernel.mk_comb(b0_const(), @misc_vars.m_var_num()), t343), t344), t345))
 }
 
 ///|
-/// `B0_ADD` (not in the signature of its module)
-pub fn b0_add() -> @kernel.Thm {
-  thm_store.get("B0_ADD")
-}
-
-///|
 /// SUC_ADD_RIGHT
 fn step_103() -> Unit raise {
   thm_store.set("SUC_ADD_RIGHT", @tactics.prove(@term_syntax.parse_term("SUC((m : Num) + (n : Num)) == m + SUC(n)"), @int.arith_tac))
-}
-
-///|
-/// `SUC_ADD_RIGHT` (not in the signature of its module)
-pub fn suc_add_right() -> @kernel.Thm {
-  thm_store.get("SUC_ADD_RIGHT")
 }
 
 ///|
@@ -2592,7 +2334,7 @@ pub fn th_add_right_next(x346 : @kernel.Thm) -> @kernel.Thm raise {
  None => raise @lib.NotFound }))
   let (ltm_1, rarg) = @kernel.dest_comb(lhs)
   let larg = @kernel.rand(ltm_1)
-  let th1 = @kernel.inst_rule(@list.List([(larg, @misc_vars.m_var_num()), (rarg, @misc_vars.n_var_num())]), suc_add_right())
+  let th1 = @kernel.inst_rule(@list.List([(larg, @misc_vars.m_var_num()), (rarg, @misc_vars.n_var_num())]), thm_store.get("SUC_ADD_RIGHT"))
   let cn_1 = @kernel.dest_const(@kernel.rator(rarg)).0
   let th2 = (match th_suc_table().get(cn_1) { Some(v) => v
  None => raise @lib.NotFound })
@@ -2629,10 +2371,10 @@ fn step_105() -> Unit raise {
     }
     let i = i348.val
     let th0 = if (i == 0L) {
-      b0_add()
+      thm_store.get("B0_ADD")
     } else {
       let t350 = @lib.array_get(th_add_array(), @lib.int64_to_int(i))
-      @kernel.inst_rule(@list.List([(@misc_vars.n_var_num(), @misc_vars.m_var_num()), (@misc_vars.m_var_num(), @misc_vars.n_var_num())]), @simp.once_rewrite_rule(@list.List([@arith.add_ac()]))(t350))
+      @kernel.inst_rule(@list.List([(@misc_vars.n_var_num(), @misc_vars.m_var_num()), (@misc_vars.m_var_num(), @misc_vars.n_var_num())]), @simp.once_rewrite_rule(@list.List([@arith.thm("ADD_AC")]))(t350))
     }
     let _ = @lib.array_set(th_add_array(), @lib.int64_to_int((i * maximum())), th0)
     let i351 = Ref::{ val: 1L }
@@ -2825,10 +2567,10 @@ pub fn raw_add_conv_hash(x372 : @kernel.Term) -> @kernel.Thm raise {
   let (atm, rtm) = @kernel.dest_comb(tm)
   let ltm = @kernel.rand(atm)
   if (ltm == @misc_vars.zero_const()) {
-    @kernel.inst_rule(@list.List([(rtm, @misc_vars.n_var_num())]), add_0_n())
+    @kernel.inst_rule(@list.List([(rtm, @misc_vars.n_var_num())]), thm_store.get("ADD_0_n"))
   } else {
     if (rtm == @misc_vars.zero_const()) {
-      @kernel.inst_rule(@list.List([(ltm, @misc_vars.n_var_num())]), add_n_0())
+      @kernel.inst_rule(@list.List([(ltm, @misc_vars.n_var_num())]), thm_store.get("ADD_n_0"))
     } else {
       let (lbit, larg) = @kernel.dest_comb(ltm)
       let (rbit, rarg) = @kernel.dest_comb(rtm)
@@ -2854,11 +2596,11 @@ pub fn raw_adc_conv_hash(x374 : @kernel.Term) -> @kernel.Thm raise {
   let (atm_1, rtm_2) = @kernel.dest_comb(@kernel.rand(tm_1))
   let ltm_2 = @kernel.rand(atm_1)
   if (ltm_2 == @misc_vars.zero_const()) {
-    let th_1 = @kernel.inst_rule(@list.List([(rtm_2, @misc_vars.n_var_num())]), cadd_0_n())
+    let th_1 = @kernel.inst_rule(@list.List([(rtm_2, @misc_vars.n_var_num())]), thm_store.get("CADD_0_n"))
     @kernel.trans(th_1, raw_suc_conv_hash(@kernel.rand(@kernel.concl(th_1))))
   } else {
     if (rtm_2 == @misc_vars.zero_const()) {
-      let th_2 = @kernel.inst_rule(@list.List([(ltm_2, @misc_vars.n_var_num())]), cadd_n_0())
+      let th_2 = @kernel.inst_rule(@list.List([(ltm_2, @misc_vars.n_var_num())]), thm_store.get("CADD_n_0"))
       @kernel.trans(th_2, raw_suc_conv_hash(@kernel.rand(@kernel.concl(th_2))))
     } else {
       let (lbit_1, larg_1) = @kernel.dest_comb(ltm_2)
@@ -2885,7 +2627,7 @@ pub fn num_add_hash_conv(x376 : @kernel.Term) -> @kernel.Thm raise {
   let (atm, rtm) = @kernel.dest_comb(tm)
   let ltm = @kernel.rand(atm)
   let t377 = (@kernel.rand(rtm), @misc_vars.n_var_num())
-  let th = @kernel.inst_rule(@list.List([(@kernel.rand(ltm), @misc_vars.m_var_num()), t377]), add_num())
+  let th = @kernel.inst_rule(@list.List([(@kernel.rand(ltm), @misc_vars.m_var_num()), t377]), thm_store.get("ADD_NUM"))
   let (ltm_1, rtm_1) = @kernel.dest_comb(@kernel.rand(@kernel.concl(th)))
   @kernel.trans(th, @equal.ap_term(ltm_1, raw_add_conv_hash(rtm_1)))
 }
@@ -2893,16 +2635,10 @@ pub fn num_add_hash_conv(x376 : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// SUB_NUM
 fn step_112() -> Unit raise {
-  let t380 = @simp.rewrite_tac(@list.List([num_def(), @nums.numeral()]))
+  let t380 = @simp.rewrite_tac(@list.List([thm_store.get("num_def"), @nums.thm("NUMERAL")]))
   let t379 = @kernel.mk_comb(num_const(), @basics.mk_binop(@misc_vars.sub_op_num(), @misc_vars.m_var_num(), @misc_vars.n_var_num()))
   let t378 = @kernel.mk_comb(num_const(), @misc_vars.n_var_num())
   thm_store.set("SUB_NUM", @tactics.prove(@basics.mk_eq(@basics.mk_binop(@misc_vars.sub_op_num(), @kernel.mk_comb(num_const(), @misc_vars.m_var_num()), t378), t379), t380))
-}
-
-///|
-/// `SUB_NUM` (not in the signature of its module)
-pub fn sub_num() -> @kernel.Thm {
-  thm_store.get("SUB_NUM")
 }
 
 ///|
@@ -2913,25 +2649,13 @@ fn step_113() -> Unit raise {
 }
 
 ///|
-/// `SUB_lemma1` (not in the signature of its module)
-pub fn sub_lemma1() -> @kernel.Thm {
-  thm_store.get("SUB_lemma1")
-}
-
-///|
 /// SUB_lemma2
 fn step_114() -> Unit raise {
   let t384 = @term_syntax.parse_term("(m : Num) + (t : Num) == (n : Num) → m - n == 0")
-  let t382 = @simp.rewrite_rule(@list.List([@nums.numeral()]))
+  let t382 = @simp.rewrite_rule(@list.List([@nums.thm("NUMERAL")]))
   thm_store.set("SUB_lemma2", (fn(x383 : @kernel.Thm) -> @kernel.Thm raise {
     @bool.undisch_all(t382(x383))
   })(@int.arith_rule(t384)))
-}
-
-///|
-/// `SUB_lemma2` (not in the signature of its module)
-pub fn sub_lemma2() -> @kernel.Thm {
-  thm_store.get("SUB_lemma2")
 }
 
 ///|
@@ -2939,12 +2663,6 @@ pub fn sub_lemma2() -> @kernel.Thm {
 fn step_115() -> Unit raise {
   let t385 = @term_syntax.parse_term("(n : Num) + (t : Num) == (m : Num) → n <= m")
   thm_store.set("LE_lemma", @bool.undisch_all(@int.arith_rule(t385)))
-}
-
-///|
-/// `LE_lemma` (not in the signature of its module)
-pub fn le_lemma() -> @kernel.Thm {
-  thm_store.get("LE_lemma")
 }
 
 ///|
@@ -2958,12 +2676,12 @@ pub fn raw_sub_hash_conv(x386 : @kernel.Term) -> @kernel.Thm raise {
   let t = @num.sub_num(m, n)
   if @num.ge_num(t, @num.num_0) {
     let t_tm = @kernel.rand(mk_numeral_array(t))
-    let th0 = @kernel.inst_rule(@list.List([(n_tm, @misc_vars.n_var_num()), (t_tm, @misc_vars.t_var_num()), (m_tm, @misc_vars.m_var_num())]), sub_lemma1())
+    let th0 = @kernel.inst_rule(@list.List([(n_tm, @misc_vars.n_var_num()), (t_tm, @misc_vars.t_var_num()), (m_tm, @misc_vars.m_var_num())]), thm_store.get("SUB_lemma1"))
     let th_add = raw_add_conv_hash(@basics.mk_binop(@misc_vars.add_op_num(), n_tm, t_tm))
     @misc_functions.my_prove_hyp(th_add, th0)
   } else {
     let t_tm_1 = @kernel.rand(mk_numeral_array(@num.abs_num(t)))
-    let th0_1 = @kernel.inst_rule(@list.List([(m_tm, @misc_vars.m_var_num()), (t_tm_1, @misc_vars.t_var_num()), (n_tm, @misc_vars.n_var_num())]), sub_lemma2())
+    let th0_1 = @kernel.inst_rule(@list.List([(m_tm, @misc_vars.m_var_num()), (t_tm_1, @misc_vars.t_var_num()), (n_tm, @misc_vars.n_var_num())]), thm_store.get("SUB_lemma2"))
     let th_add_1 = raw_add_conv_hash(@basics.mk_binop(@misc_vars.add_op_num(), m_tm, t_tm_1))
     @misc_functions.my_prove_hyp(th_add_1, th0_1)
   }
@@ -2980,16 +2698,16 @@ pub fn raw_sub_and_le_hash_conv(x387 : @kernel.Term, x388 : @kernel.Term) -> ((@
   if @num.ge_num(t, @num.num_0) {
     let t_tm = @kernel.rand(mk_numeral_array(t))
     let inst : (@kernel.Thm) -> @kernel.Thm raise = (x389 : @kernel.Thm) => @kernel.inst_rule(@list.List([(tm2, @misc_vars.n_var_num()), (t_tm, @misc_vars.t_var_num()), (tm1, @misc_vars.m_var_num())]), x389)
-    let th_sub = inst(sub_lemma1())
-    let th_le = inst(le_lemma())
+    let th_sub = inst(thm_store.get("SUB_lemma1"))
+    let th_le = inst(thm_store.get("LE_lemma"))
     let th_add = raw_add_conv_hash(@basics.mk_binop(@misc_vars.add_op_num(), tm2, t_tm))
     let t390 = @misc_functions.my_prove_hyp(th_add, th_le)
     (@misc_functions.my_prove_hyp(th_add, th_sub), t390)
   } else {
     let t_tm_1 = @kernel.rand(mk_numeral_array(@num.abs_num(t)))
     let inst_1 : (@kernel.Thm) -> @kernel.Thm raise = (x391 : @kernel.Thm) => @kernel.inst_rule(@list.List([(tm2, @misc_vars.m_var_num()), (t_tm_1, @misc_vars.t_var_num()), (tm1, @misc_vars.n_var_num())]), x391)
-    let th_sub_1 = inst_1(sub_lemma1())
-    let th_le_1 = inst_1(le_lemma())
+    let th_sub_1 = inst_1(thm_store.get("SUB_lemma1"))
+    let th_le_1 = inst_1(thm_store.get("LE_lemma"))
     let th_add_1 = raw_add_conv_hash(@basics.mk_binop(@misc_vars.add_op_num(), tm1, t_tm_1))
     let t392 = @misc_functions.my_prove_hyp(th_add_1, th_le_1)
     (@misc_functions.my_prove_hyp(th_add_1, th_sub_1), t392)
@@ -3003,7 +2721,7 @@ pub fn num_sub_hash_conv(x393 : @kernel.Term) -> @kernel.Thm raise {
   let (atm, rtm) = @kernel.dest_comb(tm)
   let ltm = @kernel.rand(atm)
   let t394 = (@kernel.rand(rtm), @misc_vars.n_var_num())
-  let th = @kernel.inst_rule(@list.List([(@kernel.rand(ltm), @misc_vars.m_var_num()), t394]), sub_num())
+  let th = @kernel.inst_rule(@list.List([(@kernel.rand(ltm), @misc_vars.m_var_num()), t394]), thm_store.get("SUB_NUM"))
   let (ltm_1, rtm_1) = @kernel.dest_comb(@kernel.rand(@kernel.concl(th)))
   @kernel.trans(th, @equal.ap_term(ltm_1, raw_sub_hash_conv(rtm_1)))
 }
@@ -3011,56 +2729,26 @@ pub fn num_sub_hash_conv(x393 : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// MUL_NUM
 fn step_116() -> Unit raise {
-  let t397 = @simp.rewrite_tac(@list.List([num_def(), @nums.numeral()]))
+  let t397 = @simp.rewrite_tac(@list.List([thm_store.get("num_def"), @nums.thm("NUMERAL")]))
   let t396 = @kernel.mk_comb(num_const(), @basics.mk_binop(@misc_vars.mul_op_num(), @misc_vars.m_var_num(), @misc_vars.n_var_num()))
   let t395 = @kernel.mk_comb(num_const(), @misc_vars.n_var_num())
   thm_store.set("MUL_NUM", @tactics.prove(@basics.mk_eq(@basics.mk_binop(@misc_vars.mul_op_num(), @kernel.mk_comb(num_const(), @misc_vars.m_var_num()), t395), t396), t397))
 }
 
 ///|
-/// `MUL_NUM` (not in the signature of its module)
-pub fn mul_num() -> @kernel.Thm {
-  thm_store.get("MUL_NUM")
-}
-
-///|
 /// MUL_0_n
 fn step_117() -> Unit raise {
-  let t400 = @simp.rewrite_tac(@list.List([@arith.mult_clauses()]))
-  let t399 = @simp.rewrite_tac(@list.List([num_def()]))
-  let t398 = @simp.once_rewrite_tac(@list.List([@equal.gsym(mul_num())]))
-  let t401 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.once_rewrite_tac(@list.List([@equal.gsym(num_thm())])), t398), t399), t400)
+  let t400 = @simp.rewrite_tac(@list.List([@arith.thm("MULT_CLAUSES")]))
+  let t399 = @simp.rewrite_tac(@list.List([thm_store.get("num_def")]))
+  let t398 = @simp.once_rewrite_tac(@list.List([@equal.gsym(thm_store.get("MUL_NUM"))]))
+  let t401 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.once_rewrite_tac(@list.List([@equal.gsym(thm_store.get("NUM_THM"))])), t398), t399), t400)
   thm_store.set("MUL_0_n", @tactics.prove(@term_syntax.parse_term("_0 * (n : Num) == _0"), t401))
-}
-
-///|
-/// `MUL_0_n` (not in the signature of its module)
-pub fn mul_0_n() -> @kernel.Thm {
-  thm_store.get("MUL_0_n")
 }
 
 ///|
 /// MUL_n_0
 fn step_118() -> Unit raise {
-  thm_store.set("MUL_n_0#v1", @simp.once_rewrite_rule(@list.List([@arith.mult_ac()]))(mul_0_n()))
-}
-
-///|
-/// `MUL_n_0` (not in the signature of its module)
-pub fn mul_n_0_v1() -> @kernel.Thm {
-  thm_store.get("MUL_n_0#v1")
-}
-
-///|
-/// `MUL_1_n` (not in the signature of its module)
-pub fn mul_1_n() -> @kernel.Thm {
-  thm_store.get("MUL_1_n")
-}
-
-///|
-/// `MUL_n_1` (not in the signature of its module)
-pub fn mul_n_1() -> @kernel.Thm {
-  thm_store.get("MUL_n_1")
+  thm_store.set("MUL_n_0#v1", @simp.once_rewrite_rule(@list.List([@arith.thm("MULT_AC")]))(thm_store.get("MUL_0_n")))
 }
 
 ///|
@@ -3069,11 +2757,11 @@ fn step_119() -> Unit raise {
   let one_const = @kernel.mk_comb(@lib.array_get(const_array(), 1), @misc_vars.zero_num())
   let cond = @basics.mk_eq(@basics.mk_binop(@misc_vars.mul_op_num(), one_const, @misc_vars.n_var_num()), @misc_vars.n_var_num())
   let t403 = (cond, @tactics.then_tac(@simp.rewrite_tac(@list.List([@lib.array_get(def_array(), 1)])), @int.arith_tac))
-  let t404 = @simp.rewrite_rule(@list.List([@nums.numeral()]))
+  let t404 = @simp.rewrite_rule(@list.List([@nums.thm("NUMERAL")]))
   let th = t404((fn(x402 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x402.0, x402.1)
   })(t403))
-  let (mul_1_n, mul_n_1) = (th, @simp.once_rewrite_rule(@list.List([@arith.mult_ac()]))(th))
+  let (mul_1_n, mul_n_1) = (th, @simp.once_rewrite_rule(@list.List([@arith.thm("MULT_AC")]))(th))
   thm_store.set("MUL_1_n", mul_1_n)
   thm_store.set("MUL_n_1", mul_n_1)
 }
@@ -3087,21 +2775,9 @@ fn step_120() -> Unit raise {
 }
 
 ///|
-/// `MUL_B0_t` (not in the signature of its module)
-pub fn mul_b0_t() -> @kernel.Thm {
-  thm_store.get("MUL_B0_t")
-}
-
-///|
 /// MUL_t_B0
 fn step_121() -> Unit raise {
-  thm_store.set("MUL_t_B0", @simp.once_rewrite_rule(@list.List([@arith.mult_ac()]))(mul_b0_t()))
-}
-
-///|
-/// `MUL_t_B0` (not in the signature of its module)
-pub fn mul_t_b0() -> @kernel.Thm {
-  thm_store.get("MUL_t_B0")
+  thm_store.set("MUL_t_B0", @simp.once_rewrite_rule(@list.List([@arith.thm("MULT_AC")]))(thm_store.get("MUL_B0_t")))
 }
 
 ///|
@@ -3111,18 +2787,12 @@ fn step_122() -> Unit raise {
 }
 
 ///|
-/// `MUL_SUC_RIGHT` (not in the signature of its module)
-pub fn mul_suc_right() -> @kernel.Thm {
-  thm_store.get("MUL_SUC_RIGHT")
-}
-
-///|
 /// `mul_th_next_right`
 pub fn mul_th_next_right(x407 : @kernel.Thm) -> @kernel.Thm raise {
   let th = x407
   let (ltm, rtm) = @kernel.dest_comb(@kernel.rand(@kernel.rator(@kernel.concl(th))))
   let mtm = @kernel.rand(ltm)
-  let th0 = @kernel.inst_rule(@list.List([(mtm, @misc_vars.m_var_num()), (rtm, @misc_vars.n_var_num())]), mul_suc_right())
+  let th0 = @kernel.inst_rule(@list.List([(mtm, @misc_vars.m_var_num()), (rtm, @misc_vars.n_var_num())]), thm_store.get("MUL_SUC_RIGHT"))
   let th1 = @equal.ap_thm(@equal.ap_term(@misc_vars.add_op_num(), th), mtm)
   let sum_th = raw_add_conv_hash(@kernel.rand(@kernel.concl(th1)))
   let th2 = @kernel.trans(@kernel.trans(th0, th1), sum_th)
@@ -3161,7 +2831,7 @@ fn step_124() -> Unit raise {
       break
     }
     let i = i409.val
-    let th1 = @kernel.inst_rule(@list.List([(@kernel.mk_comb(@lib.array_get(const_array(), @lib.int64_to_int(i)), @misc_vars.zero_const()), @misc_vars.n_var_num())]), mul_n_1())
+    let th1 = @kernel.inst_rule(@list.List([(@kernel.mk_comb(@lib.array_get(const_array(), @lib.int64_to_int(i)), @misc_vars.zero_const()), @misc_vars.n_var_num())]), thm_store.get("MUL_n_1"))
     let _ = @lib.array_set(mul_array(), @lib.int64_to_int(((i * maximum()) + 1L)), th1)
     let i411 = Ref::{ val: 2L }
     let n412 = (maximum() - 1L)
@@ -3248,30 +2918,18 @@ fn step_127() -> Unit raise {
   let t424 = add((mul((@misc_vars.m_var_num(), @misc_vars.r_var_num())), t423))
   let t425 = @kernel.mk_comb(b0_const(), add((@kernel.mk_comb(b0_const(), mul((@misc_vars.m_var_num(), @misc_vars.n_var_num()))), t424)))
   let rhs = add((mul((@misc_vars.t_var_num(), @misc_vars.r_var_num())), t425))
-  let t429 = @simp.rewrite_tac(@list.List([@arith.add_ac(), @arith.mult_ac()]))
+  let t429 = @simp.rewrite_tac(@list.List([@arith.thm("ADD_AC"), @arith.thm("MULT_AC")]))
   let t428 = @simp.rewrite_tac(@list.List([@lib.array_get(th_add_array(), 0)]))
-  let t427 = @simp.once_rewrite_tac(@list.List([@equal.gsym(@arith.add_assoc())]))
-  let t426 = @simp.rewrite_tac(@list.List([mul_b0_t(), mul_t_b0()]))
-  let t430 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@arith.left_add_distrib(), @arith.right_add_distrib()])), t426), t427), t428), t429)
+  let t427 = @simp.once_rewrite_tac(@list.List([@equal.gsym(@arith.thm("ADD_ASSOC"))]))
+  let t426 = @simp.rewrite_tac(@list.List([thm_store.get("MUL_B0_t"), thm_store.get("MUL_t_B0")]))
+  let t430 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@arith.thm("LEFT_ADD_DISTRIB"), @arith.thm("RIGHT_ADD_DISTRIB")])), t426), t427), t428), t429)
   thm_store.set("prod_lemma", @tactics.prove(@basics.mk_eq(lhs, rhs), t430))
-}
-
-///|
-/// `prod_lemma` (not in the signature of its module)
-pub fn prod_lemma() -> @kernel.Thm {
-  thm_store.get("prod_lemma")
 }
 
 ///|
 /// ADD_ASSOC'
 fn step_128() -> Unit raise {
-  thm_store.set("ADD_ASSOC'", @bool.spec_all(@arith.add_assoc()))
-}
-
-///|
-/// `ADD_ASSOC'` (not in the signature of its module)
-pub fn add_assoc_p() -> @kernel.Thm {
-  thm_store.get("ADD_ASSOC'")
+  thm_store.set("ADD_ASSOC'", @bool.spec_all(@arith.thm("ADD_ASSOC")))
 }
 
 ///|
@@ -3292,7 +2950,7 @@ pub fn gen_mul_thm(x432 : Int64, x433 : Int64) -> @kernel.Thm raise {
   let def_i = @kernel.inst_rule(@list.List([(@misc_vars.m_var_num(), @misc_vars.n_var_num())]), @lib.array_get(def_thm_array(), @lib.int64_to_int(i)))
   let def_j = @lib.array_get(def_thm_array(), @lib.int64_to_int(j))
   let th0 = @kernel.mk_comb_rule(@equal.ap_term(@misc_vars.mul_op_num(), def_i), def_j)
-  let th1 = @kernel.trans(th0, @kernel.inst_rule(@list.List([(bi0, @misc_vars.t_var_num()), (bj0, @misc_vars.r_var_num())]), prod_lemma()))
+  let th1 = @kernel.trans(th0, @kernel.inst_rule(@list.List([(bi0, @misc_vars.t_var_num()), (bj0, @misc_vars.r_var_num())]), thm_store.get("prod_lemma")))
   let mul_th = @lib.array_get(mul_array(), @lib.int64_to_int(((i * maximum()) + j)))
   let (_, rarg) = dest_op(@kernel.rand(@kernel.concl(th1)))
   let th2 = @kernel.trans(th1, @equal.ap_thm(@equal.ap_term(@misc_vars.add_op_num(), mul_th), rarg))
@@ -3303,17 +2961,17 @@ pub fn gen_mul_thm(x432 : Int64, x433 : Int64) -> @kernel.Thm raise {
  None => raise @lib.NotFound }).0)
   if ((i * j) < maximum()) {
     let (_, rtm_1) = dest_op(@kernel.rand(@kernel.rand(@kernel.concl(th_add))))
-    let add_0 = @equal.ap_term(b_low, @kernel.inst_rule(@list.List([(rtm_1, @misc_vars.n_var_num())]), add_0_n()))
+    let add_0 = @equal.ap_term(b_low, @kernel.inst_rule(@list.List([(rtm_1, @misc_vars.n_var_num())]), thm_store.get("ADD_0_n")))
     @kernel.trans(th2, @kernel.trans(th_add, add_0))
   } else {
     let (larg_2, rtm_2) = dest_op(@kernel.rand(@kernel.rand(@kernel.concl(th_add))))
     let (rarg_1, rtm_3) = dest_op(rtm_2)
-    let th_assoc = @kernel.inst_rule(@list.List([(larg_2, @misc_vars.m_var_num()), (rarg_1, @misc_vars.n_var_num()), (rtm_3, @misc_vars.p_var_num())]), add_assoc_p())
+    let th_assoc = @kernel.inst_rule(@list.List([(larg_2, @misc_vars.m_var_num()), (rarg_1, @misc_vars.n_var_num()), (rtm_3, @misc_vars.p_var_num())]), thm_store.get("ADD_ASSOC'"))
     let mn = @kernel.rand(rarg_1)
     let b_high_1 = @kernel.rator(b_high)
     let th_add2_p = @kernel.inst_rule(@list.List([(@misc_vars.zero_const(), @misc_vars.m_var_num()), (mn, @misc_vars.n_var_num())]), (match th_add_table().get((@kernel.dest_const(b_high_1).0 + b0_name())) { Some(v) => v
  None => raise @lib.NotFound }).0)
-    let add_0_1 = @equal.ap_term(b_high_1, @kernel.inst_rule(@list.List([(mn, @misc_vars.n_var_num())]), add_0_n()))
+    let add_0_1 = @equal.ap_term(b_high_1, @kernel.inst_rule(@list.List([(mn, @misc_vars.n_var_num())]), thm_store.get("ADD_0_n")))
     let th_add2 = @kernel.trans(th_add2_p, add_0_1)
     let th3 = @kernel.trans(th_assoc, @equal.ap_thm(@equal.ap_term(@misc_vars.add_op_num(), th_add2), rtm_3))
     let th4 = @kernel.trans(th_add, @equal.ap_term(b_low, th3))
@@ -3380,17 +3038,17 @@ pub fn mul1_right_th(x439 : Int64, x440 : Int64) -> @kernel.Thm raise {
   let (b_low, rtm) = @kernel.dest_comb(@kernel.rand(@kernel.concl(th0)))
   let (tm1, tm23) = dest_op(rtm)
   let (tm2p, tm3) = @kernel.dest_comb(tm23)
-  let tm3_th = @kernel.inst_rule(@list.List([(@kernel.rand(tm3), @misc_vars.n_var_num())]), mul_0_n())
-  let tm2_th = @kernel.inst_rule(@list.List([(@kernel.rand(tm2p), @misc_vars.n_var_num())]), add_n_0())
+  let tm3_th = @kernel.inst_rule(@list.List([(@kernel.rand(tm3), @misc_vars.n_var_num())]), thm_store.get("MUL_0_n"))
+  let tm2_th = @kernel.inst_rule(@list.List([(@kernel.rand(tm2p), @misc_vars.n_var_num())]), thm_store.get("ADD_n_0"))
   let tm23_th = @kernel.trans(@equal.ap_term(tm2p, tm3_th), tm2_th)
   let (ltm, _) = @kernel.dest_comb(tm1)
   if ((i * j) < maximum()) {
-    let tm1_th = @kernel.trans(@equal.ap_term(ltm, @kernel.inst_rule(@list.List([(@misc_vars.m_var_num(), @misc_vars.n_var_num())]), mul_n_0_v1())), b0_0())
-    let tm123_th_p = @kernel.trans(@kernel.inst_rule(@list.List([(tm23, @misc_vars.n_var_num())]), add_0_n()), tm23_th)
+    let tm1_th = @kernel.trans(@equal.ap_term(ltm, @kernel.inst_rule(@list.List([(@misc_vars.m_var_num(), @misc_vars.n_var_num())]), thm_store.get("MUL_n_0#v1"))), thm_store.get("B0_0"))
+    let tm123_th_p = @kernel.trans(@kernel.inst_rule(@list.List([(tm23, @misc_vars.n_var_num())]), thm_store.get("ADD_0_n")), tm23_th)
     let tm123_th = @kernel.trans(@equal.ap_thm(@equal.ap_term(@misc_vars.add_op_num(), tm1_th), tm23), tm123_th_p)
     @kernel.trans(th0, @equal.ap_term(b_low, tm123_th))
   } else {
-    let tm1_th_1 = @equal.ap_term(ltm, @kernel.inst_rule(@list.List([(@misc_vars.m_var_num(), @misc_vars.n_var_num())]), mul_n_0_v1()))
+    let tm1_th_1 = @equal.ap_term(ltm, @kernel.inst_rule(@list.List([(@misc_vars.m_var_num(), @misc_vars.n_var_num())]), thm_store.get("MUL_n_0#v1")))
     let tm123_th_1 = @kernel.mk_comb_rule(@equal.ap_term(@misc_vars.add_op_num(), tm1_th_1), tm23_th)
     @kernel.trans(th0, @equal.ap_term(b_low, tm123_th_1))
   }
@@ -3399,13 +3057,7 @@ pub fn mul1_right_th(x439 : Int64, x440 : Int64) -> @kernel.Thm raise {
 ///|
 /// MULT_AC'
 fn step_131() -> Unit raise {
-  thm_store.set("MULT_AC'", @bool.conjunct1(@arith.mult_ac()))
-}
-
-///|
-/// `MULT_AC'` (not in the signature of its module)
-pub fn mult_ac_p() -> @kernel.Thm {
-  thm_store.get("MULT_AC'")
+  thm_store.set("MULT_AC'", @bool.conjunct1(@arith.thm("MULT_AC")))
 }
 
 ///|
@@ -3414,16 +3066,16 @@ pub fn mul1_left_th(x442 : @kernel.Thm) -> @kernel.Thm raise {
   let th = x442
   let (lhs, rhs) = @kernel.dest_eq(@kernel.concl(th))
   let (ltm, rtm) = dest_op(lhs)
-  let th_lhs = @kernel.inst_rule(@list.List([(ltm, @misc_vars.n_var_num()), (rtm, @misc_vars.m_var_num())]), mult_ac_p())
+  let th_lhs = @kernel.inst_rule(@list.List([(ltm, @misc_vars.n_var_num()), (rtm, @misc_vars.m_var_num())]), thm_store.get("MULT_AC'"))
   let (btm, rtm_1) = @kernel.dest_comb(rhs)
   let (larg, rarg) = dest_op(rtm_1)
   if @kernel.is_comb(larg) {
     let (ltm_1, rtm_2) = dest_op(rarg)
-    let th_rhs_p = @kernel.inst_rule(@list.List([(ltm_1, @misc_vars.m_var_num()), (rtm_2, @misc_vars.n_var_num())]), mult_ac_p())
+    let th_rhs_p = @kernel.inst_rule(@list.List([(ltm_1, @misc_vars.m_var_num()), (rtm_2, @misc_vars.n_var_num())]), thm_store.get("MULT_AC'"))
     let th_rhs = @equal.ap_term(@kernel.mk_comb(@misc_vars.add_op_num(), larg), th_rhs_p)
     @kernel.trans(th_lhs, @kernel.trans(th, @equal.ap_term(btm, th_rhs)))
   } else {
-    let th_rhs_1 = @kernel.inst_rule(@list.List([(larg, @misc_vars.m_var_num()), (rarg, @misc_vars.n_var_num())]), mult_ac_p())
+    let th_rhs_1 = @kernel.inst_rule(@list.List([(larg, @misc_vars.m_var_num()), (rarg, @misc_vars.n_var_num())]), thm_store.get("MULT_AC'"))
     @kernel.trans(th_lhs, @kernel.trans(th, @equal.ap_term(btm, th_rhs_1)))
   }
 }
@@ -3503,12 +3155,12 @@ pub fn raw_mul1_right_hash(x449 : @kernel.Term, x450 : @kernel.Term, x451 : Stri
   let tm = x450
   let tmname = x451
   if (arg == @misc_vars.zero_const()) {
-    @kernel.inst_rule(@list.List([(tm, @misc_vars.n_var_num())]), mul_0_n())
+    @kernel.inst_rule(@list.List([(tm, @misc_vars.n_var_num())]), thm_store.get("MUL_0_n"))
   } else {
     let (btm, mtm) = @kernel.dest_comb(arg)
     let cn = @kernel.dest_const(btm).0
     if (cn == b0_name()) {
-      let th = @kernel.inst_rule(@list.List([(mtm, @misc_vars.n_var_num()), (tm, @misc_vars.t_var_num())]), mul_b0_t())
+      let th = @kernel.inst_rule(@list.List([(mtm, @misc_vars.n_var_num()), (tm, @misc_vars.t_var_num())]), thm_store.get("MUL_B0_t"))
       @kernel.trans(th, @equal.ap_term(b0_const(), raw_mul1_right_hash(mtm, tm, tmname)))
     } else {
       let name = (cn + tmname)
@@ -3542,12 +3194,12 @@ pub fn raw_mul1_left_hash(x452 : @kernel.Term, x453 : String, x454 : @kernel.Ter
   let tmname = x453
   let arg = x454
   if (arg == @misc_vars.zero_const()) {
-    @kernel.inst_rule(@list.List([(tm, @misc_vars.n_var_num())]), mul_n_0_v1())
+    @kernel.inst_rule(@list.List([(tm, @misc_vars.n_var_num())]), thm_store.get("MUL_n_0#v1"))
   } else {
     let (btm, mtm) = @kernel.dest_comb(arg)
     let cn = @kernel.dest_const(btm).0
     if (cn == b0_name()) {
-      let th = @kernel.inst_rule(@list.List([(mtm, @misc_vars.n_var_num()), (tm, @misc_vars.t_var_num())]), mul_t_b0())
+      let th = @kernel.inst_rule(@list.List([(mtm, @misc_vars.n_var_num()), (tm, @misc_vars.t_var_num())]), thm_store.get("MUL_t_B0"))
       @kernel.trans(th, @equal.ap_term(b0_const(), raw_mul1_left_hash(tm, tmname, mtm)))
     } else {
       let name = (tmname + cn)
@@ -3581,22 +3233,22 @@ pub fn raw_mul_conv_hash(x455 : @kernel.Term) -> @kernel.Thm raise {
   let (larg, rarg) = @kernel.dest_comb(tm)
   let larg_1 = @kernel.rand(larg)
   if (larg_1 == @misc_vars.zero_const()) {
-    @kernel.inst_rule(@list.List([(rarg, @misc_vars.n_var_num())]), mul_0_n())
+    @kernel.inst_rule(@list.List([(rarg, @misc_vars.n_var_num())]), thm_store.get("MUL_0_n"))
   } else {
     if (rarg == @misc_vars.zero_const()) {
-      @kernel.inst_rule(@list.List([(larg_1, @misc_vars.n_var_num())]), mul_n_0_v1())
+      @kernel.inst_rule(@list.List([(larg_1, @misc_vars.n_var_num())]), thm_store.get("MUL_n_0#v1"))
     } else {
       let (lbtm, mtm) = @kernel.dest_comb(larg_1)
       let lcn = @kernel.dest_const(lbtm).0
       if (lcn == b0_name()) {
-        let th = @kernel.inst_rule(@list.List([(rarg, @misc_vars.t_var_num()), (mtm, @misc_vars.n_var_num())]), mul_b0_t())
+        let th = @kernel.inst_rule(@list.List([(rarg, @misc_vars.t_var_num()), (mtm, @misc_vars.n_var_num())]), thm_store.get("MUL_B0_t"))
         let (ltm, rtm) = @kernel.dest_comb(@kernel.rand(@kernel.concl(th)))
         @kernel.trans(th, @equal.ap_term(ltm, raw_mul_conv_hash(rtm)))
       } else {
         let (rbtm, ntm) = @kernel.dest_comb(rarg)
         let rcn = @kernel.dest_const(rbtm).0
         if (rcn == b0_name()) {
-          let th_1 = @kernel.inst_rule(@list.List([(larg_1, @misc_vars.t_var_num()), (ntm, @misc_vars.n_var_num())]), mul_t_b0())
+          let th_1 = @kernel.inst_rule(@list.List([(larg_1, @misc_vars.t_var_num()), (ntm, @misc_vars.n_var_num())]), thm_store.get("MUL_t_B0"))
           let (ltm_1, rtm_1) = @kernel.dest_comb(@kernel.rand(@kernel.concl(th_1)))
           @kernel.trans(th_1, @equal.ap_term(ltm_1, raw_mul_conv_hash(rtm_1)))
         } else {
@@ -3640,7 +3292,7 @@ pub fn num_mult_hash_conv(x456 : @kernel.Term) -> @kernel.Thm raise {
   let (ltm, rtm) = @kernel.dest_comb(tm)
   let t457 = @kernel.rand(rtm)
   let (larg, rarg) = (@kernel.rand(@kernel.rand(ltm)), t457)
-  let th0 = @kernel.inst_rule(@list.List([(larg, @misc_vars.m_var_num()), (rarg, @misc_vars.n_var_num())]), mul_num())
+  let th0 = @kernel.inst_rule(@list.List([(larg, @misc_vars.m_var_num()), (rarg, @misc_vars.n_var_num())]), thm_store.get("MUL_NUM"))
   if (@kernel.rand(@kernel.rator(@kernel.concl(th0))) != tm) {
     raise Failure("NUM_MULT_HASH_CONV")
   } else {
@@ -3653,22 +3305,16 @@ pub fn num_mult_hash_conv(x456 : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// DIV_NUM
 fn step_135() -> Unit raise {
-  let t460 = @simp.rewrite_tac(@list.List([num_def(), @nums.numeral()]))
+  let t460 = @simp.rewrite_tac(@list.List([thm_store.get("num_def"), @nums.thm("NUMERAL")]))
   let t459 = @kernel.mk_comb(num_const(), @basics.mk_binop(@misc_vars.div_op_num(), @misc_vars.m_var_num(), @misc_vars.n_var_num()))
   let t458 = @kernel.mk_comb(num_const(), @misc_vars.n_var_num())
   thm_store.set("DIV_NUM", @tactics.prove(@basics.mk_eq(@basics.mk_binop(@misc_vars.div_op_num(), @kernel.mk_comb(num_const(), @misc_vars.m_var_num()), t458), t459), t460))
 }
 
 ///|
-/// `DIV_NUM` (not in the signature of its module)
-pub fn div_num() -> @kernel.Thm {
-  thm_store.get("DIV_NUM")
-}
-
-///|
 /// DIV_UNIQ'
 fn step_136() -> Unit raise {
-  let t465 = @simp.rewrite_rule(@list.List([@equal.gsym(@theorems.imp_imp())]))
+  let t465 = @simp.rewrite_rule(@list.List([@equal.gsym(@theorems.thm("IMP_IMP"))]))
   let t463 = @simp.once_rewrite_rule(@list.List([@int.arith_rule(@term_syntax.parse_term("((m : Num) == (q : Num) * (n : Num) + (r : Num)) == (q * n + r == m)"))]))
   let t461 = @simp.pure_once_rewrite_rule(@list.List([@int.arith_rule(@term_syntax.parse_term("((a : Num) < (b : Num)) == ((a < b) == true)"))]))
   thm_store.set("DIV_UNIQ'", (fn(x466 : @kernel.Thm) -> @kernel.Thm raise {
@@ -3677,13 +3323,7 @@ fn step_136() -> Unit raise {
         @bool.undisch_all(t461(x462))
       })(t463(x464))
     })(t465(x466))
-  })(@bool.spec_all(@arith.div_uniq())))
-}
-
-///|
-/// `DIV_UNIQ'` (not in the signature of its module)
-pub fn div_uniq_p() -> @kernel.Thm {
-  thm_store.get("DIV_UNIQ'")
+  })(@bool.spec_all(@arith.thm("DIV_UNIQ"))))
 }
 
 ///|
@@ -3703,7 +3343,7 @@ pub fn raw_div_hash_conv(x467 : @kernel.Term) -> @kernel.Thm raise {
   let qnr_th = raw_add_conv_hash(@basics.mk_binop(@misc_vars.add_op_num(), qn_tm, r_tm))
   let th1 = @kernel.trans(@equal.ap_thm(@equal.ap_term(@misc_vars.add_op_num(), qn_th), r_tm), qnr_th)
   let th2 = raw_lt_hash_conv(@basics.mk_binop(@misc_vars.lt_op_num(), r_tm, n_tm))
-  let th0 = @kernel.inst_rule(@list.List([(r_tm, @misc_vars.r_var_num()), (n_tm, @misc_vars.n_var_num()), (m_tm, @misc_vars.m_var_num()), (q_tm, @misc_vars.q_var_num())]), div_uniq_p())
+  let th0 = @kernel.inst_rule(@list.List([(r_tm, @misc_vars.r_var_num()), (n_tm, @misc_vars.n_var_num()), (m_tm, @misc_vars.m_var_num()), (q_tm, @misc_vars.q_var_num())]), thm_store.get("DIV_UNIQ'"))
   @misc_functions.my_prove_hyp(th1, @misc_functions.my_prove_hyp(th2, th0))
 }
 
@@ -3714,7 +3354,7 @@ pub fn num_div_hash_conv(x468 : @kernel.Term) -> @kernel.Thm raise {
   let (ltm, rtm) = @kernel.dest_comb(tm)
   let t469 = @kernel.rand(rtm)
   let (larg, rarg) = (@kernel.rand(@kernel.rand(ltm)), t469)
-  let th0 = @kernel.inst_rule(@list.List([(larg, @misc_vars.m_var_num()), (rarg, @misc_vars.n_var_num())]), div_num())
+  let th0 = @kernel.inst_rule(@list.List([(larg, @misc_vars.m_var_num()), (rarg, @misc_vars.n_var_num())]), thm_store.get("DIV_NUM"))
   if (@kernel.rand(@kernel.rator(@kernel.concl(th0))) != tm) {
     raise Failure("NUM_DIV_HASH_CONV")
   } else {
@@ -3772,144 +3412,84 @@ pub fn eq_const() -> @kernel.Term {
 ///|
 /// EVEN_NUM
 fn step_140() -> Unit raise {
-  let t471 = @simp.rewrite_tac(@list.List([@nums.numeral()]))
+  let t471 = @simp.rewrite_tac(@list.List([@nums.thm("NUMERAL")]))
   let t472 = (@term_syntax.parse_term("EVEN(NUMERAL((n : Num))) == EVEN(n)"), t471)
-  let t473 = @simp.rewrite_rule(@list.List([@equal.gsym(num_def())]))
+  let t473 = @simp.rewrite_rule(@list.List([@equal.gsym(thm_store.get("num_def"))]))
   thm_store.set("EVEN_NUM", t473((fn(x470 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x470.0, x470.1)
   })(t472)))
 }
 
 ///|
-/// `EVEN_NUM` (not in the signature of its module)
-pub fn even_num() -> @kernel.Thm {
-  thm_store.get("EVEN_NUM")
-}
-
-///|
 /// ODD_NUM
 fn step_141() -> Unit raise {
-  let t475 = @simp.rewrite_tac(@list.List([@nums.numeral()]))
+  let t475 = @simp.rewrite_tac(@list.List([@nums.thm("NUMERAL")]))
   let t476 = (@term_syntax.parse_term("ODD(NUMERAL((n : Num))) == ODD(n)"), t475)
-  let t477 = @simp.rewrite_rule(@list.List([@equal.gsym(num_def())]))
+  let t477 = @simp.rewrite_rule(@list.List([@equal.gsym(thm_store.get("num_def"))]))
   thm_store.set("ODD_NUM", t477((fn(x474 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x474.0, x474.1)
   })(t476)))
 }
 
 ///|
-/// `ODD_NUM` (not in the signature of its module)
-pub fn odd_num() -> @kernel.Thm {
-  thm_store.get("ODD_NUM")
-}
-
-///|
 /// EVEN_ZERO
 fn step_142() -> Unit raise {
-  let t478 = @simp.rewrite_tac(@list.List([@calc_num.arith_even()]))
+  let t478 = @simp.rewrite_tac(@list.List([@calc_num.thm("ARITH_EVEN")]))
   thm_store.set("EVEN_ZERO", @tactics.prove(@term_syntax.parse_term("EVEN(_0) == true"), t478))
-}
-
-///|
-/// `EVEN_ZERO` (not in the signature of its module)
-pub fn even_zero() -> @kernel.Thm {
-  thm_store.get("EVEN_ZERO")
 }
 
 ///|
 /// ODD_ZERO
 fn step_143() -> Unit raise {
-  let t479 = @simp.rewrite_tac(@list.List([@calc_num.arith_odd()]))
+  let t479 = @simp.rewrite_tac(@list.List([@calc_num.thm("ARITH_ODD")]))
   thm_store.set("ODD_ZERO", @tactics.prove(@term_syntax.parse_term("ODD(_0) == false"), t479))
-}
-
-///|
-/// `ODD_ZERO` (not in the signature of its module)
-pub fn odd_zero() -> @kernel.Thm {
-  thm_store.get("ODD_ZERO")
 }
 
 ///|
 /// EVEN_B0
 fn step_144() -> Unit raise {
   let t482 = @tactics.conv_tac(@calc_num.num_even_conv)
-  let t483 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([b0_explicit(), @arith.even_mult()])), @tactics.disj1_tac), t482)
+  let t483 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("B0_EXPLICIT"), @arith.thm("EVEN_MULT")])), @tactics.disj1_tac), t482)
   let t481 = @term_syntax.parse_term("true")
   let t480 = @kernel.mk_comb(b0_const(), @term_syntax.parse_term("(n : Num)"))
   thm_store.set("EVEN_B0", @tactics.prove(@basics.mk_eq(@kernel.mk_comb(@term_syntax.parse_term("EVEN"), t480), t481), t483))
 }
 
 ///|
-/// `EVEN_B0` (not in the signature of its module)
-pub fn even_b0() -> @kernel.Thm {
-  thm_store.get("EVEN_B0")
-}
-
-///|
 /// ODD_B0
 fn step_145() -> Unit raise {
-  let t486 = @simp.rewrite_tac(@list.List([@arith.not_odd(), even_b0()]))
+  let t486 = @simp.rewrite_tac(@list.List([@arith.thm("NOT_ODD"), thm_store.get("EVEN_B0")]))
   let t485 = @term_syntax.parse_term("false")
   let t484 = @kernel.mk_comb(b0_const(), @term_syntax.parse_term("(n : Num)"))
   thm_store.set("ODD_B0", @tactics.prove(@basics.mk_eq(@kernel.mk_comb(@term_syntax.parse_term("ODD"), t484), t485), t486))
 }
 
 ///|
-/// `ODD_B0` (not in the signature of its module)
-pub fn odd_b0() -> @kernel.Thm {
-  thm_store.get("ODD_B0")
-}
-
-///|
 /// EVEN_SUC_T
 fn step_146() -> Unit raise {
-  let t487 = @simp.rewrite_tac(@list.List([@arith.even()]))
+  let t487 = @simp.rewrite_tac(@list.List([@arith.thm("EVEN")]))
   thm_store.set("EVEN_SUC_T", @tactics.prove(@term_syntax.parse_term("(EVEN(SUC((n : Num))) == true) == (EVEN(n) == false)"), t487))
-}
-
-///|
-/// `EVEN_SUC_T` (not in the signature of its module)
-pub fn even_suc_t() -> @kernel.Thm {
-  thm_store.get("EVEN_SUC_T")
 }
 
 ///|
 /// EVEN_SUC_F
 fn step_147() -> Unit raise {
-  let t488 = @simp.rewrite_tac(@list.List([@arith.even()]))
+  let t488 = @simp.rewrite_tac(@list.List([@arith.thm("EVEN")]))
   thm_store.set("EVEN_SUC_F", @tactics.prove(@term_syntax.parse_term("(EVEN(SUC((n : Num))) == false) == (EVEN(n) == true)"), t488))
-}
-
-///|
-/// `EVEN_SUC_F` (not in the signature of its module)
-pub fn even_suc_f() -> @kernel.Thm {
-  thm_store.get("EVEN_SUC_F")
 }
 
 ///|
 /// ODD_SUC_T
 fn step_148() -> Unit raise {
-  let t489 = @simp.rewrite_tac(@list.List([@arith.odd()]))
+  let t489 = @simp.rewrite_tac(@list.List([@arith.thm("ODD")]))
   thm_store.set("ODD_SUC_T", @tactics.prove(@term_syntax.parse_term("(ODD(SUC((n : Num))) == true) == (ODD(n) == false)"), t489))
-}
-
-///|
-/// `ODD_SUC_T` (not in the signature of its module)
-pub fn odd_suc_t() -> @kernel.Thm {
-  thm_store.get("ODD_SUC_T")
 }
 
 ///|
 /// ODD_SUC_F
 fn step_149() -> Unit raise {
-  let t490 = @simp.rewrite_tac(@list.List([@arith.odd()]))
+  let t490 = @simp.rewrite_tac(@list.List([@arith.thm("ODD")]))
   thm_store.set("ODD_SUC_F", @tactics.prove(@term_syntax.parse_term("(ODD(SUC((n : Num))) == false) == (ODD(n) == true)"), t490))
-}
-
-///|
-/// `ODD_SUC_F` (not in the signature of its module)
-pub fn odd_suc_f() -> @kernel.Thm {
-  thm_store.get("ODD_SUC_F")
 }
 
 ///|
@@ -3930,9 +3510,9 @@ pub fn next_even_th(x491 : @kernel.Thm) -> @kernel.Thm raise {
   }
   let th1 = @equal.ap_thm(@equal.ap_term(eq_const(), th0), t493)
   let th2 = @kernel.inst_rule(@list.List([(b_tm, @misc_vars.n_var_num())]), if flag {
-    even_suc_f()
+    thm_store.get("EVEN_SUC_F")
   } else {
-    even_suc_t()
+    thm_store.get("EVEN_SUC_T")
   })
   @kernel.eq_mp(@equal.sym(@kernel.trans(th1, th2)), th)
 }
@@ -3955,9 +3535,9 @@ pub fn next_odd_th(x494 : @kernel.Thm) -> @kernel.Thm raise {
   }
   let th1 = @equal.ap_thm(@equal.ap_term(eq_const(), th0), t496)
   let th2 = @kernel.inst_rule(@list.List([(b_tm, @misc_vars.n_var_num())]), if flag {
-    odd_suc_f()
+    thm_store.get("ODD_SUC_F")
   } else {
-    odd_suc_t()
+    thm_store.get("ODD_SUC_T")
   })
   @kernel.eq_mp(@equal.sym(@kernel.trans(th1, th2)), th)
 }
@@ -3980,7 +3560,7 @@ pub fn even_thm_table() -> Map[String, @kernel.Thm] {
 ///|
 /// Formal_ineqs/arith/arith_num.hl:1491
 fn step_151() -> Unit raise {
-  even_thm_table().set(@lib.array_get(names_array(), 0), even_b0())
+  even_thm_table().set(@lib.array_get(names_array(), 0), thm_store.get("EVEN_B0"))
 }
 
 ///|
@@ -4022,7 +3602,7 @@ pub fn odd_thm_table() -> Map[String, @kernel.Thm] {
 ///|
 /// Formal_ineqs/arith/arith_num.hl:1499
 fn step_154() -> Unit raise {
-  odd_thm_table().set(@lib.array_get(names_array(), 0), odd_b0())
+  odd_thm_table().set(@lib.array_get(names_array(), 0), thm_store.get("ODD_B0"))
 }
 
 ///|
@@ -4057,7 +3637,7 @@ pub fn raw_even_hash_conv(x501 : @kernel.Term) -> @kernel.Thm raise {
     raise Failure("raw_even_hash_conv: no EVEN")
   } else {
     if @kernel.is_const(rtm) {
-      even_zero()
+      thm_store.get("EVEN_ZERO")
     } else {
       let (b_tm, n_tm) = @kernel.dest_comb(rtm)
       let th0 = (match even_thm_table().get((fn(x503 : (String, @kernel.HolType)) -> String {
@@ -4080,7 +3660,7 @@ pub fn raw_odd_hash_conv(x504 : @kernel.Term) -> @kernel.Thm raise {
     raise Failure("raw_odd_hash_conv: no ODD")
   } else {
     if @kernel.is_const(rtm) {
-      odd_zero()
+      thm_store.get("ODD_ZERO")
     } else {
       let (b_tm, n_tm) = @kernel.dest_comb(rtm)
       let th0 = (match odd_thm_table().get((fn(x506 : (String, @kernel.HolType)) -> String {
@@ -4097,7 +3677,7 @@ pub fn raw_odd_hash_conv(x504 : @kernel.Term) -> @kernel.Thm raise {
 pub fn num_even_hash_conv(x507 : @kernel.Term) -> @kernel.Thm raise {
   let tm = x507
   let (_, rtm) = @kernel.dest_comb(tm)
-  let th0 = @kernel.inst_rule(@list.List([(@kernel.rand(rtm), @misc_vars.n_var_num())]), even_num())
+  let th0 = @kernel.inst_rule(@list.List([(@kernel.rand(rtm), @misc_vars.n_var_num())]), thm_store.get("EVEN_NUM"))
   let (ltm_1, rtm_1) = @kernel.dest_comb(@kernel.concl(th0))
   if (@kernel.rand(ltm_1) != tm) {
     raise Failure("NUM_EVEN_HASH_CONV")
@@ -4112,7 +3692,7 @@ pub fn num_even_hash_conv(x507 : @kernel.Term) -> @kernel.Thm raise {
 pub fn num_odd_hash_conv(x508 : @kernel.Term) -> @kernel.Thm raise {
   let tm = x508
   let (_, rtm) = @kernel.dest_comb(tm)
-  let th0 = @kernel.inst_rule(@list.List([(@kernel.rand(rtm), @misc_vars.n_var_num())]), odd_num())
+  let th0 = @kernel.inst_rule(@list.List([(@kernel.rand(rtm), @misc_vars.n_var_num())]), thm_store.get("ODD_NUM"))
   let (ltm_1, rtm_1) = @kernel.dest_comb(@kernel.concl(th0))
   if (@kernel.rand(ltm_1) != tm) {
     raise Failure("NUM_ODD_HASH_CONV")

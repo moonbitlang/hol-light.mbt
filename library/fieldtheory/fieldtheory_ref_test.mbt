@@ -24,989 +24,989 @@ test "Library/fieldtheory matches Library/fieldtheory.ml" {
   log.show_theory_trace("Library/fieldtheory")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("subfield_of", () => sthm(@fieldtheory.subfield_of()))
+  log.attempt("subfield_of", () => sthm(@fieldtheory.thm("subfield_of")))
   log.attempt("SUBFIELD_IMP_SUBRING_OF", () => {
-    sthm(@fieldtheory.subfield_imp_subring_of())
+    sthm(@fieldtheory.thm("SUBFIELD_IMP_SUBRING_OF"))
   })
   log.attempt("SUBFIELD_OF_IMP_SUBSET", () => {
-    sthm(@fieldtheory.subfield_of_imp_subset())
+    sthm(@fieldtheory.thm("SUBFIELD_OF_IMP_SUBSET"))
   })
   log.attempt("SUBFIELD_OF_IMP_10", () => {
-    sthm(@fieldtheory.subfield_of_imp_10())
+    sthm(@fieldtheory.thm("SUBFIELD_OF_IMP_10"))
   })
   log.attempt("SUBFIELD_OF_IMP_NONTRIVIAL", () => {
-    sthm(@fieldtheory.subfield_of_imp_nontrivial())
+    sthm(@fieldtheory.thm("SUBFIELD_OF_IMP_NONTRIVIAL"))
   })
-  log.attempt("IN_SUBFIELD_LINV", () => sthm(@fieldtheory.in_subfield_linv()))
-  log.attempt("IN_SUBFIELD_RINV", () => sthm(@fieldtheory.in_subfield_rinv()))
-  log.attempt("IN_SUBFIELD_INV", () => sthm(@fieldtheory.in_subfield_inv()))
+  log.attempt("IN_SUBFIELD_LINV", () => sthm(@fieldtheory.thm("IN_SUBFIELD_LINV")))
+  log.attempt("IN_SUBFIELD_RINV", () => sthm(@fieldtheory.thm("IN_SUBFIELD_RINV")))
+  log.attempt("IN_SUBFIELD_INV", () => sthm(@fieldtheory.thm("IN_SUBFIELD_INV")))
   log.attempt("RING_INV_SUBRING_GENERATED", () => {
-    sthm(@fieldtheory.ring_inv_subring_generated())
+    sthm(@fieldtheory.thm("RING_INV_SUBRING_GENERATED"))
   })
   log.attempt("SUBFIELD_OF_FIELD_INV", () => {
-    sthm(@fieldtheory.subfield_of_field_inv())
+    sthm(@fieldtheory.thm("SUBFIELD_OF_FIELD_INV"))
   })
   log.attempt("SUBFIELD_OF_INTERS", () => {
-    sthm(@fieldtheory.subfield_of_inters())
+    sthm(@fieldtheory.thm("SUBFIELD_OF_INTERS"))
   })
-  log.attempt("SUBFIELD_OF_INTER", () => sthm(@fieldtheory.subfield_of_inter()))
+  log.attempt("SUBFIELD_OF_INTER", () => sthm(@fieldtheory.thm("SUBFIELD_OF_INTER")))
   log.attempt("CARRIER_SUBFIELD_OF", () => {
-    sthm(@fieldtheory.carrier_subfield_of())
+    sthm(@fieldtheory.thm("CARRIER_SUBFIELD_OF"))
   })
-  log.attempt("IN_SUBFIELD_0", () => sthm(@fieldtheory.in_subfield_0()))
-  log.attempt("IN_SUBFIELD_1", () => sthm(@fieldtheory.in_subfield_1()))
-  log.attempt("IN_SUBFIELD_NEG", () => sthm(@fieldtheory.in_subfield_neg()))
-  log.attempt("IN_SUBFIELD_ADD", () => sthm(@fieldtheory.in_subfield_add()))
-  log.attempt("IN_SUBFIELD_MUL", () => sthm(@fieldtheory.in_subfield_mul()))
-  log.attempt("IN_SUBFIELD_SUB", () => sthm(@fieldtheory.in_subfield_sub()))
-  log.attempt("IN_SUBFIELD_POW", () => sthm(@fieldtheory.in_subfield_pow()))
-  log.attempt("IN_SUBFIELD_SUM", () => sthm(@fieldtheory.in_subfield_sum()))
+  log.attempt("IN_SUBFIELD_0", () => sthm(@fieldtheory.thm("IN_SUBFIELD_0")))
+  log.attempt("IN_SUBFIELD_1", () => sthm(@fieldtheory.thm("IN_SUBFIELD_1")))
+  log.attempt("IN_SUBFIELD_NEG", () => sthm(@fieldtheory.thm("IN_SUBFIELD_NEG")))
+  log.attempt("IN_SUBFIELD_ADD", () => sthm(@fieldtheory.thm("IN_SUBFIELD_ADD")))
+  log.attempt("IN_SUBFIELD_MUL", () => sthm(@fieldtheory.thm("IN_SUBFIELD_MUL")))
+  log.attempt("IN_SUBFIELD_SUB", () => sthm(@fieldtheory.thm("IN_SUBFIELD_SUB")))
+  log.attempt("IN_SUBFIELD_POW", () => sthm(@fieldtheory.thm("IN_SUBFIELD_POW")))
+  log.attempt("IN_SUBFIELD_SUM", () => sthm(@fieldtheory.thm("IN_SUBFIELD_SUM")))
   log.attempt("IN_SUBFIELD_PRODUCT", () => {
-    sthm(@fieldtheory.in_subfield_product())
+    sthm(@fieldtheory.thm("IN_SUBFIELD_PRODUCT"))
   })
   log.attempt("SUBFIELD_OF_HOMOMORPHIC_EQUALITIES", () => {
-    sthm(@fieldtheory.subfield_of_homomorphic_equalities())
+    sthm(@fieldtheory.thm("SUBFIELD_OF_HOMOMORPHIC_EQUALITIES"))
   })
   log.attempt("SUBFIELD_OF_FIXPOINTS", () => {
-    sthm(@fieldtheory.subfield_of_fixpoints())
+    sthm(@fieldtheory.thm("SUBFIELD_OF_FIXPOINTS"))
   })
   log.attempt("SUBFIELD_OF_SUBRING_QUOTIENTS", () => {
-    sthm(@fieldtheory.subfield_of_subring_quotients())
+    sthm(@fieldtheory.thm("SUBFIELD_OF_SUBRING_QUOTIENTS"))
   })
   log.attempt("subfield_generated", () => {
-    sthm(@fieldtheory.subfield_generated())
+    sthm(@fieldtheory.thm("subfield_generated"))
   })
   log.attempt("SUBFIELD_GENERATED", () => {
-    sthm(@fieldtheory.subfield_generated_v1())
+    sthm(@fieldtheory.thm("SUBFIELD_GENERATED"))
   })
   log.attempt("CARRIER_SUBFIELD_GENERATED_FIELD", () => {
-    sthm(@fieldtheory.carrier_subfield_generated_field())
+    sthm(@fieldtheory.thm("CARRIER_SUBFIELD_GENERATED_FIELD"))
   })
   log.attempt("CARRIER_SUBFIELD_GENERATED_SUBFIELD", () => {
-    sthm(@fieldtheory.carrier_subfield_generated_subfield())
+    sthm(@fieldtheory.thm("CARRIER_SUBFIELD_GENERATED_SUBFIELD"))
   })
   log.attempt("RING_CARRIER_SUBFIELD_GENERATED_SUBSET", () => {
-    sthm(@fieldtheory.ring_carrier_subfield_generated_subset())
+    sthm(@fieldtheory.thm("RING_CARRIER_SUBFIELD_GENERATED_SUBSET"))
   })
   log.attempt("SUBFIELD_GENERATED_RESTRICT", () => {
-    sthm(@fieldtheory.subfield_generated_restrict())
+    sthm(@fieldtheory.thm("SUBFIELD_GENERATED_RESTRICT"))
   })
   log.attempt("SUBFIELD_GENERATED_MONO", () => {
-    sthm(@fieldtheory.subfield_generated_mono())
+    sthm(@fieldtheory.thm("SUBFIELD_GENERATED_MONO"))
   })
   log.attempt("SUBFIELD_GENERATED_MINIMAL", () => {
-    sthm(@fieldtheory.subfield_generated_minimal())
+    sthm(@fieldtheory.thm("SUBFIELD_GENERATED_MINIMAL"))
   })
   log.attempt("SUBRING_SUBSET_SUBFIELD_GENERATED", () => {
-    sthm(@fieldtheory.subring_subset_subfield_generated())
+    sthm(@fieldtheory.thm("SUBRING_SUBSET_SUBFIELD_GENERATED"))
   })
   log.attempt("SUBRING_SUBFIELD_GENERATED", () => {
-    sthm(@fieldtheory.subring_subfield_generated())
+    sthm(@fieldtheory.thm("SUBRING_SUBFIELD_GENERATED"))
   })
   log.attempt("SUBFIELD_GENERATED_TRIVIAL", () => {
-    sthm(@fieldtheory.subfield_generated_trivial())
+    sthm(@fieldtheory.thm("SUBFIELD_GENERATED_TRIVIAL"))
   })
   log.attempt("SUBRING_EQ_SUBFIELD_GENERATED", () => {
-    sthm(@fieldtheory.subring_eq_subfield_generated())
+    sthm(@fieldtheory.thm("SUBRING_EQ_SUBFIELD_GENERATED"))
   })
   log.attempt("SUBRING_GENERATED_BY_SUBFIELD_GENERATED", () => {
-    sthm(@fieldtheory.subring_generated_by_subfield_generated())
+    sthm(@fieldtheory.thm("SUBRING_GENERATED_BY_SUBFIELD_GENERATED"))
   })
   log.attempt("SUBFIELD_GENERATED_SUBSET_CARRIER", () => {
-    sthm(@fieldtheory.subfield_generated_subset_carrier())
+    sthm(@fieldtheory.thm("SUBFIELD_GENERATED_SUBSET_CARRIER"))
   })
   log.attempt("SUBFIELD_SUBFIELD_GENERATED_ALT", () => {
-    sthm(@fieldtheory.subfield_subfield_generated_alt())
+    sthm(@fieldtheory.thm("SUBFIELD_SUBFIELD_GENERATED_ALT"))
   })
   log.attempt("SUBFIELD_SUBFIELD_GENERATED", () => {
-    sthm(@fieldtheory.subfield_subfield_generated())
+    sthm(@fieldtheory.thm("SUBFIELD_SUBFIELD_GENERATED"))
   })
   log.attempt("FIELD_SUBFIELD_GENERATED_ALT", () => {
-    sthm(@fieldtheory.field_subfield_generated_alt())
+    sthm(@fieldtheory.thm("FIELD_SUBFIELD_GENERATED_ALT"))
   })
   log.attempt("FIELD_SUBFIELD_GENERATED_EQ", () => {
-    sthm(@fieldtheory.field_subfield_generated_eq())
+    sthm(@fieldtheory.thm("FIELD_SUBFIELD_GENERATED_EQ"))
   })
   log.attempt("SUBFIELD_SUBFIELD_GENERATED_EQ", () => {
-    sthm(@fieldtheory.subfield_subfield_generated_eq())
+    sthm(@fieldtheory.thm("SUBFIELD_SUBFIELD_GENERATED_EQ"))
   })
   log.attempt("FIELD_SUBFIELD_GENERATED", () => {
-    sthm(@fieldtheory.field_subfield_generated())
+    sthm(@fieldtheory.thm("FIELD_SUBFIELD_GENERATED"))
   })
   log.attempt("FIELD_SUBFIELD_GENERATED_MONO", () => {
-    sthm(@fieldtheory.field_subfield_generated_mono())
+    sthm(@fieldtheory.thm("FIELD_SUBFIELD_GENERATED_MONO"))
   })
   log.attempt("SUBFIELD_GENERATED_EQ", () => {
-    sthm(@fieldtheory.subfield_generated_eq())
+    sthm(@fieldtheory.thm("SUBFIELD_GENERATED_EQ"))
   })
   log.attempt("SUBFIELDS_GENERATED_EQ", () => {
-    sthm(@fieldtheory.subfields_generated_eq())
+    sthm(@fieldtheory.thm("SUBFIELDS_GENERATED_EQ"))
   })
   log.attempt("SUBFIELD_GENERATED_SUPERSET", () => {
-    sthm(@fieldtheory.subfield_generated_superset())
+    sthm(@fieldtheory.thm("SUBFIELD_GENERATED_SUPERSET"))
   })
   log.attempt("FINITE_SUBFIELD_GENERATED", () => {
-    sthm(@fieldtheory.finite_subfield_generated())
+    sthm(@fieldtheory.thm("FINITE_SUBFIELD_GENERATED"))
   })
   log.attempt("SUBSET_CARRIER_SUBFIELD_GENERATED", () => {
-    sthm(@fieldtheory.subset_carrier_subfield_generated())
+    sthm(@fieldtheory.thm("SUBSET_CARRIER_SUBFIELD_GENERATED"))
   })
   log.attempt("SUBFIELD_GENERATED_MINIMAL_EQ", () => {
-    sthm(@fieldtheory.subfield_generated_minimal_eq())
+    sthm(@fieldtheory.thm("SUBFIELD_GENERATED_MINIMAL_EQ"))
   })
   log.attempt("SUBFIELD_GENERATED_RING_CARRIER", () => {
-    sthm(@fieldtheory.subfield_generated_ring_carrier())
+    sthm(@fieldtheory.thm("SUBFIELD_GENERATED_RING_CARRIER"))
   })
   log.attempt("SUBFIELD_GENERATED_SUBSET_CARRIER_SUBSET", () => {
-    sthm(@fieldtheory.subfield_generated_subset_carrier_subset())
+    sthm(@fieldtheory.thm("SUBFIELD_GENERATED_SUBSET_CARRIER_SUBSET"))
   })
   log.attempt("SUBFIELD_GENERATED_BY_SUBFIELD_GENERATED", () => {
-    sthm(@fieldtheory.subfield_generated_by_subfield_generated())
+    sthm(@fieldtheory.thm("SUBFIELD_GENERATED_BY_SUBFIELD_GENERATED"))
   })
   log.attempt("SUBFIELD_GENERATED_REFL", () => {
-    sthm(@fieldtheory.subfield_generated_refl())
+    sthm(@fieldtheory.thm("SUBFIELD_GENERATED_REFL"))
   })
   log.attempt("SUBFIELD_GENERATED_INC", () => {
-    sthm(@fieldtheory.subfield_generated_inc())
+    sthm(@fieldtheory.thm("SUBFIELD_GENERATED_INC"))
   })
   log.attempt("SUBFIELD_GENERATED_INC_GEN", () => {
-    sthm(@fieldtheory.subfield_generated_inc_gen())
+    sthm(@fieldtheory.thm("SUBFIELD_GENERATED_INC_GEN"))
   })
   log.attempt("SUBRING_OF_SUBFIELD_GENERATED_EQ", () => {
-    sthm(@fieldtheory.subring_of_subfield_generated_eq())
+    sthm(@fieldtheory.thm("SUBRING_OF_SUBFIELD_GENERATED_EQ"))
   })
   log.attempt("SUBFIELD_OF_SUBFIELD_GENERATED_EQ", () => {
-    sthm(@fieldtheory.subfield_of_subfield_generated_eq())
+    sthm(@fieldtheory.thm("SUBFIELD_OF_SUBFIELD_GENERATED_EQ"))
   })
   log.attempt("SUBFIELD_OF_SUBFIELD_GENERATED_SUBFIELD_EQ", () => {
-    sthm(@fieldtheory.subfield_of_subfield_generated_subfield_eq())
+    sthm(@fieldtheory.thm("SUBFIELD_OF_SUBFIELD_GENERATED_SUBFIELD_EQ"))
   })
   log.attempt("SUBFIELD_OF_SUBFIELD_GENERATED", () => {
-    sthm(@fieldtheory.subfield_of_subfield_generated())
+    sthm(@fieldtheory.thm("SUBFIELD_OF_SUBFIELD_GENERATED"))
   })
   log.attempt("SUBFIELD_OF_SUBFIELD_GENERATED_REV", () => {
-    sthm(@fieldtheory.subfield_of_subfield_generated_rev())
+    sthm(@fieldtheory.thm("SUBFIELD_OF_SUBFIELD_GENERATED_REV"))
   })
   log.attempt("SUBFIELD_GENERATED_IDEMPOT", () => {
-    sthm(@fieldtheory.subfield_generated_idempot())
+    sthm(@fieldtheory.thm("SUBFIELD_GENERATED_IDEMPOT"))
   })
   log.attempt("SUBFIELD_GENERATED_SUBFIELD_GENERATED", () => {
-    sthm(@fieldtheory.subfield_generated_subfield_generated())
+    sthm(@fieldtheory.thm("SUBFIELD_GENERATED_SUBFIELD_GENERATED"))
   })
   log.attempt("SUBRING_GENERATED_SUBFIELD_GENERATED", () => {
-    sthm(@fieldtheory.subring_generated_subfield_generated())
+    sthm(@fieldtheory.thm("SUBRING_GENERATED_SUBFIELD_GENERATED"))
   })
   log.attempt("TRIVIAL_RING_SUBFIELD_GENERATED", () => {
-    sthm(@fieldtheory.trivial_ring_subfield_generated())
+    sthm(@fieldtheory.thm("TRIVIAL_RING_SUBFIELD_GENERATED"))
   })
   log.attempt("SUBFIELD_GENERATED_UNION_LEFT", () => {
-    sthm(@fieldtheory.subfield_generated_union_left())
+    sthm(@fieldtheory.thm("SUBFIELD_GENERATED_UNION_LEFT"))
   })
   log.attempt("SUBFIELD_GENERATED_UNION_RIGHT", () => {
-    sthm(@fieldtheory.subfield_generated_union_right())
+    sthm(@fieldtheory.thm("SUBFIELD_GENERATED_UNION_RIGHT"))
   })
   log.attempt("SUBFIELD_GENERATED_UNION", () => {
-    sthm(@fieldtheory.subfield_generated_union())
+    sthm(@fieldtheory.thm("SUBFIELD_GENERATED_UNION"))
   })
   log.attempt("SUBFIELD_OF_MONOMORPHIC_IMAGE", () => {
-    sthm(@fieldtheory.subfield_of_monomorphic_image())
+    sthm(@fieldtheory.thm("SUBFIELD_OF_MONOMORPHIC_IMAGE"))
   })
   log.attempt("SUBFIELD_OF_MONOMORPHIC_PREIMAGE", () => {
-    sthm(@fieldtheory.subfield_of_monomorphic_preimage())
+    sthm(@fieldtheory.thm("SUBFIELD_OF_MONOMORPHIC_PREIMAGE"))
   })
   log.attempt("SUBFIELD_GENERATED_BY_MONOMORPHIC_IMAGE", () => {
-    sthm(@fieldtheory.subfield_generated_by_monomorphic_image())
+    sthm(@fieldtheory.thm("SUBFIELD_GENERATED_BY_MONOMORPHIC_IMAGE"))
   })
   log.attempt("RING_SUB_SUBFIELD_GENERATED", () => {
-    sthm(@fieldtheory.ring_sub_subfield_generated())
+    sthm(@fieldtheory.thm("RING_SUB_SUBFIELD_GENERATED"))
   })
   log.attempt("RING_POW_SUBFIELD_GENERATED", () => {
-    sthm(@fieldtheory.ring_pow_subfield_generated())
+    sthm(@fieldtheory.thm("RING_POW_SUBFIELD_GENERATED"))
   })
   log.attempt("RING_OF_NUM_SUBFIELD_GENERATED", () => {
-    sthm(@fieldtheory.ring_of_num_subfield_generated())
+    sthm(@fieldtheory.thm("RING_OF_NUM_SUBFIELD_GENERATED"))
   })
   log.attempt("RING_OF_INT_SUBFIELD_GENERATED", () => {
-    sthm(@fieldtheory.ring_of_int_subfield_generated())
+    sthm(@fieldtheory.thm("RING_OF_INT_SUBFIELD_GENERATED"))
   })
   log.attempt("RING_CHAR_SUBFIELD_GENERATED", () => {
-    sthm(@fieldtheory.ring_char_subfield_generated())
+    sthm(@fieldtheory.thm("RING_CHAR_SUBFIELD_GENERATED"))
   })
   log.attempt("RING_0_IN_SUBFIELD_GENERATED", () => {
-    sthm(@fieldtheory.ring_0_in_subfield_generated())
+    sthm(@fieldtheory.thm("RING_0_IN_SUBFIELD_GENERATED"))
   })
   log.attempt("RING_1_IN_SUBFIELD_GENERATED", () => {
-    sthm(@fieldtheory.ring_1_in_subfield_generated())
+    sthm(@fieldtheory.thm("RING_1_IN_SUBFIELD_GENERATED"))
   })
   log.attempt("RING_NEG_IN_SUBFIELD_GENERATED", () => {
-    sthm(@fieldtheory.ring_neg_in_subfield_generated())
+    sthm(@fieldtheory.thm("RING_NEG_IN_SUBFIELD_GENERATED"))
   })
   log.attempt("RING_ADD_IN_SUBFIELD_GENERATED", () => {
-    sthm(@fieldtheory.ring_add_in_subfield_generated())
+    sthm(@fieldtheory.thm("RING_ADD_IN_SUBFIELD_GENERATED"))
   })
   log.attempt("RING_MUL_IN_SUBFIELD_GENERATED", () => {
-    sthm(@fieldtheory.ring_mul_in_subfield_generated())
+    sthm(@fieldtheory.thm("RING_MUL_IN_SUBFIELD_GENERATED"))
   })
   log.attempt("RING_POW_IN_SUBFIELD_GENERATED", () => {
-    sthm(@fieldtheory.ring_pow_in_subfield_generated())
+    sthm(@fieldtheory.thm("RING_POW_IN_SUBFIELD_GENERATED"))
   })
   log.attempt("RING_INV_SUBFIELD_GENERATED", () => {
-    sthm(@fieldtheory.ring_inv_subfield_generated())
+    sthm(@fieldtheory.thm("RING_INV_SUBFIELD_GENERATED"))
   })
   log.attempt("RING_INV_IN_SUBFIELD_GENERATED", () => {
-    sthm(@fieldtheory.ring_inv_in_subfield_generated())
+    sthm(@fieldtheory.thm("RING_INV_IN_SUBFIELD_GENERATED"))
   })
   log.attempt("RING_DIV_IN_SUBFIELD_GENERATED", () => {
-    sthm(@fieldtheory.ring_div_in_subfield_generated())
+    sthm(@fieldtheory.thm("RING_DIV_IN_SUBFIELD_GENERATED"))
   })
   log.attempt("SUBFIELD_GENERATED_INDUCT", () => {
-    sthm(@fieldtheory.subfield_generated_induct())
+    sthm(@fieldtheory.thm("SUBFIELD_GENERATED_INDUCT"))
   })
   log.attempt("POLY_CONST_SUBFIELD_GENERATED", () => {
-    sthm(@fieldtheory.poly_const_subfield_generated())
+    sthm(@fieldtheory.thm("POLY_CONST_SUBFIELD_GENERATED"))
   })
   log.attempt("POLY_SUBFIELD_GENERATED_CLAUSES", () => {
-    sthm(@fieldtheory.poly_subfield_generated_clauses())
+    sthm(@fieldtheory.thm("POLY_SUBFIELD_GENERATED_CLAUSES"))
   })
   log.attempt("FIELD_SUBFIELD_GENERATED_UNITS", () => {
-    sthm(@fieldtheory.field_subfield_generated_units())
+    sthm(@fieldtheory.thm("FIELD_SUBFIELD_GENERATED_UNITS"))
   })
   log.attempt("SUBFIELD_GENERATED_SUBRING_QUOTIENTS", () => {
-    sthm(@fieldtheory.subfield_generated_subring_quotients())
+    sthm(@fieldtheory.thm("SUBFIELD_GENERATED_SUBRING_QUOTIENTS"))
   })
   log.attempt("RING_CARRIER_SUBFIELD_GENERATED_SUBRING_QUOTIENTS", () => {
-    sthm(@fieldtheory.ring_carrier_subfield_generated_subring_quotients())
+    sthm(@fieldtheory.thm("RING_CARRIER_SUBFIELD_GENERATED_SUBRING_QUOTIENTS"))
   })
   log.attempt("SUBFIELD_GENERATED_QUOTIENTS", () => {
-    sthm(@fieldtheory.subfield_generated_quotients())
+    sthm(@fieldtheory.thm("SUBFIELD_GENERATED_QUOTIENTS"))
   })
   log.attempt("FINITE_SUBSET_SUBFIELD_GENERATED_DENOMINATOR", () => {
-    sthm(@fieldtheory.finite_subset_subfield_generated_denominator())
+    sthm(@fieldtheory.thm("FINITE_SUBSET_SUBFIELD_GENERATED_DENOMINATOR"))
   })
   log.attempt("POLY_OVER_SUBFIELD_GENERATED_DENOMINATOR", () => {
-    sthm(@fieldtheory.poly_over_subfield_generated_denominator())
+    sthm(@fieldtheory.thm("POLY_OVER_SUBFIELD_GENERATED_DENOMINATOR"))
   })
   log.attempt("IN_SUBFIELD_GENERATED_FINITARY", () => {
-    sthm(@fieldtheory.in_subfield_generated_finitary())
+    sthm(@fieldtheory.thm("IN_SUBFIELD_GENERATED_FINITARY"))
   })
   log.attempt("PRIME_SUBFIELD_MINIMAL", () => {
-    sthm(@fieldtheory.prime_subfield_minimal())
+    sthm(@fieldtheory.thm("PRIME_SUBFIELD_MINIMAL"))
   })
   log.attempt("PRIME_SUBFIELD_EQ_SUBRING", () => {
-    sthm(@fieldtheory.prime_subfield_eq_subring())
+    sthm(@fieldtheory.thm("PRIME_SUBFIELD_EQ_SUBRING"))
   })
   log.attempt("FROBENIUS_FIXED_FIELD", () => {
-    sthm(@fieldtheory.frobenius_fixed_field())
+    sthm(@fieldtheory.thm("FROBENIUS_FIXED_FIELD"))
   })
-  log.attempt("field_extension", () => sthm(@fieldtheory.field_extension()))
+  log.attempt("field_extension", () => sthm(@fieldtheory.thm("field_extension")))
   log.attempt("FIELD_EXTENSION_IMP_MONOMORPHISM", () => {
-    sthm(@fieldtheory.field_extension_imp_monomorphism())
+    sthm(@fieldtheory.thm("FIELD_EXTENSION_IMP_MONOMORPHISM"))
   })
   log.attempt("FIELD_EXTENSION_IMP_HOMOMORPHISM", () => {
-    sthm(@fieldtheory.field_extension_imp_homomorphism())
+    sthm(@fieldtheory.thm("FIELD_EXTENSION_IMP_HOMOMORPHISM"))
   })
   log.attempt("FIELD_EXTENSION_IMP_SUBSET", () => {
-    sthm(@fieldtheory.field_extension_imp_subset())
+    sthm(@fieldtheory.thm("FIELD_EXTENSION_IMP_SUBSET"))
   })
   log.attempt("FIELD_EXTENSION_CARRIER", () => {
-    sthm(@fieldtheory.field_extension_carrier())
+    sthm(@fieldtheory.thm("FIELD_EXTENSION_CARRIER"))
   })
   log.attempt("FIELD_EXTENSION_FROM_SUBRING_GENERATED", () => {
-    sthm(@fieldtheory.field_extension_from_subring_generated())
+    sthm(@fieldtheory.thm("FIELD_EXTENSION_FROM_SUBRING_GENERATED"))
   })
   log.attempt("FIELD_EXTENSION_EQ", () => {
-    sthm(@fieldtheory.field_extension_eq())
+    sthm(@fieldtheory.thm("FIELD_EXTENSION_EQ"))
   })
   log.attempt("FIELD_EXTENSION_REFL", () => {
-    sthm(@fieldtheory.field_extension_refl())
+    sthm(@fieldtheory.thm("FIELD_EXTENSION_REFL"))
   })
   log.attempt("FIELD_EXTENSION_TRANS", () => {
-    sthm(@fieldtheory.field_extension_trans())
+    sthm(@fieldtheory.thm("FIELD_EXTENSION_TRANS"))
   })
   log.attempt("FIELD_EXTENSION_TRANS_I", () => {
-    sthm(@fieldtheory.field_extension_trans_i())
+    sthm(@fieldtheory.thm("FIELD_EXTENSION_TRANS_I"))
   })
   log.attempt("FIELD_EXTENSION_ISOMORPHISM", () => {
-    sthm(@fieldtheory.field_extension_isomorphism())
+    sthm(@fieldtheory.thm("FIELD_EXTENSION_ISOMORPHISM"))
   })
   log.attempt("FIELD_EXTENSION_SUBRING_GENERATED", () => {
-    sthm(@fieldtheory.field_extension_subring_generated())
+    sthm(@fieldtheory.thm("FIELD_EXTENSION_SUBRING_GENERATED"))
   })
   log.attempt("FIELD_EXTENSION_INTO_SUBRING_GENERATED", () => {
-    sthm(@fieldtheory.field_extension_into_subring_generated())
+    sthm(@fieldtheory.thm("FIELD_EXTENSION_INTO_SUBRING_GENERATED"))
   })
   log.attempt("FIELD_EXTENSION_INTO_SUBFIELD_GENERATED", () => {
-    sthm(@fieldtheory.field_extension_into_subfield_generated())
+    sthm(@fieldtheory.thm("FIELD_EXTENSION_INTO_SUBFIELD_GENERATED"))
   })
   log.attempt("KRONECKER_FIELD_EXTENSION", () => {
-    sthm(@fieldtheory.kronecker_field_extension())
+    sthm(@fieldtheory.thm("KRONECKER_FIELD_EXTENSION"))
   })
   log.attempt("KRONECKER_SIMPLE_FIELD_EXTENSION", () => {
-    sthm(@fieldtheory.kronecker_simple_field_extension())
+    sthm(@fieldtheory.thm("KRONECKER_SIMPLE_FIELD_EXTENSION"))
   })
   log.attempt("COPRIME_POLY_NO_COMMON_ROOT", () => {
-    sthm(@fieldtheory.coprime_poly_no_common_root())
+    sthm(@fieldtheory.thm("COPRIME_POLY_NO_COMMON_ROOT"))
   })
   log.attempt("COPRIME_POLY_NO_COMMON_ROOT_I", () => {
-    sthm(@fieldtheory.coprime_poly_no_common_root_i())
+    sthm(@fieldtheory.thm("COPRIME_POLY_NO_COMMON_ROOT_I"))
   })
-  log.attempt("ring_span_RULES", () => sthm(@fieldtheory.ring_span_rules()))
-  log.attempt("ring_span_INDUCT", () => sthm(@fieldtheory.ring_span_induct()))
-  log.attempt("ring_span_CASES", () => sthm(@fieldtheory.ring_span_cases()))
-  log.attempt("RING_SPAN_0", () => sthm(@fieldtheory.ring_span_0()))
-  log.attempt("RING_SPAN_INC", () => sthm(@fieldtheory.ring_span_inc()))
-  log.attempt("RING_SPAN_ADD", () => sthm(@fieldtheory.ring_span_add()))
-  log.attempt("RING_SPAN_MUL", () => sthm(@fieldtheory.ring_span_mul()))
-  log.attempt("RING_SPAN_SUBSET", () => sthm(@fieldtheory.ring_span_subset()))
+  log.attempt("ring_span_RULES", () => sthm(@fieldtheory.thm("ring_span_RULES")))
+  log.attempt("ring_span_INDUCT", () => sthm(@fieldtheory.thm("ring_span_INDUCT")))
+  log.attempt("ring_span_CASES", () => sthm(@fieldtheory.thm("ring_span_CASES")))
+  log.attempt("RING_SPAN_0", () => sthm(@fieldtheory.thm("RING_SPAN_0")))
+  log.attempt("RING_SPAN_INC", () => sthm(@fieldtheory.thm("RING_SPAN_INC")))
+  log.attempt("RING_SPAN_ADD", () => sthm(@fieldtheory.thm("RING_SPAN_ADD")))
+  log.attempt("RING_SPAN_MUL", () => sthm(@fieldtheory.thm("RING_SPAN_MUL")))
+  log.attempt("RING_SPAN_SUBSET", () => sthm(@fieldtheory.thm("RING_SPAN_SUBSET")))
   log.attempt("RING_SPAN_SUPERSET_GEN", () => {
-    sthm(@fieldtheory.ring_span_superset_gen())
+    sthm(@fieldtheory.thm("RING_SPAN_SUPERSET_GEN"))
   })
   log.attempt("RING_SPAN_SUPERSET", () => {
-    sthm(@fieldtheory.ring_span_superset())
+    sthm(@fieldtheory.thm("RING_SPAN_SUPERSET"))
   })
   log.attempt("RING_SPAN_SUPERSET_EQ", () => {
-    sthm(@fieldtheory.ring_span_superset_eq())
+    sthm(@fieldtheory.thm("RING_SPAN_SUPERSET_EQ"))
   })
-  log.attempt("RING_SPAN_MONO", () => sthm(@fieldtheory.ring_span_mono()))
-  log.attempt("SUBSET_RING_SPAN", () => sthm(@fieldtheory.subset_ring_span()))
+  log.attempt("RING_SPAN_MONO", () => sthm(@fieldtheory.thm("RING_SPAN_MONO")))
+  log.attempt("SUBSET_RING_SPAN", () => sthm(@fieldtheory.thm("SUBSET_RING_SPAN")))
   log.attempt("RING_SPAN_RESTRICT", () => {
-    sthm(@fieldtheory.ring_span_restrict())
+    sthm(@fieldtheory.thm("RING_SPAN_RESTRICT"))
   })
-  log.attempt("RING_SPAN_SPAN", () => sthm(@fieldtheory.ring_span_span()))
+  log.attempt("RING_SPAN_SPAN", () => sthm(@fieldtheory.thm("RING_SPAN_SPAN")))
   log.attempt("RING_SPAN_FINITARY", () => {
-    sthm(@fieldtheory.ring_span_finitary())
+    sthm(@fieldtheory.thm("RING_SPAN_FINITARY"))
   })
   log.attempt("RING_SPAN_NONEMPTY", () => {
-    sthm(@fieldtheory.ring_span_nonempty())
+    sthm(@fieldtheory.thm("RING_SPAN_NONEMPTY"))
   })
-  log.attempt("RING_SPAN_SELF", () => sthm(@fieldtheory.ring_span_self()))
-  log.attempt("RING_SPAN_EMPTY", () => sthm(@fieldtheory.ring_span_empty()))
-  log.attempt("RING_SPAN_NEG", () => sthm(@fieldtheory.ring_span_neg()))
-  log.attempt("RING_SPAN_SUB", () => sthm(@fieldtheory.ring_span_sub()))
-  log.attempt("RING_SPAN_SUM", () => sthm(@fieldtheory.ring_span_sum()))
-  log.attempt("RING_SPAN_UNION", () => sthm(@fieldtheory.ring_span_union()))
-  log.attempt("RING_SPAN_SING", () => sthm(@fieldtheory.ring_span_sing()))
+  log.attempt("RING_SPAN_SELF", () => sthm(@fieldtheory.thm("RING_SPAN_SELF")))
+  log.attempt("RING_SPAN_EMPTY", () => sthm(@fieldtheory.thm("RING_SPAN_EMPTY")))
+  log.attempt("RING_SPAN_NEG", () => sthm(@fieldtheory.thm("RING_SPAN_NEG")))
+  log.attempt("RING_SPAN_SUB", () => sthm(@fieldtheory.thm("RING_SPAN_SUB")))
+  log.attempt("RING_SPAN_SUM", () => sthm(@fieldtheory.thm("RING_SPAN_SUM")))
+  log.attempt("RING_SPAN_UNION", () => sthm(@fieldtheory.thm("RING_SPAN_UNION")))
+  log.attempt("RING_SPAN_SING", () => sthm(@fieldtheory.thm("RING_SPAN_SING")))
   log.attempt("RING_SPAN_EXCHANGE", () => {
-    sthm(@fieldtheory.ring_span_exchange())
+    sthm(@fieldtheory.thm("RING_SPAN_EXCHANGE"))
   })
-  log.attempt("RING_SPAN_FINITE", () => sthm(@fieldtheory.ring_span_finite()))
+  log.attempt("RING_SPAN_FINITE", () => sthm(@fieldtheory.thm("RING_SPAN_FINITE")))
   log.attempt("RING_SPAN_HOMOMORPHIC_IMAGE", () => {
-    sthm(@fieldtheory.ring_span_homomorphic_image())
+    sthm(@fieldtheory.thm("RING_SPAN_HOMOMORPHIC_IMAGE"))
   })
-  log.attempt("ring_matroid", () => sthm(@fieldtheory.ring_matroid()))
-  log.attempt("RING_MATROID", () => sthm(@fieldtheory.ring_matroid_v1()))
-  log.attempt("ring_dependent", () => sthm(@fieldtheory.ring_dependent()))
-  log.attempt("ring_independent", () => sthm(@fieldtheory.ring_independent()))
-  log.attempt("ring_spanning", () => sthm(@fieldtheory.ring_spanning()))
-  log.attempt("ring_basis", () => sthm(@fieldtheory.ring_basis()))
+  log.attempt("ring_matroid", () => sthm(@fieldtheory.thm("ring_matroid")))
+  log.attempt("RING_MATROID", () => sthm(@fieldtheory.thm("RING_MATROID")))
+  log.attempt("ring_dependent", () => sthm(@fieldtheory.thm("ring_dependent")))
+  log.attempt("ring_independent", () => sthm(@fieldtheory.thm("ring_independent")))
+  log.attempt("ring_spanning", () => sthm(@fieldtheory.thm("ring_spanning")))
+  log.attempt("ring_basis", () => sthm(@fieldtheory.thm("ring_basis")))
   log.attempt("RING_DEPENDENT_IMP_SUBSET", () => {
-    sthm(@fieldtheory.ring_dependent_imp_subset())
+    sthm(@fieldtheory.thm("RING_DEPENDENT_IMP_SUBSET"))
   })
   log.attempt("RING_INDEPENDENT_IMP_SUBSET", () => {
-    sthm(@fieldtheory.ring_independent_imp_subset())
+    sthm(@fieldtheory.thm("RING_INDEPENDENT_IMP_SUBSET"))
   })
   log.attempt("RING_SPANNING_IMP_SUBSET", () => {
-    sthm(@fieldtheory.ring_spanning_imp_subset())
+    sthm(@fieldtheory.thm("RING_SPANNING_IMP_SUBSET"))
   })
   log.attempt("RING_BASIS_IMP_SUBSET", () => {
-    sthm(@fieldtheory.ring_basis_imp_subset())
+    sthm(@fieldtheory.thm("RING_BASIS_IMP_SUBSET"))
   })
   log.attempt("RING_MATROID_INDEPENDENT", () => {
-    sthm(@fieldtheory.ring_matroid_independent())
+    sthm(@fieldtheory.thm("RING_MATROID_INDEPENDENT"))
   })
   log.attempt("RING_MATROID_SPANNING", () => {
-    sthm(@fieldtheory.ring_matroid_spanning())
+    sthm(@fieldtheory.thm("RING_MATROID_SPANNING"))
   })
   log.attempt("RING_MATROID_BASIS", () => {
-    sthm(@fieldtheory.ring_matroid_basis())
+    sthm(@fieldtheory.thm("RING_MATROID_BASIS"))
   })
-  log.attempt("RING_BASIS_EXISTS", () => sthm(@fieldtheory.ring_basis_exists()))
+  log.attempt("RING_BASIS_EXISTS", () => sthm(@fieldtheory.thm("RING_BASIS_EXISTS")))
   log.attempt("RING_SPANNING_CONTAINS_BASIS", () => {
-    sthm(@fieldtheory.ring_spanning_contains_basis())
+    sthm(@fieldtheory.thm("RING_SPANNING_CONTAINS_BASIS"))
   })
   log.attempt("RING_BASES_CARD_EQ", () => {
-    sthm(@fieldtheory.ring_bases_card_eq())
+    sthm(@fieldtheory.thm("RING_BASES_CARD_EQ"))
   })
-  log.attempt("RING_SPANNING_ALT", () => sthm(@fieldtheory.ring_spanning_alt()))
+  log.attempt("RING_SPANNING_ALT", () => sthm(@fieldtheory.thm("RING_SPANNING_ALT")))
   log.attempt("RING_SPANNING_IMP_NONEMPTY", () => {
-    sthm(@fieldtheory.ring_spanning_imp_nonempty())
+    sthm(@fieldtheory.thm("RING_SPANNING_IMP_NONEMPTY"))
   })
   log.attempt("RING_INDEPENDENT_EMPTY", () => {
-    sthm(@fieldtheory.ring_independent_empty())
+    sthm(@fieldtheory.thm("RING_INDEPENDENT_EMPTY"))
   })
   log.attempt("RING_INDEPENDENT_NONZERO", () => {
-    sthm(@fieldtheory.ring_independent_nonzero())
+    sthm(@fieldtheory.thm("RING_INDEPENDENT_NONZERO"))
   })
   log.attempt("RING_DEPENDENT_MONO", () => {
-    sthm(@fieldtheory.ring_dependent_mono())
+    sthm(@fieldtheory.thm("RING_DEPENDENT_MONO"))
   })
   log.attempt("RING_INDEPENDENT_MONO", () => {
-    sthm(@fieldtheory.ring_independent_mono())
+    sthm(@fieldtheory.thm("RING_INDEPENDENT_MONO"))
   })
   log.attempt("RING_DEPENDENT_FINITARY", () => {
-    sthm(@fieldtheory.ring_dependent_finitary())
+    sthm(@fieldtheory.thm("RING_DEPENDENT_FINITARY"))
   })
   log.attempt("RING_INDEPENDENT_FINITARY", () => {
-    sthm(@fieldtheory.ring_independent_finitary())
+    sthm(@fieldtheory.thm("RING_INDEPENDENT_FINITARY"))
   })
   log.attempt("RING_INDEPENDENT_LE_SPAN", () => {
-    sthm(@fieldtheory.ring_independent_le_span())
+    sthm(@fieldtheory.thm("RING_INDEPENDENT_LE_SPAN"))
   })
   log.attempt("RING_DEPENDENT_FINITE", () => {
-    sthm(@fieldtheory.ring_dependent_finite())
+    sthm(@fieldtheory.thm("RING_DEPENDENT_FINITE"))
   })
   log.attempt("RING_INDEPENDENT_FINITE", () => {
-    sthm(@fieldtheory.ring_independent_finite())
+    sthm(@fieldtheory.thm("RING_INDEPENDENT_FINITE"))
   })
   log.attempt("RING_INDEPENDENT_FINITE_EQ", () => {
-    sthm(@fieldtheory.ring_independent_finite_eq())
+    sthm(@fieldtheory.thm("RING_INDEPENDENT_FINITE_EQ"))
   })
   log.attempt("RING_DEPENDENT_SPAN_IMAGE", () => {
-    sthm(@fieldtheory.ring_dependent_span_image())
+    sthm(@fieldtheory.thm("RING_DEPENDENT_SPAN_IMAGE"))
   })
   log.attempt("RING_SPAN_SUBSET_SUBRING_GENERATED", () => {
-    sthm(@fieldtheory.ring_span_subset_subring_generated())
+    sthm(@fieldtheory.thm("RING_SPAN_SUBSET_SUBRING_GENERATED"))
   })
   log.attempt("RING_SPAN_SUBSET_SUBFIELD_GENERATED", () => {
-    sthm(@fieldtheory.ring_span_subset_subfield_generated())
+    sthm(@fieldtheory.thm("RING_SPAN_SUBSET_SUBFIELD_GENERATED"))
   })
   log.attempt("RING_INDEPENDENT_INSERT", () => {
-    sthm(@fieldtheory.ring_independent_insert())
+    sthm(@fieldtheory.thm("RING_INDEPENDENT_INSERT"))
   })
   log.attempt("RING_INDEPENDENT_CARD_LE_SPANNING", () => {
-    sthm(@fieldtheory.ring_independent_card_le_spanning())
+    sthm(@fieldtheory.thm("RING_INDEPENDENT_CARD_LE_SPANNING"))
   })
   log.attempt("RING_SPANNING_TRANS", () => {
-    sthm(@fieldtheory.ring_spanning_trans())
+    sthm(@fieldtheory.thm("RING_SPANNING_TRANS"))
   })
   log.attempt("RING_INDEPENDENT_PRODUCTS", () => {
-    sthm(@fieldtheory.ring_independent_products())
+    sthm(@fieldtheory.thm("RING_INDEPENDENT_PRODUCTS"))
   })
   log.attempt("RING_INDEPENDENT_TRANS", () => {
-    sthm(@fieldtheory.ring_independent_trans())
+    sthm(@fieldtheory.thm("RING_INDEPENDENT_TRANS"))
   })
-  log.attempt("RING_BASIS_TRANS", () => sthm(@fieldtheory.ring_basis_trans()))
+  log.attempt("RING_BASIS_TRANS", () => sthm(@fieldtheory.thm("RING_BASIS_TRANS")))
   log.attempt("FIELD_EXTENSION_TOWER_LAW", () => {
-    sthm(@fieldtheory.field_extension_tower_law())
+    sthm(@fieldtheory.thm("FIELD_EXTENSION_TOWER_LAW"))
   })
-  log.attempt("finite_extension", () => sthm(@fieldtheory.finite_extension()))
+  log.attempt("finite_extension", () => sthm(@fieldtheory.thm("finite_extension")))
   log.attempt("RING_MATROID_FINITE_DIMENSIONAL", () => {
-    sthm(@fieldtheory.ring_matroid_finite_dimensional())
+    sthm(@fieldtheory.thm("RING_MATROID_FINITE_DIMENSIONAL"))
   })
   log.attempt("FINITE_IMP_FIELD_EXTENSION", () => {
-    sthm(@fieldtheory.finite_imp_field_extension())
+    sthm(@fieldtheory.thm("FINITE_IMP_FIELD_EXTENSION"))
   })
   log.attempt("FINITE_EXTENSION_RING_MATROID", () => {
-    sthm(@fieldtheory.finite_extension_ring_matroid())
+    sthm(@fieldtheory.thm("FINITE_EXTENSION_RING_MATROID"))
   })
-  log.attempt("FINITE_EXTENSION", () => sthm(@fieldtheory.finite_extension_v1()))
+  log.attempt("FINITE_EXTENSION", () => sthm(@fieldtheory.thm("FINITE_EXTENSION")))
   log.attempt("FINITE_EXTENSION_SPANNING", () => {
-    sthm(@fieldtheory.finite_extension_spanning())
+    sthm(@fieldtheory.thm("FINITE_EXTENSION_SPANNING"))
   })
   log.attempt("FINITE_EXTENSION_BASIS", () => {
-    sthm(@fieldtheory.finite_extension_basis())
+    sthm(@fieldtheory.thm("FINITE_EXTENSION_BASIS"))
   })
   log.attempt("FINITE_EXTENSION_ANY", () => {
-    sthm(@fieldtheory.finite_extension_any())
+    sthm(@fieldtheory.thm("FINITE_EXTENSION_ANY"))
   })
   log.attempt("FINITE_EXTENSION_ISOMORPHISM", () => {
-    sthm(@fieldtheory.finite_extension_isomorphism())
+    sthm(@fieldtheory.thm("FINITE_EXTENSION_ISOMORPHISM"))
   })
   log.attempt("FINITE_EXTENSION_TRANS", () => {
-    sthm(@fieldtheory.finite_extension_trans())
+    sthm(@fieldtheory.thm("FINITE_EXTENSION_TRANS"))
   })
   log.attempt("FINITE_EXTENSION_TRANS_EQ", () => {
-    sthm(@fieldtheory.finite_extension_trans_eq())
+    sthm(@fieldtheory.thm("FINITE_EXTENSION_TRANS_EQ"))
   })
   log.attempt("finitely_generated_extension", () => {
-    sthm(@fieldtheory.finitely_generated_extension())
+    sthm(@fieldtheory.thm("finitely_generated_extension"))
   })
   log.attempt("FINITELY_GENERATED_IMP_FIELD_EXTENSION", () => {
-    sthm(@fieldtheory.finitely_generated_imp_field_extension())
+    sthm(@fieldtheory.thm("FINITELY_GENERATED_IMP_FIELD_EXTENSION"))
   })
   log.attempt("FINITE_IMP_FINITELY_GENERATED_EXTENSION", () => {
-    sthm(@fieldtheory.finite_imp_finitely_generated_extension())
+    sthm(@fieldtheory.thm("FINITE_IMP_FINITELY_GENERATED_EXTENSION"))
   })
   log.attempt("FINITELY_GENERATED_EXTENSION", () => {
-    sthm(@fieldtheory.finitely_generated_extension_v1())
+    sthm(@fieldtheory.thm("FINITELY_GENERATED_EXTENSION"))
   })
   log.attempt("FINITELY_GENERATED_EXTENSION_TRANS", () => {
-    sthm(@fieldtheory.finitely_generated_extension_trans())
+    sthm(@fieldtheory.thm("FINITELY_GENERATED_EXTENSION_TRANS"))
   })
-  log.attempt("algebraic_over", () => sthm(@fieldtheory.algebraic_over()))
+  log.attempt("algebraic_over", () => sthm(@fieldtheory.thm("algebraic_over")))
   log.attempt("transcendental_over", () => {
-    sthm(@fieldtheory.transcendental_over())
+    sthm(@fieldtheory.thm("transcendental_over"))
   })
   log.attempt("algebraic_extension", () => {
-    sthm(@fieldtheory.algebraic_extension())
+    sthm(@fieldtheory.thm("algebraic_extension"))
   })
-  log.attempt("ALGEBRAIC_OVER", () => sthm(@fieldtheory.algebraic_over_v1()))
+  log.attempt("ALGEBRAIC_OVER", () => sthm(@fieldtheory.thm("ALGEBRAIC_OVER")))
   log.attempt("ALGEBRAIC_IMP_FIELD_EXTENSION", () => {
-    sthm(@fieldtheory.algebraic_imp_field_extension())
+    sthm(@fieldtheory.thm("ALGEBRAIC_IMP_FIELD_EXTENSION"))
   })
   log.attempt("ALGEBRAIC_OVER_ALT", () => {
-    sthm(@fieldtheory.algebraic_over_alt())
+    sthm(@fieldtheory.thm("ALGEBRAIC_OVER_ALT"))
   })
   log.attempt("ALGEBRAIC_OVER_IN_CARRIER", () => {
-    sthm(@fieldtheory.algebraic_over_in_carrier())
+    sthm(@fieldtheory.thm("ALGEBRAIC_OVER_IN_CARRIER"))
   })
   log.attempt("TRANSCENDENTAL_OVER_IN_CARRIER", () => {
-    sthm(@fieldtheory.transcendental_over_in_carrier())
+    sthm(@fieldtheory.thm("TRANSCENDENTAL_OVER_IN_CARRIER"))
   })
   log.attempt("ALGEBRAIC_OVER_IMAGE_GEN", () => {
-    sthm(@fieldtheory.algebraic_over_image_gen())
+    sthm(@fieldtheory.thm("ALGEBRAIC_OVER_IMAGE_GEN"))
   })
   log.attempt("ALGEBRAIC_OVER_IMAGE", () => {
-    sthm(@fieldtheory.algebraic_over_image())
+    sthm(@fieldtheory.thm("ALGEBRAIC_OVER_IMAGE"))
   })
   log.attempt("ALGEBRAIC_OVER_IMAGE_SUBSET", () => {
-    sthm(@fieldtheory.algebraic_over_image_subset())
+    sthm(@fieldtheory.thm("ALGEBRAIC_OVER_IMAGE_SUBSET"))
   })
   log.attempt("ALGEBRAIC_OVER_REFL", () => {
-    sthm(@fieldtheory.algebraic_over_refl())
+    sthm(@fieldtheory.thm("ALGEBRAIC_OVER_REFL"))
   })
   log.attempt("ALGEBRAIC_OVER_SUBRING_GENERATED", () => {
-    sthm(@fieldtheory.algebraic_over_subring_generated())
+    sthm(@fieldtheory.thm("ALGEBRAIC_OVER_SUBRING_GENERATED"))
   })
   log.attempt("ALGEBRAIC_OVER_SUBFIELD_GENERATED", () => {
-    sthm(@fieldtheory.algebraic_over_subfield_generated())
+    sthm(@fieldtheory.thm("ALGEBRAIC_OVER_SUBFIELD_GENERATED"))
   })
   log.attempt("ALGEBRAIC_OVER_SUBRING_GENERATED_MONO", () => {
-    sthm(@fieldtheory.algebraic_over_subring_generated_mono())
+    sthm(@fieldtheory.thm("ALGEBRAIC_OVER_SUBRING_GENERATED_MONO"))
   })
   log.attempt("ALGEBRAIC_OVER_SUBFIELD_SUBRING_GENERATED", () => {
-    sthm(@fieldtheory.algebraic_over_subfield_subring_generated())
+    sthm(@fieldtheory.thm("ALGEBRAIC_OVER_SUBFIELD_SUBRING_GENERATED"))
   })
   log.attempt("ALGEBRAIC_OVER_NONMONOMORPHISM", () => {
-    sthm(@fieldtheory.algebraic_over_nonmonomorphism())
+    sthm(@fieldtheory.thm("ALGEBRAIC_OVER_NONMONOMORPHISM"))
   })
   log.attempt("ALGEBRAIC_EXTENSION", () => {
-    sthm(@fieldtheory.algebraic_extension_v1())
+    sthm(@fieldtheory.thm("ALGEBRAIC_EXTENSION"))
   })
   log.attempt("ALGEBRAIC_EXTENSION_ALT", () => {
-    sthm(@fieldtheory.algebraic_extension_alt())
+    sthm(@fieldtheory.thm("ALGEBRAIC_EXTENSION_ALT"))
   })
-  log.attempt("ALGEBRAIC_OVER_EQ", () => sthm(@fieldtheory.algebraic_over_eq()))
+  log.attempt("ALGEBRAIC_OVER_EQ", () => sthm(@fieldtheory.thm("ALGEBRAIC_OVER_EQ")))
   log.attempt("ALGEBRAIC_OVER_EQ_EQ", () => {
-    sthm(@fieldtheory.algebraic_over_eq_eq())
+    sthm(@fieldtheory.thm("ALGEBRAIC_OVER_EQ_EQ"))
   })
   log.attempt("ALGEBRAIC_EXTENSION_EQ", () => {
-    sthm(@fieldtheory.algebraic_extension_eq())
+    sthm(@fieldtheory.thm("ALGEBRAIC_EXTENSION_EQ"))
   })
   log.attempt("FINITE_IMP_ALGEBRAIC_EXTENSION_EXPLICIT", () => {
-    sthm(@fieldtheory.finite_imp_algebraic_extension_explicit())
+    sthm(@fieldtheory.thm("FINITE_IMP_ALGEBRAIC_EXTENSION_EXPLICIT"))
   })
   log.attempt("FINITE_IMP_ALGEBRAIC_EXTENSION", () => {
-    sthm(@fieldtheory.finite_imp_algebraic_extension())
+    sthm(@fieldtheory.thm("FINITE_IMP_ALGEBRAIC_EXTENSION"))
   })
   log.attempt("RING_SIMPLE_EXTENSION_SPAN", () => {
-    sthm(@fieldtheory.ring_simple_extension_span())
+    sthm(@fieldtheory.thm("RING_SIMPLE_EXTENSION_SPAN"))
   })
   log.attempt("RING_SIMPLE_ALGEBRAIC_EXTENSION_SPAN", () => {
-    sthm(@fieldtheory.ring_simple_algebraic_extension_span())
+    sthm(@fieldtheory.thm("RING_SIMPLE_ALGEBRAIC_EXTENSION_SPAN"))
   })
   log.attempt("FIELD_SIMPLE_ALGEBRAIC_EXTENSION_GEN", () => {
-    sthm(@fieldtheory.field_simple_algebraic_extension_gen())
+    sthm(@fieldtheory.thm("FIELD_SIMPLE_ALGEBRAIC_EXTENSION_GEN"))
   })
   log.attempt("FIELD_SIMPLE_ALGEBRAIC_EXTENSION_EQ", () => {
-    sthm(@fieldtheory.field_simple_algebraic_extension_eq())
+    sthm(@fieldtheory.thm("FIELD_SIMPLE_ALGEBRAIC_EXTENSION_EQ"))
   })
   log.attempt("FIELD_SIMPLE_ALGEBRAIC_EXTENSION", () => {
-    sthm(@fieldtheory.field_simple_algebraic_extension())
+    sthm(@fieldtheory.thm("FIELD_SIMPLE_ALGEBRAIC_EXTENSION"))
   })
   log.attempt("FINITE_SIMPLE_ALGEBRAIC_EXTENSION", () => {
-    sthm(@fieldtheory.finite_simple_algebraic_extension())
+    sthm(@fieldtheory.thm("FINITE_SIMPLE_ALGEBRAIC_EXTENSION"))
   })
   log.attempt("ALGEBRAIC_OVER_FROM_MONOMORPHIC_IMAGE", () => {
-    sthm(@fieldtheory.algebraic_over_from_monomorphic_image())
+    sthm(@fieldtheory.thm("ALGEBRAIC_OVER_FROM_MONOMORPHIC_IMAGE"))
   })
   log.attempt("ALGEBRAIC_OVER_ISOMORPHIC_IMAGE", () => {
-    sthm(@fieldtheory.algebraic_over_isomorphic_image())
+    sthm(@fieldtheory.thm("ALGEBRAIC_OVER_ISOMORPHIC_IMAGE"))
   })
   log.attempt("ALGEBRAIC_OVER_RANGE", () => {
-    sthm(@fieldtheory.algebraic_over_range())
+    sthm(@fieldtheory.thm("ALGEBRAIC_OVER_RANGE"))
   })
   log.attempt("ALGEBRAIC_OVER_FIELD_EXTENSION", () => {
-    sthm(@fieldtheory.algebraic_over_field_extension())
+    sthm(@fieldtheory.thm("ALGEBRAIC_OVER_FIELD_EXTENSION"))
   })
   log.attempt("FINITE_FINITELY_GENERATED_ALGEBRAIC_EXTENSION", () => {
-    sthm(@fieldtheory.finite_finitely_generated_algebraic_extension())
+    sthm(@fieldtheory.thm("FINITE_FINITELY_GENERATED_ALGEBRAIC_EXTENSION"))
   })
   log.attempt("FINITE_EQ_FINITELY_GENERATED_ALGEBRAIC_EXTENSION", () => {
-    sthm(@fieldtheory.finite_eq_finitely_generated_algebraic_extension())
+    sthm(@fieldtheory.thm("FINITE_EQ_FINITELY_GENERATED_ALGEBRAIC_EXTENSION"))
   })
   log.attempt("ALGEBRAIC_FROM_SUBRING_GENERATED", () => {
-    sthm(@fieldtheory.algebraic_from_subring_generated())
+    sthm(@fieldtheory.thm("ALGEBRAIC_FROM_SUBRING_GENERATED"))
   })
   log.attempt("ALGEBRAIC_EXTENSION_ISOMORPHISM", () => {
-    sthm(@fieldtheory.algebraic_extension_isomorphism())
+    sthm(@fieldtheory.thm("ALGEBRAIC_EXTENSION_ISOMORPHISM"))
   })
   log.attempt("ALGEBRAIC_EXTENSION_REFL", () => {
-    sthm(@fieldtheory.algebraic_extension_refl())
+    sthm(@fieldtheory.thm("ALGEBRAIC_EXTENSION_REFL"))
   })
   log.attempt("ALGEBRAIC_EXTENSION_TRANS", () => {
-    sthm(@fieldtheory.algebraic_extension_trans())
+    sthm(@fieldtheory.thm("ALGEBRAIC_EXTENSION_TRANS"))
   })
   log.attempt("ALGEBRAIC_EXTENSION_TRANS_EQ", () => {
-    sthm(@fieldtheory.algebraic_extension_trans_eq())
+    sthm(@fieldtheory.thm("ALGEBRAIC_EXTENSION_TRANS_EQ"))
   })
   log.attempt("CARD_LE_ALGEBRAIC_EXTENSION", () => {
-    sthm(@fieldtheory.card_le_algebraic_extension())
+    sthm(@fieldtheory.thm("CARD_LE_ALGEBRAIC_EXTENSION"))
   })
   log.attempt("CARD_EQ_ALGEBRAIC_EXTENSION", () => {
-    sthm(@fieldtheory.card_eq_algebraic_extension())
+    sthm(@fieldtheory.thm("CARD_EQ_ALGEBRAIC_EXTENSION"))
   })
   log.attempt("RING_AUTOMORPHISM_OF_ALGEBRAIC_EXTENSION", () => {
-    sthm(@fieldtheory.ring_automorphism_of_algebraic_extension())
+    sthm(@fieldtheory.thm("RING_AUTOMORPHISM_OF_ALGEBRAIC_EXTENSION"))
   })
   log.attempt("RING_AUTOMORPHISM_FROBENIUS_GEN", () => {
-    sthm(@fieldtheory.ring_automorphism_frobenius_gen())
+    sthm(@fieldtheory.thm("RING_AUTOMORPHISM_FROBENIUS_GEN"))
   })
-  log.attempt("ALGEBRAIC_OVER_0", () => sthm(@fieldtheory.algebraic_over_0()))
-  log.attempt("ALGEBRAIC_OVER_1", () => sthm(@fieldtheory.algebraic_over_1()))
+  log.attempt("ALGEBRAIC_OVER_0", () => sthm(@fieldtheory.thm("ALGEBRAIC_OVER_0")))
+  log.attempt("ALGEBRAIC_OVER_1", () => sthm(@fieldtheory.thm("ALGEBRAIC_OVER_1")))
   log.attempt("ALGEBRAIC_OVER_NEG", () => {
-    sthm(@fieldtheory.algebraic_over_neg())
+    sthm(@fieldtheory.thm("ALGEBRAIC_OVER_NEG"))
   })
   log.attempt("ALGEBRAIC_OVER_INV", () => {
-    sthm(@fieldtheory.algebraic_over_inv())
+    sthm(@fieldtheory.thm("ALGEBRAIC_OVER_INV"))
   })
   log.attempt("ALGEBRAIC_OVER_ADD", () => {
-    sthm(@fieldtheory.algebraic_over_add())
+    sthm(@fieldtheory.thm("ALGEBRAIC_OVER_ADD"))
   })
   log.attempt("ALGEBRAIC_OVER_MUL", () => {
-    sthm(@fieldtheory.algebraic_over_mul())
+    sthm(@fieldtheory.thm("ALGEBRAIC_OVER_MUL"))
   })
   log.attempt("ALGEBRAIC_OVER_SUB", () => {
-    sthm(@fieldtheory.algebraic_over_sub())
+    sthm(@fieldtheory.thm("ALGEBRAIC_OVER_SUB"))
   })
   log.attempt("ALGEBRAIC_OVER_DIV", () => {
-    sthm(@fieldtheory.algebraic_over_div())
+    sthm(@fieldtheory.thm("ALGEBRAIC_OVER_DIV"))
   })
   log.attempt("ALGEBRAIC_OVER_POW", () => {
-    sthm(@fieldtheory.algebraic_over_pow())
+    sthm(@fieldtheory.thm("ALGEBRAIC_OVER_POW"))
   })
   log.attempt("SUBRING_OF_ALGEBRAIC_OVER", () => {
-    sthm(@fieldtheory.subring_of_algebraic_over())
+    sthm(@fieldtheory.thm("SUBRING_OF_ALGEBRAIC_OVER"))
   })
   log.attempt("SUBFIELD_OF_ALGEBRAIC_OVER", () => {
-    sthm(@fieldtheory.subfield_of_algebraic_over())
+    sthm(@fieldtheory.thm("SUBFIELD_OF_ALGEBRAIC_OVER"))
   })
   log.attempt("ALGEBRAIC_OVER_SUBFIELD_GENERATED_ALGEBRAIC", () => {
-    sthm(@fieldtheory.algebraic_over_subfield_generated_algebraic())
+    sthm(@fieldtheory.thm("ALGEBRAIC_OVER_SUBFIELD_GENERATED_ALGEBRAIC"))
   })
   log.attempt("FIELD_ALGEBRAIC_EXTENSION", () => {
-    sthm(@fieldtheory.field_algebraic_extension())
+    sthm(@fieldtheory.thm("FIELD_ALGEBRAIC_EXTENSION"))
   })
   log.attempt("SUBFIELD_OF_ALGEBRAIC_EXTENSION", () => {
-    sthm(@fieldtheory.subfield_of_algebraic_extension())
+    sthm(@fieldtheory.thm("SUBFIELD_OF_ALGEBRAIC_EXTENSION"))
   })
   log.attempt("FIELD_ALGEBRAIC_OVER", () => {
-    sthm(@fieldtheory.field_algebraic_over())
+    sthm(@fieldtheory.thm("FIELD_ALGEBRAIC_OVER"))
   })
   log.attempt("SUBRING_SUBFIELD_ALGEBRAIC_OVER", () => {
-    sthm(@fieldtheory.subring_subfield_algebraic_over())
+    sthm(@fieldtheory.thm("SUBRING_SUBFIELD_ALGEBRAIC_OVER"))
   })
   log.attempt("ALGEBRAIC_OVER_TRANS", () => {
-    sthm(@fieldtheory.algebraic_over_trans())
+    sthm(@fieldtheory.thm("ALGEBRAIC_OVER_TRANS"))
   })
   log.attempt("ALGEBRAIC_OVER_ALGEBRAIC_EXTENSION", () => {
-    sthm(@fieldtheory.algebraic_over_algebraic_extension())
+    sthm(@fieldtheory.thm("ALGEBRAIC_OVER_ALGEBRAIC_EXTENSION"))
   })
   log.attempt("FINITE_EQ_FIELD_EXTENSION", () => {
-    sthm(@fieldtheory.finite_eq_field_extension())
+    sthm(@fieldtheory.thm("FINITE_EQ_FIELD_EXTENSION"))
   })
   log.attempt("HAS_SIZE_FINITE_EXTENSION", () => {
-    sthm(@fieldtheory.has_size_finite_extension())
+    sthm(@fieldtheory.thm("HAS_SIZE_FINITE_EXTENSION"))
   })
   log.attempt("FINITE_FINITE_FIELD_EXTENSION", () => {
-    sthm(@fieldtheory.finite_finite_field_extension())
+    sthm(@fieldtheory.thm("FINITE_FINITE_FIELD_EXTENSION"))
   })
   log.attempt("CARD_FINITE_EXTENSION", () => {
-    sthm(@fieldtheory.card_finite_extension())
+    sthm(@fieldtheory.thm("CARD_FINITE_EXTENSION"))
   })
   log.attempt("FIELD_EXTENSION_FROM_PRIME_SUBRING", () => {
-    sthm(@fieldtheory.field_extension_from_prime_subring())
+    sthm(@fieldtheory.thm("FIELD_EXTENSION_FROM_PRIME_SUBRING"))
   })
   log.attempt("FINITE_INTEGRAL_DOMAIN_SIZE", () => {
-    sthm(@fieldtheory.finite_integral_domain_size())
+    sthm(@fieldtheory.thm("FINITE_INTEGRAL_DOMAIN_SIZE"))
   })
   log.attempt("algebraically_dependent", () => {
-    sthm(@fieldtheory.algebraically_dependent())
+    sthm(@fieldtheory.thm("algebraically_dependent"))
   })
   log.attempt("algebraically_independent", () => {
-    sthm(@fieldtheory.algebraically_independent())
+    sthm(@fieldtheory.thm("algebraically_independent"))
   })
-  log.attempt("algebraic_span", () => sthm(@fieldtheory.algebraic_span()))
+  log.attempt("algebraic_span", () => sthm(@fieldtheory.thm("algebraic_span")))
   log.attempt("algebraically_spanning", () => {
-    sthm(@fieldtheory.algebraically_spanning())
+    sthm(@fieldtheory.thm("algebraically_spanning"))
   })
   log.attempt("transcendence_basis", () => {
-    sthm(@fieldtheory.transcendence_basis())
+    sthm(@fieldtheory.thm("transcendence_basis"))
   })
   log.attempt("ALGEBRAICALLY_DEPENDENT_IMP_SUBSET", () => {
-    sthm(@fieldtheory.algebraically_dependent_imp_subset())
+    sthm(@fieldtheory.thm("ALGEBRAICALLY_DEPENDENT_IMP_SUBSET"))
   })
   log.attempt("ALGEBRAICALLY_INDEPENDENT_IMP_SUBSET", () => {
-    sthm(@fieldtheory.algebraically_independent_imp_subset())
+    sthm(@fieldtheory.thm("ALGEBRAICALLY_INDEPENDENT_IMP_SUBSET"))
   })
   log.attempt("TRANSCENDENCE_BASIS_IMP_SUBSET", () => {
-    sthm(@fieldtheory.transcendence_basis_imp_subset())
+    sthm(@fieldtheory.thm("TRANSCENDENCE_BASIS_IMP_SUBSET"))
   })
   log.attempt("ALGEBRAICALLY_DEPENDENT_ALT", () => {
-    sthm(@fieldtheory.algebraically_dependent_alt())
+    sthm(@fieldtheory.thm("ALGEBRAICALLY_DEPENDENT_ALT"))
   })
-  log.attempt("ALGEBRAIC_SPAN", () => sthm(@fieldtheory.algebraic_span_v1()))
+  log.attempt("ALGEBRAIC_SPAN", () => sthm(@fieldtheory.thm("ALGEBRAIC_SPAN")))
   log.attempt("ALGEBRAIC_SPAN_FIELD", () => {
-    sthm(@fieldtheory.algebraic_span_field())
+    sthm(@fieldtheory.thm("ALGEBRAIC_SPAN_FIELD"))
   })
   log.attempt("ALGEBRAIC_SPAN_RANGE", () => {
-    sthm(@fieldtheory.algebraic_span_range())
+    sthm(@fieldtheory.thm("ALGEBRAIC_SPAN_RANGE"))
   })
   log.attempt("ALGEBRAIC_SPAN_RESTRICT", () => {
-    sthm(@fieldtheory.algebraic_span_restrict())
+    sthm(@fieldtheory.thm("ALGEBRAIC_SPAN_RESTRICT"))
   })
   log.attempt("ALGEBRAIC_SPAN_SUBSET", () => {
-    sthm(@fieldtheory.algebraic_span_subset())
+    sthm(@fieldtheory.thm("ALGEBRAIC_SPAN_SUBSET"))
   })
   log.attempt("RING_SPAN_SUBSET_ALGEBRAIC_SPAN", () => {
-    sthm(@fieldtheory.ring_span_subset_algebraic_span())
+    sthm(@fieldtheory.thm("RING_SPAN_SUBSET_ALGEBRAIC_SPAN"))
   })
   log.attempt("ALGEBRAIC_SPAN_SUPERSET", () => {
-    sthm(@fieldtheory.algebraic_span_superset())
+    sthm(@fieldtheory.thm("ALGEBRAIC_SPAN_SUPERSET"))
   })
   log.attempt("ALGEBRAIC_SPAN_MONO", () => {
-    sthm(@fieldtheory.algebraic_span_mono())
+    sthm(@fieldtheory.thm("ALGEBRAIC_SPAN_MONO"))
   })
   log.attempt("ALGEBRAIC_EXTENSION_SUBFIELD_GENERATED_ALGEBRAIC", () => {
-    sthm(@fieldtheory.algebraic_extension_subfield_generated_algebraic())
+    sthm(@fieldtheory.thm("ALGEBRAIC_EXTENSION_SUBFIELD_GENERATED_ALGEBRAIC"))
   })
   log.attempt("ALGEBRAIC_EXTENSION_SUBRING_GENERATED_ALGEBRAIC", () => {
-    sthm(@fieldtheory.algebraic_extension_subring_generated_algebraic())
+    sthm(@fieldtheory.thm("ALGEBRAIC_EXTENSION_SUBRING_GENERATED_ALGEBRAIC"))
   })
   log.attempt("ALGEBRAIC_SPAN_SPAN", () => {
-    sthm(@fieldtheory.algebraic_span_span())
+    sthm(@fieldtheory.thm("ALGEBRAIC_SPAN_SPAN"))
   })
   log.attempt("ALGEBRAIC_SPAN_FINITARY", () => {
-    sthm(@fieldtheory.algebraic_span_finitary())
+    sthm(@fieldtheory.thm("ALGEBRAIC_SPAN_FINITARY"))
   })
   log.attempt("ALGEBRAIC_SPAN_EMPTY", () => {
-    sthm(@fieldtheory.algebraic_span_empty())
+    sthm(@fieldtheory.thm("ALGEBRAIC_SPAN_EMPTY"))
   })
   log.attempt("ALGEBRAICALLY_INDEPENDENT_EMPTY", () => {
-    sthm(@fieldtheory.algebraically_independent_empty())
+    sthm(@fieldtheory.thm("ALGEBRAICALLY_INDEPENDENT_EMPTY"))
   })
   log.attempt("ALGEBRAICALLY_DEPENDENT_SING", () => {
-    sthm(@fieldtheory.algebraically_dependent_sing())
+    sthm(@fieldtheory.thm("ALGEBRAICALLY_DEPENDENT_SING"))
   })
   log.attempt("ALGEBRAICALLY_INDEPENDENT_SING", () => {
-    sthm(@fieldtheory.algebraically_independent_sing())
+    sthm(@fieldtheory.thm("ALGEBRAICALLY_INDEPENDENT_SING"))
   })
   log.attempt("ALGEBRAICALLY_DEPENDENT_MONO", () => {
-    sthm(@fieldtheory.algebraically_dependent_mono())
+    sthm(@fieldtheory.thm("ALGEBRAICALLY_DEPENDENT_MONO"))
   })
   log.attempt("ALGEBRAICALLY_DEPENDENT_OVER_SUBRING_GENERATED_MONO", () => {
-    sthm(@fieldtheory.algebraically_dependent_over_subring_generated_mono())
+    sthm(@fieldtheory.thm("ALGEBRAICALLY_DEPENDENT_OVER_SUBRING_GENERATED_MONO"))
   })
   log.attempt("ALGEBRAICALLY_INDEPENDENT_MONO", () => {
-    sthm(@fieldtheory.algebraically_independent_mono())
+    sthm(@fieldtheory.thm("ALGEBRAICALLY_INDEPENDENT_MONO"))
   })
   log.attempt("ALGEBRAICALLY_INDEPENDENT_OVER_SUBRING_GENERATED_MONO", () => {
-    sthm(@fieldtheory.algebraically_independent_over_subring_generated_mono())
+    sthm(@fieldtheory.thm("ALGEBRAICALLY_INDEPENDENT_OVER_SUBRING_GENERATED_MONO"))
   })
   log.attempt("ALGEBRAICALLY_INDEPENDENT_IMP_TRANSCENDENTAL", () => {
-    sthm(@fieldtheory.algebraically_independent_imp_transcendental())
+    sthm(@fieldtheory.thm("ALGEBRAICALLY_INDEPENDENT_IMP_TRANSCENDENTAL"))
   })
   log.attempt("ALGEBRAICALLY_INDEPENDENT_IMP_DISJOINT", () => {
-    sthm(@fieldtheory.algebraically_independent_imp_disjoint())
+    sthm(@fieldtheory.thm("ALGEBRAICALLY_INDEPENDENT_IMP_DISJOINT"))
   })
   log.attempt("ALGEBRAICALLY_DEPENDENT_FINITARY", () => {
-    sthm(@fieldtheory.algebraically_dependent_finitary())
+    sthm(@fieldtheory.thm("ALGEBRAICALLY_DEPENDENT_FINITARY"))
   })
   log.attempt("RING_MONOMORPHISM_POLY_EXTEND", () => {
-    sthm(@fieldtheory.ring_monomorphism_poly_extend())
+    sthm(@fieldtheory.thm("RING_MONOMORPHISM_POLY_EXTEND"))
   })
   log.attempt("ALGEBRAICALLY_DEPENDENT_FROM_INSERT", () => {
-    sthm(@fieldtheory.algebraically_dependent_from_insert())
+    sthm(@fieldtheory.thm("ALGEBRAICALLY_DEPENDENT_FROM_INSERT"))
   })
   log.attempt("ALGEBRAICALLY_DEPENDENT_INSERT", () => {
-    sthm(@fieldtheory.algebraically_dependent_insert())
+    sthm(@fieldtheory.thm("ALGEBRAICALLY_DEPENDENT_INSERT"))
   })
   log.attempt("ALGEBRAICALLY_INDEPENDENT_INSERT", () => {
-    sthm(@fieldtheory.algebraically_independent_insert())
+    sthm(@fieldtheory.thm("ALGEBRAICALLY_INDEPENDENT_INSERT"))
   })
   log.attempt("ALGEBRAICALLY_DEPENDENT_SPAN", () => {
-    sthm(@fieldtheory.algebraically_dependent_span())
+    sthm(@fieldtheory.thm("ALGEBRAICALLY_DEPENDENT_SPAN"))
   })
   log.attempt("ALGEBRAICALLY_INDEPENDENT_SPAN", () => {
-    sthm(@fieldtheory.algebraically_independent_span())
+    sthm(@fieldtheory.thm("ALGEBRAICALLY_INDEPENDENT_SPAN"))
   })
   log.attempt("ALGEBRAIC_SPAN_EXCHANGE", () => {
-    sthm(@fieldtheory.algebraic_span_exchange())
+    sthm(@fieldtheory.thm("ALGEBRAIC_SPAN_EXCHANGE"))
   })
   log.attempt("ALGEBRAICALLY_SPANNING", () => {
-    sthm(@fieldtheory.algebraically_spanning_v1())
+    sthm(@fieldtheory.thm("ALGEBRAICALLY_SPANNING"))
   })
-  log.attempt("algebraic_matroid", () => sthm(@fieldtheory.algebraic_matroid()))
+  log.attempt("algebraic_matroid", () => sthm(@fieldtheory.thm("algebraic_matroid")))
   log.attempt("ALGEBRAIC_MATROID", () => {
-    sthm(@fieldtheory.algebraic_matroid_v1())
+    sthm(@fieldtheory.thm("ALGEBRAIC_MATROID"))
   })
   log.attempt("ALGEBRAIC_MATROID_INDEPENDENT", () => {
-    sthm(@fieldtheory.algebraic_matroid_independent())
+    sthm(@fieldtheory.thm("ALGEBRAIC_MATROID_INDEPENDENT"))
   })
   log.attempt("ALGEBRAIC_MATROID_DEPENDENT", () => {
-    sthm(@fieldtheory.algebraic_matroid_dependent())
+    sthm(@fieldtheory.thm("ALGEBRAIC_MATROID_DEPENDENT"))
   })
   log.attempt("ALGEBRAIC_MATROID_SPANNING", () => {
-    sthm(@fieldtheory.algebraic_matroid_spanning())
+    sthm(@fieldtheory.thm("ALGEBRAIC_MATROID_SPANNING"))
   })
   log.attempt("ALGEBRAIC_MATROID_BASIS", () => {
-    sthm(@fieldtheory.algebraic_matroid_basis())
+    sthm(@fieldtheory.thm("ALGEBRAIC_MATROID_BASIS"))
   })
   log.attempt("TRANSCENDENCE_BASIS_EXISTS", () => {
-    sthm(@fieldtheory.transcendence_basis_exists())
+    sthm(@fieldtheory.thm("TRANSCENDENCE_BASIS_EXISTS"))
   })
   log.attempt("ALGEBRAICALLY_SPANNING_CONTAINS_TRANSCENDENCE_BASIS", () => {
-    sthm(@fieldtheory.algebraically_spanning_contains_transcendence_basis())
+    sthm(@fieldtheory.thm("ALGEBRAICALLY_SPANNING_CONTAINS_TRANSCENDENCE_BASIS"))
   })
   log.attempt("TRANSCENDENCE_BASES_CARD_EQ", () => {
-    sthm(@fieldtheory.transcendence_bases_card_eq())
+    sthm(@fieldtheory.thm("TRANSCENDENCE_BASES_CARD_EQ"))
   })
   log.attempt("ALGEBRAICALLY_DEPENDENT_MONOMORPHIC_IMAGE", () => {
-    sthm(@fieldtheory.algebraically_dependent_monomorphic_image())
+    sthm(@fieldtheory.thm("ALGEBRAICALLY_DEPENDENT_MONOMORPHIC_IMAGE"))
   })
   log.attempt("ALGEBRAIC_OVER_MONOMORPHIC_IMAGE", () => {
-    sthm(@fieldtheory.algebraic_over_monomorphic_image())
+    sthm(@fieldtheory.thm("ALGEBRAIC_OVER_MONOMORPHIC_IMAGE"))
   })
   log.attempt("ALGEBRAIC_SPAN_MONOMORPHIC_IMAGE", () => {
-    sthm(@fieldtheory.algebraic_span_monomorphic_image())
+    sthm(@fieldtheory.thm("ALGEBRAIC_SPAN_MONOMORPHIC_IMAGE"))
   })
   log.attempt("ALGEBRAICALLY_INDEPENDENT_TRANS", () => {
-    sthm(@fieldtheory.algebraically_independent_trans())
+    sthm(@fieldtheory.thm("ALGEBRAICALLY_INDEPENDENT_TRANS"))
   })
   log.attempt("ALGEBRAICALLY_SPANNING_TRANS", () => {
-    sthm(@fieldtheory.algebraically_spanning_trans())
+    sthm(@fieldtheory.thm("ALGEBRAICALLY_SPANNING_TRANS"))
   })
   log.attempt("TRANSCENDENCE_BASIS_TRANS", () => {
-    sthm(@fieldtheory.transcendence_basis_trans())
+    sthm(@fieldtheory.thm("TRANSCENDENCE_BASIS_TRANS"))
   })
   log.attempt("TRANSCENDENCE_BASIS_TOWER_LAW", () => {
-    sthm(@fieldtheory.transcendence_basis_tower_law())
+    sthm(@fieldtheory.thm("TRANSCENDENCE_BASIS_TOWER_LAW"))
   })
   log.attempt("TRANSCENDENCE_BASIS_CARD_LE_LEFT", () => {
-    sthm(@fieldtheory.transcendence_basis_card_le_left())
+    sthm(@fieldtheory.thm("TRANSCENDENCE_BASIS_CARD_LE_LEFT"))
   })
   log.attempt("TRANSCENDENCE_BASIS_CARD_LE_RIGHT", () => {
-    sthm(@fieldtheory.transcendence_basis_card_le_right())
+    sthm(@fieldtheory.thm("TRANSCENDENCE_BASIS_CARD_LE_RIGHT"))
   })
   log.attempt("ALGEBRAIC_EXTENSION_SUBFIELDS_GENERATED", () => {
-    sthm(@fieldtheory.algebraic_extension_subfields_generated())
+    sthm(@fieldtheory.thm("ALGEBRAIC_EXTENSION_SUBFIELDS_GENERATED"))
   })
   log.attempt("ALGEBRAIC_SPAN_OVER_ALGEBRAIC_EXTENSION", () => {
-    sthm(@fieldtheory.algebraic_span_over_algebraic_extension())
+    sthm(@fieldtheory.thm("ALGEBRAIC_SPAN_OVER_ALGEBRAIC_EXTENSION"))
   })
   log.attempt("ALGEBRAICALLY_DEPENDENT_OVER_ALGEBRAIC_EXTENSION", () => {
-    sthm(@fieldtheory.algebraically_dependent_over_algebraic_extension())
+    sthm(@fieldtheory.thm("ALGEBRAICALLY_DEPENDENT_OVER_ALGEBRAIC_EXTENSION"))
   })
   log.attempt("ALGEBRAICALLY_INDEPENDENT_OVER_ALGEBRAIC_EXTENSION", () => {
-    sthm(@fieldtheory.algebraically_independent_over_algebraic_extension())
+    sthm(@fieldtheory.thm("ALGEBRAICALLY_INDEPENDENT_OVER_ALGEBRAIC_EXTENSION"))
   })
   log.attempt("ALGEBRAICALLY_SPANNING_SPAN", () => {
-    sthm(@fieldtheory.algebraically_spanning_span())
+    sthm(@fieldtheory.thm("ALGEBRAICALLY_SPANNING_SPAN"))
   })
   log.attempt("ALGEBRAICALLY_SPANNING_OVER_ALGEBRAIC_EXTENSION", () => {
-    sthm(@fieldtheory.algebraically_spanning_over_algebraic_extension())
+    sthm(@fieldtheory.thm("ALGEBRAICALLY_SPANNING_OVER_ALGEBRAIC_EXTENSION"))
   })
   log.attempt("TRANSCENDENCE_BASIS_OVER_ALGEBRAIC_EXTENSION", () => {
-    sthm(@fieldtheory.transcendence_basis_over_algebraic_extension())
+    sthm(@fieldtheory.thm("TRANSCENDENCE_BASIS_OVER_ALGEBRAIC_EXTENSION"))
   })
   log.attempt("ALGEBRAICALLY_INDEPENDENT_CARD_LE_SPANNING", () => {
-    sthm(@fieldtheory.algebraically_independent_card_le_spanning())
+    sthm(@fieldtheory.thm("ALGEBRAICALLY_INDEPENDENT_CARD_LE_SPANNING"))
   })
   log.attempt("FINITELY_GENERATED_ALGEBRAICALLY_INDEPENDENT_IMP_FINITE", () => {
-    sthm(@fieldtheory.finitely_generated_algebraically_independent_imp_finite())
+    sthm(@fieldtheory.thm("FINITELY_GENERATED_ALGEBRAICALLY_INDEPENDENT_IMP_FINITE"))
   })
   log.attempt("TRANSCENDENCE_BASIS_IMP_ALGEBRAICALLY_SPANNING", () => {
-    sthm(@fieldtheory.transcendence_basis_imp_algebraically_spanning())
+    sthm(@fieldtheory.thm("TRANSCENDENCE_BASIS_IMP_ALGEBRAICALLY_SPANNING"))
   })
   log.attempt("TRANSCENDENCE_BASIS_IMP_ALGEBRAICALLY_INDEPENDENT", () => {
-    sthm(@fieldtheory.transcendence_basis_imp_algebraically_independent())
+    sthm(@fieldtheory.thm("TRANSCENDENCE_BASIS_IMP_ALGEBRAICALLY_INDEPENDENT"))
   })
   log.attempt("TOTALLY_TRANSCENDENTAL_EXTENSION", () => {
-    sthm(@fieldtheory.totally_transcendental_extension())
+    sthm(@fieldtheory.thm("TOTALLY_TRANSCENDENTAL_EXTENSION"))
   })
   log.attempt("TOTALLY_TRANSCENDENTAL_EXTENSION_ALT", () => {
-    sthm(@fieldtheory.totally_transcendental_extension_alt())
+    sthm(@fieldtheory.thm("TOTALLY_TRANSCENDENTAL_EXTENSION_ALT"))
   })
   log.attempt("FINITELY_GENERATED_EXTENSION_TRANS_EQ", () => {
-    sthm(@fieldtheory.finitely_generated_extension_trans_eq())
+    sthm(@fieldtheory.thm("FINITELY_GENERATED_EXTENSION_TRANS_EQ"))
   })
   log.attempt("algebraically_closed_field", () => {
-    sthm(@fieldtheory.algebraically_closed_field())
+    sthm(@fieldtheory.thm("algebraically_closed_field"))
   })
   log.attempt("ALGEBRAICALLY_CLOSED_FIELD_IMP_FIELD", () => {
-    sthm(@fieldtheory.algebraically_closed_field_imp_field())
+    sthm(@fieldtheory.thm("ALGEBRAICALLY_CLOSED_FIELD_IMP_FIELD"))
   })
   log.attempt("ALGEBRAICALLY_CLOSED_FIELD_ISOMORPHIC_IMAGE", () => {
-    sthm(@fieldtheory.algebraically_closed_field_isomorphic_image())
+    sthm(@fieldtheory.thm("ALGEBRAICALLY_CLOSED_FIELD_ISOMORPHIC_IMAGE"))
   })
   log.attempt("ISOMORPHIC_RING_ALGEBRAICALLY_CLOSED_FIELD", () => {
-    sthm(@fieldtheory.isomorphic_ring_algebraically_closed_field())
+    sthm(@fieldtheory.thm("ISOMORPHIC_RING_ALGEBRAICALLY_CLOSED_FIELD"))
   })
   log.attempt("ALGEBRAICALLY_CLOSED_FIELD_IMP_INFINITE", () => {
-    sthm(@fieldtheory.algebraically_closed_field_imp_infinite())
+    sthm(@fieldtheory.thm("ALGEBRAICALLY_CLOSED_FIELD_IMP_INFINITE"))
   })
   log.attempt("ALGEBRAICALLY_CLOSED_FIELD_NO_PROPER_ALGEBRAIC_EXTENSION", () => {
     sthm(
-      @fieldtheory.algebraically_closed_field_no_proper_algebraic_extension(),
+      @fieldtheory.thm("ALGEBRAICALLY_CLOSED_FIELD_NO_PROPER_ALGEBRAIC_EXTENSION"),
     )
   })
   log.attempt("ALGEBRAICALLY_CLOSED_FIELD_EQ_IRREDUCIBLES", () => {
-    sthm(@fieldtheory.algebraically_closed_field_eq_irreducibles())
+    sthm(@fieldtheory.thm("ALGEBRAICALLY_CLOSED_FIELD_EQ_IRREDUCIBLES"))
   })
   log.attempt("IRREDUCIBLE_ALGEBRAICALLY_CLOSED_FIELD", () => {
-    sthm(@fieldtheory.irreducible_algebraically_closed_field())
+    sthm(@fieldtheory.thm("IRREDUCIBLE_ALGEBRAICALLY_CLOSED_FIELD"))
   })
   log.attempt("ALGEBRAICALLY_CLOSED_FIELD_DECOMPOSE", () => {
-    sthm(@fieldtheory.algebraically_closed_field_decompose())
+    sthm(@fieldtheory.thm("ALGEBRAICALLY_CLOSED_FIELD_DECOMPOSE"))
   })
   log.attempt("ALGEBRAICALLY_CLOSED_FIELD_SPLITS", () => {
-    sthm(@fieldtheory.algebraically_closed_field_splits())
+    sthm(@fieldtheory.thm("ALGEBRAICALLY_CLOSED_FIELD_SPLITS"))
   })
   log.attempt("ALGEBRAICALLY_CLOSED_FIELD_EQ_SPLITS_ALT", () => {
-    sthm(@fieldtheory.algebraically_closed_field_eq_splits_alt())
+    sthm(@fieldtheory.thm("ALGEBRAICALLY_CLOSED_FIELD_EQ_SPLITS_ALT"))
   })
   log.attempt("ALGEBRAICALLY_CLOSED_FIELD_EQ_SPLITS", () => {
-    sthm(@fieldtheory.algebraically_closed_field_eq_splits())
+    sthm(@fieldtheory.thm("ALGEBRAICALLY_CLOSED_FIELD_EQ_SPLITS"))
   })
   log.attempt("SIMPLE_ALGEBRAIC_EXTEND_HOMOMORPHISM", () => {
-    sthm(@fieldtheory.simple_algebraic_extend_homomorphism())
+    sthm(@fieldtheory.thm("SIMPLE_ALGEBRAIC_EXTEND_HOMOMORPHISM"))
   })
   log.attempt("ALGEBRAIC_CLOSURE_EXTEND_HOMOMORPHISM", () => {
-    sthm(@fieldtheory.algebraic_closure_extend_homomorphism())
+    sthm(@fieldtheory.thm("ALGEBRAIC_CLOSURE_EXTEND_HOMOMORPHISM"))
   })
   log.attempt("POLY_SQUAREFREE_ROOT_COUNT_EXPLICIT", () => {
-    sthm(@fieldtheory.poly_squarefree_root_count_explicit())
+    sthm(@fieldtheory.thm("POLY_SQUAREFREE_ROOT_COUNT_EXPLICIT"))
   })
   log.attempt("POLY_SQUAREFREE_ROOT_COUNT", () => {
-    sthm(@fieldtheory.poly_squarefree_root_count())
+    sthm(@fieldtheory.thm("POLY_SQUAREFREE_ROOT_COUNT"))
   })
   log.attempt("POLY_SQUAREFREE_ROOT_COUNT_EQ", () => {
-    sthm(@fieldtheory.poly_squarefree_root_count_eq())
+    sthm(@fieldtheory.thm("POLY_SQUAREFREE_ROOT_COUNT_EQ"))
   })
   log.attempt("POLY_SQUAREFREE_EXPLICIT_EQ", () => {
-    sthm(@fieldtheory.poly_squarefree_explicit_eq())
+    sthm(@fieldtheory.thm("POLY_SQUAREFREE_EXPLICIT_EQ"))
   })
   log.attempt("ALGEBRAIC_CLOSURE_EXISTS_ID", () => {
-    sthm(@fieldtheory.algebraic_closure_exists_id())
+    sthm(@fieldtheory.thm("ALGEBRAIC_CLOSURE_EXISTS_ID"))
   })
   log.attempt("ALGEBRAIC_CLOSURE_EXISTS", () => {
-    sthm(@fieldtheory.algebraic_closure_exists())
+    sthm(@fieldtheory.thm("ALGEBRAIC_CLOSURE_EXISTS"))
   })
   log.attempt("ALGEBRAIC_CLOSURE_UNIQUE_EXPLICIT", () => {
-    sthm(@fieldtheory.algebraic_closure_unique_explicit())
+    sthm(@fieldtheory.thm("ALGEBRAIC_CLOSURE_UNIQUE_EXPLICIT"))
   })
   log.attempt("ALGEBRAIC_CLOSURE_UNIQUE", () => {
-    sthm(@fieldtheory.algebraic_closure_unique())
+    sthm(@fieldtheory.thm("ALGEBRAIC_CLOSURE_UNIQUE"))
   })
   // END generated theorem list
   let tm = @term_syntax.parse_term

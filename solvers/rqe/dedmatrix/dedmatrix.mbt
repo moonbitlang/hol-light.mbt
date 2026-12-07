@@ -9,7 +9,7 @@ fn step_1() -> Unit raise {
     fn(x2 : @kernel.Thm) -> @kernel.Thm raise {
       let normal_thm = x2
       let thm = @simp.once_rewrite_rule(@list.List([@equal.gsym(pdiff_thm)]))(normal_thm)
-      let ret = @simp.rewrite_rule(@list.List([@equal.gsym(@asym.normal_pdiff())]))(thm)
+      let ret = @simp.rewrite_rule(@list.List([@equal.gsym(@asym.thm("NORMAL_PDIFF"))]))(thm)
       let (f, _) = @basics.strip_comb(@kernel.concl(ret))
       if !((f == nonconstant_tm)) {
         raise Failure("prove_nonconstant")
@@ -33,8 +33,8 @@ pub fn prove_nonconstant(x : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise
 /// `REMOVE_COLUMN1`
 pub fn remove_column1_v1(x3 : @kernel.Thm) -> @kernel.Thm raise {
   let mat_thm = x3
-  let mat_thm1 = @drule.match_mp(@work_thms.remove_col1())(mat_thm)
-  @simp.rewrite_rule(@list.List([@lists.map(), @lists.hd(), @lists.tl()]))(mat_thm1)
+  let mat_thm1 = @drule.match_mp(@work_thms.thm("REMOVE_COL1"))(mat_thm)
+  @simp.rewrite_rule(@list.List([@lists.thm("MAP"), @lists.thm("HD"), @lists.thm("TL")]))(mat_thm1)
 }
 
 ///|
@@ -49,21 +49,21 @@ pub fn appendize(x4 : @kernel.Term, x5 : Int64) -> @kernel.Thm raise {
   let (l1, l2) = @lib.chop_list(@lib.int64_to_int(n), t6)
   let t7 = @lists.mk_list(l2, ty)
   let app = @kernel.mk_comb(@kernel.mk_comb(app_tm, @lists.mk_list(l1, ty)), t7)
-  @equal.gsym(@simp.rewrite_conv(@list.List([@lists.append()]))(app))
+  @equal.gsym(@simp.rewrite_conv(@list.List([@lists.thm("APPEND")]))(app))
 }
 
 ///|
 /// `REMOVE_INFINITIES`
 pub fn remove_infinities_v1(x8 : @kernel.Thm) -> @kernel.Thm raise {
   let thm = x8
-  let thm_p = @drule.match_mp(@work_thms.interpmat_trio())(thm)
+  let thm_p = @drule.match_mp(@work_thms.thm("INTERPMAT_TRIO"))(thm)
   let (pts, _, _) = @defs.dest_interpmat(@kernel.concl(thm_p))
   let p_thm = appendize(pts, (Int::to_int64(@lib.length(@basics.dest_list(pts))) - 2L))
   let (_, _, sgns_1) = @defs.dest_interpmat(@kernel.concl(thm_p))
   let s_thm = appendize(sgns_1, (Int::to_int64(@lib.length(@basics.dest_list(sgns_1))) - 5L))
   let t9 = @simp.once_rewrite_rule(@list.List([p_thm, s_thm]))(thm_p)
-  let thm_p_p = @drule.match_mp(@work_thms.interpmat_trio_tl())(t9)
-  @simp.rewrite_rule(@list.List([@lists.append()]))(thm_p_p)
+  let thm_p_p = @drule.match_mp(@work_thms.thm("INTERPMAT_TRIO_TL"))(t9)
+  @simp.rewrite_rule(@list.List([@lists.thm("APPEND")]))(thm_p_p)
 }
 
 ///|
@@ -76,16 +76,16 @@ fn step_2() -> Unit raise {
     fn(x11 : @kernel.Term) -> @kernel.Thm raise {
       let ub_deriv = x11
       if ((lb_deriv == pos) && (ub_deriv == pos)) {
-        @work_thms.infin_pos_pos()
+        @work_thms.thm("INFIN_POS_POS")
       } else {
         if ((lb_deriv == pos) && (ub_deriv == neg)) {
-          @work_thms.infin_pos_neg()
+          @work_thms.thm("INFIN_POS_NEG")
         } else {
           if ((lb_deriv == neg) && (ub_deriv == pos)) {
-            @work_thms.infin_neg_pos()
+            @work_thms.thm("INFIN_NEG_POS")
           } else {
             if ((lb_deriv == neg) && (ub_deriv == neg)) {
-              @work_thms.infin_neg_neg()
+              @work_thms.thm("INFIN_NEG_NEG")
             } else {
               raise Failure("get_dirs: bad signs")
             }
@@ -115,16 +115,16 @@ fn step_3() -> Unit raise {
     fn(x13 : @kernel.Term) -> @kernel.Thm raise {
       let ub_deriv = x13
       if ((lb_deriv == pos) && (ub_deriv == pos)) {
-        @work_thms.infin_sing_pos_pos()
+        @work_thms.thm("INFIN_SING_POS_POS")
       } else {
         if ((lb_deriv == pos) && (ub_deriv == neg)) {
-          @work_thms.infin_sing_pos_neg()
+          @work_thms.thm("INFIN_SING_POS_NEG")
         } else {
           if ((lb_deriv == neg) && (ub_deriv == pos)) {
-            @work_thms.infin_sing_neg_pos()
+            @work_thms.thm("INFIN_SING_NEG_POS")
           } else {
             if ((lb_deriv == neg) && (ub_deriv == neg)) {
-              @work_thms.infin_sing_neg_neg()
+              @work_thms.thm("INFIN_SING_NEG_NEG")
             } else {
               raise Failure("get_dirs: bad signs")
             }
@@ -183,9 +183,9 @@ pub fn aitmat() -> Ref[@kernel.Thm] {
 ///|
 /// aitvars, aitdiff, aitnorm, aitmat
 fn step_4() -> Unit {
-  let t14 = Ref::{ val: @bool.truth() }
-  let t15 = Ref::{ val: @bool.truth() }
-  let t16 = Ref::{ val: @bool.truth() }
+  let t14 = Ref::{ val: @bool.thm("TRUTH") }
+  let t15 = Ref::{ val: @bool.thm("TRUTH") }
+  let t16 = Ref::{ val: @bool.thm("TRUTH") }
   let (aitvars, aitdiff, aitnorm, aitmat) = (Ref::{ val: @list.List([]) }, t16, t15, t14)
   aitvars_c.set(aitvars)
   aitdiff_c.set(aitdiff)
@@ -245,10 +245,10 @@ fn step_5() -> Unit raise {
               let thm1 = if (sgns_len == 1L) {
                 let sgn = @lib.hd(@lib.tl(@basics.dest_list(@lib.hd(sgnsl))))
                 let mp_thm = if (sgn == pos) {
-                  @work_thms.infin_nil_pos()
+                  @work_thms.thm("INFIN_NIL_POS")
                 } else {
                   if (sgn == neg) {
-                    @work_thms.infin_nil_neg()
+                    @work_thms.thm("INFIN_NIL_NEG")
                   } else {
                     raise Failure("bad sign in mat")
                   }
@@ -271,7 +271,7 @@ fn step_5() -> Unit raise {
                   let s3 = @lists.mk_list(s1, sl_ty)
                   let t28 = @lists.mk_list(s2, sl_ty)
                   let s4 = @kernel.mk_comb(@kernel.mk_comb(sign_app, s3), t28)
-                  let t29 = @simp.rewrite_tac(@list.List([@lists.append()]))
+                  let t29 = @simp.rewrite_tac(@list.List([@lists.thm("APPEND")]))
                   let sgns_thm = @tactics.prove(@basics.mk_eq(sgns, s4), t29)
                   let mat_thm1_2 = @kernel.mk_comb_rule(@kernel.mk_comb_rule(@equal.ap_term(imat, @kernel.refl(pts)), pols_thm), sgns_thm)
                   let mat_thm2_2 = @kernel.eq_mp(mat_thm1_2, mat_thm)
@@ -281,7 +281,7 @@ fn step_5() -> Unit raise {
                   @drule.match_mp(@drule.match_mp(mp_thm_2)(mat_thm2_2))(nc_thm)
                 }
               }
-              let thm2 = @simp.rewrite_rule(@list.List([@lists.append(), @equal.gsym(pols_thm)]))(thm1)
+              let thm2 = @simp.rewrite_rule(@list.List([@lists.thm("APPEND"), @equal.gsym(pols_thm)]))(thm1)
               let c = @kernel.concl(thm2)
               let (x, bod) = @basics.dest_exists(c)
               let x_p = @defs.new_var(real_ty)
@@ -385,10 +385,10 @@ pub fn tex() -> Ref[@list.List[(@kernel.Term, @kernel.Thm)]] {
 /// tvars, tsgns, tdivs, tdiff, tnorm, tcont, tmat, tex
 fn step_6() -> Unit {
   let t32 = Ref::{ val: @list.List([]) }
-  let t33 = Ref::{ val: @bool.truth() }
+  let t33 = Ref::{ val: @bool.thm("TRUTH") }
   let t34 : Ref[(@kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> @kernel.Thm raise) raise] = Ref::{ val: (x30) => (_) => x30 }
-  let t35 = Ref::{ val: @bool.truth() }
-  let t36 = Ref::{ val: @bool.truth() }
+  let t35 = Ref::{ val: @bool.thm("TRUTH") }
+  let t36 = Ref::{ val: @bool.thm("TRUTH") }
   let t37 = Ref::{ val: @list.List([]) }
   let t38 = Ref::{ val: @list.List([]) }
   let (tvars, tsgns, tdivs, tdiff, tnorm, tcont, tmat, tex) = (Ref::{ val: @list.List([]) }, t38, t37, t36, t35, t34, t33, t32)

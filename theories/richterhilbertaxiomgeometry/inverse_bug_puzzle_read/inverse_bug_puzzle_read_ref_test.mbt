@@ -25,89 +25,89 @@ test "RichterHilbertAxiomGeometry/inverse_bug_puzzle_read matches RichterHilbert
   log.capture_stdout()
   // BEGIN generated theorem list
   log.attempt("oriented_area", () => {
-    sthm(@inverse_bug_puzzle_read.oriented_area())
+    sthm(@inverse_bug_puzzle_read.thm("oriented_area"))
   })
-  log.attempt("move", () => sthm(@inverse_bug_puzzle_read.move_()))
-  log.attempt("reachable", () => sthm(@inverse_bug_puzzle_read.reachable()))
-  log.attempt("reachableN", () => sthm(@inverse_bug_puzzle_read.reachablen()))
-  log.attempt("move2Cond", () => sthm(@inverse_bug_puzzle_read.move2cond()))
+  log.attempt("move", () => sthm(@inverse_bug_puzzle_read.thm("move")))
+  log.attempt("reachable", () => sthm(@inverse_bug_puzzle_read.thm("reachable")))
+  log.attempt("reachableN", () => sthm(@inverse_bug_puzzle_read.thm("reachableN")))
+  log.attempt("move2Cond", () => sthm(@inverse_bug_puzzle_read.thm("move2Cond")))
   log.attempt("oriented_areaSymmetry", () => {
-    sthm(@inverse_bug_puzzle_read.oriented_areasymmetry())
+    sthm(@inverse_bug_puzzle_read.thm("oriented_areaSymmetry"))
   })
   log.attempt("COLLINEAR_3_2Dzero", () => {
-    sthm(@inverse_bug_puzzle_read.collinear_3_2dzero())
+    sthm(@inverse_bug_puzzle_read.thm("COLLINEAR_3_2Dzero"))
   })
   log.attempt("Noncollinear_3ImpliesDistinct", () => {
-    sthm(@inverse_bug_puzzle_read.noncollinear_3impliesdistinct())
+    sthm(@inverse_bug_puzzle_read.thm("Noncollinear_3ImpliesDistinct"))
   })
   log.attempt("collinearSymmetry", () => {
-    sthm(@inverse_bug_puzzle_read.collinearsymmetry())
+    sthm(@inverse_bug_puzzle_read.thm("collinearSymmetry"))
   })
   log.attempt("Noncollinear_2Span", () => {
-    sthm(@inverse_bug_puzzle_read.noncollinear_2span())
+    sthm(@inverse_bug_puzzle_read.thm("Noncollinear_2Span"))
   })
   log.attempt("moveInvariant", () => {
-    sthm(@inverse_bug_puzzle_read.moveinvariant())
+    sthm(@inverse_bug_puzzle_read.thm("moveInvariant"))
   })
-  log.attempt("ReachLemma", () => sthm(@inverse_bug_puzzle_read.reachlemma()))
+  log.attempt("ReachLemma", () => sthm(@inverse_bug_puzzle_read.thm("ReachLemma")))
   log.attempt("reachableN_CLAUSES", () => {
-    sthm(@inverse_bug_puzzle_read.reachablen_clauses())
+    sthm(@inverse_bug_puzzle_read.thm("reachableN_CLAUSES"))
   })
   log.attempt("reachableInvariant", () => {
-    sthm(@inverse_bug_puzzle_read.reachableinvariant())
+    sthm(@inverse_bug_puzzle_read.thm("reachableInvariant"))
   })
   log.attempt("reachableN_One", () => {
-    sthm(@inverse_bug_puzzle_read.reachablen_one())
+    sthm(@inverse_bug_puzzle_read.thm("reachableN_One"))
   })
   log.attempt("reachableN_Two", () => {
-    sthm(@inverse_bug_puzzle_read.reachablen_two())
+    sthm(@inverse_bug_puzzle_read.thm("reachableN_Two"))
   })
   log.attempt("reachableN_Three", () => {
-    sthm(@inverse_bug_puzzle_read.reachablen_three())
+    sthm(@inverse_bug_puzzle_read.thm("reachableN_Three"))
   })
   log.attempt("reachableN_Four", () => {
-    sthm(@inverse_bug_puzzle_read.reachablen_four())
+    sthm(@inverse_bug_puzzle_read.thm("reachableN_Four"))
   })
   log.attempt("reachableN_Five", () => {
-    sthm(@inverse_bug_puzzle_read.reachablen_five())
+    sthm(@inverse_bug_puzzle_read.thm("reachableN_Five"))
   })
   log.attempt("moveSymmetry", () => {
-    sthm(@inverse_bug_puzzle_read.movesymmetry())
+    sthm(@inverse_bug_puzzle_read.thm("moveSymmetry"))
   })
   log.attempt("reachableNSymmetry", () => {
-    sthm(@inverse_bug_puzzle_read.reachablensymmetry())
+    sthm(@inverse_bug_puzzle_read.thm("reachableNSymmetry"))
   })
   log.attempt("ORIENTED_AREA_COLLINEAR_CONG", () => {
-    sthm(@inverse_bug_puzzle_read.oriented_area_collinear_cong())
+    sthm(@inverse_bug_puzzle_read.thm("ORIENTED_AREA_COLLINEAR_CONG"))
   })
   log.attempt("Basic2move_THM", () => {
-    sthm(@inverse_bug_puzzle_read.basic2move_thm())
+    sthm(@inverse_bug_puzzle_read.thm("Basic2move_THM"))
   })
   log.attempt("FourStepMoveAB", () => {
-    sthm(@inverse_bug_puzzle_read.fourstepmoveab())
+    sthm(@inverse_bug_puzzle_read.thm("FourStepMoveAB"))
   })
   log.attempt("FourStepMoveABBAreach", () => {
-    sthm(@inverse_bug_puzzle_read.fourstepmoveabbareach())
+    sthm(@inverse_bug_puzzle_read.thm("FourStepMoveABBAreach"))
   })
   log.attempt("NotMove2ImpliesCollinear", () => {
-    sthm(@inverse_bug_puzzle_read.notmove2impliescollinear())
+    sthm(@inverse_bug_puzzle_read.thm("NotMove2ImpliesCollinear"))
   })
   log.attempt("DistinctImplies2moveable", () => {
-    sthm(@inverse_bug_puzzle_read.distinctimplies2moveable())
+    sthm(@inverse_bug_puzzle_read.thm("DistinctImplies2moveable"))
   })
-  log.attempt("SameCdiffAB", () => sthm(@inverse_bug_puzzle_read.samecdiffab()))
+  log.attempt("SameCdiffAB", () => sthm(@inverse_bug_puzzle_read.thm("SameCdiffAB")))
   log.attempt("FourMovesToCorrectTwo", () => {
-    sthm(@inverse_bug_puzzle_read.fourmovestocorrecttwo())
+    sthm(@inverse_bug_puzzle_read.thm("FourMovesToCorrectTwo"))
   })
   log.attempt("CorrectFinalPoint", () => {
-    sthm(@inverse_bug_puzzle_read.correctfinalpoint())
+    sthm(@inverse_bug_puzzle_read.thm("CorrectFinalPoint"))
   })
   log.attempt("FiveMovesOrLess", () => {
-    sthm(@inverse_bug_puzzle_read.fivemovesorless())
+    sthm(@inverse_bug_puzzle_read.thm("FiveMovesOrLess"))
   })
-  log.attempt("NOTENOUGH_4", () => sthm(@inverse_bug_puzzle_read.notenough_4()))
+  log.attempt("NOTENOUGH_4", () => sthm(@inverse_bug_puzzle_read.thm("NOTENOUGH_4")))
   log.attempt("FiveMovesOrLess_STRONG", () => {
-    sthm(@inverse_bug_puzzle_read.fivemovesorless_strong())
+    sthm(@inverse_bug_puzzle_read.thm("FiveMovesOrLess_STRONG"))
   })
   // END generated theorem list
   let tm = @term_syntax.parse_term

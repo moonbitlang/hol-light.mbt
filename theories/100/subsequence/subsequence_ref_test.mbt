@@ -22,11 +22,11 @@ test "100/subsequence matches 100/subsequence.ml" {
   log.show_theory_trace("100/subsequence")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("lemma", () => sthm(@subsequence.lemma()))
-  log.attempt("PIGEONHOLE_LEMMA", () => sthm(@subsequence.pigeonhole_lemma()))
-  log.attempt("mono_on", () => sthm(@subsequence.mono_on()))
-  log.attempt("MONO_ON_SUBSET", () => sthm(@subsequence.mono_on_subset()))
-  log.attempt("ERDOS_SZEKERES", () => sthm(@subsequence.erdos_szekeres()))
+  log.attempt("lemma", () => sthm(@subsequence.thm("lemma")))
+  log.attempt("PIGEONHOLE_LEMMA", () => sthm(@subsequence.thm("PIGEONHOLE_LEMMA")))
+  log.attempt("mono_on", () => sthm(@subsequence.thm("mono_on")))
+  log.attempt("MONO_ON_SUBSET", () => sthm(@subsequence.thm("MONO_ON_SUBSET")))
+  log.attempt("ERDOS_SZEKERES", () => sthm(@subsequence.thm("ERDOS_SZEKERES")))
   // END generated theorem list
   let tm = @term_syntax.parse_term
   log.attempt("types", () => {

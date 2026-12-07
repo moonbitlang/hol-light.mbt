@@ -25,48 +25,48 @@ test "EC/montwe matches EC/montwe.ml" {
   log.show_theory_trace("EC/montwe")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("wcurve_of_mcurve", () => sthm(@montwe.wcurve_of_mcurve()))
+  log.attempt("wcurve_of_mcurve", () => sthm(@montwe.thm("wcurve_of_mcurve")))
   log.attempt("WCURVE_OF_MCURVE_NONSINGULAR_EQ", () => {
-    sthm(@montwe.wcurve_of_mcurve_nonsingular_eq())
+    sthm(@montwe.thm("WCURVE_OF_MCURVE_NONSINGULAR_EQ"))
   })
   log.attempt("WCURVE_OF_MCURVE_NONSINGULAR", () => {
-    sthm(@montwe.wcurve_of_mcurve_nonsingular())
+    sthm(@montwe.thm("WCURVE_OF_MCURVE_NONSINGULAR"))
   })
   log.attempt("weierstrass_of_montgomery", () => {
-    sthm(@montwe.weierstrass_of_montgomery())
+    sthm(@montwe.thm("weierstrass_of_montgomery"))
   })
   log.attempt("montgomery_of_weierstrass", () => {
-    sthm(@montwe.montgomery_of_weierstrass())
+    sthm(@montwe.thm("montgomery_of_weierstrass"))
   })
   log.attempt("MONTGOMERY_OF_WEIERSTRASS_OF_MONTGOMERY", () => {
-    sthm(@montwe.montgomery_of_weierstrass_of_montgomery())
+    sthm(@montwe.thm("MONTGOMERY_OF_WEIERSTRASS_OF_MONTGOMERY"))
   })
   log.attempt("WEIERSTRASS_OF_MONTGOMERY_OF_WEIERSTRASS", () => {
-    sthm(@montwe.weierstrass_of_montgomery_of_weierstrass())
+    sthm(@montwe.thm("WEIERSTRASS_OF_MONTGOMERY_OF_WEIERSTRASS"))
   })
   log.attempt("WEIERSTRASS_OF_MONTGOMERY", () => {
-    sthm(@montwe.weierstrass_of_montgomery_v1())
+    sthm(@montwe.thm("WEIERSTRASS_OF_MONTGOMERY"))
   })
   log.attempt("MONTGOMERY_OF_WEIERSTRASS", () => {
-    sthm(@montwe.montgomery_of_weierstrass_v1())
+    sthm(@montwe.thm("MONTGOMERY_OF_WEIERSTRASS"))
   })
   log.attempt("WEIERSTRASS_OF_MONTGOMERY_NEG", () => {
-    sthm(@montwe.weierstrass_of_montgomery_neg())
+    sthm(@montwe.thm("WEIERSTRASS_OF_MONTGOMERY_NEG"))
   })
   log.attempt("WEIERSTRASS_OF_MONTGOMERY_ADD", () => {
-    sthm(@montwe.weierstrass_of_montgomery_add())
+    sthm(@montwe.thm("WEIERSTRASS_OF_MONTGOMERY_ADD"))
   })
   log.attempt("GROUP_ISOMORPHISMS_MONTGOMERY_WEIERSTRASS_GROUP", () => {
-    sthm(@montwe.group_isomorphisms_montgomery_weierstrass_group())
+    sthm(@montwe.thm("GROUP_ISOMORPHISMS_MONTGOMERY_WEIERSTRASS_GROUP"))
   })
   log.attempt("GROUP_ISOMORPHISMS_WEIERSTRASS_MONTGOMERY_GROUP", () => {
-    sthm(@montwe.group_isomorphisms_weierstrass_montgomery_group())
+    sthm(@montwe.thm("GROUP_ISOMORPHISMS_WEIERSTRASS_MONTGOMERY_GROUP"))
   })
   log.attempt("ISOMORPHIC_MONTGOMERY_WEIERSTRASS_GROUP", () => {
-    sthm(@montwe.isomorphic_montgomery_weierstrass_group())
+    sthm(@montwe.thm("ISOMORPHIC_MONTGOMERY_WEIERSTRASS_GROUP"))
   })
   log.attempt("ISOMORPHIC_WEIERSTRASS_MONTGOMERY_GROUP", () => {
-    sthm(@montwe.isomorphic_weierstrass_montgomery_group())
+    sthm(@montwe.thm("ISOMORPHIC_WEIERSTRASS_MONTGOMERY_GROUP"))
   })
   // END generated theorem list
   let tm = @term_syntax.parse_term

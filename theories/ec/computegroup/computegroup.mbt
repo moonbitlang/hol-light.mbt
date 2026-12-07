@@ -193,13 +193,13 @@ pub fn add_ecgroup(x5 : @list.List[@kernel.Thm], x6 : @kernel.Thm) -> Unit raise
 pub fn ecgroup_carrier_conv(x7 : @kernel.Term) -> @kernel.Thm raise {
   let tm = x7
   let t16 = @equal.depth_conv(@equal.orelsec(@ringtheory.integer_mod_ring_red_conv, @int.int_red_conv))
-  let t15 = @simp.rewrite_conv(@list.List([@ringtheory.in_integer_mod_ring_carrier()]))
+  let t15 = @simp.rewrite_conv(@list.List([@ringtheory.thm("IN_INTEGER_MOD_RING_CARRIER")]))
   let t14 = @simp.gen_rewrite_conv(fn(x13 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     x13
   }, curve_clauses().val)
   let t12 = @simp.gen_rewrite_conv(fn(x11 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     x11
-  }, @list.List([@sets.in_()]))
+  }, @list.List([@sets.thm("IN")]))
   @equal.thenc(@equal.thenc(@equal.thenc(@equal.thenc(@simp.gen_rewrite_conv(fn(x8 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     let s9 = @equal.rand_conv(x8)
     fn(x10 : @kernel.Term) -> @kernel.Thm raise {
@@ -242,7 +242,7 @@ pub fn ecgroup_inv_conv(x22 : @kernel.Term) -> @kernel.Thm raise {
 fn step_9() -> Unit raise {
   let t30 = @simp.gen_rewrite_conv(fn(x29 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     x29
-  }, @list.List([@class.cond_clauses()]))
+  }, @list.List([@class.thm("COND_CLAUSES")]))
   let pconv : (@kernel.Term) -> @kernel.Thm raise = @equal.thenc(@equal.rator_conv(@equal.land_conv(@equal.depth_conv(@equal.orelsec(@ringtheory.integer_mod_ring_red_conv, @int.int_red_conv)))), t30)
   let condconv : (@kernel.Term) -> @kernel.Thm raise = fn(x31 : @kernel.Term) -> @kernel.Thm raise {
     let tm = x31
@@ -287,11 +287,11 @@ pub fn ecgroup_mul_conv(x : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// ECGROUP_POW_CONV
 fn step_10() -> Unit raise {
-  let t44 = @simp.simp_tac(@list.List([@equal.gsym(@grouptheory.group_pow_2()), @grouptheory.group_pow_pow()]))
+  let t44 = @simp.simp_tac(@list.List([@equal.gsym(@grouptheory.thm("GROUP_POW_2")), @grouptheory.thm("GROUP_POW_POW")]))
   let pth = @tactics.prove(@term_syntax.parse_term("∀ G : Group[_], ∀ x : _, ∀ m : _, ∀ n : Num, IN(x, group_carrier(G)) → group_pow(G, x, 2 * n) == group_pow(G, group_mul(G, x, x), n)"), t44)
-  let t46 = @simp.rewrite_tac(@list.List([@nums.numeral()]))
-  let t45 = @simp.rewrite_tac(@list.List([@arith.bit0()]))
-  let t47 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@arith.mult_2()])), t45), t46)
+  let t46 = @simp.rewrite_tac(@list.List([@nums.thm("NUMERAL")]))
+  let t45 = @simp.rewrite_tac(@list.List([@arith.thm("BIT0")]))
+  let t47 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@arith.thm("MULT_2")])), t45), t46)
   let dth = @tactics.prove(@term_syntax.parse_term("NUMERAL(BIT0((n : Num))) == 2 * NUMERAL(n)"), t47)
   let num_half_conv : (@kernel.Term) -> @kernel.Thm raise = @simp.gen_rewrite_conv(fn(x48 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     x48
@@ -300,11 +300,11 @@ fn step_10() -> Unit raise {
     let tm = x49
     @equal.thenc(@simp.gen_rewrite_conv(fn(x50 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x50
-    }, @list.List([@bool.conjunct1(@grouptheory.group_pow())])), ecgroup_id_conv)(tm)
+    }, @list.List([@bool.conjunct1(@grouptheory.thm("group_pow"))])), ecgroup_id_conv)(tm)
   }
   let conv_1 : (@kernel.Term) -> @kernel.Thm raise = @simp.gen_rewrite_conv(fn(x51 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     x51
-  }, @list.List([@bool.conjunct2(@grouptheory.group_pow())]))
+  }, @list.List([@bool.conjunct2(@grouptheory.thm("group_pow"))]))
   let conv_2 : (@kernel.Term) -> @kernel.Thm raise = @drule.part_match(fn(x52 : @kernel.Term) -> @kernel.Term raise {
     @equal.lhand(@kernel.rand(x52))
   }, pth)

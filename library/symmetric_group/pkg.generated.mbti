@@ -6,59 +6,9 @@ import {
 }
 
 // Values
-pub fn all_transpositions_generate_symmetric() -> @hol_light_kernel.Thm
-
-pub fn card_symmetric_group() -> @hol_light_kernel.Thm
-
-pub fn cayley_theorem() -> @hol_light_kernel.Thm
-
-pub fn cayley_theorem_explicit() -> @hol_light_kernel.Thm
-
-pub fn chain_step_three_cycles_gen() -> @hol_light_kernel.Thm
-
-pub fn finite_symmetric_group() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
-pub fn not_solvable_symmetric_group() -> @hol_light_kernel.Thm
-
-pub fn point_transpositions_generate_all() -> @hol_light_kernel.Thm
-
-pub fn prime_order_perm_no_fixpoint() -> @hol_light_kernel.Thm
-
-pub fn prime_order_perm_orbit() -> @hol_light_kernel.Thm
-
-pub fn prime_order_pow_perm() -> @hol_light_kernel.Thm
-
-pub fn restrict_symmetric_group_homomorphism() -> @hol_light_kernel.Thm
-
-pub fn subgroup_restrict_permutes() -> @hol_light_kernel.Thm
-
-pub fn swap_conjugate_in_subgroup() -> @hol_light_kernel.Thm
-
-pub fn swap_in_symmetric_group() -> @hol_light_kernel.Thm
-
-pub fn symmetric_group() -> @hol_light_kernel.Thm
-
-pub fn symmetric_group_action() -> @hol_light_kernel.Thm
-
-pub fn symmetric_group_id() -> @hol_light_kernel.Thm
-
-pub fn symmetric_group_inv() -> @hol_light_kernel.Thm
-
-pub fn symmetric_group_mul() -> @hol_light_kernel.Thm
-
-pub fn symmetric_group_pow() -> @hol_light_kernel.Thm
-
-pub fn symmetric_group_pow_in() -> @hol_light_kernel.Thm
-
-pub fn symmetric_group_v1() -> @hol_light_kernel.Thm
-
-pub fn three_cycle_in_symmetric() -> @hol_light_kernel.Thm
-
-pub fn transitive_transposition_generates_symmetric() -> @hol_light_kernel.Thm
-
-pub fn transposition_pcycle_generates() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

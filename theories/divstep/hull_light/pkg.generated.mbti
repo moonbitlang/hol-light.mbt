@@ -11,79 +11,7 @@ pub fn choosevar(@hol_light_kernel.Term, @hol_light_kernel.Term, @list.List[@hol
 
 pub fn def(@hol_light_kernel.Term, @hol_light_kernel.Term) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
 
-pub fn divsteps_h0() -> @hol_light_kernel.Thm
-
-pub fn divsteps_h1() -> @hol_light_kernel.Thm
-
-pub fn divsteps_hinit_0_1() -> @hol_light_kernel.Thm
-
-pub fn divsteps_houter() -> @hol_light_kernel.Thm
-
-pub fn divsteps_s() -> @hol_light_kernel.Thm
-
-pub fn divsteps_s_definition() -> @hol_light_kernel.Thm
-
-pub fn divsteps_w() -> @hol_light_kernel.Thm
-
-pub fn endtoend() -> @hol_light_kernel.Thm
-
-pub fn endtoend_16384_simple() -> @hol_light_kernel.Thm
-
-pub fn endtoend_255_simple() -> @hol_light_kernel.Thm
-
-pub fn endtoend_256_simple() -> @hol_light_kernel.Thm
-
-pub fn endtoend_512_simple() -> @hol_light_kernel.Thm
-
-pub fn endtoend_bits_simple() -> @hol_light_kernel.Thm
-
-pub fn endtoend_simple() -> @hol_light_kernel.Thm
-
-pub fn generic_1_p0() -> @hol_light_kernel.Thm
-
-pub fn generic_1_ppos() -> @hol_light_kernel.Thm
-
-pub fn generic_2() -> @hol_light_kernel.Thm
-
-pub fn h1_16_lemma1() -> @hol_light_kernel.Thm
-
-pub fn h1_16_lemma1neg() -> @hol_light_kernel.Thm
-
-pub fn h1_16_lemma2() -> @hol_light_kernel.Thm
-
-pub fn h1_16_lemma2neg() -> @hol_light_kernel.Thm
-
-pub fn h1_16_lemma3() -> @hol_light_kernel.Thm
-
-pub fn h1_16_lemma3neg() -> @hol_light_kernel.Thm
-
-pub fn h1_contains0() -> @hol_light_kernel.Thm
-
-pub fn h1_convex() -> @hol_light_kernel.Thm
-
-pub fn h1_convex_horizontal() -> @hol_light_kernel.Thm
-
-pub fn h1_shrink() -> @hol_light_kernel.Thm
-
-pub fn h1_shrink32() -> @hol_light_kernel.Thm
-
-pub fn ineq_convex() -> @hol_light_kernel.Thm
-
-pub fn init2stable() -> @hol_light_kernel.Thm
-
-pub fn init2stable_simple() -> @hol_light_kernel.Thm
-
 pub fn int_linear(@hol_light_kernel.Term) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
-
-pub fn int_neg_as_minusnum1() -> @hol_light_kernel.Thm
-
-pub fn iteration_sizebound() -> @hol_light_kernel.Thm
-
-pub fn iteration_sizebound_simple() -> @hol_light_kernel.Thm
-
-pub fn iteration_stability() -> @hol_light_kernel.Thm
-
-pub fn latticetheorem() -> @hol_light_kernel.Thm
 
 pub fn load() -> Unit
 
@@ -97,51 +25,13 @@ pub fn num_linear(@hol_light_kernel.Term) -> (((@list.List[(String, @hol_light_k
 
 pub fn real_cancel(@hol_light_kernel.Term) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
 
-pub fn real_le_rdiv() -> @hol_light_kernel.Thm
-
 pub fn real_linear(@hol_light_kernel.Term) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
-
-pub fn real_lt_extra2() -> @hol_light_kernel.Thm
-
-pub fn real_lt_ldiv() -> @hol_light_kernel.Thm
-
-pub fn real_lt_rdiv_one_extra() -> @hol_light_kernel.Thm
 
 pub fn specialize(@list.List[@hol_light_kernel.Term], @hol_light_kernel.Thm) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
 
-pub fn spow_bound() -> @hol_light_kernel.Thm
-
-pub fn theorem0() -> @hol_light_kernel.Thm
-
-pub fn theorem1() -> @hol_light_kernel.Thm
-
-pub fn theorem3() -> @hol_light_kernel.Thm
-
-pub fn theorem5() -> @hol_light_kernel.Thm
-
-pub fn theorem_1() -> @hol_light_kernel.Thm
-
-pub fn theorem_2() -> @hol_light_kernel.Thm
-
-pub fn theorem_3scale() -> @hol_light_kernel.Thm
-
-pub fn theorem_4scale() -> @hol_light_kernel.Thm
-
-pub fn theoremouter() -> @hol_light_kernel.Thm
-
-pub fn theoremouter_simple() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 pub fn twocases(@hol_light_kernel.Term, @list.List[@hol_light_kernel.Thm]) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
-
-pub fn unscale_3() -> @hol_light_kernel.Thm
-
-pub fn unscale_4() -> @hol_light_kernel.Thm
-
-pub fn upow_bound() -> @hol_light_kernel.Thm
-
-pub fn w_transition0() -> @hol_light_kernel.Thm
-
-pub fn w_transition1() -> @hol_light_kernel.Thm
 
 // Errors
 

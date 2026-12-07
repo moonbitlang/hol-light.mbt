@@ -4,6 +4,12 @@
 let thm_store : @theory.Store = @theory.store("Rqe/basic")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// dest_beq
 fn step_1() -> Unit raise {
   let t1 = @term_syntax.parse_term("(op_eq : (Bool, Bool) -> Bool)")
@@ -62,12 +68,6 @@ fn step_5() -> Unit raise {
 }
 
 ///|
-/// `NEQ`
-pub fn neq() -> @kernel.Thm {
-  thm_store.get("NEQ")
-}
-
-///|
 /// nqt
 fn step_6() -> Unit raise {
   nqt_c.set(@term_syntax.parse_term("(op_lt_gt : (A, A) -> Bool)"))
@@ -103,21 +103,9 @@ fn step_7() -> Unit raise {
 }
 
 ///|
-/// `IMP_AND_THM`
-pub fn imp_and_thm() -> @kernel.Thm {
-  thm_store.get("IMP_AND_THM")
-}
-
-///|
 /// AND_IMP_THM
 fn step_8() -> Unit raise {
   thm_store.set("AND_IMP_THM", @class.taut(@term_syntax.parse_term("((p : Bool) && (q : Bool) → (r : Bool)) == (p → q → r)")))
-}
-
-///|
-/// `AND_IMP_THM`
-pub fn and_imp_thm() -> @kernel.Thm {
-  thm_store.get("AND_IMP_THM")
 }
 
 ///|

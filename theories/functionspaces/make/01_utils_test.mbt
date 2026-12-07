@@ -29,9 +29,9 @@ test "Functionspaces/utils matches Functionspaces/utils.ml" {
   log.show_theory_trace("Functionspaces/utils")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("EQ_TO_IMP", () => sthm(@utils.eq_to_imp()))
-  log.attempt("EQ_NOT", () => sthm(@utils.eq_not()))
-  log.attempt("LET_DEFS", () => sthm(@utils.let_defs()))
+  log.attempt("EQ_TO_IMP", () => sthm(@utils.thm("EQ_TO_IMP")))
+  log.attempt("EQ_NOT", () => sthm(@utils.thm("EQ_NOT")))
+  log.attempt("LET_DEFS", () => sthm(@utils.thm("LET_DEFS")))
   // END generated theorem list
   let _ = @term_syntax.parse_term
   log.attempt("types", () => {

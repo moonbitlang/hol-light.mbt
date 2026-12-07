@@ -10,7 +10,7 @@ let not_not_conv_c : @lib.Cell[(@kernel.Term) -> @kernel.Thm raise] = @lib.Cell:
 /// NOT_NOT_ELIM, NOT_NOT_CONV
 fn step_1() -> Unit raise {
   let t = @kernel.mk_var("t", @kernel.bool_ty)
-  let not_not2 = @bool.spec_all(@sat_script.not_not())
+  let not_not2 = @bool.spec_all(@sat_script.thm("NOT_NOT"))
   let (not_not_elim, not_not_conv) = (fn(x2 : @kernel.Thm) -> @kernel.Thm raise {
     let th = x2
     @kernel.eq_mp(@kernel.inst_rule(@list.List([(@kernel.rand(@kernel.rand(@kernel.concl(th))), t)]), not_not2), th)
@@ -75,7 +75,7 @@ fn step_2() -> Unit raise {
           Some(v) => v
           None => raise @lib.NotFound
         }
-        (@kernel.eq_mp(instantiate_all_underlying(refute_disj(t)), t17), @sat_common_tools.t_tm(), @bool.truth())
+        (@kernel.eq_mp(instantiate_all_underlying(refute_disj(t)), t17), @sat_common_tools.t_tm(), @bool.thm("TRUTH"))
       }
     }
   })

@@ -23,9 +23,9 @@ test "Tutorial/Linking_external_tools matches Tutorial/Linking_external_tools.ml
   log.capture_stdout()
   // BEGIN generated theorem list
   log.attempt("SIN_N_CLAUSES", () => {
-    sthm(@Linking_external_tools.sin_n_clauses())
+    sthm(@Linking_external_tools.thm("SIN_N_CLAUSES"))
   })
-  log.attempt("FCT1_WEAK", () => sthm(@Linking_external_tools.fct1_weak()))
+  log.attempt("FCT1_WEAK", () => sthm(@Linking_external_tools.thm("FCT1_WEAK")))
   // END generated theorem list
   let tm = @term_syntax.parse_term
   log.attempt("types", () => {

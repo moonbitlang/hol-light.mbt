@@ -82,7 +82,7 @@ test "impconv matches impconv.ml" {
     st(
       "imp_rewrite_eq",
       goal("!((p : Bool) && (q : Bool)) → !p || !q"),
-      @impconv.imp_rewrite_tac(ths([@class.de_morgan_thm()])),
+      @impconv.imp_rewrite_tac(ths([@class.thm("DE_MORGAN_THM")])),
     )
     st(
       "imp_rewrite_unchanged",

@@ -8,65 +8,9 @@ import {
 // Values
 pub fn characterise(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn cl_induct() -> @hol_light_kernel.Thm
-
-pub fn cl_recursion() -> @hol_light_kernel.Thm
-
-pub fn confluent() -> @hol_light_kernel.Thm
-
-pub fn confluent_diamond_rtc() -> @hol_light_kernel.Thm
-
-pub fn confluent_redn() -> @hol_light_kernel.Thm
-
-pub fn kx_predn() -> @hol_light_kernel.Thm
-
-pub fn kxy_predn() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
-pub fn predn_cases() -> @hol_light_kernel.Thm
-
-pub fn predn_diamond() -> @hol_light_kernel.Thm
-
-pub fn predn_diamond_lemma() -> @hol_light_kernel.Thm
-
-pub fn predn_ind() -> @hol_light_kernel.Thm
-
-pub fn predn_rtcredn() -> @hol_light_kernel.Thm
-
-pub fn predn_rules() -> @hol_light_kernel.Thm
-
-pub fn redn_cases() -> @hol_light_kernel.Thm
-
-pub fn redn_ind() -> @hol_light_kernel.Thm
-
-pub fn redn_rules() -> @hol_light_kernel.Thm
-
-pub fn rtcpredn() -> @hol_light_kernel.Thm
-
-pub fn rtcpredn_eq_rtcredn() -> @hol_light_kernel.Thm
-
-pub fn rtcpredn_ind() -> @hol_light_kernel.Thm
-
-pub fn rtcpredn_rtcredn() -> @hol_light_kernel.Thm
-
-pub fn rtcpredn_rules() -> @hol_light_kernel.Thm
-
-pub fn rtcredn() -> @hol_light_kernel.Thm
-
-pub fn rtcredn_ap_monotonic() -> @hol_light_kernel.Thm
-
-pub fn rtcredn_ind() -> @hol_light_kernel.Thm
-
-pub fn rtcredn_rtcpredn() -> @hol_light_kernel.Thm
-
-pub fn rtcredn_rules() -> @hol_light_kernel.Thm
-
-pub fn sx_predn() -> @hol_light_kernel.Thm
-
-pub fn sxy_predn() -> @hol_light_kernel.Thm
-
-pub fn sxyz_predn() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

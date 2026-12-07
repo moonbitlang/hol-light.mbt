@@ -4,6 +4,12 @@
 let thm_store : @theory.Store = @theory.store("Library/agm")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// Library/agm.ml:7
 fn step_1() -> Unit raise {
   @realax.prioritize_real(())
@@ -28,21 +34,15 @@ fn step_2() -> Unit raise {
 }
 
 ///|
-/// `FORALL_2`
-pub fn forall_2() -> @kernel.Thm {
-  thm_store.get("FORALL_2")
-}
-
-///|
 /// NUMSEG_2
 fn step_3() -> Unit raise {
   let t2 = @tactics.then_tac(
     @simp.rewrite_tac(
       @list.List([
-        @sets.extension(),
-        @sets.in_insert(),
-        @sets.not_in_empty(),
-        @iterate.in_numseg(),
+        @sets.thm("EXTENSION"),
+        @sets.thm("IN_INSERT"),
+        @sets.thm("NOT_IN_EMPTY"),
+        @iterate.thm("IN_NUMSEG"),
       ]),
     ),
     @int.arith_tac,
@@ -51,17 +51,11 @@ fn step_3() -> Unit raise {
 }
 
 ///|
-/// `NUMSEG_2`
-pub fn numseg_2() -> @kernel.Thm {
-  thm_store.get("NUMSEG_2")
-}
-
-///|
 /// AGM_2
 fn step_4() -> Unit raise {
   let t3 = @simp.rewrite_tac(
     @list.List([
-      @realarith.real_le_square(),
+      @realarith.thm("REAL_LE_SQUARE"),
       @calc_rat.real_arith(
         @term_syntax.parse_term("((x : Real) * (y : Real) <= pow((x + y) / real_of_num(2), 2)) == (real_of_num(0) <= (x - y) * (x - y))"),
       ),
@@ -76,19 +70,13 @@ fn step_4() -> Unit raise {
 }
 
 ///|
-/// `AGM_2`
-pub fn agm_2() -> @kernel.Thm {
-  thm_store.get("AGM_2")
-}
-
-///|
 /// SUM_SPLIT_2
 fn step_5() -> Unit raise {
   let t4 = @simp.simp_tac(
     @list.List([
-      @arith.mult_2(),
+      @arith.thm("MULT_2"),
       @int.arith_rule(@term_syntax.parse_term("1 <= (n : Num) + 1")),
-      @iterate.sum_add_split(),
+      @iterate.thm("SUM_ADD_SPLIT"),
     ]),
   )
   thm_store.set("SUM_SPLIT_2",
@@ -100,19 +88,13 @@ fn step_5() -> Unit raise {
 }
 
 ///|
-/// `SUM_SPLIT_2`
-pub fn sum_split_2() -> @kernel.Thm {
-  thm_store.get("SUM_SPLIT_2")
-}
-
-///|
 /// PRODUCT_SPLIT_2
 fn step_6() -> Unit raise {
   let t5 = @simp.simp_tac(
     @list.List([
-      @arith.mult_2(),
+      @arith.thm("MULT_2"),
       @int.arith_rule(@term_syntax.parse_term("1 <= (n : Num) + 1")),
-      @products.product_add_split(),
+      @products.thm("PRODUCT_ADD_SPLIT"),
     ]),
   )
   thm_store.set("PRODUCT_SPLIT_2",
@@ -121,12 +103,6 @@ fn step_6() -> Unit raise {
       t5,
     ),
   )
-}
-
-///|
-/// `PRODUCT_SPLIT_2`
-pub fn product_split_2() -> @kernel.Thm {
-  thm_store.get("PRODUCT_SPLIT_2")
 }
 
 ///|
@@ -142,7 +118,7 @@ fn step_7() -> Unit raise {
     ]),
   )
   let t26 = @simp.simp_tac(
-    @list.List([@arith.odd_exists(), @theorems.left_imp_exists_thm()]),
+    @list.List([@arith.thm("ODD_EXISTS"), @theorems.thm("LEFT_IMP_EXISTS_THM")]),
   )
   let t23 = @simp.gen_rewrite_rule(
     fn(
@@ -150,7 +126,7 @@ fn step_7() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x22
     },
-    @list.List([@arith.not_even()]),
+    @list.List([@arith.thm("NOT_EVEN")]),
   )
   let t25 = @tactics.first_x_assum(fn(
     x24 : @kernel.Thm,
@@ -229,7 +205,7 @@ fn step_7() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x14
     },
-    @list.List([@arith.even_exists()]),
+    @list.List([@arith.thm("EVEN_EXISTS")]),
   )
   let t18 = @list.List([
     @tactics.then_tac(
@@ -319,7 +295,7 @@ fn step_7() -> Unit raise {
     @tactics.strip_assume_tac,
   )
   let t7 = @tactics.x_gen_tac(@term_syntax.parse_term("(n : Num)"))
-  let t6 = @tactics.match_mp_tac(@arith.num_wf())
+  let t6 = @tactics.match_mp_tac(@arith.thm("num_WF"))
   let t29 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -360,26 +336,20 @@ fn step_7() -> Unit raise {
 }
 
 ///|
-/// `CAUCHY_INDUCT`
-pub fn cauchy_induct() -> @kernel.Thm {
-  thm_store.get("CAUCHY_INDUCT")
-}
-
-///|
 /// AGM
 fn step_8() -> Unit raise {
   let t141 = @simp.rewrite_tac(
     @list.List([
       @int.arith_rule(@term_syntax.parse_term("1 <= SUC((n : Num))")),
-      @calc_int.real_mul_rzero(),
-      @realax.real_le_refl(),
+      @calc_int.thm("REAL_MUL_RZERO"),
+      @realax.thm("REAL_LE_REFL"),
     ]),
   )
   let t140 = @simp.asm_rewrite_tac(
     @list.List([
-      @realax.real_pow(),
-      @calc_int.real_mul_lzero(),
-      @products.product_clauses_numseg(),
+      @realax.thm("real_pow"),
+      @calc_int.thm("REAL_MUL_LZERO"),
+      @products.thm("PRODUCT_CLAUSES_NUMSEG"),
     ]),
   )
   let t139 = @tactics.disch_then(
@@ -439,7 +409,7 @@ fn step_8() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x131
     },
-    @list.List([@arith.le_exists()]),
+    @list.List([@arith.thm("LE_EXISTS")]),
   )
   let t134 = @tactics.first_x_assum(fn(
     x133 : @kernel.Thm,
@@ -509,7 +479,7 @@ fn step_8() -> Unit raise {
       }
     })(t132(x133))
   })
-  let t127 = @simp.asm_rewrite_tac(@list.List([@arith.le_refl()]))
+  let t127 = @simp.asm_rewrite_tac(@list.List([@arith.thm("LE_REFL")]))
   let t123 = @term_syntax.parse_term("(n : Num)")
   let t126 = @tactics.disch_then(fn(
     x125 : @kernel.Thm,
@@ -585,7 +555,7 @@ fn step_8() -> Unit raise {
   let t118 = @tactics.mp_tac(
     @bool.specl(
       @list.List([@term_syntax.parse_term("(a : (Num) -> Real)"), t117, t116]),
-      @iterate.sum_pos_eq_0_numseg(),
+      @iterate.thm("SUM_POS_EQ_0_NUMSEG"),
     ),
   )
   let t115 = @tactics.disch_then(fn(
@@ -616,25 +586,25 @@ fn step_8() -> Unit raise {
   )
   let t112 = @simp.rewrite_tac(
     @list.List([
-      @realax.real_div(),
-      @realarith.real_entire(),
-      @real.real_inv_eq_0(),
-      @realax.real_of_num_eq(),
+      @realax.thm("real_div"),
+      @realarith.thm("REAL_ENTIRE"),
+      @real.thm("REAL_INV_EQ_0"),
+      @realax.thm("REAL_OF_NUM_EQ"),
     ]),
   )
   let t111 = @simp.expand_tac("A")
   let t109 = @simp.asm_simp_tac(
     @list.List([
-      @iterate.sum_pos_le(),
-      @iterate.finite_numseg(),
-      @iterate.in_numseg(),
+      @iterate.thm("SUM_POS_LE"),
+      @iterate.thm("FINITE_NUMSEG"),
+      @iterate.thm("IN_NUMSEG"),
     ]),
   )
-  let t108 = @simp.rewrite_tac(@list.List([@realarith.real_pos()]))
-  let t107 = @tactics.match_mp_tac(@real.real_le_div())
+  let t108 = @simp.rewrite_tac(@list.List([@realarith.thm("REAL_POS")]))
+  let t107 = @tactics.match_mp_tac(@real.thm("REAL_LE_DIV"))
   let t106 = @simp.expand_tac("A")
-  let t105 = @simp.rewrite_tac(@list.List([@realarith.real_not_lt()]))
-  let t104 = @equal.gsym(@realarith.real_not_lt())
+  let t105 = @simp.rewrite_tac(@list.List([@realarith.thm("REAL_NOT_LT")]))
+  let t104 = @equal.gsym(@realarith.thm("REAL_NOT_LT"))
   let t110 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(
@@ -642,7 +612,7 @@ fn step_8() -> Unit raise {
           @tactics.then_tac(
             @tactics.then_tac(
               @simp.asm_rewrite_tac(
-                @list.List([@equal.gsym(@realax.real_le_antisym()), t104]),
+                @list.List([@equal.gsym(@realax.thm("REAL_LE_ANTISYM")), t104]),
               ),
               t105,
             ),
@@ -702,23 +672,23 @@ fn step_8() -> Unit raise {
       s101(x102)
     }
   })
-  let t99 = @simp.asm_simp_tac(@list.List([@real.real_le_lmul_eq()]))
+  let t99 = @simp.asm_simp_tac(@list.List([@real.thm("REAL_LE_LMUL_EQ")]))
   let t98 = @class.asm_cases_tac(@term_syntax.parse_term("real_of_num(0) < (A : Real)"))
-  let t97 = @simp.asm_rewrite_tac(@list.List([@realax.real_pow()]))
-  let t96 = @simp.once_rewrite_tac(@list.List([@realax.real_mul_sym()]))
+  let t97 = @simp.asm_rewrite_tac(@list.List([@realax.thm("real_pow")]))
+  let t96 = @simp.once_rewrite_tac(@list.List([@realax.thm("REAL_MUL_SYM")]))
   let t94 = @calc_rat.real_field(
     @term_syntax.parse_term("real_of_num(1) <= real_of_num((n : Num)) → ((s : Real) + s / real_of_num(n)) / (real_of_num(n) + real_of_num(1)) == s / real_of_num(n)"),
   )
   let t95 = @simp.simp_tac(
     @list.List([
-      @realax.real_of_num_le(),
+      @realax.thm("REAL_OF_NUM_LE"),
       @kernel.assume_rule(@term_syntax.parse_term("1 <= (n : Num)")),
       t94,
     ]),
   )
   let t93 = @simp.expand_tac("A")
   let t92 = @simp.rewrite_tac(
-    @list.List([@equal.gsym(@real.real_of_num_suc())]),
+    @list.List([@equal.gsym(@real.thm("REAL_OF_NUM_SUC"))]),
   )
   let t91 = @simp.simp_tac(
     @list.List([
@@ -727,21 +697,21 @@ fn step_8() -> Unit raise {
   )
   let t90 = @simp.simp_tac(
     @list.List([
-      @equal.gsym(@arith.add1()),
-      @products.product_clauses_numseg(),
-      @iterate.sum_clauses_numseg(),
+      @equal.gsym(@arith.thm("ADD1")),
+      @products.thm("PRODUCT_CLAUSES_NUMSEG"),
+      @iterate.thm("SUM_CLAUSES_NUMSEG"),
     ]),
   )
   let t89 = @simp.abbrev_tac(@term_syntax.parse_term("(A : Real) == sum(op_dot_dot(1, (n : Num)), (a : (Num) -> Real)) / real_of_num(n)"))
   let t87 = @simp.asm_simp_tac(
     @list.List([
-      @iterate.sum_pos_le(),
-      @iterate.finite_numseg(),
-      @iterate.in_numseg(),
+      @iterate.thm("SUM_POS_LE"),
+      @iterate.thm("FINITE_NUMSEG"),
+      @iterate.thm("IN_NUMSEG"),
     ]),
   )
-  let t86 = @simp.rewrite_tac(@list.List([@realarith.real_pos()]))
-  let t85 = @tactics.match_mp_tac(@real.real_le_div())
+  let t86 = @simp.rewrite_tac(@list.List([@realarith.thm("REAL_POS")]))
+  let t85 = @tactics.match_mp_tac(@real.thm("REAL_LE_DIV"))
   let t84 = @simp.asm_simp_tac(@list.List([]))
   let t88 = @list.List([
     @tactics.then_tac(
@@ -1013,14 +983,14 @@ fn step_8() -> Unit raise {
   let t68 = @tactics.first_x_assum(@tactics.match_mp_tac)
   let t67 = @tactics.repeat_tac(@tactics.strip_tac)
   let t66 = @simp.rewrite_tac(
-    @list.List([@iterate.finite_numseg(), @iterate.in_numseg()]),
+    @list.List([@iterate.thm("FINITE_NUMSEG"), @iterate.thm("IN_NUMSEG")]),
   )
-  let t65 = @tactics.match_mp_tac(@iterate.sum_pos_le())
-  let t64 = @simp.rewrite_tac(@list.List([@realarith.real_pos()]))
-  let t63 = @tactics.match_mp_tac(@real.real_le_div())
-  let t62 = @tactics.match_mp_tac(@realax.real_le_mul())
+  let t65 = @tactics.match_mp_tac(@iterate.thm("SUM_POS_LE"))
+  let t64 = @simp.rewrite_tac(@list.List([@realarith.thm("REAL_POS")]))
+  let t63 = @tactics.match_mp_tac(@real.thm("REAL_LE_DIV"))
+  let t62 = @tactics.match_mp_tac(@realax.thm("REAL_LE_MUL"))
   let t61 = @simp.rewrite_tac(
-    @list.List([@equal.gsym(@realax.real_div()), agm_2()]),
+    @list.List([@equal.gsym(@realax.thm("real_div")), thm_store.get("AGM_2")]),
   )
   let t60 = @simp.rewrite_tac(
     @list.List([
@@ -1030,18 +1000,18 @@ fn step_8() -> Unit raise {
     ]),
   )
   let t59 = @simp.rewrite_tac(
-    @list.List([@realax.real_div(), @real.real_inv_mul()]),
+    @list.List([@realax.thm("real_div"), @real.thm("REAL_INV_MUL")]),
   )
   let t58 = @tactics.subst1_tac(
     @calc_rat.real_arith(@term_syntax.parse_term("real_of_num(2) * real_of_num((n : Num)) == real_of_num(n) * real_of_num(2)")),
   )
   let t57 = @simp.rewrite_tac(
-    @list.List([@equal.gsym(@realax.real_of_num_mul())]),
+    @list.List([@equal.gsym(@realax.thm("REAL_OF_NUM_MUL"))]),
   )
-  let t56 = @tactics.match_mp_tac(@real.real_pow_le2())
-  let t54 = @equal.gsym(@real.real_pow_pow())
+  let t56 = @tactics.match_mp_tac(@real.thm("REAL_POW_LE2"))
+  let t54 = @equal.gsym(@real.thm("REAL_POW_POW"))
   let t55 = @simp.rewrite_tac(
-    @list.List([@equal.gsym(@real.real_pow_mul()), t54]),
+    @list.List([@equal.gsym(@real.thm("REAL_POW_MUL")), t54]),
   )
   let t47 = @int.arith_rule(@term_syntax.parse_term("1 <= 2 * (n : Num) → 1 <= n"))
   let t48 = @meson.asm_meson_tac(
@@ -1054,14 +1024,14 @@ fn step_8() -> Unit raise {
   )
   let t46 = @tactics.first_x_assum(@tactics.match_mp_tac)
   let t45 = @simp.rewrite_tac(
-    @list.List([@products.product_offset(), @iterate.sum_offset()]),
+    @list.List([@products.thm("PRODUCT_OFFSET"), @iterate.thm("SUM_OFFSET")]),
   )
-  let t44 = @simp.rewrite_tac(@list.List([@arith.mult_2()]))
+  let t44 = @simp.rewrite_tac(@list.List([@arith.thm("MULT_2")]))
   let t49 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.then_tac(
-          @simp.once_rewrite_tac(@list.List([@arith.add_sym()])),
+          @simp.once_rewrite_tac(@list.List([@arith.thm("ADD_SYM")])),
           t44,
         ),
         t45,
@@ -1074,10 +1044,10 @@ fn step_8() -> Unit raise {
     @list.List([@int.arith_rule(@term_syntax.parse_term("(n : Num) + 1 <= (i : Num) → 1 <= i"))]),
   )
   let t42 = @simp.rewrite_tac(
-    @list.List([@iterate.finite_numseg(), @iterate.in_numseg()]),
+    @list.List([@iterate.thm("FINITE_NUMSEG"), @iterate.thm("IN_NUMSEG")]),
   )
   let t50 = @tactics.then_tac(
-    @tactics.then_tac(@tactics.match_mp_tac(@products.product_pos_le()), t42),
+    @tactics.then_tac(@tactics.match_mp_tac(@products.thm("PRODUCT_POS_LE")), t42),
     t43,
   )
   let t40 = @int.arith_rule(@term_syntax.parse_term("1 <= 2 * (n : Num) → 1 <= n"))
@@ -1095,11 +1065,11 @@ fn step_8() -> Unit raise {
     @list.List([@int.arith_rule(@term_syntax.parse_term("(i : Num) <= (n : Num) → i <= 2 * n"))]),
   )
   let t38 = @simp.rewrite_tac(
-    @list.List([@iterate.finite_numseg(), @iterate.in_numseg()]),
+    @list.List([@iterate.thm("FINITE_NUMSEG"), @iterate.thm("IN_NUMSEG")]),
   )
   let t52 = @list.List([
     @tactics.then_tac(
-      @tactics.then_tac(@tactics.match_mp_tac(@products.product_pos_le()), t38),
+      @tactics.then_tac(@tactics.match_mp_tac(@products.thm("PRODUCT_POS_LE")), t38),
       t39,
     ),
     t51,
@@ -1109,7 +1079,7 @@ fn step_8() -> Unit raise {
   let t37 = @tactics.repeat_tac(@tactics.conj_tac)
   let t53 = @list.List([
     @tactics.thenl(
-      @tactics.then_tac(@tactics.match_mp_tac(@real.real_le_mul2()), t37),
+      @tactics.then_tac(@tactics.match_mp_tac(@real.thm("REAL_LE_MUL2")), t37),
       t52,
     ),
     @tactics.all_tac,
@@ -1117,8 +1087,8 @@ fn step_8() -> Unit raise {
   let t36 = @tactics.exists_tac(
     @term_syntax.parse_term("pow(sum(op_dot_dot(1, (n : Num)), (a : (Num) -> Real)) / real_of_num(n), n) * pow(sum(op_dot_dot(n + 1, 2 * n), a) / real_of_num(n), n)"),
   )
-  let t35 = @tactics.match_mp_tac(@realax.real_le_trans())
-  let t34 = @simp.rewrite_tac(@list.List([sum_split_2(), product_split_2()]))
+  let t35 = @tactics.match_mp_tac(@realax.thm("REAL_LE_TRANS"))
+  let t34 = @simp.rewrite_tac(@list.List([thm_store.get("SUM_SPLIT_2"), thm_store.get("PRODUCT_SPLIT_2")]))
   let t33 = @tactics.x_gen_tac(@term_syntax.parse_term("(a : (Num) -> Real)"))
   let t143 = @tactics.then_tac(
     @tactics.then_tac(
@@ -1198,23 +1168,23 @@ fn step_8() -> Unit raise {
     ),
     @int.arith_tac,
   )
-  let t32 = @simp.rewrite_tac(@list.List([agm_2()]))
+  let t32 = @simp.rewrite_tac(@list.List([thm_store.get("AGM_2")]))
   let t31 = @simp.simp_tac(
     @list.List([
-      @iterate.sum_clauses(),
-      @iterate.product_clauses(),
-      @sets.finite_rules(),
-      @sets.in_insert(),
-      @sets.not_in_empty(),
-      @calc_num.arith(),
-      @realarith.real_mul_rid(),
-      @calc_int.real_add_rid(),
+      @iterate.thm("SUM_CLAUSES"),
+      @iterate.thm("PRODUCT_CLAUSES"),
+      @sets.thm("FINITE_RULES"),
+      @sets.thm("IN_INSERT"),
+      @sets.thm("NOT_IN_EMPTY"),
+      @calc_num.thm("ARITH"),
+      @realarith.thm("REAL_MUL_RID"),
+      @calc_int.thm("REAL_ADD_RID"),
     ]),
   )
   let t144 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(
-        @simp.rewrite_tac(@list.List([forall_2(), numseg_2()])),
+        @simp.rewrite_tac(@list.List([thm_store.get("FORALL_2"), thm_store.get("NUMSEG_2")])),
         t31,
       ),
       t32,
@@ -1224,7 +1194,7 @@ fn step_8() -> Unit raise {
   ])
   let t30 = @tactics.repeat_tac(@tactics.conj_tac)
   let t145 = @tactics.thenl(
-    @tactics.then_tac(@tactics.match_mp_tac(cauchy_induct()), t30),
+    @tactics.then_tac(@tactics.match_mp_tac(thm_store.get("CAUCHY_INDUCT")), t30),
     t144,
   )
   thm_store.set("AGM",
@@ -1233,12 +1203,6 @@ fn step_8() -> Unit raise {
       t145,
     ),
   )
-}
-
-///|
-/// `AGM`
-pub fn agm() -> @kernel.Thm {
-  thm_store.get("AGM")
 }
 
 ///|

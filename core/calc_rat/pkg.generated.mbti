@@ -11,19 +11,7 @@ import {
 // Values
 pub fn asm_real_arith_tac((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
 
-pub fn decimal() -> @hol_light_kernel.Thm
-
 pub fn gen_real_arith((((@list.List[@hol_light_kernel.Thm], @list.List[@hol_light_kernel.Thm], @list.List[@hol_light_kernel.Thm])) -> ((@realarith.Positivstellensatz) -> @hol_light_kernel.Thm raise) raise) -> (((@list.List[@hol_light_kernel.Thm], @list.List[@hol_light_kernel.Thm], @list.List[@hol_light_kernel.Thm])) -> @hol_light_kernel.Thm raise) raise) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
-
-pub fn rat_lemma1() -> @hol_light_kernel.Thm
-
-pub fn rat_lemma2() -> @hol_light_kernel.Thm
-
-pub fn rat_lemma3() -> @hol_light_kernel.Thm
-
-pub fn rat_lemma4() -> @hol_light_kernel.Thm
-
-pub fn rat_lemma5() -> @hol_light_kernel.Thm
 
 pub fn real_arith(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
@@ -31,19 +19,11 @@ pub fn real_arith_tac((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_k
 
 pub fn real_field(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn real_grow_shrink() -> @hol_light_kernel.Thm
-
 pub fn real_ideal_cofactors(@list.List[@hol_light_kernel.Term]) -> (@hol_light_kernel.Term) -> @list.List[@hol_light_kernel.Term] raise
 
 pub fn real_ideal_conv(@list.List[@hol_light_kernel.Term]) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
 
 pub fn real_int_rat_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn real_le_trans_le() -> @hol_light_kernel.Thm
-
-pub fn real_le_trans_lt() -> @hol_light_kernel.Thm
-
-pub fn real_le_trans_lte() -> @hol_light_kernel.Thm
 
 pub fn real_poly_add_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
@@ -103,19 +83,7 @@ pub fn real_rat_sub_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
 pub fn real_ring(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn real_shrink_eq() -> @hol_light_kernel.Thm
-
-pub fn real_shrink_galois() -> @hol_light_kernel.Thm
-
-pub fn real_shrink_grow() -> @hol_light_kernel.Thm
-
-pub fn real_shrink_grow_eq() -> @hol_light_kernel.Thm
-
-pub fn real_shrink_le() -> @hol_light_kernel.Thm
-
-pub fn real_shrink_lt() -> @hol_light_kernel.Thm
-
-pub fn real_shrink_range() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

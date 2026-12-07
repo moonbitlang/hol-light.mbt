@@ -4,6 +4,12 @@
 let thm_store : @theory.Store = @theory.store("wf")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// wf.ml:16
 fn step_1() -> Unit {
   @printer.parse_as_infix("<<", (12L, "right"))
@@ -20,28 +26,16 @@ fn step_2() -> Unit raise {
 }
 
 ///|
-/// `WF`
-pub fn wf() -> @kernel.Thm {
-  thm_store.get("WF")
-}
-
-///|
 /// WF_EQ
 fn step_3() -> Unit raise {
   let t1 = @meson.meson_tac(@list.List([]))
-  let t2 = @tactics.then_tac(@simp.rewrite_tac(@list.List([wf()])), t1)
+  let t2 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("WF")])), t1)
   thm_store.set("WF_EQ",
     @tactics.prove(
       @term_syntax.parse_term("WF((op_lt_lt : (A, A) -> Bool)) == (∀ P : (A) -> Bool, (∃ x : A, P(x)) == (∃ x : A, P(x) && (∀ y : A, op_lt_lt(y, x) → !P(y))))"),
       t2,
     ),
   )
-}
-
-///|
-/// `WF_EQ`
-pub fn wf_eq() -> @kernel.Thm {
-  thm_store.get("WF_EQ")
 }
 
 ///|
@@ -124,7 +118,7 @@ fn step_4() -> Unit raise {
         @tactics.then_tac(
           @tactics.then_tac(
             @tactics.then_tac(
-              @simp.rewrite_tac(@list.List([wf()])),
+              @simp.rewrite_tac(@list.List([thm_store.get("WF")])),
               @tactics.eq_tac,
             ),
             @tactics.disch_tac,
@@ -143,12 +137,6 @@ fn step_4() -> Unit raise {
       t12,
     ),
   )
-}
-
-///|
-/// `WF_IND`
-pub fn wf_ind() -> @kernel.Thm {
-  thm_store.get("WF_IND")
 }
 
 ///|
@@ -196,14 +184,14 @@ fn step_5() -> Unit raise {
   let t34 = @tactics.exists_tac(@term_syntax.parse_term("(s : (Num) -> A)"))
   let t32 = @term_syntax.parse_term("(s : (Num) -> A)(0) == (a : A) && (∀ n : Num, s(SUC(n)) == (f : (A) -> A)(s(n)))")
   let t33 = @tactics.choose_tac(
-    @recursion.prove_recursive_functions_exist(@nums.num_recursion())(t32),
+    @recursion.prove_recursive_functions_exist(@nums.thm("num_RECURSION"))(t32),
   )
   let t31 = @tactics.disch_then(
     @tactics.x_choose_then(@term_syntax.parse_term("(f : (A) -> A)"))(
       @tactics.strip_assume_tac,
     ),
   )
-  let t29 = @simp.rewrite_tac(@list.List([@class.skolem_thm()]))
+  let t29 = @simp.rewrite_tac(@list.List([@class.thm("SKOLEM_THM")]))
   let t30 = @list.List([@meson.asm_meson_tac(@list.List([])), t29])
   let t28 = @tactics.subgoal_then(
     @term_syntax.parse_term("∀ x : A, ∃ y : A, (P : (A) -> Bool)(x) → P(y) && (op_lt_lt : (A, A) -> Bool)(y, x)"),
@@ -306,7 +294,7 @@ fn step_5() -> Unit raise {
       },
     ),
   )
-  let t17 = @simp.rewrite_rule(@list.List([@class.not_imp()]))
+  let t17 = @simp.rewrite_rule(@list.List([@class.thm("NOT_IMP")]))
   let t44 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(
@@ -440,9 +428,9 @@ fn step_5() -> Unit raise {
       @tactics.then_tac(
         @simp.rewrite_tac(
           @list.List([
-            wf(),
+            thm_store.get("WF"),
             @class.taut(@term_syntax.parse_term("((a : Bool) == !(b : Bool)) == (!a == b)")),
-            @class.not_forall_thm(),
+            @class.thm("NOT_FORALL_THM"),
           ]),
         ),
         @tactics.eq_tac,
@@ -460,20 +448,14 @@ fn step_5() -> Unit raise {
 }
 
 ///|
-/// `WF_DCHAIN`
-pub fn wf_dchain() -> @kernel.Thm {
-  thm_store.get("WF_DCHAIN")
-}
-
-///|
 /// WF_DHAIN_TRANSITIVE
 fn step_6() -> Unit raise {
   let t51 = @meson.asm_meson_tac(@list.List([]))
-  let t50 = @tactics.match_mp_tac(@arith.transitive_stepwise_lt())
-  let t49 = @simp.simp_tac(@list.List([@arith.lt()]))
+  let t50 = @tactics.match_mp_tac(@arith.thm("TRANSITIVE_STEPWISE_LT"))
+  let t49 = @simp.simp_tac(@list.List([@arith.thm("LT")]))
   let t48 = @tactics.x_gen_tac(@term_syntax.parse_term("(s : (Num) -> A)"))
-  let t47 = @tactics.match_mp_tac(@theorems.mono_exists())
-  let t46 = @simp.rewrite_tac(@list.List([wf_dchain()]))
+  let t47 = @tactics.match_mp_tac(@theorems.thm("MONO_EXISTS"))
+  let t46 = @simp.rewrite_tac(@list.List([thm_store.get("WF_DCHAIN")]))
   let t52 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -508,12 +490,6 @@ fn step_6() -> Unit raise {
       t52,
     ),
   )
-}
-
-///|
-/// `WF_DHAIN_TRANSITIVE`
-pub fn wf_dhain_transitive() -> @kernel.Thm {
-  thm_store.get("WF_DHAIN_TRANSITIVE")
 }
 
 ///|
@@ -569,14 +545,14 @@ fn step_7() -> Unit raise {
     }),
   )
   let t55 = @tactics.first_assum(@tactics.match_mp_tac)
-  let t54 = @simp.rewrite_tac(@list.List([@class.fun_eq_thm()]))
+  let t54 = @simp.rewrite_tac(@list.List([@class.thm("FUN_EQ_THM")]))
   let t53 = @tactics.repeat_tac(@tactics.strip_tac)
   let t61 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.then_tac(
           @tactics.then_tac(
-            @tactics.then_tac(@simp.rewrite_tac(@list.List([wf_ind()])), t53),
+            @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("WF_IND")])), t53),
             t54,
           ),
           t55,
@@ -596,16 +572,10 @@ fn step_7() -> Unit raise {
 }
 
 ///|
-/// `WF_UREC`
-pub fn wf_urec() -> @kernel.Thm {
-  thm_store.get("WF_UREC")
-}
-
-///|
 /// WF_UREC_WF
 fn step_8() -> Unit raise {
   let t90 = @meson.asm_meson_tac(@list.List([]))
-  let t89 = @simp.rewrite_tac(@list.List([@class.fun_eq_thm()]))
+  let t89 = @simp.rewrite_tac(@list.List([@class.thm("FUN_EQ_THM")]))
   let t85 = @term_syntax.parse_term("(x : A) => true")
   let t86 = @list.List([@term_syntax.parse_term("(P : (A) -> Bool)"), t85])
   let t91 = @tactics.then_tac(
@@ -760,7 +730,7 @@ fn step_8() -> Unit raise {
           @tactics.then_tac(
             @tactics.then_tac(
               @tactics.then_tac(
-                @simp.rewrite_tac(@list.List([wf_ind()])),
+                @simp.rewrite_tac(@list.List([thm_store.get("WF_IND")])),
                 @tactics.disch_tac,
               ),
               @tactics.gen_tac,
@@ -1014,12 +984,6 @@ fn step_8() -> Unit raise {
 }
 
 ///|
-/// `WF_UREC_WF`
-pub fn wf_urec_wf() -> @kernel.Thm {
-  thm_store.get("WF_UREC_WF")
-}
-
-///|
 /// WF_REC_INVARIANT
 fn step_9() -> Unit raise {
   let lemma = @ind_defs.prove_inductive_relations_exist(
@@ -1145,7 +1109,7 @@ fn step_9() -> Unit raise {
             @tactics.then_tac(
               @tactics.then_tac(
                 @tactics.then_tac(
-                  @simp.rewrite_tac(@list.List([wf_ind()])),
+                  @simp.rewrite_tac(@list.List([thm_store.get("WF_IND")])),
                   t94,
                 ),
                 t95,
@@ -1171,17 +1135,11 @@ fn step_9() -> Unit raise {
 }
 
 ///|
-/// `WF_REC_INVARIANT`
-pub fn wf_rec_invariant() -> @kernel.Thm {
-  thm_store.get("WF_REC_INVARIANT")
-}
-
-///|
 /// WF_REC
 fn step_10() -> Unit raise {
   let t117 = @simp.asm_rewrite_tac(@list.List([]))
   let t116 = @tactics.exists_tac(@term_syntax.parse_term("(x : A) => (y : B) => true"))
-  let t113 = @drule.match_mp(wf_rec_invariant())
+  let t113 = @drule.match_mp(thm_store.get("WF_REC_INVARIANT"))
   let t115 = @tactics.first_x_assum(fn(
     x114 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -1221,12 +1179,6 @@ fn step_10() -> Unit raise {
 }
 
 ///|
-/// `WF_REC`
-pub fn wf_rec() -> @kernel.Thm {
-  thm_store.get("WF_REC")
-}
-
-///|
 /// WF_REC_WF
 fn step_11() -> Unit raise {
   let t177 = @meson.asm_meson_tac(@list.List([]))
@@ -1236,14 +1188,14 @@ fn step_11() -> Unit raise {
       @tactics.mp_tac(
         @bool.spec(
           @term_syntax.parse_term("(n : Num) => ∃ i : Num, n == (f : (A) -> Num)((x : (Num) -> A)(i))"),
-          @arith.num_wop(),
+          @arith.thm("num_WOP"),
         ),
       ),
       t176,
     ),
     t177,
   )
-  let t175 = @simp.rewrite_tac(@list.List([@arith.lt()]))
+  let t175 = @simp.rewrite_tac(@list.List([@arith.thm("LT")]))
   let t174 = @tactics.first_assum(fn(
     x169 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -1624,7 +1576,7 @@ fn step_11() -> Unit raise {
     ),
     @tactics.all_tac,
   ])
-  let t135 = @simp.rewrite_tac(@list.List([@class.not_imp()]))
+  let t135 = @simp.rewrite_tac(@list.List([@class.thm("NOT_IMP")]))
   let t131 = @term_syntax.parse_term("(f : (A) -> Num) => (y : A) => if (∃ p : Num, y == (x : (Num) -> A)(p)) { SUC(f(x(select((m : Num) => (op_lt_lt : (A, A) -> Bool)(x(m), y))))) } else { 0 }")
   let t134 = @tactics.first_assum(fn(
     x133 : @kernel.Thm,
@@ -1770,7 +1722,7 @@ fn step_11() -> Unit raise {
                           @tactics.then_tac(
                             @tactics.then_tac(
                               @tactics.disch_tac,
-                              @simp.rewrite_tac(@list.List([wf_dchain()])),
+                              @simp.rewrite_tac(@list.List([thm_store.get("WF_DCHAIN")])),
                             ),
                             t121,
                           ),
@@ -1807,27 +1759,15 @@ fn step_11() -> Unit raise {
 }
 
 ///|
-/// `WF_REC_WF`
-pub fn wf_rec_wf() -> @kernel.Thm {
-  thm_store.get("WF_REC_WF")
-}
-
-///|
 /// WF_EREC
 fn step_12() -> Unit raise {
-  let t181 = @meson.meson_tac(@list.List([wf_rec(), wf_urec()]))
+  let t181 = @meson.meson_tac(@list.List([thm_store.get("WF_REC"), thm_store.get("WF_UREC")]))
   thm_store.set("WF_EREC",
     @tactics.prove(
       @term_syntax.parse_term("WF((op_lt_lt : (A, A) -> Bool)) → (∀ H : ((A) -> B, A) -> B, (∀ f : (A) -> B, ∀ g : (A) -> B, ∀ x : A, (∀ z : A, op_lt_lt(z, x) → f(z) == g(z)) → H(f, x) == H(g, x)) → existsunique((f : (A) -> B) => ∀ x : A, f(x) == H(f, x)))"),
       t181,
     ),
   )
-}
-
-///|
-/// `WF_EREC`
-pub fn wf_erec() -> @kernel.Thm {
-  thm_store.get("WF_EREC")
 }
 
 ///|
@@ -1840,7 +1780,7 @@ fn step_13() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x197
     },
-    @list.List([wf_ind()]),
+    @list.List([thm_store.get("WF_IND")]),
   )
   let t200 = @tactics.first_assum(fn(
     x199 : @kernel.Thm,
@@ -1897,7 +1837,7 @@ fn step_13() -> Unit raise {
       @tactics.then_tac(
         @tactics.then_tac(
           @tactics.then_tac(
-            @tactics.match_mp_tac(@theorems.mono_exists()),
+            @tactics.match_mp_tac(@theorems.thm("MONO_EXISTS")),
             t191,
           ),
           t195,
@@ -1911,7 +1851,7 @@ fn step_13() -> Unit raise {
   let t190 = @simp.asm_rewrite_tac(@list.List([]))
   let t189 = @tactics.first_x_assum(@tactics.match_mp_tac)
   let t188 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t186 = @drule.match_mp(wf_rec())
+  let t186 = @drule.match_mp(thm_store.get("WF_REC"))
   let t203 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(
@@ -2015,12 +1955,6 @@ fn step_13() -> Unit raise {
 }
 
 ///|
-/// `WF_REC_EXISTS`
-pub fn wf_rec_exists() -> @kernel.Thm {
-  thm_store.get("WF_REC_EXISTS")
-}
-
-///|
 /// wf.ml:186
 fn step_14() -> Unit {
   @printer.parse_as_infix("<<<", (12L, "right"))
@@ -2081,7 +2015,7 @@ fn step_15() -> Unit raise {
       }
     }),
   )
-  let t212 = @simp.rewrite_tac(@list.List([wf()]))
+  let t212 = @simp.rewrite_tac(@list.List([thm_store.get("WF")]))
   let t211 = @tactics.disch_then(
     @tactics.conjuncts_then2(
       fn(
@@ -2206,17 +2140,11 @@ fn step_15() -> Unit raise {
 }
 
 ///|
-/// `WF_SUBSET`
-pub fn wf_subset() -> @kernel.Thm {
-  thm_store.get("WF_SUBSET")
-}
-
-///|
 /// WF_RESTRICT
 fn step_16() -> Unit raise {
   let t221 = @simp.simp_tac(@list.List([]))
   let t220 = @tactics.match_mp_tac(
-    @simp.rewrite_rule(@list.List([@theorems.imp_conj()]))(wf_subset()),
+    @simp.rewrite_rule(@list.List([@theorems.thm("IMP_CONJ")]))(thm_store.get("WF_SUBSET")),
   )
   let t222 = @tactics.then_tac(
     @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t220),
@@ -2228,12 +2156,6 @@ fn step_16() -> Unit raise {
       t222,
     ),
   )
-}
-
-///|
-/// `WF_RESTRICT`
-pub fn wf_restrict() -> @kernel.Thm {
-  thm_store.get("WF_RESTRICT")
 }
 
 ///|
@@ -2314,7 +2236,7 @@ fn step_17() -> Unit raise {
     })(((x229 : @kernel.Thm) => @bool.spec(t228, x229))(x230))
   })
   let t224 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t223 = @simp.rewrite_tac(@list.List([wf_ind()]))
+  let t223 = @simp.rewrite_tac(@list.List([thm_store.get("WF_IND")]))
   let t235 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -2340,16 +2262,10 @@ fn step_17() -> Unit raise {
 }
 
 ///|
-/// `WF_MEASURE_GEN`
-pub fn wf_measure_gen() -> @kernel.Thm {
-  thm_store.get("WF_MEASURE_GEN")
-}
-
-///|
 /// WF_LEX_DEPENDENT
 fn step_18() -> Unit raise {
   let t299 = @meson.asm_meson_tac(@list.List([]))
-  let t298 = @simp.rewrite_tac(@list.List([@pair.forall_pair_thm()]))
+  let t298 = @simp.rewrite_tac(@list.List([@pair.thm("FORALL_PAIR_THM")]))
   let t297 = @simp.asm_rewrite_tac(@list.List([]))
   let t296 = @tactics.exists_tac(@term_syntax.parse_term("((a : A), (b : B))"))
   let t294 = @tactics.conjuncts_then2(
@@ -2519,7 +2435,7 @@ fn step_18() -> Unit raise {
       }
     })(((x284 : @kernel.Thm) => @bool.spec(t283, x284))(x285))
   })
-  let t279 = @simp.rewrite_tac(@list.List([@theorems.left_imp_exists_thm()]))
+  let t279 = @simp.rewrite_tac(@list.List([@theorems.thm("LEFT_IMP_EXISTS_THM")]))
   let t274 = @term_syntax.parse_term("(b : B) => (P : ((A, B)) -> Bool)(((a : A), b))")
   let t275 = @list.List([@term_syntax.parse_term("(a : A)"), t274])
   let t278 = @tactics.first_x_assum(fn(
@@ -2762,7 +2678,7 @@ fn step_18() -> Unit raise {
       }
     })(((x256 : @kernel.Thm) => @bool.specl(t255, x256))(x257))
   })
-  let t250 = @simp.rewrite_tac(@list.List([@theorems.left_imp_exists_thm()]))
+  let t250 = @simp.rewrite_tac(@list.List([@theorems.thm("LEFT_IMP_EXISTS_THM")]))
   let t246 = @term_syntax.parse_term("(a : A) => ∃ b : B, (P : ((A, B)) -> Bool)((a, b))")
   let t249 = @tactics.first_x_assum(fn(
     x248 : @kernel.Thm,
@@ -2843,11 +2759,11 @@ fn step_18() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x239
     },
-    @list.List([@pair.forall_pair_thm()]),
+    @list.List([@pair.thm("FORALL_PAIR_THM")]),
   )
-  let t238 = @simp.rewrite_tac(@list.List([@theorems.left_imp_exists_thm()]))
+  let t238 = @simp.rewrite_tac(@list.List([@theorems.thm("LEFT_IMP_EXISTS_THM")]))
   let t237 = @tactics.x_gen_tac(@term_syntax.parse_term("(P : ((A, B)) -> Bool)"))
-  let t236 = @simp.rewrite_tac(@list.List([wf()]))
+  let t236 = @simp.rewrite_tac(@list.List([thm_store.get("WF")]))
   let t300 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -2929,15 +2845,9 @@ fn step_18() -> Unit raise {
 }
 
 ///|
-/// `WF_LEX_DEPENDENT`
-pub fn wf_lex_dependent() -> @kernel.Thm {
-  thm_store.get("WF_LEX_DEPENDENT")
-}
-
-///|
 /// WF_LEX
 fn step_19() -> Unit raise {
-  let t301 = @simp.simp_tac(@list.List([wf_lex_dependent(), @class.eta_ax()]))
+  let t301 = @simp.simp_tac(@list.List([thm_store.get("WF_LEX_DEPENDENT"), @class.thm("ETA_AX")]))
   thm_store.set("WF_LEX",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ S : (B, B) -> Bool, WF(R) && WF(S) → WF(fn { (r1, s1) => fn { (r2, s2) => R(r1, r2) || r1 == r2 && S(s1, s2) } })"),
@@ -2947,20 +2857,14 @@ fn step_19() -> Unit raise {
 }
 
 ///|
-/// `WF_LEX`
-pub fn wf_lex() -> @kernel.Thm {
-  thm_store.get("WF_LEX")
-}
-
-///|
 /// WF_POINTWISE
 fn step_20() -> Unit raise {
   let t304 = @simp.asm_rewrite_tac(@list.List([]))
-  let t305 = @tactics.then_tac(@tactics.match_mp_tac(wf_lex()), t304)
+  let t305 = @tactics.then_tac(@tactics.match_mp_tac(thm_store.get("WF_LEX")), t304)
   let t303 = @tactics.conv_tac(@class.taut)
   let t306 = @list.List([
     @tactics.then_tac(
-      @simp.rewrite_tac(@list.List([@pair.forall_pair_thm()])),
+      @simp.rewrite_tac(@list.List([@pair.thm("FORALL_PAIR_THM")])),
       t303,
     ),
     t305,
@@ -2973,7 +2877,7 @@ fn step_20() -> Unit raise {
       @tactics.then_tac(
         @tactics.then_tac(
           @tactics.strip_tac,
-          @tactics.match_mp_tac(wf_subset()),
+          @tactics.match_mp_tac(thm_store.get("WF_SUBSET")),
         ),
         t302,
       ),
@@ -2990,40 +2894,22 @@ fn step_20() -> Unit raise {
 }
 
 ///|
-/// `WF_POINTWISE`
-pub fn wf_pointwise() -> @kernel.Thm {
-  thm_store.get("WF_POINTWISE")
-}
-
-///|
 /// WF_num
 fn step_21() -> Unit raise {
-  let t308 = @simp.rewrite_tac(@list.List([wf_ind(), @arith.num_wf()]))
+  let t308 = @simp.rewrite_tac(@list.List([thm_store.get("WF_IND"), @arith.thm("num_WF")]))
   thm_store.set("WF_num", @tactics.prove(@term_syntax.parse_term("WF(op_lt)"), t308))
-}
-
-///|
-/// `WF_num`
-pub fn wf_num() -> @kernel.Thm {
-  thm_store.get("WF_num")
 }
 
 ///|
 /// WF_REC_num
 fn step_22() -> Unit raise {
-  let t309 = @tactics.match_accept_tac(@drule.match_mp(wf_rec())(wf_num()))
+  let t309 = @tactics.match_accept_tac(@drule.match_mp(thm_store.get("WF_REC"))(thm_store.get("WF_num")))
   thm_store.set("WF_REC_num",
     @tactics.prove(
       @term_syntax.parse_term("∀ H : ((Num) -> A, Num) -> A, (∀ f : (Num) -> A, ∀ g : (Num) -> A, ∀ n : Num, (∀ m : Num, m < n → f(m) == g(m)) → H(f, n) == H(g, n)) → (∃ f : (Num) -> A, ∀ n : Num, f(n) == H(f, n))"),
       t309,
     ),
   )
-}
-
-///|
-/// `WF_REC_num`
-pub fn wf_rec_num() -> @kernel.Thm {
-  thm_store.get("WF_REC_num")
 }
 
 ///|
@@ -3037,17 +2923,11 @@ fn step_23() -> Unit raise {
 }
 
 ///|
-/// `MEASURE`
-pub fn measure() -> @kernel.Thm {
-  thm_store.get("MEASURE")
-}
-
-///|
 /// WF_MEASURE
 fn step_24() -> Unit raise {
-  let t312 = @tactics.match_accept_tac(wf_num())
-  let t311 = @tactics.match_mp_tac(wf_measure_gen())
-  let t310 = @simp.rewrite_tac(@list.List([measure()]))
+  let t312 = @tactics.match_accept_tac(thm_store.get("WF_num"))
+  let t311 = @tactics.match_mp_tac(thm_store.get("WF_MEASURE_GEN"))
+  let t310 = @simp.rewrite_tac(@list.List([thm_store.get("MEASURE")]))
   let t313 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t310),
@@ -3061,30 +2941,18 @@ fn step_24() -> Unit raise {
 }
 
 ///|
-/// `WF_MEASURE`
-pub fn wf_measure() -> @kernel.Thm {
-  thm_store.get("WF_MEASURE")
-}
-
-///|
 /// MEASURE_LE
 fn step_25() -> Unit raise {
   let t314 = @meson.meson_tac(
-    @list.List([@arith.not_le(), @arith.lte_trans(), @arith.lt_refl()]),
+    @list.List([@arith.thm("NOT_LE"), @arith.thm("LTE_TRANS"), @arith.thm("LT_REFL")]),
   )
-  let t315 = @tactics.then_tac(@simp.rewrite_tac(@list.List([measure()])), t314)
+  let t315 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("MEASURE")])), t314)
   thm_store.set("MEASURE_LE",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : (A) -> Num, (∀ y : A, MEASURE(m, y, (a : A)) → MEASURE(m, y, (b : A))) == (m(a) <= m(b))"),
       t315,
     ),
   )
-}
-
-///|
-/// `MEASURE_LE`
-pub fn measure_le() -> @kernel.Thm {
-  thm_store.get("MEASURE_LE")
 }
 
 ///|
@@ -3166,7 +3034,7 @@ fn step_26() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x319
     },
-    @list.List([wf()]),
+    @list.List([thm_store.get("WF")]),
   )
   let t322 = @tactics.first_x_assum(fn(
     x321 : @kernel.Thm,
@@ -3252,44 +3120,26 @@ fn step_26() -> Unit raise {
 }
 
 ///|
-/// `WF_ANTISYM`
-pub fn wf_antisym() -> @kernel.Thm {
-  thm_store.get("WF_ANTISYM")
-}
-
-///|
 /// WF_REFL
 fn step_27() -> Unit raise {
-  let t332 = @meson.meson_tac(@list.List([wf_antisym()]))
+  let t332 = @meson.meson_tac(@list.List([thm_store.get("WF_ANTISYM")]))
   thm_store.set("WF_REFL",
     @tactics.prove(@term_syntax.parse_term("∀ x : A, WF((op_lt_lt : (A, A) -> Bool)) → !op_lt_lt(x, x)"), t332),
   )
 }
 
 ///|
-/// `WF_REFL`
-pub fn wf_refl() -> @kernel.Thm {
-  thm_store.get("WF_REFL")
-}
-
-///|
 /// WF_FALSE
 fn step_28() -> Unit raise {
-  let t333 = @simp.rewrite_tac(@list.List([wf()]))
+  let t333 = @simp.rewrite_tac(@list.List([thm_store.get("WF")]))
   thm_store.set("WF_FALSE", @tactics.prove(@term_syntax.parse_term("WF((x : A) => (y : A) => false)"), t333))
-}
-
-///|
-/// `WF_FALSE`
-pub fn wf_false() -> @kernel.Thm {
-  thm_store.get("WF_FALSE")
 }
 
 ///|
 /// MINIMAL_BAD_SEQUENCE
 fn step_29() -> Unit raise {
   let t359 = @meson.meson_tac(@list.List([]))
-  let t358 = @simp.simp_tac(@list.List([@arith.lt()]))
+  let t358 = @simp.simp_tac(@list.List([@arith.thm("LT")]))
   let t356 = @term_syntax.parse_term("(n : Num)")
   let t357 = @tactics.spec_tac(@term_syntax.parse_term("(n : Num)"), t356)
   let t355 = @tactics.pop_assum_list(fn(
@@ -3365,13 +3215,13 @@ fn step_29() -> Unit raise {
     )
   })
   let t349 = @tactics.disch_then(@tactics.match_mp_tac)
-  let t348 = @simp.rewrite_tac(@list.List([wf()]))
+  let t348 = @simp.rewrite_tac(@list.List([thm_store.get("WF")]))
   let t347 = @simp.asm_rewrite_tac(@list.List([]))
   let t345 = @term_syntax.parse_term("(x : (Num) -> A) => x((n : Num))")
   let t346 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(op_lt_lt : (A, A) -> Bool)"), t345]),
-      wf_measure_gen(),
+      thm_store.get("WF_MEASURE_GEN"),
     ),
   )
   let t344 = @simp.rewrite_tac(
@@ -3389,13 +3239,13 @@ fn step_29() -> Unit raise {
   )
   let t339 = @meson.asm_meson_tac(@list.List([]))
   let t340 = @tactics.then_tac(
-    @tactics.match_mp_tac(@theorems.mono_exists()),
+    @tactics.match_mp_tac(@theorems.thm("MONO_EXISTS")),
     t339,
   )
   let t338 = @simp.simp_tac(@list.List([]))
   let t341 = @list.List([
     @tactics.then_tac(
-      @tactics.match_mp_tac(@drule.match_mp(wf_rec_exists())(wf_num())),
+      @tactics.match_mp_tac(@drule.match_mp(thm_store.get("WF_REC_EXISTS"))(thm_store.get("WF_num"))),
       t338,
     ),
     t340,
@@ -3504,20 +3354,14 @@ fn step_29() -> Unit raise {
 }
 
 ///|
-/// `MINIMAL_BAD_SEQUENCE`
-pub fn minimal_bad_sequence() -> @kernel.Thm {
-  thm_store.get("MINIMAL_BAD_SEQUENCE")
-}
-
-///|
 /// WF_REC_TAIL
 fn step_30() -> Unit raise {
-  let t361 = @meson.meson_tac(@list.List([@nums.num_cases(), @nums.not_suc()]))
+  let t361 = @meson.meson_tac(@list.List([@nums.thm("num_CASES"), @nums.thm("NOT_SUC")]))
   let lemma1 = @tactics.prove(
     @term_syntax.parse_term("!(P : (Num) -> Bool)(0) → (∃ n : Num, P(SUC(n))) == (∃ n : Num, P(n))"),
     t361,
   )
-  let t362 = @meson.asm_meson_tac(@list.List([@arith.lt_suc(), @arith.lt_0()]))
+  let t362 = @meson.asm_meson_tac(@list.List([@arith.thm("LT_SUC"), @arith.thm("LT_0")]))
   let t363 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.repeat_tac(
@@ -3531,14 +3375,14 @@ fn step_30() -> Unit raise {
     @term_syntax.parse_term("(P : (Num) -> Bool)(0) → (∀ m : Num, m < (n : Num) → P(SUC(m))) == (∀ m : Num, m < SUC(n) → P(m))"),
     t363,
   )
-  let t388 = @meson.asm_meson_tac(@list.List([@arith.lt()]))
-  let t387 = @meson.asm_meson_tac(@list.List([@arith.lt_0()]))
+  let t388 = @meson.asm_meson_tac(@list.List([@arith.thm("LT")]))
+  let t387 = @meson.asm_meson_tac(@list.List([@arith.thm("LT_0")]))
   let t386 = @simp.asm_rewrite_tac(@list.List([]))
   let t389 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.then_tac(
-          @simp.simp_tac(@list.List([@theorems.left_imp_exists_thm()])),
+          @simp.simp_tac(@list.List([@theorems.thm("LEFT_IMP_EXISTS_THM")])),
           @nums.induct_tac,
         ),
         t386,
@@ -3549,7 +3393,7 @@ fn step_30() -> Unit raise {
   ])
   let t385 = @tactics.x_gen_tac(@term_syntax.parse_term("(y : A)"))
   let t384 = @simp.rewrite_tac(@list.List([]))
-  let t383 = @tactics.match_mp_tac(@class.select_unique())
+  let t383 = @tactics.match_mp_tac(@class.thm("SELECT_UNIQUE"))
   let t390 = @tactics.thenl(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -3685,12 +3529,12 @@ fn step_30() -> Unit raise {
     ),
   )
   let t367 = @simp.rewrite_tac(
-    @list.List([@class.skolem_thm(), @theorems.forall_and_thm()]),
+    @list.List([@class.thm("SKOLEM_THM"), @theorems.thm("FORALL_AND_THM")]),
   )
   let t364 = @term_syntax.parse_term("(y : A) => (n : Num) => (g : (A) -> A)(y)")
   let t365 = @bool.ispecl(
     @list.List([@term_syntax.parse_term("(x : A)"), t364]),
-    @nums.num_recursion(),
+    @nums.thm("num_RECURSION"),
   )
   let t366 = @tactics.mp_tac(@bool.gen(@term_syntax.parse_term("(x : A)"), t365))
   let t392 = @tactics.thenl(
@@ -3733,18 +3577,12 @@ fn step_30() -> Unit raise {
 }
 
 ///|
-/// `WF_REC_TAIL`
-pub fn wf_rec_tail() -> @kernel.Thm {
-  thm_store.get("WF_REC_TAIL")
-}
-
-///|
 /// WF_REC_TAIL_GENERAL
 fn step_31() -> Unit raise {
   let t441 = @meson.asm_meson_tac(@list.List([]))
   let t440 = @class.asm_cases_tac(@term_syntax.parse_term("(P : ((A) -> B, A) -> Bool)((f : (A) -> B), (x : A))"))
   let t439 = @tactics.x_gen_tac(@term_syntax.parse_term("(x : A)"))
-  let t438 = @tactics.match_mp_tac(@theorems.mono_forall())
+  let t438 = @tactics.match_mp_tac(@theorems.thm("MONO_FORALL"))
   let t437 = @tactics.disch_then(fn(
     x434 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -3776,7 +3614,7 @@ fn step_31() -> Unit raise {
         @tactics.then_tac(
           @tactics.then_tac(
             @tactics.then_tac(
-              @tactics.match_mp_tac(@theorems.mono_exists()),
+              @tactics.match_mp_tac(@theorems.thm("MONO_EXISTS")),
               @tactics.gen_tac,
             ),
             t437,
@@ -3833,7 +3671,7 @@ fn step_31() -> Unit raise {
   )
   let t425 = @meson.asm_meson_tac(@list.List([]))
   let t424 = @tactics.first_x_assum(@tactics.match_mp_tac)
-  let t423 = @simp.rewrite_tac(@list.List([@theorems.imp_conj()]))
+  let t423 = @simp.rewrite_tac(@list.List([@theorems.thm("IMP_CONJ")]))
   let t432 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -3879,7 +3717,7 @@ fn step_31() -> Unit raise {
     ]),
   )
   let t416 = @simp.rewrite_tac(
-    @list.List([@theorems.right_forall_imp_thm(), @theorems.imp_conj()]),
+    @list.List([@theorems.thm("RIGHT_FORALL_IMP_THM"), @theorems.thm("IMP_CONJ")]),
   )
   let t433 = @list.List([
     @tactics.then_tac(
@@ -3950,7 +3788,7 @@ fn step_31() -> Unit raise {
     ),
   )
   let t410 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t408 = @drule.match_mp(wf_rec())
+  let t408 = @drule.match_mp(thm_store.get("WF_REC"))
   let t443 = @list.List([
     @tactics.thenl(
       @tactics.then_tac(
@@ -4040,7 +3878,7 @@ fn step_31() -> Unit raise {
   )
   let t403 = @list.List([
     @simp.rewrite_tac(
-      @list.List([@equal.gsym(@class.skolem_thm()), wf_rec_tail()]),
+      @list.List([@equal.gsym(@class.thm("SKOLEM_THM")), thm_store.get("WF_REC_TAIL")]),
     ),
     @tactics.all_tac,
   ])
@@ -4093,7 +3931,7 @@ fn step_31() -> Unit raise {
   ) raise) raise {
     @tactics.strip_assume_tac(@equal.gsym(x399))
   })
-  let t398 = @simp.rewrite_tac(@list.List([@theorems.forall_and_thm()]))
+  let t398 = @simp.rewrite_tac(@list.List([@theorems.thm("FORALL_AND_THM")]))
   let t396 = @ind_defs.prove_inductive_relations_exist(
     @term_syntax.parse_term("(∀ x : A, !(P : ((A) -> B, A) -> Bool)((f : (A) -> B), x) → (terminates : ((A) -> B, A) -> Bool)(f, x)) && (∀ x : A, P(f, x) && terminates(f, (G : ((A) -> B, A) -> A)(f, x)) → terminates(f, x))"),
   )
@@ -4168,12 +4006,6 @@ fn step_31() -> Unit raise {
       t444,
     ),
   )
-}
-
-///|
-/// `WF_REC_TAIL_GENERAL`
-pub fn wf_rec_tail_general() -> @kernel.Thm {
-  thm_store.get("WF_REC_TAIL_GENERAL")
 }
 
 ///|
@@ -4256,7 +4088,7 @@ fn step_32() -> Unit raise {
         @bool.mk_imp(@basics.mk_eq(gv, tm_1), w),
       )
       let th0 = @bool.undisch(
-        @drule.part_match(@kernel.rand, @arith.num_wf())(pat),
+        @drule.part_match(@kernel.rand, @arith.thm("num_WF"))(pat),
       )
       let t451 = @kernel.refl(tm_1)
       let th1 = @bool.mp(@bool.specl(fvs.prepend(tm_1), th0), t451)

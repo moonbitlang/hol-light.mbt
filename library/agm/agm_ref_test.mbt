@@ -22,13 +22,13 @@ test "Library/agm matches Library/agm.ml" {
   log.show_theory_trace("Library/agm")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("FORALL_2", () => sthm(@agm.forall_2()))
-  log.attempt("NUMSEG_2", () => sthm(@agm.numseg_2()))
-  log.attempt("AGM_2", () => sthm(@agm.agm_2()))
-  log.attempt("SUM_SPLIT_2", () => sthm(@agm.sum_split_2()))
-  log.attempt("PRODUCT_SPLIT_2", () => sthm(@agm.product_split_2()))
-  log.attempt("CAUCHY_INDUCT", () => sthm(@agm.cauchy_induct()))
-  log.attempt("AGM", () => sthm(@agm.agm()))
+  log.attempt("FORALL_2", () => sthm(@agm.thm("FORALL_2")))
+  log.attempt("NUMSEG_2", () => sthm(@agm.thm("NUMSEG_2")))
+  log.attempt("AGM_2", () => sthm(@agm.thm("AGM_2")))
+  log.attempt("SUM_SPLIT_2", () => sthm(@agm.thm("SUM_SPLIT_2")))
+  log.attempt("PRODUCT_SPLIT_2", () => sthm(@agm.thm("PRODUCT_SPLIT_2")))
+  log.attempt("CAUCHY_INDUCT", () => sthm(@agm.thm("CAUCHY_INDUCT")))
+  log.attempt("AGM", () => sthm(@agm.thm("AGM")))
   // END generated theorem list
   let tm = @term_syntax.parse_term
   log.attempt("types", () => {

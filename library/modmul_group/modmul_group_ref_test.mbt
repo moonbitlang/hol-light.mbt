@@ -24,41 +24,41 @@ test "Library/modmul_group matches Library/modmul_group.ml" {
   log.show_theory_trace("Library/modmul_group")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("MULT_EQ_2", () => sthm(@modmul_group.mult_eq_2()))
-  log.attempt("modmul_group", () => sthm(@modmul_group.modmul_group()))
-  log.attempt("MODMUL_GROUP", () => sthm(@modmul_group.modmul_group_v1()))
+  log.attempt("MULT_EQ_2", () => sthm(@modmul_group.thm("MULT_EQ_2")))
+  log.attempt("modmul_group", () => sthm(@modmul_group.thm("modmul_group")))
+  log.attempt("MODMUL_GROUP", () => sthm(@modmul_group.thm("MODMUL_GROUP")))
   log.attempt("FINITE_MODMUL_GROUP", () => {
-    sthm(@modmul_group.finite_modmul_group())
+    sthm(@modmul_group.thm("FINITE_MODMUL_GROUP"))
   })
   log.attempt("ORDER_MODMUL_GROUP", () => {
-    sthm(@modmul_group.order_modmul_group())
+    sthm(@modmul_group.thm("ORDER_MODMUL_GROUP"))
   })
   log.attempt("HAS_SIZE_MODMUL_GROUP", () => {
-    sthm(@modmul_group.has_size_modmul_group())
+    sthm(@modmul_group.thm("HAS_SIZE_MODMUL_GROUP"))
   })
   log.attempt("ABELIAN_MODMUL_GROUP", () => {
-    sthm(@modmul_group.abelian_modmul_group())
+    sthm(@modmul_group.thm("ABELIAN_MODMUL_GROUP"))
   })
   log.attempt("TRIVIAL_MODMUL_GROUP", () => {
-    sthm(@modmul_group.trivial_modmul_group())
+    sthm(@modmul_group.thm("TRIVIAL_MODMUL_GROUP"))
   })
   log.attempt("GROUP_HOMOMORPHISM_PROD_MODMUL_GROUP", () => {
-    sthm(@modmul_group.group_homomorphism_prod_modmul_group())
+    sthm(@modmul_group.thm("GROUP_HOMOMORPHISM_PROD_MODMUL_GROUP"))
   })
   log.attempt("GROUP_ISOMORPHISM_PROD_MODMUL_GROUP", () => {
-    sthm(@modmul_group.group_isomorphism_prod_modmul_group())
+    sthm(@modmul_group.thm("GROUP_ISOMORPHISM_PROD_MODMUL_GROUP"))
   })
   log.attempt("ISOMORPHIC_GROUP_MODMUL_GROUP", () => {
-    sthm(@modmul_group.isomorphic_group_modmul_group())
+    sthm(@modmul_group.thm("ISOMORPHIC_GROUP_MODMUL_GROUP"))
   })
   log.attempt("GROUP_POW_MODMUL_GROUP", () => {
-    sthm(@modmul_group.group_pow_modmul_group())
+    sthm(@modmul_group.thm("GROUP_POW_MODMUL_GROUP"))
   })
   log.attempt("GROUP_ELEMENT_ORDER_MODMUL_GROUP", () => {
-    sthm(@modmul_group.group_element_order_modmul_group())
+    sthm(@modmul_group.thm("GROUP_ELEMENT_ORDER_MODMUL_GROUP"))
   })
   log.attempt("CYCLIC_MODMUL_GROUP", () => {
-    sthm(@modmul_group.cyclic_modmul_group())
+    sthm(@modmul_group.thm("CYCLIC_MODMUL_GROUP"))
   })
   // END generated theorem list
   let tm = @term_syntax.parse_term

@@ -24,148 +24,148 @@ test "Multivariate/specialtopologies matches Multivariate/specialtopologies.ml" 
   log.capture_stdout()
   // BEGIN generated theorem list
   log.attempt("indiscrete_topology", () => {
-    sthm(@specialtopologies.indiscrete_topology())
+    sthm(@specialtopologies.thm("indiscrete_topology"))
   })
   log.attempt("OPEN_IN_INDISCRETE_TOPOLOGY", () => {
-    sthm(@specialtopologies.open_in_indiscrete_topology())
+    sthm(@specialtopologies.thm("OPEN_IN_INDISCRETE_TOPOLOGY"))
   })
   log.attempt("TOPSPACE_INDISCRETE_TOPOLOGY", () => {
-    sthm(@specialtopologies.topspace_indiscrete_topology())
+    sthm(@specialtopologies.thm("TOPSPACE_INDISCRETE_TOPOLOGY"))
   })
   log.attempt("CLOSED_IN_INDISCRETE_TOPOLOGY", () => {
-    sthm(@specialtopologies.closed_in_indiscrete_topology())
+    sthm(@specialtopologies.thm("CLOSED_IN_INDISCRETE_TOPOLOGY"))
   })
   log.attempt("SUBTOPOLOGY_INDISCRETE_TOPOLOGY", () => {
-    sthm(@specialtopologies.subtopology_indiscrete_topology())
+    sthm(@specialtopologies.thm("SUBTOPOLOGY_INDISCRETE_TOPOLOGY"))
   })
   log.attempt("COMPACT_SPACE_INDISCRETE_TOPOLOGY", () => {
-    sthm(@specialtopologies.compact_space_indiscrete_topology())
+    sthm(@specialtopologies.thm("COMPACT_SPACE_INDISCRETE_TOPOLOGY"))
   })
   log.attempt("COMPACT_IN_INDISCRETE_TOPOLOGY", () => {
-    sthm(@specialtopologies.compact_in_indiscrete_topology())
+    sthm(@specialtopologies.thm("COMPACT_IN_INDISCRETE_TOPOLOGY"))
   })
   log.attempt("LOCALLY_COMPACT_SPACE_INDISCRETE_TOPOLOGY", () => {
-    sthm(@specialtopologies.locally_compact_space_indiscrete_topology())
+    sthm(@specialtopologies.thm("LOCALLY_COMPACT_SPACE_INDISCRETE_TOPOLOGY"))
   })
   log.attempt("COMPLETELY_REGULAR_SPACE_INDISCRETE_TOPOLOGY", () => {
-    sthm(@specialtopologies.completely_regular_space_indiscrete_topology())
+    sthm(@specialtopologies.thm("COMPLETELY_REGULAR_SPACE_INDISCRETE_TOPOLOGY"))
   })
   log.attempt("REGULAR_SPACE_INDISCRETE_TOPOLOGY", () => {
-    sthm(@specialtopologies.regular_space_indiscrete_topology())
+    sthm(@specialtopologies.thm("REGULAR_SPACE_INDISCRETE_TOPOLOGY"))
   })
   log.attempt("T1_SPACE_INDISCRETE_TOPOLOGY", () => {
-    sthm(@specialtopologies.t1_space_indiscrete_topology())
+    sthm(@specialtopologies.thm("T1_SPACE_INDISCRETE_TOPOLOGY"))
   })
   log.attempt("T0_SPACE_INDISCRETE_TOPOLOGY", () => {
-    sthm(@specialtopologies.t0_space_indiscrete_topology())
+    sthm(@specialtopologies.thm("T0_SPACE_INDISCRETE_TOPOLOGY"))
   })
   log.attempt("HAUSDORFF_SPACE_INDISCRETE_TOPOLOGY", () => {
-    sthm(@specialtopologies.hausdorff_space_indiscrete_topology())
+    sthm(@specialtopologies.thm("HAUSDORFF_SPACE_INDISCRETE_TOPOLOGY"))
   })
   log.attempt("NORMAL_SPACE_INDISCRETE_TOPOLOGY", () => {
-    sthm(@specialtopologies.normal_space_indiscrete_topology())
+    sthm(@specialtopologies.thm("NORMAL_SPACE_INDISCRETE_TOPOLOGY"))
   })
   log.attempt("DERIVED_SET_OF_INDISCRETE_TOPOLOGY", () => {
-    sthm(@specialtopologies.derived_set_of_indiscrete_topology())
+    sthm(@specialtopologies.thm("DERIVED_SET_OF_INDISCRETE_TOPOLOGY"))
   })
   log.attempt("DERIVED_SET_OF_TOPSPACE_INDISCRETE_TOPOLOGY", () => {
-    sthm(@specialtopologies.derived_set_of_topspace_indiscrete_topology())
+    sthm(@specialtopologies.thm("DERIVED_SET_OF_TOPSPACE_INDISCRETE_TOPOLOGY"))
   })
   log.attempt("PERFECT_SET_INDISCRETE_TOPOLOGY", () => {
-    sthm(@specialtopologies.perfect_set_indiscrete_topology())
+    sthm(@specialtopologies.thm("PERFECT_SET_INDISCRETE_TOPOLOGY"))
   })
   log.attempt("CONTINUOUS_MAP_INTO_INDISCRETE_TOPOLOGY", () => {
-    sthm(@specialtopologies.continuous_map_into_indiscrete_topology())
+    sthm(@specialtopologies.thm("CONTINUOUS_MAP_INTO_INDISCRETE_TOPOLOGY"))
   })
   log.attempt("CONTINUOUS_MAP_FROM_INDISCRETE_TOPOLOGY", () => {
-    sthm(@specialtopologies.continuous_map_from_indiscrete_topology())
+    sthm(@specialtopologies.thm("CONTINUOUS_MAP_FROM_INDISCRETE_TOPOLOGY"))
   })
   log.attempt("PATH_CONNECTED_SPACE_INDISCRETE_TOPOLOGY", () => {
-    sthm(@specialtopologies.path_connected_space_indiscrete_topology())
+    sthm(@specialtopologies.thm("PATH_CONNECTED_SPACE_INDISCRETE_TOPOLOGY"))
   })
   log.attempt("PATH_CONNECTED_IN_INDISCRETE_TOPOLOGY", () => {
-    sthm(@specialtopologies.path_connected_in_indiscrete_topology())
+    sthm(@specialtopologies.thm("PATH_CONNECTED_IN_INDISCRETE_TOPOLOGY"))
   })
   log.attempt("NEIGHBOURHOOD_BASE_OF_INDISCRETE_TOPOLOGY", () => {
-    sthm(@specialtopologies.neighbourhood_base_of_indiscrete_topology())
+    sthm(@specialtopologies.thm("NEIGHBOURHOOD_BASE_OF_INDISCRETE_TOPOLOGY"))
   })
   log.attempt("cofinite_topology", () => {
-    sthm(@specialtopologies.cofinite_topology())
+    sthm(@specialtopologies.thm("cofinite_topology"))
   })
   log.attempt("OPEN_IN_COFINITE_TOPOLOGY", () => {
-    sthm(@specialtopologies.open_in_cofinite_topology())
+    sthm(@specialtopologies.thm("OPEN_IN_COFINITE_TOPOLOGY"))
   })
   log.attempt("TOPSPACE_COFINITE_TOPOLOGY", () => {
-    sthm(@specialtopologies.topspace_cofinite_topology())
+    sthm(@specialtopologies.thm("TOPSPACE_COFINITE_TOPOLOGY"))
   })
   log.attempt("CLOSED_IN_COFINITE_TOPOLOGY", () => {
-    sthm(@specialtopologies.closed_in_cofinite_topology())
+    sthm(@specialtopologies.thm("CLOSED_IN_COFINITE_TOPOLOGY"))
   })
   log.attempt("T1_SPACE_COFINITE_TOPOLOGY", () => {
-    sthm(@specialtopologies.t1_space_cofinite_topology())
+    sthm(@specialtopologies.thm("T1_SPACE_COFINITE_TOPOLOGY"))
   })
   log.attempt("T1_SPACE_COFINITE_TOPOLOGY_MINIMAL", () => {
-    sthm(@specialtopologies.t1_space_cofinite_topology_minimal())
+    sthm(@specialtopologies.thm("T1_SPACE_COFINITE_TOPOLOGY_MINIMAL"))
   })
   log.attempt("COFINITE_EQ_DISCRETE_TOPOLOGY", () => {
-    sthm(@specialtopologies.cofinite_eq_discrete_topology())
+    sthm(@specialtopologies.thm("COFINITE_EQ_DISCRETE_TOPOLOGY"))
   })
   log.attempt("CONNECTED_IN_COFINITE_TOPOLOGY", () => {
-    sthm(@specialtopologies.connected_in_cofinite_topology())
+    sthm(@specialtopologies.thm("CONNECTED_IN_COFINITE_TOPOLOGY"))
   })
   log.attempt("CONNECTED_SPACE_COFINITE_TOPOLOGY", () => {
-    sthm(@specialtopologies.connected_space_cofinite_topology())
+    sthm(@specialtopologies.thm("CONNECTED_SPACE_COFINITE_TOPOLOGY"))
   })
   log.attempt("COMPACT_IN_COFINITE_TOPOLOGY", () => {
-    sthm(@specialtopologies.compact_in_cofinite_topology())
+    sthm(@specialtopologies.thm("COMPACT_IN_COFINITE_TOPOLOGY"))
   })
   log.attempt("COMPACT_SPACE_COFINITE_TOPOLOGY", () => {
-    sthm(@specialtopologies.compact_space_cofinite_topology())
+    sthm(@specialtopologies.thm("COMPACT_SPACE_COFINITE_TOPOLOGY"))
   })
   log.attempt("HAUSDORFF_SPACE_SUBTOPOLOGY_COFINITE_TOPOLOGY", () => {
-    sthm(@specialtopologies.hausdorff_space_subtopology_cofinite_topology())
+    sthm(@specialtopologies.thm("HAUSDORFF_SPACE_SUBTOPOLOGY_COFINITE_TOPOLOGY"))
   })
   log.attempt("HAUSDORFF_SPACE_COFINITE_TOPOLOGY", () => {
-    sthm(@specialtopologies.hausdorff_space_cofinite_topology())
+    sthm(@specialtopologies.thm("HAUSDORFF_SPACE_COFINITE_TOPOLOGY"))
   })
   log.attempt("cocountable_topology", () => {
-    sthm(@specialtopologies.cocountable_topology())
+    sthm(@specialtopologies.thm("cocountable_topology"))
   })
   log.attempt("OPEN_IN_COCOUNTABLE_TOPOLOGY", () => {
-    sthm(@specialtopologies.open_in_cocountable_topology())
+    sthm(@specialtopologies.thm("OPEN_IN_COCOUNTABLE_TOPOLOGY"))
   })
   log.attempt("TOPSPACE_COCOUNTABLE_TOPOLOGY", () => {
-    sthm(@specialtopologies.topspace_cocountable_topology())
+    sthm(@specialtopologies.thm("TOPSPACE_COCOUNTABLE_TOPOLOGY"))
   })
   log.attempt("CLOSED_IN_COCOUNTABLE_TOPOLOGY", () => {
-    sthm(@specialtopologies.closed_in_cocountable_topology())
+    sthm(@specialtopologies.thm("CLOSED_IN_COCOUNTABLE_TOPOLOGY"))
   })
   log.attempt("T1_SPACE_COCOUNTABLE_TOPOLOGY", () => {
-    sthm(@specialtopologies.t1_space_cocountable_topology())
+    sthm(@specialtopologies.thm("T1_SPACE_COCOUNTABLE_TOPOLOGY"))
   })
   log.attempt("COCOUNTABLE_EQ_DISCRETE_TOPOLOGY", () => {
-    sthm(@specialtopologies.cocountable_eq_discrete_topology())
+    sthm(@specialtopologies.thm("COCOUNTABLE_EQ_DISCRETE_TOPOLOGY"))
   })
   log.attempt("CONNECTED_IN_COCOUNTABLE_TOPOLOGY", () => {
-    sthm(@specialtopologies.connected_in_cocountable_topology())
+    sthm(@specialtopologies.thm("CONNECTED_IN_COCOUNTABLE_TOPOLOGY"))
   })
   log.attempt("CONNECTED_SPACE_COCOUNTABLE_TOPOLOGY", () => {
-    sthm(@specialtopologies.connected_space_cocountable_topology())
+    sthm(@specialtopologies.thm("CONNECTED_SPACE_COCOUNTABLE_TOPOLOGY"))
   })
   log.attempt("COMPACT_IN_COCOUNTABLE_TOPOLOGY", () => {
-    sthm(@specialtopologies.compact_in_cocountable_topology())
+    sthm(@specialtopologies.thm("COMPACT_IN_COCOUNTABLE_TOPOLOGY"))
   })
   log.attempt("COMPACT_SPACE_COCOUNTABLE_TOPOLOGY", () => {
-    sthm(@specialtopologies.compact_space_cocountable_topology())
+    sthm(@specialtopologies.thm("COMPACT_SPACE_COCOUNTABLE_TOPOLOGY"))
   })
   log.attempt("HAUSDORFF_SPACE_SUBTOPOLOGY_COCOUNTABLE_TOPOLOGY", () => {
-    sthm(@specialtopologies.hausdorff_space_subtopology_cocountable_topology())
+    sthm(@specialtopologies.thm("HAUSDORFF_SPACE_SUBTOPOLOGY_COCOUNTABLE_TOPOLOGY"))
   })
   log.attempt("HAUSDORFF_SPACE_COCOUNTABLE_TOPOLOGY", () => {
-    sthm(@specialtopologies.hausdorff_space_cocountable_topology())
+    sthm(@specialtopologies.thm("HAUSDORFF_SPACE_COCOUNTABLE_TOPOLOGY"))
   })
   log.attempt("KC_SPACE_COCOUNTABLE_TOPOLOGY", () => {
-    sthm(@specialtopologies.kc_space_cocountable_topology())
+    sthm(@specialtopologies.thm("KC_SPACE_COCOUNTABLE_TOPOLOGY"))
   })
   // END generated theorem list
   let tm = @term_syntax.parse_term

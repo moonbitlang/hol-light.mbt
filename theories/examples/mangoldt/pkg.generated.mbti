@@ -8,39 +8,7 @@ import {
 // Values
 pub fn load() -> Unit
 
-pub fn log_2_bounds() -> @hol_light_kernel.Thm
-
-pub fn log_fact() -> @hol_light_kernel.Thm
-
-pub fn log_fact_bounds() -> @hol_light_kernel.Thm
-
-pub fn log_le_refl() -> @hol_light_kernel.Thm
-
-pub fn log_mangoldt_sum() -> @hol_light_kernel.Thm
-
-pub fn mangoldt() -> @hol_light_kernel.Thm
-
-pub fn mangoldt_1() -> @hol_light_kernel.Thm
-
-pub fn mangoldt_pos_le() -> @hol_light_kernel.Thm
-
-pub fn mangoldt_primepow() -> @hol_light_kernel.Thm
-
-pub fn mangoldt_v1() -> @hol_light_kernel.Thm
-
-pub fn mertens() -> @hol_light_kernel.Thm
-
-pub fn mertens_lemma() -> @hol_light_kernel.Thm
-
-pub fn mertens_mangoldt_versus_log() -> @hol_light_kernel.Thm
-
-pub fn psi_bound() -> @hol_light_kernel.Thm
-
-pub fn psi_bound_exp() -> @hol_light_kernel.Thm
-
-pub fn psi_bound_induct() -> @hol_light_kernel.Thm
-
-pub fn sum_divisors_floor_lemma() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

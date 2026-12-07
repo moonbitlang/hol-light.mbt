@@ -29,9 +29,9 @@ test "100/ptolemy matches 100/ptolemy.ml" {
   log.show_theory_trace("100/ptolemy")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("DOT_VECTOR", () => sthm(@ptolemy.dot_vector()))
-  log.attempt("DIST_SEGMENT_LEMMA", () => sthm(@ptolemy.dist_segment_lemma()))
-  log.attempt("PTOLEMY", () => sthm(@ptolemy.ptolemy()))
+  log.attempt("DOT_VECTOR", () => sthm(@ptolemy.thm("DOT_VECTOR")))
+  log.attempt("DIST_SEGMENT_LEMMA", () => sthm(@ptolemy.thm("DIST_SEGMENT_LEMMA")))
+  log.attempt("PTOLEMY", () => sthm(@ptolemy.thm("PTOLEMY")))
   // END generated theorem list
   let tm = @term_syntax.parse_term
   log.attempt("types", () => {

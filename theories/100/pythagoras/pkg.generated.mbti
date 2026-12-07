@@ -8,9 +8,7 @@ import {
 // Values
 pub fn load() -> Unit
 
-pub fn pythagoras() -> @hol_light_kernel.Thm
-
-pub fn pythagoras_v1() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

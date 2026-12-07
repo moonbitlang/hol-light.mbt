@@ -31,29 +31,29 @@ test "100/isosceles matches 100/isosceles.ml" {
   log.capture_stdout()
   // BEGIN generated theorem list
   log.attempt("ISOSCELES_TRIANGLE_THEOREM", () => {
-    sthm(@isosceles.isosceles_triangle_theorem())
+    sthm(@isosceles.thm("ISOSCELES_TRIANGLE_THEOREM"))
   })
   log.attempt("ISOSCELES_TRIANGLE_CONVERSE", () => {
-    sthm(@isosceles.isosceles_triangle_converse())
+    sthm(@isosceles.thm("ISOSCELES_TRIANGLE_CONVERSE"))
   })
-  log.attempt("lemma", () => sthm(@isosceles.lemma()))
+  log.attempt("lemma", () => sthm(@isosceles.thm("lemma")))
   log.attempt("ISOSCELES_TRIANGLE_1", () => {
-    sthm(@isosceles.isosceles_triangle_1())
+    sthm(@isosceles.thm("ISOSCELES_TRIANGLE_1"))
   })
   log.attempt("ISOSCELES_TRIANGLE_2", () => {
-    sthm(@isosceles.isosceles_triangle_2())
+    sthm(@isosceles.thm("ISOSCELES_TRIANGLE_2"))
   })
   log.attempt("ISOSCELES_TRIANGLE_3", () => {
-    sthm(@isosceles.isosceles_triangle_3())
+    sthm(@isosceles.thm("ISOSCELES_TRIANGLE_3"))
   })
   log.attempt("ISOSCELES_TRIANGLE_4", () => {
-    sthm(@isosceles.isosceles_triangle_4())
+    sthm(@isosceles.thm("ISOSCELES_TRIANGLE_4"))
   })
   log.attempt("ISOSCELES_TRIANGLE_5", () => {
-    sthm(@isosceles.isosceles_triangle_5())
+    sthm(@isosceles.thm("ISOSCELES_TRIANGLE_5"))
   })
   log.attempt("ISOSCELES_TRIANGLE_6", () => {
-    sthm(@isosceles.isosceles_triangle_6())
+    sthm(@isosceles.thm("ISOSCELES_TRIANGLE_6"))
   })
   // END generated theorem list
   let tm = @term_syntax.parse_term

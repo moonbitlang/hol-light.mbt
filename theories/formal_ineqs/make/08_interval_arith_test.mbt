@@ -15,38 +15,38 @@ test "Formal_ineqs/arith/interval_arith matches Formal_ineqs/arith/interval_arit
   log.capture_stdout()
   // BEGIN generated theorem list
   log.attempt("Interval_arith.interval_arith", () => {
-    sthm(@interval_arith.interval_arith())
+    sthm(@interval_arith.thm("interval_arith"))
   })
   log.attempt("Interval_arith.bounded_on", () => {
-    sthm(@interval_arith.bounded_on())
+    sthm(@interval_arith.thm("bounded_on"))
   })
   log.attempt("Interval_arith.bounded_on_int", () => {
-    sthm(@interval_arith.bounded_on_int())
+    sthm(@interval_arith.thm("bounded_on_int"))
   })
-  log.attempt("Interval_arith.iabs", () => sthm(@interval_arith.iabs()))
+  log.attempt("Interval_arith.iabs", () => sthm(@interval_arith.thm("iabs")))
   log.attempt("Interval_arith.interval_not_zero", () => {
-    sthm(@interval_arith.interval_not_zero())
+    sthm(@interval_arith.thm("interval_not_zero"))
   })
   log.attempt("Interval_arith.interval_pos", () => {
-    sthm(@interval_arith.interval_pos())
+    sthm(@interval_arith.thm("interval_pos"))
   })
   log.attempt("Interval_arith.interval_neg", () => {
-    sthm(@interval_arith.interval_neg())
+    sthm(@interval_arith.thm("interval_neg"))
   })
   log.attempt("Interval_arith.interval_gt", () => {
-    sthm(@interval_arith.interval_gt())
+    sthm(@interval_arith.thm("interval_gt"))
   })
   log.attempt("Interval_arith.CONST_INTERVAL", () => {
-    sthm(@interval_arith.const_interval())
+    sthm(@interval_arith.thm("CONST_INTERVAL"))
   })
   log.attempt("Interval_arith.APPROX_INTERVAL", () => {
-    sthm(@interval_arith.approx_interval())
+    sthm(@interval_arith.thm("APPROX_INTERVAL"))
   })
   log.attempt("Interval_arith.INTERVAL_NEG", () => {
-    sthm(@interval_arith.interval_neg_v1())
+    sthm(@interval_arith.thm("INTERVAL_NEG"))
   })
   log.attempt("Interval_arith.INTERVAL_NEG_EQ", () => {
-    sthm(@interval_arith.interval_neg_eq())
+    sthm(@interval_arith.thm("INTERVAL_NEG_EQ"))
   })
   // END generated theorem list
   let _ = @term_syntax.parse_term

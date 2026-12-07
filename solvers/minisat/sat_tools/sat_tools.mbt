@@ -4,6 +4,12 @@
 let thm_store : @theory.Store = @theory.store("Minisat/sat_tools")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// `substringContains`
 pub fn substringcontains(x1 : String, x2 : String) -> Bool {
   x2.contains(x1)
@@ -150,33 +156,15 @@ fn step_3() -> Unit raise {
 }
 
 ///|
-/// `EQT_Imp1`
-pub fn eqt_imp1() -> @kernel.Thm {
-  thm_store.get("EQT_Imp1")
-}
-
-///|
 /// EQF_Imp1
 fn step_4() -> Unit raise {
   thm_store.set("EQF_Imp1", @class.taut(@term_syntax.parse_term("∀ b : Bool, !b → b == false")))
 }
 
 ///|
-/// `EQF_Imp1`
-pub fn eqf_imp1() -> @kernel.Thm {
-  thm_store.get("EQF_Imp1")
-}
-
-///|
 /// EQT_Imp2
 fn step_5() -> Unit raise {
   thm_store.set("EQT_Imp2", @class.taut(@term_syntax.parse_term("∀ b : Bool, b == true → b")))
-}
-
-///|
-/// `EQT_Imp2`
-pub fn eqt_imp2() -> @kernel.Thm {
-  thm_store.get("EQT_Imp2")
 }
 
 ///|
@@ -196,14 +184,14 @@ pub fn satcheck(x15 : @list.List[@kernel.Term], x16 : @kernel.Term) -> @kernel.T
     let thl = @lib.map(fn(x17 : @kernel.Thm) -> @kernel.Thm raise {
       let th = x17
       if @basics.is_neg(@kernel.concl(th)) {
-        @bool.mp(@bool.spec(@basics.dest_neg(@kernel.concl(th)), eqf_imp1()), th)
+        @bool.mp(@bool.spec(@basics.dest_neg(@kernel.concl(th)), thm_store.get("EQF_Imp1")), th)
       } else {
-        @bool.mp(@bool.spec(@kernel.concl(th), eqt_imp1()), th)
+        @bool.mp(@bool.spec(@kernel.concl(th), thm_store.get("EQT_Imp1")), th)
       }
     }, @bool.conjuncts_rule(th1))
     let th3 = @equal.subs_conv(thl)(t)
     let th4 = @equal.conv_rule(@equal.rand_conv(@simp.rewrite_conv(@list.List([]))), th3)
-    let th5 = @bool.mp(@bool.spec(t, eqt_imp2()), th4)
+    let th5 = @bool.mp(@bool.spec(t, thm_store.get("EQT_Imp2")), th4)
     @bool.disch(mtm, th5)
   } catch {
     @lib.Break => raise @lib.Break

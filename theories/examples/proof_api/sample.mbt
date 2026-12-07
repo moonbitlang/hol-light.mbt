@@ -53,16 +53,16 @@ pub fn relation_successors() -> @kernel.Thm raise {
     let successive = @kernel.assume_rule(successors)
     let step = @proof.by(
       all([d], @bool.mk_imp(rel(m, add(m, d)), rel(m, add(m, suc(d))))),
-      [transitive, successive, @arith.add_clauses()],
+      [transitive, successive, @arith.thm("ADD_CLAUSES")],
     )
-    let base = @proof.by(rel(m, add(m, zero)), [reflexive, @arith.add_clauses()])
+    let base = @proof.by(rel(m, add(m, zero)), [reflexive, @arith.thm("ADD_CLAUSES")])
     let induction = @proof.by(
       all([d], rel(m, add(m, d))),
       [base, step],
       first=@nums.induct_tac,
     )
     let distances = @bool.gen(m, induction)
-    let respects_order = @proof.by(ordered, [distances, @arith.le_exists()])
+    let respects_order = @proof.by(ordered, [distances, @arith.thm("LE_EXISTS")])
     @bool.disch(successors, respects_order)
   }
 

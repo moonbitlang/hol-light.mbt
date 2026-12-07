@@ -24,8 +24,8 @@ test "Rqe/lift_qelim matches Rqe/lift_qelim.ml" {
   log.show_theory_trace("Rqe/lift_qelim")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("OR_ASSOC", () => sthm(@lift_qelim.or_assoc()))
-  log.attempt("forall_thm", () => sthm(@lift_qelim.forall_thm()))
+  log.attempt("OR_ASSOC", () => sthm(@lift_qelim.thm("OR_ASSOC")))
+  log.attempt("forall_thm", () => sthm(@lift_qelim.thm("forall_thm")))
   // END generated theorem list
   log.attempt("types", () => {
     @kernel.types().map(p => p.0 + "/" + p.1.to_string()).to_array().join(" ")

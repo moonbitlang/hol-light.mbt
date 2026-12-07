@@ -6,87 +6,9 @@ import {
 }
 
 // Values
-pub fn array_induction() -> @hol_light_kernel.Thm
-
-pub fn array_recursion() -> @hol_light_kernel.Thm
-
-pub fn bintree_induction() -> @hol_light_kernel.Thm
-
-pub fn bintree_recursion() -> @hol_light_kernel.Thm
-
-pub fn biterm_induction() -> @hol_light_kernel.Thm
-
-pub fn biterm_recursion() -> @hol_light_kernel.Thm
-
-pub fn daryl_induction() -> @hol_light_kernel.Thm
-
-pub fn daryl_recursion() -> @hol_light_kernel.Thm
-
-pub fn etree_induction() -> @hol_light_kernel.Thm
-
-pub fn etree_recursion() -> @hol_light_kernel.Thm
-
-pub fn example_induction() -> @hol_light_kernel.Thm
-
-pub fn example_recursion() -> @hol_light_kernel.Thm
-
-pub fn groof_induction() -> @hol_light_kernel.Thm
-
-pub fn groof_recursion() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
-pub fn long_induction() -> @hol_light_kernel.Thm
-
-pub fn long_recursion() -> @hol_light_kernel.Thm
-
-pub fn mut_induction() -> @hol_light_kernel.Thm
-
-pub fn mut_recursion() -> @hol_light_kernel.Thm
-
-pub fn myra_induction() -> @hol_light_kernel.Thm
-
-pub fn myra_recursion() -> @hol_light_kernel.Thm
-
-pub fn nonemptylist_induction() -> @hol_light_kernel.Thm
-
-pub fn nonemptylist_recursion() -> @hol_light_kernel.Thm
-
-pub fn ptree_induction() -> @hol_light_kernel.Thm
-
-pub fn ptree_recursion() -> @hol_light_kernel.Thm
-
-pub fn simper_induction() -> @hol_light_kernel.Thm
-
-pub fn simper_recursion() -> @hol_light_kernel.Thm
-
-pub fn strid_induction() -> @hol_light_kernel.Thm
-
-pub fn strid_recursion() -> @hol_light_kernel.Thm
-
-pub fn string_induction() -> @hol_light_kernel.Thm
-
-pub fn string_recursion() -> @hol_light_kernel.Thm
-
-pub fn term_induction() -> @hol_light_kernel.Thm
-
-pub fn term_recursion() -> @hol_light_kernel.Thm
-
-pub fn triterm_induction() -> @hol_light_kernel.Thm
-
-pub fn triterm_recursion() -> @hol_light_kernel.Thm
-
-pub fn value_induction() -> @hol_light_kernel.Thm
-
-pub fn value_recursion() -> @hol_light_kernel.Thm
-
-pub fn xtree_induction() -> @hol_light_kernel.Thm
-
-pub fn xtree_recursion() -> @hol_light_kernel.Thm
-
-pub fn zonk_induction() -> @hol_light_kernel.Thm
-
-pub fn zonk_recursion() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

@@ -4,60 +4,48 @@
 let thm_store : @theory.Store = @theory.store("Multivariate/wlog")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// plane
 fn step_1() -> Unit raise {
   thm_store.set("plane", @pair.new_definition(@term_syntax.parse_term("(plane : ((Cart[Real, _]) -> Bool) -> Bool)((x : (Cart[Real, _]) -> Bool)) == (∃ u : Cart[Real, _], ∃ v : Cart[Real, _], ∃ w : Cart[Real, _], !collinear({u, v, w}) && x == hull(affine, {u, v, w}))")))
 }
 
 ///|
-/// `plane`
-pub fn plane() -> @kernel.Thm {
-  thm_store.get("plane")
-}
-
-///|
 /// PLANE_TRANSLATION_EQ
 fn step_2() -> Unit raise {
-  let t2 = @tactics.then_tac(@simp.rewrite_tac(@list.List([plane()])), (x1 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @determinants.geom_translate_tac(@list.List([]), x1))
+  let t2 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("plane")])), (x1 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @determinants.geom_translate_tac(@list.List([]), x1))
   thm_store.set("PLANE_TRANSLATION_EQ", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ s : (Cart[Real, N]) -> Bool, plane(IMAGE((x : Cart[Real, N]) => a + x, s)) == plane(s)"), t2))
-}
-
-///|
-/// `PLANE_TRANSLATION_EQ`
-pub fn plane_translation_eq() -> @kernel.Thm {
-  thm_store.get("PLANE_TRANSLATION_EQ")
 }
 
 ///|
 /// PLANE_TRANSLATION
 fn step_3() -> Unit raise {
-  let t3 = @simp.rewrite_tac(@list.List([plane_translation_eq()]))
+  let t3 = @simp.rewrite_tac(@list.List([thm_store.get("PLANE_TRANSLATION_EQ")]))
   thm_store.set("PLANE_TRANSLATION", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ s : (Cart[Real, N]) -> Bool, plane(s) → plane(IMAGE((x : Cart[Real, N]) => a + x, s))"), t3))
-}
-
-///|
-/// `PLANE_TRANSLATION`
-pub fn plane_translation() -> @kernel.Thm {
-  thm_store.get("PLANE_TRANSLATION")
 }
 
 ///|
 /// Multivariate/wlog.ml:23
 fn step_4() -> Unit {
-  @vectors.add_translation_invariants(@list.List([plane_translation_eq()]))
+  @vectors.add_translation_invariants(@list.List([thm_store.get("PLANE_TRANSLATION_EQ")]))
 }
 
 ///|
 /// PLANE_LINEAR_IMAGE_EQ
 fn step_5() -> Unit raise {
   let t18 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
-  let t19 = @list.List([@meson.asm_meson_tac(@list.List([@determinants.collinear_linear_image_eq()])), t18])
+  let t19 = @list.List([@meson.asm_meson_tac(@list.List([@determinants.thm("COLLINEAR_LINEAR_IMAGE_EQ")])), t18])
   let t17 = @tactics.repeat_tac(@tactics.then_tac(@tactics.ap_term_tac, @tactics.abs_tac))
-  let t16 = @simp.asm_simp_tac(@list.List([@convex.affine_hull_linear_image()]))
+  let t16 = @simp.asm_simp_tac(@list.List([@convex.thm("AFFINE_HULL_LINEAR_IMAGE")]))
   let t15 = @simp.rewrite_tac(@list.List([@sets.set_rule(@term_syntax.parse_term("{(f : (_) -> _)((a : _)), f((b : _)), f((c : _))} == IMAGE(f, {a, b, c})"))]))
-  let t20 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.exists_in_image(), @sets.in_univ()])), t15), t16), t17), @tactics.binop_tac), t19)
+  let t20 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.thm("EXISTS_IN_IMAGE"), @sets.thm("IN_UNIV")])), t15), t16), t17), @tactics.binop_tac), t19)
   let t13 = @sets.set_tac(@list.List([]))
-  let t14 = @list.List([@simp.asm_rewrite_tac(@list.List([@misc.hull_subset()])), t13])
+  let t14 = @list.List([@simp.asm_rewrite_tac(@list.List([@misc.thm("HULL_SUBSET")])), t13])
   let t12 = @tactics.subgoal_then(@term_syntax.parse_term("SUBSET({(u : Cart[Real, N]), (v : Cart[Real, N]), (w : Cart[Real, N])}, IMAGE((f : (Cart[Real, M]) -> Cart[Real, N]), (p : (Cart[Real, M]) -> Bool)))"), fn(x9 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s10 = @tactics.mp_tac(x9)
     fn(x11 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
@@ -66,55 +54,43 @@ fn step_5() -> Unit raise {
   })
   let t8 = @simp.asm_rewrite_tac(@list.List([]))
   let t7 = @tactics.repeat_tac(@tactics.then_tac(@tactics.ap_term_tac, @tactics.abs_tac))
-  let t21 = @list.List([@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@theorems.right_and_exists_thm(), @sets.in_image(), @sets.in_univ()])), t7), @tactics.eq_tac), @tactics.disch_tac), t8), t12), t14), t20])
+  let t21 = @list.List([@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@theorems.thm("RIGHT_AND_EXISTS_THM"), @sets.thm("IN_IMAGE"), @sets.thm("IN_UNIV")])), t7), @tactics.eq_tac), @tactics.disch_tac), t8), t12), t14), t20])
   let t6 = @tactics.exists_tac(@term_syntax.parse_term("∃ u : Cart[Real, N], IN(u, IMAGE((f : (Cart[Real, M]) -> Cart[Real, N]), UNIV)) && (∃ v : Cart[Real, N], IN(v, IMAGE(f, UNIV)) && (∃ w : Cart[Real, N], IN(w, IMAGE(f, UNIV)) && !collinear({u, v, w}) && IMAGE(f, (p : (Cart[Real, M]) -> Bool)) == hull(affine, {u, v, w})))"))
-  let t5 = @tactics.match_mp_tac(@theorems.eq_trans())
-  let t4 = @simp.rewrite_tac(@list.List([plane()]))
+  let t5 = @tactics.match_mp_tac(@theorems.thm("EQ_TRANS"))
+  let t4 = @simp.rewrite_tac(@list.List([thm_store.get("plane")]))
   let t22 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t4), t5), t6), @tactics.conj_tac), t21)
   thm_store.set("PLANE_LINEAR_IMAGE_EQ", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ p : (Cart[Real, M]) -> Bool, linear(f) && (∀ x : Cart[Real, M], ∀ y : Cart[Real, M], f(x) == f(y) → x == y) → plane(IMAGE(f, p)) == plane(p)"), t22))
 }
 
 ///|
-/// `PLANE_LINEAR_IMAGE_EQ`
-pub fn plane_linear_image_eq() -> @kernel.Thm {
-  thm_store.get("PLANE_LINEAR_IMAGE_EQ")
-}
-
-///|
 /// PLANE_LINEAR_IMAGE
 fn step_6() -> Unit raise {
-  let t23 = @meson.meson_tac(@list.List([plane_linear_image_eq()]))
+  let t23 = @meson.meson_tac(@list.List([thm_store.get("PLANE_LINEAR_IMAGE_EQ")]))
   thm_store.set("PLANE_LINEAR_IMAGE", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ p : (Cart[Real, M]) -> Bool, linear(f) && plane(p) && (∀ x : Cart[Real, M], ∀ y : Cart[Real, M], f(x) == f(y) → x == y) → plane(IMAGE(f, p))"), t23))
-}
-
-///|
-/// `PLANE_LINEAR_IMAGE`
-pub fn plane_linear_image() -> @kernel.Thm {
-  thm_store.get("PLANE_LINEAR_IMAGE")
 }
 
 ///|
 /// Multivariate/wlog.ml:53
 fn step_7() -> Unit raise {
-  @vectors.add_linear_invariants(@list.List([plane_linear_image_eq()]))
+  @vectors.add_linear_invariants(@list.List([thm_store.get("PLANE_LINEAR_IMAGE_EQ")]))
 }
 
 ///|
 /// ROTATION_PLANE_HORIZONTAL
 fn step_8() -> Unit raise {
-  let t24 = @simp.simp_tac(@list.List([@vectors.vector_add_component(), @vectors.vector_mul_component(), @vectors.vec_component(), @cart.dimindex_3(), @calc_num.arith()]))
-  let t25 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@vectors.span_eq_self(), @vectors.subspace(), @sets.in_elim_thm()])), t24), @calc_rat.real_arith_tac)
+  let t24 = @simp.simp_tac(@list.List([@vectors.thm("VECTOR_ADD_COMPONENT"), @vectors.thm("VECTOR_MUL_COMPONENT"), @vectors.thm("VEC_COMPONENT"), @cart.thm("DIMINDEX_3"), @calc_num.thm("ARITH")]))
+  let t25 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@vectors.thm("SPAN_EQ_SELF"), @vectors.thm("subspace"), @sets.thm("IN_ELIM_THM")])), t24), @calc_rat.real_arith_tac)
   let lemma = @tactics.prove(@term_syntax.parse_term("span({(z : Cart[Real, 3]) | op_dollar(z, 3) == real_of_num(0)}) == {(z : Cart[Real, 3]) | op_dollar(z, 3) == real_of_num(0)}"), t25)
-  let t123 = @meson.meson_tac(@list.List([@vectors.collinear_lemma(), @sets.insert_ac()]))
-  let t122 = @simp.once_rewrite_tac(@list.List([@vectors.vector_sub_eq()]))
-  let t121 = @simp.rewrite_tac(@list.List([@vectors.span_breakdown_eq(), @vectors.span_empty(), @sets.in_sing()]))
+  let t123 = @meson.meson_tac(@list.List([@vectors.thm("COLLINEAR_LEMMA"), @sets.thm("INSERT_AC")]))
+  let t122 = @simp.once_rewrite_tac(@list.List([@vectors.thm("VECTOR_SUB_EQ")]))
+  let t121 = @simp.rewrite_tac(@list.List([@vectors.thm("SPAN_BREAKDOWN_EQ"), @vectors.thm("SPAN_EMPTY"), @sets.thm("IN_SING")]))
   let t118 = @vectors.vector_arith(@term_syntax.parse_term("((b : Cart[Real, 3]) - (a : Cart[Real, 3]) == (c : Cart[Real, 3]) - a) == (b == c)"))
   let t119 = @sets.set_rule(@term_syntax.parse_term("!((a : _) == (b : _)) → DELETE({a, b}, a) == {b}"))
   let t120 = @simp.asm_simp_tac(@list.List([@sets.set_rule(@term_syntax.parse_term("!((a : _) == (b : _)) → DELETE({a, b}, b) == {a}")), t119, t118]))
-  let t117 = @simp.rewrite_tac(@list.List([@theorems.exists_or_thm(), @theorems.unwind_thm2()]))
-  let t116 = @simp.rewrite_tac(@list.List([@sets.in_insert(), @sets.not_in_empty(), @theorems.right_or_distrib()]))
-  let t115 = @simp.rewrite_tac(@list.List([@vectors.independent(), @class.contrapos_thm(), @vectors.dependent()]))
-  let t114 = @simp.once_rewrite_tac(@list.List([@vectors.collinear_3()]))
+  let t117 = @simp.rewrite_tac(@list.List([@theorems.thm("EXISTS_OR_THM"), @theorems.thm("UNWIND_THM2")]))
+  let t116 = @simp.rewrite_tac(@list.List([@sets.thm("IN_INSERT"), @sets.thm("NOT_IN_EMPTY"), @theorems.thm("RIGHT_OR_DISTRIB")]))
+  let t115 = @simp.rewrite_tac(@list.List([@vectors.thm("independent"), @class.thm("CONTRAPOS_THM"), @vectors.thm("dependent")]))
+  let t114 = @simp.once_rewrite_tac(@list.List([@vectors.thm("COLLINEAR_3")]))
   let t113 = @simp.rewrite_tac(@list.List([]))
   let t110 = @simp.gen_rewrite_rule(fn(x109 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     (fn(x103 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
@@ -138,13 +114,13 @@ fn step_8() -> Unit raise {
     })(t110(x111))
   })
   let t99 = @tactics.disch_then(@tactics.match_mp_tac)
-  let t98 = @simp.asm_rewrite_tac(@list.List([@vectors.vector_arith(@term_syntax.parse_term("((b : Cart[Real, 3]) - (a : Cart[Real, 3]) == (c : Cart[Real, 3]) - a) == (b == c)")), @calc_num.arith()]))
-  let t97 = @simp.simp_tac(@list.List([@sets.card_clauses(), @sets.finite_rules(), @sets.in_sing(), @sets.not_in_empty()]))
-  let t96 = @tactics.mp_tac(@bool.ispec(@term_syntax.parse_term("{(b : Cart[Real, 3]) - (a : Cart[Real, 3]), (c : Cart[Real, 3]) - a}"), @vectors.independent_bound_general()))
-  let t95 = @list.List([@tactics.all_tac, @meson.asm_meson_tac(@list.List([@arith.le_refl(), @vectors.dim_injective_linear_image(), @determinants.orthogonal_transformation_injective()]))])
+  let t98 = @simp.asm_rewrite_tac(@list.List([@vectors.vector_arith(@term_syntax.parse_term("((b : Cart[Real, 3]) - (a : Cart[Real, 3]) == (c : Cart[Real, 3]) - a) == (b == c)")), @calc_num.thm("ARITH")]))
+  let t97 = @simp.simp_tac(@list.List([@sets.thm("CARD_CLAUSES"), @sets.thm("FINITE_RULES"), @sets.thm("IN_SING"), @sets.thm("NOT_IN_EMPTY")]))
+  let t96 = @tactics.mp_tac(@bool.ispec(@term_syntax.parse_term("{(b : Cart[Real, 3]) - (a : Cart[Real, 3]), (c : Cart[Real, 3]) - a}"), @vectors.thm("INDEPENDENT_BOUND_GENERAL")))
+  let t95 = @list.List([@tactics.all_tac, @meson.asm_meson_tac(@list.List([@arith.thm("LE_REFL"), @vectors.thm("DIM_INJECTIVE_LINEAR_IMAGE"), @determinants.thm("ORTHOGONAL_TRANSFORMATION_INJECTIVE")]))])
   let t94 = @tactics.exists_tac(@term_syntax.parse_term("dim({(b : Cart[Real, 3]) - (a : Cart[Real, 3]), (c : Cart[Real, 3]) - a})"))
-  let t93 = @tactics.match_mp_tac(@arith.le_trans())
-  let t91 = @simp.rewrite_tac(@list.List([@sets.in_univ(), @vectors.vector_3()]))
+  let t93 = @tactics.match_mp_tac(@arith.thm("LE_TRANS"))
+  let t91 = @simp.rewrite_tac(@list.List([@sets.thm("IN_UNIV"), @vectors.thm("VECTOR_3")]))
   let t87 = @term_syntax.parse_term("(vector : (List[Real]) -> Cart[Real, 3])([real_of_num(0), real_of_num(0), real_of_num(1)])")
   let t90 = @tactics.disch_then(fn(x89 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     (fn(x84 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
@@ -154,24 +130,24 @@ fn step_8() -> Unit raise {
       }
     })(((x88 : @kernel.Thm) => @bool.spec(t87, x88))(x89))
   })
-  let t83 = @simp.rewrite_tac(@list.List([@sets.extension(), @vectors.span_univ(), @sets.in_elim_thm()]))
+  let t83 = @simp.rewrite_tac(@list.List([@sets.thm("EXTENSION"), @vectors.thm("SPAN_UNIV"), @sets.thm("IN_ELIM_THM")]))
   let t82 = @simp.rewrite_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("!((x : Num) <= 2) == (3 <= x)"))]))
   let t81 = @tactics.match_mp_tac(@class.taut(@term_syntax.parse_term("!(r : Bool) && (!(p : Bool) → (q : Bool)) → (q → r) → p")))
-  let t80 = @simp.rewrite_tac(@list.List([@sets.subset_univ(), @vectors.dim_univ(), @cart.dimindex_3(), lemma]))
+  let t80 = @simp.rewrite_tac(@list.List([@sets.thm("SUBSET_UNIV"), @vectors.thm("DIM_UNIV"), @cart.thm("DIMINDEX_3"), lemma]))
   let t79 = @term_syntax.parse_term("(UNIV : (Cart[Real, 3]) -> Bool)")
-  let t92 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("{(z : Cart[Real, 3]) | op_dollar(z, 3) == real_of_num(0)}"), t79]), @vectors.dim_eq_span())), t80), t81), t82), t83), t90), t91), @calc_rat.real_arith_tac), @tactics.all_tac])
+  let t92 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("{(z : Cart[Real, 3]) | op_dollar(z, 3) == real_of_num(0)}"), t79]), @vectors.thm("DIM_EQ_SPAN"))), t80), t81), t82), t83), t90), t91), @calc_rat.real_arith_tac), @tactics.all_tac])
   let t78 = @tactics.exists_tac(@term_syntax.parse_term("2"))
-  let t77 = @tactics.match_mp_tac(@arith.le_trans())
-  let t76 = @list.List([@meson.asm_meson_tac(@list.List([@sets.image_subset(), @vectors.span_inc(), @sets.subset_trans()])), @tactics.all_tac])
-  let t75 = @tactics.match_mp_tac(@vectors.dim_eq_span())
+  let t77 = @tactics.match_mp_tac(@arith.thm("LE_TRANS"))
+  let t76 = @list.List([@meson.asm_meson_tac(@list.List([@sets.thm("IMAGE_SUBSET"), @vectors.thm("SPAN_INC"), @sets.thm("SUBSET_TRANS")])), @tactics.all_tac])
+  let t75 = @tactics.match_mp_tac(@vectors.thm("DIM_EQ_SPAN"))
   let t74 = @simp.gen_rewrite_tac(fn(x71 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     let s72 = @equal.rand_conv(x71)
     fn(x73 : @kernel.Term) -> @kernel.Thm raise {
       s72(x73)
     }
   }, @list.List([@equal.gsym(lemma)]))
-  let t70 = @simp.asm_simp_tac(@list.List([@equal.gsym(@vectors.span_linear_image())]))
-  let t67 = @drule.match_mp(@determinants.orthogonal_transformation_linear())
+  let t70 = @simp.asm_simp_tac(@list.List([@equal.gsym(@vectors.thm("SPAN_LINEAR_IMAGE"))]))
+  let t67 = @drule.match_mp(@determinants.thm("ORTHOGONAL_TRANSFORMATION_LINEAR"))
   let t69 = @tactics.first_assum(fn(x68 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     (fn(x64 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
       let s65 = @tactics.assume_tac(x64)
@@ -182,18 +158,18 @@ fn step_8() -> Unit raise {
   })
   let t63 = @simp.asm_rewrite_tac(@list.List([]))
   let t62 = @tactics.x_gen_tac(@term_syntax.parse_term("(f : (Cart[Real, 3]) -> Cart[Real, 3])"))
-  let t61 = @tactics.match_mp_tac(@theorems.mono_exists())
-  let t59 = @simp.simp_tac(@list.List([@sets.card_clauses(), @sets.finite_rules()]))
-  let t58 = @simp.simp_tac(@list.List([@vectors.dim_span(), @vectors.dim_le_card(), @sets.finite_rules()]))
+  let t61 = @tactics.match_mp_tac(@theorems.thm("MONO_EXISTS"))
+  let t59 = @simp.simp_tac(@list.List([@sets.thm("CARD_CLAUSES"), @sets.thm("FINITE_RULES")]))
+  let t58 = @simp.simp_tac(@list.List([@vectors.thm("DIM_SPAN"), @vectors.thm("DIM_LE_CARD"), @sets.thm("FINITE_RULES")]))
   let t57 = @tactics.exists_tac(@term_syntax.parse_term("CARD({(b : Cart[Real, 3]) - (a : Cart[Real, 3]), (c : Cart[Real, 3]) - a})"))
-  let t60 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@arith.let_trans()), t57), t58), t59), @int.arith_tac), @tactics.all_tac])
-  let t56 = @simp.rewrite_tac(@list.List([@cart.dimindex_3()]))
-  let t55 = @tactics.mp_tac(@bool.ispec(@term_syntax.parse_term("span({(b : Cart[Real, 3]) - (a : Cart[Real, 3]), (c : Cart[Real, 3]) - a})"), @determinants.rotation_lowdim_horizontal()))
+  let t60 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@arith.thm("LET_TRANS")), t57), t58), t59), @int.arith_tac), @tactics.all_tac])
+  let t56 = @simp.rewrite_tac(@list.List([@cart.thm("DIMINDEX_3")]))
+  let t55 = @tactics.mp_tac(@bool.ispec(@term_syntax.parse_term("span({(b : Cart[Real, 3]) - (a : Cart[Real, 3]), (c : Cart[Real, 3]) - a})"), @determinants.thm("ROTATION_LOWDIM_HORIZONTAL")))
   let t54 = @simp.rewrite_tac(@list.List([@sets.set_rule(@term_syntax.parse_term("{(x : Cart[Real, B]) - (a : Cart[Real, B]) | x == (b : Cart[Real, B]) || x == (c : Cart[Real, B])} == {b - a, c - a}"))]))
-  let t53 = @simp.rewrite_tac(@list.List([@vectors.vector_arith(@term_syntax.parse_term("-(a : Cart[Real, 3]) + (a + (x : Cart[Real, 3])) == x")), @sets.image_id()]))
+  let t53 = @simp.rewrite_tac(@list.List([@vectors.vector_arith(@term_syntax.parse_term("-(a : Cart[Real, 3]) + (a + (x : Cart[Real, 3])) == x")), @sets.thm("IMAGE_ID")]))
   let t52 = @simp.rewrite_tac(@list.List([@sets.set_rule(@term_syntax.parse_term("IMAGE((x : Cart[Real, 3]) => -(a : Cart[Real, 3]) + x, {a + (x : Cart[Real, 3]) | IN(x, (s : (Cart[Real, 3]) -> Bool))}) == IMAGE((x : Cart[Real, 3]) => -a + (a + x), s)"))]))
   let t51 = @tactics.exists_tac(@term_syntax.parse_term("-(a : Cart[Real, 3])"))
-  let t50 = @simp.asm_simp_tac(@list.List([@convex.affine_hull_insert_span(), @sets.in_insert(), @sets.not_in_empty()]))
+  let t50 = @simp.asm_simp_tac(@list.List([@convex.thm("AFFINE_HULL_INSERT_SPAN"), @sets.thm("IN_INSERT"), @sets.thm("NOT_IN_EMPTY")]))
   let t49 = @tactics.disch_then(@tactics.conjuncts_then2(fn(x43 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s44 = @tactics.assume_tac(x43)
     fn(x45 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
@@ -209,16 +185,16 @@ fn step_8() -> Unit raise {
   let t41 = @term_syntax.parse_term("(a : Cart[Real, 3]) == (c : Cart[Real, 3])")
   let t42 = @tactics.map_every(fn(x37 : @kernel.Term) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     let t = x37
-    let t39 = @list.List([@simp.asm_rewrite_tac(@list.List([@vectors.collinear_2(), @sets.insert_ac()])), @tactics.all_tac])
+    let t39 = @list.List([@simp.asm_rewrite_tac(@list.List([@vectors.thm("COLLINEAR_2"), @sets.thm("INSERT_AC")])), @tactics.all_tac])
     @tactics.thenl(@class.asm_cases_tac(t), t39)
   }, @list.List([@term_syntax.parse_term("(a : Cart[Real, 3]) == (b : Cart[Real, 3])"), t41, t40]))
   let t34 = @term_syntax.parse_term("(c : Cart[Real, 3])")
   let t35 = @term_syntax.parse_term("(b : Cart[Real, 3])")
   let t36 = @tactics.map_every(@tactics.x_gen_tac, @list.List([@term_syntax.parse_term("(a : Cart[Real, 3])"), t35, t34]))
-  let t33 = @simp.rewrite_tac(@list.List([@theorems.left_imp_exists_thm()]))
+  let t33 = @simp.rewrite_tac(@list.List([@theorems.thm("LEFT_IMP_EXISTS_THM")]))
   let t30 = @simp.gen_rewrite_rule(fn(x29 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     x29
-  }, @list.List([plane()]))
+  }, @list.List([thm_store.get("plane")]))
   let t32 = @tactics.first_assum(fn(x31 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     (fn(x26 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
       let s27 = @tactics.mp_tac(x26)
@@ -232,21 +208,15 @@ fn step_8() -> Unit raise {
 }
 
 ///|
-/// `ROTATION_PLANE_HORIZONTAL`
-pub fn rotation_plane_horizontal() -> @kernel.Thm {
-  thm_store.get("ROTATION_PLANE_HORIZONTAL")
-}
-
-///|
 /// ROTATION_HORIZONTAL_PLANE
 fn step_9() -> Unit raise {
-  let t153 = @simp.asm_rewrite_tac(@list.List([@trivia.o_def(), @vectors.matrix_id(), @determinants.det_i()]))
-  let t152 = @simp.asm_simp_tac(@list.List([@equal.gsym(@vectors.matrix_compose()), @determinants.orthogonal_transformation_linear()]))
-  let t151 = @simp.rewrite_tac(@list.List([@equal.gsym(@determinants.det_mul())]))
+  let t153 = @simp.asm_rewrite_tac(@list.List([@trivia.thm("o_DEF"), @vectors.thm("MATRIX_ID"), @determinants.thm("DET_I")]))
+  let t152 = @simp.asm_simp_tac(@list.List([@equal.gsym(@vectors.thm("MATRIX_COMPOSE")), @determinants.thm("ORTHOGONAL_TRANSFORMATION_LINEAR")]))
+  let t151 = @simp.rewrite_tac(@list.List([@equal.gsym(@determinants.thm("DET_MUL"))]))
   let t150 = @tactics.exists_tac(@term_syntax.parse_term("det(matrix((f : (Cart[Real, 3]) -> Cart[Real, 3])))"))
   let t149 = @tactics.match_mp_tac(@calc_rat.real_ring(@term_syntax.parse_term("∀ f : Real, f * (g : Real) == real_of_num(1) && f == real_of_num(1) → g == real_of_num(1)")))
   let t147 = @vectors.vector_arith(@term_syntax.parse_term("-(a : Cart[Real, 3]) + (a + (x : Cart[Real, 3])) == x"))
-  let t148 = @simp.asm_rewrite_tac(@list.List([@equal.gsym(@sets.image_o()), @trivia.o_def(), @sets.image_id(), t147]))
+  let t148 = @simp.asm_rewrite_tac(@list.List([@equal.gsym(@sets.thm("IMAGE_o")), @trivia.thm("o_DEF"), @sets.thm("IMAGE_ID"), t147]))
   let t146 = @tactics.first_x_assum(fn(x145 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     (fn(x142 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
       let s143 = @tactics.subst1_tac(x142)
@@ -262,14 +232,14 @@ fn step_9() -> Unit raise {
       s138(x139)
     }
   }, @list.List([@term_syntax.parse_term("-(a : Cart[Real, 3])"), t140]))
-  let t133 = @drule.match_mp(@determinants.orthogonal_transformation_inverse())
+  let t133 = @drule.match_mp(@determinants.thm("ORTHOGONAL_TRANSFORMATION_INVERSE"))
   let t134 = @tactics.x_choose_then(@term_syntax.parse_term("(g : (Cart[Real, 3]) -> Cart[Real, 3])"))(@tactics.strip_assume_tac)
   let t136 = @tactics.first_assum(fn(x135 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     t134(t133(x135))
   })
   let t131 = @tactics.x_choose_then(@term_syntax.parse_term("(f : (Cart[Real, 3]) -> Cart[Real, 3])"))(@tactics.strip_assume_tac)
   let t132 = @tactics.disch_then(@tactics.x_choose_then(@term_syntax.parse_term("(a : Cart[Real, 3])"))(t131))
-  let t128 = @drule.match_mp(rotation_plane_horizontal())
+  let t128 = @drule.match_mp(thm_store.get("ROTATION_PLANE_HORIZONTAL"))
   let t130 = @tactics.first_x_assum(fn(x129 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     (fn(x125 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
       let s126 = @tactics.mp_tac(x125)
@@ -283,27 +253,21 @@ fn step_9() -> Unit raise {
 }
 
 ///|
-/// `ROTATION_HORIZONTAL_PLANE`
-pub fn rotation_horizontal_plane() -> @kernel.Thm {
-  thm_store.get("ROTATION_HORIZONTAL_PLANE")
-}
-
-///|
 /// GEOM_HORIZONTAL_PLANE_RULE
 fn step_10() -> Unit raise {
   let ifn : (@kernel.Thm) -> @kernel.Thm raise = @drule.match_mp(@class.taut(@term_syntax.parse_term("((p : Bool) → (x : Bool) == (x' : Bool)) && (!p → x == true) → x' → x")))
-  let t158 = @meson.asm_meson_tac(@list.List([@determinants.orthogonal_transformation_surjective(), @vectors.vector_arith(@term_syntax.parse_term("(a : Cart[Real, N]) + ((x : Cart[Real, N]) - a) == x"))]))
+  let t158 = @meson.asm_meson_tac(@list.List([@determinants.thm("ORTHOGONAL_TRANSFORMATION_SURJECTIVE"), @vectors.vector_arith(@term_syntax.parse_term("(a : Cart[Real, N]) + ((x : Cart[Real, N]) - a) == x"))]))
   let t157 = @tactics.disch_then(@tactics.match_mp_tac)
-  let t156 = @simp.rewrite_tac(@list.List([@trivia.o_thm(), @sets.image_o()]))
-  let t155 = @tactics.mp_tac(@bool.ispec(@term_syntax.parse_term("o((x : Cart[Real, N]) => (a : Cart[Real, N]) + x, (f : (Cart[Real, N]) -> Cart[Real, N]))"), @vectors.quantify_surjection_thm()))
+  let t156 = @simp.rewrite_tac(@list.List([@trivia.thm("o_THM"), @sets.thm("IMAGE_o")]))
+  let t155 = @tactics.mp_tac(@bool.ispec(@term_syntax.parse_term("o((x : Cart[Real, N]) => (a : Cart[Real, N]) + x, (f : (Cart[Real, N]) -> Cart[Real, N]))"), @vectors.thm("QUANTIFY_SURJECTION_THM")))
   let t159 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.disch_tac), t155), t156), t157), t158)
   let pth = @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ f : (Cart[Real, N]) -> Cart[Real, N], orthogonal_transformation(f) → ((∀ P : (Cart[Real, N]) -> Bool, (∀ x : Cart[Real, N], P(x)) == (∀ x : Cart[Real, N], P(a + f(x)))) && (∀ P : (Cart[Real, N]) -> Bool, (∃ x : Cart[Real, N], P(x)) == (∃ x : Cart[Real, N], P(a + f(x)))) && (∀ Q : ((Cart[Real, N]) -> Bool) -> Bool, (∀ s : (Cart[Real, N]) -> Bool, Q(s)) == (∀ s : (Cart[Real, N]) -> Bool, Q(IMAGE((x : Cart[Real, N]) => a + x, IMAGE(f, s))))) && (∀ Q : ((Cart[Real, N]) -> Bool) -> Bool, (∃ s : (Cart[Real, N]) -> Bool, Q(s)) == (∃ s : (Cart[Real, N]) -> Bool, Q(IMAGE((x : Cart[Real, N]) => a + x, IMAGE(f, s)))))) && (∀ P : (Cart[Real, N]) -> Bool, {(x : Cart[Real, N]) | P(x)} == IMAGE((x : Cart[Real, N]) => a + x, IMAGE(f, {(x : Cart[Real, N]) | P(a + f(x))})))"), t159)
-  let t160 = @simp.rewrite_tac(@list.List([@sets.image_clauses()]))
+  let t160 = @simp.rewrite_tac(@list.List([@sets.thm("IMAGE_CLAUSES")]))
   let cth = @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 3], ∀ f : (_) -> Cart[Real, 3], {} == IMAGE((x : Cart[Real, 3]) => a + x, IMAGE(f, {}))"), t160)
-  let t163 = @meson.asm_meson_tac(@list.List([@determinants.orthogonal_transformation_v1()]))
-  let t164 = @meson.asm_meson_tac(@list.List([@determinants.orthogonal_transformation_surjective()]))
-  let t165 = @meson.asm_meson_tac(@list.List([@determinants.orthogonal_transformation_injective()]))
-  let t166 = @list.List([@simp.asm_simp_tac(@list.List([@determinants.orthogonal_transformation_linear()])), t165, t164, t163])
+  let t163 = @meson.asm_meson_tac(@list.List([@determinants.thm("ORTHOGONAL_TRANSFORMATION")]))
+  let t164 = @meson.asm_meson_tac(@list.List([@determinants.thm("ORTHOGONAL_TRANSFORMATION_SURJECTIVE")]))
+  let t165 = @meson.asm_meson_tac(@list.List([@determinants.thm("ORTHOGONAL_TRANSFORMATION_INJECTIVE")]))
+  let t166 = @list.List([@simp.asm_simp_tac(@list.List([@determinants.thm("ORTHOGONAL_TRANSFORMATION_LINEAR")])), t165, t164, t163])
   let t162 = @tactics.repeat_tac(@tactics.conj_tac)
   let t161 = @simp.asm_rewrite_tac(@list.List([]))
   let t167 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.strip_tac), t161), t162), t166)
@@ -312,7 +276,7 @@ fn step_10() -> Unit raise {
   geom_horizontal_plane_rule_c.set(fn(x168 : @kernel.Term) -> @kernel.Thm raise {
     let tm = x168
     let (x, bod) = @basics.dest_forall(tm)
-    let th1 = @determinants.exists_genvar_rule(@bool.undisch(@bool.ispec(x, rotation_horizontal_plane())))
+    let th1 = @determinants.exists_genvar_rule(@bool.undisch(@bool.ispec(x, thm_store.get("ROTATION_HORIZONTAL_PLANE"))))
     match @basics.strip_exists(@kernel.concl(th1)) {
       (More(a, tail=More(f, tail=Empty)), tm1) => {
         match @bool.conjuncts_rule(@kernel.assume_rule(tm1)) {
@@ -363,7 +327,7 @@ fn step_10() -> Unit raise {
             let t187 = @bool.disch_all(th12)
             let th13 = ifn(@bool.conj(@bool.disch_all(th11), t187))
             let t188 = @bool.gen(x, th13)
-            let th14 = @drule.match_mp(@theorems.mono_forall())(t188)
+            let th14 = @drule.match_mp(@theorems.thm("MONO_FORALL"))(t188)
             @simp.gen_rewrite_rule(fn(x195 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
               (fn(x189 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
                 let s190 = @equal.try_conv(x189)
@@ -376,7 +340,7 @@ fn step_10() -> Unit raise {
                   s193(x194)
                 }
               })(x195))
-            }, @list.List([@theorems.forall_simp()]))(th14)
+            }, @list.List([@theorems.thm("FORALL_SIMP")]))(th14)
           }
           _ => raise @lib.MatchFailure("tscript.ml:192")
         }
@@ -437,18 +401,12 @@ fn step_11() -> Unit raise {
 }
 
 ///|
-/// `pad2d3d`
-pub fn pad2d3d() -> @kernel.Thm {
-  thm_store.get("pad2d3d")
-}
-
-///|
 /// FORALL_PAD2D3D_THM
 fn step_12() -> Unit raise {
   let t225 = @meson.asm_meson_tac(@list.List([]))
   let t224 = @simp.rewrite_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("((i : Num) <= 3) == (i <= 2 || i == 3)"))]))
-  let t223 = @simp.simp_tac(@list.List([@cart.cart_eq(), pad2d3d(), @cart.dimindex_3(), @calc_num.arith(), @cart.lambda_beta(), @cart.dimindex_2(), @int.arith_rule(@term_syntax.parse_term("((i : Num) < 3) == (i <= 2)"))]))
-  let t222 = @tactics.match_mp_tac(@theorems.eq_imp())
+  let t223 = @simp.simp_tac(@list.List([@cart.thm("CART_EQ"), thm_store.get("pad2d3d"), @cart.thm("DIMINDEX_3"), @calc_num.thm("ARITH"), @cart.thm("LAMBDA_BETA"), @cart.thm("DIMINDEX_2"), @int.arith_rule(@term_syntax.parse_term("((i : Num) < 3) == (i <= 2)"))]))
+  let t222 = @tactics.match_mp_tac(@theorems.thm("EQ_IMP"))
   let t219 = @term_syntax.parse_term("(lambda : ((Num) -> Real) -> Cart[Real, 2])((i : Num) => (op_dollar : (Cart[Real, 3], Num) -> Real)((y : Cart[Real, 3]), i))")
   let t226 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.first_x_assum(fn(x221 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     (fn(x216 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
@@ -458,8 +416,8 @@ fn step_12() -> Unit raise {
       }
     })(((x220 : @kernel.Thm) => @bool.spec(t219, x220))(x221))
   }), t222), @tactics.ap_term_tac), t223), t224), t225)
-  let t215 = @simp.simp_tac(@list.List([@cart.lambda_beta(), @cart.dimindex_3(), @calc_num.arith(), @arith.lt_refl()]))
-  let t214 = @simp.rewrite_tac(@list.List([pad2d3d()]))
+  let t215 = @simp.simp_tac(@list.List([@cart.thm("LAMBDA_BETA"), @cart.thm("DIMINDEX_3"), @calc_num.thm("ARITH"), @arith.thm("LT_REFL")]))
+  let t214 = @simp.rewrite_tac(@list.List([thm_store.get("pad2d3d")]))
   let t227 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.first_x_assum(@tactics.match_mp_tac), t214), t215), t226])
   let t213 = @tactics.repeat_tac(@tactics.strip_tac)
   let t228 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.eq_tac), t213), t227)
@@ -467,24 +425,12 @@ fn step_12() -> Unit raise {
 }
 
 ///|
-/// `FORALL_PAD2D3D_THM`
-pub fn forall_pad2d3d_thm() -> @kernel.Thm {
-  thm_store.get("FORALL_PAD2D3D_THM")
-}
-
-///|
 /// QUANTIFY_PAD2D3D_THM
 fn step_13() -> Unit raise {
   let t230 = @meson.meson_tac(@list.List([]))
-  let t229 = @simp.rewrite_tac(@list.List([@equal.gsym(forall_pad2d3d_thm())]))
+  let t229 = @simp.rewrite_tac(@list.List([@equal.gsym(thm_store.get("FORALL_PAD2D3D_THM"))]))
   let t231 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@meson.meson(@list.List([]), @term_syntax.parse_term("(∃ y : _, (P : (_) -> Bool)(y)) == !(∀ x : _, !P(x))"))])), t229), t230)
   thm_store.set("QUANTIFY_PAD2D3D_THM", @tactics.prove(@term_syntax.parse_term("(∀ P : (Cart[Real, 3]) -> Bool, (∀ y : Cart[Real, 3], op_dollar(y, 3) == real_of_num(0) → P(y)) == (∀ x : Cart[Real, 2], P(pad2d3d(x)))) && (∀ P : (Cart[Real, 3]) -> Bool, (∃ y : Cart[Real, 3], op_dollar(y, 3) == real_of_num(0) && P(y)) == (∃ x : Cart[Real, 2], P(pad2d3d(x))))"), t231))
-}
-
-///|
-/// `QUANTIFY_PAD2D3D_THM`
-pub fn quantify_pad2d3d_thm() -> @kernel.Thm {
-  thm_store.get("QUANTIFY_PAD2D3D_THM")
 }
 
 ///|
@@ -492,15 +438,9 @@ pub fn quantify_pad2d3d_thm() -> @kernel.Thm {
 fn step_14() -> Unit raise {
   let t234 = @tactics.repeat_tac(@tactics.then_tac(@class.cond_cases_tac, @simp.asm_rewrite_tac(@list.List([]))))
   let t233 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t232 = @simp.simp_tac(@list.List([@cart.cart_eq(), @vectors.vector_add_component(), @vectors.vector_mul_component(), @cart.lambda_beta(), @cart.dimindex_2(), @cart.dimindex_3(), @calc_num.arith(), @int.arith_rule(@term_syntax.parse_term("(i : Num) < 3 → i <= 2"))]))
-  let t235 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@vectors.linear(), pad2d3d()])), t232), t233), t234), @calc_rat.real_arith_tac)
+  let t232 = @simp.simp_tac(@list.List([@cart.thm("CART_EQ"), @vectors.thm("VECTOR_ADD_COMPONENT"), @vectors.thm("VECTOR_MUL_COMPONENT"), @cart.thm("LAMBDA_BETA"), @cart.thm("DIMINDEX_2"), @cart.thm("DIMINDEX_3"), @calc_num.thm("ARITH"), @int.arith_rule(@term_syntax.parse_term("(i : Num) < 3 → i <= 2"))]))
+  let t235 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@vectors.thm("linear"), thm_store.get("pad2d3d")])), t232), t233), t234), @calc_rat.real_arith_tac)
   thm_store.set("LINEAR_PAD2D3D", @tactics.prove(@term_syntax.parse_term("linear(pad2d3d)"), t235))
-}
-
-///|
-/// `LINEAR_PAD2D3D`
-pub fn linear_pad2d3d() -> @kernel.Thm {
-  thm_store.get("LINEAR_PAD2D3D")
 }
 
 ///|
@@ -508,34 +448,22 @@ pub fn linear_pad2d3d() -> @kernel.Thm {
 fn step_15() -> Unit raise {
   let t237 = @meson.meson_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("(i : Num) <= 2 → i <= 3"))]))
   let t236 = @simp.rewrite_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("((i : Num) < 3) == (i <= 2)"))]))
-  let t238 = @tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([@cart.cart_eq(), pad2d3d(), @cart.lambda_beta(), @cart.dimindex_3(), @cart.dimindex_2()])), t236), t237)
+  let t238 = @tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([@cart.thm("CART_EQ"), thm_store.get("pad2d3d"), @cart.thm("LAMBDA_BETA"), @cart.thm("DIMINDEX_3"), @cart.thm("DIMINDEX_2")])), t236), t237)
   thm_store.set("INJECTIVE_PAD2D3D", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, 2], ∀ y : Cart[Real, 2], pad2d3d(x) == pad2d3d(y) → x == y"), t238))
-}
-
-///|
-/// `INJECTIVE_PAD2D3D`
-pub fn injective_pad2d3d() -> @kernel.Thm {
-  thm_store.get("INJECTIVE_PAD2D3D")
 }
 
 ///|
 /// NORM_PAD2D3D
 fn step_16() -> Unit raise {
-  let t239 = @tactics.then_tac(@simp.simp_tac(@list.List([@vectors.norm_eq(), @vectors.dot_2(), @vectors.dot_3(), pad2d3d(), @cart.lambda_beta(), @cart.dimindex_2(), @cart.dimindex_3(), @calc_num.arith()])), @calc_rat.real_arith_tac)
+  let t239 = @tactics.then_tac(@simp.simp_tac(@list.List([@vectors.thm("NORM_EQ"), @vectors.thm("DOT_2"), @vectors.thm("DOT_3"), thm_store.get("pad2d3d"), @cart.thm("LAMBDA_BETA"), @cart.thm("DIMINDEX_2"), @cart.thm("DIMINDEX_3"), @calc_num.thm("ARITH")])), @calc_rat.real_arith_tac)
   thm_store.set("NORM_PAD2D3D", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, 2], norm(pad2d3d(x)) == norm(x)"), t239))
-}
-
-///|
-/// `NORM_PAD2D3D`
-pub fn norm_pad2d3d() -> @kernel.Thm {
-  thm_store.get("NORM_PAD2D3D")
 }
 
 ///|
 /// PAD2D3D_QUANTIFY_CONV
 fn step_17() -> Unit raise {
   let gv = @basics.genvar(@term_syntax.parse_type("Cart[Real, 2]"))
-  let pth = @equal.conv_rule(@equal.binop_conv(@equal.binder_conv(@equal.rand_conv(@equal.gen_alpha_conv(gv)))), quantify_pad2d3d_thm())
+  let pth = @equal.conv_rule(@equal.binop_conv(@equal.binder_conv(@equal.rand_conv(@equal.gen_alpha_conv(gv)))), thm_store.get("QUANTIFY_PAD2D3D_THM"))
   let conv1 : (@kernel.Term) -> @kernel.Thm raise = @simp.gen_rewrite_conv(fn(x240 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     x240
   }, @list.List([pth]))
@@ -570,9 +498,9 @@ pub fn pad2d3d_quantify_conv(x : @kernel.Term) -> @kernel.Thm raise {
 /// PAD2D3D_TAC
 fn step_18() -> Unit raise {
   let pad2d3d_tm = @term_syntax.parse_term("pad2d3d")
-  let pths = @list.List([linear_pad2d3d(), injective_pad2d3d(), norm_pad2d3d()])
-  let t243 = @meson.meson_tac(@list.List([linear_pad2d3d(), @vectors.linear_0()]))
-  let t244 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.image_clauses()])), t243)
+  let pths = @list.List([thm_store.get("LINEAR_PAD2D3D"), thm_store.get("INJECTIVE_PAD2D3D"), thm_store.get("NORM_PAD2D3D")])
+  let t243 = @meson.meson_tac(@list.List([thm_store.get("LINEAR_PAD2D3D"), @vectors.thm("LINEAR_0")]))
+  let t244 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.thm("IMAGE_CLAUSES")])), t243)
   let cth = @tactics.prove(@term_syntax.parse_term("{} == IMAGE(pad2d3d, {}) && vec(0) == pad2d3d(vec(0))"), t244)
   let lasttac : ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise = @simp.gen_rewrite_tac(fn(x245 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     let s246 = @equal.redepth_conv(x245)
@@ -604,15 +532,15 @@ pub fn pad2d3d_tac(x : @tactics.Goal) -> @tactics.Goalstate raise {
 ///|
 /// ROTATION_HORIZONTAL_LINE
 fn step_19() -> Unit raise {
-  let t264 = @simp.asm_rewrite_tac(@list.List([@cart.dimindex_ge_1()]))
+  let t264 = @simp.asm_rewrite_tac(@list.List([@cart.thm("DIMINDEX_GE_1")]))
   let t263 = @tactics.match_mp_tac(@int.arith_rule(@term_syntax.parse_term("!((n : Num) == 1) && 1 <= n → 2 <= n")))
-  let t262 = @simp.rewrite_tac(@list.List([@vectors.real_abs_norm(), @realarith.real_mul_rid()]))
-  let t261 = @simp.simp_tac(@list.List([@vectors.norm_mul(), @vectors.norm_basis(), @arith.le_refl(), @cart.dimindex_ge_1()]))
-  let t260 = @tactics.match_mp_tac(@determinants.rotation_exists())
-  let t259 = @simp.simp_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("1 < (k : Num) → !(k == 1)")), @calc_int.real_mul_rzero()]))
-  let t258 = @simp.simp_tac(@list.List([@vectors.vector_mul_component(), @arith.lt_imp_le(), @vectors.basis_component()]))
+  let t262 = @simp.rewrite_tac(@list.List([@vectors.thm("REAL_ABS_NORM"), @realarith.thm("REAL_MUL_RID")]))
+  let t261 = @simp.simp_tac(@list.List([@vectors.thm("NORM_MUL"), @vectors.thm("NORM_BASIS"), @arith.thm("LE_REFL"), @cart.thm("DIMINDEX_GE_1")]))
+  let t260 = @tactics.match_mp_tac(@determinants.thm("ROTATION_EXISTS"))
+  let t259 = @simp.simp_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("1 < (k : Num) → !(k == 1)")), @calc_int.thm("REAL_MUL_RZERO")]))
+  let t258 = @simp.simp_tac(@list.List([@vectors.thm("VECTOR_MUL_COMPONENT"), @arith.thm("LT_IMP_LE"), @vectors.thm("BASIS_COMPONENT")]))
   let t265 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.exists_tac(@term_syntax.parse_term("(op_pct : (Real, Cart[Real, N]) -> Cart[Real, N])((norm : (Cart[Real, N]) -> Real)((a : Cart[Real, N])), (basis : (Num) -> Cart[Real, N])(1))")), t258), t259), t260), t261), t262), t263), t264)
-  let t257 = @simp.asm_simp_tac(@list.List([@determinants.det_i(), @vectors.matrix_id(), @determinants.orthogonal_transformation_id(), @arith.lte_antisym()]))
+  let t257 = @simp.asm_simp_tac(@list.List([@determinants.thm("DET_I"), @vectors.thm("MATRIX_ID"), @determinants.thm("ORTHOGONAL_TRANSFORMATION_ID"), @arith.thm("LTE_ANTISYM")]))
   let t256 = @term_syntax.parse_term("(x : Cart[Real, N]) => x")
   let t266 = @list.List([@tactics.then_tac(@tactics.map_every(fn(x253 : @kernel.Term) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s254 = @tactics.exists_tac(x253)
@@ -625,18 +553,12 @@ fn step_19() -> Unit raise {
 }
 
 ///|
-/// `ROTATION_HORIZONTAL_LINE`
-pub fn rotation_horizontal_line() -> @kernel.Thm {
-  thm_store.get("ROTATION_HORIZONTAL_LINE")
-}
-
-///|
 /// GEOM_HORIZONTAL_LINE_RULE
 fn step_20() -> Unit raise {
-  let t275 = @meson.asm_meson_tac(@list.List([@determinants.orthogonal_transformation_surjective()]))
-  let t276 = @tactics.then_tac(@tactics.match_mp_tac(@vectors.quantify_surjection_thm()), t275)
-  let t274 = @meson.meson_tac(@list.List([@vectors.linear_0()]))
-  let t272 = @drule.match_mp(@determinants.orthogonal_transformation_linear())
+  let t275 = @meson.asm_meson_tac(@list.List([@determinants.thm("ORTHOGONAL_TRANSFORMATION_SURJECTIVE")]))
+  let t276 = @tactics.then_tac(@tactics.match_mp_tac(@vectors.thm("QUANTIFY_SURJECTION_THM")), t275)
+  let t274 = @meson.meson_tac(@list.List([@vectors.thm("LINEAR_0")]))
+  let t272 = @drule.match_mp(@determinants.thm("ORTHOGONAL_TRANSFORMATION_LINEAR"))
   let t277 = @list.List([@tactics.then_tac(@tactics.first_x_assum(fn(x273 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     (fn(x269 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
       let s270 = @tactics.mp_tac(x269)
@@ -645,20 +567,20 @@ fn step_20() -> Unit raise {
       }
     })(t272(x273))
   }), t274), t276])
-  let t268 = @simp.rewrite_tac(@list.List([@sets.image_clauses()]))
+  let t268 = @simp.rewrite_tac(@list.List([@sets.thm("IMAGE_CLAUSES")]))
   let t278 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.disch_tac), t268), @tactics.conj_tac), t277)
   let pth = @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, N], orthogonal_transformation(f) → (vec(0) == f(vec(0)) && {} == IMAGE(f, {})) && ((∀ P : (Cart[Real, N]) -> Bool, (∀ x : Cart[Real, N], P(x)) == (∀ x : Cart[Real, N], P(f(x)))) && (∀ P : (Cart[Real, N]) -> Bool, (∃ x : Cart[Real, N], P(x)) == (∃ x : Cart[Real, N], P(f(x)))) && (∀ Q : ((Cart[Real, N]) -> Bool) -> Bool, (∀ s : (Cart[Real, N]) -> Bool, Q(s)) == (∀ s : (Cart[Real, N]) -> Bool, Q(IMAGE(f, s)))) && (∀ Q : ((Cart[Real, N]) -> Bool) -> Bool, (∃ s : (Cart[Real, N]) -> Bool, Q(s)) == (∃ s : (Cart[Real, N]) -> Bool, Q(IMAGE(f, s))))) && (∀ P : (Cart[Real, N]) -> Bool, {(x : Cart[Real, N]) | P(x)} == IMAGE(f, {(x : Cart[Real, N]) | P(f(x))}))"), t278)
-  let t281 = @meson.asm_meson_tac(@list.List([@determinants.orthogonal_transformation_v1()]))
-  let t282 = @meson.asm_meson_tac(@list.List([@determinants.orthogonal_transformation_surjective()]))
-  let t283 = @meson.asm_meson_tac(@list.List([@determinants.orthogonal_transformation_injective()]))
-  let t284 = @list.List([@simp.asm_simp_tac(@list.List([@determinants.orthogonal_transformation_linear()])), t283, t282, t281])
+  let t281 = @meson.asm_meson_tac(@list.List([@determinants.thm("ORTHOGONAL_TRANSFORMATION")]))
+  let t282 = @meson.asm_meson_tac(@list.List([@determinants.thm("ORTHOGONAL_TRANSFORMATION_SURJECTIVE")]))
+  let t283 = @meson.asm_meson_tac(@list.List([@determinants.thm("ORTHOGONAL_TRANSFORMATION_INJECTIVE")]))
+  let t284 = @list.List([@simp.asm_simp_tac(@list.List([@determinants.thm("ORTHOGONAL_TRANSFORMATION_LINEAR")])), t283, t282, t281])
   let t280 = @tactics.repeat_tac(@tactics.conj_tac)
   let t279 = @simp.asm_rewrite_tac(@list.List([]))
   let t285 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.strip_tac), t279), t280), t284)
   let oth = @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, N], (orthogonal_transformation : ((Cart[Real, N]) -> Cart[Real, N]) -> Bool)(f) && (det : (Cart[Cart[Real, N], N]) -> Real)((matrix : ((Cart[Real, N]) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])(f)) == real_of_num(1) → (linear : ((Cart[Real, N]) -> Cart[Real, N]) -> Bool)(f) && (∀ x : Cart[Real, N], ∀ y : Cart[Real, N], f(x) == f(y) → x == y) && (∀ y : Cart[Real, N], ∃ x : Cart[Real, N], f(x) == y) && (∀ x : Cart[Real, N], (norm : (Cart[Real, N]) -> Real)(f(x)) == (norm : (Cart[Real, N]) -> Real)(x)) && (2 <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (det : (Cart[Cart[Real, N], N]) -> Real)((matrix : ((Cart[Real, N]) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])(f)) == real_of_num(1))"), t285)
   let t287 = @meson.meson_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("1 < 2 && 1 < 3"))]))
   let t286 = @int.arith_rule(@term_syntax.parse_term("((k : Num) <= 2) == (k == 2 || !(1 < k))"))
-  let t288 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@cart.dimindex_2(), @cart.dimindex_3(), @int.arith_rule(@term_syntax.parse_term("((k : Num) <= 3) == (k == 3 || k <= 2)")), t286])), t287)
+  let t288 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@cart.thm("DIMINDEX_2"), @cart.thm("DIMINDEX_3"), @int.arith_rule(@term_syntax.parse_term("((k : Num) <= 3) == (k == 3 || k <= 2)")), t286])), t287)
   let sth = @tactics.prove(@term_syntax.parse_term("(∀ k : Num, 1 < k && k <= (dimindex : ((2) -> Bool) -> Num)((UNIV : (2) -> Bool)) → (op_dollar : (Cart[Real, _], Num) -> Real)((b : Cart[Real, _]), k) == real_of_num(0)) == ((op_dollar : (Cart[Real, _], Num) -> Real)(b, 2) == real_of_num(0)) && (∀ k : Num, 1 < k && k <= (dimindex : ((3) -> Bool) -> Num)((UNIV : (3) -> Bool)) → (op_dollar : (Cart[Real, _], Num) -> Real)(b, k) == real_of_num(0)) == ((op_dollar : (Cart[Real, _], Num) -> Real)(b, 2) == real_of_num(0) && (op_dollar : (Cart[Real, _], Num) -> Real)(b, 3) == real_of_num(0))"), t288)
   let sfn : (@kernel.Thm) -> @kernel.Thm raise = @simp.gen_rewrite_rule(fn(x289 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     let s290 = @equal.once_depth_conv(x289)
@@ -669,7 +591,7 @@ fn step_20() -> Unit raise {
   geom_horizontal_line_rule_c.set(fn(x292 : @kernel.Term) -> @kernel.Thm raise {
     let tm = x292
     let (x, bod) = @basics.dest_forall(tm)
-    let th1 = @determinants.exists_genvar_rule(sfn(@bool.ispec(x, rotation_horizontal_line())))
+    let th1 = @determinants.exists_genvar_rule(sfn(@bool.ispec(x, thm_store.get("ROTATION_HORIZONTAL_LINE"))))
     match @basics.strip_exists(@kernel.concl(th1)) {
       (More(a, tail=More(f, tail=Empty)), tm1) => {
         let (th_orth, th2) = @bool.conj_pair(@kernel.assume_rule(tm1))
@@ -711,7 +633,7 @@ fn step_20() -> Unit raise {
           let th9_1 = @kernel.eq_mp(@equal.sym(th6), t305)
           let th10_1 = @lib.itlist(@bool.simple_choose, @list.List([a, f]), @bool.disch(mtm, th9_1))
           let th11 = @bool.gen(x, @bool.prove_hyp(th1, th10_1))
-          @drule.match_mp(@theorems.mono_forall())(th11)
+          @drule.match_mp(@theorems.thm("MONO_FORALL"))(th11)
         }
       }
       _ => raise @lib.MatchFailure("tscript.ml:357")

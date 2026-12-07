@@ -25,67 +25,67 @@ test "Examples/miller_rabin matches Examples/miller_rabin.ml" {
   log.capture_stdout()
   // BEGIN generated theorem list
   log.attempt("miller_rabin_composite", () => {
-    sthm(@miller_rabin.miller_rabin_composite())
+    sthm(@miller_rabin.thm("miller_rabin_composite"))
   })
   log.attempt("miller_rabin_pseudoprime", () => {
-    sthm(@miller_rabin.miller_rabin_pseudoprime())
+    sthm(@miller_rabin.thm("miller_rabin_pseudoprime"))
   })
   log.attempt("NOT_MILLER_RABIN_COMPOSITE", () => {
-    sthm(@miller_rabin.not_miller_rabin_composite())
+    sthm(@miller_rabin.thm("NOT_MILLER_RABIN_COMPOSITE"))
   })
   log.attempt("NOT_MILLER_RABIN_PSEUDOPRIME", () => {
-    sthm(@miller_rabin.not_miller_rabin_pseudoprime())
+    sthm(@miller_rabin.thm("NOT_MILLER_RABIN_PSEUDOPRIME"))
   })
   log.attempt("MILLER_RABIN_IMP_FERMAT_PSEUDOPRIME_EXPLICIT", () => {
-    sthm(@miller_rabin.miller_rabin_imp_fermat_pseudoprime_explicit())
+    sthm(@miller_rabin.thm("MILLER_RABIN_IMP_FERMAT_PSEUDOPRIME_EXPLICIT"))
   })
   log.attempt("MILLER_RABIN_EQ_FERMAT_PSEUDOPRIME_EXPLICIT", () => {
-    sthm(@miller_rabin.miller_rabin_eq_fermat_pseudoprime_explicit())
+    sthm(@miller_rabin.thm("MILLER_RABIN_EQ_FERMAT_PSEUDOPRIME_EXPLICIT"))
   })
   log.attempt("PRIME_IMP_MILLER_RABIN_PSEUDOPRIME", () => {
-    sthm(@miller_rabin.prime_imp_miller_rabin_pseudoprime())
+    sthm(@miller_rabin.thm("PRIME_IMP_MILLER_RABIN_PSEUDOPRIME"))
   })
   log.attempt("PRIME_IMP_MILLER_RABIN_PSEUDOPRIME_ALT", () => {
-    sthm(@miller_rabin.prime_imp_miller_rabin_pseudoprime_alt())
+    sthm(@miller_rabin.thm("PRIME_IMP_MILLER_RABIN_PSEUDOPRIME_ALT"))
   })
   log.attempt("MILLER_RABIN_COMPOSITE_IMP_COMPOSITE", () => {
-    sthm(@miller_rabin.miller_rabin_composite_imp_composite())
+    sthm(@miller_rabin.thm("MILLER_RABIN_COMPOSITE_IMP_COMPOSITE"))
   })
   log.attempt("MILLER_RABIN_COMPOSITE_IMP_COMPOSITE_ALT", () => {
-    sthm(@miller_rabin.miller_rabin_composite_imp_composite_alt())
+    sthm(@miller_rabin.thm("MILLER_RABIN_COMPOSITE_IMP_COMPOSITE_ALT"))
   })
   log.attempt("MILLER_RABIN_PSEUDOPRIME_IMP_COPRIME", () => {
-    sthm(@miller_rabin.miller_rabin_pseudoprime_imp_coprime())
+    sthm(@miller_rabin.thm("MILLER_RABIN_PSEUDOPRIME_IMP_COPRIME"))
   })
   log.attempt("MILLER_RABIN_PSEUDOPRIME_CONG", () => {
-    sthm(@miller_rabin.miller_rabin_pseudoprime_cong())
+    sthm(@miller_rabin.thm("MILLER_RABIN_PSEUDOPRIME_CONG"))
   })
   log.attempt("MILLER_RABIN_PSEUDOPRIME_1", () => {
-    sthm(@miller_rabin.miller_rabin_pseudoprime_1())
+    sthm(@miller_rabin.thm("MILLER_RABIN_PSEUDOPRIME_1"))
   })
   log.attempt("MILLER_RABIN_PSEUDOPRIME_MOD_1", () => {
-    sthm(@miller_rabin.miller_rabin_pseudoprime_mod_1())
+    sthm(@miller_rabin.thm("MILLER_RABIN_PSEUDOPRIME_MOD_1"))
   })
   log.attempt("MILLER_RABIN_PSEUDOPRIME_INVERSE_MOD", () => {
-    sthm(@miller_rabin.miller_rabin_pseudoprime_inverse_mod())
+    sthm(@miller_rabin.thm("MILLER_RABIN_PSEUDOPRIME_INVERSE_MOD"))
   })
   log.attempt("BOUND_POWER_RESIDUES_MODULO_ODD_COPRIME", () => {
-    sthm(@miller_rabin.bound_power_residues_modulo_odd_coprime())
+    sthm(@miller_rabin.thm("BOUND_POWER_RESIDUES_MODULO_ODD_COPRIME"))
   })
   log.attempt("MILLER_RABIN_PSEUDOPRIME_BOUND_GEN", () => {
-    sthm(@miller_rabin.miller_rabin_pseudoprime_bound_gen())
+    sthm(@miller_rabin.thm("MILLER_RABIN_PSEUDOPRIME_BOUND_GEN"))
   })
   log.attempt("MILLER_RABIN_PSEUDOPRIME_BOUND_PHI", () => {
-    sthm(@miller_rabin.miller_rabin_pseudoprime_bound_phi())
+    sthm(@miller_rabin.thm("MILLER_RABIN_PSEUDOPRIME_BOUND_PHI"))
   })
   log.attempt("ABSOLUTE_MILLER_RABIN_PSEUDOPRIME", () => {
-    sthm(@miller_rabin.absolute_miller_rabin_pseudoprime())
+    sthm(@miller_rabin.thm("ABSOLUTE_MILLER_RABIN_PSEUDOPRIME"))
   })
   log.attempt("MILLER_RABIN_PSEUDOPRIME_BOUND_LT", () => {
-    sthm(@miller_rabin.miller_rabin_pseudoprime_bound_lt())
+    sthm(@miller_rabin.thm("MILLER_RABIN_PSEUDOPRIME_BOUND_LT"))
   })
   log.attempt("MILLER_RABIN_PSEUDOPRIME_BOUND", () => {
-    sthm(@miller_rabin.miller_rabin_pseudoprime_bound())
+    sthm(@miller_rabin.thm("MILLER_RABIN_PSEUDOPRIME_BOUND"))
   })
   // END generated theorem list
   let tm = @term_syntax.parse_term

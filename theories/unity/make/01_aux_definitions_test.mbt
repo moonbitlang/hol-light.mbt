@@ -21,7 +21,7 @@ test "Unity/aux_definitions matches Unity/aux_definitions.ml" {
   log.show_theory_trace("Unity/aux_definitions")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("LIST_INDUCT", () => sthm(@aux_definitions.list_induct()))
+  log.attempt("LIST_INDUCT", () => sthm(@aux_definitions.thm("LIST_INDUCT")))
   // END generated theorem list
   let _ = @term_syntax.parse_term
   log.attempt("types", () => {

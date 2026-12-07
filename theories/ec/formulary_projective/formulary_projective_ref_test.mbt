@@ -26,34 +26,34 @@ test "EC/formulary_projective matches EC/formulary_projective.ml" {
   log.capture_stdout()
   // BEGIN generated theorem list
   log.attempt("pr_dbl_2007_bl", () => {
-    sthm(@formulary_projective.pr_dbl_2007_bl())
+    sthm(@formulary_projective.thm("pr_dbl_2007_bl"))
   })
   log.attempt("PR_DBL_2007_BL", () => {
-    sthm(@formulary_projective.pr_dbl_2007_bl_v1())
+    sthm(@formulary_projective.thm("PR_DBL_2007_BL"))
   })
   log.attempt("p3_dbl_2007_bl_2", () => {
-    sthm(@formulary_projective.p3_dbl_2007_bl_2())
+    sthm(@formulary_projective.thm("p3_dbl_2007_bl_2"))
   })
   log.attempt("P3_DBL_2007_BL_2", () => {
-    sthm(@formulary_projective.p3_dbl_2007_bl_2_v1())
+    sthm(@formulary_projective.thm("P3_DBL_2007_BL_2"))
   })
   log.attempt("p0_dbl_2007_bl", () => {
-    sthm(@formulary_projective.p0_dbl_2007_bl())
+    sthm(@formulary_projective.thm("p0_dbl_2007_bl"))
   })
   log.attempt("P0_DBL_2007_BL", () => {
-    sthm(@formulary_projective.p0_dbl_2007_bl_v1())
+    sthm(@formulary_projective.thm("P0_DBL_2007_BL"))
   })
   log.attempt("pr_add_1998_cmo_2", () => {
-    sthm(@formulary_projective.pr_add_1998_cmo_2())
+    sthm(@formulary_projective.thm("pr_add_1998_cmo_2"))
   })
   log.attempt("PR_ADD_1998_CMO_2", () => {
-    sthm(@formulary_projective.pr_add_1998_cmo_2_v1())
+    sthm(@formulary_projective.thm("PR_ADD_1998_CMO_2"))
   })
   log.attempt("pr_madd_1998_cmo", () => {
-    sthm(@formulary_projective.pr_madd_1998_cmo())
+    sthm(@formulary_projective.thm("pr_madd_1998_cmo"))
   })
   log.attempt("PR_MADD_1998_CMO", () => {
-    sthm(@formulary_projective.pr_madd_1998_cmo_v1())
+    sthm(@formulary_projective.thm("PR_MADD_1998_CMO"))
   })
   // END generated theorem list
   let tm = @term_syntax.parse_term

@@ -25,977 +25,977 @@ test "Multivariate/paths matches Multivariate/paths.ml" {
   log.show_theory_trace("Multivariate/paths")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("path", () => sthm(@paths.path()))
-  log.attempt("pathstart", () => sthm(@paths.pathstart()))
-  log.attempt("pathfinish", () => sthm(@paths.pathfinish()))
-  log.attempt("path_image", () => sthm(@paths.path_image()))
-  log.attempt("reversepath", () => sthm(@paths.reversepath()))
-  log.attempt("joinpaths", () => sthm(@paths.joinpaths()))
-  log.attempt("simple_path", () => sthm(@paths.simple_path()))
-  log.attempt("arc", () => sthm(@paths.arc()))
-  log.attempt("PATH_IN_EUCLIDEAN", () => sthm(@paths.path_in_euclidean()))
-  log.attempt("PATH_EUCLIDEAN", () => sthm(@paths.path_euclidean()))
-  log.attempt("PATH_PATH_IN", () => sthm(@paths.path_path_in()))
-  log.attempt("PATH_EQ", () => sthm(@paths.path_eq()))
+  log.attempt("path", () => sthm(@paths.thm("path")))
+  log.attempt("pathstart", () => sthm(@paths.thm("pathstart")))
+  log.attempt("pathfinish", () => sthm(@paths.thm("pathfinish")))
+  log.attempt("path_image", () => sthm(@paths.thm("path_image")))
+  log.attempt("reversepath", () => sthm(@paths.thm("reversepath")))
+  log.attempt("joinpaths", () => sthm(@paths.thm("joinpaths")))
+  log.attempt("simple_path", () => sthm(@paths.thm("simple_path")))
+  log.attempt("arc", () => sthm(@paths.thm("arc")))
+  log.attempt("PATH_IN_EUCLIDEAN", () => sthm(@paths.thm("PATH_IN_EUCLIDEAN")))
+  log.attempt("PATH_EUCLIDEAN", () => sthm(@paths.thm("PATH_EUCLIDEAN")))
+  log.attempt("PATH_PATH_IN", () => sthm(@paths.thm("PATH_PATH_IN")))
+  log.attempt("PATH_EQ", () => sthm(@paths.thm("PATH_EQ")))
   log.attempt("PATH_CONTINUOUS_IMAGE", () => {
-    sthm(@paths.path_continuous_image())
+    sthm(@paths.thm("PATH_CONTINUOUS_IMAGE"))
   })
-  log.attempt("PATH_TRANSLATION_EQ", () => sthm(@paths.path_translation_eq()))
-  log.attempt("PATH_LINEAR_IMAGE_EQ", () => sthm(@paths.path_linear_image_eq()))
+  log.attempt("PATH_TRANSLATION_EQ", () => sthm(@paths.thm("PATH_TRANSLATION_EQ")))
+  log.attempt("PATH_LINEAR_IMAGE_EQ", () => sthm(@paths.thm("PATH_LINEAR_IMAGE_EQ")))
   log.attempt("PATHSTART_TRANSLATION", () => {
-    sthm(@paths.pathstart_translation())
+    sthm(@paths.thm("PATHSTART_TRANSLATION"))
   })
   log.attempt("PATHSTART_LINEAR_IMAGE_EQ", () => {
-    sthm(@paths.pathstart_linear_image_eq())
+    sthm(@paths.thm("PATHSTART_LINEAR_IMAGE_EQ"))
   })
   log.attempt("PATHFINISH_TRANSLATION", () => {
-    sthm(@paths.pathfinish_translation())
+    sthm(@paths.thm("PATHFINISH_TRANSLATION"))
   })
   log.attempt("PATHFINISH_LINEAR_IMAGE", () => {
-    sthm(@paths.pathfinish_linear_image())
+    sthm(@paths.thm("PATHFINISH_LINEAR_IMAGE"))
   })
   log.attempt("PATH_IMAGE_TRANSLATION", () => {
-    sthm(@paths.path_image_translation())
+    sthm(@paths.thm("PATH_IMAGE_TRANSLATION"))
   })
   log.attempt("PATH_IMAGE_LINEAR_IMAGE", () => {
-    sthm(@paths.path_image_linear_image())
+    sthm(@paths.thm("PATH_IMAGE_LINEAR_IMAGE"))
   })
   log.attempt("REVERSEPATH_TRANSLATION", () => {
-    sthm(@paths.reversepath_translation())
+    sthm(@paths.thm("REVERSEPATH_TRANSLATION"))
   })
   log.attempt("REVERSEPATH_LINEAR_IMAGE", () => {
-    sthm(@paths.reversepath_linear_image())
+    sthm(@paths.thm("REVERSEPATH_LINEAR_IMAGE"))
   })
   log.attempt("JOINPATHS_TRANSLATION", () => {
-    sthm(@paths.joinpaths_translation())
+    sthm(@paths.thm("JOINPATHS_TRANSLATION"))
   })
   log.attempt("JOINPATHS_LINEAR_IMAGE", () => {
-    sthm(@paths.joinpaths_linear_image())
+    sthm(@paths.thm("JOINPATHS_LINEAR_IMAGE"))
   })
   log.attempt("SIMPLE_PATH_TRANSLATION_EQ", () => {
-    sthm(@paths.simple_path_translation_eq())
+    sthm(@paths.thm("SIMPLE_PATH_TRANSLATION_EQ"))
   })
   log.attempt("SIMPLE_PATH_LINEAR_IMAGE_EQ", () => {
-    sthm(@paths.simple_path_linear_image_eq())
+    sthm(@paths.thm("SIMPLE_PATH_LINEAR_IMAGE_EQ"))
   })
-  log.attempt("ARC_TRANSLATION_EQ", () => sthm(@paths.arc_translation_eq()))
-  log.attempt("ARC_LINEAR_IMAGE_EQ", () => sthm(@paths.arc_linear_image_eq()))
+  log.attempt("ARC_TRANSLATION_EQ", () => sthm(@paths.thm("ARC_TRANSLATION_EQ")))
+  log.attempt("ARC_LINEAR_IMAGE_EQ", () => sthm(@paths.thm("ARC_LINEAR_IMAGE_EQ")))
   log.attempt("SIMPLE_PATH_CONTINUOUS_IMAGE", () => {
-    sthm(@paths.simple_path_continuous_image())
+    sthm(@paths.thm("SIMPLE_PATH_CONTINUOUS_IMAGE"))
   })
-  log.attempt("ARC_CONTINUOUS_IMAGE", () => sthm(@paths.arc_continuous_image()))
-  log.attempt("ARC_IMP_SIMPLE_PATH", () => sthm(@paths.arc_imp_simple_path()))
-  log.attempt("ARC_IMP_PATH", () => sthm(@paths.arc_imp_path()))
-  log.attempt("SIMPLE_PATH_IMP_PATH", () => sthm(@paths.simple_path_imp_path()))
-  log.attempt("SIMPLE_PATH_CASES", () => sthm(@paths.simple_path_cases()))
-  log.attempt("SIMPLE_PATH_IMP_ARC", () => sthm(@paths.simple_path_imp_arc()))
-  log.attempt("ARC_DISTINCT_ENDS", () => sthm(@paths.arc_distinct_ends()))
-  log.attempt("ARC_SIMPLE_PATH", () => sthm(@paths.arc_simple_path()))
-  log.attempt("SIMPLE_PATH_EQ_ARC", () => sthm(@paths.simple_path_eq_arc()))
-  log.attempt("PATH_IMAGE_NONEMPTY", () => sthm(@paths.path_image_nonempty()))
+  log.attempt("ARC_CONTINUOUS_IMAGE", () => sthm(@paths.thm("ARC_CONTINUOUS_IMAGE")))
+  log.attempt("ARC_IMP_SIMPLE_PATH", () => sthm(@paths.thm("ARC_IMP_SIMPLE_PATH")))
+  log.attempt("ARC_IMP_PATH", () => sthm(@paths.thm("ARC_IMP_PATH")))
+  log.attempt("SIMPLE_PATH_IMP_PATH", () => sthm(@paths.thm("SIMPLE_PATH_IMP_PATH")))
+  log.attempt("SIMPLE_PATH_CASES", () => sthm(@paths.thm("SIMPLE_PATH_CASES")))
+  log.attempt("SIMPLE_PATH_IMP_ARC", () => sthm(@paths.thm("SIMPLE_PATH_IMP_ARC")))
+  log.attempt("ARC_DISTINCT_ENDS", () => sthm(@paths.thm("ARC_DISTINCT_ENDS")))
+  log.attempt("ARC_SIMPLE_PATH", () => sthm(@paths.thm("ARC_SIMPLE_PATH")))
+  log.attempt("SIMPLE_PATH_EQ_ARC", () => sthm(@paths.thm("SIMPLE_PATH_EQ_ARC")))
+  log.attempt("PATH_IMAGE_NONEMPTY", () => sthm(@paths.thm("PATH_IMAGE_NONEMPTY")))
   log.attempt("PATHSTART_IN_PATH_IMAGE", () => {
-    sthm(@paths.pathstart_in_path_image())
+    sthm(@paths.thm("PATHSTART_IN_PATH_IMAGE"))
   })
   log.attempt("PATHFINISH_IN_PATH_IMAGE", () => {
-    sthm(@paths.pathfinish_in_path_image())
+    sthm(@paths.thm("PATHFINISH_IN_PATH_IMAGE"))
   })
-  log.attempt("CONNECTED_PATH_IMAGE", () => sthm(@paths.connected_path_image()))
-  log.attempt("COMPACT_PATH_IMAGE", () => sthm(@paths.compact_path_image()))
-  log.attempt("BOUNDED_PATH_IMAGE", () => sthm(@paths.bounded_path_image()))
-  log.attempt("CLOSED_PATH_IMAGE", () => sthm(@paths.closed_path_image()))
+  log.attempt("CONNECTED_PATH_IMAGE", () => sthm(@paths.thm("CONNECTED_PATH_IMAGE")))
+  log.attempt("COMPACT_PATH_IMAGE", () => sthm(@paths.thm("COMPACT_PATH_IMAGE")))
+  log.attempt("BOUNDED_PATH_IMAGE", () => sthm(@paths.thm("BOUNDED_PATH_IMAGE")))
+  log.attempt("CLOSED_PATH_IMAGE", () => sthm(@paths.thm("CLOSED_PATH_IMAGE")))
   log.attempt("CONNECTED_SIMPLE_PATH_IMAGE", () => {
-    sthm(@paths.connected_simple_path_image())
+    sthm(@paths.thm("CONNECTED_SIMPLE_PATH_IMAGE"))
   })
   log.attempt("COMPACT_SIMPLE_PATH_IMAGE", () => {
-    sthm(@paths.compact_simple_path_image())
+    sthm(@paths.thm("COMPACT_SIMPLE_PATH_IMAGE"))
   })
   log.attempt("BOUNDED_SIMPLE_PATH_IMAGE", () => {
-    sthm(@paths.bounded_simple_path_image())
+    sthm(@paths.thm("BOUNDED_SIMPLE_PATH_IMAGE"))
   })
   log.attempt("CLOSED_SIMPLE_PATH_IMAGE", () => {
-    sthm(@paths.closed_simple_path_image())
+    sthm(@paths.thm("CLOSED_SIMPLE_PATH_IMAGE"))
   })
-  log.attempt("CONNECTED_ARC_IMAGE", () => sthm(@paths.connected_arc_image()))
-  log.attempt("COMPACT_ARC_IMAGE", () => sthm(@paths.compact_arc_image()))
-  log.attempt("BOUNDED_ARC_IMAGE", () => sthm(@paths.bounded_arc_image()))
-  log.attempt("CLOSED_ARC_IMAGE", () => sthm(@paths.closed_arc_image()))
-  log.attempt("PATHSTART_COMPOSE", () => sthm(@paths.pathstart_compose()))
-  log.attempt("PATHFINISH_COMPOSE", () => sthm(@paths.pathfinish_compose()))
-  log.attempt("PATH_IMAGE_COMPOSE", () => sthm(@paths.path_image_compose()))
-  log.attempt("PATH_COMPOSE_JOIN", () => sthm(@paths.path_compose_join()))
+  log.attempt("CONNECTED_ARC_IMAGE", () => sthm(@paths.thm("CONNECTED_ARC_IMAGE")))
+  log.attempt("COMPACT_ARC_IMAGE", () => sthm(@paths.thm("COMPACT_ARC_IMAGE")))
+  log.attempt("BOUNDED_ARC_IMAGE", () => sthm(@paths.thm("BOUNDED_ARC_IMAGE")))
+  log.attempt("CLOSED_ARC_IMAGE", () => sthm(@paths.thm("CLOSED_ARC_IMAGE")))
+  log.attempt("PATHSTART_COMPOSE", () => sthm(@paths.thm("PATHSTART_COMPOSE")))
+  log.attempt("PATHFINISH_COMPOSE", () => sthm(@paths.thm("PATHFINISH_COMPOSE")))
+  log.attempt("PATH_IMAGE_COMPOSE", () => sthm(@paths.thm("PATH_IMAGE_COMPOSE")))
+  log.attempt("PATH_COMPOSE_JOIN", () => sthm(@paths.thm("PATH_COMPOSE_JOIN")))
   log.attempt("PATH_COMPOSE_REVERSEPATH", () => {
-    sthm(@paths.path_compose_reversepath())
+    sthm(@paths.thm("PATH_COMPOSE_REVERSEPATH"))
   })
-  log.attempt("JOIN_PATHS_EQ", () => sthm(@paths.join_paths_eq()))
+  log.attempt("JOIN_PATHS_EQ", () => sthm(@paths.thm("JOIN_PATHS_EQ")))
   log.attempt("CARD_EQ_SIMPLE_PATH_IMAGE", () => {
-    sthm(@paths.card_eq_simple_path_image())
+    sthm(@paths.thm("CARD_EQ_SIMPLE_PATH_IMAGE"))
   })
   log.attempt("INFINITE_SIMPLE_PATH_IMAGE", () => {
-    sthm(@paths.infinite_simple_path_image())
+    sthm(@paths.thm("INFINITE_SIMPLE_PATH_IMAGE"))
   })
-  log.attempt("CARD_EQ_ARC_IMAGE", () => sthm(@paths.card_eq_arc_image()))
-  log.attempt("INFINITE_ARC_IMAGE", () => sthm(@paths.infinite_arc_image()))
-  log.attempt("JOINPATHS", () => sthm(@paths.joinpaths_v1()))
+  log.attempt("CARD_EQ_ARC_IMAGE", () => sthm(@paths.thm("CARD_EQ_ARC_IMAGE")))
+  log.attempt("INFINITE_ARC_IMAGE", () => sthm(@paths.thm("INFINITE_ARC_IMAGE")))
+  log.attempt("JOINPATHS", () => sthm(@paths.thm("JOINPATHS")))
   log.attempt("REVERSEPATH_REVERSEPATH", () => {
-    sthm(@paths.reversepath_reversepath())
+    sthm(@paths.thm("REVERSEPATH_REVERSEPATH"))
   })
   log.attempt("PATHSTART_REVERSEPATH", () => {
-    sthm(@paths.pathstart_reversepath())
+    sthm(@paths.thm("PATHSTART_REVERSEPATH"))
   })
   log.attempt("PATHFINISH_REVERSEPATH", () => {
-    sthm(@paths.pathfinish_reversepath())
+    sthm(@paths.thm("PATHFINISH_REVERSEPATH"))
   })
-  log.attempt("PATHSTART_JOIN", () => sthm(@paths.pathstart_join()))
-  log.attempt("PATHFINISH_JOIN", () => sthm(@paths.pathfinish_join()))
+  log.attempt("PATHSTART_JOIN", () => sthm(@paths.thm("PATHSTART_JOIN")))
+  log.attempt("PATHFINISH_JOIN", () => sthm(@paths.thm("PATHFINISH_JOIN")))
   log.attempt("PATH_IMAGE_REVERSEPATH", () => {
-    sthm(@paths.path_image_reversepath())
+    sthm(@paths.thm("PATH_IMAGE_REVERSEPATH"))
   })
-  log.attempt("PATH_REVERSEPATH", () => sthm(@paths.path_reversepath()))
-  log.attempt("PATH_JOIN", () => sthm(@paths.path_join()))
-  log.attempt("PATH_JOIN_IMP", () => sthm(@paths.path_join_imp()))
+  log.attempt("PATH_REVERSEPATH", () => sthm(@paths.thm("PATH_REVERSEPATH")))
+  log.attempt("PATH_JOIN", () => sthm(@paths.thm("PATH_JOIN")))
+  log.attempt("PATH_JOIN_IMP", () => sthm(@paths.thm("PATH_JOIN_IMP")))
   log.attempt("PATH_IMAGE_JOIN_SUBSET", () => {
-    sthm(@paths.path_image_join_subset())
+    sthm(@paths.thm("PATH_IMAGE_JOIN_SUBSET"))
   })
   log.attempt("SUBSET_PATH_IMAGE_JOIN", () => {
-    sthm(@paths.subset_path_image_join())
+    sthm(@paths.thm("SUBSET_PATH_IMAGE_JOIN"))
   })
-  log.attempt("PATH_IMAGE_JOIN", () => sthm(@paths.path_image_join()))
+  log.attempt("PATH_IMAGE_JOIN", () => sthm(@paths.thm("PATH_IMAGE_JOIN")))
   log.attempt("NOT_IN_PATH_IMAGE_JOIN", () => {
-    sthm(@paths.not_in_path_image_join())
+    sthm(@paths.thm("NOT_IN_PATH_IMAGE_JOIN"))
   })
-  log.attempt("ARC_REVERSEPATH", () => sthm(@paths.arc_reversepath()))
-  log.attempt("ARC_REVERSEPATH_EQ", () => sthm(@paths.arc_reversepath_eq()))
+  log.attempt("ARC_REVERSEPATH", () => sthm(@paths.thm("ARC_REVERSEPATH")))
+  log.attempt("ARC_REVERSEPATH_EQ", () => sthm(@paths.thm("ARC_REVERSEPATH_EQ")))
   log.attempt("SIMPLE_PATH_REVERSEPATH", () => {
-    sthm(@paths.simple_path_reversepath())
+    sthm(@paths.thm("SIMPLE_PATH_REVERSEPATH"))
   })
   log.attempt("SIMPLE_PATH_REVERSEPATH_EQ", () => {
-    sthm(@paths.simple_path_reversepath_eq())
+    sthm(@paths.thm("SIMPLE_PATH_REVERSEPATH_EQ"))
   })
   log.attempt("SIMPLE_PATH_JOIN_LOOP", () => {
-    sthm(@paths.simple_path_join_loop())
+    sthm(@paths.thm("SIMPLE_PATH_JOIN_LOOP"))
   })
-  log.attempt("ARC_JOIN", () => sthm(@paths.arc_join()))
+  log.attempt("ARC_JOIN", () => sthm(@paths.thm("ARC_JOIN")))
   log.attempt("REVERSEPATH_JOINPATHS", () => {
-    sthm(@paths.reversepath_joinpaths())
+    sthm(@paths.thm("REVERSEPATH_JOINPATHS"))
   })
-  log.attempt("PATH_JOIN_PATH_ENDS", () => sthm(@paths.path_join_path_ends()))
-  log.attempt("PATH_JOIN_EQ", () => sthm(@paths.path_join_eq()))
-  log.attempt("SIMPLE_PATH_JOIN_IMP", () => sthm(@paths.simple_path_join_imp()))
+  log.attempt("PATH_JOIN_PATH_ENDS", () => sthm(@paths.thm("PATH_JOIN_PATH_ENDS")))
+  log.attempt("PATH_JOIN_EQ", () => sthm(@paths.thm("PATH_JOIN_EQ")))
+  log.attempt("SIMPLE_PATH_JOIN_IMP", () => sthm(@paths.thm("SIMPLE_PATH_JOIN_IMP")))
   log.attempt("SIMPLE_PATH_JOIN_LOOP_EQ", () => {
-    sthm(@paths.simple_path_join_loop_eq())
+    sthm(@paths.thm("SIMPLE_PATH_JOIN_LOOP_EQ"))
   })
   log.attempt("SIMPLE_PATH_JOIN_LOOP_EQ_ALT", () => {
-    sthm(@paths.simple_path_join_loop_eq_alt())
+    sthm(@paths.thm("SIMPLE_PATH_JOIN_LOOP_EQ_ALT"))
   })
-  log.attempt("ARC_JOIN_EQ", () => sthm(@paths.arc_join_eq()))
-  log.attempt("ARC_JOIN_EQ_ALT", () => sthm(@paths.arc_join_eq_alt()))
-  log.attempt("PATH_ASSOC", () => sthm(@paths.path_assoc()))
-  log.attempt("SIMPLE_PATH_ASSOC", () => sthm(@paths.simple_path_assoc()))
-  log.attempt("ARC_ASSOC", () => sthm(@paths.arc_assoc()))
-  log.attempt("PATH_SYM", () => sthm(@paths.path_sym()))
-  log.attempt("SIMPLE_PATH_SYM", () => sthm(@paths.simple_path_sym()))
-  log.attempt("PATH_IMAGE_SYM", () => sthm(@paths.path_image_sym()))
-  log.attempt("shiftpath", () => sthm(@paths.shiftpath()))
+  log.attempt("ARC_JOIN_EQ", () => sthm(@paths.thm("ARC_JOIN_EQ")))
+  log.attempt("ARC_JOIN_EQ_ALT", () => sthm(@paths.thm("ARC_JOIN_EQ_ALT")))
+  log.attempt("PATH_ASSOC", () => sthm(@paths.thm("PATH_ASSOC")))
+  log.attempt("SIMPLE_PATH_ASSOC", () => sthm(@paths.thm("SIMPLE_PATH_ASSOC")))
+  log.attempt("ARC_ASSOC", () => sthm(@paths.thm("ARC_ASSOC")))
+  log.attempt("PATH_SYM", () => sthm(@paths.thm("PATH_SYM")))
+  log.attempt("SIMPLE_PATH_SYM", () => sthm(@paths.thm("SIMPLE_PATH_SYM")))
+  log.attempt("PATH_IMAGE_SYM", () => sthm(@paths.thm("PATH_IMAGE_SYM")))
+  log.attempt("shiftpath", () => sthm(@paths.thm("shiftpath")))
   log.attempt("SHIFTPATH_TRANSLATION", () => {
-    sthm(@paths.shiftpath_translation())
+    sthm(@paths.thm("SHIFTPATH_TRANSLATION"))
   })
   log.attempt("SHIFTPATH_LINEAR_IMAGE", () => {
-    sthm(@paths.shiftpath_linear_image())
+    sthm(@paths.thm("SHIFTPATH_LINEAR_IMAGE"))
   })
-  log.attempt("PATHSTART_SHIFTPATH", () => sthm(@paths.pathstart_shiftpath()))
-  log.attempt("PATHFINISH_SHIFTPATH", () => sthm(@paths.pathfinish_shiftpath()))
-  log.attempt("ENDPOINTS_SHIFTPATH", () => sthm(@paths.endpoints_shiftpath()))
-  log.attempt("CLOSED_SHIFTPATH", () => sthm(@paths.closed_shiftpath()))
-  log.attempt("PATH_SHIFTPATH", () => sthm(@paths.path_shiftpath()))
-  log.attempt("SHIFTPATH_SHIFTPATH", () => sthm(@paths.shiftpath_shiftpath()))
-  log.attempt("PATH_IMAGE_SHIFTPATH", () => sthm(@paths.path_image_shiftpath()))
+  log.attempt("PATHSTART_SHIFTPATH", () => sthm(@paths.thm("PATHSTART_SHIFTPATH")))
+  log.attempt("PATHFINISH_SHIFTPATH", () => sthm(@paths.thm("PATHFINISH_SHIFTPATH")))
+  log.attempt("ENDPOINTS_SHIFTPATH", () => sthm(@paths.thm("ENDPOINTS_SHIFTPATH")))
+  log.attempt("CLOSED_SHIFTPATH", () => sthm(@paths.thm("CLOSED_SHIFTPATH")))
+  log.attempt("PATH_SHIFTPATH", () => sthm(@paths.thm("PATH_SHIFTPATH")))
+  log.attempt("SHIFTPATH_SHIFTPATH", () => sthm(@paths.thm("SHIFTPATH_SHIFTPATH")))
+  log.attempt("PATH_IMAGE_SHIFTPATH", () => sthm(@paths.thm("PATH_IMAGE_SHIFTPATH")))
   log.attempt("SIMPLE_PATH_SHIFTPATH", () => {
-    sthm(@paths.simple_path_shiftpath())
+    sthm(@paths.thm("SIMPLE_PATH_SHIFTPATH"))
   })
-  log.attempt("subpath", () => sthm(@paths.subpath()))
+  log.attempt("subpath", () => sthm(@paths.thm("subpath")))
   log.attempt("SUBPATH_SCALING_LEMMA", () => {
-    sthm(@paths.subpath_scaling_lemma())
+    sthm(@paths.thm("SUBPATH_SCALING_LEMMA"))
   })
   log.attempt("PATH_IMAGE_SUBPATH_GEN", () => {
-    sthm(@paths.path_image_subpath_gen())
+    sthm(@paths.thm("PATH_IMAGE_SUBPATH_GEN"))
   })
-  log.attempt("PATH_IMAGE_SUBPATH", () => sthm(@paths.path_image_subpath()))
+  log.attempt("PATH_IMAGE_SUBPATH", () => sthm(@paths.thm("PATH_IMAGE_SUBPATH")))
   log.attempt("PATH_IMAGE_SUBPATH_COMBINE", () => {
-    sthm(@paths.path_image_subpath_combine())
+    sthm(@paths.thm("PATH_IMAGE_SUBPATH_COMBINE"))
   })
-  log.attempt("PATH_SUBPATH", () => sthm(@paths.path_subpath()))
-  log.attempt("PATHSTART_SUBPATH", () => sthm(@paths.pathstart_subpath()))
-  log.attempt("PATHFINISH_SUBPATH", () => sthm(@paths.pathfinish_subpath()))
-  log.attempt("SUBPATH_TRIVIAL", () => sthm(@paths.subpath_trivial()))
-  log.attempt("SUBPATH_REVERSEPATH", () => sthm(@paths.subpath_reversepath()))
-  log.attempt("REVERSEPATH_SUBPATH", () => sthm(@paths.reversepath_subpath()))
-  log.attempt("SUBPATH_TRANSLATION", () => sthm(@paths.subpath_translation()))
-  log.attempt("SUBPATH_LINEAR_IMAGE", () => sthm(@paths.subpath_linear_image()))
+  log.attempt("PATH_SUBPATH", () => sthm(@paths.thm("PATH_SUBPATH")))
+  log.attempt("PATHSTART_SUBPATH", () => sthm(@paths.thm("PATHSTART_SUBPATH")))
+  log.attempt("PATHFINISH_SUBPATH", () => sthm(@paths.thm("PATHFINISH_SUBPATH")))
+  log.attempt("SUBPATH_TRIVIAL", () => sthm(@paths.thm("SUBPATH_TRIVIAL")))
+  log.attempt("SUBPATH_REVERSEPATH", () => sthm(@paths.thm("SUBPATH_REVERSEPATH")))
+  log.attempt("REVERSEPATH_SUBPATH", () => sthm(@paths.thm("REVERSEPATH_SUBPATH")))
+  log.attempt("SUBPATH_TRANSLATION", () => sthm(@paths.thm("SUBPATH_TRANSLATION")))
+  log.attempt("SUBPATH_LINEAR_IMAGE", () => sthm(@paths.thm("SUBPATH_LINEAR_IMAGE")))
   log.attempt("SIMPLE_PATH_SUBPATH_EQ", () => {
-    sthm(@paths.simple_path_subpath_eq())
+    sthm(@paths.thm("SIMPLE_PATH_SUBPATH_EQ"))
   })
-  log.attempt("ARC_SUBPATH_EQ", () => sthm(@paths.arc_subpath_eq()))
-  log.attempt("SIMPLE_PATH_SUBPATH", () => sthm(@paths.simple_path_subpath()))
+  log.attempt("ARC_SUBPATH_EQ", () => sthm(@paths.thm("ARC_SUBPATH_EQ")))
+  log.attempt("SIMPLE_PATH_SUBPATH", () => sthm(@paths.thm("SIMPLE_PATH_SUBPATH")))
   log.attempt("ARC_SIMPLE_PATH_SUBPATH", () => {
-    sthm(@paths.arc_simple_path_subpath())
+    sthm(@paths.thm("ARC_SIMPLE_PATH_SUBPATH"))
   })
-  log.attempt("ARC_SUBPATH_ARC", () => sthm(@paths.arc_subpath_arc()))
+  log.attempt("ARC_SUBPATH_ARC", () => sthm(@paths.thm("ARC_SUBPATH_ARC")))
   log.attempt("ARC_SIMPLE_PATH_SUBPATH_INTERIOR", () => {
-    sthm(@paths.arc_simple_path_subpath_interior())
+    sthm(@paths.thm("ARC_SIMPLE_PATH_SUBPATH_INTERIOR"))
   })
   log.attempt("PATH_IMAGE_SUBPATH_SUBSET", () => {
-    sthm(@paths.path_image_subpath_subset())
+    sthm(@paths.thm("PATH_IMAGE_SUBPATH_SUBSET"))
   })
-  log.attempt("JOIN_SUBPATHS_MIDDLE", () => sthm(@paths.join_subpaths_middle()))
+  log.attempt("JOIN_SUBPATHS_MIDDLE", () => sthm(@paths.thm("JOIN_SUBPATHS_MIDDLE")))
   log.attempt("EXISTS_SUBPATH_OF_PATH", () => {
-    sthm(@paths.exists_subpath_of_path())
+    sthm(@paths.thm("EXISTS_SUBPATH_OF_PATH"))
   })
   log.attempt("EXISTS_SUBPATH_OF_ARC_NOENDS", () => {
-    sthm(@paths.exists_subpath_of_arc_noends())
+    sthm(@paths.thm("EXISTS_SUBPATH_OF_ARC_NOENDS"))
   })
   log.attempt("EXISTS_SUBARC_OF_ARC_NOENDS", () => {
-    sthm(@paths.exists_subarc_of_arc_noends())
+    sthm(@paths.thm("EXISTS_SUBARC_OF_ARC_NOENDS"))
   })
   log.attempt("EXISTS_ARC_PSUBSET_SIMPLE_PATH", () => {
-    sthm(@paths.exists_arc_psubset_simple_path())
+    sthm(@paths.thm("EXISTS_ARC_PSUBSET_SIMPLE_PATH"))
   })
   log.attempt("EXISTS_DOUBLE_ARC_EXPLICIT", () => {
-    sthm(@paths.exists_double_arc_explicit())
+    sthm(@paths.thm("EXISTS_DOUBLE_ARC_EXPLICIT"))
   })
-  log.attempt("EXISTS_DOUBLE_ARC", () => sthm(@paths.exists_double_arc()))
+  log.attempt("EXISTS_DOUBLE_ARC", () => sthm(@paths.thm("EXISTS_DOUBLE_ARC")))
   log.attempt("SUBPATH_TO_FRONTIER_EXPLICIT", () => {
-    sthm(@paths.subpath_to_frontier_explicit())
+    sthm(@paths.thm("SUBPATH_TO_FRONTIER_EXPLICIT"))
   })
   log.attempt("SUBPATH_TO_FRONTIER_STRONG", () => {
-    sthm(@paths.subpath_to_frontier_strong())
+    sthm(@paths.thm("SUBPATH_TO_FRONTIER_STRONG"))
   })
-  log.attempt("SUBPATH_TO_FRONTIER", () => sthm(@paths.subpath_to_frontier()))
+  log.attempt("SUBPATH_TO_FRONTIER", () => sthm(@paths.thm("SUBPATH_TO_FRONTIER")))
   log.attempt("EXISTS_PATH_SUBPATH_TO_FRONTIER", () => {
-    sthm(@paths.exists_path_subpath_to_frontier())
+    sthm(@paths.thm("EXISTS_PATH_SUBPATH_TO_FRONTIER"))
   })
   log.attempt("EXISTS_PATH_SUBPATH_TO_FRONTIER_CLOSED", () => {
-    sthm(@paths.exists_path_subpath_to_frontier_closed())
+    sthm(@paths.thm("EXISTS_PATH_SUBPATH_TO_FRONTIER_CLOSED"))
   })
-  log.attempt("PATH_COMBINE", () => sthm(@paths.path_combine()))
-  log.attempt("linepath", () => sthm(@paths.linepath()))
-  log.attempt("LINEPATH_TRANSLATION", () => sthm(@paths.linepath_translation()))
+  log.attempt("PATH_COMBINE", () => sthm(@paths.thm("PATH_COMBINE")))
+  log.attempt("linepath", () => sthm(@paths.thm("linepath")))
+  log.attempt("LINEPATH_TRANSLATION", () => sthm(@paths.thm("LINEPATH_TRANSLATION")))
   log.attempt("LINEPATH_LINEAR_IMAGE", () => {
-    sthm(@paths.linepath_linear_image())
+    sthm(@paths.thm("LINEPATH_LINEAR_IMAGE"))
   })
-  log.attempt("PATHSTART_LINEPATH", () => sthm(@paths.pathstart_linepath()))
-  log.attempt("PATHFINISH_LINEPATH", () => sthm(@paths.pathfinish_linepath()))
+  log.attempt("PATHSTART_LINEPATH", () => sthm(@paths.thm("PATHSTART_LINEPATH")))
+  log.attempt("PATHFINISH_LINEPATH", () => sthm(@paths.thm("PATHFINISH_LINEPATH")))
   log.attempt("CONTINUOUS_LINEPATH_AT", () => {
-    sthm(@paths.continuous_linepath_at())
+    sthm(@paths.thm("CONTINUOUS_LINEPATH_AT"))
   })
   log.attempt("CONTINUOUS_ON_LINEPATH", () => {
-    sthm(@paths.continuous_on_linepath())
+    sthm(@paths.thm("CONTINUOUS_ON_LINEPATH"))
   })
-  log.attempt("PATH_LINEPATH", () => sthm(@paths.path_linepath()))
-  log.attempt("PATH_IMAGE_LINEPATH", () => sthm(@paths.path_image_linepath()))
-  log.attempt("REVERSEPATH_LINEPATH", () => sthm(@paths.reversepath_linepath()))
-  log.attempt("ARC_LINEPATH", () => sthm(@paths.arc_linepath()))
-  log.attempt("SIMPLE_PATH_LINEPATH", () => sthm(@paths.simple_path_linepath()))
+  log.attempt("PATH_LINEPATH", () => sthm(@paths.thm("PATH_LINEPATH")))
+  log.attempt("PATH_IMAGE_LINEPATH", () => sthm(@paths.thm("PATH_IMAGE_LINEPATH")))
+  log.attempt("REVERSEPATH_LINEPATH", () => sthm(@paths.thm("REVERSEPATH_LINEPATH")))
+  log.attempt("ARC_LINEPATH", () => sthm(@paths.thm("ARC_LINEPATH")))
+  log.attempt("SIMPLE_PATH_LINEPATH", () => sthm(@paths.thm("SIMPLE_PATH_LINEPATH")))
   log.attempt("SIMPLE_PATH_LINEPATH_EQ", () => {
-    sthm(@paths.simple_path_linepath_eq())
+    sthm(@paths.thm("SIMPLE_PATH_LINEPATH_EQ"))
   })
-  log.attempt("ARC_LINEPATH_EQ", () => sthm(@paths.arc_linepath_eq()))
-  log.attempt("LINEPATH_REFL", () => sthm(@paths.linepath_refl()))
-  log.attempt("PATH_IMAGE_CONST", () => sthm(@paths.path_image_const()))
-  log.attempt("SHIFTPATH_TRIVIAL", () => sthm(@paths.shiftpath_trivial()))
-  log.attempt("SUBPATH_REFL", () => sthm(@paths.subpath_refl()))
-  log.attempt("SEGMENT_TO_FRONTIER", () => sthm(@paths.segment_to_frontier()))
-  log.attempt("NOT_ON_PATH_BALL", () => sthm(@paths.not_on_path_ball()))
-  log.attempt("NOT_ON_PATH_CBALL", () => sthm(@paths.not_on_path_cball()))
-  log.attempt("HOMEOMORPHISM_ARC", () => sthm(@paths.homeomorphism_arc()))
+  log.attempt("ARC_LINEPATH_EQ", () => sthm(@paths.thm("ARC_LINEPATH_EQ")))
+  log.attempt("LINEPATH_REFL", () => sthm(@paths.thm("LINEPATH_REFL")))
+  log.attempt("PATH_IMAGE_CONST", () => sthm(@paths.thm("PATH_IMAGE_CONST")))
+  log.attempt("SHIFTPATH_TRIVIAL", () => sthm(@paths.thm("SHIFTPATH_TRIVIAL")))
+  log.attempt("SUBPATH_REFL", () => sthm(@paths.thm("SUBPATH_REFL")))
+  log.attempt("SEGMENT_TO_FRONTIER", () => sthm(@paths.thm("SEGMENT_TO_FRONTIER")))
+  log.attempt("NOT_ON_PATH_BALL", () => sthm(@paths.thm("NOT_ON_PATH_BALL")))
+  log.attempt("NOT_ON_PATH_CBALL", () => sthm(@paths.thm("NOT_ON_PATH_CBALL")))
+  log.attempt("HOMEOMORPHISM_ARC", () => sthm(@paths.thm("HOMEOMORPHISM_ARC")))
   log.attempt("HOMEOMORPHIC_ARC_IMAGE_INTERVAL", () => {
-    sthm(@paths.homeomorphic_arc_image_interval())
+    sthm(@paths.thm("HOMEOMORPHIC_ARC_IMAGE_INTERVAL"))
   })
   log.attempt("HOMEOMORPHIC_ARC_IMAGES", () => {
-    sthm(@paths.homeomorphic_arc_images())
+    sthm(@paths.thm("HOMEOMORPHIC_ARC_IMAGES"))
   })
   log.attempt("HOMEOMORPHIC_ARC_IMAGE_SEGMENT", () => {
-    sthm(@paths.homeomorphic_arc_image_segment())
+    sthm(@paths.thm("HOMEOMORPHIC_ARC_IMAGE_SEGMENT"))
   })
   log.attempt("HOMEOMORPHIC_ARC_IMAGE_SEGMENT_EQ", () => {
-    sthm(@paths.homeomorphic_arc_image_segment_eq())
+    sthm(@paths.thm("HOMEOMORPHIC_ARC_IMAGE_SEGMENT_EQ"))
   })
   log.attempt("CONNECTED_SUBSET_PATH_IMAGE_ARC", () => {
-    sthm(@paths.connected_subset_path_image_arc())
+    sthm(@paths.thm("CONNECTED_SUBSET_PATH_IMAGE_ARC"))
   })
-  log.attempt("ARC_IMAGE_UNIQUE", () => sthm(@paths.arc_image_unique()))
+  log.attempt("ARC_IMAGE_UNIQUE", () => sthm(@paths.thm("ARC_IMAGE_UNIQUE")))
   log.attempt("CONNECTED_SUBSET_ARC_PAIR", () => {
-    sthm(@paths.connected_subset_arc_pair())
+    sthm(@paths.thm("CONNECTED_SUBSET_ARC_PAIR"))
   })
   log.attempt("HOMEOMORPHIC_SIMPLE_PATH_IMAGES", () => {
-    sthm(@paths.homeomorphic_simple_path_images())
+    sthm(@paths.thm("HOMEOMORPHIC_SIMPLE_PATH_IMAGES"))
   })
   log.attempt("HOMEOMORPHIC_SIMPLE_PATH_IMAGE_CIRCLE_EQ", () => {
-    sthm(@paths.homeomorphic_simple_path_image_circle_eq())
+    sthm(@paths.thm("HOMEOMORPHIC_SIMPLE_PATH_IMAGE_CIRCLE_EQ"))
   })
   log.attempt("HOMEOMORPHIC_SIMPLE_PATH_IMAGE_CIRCLE", () => {
-    sthm(@paths.homeomorphic_simple_path_image_circle())
+    sthm(@paths.thm("HOMEOMORPHIC_SIMPLE_PATH_IMAGE_CIRCLE"))
   })
-  log.attempt("path_component", () => sthm(@paths.path_component()))
-  log.attempt("path_components", () => sthm(@paths.path_components()))
+  log.attempt("path_component", () => sthm(@paths.thm("path_component")))
+  log.attempt("path_components", () => sthm(@paths.thm("path_components")))
   log.attempt("PATH_COMPONENT_OF_EUCLIDEAN", () => {
-    sthm(@paths.path_component_of_euclidean())
+    sthm(@paths.thm("PATH_COMPONENT_OF_EUCLIDEAN"))
   })
   log.attempt("PATH_COMPONENTS_OF_EUCLIDEAN", () => {
-    sthm(@paths.path_components_of_euclidean())
+    sthm(@paths.thm("PATH_COMPONENTS_OF_EUCLIDEAN"))
   })
-  log.attempt("PATH_COMPONENT_IN", () => sthm(@paths.path_component_in()))
+  log.attempt("PATH_COMPONENT_IN", () => sthm(@paths.thm("PATH_COMPONENT_IN")))
   log.attempt("PATH_COMPONENT_REFL_EQ", () => {
-    sthm(@paths.path_component_refl_eq())
+    sthm(@paths.thm("PATH_COMPONENT_REFL_EQ"))
   })
-  log.attempt("PATH_COMPONENT_REFL", () => sthm(@paths.path_component_refl()))
+  log.attempt("PATH_COMPONENT_REFL", () => sthm(@paths.thm("PATH_COMPONENT_REFL")))
   log.attempt("PATH_COMPONENT_SYM_EQ", () => {
-    sthm(@paths.path_component_sym_eq())
+    sthm(@paths.thm("PATH_COMPONENT_SYM_EQ"))
   })
-  log.attempt("PATH_COMPONENT_SYM", () => sthm(@paths.path_component_sym()))
-  log.attempt("PATH_COMPONENT_TRANS", () => sthm(@paths.path_component_trans()))
+  log.attempt("PATH_COMPONENT_SYM", () => sthm(@paths.thm("PATH_COMPONENT_SYM")))
+  log.attempt("PATH_COMPONENT_TRANS", () => sthm(@paths.thm("PATH_COMPONENT_TRANS")))
   log.attempt("PATH_COMPONENT_OF_SUBSET", () => {
-    sthm(@paths.path_component_of_subset())
+    sthm(@paths.thm("PATH_COMPONENT_OF_SUBSET"))
   })
-  log.attempt("PATH_COMPONENT_SET", () => sthm(@paths.path_component_set()))
+  log.attempt("PATH_COMPONENT_SET", () => sthm(@paths.thm("PATH_COMPONENT_SET")))
   log.attempt("PATH_COMPONENT_SUBSET", () => {
-    sthm(@paths.path_component_subset())
+    sthm(@paths.thm("PATH_COMPONENT_SUBSET"))
   })
   log.attempt("PATH_COMPONENT_EQ_EMPTY", () => {
-    sthm(@paths.path_component_eq_empty())
+    sthm(@paths.thm("PATH_COMPONENT_EQ_EMPTY"))
   })
-  log.attempt("PATH_COMPONENT_EMPTY", () => sthm(@paths.path_component_empty()))
+  log.attempt("PATH_COMPONENT_EMPTY", () => sthm(@paths.thm("PATH_COMPONENT_EMPTY")))
   log.attempt("UNIONS_PATH_COMPONENT", () => {
-    sthm(@paths.unions_path_component())
+    sthm(@paths.thm("UNIONS_PATH_COMPONENT"))
   })
   log.attempt("PATH_COMPONENT_TRANSLATION", () => {
-    sthm(@paths.path_component_translation())
+    sthm(@paths.thm("PATH_COMPONENT_TRANSLATION"))
   })
   log.attempt("PATH_COMPONENT_LINEAR_IMAGE", () => {
-    sthm(@paths.path_component_linear_image())
+    sthm(@paths.thm("PATH_COMPONENT_LINEAR_IMAGE"))
   })
-  log.attempt("path_connected", () => sthm(@paths.path_connected()))
+  log.attempt("path_connected", () => sthm(@paths.thm("path_connected")))
   log.attempt("PATH_CONNECTED_IFF_PATH_COMPONENT", () => {
-    sthm(@paths.path_connected_iff_path_component())
+    sthm(@paths.thm("PATH_CONNECTED_IFF_PATH_COMPONENT"))
   })
   log.attempt("PATH_CONNECTED_IN_EUCLIDEAN", () => {
-    sthm(@paths.path_connected_in_euclidean())
+    sthm(@paths.thm("PATH_CONNECTED_IN_EUCLIDEAN"))
   })
   log.attempt("PATH_CONNECTED_SPACE_EUCLIDEAN_SUBTOPOLOGY", () => {
-    sthm(@paths.path_connected_space_euclidean_subtopology())
+    sthm(@paths.thm("PATH_CONNECTED_SPACE_EUCLIDEAN_SUBTOPOLOGY"))
   })
   log.attempt("PATH_CONNECTED_IMP_PATH_COMPONENT", () => {
-    sthm(@paths.path_connected_imp_path_component())
+    sthm(@paths.thm("PATH_CONNECTED_IMP_PATH_COMPONENT"))
   })
   log.attempt("PATH_CONNECTED_COMPONENT_SET", () => {
-    sthm(@paths.path_connected_component_set())
+    sthm(@paths.thm("PATH_CONNECTED_COMPONENT_SET"))
   })
-  log.attempt("PATH_COMPONENT_MONO", () => sthm(@paths.path_component_mono()))
+  log.attempt("PATH_COMPONENT_MONO", () => sthm(@paths.thm("PATH_COMPONENT_MONO")))
   log.attempt("PATH_COMPONENT_MAXIMAL", () => {
-    sthm(@paths.path_component_maximal())
+    sthm(@paths.thm("PATH_COMPONENT_MAXIMAL"))
   })
-  log.attempt("PATH_COMPONENT_EQ", () => sthm(@paths.path_component_eq()))
+  log.attempt("PATH_COMPONENT_EQ", () => sthm(@paths.thm("PATH_COMPONENT_EQ")))
   log.attempt("PATH_CONNECTED_PATH_IMAGE", () => {
-    sthm(@paths.path_connected_path_image())
+    sthm(@paths.thm("PATH_CONNECTED_PATH_IMAGE"))
   })
   log.attempt("PATH_COMPONENT_PATH_IMAGE_PATHSTART", () => {
-    sthm(@paths.path_component_path_image_pathstart())
+    sthm(@paths.thm("PATH_COMPONENT_PATH_IMAGE_PATHSTART"))
   })
   log.attempt("PATH_CONNECTED_PATH_COMPONENT", () => {
-    sthm(@paths.path_connected_path_component())
+    sthm(@paths.thm("PATH_CONNECTED_PATH_COMPONENT"))
   })
-  log.attempt("PATH_COMPONENT", () => sthm(@paths.path_component_v1()))
+  log.attempt("PATH_COMPONENT", () => sthm(@paths.thm("PATH_COMPONENT")))
   log.attempt("PATH_COMPONENT_PATH_COMPONENT", () => {
-    sthm(@paths.path_component_path_component())
+    sthm(@paths.thm("PATH_COMPONENT_PATH_COMPONENT"))
   })
   log.attempt("PATH_CONNECTED_LINEPATH", () => {
-    sthm(@paths.path_connected_linepath())
+    sthm(@paths.thm("PATH_CONNECTED_LINEPATH"))
   })
   log.attempt("PATH_COMPONENT_DISJOINT", () => {
-    sthm(@paths.path_component_disjoint())
+    sthm(@paths.thm("PATH_COMPONENT_DISJOINT"))
   })
-  log.attempt("PATH_COMPONENT_EQ_EQ", () => sthm(@paths.path_component_eq_eq()))
+  log.attempt("PATH_COMPONENT_EQ_EQ", () => sthm(@paths.thm("PATH_COMPONENT_EQ_EQ")))
   log.attempt("PATH_COMPONENT_UNIQUE", () => {
-    sthm(@paths.path_component_unique())
+    sthm(@paths.thm("PATH_COMPONENT_UNIQUE"))
   })
   log.attempt("PATH_COMPONENT_INTERMEDIATE_SUBSET", () => {
-    sthm(@paths.path_component_intermediate_subset())
+    sthm(@paths.thm("PATH_COMPONENT_INTERMEDIATE_SUBSET"))
   })
   log.attempt("COMPLEMENT_PATH_COMPONENT_UNIONS", () => {
-    sthm(@paths.complement_path_component_unions())
+    sthm(@paths.thm("COMPLEMENT_PATH_COMPONENT_UNIONS"))
   })
   log.attempt("OPEN_GENERAL_COMPONENT", () => {
-    sthm(@paths.open_general_component())
+    sthm(@paths.thm("OPEN_GENERAL_COMPONENT"))
   })
   log.attempt("OPEN_NON_GENERAL_COMPONENT", () => {
-    sthm(@paths.open_non_general_component())
+    sthm(@paths.thm("OPEN_NON_GENERAL_COMPONENT"))
   })
   log.attempt("GENERAL_CONNECTED_OPEN", () => {
-    sthm(@paths.general_connected_open())
+    sthm(@paths.thm("GENERAL_CONNECTED_OPEN"))
   })
   log.attempt("CONVEX_IMP_PATH_CONNECTED", () => {
-    sthm(@paths.convex_imp_path_connected())
+    sthm(@paths.thm("CONVEX_IMP_PATH_CONNECTED"))
   })
-  log.attempt("PATH_CONNECTED_UNIV", () => sthm(@paths.path_connected_univ()))
+  log.attempt("PATH_CONNECTED_UNIV", () => sthm(@paths.thm("PATH_CONNECTED_UNIV")))
   log.attempt("IS_INTERVAL_PATH_CONNECTED", () => {
-    sthm(@paths.is_interval_path_connected())
+    sthm(@paths.thm("IS_INTERVAL_PATH_CONNECTED"))
   })
   log.attempt("PATH_CONNECTED_INTERVAL", () => {
-    sthm(@paths.path_connected_interval())
+    sthm(@paths.thm("PATH_CONNECTED_INTERVAL"))
   })
-  log.attempt("PATH_COMPONENT_UNIV", () => sthm(@paths.path_component_univ()))
+  log.attempt("PATH_COMPONENT_UNIV", () => sthm(@paths.thm("PATH_COMPONENT_UNIV")))
   log.attempt("PATH_CONNECTED_IMP_CONNECTED", () => {
-    sthm(@paths.path_connected_imp_connected())
+    sthm(@paths.thm("PATH_CONNECTED_IMP_CONNECTED"))
   })
-  log.attempt("OPEN_PATH_COMPONENT", () => sthm(@paths.open_path_component()))
+  log.attempt("OPEN_PATH_COMPONENT", () => sthm(@paths.thm("OPEN_PATH_COMPONENT")))
   log.attempt("OPEN_NON_PATH_COMPONENT", () => {
-    sthm(@paths.open_non_path_component())
+    sthm(@paths.thm("OPEN_NON_PATH_COMPONENT"))
   })
   log.attempt("PATH_CONNECTED_CONTINUOUS_IMAGE", () => {
-    sthm(@paths.path_connected_continuous_image())
+    sthm(@paths.thm("PATH_CONNECTED_CONTINUOUS_IMAGE"))
   })
   log.attempt("HOMEOMORPHIC_PATH_CONNECTEDNESS", () => {
-    sthm(@paths.homeomorphic_path_connectedness())
+    sthm(@paths.thm("HOMEOMORPHIC_PATH_CONNECTEDNESS"))
   })
   log.attempt("PATH_CONNECTED_LINEAR_IMAGE", () => {
-    sthm(@paths.path_connected_linear_image())
+    sthm(@paths.thm("PATH_CONNECTED_LINEAR_IMAGE"))
   })
   log.attempt("PATH_CONNECTED_LINEAR_IMAGE_EQ", () => {
-    sthm(@paths.path_connected_linear_image_eq())
+    sthm(@paths.thm("PATH_CONNECTED_LINEAR_IMAGE_EQ"))
   })
   log.attempt("HOMEOMORPHISM_PATH_CONNECTEDNESS", () => {
-    sthm(@paths.homeomorphism_path_connectedness())
+    sthm(@paths.thm("HOMEOMORPHISM_PATH_CONNECTEDNESS"))
   })
-  log.attempt("PATH_CONNECTED_EMPTY", () => sthm(@paths.path_connected_empty()))
-  log.attempt("PATH_CONNECTED_SING", () => sthm(@paths.path_connected_sing()))
-  log.attempt("PATH_CONNECTED_UNION", () => sthm(@paths.path_connected_union()))
+  log.attempt("PATH_CONNECTED_EMPTY", () => sthm(@paths.thm("PATH_CONNECTED_EMPTY")))
+  log.attempt("PATH_CONNECTED_SING", () => sthm(@paths.thm("PATH_CONNECTED_SING")))
+  log.attempt("PATH_CONNECTED_UNION", () => sthm(@paths.thm("PATH_CONNECTED_UNION")))
   log.attempt("PATH_CONNECTED_UNIONS", () => {
-    sthm(@paths.path_connected_unions())
+    sthm(@paths.thm("PATH_CONNECTED_UNIONS"))
   })
   log.attempt("PATH_CONNECTED_TRANSLATION", () => {
-    sthm(@paths.path_connected_translation())
+    sthm(@paths.thm("PATH_CONNECTED_TRANSLATION"))
   })
   log.attempt("PATH_CONNECTED_TRANSLATION_EQ", () => {
-    sthm(@paths.path_connected_translation_eq())
+    sthm(@paths.thm("PATH_CONNECTED_TRANSLATION_EQ"))
   })
   log.attempt("PATH_CONNECTED_PCROSS", () => {
-    sthm(@paths.path_connected_pcross())
+    sthm(@paths.thm("PATH_CONNECTED_PCROSS"))
   })
   log.attempt("PATH_CONNECTED_PCROSS_EQ", () => {
-    sthm(@paths.path_connected_pcross_eq())
+    sthm(@paths.thm("PATH_CONNECTED_PCROSS_EQ"))
   })
   log.attempt("PATH_COMPONENT_PCROSS", () => {
-    sthm(@paths.path_component_pcross())
+    sthm(@paths.thm("PATH_COMPONENT_PCROSS"))
   })
   log.attempt("PATH_CONNECTED_SCALING", () => {
-    sthm(@paths.path_connected_scaling())
+    sthm(@paths.thm("PATH_CONNECTED_SCALING"))
   })
   log.attempt("PATH_CONNECTED_SCALING_EQ", () => {
-    sthm(@paths.path_connected_scaling_eq())
+    sthm(@paths.thm("PATH_CONNECTED_SCALING_EQ"))
   })
   log.attempt("PATH_CONNECTED_AFFINITY_EQ", () => {
-    sthm(@paths.path_connected_affinity_eq())
+    sthm(@paths.thm("PATH_CONNECTED_AFFINITY_EQ"))
   })
   log.attempt("PATH_CONNECTED_AFFINITY", () => {
-    sthm(@paths.path_connected_affinity())
+    sthm(@paths.thm("PATH_CONNECTED_AFFINITY"))
   })
   log.attempt("PATH_CONNECTED_NEGATIONS", () => {
-    sthm(@paths.path_connected_negations())
+    sthm(@paths.thm("PATH_CONNECTED_NEGATIONS"))
   })
-  log.attempt("PATH_CONNECTED_SUMS", () => sthm(@paths.path_connected_sums()))
+  log.attempt("PATH_CONNECTED_SUMS", () => sthm(@paths.thm("PATH_CONNECTED_SUMS")))
   log.attempt("IS_INTERVAL_PATH_CONNECTED_1", () => {
-    sthm(@paths.is_interval_path_connected_1())
+    sthm(@paths.thm("IS_INTERVAL_PATH_CONNECTED_1"))
   })
   log.attempt("CARD_LE_PATH_COMPONENTS", () => {
-    sthm(@paths.card_le_path_components())
+    sthm(@paths.thm("CARD_LE_PATH_COMPONENTS"))
   })
   log.attempt("CARD_LE_CONNECTED_COMPONENTS", () => {
-    sthm(@paths.card_le_connected_components())
+    sthm(@paths.thm("CARD_LE_CONNECTED_COMPONENTS"))
   })
-  log.attempt("CARD_LE_COMPONENTS", () => sthm(@paths.card_le_components()))
+  log.attempt("CARD_LE_COMPONENTS", () => sthm(@paths.thm("CARD_LE_COMPONENTS")))
   log.attempt("PATH_CONNECTED_SEGMENT", () => {
-    sthm(@paths.path_connected_segment())
+    sthm(@paths.thm("PATH_CONNECTED_SEGMENT"))
   })
   log.attempt("PATH_CONNECTED_SEMIOPEN_SEGMENT", () => {
-    sthm(@paths.path_connected_semiopen_segment())
+    sthm(@paths.thm("PATH_CONNECTED_SEMIOPEN_SEGMENT"))
   })
   log.attempt("SUBSET_CONTINUOUS_IMAGE_SEGMENT_1", () => {
-    sthm(@paths.subset_continuous_image_segment_1())
+    sthm(@paths.thm("SUBSET_CONTINUOUS_IMAGE_SEGMENT_1"))
   })
   log.attempt("CONTINUOUS_INJECTIVE_IMAGE_SEGMENT_1", () => {
-    sthm(@paths.continuous_injective_image_segment_1())
+    sthm(@paths.thm("CONTINUOUS_INJECTIVE_IMAGE_SEGMENT_1"))
   })
   log.attempt("CONTINUOUS_INJECTIVE_IMAGE_OPEN_SEGMENT_1", () => {
-    sthm(@paths.continuous_injective_image_open_segment_1())
+    sthm(@paths.thm("CONTINUOUS_INJECTIVE_IMAGE_OPEN_SEGMENT_1"))
   })
   log.attempt("CONTINUOUS_IVT_LOCAL_EXTREMUM", () => {
-    sthm(@paths.continuous_ivt_local_extremum())
+    sthm(@paths.thm("CONTINUOUS_IVT_LOCAL_EXTREMUM"))
   })
   log.attempt("FRONTIER_UNIONS_SUBSET_CLOSURE", () => {
-    sthm(@paths.frontier_unions_subset_closure())
+    sthm(@paths.thm("FRONTIER_UNIONS_SUBSET_CLOSURE"))
   })
   log.attempt("FRONTIER_UNIONS_SUBSET", () => {
-    sthm(@paths.frontier_unions_subset())
+    sthm(@paths.thm("FRONTIER_UNIONS_SUBSET"))
   })
   log.attempt("CLOSURE_CONVEX_INTER_AFFINE", () => {
-    sthm(@paths.closure_convex_inter_affine())
+    sthm(@paths.thm("CLOSURE_CONVEX_INTER_AFFINE"))
   })
   log.attempt("RELATIVE_FRONTIER_CONVEX_INTER_AFFINE", () => {
-    sthm(@paths.relative_frontier_convex_inter_affine())
+    sthm(@paths.thm("RELATIVE_FRONTIER_CONVEX_INTER_AFFINE"))
   })
   log.attempt("RELATIVE_FRONTIER_CBALL_INTER_AFFINE", () => {
-    sthm(@paths.relative_frontier_cball_inter_affine())
+    sthm(@paths.thm("RELATIVE_FRONTIER_CBALL_INTER_AFFINE"))
   })
   log.attempt("CONNECTED_COMPONENT_1_GEN", () => {
-    sthm(@paths.connected_component_1_gen())
+    sthm(@paths.thm("CONNECTED_COMPONENT_1_GEN"))
   })
   log.attempt("CONNECTED_COMPONENT_1", () => {
-    sthm(@paths.connected_component_1())
+    sthm(@paths.thm("CONNECTED_COMPONENT_1"))
   })
   log.attempt("HOMEOMORPHIC_SEGMENTS", () => {
-    sthm(@paths.homeomorphic_segments())
+    sthm(@paths.thm("HOMEOMORPHIC_SEGMENTS"))
   })
   log.attempt("HOMEOMORPHISM_SEGMENT", () => {
-    sthm(@paths.homeomorphism_segment())
+    sthm(@paths.thm("HOMEOMORPHISM_SEGMENT"))
   })
   log.attempt("CONNECTED_SUBSET_SEGMENT", () => {
-    sthm(@paths.connected_subset_segment())
+    sthm(@paths.thm("CONNECTED_SUBSET_SEGMENT"))
   })
-  log.attempt("DIAMETER_SEGMENT", () => sthm(@paths.diameter_segment()))
-  log.attempt("SIMPLE_PATH_ENDLESS", () => sthm(@paths.simple_path_endless()))
+  log.attempt("DIAMETER_SEGMENT", () => sthm(@paths.thm("DIAMETER_SEGMENT")))
+  log.attempt("SIMPLE_PATH_ENDLESS", () => sthm(@paths.thm("SIMPLE_PATH_ENDLESS")))
   log.attempt("PATH_CONNECTED_SIMPLE_PATH_ENDLESS", () => {
-    sthm(@paths.path_connected_simple_path_endless())
+    sthm(@paths.thm("PATH_CONNECTED_SIMPLE_PATH_ENDLESS"))
   })
   log.attempt("CONNECTED_SIMPLE_PATH_ENDLESS", () => {
-    sthm(@paths.connected_simple_path_endless())
+    sthm(@paths.thm("CONNECTED_SIMPLE_PATH_ENDLESS"))
   })
   log.attempt("NONEMPTY_SIMPLE_PATH_ENDLESS", () => {
-    sthm(@paths.nonempty_simple_path_endless())
+    sthm(@paths.thm("NONEMPTY_SIMPLE_PATH_ENDLESS"))
   })
   log.attempt("CONNECTED_ARC_IMAGE_DELETE", () => {
-    sthm(@paths.connected_arc_image_delete())
+    sthm(@paths.thm("CONNECTED_ARC_IMAGE_DELETE"))
   })
   log.attempt("CONNECTED_SIMPLE_PATH_IMAGE_DELETE", () => {
-    sthm(@paths.connected_simple_path_image_delete())
+    sthm(@paths.thm("CONNECTED_SIMPLE_PATH_IMAGE_DELETE"))
   })
   log.attempt("HOMEOMORPHIC_SIMPLE_PATH_ARC", () => {
-    sthm(@paths.homeomorphic_simple_path_arc())
+    sthm(@paths.thm("HOMEOMORPHIC_SIMPLE_PATH_ARC"))
   })
   log.attempt("HOMEOMORPHIC_SIMPLE_PATH_ARC_EQ", () => {
-    sthm(@paths.homeomorphic_simple_path_arc_eq())
+    sthm(@paths.thm("HOMEOMORPHIC_SIMPLE_PATH_ARC_EQ"))
   })
-  log.attempt("ARC_ENDS_UNIQUE", () => sthm(@paths.arc_ends_unique()))
+  log.attempt("ARC_ENDS_UNIQUE", () => sthm(@paths.thm("ARC_ENDS_UNIQUE")))
   log.attempt("ARC_HOMEOMORPHISM_ENDS", () => {
-    sthm(@paths.arc_homeomorphism_ends())
+    sthm(@paths.thm("ARC_HOMEOMORPHISM_ENDS"))
   })
   log.attempt("HOMEOMORPHISM_ARC_IMAGES", () => {
-    sthm(@paths.homeomorphism_arc_images())
+    sthm(@paths.thm("HOMEOMORPHISM_ARC_IMAGES"))
   })
   log.attempt("COLLINEAR_SIMPLE_PATH_IMAGE", () => {
-    sthm(@paths.collinear_simple_path_image())
+    sthm(@paths.thm("COLLINEAR_SIMPLE_PATH_IMAGE"))
   })
   log.attempt("INJECTIVE_INTO_1D_EQ_HOMEOMORPHISM", () => {
-    sthm(@paths.injective_into_1d_eq_homeomorphism())
+    sthm(@paths.thm("INJECTIVE_INTO_1D_EQ_HOMEOMORPHISM"))
   })
   log.attempt("INJECTIVE_INTO_1D_IMP_OPEN_MAP", () => {
-    sthm(@paths.injective_into_1d_imp_open_map())
+    sthm(@paths.thm("INJECTIVE_INTO_1D_IMP_OPEN_MAP"))
   })
   log.attempt("HOMEOMORPHISM_INTO_1D", () => {
-    sthm(@paths.homeomorphism_into_1d())
+    sthm(@paths.thm("HOMEOMORPHISM_INTO_1D"))
   })
   log.attempt("CONTINUOUS_INJECTIVE_IFF_MONOTONIC", () => {
-    sthm(@paths.continuous_injective_iff_monotonic())
+    sthm(@paths.thm("CONTINUOUS_INJECTIVE_IFF_MONOTONIC"))
   })
   log.attempt("CONTINUOUS_INJECTIVE_IMP_MONOTONIC", () => {
-    sthm(@paths.continuous_injective_imp_monotonic())
+    sthm(@paths.thm("CONTINUOUS_INJECTIVE_IMP_MONOTONIC"))
   })
   log.attempt("HOMEOMORPHISM_1D_IMP_MONOTONIC", () => {
-    sthm(@paths.homeomorphism_1d_imp_monotonic())
+    sthm(@paths.thm("HOMEOMORPHISM_1D_IMP_MONOTONIC"))
   })
-  log.attempt("CONVEXITY_PRESERVING", () => sthm(@paths.convexity_preserving()))
+  log.attempt("CONVEXITY_PRESERVING", () => sthm(@paths.thm("CONVEXITY_PRESERVING")))
   log.attempt("CONVEXITY_PRESERVING_ALT", () => {
-    sthm(@paths.convexity_preserving_alt())
+    sthm(@paths.thm("CONVEXITY_PRESERVING_ALT"))
   })
   log.attempt("DARBOUX_AND_REGULATED_IMP_CONTINUOUS", () => {
-    sthm(@paths.darboux_and_regulated_imp_continuous())
+    sthm(@paths.thm("DARBOUX_AND_REGULATED_IMP_CONTINUOUS"))
   })
-  log.attempt("LIPSCHITZ_ON_UNION", () => sthm(@paths.lipschitz_on_union()))
-  log.attempt("LIPSCHITZ_ON_COMBINE", () => sthm(@paths.lipschitz_on_combine()))
+  log.attempt("LIPSCHITZ_ON_UNION", () => sthm(@paths.thm("LIPSCHITZ_ON_UNION")))
+  log.attempt("LIPSCHITZ_ON_COMBINE", () => sthm(@paths.thm("LIPSCHITZ_ON_COMBINE")))
   log.attempt("LOCALLY_LIPSCHITZ_GEN", () => {
-    sthm(@paths.locally_lipschitz_gen())
+    sthm(@paths.thm("LOCALLY_LIPSCHITZ_GEN"))
   })
-  log.attempt("LOCALLY_LIPSCHITZ", () => sthm(@paths.locally_lipschitz()))
-  log.attempt("CARD_EQ_SEGMENT", () => sthm(@paths.card_eq_segment()))
-  log.attempt("UNCOUNTABLE_SEGMENT", () => sthm(@paths.uncountable_segment()))
+  log.attempt("LOCALLY_LIPSCHITZ", () => sthm(@paths.thm("LOCALLY_LIPSCHITZ")))
+  log.attempt("CARD_EQ_SEGMENT", () => sthm(@paths.thm("CARD_EQ_SEGMENT")))
+  log.attempt("UNCOUNTABLE_SEGMENT", () => sthm(@paths.thm("UNCOUNTABLE_SEGMENT")))
   log.attempt("CARD_EQ_PATH_CONNECTED", () => {
-    sthm(@paths.card_eq_path_connected())
+    sthm(@paths.thm("CARD_EQ_PATH_CONNECTED"))
   })
   log.attempt("UNCOUNTABLE_PATH_CONNECTED", () => {
-    sthm(@paths.uncountable_path_connected())
+    sthm(@paths.thm("UNCOUNTABLE_PATH_CONNECTED"))
   })
-  log.attempt("CARD_EQ_CONVEX", () => sthm(@paths.card_eq_convex()))
-  log.attempt("UNCOUNTABLE_CONVEX", () => sthm(@paths.uncountable_convex()))
+  log.attempt("CARD_EQ_CONVEX", () => sthm(@paths.thm("CARD_EQ_CONVEX")))
+  log.attempt("UNCOUNTABLE_CONVEX", () => sthm(@paths.thm("UNCOUNTABLE_CONVEX")))
   log.attempt("CARD_EQ_NONEMPTY_INTERIOR", () => {
-    sthm(@paths.card_eq_nonempty_interior())
+    sthm(@paths.thm("CARD_EQ_NONEMPTY_INTERIOR"))
   })
   log.attempt("UNCOUNTABLE_NONEMPTY_INTERIOR", () => {
-    sthm(@paths.uncountable_nonempty_interior())
+    sthm(@paths.thm("UNCOUNTABLE_NONEMPTY_INTERIOR"))
   })
   log.attempt("COUNTABLE_EMPTY_INTERIOR", () => {
-    sthm(@paths.countable_empty_interior())
+    sthm(@paths.thm("COUNTABLE_EMPTY_INTERIOR"))
   })
   log.attempt("CONNECTED_FINITE_IFF_SING", () => {
-    sthm(@paths.connected_finite_iff_sing())
+    sthm(@paths.thm("CONNECTED_FINITE_IFF_SING"))
   })
   log.attempt("CONNECTED_FINITE_IFF_COUNTABLE", () => {
-    sthm(@paths.connected_finite_iff_countable())
+    sthm(@paths.thm("CONNECTED_FINITE_IFF_COUNTABLE"))
   })
   log.attempt("CONNECTED_INFINITE_IFF_CARD_EQ", () => {
-    sthm(@paths.connected_infinite_iff_card_eq())
+    sthm(@paths.thm("CONNECTED_INFINITE_IFF_CARD_EQ"))
   })
   log.attempt("CONNECTED_FINITE_EQ_LOWDIM", () => {
-    sthm(@paths.connected_finite_eq_lowdim())
+    sthm(@paths.thm("CONNECTED_FINITE_EQ_LOWDIM"))
   })
   log.attempt("CLOSED_AS_FRONTIER_OF_SUBSET", () => {
-    sthm(@paths.closed_as_frontier_of_subset())
+    sthm(@paths.thm("CLOSED_AS_FRONTIER_OF_SUBSET"))
   })
-  log.attempt("CLOSED_AS_FRONTIER", () => sthm(@paths.closed_as_frontier()))
-  log.attempt("CARD_EQ_PERFECT_SET", () => sthm(@paths.card_eq_perfect_set()))
-  log.attempt("CARD_EQ_CLOSED", () => sthm(@paths.card_eq_closed()))
+  log.attempt("CLOSED_AS_FRONTIER", () => sthm(@paths.thm("CLOSED_AS_FRONTIER")))
+  log.attempt("CARD_EQ_PERFECT_SET", () => sthm(@paths.thm("CARD_EQ_PERFECT_SET")))
+  log.attempt("CARD_EQ_CLOSED", () => sthm(@paths.thm("CARD_EQ_CLOSED")))
   log.attempt("CONDENSATION_POINTS_EQ_EMPTY", () => {
-    sthm(@paths.condensation_points_eq_empty())
+    sthm(@paths.thm("CONDENSATION_POINTS_EQ_EMPTY"))
   })
   log.attempt("CARD_EQ_CONDENSATION_POINTS", () => {
-    sthm(@paths.card_eq_condensation_points())
+    sthm(@paths.thm("CARD_EQ_CONDENSATION_POINTS"))
   })
   log.attempt("UNCOUNTABLE_HAS_CONDENSATION_POINT", () => {
-    sthm(@paths.uncountable_has_condensation_point())
+    sthm(@paths.thm("UNCOUNTABLE_HAS_CONDENSATION_POINT"))
   })
   log.attempt("COSMALL_APPROXIMATION", () => {
-    sthm(@paths.cosmall_approximation())
+    sthm(@paths.thm("COSMALL_APPROXIMATION"))
   })
   log.attempt("COCOUNTABLE_APPROXIMATION", () => {
-    sthm(@paths.cocountable_approximation())
+    sthm(@paths.thm("COCOUNTABLE_APPROXIMATION"))
   })
   log.attempt("OPEN_SET_COSMALL_COORDINATES", () => {
-    sthm(@paths.open_set_cosmall_coordinates())
+    sthm(@paths.thm("OPEN_SET_COSMALL_COORDINATES"))
   })
   log.attempt("OPEN_SET_COCOUNTABLE_COORDINATES", () => {
-    sthm(@paths.open_set_cocountable_coordinates())
+    sthm(@paths.thm("OPEN_SET_COCOUNTABLE_COORDINATES"))
   })
   log.attempt("OPEN_SET_IRRATIONAL_COORDINATES", () => {
-    sthm(@paths.open_set_irrational_coordinates())
+    sthm(@paths.thm("OPEN_SET_IRRATIONAL_COORDINATES"))
   })
   log.attempt("CLOSURE_COSMALL_COORDINATES", () => {
-    sthm(@paths.closure_cosmall_coordinates())
+    sthm(@paths.thm("CLOSURE_COSMALL_COORDINATES"))
   })
   log.attempt("CLOSURE_COCOUNTABLE_COORDINATES", () => {
-    sthm(@paths.closure_cocountable_coordinates())
+    sthm(@paths.thm("CLOSURE_COCOUNTABLE_COORDINATES"))
   })
   log.attempt("CLOSURE_IRRATIONAL_COORDINATES", () => {
-    sthm(@paths.closure_irrational_coordinates())
+    sthm(@paths.thm("CLOSURE_IRRATIONAL_COORDINATES"))
   })
   log.attempt("HOMEOMORPHIC_MONOTONE_IMAGE_INTERVAL", () => {
-    sthm(@paths.homeomorphic_monotone_image_interval())
+    sthm(@paths.thm("HOMEOMORPHIC_MONOTONE_IMAGE_INTERVAL"))
   })
-  log.attempt("PATH_CONTAINS_ARC", () => sthm(@paths.path_contains_arc()))
+  log.attempt("PATH_CONTAINS_ARC", () => sthm(@paths.thm("PATH_CONTAINS_ARC")))
   log.attempt("PATH_CONNECTED_ARCWISE", () => {
-    sthm(@paths.path_connected_arcwise())
+    sthm(@paths.thm("PATH_CONNECTED_ARCWISE"))
   })
-  log.attempt("ARC_CONNECTED_TRANS", () => sthm(@paths.arc_connected_trans()))
+  log.attempt("ARC_CONNECTED_TRANS", () => sthm(@paths.thm("ARC_CONNECTED_TRANS")))
   log.attempt("LOCALLY_CONNECTED_SPACE_SUBTOPOLOGY_EUCLIDEAN", () => {
-    sthm(@paths.locally_connected_space_subtopology_euclidean())
+    sthm(@paths.thm("LOCALLY_CONNECTED_SPACE_SUBTOPOLOGY_EUCLIDEAN"))
   })
-  log.attempt("LOCALLY_CONNECTED", () => sthm(@paths.locally_connected()))
+  log.attempt("LOCALLY_CONNECTED", () => sthm(@paths.thm("LOCALLY_CONNECTED")))
   log.attempt("LOCALLY_CONNECTED_OPEN_CONNECTED_COMPONENT", () => {
-    sthm(@paths.locally_connected_open_connected_component())
+    sthm(@paths.thm("LOCALLY_CONNECTED_OPEN_CONNECTED_COMPONENT"))
   })
   log.attempt("LOCALLY_PATH_CONNECTED_SPACE_SUBTOPOLOGY_EUCLIDEAN", () => {
-    sthm(@paths.locally_path_connected_space_subtopology_euclidean())
+    sthm(@paths.thm("LOCALLY_PATH_CONNECTED_SPACE_SUBTOPOLOGY_EUCLIDEAN"))
   })
   log.attempt("LOCALLY_PATH_CONNECTED", () => {
-    sthm(@paths.locally_path_connected())
+    sthm(@paths.thm("LOCALLY_PATH_CONNECTED"))
   })
   log.attempt("LOCALLY_PATH_CONNECTED_OPEN_PATH_COMPONENT", () => {
-    sthm(@paths.locally_path_connected_open_path_component())
+    sthm(@paths.thm("LOCALLY_PATH_CONNECTED_OPEN_PATH_COMPONENT"))
   })
   log.attempt("LOCALLY_CONNECTED_OPEN_COMPONENT", () => {
-    sthm(@paths.locally_connected_open_component())
+    sthm(@paths.thm("LOCALLY_CONNECTED_OPEN_COMPONENT"))
   })
   log.attempt("LOCALLY_CONNECTED_IM_KLEINEN", () => {
-    sthm(@paths.locally_connected_im_kleinen())
+    sthm(@paths.thm("LOCALLY_CONNECTED_IM_KLEINEN"))
   })
   log.attempt("LOCALLY_PATH_CONNECTED_IM_KLEINEN", () => {
-    sthm(@paths.locally_path_connected_im_kleinen())
+    sthm(@paths.thm("LOCALLY_PATH_CONNECTED_IM_KLEINEN"))
   })
   log.attempt("LOCALLY_PATH_CONNECTED_IMP_LOCALLY_CONNECTED", () => {
-    sthm(@paths.locally_path_connected_imp_locally_connected())
+    sthm(@paths.thm("LOCALLY_PATH_CONNECTED_IMP_LOCALLY_CONNECTED"))
   })
   log.attempt("LOCALLY_CONNECTED_COMPONENTS", () => {
-    sthm(@paths.locally_connected_components())
+    sthm(@paths.thm("LOCALLY_CONNECTED_COMPONENTS"))
   })
   log.attempt("LOCALLY_CONNECTED_CONNECTED_COMPONENT", () => {
-    sthm(@paths.locally_connected_connected_component())
+    sthm(@paths.thm("LOCALLY_CONNECTED_CONNECTED_COMPONENT"))
   })
   log.attempt("LOCALLY_PATH_CONNECTED_COMPONENTS", () => {
-    sthm(@paths.locally_path_connected_components())
+    sthm(@paths.thm("LOCALLY_PATH_CONNECTED_COMPONENTS"))
   })
   log.attempt("LOCALLY_PATH_CONNECTED_CONNECTED_COMPONENT", () => {
-    sthm(@paths.locally_path_connected_connected_component())
+    sthm(@paths.thm("LOCALLY_PATH_CONNECTED_CONNECTED_COMPONENT"))
   })
   log.attempt("OPEN_IMP_LOCALLY_PATH_CONNECTED", () => {
-    sthm(@paths.open_imp_locally_path_connected())
+    sthm(@paths.thm("OPEN_IMP_LOCALLY_PATH_CONNECTED"))
   })
   log.attempt("OPEN_IMP_LOCALLY_CONNECTED", () => {
-    sthm(@paths.open_imp_locally_connected())
+    sthm(@paths.thm("OPEN_IMP_LOCALLY_CONNECTED"))
   })
   log.attempt("LOCALLY_PATH_CONNECTED_UNIV", () => {
-    sthm(@paths.locally_path_connected_univ())
+    sthm(@paths.thm("LOCALLY_PATH_CONNECTED_UNIV"))
   })
   log.attempt("LOCALLY_CONNECTED_UNIV", () => {
-    sthm(@paths.locally_connected_univ())
+    sthm(@paths.thm("LOCALLY_CONNECTED_UNIV"))
   })
   log.attempt("OPEN_IN_CONNECTED_COMPONENT_LOCALLY_CONNECTED", () => {
-    sthm(@paths.open_in_connected_component_locally_connected())
+    sthm(@paths.thm("OPEN_IN_CONNECTED_COMPONENT_LOCALLY_CONNECTED"))
   })
   log.attempt("OPEN_IN_COMPONENTS_LOCALLY_CONNECTED", () => {
-    sthm(@paths.open_in_components_locally_connected())
+    sthm(@paths.thm("OPEN_IN_COMPONENTS_LOCALLY_CONNECTED"))
   })
   log.attempt("OPEN_IN_PATH_COMPONENT_LOCALLY_PATH_CONNECTED", () => {
-    sthm(@paths.open_in_path_component_locally_path_connected())
+    sthm(@paths.thm("OPEN_IN_PATH_COMPONENT_LOCALLY_PATH_CONNECTED"))
   })
   log.attempt("CLOSED_IN_PATH_COMPONENT_LOCALLY_PATH_CONNECTED", () => {
-    sthm(@paths.closed_in_path_component_locally_path_connected())
+    sthm(@paths.thm("CLOSED_IN_PATH_COMPONENT_LOCALLY_PATH_CONNECTED"))
   })
   log.attempt("CONVEX_IMP_LOCALLY_PATH_CONNECTED", () => {
-    sthm(@paths.convex_imp_locally_path_connected())
+    sthm(@paths.thm("CONVEX_IMP_LOCALLY_PATH_CONNECTED"))
   })
   log.attempt("OPEN_IN_IMP_LOCALLY_PATH_CONNECTED", () => {
-    sthm(@paths.open_in_imp_locally_path_connected())
+    sthm(@paths.thm("OPEN_IN_IMP_LOCALLY_PATH_CONNECTED"))
   })
   log.attempt("OPEN_IN_CONNECTED_COMPONENTS", () => {
-    sthm(@paths.open_in_connected_components())
+    sthm(@paths.thm("OPEN_IN_CONNECTED_COMPONENTS"))
   })
   log.attempt("FINITE_COMPONENTS_MEETING_COMPACT_SUBSET", () => {
-    sthm(@paths.finite_components_meeting_compact_subset())
+    sthm(@paths.thm("FINITE_COMPONENTS_MEETING_COMPACT_SUBSET"))
   })
-  log.attempt("FINITE_COMPONENTS", () => sthm(@paths.finite_components()))
+  log.attempt("FINITE_COMPONENTS", () => sthm(@paths.thm("FINITE_COMPONENTS")))
   log.attempt("FINITE_LOCALLY_CONNECTED_CONNECTED_COMPONENTS", () => {
-    sthm(@paths.finite_locally_connected_connected_components())
+    sthm(@paths.thm("FINITE_LOCALLY_CONNECTED_CONNECTED_COMPONENTS"))
   })
   log.attempt("FINITE_LOCALLY_PATH_CONNECTED_PATH_COMPONENTS", () => {
-    sthm(@paths.finite_locally_path_connected_path_components())
+    sthm(@paths.thm("FINITE_LOCALLY_PATH_CONNECTED_PATH_COMPONENTS"))
   })
   log.attempt("CONVEX_IMP_LOCALLY_CONNECTED", () => {
-    sthm(@paths.convex_imp_locally_connected())
+    sthm(@paths.thm("CONVEX_IMP_LOCALLY_CONNECTED"))
   })
   log.attempt("HOMEOMORPHIC_LOCAL_CONNECTEDNESS", () => {
-    sthm(@paths.homeomorphic_local_connectedness())
+    sthm(@paths.thm("HOMEOMORPHIC_LOCAL_CONNECTEDNESS"))
   })
   log.attempt("HOMEOMORPHISM_LOCAL_CONNECTEDNESS", () => {
-    sthm(@paths.homeomorphism_local_connectedness())
+    sthm(@paths.thm("HOMEOMORPHISM_LOCAL_CONNECTEDNESS"))
   })
   log.attempt("HOMEOMORPHIC_LOCAL_PATH_CONNECTEDNESS", () => {
-    sthm(@paths.homeomorphic_local_path_connectedness())
+    sthm(@paths.thm("HOMEOMORPHIC_LOCAL_PATH_CONNECTEDNESS"))
   })
   log.attempt("HOMEOMORPHISM_LOCAL_PATH_CONNECTEDNESS", () => {
-    sthm(@paths.homeomorphism_local_path_connectedness())
+    sthm(@paths.thm("HOMEOMORPHISM_LOCAL_PATH_CONNECTEDNESS"))
   })
   log.attempt("LOCALLY_PATH_CONNECTED_TRANSLATION_EQ", () => {
-    sthm(@paths.locally_path_connected_translation_eq())
+    sthm(@paths.thm("LOCALLY_PATH_CONNECTED_TRANSLATION_EQ"))
   })
   log.attempt("LOCALLY_CONNECTED_TRANSLATION_EQ", () => {
-    sthm(@paths.locally_connected_translation_eq())
+    sthm(@paths.thm("LOCALLY_CONNECTED_TRANSLATION_EQ"))
   })
   log.attempt("LOCALLY_PATH_CONNECTED_LINEAR_IMAGE_EQ", () => {
-    sthm(@paths.locally_path_connected_linear_image_eq())
+    sthm(@paths.thm("LOCALLY_PATH_CONNECTED_LINEAR_IMAGE_EQ"))
   })
   log.attempt("LOCALLY_CONNECTED_LINEAR_IMAGE_EQ", () => {
-    sthm(@paths.locally_connected_linear_image_eq())
+    sthm(@paths.thm("LOCALLY_CONNECTED_LINEAR_IMAGE_EQ"))
   })
   log.attempt("LOCALLY_CONNECTED_QUOTIENT_IMAGE", () => {
-    sthm(@paths.locally_connected_quotient_image())
+    sthm(@paths.thm("LOCALLY_CONNECTED_QUOTIENT_IMAGE"))
   })
   log.attempt("LOCALLY_PATH_CONNECTED_QUOTIENT_IMAGE", () => {
-    sthm(@paths.locally_path_connected_quotient_image())
+    sthm(@paths.thm("LOCALLY_PATH_CONNECTED_QUOTIENT_IMAGE"))
   })
   log.attempt("LOCALLY_CONNECTED_CONTINUOUS_IMAGE_COMPACT", () => {
-    sthm(@paths.locally_connected_continuous_image_compact())
+    sthm(@paths.thm("LOCALLY_CONNECTED_CONTINUOUS_IMAGE_COMPACT"))
   })
   log.attempt("LOCALLY_PATH_CONNECTED_CONTINUOUS_IMAGE_COMPACT", () => {
-    sthm(@paths.locally_path_connected_continuous_image_compact())
+    sthm(@paths.thm("LOCALLY_PATH_CONNECTED_CONTINUOUS_IMAGE_COMPACT"))
   })
   log.attempt("LOCALLY_PATH_CONNECTED_PATH_IMAGE", () => {
-    sthm(@paths.locally_path_connected_path_image())
+    sthm(@paths.thm("LOCALLY_PATH_CONNECTED_PATH_IMAGE"))
   })
   log.attempt("LOCALLY_CONNECTED_PATH_IMAGE", () => {
-    sthm(@paths.locally_connected_path_image())
+    sthm(@paths.thm("LOCALLY_CONNECTED_PATH_IMAGE"))
   })
   log.attempt("LOCALLY_CONNECTED_LEFT_INVERTIBLE_IMAGE", () => {
-    sthm(@paths.locally_connected_left_invertible_image())
+    sthm(@paths.thm("LOCALLY_CONNECTED_LEFT_INVERTIBLE_IMAGE"))
   })
   log.attempt("LOCALLY_CONNECTED_RIGHT_INVERTIBLE_IMAGE", () => {
-    sthm(@paths.locally_connected_right_invertible_image())
+    sthm(@paths.thm("LOCALLY_CONNECTED_RIGHT_INVERTIBLE_IMAGE"))
   })
   log.attempt("LOCALLY_PATH_CONNECTED_LEFT_INVERTIBLE_IMAGE", () => {
-    sthm(@paths.locally_path_connected_left_invertible_image())
+    sthm(@paths.thm("LOCALLY_PATH_CONNECTED_LEFT_INVERTIBLE_IMAGE"))
   })
   log.attempt("LOCALLY_PATH_CONNECTED_RIGHT_INVERTIBLE_IMAGE", () => {
-    sthm(@paths.locally_path_connected_right_invertible_image())
+    sthm(@paths.thm("LOCALLY_PATH_CONNECTED_RIGHT_INVERTIBLE_IMAGE"))
   })
   log.attempt("LOCALLY_CONNECTED_PCROSS", () => {
-    sthm(@paths.locally_connected_pcross())
+    sthm(@paths.thm("LOCALLY_CONNECTED_PCROSS"))
   })
   log.attempt("LOCALLY_PATH_CONNECTED_PCROSS", () => {
-    sthm(@paths.locally_path_connected_pcross())
+    sthm(@paths.thm("LOCALLY_PATH_CONNECTED_PCROSS"))
   })
   log.attempt("LOCALLY_CONNECTED_PCROSS_EQ", () => {
-    sthm(@paths.locally_connected_pcross_eq())
+    sthm(@paths.thm("LOCALLY_CONNECTED_PCROSS_EQ"))
   })
   log.attempt("LOCALLY_PATH_CONNECTED_PCROSS_EQ", () => {
-    sthm(@paths.locally_path_connected_pcross_eq())
+    sthm(@paths.thm("LOCALLY_PATH_CONNECTED_PCROSS_EQ"))
   })
   log.attempt("LOCALLY_CONNECTED_SUBREGION", () => {
-    sthm(@paths.locally_connected_subregion())
+    sthm(@paths.thm("LOCALLY_CONNECTED_SUBREGION"))
   })
-  log.attempt("CARD_EQ_OPEN_IN", () => sthm(@paths.card_eq_open_in()))
+  log.attempt("CARD_EQ_OPEN_IN", () => sthm(@paths.thm("CARD_EQ_OPEN_IN")))
   log.attempt("CARD_EQ_OPEN_IN_AFFINE", () => {
-    sthm(@paths.card_eq_open_in_affine())
+    sthm(@paths.thm("CARD_EQ_OPEN_IN_AFFINE"))
   })
   log.attempt("SEPARATION_BY_CLOSED_INTERMEDIATES", () => {
-    sthm(@paths.separation_by_closed_intermediates())
+    sthm(@paths.thm("SEPARATION_BY_CLOSED_INTERMEDIATES"))
   })
   log.attempt("SEPARATION_BY_CLOSED_INTERMEDIATES_EQ", () => {
-    sthm(@paths.separation_by_closed_intermediates_eq())
+    sthm(@paths.thm("SEPARATION_BY_CLOSED_INTERMEDIATES_EQ"))
   })
   log.attempt("LOCALLY_CONNECTED_CLOSED_UNION_GEN", () => {
-    sthm(@paths.locally_connected_closed_union_gen())
+    sthm(@paths.thm("LOCALLY_CONNECTED_CLOSED_UNION_GEN"))
   })
   log.attempt("LOCALLY_CONNECTED_CLOSED_UNION", () => {
-    sthm(@paths.locally_connected_closed_union())
+    sthm(@paths.thm("LOCALLY_CONNECTED_CLOSED_UNION"))
   })
   log.attempt("LOCALLY_CONNECTED_CLOSED_UNIONS", () => {
-    sthm(@paths.locally_connected_closed_unions())
+    sthm(@paths.thm("LOCALLY_CONNECTED_CLOSED_UNIONS"))
   })
   log.attempt("LOCALLY_CONNECTED_FROM_UNION_AND_INTER_GEN", () => {
-    sthm(@paths.locally_connected_from_union_and_inter_gen())
+    sthm(@paths.thm("LOCALLY_CONNECTED_FROM_UNION_AND_INTER_GEN"))
   })
   log.attempt("LOCALLY_CONNECTED_FROM_UNION_AND_INTER", () => {
-    sthm(@paths.locally_connected_from_union_and_inter())
+    sthm(@paths.thm("LOCALLY_CONNECTED_FROM_UNION_AND_INTER"))
   })
   log.attempt("LOCALLY_CONNECTED_CLOSURE_FROM_FRONTIER", () => {
-    sthm(@paths.locally_connected_closure_from_frontier())
+    sthm(@paths.thm("LOCALLY_CONNECTED_CLOSURE_FROM_FRONTIER"))
   })
   log.attempt("PATH_CONNECTED_FROM_CLOSED_UNION_AND_INTER_LOCAL", () => {
-    sthm(@paths.path_connected_from_closed_union_and_inter_local())
+    sthm(@paths.thm("PATH_CONNECTED_FROM_CLOSED_UNION_AND_INTER_LOCAL"))
   })
   log.attempt("PATH_CONNECTED_FROM_OPEN_UNION_AND_INTER_LOCAL", () => {
-    sthm(@paths.path_connected_from_open_union_and_inter_local())
+    sthm(@paths.thm("PATH_CONNECTED_FROM_OPEN_UNION_AND_INTER_LOCAL"))
   })
   log.attempt("PATH_CONNECTED_FROM_CLOSED_UNION_AND_INTER", () => {
-    sthm(@paths.path_connected_from_closed_union_and_inter())
+    sthm(@paths.thm("PATH_CONNECTED_FROM_CLOSED_UNION_AND_INTER"))
   })
   log.attempt("PATH_CONNECTED_CLOSURE_FROM_FRONTIER", () => {
-    sthm(@paths.path_connected_closure_from_frontier())
+    sthm(@paths.thm("PATH_CONNECTED_CLOSURE_FROM_FRONTIER"))
   })
   log.attempt("LOCALLY_PATH_CONNECTED_SUBREGION", () => {
-    sthm(@paths.locally_path_connected_subregion())
+    sthm(@paths.thm("LOCALLY_PATH_CONNECTED_SUBREGION"))
   })
   log.attempt("LOCALLY_PATH_CONNECTED_FROM_UNION_AND_INTER_GEN", () => {
-    sthm(@paths.locally_path_connected_from_union_and_inter_gen())
+    sthm(@paths.thm("LOCALLY_PATH_CONNECTED_FROM_UNION_AND_INTER_GEN"))
   })
   log.attempt("LOCALLY_PATH_CONNECTED_FROM_UNION_AND_INTER", () => {
-    sthm(@paths.locally_path_connected_from_union_and_inter())
+    sthm(@paths.thm("LOCALLY_PATH_CONNECTED_FROM_UNION_AND_INTER"))
   })
   log.attempt("SUBMETRIC_EUCLIDEAN_METRIC", () => {
-    sthm(@paths.submetric_euclidean_metric())
+    sthm(@paths.thm("SUBMETRIC_EUCLIDEAN_METRIC"))
   })
   log.attempt("MTOPOLOGY_SUBMETRIC_EUCLIDEAN", () => {
-    sthm(@paths.mtopology_submetric_euclidean())
+    sthm(@paths.thm("MTOPOLOGY_SUBMETRIC_EUCLIDEAN"))
   })
   log.attempt("MBOUNDED_SUBMETRIC_EUCLIDEAN", () => {
-    sthm(@paths.mbounded_submetric_euclidean())
+    sthm(@paths.thm("MBOUNDED_SUBMETRIC_EUCLIDEAN"))
   })
   log.attempt("MDIAMETER_SUBMETRIC_EUCLIDEAN", () => {
-    sthm(@paths.mdiameter_submetric_euclidean())
+    sthm(@paths.thm("MDIAMETER_SUBMETRIC_EUCLIDEAN"))
   })
   log.attempt("CONNECTED_IN_SUBTOPOLOGY_EUCLIDEAN", () => {
-    sthm(@paths.connected_in_subtopology_euclidean())
+    sthm(@paths.thm("CONNECTED_IN_SUBTOPOLOGY_EUCLIDEAN"))
   })
   log.attempt("COMPACT_IN_SUBTOPOLOGY_EUCLIDEAN", () => {
-    sthm(@paths.compact_in_subtopology_euclidean())
+    sthm(@paths.thm("COMPACT_IN_SUBTOPOLOGY_EUCLIDEAN"))
   })
   log.attempt("CONNECTED_IN_SUBMETRIC_EUCLIDEAN", () => {
-    sthm(@paths.connected_in_submetric_euclidean())
+    sthm(@paths.thm("CONNECTED_IN_SUBMETRIC_EUCLIDEAN"))
   })
   log.attempt("COMPACT_IN_SUBMETRIC_EUCLIDEAN_MSPACE", () => {
-    sthm(@paths.compact_in_submetric_euclidean_mspace())
+    sthm(@paths.thm("COMPACT_IN_SUBMETRIC_EUCLIDEAN_MSPACE"))
   })
   log.attempt("LOCALLY_CONNECTED_SPACE_SUBMETRIC_EUCLIDEAN", () => {
-    sthm(@paths.locally_connected_space_submetric_euclidean())
+    sthm(@paths.thm("LOCALLY_CONNECTED_SPACE_SUBMETRIC_EUCLIDEAN"))
   })
   log.attempt("LOCALLY_COMPACT_SPACE_SUBMETRIC_EUCLIDEAN", () => {
-    sthm(@paths.locally_compact_space_submetric_euclidean())
+    sthm(@paths.thm("LOCALLY_COMPACT_SPACE_SUBMETRIC_EUCLIDEAN"))
   })
   log.attempt("CONNECTED_IN_SUBMETRIC_EUCLIDEAN_MSPACE", () => {
-    sthm(@paths.connected_in_submetric_euclidean_mspace())
+    sthm(@paths.thm("CONNECTED_IN_SUBMETRIC_EUCLIDEAN_MSPACE"))
   })
   log.attempt("FCCOVERABLE_IN_EUCLIDEAN_METRIC", () => {
-    sthm(@paths.fccoverable_in_euclidean_metric())
+    sthm(@paths.thm("FCCOVERABLE_IN_EUCLIDEAN_METRIC"))
   })
   log.attempt("FCCOVERABLE_SPACE_SUBMETRIC_EUCLIDEAN", () => {
-    sthm(@paths.fccoverable_space_submetric_euclidean())
+    sthm(@paths.thm("FCCOVERABLE_SPACE_SUBMETRIC_EUCLIDEAN"))
   })
   log.attempt("ULC_SPACE_SUBMETRIC_EUCLIDEAN", () => {
-    sthm(@paths.ulc_space_submetric_euclidean())
+    sthm(@paths.thm("ULC_SPACE_SUBMETRIC_EUCLIDEAN"))
   })
   log.attempt("FCCOVERABLE_IMP_LOCALLY_CONNECTED", () => {
-    sthm(@paths.fccoverable_imp_locally_connected())
+    sthm(@paths.thm("FCCOVERABLE_IMP_LOCALLY_CONNECTED"))
   })
   log.attempt("ULC_IMP_LOCALLY_CONNECTED", () => {
-    sthm(@paths.ulc_imp_locally_connected())
+    sthm(@paths.thm("ULC_IMP_LOCALLY_CONNECTED"))
   })
   log.attempt("FCCOVERABLE_INTERMEDIATE_CLOSURE", () => {
-    sthm(@paths.fccoverable_intermediate_closure())
+    sthm(@paths.thm("FCCOVERABLE_INTERMEDIATE_CLOSURE"))
   })
   log.attempt("COMPACT_LOCALLY_CONNECTED_IMP_ULC", () => {
-    sthm(@paths.compact_locally_connected_imp_ulc())
+    sthm(@paths.thm("COMPACT_LOCALLY_CONNECTED_IMP_ULC"))
   })
   log.attempt("COMPACT_LOCALLY_CONNECTED_IMP_ULC_ALT", () => {
-    sthm(@paths.compact_locally_connected_imp_ulc_alt())
+    sthm(@paths.thm("COMPACT_LOCALLY_CONNECTED_IMP_ULC_ALT"))
   })
   log.attempt("BOUNDED_ULC_IMP_FCCOVERABLE", () => {
-    sthm(@paths.bounded_ulc_imp_fccoverable())
+    sthm(@paths.thm("BOUNDED_ULC_IMP_FCCOVERABLE"))
   })
   log.attempt("COMPACT_LOCALLY_CONNECTED_IMP_FCCOVERABLE", () => {
-    sthm(@paths.compact_locally_connected_imp_fccoverable())
+    sthm(@paths.thm("COMPACT_LOCALLY_CONNECTED_IMP_FCCOVERABLE"))
   })
   log.attempt("COMPACT_LOCALLY_CONNECTED_EQ_FCCCOVERABLE", () => {
-    sthm(@paths.compact_locally_connected_eq_fcccoverable())
+    sthm(@paths.thm("COMPACT_LOCALLY_CONNECTED_EQ_FCCCOVERABLE"))
   })
-  log.attempt("LOCALLY_FCCOVERABLE", () => sthm(@paths.locally_fccoverable()))
+  log.attempt("LOCALLY_FCCOVERABLE", () => sthm(@paths.thm("LOCALLY_FCCOVERABLE")))
   log.attempt("LOCALLY_FCCOVERABLE_ALT", () => {
-    sthm(@paths.locally_fccoverable_alt())
+    sthm(@paths.thm("LOCALLY_FCCOVERABLE_ALT"))
   })
   log.attempt("LOCALLY_CONNECTED_CONTINUUM", () => {
-    sthm(@paths.locally_connected_continuum())
+    sthm(@paths.thm("LOCALLY_CONNECTED_CONTINUUM"))
   })
   log.attempt("COMPACT_LOCALLY_CONNECTED_EQ_FCCCOVERABLE_ALT", () => {
-    sthm(@paths.compact_locally_connected_eq_fcccoverable_alt())
+    sthm(@paths.thm("COMPACT_LOCALLY_CONNECTED_EQ_FCCCOVERABLE_ALT"))
   })
   log.attempt("SEMI_LOCALLY_CONNECTED", () => {
-    sthm(@paths.semi_locally_connected())
+    sthm(@paths.thm("SEMI_LOCALLY_CONNECTED"))
   })
   log.attempt("SEMI_LOCALLY_CONNECTED_GEN", () => {
-    sthm(@paths.semi_locally_connected_gen())
+    sthm(@paths.thm("SEMI_LOCALLY_CONNECTED_GEN"))
   })
   log.attempt("SEMI_LOCALLY_CONNECTED_COMPACT", () => {
-    sthm(@paths.semi_locally_connected_compact())
+    sthm(@paths.thm("SEMI_LOCALLY_CONNECTED_COMPACT"))
   })
   log.attempt(
     "FINITE_CONNECTED_COMPONENTS_COMPACT_LOCALLY_CONNECTED_EUCLIDEAN",
     () => {
       sthm(
-        @paths.finite_connected_components_compact_locally_connected_euclidean(),
+        @paths.thm("FINITE_CONNECTED_COMPONENTS_COMPACT_LOCALLY_CONNECTED_EUCLIDEAN"),
       )
     },
   )
@@ -1003,21 +1003,21 @@ test "Multivariate/paths matches Multivariate/paths.ml" {
     "COMPACT_CONNECTED_LOCALLY_CONNECTED_IMP_PATH_CONNECTED_EUCLIDEAN",
     () => {
       sthm(
-        @paths.compact_connected_locally_connected_imp_path_connected_euclidean(),
+        @paths.thm("COMPACT_CONNECTED_LOCALLY_CONNECTED_IMP_PATH_CONNECTED_EUCLIDEAN"),
       )
     },
   )
   log.attempt("LOCALLY_COMPACT_CONNECTED_IMP_PATH_CONNECTED_EUCLIDEAN", () => {
-    sthm(@paths.locally_compact_connected_imp_path_connected_euclidean())
+    sthm(@paths.thm("LOCALLY_COMPACT_CONNECTED_IMP_PATH_CONNECTED_EUCLIDEAN"))
   })
   log.attempt("LOCALLY_COMPACT_PATH_CONNECTED_EQ_CONNECTED_EUCLIDEAN", () => {
-    sthm(@paths.locally_compact_path_connected_eq_connected_euclidean())
+    sthm(@paths.thm("LOCALLY_COMPACT_PATH_CONNECTED_EQ_CONNECTED_EUCLIDEAN"))
   })
   log.attempt(
     "LOCALLY_COMPACT_LOCALLY_CONNECTED_IMP_LOCALLY_PATH_CONNECTED_EUCLIDEAN",
     () => {
       sthm(
-        @paths.locally_compact_locally_connected_imp_locally_path_connected_euclidean(),
+        @paths.thm("LOCALLY_COMPACT_LOCALLY_CONNECTED_IMP_LOCALLY_PATH_CONNECTED_EUCLIDEAN"),
       )
     },
   )
@@ -1025,18 +1025,18 @@ test "Multivariate/paths matches Multivariate/paths.ml" {
     "LOCALLY_COMPACT_LOCALLY_PATH_CONNECTED_EQ_LOCALLY_CONNECTED_EUCLIDEAN",
     () => {
       sthm(
-        @paths.locally_compact_locally_path_connected_eq_locally_connected_euclidean(),
+        @paths.thm("LOCALLY_COMPACT_LOCALLY_PATH_CONNECTED_EQ_LOCALLY_CONNECTED_EUCLIDEAN"),
       )
     },
   )
   log.attempt("MCOMPLETE_IMP_LOCALLY_COMPACT_EUCLIDEAN", () => {
-    sthm(@paths.mcomplete_imp_locally_compact_euclidean())
+    sthm(@paths.thm("MCOMPLETE_IMP_LOCALLY_COMPACT_EUCLIDEAN"))
   })
   log.attempt(
     "MCOMPLETE_CONNECTED_LOCALLY_CONNECTED_IMP_PATH_CONNECTED_EUCLIDEAN",
     () => {
       sthm(
-        @paths.mcomplete_connected_locally_connected_imp_path_connected_euclidean(),
+        @paths.thm("MCOMPLETE_CONNECTED_LOCALLY_CONNECTED_IMP_PATH_CONNECTED_EUCLIDEAN"),
       )
     },
   )
@@ -1044,7 +1044,7 @@ test "Multivariate/paths matches Multivariate/paths.ml" {
     "MCOMPLETE_LOCALLY_CONNECTED_IMP_LOCALLY_PATH_CONNECTED_EUCLIDEAN",
     () => {
       sthm(
-        @paths.mcomplete_locally_connected_imp_locally_path_connected_euclidean(),
+        @paths.thm("MCOMPLETE_LOCALLY_CONNECTED_IMP_LOCALLY_PATH_CONNECTED_EUCLIDEAN"),
       )
     },
   )
@@ -1052,1710 +1052,1710 @@ test "Multivariate/paths matches Multivariate/paths.ml" {
     "MCOMPLETE_LOCALLY_PATH_CONNECTED_EQ_LOCALLY_CONNECTED_EUCLIDEAN",
     () => {
       sthm(
-        @paths.mcomplete_locally_path_connected_eq_locally_connected_euclidean(),
+        @paths.thm("MCOMPLETE_LOCALLY_PATH_CONNECTED_EQ_LOCALLY_CONNECTED_EUCLIDEAN"),
       )
     },
   )
   log.attempt("GDELTA_LOCALLY_PATH_CONNECTED_EQ_LOCALLY_CONNECTED", () => {
-    sthm(@paths.gdelta_locally_path_connected_eq_locally_connected())
+    sthm(@paths.thm("GDELTA_LOCALLY_PATH_CONNECTED_EQ_LOCALLY_CONNECTED"))
   })
   log.attempt("GDELTA_LOCALLY_CONNECTED_IMP_LOCALLY_PATH_CONNECTED", () => {
-    sthm(@paths.gdelta_locally_connected_imp_locally_path_connected())
+    sthm(@paths.thm("GDELTA_LOCALLY_CONNECTED_IMP_LOCALLY_PATH_CONNECTED"))
   })
   log.attempt("GDELTA_CONNECTED_LOCALLY_CONNECTED_IMP_PATH_CONNECTED", () => {
-    sthm(@paths.gdelta_connected_locally_connected_imp_path_connected())
+    sthm(@paths.thm("GDELTA_CONNECTED_LOCALLY_CONNECTED_IMP_PATH_CONNECTED"))
   })
-  log.attempt("LOCALLY_CONVEX", () => sthm(@paths.locally_convex()))
+  log.attempt("LOCALLY_CONVEX", () => sthm(@paths.thm("LOCALLY_CONVEX")))
   log.attempt("PROPER_MAP_TO_COMPACT", () => {
-    sthm(@paths.proper_map_to_compact())
+    sthm(@paths.thm("PROPER_MAP_TO_COMPACT"))
   })
   log.attempt("CONTINUOUS_WITHIN_SEQUENTIALLY_COMPACT_MAP", () => {
-    sthm(@paths.continuous_within_sequentially_compact_map())
+    sthm(@paths.thm("CONTINUOUS_WITHIN_SEQUENTIALLY_COMPACT_MAP"))
   })
   log.attempt("COMPACT_CLOSED_POINTIMAGES_IMP_CONTINUOUS_ON", () => {
-    sthm(@paths.compact_closed_pointimages_imp_continuous_on())
+    sthm(@paths.thm("COMPACT_CLOSED_POINTIMAGES_IMP_CONTINUOUS_ON"))
   })
   log.attempt("COMPACT_CONTINUOUS_IMAGE_EQ", () => {
-    sthm(@paths.compact_continuous_image_eq())
+    sthm(@paths.thm("COMPACT_CONTINUOUS_IMAGE_EQ"))
   })
   log.attempt("CONTINUOUS_EQ_COMPACT_CONNECTED_PRESERVING_GEN", () => {
-    sthm(@paths.continuous_eq_compact_connected_preserving_gen())
+    sthm(@paths.thm("CONTINUOUS_EQ_COMPACT_CONNECTED_PRESERVING_GEN"))
   })
   log.attempt("CONTINUOUS_EQ_COMPACT_CONNECTED_PRESERVING", () => {
-    sthm(@paths.continuous_eq_compact_connected_preserving())
+    sthm(@paths.thm("CONTINUOUS_EQ_COMPACT_CONNECTED_PRESERVING"))
   })
   log.attempt("CONTINUOUS_EQ_COMPACT_PATH_CONNECTED_PRESERVING", () => {
-    sthm(@paths.continuous_eq_compact_path_connected_preserving())
+    sthm(@paths.thm("CONTINUOUS_EQ_COMPACT_PATH_CONNECTED_PRESERVING"))
   })
   log.attempt("CONNECTED_CLOSED_POINTIMAGES_IMP_CONTINUOUS_ON", () => {
-    sthm(@paths.connected_closed_pointimages_imp_continuous_on())
+    sthm(@paths.thm("CONNECTED_CLOSED_POINTIMAGES_IMP_CONTINUOUS_ON"))
   })
   log.attempt("CONNECTED_CONNECTED_IMP_CLOSED_POINTIMAGES", () => {
-    sthm(@paths.connected_connected_imp_closed_pointimages())
+    sthm(@paths.thm("CONNECTED_CONNECTED_IMP_CLOSED_POINTIMAGES"))
   })
   log.attempt("CONNECTED_CONNECTED_POINTIMAGES_IMP_CONTINUOUS_ON", () => {
-    sthm(@paths.connected_connected_pointimages_imp_continuous_on())
+    sthm(@paths.thm("CONNECTED_CONNECTED_POINTIMAGES_IMP_CONTINUOUS_ON"))
   })
   log.attempt("CLOSED_CLOSED_PREIMAGES_IMP_CONTINUOUS_ON", () => {
-    sthm(@paths.closed_closed_preimages_imp_continuous_on())
+    sthm(@paths.thm("CLOSED_CLOSED_PREIMAGES_IMP_CONTINUOUS_ON"))
   })
   log.attempt("CLOSED_CONNECTED_PREIMAGES_IMP_CONTINUOUS_ON", () => {
-    sthm(@paths.closed_connected_preimages_imp_continuous_on())
+    sthm(@paths.thm("CLOSED_CONNECTED_PREIMAGES_IMP_CONTINUOUS_ON"))
   })
   log.attempt("BICONNECTED_IMP_CONTINUOUS_ON", () => {
-    sthm(@paths.biconnected_imp_continuous_on())
+    sthm(@paths.thm("BICONNECTED_IMP_CONTINUOUS_ON"))
   })
   log.attempt("MONOTONE_TOPOLOGICALLY_IMP", () => {
-    sthm(@paths.monotone_topologically_imp())
+    sthm(@paths.thm("MONOTONE_TOPOLOGICALLY_IMP"))
   })
   log.attempt("MONOTONE_TOPOLOGICALLY_EQ", () => {
-    sthm(@paths.monotone_topologically_eq())
+    sthm(@paths.thm("MONOTONE_TOPOLOGICALLY_EQ"))
   })
   log.attempt("MONOTONE_TOPOLOGICALLY", () => {
-    sthm(@paths.monotone_topologically())
+    sthm(@paths.thm("MONOTONE_TOPOLOGICALLY"))
   })
   log.attempt("MONOTONE_TOPOLOGICALLY_INTO_1D_EQ", () => {
-    sthm(@paths.monotone_topologically_into_1d_eq())
+    sthm(@paths.thm("MONOTONE_TOPOLOGICALLY_INTO_1D_EQ"))
   })
   log.attempt("MONOTONE_TOPOLOGICALLY_INTO_1D", () => {
-    sthm(@paths.monotone_topologically_into_1d())
+    sthm(@paths.thm("MONOTONE_TOPOLOGICALLY_INTO_1D"))
   })
   log.attempt("MONOTONE_TOPOLOGICALLY_POINTS", () => {
-    sthm(@paths.monotone_topologically_points())
+    sthm(@paths.thm("MONOTONE_TOPOLOGICALLY_POINTS"))
   })
   log.attempt("MONOTONE_TOPOLOGICALLY_POINTS_IMP", () => {
-    sthm(@paths.monotone_topologically_points_imp())
+    sthm(@paths.thm("MONOTONE_TOPOLOGICALLY_POINTS_IMP"))
   })
   log.attempt("MONOTONE_IMP_HOMEOMORPHISM_1D", () => {
-    sthm(@paths.monotone_imp_homeomorphism_1d())
+    sthm(@paths.thm("MONOTONE_IMP_HOMEOMORPHISM_1D"))
   })
   log.attempt("MONOTONE_CONNECTED_PREIMAGES_IMP_PROPER_MAP", () => {
-    sthm(@paths.monotone_connected_preimages_imp_proper_map())
+    sthm(@paths.thm("MONOTONE_CONNECTED_PREIMAGES_IMP_PROPER_MAP"))
   })
   log.attempt("MONOTONE_INTO_1D_IMP_PROPER_MAP", () => {
-    sthm(@paths.monotone_into_1d_imp_proper_map())
+    sthm(@paths.thm("MONOTONE_INTO_1D_IMP_PROPER_MAP"))
   })
   log.attempt("MONOTONE_CONNECTED_PREIMAGES_IMP_PROPER_MAP_GEN", () => {
-    sthm(@paths.monotone_connected_preimages_imp_proper_map_gen())
+    sthm(@paths.thm("MONOTONE_CONNECTED_PREIMAGES_IMP_PROPER_MAP_GEN"))
   })
-  log.attempt("SURA_BURA_COMPACT", () => sthm(@paths.sura_bura_compact()))
+  log.attempt("SURA_BURA_COMPACT", () => sthm(@paths.thm("SURA_BURA_COMPACT")))
   log.attempt("SURA_BURA_CLOPEN_SUBSET", () => {
-    sthm(@paths.sura_bura_clopen_subset())
+    sthm(@paths.thm("SURA_BURA_CLOPEN_SUBSET"))
   })
   log.attempt("SURA_BURA_CLOPEN_SUBSET_ALT", () => {
-    sthm(@paths.sura_bura_clopen_subset_alt())
+    sthm(@paths.thm("SURA_BURA_CLOPEN_SUBSET_ALT"))
   })
-  log.attempt("SURA_BURA", () => sthm(@paths.sura_bura()))
+  log.attempt("SURA_BURA", () => sthm(@paths.thm("SURA_BURA")))
   log.attempt("COMPONENT_CLOPEN_HAUSDIST_EXPLICIT", () => {
-    sthm(@paths.component_clopen_hausdist_explicit())
+    sthm(@paths.thm("COMPONENT_CLOPEN_HAUSDIST_EXPLICIT"))
   })
   log.attempt("COMPONENT_CLOPEN_HAUSDIST", () => {
-    sthm(@paths.component_clopen_hausdist())
+    sthm(@paths.thm("COMPONENT_CLOPEN_HAUSDIST"))
   })
   log.attempt("COMPONENT_INTERMEDIATE_CLOPEN", () => {
-    sthm(@paths.component_intermediate_clopen())
+    sthm(@paths.thm("COMPONENT_INTERMEDIATE_CLOPEN"))
   })
   log.attempt("COMPONENTS_SUBSETS_CLOPEN_PARTITION", () => {
-    sthm(@paths.components_subsets_clopen_partition())
+    sthm(@paths.thm("COMPONENTS_SUBSETS_CLOPEN_PARTITION"))
   })
   log.attempt("OPEN_CONNECTED_COMPONENT", () => {
-    sthm(@paths.open_connected_component())
+    sthm(@paths.thm("OPEN_CONNECTED_COMPONENT"))
   })
   log.attempt("IN_CLOSURE_CONNECTED_COMPONENT", () => {
-    sthm(@paths.in_closure_connected_component())
+    sthm(@paths.thm("IN_CLOSURE_CONNECTED_COMPONENT"))
   })
   log.attempt("PATH_COMPONENT_SUBSET_CONNECTED_COMPONENT", () => {
-    sthm(@paths.path_component_subset_connected_component())
+    sthm(@paths.thm("PATH_COMPONENT_SUBSET_CONNECTED_COMPONENT"))
   })
   log.attempt("PATH_COMPONENT_EQ_CONNECTED_COMPONENT", () => {
-    sthm(@paths.path_component_eq_connected_component())
+    sthm(@paths.thm("PATH_COMPONENT_EQ_CONNECTED_COMPONENT"))
   })
   log.attempt("PATH_COMPONENT_IMP_CONNECTED_COMPONENT", () => {
-    sthm(@paths.path_component_imp_connected_component())
+    sthm(@paths.thm("PATH_COMPONENT_IMP_CONNECTED_COMPONENT"))
   })
   log.attempt("LOCALLY_PATH_CONNECTED_PATH_COMPONENT", () => {
-    sthm(@paths.locally_path_connected_path_component())
+    sthm(@paths.thm("LOCALLY_PATH_CONNECTED_PATH_COMPONENT"))
   })
   log.attempt("OPEN_PATH_CONNECTED_COMPONENT", () => {
-    sthm(@paths.open_path_connected_component())
+    sthm(@paths.thm("OPEN_PATH_CONNECTED_COMPONENT"))
   })
   log.attempt("PATH_CONNECTED_EQ_CONNECTED_LPC", () => {
-    sthm(@paths.path_connected_eq_connected_lpc())
+    sthm(@paths.thm("PATH_CONNECTED_EQ_CONNECTED_LPC"))
   })
   log.attempt("PATH_CONNECTED_EQ_CONNECTED", () => {
-    sthm(@paths.path_connected_eq_connected())
+    sthm(@paths.thm("PATH_CONNECTED_EQ_CONNECTED"))
   })
   log.attempt("CONNECTED_OPEN_PATH_CONNECTED", () => {
-    sthm(@paths.connected_open_path_connected())
+    sthm(@paths.thm("CONNECTED_OPEN_PATH_CONNECTED"))
   })
   log.attempt("CONNECTED_OPEN_ARC_CONNECTED", () => {
-    sthm(@paths.connected_open_arc_connected())
+    sthm(@paths.thm("CONNECTED_OPEN_ARC_CONNECTED"))
   })
-  log.attempt("OPEN_COMPONENTS", () => sthm(@paths.open_components()))
+  log.attempt("OPEN_COMPONENTS", () => sthm(@paths.thm("OPEN_COMPONENTS")))
   log.attempt("COMPONENTS_OPEN_UNIQUE", () => {
-    sthm(@paths.components_open_unique())
+    sthm(@paths.thm("COMPONENTS_OPEN_UNIQUE"))
   })
   log.attempt("COUNTABLE_OPEN_COMPONENTS", () => {
-    sthm(@paths.countable_open_components())
+    sthm(@paths.thm("COUNTABLE_OPEN_COMPONENTS"))
   })
   log.attempt("COUNTABLE_OPEN_CONNECTED_COMPONENTS", () => {
-    sthm(@paths.countable_open_connected_components())
+    sthm(@paths.thm("COUNTABLE_OPEN_CONNECTED_COMPONENTS"))
   })
   log.attempt("CONTINUOUS_ON_COMPONENTS", () => {
-    sthm(@paths.continuous_on_components())
+    sthm(@paths.thm("CONTINUOUS_ON_COMPONENTS"))
   })
   log.attempt("CONTINUOUS_ON_COMPONENTS_EQ", () => {
-    sthm(@paths.continuous_on_components_eq())
+    sthm(@paths.thm("CONTINUOUS_ON_COMPONENTS_EQ"))
   })
   log.attempt("CONTINUOUS_ON_COMPONENTS_OPEN", () => {
-    sthm(@paths.continuous_on_components_open())
+    sthm(@paths.thm("CONTINUOUS_ON_COMPONENTS_OPEN"))
   })
   log.attempt("CONTINUOUS_ON_COMPONENTS_OPEN_EQ", () => {
-    sthm(@paths.continuous_on_components_open_eq())
+    sthm(@paths.thm("CONTINUOUS_ON_COMPONENTS_OPEN_EQ"))
   })
   log.attempt("CLOSED_IN_UNION_COMPLEMENT_COMPONENTS", () => {
-    sthm(@paths.closed_in_union_complement_components())
+    sthm(@paths.thm("CLOSED_IN_UNION_COMPLEMENT_COMPONENTS"))
   })
   log.attempt("CLOSED_UNION_COMPLEMENT_COMPONENTS", () => {
-    sthm(@paths.closed_union_complement_components())
+    sthm(@paths.thm("CLOSED_UNION_COMPLEMENT_COMPONENTS"))
   })
   log.attempt("CLOSED_IN_UNION_COMPLEMENT_COMPONENT", () => {
-    sthm(@paths.closed_in_union_complement_component())
+    sthm(@paths.thm("CLOSED_IN_UNION_COMPLEMENT_COMPONENT"))
   })
   log.attempt("CLOSED_UNION_COMPLEMENT_COMPONENT", () => {
-    sthm(@paths.closed_union_complement_component())
+    sthm(@paths.thm("CLOSED_UNION_COMPLEMENT_COMPONENT"))
   })
   log.attempt("NONSEPARATED_CLOSED_COMPLEMENT_COMPONENTS", () => {
-    sthm(@paths.nonseparated_closed_complement_components())
+    sthm(@paths.thm("NONSEPARATED_CLOSED_COMPLEMENT_COMPONENTS"))
   })
   log.attempt("COUNTABLE_CONNECTED_COMPONENTS", () => {
-    sthm(@paths.countable_connected_components())
+    sthm(@paths.thm("COUNTABLE_CONNECTED_COMPONENTS"))
   })
   log.attempt("COUNTABLE_PATH_COMPONENTS", () => {
-    sthm(@paths.countable_path_components())
+    sthm(@paths.thm("COUNTABLE_PATH_COMPONENTS"))
   })
-  log.attempt("COUNTABLE_COMPONENTS", () => sthm(@paths.countable_components()))
+  log.attempt("COUNTABLE_COMPONENTS", () => sthm(@paths.thm("COUNTABLE_COMPONENTS")))
   log.attempt("FRONTIER_MINIMAL_SEPARATING_CLOSED", () => {
-    sthm(@paths.frontier_minimal_separating_closed())
+    sthm(@paths.thm("FRONTIER_MINIMAL_SEPARATING_CLOSED"))
   })
   log.attempt("FRONTIER_MINIMAL_SEPARATING_CLOSED_POINTWISE", () => {
-    sthm(@paths.frontier_minimal_separating_closed_pointwise())
+    sthm(@paths.thm("FRONTIER_MINIMAL_SEPARATING_CLOSED_POINTWISE"))
   })
   log.attempt("CONNECTED_COMPONENT_DIFF_NONSEPARATED", () => {
-    sthm(@paths.connected_component_diff_nonseparated())
+    sthm(@paths.thm("CONNECTED_COMPONENT_DIFF_NONSEPARATED"))
   })
   log.attempt("CONNECTED_COMPONENT_DIFF_NONSEPARATED_ALT", () => {
-    sthm(@paths.connected_component_diff_nonseparated_alt())
+    sthm(@paths.thm("CONNECTED_COMPONENT_DIFF_NONSEPARATED_ALT"))
   })
   log.attempt("CONNECTED_COMPONENT_DIFF_CLOSED_NONSEPARATED", () => {
-    sthm(@paths.connected_component_diff_closed_nonseparated())
+    sthm(@paths.thm("CONNECTED_COMPONENT_DIFF_CLOSED_NONSEPARATED"))
   })
   log.attempt("NONSEPARATED_CLOSED_COMPLEMENT_COMPONENT", () => {
-    sthm(@paths.nonseparated_closed_complement_component())
+    sthm(@paths.thm("NONSEPARATED_CLOSED_COMPLEMENT_COMPONENT"))
   })
   log.attempt("CONNECTED_EQ_NONSEPARATED_CLOSED_COMPLEMENT_COMPONENT", () => {
-    sthm(@paths.connected_eq_nonseparated_closed_complement_component())
+    sthm(@paths.thm("CONNECTED_EQ_NONSEPARATED_CLOSED_COMPLEMENT_COMPONENT"))
   })
   log.attempt("CONNECTED_EQ_COMPONENT_DIFF_CLOSED_NONSEPARATED", () => {
-    sthm(@paths.connected_eq_component_diff_closed_nonseparated())
+    sthm(@paths.thm("CONNECTED_EQ_COMPONENT_DIFF_CLOSED_NONSEPARATED"))
   })
   log.attempt("CONNECTED_EQ_COMPONENT_DELETE_NONSEPARATED", () => {
-    sthm(@paths.connected_eq_component_delete_nonseparated())
+    sthm(@paths.thm("CONNECTED_EQ_COMPONENT_DELETE_NONSEPARATED"))
   })
   log.attempt("CONNECTED_INSERT_COMPACT", () => {
-    sthm(@paths.connected_insert_compact())
+    sthm(@paths.thm("CONNECTED_INSERT_COMPACT"))
   })
   log.attempt("BOUNDARY_BUMPING_THEOREM_EUCLIDEAN", () => {
-    sthm(@paths.boundary_bumping_theorem_euclidean())
+    sthm(@paths.thm("BOUNDARY_BUMPING_THEOREM_EUCLIDEAN"))
   })
   log.attempt("BOUNDARY_BUMPING_THEOREM_EUCLIDEAN_CLOSED", () => {
-    sthm(@paths.boundary_bumping_theorem_euclidean_closed())
+    sthm(@paths.thm("BOUNDARY_BUMPING_THEOREM_EUCLIDEAN_CLOSED"))
   })
   log.attempt("BOUNDARY_BUMPING_THEOREM_EUCLIDEAN_ALT", () => {
-    sthm(@paths.boundary_bumping_theorem_euclidean_alt())
+    sthm(@paths.thm("BOUNDARY_BUMPING_THEOREM_EUCLIDEAN_ALT"))
   })
   log.attempt("BOUNDARY_BUMPING_THEOREM_EUCLIDEAN_OPEN", () => {
-    sthm(@paths.boundary_bumping_theorem_euclidean_open())
+    sthm(@paths.thm("BOUNDARY_BUMPING_THEOREM_EUCLIDEAN_OPEN"))
   })
   log.attempt("BOUNDARY_BUMPING_THEOREM_EUCLIDEAN_OPEN_ALT", () => {
-    sthm(@paths.boundary_bumping_theorem_euclidean_open_alt())
+    sthm(@paths.thm("BOUNDARY_BUMPING_THEOREM_EUCLIDEAN_OPEN_ALT"))
   })
   log.attempt("CONTINUUM_UNION_COMPONENTS_INTERMEDIATE_COMPLEMENT", () => {
-    sthm(@paths.continuum_union_components_intermediate_complement())
+    sthm(@paths.thm("CONTINUUM_UNION_COMPONENTS_INTERMEDIATE_COMPLEMENT"))
   })
   log.attempt("CONTINUUM_UNION_COMPONENTS_COMPLEMENT", () => {
-    sthm(@paths.continuum_union_components_complement())
+    sthm(@paths.thm("CONTINUUM_UNION_COMPONENTS_COMPLEMENT"))
   })
   log.attempt("WELLCHAINED_ELEMENTS_EUCLIDEAN", () => {
-    sthm(@paths.wellchained_elements_euclidean())
+    sthm(@paths.thm("WELLCHAINED_ELEMENTS_EUCLIDEAN"))
   })
   log.attempt("WELLCHAINED_SETS_EUCLIDEAN", () => {
-    sthm(@paths.wellchained_sets_euclidean())
+    sthm(@paths.thm("WELLCHAINED_SETS_EUCLIDEAN"))
   })
   log.attempt("CONNECTED_IMP_WELLCHAINED", () => {
-    sthm(@paths.connected_imp_wellchained())
+    sthm(@paths.thm("CONNECTED_IMP_WELLCHAINED"))
   })
   log.attempt("CONNECTED_COMPONENT_IMP_WELLCHAINED", () => {
-    sthm(@paths.connected_component_imp_wellchained())
+    sthm(@paths.thm("CONNECTED_COMPONENT_IMP_WELLCHAINED"))
   })
   log.attempt("CONNECTED_EQ_WELLCHAINED", () => {
-    sthm(@paths.connected_eq_wellchained())
+    sthm(@paths.thm("CONNECTED_EQ_WELLCHAINED"))
   })
   log.attempt("CONNECTED_COMPONENT_EQ_WELLCHAINED", () => {
-    sthm(@paths.connected_component_eq_wellchained())
+    sthm(@paths.thm("CONNECTED_COMPONENT_EQ_WELLCHAINED"))
   })
   log.attempt("WELLCHAINED_INTERS_EUCLIDEAN", () => {
-    sthm(@paths.wellchained_inters_euclidean())
+    sthm(@paths.thm("WELLCHAINED_INTERS_EUCLIDEAN"))
   })
   log.attempt("COMPACT_PARTITION_CONTAINING_CLOSED", () => {
-    sthm(@paths.compact_partition_containing_closed())
+    sthm(@paths.thm("COMPACT_PARTITION_CONTAINING_CLOSED"))
   })
   log.attempt("COMPACT_PARTITION_CONTAINING_POINTS", () => {
-    sthm(@paths.compact_partition_containing_points())
+    sthm(@paths.thm("COMPACT_PARTITION_CONTAINING_POINTS"))
   })
   log.attempt("CONNECTED_COMPONENT_LIMIT", () => {
-    sthm(@paths.connected_component_limit())
+    sthm(@paths.thm("CONNECTED_COMPONENT_LIMIT"))
   })
   log.attempt("CLOSED_UNIONS_COMPONENTS_MEETING_CLOSED", () => {
-    sthm(@paths.closed_unions_components_meeting_closed())
+    sthm(@paths.thm("CLOSED_UNIONS_COMPONENTS_MEETING_CLOSED"))
   })
   log.attempt("ARBITRARILY_SMALL_CONTINUUM", () => {
-    sthm(@paths.arbitrarily_small_continuum())
+    sthm(@paths.thm("ARBITRARILY_SMALL_CONTINUUM"))
   })
   log.attempt("BOUNDARY_BUMPING_THEOREM_EUCLIDEAN_INTER", () => {
-    sthm(@paths.boundary_bumping_theorem_euclidean_inter())
+    sthm(@paths.thm("BOUNDARY_BUMPING_THEOREM_EUCLIDEAN_INTER"))
   })
   log.attempt("BOUNDARY_BUMPING_THEOREM_EUCLIDEAN_INTER_ALT", () => {
-    sthm(@paths.boundary_bumping_theorem_euclidean_inter_alt())
+    sthm(@paths.thm("BOUNDARY_BUMPING_THEOREM_EUCLIDEAN_INTER_ALT"))
   })
   log.attempt("LOCALLY_COMPACT_CONNECTED_IMP_PATH_CONNECTED", () => {
-    sthm(@paths.locally_compact_connected_imp_path_connected())
+    sthm(@paths.thm("LOCALLY_COMPACT_CONNECTED_IMP_PATH_CONNECTED"))
   })
   log.attempt("LOCALLY_COMPACT_PATH_CONNECTED_EQ_CONNECTED", () => {
-    sthm(@paths.locally_compact_path_connected_eq_connected())
+    sthm(@paths.thm("LOCALLY_COMPACT_PATH_CONNECTED_EQ_CONNECTED"))
   })
   log.attempt("LOCALLY_COMPACT_LOCALLY_CONNECTED_IMP_LOCALLY_PATH_CONNECTED", () => {
-    sthm(@paths.locally_compact_locally_connected_imp_locally_path_connected())
+    sthm(@paths.thm("LOCALLY_COMPACT_LOCALLY_CONNECTED_IMP_LOCALLY_PATH_CONNECTED"))
   })
   log.attempt("LOCALLY_COMPACT_LOCALLY_PATH_CONNECTED_EQ_LOCALLY_CONNECTED", () => {
-    sthm(@paths.locally_compact_locally_path_connected_eq_locally_connected())
+    sthm(@paths.thm("LOCALLY_COMPACT_LOCALLY_PATH_CONNECTED_EQ_LOCALLY_CONNECTED"))
   })
   log.attempt("LOCALLY_PATH_CONNECTED_CLOSURE_FROM_FRONTIER", () => {
-    sthm(@paths.locally_path_connected_closure_from_frontier())
+    sthm(@paths.thm("LOCALLY_PATH_CONNECTED_CLOSURE_FROM_FRONTIER"))
   })
   log.attempt("CLOSED_IRREDUCIBLE_SEPARATOR", () => {
-    sthm(@paths.closed_irreducible_separator())
+    sthm(@paths.thm("CLOSED_IRREDUCIBLE_SEPARATOR"))
   })
   log.attempt("NORM_SEGMENT_LOWERBOUND", () => {
-    sthm(@paths.norm_segment_lowerbound())
+    sthm(@paths.thm("NORM_SEGMENT_LOWERBOUND"))
   })
   log.attempt("NORM_SEGMENT_ORTHOGONAL_LOWERBOUND", () => {
-    sthm(@paths.norm_segment_orthogonal_lowerbound())
+    sthm(@paths.thm("NORM_SEGMENT_ORTHOGONAL_LOWERBOUND"))
   })
   log.attempt("DENSE_ACCESSIBLE_FRONTIER_POINTS", () => {
-    sthm(@paths.dense_accessible_frontier_points())
+    sthm(@paths.thm("DENSE_ACCESSIBLE_FRONTIER_POINTS"))
   })
   log.attempt("DENSE_ACCESSIBLE_FRONTIER_POINTS_CONNECTED", () => {
-    sthm(@paths.dense_accessible_frontier_points_connected())
+    sthm(@paths.thm("DENSE_ACCESSIBLE_FRONTIER_POINTS_CONNECTED"))
   })
   log.attempt("DENSE_ACCESSIBLE_FRONTIER_POINT_PAIRS", () => {
-    sthm(@paths.dense_accessible_frontier_point_pairs())
+    sthm(@paths.thm("DENSE_ACCESSIBLE_FRONTIER_POINT_PAIRS"))
   })
   log.attempt("PATH_CONNECTED_CONVEX_DIFF_CARD_LT", () => {
-    sthm(@paths.path_connected_convex_diff_card_lt())
+    sthm(@paths.thm("PATH_CONNECTED_CONVEX_DIFF_CARD_LT"))
   })
   log.attempt("CONNECTED_CONVEX_DIFF_CARD_LT", () => {
-    sthm(@paths.connected_convex_diff_card_lt())
+    sthm(@paths.thm("CONNECTED_CONVEX_DIFF_CARD_LT"))
   })
   log.attempt("PATH_CONNECTED_CONVEX_DIFF_COUNTABLE", () => {
-    sthm(@paths.path_connected_convex_diff_countable())
+    sthm(@paths.thm("PATH_CONNECTED_CONVEX_DIFF_COUNTABLE"))
   })
   log.attempt("CONNECTED_CONVEX_DIFF_COUNTABLE", () => {
-    sthm(@paths.connected_convex_diff_countable())
+    sthm(@paths.thm("CONNECTED_CONVEX_DIFF_COUNTABLE"))
   })
   log.attempt("PATH_CONNECTED_PUNCTURED_CONVEX", () => {
-    sthm(@paths.path_connected_punctured_convex())
+    sthm(@paths.thm("PATH_CONNECTED_PUNCTURED_CONVEX"))
   })
   log.attempt("CONNECTED_PUNCTURED_CONVEX", () => {
-    sthm(@paths.connected_punctured_convex())
+    sthm(@paths.thm("CONNECTED_PUNCTURED_CONVEX"))
   })
   log.attempt("PATH_CONNECTED_COMPLEMENT_CARD_LT", () => {
-    sthm(@paths.path_connected_complement_card_lt())
+    sthm(@paths.thm("PATH_CONNECTED_COMPLEMENT_CARD_LT"))
   })
   log.attempt("PATH_CONNECTED_CONNECTED_DIFF", () => {
-    sthm(@paths.path_connected_connected_diff())
+    sthm(@paths.thm("PATH_CONNECTED_CONNECTED_DIFF"))
   })
   log.attempt("PATH_CONNECTED_OPEN_IN_DIFF_CARD_LT", () => {
-    sthm(@paths.path_connected_open_in_diff_card_lt())
+    sthm(@paths.thm("PATH_CONNECTED_OPEN_IN_DIFF_CARD_LT"))
   })
   log.attempt("CONNECTED_OPEN_IN_DIFF_CARD_LT", () => {
-    sthm(@paths.connected_open_in_diff_card_lt())
+    sthm(@paths.thm("CONNECTED_OPEN_IN_DIFF_CARD_LT"))
   })
   log.attempt("PATH_CONNECTED_OPEN_DIFF_CARD_LT", () => {
-    sthm(@paths.path_connected_open_diff_card_lt())
+    sthm(@paths.thm("PATH_CONNECTED_OPEN_DIFF_CARD_LT"))
   })
   log.attempt("CONNECTED_OPEN_DIFF_CARD_LT", () => {
-    sthm(@paths.connected_open_diff_card_lt())
+    sthm(@paths.thm("CONNECTED_OPEN_DIFF_CARD_LT"))
   })
   log.attempt("PATH_CONNECTED_OPEN_DIFF_COUNTABLE", () => {
-    sthm(@paths.path_connected_open_diff_countable())
+    sthm(@paths.thm("PATH_CONNECTED_OPEN_DIFF_COUNTABLE"))
   })
   log.attempt("CONNECTED_OPEN_DIFF_COUNTABLE", () => {
-    sthm(@paths.connected_open_diff_countable())
+    sthm(@paths.thm("CONNECTED_OPEN_DIFF_COUNTABLE"))
   })
   log.attempt("PATH_CONNECTED_OPEN_DELETE", () => {
-    sthm(@paths.path_connected_open_delete())
+    sthm(@paths.thm("PATH_CONNECTED_OPEN_DELETE"))
   })
   log.attempt("CONNECTED_OPEN_DELETE", () => {
-    sthm(@paths.connected_open_delete())
+    sthm(@paths.thm("CONNECTED_OPEN_DELETE"))
   })
   log.attempt("PATH_CONNECTED_PUNCTURED_UNIVERSE", () => {
-    sthm(@paths.path_connected_punctured_universe())
+    sthm(@paths.thm("PATH_CONNECTED_PUNCTURED_UNIVERSE"))
   })
   log.attempt("CONNECTED_PUNCTURED_UNIVERSE", () => {
-    sthm(@paths.connected_punctured_universe())
+    sthm(@paths.thm("CONNECTED_PUNCTURED_UNIVERSE"))
   })
   log.attempt("PATH_CONNECTED_PUNCTURED_BALL", () => {
-    sthm(@paths.path_connected_punctured_ball())
+    sthm(@paths.thm("PATH_CONNECTED_PUNCTURED_BALL"))
   })
   log.attempt("CONNECTED_PUNCTURED_BALL", () => {
-    sthm(@paths.connected_punctured_ball())
+    sthm(@paths.thm("CONNECTED_PUNCTURED_BALL"))
   })
   log.attempt("PATH_CONNECTED_PUNCTURED_CBALL", () => {
-    sthm(@paths.path_connected_punctured_cball())
+    sthm(@paths.thm("PATH_CONNECTED_PUNCTURED_CBALL"))
   })
   log.attempt("CONNECTED_PUNCTURED_CBALL", () => {
-    sthm(@paths.connected_punctured_cball())
+    sthm(@paths.thm("CONNECTED_PUNCTURED_CBALL"))
   })
   log.attempt("PATH_CONNECTED_SPHERE", () => {
-    sthm(@paths.path_connected_sphere())
+    sthm(@paths.thm("PATH_CONNECTED_SPHERE"))
   })
-  log.attempt("CONNECTED_SPHERE", () => sthm(@paths.connected_sphere()))
-  log.attempt("CONNECTED_SPHERE_EQ", () => sthm(@paths.connected_sphere_eq()))
+  log.attempt("CONNECTED_SPHERE", () => sthm(@paths.thm("CONNECTED_SPHERE")))
+  log.attempt("CONNECTED_SPHERE_EQ", () => sthm(@paths.thm("CONNECTED_SPHERE_EQ")))
   log.attempt("PATH_CONNECTED_SPHERE_EQ", () => {
-    sthm(@paths.path_connected_sphere_eq())
+    sthm(@paths.thm("PATH_CONNECTED_SPHERE_EQ"))
   })
-  log.attempt("FINITE_SPHERE", () => sthm(@paths.finite_sphere()))
+  log.attempt("FINITE_SPHERE", () => sthm(@paths.thm("FINITE_SPHERE")))
   log.attempt("LIMIT_POINT_OF_SPHERE", () => {
-    sthm(@paths.limit_point_of_sphere())
+    sthm(@paths.thm("LIMIT_POINT_OF_SPHERE"))
   })
-  log.attempt("CARD_EQ_SPHERE", () => sthm(@paths.card_eq_sphere()))
-  log.attempt("HAS_SIZE_SPHERE_2", () => sthm(@paths.has_size_sphere_2()))
+  log.attempt("CARD_EQ_SPHERE", () => sthm(@paths.thm("CARD_EQ_SPHERE")))
+  log.attempt("HAS_SIZE_SPHERE_2", () => sthm(@paths.thm("HAS_SIZE_SPHERE_2")))
   log.attempt("LOCALLY_PATH_CONNECTED_SPHERE", () => {
-    sthm(@paths.locally_path_connected_sphere())
+    sthm(@paths.thm("LOCALLY_PATH_CONNECTED_SPHERE"))
   })
   log.attempt("LOCALLY_CONNECTED_SPHERE", () => {
-    sthm(@paths.locally_connected_sphere())
+    sthm(@paths.thm("LOCALLY_CONNECTED_SPHERE"))
   })
   log.attempt("FINITE_CIRCLE_INTERSECTION", () => {
-    sthm(@paths.finite_circle_intersection())
+    sthm(@paths.thm("FINITE_CIRCLE_INTERSECTION"))
   })
   log.attempt("CARD_CIRCLE_INTERSECTION_LE", () => {
-    sthm(@paths.card_circle_intersection_le())
+    sthm(@paths.thm("CARD_CIRCLE_INTERSECTION_LE"))
   })
   log.attempt("INTER_SPHERE_EQ_EMPTY", () => {
-    sthm(@paths.inter_sphere_eq_empty())
+    sthm(@paths.thm("INTER_SPHERE_EQ_EMPTY"))
   })
   log.attempt("HAS_SIZE_INTER_SPHERE_1", () => {
-    sthm(@paths.has_size_inter_sphere_1())
+    sthm(@paths.thm("HAS_SIZE_INTER_SPHERE_1"))
   })
   log.attempt("PATH_CONNECTED_ANNULUS", () => {
-    sthm(@paths.path_connected_annulus())
+    sthm(@paths.thm("PATH_CONNECTED_ANNULUS"))
   })
-  log.attempt("CONNECTED_ANNULUS", () => sthm(@paths.connected_annulus()))
+  log.attempt("CONNECTED_ANNULUS", () => sthm(@paths.thm("CONNECTED_ANNULUS")))
   log.attempt("PATH_CONNECTED_COMPLEMENT_BOUNDED_CONVEX", () => {
-    sthm(@paths.path_connected_complement_bounded_convex())
+    sthm(@paths.thm("PATH_CONNECTED_COMPLEMENT_BOUNDED_CONVEX"))
   })
   log.attempt("CONNECTED_COMPLEMENT_BOUNDED_CONVEX", () => {
-    sthm(@paths.connected_complement_bounded_convex())
+    sthm(@paths.thm("CONNECTED_COMPLEMENT_BOUNDED_CONVEX"))
   })
-  log.attempt("CONNECTED_DIFF_BALL", () => sthm(@paths.connected_diff_ball()))
+  log.attempt("CONNECTED_DIFF_BALL", () => sthm(@paths.thm("CONNECTED_DIFF_BALL")))
   log.attempt("PATH_CONNECTED_DIFF_BALL", () => {
-    sthm(@paths.path_connected_diff_ball())
+    sthm(@paths.thm("PATH_CONNECTED_DIFF_BALL"))
   })
   log.attempt("CONNECTED_DELETE_INTERIOR_POINT", () => {
-    sthm(@paths.connected_delete_interior_point())
+    sthm(@paths.thm("CONNECTED_DELETE_INTERIOR_POINT"))
   })
   log.attempt("CONNECTED_DELETE_INTERIOR_POINT_EQ", () => {
-    sthm(@paths.connected_delete_interior_point_eq())
+    sthm(@paths.thm("CONNECTED_DELETE_INTERIOR_POINT_EQ"))
   })
   log.attempt("CONNECTED_OPEN_DELETE_EQ", () => {
-    sthm(@paths.connected_open_delete_eq())
+    sthm(@paths.thm("CONNECTED_OPEN_DELETE_EQ"))
   })
   log.attempt("PATH_CONNECTED_DELETE_INTERIOR_POINT", () => {
-    sthm(@paths.path_connected_delete_interior_point())
+    sthm(@paths.thm("PATH_CONNECTED_DELETE_INTERIOR_POINT"))
   })
   log.attempt("CONNECTED_OPEN_DIFF_CBALL", () => {
-    sthm(@paths.connected_open_diff_cball())
+    sthm(@paths.thm("CONNECTED_OPEN_DIFF_CBALL"))
   })
   log.attempt("PATH_CONNECTED_CONVEX_DIFF_LOWDIM", () => {
-    sthm(@paths.path_connected_convex_diff_lowdim())
+    sthm(@paths.thm("PATH_CONNECTED_CONVEX_DIFF_LOWDIM"))
   })
   log.attempt("PATH_CONNECTED_OPEN_IN_DIFF_LOWDIM", () => {
-    sthm(@paths.path_connected_open_in_diff_lowdim())
+    sthm(@paths.thm("PATH_CONNECTED_OPEN_IN_DIFF_LOWDIM"))
   })
   log.attempt("PATH_CONNECTED_OPEN_IN_DIFF_UNIONS_LOWDIM", () => {
-    sthm(@paths.path_connected_open_in_diff_unions_lowdim())
+    sthm(@paths.thm("PATH_CONNECTED_OPEN_IN_DIFF_UNIONS_LOWDIM"))
   })
   log.attempt("CONNECTED_OPEN_IN_DIFF_UNIONS_LOWDIM", () => {
-    sthm(@paths.connected_open_in_diff_unions_lowdim())
+    sthm(@paths.thm("CONNECTED_OPEN_IN_DIFF_UNIONS_LOWDIM"))
   })
   log.attempt("BOUNDED_FRONTIER_BOUNDED_OR_COBOUNDED", () => {
-    sthm(@paths.bounded_frontier_bounded_or_cobounded())
+    sthm(@paths.thm("BOUNDED_FRONTIER_BOUNDED_OR_COBOUNDED"))
   })
   log.attempt("BOUNDED_COMMON_FRONTIER_DOMAINS", () => {
-    sthm(@paths.bounded_common_frontier_domains())
+    sthm(@paths.thm("BOUNDED_COMMON_FRONTIER_DOMAINS"))
   })
-  log.attempt("INTERIOR_ARC_IMAGE", () => sthm(@paths.interior_arc_image()))
+  log.attempt("INTERIOR_ARC_IMAGE", () => sthm(@paths.thm("INTERIOR_ARC_IMAGE")))
   log.attempt("INTERIOR_SIMPLE_PATH_IMAGE", () => {
-    sthm(@paths.interior_simple_path_image())
+    sthm(@paths.thm("INTERIOR_SIMPLE_PATH_IMAGE"))
   })
   log.attempt("ENDPOINTS_NOT_IN_INTERIOR_SIMPLE_PATH_IMAGE", () => {
-    sthm(@paths.endpoints_not_in_interior_simple_path_image())
+    sthm(@paths.thm("ENDPOINTS_NOT_IN_INTERIOR_SIMPLE_PATH_IMAGE"))
   })
   log.attempt("COBOUNDED_UNBOUNDED_COMPONENT", () => {
-    sthm(@paths.cobounded_unbounded_component())
+    sthm(@paths.thm("COBOUNDED_UNBOUNDED_COMPONENT"))
   })
   log.attempt("COBOUNDED_UNIQUE_UNBOUNDED_COMPONENT", () => {
-    sthm(@paths.cobounded_unique_unbounded_component())
+    sthm(@paths.thm("COBOUNDED_UNIQUE_UNBOUNDED_COMPONENT"))
   })
   log.attempt("COBOUNDED_UNBOUNDED_COMPONENTS", () => {
-    sthm(@paths.cobounded_unbounded_components())
+    sthm(@paths.thm("COBOUNDED_UNBOUNDED_COMPONENTS"))
   })
   log.attempt("COBOUNDED_UNIQUE_UNBOUNDED_COMPONENTS", () => {
-    sthm(@paths.cobounded_unique_unbounded_components())
+    sthm(@paths.thm("COBOUNDED_UNIQUE_UNBOUNDED_COMPONENTS"))
   })
   log.attempt("COBOUNDED_HAS_BOUNDED_COMPONENT", () => {
-    sthm(@paths.cobounded_has_bounded_component())
+    sthm(@paths.thm("COBOUNDED_HAS_BOUNDED_COMPONENT"))
   })
   log.attempt("HOMEOMORPHISM_MOVING_POINT_EXISTS", () => {
-    sthm(@paths.homeomorphism_moving_point_exists())
+    sthm(@paths.thm("HOMEOMORPHISM_MOVING_POINT_EXISTS"))
   })
   log.attempt("HOMEOMORPHISM_MOVING_POINTS_EXISTS_GEN", () => {
-    sthm(@paths.homeomorphism_moving_points_exists_gen())
+    sthm(@paths.thm("HOMEOMORPHISM_MOVING_POINTS_EXISTS_GEN"))
   })
   log.attempt("HOMEOMORPHISM_MOVING_POINTS_EXISTS", () => {
-    sthm(@paths.homeomorphism_moving_points_exists())
+    sthm(@paths.thm("HOMEOMORPHISM_MOVING_POINTS_EXISTS"))
   })
   log.attempt("HOMEOMORPHISM_GROUPING_POINTS_EXISTS", () => {
-    sthm(@paths.homeomorphism_grouping_points_exists())
+    sthm(@paths.thm("HOMEOMORPHISM_GROUPING_POINTS_EXISTS"))
   })
   log.attempt("HOMEOMORPHISM_GROUPING_POINTS_EXISTS_GEN", () => {
-    sthm(@paths.homeomorphism_grouping_points_exists_gen())
+    sthm(@paths.thm("HOMEOMORPHISM_GROUPING_POINTS_EXISTS_GEN"))
   })
   log.attempt("HOMEOMORPHISM_MOVING_DENSE_COUNTABLE_SUBSETS_EXISTS", () => {
-    sthm(@paths.homeomorphism_moving_dense_countable_subsets_exists())
+    sthm(@paths.thm("HOMEOMORPHISM_MOVING_DENSE_COUNTABLE_SUBSETS_EXISTS"))
   })
   log.attempt("HAS_SIZE_UNBOUNDED_COMPONENTS_COMPLEMENT_1", () => {
-    sthm(@paths.has_size_unbounded_components_complement_1())
+    sthm(@paths.thm("HAS_SIZE_UNBOUNDED_COMPONENTS_COMPLEMENT_1"))
   })
   log.attempt("HAS_SIZE_UNBOUNDED_COMPONENTS_COMPLEMENT", () => {
-    sthm(@paths.has_size_unbounded_components_complement())
+    sthm(@paths.thm("HAS_SIZE_UNBOUNDED_COMPONENTS_COMPLEMENT"))
   })
-  log.attempt("inside", () => sthm(@paths.inside()))
-  log.attempt("outside", () => sthm(@paths.outside()))
-  log.attempt("INSIDE_TRANSLATION", () => sthm(@paths.inside_translation()))
-  log.attempt("OUTSIDE_TRANSLATION", () => sthm(@paths.outside_translation()))
-  log.attempt("INSIDE_LINEAR_IMAGE", () => sthm(@paths.inside_linear_image()))
-  log.attempt("OUTSIDE_LINEAR_IMAGE", () => sthm(@paths.outside_linear_image()))
-  log.attempt("OUTSIDE", () => sthm(@paths.outside_v1()))
-  log.attempt("INSIDE_NO_OVERLAP", () => sthm(@paths.inside_no_overlap()))
-  log.attempt("OUTSIDE_NO_OVERLAP", () => sthm(@paths.outside_no_overlap()))
-  log.attempt("INSIDE_INTER_OUTSIDE", () => sthm(@paths.inside_inter_outside()))
-  log.attempt("INSIDE_UNION_OUTSIDE", () => sthm(@paths.inside_union_outside()))
-  log.attempt("INSIDE_EQ_OUTSIDE", () => sthm(@paths.inside_eq_outside()))
-  log.attempt("INSIDE_OUTSIDE", () => sthm(@paths.inside_outside()))
-  log.attempt("OUTSIDE_INSIDE", () => sthm(@paths.outside_inside()))
+  log.attempt("inside", () => sthm(@paths.thm("inside")))
+  log.attempt("outside", () => sthm(@paths.thm("outside")))
+  log.attempt("INSIDE_TRANSLATION", () => sthm(@paths.thm("INSIDE_TRANSLATION")))
+  log.attempt("OUTSIDE_TRANSLATION", () => sthm(@paths.thm("OUTSIDE_TRANSLATION")))
+  log.attempt("INSIDE_LINEAR_IMAGE", () => sthm(@paths.thm("INSIDE_LINEAR_IMAGE")))
+  log.attempt("OUTSIDE_LINEAR_IMAGE", () => sthm(@paths.thm("OUTSIDE_LINEAR_IMAGE")))
+  log.attempt("OUTSIDE", () => sthm(@paths.thm("OUTSIDE")))
+  log.attempt("INSIDE_NO_OVERLAP", () => sthm(@paths.thm("INSIDE_NO_OVERLAP")))
+  log.attempt("OUTSIDE_NO_OVERLAP", () => sthm(@paths.thm("OUTSIDE_NO_OVERLAP")))
+  log.attempt("INSIDE_INTER_OUTSIDE", () => sthm(@paths.thm("INSIDE_INTER_OUTSIDE")))
+  log.attempt("INSIDE_UNION_OUTSIDE", () => sthm(@paths.thm("INSIDE_UNION_OUTSIDE")))
+  log.attempt("INSIDE_EQ_OUTSIDE", () => sthm(@paths.thm("INSIDE_EQ_OUTSIDE")))
+  log.attempt("INSIDE_OUTSIDE", () => sthm(@paths.thm("INSIDE_OUTSIDE")))
+  log.attempt("OUTSIDE_INSIDE", () => sthm(@paths.thm("OUTSIDE_INSIDE")))
   log.attempt("INSIDE_EMPTY_EQ_NO_BOUNDED_COMPONENT_COMPLEMENT", () => {
-    sthm(@paths.inside_empty_eq_no_bounded_component_complement())
+    sthm(@paths.thm("INSIDE_EMPTY_EQ_NO_BOUNDED_COMPONENT_COMPLEMENT"))
   })
   log.attempt("OUTSIDE_EMPTY_EQ_NO_BOUNDED_COMPONENT_COMPLEMENT", () => {
-    sthm(@paths.outside_empty_eq_no_bounded_component_complement())
+    sthm(@paths.thm("OUTSIDE_EMPTY_EQ_NO_BOUNDED_COMPONENT_COMPLEMENT"))
   })
   log.attempt("INSIDE_SELF_OUTSIDE_EVERSION", () => {
-    sthm(@paths.inside_self_outside_eversion())
+    sthm(@paths.thm("INSIDE_SELF_OUTSIDE_EVERSION"))
   })
-  log.attempt("UNION_WITH_INSIDE", () => sthm(@paths.union_with_inside()))
-  log.attempt("UNION_WITH_OUTSIDE", () => sthm(@paths.union_with_outside()))
-  log.attempt("OUTSIDE_MONO", () => sthm(@paths.outside_mono()))
-  log.attempt("INSIDE_MONO", () => sthm(@paths.inside_mono()))
-  log.attempt("INSIDE_MONO_ALT", () => sthm(@paths.inside_mono_alt()))
-  log.attempt("COBOUNDED_OUTSIDE", () => sthm(@paths.cobounded_outside()))
-  log.attempt("UNBOUNDED_OUTSIDE", () => sthm(@paths.unbounded_outside()))
-  log.attempt("BOUNDED_INSIDE", () => sthm(@paths.bounded_inside()))
-  log.attempt("CONNECTED_OUTSIDE", () => sthm(@paths.connected_outside()))
+  log.attempt("UNION_WITH_INSIDE", () => sthm(@paths.thm("UNION_WITH_INSIDE")))
+  log.attempt("UNION_WITH_OUTSIDE", () => sthm(@paths.thm("UNION_WITH_OUTSIDE")))
+  log.attempt("OUTSIDE_MONO", () => sthm(@paths.thm("OUTSIDE_MONO")))
+  log.attempt("INSIDE_MONO", () => sthm(@paths.thm("INSIDE_MONO")))
+  log.attempt("INSIDE_MONO_ALT", () => sthm(@paths.thm("INSIDE_MONO_ALT")))
+  log.attempt("COBOUNDED_OUTSIDE", () => sthm(@paths.thm("COBOUNDED_OUTSIDE")))
+  log.attempt("UNBOUNDED_OUTSIDE", () => sthm(@paths.thm("UNBOUNDED_OUTSIDE")))
+  log.attempt("BOUNDED_INSIDE", () => sthm(@paths.thm("BOUNDED_INSIDE")))
+  log.attempt("CONNECTED_OUTSIDE", () => sthm(@paths.thm("CONNECTED_OUTSIDE")))
   log.attempt("OUTSIDE_CONNECTED_COMPONENT_LT", () => {
-    sthm(@paths.outside_connected_component_lt())
+    sthm(@paths.thm("OUTSIDE_CONNECTED_COMPONENT_LT"))
   })
   log.attempt("OUTSIDE_CONNECTED_COMPONENT_LE", () => {
-    sthm(@paths.outside_connected_component_le())
+    sthm(@paths.thm("OUTSIDE_CONNECTED_COMPONENT_LE"))
   })
   log.attempt("NOT_OUTSIDE_CONNECTED_COMPONENT_LT", () => {
-    sthm(@paths.not_outside_connected_component_lt())
+    sthm(@paths.thm("NOT_OUTSIDE_CONNECTED_COMPONENT_LT"))
   })
   log.attempt("NOT_OUTSIDE_CONNECTED_COMPONENT_LE", () => {
-    sthm(@paths.not_outside_connected_component_le())
+    sthm(@paths.thm("NOT_OUTSIDE_CONNECTED_COMPONENT_LE"))
   })
   log.attempt("INSIDE_CONNECTED_COMPONENT_LT", () => {
-    sthm(@paths.inside_connected_component_lt())
+    sthm(@paths.thm("INSIDE_CONNECTED_COMPONENT_LT"))
   })
   log.attempt("INSIDE_CONNECTED_COMPONENT_LE", () => {
-    sthm(@paths.inside_connected_component_le())
+    sthm(@paths.thm("INSIDE_CONNECTED_COMPONENT_LE"))
   })
   log.attempt("OUTSIDE_UNION_OUTSIDE_UNION", () => {
-    sthm(@paths.outside_union_outside_union())
+    sthm(@paths.thm("OUTSIDE_UNION_OUTSIDE_UNION"))
   })
-  log.attempt("INSIDE_SUBSET", () => sthm(@paths.inside_subset()))
-  log.attempt("INSIDE_UNIQUE", () => sthm(@paths.inside_unique()))
+  log.attempt("INSIDE_SUBSET", () => sthm(@paths.thm("INSIDE_SUBSET")))
+  log.attempt("INSIDE_UNIQUE", () => sthm(@paths.thm("INSIDE_UNIQUE")))
   log.attempt("INSIDE_OUTSIDE_UNIQUE", () => {
-    sthm(@paths.inside_outside_unique())
+    sthm(@paths.thm("INSIDE_OUTSIDE_UNIQUE"))
   })
   log.attempt("INTERIOR_INSIDE_FRONTIER", () => {
-    sthm(@paths.interior_inside_frontier())
+    sthm(@paths.thm("INTERIOR_INSIDE_FRONTIER"))
   })
-  log.attempt("INSIDE_EMPTY", () => sthm(@paths.inside_empty()))
-  log.attempt("OUTSIDE_EMPTY", () => sthm(@paths.outside_empty()))
+  log.attempt("INSIDE_EMPTY", () => sthm(@paths.thm("INSIDE_EMPTY")))
+  log.attempt("OUTSIDE_EMPTY", () => sthm(@paths.thm("OUTSIDE_EMPTY")))
   log.attempt("INSIDE_SAME_COMPONENT", () => {
-    sthm(@paths.inside_same_component())
+    sthm(@paths.thm("INSIDE_SAME_COMPONENT"))
   })
   log.attempt("OUTSIDE_SAME_COMPONENT", () => {
-    sthm(@paths.outside_same_component())
+    sthm(@paths.thm("OUTSIDE_SAME_COMPONENT"))
   })
   log.attempt("CONNECTED_COMPONENT_INSIDE", () => {
-    sthm(@paths.connected_component_inside())
+    sthm(@paths.thm("CONNECTED_COMPONENT_INSIDE"))
   })
   log.attempt("CONNECTED_COMPONENT_OUTSIDE", () => {
-    sthm(@paths.connected_component_outside())
+    sthm(@paths.thm("CONNECTED_COMPONENT_OUTSIDE"))
   })
   log.attempt("BOUNDED_COMPONENTS_INSIDE", () => {
-    sthm(@paths.bounded_components_inside())
+    sthm(@paths.thm("BOUNDED_COMPONENTS_INSIDE"))
   })
   log.attempt("UNBOUNDED_COMPONENTS_OUTSIDE", () => {
-    sthm(@paths.unbounded_components_outside())
+    sthm(@paths.thm("UNBOUNDED_COMPONENTS_OUTSIDE"))
   })
-  log.attempt("INSIDE_WITH_INSIDE", () => sthm(@paths.inside_with_inside()))
-  log.attempt("OUTSIDE_WITH_OUTSIDE", () => sthm(@paths.outside_with_outside()))
-  log.attempt("OUTSIDE_CONVEX", () => sthm(@paths.outside_convex()))
-  log.attempt("INSIDE_CONVEX", () => sthm(@paths.inside_convex()))
+  log.attempt("INSIDE_WITH_INSIDE", () => sthm(@paths.thm("INSIDE_WITH_INSIDE")))
+  log.attempt("OUTSIDE_WITH_OUTSIDE", () => sthm(@paths.thm("OUTSIDE_WITH_OUTSIDE")))
+  log.attempt("OUTSIDE_CONVEX", () => sthm(@paths.thm("OUTSIDE_CONVEX")))
+  log.attempt("INSIDE_CONVEX", () => sthm(@paths.thm("INSIDE_CONVEX")))
   log.attempt("OUTSIDE_SUBSET_CONVEX", () => {
-    sthm(@paths.outside_subset_convex())
+    sthm(@paths.thm("OUTSIDE_SUBSET_CONVEX"))
   })
-  log.attempt("INSIDE_SUBSET_CONVEX", () => sthm(@paths.inside_subset_convex()))
+  log.attempt("INSIDE_SUBSET_CONVEX", () => sthm(@paths.thm("INSIDE_SUBSET_CONVEX")))
   log.attempt("INSIDE_SUBSET_CONVEX_HULL", () => {
-    sthm(@paths.inside_subset_convex_hull())
+    sthm(@paths.thm("INSIDE_SUBSET_CONVEX_HULL"))
   })
   log.attempt("UNBOUNDED_DISJOINT_IN_OUTSIDE", () => {
-    sthm(@paths.unbounded_disjoint_in_outside())
+    sthm(@paths.thm("UNBOUNDED_DISJOINT_IN_OUTSIDE"))
   })
   log.attempt("INSIDE_SUBSET_INTERIOR_CONVEX", () => {
-    sthm(@paths.inside_subset_interior_convex())
+    sthm(@paths.thm("INSIDE_SUBSET_INTERIOR_CONVEX"))
   })
   log.attempt("INSIDE_SUBSET_INTERIOR_CONVEX_HULL", () => {
-    sthm(@paths.inside_subset_interior_convex_hull())
+    sthm(@paths.thm("INSIDE_SUBSET_INTERIOR_CONVEX_HULL"))
   })
   log.attempt("OUTSIDE_FRONTIER_MISSES_CLOSURE", () => {
-    sthm(@paths.outside_frontier_misses_closure())
+    sthm(@paths.thm("OUTSIDE_FRONTIER_MISSES_CLOSURE"))
   })
   log.attempt("OUTSIDE_FRONTIER_EQ_COMPLEMENT_CLOSURE", () => {
-    sthm(@paths.outside_frontier_eq_complement_closure())
+    sthm(@paths.thm("OUTSIDE_FRONTIER_EQ_COMPLEMENT_CLOSURE"))
   })
   log.attempt("INSIDE_FRONTIER_EQ_INTERIOR", () => {
-    sthm(@paths.inside_frontier_eq_interior())
+    sthm(@paths.thm("INSIDE_FRONTIER_EQ_INTERIOR"))
   })
-  log.attempt("INSIDE_SPHERE", () => sthm(@paths.inside_sphere()))
-  log.attempt("OUTSIDE_SPHERE", () => sthm(@paths.outside_sphere()))
-  log.attempt("OPEN_INSIDE", () => sthm(@paths.open_inside()))
-  log.attempt("OPEN_OUTSIDE", () => sthm(@paths.open_outside()))
+  log.attempt("INSIDE_SPHERE", () => sthm(@paths.thm("INSIDE_SPHERE")))
+  log.attempt("OUTSIDE_SPHERE", () => sthm(@paths.thm("OUTSIDE_SPHERE")))
+  log.attempt("OPEN_INSIDE", () => sthm(@paths.thm("OPEN_INSIDE")))
+  log.attempt("OPEN_OUTSIDE", () => sthm(@paths.thm("OPEN_OUTSIDE")))
   log.attempt("CLOSURE_INSIDE_SUBSET", () => {
-    sthm(@paths.closure_inside_subset())
+    sthm(@paths.thm("CLOSURE_INSIDE_SUBSET"))
   })
   log.attempt("FRONTIER_INSIDE_SUBSET", () => {
-    sthm(@paths.frontier_inside_subset())
+    sthm(@paths.thm("FRONTIER_INSIDE_SUBSET"))
   })
   log.attempt("FRONTIER_WITH_INSIDE_SUBSET", () => {
-    sthm(@paths.frontier_with_inside_subset())
+    sthm(@paths.thm("FRONTIER_WITH_INSIDE_SUBSET"))
   })
   log.attempt("CLOSURE_OUTSIDE_SUBSET", () => {
-    sthm(@paths.closure_outside_subset())
+    sthm(@paths.thm("CLOSURE_OUTSIDE_SUBSET"))
   })
   log.attempt("FRONTIER_OUTSIDE_SUBSET", () => {
-    sthm(@paths.frontier_outside_subset())
+    sthm(@paths.thm("FRONTIER_OUTSIDE_SUBSET"))
   })
   log.attempt("FRONTIER_WITH_OUTSIDE_SUBSET", () => {
-    sthm(@paths.frontier_with_outside_subset())
+    sthm(@paths.thm("FRONTIER_WITH_OUTSIDE_SUBSET"))
   })
-  log.attempt("CLOSED_WITH_INSIDE", () => sthm(@paths.closed_with_inside()))
-  log.attempt("BOUNDED_WITH_INSIDE", () => sthm(@paths.bounded_with_inside()))
-  log.attempt("COMPACT_WITH_INSIDE", () => sthm(@paths.compact_with_inside()))
+  log.attempt("CLOSED_WITH_INSIDE", () => sthm(@paths.thm("CLOSED_WITH_INSIDE")))
+  log.attempt("BOUNDED_WITH_INSIDE", () => sthm(@paths.thm("BOUNDED_WITH_INSIDE")))
+  log.attempt("COMPACT_WITH_INSIDE", () => sthm(@paths.thm("COMPACT_WITH_INSIDE")))
   log.attempt("INSIDE_COMPLEMENT_UNBOUNDED_CONNECTED_EMPTY", () => {
-    sthm(@paths.inside_complement_unbounded_connected_empty())
+    sthm(@paths.thm("INSIDE_COMPLEMENT_UNBOUNDED_CONNECTED_EMPTY"))
   })
   log.attempt("INSIDE_BOUNDED_COMPLEMENT_CONNECTED_EMPTY", () => {
-    sthm(@paths.inside_bounded_complement_connected_empty())
+    sthm(@paths.thm("INSIDE_BOUNDED_COMPLEMENT_CONNECTED_EMPTY"))
   })
-  log.attempt("INSIDE_INSIDE", () => sthm(@paths.inside_inside()))
-  log.attempt("INSIDE_INSIDE_SUBSET", () => sthm(@paths.inside_inside_subset()))
+  log.attempt("INSIDE_INSIDE", () => sthm(@paths.thm("INSIDE_INSIDE")))
+  log.attempt("INSIDE_INSIDE_SUBSET", () => sthm(@paths.thm("INSIDE_INSIDE_SUBSET")))
   log.attempt("INSIDE_OUTSIDE_INTERSECT_CONNECTED", () => {
-    sthm(@paths.inside_outside_intersect_connected())
+    sthm(@paths.thm("INSIDE_OUTSIDE_INTERSECT_CONNECTED"))
   })
   log.attempt("OUTSIDE_BOUNDED_NONEMPTY", () => {
-    sthm(@paths.outside_bounded_nonempty())
+    sthm(@paths.thm("OUTSIDE_BOUNDED_NONEMPTY"))
   })
   log.attempt("OUTSIDE_COMPACT_IN_OPEN", () => {
-    sthm(@paths.outside_compact_in_open())
+    sthm(@paths.thm("OUTSIDE_COMPACT_IN_OPEN"))
   })
   log.attempt("INSIDE_INSIDE_COMPACT_CONNECTED", () => {
-    sthm(@paths.inside_inside_compact_connected())
+    sthm(@paths.thm("INSIDE_INSIDE_COMPACT_CONNECTED"))
   })
   log.attempt("INSIDE_SELF_OUTSIDE_COMPACT_CONNECTED", () => {
-    sthm(@paths.inside_self_outside_compact_connected())
+    sthm(@paths.thm("INSIDE_SELF_OUTSIDE_COMPACT_CONNECTED"))
   })
   log.attempt("INSIDE_OUTSIDE_COMPACT_CONNECTED", () => {
-    sthm(@paths.inside_outside_compact_connected())
+    sthm(@paths.thm("INSIDE_OUTSIDE_COMPACT_CONNECTED"))
   })
   log.attempt("CONNECTED_WITH_INSIDE", () => {
-    sthm(@paths.connected_with_inside())
+    sthm(@paths.thm("CONNECTED_WITH_INSIDE"))
   })
   log.attempt("CONNECTED_WITH_OUTSIDE", () => {
-    sthm(@paths.connected_with_outside())
+    sthm(@paths.thm("CONNECTED_WITH_OUTSIDE"))
   })
   log.attempt("INSIDE_INSIDE_EQ_EMPTY", () => {
-    sthm(@paths.inside_inside_eq_empty())
+    sthm(@paths.thm("INSIDE_INSIDE_EQ_EMPTY"))
   })
-  log.attempt("INSIDE_IN_COMPONENTS", () => sthm(@paths.inside_in_components()))
+  log.attempt("INSIDE_IN_COMPONENTS", () => sthm(@paths.thm("INSIDE_IN_COMPONENTS")))
   log.attempt("OUTSIDE_IN_COMPONENTS", () => {
-    sthm(@paths.outside_in_components())
+    sthm(@paths.thm("OUTSIDE_IN_COMPONENTS"))
   })
   log.attempt("BOUNDED_UNIQUE_OUTSIDE", () => {
-    sthm(@paths.bounded_unique_outside())
+    sthm(@paths.thm("BOUNDED_UNIQUE_OUTSIDE"))
   })
   log.attempt("EMPTY_INSIDE_PSUBSET_CONVEX_FRONTIER", () => {
-    sthm(@paths.empty_inside_psubset_convex_frontier())
+    sthm(@paths.thm("EMPTY_INSIDE_PSUBSET_CONVEX_FRONTIER"))
   })
   log.attempt("HOMOTOPIC_WITH_EUCLIDEAN", () => {
-    sthm(@paths.homotopic_with_euclidean())
+    sthm(@paths.thm("HOMOTOPIC_WITH_EUCLIDEAN"))
   })
   log.attempt("HOMOTOPIC_WITH_EUCLIDEAN_ALT", () => {
-    sthm(@paths.homotopic_with_euclidean_alt())
+    sthm(@paths.thm("HOMOTOPIC_WITH_EUCLIDEAN_ALT"))
   })
   log.attempt("HOMOTOPIC_WITH_RESTRICT", () => {
-    sthm(@paths.homotopic_with_restrict())
+    sthm(@paths.thm("HOMOTOPIC_WITH_RESTRICT"))
   })
   log.attempt("HOMOTOPIC_WITH_IMP_CONTINUOUS", () => {
-    sthm(@paths.homotopic_with_imp_continuous())
+    sthm(@paths.thm("HOMOTOPIC_WITH_IMP_CONTINUOUS"))
   })
   log.attempt("HOMOTOPIC_WITH_IMP_SUBSET", () => {
-    sthm(@paths.homotopic_with_imp_subset())
+    sthm(@paths.thm("HOMOTOPIC_WITH_IMP_SUBSET"))
   })
-  log.attempt("HOMOTOPIC_WITH_MONO", () => sthm(@paths.homotopic_with_mono()))
+  log.attempt("HOMOTOPIC_WITH_MONO", () => sthm(@paths.thm("HOMOTOPIC_WITH_MONO")))
   log.attempt("HOMOTOPIC_WITH_SUBSET_LEFT", () => {
-    sthm(@paths.homotopic_with_subset_left())
+    sthm(@paths.thm("HOMOTOPIC_WITH_SUBSET_LEFT"))
   })
   log.attempt("HOMOTOPIC_WITH_SUBSET_RIGHT", () => {
-    sthm(@paths.homotopic_with_subset_right())
+    sthm(@paths.thm("HOMOTOPIC_WITH_SUBSET_RIGHT"))
   })
   log.attempt("HOMOTOPIC_WITH_COMPOSE_CONTINUOUS_RIGHT", () => {
-    sthm(@paths.homotopic_with_compose_continuous_right())
+    sthm(@paths.thm("HOMOTOPIC_WITH_COMPOSE_CONTINUOUS_RIGHT"))
   })
   log.attempt("HOMOTOPIC_COMPOSE_CONTINUOUS_RIGHT", () => {
-    sthm(@paths.homotopic_compose_continuous_right())
+    sthm(@paths.thm("HOMOTOPIC_COMPOSE_CONTINUOUS_RIGHT"))
   })
   log.attempt("HOMOTOPIC_WITH_COMPOSE_CONTINUOUS_LEFT", () => {
-    sthm(@paths.homotopic_with_compose_continuous_left())
+    sthm(@paths.thm("HOMOTOPIC_WITH_COMPOSE_CONTINUOUS_LEFT"))
   })
   log.attempt("HOMOTOPIC_COMPOSE_CONTINUOUS_LEFT", () => {
-    sthm(@paths.homotopic_compose_continuous_left())
+    sthm(@paths.thm("HOMOTOPIC_COMPOSE_CONTINUOUS_LEFT"))
   })
   log.attempt("HOMOTOPIC_WITH_PCROSS", () => {
-    sthm(@paths.homotopic_with_pcross())
+    sthm(@paths.thm("HOMOTOPIC_WITH_PCROSS"))
   })
   log.attempt("HOMOTOPIC_WITH_COMPOSE", () => {
-    sthm(@paths.homotopic_with_compose())
+    sthm(@paths.thm("HOMOTOPIC_WITH_COMPOSE"))
   })
-  log.attempt("HOMOTOPIC_COMPOSE", () => sthm(@paths.homotopic_compose()))
-  log.attempt("HOMOTOPIC_TRIVIALITY", () => sthm(@paths.homotopic_triviality()))
+  log.attempt("HOMOTOPIC_COMPOSE", () => sthm(@paths.thm("HOMOTOPIC_COMPOSE")))
+  log.attempt("HOMOTOPIC_TRIVIALITY", () => sthm(@paths.thm("HOMOTOPIC_TRIVIALITY")))
   log.attempt("HOMOTOPIC_ON_CLOPEN_UNIONS", () => {
-    sthm(@paths.homotopic_on_clopen_unions())
+    sthm(@paths.thm("HOMOTOPIC_ON_CLOPEN_UNIONS"))
   })
   log.attempt("INESSENTIAL_ON_CLOPEN_UNIONS", () => {
-    sthm(@paths.inessential_on_clopen_unions())
+    sthm(@paths.thm("INESSENTIAL_ON_CLOPEN_UNIONS"))
   })
   log.attempt("HOMOTOPIC_WITH_REFLECTIONS_ALONG", () => {
-    sthm(@paths.homotopic_with_reflections_along())
+    sthm(@paths.thm("HOMOTOPIC_WITH_REFLECTIONS_ALONG"))
   })
   log.attempt("HOMOTOPIC_WITH_ORTHOGONAL_TRANSFORMATIONS", () => {
-    sthm(@paths.homotopic_with_orthogonal_transformations())
+    sthm(@paths.thm("HOMOTOPIC_WITH_ORTHOGONAL_TRANSFORMATIONS"))
   })
   log.attempt("HOMOTOPIC_WITH_ORTHOGONAL_TRANSFORMATIONS_GEN", () => {
-    sthm(@paths.homotopic_with_orthogonal_transformations_gen())
+    sthm(@paths.thm("HOMOTOPIC_WITH_ORTHOGONAL_TRANSFORMATIONS_GEN"))
   })
   log.attempt("HOMOTOPIC_WITH_ORTHOGONAL_TRANSFORMATIONS_ALT", () => {
-    sthm(@paths.homotopic_with_orthogonal_transformations_alt())
+    sthm(@paths.thm("HOMOTOPIC_WITH_ORTHOGONAL_TRANSFORMATIONS_ALT"))
   })
   log.attempt("HOMOTOPIC_WITH_ORTHOGONAL_TRANSFORMATIONS_UNIV", () => {
-    sthm(@paths.homotopic_with_orthogonal_transformations_univ())
+    sthm(@paths.thm("HOMOTOPIC_WITH_ORTHOGONAL_TRANSFORMATIONS_UNIV"))
   })
   log.attempt("HOMOTOPIC_WITH_LINEAR_POSITIVE_DEFINITE_MAPS", () => {
-    sthm(@paths.homotopic_with_linear_positive_definite_maps())
+    sthm(@paths.thm("HOMOTOPIC_WITH_LINEAR_POSITIVE_DEFINITE_MAPS"))
   })
   log.attempt("HOMOTOPIC_WITH_LINEAR_MAPS", () => {
-    sthm(@paths.homotopic_with_linear_maps())
+    sthm(@paths.thm("HOMOTOPIC_WITH_LINEAR_MAPS"))
   })
-  log.attempt("homotopic_paths", () => sthm(@paths.homotopic_paths()))
-  log.attempt("HOMOTOPIC_PATHS", () => sthm(@paths.homotopic_paths_v1()))
+  log.attempt("homotopic_paths", () => sthm(@paths.thm("homotopic_paths")))
+  log.attempt("HOMOTOPIC_PATHS", () => sthm(@paths.thm("HOMOTOPIC_PATHS")))
   log.attempt("HOMOTOPIC_PATHS_IMP_PATHSTART", () => {
-    sthm(@paths.homotopic_paths_imp_pathstart())
+    sthm(@paths.thm("HOMOTOPIC_PATHS_IMP_PATHSTART"))
   })
   log.attempt("HOMOTOPIC_PATHS_IMP_PATHFINISH", () => {
-    sthm(@paths.homotopic_paths_imp_pathfinish())
+    sthm(@paths.thm("HOMOTOPIC_PATHS_IMP_PATHFINISH"))
   })
   log.attempt("HOMOTOPIC_PATHS_IMP_PATH", () => {
-    sthm(@paths.homotopic_paths_imp_path())
+    sthm(@paths.thm("HOMOTOPIC_PATHS_IMP_PATH"))
   })
   log.attempt("HOMOTOPIC_PATHS_IMP_SUBSET", () => {
-    sthm(@paths.homotopic_paths_imp_subset())
+    sthm(@paths.thm("HOMOTOPIC_PATHS_IMP_SUBSET"))
   })
-  log.attempt("HOMOTOPIC_PATHS_REFL", () => sthm(@paths.homotopic_paths_refl()))
-  log.attempt("HOMOTOPIC_PATHS_SYM", () => sthm(@paths.homotopic_paths_sym()))
+  log.attempt("HOMOTOPIC_PATHS_REFL", () => sthm(@paths.thm("HOMOTOPIC_PATHS_REFL")))
+  log.attempt("HOMOTOPIC_PATHS_SYM", () => sthm(@paths.thm("HOMOTOPIC_PATHS_SYM")))
   log.attempt("HOMOTOPIC_PATHS_TRANS", () => {
-    sthm(@paths.homotopic_paths_trans())
+    sthm(@paths.thm("HOMOTOPIC_PATHS_TRANS"))
   })
-  log.attempt("HOMOTOPIC_PATHS_EQ", () => sthm(@paths.homotopic_paths_eq()))
+  log.attempt("HOMOTOPIC_PATHS_EQ", () => sthm(@paths.thm("HOMOTOPIC_PATHS_EQ")))
   log.attempt("HOMOTOPIC_PATHS_REPARAMETRIZE", () => {
-    sthm(@paths.homotopic_paths_reparametrize())
+    sthm(@paths.thm("HOMOTOPIC_PATHS_REPARAMETRIZE"))
   })
   log.attempt("HOMOTOPIC_PATHS_SUBSET", () => {
-    sthm(@paths.homotopic_paths_subset())
+    sthm(@paths.thm("HOMOTOPIC_PATHS_SUBSET"))
   })
-  log.attempt("HOMOTOPIC_JOIN_LEMMA", () => sthm(@paths.homotopic_join_lemma()))
+  log.attempt("HOMOTOPIC_JOIN_LEMMA", () => sthm(@paths.thm("HOMOTOPIC_JOIN_LEMMA")))
   log.attempt("HOMOTOPIC_PATHS_REVERSEPATH", () => {
-    sthm(@paths.homotopic_paths_reversepath())
+    sthm(@paths.thm("HOMOTOPIC_PATHS_REVERSEPATH"))
   })
-  log.attempt("HOMOTOPIC_PATHS_JOIN", () => sthm(@paths.homotopic_paths_join()))
+  log.attempt("HOMOTOPIC_PATHS_JOIN", () => sthm(@paths.thm("HOMOTOPIC_PATHS_JOIN")))
   log.attempt("HOMOTOPIC_PATHS_CONTINUOUS_IMAGE", () => {
-    sthm(@paths.homotopic_paths_continuous_image())
+    sthm(@paths.thm("HOMOTOPIC_PATHS_CONTINUOUS_IMAGE"))
   })
-  log.attempt("HOMOTOPIC_PATHS_RID", () => sthm(@paths.homotopic_paths_rid()))
-  log.attempt("HOMOTOPIC_PATHS_LID", () => sthm(@paths.homotopic_paths_lid()))
+  log.attempt("HOMOTOPIC_PATHS_RID", () => sthm(@paths.thm("HOMOTOPIC_PATHS_RID")))
+  log.attempt("HOMOTOPIC_PATHS_LID", () => sthm(@paths.thm("HOMOTOPIC_PATHS_LID")))
   log.attempt("HOMOTOPIC_PATHS_ASSOC", () => {
-    sthm(@paths.homotopic_paths_assoc())
+    sthm(@paths.thm("HOMOTOPIC_PATHS_ASSOC"))
   })
-  log.attempt("HOMOTOPIC_PATHS_RINV", () => sthm(@paths.homotopic_paths_rinv()))
-  log.attempt("HOMOTOPIC_PATHS_LINV", () => sthm(@paths.homotopic_paths_linv()))
+  log.attempt("HOMOTOPIC_PATHS_RINV", () => sthm(@paths.thm("HOMOTOPIC_PATHS_RINV")))
+  log.attempt("HOMOTOPIC_PATHS_LINV", () => sthm(@paths.thm("HOMOTOPIC_PATHS_LINV")))
   log.attempt("HOMOTOPIC_PATHS_LCANCEL", () => {
-    sthm(@paths.homotopic_paths_lcancel())
+    sthm(@paths.thm("HOMOTOPIC_PATHS_LCANCEL"))
   })
   log.attempt("HOMOTOPIC_PATHS_LCANCEL_EQ", () => {
-    sthm(@paths.homotopic_paths_lcancel_eq())
+    sthm(@paths.thm("HOMOTOPIC_PATHS_LCANCEL_EQ"))
   })
   log.attempt("HOMOTOPIC_PATHS_RCANCEL", () => {
-    sthm(@paths.homotopic_paths_rcancel())
+    sthm(@paths.thm("HOMOTOPIC_PATHS_RCANCEL"))
   })
   log.attempt("HOMOTOPIC_PATHS_RCANCEL_EQ", () => {
-    sthm(@paths.homotopic_paths_rcancel_eq())
+    sthm(@paths.thm("HOMOTOPIC_PATHS_RCANCEL_EQ"))
   })
-  log.attempt("homotopic_loops", () => sthm(@paths.homotopic_loops()))
-  log.attempt("HOMOTOPIC_LOOPS", () => sthm(@paths.homotopic_loops_v1()))
+  log.attempt("homotopic_loops", () => sthm(@paths.thm("homotopic_loops")))
+  log.attempt("HOMOTOPIC_LOOPS", () => sthm(@paths.thm("HOMOTOPIC_LOOPS")))
   log.attempt("HOMOTOPIC_LOOPS_IMP_LOOP", () => {
-    sthm(@paths.homotopic_loops_imp_loop())
+    sthm(@paths.thm("HOMOTOPIC_LOOPS_IMP_LOOP"))
   })
   log.attempt("HOMOTOPIC_LOOPS_IMP_PATH", () => {
-    sthm(@paths.homotopic_loops_imp_path())
+    sthm(@paths.thm("HOMOTOPIC_LOOPS_IMP_PATH"))
   })
   log.attempt("HOMOTOPIC_LOOPS_IMP_SUBSET", () => {
-    sthm(@paths.homotopic_loops_imp_subset())
+    sthm(@paths.thm("HOMOTOPIC_LOOPS_IMP_SUBSET"))
   })
-  log.attempt("HOMOTOPIC_LOOPS_REFL", () => sthm(@paths.homotopic_loops_refl()))
-  log.attempt("HOMOTOPIC_LOOPS_SYM", () => sthm(@paths.homotopic_loops_sym()))
+  log.attempt("HOMOTOPIC_LOOPS_REFL", () => sthm(@paths.thm("HOMOTOPIC_LOOPS_REFL")))
+  log.attempt("HOMOTOPIC_LOOPS_SYM", () => sthm(@paths.thm("HOMOTOPIC_LOOPS_SYM")))
   log.attempt("HOMOTOPIC_LOOPS_TRANS", () => {
-    sthm(@paths.homotopic_loops_trans())
+    sthm(@paths.thm("HOMOTOPIC_LOOPS_TRANS"))
   })
   log.attempt("HOMOTOPIC_LOOPS_SUBSET", () => {
-    sthm(@paths.homotopic_loops_subset())
+    sthm(@paths.thm("HOMOTOPIC_LOOPS_SUBSET"))
   })
-  log.attempt("HOMOTOPIC_LOOPS_EQ", () => sthm(@paths.homotopic_loops_eq()))
+  log.attempt("HOMOTOPIC_LOOPS_EQ", () => sthm(@paths.thm("HOMOTOPIC_LOOPS_EQ")))
   log.attempt("HOMOTOPIC_LOOPS_CONTINUOUS_IMAGE", () => {
-    sthm(@paths.homotopic_loops_continuous_image())
+    sthm(@paths.thm("HOMOTOPIC_LOOPS_CONTINUOUS_IMAGE"))
   })
   log.attempt("HOMOTOPIC_LOOPS_SHIFTPATH_SELF", () => {
-    sthm(@paths.homotopic_loops_shiftpath_self())
+    sthm(@paths.thm("HOMOTOPIC_LOOPS_SHIFTPATH_SELF"))
   })
   log.attempt("HOMOTOPIC_PATHS_IMP_HOMOTOPIC_LOOPS", () => {
-    sthm(@paths.homotopic_paths_imp_homotopic_loops())
+    sthm(@paths.thm("HOMOTOPIC_PATHS_IMP_HOMOTOPIC_LOOPS"))
   })
   log.attempt("HOMOTOPIC_LOOPS_IMP_HOMOTOPIC_PATHS_NULL", () => {
-    sthm(@paths.homotopic_loops_imp_homotopic_paths_null())
+    sthm(@paths.thm("HOMOTOPIC_LOOPS_IMP_HOMOTOPIC_PATHS_NULL"))
   })
   log.attempt("HOMOTOPIC_LOOPS_CONJUGATE", () => {
-    sthm(@paths.homotopic_loops_conjugate())
+    sthm(@paths.thm("HOMOTOPIC_LOOPS_CONJUGATE"))
   })
   log.attempt("PATH_COMPONENT_IMP_HOMOTOPIC_POINTS", () => {
-    sthm(@paths.path_component_imp_homotopic_points())
+    sthm(@paths.thm("PATH_COMPONENT_IMP_HOMOTOPIC_POINTS"))
   })
   log.attempt("HOMOTOPIC_LOOPS_IMP_PATH_COMPONENT_VALUE", () => {
-    sthm(@paths.homotopic_loops_imp_path_component_value())
+    sthm(@paths.thm("HOMOTOPIC_LOOPS_IMP_PATH_COMPONENT_VALUE"))
   })
   log.attempt("HOMOTOPIC_POINTS_EQ_PATH_COMPONENT", () => {
-    sthm(@paths.homotopic_points_eq_path_component())
+    sthm(@paths.thm("HOMOTOPIC_POINTS_EQ_PATH_COMPONENT"))
   })
   log.attempt("PATH_CONNECTED_EQ_HOMOTOPIC_POINTS", () => {
-    sthm(@paths.path_connected_eq_homotopic_points())
+    sthm(@paths.thm("PATH_CONNECTED_EQ_HOMOTOPIC_POINTS"))
   })
   log.attempt("HOMOTOPIC_WITH_LINEAR", () => {
-    sthm(@paths.homotopic_with_linear())
+    sthm(@paths.thm("HOMOTOPIC_WITH_LINEAR"))
   })
   log.attempt("HOMOTOPIC_PATHS_LINEAR", () => {
-    sthm(@paths.homotopic_paths_linear())
+    sthm(@paths.thm("HOMOTOPIC_PATHS_LINEAR"))
   })
   log.attempt("HOMOTOPIC_LOOPS_LINEAR", () => {
-    sthm(@paths.homotopic_loops_linear())
+    sthm(@paths.thm("HOMOTOPIC_LOOPS_LINEAR"))
   })
   log.attempt("HOMOTOPIC_PATHS_NEARBY_EXPLICIT", () => {
-    sthm(@paths.homotopic_paths_nearby_explicit())
+    sthm(@paths.thm("HOMOTOPIC_PATHS_NEARBY_EXPLICIT"))
   })
   log.attempt("HOMOTOPIC_LOOPS_NEARBY_EXPLICIT", () => {
-    sthm(@paths.homotopic_loops_nearby_explicit())
+    sthm(@paths.thm("HOMOTOPIC_LOOPS_NEARBY_EXPLICIT"))
   })
   log.attempt("HOMOTOPIC_NEARBY_PATHS", () => {
-    sthm(@paths.homotopic_nearby_paths())
+    sthm(@paths.thm("HOMOTOPIC_NEARBY_PATHS"))
   })
   log.attempt("HOMOTOPIC_NEARBY_LOOPS", () => {
-    sthm(@paths.homotopic_nearby_loops())
+    sthm(@paths.thm("HOMOTOPIC_NEARBY_LOOPS"))
   })
   log.attempt("HOMOTOPIC_NON_MIDPOINT_SPHEREMAPS", () => {
-    sthm(@paths.homotopic_non_midpoint_spheremaps())
+    sthm(@paths.thm("HOMOTOPIC_NON_MIDPOINT_SPHEREMAPS"))
   })
   log.attempt("HOMOTOPIC_NON_ANTIPODAL_SPHEREMAPS", () => {
-    sthm(@paths.homotopic_non_antipodal_spheremaps())
+    sthm(@paths.thm("HOMOTOPIC_NON_ANTIPODAL_SPHEREMAPS"))
   })
   log.attempt("HOMOTOPICALLY_TRIVIAL_RETRACTION_GEN", () => {
-    sthm(@paths.homotopically_trivial_retraction_gen())
+    sthm(@paths.thm("HOMOTOPICALLY_TRIVIAL_RETRACTION_GEN"))
   })
   log.attempt("HOMOTOPICALLY_TRIVIAL_RETRACTION_NULL_GEN", () => {
-    sthm(@paths.homotopically_trivial_retraction_null_gen())
+    sthm(@paths.thm("HOMOTOPICALLY_TRIVIAL_RETRACTION_NULL_GEN"))
   })
   log.attempt("COHOMOTOPICALLY_TRIVIAL_RETRACTION_GEN", () => {
-    sthm(@paths.cohomotopically_trivial_retraction_gen())
+    sthm(@paths.thm("COHOMOTOPICALLY_TRIVIAL_RETRACTION_GEN"))
   })
   log.attempt("COHOMOTOPICALLY_TRIVIAL_RETRACTION_NULL_GEN", () => {
-    sthm(@paths.cohomotopically_trivial_retraction_null_gen())
+    sthm(@paths.thm("COHOMOTOPICALLY_TRIVIAL_RETRACTION_NULL_GEN"))
   })
   log.attempt("HOMOTOPIC_JOIN_SUBPATHS", () => {
-    sthm(@paths.homotopic_join_subpaths())
+    sthm(@paths.thm("HOMOTOPIC_JOIN_SUBPATHS"))
   })
   log.attempt("HOMOTOPIC_LOOPS_SHIFTPATH", () => {
-    sthm(@paths.homotopic_loops_shiftpath())
+    sthm(@paths.thm("HOMOTOPIC_LOOPS_SHIFTPATH"))
   })
   log.attempt("HOMOTOPIC_PATHS_LOOP_PARTS", () => {
-    sthm(@paths.homotopic_paths_loop_parts())
+    sthm(@paths.thm("HOMOTOPIC_PATHS_LOOP_PARTS"))
   })
   log.attempt("HOMOTOPIC_LOOPS_ADD_SYM", () => {
-    sthm(@paths.homotopic_loops_add_sym())
+    sthm(@paths.thm("HOMOTOPIC_LOOPS_ADD_SYM"))
   })
-  log.attempt("simply_connected", () => sthm(@paths.simply_connected()))
+  log.attempt("simply_connected", () => sthm(@paths.thm("simply_connected")))
   log.attempt("SIMPLY_CONNECTED_EMPTY", () => {
-    sthm(@paths.simply_connected_empty())
+    sthm(@paths.thm("SIMPLY_CONNECTED_EMPTY"))
   })
   log.attempt("SIMPLY_CONNECTED_IMP_PATH_CONNECTED", () => {
-    sthm(@paths.simply_connected_imp_path_connected())
+    sthm(@paths.thm("SIMPLY_CONNECTED_IMP_PATH_CONNECTED"))
   })
   log.attempt("SIMPLY_CONNECTED_IMP_CONNECTED", () => {
-    sthm(@paths.simply_connected_imp_connected())
+    sthm(@paths.thm("SIMPLY_CONNECTED_IMP_CONNECTED"))
   })
   log.attempt("SIMPLY_CONNECTED_EQ_CONTRACTIBLE_LOOP_ANY", () => {
-    sthm(@paths.simply_connected_eq_contractible_loop_any())
+    sthm(@paths.thm("SIMPLY_CONNECTED_EQ_CONTRACTIBLE_LOOP_ANY"))
   })
   log.attempt("SIMPLY_CONNECTED_EQ_CONTRACTIBLE_LOOP_SOME", () => {
-    sthm(@paths.simply_connected_eq_contractible_loop_some())
+    sthm(@paths.thm("SIMPLY_CONNECTED_EQ_CONTRACTIBLE_LOOP_SOME"))
   })
   log.attempt("SIMPLY_CONNECTED_EQ_CONTRACTIBLE_LOOP_ALL", () => {
-    sthm(@paths.simply_connected_eq_contractible_loop_all())
+    sthm(@paths.thm("SIMPLY_CONNECTED_EQ_CONTRACTIBLE_LOOP_ALL"))
   })
   log.attempt("SIMPLY_CONNECTED_EQ_CONTRACTIBLE_PATH", () => {
-    sthm(@paths.simply_connected_eq_contractible_path())
+    sthm(@paths.thm("SIMPLY_CONNECTED_EQ_CONTRACTIBLE_PATH"))
   })
   log.attempt("SIMPLY_CONNECTED_EQ_HOMOTOPIC_PATHS", () => {
-    sthm(@paths.simply_connected_eq_homotopic_paths())
+    sthm(@paths.thm("SIMPLY_CONNECTED_EQ_HOMOTOPIC_PATHS"))
   })
   log.attempt("SIMPLY_CONNECTED_RETRACTION_GEN", () => {
-    sthm(@paths.simply_connected_retraction_gen())
+    sthm(@paths.thm("SIMPLY_CONNECTED_RETRACTION_GEN"))
   })
   log.attempt("HOMEOMORPHIC_SIMPLY_CONNECTED", () => {
-    sthm(@paths.homeomorphic_simply_connected())
+    sthm(@paths.thm("HOMEOMORPHIC_SIMPLY_CONNECTED"))
   })
   log.attempt("HOMEOMORPHIC_SIMPLY_CONNECTED_EQ", () => {
-    sthm(@paths.homeomorphic_simply_connected_eq())
+    sthm(@paths.thm("HOMEOMORPHIC_SIMPLY_CONNECTED_EQ"))
   })
   log.attempt("SIMPLY_CONNECTED_TRANSLATION", () => {
-    sthm(@paths.simply_connected_translation())
+    sthm(@paths.thm("SIMPLY_CONNECTED_TRANSLATION"))
   })
   log.attempt("SIMPLY_CONNECTED_INJECTIVE_LINEAR_IMAGE", () => {
-    sthm(@paths.simply_connected_injective_linear_image())
+    sthm(@paths.thm("SIMPLY_CONNECTED_INJECTIVE_LINEAR_IMAGE"))
   })
   log.attempt("HOMEOMORPHISM_SIMPLE_CONNECTEDNESS", () => {
-    sthm(@paths.homeomorphism_simple_connectedness())
+    sthm(@paths.thm("HOMEOMORPHISM_SIMPLE_CONNECTEDNESS"))
   })
   log.attempt("SIMPLY_CONNECTED_PCROSS", () => {
-    sthm(@paths.simply_connected_pcross())
+    sthm(@paths.thm("SIMPLY_CONNECTED_PCROSS"))
   })
   log.attempt("SIMPLY_CONNECTED_PCROSS_EQ", () => {
-    sthm(@paths.simply_connected_pcross_eq())
+    sthm(@paths.thm("SIMPLY_CONNECTED_PCROSS_EQ"))
   })
   log.attempt("SIMPLY_CONNECTED_NESTED_UNIONS", () => {
-    sthm(@paths.simply_connected_nested_unions())
+    sthm(@paths.thm("SIMPLY_CONNECTED_NESTED_UNIONS"))
   })
-  log.attempt("fundamental_group", () => sthm(@paths.fundamental_group()))
+  log.attempt("fundamental_group", () => sthm(@paths.thm("fundamental_group")))
   log.attempt("FUNDAMENTAL_GROUP_EQ_EMPTY", () => {
-    sthm(@paths.fundamental_group_eq_empty())
+    sthm(@paths.thm("FUNDAMENTAL_GROUP_EQ_EMPTY"))
   })
   log.attempt("CARD_EQ_FUNDAMENTAL_GROUPS_BASEPOINTS", () => {
-    sthm(@paths.card_eq_fundamental_groups_basepoints())
+    sthm(@paths.thm("CARD_EQ_FUNDAMENTAL_GROUPS_BASEPOINTS"))
   })
   log.attempt("SIMPLY_CONNECTED_FUNDAMENTAL_GROUP", () => {
-    sthm(@paths.simply_connected_fundamental_group())
+    sthm(@paths.thm("SIMPLY_CONNECTED_FUNDAMENTAL_GROUP"))
   })
   log.attempt("FUNDAMENTAL_GROUP_SIMPLY_CONNECTED", () => {
-    sthm(@paths.fundamental_group_simply_connected())
+    sthm(@paths.thm("FUNDAMENTAL_GROUP_SIMPLY_CONNECTED"))
   })
   log.attempt("NULLHOMOTOPIC_FROM_SPHERE_EXTENSION", () => {
-    sthm(@paths.nullhomotopic_from_sphere_extension())
+    sthm(@paths.thm("NULLHOMOTOPIC_FROM_SPHERE_EXTENSION"))
   })
-  log.attempt("homotopy_equivalent", () => sthm(@paths.homotopy_equivalent()))
+  log.attempt("homotopy_equivalent", () => sthm(@paths.thm("homotopy_equivalent")))
   log.attempt("HOMOTOPY_EQUIVALENT_SPACE_EUCLIDEAN", () => {
-    sthm(@paths.homotopy_equivalent_space_euclidean())
+    sthm(@paths.thm("HOMOTOPY_EQUIVALENT_SPACE_EUCLIDEAN"))
   })
-  log.attempt("HOMOTOPY_EQUIVALENT", () => sthm(@paths.homotopy_equivalent_v1()))
+  log.attempt("HOMOTOPY_EQUIVALENT", () => sthm(@paths.thm("HOMOTOPY_EQUIVALENT")))
   log.attempt("HOMEOMORPHIC_IMP_HOMOTOPY_EQUIVALENT", () => {
-    sthm(@paths.homeomorphic_imp_homotopy_equivalent())
+    sthm(@paths.thm("HOMEOMORPHIC_IMP_HOMOTOPY_EQUIVALENT"))
   })
   log.attempt("HOMOTOPY_EQUIVALENT_REFL", () => {
-    sthm(@paths.homotopy_equivalent_refl())
+    sthm(@paths.thm("HOMOTOPY_EQUIVALENT_REFL"))
   })
   log.attempt("HOMOTOPY_EQUIVALENT_SYM", () => {
-    sthm(@paths.homotopy_equivalent_sym())
+    sthm(@paths.thm("HOMOTOPY_EQUIVALENT_SYM"))
   })
   log.attempt("HOMOTOPY_EQUIVALENT_TRANS", () => {
-    sthm(@paths.homotopy_equivalent_trans())
+    sthm(@paths.thm("HOMOTOPY_EQUIVALENT_TRANS"))
   })
   log.attempt("HOMOTOPY_EQUIVALENT_PCROSS", () => {
-    sthm(@paths.homotopy_equivalent_pcross())
+    sthm(@paths.thm("HOMOTOPY_EQUIVALENT_PCROSS"))
   })
   log.attempt("HOMOTOPY_EQUIVALENT_INJECTIVE_LINEAR_IMAGE_SELF", () => {
-    sthm(@paths.homotopy_equivalent_injective_linear_image_self())
+    sthm(@paths.thm("HOMOTOPY_EQUIVALENT_INJECTIVE_LINEAR_IMAGE_SELF"))
   })
   log.attempt("HOMOTOPY_EQUIVALENT_INJECTIVE_LINEAR_IMAGE_LEFT_EQ", () => {
-    sthm(@paths.homotopy_equivalent_injective_linear_image_left_eq())
+    sthm(@paths.thm("HOMOTOPY_EQUIVALENT_INJECTIVE_LINEAR_IMAGE_LEFT_EQ"))
   })
   log.attempt("HOMOTOPY_EQUIVALENT_INJECTIVE_LINEAR_IMAGE_RIGHT_EQ", () => {
-    sthm(@paths.homotopy_equivalent_injective_linear_image_right_eq())
+    sthm(@paths.thm("HOMOTOPY_EQUIVALENT_INJECTIVE_LINEAR_IMAGE_RIGHT_EQ"))
   })
   log.attempt("HOMOTOPY_EQUIVALENT_TRANSLATION_SELF", () => {
-    sthm(@paths.homotopy_equivalent_translation_self())
+    sthm(@paths.thm("HOMOTOPY_EQUIVALENT_TRANSLATION_SELF"))
   })
   log.attempt("HOMOTOPY_EQUIVALENT_TRANSLATION_LEFT_EQ", () => {
-    sthm(@paths.homotopy_equivalent_translation_left_eq())
+    sthm(@paths.thm("HOMOTOPY_EQUIVALENT_TRANSLATION_LEFT_EQ"))
   })
   log.attempt("HOMOTOPY_EQUIVALENT_TRANSLATION_RIGHT_EQ", () => {
-    sthm(@paths.homotopy_equivalent_translation_right_eq())
+    sthm(@paths.thm("HOMOTOPY_EQUIVALENT_TRANSLATION_RIGHT_EQ"))
   })
   log.attempt("HOMOTOPY_EQUIVALENT_HOMOTOPIC_TRIVIALITY", () => {
-    sthm(@paths.homotopy_equivalent_homotopic_triviality())
+    sthm(@paths.thm("HOMOTOPY_EQUIVALENT_HOMOTOPIC_TRIVIALITY"))
   })
   log.attempt("HOMOTOPY_EQUIVALENT_COHOMOTOPIC_TRIVIALITY", () => {
-    sthm(@paths.homotopy_equivalent_cohomotopic_triviality())
+    sthm(@paths.thm("HOMOTOPY_EQUIVALENT_COHOMOTOPIC_TRIVIALITY"))
   })
   log.attempt("HOMOTOPY_EQUIVALENT_HOMOTOPIC_TRIVIALITY_NULL", () => {
-    sthm(@paths.homotopy_equivalent_homotopic_triviality_null())
+    sthm(@paths.thm("HOMOTOPY_EQUIVALENT_HOMOTOPIC_TRIVIALITY_NULL"))
   })
   log.attempt("HOMOTOPY_EQUIVALENT_COHOMOTOPIC_TRIVIALITY_NULL", () => {
-    sthm(@paths.homotopy_equivalent_cohomotopic_triviality_null())
+    sthm(@paths.thm("HOMOTOPY_EQUIVALENT_COHOMOTOPIC_TRIVIALITY_NULL"))
   })
   log.attempt("HOMOTOPIC_WITH_IMP_PATH_COMPONENT", () => {
-    sthm(@paths.homotopic_with_imp_path_component())
+    sthm(@paths.thm("HOMOTOPIC_WITH_IMP_PATH_COMPONENT"))
   })
   log.attempt("HOMOTOPY_INVARIANT_CARD_COMPONENTS", () => {
-    sthm(@paths.homotopy_invariant_card_components())
+    sthm(@paths.thm("HOMOTOPY_INVARIANT_CARD_COMPONENTS"))
   })
   log.attempt("HOMOTOPY_INVARIANT_CONNECTEDNESS", () => {
-    sthm(@paths.homotopy_invariant_connectedness())
+    sthm(@paths.thm("HOMOTOPY_INVARIANT_CONNECTEDNESS"))
   })
   log.attempt("HOMOTOPY_EQUIVALENT_CONNECTEDNESS", () => {
-    sthm(@paths.homotopy_equivalent_connectedness())
+    sthm(@paths.thm("HOMOTOPY_EQUIVALENT_CONNECTEDNESS"))
   })
   log.attempt("HOMOTOPY_EQUIVALENT_CARD_EQ_COMPONENTS", () => {
-    sthm(@paths.homotopy_equivalent_card_eq_components())
+    sthm(@paths.thm("HOMOTOPY_EQUIVALENT_CARD_EQ_COMPONENTS"))
   })
   log.attempt("HOMEOMORPHIC_CARD_EQ_COMPONENTS", () => {
-    sthm(@paths.homeomorphic_card_eq_components())
+    sthm(@paths.thm("HOMEOMORPHIC_CARD_EQ_COMPONENTS"))
   })
   log.attempt("HOMOTOPY_INVARIANT_CARD_PATH_COMPONENTS", () => {
-    sthm(@paths.homotopy_invariant_card_path_components())
+    sthm(@paths.thm("HOMOTOPY_INVARIANT_CARD_PATH_COMPONENTS"))
   })
   log.attempt("HOMOTOPY_INVARIANT_PATH_CONNECTEDNESS", () => {
-    sthm(@paths.homotopy_invariant_path_connectedness())
+    sthm(@paths.thm("HOMOTOPY_INVARIANT_PATH_CONNECTEDNESS"))
   })
   log.attempt("HOMOTOPY_EQUIVALENT_PATH_CONNECTEDNESS", () => {
-    sthm(@paths.homotopy_equivalent_path_connectedness())
+    sthm(@paths.thm("HOMOTOPY_EQUIVALENT_PATH_CONNECTEDNESS"))
   })
   log.attempt("HOMOTOPY_EQUIVALENT_CARD_EQ_PATH_COMPONENTS", () => {
-    sthm(@paths.homotopy_equivalent_card_eq_path_components())
+    sthm(@paths.thm("HOMOTOPY_EQUIVALENT_CARD_EQ_PATH_COMPONENTS"))
   })
   log.attempt("HOMEOMORPHIC_CARD_EQ_PATH_COMPONENTS", () => {
-    sthm(@paths.homeomorphic_card_eq_path_components())
+    sthm(@paths.thm("HOMEOMORPHIC_CARD_EQ_PATH_COMPONENTS"))
   })
   log.attempt("FINITE_COMPONENTS_PUNCTURED_CONVEX", () => {
-    sthm(@paths.finite_components_punctured_convex())
+    sthm(@paths.thm("FINITE_COMPONENTS_PUNCTURED_CONVEX"))
   })
-  log.attempt("contractible", () => sthm(@paths.contractible()))
+  log.attempt("contractible", () => sthm(@paths.thm("contractible")))
   log.attempt("CONTRACTIBLE_SPACE_EUCLIDEAN", () => {
-    sthm(@paths.contractible_space_euclidean())
+    sthm(@paths.thm("CONTRACTIBLE_SPACE_EUCLIDEAN"))
   })
   log.attempt("CONTRACTIBLE_IMP_SIMPLY_CONNECTED", () => {
-    sthm(@paths.contractible_imp_simply_connected())
+    sthm(@paths.thm("CONTRACTIBLE_IMP_SIMPLY_CONNECTED"))
   })
   log.attempt("CONTRACTIBLE_IMP_CONNECTED", () => {
-    sthm(@paths.contractible_imp_connected())
+    sthm(@paths.thm("CONTRACTIBLE_IMP_CONNECTED"))
   })
   log.attempt("CONTRACTIBLE_IMP_PATH_CONNECTED", () => {
-    sthm(@paths.contractible_imp_path_connected())
+    sthm(@paths.thm("CONTRACTIBLE_IMP_PATH_CONNECTED"))
   })
   log.attempt("NULLHOMOTOPIC_THROUGH_CONTRACTIBLE", () => {
-    sthm(@paths.nullhomotopic_through_contractible())
+    sthm(@paths.thm("NULLHOMOTOPIC_THROUGH_CONTRACTIBLE"))
   })
   log.attempt("NULLHOMOTOPIC_INTO_CONTRACTIBLE", () => {
-    sthm(@paths.nullhomotopic_into_contractible())
+    sthm(@paths.thm("NULLHOMOTOPIC_INTO_CONTRACTIBLE"))
   })
   log.attempt("NULLHOMOTOPIC_FROM_CONTRACTIBLE", () => {
-    sthm(@paths.nullhomotopic_from_contractible())
+    sthm(@paths.thm("NULLHOMOTOPIC_FROM_CONTRACTIBLE"))
   })
   log.attempt("HOMOTOPIC_THROUGH_CONTRACTIBLE", () => {
-    sthm(@paths.homotopic_through_contractible())
+    sthm(@paths.thm("HOMOTOPIC_THROUGH_CONTRACTIBLE"))
   })
   log.attempt("HOMOTOPIC_INTO_CONTRACTIBLE", () => {
-    sthm(@paths.homotopic_into_contractible())
+    sthm(@paths.thm("HOMOTOPIC_INTO_CONTRACTIBLE"))
   })
   log.attempt("HOMOTOPIC_FROM_CONTRACTIBLE", () => {
-    sthm(@paths.homotopic_from_contractible())
+    sthm(@paths.thm("HOMOTOPIC_FROM_CONTRACTIBLE"))
   })
   log.attempt("HOMOTOPY_EQUIVALENT_CONTRACTIBLE_SETS", () => {
-    sthm(@paths.homotopy_equivalent_contractible_sets())
+    sthm(@paths.thm("HOMOTOPY_EQUIVALENT_CONTRACTIBLE_SETS"))
   })
   log.attempt("STARLIKE_IMP_CONTRACTIBLE_GEN", () => {
-    sthm(@paths.starlike_imp_contractible_gen())
+    sthm(@paths.thm("STARLIKE_IMP_CONTRACTIBLE_GEN"))
   })
   log.attempt("STARLIKE_IMP_CONTRACTIBLE", () => {
-    sthm(@paths.starlike_imp_contractible())
+    sthm(@paths.thm("STARLIKE_IMP_CONTRACTIBLE"))
   })
-  log.attempt("CONTRACTIBLE_UNIV", () => sthm(@paths.contractible_univ()))
+  log.attempt("CONTRACTIBLE_UNIV", () => sthm(@paths.thm("CONTRACTIBLE_UNIV")))
   log.attempt("STARLIKE_IMP_SIMPLY_CONNECTED", () => {
-    sthm(@paths.starlike_imp_simply_connected())
+    sthm(@paths.thm("STARLIKE_IMP_SIMPLY_CONNECTED"))
   })
   log.attempt("CONVEX_IMP_SIMPLY_CONNECTED", () => {
-    sthm(@paths.convex_imp_simply_connected())
+    sthm(@paths.thm("CONVEX_IMP_SIMPLY_CONNECTED"))
   })
   log.attempt("STARLIKE_IMP_PATH_CONNECTED", () => {
-    sthm(@paths.starlike_imp_path_connected())
+    sthm(@paths.thm("STARLIKE_IMP_PATH_CONNECTED"))
   })
   log.attempt("STARLIKE_IMP_CONNECTED", () => {
-    sthm(@paths.starlike_imp_connected())
+    sthm(@paths.thm("STARLIKE_IMP_CONNECTED"))
   })
   log.attempt("CONIC_IMP_PATH_CONNECTED", () => {
-    sthm(@paths.conic_imp_path_connected())
+    sthm(@paths.thm("CONIC_IMP_PATH_CONNECTED"))
   })
-  log.attempt("CONIC_IMP_CONNECTED", () => sthm(@paths.conic_imp_connected()))
+  log.attempt("CONIC_IMP_CONNECTED", () => sthm(@paths.thm("CONIC_IMP_CONNECTED")))
   log.attempt("IS_INTERVAL_SIMPLY_CONNECTED_1", () => {
-    sthm(@paths.is_interval_simply_connected_1())
+    sthm(@paths.thm("IS_INTERVAL_SIMPLY_CONNECTED_1"))
   })
-  log.attempt("CONTRACTIBLE_EMPTY", () => sthm(@paths.contractible_empty()))
+  log.attempt("CONTRACTIBLE_EMPTY", () => sthm(@paths.thm("CONTRACTIBLE_EMPTY")))
   log.attempt("CONIC_IMP_CONTRACTIBLE", () => {
-    sthm(@paths.conic_imp_contractible())
+    sthm(@paths.thm("CONIC_IMP_CONTRACTIBLE"))
   })
   log.attempt("CONIC_IMP_SIMPLY_CONNECTED", () => {
-    sthm(@paths.conic_imp_simply_connected())
+    sthm(@paths.thm("CONIC_IMP_SIMPLY_CONNECTED"))
   })
   log.attempt("CONTRACTIBLE_CONVEX_TWEAK_BOUNDARY_POINTS", () => {
-    sthm(@paths.contractible_convex_tweak_boundary_points())
+    sthm(@paths.thm("CONTRACTIBLE_CONVEX_TWEAK_BOUNDARY_POINTS"))
   })
   log.attempt("CONVEX_IMP_CONTRACTIBLE", () => {
-    sthm(@paths.convex_imp_contractible())
+    sthm(@paths.thm("CONVEX_IMP_CONTRACTIBLE"))
   })
-  log.attempt("CONTRACTIBLE_SING", () => sthm(@paths.contractible_sing()))
+  log.attempt("CONTRACTIBLE_SING", () => sthm(@paths.thm("CONTRACTIBLE_SING")))
   log.attempt("SIMPLY_CONNECTED_SING", () => {
-    sthm(@paths.simply_connected_sing())
+    sthm(@paths.thm("SIMPLY_CONNECTED_SING"))
   })
   log.attempt("IS_INTERVAL_CONTRACTIBLE_1", () => {
-    sthm(@paths.is_interval_contractible_1())
+    sthm(@paths.thm("IS_INTERVAL_CONTRACTIBLE_1"))
   })
-  log.attempt("CONTRACTIBLE_PCROSS", () => sthm(@paths.contractible_pcross()))
+  log.attempt("CONTRACTIBLE_PCROSS", () => sthm(@paths.thm("CONTRACTIBLE_PCROSS")))
   log.attempt("CONTRACTIBLE_PCROSS_EQ", () => {
-    sthm(@paths.contractible_pcross_eq())
+    sthm(@paths.thm("CONTRACTIBLE_PCROSS_EQ"))
   })
   log.attempt("HOMOTOPY_EQUIVALENT_EMPTY", () => {
-    sthm(@paths.homotopy_equivalent_empty())
+    sthm(@paths.thm("HOMOTOPY_EQUIVALENT_EMPTY"))
   })
   log.attempt("HOMOTOPY_EQUIVALENT_CONTRACTIBILITY", () => {
-    sthm(@paths.homotopy_equivalent_contractibility())
+    sthm(@paths.thm("HOMOTOPY_EQUIVALENT_CONTRACTIBILITY"))
   })
   log.attempt("HOMOTOPY_EQUIVALENT_SING", () => {
-    sthm(@paths.homotopy_equivalent_sing())
+    sthm(@paths.thm("HOMOTOPY_EQUIVALENT_SING"))
   })
   log.attempt("HOMEOMORPHIC_CONTRACTIBLE_EQ", () => {
-    sthm(@paths.homeomorphic_contractible_eq())
+    sthm(@paths.thm("HOMEOMORPHIC_CONTRACTIBLE_EQ"))
   })
   log.attempt("HOMEOMORPHIC_CONTRACTIBLE", () => {
-    sthm(@paths.homeomorphic_contractible())
+    sthm(@paths.thm("HOMEOMORPHIC_CONTRACTIBLE"))
   })
   log.attempt("CONTRACTIBLE_TRANSLATION", () => {
-    sthm(@paths.contractible_translation())
+    sthm(@paths.thm("CONTRACTIBLE_TRANSLATION"))
   })
   log.attempt("CONTRACTIBLE_INJECTIVE_LINEAR_IMAGE", () => {
-    sthm(@paths.contractible_injective_linear_image())
+    sthm(@paths.thm("CONTRACTIBLE_INJECTIVE_LINEAR_IMAGE"))
   })
   log.attempt("HOMEOMORPHISM_CONTRACTIBILITY", () => {
-    sthm(@paths.homeomorphism_contractibility())
+    sthm(@paths.thm("HOMEOMORPHISM_CONTRACTIBILITY"))
   })
   log.attempt("HOMEOMORPHIC_PUNCTURED_AFFINE_SPHERE_AFFINE", () => {
-    sthm(@paths.homeomorphic_punctured_affine_sphere_affine())
+    sthm(@paths.thm("HOMEOMORPHIC_PUNCTURED_AFFINE_SPHERE_AFFINE"))
   })
   log.attempt("HOMEOMORPHIC_PUNCTURED_SPHERE_AFFINE_GEN", () => {
-    sthm(@paths.homeomorphic_punctured_sphere_affine_gen())
+    sthm(@paths.thm("HOMEOMORPHIC_PUNCTURED_SPHERE_AFFINE_GEN"))
   })
   log.attempt("HOMEOMORPHIC_PUNCTURED_SPHERE_AFFINE", () => {
-    sthm(@paths.homeomorphic_punctured_sphere_affine())
+    sthm(@paths.thm("HOMEOMORPHIC_PUNCTURED_SPHERE_AFFINE"))
   })
   log.attempt("HOMEOMORPHIC_PUNCTURED_SPHERE_HYPERPLANE", () => {
-    sthm(@paths.homeomorphic_punctured_sphere_hyperplane())
+    sthm(@paths.thm("HOMEOMORPHIC_PUNCTURED_SPHERE_HYPERPLANE"))
   })
   log.attempt("HOMEOMORPHIC_PUNCTURED_SPHERE_UNIV", () => {
-    sthm(@paths.homeomorphic_punctured_sphere_univ())
+    sthm(@paths.thm("HOMEOMORPHIC_PUNCTURED_SPHERE_UNIV"))
   })
   log.attempt("CONTRACTIBLE_PUNCTURED_SPHERE", () => {
-    sthm(@paths.contractible_punctured_sphere())
+    sthm(@paths.thm("CONTRACTIBLE_PUNCTURED_SPHERE"))
   })
   log.attempt("CONTRACTIBLE_PUNCTURED_SPHERE_GEN", () => {
-    sthm(@paths.contractible_punctured_sphere_gen())
+    sthm(@paths.thm("CONTRACTIBLE_PUNCTURED_SPHERE_GEN"))
   })
   log.attempt("NULLHOMOTOPIC_NONSURJECTIVE_SPHERE_MAP_GEN", () => {
-    sthm(@paths.nullhomotopic_nonsurjective_sphere_map_gen())
+    sthm(@paths.thm("NULLHOMOTOPIC_NONSURJECTIVE_SPHERE_MAP_GEN"))
   })
   log.attempt("CONNECTED_PUNCTURED_SPHERE", () => {
-    sthm(@paths.connected_punctured_sphere())
+    sthm(@paths.thm("CONNECTED_PUNCTURED_SPHERE"))
   })
   log.attempt("CONNECTED_IN_SPHERE_DELETE_INTERIOR_POINT_EQ", () => {
-    sthm(@paths.connected_in_sphere_delete_interior_point_eq())
+    sthm(@paths.thm("CONNECTED_IN_SPHERE_DELETE_INTERIOR_POINT_EQ"))
   })
   log.attempt("CONNECTED_OPEN_IN_SPHERE_DELETE_EQ", () => {
-    sthm(@paths.connected_open_in_sphere_delete_eq())
+    sthm(@paths.thm("CONNECTED_OPEN_IN_SPHERE_DELETE_EQ"))
   })
   log.attempt("FINITE_COMPONENTS_PUNCTURED_CONNECTED_SUBSET_SPHERE", () => {
-    sthm(@paths.finite_components_punctured_connected_subset_sphere())
+    sthm(@paths.thm("FINITE_COMPONENTS_PUNCTURED_CONNECTED_SUBSET_SPHERE"))
   })
   log.attempt("CARD_EQ_COMPONENTS_IN_COMPACTIFICATION", () => {
-    sthm(@paths.card_eq_components_in_compactification())
+    sthm(@paths.thm("CARD_EQ_COMPONENTS_IN_COMPACTIFICATION"))
   })
   log.attempt("CONNECTED_COMPLEMENT_SUBSET_SIMPLE_PATH_IMAGE", () => {
-    sthm(@paths.connected_complement_subset_simple_path_image())
+    sthm(@paths.thm("CONNECTED_COMPLEMENT_SUBSET_SIMPLE_PATH_IMAGE"))
   })
   log.attempt("CONNECTED_COMPLEMENT_SUBSET_CIRCLE", () => {
-    sthm(@paths.connected_complement_subset_circle())
+    sthm(@paths.thm("CONNECTED_COMPLEMENT_SUBSET_CIRCLE"))
   })
   log.attempt("HOMEOMORPHIC_CLOSED_IN_CONVEX", () => {
-    sthm(@paths.homeomorphic_closed_in_convex())
+    sthm(@paths.thm("HOMEOMORPHIC_CLOSED_IN_CONVEX"))
   })
   log.attempt("LOCALLY_COMPACT_HOMEOMORPHIC_CLOSED", () => {
-    sthm(@paths.locally_compact_homeomorphic_closed())
+    sthm(@paths.thm("LOCALLY_COMPACT_HOMEOMORPHIC_CLOSED"))
   })
   log.attempt("SIMPLY_CONNECTED_UNION", () => {
-    sthm(@paths.simply_connected_union())
+    sthm(@paths.thm("SIMPLY_CONNECTED_UNION"))
   })
-  log.attempt("dimension", () => sthm(@paths.dimension()))
-  log.attempt("DIMENSION_GE", () => sthm(@paths.dimension_ge()))
-  log.attempt("DIMENSION_LE_IMP_GE", () => sthm(@paths.dimension_le_imp_ge()))
+  log.attempt("dimension", () => sthm(@paths.thm("dimension")))
+  log.attempt("DIMENSION_GE", () => sthm(@paths.thm("DIMENSION_GE")))
+  log.attempt("DIMENSION_LE_IMP_GE", () => sthm(@paths.thm("DIMENSION_LE_IMP_GE")))
   log.attempt("HOMEOMORPHIC_DIMENSION", () => {
-    sthm(@paths.homeomorphic_dimension())
+    sthm(@paths.thm("HOMEOMORPHIC_DIMENSION"))
   })
-  log.attempt("DIMENSION_LE_EQ", () => sthm(@paths.dimension_le_eq()))
-  log.attempt("LOCALLY_DIMENSION_LE", () => sthm(@paths.locally_dimension_le()))
-  log.attempt("DIMENSION_LE_AFF_DIM", () => sthm(@paths.dimension_le_aff_dim()))
+  log.attempt("DIMENSION_LE_EQ", () => sthm(@paths.thm("DIMENSION_LE_EQ")))
+  log.attempt("LOCALLY_DIMENSION_LE", () => sthm(@paths.thm("LOCALLY_DIMENSION_LE")))
+  log.attempt("DIMENSION_LE_AFF_DIM", () => sthm(@paths.thm("DIMENSION_LE_AFF_DIM")))
   log.attempt("DIMENSION_DIMENSION_LE", () => {
-    sthm(@paths.dimension_dimension_le())
+    sthm(@paths.thm("DIMENSION_DIMENSION_LE"))
   })
   log.attempt("DIMENSION_TRANSLATION", () => {
-    sthm(@paths.dimension_translation())
+    sthm(@paths.thm("DIMENSION_TRANSLATION"))
   })
   log.attempt("DIMENSION_LINEAR_IMAGE", () => {
-    sthm(@paths.dimension_linear_image())
+    sthm(@paths.thm("DIMENSION_LINEAR_IMAGE"))
   })
   log.attempt("DIMENSION_LE_DIMINDEX", () => {
-    sthm(@paths.dimension_le_dimindex())
+    sthm(@paths.thm("DIMENSION_LE_DIMINDEX"))
   })
-  log.attempt("DIMENSION_LE_MINUS1", () => sthm(@paths.dimension_le_minus1()))
-  log.attempt("DIMENSION_EQ_MINUS1", () => sthm(@paths.dimension_eq_minus1()))
-  log.attempt("DIMENSION_POS_LE", () => sthm(@paths.dimension_pos_le()))
-  log.attempt("DIMENSION_EMPTY", () => sthm(@paths.dimension_empty()))
-  log.attempt("DIMENSION_SUBSET", () => sthm(@paths.dimension_subset()))
+  log.attempt("DIMENSION_LE_MINUS1", () => sthm(@paths.thm("DIMENSION_LE_MINUS1")))
+  log.attempt("DIMENSION_EQ_MINUS1", () => sthm(@paths.thm("DIMENSION_EQ_MINUS1")))
+  log.attempt("DIMENSION_POS_LE", () => sthm(@paths.thm("DIMENSION_POS_LE")))
+  log.attempt("DIMENSION_EMPTY", () => sthm(@paths.thm("DIMENSION_EMPTY")))
+  log.attempt("DIMENSION_SUBSET", () => sthm(@paths.thm("DIMENSION_SUBSET")))
   log.attempt("DIMENSION_LE_DISCRETE", () => {
-    sthm(@paths.dimension_le_discrete())
+    sthm(@paths.thm("DIMENSION_LE_DISCRETE"))
   })
   log.attempt("DIMENSION_EQ_ZERO_DISCRETE", () => {
-    sthm(@paths.dimension_eq_zero_discrete())
+    sthm(@paths.thm("DIMENSION_EQ_ZERO_DISCRETE"))
   })
   log.attempt("DIMENSION_EQ_DISCRETE", () => {
-    sthm(@paths.dimension_eq_discrete())
+    sthm(@paths.thm("DIMENSION_EQ_DISCRETE"))
   })
-  log.attempt("DIMENSION_LE_EQ_ALT", () => sthm(@paths.dimension_le_eq_alt()))
+  log.attempt("DIMENSION_LE_EQ_ALT", () => sthm(@paths.thm("DIMENSION_LE_EQ_ALT")))
   log.attempt("DIMENSION_LE_EQ_LOCAL", () => {
-    sthm(@paths.dimension_le_eq_local())
+    sthm(@paths.thm("DIMENSION_LE_EQ_LOCAL"))
   })
   log.attempt("DIMENSION_LE_EQ_GENERAL", () => {
-    sthm(@paths.dimension_le_eq_general())
+    sthm(@paths.thm("DIMENSION_LE_EQ_GENERAL"))
   })
   log.attempt("DIMENSION_LE_EQ_LOCALLY", () => {
-    sthm(@paths.dimension_le_eq_locally())
+    sthm(@paths.thm("DIMENSION_LE_EQ_LOCALLY"))
   })
   log.attempt("LOCALLY_OPEN_AND_DIMENSION_LE", () => {
-    sthm(@paths.locally_open_and_dimension_le())
+    sthm(@paths.thm("LOCALLY_OPEN_AND_DIMENSION_LE"))
   })
-  log.attempt("DIMENSION_EQ_ON_NBDS", () => sthm(@paths.dimension_eq_on_nbds()))
-  log.attempt("LOCALLY_DIMENSION_EQ", () => sthm(@paths.locally_dimension_eq()))
+  log.attempt("DIMENSION_EQ_ON_NBDS", () => sthm(@paths.thm("DIMENSION_EQ_ON_NBDS")))
+  log.attempt("LOCALLY_DIMENSION_EQ", () => sthm(@paths.thm("LOCALLY_DIMENSION_EQ")))
   log.attempt("DIMENSION_EQ_ON_OPEN_SUBSETS", () => {
-    sthm(@paths.dimension_eq_on_open_subsets())
+    sthm(@paths.thm("DIMENSION_EQ_ON_OPEN_SUBSETS"))
   })
   log.attempt("DIMENSION_EQ_LOCALLY_CLOPEN", () => {
-    sthm(@paths.dimension_eq_locally_clopen())
+    sthm(@paths.thm("DIMENSION_EQ_LOCALLY_CLOPEN"))
   })
   log.attempt("SMALL_INDUCTIVE_DIMENSION", () => {
-    sthm(@paths.small_inductive_dimension())
+    sthm(@paths.thm("SMALL_INDUCTIVE_DIMENSION"))
   })
   log.attempt("SMALL_IMP_DIMENSION_LE_0", () => {
-    sthm(@paths.small_imp_dimension_le_0())
+    sthm(@paths.thm("SMALL_IMP_DIMENSION_LE_0"))
   })
   log.attempt("COUNTABLE_IMP_DIMENSION_LE_0", () => {
-    sthm(@paths.countable_imp_dimension_le_0())
+    sthm(@paths.thm("COUNTABLE_IMP_DIMENSION_LE_0"))
   })
   log.attempt("FINITE_IMP_DIMENSION_LE_0", () => {
-    sthm(@paths.finite_imp_dimension_le_0())
+    sthm(@paths.thm("FINITE_IMP_DIMENSION_LE_0"))
   })
-  log.attempt("DIMENSION_SING", () => sthm(@paths.dimension_sing()))
+  log.attempt("DIMENSION_SING", () => sthm(@paths.thm("DIMENSION_SING")))
   log.attempt("CONNECTED_DIMENSION_EQ_SING", () => {
-    sthm(@paths.connected_dimension_eq_sing())
+    sthm(@paths.thm("CONNECTED_DIMENSION_EQ_SING"))
   })
   log.attempt("DIMENSION_SUBSET_EXISTS", () => {
-    sthm(@paths.dimension_subset_exists())
+    sthm(@paths.thm("DIMENSION_SUBSET_EXISTS"))
   })
   log.attempt("DIMENSION_UNION_LE_BASIC", () => {
-    sthm(@paths.dimension_union_le_basic())
+    sthm(@paths.thm("DIMENSION_UNION_LE_BASIC"))
   })
   log.attempt("DIMENSION_ZERO_REDUCTION_THEOREM", () => {
-    sthm(@paths.dimension_zero_reduction_theorem())
+    sthm(@paths.thm("DIMENSION_ZERO_REDUCTION_THEOREM"))
   })
   log.attempt("DIMENSION_ZERO_REDUCTION_THEOREM_2", () => {
-    sthm(@paths.dimension_zero_reduction_theorem_2())
+    sthm(@paths.thm("DIMENSION_ZERO_REDUCTION_THEOREM_2"))
   })
   log.attempt("DIMENSION_ZERO_SEPARATION_THEOREM", () => {
-    sthm(@paths.dimension_zero_separation_theorem())
+    sthm(@paths.thm("DIMENSION_ZERO_SEPARATION_THEOREM"))
   })
   log.attempt("DIMENSION_LE_CLOSED_IN_UNIONS", () => {
-    sthm(@paths.dimension_le_closed_in_unions())
+    sthm(@paths.thm("DIMENSION_LE_CLOSED_IN_UNIONS"))
   })
   log.attempt("DIMENSION_DECOMPOSITION", () => {
-    sthm(@paths.dimension_decomposition())
+    sthm(@paths.thm("DIMENSION_DECOMPOSITION"))
   })
   log.attempt("DIMENSION_LE_UNIONS_RELATIVE", () => {
-    sthm(@paths.dimension_le_unions_relative())
+    sthm(@paths.thm("DIMENSION_LE_UNIONS_RELATIVE"))
   })
-  log.attempt("DIMENSION_LE_UNIONS", () => sthm(@paths.dimension_le_unions()))
+  log.attempt("DIMENSION_LE_UNIONS", () => sthm(@paths.thm("DIMENSION_LE_UNIONS")))
   log.attempt("DIMENSION_LE_UNION_RELATIVE", () => {
-    sthm(@paths.dimension_le_union_relative())
+    sthm(@paths.thm("DIMENSION_LE_UNION_RELATIVE"))
   })
-  log.attempt("DIMENSION_LE_UNION", () => sthm(@paths.dimension_le_union()))
+  log.attempt("DIMENSION_LE_UNION", () => sthm(@paths.thm("DIMENSION_LE_UNION")))
   log.attempt("DIMENSION_LE_UNION_RELATIVE_GEN", () => {
-    sthm(@paths.dimension_le_union_relative_gen())
+    sthm(@paths.thm("DIMENSION_LE_UNION_RELATIVE_GEN"))
   })
   log.attempt("DIMENSION_LE_UNION_GEN", () => {
-    sthm(@paths.dimension_le_union_gen())
+    sthm(@paths.thm("DIMENSION_LE_UNION_GEN"))
   })
   log.attempt("DIMENSION_LE_UNION_CLOSED_IN", () => {
-    sthm(@paths.dimension_le_union_closed_in())
+    sthm(@paths.thm("DIMENSION_LE_UNION_CLOSED_IN"))
   })
   log.attempt("DIMENSION_LE_UNIONS_ZERODIMENSIONAL", () => {
-    sthm(@paths.dimension_le_unions_zerodimensional())
+    sthm(@paths.thm("DIMENSION_LE_UNIONS_ZERODIMENSIONAL"))
   })
   log.attempt("DIMENSION_LE_UNIONS_ZERODIMENSIONAL_EQ", () => {
-    sthm(@paths.dimension_le_unions_zerodimensional_eq())
+    sthm(@paths.thm("DIMENSION_LE_UNIONS_ZERODIMENSIONAL_EQ"))
   })
-  log.attempt("DIMENSION_INSERT", () => sthm(@paths.dimension_insert()))
-  log.attempt("DIMENSION_DELETE", () => sthm(@paths.dimension_delete()))
-  log.attempt("DIMENSION_LE_EQ_GEN", () => sthm(@paths.dimension_le_eq_gen()))
-  log.attempt("DIMENSION_PCROSS_LE", () => sthm(@paths.dimension_pcross_le()))
+  log.attempt("DIMENSION_INSERT", () => sthm(@paths.thm("DIMENSION_INSERT")))
+  log.attempt("DIMENSION_DELETE", () => sthm(@paths.thm("DIMENSION_DELETE")))
+  log.attempt("DIMENSION_LE_EQ_GEN", () => sthm(@paths.thm("DIMENSION_LE_EQ_GEN")))
+  log.attempt("DIMENSION_PCROSS_LE", () => sthm(@paths.thm("DIMENSION_PCROSS_LE")))
   log.attempt("DIMENSION_PCROSS_EQ_0", () => {
-    sthm(@paths.dimension_pcross_eq_0())
+    sthm(@paths.thm("DIMENSION_PCROSS_EQ_0"))
   })
   log.attempt("DIMENSION_SEPARATION_THEOREM", () => {
-    sthm(@paths.dimension_separation_theorem())
+    sthm(@paths.thm("DIMENSION_SEPARATION_THEOREM"))
   })
   log.attempt("LARGE_INDUCTIVE_DIMENSION", () => {
-    sthm(@paths.large_inductive_dimension())
+    sthm(@paths.thm("LARGE_INDUCTIVE_DIMENSION"))
   })
   log.attempt("TINY_INDUCTIVE_DIMENSION", () => {
-    sthm(@paths.tiny_inductive_dimension())
+    sthm(@paths.thm("TINY_INDUCTIVE_DIMENSION"))
   })
   log.attempt("DIMENSION_LE_RATIONAL_COORDINATES", () => {
-    sthm(@paths.dimension_le_rational_coordinates())
+    sthm(@paths.thm("DIMENSION_LE_RATIONAL_COORDINATES"))
   })
   log.attempt("DIMENSION_EXACTLY_RATIONAL_COORDINATES", () => {
-    sthm(@paths.dimension_exactly_rational_coordinates())
+    sthm(@paths.thm("DIMENSION_EXACTLY_RATIONAL_COORDINATES"))
   })
-  log.attempt("covering_space", () => sthm(@paths.covering_space()))
+  log.attempt("covering_space", () => sthm(@paths.thm("covering_space")))
   log.attempt("COVERING_SPACE_IMP_CONTINUOUS", () => {
-    sthm(@paths.covering_space_imp_continuous())
+    sthm(@paths.thm("COVERING_SPACE_IMP_CONTINUOUS"))
   })
   log.attempt("COVERING_SPACE_IMP_SURJECTIVE", () => {
-    sthm(@paths.covering_space_imp_surjective())
+    sthm(@paths.thm("COVERING_SPACE_IMP_SURJECTIVE"))
   })
   log.attempt("HOMEOMORPHISM_IMP_COVERING_SPACE", () => {
-    sthm(@paths.homeomorphism_imp_covering_space())
+    sthm(@paths.thm("HOMEOMORPHISM_IMP_COVERING_SPACE"))
   })
   log.attempt("COVERING_SPACE_LOCAL_HOMEOMORPHISM", () => {
-    sthm(@paths.covering_space_local_homeomorphism())
+    sthm(@paths.thm("COVERING_SPACE_LOCAL_HOMEOMORPHISM"))
   })
   log.attempt("COVERING_SPACE_LOCAL_HOMEOMORPHISM_ALT", () => {
-    sthm(@paths.covering_space_local_homeomorphism_alt())
+    sthm(@paths.thm("COVERING_SPACE_LOCAL_HOMEOMORPHISM_ALT"))
   })
   log.attempt("COVERING_SPACE_OPEN_MAP", () => {
-    sthm(@paths.covering_space_open_map())
+    sthm(@paths.thm("COVERING_SPACE_OPEN_MAP"))
   })
   log.attempt("COVERING_SPACE_QUOTIENT_MAP", () => {
-    sthm(@paths.covering_space_quotient_map())
+    sthm(@paths.thm("COVERING_SPACE_QUOTIENT_MAP"))
   })
   log.attempt("COVERING_SPACE_LOCALIZED_HOMEOMORPHISM", () => {
-    sthm(@paths.covering_space_localized_homeomorphism())
+    sthm(@paths.thm("COVERING_SPACE_LOCALIZED_HOMEOMORPHISM"))
   })
   log.attempt("COVERING_SPACE_LOCALIZED_HOMEOMORPHISM_ALT", () => {
-    sthm(@paths.covering_space_localized_homeomorphism_alt())
+    sthm(@paths.thm("COVERING_SPACE_LOCALIZED_HOMEOMORPHISM_ALT"))
   })
   log.attempt("COVERING_SPACE_LOCALLY_HOMEOMORPHIC", () => {
-    sthm(@paths.covering_space_locally_homeomorphic())
+    sthm(@paths.thm("COVERING_SPACE_LOCALLY_HOMEOMORPHIC"))
   })
   log.attempt("COVERING_SPACE_LOCALLY_HOMEOMORPHIC_EQ", () => {
-    sthm(@paths.covering_space_locally_homeomorphic_eq())
+    sthm(@paths.thm("COVERING_SPACE_LOCALLY_HOMEOMORPHIC_EQ"))
   })
   log.attempt("COVERING_SPACE_LOCALLY", () => {
-    sthm(@paths.covering_space_locally())
+    sthm(@paths.thm("COVERING_SPACE_LOCALLY"))
   })
   log.attempt("COVERING_SPACE_LOCALLY_EQ", () => {
-    sthm(@paths.covering_space_locally_eq())
+    sthm(@paths.thm("COVERING_SPACE_LOCALLY_EQ"))
   })
   log.attempt("COVERING_SPACE_LOCALLY_COMPACT_EQ", () => {
-    sthm(@paths.covering_space_locally_compact_eq())
+    sthm(@paths.thm("COVERING_SPACE_LOCALLY_COMPACT_EQ"))
   })
   log.attempt("COVERING_SPACE_LOCALLY_CONNECTED_EQ", () => {
-    sthm(@paths.covering_space_locally_connected_eq())
+    sthm(@paths.thm("COVERING_SPACE_LOCALLY_CONNECTED_EQ"))
   })
   log.attempt("COVERING_SPACE_LOCALLY_PATH_CONNECTED_EQ", () => {
-    sthm(@paths.covering_space_locally_path_connected_eq())
+    sthm(@paths.thm("COVERING_SPACE_LOCALLY_PATH_CONNECTED_EQ"))
   })
   log.attempt("COVERING_SPACE_LOCALLY_COMPACT", () => {
-    sthm(@paths.covering_space_locally_compact())
+    sthm(@paths.thm("COVERING_SPACE_LOCALLY_COMPACT"))
   })
   log.attempt("COVERING_SPACE_LOCALLY_CONNECTED", () => {
-    sthm(@paths.covering_space_locally_connected())
+    sthm(@paths.thm("COVERING_SPACE_LOCALLY_CONNECTED"))
   })
   log.attempt("COVERING_SPACE_LOCALLY_PATH_CONNECTED", () => {
-    sthm(@paths.covering_space_locally_path_connected())
+    sthm(@paths.thm("COVERING_SPACE_LOCALLY_PATH_CONNECTED"))
   })
   log.attempt("COVERING_SPACE_LIFT_UNIQUE_GEN", () => {
-    sthm(@paths.covering_space_lift_unique_gen())
+    sthm(@paths.thm("COVERING_SPACE_LIFT_UNIQUE_GEN"))
   })
   log.attempt("COVERING_SPACE_LIFT_UNIQUE", () => {
-    sthm(@paths.covering_space_lift_unique())
+    sthm(@paths.thm("COVERING_SPACE_LIFT_UNIQUE"))
   })
   log.attempt("COVERING_SPACE_LIFT_UNIQUE_IDENTITY", () => {
-    sthm(@paths.covering_space_lift_unique_identity())
+    sthm(@paths.thm("COVERING_SPACE_LIFT_UNIQUE_IDENTITY"))
   })
   log.attempt("COVERING_SPACE_LIFT_HOMOTOPY", () => {
-    sthm(@paths.covering_space_lift_homotopy())
+    sthm(@paths.thm("COVERING_SPACE_LIFT_HOMOTOPY"))
   })
   log.attempt("COVERING_SPACE_LIFT_HOMOTOPIC_FUNCTION", () => {
-    sthm(@paths.covering_space_lift_homotopic_function())
+    sthm(@paths.thm("COVERING_SPACE_LIFT_HOMOTOPIC_FUNCTION"))
   })
   log.attempt("COVERING_SPACE_LIFT_INESSENTIAL_FUNCTION", () => {
-    sthm(@paths.covering_space_lift_inessential_function())
+    sthm(@paths.thm("COVERING_SPACE_LIFT_INESSENTIAL_FUNCTION"))
   })
   log.attempt("COVERING_SPACE_LIFT_HOMOTOPY_ALT", () => {
-    sthm(@paths.covering_space_lift_homotopy_alt())
+    sthm(@paths.thm("COVERING_SPACE_LIFT_HOMOTOPY_ALT"))
   })
   log.attempt("COVERING_SPACE_LIFT_PATH_STRONG", () => {
-    sthm(@paths.covering_space_lift_path_strong())
+    sthm(@paths.thm("COVERING_SPACE_LIFT_PATH_STRONG"))
   })
   log.attempt("COVERING_SPACE_LIFT_PATH", () => {
-    sthm(@paths.covering_space_lift_path())
+    sthm(@paths.thm("COVERING_SPACE_LIFT_PATH"))
   })
   log.attempt("COVERING_SPACE_LIFT_HOMOTOPIC_PATHS", () => {
-    sthm(@paths.covering_space_lift_homotopic_paths())
+    sthm(@paths.thm("COVERING_SPACE_LIFT_HOMOTOPIC_PATHS"))
   })
   log.attempt("COVERING_SPACE_MONODROMY", () => {
-    sthm(@paths.covering_space_monodromy())
+    sthm(@paths.thm("COVERING_SPACE_MONODROMY"))
   })
   log.attempt("COVERING_SPACE_LIFT_HOMOTOPIC_PATH", () => {
-    sthm(@paths.covering_space_lift_homotopic_path())
+    sthm(@paths.thm("COVERING_SPACE_LIFT_HOMOTOPIC_PATH"))
   })
   log.attempt("COVERING_SPACE_INESSENTIAL_LOOP_LIFT_IS_LOOP", () => {
-    sthm(@paths.covering_space_inessential_loop_lift_is_loop())
+    sthm(@paths.thm("COVERING_SPACE_INESSENTIAL_LOOP_LIFT_IS_LOOP"))
   })
   log.attempt("COVERING_SPACE_SIMPLY_CONNECTED_LOOP_LIFT_IS_LOOP", () => {
-    sthm(@paths.covering_space_simply_connected_loop_lift_is_loop())
+    sthm(@paths.thm("COVERING_SPACE_SIMPLY_CONNECTED_LOOP_LIFT_IS_LOOP"))
   })
   log.attempt("COVERING_SPACE_HOMOTOPIC_PATHS_CANCEL", () => {
-    sthm(@paths.covering_space_homotopic_paths_cancel())
+    sthm(@paths.thm("COVERING_SPACE_HOMOTOPIC_PATHS_CANCEL"))
   })
   log.attempt("COVERING_SPACE_HOMOTOPIC_PATHS_CANCEL_EQ", () => {
-    sthm(@paths.covering_space_homotopic_paths_cancel_eq())
+    sthm(@paths.thm("COVERING_SPACE_HOMOTOPIC_PATHS_CANCEL_EQ"))
   })
   log.attempt("COVERING_SPACE_LIFT_GENERAL", () => {
-    sthm(@paths.covering_space_lift_general())
+    sthm(@paths.thm("COVERING_SPACE_LIFT_GENERAL"))
   })
   log.attempt("COVERING_SPACE_LIFT_STRONGER", () => {
-    sthm(@paths.covering_space_lift_stronger())
+    sthm(@paths.thm("COVERING_SPACE_LIFT_STRONGER"))
   })
   log.attempt("COVERING_SPACE_LIFT_STRONG", () => {
-    sthm(@paths.covering_space_lift_strong())
+    sthm(@paths.thm("COVERING_SPACE_LIFT_STRONG"))
   })
-  log.attempt("COVERING_SPACE_LIFT", () => sthm(@paths.covering_space_lift()))
+  log.attempt("COVERING_SPACE_LIFT", () => sthm(@paths.thm("COVERING_SPACE_LIFT")))
   log.attempt("CARD_EQ_COVERING_MAP_FIBRES", () => {
-    sthm(@paths.card_eq_covering_map_fibres())
+    sthm(@paths.thm("CARD_EQ_COVERING_MAP_FIBRES"))
   })
   log.attempt("COVERING_SPACE_INJECTIVE", () => {
-    sthm(@paths.covering_space_injective())
+    sthm(@paths.thm("COVERING_SPACE_INJECTIVE"))
   })
   log.attempt("COVERING_SPACE_HOMEOMORPHISM", () => {
-    sthm(@paths.covering_space_homeomorphism())
+    sthm(@paths.thm("COVERING_SPACE_HOMEOMORPHISM"))
   })
   log.attempt("COVERING_SPACE_FIBRE_NO_LIMPT", () => {
-    sthm(@paths.covering_space_fibre_no_limpt())
+    sthm(@paths.thm("COVERING_SPACE_FIBRE_NO_LIMPT"))
   })
   log.attempt("COVERING_SPACE_COUNTABLE_SHEETS", () => {
-    sthm(@paths.covering_space_countable_sheets())
+    sthm(@paths.thm("COVERING_SPACE_COUNTABLE_SHEETS"))
   })
   log.attempt("COVERING_SPACE_FINITE_EQ_COMPACT_FIBRE", () => {
-    sthm(@paths.covering_space_finite_eq_compact_fibre())
+    sthm(@paths.thm("COVERING_SPACE_FINITE_EQ_COMPACT_FIBRE"))
   })
   log.attempt("COVERING_SPACE_CLOSED_MAP", () => {
-    sthm(@paths.covering_space_closed_map())
+    sthm(@paths.thm("COVERING_SPACE_CLOSED_MAP"))
   })
   log.attempt("COVERING_SPACE_FINITE_SHEETS_EQ_CLOSED_MAP_STRONG", () => {
-    sthm(@paths.covering_space_finite_sheets_eq_closed_map_strong())
+    sthm(@paths.thm("COVERING_SPACE_FINITE_SHEETS_EQ_CLOSED_MAP_STRONG"))
   })
   log.attempt("COVERING_SPACE_FINITE_SHEETS_EQ_CLOSED_MAP", () => {
-    sthm(@paths.covering_space_finite_sheets_eq_closed_map())
+    sthm(@paths.thm("COVERING_SPACE_FINITE_SHEETS_EQ_CLOSED_MAP"))
   })
   log.attempt("COVERING_SPACE_FINITE_SHEETS_EQ_PROPER_MAP", () => {
-    sthm(@paths.covering_space_finite_sheets_eq_proper_map())
+    sthm(@paths.thm("COVERING_SPACE_FINITE_SHEETS_EQ_PROPER_MAP"))
   })
   log.attempt("COVERING_SPACE_FINITE_SHEETS", () => {
-    sthm(@paths.covering_space_finite_sheets())
+    sthm(@paths.thm("COVERING_SPACE_FINITE_SHEETS"))
   })
   log.attempt("COVERING_SPACE_COMPACT", () => {
-    sthm(@paths.covering_space_compact())
+    sthm(@paths.thm("COVERING_SPACE_COMPACT"))
   })
   log.attempt("PROPER_LOCAL_HOMEOMORPHISM_IMP_COVERING_MAP", () => {
-    sthm(@paths.proper_local_homeomorphism_imp_covering_map())
+    sthm(@paths.thm("PROPER_LOCAL_HOMEOMORPHISM_IMP_COVERING_MAP"))
   })
   log.attempt("CLOSED_LOCAL_HOMEOMORPHISM_IMP_COVERING_MAP", () => {
-    sthm(@paths.closed_local_homeomorphism_imp_covering_map())
+    sthm(@paths.thm("CLOSED_LOCAL_HOMEOMORPHISM_IMP_COVERING_MAP"))
   })
   log.attempt("PROPER_LOCAL_HOMEOMORPHISM_GLOBAL", () => {
-    sthm(@paths.proper_local_homeomorphism_global())
+    sthm(@paths.thm("PROPER_LOCAL_HOMEOMORPHISM_GLOBAL"))
   })
   log.attempt("CLOSED_LOCAL_HOMEOMORPHISM_GLOBAL", () => {
-    sthm(@paths.closed_local_homeomorphism_global())
+    sthm(@paths.thm("CLOSED_LOCAL_HOMEOMORPHISM_GLOBAL"))
   })
   log.attempt("PROPER_LOCALLY_INJECTIVE_OPEN_IMP_COVERING_MAP", () => {
-    sthm(@paths.proper_locally_injective_open_imp_covering_map())
+    sthm(@paths.thm("PROPER_LOCALLY_INJECTIVE_OPEN_IMP_COVERING_MAP"))
   })
   log.attempt("PROPER_LOCALLY_INJECTIVE_OPEN_IMP_COVERING_MAP_GEN", () => {
-    sthm(@paths.proper_locally_injective_open_imp_covering_map_gen())
+    sthm(@paths.thm("PROPER_LOCALLY_INJECTIVE_OPEN_IMP_COVERING_MAP_GEN"))
   })
   log.attempt("PROPER_LOCALLY_INJECTIVE_OPEN_IMP_HOMEOMORPHISM", () => {
-    sthm(@paths.proper_locally_injective_open_imp_homeomorphism())
+    sthm(@paths.thm("PROPER_LOCALLY_INJECTIVE_OPEN_IMP_HOMEOMORPHISM"))
   })
   log.attempt("PROPER_LOCALLY_INJECTIVE_OPEN_IMP_HOMEOMORPHISM_GEN", () => {
-    sthm(@paths.proper_locally_injective_open_imp_homeomorphism_gen())
+    sthm(@paths.thm("PROPER_LOCALLY_INJECTIVE_OPEN_IMP_HOMEOMORPHISM_GEN"))
   })
   log.attempt("UNIVERSAL_COVERING_SPACE", () => {
-    sthm(@paths.universal_covering_space())
+    sthm(@paths.thm("UNIVERSAL_COVERING_SPACE"))
   })
   log.attempt("CARD_EQ_FUNDAMENTAL_GROUP_COVERING_SPACE_ALT", () => {
-    sthm(@paths.card_eq_fundamental_group_covering_space_alt())
+    sthm(@paths.thm("CARD_EQ_FUNDAMENTAL_GROUP_COVERING_SPACE_ALT"))
   })
   log.attempt("CARD_EQ_FUNDAMENTAL_GROUP_COVERING_SPACE", () => {
-    sthm(@paths.card_eq_fundamental_group_covering_space())
+    sthm(@paths.thm("CARD_EQ_FUNDAMENTAL_GROUP_COVERING_SPACE"))
   })
   log.attempt("COVERING_SPACE_SELF_FINITE_FUNDAMENTAL_GROUP", () => {
-    sthm(@paths.covering_space_self_finite_fundamental_group())
+    sthm(@paths.thm("COVERING_SPACE_SELF_FINITE_FUNDAMENTAL_GROUP"))
   })
   log.attempt("HOMEOMORPHIC_SUBSPACE_EUCLIDEAN_SPACE", () => {
-    sthm(@paths.homeomorphic_subspace_euclidean_space())
+    sthm(@paths.thm("HOMEOMORPHIC_SUBSPACE_EUCLIDEAN_SPACE"))
   })
   log.attempt("HOMEOMORPHIC_SUBSPACE_EUCLIDEAN_SPACE_DIM", () => {
-    sthm(@paths.homeomorphic_subspace_euclidean_space_dim())
+    sthm(@paths.thm("HOMEOMORPHIC_SUBSPACE_EUCLIDEAN_SPACE_DIM"))
   })
   log.attempt("HOMEOMORPHIC_SUBSPACES_EQ", () => {
-    sthm(@paths.homeomorphic_subspaces_eq())
+    sthm(@paths.thm("HOMEOMORPHIC_SUBSPACES_EQ"))
   })
   log.attempt("HOMEOMORPHIC_AFFINE_EUCLIDEAN_SPACE", () => {
-    sthm(@paths.homeomorphic_affine_euclidean_space())
+    sthm(@paths.thm("HOMEOMORPHIC_AFFINE_EUCLIDEAN_SPACE"))
   })
   log.attempt("HOMEOMORPHIC_AFFINE_SETS_EQ", () => {
-    sthm(@paths.homeomorphic_affine_sets_eq())
+    sthm(@paths.thm("HOMEOMORPHIC_AFFINE_SETS_EQ"))
   })
   log.attempt("INVARIANCE_OF_DOMAIN_SUBSPACES", () => {
-    sthm(@paths.invariance_of_domain_subspaces())
+    sthm(@paths.thm("INVARIANCE_OF_DOMAIN_SUBSPACES"))
   })
-  log.attempt("INVARIANCE_OF_DOMAIN", () => sthm(@paths.invariance_of_domain()))
+  log.attempt("INVARIANCE_OF_DOMAIN", () => sthm(@paths.thm("INVARIANCE_OF_DOMAIN")))
   log.attempt("INVARIANCE_OF_DIMENSION_SUBSPACES", () => {
-    sthm(@paths.invariance_of_dimension_subspaces())
+    sthm(@paths.thm("INVARIANCE_OF_DIMENSION_SUBSPACES"))
   })
   log.attempt("INVARIANCE_OF_DOMAIN_AFFINE_SETS", () => {
-    sthm(@paths.invariance_of_domain_affine_sets())
+    sthm(@paths.thm("INVARIANCE_OF_DOMAIN_AFFINE_SETS"))
   })
   log.attempt("INVARIANCE_OF_DIMENSION_AFFINE_SETS", () => {
-    sthm(@paths.invariance_of_dimension_affine_sets())
+    sthm(@paths.thm("INVARIANCE_OF_DIMENSION_AFFINE_SETS"))
   })
   log.attempt("INVARIANCE_OF_DIMENSION", () => {
-    sthm(@paths.invariance_of_dimension())
+    sthm(@paths.thm("INVARIANCE_OF_DIMENSION"))
   })
   log.attempt("CONTINUOUS_INJECTIVE_IMAGE_SUBSPACE_DIM_LE", () => {
-    sthm(@paths.continuous_injective_image_subspace_dim_le())
+    sthm(@paths.thm("CONTINUOUS_INJECTIVE_IMAGE_SUBSPACE_DIM_LE"))
   })
   log.attempt("INVARIANCE_OF_DIMENSION_CONVEX_DOMAIN", () => {
-    sthm(@paths.invariance_of_dimension_convex_domain())
+    sthm(@paths.thm("INVARIANCE_OF_DIMENSION_CONVEX_DOMAIN"))
   })
   log.attempt("HOMEOMORPHIC_CONVEX_SETS", () => {
-    sthm(@paths.homeomorphic_convex_sets())
+    sthm(@paths.thm("HOMEOMORPHIC_CONVEX_SETS"))
   })
   log.attempt("HOMEOMORPHIC_CONVEX_COMPACT_SETS_EQ", () => {
-    sthm(@paths.homeomorphic_convex_compact_sets_eq())
+    sthm(@paths.thm("HOMEOMORPHIC_CONVEX_COMPACT_SETS_EQ"))
   })
   log.attempt("INVARIANCE_OF_DOMAIN_GEN", () => {
-    sthm(@paths.invariance_of_domain_gen())
+    sthm(@paths.thm("INVARIANCE_OF_DOMAIN_GEN"))
   })
   log.attempt("INJECTIVE_INTO_1D_IMP_OPEN_MAP_UNIV", () => {
-    sthm(@paths.injective_into_1d_imp_open_map_univ())
+    sthm(@paths.thm("INJECTIVE_INTO_1D_IMP_OPEN_MAP_UNIV"))
   })
   log.attempt("CONTINUOUS_ON_INVERSE_OPEN", () => {
-    sthm(@paths.continuous_on_inverse_open())
+    sthm(@paths.thm("CONTINUOUS_ON_INVERSE_OPEN"))
   })
   log.attempt("CONTINUOUS_ON_INVERSE_INTO_1D", () => {
-    sthm(@paths.continuous_on_inverse_into_1d())
+    sthm(@paths.thm("CONTINUOUS_ON_INVERSE_INTO_1D"))
   })
   log.attempt("INVARIANCE_OF_DOMAIN_HOMEOMORPHISM", () => {
-    sthm(@paths.invariance_of_domain_homeomorphism())
+    sthm(@paths.thm("INVARIANCE_OF_DOMAIN_HOMEOMORPHISM"))
   })
   log.attempt("INVARIANCE_OF_DOMAIN_HOMEOMORPHIC", () => {
-    sthm(@paths.invariance_of_domain_homeomorphic())
+    sthm(@paths.thm("INVARIANCE_OF_DOMAIN_HOMEOMORPHIC"))
   })
   log.attempt("HOMEOMORPHIC_INTERVALS_EQ", () => {
-    sthm(@paths.homeomorphic_intervals_eq())
+    sthm(@paths.thm("HOMEOMORPHIC_INTERVALS_EQ"))
   })
   log.attempt("CONTINUOUS_IMAGE_SUBSET_INTERIOR", () => {
-    sthm(@paths.continuous_image_subset_interior())
+    sthm(@paths.thm("CONTINUOUS_IMAGE_SUBSET_INTERIOR"))
   })
   log.attempt("HOMEOMORPHIC_INTERIORS_SAME_DIMENSION", () => {
-    sthm(@paths.homeomorphic_interiors_same_dimension())
+    sthm(@paths.thm("HOMEOMORPHIC_INTERIORS_SAME_DIMENSION"))
   })
   log.attempt("HOMEOMORPHIC_INTERIORS", () => {
-    sthm(@paths.homeomorphic_interiors())
+    sthm(@paths.thm("HOMEOMORPHIC_INTERIORS"))
   })
   log.attempt("HOMEOMORPHIC_FRONTIERS_SAME_DIMENSION", () => {
-    sthm(@paths.homeomorphic_frontiers_same_dimension())
+    sthm(@paths.thm("HOMEOMORPHIC_FRONTIERS_SAME_DIMENSION"))
   })
   log.attempt("HOMEOMORPHIC_FRONTIERS", () => {
-    sthm(@paths.homeomorphic_frontiers())
+    sthm(@paths.thm("HOMEOMORPHIC_FRONTIERS"))
   })
   log.attempt("CONTINUOUS_IMAGE_SUBSET_RELATIVE_INTERIOR", () => {
-    sthm(@paths.continuous_image_subset_relative_interior())
+    sthm(@paths.thm("CONTINUOUS_IMAGE_SUBSET_RELATIVE_INTERIOR"))
   })
   log.attempt("HOMEOMORPHIC_RELATIVE_INTERIORS_SAME_DIMENSION", () => {
-    sthm(@paths.homeomorphic_relative_interiors_same_dimension())
+    sthm(@paths.thm("HOMEOMORPHIC_RELATIVE_INTERIORS_SAME_DIMENSION"))
   })
   log.attempt("HOMEOMORPHIC_RELATIVE_INTERIORS", () => {
-    sthm(@paths.homeomorphic_relative_interiors())
+    sthm(@paths.thm("HOMEOMORPHIC_RELATIVE_INTERIORS"))
   })
   log.attempt("HOMEOMORPHIC_RELATIVE_BOUNDARIES_SAME_DIMENSION", () => {
-    sthm(@paths.homeomorphic_relative_boundaries_same_dimension())
+    sthm(@paths.thm("HOMEOMORPHIC_RELATIVE_BOUNDARIES_SAME_DIMENSION"))
   })
   log.attempt("HOMEOMORPHIC_RELATIVE_BOUNDARIES", () => {
-    sthm(@paths.homeomorphic_relative_boundaries())
+    sthm(@paths.thm("HOMEOMORPHIC_RELATIVE_BOUNDARIES"))
   })
   log.attempt("UNIFORMLY_CONTINUOUS_HOMEOMORPHISM_UNIV_TRIVIAL", () => {
-    sthm(@paths.uniformly_continuous_homeomorphism_univ_trivial())
+    sthm(@paths.thm("UNIFORMLY_CONTINUOUS_HOMEOMORPHISM_UNIV_TRIVIAL"))
   })
   log.attempt("INVARIANCE_OF_DOMAIN_SPHERE_AFFINE_SET_GEN", () => {
-    sthm(@paths.invariance_of_domain_sphere_affine_set_gen())
+    sthm(@paths.thm("INVARIANCE_OF_DOMAIN_SPHERE_AFFINE_SET_GEN"))
   })
   log.attempt("INVARIANCE_OF_DOMAIN_SPHERE_AFFINE_SET", () => {
-    sthm(@paths.invariance_of_domain_sphere_affine_set())
+    sthm(@paths.thm("INVARIANCE_OF_DOMAIN_SPHERE_AFFINE_SET"))
   })
   log.attempt("NO_EMBEDDING_SPHERE_LOWDIM", () => {
-    sthm(@paths.no_embedding_sphere_lowdim())
+    sthm(@paths.thm("NO_EMBEDDING_SPHERE_LOWDIM"))
   })
   log.attempt("EMPTY_INTERIOR_LOWDIM_GEN", () => {
-    sthm(@paths.empty_interior_lowdim_gen())
+    sthm(@paths.thm("EMPTY_INTERIOR_LOWDIM_GEN"))
   })
   log.attempt("EMPTY_INTERIOR_LOWDIM_GEN_LE", () => {
-    sthm(@paths.empty_interior_lowdim_gen_le())
+    sthm(@paths.thm("EMPTY_INTERIOR_LOWDIM_GEN_LE"))
   })
   log.attempt("HOMEOMORPHIC_HYPERPLANES_EQ", () => {
-    sthm(@paths.homeomorphic_hyperplanes_eq())
+    sthm(@paths.thm("HOMEOMORPHIC_HYPERPLANES_EQ"))
   })
   log.attempt("HOMEOMORPHIC_UNIV_UNIV", () => {
-    sthm(@paths.homeomorphic_univ_univ())
+    sthm(@paths.thm("HOMEOMORPHIC_UNIV_UNIV"))
   })
   log.attempt("HOMEOMORPHIC_CBALLS_EQ", () => {
-    sthm(@paths.homeomorphic_cballs_eq())
+    sthm(@paths.thm("HOMEOMORPHIC_CBALLS_EQ"))
   })
   log.attempt("HOMEOMORPHIC_BALLS_EQ", () => {
-    sthm(@paths.homeomorphic_balls_eq())
+    sthm(@paths.thm("HOMEOMORPHIC_BALLS_EQ"))
   })
   log.attempt("CARD_EQ_COMPONENTS_COMPLEMENTS", () => {
-    sthm(@paths.card_eq_components_complements())
+    sthm(@paths.thm("CARD_EQ_COMPONENTS_COMPLEMENTS"))
   })
   log.attempt("JORDAN_CURVE_THEOREM_GEN", () => {
-    sthm(@paths.jordan_curve_theorem_gen())
+    sthm(@paths.thm("JORDAN_CURVE_THEOREM_GEN"))
   })
   log.attempt("JORDAN_INSIDE_OUTSIDE_GEN", () => {
-    sthm(@paths.jordan_inside_outside_gen())
+    sthm(@paths.thm("JORDAN_INSIDE_OUTSIDE_GEN"))
   })
   log.attempt("JORDAN_BROUWER_FRONTIER", () => {
-    sthm(@paths.jordan_brouwer_frontier())
+    sthm(@paths.thm("JORDAN_BROUWER_FRONTIER"))
   })
   log.attempt("JORDAN_BROUWER_NONSEPARATION", () => {
-    sthm(@paths.jordan_brouwer_nonseparation())
+    sthm(@paths.thm("JORDAN_BROUWER_NONSEPARATION"))
   })
   log.attempt("JORDAN_BROUWER_SEPARATION", () => {
-    sthm(@paths.jordan_brouwer_separation())
+    sthm(@paths.thm("JORDAN_BROUWER_SEPARATION"))
   })
-  log.attempt("JORDAN_CURVE_THEOREM", () => sthm(@paths.jordan_curve_theorem()))
-  log.attempt("JORDAN_DISCONNECTED", () => sthm(@paths.jordan_disconnected()))
+  log.attempt("JORDAN_CURVE_THEOREM", () => sthm(@paths.thm("JORDAN_CURVE_THEOREM")))
+  log.attempt("JORDAN_DISCONNECTED", () => sthm(@paths.thm("JORDAN_DISCONNECTED")))
   log.attempt("JORDAN_INSIDE_OUTSIDE", () => {
-    sthm(@paths.jordan_inside_outside())
+    sthm(@paths.thm("JORDAN_INSIDE_OUTSIDE"))
   })
-  log.attempt("JORDAN_COMPONENTS", () => sthm(@paths.jordan_components()))
+  log.attempt("JORDAN_COMPONENTS", () => sthm(@paths.thm("JORDAN_COMPONENTS")))
   log.attempt("HOMEOMORPHIC_SEPARATION_SPHERE_CARD_EQ", () => {
-    sthm(@paths.homeomorphic_separation_sphere_card_eq())
+    sthm(@paths.thm("HOMEOMORPHIC_SEPARATION_SPHERE_CARD_EQ"))
   })
   log.attempt("HOMEOMORPHIC_SEPARATION_SPHERE_HAS_SIZE_EQ", () => {
-    sthm(@paths.homeomorphic_separation_sphere_has_size_eq())
+    sthm(@paths.thm("HOMEOMORPHIC_SEPARATION_SPHERE_HAS_SIZE_EQ"))
   })
   log.attempt("HOMEOMORPHIC_SEPARATION_SPHERE", () => {
-    sthm(@paths.homeomorphic_separation_sphere())
+    sthm(@paths.thm("HOMEOMORPHIC_SEPARATION_SPHERE"))
   })
   log.attempt("HAS_SIZE_EQ_COMPONENTS_COMPLEMENTS", () => {
-    sthm(@paths.has_size_eq_components_complements())
+    sthm(@paths.thm("HAS_SIZE_EQ_COMPONENTS_COMPLEMENTS"))
   })
   log.attempt("HOMEOMORPHIC_SEPARATION", () => {
-    sthm(@paths.homeomorphic_separation())
+    sthm(@paths.thm("HOMEOMORPHIC_SEPARATION"))
   })
   // END generated theorem list
   let _ = @term_syntax.parse_term

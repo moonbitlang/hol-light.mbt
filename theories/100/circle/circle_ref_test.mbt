@@ -30,11 +30,11 @@ test "100/circle matches 100/circle.ml" {
   log.show_theory_trace("100/circle")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("AREA_UNIT_CBALL", () => sthm(@circle.area_unit_cball()))
-  log.attempt("AREA_CBALL", () => sthm(@circle.area_cball()))
-  log.attempt("AREA_BALL", () => sthm(@circle.area_ball()))
-  log.attempt("VOLUME_CBALL", () => sthm(@circle.volume_cball()))
-  log.attempt("VOLUME_BALL", () => sthm(@circle.volume_ball()))
+  log.attempt("AREA_UNIT_CBALL", () => sthm(@circle.thm("AREA_UNIT_CBALL")))
+  log.attempt("AREA_CBALL", () => sthm(@circle.thm("AREA_CBALL")))
+  log.attempt("AREA_BALL", () => sthm(@circle.thm("AREA_BALL")))
+  log.attempt("VOLUME_CBALL", () => sthm(@circle.thm("VOLUME_CBALL")))
+  log.attempt("VOLUME_BALL", () => sthm(@circle.thm("VOLUME_BALL")))
   // END generated theorem list
   let tm = @term_syntax.parse_term
   log.attempt("types", () => {

@@ -11,6 +11,12 @@
 let thm_store : @theory.Store = @theory.store("tactics")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 using @kernel {type Term, type Thm}
 
 ///|
@@ -167,12 +173,6 @@ pub fn compose_insts(
 // ---------------------------------------------------------------------------
 // Falsity and validity checking.
 // ---------------------------------------------------------------------------
-
-///|
-/// `_FALSITY_`: `|- _FALSITY_ = F`
-pub fn falsity() -> Thm {
-  thm_store.get("_FALSITY_")
-}
 
 ///|
 /// `mk_fthm(asl, c)`: `asl, _FALSITY_ |- c`.
@@ -1997,7 +1997,7 @@ fn load_steps() -> Unit raise {
     ),
   )
   // `let pth = ... and qth = ASSUME `_FALSITY_``: left to right.
-  thm_store.set("mk_fthm_pth", @bool.undisch(@bool.eq_imp_rule(falsity()).0))
+  thm_store.set("mk_fthm_pth", @bool.undisch(@bool.eq_imp_rule(thm_store.get("_FALSITY_")).0))
   thm_store.set(
     "mk_fthm_qth",
     @kernel.assume_rule(@term_syntax.parse_term("_FALSITY_")),

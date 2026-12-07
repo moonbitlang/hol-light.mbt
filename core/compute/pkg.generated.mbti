@@ -51,6 +51,10 @@ pub fn rws_of(Compset) -> @list.List[(@hol_light_kernel.Term, @list.List[@hol_li
 
 pub fn set_skip(Compset, @hol_light_kernel.Term, Int64?) -> Unit raise
 
+pub fn thm(String) -> @hol_light_kernel.Thm
+
+pub fn thm_list(String) -> @list.List[@hol_light_kernel.Thm]
+
 pub fn weak_cbv_conv(Compset) -> (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
 // Errors

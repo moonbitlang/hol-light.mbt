@@ -11,21 +11,15 @@ import {
 }
 
 // Values
-pub fn add_comm() -> @hol_light_kernel.Thm
-
 pub fn add_hi_c() -> @ref.Ref[Int64]
 
 pub fn add_lo_c() -> @ref.Ref[Int64]
 
 pub fn add_table() -> Map[String, @hol_light_kernel.Thm]
 
-pub fn approx_interval_p() -> @hol_light_kernel.Thm
-
 pub fn b0_const() -> @hol_light_kernel.Term
 
 pub fn b0_name() -> String
-
-pub fn b0_thm() -> @hol_light_kernel.Thm
 
 pub fn base_const() -> @hol_light_kernel.Term
 
@@ -51,11 +45,7 @@ pub fn dest_float_raw(@hol_light_kernel.Term) -> (Bool, @num.Num, @num.Num) rais
 
 pub fn dest_num_exp(@hol_light_kernel.Term) -> (@hol_light_kernel.Term, @hol_light_kernel.Term) raise
 
-pub fn div2_even_lemma() -> @hol_light_kernel.Thm
-
 pub fn div_hi_c() -> @ref.Ref[Int64]
-
-pub fn div_lemma() -> @hol_light_kernel.Thm
 
 pub fn div_lo_c() -> @ref.Ref[Int64]
 
@@ -77,32 +67,6 @@ pub fn f2_var_num() -> @hol_light_kernel.Term
 
 pub fn float_abs(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn float_add_ff() -> @hol_light_kernel.Thm
-
-pub fn float_add_ff_hi() -> @hol_light_kernel.Thm
-
-pub fn float_add_ff_hi_p() -> @hol_light_kernel.Thm
-
-pub fn float_add_ff_lo() -> @hol_light_kernel.Thm
-
-pub fn float_add_ff_lo_p() -> @hol_light_kernel.Thm
-
-pub fn float_add_ft_f_hi() -> @hol_light_kernel.Thm
-
-pub fn float_add_ft_f_hi_p() -> @hol_light_kernel.Thm
-
-pub fn float_add_ft_f_lo() -> @hol_light_kernel.Thm
-
-pub fn float_add_ft_f_lo_p() -> @hol_light_kernel.Thm
-
-pub fn float_add_ft_t_hi() -> @hol_light_kernel.Thm
-
-pub fn float_add_ft_t_hi_p() -> @hol_light_kernel.Thm
-
-pub fn float_add_ft_t_lo() -> @hol_light_kernel.Thm
-
-pub fn float_add_ft_t_lo_p() -> @hol_light_kernel.Thm
-
 pub fn float_add_hi(Int64, @hol_light_kernel.Term, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
 pub fn float_add_hi_v1(Int64) -> ((@hol_light_kernel.Term) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise) raise
@@ -111,43 +75,7 @@ pub fn float_add_lo(Int64, @hol_light_kernel.Term, @hol_light_kernel.Term) -> @h
 
 pub fn float_add_lo_v1(Int64) -> ((@hol_light_kernel.Term) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise) raise
 
-pub fn float_add_tt() -> @hol_light_kernel.Thm
-
-pub fn float_add_tt_hi() -> @hol_light_kernel.Thm
-
-pub fn float_add_tt_hi_p() -> @hol_light_kernel.Thm
-
-pub fn float_add_tt_lo() -> @hol_light_kernel.Thm
-
-pub fn float_add_tt_lo_p() -> @hol_light_kernel.Thm
-
 pub fn float_compare_interval(@hol_light_kernel.Term) -> ((@hol_light_kernel.Thm) -> (Int64, @hol_light_kernel.Thm) raise) raise
-
-pub fn float_div_0x_hi() -> @hol_light_kernel.Thm
-
-pub fn float_div_0x_hi_p() -> @hol_light_kernel.Thm
-
-pub fn float_div_0x_lo() -> @hol_light_kernel.Thm
-
-pub fn float_div_0x_lo_p() -> @hol_light_kernel.Thm
-
-pub fn float_div_ff() -> @hol_light_kernel.Thm
-
-pub fn float_div_ff_hi() -> @hol_light_kernel.Thm
-
-pub fn float_div_ff_hi_p() -> @hol_light_kernel.Thm
-
-pub fn float_div_ff_lo() -> @hol_light_kernel.Thm
-
-pub fn float_div_ff_lo_p() -> @hol_light_kernel.Thm
-
-pub fn float_div_ft_hi() -> @hol_light_kernel.Thm
-
-pub fn float_div_ft_hi_p() -> @hol_light_kernel.Thm
-
-pub fn float_div_ft_lo() -> @hol_light_kernel.Thm
-
-pub fn float_div_ft_lo_p() -> @hol_light_kernel.Thm
 
 pub fn float_div_hi(Int64, @hol_light_kernel.Term, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
@@ -156,32 +84,6 @@ pub fn float_div_hi_v1(Int64) -> ((@hol_light_kernel.Term) -> ((@hol_light_kerne
 pub fn float_div_lo(Int64, @hol_light_kernel.Term, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
 pub fn float_div_lo_v1(Int64) -> ((@hol_light_kernel.Term) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise) raise
-
-pub fn float_div_tf_hi() -> @hol_light_kernel.Thm
-
-pub fn float_div_tf_hi_p() -> @hol_light_kernel.Thm
-
-pub fn float_div_tf_lo() -> @hol_light_kernel.Thm
-
-pub fn float_div_tf_lo_p() -> @hol_light_kernel.Thm
-
-pub fn float_div_tt_hi() -> @hol_light_kernel.Thm
-
-pub fn float_div_tt_hi_p() -> @hol_light_kernel.Thm
-
-pub fn float_div_tt_lo() -> @hol_light_kernel.Thm
-
-pub fn float_div_tt_lo_p() -> @hol_light_kernel.Thm
-
-pub fn float_f_bound_p() -> @hol_light_kernel.Thm
-
-pub fn float_f_ge_0() -> @hol_light_kernel.Thm
-
-pub fn float_f_gt_0() -> @hol_light_kernel.Thm
-
-pub fn float_f_le_0() -> @hol_light_kernel.Thm
-
-pub fn float_f_lt_0() -> @hol_light_kernel.Thm
 
 pub fn float_ge0(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
@@ -197,91 +99,15 @@ pub fn float_hi(Int64, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
 pub fn float_interval_abs(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
-pub fn float_interval_abs_ff() -> @hol_light_kernel.Thm
-
-pub fn float_interval_abs_ft() -> @hol_light_kernel.Thm
-
-pub fn float_interval_abs_tf() -> @hol_light_kernel.Thm
-
-pub fn float_interval_abs_tt() -> @hol_light_kernel.Thm
-
 pub fn float_interval_add(Int64, @hol_light_kernel.Thm, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
 pub fn float_interval_div(Int64, @hol_light_kernel.Thm, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
-pub fn float_interval_div_ff_ff() -> @hol_light_kernel.Thm
-
-pub fn float_interval_div_ff_ff_p() -> @hol_light_kernel.Thm
-
-pub fn float_interval_div_ff_tt() -> @hol_light_kernel.Thm
-
-pub fn float_interval_div_ff_tt_p() -> @hol_light_kernel.Thm
-
-pub fn float_interval_div_ft_xx() -> @hol_light_kernel.Thm
-
-pub fn float_interval_div_ft_xx_p() -> @hol_light_kernel.Thm
-
-pub fn float_interval_div_tf_ff() -> @hol_light_kernel.Thm
-
-pub fn float_interval_div_tf_ff_p() -> @hol_light_kernel.Thm
-
-pub fn float_interval_div_tf_tt() -> @hol_light_kernel.Thm
-
-pub fn float_interval_div_tf_tt_p() -> @hol_light_kernel.Thm
-
-pub fn float_interval_div_tt_ff() -> @hol_light_kernel.Thm
-
-pub fn float_interval_div_tt_ff_p() -> @hol_light_kernel.Thm
-
-pub fn float_interval_div_tt_tt() -> @hol_light_kernel.Thm
-
-pub fn float_interval_div_tt_tt_p() -> @hol_light_kernel.Thm
-
-pub fn float_interval_lt() -> @hol_light_kernel.Thm
-
 pub fn float_interval_mul(Int64) -> ((@hol_light_kernel.Thm) -> ((@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise) raise) raise
-
-pub fn float_interval_mul_ff_ff() -> @hol_light_kernel.Thm
-
-pub fn float_interval_mul_ff_tf() -> @hol_light_kernel.Thm
-
-pub fn float_interval_mul_ff_tt() -> @hol_light_kernel.Thm
-
-pub fn float_interval_mul_ft_xx() -> @hol_light_kernel.Thm
-
-pub fn float_interval_mul_tf_ff() -> @hol_light_kernel.Thm
-
-pub fn float_interval_mul_tf_tf() -> @hol_light_kernel.Thm
-
-pub fn float_interval_mul_tf_tt() -> @hol_light_kernel.Thm
-
-pub fn float_interval_mul_tt_ff() -> @hol_light_kernel.Thm
-
-pub fn float_interval_mul_tt_tf() -> @hol_light_kernel.Thm
-
-pub fn float_interval_mul_tt_tt() -> @hol_light_kernel.Thm
-
-pub fn float_interval_mul_xx_ft() -> @hol_light_kernel.Thm
-
-pub fn float_interval_neg() -> @hol_light_kernel.Thm
-
-pub fn float_interval_neg_ff() -> @hol_light_kernel.Thm
-
-pub fn float_interval_neg_ft() -> @hol_light_kernel.Thm
-
-pub fn float_interval_neg_tf() -> @hol_light_kernel.Thm
-
-pub fn float_interval_neg_tt() -> @hol_light_kernel.Thm
 
 pub fn float_interval_neg_v1(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
-pub fn float_interval_of_num() -> @hol_light_kernel.Thm
-
 pub fn float_interval_round(Int64, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
-
-pub fn float_interval_sqrt() -> @hol_light_kernel.Thm
-
-pub fn float_interval_sqrt_p() -> @hol_light_kernel.Thm
 
 pub fn float_interval_sqrt_v1(Int64, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
@@ -293,20 +119,6 @@ pub fn float_le0(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
 pub fn float_le0_v1(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn float_le_ff() -> @hol_light_kernel.Thm
-
-pub fn float_le_ft() -> @hol_light_kernel.Thm
-
-pub fn float_le_ft_00() -> @hol_light_kernel.Thm
-
-pub fn float_le_ft_1() -> @hol_light_kernel.Thm
-
-pub fn float_le_ft_2() -> @hol_light_kernel.Thm
-
-pub fn float_le_tf() -> @hol_light_kernel.Thm
-
-pub fn float_le_tt() -> @hol_light_kernel.Thm
-
 pub fn float_le_v1(@hol_light_kernel.Term) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
 
 pub fn float_lo(Int64, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
@@ -317,33 +129,13 @@ pub fn float_lt0(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
 pub fn float_lt0_v1(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn float_lt_ff() -> @hol_light_kernel.Thm
-
-pub fn float_lt_ft() -> @hol_light_kernel.Thm
-
-pub fn float_lt_tf_00() -> @hol_light_kernel.Thm
-
-pub fn float_lt_tf_1() -> @hol_light_kernel.Thm
-
-pub fn float_lt_tf_2() -> @hol_light_kernel.Thm
-
-pub fn float_lt_tt() -> @hol_light_kernel.Thm
-
 pub fn float_lt_v1(@hol_light_kernel.Term) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
 
 pub fn float_max(@hol_light_kernel.Term, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn float_max_1() -> @hol_light_kernel.Thm
-
-pub fn float_max_2() -> @hol_light_kernel.Thm
-
 pub fn float_max_v1(@hol_light_kernel.Term) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
 
 pub fn float_min(@hol_light_kernel.Term, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn float_min_1() -> @hol_light_kernel.Thm
-
-pub fn float_min_2() -> @hol_light_kernel.Thm
 
 pub fn float_min_max(@hol_light_kernel.Term, @hol_light_kernel.Term) -> (@hol_light_kernel.Thm, @hol_light_kernel.Thm) raise
 
@@ -351,43 +143,9 @@ pub fn float_min_max_v1(@hol_light_kernel.Term) -> ((@hol_light_kernel.Term) -> 
 
 pub fn float_min_v1(@hol_light_kernel.Term) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
 
-pub fn float_mul() -> @hol_light_kernel.Thm
-
-pub fn float_mul_0x_hi() -> @hol_light_kernel.Thm
-
-pub fn float_mul_0x_hi_p() -> @hol_light_kernel.Thm
-
-pub fn float_mul_0x_lo() -> @hol_light_kernel.Thm
-
-pub fn float_mul_0x_lo_p() -> @hol_light_kernel.Thm
-
 pub fn float_mul_eq(@hol_light_kernel.Term, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
 pub fn float_mul_eq_v1(@hol_light_kernel.Term) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
-
-pub fn float_mul_ff() -> @hol_light_kernel.Thm
-
-pub fn float_mul_ff_hi() -> @hol_light_kernel.Thm
-
-pub fn float_mul_ff_hi_p() -> @hol_light_kernel.Thm
-
-pub fn float_mul_ff_lo() -> @hol_light_kernel.Thm
-
-pub fn float_mul_ff_lo_p() -> @hol_light_kernel.Thm
-
-pub fn float_mul_ff_p() -> @hol_light_kernel.Thm
-
-pub fn float_mul_ft() -> @hol_light_kernel.Thm
-
-pub fn float_mul_ft_hi() -> @hol_light_kernel.Thm
-
-pub fn float_mul_ft_hi_p() -> @hol_light_kernel.Thm
-
-pub fn float_mul_ft_lo() -> @hol_light_kernel.Thm
-
-pub fn float_mul_ft_lo_p() -> @hol_light_kernel.Thm
-
-pub fn float_mul_ft_p() -> @hol_light_kernel.Thm
 
 pub fn float_mul_hi(Int64, @hol_light_kernel.Term, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
@@ -397,47 +155,9 @@ pub fn float_mul_lo(Int64, @hol_light_kernel.Term, @hol_light_kernel.Term) -> @h
 
 pub fn float_mul_lo_v1(Int64) -> ((@hol_light_kernel.Term) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise) raise
 
-pub fn float_mul_tf() -> @hol_light_kernel.Thm
-
-pub fn float_mul_tf_hi() -> @hol_light_kernel.Thm
-
-pub fn float_mul_tf_hi_p() -> @hol_light_kernel.Thm
-
-pub fn float_mul_tf_lo() -> @hol_light_kernel.Thm
-
-pub fn float_mul_tf_lo_p() -> @hol_light_kernel.Thm
-
-pub fn float_mul_tf_p() -> @hol_light_kernel.Thm
-
-pub fn float_mul_tt() -> @hol_light_kernel.Thm
-
-pub fn float_mul_tt_hi() -> @hol_light_kernel.Thm
-
-pub fn float_mul_tt_hi_p() -> @hol_light_kernel.Thm
-
-pub fn float_mul_tt_lo() -> @hol_light_kernel.Thm
-
-pub fn float_mul_tt_lo_p() -> @hol_light_kernel.Thm
-
-pub fn float_mul_tt_p() -> @hol_light_kernel.Thm
-
-pub fn float_mul_x0_hi() -> @hol_light_kernel.Thm
-
-pub fn float_mul_x0_hi_p() -> @hol_light_kernel.Thm
-
-pub fn float_mul_x0_lo() -> @hol_light_kernel.Thm
-
-pub fn float_mul_x0_lo_p() -> @hol_light_kernel.Thm
-
-pub fn float_of_num_p() -> @hol_light_kernel.Thm
-
 pub fn float_op_hash(Int64, @hol_light_kernel.Term, @hol_light_kernel.Term) -> String raise
 
 pub fn float_op_hash1(Int64, @hol_light_kernel.Term) -> String raise
-
-pub fn float_pre_exp() -> @hol_light_kernel.Thm
-
-pub fn float_pre_exp_p() -> @hol_light_kernel.Thm
 
 pub fn float_prove_ge_interval(@hol_light_kernel.Term) -> ((@hol_light_kernel.Thm) -> (Bool, @hol_light_kernel.Thm) raise) raise
 
@@ -451,14 +171,6 @@ pub fn float_prove_lt(@hol_light_kernel.Term, @hol_light_kernel.Term) -> (Bool, 
 
 pub fn float_prove_lt_interval(@hol_light_kernel.Term) -> ((@hol_light_kernel.Thm) -> (Bool, @hol_light_kernel.Thm) raise) raise
 
-pub fn float_sqrt_even_hi() -> @hol_light_kernel.Thm
-
-pub fn float_sqrt_even_hi_p() -> @hol_light_kernel.Thm
-
-pub fn float_sqrt_even_lo() -> @hol_light_kernel.Thm
-
-pub fn float_sqrt_even_lo_p() -> @hol_light_kernel.Thm
-
 pub fn float_sqrt_hi(Int64, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
 pub fn float_sqrt_hi_v1(Int64) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
@@ -467,8 +179,6 @@ pub fn float_sqrt_lo(Int64, @hol_light_kernel.Term) -> @hol_light_kernel.Thm rai
 
 pub fn float_sqrt_lo_v1(Int64) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
 
-pub fn float_sub_f_eq_add() -> @hol_light_kernel.Thm
-
 pub fn float_sub_hi(Int64, @hol_light_kernel.Term, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
 pub fn float_sub_hi_v1(Int64) -> ((@hol_light_kernel.Term) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise) raise
@@ -476,18 +186,6 @@ pub fn float_sub_hi_v1(Int64) -> ((@hol_light_kernel.Term) -> ((@hol_light_kerne
 pub fn float_sub_lo(Int64, @hol_light_kernel.Term, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
 pub fn float_sub_lo_v1(Int64) -> ((@hol_light_kernel.Term) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise) raise
-
-pub fn float_sub_t_eq_add() -> @hol_light_kernel.Thm
-
-pub fn float_t_bound_p() -> @hol_light_kernel.Thm
-
-pub fn float_t_ge_0() -> @hol_light_kernel.Thm
-
-pub fn float_t_gt_0() -> @hol_light_kernel.Thm
-
-pub fn float_t_le_0() -> @hol_light_kernel.Thm
-
-pub fn float_t_lt_0() -> @hol_light_kernel.Thm
 
 pub fn float_to_log_string(@hol_light_kernel.Term) -> String raise
 
@@ -509,21 +207,13 @@ pub fn hi_thm_table() -> Map[@hol_light_kernel.Term, @hol_light_kernel.Thm]
 
 pub fn init_logs(Unit) -> Unit raise
 
-pub fn interval_add() -> @hol_light_kernel.Thm
-
 pub fn interval_const() -> @hol_light_kernel.Term
-
-pub fn interval_sub() -> @hol_light_kernel.Thm
 
 pub fn le0_c() -> @ref.Ref[Int64]
 
 pub fn le_c() -> @ref.Ref[Int64]
 
-pub fn le_refl_p() -> @hol_light_kernel.Thm
-
 pub fn le_table() -> Map[String, @hol_light_kernel.Thm]
-
-pub fn le_trans_p() -> @hol_light_kernel.Thm
 
 pub fn lo_num_conv(Int64, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
@@ -544,10 +234,6 @@ pub fn log_binop(String, Int64, @hol_light_kernel.Term, @hol_light_kernel.Term) 
 pub fn lt0_c() -> @ref.Ref[Int64]
 
 pub fn lt_c() -> @ref.Ref[Int64]
-
-pub fn lt_imp_le_p() -> @hol_light_kernel.Thm
-
-pub fn lt_le_trans() -> @hol_light_kernel.Thm
 
 pub fn m1_var_real() -> @hol_light_kernel.Term
 
@@ -581,8 +267,6 @@ pub fn mk_float_interval_small_num(Int64) -> @hol_light_kernel.Thm raise
 
 pub fn mk_num_exp(@hol_light_kernel.Term, @hol_light_kernel.Term) -> @hol_light_kernel.Term raise
 
-pub fn mod_plus() -> @hol_light_kernel.Thm
-
 pub fn mul_hi_c() -> @ref.Ref[Int64]
 
 pub fn mul_lo_c() -> @ref.Ref[Int64]
@@ -595,39 +279,17 @@ pub fn n1_var_real() -> @hol_light_kernel.Term
 
 pub fn n2_var_real() -> @hol_light_kernel.Term
 
-pub fn n_lt_suc() -> @hol_light_kernel.Thm
-
-pub fn n_lt_suc_v1() -> @hol_light_kernel.Thm
-
 pub fn n_var_real() -> @hol_light_kernel.Term
-
-pub fn normal_lemma1() -> @hol_light_kernel.Thm
-
-pub fn normal_lemma1_v1() -> @hol_light_kernel.Thm
-
-pub fn normal_lemma2() -> @hol_light_kernel.Thm
 
 pub fn normalize(@hol_light_kernel.Term) -> (@hol_light_kernel.Thm, Bool) raise
 
-pub fn num_exp_0_p() -> @hol_light_kernel.Thm
-
 pub fn num_exp_add(@hol_light_kernel.Term, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn num_exp_add_p() -> @hol_light_kernel.Thm
 
 pub fn num_exp_const() -> @hol_light_kernel.Term
 
 pub fn num_exp_const_v1() -> @hol_light_kernel.Term
 
-pub fn num_exp_denorm() -> @hol_light_kernel.Thm
-
 pub fn num_exp_div(@hol_light_kernel.Term, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn num_exp_div1_p() -> @hol_light_kernel.Thm
-
-pub fn num_exp_div2_p() -> @hol_light_kernel.Thm
-
-pub fn num_exp_exp_p() -> @hol_light_kernel.Thm
 
 pub fn num_exp_hi(Int64, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
@@ -635,33 +297,11 @@ pub fn num_exp_hi_lt(Int64, @hol_light_kernel.Term) -> @hol_light_kernel.Thm rai
 
 pub fn num_exp_le(@hol_light_kernel.Term, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn num_exp_le1_eq_p() -> @hol_light_kernel.Thm
-
-pub fn num_exp_le1_p() -> @hol_light_kernel.Thm
-
-pub fn num_exp_le2_eq_p() -> @hol_light_kernel.Thm
-
-pub fn num_exp_le2_p() -> @hol_light_kernel.Thm
-
-pub fn num_exp_le_p() -> @hol_light_kernel.Thm
-
 pub fn num_exp_lo(Int64, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
 pub fn num_exp_lt(@hol_light_kernel.Term, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn num_exp_lt1_eq_p() -> @hol_light_kernel.Thm
-
-pub fn num_exp_lt2_eq_p() -> @hol_light_kernel.Thm
-
-pub fn num_exp_lt_p() -> @hol_light_kernel.Thm
-
 pub fn num_exp_mul(@hol_light_kernel.Term, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn num_exp_mul_p() -> @hol_light_kernel.Thm
-
-pub fn num_exp_n0() -> @hol_light_kernel.Thm
-
-pub fn num_exp_n0_p() -> @hol_light_kernel.Thm
 
 pub fn[TA, TB] num_exp_op_hi(Int64, (TB) -> ((TA) -> @hol_light_kernel.Thm raise) raise, TB, TA) -> @hol_light_kernel.Thm raise
 
@@ -671,12 +311,6 @@ pub fn[TA, TB] num_exp_op_lo(Int64, (TB) -> ((TA) -> @hol_light_kernel.Thm raise
 
 pub fn num_exp_sub(@hol_light_kernel.Term, @hol_light_kernel.Term) -> (@hol_light_kernel.Thm, @hol_light_kernel.Thm) raise
 
-pub fn num_exp_sub1_p() -> @hol_light_kernel.Thm
-
-pub fn num_exp_sub2_p() -> @hol_light_kernel.Thm
-
-pub fn num_remove() -> @hol_light_kernel.Thm
-
 pub fn p_var_num() -> @hol_light_kernel.Term
 
 pub fn pre_const() -> @hol_light_kernel.Term
@@ -684,8 +318,6 @@ pub fn pre_const() -> @hol_light_kernel.Term
 pub fn print_float(@pp.Formatter, @hol_light_kernel.Term) -> Unit raise
 
 pub fn print_stat(Unit) -> Unit
-
-pub fn real_add_comm() -> @hol_light_kernel.Thm
 
 pub fn reset_cache(Unit) -> Unit
 
@@ -707,9 +339,9 @@ pub fn sub_lo_c() -> @ref.Ref[Int64]
 
 pub fn sub_table() -> Map[String, @hol_light_kernel.Thm]
 
-pub fn sym_num_exp_0_p() -> @hol_light_kernel.Thm
-
 pub fn[TA] take(Int64, @list.List[TA]) -> @list.List[TA] raise
+
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 pub fn to_num_exp(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 

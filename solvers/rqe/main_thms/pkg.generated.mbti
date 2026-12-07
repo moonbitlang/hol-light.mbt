@@ -7,57 +7,13 @@ import {
 }
 
 // Values
-pub fn empty_mat() -> @hol_light_kernel.Thm
-
-pub fn empty_sgns() -> @list.List[@hol_light_kernel.Thm]
-
-pub fn factor_neg_even_neg() -> @hol_light_kernel.Thm
-
-pub fn factor_neg_even_pos() -> @hol_light_kernel.Thm
-
-pub fn factor_neg_even_zero() -> @hol_light_kernel.Thm
-
-pub fn factor_neg_odd_neg() -> @hol_light_kernel.Thm
-
-pub fn factor_neg_odd_pos() -> @hol_light_kernel.Thm
-
-pub fn factor_neg_odd_zero() -> @hol_light_kernel.Thm
-
-pub fn factor_pos_neg() -> @hol_light_kernel.Thm
-
-pub fn factor_pos_pos() -> @hol_light_kernel.Thm
-
-pub fn factor_pos_zero() -> @hol_light_kernel.Thm
-
-pub fn factor_zero_neg() -> @hol_light_kernel.Thm
-
-pub fn factor_zero_pos() -> @hol_light_kernel.Thm
-
-pub fn factor_zero_zero() -> @hol_light_kernel.Thm
-
-pub fn gtneg() -> @hol_light_kernel.Thm
-
-pub fn gtpos() -> @hol_light_kernel.Thm
-
-pub fn gtzero() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
 pub fn load_alone() -> Unit
 
-pub fn ltneg() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
-pub fn ltpos() -> @hol_light_kernel.Thm
-
-pub fn ltzero() -> @hol_light_kernel.Thm
-
-pub fn main_lem000() -> @hol_light_kernel.Thm
-
-pub fn main_lem001() -> @hol_light_kernel.Thm
-
-pub fn main_lem002() -> @hol_light_kernel.Thm
-
-pub fn monic_isign_lem() -> @hol_light_kernel.Thm
+pub fn thm_list(String) -> @list.List[@hol_light_kernel.Thm]
 
 // Errors
 

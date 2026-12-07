@@ -30,461 +30,461 @@ test "Autoformalization/sarkovskii matches Autoformalization/sarkovskii.ml" {
   log.show_theory_trace("Autoformalization/sarkovskii")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("periodic_point", () => sthm(@sarkovskii.periodic_point()))
-  log.attempt("minimal_period", () => sthm(@sarkovskii.minimal_period()))
-  log.attempt("has_period", () => sthm(@sarkovskii.has_period()))
-  log.attempt("PERIODIC_POINT_0", () => sthm(@sarkovskii.periodic_point_0()))
+  log.attempt("periodic_point", () => sthm(@sarkovskii.thm("periodic_point")))
+  log.attempt("minimal_period", () => sthm(@sarkovskii.thm("minimal_period")))
+  log.attempt("has_period", () => sthm(@sarkovskii.thm("has_period")))
+  log.attempt("PERIODIC_POINT_0", () => sthm(@sarkovskii.thm("PERIODIC_POINT_0")))
   log.attempt("PERIODIC_POINT_MULTIPLE", () => {
-    sthm(@sarkovskii.periodic_point_multiple())
+    sthm(@sarkovskii.thm("PERIODIC_POINT_MULTIPLE"))
   })
   log.attempt("PERIODIC_POINT_ITER_ADD", () => {
-    sthm(@sarkovskii.periodic_point_iter_add())
+    sthm(@sarkovskii.thm("PERIODIC_POINT_ITER_ADD"))
   })
   log.attempt("PERIODIC_POINT_ITERATE", () => {
-    sthm(@sarkovskii.periodic_point_iterate())
+    sthm(@sarkovskii.thm("PERIODIC_POINT_ITERATE"))
   })
   log.attempt("PERIODIC_POINTS_IMAGE_INJ", () => {
-    sthm(@sarkovskii.periodic_points_image_inj())
+    sthm(@sarkovskii.thm("PERIODIC_POINTS_IMAGE_INJ"))
   })
   log.attempt("PERIODIC_POINTS_ITER_INJ", () => {
-    sthm(@sarkovskii.periodic_points_iter_inj())
+    sthm(@sarkovskii.thm("PERIODIC_POINTS_ITER_INJ"))
   })
   log.attempt("PERIODIC_POINT_ITER", () => {
-    sthm(@sarkovskii.periodic_point_iter())
+    sthm(@sarkovskii.thm("PERIODIC_POINT_ITER"))
   })
   log.attempt("PERIODIC_POINT_ITER_MOD", () => {
-    sthm(@sarkovskii.periodic_point_iter_mod())
+    sthm(@sarkovskii.thm("PERIODIC_POINT_ITER_MOD"))
   })
   log.attempt("PERIODIC_POINT_ITER_EQ", () => {
-    sthm(@sarkovskii.periodic_point_iter_eq())
+    sthm(@sarkovskii.thm("PERIODIC_POINT_ITER_EQ"))
   })
   log.attempt("MINIMAL_PERIOD_DIVISIBILITY", () => {
-    sthm(@sarkovskii.minimal_period_divisibility())
+    sthm(@sarkovskii.thm("MINIMAL_PERIOD_DIVISIBILITY"))
   })
-  log.attempt("MINIMAL_PERIOD_POS", () => sthm(@sarkovskii.minimal_period_pos()))
-  log.attempt("HAS_PERIOD_POS", () => sthm(@sarkovskii.has_period_pos()))
+  log.attempt("MINIMAL_PERIOD_POS", () => sthm(@sarkovskii.thm("MINIMAL_PERIOD_POS")))
+  log.attempt("HAS_PERIOD_POS", () => sthm(@sarkovskii.thm("HAS_PERIOD_POS")))
   log.attempt("MINIMAL_PERIOD_PERIODIC", () => {
-    sthm(@sarkovskii.minimal_period_periodic())
+    sthm(@sarkovskii.thm("MINIMAL_PERIOD_PERIODIC"))
   })
   log.attempt("MINIMAL_PERIOD_DIVIDES", () => {
-    sthm(@sarkovskii.minimal_period_divides())
+    sthm(@sarkovskii.thm("MINIMAL_PERIOD_DIVIDES"))
   })
   log.attempt("MINIMAL_PERIOD_ITERATE", () => {
-    sthm(@sarkovskii.minimal_period_iterate())
+    sthm(@sarkovskii.thm("MINIMAL_PERIOD_ITERATE"))
   })
   log.attempt("MINIMAL_PERIOD_ITER_INJ_LE", () => {
-    sthm(@sarkovskii.minimal_period_iter_inj_le())
+    sthm(@sarkovskii.thm("MINIMAL_PERIOD_ITER_INJ_LE"))
   })
   log.attempt("MINIMAL_PERIOD_ITER_INJ", () => {
-    sthm(@sarkovskii.minimal_period_iter_inj())
+    sthm(@sarkovskii.thm("MINIMAL_PERIOD_ITER_INJ"))
   })
   log.attempt("MINIMAL_PERIOD_UNIQUE", () => {
-    sthm(@sarkovskii.minimal_period_unique())
+    sthm(@sarkovskii.thm("MINIMAL_PERIOD_UNIQUE"))
   })
   log.attempt("PERIODIC_POINT_IMP_MINIMAL_PERIOD", () => {
-    sthm(@sarkovskii.periodic_point_imp_minimal_period())
+    sthm(@sarkovskii.thm("PERIODIC_POINT_IMP_MINIMAL_PERIOD"))
   })
   log.attempt("MINIMAL_PERIOD_ITER", () => {
-    sthm(@sarkovskii.minimal_period_iter())
+    sthm(@sarkovskii.thm("MINIMAL_PERIOD_ITER"))
   })
-  log.attempt("HAS_PERIOD_ITER", () => sthm(@sarkovskii.has_period_iter()))
-  log.attempt("DIVIDES_NOT_SUB", () => sthm(@sarkovskii.divides_not_sub()))
-  log.attempt("SUB_NOT_DIVIDES", () => sthm(@sarkovskii.sub_not_divides()))
+  log.attempt("HAS_PERIOD_ITER", () => sthm(@sarkovskii.thm("HAS_PERIOD_ITER")))
+  log.attempt("DIVIDES_NOT_SUB", () => sthm(@sarkovskii.thm("DIVIDES_NOT_SUB")))
+  log.attempt("SUB_NOT_DIVIDES", () => sthm(@sarkovskii.thm("SUB_NOT_DIVIDES")))
   log.attempt("MINIMAL_PERIOD_ORBIT_CARD", () => {
-    sthm(@sarkovskii.minimal_period_orbit_card())
+    sthm(@sarkovskii.thm("MINIMAL_PERIOD_ORBIT_CARD"))
   })
   log.attempt("MINIMAL_PERIOD_ORBIT_IMAGE", () => {
-    sthm(@sarkovskii.minimal_period_orbit_image())
+    sthm(@sarkovskii.thm("MINIMAL_PERIOD_ORBIT_IMAGE"))
   })
   log.attempt("MINIMAL_PERIOD_ORBIT_MINIMAL", () => {
-    sthm(@sarkovskii.minimal_period_orbit_minimal())
+    sthm(@sarkovskii.thm("MINIMAL_PERIOD_ORBIT_MINIMAL"))
   })
   log.attempt("MINIMAL_PERIOD_ORDERED_ORBIT", () => {
-    sthm(@sarkovskii.minimal_period_ordered_orbit())
+    sthm(@sarkovskii.thm("MINIMAL_PERIOD_ORDERED_ORBIT"))
   })
   log.attempt("FINITE_STRICTLY_INCREASING_INJ", () => {
-    sthm(@sarkovskii.finite_strictly_increasing_inj())
+    sthm(@sarkovskii.thm("FINITE_STRICTLY_INCREASING_INJ"))
   })
   log.attempt("MINIMAL_PERIOD_ORDERED_ORBIT_TRANSITION", () => {
-    sthm(@sarkovskii.minimal_period_ordered_orbit_transition())
+    sthm(@sarkovskii.thm("MINIMAL_PERIOD_ORDERED_ORBIT_TRANSITION"))
   })
   log.attempt("FINITE_ORBIT_TRANSITION_ITER", () => {
-    sthm(@sarkovskii.finite_orbit_transition_iter())
+    sthm(@sarkovskii.thm("FINITE_ORBIT_TRANSITION_ITER"))
   })
   log.attempt("MINIMAL_PERIOD_ORDERED_ORBIT_TRANSITION_MINIMAL", () => {
-    sthm(@sarkovskii.minimal_period_ordered_orbit_transition_minimal())
+    sthm(@sarkovskii.thm("MINIMAL_PERIOD_ORDERED_ORBIT_TRANSITION_MINIMAL"))
   })
   log.attempt("adjacent_interval_cover", () => {
-    sthm(@sarkovskii.adjacent_interval_cover())
+    sthm(@sarkovskii.thm("adjacent_interval_cover"))
   })
   log.attempt("ADJACENT_INTERVAL_COVER_BOUND", () => {
-    sthm(@sarkovskii.adjacent_interval_cover_bound())
+    sthm(@sarkovskii.thm("ADJACENT_INTERVAL_COVER_BOUND"))
   })
   log.attempt("ADJACENT_INTERVAL_COVER_MINMAX", () => {
-    sthm(@sarkovskii.adjacent_interval_cover_minmax())
+    sthm(@sarkovskii.thm("ADJACENT_INTERVAL_COVER_MINMAX"))
   })
   log.attempt("ADJACENT_INTERVAL_COVER_CONVEX", () => {
-    sthm(@sarkovskii.adjacent_interval_cover_convex())
+    sthm(@sarkovskii.thm("ADJACENT_INTERVAL_COVER_CONVEX"))
   })
   log.attempt("ADJACENT_INTERVAL_COVER_BETWEEN", () => {
-    sthm(@sarkovskii.adjacent_interval_cover_between())
+    sthm(@sarkovskii.thm("ADJACENT_INTERVAL_COVER_BETWEEN"))
   })
   log.attempt("ADJACENT_INTERVAL_COVER_RANGE", () => {
-    sthm(@sarkovskii.adjacent_interval_cover_range())
+    sthm(@sarkovskii.thm("ADJACENT_INTERVAL_COVER_RANGE"))
   })
   log.attempt("ADJACENT_INTERVAL_COVER_RANGE_REVERSE", () => {
-    sthm(@sarkovskii.adjacent_interval_cover_range_reverse())
+    sthm(@sarkovskii.thm("ADJACENT_INTERVAL_COVER_RANGE_REVERSE"))
   })
   log.attempt("adjacent_interval_reachable", () => {
-    sthm(@sarkovskii.adjacent_interval_reachable())
+    sthm(@sarkovskii.thm("adjacent_interval_reachable"))
   })
   log.attempt("ADJACENT_INTERVAL_REACHABLE_1", () => {
-    sthm(@sarkovskii.adjacent_interval_reachable_1())
+    sthm(@sarkovskii.thm("ADJACENT_INTERVAL_REACHABLE_1"))
   })
   log.attempt("ADJACENT_INTERVAL_REACHABLE_BOUND", () => {
-    sthm(@sarkovskii.adjacent_interval_reachable_bound())
+    sthm(@sarkovskii.thm("ADJACENT_INTERVAL_REACHABLE_BOUND"))
   })
   log.attempt("ADJACENT_INTERVAL_REACHABLE_PREPEND", () => {
-    sthm(@sarkovskii.adjacent_interval_reachable_prepend())
+    sthm(@sarkovskii.thm("ADJACENT_INTERVAL_REACHABLE_PREPEND"))
   })
   log.attempt("ADJACENT_INTERVAL_REACHABLE_TRANS", () => {
-    sthm(@sarkovskii.adjacent_interval_reachable_trans())
+    sthm(@sarkovskii.thm("ADJACENT_INTERVAL_REACHABLE_TRANS"))
   })
   log.attempt("ADJACENT_INTERVAL_REACHABLE_SELF", () => {
-    sthm(@sarkovskii.adjacent_interval_reachable_self())
+    sthm(@sarkovskii.thm("ADJACENT_INTERVAL_REACHABLE_SELF"))
   })
   log.attempt("ADJACENT_INTERVAL_REACHABLE_CONVEX", () => {
-    sthm(@sarkovskii.adjacent_interval_reachable_convex())
+    sthm(@sarkovskii.thm("ADJACENT_INTERVAL_REACHABLE_CONVEX"))
   })
   log.attempt("ADJACENT_INTERVAL_REACHABLE_PATH", () => {
-    sthm(@sarkovskii.adjacent_interval_reachable_path())
+    sthm(@sarkovskii.thm("ADJACENT_INTERVAL_REACHABLE_PATH"))
   })
   log.attempt("ADJACENT_INTERVAL_PATH_BOUND", () => {
-    sthm(@sarkovskii.adjacent_interval_path_bound())
+    sthm(@sarkovskii.thm("ADJACENT_INTERVAL_PATH_BOUND"))
   })
   log.attempt("FINITE_ASCENDING_CHAIN_STABILIZES", () => {
-    sthm(@sarkovskii.finite_ascending_chain_stabilizes())
+    sthm(@sarkovskii.thm("FINITE_ASCENDING_CHAIN_STABILIZES"))
   })
   log.attempt("FINITE_CYCLIC_CLOSED_INTERVAL", () => {
-    sthm(@sarkovskii.finite_cyclic_closed_interval())
+    sthm(@sarkovskii.thm("FINITE_CYCLIC_CLOSED_INTERVAL"))
   })
   log.attempt("FINITE_CYCLIC_REACHABLE_ALL", () => {
-    sthm(@sarkovskii.finite_cyclic_reachable_all())
+    sthm(@sarkovskii.thm("FINITE_CYCLIC_REACHABLE_ALL"))
   })
   log.attempt("FINITE_CYCLIC_SELFCOVER_EXIT", () => {
-    sthm(@sarkovskii.finite_cyclic_selfcover_exit())
+    sthm(@sarkovskii.thm("FINITE_CYCLIC_SELFCOVER_EXIT"))
   })
   log.attempt("FINITE_CYCLIC_CROSSING", () => {
-    sthm(@sarkovskii.finite_cyclic_crossing())
+    sthm(@sarkovskii.thm("FINITE_CYCLIC_CROSSING"))
   })
   log.attempt("FINITE_ODD_CYCLIC_RETURN", () => {
-    sthm(@sarkovskii.finite_odd_cyclic_return())
+    sthm(@sarkovskii.thm("FINITE_ODD_CYCLIC_RETURN"))
   })
   log.attempt("FINITE_ODD_CYCLIC_RETURN_CYCLE", () => {
-    sthm(@sarkovskii.finite_odd_cyclic_return_cycle())
+    sthm(@sarkovskii.thm("FINITE_ODD_CYCLIC_RETURN_CYCLE"))
   })
   log.attempt("PATH_FIRST_RETURN_CYCLE", () => {
-    sthm(@sarkovskii.path_first_return_cycle())
+    sthm(@sarkovskii.thm("PATH_FIRST_RETURN_CYCLE"))
   })
-  log.attempt("PATH_SIMPLE_CYCLE", () => sthm(@sarkovskii.path_simple_cycle()))
+  log.attempt("PATH_SIMPLE_CYCLE", () => sthm(@sarkovskii.thm("PATH_SIMPLE_CYCLE")))
   log.attempt("PATH_SHORTEST_SIMPLE_CYCLE", () => {
-    sthm(@sarkovskii.path_shortest_simple_cycle())
+    sthm(@sarkovskii.thm("PATH_SHORTEST_SIMPLE_CYCLE"))
   })
   log.attempt("PATH_SIMPLE_CYCLE_WAIT", () => {
-    sthm(@sarkovskii.path_simple_cycle_wait())
+    sthm(@sarkovskii.thm("PATH_SIMPLE_CYCLE_WAIT"))
   })
   log.attempt("PATH_SIMPLE_CYCLE_WAITS", () => {
-    sthm(@sarkovskii.path_simple_cycle_waits())
+    sthm(@sarkovskii.thm("PATH_SIMPLE_CYCLE_WAITS"))
   })
   log.attempt("FINITE_INDEX_ENUMERATION", () => {
-    sthm(@sarkovskii.finite_index_enumeration())
+    sthm(@sarkovskii.thm("FINITE_INDEX_ENUMERATION"))
   })
   log.attempt("FINITE_PATH_NEXT_COVER", () => {
-    sthm(@sarkovskii.finite_path_next_cover())
+    sthm(@sarkovskii.thm("FINITE_PATH_NEXT_COVER"))
   })
   log.attempt("FINITE_PATH_NEXT_OUTSIDE", () => {
-    sthm(@sarkovskii.finite_path_next_outside())
+    sthm(@sarkovskii.thm("FINITE_PATH_NEXT_OUTSIDE"))
   })
   log.attempt("FINITE_PATH_ZIGZAG_DOWN", () => {
-    sthm(@sarkovskii.finite_path_zigzag_down())
+    sthm(@sarkovskii.thm("FINITE_PATH_ZIGZAG_DOWN"))
   })
   log.attempt("FINITE_PATH_ZIGZAG_UP", () => {
-    sthm(@sarkovskii.finite_path_zigzag_up())
+    sthm(@sarkovskii.thm("FINITE_PATH_ZIGZAG_UP"))
   })
   log.attempt("FINITE_PATH_ZIGZAG_LEFT_START", () => {
-    sthm(@sarkovskii.finite_path_zigzag_left_start())
+    sthm(@sarkovskii.thm("FINITE_PATH_ZIGZAG_LEFT_START"))
   })
   log.attempt("FINITE_PATH_ZIGZAG_RIGHT_START", () => {
-    sthm(@sarkovskii.finite_path_zigzag_right_start())
+    sthm(@sarkovskii.thm("FINITE_PATH_ZIGZAG_RIGHT_START"))
   })
   log.attempt("FINITE_PATH_ZIGZAG_LEFT", () => {
-    sthm(@sarkovskii.finite_path_zigzag_left())
+    sthm(@sarkovskii.thm("FINITE_PATH_ZIGZAG_LEFT"))
   })
   log.attempt("FINITE_PATH_ZIGZAG_RIGHT", () => {
-    sthm(@sarkovskii.finite_path_zigzag_right())
+    sthm(@sarkovskii.thm("FINITE_PATH_ZIGZAG_RIGHT"))
   })
   log.attempt("FINITE_PATH_ZIGZAG_LEFT_TERMINAL", () => {
-    sthm(@sarkovskii.finite_path_zigzag_left_terminal())
+    sthm(@sarkovskii.thm("FINITE_PATH_ZIGZAG_LEFT_TERMINAL"))
   })
   log.attempt("FINITE_PATH_ZIGZAG_RIGHT_TERMINAL", () => {
-    sthm(@sarkovskii.finite_path_zigzag_right_terminal())
+    sthm(@sarkovskii.thm("FINITE_PATH_ZIGZAG_RIGHT_TERMINAL"))
   })
   log.attempt("PATH_TERMINAL_TAIL_CYCLE", () => {
-    sthm(@sarkovskii.path_terminal_tail_cycle())
+    sthm(@sarkovskii.thm("PATH_TERMINAL_TAIL_CYCLE"))
   })
   log.attempt("FINITE_PATH_TERMINAL_EVEN_CYCLES", () => {
-    sthm(@sarkovskii.finite_path_terminal_even_cycles())
+    sthm(@sarkovskii.thm("FINITE_PATH_TERMINAL_EVEN_CYCLES"))
   })
   log.attempt("FINITE_INJECTIVE_INDEX_BOUND", () => {
-    sthm(@sarkovskii.finite_injective_index_bound())
+    sthm(@sarkovskii.thm("FINITE_INJECTIVE_INDEX_BOUND"))
   })
   log.attempt("FINITE_SIMPLE_CYCLE_LENGTH", () => {
-    sthm(@sarkovskii.finite_simple_cycle_length())
+    sthm(@sarkovskii.thm("FINITE_SIMPLE_CYCLE_LENGTH"))
   })
   log.attempt("FINITE_ODD_CYCLIC_SHORTEST_CYCLE", () => {
-    sthm(@sarkovskii.finite_odd_cyclic_shortest_cycle())
+    sthm(@sarkovskii.thm("FINITE_ODD_CYCLIC_SHORTEST_CYCLE"))
   })
   log.attempt("REAL_COMPACT_LEVELSET", () => {
-    sthm(@sarkovskii.real_compact_levelset())
+    sthm(@sarkovskii.thm("REAL_COMPACT_LEVELSET"))
   })
   log.attempt("REAL_INTERVAL_ENDPOINTS_COVER", () => {
-    sthm(@sarkovskii.real_interval_endpoints_cover())
+    sthm(@sarkovskii.thm("REAL_INTERVAL_ENDPOINTS_COVER"))
   })
   log.attempt("REAL_INTERVAL_ADJACENT_INTERSECTION", () => {
-    sthm(@sarkovskii.real_interval_adjacent_intersection())
+    sthm(@sarkovskii.thm("REAL_INTERVAL_ADJACENT_INTERSECTION"))
   })
   log.attempt("REAL_INTERVAL_ORDERED_COVER", () => {
-    sthm(@sarkovskii.real_interval_ordered_cover())
+    sthm(@sarkovskii.thm("REAL_INTERVAL_ORDERED_COVER"))
   })
   log.attempt("REAL_INTERVAL_CYCLIC_SELFCOVER", () => {
-    sthm(@sarkovskii.real_interval_cyclic_selfcover())
+    sthm(@sarkovskii.thm("REAL_INTERVAL_CYCLIC_SELFCOVER"))
   })
   log.attempt("REAL_INTERVAL_ENDPOINTS_SUBINTERVAL", () => {
-    sthm(@sarkovskii.real_interval_endpoints_subinterval())
+    sthm(@sarkovskii.thm("REAL_INTERVAL_ENDPOINTS_SUBINTERVAL"))
   })
   log.attempt("REAL_INTERVAL_COVER_SUBINTERVAL", () => {
-    sthm(@sarkovskii.real_interval_cover_subinterval())
+    sthm(@sarkovskii.thm("REAL_INTERVAL_COVER_SUBINTERVAL"))
   })
   log.attempt("REAL_CONTINUOUS_ON_FIXPOINT", () => {
-    sthm(@sarkovskii.real_continuous_on_fixpoint())
+    sthm(@sarkovskii.thm("REAL_CONTINUOUS_ON_FIXPOINT"))
   })
   log.attempt("REAL_INTERVAL_COVER_FIXPOINT", () => {
-    sthm(@sarkovskii.real_interval_cover_fixpoint())
+    sthm(@sarkovskii.thm("REAL_INTERVAL_COVER_FIXPOINT"))
   })
   log.attempt("REAL_CONTINUOUS_ON_ITER", () => {
-    sthm(@sarkovskii.real_continuous_on_iter())
+    sthm(@sarkovskii.thm("REAL_CONTINUOUS_ON_ITER"))
   })
   log.attempt("REAL_INTERVAL_COVER_CHAIN", () => {
-    sthm(@sarkovskii.real_interval_cover_chain())
+    sthm(@sarkovskii.thm("REAL_INTERVAL_COVER_CHAIN"))
   })
   log.attempt("REAL_INTERVAL_COVER_CYCLE", () => {
-    sthm(@sarkovskii.real_interval_cover_cycle())
+    sthm(@sarkovskii.thm("REAL_INTERVAL_COVER_CYCLE"))
   })
   log.attempt("REAL_INTERVAL_COVER_CYCLE_MINIMAL_PERIOD_GEN", () => {
-    sthm(@sarkovskii.real_interval_cover_cycle_minimal_period_gen())
+    sthm(@sarkovskii.thm("REAL_INTERVAL_COVER_CYCLE_MINIMAL_PERIOD_GEN"))
   })
   log.attempt("REAL_INTERVAL_ORDERED_FIRST_RETURN_CYCLE", () => {
-    sthm(@sarkovskii.real_interval_ordered_first_return_cycle())
+    sthm(@sarkovskii.thm("REAL_INTERVAL_ORDERED_FIRST_RETURN_CYCLE"))
   })
   log.attempt("REAL_INTERVAL_ORDERED_FIRST_RETURN_CYCLE_NONMULTIPLE", () => {
-    sthm(@sarkovskii.real_interval_ordered_first_return_cycle_nonmultiple())
+    sthm(@sarkovskii.thm("REAL_INTERVAL_ORDERED_FIRST_RETURN_CYCLE_NONMULTIPLE"))
   })
   log.attempt("REAL_INTERVAL_ORDERED_SIMPLE_CYCLE", () => {
-    sthm(@sarkovskii.real_interval_ordered_simple_cycle())
+    sthm(@sarkovskii.thm("REAL_INTERVAL_ORDERED_SIMPLE_CYCLE"))
   })
   log.attempt("REAL_INTERVAL_COVER_CYCLE_MINIMAL_PERIOD", () => {
-    sthm(@sarkovskii.real_interval_cover_cycle_minimal_period())
+    sthm(@sarkovskii.thm("REAL_INTERVAL_COVER_CYCLE_MINIMAL_PERIOD"))
   })
   log.attempt("ODD_PERIOD_ORDERED_SIMPLE_CYCLE", () => {
-    sthm(@sarkovskii.odd_period_ordered_simple_cycle())
+    sthm(@sarkovskii.thm("ODD_PERIOD_ORDERED_SIMPLE_CYCLE"))
   })
   log.attempt("ODD_PERIOD_IMP_LARGER_NONMULTIPLE_PERIOD", () => {
-    sthm(@sarkovskii.odd_period_imp_larger_nonmultiple_period())
+    sthm(@sarkovskii.thm("ODD_PERIOD_IMP_LARGER_NONMULTIPLE_PERIOD"))
   })
   log.attempt("ODD_PERIOD_IMP_LARGER_PERIOD", () => {
-    sthm(@sarkovskii.odd_period_imp_larger_period())
+    sthm(@sarkovskii.thm("ODD_PERIOD_IMP_LARGER_PERIOD"))
   })
   log.attempt("LEAST_ODD_PERIOD_ORDERED_CYCLE", () => {
-    sthm(@sarkovskii.least_odd_period_ordered_cycle())
+    sthm(@sarkovskii.thm("LEAST_ODD_PERIOD_ORDERED_CYCLE"))
   })
   log.attempt("HAS_PERIOD_ORDERED_CYCLE", () => {
-    sthm(@sarkovskii.has_period_ordered_cycle())
+    sthm(@sarkovskii.thm("HAS_PERIOD_ORDERED_CYCLE"))
   })
   log.attempt("FINITE_CYCLIC_4_TWO_CYCLE", () => {
-    sthm(@sarkovskii.finite_cyclic_4_two_cycle())
+    sthm(@sarkovskii.thm("FINITE_CYCLIC_4_TWO_CYCLE"))
   })
   log.attempt("REAL_INTERVAL_ORDERED_TWO_CYCLE", () => {
-    sthm(@sarkovskii.real_interval_ordered_two_cycle())
+    sthm(@sarkovskii.thm("REAL_INTERVAL_ORDERED_TWO_CYCLE"))
   })
   log.attempt("PERIOD_4_IMP_PERIOD_2", () => {
-    sthm(@sarkovskii.period_4_imp_period_2())
+    sthm(@sarkovskii.thm("PERIOD_4_IMP_PERIOD_2"))
   })
   log.attempt("FINITE_REAL_CYCLE_DESCENT", () => {
-    sthm(@sarkovskii.finite_real_cycle_descent())
+    sthm(@sarkovskii.thm("FINITE_REAL_CYCLE_DESCENT"))
   })
   log.attempt("HAS_PERIOD_IMP_PERIOD_1", () => {
-    sthm(@sarkovskii.has_period_imp_period_1())
+    sthm(@sarkovskii.thm("HAS_PERIOD_IMP_PERIOD_1"))
   })
   log.attempt("LEAST_ODD_PERIOD_IMP_EVEN_PERIODS_INDEXED", () => {
-    sthm(@sarkovskii.least_odd_period_imp_even_periods_indexed())
+    sthm(@sarkovskii.thm("LEAST_ODD_PERIOD_IMP_EVEN_PERIODS_INDEXED"))
   })
   log.attempt("LEAST_ODD_PERIOD_IMP_EVEN_PERIODS", () => {
-    sthm(@sarkovskii.least_odd_period_imp_even_periods())
+    sthm(@sarkovskii.thm("LEAST_ODD_PERIOD_IMP_EVEN_PERIODS"))
   })
   log.attempt("ODD_PERIOD_IMP_EVEN_PERIOD", () => {
-    sthm(@sarkovskii.odd_period_imp_even_period())
+    sthm(@sarkovskii.thm("ODD_PERIOD_IMP_EVEN_PERIOD"))
   })
   log.attempt("HAS_PERIOD_SQUARE_CASES", () => {
-    sthm(@sarkovskii.has_period_square_cases())
+    sthm(@sarkovskii.thm("HAS_PERIOD_SQUARE_CASES"))
   })
   log.attempt("HAS_PERIOD_SQUARE_IMP_DOUBLE", () => {
-    sthm(@sarkovskii.has_period_square_imp_double())
+    sthm(@sarkovskii.thm("HAS_PERIOD_SQUARE_IMP_DOUBLE"))
   })
   log.attempt("HAS_PERIOD_POWER2_MULTIPLE_IMP_ITER", () => {
-    sthm(@sarkovskii.has_period_power2_multiple_imp_iter())
+    sthm(@sarkovskii.thm("HAS_PERIOD_POWER2_MULTIPLE_IMP_ITER"))
   })
   log.attempt("HAS_PERIOD_ITER_POWER2_IMP_MULTIPLE", () => {
-    sthm(@sarkovskii.has_period_iter_power2_imp_multiple())
+    sthm(@sarkovskii.thm("HAS_PERIOD_ITER_POWER2_IMP_MULTIPLE"))
   })
   log.attempt("HAS_PERIOD_POWER2_SUC_IMP_POWER2", () => {
-    sthm(@sarkovskii.has_period_power2_suc_imp_power2())
+    sthm(@sarkovskii.thm("HAS_PERIOD_POWER2_SUC_IMP_POWER2"))
   })
   log.attempt("HAS_PERIOD_POWER2_MONO", () => {
-    sthm(@sarkovskii.has_period_power2_mono())
+    sthm(@sarkovskii.thm("HAS_PERIOD_POWER2_MONO"))
   })
-  log.attempt("ODD_POS", () => sthm(@sarkovskii.odd_pos()))
-  log.attempt("ODD_GT_1_IMP_GT_2", () => sthm(@sarkovskii.odd_gt_1_imp_gt_2()))
-  log.attempt("EVEN_POS_IMP_GT_1", () => sthm(@sarkovskii.even_pos_imp_gt_1()))
-  log.attempt("POWER2_SPLIT", () => sthm(@sarkovskii.power2_split()))
+  log.attempt("ODD_POS", () => sthm(@sarkovskii.thm("ODD_POS")))
+  log.attempt("ODD_GT_1_IMP_GT_2", () => sthm(@sarkovskii.thm("ODD_GT_1_IMP_GT_2")))
+  log.attempt("EVEN_POS_IMP_GT_1", () => sthm(@sarkovskii.thm("EVEN_POS_IMP_GT_1")))
+  log.attempt("POWER2_SPLIT", () => sthm(@sarkovskii.thm("POWER2_SPLIT")))
   log.attempt("ODD_FACTOR_PERIOD_IMP_LATER_PERIOD", () => {
-    sthm(@sarkovskii.odd_factor_period_imp_later_period())
+    sthm(@sarkovskii.thm("ODD_FACTOR_PERIOD_IMP_LATER_PERIOD"))
   })
   log.attempt("sarkovskii_precedes", () => {
-    sthm(@sarkovskii.sarkovskii_precedes())
+    sthm(@sarkovskii.thm("sarkovskii_precedes"))
   })
   log.attempt("SARKOVSKII_PRECEDES_POS", () => {
-    sthm(@sarkovskii.sarkovskii_precedes_pos())
+    sthm(@sarkovskii.thm("SARKOVSKII_PRECEDES_POS"))
   })
   log.attempt("ODD_POWER2_FACTOR_LE", () => {
-    sthm(@sarkovskii.odd_power2_factor_le())
+    sthm(@sarkovskii.thm("ODD_POWER2_FACTOR_LE"))
   })
   log.attempt("ODD_POWER2_FACTOR_UNIQUE", () => {
-    sthm(@sarkovskii.odd_power2_factor_unique())
+    sthm(@sarkovskii.thm("ODD_POWER2_FACTOR_UNIQUE"))
   })
   log.attempt("SARKOVSKII_PRECEDES_ODD_FACTORS", () => {
-    sthm(@sarkovskii.sarkovskii_precedes_odd_factors())
+    sthm(@sarkovskii.thm("SARKOVSKII_PRECEDES_ODD_FACTORS"))
   })
   log.attempt("SARKOVSKII_PRECEDES_IRREFLEXIVE", () => {
-    sthm(@sarkovskii.sarkovskii_precedes_irreflexive())
+    sthm(@sarkovskii.thm("SARKOVSKII_PRECEDES_IRREFLEXIVE"))
   })
   log.attempt("SARKOVSKII_PRECEDES_TRANSITIVE", () => {
-    sthm(@sarkovskii.sarkovskii_precedes_transitive())
+    sthm(@sarkovskii.thm("SARKOVSKII_PRECEDES_TRANSITIVE"))
   })
   log.attempt("SARKOVSKII_PRECEDES_ASYMMETRIC", () => {
-    sthm(@sarkovskii.sarkovskii_precedes_asymmetric())
+    sthm(@sarkovskii.thm("SARKOVSKII_PRECEDES_ASYMMETRIC"))
   })
   log.attempt("SARKOVSKII_PRECEDES_TRICHOTOMY", () => {
-    sthm(@sarkovskii.sarkovskii_precedes_trichotomy())
+    sthm(@sarkovskii.thm("SARKOVSKII_PRECEDES_TRICHOTOMY"))
   })
   log.attempt("SARKOVSKII_PRECEDES_3", () => {
-    sthm(@sarkovskii.sarkovskii_precedes_3())
+    sthm(@sarkovskii.thm("SARKOVSKII_PRECEDES_3"))
   })
   log.attempt("SARKOVSKII_3_PRECEDES", () => {
-    sthm(@sarkovskii.sarkovskii_3_precedes())
+    sthm(@sarkovskii.thm("SARKOVSKII_3_PRECEDES"))
   })
   log.attempt("SARKOVSKII_1_PRECEDES", () => {
-    sthm(@sarkovskii.sarkovskii_1_precedes())
+    sthm(@sarkovskii.thm("SARKOVSKII_1_PRECEDES"))
   })
   log.attempt("SARKOVSKII_PRECEDES_1", () => {
-    sthm(@sarkovskii.sarkovskii_precedes_1())
+    sthm(@sarkovskii.thm("SARKOVSKII_PRECEDES_1"))
   })
   log.attempt("SARKOVSKII_PRECEDES_IMP_PERIOD", () => {
-    sthm(@sarkovskii.sarkovskii_precedes_imp_period())
+    sthm(@sarkovskii.thm("SARKOVSKII_PRECEDES_IMP_PERIOD"))
   })
-  log.attempt("SARKOVSKII_THEOREM", () => sthm(@sarkovskii.sarkovskii_theorem()))
+  log.attempt("SARKOVSKII_THEOREM", () => sthm(@sarkovskii.thm("SARKOVSKII_THEOREM")))
   log.attempt("PERIOD_3_IMP_ALL_PERIODS", () => {
-    sthm(@sarkovskii.period_3_imp_all_periods())
+    sthm(@sarkovskii.thm("PERIOD_3_IMP_ALL_PERIODS"))
   })
-  log.attempt("has_period_on", () => sthm(@sarkovskii.has_period_on()))
+  log.attempt("has_period_on", () => sthm(@sarkovskii.thm("has_period_on")))
   log.attempt("REAL_CONTINUOUS_ON_EQ_CONTINUOUS_MAP", () => {
-    sthm(@sarkovskii.real_continuous_on_eq_continuous_map())
+    sthm(@sarkovskii.thm("REAL_CONTINUOUS_ON_EQ_CONTINUOUS_MAP"))
   })
-  log.attempt("REAL_HOMEOMORPHISM", () => sthm(@sarkovskii.real_homeomorphism()))
-  log.attempt("ITER_CONJUGATE_ON", () => sthm(@sarkovskii.iter_conjugate_on()))
+  log.attempt("REAL_HOMEOMORPHISM", () => sthm(@sarkovskii.thm("REAL_HOMEOMORPHISM")))
+  log.attempt("ITER_CONJUGATE_ON", () => sthm(@sarkovskii.thm("ITER_CONJUGATE_ON")))
   log.attempt("MINIMAL_PERIOD_CONJUGATE_ON", () => {
-    sthm(@sarkovskii.minimal_period_conjugate_on())
+    sthm(@sarkovskii.thm("MINIMAL_PERIOD_CONJUGATE_ON"))
   })
   log.attempt("HAS_PERIOD_ON_CONJUGATE", () => {
-    sthm(@sarkovskii.has_period_on_conjugate())
+    sthm(@sarkovskii.thm("HAS_PERIOD_ON_CONJUGATE"))
   })
   log.attempt("REAL_CONTINUOUS_EXTENSION_INTO_REALINTERVAL", () => {
-    sthm(@sarkovskii.real_continuous_extension_into_realinterval())
+    sthm(@sarkovskii.thm("REAL_CONTINUOUS_EXTENSION_INTO_REALINTERVAL"))
   })
   log.attempt("ITER_EQ_ON_EXTENSION", () => {
-    sthm(@sarkovskii.iter_eq_on_extension())
+    sthm(@sarkovskii.thm("ITER_EQ_ON_EXTENSION"))
   })
   log.attempt("MINIMAL_PERIOD_EQ_ON_EXTENSION", () => {
-    sthm(@sarkovskii.minimal_period_eq_on_extension())
+    sthm(@sarkovskii.thm("MINIMAL_PERIOD_EQ_ON_EXTENSION"))
   })
   log.attempt("PERIODIC_POINT_IN_EXTENSION_RANGE", () => {
-    sthm(@sarkovskii.periodic_point_in_extension_range())
+    sthm(@sarkovskii.thm("PERIODIC_POINT_IN_EXTENSION_RANGE"))
   })
   log.attempt("HAS_PERIOD_EXTENSION_EQ", () => {
-    sthm(@sarkovskii.has_period_extension_eq())
+    sthm(@sarkovskii.thm("HAS_PERIOD_EXTENSION_EQ"))
   })
   log.attempt("SARKOVSKII_THEOREM_CLOSED_REALINTERVAL", () => {
-    sthm(@sarkovskii.sarkovskii_theorem_closed_realinterval())
+    sthm(@sarkovskii.thm("SARKOVSKII_THEOREM_CLOSED_REALINTERVAL"))
   })
   log.attempt("SARKOVSKII_THEOREM_HOMEOMORPHIC_CLOSED", () => {
-    sthm(@sarkovskii.sarkovskii_theorem_homeomorphic_closed())
+    sthm(@sarkovskii.thm("SARKOVSKII_THEOREM_HOMEOMORPHIC_CLOSED"))
   })
   log.attempt("REAL_AFFINITY_HOMEOMORPHISM", () => {
-    sthm(@sarkovskii.real_affinity_homeomorphism())
+    sthm(@sarkovskii.thm("REAL_AFFINITY_HOMEOMORPHISM"))
   })
   log.attempt("REAL_EXP_HOMEOMORPHISM", () => {
-    sthm(@sarkovskii.real_exp_homeomorphism())
+    sthm(@sarkovskii.thm("REAL_EXP_HOMEOMORPHISM"))
   })
   log.attempt("REAL_SHRINK_NONNEGATIVE_HOMEOMORPHISM", () => {
-    sthm(@sarkovskii.real_shrink_nonnegative_homeomorphism())
+    sthm(@sarkovskii.thm("REAL_SHRINK_NONNEGATIVE_HOMEOMORPHISM"))
   })
   log.attempt("REAL_UNIT_OPEN_HOMEOMORPHIC_UNIV", () => {
-    sthm(@sarkovskii.real_unit_open_homeomorphic_univ())
+    sthm(@sarkovskii.thm("REAL_UNIT_OPEN_HOMEOMORPHIC_UNIV"))
   })
   log.attempt("REAL_UNIT_HALFOPEN_HOMEOMORPHIC_NONNEGATIVE", () => {
-    sthm(@sarkovskii.real_unit_halfopen_homeomorphic_nonnegative())
+    sthm(@sarkovskii.thm("REAL_UNIT_HALFOPEN_HOMEOMORPHIC_NONNEGATIVE"))
   })
   log.attempt("REAL_NORMALIZE_OPEN_INTERVAL", () => {
-    sthm(@sarkovskii.real_normalize_open_interval())
+    sthm(@sarkovskii.thm("REAL_NORMALIZE_OPEN_INTERVAL"))
   })
   log.attempt("REAL_NORMALIZE_RIGHT_OPEN_INTERVAL", () => {
-    sthm(@sarkovskii.real_normalize_right_open_interval())
+    sthm(@sarkovskii.thm("REAL_NORMALIZE_RIGHT_OPEN_INTERVAL"))
   })
   log.attempt("REAL_NORMALIZE_LEFT_OPEN_INTERVAL", () => {
-    sthm(@sarkovskii.real_normalize_left_open_interval())
+    sthm(@sarkovskii.thm("REAL_NORMALIZE_LEFT_OPEN_INTERVAL"))
   })
   log.attempt("REAL_OPEN_INTERVAL_HOMEOMORPHIC_UNIV", () => {
-    sthm(@sarkovskii.real_open_interval_homeomorphic_univ())
+    sthm(@sarkovskii.thm("REAL_OPEN_INTERVAL_HOMEOMORPHIC_UNIV"))
   })
   log.attempt("REAL_RIGHT_OPEN_INTERVAL_HOMEOMORPHIC_NONNEGATIVE", () => {
-    sthm(@sarkovskii.real_right_open_interval_homeomorphic_nonnegative())
+    sthm(@sarkovskii.thm("REAL_RIGHT_OPEN_INTERVAL_HOMEOMORPHIC_NONNEGATIVE"))
   })
   log.attempt("REAL_LEFT_OPEN_INTERVAL_HOMEOMORPHIC_NONNEGATIVE", () => {
-    sthm(@sarkovskii.real_left_open_interval_homeomorphic_nonnegative())
+    sthm(@sarkovskii.thm("REAL_LEFT_OPEN_INTERVAL_HOMEOMORPHIC_NONNEGATIVE"))
   })
   log.attempt("REAL_OPEN_UPPER_RAY_HOMEOMORPHIC_UNIV", () => {
-    sthm(@sarkovskii.real_open_upper_ray_homeomorphic_univ())
+    sthm(@sarkovskii.thm("REAL_OPEN_UPPER_RAY_HOMEOMORPHIC_UNIV"))
   })
   log.attempt("REAL_OPEN_LOWER_RAY_HOMEOMORPHIC_UNIV", () => {
-    sthm(@sarkovskii.real_open_lower_ray_homeomorphic_univ())
+    sthm(@sarkovskii.thm("REAL_OPEN_LOWER_RAY_HOMEOMORPHIC_UNIV"))
   })
   log.attempt("IS_REALINTERVAL_HOMEOMORPHIC_CLOSED", () => {
-    sthm(@sarkovskii.is_realinterval_homeomorphic_closed())
+    sthm(@sarkovskii.thm("IS_REALINTERVAL_HOMEOMORPHIC_CLOSED"))
   })
   log.attempt("SARKOVSKII_THEOREM_ON_REALINTERVAL", () => {
-    sthm(@sarkovskii.sarkovskii_theorem_on_realinterval())
+    sthm(@sarkovskii.thm("SARKOVSKII_THEOREM_ON_REALINTERVAL"))
   })
   log.attempt("PERIOD_3_IMP_ALL_PERIODS_ON_REALINTERVAL", () => {
-    sthm(@sarkovskii.period_3_imp_all_periods_on_realinterval())
+    sthm(@sarkovskii.thm("PERIOD_3_IMP_ALL_PERIODS_ON_REALINTERVAL"))
   })
   // END generated theorem list
   let tm = @term_syntax.parse_term

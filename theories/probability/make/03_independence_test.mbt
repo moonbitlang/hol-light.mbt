@@ -30,112 +30,112 @@ test "Probability/independence matches Probability/independence.ml" {
   log.show_theory_trace("Probability/independence")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("indep_events", () => sthm(@independence.indep_events()))
-  log.attempt("INDEP_EVENTS_SYM", () => sthm(@independence.indep_events_sym()))
+  log.attempt("indep_events", () => sthm(@independence.thm("indep_events")))
+  log.attempt("INDEP_EVENTS_SYM", () => sthm(@independence.thm("INDEP_EVENTS_SYM")))
   log.attempt("INDEP_EVENTS_EMPTY", () => {
-    sthm(@independence.indep_events_empty())
+    sthm(@independence.thm("INDEP_EVENTS_EMPTY"))
   })
   log.attempt("INDEP_EVENTS_SPACE", () => {
-    sthm(@independence.indep_events_space())
+    sthm(@independence.thm("INDEP_EVENTS_SPACE"))
   })
   log.attempt("INDEP_EVENTS_COMPL", () => {
-    sthm(@independence.indep_events_compl())
+    sthm(@independence.thm("INDEP_EVENTS_COMPL"))
   })
   log.attempt("INDEP_EVENTS_COMPL_BOTH", () => {
-    sthm(@independence.indep_events_compl_both())
+    sthm(@independence.thm("INDEP_EVENTS_COMPL_BOTH"))
   })
   log.attempt("INDEP_EVENTS_PROB_ZERO", () => {
-    sthm(@independence.indep_events_prob_zero())
+    sthm(@independence.thm("INDEP_EVENTS_PROB_ZERO"))
   })
   log.attempt("INDEP_EVENTS_PROB_ONE", () => {
-    sthm(@independence.indep_events_prob_one())
+    sthm(@independence.thm("INDEP_EVENTS_PROB_ONE"))
   })
-  log.attempt("limsup_events", () => sthm(@independence.limsup_events()))
-  log.attempt("LIMSUP_EVENTS_ALT", () => sthm(@independence.limsup_events_alt()))
-  log.attempt("COND_PROB_SELF", () => sthm(@independence.cond_prob_self()))
-  log.attempt("COND_PROB_INTER", () => sthm(@independence.cond_prob_inter()))
+  log.attempt("limsup_events", () => sthm(@independence.thm("limsup_events")))
+  log.attempt("LIMSUP_EVENTS_ALT", () => sthm(@independence.thm("LIMSUP_EVENTS_ALT")))
+  log.attempt("COND_PROB_SELF", () => sthm(@independence.thm("COND_PROB_SELF")))
+  log.attempt("COND_PROB_INTER", () => sthm(@independence.thm("COND_PROB_INTER")))
   log.attempt("INDEP_EVENTS_COND_PROB", () => {
-    sthm(@independence.indep_events_cond_prob())
+    sthm(@independence.thm("INDEP_EVENTS_COND_PROB"))
   })
   log.attempt("LIMSUP_EVENTS_IN_EVENTS", () => {
-    sthm(@independence.limsup_events_in_events())
+    sthm(@independence.thm("LIMSUP_EVENTS_IN_EVENTS"))
   })
   log.attempt("LIMSUP_SUBSET_TAIL", () => {
-    sthm(@independence.limsup_subset_tail())
+    sthm(@independence.thm("LIMSUP_SUBSET_TAIL"))
   })
   log.attempt("TAIL_UNION_DECREASING", () => {
-    sthm(@independence.tail_union_decreasing())
+    sthm(@independence.thm("TAIL_UNION_DECREASING"))
   })
   log.attempt("COUNTABLE_GSPEC_NUM", () => {
-    sthm(@independence.countable_gspec_num())
+    sthm(@independence.thm("COUNTABLE_GSPEC_NUM"))
   })
   log.attempt("TAIL_UNION_IN_EVENTS", () => {
-    sthm(@independence.tail_union_in_events())
+    sthm(@independence.thm("TAIL_UNION_IN_EVENTS"))
   })
   log.attempt("UNIONS_IMAGE_NUMSEG_FULL", () => {
-    sthm(@independence.unions_image_numseg_full())
+    sthm(@independence.thm("UNIONS_IMAGE_NUMSEG_FULL"))
   })
   log.attempt("PROB_FINITE_SUBADDITIVE'", () => {
-    sthm(@independence.prob_finite_subadditive_p())
+    sthm(@independence.thm("PROB_FINITE_SUBADDITIVE'"))
   })
   log.attempt("PROB_CONTINUITY_FROM_BELOW'", () => {
-    sthm(@independence.prob_continuity_from_below_p())
+    sthm(@independence.thm("PROB_CONTINUITY_FROM_BELOW'"))
   })
   log.attempt("FINITE_UNION_CONVERGENCE", () => {
-    sthm(@independence.finite_union_convergence())
+    sthm(@independence.thm("FINITE_UNION_CONVERGENCE"))
   })
   log.attempt("FINITE_UNION_BOUNDED_BY_INFSUM", () => {
-    sthm(@independence.finite_union_bounded_by_infsum())
+    sthm(@independence.thm("FINITE_UNION_BOUNDED_BY_INFSUM"))
   })
   log.attempt("PROB_COUNTABLE_SUBADDITIVE_INDEXED", () => {
-    sthm(@independence.prob_countable_subadditive_indexed())
+    sthm(@independence.thm("PROB_COUNTABLE_SUBADDITIVE_INDEXED"))
   })
   log.attempt("PROB_COUNTABLE_UNION_ZERO", () => {
-    sthm(@independence.prob_countable_union_zero())
+    sthm(@independence.thm("PROB_COUNTABLE_UNION_ZERO"))
   })
   log.attempt("PROB_COUNTABLE_INTER_ONE", () => {
-    sthm(@independence.prob_countable_inter_one())
+    sthm(@independence.thm("PROB_COUNTABLE_INTER_ONE"))
   })
   log.attempt("REAL_LE_SEQUENTIALLY", () => {
-    sthm(@independence.real_le_sequentially())
+    sthm(@independence.thm("REAL_LE_SEQUENTIALLY"))
   })
-  log.attempt("UNIONS_GEQ_SHIFT", () => sthm(@independence.unions_geq_shift()))
+  log.attempt("UNIONS_GEQ_SHIFT", () => sthm(@independence.thm("UNIONS_GEQ_SHIFT")))
   log.attempt("PROB_TAIL_SUBADDITIVE", () => {
-    sthm(@independence.prob_tail_subadditive())
+    sthm(@independence.thm("PROB_TAIL_SUBADDITIVE"))
   })
   log.attempt("TAIL_INFSUM_TENDS_TO_ZERO", () => {
-    sthm(@independence.tail_infsum_tends_to_zero())
+    sthm(@independence.thm("TAIL_INFSUM_TENDS_TO_ZERO"))
   })
   log.attempt("FIRST_BOREL_CANTELLI", () => {
-    sthm(@independence.first_borel_cantelli())
+    sthm(@independence.thm("FIRST_BOREL_CANTELLI"))
   })
-  log.attempt("indep_events_seq", () => sthm(@independence.indep_events_seq()))
+  log.attempt("indep_events_seq", () => sthm(@independence.thm("indep_events_seq")))
   log.attempt("INTERS_IMAGE_NUMSEG_SUC", () => {
-    sthm(@independence.inters_image_numseg_suc())
+    sthm(@independence.thm("INTERS_IMAGE_NUMSEG_SUC"))
   })
   log.attempt("INDEP_COMPL_SINGLE_INTER", () => {
-    sthm(@independence.indep_compl_single_inter())
+    sthm(@independence.thm("INDEP_COMPL_SINGLE_INTER"))
   })
   log.attempt("INDEP_COMPL_INTERS_NUMSEG_BOTH", () => {
-    sthm(@independence.indep_compl_inters_numseg_both())
+    sthm(@independence.thm("INDEP_COMPL_INTERS_NUMSEG_BOTH"))
   })
   log.attempt("INDEP_COMPL_INTERS_NUMSEG", () => {
-    sthm(@independence.indep_compl_inters_numseg())
+    sthm(@independence.thm("INDEP_COMPL_INTERS_NUMSEG"))
   })
   log.attempt("PRODUCT_ONE_MINUS_LE_EXP_NEG", () => {
-    sthm(@independence.product_one_minus_le_exp_neg())
+    sthm(@independence.thm("PRODUCT_ONE_MINUS_LE_EXP_NEG"))
   })
   log.attempt("NONNEG_PARTIAL_SUMS_UNBOUNDED", () => {
-    sthm(@independence.nonneg_partial_sums_unbounded())
+    sthm(@independence.thm("NONNEG_PARTIAL_SUMS_UNBOUNDED"))
   })
   log.attempt("PRODUCT_ONE_MINUS_TENDS_TO_ZERO", () => {
-    sthm(@independence.product_one_minus_tends_to_zero())
+    sthm(@independence.thm("PRODUCT_ONE_MINUS_TENDS_TO_ZERO"))
   })
   log.attempt("TAIL_UNION_PROB_ONE", () => {
-    sthm(@independence.tail_union_prob_one())
+    sthm(@independence.thm("TAIL_UNION_PROB_ONE"))
   })
   log.attempt("SECOND_BOREL_CANTELLI", () => {
-    sthm(@independence.second_borel_cantelli())
+    sthm(@independence.thm("SECOND_BOREL_CANTELLI"))
   })
   // END generated theorem list
   let _ = @term_syntax.parse_term

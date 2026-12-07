@@ -4,15 +4,15 @@
 let thm_store : @theory.Store = @theory.store("Functionspaces/utils")
 
 ///|
-/// EQ_TO_IMP
-fn step_1() -> Unit raise {
-  thm_store.set("EQ_TO_IMP", @class.taut(@term_syntax.parse_term("∀ P : Bool, ∀ Q : Bool, (P == Q) == ((P → Q) && (Q → P))")))
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
 }
 
 ///|
-/// `EQ_TO_IMP`
-pub fn eq_to_imp() -> @kernel.Thm {
-  thm_store.get("EQ_TO_IMP")
+/// EQ_TO_IMP
+fn step_1() -> Unit raise {
+  thm_store.set("EQ_TO_IMP", @class.taut(@term_syntax.parse_term("∀ P : Bool, ∀ Q : Bool, (P == Q) == ((P → Q) && (Q → P))")))
 }
 
 ///|
@@ -22,21 +22,9 @@ fn step_2() -> Unit raise {
 }
 
 ///|
-/// `EQ_NOT`
-pub fn eq_not() -> @kernel.Thm {
-  thm_store.get("EQ_NOT")
-}
-
-///|
 /// LET_DEFS
 fn step_3() -> Unit raise {
-  thm_store.set("LET_DEFS", @bool.conj(@pair.let_def(), @pair.let_end_def()))
-}
-
-///|
-/// `LET_DEFS`
-pub fn let_defs() -> @kernel.Thm {
-  thm_store.get("LET_DEFS")
+  thm_store.set("LET_DEFS", @bool.conj(@pair.thm("LET_DEF"), @pair.thm("LET_END_DEF")))
 }
 
 ///|
@@ -158,7 +146,7 @@ pub fn gen_pure_mp_rewr_tac(x21 : (@kernel.Term) -> @kernel.Term raise, x22 : @k
   }
   fn(x32 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
     let (_, c) as g = x32
-    let th_1 = Ref::{ val: @bool.truth() }
+    let th_1 = Ref::{ val: @bool.thm("TRUTH") }
     let match_term : (@kernel.Term) -> Bool raise = fn(x33 : @kernel.Term) -> Bool {
       let t_1 = x33
       try {
@@ -173,7 +161,7 @@ pub fn gen_pure_mp_rewr_tac(x21 : (@kernel.Term) -> @kernel.Term raise, x22 : @k
     }
     ignore(@basics.find_term(match_term, sel(c)))
     let (_, big_th) = @bool.eq_imp_rule(@simp.once_rewrite_conv(@list.List([@bool.undisch(@bool.spec_all(th_1.val))]))(c))
-    let t34 = @simp.once_rewrite_rule(@list.List([@theorems.imp_imp()]))
+    let t34 = @simp.once_rewrite_rule(@list.List([@theorems.thm("IMP_IMP")]))
     let mp_th = (fn(x35 : @kernel.Thm) -> @kernel.Thm raise {
       @bool.gen_all(t34(x35))
     })(@bool.disch_all(big_th))
@@ -277,7 +265,7 @@ pub fn cases_rewrite_tac(x46 : @kernel.Thm, x47 : (@list.List[(String, @kernel.T
       }
     }
   }
-  let th_1 = Ref::{ val: @bool.truth() }
+  let th_1 = Ref::{ val: @bool.thm("TRUTH") }
   ignore(@basics.find_term(fn(x56 : @kernel.Term) -> Bool {
     let t_1 = x56
     try {
@@ -290,7 +278,7 @@ pub fn cases_rewrite_tac(x46 : @kernel.Thm, x47 : (@list.List[(String, @kernel.T
       _ => false
     }
   }, c))
-  let t63 = @simp.rewrite_rule(@list.List([@class.not_clauses()]))
+  let t63 = @simp.rewrite_rule(@list.List([@class.thm("NOT_CLAUSES")]))
   let t65 = @tactics.pop_assum(fn(x64 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     (fn(x60 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
       let s61 = @tactics.assume_tac(x60)
@@ -477,7 +465,7 @@ fn step_11() -> Unit {
     let t104 = @tactics.conv_tac(@equal.top_depth_conv(@equal.changed_conv(simp_horn_conv_v1)))
     @tactics.then_tac(@tactics.then_tac(@tactics.try_tac(fn(x102 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
       let g = x102
-      let t103 = @simp.rewrite_tac(@list.List([@theorems.imp_imp()]))
+      let t103 = @simp.rewrite_tac(@list.List([@theorems.thm("IMP_IMP")]))
       @tactics.then_tac(@tactics.mp_tac(conjs(xs)), t103)(g)
     }), t104), t105)
   }))
@@ -613,7 +601,7 @@ pub fn gconv_tac(x : @equal.Conv) -> @tactics.Tactic raise {
 /// `LET_RULE`
 pub fn let_rule(x128 : @kernel.Thm) -> @kernel.Thm raise {
   let thm = x128
-  @simp.rewrite_rule(@list.List([@pair.let_def(), @pair.let_end_def()]))(thm)
+  @simp.rewrite_rule(@list.List([@pair.thm("LET_DEF"), @pair.thm("LET_END_DEF")]))(thm)
 }
 
 ///|
@@ -621,7 +609,7 @@ pub fn let_rule(x128 : @kernel.Thm) -> @kernel.Thm raise {
 pub fn let_rule_l(x129 : @list.List[@kernel.Thm], x130 : @kernel.Thm) -> @kernel.Thm raise {
   let l = x129
   let thm = x130
-  @simp.rewrite_rule((@list.List([@pair.let_def(), @pair.let_end_def()])).concat(l))(thm)
+  @simp.rewrite_rule((@list.List([@pair.thm("LET_DEF"), @pair.thm("LET_END_DEF")])).concat(l))(thm)
 }
 
 ///|

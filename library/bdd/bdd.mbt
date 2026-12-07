@@ -425,7 +425,7 @@ pub fn[TA, TB] mk_utable(
   let _ = x45
   let t46 = Ref::{ val: @lib.undefined(), }
   let t47 = Ref::{ val: 1L, }
-  (Ref::{ val: @lib.single(0L, ((0L, 0L, 0L), @bool.truth())), }, t47, t46)
+  (Ref::{ val: @lib.single(0L, ((0L, 0L, 0L), @bool.thm("TRUTH"))), }, t47, t46)
 }
 
 ///|
@@ -1197,7 +1197,7 @@ fn step_11() -> Unit raise {
   let and_tm = @term_syntax.parse_term("op_slash_bslash")
   let t1_tm = @term_syntax.parse_term("(t1 : Bool)")
   let t2_tm = @term_syntax.parse_term("(t2 : Bool)")
-  let pth = @bool.specl(@list.List([t1_tm, t2_tm]), @theorems.conj_sym())
+  let pth = @bool.specl(@list.List([t1_tm, t2_tm]), @theorems.thm("CONJ_SYM"))
   bdd_and_v1_c.set(x105 => {
     let (vtable, utable, ctable) = x105
     fn(

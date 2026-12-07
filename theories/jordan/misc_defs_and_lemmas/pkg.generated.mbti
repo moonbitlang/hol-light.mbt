@@ -6,23 +6,11 @@ import {
 }
 
 // Values
-pub fn abs_prod() -> @hol_light_kernel.Thm
-
-pub fn abs_square() -> @hol_light_kernel.Thm
-
-pub fn abs_square_le() -> @hol_light_kernel.Thm
-
-pub fn affine() -> @hol_light_kernel.Thm
-
 pub fn affine_convex_hull() -> @hol_light_kernel.Term
-
-pub fn affine_dim() -> @hol_light_kernel.Thm
 
 pub fn affine_dim0() -> @hol_light_kernel.Term
 
 pub fn affine_dim_subset() -> @hol_light_kernel.Term
-
-pub fn affine_hull() -> @hol_light_kernel.Thm
 
 pub fn affine_hull_affine() -> @hol_light_kernel.Term
 
@@ -30,157 +18,17 @@ pub fn affine_hull_minimal() -> @hol_light_kernel.Term
 
 pub fn affine_postulate() -> @hol_light_kernel.Term
 
-pub fn bij_card() -> @hol_light_kernel.Thm
-
-pub fn bij_inverse() -> @hol_light_kernel.Thm
-
-pub fn card_delete_choice() -> @hol_light_kernel.Thm
-
-pub fn card_ge_refl() -> @hol_light_kernel.Thm
-
-pub fn card_sing() -> @hol_light_kernel.Thm
-
-pub fn collinear() -> @hol_light_kernel.Thm
-
-pub fn comp_assoc() -> @hol_light_kernel.Thm
-
-pub fn comp_bij() -> @hol_light_kernel.Thm
-
-pub fn comp_inj() -> @hol_light_kernel.Thm
-
-pub fn comp_surj() -> @hol_light_kernel.Thm
-
-pub fn compose() -> @hol_light_kernel.Thm
-
-pub fn convex() -> @hol_light_kernel.Thm
-
-pub fn convex_hull() -> @hol_light_kernel.Thm
-
 pub fn convex_hull_hull() -> @hol_light_kernel.Term
-
-pub fn coord() -> @hol_light_kernel.Thm
-
-pub fn coplanar() -> @hol_light_kernel.Thm
-
-pub fn countable_card() -> @hol_light_kernel.Thm
-
-pub fn countable_image() -> @hol_light_kernel.Thm
-
-pub fn countable_numseg() -> @hol_light_kernel.Thm
-
-pub fn countable_unions() -> @hol_light_kernel.Thm
-
-pub fn cross_product3() -> @hol_light_kernel.Thm
-
-pub fn d_euclid() -> @hol_light_kernel.Thm
-
-pub fn deriv() -> @hol_light_kernel.Thm
-
-pub fn deriv2() -> @hol_light_kernel.Thm
-
-pub fn diff_diff2() -> @hol_light_kernel.Thm
-
-pub fn dirac_delta() -> @hol_light_kernel.Thm
-
-pub fn domain_empty() -> @hol_light_kernel.Thm
-
-pub fn domain_insert() -> @hol_light_kernel.Thm
-
-pub fn dot() -> @hol_light_kernel.Thm
-
-pub fn drop0() -> @hol_light_kernel.Thm
-
-pub fn drop1() -> @hol_light_kernel.Thm
-
-pub fn drop2() -> @hol_light_kernel.Thm
-
-pub fn drop3() -> @hol_light_kernel.Thm
-
-pub fn empty_exists() -> @hol_light_kernel.Thm
-
-pub fn equivalence_relation() -> @hol_light_kernel.Thm
-
-pub fn euclid() -> @hol_light_kernel.Thm
-
-pub fn euclid0() -> @hol_light_kernel.Thm
 
 pub fn euclid_affine_dim() -> @hol_light_kernel.Term
 
-pub fn euclid_bounded() -> @hol_light_kernel.Thm
-
 pub fn euclid_def(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn euclid_minus() -> @hol_light_kernel.Thm
-
-pub fn euclid_neg() -> @hol_light_kernel.Thm
-
-pub fn euclid_plus() -> @hol_light_kernel.Thm
-
-pub fn euclid_scale() -> @hol_light_kernel.Thm
-
-pub fn euclidean() -> @hol_light_kernel.Thm
-
-pub fn finite_bij() -> @hol_light_kernel.Thm
-
-pub fn finite_bij2() -> @hol_light_kernel.Thm
-
-pub fn finite_countable() -> @hol_light_kernel.Thm
-
-pub fn finite_has_size_lemma() -> @hol_light_kernel.Thm
-
-pub fn finite_inj() -> @hol_light_kernel.Thm
-
-pub fn finite_sing() -> @hol_light_kernel.Thm
-
-pub fn fun() -> @hol_light_kernel.Thm
-
-pub fn fun_size() -> @hol_light_kernel.Thm
-
-pub fn func() -> @hol_light_kernel.Thm
-
-pub fn gp16() -> @hol_light_kernel.Thm
-
-pub fn gp16a() -> @hol_light_kernel.Thm
-
-pub fn gspec_thm() -> @hol_light_kernel.Thm
 
 pub fn half_set_convex() -> @hol_light_kernel.Term
 
 pub fn hull_convex() -> @hol_light_kernel.Term
 
 pub fn hull_minimal() -> @hol_light_kernel.Term
-
-pub fn image_surj() -> @hol_light_kernel.Thm
-
-pub fn in_elim_thm_p() -> @hol_light_kernel.Thm
-
-pub fn in_preimage() -> @hol_light_kernel.Thm
-
-pub fn infinite_pigeonhole() -> @hol_light_kernel.Thm
-
-pub fn inner_cube() -> @hol_light_kernel.Thm
-
-pub fn inner_vol() -> @hol_light_kernel.Thm
-
-pub fn inter_finite() -> @hol_light_kernel.Thm
-
-pub fn inters_empty() -> @hol_light_kernel.Thm
-
-pub fn inters_subset() -> @hol_light_kernel.Thm
-
-pub fn inters_subset2() -> @hol_light_kernel.Thm
-
-pub fn inv_twopow() -> @hol_light_kernel.Thm
-
-pub fn inverse_bij() -> @hol_light_kernel.Thm
-
-pub fn inverse_def() -> @hol_light_kernel.Thm
-
-pub fn inverse_fn() -> @hol_light_kernel.Thm
-
-pub fn inverse_xy() -> @hol_light_kernel.Thm
-
-pub fn line() -> @hol_light_kernel.Thm
 
 pub fn line_plane() -> @hol_light_kernel.Term
 
@@ -192,105 +40,11 @@ pub fn load_alone() -> Unit
 
 pub fn local_def(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn max_num_sequence() -> @hol_light_kernel.Thm
-
-pub fn max_real() -> @hol_light_kernel.Thm
-
-pub fn metric_space() -> @hol_light_kernel.Thm
-
-pub fn min_least() -> @hol_light_kernel.Thm
-
-pub fn min_num() -> @hol_light_kernel.Thm
-
-pub fn min_real() -> @hol_light_kernel.Thm
-
-pub fn mk_angle() -> @hol_light_kernel.Thm
-
-pub fn mk_convex_cone() -> @hol_light_kernel.Thm
-
-pub fn mk_cube() -> @hol_light_kernel.Thm
-
-pub fn mk_half_set() -> @hol_light_kernel.Thm
-
-pub fn mk_interior_triangle() -> @hol_light_kernel.Thm
-
-pub fn mk_line() -> @hol_light_kernel.Thm
-
 pub fn mk_line_dim() -> @hol_light_kernel.Term
-
-pub fn mk_open_half_set() -> @hol_light_kernel.Thm
-
-pub fn mk_open_segment() -> @hol_light_kernel.Thm
-
-pub fn mk_rectangle() -> @hol_light_kernel.Thm
-
-pub fn mk_segment() -> @hol_light_kernel.Thm
-
-pub fn mk_signed_angle() -> @hol_light_kernel.Thm
-
-pub fn mk_triangle() -> @hol_light_kernel.Thm
-
-pub fn mk_triangular_region() -> @hol_light_kernel.Thm
-
-pub fn norm() -> @hol_light_kernel.Thm
-
-pub fn num2_countable() -> @hol_light_kernel.Thm
-
-pub fn num_above_finite() -> @hol_light_kernel.Thm
-
-pub fn num_above_infinite() -> @hol_light_kernel.Thm
-
-pub fn num_countable() -> @hol_light_kernel.Thm
-
-pub fn num_infinite() -> @hol_light_kernel.Thm
-
-pub fn num_intro() -> @hol_light_kernel.Thm
-
-pub fn num_seg_union() -> @hol_light_kernel.Thm
-
-pub fn one_vec() -> @hol_light_kernel.Thm
 
 pub fn open_half_set_convex() -> @hol_light_kernel.Term
 
-pub fn outer_cube() -> @hol_light_kernel.Thm
-
-pub fn outer_vol() -> @hol_light_kernel.Thm
-
-pub fn packing() -> @hol_light_kernel.Thm
-
-pub fn pair_lemma() -> @hol_light_kernel.Thm
-
-pub fn part0() -> @hol_light_kernel.Thm
-
-pub fn part1() -> @hol_light_kernel.Thm
-
-pub fn part2() -> @hol_light_kernel.Thm
-
-pub fn part3() -> @hol_light_kernel.Thm
-
-pub fn part4() -> @hol_light_kernel.Thm
-
-pub fn part5() -> @hol_light_kernel.Thm
-
-pub fn part6() -> @hol_light_kernel.Thm
-
-pub fn part7() -> @hol_light_kernel.Thm
-
-pub fn partition_def() -> @hol_light_kernel.Thm
-
-pub fn pi_bound_fun() -> @hol_light_kernel.Thm
-
-pub fn pi_est() -> @hol_light_kernel.Thm
-
-pub fn pi_est2() -> @hol_light_kernel.Thm
-
-pub fn pi_fun() -> @hol_light_kernel.Thm
-
-pub fn pi_ser() -> @hol_light_kernel.Thm
-
 pub fn pi_sern(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn plane() -> @hol_light_kernel.Thm
 
 pub fn plane_inter() -> @hol_light_kernel.Term
 
@@ -300,103 +54,15 @@ pub fn plane_of_pt_unique() -> @hol_light_kernel.Term
 
 pub fn plane_separation() -> @hol_light_kernel.Term
 
-pub fn preimage() -> @hol_light_kernel.Thm
-
-pub fn prod() -> @hol_light_kernel.Thm
-
-pub fn prod_abs() -> @hol_light_kernel.Thm
-
-pub fn prod_cmul() -> @hol_light_kernel.Thm
-
-pub fn prod_def() -> @hol_light_kernel.Thm
-
-pub fn prod_eq() -> @hol_light_kernel.Thm
-
-pub fn prod_exists() -> @hol_light_kernel.Thm
-
-pub fn prod_mul() -> @hol_light_kernel.Thm
-
-pub fn prod_pos() -> @hol_light_kernel.Thm
-
-pub fn prod_pos_gen() -> @hol_light_kernel.Thm
-
-pub fn prod_two() -> @hol_light_kernel.Thm
-
-pub fn prod_zero() -> @hol_light_kernel.Thm
-
-pub fn real_finite() -> @hol_light_kernel.Thm
-
-pub fn real_inv_lt() -> @hol_light_kernel.Thm
-
-pub fn real_mul_nn() -> @hol_light_kernel.Thm
-
 pub fn recompute_pi(Int64) -> @hol_light_kernel.Thm raise
-
-pub fn reflexive() -> @hol_light_kernel.Thm
 
 pub fn ruler_postulate() -> @hol_light_kernel.Term
 
-pub fn saturated_packing() -> @hol_light_kernel.Thm
-
-pub fn ser_approx() -> @hol_light_kernel.Thm
-
-pub fn ser_approx1() -> @hol_light_kernel.Thm
-
-pub fn set_scale() -> @hol_light_kernel.Thm
-
-pub fn set_translate() -> @hol_light_kernel.Thm
-
-pub fn space() -> @hol_light_kernel.Thm
-
 pub fn space_separation() -> @hol_light_kernel.Term
-
-pub fn square_le() -> @hol_light_kernel.Thm
-
-pub fn sub_union() -> @hol_light_kernel.Thm
-
-pub fn subset_inter() -> @hol_light_kernel.Thm
-
-pub fn subset_preimage() -> @hol_light_kernel.Thm
-
-pub fn subset_suc() -> @hol_light_kernel.Thm
-
-pub fn subset_suc2() -> @hol_light_kernel.Thm
 
 pub fn suc_expand_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn sum_vector() -> @hol_light_kernel.Thm
-
-pub fn sum_vector_exists() -> @hol_light_kernel.Thm
-
-pub fn supp() -> @hol_light_kernel.Thm
-
-pub fn supp_v1() -> @hol_light_kernel.Thm
-
-pub fn surj_finite() -> @hol_light_kernel.Thm
-
-pub fn surj_image() -> @hol_light_kernel.Thm
-
-pub fn symmetric() -> @hol_light_kernel.Thm
-
-pub fn transitive() -> @hol_light_kernel.Thm
-
-pub fn triple_product() -> @hol_light_kernel.Thm
-
-pub fn twopow_eps() -> @hol_light_kernel.Thm
-
-pub fn unions_delete() -> @hol_light_kernel.Thm
-
-pub fn unions_image_unions() -> @hol_light_kernel.Thm
-
-pub fn unions_inter() -> @hol_light_kernel.Thm
-
-pub fn unions_inters() -> @hol_light_kernel.Thm
-
-pub fn unions_subset() -> @hol_light_kernel.Thm
-
-pub fn unions_unions() -> @hol_light_kernel.Thm
-
-pub fn vol() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

@@ -6,19 +6,9 @@ import {
 }
 
 // Values
-pub fn fact_nproduct() -> @hol_light_kernel.Thm
-
-pub fn fact_nproduct_alt() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
-pub fn nproduct_pairup() -> @hol_light_kernel.Thm
-
-pub fn nproduct_pairup_induct() -> @hol_light_kernel.Thm
-
-pub fn wilson() -> @hol_light_kernel.Thm
-
-pub fn wilson_eq() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

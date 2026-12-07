@@ -18,10 +18,6 @@ pub fn crit1(@list.List[@hol_light_kernel.Term], @hol_light_kernel.Thm, @hol_lig
 
 pub fn critical_pairs(@list.List[@hol_light_kernel.Term], @hol_light_kernel.Thm, @hol_light_kernel.Thm) -> @list.List[@hol_light_kernel.Thm] raise
 
-pub fn eqs() -> @list.List[@hol_light_kernel.Thm]
-
-pub fn eqs_v1() -> @list.List[@hol_light_kernel.Thm]
-
 pub fn fixvariables(String, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
 pub fn fullunify(@list.List[@hol_light_kernel.Term], (@hol_light_kernel.Term, @hol_light_kernel.Term)) -> @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)] raise
@@ -46,8 +42,6 @@ pub fn lpo_gt(@list.List[@hol_light_kernel.Term], @hol_light_kernel.Term, @hol_l
 
 pub fn normalize_and_orient(@list.List[@hol_light_kernel.Term], @list.List[@hol_light_kernel.Thm], @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
-pub fn nreqs() -> @list.List[@hol_light_kernel.Thm]
-
 pub fn[TA] overlaps(@list.List[@hol_light_kernel.Term], @hol_light_kernel.Thm, @hol_light_kernel.Term, (@list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)]) -> ((@hol_light_kernel.Thm) -> TA raise) raise) -> @list.List[TA] raise
 
 pub fn real_strip(@list.List[@hol_light_kernel.Term], @hol_light_kernel.Term) -> (@hol_light_kernel.Term, @list.List[@hol_light_kernel.Term]) raise
@@ -55,6 +49,10 @@ pub fn real_strip(@list.List[@hol_light_kernel.Term], @hol_light_kernel.Term) ->
 pub fn renamepair(@hol_light_kernel.Thm, @hol_light_kernel.Thm) -> (@hol_light_kernel.Thm, @hol_light_kernel.Thm) raise
 
 pub fn[TA : Compare, TB] status((@list.List[TA], @list.List[TB]), @list.List[TA]) -> Unit raise
+
+pub fn thm(String) -> @hol_light_kernel.Thm
+
+pub fn thm_list(String) -> @list.List[@hol_light_kernel.Thm]
 
 pub fn thm_union(@list.List[@hol_light_kernel.Thm], @list.List[@hol_light_kernel.Thm]) -> @list.List[@hol_light_kernel.Thm] raise
 

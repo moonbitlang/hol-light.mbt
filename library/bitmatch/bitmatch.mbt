@@ -4,6 +4,12 @@
 let thm_store : @theory.Store = @theory.store("Library/bitmatch")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// Library/bitmatch.ml:21
 fn step_1() -> Unit raise {
   @realax.prioritize_num(())
@@ -30,7 +36,7 @@ fn step_2() -> Unit raise {
   )
   let t3 = @bool.disch(@term_syntax.parse_term("(P : (A) -> Bool)((x : A))"), th1_2)
   let th1_3 = @bool.gen(@term_syntax.parse_term("(x : A)"), t3)
-  let t4 = @equal.ap_thm(@bool.exists_def(), p)
+  let t4 = @equal.ap_thm(@bool.thm("EXISTS_DEF"), p)
   let th2 = @equal.conv_rule(@equal.rand_conv(@equal.beta_conv), t4)
   let t5 = @kernel.eq_mp(
     th2,
@@ -124,12 +130,6 @@ fn step_3() -> Unit raise {
 }
 
 ///|
-/// `_BITMATCH`
-pub fn _bitmatch() -> @kernel.Thm {
-  thm_store.get("_BITMATCH")
-}
-
-///|
 /// _ELSEPATTERN
 fn step_4() -> Unit raise {
   thm_store.set("_ELSEPATTERN",
@@ -140,15 +140,9 @@ fn step_4() -> Unit raise {
 }
 
 ///|
-/// `_ELSEPATTERN`
-pub fn _elsepattern() -> @kernel.Thm {
-  thm_store.get("_ELSEPATTERN")
-}
-
-///|
 /// bitpat
 fn step_5() -> Unit raise {
-  let t11 = @simp.rewrite_tac(@list.List([@pair.snd()]))
+  let t11 = @simp.rewrite_tac(@list.List([@pair.thm("SND")]))
   let t12 = @tactics.then_tac(
     @tactics.exists_tac(@term_syntax.parse_term("(0, (i : Num) => false)")),
     t11,
@@ -163,23 +157,11 @@ fn step_5() -> Unit raise {
 }
 
 ///|
-/// `bitpat`
-pub fn bitpat() -> @kernel.Thm {
-  thm_store.get("bitpat")
-}
-
-///|
 /// pat_size
 fn step_6() -> Unit raise {
   thm_store.set("pat_size",
     @pair.new_definition(@term_syntax.parse_term("(pat_size : (Bitpat) -> Num)((p : Bitpat)) == FST(dest_bitpat(p))")),
   )
-}
-
-///|
-/// `pat_size`
-pub fn pat_size() -> @kernel.Thm {
-  thm_store.get("pat_size")
 }
 
 ///|
@@ -191,15 +173,9 @@ fn step_7() -> Unit raise {
 }
 
 ///|
-/// `pat_set`
-pub fn pat_set() -> @kernel.Thm {
-  thm_store.get("pat_set")
-}
-
-///|
 /// pat_set_lt
 fn step_8() -> Unit raise {
-  let t13 = @simp.rewrite_tac(@list.List([pat_set(), pat_size(), bitpat()]))
+  let t13 = @simp.rewrite_tac(@list.List([thm_store.get("pat_set"), thm_store.get("pat_size"), thm_store.get("bitpat")]))
   thm_store.set("pat_set_lt",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Bitpat, ∀ s : Num, pat_set(p, s) → s < EXP(2, pat_size(p))"),
@@ -209,15 +185,9 @@ fn step_8() -> Unit raise {
 }
 
 ///|
-/// `pat_set_lt`
-pub fn pat_set_lt() -> @kernel.Thm {
-  thm_store.get("pat_set_lt")
-}
-
-///|
 /// pat_thm
 fn step_9() -> Unit raise {
-  let t21 = @drule.match_mp(pat_set_lt())
+  let t21 = @drule.match_mp(thm_store.get("pat_set_lt"))
   let t23 = @tactics.first_x_assum(fn(
     x22 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -287,7 +257,7 @@ fn step_9() -> Unit raise {
     })(t21(x22))
   })
   let t17 = @simp.asm_rewrite_tac(
-    @list.List([@equal.gsym(@bool.conjunct2(bitpat()))]),
+    @list.List([@equal.gsym(@bool.conjunct2(thm_store.get("bitpat")))]),
   )
   let t16 = @tactics.subgoal_then(
     @term_syntax.parse_term("dest_bitpat(mk_bitpat(((n : Num), (f : (Num) -> Bool)))) == (n, f)"),
@@ -313,7 +283,7 @@ fn step_9() -> Unit raise {
       ) -> @kernel.Thm raise,
     ) raise) raise {
       let th = x14
-      @simp.asm_rewrite_tac(@list.List([pat_size(), pat_set(), th]))
+      @simp.asm_rewrite_tac(@list.List([thm_store.get("pat_size"), thm_store.get("pat_set"), th]))
     },
   )
   let t24 = @tactics.then_tac(
@@ -332,12 +302,6 @@ fn step_9() -> Unit raise {
 }
 
 ///|
-/// `pat_thm`
-pub fn pat_thm() -> @kernel.Thm {
-  thm_store.get("pat_thm")
-}
-
-///|
 /// NILPAT
 fn step_10() -> Unit raise {
   thm_store.set("NILPAT",
@@ -345,24 +309,6 @@ fn step_10() -> Unit raise {
       @term_syntax.parse_term("(NILPAT : Bitpat) == mk_bitpat((0, (s : Num) => s == 0))"),
     ),
   )
-}
-
-///|
-/// `NILPAT`
-pub fn nilpat() -> @kernel.Thm {
-  thm_store.get("NILPAT")
-}
-
-///|
-/// `NILPAT_pat_size`
-pub fn nilpat_pat_size() -> @kernel.Thm {
-  thm_store.get("NILPAT_pat_size")
-}
-
-///|
-/// `NILPAT_pat_set`
-pub fn nilpat_pat_set() -> @kernel.Thm {
-  thm_store.get("NILPAT_pat_set")
 }
 
 ///|
@@ -414,11 +360,11 @@ fn step_11() -> Unit raise {
       s28(x29)
     }
   })
-  let t26 = @simp.rewrite_tac(@list.List([nilpat()]))
+  let t26 = @simp.rewrite_tac(@list.List([thm_store.get("NILPAT")]))
   let t31 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
-        @tactics.then_tac(@tactics.match_mp_tac(pat_thm()), t26),
+        @tactics.then_tac(@tactics.match_mp_tac(thm_store.get("pat_thm")), t26),
         @tactics.strip_tac,
       ),
       t30,
@@ -472,28 +418,10 @@ fn step_12() -> Unit raise {
 }
 
 ///|
-/// `CONSPAT`
-pub fn conspat() -> @kernel.Thm {
-  thm_store.get("CONSPAT")
-}
-
-///|
-/// `CONSPAT_pat_size`
-pub fn conspat_pat_size() -> @kernel.Thm {
-  thm_store.get("CONSPAT_pat_size")
-}
-
-///|
-/// `CONSPAT_pat_set`
-pub fn conspat_pat_set() -> @kernel.Thm {
-  thm_store.get("CONSPAT_pat_set")
-}
-
-///|
 /// CONSPAT_pat_size, CONSPAT_pat_set
 fn step_13() -> Unit raise {
   let t45 = @simp.rewrite_tac(
-    @list.List([@arith.mult_suc(), @arith.lt_add_rcancel(), @words.val_bound()]),
+    @list.List([@arith.thm("MULT_SUC"), @arith.thm("LT_ADD_RCANCEL"), @words.thm("VAL_BOUND")]),
   )
   let t44 = @tactics.pop_assum(fn(
     x42 : @kernel.Thm,
@@ -519,17 +447,17 @@ fn step_13() -> Unit raise {
     let th = x42
     @simp.rewrite_tac(
       @list.List([
-        @arith.exp_add(),
-        @arith.le_mult_lcancel(),
-        @arith.le_suc_lt(),
-        @drule.match_mp(pat_set_lt())(th),
+        @arith.thm("EXP_ADD"),
+        @arith.thm("LE_MULT_LCANCEL"),
+        @arith.thm("LE_SUC_LT"),
+        @drule.match_mp(thm_store.get("pat_set_lt"))(th),
       ]),
     )
   })
   let t41 = @tactics.exists_tac(
     @term_syntax.parse_term("EXP(2, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))) * SUC((t : Num))"),
   )
-  let t40 = @tactics.match_mp_tac(@arith.lte_trans())
+  let t40 = @tactics.match_mp_tac(@arith.thm("LTE_TRANS"))
   let t39 = @tactics.pop_assum(fn(
     x36 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -579,7 +507,7 @@ fn step_13() -> Unit raise {
   let t35 = @tactics.repeat_tac(@tactics.strip_tac)
   let t34 = @simp.rewrite_tac(
     @list.List([
-      @equal.conv_rule(@equal.once_depth_conv(@pair.let_conv), conspat()),
+      @equal.conv_rule(@equal.once_depth_conv(@pair.let_conv), thm_store.get("CONSPAT")),
     ]),
   )
   let t46 = @tactics.then_tac(
@@ -588,7 +516,7 @@ fn step_13() -> Unit raise {
         @tactics.then_tac(
           @tactics.then_tac(
             @tactics.then_tac(
-              @tactics.then_tac(@tactics.match_mp_tac(pat_thm()), t34),
+              @tactics.then_tac(@tactics.match_mp_tac(thm_store.get("pat_thm")), t34),
               t35,
             ),
             t39,
@@ -648,12 +576,6 @@ fn step_15() -> Unit raise {
 }
 
 ///|
-/// `word1`
-pub fn word1() -> @kernel.Thm {
-  thm_store.get("word1")
-}
-
-///|
 /// BIT0_WORD1
 fn step_16() -> Unit raise {
   let t49 = @simp.rewrite_tac(@list.List([]))
@@ -664,10 +586,10 @@ fn step_16() -> Unit raise {
         @tactics.then_tac(
           @simp.rewrite_tac(
             @list.List([
-              word1(),
-              @words.bit_lsb(),
-              @words.bitval(),
-              @words.val_word(),
+              thm_store.get("word1"),
+              @words.thm("BIT_LSB"),
+              @words.thm("bitval"),
+              @words.thm("VAL_WORD"),
             ]),
           ),
           @cart.dimindex_tac,
@@ -684,46 +606,34 @@ fn step_16() -> Unit raise {
 }
 
 ///|
-/// `BIT0_WORD1`
-pub fn bit0_word1() -> @kernel.Thm {
-  thm_store.get("BIT0_WORD1")
-}
-
-///|
 /// VAL_WORD1
 fn step_17() -> Unit raise {
-  let t51 = @simp.rewrite_tac(@list.List([word1(), @words.val_word_bitval()]))
+  let t51 = @simp.rewrite_tac(@list.List([thm_store.get("word1"), @words.thm("VAL_WORD_BITVAL")]))
   thm_store.set("VAL_WORD1",
     @tactics.prove(@term_syntax.parse_term("val(word1((b : Bool))) == bitval(b)"), t51),
   )
 }
 
 ///|
-/// `VAL_WORD1`
-pub fn val_word1() -> @kernel.Thm {
-  thm_store.get("VAL_WORD1")
-}
-
-///|
 /// WORD1_ODD
 fn step_18() -> Unit raise {
-  let t56 = @equal.gsym(@arith.not_odd())
-  let t57 = @equal.gsym(@arith.odd_mod())
+  let t56 = @equal.gsym(@arith.thm("NOT_ODD"))
+  let t57 = @equal.gsym(@arith.thm("ODD_MOD"))
   let t58 = @simp.asm_rewrite_tac(
-    @list.List([@equal.gsym(@arith.even_mod()), t57, t56]),
+    @list.List([@equal.gsym(@arith.thm("EVEN_MOD")), t57, t56]),
   )
   let t55 = @tactics.conv_tac(@calc_num.num_reduce_conv)
   let t54 = @simp.asm_rewrite_tac(
     @list.List([
-      @arith.odd_mod(),
-      @words.bitval_clauses(),
-      @arith.exp_1(),
-      @int.cong_v1(),
+      @arith.thm("ODD_MOD"),
+      @words.thm("BITVAL_CLAUSES"),
+      @arith.thm("EXP_1"),
+      @int.thm("CONG"),
     ]),
   )
   let t53 = @class.asm_cases_tac(@term_syntax.parse_term("ODD((n : Num))"))
   let t52 = @simp.rewrite_tac(
-    @list.List([word1(), @words.word_eq(), @cart.dimindex_clauses()]),
+    @list.List([thm_store.get("word1"), @words.thm("WORD_EQ"), @cart.thm("DIMINDEX_CLAUSES")]),
   )
   let t59 = @tactics.then_tac(
     @tactics.then_tac(
@@ -741,12 +651,6 @@ fn step_18() -> Unit raise {
   thm_store.set("WORD1_ODD",
     @tactics.prove(@term_syntax.parse_term("word1(ODD((n : Num))) == word(n)"), t59),
   )
-}
-
-///|
-/// `WORD1_ODD`
-pub fn word1_odd() -> @kernel.Thm {
-  thm_store.get("WORD1_ODD")
 }
 
 ///|
@@ -1210,7 +1114,7 @@ pub fn split_if(
 fn step_32() -> Unit raise {
   let t150 = @tactics.then_tac(
     @class.cond_cases_tac,
-    @simp.asm_rewrite_tac(@list.List([@pair._match(), @pair._seqpattern()])),
+    @simp.asm_rewrite_tac(@list.List([@pair.thm("_MATCH"), @pair.thm("_SEQPATTERN")])),
   )
   thm_store.set("MATCH_SEQPATTERN",
     @tactics.prove(
@@ -1221,15 +1125,9 @@ fn step_32() -> Unit raise {
 }
 
 ///|
-/// `MATCH_SEQPATTERN`
-pub fn match_seqpattern() -> @kernel.Thm {
-  thm_store.get("MATCH_SEQPATTERN")
-}
-
-///|
 /// BITMATCH_SEQPATTERN
 fn step_33() -> Unit raise {
-  let t151 = @simp.rewrite_tac(@list.List([_bitmatch(), match_seqpattern()]))
+  let t151 = @simp.rewrite_tac(@list.List([thm_store.get("_BITMATCH"), thm_store.get("MATCH_SEQPATTERN")]))
   thm_store.set("BITMATCH_SEQPATTERN",
     @tactics.prove(
       @term_syntax.parse_term("_BITMATCH((e : Word[N]), _SEQPATTERN((c : (Num, B) -> Bool), (cs : (Num, B) -> Bool))) == (if (∃ y : B, c(val(e), y)) { _BITMATCH(e, c) } else { _BITMATCH(e, cs) })"),
@@ -1239,18 +1137,12 @@ fn step_33() -> Unit raise {
 }
 
 ///|
-/// `BITMATCH_SEQPATTERN`
-pub fn bitmatch_seqpattern() -> @kernel.Thm {
-  thm_store.get("BITMATCH_SEQPATTERN")
-}
-
-///|
 /// BITMATCH_SEQPATTERN2
 fn step_34() -> Unit raise {
   let t152 = @simp.rewrite_tac(@list.List([]))
   let t153 = @tactics.then_tac(
     @tactics.then_tac(
-      @simp.rewrite_tac(@list.List([bitmatch_seqpattern()])),
+      @simp.rewrite_tac(@list.List([thm_store.get("BITMATCH_SEQPATTERN")])),
       @class.cond_cases_tac,
     ),
     t152,
@@ -1264,17 +1156,11 @@ fn step_34() -> Unit raise {
 }
 
 ///|
-/// `BITMATCH_SEQPATTERN2`
-pub fn bitmatch_seqpattern2() -> @kernel.Thm {
-  thm_store.get("BITMATCH_SEQPATTERN2")
-}
-
-///|
 /// MATCH_ELSEPATTERN
 fn step_35() -> Unit raise {
   let t154 = @metis.metis_tac(@list.List([]))
   let t155 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([@pair._match(), _elsepattern()])),
+    @simp.rewrite_tac(@list.List([@pair.thm("_MATCH"), thm_store.get("_ELSEPATTERN")])),
     t154,
   )
   thm_store.set("MATCH_ELSEPATTERN",
@@ -1286,27 +1172,15 @@ fn step_35() -> Unit raise {
 }
 
 ///|
-/// `MATCH_ELSEPATTERN`
-pub fn match_elsepattern() -> @kernel.Thm {
-  thm_store.get("MATCH_ELSEPATTERN")
-}
-
-///|
 /// BITMATCH_ELSEPATTERN
 fn step_36() -> Unit raise {
-  let t156 = @simp.rewrite_tac(@list.List([_bitmatch(), match_elsepattern()]))
+  let t156 = @simp.rewrite_tac(@list.List([thm_store.get("_BITMATCH"), thm_store.get("MATCH_ELSEPATTERN")]))
   thm_store.set("BITMATCH_ELSEPATTERN",
     @tactics.prove(
       @term_syntax.parse_term("_BITMATCH((e : Word[N]), _ELSEPATTERN((a : A))) == a"),
       t156,
     ),
   )
-}
-
-///|
-/// `BITMATCH_ELSEPATTERN`
-pub fn bitmatch_elsepattern() -> @kernel.Thm {
-  thm_store.get("BITMATCH_ELSEPATTERN")
 }
 
 ///|
@@ -1317,12 +1191,6 @@ fn step_37() -> Unit raise {
       @term_syntax.parse_term("(pat_extract : (Bitpat, Num, Bool) -> Bool)((p : Bitpat), (i : Num), (b : Bool)) == (∀ n : Num, pat_set(p, n) → numbit(i, n) == b)"),
     ),
   )
-}
-
-///|
-/// `pat_extract`
-pub fn pat_extract() -> @kernel.Thm {
-  thm_store.get("pat_extract")
 }
 
 ///|
@@ -1352,14 +1220,14 @@ fn step_38() -> Unit raise {
     t163,
     t162,
   )
-  let t173 = @simp.rewrite_tac(@list.List([@words.bitval()]))
+  let t173 = @simp.rewrite_tac(@list.List([@words.thm("bitval")]))
   let t172 = @class.bool_cases_tac(@term_syntax.parse_term("(b : Bool)"))
   let t171 = @simp.rewrite_tac(
     @list.List([
-      @arith.div_1(),
-      @arith.even_add(),
-      @equal.gsym(@arith.not_even()),
-      @arith.even_double(),
+      @arith.thm("DIV_1"),
+      @arith.thm("EVEN_ADD"),
+      @equal.gsym(@arith.thm("NOT_EVEN")),
+      @arith.thm("EVEN_DOUBLE"),
     ]),
   )
   let t170 = @tactics.first_x_assum(fn(
@@ -1419,11 +1287,11 @@ fn step_38() -> Unit raise {
                 @tactics.then_tac(
                   @simp.rewrite_tac(
                     @list.List([
-                      pat_extract(),
-                      @words.numbit(),
-                      conspat_pat_set(),
-                      word1(),
-                      @words.val_word(),
+                      thm_store.get("pat_extract"),
+                      @words.thm("numbit"),
+                      thm_store.get("CONSPAT_pat_set"),
+                      thm_store.get("word1"),
+                      @words.thm("VAL_WORD"),
                     ]),
                   ),
                   t166,
@@ -1447,11 +1315,11 @@ fn step_38() -> Unit raise {
     t174,
   )
   let t202 = @simp.rewrite_tac(
-    @list.List([@arith.mod_mult(), @arith.add_0(), @arith.mod_mod_refl()]),
+    @list.List([@arith.thm("MOD_MULT"), @arith.thm("ADD_0"), @arith.thm("MOD_MOD_REFL")]),
   )
-  let t201 = @simp.once_rewrite_tac(@list.List([@arith.mult_ac()]))
-  let t200 = @simp.rewrite_tac(@list.List([@arith.exp_add(), @arith.mod_mod()]))
-  let t197 = @simp.rewrite_rule(@list.List([@equal.gsym(@arith.le_suc_lt())]))
+  let t201 = @simp.once_rewrite_tac(@list.List([@arith.thm("MULT_AC")]))
+  let t200 = @simp.rewrite_tac(@list.List([@arith.thm("EXP_ADD"), @arith.thm("MOD_MOD")]))
+  let t197 = @simp.rewrite_rule(@list.List([@equal.gsym(@arith.thm("LE_SUC_LT"))]))
   let t195 = @drule.match_mp(
     @int.arith_rule(@term_syntax.parse_term("(m : Num) <= (n : Num) → m + (n - m) == n")),
   )
@@ -1568,14 +1436,14 @@ fn step_38() -> Unit raise {
     })(t197(x198))
   })
   let t190 = @simp.once_rewrite_tac(
-    @list.List([@equal.gsym(@arith.mod_add_mod())]),
+    @list.List([@equal.gsym(@arith.thm("MOD_ADD_MOD"))]),
   )
   let t189 = @simp.rewrite_tac(
-    @list.List([@equal.gsym(@bool.conjunct2(@arith.exp()))]),
+    @list.List([@equal.gsym(@bool.conjunct2(@arith.thm("EXP")))]),
   )
-  let t188 = @simp.once_rewrite_tac(@list.List([@arith.mult_sym()]))
+  let t188 = @simp.once_rewrite_tac(@list.List([@arith.thm("MULT_SYM")]))
   let t187 = @simp.rewrite_tac(
-    @list.List([@words.val_word(), @arith.odd_mod(), @arith.div_mod()]),
+    @list.List([@words.thm("VAL_WORD"), @arith.thm("ODD_MOD"), @arith.thm("DIV_MOD")]),
   )
   let t186 = @tactics.first_x_assum(fn(
     x183 : @kernel.Thm,
@@ -1625,7 +1493,7 @@ fn step_38() -> Unit raise {
   })
   let t182 = @tactics.repeat_tac(@tactics.strip_tac)
   let t181 = @simp.rewrite_tac(
-    @list.List([pat_extract(), conspat_pat_set(), @words.numbit()]),
+    @list.List([thm_store.get("pat_extract"), thm_store.get("CONSPAT_pat_set"), @words.thm("numbit")]),
   )
   let t180 = @tactics.repeat_tac(
     @tactics.disch_then(fn(
@@ -1780,21 +1648,21 @@ fn step_38() -> Unit raise {
   )
   let t223 = @impconv.imp_rewrite_tac(
     @list.List([
-      @arith.div_mult_add(),
-      @arith.div_lt(),
-      @arith.add(),
-      @words.val_bound(),
-      @calc_num.exp_2_ne_0(),
+      @arith.thm("DIV_MULT_ADD"),
+      @arith.thm("DIV_LT"),
+      @arith.thm("ADD"),
+      @words.thm("VAL_BOUND"),
+      @calc_num.thm("EXP_2_NE_0"),
     ]),
   )
   let t222 = @simp.rewrite_tac(
-    @list.List([@arith.exp_add(), @equal.gsym(@arith.div_div())]),
+    @list.List([@arith.thm("EXP_ADD"), @equal.gsym(@arith.thm("DIV_DIV"))]),
   )
   let t221 = @simp.rewrite_tac(
     @list.List([
       @bool.specl(
         @list.List([m, @term_syntax.parse_term("(dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))")]),
-        @arith.add_sym(),
+        @arith.thm("ADD_SYM"),
       ),
     ]),
   )
@@ -1893,7 +1761,7 @@ fn step_38() -> Unit raise {
   })
   let t211 = @tactics.repeat_tac(@tactics.strip_tac)
   let t210 = @simp.rewrite_tac(
-    @list.List([pat_extract(), conspat_pat_set(), @words.numbit()]),
+    @list.List([thm_store.get("pat_extract"), thm_store.get("CONSPAT_pat_set"), @words.thm("numbit")]),
   )
   let t224 = @tactics.then_tac(
     @tactics.then_tac(
@@ -2151,9 +2019,9 @@ pub fn pat_extract_thm(x : (@kernel.Term, @kernel.Term)) -> @kernel.Thm raise {
 /// pat_to_bit
 fn step_39() -> Unit raise {
   let t237 = @kernel.assume_rule(@term_syntax.parse_term("pat_extract((p : Bitpat), (i : Num), (b : Bool))"))
-  let a = @simp.pure_rewrite_rule(@list.List([pat_extract()]))(t237)
+  let a = @simp.pure_rewrite_rule(@list.List([thm_store.get("pat_extract")]))(t237)
   let a_1 = @bool.undisch(@bool.spec(@term_syntax.parse_term("val((e : Word[N]))"), a))
-  let th = @kernel.trans(@equal.sym(@words.numbit_val()), a_1)
+  let th = @kernel.trans(@equal.sym(@words.thm("NUMBIT_VAL")), a_1)
   let t239 = @term_syntax.parse_term("(b : Bool)")
   let t240 = @bool.eqf_elim(
     @kernel.inst_rule(@list.List([(@term_syntax.parse_term("false"), t239)]), th),
@@ -2406,7 +2274,7 @@ pub fn bm_analyze_clauses(
 fn step_40() -> Unit raise {
   let t272 = @simp.asm_rewrite_tac(@list.List([]))
   let t271 = @tactics.conv_tac(@equal.once_depth_conv(@class.eta_conv))
-  let t270 = @simp.rewrite_tac(@list.List([bitmatch_seqpattern()]))
+  let t270 = @simp.rewrite_tac(@list.List([thm_store.get("BITMATCH_SEQPATTERN")]))
   let t273 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(@tactics.repeat_tac(@tactics.disch_tac), t270),
@@ -2502,7 +2370,7 @@ fn step_40() -> Unit raise {
   }
   let t286 = @tactics.then_tac(
     @tactics.disch_tac,
-    @simp.asm_rewrite_tac(@list.List([@pair._unguarded_pattern()])),
+    @simp.asm_rewrite_tac(@list.List([@pair.thm("_UNGUARDED_PATTERN")])),
   )
   let t287 = (@term_syntax.parse_term("!(A : Bool) → _UNGUARDED_PATTERN(A, (B : Bool)) == false"), t286)
   let th_2 = @bool.undisch(
@@ -2665,7 +2533,7 @@ fn step_41() -> Unit raise {
   }
   let t301 = @tactics.then_tac(
     @tactics.disch_tac,
-    @simp.asm_rewrite_tac(@list.List([bitmatch_seqpattern()])),
+    @simp.asm_rewrite_tac(@list.List([thm_store.get("BITMATCH_SEQPATTERN")])),
   )
   let t302 = (
     @term_syntax.parse_term("_BITMATCH((e : Word[N]), (rs1 : (Num, B) -> Bool)) == _BITMATCH(e, (rs2 : (Num, B) -> Bool)) → _BITMATCH(e, _SEQPATTERN((r : (Num, B) -> Bool), rs1)) == _BITMATCH(e, _SEQPATTERN(r, rs2))"),
@@ -3039,7 +2907,7 @@ fn step_43() -> Unit raise {
     }
   })
   let t341 = @tactics.then_tac(
-    @tactics.then_tac(@simp.rewrite_tac(@list.List([@pair._match()])), t339),
+    @tactics.then_tac(@simp.rewrite_tac(@list.List([@pair.thm("_MATCH")])), t339),
     t340,
   )
   thm_store.set("MATCH_EQ",
@@ -3048,12 +2916,6 @@ fn step_43() -> Unit raise {
       t341,
     ),
   )
-}
-
-///|
-/// `MATCH_EQ`
-pub fn match_eq() -> @kernel.Thm {
-  thm_store.get("MATCH_EQ")
 }
 
 ///|
@@ -3067,12 +2929,6 @@ fn step_44() -> Unit raise {
 }
 
 ///|
-/// `bitpat_inverts`
-pub fn bitpat_inverts() -> @kernel.Thm {
-  thm_store.get("bitpat_inverts")
-}
-
-///|
 /// bitpat_down
 fn step_45() -> Unit raise {
   thm_store.set("bitpat_down",
@@ -3083,21 +2939,15 @@ fn step_45() -> Unit raise {
 }
 
 ///|
-/// `bitpat_down`
-pub fn bitpat_down() -> @kernel.Thm {
-  thm_store.get("bitpat_down")
-}
-
-///|
 /// CONSPAT_down_inverts
 fn step_46() -> Unit raise {
-  let t349 = @simp.asm_rewrite_tac(@list.List([@arith.add()]))
+  let t349 = @simp.asm_rewrite_tac(@list.List([@arith.thm("ADD")]))
   let t348 = @impconv.imp_rewrite_tac(
     @list.List([
-      @arith.div_mult_add(),
-      @arith.div_lt(),
-      @words.val_bound(),
-      @calc_num.exp_2_ne_0(),
+      @arith.thm("DIV_MULT_ADD"),
+      @arith.thm("DIV_LT"),
+      @words.thm("VAL_BOUND"),
+      @calc_num.thm("EXP_2_NE_0"),
     ]),
   )
   let t347 = @tactics.first_x_assum(fn(
@@ -3154,7 +3004,7 @@ fn step_46() -> Unit raise {
         @tactics.then_tac(
           @tactics.then_tac(
             @simp.rewrite_tac(
-              @list.List([bitpat_inverts(), bitpat_down(), conspat_pat_set()]),
+              @list.List([thm_store.get("bitpat_inverts"), thm_store.get("bitpat_down"), thm_store.get("CONSPAT_pat_set")]),
             ),
             t342,
           ),
@@ -3175,19 +3025,13 @@ fn step_46() -> Unit raise {
 }
 
 ///|
-/// `CONSPAT_down_inverts`
-pub fn conspat_down_inverts() -> @kernel.Thm {
-  thm_store.get("CONSPAT_down_inverts")
-}
-
-///|
 /// CONSPAT_word_inverts
 fn step_47() -> Unit raise {
   let t357 = @simp.rewrite_tac(
-    @list.List([@equal.gsym(@words.word_val_galois()), @words.word_val()]),
+    @list.List([@equal.gsym(@words.thm("WORD_VAL_GALOIS")), @words.thm("WORD_VAL")]),
   )
   let t356 = @simp.rewrite_tac(
-    @list.List([@words.word_val_galois(), @arith.mod_mult_add()]),
+    @list.List([@words.thm("WORD_VAL_GALOIS"), @arith.thm("MOD_MULT_ADD")]),
   )
   let t355 = @tactics.first_x_assum(fn(
     x352 : @kernel.Thm,
@@ -3240,7 +3084,7 @@ fn step_47() -> Unit raise {
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.then_tac(
-          @simp.rewrite_tac(@list.List([bitpat_inverts(), conspat_pat_set()])),
+          @simp.rewrite_tac(@list.List([thm_store.get("bitpat_inverts"), thm_store.get("CONSPAT_pat_set")])),
           t351,
         ),
         t355,
@@ -3258,45 +3102,27 @@ fn step_47() -> Unit raise {
 }
 
 ///|
-/// `CONSPAT_word_inverts`
-pub fn conspat_word_inverts() -> @kernel.Thm {
-  thm_store.get("CONSPAT_word_inverts")
-}
-
-///|
 /// bitpat_inverts_comp
 fn step_48() -> Unit raise {
   thm_store.set("bitpat_inverts_comp",
     @meson.meson(
-      @list.List([bitpat_inverts(), @trivia.o_def()]),
+      @list.List([thm_store.get("bitpat_inverts"), @trivia.thm("o_DEF")]),
       @term_syntax.parse_term("bitpat_inverts((p : Bitpat), (f : (Num) -> A), (x : A)) → bitpat_inverts(p, o((g : (A) -> B), f), g(x))"),
     ),
   )
 }
 
 ///|
-/// `bitpat_inverts_comp`
-pub fn bitpat_inverts_comp() -> @kernel.Thm {
-  thm_store.get("bitpat_inverts_comp")
-}
-
-///|
 /// CONSPAT_word1_inverts
 fn step_49() -> Unit raise {
-  let t359 = @equal.lhs(@kernel.concl(bit0_word1()))
+  let t359 = @equal.lhs(@kernel.concl(thm_store.get("BIT0_WORD1")))
   let t360 = @drule.part_match(
     @kernel.rand,
-    @drule.match_mp(bitpat_inverts_comp())(conspat_word_inverts()),
+    @drule.match_mp(thm_store.get("bitpat_inverts_comp"))(thm_store.get("CONSPAT_word_inverts")),
   )(t359)
   thm_store.set("CONSPAT_word1_inverts",
-    @simp.rewrite_rule(@list.List([bit0_word1()]))(t360),
+    @simp.rewrite_rule(@list.List([thm_store.get("BIT0_WORD1")]))(t360),
   )
-}
-
-///|
-/// `CONSPAT_word1_inverts`
-pub fn conspat_word1_inverts() -> @kernel.Thm {
-  thm_store.get("CONSPAT_word1_inverts")
 }
 
 ///|
@@ -3318,7 +3144,7 @@ fn step_50() -> Unit raise {
     t361,
   )
   let th0 = @kernel.assume_rule(@term_syntax.parse_term("bitpat_inverts((p : Bitpat), (f : (Num) -> A), (x : A))"))
-  let th1 = @bool.undisch(conspat_down_inverts())
+  let th1 = @bool.undisch(thm_store.get("CONSPAT_down_inverts"))
   fn go(
     x367 : (@kernel.Term, (Unit) -> @kernel.Thm raise),
   ) -> @list.List[(@kernel.Term, @kernel.Thm)] raise {
@@ -3387,7 +3213,7 @@ fn step_50() -> Unit raise {
                 let t372 = @bool.pinst(
                   @list.List([(n_p, n)]),
                   @list.List([(p_p, p), (a_p, a_1)]),
-                  conspat_word_inverts(),
+                  thm_store.get("CONSPAT_word_inverts"),
                 )
                 var_(a_p)(t372)
               }
@@ -3397,7 +3223,7 @@ fn step_50() -> Unit raise {
               ) => {
                 let t373 = @kernel.inst_rule(
                   @list.List([(p_p, p), (b_p, b)]),
-                  conspat_word1_inverts(),
+                  thm_store.get("CONSPAT_word1_inverts"),
                 )
                 var_(b_p)(t373)
               }
@@ -3447,7 +3273,7 @@ pub fn build_inverts(
 ///|
 /// BM_FIRST_CASE_CONV
 fn step_51() -> Unit raise {
-  let t381 = @drule.match_mp(match_eq())
+  let t381 = @drule.match_mp(thm_store.get("MATCH_EQ"))
   let t383 = @tactics.pop_assum(fn(
     x382 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -3521,8 +3347,8 @@ fn step_51() -> Unit raise {
       @tactics.disch_tac,
       @simp.asm_rewrite_tac(
         @list.List([
-          bitmatch_seqpattern(),
-          _bitmatch(),
+          thm_store.get("BITMATCH_SEQPATTERN"),
+          thm_store.get("_BITMATCH"),
           @meson.meson(@list.List([]), @term_syntax.parse_term("∃ y : A, (x : A) == y")),
         ]),
       ),
@@ -3564,12 +3390,12 @@ fn step_51() -> Unit raise {
   let t387 = @term_syntax.parse_term("(A : Bool) → _UNGUARDED_PATTERN(A, (B : Bool)) == B")
   let th2 = @bool.undisch(
     ((x386 : @kernel.Term) => {
-      @metis.metis(@list.List([@pair._unguarded_pattern()]), x386)
+      @metis.metis(@list.List([@pair.thm("_UNGUARDED_PATTERN")]), x386)
     })(t387),
   )
   let t388 = @kernel.assume_rule(@term_syntax.parse_term("(B : Bool)"))
   let th3 = @kernel.eq_mp(@equal.sym(th2), t388)
-  let t393 = @simp.rewrite_rule(@list.List([bitpat_inverts()]))
+  let t393 = @simp.rewrite_rule(@list.List([thm_store.get("bitpat_inverts")]))
   let t395 = @tactics.disch_then(fn(
     x394 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -3677,7 +3503,7 @@ fn step_51() -> Unit raise {
     @bool.conj_pair(@bool.undisch(x397))
   })(
     ((x398 : @kernel.Term) => {
-      @metis.metis(@list.List([@pair._unguarded_pattern()]), x398)
+      @metis.metis(@list.List([@pair.thm("_UNGUARDED_PATTERN")]), x398)
     })(t399),
   )
   let t400 = @term_syntax.parse_term("(x : A)")
@@ -3832,7 +3658,7 @@ fn step_51() -> Unit raise {
         @bool.pinst(
           @list.List([(n_1, nty), (a_p_1, @kernel.aty)]),
           @list.List([(e_1, ee), (a, ea_1)]),
-          bitmatch_elsepattern(),
+          thm_store.get("BITMATCH_ELSEPATTERN"),
         )
       }
       _ => raise Failure("BM_FIRST_CASE_CONV")
@@ -4105,7 +3931,7 @@ fn step_52() -> Unit raise {
     let n = x455
     @cart.dimindex_conv(@kernel.inst(@list.List([(n, en_1)]), dn))
   }
-  let t456 = @simp.rewrite_tac(@list.List([nilpat_pat_set(), @nums.numeral()]))
+  let t456 = @simp.rewrite_tac(@list.List([thm_store.get("NILPAT_pat_set"), @nums.thm("NUMERAL")]))
   let w0 = @tactics.prove(@term_syntax.parse_term("pat_set(NILPAT, _0)"), t456)
   let t460 = @tactics.disch_then(fn(
     x457 : @kernel.Thm,
@@ -4130,19 +3956,19 @@ fn step_52() -> Unit raise {
   ) raise) raise {
     let th = x457
     let t459 = @simp.rewrite_tac(
-      @list.List([th, @words.val_word(), @arith.mult_sym()]),
+      @list.List([th, @words.thm("VAL_WORD"), @arith.thm("MULT_SYM")]),
     )
     @tactics.then_tac(@tactics.exists_tac(ex), t459)
   })
   let t461 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([conspat_pat_set(), @words.num_shift_add()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("CONSPAT_pat_set"), @words.thm("num_shift_add")])),
     t460,
   )
   let pth = @tactics.prove(
     @term_syntax.parse_term("pat_set((p : Bitpat), (x : Num)) → pat_set((CONSPAT : (Bitpat, Word[N]) -> Bitpat)(p, (word : (Num) -> Word[N])((a : Num))), num_shift_add(a, x, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))))"),
     t461,
   )
-  let t499 = @simp.rewrite_tac(@list.List([@calc_num.bit0_0(), @arith.one()]))
+  let t499 = @simp.rewrite_tac(@list.List([@calc_num.thm("BIT0_0"), @arith.thm("ONE")]))
   let t498 = @tactics.conv_tac(@equal.once_depth_conv(@cart.dimindex_conv))
   let t497 = @tactics.subgoal_then(
     @term_syntax.parse_term("num_shift_add(0, (x : Num), (dimindex : ((Unit) -> Bool) -> Num)((UNIV : (Unit) -> Bool))) == num_shift_add(BIT0(0), x, SUC(0))"),
@@ -4169,7 +3995,7 @@ fn step_52() -> Unit raise {
     ) raise) raise {
       let th_3 = x495
       @simp.rewrite_tac(
-        @list.List([th_3, @words.num_shift_add_suc(), @words.num_shift_add_0()]),
+        @list.List([th_3, @words.thm("num_shift_add_SUC"), @words.thm("num_shift_add_0")]),
       )
     },
   )
@@ -4256,7 +4082,7 @@ fn step_52() -> Unit raise {
     ),
     t499,
   )
-  let t487 = @simp.rewrite_tac(@list.List([@calc_num.bit1_0(), @arith.one()]))
+  let t487 = @simp.rewrite_tac(@list.List([@calc_num.thm("BIT1_0"), @arith.thm("ONE")]))
   let t486 = @tactics.conv_tac(@equal.once_depth_conv(@cart.dimindex_conv))
   let t485 = @tactics.subgoal_then(
     @term_syntax.parse_term("num_shift_add(1, (x : Num), (dimindex : ((Unit) -> Bool) -> Num)((UNIV : (Unit) -> Bool))) == num_shift_add(BIT1(0), x, SUC(0))"),
@@ -4283,7 +4109,7 @@ fn step_52() -> Unit raise {
     ) raise) raise {
       let th_2 = x483
       @simp.rewrite_tac(
-        @list.List([th_2, @words.num_shift_add_suc(), @words.num_shift_add_0()]),
+        @list.List([th_2, @words.thm("num_shift_add_SUC"), @words.thm("num_shift_add_0")]),
       )
     },
   )
@@ -4399,7 +4225,7 @@ fn step_52() -> Unit raise {
   })
   let t502 = @tactics.thenl(
     @tactics.then_tac(
-      @simp.rewrite_tac(@list.List([word1(), @words.bitval()])),
+      @simp.rewrite_tac(@list.List([thm_store.get("word1"), @words.thm("bitval")])),
       t475,
     ),
     t501,
@@ -4510,7 +4336,7 @@ fn step_52() -> Unit raise {
     }),
   )
   let t469 = @tactics.then_tac(
-    @tactics.then_tac(@simp.rewrite_tac(@list.List([@nums.numeral()])), t467),
+    @tactics.then_tac(@simp.rewrite_tac(@list.List([@nums.thm("NUMERAL")])), t467),
     t468,
   )
   let t470 = (
@@ -4552,7 +4378,7 @@ fn step_52() -> Unit raise {
     @list.List([(@term_syntax.parse_term("_0"), ex)]),
     w1f,
   )
-  let w1f0 = @simp.rewrite_rule(@list.List([@calc_num.arith_zero()]))(t505)
+  let w1f0 = @simp.rewrite_rule(@list.List([@calc_num.thm("ARITH_ZERO")]))(t505)
   fn go(
     x506 : @num.Num,
     x507 : @kernel.Term,
@@ -4654,8 +4480,8 @@ fn step_52() -> Unit raise {
       _ => raise Failure("inst_bitpat_numeral")
     }
   }
-  let pth1 = @equal.sym(@bool.spec(en, @nums.numeral()))
-  let t521 = @drule.match_mp(pat_set_lt())
+  let pth1 = @equal.sym(@bool.spec(en, @nums.thm("NUMERAL")))
+  let t521 = @drule.match_mp(thm_store.get("pat_set_lt"))
   let t523 = @tactics.pop_assum(fn(
     x522 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -4724,8 +4550,8 @@ fn step_52() -> Unit raise {
       }
     })(t521(x522))
   })
-  let t517 = @impconv.imp_rewrite_tac(@list.List([@words.val_word_eq()]))
-  let t516 = @simp.rewrite_tac(@list.List([@nums.numeral()]))
+  let t517 = @impconv.imp_rewrite_tac(@list.List([@words.thm("VAL_WORD_EQ")]))
+  let t516 = @simp.rewrite_tac(@list.List([@nums.thm("NUMERAL")]))
   let t515 = @tactics.repeat_tac(@tactics.strip_tac)
   let t524 = @tactics.then_tac(
     @tactics.then_tac(
@@ -4844,7 +4670,7 @@ fn step_52() -> Unit raise {
   let t526 = @equal.once_depth_conv(@cart.dimindex_conv)
   let t529 = @equal.thenc(
     @equal.thenc(
-      @simp.rewrite_conv(@list.List([conspat_pat_size(), nilpat_pat_size()])),
+      @simp.rewrite_conv(@list.List([thm_store.get("CONSPAT_pat_size"), thm_store.get("NILPAT_pat_size")])),
       t526,
     ),
     t527,
@@ -5060,7 +4886,7 @@ pub fn bitmatch_simp_conv(x552 : @list.List[@kernel.Thm]) -> @equal.Conv raise {
       @kernel.Term::Comb(
         @kernel.Term::Comb(@kernel.Term::Const("_BITMATCH", _), _),
         @kernel.Term::Comb(@kernel.Term::Const("_ELSEPATTERN", _), _)
-      ) as tm => @drule.part_match(@equal.lhs, bitmatch_elsepattern())(tm)
+      ) as tm => @drule.part_match(@equal.lhs, thm_store.get("BITMATCH_ELSEPATTERN"))(tm)
       @kernel.Term::Comb(
         @kernel.Term::Comb(
           @kernel.Term::Const("_BITMATCH", _),
@@ -5129,7 +4955,7 @@ pub fn bitmatch_simp_conv(x552 : @list.List[@kernel.Thm]) -> @equal.Conv raise {
                         ls_1,
                         @bool.spec_all(
                           @simp.pure_rewrite_rule(
-                            @list.List([@class.not_exists_thm()]),
+                            @list.List([@class.thm("NOT_EXISTS_THM")]),
                           )(t560),
                         ),
                       )
@@ -5287,14 +5113,14 @@ fn step_53() -> Unit raise {
     ) -> @kernel.Thm raise,
   ) raise) raise {
     let th = x583
-    let t585 = @bool.spec(@term_syntax.parse_term("(n : Num)"), @calc_num.exp_2_ne_0())
+    let t585 = @bool.spec(@term_syntax.parse_term("(n : Num)"), @calc_num.thm("EXP_2_NE_0"))
     let t586 = @simp.rewrite_tac(
       @list.List([
         th,
-        @words.val_word(),
-        @arith.add_sym(),
-        @arith.mult_sym(),
-        @equal.gsym(@drule.match_mp(@arith.division())(t585)),
+        @words.thm("VAL_WORD"),
+        @arith.thm("ADD_SYM"),
+        @arith.thm("MULT_SYM"),
+        @equal.gsym(@drule.match_mp(@arith.thm("DIVISION"))(t585)),
       ]),
     )
     @tactics.then_tac(
@@ -5371,7 +5197,7 @@ fn step_53() -> Unit raise {
     })(@equal.sym(x581))
   })
   let t588 = @tactics.then_tac(
-    @tactics.then_tac(@simp.rewrite_tac(@list.List([conspat_pat_set()])), t582),
+    @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("CONSPAT_pat_set")])), t582),
     t587,
   )
   let pth = @tactics.prove(
@@ -5381,7 +5207,7 @@ fn step_53() -> Unit raise {
   let t590 = @cart.dimindex_conv(@term_syntax.parse_term("(dimindex : ((Unit) -> Bool) -> Num)((UNIV : (Unit) -> Bool))"))
   let t591 = @tactics.accept_tac(@drule.match_mp(pth)(t590))
   let t592 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([word1_odd()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("WORD1_ODD")])),
     t591,
   )
   let t593 = (
@@ -5419,9 +5245,9 @@ fn step_53() -> Unit raise {
   let (pth_1, pth1) = (@bool.undisch_all(pth), t594)
   let t596 = @simp.rewrite_tac(
     @list.List([
-      @arith.exp(),
+      @arith.thm("EXP"),
       @int.arith_rule(@term_syntax.parse_term("((n : Num) < 1) == (n == 0)")),
-      nilpat_pat_set(),
+      thm_store.get("NILPAT_pat_set"),
     ]),
   )
   let t597 = (@term_syntax.parse_term("(e : Num) < EXP(2, 0) → pat_set(NILPAT, e)"), t596)
@@ -5454,7 +5280,7 @@ fn step_53() -> Unit raise {
     })(t597),
   )
   let t603 = @impconv.imp_rewrite_tac(
-    @list.List([@arith.exp_add(), @arith.rdiv_lt_eq(), @calc_num.exp_2_ne_0()]),
+    @list.List([@arith.thm("EXP_ADD"), @arith.thm("RDIV_LT_EQ"), @calc_num.thm("EXP_2_NE_0")]),
   )
   let t604 = @tactics.then_tac(
     @tactics.disch_then(fn(
@@ -5559,7 +5385,7 @@ fn step_53() -> Unit raise {
       @tactics.prove(x598.0, x598.1)
     })(t605),
   )
-  let t611 = @simp.rewrite_tac(@list.List([@words.val_bound()]))
+  let t611 = @simp.rewrite_tac(@list.List([@words.thm("VAL_BOUND")]))
   let t612 = @tactics.then_tac(
     @tactics.disch_then(fn(
       x610 : @kernel.Thm,

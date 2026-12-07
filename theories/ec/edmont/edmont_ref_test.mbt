@@ -25,61 +25,61 @@ test "EC/edmont matches EC/edmont.ml" {
   log.show_theory_trace("EC/edmont")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("mcurve_of_ecurve", () => sthm(@edmont.mcurve_of_ecurve()))
+  log.attempt("mcurve_of_ecurve", () => sthm(@edmont.thm("mcurve_of_ecurve")))
   log.attempt("montgomery_of_edwards", () => {
-    sthm(@edmont.montgomery_of_edwards())
+    sthm(@edmont.thm("montgomery_of_edwards"))
   })
-  log.attempt("ecurve_of_mcurve", () => sthm(@edmont.ecurve_of_mcurve()))
+  log.attempt("ecurve_of_mcurve", () => sthm(@edmont.thm("ecurve_of_mcurve")))
   log.attempt("edwards_of_montgomery", () => {
-    sthm(@edmont.edwards_of_montgomery())
+    sthm(@edmont.thm("edwards_of_montgomery"))
   })
   log.attempt("ECURVE_OF_MCURVE_OF_ECURVE", () => {
-    sthm(@edmont.ecurve_of_mcurve_of_ecurve())
+    sthm(@edmont.thm("ECURVE_OF_MCURVE_OF_ECURVE"))
   })
   log.attempt("MCURVE_OF_ECURVE_OF_MCURVE", () => {
-    sthm(@edmont.mcurve_of_ecurve_of_mcurve())
+    sthm(@edmont.thm("MCURVE_OF_ECURVE_OF_MCURVE"))
   })
   log.attempt("MCURVE_OF_ECURVE_STRONGLY_NONSINGULAR_EQ", () => {
-    sthm(@edmont.mcurve_of_ecurve_strongly_nonsingular_eq())
+    sthm(@edmont.thm("MCURVE_OF_ECURVE_STRONGLY_NONSINGULAR_EQ"))
   })
   log.attempt("MCURVE_OF_ECURVE_NONSINGULAR_EQ", () => {
-    sthm(@edmont.mcurve_of_ecurve_nonsingular_eq())
+    sthm(@edmont.thm("MCURVE_OF_ECURVE_NONSINGULAR_EQ"))
   })
   log.attempt("MCURVE_OF_ECURVE_STRONGLY_NONSINGULAR", () => {
-    sthm(@edmont.mcurve_of_ecurve_strongly_nonsingular())
+    sthm(@edmont.thm("MCURVE_OF_ECURVE_STRONGLY_NONSINGULAR"))
   })
   log.attempt("MCURVE_OF_ECURVE_NONSINGULAR", () => {
-    sthm(@edmont.mcurve_of_ecurve_nonsingular())
+    sthm(@edmont.thm("MCURVE_OF_ECURVE_NONSINGULAR"))
   })
   log.attempt("MONTGOMERY_OF_EDWARDS", () => {
-    sthm(@edmont.montgomery_of_edwards_v1())
+    sthm(@edmont.thm("MONTGOMERY_OF_EDWARDS"))
   })
   log.attempt("EDWARDS_OF_MONTGOMERY_OF_EDWARDS", () => {
-    sthm(@edmont.edwards_of_montgomery_of_edwards())
+    sthm(@edmont.thm("EDWARDS_OF_MONTGOMERY_OF_EDWARDS"))
   })
   log.attempt("EDWARDS_OF_MONTGOMERY", () => {
-    sthm(@edmont.edwards_of_montgomery_v1())
+    sthm(@edmont.thm("EDWARDS_OF_MONTGOMERY"))
   })
   log.attempt("MONTGOMERY_OF_EDWARDS_OF_MONTGOMERY", () => {
-    sthm(@edmont.montgomery_of_edwards_of_montgomery())
+    sthm(@edmont.thm("MONTGOMERY_OF_EDWARDS_OF_MONTGOMERY"))
   })
   log.attempt("MONTGOMERY_OF_EDWARDS_NEG", () => {
-    sthm(@edmont.montgomery_of_edwards_neg())
+    sthm(@edmont.thm("MONTGOMERY_OF_EDWARDS_NEG"))
   })
   log.attempt("GROUP_ISOMORPHISMS_EDWARDS_MONTGOMERY_GROUP", () => {
-    sthm(@edmont.group_isomorphisms_edwards_montgomery_group())
+    sthm(@edmont.thm("GROUP_ISOMORPHISMS_EDWARDS_MONTGOMERY_GROUP"))
   })
   log.attempt("MONTGOMERY_OF_EDWARDS_ADD", () => {
-    sthm(@edmont.montgomery_of_edwards_add())
+    sthm(@edmont.thm("MONTGOMERY_OF_EDWARDS_ADD"))
   })
   log.attempt("GROUP_ISOMORPHISMS_MONTGOMERY_EDWARDS_GROUP", () => {
-    sthm(@edmont.group_isomorphisms_montgomery_edwards_group())
+    sthm(@edmont.thm("GROUP_ISOMORPHISMS_MONTGOMERY_EDWARDS_GROUP"))
   })
   log.attempt("ISOMORPHIC_EDWARDS_MONTGOMERY_GROUP", () => {
-    sthm(@edmont.isomorphic_edwards_montgomery_group())
+    sthm(@edmont.thm("ISOMORPHIC_EDWARDS_MONTGOMERY_GROUP"))
   })
   log.attempt("ISOMORPHIC_MONTGOMERY_EDWARDS_GROUP", () => {
-    sthm(@edmont.isomorphic_montgomery_edwards_group())
+    sthm(@edmont.thm("ISOMORPHIC_MONTGOMERY_EDWARDS_GROUP"))
   })
   // END generated theorem list
   let tm = @term_syntax.parse_term

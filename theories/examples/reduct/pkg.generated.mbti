@@ -6,89 +6,9 @@ import {
 }
 
 // Values
-pub fn bound_sn() -> @hol_light_kernel.Thm
-
-pub fn cr() -> @hol_light_kernel.Thm
-
-pub fn cr_norm() -> @hol_light_kernel.Thm
-
-pub fn cr_rstc_joinable() -> @hol_light_kernel.Thm
-
-pub fn fc_finite_bound() -> @hol_light_kernel.Thm
-
-pub fn fc_finite_bound_lemma() -> @hol_light_kernel.Thm
-
-pub fn fld() -> @hol_light_kernel.Thm
-
-pub fn has_size_subset() -> @hol_light_kernel.Thm
-
-pub fn joinable() -> @hol_light_kernel.Thm
-
-pub fn joinable_refl() -> @hol_light_kernel.Thm
-
-pub fn joinable_sym() -> @hol_light_kernel.Thm
-
-pub fn joinable_trans() -> @hol_light_kernel.Thm
-
-pub fn joinable_trans_r() -> @hol_light_kernel.Thm
-
-pub fn koenig_lemma() -> @hol_light_kernel.Thm
-
-pub fn lf() -> @hol_light_kernel.Thm
-
-pub fn lf_sn_bound() -> @hol_light_kernel.Thm
-
-pub fn lf_tc_finite() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
-pub fn newman_lemma() -> @hol_light_kernel.Thm
-
-pub fn norm_cr() -> @hol_light_kernel.Thm
-
-pub fn normal() -> @hol_light_kernel.Thm
-
-pub fn normal_rtc() -> @hol_light_kernel.Thm
-
-pub fn normal_tc() -> @hol_light_kernel.Thm
-
-pub fn rc_cr() -> @hol_light_kernel.Thm
-
-pub fn relpow_rtc() -> @hol_light_kernel.Thm
-
-pub fn rtc_cr() -> @hol_light_kernel.Thm
-
-pub fn rtc_tc_lemma() -> @hol_light_kernel.Thm
-
-pub fn sn() -> @hol_light_kernel.Thm
-
-pub fn sn_noetherian() -> @hol_light_kernel.Thm
-
-pub fn sn_noloop() -> @hol_light_kernel.Thm
-
-pub fn sn_preserve() -> @hol_light_kernel.Thm
-
-pub fn sn_tc() -> @hol_light_kernel.Thm
-
-pub fn sn_wf() -> @hol_light_kernel.Thm
-
-pub fn sn_wn() -> @hol_light_kernel.Thm
-
-pub fn stc_cr() -> @hol_light_kernel.Thm
-
-pub fn strip_lemma() -> @hol_light_kernel.Thm
-
-pub fn tc_cr() -> @hol_light_kernel.Thm
-
-pub fn tree() -> @hol_light_kernel.Thm
-
-pub fn tree_fld() -> @hol_light_kernel.Thm
-
-pub fn wcr() -> @hol_light_kernel.Thm
-
-pub fn wn() -> @hol_light_kernel.Thm
-
-pub fn wn_tc() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

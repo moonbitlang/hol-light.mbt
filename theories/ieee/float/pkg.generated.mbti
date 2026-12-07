@@ -6,33 +6,11 @@ import {
 }
 
 // Values
-pub fn fl_eps() -> @hol_light_kernel.Thm
-
-pub fn flformat_typbij() -> @hol_light_kernel.Thm
-
-pub fn flp() -> @hol_light_kernel.Thm
-
-pub fn flr() -> @hol_light_kernel.Thm
-
-pub fn flround() -> @hol_light_kernel.Thm
-
-pub fn greatest_e() -> @hol_light_kernel.Thm
-
-pub fn greatest_m() -> @hol_light_kernel.Thm
-
-pub fn greatest_r() -> @hol_light_kernel.Thm
-
-pub fn is_float() -> @hol_light_kernel.Thm
-
-pub fn is_frac_and_exp() -> @hol_light_kernel.Thm
-
-pub fn is_valid_flformat() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
 pub fn load_alone() -> Unit
 
-pub fn to_fformat() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

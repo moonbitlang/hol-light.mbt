@@ -252,7 +252,7 @@ fn step_1() -> Unit raise {
             @lib.rev_itlist(
               fn(x39 : @kernel.Term, x40 : @kernel.Thm) -> @kernel.Thm raise {
                 let t_5 = x39
-                let t42 = rewr_rule(@theorems.imp_imp())
+                let t42 = rewr_rule(@theorems.thm("IMP_IMP"))
                 (fn(x43 : @kernel.Thm) -> @kernel.Thm raise {
                   t42(((x41 : @kernel.Thm) => @bool.disch(t_5, x41))(x43))
                 })(x40)
@@ -279,7 +279,7 @@ fn step_1() -> Unit raise {
     try {
       let (t1, t2) = @basics.dest_conj(t_6)
       let t51 = disch_conj(t1, disch_conj(t2, th_5))
-      rewr_rule(@theorems.imp_imp())(t51)
+      rewr_rule(@theorems.thm("IMP_IMP"))(t51)
     } catch {
       Failure(_) => @bool.disch(t_6, th_5)
       e => raise e
@@ -322,12 +322,12 @@ fn step_1() -> Unit raise {
   let imply_and_rdistrib = @class.taut(
     @term_syntax.parse_term("((x : Bool) → (y : Bool) && (z : Bool)) == ((x → y) && (x → z))"),
   )
-  let t57 = @equal.gsym(@theorems.conj_assoc())
+  let t57 = @equal.gsym(@theorems.thm("CONJ_ASSOC"))
   let imply_and : (@kernel.Thm) -> @kernel.Thm raise = @simp.pure_rewrite_rule(
     @list.List([
-      @equal.gsym(@theorems.and_forall_thm()),
-      @theorems.imp_imp(),
-      @theorems.right_imp_forall_thm(),
+      @equal.gsym(@theorems.thm("AND_FORALL_THM")),
+      @theorems.thm("IMP_IMP"),
+      @theorems.thm("RIGHT_IMP_FORALL_THM"),
       imply_and_rdistrib,
       t57,
     ]),
@@ -371,7 +371,7 @@ fn step_1() -> Unit raise {
     let th1_1 = x66
     let (vs_3, th1_p) = spec_vars(th1_1)
     let (hs, th1_p_p) = undisch_terms(
-      @simp.pure_rewrite_rule(@list.List([@theorems.imp_conj()]))(th1_p),
+      @simp.pure_rewrite_rule(@list.List([@theorems.thm("IMP_CONJ")]))(th1_p),
     )
     fn(x68 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
       let th2_1 = x68
@@ -1062,10 +1062,10 @@ fn step_1() -> Unit raise {
     }
   }
   let _ : (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = mkimp_common(
-    @theorems.mono_and(),
+    @theorems.thm("MONO_AND"),
   )
   let mkimp_disj : (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = mkimp_common(
-    @theorems.mono_or(),
+    @theorems.thm("MONO_OR"),
   )
   let lem_2 = @class.taut(
     @term_syntax.parse_term("(((A : Bool) → (B : Bool)) → (C : Bool) → (D : Bool)) && ((B → A) → D → C) → A == B → C == D"),
@@ -1201,7 +1201,7 @@ fn step_1() -> Unit raise {
       @bool.mp(
         @kernel.inst_rule(
           @list.List([(a_8, a_), (b_14, b_), (c_6, c_), (d_6, d_)]),
-          @theorems.mono_imp(),
+          @theorems.thm("MONO_IMP"),
         ),
         t220,
       )
@@ -1229,12 +1229,12 @@ fn step_1() -> Unit raise {
     }
   }
   let _ : (@kernel.Thm) -> ((@kernel.Term) -> @kernel.Thm raise) raise = mkimpl_common(
-    @theorems.mono_and(),
+    @theorems.thm("MONO_AND"),
   )
   let mkimpl_disj : (@kernel.Thm) -> ((@kernel.Term) -> @kernel.Thm raise) raise = mkimpl_common(
-    @theorems.mono_or(),
+    @theorems.thm("MONO_OR"),
   )
-  let t226 = @kernel.inst_rule(@list.List([(c_, d_)]), @theorems.mono_imp())
+  let t226 = @kernel.inst_rule(@list.List([(c_, d_)]), @theorems.thm("MONO_IMP"))
   let mono_imp_p = @simp.rewrite_rule(@list.List([]))(t226)
   let mkimpl_imp : (@kernel.Thm) -> ((@kernel.Term) -> @kernel.Thm raise) raise = fn(
     x227 : @kernel.Thm,
@@ -1274,13 +1274,13 @@ fn step_1() -> Unit raise {
     }
   }
   let _ : (@kernel.Term) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = mkimpr_common(
-    @theorems.mono_and(),
+    @theorems.thm("MONO_AND"),
   )
   let mkimpr_disj : (@kernel.Term) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = mkimpr_common(
-    @theorems.mono_or(),
+    @theorems.thm("MONO_OR"),
   )
   let _ : (@kernel.Term) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = mkimpr_common(
-    @theorems.mono_imp(),
+    @theorems.thm("MONO_IMP"),
   )
   let mkimp_not : (@kernel.Thm) -> @kernel.Thm raise = fn(
     x234 : @kernel.Thm,
@@ -1290,7 +1290,7 @@ fn step_1() -> Unit raise {
     @bool.mp(
       @kernel.inst_rule(
         @list.List([(a_11, a_), (b_17, b_)]),
-        @theorems.mono_not(),
+        @theorems.thm("MONO_NOT"),
       ),
       th_19,
     )
@@ -1324,10 +1324,10 @@ fn step_1() -> Unit raise {
     }
   }
   let mkimp_forall : (@kernel.Term) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = mkimp_quant(
-    @theorems.mono_forall(),
+    @theorems.thm("MONO_FORALL"),
   )
   let mkimp_exists : (@kernel.Term) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = mkimp_quant(
-    @theorems.mono_exists(),
+    @theorems.thm("MONO_EXISTS"),
   )
   let lem_13 = @class.taut(
     @term_syntax.parse_term("((B : Bool) → (A : Bool)) && (A → B → (C : Bool) → (D : Bool)) → (A → C) → B → D"),
@@ -1674,7 +1674,7 @@ fn step_1() -> Unit raise {
       ) -> @kernel.Thm raise,
     ) raise {
       let (_, c_21) as g = x283
-      let t284 = @tactics.try_tac(@tactics.accept_tac(@bool.truth()))
+      let t284 = @tactics.try_tac(@tactics.accept_tac(@bool.thm("TRUTH")))
       @tactics.then_tac(@tactics.match_mp_tac(cnv(VarianceT::Co)(c_21)), t284)(
         g,
       )
@@ -2487,7 +2487,7 @@ fn step_1() -> Unit raise {
         asms,
       )
       let cnv_p = augment_l(cnv_1)(t459)
-      let t460 = @tactics.try_tac(@tactics.accept_tac(@bool.truth()))
+      let t460 = @tactics.try_tac(@tactics.accept_tac(@bool.thm("TRUTH")))
       @tactics.then_tac(
         @tactics.match_mp_tac(apply_l(cnv_p)(VarianceT::Co)(c_42)),
         t460,
@@ -3078,7 +3078,7 @@ fn step_1() -> Unit raise {
     (x543 : @kernel.Thm, x544 : @list.List[@kernel.Thm]) => {
       @simp.mk_rewrites(false, x543, x544)
     },
-    @list.List([@class.not_forall_thm(), @class.not_imp()]),
+    @list.List([@class.thm("NOT_FORALL_THM"), @class.thm("NOT_IMP")]),
     @list.List([]),
   )
   let bigger_net : (Unit) -> @nets.Net[
@@ -3326,7 +3326,7 @@ fn step_1() -> Unit raise {
   let imp_sym : (@kernel.Thm) -> @kernel.Thm raise = rewr_rule(
     @class.taut(@term_syntax.parse_term("((A : Bool) → (B : Bool) → (C : Bool)) == (B → A → C)")),
   )
-  let imp_exist = @equal.gsym(@theorems.left_imp_exists_thm())
+  let imp_exist = @equal.gsym(@theorems.thm("LEFT_IMP_EXISTS_THM"))
   let try_gen : (@kernel.Term) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = fn(
     x625 : @kernel.Term,
   ) -> ((@kernel.Thm) -> @kernel.Thm raise) {
@@ -3548,7 +3548,7 @@ fn step_1() -> Unit raise {
   ) raise) raise {
     let ths_4 = x648
     let cnv_4 = match ths_4 {
-      Empty => rewrite_ctximpconv(@list.List([@bool.truth()]))
+      Empty => rewrite_ctximpconv(@list.List([@bool.thm("TRUTH")]))
       More(th_50, tail=Empty) => rewrite_ctximpconv(preprocess(th_50))
       More(_, tail=_) => {
         let fcnv : (@kernel.Thm) -> ImpconvWithContext[
@@ -4568,7 +4568,7 @@ fn step_1() -> Unit raise {
   let imp_sym_1 : (@kernel.Thm) -> @kernel.Thm raise = rewr_rule(
     @class.taut(@term_syntax.parse_term("((A : Bool) → (B : Bool) → (C : Bool)) == (B → A → C)")),
   )
-  let imp_exist_1 = @equal.gsym(@theorems.left_imp_exists_thm())
+  let imp_exist_1 = @equal.gsym(@theorems.thm("LEFT_IMP_EXISTS_THM"))
   let try_gen_1 : (@kernel.Term) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = fn(
     x819 : @kernel.Term,
   ) -> ((@kernel.Thm) -> @kernel.Thm raise) {
@@ -4730,7 +4730,7 @@ fn step_1() -> Unit raise {
     }
   }
   let left_forall_imp : (@kernel.Thm) -> @kernel.Thm raise = rewr_rule(
-    @theorems.left_forall_imp_thm(),
+    @theorems.thm("LEFT_FORALL_IMP_THM"),
   )
   fn self__13(
     x846 : @list.List[@kernel.Term],
@@ -4850,7 +4850,7 @@ fn step_1() -> Unit raise {
                       )
                       let th2_20 = @bool.undisch(
                         @equal.conv_rule(
-                          @simp.rewr_conv(@theorems.imp_conj()),
+                          @simp.rewr_conv(@theorems.thm("IMP_CONJ")),
                           th1_25,
                         ),
                       )

@@ -25,36 +25,36 @@ test "EC/formulary_jacobian matches EC/formulary_jacobian.ml" {
   log.show_theory_trace("EC/formulary_jacobian")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("ja_dbl_2007_bl", () => sthm(@formulary_jacobian.ja_dbl_2007_bl()))
+  log.attempt("ja_dbl_2007_bl", () => sthm(@formulary_jacobian.thm("ja_dbl_2007_bl")))
   log.attempt("JA_DBL_2007_BL", () => {
-    sthm(@formulary_jacobian.ja_dbl_2007_bl_v1())
+    sthm(@formulary_jacobian.thm("JA_DBL_2007_BL"))
   })
   log.attempt("JA_DBL_2007_BL'", () => {
-    sthm(@formulary_jacobian.ja_dbl_2007_bl_p())
+    sthm(@formulary_jacobian.thm("JA_DBL_2007_BL'"))
   })
-  log.attempt("j3_dbl_2001_b", () => sthm(@formulary_jacobian.j3_dbl_2001_b()))
+  log.attempt("j3_dbl_2001_b", () => sthm(@formulary_jacobian.thm("j3_dbl_2001_b")))
   log.attempt("J3_DBL_2001_B", () => {
-    sthm(@formulary_jacobian.j3_dbl_2001_b_v1())
+    sthm(@formulary_jacobian.thm("J3_DBL_2001_B"))
   })
   log.attempt("J3_DBL_2001_B'", () => {
-    sthm(@formulary_jacobian.j3_dbl_2001_b_p())
+    sthm(@formulary_jacobian.thm("J3_DBL_2001_B'"))
   })
-  log.attempt("j0_dbl_2009_l", () => sthm(@formulary_jacobian.j0_dbl_2009_l()))
+  log.attempt("j0_dbl_2009_l", () => sthm(@formulary_jacobian.thm("j0_dbl_2009_l")))
   log.attempt("J0_DBL_2009_L", () => {
-    sthm(@formulary_jacobian.j0_dbl_2009_l_v1())
+    sthm(@formulary_jacobian.thm("J0_DBL_2009_L"))
   })
   log.attempt("J0_DBL_2009_L'", () => {
-    sthm(@formulary_jacobian.j0_dbl_2009_l_p())
+    sthm(@formulary_jacobian.thm("J0_DBL_2009_L'"))
   })
-  log.attempt("ja_add_2007_bl", () => sthm(@formulary_jacobian.ja_add_2007_bl()))
+  log.attempt("ja_add_2007_bl", () => sthm(@formulary_jacobian.thm("ja_add_2007_bl")))
   log.attempt("JA_ADD_2007_BL", () => {
-    sthm(@formulary_jacobian.ja_add_2007_bl_v1())
+    sthm(@formulary_jacobian.thm("JA_ADD_2007_BL"))
   })
   log.attempt("ja_madd_2007_bl", () => {
-    sthm(@formulary_jacobian.ja_madd_2007_bl())
+    sthm(@formulary_jacobian.thm("ja_madd_2007_bl"))
   })
   log.attempt("JA_MADD_2007_BL", () => {
-    sthm(@formulary_jacobian.ja_madd_2007_bl_v1())
+    sthm(@formulary_jacobian.thm("JA_MADD_2007_BL"))
   })
   // END generated theorem list
   let tm = @term_syntax.parse_term

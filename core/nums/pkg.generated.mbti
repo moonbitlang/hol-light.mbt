@@ -9,23 +9,9 @@ import {
 }
 
 // Values
-pub fn bit0_def() -> @hol_light_kernel.Thm
-
-pub fn bit1_def() -> @hol_light_kernel.Thm
-
 pub fn dest_small_numeral(@hol_light_kernel.Term) -> Int64 raise
 
-pub fn ind_suc_0() -> @hol_light_kernel.Thm
-
-pub fn ind_suc_0_exists() -> @hol_light_kernel.Thm
-
-pub fn ind_suc_inj() -> @hol_light_kernel.Thm
-
-pub fn ind_suc_spec() -> @hol_light_kernel.Thm
-
 pub fn induct_tac((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
-
-pub fn infinity_ax() -> @hol_light_kernel.Thm
 
 pub fn is_numeral(@hol_light_kernel.Term) -> Bool raise
 
@@ -35,43 +21,11 @@ pub fn mk_small_numeral(Int64) -> @hol_light_kernel.Term raise
 
 pub fn new_specification(@list.List[String]) -> ((@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise) raise
 
-pub fn not_suc() -> @hol_light_kernel.Thm
-
-pub fn not_suc_v1() -> @hol_light_kernel.Thm
-
-pub fn num_axiom() -> @hol_light_kernel.Thm
-
-pub fn num_axiom_v1() -> @hol_light_kernel.Thm
-
-pub fn num_cases() -> @hol_light_kernel.Thm
-
-pub fn num_induction() -> @hol_light_kernel.Thm
-
-pub fn num_induction_v1() -> @hol_light_kernel.Thm
-
-pub fn num_recursion() -> @hol_light_kernel.Thm
-
-pub fn num_rep_cases() -> @hol_light_kernel.Thm
-
-pub fn num_rep_induct() -> @hol_light_kernel.Thm
-
-pub fn num_rep_rules() -> @hol_light_kernel.Thm
-
 pub fn num_tydef() -> (@hol_light_kernel.Thm, @hol_light_kernel.Thm)
-
-pub fn numeral() -> @hol_light_kernel.Thm
-
-pub fn one_one() -> @hol_light_kernel.Thm
-
-pub fn onto() -> @hol_light_kernel.Thm
-
-pub fn suc_def() -> @hol_light_kernel.Thm
-
-pub fn suc_inj() -> @hol_light_kernel.Thm
 
 pub fn the_specifications() -> @ref.Ref[@list.List[((@list.List[String], @hol_light_kernel.Thm), @hol_light_kernel.Thm)]]
 
-pub fn zero_def() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

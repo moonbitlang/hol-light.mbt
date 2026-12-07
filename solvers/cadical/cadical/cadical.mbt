@@ -76,7 +76,7 @@ fn step_3() -> Unit raise {
     fn(x7 : @kernel.Term) -> @kernel.Thm raise {
       s6(x7)
     }
-  }, @list.List([@class.not_clauses(), @theorems.and_clauses(), @theorems.or_clauses(), @theorems.imp_clauses(), @theorems.eq_clauses()]))
+  }, @list.List([@class.thm("NOT_CLAUSES"), @theorems.thm("AND_CLAUSES"), @theorems.thm("OR_CLAUSES"), @theorems.thm("IMP_CLAUSES"), @theorems.thm("EQ_CLAUSES")]))
   let triv_rule : (@kernel.Term) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = fn(x8 : @kernel.Term) -> ((@kernel.Thm) -> @kernel.Thm raise) {
     let p = x8
     fn(x9 : @kernel.Thm) -> @kernel.Thm raise {

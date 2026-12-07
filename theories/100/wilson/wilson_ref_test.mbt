@@ -22,14 +22,14 @@ test "100/wilson matches 100/wilson.ml" {
   log.show_theory_trace("100/wilson")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("FACT_NPRODUCT", () => sthm(@wilson.fact_nproduct()))
-  log.attempt("FACT_NPRODUCT_ALT", () => sthm(@wilson.fact_nproduct_alt()))
+  log.attempt("FACT_NPRODUCT", () => sthm(@wilson.thm("FACT_NPRODUCT")))
+  log.attempt("FACT_NPRODUCT_ALT", () => sthm(@wilson.thm("FACT_NPRODUCT_ALT")))
   log.attempt("NPRODUCT_PAIRUP_INDUCT", () => {
-    sthm(@wilson.nproduct_pairup_induct())
+    sthm(@wilson.thm("NPRODUCT_PAIRUP_INDUCT"))
   })
-  log.attempt("NPRODUCT_PAIRUP", () => sthm(@wilson.nproduct_pairup()))
-  log.attempt("WILSON", () => sthm(@wilson.wilson()))
-  log.attempt("WILSON_EQ", () => sthm(@wilson.wilson_eq()))
+  log.attempt("NPRODUCT_PAIRUP", () => sthm(@wilson.thm("NPRODUCT_PAIRUP")))
+  log.attempt("WILSON", () => sthm(@wilson.thm("WILSON")))
+  log.attempt("WILSON_EQ", () => sthm(@wilson.thm("WILSON_EQ")))
   // END generated theorem list
   let tm = @term_syntax.parse_term
   log.attempt("types", () => {

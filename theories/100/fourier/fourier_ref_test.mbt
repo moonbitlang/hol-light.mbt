@@ -30,412 +30,412 @@ test "100/fourier matches 100/fourier.ml" {
   log.show_theory_trace("100/fourier")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("SUM_NUMBERS", () => sthm(@fourier.sum_numbers()))
+  log.attempt("SUM_NUMBERS", () => sthm(@fourier.thm("SUM_NUMBERS")))
   log.attempt("REAL_INTEGRABLE_REFLECT_AND_ADD", () => {
-    sthm(@fourier.real_integrable_reflect_and_add())
+    sthm(@fourier.thm("REAL_INTEGRABLE_REFLECT_AND_ADD"))
   })
   log.attempt("REAL_INTEGRAL_REFLECT_AND_ADD", () => {
-    sthm(@fourier.real_integral_reflect_and_add())
+    sthm(@fourier.thm("REAL_INTEGRAL_REFLECT_AND_ADD"))
   })
   log.attempt("square_integrable_on", () => {
-    sthm(@fourier.square_integrable_on())
+    sthm(@fourier.thm("square_integrable_on"))
   })
   log.attempt("SQUARE_INTEGRABLE_IMP_MEASURABLE", () => {
-    sthm(@fourier.square_integrable_imp_measurable())
+    sthm(@fourier.thm("SQUARE_INTEGRABLE_IMP_MEASURABLE"))
   })
   log.attempt("SQUARE_INTEGRABLE_LSPACE", () => {
-    sthm(@fourier.square_integrable_lspace())
+    sthm(@fourier.thm("SQUARE_INTEGRABLE_LSPACE"))
   })
-  log.attempt("SQUARE_INTEGRABLE_0", () => sthm(@fourier.square_integrable_0()))
+  log.attempt("SQUARE_INTEGRABLE_0", () => sthm(@fourier.thm("SQUARE_INTEGRABLE_0")))
   log.attempt("SQUARE_INTEGRABLE_NEG_EQ", () => {
-    sthm(@fourier.square_integrable_neg_eq())
+    sthm(@fourier.thm("SQUARE_INTEGRABLE_NEG_EQ"))
   })
   log.attempt("SQUARE_INTEGRABLE_NEG", () => {
-    sthm(@fourier.square_integrable_neg())
+    sthm(@fourier.thm("SQUARE_INTEGRABLE_NEG"))
   })
   log.attempt("SQUARE_INTEGRABLE_LMUL", () => {
-    sthm(@fourier.square_integrable_lmul())
+    sthm(@fourier.thm("SQUARE_INTEGRABLE_LMUL"))
   })
   log.attempt("SQUARE_INTEGRABLE_RMUL", () => {
-    sthm(@fourier.square_integrable_rmul())
+    sthm(@fourier.thm("SQUARE_INTEGRABLE_RMUL"))
   })
   log.attempt("SQUARE_INTEGRABLE_IMP_ABSOLUTELY_INTEGRABLE_PRODUCT", () => {
-    sthm(@fourier.square_integrable_imp_absolutely_integrable_product())
+    sthm(@fourier.thm("SQUARE_INTEGRABLE_IMP_ABSOLUTELY_INTEGRABLE_PRODUCT"))
   })
   log.attempt("SQUARE_INTEGRABLE_IMP_INTEGRABLE_PRODUCT", () => {
-    sthm(@fourier.square_integrable_imp_integrable_product())
+    sthm(@fourier.thm("SQUARE_INTEGRABLE_IMP_INTEGRABLE_PRODUCT"))
   })
   log.attempt("SQUARE_INTEGRABLE_ADD", () => {
-    sthm(@fourier.square_integrable_add())
+    sthm(@fourier.thm("SQUARE_INTEGRABLE_ADD"))
   })
   log.attempt("SQUARE_INTEGRABLE_SUB", () => {
-    sthm(@fourier.square_integrable_sub())
+    sthm(@fourier.thm("SQUARE_INTEGRABLE_SUB"))
   })
   log.attempt("SQUARE_INTEGRABLE_ABS", () => {
-    sthm(@fourier.square_integrable_abs())
+    sthm(@fourier.thm("SQUARE_INTEGRABLE_ABS"))
   })
   log.attempt("SQUARE_INTEGRABLE_SUM", () => {
-    sthm(@fourier.square_integrable_sum())
+    sthm(@fourier.thm("SQUARE_INTEGRABLE_SUM"))
   })
   log.attempt("REAL_CONTINUOUS_IMP_SQUARE_INTEGRABLE", () => {
-    sthm(@fourier.real_continuous_imp_square_integrable())
+    sthm(@fourier.thm("REAL_CONTINUOUS_IMP_SQUARE_INTEGRABLE"))
   })
   log.attempt("SQUARE_INTEGRABLE_IMP_ABSOLUTELY_INTEGRABLE", () => {
-    sthm(@fourier.square_integrable_imp_absolutely_integrable())
+    sthm(@fourier.thm("SQUARE_INTEGRABLE_IMP_ABSOLUTELY_INTEGRABLE"))
   })
   log.attempt("SQUARE_INTEGRABLE_IMP_INTEGRABLE", () => {
-    sthm(@fourier.square_integrable_imp_integrable())
+    sthm(@fourier.thm("SQUARE_INTEGRABLE_IMP_INTEGRABLE"))
   })
-  log.attempt("l2product", () => sthm(@fourier.l2product()))
-  log.attempt("l2norm", () => sthm(@fourier.l2norm()))
-  log.attempt("L2NORM_LNORM", () => sthm(@fourier.l2norm_lnorm()))
-  log.attempt("L2PRODUCT_SYM", () => sthm(@fourier.l2product_sym()))
-  log.attempt("L2PRODUCT_POS_LE", () => sthm(@fourier.l2product_pos_le()))
-  log.attempt("L2NORM_POW_2", () => sthm(@fourier.l2norm_pow_2()))
-  log.attempt("L2NORM_POS_LE", () => sthm(@fourier.l2norm_pos_le()))
-  log.attempt("L2NORM_LE", () => sthm(@fourier.l2norm_le()))
-  log.attempt("L2NORM_EQ", () => sthm(@fourier.l2norm_eq()))
+  log.attempt("l2product", () => sthm(@fourier.thm("l2product")))
+  log.attempt("l2norm", () => sthm(@fourier.thm("l2norm")))
+  log.attempt("L2NORM_LNORM", () => sthm(@fourier.thm("L2NORM_LNORM")))
+  log.attempt("L2PRODUCT_SYM", () => sthm(@fourier.thm("L2PRODUCT_SYM")))
+  log.attempt("L2PRODUCT_POS_LE", () => sthm(@fourier.thm("L2PRODUCT_POS_LE")))
+  log.attempt("L2NORM_POW_2", () => sthm(@fourier.thm("L2NORM_POW_2")))
+  log.attempt("L2NORM_POS_LE", () => sthm(@fourier.thm("L2NORM_POS_LE")))
+  log.attempt("L2NORM_LE", () => sthm(@fourier.thm("L2NORM_LE")))
+  log.attempt("L2NORM_EQ", () => sthm(@fourier.thm("L2NORM_EQ")))
   log.attempt("SCHWARTZ_INEQUALITY_STRONG", () => {
-    sthm(@fourier.schwartz_inequality_strong())
+    sthm(@fourier.thm("SCHWARTZ_INEQUALITY_STRONG"))
   })
   log.attempt("SCHWARTZ_INEQUALITY_ABS", () => {
-    sthm(@fourier.schwartz_inequality_abs())
+    sthm(@fourier.thm("SCHWARTZ_INEQUALITY_ABS"))
   })
-  log.attempt("SCHWARTZ_INEQUALITY", () => sthm(@fourier.schwartz_inequality()))
-  log.attempt("L2NORM_TRIANGLE", () => sthm(@fourier.l2norm_triangle()))
-  log.attempt("L2PRODUCT_LADD", () => sthm(@fourier.l2product_ladd()))
-  log.attempt("L2PRODUCT_RADD", () => sthm(@fourier.l2product_radd()))
-  log.attempt("L2PRODUCT_LSUB", () => sthm(@fourier.l2product_lsub()))
-  log.attempt("L2PRODUCT_RSUB", () => sthm(@fourier.l2product_rsub()))
-  log.attempt("L2PRODUCT_LZERO", () => sthm(@fourier.l2product_lzero()))
-  log.attempt("L2PRODUCT_RZERO", () => sthm(@fourier.l2product_rzero()))
-  log.attempt("L2PRODUCT_LSUM", () => sthm(@fourier.l2product_lsum()))
-  log.attempt("L2PRODUCT_RSUM", () => sthm(@fourier.l2product_rsum()))
-  log.attempt("L2PRODUCT_LMUL", () => sthm(@fourier.l2product_lmul()))
-  log.attempt("L2PRODUCT_RMUL", () => sthm(@fourier.l2product_rmul()))
-  log.attempt("L2NORM_LMUL", () => sthm(@fourier.l2norm_lmul()))
-  log.attempt("L2NORM_RMUL", () => sthm(@fourier.l2norm_rmul()))
-  log.attempt("L2NORM_NEG", () => sthm(@fourier.l2norm_neg()))
-  log.attempt("L2NORM_SUB", () => sthm(@fourier.l2norm_sub()))
-  log.attempt("L2_SUMMABLE", () => sthm(@fourier.l2_summable()))
-  log.attempt("L2_COMPLETE", () => sthm(@fourier.l2_complete()))
+  log.attempt("SCHWARTZ_INEQUALITY", () => sthm(@fourier.thm("SCHWARTZ_INEQUALITY")))
+  log.attempt("L2NORM_TRIANGLE", () => sthm(@fourier.thm("L2NORM_TRIANGLE")))
+  log.attempt("L2PRODUCT_LADD", () => sthm(@fourier.thm("L2PRODUCT_LADD")))
+  log.attempt("L2PRODUCT_RADD", () => sthm(@fourier.thm("L2PRODUCT_RADD")))
+  log.attempt("L2PRODUCT_LSUB", () => sthm(@fourier.thm("L2PRODUCT_LSUB")))
+  log.attempt("L2PRODUCT_RSUB", () => sthm(@fourier.thm("L2PRODUCT_RSUB")))
+  log.attempt("L2PRODUCT_LZERO", () => sthm(@fourier.thm("L2PRODUCT_LZERO")))
+  log.attempt("L2PRODUCT_RZERO", () => sthm(@fourier.thm("L2PRODUCT_RZERO")))
+  log.attempt("L2PRODUCT_LSUM", () => sthm(@fourier.thm("L2PRODUCT_LSUM")))
+  log.attempt("L2PRODUCT_RSUM", () => sthm(@fourier.thm("L2PRODUCT_RSUM")))
+  log.attempt("L2PRODUCT_LMUL", () => sthm(@fourier.thm("L2PRODUCT_LMUL")))
+  log.attempt("L2PRODUCT_RMUL", () => sthm(@fourier.thm("L2PRODUCT_RMUL")))
+  log.attempt("L2NORM_LMUL", () => sthm(@fourier.thm("L2NORM_LMUL")))
+  log.attempt("L2NORM_RMUL", () => sthm(@fourier.thm("L2NORM_RMUL")))
+  log.attempt("L2NORM_NEG", () => sthm(@fourier.thm("L2NORM_NEG")))
+  log.attempt("L2NORM_SUB", () => sthm(@fourier.thm("L2NORM_SUB")))
+  log.attempt("L2_SUMMABLE", () => sthm(@fourier.thm("L2_SUMMABLE")))
+  log.attempt("L2_COMPLETE", () => sthm(@fourier.thm("L2_COMPLETE")))
   log.attempt("SQUARE_INTEGRABLE_APPROXIMATE_CONTINUOUS", () => {
-    sthm(@fourier.square_integrable_approximate_continuous())
+    sthm(@fourier.thm("SQUARE_INTEGRABLE_APPROXIMATE_CONTINUOUS"))
   })
-  log.attempt("SCHWARZ_BOUND", () => sthm(@fourier.schwarz_bound()))
-  log.attempt("orthonormal_system", () => sthm(@fourier.orthonormal_system()))
+  log.attempt("SCHWARZ_BOUND", () => sthm(@fourier.thm("SCHWARZ_BOUND")))
+  log.attempt("orthonormal_system", () => sthm(@fourier.thm("orthonormal_system")))
   log.attempt("orthonormal_coefficient", () => {
-    sthm(@fourier.orthonormal_coefficient())
+    sthm(@fourier.thm("orthonormal_coefficient"))
   })
   log.attempt("ORTHONORMAL_SYSTEM_L2NORM", () => {
-    sthm(@fourier.orthonormal_system_l2norm())
+    sthm(@fourier.thm("ORTHONORMAL_SYSTEM_L2NORM"))
   })
   log.attempt("ORTHONORMAL_PARTIAL_SUM_DIFF", () => {
-    sthm(@fourier.orthonormal_partial_sum_diff())
+    sthm(@fourier.thm("ORTHONORMAL_PARTIAL_SUM_DIFF"))
   })
   log.attempt("ORTHONORMAL_OPTIMAL_PARTIAL_SUM", () => {
-    sthm(@fourier.orthonormal_optimal_partial_sum())
+    sthm(@fourier.thm("ORTHONORMAL_OPTIMAL_PARTIAL_SUM"))
   })
-  log.attempt("BESSEL_INEQUALITY", () => sthm(@fourier.bessel_inequality()))
+  log.attempt("BESSEL_INEQUALITY", () => sthm(@fourier.thm("BESSEL_INEQUALITY")))
   log.attempt("FOURIER_SERIES_SQUARE_SUMMABLE", () => {
-    sthm(@fourier.fourier_series_square_summable())
+    sthm(@fourier.thm("FOURIER_SERIES_SQUARE_SUMMABLE"))
   })
   log.attempt("ORTHONORMAL_FOURIER_PARTIAL_SUM_DIFF_SQUARED", () => {
-    sthm(@fourier.orthonormal_fourier_partial_sum_diff_squared())
+    sthm(@fourier.thm("ORTHONORMAL_FOURIER_PARTIAL_SUM_DIFF_SQUARED"))
   })
   log.attempt("FOURIER_SERIES_L2_SUMMABLE", () => {
-    sthm(@fourier.fourier_series_l2_summable())
+    sthm(@fourier.thm("FOURIER_SERIES_L2_SUMMABLE"))
   })
   log.attempt("FOURIER_SERIES_L2_SUMMABLE_STRONG", () => {
-    sthm(@fourier.fourier_series_l2_summable_strong())
+    sthm(@fourier.thm("FOURIER_SERIES_L2_SUMMABLE_STRONG"))
   })
   log.attempt("HAS_REAL_INTEGRAL_SIN_NX", () => {
-    sthm(@fourier.has_real_integral_sin_nx())
+    sthm(@fourier.thm("HAS_REAL_INTEGRAL_SIN_NX"))
   })
   log.attempt("REAL_INTEGRABLE_SIN_CX", () => {
-    sthm(@fourier.real_integrable_sin_cx())
+    sthm(@fourier.thm("REAL_INTEGRABLE_SIN_CX"))
   })
   log.attempt("REAL_INTEGRAL_SIN_NX", () => {
-    sthm(@fourier.real_integral_sin_nx())
+    sthm(@fourier.thm("REAL_INTEGRAL_SIN_NX"))
   })
   log.attempt("HAS_REAL_INTEGRAL_COS_NX", () => {
-    sthm(@fourier.has_real_integral_cos_nx())
+    sthm(@fourier.thm("HAS_REAL_INTEGRAL_COS_NX"))
   })
   log.attempt("REAL_INTEGRABLE_COS_CX", () => {
-    sthm(@fourier.real_integrable_cos_cx())
+    sthm(@fourier.thm("REAL_INTEGRABLE_COS_CX"))
   })
   log.attempt("REAL_INTEGRAL_COS_NX", () => {
-    sthm(@fourier.real_integral_cos_nx())
+    sthm(@fourier.thm("REAL_INTEGRAL_COS_NX"))
   })
   log.attempt("REAL_INTEGRAL_SIN_AND_COS", () => {
-    sthm(@fourier.real_integral_sin_and_cos())
+    sthm(@fourier.thm("REAL_INTEGRAL_SIN_AND_COS"))
   })
   log.attempt("REAL_INTEGRABLE_SIN_AND_COS", () => {
-    sthm(@fourier.real_integrable_sin_and_cos())
+    sthm(@fourier.thm("REAL_INTEGRABLE_SIN_AND_COS"))
   })
   log.attempt("trigonometric_set_def", () => {
-    sthm(@fourier.trigonometric_set_def())
+    sthm(@fourier.thm("trigonometric_set_def"))
   })
-  log.attempt("trigonometric_set", () => sthm(@fourier.trigonometric_set()))
+  log.attempt("trigonometric_set", () => sthm(@fourier.thm("trigonometric_set")))
   log.attempt("TRIGONOMETRIC_SET_EVEN", () => {
-    sthm(@fourier.trigonometric_set_even())
+    sthm(@fourier.thm("TRIGONOMETRIC_SET_EVEN"))
   })
   log.attempt("ODD_EVEN_INDUCT_LEMMA", () => {
-    sthm(@fourier.odd_even_induct_lemma())
+    sthm(@fourier.thm("ODD_EVEN_INDUCT_LEMMA"))
   })
   log.attempt("ORTHONORMAL_SYSTEM_TRIGONOMETRIC_SET", () => {
-    sthm(@fourier.orthonormal_system_trigonometric_set())
+    sthm(@fourier.thm("ORTHONORMAL_SYSTEM_TRIGONOMETRIC_SET"))
   })
   log.attempt("SQUARE_INTEGRABLE_TRIGONOMETRIC_SET", () => {
-    sthm(@fourier.square_integrable_trigonometric_set())
+    sthm(@fourier.thm("SQUARE_INTEGRABLE_TRIGONOMETRIC_SET"))
   })
   log.attempt("WEIERSTRASS_TRIG_POLYNOMIAL", () => {
-    sthm(@fourier.weierstrass_trig_polynomial())
+    sthm(@fourier.thm("WEIERSTRASS_TRIG_POLYNOMIAL"))
   })
   log.attempt("REAL_INTEGRAL_TWEAK_ENDS", () => {
-    sthm(@fourier.real_integral_tweak_ends())
+    sthm(@fourier.thm("REAL_INTEGRAL_TWEAK_ENDS"))
   })
   log.attempt("SQUARE_INTEGRABLE_APPROXIMATE_CONTINUOUS_ENDS", () => {
-    sthm(@fourier.square_integrable_approximate_continuous_ends())
+    sthm(@fourier.thm("SQUARE_INTEGRABLE_APPROXIMATE_CONTINUOUS_ENDS"))
   })
   log.attempt("WEIERSTRASS_L2_TRIG_POLYNOMIAL", () => {
-    sthm(@fourier.weierstrass_l2_trig_polynomial())
+    sthm(@fourier.thm("WEIERSTRASS_L2_TRIG_POLYNOMIAL"))
   })
   log.attempt("WEIERSTRASS_L2_TRIGONOMETRIC_SET", () => {
-    sthm(@fourier.weierstrass_l2_trigonometric_set())
+    sthm(@fourier.thm("WEIERSTRASS_L2_TRIGONOMETRIC_SET"))
   })
-  log.attempt("fourier_coefficient", () => sthm(@fourier.fourier_coefficient()))
-  log.attempt("FOURIER_SERIES_L2", () => sthm(@fourier.fourier_series_l2()))
+  log.attempt("fourier_coefficient", () => sthm(@fourier.thm("fourier_coefficient")))
+  log.attempt("FOURIER_SERIES_L2", () => sthm(@fourier.thm("FOURIER_SERIES_L2")))
   log.attempt("TRIGONOMETRIC_SET_MUL_ABSOLUTELY_INTEGRABLE", () => {
-    sthm(@fourier.trigonometric_set_mul_absolutely_integrable())
+    sthm(@fourier.thm("TRIGONOMETRIC_SET_MUL_ABSOLUTELY_INTEGRABLE"))
   })
   log.attempt("TRIGONOMETRIC_SET_MUL_INTEGRABLE", () => {
-    sthm(@fourier.trigonometric_set_mul_integrable())
+    sthm(@fourier.thm("TRIGONOMETRIC_SET_MUL_INTEGRABLE"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_SIN_PRODUCT", () => {
-    sthm(@fourier.absolutely_integrable_sin_product())
+    sthm(@fourier.thm("ABSOLUTELY_INTEGRABLE_SIN_PRODUCT"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_COS_PRODUCT", () => {
-    sthm(@fourier.absolutely_integrable_cos_product())
+    sthm(@fourier.thm("ABSOLUTELY_INTEGRABLE_COS_PRODUCT"))
   })
   log.attempt("FOURIER_PRODUCTS_INTEGRABLE_STRONG", () => {
-    sthm(@fourier.fourier_products_integrable_strong())
+    sthm(@fourier.thm("FOURIER_PRODUCTS_INTEGRABLE_STRONG"))
   })
   log.attempt("FOURIER_PRODUCTS_INTEGRABLE", () => {
-    sthm(@fourier.fourier_products_integrable())
+    sthm(@fourier.thm("FOURIER_PRODUCTS_INTEGRABLE"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_APPROXIMATE_CONTINUOUS", () => {
-    sthm(@fourier.absolutely_integrable_approximate_continuous())
+    sthm(@fourier.thm("ABSOLUTELY_INTEGRABLE_APPROXIMATE_CONTINUOUS"))
   })
   log.attempt("RIEMANN_LEBESGUE_SQUARE_INTEGRABLE", () => {
-    sthm(@fourier.riemann_lebesgue_square_integrable())
+    sthm(@fourier.thm("RIEMANN_LEBESGUE_SQUARE_INTEGRABLE"))
   })
-  log.attempt("RIEMANN_LEBESGUE", () => sthm(@fourier.riemann_lebesgue()))
+  log.attempt("RIEMANN_LEBESGUE", () => sthm(@fourier.thm("RIEMANN_LEBESGUE")))
   log.attempt("RIEMANN_LEBESGUE_SIN", () => {
-    sthm(@fourier.riemann_lebesgue_sin())
+    sthm(@fourier.thm("RIEMANN_LEBESGUE_SIN"))
   })
   log.attempt("RIEMANN_LEBESGUE_COS", () => {
-    sthm(@fourier.riemann_lebesgue_cos())
+    sthm(@fourier.thm("RIEMANN_LEBESGUE_COS"))
   })
   log.attempt("RIEMANN_LEBESGUE_SIN_HALF", () => {
-    sthm(@fourier.riemann_lebesgue_sin_half())
+    sthm(@fourier.thm("RIEMANN_LEBESGUE_SIN_HALF"))
   })
   log.attempt("FOURIER_SUM_LIMIT_PAIR", () => {
-    sthm(@fourier.fourier_sum_limit_pair())
+    sthm(@fourier.thm("FOURIER_SUM_LIMIT_PAIR"))
   })
-  log.attempt("FOURIER_SUM_0", () => sthm(@fourier.fourier_sum_0()))
+  log.attempt("FOURIER_SUM_0", () => sthm(@fourier.thm("FOURIER_SUM_0")))
   log.attempt("FOURIER_SUM_0_EXPLICIT", () => {
-    sthm(@fourier.fourier_sum_0_explicit())
+    sthm(@fourier.thm("FOURIER_SUM_0_EXPLICIT"))
   })
   log.attempt("FOURIER_SUM_0_INTEGRALS", () => {
-    sthm(@fourier.fourier_sum_0_integrals())
+    sthm(@fourier.thm("FOURIER_SUM_0_INTEGRALS"))
   })
   log.attempt("FOURIER_SUM_0_INTEGRAL", () => {
-    sthm(@fourier.fourier_sum_0_integral())
+    sthm(@fourier.thm("FOURIER_SUM_0_INTEGRAL"))
   })
   log.attempt("FOURIER_COEFFICIENT_ADD", () => {
-    sthm(@fourier.fourier_coefficient_add())
+    sthm(@fourier.thm("FOURIER_COEFFICIENT_ADD"))
   })
   log.attempt("FOURIER_COEFFICIENT_SUB", () => {
-    sthm(@fourier.fourier_coefficient_sub())
+    sthm(@fourier.thm("FOURIER_COEFFICIENT_SUB"))
   })
   log.attempt("FOURIER_COEFFICIENT_CONST", () => {
-    sthm(@fourier.fourier_coefficient_const())
+    sthm(@fourier.thm("FOURIER_COEFFICIENT_CONST"))
   })
   log.attempt("REAL_PERIODIC_INTEGER_MULTIPLE", () => {
-    sthm(@fourier.real_periodic_integer_multiple())
+    sthm(@fourier.thm("REAL_PERIODIC_INTEGER_MULTIPLE"))
   })
   log.attempt("HAS_REAL_INTEGRAL_OFFSET", () => {
-    sthm(@fourier.has_real_integral_offset())
+    sthm(@fourier.thm("HAS_REAL_INTEGRAL_OFFSET"))
   })
   log.attempt("HAS_REAL_INTEGRAL_PERIODIC_OFFSET_LEMMA", () => {
-    sthm(@fourier.has_real_integral_periodic_offset_lemma())
+    sthm(@fourier.thm("HAS_REAL_INTEGRAL_PERIODIC_OFFSET_LEMMA"))
   })
   log.attempt("HAS_REAL_INTEGRAL_PERIODIC_OFFSET_POS", () => {
-    sthm(@fourier.has_real_integral_periodic_offset_pos())
+    sthm(@fourier.thm("HAS_REAL_INTEGRAL_PERIODIC_OFFSET_POS"))
   })
   log.attempt("HAS_REAL_INTEGRAL_PERIODIC_OFFSET_WEAK", () => {
-    sthm(@fourier.has_real_integral_periodic_offset_weak())
+    sthm(@fourier.thm("HAS_REAL_INTEGRAL_PERIODIC_OFFSET_WEAK"))
   })
   log.attempt("HAS_REAL_INTEGRAL_PERIODIC_OFFSET", () => {
-    sthm(@fourier.has_real_integral_periodic_offset())
+    sthm(@fourier.thm("HAS_REAL_INTEGRAL_PERIODIC_OFFSET"))
   })
   log.attempt("REAL_INTEGRABLE_PERIODIC_OFFSET", () => {
-    sthm(@fourier.real_integrable_periodic_offset())
+    sthm(@fourier.thm("REAL_INTEGRABLE_PERIODIC_OFFSET"))
   })
   log.attempt("ABSOLUTELY_REAL_INTEGRABLE_PERIODIC_OFFSET", () => {
-    sthm(@fourier.absolutely_real_integrable_periodic_offset())
+    sthm(@fourier.thm("ABSOLUTELY_REAL_INTEGRABLE_PERIODIC_OFFSET"))
   })
   log.attempt("REAL_INTEGRAL_PERIODIC_OFFSET", () => {
-    sthm(@fourier.real_integral_periodic_offset())
+    sthm(@fourier.thm("REAL_INTEGRAL_PERIODIC_OFFSET"))
   })
-  log.attempt("FOURIER_OFFSET_TERM", () => sthm(@fourier.fourier_offset_term()))
-  log.attempt("FOURIER_SUM_OFFSET", () => sthm(@fourier.fourier_sum_offset()))
+  log.attempt("FOURIER_OFFSET_TERM", () => sthm(@fourier.thm("FOURIER_OFFSET_TERM")))
+  log.attempt("FOURIER_SUM_OFFSET", () => sthm(@fourier.thm("FOURIER_SUM_OFFSET")))
   log.attempt("FOURIER_SUM_OFFSET_UNPAIRED", () => {
-    sthm(@fourier.fourier_sum_offset_unpaired())
+    sthm(@fourier.thm("FOURIER_SUM_OFFSET_UNPAIRED"))
   })
-  log.attempt("dirichlet_kernel", () => sthm(@fourier.dirichlet_kernel()))
-  log.attempt("DIRICHLET_KERNEL_0", () => sthm(@fourier.dirichlet_kernel_0()))
+  log.attempt("dirichlet_kernel", () => sthm(@fourier.thm("dirichlet_kernel")))
+  log.attempt("DIRICHLET_KERNEL_0", () => sthm(@fourier.thm("DIRICHLET_KERNEL_0")))
   log.attempt("DIRICHLET_KERNEL_NEG", () => {
-    sthm(@fourier.dirichlet_kernel_neg())
+    sthm(@fourier.thm("DIRICHLET_KERNEL_NEG"))
   })
   log.attempt("DIRICHLET_KERNEL_CONTINUOUS_STRONG", () => {
-    sthm(@fourier.dirichlet_kernel_continuous_strong())
+    sthm(@fourier.thm("DIRICHLET_KERNEL_CONTINUOUS_STRONG"))
   })
   log.attempt("DIRICHLET_KERNEL_CONTINUOUS", () => {
-    sthm(@fourier.dirichlet_kernel_continuous())
+    sthm(@fourier.thm("DIRICHLET_KERNEL_CONTINUOUS"))
   })
   log.attempt("ABSOLUTELY_REAL_INTEGRABLE_MUL_DIRICHLET_KERNEL", () => {
-    sthm(@fourier.absolutely_real_integrable_mul_dirichlet_kernel())
+    sthm(@fourier.thm("ABSOLUTELY_REAL_INTEGRABLE_MUL_DIRICHLET_KERNEL"))
   })
-  log.attempt("COSINE_SUM_LEMMA", () => sthm(@fourier.cosine_sum_lemma()))
+  log.attempt("COSINE_SUM_LEMMA", () => sthm(@fourier.thm("COSINE_SUM_LEMMA")))
   log.attempt("DIRICHLET_KERNEL_COSINE_SUM", () => {
-    sthm(@fourier.dirichlet_kernel_cosine_sum())
+    sthm(@fourier.thm("DIRICHLET_KERNEL_COSINE_SUM"))
   })
   log.attempt("HAS_REAL_INTEGRAL_DIRICHLET_KERNEL", () => {
-    sthm(@fourier.has_real_integral_dirichlet_kernel())
+    sthm(@fourier.thm("HAS_REAL_INTEGRAL_DIRICHLET_KERNEL"))
   })
   log.attempt("HAS_REAL_INTEGRAL_DIRICHLET_KERNEL_HALF", () => {
-    sthm(@fourier.has_real_integral_dirichlet_kernel_half())
+    sthm(@fourier.thm("HAS_REAL_INTEGRAL_DIRICHLET_KERNEL_HALF"))
   })
   log.attempt("FOURIER_SUM_OFFSET_DIRICHLET_KERNEL", () => {
-    sthm(@fourier.fourier_sum_offset_dirichlet_kernel())
+    sthm(@fourier.thm("FOURIER_SUM_OFFSET_DIRICHLET_KERNEL"))
   })
   log.attempt("FOURIER_SUM_LIMIT_DIRICHLET_KERNEL", () => {
-    sthm(@fourier.fourier_sum_limit_dirichlet_kernel())
+    sthm(@fourier.thm("FOURIER_SUM_LIMIT_DIRICHLET_KERNEL"))
   })
   log.attempt("SIMPLE_FOURIER_CONVERGENCE_PERIODIC", () => {
-    sthm(@fourier.simple_fourier_convergence_periodic())
+    sthm(@fourier.thm("SIMPLE_FOURIER_CONVERGENCE_PERIODIC"))
   })
-  log.attempt("REAL_SIN_X2_ZEROS", () => sthm(@fourier.real_sin_x2_zeros()))
+  log.attempt("REAL_SIN_X2_ZEROS", () => sthm(@fourier.thm("REAL_SIN_X2_ZEROS")))
   log.attempt("HOELDER_FOURIER_CONVERGENCE_PERIODIC", () => {
-    sthm(@fourier.hoelder_fourier_convergence_periodic())
+    sthm(@fourier.thm("HOELDER_FOURIER_CONVERGENCE_PERIODIC"))
   })
   log.attempt("LIPSCHITZ_FOURIER_CONVERGENCE_PERIODIC", () => {
-    sthm(@fourier.lipschitz_fourier_convergence_periodic())
+    sthm(@fourier.thm("LIPSCHITZ_FOURIER_CONVERGENCE_PERIODIC"))
   })
   log.attempt("BIDIFFERENTIABLE_FOURIER_CONVERGENCE_PERIODIC", () => {
-    sthm(@fourier.bidifferentiable_fourier_convergence_periodic())
+    sthm(@fourier.thm("BIDIFFERENTIABLE_FOURIER_CONVERGENCE_PERIODIC"))
   })
   log.attempt("DIFFERENTIABLE_FOURIER_CONVERGENCE_PERIODIC", () => {
-    sthm(@fourier.differentiable_fourier_convergence_periodic())
+    sthm(@fourier.thm("DIFFERENTIABLE_FOURIER_CONVERGENCE_PERIODIC"))
   })
   log.attempt("ABSOLUTELY_REAL_INTEGRABLE_MUL_DIRICHLET_KERNEL_REFLECTED", () => {
-    sthm(@fourier.absolutely_real_integrable_mul_dirichlet_kernel_reflected())
+    sthm(@fourier.thm("ABSOLUTELY_REAL_INTEGRABLE_MUL_DIRICHLET_KERNEL_REFLECTED"))
   })
   log.attempt(
     "ABSOLUTELY_REAL_INTEGRABLE_MUL_DIRICHLET_KERNEL_REFLECTED_PART",
     () => {
       sthm(
-        @fourier.absolutely_real_integrable_mul_dirichlet_kernel_reflected_part(),
+        @fourier.thm("ABSOLUTELY_REAL_INTEGRABLE_MUL_DIRICHLET_KERNEL_REFLECTED_PART"),
       )
     },
   )
   log.attempt("FOURIER_SUM_OFFSET_DIRICHLET_KERNEL_HALF", () => {
-    sthm(@fourier.fourier_sum_offset_dirichlet_kernel_half())
+    sthm(@fourier.thm("FOURIER_SUM_OFFSET_DIRICHLET_KERNEL_HALF"))
   })
   log.attempt("FOURIER_SUM_LIMIT_DIRICHLET_KERNEL_HALF", () => {
-    sthm(@fourier.fourier_sum_limit_dirichlet_kernel_half())
+    sthm(@fourier.thm("FOURIER_SUM_LIMIT_DIRICHLET_KERNEL_HALF"))
   })
   log.attempt("RIEMANN_LOCALIZATION_INTEGRAL", () => {
-    sthm(@fourier.riemann_localization_integral())
+    sthm(@fourier.thm("RIEMANN_LOCALIZATION_INTEGRAL"))
   })
   log.attempt("RIEMANN_LOCALIZATION_INTEGRAL_RANGE", () => {
-    sthm(@fourier.riemann_localization_integral_range())
+    sthm(@fourier.thm("RIEMANN_LOCALIZATION_INTEGRAL_RANGE"))
   })
   log.attempt("RIEMANN_LOCALIZATION", () => {
-    sthm(@fourier.riemann_localization())
+    sthm(@fourier.thm("RIEMANN_LOCALIZATION"))
   })
   log.attempt("RIEMANN_LOCALIZATION_INTEGRAL_RANGE_HALF", () => {
-    sthm(@fourier.riemann_localization_integral_range_half())
+    sthm(@fourier.thm("RIEMANN_LOCALIZATION_INTEGRAL_RANGE_HALF"))
   })
   log.attempt("FOURIER_SUM_LIMIT_DIRICHLET_KERNEL_PART", () => {
-    sthm(@fourier.fourier_sum_limit_dirichlet_kernel_part())
+    sthm(@fourier.thm("FOURIER_SUM_LIMIT_DIRICHLET_KERNEL_PART"))
   })
   log.attempt("REAL_INTEGRAL_DIRICHLET_KERNEL_MUL_EXPAND", () => {
-    sthm(@fourier.real_integral_dirichlet_kernel_mul_expand())
+    sthm(@fourier.thm("REAL_INTEGRAL_DIRICHLET_KERNEL_MUL_EXPAND"))
   })
   log.attempt("REAL_INTEGRABLE_DIRICHLET_KERNEL_MUL_EXPAND", () => {
-    sthm(@fourier.real_integrable_dirichlet_kernel_mul_expand())
+    sthm(@fourier.thm("REAL_INTEGRABLE_DIRICHLET_KERNEL_MUL_EXPAND"))
   })
-  log.attempt("SIN_SUB_X_BOUND", () => sthm(@fourier.sin_sub_x_bound()))
+  log.attempt("SIN_SUB_X_BOUND", () => sthm(@fourier.thm("SIN_SUB_X_BOUND")))
   log.attempt("SIN_OVER_X_SUB1_BOUND", () => {
-    sthm(@fourier.sin_over_x_sub1_bound())
+    sthm(@fourier.thm("SIN_OVER_X_SUB1_BOUND"))
   })
   log.attempt("SIN_LOWER_BOUND_HALF", () => {
-    sthm(@fourier.sin_lower_bound_half())
+    sthm(@fourier.thm("SIN_LOWER_BOUND_HALF"))
   })
   log.attempt("INV_SIN_SUB_INV_BOUND", () => {
-    sthm(@fourier.inv_sin_sub_inv_bound())
+    sthm(@fourier.thm("INV_SIN_SUB_INV_BOUND"))
   })
   log.attempt("FOURIER_SUM_LIMIT_SINE_PART", () => {
-    sthm(@fourier.fourier_sum_limit_sine_part())
+    sthm(@fourier.thm("FOURIER_SUM_LIMIT_SINE_PART"))
   })
-  log.attempt("FOURIER_DINI_TEST", () => sthm(@fourier.fourier_dini_test()))
+  log.attempt("FOURIER_DINI_TEST", () => sthm(@fourier.thm("FOURIER_DINI_TEST")))
   log.attempt("REAL_INTEGRAL_SIN_OVER_X_BOUND", () => {
-    sthm(@fourier.real_integral_sin_over_x_bound())
+    sthm(@fourier.thm("REAL_INTEGRAL_SIN_OVER_X_BOUND"))
   })
   log.attempt("FOURIER_JORDAN_BOUNDED_VARIATION", () => {
-    sthm(@fourier.fourier_jordan_bounded_variation())
+    sthm(@fourier.thm("FOURIER_JORDAN_BOUNDED_VARIATION"))
   })
   log.attempt("FOURIER_JORDAN_BOUNDED_VARIATION_SIMPLE", () => {
-    sthm(@fourier.fourier_jordan_bounded_variation_simple())
+    sthm(@fourier.thm("FOURIER_JORDAN_BOUNDED_VARIATION_SIMPLE"))
   })
-  log.attempt("fejer_kernel", () => sthm(@fourier.fejer_kernel()))
-  log.attempt("FEJER_KERNEL", () => sthm(@fourier.fejer_kernel_v1()))
+  log.attempt("fejer_kernel", () => sthm(@fourier.thm("fejer_kernel")))
+  log.attempt("FEJER_KERNEL", () => sthm(@fourier.thm("FEJER_KERNEL")))
   log.attempt("FEJER_KERNEL_CONTINUOUS_STRONG", () => {
-    sthm(@fourier.fejer_kernel_continuous_strong())
+    sthm(@fourier.thm("FEJER_KERNEL_CONTINUOUS_STRONG"))
   })
   log.attempt("FEJER_KERNEL_CONTINUOUS", () => {
-    sthm(@fourier.fejer_kernel_continuous())
+    sthm(@fourier.thm("FEJER_KERNEL_CONTINUOUS"))
   })
   log.attempt("ABSOLUTELY_REAL_INTEGRABLE_MUL_FEJER_KERNEL", () => {
-    sthm(@fourier.absolutely_real_integrable_mul_fejer_kernel())
+    sthm(@fourier.thm("ABSOLUTELY_REAL_INTEGRABLE_MUL_FEJER_KERNEL"))
   })
   log.attempt("ABSOLUTELY_REAL_INTEGRABLE_MUL_FEJER_KERNEL_REFLECTED", () => {
-    sthm(@fourier.absolutely_real_integrable_mul_fejer_kernel_reflected())
+    sthm(@fourier.thm("ABSOLUTELY_REAL_INTEGRABLE_MUL_FEJER_KERNEL_REFLECTED"))
   })
   log.attempt("ABSOLUTELY_REAL_INTEGRABLE_MUL_FEJER_KERNEL_REFLECTED_PART", () => {
-    sthm(@fourier.absolutely_real_integrable_mul_fejer_kernel_reflected_part())
+    sthm(@fourier.thm("ABSOLUTELY_REAL_INTEGRABLE_MUL_FEJER_KERNEL_REFLECTED_PART"))
   })
   log.attempt("FOURIER_SUM_OFFSET_FEJER_KERNEL_HALF", () => {
-    sthm(@fourier.fourier_sum_offset_fejer_kernel_half())
+    sthm(@fourier.thm("FOURIER_SUM_OFFSET_FEJER_KERNEL_HALF"))
   })
   log.attempt("FOURIER_SUM_LIMIT_FEJER_KERNEL_HALF", () => {
-    sthm(@fourier.fourier_sum_limit_fejer_kernel_half())
+    sthm(@fourier.thm("FOURIER_SUM_LIMIT_FEJER_KERNEL_HALF"))
   })
   log.attempt("HAS_REAL_INTEGRAL_FEJER_KERNEL", () => {
-    sthm(@fourier.has_real_integral_fejer_kernel())
+    sthm(@fourier.thm("HAS_REAL_INTEGRAL_FEJER_KERNEL"))
   })
   log.attempt("HAS_REAL_INTEGRAL_FEJER_KERNEL_HALF", () => {
-    sthm(@fourier.has_real_integral_fejer_kernel_half())
+    sthm(@fourier.thm("HAS_REAL_INTEGRAL_FEJER_KERNEL_HALF"))
   })
-  log.attempt("FEJER_KERNEL_POS_LE", () => sthm(@fourier.fejer_kernel_pos_le()))
+  log.attempt("FEJER_KERNEL_POS_LE", () => sthm(@fourier.thm("FEJER_KERNEL_POS_LE")))
   log.attempt("FOURIER_FEJER_CESARO_SUMMABLE", () => {
-    sthm(@fourier.fourier_fejer_cesaro_summable())
+    sthm(@fourier.thm("FOURIER_FEJER_CESARO_SUMMABLE"))
   })
   log.attempt("FOURIER_FEJER_CESARO_SUMMABLE_SIMPLE", () => {
-    sthm(@fourier.fourier_fejer_cesaro_summable_simple())
+    sthm(@fourier.thm("FOURIER_FEJER_CESARO_SUMMABLE_SIMPLE"))
   })
   // END generated theorem list
   let tm = @term_syntax.parse_term

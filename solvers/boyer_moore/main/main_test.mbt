@@ -36,27 +36,27 @@ fn bm_reset() -> Unit raise {
     @environment.new_def(th)
     @environment.new_rewrite_rule(th)
   }
-  new_stuff(@arith.add())
-  new_stuff(@arith.mult())
-  new_stuff(@arith.sub())
-  new_stuff(@arith.le())
-  new_stuff(@arith.lt())
-  new_stuff(@arith.ge())
-  new_stuff(@arith.gt())
+  new_stuff(@arith.thm("ADD"))
+  new_stuff(@arith.thm("MULT"))
+  new_stuff(@arith.thm("SUB"))
+  new_stuff(@arith.thm("LE"))
+  new_stuff(@arith.thm("LT"))
+  new_stuff(@arith.thm("GE"))
+  new_stuff(@arith.thm("GT"))
   @environment.new_rewrite_rule(@int.arith_rule(tm("1 == SUC(0)")))
-  new_stuff(@arith.exp())
-  new_stuff(@arith.fact())
-  new_stuff(@arith.odd())
-  new_stuff(@arith.even())
-  @environment.new_rewrite_rule(@nums.not_suc())
-  @environment.new_rewrite_rule(@nums.suc_inj())
-  @environment.new_rewrite_rule(@arith.pre())
+  new_stuff(@arith.thm("EXP"))
+  new_stuff(@arith.thm("FACT"))
+  new_stuff(@arith.thm("ODD"))
+  new_stuff(@arith.thm("EVEN"))
+  @environment.new_rewrite_rule(@nums.thm("NOT_SUC"))
+  @environment.new_rewrite_rule(@nums.thm("SUC_INJ"))
+  @environment.new_rewrite_rule(@arith.thm("PRE"))
   @environment.new_rewrite_rule(
     @tactics.prove(
       tm("∀ n : Num, !(SUC(n) == n)"),
       @tactics.then_tac(
         @nums.induct_tac,
-        @simp.asm_rewrite_tac(@list.List([@nums.suc_inj(), @nums.not_suc()])),
+        @simp.asm_rewrite_tac(@list.List([@nums.thm("SUC_INJ"), @nums.thm("NOT_SUC")])),
       ),
     ),
   )

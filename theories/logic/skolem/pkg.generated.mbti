@@ -6,107 +6,11 @@ import {
 }
 
 // Values
-pub fn bumpform() -> @hol_light_kernel.Thm
-
-pub fn bumpform_interpretation() -> @hol_light_kernel.Thm
-
-pub fn bumpform_v1() -> @hol_light_kernel.Thm
-
-pub fn bumpmod() -> @hol_light_kernel.Thm
-
-pub fn bumpterm() -> @hol_light_kernel.Thm
-
-pub fn bumpterm_v1() -> @hol_light_kernel.Thm
-
-pub fn form_of_num() -> @hol_light_kernel.Thm
-
-pub fn form_of_num_v1() -> @hol_light_kernel.Thm
-
-pub fn functions_form_bumpform() -> @hol_light_kernel.Thm
-
-pub fn functions_form_skolemize() -> @hol_light_kernel.Thm
-
-pub fn holds_exists_lemma() -> @hol_light_kernel.Thm
-
-pub fn holds_skolem1() -> @hol_light_kernel.Thm
-
-pub fn holds_skolems_induction() -> @hol_light_kernel.Thm
-
-pub fn holds_skolems_prenex() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
 pub fn load_alone() -> Unit
 
-pub fn num_of_form() -> @hol_light_kernel.Thm
-
-pub fn num_of_form_inj() -> @hol_light_kernel.Thm
-
-pub fn num_of_term() -> @hol_light_kernel.Thm
-
-pub fn num_of_term_inj() -> @hol_light_kernel.Thm
-
-pub fn numlist() -> @hol_light_kernel.Thm
-
-pub fn numlist_inj() -> @hol_light_kernel.Thm
-
-pub fn numlist_num_of_term() -> @hol_light_kernel.Thm
-
-pub fn skolem() -> @hol_light_kernel.Thm
-
-pub fn skolem1_def() -> @hol_light_kernel.Thm
-
-pub fn skolem_qfree() -> @hol_light_kernel.Thm
-
-pub fn skolem_satisfiable() -> @hol_light_kernel.Thm
-
-pub fn skolemize() -> @hol_light_kernel.Thm
-
-pub fn skolemize_satisfiable() -> @hol_light_kernel.Thm
-
-pub fn skolemize_works() -> @hol_light_kernel.Thm
-
-pub fn skolems_def() -> @hol_light_kernel.Thm
-
-pub fn skolems_existence() -> @hol_light_kernel.Thm
-
-pub fn skolems_specification() -> @hol_light_kernel.Thm
-
-pub fn skomod() -> @hol_light_kernel.Thm
-
-pub fn skomod1() -> @hol_light_kernel.Thm
-
-pub fn skomod1_works() -> @hol_light_kernel.Thm
-
-pub fn skomod_interpretation() -> @hol_light_kernel.Thm
-
-pub fn skomod_works() -> @hol_light_kernel.Thm
-
-pub fn skopre() -> @hol_light_kernel.Thm
-
-pub fn skopre_def() -> @hol_light_kernel.Thm
-
-pub fn specialize() -> @hol_light_kernel.Thm
-
-pub fn specialize_language() -> @hol_light_kernel.Thm
-
-pub fn specialize_qfree() -> @hol_light_kernel.Thm
-
-pub fn specialize_satisfies() -> @hol_light_kernel.Thm
-
-pub fn unbumpform() -> @hol_light_kernel.Thm
-
-pub fn unbumpform_v1() -> @hol_light_kernel.Thm
-
-pub fn unbumpmod() -> @hol_light_kernel.Thm
-
-pub fn unbumpmod_term() -> @hol_light_kernel.Thm
-
-pub fn unbumpmod_v1() -> @hol_light_kernel.Thm
-
-pub fn unbumpterm() -> @hol_light_kernel.Thm
-
-pub fn unbumpterm_v1() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

@@ -25,53 +25,53 @@ test "Library/rabin_test matches Library/rabin_test.ml" {
   log.capture_stdout()
   // BEGIN generated theorem list
   log.attempt("RING_DIVIDES_POW_ITERATE", () => {
-    sthm(@rabin_test.ring_divides_pow_iterate())
+    sthm(@rabin_test.thm("RING_DIVIDES_POW_ITERATE"))
   })
   log.attempt("POLY_NONUNIT_DEGREE_GE_1", () => {
-    sthm(@rabin_test.poly_nonunit_degree_ge_1())
+    sthm(@rabin_test.thm("POLY_NONUNIT_DEGREE_GE_1"))
   })
   log.attempt("RING_DIVIDES_REDUCE", () => {
-    sthm(@rabin_test.ring_divides_reduce())
+    sthm(@rabin_test.thm("RING_DIVIDES_REDUCE"))
   })
   log.attempt("FIELD_NONZERO_PRODUCT_PERMUTE", () => {
-    sthm(@rabin_test.field_nonzero_product_permute())
+    sthm(@rabin_test.thm("FIELD_NONZERO_PRODUCT_PERMUTE"))
   })
   log.attempt("FINITE_FIELD_ELEMENT_POW", () => {
-    sthm(@rabin_test.finite_field_element_pow())
+    sthm(@rabin_test.thm("FINITE_FIELD_ELEMENT_POW"))
   })
   log.attempt("QUOTIENT_POLY_RING_FINITE_CARD", () => {
-    sthm(@rabin_test.quotient_poly_ring_finite_card())
+    sthm(@rabin_test.thm("QUOTIENT_POLY_RING_FINITE_CARD"))
   })
   log.attempt("IRREDUCIBLE_DIVIDES_XQ_MINUS_X_GEN", () => {
-    sthm(@rabin_test.irreducible_divides_xq_minus_x_gen())
+    sthm(@rabin_test.thm("IRREDUCIBLE_DIVIDES_XQ_MINUS_X_GEN"))
   })
   log.attempt("IRREDUCIBLE_DIVIDES_XQ_MINUS_X", () => {
-    sthm(@rabin_test.irreducible_divides_xq_minus_x())
+    sthm(@rabin_test.thm("IRREDUCIBLE_DIVIDES_XQ_MINUS_X"))
   })
   log.attempt("FINITE_FIELD_POW_ITERATE", () => {
-    sthm(@rabin_test.finite_field_pow_iterate())
+    sthm(@rabin_test.thm("FINITE_FIELD_POW_ITERATE"))
   })
   log.attempt("RING_ENDOMORPHISM_FROBENIUS_ITERATE", () => {
-    sthm(@rabin_test.ring_endomorphism_frobenius_iterate())
+    sthm(@rabin_test.thm("RING_ENDOMORPHISM_FROBENIUS_ITERATE"))
   })
-  log.attempt("FIELD_ROOTS_BOUND", () => sthm(@rabin_test.field_roots_bound()))
+  log.attempt("FIELD_ROOTS_BOUND", () => sthm(@rabin_test.thm("FIELD_ROOTS_BOUND")))
   log.attempt("FINITE_FIELD_CARD_CHAR_POWER", () => {
-    sthm(@rabin_test.finite_field_card_char_power())
+    sthm(@rabin_test.thm("FINITE_FIELD_CARD_CHAR_POWER"))
   })
   log.attempt("IRREDUCIBLE_DIVIDES_DEGREE_BOUND", () => {
-    sthm(@rabin_test.irreducible_divides_degree_bound())
+    sthm(@rabin_test.thm("IRREDUCIBLE_DIVIDES_DEGREE_BOUND"))
   })
   log.attempt("IRREDUCIBLE_DIVIDES_DEGREE", () => {
-    sthm(@rabin_test.irreducible_divides_degree())
+    sthm(@rabin_test.thm("IRREDUCIBLE_DIVIDES_DEGREE"))
   })
   log.attempt("RABIN_IRREDUCIBILITY_NECESSARY", () => {
-    sthm(@rabin_test.rabin_irreducibility_necessary())
+    sthm(@rabin_test.thm("RABIN_IRREDUCIBILITY_NECESSARY"))
   })
   log.attempt("RABIN_IRREDUCIBILITY_SUFFICIENT", () => {
-    sthm(@rabin_test.rabin_irreducibility_sufficient())
+    sthm(@rabin_test.thm("RABIN_IRREDUCIBILITY_SUFFICIENT"))
   })
   log.attempt("RABIN_IRREDUCIBILITY_TEST", () => {
-    sthm(@rabin_test.rabin_irreducibility_test())
+    sthm(@rabin_test.thm("RABIN_IRREDUCIBILITY_TEST"))
   })
   // END generated theorem list
   let tm = @term_syntax.parse_term

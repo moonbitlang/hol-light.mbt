@@ -31,25 +31,25 @@ test "Examples/division_algebras matches Examples/division_algebras.ml" {
   log.capture_stdout()
   // BEGIN generated theorem list
   log.attempt("DIVISION_ALGEBRA", () => {
-    sthm(@division_algebras.division_algebra())
+    sthm(@division_algebras.thm("DIVISION_ALGEBRA"))
   })
   log.attempt("COMMUTATIVE_DIVISION_ALGEBRA_GEN", () => {
-    sthm(@division_algebras.commutative_division_algebra_gen())
+    sthm(@division_algebras.thm("COMMUTATIVE_DIVISION_ALGEBRA_GEN"))
   })
   log.attempt("COMMUTATIVE_DIVISION_ALGEBRA", () => {
-    sthm(@division_algebras.commutative_division_algebra())
+    sthm(@division_algebras.thm("COMMUTATIVE_DIVISION_ALGEBRA"))
   })
   log.attempt("ALTERNATIVE_DIVISION_ALGEBRA_HAS_IDENTITY", () => {
-    sthm(@division_algebras.alternative_division_algebra_has_identity())
+    sthm(@division_algebras.thm("ALTERNATIVE_DIVISION_ALGEBRA_HAS_IDENTITY"))
   })
   log.attempt("ASSOCIATIVE_DIVISION_ALGEBRA_HAS_IDENTITY", () => {
-    sthm(@division_algebras.associative_division_algebra_has_identity())
+    sthm(@division_algebras.thm("ASSOCIATIVE_DIVISION_ALGEBRA_HAS_IDENTITY"))
   })
   log.attempt("ALTERNATIVE_DIVISION_ALGEBRA_IS_QUADRATIC", () => {
-    sthm(@division_algebras.alternative_division_algebra_is_quadratic())
+    sthm(@division_algebras.thm("ALTERNATIVE_DIVISION_ALGEBRA_IS_QUADRATIC"))
   })
   log.attempt("ASSOCIATIVE_DIVISION_ALGEBRA", () => {
-    sthm(@division_algebras.associative_division_algebra())
+    sthm(@division_algebras.thm("ASSOCIATIVE_DIVISION_ALGEBRA"))
   })
   // END generated theorem list
   let tm = @term_syntax.parse_term

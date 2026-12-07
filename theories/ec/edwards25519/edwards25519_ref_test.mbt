@@ -26,52 +26,52 @@ test "EC/edwards25519 matches EC/edwards25519.ml" {
   log.show_theory_trace("EC/edwards25519")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("p_25519", () => sthm(@edwards25519.p_25519()))
-  log.attempt("n_25519", () => sthm(@edwards25519.n_25519()))
-  log.attempt("e_25519", () => sthm(@edwards25519.e_25519()))
-  log.attempt("d_25519", () => sthm(@edwards25519.d_25519()))
-  log.attempt("E_25519", () => sthm(@edwards25519.e_25519_v1()))
-  log.attempt("EE_25519", () => sthm(@edwards25519.ee_25519()))
-  log.attempt("edwards25519", () => sthm(@edwards25519.edwards25519()))
-  log.attempt("P_25519", () => sthm(@edwards25519.p_25519_v1()))
-  log.attempt("N_25519", () => sthm(@edwards25519.n_25519_v1()))
-  log.attempt("PRIME_P25519", () => sthm(@edwards25519.prime_p25519()))
-  log.attempt("PRIME_N25519", () => sthm(@edwards25519.prime_n25519()))
+  log.attempt("p_25519", () => sthm(@edwards25519.thm("p_25519")))
+  log.attempt("n_25519", () => sthm(@edwards25519.thm("n_25519")))
+  log.attempt("e_25519", () => sthm(@edwards25519.thm("e_25519")))
+  log.attempt("d_25519", () => sthm(@edwards25519.thm("d_25519")))
+  log.attempt("E_25519", () => sthm(@edwards25519.thm("E_25519")))
+  log.attempt("EE_25519", () => sthm(@edwards25519.thm("EE_25519")))
+  log.attempt("edwards25519", () => sthm(@edwards25519.thm("edwards25519")))
+  log.attempt("P_25519", () => sthm(@edwards25519.thm("P_25519")))
+  log.attempt("N_25519", () => sthm(@edwards25519.thm("N_25519")))
+  log.attempt("PRIME_P25519", () => sthm(@edwards25519.thm("PRIME_P25519")))
+  log.attempt("PRIME_N25519", () => sthm(@edwards25519.thm("PRIME_N25519")))
   log.attempt("edwards25519_group", () => {
-    sthm(@edwards25519.edwards25519_group())
+    sthm(@edwards25519.thm("edwards25519_group"))
   })
   log.attempt("EDWARDS_NONSINGULAR_25519", () => {
-    sthm(@edwards25519.edwards_nonsingular_25519())
+    sthm(@edwards25519.thm("EDWARDS_NONSINGULAR_25519"))
   })
   log.attempt("EDWARDS25519_GROUP", () => {
-    sthm(@edwards25519.edwards25519_group_v1())
+    sthm(@edwards25519.thm("EDWARDS25519_GROUP"))
   })
   log.attempt("FINITE_GROUP_CARRIER_EDWARDS25519", () => {
-    sthm(@edwards25519.finite_group_carrier_edwards25519())
+    sthm(@edwards25519.thm("FINITE_GROUP_CARRIER_EDWARDS25519"))
   })
   log.attempt("GENERATOR_IN_GROUP_CARRIER_EDWARDS25519", () => {
-    sthm(@edwards25519.generator_in_group_carrier_edwards25519())
+    sthm(@edwards25519.thm("GENERATOR_IN_GROUP_CARRIER_EDWARDS25519"))
   })
   log.attempt("GROUP_ELEMENT_ORDER_EDWARDS25519_E25519", () => {
-    sthm(@edwards25519.group_element_order_edwards25519_e25519())
+    sthm(@edwards25519.thm("GROUP_ELEMENT_ORDER_EDWARDS25519_E25519"))
   })
   log.attempt("FULLGENERATOR_IN_GROUP_CARRIER_EDWARDS25519", () => {
-    sthm(@edwards25519.fullgenerator_in_group_carrier_edwards25519())
+    sthm(@edwards25519.thm("FULLGENERATOR_IN_GROUP_CARRIER_EDWARDS25519"))
   })
   log.attempt("GROUP_ELEMENT_ORDER_EDWARDS25519_EE25519", () => {
-    sthm(@edwards25519.group_element_order_edwards25519_ee25519())
+    sthm(@edwards25519.thm("GROUP_ELEMENT_ORDER_EDWARDS25519_EE25519"))
   })
   log.attempt("SIZE_EDWARDS25519_GROUP", () => {
-    sthm(@edwards25519.size_edwards25519_group())
+    sthm(@edwards25519.thm("SIZE_EDWARDS25519_GROUP"))
   })
   log.attempt("GENERATED_EDWARDS25519_GROUP", () => {
-    sthm(@edwards25519.generated_edwards25519_group())
+    sthm(@edwards25519.thm("GENERATED_EDWARDS25519_GROUP"))
   })
   log.attempt("CYCLIC_EDWARDS25519_GROUP", () => {
-    sthm(@edwards25519.cyclic_edwards25519_group())
+    sthm(@edwards25519.thm("CYCLIC_EDWARDS25519_GROUP"))
   })
   log.attempt("ABELIAN_EDWARDS25519_GROUP", () => {
-    sthm(@edwards25519.abelian_edwards25519_group())
+    sthm(@edwards25519.thm("ABELIAN_EDWARDS25519_GROUP"))
   })
   // END generated theorem list
   let tm = @term_syntax.parse_term

@@ -23,18 +23,18 @@ test "Tutorial/Sets_and_functions matches Tutorial/Sets_and_functions.ml" {
   log.capture_stdout()
   // BEGIN generated theorem list
   log.attempt("SURJECTIVE_IFF_RIGHT_INVERSE", () => {
-    sthm(@Sets_and_functions.surjective_iff_right_inverse())
+    sthm(@Sets_and_functions.thm("SURJECTIVE_IFF_RIGHT_INVERSE"))
   })
   log.attempt("INJECTIVE_IFF_LEFT_INVERSE", () => {
-    sthm(@Sets_and_functions.injective_iff_left_inverse())
+    sthm(@Sets_and_functions.thm("INJECTIVE_IFF_LEFT_INVERSE"))
   })
-  log.attempt("cantor", () => sthm(@Sets_and_functions.cantor()))
+  log.attempt("cantor", () => sthm(@Sets_and_functions.thm("cantor")))
   log.attempt("CANTOR_LEMMA_LEMMA", () => {
-    sthm(@Sets_and_functions.cantor_lemma_lemma())
+    sthm(@Sets_and_functions.thm("CANTOR_LEMMA_LEMMA"))
   })
-  log.attempt("CANTOR_LEMMA", () => sthm(@Sets_and_functions.cantor_lemma()))
-  log.attempt("CANTOR_INJ", () => sthm(@Sets_and_functions.cantor_inj()))
-  log.attempt("CANTOR_THM", () => sthm(@Sets_and_functions.cantor_thm()))
+  log.attempt("CANTOR_LEMMA", () => sthm(@Sets_and_functions.thm("CANTOR_LEMMA")))
+  log.attempt("CANTOR_INJ", () => sthm(@Sets_and_functions.thm("CANTOR_INJ")))
+  log.attempt("CANTOR_THM", () => sthm(@Sets_and_functions.thm("CANTOR_THM")))
   // END generated theorem list
   let tm = @term_syntax.parse_term
   log.attempt("types", () => {

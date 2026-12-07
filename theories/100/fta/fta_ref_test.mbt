@@ -22,20 +22,20 @@ test "100/fta matches 100/fta.ml" {
   log.show_theory_trace("100/fta")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("nproduct", () => sthm(@fta.nproduct()))
-  log.attempt("NPRODUCT_CLAUSES", () => sthm(@fta.nproduct_clauses()))
-  log.attempt("NPRODUCT_EQ_1_EQ", () => sthm(@fta.nproduct_eq_1_eq()))
-  log.attempt("NPRODUCT_SPLITOFF", () => sthm(@fta.nproduct_splitoff()))
+  log.attempt("nproduct", () => sthm(@fta.thm("nproduct")))
+  log.attempt("NPRODUCT_CLAUSES", () => sthm(@fta.thm("NPRODUCT_CLAUSES")))
+  log.attempt("NPRODUCT_EQ_1_EQ", () => sthm(@fta.thm("NPRODUCT_EQ_1_EQ")))
+  log.attempt("NPRODUCT_SPLITOFF", () => sthm(@fta.thm("NPRODUCT_SPLITOFF")))
   log.attempt("NPRODUCT_SPLITOFF_HACK", () => {
-    sthm(@fta.nproduct_splitoff_hack())
+    sthm(@fta.thm("NPRODUCT_SPLITOFF_HACK"))
   })
-  log.attempt("NPRODUCT_EQ", () => sthm(@fta.nproduct_eq()))
-  log.attempt("NPRODUCT_EQ_GEN", () => sthm(@fta.nproduct_eq_gen()))
+  log.attempt("NPRODUCT_EQ", () => sthm(@fta.thm("NPRODUCT_EQ")))
+  log.attempt("NPRODUCT_EQ_GEN", () => sthm(@fta.thm("NPRODUCT_EQ_GEN")))
   log.attempt("PRIME_DIVIDES_NPRODUCT", () => {
-    sthm(@fta.prime_divides_nproduct())
+    sthm(@fta.thm("PRIME_DIVIDES_NPRODUCT"))
   })
-  log.attempt("NPRODUCT_CANCEL_PRIME", () => sthm(@fta.nproduct_cancel_prime()))
-  log.attempt("FTA", () => sthm(@fta.fta()))
+  log.attempt("NPRODUCT_CANCEL_PRIME", () => sthm(@fta.thm("NPRODUCT_CANCEL_PRIME")))
+  log.attempt("FTA", () => sthm(@fta.thm("FTA")))
   // END generated theorem list
   let tm = @term_syntax.parse_term
   log.attempt("types", () => {

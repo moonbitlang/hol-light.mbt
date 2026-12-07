@@ -4,6 +4,12 @@
 let thm_store : @theory.Store = @theory.store("Examples/prover9")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// prover9
 fn step_1() -> Unit {
   prover9_c.set("prover9")
@@ -934,19 +940,19 @@ fn step_7() -> Unit raise {
     fn(x211 : @kernel.Term) -> @kernel.Thm raise {
       s210(x211)
     }
-  }, @list.List([@equal.gsym(@theorems.conj_assoc())]))
+  }, @list.List([@equal.gsym(@theorems.thm("CONJ_ASSOC"))]))
   let t208 = @simp.gen_rewrite_conv(fn(x205 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     let s206 = @equal.top_depth_conv(x205)
     fn(x207 : @kernel.Term) -> @kernel.Thm raise {
       s206(x207)
     }
-  }, @list.List([@equal.gsym(@theorems.disj_assoc())]))
+  }, @list.List([@equal.gsym(@theorems.thm("DISJ_ASSOC"))]))
   let t204 = @simp.gen_rewrite_conv(fn(x201 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     let s202 = @equal.redepth_conv(x201)
     fn(x203 : @kernel.Term) -> @kernel.Thm raise {
       s202(x203)
     }
-  }, @list.List([@theorems.right_and_exists_thm(), @theorems.left_and_exists_thm()]))
+  }, @list.List([@theorems.thm("RIGHT_AND_EXISTS_THM"), @theorems.thm("LEFT_AND_EXISTS_THM")]))
   let t199 = @equal.thenc(@canon.skolem_conv, @canon.prenex_conv)
   let t200 = @equal.depth_binop_conv(@term_syntax.parse_term("op_slash_bslash"), t199)
   let init_conv : (@kernel.Term) -> @kernel.Thm raise = @equal.thenc(@equal.thenc(@equal.thenc(@equal.thenc(@equal.thenc(@equal.thenc(@equal.thenc(@equal.thenc(@equal.top_depth_conv(@equal.beta_conv), @canon.presimp_conv), @canon.conds_elim_conv), @canon.nnfc_conv), @canon.cnf_conv), t200), t204), t208), t212)
@@ -998,21 +1004,9 @@ fn step_8() -> Unit raise {
 }
 
 ///|
-/// `FRIEND_0`
-pub fn friend_0() -> @kernel.Thm {
-  thm_store.get("FRIEND_0")
-}
-
-///|
 /// FRIEND_1
 fn step_9() -> Unit raise {
   thm_store.set("FRIEND_1", @lib.time(prover9_v1, @term_syntax.parse_term("(∀ x : P, !(friend : ((P, P)) -> Bool)((x, x))) && IN((a : P), (s : (P) -> Bool)) && IN((b : P), s) && !(a == b) && (∀ x : P, ∀ y : P, friend((x, y)) → friend((y, x))) → (∀ x : P, IN(x, s) → (∃ y : P, ∃ z : P, IN(y, s) && IN(z, s) && friend((x, y)) && !friend((x, z)))) || (∀ x : P, IN(x, s) → (∃ y : P, ∃ z : P, IN(y, s) && IN(z, s) && !(y == z) && !friend((x, y)) && !friend((x, z))))")))
-}
-
-///|
-/// `FRIEND_1`
-pub fn friend_1() -> @kernel.Thm {
-  thm_store.get("FRIEND_1")
 }
 
 ///|
@@ -1022,21 +1016,9 @@ fn step_10() -> Unit raise {
 }
 
 ///|
-/// `LOS`
-pub fn los() -> @kernel.Thm {
-  thm_store.get("LOS")
-}
-
-///|
 /// CONWAY_1
 fn step_11() -> Unit raise {
   thm_store.set("CONWAY_1", @lib.time(prover9_v1, @term_syntax.parse_term("(∀ x : Num, 0 + x == x) && (∀ x : Num, ∀ y : Num, x + y == y + x) && (∀ x : Num, ∀ y : Num, ∀ z : Num, x + (y + z) == x + y + z) && (∀ x : Num, 1 * x == x) && (∀ x : Num, x * 1 == x) && (∀ x : Num, ∀ y : Num, ∀ z : Num, x * (y * z) == x * y * z) && (∀ x : Num, 0 * x == 0) && (∀ x : Num, x * 0 == 0) && (∀ x : Num, ∀ y : Num, ∀ z : Num, x * (y + z) == x * y + x * z) && (∀ x : Num, ∀ y : Num, ∀ z : Num, (x + y) * z == x * z + y * z) && (∀ x : Num, ∀ y : Num, (star : (Num) -> Num)(x * y) == 1 + x * (star(y * x) * y)) && (∀ x : Num, ∀ y : Num, star(x + y) == star(star(x) * y) * star(x)) → star(star(star(1))) == star(star(1))")))
-}
-
-///|
-/// `CONWAY_1`
-pub fn conway_1() -> @kernel.Thm {
-  thm_store.get("CONWAY_1")
 }
 
 ///|
@@ -1046,21 +1028,9 @@ fn step_12() -> Unit raise {
 }
 
 ///|
-/// `CONWAY_2`
-pub fn conway_2() -> @kernel.Thm {
-  thm_store.get("CONWAY_2")
-}
-
-///|
 /// ECKMAN_HILTON_1
 fn step_13() -> Unit raise {
   thm_store.set("ECKMAN_HILTON_1", @lib.time(prover9_v1, @term_syntax.parse_term("(∀ x : Num, 1 * x == x) && (∀ x : Num, x * 1 == x) && (∀ x : Num, 1 + x == x) && (∀ x : Num, x + 1 == x) && (∀ w : Num, ∀ x : Num, ∀ y : Num, ∀ z : Num, w * x + y * z == (w + y) * (x + z)) → (∀ a : Num, ∀ b : Num, a * b == a + b)")))
-}
-
-///|
-/// `ECKMAN_HILTON_1`
-pub fn eckman_hilton_1() -> @kernel.Thm {
-  thm_store.get("ECKMAN_HILTON_1")
 }
 
 ///|
@@ -1070,21 +1040,9 @@ fn step_14() -> Unit raise {
 }
 
 ///|
-/// `ECKMAN_HILTON_2`
-pub fn eckman_hilton_2() -> @kernel.Thm {
-  thm_store.get("ECKMAN_HILTON_2")
-}
-
-///|
 /// ECKMAN_HILTON_3
 fn step_15() -> Unit raise {
   thm_store.set("ECKMAN_HILTON_3", @lib.time(prover9_v1, @term_syntax.parse_term("(∀ x : Num, 1 * x == x) && (∀ x : Num, x * 1 == x) && (∀ x : Num, 0 + x == x) && (∀ x : Num, x + 0 == x) && (∀ w : Num, ∀ x : Num, ∀ y : Num, ∀ z : Num, w * x + y * z == (w + y) * (x + z)) → (∀ a : Num, ∀ b : Num, a * b == b * a)")))
-}
-
-///|
-/// `ECKMAN_HILTON_3`
-pub fn eckman_hilton_3() -> @kernel.Thm {
-  thm_store.get("ECKMAN_HILTON_3")
 }
 
 ///|
@@ -1094,33 +1052,15 @@ fn step_16() -> Unit raise {
 }
 
 ///|
-/// `ECKMAN_HILTON_4`
-pub fn eckman_hilton_4() -> @kernel.Thm {
-  thm_store.get("ECKMAN_HILTON_4")
-}
-
-///|
 /// DOUBLE_DISTRIB
 fn step_17() -> Unit raise {
   thm_store.set("DOUBLE_DISTRIB", @lib.time(prover9_v1, @term_syntax.parse_term("(∀ x : Num, ∀ y : Num, ∀ z : Num, x * y * z == x * z * (y * z)) && (∀ x : Num, ∀ y : Num, ∀ z : Num, z * (x * y) == z * x * (z * y)) → (∀ a : Num, ∀ b : Num, ∀ c : Num, a * b * (c * a) == a * c * (b * a))")))
 }
 
 ///|
-/// `DOUBLE_DISTRIB`
-pub fn double_distrib() -> @kernel.Thm {
-  thm_store.get("DOUBLE_DISTRIB")
-}
-
-///|
 /// MOORE_PENROSE_PSEUDOINVERSE_UNIQUE
 fn step_18() -> Unit raise {
   thm_store.set("MOORE_PENROSE_PSEUDOINVERSE_UNIQUE", @lib.time(prover9_v1, @term_syntax.parse_term("(X : Num) * ((A : Num) * X) == X && (transpose : (Num) -> Num)(A * X) == A * X && A * (X * A) == A && transpose(X * A) == X * A && (Y : Num) * (A * Y) == Y && transpose(A * Y) == A * Y && A * (Y * A) == A && transpose(Y * A) == Y * A && (∀ x : Num, ∀ y : Num, ∀ z : Num, x * y * z == x * (y * z)) && (∀ x : Num, ∀ y : Num, transpose(x * y) == transpose(y) * transpose(x)) → X == Y")))
-}
-
-///|
-/// `MOORE_PENROSE_PSEUDOINVERSE_UNIQUE`
-pub fn moore_penrose_pseudoinverse_unique() -> @kernel.Thm {
-  thm_store.get("MOORE_PENROSE_PSEUDOINVERSE_UNIQUE")
 }
 
 ///|

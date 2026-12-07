@@ -7,19 +7,11 @@ import {
 }
 
 // Values
-pub fn add_ineq_hi() -> @hol_light_kernel.Thm
-
 pub fn add_ineq_hi_v1(Int64, @hol_light_kernel.Thm, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
-
-pub fn add_ineq_lo() -> @hol_light_kernel.Thm
 
 pub fn add_ineq_lo_v1(Int64, @hol_light_kernel.Thm, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
-pub fn bounded_on_int() -> @hol_light_kernel.Thm
-
 pub fn bounded_on_int_add(Int64, @hol_light_kernel.Thm, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
-
-pub fn bounded_on_int_dest() -> @hol_light_kernel.Thm
 
 pub fn bounded_on_int_div(Int64, @hol_light_kernel.Thm, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
@@ -51,43 +43,21 @@ pub fn dest_bounded_on_int_raw(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm r
 
 pub fn dest_le_op(@hol_light_kernel.Term) -> (@hol_light_kernel.Term, @hol_light_kernel.Term) raise
 
-pub fn float0_eq() -> @hol_light_kernel.Thm
-
-pub fn float1_eq() -> @hol_light_kernel.Thm
-
-pub fn float2_eq() -> @hol_light_kernel.Thm
-
-pub fn float3_eq() -> @hol_light_kernel.Thm
-
-pub fn float4_eq() -> @hol_light_kernel.Thm
-
 pub fn float_eq0(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn float_eq_0_p() -> @hol_light_kernel.Thm
 
 pub fn float_eq_th_of_num(@num.Num) -> (@hol_light_kernel.Thm, @hol_light_kernel.Term) raise
 
 pub fn float_f_const() -> @hol_light_kernel.Term
 
-pub fn float_f_pos_p() -> @hol_light_kernel.Thm
-
 pub fn float_iabs(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn float_iabs_ff() -> @hol_light_kernel.Thm
-
-pub fn float_iabs_tt() -> @hol_light_kernel.Thm
 
 pub fn float_interval_inv(Int64) -> ((@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise) raise
 
 pub fn float_interval_lt0(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
-pub fn float_interval_lt0_p() -> @hol_light_kernel.Thm
-
 pub fn float_interval_scale(Int64, @hol_light_kernel.Term, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
 pub fn float_inv2() -> @hol_light_kernel.Term
-
-pub fn float_inv2_th() -> @hol_light_kernel.Thm
 
 pub fn float_inv_hi(Int64) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
 
@@ -95,27 +65,11 @@ pub fn float_inv_lo(Int64) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm
 
 pub fn float_neg(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn float_neg_f_p() -> @hol_light_kernel.Thm
-
-pub fn float_neg_t_p() -> @hol_light_kernel.Thm
-
 pub fn float_of_float_tm(@hol_light_kernel.Term) -> Double raise
 
 pub fn float_pos(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
 pub fn float_tm_of_float(Int64) -> ((Double) -> @hol_light_kernel.Term raise) raise
-
-pub fn iabs_p() -> @hol_light_kernel.Thm
-
-pub fn interval_neg_p() -> @hol_light_kernel.Thm
-
-pub fn interval_not_zero1_p() -> @hol_light_kernel.Thm
-
-pub fn interval_not_zero2_p() -> @hol_light_kernel.Thm
-
-pub fn interval_pos_p() -> @hol_light_kernel.Thm
-
-pub fn inv2_interval() -> @hol_light_kernel.Thm
 
 pub fn load() -> Unit
 
@@ -127,15 +81,9 @@ pub fn mk_float_small(Int64) -> @hol_light_kernel.Term raise
 
 pub fn mk_refl_ineq(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn mul_ineq_hi() -> @hol_light_kernel.Thm
-
 pub fn mul_ineq_hi_v1(Int64, @hol_light_kernel.Thm, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
-pub fn mul_ineq_pos_const_hi() -> @hol_light_kernel.Thm
-
 pub fn mul_ineq_pos_const_hi_v1(Int64, @hol_light_kernel.Term, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
-
-pub fn neg_two_interval() -> @hol_light_kernel.Thm
 
 pub fn norm_derivative(@hol_light_kernel.Thm, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
@@ -147,31 +95,19 @@ pub fn norm_lin_approx(@hol_light_kernel.Thm, @hol_light_kernel.Thm) -> @hol_lig
 
 pub fn norm_second_derivative(@hol_light_kernel.Thm, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
-pub fn num1_eq() -> @hol_light_kernel.Thm
-
-pub fn num2_eq() -> @hol_light_kernel.Thm
-
-pub fn num3_eq() -> @hol_light_kernel.Thm
-
 pub fn num_of_float_tm(@hol_light_kernel.Term) -> @num.Num raise
 
 pub fn one_float() -> @hol_light_kernel.Term
 
-pub fn one_interval() -> @hol_light_kernel.Thm
-
 pub fn rule(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
-
-pub fn sub_ineq_hi() -> @hol_light_kernel.Thm
 
 pub fn sub_ineq_hi_v1(Int64, @hol_light_kernel.Thm, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
-pub fn sub_ineq_lo() -> @hol_light_kernel.Thm
-
 pub fn sub_ineq_lo_v1(Int64, @hol_light_kernel.Thm, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
-pub fn two_float() -> @hol_light_kernel.Term
+pub fn thm(String) -> @hol_light_kernel.Thm
 
-pub fn two_interval() -> @hol_light_kernel.Thm
+pub fn two_float() -> @hol_light_kernel.Term
 
 // Errors
 

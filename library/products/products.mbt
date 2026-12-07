@@ -4,6 +4,12 @@
 let thm_store : @theory.Store = @theory.store("Library/products")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// Library/products.ml:5
 fn step_1() -> Unit raise {
   @realax.prioritize_num(())
@@ -13,7 +19,7 @@ fn step_1() -> Unit raise {
 /// NPRODUCT_SUPPORT
 fn step_2() -> Unit raise {
   let t1 = @simp.rewrite_tac(
-    @list.List([@iterate.nproduct(), @iterate.iterate_support()]),
+    @list.List([@iterate.thm("nproduct"), @iterate.thm("ITERATE_SUPPORT")]),
   )
   thm_store.set("NPRODUCT_SUPPORT",
     @tactics.prove(
@@ -24,19 +30,13 @@ fn step_2() -> Unit raise {
 }
 
 ///|
-/// `NPRODUCT_SUPPORT`
-pub fn nproduct_support() -> @kernel.Thm {
-  thm_store.get("NPRODUCT_SUPPORT")
-}
-
-///|
 /// NPRODUCT_UNION
 fn step_3() -> Unit raise {
   let t2 = @simp.simp_tac(
     @list.List([
-      @iterate.nproduct(),
-      @iterate.iterate_union(),
-      @iterate.monoidal_mul(),
+      @iterate.thm("nproduct"),
+      @iterate.thm("ITERATE_UNION"),
+      @iterate.thm("MONOIDAL_MUL"),
     ]),
   )
   thm_store.set("NPRODUCT_UNION",
@@ -48,20 +48,14 @@ fn step_3() -> Unit raise {
 }
 
 ///|
-/// `NPRODUCT_UNION`
-pub fn nproduct_union() -> @kernel.Thm {
-  thm_store.get("NPRODUCT_UNION")
-}
-
-///|
 /// NPRODUCT_IMAGE
 fn step_4() -> Unit raise {
-  let t4 = @simp.rewrite_tac(@list.List([@iterate.monoidal_mul()]))
-  let t3 = @tactics.match_mp_tac(@iterate.iterate_image())
+  let t4 = @simp.rewrite_tac(@list.List([@iterate.thm("MONOIDAL_MUL")]))
+  let t3 = @tactics.match_mp_tac(@iterate.thm("ITERATE_IMAGE"))
   let t5 = @tactics.then_tac(
     @tactics.then_tac(
       @simp.rewrite_tac(
-        @list.List([@iterate.nproduct(), @equal.gsym(@iterate.neutral_mul())]),
+        @list.List([@iterate.thm("nproduct"), @equal.gsym(@iterate.thm("NEUTRAL_MUL"))]),
       ),
       t3,
     ),
@@ -76,18 +70,12 @@ fn step_4() -> Unit raise {
 }
 
 ///|
-/// `NPRODUCT_IMAGE`
-pub fn nproduct_image() -> @kernel.Thm {
-  thm_store.get("NPRODUCT_IMAGE")
-}
-
-///|
 /// NPRODUCT_INJECTION
 fn step_5() -> Unit raise {
-  let t7 = @simp.rewrite_tac(@list.List([@iterate.monoidal_mul()]))
-  let t6 = @tactics.match_mp_tac(@iterate.iterate_injection())
+  let t7 = @simp.rewrite_tac(@list.List([@iterate.thm("MONOIDAL_MUL")]))
+  let t6 = @tactics.match_mp_tac(@iterate.thm("ITERATE_INJECTION"))
   let t8 = @tactics.then_tac(
-    @tactics.then_tac(@simp.rewrite_tac(@list.List([@iterate.nproduct()])), t6),
+    @tactics.then_tac(@simp.rewrite_tac(@list.List([@iterate.thm("nproduct")])), t6),
     t7,
   )
   thm_store.set("NPRODUCT_INJECTION",
@@ -99,20 +87,14 @@ fn step_5() -> Unit raise {
 }
 
 ///|
-/// `NPRODUCT_INJECTION`
-pub fn nproduct_injection() -> @kernel.Thm {
-  thm_store.get("NPRODUCT_INJECTION")
-}
-
-///|
 /// NPRODUCT_ADD_SPLIT
 fn step_6() -> Unit raise {
   let t9 = @simp.simp_tac(
     @list.List([
-      @iterate.numseg_add_split(),
-      nproduct_union(),
-      @iterate.disjoint_numseg(),
-      @iterate.finite_numseg(),
+      @iterate.thm("NUMSEG_ADD_SPLIT"),
+      thm_store.get("NPRODUCT_UNION"),
+      @iterate.thm("DISJOINT_NUMSEG"),
+      @iterate.thm("FINITE_NUMSEG"),
       @int.arith_rule(@term_syntax.parse_term("(x : Num) < x + 1")),
     ]),
   )
@@ -125,28 +107,22 @@ fn step_6() -> Unit raise {
 }
 
 ///|
-/// `NPRODUCT_ADD_SPLIT`
-pub fn nproduct_add_split() -> @kernel.Thm {
-  thm_store.get("NPRODUCT_ADD_SPLIT")
-}
-
-///|
 /// NPRODUCT_POS_LT
 fn step_7() -> Unit raise {
   let t11 = @simp.simp_tac(
     @list.List([
-      @iterate.nproduct_clauses(),
-      @calc_num.arith(),
-      @sets.in_insert(),
-      @arith.lt_mult(),
+      @iterate.thm("NPRODUCT_CLAUSES"),
+      @calc_num.thm("ARITH"),
+      @sets.thm("IN_INSERT"),
+      @arith.thm("LT_MULT"),
     ]),
   )
-  let t10 = @tactics.match_mp_tac(@sets.finite_induct_strong())
+  let t10 = @tactics.match_mp_tac(@sets.thm("FINITE_INDUCT_STRONG"))
   let t12 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.gen_tac,
-        @simp.rewrite_tac(@list.List([@theorems.imp_conj()])),
+        @simp.rewrite_tac(@list.List([@theorems.thm("IMP_CONJ")])),
       ),
       t10,
     ),
@@ -161,19 +137,13 @@ fn step_7() -> Unit raise {
 }
 
 ///|
-/// `NPRODUCT_POS_LT`
-pub fn nproduct_pos_lt() -> @kernel.Thm {
-  thm_store.get("NPRODUCT_POS_LT")
-}
-
-///|
 /// NPRODUCT_POS_LT_NUMSEG
 fn step_8() -> Unit raise {
   let t13 = @simp.simp_tac(
     @list.List([
-      nproduct_pos_lt(),
-      @iterate.finite_numseg(),
-      @iterate.in_numseg(),
+      thm_store.get("NPRODUCT_POS_LT"),
+      @iterate.thm("FINITE_NUMSEG"),
+      @iterate.thm("IN_NUMSEG"),
     ]),
   )
   thm_store.set("NPRODUCT_POS_LT_NUMSEG",
@@ -185,22 +155,16 @@ fn step_8() -> Unit raise {
 }
 
 ///|
-/// `NPRODUCT_POS_LT_NUMSEG`
-pub fn nproduct_pos_lt_numseg() -> @kernel.Thm {
-  thm_store.get("NPRODUCT_POS_LT_NUMSEG")
-}
-
-///|
 /// NPRODUCT_OFFSET
 fn step_9() -> Unit raise {
-  let t14 = @simp.rewrite_tac(@list.List([@trivia.o_def()]))
+  let t14 = @simp.rewrite_tac(@list.List([@trivia.thm("o_DEF")]))
   let t15 = @tactics.then_tac(
     @simp.simp_tac(
       @list.List([
-        @iterate.numseg_offset_image(),
-        nproduct_image(),
-        @arith.eq_add_rcancel(),
-        @iterate.finite_numseg(),
+        @iterate.thm("NUMSEG_OFFSET_IMAGE"),
+        thm_store.get("NPRODUCT_IMAGE"),
+        @arith.thm("EQ_ADD_RCANCEL"),
+        @iterate.thm("FINITE_NUMSEG"),
       ]),
     ),
     t14,
@@ -214,20 +178,14 @@ fn step_9() -> Unit raise {
 }
 
 ///|
-/// `NPRODUCT_OFFSET`
-pub fn nproduct_offset() -> @kernel.Thm {
-  thm_store.get("NPRODUCT_OFFSET")
-}
-
-///|
 /// NPRODUCT_SING
 fn step_10() -> Unit raise {
   let t16 = @simp.simp_tac(
     @list.List([
-      @iterate.nproduct_clauses(),
-      @sets.finite_rules(),
-      @sets.not_in_empty(),
-      @arith.mult_clauses(),
+      @iterate.thm("NPRODUCT_CLAUSES"),
+      @sets.thm("FINITE_RULES"),
+      @sets.thm("NOT_IN_EMPTY"),
+      @arith.thm("MULT_CLAUSES"),
     ]),
   )
   thm_store.set("NPRODUCT_SING",
@@ -236,26 +194,14 @@ fn step_10() -> Unit raise {
 }
 
 ///|
-/// `NPRODUCT_SING`
-pub fn nproduct_sing() -> @kernel.Thm {
-  thm_store.get("NPRODUCT_SING")
-}
-
-///|
 /// NPRODUCT_SING_NUMSEG
 fn step_11() -> Unit raise {
   let t17 = @simp.rewrite_tac(
-    @list.List([@iterate.numseg_sing(), nproduct_sing()]),
+    @list.List([@iterate.thm("NUMSEG_SING"), thm_store.get("NPRODUCT_SING")]),
   )
   thm_store.set("NPRODUCT_SING_NUMSEG",
     @tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Num, ∀ n : Num, nproduct(op_dot_dot(n, n), f) == f(n)"), t17),
   )
-}
-
-///|
-/// `NPRODUCT_SING_NUMSEG`
-pub fn nproduct_sing_numseg() -> @kernel.Thm {
-  thm_store.get("NPRODUCT_SING_NUMSEG")
 }
 
 ///|
@@ -264,15 +210,15 @@ fn step_12() -> Unit raise {
   let t20 = @simp.rewrite_tac(
     @list.List([
       @int.arith_rule(@term_syntax.parse_term("!(SUC((n : Num)) <= n)")),
-      @arith.mult_ac(),
+      @arith.thm("MULT_AC"),
     ]),
   )
   let t19 = @simp.asm_simp_tac(
     @list.List([
-      nproduct_sing(),
-      @iterate.nproduct_clauses(),
-      @iterate.finite_numseg(),
-      @iterate.in_numseg(),
+      thm_store.get("NPRODUCT_SING"),
+      @iterate.thm("NPRODUCT_CLAUSES"),
+      @iterate.thm("FINITE_NUMSEG"),
+      @iterate.thm("IN_NUMSEG"),
     ]),
   )
   let t18 = @tactics.repeat_tac(@tactics.strip_tac)
@@ -280,7 +226,7 @@ fn step_12() -> Unit raise {
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.then_tac(
-          @simp.rewrite_tac(@list.List([@iterate.numseg_clauses()])),
+          @simp.rewrite_tac(@list.List([@iterate.thm("NUMSEG_CLAUSES")])),
           t18,
         ),
         @class.cond_cases_tac,
@@ -298,18 +244,12 @@ fn step_12() -> Unit raise {
 }
 
 ///|
-/// `NPRODUCT_CLAUSES_NUMSEG`
-pub fn nproduct_clauses_numseg() -> @kernel.Thm {
-  thm_store.get("NPRODUCT_CLAUSES_NUMSEG")
-}
-
-///|
 /// NPRODUCT_EQ
 fn step_13() -> Unit raise {
-  let t23 = @simp.rewrite_tac(@list.List([@iterate.monoidal_mul()]))
-  let t22 = @tactics.match_mp_tac(@iterate.iterate_eq())
+  let t23 = @simp.rewrite_tac(@list.List([@iterate.thm("MONOIDAL_MUL")]))
+  let t22 = @tactics.match_mp_tac(@iterate.thm("ITERATE_EQ"))
   let t24 = @tactics.then_tac(
-    @tactics.then_tac(@simp.rewrite_tac(@list.List([@iterate.nproduct()])), t22),
+    @tactics.then_tac(@simp.rewrite_tac(@list.List([@iterate.thm("nproduct")])), t22),
     t23,
   )
   thm_store.set("NPRODUCT_EQ",
@@ -321,16 +261,10 @@ fn step_13() -> Unit raise {
 }
 
 ///|
-/// `NPRODUCT_EQ`
-pub fn nproduct_eq() -> @kernel.Thm {
-  thm_store.get("NPRODUCT_EQ")
-}
-
-///|
 /// NPRODUCT_EQ_NUMSEG
 fn step_14() -> Unit raise {
   let t25 = @meson.meson_tac(
-    @list.List([nproduct_eq(), @iterate.finite_numseg(), @iterate.in_numseg()]),
+    @list.List([thm_store.get("NPRODUCT_EQ"), @iterate.thm("FINITE_NUMSEG"), @iterate.thm("IN_NUMSEG")]),
   )
   thm_store.set("NPRODUCT_EQ_NUMSEG",
     @tactics.prove(
@@ -341,29 +275,23 @@ fn step_14() -> Unit raise {
 }
 
 ///|
-/// `NPRODUCT_EQ_NUMSEG`
-pub fn nproduct_eq_numseg() -> @kernel.Thm {
-  thm_store.get("NPRODUCT_EQ_NUMSEG")
-}
-
-///|
 /// NPRODUCT_EQ_0
 fn step_15() -> Unit raise {
   let t27 = @meson.meson_tac(@list.List([]))
   let t26 = @simp.simp_tac(
     @list.List([
-      @iterate.nproduct_clauses(),
-      @arith.mult_eq_0(),
-      @sets.in_insert(),
-      @calc_num.arith(),
-      @sets.not_in_empty(),
+      @iterate.thm("NPRODUCT_CLAUSES"),
+      @arith.thm("MULT_EQ_0"),
+      @sets.thm("IN_INSERT"),
+      @calc_num.thm("ARITH"),
+      @sets.thm("NOT_IN_EMPTY"),
     ]),
   )
   let t28 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.gen_tac,
-        @tactics.match_mp_tac(@sets.finite_induct_strong()),
+        @tactics.match_mp_tac(@sets.thm("FINITE_INDUCT_STRONG")),
       ),
       t26,
     ),
@@ -378,20 +306,14 @@ fn step_15() -> Unit raise {
 }
 
 ///|
-/// `NPRODUCT_EQ_0`
-pub fn nproduct_eq_0() -> @kernel.Thm {
-  thm_store.get("NPRODUCT_EQ_0")
-}
-
-///|
 /// NPRODUCT_EQ_0_NUMSEG
 fn step_16() -> Unit raise {
   let t29 = @simp.simp_tac(
     @list.List([
-      nproduct_eq_0(),
-      @iterate.finite_numseg(),
-      @iterate.in_numseg(),
-      @equal.gsym(@theorems.conj_assoc()),
+      thm_store.get("NPRODUCT_EQ_0"),
+      @iterate.thm("FINITE_NUMSEG"),
+      @iterate.thm("IN_NUMSEG"),
+      @equal.gsym(@theorems.thm("CONJ_ASSOC")),
     ]),
   )
   thm_store.set("NPRODUCT_EQ_0_NUMSEG",
@@ -403,16 +325,10 @@ fn step_16() -> Unit raise {
 }
 
 ///|
-/// `NPRODUCT_EQ_0_NUMSEG`
-pub fn nproduct_eq_0_numseg() -> @kernel.Thm {
-  thm_store.get("NPRODUCT_EQ_0_NUMSEG")
-}
-
-///|
 /// NPRODUCT_RESTRICT
 fn step_17() -> Unit raise {
   let t31 = @simp.asm_simp_tac(@list.List([]))
-  let t30 = @tactics.match_mp_tac(nproduct_eq())
+  let t30 = @tactics.match_mp_tac(thm_store.get("NPRODUCT_EQ"))
   let t32 = @tactics.then_tac(
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t30),
     t31,
@@ -426,20 +342,14 @@ fn step_17() -> Unit raise {
 }
 
 ///|
-/// `NPRODUCT_RESTRICT`
-pub fn nproduct_restrict() -> @kernel.Thm {
-  thm_store.get("NPRODUCT_RESTRICT")
-}
-
-///|
 /// NPRODUCT_RESTRICT_SET
 fn step_18() -> Unit raise {
-  let t34 = @simp.rewrite_tac(@list.List([@iterate.monoidal_mul()]))
-  let t33 = @tactics.match_mp_tac(@iterate.iterate_restrict_set())
+  let t34 = @simp.rewrite_tac(@list.List([@iterate.thm("MONOIDAL_MUL")]))
+  let t33 = @tactics.match_mp_tac(@iterate.thm("ITERATE_RESTRICT_SET"))
   let t35 = @tactics.then_tac(
     @tactics.then_tac(
       @simp.rewrite_tac(
-        @list.List([@iterate.nproduct(), @equal.gsym(@iterate.neutral_mul())]),
+        @list.List([@iterate.thm("nproduct"), @equal.gsym(@iterate.thm("NEUTRAL_MUL"))]),
       ),
       t33,
     ),
@@ -454,30 +364,24 @@ fn step_18() -> Unit raise {
 }
 
 ///|
-/// `NPRODUCT_RESTRICT_SET`
-pub fn nproduct_restrict_set() -> @kernel.Thm {
-  thm_store.get("NPRODUCT_RESTRICT_SET")
-}
-
-///|
 /// NPRODUCT_LE
 fn step_19() -> Unit raise {
-  let t38 = @meson.meson_tac(@list.List([@arith.le_mult2(), @arith.le_0()]))
+  let t38 = @meson.meson_tac(@list.List([@arith.thm("LE_MULT2"), @arith.thm("LE_0")]))
   let t37 = @simp.simp_tac(
     @list.List([
-      @sets.in_insert(),
-      @iterate.nproduct_clauses(),
-      @sets.not_in_empty(),
-      @arith.le_refl(),
+      @sets.thm("IN_INSERT"),
+      @iterate.thm("NPRODUCT_CLAUSES"),
+      @sets.thm("NOT_IN_EMPTY"),
+      @arith.thm("LE_REFL"),
     ]),
   )
-  let t36 = @tactics.match_mp_tac(@sets.finite_induct_strong())
+  let t36 = @tactics.match_mp_tac(@sets.thm("FINITE_INDUCT_STRONG"))
   let t39 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.then_tac(
           @tactics.gen_tac,
-          @simp.rewrite_tac(@list.List([@theorems.imp_conj()])),
+          @simp.rewrite_tac(@list.List([@theorems.thm("IMP_CONJ")])),
         ),
         t36,
       ),
@@ -494,16 +398,10 @@ fn step_19() -> Unit raise {
 }
 
 ///|
-/// `NPRODUCT_LE`
-pub fn nproduct_le() -> @kernel.Thm {
-  thm_store.get("NPRODUCT_LE")
-}
-
-///|
 /// NPRODUCT_LE_NUMSEG
 fn step_20() -> Unit raise {
   let t40 = @simp.simp_tac(
-    @list.List([nproduct_le(), @iterate.finite_numseg(), @iterate.in_numseg()]),
+    @list.List([thm_store.get("NPRODUCT_LE"), @iterate.thm("FINITE_NUMSEG"), @iterate.thm("IN_NUMSEG")]),
   )
   thm_store.set("NPRODUCT_LE_NUMSEG",
     @tactics.prove(
@@ -514,20 +412,14 @@ fn step_20() -> Unit raise {
 }
 
 ///|
-/// `NPRODUCT_LE_NUMSEG`
-pub fn nproduct_le_numseg() -> @kernel.Thm {
-  thm_store.get("NPRODUCT_LE_NUMSEG")
-}
-
-///|
 /// NPRODUCT_EQ_1
 fn step_21() -> Unit raise {
   let t41 = @simp.simp_tac(
-    @list.List([@iterate.iterate_eq_neutral(), @iterate.monoidal_mul()]),
+    @list.List([@iterate.thm("ITERATE_EQ_NEUTRAL"), @iterate.thm("MONOIDAL_MUL")]),
   )
   let t42 = @tactics.then_tac(
     @simp.rewrite_tac(
-      @list.List([@iterate.nproduct(), @equal.gsym(@iterate.neutral_mul())]),
+      @list.List([@iterate.thm("nproduct"), @equal.gsym(@iterate.thm("NEUTRAL_MUL"))]),
     ),
     t41,
   )
@@ -540,15 +432,9 @@ fn step_21() -> Unit raise {
 }
 
 ///|
-/// `NPRODUCT_EQ_1`
-pub fn nproduct_eq_1() -> @kernel.Thm {
-  thm_store.get("NPRODUCT_EQ_1")
-}
-
-///|
 /// NPRODUCT_EQ_1_NUMSEG
 fn step_22() -> Unit raise {
-  let t43 = @simp.simp_tac(@list.List([nproduct_eq_1(), @iterate.in_numseg()]))
+  let t43 = @simp.simp_tac(@list.List([thm_store.get("NPRODUCT_EQ_1"), @iterate.thm("IN_NUMSEG")]))
   thm_store.set("NPRODUCT_EQ_1_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Num, ∀ m : Num, ∀ n : Num, (∀ i : Num, m <= i && i <= n → f(i) == 1) → nproduct(op_dot_dot(m, n), f) == 1"),
@@ -558,24 +444,18 @@ fn step_22() -> Unit raise {
 }
 
 ///|
-/// `NPRODUCT_EQ_1_NUMSEG`
-pub fn nproduct_eq_1_numseg() -> @kernel.Thm {
-  thm_store.get("NPRODUCT_EQ_1_NUMSEG")
-}
-
-///|
 /// NPRODUCT_MUL_GEN
 fn step_23() -> Unit raise {
-  let t46 = @tactics.accept_tac(@iterate.monoidal_mul())
-  let t45 = @tactics.match_mp_tac(@iterate.iterate_op_gen())
-  let t44 = @equal.gsym(@iterate.support())
+  let t46 = @tactics.accept_tac(@iterate.thm("MONOIDAL_MUL"))
+  let t45 = @tactics.match_mp_tac(@iterate.thm("ITERATE_OP_GEN"))
+  let t44 = @equal.gsym(@iterate.thm("support"))
   let t47 = @tactics.then_tac(
     @tactics.then_tac(
       @simp.rewrite_tac(
         @list.List([
-          @equal.gsym(@iterate.neutral_mul()),
+          @equal.gsym(@iterate.thm("NEUTRAL_MUL")),
           t44,
-          @iterate.nproduct(),
+          @iterate.thm("nproduct"),
         ]),
       ),
       t45,
@@ -591,22 +471,16 @@ fn step_23() -> Unit raise {
 }
 
 ///|
-/// `NPRODUCT_MUL_GEN`
-pub fn nproduct_mul_gen() -> @kernel.Thm {
-  thm_store.get("NPRODUCT_MUL_GEN")
-}
-
-///|
 /// NPRODUCT_MUL
 fn step_24() -> Unit raise {
   let t49 = @simp.simp_tac(
     @list.List([
-      @iterate.nproduct_clauses(),
-      @arith.mult_ac(),
-      @arith.mult_clauses(),
+      @iterate.thm("NPRODUCT_CLAUSES"),
+      @arith.thm("MULT_AC"),
+      @arith.thm("MULT_CLAUSES"),
     ]),
   )
-  let t48 = @tactics.match_mp_tac(@sets.finite_induct_strong())
+  let t48 = @tactics.match_mp_tac(@sets.thm("FINITE_INDUCT_STRONG"))
   let t50 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac),
@@ -623,16 +497,10 @@ fn step_24() -> Unit raise {
 }
 
 ///|
-/// `NPRODUCT_MUL`
-pub fn nproduct_mul() -> @kernel.Thm {
-  thm_store.get("NPRODUCT_MUL")
-}
-
-///|
 /// NPRODUCT_MUL_NUMSEG
 fn step_25() -> Unit raise {
   let t51 = @simp.simp_tac(
-    @list.List([nproduct_mul(), @iterate.finite_numseg()]),
+    @list.List([thm_store.get("NPRODUCT_MUL"), @iterate.thm("FINITE_NUMSEG")]),
   )
   thm_store.set("NPRODUCT_MUL_NUMSEG",
     @tactics.prove(
@@ -643,21 +511,15 @@ fn step_25() -> Unit raise {
 }
 
 ///|
-/// `NPRODUCT_MUL_NUMSEG`
-pub fn nproduct_mul_numseg() -> @kernel.Thm {
-  thm_store.get("NPRODUCT_MUL_NUMSEG")
-}
-
-///|
 /// NPRODUCT_CONST
 fn step_26() -> Unit raise {
   let t52 = @simp.simp_tac(
-    @list.List([@iterate.nproduct_clauses(), @sets.card_clauses(), @arith.exp()]),
+    @list.List([@iterate.thm("NPRODUCT_CLAUSES"), @sets.thm("CARD_CLAUSES"), @arith.thm("EXP")]),
   )
   let t53 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.gen_tac,
-      @tactics.match_mp_tac(@sets.finite_induct_strong()),
+      @tactics.match_mp_tac(@sets.thm("FINITE_INDUCT_STRONG")),
     ),
     t52,
   )
@@ -670,19 +532,13 @@ fn step_26() -> Unit raise {
 }
 
 ///|
-/// `NPRODUCT_CONST`
-pub fn nproduct_const() -> @kernel.Thm {
-  thm_store.get("NPRODUCT_CONST")
-}
-
-///|
 /// NPRODUCT_CONST_NUMSEG
 fn step_27() -> Unit raise {
   let t54 = @simp.simp_tac(
     @list.List([
-      nproduct_const(),
-      @iterate.card_numseg(),
-      @iterate.finite_numseg(),
+      thm_store.get("NPRODUCT_CONST"),
+      @iterate.thm("CARD_NUMSEG"),
+      @iterate.thm("FINITE_NUMSEG"),
     ]),
   )
   thm_store.set("NPRODUCT_CONST_NUMSEG",
@@ -694,19 +550,13 @@ fn step_27() -> Unit raise {
 }
 
 ///|
-/// `NPRODUCT_CONST_NUMSEG`
-pub fn nproduct_const_numseg() -> @kernel.Thm {
-  thm_store.get("NPRODUCT_CONST_NUMSEG")
-}
-
-///|
 /// NPRODUCT_CONST_NUMSEG_1
 fn step_28() -> Unit raise {
   let t55 = @simp.simp_tac(
     @list.List([
-      nproduct_const(),
-      @iterate.card_numseg_1(),
-      @iterate.finite_numseg(),
+      thm_store.get("NPRODUCT_CONST"),
+      @iterate.thm("CARD_NUMSEG_1"),
+      @iterate.thm("FINITE_NUMSEG"),
     ]),
   )
   thm_store.set("NPRODUCT_CONST_NUMSEG_1",
@@ -718,31 +568,19 @@ fn step_28() -> Unit raise {
 }
 
 ///|
-/// `NPRODUCT_CONST_NUMSEG_1`
-pub fn nproduct_const_numseg_1() -> @kernel.Thm {
-  thm_store.get("NPRODUCT_CONST_NUMSEG_1")
-}
-
-///|
 /// NPRODUCT_ONE
 fn step_29() -> Unit raise {
-  let t56 = @simp.simp_tac(@list.List([nproduct_eq_1()]))
+  let t56 = @simp.simp_tac(@list.List([thm_store.get("NPRODUCT_EQ_1")]))
   thm_store.set("NPRODUCT_ONE",
     @tactics.prove(@term_syntax.parse_term("∀ s : (_) -> Bool, nproduct(s, (n : _) => 1) == 1"), t56),
   )
 }
 
 ///|
-/// `NPRODUCT_ONE`
-pub fn nproduct_one() -> @kernel.Thm {
-  thm_store.get("NPRODUCT_ONE")
-}
-
-///|
 /// NPRODUCT_CLOSED
 fn step_30() -> Unit raise {
   let t65 = @simp.asm_simp_tac(
-    @list.List([@iterate.neutral_mul(), @equal.gsym(@iterate.nproduct())]),
+    @list.List([@iterate.thm("NEUTRAL_MUL"), @equal.gsym(@iterate.thm("nproduct"))]),
   )
   let t61 = @term_syntax.parse_term("(P : (Num) -> Bool)")
   let t64 = @tactics.disch_then(fn(
@@ -814,7 +652,7 @@ fn step_30() -> Unit raise {
     })(((x62 : @kernel.Thm) => @bool.spec(t61, x62))(x63))
   })
   let t57 = @tactics.mp_tac(
-    @drule.match_mp(@iterate.iterate_closed())(@iterate.monoidal_mul()),
+    @drule.match_mp(@iterate.thm("ITERATE_CLOSED"))(@iterate.thm("MONOIDAL_MUL")),
   )
   let t66 = @tactics.then_tac(
     @tactics.then_tac(
@@ -832,19 +670,13 @@ fn step_30() -> Unit raise {
 }
 
 ///|
-/// `NPRODUCT_CLOSED`
-pub fn nproduct_closed() -> @kernel.Thm {
-  thm_store.get("NPRODUCT_CLOSED")
-}
-
-///|
 /// NPRODUCT_RELATED
 fn step_31() -> Unit raise {
   let t71 = @meson.asm_meson_tac(@list.List([]))
   let t70 = @simp.asm_rewrite_tac(
-    @list.List([@equal.gsym(@iterate.nproduct()), @iterate.neutral_mul()]),
+    @list.List([@equal.gsym(@iterate.thm("nproduct")), @iterate.thm("NEUTRAL_MUL")]),
   )
-  let t68 = @drule.match_mp(@iterate.iterate_related())(@iterate.monoidal_mul())
+  let t68 = @drule.match_mp(@iterate.thm("ITERATE_RELATED"))(@iterate.thm("MONOIDAL_MUL"))
   let t69 = @tactics.mp_tac(
     @bool.ispec(@term_syntax.parse_term("(R : (Num, Num) -> Bool)"), t68),
   )
@@ -856,8 +688,8 @@ fn step_31() -> Unit raise {
           @tactics.then_tac(
             @simp.rewrite_tac(
               @list.List([
-                @theorems.imp_conj(),
-                @theorems.right_forall_imp_thm(),
+                @theorems.thm("IMP_CONJ"),
+                @theorems.thm("RIGHT_FORALL_IMP_THM"),
               ]),
             ),
             @tactics.gen_tac,
@@ -879,16 +711,10 @@ fn step_31() -> Unit raise {
 }
 
 ///|
-/// `NPRODUCT_RELATED`
-pub fn nproduct_related() -> @kernel.Thm {
-  thm_store.get("NPRODUCT_RELATED")
-}
-
-///|
 /// NPRODUCT_CLOSED_NONEMPTY
 fn step_32() -> Unit raise {
   let t81 = @simp.asm_simp_tac(
-    @list.List([@iterate.neutral_mul(), @equal.gsym(@iterate.nproduct())]),
+    @list.List([@iterate.thm("NEUTRAL_MUL"), @equal.gsym(@iterate.thm("nproduct"))]),
   )
   let t77 = @term_syntax.parse_term("(P : (Num) -> Bool)")
   let t80 = @tactics.disch_then(fn(
@@ -960,7 +786,7 @@ fn step_32() -> Unit raise {
     })(((x78 : @kernel.Thm) => @bool.spec(t77, x78))(x79))
   })
   let t73 = @tactics.mp_tac(
-    @drule.match_mp(@iterate.iterate_closed_nonempty())(@iterate.monoidal_mul()),
+    @drule.match_mp(@iterate.thm("ITERATE_CLOSED_NONEMPTY"))(@iterate.thm("MONOIDAL_MUL")),
   )
   let t82 = @tactics.then_tac(
     @tactics.then_tac(
@@ -978,20 +804,14 @@ fn step_32() -> Unit raise {
 }
 
 ///|
-/// `NPRODUCT_CLOSED_NONEMPTY`
-pub fn nproduct_closed_nonempty() -> @kernel.Thm {
-  thm_store.get("NPRODUCT_CLOSED_NONEMPTY")
-}
-
-///|
 /// NPRODUCT_RELATED_NONEMPTY
 fn step_33() -> Unit raise {
   let t87 = @meson.asm_meson_tac(@list.List([]))
   let t86 = @simp.asm_rewrite_tac(
-    @list.List([@equal.gsym(@iterate.nproduct()), @iterate.neutral_mul()]),
+    @list.List([@equal.gsym(@iterate.thm("nproduct")), @iterate.thm("NEUTRAL_MUL")]),
   )
-  let t84 = @drule.match_mp(@iterate.iterate_related_nonempty())(
-    @iterate.monoidal_mul(),
+  let t84 = @drule.match_mp(@iterate.thm("ITERATE_RELATED_NONEMPTY"))(
+    @iterate.thm("MONOIDAL_MUL"),
   )
   let t85 = @tactics.mp_tac(
     @bool.ispec(@term_syntax.parse_term("(R : (Num, Num) -> Bool)"), t84),
@@ -1004,8 +824,8 @@ fn step_33() -> Unit raise {
           @tactics.then_tac(
             @simp.rewrite_tac(
               @list.List([
-                @theorems.imp_conj(),
-                @theorems.right_forall_imp_thm(),
+                @theorems.thm("IMP_CONJ"),
+                @theorems.thm("RIGHT_FORALL_IMP_THM"),
               ]),
             ),
             @tactics.gen_tac,
@@ -1027,12 +847,6 @@ fn step_33() -> Unit raise {
 }
 
 ///|
-/// `NPRODUCT_RELATED_NONEMPTY`
-pub fn nproduct_related_nonempty() -> @kernel.Thm {
-  thm_store.get("NPRODUCT_RELATED_NONEMPTY")
-}
-
-///|
 /// CONG_NPRODUCT
 fn step_34() -> Unit raise {
   let t95 = @tactics.conv_tac(@int.number_rule)
@@ -1049,7 +863,7 @@ fn step_34() -> Unit raise {
         t90,
         t89,
       ]),
-      nproduct_related(),
+      thm_store.get("NPRODUCT_RELATED"),
     ),
   )
   let t96 = @tactics.then_tac(
@@ -1071,21 +885,15 @@ fn step_34() -> Unit raise {
 }
 
 ///|
-/// `CONG_NPRODUCT`
-pub fn cong_nproduct() -> @kernel.Thm {
-  thm_store.get("CONG_NPRODUCT")
-}
-
-///|
 /// NPRODUCT_CLAUSES_LEFT
 fn step_35() -> Unit raise {
   let t97 = @tactics.then_tac(
     @simp.simp_tac(
       @list.List([
-        @equal.gsym(@iterate.numseg_lrec()),
-        @iterate.nproduct_clauses(),
-        @iterate.finite_numseg(),
-        @iterate.in_numseg(),
+        @equal.gsym(@iterate.thm("NUMSEG_LREC")),
+        @iterate.thm("NPRODUCT_CLAUSES"),
+        @iterate.thm("FINITE_NUMSEG"),
+        @iterate.thm("IN_NUMSEG"),
       ]),
     ),
     @int.arith_tac,
@@ -1099,16 +907,10 @@ fn step_35() -> Unit raise {
 }
 
 ///|
-/// `NPRODUCT_CLAUSES_LEFT`
-pub fn nproduct_clauses_left() -> @kernel.Thm {
-  thm_store.get("NPRODUCT_CLAUSES_LEFT")
-}
-
-///|
 /// NPRODUCT_CLAUSES_RIGHT
 fn step_36() -> Unit raise {
   let t98 = @simp.simp_tac(
-    @list.List([@arith.lt_refl(), nproduct_clauses_numseg(), @arith.suc_sub1()]),
+    @list.List([@arith.thm("LT_REFL"), thm_store.get("NPRODUCT_CLAUSES_NUMSEG"), @arith.thm("SUC_SUB1")]),
   )
   let t99 = @tactics.then_tac(
     @tactics.then_tac(
@@ -1126,20 +928,14 @@ fn step_36() -> Unit raise {
 }
 
 ///|
-/// `NPRODUCT_CLAUSES_RIGHT`
-pub fn nproduct_clauses_right() -> @kernel.Thm {
-  thm_store.get("NPRODUCT_CLAUSES_RIGHT")
-}
-
-///|
 /// NPRODUCT_SUPERSET
 fn step_37() -> Unit raise {
   let t100 = @simp.simp_tac(
     @list.List([
-      @iterate.nproduct(),
-      @equal.gsym(@iterate.neutral_mul()),
-      @iterate.iterate_superset(),
-      @iterate.monoidal_mul(),
+      @iterate.thm("nproduct"),
+      @equal.gsym(@iterate.thm("NEUTRAL_MUL")),
+      @iterate.thm("ITERATE_SUPERSET"),
+      @iterate.thm("MONOIDAL_MUL"),
     ]),
   )
   thm_store.set("NPRODUCT_SUPERSET",
@@ -1151,19 +947,13 @@ fn step_37() -> Unit raise {
 }
 
 ///|
-/// `NPRODUCT_SUPERSET`
-pub fn nproduct_superset() -> @kernel.Thm {
-  thm_store.get("NPRODUCT_SUPERSET")
-}
-
-///|
 /// NPRODUCT_UNIV
 fn step_38() -> Unit raise {
-  let t102 = @simp.rewrite_tac(@list.List([@iterate.monoidal_mul()]))
-  let t101 = @tactics.match_mp_tac(@iterate.iterate_univ())
+  let t102 = @simp.rewrite_tac(@list.List([@iterate.thm("MONOIDAL_MUL")]))
+  let t101 = @tactics.match_mp_tac(@iterate.thm("ITERATE_UNIV"))
   let t103 = @tactics.then_tac(
     @tactics.then_tac(
-      @simp.rewrite_tac(@list.List([@iterate.nproduct()])),
+      @simp.rewrite_tac(@list.List([@iterate.thm("nproduct")])),
       t101,
     ),
     t102,
@@ -1177,20 +967,14 @@ fn step_38() -> Unit raise {
 }
 
 ///|
-/// `NPRODUCT_UNIV`
-pub fn nproduct_univ() -> @kernel.Thm {
-  thm_store.get("NPRODUCT_UNIV")
-}
-
-///|
 /// NPRODUCT_PAIR
 fn step_39() -> Unit raise {
   let t104 = @simp.rewrite_tac(
-    @list.List([@iterate.nproduct(), @iterate.neutral_mul()]),
+    @list.List([@iterate.thm("nproduct"), @iterate.thm("NEUTRAL_MUL")]),
   )
   let t105 = @tactics.then_tac(
     @tactics.mp_tac(
-      @drule.match_mp(@iterate.iterate_pair())(@iterate.monoidal_mul()),
+      @drule.match_mp(@iterate.thm("ITERATE_PAIR"))(@iterate.thm("MONOIDAL_MUL")),
     ),
     t104,
   )
@@ -1203,15 +987,9 @@ fn step_39() -> Unit raise {
 }
 
 ///|
-/// `NPRODUCT_PAIR`
-pub fn nproduct_pair() -> @kernel.Thm {
-  thm_store.get("NPRODUCT_PAIR")
-}
-
-///|
 /// NPRODUCT_REFLECT
 fn step_40() -> Unit raise {
-  let t111 = @simp.rewrite_tac(@list.List([@iterate.neutral_mul()]))
+  let t111 = @simp.rewrite_tac(@list.List([@iterate.thm("NEUTRAL_MUL")]))
   let t110 = @simp.gen_rewrite_tac(
     fn(
       x107 : (@kernel.Term) -> @kernel.Thm raise,
@@ -1220,10 +998,10 @@ fn step_40() -> Unit raise {
       fn(x109 : @kernel.Term) -> @kernel.Thm raise { s108(x109) }
     },
     @list.List([
-      @drule.match_mp(@iterate.iterate_reflect())(@iterate.monoidal_mul()),
+      @drule.match_mp(@iterate.thm("ITERATE_REFLECT"))(@iterate.thm("MONOIDAL_MUL")),
     ]),
   )
-  let t106 = @simp.rewrite_tac(@list.List([@iterate.nproduct()]))
+  let t106 = @simp.rewrite_tac(@list.List([@iterate.thm("nproduct")]))
   let t112 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t106),
@@ -1240,19 +1018,13 @@ fn step_40() -> Unit raise {
 }
 
 ///|
-/// `NPRODUCT_REFLECT`
-pub fn nproduct_reflect() -> @kernel.Thm {
-  thm_store.get("NPRODUCT_REFLECT")
-}
-
-///|
 /// NPRODUCT_DELETE
 fn step_41() -> Unit raise {
   let t113 = @simp.simp_tac(
     @list.List([
-      @iterate.nproduct(),
-      @iterate.iterate_delete(),
-      @iterate.monoidal_mul(),
+      @iterate.thm("nproduct"),
+      @iterate.thm("ITERATE_DELETE"),
+      @iterate.thm("MONOIDAL_MUL"),
     ]),
   )
   thm_store.set("NPRODUCT_DELETE",
@@ -1264,25 +1036,19 @@ fn step_41() -> Unit raise {
 }
 
 ///|
-/// `NPRODUCT_DELETE`
-pub fn nproduct_delete() -> @kernel.Thm {
-  thm_store.get("NPRODUCT_DELETE")
-}
-
-///|
 /// NPRODUCT_FACT
 fn step_42() -> Unit raise {
   let t114 = @simp.asm_rewrite_tac(
     @list.List([
       @int.arith_rule(@term_syntax.parse_term("1 <= SUC((n : Num))")),
-      @arith.mult_sym(),
+      @arith.thm("MULT_SYM"),
     ]),
   )
   let t115 = @tactics.then_tac(
     @tactics.then_tac(
       @nums.induct_tac,
       @simp.rewrite_tac(
-        @list.List([nproduct_clauses_numseg(), @arith.fact(), @calc_num.arith()]),
+        @list.List([thm_store.get("NPRODUCT_CLAUSES_NUMSEG"), @arith.thm("FACT"), @calc_num.thm("ARITH")]),
       ),
     ),
     t114,
@@ -1296,20 +1062,14 @@ fn step_42() -> Unit raise {
 }
 
 ///|
-/// `NPRODUCT_FACT`
-pub fn nproduct_fact() -> @kernel.Thm {
-  thm_store.get("NPRODUCT_FACT")
-}
-
-///|
 /// NPRODUCT_DELTA
 fn step_43() -> Unit raise {
   let t116 = @simp.simp_tac(
-    @list.List([@iterate.iterate_delta(), @iterate.monoidal_mul()]),
+    @list.List([@iterate.thm("ITERATE_DELTA"), @iterate.thm("MONOIDAL_MUL")]),
   )
   let t117 = @tactics.then_tac(
     @simp.rewrite_tac(
-      @list.List([@iterate.nproduct(), @equal.gsym(@iterate.neutral_mul())]),
+      @list.List([@iterate.thm("nproduct"), @equal.gsym(@iterate.thm("NEUTRAL_MUL"))]),
     ),
     t116,
   )
@@ -1322,23 +1082,17 @@ fn step_43() -> Unit raise {
 }
 
 ///|
-/// `NPRODUCT_DELTA`
-pub fn nproduct_delta() -> @kernel.Thm {
-  thm_store.get("NPRODUCT_DELTA")
-}
-
-///|
 /// EXP_NSUM
 fn step_44() -> Unit raise {
   let t119 = @simp.simp_tac(
     @list.List([
-      @iterate.nsum_clauses(),
-      @iterate.nproduct_clauses(),
-      @arith.exp(),
-      @arith.exp_add(),
+      @iterate.thm("NSUM_CLAUSES"),
+      @iterate.thm("NPRODUCT_CLAUSES"),
+      @arith.thm("EXP"),
+      @arith.thm("EXP_ADD"),
     ]),
   )
-  let t118 = @tactics.match_mp_tac(@sets.finite_induct_strong())
+  let t118 = @tactics.match_mp_tac(@sets.thm("FINITE_INDUCT_STRONG"))
   let t120 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac),
@@ -1355,16 +1109,10 @@ fn step_44() -> Unit raise {
 }
 
 ///|
-/// `EXP_NSUM`
-pub fn exp_nsum() -> @kernel.Thm {
-  thm_store.get("EXP_NSUM")
-}
-
-///|
 /// HAS_SIZE_CART
 fn step_45() -> Unit raise {
   let t185 = @tactics.first_x_assum(@tactics.match_mp_tac)
-  let t184 = @tactics.match_mp_tac(@sets.has_size_product())
+  let t184 = @tactics.match_mp_tac(@sets.thm("HAS_SIZE_PRODUCT"))
   let t183 = @simp.gen_rewrite_tac(
     fn(
       x180 : (@kernel.Term) -> @kernel.Thm raise,
@@ -1372,7 +1120,7 @@ fn step_45() -> Unit raise {
       let s181 = @equal.rand_conv(x180)
       fn(x182 : @kernel.Term) -> @kernel.Thm raise { s181(x182) }
     },
-    @list.List([@arith.mult_sym()]),
+    @list.List([@arith.thm("MULT_SYM")]),
   )
   let t186 = @tactics.then_tac(
     @tactics.then_tac(
@@ -1394,7 +1142,7 @@ fn step_45() -> Unit raise {
   )
   let t177 = @meson.asm_meson_tac(@list.List([]))
   let t176 = @tactics.try_tac(@int.asm_arith_tac)
-  let t175 = @simp.asm_rewrite_tac(@list.List([@equal.gsym(@arith.not_lt())]))
+  let t175 = @simp.asm_rewrite_tac(@list.List([@equal.gsym(@arith.thm("NOT_LT"))]))
   let t174 = @class.asm_cases_tac(@term_syntax.parse_term("(n : Num) < (i : Num)"))
   let t173 = @simp.asm_rewrite_tac(@list.List([]))
   let t169 = @term_syntax.parse_term("(i : Num)")
@@ -1574,9 +1322,9 @@ fn step_45() -> Unit raise {
   let t157 = @tactics.x_gen_tac(@term_syntax.parse_term("(b : A)"))
   let t156 = @tactics.x_gen_tac(@term_syntax.parse_term("(v : Cart[A, N])"))
   let t155 = @tactics.x_gen_tac(@term_syntax.parse_term("(a : A)"))
-  let t154 = @simp.simp_tac(@list.List([@cart.lambda_beta()]))
+  let t154 = @simp.simp_tac(@list.List([@cart.thm("LAMBDA_BETA")]))
   let t153 = @simp.rewrite_tac(
-    @list.List([@theorems.imp_imp(), @pair.pair_eq(), @cart.cart_eq()]),
+    @list.List([@theorems.thm("IMP_IMP"), @pair.thm("PAIR_EQ"), @cart.thm("CART_EQ")]),
   )
   let t187 = @list.List([
     @tactics.thenl(
@@ -1593,9 +1341,9 @@ fn step_45() -> Unit raise {
                           @tactics.then_tac(
                             @simp.rewrite_tac(
                               @list.List([
-                                @theorems.imp_conj(),
-                                @theorems.right_forall_imp_thm(),
-                                @sets.forall_in_gspec(),
+                                @theorems.thm("IMP_CONJ"),
+                                @theorems.thm("RIGHT_FORALL_IMP_THM"),
+                                @sets.thm("FORALL_IN_GSPEC"),
                               ]),
                             ),
                             t153,
@@ -1626,7 +1374,7 @@ fn step_45() -> Unit raise {
   ])
   let t188 = @tactics.thenl(
     @tactics.then_tac(
-      @tactics.match_mp_tac(@sets.has_size_image_inj()),
+      @tactics.match_mp_tac(@sets.thm("HAS_SIZE_IMAGE_INJ")),
       @tactics.conj_tac,
     ),
     t187,
@@ -1636,15 +1384,15 @@ fn step_45() -> Unit raise {
   )
   let t150 = @meson.asm_meson_tac(
     @list.List([
-      @arith.le(),
+      @arith.thm("LE"),
       @int.arith_rule(@term_syntax.parse_term("1 <= SUC((n : Num))")),
       t149,
     ]),
   )
   let t148 = @simp.simp_tac(
     @list.List([
-      @cart.cart_eq(),
-      @cart.lambda_beta(),
+      @cart.thm("CART_EQ"),
+      @cart.thm("LAMBDA_BETA"),
       @int.arith_rule(@term_syntax.parse_term("(i : Num) <= (n : Num) → !(i == SUC(n))")),
     ]),
   )
@@ -1652,7 +1400,7 @@ fn step_45() -> Unit raise {
     @term_syntax.parse_term("(lambda : ((Num) -> A) -> Cart[A, N])((i : Num) => if i == SUC((n : Num)) { (select : ((A) -> Bool) -> A)((x : A) => false) } else { (op_dollar : (Cart[A, N], Num) -> A)((v : Cart[A, N]), i) })"),
   )
   let t146 = @tactics.exists_tac(@term_syntax.parse_term("op_dollar((v : Cart[A, N]), SUC((n : Num)))"))
-  let t145 = @simp.rewrite_tac(@list.List([@sets.in_elim_thm()]))
+  let t145 = @simp.rewrite_tac(@list.List([@sets.thm("IN_ELIM_THM")]))
   let t144 = @tactics.x_gen_tac(@term_syntax.parse_term("(v : Cart[A, N])"))
   let t151 = @tactics.then_tac(
     @tactics.then_tac(
@@ -1663,10 +1411,10 @@ fn step_45() -> Unit raise {
               @tactics.then_tac(
                 @simp.rewrite_tac(
                   @list.List([
-                    @sets.subset(),
-                    @sets.in_image(),
-                    @sets.in_elim_pair_thm(),
-                    @pair.exists_pair_thm(),
+                    @sets.thm("SUBSET"),
+                    @sets.thm("IN_IMAGE"),
+                    @sets.thm("IN_ELIM_PAIR_THM"),
+                    @pair.thm("EXISTS_PAIR_THM"),
                   ]),
                 ),
                 t144,
@@ -1685,11 +1433,11 @@ fn step_45() -> Unit raise {
   )
   let t143 = @tactics.first_x_assum(@tactics.match_mp_tac)
   let t142 = @tactics.try_tac(@int.asm_arith_tac)
-  let t141 = @simp.asm_rewrite_tac(@list.List([@arith.lt_refl()]))
+  let t141 = @simp.asm_rewrite_tac(@list.List([@arith.thm("LT_REFL")]))
   let t140 = @tactics.repeat_tac(@tactics.strip_tac)
   let t139 = @tactics.repeat_tac(@tactics.gen_tac)
   let t138 = @simp.simp_tac(
-    @list.List([@sets.in_elim_thm(), @cart.lambda_beta()]),
+    @list.List([@sets.thm("IN_ELIM_THM"), @cart.thm("LAMBDA_BETA")]),
   )
   let t152 = @list.List([
     @tactics.then_tac(
@@ -1704,9 +1452,9 @@ fn step_45() -> Unit raise {
                       @tactics.then_tac(
                         @simp.rewrite_tac(
                           @list.List([
-                            @sets.subset(),
-                            @sets.forall_in_image(),
-                            @sets.forall_in_gspec(),
+                            @sets.thm("SUBSET"),
+                            @sets.thm("FORALL_IN_IMAGE"),
+                            @sets.thm("FORALL_IN_GSPEC"),
                           ]),
                         ),
                         t138,
@@ -1734,7 +1482,7 @@ fn step_45() -> Unit raise {
   let t189 = @list.List([
     @tactics.thenl(
       @tactics.then_tac(
-        @simp.rewrite_tac(@list.List([@equal.gsym(@sets.subset_antisym_eq())])),
+        @simp.rewrite_tac(@list.List([@equal.gsym(@sets.thm("SUBSET_ANTISYM_EQ"))])),
         @tactics.conj_tac,
       ),
       t152,
@@ -1752,11 +1500,11 @@ fn step_45() -> Unit raise {
   )
   let t134 = @simp.simp_tac(
     @list.List([
-      @sets.extension(),
-      @sets.in_sing(),
-      @sets.in_elim_thm(),
-      @cart.cart_eq(),
-      @cart.lambda_beta(),
+      @sets.thm("EXTENSION"),
+      @sets.thm("IN_SING"),
+      @sets.thm("IN_ELIM_THM"),
+      @cart.thm("CART_EQ"),
+      @cart.thm("LAMBDA_BETA"),
     ]),
   )
   let t133 = @tactics.subgoal_then(
@@ -1786,9 +1534,9 @@ fn step_45() -> Unit raise {
       @simp.simp_tac(
         @list.List([
           th,
-          @sets.has_size(),
-          @sets.finite_sing(),
-          @sets.card_sing(),
+          @sets.thm("HAS_SIZE"),
+          @sets.thm("FINITE_SING"),
+          @sets.thm("CARD_SING"),
         ]),
       )
     },
@@ -1820,10 +1568,10 @@ fn step_45() -> Unit raise {
     @tactics.disch_tac,
   ])
   let t129 = @simp.rewrite_tac(
-    @list.List([nproduct_clauses_numseg(), @calc_num.arith_eq()]),
+    @list.List([thm_store.get("NPRODUCT_CLAUSES_NUMSEG"), @calc_num.thm("ARITH_EQ")]),
   )
   let t128 = @simp.rewrite_tac(
-    @list.List([@arith.le_refl(), @arith.let_antisym()]),
+    @list.List([@arith.thm("LE_REFL"), @arith.thm("LET_ANTISYM")]),
   )
   let t124 = @term_syntax.parse_term("(dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))")
   let t127 = @tactics.subgoal_then(
@@ -1937,21 +1685,15 @@ fn step_45() -> Unit raise {
 }
 
 ///|
-/// `HAS_SIZE_CART`
-pub fn has_size_cart() -> @kernel.Thm {
-  thm_store.get("HAS_SIZE_CART")
-}
-
-///|
 /// CARD_CART
 fn step_46() -> Unit raise {
   let t193 = @simp.asm_rewrite_tac(
-    @list.List([@equal.gsym(@sets.finite_has_size())]),
+    @list.List([@equal.gsym(@sets.thm("FINITE_HAS_SIZE"))]),
   )
-  let t192 = @tactics.match_mp_tac(has_size_cart())
+  let t192 = @tactics.match_mp_tac(thm_store.get("HAS_SIZE_CART"))
   let t191 = @tactics.match_mp_tac(
     @meson.meson(
-      @list.List([@sets.has_size()]),
+      @list.List([@sets.thm("HAS_SIZE")]),
       @term_syntax.parse_term("HAS_SIZE((s : (_) -> Bool), (n : Num)) → CARD(s) == n"),
     ),
   )
@@ -1971,18 +1713,12 @@ fn step_46() -> Unit raise {
 }
 
 ///|
-/// `CARD_CART`
-pub fn card_cart() -> @kernel.Thm {
-  thm_store.get("CARD_CART")
-}
-
-///|
 /// Library/products.ml:342
 fn step_47() -> Unit raise {
   let t196 = @simp.asm_simp_tac(
-    @list.List([@sets.in_elim_thm(), @iterate.in_numseg()]),
+    @list.List([@sets.thm("IN_ELIM_THM"), @iterate.thm("IN_NUMSEG")]),
   )
-  let t195 = @tactics.match_mp_tac(nproduct_eq())
+  let t195 = @tactics.match_mp_tac(thm_store.get("NPRODUCT_EQ"))
   let t197 = @tactics.then_tac(
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t195),
     t196,
@@ -1998,7 +1734,7 @@ fn step_47() -> Unit raise {
 /// IPRODUCT_SUPPORT
 fn step_48() -> Unit raise {
   let t198 = @simp.rewrite_tac(
-    @list.List([@iterate.iproduct(), @iterate.iterate_support()]),
+    @list.List([@iterate.thm("iproduct"), @iterate.thm("ITERATE_SUPPORT")]),
   )
   thm_store.set("IPRODUCT_SUPPORT",
     @tactics.prove(
@@ -2009,19 +1745,13 @@ fn step_48() -> Unit raise {
 }
 
 ///|
-/// `IPRODUCT_SUPPORT`
-pub fn iproduct_support() -> @kernel.Thm {
-  thm_store.get("IPRODUCT_SUPPORT")
-}
-
-///|
 /// IPRODUCT_UNION
 fn step_49() -> Unit raise {
   let t199 = @simp.simp_tac(
     @list.List([
-      @iterate.iproduct(),
-      @iterate.iterate_union(),
-      @iterate.monoidal_int_mul(),
+      @iterate.thm("iproduct"),
+      @iterate.thm("ITERATE_UNION"),
+      @iterate.thm("MONOIDAL_INT_MUL"),
     ]),
   )
   thm_store.set("IPRODUCT_UNION",
@@ -2033,22 +1763,16 @@ fn step_49() -> Unit raise {
 }
 
 ///|
-/// `IPRODUCT_UNION`
-pub fn iproduct_union() -> @kernel.Thm {
-  thm_store.get("IPRODUCT_UNION")
-}
-
-///|
 /// IPRODUCT_IMAGE
 fn step_50() -> Unit raise {
-  let t201 = @simp.rewrite_tac(@list.List([@iterate.monoidal_int_mul()]))
-  let t200 = @tactics.match_mp_tac(@iterate.iterate_image())
+  let t201 = @simp.rewrite_tac(@list.List([@iterate.thm("MONOIDAL_INT_MUL")]))
+  let t200 = @tactics.match_mp_tac(@iterate.thm("ITERATE_IMAGE"))
   let t202 = @tactics.then_tac(
     @tactics.then_tac(
       @simp.rewrite_tac(
         @list.List([
-          @iterate.iproduct(),
-          @equal.gsym(@iterate.neutral_int_mul()),
+          @iterate.thm("iproduct"),
+          @equal.gsym(@iterate.thm("NEUTRAL_INT_MUL")),
         ]),
       ),
       t200,
@@ -2064,19 +1788,13 @@ fn step_50() -> Unit raise {
 }
 
 ///|
-/// `IPRODUCT_IMAGE`
-pub fn iproduct_image() -> @kernel.Thm {
-  thm_store.get("IPRODUCT_IMAGE")
-}
-
-///|
 /// IPRODUCT_INJECTION
 fn step_51() -> Unit raise {
-  let t204 = @simp.rewrite_tac(@list.List([@iterate.monoidal_int_mul()]))
-  let t203 = @tactics.match_mp_tac(@iterate.iterate_injection())
+  let t204 = @simp.rewrite_tac(@list.List([@iterate.thm("MONOIDAL_INT_MUL")]))
+  let t203 = @tactics.match_mp_tac(@iterate.thm("ITERATE_INJECTION"))
   let t205 = @tactics.then_tac(
     @tactics.then_tac(
-      @simp.rewrite_tac(@list.List([@iterate.iproduct()])),
+      @simp.rewrite_tac(@list.List([@iterate.thm("iproduct")])),
       t203,
     ),
     t204,
@@ -2090,20 +1808,14 @@ fn step_51() -> Unit raise {
 }
 
 ///|
-/// `IPRODUCT_INJECTION`
-pub fn iproduct_injection() -> @kernel.Thm {
-  thm_store.get("IPRODUCT_INJECTION")
-}
-
-///|
 /// IPRODUCT_ADD_SPLIT
 fn step_52() -> Unit raise {
   let t206 = @simp.simp_tac(
     @list.List([
-      @iterate.numseg_add_split(),
-      iproduct_union(),
-      @iterate.disjoint_numseg(),
-      @iterate.finite_numseg(),
+      @iterate.thm("NUMSEG_ADD_SPLIT"),
+      thm_store.get("IPRODUCT_UNION"),
+      @iterate.thm("DISJOINT_NUMSEG"),
+      @iterate.thm("FINITE_NUMSEG"),
       @int.arith_rule(@term_syntax.parse_term("(x : Num) < x + 1")),
     ]),
   )
@@ -2116,28 +1828,22 @@ fn step_52() -> Unit raise {
 }
 
 ///|
-/// `IPRODUCT_ADD_SPLIT`
-pub fn iproduct_add_split() -> @kernel.Thm {
-  thm_store.get("IPRODUCT_ADD_SPLIT")
-}
-
-///|
 /// IPRODUCT_POS_LE
 fn step_53() -> Unit raise {
   let t208 = @simp.simp_tac(
     @list.List([
-      @iterate.iproduct_clauses(),
-      @int.int_pos(),
-      @sets.in_insert(),
-      @int.int_le_mul(),
+      @iterate.thm("IPRODUCT_CLAUSES"),
+      @int.thm("INT_POS"),
+      @sets.thm("IN_INSERT"),
+      @int.thm("INT_LE_MUL"),
     ]),
   )
-  let t207 = @tactics.match_mp_tac(@sets.finite_induct_strong())
+  let t207 = @tactics.match_mp_tac(@sets.thm("FINITE_INDUCT_STRONG"))
   let t209 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.gen_tac,
-        @simp.rewrite_tac(@list.List([@theorems.imp_conj()])),
+        @simp.rewrite_tac(@list.List([@theorems.thm("IMP_CONJ")])),
       ),
       t207,
     ),
@@ -2152,19 +1858,13 @@ fn step_53() -> Unit raise {
 }
 
 ///|
-/// `IPRODUCT_POS_LE`
-pub fn iproduct_pos_le() -> @kernel.Thm {
-  thm_store.get("IPRODUCT_POS_LE")
-}
-
-///|
 /// IPRODUCT_POS_LE_NUMSEG
 fn step_54() -> Unit raise {
   let t210 = @simp.simp_tac(
     @list.List([
-      iproduct_pos_le(),
-      @iterate.finite_numseg(),
-      @iterate.in_numseg(),
+      thm_store.get("IPRODUCT_POS_LE"),
+      @iterate.thm("FINITE_NUMSEG"),
+      @iterate.thm("IN_NUMSEG"),
     ]),
   )
   thm_store.set("IPRODUCT_POS_LE_NUMSEG",
@@ -2176,28 +1876,22 @@ fn step_54() -> Unit raise {
 }
 
 ///|
-/// `IPRODUCT_POS_LE_NUMSEG`
-pub fn iproduct_pos_le_numseg() -> @kernel.Thm {
-  thm_store.get("IPRODUCT_POS_LE_NUMSEG")
-}
-
-///|
 /// IPRODUCT_POS_LT
 fn step_55() -> Unit raise {
   let t212 = @simp.simp_tac(
     @list.List([
-      @iterate.iproduct_clauses(),
-      @int.int_lt_01(),
-      @sets.in_insert(),
-      @int.int_lt_mul(),
+      @iterate.thm("IPRODUCT_CLAUSES"),
+      @int.thm("INT_LT_01"),
+      @sets.thm("IN_INSERT"),
+      @int.thm("INT_LT_MUL"),
     ]),
   )
-  let t211 = @tactics.match_mp_tac(@sets.finite_induct_strong())
+  let t211 = @tactics.match_mp_tac(@sets.thm("FINITE_INDUCT_STRONG"))
   let t213 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.gen_tac,
-        @simp.rewrite_tac(@list.List([@theorems.imp_conj()])),
+        @simp.rewrite_tac(@list.List([@theorems.thm("IMP_CONJ")])),
       ),
       t211,
     ),
@@ -2212,19 +1906,13 @@ fn step_55() -> Unit raise {
 }
 
 ///|
-/// `IPRODUCT_POS_LT`
-pub fn iproduct_pos_lt() -> @kernel.Thm {
-  thm_store.get("IPRODUCT_POS_LT")
-}
-
-///|
 /// IPRODUCT_POS_LT_NUMSEG
 fn step_56() -> Unit raise {
   let t214 = @simp.simp_tac(
     @list.List([
-      iproduct_pos_lt(),
-      @iterate.finite_numseg(),
-      @iterate.in_numseg(),
+      thm_store.get("IPRODUCT_POS_LT"),
+      @iterate.thm("FINITE_NUMSEG"),
+      @iterate.thm("IN_NUMSEG"),
     ]),
   )
   thm_store.set("IPRODUCT_POS_LT_NUMSEG",
@@ -2236,22 +1924,16 @@ fn step_56() -> Unit raise {
 }
 
 ///|
-/// `IPRODUCT_POS_LT_NUMSEG`
-pub fn iproduct_pos_lt_numseg() -> @kernel.Thm {
-  thm_store.get("IPRODUCT_POS_LT_NUMSEG")
-}
-
-///|
 /// IPRODUCT_OFFSET
 fn step_57() -> Unit raise {
-  let t215 = @simp.rewrite_tac(@list.List([@trivia.o_def()]))
+  let t215 = @simp.rewrite_tac(@list.List([@trivia.thm("o_DEF")]))
   let t216 = @tactics.then_tac(
     @simp.simp_tac(
       @list.List([
-        @iterate.numseg_offset_image(),
-        iproduct_image(),
-        @arith.eq_add_rcancel(),
-        @iterate.finite_numseg(),
+        @iterate.thm("NUMSEG_OFFSET_IMAGE"),
+        thm_store.get("IPRODUCT_IMAGE"),
+        @arith.thm("EQ_ADD_RCANCEL"),
+        @iterate.thm("FINITE_NUMSEG"),
       ]),
     ),
     t215,
@@ -2265,20 +1947,14 @@ fn step_57() -> Unit raise {
 }
 
 ///|
-/// `IPRODUCT_OFFSET`
-pub fn iproduct_offset() -> @kernel.Thm {
-  thm_store.get("IPRODUCT_OFFSET")
-}
-
-///|
 /// IPRODUCT_SING
 fn step_58() -> Unit raise {
   let t217 = @simp.simp_tac(
     @list.List([
-      @iterate.iproduct_clauses(),
-      @sets.finite_rules(),
-      @sets.not_in_empty(),
-      @int.int_mul_rid(),
+      @iterate.thm("IPRODUCT_CLAUSES"),
+      @sets.thm("FINITE_RULES"),
+      @sets.thm("NOT_IN_EMPTY"),
+      @int.thm("INT_MUL_RID"),
     ]),
   )
   thm_store.set("IPRODUCT_SING",
@@ -2287,26 +1963,14 @@ fn step_58() -> Unit raise {
 }
 
 ///|
-/// `IPRODUCT_SING`
-pub fn iproduct_sing() -> @kernel.Thm {
-  thm_store.get("IPRODUCT_SING")
-}
-
-///|
 /// IPRODUCT_SING_NUMSEG
 fn step_59() -> Unit raise {
   let t218 = @simp.rewrite_tac(
-    @list.List([@iterate.numseg_sing(), iproduct_sing()]),
+    @list.List([@iterate.thm("NUMSEG_SING"), thm_store.get("IPRODUCT_SING")]),
   )
   thm_store.set("IPRODUCT_SING_NUMSEG",
     @tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Int, ∀ n : Num, iproduct(op_dot_dot(n, n), f) == f(n)"), t218),
   )
-}
-
-///|
-/// `IPRODUCT_SING_NUMSEG`
-pub fn iproduct_sing_numseg() -> @kernel.Thm {
-  thm_store.get("IPRODUCT_SING_NUMSEG")
 }
 
 ///|
@@ -2315,15 +1979,15 @@ fn step_60() -> Unit raise {
   let t221 = @simp.rewrite_tac(
     @list.List([
       @int.arith_rule(@term_syntax.parse_term("!(SUC((n : Num)) <= n)")),
-      @int.int_mul_ac(),
+      @int.thm("INT_MUL_AC"),
     ]),
   )
   let t220 = @simp.asm_simp_tac(
     @list.List([
-      iproduct_sing(),
-      @iterate.iproduct_clauses(),
-      @iterate.finite_numseg(),
-      @iterate.in_numseg(),
+      thm_store.get("IPRODUCT_SING"),
+      @iterate.thm("IPRODUCT_CLAUSES"),
+      @iterate.thm("FINITE_NUMSEG"),
+      @iterate.thm("IN_NUMSEG"),
     ]),
   )
   let t219 = @tactics.repeat_tac(@tactics.strip_tac)
@@ -2331,7 +1995,7 @@ fn step_60() -> Unit raise {
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.then_tac(
-          @simp.rewrite_tac(@list.List([@iterate.numseg_clauses()])),
+          @simp.rewrite_tac(@list.List([@iterate.thm("NUMSEG_CLAUSES")])),
           t219,
         ),
         @class.cond_cases_tac,
@@ -2349,19 +2013,13 @@ fn step_60() -> Unit raise {
 }
 
 ///|
-/// `IPRODUCT_CLAUSES_NUMSEG`
-pub fn iproduct_clauses_numseg() -> @kernel.Thm {
-  thm_store.get("IPRODUCT_CLAUSES_NUMSEG")
-}
-
-///|
 /// IPRODUCT_EQ
 fn step_61() -> Unit raise {
-  let t224 = @simp.rewrite_tac(@list.List([@iterate.monoidal_int_mul()]))
-  let t223 = @tactics.match_mp_tac(@iterate.iterate_eq())
+  let t224 = @simp.rewrite_tac(@list.List([@iterate.thm("MONOIDAL_INT_MUL")]))
+  let t223 = @tactics.match_mp_tac(@iterate.thm("ITERATE_EQ"))
   let t225 = @tactics.then_tac(
     @tactics.then_tac(
-      @simp.rewrite_tac(@list.List([@iterate.iproduct()])),
+      @simp.rewrite_tac(@list.List([@iterate.thm("iproduct")])),
       t223,
     ),
     t224,
@@ -2375,16 +2033,10 @@ fn step_61() -> Unit raise {
 }
 
 ///|
-/// `IPRODUCT_EQ`
-pub fn iproduct_eq() -> @kernel.Thm {
-  thm_store.get("IPRODUCT_EQ")
-}
-
-///|
 /// IPRODUCT_EQ_NUMSEG
 fn step_62() -> Unit raise {
   let t226 = @meson.meson_tac(
-    @list.List([iproduct_eq(), @iterate.finite_numseg(), @iterate.in_numseg()]),
+    @list.List([thm_store.get("IPRODUCT_EQ"), @iterate.thm("FINITE_NUMSEG"), @iterate.thm("IN_NUMSEG")]),
   )
   thm_store.set("IPRODUCT_EQ_NUMSEG",
     @tactics.prove(
@@ -2395,30 +2047,24 @@ fn step_62() -> Unit raise {
 }
 
 ///|
-/// `IPRODUCT_EQ_NUMSEG`
-pub fn iproduct_eq_numseg() -> @kernel.Thm {
-  thm_store.get("IPRODUCT_EQ_NUMSEG")
-}
-
-///|
 /// IPRODUCT_EQ_0
 fn step_63() -> Unit raise {
   let t228 = @meson.meson_tac(@list.List([]))
   let t227 = @simp.simp_tac(
     @list.List([
-      @iterate.iproduct_clauses(),
-      @int.int_entire(),
-      @sets.in_insert(),
-      @int.int_of_num_eq(),
-      @calc_num.arith(),
-      @sets.not_in_empty(),
+      @iterate.thm("IPRODUCT_CLAUSES"),
+      @int.thm("INT_ENTIRE"),
+      @sets.thm("IN_INSERT"),
+      @int.thm("INT_OF_NUM_EQ"),
+      @calc_num.thm("ARITH"),
+      @sets.thm("NOT_IN_EMPTY"),
     ]),
   )
   let t229 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.gen_tac,
-        @tactics.match_mp_tac(@sets.finite_induct_strong()),
+        @tactics.match_mp_tac(@sets.thm("FINITE_INDUCT_STRONG")),
       ),
       t227,
     ),
@@ -2433,20 +2079,14 @@ fn step_63() -> Unit raise {
 }
 
 ///|
-/// `IPRODUCT_EQ_0`
-pub fn iproduct_eq_0() -> @kernel.Thm {
-  thm_store.get("IPRODUCT_EQ_0")
-}
-
-///|
 /// IPRODUCT_EQ_0_NUMSEG
 fn step_64() -> Unit raise {
   let t230 = @simp.simp_tac(
     @list.List([
-      iproduct_eq_0(),
-      @iterate.finite_numseg(),
-      @iterate.in_numseg(),
-      @equal.gsym(@theorems.conj_assoc()),
+      thm_store.get("IPRODUCT_EQ_0"),
+      @iterate.thm("FINITE_NUMSEG"),
+      @iterate.thm("IN_NUMSEG"),
+      @equal.gsym(@theorems.thm("CONJ_ASSOC")),
     ]),
   )
   thm_store.set("IPRODUCT_EQ_0_NUMSEG",
@@ -2458,16 +2098,10 @@ fn step_64() -> Unit raise {
 }
 
 ///|
-/// `IPRODUCT_EQ_0_NUMSEG`
-pub fn iproduct_eq_0_numseg() -> @kernel.Thm {
-  thm_store.get("IPRODUCT_EQ_0_NUMSEG")
-}
-
-///|
 /// IPRODUCT_RESTRICT
 fn step_65() -> Unit raise {
   let t232 = @simp.asm_simp_tac(@list.List([]))
-  let t231 = @tactics.match_mp_tac(iproduct_eq())
+  let t231 = @tactics.match_mp_tac(thm_store.get("IPRODUCT_EQ"))
   let t233 = @tactics.then_tac(
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t231),
     t232,
@@ -2481,22 +2115,16 @@ fn step_65() -> Unit raise {
 }
 
 ///|
-/// `IPRODUCT_RESTRICT`
-pub fn iproduct_restrict() -> @kernel.Thm {
-  thm_store.get("IPRODUCT_RESTRICT")
-}
-
-///|
 /// IPRODUCT_RESTRICT_SET
 fn step_66() -> Unit raise {
-  let t235 = @simp.rewrite_tac(@list.List([@iterate.monoidal_int_mul()]))
-  let t234 = @tactics.match_mp_tac(@iterate.iterate_restrict_set())
+  let t235 = @simp.rewrite_tac(@list.List([@iterate.thm("MONOIDAL_INT_MUL")]))
+  let t234 = @tactics.match_mp_tac(@iterate.thm("ITERATE_RESTRICT_SET"))
   let t236 = @tactics.then_tac(
     @tactics.then_tac(
       @simp.rewrite_tac(
         @list.List([
-          @iterate.iproduct(),
-          @equal.gsym(@iterate.neutral_int_mul()),
+          @iterate.thm("iproduct"),
+          @equal.gsym(@iterate.thm("NEUTRAL_INT_MUL")),
         ]),
       ),
       t234,
@@ -2512,32 +2140,26 @@ fn step_66() -> Unit raise {
 }
 
 ///|
-/// `IPRODUCT_RESTRICT_SET`
-pub fn iproduct_restrict_set() -> @kernel.Thm {
-  thm_store.get("IPRODUCT_RESTRICT_SET")
-}
-
-///|
 /// IPRODUCT_LE
 fn step_67() -> Unit raise {
   let t239 = @meson.meson_tac(
-    @list.List([@int.int_le_mul2(), iproduct_pos_le()]),
+    @list.List([@int.thm("INT_LE_MUL2"), thm_store.get("IPRODUCT_POS_LE")]),
   )
   let t238 = @simp.simp_tac(
     @list.List([
-      @sets.in_insert(),
-      @iterate.iproduct_clauses(),
-      @sets.not_in_empty(),
-      @int.int_le_refl(),
+      @sets.thm("IN_INSERT"),
+      @iterate.thm("IPRODUCT_CLAUSES"),
+      @sets.thm("NOT_IN_EMPTY"),
+      @int.thm("INT_LE_REFL"),
     ]),
   )
-  let t237 = @tactics.match_mp_tac(@sets.finite_induct_strong())
+  let t237 = @tactics.match_mp_tac(@sets.thm("FINITE_INDUCT_STRONG"))
   let t240 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.then_tac(
           @tactics.gen_tac,
-          @simp.rewrite_tac(@list.List([@theorems.imp_conj()])),
+          @simp.rewrite_tac(@list.List([@theorems.thm("IMP_CONJ")])),
         ),
         t237,
       ),
@@ -2554,16 +2176,10 @@ fn step_67() -> Unit raise {
 }
 
 ///|
-/// `IPRODUCT_LE`
-pub fn iproduct_le() -> @kernel.Thm {
-  thm_store.get("IPRODUCT_LE")
-}
-
-///|
 /// IPRODUCT_LE_NUMSEG
 fn step_68() -> Unit raise {
   let t241 = @simp.simp_tac(
-    @list.List([iproduct_le(), @iterate.finite_numseg(), @iterate.in_numseg()]),
+    @list.List([thm_store.get("IPRODUCT_LE"), @iterate.thm("FINITE_NUMSEG"), @iterate.thm("IN_NUMSEG")]),
   )
   thm_store.set("IPRODUCT_LE_NUMSEG",
     @tactics.prove(
@@ -2574,20 +2190,14 @@ fn step_68() -> Unit raise {
 }
 
 ///|
-/// `IPRODUCT_LE_NUMSEG`
-pub fn iproduct_le_numseg() -> @kernel.Thm {
-  thm_store.get("IPRODUCT_LE_NUMSEG")
-}
-
-///|
 /// IPRODUCT_EQ_1
 fn step_69() -> Unit raise {
   let t242 = @simp.simp_tac(
-    @list.List([@iterate.iterate_eq_neutral(), @iterate.monoidal_int_mul()]),
+    @list.List([@iterate.thm("ITERATE_EQ_NEUTRAL"), @iterate.thm("MONOIDAL_INT_MUL")]),
   )
   let t243 = @tactics.then_tac(
     @simp.rewrite_tac(
-      @list.List([@iterate.iproduct(), @equal.gsym(@iterate.neutral_int_mul())]),
+      @list.List([@iterate.thm("iproduct"), @equal.gsym(@iterate.thm("NEUTRAL_INT_MUL"))]),
     ),
     t242,
   )
@@ -2600,15 +2210,9 @@ fn step_69() -> Unit raise {
 }
 
 ///|
-/// `IPRODUCT_EQ_1`
-pub fn iproduct_eq_1() -> @kernel.Thm {
-  thm_store.get("IPRODUCT_EQ_1")
-}
-
-///|
 /// IPRODUCT_EQ_1_NUMSEG
 fn step_70() -> Unit raise {
-  let t244 = @simp.simp_tac(@list.List([iproduct_eq_1(), @iterate.in_numseg()]))
+  let t244 = @simp.simp_tac(@list.List([thm_store.get("IPRODUCT_EQ_1"), @iterate.thm("IN_NUMSEG")]))
   thm_store.set("IPRODUCT_EQ_1_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Int, ∀ m : Num, ∀ n : Num, (∀ i : Num, m <= i && i <= n → f(i) == int_of_num(1)) → iproduct(op_dot_dot(m, n), f) == int_of_num(1)"),
@@ -2618,24 +2222,18 @@ fn step_70() -> Unit raise {
 }
 
 ///|
-/// `IPRODUCT_EQ_1_NUMSEG`
-pub fn iproduct_eq_1_numseg() -> @kernel.Thm {
-  thm_store.get("IPRODUCT_EQ_1_NUMSEG")
-}
-
-///|
 /// IPRODUCT_MUL_GEN
 fn step_71() -> Unit raise {
-  let t247 = @tactics.accept_tac(@iterate.monoidal_int_mul())
-  let t246 = @tactics.match_mp_tac(@iterate.iterate_op_gen())
-  let t245 = @equal.gsym(@iterate.support())
+  let t247 = @tactics.accept_tac(@iterate.thm("MONOIDAL_INT_MUL"))
+  let t246 = @tactics.match_mp_tac(@iterate.thm("ITERATE_OP_GEN"))
+  let t245 = @equal.gsym(@iterate.thm("support"))
   let t248 = @tactics.then_tac(
     @tactics.then_tac(
       @simp.rewrite_tac(
         @list.List([
-          @equal.gsym(@iterate.neutral_int_mul()),
+          @equal.gsym(@iterate.thm("NEUTRAL_INT_MUL")),
           t245,
-          @iterate.iproduct(),
+          @iterate.thm("iproduct"),
         ]),
       ),
       t246,
@@ -2651,22 +2249,16 @@ fn step_71() -> Unit raise {
 }
 
 ///|
-/// `IPRODUCT_MUL_GEN`
-pub fn iproduct_mul_gen() -> @kernel.Thm {
-  thm_store.get("IPRODUCT_MUL_GEN")
-}
-
-///|
 /// IPRODUCT_MUL
 fn step_72() -> Unit raise {
   let t250 = @simp.simp_tac(
     @list.List([
-      @iterate.iproduct_clauses(),
-      @int.int_mul_ac(),
-      @int.int_mul_lid(),
+      @iterate.thm("IPRODUCT_CLAUSES"),
+      @int.thm("INT_MUL_AC"),
+      @int.thm("INT_MUL_LID"),
     ]),
   )
-  let t249 = @tactics.match_mp_tac(@sets.finite_induct_strong())
+  let t249 = @tactics.match_mp_tac(@sets.thm("FINITE_INDUCT_STRONG"))
   let t251 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac),
@@ -2683,16 +2275,10 @@ fn step_72() -> Unit raise {
 }
 
 ///|
-/// `IPRODUCT_MUL`
-pub fn iproduct_mul() -> @kernel.Thm {
-  thm_store.get("IPRODUCT_MUL")
-}
-
-///|
 /// IPRODUCT_MUL_NUMSEG
 fn step_73() -> Unit raise {
   let t252 = @simp.simp_tac(
-    @list.List([iproduct_mul(), @iterate.finite_numseg()]),
+    @list.List([thm_store.get("IPRODUCT_MUL"), @iterate.thm("FINITE_NUMSEG")]),
   )
   thm_store.set("IPRODUCT_MUL_NUMSEG",
     @tactics.prove(
@@ -2703,25 +2289,19 @@ fn step_73() -> Unit raise {
 }
 
 ///|
-/// `IPRODUCT_MUL_NUMSEG`
-pub fn iproduct_mul_numseg() -> @kernel.Thm {
-  thm_store.get("IPRODUCT_MUL_NUMSEG")
-}
-
-///|
 /// IPRODUCT_CONST
 fn step_74() -> Unit raise {
   let t253 = @simp.simp_tac(
     @list.List([
-      @iterate.iproduct_clauses(),
-      @sets.card_clauses(),
-      @int.int_pow_v1(),
+      @iterate.thm("IPRODUCT_CLAUSES"),
+      @sets.thm("CARD_CLAUSES"),
+      @int.thm("INT_POW"),
     ]),
   )
   let t254 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.gen_tac,
-      @tactics.match_mp_tac(@sets.finite_induct_strong()),
+      @tactics.match_mp_tac(@sets.thm("FINITE_INDUCT_STRONG")),
     ),
     t253,
   )
@@ -2734,19 +2314,13 @@ fn step_74() -> Unit raise {
 }
 
 ///|
-/// `IPRODUCT_CONST`
-pub fn iproduct_const() -> @kernel.Thm {
-  thm_store.get("IPRODUCT_CONST")
-}
-
-///|
 /// IPRODUCT_CONST_NUMSEG
 fn step_75() -> Unit raise {
   let t255 = @simp.simp_tac(
     @list.List([
-      iproduct_const(),
-      @iterate.card_numseg(),
-      @iterate.finite_numseg(),
+      thm_store.get("IPRODUCT_CONST"),
+      @iterate.thm("CARD_NUMSEG"),
+      @iterate.thm("FINITE_NUMSEG"),
     ]),
   )
   thm_store.set("IPRODUCT_CONST_NUMSEG",
@@ -2758,19 +2332,13 @@ fn step_75() -> Unit raise {
 }
 
 ///|
-/// `IPRODUCT_CONST_NUMSEG`
-pub fn iproduct_const_numseg() -> @kernel.Thm {
-  thm_store.get("IPRODUCT_CONST_NUMSEG")
-}
-
-///|
 /// IPRODUCT_CONST_NUMSEG_1
 fn step_76() -> Unit raise {
   let t256 = @simp.simp_tac(
     @list.List([
-      iproduct_const(),
-      @iterate.card_numseg_1(),
-      @iterate.finite_numseg(),
+      thm_store.get("IPRODUCT_CONST"),
+      @iterate.thm("CARD_NUMSEG_1"),
+      @iterate.thm("FINITE_NUMSEG"),
     ]),
   )
   thm_store.set("IPRODUCT_CONST_NUMSEG_1",
@@ -2782,20 +2350,14 @@ fn step_76() -> Unit raise {
 }
 
 ///|
-/// `IPRODUCT_CONST_NUMSEG_1`
-pub fn iproduct_const_numseg_1() -> @kernel.Thm {
-  thm_store.get("IPRODUCT_CONST_NUMSEG_1")
-}
-
-///|
 /// IPRODUCT_NEG
 fn step_77() -> Unit raise {
   let t258 = @simp.rewrite_tac(
-    @list.List([@int.int_mul_lneg(), @int.int_mul_lid()]),
+    @list.List([@int.thm("INT_MUL_LNEG"), @int.thm("INT_MUL_LID")]),
   )
-  let t257 = @equal.gsym(iproduct_mul())
+  let t257 = @equal.gsym(thm_store.get("IPRODUCT_MUL"))
   let t259 = @tactics.then_tac(
-    @simp.simp_tac(@list.List([@equal.gsym(iproduct_const()), t257])),
+    @simp.simp_tac(@list.List([@equal.gsym(thm_store.get("IPRODUCT_CONST")), t257])),
     t258,
   )
   thm_store.set("IPRODUCT_NEG",
@@ -2807,19 +2369,13 @@ fn step_77() -> Unit raise {
 }
 
 ///|
-/// `IPRODUCT_NEG`
-pub fn iproduct_neg() -> @kernel.Thm {
-  thm_store.get("IPRODUCT_NEG")
-}
-
-///|
 /// IPRODUCT_NEG_NUMSEG
 fn step_78() -> Unit raise {
   let t260 = @simp.simp_tac(
     @list.List([
-      iproduct_neg(),
-      @iterate.card_numseg(),
-      @iterate.finite_numseg(),
+      thm_store.get("IPRODUCT_NEG"),
+      @iterate.thm("CARD_NUMSEG"),
+      @iterate.thm("FINITE_NUMSEG"),
     ]),
   )
   thm_store.set("IPRODUCT_NEG_NUMSEG",
@@ -2831,16 +2387,10 @@ fn step_78() -> Unit raise {
 }
 
 ///|
-/// `IPRODUCT_NEG_NUMSEG`
-pub fn iproduct_neg_numseg() -> @kernel.Thm {
-  thm_store.get("IPRODUCT_NEG_NUMSEG")
-}
-
-///|
 /// IPRODUCT_NEG_NUMSEG_1
 fn step_79() -> Unit raise {
   let t261 = @simp.rewrite_tac(
-    @list.List([iproduct_neg_numseg(), @arith.add_sub()]),
+    @list.List([thm_store.get("IPRODUCT_NEG_NUMSEG"), @arith.thm("ADD_SUB")]),
   )
   thm_store.set("IPRODUCT_NEG_NUMSEG_1",
     @tactics.prove(
@@ -2851,31 +2401,19 @@ fn step_79() -> Unit raise {
 }
 
 ///|
-/// `IPRODUCT_NEG_NUMSEG_1`
-pub fn iproduct_neg_numseg_1() -> @kernel.Thm {
-  thm_store.get("IPRODUCT_NEG_NUMSEG_1")
-}
-
-///|
 /// IPRODUCT_ONE
 fn step_80() -> Unit raise {
-  let t262 = @simp.simp_tac(@list.List([iproduct_eq_1()]))
+  let t262 = @simp.simp_tac(@list.List([thm_store.get("IPRODUCT_EQ_1")]))
   thm_store.set("IPRODUCT_ONE",
     @tactics.prove(@term_syntax.parse_term("∀ s : (_) -> Bool, iproduct(s, (n : _) => int_of_num(1)) == int_of_num(1)"), t262),
   )
 }
 
 ///|
-/// `IPRODUCT_ONE`
-pub fn iproduct_one() -> @kernel.Thm {
-  thm_store.get("IPRODUCT_ONE")
-}
-
-///|
 /// IPRODUCT_LE_1
 fn step_81() -> Unit raise {
-  let t271 = @simp.asm_simp_tac(@list.List([iproduct_pos_le()]))
-  let t270 = @tactics.match_mp_tac(@int.int_le_mul2())
+  let t271 = @simp.asm_simp_tac(@list.List([thm_store.get("IPRODUCT_POS_LE")]))
+  let t270 = @tactics.match_mp_tac(@int.thm("INT_LE_MUL2"))
   let t269 = @simp.gen_rewrite_tac(
     fn(
       x266 : (@kernel.Term) -> @kernel.Thm raise,
@@ -2883,17 +2421,17 @@ fn step_81() -> Unit raise {
       let s267 = @equal.rand_conv(x266)
       fn(x268 : @kernel.Term) -> @kernel.Thm raise { s267(x268) }
     },
-    @list.List([@equal.gsym(@int.int_mul_lid())]),
+    @list.List([@equal.gsym(@int.thm("INT_MUL_LID"))]),
   )
   let t265 = @tactics.repeat_tac(@tactics.strip_tac)
   let t264 = @simp.simp_tac(
     @list.List([
-      @iterate.iproduct_clauses(),
-      @int.int_le_refl(),
-      @sets.in_insert(),
+      @iterate.thm("IPRODUCT_CLAUSES"),
+      @int.thm("INT_LE_REFL"),
+      @sets.thm("IN_INSERT"),
     ]),
   )
-  let t263 = @tactics.match_mp_tac(@sets.finite_induct_strong())
+  let t263 = @tactics.match_mp_tac(@sets.thm("FINITE_INDUCT_STRONG"))
   let t272 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -2902,7 +2440,7 @@ fn step_81() -> Unit raise {
             @tactics.then_tac(
               @tactics.then_tac(
                 @tactics.gen_tac,
-                @simp.rewrite_tac(@list.List([@theorems.imp_conj()])),
+                @simp.rewrite_tac(@list.List([@theorems.thm("IMP_CONJ")])),
               ),
               t263,
             ),
@@ -2925,25 +2463,19 @@ fn step_81() -> Unit raise {
 }
 
 ///|
-/// `IPRODUCT_LE_1`
-pub fn iproduct_le_1() -> @kernel.Thm {
-  thm_store.get("IPRODUCT_LE_1")
-}
-
-///|
 /// IPRODUCT_ABS
 fn step_82() -> Unit raise {
   let t273 = @simp.simp_tac(
     @list.List([
-      @iterate.iproduct_clauses(),
-      @int.int_abs_mul(),
-      @int.int_abs_num(),
+      @iterate.thm("IPRODUCT_CLAUSES"),
+      @int.thm("INT_ABS_MUL"),
+      @int.thm("INT_ABS_NUM"),
     ]),
   )
   let t274 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.gen_tac,
-      @tactics.match_mp_tac(@sets.finite_induct_strong()),
+      @tactics.match_mp_tac(@sets.thm("FINITE_INDUCT_STRONG")),
     ),
     t273,
   )
@@ -2956,16 +2488,10 @@ fn step_82() -> Unit raise {
 }
 
 ///|
-/// `IPRODUCT_ABS`
-pub fn iproduct_abs() -> @kernel.Thm {
-  thm_store.get("IPRODUCT_ABS")
-}
-
-///|
 /// IPRODUCT_CLOSED
 fn step_83() -> Unit raise {
   let t283 = @simp.asm_simp_tac(
-    @list.List([@iterate.neutral_int_mul(), @equal.gsym(@iterate.iproduct())]),
+    @list.List([@iterate.thm("NEUTRAL_INT_MUL"), @equal.gsym(@iterate.thm("iproduct"))]),
   )
   let t279 = @term_syntax.parse_term("(P : (Int) -> Bool)")
   let t282 = @tactics.disch_then(fn(
@@ -3037,7 +2563,7 @@ fn step_83() -> Unit raise {
     })(((x280 : @kernel.Thm) => @bool.spec(t279, x280))(x281))
   })
   let t275 = @tactics.mp_tac(
-    @drule.match_mp(@iterate.iterate_closed())(@iterate.monoidal_int_mul()),
+    @drule.match_mp(@iterate.thm("ITERATE_CLOSED"))(@iterate.thm("MONOIDAL_INT_MUL")),
   )
   let t284 = @tactics.then_tac(
     @tactics.then_tac(
@@ -3055,20 +2581,14 @@ fn step_83() -> Unit raise {
 }
 
 ///|
-/// `IPRODUCT_CLOSED`
-pub fn iproduct_closed() -> @kernel.Thm {
-  thm_store.get("IPRODUCT_CLOSED")
-}
-
-///|
 /// IPRODUCT_RELATED
 fn step_84() -> Unit raise {
   let t289 = @meson.asm_meson_tac(@list.List([]))
   let t288 = @simp.asm_rewrite_tac(
-    @list.List([@equal.gsym(@iterate.iproduct()), @iterate.neutral_int_mul()]),
+    @list.List([@equal.gsym(@iterate.thm("iproduct")), @iterate.thm("NEUTRAL_INT_MUL")]),
   )
-  let t286 = @drule.match_mp(@iterate.iterate_related())(
-    @iterate.monoidal_int_mul(),
+  let t286 = @drule.match_mp(@iterate.thm("ITERATE_RELATED"))(
+    @iterate.thm("MONOIDAL_INT_MUL"),
   )
   let t287 = @tactics.mp_tac(
     @bool.ispec(@term_syntax.parse_term("(R : (Int, Int) -> Bool)"), t286),
@@ -3081,8 +2601,8 @@ fn step_84() -> Unit raise {
           @tactics.then_tac(
             @simp.rewrite_tac(
               @list.List([
-                @theorems.imp_conj(),
-                @theorems.right_forall_imp_thm(),
+                @theorems.thm("IMP_CONJ"),
+                @theorems.thm("RIGHT_FORALL_IMP_THM"),
               ]),
             ),
             @tactics.gen_tac,
@@ -3104,16 +2624,10 @@ fn step_84() -> Unit raise {
 }
 
 ///|
-/// `IPRODUCT_RELATED`
-pub fn iproduct_related() -> @kernel.Thm {
-  thm_store.get("IPRODUCT_RELATED")
-}
-
-///|
 /// IPRODUCT_CLOSED_NONEMPTY
 fn step_85() -> Unit raise {
   let t299 = @simp.asm_simp_tac(
-    @list.List([@iterate.neutral_int_mul(), @equal.gsym(@iterate.iproduct())]),
+    @list.List([@iterate.thm("NEUTRAL_INT_MUL"), @equal.gsym(@iterate.thm("iproduct"))]),
   )
   let t295 = @term_syntax.parse_term("(P : (Int) -> Bool)")
   let t298 = @tactics.disch_then(fn(
@@ -3185,8 +2699,8 @@ fn step_85() -> Unit raise {
     })(((x296 : @kernel.Thm) => @bool.spec(t295, x296))(x297))
   })
   let t291 = @tactics.mp_tac(
-    @drule.match_mp(@iterate.iterate_closed_nonempty())(
-      @iterate.monoidal_int_mul(),
+    @drule.match_mp(@iterate.thm("ITERATE_CLOSED_NONEMPTY"))(
+      @iterate.thm("MONOIDAL_INT_MUL"),
     ),
   )
   let t300 = @tactics.then_tac(
@@ -3205,20 +2719,14 @@ fn step_85() -> Unit raise {
 }
 
 ///|
-/// `IPRODUCT_CLOSED_NONEMPTY`
-pub fn iproduct_closed_nonempty() -> @kernel.Thm {
-  thm_store.get("IPRODUCT_CLOSED_NONEMPTY")
-}
-
-///|
 /// IPRODUCT_RELATED_NONEMPTY
 fn step_86() -> Unit raise {
   let t305 = @meson.asm_meson_tac(@list.List([]))
   let t304 = @simp.asm_rewrite_tac(
-    @list.List([@equal.gsym(@iterate.iproduct()), @iterate.neutral_int_mul()]),
+    @list.List([@equal.gsym(@iterate.thm("iproduct")), @iterate.thm("NEUTRAL_INT_MUL")]),
   )
-  let t302 = @drule.match_mp(@iterate.iterate_related_nonempty())(
-    @iterate.monoidal_int_mul(),
+  let t302 = @drule.match_mp(@iterate.thm("ITERATE_RELATED_NONEMPTY"))(
+    @iterate.thm("MONOIDAL_INT_MUL"),
   )
   let t303 = @tactics.mp_tac(
     @bool.ispec(@term_syntax.parse_term("(R : (Int, Int) -> Bool)"), t302),
@@ -3231,8 +2739,8 @@ fn step_86() -> Unit raise {
           @tactics.then_tac(
             @simp.rewrite_tac(
               @list.List([
-                @theorems.imp_conj(),
-                @theorems.right_forall_imp_thm(),
+                @theorems.thm("IMP_CONJ"),
+                @theorems.thm("RIGHT_FORALL_IMP_THM"),
               ]),
             ),
             @tactics.gen_tac,
@@ -3254,21 +2762,15 @@ fn step_86() -> Unit raise {
 }
 
 ///|
-/// `IPRODUCT_RELATED_NONEMPTY`
-pub fn iproduct_related_nonempty() -> @kernel.Thm {
-  thm_store.get("IPRODUCT_RELATED_NONEMPTY")
-}
-
-///|
 /// IPRODUCT_CLAUSES_LEFT
 fn step_87() -> Unit raise {
   let t307 = @tactics.then_tac(
     @simp.simp_tac(
       @list.List([
-        @equal.gsym(@iterate.numseg_lrec()),
-        @iterate.iproduct_clauses(),
-        @iterate.finite_numseg(),
-        @iterate.in_numseg(),
+        @equal.gsym(@iterate.thm("NUMSEG_LREC")),
+        @iterate.thm("IPRODUCT_CLAUSES"),
+        @iterate.thm("FINITE_NUMSEG"),
+        @iterate.thm("IN_NUMSEG"),
       ]),
     ),
     @int.arith_tac,
@@ -3282,16 +2784,10 @@ fn step_87() -> Unit raise {
 }
 
 ///|
-/// `IPRODUCT_CLAUSES_LEFT`
-pub fn iproduct_clauses_left() -> @kernel.Thm {
-  thm_store.get("IPRODUCT_CLAUSES_LEFT")
-}
-
-///|
 /// IPRODUCT_CLAUSES_RIGHT
 fn step_88() -> Unit raise {
   let t308 = @simp.simp_tac(
-    @list.List([@arith.lt_refl(), iproduct_clauses_numseg(), @arith.suc_sub1()]),
+    @list.List([@arith.thm("LT_REFL"), thm_store.get("IPRODUCT_CLAUSES_NUMSEG"), @arith.thm("SUC_SUB1")]),
   )
   let t309 = @tactics.then_tac(
     @tactics.then_tac(
@@ -3309,25 +2805,19 @@ fn step_88() -> Unit raise {
 }
 
 ///|
-/// `IPRODUCT_CLAUSES_RIGHT`
-pub fn iproduct_clauses_right() -> @kernel.Thm {
-  thm_store.get("IPRODUCT_CLAUSES_RIGHT")
-}
-
-///|
 /// INT_OF_NUM_NPRODUCT
 fn step_89() -> Unit raise {
   let t310 = @simp.simp_tac(
     @list.List([
-      @iterate.iproduct_clauses(),
-      @iterate.nproduct_clauses(),
-      @equal.gsym(@int.int_of_num_mul()),
+      @iterate.thm("IPRODUCT_CLAUSES"),
+      @iterate.thm("NPRODUCT_CLAUSES"),
+      @equal.gsym(@int.thm("INT_OF_NUM_MUL")),
     ]),
   )
   let t311 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.gen_tac,
-      @tactics.match_mp_tac(@sets.finite_induct_strong()),
+      @tactics.match_mp_tac(@sets.thm("FINITE_INDUCT_STRONG")),
     ),
     t310,
   )
@@ -3340,20 +2830,14 @@ fn step_89() -> Unit raise {
 }
 
 ///|
-/// `INT_OF_NUM_NPRODUCT`
-pub fn int_of_num_nproduct() -> @kernel.Thm {
-  thm_store.get("INT_OF_NUM_NPRODUCT")
-}
-
-///|
 /// IPRODUCT_SUPERSET
 fn step_90() -> Unit raise {
   let t312 = @simp.simp_tac(
     @list.List([
-      @iterate.iproduct(),
-      @equal.gsym(@iterate.neutral_int_mul()),
-      @iterate.iterate_superset(),
-      @iterate.monoidal_int_mul(),
+      @iterate.thm("iproduct"),
+      @equal.gsym(@iterate.thm("NEUTRAL_INT_MUL")),
+      @iterate.thm("ITERATE_SUPERSET"),
+      @iterate.thm("MONOIDAL_INT_MUL"),
     ]),
   )
   thm_store.set("IPRODUCT_SUPERSET",
@@ -3365,19 +2849,13 @@ fn step_90() -> Unit raise {
 }
 
 ///|
-/// `IPRODUCT_SUPERSET`
-pub fn iproduct_superset() -> @kernel.Thm {
-  thm_store.get("IPRODUCT_SUPERSET")
-}
-
-///|
 /// IPRODUCT_UNIV
 fn step_91() -> Unit raise {
-  let t314 = @simp.rewrite_tac(@list.List([@iterate.monoidal_int_mul()]))
-  let t313 = @tactics.match_mp_tac(@iterate.iterate_univ())
+  let t314 = @simp.rewrite_tac(@list.List([@iterate.thm("MONOIDAL_INT_MUL")]))
+  let t313 = @tactics.match_mp_tac(@iterate.thm("ITERATE_UNIV"))
   let t315 = @tactics.then_tac(
     @tactics.then_tac(
-      @simp.rewrite_tac(@list.List([@iterate.iproduct()])),
+      @simp.rewrite_tac(@list.List([@iterate.thm("iproduct")])),
       t313,
     ),
     t314,
@@ -3391,20 +2869,14 @@ fn step_91() -> Unit raise {
 }
 
 ///|
-/// `IPRODUCT_UNIV`
-pub fn iproduct_univ() -> @kernel.Thm {
-  thm_store.get("IPRODUCT_UNIV")
-}
-
-///|
 /// IPRODUCT_PAIR
 fn step_92() -> Unit raise {
   let t316 = @simp.rewrite_tac(
-    @list.List([@iterate.iproduct(), @iterate.neutral_int_mul()]),
+    @list.List([@iterate.thm("iproduct"), @iterate.thm("NEUTRAL_INT_MUL")]),
   )
   let t317 = @tactics.then_tac(
     @tactics.mp_tac(
-      @drule.match_mp(@iterate.iterate_pair())(@iterate.monoidal_int_mul()),
+      @drule.match_mp(@iterate.thm("ITERATE_PAIR"))(@iterate.thm("MONOIDAL_INT_MUL")),
     ),
     t316,
   )
@@ -3417,15 +2889,9 @@ fn step_92() -> Unit raise {
 }
 
 ///|
-/// `IPRODUCT_PAIR`
-pub fn iproduct_pair() -> @kernel.Thm {
-  thm_store.get("IPRODUCT_PAIR")
-}
-
-///|
 /// IPRODUCT_REFLECT
 fn step_93() -> Unit raise {
-  let t323 = @simp.rewrite_tac(@list.List([@iterate.neutral_int_mul()]))
+  let t323 = @simp.rewrite_tac(@list.List([@iterate.thm("NEUTRAL_INT_MUL")]))
   let t322 = @simp.gen_rewrite_tac(
     fn(
       x319 : (@kernel.Term) -> @kernel.Thm raise,
@@ -3434,10 +2900,10 @@ fn step_93() -> Unit raise {
       fn(x321 : @kernel.Term) -> @kernel.Thm raise { s320(x321) }
     },
     @list.List([
-      @drule.match_mp(@iterate.iterate_reflect())(@iterate.monoidal_int_mul()),
+      @drule.match_mp(@iterate.thm("ITERATE_REFLECT"))(@iterate.thm("MONOIDAL_INT_MUL")),
     ]),
   )
-  let t318 = @simp.rewrite_tac(@list.List([@iterate.iproduct()]))
+  let t318 = @simp.rewrite_tac(@list.List([@iterate.thm("iproduct")]))
   let t324 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t318),
@@ -3454,19 +2920,13 @@ fn step_93() -> Unit raise {
 }
 
 ///|
-/// `IPRODUCT_REFLECT`
-pub fn iproduct_reflect() -> @kernel.Thm {
-  thm_store.get("IPRODUCT_REFLECT")
-}
-
-///|
 /// IPRODUCT_DELETE
 fn step_94() -> Unit raise {
   let t325 = @simp.simp_tac(
     @list.List([
-      @iterate.iproduct(),
-      @iterate.iterate_delete(),
-      @iterate.monoidal_int_mul(),
+      @iterate.thm("iproduct"),
+      @iterate.thm("ITERATE_DELETE"),
+      @iterate.thm("MONOIDAL_INT_MUL"),
     ]),
   )
   thm_store.set("IPRODUCT_DELETE",
@@ -3478,20 +2938,14 @@ fn step_94() -> Unit raise {
 }
 
 ///|
-/// `IPRODUCT_DELETE`
-pub fn iproduct_delete() -> @kernel.Thm {
-  thm_store.get("IPRODUCT_DELETE")
-}
-
-///|
 /// IPRODUCT_DELTA
 fn step_95() -> Unit raise {
   let t326 = @simp.simp_tac(
-    @list.List([@iterate.iterate_delta(), @iterate.monoidal_int_mul()]),
+    @list.List([@iterate.thm("ITERATE_DELTA"), @iterate.thm("MONOIDAL_INT_MUL")]),
   )
   let t327 = @tactics.then_tac(
     @simp.rewrite_tac(
-      @list.List([@iterate.iproduct(), @equal.gsym(@iterate.neutral_int_mul())]),
+      @list.List([@iterate.thm("iproduct"), @equal.gsym(@iterate.thm("NEUTRAL_INT_MUL"))]),
     ),
     t326,
   )
@@ -3504,23 +2958,17 @@ fn step_95() -> Unit raise {
 }
 
 ///|
-/// `IPRODUCT_DELTA`
-pub fn iproduct_delta() -> @kernel.Thm {
-  thm_store.get("IPRODUCT_DELTA")
-}
-
-///|
 /// INT_POW_NSUM
 fn step_96() -> Unit raise {
   let t329 = @simp.simp_tac(
     @list.List([
-      @iterate.nsum_clauses(),
-      @iterate.iproduct_clauses(),
-      @int.int_pow_v1(),
-      @int.int_pow_add(),
+      @iterate.thm("NSUM_CLAUSES"),
+      @iterate.thm("IPRODUCT_CLAUSES"),
+      @int.thm("INT_POW"),
+      @int.thm("INT_POW_ADD"),
     ]),
   )
-  let t328 = @tactics.match_mp_tac(@sets.finite_induct_strong())
+  let t328 = @tactics.match_mp_tac(@sets.thm("FINITE_INDUCT_STRONG"))
   let t330 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac),
@@ -3537,18 +2985,12 @@ fn step_96() -> Unit raise {
 }
 
 ///|
-/// `INT_POW_NSUM`
-pub fn int_pow_nsum() -> @kernel.Thm {
-  thm_store.get("INT_POW_NSUM")
-}
-
-///|
 /// Library/products.ml:647
 fn step_97() -> Unit raise {
   let t332 = @simp.asm_simp_tac(
-    @list.List([@sets.in_elim_thm(), @iterate.in_numseg()]),
+    @list.List([@sets.thm("IN_ELIM_THM"), @iterate.thm("IN_NUMSEG")]),
   )
-  let t331 = @tactics.match_mp_tac(iproduct_eq())
+  let t331 = @tactics.match_mp_tac(thm_store.get("IPRODUCT_EQ"))
   let t333 = @tactics.then_tac(
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t331),
     t332,
@@ -3570,7 +3012,7 @@ fn step_98() -> Unit raise {
 /// PRODUCT_SUPPORT
 fn step_99() -> Unit raise {
   let t334 = @simp.rewrite_tac(
-    @list.List([@iterate.product(), @iterate.iterate_support()]),
+    @list.List([@iterate.thm("product"), @iterate.thm("ITERATE_SUPPORT")]),
   )
   thm_store.set("PRODUCT_SUPPORT",
     @tactics.prove(
@@ -3581,19 +3023,13 @@ fn step_99() -> Unit raise {
 }
 
 ///|
-/// `PRODUCT_SUPPORT`
-pub fn product_support() -> @kernel.Thm {
-  thm_store.get("PRODUCT_SUPPORT")
-}
-
-///|
 /// PRODUCT_UNION
 fn step_100() -> Unit raise {
   let t335 = @simp.simp_tac(
     @list.List([
-      @iterate.product(),
-      @iterate.iterate_union(),
-      @iterate.monoidal_real_mul(),
+      @iterate.thm("product"),
+      @iterate.thm("ITERATE_UNION"),
+      @iterate.thm("MONOIDAL_REAL_MUL"),
     ]),
   )
   thm_store.set("PRODUCT_UNION",
@@ -3605,22 +3041,16 @@ fn step_100() -> Unit raise {
 }
 
 ///|
-/// `PRODUCT_UNION`
-pub fn product_union() -> @kernel.Thm {
-  thm_store.get("PRODUCT_UNION")
-}
-
-///|
 /// PRODUCT_IMAGE
 fn step_101() -> Unit raise {
-  let t337 = @simp.rewrite_tac(@list.List([@iterate.monoidal_real_mul()]))
-  let t336 = @tactics.match_mp_tac(@iterate.iterate_image())
+  let t337 = @simp.rewrite_tac(@list.List([@iterate.thm("MONOIDAL_REAL_MUL")]))
+  let t336 = @tactics.match_mp_tac(@iterate.thm("ITERATE_IMAGE"))
   let t338 = @tactics.then_tac(
     @tactics.then_tac(
       @simp.rewrite_tac(
         @list.List([
-          @iterate.product(),
-          @equal.gsym(@iterate.neutral_real_mul()),
+          @iterate.thm("product"),
+          @equal.gsym(@iterate.thm("NEUTRAL_REAL_MUL")),
         ]),
       ),
       t336,
@@ -3636,18 +3066,12 @@ fn step_101() -> Unit raise {
 }
 
 ///|
-/// `PRODUCT_IMAGE`
-pub fn product_image() -> @kernel.Thm {
-  thm_store.get("PRODUCT_IMAGE")
-}
-
-///|
 /// PRODUCT_INJECTION
 fn step_102() -> Unit raise {
-  let t340 = @simp.rewrite_tac(@list.List([@iterate.monoidal_real_mul()]))
-  let t339 = @tactics.match_mp_tac(@iterate.iterate_injection())
+  let t340 = @simp.rewrite_tac(@list.List([@iterate.thm("MONOIDAL_REAL_MUL")]))
+  let t339 = @tactics.match_mp_tac(@iterate.thm("ITERATE_INJECTION"))
   let t341 = @tactics.then_tac(
-    @tactics.then_tac(@simp.rewrite_tac(@list.List([@iterate.product()])), t339),
+    @tactics.then_tac(@simp.rewrite_tac(@list.List([@iterate.thm("product")])), t339),
     t340,
   )
   thm_store.set("PRODUCT_INJECTION",
@@ -3659,20 +3083,14 @@ fn step_102() -> Unit raise {
 }
 
 ///|
-/// `PRODUCT_INJECTION`
-pub fn product_injection() -> @kernel.Thm {
-  thm_store.get("PRODUCT_INJECTION")
-}
-
-///|
 /// PRODUCT_ADD_SPLIT
 fn step_103() -> Unit raise {
   let t342 = @simp.simp_tac(
     @list.List([
-      @iterate.numseg_add_split(),
-      product_union(),
-      @iterate.disjoint_numseg(),
-      @iterate.finite_numseg(),
+      @iterate.thm("NUMSEG_ADD_SPLIT"),
+      thm_store.get("PRODUCT_UNION"),
+      @iterate.thm("DISJOINT_NUMSEG"),
+      @iterate.thm("FINITE_NUMSEG"),
       @int.arith_rule(@term_syntax.parse_term("(x : Num) < x + 1")),
     ]),
   )
@@ -3685,28 +3103,22 @@ fn step_103() -> Unit raise {
 }
 
 ///|
-/// `PRODUCT_ADD_SPLIT`
-pub fn product_add_split() -> @kernel.Thm {
-  thm_store.get("PRODUCT_ADD_SPLIT")
-}
-
-///|
 /// PRODUCT_POS_LE
 fn step_104() -> Unit raise {
   let t344 = @simp.simp_tac(
     @list.List([
-      @iterate.product_clauses(),
-      @realarith.real_pos(),
-      @sets.in_insert(),
-      @realax.real_le_mul(),
+      @iterate.thm("PRODUCT_CLAUSES"),
+      @realarith.thm("REAL_POS"),
+      @sets.thm("IN_INSERT"),
+      @realax.thm("REAL_LE_MUL"),
     ]),
   )
-  let t343 = @tactics.match_mp_tac(@sets.finite_induct_strong())
+  let t343 = @tactics.match_mp_tac(@sets.thm("FINITE_INDUCT_STRONG"))
   let t345 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.gen_tac,
-        @simp.rewrite_tac(@list.List([@theorems.imp_conj()])),
+        @simp.rewrite_tac(@list.List([@theorems.thm("IMP_CONJ")])),
       ),
       t343,
     ),
@@ -3721,19 +3133,13 @@ fn step_104() -> Unit raise {
 }
 
 ///|
-/// `PRODUCT_POS_LE`
-pub fn product_pos_le() -> @kernel.Thm {
-  thm_store.get("PRODUCT_POS_LE")
-}
-
-///|
 /// PRODUCT_POS_LE_NUMSEG
 fn step_105() -> Unit raise {
   let t346 = @simp.simp_tac(
     @list.List([
-      product_pos_le(),
-      @iterate.finite_numseg(),
-      @iterate.in_numseg(),
+      thm_store.get("PRODUCT_POS_LE"),
+      @iterate.thm("FINITE_NUMSEG"),
+      @iterate.thm("IN_NUMSEG"),
     ]),
   )
   thm_store.set("PRODUCT_POS_LE_NUMSEG",
@@ -3745,28 +3151,22 @@ fn step_105() -> Unit raise {
 }
 
 ///|
-/// `PRODUCT_POS_LE_NUMSEG`
-pub fn product_pos_le_numseg() -> @kernel.Thm {
-  thm_store.get("PRODUCT_POS_LE_NUMSEG")
-}
-
-///|
 /// PRODUCT_POS_LT
 fn step_106() -> Unit raise {
   let t348 = @simp.simp_tac(
     @list.List([
-      @iterate.product_clauses(),
-      @real.real_lt_01(),
-      @sets.in_insert(),
-      @real.real_lt_mul(),
+      @iterate.thm("PRODUCT_CLAUSES"),
+      @real.thm("REAL_LT_01"),
+      @sets.thm("IN_INSERT"),
+      @real.thm("REAL_LT_MUL"),
     ]),
   )
-  let t347 = @tactics.match_mp_tac(@sets.finite_induct_strong())
+  let t347 = @tactics.match_mp_tac(@sets.thm("FINITE_INDUCT_STRONG"))
   let t349 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.gen_tac,
-        @simp.rewrite_tac(@list.List([@theorems.imp_conj()])),
+        @simp.rewrite_tac(@list.List([@theorems.thm("IMP_CONJ")])),
       ),
       t347,
     ),
@@ -3781,19 +3181,13 @@ fn step_106() -> Unit raise {
 }
 
 ///|
-/// `PRODUCT_POS_LT`
-pub fn product_pos_lt() -> @kernel.Thm {
-  thm_store.get("PRODUCT_POS_LT")
-}
-
-///|
 /// PRODUCT_POS_LT_NUMSEG
 fn step_107() -> Unit raise {
   let t350 = @simp.simp_tac(
     @list.List([
-      product_pos_lt(),
-      @iterate.finite_numseg(),
-      @iterate.in_numseg(),
+      thm_store.get("PRODUCT_POS_LT"),
+      @iterate.thm("FINITE_NUMSEG"),
+      @iterate.thm("IN_NUMSEG"),
     ]),
   )
   thm_store.set("PRODUCT_POS_LT_NUMSEG",
@@ -3805,22 +3199,16 @@ fn step_107() -> Unit raise {
 }
 
 ///|
-/// `PRODUCT_POS_LT_NUMSEG`
-pub fn product_pos_lt_numseg() -> @kernel.Thm {
-  thm_store.get("PRODUCT_POS_LT_NUMSEG")
-}
-
-///|
 /// PRODUCT_OFFSET
 fn step_108() -> Unit raise {
-  let t351 = @simp.rewrite_tac(@list.List([@trivia.o_def()]))
+  let t351 = @simp.rewrite_tac(@list.List([@trivia.thm("o_DEF")]))
   let t352 = @tactics.then_tac(
     @simp.simp_tac(
       @list.List([
-        @iterate.numseg_offset_image(),
-        product_image(),
-        @arith.eq_add_rcancel(),
-        @iterate.finite_numseg(),
+        @iterate.thm("NUMSEG_OFFSET_IMAGE"),
+        thm_store.get("PRODUCT_IMAGE"),
+        @arith.thm("EQ_ADD_RCANCEL"),
+        @iterate.thm("FINITE_NUMSEG"),
       ]),
     ),
     t351,
@@ -3834,20 +3222,14 @@ fn step_108() -> Unit raise {
 }
 
 ///|
-/// `PRODUCT_OFFSET`
-pub fn product_offset() -> @kernel.Thm {
-  thm_store.get("PRODUCT_OFFSET")
-}
-
-///|
 /// PRODUCT_SING
 fn step_109() -> Unit raise {
   let t353 = @simp.simp_tac(
     @list.List([
-      @iterate.product_clauses(),
-      @sets.finite_rules(),
-      @sets.not_in_empty(),
-      @realarith.real_mul_rid(),
+      @iterate.thm("PRODUCT_CLAUSES"),
+      @sets.thm("FINITE_RULES"),
+      @sets.thm("NOT_IN_EMPTY"),
+      @realarith.thm("REAL_MUL_RID"),
     ]),
   )
   thm_store.set("PRODUCT_SING",
@@ -3856,26 +3238,14 @@ fn step_109() -> Unit raise {
 }
 
 ///|
-/// `PRODUCT_SING`
-pub fn product_sing() -> @kernel.Thm {
-  thm_store.get("PRODUCT_SING")
-}
-
-///|
 /// PRODUCT_SING_NUMSEG
 fn step_110() -> Unit raise {
   let t354 = @simp.rewrite_tac(
-    @list.List([@iterate.numseg_sing(), product_sing()]),
+    @list.List([@iterate.thm("NUMSEG_SING"), thm_store.get("PRODUCT_SING")]),
   )
   thm_store.set("PRODUCT_SING_NUMSEG",
     @tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Real, ∀ n : Num, product(op_dot_dot(n, n), f) == f(n)"), t354),
   )
-}
-
-///|
-/// `PRODUCT_SING_NUMSEG`
-pub fn product_sing_numseg() -> @kernel.Thm {
-  thm_store.get("PRODUCT_SING_NUMSEG")
 }
 
 ///|
@@ -3884,15 +3254,15 @@ fn step_111() -> Unit raise {
   let t357 = @simp.rewrite_tac(
     @list.List([
       @int.arith_rule(@term_syntax.parse_term("!(SUC((n : Num)) <= n)")),
-      @real.real_mul_ac(),
+      @real.thm("REAL_MUL_AC"),
     ]),
   )
   let t356 = @simp.asm_simp_tac(
     @list.List([
-      product_sing(),
-      @iterate.product_clauses(),
-      @iterate.finite_numseg(),
-      @iterate.in_numseg(),
+      thm_store.get("PRODUCT_SING"),
+      @iterate.thm("PRODUCT_CLAUSES"),
+      @iterate.thm("FINITE_NUMSEG"),
+      @iterate.thm("IN_NUMSEG"),
     ]),
   )
   let t355 = @tactics.repeat_tac(@tactics.strip_tac)
@@ -3900,7 +3270,7 @@ fn step_111() -> Unit raise {
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.then_tac(
-          @simp.rewrite_tac(@list.List([@iterate.numseg_clauses()])),
+          @simp.rewrite_tac(@list.List([@iterate.thm("NUMSEG_CLAUSES")])),
           t355,
         ),
         @class.cond_cases_tac,
@@ -3918,18 +3288,12 @@ fn step_111() -> Unit raise {
 }
 
 ///|
-/// `PRODUCT_CLAUSES_NUMSEG`
-pub fn product_clauses_numseg() -> @kernel.Thm {
-  thm_store.get("PRODUCT_CLAUSES_NUMSEG")
-}
-
-///|
 /// PRODUCT_EQ
 fn step_112() -> Unit raise {
-  let t360 = @simp.rewrite_tac(@list.List([@iterate.monoidal_real_mul()]))
-  let t359 = @tactics.match_mp_tac(@iterate.iterate_eq())
+  let t360 = @simp.rewrite_tac(@list.List([@iterate.thm("MONOIDAL_REAL_MUL")]))
+  let t359 = @tactics.match_mp_tac(@iterate.thm("ITERATE_EQ"))
   let t361 = @tactics.then_tac(
-    @tactics.then_tac(@simp.rewrite_tac(@list.List([@iterate.product()])), t359),
+    @tactics.then_tac(@simp.rewrite_tac(@list.List([@iterate.thm("product")])), t359),
     t360,
   )
   thm_store.set("PRODUCT_EQ",
@@ -3941,16 +3305,10 @@ fn step_112() -> Unit raise {
 }
 
 ///|
-/// `PRODUCT_EQ`
-pub fn product_eq() -> @kernel.Thm {
-  thm_store.get("PRODUCT_EQ")
-}
-
-///|
 /// PRODUCT_EQ_NUMSEG
 fn step_113() -> Unit raise {
   let t362 = @meson.meson_tac(
-    @list.List([product_eq(), @iterate.finite_numseg(), @iterate.in_numseg()]),
+    @list.List([thm_store.get("PRODUCT_EQ"), @iterate.thm("FINITE_NUMSEG"), @iterate.thm("IN_NUMSEG")]),
   )
   thm_store.set("PRODUCT_EQ_NUMSEG",
     @tactics.prove(
@@ -3961,30 +3319,24 @@ fn step_113() -> Unit raise {
 }
 
 ///|
-/// `PRODUCT_EQ_NUMSEG`
-pub fn product_eq_numseg() -> @kernel.Thm {
-  thm_store.get("PRODUCT_EQ_NUMSEG")
-}
-
-///|
 /// PRODUCT_EQ_0
 fn step_114() -> Unit raise {
   let t364 = @meson.meson_tac(@list.List([]))
   let t363 = @simp.simp_tac(
     @list.List([
-      @iterate.product_clauses(),
-      @realarith.real_entire(),
-      @sets.in_insert(),
-      @realax.real_of_num_eq(),
-      @calc_num.arith(),
-      @sets.not_in_empty(),
+      @iterate.thm("PRODUCT_CLAUSES"),
+      @realarith.thm("REAL_ENTIRE"),
+      @sets.thm("IN_INSERT"),
+      @realax.thm("REAL_OF_NUM_EQ"),
+      @calc_num.thm("ARITH"),
+      @sets.thm("NOT_IN_EMPTY"),
     ]),
   )
   let t365 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.gen_tac,
-        @tactics.match_mp_tac(@sets.finite_induct_strong()),
+        @tactics.match_mp_tac(@sets.thm("FINITE_INDUCT_STRONG")),
       ),
       t363,
     ),
@@ -3999,20 +3351,14 @@ fn step_114() -> Unit raise {
 }
 
 ///|
-/// `PRODUCT_EQ_0`
-pub fn product_eq_0() -> @kernel.Thm {
-  thm_store.get("PRODUCT_EQ_0")
-}
-
-///|
 /// PRODUCT_EQ_0_NUMSEG
 fn step_115() -> Unit raise {
   let t366 = @simp.simp_tac(
     @list.List([
-      product_eq_0(),
-      @iterate.finite_numseg(),
-      @iterate.in_numseg(),
-      @equal.gsym(@theorems.conj_assoc()),
+      thm_store.get("PRODUCT_EQ_0"),
+      @iterate.thm("FINITE_NUMSEG"),
+      @iterate.thm("IN_NUMSEG"),
+      @equal.gsym(@theorems.thm("CONJ_ASSOC")),
     ]),
   )
   thm_store.set("PRODUCT_EQ_0_NUMSEG",
@@ -4024,16 +3370,10 @@ fn step_115() -> Unit raise {
 }
 
 ///|
-/// `PRODUCT_EQ_0_NUMSEG`
-pub fn product_eq_0_numseg() -> @kernel.Thm {
-  thm_store.get("PRODUCT_EQ_0_NUMSEG")
-}
-
-///|
 /// PRODUCT_RESTRICT
 fn step_116() -> Unit raise {
   let t368 = @simp.asm_simp_tac(@list.List([]))
-  let t367 = @tactics.match_mp_tac(product_eq())
+  let t367 = @tactics.match_mp_tac(thm_store.get("PRODUCT_EQ"))
   let t369 = @tactics.then_tac(
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t367),
     t368,
@@ -4047,22 +3387,16 @@ fn step_116() -> Unit raise {
 }
 
 ///|
-/// `PRODUCT_RESTRICT`
-pub fn product_restrict() -> @kernel.Thm {
-  thm_store.get("PRODUCT_RESTRICT")
-}
-
-///|
 /// PRODUCT_RESTRICT_SET
 fn step_117() -> Unit raise {
-  let t371 = @simp.rewrite_tac(@list.List([@iterate.monoidal_real_mul()]))
-  let t370 = @tactics.match_mp_tac(@iterate.iterate_restrict_set())
+  let t371 = @simp.rewrite_tac(@list.List([@iterate.thm("MONOIDAL_REAL_MUL")]))
+  let t370 = @tactics.match_mp_tac(@iterate.thm("ITERATE_RESTRICT_SET"))
   let t372 = @tactics.then_tac(
     @tactics.then_tac(
       @simp.rewrite_tac(
         @list.List([
-          @iterate.product(),
-          @equal.gsym(@iterate.neutral_real_mul()),
+          @iterate.thm("product"),
+          @equal.gsym(@iterate.thm("NEUTRAL_REAL_MUL")),
         ]),
       ),
       t370,
@@ -4078,32 +3412,26 @@ fn step_117() -> Unit raise {
 }
 
 ///|
-/// `PRODUCT_RESTRICT_SET`
-pub fn product_restrict_set() -> @kernel.Thm {
-  thm_store.get("PRODUCT_RESTRICT_SET")
-}
-
-///|
 /// PRODUCT_LE
 fn step_118() -> Unit raise {
   let t375 = @meson.meson_tac(
-    @list.List([@real.real_le_mul2(), product_pos_le()]),
+    @list.List([@real.thm("REAL_LE_MUL2"), thm_store.get("PRODUCT_POS_LE")]),
   )
   let t374 = @simp.simp_tac(
     @list.List([
-      @sets.in_insert(),
-      @iterate.product_clauses(),
-      @sets.not_in_empty(),
-      @realax.real_le_refl(),
+      @sets.thm("IN_INSERT"),
+      @iterate.thm("PRODUCT_CLAUSES"),
+      @sets.thm("NOT_IN_EMPTY"),
+      @realax.thm("REAL_LE_REFL"),
     ]),
   )
-  let t373 = @tactics.match_mp_tac(@sets.finite_induct_strong())
+  let t373 = @tactics.match_mp_tac(@sets.thm("FINITE_INDUCT_STRONG"))
   let t376 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.then_tac(
           @tactics.gen_tac,
-          @simp.rewrite_tac(@list.List([@theorems.imp_conj()])),
+          @simp.rewrite_tac(@list.List([@theorems.thm("IMP_CONJ")])),
         ),
         t373,
       ),
@@ -4120,16 +3448,10 @@ fn step_118() -> Unit raise {
 }
 
 ///|
-/// `PRODUCT_LE`
-pub fn product_le() -> @kernel.Thm {
-  thm_store.get("PRODUCT_LE")
-}
-
-///|
 /// PRODUCT_LE_NUMSEG
 fn step_119() -> Unit raise {
   let t377 = @simp.simp_tac(
-    @list.List([product_le(), @iterate.finite_numseg(), @iterate.in_numseg()]),
+    @list.List([thm_store.get("PRODUCT_LE"), @iterate.thm("FINITE_NUMSEG"), @iterate.thm("IN_NUMSEG")]),
   )
   thm_store.set("PRODUCT_LE_NUMSEG",
     @tactics.prove(
@@ -4140,20 +3462,14 @@ fn step_119() -> Unit raise {
 }
 
 ///|
-/// `PRODUCT_LE_NUMSEG`
-pub fn product_le_numseg() -> @kernel.Thm {
-  thm_store.get("PRODUCT_LE_NUMSEG")
-}
-
-///|
 /// PRODUCT_EQ_1
 fn step_120() -> Unit raise {
   let t378 = @simp.simp_tac(
-    @list.List([@iterate.iterate_eq_neutral(), @iterate.monoidal_real_mul()]),
+    @list.List([@iterate.thm("ITERATE_EQ_NEUTRAL"), @iterate.thm("MONOIDAL_REAL_MUL")]),
   )
   let t379 = @tactics.then_tac(
     @simp.rewrite_tac(
-      @list.List([@iterate.product(), @equal.gsym(@iterate.neutral_real_mul())]),
+      @list.List([@iterate.thm("product"), @equal.gsym(@iterate.thm("NEUTRAL_REAL_MUL"))]),
     ),
     t378,
   )
@@ -4166,15 +3482,9 @@ fn step_120() -> Unit raise {
 }
 
 ///|
-/// `PRODUCT_EQ_1`
-pub fn product_eq_1() -> @kernel.Thm {
-  thm_store.get("PRODUCT_EQ_1")
-}
-
-///|
 /// PRODUCT_EQ_1_NUMSEG
 fn step_121() -> Unit raise {
-  let t380 = @simp.simp_tac(@list.List([product_eq_1(), @iterate.in_numseg()]))
+  let t380 = @simp.simp_tac(@list.List([thm_store.get("PRODUCT_EQ_1"), @iterate.thm("IN_NUMSEG")]))
   thm_store.set("PRODUCT_EQ_1_NUMSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Real, ∀ m : Num, ∀ n : Num, (∀ i : Num, m <= i && i <= n → f(i) == real_of_num(1)) → product(op_dot_dot(m, n), f) == real_of_num(1)"),
@@ -4184,24 +3494,18 @@ fn step_121() -> Unit raise {
 }
 
 ///|
-/// `PRODUCT_EQ_1_NUMSEG`
-pub fn product_eq_1_numseg() -> @kernel.Thm {
-  thm_store.get("PRODUCT_EQ_1_NUMSEG")
-}
-
-///|
 /// PRODUCT_MUL_GEN
 fn step_122() -> Unit raise {
-  let t383 = @tactics.accept_tac(@iterate.monoidal_real_mul())
-  let t382 = @tactics.match_mp_tac(@iterate.iterate_op_gen())
-  let t381 = @equal.gsym(@iterate.support())
+  let t383 = @tactics.accept_tac(@iterate.thm("MONOIDAL_REAL_MUL"))
+  let t382 = @tactics.match_mp_tac(@iterate.thm("ITERATE_OP_GEN"))
+  let t381 = @equal.gsym(@iterate.thm("support"))
   let t384 = @tactics.then_tac(
     @tactics.then_tac(
       @simp.rewrite_tac(
         @list.List([
-          @equal.gsym(@iterate.neutral_real_mul()),
+          @equal.gsym(@iterate.thm("NEUTRAL_REAL_MUL")),
           t381,
-          @iterate.product(),
+          @iterate.thm("product"),
         ]),
       ),
       t382,
@@ -4217,22 +3521,16 @@ fn step_122() -> Unit raise {
 }
 
 ///|
-/// `PRODUCT_MUL_GEN`
-pub fn product_mul_gen() -> @kernel.Thm {
-  thm_store.get("PRODUCT_MUL_GEN")
-}
-
-///|
 /// PRODUCT_MUL
 fn step_123() -> Unit raise {
   let t386 = @simp.simp_tac(
     @list.List([
-      @iterate.product_clauses(),
-      @real.real_mul_ac(),
-      @realax.real_mul_lid(),
+      @iterate.thm("PRODUCT_CLAUSES"),
+      @real.thm("REAL_MUL_AC"),
+      @realax.thm("REAL_MUL_LID"),
     ]),
   )
-  let t385 = @tactics.match_mp_tac(@sets.finite_induct_strong())
+  let t385 = @tactics.match_mp_tac(@sets.thm("FINITE_INDUCT_STRONG"))
   let t387 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac),
@@ -4249,16 +3547,10 @@ fn step_123() -> Unit raise {
 }
 
 ///|
-/// `PRODUCT_MUL`
-pub fn product_mul() -> @kernel.Thm {
-  thm_store.get("PRODUCT_MUL")
-}
-
-///|
 /// PRODUCT_MUL_NUMSEG
 fn step_124() -> Unit raise {
   let t388 = @simp.simp_tac(
-    @list.List([product_mul(), @iterate.finite_numseg()]),
+    @list.List([thm_store.get("PRODUCT_MUL"), @iterate.thm("FINITE_NUMSEG")]),
   )
   thm_store.set("PRODUCT_MUL_NUMSEG",
     @tactics.prove(
@@ -4269,25 +3561,19 @@ fn step_124() -> Unit raise {
 }
 
 ///|
-/// `PRODUCT_MUL_NUMSEG`
-pub fn product_mul_numseg() -> @kernel.Thm {
-  thm_store.get("PRODUCT_MUL_NUMSEG")
-}
-
-///|
 /// PRODUCT_CONST
 fn step_125() -> Unit raise {
   let t389 = @simp.simp_tac(
     @list.List([
-      @iterate.product_clauses(),
-      @sets.card_clauses(),
-      @realax.real_pow(),
+      @iterate.thm("PRODUCT_CLAUSES"),
+      @sets.thm("CARD_CLAUSES"),
+      @realax.thm("real_pow"),
     ]),
   )
   let t390 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.gen_tac,
-      @tactics.match_mp_tac(@sets.finite_induct_strong()),
+      @tactics.match_mp_tac(@sets.thm("FINITE_INDUCT_STRONG")),
     ),
     t389,
   )
@@ -4300,19 +3586,13 @@ fn step_125() -> Unit raise {
 }
 
 ///|
-/// `PRODUCT_CONST`
-pub fn product_const() -> @kernel.Thm {
-  thm_store.get("PRODUCT_CONST")
-}
-
-///|
 /// PRODUCT_CONST_NUMSEG
 fn step_126() -> Unit raise {
   let t391 = @simp.simp_tac(
     @list.List([
-      product_const(),
-      @iterate.card_numseg(),
-      @iterate.finite_numseg(),
+      thm_store.get("PRODUCT_CONST"),
+      @iterate.thm("CARD_NUMSEG"),
+      @iterate.thm("FINITE_NUMSEG"),
     ]),
   )
   thm_store.set("PRODUCT_CONST_NUMSEG",
@@ -4324,19 +3604,13 @@ fn step_126() -> Unit raise {
 }
 
 ///|
-/// `PRODUCT_CONST_NUMSEG`
-pub fn product_const_numseg() -> @kernel.Thm {
-  thm_store.get("PRODUCT_CONST_NUMSEG")
-}
-
-///|
 /// PRODUCT_CONST_NUMSEG_1
 fn step_127() -> Unit raise {
   let t392 = @simp.simp_tac(
     @list.List([
-      product_const(),
-      @iterate.card_numseg_1(),
-      @iterate.finite_numseg(),
+      thm_store.get("PRODUCT_CONST"),
+      @iterate.thm("CARD_NUMSEG_1"),
+      @iterate.thm("FINITE_NUMSEG"),
     ]),
   )
   thm_store.set("PRODUCT_CONST_NUMSEG_1",
@@ -4348,20 +3622,14 @@ fn step_127() -> Unit raise {
 }
 
 ///|
-/// `PRODUCT_CONST_NUMSEG_1`
-pub fn product_const_numseg_1() -> @kernel.Thm {
-  thm_store.get("PRODUCT_CONST_NUMSEG_1")
-}
-
-///|
 /// PRODUCT_NEG
 fn step_128() -> Unit raise {
   let t394 = @simp.rewrite_tac(
-    @list.List([@calc_int.real_mul_lneg(), @realax.real_mul_lid()]),
+    @list.List([@calc_int.thm("REAL_MUL_LNEG"), @realax.thm("REAL_MUL_LID")]),
   )
-  let t393 = @equal.gsym(product_mul())
+  let t393 = @equal.gsym(thm_store.get("PRODUCT_MUL"))
   let t395 = @tactics.then_tac(
-    @simp.simp_tac(@list.List([@equal.gsym(product_const()), t393])),
+    @simp.simp_tac(@list.List([@equal.gsym(thm_store.get("PRODUCT_CONST")), t393])),
     t394,
   )
   thm_store.set("PRODUCT_NEG",
@@ -4373,16 +3641,10 @@ fn step_128() -> Unit raise {
 }
 
 ///|
-/// `PRODUCT_NEG`
-pub fn product_neg() -> @kernel.Thm {
-  thm_store.get("PRODUCT_NEG")
-}
-
-///|
 /// PRODUCT_NEG_NUMSEG
 fn step_129() -> Unit raise {
   let t396 = @simp.simp_tac(
-    @list.List([product_neg(), @iterate.card_numseg(), @iterate.finite_numseg()]),
+    @list.List([thm_store.get("PRODUCT_NEG"), @iterate.thm("CARD_NUMSEG"), @iterate.thm("FINITE_NUMSEG")]),
   )
   thm_store.set("PRODUCT_NEG_NUMSEG",
     @tactics.prove(
@@ -4393,16 +3655,10 @@ fn step_129() -> Unit raise {
 }
 
 ///|
-/// `PRODUCT_NEG_NUMSEG`
-pub fn product_neg_numseg() -> @kernel.Thm {
-  thm_store.get("PRODUCT_NEG_NUMSEG")
-}
-
-///|
 /// PRODUCT_NEG_NUMSEG_1
 fn step_130() -> Unit raise {
   let t397 = @simp.rewrite_tac(
-    @list.List([product_neg_numseg(), @arith.add_sub()]),
+    @list.List([thm_store.get("PRODUCT_NEG_NUMSEG"), @arith.thm("ADD_SUB")]),
   )
   thm_store.set("PRODUCT_NEG_NUMSEG_1",
     @tactics.prove(
@@ -4413,25 +3669,19 @@ fn step_130() -> Unit raise {
 }
 
 ///|
-/// `PRODUCT_NEG_NUMSEG_1`
-pub fn product_neg_numseg_1() -> @kernel.Thm {
-  thm_store.get("PRODUCT_NEG_NUMSEG_1")
-}
-
-///|
 /// PRODUCT_INV
 fn step_131() -> Unit raise {
   let t398 = @simp.simp_tac(
     @list.List([
-      @iterate.product_clauses(),
-      @real.real_inv_1(),
-      @real.real_inv_mul(),
+      @iterate.thm("PRODUCT_CLAUSES"),
+      @real.thm("REAL_INV_1"),
+      @real.thm("REAL_INV_MUL"),
     ]),
   )
   let t399 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.gen_tac,
-      @tactics.match_mp_tac(@sets.finite_induct_strong()),
+      @tactics.match_mp_tac(@sets.thm("FINITE_INDUCT_STRONG")),
     ),
     t398,
   )
@@ -4444,16 +3694,10 @@ fn step_131() -> Unit raise {
 }
 
 ///|
-/// `PRODUCT_INV`
-pub fn product_inv() -> @kernel.Thm {
-  thm_store.get("PRODUCT_INV")
-}
-
-///|
 /// PRODUCT_DIV
 fn step_132() -> Unit raise {
   let t400 = @simp.simp_tac(
-    @list.List([@realax.real_div(), product_mul(), product_inv()]),
+    @list.List([@realax.thm("real_div"), thm_store.get("PRODUCT_MUL"), thm_store.get("PRODUCT_INV")]),
   )
   thm_store.set("PRODUCT_DIV",
     @tactics.prove(
@@ -4464,16 +3708,10 @@ fn step_132() -> Unit raise {
 }
 
 ///|
-/// `PRODUCT_DIV`
-pub fn product_div() -> @kernel.Thm {
-  thm_store.get("PRODUCT_DIV")
-}
-
-///|
 /// PRODUCT_DIV_NUMSEG
 fn step_133() -> Unit raise {
   let t401 = @simp.simp_tac(
-    @list.List([product_div(), @iterate.finite_numseg()]),
+    @list.List([thm_store.get("PRODUCT_DIV"), @iterate.thm("FINITE_NUMSEG")]),
   )
   thm_store.set("PRODUCT_DIV_NUMSEG",
     @tactics.prove(
@@ -4484,31 +3722,19 @@ fn step_133() -> Unit raise {
 }
 
 ///|
-/// `PRODUCT_DIV_NUMSEG`
-pub fn product_div_numseg() -> @kernel.Thm {
-  thm_store.get("PRODUCT_DIV_NUMSEG")
-}
-
-///|
 /// PRODUCT_ONE
 fn step_134() -> Unit raise {
-  let t402 = @simp.simp_tac(@list.List([product_eq_1()]))
+  let t402 = @simp.simp_tac(@list.List([thm_store.get("PRODUCT_EQ_1")]))
   thm_store.set("PRODUCT_ONE",
     @tactics.prove(@term_syntax.parse_term("∀ s : (_) -> Bool, product(s, (n : _) => real_of_num(1)) == real_of_num(1)"), t402),
   )
 }
 
 ///|
-/// `PRODUCT_ONE`
-pub fn product_one() -> @kernel.Thm {
-  thm_store.get("PRODUCT_ONE")
-}
-
-///|
 /// PRODUCT_LE_1
 fn step_135() -> Unit raise {
-  let t411 = @simp.asm_simp_tac(@list.List([product_pos_le()]))
-  let t410 = @tactics.match_mp_tac(@real.real_le_mul2())
+  let t411 = @simp.asm_simp_tac(@list.List([thm_store.get("PRODUCT_POS_LE")]))
+  let t410 = @tactics.match_mp_tac(@real.thm("REAL_LE_MUL2"))
   let t409 = @simp.gen_rewrite_tac(
     fn(
       x406 : (@kernel.Term) -> @kernel.Thm raise,
@@ -4516,17 +3742,17 @@ fn step_135() -> Unit raise {
       let s407 = @equal.rand_conv(x406)
       fn(x408 : @kernel.Term) -> @kernel.Thm raise { s407(x408) }
     },
-    @list.List([@equal.gsym(@realax.real_mul_lid())]),
+    @list.List([@equal.gsym(@realax.thm("REAL_MUL_LID"))]),
   )
   let t405 = @tactics.repeat_tac(@tactics.strip_tac)
   let t404 = @simp.simp_tac(
     @list.List([
-      @iterate.product_clauses(),
-      @realax.real_le_refl(),
-      @sets.in_insert(),
+      @iterate.thm("PRODUCT_CLAUSES"),
+      @realax.thm("REAL_LE_REFL"),
+      @sets.thm("IN_INSERT"),
     ]),
   )
-  let t403 = @tactics.match_mp_tac(@sets.finite_induct_strong())
+  let t403 = @tactics.match_mp_tac(@sets.thm("FINITE_INDUCT_STRONG"))
   let t412 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -4535,7 +3761,7 @@ fn step_135() -> Unit raise {
             @tactics.then_tac(
               @tactics.then_tac(
                 @tactics.gen_tac,
-                @simp.rewrite_tac(@list.List([@theorems.imp_conj()])),
+                @simp.rewrite_tac(@list.List([@theorems.thm("IMP_CONJ")])),
               ),
               t403,
             ),
@@ -4558,25 +3784,19 @@ fn step_135() -> Unit raise {
 }
 
 ///|
-/// `PRODUCT_LE_1`
-pub fn product_le_1() -> @kernel.Thm {
-  thm_store.get("PRODUCT_LE_1")
-}
-
-///|
 /// PRODUCT_ABS
 fn step_136() -> Unit raise {
   let t413 = @simp.simp_tac(
     @list.List([
-      @iterate.product_clauses(),
-      @real.real_abs_mul(),
-      @calc_int.real_abs_num(),
+      @iterate.thm("PRODUCT_CLAUSES"),
+      @real.thm("REAL_ABS_MUL"),
+      @calc_int.thm("REAL_ABS_NUM"),
     ]),
   )
   let t414 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.gen_tac,
-      @tactics.match_mp_tac(@sets.finite_induct_strong()),
+      @tactics.match_mp_tac(@sets.thm("FINITE_INDUCT_STRONG")),
     ),
     t413,
   )
@@ -4589,16 +3809,10 @@ fn step_136() -> Unit raise {
 }
 
 ///|
-/// `PRODUCT_ABS`
-pub fn product_abs() -> @kernel.Thm {
-  thm_store.get("PRODUCT_ABS")
-}
-
-///|
 /// PRODUCT_CLOSED
 fn step_137() -> Unit raise {
   let t423 = @simp.asm_simp_tac(
-    @list.List([@iterate.neutral_real_mul(), @equal.gsym(@iterate.product())]),
+    @list.List([@iterate.thm("NEUTRAL_REAL_MUL"), @equal.gsym(@iterate.thm("product"))]),
   )
   let t419 = @term_syntax.parse_term("(P : (Real) -> Bool)")
   let t422 = @tactics.disch_then(fn(
@@ -4670,7 +3884,7 @@ fn step_137() -> Unit raise {
     })(((x420 : @kernel.Thm) => @bool.spec(t419, x420))(x421))
   })
   let t415 = @tactics.mp_tac(
-    @drule.match_mp(@iterate.iterate_closed())(@iterate.monoidal_real_mul()),
+    @drule.match_mp(@iterate.thm("ITERATE_CLOSED"))(@iterate.thm("MONOIDAL_REAL_MUL")),
   )
   let t424 = @tactics.then_tac(
     @tactics.then_tac(
@@ -4688,20 +3902,14 @@ fn step_137() -> Unit raise {
 }
 
 ///|
-/// `PRODUCT_CLOSED`
-pub fn product_closed() -> @kernel.Thm {
-  thm_store.get("PRODUCT_CLOSED")
-}
-
-///|
 /// PRODUCT_RELATED
 fn step_138() -> Unit raise {
   let t429 = @meson.asm_meson_tac(@list.List([]))
   let t428 = @simp.asm_rewrite_tac(
-    @list.List([@equal.gsym(@iterate.product()), @iterate.neutral_real_mul()]),
+    @list.List([@equal.gsym(@iterate.thm("product")), @iterate.thm("NEUTRAL_REAL_MUL")]),
   )
-  let t426 = @drule.match_mp(@iterate.iterate_related())(
-    @iterate.monoidal_real_mul(),
+  let t426 = @drule.match_mp(@iterate.thm("ITERATE_RELATED"))(
+    @iterate.thm("MONOIDAL_REAL_MUL"),
   )
   let t427 = @tactics.mp_tac(
     @bool.ispec(@term_syntax.parse_term("(R : (Real, Real) -> Bool)"), t426),
@@ -4714,8 +3922,8 @@ fn step_138() -> Unit raise {
           @tactics.then_tac(
             @simp.rewrite_tac(
               @list.List([
-                @theorems.imp_conj(),
-                @theorems.right_forall_imp_thm(),
+                @theorems.thm("IMP_CONJ"),
+                @theorems.thm("RIGHT_FORALL_IMP_THM"),
               ]),
             ),
             @tactics.gen_tac,
@@ -4737,16 +3945,10 @@ fn step_138() -> Unit raise {
 }
 
 ///|
-/// `PRODUCT_RELATED`
-pub fn product_related() -> @kernel.Thm {
-  thm_store.get("PRODUCT_RELATED")
-}
-
-///|
 /// PRODUCT_CLOSED_NONEMPTY
 fn step_139() -> Unit raise {
   let t439 = @simp.asm_simp_tac(
-    @list.List([@iterate.neutral_real_mul(), @equal.gsym(@iterate.product())]),
+    @list.List([@iterate.thm("NEUTRAL_REAL_MUL"), @equal.gsym(@iterate.thm("product"))]),
   )
   let t435 = @term_syntax.parse_term("(P : (Real) -> Bool)")
   let t438 = @tactics.disch_then(fn(
@@ -4818,8 +4020,8 @@ fn step_139() -> Unit raise {
     })(((x436 : @kernel.Thm) => @bool.spec(t435, x436))(x437))
   })
   let t431 = @tactics.mp_tac(
-    @drule.match_mp(@iterate.iterate_closed_nonempty())(
-      @iterate.monoidal_real_mul(),
+    @drule.match_mp(@iterate.thm("ITERATE_CLOSED_NONEMPTY"))(
+      @iterate.thm("MONOIDAL_REAL_MUL"),
     ),
   )
   let t440 = @tactics.then_tac(
@@ -4838,20 +4040,14 @@ fn step_139() -> Unit raise {
 }
 
 ///|
-/// `PRODUCT_CLOSED_NONEMPTY`
-pub fn product_closed_nonempty() -> @kernel.Thm {
-  thm_store.get("PRODUCT_CLOSED_NONEMPTY")
-}
-
-///|
 /// PRODUCT_RELATED_NONEMPTY
 fn step_140() -> Unit raise {
   let t445 = @meson.asm_meson_tac(@list.List([]))
   let t444 = @simp.asm_rewrite_tac(
-    @list.List([@equal.gsym(@iterate.product()), @iterate.neutral_real_mul()]),
+    @list.List([@equal.gsym(@iterate.thm("product")), @iterate.thm("NEUTRAL_REAL_MUL")]),
   )
-  let t442 = @drule.match_mp(@iterate.iterate_related_nonempty())(
-    @iterate.monoidal_real_mul(),
+  let t442 = @drule.match_mp(@iterate.thm("ITERATE_RELATED_NONEMPTY"))(
+    @iterate.thm("MONOIDAL_REAL_MUL"),
   )
   let t443 = @tactics.mp_tac(
     @bool.ispec(@term_syntax.parse_term("(R : (Real, Real) -> Bool)"), t442),
@@ -4864,8 +4060,8 @@ fn step_140() -> Unit raise {
           @tactics.then_tac(
             @simp.rewrite_tac(
               @list.List([
-                @theorems.imp_conj(),
-                @theorems.right_forall_imp_thm(),
+                @theorems.thm("IMP_CONJ"),
+                @theorems.thm("RIGHT_FORALL_IMP_THM"),
               ]),
             ),
             @tactics.gen_tac,
@@ -4887,21 +4083,15 @@ fn step_140() -> Unit raise {
 }
 
 ///|
-/// `PRODUCT_RELATED_NONEMPTY`
-pub fn product_related_nonempty() -> @kernel.Thm {
-  thm_store.get("PRODUCT_RELATED_NONEMPTY")
-}
-
-///|
 /// PRODUCT_CLAUSES_LEFT
 fn step_141() -> Unit raise {
   let t447 = @tactics.then_tac(
     @simp.simp_tac(
       @list.List([
-        @equal.gsym(@iterate.numseg_lrec()),
-        @iterate.product_clauses(),
-        @iterate.finite_numseg(),
-        @iterate.in_numseg(),
+        @equal.gsym(@iterate.thm("NUMSEG_LREC")),
+        @iterate.thm("PRODUCT_CLAUSES"),
+        @iterate.thm("FINITE_NUMSEG"),
+        @iterate.thm("IN_NUMSEG"),
       ]),
     ),
     @int.arith_tac,
@@ -4915,16 +4105,10 @@ fn step_141() -> Unit raise {
 }
 
 ///|
-/// `PRODUCT_CLAUSES_LEFT`
-pub fn product_clauses_left() -> @kernel.Thm {
-  thm_store.get("PRODUCT_CLAUSES_LEFT")
-}
-
-///|
 /// PRODUCT_CLAUSES_RIGHT
 fn step_142() -> Unit raise {
   let t448 = @simp.simp_tac(
-    @list.List([@arith.lt_refl(), product_clauses_numseg(), @arith.suc_sub1()]),
+    @list.List([@arith.thm("LT_REFL"), thm_store.get("PRODUCT_CLAUSES_NUMSEG"), @arith.thm("SUC_SUB1")]),
   )
   let t449 = @tactics.then_tac(
     @tactics.then_tac(
@@ -4942,25 +4126,19 @@ fn step_142() -> Unit raise {
 }
 
 ///|
-/// `PRODUCT_CLAUSES_RIGHT`
-pub fn product_clauses_right() -> @kernel.Thm {
-  thm_store.get("PRODUCT_CLAUSES_RIGHT")
-}
-
-///|
 /// REAL_OF_NUM_NPRODUCT
 fn step_143() -> Unit raise {
   let t450 = @simp.simp_tac(
     @list.List([
-      @iterate.product_clauses(),
-      @iterate.nproduct_clauses(),
-      @equal.gsym(@realax.real_of_num_mul()),
+      @iterate.thm("PRODUCT_CLAUSES"),
+      @iterate.thm("NPRODUCT_CLAUSES"),
+      @equal.gsym(@realax.thm("REAL_OF_NUM_MUL")),
     ]),
   )
   let t451 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.gen_tac,
-      @tactics.match_mp_tac(@sets.finite_induct_strong()),
+      @tactics.match_mp_tac(@sets.thm("FINITE_INDUCT_STRONG")),
     ),
     t450,
   )
@@ -4973,20 +4151,14 @@ fn step_143() -> Unit raise {
 }
 
 ///|
-/// `REAL_OF_NUM_NPRODUCT`
-pub fn real_of_num_nproduct() -> @kernel.Thm {
-  thm_store.get("REAL_OF_NUM_NPRODUCT")
-}
-
-///|
 /// PRODUCT_SUPERSET
 fn step_144() -> Unit raise {
   let t452 = @simp.simp_tac(
     @list.List([
-      @iterate.product(),
-      @equal.gsym(@iterate.neutral_real_mul()),
-      @iterate.iterate_superset(),
-      @iterate.monoidal_real_mul(),
+      @iterate.thm("product"),
+      @equal.gsym(@iterate.thm("NEUTRAL_REAL_MUL")),
+      @iterate.thm("ITERATE_SUPERSET"),
+      @iterate.thm("MONOIDAL_REAL_MUL"),
     ]),
   )
   thm_store.set("PRODUCT_SUPERSET",
@@ -4998,18 +4170,12 @@ fn step_144() -> Unit raise {
 }
 
 ///|
-/// `PRODUCT_SUPERSET`
-pub fn product_superset() -> @kernel.Thm {
-  thm_store.get("PRODUCT_SUPERSET")
-}
-
-///|
 /// PRODUCT_UNIV
 fn step_145() -> Unit raise {
-  let t454 = @simp.rewrite_tac(@list.List([@iterate.monoidal_real_mul()]))
-  let t453 = @tactics.match_mp_tac(@iterate.iterate_univ())
+  let t454 = @simp.rewrite_tac(@list.List([@iterate.thm("MONOIDAL_REAL_MUL")]))
+  let t453 = @tactics.match_mp_tac(@iterate.thm("ITERATE_UNIV"))
   let t455 = @tactics.then_tac(
-    @tactics.then_tac(@simp.rewrite_tac(@list.List([@iterate.product()])), t453),
+    @tactics.then_tac(@simp.rewrite_tac(@list.List([@iterate.thm("product")])), t453),
     t454,
   )
   thm_store.set("PRODUCT_UNIV",
@@ -5021,20 +4187,14 @@ fn step_145() -> Unit raise {
 }
 
 ///|
-/// `PRODUCT_UNIV`
-pub fn product_univ() -> @kernel.Thm {
-  thm_store.get("PRODUCT_UNIV")
-}
-
-///|
 /// PRODUCT_PAIR
 fn step_146() -> Unit raise {
   let t456 = @simp.rewrite_tac(
-    @list.List([@iterate.product(), @iterate.neutral_real_mul()]),
+    @list.List([@iterate.thm("product"), @iterate.thm("NEUTRAL_REAL_MUL")]),
   )
   let t457 = @tactics.then_tac(
     @tactics.mp_tac(
-      @drule.match_mp(@iterate.iterate_pair())(@iterate.monoidal_real_mul()),
+      @drule.match_mp(@iterate.thm("ITERATE_PAIR"))(@iterate.thm("MONOIDAL_REAL_MUL")),
     ),
     t456,
   )
@@ -5047,15 +4207,9 @@ fn step_146() -> Unit raise {
 }
 
 ///|
-/// `PRODUCT_PAIR`
-pub fn product_pair() -> @kernel.Thm {
-  thm_store.get("PRODUCT_PAIR")
-}
-
-///|
 /// PRODUCT_REFLECT
 fn step_147() -> Unit raise {
-  let t463 = @simp.rewrite_tac(@list.List([@iterate.neutral_real_mul()]))
+  let t463 = @simp.rewrite_tac(@list.List([@iterate.thm("NEUTRAL_REAL_MUL")]))
   let t462 = @simp.gen_rewrite_tac(
     fn(
       x459 : (@kernel.Term) -> @kernel.Thm raise,
@@ -5064,10 +4218,10 @@ fn step_147() -> Unit raise {
       fn(x461 : @kernel.Term) -> @kernel.Thm raise { s460(x461) }
     },
     @list.List([
-      @drule.match_mp(@iterate.iterate_reflect())(@iterate.monoidal_real_mul()),
+      @drule.match_mp(@iterate.thm("ITERATE_REFLECT"))(@iterate.thm("MONOIDAL_REAL_MUL")),
     ]),
   )
-  let t458 = @simp.rewrite_tac(@list.List([@iterate.product()]))
+  let t458 = @simp.rewrite_tac(@list.List([@iterate.thm("product")]))
   let t464 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t458),
@@ -5084,19 +4238,13 @@ fn step_147() -> Unit raise {
 }
 
 ///|
-/// `PRODUCT_REFLECT`
-pub fn product_reflect() -> @kernel.Thm {
-  thm_store.get("PRODUCT_REFLECT")
-}
-
-///|
 /// PRODUCT_DELETE
 fn step_148() -> Unit raise {
   let t465 = @simp.simp_tac(
     @list.List([
-      @iterate.product(),
-      @iterate.iterate_delete(),
-      @iterate.monoidal_real_mul(),
+      @iterate.thm("product"),
+      @iterate.thm("ITERATE_DELETE"),
+      @iterate.thm("MONOIDAL_REAL_MUL"),
     ]),
   )
   thm_store.set("PRODUCT_DELETE",
@@ -5108,20 +4256,14 @@ fn step_148() -> Unit raise {
 }
 
 ///|
-/// `PRODUCT_DELETE`
-pub fn product_delete() -> @kernel.Thm {
-  thm_store.get("PRODUCT_DELETE")
-}
-
-///|
 /// PRODUCT_DELTA
 fn step_149() -> Unit raise {
   let t466 = @simp.simp_tac(
-    @list.List([@iterate.iterate_delta(), @iterate.monoidal_real_mul()]),
+    @list.List([@iterate.thm("ITERATE_DELTA"), @iterate.thm("MONOIDAL_REAL_MUL")]),
   )
   let t467 = @tactics.then_tac(
     @simp.rewrite_tac(
-      @list.List([@iterate.product(), @equal.gsym(@iterate.neutral_real_mul())]),
+      @list.List([@iterate.thm("product"), @equal.gsym(@iterate.thm("NEUTRAL_REAL_MUL"))]),
     ),
     t466,
   )
@@ -5134,23 +4276,17 @@ fn step_149() -> Unit raise {
 }
 
 ///|
-/// `PRODUCT_DELTA`
-pub fn product_delta() -> @kernel.Thm {
-  thm_store.get("PRODUCT_DELTA")
-}
-
-///|
 /// REAL_POW_NSUM
 fn step_150() -> Unit raise {
   let t469 = @simp.simp_tac(
     @list.List([
-      @iterate.nsum_clauses(),
-      @iterate.product_clauses(),
-      @realax.real_pow(),
-      @real.real_pow_add(),
+      @iterate.thm("NSUM_CLAUSES"),
+      @iterate.thm("PRODUCT_CLAUSES"),
+      @realax.thm("real_pow"),
+      @real.thm("REAL_POW_ADD"),
     ]),
   )
-  let t468 = @tactics.match_mp_tac(@sets.finite_induct_strong())
+  let t468 = @tactics.match_mp_tac(@sets.thm("FINITE_INDUCT_STRONG"))
   let t470 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac),
@@ -5167,29 +4303,23 @@ fn step_150() -> Unit raise {
 }
 
 ///|
-/// `REAL_POW_NSUM`
-pub fn real_pow_nsum() -> @kernel.Thm {
-  thm_store.get("REAL_POW_NSUM")
-}
-
-///|
 /// POLYNOMIAL_FUNCTION_PRODUCT
 fn step_151() -> Unit raise {
   let t473 = @simp.simp_tac(
-    @list.List([@sets.forall_in_insert(), @iterate.polynomial_function_mul()]),
+    @list.List([@sets.thm("FORALL_IN_INSERT"), @iterate.thm("POLYNOMIAL_FUNCTION_MUL")]),
   )
   let t472 = @simp.simp_tac(
     @list.List([
-      @iterate.product_clauses(),
-      @iterate.polynomial_function_const(),
+      @iterate.thm("PRODUCT_CLAUSES"),
+      @iterate.thm("POLYNOMIAL_FUNCTION_CONST"),
     ]),
   )
-  let t471 = @tactics.match_mp_tac(@sets.finite_induct_strong())
+  let t471 = @tactics.match_mp_tac(@sets.thm("FINITE_INDUCT_STRONG"))
   let t474 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
         @simp.rewrite_tac(
-          @list.List([@theorems.imp_conj(), @theorems.right_forall_imp_thm()]),
+          @list.List([@theorems.thm("IMP_CONJ"), @theorems.thm("RIGHT_FORALL_IMP_THM")]),
         ),
         t471,
       ),
@@ -5206,18 +4336,12 @@ fn step_151() -> Unit raise {
 }
 
 ///|
-/// `POLYNOMIAL_FUNCTION_PRODUCT`
-pub fn polynomial_function_product() -> @kernel.Thm {
-  thm_store.get("POLYNOMIAL_FUNCTION_PRODUCT")
-}
-
-///|
 /// Library/products.ml:974
 fn step_152() -> Unit raise {
   let t476 = @simp.asm_simp_tac(
-    @list.List([@sets.in_elim_thm(), @iterate.in_numseg()]),
+    @list.List([@sets.thm("IN_ELIM_THM"), @iterate.thm("IN_NUMSEG")]),
   )
-  let t475 = @tactics.match_mp_tac(product_eq())
+  let t475 = @tactics.match_mp_tac(thm_store.get("PRODUCT_EQ"))
   let t477 = @tactics.then_tac(
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t475),
     t476,

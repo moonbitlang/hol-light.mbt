@@ -6,75 +6,11 @@ import {
 }
 
 // Values
-pub fn abs_lemma() -> @hol_light_kernel.Thm
-
-pub fn atn_half() -> @hol_light_kernel.Thm
-
-pub fn atn_halfatn4() -> @hol_light_kernel.Thm
-
-pub fn atn_halfatn4_pos_lower_bound() -> @hol_light_kernel.Thm
-
-pub fn atn_halfatn4_pos_upper_bound() -> @hol_light_kernel.Thm
-
-pub fn atn_poly_bound() -> @hol_light_kernel.Thm
-
-pub fn atn_poly_pos_lower_bound() -> @hol_light_kernel.Thm
-
-pub fn atn_poly_pos_upper_bound() -> @hol_light_kernel.Thm
-
-pub fn atn_series_alt_sign() -> @hol_light_kernel.Thm
-
-pub fn eq_lemma() -> @hol_light_kernel.Thm
-
-pub fn halfatn() -> @hol_light_kernel.Thm
-
-pub fn halfatn4() -> @hol_light_kernel.Thm
-
-pub fn halfatn4_bound() -> @hol_light_kernel.Thm
-
-pub fn halfatn4_pos() -> @hol_light_kernel.Thm
-
-pub fn halfatn4_pos_eq() -> @hol_light_kernel.Thm
-
-pub fn halfatn4_pos_lt_eq() -> @hol_light_kernel.Thm
-
-pub fn halfatn_bounds_abs() -> @hol_light_kernel.Thm
-
-pub fn halfatn_half() -> @hol_light_kernel.Thm
-
-pub fn halfatn_mono() -> @hol_light_kernel.Thm
-
-pub fn halfatn_mono_lt() -> @hol_light_kernel.Thm
-
-pub fn halfatn_neg() -> @hol_light_kernel.Thm
-
-pub fn halfatn_odd() -> @hol_light_kernel.Thm
-
-pub fn halfatn_pos() -> @hol_light_kernel.Thm
-
-pub fn halfatn_pos_eq() -> @hol_light_kernel.Thm
-
-pub fn halfatn_pos_lt_eq() -> @hol_light_kernel.Thm
-
-pub fn halfatn_sgn() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
 pub fn load_alone() -> Unit
 
-pub fn pos_lemma() -> @hol_light_kernel.Thm
-
-pub fn pos_lemma2() -> @hol_light_kernel.Thm
-
-pub fn rat_lemma4_lt() -> @hol_light_kernel.Thm
-
-pub fn real_sgn_eq_pos() -> @hol_light_kernel.Thm
-
-pub fn real_sgn_eq_pos_lt() -> @hol_light_kernel.Thm
-
-pub fn real_sgn_imp() -> @hol_light_kernel.Thm
-
-pub fn real_taylor_atn_halfatn4() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

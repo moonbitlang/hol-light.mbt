@@ -4,6 +4,12 @@
 let thm_store : @theory.Store = @theory.store("nums")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// nums.ml:16
 fn step_1() -> Unit raise {
   @kernel.new_type("ind", 0L)
@@ -20,23 +26,11 @@ fn step_2() -> Unit raise {
 }
 
 ///|
-/// `ONE_ONE`
-pub fn one_one() -> @kernel.Thm {
-  thm_store.get("ONE_ONE")
-}
-
-///|
 /// ONTO
 fn step_3() -> Unit raise {
   thm_store.set("ONTO",
     @pair.new_definition(@term_syntax.parse_term("(ONTO : ((A) -> B) -> Bool)((f : (A) -> B)) == (∀ y : B, ∃ x : A, y == f(x))")),
   )
-}
-
-///|
-/// `ONTO`
-pub fn onto() -> @kernel.Thm {
-  thm_store.get("ONTO")
 }
 
 ///|
@@ -50,16 +44,10 @@ fn step_4() -> Unit raise {
 }
 
 ///|
-/// `INFINITY_AX`
-pub fn infinity_ax() -> @kernel.Thm {
-  thm_store.get("INFINITY_AX")
-}
-
-///|
 /// IND_SUC_0_EXISTS
 fn step_5() -> Unit raise {
   let t7 = @meson.meson_tac(@list.List([]))
-  let t6 = @simp.rewrite_tac(@list.List([one_one(), onto()]))
+  let t6 = @simp.rewrite_tac(@list.List([thm_store.get("ONE_ONE"), thm_store.get("ONTO")]))
   let t5 = @tactics.pop_assum(fn(
     x2 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -111,7 +99,7 @@ fn step_5() -> Unit raise {
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.then_tac(
-          @tactics.x_choose_tac(@term_syntax.parse_term("(f : (Ind) -> Ind)"), infinity_ax()),
+          @tactics.x_choose_tac(@term_syntax.parse_term("(f : (Ind) -> Ind)"), thm_store.get("INFINITY_AX")),
           t1,
         ),
         t5,
@@ -129,18 +117,12 @@ fn step_5() -> Unit raise {
 }
 
 ///|
-/// `IND_SUC_0_EXISTS`
-pub fn ind_suc_0_exists() -> @kernel.Thm {
-  thm_store.get("IND_SUC_0_EXISTS")
-}
-
-///|
 /// IND_SUC_SPEC
 fn step_6() -> Unit raise {
   let th1 = @pair.new_definition(
     @term_syntax.parse_term("(IND_SUC : (Ind) -> Ind) == select((f : (Ind) -> Ind) => ∃ z : Ind, (∀ x1 : Ind, ∀ x2 : Ind, (f(x1) == f(x2)) == (x1 == x2)) && (∀ x : Ind, !(f(x) == z)))"),
   )
-  let t9 = @class.select_rule(ind_suc_0_exists())
+  let t9 = @class.select_rule(thm_store.get("IND_SUC_0_EXISTS"))
   let th2 = @simp.rewrite_rule(@list.List([@equal.gsym(th1)]))(t9)
   let th3 = @pair.new_definition(
     @term_syntax.parse_term("(IND_0 : Ind) == select((z : Ind) => (∀ x1 : Ind, ∀ x2 : Ind, (IND_SUC(x1) == IND_SUC(x2)) == (x1 == x2)) && (∀ x : Ind, !(IND_SUC(x) == z)))"),
@@ -150,47 +132,11 @@ fn step_6() -> Unit raise {
 }
 
 ///|
-/// `IND_SUC_SPEC`
-pub fn ind_suc_spec() -> @kernel.Thm {
-  thm_store.get("IND_SUC_SPEC")
-}
-
-///|
-/// `IND_SUC_INJ`
-pub fn ind_suc_inj() -> @kernel.Thm {
-  thm_store.get("IND_SUC_INJ")
-}
-
-///|
-/// `IND_SUC_0`
-pub fn ind_suc_0() -> @kernel.Thm {
-  thm_store.get("IND_SUC_0")
-}
-
-///|
 /// IND_SUC_INJ, IND_SUC_0
 fn step_7() -> Unit raise {
-  let (ind_suc_inj, ind_suc_0) = @bool.conj_pair(ind_suc_spec())
+  let (ind_suc_inj, ind_suc_0) = @bool.conj_pair(thm_store.get("IND_SUC_SPEC"))
   thm_store.set("IND_SUC_INJ", ind_suc_inj)
   thm_store.set("IND_SUC_0", ind_suc_0)
-}
-
-///|
-/// `NUM_REP_RULES`
-pub fn num_rep_rules() -> @kernel.Thm {
-  thm_store.get("NUM_REP_RULES")
-}
-
-///|
-/// `NUM_REP_INDUCT`
-pub fn num_rep_induct() -> @kernel.Thm {
-  thm_store.get("NUM_REP_INDUCT")
-}
-
-///|
-/// `NUM_REP_CASES`
-pub fn num_rep_cases() -> @kernel.Thm {
-  thm_store.get("NUM_REP_CASES")
 }
 
 ///|
@@ -212,7 +158,7 @@ fn step_9() -> Unit raise {
       "num",
       "mk_num",
       "dest_num",
-      @bool.conjunct1(num_rep_rules()),
+      @bool.conjunct1(thm_store.get("NUM_REP_RULES")),
     ),
   )
 }
@@ -235,12 +181,6 @@ fn step_10() -> Unit raise {
 }
 
 ///|
-/// `ZERO_DEF`
-pub fn zero_def() -> @kernel.Thm {
-  thm_store.get("ZERO_DEF")
-}
-
-///|
 /// SUC_DEF
 fn step_11() -> Unit raise {
   thm_store.set("SUC_DEF",
@@ -251,28 +191,16 @@ fn step_11() -> Unit raise {
 }
 
 ///|
-/// `SUC_DEF`
-pub fn suc_def() -> @kernel.Thm {
-  thm_store.get("SUC_DEF")
-}
-
-///|
 /// NOT_SUC
 fn step_12() -> Unit raise {
   let t11 = @meson.meson_tac(
-    @list.List([num_rep_rules(), num_tydef().0, num_tydef().1, ind_suc_0()]),
+    @list.List([thm_store.get("NUM_REP_RULES"), num_tydef().0, num_tydef().1, thm_store.get("IND_SUC_0")]),
   )
   let t12 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([suc_def(), zero_def()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("SUC_DEF"), thm_store.get("ZERO_DEF")])),
     t11,
   )
   thm_store.set("NOT_SUC#v1", @tactics.prove(@term_syntax.parse_term("∀ n : Num, !(SUC(n) == _0)"), t12))
-}
-
-///|
-/// `NOT_SUC`
-pub fn not_suc_v1() -> @kernel.Thm {
-  thm_store.get("NOT_SUC#v1")
 }
 
 ///|
@@ -348,12 +276,12 @@ fn step_13() -> Unit raise {
       }
     })(((x33 : @kernel.Thm) => @equal.ap_term(t32, x33))(x34))
   })
-  let t28 = @simp.asm_rewrite_tac(@list.List([ind_suc_inj()]))
+  let t28 = @simp.asm_rewrite_tac(@list.List([thm_store.get("IND_SUC_INJ")]))
   let t27 = @simp.rewrite_tac(@list.List([num_tydef().0, num_tydef().1]))
   let t26 = @list.List([
     @tactics.then_tac(
       @tactics.gen_tac,
-      @tactics.match_mp_tac(@bool.conjunct2(num_rep_rules())),
+      @tactics.match_mp_tac(@bool.conjunct2(thm_store.get("NUM_REP_RULES"))),
     ),
     @tactics.all_tac,
   ])
@@ -476,7 +404,7 @@ fn step_13() -> Unit raise {
     })(((x19 : @kernel.Thm) => @equal.ap_term(t18, x19))(x20))
   })
   let t14 = @simp.asm_rewrite_tac(@list.List([]))
-  let t13 = @simp.rewrite_tac(@list.List([suc_def()]))
+  let t13 = @simp.rewrite_tac(@list.List([thm_store.get("SUC_DEF")]))
   let t37 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -517,12 +445,6 @@ fn step_13() -> Unit raise {
   thm_store.set("SUC_INJ",
     @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, (SUC(m) == SUC(n)) == (m == n)"), t37),
   )
-}
-
-///|
-/// `SUC_INJ`
-pub fn suc_inj() -> @kernel.Thm {
-  thm_store.get("SUC_INJ")
 }
 
 ///|
@@ -701,7 +623,7 @@ fn step_14() -> Unit raise {
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.then_tac(
-          @tactics.then_tac(@simp.rewrite_tac(@list.List([suc_def()])), t56),
+          @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("SUC_DEF")])), t56),
           t57,
         ),
         t58,
@@ -765,7 +687,7 @@ fn step_14() -> Unit raise {
   let t52 = @simp.asm_rewrite_tac(@list.List([]))
   let t70 = @list.List([
     @tactics.then_tac(
-      @tactics.match_mp_tac(@bool.conjunct2(num_rep_rules())),
+      @tactics.match_mp_tac(@bool.conjunct2(thm_store.get("NUM_REP_RULES"))),
       t52,
     ),
     t69,
@@ -775,12 +697,12 @@ fn step_14() -> Unit raise {
     t78,
   ])
   let t39 = @simp.asm_rewrite_tac(
-    @list.List([@equal.gsym(zero_def()), num_rep_rules()]),
+    @list.List([@equal.gsym(thm_store.get("ZERO_DEF")), thm_store.get("NUM_REP_RULES")]),
   )
   let t38 = @tactics.mp_tac(
     @bool.spec(
       @term_syntax.parse_term("(i : Ind) => NUM_REP(i) && (P : (Num) -> Bool)(mk_num(i))"),
-      num_rep_induct(),
+      thm_store.get("NUM_REP_INDUCT"),
     ),
   )
   let t80 = @tactics.thenl(
@@ -1032,19 +954,13 @@ fn step_14() -> Unit raise {
 }
 
 ///|
-/// `num_INDUCTION`
-pub fn num_induction_v1() -> @kernel.Thm {
-  thm_store.get("num_INDUCTION#v1")
-}
-
-///|
 /// num_Axiom
 fn step_15() -> Unit raise {
   let t151 = @simp.asm_rewrite_tac(@list.List([]))
   let t150 = @tactics.repeat_tac(@tactics.strip_tac)
   let t149 = @simp.asm_rewrite_tac(@list.List([]))
-  let t148 = @tactics.match_mp_tac(num_induction_v1())
-  let t147 = @simp.once_rewrite_tac(@list.List([@class.fun_eq_thm()]))
+  let t148 = @tactics.match_mp_tac(thm_store.get("num_INDUCTION#v1"))
+  let t147 = @simp.once_rewrite_tac(@list.List([@class.thm("FUN_EQ_THM")]))
   let t152 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -1191,7 +1107,7 @@ fn step_15() -> Unit raise {
           @tactics.then_tac(
             @tactics.then_tac(
               @tactics.then_tac(
-                @simp.rewrite_tac(@list.List([@class.unique_skolem_alt()])),
+                @simp.rewrite_tac(@list.List([@class.thm("UNIQUE_SKOLEM_ALT")])),
                 t136,
               ),
               t137,
@@ -1319,15 +1235,15 @@ fn step_15() -> Unit raise {
       },
     ),
   )
-  let t115 = @simp.rewrite_tac(@list.List([@theorems.exists_unique_thm()]))
+  let t115 = @simp.rewrite_tac(@list.List([@theorems.thm("EXISTS_UNIQUE_THM")]))
   let t114 = @tactics.undisch_tac(@term_syntax.parse_term("existsunique((y : A) => (PRG : (Num, A) -> Bool)((n : Num), y))"))
-  let t113 = @simp.rewrite_tac(@list.List([@theorems.unwind_thm1()]))
+  let t113 = @simp.rewrite_tac(@list.List([@theorems.thm("UNWIND_THM1")]))
   let t112 = @simp.rewrite_tac(
     @list.List([
-      @equal.gsym(not_suc_v1()),
-      not_suc_v1(),
-      suc_inj(),
-      @theorems.exists_unique_refl(),
+      @equal.gsym(thm_store.get("NOT_SUC#v1")),
+      thm_store.get("NOT_SUC#v1"),
+      thm_store.get("SUC_INJ"),
+      @theorems.thm("EXISTS_UNIQUE_REFL"),
     ]),
   )
   let t111 = @tactics.first_assum(fn(
@@ -1375,7 +1291,7 @@ fn step_15() -> Unit raise {
                     @tactics.then_tac(
                       @tactics.then_tac(
                         @tactics.then_tac(
-                          @tactics.match_mp_tac(num_induction_v1()),
+                          @tactics.match_mp_tac(thm_store.get("num_INDUCTION#v1")),
                           t105,
                         ),
                         t111,
@@ -1727,7 +1643,7 @@ fn step_15() -> Unit raise {
     ),
     t152,
   ])
-  let t81 = @simp.once_rewrite_tac(@list.List([@theorems.exists_unique_thm()]))
+  let t81 = @simp.once_rewrite_tac(@list.List([@theorems.thm("EXISTS_UNIQUE_THM")]))
   let t154 = @tactics.thenl(
     @tactics.then_tac(
       @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t81),
@@ -1744,15 +1660,9 @@ fn step_15() -> Unit raise {
 }
 
 ///|
-/// `num_Axiom`
-pub fn num_axiom_v1() -> @kernel.Thm {
-  thm_store.get("num_Axiom#v1")
-}
-
-///|
 /// NUMERAL
 fn step_16() -> Unit raise {
-  let num_ty = @kernel.type_of(@equal.lhand(@kernel.concl(zero_def())))
+  let num_ty = @kernel.type_of(@equal.lhand(@kernel.concl(thm_store.get("ZERO_DEF"))))
   let funn_ty = @basics.mk_fun_ty(num_ty, num_ty)
   let numeral_tm = @kernel.mk_var("NUMERAL", funn_ty)
   let n_tm = @kernel.mk_var("n", num_ty)
@@ -1762,33 +1672,9 @@ fn step_16() -> Unit raise {
 }
 
 ///|
-/// `NUMERAL`
-pub fn numeral() -> @kernel.Thm {
-  thm_store.get("NUMERAL")
-}
-
-///|
-/// `NOT_SUC`
-pub fn not_suc() -> @kernel.Thm {
-  thm_store.get("NOT_SUC")
-}
-
-///|
-/// `num_INDUCTION`
-pub fn num_induction() -> @kernel.Thm {
-  thm_store.get("num_INDUCTION")
-}
-
-///|
-/// `num_Axiom`
-pub fn num_axiom() -> @kernel.Thm {
-  thm_store.get("num_Axiom")
-}
-
-///|
 /// NOT_SUC, num_INDUCTION, num_Axiom
 fn step_17() -> Unit raise {
-  let t155 = @simp.rewrite_tac(@list.List([numeral()]))
+  let t155 = @simp.rewrite_tac(@list.List([thm_store.get("NUMERAL")]))
   let th = @tactics.prove(@term_syntax.parse_term("_0 == 0"), t155)
   match
     @lib.map(
@@ -1801,7 +1687,7 @@ fn step_17() -> Unit raise {
         },
         @list.List([th]),
       ),
-      @list.List([not_suc_v1(), num_induction_v1(), num_axiom_v1()]),
+      @list.List([thm_store.get("NOT_SUC#v1"), thm_store.get("num_INDUCTION#v1"), thm_store.get("num_Axiom#v1")]),
     ) {
     More(not_suc, tail=More(num_induction, tail=More(num_axiom, tail=Empty))) => {
       thm_store.set("NOT_SUC", not_suc)
@@ -1823,7 +1709,7 @@ fn step_18() -> Unit raise {
   induct_tac_c.set(
     @tactics.thenl(
       @tactics.then_tac(
-        @tactics.match_mp_tac(num_induction()),
+        @tactics.match_mp_tac(thm_store.get("num_INDUCTION")),
         @tactics.conj_tac,
       ),
       t159,
@@ -1843,16 +1729,10 @@ pub fn induct_tac(x : @tactics.Goal) -> @tactics.Goalstate raise {
 ///|
 /// num_RECURSION
 fn step_19() -> Unit raise {
-  let avs = @basics.strip_forall(@kernel.concl(num_axiom())).0
+  let avs = @basics.strip_forall(@kernel.concl(thm_store.get("num_Axiom"))).0
   thm_store.set("num_RECURSION",
-    @bool.genl(avs, @bool.existence(@bool.specl(avs, num_axiom()))),
+    @bool.genl(avs, @bool.existence(@bool.specl(avs, thm_store.get("num_Axiom")))),
   )
-}
-
-///|
-/// `num_RECURSION`
-pub fn num_recursion() -> @kernel.Thm {
-  thm_store.get("num_RECURSION")
 }
 
 ///|
@@ -1865,16 +1745,10 @@ fn step_20() -> Unit raise {
 }
 
 ///|
-/// `num_CASES`
-pub fn num_cases() -> @kernel.Thm {
-  thm_store.get("num_CASES")
-}
-
-///|
 /// nums.ml:185
 fn step_21() -> Unit {
   @class.inductive_type_store().val = @class.inductive_type_store().val.prepend(
-    ("num", (2L, num_induction(), num_recursion())),
+    ("num", (2L, thm_store.get("num_INDUCTION"), thm_store.get("num_RECURSION"))),
   )
   ()
 }
@@ -1883,7 +1757,7 @@ fn step_21() -> Unit {
 /// BIT0_DEF
 fn step_22() -> Unit raise {
   let funn_ty = @kernel.type_of(
-    @kernel.rator(@equal.lhand(@basics.dest_forall(@kernel.concl(numeral())).1)),
+    @kernel.rator(@equal.lhand(@basics.dest_forall(@kernel.concl(thm_store.get("NUMERAL"))).1)),
   )
   let bit0_tm = @kernel.mk_var("BIT0", funn_ty)
   let def = @pair.new_definition(
@@ -1894,23 +1768,17 @@ fn step_22() -> Unit raise {
   )
   let t161 = @term_syntax.parse_term("(m : Num) => (n : Num) => SUC(SUC(m))")
   let th = @equal.beta_rule(
-    @bool.ispecl(@list.List([@term_syntax.parse_term("0"), t161]), num_recursion()),
+    @bool.ispecl(@list.List([@term_syntax.parse_term("0"), t161]), thm_store.get("num_RECURSION")),
   )
   let t162 = @class.select_rule(th)
   thm_store.set("BIT0_DEF", @simp.rewrite_rule(@list.List([@equal.gsym(def)]))(t162))
 }
 
 ///|
-/// `BIT0_DEF`
-pub fn bit0_def() -> @kernel.Thm {
-  thm_store.get("BIT0_DEF")
-}
-
-///|
 /// BIT1_DEF
 fn step_23() -> Unit raise {
   let funn_ty = @kernel.type_of(
-    @kernel.rator(@equal.lhand(@equal.lhand(@kernel.concl(bit0_def())))),
+    @kernel.rator(@equal.lhand(@equal.lhand(@kernel.concl(thm_store.get("BIT0_DEF"))))),
   )
   let num_ty = @basics.dest_fun_ty(funn_ty).1
   let n_tm = @kernel.mk_var("n", num_ty)
@@ -1919,12 +1787,6 @@ fn step_23() -> Unit raise {
   thm_store.set("BIT1_DEF",
     @pair.new_definition(@basics.mk_eq(@kernel.mk_comb(bit1_tm, n_tm), t163)),
   )
-}
-
-///|
-/// `BIT1_DEF`
-pub fn bit1_def() -> @kernel.Thm {
-  thm_store.get("BIT1_DEF")
 }
 
 ///|
@@ -2101,10 +1963,10 @@ fn step_27() -> Unit {
       let ntm = mk_code(name_1)
       let gv = @basics.genvar(@kernel.type_of(ntm))
       let t207 = @bool.gen(gv, th)
-      let th0 = @equal.conv_rule(@simp.rewr_conv(@class.skolem_thm()), t207)
+      let th0 = @equal.conv_rule(@simp.rewr_conv(@class.thm("SKOLEM_THM")), t207)
       let th1 = @equal.conv_rule(
         @equal.thenc(
-          @equal.rator_conv(@simp.rewr_conv(@class.exists_thm())),
+          @equal.rator_conv(@simp.rewr_conv(@class.thm("EXISTS_THM"))),
           @equal.beta_conv,
         ),
         th0,

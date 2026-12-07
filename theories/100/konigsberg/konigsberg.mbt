@@ -4,15 +4,15 @@
 let thm_store : @theory.Store = @theory.store("100/konigsberg")
 
 ///|
-/// edges
-fn step_1() -> Unit raise {
-  thm_store.set("edges", @pair.new_definition(@term_syntax.parse_term("(edges : (((E) -> Bool, (V) -> Bool, (E, V) -> Bool), E) -> Bool)(((E : (E) -> Bool), (V : (V) -> Bool), (Ter : (E, V) -> Bool))) == E")))
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
 }
 
 ///|
-/// `edges`
-pub fn edges() -> @kernel.Thm {
-  thm_store.get("edges")
+/// edges
+fn step_1() -> Unit raise {
+  thm_store.set("edges", @pair.new_definition(@term_syntax.parse_term("(edges : (((E) -> Bool, (V) -> Bool, (E, V) -> Bool), E) -> Bool)(((E : (E) -> Bool), (V : (V) -> Bool), (Ter : (E, V) -> Bool))) == E")))
 }
 
 ///|
@@ -22,21 +22,9 @@ fn step_2() -> Unit raise {
 }
 
 ///|
-/// `vertices`
-pub fn vertices() -> @kernel.Thm {
-  thm_store.get("vertices")
-}
-
-///|
 /// termini
 fn step_3() -> Unit raise {
   thm_store.set("termini", @pair.new_definition(@term_syntax.parse_term("(termini : (((E) -> Bool, (V) -> Bool, (E, V) -> Bool), E, V) -> Bool)(((E : (E) -> Bool), (V : (V) -> Bool), (Ter : (E, V) -> Bool))) == Ter")))
-}
-
-///|
-/// `termini`
-pub fn termini() -> @kernel.Thm {
-  thm_store.get("termini")
 }
 
 ///|
@@ -46,23 +34,11 @@ fn step_4() -> Unit raise {
 }
 
 ///|
-/// `graph`
-pub fn graph() -> @kernel.Thm {
-  thm_store.get("graph")
-}
-
-///|
 /// TERMINI_IN_VERTICES
 fn step_5() -> Unit raise {
   let t1 = @meson.meson_tac(@list.List([]))
-  let t2 = @tactics.then_tac(@simp.rewrite_tac(@list.List([graph(), @sets.extension(), @sets.in_insert(), @sets.not_in_empty()])), t1)
+  let t2 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("graph"), @sets.thm("EXTENSION"), @sets.thm("IN_INSERT"), @sets.thm("NOT_IN_EMPTY")])), t1)
   thm_store.set("TERMINI_IN_VERTICES", @tactics.prove(@term_syntax.parse_term("∀ G : ((_) -> Bool, (_) -> Bool, (_, _) -> Bool), ∀ e : _, ∀ v : _, graph(G) && IN(e, edges(G)) && IN(v, termini(G, e)) → IN(v, vertices(G))"), t2))
-}
-
-///|
-/// `TERMINI_IN_VERTICES`
-pub fn termini_in_vertices() -> @kernel.Thm {
-  thm_store.get("TERMINI_IN_VERTICES")
 }
 
 ///|
@@ -72,48 +48,24 @@ fn step_6() -> Unit raise {
 }
 
 ///|
-/// `connects`
-pub fn connects() -> @kernel.Thm {
-  thm_store.get("connects")
-}
-
-///|
 /// delete_edge
 fn step_7() -> Unit raise {
   thm_store.set("delete_edge", @pair.new_definition(@term_syntax.parse_term("(delete_edge : (_, ((_) -> Bool, _, _)) -> ((_) -> Bool, _, _))((e : _), ((E : (_) -> Bool), (V : _), (Ter : _))) == (DELETE(E, e), V, Ter)")))
 }
 
 ///|
-/// `delete_edge`
-pub fn delete_edge() -> @kernel.Thm {
-  thm_store.get("delete_edge")
-}
-
-///|
 /// DELETE_EDGE_CLAUSES
 fn step_8() -> Unit raise {
-  let t3 = @simp.rewrite_tac(@list.List([@pair.forall_pair_thm(), delete_edge(), edges(), vertices(), termini()]))
+  let t3 = @simp.rewrite_tac(@list.List([@pair.thm("FORALL_PAIR_THM"), thm_store.get("delete_edge"), thm_store.get("edges"), thm_store.get("vertices"), thm_store.get("termini")]))
   thm_store.set("DELETE_EDGE_CLAUSES", @tactics.prove(@term_syntax.parse_term("(∀ G : ((_) -> Bool, (_) -> Bool, (_, _) -> Bool), edges(delete_edge((e : _), G)) == DELETE(edges(G), e)) && (∀ G : ((_) -> Bool, (_) -> Bool, (_, _) -> Bool), vertices(delete_edge(e, G)) == vertices(G)) && (∀ G : ((_) -> Bool, (_) -> Bool, (_, _) -> Bool), termini(delete_edge(e, G)) == termini(G))"), t3))
-}
-
-///|
-/// `DELETE_EDGE_CLAUSES`
-pub fn delete_edge_clauses() -> @kernel.Thm {
-  thm_store.get("DELETE_EDGE_CLAUSES")
 }
 
 ///|
 /// GRAPH_DELETE_EDGE
 fn step_9() -> Unit raise {
   let t4 = @meson.meson_tac(@list.List([]))
-  let t5 = @tactics.then_tac(@simp.rewrite_tac(@list.List([graph(), delete_edge_clauses(), @sets.in_delete()])), t4)
+  let t5 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("graph"), thm_store.get("DELETE_EDGE_CLAUSES"), @sets.thm("IN_DELETE")])), t4)
   thm_store.set("GRAPH_DELETE_EDGE", @tactics.prove(@term_syntax.parse_term("∀ G : ((_) -> Bool, (_) -> Bool, (_, _) -> Bool), ∀ e : _, graph(G) → graph(delete_edge(e, G))"), t5))
-}
-
-///|
-/// `GRAPH_DELETE_EDGE`
-pub fn graph_delete_edge() -> @kernel.Thm {
-  thm_store.get("GRAPH_DELETE_EDGE")
 }
 
 ///|
@@ -123,21 +75,9 @@ fn step_10() -> Unit raise {
 }
 
 ///|
-/// `locally_finite`
-pub fn locally_finite() -> @kernel.Thm {
-  thm_store.get("locally_finite")
-}
-
-///|
 /// localdegree
 fn step_11() -> Unit raise {
   thm_store.set("localdegree", @pair.new_definition(@term_syntax.parse_term("(localdegree : (((_) -> Bool, (_) -> Bool, (_, _) -> Bool), _, _) -> Num)((G : ((_) -> Bool, (_) -> Bool, (_, _) -> Bool)), (v : _), (e : _)) == (if termini(G, e) == INSERT(v, EMPTY) { 2 } else { if IN(v, termini(G, e)) { 1 } else { 0 } })")))
-}
-
-///|
-/// `localdegree`
-pub fn localdegree() -> @kernel.Thm {
-  thm_store.get("localdegree")
 }
 
 ///|
@@ -147,16 +87,10 @@ fn step_12() -> Unit raise {
 }
 
 ///|
-/// `degree`
-pub fn degree() -> @kernel.Thm {
-  thm_store.get("degree")
-}
-
-///|
 /// DEGREE_DELETE_EDGE
 fn step_13() -> Unit raise {
-  let t35 = @simp.simp_tac(@list.List([localdegree(), delete_edge_clauses()]))
-  let t34 = @tactics.match_mp_tac(@iterate.nsum_eq())
+  let t35 = @simp.simp_tac(@list.List([thm_store.get("localdegree"), thm_store.get("DELETE_EDGE_CLAUSES")]))
+  let t34 = @tactics.match_mp_tac(@iterate.thm("NSUM_EQ"))
   let t33 = @list.List([@tactics.all_tac, @tactics.then_tac(@tactics.then_tac(@class.cond_cases_tac, @simp.asm_rewrite_tac(@list.List([]))), @int.arith_tac)])
   let t32 = @tactics.subgoal_then(@term_syntax.parse_term("nsum({(e' : E) | (IN(e', edges((G : ((E) -> Bool, (V) -> Bool, (E, V) -> Bool)))) && !(e' == (e : E))) && IN((v : V), termini(G, e'))}, localdegree(delete_edge(e, G), v)) == nsum({(e' : E) | (IN(e', edges(G)) && !(e' == e)) && IN(v, termini(G, e'))}, localdegree(G, v))"), fn(x29 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s30 = @tactics.subst1_tac(x29)
@@ -164,58 +98,34 @@ fn step_13() -> Unit raise {
       s30(x31)
     }
   })
-  let t28 = @simp.asm_rewrite_tac(@list.List([localdegree()]))
-  let t27 = @simp.rewrite_tac(@list.List([@sets.in_elim_thm()]))
-  let t25 = @meson.asm_meson_tac(@list.List([locally_finite(), termini_in_vertices()]))
-  let t24 = @simp.simp_tac(@list.List([@sets.in_elim_thm(), @sets.subset()]))
+  let t28 = @simp.asm_rewrite_tac(@list.List([thm_store.get("localdegree")]))
+  let t27 = @simp.rewrite_tac(@list.List([@sets.thm("IN_ELIM_THM")]))
+  let t25 = @meson.asm_meson_tac(@list.List([thm_store.get("locally_finite"), thm_store.get("TERMINI_IN_VERTICES")]))
+  let t24 = @simp.simp_tac(@list.List([@sets.thm("IN_ELIM_THM"), @sets.thm("SUBSET")]))
   let t23 = @tactics.exists_tac(@term_syntax.parse_term("{(e : E) | IN(e, edges((G : ((E) -> Bool, (V) -> Bool, (E, V) -> Bool)))) && IN((v : V), termini(G, e))}"))
-  let t26 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@sets.finite_subset()), t23), t24), t25), @tactics.all_tac])
+  let t26 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@sets.thm("FINITE_SUBSET")), t23), t24), t25), @tactics.all_tac])
   let t22 = @tactics.subgoal_then(@term_syntax.parse_term("FINITE({(e' : E) | (IN(e', edges((G : ((E) -> Bool, (V) -> Bool, (E, V) -> Bool)))) && !(e' == (e : E))) && IN((v : V), termini(G, e'))})"), fn(x20 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     let th = x20
-    @simp.simp_tac(@list.List([@iterate.nsum_clauses(), th]))
+    @simp.simp_tac(@list.List([@iterate.thm("NSUM_CLAUSES"), th]))
   })
-  let t18 = @simp.rewrite_tac(@list.List([delete_edge_clauses()]))
-  let t17 = @simp.rewrite_tac(@list.List([@sets.in_elim_thm(), localdegree()]))
-  let t16 = @tactics.match_mp_tac(@iterate.nsum_eq())
-  let t19 = @list.List([@tactics.all_tac, @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@class.cond_cases_tac, @list.List([@meson.asm_meson_tac(@list.List([@sets.in_sing(), @sets.extension()])), @tactics.all_tac])), t16), t17), t18)])
+  let t18 = @simp.rewrite_tac(@list.List([thm_store.get("DELETE_EDGE_CLAUSES")]))
+  let t17 = @simp.rewrite_tac(@list.List([@sets.thm("IN_ELIM_THM"), thm_store.get("localdegree")]))
+  let t16 = @tactics.match_mp_tac(@iterate.thm("NSUM_EQ"))
+  let t19 = @list.List([@tactics.all_tac, @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@class.cond_cases_tac, @list.List([@meson.asm_meson_tac(@list.List([@sets.thm("IN_SING"), @sets.thm("EXTENSION")])), @tactics.all_tac])), t16), t17), t18)])
   let t15 = @simp.asm_rewrite_tac(@list.List([]))
   let t14 = @class.asm_cases_tac(@term_syntax.parse_term("IN((v : V), termini((G : ((E) -> Bool, (V) -> Bool, (E, V) -> Bool)), (e : E)))"))
   let t12 = @meson.asm_meson_tac(@list.List([]))
-  let t11 = @simp.asm_rewrite_tac(@list.List([@sets.in_elim_thm(), @sets.in_insert()]))
-  let t13 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.extension()])), @tactics.gen_tac), @class.cond_cases_tac), t11), t12), @tactics.all_tac])
+  let t11 = @simp.asm_rewrite_tac(@list.List([@sets.thm("IN_ELIM_THM"), @sets.thm("IN_INSERT")]))
+  let t13 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.thm("EXTENSION")])), @tactics.gen_tac), @class.cond_cases_tac), t11), t12), @tactics.all_tac])
   let t10 = @tactics.subgoal_then(@term_syntax.parse_term("{(e : E) | IN(e, edges((G : ((E) -> Bool, (V) -> Bool, (E, V) -> Bool)))) && IN((v : V), termini(G, e))} == (if IN(v, termini(G, (e : E))) { INSERT(e, {(e' : E) | (IN(e', edges(G)) && !(e' == e)) && IN(v, termini(G, e'))}) } else { {(e' : E) | (IN(e', edges(G)) && !(e' == e)) && IN(v, termini(G, e'))} })"), fn(x7 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s8 = @tactics.subst1_tac(x7)
     fn(x9 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
       s8(x9)
     }
   })
-  let t6 = @simp.rewrite_tac(@list.List([degree(), delete_edge_clauses(), @sets.in_delete()]))
+  let t6 = @simp.rewrite_tac(@list.List([thm_store.get("degree"), thm_store.get("DELETE_EDGE_CLAUSES"), @sets.thm("IN_DELETE")]))
   let t36 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t6), t10), t13), t14), t15), t19), t22), t26), t27), t28), t32), t33), t34), t35)
   thm_store.set("DEGREE_DELETE_EDGE", @tactics.prove(@term_syntax.parse_term("∀ G : ((E) -> Bool, (V) -> Bool, (E, V) -> Bool), ∀ e : E, ∀ v : V, graph(G) && locally_finite(G) && IN(e, edges(G)) → degree(G, v) == (if termini(G, e) == INSERT(v, EMPTY) { degree(delete_edge(e, G), v) + 2 } else { if IN(v, termini(G, e)) { degree(delete_edge(e, G), v) + 1 } else { degree(delete_edge(e, G), v) } })"), t36))
-}
-
-///|
-/// `DEGREE_DELETE_EDGE`
-pub fn degree_delete_edge() -> @kernel.Thm {
-  thm_store.get("DEGREE_DELETE_EDGE")
-}
-
-///|
-/// `eulerian_RULES`
-pub fn eulerian_rules() -> @kernel.Thm {
-  thm_store.get("eulerian_RULES")
-}
-
-///|
-/// `eulerian_INDUCT`
-pub fn eulerian_induct() -> @kernel.Thm {
-  thm_store.get("eulerian_INDUCT")
-}
-
-///|
-/// `eulerian_CASES`
-pub fn eulerian_cases() -> @kernel.Thm {
-  thm_store.get("eulerian_CASES")
 }
 
 ///|
@@ -230,28 +140,22 @@ fn step_14() -> Unit raise {
 ///|
 /// EULERIAN_FINITE
 fn step_15() -> Unit raise {
-  let t37 = @simp.simp_tac(@list.List([delete_edge_clauses(), @sets.finite_delete(), @sets.finite_rules()]))
-  let t38 = @tactics.then_tac(@tactics.match_mp_tac(eulerian_induct()), t37)
+  let t37 = @simp.simp_tac(@list.List([thm_store.get("DELETE_EDGE_CLAUSES"), @sets.thm("FINITE_DELETE"), @sets.thm("FINITE_RULES")]))
+  let t38 = @tactics.then_tac(@tactics.match_mp_tac(thm_store.get("eulerian_INDUCT")), t37)
   thm_store.set("EULERIAN_FINITE", @tactics.prove(@term_syntax.parse_term("∀ G : ((_) -> Bool, (_) -> Bool, (_, _) -> Bool), ∀ es : List[_], ∀ ab : (_, _), eulerian(G, es, ab) → FINITE(edges(G))"), t38))
-}
-
-///|
-/// `EULERIAN_FINITE`
-pub fn eulerian_finite() -> @kernel.Thm {
-  thm_store.get("EULERIAN_FINITE")
 }
 
 ///|
 /// EULERIAN_ODD_LEMMA
 fn step_16() -> Unit raise {
   let t80 = @meson.asm_meson_tac(@list.List([]))
-  let t79 = @simp.asm_simp_tac(@list.List([@arith.odd_add(), @calc_num.arith()]))
+  let t79 = @simp.asm_simp_tac(@list.List([@arith.thm("ODD_ADD"), @calc_num.thm("ARITH")]))
   let t78 = @simp.asm_rewrite_tac(@list.List([@sets.set_rule(@term_syntax.parse_term("(INSERT((a : _), INSERT((b : _), EMPTY)) == INSERT((v : _), EMPTY)) == (a == b && a == v)"))]))
-  let t76 = @simp.asm_simp_tac(@list.List([@arith.odd_add(), @calc_num.arith()]))
+  let t76 = @simp.asm_simp_tac(@list.List([@arith.thm("ODD_ADD"), @calc_num.thm("ARITH")]))
   let t77 = @list.List([@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.set_rule(@term_syntax.parse_term("(INSERT((a : _), INSERT(a, EMPTY)) == INSERT((v : _), EMPTY)) == (v == a)"))])), @class.cond_cases_tac), t76), @tactics.all_tac])
   let t75 = @simp.asm_rewrite_tac(@list.List([]))
   let t74 = @class.asm_cases_tac(@term_syntax.parse_term("(b : V) == (a : V)"))
-  let t73 = @simp.rewrite_tac(@list.List([@sets.in_insert(), @sets.not_in_empty()]))
+  let t73 = @simp.rewrite_tac(@list.List([@sets.thm("IN_INSERT"), @sets.thm("NOT_IN_EMPTY")]))
   let t72 = @tactics.disch_then(fn(x69 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s70 = @tactics.subst1_tac(x69)
     fn(x71 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
@@ -260,7 +164,7 @@ fn step_16() -> Unit raise {
   })
   let t66 = @simp.gen_rewrite_rule(fn(x65 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     x65
-  }, @list.List([connects()]))
+  }, @list.List([thm_store.get("connects")]))
   let t68 = @tactics.first_x_assum(fn(x67 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     (fn(x62 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
       let s63 = @tactics.mp_tac(x62)
@@ -271,45 +175,39 @@ fn step_16() -> Unit raise {
   })
   let t61 = @simp.asm_rewrite_tac(@list.List([]))
   let t59 = @term_syntax.parse_term("(e : E)")
-  let t60 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(G : ((E) -> Bool, (V) -> Bool, (E, V) -> Bool))"), t59]), termini_in_vertices()))
+  let t60 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(G : ((E) -> Bool, (V) -> Bool, (E, V) -> Bool))"), t59]), thm_store.get("TERMINI_IN_VERTICES")))
   let t58 = @tactics.disch_then(fn(x55 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s56 = @tactics.subst1_tac(x55)
     fn(x57 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
       s56(x57)
     }
   })
-  let t53 = @simp.asm_simp_tac(@list.List([@sets.subset(), @sets.in_elim_thm()]))
+  let t53 = @simp.asm_simp_tac(@list.List([@sets.thm("SUBSET"), @sets.thm("IN_ELIM_THM")]))
   let t52 = @tactics.exists_tac(@term_syntax.parse_term("edges((G : ((E) -> Bool, (V) -> Bool, (E, V) -> Bool)))"))
-  let t51 = @tactics.match_mp_tac(@sets.finite_subset())
-  let t54 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.asm_rewrite_tac(@list.List([locally_finite()])), @tactics.gen_tac), @tactics.disch_tac), t51), t52), t53), @tactics.all_tac])
+  let t51 = @tactics.match_mp_tac(@sets.thm("FINITE_SUBSET"))
+  let t54 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.asm_rewrite_tac(@list.List([thm_store.get("locally_finite")])), @tactics.gen_tac), @tactics.disch_tac), t51), t52), t53), @tactics.all_tac])
   let t48 = @term_syntax.parse_term("(v : V)")
   let t49 = @term_syntax.parse_term("(e : E)")
-  let t50 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(G : ((E) -> Bool, (V) -> Bool, (E, V) -> Bool))"), t49, t48]), degree_delete_edge()))
+  let t50 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(G : ((E) -> Bool, (V) -> Bool, (E, V) -> Bool))"), t49, t48]), thm_store.get("DEGREE_DELETE_EDGE")))
   let t47 = @tactics.x_gen_tac(@term_syntax.parse_term("(v : V)"))
-  let t46 = @simp.asm_simp_tac(@list.List([graph_delete_edge()]))
+  let t46 = @simp.asm_simp_tac(@list.List([thm_store.get("GRAPH_DELETE_EDGE")]))
   let t45 = @tactics.disch_then(fn(x43 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let th = x43
     @tactics.then_tac(@tactics.disch_tac, @tactics.mp_tac(th))
   })
   let t42 = @tactics.repeat_tac(@tactics.gen_tac)
-  let t41 = @simp.simp_tac(@list.List([graph_delete_edge(), @sets.finite_delete(), delete_edge_clauses()]))
-  let t39 = @simp.simp_tac(@list.List([@iterate.nsum_clauses(), @sets.finite_rules(), @calc_num.arith()]))
-  let t40 = @list.List([@tactics.then_tac(@simp.simp_tac(@list.List([degree(), @sets.not_in_empty(), @sets.set_rule(@term_syntax.parse_term("{(x : _) | false} == {}"))])), t39), @tactics.all_tac])
-  let t81 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.match_mp_tac(eulerian_induct()), @tactics.conj_tac), t40), t41), t42), t45), t46), @tactics.strip_tac), t47), @tactics.disch_tac), t50), @tactics.ants_tac), t54), t58), t60), t61), t68), t72), t73), t74), t75), t77), t78), @class.cond_cases_tac), t79), t80)
+  let t41 = @simp.simp_tac(@list.List([thm_store.get("GRAPH_DELETE_EDGE"), @sets.thm("FINITE_DELETE"), thm_store.get("DELETE_EDGE_CLAUSES")]))
+  let t39 = @simp.simp_tac(@list.List([@iterate.thm("NSUM_CLAUSES"), @sets.thm("FINITE_RULES"), @calc_num.thm("ARITH")]))
+  let t40 = @list.List([@tactics.then_tac(@simp.simp_tac(@list.List([thm_store.get("degree"), @sets.thm("NOT_IN_EMPTY"), @sets.set_rule(@term_syntax.parse_term("{(x : _) | false} == {}"))])), t39), @tactics.all_tac])
+  let t81 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.match_mp_tac(thm_store.get("eulerian_INDUCT")), @tactics.conj_tac), t40), t41), t42), t45), t46), @tactics.strip_tac), t47), @tactics.disch_tac), t50), @tactics.ants_tac), t54), t58), t60), t61), t68), t72), t73), t74), t75), t77), t78), @class.cond_cases_tac), t79), t80)
   thm_store.set("EULERIAN_ODD_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ G : ((E) -> Bool, (V) -> Bool, (E, V) -> Bool), ∀ es : List[E], ∀ ab : (V, V), eulerian(G, es, ab) → graph(G) → FINITE(edges(G)) && (∀ v : V, IN(v, vertices(G)) → ODD(degree(G, v)) == (!(FST(ab) == SND(ab)) && (v == FST(ab) || v == SND(ab))))"), t81))
-}
-
-///|
-/// `EULERIAN_ODD_LEMMA`
-pub fn eulerian_odd_lemma() -> @kernel.Thm {
-  thm_store.get("EULERIAN_ODD_LEMMA")
 }
 
 ///|
 /// EULERIAN_ODD
 fn step_17() -> Unit raise {
-  let t95 = @simp.asm_simp_tac(@list.List([@pair.fst(), @pair.snd()]))
-  let t92 = @drule.match_mp(eulerian_odd_lemma())
+  let t95 = @simp.asm_simp_tac(@list.List([@pair.thm("FST"), @pair.thm("SND")]))
+  let t92 = @drule.match_mp(thm_store.get("EULERIAN_ODD_LEMMA"))
   let t94 = @tactics.disch_then(fn(x93 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     (fn(x89 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
       let s90 = @tactics.mp_tac(x89)
@@ -334,15 +232,9 @@ fn step_17() -> Unit raise {
 }
 
 ///|
-/// `EULERIAN_ODD`
-pub fn eulerian_odd() -> @kernel.Thm {
-  thm_store.get("EULERIAN_ODD")
-}
-
-///|
 /// KOENIGSBERG
 fn step_18() -> Unit raise {
-  let t127 = @simp.rewrite_tac(@list.List([@calc_num.arith()]))
+  let t127 = @simp.rewrite_tac(@list.List([@calc_num.thm("ARITH")]))
   let t126 = @tactics.disch_then(fn(x121 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     let th_1 = x121
     let t125 = @tactics.mp_tac(@bool.spec(@term_syntax.parse_term("3"), th_1))
@@ -351,38 +243,32 @@ fn step_18() -> Unit raise {
     @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.mp_tac(@bool.spec(@term_syntax.parse_term("0"), th_1)), t123), t124), t125)
   })
   let t120 = @simp.rewrite_tac(@list.List([@sets.set_rule(@term_syntax.parse_term("(INSERT((a : _), INSERT((b : _), EMPTY)) == INSERT((x : _), EMPTY)) == (x == a && a == b)"))]))
-  let t119 = @simp.asm_rewrite_tac(@list.List([localdegree(), @sets.in_insert(), @sets.not_in_empty(), @calc_num.arith()]))
-  let t118 = @simp.rewrite_tac(@list.List([@sets.in_insert(), @sets.not_in_empty(), @calc_num.arith()]))
-  let t117 = @simp.simp_tac(@list.List([@iterate.nsum_clauses(), @sets.finite_insert(), @sets.finite_empty()]))
+  let t119 = @simp.asm_rewrite_tac(@list.List([thm_store.get("localdegree"), @sets.thm("IN_INSERT"), @sets.thm("NOT_IN_EMPTY"), @calc_num.thm("ARITH")]))
+  let t118 = @simp.rewrite_tac(@list.List([@sets.thm("IN_INSERT"), @sets.thm("NOT_IN_EMPTY"), @calc_num.thm("ARITH")]))
+  let t117 = @simp.simp_tac(@list.List([@iterate.thm("NSUM_CLAUSES"), @sets.thm("FINITE_INSERT"), @sets.thm("FINITE_EMPTY")]))
   let t116 = @simp.rewrite_tac(@list.List([@sets.set_rule(@term_syntax.parse_term("{(x : _) | x == (a : _)} == {a}"))]))
   let t115 = @simp.rewrite_tac(@list.List([@sets.set_rule(@term_syntax.parse_term("{(x : _) | x == (a : _) || (P : (_) -> Bool)(x)} == INSERT(a, {(x : _) | P(x)})"))]))
-  let t114 = @simp.rewrite_tac(@list.List([@class.de_morgan_thm()]))
-  let t113 = @simp.asm_rewrite_tac(@list.List([@sets.in_insert(), @sets.not_in_empty(), @calc_num.arith()]))
+  let t114 = @simp.rewrite_tac(@list.List([@class.thm("DE_MORGAN_THM")]))
+  let t113 = @simp.asm_rewrite_tac(@list.List([@sets.thm("IN_INSERT"), @sets.thm("NOT_IN_EMPTY"), @calc_num.thm("ARITH")]))
   let t112 = @simp.simp_tac(@list.List([@class.taut(@term_syntax.parse_term("((a : Bool) || (b : Bool) → (c : Bool)) == ((a → c) && (b → c))"))]))
-  let t111 = @simp.asm_rewrite_tac(@list.List([@sets.in_insert(), @sets.not_in_empty()]))
+  let t111 = @simp.asm_rewrite_tac(@list.List([@sets.thm("IN_INSERT"), @sets.thm("NOT_IN_EMPTY")]))
   let t110 = @simp.simp_tac(@list.List([@class.taut(@term_syntax.parse_term("(IN((a : _), (s : (_) -> Bool)) && IN((k : _), (t : (_) -> Bool))) == !(IN(a, s) → !IN(k, t))"))]))
-  let t109 = @simp.asm_rewrite_tac(@list.List([degree(), edges()]))
+  let t109 = @simp.asm_rewrite_tac(@list.List([thm_store.get("degree"), thm_store.get("edges")]))
   let t108 = @simp.simp_tac(@list.List([@class.taut(@term_syntax.parse_term("((a : Bool) || (b : Bool) → (c : Bool)) == ((a → c) && (b → c))"))]))
-  let t107 = @simp.asm_rewrite_tac(@list.List([@sets.in_insert(), @sets.not_in_empty()]))
+  let t107 = @simp.asm_rewrite_tac(@list.List([@sets.thm("IN_INSERT"), @sets.thm("NOT_IN_EMPTY")]))
   let t105 = @meson.meson_tac(@list.List([]))
   let t104 = @simp.asm_rewrite_tac(@list.List([@sets.set_rule(@term_syntax.parse_term("(INSERT((a : _), INSERT((b : _), EMPTY)) == INSERT((x : _), INSERT((y : _), EMPTY))) == (a == x && b == y || a == y && b == x)"))]))
-  let t103 = @simp.rewrite_tac(@list.List([@sets.in_insert(), @sets.not_in_empty()]))
-  let t106 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.asm_rewrite_tac(@list.List([graph()])), @tactics.gen_tac), t103), @tactics.strip_tac), t104), t105), @tactics.all_tac])
+  let t103 = @simp.rewrite_tac(@list.List([@sets.thm("IN_INSERT"), @sets.thm("NOT_IN_EMPTY")]))
+  let t106 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.asm_rewrite_tac(@list.List([thm_store.get("graph")])), @tactics.gen_tac), t103), @tactics.strip_tac), t104), t105), @tactics.all_tac])
   let t102 = @tactics.disch_then(fn(x100 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let th = x100
     @tactics.then_tac(@tactics.disch_tac, @tactics.mp_tac(th))
   })
-  let t99 = @tactics.repeat_tac(@tactics.then_tac(@tactics.match_mp_tac(@theorems.mono_forall()), @tactics.gen_tac))
-  let t98 = @simp.rewrite_tac(@list.List([@class.not_exists_thm()]))
-  let t97 = @tactics.mp_tac(@bool.ispec(@term_syntax.parse_term("(G : ((Num) -> Bool, (Num) -> Bool, (Num, Num) -> Bool))"), eulerian_odd()))
+  let t99 = @tactics.repeat_tac(@tactics.then_tac(@tactics.match_mp_tac(@theorems.thm("MONO_FORALL")), @tactics.gen_tac))
+  let t98 = @simp.rewrite_tac(@list.List([@class.thm("NOT_EXISTS_THM")]))
+  let t97 = @tactics.mp_tac(@bool.ispec(@term_syntax.parse_term("(G : ((Num) -> Bool, (Num) -> Bool, (Num, Num) -> Bool))"), thm_store.get("EULERIAN_ODD")))
   let t128 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.strip_tac), t97), t98), t99), t102), @tactics.ants_tac), t106), t107), t108), t109), t110), t111), t112), t113), t114), t115), t116), t117), t118), t119), t120), t126), t127), @int.arith_tac)
   thm_store.set("KOENIGSBERG", @tactics.prove(@term_syntax.parse_term("∀ G : ((Num) -> Bool, (Num) -> Bool, (Num, Num) -> Bool), vertices(G) == INSERT(0, INSERT(1, INSERT(2, INSERT(3, EMPTY)))) && edges(G) == INSERT(10, INSERT(20, INSERT(30, INSERT(40, INSERT(50, INSERT(60, INSERT(70, EMPTY))))))) && termini(G, 10) == INSERT(0, INSERT(1, EMPTY)) && termini(G, 20) == INSERT(0, INSERT(2, EMPTY)) && termini(G, 30) == INSERT(0, INSERT(3, EMPTY)) && termini(G, 40) == INSERT(1, INSERT(2, EMPTY)) && termini(G, 50) == INSERT(1, INSERT(2, EMPTY)) && termini(G, 60) == INSERT(2, INSERT(3, EMPTY)) && termini(G, 70) == INSERT(2, INSERT(3, EMPTY)) → !(∃ es : List[Num], ∃ a : Num, ∃ b : Num, eulerian(G, es, (a, b)))"), t128))
-}
-
-///|
-/// `KOENIGSBERG`
-pub fn koenigsberg() -> @kernel.Thm {
-  thm_store.get("KOENIGSBERG")
 }
 
 ///|

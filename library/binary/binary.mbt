@@ -4,18 +4,24 @@
 let thm_store : @theory.Store = @theory.store("Library/binary")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// BOUNDED_FINITE
 fn step_1() -> Unit raise {
   let t3 = @simp.asm_simp_tac(
     @list.List([
-      @sets.subset(),
-      @iterate.in_numseg(),
-      @iterate.finite_numseg(),
-      @arith.le_0(),
+      @sets.thm("SUBSET"),
+      @iterate.thm("IN_NUMSEG"),
+      @iterate.thm("FINITE_NUMSEG"),
+      @arith.thm("LE_0"),
     ]),
   )
   let t2 = @tactics.exists_tac(@term_syntax.parse_term("op_dot_dot(0, (n : Num))"))
-  let t1 = @tactics.match_mp_tac(@sets.finite_subset())
+  let t1 = @tactics.match_mp_tac(@sets.thm("FINITE_SUBSET"))
   let t4 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1),
@@ -32,25 +38,19 @@ fn step_1() -> Unit raise {
 }
 
 ///|
-/// `BOUNDED_FINITE`
-pub fn bounded_finite() -> @kernel.Thm {
-  thm_store.get("BOUNDED_FINITE")
-}
-
-///|
 /// EVEN_NSUM
 fn step_2() -> Unit raise {
   let t6 = @simp.asm_simp_tac(
     @list.List([
-      @iterate.nsum_clauses(),
-      @calc_num.arith(),
-      @arith.even_add(),
-      @sets.in_insert(),
+      @iterate.thm("NSUM_CLAUSES"),
+      @calc_num.thm("ARITH"),
+      @arith.thm("EVEN_ADD"),
+      @sets.thm("IN_INSERT"),
     ]),
   )
-  let t5 = @tactics.match_mp_tac(@sets.finite_induct_strong())
+  let t5 = @tactics.match_mp_tac(@sets.thm("FINITE_INDUCT_STRONG"))
   let t7 = @tactics.then_tac(
-    @tactics.then_tac(@simp.rewrite_tac(@list.List([@theorems.imp_conj()])), t5),
+    @tactics.then_tac(@simp.rewrite_tac(@list.List([@theorems.thm("IMP_CONJ")])), t5),
     t6,
   )
   thm_store.set("EVEN_NSUM",
@@ -59,12 +59,6 @@ fn step_2() -> Unit raise {
       t7,
     ),
   )
-}
-
-///|
-/// `EVEN_NSUM`
-pub fn even_nsum() -> @kernel.Thm {
-  thm_store.get("EVEN_NSUM")
 }
 
 ///|
@@ -78,12 +72,6 @@ fn step_3() -> Unit raise {
 }
 
 ///|
-/// `bitset`
-pub fn bitset() -> @kernel.Thm {
-  thm_store.get("bitset")
-}
-
-///|
 /// binarysum
 fn step_4() -> Unit raise {
   thm_store.set("binarysum",
@@ -94,19 +82,13 @@ fn step_4() -> Unit raise {
 }
 
 ///|
-/// `binarysum`
-pub fn binarysum() -> @kernel.Thm {
-  thm_store.get("binarysum")
-}
-
-///|
 /// BITSET_BOUND_LEMMA
 fn step_5() -> Unit raise {
   let t8 = @meson.meson_tac(
-    @list.List([@arith.div_lt(), @arith.odd(), @arith.not_le()]),
+    @list.List([@arith.thm("DIV_LT"), @arith.thm("ODD"), @arith.thm("NOT_LE")]),
   )
   let t9 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([bitset(), @sets.in_elim_thm()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("bitset"), @sets.thm("IN_ELIM_THM")])),
     t8,
   )
   thm_store.set("BITSET_BOUND_LEMMA",
@@ -118,16 +100,10 @@ fn step_5() -> Unit raise {
 }
 
 ///|
-/// `BITSET_BOUND_LEMMA`
-pub fn bitset_bound_lemma() -> @kernel.Thm {
-  thm_store.get("BITSET_BOUND_LEMMA")
-}
-
-///|
 /// BITSET_BOUND_WEAK
 fn step_6() -> Unit raise {
   let t10 = @meson.meson_tac(
-    @list.List([bitset_bound_lemma(), @arith.lt_pow2_refl(), @arith.lte_trans()]),
+    @list.List([thm_store.get("BITSET_BOUND_LEMMA"), @arith.thm("LT_POW2_REFL"), @arith.thm("LTE_TRANS")]),
   )
   thm_store.set("BITSET_BOUND_WEAK",
     @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ i : Num, IN(i, bitset(n)) → i < n"), t10),
@@ -135,23 +111,17 @@ fn step_6() -> Unit raise {
 }
 
 ///|
-/// `BITSET_BOUND_WEAK`
-pub fn bitset_bound_weak() -> @kernel.Thm {
-  thm_store.get("BITSET_BOUND_WEAK")
-}
-
-///|
 /// FINITE_BITSET
 fn step_7() -> Unit raise {
   let t13 = @meson.meson_tac(
-    @list.List([@arith.lt_imp_le(), bitset_bound_weak()]),
+    @list.List([@arith.thm("LT_IMP_LE"), thm_store.get("BITSET_BOUND_WEAK")]),
   )
   let t12 = @simp.rewrite_tac(
     @list.List([
-      @iterate.finite_numseg(),
-      @iterate.in_numseg(),
-      @arith.le_0(),
-      @sets.subset(),
+      @iterate.thm("FINITE_NUMSEG"),
+      @iterate.thm("IN_NUMSEG"),
+      @arith.thm("LE_0"),
+      @sets.thm("SUBSET"),
     ]),
   )
   let t11 = @tactics.exists_tac(@term_syntax.parse_term("op_dot_dot(0, (n : Num))"))
@@ -160,7 +130,7 @@ fn step_7() -> Unit raise {
       @tactics.then_tac(
         @tactics.then_tac(
           @tactics.gen_tac,
-          @tactics.match_mp_tac(@sets.finite_subset()),
+          @tactics.match_mp_tac(@sets.thm("FINITE_SUBSET")),
         ),
         t11,
       ),
@@ -174,35 +144,23 @@ fn step_7() -> Unit raise {
 }
 
 ///|
-/// `FINITE_BITSET`
-pub fn finite_bitset() -> @kernel.Thm {
-  thm_store.get("FINITE_BITSET")
-}
-
-///|
 /// BITSET_0
 fn step_8() -> Unit raise {
   let t15 = @simp.simp_tac(
-    @list.List([@arith.div_0(), @arith.exp_eq_0(), @calc_num.arith()]),
+    @list.List([@arith.thm("DIV_0"), @arith.thm("EXP_EQ_0"), @calc_num.thm("ARITH")]),
   )
   let t16 = @tactics.then_tac(
     @simp.rewrite_tac(
       @list.List([
-        bitset(),
-        @sets.extension(),
-        @sets.not_in_empty(),
-        @sets.in_elim_thm(),
+        thm_store.get("bitset"),
+        @sets.thm("EXTENSION"),
+        @sets.thm("NOT_IN_EMPTY"),
+        @sets.thm("IN_ELIM_THM"),
       ]),
     ),
     t15,
   )
   thm_store.set("BITSET_0", @tactics.prove(@term_syntax.parse_term("bitset(0) == {}"), t16))
-}
-
-///|
-/// `BITSET_0`
-pub fn bitset_0() -> @kernel.Thm {
-  thm_store.get("BITSET_0")
 }
 
 ///|
@@ -217,14 +175,14 @@ fn step_9() -> Unit raise {
   )
   let t26 = @simp.simp_tac(
     @list.List([
-      @equal.gsym(@arith.div_div()),
-      @arith.mult_eq_0(),
-      @arith.exp_eq_0(),
-      @calc_num.arith(),
+      @equal.gsym(@arith.thm("DIV_DIV")),
+      @arith.thm("MULT_EQ_0"),
+      @arith.thm("EXP_EQ_0"),
+      @calc_num.thm("ARITH"),
     ]),
   )
   let t25 = @simp.rewrite_tac(
-    @list.List([@nums.suc_inj(), @theorems.unwind_thm1(), @arith.exp()]),
+    @list.List([@nums.thm("SUC_INJ"), @theorems.thm("UNWIND_THM1"), @arith.thm("EXP")]),
   )
   let t24 = @tactics.disch_then(fn(
     _ : @kernel.Thm,
@@ -251,21 +209,21 @@ fn step_9() -> Unit raise {
   })
   let t22 = @simp.rewrite_tac(
     @list.List([
-      @calc_num.arith(),
-      @arith.odd_mult(),
-      @arith.div_1(),
-      @nums.not_suc(),
-      @arith.odd_add(),
+      @calc_num.thm("ARITH"),
+      @arith.thm("ODD_MULT"),
+      @arith.thm("DIV_1"),
+      @nums.thm("NOT_SUC"),
+      @arith.thm("ODD_ADD"),
     ]),
   )
-  let t21 = @tactics.match_mp_tac(@nums.num_induction())
+  let t21 = @tactics.match_mp_tac(@nums.thm("num_INDUCTION"))
   let t20 = @simp.rewrite_tac(
     @list.List([
-      bitset(),
-      @sets.extension(),
-      @sets.in_insert(),
-      @sets.in_elim_thm(),
-      @sets.in_image(),
+      thm_store.get("bitset"),
+      @sets.thm("EXTENSION"),
+      @sets.thm("IN_INSERT"),
+      @sets.thm("IN_ELIM_THM"),
+      @sets.thm("IN_IMAGE"),
     ]),
   )
   let t19 = @list.List([
@@ -342,42 +300,36 @@ fn step_9() -> Unit raise {
 }
 
 ///|
-/// `BITSET_STEP`
-pub fn bitset_step() -> @kernel.Thm {
-  thm_store.get("BITSET_STEP")
-}
-
-///|
 /// BINARYSUM_BITSET
 fn step_10() -> Unit raise {
   let t34 = @int.arith_rule(@term_syntax.parse_term("(m : Num) < SUC(2 * m)"))
   let t35 = @meson.asm_meson_tac(
     @list.List([
-      @arith.add_sym(),
+      @arith.thm("ADD_SYM"),
       @int.arith_rule(@term_syntax.parse_term("!(2 * (m : Num) == 0) → m < 2 * m")),
       t34,
     ]),
   )
   let t33 = @simp.rewrite_tac(
-    @list.List([@trivia.o_def(), @arith.exp(), @iterate.nsum_lmul()]),
+    @list.List([@trivia.thm("o_DEF"), @arith.thm("EXP"), @iterate.thm("NSUM_LMUL")]),
   )
   let t32 = @simp.simp_tac(
     @list.List([
-      bitset_step(),
-      @iterate.nsum_image(),
-      @nums.suc_inj(),
-      @arith.add1(),
-      finite_bitset(),
-      @calc_num.arith(),
-      @iterate.nsum_clauses(),
-      @sets.finite_image(),
-      @sets.in_image(),
+      thm_store.get("BITSET_STEP"),
+      @iterate.thm("NSUM_IMAGE"),
+      @nums.thm("SUC_INJ"),
+      @arith.thm("ADD1"),
+      thm_store.get("FINITE_BITSET"),
+      @calc_num.thm("ARITH"),
+      @iterate.thm("NSUM_CLAUSES"),
+      @sets.thm("FINITE_IMAGE"),
+      @sets.thm("IN_IMAGE"),
       @int.arith_rule(@term_syntax.parse_term("!(0 == (x : Num) + 1)")),
     ]),
   )
-  let t31 = @simp.rewrite_tac(@list.List([bitset_0(), @iterate.nsum_clauses()]))
-  let t30 = @tactics.match_mp_tac(@int.binary_induct())
-  let t29 = @simp.rewrite_tac(@list.List([binarysum()]))
+  let t31 = @simp.rewrite_tac(@list.List([thm_store.get("BITSET_0"), @iterate.thm("NSUM_CLAUSES")]))
+  let t30 = @tactics.match_mp_tac(@int.thm("BINARY_INDUCT"))
+  let t29 = @simp.rewrite_tac(@list.List([thm_store.get("binarysum")]))
   let t36 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -403,15 +355,9 @@ fn step_10() -> Unit raise {
 }
 
 ///|
-/// `BINARYSUM_BITSET`
-pub fn binarysum_bitset() -> @kernel.Thm {
-  thm_store.get("BINARYSUM_BITSET")
-}
-
-///|
 /// BITSET_EQ
 fn step_11() -> Unit raise {
-  let t37 = @meson.meson_tac(@list.List([binarysum_bitset()]))
+  let t37 = @meson.meson_tac(@list.List([thm_store.get("BINARYSUM_BITSET")]))
   thm_store.set("BITSET_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, (bitset(m) == bitset(n)) == (m == n)"),
@@ -421,24 +367,12 @@ fn step_11() -> Unit raise {
 }
 
 ///|
-/// `BITSET_EQ`
-pub fn bitset_eq() -> @kernel.Thm {
-  thm_store.get("BITSET_EQ")
-}
-
-///|
 /// BITSET_EQ_EMPTY
 fn step_12() -> Unit raise {
-  let t38 = @meson.meson_tac(@list.List([bitset_eq(), bitset_0()]))
+  let t38 = @meson.meson_tac(@list.List([thm_store.get("BITSET_EQ"), thm_store.get("BITSET_0")]))
   thm_store.set("BITSET_EQ_EMPTY",
     @tactics.prove(@term_syntax.parse_term("∀ n : Num, (bitset(n) == {}) == (n == 0)"), t38),
   )
-}
-
-///|
-/// `BITSET_EQ_EMPTY`
-pub fn bitset_eq_empty() -> @kernel.Thm {
-  thm_store.get("BITSET_EQ_EMPTY")
 }
 
 ///|
@@ -448,7 +382,7 @@ fn step_13() -> Unit raise {
   let t49 = @tactics.first_x_assum(@tactics.match_mp_tac)
   let t48 = @simp.rewrite_tac(
     @list.List([
-      @arith.exp(),
+      @arith.thm("EXP"),
       @int.arith_rule(@term_syntax.parse_term("((a : Num) + (b : Num) < 2 * a) == (b < a)")),
     ]),
   )
@@ -456,9 +390,9 @@ fn step_13() -> Unit raise {
     @tactics.then_tac(
       @simp.asm_simp_tac(
         @list.List([
-          @iterate.nsum_clauses(),
-          @sets.finite_delete(),
-          @sets.in_delete(),
+          @iterate.thm("NSUM_CLAUSES"),
+          @sets.thm("FINITE_DELETE"),
+          @sets.thm("IN_DELETE"),
         ]),
       ),
       t48,
@@ -466,18 +400,18 @@ fn step_13() -> Unit raise {
     t49,
   )
   let t47 = @simp.simp_tac(
-    @list.List([@sets.finite_insert(), @sets.finite_delete()]),
+    @list.List([@sets.thm("FINITE_INSERT"), @sets.thm("FINITE_DELETE")]),
   )
   let t51 = @list.List([
-    @tactics.then_tac(@tactics.match_mp_tac(@iterate.nsum_subset()), t47),
+    @tactics.then_tac(@tactics.match_mp_tac(@iterate.thm("NSUM_SUBSET")), t47),
     t50,
   ])
   let t46 = @tactics.exists_tac(
     @term_syntax.parse_term("nsum(INSERT((k : Num), DELETE((s : (Num) -> Bool), k)), (i : Num) => EXP(2, i))"),
   )
-  let t45 = @tactics.match_mp_tac(@arith.let_trans())
+  let t45 = @tactics.match_mp_tac(@arith.thm("LET_TRANS"))
   let t44 = @list.List([
-    @meson.asm_meson_tac(@list.List([bounded_finite(), @arith.le_lt()])),
+    @meson.asm_meson_tac(@list.List([thm_store.get("BOUNDED_FINITE"), @arith.thm("LE_LT")])),
     @tactics.all_tac,
   ])
   let t43 = @tactics.subgoal_then(@term_syntax.parse_term("FINITE((s : (Num) -> Bool))"), fn(
@@ -539,11 +473,11 @@ fn step_13() -> Unit raise {
                     @nums.induct_tac,
                     @simp.simp_tac(
                       @list.List([
-                        @arith.lt(),
-                        @equal.gsym(@class.not_exists_thm()),
-                        @sets.member_not_empty(),
-                        @iterate.nsum_clauses(),
-                        @calc_num.arith(),
+                        @arith.thm("LT"),
+                        @equal.gsym(@class.thm("NOT_EXISTS_THM")),
+                        @sets.thm("MEMBER_NOT_EMPTY"),
+                        @iterate.thm("NSUM_CLAUSES"),
+                        @calc_num.thm("ARITH"),
                       ]),
                     ),
                   ),
@@ -572,40 +506,34 @@ fn step_13() -> Unit raise {
 }
 
 ///|
-/// `BINARYSUM_BOUND_LEMMA`
-pub fn binarysum_bound_lemma() -> @kernel.Thm {
-  thm_store.get("BINARYSUM_BOUND_LEMMA")
-}
-
-///|
 /// BINARYSUM_DIV_DIVISIBLE
 fn step_14() -> Unit raise {
   let t57 = @int.arith_rule(@term_syntax.parse_term("(i : Num) <= (k : Num) → i + (k - i) == k"))
-  let t58 = @simp.simp_tac(@list.List([@equal.gsym(@arith.exp_add()), t57]))
+  let t58 = @simp.simp_tac(@list.List([@equal.gsym(@arith.thm("EXP_ADD")), t57]))
   let t56 = @simp.simp_tac(
     @list.List([
-      @sets.in_insert(),
-      @arith.add_assoc(),
-      @arith.eq_add_rcancel(),
-      @arith.left_add_distrib(),
+      @sets.thm("IN_INSERT"),
+      @arith.thm("ADD_ASSOC"),
+      @arith.thm("EQ_ADD_RCANCEL"),
+      @arith.thm("LEFT_ADD_DISTRIB"),
     ]),
   )
   let t55 = @simp.simp_tac(
     @list.List([
-      @iterate.nsum_clauses(),
-      @arith.div_0(),
-      @arith.exp_eq_0(),
-      @calc_num.arith_eq(),
-      @arith.mult_clauses(),
+      @iterate.thm("NSUM_CLAUSES"),
+      @arith.thm("DIV_0"),
+      @arith.thm("EXP_EQ_0"),
+      @calc_num.thm("ARITH_EQ"),
+      @arith.thm("MULT_CLAUSES"),
     ]),
   )
-  let t54 = @tactics.match_mp_tac(@sets.finite_induct_strong())
+  let t54 = @tactics.match_mp_tac(@sets.thm("FINITE_INDUCT_STRONG"))
   let t59 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.then_tac(
           @simp.rewrite_tac(
-            @list.List([@theorems.imp_conj(), @theorems.right_forall_imp_thm()]),
+            @list.List([@theorems.thm("IMP_CONJ"), @theorems.thm("RIGHT_FORALL_IMP_THM")]),
           ),
           t54,
         ),
@@ -624,27 +552,21 @@ fn step_14() -> Unit raise {
 }
 
 ///|
-/// `BINARYSUM_DIV_DIVISIBLE`
-pub fn binarysum_div_divisible() -> @kernel.Thm {
-  thm_store.get("BINARYSUM_DIV_DIVISIBLE")
-}
-
-///|
 /// BINARYSUM_DIV
 fn step_15() -> Unit raise {
   let t90 = @simp.simp_tac(
     @list.List([
-      @sets.in_elim_thm(),
+      @sets.thm("IN_ELIM_THM"),
       @int.arith_rule(@term_syntax.parse_term("(k : Num) <= (j : Num) → !(j < k)")),
     ]),
   )
-  let t89 = @tactics.match_mp_tac(@iterate.nsum_eq())
+  let t89 = @tactics.match_mp_tac(@iterate.thm("NSUM_EQ"))
   let t88 = @simp.rewrite_tac(
     @list.List([
-      @arith.exp_eq_0(),
-      @calc_num.arith(),
-      @arith.not_lt(),
-      @theorems.conj_aci(),
+      @arith.thm("EXP_EQ_0"),
+      @calc_num.thm("ARITH"),
+      @arith.thm("NOT_LT"),
+      @theorems.thm("CONJ_ACI"),
     ]),
   )
   let t87 = @simp.rewrite_tac(
@@ -656,21 +578,21 @@ fn step_15() -> Unit raise {
   )
   let t86 = @simp.rewrite_tac(
     @list.List([
-      @iterate.support(),
-      @iterate.neutral_add(),
-      @arith.exp_eq_0(),
-      @calc_num.arith(),
-      @sets.in_elim_thm(),
+      @iterate.thm("support"),
+      @iterate.thm("NEUTRAL_ADD"),
+      @arith.thm("EXP_EQ_0"),
+      @calc_num.thm("ARITH"),
+      @sets.thm("IN_ELIM_THM"),
     ]),
   )
   let t85 = @simp.once_rewrite_tac(
-    @list.List([@equal.gsym(@iterate.nsum_support())]),
+    @list.List([@equal.gsym(@iterate.thm("NSUM_SUPPORT"))]),
   )
   let t84 = @simp.rewrite_tac(
     @list.List([
-      @arith.eq_mult_lcancel(),
-      @arith.exp_eq_0(),
-      @calc_num.arith_eq(),
+      @arith.thm("EQ_MULT_LCANCEL"),
+      @arith.thm("EXP_EQ_0"),
+      @calc_num.thm("ARITH_EQ"),
     ]),
   )
   let t83 = @simp.gen_rewrite_tac(
@@ -680,20 +602,20 @@ fn step_15() -> Unit raise {
       let s81 = @equal.rand_conv(x80)
       fn(x82 : @kernel.Term) -> @kernel.Thm raise { s81(x82) }
     },
-    @list.List([@arith.mult_sym()]),
+    @list.List([@arith.thm("MULT_SYM")]),
   )
   let t78 = @simp.asm_simp_tac(
-    @list.List([@sets.subset(), @sets.in_elim_thm()]),
+    @list.List([@sets.thm("SUBSET"), @sets.thm("IN_ELIM_THM")]),
   )
   let t77 = @tactics.exists_tac(@term_syntax.parse_term("(s : (Num) -> Bool)"))
-  let t76 = @tactics.match_mp_tac(@sets.finite_subset())
-  let t75 = @simp.simp_tac(@list.List([@sets.in_elim_thm()]))
+  let t76 = @tactics.match_mp_tac(@sets.thm("FINITE_SUBSET"))
+  let t75 = @simp.simp_tac(@list.List([@sets.thm("IN_ELIM_THM")]))
   let t79 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.then_tac(
           @tactics.then_tac(
-            @tactics.match_mp_tac(binarysum_div_divisible()),
+            @tactics.match_mp_tac(thm_store.get("BINARYSUM_DIV_DIVISIBLE")),
             t75,
           ),
           t76,
@@ -707,32 +629,32 @@ fn step_15() -> Unit raise {
   let t74 = @tactics.exists_tac(
     @term_syntax.parse_term("EXP(2, (k : Num)) * nsum({(i : Num) | k <= i && IN(i, (s : (Num) -> Bool))}, (i : Num) => EXP(2, i - k))"),
   )
-  let t73 = @tactics.match_mp_tac(@theorems.eq_trans())
+  let t73 = @tactics.match_mp_tac(@theorems.thm("EQ_TRANS"))
   let t72 = @simp.rewrite_tac(
     @list.List([
       @int.arith_rule(@term_syntax.parse_term("((a : Num) + (x : Num) == (y : Num) + a) == (x == y)")),
     ]),
   )
   let t71 = @simp.simp_tac(
-    @list.List([binarysum_bound_lemma(), @sets.in_elim_thm()]),
+    @list.List([thm_store.get("BINARYSUM_BOUND_LEMMA"), @sets.thm("IN_ELIM_THM")]),
   )
   let t70 = @tactics.exists_tac(
     @term_syntax.parse_term("nsum({(i : Num) | i < (k : Num) && IN(i, (s : (Num) -> Bool))}, (j : Num) => EXP(2, j))"),
   )
-  let t69 = @tactics.match_mp_tac(@arith.div_uniq())
+  let t69 = @tactics.match_mp_tac(@arith.thm("DIV_UNIQ"))
   let t67 = @simp.asm_rewrite_tac(@list.List([]))
   let t66 = @class.asm_cases_tac(@term_syntax.parse_term("IN((i : Num), (s : (Num) -> Bool))"))
   let t65 = @tactics.x_gen_tac(@term_syntax.parse_term("(i : Num)"))
   let t64 = @simp.asm_simp_tac(
     @list.List([
-      @sets.extension(),
-      @sets.in_inter(),
-      @sets.in_union(),
-      @sets.in_elim_thm(),
-      @sets.not_in_empty(),
+      @sets.thm("EXTENSION"),
+      @sets.thm("IN_INTER"),
+      @sets.thm("IN_UNION"),
+      @sets.thm("IN_ELIM_THM"),
+      @sets.thm("NOT_IN_EMPTY"),
     ]),
   )
-  let t63 = @tactics.match_mp_tac(@iterate.nsum_union_eq())
+  let t63 = @tactics.match_mp_tac(@iterate.thm("NSUM_UNION_EQ"))
   let t62 = @tactics.conv_tac(@equal.sym_conv)
   let t68 = @list.List([
     @tactics.then_tac(
@@ -765,7 +687,7 @@ fn step_15() -> Unit raise {
   let t61 = @tactics.exists_tac(
     @term_syntax.parse_term("DIV(nsum({(i : Num) | i < (k : Num) && IN(i, (s : (Num) -> Bool))}, (j : Num) => EXP(2, j)) + nsum({(i : Num) | k <= i && IN(i, s)}, (j : Num) => EXP(2, j)), EXP(2, k))"),
   )
-  let t60 = @tactics.match_mp_tac(@theorems.eq_trans())
+  let t60 = @tactics.match_mp_tac(@theorems.thm("EQ_TRANS"))
   let t91 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -838,38 +760,32 @@ fn step_15() -> Unit raise {
 }
 
 ///|
-/// `BINARYSUM_DIV`
-pub fn binarysum_div() -> @kernel.Thm {
-  thm_store.get("BINARYSUM_DIV")
-}
-
-///|
 /// BITSET_BINARYSUM
 fn step_16() -> Unit raise {
-  let t111 = @meson.asm_meson_tac(@list.List([@arith.le_lt()]))
+  let t111 = @meson.asm_meson_tac(@list.List([@arith.thm("LE_LT")]))
   let t110 = @tactics.repeat_tac(@tactics.strip_tac)
   let t109 = @simp.simp_tac(
-    @list.List([@calc_num.arith(), @arith.even_exp(), @arith.sub_eq_0()]),
+    @list.List([@calc_num.thm("ARITH"), @arith.thm("EVEN_EXP"), @arith.thm("SUB_EQ_0")]),
   )
-  let t108 = @simp.once_rewrite_tac(@list.List([@class.cond_rand()]))
+  let t108 = @simp.once_rewrite_tac(@list.List([@class.thm("COND_RAND")]))
   let t107 = @simp.asm_rewrite_tac(
-    @list.List([@sets.finite_delete(), @sets.in_delete()]),
+    @list.List([@sets.thm("FINITE_DELETE"), @sets.thm("IN_DELETE")]),
   )
-  let t106 = @tactics.match_mp_tac(even_nsum())
-  let t105 = @simp.rewrite_tac(@list.List([@arith.not_odd()]))
+  let t106 = @tactics.match_mp_tac(thm_store.get("EVEN_NSUM"))
+  let t105 = @simp.rewrite_tac(@list.List([@arith.thm("NOT_ODD")]))
   let t103 = @simp.rewrite_tac(
     @list.List([
-      @arith.lt_refl(),
-      @arith.sub_refl(),
-      @calc_num.arith(),
-      @arith.odd_add(),
+      @arith.thm("LT_REFL"),
+      @arith.thm("SUB_REFL"),
+      @calc_num.thm("ARITH"),
+      @arith.thm("ODD_ADD"),
     ]),
   )
   let t102 = @simp.asm_simp_tac(
     @list.List([
-      @iterate.nsum_clauses(),
-      @sets.finite_delete(),
-      @sets.in_delete(),
+      @iterate.thm("NSUM_CLAUSES"),
+      @sets.thm("FINITE_DELETE"),
+      @sets.thm("IN_DELETE"),
     ]),
   )
   let t100 = @drule.match_mp(
@@ -954,10 +870,10 @@ fn step_16() -> Unit raise {
   ])
   let t96 = @simp.asm_rewrite_tac(@list.List([]))
   let t95 = @class.asm_cases_tac(@term_syntax.parse_term("IN((i : Num), (s : (Num) -> Bool))"))
-  let t94 = @simp.asm_simp_tac(@list.List([binarysum_div()]))
+  let t94 = @simp.asm_simp_tac(@list.List([thm_store.get("BINARYSUM_DIV")]))
   let t93 = @tactics.x_gen_tac(@term_syntax.parse_term("(i : Num)"))
   let t92 = @simp.rewrite_tac(
-    @list.List([bitset(), binarysum(), @sets.extension(), @sets.in_elim_thm()]),
+    @list.List([thm_store.get("bitset"), thm_store.get("binarysum"), @sets.thm("EXTENSION"), @sets.thm("IN_ELIM_THM")]),
   )
   let t112 = @tactics.then_tac(
     @tactics.then_tac(
@@ -1013,16 +929,10 @@ fn step_16() -> Unit raise {
 }
 
 ///|
-/// `BITSET_BINARYSUM`
-pub fn bitset_binarysum() -> @kernel.Thm {
-  thm_store.get("BITSET_BINARYSUM")
-}
-
-///|
 /// BINARYSUM_BOUND
 fn step_17() -> Unit raise {
   let t113 = @simp.rewrite_tac(
-    @list.List([binarysum_bound_lemma(), binarysum()]),
+    @list.List([thm_store.get("BINARYSUM_BOUND_LEMMA"), thm_store.get("binarysum")]),
   )
   thm_store.set("BINARYSUM_BOUND",
     @tactics.prove(
@@ -1033,17 +943,11 @@ fn step_17() -> Unit raise {
 }
 
 ///|
-/// `BINARYSUM_BOUND`
-pub fn binarysum_bound() -> @kernel.Thm {
-  thm_store.get("BINARYSUM_BOUND")
-}
-
-///|
 /// BITSET_BOUND
 fn step_18() -> Unit raise {
-  let t118 = @simp.rewrite_tac(@list.List([@arith.lt_exp(), @calc_num.arith()]))
+  let t118 = @simp.rewrite_tac(@list.List([@arith.thm("LT_EXP"), @calc_num.thm("ARITH")]))
   let t119 = @list.List([
-    @meson.asm_meson_tac(@list.List([bitset_bound_lemma(), @arith.let_trans()])),
+    @meson.asm_meson_tac(@list.List([thm_store.get("BITSET_BOUND_LEMMA"), @arith.thm("LET_TRANS")])),
     t118,
   ])
   let t117 = @tactics.subgoal_then(@term_syntax.parse_term("EXP(2, (i : Num)) < EXP(2, (k : Num))"), fn(
@@ -1105,16 +1009,10 @@ fn step_18() -> Unit raise {
 }
 
 ///|
-/// `BITSET_BOUND`
-pub fn bitset_bound() -> @kernel.Thm {
-  thm_store.get("BITSET_BOUND")
-}
-
-///|
 /// BITSET_BOUND_EQ
 fn step_19() -> Unit raise {
   let t121 = @meson.meson_tac(
-    @list.List([binarysum_bound(), bitset_bound(), binarysum_bitset()]),
+    @list.List([thm_store.get("BINARYSUM_BOUND"), thm_store.get("BITSET_BOUND"), thm_store.get("BINARYSUM_BITSET")]),
   )
   thm_store.set("BITSET_BOUND_EQ",
     @tactics.prove(
@@ -1125,16 +1023,10 @@ fn step_19() -> Unit raise {
 }
 
 ///|
-/// `BITSET_BOUND_EQ`
-pub fn bitset_bound_eq() -> @kernel.Thm {
-  thm_store.get("BITSET_BOUND_EQ")
-}
-
-///|
 /// BINARYSUM_BOUND_EQ
 fn step_20() -> Unit raise {
   let t122 = @meson.meson_tac(
-    @list.List([binarysum_bound(), bitset_bound(), bitset_binarysum()]),
+    @list.List([thm_store.get("BINARYSUM_BOUND"), thm_store.get("BITSET_BOUND"), thm_store.get("BITSET_BINARYSUM")]),
   )
   thm_store.set("BINARYSUM_BOUND_EQ",
     @tactics.prove(
@@ -1142,12 +1034,6 @@ fn step_20() -> Unit raise {
       t122,
     ),
   )
-}
-
-///|
-/// `BINARYSUM_BOUND_EQ`
-pub fn binarysum_bound_eq() -> @kernel.Thm {
-  thm_store.get("BINARYSUM_BOUND_EQ")
 }
 
 ///|

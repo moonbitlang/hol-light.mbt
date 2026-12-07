@@ -7,8 +7,6 @@ import {
 }
 
 // Values
-pub fn forall_pad2d3d_thm() -> @hol_light_kernel.Thm
-
 pub fn geom_horizontal_line_rule(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
 pub fn geom_horizontal_line_tac(@hol_light_kernel.Term, (@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
@@ -17,37 +15,13 @@ pub fn geom_horizontal_plane_rule(@hol_light_kernel.Term) -> @hol_light_kernel.T
 
 pub fn geom_horizontal_plane_tac(@hol_light_kernel.Term) -> ((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
 
-pub fn injective_pad2d3d() -> @hol_light_kernel.Thm
-
-pub fn linear_pad2d3d() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
-
-pub fn norm_pad2d3d() -> @hol_light_kernel.Thm
-
-pub fn pad2d3d() -> @hol_light_kernel.Thm
 
 pub fn pad2d3d_quantify_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
 pub fn pad2d3d_tac((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
 
-pub fn plane() -> @hol_light_kernel.Thm
-
-pub fn plane_linear_image() -> @hol_light_kernel.Thm
-
-pub fn plane_linear_image_eq() -> @hol_light_kernel.Thm
-
-pub fn plane_translation() -> @hol_light_kernel.Thm
-
-pub fn plane_translation_eq() -> @hol_light_kernel.Thm
-
-pub fn quantify_pad2d3d_thm() -> @hol_light_kernel.Thm
-
-pub fn rotation_horizontal_line() -> @hol_light_kernel.Thm
-
-pub fn rotation_horizontal_plane() -> @hol_light_kernel.Thm
-
-pub fn rotation_plane_horizontal() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

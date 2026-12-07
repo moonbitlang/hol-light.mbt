@@ -6,43 +6,9 @@ import {
 }
 
 // Values
-pub fn coprime_odd_pow2() -> @hol_light_kernel.Thm
-
-pub fn even_odd_decomp() -> @hol_light_kernel.Thm
-
-pub fn finite_divisors() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
-pub fn mult_eq_coprime() -> @hol_light_kernel.Thm
-
-pub fn mult_nsum() -> @hol_light_kernel.Thm
-
-pub fn odd_pow2_minus1() -> @hol_light_kernel.Thm
-
-pub fn perfect() -> @hol_light_kernel.Thm
-
-pub fn perfect_euclid() -> @hol_light_kernel.Thm
-
-pub fn perfect_euler() -> @hol_light_kernel.Thm
-
-pub fn sigma() -> @hol_light_kernel.Thm
-
-pub fn sigma_0() -> @hol_light_kernel.Thm
-
-pub fn sigma_1() -> @hol_light_kernel.Thm
-
-pub fn sigma_lbound() -> @hol_light_kernel.Thm
-
-pub fn sigma_mult() -> @hol_light_kernel.Thm
-
-pub fn sigma_multiplicative() -> @hol_light_kernel.Thm
-
-pub fn sigma_pow2() -> @hol_light_kernel.Thm
-
-pub fn sigma_prime() -> @hol_light_kernel.Thm
-
-pub fn sigma_prime_eq() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

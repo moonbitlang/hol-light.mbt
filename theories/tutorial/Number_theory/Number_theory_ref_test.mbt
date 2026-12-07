@@ -23,23 +23,23 @@ test "Tutorial/Number_theory matches Tutorial/Number_theory.ml" {
   log.show_theory_trace("Tutorial/Number_theory")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("CONG_TRIVIAL", () => sthm(@Number_theory.cong_trivial()))
+  log.attempt("CONG_TRIVIAL", () => sthm(@Number_theory.thm("CONG_TRIVIAL")))
   log.attempt("DIVIDES_FACT_PRIME", () => {
-    sthm(@Number_theory.divides_fact_prime())
+    sthm(@Number_theory.thm("DIVIDES_FACT_PRIME"))
   })
   log.attempt("DIVIDES_BINOM_PRIME", () => {
-    sthm(@Number_theory.divides_binom_prime())
+    sthm(@Number_theory.thm("DIVIDES_BINOM_PRIME"))
   })
-  log.attempt("DIVIDES_NSUM", () => sthm(@Number_theory.divides_nsum()))
-  log.attempt("FLT_LEMMA", () => sthm(@Number_theory.flt_lemma()))
-  log.attempt("FERMAT_LITTLE", () => sthm(@Number_theory.fermat_little()))
+  log.attempt("DIVIDES_NSUM", () => sthm(@Number_theory.thm("DIVIDES_NSUM")))
+  log.attempt("FLT_LEMMA", () => sthm(@Number_theory.thm("FLT_LEMMA")))
+  log.attempt("FERMAT_LITTLE", () => sthm(@Number_theory.thm("FERMAT_LITTLE")))
   log.attempt("FERMAT_LITTLE_COPRIME", () => {
-    sthm(@Number_theory.fermat_little_coprime())
+    sthm(@Number_theory.thm("FERMAT_LITTLE_COPRIME"))
   })
   log.attempt("FERMAT_LITTLE_VARIANT", () => {
-    sthm(@Number_theory.fermat_little_variant())
+    sthm(@Number_theory.thm("FERMAT_LITTLE_VARIANT"))
   })
-  log.attempt("RSA", () => sthm(@Number_theory.rsa()))
+  log.attempt("RSA", () => sthm(@Number_theory.thm("RSA")))
   // END generated theorem list
   let tm = @term_syntax.parse_term
   log.attempt("types", () => {

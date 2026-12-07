@@ -22,12 +22,12 @@ test "100/lagrange matches 100/lagrange.ml" {
   log.show_theory_trace("100/lagrange")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("group", () => sthm(@lagrange.group()))
-  log.attempt("subgroup", () => sthm(@lagrange.subgroup()))
+  log.attempt("group", () => sthm(@lagrange.thm("group")))
+  log.attempt("subgroup", () => sthm(@lagrange.thm("subgroup")))
   log.attempt("GROUP_LAGRANGE_COSETS", () => {
-    sthm(@lagrange.group_lagrange_cosets())
+    sthm(@lagrange.thm("GROUP_LAGRANGE_COSETS"))
   })
-  log.attempt("GROUP_LAGRANGE", () => sthm(@lagrange.group_lagrange()))
+  log.attempt("GROUP_LAGRANGE", () => sthm(@lagrange.thm("GROUP_LAGRANGE")))
   // END generated theorem list
   let tm = @term_syntax.parse_term
   log.attempt("types", () => {

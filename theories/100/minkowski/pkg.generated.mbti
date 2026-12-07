@@ -6,15 +6,9 @@ import {
 }
 
 // Values
-pub fn blichfeldt() -> @hol_light_kernel.Thm
-
-pub fn lemma() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
-pub fn minkowski() -> @hol_light_kernel.Thm
-
-pub fn minkowski_compact() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

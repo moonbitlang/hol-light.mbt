@@ -6,51 +6,9 @@ import {
 }
 
 // Values
-pub fn command_induct() -> @hol_light_kernel.Thm
-
-pub fn command_recursion() -> @hol_light_kernel.Thm
-
-pub fn correct() -> @hol_light_kernel.Thm
-
-pub fn correct_postweak() -> @hol_light_kernel.Thm
-
-pub fn correct_prestrength() -> @hol_light_kernel.Thm
-
-pub fn correct_seq() -> @hol_light_kernel.Thm
-
-pub fn determinism() -> @hol_light_kernel.Thm
-
-pub fn expression_induct() -> @hol_light_kernel.Thm
-
-pub fn expression_recursion() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
-pub fn sem_cases() -> @hol_light_kernel.Thm
-
-pub fn sem_induct() -> @hol_light_kernel.Thm
-
-pub fn sem_rules() -> @hol_light_kernel.Thm
-
-pub fn string_induct() -> @hol_light_kernel.Thm
-
-pub fn string_recursion() -> @hol_light_kernel.Thm
-
-pub fn terminates() -> @hol_light_kernel.Thm
-
-pub fn value() -> @hol_light_kernel.Thm
-
-pub fn wlp() -> @hol_light_kernel.Thm
-
-pub fn wp() -> @hol_light_kernel.Thm
-
-pub fn wp_disjunctive() -> @hol_light_kernel.Thm
-
-pub fn wp_monotonic() -> @hol_light_kernel.Thm
-
-pub fn wp_seq() -> @hol_light_kernel.Thm
-
-pub fn wp_total() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

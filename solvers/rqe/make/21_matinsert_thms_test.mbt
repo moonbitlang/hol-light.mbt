@@ -25,7 +25,7 @@ test "Rqe/matinsert_thms matches Rqe/matinsert_thms.ml" {
   log.show_theory_trace("Rqe/matinsert_thms")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("matinsert_lem0", () => sthm(@matinsert_thms.matinsert_lem0()))
+  log.attempt("matinsert_lem0", () => sthm(@matinsert_thms.thm("matinsert_lem0")))
   // END generated theorem list
   let _ = @term_syntax.parse_term
   log.attempt("types", () => {

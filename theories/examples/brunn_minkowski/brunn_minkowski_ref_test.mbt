@@ -31,28 +31,28 @@ test "Examples/brunn_minkowski matches Examples/brunn_minkowski.ml" {
   log.capture_stdout()
   // BEGIN generated theorem list
   log.attempt("BRUNN_MINKOWSKI_INTERVAL", () => {
-    sthm(@brunn_minkowski.brunn_minkowski_interval())
+    sthm(@brunn_minkowski.thm("BRUNN_MINKOWSKI_INTERVAL"))
   })
   log.attempt("BRUNN_MINKOWSKI_ELEMENTARY", () => {
-    sthm(@brunn_minkowski.brunn_minkowski_elementary())
+    sthm(@brunn_minkowski.thm("BRUNN_MINKOWSKI_ELEMENTARY"))
   })
   log.attempt("BRUNN_MINKOWSKI_OPEN", () => {
-    sthm(@brunn_minkowski.brunn_minkowski_open())
+    sthm(@brunn_minkowski.thm("BRUNN_MINKOWSKI_OPEN"))
   })
   log.attempt("BRUNN_MINKOWSKI_CONVEX", () => {
-    sthm(@brunn_minkowski.brunn_minkowski_convex())
+    sthm(@brunn_minkowski.thm("BRUNN_MINKOWSKI_CONVEX"))
   })
   log.attempt("INTERS_SUMS_CLOSED_BALL_SEQUENTIAL", () => {
-    sthm(@brunn_minkowski.inters_sums_closed_ball_sequential())
+    sthm(@brunn_minkowski.thm("INTERS_SUMS_CLOSED_BALL_SEQUENTIAL"))
   })
   log.attempt("MEASURE_SUMS_COMPACT_EPSILON", () => {
-    sthm(@brunn_minkowski.measure_sums_compact_epsilon())
+    sthm(@brunn_minkowski.thm("MEASURE_SUMS_COMPACT_EPSILON"))
   })
   log.attempt("BRUNN_MINKOWSKI_COMPACT", () => {
-    sthm(@brunn_minkowski.brunn_minkowski_compact())
+    sthm(@brunn_minkowski.thm("BRUNN_MINKOWSKI_COMPACT"))
   })
   log.attempt("BRUNN_MINKOWSKI_MEASURABLE", () => {
-    sthm(@brunn_minkowski.brunn_minkowski_measurable())
+    sthm(@brunn_minkowski.thm("BRUNN_MINKOWSKI_MEASURABLE"))
   })
   // END generated theorem list
   let tm = @term_syntax.parse_term

@@ -26,8 +26,8 @@ test "Rqe/pdivides_thms matches Rqe/pdivides_thms.ml" {
   log.show_theory_trace("Rqe/pdivides_thms")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("neg_odd_lem", () => sthm(@pdivides_thms.neg_odd_lem()))
-  log.attempt("mul_odd_lem", () => sthm(@pdivides_thms.mul_odd_lem()))
+  log.attempt("neg_odd_lem", () => sthm(@pdivides_thms.thm("neg_odd_lem")))
+  log.attempt("mul_odd_lem", () => sthm(@pdivides_thms.thm("mul_odd_lem")))
   // END generated theorem list
   log.attempt("types", () => {
     @kernel.types().map(p => p.0 + "/" + p.1.to_string()).to_array().join(" ")

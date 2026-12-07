@@ -4,6 +4,12 @@
 let thm_store : @theory.Store = @theory.store("Unity/mk_unity_prog")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// NUM
 fn step_1() -> Unit raise {
   num_c.set(@term_syntax.parse_type("Num"))
@@ -266,21 +272,9 @@ fn step_17() -> Unit raise {
 }
 
 ///|
-/// `VAR_EXP`
-pub fn var_exp() -> @kernel.Thm {
-  thm_store.get("VAR_EXP")
-}
-
-///|
 /// VAR_ASG
 fn step_18() -> Unit raise {
   thm_store.set("VAR_ASG", @pair.new_definition(@term_syntax.parse_term("(VAR_ASG : ((((Loc) -> Val) -> T, (((Loc) -> Val) -> T, (Loc) -> Val, (Loc) -> Val, Loc) -> Val), ((Loc) -> Val) -> T, (Loc) -> Val, (Loc) -> Val, Loc) -> Val)((v : (((Loc) -> Val) -> T, (((Loc) -> Val) -> T, (Loc) -> Val, (Loc) -> Val, Loc) -> Val))) == SND(v)")))
-}
-
-///|
-/// `VAR_ASG`
-pub fn var_asg() -> @kernel.Thm {
-  thm_store.get("VAR_ASG")
 }
 
 ///|
@@ -380,21 +374,9 @@ fn step_25() -> Unit raise {
 }
 
 ///|
-/// `LOC_EXP`
-pub fn loc_exp() -> @kernel.Thm {
-  thm_store.get("LOC_EXP")
-}
-
-///|
 /// LOC_ASG
 fn step_26() -> Unit raise {
   thm_store.set("LOC_ASG", @pair.new_definition(@term_syntax.parse_term("(LOC_ASG : (Loc, (T) -> Val, ((Loc) -> Val) -> T, (Loc) -> Val, (Loc) -> Val, Loc) -> Val)((loc : Loc), (mk : (T) -> Val), (e : ((Loc) -> Val) -> T), (s0 : (Loc) -> Val), (s : (Loc) -> Val), (l : Loc)) == (if l == loc { mk(e(s0)) } else { s(l) })")))
-}
-
-///|
-/// `LOC_ASG`
-pub fn loc_asg() -> @kernel.Thm {
-  thm_store.get("LOC_ASG")
 }
 
 ///|
@@ -404,21 +386,9 @@ fn step_27() -> Unit raise {
 }
 
 ///|
-/// `LOC_VAR`
-pub fn loc_var() -> @kernel.Thm {
-  thm_store.get("LOC_VAR")
-}
-
-///|
 /// INDEX_EXP
 fn step_28() -> Unit raise {
   thm_store.set("INDEX_EXP", @pair.new_definition(@term_syntax.parse_term("(INDEX_EXP : (((Loc) -> Val, I) -> T, ((Loc) -> Val) -> I, (Loc) -> Val) -> T)((a : ((Loc) -> Val, I) -> T), (i : ((Loc) -> Val) -> I), (s : (Loc) -> Val)) == a(s, i(s))")))
-}
-
-///|
-/// `INDEX_EXP`
-pub fn index_exp() -> @kernel.Thm {
-  thm_store.get("INDEX_EXP")
 }
 
 ///|
@@ -428,21 +398,9 @@ fn step_29() -> Unit raise {
 }
 
 ///|
-/// `UPD_INDEX`
-pub fn upd_index() -> @kernel.Thm {
-  thm_store.get("UPD_INDEX")
-}
-
-///|
 /// UPD_INDEX_EXP
 fn step_30() -> Unit raise {
   thm_store.set("UPD_INDEX_EXP", @pair.new_definition(@term_syntax.parse_term("(UPD_INDEX_EXP : (I, T, ((Loc) -> Val, I) -> T, (Loc) -> Val, I) -> T)((i : I), (c : T), (a : ((Loc) -> Val, I) -> T), (s : (Loc) -> Val)) == UPD_INDEX(i, c, a(s))")))
-}
-
-///|
-/// `UPD_INDEX_EXP`
-pub fn upd_index_exp() -> @kernel.Thm {
-  thm_store.get("UPD_INDEX_EXP")
 }
 
 ///|
@@ -452,33 +410,15 @@ fn step_31() -> Unit raise {
 }
 
 ///|
-/// `VAR_INDEX_ASG`
-pub fn var_index_asg() -> @kernel.Thm {
-  thm_store.get("VAR_INDEX_ASG")
-}
-
-///|
 /// VAR_INDEX_EXP
 fn step_32() -> Unit raise {
   thm_store.set("VAR_INDEX_EXP", @pair.new_definition(@term_syntax.parse_term("(VAR_INDEX_EXP : (((Loc) -> Val) -> I, (((Loc) -> Val, I) -> T, (((Loc) -> Val, I) -> T, (Loc) -> Val, (Loc) -> Val, Loc) -> Val), (Loc) -> Val) -> T)((i : ((Loc) -> Val) -> I), (v : (((Loc) -> Val, I) -> T, (((Loc) -> Val, I) -> T, (Loc) -> Val, (Loc) -> Val, Loc) -> Val)), (s : (Loc) -> Val)) == VAR_EXP(v, s, i(s))")))
 }
 
 ///|
-/// `VAR_INDEX_EXP`
-pub fn var_index_exp() -> @kernel.Thm {
-  thm_store.get("VAR_INDEX_EXP")
-}
-
-///|
 /// VAR_INDEXVAR
 fn step_33() -> Unit raise {
   thm_store.set("VAR_INDEXVAR", @pair.new_definition(@term_syntax.parse_term("(VAR_INDEXVAR : (((Loc) -> Val) -> I, (((Loc) -> Val, I) -> T, (((Loc) -> Val, I) -> T, (Loc) -> Val, (Loc) -> Val, Loc) -> Val)) -> (((Loc) -> Val) -> T, (((Loc) -> Val) -> T, (Loc) -> Val, (Loc) -> Val, Loc) -> Val))((i : ((Loc) -> Val) -> I), (v : (((Loc) -> Val, I) -> T, (((Loc) -> Val, I) -> T, (Loc) -> Val, (Loc) -> Val, Loc) -> Val))) == (VAR_INDEX_EXP(i, v), VAR_INDEX_ASG(i, v))")))
-}
-
-///|
-/// `VAR_INDEXVAR`
-pub fn var_indexvar() -> @kernel.Thm {
-  thm_store.get("VAR_INDEXVAR")
 }
 
 ///|
@@ -499,13 +439,7 @@ pub fn list_exp_term() -> @kernel.Term {
 ///|
 /// LIST_EXP
 fn step_35() -> Unit raise {
-  thm_store.set("LIST_EXP", @recursion.new_recursive_definition(@ind_types.list_recursion())(list_exp_term()))
-}
-
-///|
-/// `LIST_EXP`
-pub fn list_exp() -> @kernel.Thm {
-  thm_store.get("LIST_EXP")
+  thm_store.set("LIST_EXP", @recursion.new_recursive_definition(@ind_types.thm("list_RECURSION"))(list_exp_term()))
 }
 
 ///|
@@ -515,21 +449,9 @@ fn step_36() -> Unit raise {
 }
 
 ///|
-/// `s_FST`
-pub fn s_fst() -> @kernel.Thm {
-  thm_store.get("s_FST")
-}
-
-///|
 /// s_SND
 fn step_37() -> Unit raise {
   thm_store.set("s_SND", @pair.new_definition(@term_syntax.parse_term("(s_SND : ((Sta) -> (A, B), Sta) -> B)((e : (Sta) -> (A, B)), (s : Sta)) == SND(e(s))")))
-}
-
-///|
-/// `s_SND`
-pub fn s_snd() -> @kernel.Thm {
-  thm_store.get("s_SND")
 }
 
 ///|
@@ -539,21 +461,9 @@ fn step_38() -> Unit raise {
 }
 
 ///|
-/// `UPD_FST`
-pub fn upd_fst() -> @kernel.Thm {
-  thm_store.get("UPD_FST")
-}
-
-///|
 /// UPD_SND
 fn step_39() -> Unit raise {
   thm_store.set("UPD_SND", @pair.new_definition(@term_syntax.parse_term("(UPD_SND : (B, (Sta) -> (A, B), Sta) -> (A, B))((c : B), (p : (Sta) -> (A, B)), (s : Sta)) == (FST(p(s)), c)")))
-}
-
-///|
-/// `UPD_SND`
-pub fn upd_snd() -> @kernel.Thm {
-  thm_store.get("UPD_SND")
 }
 
 ///|
@@ -563,21 +473,9 @@ fn step_40() -> Unit raise {
 }
 
 ///|
-/// `VAR_FST_ASG`
-pub fn var_fst_asg() -> @kernel.Thm {
-  thm_store.get("VAR_FST_ASG")
-}
-
-///|
 /// VAR_SND_ASG
 fn step_41() -> Unit raise {
   thm_store.set("VAR_SND_ASG", @pair.new_definition(@term_syntax.parse_term("(VAR_SND_ASG : ((((Loc) -> Val) -> (A, B), (((Loc) -> Val) -> (A, B), (Loc) -> Val, (Loc) -> Val, Loc) -> Val), ((Loc) -> Val) -> B, (Loc) -> Val, (Loc) -> Val, Loc) -> Val)((v : (((Loc) -> Val) -> (A, B), (((Loc) -> Val) -> (A, B), (Loc) -> Val, (Loc) -> Val, Loc) -> Val)), (e : ((Loc) -> Val) -> B), (s0 : (Loc) -> Val), (s : (Loc) -> Val)) == VAR_ASG(v, UPD_SND(e(s0), VAR_EXP(v)), s0, s)")))
-}
-
-///|
-/// `VAR_SND_ASG`
-pub fn var_snd_asg() -> @kernel.Thm {
-  thm_store.get("VAR_SND_ASG")
 }
 
 ///|
@@ -587,33 +485,15 @@ fn step_42() -> Unit raise {
 }
 
 ///|
-/// `FST_VAR`
-pub fn fst_var() -> @kernel.Thm {
-  thm_store.get("FST_VAR")
-}
-
-///|
 /// SND_VAR
 fn step_43() -> Unit raise {
   thm_store.set("SND_VAR", @pair.new_definition(@term_syntax.parse_term("(SND_VAR : ((((Loc) -> Val) -> (A, B), (((Loc) -> Val) -> (A, B), (Loc) -> Val, (Loc) -> Val, Loc) -> Val)) -> (((Loc) -> Val) -> B, (((Loc) -> Val) -> B, (Loc) -> Val, (Loc) -> Val, Loc) -> Val))((v : (((Loc) -> Val) -> (A, B), (((Loc) -> Val) -> (A, B), (Loc) -> Val, (Loc) -> Val, Loc) -> Val))) == (s_SND(VAR_EXP(v)), VAR_SND_ASG(v))")))
 }
 
 ///|
-/// `SND_VAR`
-pub fn snd_var() -> @kernel.Thm {
-  thm_store.get("SND_VAR")
-}
-
-///|
 /// PAR_PAR
 fn step_44() -> Unit raise {
   thm_store.set("PAR_PAR", @pair.new_definition(@term_syntax.parse_term("(PAR_PAR : (((Loc) -> Val, (Loc) -> Val, Loc) -> Val, ((Loc) -> Val, (Loc) -> Val, Loc) -> Val, (Loc) -> Val, (Loc) -> Val, Loc) -> Val)((p1 : ((Loc) -> Val, (Loc) -> Val, Loc) -> Val), (p2 : ((Loc) -> Val, (Loc) -> Val, Loc) -> Val), (s0 : (Loc) -> Val), (s : (Loc) -> Val)) == p2(s0, p1(s0, s))")))
-}
-
-///|
-/// `PAR_PAR`
-pub fn par_par() -> @kernel.Thm {
-  thm_store.get("PAR_PAR")
 }
 
 ///|
@@ -634,13 +514,7 @@ pub fn list_par_term() -> @kernel.Term {
 ///|
 /// LIST_PAR
 fn step_46() -> Unit raise {
-  thm_store.set("LIST_PAR", @recursion.new_recursive_definition(@ind_types.list_recursion())(list_par_term()))
-}
-
-///|
-/// `LIST_PAR`
-pub fn list_par() -> @kernel.Thm {
-  thm_store.get("LIST_PAR")
+  thm_store.set("LIST_PAR", @recursion.new_recursive_definition(@ind_types.thm("list_RECURSION"))(list_par_term()))
 }
 
 ///|
@@ -650,21 +524,9 @@ fn step_47() -> Unit raise {
 }
 
 ///|
-/// `PAR_ATOM`
-pub fn par_atom() -> @kernel.Thm {
-  thm_store.get("PAR_ATOM")
-}
-
-///|
 /// WHEN_PAR
 fn step_48() -> Unit raise {
   thm_store.set("WHEN_PAR", @pair.new_definition(@term_syntax.parse_term("(WHEN_PAR : (((Loc) -> Val, (Loc) -> Val, Loc) -> Val, ((Loc) -> Val) -> Bool, (Loc) -> Val, (Loc) -> Val, Loc) -> Val)((p : ((Loc) -> Val, (Loc) -> Val, Loc) -> Val), (g : ((Loc) -> Val) -> Bool), (s0 : (Loc) -> Val), (s : (Loc) -> Val)) == (if g(s0) { p(s0, s) } else { s })")))
-}
-
-///|
-/// `WHEN_PAR`
-pub fn when_par() -> @kernel.Thm {
-  thm_store.get("WHEN_PAR")
 }
 
 ///|
@@ -674,21 +536,9 @@ fn step_49() -> Unit raise {
 }
 
 ///|
-/// `IF_PAR`
-pub fn if_par() -> @kernel.Thm {
-  thm_store.get("IF_PAR")
-}
-
-///|
 /// ID_PAR
 fn step_50() -> Unit raise {
   thm_store.set("ID_PAR", @pair.new_definition(@term_syntax.parse_term("(ID_PAR : ((Loc) -> Val, (Loc) -> Val, Loc) -> Val)((s0 : (Loc) -> Val), (s : (Loc) -> Val)) == s")))
-}
-
-///|
-/// `ID_PAR`
-pub fn id_par() -> @kernel.Thm {
-  thm_store.get("ID_PAR")
 }
 
 ///|
@@ -709,13 +559,7 @@ pub fn iter_par0_term() -> @kernel.Term {
 ///|
 /// ITER_PAR0
 fn step_52() -> Unit raise {
-  thm_store.set("ITER_PAR0", @recursion.new_recursive_definition(@nums.num_recursion())(iter_par0_term()))
-}
-
-///|
-/// `ITER_PAR0`
-pub fn iter_par0() -> @kernel.Thm {
-  thm_store.get("ITER_PAR0")
+  thm_store.set("ITER_PAR0", @recursion.new_recursive_definition(@nums.thm("num_RECURSION"))(iter_par0_term()))
 }
 
 ///|
@@ -725,21 +569,9 @@ fn step_53() -> Unit raise {
 }
 
 ///|
-/// `ITER_PAR`
-pub fn iter_par() -> @kernel.Thm {
-  thm_store.get("ITER_PAR")
-}
-
-///|
 /// K_DEF
 fn step_54() -> Unit raise {
   thm_store.set("K_DEF", @pair.new_definition(@term_syntax.parse_term("(K : (_, _) -> _)((x : _), (y : _)) == x")))
-}
-
-///|
-/// `K_DEF`
-pub fn k_def() -> @kernel.Thm {
-  thm_store.get("K_DEF")
 }
 
 ///|
@@ -749,21 +581,9 @@ fn step_55() -> Unit raise {
 }
 
 ///|
-/// `ASG_ACT`
-pub fn asg_act() -> @kernel.Thm {
-  thm_store.get("ASG_ACT")
-}
-
-///|
 /// TST_ACT
 fn step_56() -> Unit raise {
   thm_store.set("TST_ACT", @pair.new_definition(@term_syntax.parse_term("(TST_ACT : (((Loc) -> Val) -> Bool, Num, Loc, (Num) -> Val, (Val) -> Num, Num, (Loc) -> Val, Loc) -> Val)((g : ((Loc) -> Val) -> Bool), (l : Num), (pc : Loc), (mk : (Num) -> Val), (ds : (Val) -> Num), (l0 : Num)) == PAR_ATOM(WHEN_PAR(LOC_ASG(pc, mk, op_eq_gt_star(g, K(SUC(l0)), K(l))), op_eq_star(LOC_EXP(pc, ds), K(l0))))")))
-}
-
-///|
-/// `TST_ACT`
-pub fn tst_act() -> @kernel.Thm {
-  thm_store.get("TST_ACT")
 }
 
 ///|
@@ -773,21 +593,9 @@ fn step_57() -> Unit raise {
 }
 
 ///|
-/// `GTO_ACT`
-pub fn gto_act() -> @kernel.Thm {
-  thm_store.get("GTO_ACT")
-}
-
-///|
 /// PAR_SEQ
 fn step_58() -> Unit raise {
   thm_store.set("PAR_SEQ", @pair.new_definition(@term_syntax.parse_term("(PAR_SEQ : (((Loc) -> Val, (Loc) -> Val, Loc) -> Val, Loc, (Num) -> Val, (Val) -> Num, Num) -> (List[((Loc) -> Val, Loc) -> Val], Num))((par : ((Loc) -> Val, (Loc) -> Val, Loc) -> Val), (pc : Loc), (mk : (Num) -> Val), (ds : (Val) -> Num), (l0 : Num)) == ([ASG_ACT(par, pc, mk, ds, l0)], SUC(l0))")))
-}
-
-///|
-/// `PAR_SEQ`
-pub fn par_seq() -> @kernel.Thm {
-  thm_store.get("PAR_SEQ")
 }
 
 ///|
@@ -797,21 +605,9 @@ fn step_59() -> Unit raise {
 }
 
 ///|
-/// `ID_SEQ`
-pub fn id_seq() -> @kernel.Thm {
-  thm_store.get("ID_SEQ")
-}
-
-///|
 /// SEQ_SEQ
 fn step_60() -> Unit raise {
   thm_store.set("SEQ_SEQ", @pair.new_definition(@term_syntax.parse_term("(SEQ_SEQ : ((Loc, (Num) -> Val, (Val) -> Num, Num) -> (List[((Loc) -> Val, Loc) -> Val], Num), (Loc, (Num) -> Val, (Val) -> Num, Num) -> (List[((Loc) -> Val, Loc) -> Val], Num), Loc, (Num) -> Val, (Val) -> Num, Num) -> (List[((Loc) -> Val, Loc) -> Val], Num))((s1 : (Loc, (Num) -> Val, (Val) -> Num, Num) -> (List[((Loc) -> Val, Loc) -> Val], Num)), (s2 : (Loc, (Num) -> Val, (Val) -> Num, Num) -> (List[((Loc) -> Val, Loc) -> Val], Num)), (pc : Loc), (mk : (Num) -> Val), (ds : (Val) -> Num), (l0 : Num)) == LET((b1 : (List[((Loc) -> Val, Loc) -> Val], Num)) => LET_END(LET((b2 : (List[((Loc) -> Val, Loc) -> Val], Num)) => LET_END((APPEND(FST(b1), FST(b2)), SND(b2))), s2(pc, mk, ds, SND(b1)))), s1(pc, mk, ds, l0))")))
-}
-
-///|
-/// `SEQ_SEQ`
-pub fn seq_seq() -> @kernel.Thm {
-  thm_store.get("SEQ_SEQ")
 }
 
 ///|
@@ -832,25 +628,13 @@ pub fn iter_seq0_term() -> @kernel.Term {
 ///|
 /// ITER_SEQ0
 fn step_62() -> Unit raise {
-  thm_store.set("ITER_SEQ0", @recursion.new_recursive_definition(@nums.num_recursion())(iter_seq0_term()))
-}
-
-///|
-/// `ITER_SEQ0`
-pub fn iter_seq0() -> @kernel.Thm {
-  thm_store.get("ITER_SEQ0")
+  thm_store.set("ITER_SEQ0", @recursion.new_recursive_definition(@nums.thm("num_RECURSION"))(iter_seq0_term()))
 }
 
 ///|
 /// ITER_SEQ
 fn step_63() -> Unit raise {
   thm_store.set("ITER_SEQ", @pair.new_definition(@term_syntax.parse_term("(ITER_SEQ : (Num, Num, (Num) -> Bool, (Num, Loc, (Num) -> Val, (Val) -> Num, Num) -> (List[((Loc) -> Val, Loc) -> Val], Num), Loc, (Num) -> Val, (Val) -> Num, Num) -> (List[((Loc) -> Val, Loc) -> Val], Num))((low : Num), (high : Num), (f : (Num) -> Bool), (fi : (Num, Loc, (Num) -> Val, (Val) -> Num, Num) -> (List[((Loc) -> Val, Loc) -> Val], Num))) == ITER_SEQ0(low, 1 + high - low, f, fi)")))
-}
-
-///|
-/// `ITER_SEQ`
-pub fn iter_seq() -> @kernel.Thm {
-  thm_store.get("ITER_SEQ")
 }
 
 ///|
@@ -871,13 +655,7 @@ pub fn list_seq_term() -> @kernel.Term {
 ///|
 /// LIST_SEQ
 fn step_65() -> Unit raise {
-  thm_store.set("LIST_SEQ", @recursion.new_recursive_definition(@ind_types.list_recursion())(list_seq_term()))
-}
-
-///|
-/// `LIST_SEQ`
-pub fn list_seq() -> @kernel.Thm {
-  thm_store.get("LIST_SEQ")
+  thm_store.set("LIST_SEQ", @recursion.new_recursive_definition(@ind_types.thm("list_RECURSION"))(list_seq_term()))
 }
 
 ///|
@@ -887,21 +665,9 @@ fn step_66() -> Unit raise {
 }
 
 ///|
-/// `IF1_SEQ`
-pub fn if1_seq() -> @kernel.Thm {
-  thm_store.get("IF1_SEQ")
-}
-
-///|
 /// IF2_SEQ
 fn step_67() -> Unit raise {
   thm_store.set("IF2_SEQ", @pair.new_definition(@term_syntax.parse_term("(IF2_SEQ : (((Loc) -> Val) -> Bool, (Loc, (Num) -> Val, (Val) -> Num, Num) -> (List[((Loc) -> Val, Loc) -> Val], Num), (Loc, (Num) -> Val, (Val) -> Num, Num) -> (List[((Loc) -> Val, Loc) -> Val], Num), Loc, (Num) -> Val, (Val) -> Num, Num) -> (List[((Loc) -> Val, Loc) -> Val], Num))((g : ((Loc) -> Val) -> Bool), (sa1 : (Loc, (Num) -> Val, (Val) -> Num, Num) -> (List[((Loc) -> Val, Loc) -> Val], Num)), (sa2 : (Loc, (Num) -> Val, (Val) -> Num, Num) -> (List[((Loc) -> Val, Loc) -> Val], Num)), (pc : Loc), (mk : (Num) -> Val), (ds : (Val) -> Num), (l0 : Num)) == LET((b1 : (List[((Loc) -> Val, Loc) -> Val], Num)) => LET_END(LET((b2 : (List[((Loc) -> Val, Loc) -> Val], Num)) => LET_END(LET((a1 : ((Loc) -> Val, Loc) -> Val) => LET_END(LET((a2 : ((Loc) -> Val, Loc) -> Val) => LET_END((APPEND(CONS(a1, FST(b1)), CONS(a2, FST(b2))), SND(b2))), GTO_ACT(SND(b2), pc, mk, ds, SND(b1)))), TST_ACT(g, SUC(SND(b1)), pc, mk, ds, l0))), sa2(pc, mk, ds, SUC(SND(b1))))), sa1(pc, mk, ds, SUC(l0)))")))
-}
-
-///|
-/// `IF2_SEQ`
-pub fn if2_seq() -> @kernel.Thm {
-  thm_store.get("IF2_SEQ")
 }
 
 ///|
@@ -911,33 +677,15 @@ fn step_68() -> Unit raise {
 }
 
 ///|
-/// `WHL_SEQ`
-pub fn whl_seq() -> @kernel.Thm {
-  thm_store.get("WHL_SEQ")
-}
-
-///|
 /// PAR_INT
 fn step_69() -> Unit raise {
   thm_store.set("PAR_INT", @pair.new_definition(@term_syntax.parse_term("(PAR_INT : (((Loc) -> Val, (Loc) -> Val, Loc) -> Val) -> List[((Loc) -> Val, Loc) -> Val])((par : ((Loc) -> Val, (Loc) -> Val, Loc) -> Val)) == [PAR_ATOM(par)]")))
 }
 
 ///|
-/// `PAR_INT`
-pub fn par_int() -> @kernel.Thm {
-  thm_store.get("PAR_INT")
-}
-
-///|
 /// INT_INT
 fn step_70() -> Unit raise {
   thm_store.set("INT_INT", @pair.new_definition(@term_syntax.parse_term("(INT_INT : (List[((Loc) -> Val, Loc) -> Val], List[((Loc) -> Val, Loc) -> Val]) -> List[((Loc) -> Val, Loc) -> Val])((i1 : List[((Loc) -> Val, Loc) -> Val]), (i2 : List[((Loc) -> Val, Loc) -> Val])) == APPEND(i1, i2)")))
-}
-
-///|
-/// `INT_INT`
-pub fn int_int() -> @kernel.Thm {
-  thm_store.get("INT_INT")
 }
 
 ///|
@@ -958,25 +706,13 @@ pub fn list_int_term() -> @kernel.Term {
 ///|
 /// LIST_INT
 fn step_72() -> Unit raise {
-  thm_store.set("LIST_INT", @recursion.new_recursive_definition(@ind_types.list_recursion())(list_int_term()))
-}
-
-///|
-/// `LIST_INT`
-pub fn list_int() -> @kernel.Thm {
-  thm_store.get("LIST_INT")
+  thm_store.set("LIST_INT", @recursion.new_recursive_definition(@ind_types.thm("list_RECURSION"))(list_int_term()))
 }
 
 ///|
 /// ID_INT
 fn step_73() -> Unit raise {
   thm_store.set("ID_INT", @pair.new_definition(@term_syntax.parse_term("(ID_INT : List[((Loc) -> Val, Loc) -> Val]) == NIL")))
-}
-
-///|
-/// `ID_INT`
-pub fn id_int() -> @kernel.Thm {
-  thm_store.get("ID_INT")
 }
 
 ///|
@@ -997,13 +733,7 @@ pub fn iter_int0_term() -> @kernel.Term {
 ///|
 /// ITER_INT0
 fn step_75() -> Unit raise {
-  thm_store.set("ITER_INT0", @recursion.new_recursive_definition(@nums.num_recursion())(iter_int0_term()))
-}
-
-///|
-/// `ITER_INT0`
-pub fn iter_int0() -> @kernel.Thm {
-  thm_store.get("ITER_INT0")
+  thm_store.set("ITER_INT0", @recursion.new_recursive_definition(@nums.thm("num_RECURSION"))(iter_int0_term()))
 }
 
 ///|
@@ -1013,21 +743,9 @@ fn step_76() -> Unit raise {
 }
 
 ///|
-/// `ITER_INT`
-pub fn iter_int() -> @kernel.Thm {
-  thm_store.get("ITER_INT")
-}
-
-///|
 /// AT_LBL
 fn step_77() -> Unit raise {
   thm_store.set("AT_LBL", @pair.new_definition(@term_syntax.parse_term("(AT_LBL : ((Val) -> Num, Loc, (Num, Num), (Loc) -> Val) -> Bool)((ds : (Val) -> Num), (pc : Loc), (label : (Num, Num))) == op_eq_star(LOC_EXP(pc, ds), K(FST(label)))")))
-}
-
-///|
-/// `AT_LBL`
-pub fn at_lbl() -> @kernel.Thm {
-  thm_store.get("AT_LBL")
 }
 
 ///|
@@ -1037,21 +755,9 @@ fn step_78() -> Unit raise {
 }
 
 ///|
-/// `AFTER_LBL`
-pub fn after_lbl() -> @kernel.Thm {
-  thm_store.get("AFTER_LBL")
-}
-
-///|
 /// BEFORE_LBL
 fn step_79() -> Unit raise {
   thm_store.set("BEFORE_LBL", @pair.new_definition(@term_syntax.parse_term("(BEFORE_LBL : ((Val) -> Num, Loc, (Num, Num), (Loc) -> Val) -> Bool)((ds : (Val) -> Num), (pc : Loc), (label : (Num, Num))) == op_lt_star(LOC_EXP(pc, ds), K(FST(label)))")))
-}
-
-///|
-/// `BEFORE_LBL`
-pub fn before_lbl() -> @kernel.Thm {
-  thm_store.get("BEFORE_LBL")
 }
 
 ///|
@@ -1061,21 +767,9 @@ fn step_80() -> Unit raise {
 }
 
 ///|
-/// `INSIDE_LBL`
-pub fn inside_lbl() -> @kernel.Thm {
-  thm_store.get("INSIDE_LBL")
-}
-
-///|
 /// FOLLOW_LBL
 fn step_81() -> Unit raise {
   thm_store.set("FOLLOW_LBL", @pair.new_definition(@term_syntax.parse_term("(FOLLOW_LBL : ((Val) -> Num, Loc, (Num, Num), (Loc) -> Val) -> Bool)((ds : (Val) -> Num), (pc : Loc), (label : (Num, Num))) == op_gt_eq_star(LOC_EXP(pc, ds), K(SND(label)))")))
-}
-
-///|
-/// `FOLLOW_LBL`
-pub fn follow_lbl() -> @kernel.Thm {
-  thm_store.get("FOLLOW_LBL")
 }
 
 ///|
@@ -1085,21 +779,9 @@ fn step_82() -> Unit raise {
 }
 
 ///|
-/// `AT_ABS`
-pub fn at_abs() -> @kernel.Thm {
-  thm_store.get("AT_ABS")
-}
-
-///|
 /// AT_REL
 fn step_83() -> Unit raise {
   thm_store.set("AT_REL", @pair.new_definition(@term_syntax.parse_term("(AT_REL : ((((Loc) -> Val) -> Num, (((Loc) -> Val) -> Num, (Loc) -> Val, (Loc) -> Val, Loc) -> Val), (Num, Num), (Loc) -> Val) -> Bool)((pc : (((Loc) -> Val) -> Num, (((Loc) -> Val) -> Num, (Loc) -> Val, (Loc) -> Val, Loc) -> Val)), (label : (Num, Num))) == op_eq_star(VAR_EXP(pc), K(FST(label)))")))
-}
-
-///|
-/// `AT_REL`
-pub fn at_rel() -> @kernel.Thm {
-  thm_store.get("AT_REL")
 }
 
 ///|
@@ -1109,21 +791,9 @@ fn step_84() -> Unit raise {
 }
 
 ///|
-/// `AFTER_ABS`
-pub fn after_abs() -> @kernel.Thm {
-  thm_store.get("AFTER_ABS")
-}
-
-///|
 /// AFTER_REL
 fn step_85() -> Unit raise {
   thm_store.set("AFTER_REL", @pair.new_definition(@term_syntax.parse_term("(AFTER_REL : ((((Loc) -> Val) -> Num, (((Loc) -> Val) -> Num, (Loc) -> Val, (Loc) -> Val, Loc) -> Val), (Num, Num), (Loc) -> Val) -> Bool)((pc : (((Loc) -> Val) -> Num, (((Loc) -> Val) -> Num, (Loc) -> Val, (Loc) -> Val, Loc) -> Val)), (label : (Num, Num))) == op_eq_star(VAR_EXP(pc), K(SND(label)))")))
-}
-
-///|
-/// `AFTER_REL`
-pub fn after_rel() -> @kernel.Thm {
-  thm_store.get("AFTER_REL")
 }
 
 ///|
@@ -1133,21 +803,9 @@ fn step_86() -> Unit raise {
 }
 
 ///|
-/// `BEFORE_ABS`
-pub fn before_abs() -> @kernel.Thm {
-  thm_store.get("BEFORE_ABS")
-}
-
-///|
 /// BEFORE_REL
 fn step_87() -> Unit raise {
   thm_store.set("BEFORE_REL", @pair.new_definition(@term_syntax.parse_term("(BEFORE_REL : ((((Loc) -> Val) -> Num, (((Loc) -> Val) -> Num, (Loc) -> Val, (Loc) -> Val, Loc) -> Val), (Num, Num), (Loc) -> Val) -> Bool)((pc : (((Loc) -> Val) -> Num, (((Loc) -> Val) -> Num, (Loc) -> Val, (Loc) -> Val, Loc) -> Val)), (label : (Num, Num))) == op_lt_star(VAR_EXP(pc), K(FST(label)))")))
-}
-
-///|
-/// `BEFORE_REL`
-pub fn before_rel() -> @kernel.Thm {
-  thm_store.get("BEFORE_REL")
 }
 
 ///|
@@ -1157,21 +815,9 @@ fn step_88() -> Unit raise {
 }
 
 ///|
-/// `INSIDE_ABS`
-pub fn inside_abs() -> @kernel.Thm {
-  thm_store.get("INSIDE_ABS")
-}
-
-///|
 /// INSIDE_REL
 fn step_89() -> Unit raise {
   thm_store.set("INSIDE_REL", @pair.new_definition(@term_syntax.parse_term("(INSIDE_REL : ((((Loc) -> Val) -> Num, (((Loc) -> Val) -> Num, (Loc) -> Val, (Loc) -> Val, Loc) -> Val), (Num, Num), (Loc) -> Val) -> Bool)((pc : (((Loc) -> Val) -> Num, (((Loc) -> Val) -> Num, (Loc) -> Val, (Loc) -> Val, Loc) -> Val)), (label : (Num, Num))) == op_slash_bslash_star(op_gt_eq_star(VAR_EXP(pc), K(FST(label))), op_lt_star(VAR_EXP(pc), K(SND(label))))")))
-}
-
-///|
-/// `INSIDE_REL`
-pub fn inside_rel() -> @kernel.Thm {
-  thm_store.get("INSIDE_REL")
 }
 
 ///|
@@ -1181,33 +827,15 @@ fn step_90() -> Unit raise {
 }
 
 ///|
-/// `FOLLOW_ABS`
-pub fn follow_abs() -> @kernel.Thm {
-  thm_store.get("FOLLOW_ABS")
-}
-
-///|
 /// FOLLOW_REL
 fn step_91() -> Unit raise {
   thm_store.set("FOLLOW_REL", @pair.new_definition(@term_syntax.parse_term("(FOLLOW_REL : ((((Loc) -> Val) -> Num, (((Loc) -> Val) -> Num, (Loc) -> Val, (Loc) -> Val, Loc) -> Val), (Num, Num), (Loc) -> Val) -> Bool)((pc : (((Loc) -> Val) -> Num, (((Loc) -> Val) -> Num, (Loc) -> Val, (Loc) -> Val, Loc) -> Val)), (label : (Num, Num))) == op_gt_eq_star(VAR_EXP(pc), K(SND(label)))")))
 }
 
 ///|
-/// `FOLLOW_REL`
-pub fn follow_rel() -> @kernel.Thm {
-  thm_store.get("FOLLOW_REL")
-}
-
-///|
 /// RESTRICTED_UNLESS_STMT
 fn step_92() -> Unit raise {
   thm_store.set("RESTRICTED_UNLESS_STMT", @pair.new_definition(@term_syntax.parse_term("(RESTRICTED_UNLESS_STMT : ((State) -> Bool, (State) -> Bool, (State) -> Bool, (State) -> State) -> Bool)((v : (State) -> Bool), (p : (State) -> Bool), (q : (State) -> Bool), (st : (State) -> State)) == (∀ s : State, p(s) && v(s) && !q(s) → p(st(s)) || q(st(s)))")))
-}
-
-///|
-/// `RESTRICTED_UNLESS_STMT`
-pub fn restricted_unless_stmt() -> @kernel.Thm {
-  thm_store.get("RESTRICTED_UNLESS_STMT")
 }
 
 ///|
@@ -1228,25 +856,13 @@ pub fn restricted_unless_term() -> @kernel.Term {
 ///|
 /// RESTRICTED_UNLESS
 fn step_94() -> Unit raise {
-  thm_store.set("RESTRICTED_UNLESS", @recursion.new_recursive_definition(@ind_types.list_recursion())(restricted_unless_term()))
-}
-
-///|
-/// `RESTRICTED_UNLESS`
-pub fn restricted_unless() -> @kernel.Thm {
-  thm_store.get("RESTRICTED_UNLESS")
+  thm_store.set("RESTRICTED_UNLESS", @recursion.new_recursive_definition(@ind_types.thm("list_RECURSION"))(restricted_unless_term()))
 }
 
 ///|
 /// RESTRICTED_STABLE_STMT
 fn step_95() -> Unit raise {
   thm_store.set("RESTRICTED_STABLE_STMT", @pair.new_definition(@term_syntax.parse_term("(RESTRICTED_STABLE_STMT : ((State) -> Bool, (State) -> Bool, (State) -> State) -> Bool)((v : (State) -> Bool), (p : (State) -> Bool), (st : (State) -> State)) == (∀ s : State, p(s) && v(s) → p(st(s)))")))
-}
-
-///|
-/// `RESTRICTED_STABLE_STMT`
-pub fn restricted_stable_stmt() -> @kernel.Thm {
-  thm_store.get("RESTRICTED_STABLE_STMT")
 }
 
 ///|
@@ -1267,25 +883,13 @@ pub fn restricted_stable_term() -> @kernel.Term {
 ///|
 /// RESTRICTED_STABLE
 fn step_97() -> Unit raise {
-  thm_store.set("RESTRICTED_STABLE", @recursion.new_recursive_definition(@ind_types.list_recursion())(restricted_stable_term()))
-}
-
-///|
-/// `RESTRICTED_STABLE`
-pub fn restricted_stable() -> @kernel.Thm {
-  thm_store.get("RESTRICTED_STABLE")
+  thm_store.set("RESTRICTED_STABLE", @recursion.new_recursive_definition(@ind_types.thm("list_RECURSION"))(restricted_stable_term()))
 }
 
 ///|
 /// RESTRICTED_EXISTS_TRANSITION_STMT
 fn step_98() -> Unit raise {
   thm_store.set("RESTRICTED_EXISTS_TRANSITION_STMT", @pair.new_definition(@term_syntax.parse_term("(RESTRICTED_EXISTS_TRANSITION_STMT : ((State) -> Bool, (State) -> Bool, (State) -> Bool, (State) -> State) -> Bool)((v : (State) -> Bool), (p : (State) -> Bool), (q : (State) -> Bool), (st : (State) -> State)) == (∀ s : State, p(s) && v(s) && !q(s) → q(st(s)))")))
-}
-
-///|
-/// `RESTRICTED_EXISTS_TRANSITION_STMT`
-pub fn restricted_exists_transition_stmt() -> @kernel.Thm {
-  thm_store.get("RESTRICTED_EXISTS_TRANSITION_STMT")
 }
 
 ///|
@@ -1306,13 +910,7 @@ pub fn restricted_exists_transition_term() -> @kernel.Term {
 ///|
 /// RESTRICTED_EXISTS_TRANSITION
 fn step_100() -> Unit raise {
-  thm_store.set("RESTRICTED_EXISTS_TRANSITION", @recursion.new_recursive_definition(@ind_types.list_recursion())(restricted_exists_transition_term()))
-}
-
-///|
-/// `RESTRICTED_EXISTS_TRANSITION`
-pub fn restricted_exists_transition() -> @kernel.Thm {
-  thm_store.get("RESTRICTED_EXISTS_TRANSITION")
+  thm_store.set("RESTRICTED_EXISTS_TRANSITION", @recursion.new_recursive_definition(@ind_types.thm("list_RECURSION"))(restricted_exists_transition_term()))
 }
 
 ///|
@@ -1322,33 +920,15 @@ fn step_101() -> Unit raise {
 }
 
 ///|
-/// `RESTRICTED_ENSURES`
-pub fn restricted_ensures() -> @kernel.Thm {
-  thm_store.get("RESTRICTED_ENSURES")
-}
-
-///|
 /// RESTRICTED_LEADSTO
 fn step_102() -> Unit raise {
   thm_store.set("RESTRICTED_LEADSTO", @pair.new_definition(@term_syntax.parse_term("(RESTRICTED_LEADSTO : ((State) -> Bool, (State) -> Bool, (State) -> Bool, List[(State) -> State]) -> Bool)((v : (State) -> Bool), (p : (State) -> Bool), (q : (State) -> Bool), (Pr : List[(State) -> State])) == LEADSTO(op_slash_bslash_star(p, v), q, Pr)")))
 }
 
 ///|
-/// `RESTRICTED_LEADSTO`
-pub fn restricted_leadsto() -> @kernel.Thm {
-  thm_store.get("RESTRICTED_LEADSTO")
-}
-
-///|
 /// VALID
 fn step_103() -> Unit raise {
   thm_store.set("VALID", @pair.new_definition(@term_syntax.parse_term("(VALID : ((State) -> Bool) -> Bool)((p : (State) -> Bool)) == (∀ s : State, p(s))")))
-}
-
-///|
-/// `VALID`
-pub fn valid() -> @kernel.Thm {
-  thm_store.get("VALID")
 }
 
 ///|
@@ -1369,13 +949,7 @@ pub fn triple_term() -> @kernel.Term {
 ///|
 /// RESTRICTED_TRIPLE
 fn step_105() -> Unit raise {
-  thm_store.set("RESTRICTED_TRIPLE", @recursion.new_recursive_definition(@ind_types.list_recursion())(triple_term()))
-}
-
-///|
-/// `RESTRICTED_TRIPLE`
-pub fn restricted_triple() -> @kernel.Thm {
-  thm_store.get("RESTRICTED_TRIPLE")
+  thm_store.set("RESTRICTED_TRIPLE", @recursion.new_recursive_definition(@ind_types.thm("list_RECURSION"))(triple_term()))
 }
 
 ///|
@@ -1396,13 +970,7 @@ pub fn summa0_term() -> @kernel.Term {
 ///|
 /// SUMMA0
 fn step_107() -> Unit raise {
-  thm_store.set("SUMMA0", @recursion.new_recursive_definition(@nums.num_recursion())(summa0_term()))
-}
-
-///|
-/// `SUMMA0`
-pub fn summa0() -> @kernel.Thm {
-  thm_store.get("SUMMA0")
+  thm_store.set("SUMMA0", @recursion.new_recursive_definition(@nums.thm("num_RECURSION"))(summa0_term()))
 }
 
 ///|
@@ -1412,21 +980,9 @@ fn step_108() -> Unit raise {
 }
 
 ///|
-/// `SUMMA`
-pub fn summa() -> @kernel.Thm {
-  thm_store.get("SUMMA")
-}
-
-///|
 /// SUMMA_S
 fn step_109() -> Unit raise {
   thm_store.set("SUMMA_S", @pair.new_definition(@term_syntax.parse_term("(SUMMA_S : ((State) -> Num, (State) -> Num, (Num, State) -> Bool, (Num, State) -> Num, State) -> Num)((lwb : (State) -> Num), (upb : (State) -> Num), (f : (Num, State) -> Bool), (b : (Num, State) -> Num), (s : State)) == SUMMA(lwb(s), upb(s), (i : Num) => f(i, s), (i : Num) => b(i, s))")))
-}
-
-///|
-/// `SUMMA_S`
-pub fn summa_s() -> @kernel.Thm {
-  thm_store.get("SUMMA_S")
 }
 
 ///|
@@ -1447,13 +1003,7 @@ pub fn multa0_term() -> @kernel.Term {
 ///|
 /// MULTA0
 fn step_111() -> Unit raise {
-  thm_store.set("MULTA0", @recursion.new_recursive_definition(@nums.num_recursion())(multa0_term()))
-}
-
-///|
-/// `MULTA0`
-pub fn multa0() -> @kernel.Thm {
-  thm_store.get("MULTA0")
+  thm_store.set("MULTA0", @recursion.new_recursive_definition(@nums.thm("num_RECURSION"))(multa0_term()))
 }
 
 ///|
@@ -1463,21 +1013,9 @@ fn step_112() -> Unit raise {
 }
 
 ///|
-/// `MULTA`
-pub fn multa() -> @kernel.Thm {
-  thm_store.get("MULTA")
-}
-
-///|
 /// MULTA_S
 fn step_113() -> Unit raise {
   thm_store.set("MULTA_S", @pair.new_definition(@term_syntax.parse_term("(MULTA_S : ((State) -> Num, (State) -> Num, (Num, State) -> Bool, (Num, State) -> Num, State) -> Num)((lwb : (State) -> Num), (upb : (State) -> Num), (f : (Num, State) -> Bool), (b : (Num, State) -> Num), (s : State)) == MULTA(lwb(s), upb(s), (i : Num) => f(i, s), (i : Num) => b(i, s))")))
-}
-
-///|
-/// `MULTA_S`
-pub fn multa_s() -> @kernel.Thm {
-  thm_store.get("MULTA_S")
 }
 
 ///|
@@ -1498,13 +1036,7 @@ pub fn conja0_term() -> @kernel.Term {
 ///|
 /// CONJA0
 fn step_115() -> Unit raise {
-  thm_store.set("CONJA0", @recursion.new_recursive_definition(@nums.num_recursion())(conja0_term()))
-}
-
-///|
-/// `CONJA0`
-pub fn conja0() -> @kernel.Thm {
-  thm_store.get("CONJA0")
+  thm_store.set("CONJA0", @recursion.new_recursive_definition(@nums.thm("num_RECURSION"))(conja0_term()))
 }
 
 ///|
@@ -1514,21 +1046,9 @@ fn step_116() -> Unit raise {
 }
 
 ///|
-/// `CONJA`
-pub fn conja() -> @kernel.Thm {
-  thm_store.get("CONJA")
-}
-
-///|
 /// CONJA_S
 fn step_117() -> Unit raise {
   thm_store.set("CONJA_S", @pair.new_definition(@term_syntax.parse_term("(CONJA_S : ((State) -> Num, (State) -> Num, (Num, State) -> Bool, (Num, State) -> Bool, State) -> Bool)((lwb : (State) -> Num), (upb : (State) -> Num), (f : (Num, State) -> Bool), (b : (Num, State) -> Bool), (s : State)) == CONJA(lwb(s), upb(s), (i : Num) => f(i, s), (i : Num) => b(i, s))")))
-}
-
-///|
-/// `CONJA_S`
-pub fn conja_s() -> @kernel.Thm {
-  thm_store.get("CONJA_S")
 }
 
 ///|
@@ -1549,13 +1069,7 @@ pub fn disja0_term() -> @kernel.Term {
 ///|
 /// DISJA0
 fn step_119() -> Unit raise {
-  thm_store.set("DISJA0", @recursion.new_recursive_definition(@nums.num_recursion())(disja0_term()))
-}
-
-///|
-/// `DISJA0`
-pub fn disja0() -> @kernel.Thm {
-  thm_store.get("DISJA0")
+  thm_store.set("DISJA0", @recursion.new_recursive_definition(@nums.thm("num_RECURSION"))(disja0_term()))
 }
 
 ///|
@@ -1565,21 +1079,9 @@ fn step_120() -> Unit raise {
 }
 
 ///|
-/// `DISJA`
-pub fn disja() -> @kernel.Thm {
-  thm_store.get("DISJA")
-}
-
-///|
 /// DISJA_S
 fn step_121() -> Unit raise {
   thm_store.set("DISJA_S", @pair.new_definition(@term_syntax.parse_term("(DISJA_S : ((State) -> Num, (State) -> Num, (Num, State) -> Bool, (Num, State) -> Bool, State) -> Bool)((lwb : (State) -> Num), (upb : (State) -> Num), (f : (Num, State) -> Bool), (b : (Num, State) -> Bool), (s : State)) == DISJA(lwb(s), upb(s), (i : Num) => f(i, s), (i : Num) => b(i, s))")))
-}
-
-///|
-/// `DISJA_S`
-pub fn disja_s() -> @kernel.Thm {
-  thm_store.get("DISJA_S")
 }
 
 ///|
@@ -1600,13 +1102,7 @@ pub fn member_term() -> @kernel.Term {
 ///|
 /// MEMBER
 fn step_123() -> Unit raise {
-  thm_store.set("MEMBER", @recursion.new_recursive_definition(@ind_types.list_recursion())(member_term()))
-}
-
-///|
-/// `MEMBER`
-pub fn member_() -> @kernel.Thm {
-  thm_store.get("MEMBER")
+  thm_store.set("MEMBER", @recursion.new_recursive_definition(@ind_types.thm("list_RECURSION"))(member_term()))
 }
 
 ///|
@@ -1627,13 +1123,7 @@ pub fn unique_term() -> @kernel.Term {
 ///|
 /// UNIQUE
 fn step_125() -> Unit raise {
-  thm_store.set("UNIQUE", @recursion.new_recursive_definition(@ind_types.list_recursion())(unique_term()))
-}
-
-///|
-/// `UNIQUE`
-pub fn unique() -> @kernel.Thm {
-  thm_store.get("UNIQUE")
+  thm_store.set("UNIQUE", @recursion.new_recursive_definition(@ind_types.thm("list_RECURSION"))(unique_term()))
 }
 
 ///|

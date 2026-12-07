@@ -6,89 +6,11 @@ import {
 }
 
 // Values
-pub fn ccos() -> @hol_light_kernel.Thm
-
-pub fn ccos_0() -> @hol_light_kernel.Thm
-
-pub fn ccos_add() -> @hol_light_kernel.Thm
-
-pub fn ccos_double() -> @hol_light_kernel.Thm
-
-pub fn ccos_neg() -> @hol_light_kernel.Thm
-
-pub fn cexp() -> @hol_light_kernel.Thm
-
-pub fn cexp_0() -> @hol_light_kernel.Thm
-
-pub fn cexp_add() -> @hol_light_kernel.Thm
-
-pub fn cexp_clog() -> @hol_light_kernel.Thm
-
-pub fn cexp_euler() -> @hol_light_kernel.Thm
-
-pub fn cexp_mul() -> @hol_light_kernel.Thm
-
-pub fn cexp_neg() -> @hol_light_kernel.Thm
-
-pub fn cexp_neg_lmul() -> @hol_light_kernel.Thm
-
-pub fn cexp_neg_rmul() -> @hol_light_kernel.Thm
-
-pub fn cexp_nonzero() -> @hol_light_kernel.Thm
-
-pub fn cexp_sub() -> @hol_light_kernel.Thm
-
-pub fn clog() -> @hol_light_kernel.Thm
-
-pub fn clog_mul() -> @hol_light_kernel.Thm
-
-pub fn clog_works() -> @hol_light_kernel.Thm
-
-pub fn complex_ii_nz() -> @hol_light_kernel.Thm
-
-pub fn complex_norm_ge_re_im() -> @hol_light_kernel.Thm
-
-pub fn complex_unimodular_polar() -> @hol_light_kernel.Thm
-
-pub fn cos_integer_2pi() -> @hol_light_kernel.Thm
-
-pub fn csin() -> @hol_light_kernel.Thm
-
-pub fn csin_0() -> @hol_light_kernel.Thm
-
-pub fn csin_add() -> @hol_light_kernel.Thm
-
-pub fn csin_circle() -> @hol_light_kernel.Thm
-
-pub fn csin_double() -> @hol_light_kernel.Thm
-
-pub fn csin_neg() -> @hol_light_kernel.Thm
-
-pub fn csqrt() -> @hol_light_kernel.Thm
-
-pub fn csqrt_v1() -> @hol_light_kernel.Thm
-
-pub fn cx_ccos() -> @hol_light_kernel.Thm
-
-pub fn cx_cexp() -> @hol_light_kernel.Thm
-
-pub fn cx_csin() -> @hol_light_kernel.Thm
-
-pub fn demoivre() -> @hol_light_kernel.Thm
-
-pub fn exists_complex() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
 pub fn load_alone() -> Unit
 
-pub fn sin_integer_2pi() -> @hol_light_kernel.Thm
-
-pub fn sincos_principal_value() -> @hol_light_kernel.Thm
-
-pub fn unwinding() -> @hol_light_kernel.Thm
-
-pub fn unwinding_2pi() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

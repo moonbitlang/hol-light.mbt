@@ -22,14 +22,14 @@ test "Tutorial/Tactics_and_tacticals matches Tutorial/Tactics_and_tacticals.ml" 
   log.show_theory_trace("Tutorial/Tactics_and_tacticals")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("trivial", () => sthm(@Tactics_and_tacticals.trivial()))
+  log.attempt("trivial", () => sthm(@Tactics_and_tacticals.thm("trivial")))
   log.attempt("SUM_OF_NUMBERS", () => {
-    sthm(@Tactics_and_tacticals.sum_of_numbers())
+    sthm(@Tactics_and_tacticals.thm("SUM_OF_NUMBERS"))
   })
   log.attempt("SUM_OF_SQUARES", () => {
-    sthm(@Tactics_and_tacticals.sum_of_squares())
+    sthm(@Tactics_and_tacticals.thm("SUM_OF_SQUARES"))
   })
-  log.attempt("SUM_OF_CUBES", () => sthm(@Tactics_and_tacticals.sum_of_cubes()))
+  log.attempt("SUM_OF_CUBES", () => sthm(@Tactics_and_tacticals.thm("SUM_OF_CUBES")))
   // END generated theorem list
   let tm = @term_syntax.parse_term
   log.attempt("types", () => {

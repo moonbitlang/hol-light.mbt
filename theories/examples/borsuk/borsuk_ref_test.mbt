@@ -30,8 +30,8 @@ test "Examples/borsuk matches Examples/borsuk.ml" {
   log.show_theory_trace("Examples/borsuk")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("THEOREM_1", () => sthm(@borsuk.theorem_1()))
-  log.attempt("BORSUK_ULAM", () => sthm(@borsuk.borsuk_ulam()))
+  log.attempt("THEOREM_1", () => sthm(@borsuk.thm("THEOREM_1")))
+  log.attempt("BORSUK_ULAM", () => sthm(@borsuk.thm("BORSUK_ULAM")))
   // END generated theorem list
   let tm = @term_syntax.parse_term
   log.attempt("types", () => {

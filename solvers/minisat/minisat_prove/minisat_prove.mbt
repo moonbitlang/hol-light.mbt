@@ -309,7 +309,7 @@ fn gen_sat_prove(x35 : @sat_solvers.SatSolver, x36 : String) -> ((@kernel.Term) 
     fn(x40 : @kernel.Term) -> @kernel.Thm raise {
       s39(x40)
     }
-  }, @list.List([@class.not_clauses(), @theorems.and_clauses(), @theorems.or_clauses(), @theorems.imp_clauses(), @theorems.eq_clauses()]))
+  }, @list.List([@class.thm("NOT_CLAUSES"), @theorems.thm("AND_CLAUSES"), @theorems.thm("OR_CLAUSES"), @theorems.thm("IMP_CLAUSES"), @theorems.thm("EQ_CLAUSES")]))
   let p_tm = @term_syntax.parse_term("(p : Bool)")
   let q_tm = @term_syntax.parse_term("(q : Bool)")
   let pth_triv = @class.taut(@term_syntax.parse_term("(!(p : Bool) == false) == p"))

@@ -14,62 +14,62 @@ test "Formal_ineqs/taylor/m_taylor matches Formal_ineqs/taylor/m_taylor.ml" {
   log.show_theory_trace("Formal_ineqs/taylor/m_taylor")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("M_taylor.interval0", () => sthm(@m_taylor.interval0()))
+  log.attempt("M_taylor.interval0", () => sthm(@m_taylor.thm("interval0")))
   log.attempt("M_taylor.VECTOR_COMPONENT", () => {
-    sthm(@m_taylor.vector_component())
+    sthm(@m_taylor.thm("VECTOR_COMPONENT"))
   })
-  log.attempt("M_taylor.ALL2_ALL_ZIP", () => sthm(@m_taylor.all2_all_zip()))
-  log.attempt("M_taylor.EL_ZIP", () => sthm(@m_taylor.el_zip()))
-  log.attempt("M_taylor.LENGTH_ZIP", () => sthm(@m_taylor.length_zip()))
-  log.attempt("M_taylor.test_domain_xi", () => sthm(@m_taylor.test_domain_xi()))
-  log.attempt("M_taylor.MK_CELL_DOMAIN", () => sthm(@m_taylor.mk_cell_domain()))
+  log.attempt("M_taylor.ALL2_ALL_ZIP", () => sthm(@m_taylor.thm("ALL2_ALL_ZIP")))
+  log.attempt("M_taylor.EL_ZIP", () => sthm(@m_taylor.thm("EL_ZIP")))
+  log.attempt("M_taylor.LENGTH_ZIP", () => sthm(@m_taylor.thm("LENGTH_ZIP")))
+  log.attempt("M_taylor.test_domain_xi", () => sthm(@m_taylor.thm("test_domain_xi")))
+  log.attempt("M_taylor.MK_CELL_DOMAIN", () => sthm(@m_taylor.thm("MK_CELL_DOMAIN")))
   log.attempt("M_taylor.TEST_DOMAIN_XI'", () => {
-    sthm(@m_taylor.test_domain_xi_p())
+    sthm(@m_taylor.thm("TEST_DOMAIN_XI'"))
   })
   log.attempt("M_taylor.MK_M_TAYLOR_INTERVAL'", () => {
-    sthm(@m_taylor.mk_m_taylor_interval_p())
+    sthm(@m_taylor.thm("MK_M_TAYLOR_INTERVAL'"))
   })
-  log.attempt("M_taylor.partial_pow", () => sthm(@m_taylor.partial_pow()))
-  log.attempt("M_taylor.nth_diff2_pow", () => sthm(@m_taylor.nth_diff2_pow()))
-  log.attempt("M_taylor.diff2c_pow", () => sthm(@m_taylor.diff2c_pow()))
+  log.attempt("M_taylor.partial_pow", () => sthm(@m_taylor.thm("partial_pow")))
+  log.attempt("M_taylor.nth_diff2_pow", () => sthm(@m_taylor.thm("nth_diff2_pow")))
+  log.attempt("M_taylor.diff2c_pow", () => sthm(@m_taylor.thm("diff2c_pow")))
   log.attempt("M_taylor.diff2c_domain_pow", () => {
-    sthm(@m_taylor.diff2c_domain_pow())
+    sthm(@m_taylor.thm("diff2c_domain_pow"))
   })
   log.attempt("M_taylor.CONST_INTERVAL'", () => {
-    sthm(@m_taylor.const_interval_p())
+    sthm(@m_taylor.thm("CONST_INTERVAL'"))
   })
-  log.attempt("M_taylor.ITLIST2_EQ_SUM", () => sthm(@m_taylor.itlist2_eq_sum()))
+  log.attempt("M_taylor.ITLIST2_EQ_SUM", () => sthm(@m_taylor.thm("ITLIST2_EQ_SUM")))
   log.attempt("M_taylor.interval_arith_abs_le", () => {
-    sthm(@m_taylor.interval_arith_abs_le())
+    sthm(@m_taylor.thm("interval_arith_abs_le"))
   })
-  log.attempt("M_taylor.ALL_N_ALL2", () => sthm(@m_taylor.all_n_all2()))
-  log.attempt("M_taylor.ALL_N_EL", () => sthm(@m_taylor.all_n_el()))
+  log.attempt("M_taylor.ALL_N_ALL2", () => sthm(@m_taylor.thm("ALL_N_ALL2")))
+  log.attempt("M_taylor.ALL_N_EL", () => sthm(@m_taylor.thm("ALL_N_EL")))
   log.attempt("M_taylor.M_TAYLOR_ERROR_ITLIST2", () => {
-    sthm(@m_taylor.m_taylor_error_itlist2())
+    sthm(@m_taylor.thm("M_TAYLOR_ERROR_ITLIST2"))
   })
   log.attempt("M_taylor.M_TAYLOR_ERROR_ITLIST2_ALT", () => {
-    sthm(@m_taylor.m_taylor_error_itlist2_alt())
+    sthm(@m_taylor.thm("M_TAYLOR_ERROR_ITLIST2_ALT"))
   })
   log.attempt("M_taylor.M_TAYLOR_INTERVAL'", () => {
-    sthm(@m_taylor.m_taylor_interval_p())
+    sthm(@m_taylor.thm("M_TAYLOR_INTERVAL'"))
   })
   log.attempt("M_taylor.M_TAYLOR_BOUND'", () => {
-    sthm(@m_taylor.m_taylor_bound_p())
+    sthm(@m_taylor.thm("M_TAYLOR_BOUND'"))
   })
   log.attempt("M_taylor.M_TAYLOR_UPPER_BOUND'", () => {
-    sthm(@m_taylor.m_taylor_upper_bound_p())
+    sthm(@m_taylor.thm("M_TAYLOR_UPPER_BOUND'"))
   })
   log.attempt("M_taylor.M_TAYLOR_LOWER_BOUND'", () => {
-    sthm(@m_taylor.m_taylor_lower_bound_p())
+    sthm(@m_taylor.thm("M_TAYLOR_LOWER_BOUND'"))
   })
   log.attempt("M_taylor.M_TAYLOR_PARTIAL_BOUND'", () => {
-    sthm(@m_taylor.m_taylor_partial_bound_p())
+    sthm(@m_taylor.thm("M_TAYLOR_PARTIAL_BOUND'"))
   })
   log.attempt("M_taylor.M_TAYLOR_PARTIAL_UPPER'", () => {
-    sthm(@m_taylor.m_taylor_partial_upper_p())
+    sthm(@m_taylor.thm("M_TAYLOR_PARTIAL_UPPER'"))
   })
   log.attempt("M_taylor.M_TAYLOR_PARTIAL_LOWER'", () => {
-    sthm(@m_taylor.m_taylor_partial_lower_p())
+    sthm(@m_taylor.thm("M_TAYLOR_PARTIAL_LOWER'"))
   })
   // END generated theorem list
   let _ = @term_syntax.parse_term

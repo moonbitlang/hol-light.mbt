@@ -6,53 +6,9 @@ import {
 }
 
 // Values
-pub fn card_pathcycles_step() -> @hol_light_kernel.Thm
-
-pub fn cycle() -> @hol_light_kernel.Thm
-
-pub fn cycle_mod() -> @hol_light_kernel.Thm
-
-pub fn cycle_offset() -> @hol_light_kernel.Thm
-
-pub fn cycles_prime_lemma() -> @hol_light_kernel.Thm
-
-pub fn elements_pair_up() -> @hol_light_kernel.Thm
-
-pub fn equivalence_uniform_partition() -> @hol_light_kernel.Thm
-
-pub fn equivalence_uniform_partition_restrict() -> @hol_light_kernel.Thm
-
-pub fn finite_cycles() -> @hol_light_kernel.Thm
-
-pub fn finite_paths() -> @hol_light_kernel.Thm
-
-pub fn friendship() -> @hol_light_kernel.Thm
-
-pub fn gcd_induct() -> @hol_light_kernel.Thm
-
-pub fn has_size_cycles() -> @hol_light_kernel.Thm
-
-pub fn has_size_paths() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
-pub fn loop_coprime() -> @hol_light_kernel.Thm
-
-pub fn loop_gcd() -> @hol_light_kernel.Thm
-
-pub fn path() -> @hol_light_kernel.Thm
-
-pub fn paths_mono() -> @hol_light_kernel.Thm
-
-pub fn shiftable() -> @hol_light_kernel.Thm
-
-pub fn shiftable_local() -> @hol_light_kernel.Thm
-
-pub fn shiftable_refl() -> @hol_light_kernel.Thm
-
-pub fn shiftable_sym() -> @hol_light_kernel.Thm
-
-pub fn shiftable_trans() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

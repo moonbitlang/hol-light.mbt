@@ -4,6 +4,12 @@
 let thm_store : @theory.Store = @theory.store("Library/bitsize")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// bitsize
 fn step_1() -> Unit raise {
   thm_store.set("bitsize",
@@ -14,37 +20,25 @@ fn step_1() -> Unit raise {
 }
 
 ///|
-/// `bitsize`
-pub fn bitsize() -> @kernel.Thm {
-  thm_store.get("bitsize")
-}
-
-///|
 /// BITSIZE_0
 fn step_2() -> Unit raise {
-  let t1 = @tactics.match_mp_tac(@arith.minimal_unique())
+  let t1 = @tactics.match_mp_tac(@arith.thm("MINIMAL_UNIQUE"))
   let t2 = @tactics.then_tac(
-    @tactics.then_tac(@simp.rewrite_tac(@list.List([bitsize()])), t1),
+    @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("bitsize")])), t1),
     @int.arith_tac,
   )
   thm_store.set("BITSIZE_0", @tactics.prove(@term_syntax.parse_term("bitsize(0) == 0"), t2))
 }
 
 ///|
-/// `BITSIZE_0`
-pub fn bitsize_0() -> @kernel.Thm {
-  thm_store.get("BITSIZE_0")
-}
-
-///|
 /// BITSIZE_POW2
 fn step_3() -> Unit raise {
-  let t3 = @tactics.match_mp_tac(@arith.minimal_unique())
+  let t3 = @tactics.match_mp_tac(@arith.thm("MINIMAL_UNIQUE"))
   let t4 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.gen_tac,
-        @simp.rewrite_tac(@list.List([bitsize(), @arith.lt_exp()])),
+        @simp.rewrite_tac(@list.List([thm_store.get("bitsize"), @arith.thm("LT_EXP")])),
       ),
       t3,
     ),
@@ -56,26 +50,14 @@ fn step_3() -> Unit raise {
 }
 
 ///|
-/// `BITSIZE_POW2`
-pub fn bitsize_pow2() -> @kernel.Thm {
-  thm_store.get("BITSIZE_POW2")
-}
-
-///|
 /// BITSIZE_1
 fn step_4() -> Unit raise {
   let t5 = @tactics.conv_tac(@calc_num.num_reduce_conv)
   let t6 = @tactics.then_tac(
-    @tactics.mp_tac(@bool.spec(@term_syntax.parse_term("0"), bitsize_pow2())),
+    @tactics.mp_tac(@bool.spec(@term_syntax.parse_term("0"), thm_store.get("BITSIZE_POW2"))),
     t5,
   )
   thm_store.set("BITSIZE_1", @tactics.prove(@term_syntax.parse_term("bitsize(1) == 1"), t6))
-}
-
-///|
-/// `BITSIZE_1`
-pub fn bitsize_1() -> @kernel.Thm {
-  thm_store.get("BITSIZE_1")
 }
 
 ///|
@@ -83,27 +65,21 @@ pub fn bitsize_1() -> @kernel.Thm {
 fn step_5() -> Unit raise {
   let t7 = @tactics.conv_tac(@calc_num.num_reduce_conv)
   let t8 = @tactics.then_tac(
-    @tactics.mp_tac(@bool.spec(@term_syntax.parse_term("1"), bitsize_pow2())),
+    @tactics.mp_tac(@bool.spec(@term_syntax.parse_term("1"), thm_store.get("BITSIZE_POW2"))),
     t7,
   )
   thm_store.set("BITSIZE_2", @tactics.prove(@term_syntax.parse_term("bitsize(2) == 2"), t8))
 }
 
 ///|
-/// `BITSIZE_2`
-pub fn bitsize_2() -> @kernel.Thm {
-  thm_store.get("BITSIZE_2")
-}
-
-///|
 /// BITSIZE_LE
 fn step_6() -> Unit raise {
   let t21 = @simp.asm_rewrite_tac(
-    @list.List([@arith.le_exp(), @calc_num.arith_eq()]),
+    @list.List([@arith.thm("LE_EXP"), @calc_num.thm("ARITH_EQ")]),
   )
   let t20 = @tactics.match_mp_tac(
-    @simp.rewrite_rule(@list.List([@theorems.imp_conj_alt()]))(
-      @arith.lte_trans(),
+    @simp.rewrite_rule(@list.List([@theorems.thm("IMP_CONJ_ALT")]))(
+      @arith.thm("LTE_TRANS"),
     ),
   )
   let t18 = @tactics.conjuncts_then2(
@@ -205,18 +181,18 @@ fn step_6() -> Unit raise {
   )
   let t11 = @list.List([
     @tactics.all_tac,
-    @meson.meson_tac(@list.List([@arith.le_refl()])),
+    @meson.meson_tac(@list.List([@arith.thm("LE_REFL")])),
   ])
   let t10 = @simp.simp_tac(
     @list.List([
-      @arith.minimal_le(),
+      @arith.thm("MINIMAL_LE"),
       @meson.meson(
-        @list.List([@arith.lt_pow2_refl()]),
+        @list.List([@arith.thm("LT_POW2_REFL")]),
         @term_syntax.parse_term("∃ i : Num, (n : Num) < EXP(2, i)"),
       ),
     ]),
   )
-  let t9 = @simp.rewrite_tac(@list.List([bitsize()]))
+  let t9 = @simp.rewrite_tac(@list.List([thm_store.get("bitsize")]))
   let t22 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -245,16 +221,10 @@ fn step_6() -> Unit raise {
 }
 
 ///|
-/// `BITSIZE_LE`
-pub fn bitsize_le() -> @kernel.Thm {
-  thm_store.get("BITSIZE_LE")
-}
-
-///|
 /// BITSIZE
 fn step_7() -> Unit raise {
   let t23 = @simp.rewrite_tac(
-    @list.List([@equal.gsym(bitsize_le()), @arith.le_refl()]),
+    @list.List([@equal.gsym(thm_store.get("BITSIZE_LE")), @arith.thm("LE_REFL")]),
   )
   thm_store.set("BITSIZE",
     @tactics.prove(@term_syntax.parse_term("∀ n : Num, n < EXP(2, bitsize(n))"), t23),
@@ -262,20 +232,14 @@ fn step_7() -> Unit raise {
 }
 
 ///|
-/// `BITSIZE`
-pub fn bitsize_v1() -> @kernel.Thm {
-  thm_store.get("BITSIZE")
-}
-
-///|
 /// BITSIZE_UNIQUE
 fn step_8() -> Unit raise {
   let t25 = @meson.meson_tac(
-    @list.List([@arith.lt_antisym(), @arith.lt_cases(), @arith.lt_trans()]),
+    @list.List([@arith.thm("LT_ANTISYM"), @arith.thm("LT_CASES"), @arith.thm("LT_TRANS")]),
   )
-  let t24 = @equal.gsym(bitsize_le())
+  let t24 = @equal.gsym(thm_store.get("BITSIZE_LE"))
   let t26 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([@equal.gsym(@arith.not_lt()), t24])),
+    @simp.rewrite_tac(@list.List([@equal.gsym(@arith.thm("NOT_LT")), t24])),
     t25,
   )
   thm_store.set("BITSIZE_UNIQUE",
@@ -287,25 +251,19 @@ fn step_8() -> Unit raise {
 }
 
 ///|
-/// `BITSIZE_UNIQUE`
-pub fn bitsize_unique() -> @kernel.Thm {
-  thm_store.get("BITSIZE_UNIQUE")
-}
-
-///|
 /// BITSIZE_UNIQUE_ALT
 fn step_9() -> Unit raise {
   let t27 = @meson.meson_tac(
     @list.List([
-      @arith.not_le(),
-      @arith.le_exp(),
+      @arith.thm("NOT_LE"),
+      @arith.thm("LE_EXP"),
       @int.arith_rule(@term_syntax.parse_term("!(2 == 0)")),
-      @arith.le_trans(),
-      @arith.le_antisym(),
+      @arith.thm("LE_TRANS"),
+      @arith.thm("LE_ANTISYM"),
     ]),
   )
   let t28 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([bitsize_unique()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("BITSIZE_UNIQUE")])),
     t27,
   )
   thm_store.set("BITSIZE_UNIQUE_ALT",
@@ -317,16 +275,10 @@ fn step_9() -> Unit raise {
 }
 
 ///|
-/// `BITSIZE_UNIQUE_ALT`
-pub fn bitsize_unique_alt() -> @kernel.Thm {
-  thm_store.get("BITSIZE_UNIQUE_ALT")
-}
-
-///|
 /// BITSIZE_EQ_0
 fn step_10() -> Unit raise {
   let t29 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([bitsize_unique(), @arith.lt()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("BITSIZE_UNIQUE"), @arith.thm("LT")])),
     @int.arith_tac,
   )
   thm_store.set("BITSIZE_EQ_0",
@@ -335,18 +287,12 @@ fn step_10() -> Unit raise {
 }
 
 ///|
-/// `BITSIZE_EQ_0`
-pub fn bitsize_eq_0() -> @kernel.Thm {
-  thm_store.get("BITSIZE_EQ_0")
-}
-
-///|
 /// BITSIZE_MONO
 fn step_11() -> Unit raise {
-  let t33 = @simp.asm_rewrite_tac(@list.List([bitsize_v1()]))
+  let t33 = @simp.asm_rewrite_tac(@list.List([thm_store.get("BITSIZE")]))
   let t31 = @term_syntax.parse_term("(n : Num)")
-  let t32 = @tactics.trans_tac(@arith.let_trans())(t31)
-  let t30 = @simp.rewrite_tac(@list.List([bitsize_le()]))
+  let t32 = @tactics.trans_tac(@arith.thm("LET_TRANS"))(t31)
+  let t30 = @simp.rewrite_tac(@list.List([thm_store.get("BITSIZE_LE")]))
   let t34 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t30),
@@ -363,19 +309,13 @@ fn step_11() -> Unit raise {
 }
 
 ///|
-/// `BITSIZE_MONO`
-pub fn bitsize_mono() -> @kernel.Thm {
-  thm_store.get("BITSIZE_MONO")
-}
-
-///|
 /// BITSIZE_MAX
 fn step_12() -> Unit raise {
   let t36 = @int.arith_rule(@term_syntax.parse_term("(n : Num) <= (m : Num) → MAX(m, n) == m"))
   let t37 = @simp.asm_simp_tac(
     @list.List([
       @int.arith_rule(@term_syntax.parse_term("(m : Num) <= (n : Num) → MAX(m, n) == n")),
-      bitsize_mono(),
+      thm_store.get("BITSIZE_MONO"),
       t36,
     ]),
   )
@@ -395,19 +335,13 @@ fn step_12() -> Unit raise {
 }
 
 ///|
-/// `BITSIZE_MAX`
-pub fn bitsize_max() -> @kernel.Thm {
-  thm_store.get("BITSIZE_MAX")
-}
-
-///|
 /// BITSIZE_MIN
 fn step_13() -> Unit raise {
   let t40 = @int.arith_rule(@term_syntax.parse_term("(n : Num) <= (m : Num) → MIN(m, n) == n"))
   let t41 = @simp.asm_simp_tac(
     @list.List([
       @int.arith_rule(@term_syntax.parse_term("(m : Num) <= (n : Num) → MIN(m, n) == m")),
-      bitsize_mono(),
+      thm_store.get("BITSIZE_MONO"),
       t40,
     ]),
   )
@@ -427,17 +361,11 @@ fn step_13() -> Unit raise {
 }
 
 ///|
-/// `BITSIZE_MIN`
-pub fn bitsize_min() -> @kernel.Thm {
-  thm_store.get("BITSIZE_MIN")
-}
-
-///|
 /// BITSIZE_MULT_LE
 fn step_14() -> Unit raise {
-  let t45 = @simp.rewrite_tac(@list.List([bitsize_v1()]))
-  let t44 = @tactics.match_mp_tac(@arith.lt_mult2())
-  let t43 = @simp.rewrite_tac(@list.List([bitsize_le(), @arith.exp_add()]))
+  let t45 = @simp.rewrite_tac(@list.List([thm_store.get("BITSIZE")]))
+  let t44 = @tactics.match_mp_tac(@arith.thm("LT_MULT2"))
+  let t43 = @simp.rewrite_tac(@list.List([thm_store.get("BITSIZE_LE"), @arith.thm("EXP_ADD")]))
   let t46 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t43),
@@ -454,23 +382,17 @@ fn step_14() -> Unit raise {
 }
 
 ///|
-/// `BITSIZE_MULT_LE`
-pub fn bitsize_mult_le() -> @kernel.Thm {
-  thm_store.get("BITSIZE_MULT_LE")
-}
-
-///|
 /// BITSIZE_REV_EQ
 fn step_15() -> Unit raise {
   let t48 = @simp.rewrite_tac(
     @list.List([
       @int.arith_rule(@term_syntax.parse_term("((n : Num) - 1 < n) == !(n == 0)")),
-      bitsize_eq_0(),
+      thm_store.get("BITSIZE_EQ_0"),
     ]),
   )
-  let t47 = @equal.gsym(bitsize_le())
+  let t47 = @equal.gsym(thm_store.get("BITSIZE_LE"))
   let t49 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([@equal.gsym(@arith.not_lt()), t47])),
+    @simp.rewrite_tac(@list.List([@equal.gsym(@arith.thm("NOT_LT")), t47])),
     t48,
   )
   thm_store.set("BITSIZE_REV_EQ",
@@ -482,15 +404,9 @@ fn step_15() -> Unit raise {
 }
 
 ///|
-/// `BITSIZE_REV_EQ`
-pub fn bitsize_rev_eq() -> @kernel.Thm {
-  thm_store.get("BITSIZE_REV_EQ")
-}
-
-///|
 /// BITSIZE_REV
 fn step_16() -> Unit raise {
-  let t50 = @simp.rewrite_tac(@list.List([bitsize_rev_eq()]))
+  let t50 = @simp.rewrite_tac(@list.List([thm_store.get("BITSIZE_REV_EQ")]))
   thm_store.set("BITSIZE_REV",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, !(n == 0) → EXP(2, bitsize(n) - 1) <= n"),
@@ -500,30 +416,24 @@ fn step_16() -> Unit raise {
 }
 
 ///|
-/// `BITSIZE_REV`
-pub fn bitsize_rev() -> @kernel.Thm {
-  thm_store.get("BITSIZE_REV")
-}
-
-///|
 /// BITSIZE_REV_EQ_ALT
 fn step_17() -> Unit raise {
   let t57 = @simp.asm_rewrite_tac(
     @list.List([
       @int.arith_rule(@term_syntax.parse_term("((n : Num) == SUC(n - 1)) == !(n == 0)")),
-      bitsize_eq_0(),
+      thm_store.get("BITSIZE_EQ_0"),
     ]),
   )
-  let t56 = @tactics.match_mp_tac(@arith.eq_imp_le())
+  let t56 = @tactics.match_mp_tac(@arith.thm("EQ_IMP_LE"))
   let t55 = @simp.rewrite_tac(
-    @list.List([@equal.gsym(@bool.conjunct2(@arith.exp()))]),
+    @list.List([@equal.gsym(@bool.conjunct2(@arith.thm("EXP")))]),
   )
   let t54 = @simp.asm_rewrite_tac(
-    @list.List([@arith.le_mult_lcancel(), bitsize_rev_eq()]),
+    @list.List([@arith.thm("LE_MULT_LCANCEL"), thm_store.get("BITSIZE_REV_EQ")]),
   )
   let t52 = @term_syntax.parse_term("2 * EXP(2, bitsize((n : Num)) - 1)")
-  let t53 = @tactics.trans_tac(@arith.le_trans())(t52)
-  let t51 = @simp.asm_rewrite_tac(@list.List([bitsize_0(), @calc_num.arith()]))
+  let t53 = @tactics.trans_tac(@arith.thm("LE_TRANS"))(t52)
+  let t51 = @simp.asm_rewrite_tac(@list.List([thm_store.get("BITSIZE_0"), @calc_num.thm("ARITH")]))
   let t58 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -558,15 +468,9 @@ fn step_17() -> Unit raise {
 }
 
 ///|
-/// `BITSIZE_REV_EQ_ALT`
-pub fn bitsize_rev_eq_alt() -> @kernel.Thm {
-  thm_store.get("BITSIZE_REV_EQ_ALT")
-}
-
-///|
 /// BITSIZE_REV_ALT
 fn step_18() -> Unit raise {
-  let t59 = @simp.rewrite_tac(@list.List([bitsize_rev_eq_alt()]))
+  let t59 = @simp.rewrite_tac(@list.List([thm_store.get("BITSIZE_REV_EQ_ALT")]))
   thm_store.set("BITSIZE_REV_ALT",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, !(n == 0) → EXP(2, bitsize(n)) <= 2 * n"),
@@ -576,18 +480,12 @@ fn step_18() -> Unit raise {
 }
 
 ///|
-/// `BITSIZE_REV_ALT`
-pub fn bitsize_rev_alt() -> @kernel.Thm {
-  thm_store.get("BITSIZE_REV_ALT")
-}
-
-///|
 /// LE_BITSIZE
 fn step_19() -> Unit raise {
-  let t62 = @equal.gsym(bitsize_le())
-  let t63 = @simp.rewrite_tac(@list.List([@equal.gsym(@arith.not_lt()), t62]))
+  let t62 = @equal.gsym(thm_store.get("BITSIZE_LE"))
+  let t63 = @simp.rewrite_tac(@list.List([@equal.gsym(@arith.thm("NOT_LT")), t62]))
   let t61 = @simp.asm_rewrite_tac(
-    @list.List([@arith.le_0(), @calc_num.arith()]),
+    @list.List([@arith.thm("LE_0"), @calc_num.thm("ARITH")]),
   )
   let t60 = @class.asm_cases_tac(@term_syntax.parse_term("(k : Num) == 0"))
   let t64 = @tactics.then_tac(
@@ -609,23 +507,17 @@ fn step_19() -> Unit raise {
 }
 
 ///|
-/// `LE_BITSIZE`
-pub fn le_bitsize() -> @kernel.Thm {
-  thm_store.get("LE_BITSIZE")
-}
-
-///|
 /// LE_BITSIZE_ALT
 fn step_20() -> Unit raise {
   let t69 = @simp.rewrite_tac(
-    @list.List([@equal.gsym(@bool.conjunct2(@arith.exp()))]),
+    @list.List([@equal.gsym(@bool.conjunct2(@arith.thm("EXP")))]),
   )
   let t68 = @tactics.match_mp_tac(
     @int.arith_rule(@term_syntax.parse_term("2 * (a : Num) == (b : Num) → (a <= (n : Num)) == (b <= 2 * n)")),
   )
   let t67 = @simp.asm_rewrite_tac(@list.List([]))
   let t66 = @class.asm_cases_tac(@term_syntax.parse_term("(k : Num) == 0"))
-  let t65 = @simp.rewrite_tac(@list.List([le_bitsize()]))
+  let t65 = @simp.rewrite_tac(@list.List([thm_store.get("LE_BITSIZE")]))
   let t70 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -654,15 +546,9 @@ fn step_20() -> Unit raise {
 }
 
 ///|
-/// `LE_BITSIZE_ALT`
-pub fn le_bitsize_alt() -> @kernel.Thm {
-  thm_store.get("LE_BITSIZE_ALT")
-}
-
-///|
 /// BITSIZE_UNIQUE_EQ
 fn step_21() -> Unit raise {
-  let t75 = @simp.rewrite_tac(@list.List([le_bitsize_alt(), @arith.exp_add()]))
+  let t75 = @simp.rewrite_tac(@list.List([thm_store.get("LE_BITSIZE_ALT"), @arith.thm("EXP_ADD")]))
   let t74 = @simp.gen_rewrite_tac(
     fn(
       x71 : (@kernel.Term) -> @kernel.Thm raise,
@@ -690,27 +576,21 @@ fn step_21() -> Unit raise {
 }
 
 ///|
-/// `BITSIZE_UNIQUE_EQ`
-pub fn bitsize_unique_eq() -> @kernel.Thm {
-  thm_store.get("BITSIZE_UNIQUE_EQ")
-}
-
-///|
 /// BITSIZE_MULT
 fn step_22() -> Unit raise {
   let t83 = @simp.asm_rewrite_tac(
     @list.List([
-      bitsize_v1(),
-      @arith.exp_eq_0(),
-      @calc_num.arith_eq(),
-      bitsize_rev_eq_alt(),
+      thm_store.get("BITSIZE"),
+      @arith.thm("EXP_EQ_0"),
+      @calc_num.thm("ARITH_EQ"),
+      thm_store.get("BITSIZE_REV_EQ_ALT"),
     ]),
   )
   let t82 = @simp.rewrite_tac(
     @list.List([
-      @arith.exp_add(),
-      @arith.lt_mult_lcancel(),
-      @arith.le_mult_lcancel(),
+      @arith.thm("EXP_ADD"),
+      @arith.thm("LT_MULT_LCANCEL"),
+      @arith.thm("LE_MULT_LCANCEL"),
     ]),
   )
   let t81 = @simp.once_rewrite_tac(
@@ -718,17 +598,17 @@ fn step_22() -> Unit raise {
   )
   let t80 = @simp.rewrite_tac(
     @list.List([
-      @equal.gsym(@arith.le_antisym()),
-      le_bitsize_alt(),
-      bitsize_le(),
+      @equal.gsym(@arith.thm("LE_ANTISYM")),
+      thm_store.get("LE_BITSIZE_ALT"),
+      thm_store.get("BITSIZE_LE"),
     ]),
   )
   let t79 = @simp.asm_rewrite_tac(
-    @list.List([@arith.mult_clauses(), bitsize_0()]),
+    @list.List([@arith.thm("MULT_CLAUSES"), thm_store.get("BITSIZE_0")]),
   )
   let t77 = @tactics.repeat_tac(@tactics.gen_tac)
   let t78 = @list.List([
-    @simp.rewrite_tac(@list.List([@arith.mult_sym(), @arith.add_sym()])),
+    @simp.rewrite_tac(@list.List([@arith.thm("MULT_SYM"), @arith.thm("ADD_SYM")])),
     t77,
   ])
   let t84 = @tactics.then_tac(
@@ -769,26 +649,20 @@ fn step_22() -> Unit raise {
 }
 
 ///|
-/// `BITSIZE_MULT`
-pub fn bitsize_mult() -> @kernel.Thm {
-  thm_store.get("BITSIZE_MULT")
-}
-
-///|
 /// BITSIZE_MULT_ADD
 fn step_23() -> Unit raise {
   let t93 = @tactics.then_tac(
-    @tactics.match_mp_tac(bitsize_mono()),
+    @tactics.match_mp_tac(thm_store.get("BITSIZE_MONO")),
     @int.arith_tac,
   )
   let t94 = @list.List([
-    @simp.asm_rewrite_tac(@list.List([bitsize_mult(), @arith.le_refl()])),
+    @simp.asm_rewrite_tac(@list.List([thm_store.get("BITSIZE_MULT"), @arith.thm("LE_REFL")])),
     t93,
   ])
   let t92 = @term_syntax.parse_term("bitsize(EXP(2, (k : Num)) * (m : Num))")
   let t95 = @tactics.thenl(
     @tactics.then_tac(
-      @tactics.trans_tac(@arith.le_trans())(t92),
+      @tactics.trans_tac(@arith.thm("LE_TRANS"))(t92),
       @tactics.conj_tac,
     ),
     t94,
@@ -796,24 +670,24 @@ fn step_23() -> Unit raise {
   let t91 = @simp.rewrite_tac(
     @list.List([
       @int.arith_rule(@term_syntax.parse_term("((m : Num) + 1 <= (r : Num)) == (m < r)")),
-      bitsize_v1(),
+      thm_store.get("BITSIZE"),
     ]),
   )
   let t90 = @simp.rewrite_tac(
     @list.List([
-      @arith.exp_add(),
-      @arith.le_mult_lcancel(),
-      @arith.exp_eq_0(),
-      @calc_num.arith_eq(),
+      @arith.thm("EXP_ADD"),
+      @arith.thm("LE_MULT_LCANCEL"),
+      @arith.thm("EXP_EQ_0"),
+      @calc_num.thm("ARITH_EQ"),
     ]),
   )
   let t88 = @term_syntax.parse_term("EXP(2, (k : Num)) * ((m : Num) + 1)")
-  let t89 = @tactics.trans_tac(@arith.lte_trans())(t88)
+  let t89 = @tactics.trans_tac(@arith.thm("LTE_TRANS"))(t88)
   let t96 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.then_tac(
-          @tactics.then_tac(@simp.rewrite_tac(@list.List([bitsize_le()])), t89),
+          @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("BITSIZE_LE")])), t89),
           t90,
         ),
         t91,
@@ -822,11 +696,11 @@ fn step_23() -> Unit raise {
     ),
     t95,
   ])
-  let t87 = @simp.rewrite_tac(@list.List([@equal.gsym(@arith.le_antisym())]))
+  let t87 = @simp.rewrite_tac(@list.List([@equal.gsym(@arith.thm("LE_ANTISYM"))]))
   let t85 = @tactics.repeat_tac(@tactics.strip_tac)
   let t86 = @list.List([
     @simp.rewrite_tac(
-      @list.List([@arith.mult_sym(), @arith.add_sym(), @theorems.disj_sym()]),
+      @list.List([@arith.thm("MULT_SYM"), @arith.thm("ADD_SYM"), @theorems.thm("DISJ_SYM")]),
     ),
     t85,
   ])
@@ -857,21 +731,15 @@ fn step_23() -> Unit raise {
 }
 
 ///|
-/// `BITSIZE_MULT_ADD`
-pub fn bitsize_mult_add() -> @kernel.Thm {
-  thm_store.get("BITSIZE_MULT_ADD")
-}
-
-///|
 /// BITSIZE_DIV
 fn step_24() -> Unit raise {
   let t108 = @simp.rewrite_tac(
-    @list.List([@arith.add_sub(), @arith.add_eq_0(), @calc_num.arith_eq()]),
+    @list.List([@arith.thm("ADD_SUB"), @arith.thm("ADD_EQ_0"), @calc_num.thm("ARITH_EQ")]),
   )
   let t107 = @simp.rewrite_tac(
     @list.List([
       @int.arith_rule(@term_syntax.parse_term("((a : Num) < (b : Num)) == (a + 1 <= b)")),
-      le_bitsize(),
+      thm_store.get("LE_BITSIZE"),
     ]),
   )
   let t106 = @simp.asm_simp_tac(
@@ -888,7 +756,7 @@ fn step_24() -> Unit raise {
     @tactics.then_tac(
       @tactics.then_tac(
         @simp.asm_simp_tac(
-          @list.List([@equal.gsym(@arith.exp_add()), bitsize_v1(), t105]),
+          @list.List([@equal.gsym(@arith.thm("EXP_ADD")), thm_store.get("BITSIZE"), t105]),
         ),
         t106,
       ),
@@ -896,14 +764,14 @@ fn step_24() -> Unit raise {
     ),
     t108,
   )
-  let t104 = @simp.asm_rewrite_tac(@list.List([bitsize_v1(), @arith.le_exp()]))
+  let t104 = @simp.asm_rewrite_tac(@list.List([thm_store.get("BITSIZE"), @arith.thm("LE_EXP")]))
   let t102 = @term_syntax.parse_term("EXP(2, bitsize((n : Num)))")
-  let t103 = @tactics.trans_tac(@arith.lte_trans())(t102)
+  let t103 = @tactics.trans_tac(@arith.thm("LTE_TRANS"))(t102)
   let t101 = @simp.rewrite_tac(
     @list.List([
-      @bool.conjunct1(@arith.lt()),
-      @arith.mult_clauses(),
-      @arith.exp(),
+      @bool.conjunct1(@arith.thm("LT")),
+      @arith.thm("MULT_CLAUSES"),
+      @arith.thm("EXP"),
     ]),
   )
   let t110 = @list.List([
@@ -929,13 +797,13 @@ fn step_24() -> Unit raise {
   let t100 = @class.asm_cases_tac(@term_syntax.parse_term("bitsize((n : Num)) <= (k : Num)"))
   let t99 = @simp.simp_tac(
     @list.List([
-      @arith.rdiv_lt_eq(),
-      @arith.le_rdiv_eq(),
-      @arith.exp_eq_0(),
-      @calc_num.arith_eq(),
+      @arith.thm("RDIV_LT_EQ"),
+      @arith.thm("LE_RDIV_EQ"),
+      @arith.thm("EXP_EQ_0"),
+      @calc_num.thm("ARITH_EQ"),
     ]),
   )
-  let t98 = @simp.rewrite_tac(@list.List([bitsize_unique()]))
+  let t98 = @simp.rewrite_tac(@list.List([thm_store.get("BITSIZE_UNIQUE")]))
   let t111 = @tactics.thenl(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -952,12 +820,6 @@ fn step_24() -> Unit raise {
       t111,
     ),
   )
-}
-
-///|
-/// `BITSIZE_DIV`
-pub fn bitsize_div() -> @kernel.Thm {
-  thm_store.get("BITSIZE_DIV")
 }
 
 ///|
@@ -980,7 +842,7 @@ fn step_25() -> Unit {
           ntm,
         ) => {
         let ktm = @nums.mk_small_numeral(bitfun(0L, @basics.dest_numeral(ntm)))
-        let th = @bool.specl(@list.List([ntm, ktm]), bitsize_unique_eq())
+        let th = @bool.specl(@list.List([ntm, ktm]), thm_store.get("BITSIZE_UNIQUE_EQ"))
         @bool.eqt_elim(
           @equal.conv_rule(@equal.rand_conv(@calc_num.num_reduce_conv), th),
         )

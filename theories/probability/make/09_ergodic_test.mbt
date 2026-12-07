@@ -32,216 +32,216 @@ test "Probability/ergodic matches Probability/ergodic.ml" {
   log.show_theory_trace("Probability/ergodic")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("ITER_ADD", () => sthm(@ergodic.iter_add()))
-  log.attempt("ITER_1", () => sthm(@ergodic.iter_1()))
-  log.attempt("REAL_LE_EPSILON", () => sthm(@ergodic.real_le_epsilon()))
-  log.attempt("measure_preserving", () => sthm(@ergodic.measure_preserving()))
-  log.attempt("invariant_event", () => sthm(@ergodic.invariant_event()))
-  log.attempt("ergodic", () => sthm(@ergodic.ergodic()))
+  log.attempt("ITER_ADD", () => sthm(@ergodic.thm("ITER_ADD")))
+  log.attempt("ITER_1", () => sthm(@ergodic.thm("ITER_1")))
+  log.attempt("REAL_LE_EPSILON", () => sthm(@ergodic.thm("REAL_LE_EPSILON")))
+  log.attempt("measure_preserving", () => sthm(@ergodic.thm("measure_preserving")))
+  log.attempt("invariant_event", () => sthm(@ergodic.thm("invariant_event")))
+  log.attempt("ergodic", () => sthm(@ergodic.thm("ergodic")))
   log.attempt("MEASURE_PRESERVING_CARRIER", () => {
-    sthm(@ergodic.measure_preserving_carrier())
+    sthm(@ergodic.thm("MEASURE_PRESERVING_CARRIER"))
   })
   log.attempt("MEASURE_PRESERVING_EVENTS", () => {
-    sthm(@ergodic.measure_preserving_events())
+    sthm(@ergodic.thm("MEASURE_PRESERVING_EVENTS"))
   })
   log.attempt("MEASURE_PRESERVING_PROB", () => {
-    sthm(@ergodic.measure_preserving_prob())
+    sthm(@ergodic.thm("MEASURE_PRESERVING_PROB"))
   })
   log.attempt("MEASURE_PRESERVING_ITER", () => {
-    sthm(@ergodic.measure_preserving_iter())
+    sthm(@ergodic.thm("MEASURE_PRESERVING_ITER"))
   })
   log.attempt("RANDOM_VARIABLE_COMP_MP", () => {
-    sthm(@ergodic.random_variable_comp_mp())
+    sthm(@ergodic.thm("RANDOM_VARIABLE_COMP_MP"))
   })
   log.attempt("RANDOM_VARIABLE_ITER_COMP_MP", () => {
-    sthm(@ergodic.random_variable_iter_comp_mp())
+    sthm(@ergodic.thm("RANDOM_VARIABLE_ITER_COMP_MP"))
   })
   log.attempt("RV_STRICT_INEQ_EVENT", () => {
-    sthm(@ergodic.rv_strict_ineq_event())
+    sthm(@ergodic.thm("RV_STRICT_INEQ_EVENT"))
   })
-  log.attempt("RV_LEVEL_SET_EVENT", () => sthm(@ergodic.rv_level_set_event()))
+  log.attempt("RV_LEVEL_SET_EVENT", () => sthm(@ergodic.thm("RV_LEVEL_SET_EVENT")))
   log.attempt("SIMPLE_EXPECTATION_COMP_PRESERVED", () => {
-    sthm(@ergodic.simple_expectation_comp_preserved())
+    sthm(@ergodic.thm("SIMPLE_EXPECTATION_COMP_PRESERVED"))
   })
-  log.attempt("SIMPLE_RV_COMP_MP", () => sthm(@ergodic.simple_rv_comp_mp()))
+  log.attempt("SIMPLE_RV_COMP_MP", () => sthm(@ergodic.thm("SIMPLE_RV_COMP_MP")))
   log.attempt("NN_EXPECTATION_COMP_PRESERVED_BOUNDED", () => {
-    sthm(@ergodic.nn_expectation_comp_preserved_bounded())
+    sthm(@ergodic.thm("NN_EXPECTATION_COMP_PRESERVED_BOUNDED"))
   })
   log.attempt("NN_EXPECTATION_COMP_PRESERVED", () => {
-    sthm(@ergodic.nn_expectation_comp_preserved())
+    sthm(@ergodic.thm("NN_EXPECTATION_COMP_PRESERVED"))
   })
-  log.attempt("INTEGRABLE_COMP_MP", () => sthm(@ergodic.integrable_comp_mp()))
+  log.attempt("INTEGRABLE_COMP_MP", () => sthm(@ergodic.thm("INTEGRABLE_COMP_MP")))
   log.attempt("EXPECTATION_COMP_PRESERVED", () => {
-    sthm(@ergodic.expectation_comp_preserved())
+    sthm(@ergodic.thm("EXPECTATION_COMP_PRESERVED"))
   })
   log.attempt("EXPECTATION_ITER_COMP_PRESERVED", () => {
-    sthm(@ergodic.expectation_iter_comp_preserved())
+    sthm(@ergodic.thm("EXPECTATION_ITER_COMP_PRESERVED"))
   })
   log.attempt("ERGODIC_SUM_INTEGRABLE", () => {
-    sthm(@ergodic.ergodic_sum_integrable())
+    sthm(@ergodic.thm("ERGODIC_SUM_INTEGRABLE"))
   })
   log.attempt("ERGODIC_SUM_EXPECTATION", () => {
-    sthm(@ergodic.ergodic_sum_expectation())
+    sthm(@ergodic.thm("ERGODIC_SUM_EXPECTATION"))
   })
   log.attempt("ERGODIC_AVG_INTEGRABLE", () => {
-    sthm(@ergodic.ergodic_avg_integrable())
+    sthm(@ergodic.thm("ERGODIC_AVG_INTEGRABLE"))
   })
   log.attempt("ERGODIC_AVG_EXPECTATION", () => {
-    sthm(@ergodic.ergodic_avg_expectation())
+    sthm(@ergodic.thm("ERGODIC_AVG_EXPECTATION"))
   })
   log.attempt("INVARIANT_EVENTS_SUB_SIGMA_ALGEBRA", () => {
-    sthm(@ergodic.invariant_events_sub_sigma_algebra())
+    sthm(@ergodic.thm("INVARIANT_EVENTS_SUB_SIGMA_ALGEBRA"))
   })
-  log.attempt("ergodic_maxsum", () => sthm(@ergodic.ergodic_maxsum()))
-  log.attempt("ERGODIC_MAXSUM_POS", () => sthm(@ergodic.ergodic_maxsum_pos()))
-  log.attempt("ERGODIC_SUM_SHIFT", () => sthm(@ergodic.ergodic_sum_shift()))
-  log.attempt("ERGODIC_MAXSUM_MONO", () => sthm(@ergodic.ergodic_maxsum_mono()))
+  log.attempt("ergodic_maxsum", () => sthm(@ergodic.thm("ergodic_maxsum")))
+  log.attempt("ERGODIC_MAXSUM_POS", () => sthm(@ergodic.thm("ERGODIC_MAXSUM_POS")))
+  log.attempt("ERGODIC_SUM_SHIFT", () => sthm(@ergodic.thm("ERGODIC_SUM_SHIFT")))
+  log.attempt("ERGODIC_MAXSUM_MONO", () => sthm(@ergodic.thm("ERGODIC_MAXSUM_MONO")))
   log.attempt("ERGODIC_MAXSUM_GE_SUM", () => {
-    sthm(@ergodic.ergodic_maxsum_ge_sum())
+    sthm(@ergodic.thm("ERGODIC_MAXSUM_GE_SUM"))
   })
   log.attempt("ERGODIC_MAXSUM_KEY_INEQ", () => {
-    sthm(@ergodic.ergodic_maxsum_key_ineq())
+    sthm(@ergodic.thm("ERGODIC_MAXSUM_KEY_INEQ"))
   })
-  log.attempt("ERGODIC_MAXSUM_RV", () => sthm(@ergodic.ergodic_maxsum_rv()))
+  log.attempt("ERGODIC_MAXSUM_RV", () => sthm(@ergodic.thm("ERGODIC_MAXSUM_RV")))
   log.attempt("ERGODIC_MAXSUM_INTEGRABLE", () => {
-    sthm(@ergodic.ergodic_maxsum_integrable())
+    sthm(@ergodic.thm("ERGODIC_MAXSUM_INTEGRABLE"))
   })
   log.attempt("ERGODIC_MAXSUM_POS_EVENT", () => {
-    sthm(@ergodic.ergodic_maxsum_pos_event())
+    sthm(@ergodic.thm("ERGODIC_MAXSUM_POS_EVENT"))
   })
   log.attempt("MAXIMAL_ERGODIC_LEMMA", () => {
-    sthm(@ergodic.maximal_ergodic_lemma())
+    sthm(@ergodic.thm("MAXIMAL_ERGODIC_LEMMA"))
   })
   log.attempt("MAXIMAL_ERGODIC_INFINITE", () => {
-    sthm(@ergodic.maximal_ergodic_infinite())
+    sthm(@ergodic.thm("MAXIMAL_ERGODIC_INFINITE"))
   })
-  log.attempt("ITER_IN_INVARIANT", () => sthm(@ergodic.iter_in_invariant()))
-  log.attempt("MEL_INVARIANT_SET", () => sthm(@ergodic.mel_invariant_set()))
+  log.attempt("ITER_IN_INVARIANT", () => sthm(@ergodic.thm("ITER_IN_INVARIANT")))
+  log.attempt("MEL_INVARIANT_SET", () => sthm(@ergodic.thm("MEL_INVARIANT_SET")))
   log.attempt("REAL_LIMSUP_GT_EXISTS_BOUNDED", () => {
-    sthm(@ergodic.real_limsup_gt_exists_bounded())
+    sthm(@ergodic.thm("REAL_LIMSUP_GT_EXISTS_BOUNDED"))
   })
   log.attempt("REAL_LIMINF_LT_EXISTS_BOUNDED", () => {
-    sthm(@ergodic.real_liminf_lt_exists_bounded())
+    sthm(@ergodic.thm("REAL_LIMINF_LT_EXISTS_BOUNDED"))
   })
-  log.attempt("AVG_GT_IMP_SUM_POS", () => sthm(@ergodic.avg_gt_imp_sum_pos()))
-  log.attempt("AVG_LT_IMP_SUM_POS", () => sthm(@ergodic.avg_lt_imp_sum_pos()))
-  log.attempt("ERGODIC_AVG_BOUNDED", () => sthm(@ergodic.ergodic_avg_bounded()))
-  log.attempt("AVG_SHIFT_DIFF", () => sthm(@ergodic.avg_shift_diff()))
+  log.attempt("AVG_GT_IMP_SUM_POS", () => sthm(@ergodic.thm("AVG_GT_IMP_SUM_POS")))
+  log.attempt("AVG_LT_IMP_SUM_POS", () => sthm(@ergodic.thm("AVG_LT_IMP_SUM_POS")))
+  log.attempt("ERGODIC_AVG_BOUNDED", () => sthm(@ergodic.thm("ERGODIC_AVG_BOUNDED")))
+  log.attempt("AVG_SHIFT_DIFF", () => sthm(@ergodic.thm("AVG_SHIFT_DIFF")))
   log.attempt("ERGODIC_OSCILLATION_MEASURABLE", () => {
-    sthm(@ergodic.ergodic_oscillation_measurable())
+    sthm(@ergodic.thm("ERGODIC_OSCILLATION_MEASURABLE"))
   })
   log.attempt("ARCHIMEDEAN_INV_BOUND", () => {
-    sthm(@ergodic.archimedean_inv_bound())
+    sthm(@ergodic.thm("ARCHIMEDEAN_INV_BOUND"))
   })
-  log.attempt("INF_PERTURB_BOUND", () => sthm(@ergodic.inf_perturb_bound()))
-  log.attempt("INF_SUBSET_LE", () => sthm(@ergodic.inf_subset_le()))
-  log.attempt("SUP_PERTURB_BOUND", () => sthm(@ergodic.sup_perturb_bound()))
-  log.attempt("SUP_SUBSET_GE", () => sthm(@ergodic.sup_subset_ge()))
-  log.attempt("REAL_LIMSUP_LE_SUP'", () => sthm(@ergodic.real_limsup_le_sup_p()))
+  log.attempt("INF_PERTURB_BOUND", () => sthm(@ergodic.thm("INF_PERTURB_BOUND")))
+  log.attempt("INF_SUBSET_LE", () => sthm(@ergodic.thm("INF_SUBSET_LE")))
+  log.attempt("SUP_PERTURB_BOUND", () => sthm(@ergodic.thm("SUP_PERTURB_BOUND")))
+  log.attempt("SUP_SUBSET_GE", () => sthm(@ergodic.thm("SUP_SUBSET_GE")))
+  log.attempt("REAL_LIMSUP_LE_SUP'", () => sthm(@ergodic.thm("REAL_LIMSUP_LE_SUP'")))
   log.attempt("REAL_LIMINF_LE_PERTURB", () => {
-    sthm(@ergodic.real_liminf_le_perturb())
+    sthm(@ergodic.thm("REAL_LIMINF_LE_PERTURB"))
   })
   log.attempt("REAL_LIMINF_PERTURB_NULL", () => {
-    sthm(@ergodic.real_liminf_perturb_null())
+    sthm(@ergodic.thm("REAL_LIMINF_PERTURB_NULL"))
   })
   log.attempt("REAL_LIMSUP_LE_PERTURB", () => {
-    sthm(@ergodic.real_limsup_le_perturb())
+    sthm(@ergodic.thm("REAL_LIMSUP_LE_PERTURB"))
   })
   log.attempt("REAL_LIMSUP_PERTURB_NULL", () => {
-    sthm(@ergodic.real_limsup_perturb_null())
+    sthm(@ergodic.thm("REAL_LIMSUP_PERTURB_NULL"))
   })
   log.attempt("ERGODIC_AVG_DIFF_BOUND", () => {
-    sthm(@ergodic.ergodic_avg_diff_bound())
+    sthm(@ergodic.thm("ERGODIC_AVG_DIFF_BOUND"))
   })
   log.attempt("ERGODIC_LIMSUP_SHIFT", () => {
-    sthm(@ergodic.ergodic_limsup_shift())
+    sthm(@ergodic.thm("ERGODIC_LIMSUP_SHIFT"))
   })
   log.attempt("ERGODIC_LIMINF_SHIFT", () => {
-    sthm(@ergodic.ergodic_liminf_shift())
+    sthm(@ergodic.thm("ERGODIC_LIMINF_SHIFT"))
   })
   log.attempt("ERGODIC_OSCILLATION_INVARIANT", () => {
-    sthm(@ergodic.ergodic_oscillation_invariant())
+    sthm(@ergodic.thm("ERGODIC_OSCILLATION_INVARIANT"))
   })
   log.attempt("ERGODIC_OSCILLATION_NULL", () => {
-    sthm(@ergodic.ergodic_oscillation_null())
+    sthm(@ergodic.thm("ERGODIC_OSCILLATION_NULL"))
   })
   log.attempt("BOUNDED_LIMSUP_LIMINF_CONVERGE", () => {
-    sthm(@ergodic.bounded_limsup_liminf_converge())
+    sthm(@ergodic.thm("BOUNDED_LIMSUP_LIMINF_CONVERGE"))
   })
   log.attempt("REAL_LIMINF_LE_LIMSUP_ABS", () => {
-    sthm(@ergodic.real_liminf_le_limsup_abs())
+    sthm(@ergodic.thm("REAL_LIMINF_LE_LIMSUP_ABS"))
   })
   log.attempt("BIRKHOFF_ERGODIC_THEOREM_BOUNDED", () => {
-    sthm(@ergodic.birkhoff_ergodic_theorem_bounded())
+    sthm(@ergodic.thm("BIRKHOFF_ERGODIC_THEOREM_BOUNDED"))
   })
   log.attempt("WIENER_MAXIMAL_INEQUALITY", () => {
-    sthm(@ergodic.wiener_maximal_inequality())
+    sthm(@ergodic.thm("WIENER_MAXIMAL_INEQUALITY"))
   })
   log.attempt("ERGODIC_TRUNCATION_INTEGRABLE", () => {
-    sthm(@ergodic.ergodic_truncation_integrable())
+    sthm(@ergodic.thm("ERGODIC_TRUNCATION_INTEGRABLE"))
   })
   log.attempt("ERGODIC_TRUNCATION_ABS_BOUND", () => {
-    sthm(@ergodic.ergodic_truncation_abs_bound())
+    sthm(@ergodic.thm("ERGODIC_TRUNCATION_ABS_BOUND"))
   })
   log.attempt("ERGODIC_TRUNCATION_POINTWISE", () => {
-    sthm(@ergodic.ergodic_truncation_pointwise())
+    sthm(@ergodic.thm("ERGODIC_TRUNCATION_POINTWISE"))
   })
   log.attempt("ERGODIC_TRUNCATION_L1", () => {
-    sthm(@ergodic.ergodic_truncation_l1())
+    sthm(@ergodic.thm("ERGODIC_TRUNCATION_L1"))
   })
   log.attempt("AVG_GT_IMP_MAXSUM_POS", () => {
-    sthm(@ergodic.avg_gt_imp_maxsum_pos())
+    sthm(@ergodic.thm("AVG_GT_IMP_MAXSUM_POS"))
   })
   log.attempt("BIRKHOFF_OSCILLATION_CONTAINMENT", () => {
-    sthm(@ergodic.birkhoff_oscillation_containment())
+    sthm(@ergodic.thm("BIRKHOFF_OSCILLATION_CONTAINMENT"))
   })
   log.attempt("NOT_CONVERGENT_OSCILLATION", () => {
-    sthm(@ergodic.not_convergent_oscillation())
+    sthm(@ergodic.thm("NOT_CONVERGENT_OSCILLATION"))
   })
   log.attempt("BIRKHOFF_ERGODIC_THEOREM", () => {
-    sthm(@ergodic.birkhoff_ergodic_theorem())
+    sthm(@ergodic.thm("BIRKHOFF_ERGODIC_THEOREM"))
   })
   log.attempt("BIRKHOFF_LIMIT_INVARIANT", () => {
-    sthm(@ergodic.birkhoff_limit_invariant())
+    sthm(@ergodic.thm("BIRKHOFF_LIMIT_INVARIANT"))
   })
-  log.attempt("ERGODIC_LIMSUP_NULL", () => sthm(@ergodic.ergodic_limsup_null()))
-  log.attempt("REAL_LIMSUP_NEG", () => sthm(@ergodic.real_limsup_neg()))
-  log.attempt("ERGODIC_LIMINF_NULL", () => sthm(@ergodic.ergodic_liminf_null()))
+  log.attempt("ERGODIC_LIMSUP_NULL", () => sthm(@ergodic.thm("ERGODIC_LIMSUP_NULL")))
+  log.attempt("REAL_LIMSUP_NEG", () => sthm(@ergodic.thm("REAL_LIMSUP_NEG")))
+  log.attempt("ERGODIC_LIMINF_NULL", () => sthm(@ergodic.thm("ERGODIC_LIMINF_NULL")))
   log.attempt("BIRKHOFF_ERGODIC_BOUNDED", () => {
-    sthm(@ergodic.birkhoff_ergodic_bounded())
+    sthm(@ergodic.thm("BIRKHOFF_ERGODIC_BOUNDED"))
   })
-  log.attempt("BIRKHOFF_ERGODIC", () => sthm(@ergodic.birkhoff_ergodic()))
+  log.attempt("BIRKHOFF_ERGODIC", () => sthm(@ergodic.thm("BIRKHOFF_ERGODIC")))
   log.attempt("BIRKHOFF_ERGODIC_BOUNDED_L1", () => {
-    sthm(@ergodic.birkhoff_ergodic_bounded_l1())
+    sthm(@ergodic.thm("BIRKHOFF_ERGODIC_BOUNDED_L1"))
   })
-  log.attempt("BIRKHOFF_ERGODIC_L1", () => sthm(@ergodic.birkhoff_ergodic_l1()))
+  log.attempt("BIRKHOFF_ERGODIC_L1", () => sthm(@ergodic.thm("BIRKHOFF_ERGODIC_L1")))
   log.attempt("IID_SLLN_VIA_BIRKHOFF", () => {
-    sthm(@ergodic.iid_slln_via_birkhoff())
+    sthm(@ergodic.thm("IID_SLLN_VIA_BIRKHOFF"))
   })
   log.attempt("IID_SLLN_L1_VIA_BIRKHOFF", () => {
-    sthm(@ergodic.iid_slln_l1_via_birkhoff())
+    sthm(@ergodic.thm("IID_SLLN_L1_VIA_BIRKHOFF"))
   })
   log.attempt("INTEGRABLE_BOUNDED_POW2", () => {
-    sthm(@ergodic.integrable_bounded_pow2())
+    sthm(@ergodic.thm("INTEGRABLE_BOUNDED_POW2"))
   })
   log.attempt("MEAN_ERGODIC_BOUNDED", () => {
-    sthm(@ergodic.mean_ergodic_bounded())
+    sthm(@ergodic.thm("MEAN_ERGODIC_BOUNDED"))
   })
   log.attempt("SUM_SQUARE_CAUCHY_SCHWARZ", () => {
-    sthm(@ergodic.sum_square_cauchy_schwarz())
+    sthm(@ergodic.thm("SUM_SQUARE_CAUCHY_SCHWARZ"))
   })
   log.attempt("ERGODIC_AVG_VARIANCE_BOUND", () => {
-    sthm(@ergodic.ergodic_avg_variance_bound())
+    sthm(@ergodic.thm("ERGODIC_AVG_VARIANCE_BOUND"))
   })
   log.attempt("TRUNCATION_L2_CONVERGENCE", () => {
-    sthm(@ergodic.truncation_l2_convergence())
+    sthm(@ergodic.thm("TRUNCATION_L2_CONVERGENCE"))
   })
   log.attempt("ERGODIC_AVG_INTEGRABLE_POW2", () => {
-    sthm(@ergodic.ergodic_avg_integrable_pow2())
+    sthm(@ergodic.thm("ERGODIC_AVG_INTEGRABLE_POW2"))
   })
-  log.attempt("SQ_SUM_BOUND", () => sthm(@ergodic.sq_sum_bound()))
+  log.attempt("SQ_SUM_BOUND", () => sthm(@ergodic.thm("SQ_SUM_BOUND")))
   log.attempt("MEAN_ERGODIC_THEOREM", () => {
-    sthm(@ergodic.mean_ergodic_theorem())
+    sthm(@ergodic.thm("MEAN_ERGODIC_THEOREM"))
   })
   // END generated theorem list
   let _ = @term_syntax.parse_term

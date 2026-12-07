@@ -6,35 +6,11 @@ import {
 }
 
 // Values
-pub fn all_qsort() -> @hol_light_kernel.Thm
-
-pub fn count_qsort() -> @hol_light_kernel.Thm
-
-pub fn length_qsort() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
 pub fn load_alone() -> Unit
 
-pub fn mem_qsort() -> @hol_light_kernel.Thm
-
-pub fn ordered_append() -> @hol_light_kernel.Thm
-
-pub fn ordered_cases() -> @hol_light_kernel.Thm
-
-pub fn ordered_cons() -> @hol_light_kernel.Thm
-
-pub fn ordered_induct() -> @hol_light_kernel.Thm
-
-pub fn ordered_pairwise() -> @hol_light_kernel.Thm
-
-pub fn ordered_qsort() -> @hol_light_kernel.Thm
-
-pub fn ordered_rules() -> @hol_light_kernel.Thm
-
-pub fn qsort() -> @hol_light_kernel.Thm
-
-pub fn qsort_permuted() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

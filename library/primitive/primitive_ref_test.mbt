@@ -24,166 +24,166 @@ test "Library/primitive matches Library/primitive.ml" {
   log.show_theory_trace("Library/primitive")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("INT_PRIME", () => sthm(@primitive.int_prime()))
+  log.attempt("INT_PRIME", () => sthm(@primitive.thm("INT_PRIME")))
   log.attempt("REAL_POLY_DIFF_EXPLICIT", () => {
-    sthm(@primitive.real_poly_diff_explicit())
+    sthm(@primitive.thm("REAL_POLY_DIFF_EXPLICIT"))
   })
   log.attempt("INT_POLY_DIFF_EXPLICIT", () => {
-    sthm(@primitive.int_poly_diff_explicit())
+    sthm(@primitive.thm("INT_POLY_DIFF_EXPLICIT"))
   })
   log.attempt("FINITE_INTSEG_RESTRICT", () => {
-    sthm(@primitive.finite_intseg_restrict())
+    sthm(@primitive.thm("FINITE_INTSEG_RESTRICT"))
   })
-  log.attempt("INT_POLY_LAGRANGE", () => sthm(@primitive.int_poly_lagrange()))
-  log.attempt("NUM_LAGRANGE_LEMMA", () => sthm(@primitive.num_lagrange_lemma()))
+  log.attempt("INT_POLY_LAGRANGE", () => sthm(@primitive.thm("INT_POLY_LAGRANGE")))
+  log.attempt("NUM_LAGRANGE_LEMMA", () => sthm(@primitive.thm("NUM_LAGRANGE_LEMMA")))
   log.attempt("COUNT_ORDERS_MODULO_PRIME", () => {
-    sthm(@primitive.count_orders_modulo_prime())
+    sthm(@primitive.thm("COUNT_ORDERS_MODULO_PRIME"))
   })
   log.attempt("PRIMITIVE_ROOTS_MODULO_PRIME", () => {
-    sthm(@primitive.primitive_roots_modulo_prime())
+    sthm(@primitive.thm("PRIMITIVE_ROOTS_MODULO_PRIME"))
   })
   log.attempt("PRIMITIVE_ROOT_MODULO_PRIME", () => {
-    sthm(@primitive.primitive_root_modulo_prime())
+    sthm(@primitive.thm("PRIMITIVE_ROOT_MODULO_PRIME"))
   })
   log.attempt("COPRIME_1_PLUS_POWER_STEP", () => {
-    sthm(@primitive.coprime_1_plus_power_step())
+    sthm(@primitive.thm("COPRIME_1_PLUS_POWER_STEP"))
   })
   log.attempt("COPRIME_1_PLUS_POWER", () => {
-    sthm(@primitive.coprime_1_plus_power())
+    sthm(@primitive.thm("COPRIME_1_PLUS_POWER"))
   })
   log.attempt("PRIMITIVE_ROOT_MODULO_PRIMEPOWS", () => {
-    sthm(@primitive.primitive_root_modulo_primepows())
+    sthm(@primitive.thm("PRIMITIVE_ROOT_MODULO_PRIMEPOWS"))
   })
   log.attempt("PRIMITIVE_ROOT_MODULO_PRIMEPOW", () => {
-    sthm(@primitive.primitive_root_modulo_primepow())
+    sthm(@primitive.thm("PRIMITIVE_ROOT_MODULO_PRIMEPOW"))
   })
   log.attempt("PRIME_DIVISOR_ORDER_EXISTS", () => {
-    sthm(@primitive.prime_divisor_order_exists())
+    sthm(@primitive.thm("PRIME_DIVISOR_ORDER_EXISTS"))
   })
   log.attempt("INJECTIVE_EXP_MODULO_EQ", () => {
-    sthm(@primitive.injective_exp_modulo_eq())
+    sthm(@primitive.thm("INJECTIVE_EXP_MODULO_EQ"))
   })
   log.attempt("POWER_RESIDUE_MODULO_EQ_ALT", () => {
-    sthm(@primitive.power_residue_modulo_eq_alt())
+    sthm(@primitive.thm("POWER_RESIDUE_MODULO_EQ_ALT"))
   })
   log.attempt("POWER_RESIDUE_MODULO_EQ", () => {
-    sthm(@primitive.power_residue_modulo_eq())
+    sthm(@primitive.thm("POWER_RESIDUE_MODULO_EQ"))
   })
   log.attempt("PRIMITIVE_ROOT_MODULO_2", () => {
-    sthm(@primitive.primitive_root_modulo_2())
+    sthm(@primitive.thm("PRIMITIVE_ROOT_MODULO_2"))
   })
   log.attempt("PRIMITIVE_ROOT_MODULO_4", () => {
-    sthm(@primitive.primitive_root_modulo_4())
+    sthm(@primitive.thm("PRIMITIVE_ROOT_MODULO_4"))
   })
   log.attempt("PRIMITIVE_ROOT_DOUBLE_LEMMA", () => {
-    sthm(@primitive.primitive_root_double_lemma())
+    sthm(@primitive.thm("PRIMITIVE_ROOT_DOUBLE_LEMMA"))
   })
   log.attempt("PRIMITIVE_ROOT_MODULO_DOUBLE_PRIMEPOW", () => {
-    sthm(@primitive.primitive_root_modulo_double_primepow())
+    sthm(@primitive.thm("PRIMITIVE_ROOT_MODULO_DOUBLE_PRIMEPOW"))
   })
   log.attempt("PRIMITIVE_ROOT_MODULO_0", () => {
-    sthm(@primitive.primitive_root_modulo_0())
+    sthm(@primitive.thm("PRIMITIVE_ROOT_MODULO_0"))
   })
   log.attempt("PRIMITIVE_ROOT_MODULO_1", () => {
-    sthm(@primitive.primitive_root_modulo_1())
+    sthm(@primitive.thm("PRIMITIVE_ROOT_MODULO_1"))
   })
-  log.attempt("CONG_TO_1_POW2", () => sthm(@primitive.cong_to_1_pow2()))
+  log.attempt("CONG_TO_1_POW2", () => sthm(@primitive.thm("CONG_TO_1_POW2")))
   log.attempt("NO_PRIMITIVE_ROOT_MODULO_POW2", () => {
-    sthm(@primitive.no_primitive_root_modulo_pow2())
+    sthm(@primitive.thm("NO_PRIMITIVE_ROOT_MODULO_POW2"))
   })
   log.attempt("NO_PRIMITIVE_ROOT_MODULO_COMPOSITE", () => {
-    sthm(@primitive.no_primitive_root_modulo_composite())
+    sthm(@primitive.thm("NO_PRIMITIVE_ROOT_MODULO_COMPOSITE"))
   })
   log.attempt("PRIMITIVE_ROOT_EXISTS", () => {
-    sthm(@primitive.primitive_root_exists())
+    sthm(@primitive.thm("PRIMITIVE_ROOT_EXISTS"))
   })
   log.attempt("PRIMITIVE_ROOT_EXISTS_NONTRIVIAL", () => {
-    sthm(@primitive.primitive_root_exists_nontrivial())
+    sthm(@primitive.thm("PRIMITIVE_ROOT_EXISTS_NONTRIVIAL"))
   })
   log.attempt("COUNT_PRIMITIVE_ROOTS_ALT", () => {
-    sthm(@primitive.count_primitive_roots_alt())
+    sthm(@primitive.thm("COUNT_PRIMITIVE_ROOTS_ALT"))
   })
   log.attempt("COUNT_PRIMITIVE_ROOTS", () => {
-    sthm(@primitive.count_primitive_roots())
+    sthm(@primitive.thm("COUNT_PRIMITIVE_ROOTS"))
   })
   log.attempt("COUNT_ROOTS_MODULO_PRIMITIVE_GEN_ALT", () => {
-    sthm(@primitive.count_roots_modulo_primitive_gen_alt())
+    sthm(@primitive.thm("COUNT_ROOTS_MODULO_PRIMITIVE_GEN_ALT"))
   })
   log.attempt("COUNT_ROOTS_MODULO_PRIMITIVE_GEN", () => {
-    sthm(@primitive.count_roots_modulo_primitive_gen())
+    sthm(@primitive.thm("COUNT_ROOTS_MODULO_PRIMITIVE_GEN"))
   })
   log.attempt("POWER_RESIDUE_MODULO_PRIMITIVE", () => {
-    sthm(@primitive.power_residue_modulo_primitive())
+    sthm(@primitive.thm("POWER_RESIDUE_MODULO_PRIMITIVE"))
   })
   log.attempt("POWER_RESIDUE_MODULO_PRIME_EQ", () => {
-    sthm(@primitive.power_residue_modulo_prime_eq())
+    sthm(@primitive.thm("POWER_RESIDUE_MODULO_PRIME_EQ"))
   })
   log.attempt("POWER_RESIDUE_MODULO_PRIMITIVE_ORDER_ALT", () => {
-    sthm(@primitive.power_residue_modulo_primitive_order_alt())
+    sthm(@primitive.thm("POWER_RESIDUE_MODULO_PRIMITIVE_ORDER_ALT"))
   })
   log.attempt("POWER_RESIDUE_MODULO_PRIMITIVE_ORDER", () => {
-    sthm(@primitive.power_residue_modulo_primitive_order())
+    sthm(@primitive.thm("POWER_RESIDUE_MODULO_PRIMITIVE_ORDER"))
   })
   log.attempt("QUADRATIC_RESIDUE_MODULO_PRIMITIVE_ORDER", () => {
-    sthm(@primitive.quadratic_residue_modulo_primitive_order())
+    sthm(@primitive.thm("QUADRATIC_RESIDUE_MODULO_PRIMITIVE_ORDER"))
   })
   log.attempt("POWER_RESIDUE_MODULO_PRIMITIVE_POWER", () => {
-    sthm(@primitive.power_residue_modulo_primitive_power())
+    sthm(@primitive.thm("POWER_RESIDUE_MODULO_PRIMITIVE_POWER"))
   })
   log.attempt("QUADRATIC_RESIDUE_MODULO_PRIMITIVE_POWER", () => {
-    sthm(@primitive.quadratic_residue_modulo_primitive_power())
+    sthm(@primitive.thm("QUADRATIC_RESIDUE_MODULO_PRIMITIVE_POWER"))
   })
   log.attempt("COUNT_POWER_RESIDUES_MODULO_PRIMITIVE", () => {
-    sthm(@primitive.count_power_residues_modulo_primitive())
+    sthm(@primitive.thm("COUNT_POWER_RESIDUES_MODULO_PRIMITIVE"))
   })
   log.attempt("COUNT_QUADRATIC_RESIDUES_MODULO_PRIMITIVE", () => {
-    sthm(@primitive.count_quadratic_residues_modulo_primitive())
+    sthm(@primitive.thm("COUNT_QUADRATIC_RESIDUES_MODULO_PRIMITIVE"))
   })
   log.attempt("INT_OF_NUM_POWER_RESIDUE", () => {
-    sthm(@primitive.int_of_num_power_residue())
+    sthm(@primitive.thm("INT_OF_NUM_POWER_RESIDUE"))
   })
   log.attempt("QUADRATIC_RESIDUE_MODULO_ODD_POWER", () => {
-    sthm(@primitive.quadratic_residue_modulo_odd_power())
+    sthm(@primitive.thm("QUADRATIC_RESIDUE_MODULO_ODD_POWER"))
   })
   log.attempt("QUADRATIC_RESIDUE_MODULO_POWER_2_STABLE", () => {
-    sthm(@primitive.quadratic_residue_modulo_power_2_stable())
+    sthm(@primitive.thm("QUADRATIC_RESIDUE_MODULO_POWER_2_STABLE"))
   })
   log.attempt("QUADRATIC_RESIDUE_MODULO_POWER_2", () => {
-    sthm(@primitive.quadratic_residue_modulo_power_2())
+    sthm(@primitive.thm("QUADRATIC_RESIDUE_MODULO_POWER_2"))
   })
   log.attempt("GENERALIZED_EULER_CRITERION", () => {
-    sthm(@primitive.generalized_euler_criterion())
+    sthm(@primitive.thm("GENERALIZED_EULER_CRITERION"))
   })
   log.attempt("GENERALIZED_EULER_CRITERION_PRIME", () => {
-    sthm(@primitive.generalized_euler_criterion_prime())
+    sthm(@primitive.thm("GENERALIZED_EULER_CRITERION_PRIME"))
   })
-  log.attempt("EULER_CRITERION", () => sthm(@primitive.euler_criterion()))
+  log.attempt("EULER_CRITERION", () => sthm(@primitive.thm("EULER_CRITERION")))
   log.attempt("COUNT_ROOTS_MODULO_ODD_GEN", () => {
-    sthm(@primitive.count_roots_modulo_odd_gen())
+    sthm(@primitive.thm("COUNT_ROOTS_MODULO_ODD_GEN"))
   })
   log.attempt("COUNT_ROOTS_MODULO_ODD_ALT_GEN", () => {
-    sthm(@primitive.count_roots_modulo_odd_alt_gen())
+    sthm(@primitive.thm("COUNT_ROOTS_MODULO_ODD_ALT_GEN"))
   })
   log.attempt("POWER_RESIDUE_MODULO_ODD", () => {
-    sthm(@primitive.power_residue_modulo_odd())
+    sthm(@primitive.thm("POWER_RESIDUE_MODULO_ODD"))
   })
   log.attempt("COUNT_ROOTS_MODULO_PRIMITIVE_ALT", () => {
-    sthm(@primitive.count_roots_modulo_primitive_alt())
+    sthm(@primitive.thm("COUNT_ROOTS_MODULO_PRIMITIVE_ALT"))
   })
   log.attempt("COUNT_ROOTS_MODULO_PRIMITIVE", () => {
-    sthm(@primitive.count_roots_modulo_primitive())
+    sthm(@primitive.thm("COUNT_ROOTS_MODULO_PRIMITIVE"))
   })
   log.attempt("COUNT_ROOTS_MODULO_ODD_ALT", () => {
-    sthm(@primitive.count_roots_modulo_odd_alt())
+    sthm(@primitive.thm("COUNT_ROOTS_MODULO_ODD_ALT"))
   })
   log.attempt("COUNT_ROOTS_MODULO_ODD", () => {
-    sthm(@primitive.count_roots_modulo_odd())
+    sthm(@primitive.thm("COUNT_ROOTS_MODULO_ODD"))
   })
   log.attempt("POWER_RESIDUE_EXISTS", () => {
-    sthm(@primitive.power_residue_exists())
+    sthm(@primitive.thm("POWER_RESIDUE_EXISTS"))
   })
   log.attempt("QUADRATIC_NONRESIDUE_EXISTS", () => {
-    sthm(@primitive.quadratic_nonresidue_exists())
+    sthm(@primitive.thm("QUADRATIC_NONRESIDUE_EXISTS"))
   })
   // END generated theorem list
   let tm = @term_syntax.parse_term

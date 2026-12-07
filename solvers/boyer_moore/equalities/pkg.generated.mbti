@@ -9,8 +9,6 @@ import {
 // Values
 pub fn disj_eq(@hol_light_kernel.Thm, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
-pub fn eq_eq_imp_disj_eq() -> @hol_light_kernel.Thm
-
 pub fn is_explicit_value_template(@hol_light_kernel.Term) -> Bool raise
 
 pub fn load() -> Unit
@@ -18,6 +16,8 @@ pub fn load() -> Unit
 pub fn load_alone() -> Unit
 
 pub fn subst_conv(@hol_light_kernel.Thm, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 pub fn use_equality_heuristic(@hol_light_kernel.Term, Bool) -> (@list.List[(@hol_light_kernel.Term, Bool)], (@list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
 

@@ -24,36 +24,36 @@ test "Examples/zolotarev matches Examples/zolotarev.ml" {
   log.show_theory_trace("Examples/zolotarev")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("zolotarev", () => sthm(@zolotarev.zolotarev()))
-  log.attempt("PERMUTES_ZOLOTAREV", () => sthm(@zolotarev.permutes_zolotarev()))
+  log.attempt("zolotarev", () => sthm(@zolotarev.thm("zolotarev")))
+  log.attempt("PERMUTES_ZOLOTAREV", () => sthm(@zolotarev.thm("PERMUTES_ZOLOTAREV")))
   log.attempt("PERMUTES_ZOLOTAREV_ALT", () => {
-    sthm(@zolotarev.permutes_zolotarev_alt())
+    sthm(@zolotarev.thm("PERMUTES_ZOLOTAREV_ALT"))
   })
   log.attempt("PERMUTATION_ZOLOTAREV", () => {
-    sthm(@zolotarev.permutation_zolotarev())
+    sthm(@zolotarev.thm("PERMUTATION_ZOLOTAREV"))
   })
-  log.attempt("ZOLATAREV_MOD", () => sthm(@zolotarev.zolatarev_mod()))
-  log.attempt("ZOLOTAREV_CONG", () => sthm(@zolotarev.zolotarev_cong()))
-  log.attempt("zolotarevu", () => sthm(@zolotarev.zolotarevu()))
+  log.attempt("ZOLATAREV_MOD", () => sthm(@zolotarev.thm("ZOLATAREV_MOD")))
+  log.attempt("ZOLOTAREV_CONG", () => sthm(@zolotarev.thm("ZOLOTAREV_CONG")))
+  log.attempt("zolotarevu", () => sthm(@zolotarev.thm("zolotarevu")))
   log.attempt("PERMUTES_ZOLOTAREVU", () => {
-    sthm(@zolotarev.permutes_zolotarevu())
+    sthm(@zolotarev.thm("PERMUTES_ZOLOTAREVU"))
   })
   log.attempt("PERMUTATION_ZOLOTAREVU", () => {
-    sthm(@zolotarev.permutation_zolotarevu())
+    sthm(@zolotarev.thm("PERMUTATION_ZOLOTAREVU"))
   })
-  log.attempt("ZOLATAREVU_MOD", () => sthm(@zolotarev.zolatarevu_mod()))
+  log.attempt("ZOLATAREVU_MOD", () => sthm(@zolotarev.thm("ZOLATAREVU_MOD")))
   log.attempt("ZOLOTAREVU_PRIMITIVE", () => {
-    sthm(@zolotarev.zolotarevu_primitive())
+    sthm(@zolotarev.thm("ZOLOTAREVU_PRIMITIVE"))
   })
   log.attempt("ZOLATAREV_EQ_ZOLATAREVU", () => {
-    sthm(@zolotarev.zolatarev_eq_zolatarevu())
+    sthm(@zolotarev.thm("ZOLATAREV_EQ_ZOLATAREVU"))
   })
-  log.attempt("ZOLOTAREV_1", () => sthm(@zolotarev.zolotarev_1()))
+  log.attempt("ZOLOTAREV_1", () => sthm(@zolotarev.thm("ZOLOTAREV_1")))
   log.attempt("JACOBI_EQ_ZOLOTAREV_PRIMEPOW", () => {
-    sthm(@zolotarev.jacobi_eq_zolotarev_primepow())
+    sthm(@zolotarev.thm("JACOBI_EQ_ZOLOTAREV_PRIMEPOW"))
   })
   log.attempt("JACOBI_EQ_ZOLOTAREV", () => {
-    sthm(@zolotarev.jacobi_eq_zolotarev())
+    sthm(@zolotarev.thm("JACOBI_EQ_ZOLOTAREV"))
   })
   // END generated theorem list
   let tm = @term_syntax.parse_term

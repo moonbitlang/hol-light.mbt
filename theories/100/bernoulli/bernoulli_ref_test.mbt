@@ -22,17 +22,17 @@ test "100/bernoulli matches 100/bernoulli.ml" {
   log.show_theory_trace("100/bernoulli")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("SUM_DIFFS", () => sthm(@bernoulli.sum_diffs()))
-  log.attempt("DIFF_SUM", () => sthm(@bernoulli.diff_sum()))
-  log.attempt("bernoulli", () => sthm(@bernoulli.bernoulli()))
-  log.attempt("BERNOULLI", () => sthm(@bernoulli.bernoulli_v1()))
-  log.attempt("bernpoly", () => sthm(@bernoulli.bernpoly()))
-  log.attempt("DIFF_BERNPOLY", () => sthm(@bernoulli.diff_bernpoly()))
-  log.attempt("INTEGRALS_EQ", () => sthm(@bernoulli.integrals_eq()))
+  log.attempt("SUM_DIFFS", () => sthm(@bernoulli.thm("SUM_DIFFS")))
+  log.attempt("DIFF_SUM", () => sthm(@bernoulli.thm("DIFF_SUM")))
+  log.attempt("bernoulli", () => sthm(@bernoulli.thm("bernoulli")))
+  log.attempt("BERNOULLI", () => sthm(@bernoulli.thm("BERNOULLI")))
+  log.attempt("bernpoly", () => sthm(@bernoulli.thm("bernpoly")))
+  log.attempt("DIFF_BERNPOLY", () => sthm(@bernoulli.thm("DIFF_BERNPOLY")))
+  log.attempt("INTEGRALS_EQ", () => sthm(@bernoulli.thm("INTEGRALS_EQ")))
   log.attempt("RECURRENCE_BERNPOLY", () => {
-    sthm(@bernoulli.recurrence_bernpoly())
+    sthm(@bernoulli.thm("RECURRENCE_BERNPOLY"))
   })
-  log.attempt("SUM_OF_POWERS", () => sthm(@bernoulli.sum_of_powers()))
+  log.attempt("SUM_OF_POWERS", () => sthm(@bernoulli.thm("SUM_OF_POWERS")))
   // END generated theorem list
   let tm = @term_syntax.parse_term
   log.attempt("types", () => {

@@ -6,35 +6,11 @@ import {
 }
 
 // Values
-pub fn iter() -> @hol_light_kernel.Thm
-
-pub fn iter_1() -> @hol_light_kernel.Thm
-
-pub fn iter_add() -> @hol_light_kernel.Thm
-
-pub fn iter_add_pointless() -> @hol_light_kernel.Thm
-
-pub fn iter_alt() -> @hol_light_kernel.Thm
-
-pub fn iter_alt_pointless() -> @hol_light_kernel.Thm
-
-pub fn iter_fixpoint() -> @hol_light_kernel.Thm
-
-pub fn iter_mul() -> @hol_light_kernel.Thm
-
-pub fn iter_pointless() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
-pub fn order_existence_card() -> @hol_light_kernel.Thm
-
-pub fn order_existence_finite() -> @hol_light_kernel.Thm
-
-pub fn order_existence_gen() -> @hol_light_kernel.Thm
-
-pub fn order_existence_iter() -> @hol_light_kernel.Thm
-
 pub fn skip_load() -> Unit
+
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

@@ -6,47 +6,9 @@ import {
 }
 
 // Values
-pub fn ecurve_of_mcurve() -> @hol_light_kernel.Thm
-
-pub fn ecurve_of_mcurve_of_ecurve() -> @hol_light_kernel.Thm
-
-pub fn edwards_of_montgomery() -> @hol_light_kernel.Thm
-
-pub fn edwards_of_montgomery_of_edwards() -> @hol_light_kernel.Thm
-
-pub fn edwards_of_montgomery_v1() -> @hol_light_kernel.Thm
-
-pub fn group_isomorphisms_edwards_montgomery_group() -> @hol_light_kernel.Thm
-
-pub fn group_isomorphisms_montgomery_edwards_group() -> @hol_light_kernel.Thm
-
-pub fn isomorphic_edwards_montgomery_group() -> @hol_light_kernel.Thm
-
-pub fn isomorphic_montgomery_edwards_group() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
-pub fn mcurve_of_ecurve() -> @hol_light_kernel.Thm
-
-pub fn mcurve_of_ecurve_nonsingular() -> @hol_light_kernel.Thm
-
-pub fn mcurve_of_ecurve_nonsingular_eq() -> @hol_light_kernel.Thm
-
-pub fn mcurve_of_ecurve_of_mcurve() -> @hol_light_kernel.Thm
-
-pub fn mcurve_of_ecurve_strongly_nonsingular() -> @hol_light_kernel.Thm
-
-pub fn mcurve_of_ecurve_strongly_nonsingular_eq() -> @hol_light_kernel.Thm
-
-pub fn montgomery_of_edwards() -> @hol_light_kernel.Thm
-
-pub fn montgomery_of_edwards_add() -> @hol_light_kernel.Thm
-
-pub fn montgomery_of_edwards_neg() -> @hol_light_kernel.Thm
-
-pub fn montgomery_of_edwards_of_montgomery() -> @hol_light_kernel.Thm
-
-pub fn montgomery_of_edwards_v1() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

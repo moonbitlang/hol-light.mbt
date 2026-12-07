@@ -9,29 +9,7 @@ import {
 // Values
 pub fn chop_real_list(Int64, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn el_cons() -> @hol_light_kernel.Thm
-
 pub fn[TA] interleave(@list.List[TA], @list.List[TA]) -> @list.List[TA] raise
-
-pub fn last_cons_lt() -> @hol_light_kernel.Thm
-
-pub fn lem() -> @hol_light_kernel.Thm
-
-pub fn lem0() -> @hol_light_kernel.Thm
-
-pub fn lem0_v1() -> @hol_light_kernel.Thm
-
-pub fn lem1() -> @hol_light_kernel.Thm
-
-pub fn lem1_v1() -> @hol_light_kernel.Thm
-
-pub fn lem1_v2() -> @hol_light_kernel.Thm
-
-pub fn lem2() -> @hol_light_kernel.Thm
-
-pub fn lem2_v1() -> @hol_light_kernel.Thm
-
-pub fn lem_v1() -> @hol_light_kernel.Thm
 
 pub fn load() -> Unit
 
@@ -39,57 +17,29 @@ pub fn load_alone() -> Unit
 
 pub fn mk_rol(@list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise
 
-pub fn not_rol() -> @hol_light_kernel.Thm
-
 pub fn real_nil() -> @hol_light_kernel.Term
-
-pub fn real_ordered_list() -> @hol_light_kernel.Thm
-
-pub fn rol_append() -> @hol_light_kernel.Thm
 
 pub fn rol_chop_list(Int64, @hol_light_kernel.Thm) -> (@hol_light_kernel.Thm, @hol_light_kernel.Thm, @hol_light_kernel.Thm) raise
 
 pub fn rol_chop_lt(Int64, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
-pub fn rol_cons() -> @hol_light_kernel.Thm
-
-pub fn rol_cons_cons() -> @hol_light_kernel.Thm
-
-pub fn rol_cons_cons_delete() -> @hol_light_kernel.Thm
-
-pub fn rol_cons_cons_lt() -> @hol_light_kernel.Thm
-
 pub fn rol_covers(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
-
-pub fn rol_empty() -> @hol_light_kernel.Thm
 
 pub fn rol_insert(@hol_light_kernel.Thm, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
 pub fn rol_insert_back(@hol_light_kernel.Thm, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
-pub fn rol_insert_back_thm() -> @hol_light_kernel.Thm
-
 pub fn rol_insert_front(@hol_light_kernel.Thm, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
-pub fn rol_insert_front_thm() -> @hol_light_kernel.Thm
-
 pub fn rol_insert_middle(@hol_light_kernel.Thm, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
-
-pub fn rol_insert_thm() -> @hol_light_kernel.Thm
-
-pub fn rol_nil() -> @hol_light_kernel.Thm
 
 pub fn rol_nonempty_thms(@hol_light_kernel.Thm) -> @list.List[@hol_light_kernel.Thm] raise
 
 pub fn rol_remove(@hol_light_kernel.Term, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
-pub fn rol_sing() -> @hol_light_kernel.Thm
-
-pub fn rol_tail() -> @hol_light_kernel.Thm
-
 pub fn rol_thms(@hol_light_kernel.Thm) -> @list.List[@hol_light_kernel.Thm] raise
 
-pub fn t1() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

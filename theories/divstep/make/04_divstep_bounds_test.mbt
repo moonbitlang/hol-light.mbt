@@ -23,16 +23,16 @@ test "Divstep/divstep_bounds matches Divstep/divstep_bounds.ml" {
   log.capture_stdout()
   // BEGIN generated theorem list
   log.attempt("INTEGER_DIVSTEP_DELTA", () => {
-    sthm(@divstep_bounds.integer_divstep_delta())
+    sthm(@divstep_bounds.thm("INTEGER_DIVSTEP_DELTA"))
   })
   log.attempt("ITER_DIVSTEP_ODD_ALT", () => {
-    sthm(@divstep_bounds.iter_divstep_odd_alt())
+    sthm(@divstep_bounds.thm("ITER_DIVSTEP_ODD_ALT"))
   })
   log.attempt("DIVSTEP_ENDTOEND_BITS_SIMPLE", () => {
-    sthm(@divstep_bounds.divstep_endtoend_bits_simple())
+    sthm(@divstep_bounds.thm("DIVSTEP_ENDTOEND_BITS_SIMPLE"))
   })
   log.attempt("IDIVSTEP_ENDTOEND_BITS_SIMPLE", () => {
-    sthm(@divstep_bounds.idivstep_endtoend_bits_simple())
+    sthm(@divstep_bounds.thm("IDIVSTEP_ENDTOEND_BITS_SIMPLE"))
   })
   // END generated theorem list
   let _ = @term_syntax.parse_term

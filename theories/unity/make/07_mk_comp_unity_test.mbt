@@ -24,57 +24,57 @@ test "Unity/mk_comp_unity matches Unity/mk_comp_unity.ml" {
   log.capture_stdout()
   // BEGIN generated theorem list
   log.attempt("COMP_UNLESS_thm1_lemma_1", () => {
-    sthm(@mk_comp_unity.comp_unless_thm1_lemma_1())
+    sthm(@mk_comp_unity.thm("COMP_UNLESS_thm1_lemma_1"))
   })
   log.attempt("COMP_UNLESS_thm1_lemma_2", () => {
-    sthm(@mk_comp_unity.comp_unless_thm1_lemma_2())
+    sthm(@mk_comp_unity.thm("COMP_UNLESS_thm1_lemma_2"))
   })
-  log.attempt("COMP_UNLESS_thm1", () => sthm(@mk_comp_unity.comp_unless_thm1()))
+  log.attempt("COMP_UNLESS_thm1", () => sthm(@mk_comp_unity.thm("COMP_UNLESS_thm1")))
   log.attempt("COMP_ENSURES_thm1_lemma_1", () => {
-    sthm(@mk_comp_unity.comp_ensures_thm1_lemma_1())
+    sthm(@mk_comp_unity.thm("COMP_ENSURES_thm1_lemma_1"))
   })
   log.attempt("COMP_ENSURES_thm1_lemma_2", () => {
-    sthm(@mk_comp_unity.comp_ensures_thm1_lemma_2())
+    sthm(@mk_comp_unity.thm("COMP_ENSURES_thm1_lemma_2"))
   })
   log.attempt("COMP_ENSURES_thm1", () => {
-    sthm(@mk_comp_unity.comp_ensures_thm1())
+    sthm(@mk_comp_unity.thm("COMP_ENSURES_thm1"))
   })
   log.attempt("COMP_ENSURES_cor0", () => {
-    sthm(@mk_comp_unity.comp_ensures_cor0())
+    sthm(@mk_comp_unity.thm("COMP_ENSURES_cor0"))
   })
   log.attempt("COMP_ENSURES_cor1", () => {
-    sthm(@mk_comp_unity.comp_ensures_cor1())
+    sthm(@mk_comp_unity.thm("COMP_ENSURES_cor1"))
   })
-  log.attempt("COMP_UNITY_cor0", () => sthm(@mk_comp_unity.comp_unity_cor0()))
-  log.attempt("COMP_UNITY_cor1", () => sthm(@mk_comp_unity.comp_unity_cor1()))
-  log.attempt("COMP_UNITY_cor2", () => sthm(@mk_comp_unity.comp_unity_cor2()))
-  log.attempt("COMP_UNITY_cor3", () => sthm(@mk_comp_unity.comp_unity_cor3()))
-  log.attempt("COMP_UNITY_cor4", () => sthm(@mk_comp_unity.comp_unity_cor4()))
-  log.attempt("COMP_UNITY_cor5", () => sthm(@mk_comp_unity.comp_unity_cor5()))
-  log.attempt("COMP_UNITY_cor6", () => sthm(@mk_comp_unity.comp_unity_cor6()))
-  log.attempt("COMP_UNITY_cor7", () => sthm(@mk_comp_unity.comp_unity_cor7()))
-  log.attempt("COMP_UNITY_cor8", () => sthm(@mk_comp_unity.comp_unity_cor8()))
-  log.attempt("COMP_UNITY_cor9", () => sthm(@mk_comp_unity.comp_unity_cor9()))
-  log.attempt("COMP_UNITY_cor10", () => sthm(@mk_comp_unity.comp_unity_cor10()))
-  log.attempt("COMP_UNITY_cor11", () => sthm(@mk_comp_unity.comp_unity_cor11()))
+  log.attempt("COMP_UNITY_cor0", () => sthm(@mk_comp_unity.thm("COMP_UNITY_cor0")))
+  log.attempt("COMP_UNITY_cor1", () => sthm(@mk_comp_unity.thm("COMP_UNITY_cor1")))
+  log.attempt("COMP_UNITY_cor2", () => sthm(@mk_comp_unity.thm("COMP_UNITY_cor2")))
+  log.attempt("COMP_UNITY_cor3", () => sthm(@mk_comp_unity.thm("COMP_UNITY_cor3")))
+  log.attempt("COMP_UNITY_cor4", () => sthm(@mk_comp_unity.thm("COMP_UNITY_cor4")))
+  log.attempt("COMP_UNITY_cor5", () => sthm(@mk_comp_unity.thm("COMP_UNITY_cor5")))
+  log.attempt("COMP_UNITY_cor6", () => sthm(@mk_comp_unity.thm("COMP_UNITY_cor6")))
+  log.attempt("COMP_UNITY_cor7", () => sthm(@mk_comp_unity.thm("COMP_UNITY_cor7")))
+  log.attempt("COMP_UNITY_cor8", () => sthm(@mk_comp_unity.thm("COMP_UNITY_cor8")))
+  log.attempt("COMP_UNITY_cor9", () => sthm(@mk_comp_unity.thm("COMP_UNITY_cor9")))
+  log.attempt("COMP_UNITY_cor10", () => sthm(@mk_comp_unity.thm("COMP_UNITY_cor10")))
+  log.attempt("COMP_UNITY_cor11", () => sthm(@mk_comp_unity.thm("COMP_UNITY_cor11")))
   log.attempt("COMP_UNITY_cor12_lemma00", () => {
-    sthm(@mk_comp_unity.comp_unity_cor12_lemma00())
+    sthm(@mk_comp_unity.thm("COMP_UNITY_cor12_lemma00"))
   })
   log.attempt("COMP_UNITY_cor12_lemma01", () => {
-    sthm(@mk_comp_unity.comp_unity_cor12_lemma01())
+    sthm(@mk_comp_unity.thm("COMP_UNITY_cor12_lemma01"))
   })
   log.attempt("COMP_UNITY_cor12_lemma02", () => {
-    sthm(@mk_comp_unity.comp_unity_cor12_lemma02())
+    sthm(@mk_comp_unity.thm("COMP_UNITY_cor12_lemma02"))
   })
   log.attempt("COMP_UNITY_cor12_lemma03", () => {
-    sthm(@mk_comp_unity.comp_unity_cor12_lemma03())
+    sthm(@mk_comp_unity.thm("COMP_UNITY_cor12_lemma03"))
   })
   log.attempt("COMP_UNITY_cor12_lemma04", () => {
-    sthm(@mk_comp_unity.comp_unity_cor12_lemma04())
+    sthm(@mk_comp_unity.thm("COMP_UNITY_cor12_lemma04"))
   })
-  log.attempt("COMP_UNITY_cor12", () => sthm(@mk_comp_unity.comp_unity_cor12()))
-  log.attempt("COMP_UNITY_cor13", () => sthm(@mk_comp_unity.comp_unity_cor13()))
-  log.attempt("COMP_UNITY_cor14", () => sthm(@mk_comp_unity.comp_unity_cor14()))
+  log.attempt("COMP_UNITY_cor12", () => sthm(@mk_comp_unity.thm("COMP_UNITY_cor12")))
+  log.attempt("COMP_UNITY_cor13", () => sthm(@mk_comp_unity.thm("COMP_UNITY_cor13")))
+  log.attempt("COMP_UNITY_cor14", () => sthm(@mk_comp_unity.thm("COMP_UNITY_cor14")))
   // END generated theorem list
   let _ = @term_syntax.parse_term
   log.attempt("types", () => {

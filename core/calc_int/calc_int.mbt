@@ -4,6 +4,12 @@
 let thm_store : @theory.Store = @theory.store("calc_int")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// `is_realintconst`
 pub fn is_realintconst(x1 : @kernel.Term) -> Bool raise {
   let tm = x1
@@ -150,7 +156,7 @@ pub fn term_of_rat(x : @num.Num) -> @kernel.Term raise {
 /// REAL_ADD_AC
 fn step_3() -> Unit raise {
   let t9 = @meson.meson_tac(
-    @list.List([@realax.real_add_assoc(), @realax.real_add_sym()]),
+    @list.List([@realax.thm("REAL_ADD_ASSOC"), @realax.thm("REAL_ADD_SYM")]),
   )
   thm_store.set("REAL_ADD_AC",
     @tactics.prove(
@@ -161,16 +167,10 @@ fn step_3() -> Unit raise {
 }
 
 ///|
-/// `REAL_ADD_AC`
-pub fn real_add_ac() -> @kernel.Thm {
-  thm_store.get("REAL_ADD_AC")
-}
-
-///|
 /// REAL_ADD_RINV
 fn step_4() -> Unit raise {
   let t10 = @meson.meson_tac(
-    @list.List([@realax.real_add_sym(), @realax.real_add_linv()]),
+    @list.List([@realax.thm("REAL_ADD_SYM"), @realax.thm("REAL_ADD_LINV")]),
   )
   thm_store.set("REAL_ADD_RINV",
     @tactics.prove(@term_syntax.parse_term("∀ x : Real, x + -x == real_of_num(0)"), t10),
@@ -178,19 +178,13 @@ fn step_4() -> Unit raise {
 }
 
 ///|
-/// `REAL_ADD_RINV`
-pub fn real_add_rinv() -> @kernel.Thm {
-  thm_store.get("REAL_ADD_RINV")
-}
-
-///|
 /// REAL_EQ_ADD_LCANCEL
 fn step_5() -> Unit raise {
   let t19 = @simp.rewrite_tac(
     @list.List([
-      @realax.real_add_assoc(),
-      @realax.real_add_linv(),
-      @realax.real_add_lid(),
+      @realax.thm("REAL_ADD_ASSOC"),
+      @realax.thm("REAL_ADD_LINV"),
+      @realax.thm("REAL_ADD_LID"),
     ]),
   )
   let t15 = @term_syntax.parse_term("op_plus(-(x : Real))")
@@ -288,16 +282,10 @@ fn step_5() -> Unit raise {
 }
 
 ///|
-/// `REAL_EQ_ADD_LCANCEL`
-pub fn real_eq_add_lcancel() -> @kernel.Thm {
-  thm_store.get("REAL_EQ_ADD_LCANCEL")
-}
-
-///|
 /// REAL_EQ_ADD_RCANCEL
 fn step_6() -> Unit raise {
   let t21 = @meson.meson_tac(
-    @list.List([@realax.real_add_sym(), real_eq_add_lcancel()]),
+    @list.List([@realax.thm("REAL_ADD_SYM"), thm_store.get("REAL_EQ_ADD_LCANCEL")]),
   )
   thm_store.set("REAL_EQ_ADD_RCANCEL",
     @tactics.prove(
@@ -308,19 +296,13 @@ fn step_6() -> Unit raise {
 }
 
 ///|
-/// `REAL_EQ_ADD_RCANCEL`
-pub fn real_eq_add_rcancel() -> @kernel.Thm {
-  thm_store.get("REAL_EQ_ADD_RCANCEL")
-}
-
-///|
 /// REAL_MUL_RZERO
 fn step_7() -> Unit raise {
   let t22 = @meson.meson_tac(
     @list.List([
-      real_eq_add_rcancel(),
-      @realax.real_add_ldistrib(),
-      @realax.real_add_lid(),
+      thm_store.get("REAL_EQ_ADD_RCANCEL"),
+      @realax.thm("REAL_ADD_LDISTRIB"),
+      @realax.thm("REAL_ADD_LID"),
     ]),
   )
   thm_store.set("REAL_MUL_RZERO",
@@ -329,16 +311,10 @@ fn step_7() -> Unit raise {
 }
 
 ///|
-/// `REAL_MUL_RZERO`
-pub fn real_mul_rzero() -> @kernel.Thm {
-  thm_store.get("REAL_MUL_RZERO")
-}
-
-///|
 /// REAL_MUL_LZERO
 fn step_8() -> Unit raise {
   let t23 = @meson.meson_tac(
-    @list.List([@realax.real_mul_sym(), real_mul_rzero()]),
+    @list.List([@realax.thm("REAL_MUL_SYM"), thm_store.get("REAL_MUL_RZERO")]),
   )
   thm_store.set("REAL_MUL_LZERO",
     @tactics.prove(@term_syntax.parse_term("∀ x : Real, real_of_num(0) * x == real_of_num(0)"), t23),
@@ -346,29 +322,17 @@ fn step_8() -> Unit raise {
 }
 
 ///|
-/// `REAL_MUL_LZERO`
-pub fn real_mul_lzero() -> @kernel.Thm {
-  thm_store.get("REAL_MUL_LZERO")
-}
-
-///|
 /// REAL_NEG_NEG
 fn step_9() -> Unit raise {
   let t24 = @meson.meson_tac(
     @list.List([
-      real_eq_add_rcancel(),
-      @realax.real_add_linv(),
-      @realax.real_add_sym(),
-      @realax.real_add_linv(),
+      thm_store.get("REAL_EQ_ADD_RCANCEL"),
+      @realax.thm("REAL_ADD_LINV"),
+      @realax.thm("REAL_ADD_SYM"),
+      @realax.thm("REAL_ADD_LINV"),
     ]),
   )
   thm_store.set("REAL_NEG_NEG", @tactics.prove(@term_syntax.parse_term("∀ x : Real, --x == x"), t24))
-}
-
-///|
-/// `REAL_NEG_NEG`
-pub fn real_neg_neg() -> @kernel.Thm {
-  thm_store.get("REAL_NEG_NEG")
 }
 
 ///|
@@ -376,10 +340,10 @@ pub fn real_neg_neg() -> @kernel.Thm {
 fn step_10() -> Unit raise {
   let t25 = @meson.meson_tac(
     @list.List([
-      real_eq_add_rcancel(),
-      @realax.real_add_ldistrib(),
-      @realax.real_add_linv(),
-      real_mul_rzero(),
+      thm_store.get("REAL_EQ_ADD_RCANCEL"),
+      @realax.thm("REAL_ADD_LDISTRIB"),
+      @realax.thm("REAL_ADD_LINV"),
+      thm_store.get("REAL_MUL_RZERO"),
     ]),
   )
   thm_store.set("REAL_MUL_RNEG",
@@ -388,16 +352,10 @@ fn step_10() -> Unit raise {
 }
 
 ///|
-/// `REAL_MUL_RNEG`
-pub fn real_mul_rneg() -> @kernel.Thm {
-  thm_store.get("REAL_MUL_RNEG")
-}
-
-///|
 /// REAL_MUL_LNEG
 fn step_11() -> Unit raise {
   let t26 = @meson.meson_tac(
-    @list.List([@realax.real_mul_sym(), real_mul_rneg()]),
+    @list.List([@realax.thm("REAL_MUL_SYM"), thm_store.get("REAL_MUL_RNEG")]),
   )
   thm_store.set("REAL_MUL_LNEG",
     @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, -x * y == -(x * y)"), t26),
@@ -405,25 +363,19 @@ fn step_11() -> Unit raise {
 }
 
 ///|
-/// `REAL_MUL_LNEG`
-pub fn real_mul_lneg() -> @kernel.Thm {
-  thm_store.get("REAL_MUL_LNEG")
-}
-
-///|
 /// REAL_NEG_ADD
 fn step_12() -> Unit raise {
   let t32 = @simp.rewrite_tac(
-    @list.List([@realax.real_add_linv(), @realax.real_add_lid()]),
+    @list.List([@realax.thm("REAL_ADD_LINV"), @realax.thm("REAL_ADD_LID")]),
   )
   let t30 = @term_syntax.parse_term("(a : Real) + (b : Real) + ((c : Real) + (d : Real)) == a + c + (b + d)")
   let t31 = @simp.once_rewrite_tac(
-    @list.List([@theorems.ac(real_add_ac())(t30)]),
+    @list.List([@theorems.ac(thm_store.get("REAL_ADD_AC"))(t30)]),
   )
-  let t29 = @simp.rewrite_tac(@list.List([@realax.real_add_linv()]))
+  let t29 = @simp.rewrite_tac(@list.List([@realax.thm("REAL_ADD_LINV")]))
   let t28 = @tactics.exists_tac(@term_syntax.parse_term("(x : Real) + (y : Real)"))
   let t27 = @tactics.match_mp_tac(
-    @bool.gen_all(@bool.eq_imp_rule(@bool.spec_all(real_eq_add_rcancel())).0),
+    @bool.gen_all(@bool.eq_imp_rule(@bool.spec_all(thm_store.get("REAL_EQ_ADD_RCANCEL"))).0),
   )
   let t33 = @tactics.then_tac(
     @tactics.then_tac(
@@ -444,39 +396,21 @@ fn step_12() -> Unit raise {
 }
 
 ///|
-/// `REAL_NEG_ADD`
-pub fn real_neg_add() -> @kernel.Thm {
-  thm_store.get("REAL_NEG_ADD")
-}
-
-///|
 /// REAL_ADD_RID
 fn step_13() -> Unit raise {
   let t34 = @meson.meson_tac(
-    @list.List([@realax.real_add_sym(), @realax.real_add_lid()]),
+    @list.List([@realax.thm("REAL_ADD_SYM"), @realax.thm("REAL_ADD_LID")]),
   )
   thm_store.set("REAL_ADD_RID", @tactics.prove(@term_syntax.parse_term("∀ x : Real, x + real_of_num(0) == x"), t34))
-}
-
-///|
-/// `REAL_ADD_RID`
-pub fn real_add_rid() -> @kernel.Thm {
-  thm_store.get("REAL_ADD_RID")
 }
 
 ///|
 /// REAL_NEG_0
 fn step_14() -> Unit raise {
   let t35 = @meson.meson_tac(
-    @list.List([@realax.real_add_linv(), real_add_rid()]),
+    @list.List([@realax.thm("REAL_ADD_LINV"), thm_store.get("REAL_ADD_RID")]),
   )
   thm_store.set("REAL_NEG_0", @tactics.prove(@term_syntax.parse_term("-real_of_num(0) == real_of_num(0)"), t35))
-}
-
-///|
-/// `REAL_NEG_0`
-pub fn real_neg_0() -> @kernel.Thm {
-  thm_store.get("REAL_NEG_0")
 }
 
 ///|
@@ -484,11 +418,11 @@ pub fn real_neg_0() -> @kernel.Thm {
 fn step_15() -> Unit raise {
   let t55 = @simp.rewrite_tac(
     @list.List([
-      @realax.real_add_linv(),
-      @realax.real_add_assoc(),
-      @realax.real_add_lid(),
-      @simp.once_rewrite_rule(@list.List([@realax.real_add_sym()]))(
-        @realax.real_add_lid(),
+      @realax.thm("REAL_ADD_LINV"),
+      @realax.thm("REAL_ADD_ASSOC"),
+      @realax.thm("REAL_ADD_LID"),
+      @simp.once_rewrite_rule(@list.List([@realax.thm("REAL_ADD_SYM")]))(
+        @realax.thm("REAL_ADD_LID"),
       ),
     ]),
   )
@@ -566,8 +500,8 @@ fn step_15() -> Unit raise {
   )
   let t48 = @simp.rewrite_tac(
     @list.List([
-      @simp.once_rewrite_rule(@list.List([@realax.real_add_sym()]))(
-        @realax.real_add_linv(),
+      @simp.once_rewrite_rule(@list.List([@realax.thm("REAL_ADD_SYM")]))(
+        @realax.thm("REAL_ADD_LINV"),
       ),
     ]),
   )
@@ -646,7 +580,7 @@ fn step_15() -> Unit raise {
     ),
     t56,
   ])
-  let t39 = @drule.match_mp(@realax.real_le_ladd_imp())
+  let t39 = @drule.match_mp(@realax.thm("REAL_LE_LADD_IMP"))
   let t41 = @tactics.disch_then(fn(
     x40 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -728,16 +662,10 @@ fn step_15() -> Unit raise {
 }
 
 ///|
-/// `REAL_LE_LNEG`
-pub fn real_le_lneg() -> @kernel.Thm {
-  thm_store.get("REAL_LE_LNEG")
-}
-
-///|
 /// REAL_LE_NEG2
 fn step_16() -> Unit raise {
-  let t68 = @tactics.match_accept_tac(@realax.real_add_sym())
-  let t67 = @simp.rewrite_tac(@list.List([real_le_lneg()]))
+  let t68 = @tactics.match_accept_tac(@realax.thm("REAL_ADD_SYM"))
+  let t67 = @simp.rewrite_tac(@list.List([thm_store.get("REAL_LE_LNEG")]))
   let t66 = @simp.gen_rewrite_tac(
     fn(
       x65 : (@kernel.Term) -> @kernel.Thm raise,
@@ -756,7 +684,7 @@ fn step_16() -> Unit raise {
         })(x65),
       )
     },
-    @list.List([@equal.gsym(real_neg_neg())]),
+    @list.List([@equal.gsym(thm_store.get("REAL_NEG_NEG"))]),
   )
   let t69 = @tactics.then_tac(
     @tactics.then_tac(
@@ -774,18 +702,12 @@ fn step_16() -> Unit raise {
 }
 
 ///|
-/// `REAL_LE_NEG2`
-pub fn real_le_neg2() -> @kernel.Thm {
-  thm_store.get("REAL_LE_NEG2")
-}
-
-///|
 /// REAL_LE_RNEG
 fn step_17() -> Unit raise {
-  let t85 = @tactics.match_accept_tac(@realax.real_add_sym())
-  let t84 = @simp.rewrite_tac(@list.List([real_neg_add(), real_neg_neg()]))
+  let t85 = @tactics.match_accept_tac(@realax.thm("REAL_ADD_SYM"))
+  let t84 = @simp.rewrite_tac(@list.List([thm_store.get("REAL_NEG_ADD"), thm_store.get("REAL_NEG_NEG")]))
   let t83 = @simp.rewrite_tac(
-    @list.List([@equal.gsym(@realax.real_add_linv())]),
+    @list.List([@equal.gsym(@realax.thm("REAL_ADD_LINV"))]),
   )
   let t82 = @simp.gen_rewrite_tac(
     fn(
@@ -794,10 +716,10 @@ fn step_17() -> Unit raise {
       let s80 = @equal.rand_conv(x79)
       fn(x81 : @kernel.Term) -> @kernel.Thm raise { s80(x81) }
     },
-    @list.List([@equal.gsym(real_le_neg2())]),
+    @list.List([@equal.gsym(thm_store.get("REAL_LE_NEG2"))]),
   )
   let t78 = @simp.rewrite_tac(
-    @list.List([real_le_lneg(), @equal.gsym(real_neg_add())]),
+    @list.List([thm_store.get("REAL_LE_LNEG"), @equal.gsym(thm_store.get("REAL_NEG_ADD"))]),
   )
   let t77 = @simp.gen_rewrite_tac(
     fn(
@@ -817,7 +739,7 @@ fn step_17() -> Unit raise {
         })(x76),
       )
     },
-    @list.List([@equal.gsym(real_neg_neg())]),
+    @list.List([@equal.gsym(thm_store.get("REAL_NEG_NEG"))]),
   )
   let t86 = @tactics.then_tac(
     @tactics.then_tac(
@@ -847,16 +769,10 @@ fn step_17() -> Unit raise {
 }
 
 ///|
-/// `REAL_LE_RNEG`
-pub fn real_le_rneg() -> @kernel.Thm {
-  thm_store.get("REAL_LE_RNEG")
-}
-
-///|
 /// REAL_OF_NUM_POW
 fn step_18() -> Unit raise {
   let t87 = @simp.asm_rewrite_tac(
-    @list.List([@realax.real_pow(), @arith.exp(), @realax.real_of_num_mul()]),
+    @list.List([@realax.thm("real_pow"), @arith.thm("EXP"), @realax.thm("REAL_OF_NUM_MUL")]),
   )
   let t88 = @tactics.then_tac(
     @tactics.then_tac(@tactics.gen_tac, @nums.induct_tac),
@@ -868,20 +784,14 @@ fn step_18() -> Unit raise {
 }
 
 ///|
-/// `REAL_OF_NUM_POW`
-pub fn real_of_num_pow() -> @kernel.Thm {
-  thm_store.get("REAL_OF_NUM_POW")
-}
-
-///|
 /// REAL_POW_NEG
 fn step_19() -> Unit raise {
   let t91 = @simp.asm_rewrite_tac(
-    @list.List([real_mul_rneg(), real_mul_lneg(), real_neg_neg()]),
+    @list.List([thm_store.get("REAL_MUL_RNEG"), thm_store.get("REAL_MUL_LNEG"), thm_store.get("REAL_NEG_NEG")]),
   )
   let t90 = @class.asm_cases_tac(@term_syntax.parse_term("EVEN((n : Num))"))
   let t89 = @simp.asm_rewrite_tac(
-    @list.List([@realax.real_pow(), @arith.even()]),
+    @list.List([@realax.thm("real_pow"), @arith.thm("EVEN")]),
   )
   let t92 = @tactics.then_tac(
     @tactics.then_tac(
@@ -902,16 +812,10 @@ fn step_19() -> Unit raise {
 }
 
 ///|
-/// `REAL_POW_NEG`
-pub fn real_pow_neg() -> @kernel.Thm {
-  thm_store.get("REAL_POW_NEG")
-}
-
-///|
 /// REAL_ABS_NUM
 fn step_20() -> Unit raise {
   let t93 = @simp.rewrite_tac(
-    @list.List([@realax.real_abs(), @realax.real_of_num_le(), @arith.le_0()]),
+    @list.List([@realax.thm("real_abs"), @realax.thm("REAL_OF_NUM_LE"), @arith.thm("LE_0")]),
   )
   thm_store.set("REAL_ABS_NUM",
     @tactics.prove(@term_syntax.parse_term("∀ n : Num, abs(real_of_num(n)) == real_of_num(n)"), t93),
@@ -919,28 +823,22 @@ fn step_20() -> Unit raise {
 }
 
 ///|
-/// `REAL_ABS_NUM`
-pub fn real_abs_num() -> @kernel.Thm {
-  thm_store.get("REAL_ABS_NUM")
-}
-
-///|
 /// REAL_ABS_NEG
 fn step_21() -> Unit raise {
   let t94 = @meson.meson_tac(
     @list.List([
-      @realax.real_le_total(),
-      @realax.real_le_antisym(),
-      real_neg_0(),
+      @realax.thm("REAL_LE_TOTAL"),
+      @realax.thm("REAL_LE_ANTISYM"),
+      thm_store.get("REAL_NEG_0"),
     ]),
   )
   let t95 = @tactics.then_tac(
     @simp.rewrite_tac(
       @list.List([
-        @realax.real_abs(),
-        real_le_rneg(),
-        real_neg_neg(),
-        @realax.real_add_lid(),
+        @realax.thm("real_abs"),
+        thm_store.get("REAL_LE_RNEG"),
+        thm_store.get("REAL_NEG_NEG"),
+        @realax.thm("REAL_ADD_LID"),
       ]),
     ),
     t94,
@@ -948,12 +846,6 @@ fn step_21() -> Unit raise {
   thm_store.set("REAL_ABS_NEG",
     @tactics.prove(@term_syntax.parse_term("∀ x : Real, abs(-x) == abs(x)"), t95),
   )
-}
-
-///|
-/// `REAL_ABS_NEG`
-pub fn real_abs_neg() -> @kernel.Thm {
-  thm_store.get("REAL_ABS_NEG")
 }
 
 ///|
@@ -1042,18 +934,18 @@ fn step_22() -> Unit raise {
     @equal.rand_conv(num2_eq_conv),
     t99,
   )
-  let t103 = @simp.rewrite_tac(@list.List([@arith.le(), @arith.add_eq_0()]))
+  let t103 = @simp.rewrite_tac(@list.List([@arith.thm("LE"), @arith.thm("ADD_EQ_0")]))
   let t102 = @simp.rewrite_tac(
     @list.List([
-      @realax.real_of_num_add(),
-      @realax.real_of_num_le(),
-      @arith.le_0(),
+      @realax.thm("REAL_OF_NUM_ADD"),
+      @realax.thm("REAL_OF_NUM_LE"),
+      @arith.thm("LE_0"),
     ]),
   )
-  let t101 = @simp.rewrite_tac(@list.List([real_le_lneg(), real_le_rneg()]))
+  let t101 = @simp.rewrite_tac(@list.List([thm_store.get("REAL_LE_LNEG"), thm_store.get("REAL_LE_RNEG")]))
   let t104 = @tactics.then_tac(
     @tactics.then_tac(
-      @tactics.then_tac(@simp.rewrite_tac(@list.List([real_le_neg2()])), t101),
+      @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("REAL_LE_NEG2")])), t101),
       t102,
     ),
     t103,
@@ -1145,8 +1037,8 @@ fn step_22() -> Unit raise {
             pth_le2a,
             pth_le2b,
             pth_le3,
-            @equal.gsym(@arith.not_le()),
-            @realax.real_lt(),
+            @equal.gsym(@arith.thm("NOT_LE")),
+            @realax.thm("real_lt"),
           ]),
         ),
         t112,
@@ -1235,7 +1127,7 @@ fn step_22() -> Unit raise {
                 pth_le2a,
                 pth_le2b,
                 pth_le3,
-                @realax.real_ge(),
+                @realax.thm("real_ge"),
               ]),
             ),
             t121,
@@ -1326,7 +1218,7 @@ fn step_22() -> Unit raise {
                     pth_lt2a,
                     pth_lt2b,
                     pth_lt3,
-                    @realax.real_gt(),
+                    @realax.thm("real_gt"),
                   ]),
                 ),
                 t130,
@@ -1416,16 +1308,16 @@ fn step_22() -> Unit raise {
                       pth_le2a,
                       pth_le2b,
                       pth_le3,
-                      @arith.le(),
-                      @arith.le_0(),
+                      @arith.thm("LE"),
+                      @arith.thm("LE_0"),
                     ]),
                   )
-                  let t139 = @equal.gsym(@arith.le_antisym())
+                  let t139 = @equal.gsym(@arith.thm("LE_ANTISYM"))
                   let t142 = @tactics.then_tac(
                     @tactics.then_tac(
                       @simp.rewrite_tac(
                         @list.List([
-                          @equal.gsym(@realax.real_le_antisym()),
+                          @equal.gsym(@realax.thm("REAL_LE_ANTISYM")),
                           t139,
                         ]),
                       ),
@@ -1531,7 +1423,7 @@ fn step_22() -> Unit raise {
 ///|
 /// REAL_INT_NEG_CONV
 fn step_23() -> Unit raise {
-  let t147 = @simp.rewrite_tac(@list.List([real_neg_neg(), real_neg_0()]))
+  let t147 = @simp.rewrite_tac(@list.List([thm_store.get("REAL_NEG_NEG"), thm_store.get("REAL_NEG_0")]))
   let pth = @tactics.prove(
     @term_syntax.parse_term("-real_of_num(0) == real_of_num(0) && --real_of_num((x : Num)) == real_of_num(x)"),
     t147,
@@ -1562,15 +1454,15 @@ pub fn real_int_neg_conv(x : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// REAL_INT_MUL_CONV
 fn step_24() -> Unit raise {
-  let t149 = @simp.rewrite_tac(@list.List([real_mul_lzero(), real_mul_rzero()]))
+  let t149 = @simp.rewrite_tac(@list.List([thm_store.get("REAL_MUL_LZERO"), thm_store.get("REAL_MUL_RZERO")]))
   let pth0 = @tactics.prove(
     @term_syntax.parse_term("real_of_num(0) * real_of_num((x : Num)) == real_of_num(0) && real_of_num(0) * -real_of_num(x) == real_of_num(0) && real_of_num(x) * real_of_num(0) == real_of_num(0) && -real_of_num(x) * real_of_num(0) == real_of_num(0)"),
     t149,
   )
-  let t151 = @simp.rewrite_tac(@list.List([@realax.real_of_num_mul()]))
+  let t151 = @simp.rewrite_tac(@list.List([@realax.thm("REAL_OF_NUM_MUL")]))
   let t152 = @tactics.then_tac(
     @simp.rewrite_tac(
-      @list.List([real_mul_lneg(), real_mul_rneg(), real_neg_neg()]),
+      @list.List([thm_store.get("REAL_MUL_LNEG"), thm_store.get("REAL_MUL_RNEG"), thm_store.get("REAL_NEG_NEG")]),
     ),
     t151,
   )
@@ -1672,31 +1564,31 @@ fn step_25() -> Unit raise {
   let m_tm = @term_syntax.parse_term("(m : Num)")
   let n_tm = @term_syntax.parse_term("(n : Num)")
   let t163 = @simp.rewrite_tac(
-    @list.List([@realax.real_add_linv(), real_add_rinv()]),
+    @list.List([@realax.thm("REAL_ADD_LINV"), thm_store.get("REAL_ADD_RINV")]),
   )
   let pth0 = @tactics.prove(
     @term_syntax.parse_term("-real_of_num((m : Num)) + real_of_num(m) == real_of_num(0) && real_of_num(m) + -real_of_num(m) == real_of_num(0)"),
     t163,
   )
   let t169 = @simp.rewrite_tac(
-    @list.List([real_add_rinv(), @realax.real_add_lid()]),
+    @list.List([thm_store.get("REAL_ADD_RINV"), @realax.thm("REAL_ADD_LID")]),
   )
   let t168 = @simp.rewrite_tac(
     @list.List([
-      @realax.real_add_assoc(),
-      @realax.real_add_linv(),
-      @realax.real_add_lid(),
+      @realax.thm("REAL_ADD_ASSOC"),
+      @realax.thm("REAL_ADD_LINV"),
+      @realax.thm("REAL_ADD_LID"),
     ]),
   )
-  let t167 = @simp.once_rewrite_tac(@list.List([@realax.real_add_sym()]))
+  let t167 = @simp.once_rewrite_tac(@list.List([@realax.thm("REAL_ADD_SYM")]))
   let t166 = @simp.rewrite_tac(
-    @list.List([real_add_rinv(), @realax.real_add_lid()]),
+    @list.List([thm_store.get("REAL_ADD_RINV"), @realax.thm("REAL_ADD_LID")]),
   )
   let t165 = @simp.rewrite_tac(
     @list.List([
-      @realax.real_add_assoc(),
-      @realax.real_add_linv(),
-      @realax.real_add_lid(),
+      @realax.thm("REAL_ADD_ASSOC"),
+      @realax.thm("REAL_ADD_LINV"),
+      @realax.thm("REAL_ADD_LID"),
     ]),
   )
   let t170 = @tactics.then_tac(
@@ -1706,8 +1598,8 @@ fn step_25() -> Unit raise {
           @tactics.then_tac(
             @simp.rewrite_tac(
               @list.List([
-                @equal.gsym(@realax.real_of_num_add()),
-                real_neg_add(),
+                @equal.gsym(@realax.thm("REAL_OF_NUM_ADD")),
+                thm_store.get("REAL_NEG_ADD"),
               ]),
             ),
             t165,
@@ -1925,7 +1817,7 @@ fn step_26() -> Unit raise {
           ) -> ((@kernel.Term) -> @kernel.Thm raise) {
             x178
           },
-          @list.List([@realax.real_sub()]),
+          @list.List([@realax.thm("real_sub")]),
         ),
         t179,
       ),
@@ -1948,7 +1840,7 @@ pub fn real_int_sub_conv(x : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// REAL_INT_POW_CONV
 fn step_27() -> Unit raise {
-  let t181 = @simp.rewrite_tac(@list.List([real_of_num_pow(), real_pow_neg()]))
+  let t181 = @simp.rewrite_tac(@list.List([thm_store.get("REAL_OF_NUM_POW"), thm_store.get("REAL_POW_NEG")]))
   let t182 = (
     @term_syntax.parse_term("pow(real_of_num((x : Num)), (n : Num)) == real_of_num(EXP(x, n)) && pow(-real_of_num(x), n) == (if EVEN(n) { real_of_num(EXP(x, n)) } else { -real_of_num(EXP(x, n)) })"),
     t181,
@@ -2055,7 +1947,7 @@ pub fn real_int_pow_conv(x : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// REAL_INT_ABS_CONV
 fn step_28() -> Unit raise {
-  let t192 = @simp.rewrite_tac(@list.List([real_abs_neg(), real_abs_num()]))
+  let t192 = @simp.rewrite_tac(@list.List([thm_store.get("REAL_ABS_NEG"), thm_store.get("REAL_ABS_NUM")]))
   let pth = @tactics.prove(
     @term_syntax.parse_term("abs(-real_of_num((x : Num))) == real_of_num(x) && abs(real_of_num(x)) == real_of_num(x)"),
     t192,

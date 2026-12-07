@@ -4,15 +4,15 @@
 let thm_store : @theory.Store = @theory.store("Formal_ineqs/list/more_list")
 
 ///|
-/// REVERSE_TABLE
-fn step_1() -> Unit raise {
-  thm_store.set("REVERSE_TABLE", @define.define_(@term_syntax.parse_term("(REVERSE_TABLE : ((Num) -> A, Num) -> List[A])((f : (Num) -> A), 0) == NIL && REVERSE_TABLE(f, SUC((i : Num))) == CONS(f(i), REVERSE_TABLE(f, i))")))
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
 }
 
 ///|
-/// `More_list.REVERSE_TABLE`
-pub fn reverse_table() -> @kernel.Thm {
-  thm_store.get("REVERSE_TABLE")
+/// REVERSE_TABLE
+fn step_1() -> Unit raise {
+  thm_store.set("REVERSE_TABLE", @define.define_(@term_syntax.parse_term("(REVERSE_TABLE : ((Num) -> A, Num) -> List[A])((f : (Num) -> A), 0) == NIL && REVERSE_TABLE(f, SUC((i : Num))) == CONS(f(i), REVERSE_TABLE(f, i))")))
 }
 
 ///|
@@ -22,70 +22,40 @@ fn step_2() -> Unit raise {
 }
 
 ///|
-/// `More_list.TABLE`
-pub fn table() -> @kernel.Thm {
-  thm_store.get("TABLE")
-}
-
-///|
 /// l_seq
 fn step_3() -> Unit raise {
   thm_store.set("l_seq", @pair.new_definition(@term_syntax.parse_term("(l_seq : (Num, Num) -> List[Num])((n : Num), (m : Num)) == TABLE((i : Num) => n + i, m + 1 - n)")))
 }
 
 ///|
-/// `More_list.l_seq`
-pub fn l_seq() -> @kernel.Thm {
-  thm_store.get("l_seq")
-}
-
-///|
 /// LENGTH_REVERSE_TABLE
 fn step_4() -> Unit raise {
-  let t1 = @simp.asm_rewrite_tac(@list.List([reverse_table(), @lists.length()]))
+  let t1 = @simp.asm_rewrite_tac(@list.List([thm_store.get("REVERSE_TABLE"), @lists.thm("LENGTH")]))
   let t2 = @tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @nums.induct_tac), t1)
   thm_store.set("LENGTH_REVERSE_TABLE", @tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> A, ∀ n : Num, LENGTH(REVERSE_TABLE(f, n)) == n"), t2))
 }
 
 ///|
-/// `More_list.LENGTH_REVERSE_TABLE`
-pub fn length_reverse_table() -> @kernel.Thm {
-  thm_store.get("LENGTH_REVERSE_TABLE")
-}
-
-///|
 /// LENGTH_REVERSE
 fn step_5() -> Unit raise {
-  let t5 = @simp.asm_rewrite_tac(@list.List([@lists.length_append(), @lists.length()]))
+  let t5 = @simp.asm_rewrite_tac(@list.List([@lists.thm("LENGTH_APPEND"), @lists.thm("LENGTH")]))
   let t4 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t3 = @simp.rewrite_tac(@list.List([@lists.reverse()]))
-  let t6 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@ind_types.list_induct()), t3), t4), t5), @int.arith_tac)
+  let t3 = @simp.rewrite_tac(@list.List([@lists.thm("REVERSE")]))
+  let t6 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@ind_types.thm("list_INDUCT")), t3), t4), t5), @int.arith_tac)
   thm_store.set("LENGTH_REVERSE", @tactics.prove(@term_syntax.parse_term("∀ l : List[A], LENGTH(REVERSE(l)) == LENGTH(l)"), t6))
-}
-
-///|
-/// `More_list.LENGTH_REVERSE`
-pub fn length_reverse() -> @kernel.Thm {
-  thm_store.get("LENGTH_REVERSE")
 }
 
 ///|
 /// LENGTH_TABLE
 fn step_6() -> Unit raise {
-  let t7 = @simp.rewrite_tac(@list.List([table(), length_reverse(), length_reverse_table()]))
+  let t7 = @simp.rewrite_tac(@list.List([thm_store.get("TABLE"), thm_store.get("LENGTH_REVERSE"), thm_store.get("LENGTH_REVERSE_TABLE")]))
   thm_store.set("LENGTH_TABLE", @tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> A, ∀ n : Num, LENGTH(TABLE(f, n)) == n"), t7))
-}
-
-///|
-/// `More_list.LENGTH_TABLE`
-pub fn length_table() -> @kernel.Thm {
-  thm_store.get("LENGTH_TABLE")
 }
 
 ///|
 /// EL_TABLE
 fn step_7() -> Unit raise {
-  let t25 = @simp.rewrite_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("(n : Num) - n == 0")), @lists.el(), @lists.hd()]))
+  let t25 = @simp.rewrite_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("(n : Num) - n == 0")), @lists.thm("EL"), @lists.thm("HD")]))
   let t23 = @tactics.pop_assum(fn(x20 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s21 = @tactics.mp_tac(x20)
     fn(x22 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
@@ -104,8 +74,8 @@ fn step_7() -> Unit raise {
   })
   let t12 = @simp.asm_rewrite_tac(@list.List([]))
   let t13 = @list.List([@tactics.then_tac(@tactics.first_x_assum(@tactics.match_mp_tac), t12), @tactics.all_tac])
-  let t11 = @simp.rewrite_tac(@list.List([@equal.gsym(table()), length_table()]))
-  let t10 = @simp.rewrite_tac(@list.List([table(), reverse_table(), @lists.reverse(), @lists.el_append()]))
+  let t11 = @simp.rewrite_tac(@list.List([@equal.gsym(thm_store.get("TABLE")), thm_store.get("LENGTH_TABLE")]))
+  let t10 = @simp.rewrite_tac(@list.List([thm_store.get("TABLE"), thm_store.get("REVERSE_TABLE"), @lists.thm("REVERSE"), @lists.thm("EL_APPEND")]))
   let t8 = @term_syntax.parse_term("(n : Num)")
   let t9 = @tactics.spec_tac(@term_syntax.parse_term("(n : Num)"), t8)
   let t26 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t9), @nums.induct_tac), @list.List([@int.arith_tac, @tactics.all_tac])), t10), t11), @tactics.disch_tac), @class.cond_cases_tac), t13), t16), t24), t25)
@@ -113,42 +83,24 @@ fn step_7() -> Unit raise {
 }
 
 ///|
-/// `More_list.EL_TABLE`
-pub fn el_table() -> @kernel.Thm {
-  thm_store.get("EL_TABLE")
-}
-
-///|
 /// TABLE_0
 fn step_8() -> Unit raise {
-  let t27 = @simp.rewrite_tac(@list.List([table(), reverse_table(), @lists.reverse()]))
+  let t27 = @simp.rewrite_tac(@list.List([thm_store.get("TABLE"), thm_store.get("REVERSE_TABLE"), @lists.thm("REVERSE")]))
   thm_store.set("TABLE_0", @tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> A, TABLE(f, 0) == NIL"), t27))
-}
-
-///|
-/// `More_list.TABLE_0`
-pub fn table_0() -> @kernel.Thm {
-  thm_store.get("TABLE_0")
 }
 
 ///|
 /// TABLE_SUC
 fn step_9() -> Unit raise {
-  let t28 = @simp.rewrite_tac(@list.List([table(), reverse_table(), @lists.reverse()]))
+  let t28 = @simp.rewrite_tac(@list.List([thm_store.get("TABLE"), thm_store.get("REVERSE_TABLE"), @lists.thm("REVERSE")]))
   let t29 = @tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @nums.induct_tac), t28)
   thm_store.set("TABLE_SUC", @tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> A, ∀ n : Num, TABLE(f, SUC(n)) == APPEND(TABLE(f, n), [f(n)])"), t29))
 }
 
 ///|
-/// `More_list.TABLE_SUC`
-pub fn table_suc() -> @kernel.Thm {
-  thm_store.get("TABLE_SUC")
-}
-
-///|
 /// LIST_EL_EQ
 fn step_10() -> Unit raise {
-  let t73 = @simp.asm_simp_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("0 < SUC((a : Num))")), @lists.el(), @lists.hd()]))
+  let t73 = @simp.asm_simp_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("0 < SUC((a : Num))")), @lists.thm("EL"), @lists.thm("HD")]))
   let t69 = @term_syntax.parse_term("0")
   let t72 = @tactics.first_x_assum(fn(x71 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     (fn(x66 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
@@ -158,7 +110,7 @@ fn step_10() -> Unit raise {
       }
     })(((x70 : @kernel.Thm) => @bool.spec(t69, x70))(x71))
   })
-  let t64 = @simp.asm_rewrite_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("(SUC((a : Num)) < SUC((b : Num))) == (a < b)")), @lists.el(), @lists.tl()]))
+  let t64 = @simp.asm_rewrite_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("(SUC((a : Num)) < SUC((b : Num))) == (a < b)")), @lists.thm("EL"), @lists.thm("TL")]))
   let t60 = @term_syntax.parse_term("SUC((j : Num))")
   let t63 = @tactics.first_x_assum(fn(x62 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     (fn(x57 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
@@ -185,7 +137,7 @@ fn step_10() -> Unit raise {
     let _ = x44
     @tactics.all_tac
   })
-  let t43 = @simp.simp_tac(@list.List([@lists.length_eq_nil(), @theorems.eq_sym_eq(), @lists.length(), @int.arith_rule(@term_syntax.parse_term("!(0 == SUC((a : Num)))"))]))
+  let t43 = @simp.simp_tac(@list.List([@lists.thm("LENGTH_EQ_NIL"), @theorems.thm("EQ_SYM_EQ"), @lists.thm("LENGTH"), @int.arith_rule(@term_syntax.parse_term("!(0 == SUC((a : Num)))"))]))
   let t41 = @term_syntax.parse_term("(ul : List[A])")
   let t42 = @tactics.spec_tac(@term_syntax.parse_term("(ul : List[A])"), t41)
   let t39 = @term_syntax.parse_term("(vl : List[A])")
@@ -208,66 +160,36 @@ fn step_10() -> Unit raise {
 }
 
 ///|
-/// `More_list.LIST_EL_EQ`
-pub fn list_el_eq() -> @kernel.Thm {
-  thm_store.get("LIST_EL_EQ")
-}
-
-///|
 /// LENGTH_L_SEQ
 fn step_11() -> Unit raise {
-  let t75 = @simp.rewrite_tac(@list.List([l_seq(), length_table()]))
+  let t75 = @simp.rewrite_tac(@list.List([thm_store.get("l_seq"), thm_store.get("LENGTH_TABLE")]))
   thm_store.set("LENGTH_L_SEQ", @tactics.prove(@term_syntax.parse_term("LENGTH(l_seq((n : Num), (m : Num))) == m + 1 - n"), t75))
-}
-
-///|
-/// `More_list.LENGTH_L_SEQ`
-pub fn length_l_seq() -> @kernel.Thm {
-  thm_store.get("LENGTH_L_SEQ")
 }
 
 ///|
 /// EL_L_SEQ
 fn step_12() -> Unit raise {
   let t78 = @simp.asm_rewrite_tac(@list.List([]))
-  let t77 = @tactics.match_mp_tac(el_table())
+  let t77 = @tactics.match_mp_tac(thm_store.get("EL_TABLE"))
   let t76 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t79 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([l_seq()])), t76), t77), t78)
+  let t79 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("l_seq")])), t76), t77), t78)
   thm_store.set("EL_L_SEQ", @tactics.prove(@term_syntax.parse_term("∀ i : Num, ∀ m : Num, ∀ n : Num, i < m + 1 - n → EL(i, l_seq(n, m)) == n + i"), t79))
-}
-
-///|
-/// `More_list.EL_L_SEQ`
-pub fn el_l_seq() -> @kernel.Thm {
-  thm_store.get("EL_L_SEQ")
 }
 
 ///|
 /// L_SEQ_NIL
 fn step_13() -> Unit raise {
-  let t80 = @simp.rewrite_tac(@list.List([@equal.gsym(@lists.length_eq_nil()), length_l_seq()]))
+  let t80 = @simp.rewrite_tac(@list.List([@equal.gsym(@lists.thm("LENGTH_EQ_NIL")), thm_store.get("LENGTH_L_SEQ")]))
   let t81 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac), t80), @int.arith_tac)
   thm_store.set("L_SEQ_NIL", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ m : Num, (l_seq(n, m) == NIL) == (m < n)"), t81))
 }
 
 ///|
-/// `More_list.L_SEQ_NIL`
-pub fn l_seq_nil() -> @kernel.Thm {
-  thm_store.get("L_SEQ_NIL")
-}
-
-///|
 /// L_SEQ_NN
 fn step_14() -> Unit raise {
-  let t82 = @simp.rewrite_tac(@list.List([@lists.append(), @arith.add_0()]))
-  let t83 = @tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([l_seq(), @int.arith_rule(@term_syntax.parse_term("(n : Num) + 1 - n == 1")), @arith.one(), table(), reverse_table(), @lists.reverse()]))), t82)
+  let t82 = @simp.rewrite_tac(@list.List([@lists.thm("APPEND"), @arith.thm("ADD_0")]))
+  let t83 = @tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([thm_store.get("l_seq"), @int.arith_rule(@term_syntax.parse_term("(n : Num) + 1 - n == 1")), @arith.thm("ONE"), thm_store.get("TABLE"), thm_store.get("REVERSE_TABLE"), @lists.thm("REVERSE")]))), t82)
   thm_store.set("L_SEQ_NN", @tactics.prove(@term_syntax.parse_term("∀ n : Num, l_seq(n, n) == [n]"), t83))
-}
-
-///|
-/// `More_list.L_SEQ_NN`
-pub fn l_seq_nn() -> @kernel.Thm {
-  thm_store.get("L_SEQ_NN")
 }
 
 ///|
@@ -279,43 +201,31 @@ fn step_15() -> Unit raise {
   })
   let t87 = @term_syntax.parse_term("(n : Num) + 1")
   let t88 = @term_syntax.parse_term("(m : Num)")
-  let t89 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(j : Num)"), t88, t87]), el_l_seq()))
-  let t86 = @simp.asm_rewrite_tac(@list.List([@lists.el(), @lists.tl()]))
-  let t93 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.disch_tac, @simp.asm_simp_tac(@list.List([el_l_seq()]))), t86), t89), @tactics.ants_tac), @list.List([@int.asm_arith_tac, @tactics.all_tac])), t92), @int.arith_tac)
-  let t85 = @simp.asm_rewrite_tac(@list.List([@lists.el(), @lists.hd()]))
-  let t94 = @list.List([@tactics.then_tac(@tactics.then_tac(@simp.asm_simp_tac(@list.List([el_l_seq()])), t85), @int.arith_tac), t93])
-  let t84 = @simp.rewrite_tac(@list.List([list_el_eq(), length_l_seq(), @lists.length()]))
+  let t89 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(j : Num)"), t88, t87]), thm_store.get("EL_L_SEQ")))
+  let t86 = @simp.asm_rewrite_tac(@list.List([@lists.thm("EL"), @lists.thm("TL")]))
+  let t93 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.disch_tac, @simp.asm_simp_tac(@list.List([thm_store.get("EL_L_SEQ")]))), t86), t89), @tactics.ants_tac), @list.List([@int.asm_arith_tac, @tactics.all_tac])), t92), @int.arith_tac)
+  let t85 = @simp.asm_rewrite_tac(@list.List([@lists.thm("EL"), @lists.thm("HD")]))
+  let t94 = @list.List([@tactics.then_tac(@tactics.then_tac(@simp.asm_simp_tac(@list.List([thm_store.get("EL_L_SEQ")])), t85), @int.arith_tac), t93])
+  let t84 = @simp.rewrite_tac(@list.List([thm_store.get("LIST_EL_EQ"), thm_store.get("LENGTH_L_SEQ"), @lists.thm("LENGTH")]))
   let t95 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t84), @tactics.conj_tac), @list.List([@int.asm_arith_tac, @tactics.all_tac])), @nums.induct_tac), t94)
   thm_store.set("L_SEQ_CONS", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ m : Num, n <= m → l_seq(n, m) == CONS(n, l_seq(n + 1, m))"), t95))
 }
 
 ///|
-/// `More_list.L_SEQ_CONS`
-pub fn l_seq_cons() -> @kernel.Thm {
-  thm_store.get("L_SEQ_CONS")
-}
-
-///|
 /// LENGTH_BUTLAST
 fn step_16() -> Unit raise {
-  let t103 = @simp.rewrite_tac(@list.List([@equal.gsym(@lists.length_eq_nil())]))
+  let t103 = @simp.rewrite_tac(@list.List([@equal.gsym(@lists.thm("LENGTH_EQ_NIL"))]))
   let t102 = @tactics.pop_assum(fn(x99 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s100 = @tactics.mp_tac(x99)
     fn(x101 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
       s100(x101)
     }
   })
-  let t98 = @simp.asm_rewrite_tac(@list.List([@lists.length(), @calc_num.arith()]))
+  let t98 = @simp.asm_rewrite_tac(@list.List([@lists.thm("LENGTH"), @calc_num.thm("ARITH")]))
   let t97 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t96 = @simp.rewrite_tac(@list.List([@lists.butlast(), @lists.length(), @calc_num.arith()]))
-  let t104 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@ind_types.list_induct()), t96), t97), @class.cond_cases_tac), t98), t102), t103), @int.arith_tac)
+  let t96 = @simp.rewrite_tac(@list.List([@lists.thm("BUTLAST"), @lists.thm("LENGTH"), @calc_num.thm("ARITH")]))
+  let t104 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@ind_types.thm("list_INDUCT")), t96), t97), @class.cond_cases_tac), t98), t102), t103), @int.arith_tac)
   thm_store.set("LENGTH_BUTLAST", @tactics.prove(@term_syntax.parse_term("∀ l : List[_], LENGTH(BUTLAST(l)) == LENGTH(l) - 1"), t104))
-}
-
-///|
-/// `More_list.LENGTH_BUTLAST`
-pub fn length_butlast() -> @kernel.Thm {
-  thm_store.get("LENGTH_BUTLAST")
 }
 
 ///|
@@ -332,19 +242,13 @@ fn step_17() -> Unit raise {
     })(((x115 : @kernel.Thm) => @bool.spec(t114, x115))(x116))
   })
   let t110 = @simp.asm_rewrite_tac(@list.List([]))
-  let t109 = @simp.rewrite_tac(@list.List([@lists.el_cons()]))
-  let t107 = @simp.asm_rewrite_tac(@list.List([@lists.length()]))
+  let t109 = @simp.rewrite_tac(@list.List([@lists.thm("EL_CONS")]))
+  let t107 = @simp.asm_rewrite_tac(@list.List([@lists.thm("LENGTH")]))
   let t108 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("(i : Num) < SUC(LENGTH((a1 : List[A]))) - 1")), t107), @int.arith_tac), @tactics.all_tac])
   let t106 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t105 = @simp.rewrite_tac(@list.List([@lists.butlast(), @lists.length()]))
-  let t119 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@ind_types.list_induct()), t105), t106), @class.cond_cases_tac), t108), t109), @class.cond_cases_tac), t110), t117), @tactics.ants_tac), @list.List([@int.asm_arith_tac, @tactics.all_tac])), t118)
+  let t105 = @simp.rewrite_tac(@list.List([@lists.thm("BUTLAST"), @lists.thm("LENGTH")]))
+  let t119 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@ind_types.thm("list_INDUCT")), t105), t106), @class.cond_cases_tac), t108), t109), @class.cond_cases_tac), t110), t117), @tactics.ants_tac), @list.List([@int.asm_arith_tac, @tactics.all_tac])), t118)
   thm_store.set("EL_BUTLAST", @tactics.prove(@term_syntax.parse_term("∀ l : List[A], ∀ i : Num, i < LENGTH(l) - 1 → EL(i, BUTLAST(l)) == EL(i, l)"), t119))
-}
-
-///|
-/// `More_list.EL_BUTLAST`
-pub fn el_butlast() -> @kernel.Thm {
-  thm_store.get("EL_BUTLAST")
 }
 
 ///|

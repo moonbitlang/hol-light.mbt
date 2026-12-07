@@ -22,7 +22,7 @@ test "Tutorial/Wellfounded_induction matches Tutorial/Wellfounded_induction.ml" 
   log.show_theory_trace("Tutorial/Wellfounded_induction")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("NSQRT_2", () => sthm(@Wellfounded_induction.nsqrt_2()))
+  log.attempt("NSQRT_2", () => sthm(@Wellfounded_induction.thm("NSQRT_2")))
   // END generated theorem list
   let tm = @term_syntax.parse_term
   log.attempt("types", () => {

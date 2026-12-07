@@ -23,10 +23,10 @@ test "100/combinations matches 100/combinations.ml" {
   log.capture_stdout()
   // BEGIN generated theorem list
   log.attempt("NUMBER_OF_COMBINATIONS", () => {
-    sthm(@combinations.number_of_combinations())
+    sthm(@combinations.thm("NUMBER_OF_COMBINATIONS"))
   })
   log.attempt("NUMBER_OF_COMBINATIONS_EXPLICIT", () => {
-    sthm(@combinations.number_of_combinations_explicit())
+    sthm(@combinations.thm("NUMBER_OF_COMBINATIONS_EXPLICIT"))
   })
   // END generated theorem list
   let tm = @term_syntax.parse_term

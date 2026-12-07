@@ -2740,7 +2740,7 @@ fn step_28() -> Unit raise {
     fn(x929 : @kernel.Term) -> @kernel.Thm raise {
       s928(x929)
     }
-  }, @list.List([@calc_rat.decimal()]))
+  }, @list.List([@calc_rat.thm("DECIMAL")]))
   let pure_ : (@kernel.Term) -> @kernel.Thm raise = @calc_rat.gen_real_arith(real_nonlinear_subst_prover)
   real_sos_c.set(fn(x930 : @kernel.Term) -> @kernel.Thm raise {
     let tm = x930
@@ -2764,7 +2764,7 @@ pub fn real_sos(x : @kernel.Term) -> @kernel.Thm raise {
 fn step_29() -> Unit raise {
   let inv_tm = @term_syntax.parse_term("inv")
   let t933 = @equal.depth_binop_conv(@term_syntax.parse_term("op_slash_bslash"), @canon.conds_celim_conv)
-  let t932 = @simp.pure_rewrite_conv(@list.List([@theorems.forall_simp(), @theorems.exists_simp(), @realax.real_div(), @real.real_inv_inv(), @real.real_inv_mul(), @equal.gsym(@real.real_pow_inv())]))
+  let t932 = @simp.pure_rewrite_conv(@list.List([@theorems.thm("FORALL_SIMP"), @theorems.thm("EXISTS_SIMP"), @realax.thm("real_div"), @real.thm("REAL_INV_INV"), @real.thm("REAL_INV_MUL"), @equal.gsym(@real.thm("REAL_POW_INV"))]))
   let prenex_conv : (@kernel.Term) -> @kernel.Thm raise = @equal.thenc(@equal.thenc(@equal.thenc(@equal.thenc(@equal.top_depth_conv(@equal.beta_conv), t932), @canon.nnfc_conv), t933), @canon.prenex_conv)
   let setup_conv : (@kernel.Term) -> @kernel.Thm raise = @equal.thenc(@equal.thenc(@canon.nnf_conv, @canon.weak_cnf_conv), @canon.conj_canon_conv)
   let core_rule : (@kernel.Term) -> @kernel.Thm raise = fn(x934 : @kernel.Term) -> @kernel.Thm raise {
@@ -2800,7 +2800,7 @@ fn step_29() -> Unit raise {
     let itms = @lib.setify(@lib.map(@kernel.rand, @basics.find_terms(is_freeinv, tm_1)))
     let hyps = @lib.map(fn(x941 : @kernel.Term) -> @kernel.Thm raise {
       let t_2 = x941
-      @bool.spec(t_2, @real.real_mul_rinv())
+      @bool.spec(t_2, @real.thm("REAL_MUL_RINV"))
     }, itms)
     let tm_p = @lib.itlist(fn(x942 : @kernel.Thm, x943 : @kernel.Term) -> @kernel.Term raise {
       let th = x942
@@ -2856,7 +2856,7 @@ pub fn real_sosfield(x : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// INT_SOS
 fn step_30() -> Unit raise {
-  let t957 = @simp.rewrite_tac(@list.List([@int.int_not_le(), @int.int_not_lt(), @int.int_not_eq(), @int.int_lt_discrete()]))
+  let t957 = @simp.rewrite_tac(@list.List([@int.thm("INT_NOT_LE"), @int.thm("INT_NOT_LT"), @int.thm("INT_NOT_EQ"), @int.thm("INT_LT_DISCRETE")]))
   let pth = @tactics.prove(@term_syntax.parse_term("!((x : Int) <= (y : Int)) == (y + int_of_num(1) <= x) && !(x < y) == (y <= x) && !(x == y) == (x + int_of_num(1) <= y || y + int_of_num(1) <= x) && (x < y) == (x + int_of_num(1) <= y)"), t957)
   let atom_conv : (@kernel.Term) -> @kernel.Thm raise = @simp.gen_rewrite_conv(fn(x958 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     x958
@@ -2866,7 +2866,7 @@ fn step_30() -> Unit raise {
     fn(x961 : @kernel.Term) -> @kernel.Thm raise {
       s960(x961)
     }
-  }, @list.List([@int.int_eq(), @int.int_le(), @int.int_lt(), @int.int_ge(), @int.int_gt(), @int.int_of_num_th(), @int.int_neg_th(), @int.int_add_th(), @int.int_mul_th(), @int.int_sub_th(), @int.int_pow_th(), @int.int_abs_th(), @int.int_max_th(), @int.int_min_th()]))
+  }, @list.List([@int.thm("int_eq"), @int.thm("int_le"), @int.thm("int_lt"), @int.thm("int_ge"), @int.thm("int_gt"), @int.thm("int_of_num_th"), @int.thm("int_neg_th"), @int.thm("int_add_th"), @int.thm("int_mul_th"), @int.thm("int_sub_th"), @int.thm("int_pow_th"), @int.thm("int_abs_th"), @int.thm("int_max_th"), @int.thm("int_min_th")]))
   let base_conv : (@kernel.Term) -> @kernel.Thm raise = @equal.thenc(@equal.try_conv(atom_conv), bub_conv)
   let nnf_norm_conv : (@kernel.Term) -> @kernel.Thm raise = @canon.gen_nnf_conv(false)((base_conv, fn(x962 : @kernel.Term) -> (@kernel.Thm, @kernel.Thm) raise {
     let t = x962
@@ -2878,13 +2878,13 @@ fn step_30() -> Unit raise {
     fn(x969 : @kernel.Term) -> @kernel.Thm raise {
       s968(x969)
     }
-  }, @list.List([@int.int_gt_v1(), @int.int_ge_v1()]))
+  }, @list.List([@int.thm("INT_GT"), @int.thm("INT_GE")]))
   let _ : (@kernel.Term) -> @kernel.Thm raise = @equal.thenc(@equal.thenc(@equal.thenc(@simp.gen_rewrite_conv(fn(x964 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     let s965 = @equal.depth_conv(x964)
     fn(x966 : @kernel.Term) -> @kernel.Thm raise {
       s965(x966)
     }
-  }, @list.List([@theorems.forall_simp(), @theorems.exists_simp()])), t970), @canon.conds_elim_conv), nnf_norm_conv)
+  }, @list.List([@theorems.thm("FORALL_SIMP"), @theorems.thm("EXISTS_SIMP")])), t970), @canon.conds_elim_conv), nnf_norm_conv)
   let p_tm = @term_syntax.parse_term("(p : Bool)")
   let not_tm = @term_syntax.parse_term("op_tilde")
   let pth_1 = @class.taut(@basics.mk_eq(@bool.mk_neg(@bool.mk_neg(p_tm)), p_tm))
@@ -3374,16 +3374,16 @@ pub fn sos_conv(x : @kernel.Term) -> @kernel.Thm raise {
 /// PURE_SOS_TAC
 fn step_34() -> Unit raise {
   let t1143 = @tactics.conv_tac(@equal.thenc(@equal.rand_conv(@calc_rat.real_rat_reduce_conv), @calc_rat.real_rat_le_conv))
-  let t1142 = @tactics.then_tac(@tactics.match_mp_tac(@realax.real_le_mul()), @tactics.conj_tac)
-  let t1141 = @tactics.then_tac(@tactics.match_mp_tac(@realarith.real_le_add()), @tactics.conj_tac)
-  let t1140 = @tactics.match_accept_tac(@realarith.real_le_square())
-  let tac : ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise = @tactics.orelse_tac(@tactics.orelse_tac(@tactics.orelse_tac(@tactics.orelse_tac(@tactics.match_accept_tac(@simp.rewrite_rule(@list.List([@equal.gsym(@realarith.real_pow_2())]))(@realarith.real_le_square())), t1140), t1141), t1142), t1143)
+  let t1142 = @tactics.then_tac(@tactics.match_mp_tac(@realax.thm("REAL_LE_MUL")), @tactics.conj_tac)
+  let t1141 = @tactics.then_tac(@tactics.match_mp_tac(@realarith.thm("REAL_LE_ADD")), @tactics.conj_tac)
+  let t1140 = @tactics.match_accept_tac(@realarith.thm("REAL_LE_SQUARE"))
+  let tac : ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise = @tactics.orelse_tac(@tactics.orelse_tac(@tactics.orelse_tac(@tactics.orelse_tac(@tactics.match_accept_tac(@simp.rewrite_rule(@list.List([@equal.gsym(@realarith.thm("REAL_POW_2"))]))(@realarith.thm("REAL_LE_SQUARE"))), t1140), t1141), t1142), t1143)
   let t1148 = @tactics.repeat_tac(tac)
   let t1147 = @tactics.conv_tac(@equal.rand_conv(sos_conv))
   let t1146 = @simp.gen_rewrite_tac(fn(x1145 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     x1145
-  }, @list.List([@equal.gsym(@realarith.real_sub_le())]))
-  let t1144 = @simp.rewrite_tac(@list.List([@realax.real_ge()]))
+  }, @list.List([@equal.gsym(@realarith.thm("REAL_SUB_LE"))]))
+  let t1144 = @simp.rewrite_tac(@list.List([@realax.thm("real_ge")]))
   pure_sos_tac_c.set(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1144), t1146), t1147), t1148), @tactics.no_tac))
 }
 

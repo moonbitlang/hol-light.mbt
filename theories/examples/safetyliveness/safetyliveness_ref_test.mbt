@@ -22,12 +22,12 @@ test "Examples/safetyliveness matches Examples/safetyliveness.ml" {
   log.show_theory_trace("Examples/safetyliveness")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("safety", () => sthm(@safetyliveness.safety()))
-  log.attempt("liveness", () => sthm(@safetyliveness.liveness()))
-  log.attempt("SAFETY", () => sthm(@safetyliveness.safety_v1()))
-  log.attempt("LIVENESS", () => sthm(@safetyliveness.liveness_v1()))
+  log.attempt("safety", () => sthm(@safetyliveness.thm("safety")))
+  log.attempt("liveness", () => sthm(@safetyliveness.thm("liveness")))
+  log.attempt("SAFETY", () => sthm(@safetyliveness.thm("SAFETY")))
+  log.attempt("LIVENESS", () => sthm(@safetyliveness.thm("LIVENESS")))
   log.attempt("SAFETY_LIVENESS_DECOMPOSITION", () => {
-    sthm(@safetyliveness.safety_liveness_decomposition())
+    sthm(@safetyliveness.thm("SAFETY_LIVENESS_DECOMPOSITION"))
   })
   // END generated theorem list
   let tm = @term_syntax.parse_term

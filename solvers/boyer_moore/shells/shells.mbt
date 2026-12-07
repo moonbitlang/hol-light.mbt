@@ -198,12 +198,12 @@ pub fn all_accessor_thms(x39 : Unit) -> @list.List[@kernel.Thm] raise {
 ///|
 /// num_shell
 fn step_2() -> Unit raise {
-  let induct = @nums.num_induction()
-  let cases = @nums.num_cases()
-  let distinct = @list.List([@nums.not_suc()])
-  let one_one = @list.List([@nums.suc_inj()])
+  let induct = @nums.thm("num_INDUCTION")
+  let cases = @nums.thm("num_CASES")
+  let distinct = @list.List([@nums.thm("NOT_SUC")])
+  let one_one = @list.List([@nums.thm("SUC_INJ")])
   let t42 = @struct_equal.one_step_recty_eq_conv(induct, distinct, one_one)
-  let t41 = @list.List([("PRE", @bool.conjunct2(@arith.pre()))])
+  let t41 = @list.List([("PRE", @bool.conjunct2(@arith.thm("PRE")))])
   num_shell_c.set(Shell::Shell("num", ShellInfo::{ arg_types: @list.List([]), constructors: @list.List([("0", @list.List([]), @list.List([])), ("SUC", @list.List([@term_syntax.parse_type("Num")]), t41)]), induct: induct, cases: cases, distinct: distinct, one_one: one_one, struct_conv: t42 }))
 }
 
@@ -219,13 +219,13 @@ pub fn num_shell() -> Shell {
 ///|
 /// list_shell
 fn step_3() -> Unit raise {
-  let induct = @ind_types.list_induct()
-  let cases = @lists.list_cases()
-  let distinct = @list.List([@lists.not_cons_nil()])
-  let one_one = @list.List([@lists.cons_11()])
+  let induct = @ind_types.thm("list_INDUCT")
+  let cases = @lists.thm("list_CASES")
+  let distinct = @list.List([@lists.thm("NOT_CONS_NIL")])
+  let one_one = @list.List([@lists.thm("CONS_11")])
   let t44 = @struct_equal.one_step_recty_eq_conv(induct, distinct, one_one)
   let t43 = @term_syntax.parse_type("List[`'a`]")
-  let t45 = @list.List([("NIL", @list.List([]), @list.List([])), ("CONS", @list.List([@term_syntax.parse_type("`'a`"), t43]), @list.List([("HD", @lists.hd()), ("TL", @lists.tl())]))])
+  let t45 = @list.List([("NIL", @list.List([]), @list.List([])), ("CONS", @list.List([@term_syntax.parse_type("`'a`"), t43]), @list.List([("HD", @lists.thm("HD")), ("TL", @lists.thm("TL"))]))])
   list_shell_c.set(Shell::Shell("list", ShellInfo::{ arg_types: @list.List([@term_syntax.parse_type("`'a`")]), constructors: t45, induct: induct, cases: cases, distinct: distinct, one_one: one_one, struct_conv: t44 }))
 }
 

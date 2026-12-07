@@ -4,29 +4,23 @@
 let thm_store : @theory.Store = @theory.store("IEEE/ieee")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// is_valid_ieee_format
 fn step_1() -> Unit raise {
   thm_store.set("is_valid_ieee_format", @define.define_(@term_syntax.parse_term("(is_valid_ieee_format : ((Num, Num, Int, Int)) -> Bool)(((r : Num), (p : Num), (emin : Int), (emax : Int))) == (1 < r && EVEN(r) && 1 < p && emin <= emax)")))
 }
 
 ///|
-/// `is_valid_ieee_format`
-pub fn is_valid_ieee_format() -> @kernel.Thm {
-  thm_store.get("is_valid_ieee_format")
-}
-
-///|
 /// ieee_format_typbij
 fn step_2() -> Unit raise {
-  let t1 = @simp.rewrite_tac(@list.List([is_valid_ieee_format()]))
+  let t1 = @simp.rewrite_tac(@list.List([thm_store.get("is_valid_ieee_format")]))
   let t2 = @tactics.then_tac(@tactics.then_tac(@tactics.exists_tac(@term_syntax.parse_term("(2, 2, int_of_num(0), int_of_num(0))")), t1), @int.arith_tac)
   thm_store.set("ieee_format_typbij", @class.new_type_definition("ieee_format", ("mk_ieee_format", "dest_ieee_format"), @tactics.prove(@term_syntax.parse_term("∃ fmt : (Num, Num, Int, Int), is_valid_ieee_format(fmt)"), t2)))
-}
-
-///|
-/// `ieee_format_typbij`
-pub fn ieee_format_typbij() -> @kernel.Thm {
-  thm_store.get("ieee_format_typbij")
 }
 
 ///|
@@ -36,21 +30,9 @@ fn step_3() -> Unit raise {
 }
 
 ///|
-/// `ieee_r`
-pub fn ieee_r() -> @kernel.Thm {
-  thm_store.get("ieee_r")
-}
-
-///|
 /// ieee_p
 fn step_4() -> Unit raise {
   thm_store.set("ieee_p", @define.define_(@term_syntax.parse_term("(ieee_p : (Ieee_format) -> Num)((fmt : Ieee_format)) == FST(SND(dest_ieee_format(fmt)))")))
-}
-
-///|
-/// `ieee_p`
-pub fn ieee_p() -> @kernel.Thm {
-  thm_store.get("ieee_p")
 }
 
 ///|
@@ -60,21 +42,9 @@ fn step_5() -> Unit raise {
 }
 
 ///|
-/// `ieee_emin`
-pub fn ieee_emin() -> @kernel.Thm {
-  thm_store.get("ieee_emin")
-}
-
-///|
 /// ieee_emax
 fn step_6() -> Unit raise {
   thm_store.set("ieee_emax", @define.define_(@term_syntax.parse_term("(ieee_emax : (Ieee_format) -> Int)((fmt : Ieee_format)) == SND(SND(SND(dest_ieee_format(fmt))))")))
-}
-
-///|
-/// `ieee_emax`
-pub fn ieee_emax() -> @kernel.Thm {
-  thm_store.get("ieee_emax")
 }
 
 ///|
@@ -84,21 +54,9 @@ fn step_7() -> Unit raise {
 }
 
 ///|
-/// `ieee_to_fformat`
-pub fn ieee_to_fformat() -> @kernel.Thm {
-  thm_store.get("ieee_to_fformat")
-}
-
-///|
 /// ieee_to_flformat
 fn step_8() -> Unit raise {
   thm_store.set("ieee_to_flformat", @define.define_(@term_syntax.parse_term("(ieee_to_flformat : (Ieee_format) -> Flformat)((fmt : Ieee_format)) == mk_flformat((ieee_r(fmt), ieee_p(fmt)))")))
-}
-
-///|
-/// `ieee_to_flformat`
-pub fn ieee_to_flformat() -> @kernel.Thm {
-  thm_store.get("ieee_to_flformat")
 }
 
 ///|
@@ -108,21 +66,9 @@ fn step_9() -> Unit raise {
 }
 
 ///|
-/// `max_ieee`
-pub fn max_ieee() -> @kernel.Thm {
-  thm_store.get("max_ieee")
-}
-
-///|
 /// ieee_threshold
 fn step_10() -> Unit raise {
   thm_store.set("ieee_threshold", @define.define_(@term_syntax.parse_term("(ieee_threshold : (Ieee_format) -> Real)((fmt : Ieee_format)) == max_ieee(fmt) + ipow(real_of_num(ieee_r(fmt)), ieee_emax(fmt) - int_of_num(ieee_p(fmt)) + int_of_num(1))")))
-}
-
-///|
-/// `ieee_threshold`
-pub fn ieee_threshold() -> @kernel.Thm {
-  thm_store.get("ieee_threshold")
 }
 
 ///|
@@ -132,21 +78,9 @@ fn step_11() -> Unit raise {
 }
 
 ///|
-/// `is_ieee_pinf`
-pub fn is_ieee_pinf() -> @kernel.Thm {
-  thm_store.get("is_ieee_pinf")
-}
-
-///|
 /// is_ieee_ninf
 fn step_12() -> Unit raise {
   thm_store.set("is_ieee_ninf", @define.define_(@term_syntax.parse_term("(is_ieee_ninf : (Ieee_format, Real) -> Bool)((fmt : Ieee_format), (x : Real)) == (x <= -ieee_threshold(fmt))")))
-}
-
-///|
-/// `is_ieee_ninf`
-pub fn is_ieee_ninf() -> @kernel.Thm {
-  thm_store.get("is_ieee_ninf")
 }
 
 ///|
@@ -156,21 +90,9 @@ fn step_13() -> Unit raise {
 }
 
 ///|
-/// `is_ieee`
-pub fn is_ieee() -> @kernel.Thm {
-  thm_store.get("is_ieee")
-}
-
-///|
 /// ieee_exp
 fn step_14() -> Unit raise {
   thm_store.set("ieee_exp", @define.define_(@term_syntax.parse_term("(ieee_exp : (Ieee_format, Real) -> Int)((fmt : Ieee_format), (x : Real)) == (if abs(x) <= finf(ieee_to_fformat(fmt)) { ieee_emin(fmt) } else { greatest_e(ieee_to_flformat(fmt), x) })")))
-}
-
-///|
-/// `ieee_exp`
-pub fn ieee_exp() -> @kernel.Thm {
-  thm_store.get("ieee_exp")
 }
 
 ///|
@@ -180,21 +102,9 @@ fn step_15() -> Unit raise {
 }
 
 ///|
-/// `ieee_round`
-pub fn ieee_round() -> @kernel.Thm {
-  thm_store.get("ieee_round")
-}
-
-///|
 /// ieee_eps
 fn step_16() -> Unit raise {
   thm_store.set("ieee_eps", @define.define_(@term_syntax.parse_term("(ieee_eps : (Ieee_format) -> Real)((fmt : Ieee_format)) == fl_eps(ieee_to_flformat(fmt))")))
-}
-
-///|
-/// `ieee_eps`
-pub fn ieee_eps() -> @kernel.Thm {
-  thm_store.get("ieee_eps")
 }
 
 ///|

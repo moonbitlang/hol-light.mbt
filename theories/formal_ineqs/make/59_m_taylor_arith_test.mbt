@@ -15,232 +15,232 @@ test "Formal_ineqs/taylor/m_taylor_arith matches Formal_ineqs/taylor/m_taylor_ar
   log.capture_stdout()
   // BEGIN generated theorem list
   log.attempt("M_taylor_arith.MK_M_LIN_APPROX'", () => {
-    sthm(@m_taylor_arith.mk_m_lin_approx_p())
+    sthm(@m_taylor_arith.thm("MK_M_LIN_APPROX'"))
   })
   log.attempt("M_taylor_arith.DEST_M_LIN_APPROX'", () => {
-    sthm(@m_taylor_arith.dest_m_lin_approx_p())
+    sthm(@m_taylor_arith.thm("DEST_M_LIN_APPROX'"))
   })
   log.attempt("M_taylor_arith.ALL_N_EMPTY'", () => {
-    sthm(@m_taylor_arith.all_n_empty_p())
+    sthm(@m_taylor_arith.thm("ALL_N_EMPTY'"))
   })
   log.attempt("M_taylor_arith.ALL_N_CONS_IMP'", () => {
-    sthm(@m_taylor_arith.all_n_cons_imp_p())
+    sthm(@m_taylor_arith.thm("ALL_N_CONS_IMP'"))
   })
   log.attempt("M_taylor_arith.ALL_N_CONS_EQ'", () => {
-    sthm(@m_taylor_arith.all_n_cons_eq_p())
+    sthm(@m_taylor_arith.thm("ALL_N_CONS_EQ'"))
   })
   log.attempt("M_taylor_arith.SECOND_BOUNDED'", () => {
-    sthm(@m_taylor_arith.second_bounded_p())
+    sthm(@m_taylor_arith.thm("SECOND_BOUNDED'"))
   })
   log.attempt("M_taylor_arith.MK_M_TAYLOR_ADD'", () => {
-    sthm(@m_taylor_arith.mk_m_taylor_add_p())
+    sthm(@m_taylor_arith.thm("MK_M_TAYLOR_ADD'"))
   })
   log.attempt("M_taylor_arith.add_partial_lemma'", () => {
-    sthm(@m_taylor_arith.add_partial_lemma_p())
+    sthm(@m_taylor_arith.thm("add_partial_lemma'"))
   })
   log.attempt("M_taylor_arith.add_second_lemma'", () => {
-    sthm(@m_taylor_arith.add_second_lemma_p())
+    sthm(@m_taylor_arith.thm("add_second_lemma'"))
   })
   log.attempt("M_taylor_arith.add_second_lemma''", () => {
-    sthm(@m_taylor_arith.add_second_lemma_p_p())
+    sthm(@m_taylor_arith.thm("add_second_lemma''"))
   })
   log.attempt("M_taylor_arith.MK_M_TAYLOR_SUB'", () => {
-    sthm(@m_taylor_arith.mk_m_taylor_sub_p())
+    sthm(@m_taylor_arith.thm("MK_M_TAYLOR_SUB'"))
   })
   log.attempt("M_taylor_arith.sub_partial_lemma'", () => {
-    sthm(@m_taylor_arith.sub_partial_lemma_p())
+    sthm(@m_taylor_arith.thm("sub_partial_lemma'"))
   })
   log.attempt("M_taylor_arith.sub_second_lemma'", () => {
-    sthm(@m_taylor_arith.sub_second_lemma_p())
+    sthm(@m_taylor_arith.thm("sub_second_lemma'"))
   })
   log.attempt("M_taylor_arith.sub_second_lemma''", () => {
-    sthm(@m_taylor_arith.sub_second_lemma_p_p())
+    sthm(@m_taylor_arith.thm("sub_second_lemma''"))
   })
   log.attempt("M_taylor_arith.MK_M_TAYLOR_MUL'", () => {
-    sthm(@m_taylor_arith.mk_m_taylor_mul_p())
+    sthm(@m_taylor_arith.thm("MK_M_TAYLOR_MUL'"))
   })
   log.attempt("M_taylor_arith.mul_partial_lemma'", () => {
-    sthm(@m_taylor_arith.mul_partial_lemma_p())
+    sthm(@m_taylor_arith.thm("mul_partial_lemma'"))
   })
   log.attempt("M_taylor_arith.mul_second_lemma'", () => {
-    sthm(@m_taylor_arith.mul_second_lemma_p())
+    sthm(@m_taylor_arith.thm("mul_second_lemma'"))
   })
   log.attempt("M_taylor_arith.mul_second_lemma''", () => {
-    sthm(@m_taylor_arith.mul_second_lemma_p_p())
+    sthm(@m_taylor_arith.thm("mul_second_lemma''"))
   })
   log.attempt("M_taylor_arith.partial_uni_compose'", () => {
-    sthm(@m_taylor_arith.partial_uni_compose_p())
+    sthm(@m_taylor_arith.thm("partial_uni_compose'"))
   })
   log.attempt("M_taylor_arith.second_partial_uni_compose'", () => {
-    sthm(@m_taylor_arith.second_partial_uni_compose_p())
+    sthm(@m_taylor_arith.thm("second_partial_uni_compose'"))
   })
   log.attempt("M_taylor_arith.all_n1_raw", () => {
-    sthm(@m_taylor_arith.all_n1_raw())
+    sthm(@m_taylor_arith.thm("all_n1_raw"))
   })
   log.attempt("M_taylor_arith.MK_M_TAYLOR_NEG'", () => {
-    sthm(@m_taylor_arith.mk_m_taylor_neg_p())
+    sthm(@m_taylor_arith.thm("MK_M_TAYLOR_NEG'"))
   })
   log.attempt("M_taylor_arith.MK_M_TAYLOR_ABS_POS'", () => {
-    sthm(@m_taylor_arith.mk_m_taylor_abs_pos_p())
+    sthm(@m_taylor_arith.thm("MK_M_TAYLOR_ABS_POS'"))
   })
   log.attempt("M_taylor_arith.MK_M_TAYLOR_ABS_NEG'", () => {
-    sthm(@m_taylor_arith.mk_m_taylor_abs_neg_p())
+    sthm(@m_taylor_arith.thm("MK_M_TAYLOR_ABS_NEG'"))
   })
   log.attempt("M_taylor_arith.REAL_DIFFERENTIABLE_AT_POW", () => {
-    sthm(@m_taylor_arith.real_differentiable_at_pow())
+    sthm(@m_taylor_arith.thm("REAL_DIFFERENTIABLE_AT_POW"))
   })
   log.attempt("M_taylor_arith.MK_M_TAYLOR_POW", () => {
-    sthm(@m_taylor_arith.mk_m_taylor_pow())
+    sthm(@m_taylor_arith.thm("MK_M_TAYLOR_POW"))
   })
   log.attempt("M_taylor_arith.MK_M_TAYLOR_POW2'", () => {
-    sthm(@m_taylor_arith.mk_m_taylor_pow2_p())
+    sthm(@m_taylor_arith.thm("MK_M_TAYLOR_POW2'"))
   })
   log.attempt("M_taylor_arith.MK_M_TAYLOR_POW'", () => {
-    sthm(@m_taylor_arith.mk_m_taylor_pow_p())
+    sthm(@m_taylor_arith.thm("MK_M_TAYLOR_POW'"))
   })
   log.attempt("M_taylor_arith.MK_M_TAYLOR_INV'", () => {
-    sthm(@m_taylor_arith.mk_m_taylor_inv_p())
+    sthm(@m_taylor_arith.thm("MK_M_TAYLOR_INV'"))
   })
   log.attempt("M_taylor_arith.MK_M_TAYLOR_SQRT'", () => {
-    sthm(@m_taylor_arith.mk_m_taylor_sqrt_p())
+    sthm(@m_taylor_arith.thm("MK_M_TAYLOR_SQRT'"))
   })
   log.attempt("M_taylor_arith.MK_M_TAYLOR_EXP'", () => {
-    sthm(@m_taylor_arith.mk_m_taylor_exp_p())
+    sthm(@m_taylor_arith.thm("MK_M_TAYLOR_EXP'"))
   })
   log.attempt("M_taylor_arith.MK_M_TAYLOR_LOG'", () => {
-    sthm(@m_taylor_arith.mk_m_taylor_log_p())
+    sthm(@m_taylor_arith.thm("MK_M_TAYLOR_LOG'"))
   })
   log.attempt("M_taylor_arith.MK_M_TAYLOR_ATN'", () => {
-    sthm(@m_taylor_arith.mk_m_taylor_atn_p())
+    sthm(@m_taylor_arith.thm("MK_M_TAYLOR_ATN'"))
   })
   log.attempt("M_taylor_arith.MK_M_TAYLOR_COS'", () => {
-    sthm(@m_taylor_arith.mk_m_taylor_cos_p())
+    sthm(@m_taylor_arith.thm("MK_M_TAYLOR_COS'"))
   })
   log.attempt("M_taylor_arith.MK_M_TAYLOR_SIN'", () => {
-    sthm(@m_taylor_arith.mk_m_taylor_sin_p())
+    sthm(@m_taylor_arith.thm("MK_M_TAYLOR_SIN'"))
   })
   log.attempt("M_taylor_arith.iabs_lemma", () => {
-    sthm(@m_taylor_arith.iabs_lemma())
+    sthm(@m_taylor_arith.thm("iabs_lemma"))
   })
   log.attempt("M_taylor_arith.MK_M_TAYLOR_ACS'", () => {
-    sthm(@m_taylor_arith.mk_m_taylor_acs_p())
+    sthm(@m_taylor_arith.thm("MK_M_TAYLOR_ACS'"))
   })
   log.attempt("M_taylor_arith.MK_M_TAYLOR_ASN'", () => {
-    sthm(@m_taylor_arith.mk_m_taylor_asn_p())
+    sthm(@m_taylor_arith.thm("MK_M_TAYLOR_ASN'"))
   })
   log.attempt("M_taylor_arith.float_neg1_eq", () => {
-    sthm(@m_taylor_arith.float_neg1_eq())
+    sthm(@m_taylor_arith.thm("float_neg1_eq"))
   })
   log.attempt("M_taylor_arith.MK_M_TAYLOR_MATAN'", () => {
-    sthm(@m_taylor_arith.mk_m_taylor_matan_p())
+    sthm(@m_taylor_arith.thm("MK_M_TAYLOR_MATAN'"))
   })
   log.attempt("M_taylor_arith.pow2_partial_lemma'", () => {
-    sthm(@m_taylor_arith.pow2_partial_lemma_p())
+    sthm(@m_taylor_arith.thm("pow2_partial_lemma'"))
   })
   log.attempt("M_taylor_arith.pow2_second_lemma'", () => {
-    sthm(@m_taylor_arith.pow2_second_lemma_p())
+    sthm(@m_taylor_arith.thm("pow2_second_lemma'"))
   })
   log.attempt("M_taylor_arith.pow2_second_lemma''", () => {
-    sthm(@m_taylor_arith.pow2_second_lemma_p_p())
+    sthm(@m_taylor_arith.thm("pow2_second_lemma''"))
   })
   log.attempt("M_taylor_arith.pow_partial_lemma'", () => {
-    sthm(@m_taylor_arith.pow_partial_lemma_p())
+    sthm(@m_taylor_arith.thm("pow_partial_lemma'"))
   })
   log.attempt("M_taylor_arith.pow_second_lemma'", () => {
-    sthm(@m_taylor_arith.pow_second_lemma_p())
+    sthm(@m_taylor_arith.thm("pow_second_lemma'"))
   })
   log.attempt("M_taylor_arith.pow_second_lemma''", () => {
-    sthm(@m_taylor_arith.pow_second_lemma_p_p())
+    sthm(@m_taylor_arith.thm("pow_second_lemma''"))
   })
   log.attempt("M_taylor_arith.inv_partial_lemma'", () => {
-    sthm(@m_taylor_arith.inv_partial_lemma_p())
+    sthm(@m_taylor_arith.thm("inv_partial_lemma'"))
   })
   log.attempt("M_taylor_arith.inv_second_lemma'", () => {
-    sthm(@m_taylor_arith.inv_second_lemma_p())
+    sthm(@m_taylor_arith.thm("inv_second_lemma'"))
   })
   log.attempt("M_taylor_arith.inv_second_lemma''", () => {
-    sthm(@m_taylor_arith.inv_second_lemma_p_p())
+    sthm(@m_taylor_arith.thm("inv_second_lemma''"))
   })
   log.attempt("M_taylor_arith.sqrt_partial_lemma'", () => {
-    sthm(@m_taylor_arith.sqrt_partial_lemma_p())
+    sthm(@m_taylor_arith.thm("sqrt_partial_lemma'"))
   })
   log.attempt("M_taylor_arith.sqrt_second_lemma'", () => {
-    sthm(@m_taylor_arith.sqrt_second_lemma_p())
+    sthm(@m_taylor_arith.thm("sqrt_second_lemma'"))
   })
   log.attempt("M_taylor_arith.sqrt_second_lemma''", () => {
-    sthm(@m_taylor_arith.sqrt_second_lemma_p_p())
+    sthm(@m_taylor_arith.thm("sqrt_second_lemma''"))
   })
   log.attempt("M_taylor_arith.exp_partial_lemma'", () => {
-    sthm(@m_taylor_arith.exp_partial_lemma_p())
+    sthm(@m_taylor_arith.thm("exp_partial_lemma'"))
   })
   log.attempt("M_taylor_arith.exp_second_lemma'", () => {
-    sthm(@m_taylor_arith.exp_second_lemma_p())
+    sthm(@m_taylor_arith.thm("exp_second_lemma'"))
   })
   log.attempt("M_taylor_arith.exp_second_lemma''", () => {
-    sthm(@m_taylor_arith.exp_second_lemma_p_p())
+    sthm(@m_taylor_arith.thm("exp_second_lemma''"))
   })
   log.attempt("M_taylor_arith.log_partial_lemma'", () => {
-    sthm(@m_taylor_arith.log_partial_lemma_p())
+    sthm(@m_taylor_arith.thm("log_partial_lemma'"))
   })
   log.attempt("M_taylor_arith.log_second_lemma'", () => {
-    sthm(@m_taylor_arith.log_second_lemma_p())
+    sthm(@m_taylor_arith.thm("log_second_lemma'"))
   })
   log.attempt("M_taylor_arith.log_second_lemma''", () => {
-    sthm(@m_taylor_arith.log_second_lemma_p_p())
+    sthm(@m_taylor_arith.thm("log_second_lemma''"))
   })
   log.attempt("M_taylor_arith.atn_partial_lemma'", () => {
-    sthm(@m_taylor_arith.atn_partial_lemma_p())
+    sthm(@m_taylor_arith.thm("atn_partial_lemma'"))
   })
   log.attempt("M_taylor_arith.atn_second_lemma'", () => {
-    sthm(@m_taylor_arith.atn_second_lemma_p())
+    sthm(@m_taylor_arith.thm("atn_second_lemma'"))
   })
   log.attempt("M_taylor_arith.atn_second_lemma''", () => {
-    sthm(@m_taylor_arith.atn_second_lemma_p_p())
+    sthm(@m_taylor_arith.thm("atn_second_lemma''"))
   })
   log.attempt("M_taylor_arith.cos_partial_lemma'", () => {
-    sthm(@m_taylor_arith.cos_partial_lemma_p())
+    sthm(@m_taylor_arith.thm("cos_partial_lemma'"))
   })
   log.attempt("M_taylor_arith.cos_second_lemma'", () => {
-    sthm(@m_taylor_arith.cos_second_lemma_p())
+    sthm(@m_taylor_arith.thm("cos_second_lemma'"))
   })
   log.attempt("M_taylor_arith.cos_second_lemma''", () => {
-    sthm(@m_taylor_arith.cos_second_lemma_p_p())
+    sthm(@m_taylor_arith.thm("cos_second_lemma''"))
   })
   log.attempt("M_taylor_arith.sin_partial_lemma'", () => {
-    sthm(@m_taylor_arith.sin_partial_lemma_p())
+    sthm(@m_taylor_arith.thm("sin_partial_lemma'"))
   })
   log.attempt("M_taylor_arith.sin_second_lemma'", () => {
-    sthm(@m_taylor_arith.sin_second_lemma_p())
+    sthm(@m_taylor_arith.thm("sin_second_lemma'"))
   })
   log.attempt("M_taylor_arith.sin_second_lemma''", () => {
-    sthm(@m_taylor_arith.sin_second_lemma_p_p())
+    sthm(@m_taylor_arith.thm("sin_second_lemma''"))
   })
   log.attempt("M_taylor_arith.asn_partial_lemma'", () => {
-    sthm(@m_taylor_arith.asn_partial_lemma_p())
+    sthm(@m_taylor_arith.thm("asn_partial_lemma'"))
   })
   log.attempt("M_taylor_arith.asn_second_lemma'", () => {
-    sthm(@m_taylor_arith.asn_second_lemma_p())
+    sthm(@m_taylor_arith.thm("asn_second_lemma'"))
   })
   log.attempt("M_taylor_arith.asn_second_lemma''", () => {
-    sthm(@m_taylor_arith.asn_second_lemma_p_p())
+    sthm(@m_taylor_arith.thm("asn_second_lemma''"))
   })
   log.attempt("M_taylor_arith.acs_partial_lemma'", () => {
-    sthm(@m_taylor_arith.acs_partial_lemma_p())
+    sthm(@m_taylor_arith.thm("acs_partial_lemma'"))
   })
   log.attempt("M_taylor_arith.acs_second_lemma'", () => {
-    sthm(@m_taylor_arith.acs_second_lemma_p())
+    sthm(@m_taylor_arith.thm("acs_second_lemma'"))
   })
   log.attempt("M_taylor_arith.acs_second_lemma''", () => {
-    sthm(@m_taylor_arith.acs_second_lemma_p_p())
+    sthm(@m_taylor_arith.thm("acs_second_lemma''"))
   })
   log.attempt("M_taylor_arith.matan_partial_lemma'", () => {
-    sthm(@m_taylor_arith.matan_partial_lemma_p())
+    sthm(@m_taylor_arith.thm("matan_partial_lemma'"))
   })
   log.attempt("M_taylor_arith.matan_second_lemma'", () => {
-    sthm(@m_taylor_arith.matan_second_lemma_p())
+    sthm(@m_taylor_arith.thm("matan_second_lemma'"))
   })
   log.attempt("M_taylor_arith.matan_second_lemma''", () => {
-    sthm(@m_taylor_arith.matan_second_lemma_p_p())
+    sthm(@m_taylor_arith.thm("matan_second_lemma''"))
   })
   // END generated theorem list
   let _ = @term_syntax.parse_term

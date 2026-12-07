@@ -4,15 +4,9 @@
 let thm_store : @theory.Store = @theory.store("Tutorial/Embedding_of_logics_deep")
 
 ///|
-/// `string_INDUCT`
-pub fn string_induct() -> @kernel.Thm {
-  thm_store.get("string_INDUCT")
-}
-
-///|
-/// `string_RECURSION`
-pub fn string_recursion() -> @kernel.Thm {
-  thm_store.get("string_RECURSION")
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
 }
 
 ///|
@@ -66,18 +60,6 @@ fn step_8() -> Unit {
 }
 
 ///|
-/// `form_INDUCT`
-pub fn form_induct() -> @kernel.Thm {
-  thm_store.get("form_INDUCT")
-}
-
-///|
-/// `form_RECURSION`
-pub fn form_recursion() -> @kernel.Thm {
-  thm_store.get("form_RECURSION")
-}
-
-///|
 /// form_INDUCT, form_RECURSION
 fn step_9() -> Unit raise {
   let (form_induct, form_recursion) = @ind_types.define_type("enum Form { False; True; Atom(String); Not(Form); `&&`(Form, Form); `||`(Form, Form); `-->`(Form, Form); `<->`(Form, Form); Box(Form); Diamond(Form) }")
@@ -92,21 +74,9 @@ fn step_10() -> Unit raise {
 }
 
 ///|
-/// `holds`
-pub fn holds() -> @kernel.Thm {
-  thm_store.get("holds")
-}
-
-///|
 /// holds_in
 fn step_11() -> Unit raise {
   thm_store.set("holds_in", @pair.new_definition(@term_syntax.parse_term("(holds_in : (((_) -> Bool, (_, _) -> Bool), Form) -> Bool)(((W : (_) -> Bool), (R : (_, _) -> Bool)), (p : Form)) == (∀ V : (List[Char], _) -> Bool, ∀ w : _, IN(w, W) → holds((W, R), V, p, w))")))
-}
-
-///|
-/// `holds_in`
-pub fn holds_in() -> @kernel.Thm {
-  thm_store.get("holds_in")
 }
 
 ///|
@@ -122,21 +92,9 @@ fn step_13() -> Unit raise {
 }
 
 ///|
-/// `valid`
-pub fn valid() -> @kernel.Thm {
-  thm_store.get("valid")
-}
-
-///|
 /// S4
 fn step_14() -> Unit raise {
   thm_store.set("S4", @pair.new_definition(@term_syntax.parse_term("(S4 : (((_) -> Bool, (_, _) -> Bool)) -> Bool)(((W : (_) -> Bool), (R : (_, _) -> Bool))) == (!(W == {}) && (∀ x : _, ∀ y : _, R(x, y) → IN(x, W) && IN(y, W)) && (∀ x : _, IN(x, W) → R(x, x)) && (∀ x : _, ∀ y : _, ∀ z : _, R(x, y) && R(y, z) → R(x, z)))")))
-}
-
-///|
-/// `S4`
-pub fn s4() -> @kernel.Thm {
-  thm_store.get("S4")
 }
 
 ///|
@@ -146,28 +104,16 @@ fn step_15() -> Unit raise {
 }
 
 ///|
-/// `LTL`
-pub fn ltl() -> @kernel.Thm {
-  thm_store.get("LTL")
-}
-
-///|
 /// GL
 fn step_16() -> Unit raise {
   thm_store.set("GL", @pair.new_definition(@term_syntax.parse_term("(GL : (((Num) -> Bool, (Num, Num) -> Bool)) -> Bool)(((W : (Num) -> Bool), (R : (Num, Num) -> Bool))) == (!(W == {}) && (∀ x : Num, ∀ y : Num, R(x, y) → IN(x, W) && IN(y, W)) && WF((x : Num) => (y : Num) => R(y, x)) && (∀ x : Num, ∀ y : Num, ∀ z : Num, R(x, y) && R(y, z) → R(x, z)))")))
 }
 
 ///|
-/// `GL`
-pub fn gl() -> @kernel.Thm {
-  thm_store.get("GL")
-}
-
-///|
 /// MODAL_TAC
 fn step_17() -> Unit raise {
   let t1 = @meson.meson_tac(@list.List([]))
-  modal_tac_c.set(@tactics.then_tac(@simp.rewrite_tac(@list.List([valid(), @pair.forall_pair_thm(), holds_in(), holds()])), t1))
+  modal_tac_c.set(@tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("valid"), @pair.thm("FORALL_PAIR_THM"), thm_store.get("holds_in"), thm_store.get("holds")])), t1))
 }
 
 ///|
@@ -193,21 +139,9 @@ fn step_18() -> Unit raise {
 }
 
 ///|
-/// `TAUT_1`
-pub fn taut_1() -> @kernel.Thm {
-  thm_store.get("TAUT_1")
-}
-
-///|
 /// TAUT_2
 fn step_19() -> Unit raise {
   thm_store.set("TAUT_2", modal_rule(@term_syntax.parse_term("op_bar_eq((L : (((_) -> Bool, (_, _) -> Bool)) -> Bool), op_minus_minus_gt(Box(op_minus_minus_gt((A : Form), (B : Form))), op_minus_minus_gt(Box(A), Box(B))))")))
-}
-
-///|
-/// `TAUT_2`
-pub fn taut_2() -> @kernel.Thm {
-  thm_store.get("TAUT_2")
 }
 
 ///|
@@ -217,21 +151,9 @@ fn step_20() -> Unit raise {
 }
 
 ///|
-/// `TAUT_3`
-pub fn taut_3() -> @kernel.Thm {
-  thm_store.get("TAUT_3")
-}
-
-///|
 /// TAUT_4
 fn step_21() -> Unit raise {
   thm_store.set("TAUT_4", modal_rule(@term_syntax.parse_term("op_bar_eq((L : (((_) -> Bool, (_, _) -> Bool)) -> Bool), op_minus_minus_gt(Box(op_minus_minus_gt((A : Form), (B : Form))), op_minus_minus_gt(Diamond(A), Diamond(B))))")))
-}
-
-///|
-/// `TAUT_4`
-pub fn taut_4() -> @kernel.Thm {
-  thm_store.get("TAUT_4")
 }
 
 ///|
@@ -241,28 +163,16 @@ fn step_22() -> Unit raise {
 }
 
 ///|
-/// `TAUT_5`
-pub fn taut_5() -> @kernel.Thm {
-  thm_store.get("TAUT_5")
-}
-
-///|
 /// TAUT_6
 fn step_23() -> Unit raise {
   thm_store.set("TAUT_6", modal_rule(@term_syntax.parse_term("op_bar_eq((L : (((_) -> Bool, (_, _) -> Bool)) -> Bool), op_minus_minus_gt(Diamond(op_bar_bar((A : Form), (B : Form))), op_bar_bar(Diamond(A), Diamond(B))))")))
 }
 
 ///|
-/// `TAUT_6`
-pub fn taut_6() -> @kernel.Thm {
-  thm_store.get("TAUT_6")
-}
-
-///|
 /// HOLDS_FORALL_LEMMA
 fn step_24() -> Unit raise {
-  let t22 = @simp.rewrite_tac(@list.List([@class.eta_ax()]))
-  let t21 = @simp.rewrite_tac(@list.List([holds()]))
+  let t22 = @simp.rewrite_tac(@list.List([@class.thm("ETA_AX")]))
+  let t21 = @simp.rewrite_tac(@list.List([thm_store.get("holds")]))
   let t20 = @simp.gen_rewrite_tac(fn(x19 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     (fn(x13 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
       let s14 = @equal.land_conv(x13)
@@ -275,7 +185,7 @@ fn step_24() -> Unit raise {
         s17(x18)
       }
     })(x19))
-  }, @list.List([@equal.gsym(@class.eta_ax())]))
+  }, @list.List([@equal.gsym(@class.thm("ETA_AX"))]))
   let t8 = @term_syntax.parse_term("(a : List[Char]) => (p : (W) -> Bool)")
   let t9 = @list.List([@term_syntax.parse_term("Atom((a : List[Char]))"), t8])
   let t12 = @tactics.pop_assum(fn(x11 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
@@ -293,21 +203,15 @@ fn step_24() -> Unit raise {
 }
 
 ///|
-/// `HOLDS_FORALL_LEMMA`
-pub fn holds_forall_lemma() -> @kernel.Thm {
-  thm_store.get("HOLDS_FORALL_LEMMA")
-}
-
-///|
 /// MODAL_SCHEMA_TAC
 fn step_25() -> Unit raise {
   let t28 = @tactics.disch_then(fn(x26 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     let th = x26
     @simp.rewrite_tac(@list.List([th]))
   })
-  let t25 = @tactics.repeat_tac(@tactics.then_tac(@tactics.match_mp_tac(@theorems.mono_forall()), @tactics.gen_tac))
-  let t24 = @tactics.mp_tac(holds_forall_lemma())
-  modal_schema_tac_c.set(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([holds_in(), holds()])), t24), t25), t28))
+  let t25 = @tactics.repeat_tac(@tactics.then_tac(@tactics.match_mp_tac(@theorems.thm("MONO_FORALL")), @tactics.gen_tac))
+  let t24 = @tactics.mp_tac(thm_store.get("HOLDS_FORALL_LEMMA"))
+  modal_schema_tac_c.set(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("holds_in"), thm_store.get("holds")])), t24), t25), t28))
 }
 
 ///|
@@ -327,12 +231,6 @@ fn step_26() -> Unit raise {
 }
 
 ///|
-/// `MODAL_REFL`
-pub fn modal_refl() -> @kernel.Thm {
-  thm_store.get("MODAL_REFL")
-}
-
-///|
 /// MODAL_TRANS
 fn step_27() -> Unit raise {
   let t30 = @tactics.then_tac(modal_schema_tac, @meson.meson_tac(@list.List([])))
@@ -340,22 +238,10 @@ fn step_27() -> Unit raise {
 }
 
 ///|
-/// `MODAL_TRANS`
-pub fn modal_trans() -> @kernel.Thm {
-  thm_store.get("MODAL_TRANS")
-}
-
-///|
 /// MODAL_SERIAL
 fn step_28() -> Unit raise {
   let t31 = @tactics.then_tac(modal_schema_tac, @meson.meson_tac(@list.List([])))
   thm_store.set("MODAL_SERIAL", @tactics.prove(@term_syntax.parse_term("∀ W : (W) -> Bool, ∀ R : (W, W) -> Bool, (∀ w : W, IN(w, W) → (∃ w' : W, IN(w', W) && R(w, w'))) == (∀ A : Form, holds_in((W, R), op_minus_minus_gt(Box(A), Diamond(A))))"), t31))
-}
-
-///|
-/// `MODAL_SERIAL`
-pub fn modal_serial() -> @kernel.Thm {
-  thm_store.get("MODAL_SERIAL")
 }
 
 ///|
@@ -379,16 +265,10 @@ fn step_29() -> Unit raise {
 }
 
 ///|
-/// `MODAL_SYM`
-pub fn modal_sym() -> @kernel.Thm {
-  thm_store.get("MODAL_SYM")
-}
-
-///|
 /// MODAL_WFTRANS
 fn step_30() -> Unit raise {
   let t66 = @meson.asm_meson_tac(@list.List([]))
-  let t62 = @tactics.match_mp_tac(@theorems.mono_forall())
+  let t62 = @tactics.match_mp_tac(@theorems.thm("MONO_FORALL"))
   let t58 = @term_syntax.parse_term("(x : W) => ∀ w : W, IN(x, (W : (W) -> Bool)) && (R : (W, W) -> Bool)(w, x) → (P : (W) -> Bool)(x)")
   let t61 = @tactics.first_x_assum(fn(x60 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     (fn(x55 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
@@ -414,14 +294,8 @@ fn step_30() -> Unit raise {
   let t45 = @tactics.repeat_tac(@tactics.disch_tac)
   let t65 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t45), t46), t64, t63])
   let t44 = @tactics.repeat_tac(@tactics.conj_tac)
-  let t67 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(modal_schema_tac, @simp.rewrite_tac(@list.List([@wf.wf_ind()]))), @tactics.eq_tac), @tactics.strip_tac), t44), t65), t66)
+  let t67 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(modal_schema_tac, @simp.rewrite_tac(@list.List([@wf.thm("WF_IND")]))), @tactics.eq_tac), @tactics.strip_tac), t44), t65), t66)
   thm_store.set("MODAL_WFTRANS", @tactics.prove(@term_syntax.parse_term("∀ W : (W) -> Bool, ∀ R : (W, W) -> Bool, ((∀ x : W, ∀ y : W, ∀ z : W, IN(x, W) && IN(y, W) && IN(z, W) && R(x, y) && R(y, z) → R(x, z)) && WF((x : W) => (y : W) => IN(x, W) && IN(y, W) && R(y, x))) == (∀ A : Form, holds_in((W, R), op_minus_minus_gt(Box(op_minus_minus_gt(Box(A), A)), Box(A))))"), t67))
-}
-
-///|
-/// `MODAL_WFTRANS`
-pub fn modal_wftrans() -> @kernel.Thm {
-  thm_store.get("MODAL_WFTRANS")
 }
 
 ///|

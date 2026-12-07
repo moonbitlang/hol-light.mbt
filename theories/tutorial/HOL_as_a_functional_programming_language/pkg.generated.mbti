@@ -13,49 +13,13 @@ pub fn compute_depth_conv((@hol_light_kernel.Term) -> @hol_light_kernel.Thm rais
 
 pub fn cond_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn eth() -> @hol_light_kernel.Thm
-
-pub fn eth_p() -> @hol_light_kernel.Thm
-
-pub fn holds() -> @hol_light_kernel.Thm
-
-pub fn holds_back() -> @hol_light_kernel.Thm
-
-pub fn holds_norm() -> @hol_light_kernel.Thm
-
-pub fn ite_induct() -> @hol_light_kernel.Thm
-
-pub fn ite_induct_v1() -> @hol_light_kernel.Thm
-
-pub fn ite_recursion() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
-
-pub fn norm() -> @hol_light_kernel.Thm
 
 pub fn norm_v1(Ite) -> Ite raise
 
-pub fn normalized() -> @hol_light_kernel.Thm
-
-pub fn normalized_induct() -> @hol_light_kernel.Thm
-
-pub fn normalized_norm() -> @hol_light_kernel.Thm
-
-pub fn normalized_taut() -> @hol_light_kernel.Thm
-
 pub fn or_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn sizeof_() -> @hol_light_kernel.Thm
-
-pub fn sizeof_induct() -> @hol_light_kernel.Thm
-
-pub fn sizeof_nz() -> @hol_light_kernel.Thm
-
-pub fn taut() -> @hol_light_kernel.Thm
-
-pub fn tautology() -> @hol_light_kernel.Thm
-
-pub fn tautology_v1() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

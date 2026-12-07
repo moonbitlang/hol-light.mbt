@@ -25,71 +25,71 @@ test "EC/exprojective matches EC/exprojective.ml" {
   log.show_theory_trace("EC/exprojective")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("exprojective", () => sthm(@exprojective.exprojective()))
-  log.attempt("EXPROJECTIVE_ALT", () => sthm(@exprojective.exprojective_alt()))
-  log.attempt("projective", () => sthm(@exprojective.projective()))
-  log.attempt("PROJECTIVE_ALT", () => sthm(@exprojective.projective_alt()))
+  log.attempt("exprojective", () => sthm(@exprojective.thm("exprojective")))
+  log.attempt("EXPROJECTIVE_ALT", () => sthm(@exprojective.thm("EXPROJECTIVE_ALT")))
+  log.attempt("projective", () => sthm(@exprojective.thm("projective")))
+  log.attempt("PROJECTIVE_ALT", () => sthm(@exprojective.thm("PROJECTIVE_ALT")))
   log.attempt("PROJECTIVE_EXPROJECTIVE", () => {
-    sthm(@exprojective.projective_exprojective())
+    sthm(@exprojective.thm("PROJECTIVE_EXPROJECTIVE"))
   })
   log.attempt("EXPROJECTIVE_PROJECTIVE", () => {
-    sthm(@exprojective.exprojective_projective())
+    sthm(@exprojective.thm("EXPROJECTIVE_PROJECTIVE"))
   })
   log.attempt("EXPROJECTIVE_PROJECTIVE_ALT", () => {
-    sthm(@exprojective.exprojective_projective_alt())
+    sthm(@exprojective.thm("EXPROJECTIVE_PROJECTIVE_ALT"))
   })
-  log.attempt("edwards_excurve", () => sthm(@exprojective.edwards_excurve()))
-  log.attempt("EDWARDS_EXCURVE", () => sthm(@exprojective.edwards_excurve_v1()))
-  log.attempt("edwards_pcurve", () => sthm(@exprojective.edwards_pcurve()))
-  log.attempt("EDWARDS_PCURVE", () => sthm(@exprojective.edwards_pcurve_v1()))
-  log.attempt("edwards_exprojadd", () => sthm(@exprojective.edwards_exprojadd()))
+  log.attempt("edwards_excurve", () => sthm(@exprojective.thm("edwards_excurve")))
+  log.attempt("EDWARDS_EXCURVE", () => sthm(@exprojective.thm("EDWARDS_EXCURVE")))
+  log.attempt("edwards_pcurve", () => sthm(@exprojective.thm("edwards_pcurve")))
+  log.attempt("EDWARDS_PCURVE", () => sthm(@exprojective.thm("EDWARDS_PCURVE")))
+  log.attempt("edwards_exprojadd", () => sthm(@exprojective.thm("edwards_exprojadd")))
   log.attempt("EDWARDS_EXPROJADD", () => {
-    sthm(@exprojective.edwards_exprojadd_v1())
+    sthm(@exprojective.thm("EDWARDS_EXPROJADD"))
   })
   log.attempt("edwards_exprojadd4", () => {
-    sthm(@exprojective.edwards_exprojadd4())
+    sthm(@exprojective.thm("edwards_exprojadd4"))
   })
   log.attempt("EDWARDS_EXPROJADD4", () => {
-    sthm(@exprojective.edwards_exprojadd4_v1())
+    sthm(@exprojective.thm("EDWARDS_EXPROJADD4"))
   })
   log.attempt("edwards_exprojaddn", () => {
-    sthm(@exprojective.edwards_exprojaddn())
+    sthm(@exprojective.thm("edwards_exprojaddn"))
   })
   log.attempt("EDWARDS_EXPROJADDN", () => {
-    sthm(@exprojective.edwards_exprojaddn_v1())
+    sthm(@exprojective.thm("EDWARDS_EXPROJADDN"))
   })
   log.attempt("edwards_prexprojdouble", () => {
-    sthm(@exprojective.edwards_prexprojdouble())
+    sthm(@exprojective.thm("edwards_prexprojdouble"))
   })
   log.attempt("EDWARDS_PREXPROJDOUBLE_EXPROJADD", () => {
-    sthm(@exprojective.edwards_prexprojdouble_exprojadd())
+    sthm(@exprojective.thm("EDWARDS_PREXPROJDOUBLE_EXPROJADD"))
   })
   log.attempt("EDWARDS_PREXPROJDOUBLE", () => {
-    sthm(@exprojective.edwards_prexprojdouble_v1())
+    sthm(@exprojective.thm("EDWARDS_PREXPROJDOUBLE"))
   })
   log.attempt("edwards_exprojdouble", () => {
-    sthm(@exprojective.edwards_exprojdouble())
+    sthm(@exprojective.thm("edwards_exprojdouble"))
   })
   log.attempt("EDWARDS_EXPROJDOUBLE_EXPROJADD", () => {
-    sthm(@exprojective.edwards_exprojdouble_exprojadd())
+    sthm(@exprojective.thm("EDWARDS_EXPROJDOUBLE_EXPROJADD"))
   })
   log.attempt("EDWARDS_EXPROJDOUBLE", () => {
-    sthm(@exprojective.edwards_exprojdouble_v1())
+    sthm(@exprojective.thm("EDWARDS_EXPROJDOUBLE"))
   })
   log.attempt("edwards_projdouble", () => {
-    sthm(@exprojective.edwards_projdouble())
+    sthm(@exprojective.thm("edwards_projdouble"))
   })
   log.attempt("EDWARDS_PROJDOUBLE", () => {
-    sthm(@exprojective.edwards_projdouble_v1())
+    sthm(@exprojective.thm("EDWARDS_PROJDOUBLE"))
   })
   log.attempt("edwards_prexprojdoublen", () => {
-    sthm(@exprojective.edwards_prexprojdoublen())
+    sthm(@exprojective.thm("edwards_prexprojdoublen"))
   })
   log.attempt("EDWARDS_PREXPROJDOUBLEN_EXPROJADDN", () => {
-    sthm(@exprojective.edwards_prexprojdoublen_exprojaddn())
+    sthm(@exprojective.thm("EDWARDS_PREXPROJDOUBLEN_EXPROJADDN"))
   })
   log.attempt("EDWARDS_PREXPROJDOUBLEN", () => {
-    sthm(@exprojective.edwards_prexprojdoublen_v1())
+    sthm(@exprojective.thm("EDWARDS_PREXPROJDOUBLEN"))
   })
   // END generated theorem list
   let tm = @term_syntax.parse_term

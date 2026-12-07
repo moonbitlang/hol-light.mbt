@@ -22,92 +22,92 @@ test "IEEE/ieee_thms matches IEEE/ieee_thms.ml" {
   log.show_theory_trace("IEEE/ieee_thms")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("IEEE_FORMAT_SPLIT", () => sthm(@ieee_thms.ieee_format_split()))
+  log.attempt("IEEE_FORMAT_SPLIT", () => sthm(@ieee_thms.thm("IEEE_FORMAT_SPLIT")))
   log.attempt("IEEE_FORMAT_VALID_IMP_RADIX_LT_1", () => {
-    sthm(@ieee_thms.ieee_format_valid_imp_radix_lt_1())
+    sthm(@ieee_thms.thm("IEEE_FORMAT_VALID_IMP_RADIX_LT_1"))
   })
   log.attempt("IEEE_FORMAT_VALID_IMP_RADIX_EVEN", () => {
-    sthm(@ieee_thms.ieee_format_valid_imp_radix_even())
+    sthm(@ieee_thms.thm("IEEE_FORMAT_VALID_IMP_RADIX_EVEN"))
   })
   log.attempt("IEEE_FORMAT_VALID_IMP_PREC_LT_1", () => {
-    sthm(@ieee_thms.ieee_format_valid_imp_prec_lt_1())
+    sthm(@ieee_thms.thm("IEEE_FORMAT_VALID_IMP_PREC_LT_1"))
   })
   log.attempt("IEEE_FORMAT_VALID_IMP_EMIN_LE_EMAX", () => {
-    sthm(@ieee_thms.ieee_format_valid_imp_emin_le_emax())
+    sthm(@ieee_thms.thm("IEEE_FORMAT_VALID_IMP_EMIN_LE_EMAX"))
   })
-  log.attempt("IEEE_FORMAT_VALID", () => sthm(@ieee_thms.ieee_format_valid()))
+  log.attempt("IEEE_FORMAT_VALID", () => sthm(@ieee_thms.thm("IEEE_FORMAT_VALID")))
   log.attempt("IEEE_FORMAT_RADIX_LT_1", () => {
-    sthm(@ieee_thms.ieee_format_radix_lt_1())
+    sthm(@ieee_thms.thm("IEEE_FORMAT_RADIX_LT_1"))
   })
   log.attempt("IEEE_FORMAT_RADIX_LT_0", () => {
-    sthm(@ieee_thms.ieee_format_radix_lt_0())
+    sthm(@ieee_thms.thm("IEEE_FORMAT_RADIX_LT_0"))
   })
   log.attempt("IEEE_FORMAT_RADIX_NE_0", () => {
-    sthm(@ieee_thms.ieee_format_radix_ne_0())
+    sthm(@ieee_thms.thm("IEEE_FORMAT_RADIX_NE_0"))
   })
   log.attempt("IEEE_FORMAT_RADIX_EVEN", () => {
-    sthm(@ieee_thms.ieee_format_radix_even())
+    sthm(@ieee_thms.thm("IEEE_FORMAT_RADIX_EVEN"))
   })
   log.attempt("IEEE_FORMAT_RADIX_LE_2", () => {
-    sthm(@ieee_thms.ieee_format_radix_le_2())
+    sthm(@ieee_thms.thm("IEEE_FORMAT_RADIX_LE_2"))
   })
   log.attempt("IEEE_FORMAT_PREC_LT_1", () => {
-    sthm(@ieee_thms.ieee_format_prec_lt_1())
+    sthm(@ieee_thms.thm("IEEE_FORMAT_PREC_LT_1"))
   })
   log.attempt("IEEE_FORMAT_PREC_LE_1", () => {
-    sthm(@ieee_thms.ieee_format_prec_le_1())
+    sthm(@ieee_thms.thm("IEEE_FORMAT_PREC_LE_1"))
   })
   log.attempt("IEEE_FORMAT_PREC_LT_0", () => {
-    sthm(@ieee_thms.ieee_format_prec_lt_0())
+    sthm(@ieee_thms.thm("IEEE_FORMAT_PREC_LT_0"))
   })
   log.attempt("IEEE_FORMAT_PREC_NE_0", () => {
-    sthm(@ieee_thms.ieee_format_prec_ne_0())
+    sthm(@ieee_thms.thm("IEEE_FORMAT_PREC_NE_0"))
   })
   log.attempt("IEEE_FORMAT_PREC_MINUS_1", () => {
-    sthm(@ieee_thms.ieee_format_prec_minus_1())
+    sthm(@ieee_thms.thm("IEEE_FORMAT_PREC_MINUS_1"))
   })
   log.attempt("IEEE_FORMAT_PREC_IPOW_EQ_EXP", () => {
-    sthm(@ieee_thms.ieee_format_prec_ipow_eq_exp())
+    sthm(@ieee_thms.thm("IEEE_FORMAT_PREC_IPOW_EQ_EXP"))
   })
   log.attempt("IEEE_FORMAT_RADIX_IPOW_LE_0", () => {
-    sthm(@ieee_thms.ieee_format_radix_ipow_le_0())
+    sthm(@ieee_thms.thm("IEEE_FORMAT_RADIX_IPOW_LE_0"))
   })
   log.attempt("IEEE_FORMAT_RADIX_IPOW_LT_0", () => {
-    sthm(@ieee_thms.ieee_format_radix_ipow_lt_0())
+    sthm(@ieee_thms.thm("IEEE_FORMAT_RADIX_IPOW_LT_0"))
   })
   log.attempt("IEEE_FORMAT_RADIX_IPOW_NEQ_0", () => {
-    sthm(@ieee_thms.ieee_format_radix_ipow_neq_0())
+    sthm(@ieee_thms.thm("IEEE_FORMAT_RADIX_IPOW_NEQ_0"))
   })
   log.attempt("IEEE_FORMAT_RADIX_IPOW_ADD_EXP", () => {
-    sthm(@ieee_thms.ieee_format_radix_ipow_add_exp())
+    sthm(@ieee_thms.thm("IEEE_FORMAT_RADIX_IPOW_ADD_EXP"))
   })
   log.attempt("IEEE_FORMAT_EMIN_LE_EMAX", () => {
-    sthm(@ieee_thms.ieee_format_emin_le_emax())
+    sthm(@ieee_thms.thm("IEEE_FORMAT_EMIN_LE_EMAX"))
   })
   log.attempt("IEEE_FORMAT_TO_FFORMAT", () => {
-    sthm(@ieee_thms.ieee_format_to_fformat())
+    sthm(@ieee_thms.thm("IEEE_FORMAT_TO_FFORMAT"))
   })
   log.attempt("IEEE_FORMAT_TO_FLFORMAT", () => {
-    sthm(@ieee_thms.ieee_format_to_flformat())
+    sthm(@ieee_thms.thm("IEEE_FORMAT_TO_FLFORMAT"))
   })
   log.attempt("IEEE_FORMAT_DISJ_EXP", () => {
-    sthm(@ieee_thms.ieee_format_disj_exp())
+    sthm(@ieee_thms.thm("IEEE_FORMAT_DISJ_EXP"))
   })
   log.attempt("IEEE_RADIX_EXP_PREC_LT_1", () => {
-    sthm(@ieee_thms.ieee_radix_exp_prec_lt_1())
+    sthm(@ieee_thms.thm("IEEE_RADIX_EXP_PREC_LT_1"))
   })
-  log.attempt("IEEE_MAX_IEEE_LE_0", () => sthm(@ieee_thms.ieee_max_ieee_le_0()))
+  log.attempt("IEEE_MAX_IEEE_LE_0", () => sthm(@ieee_thms.thm("IEEE_MAX_IEEE_LE_0")))
   log.attempt("IEEE_MAX_IEEE_IS_IEEE", () => {
-    sthm(@ieee_thms.ieee_max_ieee_is_ieee())
+    sthm(@ieee_thms.thm("IEEE_MAX_IEEE_IS_IEEE"))
   })
   log.attempt("IEEE_ROUND_NEAR_ABS_ERR", () => {
-    sthm(@ieee_thms.ieee_round_near_abs_err())
+    sthm(@ieee_thms.thm("IEEE_ROUND_NEAR_ABS_ERR"))
   })
   log.attempt("IEEE_ROUND_ZERO_ABS_ERR", () => {
-    sthm(@ieee_thms.ieee_round_zero_abs_err())
+    sthm(@ieee_thms.thm("IEEE_ROUND_ZERO_ABS_ERR"))
   })
   log.attempt("IEEE_ROUND_NEAR_REL_ERR", () => {
-    sthm(@ieee_thms.ieee_round_near_rel_err())
+    sthm(@ieee_thms.thm("IEEE_ROUND_NEAR_REL_ERR"))
   })
   // END generated theorem list
   let _ = @term_syntax.parse_term

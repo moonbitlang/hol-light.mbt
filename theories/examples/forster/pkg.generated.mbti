@@ -6,17 +6,9 @@ import {
 }
 
 // Values
-pub fn forster_puzzle() -> @hol_light_kernel.Thm
-
-pub fn forster_puzzle_v1() -> @hol_light_kernel.Thm
-
-pub fn forster_puzzle_v2() -> @hol_light_kernel.Thm
-
-pub fn forster_puzzle_v3() -> @hol_light_kernel.Thm
-
-pub fn forster_puzzle_v4() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
+
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

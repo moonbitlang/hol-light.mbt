@@ -4,6 +4,12 @@
 let thm_store : @theory.Store = @theory.store("Rqe/lift_qelim")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// ACI_CONJ
 fn step_1() -> Unit {
   fn build(x1 : @list.List[@kernel.Thm], x2 : @kernel.Term) -> @kernel.Thm raise {
@@ -46,8 +52,8 @@ pub fn aci_conj(x : @kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise
 ///|
 /// QE_SIMPLIFY_CONV
 fn step_2() -> Unit raise {
-  let t8 = @simp.rewrite_tac(@list.List([@class.not_forall_thm(), @class.not_imp(), @theorems.conj_assoc()]))
-  let t9 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@theorems.exists_unique_thm(), @class.de_morgan_thm(), @class.not_exists_thm()])), t8)
+  let t8 = @simp.rewrite_tac(@list.List([@class.thm("NOT_FORALL_THM"), @class.thm("NOT_IMP"), @theorems.thm("CONJ_ASSOC")]))
+  let t9 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@theorems.thm("EXISTS_UNIQUE_THM"), @class.thm("DE_MORGAN_THM"), @class.thm("NOT_EXISTS_THM")])), t8)
   let not_exists_unique_thm = @tactics.prove(@term_syntax.parse_term("!existsunique((x : _) => (P : (_) -> Bool)(x)) == ((∀ x : _, !P(x)) || (∃ x : _, ∃ x' : _, P(x) && P(x') && !(x == x')))"), t9)
   let t10 = @class.taut(@term_syntax.parse_term("!((p : Bool) && (q : Bool) || !p && (r : Bool)) == (p && !q || !p && !r)"))
   let t11 = @class.taut(@term_syntax.parse_term("((p : Bool) == (q : Bool)) == (p && q || !p && !q)"))
@@ -56,7 +62,7 @@ fn step_2() -> Unit raise {
   let t14 = @class.taut(@term_syntax.parse_term("!((p : Bool) → (q : Bool)) == (p && !q)"))
   let t15 = @class.taut(@term_syntax.parse_term("!((p : Bool) || (q : Bool)) == (!p && !q)"))
   let t16 = @class.taut(@term_syntax.parse_term("!((p : Bool) && (q : Bool)) == (!p || !q)"))
-  let tauts = @list.List([@class.taut(@term_syntax.parse_term("!!(p : Bool) == p")), t16, t15, t14, t13, @class.not_forall_thm(), @class.not_exists_thm(), @theorems.exists_unique_thm(), not_exists_unique_thm, t12, t11, t10])
+  let tauts = @list.List([@class.taut(@term_syntax.parse_term("!!(p : Bool) == p")), t16, t15, t14, t13, @class.thm("NOT_FORALL_THM"), @class.thm("NOT_EXISTS_THM"), @theorems.thm("EXISTS_UNIQUE_THM"), not_exists_unique_thm, t12, t11, t10])
   qe_simplify_conv_c.set(@simp.gen_rewrite_conv(fn(x17 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     let s18 = @equal.top_sweep_conv(x17)
     fn(x19 : @kernel.Term) -> @kernel.Thm raise {
@@ -81,12 +87,6 @@ fn step_3() -> Unit raise {
 }
 
 ///|
-/// `OR_ASSOC`
-pub fn or_assoc() -> @kernel.Thm {
-  thm_store.get("OR_ASSOC")
-}
-
-///|
 /// forall_thm
 fn step_4() -> Unit raise {
   let t20 = @meson.meson_tac(@list.List([]))
@@ -94,15 +94,9 @@ fn step_4() -> Unit raise {
 }
 
 ///|
-/// `forall_thm`
-pub fn forall_thm() -> @kernel.Thm {
-  thm_store.get("forall_thm")
-}
-
-///|
 /// or_exists_conv
 fn step_5() -> Unit raise {
-  or_exists_conv_c.set(@simp.pure_rewrite_conv(@list.List([@theorems.or_exists_thm()])))
+  or_exists_conv_c.set(@simp.pure_rewrite_conv(@list.List([@theorems.thm("OR_EXISTS_THM")])))
 }
 
 ///|
@@ -117,7 +111,7 @@ pub fn or_exists_conv(x : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// triv_exists_conv
 fn step_6() -> Unit raise {
-  triv_exists_conv_c.set(@simp.rewr_conv(@theorems.exists_simp()))
+  triv_exists_conv_c.set(@simp.rewr_conv(@theorems.thm("EXISTS_SIMP")))
 }
 
 ///|
@@ -132,7 +126,7 @@ pub fn triv_exists_conv(x : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// push_exists_conv
 fn step_7() -> Unit raise {
-  push_exists_conv_c.set(@simp.rewr_conv(@theorems.right_exists_and_thm()))
+  push_exists_conv_c.set(@simp.rewr_conv(@theorems.thm("RIGHT_EXISTS_AND_THM")))
 }
 
 ///|
@@ -240,7 +234,7 @@ fn qelift_conv_l(nfn_conv : (@kernel.Term) -> @kernel.Thm raise, afn_conv : (@li
       } else {
         if @basics.is_forall(fm) {
           let (x, p_1) = @basics.dest_forall(fm)
-          let nex_thm = @equal.beta_rule(@bool.ispec(@kernel.mk_abs(x, p_1), forall_thm()))
+          let nex_thm = @equal.beta_rule(@bool.ispec(@kernel.mk_abs(x, p_1), thm_store.get("forall_thm")))
           let nex_thm_p = @equal.conv_rule(@equal.land_conv(@equal.rand_conv(@equal.alpha_conv(x))), nex_thm)
           let nex_thm_p_p = @equal.conv_rule(@equal.rand_conv(@equal.rand_conv(@equal.rand_conv(@equal.alpha_conv(x)))), nex_thm_p)
           let elim_thm = qelift_conv(vars, @bool.mk_exists(x, @bool.mk_neg(p_1)))
@@ -250,10 +244,10 @@ fn qelift_conv_l(nfn_conv : (@kernel.Term) -> @kernel.Thm raise, afn_conv : (@li
             let (x_1, p_2) = @basics.dest_exists(fm)
             let thm1_2 = qelift_conv(vars.prepend(x_1), p_2)
             let thm1a = @drule.mk_exists_rule(x_1, thm1_2)
-            let thm1b = @simp.pure_rewrite_rule(@list.List([or_assoc()]))(thm1a)
+            let thm1b = @simp.pure_rewrite_rule(@list.List([thm_store.get("OR_ASSOC")]))(thm1a)
             let thm2_1 = nfn_conv(@equal.rhs(@kernel.concl(thm1_2)))
             let thm2a = @drule.mk_exists_rule(x_1, thm2_1)
-            let thm2b = @simp.pure_rewrite_rule(@list.List([or_assoc()]))(thm2a)
+            let thm2b = @simp.pure_rewrite_rule(@list.List([thm_store.get("OR_ASSOC")]))(thm2a)
             let djs = @basics.disjuncts(@equal.rhs(@kernel.concl(thm2_1)))
             let djthms = @lib.map((x27 : @kernel.Term) => qelim(x_1, vars, x27), djs)
             let thm3 = @lib.end_itlist(fn(x28 : @kernel.Thm, x29 : @kernel.Thm) -> @kernel.Thm raise {

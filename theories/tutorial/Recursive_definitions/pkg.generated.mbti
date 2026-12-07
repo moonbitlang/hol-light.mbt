@@ -6,29 +6,9 @@ import {
 }
 
 // Values
-pub fn binom() -> @hol_light_kernel.Thm
-
-pub fn binom_fact() -> @hol_light_kernel.Thm
-
-pub fn binom_lt() -> @hol_light_kernel.Thm
-
-pub fn binom_refl() -> @hol_light_kernel.Thm
-
-pub fn binomial_theorem() -> @hol_light_kernel.Thm
-
-pub fn fib() -> @hol_light_kernel.Thm
-
-pub fn fib2() -> @hol_light_kernel.Thm
-
-pub fn fusc() -> @hol_light_kernel.Thm
-
-pub fn fusc_def() -> @hol_light_kernel.Thm
-
-pub fn halve() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
-pub fn unknown() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

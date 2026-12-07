@@ -6,27 +6,9 @@ import {
 }
 
 // Values
-pub fn fta() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
-pub fn nproduct() -> @hol_light_kernel.Thm
-
-pub fn nproduct_cancel_prime() -> @hol_light_kernel.Thm
-
-pub fn nproduct_clauses() -> @hol_light_kernel.Thm
-
-pub fn nproduct_eq() -> @hol_light_kernel.Thm
-
-pub fn nproduct_eq_1_eq() -> @hol_light_kernel.Thm
-
-pub fn nproduct_eq_gen() -> @hol_light_kernel.Thm
-
-pub fn nproduct_splitoff() -> @hol_light_kernel.Thm
-
-pub fn nproduct_splitoff_hack() -> @hol_light_kernel.Thm
-
-pub fn prime_divides_nproduct() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

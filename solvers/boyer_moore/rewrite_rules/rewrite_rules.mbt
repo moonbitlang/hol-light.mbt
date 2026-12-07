@@ -4,6 +4,12 @@
 let thm_store : @theory.Store = @theory.store("Boyer_Moore/rewrite_rules")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// `is_permutative`
 pub fn is_permutative(x1 : @kernel.Term) -> Bool raise {
   let tm = x1
@@ -220,12 +226,6 @@ fn step_1() -> Unit raise {
 }
 
 ///|
-/// `NOT_IMP_EQ_EQ_EQ_OR`
-pub fn not_imp_eq_eq_eq_or() -> @kernel.Thm {
-  thm_store.get("NOT_IMP_EQ_EQ_EQ_OR")
-}
-
-///|
 /// IMP_EQ_EQ_EQ_OR_NOT
 fn step_2() -> Unit raise {
   let t40 = @simp.rewrite_tac(@list.List([]))
@@ -233,12 +233,6 @@ fn step_2() -> Unit raise {
   let t38 = @class.bool_cases_tac(@term_syntax.parse_term("(y : Bool)"))
   let t41 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@class.bool_cases_tac(@term_syntax.parse_term("(x : Bool)")), t38), t39), t40)
   thm_store.set("IMP_EQ_EQ_EQ_OR_NOT", @tactics.prove(@term_syntax.parse_term("((x : Bool) → (y : Bool) == (y' : Bool)) == ((y || !x) == (y' || !x))"), t41))
-}
-
-///|
-/// `IMP_EQ_EQ_EQ_OR_NOT`
-pub fn imp_eq_eq_eq_or_not() -> @kernel.Thm {
-  thm_store.get("IMP_EQ_EQ_EQ_OR_NOT")
 }
 
 ///|
@@ -253,12 +247,6 @@ fn step_3() -> Unit raise {
 }
 
 ///|
-/// `NOT_IMP_EQ_OR_EQ_EQ_OR_OR`
-pub fn not_imp_eq_or_eq_eq_or_or() -> @kernel.Thm {
-  thm_store.get("NOT_IMP_EQ_OR_EQ_EQ_OR_OR")
-}
-
-///|
 /// IMP_EQ_OR_EQ_EQ_OR_NOT_OR
 fn step_4() -> Unit raise {
   let t50 = @simp.rewrite_tac(@list.List([]))
@@ -267,12 +255,6 @@ fn step_4() -> Unit raise {
   let t47 = @class.bool_cases_tac(@term_syntax.parse_term("(y : Bool)"))
   let t51 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@class.bool_cases_tac(@term_syntax.parse_term("(x : Bool)")), t47), t48), t49), t50)
   thm_store.set("IMP_EQ_OR_EQ_EQ_OR_NOT_OR", @tactics.prove(@term_syntax.parse_term("((x : Bool) → ((y : Bool) || (t : Bool)) == ((y' : Bool) || t)) == ((y || !x || t) == (y' || !x || t))"), t51))
-}
-
-///|
-/// `IMP_EQ_OR_EQ_EQ_OR_NOT_OR`
-pub fn imp_eq_or_eq_eq_or_not_or() -> @kernel.Thm {
-  thm_store.get("IMP_EQ_OR_EQ_EQ_OR_NOT_OR")
 }
 
 ///|
@@ -286,12 +268,6 @@ fn step_5() -> Unit raise {
 }
 
 ///|
-/// `IMP_EQ_EQ_EQ_NOT_OR`
-pub fn imp_eq_eq_eq_not_or() -> @kernel.Thm {
-  thm_store.get("IMP_EQ_EQ_EQ_NOT_OR")
-}
-
-///|
 /// IMP_NOT_EQ_EQ_EQ_OR
 fn step_6() -> Unit raise {
   let t58 = @simp.rewrite_tac(@list.List([]))
@@ -302,39 +278,9 @@ fn step_6() -> Unit raise {
 }
 
 ///|
-/// `IMP_NOT_EQ_EQ_EQ_OR`
-pub fn imp_not_eq_eq_eq_or() -> @kernel.Thm {
-  thm_store.get("IMP_NOT_EQ_EQ_EQ_OR")
-}
-
-///|
-/// `T_OR`
-pub fn t_or() -> @kernel.Thm {
-  thm_store.get("T_OR")
-}
-
-///|
-/// `OR_T`
-pub fn or_t() -> @kernel.Thm {
-  thm_store.get("OR_T")
-}
-
-///|
-/// `F_OR`
-pub fn f_or() -> @kernel.Thm {
-  thm_store.get("F_OR")
-}
-
-///|
-/// `OR_F`
-pub fn or_f() -> @kernel.Thm {
-  thm_store.get("OR_F")
-}
-
-///|
 /// T_OR, OR_T, F_OR, OR_F
 fn step_7() -> Unit raise {
-  match @bool.conjuncts_rule(@bool.spec_all(@theorems.or_clauses())) {
+  match @bool.conjuncts_rule(@bool.spec_all(@theorems.thm("OR_CLAUSES"))) {
     More(t_or, tail=More(or_t, tail=More(f_or, tail=More(or_f, tail=More(_, tail=Empty))))) => {
       thm_store.set("T_OR", t_or)
       thm_store.set("OR_T", or_t)
@@ -354,15 +300,15 @@ pub fn under_disj_disch(x60 : @kernel.Term, x61 : @kernel.Thm) -> @kernel.Thm ra
   try {
     let rewrite = if @basics.is_disj(@equal.lhs(@kernel.concl(th))) {
       if @basics.is_neg(tm) {
-        not_imp_eq_or_eq_eq_or_or()
+        thm_store.get("NOT_IMP_EQ_OR_EQ_EQ_OR_OR")
       } else {
-        imp_eq_or_eq_eq_or_not_or()
+        thm_store.get("IMP_EQ_OR_EQ_EQ_OR_NOT_OR")
       }
     } else {
       if @basics.is_neg(tm) {
-        not_imp_eq_eq_eq_or()
+        thm_store.get("NOT_IMP_EQ_EQ_EQ_OR")
       } else {
-        imp_eq_eq_eq_or_not()
+        thm_store.get("IMP_EQ_EQ_EQ_OR_NOT")
       }
     }
     let t62 = @bool.disch(tm, th)
@@ -380,9 +326,9 @@ pub fn over_disj_disch(x63 : @kernel.Term, x64 : @kernel.Thm) -> @kernel.Thm rai
   let th = x64
   try {
     let rewrite = if @basics.is_neg(tm) {
-      imp_not_eq_eq_eq_or()
+      thm_store.get("IMP_NOT_EQ_EQ_EQ_OR")
     } else {
-      imp_eq_eq_eq_not_or()
+      thm_store.get("IMP_EQ_EQ_EQ_NOT_OR")
     }
     let t65 = @bool.disch(tm, th)
     @equal.conv_rule(@simp.rewr_conv(rewrite), t65)
@@ -406,7 +352,7 @@ pub fn multi_disj_disch(x66 : (@list.List[@kernel.Term], @list.List[@kernel.Term
       Failure(_) => false
       e => raise e
     }) {
-      @equal.conv_rule(@equal.rand_conv(@simp.rewr_conv(t_or())), th1)
+      @equal.conv_rule(@equal.rand_conv(@simp.rewr_conv(thm_store.get("T_OR"))), th1)
     } else {
       if (try {
         @support.is_f(@basics.dest_disj(tm1).0)
@@ -414,14 +360,14 @@ pub fn multi_disj_disch(x66 : (@list.List[@kernel.Term], @list.List[@kernel.Term
         Failure(_) => false
         e => raise e
       }) {
-        @equal.conv_rule(@equal.rand_conv(@simp.rewr_conv(f_or())), th1)
+        @equal.conv_rule(@equal.rand_conv(@simp.rewr_conv(thm_store.get("F_OR"))), th1)
       } else {
         th1
       }
     }
     let tm2 = @equal.rhs(@kernel.concl(th2))
     let rule : (@kernel.Thm) -> @kernel.Thm raise = if @support.is_t(tm2) {
-      let t68 = @equal.rand_conv(@simp.rewr_conv(or_t()))
+      let t68 = @equal.rand_conv(@simp.rewr_conv(thm_store.get("OR_T")))
       (x69 : @kernel.Thm) => @equal.conv_rule(t68, x69)
     } else {
       fn(x70 : @kernel.Thm) -> @kernel.Thm {

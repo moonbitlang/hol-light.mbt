@@ -4,6 +4,12 @@
 let thm_store : @theory.Store = @theory.store("Formal_ineqs/trig/sin_eval")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// Formal_ineqs/trig/sin_eval.hl:35
 fn step_1() -> Unit raise {
   @realax.prioritize_real(())
@@ -12,7 +18,7 @@ fn step_1() -> Unit raise {
 ///|
 /// th_rule
 fn step_2() -> Unit raise {
-  let t1 = @simp.pure_rewrite_rule(@list.List([@equal.gsym(@theorems.imp_imp())]))
+  let t1 = @simp.pure_rewrite_rule(@list.List([@equal.gsym(@theorems.thm("IMP_IMP"))]))
   th_rule_c.set(fn(x2 : @kernel.Thm) -> @kernel.Thm raise {
     @bool.undisch_all(t1(x2))
   })
@@ -30,20 +36,14 @@ pub fn th_rule(x : @kernel.Thm) -> @kernel.Thm raise {
 ///|
 /// cos_pi2_eq_sin
 fn step_3() -> Unit raise {
-  let t3 = @simp.rewrite_tac(@list.List([@transcendentals.sin_cos(), @calc_rat.real_arith(@term_syntax.parse_term("pi / real_of_num(2) - (x : Real) == -(x - pi / real_of_num(2))")), @transcendentals.cos_neg()]))
+  let t3 = @simp.rewrite_tac(@list.List([@transcendentals.thm("SIN_COS"), @calc_rat.real_arith(@term_syntax.parse_term("pi / real_of_num(2) - (x : Real) == -(x - pi / real_of_num(2))")), @transcendentals.thm("COS_NEG")]))
   thm_store.set("cos_pi2_eq_sin", @tactics.prove(@term_syntax.parse_term("cos((x : Real) - pi / real_of_num(2)) == sin(x)"), t3))
-}
-
-///|
-/// `cos_pi2_eq_sin` (not in the signature of its module)
-pub fn cos_pi2_eq_sin() -> @kernel.Thm {
-  thm_store.get("cos_pi2_eq_sin")
 }
 
 ///|
 /// sin_reduce_th
 fn step_4() -> Unit raise {
-  let t5 = @simp.rewrite_tac(@list.List([cos_pi2_eq_sin()]))
+  let t5 = @simp.rewrite_tac(@list.List([thm_store.get("cos_pi2_eq_sin")]))
   let t6 = (@term_syntax.parse_term("interval_arith(cos((x : Real) - pi / real_of_num(2)), ((low : Real), (high : Real))) → interval_arith(sin(x), (low, high))"), t5)
   thm_store.set("sin_reduce_th", th_rule((fn(x4 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x4.0, x4.1)
@@ -51,25 +51,13 @@ fn step_4() -> Unit raise {
 }
 
 ///|
-/// `sin_reduce_th` (not in the signature of its module)
-pub fn sin_reduce_th() -> @kernel.Thm {
-  thm_store.get("sin_reduce_th")
-}
-
-///|
 /// translate_interval_const
 fn step_5() -> Unit raise {
-  let t8 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@interval_arith.interval_arith()])), @calc_rat.real_arith_tac)
+  let t8 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@interval_arith.thm("interval_arith")])), @calc_rat.real_arith_tac)
   let t9 = (@term_syntax.parse_term("interval_arith((x : Real), ((a : Real), (b : Real))) && interval_arith((c : Real), ((lo : Real), (hi : Real))) && (a1 : Real) <= a - hi && b - lo <= (b1 : Real) → interval_arith(x - c, (a1, b1))"), t8)
   thm_store.set("translate_interval_const", th_rule((fn(x7 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x7.0, x7.1)
   })(t9)))
-}
-
-///|
-/// `translate_interval_const` (not in the signature of its module)
-pub fn translate_interval_const() -> @kernel.Thm {
-  thm_store.get("translate_interval_const")
 }
 
 ///|
@@ -91,7 +79,7 @@ fn step_6() -> Unit raise {
       let b_sub_lo = @arith_float.float_sub_hi_v1(pp)(b_tm)(lo_tm)
       let a1_tm = @kernel.rand(@kernel.rator(@kernel.concl(a_sub_hi)))
       let b1_tm = @kernel.rand(@kernel.concl(b_sub_lo))
-      let th0 = @kernel.inst_rule(@list.List([(x_tm, @misc_vars.x_var_real()), (c_tm, @misc_vars.c_var_real()), (lo_tm, @misc_vars.lo_var_real()), (hi_tm, @misc_vars.hi_var_real()), (a_tm, @misc_vars.a_var_real()), (b_tm, @misc_vars.b_var_real()), (a1_tm, @misc_vars.a1_var_real()), (b1_tm, @misc_vars.b1_var_real())]), translate_interval_const())
+      let th0 = @kernel.inst_rule(@list.List([(x_tm, @misc_vars.x_var_real()), (c_tm, @misc_vars.c_var_real()), (lo_tm, @misc_vars.lo_var_real()), (hi_tm, @misc_vars.hi_var_real()), (a_tm, @misc_vars.a_var_real()), (b_tm, @misc_vars.b_var_real()), (a1_tm, @misc_vars.a1_var_real()), (b1_tm, @misc_vars.b1_var_real())]), thm_store.get("translate_interval_const"))
       @lib.itlist(@misc_functions.my_prove_hyp, @list.List([pi2_th, x_th, a_sub_hi, b_sub_lo]), th0)
     }
   })
@@ -117,7 +105,7 @@ pub fn float_interval_sin(x12 : Int64, x13 : @kernel.Thm) -> @kernel.Thm raise {
   let bounds = @kernel.rand(@kernel.concl(cos_x_pi2))
   let (ltm, high_tm) = @kernel.dest_comb(bounds)
   let low_tm = @kernel.rand(ltm)
-  let th0 = @kernel.inst_rule(@list.List([(x_tm, @misc_vars.x_var_real()), (low_tm, @misc_vars.low_var_real()), (high_tm, @misc_vars.high_var_real())]), sin_reduce_th())
+  let th0 = @kernel.inst_rule(@list.List([(x_tm, @misc_vars.x_var_real()), (low_tm, @misc_vars.low_var_real()), (high_tm, @misc_vars.high_var_real())]), thm_store.get("sin_reduce_th"))
   @misc_functions.my_prove_hyp(cos_x_pi2, th0)
 }
 

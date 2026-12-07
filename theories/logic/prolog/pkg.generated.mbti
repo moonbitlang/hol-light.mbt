@@ -6,83 +6,11 @@ import {
 }
 
 // Values
-pub fn all2_triv() -> @hol_light_kernel.Thm
-
-pub fn breakhorn() -> @hol_light_kernel.Thm
-
-pub fn conclusion() -> @hol_light_kernel.Thm
-
-pub fn conclusion_definite() -> @hol_light_kernel.Thm
-
-pub fn conclusion_definite_alt() -> @hol_light_kernel.Thm
-
-pub fn definite() -> @hol_light_kernel.Thm
-
-pub fn definite_imp_horn() -> @hol_light_kernel.Thm
-
-pub fn falsify() -> @hol_light_kernel.Thm
-
-pub fn falsify_definite() -> @hol_light_kernel.Thm
-
-pub fn falsify_finite() -> @hol_light_kernel.Thm
-
-pub fn gbackchain_cases() -> @hol_light_kernel.Thm
-
-pub fn gbackchain_complete() -> @hol_light_kernel.Thm
-
-pub fn gbackchain_induct() -> @hol_light_kernel.Thm
-
-pub fn gbackchain_minimal() -> @hol_light_kernel.Thm
-
-pub fn gbackchain_rules() -> @hol_light_kernel.Thm
-
-pub fn gbackchain_sound() -> @hol_light_kernel.Thm
-
-pub fn holds_falsify() -> @hol_light_kernel.Thm
-
-pub fn holds_horn() -> @hol_light_kernel.Thm
-
-pub fn holds_itlist_imp() -> @hol_light_kernel.Thm
-
-pub fn horn() -> @hol_light_kernel.Thm
-
-pub fn hypotheses() -> @hol_light_kernel.Thm
-
-pub fn hypotheses_conclusion() -> @hol_light_kernel.Thm
-
-pub fn ibackchain_cases() -> @hol_light_kernel.Thm
-
-pub fn ibackchain_complete() -> @hol_light_kernel.Thm
-
-pub fn ibackchain_induct() -> @hol_light_kernel.Thm
-
-pub fn ibackchain_minimal() -> @hol_light_kernel.Thm
-
-pub fn ibackchain_rules() -> @hol_light_kernel.Thm
-
-pub fn ibackchain_sound() -> @hol_light_kernel.Thm
-
-pub fn iminmodel() -> @hol_light_kernel.Thm
-
-pub fn iminmodel_interpretation() -> @hol_light_kernel.Thm
-
-pub fn iminmodel_minimal() -> @hol_light_kernel.Thm
-
-pub fn iminmodel_model() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
 pub fn load_alone() -> Unit
 
-pub fn minmodel() -> @hol_light_kernel.Thm
-
-pub fn minmodel_minimal() -> @hol_light_kernel.Thm
-
-pub fn minmodel_model() -> @hol_light_kernel.Thm
-
-pub fn reduce_horn_definite() -> @hol_light_kernel.Thm
-
-pub fn satisfies_image() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

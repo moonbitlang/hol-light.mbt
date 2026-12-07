@@ -6,87 +6,15 @@ import {
 }
 
 // Values
-pub fn admissible() -> @hol_light_kernel.Thm
-
-pub fn admissible_base() -> @hol_light_kernel.Thm
-
-pub fn admissible_comb() -> @hol_light_kernel.Thm
-
-pub fn admissible_cond() -> @hol_light_kernel.Thm
-
-pub fn admissible_const() -> @hol_light_kernel.Thm
-
-pub fn admissible_guarded_pattern() -> @hol_light_kernel.Thm
-
-pub fn admissible_imp_superadmissible() -> @hol_light_kernel.Thm
-
-pub fn admissible_lambda() -> @hol_light_kernel.Thm
-
-pub fn admissible_map() -> @hol_light_kernel.Thm
-
-pub fn admissible_match() -> @hol_light_kernel.Thm
-
-pub fn admissible_match_seqpattern() -> @hol_light_kernel.Thm
-
-pub fn admissible_nest() -> @hol_light_kernel.Thm
-
-pub fn admissible_nsum() -> @hol_light_kernel.Thm
-
-pub fn admissible_rand() -> @hol_light_kernel.Thm
-
-pub fn admissible_seqpattern() -> @hol_light_kernel.Thm
-
-pub fn admissible_sum() -> @hol_light_kernel.Thm
-
-pub fn admissible_unguarded_pattern() -> @hol_light_kernel.Thm
-
-pub fn casewise() -> @hol_light_kernel.Thm
-
-pub fn casewise_cases() -> @hol_light_kernel.Thm
-
-pub fn casewise_def() -> @hol_light_kernel.Thm
-
-pub fn casewise_works() -> @hol_light_kernel.Thm
-
 pub fn define_(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
 pub fn instantiate_casewise_recursion(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn match_seqpattern() -> @hol_light_kernel.Thm
 
 pub fn prove_general_recursive_function_exists(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
 pub fn pure_prove_recursive_function_exists(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn recursion_casewise() -> @hol_light_kernel.Thm
-
-pub fn recursion_casewise_pairwise() -> @hol_light_kernel.Thm
-
-pub fn recursion_superadmissible() -> @hol_light_kernel.Thm
-
-pub fn superadmissible() -> @hol_light_kernel.Thm
-
-pub fn superadmissible_cond() -> @hol_light_kernel.Thm
-
-pub fn superadmissible_const() -> @hol_light_kernel.Thm
-
-pub fn superadmissible_match_guarded_pattern() -> @hol_light_kernel.Thm
-
-pub fn superadmissible_match_seqpattern() -> @hol_light_kernel.Thm
-
-pub fn superadmissible_match_unguarded_pattern() -> @hol_light_kernel.Thm
-
-pub fn superadmissible_t() -> @hol_light_kernel.Thm
-
-pub fn superadmissible_tail() -> @hol_light_kernel.Thm
-
-pub fn tailadmissible() -> @hol_light_kernel.Thm
-
-pub fn wf_rec_cases() -> @hol_light_kernel.Thm
-
-pub fn wf_rec_cases_p() -> @hol_light_kernel.Thm
-
-pub fn wf_rec_tail_general_p() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

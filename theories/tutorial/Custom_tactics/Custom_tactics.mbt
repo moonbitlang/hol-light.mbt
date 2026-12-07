@@ -4,6 +4,12 @@
 let thm_store : @theory.Store = @theory.store("Tutorial/Custom_tactics")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// points
 fn step_1() -> Unit {
   points_c.set(@list.List([((0L, (-1L)), (0L, (-1L)), (2L, 0L)), ((0L, (-1L)), (0L, 0L), (2L, 0L)), ((0L, (-1L)), (0L, 1L), (2L, 0L)), ((0L, (-1L)), (2L, 0L), (0L, (-1L))), ((0L, (-1L)), (2L, 0L), (0L, 0L)), ((0L, (-1L)), (2L, 0L), (0L, 1L)), ((0L, 0L), (0L, (-1L)), (2L, 0L)), ((0L, 0L), (0L, 0L), (2L, 0L)), ((0L, 0L), (0L, 1L), (2L, 0L)), ((0L, 0L), (2L, 0L), ((-2L), 0L)), ((0L, 0L), (2L, 0L), (0L, (-1L))), ((0L, 0L), (2L, 0L), (0L, 0L)), ((0L, 0L), (2L, 0L), (0L, 1L)), ((0L, 0L), (2L, 0L), (2L, 0L)), ((0L, 1L), (0L, (-1L)), (2L, 0L)), ((0L, 1L), (0L, 0L), (2L, 0L)), ((0L, 1L), (0L, 1L), (2L, 0L)), ((0L, 1L), (2L, 0L), (0L, (-1L))), ((0L, 1L), (2L, 0L), (0L, 0L)), ((0L, 1L), (2L, 0L), (0L, 1L)), ((2L, 0L), ((-2L), 0L), (0L, 0L)), ((2L, 0L), (0L, (-1L)), (0L, (-1L))), ((2L, 0L), (0L, (-1L)), (0L, 0L)), ((2L, 0L), (0L, (-1L)), (0L, 1L)), ((2L, 0L), (0L, 0L), ((-2L), 0L)), ((2L, 0L), (0L, 0L), (0L, (-1L))), ((2L, 0L), (0L, 0L), (0L, 0L)), ((2L, 0L), (0L, 0L), (0L, 1L)), ((2L, 0L), (0L, 0L), (2L, 0L)), ((2L, 0L), (0L, 1L), (0L, (-1L))), ((2L, 0L), (0L, 1L), (0L, 0L)), ((2L, 0L), (0L, 1L), (0L, 1L)), ((2L, 0L), (2L, 0L), (0L, 0L))]))
@@ -158,14 +164,8 @@ pub fn hol_of_point(x : ((Int64, Int64), (Int64, Int64), (Int64, Int64))) -> @ke
 ///|
 /// SQRT_2_POW
 fn step_7() -> Unit raise {
-  let t24 = @simp.simp_tac(@list.List([@real.sqrt_pow_2(), @analysis.real_pos()]))
+  let t24 = @simp.simp_tac(@list.List([@real.thm("SQRT_POW_2"), @analysis.thm("REAL_POS")]))
   thm_store.set("SQRT_2_POW", @tactics.prove(@term_syntax.parse_term("pow(sqrt(real_of_num(2)), 2) == real_of_num(2)"), t24))
-}
-
-///|
-/// `SQRT_2_POW`
-pub fn sqrt_2_pow() -> @kernel.Thm {
-  thm_store.get("SQRT_2_POW")
 }
 
 ///|
@@ -176,13 +176,13 @@ fn step_8() -> Unit raise {
   prove_nontrivial_c.set(fn(x25 : ((Int64, Int64), (Int64, Int64), (Int64, Int64))) -> @kernel.Thm raise {
     let x = x25
     let t30 = @tactics.conv_tac(@calc_rat.real_ring)
-    let t29 = @tactics.mp_tac(sqrt_2_pow())
+    let t29 = @tactics.mp_tac(thm_store.get("SQRT_2_POW"))
     let t31 = @tactics.then_tac(@tactics.then_tac(@simp.gen_rewrite_tac(fn(x26 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
       let s27 = @equal.rand_conv(x26)
       fn(x28 : @kernel.Term) -> @kernel.Thm raise {
         s27(x28)
       }
-    }, @list.List([@Vectors.vector_zero()])), t29), t30)
+    }, @list.List([@Vectors.thm("VECTOR_ZERO")])), t29), t30)
     @tactics.prove(@kernel.vsubst(@list.List([(hol_of_point(x), xtm)]), ptm), t31)
   })
 }
@@ -203,8 +203,8 @@ fn step_9() -> Unit raise {
   prove_orthogonal_c.set(fn(x32 : (((Int64, Int64), (Int64, Int64), (Int64, Int64)), ((Int64, Int64), (Int64, Int64), (Int64, Int64)))) -> @kernel.Thm raise {
     let (x, y) = x32
     let t35 = @tactics.conv_tac(@calc_rat.real_ring)
-    let t34 = @tactics.mp_tac(sqrt_2_pow())
-    let t36 = @tactics.then_tac(@tactics.then_tac(@simp.once_rewrite_tac(@list.List([@Vectors.orthogonal_vector()])), t34), t35)
+    let t34 = @tactics.mp_tac(thm_store.get("SQRT_2_POW"))
+    let t36 = @tactics.then_tac(@tactics.then_tac(@simp.once_rewrite_tac(@list.List([@Vectors.thm("ORTHOGONAL_VECTOR")])), t34), t35)
     let t33 = hol_of_point(y)
     @tactics.prove(@basics.list_mk_comb(ptm, @list.List([hol_of_point(x), t33])), t36)
   })
@@ -340,33 +340,21 @@ fn step_11() -> Unit raise {
 }
 
 ///|
-/// `KOCHEN_SPECKER_LEMMA`
-pub fn kochen_specker_lemma() -> @kernel.Thm {
-  thm_store.get("KOCHEN_SPECKER_LEMMA")
-}
-
-///|
 /// NONTRIVIAL_CROSS
 fn step_12() -> Unit raise {
-  let t75 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@equal.gsym(@vectors.dot_eq_0())])), @Vectors.vec3_tac)
+  let t75 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@equal.gsym(@vectors.thm("DOT_EQ_0"))])), @Vectors.vec3_tac)
   thm_store.set("NONTRIVIAL_CROSS", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, 3], ∀ y : Cart[Real, 3], orthogonal(x, y) && !(x == vec(0)) && !(y == vec(0)) → !(cross(x, y) == vec(0))"), t75))
-}
-
-///|
-/// `NONTRIVIAL_CROSS`
-pub fn nontrivial_cross() -> @kernel.Thm {
-  thm_store.get("NONTRIVIAL_CROSS")
 }
 
 ///|
 /// KOCHEN_SPECKER_PARADOX
 fn step_13() -> Unit raise {
-  let t86 = @meson.asm_meson_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("!(1 == 0)")), nontrivial_cross(), @Vectors.orthogonal_cross()]))
+  let t86 = @meson.asm_meson_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("!(1 == 0)")), thm_store.get("NONTRIVIAL_CROSS"), @Vectors.thm("ORTHOGONAL_CROSS")]))
   let t85 = @tactics.disch_then(fn(x83 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let th = x83
     @tactics.then_tac(@tactics.strip_tac, @tactics.mp_tac(th))
   })
-  let t82 = @tactics.repeat_tac(@tactics.then_tac(@tactics.match_mp_tac(@theorems.mono_forall()), @tactics.gen_tac))
+  let t82 = @tactics.repeat_tac(@tactics.then_tac(@tactics.match_mp_tac(@theorems.thm("MONO_FORALL")), @tactics.gen_tac))
   let t81 = @tactics.pop_assum(fn(x78 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s79 = @tactics.mp_tac(x78)
     fn(x80 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
@@ -374,15 +362,9 @@ fn step_13() -> Unit raise {
     }
   })
   let t77 = @simp.asm_rewrite_tac(@list.List([]))
-  let t76 = @tactics.mp_tac(@bool.spec(@term_syntax.parse_term("(x : Cart[Real, 3]) => (spin : (Cart[Real, 3]) -> Num)(x) == 1"), kochen_specker_lemma()))
+  let t76 = @tactics.mp_tac(@bool.spec(@term_syntax.parse_term("(x : Cart[Real, 3]) => (spin : (Cart[Real, 3]) -> Num)(x) == 1"), thm_store.get("KOCHEN_SPECKER_LEMMA")))
   let t87 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t76), t77), @tactics.conj_tac), t81), t82), t85), t86)
   thm_store.set("KOCHEN_SPECKER_PARADOX", @tactics.prove(@term_syntax.parse_term("!(∃ spin : (Cart[Real, 3]) -> Num, ∀ x : Cart[Real, 3], ∀ y : Cart[Real, 3], ∀ z : Cart[Real, 3], !(x == vec(0)) && !(y == vec(0)) && !(z == vec(0)) && orthogonal(x, y) && orthogonal(x, z) && orthogonal(y, z) → spin(x) == 0 && spin(y) == 1 && spin(z) == 1 || spin(x) == 1 && spin(y) == 0 && spin(z) == 1 || spin(x) == 1 && spin(y) == 1 && spin(z) == 0)"), t87))
-}
-
-///|
-/// `KOCHEN_SPECKER_PARADOX`
-pub fn kochen_specker_paradox() -> @kernel.Thm {
-  thm_store.get("KOCHEN_SPECKER_PARADOX")
 }
 
 ///|

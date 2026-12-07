@@ -26,11 +26,11 @@ test "100/thales matches 100/thales.ml" {
   log.show_theory_trace("100/thales")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("BETWEEN_THM", () => sthm(@thales.between_thm()))
-  log.attempt("length_def", () => sthm(@thales.length_def()))
-  log.attempt("is_midpoint", () => sthm(@thales.is_midpoint()))
-  log.attempt("MIDPOINT", () => sthm(@thales.midpoint()))
-  log.attempt("THALES", () => sthm(@thales.thales()))
+  log.attempt("BETWEEN_THM", () => sthm(@thales.thm("BETWEEN_THM")))
+  log.attempt("length_def", () => sthm(@thales.thm("length_def")))
+  log.attempt("is_midpoint", () => sthm(@thales.thm("is_midpoint")))
+  log.attempt("MIDPOINT", () => sthm(@thales.thm("MIDPOINT")))
+  log.attempt("THALES", () => sthm(@thales.thm("THALES")))
   // END generated theorem list
   let tm = @term_syntax.parse_term
   log.attempt("types", () => {

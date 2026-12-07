@@ -22,17 +22,17 @@ test "Tutorial/Embedding_of_logics_shallow matches Tutorial/Embedding_of_logics_
   log.show_theory_trace("Tutorial/Embedding_of_logics_shallow")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("false_def", () => sthm(@Embedding_of_logics_shallow.false_def()))
-  log.attempt("true_def", () => sthm(@Embedding_of_logics_shallow.true_def()))
-  log.attempt("not_def", () => sthm(@Embedding_of_logics_shallow.not_def()))
-  log.attempt("and_def", () => sthm(@Embedding_of_logics_shallow.and_def()))
-  log.attempt("or_def", () => sthm(@Embedding_of_logics_shallow.or_def()))
-  log.attempt("imp_def", () => sthm(@Embedding_of_logics_shallow.imp_def()))
-  log.attempt("iff_def", () => sthm(@Embedding_of_logics_shallow.iff_def()))
-  log.attempt("forever", () => sthm(@Embedding_of_logics_shallow.forever()))
-  log.attempt("sometime", () => sthm(@Embedding_of_logics_shallow.sometime()))
-  log.attempt("next", () => sthm(@Embedding_of_logics_shallow.next()))
-  log.attempt("until", () => sthm(@Embedding_of_logics_shallow.until()))
+  log.attempt("false_def", () => sthm(@Embedding_of_logics_shallow.thm("false_def")))
+  log.attempt("true_def", () => sthm(@Embedding_of_logics_shallow.thm("true_def")))
+  log.attempt("not_def", () => sthm(@Embedding_of_logics_shallow.thm("not_def")))
+  log.attempt("and_def", () => sthm(@Embedding_of_logics_shallow.thm("and_def")))
+  log.attempt("or_def", () => sthm(@Embedding_of_logics_shallow.thm("or_def")))
+  log.attempt("imp_def", () => sthm(@Embedding_of_logics_shallow.thm("imp_def")))
+  log.attempt("iff_def", () => sthm(@Embedding_of_logics_shallow.thm("iff_def")))
+  log.attempt("forever", () => sthm(@Embedding_of_logics_shallow.thm("forever")))
+  log.attempt("sometime", () => sthm(@Embedding_of_logics_shallow.thm("sometime")))
+  log.attempt("next", () => sthm(@Embedding_of_logics_shallow.thm("next")))
+  log.attempt("until", () => sthm(@Embedding_of_logics_shallow.thm("until")))
   // END generated theorem list
   let tm = @term_syntax.parse_term
   log.attempt("types", () => {

@@ -22,9 +22,9 @@ test "100/div3 matches 100/div3.ml" {
   log.show_theory_trace("100/div3")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("EXP_10_CONG_3", () => sthm(@div3.exp_10_cong_3()))
-  log.attempt("SUM_CONG_3", () => sthm(@div3.sum_cong_3()))
-  log.attempt("DIVISIBILITY_BY_3", () => sthm(@div3.divisibility_by_3()))
+  log.attempt("EXP_10_CONG_3", () => sthm(@div3.thm("EXP_10_CONG_3")))
+  log.attempt("SUM_CONG_3", () => sthm(@div3.thm("SUM_CONG_3")))
+  log.attempt("DIVISIBILITY_BY_3", () => sthm(@div3.thm("DIVISIBILITY_BY_3")))
   // END generated theorem list
   let tm = @term_syntax.parse_term
   log.attempt("types", () => {

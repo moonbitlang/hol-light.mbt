@@ -23,59 +23,59 @@ test "Tutorial/HOL_as_a_functional_programming_language matches Tutorial/HOL_as_
   log.capture_stdout()
   // BEGIN generated theorem list
   log.attempt("ite_INDUCT", () => {
-    sthm(@HOL_as_a_functional_programming_language.ite_induct())
+    sthm(@HOL_as_a_functional_programming_language.thm("ite_INDUCT"))
   })
   log.attempt("ite_RECURSION", () => {
-    sthm(@HOL_as_a_functional_programming_language.ite_recursion())
+    sthm(@HOL_as_a_functional_programming_language.thm("ite_RECURSION"))
   })
-  log.attempt("eth", () => sthm(@HOL_as_a_functional_programming_language.eth()))
+  log.attempt("eth", () => sthm(@HOL_as_a_functional_programming_language.thm("eth")))
   log.attempt("sizeof", () => {
-    sthm(@HOL_as_a_functional_programming_language.sizeof_())
+    sthm(@HOL_as_a_functional_programming_language.thm("sizeof"))
   })
   log.attempt("eth'", () => {
-    sthm(@HOL_as_a_functional_programming_language.eth_p())
+    sthm(@HOL_as_a_functional_programming_language.thm("eth'"))
   })
   log.attempt("norm", () => {
-    sthm(@HOL_as_a_functional_programming_language.norm())
+    sthm(@HOL_as_a_functional_programming_language.thm("norm"))
   })
   log.attempt("SIZEOF_INDUCT", () => {
-    sthm(@HOL_as_a_functional_programming_language.sizeof_induct())
+    sthm(@HOL_as_a_functional_programming_language.thm("SIZEOF_INDUCT"))
   })
   log.attempt("SIZEOF_NZ", () => {
-    sthm(@HOL_as_a_functional_programming_language.sizeof_nz())
+    sthm(@HOL_as_a_functional_programming_language.thm("SIZEOF_NZ"))
   })
   log.attempt("ITE_INDUCT", () => {
-    sthm(@HOL_as_a_functional_programming_language.ite_induct_v1())
+    sthm(@HOL_as_a_functional_programming_language.thm("ITE_INDUCT"))
   })
   log.attempt("normalized", () => {
-    sthm(@HOL_as_a_functional_programming_language.normalized())
+    sthm(@HOL_as_a_functional_programming_language.thm("normalized"))
   })
   log.attempt("NORMALIZED_NORM", () => {
-    sthm(@HOL_as_a_functional_programming_language.normalized_norm())
+    sthm(@HOL_as_a_functional_programming_language.thm("NORMALIZED_NORM"))
   })
   log.attempt("NORMALIZED_INDUCT", () => {
-    sthm(@HOL_as_a_functional_programming_language.normalized_induct())
+    sthm(@HOL_as_a_functional_programming_language.thm("NORMALIZED_INDUCT"))
   })
   log.attempt("holds", () => {
-    sthm(@HOL_as_a_functional_programming_language.holds())
+    sthm(@HOL_as_a_functional_programming_language.thm("holds"))
   })
   log.attempt("HOLDS_NORM", () => {
-    sthm(@HOL_as_a_functional_programming_language.holds_norm())
+    sthm(@HOL_as_a_functional_programming_language.thm("HOLDS_NORM"))
   })
   log.attempt("taut", () => {
-    sthm(@HOL_as_a_functional_programming_language.taut())
+    sthm(@HOL_as_a_functional_programming_language.thm("taut"))
   })
   log.attempt("tautology", () => {
-    sthm(@HOL_as_a_functional_programming_language.tautology())
+    sthm(@HOL_as_a_functional_programming_language.thm("tautology"))
   })
   log.attempt("NORMALIZED_TAUT", () => {
-    sthm(@HOL_as_a_functional_programming_language.normalized_taut())
+    sthm(@HOL_as_a_functional_programming_language.thm("NORMALIZED_TAUT"))
   })
   log.attempt("TAUTOLOGY", () => {
-    sthm(@HOL_as_a_functional_programming_language.tautology_v1())
+    sthm(@HOL_as_a_functional_programming_language.thm("TAUTOLOGY"))
   })
   log.attempt("HOLDS_BACK", () => {
-    sthm(@HOL_as_a_functional_programming_language.holds_back())
+    sthm(@HOL_as_a_functional_programming_language.thm("HOLDS_BACK"))
   })
   // END generated theorem list
   let tm = @term_syntax.parse_term

@@ -4,24 +4,24 @@
 let thm_store : @theory.Store = @theory.store("Rqe/list_rewrites")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// NOT_NIL
 fn step_1() -> Unit raise {
-  let t1 = @meson.asm_meson_tac(@list.List([@lists.not_cons_nil()]))
-  let t2 = @meson.meson_tac(@list.List([@lists.list_cases()]))
+  let t1 = @meson.asm_meson_tac(@list.List([@lists.thm("NOT_CONS_NIL")]))
+  let t2 = @meson.meson_tac(@list.List([@lists.thm("list_CASES")]))
   let t3 = @list.List([@tactics.then_tac(@tactics.strip_tac, @tactics.eq_tac), t2, @tactics.strip_tac, t1])
   thm_store.set("NOT_NIL", @rqe_tactics_ext.prove_by_refinement(@term_syntax.parse_term("∀ l : List[A], !(l == NIL) == (∃ h : A, ∃ t : List[A], l == CONS(h, t))"), t3))
 }
 
 ///|
-/// `NOT_NIL`
-pub fn not_nil() -> @kernel.Thm {
-  thm_store.get("NOT_NIL")
-}
-
-///|
 /// LIST_REWRITES
 fn step_2() -> Unit {
-  list_rewrites_c.set(Ref::{ val: @list.List([@lists.not_cons_nil(), @lists.hd(), @lists.tl(), @lists.cons_11(), @lists.length(), @lists.last(), @lists.list_cases(), not_nil()]) })
+  list_rewrites_c.set(Ref::{ val: @list.List([@lists.thm("NOT_CONS_NIL"), @lists.thm("HD"), @lists.thm("TL"), @lists.thm("CONS_11"), @lists.thm("LENGTH"), @lists.thm("LAST"), @lists.thm("list_CASES"), thm_store.get("NOT_NIL")]) })
 }
 
 ///|

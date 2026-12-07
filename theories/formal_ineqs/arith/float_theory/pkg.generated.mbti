@@ -6,38 +6,6 @@ import {
 }
 
 // Values
-pub fn arith_base_def() -> @hol_light_kernel.Thm
-
-pub fn arith_base_neq0() -> @hol_light_kernel.Thm
-
-pub fn float() -> @hol_light_kernel.Thm
-
-pub fn float_0() -> @hol_light_kernel.Thm
-
-pub fn float_abs() -> @hol_light_kernel.Thm
-
-pub fn float_alt() -> @hol_light_kernel.Thm
-
-pub fn float_eq_0() -> @hol_light_kernel.Thm
-
-pub fn float_f_bound() -> @hol_light_kernel.Thm
-
-pub fn float_f_pos() -> @hol_light_kernel.Thm
-
-pub fn float_interval_ft_imp_0() -> @hol_light_kernel.Thm
-
-pub fn float_neg() -> @hol_light_kernel.Thm
-
-pub fn float_neg_f() -> @hol_light_kernel.Thm
-
-pub fn float_neg_t() -> @hol_light_kernel.Thm
-
-pub fn float_of_num() -> @hol_light_kernel.Thm
-
-pub fn float_t_bound() -> @hol_light_kernel.Thm
-
-pub fn float_t_neg() -> @hol_light_kernel.Thm
-
 pub fn float_tm() -> @hol_light_kernel.Term
 
 pub fn load() -> Unit
@@ -48,9 +16,9 @@ pub fn min_exp() -> Int64
 
 pub fn min_exp_const() -> @hol_light_kernel.Term
 
-pub fn min_exp_def() -> @hol_light_kernel.Thm
-
 pub fn min_exp_num_const() -> @hol_light_kernel.Term
+
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

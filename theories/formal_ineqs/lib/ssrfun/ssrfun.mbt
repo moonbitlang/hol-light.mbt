@@ -4,15 +4,15 @@
 let thm_store : @theory.Store = @theory.store("Formal_ineqs/lib/ssrfun")
 
 ///|
-/// oapp
-fn step_1() -> Unit raise {
-  thm_store.set("oapp", @define.define_(@term_syntax.parse_term("∀ f : (_) -> _, ∀ x : _, ∀ y : _, (oapp : ((_) -> _, _, Option[_]) -> _)(f, x, SOME(y)) == f(y) && oapp(f, x, NONE) == x")))
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
 }
 
 ///|
-/// `Ssrfun.oapp`
-pub fn oapp() -> @kernel.Thm {
-  thm_store.get("oapp")
+/// oapp
+fn step_1() -> Unit raise {
+  thm_store.set("oapp", @define.define_(@term_syntax.parse_term("∀ f : (_) -> _, ∀ x : _, ∀ y : _, (oapp : ((_) -> _, _, Option[_]) -> _)(f, x, SOME(y)) == f(y) && oapp(f, x, NONE) == x")))
 }
 
 ///|
@@ -22,21 +22,9 @@ fn step_2() -> Unit raise {
 }
 
 ///|
-/// `Ssrfun.odflt`
-pub fn odflt() -> @kernel.Thm {
-  thm_store.get("odflt")
-}
-
-///|
 /// obind
 fn step_3() -> Unit raise {
   thm_store.set("obind", @pair.new_definition(@term_syntax.parse_term("(obind : ((_) -> Option[_], Option[_]) -> Option[_])((f : (_) -> Option[_])) == oapp(f, NONE)")))
-}
-
-///|
-/// `Ssrfun.obind`
-pub fn obind() -> @kernel.Thm {
-  thm_store.get("obind")
 }
 
 ///|
@@ -46,21 +34,9 @@ fn step_4() -> Unit raise {
 }
 
 ///|
-/// `Ssrfun.omap`
-pub fn omap() -> @kernel.Thm {
-  thm_store.get("omap")
-}
-
-///|
 /// pcomp
 fn step_5() -> Unit raise {
   thm_store.set("pcomp", @pair.new_definition(@term_syntax.parse_term("(pcomp : ((_) -> Option[_], (_) -> Option[_], _) -> Option[_])((f : (_) -> Option[_]), (g : (_) -> Option[_]), (x : _)) == obind(f, g(x))")))
-}
-
-///|
-/// `Ssrfun.pcomp`
-pub fn pcomp() -> @kernel.Thm {
-  thm_store.get("pcomp")
 }
 
 ///|
@@ -76,20 +52,14 @@ fn step_6() -> Unit raise {
       ((x7 : @kernel.Thm, x8 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), x7, x8))(x9, x10)
     }
   })
-  let t13 = @ssreflect.repeat_tactic(1L, 9L, (x12 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("oapp", @list.List([oapp()])), t11, x12))
+  let t13 = @ssreflect.repeat_tactic(1L, 9L, (x12 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("oapp", @list.List([thm_store.get("oapp")])), t11, x12))
   let t5 = @ssreflect.thm_tac(fn(x3 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     fn(x4 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
       ((x1 : @kernel.Thm, x2 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), x1, x2))(x3, x4)
     }
   })
-  let t20 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x6 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("odflt", @list.List([odflt()])), t5, x6), t13), (x19 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("I_THM", @list.List([@trivia.i_thm()])), t18, x19)), @ssreflect.done_tac)])
+  let t20 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x6 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("odflt", @list.List([thm_store.get("odflt")])), t5, x6), t13), (x19 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("I_THM", @list.List([@trivia.thm("I_THM")])), t18, x19)), @ssreflect.done_tac)])
   thm_store.set("odflt_alt", @sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("(∀ y : _, odflt((x : _), SOME(y)) == y) && odflt(x, NONE) == x"), t20))
-}
-
-///|
-/// `Ssrfun.odflt_alt`
-pub fn odflt_alt() -> @kernel.Thm {
-  thm_store.get("odflt_alt")
 }
 
 ///|
@@ -100,20 +70,14 @@ fn step_7() -> Unit raise {
       ((x27 : @kernel.Thm, x28 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), x27, x28))(x29, x30)
     }
   })
-  let t33 = @ssreflect.repeat_tactic(1L, 9L, (x32 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("oapp", @list.List([oapp()])), t31, x32))
+  let t33 = @ssreflect.repeat_tactic(1L, 9L, (x32 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("oapp", @list.List([thm_store.get("oapp")])), t31, x32))
   let t25 = @ssreflect.thm_tac(fn(x23 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     fn(x24 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
       ((x21 : @kernel.Thm, x22 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), x21, x22))(x23, x24)
     }
   })
-  let t34 = @list.List([@tactics.then_tac(@tactics.then_tac((x26 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("obind", @list.List([obind()])), t25, x26), t33), @ssreflect.done_tac)])
+  let t34 = @list.List([@tactics.then_tac(@tactics.then_tac((x26 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("obind", @list.List([thm_store.get("obind")])), t25, x26), t33), @ssreflect.done_tac)])
   thm_store.set("obind_alt", @sections.section_proof(@list.List(["f"]), @term_syntax.parse_term("obind((f : (_) -> Option[_]), NONE) == NONE && (∀ x : _, obind(f, SOME(x)) == f(x))"), t34))
-}
-
-///|
-/// `Ssrfun.obind_alt`
-pub fn obind_alt() -> @kernel.Thm {
-  thm_store.get("obind_alt")
 }
 
 ///|
@@ -124,7 +88,7 @@ fn step_8() -> Unit raise {
       ((x47 : @kernel.Thm, x48 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), x47, x48))(x49, x50)
     }
   })
-  let t53 = @ssreflect.repeat_tactic(1L, 9L, (x52 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("oapp", @list.List([oapp()])), t51, x52))
+  let t53 = @ssreflect.repeat_tactic(1L, 9L, (x52 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("oapp", @list.List([thm_store.get("oapp")])), t51, x52))
   let t45 = @ssreflect.thm_tac(fn(x43 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     fn(x44 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
       ((x41 : @kernel.Thm, x42 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), x41, x42))(x43, x44)
@@ -135,14 +99,8 @@ fn step_8() -> Unit raise {
       ((x35 : @kernel.Thm, x36 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), x35, x36))(x37, x38)
     }
   })
-  let t54 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x40 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("omap", @list.List([omap()])), t39, x40), (x46 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("obind", @list.List([obind()])), t45, x46)), t53), @ssreflect.done_tac)])
+  let t54 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x40 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("omap", @list.List([thm_store.get("omap")])), t39, x40), (x46 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("obind", @list.List([thm_store.get("obind")])), t45, x46)), t53), @ssreflect.done_tac)])
   thm_store.set("omap_alt", @sections.section_proof(@list.List(["f"]), @term_syntax.parse_term("omap((f : (_) -> _), NONE) == NONE && (∀ x : _, omap(f, SOME(x)) == SOME(f(x)))"), t54))
-}
-
-///|
-/// `Ssrfun.omap_alt`
-pub fn omap_alt() -> @kernel.Thm {
-  thm_store.get("omap_alt")
 }
 
 ///|
@@ -159,12 +117,6 @@ fn step_9() -> Unit raise {
     }
   }))), @ssreflect.done_tac)])
   thm_store.set("eq_sym", @sections.section_proof(@list.List(["x", "y"]), @term_syntax.parse_term("(x : _) == (y : _) → y == x"), t62))
-}
-
-///|
-/// `Ssrfun.eq_sym`
-pub fn eq_sym() -> @kernel.Thm {
-  thm_store.get("eq_sym")
 }
 
 ///|
@@ -194,12 +146,6 @@ fn step_10() -> Unit raise {
 }
 
 ///|
-/// `Ssrfun.eq_trans`
-pub fn eq_trans() -> @kernel.Thm {
-  thm_store.get("eq_trans")
-}
-
-///|
 /// f_equal
 fn step_11() -> Unit raise {
   let t86 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.conv_thm_tac(fn(x79 : (@kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
@@ -213,12 +159,6 @@ fn step_11() -> Unit raise {
     }
   }))), @ssreflect.done_tac)])
   thm_store.set("f_equal", @sections.section_proof(@list.List(["f", "x", "y"]), @term_syntax.parse_term("(x : _) == (y : _) → (f : (_) -> _)(x) == f(y)"), t86))
-}
-
-///|
-/// `Ssrfun.f_equal`
-pub fn f_equal() -> @kernel.Thm {
-  thm_store.get("f_equal")
 }
 
 ///|
@@ -248,69 +188,33 @@ fn step_12() -> Unit raise {
 }
 
 ///|
-/// `Ssrfun.f_equal2`
-pub fn f_equal2() -> @kernel.Thm {
-  thm_store.get("f_equal2")
-}
-
-///|
 /// erefl
 fn step_13() -> Unit {
-  thm_store.set("erefl", eq_sym())
-}
-
-///|
-/// `Ssrfun.erefl`
-pub fn erefl() -> @kernel.Thm {
-  thm_store.get("erefl")
+  thm_store.set("erefl", thm_store.get("eq_sym"))
 }
 
 ///|
 /// esym
 fn step_14() -> Unit {
-  thm_store.set("esym", eq_sym())
-}
-
-///|
-/// `Ssrfun.esym`
-pub fn esym() -> @kernel.Thm {
-  thm_store.get("esym")
+  thm_store.set("esym", thm_store.get("eq_sym"))
 }
 
 ///|
 /// etrans
 fn step_15() -> Unit {
-  thm_store.set("etrans", eq_trans())
-}
-
-///|
-/// `Ssrfun.etrans`
-pub fn etrans() -> @kernel.Thm {
-  thm_store.get("etrans")
+  thm_store.set("etrans", thm_store.get("eq_trans"))
 }
 
 ///|
 /// congr1
 fn step_16() -> Unit {
-  thm_store.set("congr1", f_equal())
-}
-
-///|
-/// `Ssrfun.congr1`
-pub fn congr1() -> @kernel.Thm {
-  thm_store.get("congr1")
+  thm_store.set("congr1", thm_store.get("f_equal"))
 }
 
 ///|
 /// congr2
 fn step_17() -> Unit {
-  thm_store.set("congr2", f_equal2())
-}
-
-///|
-/// `Ssrfun.congr2`
-pub fn congr2() -> @kernel.Thm {
-  thm_store.get("congr2")
+  thm_store.set("congr2", thm_store.get("f_equal2"))
 }
 
 ///|
@@ -334,15 +238,9 @@ fn step_18() -> Unit raise {
         s106(x107)
       }
     }, x108))
-    (x110 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("EQ_EXT", @list.List([@class.eq_ext()])), t109, x110)
+    (x110 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("EQ_EXT", @list.List([@class.thm("EQ_EXT")])), t109, x110)
   }), t118])), @ssreflect.done_tac)])
   thm_store.set("eq_ext", @sections.section_proof(@list.List(["f", "g"]), @term_syntax.parse_term("(∀ x : _, (f : (_) -> _)(x) == (g : (_) -> _)(x)) == (f == g)"), t119))
-}
-
-///|
-/// `Ssrfun.eq_ext`
-pub fn eq_ext() -> @kernel.Thm {
-  thm_store.get("eq_ext")
 }
 
 ///|
@@ -364,21 +262,9 @@ fn step_21() -> Unit raise {
 }
 
 ///|
-/// `Ssrfun.injective`
-pub fn injective() -> @kernel.Thm {
-  thm_store.get("injective")
-}
-
-///|
 /// cancel
 fn step_22() -> Unit raise {
   thm_store.set("cancel", @pair.new_definition(@term_syntax.parse_term("(cancel : ((_) -> _, (_) -> _) -> Bool)((f : (_) -> _), (g : (_) -> _)) == (∀ x : _, g(f(x)) == x)")))
-}
-
-///|
-/// `Ssrfun.cancel`
-pub fn cancel() -> @kernel.Thm {
-  thm_store.get("cancel")
 }
 
 ///|
@@ -388,21 +274,9 @@ fn step_23() -> Unit raise {
 }
 
 ///|
-/// `Ssrfun.pcancel`
-pub fn pcancel() -> @kernel.Thm {
-  thm_store.get("pcancel")
-}
-
-///|
 /// ocancel
 fn step_24() -> Unit raise {
   thm_store.set("ocancel", @pair.new_definition(@term_syntax.parse_term("(ocancel : ((_) -> Option[_], (_) -> _) -> Bool)((g : (_) -> Option[_]), (h : (_) -> _)) == (∀ x : _, oapp(h, x, g(x)) == x)")))
-}
-
-///|
-/// `Ssrfun.ocancel`
-pub fn ocancel() -> @kernel.Thm {
-  thm_store.get("ocancel")
 }
 
 ///|
@@ -418,14 +292,8 @@ fn step_25() -> Unit raise {
       ((x120 : @kernel.Thm, x121 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), x120, x121))(x122, x123)
     }
   })
-  let t132 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x125 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("cancel", @list.List([cancel()])), t124, x125), (x131 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("pcancel", @list.List([pcancel()])), t130, x131)), @ssreflect.simp_tac), @ssreflect.done_tac)])
+  let t132 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x125 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("cancel", @list.List([thm_store.get("cancel")])), t124, x125), (x131 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("pcancel", @list.List([thm_store.get("pcancel")])), t130, x131)), @ssreflect.simp_tac), @ssreflect.done_tac)])
   thm_store.set("can_pcan", @sections.section_proof(@list.List(["g"]), @term_syntax.parse_term("cancel((f : (_) -> _), (g : (_) -> _)) → pcancel(f, (y : _) => SOME(g(y)))"), t132))
-}
-
-///|
-/// `Ssrfun.can_pcan`
-pub fn can_pcan() -> @kernel.Thm {
-  thm_store.get("can_pcan")
 }
 
 ///|
@@ -489,14 +357,8 @@ fn step_26() -> Unit raise {
       ((x133 : @kernel.Thm, x134 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), x133, x134))(x135, x136)
     }
   })
-  let t193 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x138 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("pcancel", @list.List([pcancel()])), t137, x138), (x144 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("injective", @list.List([injective()])), t143, x144)), t145), t146), t147), t148), t192])
+  let t193 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x138 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("pcancel", @list.List([thm_store.get("pcancel")])), t137, x138), (x144 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("injective", @list.List([thm_store.get("injective")])), t143, x144)), t145), t146), t147), t148), t192])
   thm_store.set("pcan_inj", @sections.section_proof(@list.List(["g"]), @term_syntax.parse_term("pcancel((f : (_) -> _), (g : (_) -> Option[_])) → injective(f)"), t193))
-}
-
-///|
-/// `Ssrfun.pcan_inj`
-pub fn pcan_inj() -> @kernel.Thm {
-  thm_store.get("pcan_inj")
 }
 
 ///|
@@ -551,14 +413,8 @@ fn step_27() -> Unit raise {
       ((x194 : @kernel.Thm, x195 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), x194, x195))(x196, x197)
     }
   })
-  let t248 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x199 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("cancel", @list.List([cancel()])), t198, x199), (x205 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("injective", @list.List([injective()])), t204, x205)), t206), t207), t208), t209), t247])
+  let t248 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x199 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("cancel", @list.List([thm_store.get("cancel")])), t198, x199), (x205 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("injective", @list.List([thm_store.get("injective")])), t204, x205)), t206), t207), t208), t209), t247])
   thm_store.set("can_inj", @sections.section_proof(@list.List(["g"]), @term_syntax.parse_term("cancel((f : (_) -> _), (g : (_) -> _)) → injective(f)"), t248))
-}
-
-///|
-/// `Ssrfun.can_inj`
-pub fn can_inj() -> @kernel.Thm {
-  thm_store.get("can_inj")
 }
 
 ///|
@@ -580,14 +436,8 @@ fn step_28() -> Unit raise {
       ((x249 : @kernel.Thm, x250 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), x249, x250))(x251, x252)
     }
   })
-  let t264 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x254 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("cancel", @list.List([cancel()])), t253, x254), t255), t263), @ssreflect.done_tac)])
+  let t264 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x254 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("cancel", @list.List([thm_store.get("cancel")])), t253, x254), t255), t263), @ssreflect.done_tac)])
   thm_store.set("canLR", @sections.section_proof(@list.List(["g", "x", "y"]), @term_syntax.parse_term("cancel((f : (_) -> _), (g : (_) -> _)) → (x : _) == f((y : _)) → g(x) == y"), t264))
-}
-
-///|
-/// `Ssrfun.canLR`
-pub fn canlr() -> @kernel.Thm {
-  thm_store.get("canLR")
 }
 
 ///|
@@ -610,74 +460,38 @@ fn step_29() -> Unit raise {
       ((x265 : @kernel.Thm, x266 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), x265, x266))(x267, x268)
     }
   })
-  let t282 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x270 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("cancel", @list.List([cancel()])), t269, x270), t271), t281), @ssreflect.done_tac)])
+  let t282 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x270 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("cancel", @list.List([thm_store.get("cancel")])), t269, x270), t271), t281), @ssreflect.done_tac)])
   thm_store.set("canRL", @sections.section_proof(@list.List(["g", "x", "y"]), @term_syntax.parse_term("cancel((f : (_) -> _), (g : (_) -> _)) → f((x : _)) == (y : _) → x == g(y)"), t282))
-}
-
-///|
-/// `Ssrfun.canRL`
-pub fn canrl() -> @kernel.Thm {
-  thm_store.get("canRL")
 }
 
 ///|
 /// can_pcan
 fn step_30() -> Unit raise {
-  thm_store.set("can_pcan#v1", @sections.finalize_theorem(can_pcan()))
-}
-
-///|
-/// `Ssrfun.can_pcan`
-pub fn can_pcan_v1() -> @kernel.Thm {
-  thm_store.get("can_pcan#v1")
+  thm_store.set("can_pcan#v1", @sections.finalize_theorem(thm_store.get("can_pcan")))
 }
 
 ///|
 /// pcan_inj
 fn step_31() -> Unit raise {
-  thm_store.set("pcan_inj#v1", @sections.finalize_theorem(pcan_inj()))
-}
-
-///|
-/// `Ssrfun.pcan_inj`
-pub fn pcan_inj_v1() -> @kernel.Thm {
-  thm_store.get("pcan_inj#v1")
+  thm_store.set("pcan_inj#v1", @sections.finalize_theorem(thm_store.get("pcan_inj")))
 }
 
 ///|
 /// can_inj
 fn step_32() -> Unit raise {
-  thm_store.set("can_inj#v1", @sections.finalize_theorem(can_inj()))
-}
-
-///|
-/// `Ssrfun.can_inj`
-pub fn can_inj_v1() -> @kernel.Thm {
-  thm_store.get("can_inj#v1")
+  thm_store.set("can_inj#v1", @sections.finalize_theorem(thm_store.get("can_inj")))
 }
 
 ///|
 /// canLR
 fn step_33() -> Unit raise {
-  thm_store.set("canLR#v1", @sections.finalize_theorem(canlr()))
-}
-
-///|
-/// `Ssrfun.canLR`
-pub fn canlr_v1() -> @kernel.Thm {
-  thm_store.get("canLR#v1")
+  thm_store.set("canLR#v1", @sections.finalize_theorem(thm_store.get("canLR")))
 }
 
 ///|
 /// canRL
 fn step_34() -> Unit raise {
-  thm_store.set("canRL#v1", @sections.finalize_theorem(canrl()))
-}
-
-///|
-/// `Ssrfun.canRL`
-pub fn canrl_v1() -> @kernel.Thm {
-  thm_store.get("canRL#v1")
+  thm_store.set("canRL#v1", @sections.finalize_theorem(thm_store.get("canRL")))
 }
 
 ///|
@@ -702,14 +516,8 @@ fn step_36() -> Unit raise {
       ((x283 : @kernel.Thm, x284 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), x283, x284))(x285, x286)
     }
   })
-  let t296 = @list.List([@tactics.then_tac(@tactics.then_tac((x288 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("injective", @list.List([injective()])), t287, x288), t295), @ssreflect.done_tac)])
+  let t296 = @list.List([@tactics.then_tac(@tactics.then_tac((x288 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("injective", @list.List([thm_store.get("injective")])), t287, x288), t295), @ssreflect.done_tac)])
   thm_store.set("some_inj", @sections.section_proof(@list.List([]), @term_syntax.parse_term("(injective : ((_) -> Option[_]) -> Bool)((SOME : (_) -> Option[_]))"), t296))
-}
-
-///|
-/// `Ssrfun.some_inj`
-pub fn some_inj() -> @kernel.Thm {
-  thm_store.get("some_inj")
 }
 
 ///|
@@ -739,20 +547,14 @@ fn step_40() -> Unit raise {
       ((x303 : @kernel.Thm, x304 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), x303, x304))(x305, x306)
     }
   })
-  let t309 = @ssreflect.repeat_tactic(1L, 9L, (x308 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("I_THM", @list.List([@trivia.i_thm()])), t307, x308))
+  let t309 = @ssreflect.repeat_tactic(1L, 9L, (x308 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("I_THM", @list.List([@trivia.thm("I_THM")])), t307, x308))
   let t301 = @ssreflect.thm_tac(fn(x299 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     fn(x300 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
       ((x297 : @kernel.Thm, x298 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), x297, x298))(x299, x300)
     }
   })
-  let t310 = @list.List([@tactics.then_tac(@tactics.then_tac((x302 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("injective", @list.List([injective()])), t301, x302), t309), @ssreflect.done_tac)])
+  let t310 = @list.List([@tactics.then_tac(@tactics.then_tac((x302 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("injective", @list.List([thm_store.get("injective")])), t301, x302), t309), @ssreflect.done_tac)])
   thm_store.set("inj_id", @sections.section_proof(@list.List([]), @term_syntax.parse_term("(injective : ((_) -> _) -> Bool)((I : (_) -> _))"), t310))
-}
-
-///|
-/// `Ssrfun.inj_id`
-pub fn inj_id() -> @kernel.Thm {
-  thm_store.get("inj_id")
 }
 
 ///|
@@ -782,14 +584,8 @@ fn step_41() -> Unit raise {
       ((x311 : @kernel.Thm, x312 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), x311, x312))(x313, x314)
     }
   })
-  let t338 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(2L, 0L, (x316 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("cancel", @list.List([cancel()])), t315, x316)), (x322 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("injective", @list.List([injective()])), t321, x322)), t323), t324), t325), t337])
+  let t338 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(2L, 0L, (x316 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("cancel", @list.List([thm_store.get("cancel")])), t315, x316)), (x322 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("injective", @list.List([thm_store.get("injective")])), t321, x322)), t323), t324), t325), t337])
   thm_store.set("inj_can_sym", @sections.section_proof(@list.List(["f'"]), @term_syntax.parse_term("cancel((f : (_) -> _), (f' : (_) -> _)) → injective(f') → cancel(f', f)"), t338))
-}
-
-///|
-/// `Ssrfun.inj_can_sym`
-pub fn inj_can_sym() -> @kernel.Thm {
-  thm_store.get("inj_can_sym")
 }
 
 ///|
@@ -824,20 +620,14 @@ fn step_42() -> Unit raise {
       ((x345 : @kernel.Thm, x346 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), x345, x346))(x347, x348)
     }
   })
-  let t351 = @ssreflect.repeat_tactic(2L, 0L, (x350 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("o_THM", @list.List([@trivia.o_thm()])), t349, x350))
+  let t351 = @ssreflect.repeat_tactic(2L, 0L, (x350 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("o_THM", @list.List([@trivia.thm("o_THM")])), t349, x350))
   let t343 = @ssreflect.thm_tac(fn(x341 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     fn(x342 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
       ((x339 : @kernel.Thm, x340 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), x339, x340))(x341, x342)
     }
   })
-  let t374 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(3L, 0L, (x344 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("injective", @list.List([injective()])), t343, x344)), t351), t352), t353), t354), t355), t373])
+  let t374 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(3L, 0L, (x344 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("injective", @list.List([thm_store.get("injective")])), t343, x344)), t351), t352), t353), t354), t355), t373])
   thm_store.set("inj_comp", @sections.section_proof(@list.List([]), @term_syntax.parse_term("injective((f : (_) -> _)) → injective((h : (_) -> _)) → injective(o(f, h))"), t374))
-}
-
-///|
-/// `Ssrfun.inj_comp`
-pub fn inj_comp() -> @kernel.Thm {
-  thm_store.get("inj_comp")
 }
 
 ///|
@@ -851,20 +641,14 @@ fn step_43() -> Unit raise {
       ((x381 : @kernel.Thm, x382 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), x381, x382))(x383, x384)
     }
   })
-  let t387 = @ssreflect.repeat_tactic(2L, 0L, (x386 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("o_THM", @list.List([@trivia.o_thm()])), t385, x386))
+  let t387 = @ssreflect.repeat_tactic(2L, 0L, (x386 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("o_THM", @list.List([@trivia.thm("o_THM")])), t385, x386))
   let t379 = @ssreflect.thm_tac(fn(x377 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     fn(x378 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
       ((x375 : @kernel.Thm, x376 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), x375, x376))(x377, x378)
     }
   })
-  let t391 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(3L, 0L, (x380 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("cancel", @list.List([cancel()])), t379, x380)), t387), t388), t389), t390), @ssreflect.done_tac)])
+  let t391 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(3L, 0L, (x380 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("cancel", @list.List([thm_store.get("cancel")])), t379, x380)), t387), t388), t389), t390), @ssreflect.done_tac)])
   thm_store.set("can_comp", @sections.section_proof(@list.List(["f'", "h'"]), @term_syntax.parse_term("cancel((f : (_) -> _), (f' : (_) -> _)) → cancel((h : (_) -> _), (h' : (_) -> _)) → cancel(o(f, h), o(h', f'))"), t391))
-}
-
-///|
-/// `Ssrfun.can_comp`
-pub fn can_comp() -> @kernel.Thm {
-  thm_store.get("can_comp")
 }
 
 ///|
@@ -880,7 +664,7 @@ fn step_44() -> Unit raise {
       ((x418 : @kernel.Thm, x419 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), x418, x419))(x420, x421)
     }
   })
-  let t430 = @tactics.then_tac((x423 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("obind", @list.List([obind()])), t422, x423), (x429 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("oapp", @list.List([oapp()])), t428, x429))
+  let t430 = @tactics.then_tac((x423 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("obind", @list.List([thm_store.get("obind")])), t422, x423), (x429 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("oapp", @list.List([thm_store.get("oapp")])), t428, x429))
   let t417 = @ssreflect.conv_thm_tac(fn(x410 : (@kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s411 = @tactics.disch_then(x410)
     fn(x412 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
@@ -906,14 +690,8 @@ fn step_44() -> Unit raise {
       ((x392 : @kernel.Thm, x393 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), x392, x393))(x394, x395)
     }
   })
-  let t431 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(3L, 0L, (x397 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("pcancel", @list.List([pcancel()])), t396, x397)), (x403 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("pcomp", @list.List([pcomp()])), t402, x403)), (x409 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("o_THM", @list.List([@trivia.o_thm()])), t408, x409)), t417), t430), @ssreflect.done_tac)])
+  let t431 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(3L, 0L, (x397 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("pcancel", @list.List([thm_store.get("pcancel")])), t396, x397)), (x403 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("pcomp", @list.List([thm_store.get("pcomp")])), t402, x403)), (x409 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("o_THM", @list.List([@trivia.thm("o_THM")])), t408, x409)), t417), t430), @ssreflect.done_tac)])
   thm_store.set("pcan_pcomp", @sections.section_proof(@list.List(["f'", "h'"]), @term_syntax.parse_term("pcancel((f : (_) -> _), (f' : (_) -> Option[_])) → pcancel((h : (_) -> _), (h' : (_) -> Option[_])) → pcancel(o(f, h), pcomp(h', f'))"), t431))
-}
-
-///|
-/// `Ssrfun.pcan_pcomp`
-pub fn pcan_pcomp() -> @kernel.Thm {
-  thm_store.get("pcan_pcomp")
 }
 
 ///|
@@ -936,14 +714,8 @@ fn step_45() -> Unit raise {
       ((x432 : @kernel.Thm, x433 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), x432, x433))(x434, x435)
     }
   })
-  let t449 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x437 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("eq_ext", @list.List([eq_ext()])), t436, x437), t438), t448), @ssreflect.done_tac)])
+  let t449 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x437 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("eq_ext", @list.List([thm_store.get("eq_ext")])), t436, x437), t438), t448), @ssreflect.done_tac)])
   thm_store.set("eq_inj", @sections.section_proof(@list.List([]), @term_syntax.parse_term("injective((f : (_) -> _)) → (∀ x : _, f(x) == (g : (_) -> _)(x)) → injective(g)"), t449))
-}
-
-///|
-/// `Ssrfun.eq_inj`
-pub fn eq_inj() -> @kernel.Thm {
-  thm_store.get("eq_inj")
 }
 
 ///|
@@ -977,14 +749,8 @@ fn step_46() -> Unit raise {
       ((x450 : @kernel.Thm, x451 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), x450, x451))(x452, x453)
     }
   })
-  let t477 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x455 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("eq_ext", @list.List([eq_ext()])), t454, x455)), t456), t466), t476), @ssreflect.done_tac)])
+  let t477 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x455 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("eq_ext", @list.List([thm_store.get("eq_ext")])), t454, x455)), t456), t466), t476), @ssreflect.done_tac)])
   thm_store.set("eq_can", @sections.section_proof(@list.List(["f'", "g'"]), @term_syntax.parse_term("cancel((f : (_) -> _), (f' : (_) -> _)) → (∀ x : _, f(x) == (g : (_) -> _)(x)) → (∀ x : _, f'(x) == (g' : (_) -> _)(x)) → cancel(g, g')"), t477))
-}
-
-///|
-/// `Ssrfun.eq_can`
-pub fn eq_can() -> @kernel.Thm {
-  thm_store.get("eq_can")
 }
 
 ///|
@@ -1002,7 +768,7 @@ fn step_47() -> Unit raise {
       ((x493 : @kernel.Thm, x494 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), x493, x494))(x495, x496)
     }
   })
-  let t501 = @tactics.then_tac((x499 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("eq_ext", @list.List([eq_ext()])), (x498 : @ssreflect.ArgType) => @ssreflect.gsym_then_v1(t497, x498), x499), t500)
+  let t501 = @tactics.then_tac((x499 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("eq_ext", @list.List([thm_store.get("eq_ext")])), (x498 : @ssreflect.ArgType) => @ssreflect.gsym_then_v1(t497, x498), x499), t500)
   let t492 = @ssreflect.move_(@list.List(["g_can"]))
   let t491 = @ssreflect.move_(@list.List(["inj"]))
   let t490 = @ssreflect.move_(@list.List(["f_can"]))
@@ -1016,110 +782,56 @@ fn step_47() -> Unit raise {
       ((x478 : @kernel.Thm, x479 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), x478, x479))(x480, x481)
     }
   })
-  let t508 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(2L, 0L, (x483 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("cancel", @list.List([cancel()])), t482, x483)), (x489 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("injective", @list.List([injective()])), t488, x489)), t490), t491), t492), t501), t507])
+  let t508 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(2L, 0L, (x483 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("cancel", @list.List([thm_store.get("cancel")])), t482, x483)), (x489 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("injective", @list.List([thm_store.get("injective")])), t488, x489)), t490), t491), t492), t501), t507])
   thm_store.set("inj_can_eq", @sections.section_proof(@list.List(["f'"]), @term_syntax.parse_term("cancel((f : (_) -> _), (f' : (_) -> _)) → injective(f') → cancel((g : (_) -> _), f') → f == g"), t508))
-}
-
-///|
-/// `Ssrfun.inj_can_eq`
-pub fn inj_can_eq() -> @kernel.Thm {
-  thm_store.get("inj_can_eq")
 }
 
 ///|
 /// inj_id
 fn step_48() -> Unit raise {
-  thm_store.set("inj_id#v1", @sections.finalize_theorem(inj_id()))
-}
-
-///|
-/// `Ssrfun.inj_id`
-pub fn inj_id_v1() -> @kernel.Thm {
-  thm_store.get("inj_id#v1")
+  thm_store.set("inj_id#v1", @sections.finalize_theorem(thm_store.get("inj_id")))
 }
 
 ///|
 /// inj_can_sym
 fn step_49() -> Unit raise {
-  thm_store.set("inj_can_sym#v1", @sections.finalize_theorem(inj_can_sym()))
-}
-
-///|
-/// `Ssrfun.inj_can_sym`
-pub fn inj_can_sym_v1() -> @kernel.Thm {
-  thm_store.get("inj_can_sym#v1")
+  thm_store.set("inj_can_sym#v1", @sections.finalize_theorem(thm_store.get("inj_can_sym")))
 }
 
 ///|
 /// inj_comp
 fn step_50() -> Unit raise {
-  thm_store.set("inj_comp#v1", @sections.finalize_theorem(inj_comp()))
-}
-
-///|
-/// `Ssrfun.inj_comp`
-pub fn inj_comp_v1() -> @kernel.Thm {
-  thm_store.get("inj_comp#v1")
+  thm_store.set("inj_comp#v1", @sections.finalize_theorem(thm_store.get("inj_comp")))
 }
 
 ///|
 /// can_comp
 fn step_51() -> Unit raise {
-  thm_store.set("can_comp#v1", @sections.finalize_theorem(can_comp()))
-}
-
-///|
-/// `Ssrfun.can_comp`
-pub fn can_comp_v1() -> @kernel.Thm {
-  thm_store.get("can_comp#v1")
+  thm_store.set("can_comp#v1", @sections.finalize_theorem(thm_store.get("can_comp")))
 }
 
 ///|
 /// pcan_pcomp
 fn step_52() -> Unit raise {
-  thm_store.set("pcan_pcomp#v1", @sections.finalize_theorem(pcan_pcomp()))
-}
-
-///|
-/// `Ssrfun.pcan_pcomp`
-pub fn pcan_pcomp_v1() -> @kernel.Thm {
-  thm_store.get("pcan_pcomp#v1")
+  thm_store.set("pcan_pcomp#v1", @sections.finalize_theorem(thm_store.get("pcan_pcomp")))
 }
 
 ///|
 /// eq_inj
 fn step_53() -> Unit raise {
-  thm_store.set("eq_inj#v1", @sections.finalize_theorem(eq_inj()))
-}
-
-///|
-/// `Ssrfun.eq_inj`
-pub fn eq_inj_v1() -> @kernel.Thm {
-  thm_store.get("eq_inj#v1")
+  thm_store.set("eq_inj#v1", @sections.finalize_theorem(thm_store.get("eq_inj")))
 }
 
 ///|
 /// eq_can
 fn step_54() -> Unit raise {
-  thm_store.set("eq_can#v1", @sections.finalize_theorem(eq_can()))
-}
-
-///|
-/// `Ssrfun.eq_can`
-pub fn eq_can_v1() -> @kernel.Thm {
-  thm_store.get("eq_can#v1")
+  thm_store.set("eq_can#v1", @sections.finalize_theorem(thm_store.get("eq_can")))
 }
 
 ///|
 /// inj_can_eq
 fn step_55() -> Unit raise {
-  thm_store.set("inj_can_eq#v1", @sections.finalize_theorem(inj_can_eq()))
-}
-
-///|
-/// `Ssrfun.inj_can_eq`
-pub fn inj_can_eq_v1() -> @kernel.Thm {
-  thm_store.get("inj_can_eq#v1")
+  thm_store.set("inj_can_eq#v1", @sections.finalize_theorem(thm_store.get("inj_can_eq")))
 }
 
 ///|
@@ -1144,12 +856,6 @@ fn step_58() -> Unit raise {
 /// bijective
 fn step_59() -> Unit raise {
   thm_store.set("bijective", @pair.new_definition(@term_syntax.parse_term("(bijective : ((_) -> _) -> Bool)((f : (_) -> _)) == (∃ g : (_) -> _, cancel(f, g) && cancel(g, f))")))
-}
-
-///|
-/// `Ssrfun.bijective`
-pub fn bijective() -> @kernel.Thm {
-  thm_store.get("bijective")
 }
 
 ///|
@@ -1179,7 +885,7 @@ fn step_61() -> Unit raise {
         s521(x522)
       }
     }, x523))
-    (x525 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("can_inj", @list.List([can_inj_v1()])), t524, x525)
+    (x525 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("can_inj", @list.List([thm_store.get("can_inj#v1")])), t524, x525)
   }), t533))
   let t517 = @tactics.then_tac(@ssreflect.case, @ssreflect.move_(@list.List(["g"])))
   let t515 = @ssreflect.thm_tac(fn(x513 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
@@ -1187,15 +893,9 @@ fn step_61() -> Unit raise {
       ((x511 : @kernel.Thm, x512 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), x511, x512))(x513, x514)
     }
   })
-  let t535 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x516 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("bijective", @list.List([bijective()])), t515, x516), @tactics.all_tac), t517), t534)
+  let t535 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x516 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("bijective", @list.List([thm_store.get("bijective")])), t515, x516), @tactics.all_tac), t517), t534)
   let t536 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x510 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("bijf", @list.List([])), (x509 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x509), x510), @ssreflect.clear_assumption("bijf")), @tactics.beta_tac), t535), @ssreflect.done_tac)])
   thm_store.set("bij_inj", @sections.section_proof(@list.List([]), @term_syntax.parse_term("injective((f : (_) -> _))"), t536))
-}
-
-///|
-/// `Ssrfun.bij_inj`
-pub fn bij_inj() -> @kernel.Thm {
-  thm_store.get("bij_inj")
 }
 
 ///|
@@ -1230,7 +930,7 @@ fn step_62() -> Unit raise {
       ((x572 : @kernel.Thm, x573 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), x572, x573))(x574, x575)
     }
   })
-  let t582 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x577 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("cancel", @list.List([cancel()])), t576, x577)), t578), t579), t580), t581)
+  let t582 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x577 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("cancel", @list.List([thm_store.get("cancel")])), t576, x577)), t578), t579), t580), t581)
   let t570 = @tactics.then_tac(@ssreflect.case, @tactics.all_tac)
   let t569 = @tactics.then_tac(@ssreflect.case, @ssreflect.move_(@list.List(["g"])))
   let t567 = @ssreflect.thm_tac(fn(x565 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
@@ -1238,7 +938,7 @@ fn step_62() -> Unit raise {
       ((x563 : @kernel.Thm, x564 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), x563, x564))(x565, x566)
     }
   })
-  let t571 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x568 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("bijective", @list.List([bijective()])), t567, x568), @tactics.all_tac), t569), t570)
+  let t571 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x568 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("bijective", @list.List([thm_store.get("bijective")])), t567, x568), @tactics.all_tac), t569), t570)
   let t605 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x562 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("bijf", @list.List([])), (x561 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x561), x562), @ssreflect.clear_assumption("bijf")), @tactics.beta_tac), t571), t582)
   let t559 = (fn(x545 : (@ssreflect.ArgType) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     let arg_tac = x545
@@ -1249,7 +949,7 @@ fn step_62() -> Unit raise {
       }
     }, fn(x550 : @ssreflect.ArgType) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
       let fst_arg = x550
-      (x555 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("bij_inj", @list.List([bij_inj()])), fn(x552 : @ssreflect.ArgType) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
+      (x555 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("bij_inj", @list.List([thm_store.get("bij_inj")])), fn(x552 : @ssreflect.ArgType) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
         let snd_arg = x552
         (x554 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.combine_args_then(arg_tac, fst_arg, snd_arg, x554)
       }, x555)
@@ -1268,16 +968,10 @@ fn step_62() -> Unit raise {
         s540(x541)
       }
     }, x542))
-    (x544 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("inj_can_sym", @list.List([inj_can_sym_v1()])), t543, x544)
+    (x544 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("inj_can_sym", @list.List([thm_store.get("inj_can_sym#v1")])), t543, x544)
   }), @tactics.beta_tac), t559), @ssreflect.done_tac)
   let t606 = @list.List([@ssreflect.thenl_first(@ssreflect.split_tac)(t560), t605, t604])
   thm_store.set("bij_can_sym", @sections.section_proof(@list.List(["f'"]), @term_syntax.parse_term("cancel((f' : (_) -> _), (f : (_) -> _)) == cancel(f, f')"), t606))
-}
-
-///|
-/// `Ssrfun.bij_can_sym`
-pub fn bij_can_sym() -> @kernel.Thm {
-  thm_store.get("bij_can_sym")
 }
 
 ///|
@@ -1289,7 +983,7 @@ fn step_63() -> Unit raise {
       let arg_tac_2 = x633
       (fn(x635 : (@ssreflect.ArgType) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
         let arg_tac_3 = x635
-        (x643 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("inj_can_eq", @list.List([inj_can_eq_v1()])), fn(x637 : @ssreflect.ArgType) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
+        (x643 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("inj_can_eq", @list.List([thm_store.get("inj_can_eq#v1")])), fn(x637 : @ssreflect.ArgType) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
           let fst_arg_1 = x637
           (x642 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("can1", @list.List([])), fn(x639 : @ssreflect.ArgType) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
             let snd_arg_1 = x639
@@ -1298,7 +992,7 @@ fn step_63() -> Unit raise {
         }, x643)
       })(fn(x644 : @ssreflect.ArgType) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
         let fst_arg_2 = x644
-        (x649 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("bij_inj", @list.List([bij_inj()])), fn(x646 : @ssreflect.ArgType) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
+        (x649 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("bij_inj", @list.List([thm_store.get("bij_inj")])), fn(x646 : @ssreflect.ArgType) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
           let snd_arg_2 = x646
           (x648 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.combine_args_then(arg_tac_2, fst_arg_2, snd_arg_2, x648)
         }, x649)
@@ -1325,57 +1019,33 @@ fn step_63() -> Unit raise {
   })
   let t658 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((fn(x607 : (@ssreflect.ArgType) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let arg_tac = x607
-    (x615 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("bij_can_sym", @list.List([bij_can_sym()])), fn(x609 : @ssreflect.ArgType) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
+    (x615 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("bij_can_sym", @list.List([thm_store.get("bij_can_sym")])), fn(x609 : @ssreflect.ArgType) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
       let fst_arg = x609
       (x614 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("f''", @list.List([])), fn(x611 : @ssreflect.ArgType) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
         let snd_arg = x611
         (x613 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.combine_args_then(arg_tac, fst_arg, snd_arg, x613)
       }, x614)
     }, x615)
-  })((x621 : @ssreflect.ArgType) => @ssreflect.gsym_then_v1(t620, x621)), (x628 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("bij_can_sym", @list.List([bij_can_sym()])), (x627 : @ssreflect.ArgType) => @ssreflect.gsym_then_v1(t626, x627), x628)), t629), t630), t657])
+  })((x621 : @ssreflect.ArgType) => @ssreflect.gsym_then_v1(t620, x621)), (x628 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("bij_can_sym", @list.List([thm_store.get("bij_can_sym")])), (x627 : @ssreflect.ArgType) => @ssreflect.gsym_then_v1(t626, x627), x628)), t629), t630), t657])
   thm_store.set("bij_can_eq", @sections.section_proof(@list.List(["f'", "f''"]), @term_syntax.parse_term("cancel((f : (_) -> _), (f' : (_) -> _)) → cancel(f, (f'' : (_) -> _)) → f' == f''"), t658))
-}
-
-///|
-/// `Ssrfun.bij_can_eq`
-pub fn bij_can_eq() -> @kernel.Thm {
-  thm_store.get("bij_can_eq")
 }
 
 ///|
 /// bij_inj
 fn step_64() -> Unit raise {
-  thm_store.set("bij_inj#v1", @sections.finalize_theorem(bij_inj()))
-}
-
-///|
-/// `Ssrfun.bij_inj`
-pub fn bij_inj_v1() -> @kernel.Thm {
-  thm_store.get("bij_inj#v1")
+  thm_store.set("bij_inj#v1", @sections.finalize_theorem(thm_store.get("bij_inj")))
 }
 
 ///|
 /// bij_can_sym
 fn step_65() -> Unit raise {
-  thm_store.set("bij_can_sym#v1", @sections.finalize_theorem(bij_can_sym()))
-}
-
-///|
-/// `Ssrfun.bij_can_sym`
-pub fn bij_can_sym_v1() -> @kernel.Thm {
-  thm_store.get("bij_can_sym#v1")
+  thm_store.set("bij_can_sym#v1", @sections.finalize_theorem(thm_store.get("bij_can_sym")))
 }
 
 ///|
 /// bij_can_eq
 fn step_66() -> Unit raise {
-  thm_store.set("bij_can_eq#v1", @sections.finalize_theorem(bij_can_eq()))
-}
-
-///|
-/// `Ssrfun.bij_can_eq`
-pub fn bij_can_eq_v1() -> @kernel.Thm {
-  thm_store.get("bij_can_eq#v1")
+  thm_store.set("bij_can_eq#v1", @sections.finalize_theorem(thm_store.get("bij_can_eq")))
 }
 
 ///|
@@ -1423,14 +1093,8 @@ fn step_71() -> Unit raise {
       ((x659 : @kernel.Thm, x660 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), x659, x660))(x661, x662)
     }
   })
-  let t677 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x664 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("eq_ext", @list.List([eq_ext()])), t663, x664), t665), t666), t676), @ssreflect.done_tac)])
+  let t677 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x664 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("eq_ext", @list.List([thm_store.get("eq_ext")])), t663, x664), t665), t666), t676), @ssreflect.done_tac)])
   thm_store.set("eq_bij", @sections.section_proof(@list.List([]), @term_syntax.parse_term("bijective((f : (_) -> _)) → (∀ g : (_) -> _, (∀ x : _, f(x) == g(x)) → bijective(g))"), t677))
-}
-
-///|
-/// `Ssrfun.eq_bij`
-pub fn eq_bij() -> @kernel.Thm {
-  thm_store.get("eq_bij")
 }
 
 ///|
@@ -1469,7 +1133,7 @@ fn step_72() -> Unit raise {
         let arg_tac_8 = x749
         (fn(x751 : (@ssreflect.ArgType) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
           let arg_tac_9 = x751
-          (x759 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("can_comp", @list.List([can_comp_v1()])), fn(x753 : @ssreflect.ArgType) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
+          (x759 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("can_comp", @list.List([thm_store.get("can_comp#v1")])), fn(x753 : @ssreflect.ArgType) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
             let fst_arg_5 = x753
             (x758 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("r", @list.List([])), fn(x755 : @ssreflect.ArgType) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
               let snd_arg_5 = x755
@@ -1531,7 +1195,7 @@ fn step_72() -> Unit raise {
         let arg_tac_3 = x698
         (fn(x700 : (@ssreflect.ArgType) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
           let arg_tac_4 = x700
-          (x708 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("can_comp", @list.List([can_comp_v1()])), fn(x702 : @ssreflect.ArgType) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
+          (x708 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("can_comp", @list.List([thm_store.get("can_comp#v1")])), fn(x702 : @ssreflect.ArgType) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
             let fst_arg = x702
             (x707 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("f", @list.List([])), fn(x704 : @ssreflect.ArgType) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
               let snd_arg = x704
@@ -1579,14 +1243,8 @@ fn step_72() -> Unit raise {
       ((x678 : @kernel.Thm, x679 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), x678, x679))(x680, x681)
     }
   })
-  let t801 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(3L, 0L, (x683 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("bijective", @list.List([bijective()])), t682, x683)), @tactics.all_tac), t684), t686), t689), t800, t799, t798, t797, t796])
+  let t801 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(3L, 0L, (x683 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("bijective", @list.List([thm_store.get("bijective")])), t682, x683)), @tactics.all_tac), t684), t686), t689), t800, t799, t798, t797, t796])
   thm_store.set("bij_comp", @sections.section_proof(@list.List([]), @term_syntax.parse_term("bijective((f : (_) -> _)) → bijective((h : (_) -> _)) → bijective(o(f, h))"), t801))
-}
-
-///|
-/// `Ssrfun.bij_comp`
-pub fn bij_comp() -> @kernel.Thm {
-  thm_store.get("bij_comp")
 }
 
 ///|
@@ -1619,51 +1277,27 @@ fn step_73() -> Unit raise {
         s805(x806)
       }
     }, x807))
-    (x809 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("bij_can_sym", @list.List([bij_can_sym_v1()])), t808, x809)
-  }), @tactics.beta_tac), t810), t811), t812), (x818 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("bijective", @list.List([bijective()])), t817, x818)), t829])
+    (x809 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("bij_can_sym", @list.List([thm_store.get("bij_can_sym#v1")])), t808, x809)
+  }), @tactics.beta_tac), t810), t811), t812), (x818 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("bijective", @list.List([thm_store.get("bijective")])), t817, x818)), t829])
   thm_store.set("bij_can_bij", @sections.section_proof(@list.List([]), @term_syntax.parse_term("bijective((f : (_) -> _)) → (∀ f' : (_) -> _, cancel(f, f') → bijective(f'))"), t830))
-}
-
-///|
-/// `Ssrfun.bij_can_bij`
-pub fn bij_can_bij() -> @kernel.Thm {
-  thm_store.get("bij_can_bij")
 }
 
 ///|
 /// eq_bij
 fn step_74() -> Unit raise {
-  thm_store.set("eq_bij#v1", @sections.finalize_theorem(eq_bij()))
-}
-
-///|
-/// `Ssrfun.eq_bij`
-pub fn eq_bij_v1() -> @kernel.Thm {
-  thm_store.get("eq_bij#v1")
+  thm_store.set("eq_bij#v1", @sections.finalize_theorem(thm_store.get("eq_bij")))
 }
 
 ///|
 /// bij_comp
 fn step_75() -> Unit raise {
-  thm_store.set("bij_comp#v1", @sections.finalize_theorem(bij_comp()))
-}
-
-///|
-/// `Ssrfun.bij_comp`
-pub fn bij_comp_v1() -> @kernel.Thm {
-  thm_store.get("bij_comp#v1")
+  thm_store.set("bij_comp#v1", @sections.finalize_theorem(thm_store.get("bij_comp")))
 }
 
 ///|
 /// bij_can_bij
 fn step_76() -> Unit raise {
-  thm_store.set("bij_can_bij#v1", @sections.finalize_theorem(bij_can_bij()))
-}
-
-///|
-/// `Ssrfun.bij_can_bij`
-pub fn bij_can_bij_v1() -> @kernel.Thm {
-  thm_store.get("bij_can_bij#v1")
+  thm_store.set("bij_can_bij#v1", @sections.finalize_theorem(thm_store.get("bij_can_bij")))
 }
 
 ///|
@@ -1691,12 +1325,6 @@ fn step_80() -> Unit raise {
 }
 
 ///|
-/// `Ssrfun.involutive`
-pub fn involutive() -> @kernel.Thm {
-  thm_store.get("involutive")
-}
-
-///|
 /// Formal_ineqs/lib/ssrfun.hl:289
 fn step_81() -> Unit raise {
   @sections.add_section_hyp("Hf", @term_syntax.parse_term("involutive((f : (_) -> _))"))
@@ -1713,22 +1341,16 @@ fn step_82() -> Unit raise {
         s842(x843)
       }
     }, x844))
-    (x846 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("can_inj", @list.List([can_inj_v1()])), t845, x846)
+    (x846 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("can_inj", @list.List([thm_store.get("can_inj#v1")])), t845, x846)
   })
   let t837 = @ssreflect.thm_tac(fn(x835 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     fn(x836 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
       ((x833 : @kernel.Thm, x834 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), x833, x834))(x835, x836)
     }
   })
-  let t848 = @tactics.then_tac((x838 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("involutive", @list.List([involutive()])), t837, x838), t847)
+  let t848 = @tactics.then_tac((x838 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("involutive", @list.List([thm_store.get("involutive")])), t837, x838), t847)
   let t849 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x832 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("Hf", @list.List([])), (x831 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x831), x832), @ssreflect.clear_assumption("Hf")), @tactics.beta_tac), t848), @ssreflect.done_tac)])
   thm_store.set("inv_inj", @sections.section_proof(@list.List([]), @term_syntax.parse_term("injective((f : (_) -> _))"), t849))
-}
-
-///|
-/// `Ssrfun.inv_inj`
-pub fn inv_inj() -> @kernel.Thm {
-  thm_store.get("inv_inj")
 }
 
 ///|
@@ -1750,38 +1372,20 @@ fn step_83() -> Unit raise {
       ((x850 : @kernel.Thm, x851 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), x850, x851))(x852, x853)
     }
   })
-  let t869 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x855 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("bijective", @list.List([bijective()])), t854, x855), (x859 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("f", @list.List([])), t858, x859)), t862), (x868 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("involutive", @list.List([involutive()])), t867, x868)), @ssreflect.done_tac)])
+  let t869 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x855 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("bijective", @list.List([thm_store.get("bijective")])), t854, x855), (x859 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("f", @list.List([])), t858, x859)), t862), (x868 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("involutive", @list.List([thm_store.get("involutive")])), t867, x868)), @ssreflect.done_tac)])
   thm_store.set("inv_bij", @sections.section_proof(@list.List([]), @term_syntax.parse_term("bijective((f : (_) -> _))"), t869))
-}
-
-///|
-/// `Ssrfun.inv_bij`
-pub fn inv_bij() -> @kernel.Thm {
-  thm_store.get("inv_bij")
 }
 
 ///|
 /// inv_inj
 fn step_84() -> Unit raise {
-  thm_store.set("inv_inj#v1", @sections.finalize_theorem(inv_inj()))
-}
-
-///|
-/// `Ssrfun.inv_inj`
-pub fn inv_inj_v1() -> @kernel.Thm {
-  thm_store.get("inv_inj#v1")
+  thm_store.set("inv_inj#v1", @sections.finalize_theorem(thm_store.get("inv_inj")))
 }
 
 ///|
 /// inv_bij
 fn step_85() -> Unit raise {
-  thm_store.set("inv_bij#v1", @sections.finalize_theorem(inv_bij()))
-}
-
-///|
-/// `Ssrfun.inv_bij`
-pub fn inv_bij_v1() -> @kernel.Thm {
-  thm_store.get("inv_bij#v1")
+  thm_store.set("inv_bij#v1", @sections.finalize_theorem(thm_store.get("inv_bij")))
 }
 
 ///|
@@ -1809,21 +1413,9 @@ fn step_89() -> Unit raise {
 }
 
 ///|
-/// `Ssrfun.left_inverse`
-pub fn left_inverse() -> @kernel.Thm {
-  thm_store.get("left_inverse")
-}
-
-///|
 /// right_inverse
 fn step_90() -> Unit raise {
   thm_store.set("right_inverse", @pair.new_definition(@term_syntax.parse_term("(right_inverse : (_, (Real) -> Real, (Real, Real) -> _) -> Bool)((e : _), inv, (op : (Real, Real) -> _)) == (∀ x : Real, op(x, inv(x)) == e)")))
-}
-
-///|
-/// `Ssrfun.right_inverse`
-pub fn right_inverse() -> @kernel.Thm {
-  thm_store.get("right_inverse")
 }
 
 ///|
@@ -1833,21 +1425,9 @@ fn step_91() -> Unit raise {
 }
 
 ///|
-/// `Ssrfun.left_injective`
-pub fn left_injective() -> @kernel.Thm {
-  thm_store.get("left_injective")
-}
-
-///|
 /// right_injective
 fn step_92() -> Unit raise {
   thm_store.set("right_injective", @pair.new_definition(@term_syntax.parse_term("(right_injective : ((_, _) -> _) -> Bool)((op : (_, _) -> _)) == (∀ y : _, injective(op(y)))")))
-}
-
-///|
-/// `Ssrfun.right_injective`
-pub fn right_injective() -> @kernel.Thm {
-  thm_store.get("right_injective")
 }
 
 ///|
@@ -1869,21 +1449,9 @@ fn step_95() -> Unit raise {
 }
 
 ///|
-/// `Ssrfun.right_id`
-pub fn right_id() -> @kernel.Thm {
-  thm_store.get("right_id")
-}
-
-///|
 /// left_zero
 fn step_96() -> Unit raise {
   thm_store.set("left_zero", @pair.new_definition(@term_syntax.parse_term("(left_zero : (_, (_, _) -> _) -> Bool)((z : _), (op : (_, _) -> _)) == (∀ x : _, op(z, x) == z)")))
-}
-
-///|
-/// `Ssrfun.left_zero`
-pub fn left_zero() -> @kernel.Thm {
-  thm_store.get("left_zero")
 }
 
 ///|
@@ -1893,21 +1461,9 @@ fn step_97() -> Unit raise {
 }
 
 ///|
-/// `Ssrfun.right_commutative`
-pub fn right_commutative() -> @kernel.Thm {
-  thm_store.get("right_commutative")
-}
-
-///|
 /// left_distributive
 fn step_98() -> Unit raise {
   thm_store.set("left_distributive", @pair.new_definition(@term_syntax.parse_term("(left_distributive : ((_, _) -> _, (_, _) -> _) -> Bool)((op : (_, _) -> _), (add : (_, _) -> _)) == (∀ x : _, ∀ y : _, ∀ z : _, op(add(x, y), z) == add(op(x, z), op(y, z)))")))
-}
-
-///|
-/// `Ssrfun.left_distributive`
-pub fn left_distributive() -> @kernel.Thm {
-  thm_store.get("left_distributive")
 }
 
 ///|
@@ -1917,21 +1473,9 @@ fn step_99() -> Unit raise {
 }
 
 ///|
-/// `Ssrfun.right_loop`
-pub fn right_loop() -> @kernel.Thm {
-  thm_store.get("right_loop")
-}
-
-///|
 /// rev_right_loop
 fn step_100() -> Unit raise {
   thm_store.set("rev_right_loop", @pair.new_definition(@term_syntax.parse_term("(rev_right_loop : ((Real) -> Real, (_, Real) -> _) -> Bool)(inv, (op : (_, Real) -> _)) == (∀ y : Real, cancel((x : _) => op(x, inv(y)), (x : _) => op(x, y)))")))
-}
-
-///|
-/// `Ssrfun.rev_right_loop`
-pub fn rev_right_loop() -> @kernel.Thm {
-  thm_store.get("rev_right_loop")
 }
 
 ///|
@@ -1953,21 +1497,9 @@ fn step_103() -> Unit raise {
 }
 
 ///|
-/// `Ssrfun.left_id`
-pub fn left_id() -> @kernel.Thm {
-  thm_store.get("left_id")
-}
-
-///|
 /// right_zero
 fn step_104() -> Unit raise {
   thm_store.set("right_zero", @pair.new_definition(@term_syntax.parse_term("(right_zero : (_, (_, _) -> _) -> Bool)((z : _), (op : (_, _) -> _)) == (∀ x : _, op(x, z) == z)")))
-}
-
-///|
-/// `Ssrfun.right_zero`
-pub fn right_zero() -> @kernel.Thm {
-  thm_store.get("right_zero")
 }
 
 ///|
@@ -1977,21 +1509,9 @@ fn step_105() -> Unit raise {
 }
 
 ///|
-/// `Ssrfun.left_commutative`
-pub fn left_commutative() -> @kernel.Thm {
-  thm_store.get("left_commutative")
-}
-
-///|
 /// right_distributive
 fn step_106() -> Unit raise {
   thm_store.set("right_distributive", @pair.new_definition(@term_syntax.parse_term("(right_distributive : ((_, _) -> _, (_, _) -> _) -> Bool)((op : (_, _) -> _), (add : (_, _) -> _)) == (∀ x : _, ∀ y : _, ∀ z : _, op(x, add(y, z)) == add(op(x, y), op(x, z)))")))
-}
-
-///|
-/// `Ssrfun.right_distributive`
-pub fn right_distributive() -> @kernel.Thm {
-  thm_store.get("right_distributive")
 }
 
 ///|
@@ -2001,21 +1521,9 @@ fn step_107() -> Unit raise {
 }
 
 ///|
-/// `Ssrfun.left_loop`
-pub fn left_loop() -> @kernel.Thm {
-  thm_store.get("left_loop")
-}
-
-///|
 /// rev_left_loop
 fn step_108() -> Unit raise {
   thm_store.set("rev_left_loop", @pair.new_definition(@term_syntax.parse_term("(rev_left_loop : ((Real) -> Real, (Real, _) -> _) -> Bool)(inv, (op : (Real, _) -> _)) == (∀ x : Real, cancel(op(inv(x)), op(x)))")))
-}
-
-///|
-/// `Ssrfun.rev_left_loop`
-pub fn rev_left_loop() -> @kernel.Thm {
-  thm_store.get("rev_left_loop")
 }
 
 ///|
@@ -2037,21 +1545,9 @@ fn step_111() -> Unit raise {
 }
 
 ///|
-/// `Ssrfun.self_inverse`
-pub fn self_inverse() -> @kernel.Thm {
-  thm_store.get("self_inverse")
-}
-
-///|
 /// commutative
 fn step_112() -> Unit raise {
   thm_store.set("commutative", @pair.new_definition(@term_syntax.parse_term("(commutative : ((_, _) -> _) -> Bool)((op : (_, _) -> _)) == (∀ x : _, ∀ y : _, op(x, y) == op(y, x))")))
-}
-
-///|
-/// `Ssrfun.commutative`
-pub fn commutative() -> @kernel.Thm {
-  thm_store.get("commutative")
 }
 
 ///|
@@ -2073,21 +1569,9 @@ fn step_115() -> Unit raise {
 }
 
 ///|
-/// `Ssrfun.idempotent`
-pub fn idempotent() -> @kernel.Thm {
-  thm_store.get("idempotent")
-}
-
-///|
 /// associative
 fn step_116() -> Unit raise {
   thm_store.set("associative", @pair.new_definition(@term_syntax.parse_term("(associative : ((_, _) -> _) -> Bool)((op : (_, _) -> _)) == (∀ x : _, ∀ y : _, ∀ z : _, op(x, op(y, z)) == op(op(x, y), z))")))
-}
-
-///|
-/// `Ssrfun.associative`
-pub fn associative() -> @kernel.Thm {
-  thm_store.get("associative")
 }
 
 ///|

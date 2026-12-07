@@ -26,38 +26,38 @@ test "EC/secp224k1 matches EC/secp224k1.ml" {
   log.show_theory_trace("EC/secp224k1")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("p_224k1", () => sthm(@secp224k1.p_224k1()))
-  log.attempt("n_224k1", () => sthm(@secp224k1.n_224k1()))
-  log.attempt("G_224K1", () => sthm(@secp224k1.g_224k1()))
-  log.attempt("P_224K1", () => sthm(@secp224k1.p_224k1_v1()))
-  log.attempt("P_224K1_ALT", () => sthm(@secp224k1.p_224k1_alt()))
-  log.attempt("PRIME_P224K1", () => sthm(@secp224k1.prime_p224k1()))
-  log.attempt("PRIME_N224K1", () => sthm(@secp224k1.prime_n224k1()))
-  log.attempt("p224k1_group", () => sthm(@secp224k1.p224k1_group()))
-  log.attempt("P224K1_GROUP", () => sthm(@secp224k1.p224k1_group_v1()))
-  log.attempt("NO_ROOTS_224K1", () => sthm(@secp224k1.no_roots_224k1()))
+  log.attempt("p_224k1", () => sthm(@secp224k1.thm("p_224k1")))
+  log.attempt("n_224k1", () => sthm(@secp224k1.thm("n_224k1")))
+  log.attempt("G_224K1", () => sthm(@secp224k1.thm("G_224K1")))
+  log.attempt("P_224K1", () => sthm(@secp224k1.thm("P_224K1")))
+  log.attempt("P_224K1_ALT", () => sthm(@secp224k1.thm("P_224K1_ALT")))
+  log.attempt("PRIME_P224K1", () => sthm(@secp224k1.thm("PRIME_P224K1")))
+  log.attempt("PRIME_N224K1", () => sthm(@secp224k1.thm("PRIME_N224K1")))
+  log.attempt("p224k1_group", () => sthm(@secp224k1.thm("p224k1_group")))
+  log.attempt("P224K1_GROUP", () => sthm(@secp224k1.thm("P224K1_GROUP")))
+  log.attempt("NO_ROOTS_224K1", () => sthm(@secp224k1.thm("NO_ROOTS_224K1")))
   log.attempt("GENERATOR_IN_GROUP_CARRIER_224K1", () => {
-    sthm(@secp224k1.generator_in_group_carrier_224k1())
+    sthm(@secp224k1.thm("GENERATOR_IN_GROUP_CARRIER_224K1"))
   })
   log.attempt("GROUP_ELEMENT_ORDER_G224K1", () => {
-    sthm(@secp224k1.group_element_order_g224k1())
+    sthm(@secp224k1.thm("GROUP_ELEMENT_ORDER_G224K1"))
   })
   log.attempt("FINITE_GROUP_CARRIER_P224K1", () => {
-    sthm(@secp224k1.finite_group_carrier_p224k1())
+    sthm(@secp224k1.thm("FINITE_GROUP_CARRIER_P224K1"))
   })
-  log.attempt("SIZE_P224K1_GROUP", () => sthm(@secp224k1.size_p224k1_group()))
-  log.attempt("P224K1_GROUP_ORDER", () => sthm(@secp224k1.p224k1_group_order()))
+  log.attempt("SIZE_P224K1_GROUP", () => sthm(@secp224k1.thm("SIZE_P224K1_GROUP")))
+  log.attempt("P224K1_GROUP_ORDER", () => sthm(@secp224k1.thm("P224K1_GROUP_ORDER")))
   log.attempt("P224K1_GROUP_ELEMENT_ORDER", () => {
-    sthm(@secp224k1.p224k1_group_element_order())
+    sthm(@secp224k1.thm("P224K1_GROUP_ELEMENT_ORDER"))
   })
   log.attempt("GENERATED_P224K1_GROUP", () => {
-    sthm(@secp224k1.generated_p224k1_group())
+    sthm(@secp224k1.thm("GENERATED_P224K1_GROUP"))
   })
   log.attempt("CYCLIC_P224K1_GROUP", () => {
-    sthm(@secp224k1.cyclic_p224k1_group())
+    sthm(@secp224k1.thm("CYCLIC_P224K1_GROUP"))
   })
   log.attempt("ABELIAN_P224K1_GROUP", () => {
-    sthm(@secp224k1.abelian_p224k1_group())
+    sthm(@secp224k1.thm("ABELIAN_P224K1_GROUP"))
   })
   // END generated theorem list
   let tm = @term_syntax.parse_term

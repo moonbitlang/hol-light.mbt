@@ -25,40 +25,40 @@ test "EC/xzprojective matches EC/xzprojective.ml" {
   log.show_theory_trace("EC/xzprojective")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("montgomery_xz", () => sthm(@xzprojective.montgomery_xz()))
+  log.attempt("montgomery_xz", () => sthm(@xzprojective.thm("montgomery_xz")))
   log.attempt("MONTGOMERY_XZ_IN_CARRIER", () => {
-    sthm(@xzprojective.montgomery_xz_in_carrier())
+    sthm(@xzprojective.thm("MONTGOMERY_XZ_IN_CARRIER"))
   })
   log.attempt("montgomery_xzdouble", () => {
-    sthm(@xzprojective.montgomery_xzdouble())
+    sthm(@xzprojective.thm("montgomery_xzdouble"))
   })
   log.attempt("montgomery_xzdiffadd", () => {
-    sthm(@xzprojective.montgomery_xzdiffadd())
+    sthm(@xzprojective.thm("montgomery_xzdiffadd"))
   })
   log.attempt("MONTGOMERY_XZDOUBLE", () => {
-    sthm(@xzprojective.montgomery_xzdouble_v1())
+    sthm(@xzprojective.thm("MONTGOMERY_XZDOUBLE"))
   })
   log.attempt("MONTGOMERY_XZDIFFADD", () => {
-    sthm(@xzprojective.montgomery_xzdiffadd_v1())
+    sthm(@xzprojective.thm("MONTGOMERY_XZDIFFADD"))
   })
   log.attempt("MONTGOMERY_XZDOUBLE_GROUP", () => {
-    sthm(@xzprojective.montgomery_xzdouble_group())
+    sthm(@xzprojective.thm("MONTGOMERY_XZDOUBLE_GROUP"))
   })
   log.attempt("MONTGOMERY_XZDIFFADD_GROUP", () => {
-    sthm(@xzprojective.montgomery_xzdiffadd_group())
+    sthm(@xzprojective.thm("MONTGOMERY_XZDIFFADD_GROUP"))
   })
-  log.attempt("montgomery_xmap", () => sthm(@xzprojective.montgomery_xmap()))
+  log.attempt("montgomery_xmap", () => sthm(@xzprojective.thm("montgomery_xmap")))
   log.attempt("MONTGOMERY_XZ_XMAP", () => {
-    sthm(@xzprojective.montgomery_xz_xmap())
+    sthm(@xzprojective.thm("MONTGOMERY_XZ_XMAP"))
   })
   log.attempt("MONTGOMERY_XMAP_EQ_0", () => {
-    sthm(@xzprojective.montgomery_xmap_eq_0())
+    sthm(@xzprojective.thm("MONTGOMERY_XMAP_EQ_0"))
   })
   log.attempt("MONTGOMERY_XMAP_EQ_0_POW", () => {
-    sthm(@xzprojective.montgomery_xmap_eq_0_pow())
+    sthm(@xzprojective.thm("MONTGOMERY_XMAP_EQ_0_POW"))
   })
   log.attempt("MONTGOMERY_ADD_YRECOVERY", () => {
-    sthm(@xzprojective.montgomery_add_yrecovery())
+    sthm(@xzprojective.thm("MONTGOMERY_ADD_YRECOVERY"))
   })
   // END generated theorem list
   let tm = @term_syntax.parse_term

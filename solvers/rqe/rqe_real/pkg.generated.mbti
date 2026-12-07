@@ -7,10 +7,6 @@ import {
 }
 
 // Values
-pub fn binomial_lemma() -> @hol_light_kernel.Thm
-
-pub fn binomial_lemma_lt() -> @hol_light_kernel.Thm
-
 pub fn dest_diffl(@hol_light_kernel.Term) -> (@hol_light_kernel.Term, @hol_light_kernel.Term) raise
 
 pub fn dest_mult(@hol_light_kernel.Term) -> (@hol_light_kernel.Term, @hol_light_kernel.Term) raise
@@ -20,10 +16,6 @@ pub fn dest_plus(@hol_light_kernel.Term) -> (@hol_light_kernel.Term, @hol_light_
 pub fn dest_pow(@hol_light_kernel.Term) -> (@hol_light_kernel.Term, @hol_light_kernel.Term) raise
 
 pub fn diffl_tm() -> @hol_light_kernel.Term
-
-pub fn div_id() -> @hol_light_kernel.Thm
-
-pub fn even_odd_pow() -> @hol_light_kernel.Thm
 
 pub fn load() -> Unit
 
@@ -37,53 +29,11 @@ pub fn mk_plus(@hol_light_kernel.Term) -> ((@hol_light_kernel.Term) -> @hol_ligh
 
 pub fn mk_rlist(@list.List[@hol_light_kernel.Term]) -> @hol_light_kernel.Term raise
 
-pub fn neg_abs() -> @hol_light_kernel.Thm
-
-pub fn parity_pow_lt() -> @hol_light_kernel.Thm
-
-pub fn pos_nat_pow() -> @hol_light_kernel.Thm
-
-pub fn pos_pow() -> @hol_light_kernel.Thm
-
 pub fn pow_tm() -> @hol_light_kernel.Term
 
 pub fn rappend() -> @hol_light_kernel.Term
 
 pub fn rd() -> @hol_light_kernel.Term
-
-pub fn real_arch_simple_lt() -> @hol_light_kernel.Thm
-
-pub fn real_dense() -> @hol_light_kernel.Thm
-
-pub fn real_div_add_distrib() -> @hol_light_kernel.Thm
-
-pub fn real_div_denom_le() -> @hol_light_kernel.Thm
-
-pub fn real_div_denom_lt() -> @hol_light_kernel.Thm
-
-pub fn real_div_distrib_2() -> @hol_light_kernel.Thm
-
-pub fn real_div_distrib_l() -> @hol_light_kernel.Thm
-
-pub fn real_div_distrib_r() -> @hol_light_kernel.Thm
-
-pub fn real_div_inv() -> @hol_light_kernel.Thm
-
-pub fn real_gt_exists() -> @hol_light_kernel.Thm
-
-pub fn real_gt_imp_nz() -> @hol_light_kernel.Thm
-
-pub fn real_lt_exists() -> @hol_light_kernel.Thm
-
-pub fn real_mul_gt() -> @hol_light_kernel.Thm
-
-pub fn real_mul_lt() -> @hol_light_kernel.Thm
-
-pub fn real_neg_div() -> @hol_light_kernel.Thm
-
-pub fn real_neg_nz() -> @hol_light_kernel.Thm
-
-pub fn real_num_le_0() -> @hol_light_kernel.Thm
 
 pub fn real_ty() -> @hol_light_kernel.HolType
 
@@ -120,6 +70,8 @@ pub fn rz() -> @hol_light_kernel.Term
 pub fn rzero() -> @hol_light_kernel.Term
 
 pub fn rzero_v1() -> @hol_light_kernel.Term
+
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

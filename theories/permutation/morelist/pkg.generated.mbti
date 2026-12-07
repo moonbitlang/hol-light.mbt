@@ -7,81 +7,17 @@ import {
 }
 
 // Values
-pub fn all_delete1_all_imp() -> @hol_light_kernel.Thm
-
 pub fn assert_tac(@hol_light_kernel.Term) -> ((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
 
-pub fn card_length() -> @hol_light_kernel.Thm
-
-pub fn count() -> @hol_light_kernel.Thm
-
-pub fn count_append() -> @hol_light_kernel.Thm
-
-pub fn count_delete1() -> @hol_light_kernel.Thm
-
-pub fn count_filter() -> @hol_light_kernel.Thm
-
-pub fn count_le_length() -> @hol_light_kernel.Thm
-
-pub fn count_length_filter() -> @hol_light_kernel.Thm
-
-pub fn count_zero() -> @hol_light_kernel.Thm
-
-pub fn delete1() -> @hol_light_kernel.Thm
-
-pub fn delete1_append() -> @hol_light_kernel.Thm
-
-pub fn delete1_id() -> @hol_light_kernel.Thm
-
-pub fn delete1_list_uniq() -> @hol_light_kernel.Thm
-
-pub fn filter_delete1() -> @hol_light_kernel.Thm
-
-pub fn length_delete1() -> @hol_light_kernel.Thm
-
-pub fn length_filter_le() -> @hol_light_kernel.Thm
-
 pub fn list_cases_tac((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
-
-pub fn list_uniq() -> @hol_light_kernel.Thm
-
-pub fn list_uniq_append() -> @hol_light_kernel.Thm
-
-pub fn list_uniq_card_length() -> @hol_light_kernel.Thm
-
-pub fn list_uniq_cases() -> @hol_light_kernel.Thm
-
-pub fn list_uniq_count() -> @hol_light_kernel.Thm
-
-pub fn list_uniq_delete1() -> @hol_light_kernel.Thm
-
-pub fn list_uniq_eq_pairwise_distinct() -> @hol_light_kernel.Thm
-
-pub fn list_uniq_induct() -> @hol_light_kernel.Thm
-
-pub fn list_uniq_list_of_set() -> @hol_light_kernel.Thm
-
-pub fn list_uniq_rules() -> @hol_light_kernel.Thm
-
-pub fn list_wf() -> @hol_light_kernel.Thm
 
 pub fn load() -> Unit
 
 pub fn load_alone() -> Unit
 
-pub fn mem_count() -> @hol_light_kernel.Thm
-
-pub fn mem_delete1() -> @hol_light_kernel.Thm
-
-pub fn mem_delete1_mem_imp() -> @hol_light_kernel.Thm
-
-pub fn not_mem_delete1() -> @hol_light_kernel.Thm
-
-pub fn null_eq_nil() -> @hol_light_kernel.Thm
-
-pub fn null_length() -> @hol_light_kernel.Thm
-
 pub fn suffice_tac(@list.List[@hol_light_kernel.Thm], @hol_light_kernel.Term) -> ((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
+
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

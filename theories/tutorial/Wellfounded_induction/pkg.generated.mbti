@@ -8,7 +8,7 @@ import {
 // Values
 pub fn load() -> Unit
 
-pub fn nsqrt_2() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

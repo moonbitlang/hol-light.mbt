@@ -21,26 +21,26 @@ test "Divstep/divstep matches Divstep/divstep.ml" {
   log.show_theory_trace("Divstep/divstep")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("divstep", () => sthm(@divstep.divstep()))
-  log.attempt("divstep1", () => sthm(@divstep.divstep1()))
-  log.attempt("divstep2", () => sthm(@divstep.divstep2()))
-  log.attempt("DIVSTEP1_DIVSTEP2", () => sthm(@divstep.divstep1_divstep2()))
-  log.attempt("DIVSTEP_STAYS_ODD", () => sthm(@divstep.divstep_stays_odd()))
-  log.attempt("DIVSTEP_STAYS_ZERO", () => sthm(@divstep.divstep_stays_zero()))
+  log.attempt("divstep", () => sthm(@divstep.thm("divstep")))
+  log.attempt("divstep1", () => sthm(@divstep.thm("divstep1")))
+  log.attempt("divstep2", () => sthm(@divstep.thm("divstep2")))
+  log.attempt("DIVSTEP1_DIVSTEP2", () => sthm(@divstep.thm("DIVSTEP1_DIVSTEP2")))
+  log.attempt("DIVSTEP_STAYS_ODD", () => sthm(@divstep.thm("DIVSTEP_STAYS_ODD")))
+  log.attempt("DIVSTEP_STAYS_ZERO", () => sthm(@divstep.thm("DIVSTEP_STAYS_ZERO")))
   log.attempt("DIVSTEP_MAINTAINS_GCD", () => {
-    sthm(@divstep.divstep_maintains_gcd())
+    sthm(@divstep.thm("DIVSTEP_MAINTAINS_GCD"))
   })
   log.attempt("DIVSTEP_RANGE_2SCOMPLEMENT", () => {
-    sthm(@divstep.divstep_range_2scomplement())
+    sthm(@divstep.thm("DIVSTEP_RANGE_2SCOMPLEMENT"))
   })
   log.attempt("DIVSTEP_RANGE_SIGNMAGNITUDE", () => {
-    sthm(@divstep.divstep_range_signmagnitude())
+    sthm(@divstep.thm("DIVSTEP_RANGE_SIGNMAGNITUDE"))
   })
-  log.attempt("ITER_DIVSTEP_ODD", () => sthm(@divstep.iter_divstep_odd()))
-  log.attempt("ITER_DIVSTEP_ZERO", () => sthm(@divstep.iter_divstep_zero()))
-  log.attempt("ITER_DIVSTEP_GCD", () => sthm(@divstep.iter_divstep_gcd()))
+  log.attempt("ITER_DIVSTEP_ODD", () => sthm(@divstep.thm("ITER_DIVSTEP_ODD")))
+  log.attempt("ITER_DIVSTEP_ZERO", () => sthm(@divstep.thm("ITER_DIVSTEP_ZERO")))
+  log.attempt("ITER_DIVSTEP_GCD", () => sthm(@divstep.thm("ITER_DIVSTEP_GCD")))
   log.attempt("ITER_DIVSTEP_BOUND_ALT", () => {
-    sthm(@divstep.iter_divstep_bound_alt())
+    sthm(@divstep.thm("ITER_DIVSTEP_BOUND_ALT"))
   })
   // END generated theorem list
   let _ = @term_syntax.parse_term

@@ -6,87 +6,9 @@ import {
 }
 
 // Values
-pub fn clf_open_closure_imp_lf_closed() -> @hol_light_kernel.Thm
-
-pub fn closed_g_delta_in_sigma_locally_finite_base() -> @hol_light_kernel.Thm
-
-pub fn closed_gdelta_in_sigma_lf_base() -> @hol_light_kernel.Thm
-
-pub fn closed_refinement_imp_paracompact() -> @hol_light_kernel.Thm
-
-pub fn collectionwise_normal_imp_normal() -> @hol_light_kernel.Thm
-
-pub fn collectionwise_normal_space() -> @hol_light_kernel.Thm
-
-pub fn collectionwise_normal_space_closed_subset() -> @hol_light_kernel.Thm
-
-pub fn countably_paracompact_imp_dowker() -> @hol_light_kernel.Thm
-
-pub fn countably_paracompact_space() -> @hol_light_kernel.Thm
-
-pub fn countably_paracompact_space_closed_subset() -> @hol_light_kernel.Thm
-
-pub fn countably_paracompact_space_product_compact() -> @hol_light_kernel.Thm
-
-pub fn cp_implies_normal_space() -> @hol_light_kernel.Thm
-
-pub fn cp_indexed_closed_cover() -> @hol_light_kernel.Thm
-
-pub fn dowker_backward() -> @hol_light_kernel.Thm
-
-pub fn dowker_discrete_expansion() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
-pub fn locally_finite_level_union_gen() -> @hol_light_kernel.Thm
-
-pub fn locally_metrizable_space() -> @hol_light_kernel.Thm
-
-pub fn metrizable_imp_collectionwise_normal() -> @hol_light_kernel.Thm
-
-pub fn metrizable_imp_countably_paracompact_space() -> @hol_light_kernel.Thm
-
-pub fn michael_paracompact() -> @hol_light_kernel.Thm
-
-pub fn michael_paracompact_eq() -> @hol_light_kernel.Thm
-
-pub fn nagata_smirnov_metrization() -> @hol_light_kernel.Thm
-
-pub fn normal_countably_paracompact_characterization() -> @hol_light_kernel.Thm
-
-pub fn normal_space_sigma_locally_finite_base() -> @hol_light_kernel.Thm
-
-pub fn open_sigma_lf_closure_cover() -> @hol_light_kernel.Thm
-
-pub fn paracompact_hausdorff_imp_collectionwise_normal() -> @hol_light_kernel.Thm
-
-pub fn paracompact_imp_countably_paracompact_space() -> @hol_light_kernel.Thm
-
-pub fn paracompact_locally_metrizable_imp_metrizable() -> @hol_light_kernel.Thm
-
-pub fn paracompact_locally_metrizable_sigma_lf_base() -> @hol_light_kernel.Thm
-
-pub fn paracompact_space_closed_map_image() -> @hol_light_kernel.Thm
-
-pub fn point_finite_cp_closed_imp_locally_finite() -> @hol_light_kernel.Thm
-
-pub fn realcompact_space() -> @hol_light_kernel.Thm
-
-pub fn regular_open_cover_closure_shrink() -> @hol_light_kernel.Thm
-
-pub fn shrink_disjoint_later() -> @hol_light_kernel.Thm
-
-pub fn shrink_sequence_covers() -> @hol_light_kernel.Thm
-
-pub fn shrink_sequence_locally_finite() -> @hol_light_kernel.Thm
-
-pub fn smirnov_metrization() -> @hol_light_kernel.Thm
-
-pub fn smirnov_metrization_second_countable() -> @hol_light_kernel.Thm
-
-pub fn urysohn_function_closed_gdelta() -> @hol_light_kernel.Thm
-
-pub fn urysohn_function_g_delta() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

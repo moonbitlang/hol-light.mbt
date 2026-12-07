@@ -6,51 +6,9 @@ import {
 }
 
 // Values
-pub fn card_bound_weierstrass_curve() -> @hol_light_kernel.Thm
-
-pub fn finite_weierstrass_curve() -> @hol_light_kernel.Thm
-
-pub fn group_endomorphism_quady() -> @hol_light_kernel.Thm
-
-pub fn group_endomorphism_triplex() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
-pub fn weierstrass_add() -> @hol_light_kernel.Thm
-
-pub fn weierstrass_add_assoc() -> @hol_light_kernel.Thm
-
-pub fn weierstrass_add_lneg() -> @hol_light_kernel.Thm
-
-pub fn weierstrass_add_sym() -> @hol_light_kernel.Thm
-
-pub fn weierstrass_curve() -> @hol_light_kernel.Thm
-
-pub fn weierstrass_curve_0() -> @hol_light_kernel.Thm
-
-pub fn weierstrass_curve_add() -> @hol_light_kernel.Thm
-
-pub fn weierstrass_curve_imp_point() -> @hol_light_kernel.Thm
-
-pub fn weierstrass_curve_neg() -> @hol_light_kernel.Thm
-
-pub fn weierstrass_group() -> @hol_light_kernel.Thm
-
-pub fn weierstrass_group_v1() -> @hol_light_kernel.Thm
-
-pub fn weierstrass_neg() -> @hol_light_kernel.Thm
-
-pub fn weierstrass_nonsingular() -> @hol_light_kernel.Thm
-
-pub fn weierstrass_point() -> @hol_light_kernel.Thm
-
-pub fn weierstrass_point_add() -> @hol_light_kernel.Thm
-
-pub fn weierstrass_point_neg() -> @hol_light_kernel.Thm
-
-pub fn weierstrass_quady() -> @hol_light_kernel.Thm
-
-pub fn weierstrass_triplex() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

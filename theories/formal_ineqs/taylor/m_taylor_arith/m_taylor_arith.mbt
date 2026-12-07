@@ -4,6 +4,12 @@
 let thm_store : @theory.Store = @theory.store("Formal_ineqs/taylor/m_taylor_arith")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// abs_tm
 fn step_1() -> Unit raise {
   abs_tm_c.set(@term_syntax.parse_term("real_abs"))
@@ -240,30 +246,18 @@ pub fn m_taylor_interval_norm(x12 : @kernel.Thm, x13 : @kernel.Thm) -> @kernel.T
 ///|
 /// MK_M_LIN_APPROX'
 fn step_12() -> Unit raise {
-  let t14 = @drule.match_mp(@theorems.eq_imp())
+  let t14 = @drule.match_mp(@theorems.thm("EQ_IMP"))
   thm_store.set("MK_M_LIN_APPROX'", (fn(x16 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x15 : @kernel.Thm) -> @kernel.Thm raise {
       @more_float.rule(t14(x15))
     })(@equal.sym(x16))
-  })(@bool.spec_all(@multivariate_taylor_compiled.m_lin_approx())))
-}
-
-///|
-/// `M_taylor_arith.MK_M_LIN_APPROX'`
-pub fn mk_m_lin_approx_p() -> @kernel.Thm {
-  thm_store.get("MK_M_LIN_APPROX'")
+  })(@bool.spec_all(@multivariate_taylor_compiled.thm("m_lin_approx"))))
 }
 
 ///|
 /// DEST_M_LIN_APPROX'
 fn step_13() -> Unit raise {
-  thm_store.set("DEST_M_LIN_APPROX'", @m_taylor.my_rule_num(@multivariate_taylor_compiled.m_lin_approx()))
-}
-
-///|
-/// `M_taylor_arith.DEST_M_LIN_APPROX'`
-pub fn dest_m_lin_approx_p() -> @kernel.Thm {
-  thm_store.get("DEST_M_LIN_APPROX'")
+  thm_store.set("DEST_M_LIN_APPROX'", @m_taylor.my_rule_num(@multivariate_taylor_compiled.thm("m_lin_approx")))
 }
 
 ///|
@@ -275,7 +269,7 @@ pub fn m_lin_approx_components(x17 : Int64, x18 : @kernel.Thm) -> ((@kernel.Thm,
   let ty = @lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n))
   let f_var = @kernel.mk_var("f", @kernel.type_of(f_tm))
   let x_var = @kernel.mk_var("x", @kernel.type_of(x_tm))
-  let th0 = ((x19 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f_tm, f_var), (x_tm, x_var), (f_bounds, @misc_vars.f_bounds_var()), (d_bounds_list, @misc_vars.df_bounds_list_var())]), x19))(((x20 : @kernel.Thm) => @m_taylor.inst_first_type_var(ty, x20))(dest_m_lin_approx_p()))
+  let th0 = ((x19 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f_tm, f_var), (x_tm, x_var), (f_bounds, @misc_vars.f_bounds_var()), (d_bounds_list, @misc_vars.df_bounds_list_var())]), x19))(((x20 : @kernel.Thm) => @m_taylor.inst_first_type_var(ty, x20))(thm_store.get("DEST_M_LIN_APPROX'")))
   let th1 = @kernel.eq_mp(th0, m_lin_th)
   match @bool.conjuncts_rule(th1) {
     More(r1, tail=More(r2, tail=More(r3, tail=Empty))) => (r1, r2, r3)
@@ -286,20 +280,14 @@ pub fn m_lin_approx_components(x17 : Int64, x18 : @kernel.Thm) -> ((@kernel.Thm,
 ///|
 /// ALL_N_EMPTY'
 fn step_14() -> Unit raise {
-  let t21 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.all_n()]))
+  let t21 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("all_n")]))
   thm_store.set("ALL_N_EMPTY'", @tactics.prove(@term_syntax.parse_term("all_n((n : Num), NIL, (s : (Num, A) -> Bool))"), t21))
-}
-
-///|
-/// `M_taylor_arith.ALL_N_EMPTY'`
-pub fn all_n_empty_p() -> @kernel.Thm {
-  thm_store.get("ALL_N_EMPTY'")
 }
 
 ///|
 /// ALL_N_CONS_IMP'
 fn step_15() -> Unit raise {
-  let t23 = @simp.simp_tac(@list.List([@multivariate_taylor_compiled.all_n()]))
+  let t23 = @simp.simp_tac(@list.List([@multivariate_taylor_compiled.thm("all_n")]))
   let t24 = (@term_syntax.parse_term("SUC((n : Num)) == (m : Num) && (s : (Num, A) -> Bool)(n, (x : A)) → all_n(m, (t : List[A]), s) == all_n(n, CONS(x, t), s)"), t23)
   thm_store.set("ALL_N_CONS_IMP'", @m_taylor.my_rule((fn(x22 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x22.0, x22.1)
@@ -307,25 +295,13 @@ fn step_15() -> Unit raise {
 }
 
 ///|
-/// `M_taylor_arith.ALL_N_CONS_IMP'`
-pub fn all_n_cons_imp_p() -> @kernel.Thm {
-  thm_store.get("ALL_N_CONS_IMP'")
-}
-
-///|
 /// ALL_N_CONS_EQ'
 fn step_16() -> Unit raise {
-  let t26 = @simp.simp_tac(@list.List([@multivariate_taylor_compiled.all_n()]))
+  let t26 = @simp.simp_tac(@list.List([@multivariate_taylor_compiled.thm("all_n")]))
   let t27 = (@term_syntax.parse_term("SUC((n : Num)) == (m : Num) → all_n(n, CONS((x : A), (t : List[A])), (s : (Num, A) -> Bool)) == (s(n, x) && all_n(m, t, s))"), t26)
   thm_store.set("ALL_N_CONS_EQ'", @m_taylor.my_rule((fn(x25 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x25.0, x25.1)
   })(t27)))
-}
-
-///|
-/// `M_taylor_arith.ALL_N_CONS_EQ'`
-pub fn all_n_cons_eq_p() -> @kernel.Thm {
-  thm_store.get("ALL_N_CONS_EQ'")
 }
 
 ///|
@@ -353,7 +329,7 @@ pub fn all_n_components(x29 : @kernel.Thm) -> ((@list.List[@kernel.Thm], @list.L
   let t_var = @kernel.mk_var("t", list_ty)
   let all_n_cons_th = ((x32 : @kernel.Thm) => @kernel.inst_rule(@list.List([(s_tm, s_var)]), x32))((fn(x34 : @kernel.Thm) -> @kernel.Thm {
     ((x33 : @kernel.Thm) => @kernel.inst_type(@list.List([(ty, @kernel.aty)]), x33))(x34)
-  })(all_n_cons_eq_p()))
+  })(thm_store.get("ALL_N_CONS_EQ'")))
   fn get_components(x35 : @kernel.Term, x36 : @kernel.Term, x37 : @kernel.Thm) -> ((@list.List[@kernel.Thm], @list.List[@kernel.Thm])) raise {
     let n_tm_1 = x35
     let list_tm_1 = x36
@@ -398,10 +374,10 @@ pub fn build_all_n(x39 : @list.List[@kernel.Thm], x40 : @list.List[@kernel.Thm])
   })(@lib.hd(suc_ths))
   let empty_th = ((x44 : @kernel.Thm) => @kernel.inst_rule(@list.List([(s_tm, s_var), (m_tm, @misc_vars.n_var_num())]), x44))((fn(x46 : @kernel.Thm) -> @kernel.Thm {
     ((x45 : @kernel.Thm) => @kernel.inst_type(@list.List([(ty, @kernel.aty)]), x45))(x46)
-  })(all_n_empty_p()))
+  })(thm_store.get("ALL_N_EMPTY'")))
   let cons_th = ((x47 : @kernel.Thm) => @kernel.inst_rule(@list.List([(s_tm, s_var)]), x47))((fn(x49 : @kernel.Thm) -> @kernel.Thm {
     ((x48 : @kernel.Thm) => @kernel.inst_type(@list.List([(ty, @kernel.aty)]), x48))(x49)
-  })(all_n_cons_imp_p()))
+  })(thm_store.get("ALL_N_CONS_IMP'")))
   let build : (@kernel.Thm) -> ((@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise = fn(x50 : @kernel.Thm) -> ((@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) {
     let suc_th = x50
     fn(x51 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
@@ -440,7 +416,7 @@ pub fn gen_all_n_th(x60 : Int64) -> @kernel.Thm raise {
   let t63 = @term_syntax.parse_term("(s : (Num, A) -> Bool)")
   let t62 = @term_syntax.parse_term("1")
   let all_tm = @kernel.mk_comb(@basics.mk_binop(@term_syntax.parse_term("(all_n : (Num, List[A], (Num, A) -> Bool) -> Bool)"), t62, list_tm), t63)
-  let t66 = @simp.rewrite_conv(@list.List([@multivariate_taylor_compiled.all_n()]))(all_tm)
+  let t66 = @simp.rewrite_conv(@list.List([@multivariate_taylor_compiled.thm("all_n")]))(all_tm)
   (fn(x64 : @kernel.Thm) -> @kernel.Thm raise {
     @equal.sym(@m_taylor.my_rule_num(x64))
   })(((x65 : @kernel.Thm) => @equal.conv_rule(@calc_num.num_reduce_conv, x65))(t66))
@@ -452,7 +428,7 @@ fn step_17() -> Unit raise {
   all_n_array_c.set(@lib.array_init((@m_taylor.max_dim() + 1L), fn(x67 : Int64) -> @kernel.Thm raise {
     let i = x67
     if (i == 0L) {
-      @bool.truth()
+      @bool.thm("TRUTH")
     } else {
       gen_all_n_th(i)
     }
@@ -547,13 +523,7 @@ pub fn eval_all_n2(x85 : @kernel.Thm, x86 : @kernel.Thm, x87 : Bool, x88 : (@ker
 ///|
 /// SECOND_BOUNDED'
 fn step_18() -> Unit raise {
-  thm_store.set("SECOND_BOUNDED'", @m_taylor.my_rule_num(@multivariate_taylor_compiled.second_bounded()))
-}
-
-///|
-/// `M_taylor_arith.SECOND_BOUNDED'`
-pub fn second_bounded_p() -> @kernel.Thm {
-  thm_store.get("SECOND_BOUNDED'")
+  thm_store.set("SECOND_BOUNDED'", @m_taylor.my_rule_num(@multivariate_taylor_compiled.thm("second_bounded")))
 }
 
 ///|
@@ -575,14 +545,14 @@ pub fn second_bounded_components(x96 : Int64, x97 : @kernel.Thm) -> @kernel.Thm 
   let t101 = @lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n))
   let t98 = (domain_tm, @kernel.mk_var("domain", @kernel.type_of(domain_tm)))
   let t99 = @list.List([(f_tm, @kernel.mk_var("f", @kernel.type_of(f_tm))), t98, (dd_tm, @misc_vars.dd_bounds_list_var())])
-  let th0 = ((x100 : @kernel.Thm) => @kernel.inst_rule(t99, x100))(((x102 : @kernel.Thm) => @m_taylor.inst_first_type_var(t101, x102))(second_bounded_p()))
+  let th0 = ((x100 : @kernel.Thm) => @kernel.inst_rule(t99, x100))(((x102 : @kernel.Thm) => @m_taylor.inst_first_type_var(t101, x102))(thm_store.get("SECOND_BOUNDED'")))
   @bool.undisch(@bool.spec(x_var, @kernel.eq_mp(th0, th)))
 }
 
 ///|
 /// MK_M_TAYLOR_ADD'
 fn step_19() -> Unit raise {
-  let t139 = @simp.asm_simp_tac(@list.List([@multivariate_taylor_compiled.second_partial_add_v2()]))
+  let t139 = @simp.asm_simp_tac(@list.List([@multivariate_taylor_compiled.thm("second_partial_add#v2")]))
   let t137 = @simp.asm_rewrite_tac(@list.List([]))
   let t133 = @term_syntax.parse_term("(x : Cart[Real, N])")
   let t138 = @tactics.repeat_tac(@tactics.then_tac(@tactics.then_tac(@tactics.disch_then(fn(x136 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
@@ -595,22 +565,22 @@ fn step_19() -> Unit raise {
       })(((x134 : @kernel.Thm) => @bool.spec(t133, x134))(x135))
     })(@bool.conjunct1(x136))
   }), t137), @tactics.disch_tac))
-  let t129 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.diff2c_domain_alt_v1(), @multivariate_taylor_compiled.diff2_domain()]))
+  let t129 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("diff2c_domain_alt#v1"), @multivariate_taylor_compiled.thm("diff2_domain")]))
   let t128 = @tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (g : (Cart[Real, N]) -> Real))"))
   let t127 = @tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))"))
-  let t124 = @simp.asm_simp_tac(@list.List([@multivariate_taylor_compiled.partial_add_v1()]))
-  let t123 = @simp.asm_rewrite_tac(@list.List([@class.eta_ax()]))
-  let t125 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.f_lift_add_v1()])), (x122 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), @derivatives.differentiable_add(), x122)), t123)
-  let t126 = @list.List([@tactics.then_tac((x121 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), @multivariate_taylor_compiled.diff2c_domain_add_v2(), x121), @simp.asm_rewrite_tac(@list.List([]))), t125, t124, @tactics.all_tac])
+  let t124 = @simp.asm_simp_tac(@list.List([@multivariate_taylor_compiled.thm("partial_add#v1")]))
+  let t123 = @simp.asm_rewrite_tac(@list.List([@class.thm("ETA_AX")]))
+  let t125 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("f_lift_add#v1")])), (x122 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), @derivatives.thm("DIFFERENTIABLE_ADD"), x122)), t123)
+  let t126 = @list.List([@tactics.then_tac((x121 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), @multivariate_taylor_compiled.thm("diff2c_domain_add#v2"), x121), @simp.asm_rewrite_tac(@list.List([]))), t125, t124, @tactics.all_tac])
   let t120 = @simp.asm_rewrite_tac(@list.List([]))
   let t119 = @tactics.repeat_tac(@tactics.strip_tac)
   let t117 = @simp.asm_rewrite_tac(@list.List([]))
   let t116 = @tactics.exists_tac(@term_syntax.parse_term("(w : Cart[Real, N])"))
-  let t115 = @tactics.match_mp_tac(@multivariate_taylor_compiled.y_in_domain_v1())
+  let t115 = @tactics.match_mp_tac(@multivariate_taylor_compiled.thm("y_in_domain#v1"))
   let t114 = @tactics.first_x_assum(@tactics.match_mp_tac)
   let t113 = @simp.rewrite_tac(@list.List([]))
-  let t112 = @tactics.repeat_tac((x111 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), @multivariate_taylor_compiled.diff2_imp_diff_v2(), x111))
-  let t110 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.diff2c_domain_alt_v1(), @multivariate_taylor_compiled.diff2_domain()]))
+  let t112 = @tactics.repeat_tac((x111 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), @multivariate_taylor_compiled.thm("diff2_imp_diff#v2"), x111))
+  let t110 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("diff2c_domain_alt#v1"), @multivariate_taylor_compiled.thm("diff2_domain")]))
   let t109 = @tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (g : (Cart[Real, N]) -> Real))"))
   let t118 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))")), t109), t110), @tactics.strip_tac), @tactics.strip_tac), t112), t113), t114), t115), t116), t117), @tactics.all_tac])
   let t108 = @tactics.subgoal_then(@term_syntax.parse_term("differentiable(o(lift, (f : (Cart[Real, N]) -> Real)), at((y : Cart[Real, N]))) && differentiable(o(lift, (g : (Cart[Real, N]) -> Real)), at(y))"), fn(x105 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
@@ -620,17 +590,11 @@ fn step_19() -> Unit raise {
     }
   })
   let t104 = @tactics.repeat_tac(@tactics.disch_tac)
-  let t140 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.m_taylor_interval(), @multivariate_taylor_compiled.m_lin_approx(), @multivariate_taylor_compiled.second_bounded()])), t104), t108), t118), t119), t120), t126), t127), t128), t129), t138), t139)
+  let t140 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("m_taylor_interval"), @multivariate_taylor_compiled.thm("m_lin_approx"), @multivariate_taylor_compiled.thm("second_bounded")])), t104), t108), t118), t119), t120), t126), t127), t128), t129), t138), t139)
   let t141 = (@term_syntax.parse_term("m_cell_domain((domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (w : Cart[Real, N])) → diff2c_domain(domain, (f : (Cart[Real, N]) -> Real)) → diff2c_domain(domain, (g : (Cart[Real, N]) -> Real)) → interval_arith(f(y) + g(y), (bounds : (Real, Real))) → all_n(1, (d_bounds_list : List[(Real, Real)]), (i : Num) => (int : (Real, Real)) => interval_arith(partial(i, f, y) + partial(i, g, y), int)) → (∀ x : Cart[Real, N], IN(x, interval([domain])) → all_n(1, (dd_bounds_list : List[List[(Real, Real)]]), (i : Num) => (list_i : List[(Real, Real)]) => all_n(1, list_i, (j : Num) => (int : (Real, Real)) => interval_arith(partial2(j, i, f, x) + partial2(j, i, g, x), int)))) → m_taylor_interval((x : Cart[Real, N]) => f(x) + g(x), domain, y, w, bounds, d_bounds_list, dd_bounds_list)"), t140)
   thm_store.set("MK_M_TAYLOR_ADD'", @m_taylor.my_rule_num((fn(x103 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x103.0, x103.1)
   })(t141)))
-}
-
-///|
-/// `M_taylor_arith.MK_M_TAYLOR_ADD'`
-pub fn mk_m_taylor_add_p() -> @kernel.Thm {
-  thm_store.get("MK_M_TAYLOR_ADD'")
 }
 
 ///|
@@ -641,22 +605,10 @@ fn step_20() -> Unit raise {
 }
 
 ///|
-/// `M_taylor_arith.add_partial_lemma'`
-pub fn add_partial_lemma_p() -> @kernel.Thm {
-  thm_store.get("add_partial_lemma'")
-}
-
-///|
 /// add_second_lemma'
 fn step_21() -> Unit raise {
   let t143 = @simp.rewrite_tac(@list.List([]))
   thm_store.set("add_second_lemma'", @tactics.prove(@term_syntax.parse_term("interval_arith(partial2((j : Num), (i : Num), (f : (Cart[Real, N]) -> Real), (x : Cart[Real, N])) + partial2(j, i, (g : (Cart[Real, N]) -> Real), x), (int : (Real, Real))) == ((j : Num) => (int : (Real, Real)) => interval_arith(partial2(j, i, f, x) + partial2(j, i, g, x), int))(j, int)"), t143))
-}
-
-///|
-/// `M_taylor_arith.add_second_lemma'`
-pub fn add_second_lemma_p() -> @kernel.Thm {
-  thm_store.get("add_second_lemma'")
 }
 
 ///|
@@ -667,12 +619,6 @@ fn step_22() -> Unit raise {
   thm_store.set("add_second_lemma''", @arith_nat.numerals_to_num((fn(x144 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x144.0, x144.1)
   })(t146)))
-}
-
-///|
-/// `M_taylor_arith.add_second_lemma''`
-pub fn add_second_lemma_p_p() -> @kernel.Thm {
-  thm_store.get("add_second_lemma''")
 }
 
 ///|
@@ -708,7 +654,7 @@ pub fn eval_m_taylor_add(x147 : Int64, x148 : Int64, x149 : Int64, x150 : @kerne
   let t156 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let add_lemma0 = ((x155 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var), (f2_tm, g_var), (y_tm, x_var)]), x155))((fn(x158 : @kernel.Thm) -> @kernel.Thm {
     ((x157 : @kernel.Thm) => @kernel.inst_type(t156, x157))(x158)
-  })(add_partial_lemma_p()))
+  })(thm_store.get("add_partial_lemma'")))
   let add : (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = fn(x159 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
     let th1 = x159
     fn(x160 : @kernel.Thm) -> @kernel.Thm raise {
@@ -736,11 +682,11 @@ pub fn eval_m_taylor_add(x147 : Int64, x148 : Int64, x149 : Int64, x150 : @kerne
   let t167 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let add_second_lemma0 = ((x166 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var), (f2_tm, g_var)]), x166))((fn(x169 : @kernel.Thm) -> @kernel.Thm {
     ((x168 : @kernel.Thm) => @kernel.inst_type(t167, x168))(x169)
-  })(add_second_lemma_p()))
+  })(thm_store.get("add_second_lemma'")))
   let t171 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let add_second_lemma1 = ((x170 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var), (f2_tm, g_var)]), x170))((fn(x173 : @kernel.Thm) -> @kernel.Thm {
     ((x172 : @kernel.Thm) => @kernel.inst_type(t171, x172))(x173)
-  })(add_second_lemma_p_p()))
+  })(thm_store.get("add_second_lemma''")))
   let add_second2 : (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = fn(x174 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
     let th1_1 = x174
     fn(x175 : @kernel.Thm) -> @kernel.Thm raise {
@@ -803,7 +749,7 @@ pub fn eval_m_taylor_add(x147 : Int64, x148 : Int64, x149 : Int64, x150 : @kerne
     })(((x200 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var), (f2_tm, g_var), (domain_tm, domain_var), (y_tm, y_var), (w_tm, w_var), (bounds_tm, @misc_vars.bounds_var()), (d_bounds_list, @misc_vars.d_bounds_list_var()), (dd_list, @misc_vars.dd_bounds_list_var())]), x200))(x201))
   })((fn(x204 : @kernel.Thm) -> @kernel.Thm {
     ((x203 : @kernel.Thm) => @kernel.inst_type(t202, x203))(x204)
-  })(mk_m_taylor_add_p()))
+  })(thm_store.get("MK_M_TAYLOR_ADD'")))
   let eq_th = binary_beta_gen_eq(f1_tm, f2_tm, x_var, @misc_vars.add_op_real())
   m_taylor_interval_norm(th, eq_th)
 }
@@ -811,7 +757,7 @@ pub fn eval_m_taylor_add(x147 : Int64, x148 : Int64, x149 : Int64, x150 : @kerne
 ///|
 /// MK_M_TAYLOR_SUB'
 fn step_23() -> Unit raise {
-  let t241 = @simp.asm_simp_tac(@list.List([@multivariate_taylor_compiled.second_partial_sub_v2()]))
+  let t241 = @simp.asm_simp_tac(@list.List([@multivariate_taylor_compiled.thm("second_partial_sub#v2")]))
   let t239 = @simp.asm_rewrite_tac(@list.List([]))
   let t235 = @term_syntax.parse_term("(x : Cart[Real, N])")
   let t240 = @tactics.repeat_tac(@tactics.then_tac(@tactics.then_tac(@tactics.disch_then(fn(x238 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
@@ -824,22 +770,22 @@ fn step_23() -> Unit raise {
       })(((x236 : @kernel.Thm) => @bool.spec(t235, x236))(x237))
     })(@bool.conjunct1(x238))
   }), t239), @tactics.disch_tac))
-  let t231 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.diff2c_domain_alt_v1(), @multivariate_taylor_compiled.diff2_domain()]))
+  let t231 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("diff2c_domain_alt#v1"), @multivariate_taylor_compiled.thm("diff2_domain")]))
   let t230 = @tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (g : (Cart[Real, N]) -> Real))"))
   let t229 = @tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))"))
-  let t226 = @simp.asm_simp_tac(@list.List([@multivariate_taylor_compiled.partial_sub_v1()]))
-  let t225 = @simp.asm_rewrite_tac(@list.List([@class.eta_ax()]))
-  let t227 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.f_lift_sub_v1()])), (x224 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), @derivatives.differentiable_sub(), x224)), t225)
-  let t228 = @list.List([@tactics.then_tac((x223 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), @multivariate_taylor_compiled.diff2c_domain_sub_v2(), x223), @simp.asm_rewrite_tac(@list.List([]))), t227, t226, @tactics.all_tac])
+  let t226 = @simp.asm_simp_tac(@list.List([@multivariate_taylor_compiled.thm("partial_sub#v1")]))
+  let t225 = @simp.asm_rewrite_tac(@list.List([@class.thm("ETA_AX")]))
+  let t227 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("f_lift_sub#v1")])), (x224 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), @derivatives.thm("DIFFERENTIABLE_SUB"), x224)), t225)
+  let t228 = @list.List([@tactics.then_tac((x223 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), @multivariate_taylor_compiled.thm("diff2c_domain_sub#v2"), x223), @simp.asm_rewrite_tac(@list.List([]))), t227, t226, @tactics.all_tac])
   let t222 = @simp.asm_rewrite_tac(@list.List([]))
   let t221 = @tactics.repeat_tac(@tactics.strip_tac)
   let t219 = @simp.asm_rewrite_tac(@list.List([]))
   let t218 = @tactics.exists_tac(@term_syntax.parse_term("(w : Cart[Real, N])"))
-  let t217 = @tactics.match_mp_tac(@multivariate_taylor_compiled.y_in_domain_v1())
+  let t217 = @tactics.match_mp_tac(@multivariate_taylor_compiled.thm("y_in_domain#v1"))
   let t216 = @tactics.first_x_assum(@tactics.match_mp_tac)
   let t215 = @simp.rewrite_tac(@list.List([]))
-  let t214 = @tactics.repeat_tac((x213 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), @multivariate_taylor_compiled.diff2_imp_diff_v2(), x213))
-  let t212 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.diff2c_domain_alt_v1(), @multivariate_taylor_compiled.diff2_domain()]))
+  let t214 = @tactics.repeat_tac((x213 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), @multivariate_taylor_compiled.thm("diff2_imp_diff#v2"), x213))
+  let t212 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("diff2c_domain_alt#v1"), @multivariate_taylor_compiled.thm("diff2_domain")]))
   let t211 = @tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (g : (Cart[Real, N]) -> Real))"))
   let t220 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))")), t211), t212), @tactics.strip_tac), @tactics.strip_tac), t214), t215), t216), t217), t218), t219), @tactics.all_tac])
   let t210 = @tactics.subgoal_then(@term_syntax.parse_term("differentiable(o(lift, (f : (Cart[Real, N]) -> Real)), at((y : Cart[Real, N]))) && differentiable(o(lift, (g : (Cart[Real, N]) -> Real)), at(y))"), fn(x207 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
@@ -849,17 +795,11 @@ fn step_23() -> Unit raise {
     }
   })
   let t206 = @tactics.repeat_tac(@tactics.disch_tac)
-  let t242 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.m_taylor_interval(), @multivariate_taylor_compiled.m_lin_approx(), @multivariate_taylor_compiled.second_bounded()])), t206), t210), t220), t221), t222), t228), t229), t230), t231), t240), t241)
+  let t242 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("m_taylor_interval"), @multivariate_taylor_compiled.thm("m_lin_approx"), @multivariate_taylor_compiled.thm("second_bounded")])), t206), t210), t220), t221), t222), t228), t229), t230), t231), t240), t241)
   let t243 = (@term_syntax.parse_term("m_cell_domain((domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (w : Cart[Real, N])) → diff2c_domain(domain, (f : (Cart[Real, N]) -> Real)) → diff2c_domain(domain, (g : (Cart[Real, N]) -> Real)) → interval_arith(f(y) - g(y), (bounds : (Real, Real))) → all_n(1, (d_bounds_list : List[(Real, Real)]), (i : Num) => (int : (Real, Real)) => interval_arith(partial(i, f, y) - partial(i, g, y), int)) → (∀ x : Cart[Real, N], IN(x, interval([domain])) → all_n(1, (dd_bounds_list : List[List[(Real, Real)]]), (i : Num) => (list_i : List[(Real, Real)]) => all_n(1, list_i, (j : Num) => (int : (Real, Real)) => interval_arith(partial2(j, i, f, x) - partial2(j, i, g, x), int)))) → m_taylor_interval((x : Cart[Real, N]) => f(x) - g(x), domain, y, w, bounds, d_bounds_list, dd_bounds_list)"), t242)
   thm_store.set("MK_M_TAYLOR_SUB'", @m_taylor.my_rule_num((fn(x205 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x205.0, x205.1)
   })(t243)))
-}
-
-///|
-/// `M_taylor_arith.MK_M_TAYLOR_SUB'`
-pub fn mk_m_taylor_sub_p() -> @kernel.Thm {
-  thm_store.get("MK_M_TAYLOR_SUB'")
 }
 
 ///|
@@ -870,22 +810,10 @@ fn step_24() -> Unit raise {
 }
 
 ///|
-/// `M_taylor_arith.sub_partial_lemma'`
-pub fn sub_partial_lemma_p() -> @kernel.Thm {
-  thm_store.get("sub_partial_lemma'")
-}
-
-///|
 /// sub_second_lemma'
 fn step_25() -> Unit raise {
   let t245 = @simp.rewrite_tac(@list.List([]))
   thm_store.set("sub_second_lemma'", @tactics.prove(@term_syntax.parse_term("interval_arith(partial2((j : Num), (i : Num), (f : (Cart[Real, N]) -> Real), (x : Cart[Real, N])) - partial2(j, i, (g : (Cart[Real, N]) -> Real), x), (int : (Real, Real))) == ((j : Num) => (int : (Real, Real)) => interval_arith(partial2(j, i, f, x) - partial2(j, i, g, x), int))(j, int)"), t245))
-}
-
-///|
-/// `M_taylor_arith.sub_second_lemma'`
-pub fn sub_second_lemma_p() -> @kernel.Thm {
-  thm_store.get("sub_second_lemma'")
 }
 
 ///|
@@ -896,12 +824,6 @@ fn step_26() -> Unit raise {
   thm_store.set("sub_second_lemma''", @arith_nat.numerals_to_num((fn(x246 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x246.0, x246.1)
   })(t248)))
-}
-
-///|
-/// `M_taylor_arith.sub_second_lemma''`
-pub fn sub_second_lemma_p_p() -> @kernel.Thm {
-  thm_store.get("sub_second_lemma''")
 }
 
 ///|
@@ -937,7 +859,7 @@ pub fn eval_m_taylor_sub(x249 : Int64, x250 : Int64, x251 : Int64, x252 : @kerne
   let t258 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let sub_lemma0 = ((x257 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var), (f2_tm, g_var), (y_tm, x_var)]), x257))((fn(x260 : @kernel.Thm) -> @kernel.Thm {
     ((x259 : @kernel.Thm) => @kernel.inst_type(t258, x259))(x260)
-  })(sub_partial_lemma_p()))
+  })(thm_store.get("sub_partial_lemma'")))
   let sub : (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = fn(x261 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
     let th1 = x261
     fn(x262 : @kernel.Thm) -> @kernel.Thm raise {
@@ -965,11 +887,11 @@ pub fn eval_m_taylor_sub(x249 : Int64, x250 : Int64, x251 : Int64, x252 : @kerne
   let t269 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let sub_second_lemma0 = ((x268 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var), (f2_tm, g_var)]), x268))((fn(x271 : @kernel.Thm) -> @kernel.Thm {
     ((x270 : @kernel.Thm) => @kernel.inst_type(t269, x270))(x271)
-  })(sub_second_lemma_p()))
+  })(thm_store.get("sub_second_lemma'")))
   let t273 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let sub_second_lemma1 = ((x272 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var), (f2_tm, g_var)]), x272))((fn(x275 : @kernel.Thm) -> @kernel.Thm {
     ((x274 : @kernel.Thm) => @kernel.inst_type(t273, x274))(x275)
-  })(sub_second_lemma_p_p()))
+  })(thm_store.get("sub_second_lemma''")))
   let sub_second2 : (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = fn(x276 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
     let th1_1 = x276
     fn(x277 : @kernel.Thm) -> @kernel.Thm raise {
@@ -1032,7 +954,7 @@ pub fn eval_m_taylor_sub(x249 : Int64, x250 : Int64, x251 : Int64, x252 : @kerne
     })(((x302 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var), (f2_tm, g_var), (domain_tm, domain_var), (y_tm, y_var), (w_tm, w_var), (bounds_tm, @misc_vars.bounds_var()), (d_bounds_list, @misc_vars.d_bounds_list_var()), (dd_list, @misc_vars.dd_bounds_list_var())]), x302))(x303))
   })((fn(x306 : @kernel.Thm) -> @kernel.Thm {
     ((x305 : @kernel.Thm) => @kernel.inst_type(t304, x305))(x306)
-  })(mk_m_taylor_sub_p()))
+  })(thm_store.get("MK_M_TAYLOR_SUB'")))
   let eq_th = binary_beta_gen_eq(f1_tm, f2_tm, x_var, @misc_vars.sub_op_real())
   m_taylor_interval_norm(th, eq_th)
 }
@@ -1040,7 +962,7 @@ pub fn eval_m_taylor_sub(x249 : Int64, x250 : Int64, x251 : Int64, x252 : @kerne
 ///|
 /// MK_M_TAYLOR_MUL'
 fn step_27() -> Unit raise {
-  let t342 = @simp.asm_simp_tac(@list.List([@multivariate_taylor_compiled.second_partial_mul_v2()]))
+  let t342 = @simp.asm_simp_tac(@list.List([@multivariate_taylor_compiled.thm("second_partial_mul#v2")]))
   let t340 = @simp.asm_rewrite_tac(@list.List([]))
   let t336 = @term_syntax.parse_term("(x : Cart[Real, N])")
   let t341 = @tactics.repeat_tac(@tactics.then_tac(@tactics.then_tac(@tactics.disch_then(fn(x339 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
@@ -1053,21 +975,21 @@ fn step_27() -> Unit raise {
       })(((x337 : @kernel.Thm) => @bool.spec(t336, x337))(x338))
     })(@bool.conjunct1(x339))
   }), t340), @tactics.disch_tac))
-  let t332 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.diff2c_domain_alt_v1(), @multivariate_taylor_compiled.diff2_domain()]))
+  let t332 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("diff2c_domain_alt#v1"), @multivariate_taylor_compiled.thm("diff2_domain")]))
   let t331 = @tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (g : (Cart[Real, N]) -> Real))"))
   let t330 = @tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))"))
-  let t327 = @simp.asm_simp_tac(@list.List([@multivariate_taylor_compiled.partial_mul_v1()]))
-  let t328 = @tactics.then_tac((x326 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), @multivariate_taylor_compiled.differentiable_mul_v2(), x326), @simp.asm_rewrite_tac(@list.List([])))
-  let t329 = @list.List([@tactics.then_tac((x325 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), @multivariate_taylor_compiled.diff2c_domain_mul_v2(), x325), @simp.asm_rewrite_tac(@list.List([]))), t328, t327, @tactics.all_tac])
+  let t327 = @simp.asm_simp_tac(@list.List([@multivariate_taylor_compiled.thm("partial_mul#v1")]))
+  let t328 = @tactics.then_tac((x326 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), @multivariate_taylor_compiled.thm("differentiable_mul#v2"), x326), @simp.asm_rewrite_tac(@list.List([])))
+  let t329 = @list.List([@tactics.then_tac((x325 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), @multivariate_taylor_compiled.thm("diff2c_domain_mul#v2"), x325), @simp.asm_rewrite_tac(@list.List([]))), t328, t327, @tactics.all_tac])
   let t324 = @simp.asm_rewrite_tac(@list.List([]))
   let t323 = @tactics.repeat_tac(@tactics.strip_tac)
   let t321 = @simp.asm_rewrite_tac(@list.List([]))
   let t320 = @tactics.exists_tac(@term_syntax.parse_term("(w : Cart[Real, N])"))
-  let t319 = @tactics.match_mp_tac(@multivariate_taylor_compiled.y_in_domain_v1())
+  let t319 = @tactics.match_mp_tac(@multivariate_taylor_compiled.thm("y_in_domain#v1"))
   let t318 = @tactics.first_x_assum(@tactics.match_mp_tac)
   let t317 = @simp.rewrite_tac(@list.List([]))
-  let t316 = @tactics.repeat_tac((x315 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), @multivariate_taylor_compiled.diff2_imp_diff_v2(), x315))
-  let t314 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.diff2c_domain_alt_v1(), @multivariate_taylor_compiled.diff2_domain()]))
+  let t316 = @tactics.repeat_tac((x315 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), @multivariate_taylor_compiled.thm("diff2_imp_diff#v2"), x315))
+  let t314 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("diff2c_domain_alt#v1"), @multivariate_taylor_compiled.thm("diff2_domain")]))
   let t313 = @tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (g : (Cart[Real, N]) -> Real))"))
   let t322 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))")), t313), t314), @tactics.strip_tac), @tactics.strip_tac), t316), t317), t318), t319), t320), t321), @tactics.all_tac])
   let t312 = @tactics.subgoal_then(@term_syntax.parse_term("differentiable(o(lift, (f : (Cart[Real, N]) -> Real)), at((y : Cart[Real, N]))) && differentiable(o(lift, (g : (Cart[Real, N]) -> Real)), at(y))"), fn(x309 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
@@ -1077,17 +999,11 @@ fn step_27() -> Unit raise {
     }
   })
   let t308 = @tactics.repeat_tac(@tactics.disch_tac)
-  let t343 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.m_taylor_interval(), @multivariate_taylor_compiled.m_lin_approx(), @multivariate_taylor_compiled.second_bounded()])), t308), t312), t322), t323), t324), t329), t330), t331), t332), t341), t342)
+  let t343 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("m_taylor_interval"), @multivariate_taylor_compiled.thm("m_lin_approx"), @multivariate_taylor_compiled.thm("second_bounded")])), t308), t312), t322), t323), t324), t329), t330), t331), t332), t341), t342)
   let t344 = (@term_syntax.parse_term("m_cell_domain((domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (w : Cart[Real, N])) → diff2c_domain(domain, (f : (Cart[Real, N]) -> Real)) → diff2c_domain(domain, (g : (Cart[Real, N]) -> Real)) → interval_arith(f(y) * g(y), (bounds : (Real, Real))) → all_n(1, (d_bounds_list : List[(Real, Real)]), (i : Num) => (int : (Real, Real)) => interval_arith(partial(i, f, y) * g(y) + f(y) * partial(i, g, y), int)) → (∀ x : Cart[Real, N], IN(x, interval([domain])) → all_n(1, (dd_bounds_list : List[List[(Real, Real)]]), (i : Num) => (list_i : List[(Real, Real)]) => all_n(1, list_i, (j : Num) => (int : (Real, Real)) => interval_arith(partial2(j, i, f, x) * g(x) + partial(i, f, x) * partial(j, g, x) + (partial(j, f, x) * partial(i, g, x) + f(x) * partial2(j, i, g, x)), int)))) → m_taylor_interval((x : Cart[Real, N]) => f(x) * g(x), domain, y, w, bounds, d_bounds_list, dd_bounds_list)"), t343)
   thm_store.set("MK_M_TAYLOR_MUL'", @m_taylor.my_rule_num((fn(x307 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x307.0, x307.1)
   })(t344)))
-}
-
-///|
-/// `M_taylor_arith.MK_M_TAYLOR_MUL'`
-pub fn mk_m_taylor_mul_p() -> @kernel.Thm {
-  thm_store.get("MK_M_TAYLOR_MUL'")
 }
 
 ///|
@@ -1098,22 +1014,10 @@ fn step_28() -> Unit raise {
 }
 
 ///|
-/// `M_taylor_arith.mul_partial_lemma'`
-pub fn mul_partial_lemma_p() -> @kernel.Thm {
-  thm_store.get("mul_partial_lemma'")
-}
-
-///|
 /// mul_second_lemma'
 fn step_29() -> Unit raise {
   let t346 = @simp.rewrite_tac(@list.List([]))
   thm_store.set("mul_second_lemma'", @tactics.prove(@term_syntax.parse_term("interval_arith(partial2((j : Num), (i : Num), (f : (Cart[Real, N]) -> Real), (x : Cart[Real, N])) * (g : (Cart[Real, N]) -> Real)(x) + partial(i, f, x) * partial(j, g, x) + (partial(j, f, x) * partial(i, g, x) + f(x) * partial2(j, i, g, x)), (int : (Real, Real))) == ((j : Num) => (int : (Real, Real)) => interval_arith(partial2(j, i, f, x) * g(x) + partial(i, f, x) * partial(j, g, x) + (partial(j, f, x) * partial(i, g, x) + f(x) * partial2(j, i, g, x)), int))(j, int)"), t346))
-}
-
-///|
-/// `M_taylor_arith.mul_second_lemma'`
-pub fn mul_second_lemma_p() -> @kernel.Thm {
-  thm_store.get("mul_second_lemma'")
 }
 
 ///|
@@ -1124,12 +1028,6 @@ fn step_30() -> Unit raise {
   thm_store.set("mul_second_lemma''", @arith_nat.numerals_to_num((fn(x347 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x347.0, x347.1)
   })(t349)))
-}
-
-///|
-/// `M_taylor_arith.mul_second_lemma''`
-pub fn mul_second_lemma_p_p() -> @kernel.Thm {
-  thm_store.get("mul_second_lemma''")
 }
 
 ///|
@@ -1165,7 +1063,7 @@ pub fn eval_m_taylor_mul(x350 : Int64, x351 : Int64, x352 : Int64, x353 : @kerne
   let t359 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let mul_lemma0 = ((x358 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var), (f2_tm, g_var), (y_tm, y_var)]), x358))((fn(x361 : @kernel.Thm) -> @kernel.Thm {
     ((x360 : @kernel.Thm) => @kernel.inst_type(t359, x360))(x361)
-  })(mul_partial_lemma_p()))
+  })(thm_store.get("mul_partial_lemma'")))
   let mul : (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = fn(x362 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
     let th1 = x362
     fn(x363 : @kernel.Thm) -> @kernel.Thm raise {
@@ -1199,11 +1097,11 @@ pub fn eval_m_taylor_mul(x350 : Int64, x351 : Int64, x352 : Int64, x353 : @kerne
   let t375 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let mul_second_lemma0 = ((x374 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var), (f2_tm, g_var)]), x374))((fn(x377 : @kernel.Thm) -> @kernel.Thm {
     ((x376 : @kernel.Thm) => @kernel.inst_type(t375, x376))(x377)
-  })(mul_second_lemma_p()))
+  })(thm_store.get("mul_second_lemma'")))
   let t379 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let mul_second_lemma1 = ((x378 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var), (f2_tm, g_var)]), x378))((fn(x381 : @kernel.Thm) -> @kernel.Thm {
     ((x380 : @kernel.Thm) => @kernel.inst_type(t379, x380))(x381)
-  })(mul_second_lemma_p_p()))
+  })(thm_store.get("mul_second_lemma''")))
   let undisch : (@kernel.Thm) -> @kernel.Thm raise = fn(x383 : @kernel.Thm) -> @kernel.Thm raise {
     @bool.undisch(((x382 : @kernel.Thm) => @bool.spec(x_var, x382))(x383))
   }
@@ -1295,7 +1193,7 @@ pub fn eval_m_taylor_mul(x350 : Int64, x351 : Int64, x352 : Int64, x353 : @kerne
     })(((x419 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var), (f2_tm, g_var), (domain_tm, domain_var), (y_tm, y_var), (w_tm, w_var), (bounds_tm, @misc_vars.bounds_var()), (d_bounds_list, @misc_vars.d_bounds_list_var()), (dd_list, @misc_vars.dd_bounds_list_var())]), x419))(x420))
   })((fn(x423 : @kernel.Thm) -> @kernel.Thm {
     ((x422 : @kernel.Thm) => @kernel.inst_type(t421, x422))(x423)
-  })(mk_m_taylor_mul_p()))
+  })(thm_store.get("MK_M_TAYLOR_MUL'")))
   let eq_th = binary_beta_gen_eq(f1_tm, f2_tm, x_var, @misc_vars.mul_op_real())
   m_taylor_interval_norm(th, eq_th)
 }
@@ -1303,25 +1201,13 @@ pub fn eval_m_taylor_mul(x350 : Int64, x351 : Int64, x352 : Int64, x353 : @kerne
 ///|
 /// partial_uni_compose'
 fn step_31() -> Unit raise {
-  thm_store.set("partial_uni_compose'", @simp.rewrite_rule(@list.List([@theorems.swap_forall_thm(), @equal.gsym(@theorems.right_imp_forall_thm())]))(@multivariate_taylor_compiled.partial_uni_compose_v1()))
-}
-
-///|
-/// `M_taylor_arith.partial_uni_compose'`
-pub fn partial_uni_compose_p() -> @kernel.Thm {
-  thm_store.get("partial_uni_compose'")
+  thm_store.set("partial_uni_compose'", @simp.rewrite_rule(@list.List([@theorems.thm("SWAP_FORALL_THM"), @equal.gsym(@theorems.thm("RIGHT_IMP_FORALL_THM"))]))(@multivariate_taylor_compiled.thm("partial_uni_compose#v1")))
 }
 
 ///|
 /// second_partial_uni_compose'
 fn step_32() -> Unit raise {
-  thm_store.set("second_partial_uni_compose'", @simp.rewrite_rule(@list.List([@theorems.swap_forall_thm(), @equal.gsym(@theorems.right_imp_forall_thm())]))(@multivariate_taylor_compiled.second_partial_uni_compose_v2()))
-}
-
-///|
-/// `M_taylor_arith.second_partial_uni_compose'`
-pub fn second_partial_uni_compose_p() -> @kernel.Thm {
-  thm_store.get("second_partial_uni_compose'")
+  thm_store.set("second_partial_uni_compose'", @simp.rewrite_rule(@list.List([@theorems.thm("SWAP_FORALL_THM"), @equal.gsym(@theorems.thm("RIGHT_IMP_FORALL_THM"))]))(@multivariate_taylor_compiled.thm("second_partial_uni_compose#v2")))
 }
 
 ///|
@@ -1340,22 +1226,16 @@ fn step_33() -> Unit raise {
         s428(x429)
       }
     })(x430))
-  }, @list.List([@equal.sym(@more_float.num1_eq())]))
+  }, @list.List([@equal.sym(@more_float.thm("num1_eq"))]))
   thm_store.set("all_n1_raw", t433((fn(x431 : @kernel.Term) -> @kernel.Thm {
     @kernel.refl(x431)
   })(t432)))
 }
 
 ///|
-/// `M_taylor_arith.all_n1_raw`
-pub fn all_n1_raw() -> @kernel.Thm {
-  thm_store.get("all_n1_raw")
-}
-
-///|
 /// MK_M_TAYLOR_NEG'
 fn step_34() -> Unit raise {
-  let t468 = @simp.asm_simp_tac(@list.List([@multivariate_taylor_compiled.second_partial_neg_v2()]))
+  let t468 = @simp.asm_simp_tac(@list.List([@multivariate_taylor_compiled.thm("second_partial_neg#v2")]))
   let t467 = @simp.asm_rewrite_tac(@list.List([]))
   let t462 = @term_syntax.parse_term("(x : Cart[Real, N])")
   let t466 = @tactics.disch_then(fn(x465 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
@@ -1368,21 +1248,21 @@ fn step_34() -> Unit raise {
       })(((x463 : @kernel.Thm) => @bool.spec(t462, x463))(x464))
     })(@bool.conjunct1(x465))
   })
-  let t458 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.diff2c_domain_alt_v1(), @multivariate_taylor_compiled.diff2_domain()]))
+  let t458 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("diff2c_domain_alt#v1"), @multivariate_taylor_compiled.thm("diff2_domain")]))
   let t457 = @tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))"))
-  let t454 = @simp.asm_simp_tac(@list.List([@multivariate_taylor_compiled.partial_neg_v1()]))
-  let t453 = @simp.asm_rewrite_tac(@list.List([@class.eta_ax()]))
-  let t455 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.f_lift_neg_v1()])), (x452 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), @derivatives.differentiable_neg(), x452)), t453)
-  let t456 = @list.List([@tactics.then_tac((x451 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), @multivariate_taylor_compiled.diff2c_domain_neg_v2(), x451), @simp.asm_rewrite_tac(@list.List([]))), t455, t454, @tactics.all_tac])
+  let t454 = @simp.asm_simp_tac(@list.List([@multivariate_taylor_compiled.thm("partial_neg#v1")]))
+  let t453 = @simp.asm_rewrite_tac(@list.List([@class.thm("ETA_AX")]))
+  let t455 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("f_lift_neg#v1")])), (x452 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), @derivatives.thm("DIFFERENTIABLE_NEG"), x452)), t453)
+  let t456 = @list.List([@tactics.then_tac((x451 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), @multivariate_taylor_compiled.thm("diff2c_domain_neg#v2"), x451), @simp.asm_rewrite_tac(@list.List([]))), t455, t454, @tactics.all_tac])
   let t450 = @simp.asm_rewrite_tac(@list.List([]))
   let t449 = @tactics.repeat_tac(@tactics.strip_tac)
   let t447 = @simp.asm_rewrite_tac(@list.List([]))
   let t446 = @tactics.exists_tac(@term_syntax.parse_term("(w : Cart[Real, N])"))
-  let t445 = @tactics.match_mp_tac(@multivariate_taylor_compiled.y_in_domain_v1())
+  let t445 = @tactics.match_mp_tac(@multivariate_taylor_compiled.thm("y_in_domain#v1"))
   let t444 = @tactics.first_x_assum(@tactics.match_mp_tac)
   let t443 = @simp.rewrite_tac(@list.List([]))
-  let t442 = @tactics.repeat_tac((x441 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), @multivariate_taylor_compiled.diff2_imp_diff_v2(), x441))
-  let t440 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.diff2c_domain_alt_v1(), @multivariate_taylor_compiled.diff2_domain()]))
+  let t442 = @tactics.repeat_tac((x441 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), @multivariate_taylor_compiled.thm("diff2_imp_diff#v2"), x441))
+  let t440 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("diff2c_domain_alt#v1"), @multivariate_taylor_compiled.thm("diff2_domain")]))
   let t448 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))")), t440), @tactics.strip_tac), t442), t443), t444), t445), t446), t447), @tactics.all_tac])
   let t439 = @tactics.subgoal_then(@term_syntax.parse_term("differentiable(o(lift, (f : (Cart[Real, N]) -> Real)), at((y : Cart[Real, N])))"), fn(x436 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s437 = @tactics.assume_tac(x436)
@@ -1391,17 +1271,11 @@ fn step_34() -> Unit raise {
     }
   })
   let t435 = @tactics.repeat_tac(@tactics.disch_tac)
-  let t469 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.m_taylor_interval(), @multivariate_taylor_compiled.m_lin_approx(), @multivariate_taylor_compiled.second_bounded()])), t435), t439), t448), t449), t450), t456), t457), t458), t466), t467), @tactics.disch_tac), t468)
+  let t469 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("m_taylor_interval"), @multivariate_taylor_compiled.thm("m_lin_approx"), @multivariate_taylor_compiled.thm("second_bounded")])), t435), t439), t448), t449), t450), t456), t457), t458), t466), t467), @tactics.disch_tac), t468)
   let t470 = (@term_syntax.parse_term("m_cell_domain((domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (w : Cart[Real, N])) → diff2c_domain(domain, (f : (Cart[Real, N]) -> Real)) → interval_arith(-f(y), (bounds : (Real, Real))) → all_n(1, (d_bounds_list : List[(Real, Real)]), (i : Num) => (int : (Real, Real)) => interval_arith(-partial(i, f, y), int)) → (∀ x : Cart[Real, N], IN(x, interval([domain])) → all_n(1, (dd_bounds_list : List[List[(Real, Real)]]), (i : Num) => (list_i : List[(Real, Real)]) => all_n(1, list_i, (j : Num) => (int : (Real, Real)) => interval_arith(-partial2(j, i, f, x), int)))) → m_taylor_interval((x : Cart[Real, N]) => -f(x), domain, y, w, bounds, d_bounds_list, dd_bounds_list)"), t469)
   thm_store.set("MK_M_TAYLOR_NEG'", @m_taylor.my_rule_float((fn(x434 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x434.0, x434.1)
   })(t470)))
-}
-
-///|
-/// `M_taylor_arith.MK_M_TAYLOR_NEG'`
-pub fn mk_m_taylor_neg_p() -> @kernel.Thm {
-  thm_store.get("MK_M_TAYLOR_NEG'")
 }
 
 ///|
@@ -1413,13 +1287,13 @@ fn step_35() -> Unit raise {
     let _ = x560
     @tactics.all_tac
   })
-  let t559 = @simp.asm_simp_tac(@list.List([@taylor_interval_compiled.second_derivative_abs_pos_v1(), @taylor_interval_compiled.derivative_abs_pos_v3()]))
-  let t558 = @simp.rewrite_tac(@list.List([@class.eta_ax()]))
-  let t555 = @equal.gsym(@trivia.o_thm())
+  let t559 = @simp.asm_simp_tac(@list.List([@taylor_interval_compiled.thm("second_derivative_abs_pos#v1"), @taylor_interval_compiled.thm("derivative_abs_pos#v3")]))
+  let t558 = @simp.rewrite_tac(@list.List([@class.thm("ETA_AX")]))
+  let t555 = @equal.gsym(@trivia.thm("o_THM"))
   let t556 = @list.List([@term_syntax.parse_term("abs((_any : Real))")])
   let t553 = @simp.asm_rewrite_tac(@list.List([]))
   let t552 = @tactics.first_x_assum(@tactics.match_mp_tac)
-  let t554 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@taylor_interval_compiled.diff2_abs_pos_v1()), t552), t553), @tactics.all_tac])
+  let t554 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@taylor_interval_compiled.thm("diff2_abs_pos#v1")), t552), t553), @tactics.all_tac])
   let t548 = @term_syntax.parse_term("real_abs")
   let t551 = @tactics.disch_then(fn(x550 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     (fn(x545 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
@@ -1431,7 +1305,7 @@ fn step_35() -> Unit raise {
   })
   let t544 = @simp.asm_rewrite_tac(@list.List([]))
   let t542 = @term_syntax.parse_term("(f : (Cart[Real, N]) -> Real)")
-  let t543 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(x : Cart[Real, N])"), t542]), second_partial_uni_compose_p()))
+  let t543 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(x : Cart[Real, N])"), t542]), thm_store.get("second_partial_uni_compose'")))
   let t541 = @simp.asm_rewrite_tac(@list.List([]))
   let t536 = @term_syntax.parse_term("(x : Cart[Real, N])")
   let t540 = @tactics.disch_then(fn(x539 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
@@ -1444,11 +1318,11 @@ fn step_35() -> Unit raise {
       })(((x537 : @kernel.Thm) => @bool.spec(t536, x537))(x538))
     })(@bool.conjunct1(x539))
   })
-  let t532 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.diff2c_domain_alt_v1(), @multivariate_taylor_compiled.diff2_domain()]))
+  let t532 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("diff2c_domain_alt#v1"), @multivariate_taylor_compiled.thm("diff2_domain")]))
   let t531 = @tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))"))
-  let t526 = @simp.asm_simp_tac(@list.List([@taylor_interval_compiled.derivative_abs_pos_v3(), @realax.real_mul_lid()]))
+  let t526 = @simp.asm_simp_tac(@list.List([@taylor_interval_compiled.thm("derivative_abs_pos#v3"), @realax.thm("REAL_MUL_LID")]))
   let t524 = @simp.asm_rewrite_tac(@list.List([]))
-  let t525 = @list.List([@tactics.then_tac(@tactics.match_mp_tac(@taylor_interval_compiled.real_differentiable_at_abs_pos_v4()), t524), @tactics.all_tac])
+  let t525 = @list.List([@tactics.then_tac(@tactics.match_mp_tac(@taylor_interval_compiled.thm("REAL_DIFFERENTIABLE_AT_ABS_POS#v4")), t524), @tactics.all_tac])
   let t520 = @term_syntax.parse_term("real_abs")
   let t523 = @tactics.disch_then(fn(x522 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     (fn(x517 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
@@ -1460,31 +1334,31 @@ fn step_35() -> Unit raise {
   })
   let t516 = @simp.asm_rewrite_tac(@list.List([]))
   let t514 = @term_syntax.parse_term("(f : (Cart[Real, N]) -> Real)")
-  let t515 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(y : Cart[Real, N])"), t514]), partial_uni_compose_p()))
-  let t513 = @simp.rewrite_tac(@list.List([@class.eta_ax()]))
-  let t510 = @equal.gsym(@trivia.o_thm())
+  let t515 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(y : Cart[Real, N])"), t514]), thm_store.get("partial_uni_compose'")))
+  let t513 = @simp.rewrite_tac(@list.List([@class.thm("ETA_AX")]))
+  let t510 = @equal.gsym(@trivia.thm("o_THM"))
   let t511 = @list.List([@term_syntax.parse_term("abs((_any : Real))")])
   let t527 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x512 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t511, t510, x512), t513), t515), t516), t523), @tactics.ants_tac), t525), t526)
   let t528 = @simp.asm_simp_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("real_of_num(0) < (a : Real) → abs(a) == a"))]))
   let t509 = @simp.asm_rewrite_tac(@list.List([]))
-  let t508 = @tactics.match_mp_tac(@taylor_interval_compiled.real_differentiable_at_abs_pos_v4())
+  let t508 = @tactics.match_mp_tac(@taylor_interval_compiled.thm("REAL_DIFFERENTIABLE_AT_ABS_POS#v4"))
   let t507 = @simp.asm_rewrite_tac(@list.List([]))
-  let t505 = @simp.rewrite_tac(@list.List([@class.eta_ax()]))
-  let t502 = @equal.gsym(@trivia.o_thm())
+  let t505 = @simp.rewrite_tac(@list.List([@class.thm("ETA_AX")]))
+  let t502 = @equal.gsym(@trivia.thm("o_THM"))
   let t503 = @list.List([@term_syntax.parse_term("abs((_any : Real))")])
-  let t529 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x504 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t503, t502, x504), t505), (x506 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@multivariate_taylor_compiled.diff_uni_compose_v3(), x506)), t507), t508), t509)
+  let t529 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x504 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t503, t502, x504), t505), (x506 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@multivariate_taylor_compiled.thm("diff_uni_compose#v3"), x506)), t507), t508), t509)
   let t501 = @simp.asm_rewrite_tac(@list.List([]))
   let t500 = @tactics.first_x_assum(@tactics.match_mp_tac)
-  let t498 = @simp.rewrite_tac(@list.List([@class.eta_ax()]))
-  let t497 = @simp.once_rewrite_tac(@list.List([@equal.gsym(@trivia.o_thm())]))
+  let t498 = @simp.rewrite_tac(@list.List([@class.thm("ETA_AX")]))
+  let t497 = @simp.once_rewrite_tac(@list.List([@equal.gsym(@trivia.thm("o_THM"))]))
   let t496 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t495 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.diff2c_domain()]))
-  let t530 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))")), t495), t496), t497), t498), (x499 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@multivariate_taylor_compiled.diff2c_abs_pos_compose_v3(), x499)), @tactics.conj_tac), t500), t501), t529, t528, t527, @tactics.all_tac])
+  let t495 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("diff2c_domain")]))
+  let t530 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))")), t495), t496), t497), t498), (x499 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@multivariate_taylor_compiled.thm("diff2c_abs_pos_compose#v3"), x499)), @tactics.conj_tac), t500), t501), t529, t528, t527, @tactics.all_tac])
   let t494 = @simp.asm_rewrite_tac(@list.List([]))
   let t493 = @tactics.repeat_tac(@tactics.strip_tac)
   let t491 = @simp.asm_rewrite_tac(@list.List([]))
   let t490 = @tactics.exists_tac(@term_syntax.parse_term("(w : Cart[Real, N])"))
-  let t489 = @tactics.match_mp_tac(@multivariate_taylor_compiled.y_in_domain_v1())
+  let t489 = @tactics.match_mp_tac(@multivariate_taylor_compiled.thm("y_in_domain#v1"))
   let t492 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.first_x_assum(@tactics.match_mp_tac), t489), t490), t491), @tactics.all_tac])
   let t488 = @tactics.subgoal_then(@term_syntax.parse_term("real_of_num(0) < (f : (Cart[Real, N]) -> Real)((y : Cart[Real, N]))"), fn(x485 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s486 = @tactics.assume_tac(x485)
@@ -1496,7 +1370,7 @@ fn step_35() -> Unit raise {
   let t482 = @tactics.first_x_assum(@tactics.match_mp_tac)
   let t481 = @simp.asm_rewrite_tac(@list.List([]))
   let t480 = @tactics.exists_tac(@term_syntax.parse_term("(f_bounds : (Real, Real))"))
-  let t484 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.disch_tac), (x479 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@taylor_interval_compiled.interval_arith_pos_v1(), x479)), t480), t481), t482), t483), @tactics.all_tac])
+  let t484 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.disch_tac), (x479 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@taylor_interval_compiled.thm("interval_arith_pos#v1"), x479)), t480), t481), t482), t483), @tactics.all_tac])
   let t478 = @tactics.subgoal_then(@term_syntax.parse_term("∀ x : Cart[Real, N], IN(x, interval([(domain : (Cart[Real, N], Cart[Real, N]))])) → real_of_num(0) < (f : (Cart[Real, N]) -> Real)(x)"), fn(x475 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s476 = @tactics.assume_tac(x475)
     fn(x477 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
@@ -1506,7 +1380,7 @@ fn step_35() -> Unit raise {
   let t474 = @simp.asm_rewrite_tac(@list.List([]))
   let t473 = @tactics.repeat_tac(@tactics.disch_tac)
   let t472 = @tactics.disch_then(@tactics.strip_assume_tac)
-  let t565 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.m_taylor_interval(), @multivariate_taylor_compiled.m_lin_approx(), @multivariate_taylor_compiled.second_bounded(), @class.eta_ax()])), t472), t473), t474), t478), t484), t488), t492), t493), t494), t530), t531), t532), t540), t541), @tactics.disch_tac), t543), t544), t551), @tactics.ants_tac), t554), (x557 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t556, t555, x557)), t558), t559), t562), t563), t564)
+  let t565 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("m_taylor_interval"), @multivariate_taylor_compiled.thm("m_lin_approx"), @multivariate_taylor_compiled.thm("second_bounded"), @class.thm("ETA_AX")])), t472), t473), t474), t478), t484), t488), t492), t493), t494), t530), t531), t532), t540), t541), @tactics.disch_tac), t543), t544), t551), @tactics.ants_tac), t554), (x557 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t556, t555, x557)), t558), t559), t562), t563), t564)
   let t566 = (@term_syntax.parse_term("m_taylor_interval((f : (Cart[Real, N]) -> Real), (domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (w : Cart[Real, N]), (bounds : (Real, Real)), (d_bounds_list : List[(Real, Real)]), (dd_bounds_list : List[List[(Real, Real)]])) → (∀ x : Cart[Real, N], IN(x, interval([domain])) → interval_arith(f(x), (f_bounds : (Real, Real)))) → interval_pos(f_bounds) → m_taylor_interval((x : Cart[Real, N]) => abs(f(x)), domain, y, w, bounds, d_bounds_list, dd_bounds_list)"), t565)
   thm_store.set("MK_M_TAYLOR_ABS_POS'", @m_taylor.my_rule_float((fn(x471 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x471.0, x471.1)
@@ -1514,26 +1388,20 @@ fn step_35() -> Unit raise {
 }
 
 ///|
-/// `M_taylor_arith.MK_M_TAYLOR_ABS_POS'`
-pub fn mk_m_taylor_abs_pos_p() -> @kernel.Thm {
-  thm_store.get("MK_M_TAYLOR_ABS_POS'")
-}
-
-///|
 /// MK_M_TAYLOR_ABS_NEG'
 fn step_36() -> Unit raise {
-  let t683 = @simp.asm_simp_tac(@list.List([@equal.gsym(@multivariate_taylor_compiled.second_partial_neg_v2())]))
+  let t683 = @simp.asm_simp_tac(@list.List([@equal.gsym(@multivariate_taylor_compiled.thm("second_partial_neg#v2"))]))
   let t682 = @simp.rewrite_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("real_of_num(0) * (a : Real) * (b : Real) + -real_of_num(1) * (c : Real) == -c"))]))
   let t681 = @tactics.disch_then(fn(_ : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     @tactics.all_tac
   })
-  let t679 = @simp.asm_simp_tac(@list.List([@taylor_interval_compiled.second_derivative_abs_neg_v1(), @taylor_interval_compiled.derivative_abs_neg_v3()]))
-  let t678 = @simp.rewrite_tac(@list.List([@class.eta_ax()]))
-  let t675 = @equal.gsym(@trivia.o_thm())
+  let t679 = @simp.asm_simp_tac(@list.List([@taylor_interval_compiled.thm("second_derivative_abs_neg#v1"), @taylor_interval_compiled.thm("derivative_abs_neg#v3")]))
+  let t678 = @simp.rewrite_tac(@list.List([@class.thm("ETA_AX")]))
+  let t675 = @equal.gsym(@trivia.thm("o_THM"))
   let t676 = @list.List([@term_syntax.parse_term("abs((_any : Real))")])
   let t673 = @simp.asm_rewrite_tac(@list.List([]))
   let t672 = @tactics.first_x_assum(@tactics.match_mp_tac)
-  let t674 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@taylor_interval_compiled.diff2_abs_neg_v1()), t672), t673), @tactics.all_tac])
+  let t674 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@taylor_interval_compiled.thm("diff2_abs_neg#v1")), t672), t673), @tactics.all_tac])
   let t668 = @term_syntax.parse_term("real_abs")
   let t671 = @tactics.disch_then(fn(x670 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     (fn(x665 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
@@ -1545,7 +1413,7 @@ fn step_36() -> Unit raise {
   })
   let t664 = @simp.asm_rewrite_tac(@list.List([]))
   let t662 = @term_syntax.parse_term("(f : (Cart[Real, N]) -> Real)")
-  let t663 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(x : Cart[Real, N])"), t662]), second_partial_uni_compose_p()))
+  let t663 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(x : Cart[Real, N])"), t662]), thm_store.get("second_partial_uni_compose'")))
   let t661 = @simp.asm_rewrite_tac(@list.List([]))
   let t656 = @term_syntax.parse_term("(x : Cart[Real, N])")
   let t660 = @tactics.disch_then(fn(x659 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
@@ -1558,12 +1426,12 @@ fn step_36() -> Unit raise {
       })(((x657 : @kernel.Thm) => @bool.spec(t656, x657))(x658))
     })(@bool.conjunct1(x659))
   })
-  let t652 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.diff2c_domain_alt_v1(), @multivariate_taylor_compiled.diff2_domain()]))
+  let t652 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("diff2c_domain_alt#v1"), @multivariate_taylor_compiled.thm("diff2_domain")]))
   let t651 = @tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))"))
-  let t645 = @equal.gsym(@multivariate_taylor_compiled.partial_neg_v1())
-  let t646 = @simp.asm_simp_tac(@list.List([@taylor_interval_compiled.derivative_abs_neg_v3(), @equal.gsym(@real.real_neg_minus1()), t645]))
+  let t645 = @equal.gsym(@multivariate_taylor_compiled.thm("partial_neg#v1"))
+  let t646 = @simp.asm_simp_tac(@list.List([@taylor_interval_compiled.thm("derivative_abs_neg#v3"), @equal.gsym(@real.thm("REAL_NEG_MINUS1")), t645]))
   let t643 = @simp.asm_rewrite_tac(@list.List([]))
-  let t644 = @list.List([@tactics.then_tac(@tactics.match_mp_tac(@taylor_interval_compiled.real_differentiable_at_abs_neg_v4()), t643), @tactics.all_tac])
+  let t644 = @list.List([@tactics.then_tac(@tactics.match_mp_tac(@taylor_interval_compiled.thm("REAL_DIFFERENTIABLE_AT_ABS_NEG#v4")), t643), @tactics.all_tac])
   let t639 = @term_syntax.parse_term("real_abs")
   let t642 = @tactics.disch_then(fn(x641 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     (fn(x636 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
@@ -1575,34 +1443,34 @@ fn step_36() -> Unit raise {
   })
   let t635 = @simp.asm_rewrite_tac(@list.List([]))
   let t633 = @term_syntax.parse_term("(f : (Cart[Real, N]) -> Real)")
-  let t634 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(y : Cart[Real, N])"), t633]), partial_uni_compose_p()))
-  let t632 = @simp.rewrite_tac(@list.List([@class.eta_ax()]))
-  let t629 = @equal.gsym(@trivia.o_thm())
+  let t634 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(y : Cart[Real, N])"), t633]), thm_store.get("partial_uni_compose'")))
+  let t632 = @simp.rewrite_tac(@list.List([@class.thm("ETA_AX")]))
+  let t629 = @equal.gsym(@trivia.thm("o_THM"))
   let t630 = @list.List([@term_syntax.parse_term("abs((_any : Real))")])
   let t647 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x631 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t630, t629, x631), t632), t634), t635), t642), @tactics.ants_tac), t644), t646)
   let t648 = @simp.asm_simp_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("(a : Real) < real_of_num(0) → abs(a) == -a"))]))
   let t628 = @simp.asm_rewrite_tac(@list.List([]))
-  let t627 = @tactics.match_mp_tac(@taylor_interval_compiled.real_differentiable_at_abs_neg_v4())
+  let t627 = @tactics.match_mp_tac(@taylor_interval_compiled.thm("REAL_DIFFERENTIABLE_AT_ABS_NEG#v4"))
   let t626 = @simp.asm_rewrite_tac(@list.List([]))
-  let t624 = @simp.rewrite_tac(@list.List([@class.eta_ax()]))
-  let t621 = @equal.gsym(@trivia.o_thm())
+  let t624 = @simp.rewrite_tac(@list.List([@class.thm("ETA_AX")]))
+  let t621 = @equal.gsym(@trivia.thm("o_THM"))
   let t622 = @list.List([@term_syntax.parse_term("abs((_any : Real))")])
-  let t649 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x623 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t622, t621, x623), t624), (x625 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@multivariate_taylor_compiled.diff_uni_compose_v3(), x625)), t626), t627), t628)
+  let t649 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x623 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t622, t621, x623), t624), (x625 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@multivariate_taylor_compiled.thm("diff_uni_compose#v3"), x625)), t626), t627), t628)
   let t620 = @simp.asm_simp_tac(@list.List([]))
-  let t618 = @simp.rewrite_tac(@list.List([@class.eta_ax()]))
-  let t617 = @simp.once_rewrite_tac(@list.List([@equal.gsym(@trivia.o_thm())]))
+  let t618 = @simp.rewrite_tac(@list.List([@class.thm("ETA_AX")]))
+  let t617 = @simp.once_rewrite_tac(@list.List([@equal.gsym(@trivia.thm("o_THM"))]))
   let t616 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t615 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.diff2c_domain()]))
-  let t650 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))")), t615), t616), t617), t618), (x619 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@multivariate_taylor_compiled.diff2c_abs_neg_compose_v3(), x619)), t620), t649, t648, t647, @tactics.all_tac])
+  let t615 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("diff2c_domain")]))
+  let t650 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))")), t615), t616), t617), t618), (x619 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@multivariate_taylor_compiled.thm("diff2c_abs_neg_compose#v3"), x619)), t620), t649, t648, t647, @tactics.all_tac])
   let t614 = @simp.asm_rewrite_tac(@list.List([]))
   let t613 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t611 = @simp.asm_rewrite_tac(@list.List([@class.eta_ax()]))
-  let t610 = @tactics.match_mp_tac(@derivatives.differentiable_neg())
+  let t611 = @simp.asm_rewrite_tac(@list.List([@class.thm("ETA_AX")]))
+  let t610 = @tactics.match_mp_tac(@derivatives.thm("DIFFERENTIABLE_NEG"))
   let t609 = @tactics.pop_assum(fn(x607 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     let th_1 = x607
     @simp.once_rewrite_tac(@list.List([th_1]))
   })
-  let t606 = @list.List([@simp.rewrite_tac(@list.List([@class.fun_eq_thm(), @trivia.o_thm(), @vectors.lift_neg(), @vectors.vector_neg_neg()])), @tactics.all_tac])
+  let t606 = @list.List([@simp.rewrite_tac(@list.List([@class.thm("FUN_EQ_THM"), @trivia.thm("o_THM"), @vectors.thm("LIFT_NEG"), @vectors.thm("VECTOR_NEG_NEG")])), @tactics.all_tac])
   let t612 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.subgoal_then(@term_syntax.parse_term("o(lift, (f : (Cart[Real, N]) -> Real)) == ((x : Cart[Real, N]) => -o(lift, (t : Cart[Real, N]) => -f(t), x))"), fn(x603 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s604 = @tactics.assume_tac(x603)
     fn(x605 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
@@ -1616,11 +1484,11 @@ fn step_36() -> Unit raise {
     }
   })
   let t597 = @simp.asm_rewrite_tac(@list.List([]))
-  let t595 = @list.List([@simp.rewrite_tac(@list.List([@calc_int.real_neg_neg(), @class.eta_ax()])), @tactics.all_tac])
+  let t595 = @list.List([@simp.rewrite_tac(@list.List([@calc_int.thm("REAL_NEG_NEG"), @class.thm("ETA_AX")])), @tactics.all_tac])
   let t598 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.subgoal_then(@term_syntax.parse_term("(f : (Cart[Real, N]) -> Real) == ((x : Cart[Real, N]) => --f(x))"), fn(x593 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     let th = x593
     @simp.once_rewrite_tac(@list.List([th]))
-  }), t595), (x596 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@multivariate_taylor_compiled.diff2c_domain_neg_v2(), x596)), t597), @tactics.all_tac])
+  }), t595), (x596 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@multivariate_taylor_compiled.thm("diff2c_domain_neg#v2"), x596)), t597), @tactics.all_tac])
   let t592 = @tactics.subgoal_then(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))"), fn(x589 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s590 = @tactics.assume_tac(x589)
     fn(x591 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
@@ -1629,7 +1497,7 @@ fn step_36() -> Unit raise {
   })
   let t587 = @simp.asm_rewrite_tac(@list.List([]))
   let t586 = @tactics.exists_tac(@term_syntax.parse_term("(w : Cart[Real, N])"))
-  let t585 = @tactics.match_mp_tac(@multivariate_taylor_compiled.y_in_domain_v1())
+  let t585 = @tactics.match_mp_tac(@multivariate_taylor_compiled.thm("y_in_domain#v1"))
   let t588 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.first_x_assum(@tactics.match_mp_tac), t585), t586), t587), @tactics.all_tac])
   let t584 = @tactics.subgoal_then(@term_syntax.parse_term("(f : (Cart[Real, N]) -> Real)((y : Cart[Real, N])) < real_of_num(0)"), fn(x581 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s582 = @tactics.assume_tac(x581)
@@ -1641,7 +1509,7 @@ fn step_36() -> Unit raise {
   let t578 = @tactics.first_x_assum(@tactics.match_mp_tac)
   let t577 = @simp.asm_rewrite_tac(@list.List([]))
   let t576 = @tactics.exists_tac(@term_syntax.parse_term("(f_bounds : (Real, Real))"))
-  let t580 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.disch_tac), (x575 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@taylor_interval_compiled.interval_arith_neg_v1(), x575)), t576), t577), t578), t579), @tactics.all_tac])
+  let t580 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.disch_tac), (x575 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@taylor_interval_compiled.thm("interval_arith_neg#v1"), x575)), t576), t577), t578), t579), @tactics.all_tac])
   let t574 = @tactics.subgoal_then(@term_syntax.parse_term("∀ x : Cart[Real, N], IN(x, interval([(domain : (Cart[Real, N], Cart[Real, N]))])) → (f : (Cart[Real, N]) -> Real)(x) < real_of_num(0)"), fn(x571 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s572 = @tactics.assume_tac(x571)
     fn(x573 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
@@ -1651,7 +1519,7 @@ fn step_36() -> Unit raise {
   let t570 = @simp.asm_rewrite_tac(@list.List([]))
   let t569 = @tactics.repeat_tac(@tactics.disch_tac)
   let t568 = @tactics.disch_then(@tactics.strip_assume_tac)
-  let t684 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.m_taylor_interval(), @multivariate_taylor_compiled.m_lin_approx(), @multivariate_taylor_compiled.second_bounded(), @class.eta_ax()])), t568), t569), t570), t574), t580), t584), t588), t592), t598), t602), t612), t613), t614), t650), t651), t652), t660), t661), @tactics.disch_tac), t663), t664), t671), @tactics.ants_tac), t674), (x677 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t676, t675, x677)), t678), t679), t681), t682), t683)
+  let t684 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("m_taylor_interval"), @multivariate_taylor_compiled.thm("m_lin_approx"), @multivariate_taylor_compiled.thm("second_bounded"), @class.thm("ETA_AX")])), t568), t569), t570), t574), t580), t584), t588), t592), t598), t602), t612), t613), t614), t650), t651), t652), t660), t661), @tactics.disch_tac), t663), t664), t671), @tactics.ants_tac), t674), (x677 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t676, t675, x677)), t678), t679), t681), t682), t683)
   let t685 = (@term_syntax.parse_term("m_taylor_interval((x : Cart[Real, N]) => -(f : (Cart[Real, N]) -> Real)(x), (domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (w : Cart[Real, N]), (bounds : (Real, Real)), (d_bounds_list : List[(Real, Real)]), (dd_bounds_list : List[List[(Real, Real)]])) → (∀ x : Cart[Real, N], IN(x, interval([domain])) → interval_arith(f(x), (f_bounds : (Real, Real)))) → interval_neg(f_bounds) → m_taylor_interval((x : Cart[Real, N]) => abs(f(x)), domain, y, w, bounds, d_bounds_list, dd_bounds_list)"), t684)
   thm_store.set("MK_M_TAYLOR_ABS_NEG'", @m_taylor.my_rule_float((fn(x567 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x567.0, x567.1)
@@ -1659,29 +1527,17 @@ fn step_36() -> Unit raise {
 }
 
 ///|
-/// `M_taylor_arith.MK_M_TAYLOR_ABS_NEG'`
-pub fn mk_m_taylor_abs_neg_p() -> @kernel.Thm {
-  thm_store.get("MK_M_TAYLOR_ABS_NEG'")
-}
-
-///|
 /// REAL_DIFFERENTIABLE_AT_POW
 fn step_37() -> Unit raise {
-  let t686 = @simp.simp_tac(@list.List([@realanalysis.real_differentiable_pow_atreal(), @realanalysis.real_differentiable_id()]))
+  let t686 = @simp.simp_tac(@list.List([@realanalysis.thm("REAL_DIFFERENTIABLE_POW_ATREAL"), @realanalysis.thm("REAL_DIFFERENTIABLE_ID")]))
   thm_store.set("REAL_DIFFERENTIABLE_AT_POW", @tactics.prove(@term_syntax.parse_term("∀ k : Num, ∀ x : Real, real_differentiable((x : Real) => pow(x, k), atreal(x))"), t686))
-}
-
-///|
-/// `M_taylor_arith.REAL_DIFFERENTIABLE_AT_POW`
-pub fn real_differentiable_at_pow() -> @kernel.Thm {
-  thm_store.get("REAL_DIFFERENTIABLE_AT_POW")
 }
 
 ///|
 /// MK_M_TAYLOR_POW
 fn step_38() -> Unit raise {
-  let t749 = @simp.asm_simp_tac(@list.List([@taylor_interval_compiled.nth_derivative2_v1(), @taylor_interval_compiled.second_derivative_pow_x_v1(), @taylor_interval_compiled.derivative_pow_x_v3()]))
-  let t748 = @simp.rewrite_tac(@list.List([@taylor_interval_compiled.diff2_pow_x_v1()]))
+  let t749 = @simp.asm_simp_tac(@list.List([@taylor_interval_compiled.thm("nth_derivative2#v1"), @taylor_interval_compiled.thm("second_derivative_pow_x#v1"), @taylor_interval_compiled.thm("derivative_pow_x#v3")]))
+  let t748 = @simp.rewrite_tac(@list.List([@taylor_interval_compiled.thm("diff2_pow_x#v1")]))
   let t744 = @term_syntax.parse_term("(x : Real) => pow(x, (k : Num))")
   let t747 = @tactics.disch_then(fn(x746 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     (fn(x741 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
@@ -1693,7 +1549,7 @@ fn step_38() -> Unit raise {
   })
   let t740 = @simp.asm_rewrite_tac(@list.List([]))
   let t738 = @term_syntax.parse_term("(f : (Cart[Real, N]) -> Real)")
-  let t739 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(x : Cart[Real, N])"), t738]), second_partial_uni_compose_p()))
+  let t739 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(x : Cart[Real, N])"), t738]), thm_store.get("second_partial_uni_compose'")))
   let t737 = @simp.asm_rewrite_tac(@list.List([]))
   let t732 = @term_syntax.parse_term("(x : Cart[Real, N])")
   let t736 = @tactics.disch_then(fn(x735 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
@@ -1706,10 +1562,10 @@ fn step_38() -> Unit raise {
       })(((x733 : @kernel.Thm) => @bool.spec(t732, x733))(x734))
     })(@bool.conjunct1(x735))
   })
-  let t728 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.diff2c_domain_alt_v1(), @multivariate_taylor_compiled.diff2_domain()]))
+  let t728 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("diff2c_domain_alt#v1"), @multivariate_taylor_compiled.thm("diff2_domain")]))
   let t727 = @tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))"))
-  let t723 = @simp.asm_simp_tac(@list.List([@taylor_interval_compiled.derivative_pow_x_v3()]))
-  let t722 = @simp.rewrite_tac(@list.List([real_differentiable_at_pow()]))
+  let t723 = @simp.asm_simp_tac(@list.List([@taylor_interval_compiled.thm("derivative_pow_x#v3")]))
+  let t722 = @simp.rewrite_tac(@list.List([thm_store.get("REAL_DIFFERENTIABLE_AT_POW")]))
   let t718 = @term_syntax.parse_term("(x : Real) => pow(x, (k : Num))")
   let t721 = @tactics.disch_then(fn(x720 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     (fn(x715 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
@@ -1721,16 +1577,16 @@ fn step_38() -> Unit raise {
   })
   let t714 = @simp.asm_rewrite_tac(@list.List([]))
   let t713 = @term_syntax.parse_term("(f : (Cart[Real, N]) -> Real)")
-  let t724 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(y : Cart[Real, N])"), t713]), partial_uni_compose_p())), t714), t721), t722), t723)
-  let t725 = @tactics.then_tac((x712 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@multivariate_taylor_compiled.diff_uni_compose_v3(), x712), @simp.asm_rewrite_tac(@list.List([real_differentiable_at_pow()])))
+  let t724 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(y : Cart[Real, N])"), t713]), thm_store.get("partial_uni_compose'"))), t714), t721), t722), t723)
+  let t725 = @tactics.then_tac((x712 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@multivariate_taylor_compiled.thm("diff_uni_compose#v3"), x712), @simp.asm_rewrite_tac(@list.List([thm_store.get("REAL_DIFFERENTIABLE_AT_POW")])))
   let t711 = @simp.asm_rewrite_tac(@list.List([]))
   let t710 = @tactics.first_x_assum(@tactics.match_mp_tac)
   let t708 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t707 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.diff2c_domain()]))
-  let t726 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))")), t707), t708), (x709 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@multivariate_taylor_compiled.diff2c_pow_compose_v3(), x709)), t710), t711), t725, t724, @tactics.all_tac])
+  let t707 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("diff2c_domain")]))
+  let t726 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))")), t707), t708), (x709 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@multivariate_taylor_compiled.thm("diff2c_pow_compose#v3"), x709)), t710), t711), t725, t724, @tactics.all_tac])
   let t706 = @simp.asm_rewrite_tac(@list.List([]))
   let t705 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t704 = @list.List([@simp.rewrite_tac(@list.List([@class.fun_eq_thm(), @trivia.o_thm()])), @tactics.all_tac])
+  let t704 = @list.List([@simp.rewrite_tac(@list.List([@class.thm("FUN_EQ_THM"), @trivia.thm("o_THM")])), @tactics.all_tac])
   let t703 = @tactics.subgoal_then(@term_syntax.parse_term("((x : Cart[Real, N]) => pow((f : (Cart[Real, N]) -> Real)(x), (k : Num))) == o((x : Real) => pow(x, k), f)"), fn(x700 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s701 = @tactics.assume_tac(x700)
     fn(x702 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
@@ -1739,11 +1595,11 @@ fn step_38() -> Unit raise {
   })
   let t698 = @simp.asm_rewrite_tac(@list.List([]))
   let t697 = @tactics.exists_tac(@term_syntax.parse_term("(w : Cart[Real, N])"))
-  let t696 = @tactics.match_mp_tac(@multivariate_taylor_compiled.y_in_domain_v1())
+  let t696 = @tactics.match_mp_tac(@multivariate_taylor_compiled.thm("y_in_domain#v1"))
   let t695 = @tactics.first_x_assum(@tactics.match_mp_tac)
   let t694 = @simp.rewrite_tac(@list.List([]))
-  let t692 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.diff2c_domain_alt_v1(), @multivariate_taylor_compiled.diff2_domain()]))
-  let t699 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))")), t692), @tactics.strip_tac), (x693 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), @multivariate_taylor_compiled.diff2_imp_diff_v2(), x693)), t694), t695), t696), t697), t698), @tactics.all_tac])
+  let t692 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("diff2c_domain_alt#v1"), @multivariate_taylor_compiled.thm("diff2_domain")]))
+  let t699 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))")), t692), @tactics.strip_tac), (x693 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), @multivariate_taylor_compiled.thm("diff2_imp_diff#v2"), x693)), t694), t695), t696), t697), t698), @tactics.all_tac])
   let t691 = @tactics.subgoal_then(@term_syntax.parse_term("differentiable(o(lift, (f : (Cart[Real, N]) -> Real)), at((y : Cart[Real, N])))"), fn(x688 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s689 = @tactics.assume_tac(x688)
     fn(x690 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
@@ -1751,27 +1607,21 @@ fn step_38() -> Unit raise {
     }
   })
   let t687 = @tactics.repeat_tac(@tactics.disch_tac)
-  let t750 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.m_taylor_interval(), @multivariate_taylor_compiled.m_lin_approx(), @multivariate_taylor_compiled.second_bounded(), @class.eta_ax()])), t687), t691), t699), t703), t704), t705), t706), t726), t727), t728), t736), t737), @tactics.disch_tac), t739), t740), t747), t748), t749)
+  let t750 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("m_taylor_interval"), @multivariate_taylor_compiled.thm("m_lin_approx"), @multivariate_taylor_compiled.thm("second_bounded"), @class.thm("ETA_AX")])), t687), t691), t699), t703), t704), t705), t706), t726), t727), t728), t736), t737), @tactics.disch_tac), t739), t740), t747), t748), t749)
   thm_store.set("MK_M_TAYLOR_POW", @tactics.prove(@term_syntax.parse_term("m_cell_domain((domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (w : Cart[Real, N])) → diff2c_domain(domain, (f : (Cart[Real, N]) -> Real)) → interval_arith(pow(f(y), (k : Num)), (bounds : (Real, Real))) → all_n(1, (d_bounds_list : List[(Real, Real)]), (i : Num) => (int : (Real, Real)) => interval_arith(real_of_num(k) * pow(f(y), k - 1) * partial(i, f, y), int)) → (∀ x : Cart[Real, N], IN(x, interval([domain])) → all_n(1, (dd_bounds_list : List[List[(Real, Real)]]), (i : Num) => (list_i : List[(Real, Real)]) => all_n(1, list_i, (j : Num) => (int : (Real, Real)) => interval_arith(real_of_num(k * (k - 1)) * pow(f(x), k - 2) * partial(j, f, x) * partial(i, f, x) + real_of_num(k) * pow(f(x), k - 1) * partial2(j, i, f, x), int)))) → m_taylor_interval((x : Cart[Real, N]) => pow(f(x), k), domain, y, w, bounds, d_bounds_list, dd_bounds_list)"), t750))
-}
-
-///|
-/// `M_taylor_arith.MK_M_TAYLOR_POW`
-pub fn mk_m_taylor_pow() -> @kernel.Thm {
-  thm_store.get("MK_M_TAYLOR_POW")
 }
 
 ///|
 /// MK_M_TAYLOR_POW2'
 fn step_39() -> Unit raise {
   let t758 = @simp.asm_rewrite_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("(a : Real) * (b : Real) * (c : Real) + a * (x : Real) * (y : Real) == a * (b * c + x * y)"))]))
-  let t757 = @simp.rewrite_tac(@list.List([@arith.mult_clauses(), @realarith.real_mul_rid()]))
-  let t756 = @simp.asm_rewrite_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("2 - 1 == 1 && 2 - 2 == 0")), @real.real_pow_1(), @realax.real_pow()]))
+  let t757 = @simp.rewrite_tac(@list.List([@arith.thm("MULT_CLAUSES"), @realarith.thm("REAL_MUL_RID")]))
+  let t756 = @simp.asm_rewrite_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("2 - 1 == 1 && 2 - 2 == 0")), @real.thm("REAL_POW_1"), @realax.thm("real_pow")]))
   let t754 = @term_syntax.parse_term("(k : Num)")
-  let t755 = @tactics.mp_tac(@kernel.inst_rule(@list.List([(@term_syntax.parse_term("2"), t754)]), mk_m_taylor_pow()))
+  let t755 = @tactics.mp_tac(@kernel.inst_rule(@list.List([(@term_syntax.parse_term("2"), t754)]), thm_store.get("MK_M_TAYLOR_POW")))
   let t759 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t755), t756), t757), t758)
   let t760 = (@term_syntax.parse_term("m_cell_domain((domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (w : Cart[Real, N])) → diff2c_domain(domain, (f : (Cart[Real, N]) -> Real)) → interval_arith(pow(f(y), 2), (bounds : (Real, Real))) → all_n(1, (d_bounds_list : List[(Real, Real)]), (i : Num) => (int : (Real, Real)) => interval_arith(real_of_num(2) * f(y) * partial(i, f, y), int)) → (∀ x : Cart[Real, N], IN(x, interval([domain])) → all_n(1, (dd_bounds_list : List[List[(Real, Real)]]), (i : Num) => (list_i : List[(Real, Real)]) => all_n(1, list_i, (j : Num) => (int : (Real, Real)) => interval_arith(real_of_num(2) * (partial(j, f, x) * partial(i, f, x) + f(x) * partial2(j, i, f, x)), int)))) → m_taylor_interval((x : Cart[Real, N]) => pow(f(x), 2), domain, y, w, bounds, d_bounds_list, dd_bounds_list)"), t759)
-  let t751 = @simp.pure_rewrite_rule(@list.List([all_n1_raw()]))
+  let t751 = @simp.pure_rewrite_rule(@list.List([thm_store.get("all_n1_raw")]))
   thm_store.set("MK_M_TAYLOR_POW2'", (fn(x752 : @kernel.Thm) -> @kernel.Thm raise {
     @bool.undisch_all(t751(x752))
   })((fn(x753 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
@@ -1780,16 +1630,10 @@ fn step_39() -> Unit raise {
 }
 
 ///|
-/// `M_taylor_arith.MK_M_TAYLOR_POW2'`
-pub fn mk_m_taylor_pow2_p() -> @kernel.Thm {
-  thm_store.get("MK_M_TAYLOR_POW2'")
-}
-
-///|
 /// MK_M_TAYLOR_POW'
 fn step_40() -> Unit raise {
   let t791 = @simp.asm_rewrite_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("(k : Real) * (k1 : Real) * (f2 : Real) * (j : Real) * (i : Real) + k * (f2 * (f : Real)) * (x : Real) == k * f2 * (k1 * j * i + f * x)"))]))
-  let t789 = @simp.rewrite_tac(@list.List([@real.real_pow_add(), @real.real_pow_1()]))
+  let t789 = @simp.rewrite_tac(@list.List([@real.thm("REAL_POW_ADD"), @real.thm("REAL_POW_1")]))
   let t790 = @list.List([@tactics.then_tac(@simp.asm_simp_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("(k : Num) >= 2 → k - 1 == k - 2 + 1"))])), t789), @tactics.all_tac])
   let t788 = @tactics.subgoal_then(@term_syntax.parse_term("∀ x : Real, pow(x, (k : Num) - 1) == pow(x, k - 2) * x"), fn(x785 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s786 = @tactics.assume_tac(x785)
@@ -1798,7 +1642,7 @@ fn step_40() -> Unit raise {
     }
   })
   let t783 = @simp.asm_rewrite_tac(@list.List([]))
-  let t781 = @simp.rewrite_tac(@list.List([@real.real_pow_add(), @real.real_pow_1()]))
+  let t781 = @simp.rewrite_tac(@list.List([@real.thm("REAL_POW_ADD"), @real.thm("REAL_POW_1")]))
   let t780 = @tactics.disch_then(fn(x771 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     let th = x771
     @simp.gen_rewrite_tac(fn(x779 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
@@ -1824,11 +1668,11 @@ fn step_40() -> Unit raise {
     }
   }), t782), t783), @tactics.all_tac])
   let t766 = @tactics.disch_then(@tactics.match_mp_tac)
-  let t765 = @simp.asm_rewrite_tac(@list.List([@equal.gsym(@realax.real_of_num_mul()), @theorems.imp_imp()]))
-  let t764 = @tactics.mp_tac(mk_m_taylor_pow())
+  let t765 = @simp.asm_rewrite_tac(@list.List([@equal.gsym(@realax.thm("REAL_OF_NUM_MUL")), @theorems.thm("IMP_IMP")]))
+  let t764 = @tactics.mp_tac(thm_store.get("MK_M_TAYLOR_POW"))
   let t792 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t764), t765), t766), @tactics.conj_tac), t784), t788), t790), t791)
   let t793 = (@term_syntax.parse_term("m_cell_domain((domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (w : Cart[Real, N])) → diff2c_domain(domain, (f : (Cart[Real, N]) -> Real)) → interval_arith(f(y) * pow(f(y), (k : Num) - 1), (bounds : (Real, Real))) → k >= 2 → all_n(1, (d_bounds_list : List[(Real, Real)]), (i : Num) => (int : (Real, Real)) => interval_arith(real_of_num(k) * pow(f(y), k - 1) * partial(i, f, y), int)) → (∀ x : Cart[Real, N], IN(x, interval([domain])) → all_n(1, (dd_bounds_list : List[List[(Real, Real)]]), (i : Num) => (list_i : List[(Real, Real)]) => all_n(1, list_i, (j : Num) => (int : (Real, Real)) => interval_arith(real_of_num(k) * pow(f(x), k - 2) * (real_of_num(k - 1) * partial(j, f, x) * partial(i, f, x) + f(x) * partial2(j, i, f, x)), int)))) → m_taylor_interval((x : Cart[Real, N]) => pow(f(x), k), domain, y, w, bounds, d_bounds_list, dd_bounds_list)"), t792)
-  let t761 = @simp.pure_rewrite_rule(@list.List([all_n1_raw()]))
+  let t761 = @simp.pure_rewrite_rule(@list.List([thm_store.get("all_n1_raw")]))
   thm_store.set("MK_M_TAYLOR_POW'", (fn(x762 : @kernel.Thm) -> @kernel.Thm raise {
     @bool.undisch_all(t761(x762))
   })((fn(x763 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
@@ -1837,22 +1681,16 @@ fn step_40() -> Unit raise {
 }
 
 ///|
-/// `M_taylor_arith.MK_M_TAYLOR_POW'`
-pub fn mk_m_taylor_pow_p() -> @kernel.Thm {
-  thm_store.get("MK_M_TAYLOR_POW'")
-}
-
-///|
 /// MK_M_TAYLOR_INV'
 fn step_41() -> Unit raise {
   let t896 = @simp.asm_simp_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("pow((a : Real), 3) == a * (a * a)"))]))
-  let t895 = @simp.asm_simp_tac(@list.List([@taylor_interval_compiled.second_derivative_inv_v1(), @taylor_interval_compiled.derivative_inv_v3(), @calc_int.real_mul_lneg(), @equal.gsym(@realax.real_sub())]))
-  let t894 = @simp.rewrite_tac(@list.List([@class.eta_ax()]))
-  let t891 = @equal.gsym(@trivia.o_thm())
+  let t895 = @simp.asm_simp_tac(@list.List([@taylor_interval_compiled.thm("second_derivative_inv#v1"), @taylor_interval_compiled.thm("derivative_inv#v3"), @calc_int.thm("REAL_MUL_LNEG"), @equal.gsym(@realax.thm("real_sub"))]))
+  let t894 = @simp.rewrite_tac(@list.List([@class.thm("ETA_AX")]))
+  let t891 = @equal.gsym(@trivia.thm("o_THM"))
   let t892 = @list.List([@term_syntax.parse_term("inv((_any : Real))")])
   let t889 = @simp.asm_rewrite_tac(@list.List([]))
   let t888 = @tactics.first_x_assum(@tactics.match_mp_tac)
-  let t890 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@taylor_interval_compiled.diff2_inv_v1()), t888), t889), @tactics.all_tac])
+  let t890 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@taylor_interval_compiled.thm("diff2_inv#v1")), t888), t889), @tactics.all_tac])
   let t884 = @term_syntax.parse_term("inv")
   let t887 = @tactics.disch_then(fn(x886 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     (fn(x881 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
@@ -1864,7 +1702,7 @@ fn step_41() -> Unit raise {
   })
   let t880 = @simp.asm_rewrite_tac(@list.List([]))
   let t878 = @term_syntax.parse_term("(f : (Cart[Real, N]) -> Real)")
-  let t879 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(x : Cart[Real, N])"), t878]), second_partial_uni_compose_p()))
+  let t879 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(x : Cart[Real, N])"), t878]), thm_store.get("second_partial_uni_compose'")))
   let t877 = @simp.asm_rewrite_tac(@list.List([]))
   let t872 = @term_syntax.parse_term("(x : Cart[Real, N])")
   let t876 = @tactics.disch_then(fn(x875 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
@@ -1877,11 +1715,11 @@ fn step_41() -> Unit raise {
       })(((x873 : @kernel.Thm) => @bool.spec(t872, x873))(x874))
     })(@bool.conjunct1(x875))
   })
-  let t868 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.diff2c_domain_alt_v1(), @multivariate_taylor_compiled.diff2_domain()]))
+  let t868 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("diff2c_domain_alt#v1"), @multivariate_taylor_compiled.thm("diff2_domain")]))
   let t867 = @tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))"))
-  let t863 = @simp.asm_simp_tac(@list.List([@taylor_interval_compiled.derivative_inv_v3()]))
+  let t863 = @simp.asm_simp_tac(@list.List([@taylor_interval_compiled.thm("derivative_inv#v3")]))
   let t861 = @simp.asm_rewrite_tac(@list.List([]))
-  let t862 = @list.List([@tactics.then_tac(@tactics.match_mp_tac(@taylor_interval_compiled.real_differentiable_at_inv_v4()), t861), @tactics.all_tac])
+  let t862 = @list.List([@tactics.then_tac(@tactics.match_mp_tac(@taylor_interval_compiled.thm("REAL_DIFFERENTIABLE_AT_INV#v4")), t861), @tactics.all_tac])
   let t857 = @term_syntax.parse_term("inv")
   let t860 = @tactics.disch_then(fn(x859 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     (fn(x854 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
@@ -1893,30 +1731,30 @@ fn step_41() -> Unit raise {
   })
   let t853 = @simp.asm_rewrite_tac(@list.List([]))
   let t851 = @term_syntax.parse_term("(f : (Cart[Real, N]) -> Real)")
-  let t852 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(y : Cart[Real, N])"), t851]), partial_uni_compose_p()))
-  let t850 = @simp.rewrite_tac(@list.List([@class.eta_ax()]))
-  let t847 = @equal.gsym(@trivia.o_thm())
+  let t852 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(y : Cart[Real, N])"), t851]), thm_store.get("partial_uni_compose'")))
+  let t850 = @simp.rewrite_tac(@list.List([@class.thm("ETA_AX")]))
+  let t847 = @equal.gsym(@trivia.thm("o_THM"))
   let t848 = @list.List([@term_syntax.parse_term("inv((_any : Real))")])
   let t864 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x849 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t848, t847, x849), t850), t852), t853), t860), @tactics.ants_tac), t862), t863)
   let t846 = @simp.asm_rewrite_tac(@list.List([]))
-  let t845 = @tactics.match_mp_tac(@taylor_interval_compiled.real_differentiable_at_inv_v4())
+  let t845 = @tactics.match_mp_tac(@taylor_interval_compiled.thm("REAL_DIFFERENTIABLE_AT_INV#v4"))
   let t844 = @simp.asm_rewrite_tac(@list.List([]))
-  let t842 = @simp.rewrite_tac(@list.List([@class.eta_ax()]))
-  let t839 = @equal.gsym(@trivia.o_thm())
+  let t842 = @simp.rewrite_tac(@list.List([@class.thm("ETA_AX")]))
+  let t839 = @equal.gsym(@trivia.thm("o_THM"))
   let t840 = @list.List([@term_syntax.parse_term("inv((_any : Real))")])
-  let t865 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x841 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t840, t839, x841), t842), (x843 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@multivariate_taylor_compiled.diff_uni_compose_v3(), x843)), t844), t845), t846)
+  let t865 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x841 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t840, t839, x841), t842), (x843 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@multivariate_taylor_compiled.thm("diff_uni_compose#v3"), x843)), t844), t845), t846)
   let t838 = @simp.asm_rewrite_tac(@list.List([]))
   let t837 = @tactics.first_x_assum(@tactics.match_mp_tac)
-  let t835 = @simp.rewrite_tac(@list.List([@class.eta_ax()]))
-  let t834 = @simp.once_rewrite_tac(@list.List([@equal.gsym(@trivia.o_thm())]))
+  let t835 = @simp.rewrite_tac(@list.List([@class.thm("ETA_AX")]))
+  let t834 = @simp.once_rewrite_tac(@list.List([@equal.gsym(@trivia.thm("o_THM"))]))
   let t833 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t832 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.diff2c_domain()]))
-  let t866 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))")), t832), t833), t834), t835), (x836 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@multivariate_taylor_compiled.diff2c_inv_compose_v3(), x836)), @tactics.conj_tac), t837), t838), t865, t864, @tactics.all_tac])
+  let t832 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("diff2c_domain")]))
+  let t866 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))")), t832), t833), t834), t835), (x836 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@multivariate_taylor_compiled.thm("diff2c_inv_compose#v3"), x836)), @tactics.conj_tac), t837), t838), t865, t864, @tactics.all_tac])
   let t831 = @simp.asm_rewrite_tac(@list.List([]))
   let t830 = @tactics.repeat_tac(@tactics.strip_tac)
   let t828 = @simp.asm_rewrite_tac(@list.List([]))
   let t827 = @tactics.exists_tac(@term_syntax.parse_term("(w : Cart[Real, N])"))
-  let t826 = @tactics.match_mp_tac(@multivariate_taylor_compiled.y_in_domain_v1())
+  let t826 = @tactics.match_mp_tac(@multivariate_taylor_compiled.thm("y_in_domain#v1"))
   let t829 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.first_x_assum(@tactics.match_mp_tac), t826), t827), t828), @tactics.all_tac])
   let t825 = @tactics.subgoal_then(@term_syntax.parse_term("!((f : (Cart[Real, N]) -> Real)((y : Cart[Real, N])) == real_of_num(0))"), fn(x822 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s823 = @tactics.assume_tac(x822)
@@ -1928,7 +1766,7 @@ fn step_41() -> Unit raise {
   let t819 = @tactics.first_x_assum(@tactics.match_mp_tac)
   let t818 = @simp.asm_rewrite_tac(@list.List([]))
   let t817 = @tactics.exists_tac(@term_syntax.parse_term("(f_bounds : (Real, Real))"))
-  let t821 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.disch_tac), (x816 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@taylor_interval_compiled.interval_arith_not_zero_v1(), x816)), t817), t818), t819), t820), @tactics.all_tac])
+  let t821 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.disch_tac), (x816 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@taylor_interval_compiled.thm("interval_arith_not_zero#v1"), x816)), t817), t818), t819), t820), @tactics.all_tac])
   let t815 = @tactics.subgoal_then(@term_syntax.parse_term("∀ x : Cart[Real, N], IN(x, interval([(domain : (Cart[Real, N], Cart[Real, N]))])) → !((f : (Cart[Real, N]) -> Real)(x) == real_of_num(0))"), fn(x812 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s813 = @tactics.assume_tac(x812)
     fn(x814 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
@@ -1937,11 +1775,11 @@ fn step_41() -> Unit raise {
   })
   let t810 = @simp.asm_rewrite_tac(@list.List([]))
   let t809 = @tactics.exists_tac(@term_syntax.parse_term("(w : Cart[Real, N])"))
-  let t808 = @tactics.match_mp_tac(@multivariate_taylor_compiled.y_in_domain_v1())
+  let t808 = @tactics.match_mp_tac(@multivariate_taylor_compiled.thm("y_in_domain#v1"))
   let t807 = @tactics.first_x_assum(@tactics.match_mp_tac)
   let t806 = @simp.rewrite_tac(@list.List([]))
-  let t804 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.diff2c_domain_alt_v1(), @multivariate_taylor_compiled.diff2_domain()]))
-  let t811 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))")), t804), @tactics.strip_tac), (x805 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), @multivariate_taylor_compiled.diff2_imp_diff_v2(), x805)), t806), t807), t808), t809), t810), @tactics.all_tac])
+  let t804 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("diff2c_domain_alt#v1"), @multivariate_taylor_compiled.thm("diff2_domain")]))
+  let t811 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))")), t804), @tactics.strip_tac), (x805 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), @multivariate_taylor_compiled.thm("diff2_imp_diff#v2"), x805)), t806), t807), t808), t809), t810), @tactics.all_tac])
   let t803 = @tactics.subgoal_then(@term_syntax.parse_term("differentiable(o(lift, (f : (Cart[Real, N]) -> Real)), at((y : Cart[Real, N])))"), fn(x800 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s801 = @tactics.assume_tac(x800)
     fn(x802 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
@@ -1949,9 +1787,9 @@ fn step_41() -> Unit raise {
     }
   })
   let t799 = @tactics.repeat_tac(@tactics.disch_tac)
-  let t897 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.m_taylor_interval(), @multivariate_taylor_compiled.m_lin_approx(), @multivariate_taylor_compiled.second_bounded(), @class.eta_ax()])), t799), t803), t811), t815), t821), t825), t829), t830), t831), t866), t867), t868), t876), t877), @tactics.disch_tac), t879), t880), t887), @tactics.ants_tac), t890), (x893 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t892, t891, x893)), t894), t895), t896)
+  let t897 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("m_taylor_interval"), @multivariate_taylor_compiled.thm("m_lin_approx"), @multivariate_taylor_compiled.thm("second_bounded"), @class.thm("ETA_AX")])), t799), t803), t811), t815), t821), t825), t829), t830), t831), t866), t867), t868), t876), t877), @tactics.disch_tac), t879), t880), t887), @tactics.ants_tac), t890), (x893 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t892, t891, x893)), t894), t895), t896)
   let t898 = (@term_syntax.parse_term("m_cell_domain((domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (w : Cart[Real, N])) → (∀ x : Cart[Real, N], IN(x, interval([domain])) → interval_arith((f : (Cart[Real, N]) -> Real)(x), (f_bounds : (Real, Real)))) → interval_not_zero(f_bounds) → diff2c_domain(domain, f) → interval_arith(inv(f(y)), (bounds : (Real, Real))) → all_n(1, (d_bounds_list : List[(Real, Real)]), (i : Num) => (int : (Real, Real)) => interval_arith(-inv(f(y) * f(y)) * partial(i, f, y), int)) → (∀ x : Cart[Real, N], IN(x, interval([domain])) → all_n(1, (dd_bounds_list : List[List[(Real, Real)]]), (i : Num) => (list_i : List[(Real, Real)]) => all_n(1, list_i, (j : Num) => (int : (Real, Real)) => interval_arith(real_of_num(2) * inv(f(x) * (f(x) * f(x))) * partial(j, f, x) * partial(i, f, x) - inv(f(x) * f(x)) * partial2(j, i, f, x), int)))) → m_taylor_interval((x : Cart[Real, N]) => inv(f(x)), domain, y, w, bounds, d_bounds_list, dd_bounds_list)"), t897)
-  let t794 = @simp.pure_rewrite_rule(@list.List([@more_float.float2_eq()]))
+  let t794 = @simp.pure_rewrite_rule(@list.List([@more_float.thm("float2_eq")]))
   thm_store.set("MK_M_TAYLOR_INV'", (fn(x797 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x796 : @kernel.Thm) -> @kernel.Thm raise {
       (fn(x795 : @kernel.Thm) -> @kernel.Thm raise {
@@ -1964,30 +1802,24 @@ fn step_41() -> Unit raise {
 }
 
 ///|
-/// `M_taylor_arith.MK_M_TAYLOR_INV'`
-pub fn mk_m_taylor_inv_p() -> @kernel.Thm {
-  thm_store.get("MK_M_TAYLOR_INV'")
-}
-
-///|
 /// MK_M_TAYLOR_SQRT'
 fn step_42() -> Unit raise {
   let t1010 = @simp.asm_simp_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("real_of_num(4) * ((a : Real) * (b : Real)) == real_of_num(2) * a * (real_of_num(2) * b)"))]))
   let t1008 = @simp.asm_rewrite_tac(@list.List([]))
   let t1007 = @tactics.first_x_assum(@tactics.match_mp_tac)
-  let t1009 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@realarith.real_lt_imp_le()), t1007), t1008), @tactics.all_tac])
+  let t1009 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@realarith.thm("REAL_LT_IMP_LE")), t1007), t1008), @tactics.all_tac])
   let t1004 = @simp.rewrite_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("pow((a : Real), 3) == a * pow(a, 2)"))]))
   let t1003 = @tactics.disch_then(fn(x1001 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let _ = x1001
     @tactics.all_tac
   })
-  let t1000 = @simp.asm_simp_tac(@list.List([@taylor_interval_compiled.second_derivative_sqrt_v1(), @taylor_interval_compiled.derivative_sqrt_v3()]))
-  let t999 = @simp.rewrite_tac(@list.List([@class.eta_ax()]))
-  let t996 = @equal.gsym(@trivia.o_thm())
+  let t1000 = @simp.asm_simp_tac(@list.List([@taylor_interval_compiled.thm("second_derivative_sqrt#v1"), @taylor_interval_compiled.thm("derivative_sqrt#v3")]))
+  let t999 = @simp.rewrite_tac(@list.List([@class.thm("ETA_AX")]))
+  let t996 = @equal.gsym(@trivia.thm("o_THM"))
   let t997 = @list.List([@term_syntax.parse_term("sqrt((_any : Real))")])
   let t994 = @simp.asm_rewrite_tac(@list.List([]))
   let t993 = @tactics.first_x_assum(@tactics.match_mp_tac)
-  let t995 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@taylor_interval_compiled.diff2_sqrt_v1()), t993), t994), @tactics.all_tac])
+  let t995 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@taylor_interval_compiled.thm("diff2_sqrt#v1")), t993), t994), @tactics.all_tac])
   let t989 = @term_syntax.parse_term("sqrt")
   let t992 = @tactics.disch_then(fn(x991 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     (fn(x986 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
@@ -1999,7 +1831,7 @@ fn step_42() -> Unit raise {
   })
   let t985 = @simp.asm_rewrite_tac(@list.List([]))
   let t983 = @term_syntax.parse_term("(f : (Cart[Real, N]) -> Real)")
-  let t984 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(x : Cart[Real, N])"), t983]), second_partial_uni_compose_p()))
+  let t984 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(x : Cart[Real, N])"), t983]), thm_store.get("second_partial_uni_compose'")))
   let t982 = @simp.asm_rewrite_tac(@list.List([]))
   let t977 = @term_syntax.parse_term("(x : Cart[Real, N])")
   let t981 = @tactics.disch_then(fn(x980 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
@@ -2012,11 +1844,11 @@ fn step_42() -> Unit raise {
       })(((x978 : @kernel.Thm) => @bool.spec(t977, x978))(x979))
     })(@bool.conjunct1(x980))
   })
-  let t973 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.diff2c_domain_alt_v1(), @multivariate_taylor_compiled.diff2_domain()]))
+  let t973 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("diff2c_domain_alt#v1"), @multivariate_taylor_compiled.thm("diff2_domain")]))
   let t972 = @tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))"))
-  let t968 = @simp.asm_simp_tac(@list.List([@taylor_interval_compiled.derivative_sqrt_v3()]))
+  let t968 = @simp.asm_simp_tac(@list.List([@taylor_interval_compiled.thm("derivative_sqrt#v3")]))
   let t966 = @simp.asm_rewrite_tac(@list.List([]))
-  let t967 = @list.List([@tactics.then_tac(@tactics.match_mp_tac(@realanalysis.real_differentiable_at_sqrt()), t966), @tactics.all_tac])
+  let t967 = @list.List([@tactics.then_tac(@tactics.match_mp_tac(@realanalysis.thm("REAL_DIFFERENTIABLE_AT_SQRT")), t966), @tactics.all_tac])
   let t962 = @term_syntax.parse_term("sqrt")
   let t965 = @tactics.disch_then(fn(x964 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     (fn(x959 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
@@ -2028,30 +1860,30 @@ fn step_42() -> Unit raise {
   })
   let t958 = @simp.asm_rewrite_tac(@list.List([]))
   let t956 = @term_syntax.parse_term("(f : (Cart[Real, N]) -> Real)")
-  let t957 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(y : Cart[Real, N])"), t956]), partial_uni_compose_p()))
-  let t955 = @simp.rewrite_tac(@list.List([@class.eta_ax()]))
-  let t952 = @equal.gsym(@trivia.o_thm())
+  let t957 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(y : Cart[Real, N])"), t956]), thm_store.get("partial_uni_compose'")))
+  let t955 = @simp.rewrite_tac(@list.List([@class.thm("ETA_AX")]))
+  let t952 = @equal.gsym(@trivia.thm("o_THM"))
   let t953 = @list.List([@term_syntax.parse_term("sqrt((_any : Real))")])
   let t969 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x954 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t953, t952, x954), t955), t957), t958), t965), @tactics.ants_tac), t967), t968)
   let t951 = @simp.asm_rewrite_tac(@list.List([]))
-  let t950 = @tactics.match_mp_tac(@realanalysis.real_differentiable_at_sqrt())
+  let t950 = @tactics.match_mp_tac(@realanalysis.thm("REAL_DIFFERENTIABLE_AT_SQRT"))
   let t949 = @simp.asm_rewrite_tac(@list.List([]))
-  let t947 = @simp.rewrite_tac(@list.List([@class.eta_ax()]))
-  let t944 = @equal.gsym(@trivia.o_thm())
+  let t947 = @simp.rewrite_tac(@list.List([@class.thm("ETA_AX")]))
+  let t944 = @equal.gsym(@trivia.thm("o_THM"))
   let t945 = @list.List([@term_syntax.parse_term("sqrt((_any : Real))")])
-  let t970 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x946 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t945, t944, x946), t947), (x948 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@multivariate_taylor_compiled.diff_uni_compose_v3(), x948)), t949), t950), t951)
+  let t970 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x946 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t945, t944, x946), t947), (x948 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@multivariate_taylor_compiled.thm("diff_uni_compose#v3"), x948)), t949), t950), t951)
   let t943 = @simp.asm_rewrite_tac(@list.List([]))
   let t942 = @tactics.first_x_assum(@tactics.match_mp_tac)
-  let t940 = @simp.rewrite_tac(@list.List([@class.eta_ax()]))
-  let t939 = @simp.once_rewrite_tac(@list.List([@equal.gsym(@trivia.o_thm())]))
+  let t940 = @simp.rewrite_tac(@list.List([@class.thm("ETA_AX")]))
+  let t939 = @simp.once_rewrite_tac(@list.List([@equal.gsym(@trivia.thm("o_THM"))]))
   let t938 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t937 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.diff2c_domain()]))
-  let t971 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))")), t937), t938), t939), t940), (x941 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@multivariate_taylor_compiled.diff2c_sqrt_compose_v3(), x941)), @tactics.conj_tac), t942), t943), t970, t969, @tactics.all_tac])
+  let t937 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("diff2c_domain")]))
+  let t971 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))")), t937), t938), t939), t940), (x941 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@multivariate_taylor_compiled.thm("diff2c_sqrt_compose#v3"), x941)), @tactics.conj_tac), t942), t943), t970, t969, @tactics.all_tac])
   let t936 = @simp.asm_rewrite_tac(@list.List([]))
   let t935 = @tactics.repeat_tac(@tactics.strip_tac)
   let t933 = @simp.asm_rewrite_tac(@list.List([]))
   let t932 = @tactics.exists_tac(@term_syntax.parse_term("(w : Cart[Real, N])"))
-  let t931 = @tactics.match_mp_tac(@multivariate_taylor_compiled.y_in_domain_v1())
+  let t931 = @tactics.match_mp_tac(@multivariate_taylor_compiled.thm("y_in_domain#v1"))
   let t934 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.first_x_assum(@tactics.match_mp_tac), t931), t932), t933), @tactics.all_tac])
   let t930 = @tactics.subgoal_then(@term_syntax.parse_term("real_of_num(0) < (f : (Cart[Real, N]) -> Real)((y : Cart[Real, N]))"), fn(x927 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s928 = @tactics.assume_tac(x927)
@@ -2063,7 +1895,7 @@ fn step_42() -> Unit raise {
   let t924 = @tactics.first_x_assum(@tactics.match_mp_tac)
   let t923 = @simp.asm_rewrite_tac(@list.List([]))
   let t922 = @tactics.exists_tac(@term_syntax.parse_term("(f_bounds : (Real, Real))"))
-  let t926 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.disch_tac), (x921 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@taylor_interval_compiled.interval_arith_pos_v1(), x921)), t922), t923), t924), t925), @tactics.all_tac])
+  let t926 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.disch_tac), (x921 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@taylor_interval_compiled.thm("interval_arith_pos#v1"), x921)), t922), t923), t924), t925), @tactics.all_tac])
   let t920 = @tactics.subgoal_then(@term_syntax.parse_term("∀ x : Cart[Real, N], IN(x, interval([(domain : (Cart[Real, N], Cart[Real, N]))])) → real_of_num(0) < (f : (Cart[Real, N]) -> Real)(x)"), fn(x917 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s918 = @tactics.assume_tac(x917)
     fn(x919 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
@@ -2072,11 +1904,11 @@ fn step_42() -> Unit raise {
   })
   let t915 = @simp.asm_rewrite_tac(@list.List([]))
   let t914 = @tactics.exists_tac(@term_syntax.parse_term("(w : Cart[Real, N])"))
-  let t913 = @tactics.match_mp_tac(@multivariate_taylor_compiled.y_in_domain_v1())
+  let t913 = @tactics.match_mp_tac(@multivariate_taylor_compiled.thm("y_in_domain#v1"))
   let t912 = @tactics.first_x_assum(@tactics.match_mp_tac)
   let t911 = @simp.rewrite_tac(@list.List([]))
-  let t909 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.diff2c_domain_alt_v1(), @multivariate_taylor_compiled.diff2_domain()]))
-  let t916 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))")), t909), @tactics.strip_tac), (x910 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), @multivariate_taylor_compiled.diff2_imp_diff_v2(), x910)), t911), t912), t913), t914), t915), @tactics.all_tac])
+  let t909 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("diff2c_domain_alt#v1"), @multivariate_taylor_compiled.thm("diff2_domain")]))
+  let t916 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))")), t909), @tactics.strip_tac), (x910 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), @multivariate_taylor_compiled.thm("diff2_imp_diff#v2"), x910)), t911), t912), t913), t914), t915), @tactics.all_tac])
   let t908 = @tactics.subgoal_then(@term_syntax.parse_term("differentiable(o(lift, (f : (Cart[Real, N]) -> Real)), at((y : Cart[Real, N])))"), fn(x905 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s906 = @tactics.assume_tac(x905)
     fn(x907 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
@@ -2084,9 +1916,9 @@ fn step_42() -> Unit raise {
     }
   })
   let t904 = @tactics.repeat_tac(@tactics.disch_tac)
-  let t1011 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.m_taylor_interval(), @multivariate_taylor_compiled.m_lin_approx(), @multivariate_taylor_compiled.second_bounded(), @class.eta_ax()])), t904), t908), t916), t920), t926), t930), t934), t935), t936), t971), t972), t973), t981), t982), @tactics.disch_tac), t984), t985), t992), @tactics.ants_tac), t995), (x998 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t997, t996, x998)), t999), t1000), t1003), t1004), (x1005 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), @real.sqrt_mul(), x1005)), (x1006 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), @real.pow_2_sqrt(), x1006)), t1009), t1010)
+  let t1011 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("m_taylor_interval"), @multivariate_taylor_compiled.thm("m_lin_approx"), @multivariate_taylor_compiled.thm("second_bounded"), @class.thm("ETA_AX")])), t904), t908), t916), t920), t926), t930), t934), t935), t936), t971), t972), t973), t981), t982), @tactics.disch_tac), t984), t985), t992), @tactics.ants_tac), t995), (x998 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t997, t996, x998)), t999), t1000), t1003), t1004), (x1005 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), @real.thm("SQRT_MUL"), x1005)), (x1006 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), @real.thm("POW_2_SQRT"), x1006)), t1009), t1010)
   let t1012 = (@term_syntax.parse_term("m_cell_domain((domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (w : Cart[Real, N])) → (∀ x : Cart[Real, N], IN(x, interval([domain])) → interval_arith((f : (Cart[Real, N]) -> Real)(x), (f_bounds : (Real, Real)))) → interval_pos(f_bounds) → diff2c_domain(domain, f) → interval_arith(sqrt(f(y)), (bounds : (Real, Real))) → all_n(1, (d_bounds_list : List[(Real, Real)]), (i : Num) => (int : (Real, Real)) => interval_arith(inv(real_of_num(2) * sqrt(f(y))) * partial(i, f, y), int)) → (∀ x : Cart[Real, N], IN(x, interval([domain])) → all_n(1, (dd_bounds_list : List[List[(Real, Real)]]), (i : Num) => (list_i : List[(Real, Real)]) => all_n(1, list_i, (j : Num) => (int : (Real, Real)) => interval_arith(-inv(real_of_num(2) * sqrt(f(x)) * (real_of_num(2) * f(x))) * partial(j, f, x) * partial(i, f, x) + inv(real_of_num(2) * sqrt(f(x))) * partial2(j, i, f, x), int)))) → m_taylor_interval((x : Cart[Real, N]) => sqrt(f(x)), domain, y, w, bounds, d_bounds_list, dd_bounds_list)"), t1011)
-  let t899 = @simp.pure_rewrite_rule(@list.List([@more_float.float2_eq(), @more_float.float4_eq()]))
+  let t899 = @simp.pure_rewrite_rule(@list.List([@more_float.thm("float2_eq"), @more_float.thm("float4_eq")]))
   thm_store.set("MK_M_TAYLOR_SQRT'", (fn(x902 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x901 : @kernel.Thm) -> @kernel.Thm raise {
       (fn(x900 : @kernel.Thm) -> @kernel.Thm raise {
@@ -2099,19 +1931,13 @@ fn step_42() -> Unit raise {
 }
 
 ///|
-/// `M_taylor_arith.MK_M_TAYLOR_SQRT'`
-pub fn mk_m_taylor_sqrt_p() -> @kernel.Thm {
-  thm_store.get("MK_M_TAYLOR_SQRT'")
-}
-
-///|
 /// MK_M_TAYLOR_EXP'
 fn step_43() -> Unit raise {
-  let t1092 = @simp.asm_simp_tac(@list.List([@taylor_interval_compiled.nth_derivative2_v1(), @taylor_interval_compiled.second_derivative_exp_v1(), @taylor_interval_compiled.derivative_exp_v3()]))
-  let t1091 = @simp.rewrite_tac(@list.List([@class.eta_ax()]))
-  let t1088 = @equal.gsym(@trivia.o_thm())
+  let t1092 = @simp.asm_simp_tac(@list.List([@taylor_interval_compiled.thm("nth_derivative2#v1"), @taylor_interval_compiled.thm("second_derivative_exp#v1"), @taylor_interval_compiled.thm("derivative_exp#v3")]))
+  let t1091 = @simp.rewrite_tac(@list.List([@class.thm("ETA_AX")]))
+  let t1088 = @equal.gsym(@trivia.thm("o_THM"))
   let t1089 = @list.List([@term_syntax.parse_term("exp((_any : Real))")])
-  let t1087 = @simp.rewrite_tac(@list.List([@taylor_interval_compiled.diff2_exp_v1()]))
+  let t1087 = @simp.rewrite_tac(@list.List([@taylor_interval_compiled.thm("diff2_exp#v1")]))
   let t1083 = @term_syntax.parse_term("exp")
   let t1086 = @tactics.disch_then(fn(x1085 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     (fn(x1080 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
@@ -2123,7 +1949,7 @@ fn step_43() -> Unit raise {
   })
   let t1079 = @simp.asm_rewrite_tac(@list.List([]))
   let t1077 = @term_syntax.parse_term("(f : (Cart[Real, N]) -> Real)")
-  let t1078 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(x : Cart[Real, N])"), t1077]), second_partial_uni_compose_p()))
+  let t1078 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(x : Cart[Real, N])"), t1077]), thm_store.get("second_partial_uni_compose'")))
   let t1076 = @simp.asm_rewrite_tac(@list.List([]))
   let t1071 = @term_syntax.parse_term("(x : Cart[Real, N])")
   let t1075 = @tactics.disch_then(fn(x1074 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
@@ -2136,10 +1962,10 @@ fn step_43() -> Unit raise {
       })(((x1072 : @kernel.Thm) => @bool.spec(t1071, x1072))(x1073))
     })(@bool.conjunct1(x1074))
   })
-  let t1067 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.diff2c_domain_alt_v1(), @multivariate_taylor_compiled.diff2_domain()]))
+  let t1067 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("diff2c_domain_alt#v1"), @multivariate_taylor_compiled.thm("diff2_domain")]))
   let t1066 = @tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))"))
-  let t1062 = @simp.asm_simp_tac(@list.List([@taylor_interval_compiled.derivative_exp_v3()]))
-  let t1061 = @simp.rewrite_tac(@list.List([@realanalysis.real_differentiable_at_exp()]))
+  let t1062 = @simp.asm_simp_tac(@list.List([@taylor_interval_compiled.thm("derivative_exp#v3")]))
+  let t1061 = @simp.rewrite_tac(@list.List([@realanalysis.thm("REAL_DIFFERENTIABLE_AT_EXP")]))
   let t1057 = @term_syntax.parse_term("exp")
   let t1060 = @tactics.disch_then(fn(x1059 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     (fn(x1054 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
@@ -2151,33 +1977,33 @@ fn step_43() -> Unit raise {
   })
   let t1053 = @simp.asm_rewrite_tac(@list.List([]))
   let t1051 = @term_syntax.parse_term("(f : (Cart[Real, N]) -> Real)")
-  let t1052 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(y : Cart[Real, N])"), t1051]), partial_uni_compose_p()))
-  let t1050 = @simp.rewrite_tac(@list.List([@class.eta_ax()]))
-  let t1047 = @equal.gsym(@trivia.o_thm())
+  let t1052 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(y : Cart[Real, N])"), t1051]), thm_store.get("partial_uni_compose'")))
+  let t1050 = @simp.rewrite_tac(@list.List([@class.thm("ETA_AX")]))
+  let t1047 = @equal.gsym(@trivia.thm("o_THM"))
   let t1048 = @list.List([@term_syntax.parse_term("exp((_any : Real))")])
   let t1063 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x1049 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t1048, t1047, x1049), t1050), t1052), t1053), t1060), t1061), t1062)
-  let t1046 = @simp.rewrite_tac(@list.List([@realanalysis.real_differentiable_at_exp()]))
+  let t1046 = @simp.rewrite_tac(@list.List([@realanalysis.thm("REAL_DIFFERENTIABLE_AT_EXP")]))
   let t1045 = @simp.asm_rewrite_tac(@list.List([]))
-  let t1043 = @simp.rewrite_tac(@list.List([@class.eta_ax()]))
-  let t1040 = @equal.gsym(@trivia.o_thm())
+  let t1043 = @simp.rewrite_tac(@list.List([@class.thm("ETA_AX")]))
+  let t1040 = @equal.gsym(@trivia.thm("o_THM"))
   let t1041 = @list.List([@term_syntax.parse_term("exp((_any : Real))")])
-  let t1064 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x1042 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t1041, t1040, x1042), t1043), (x1044 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@multivariate_taylor_compiled.diff_uni_compose_v3(), x1044)), t1045), t1046)
+  let t1064 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x1042 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t1041, t1040, x1042), t1043), (x1044 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@multivariate_taylor_compiled.thm("diff_uni_compose#v3"), x1044)), t1045), t1046)
   let t1039 = @simp.asm_rewrite_tac(@list.List([]))
   let t1038 = @tactics.first_x_assum(@tactics.match_mp_tac)
-  let t1036 = @simp.rewrite_tac(@list.List([@class.eta_ax()]))
-  let t1035 = @simp.once_rewrite_tac(@list.List([@equal.gsym(@trivia.o_thm())]))
+  let t1036 = @simp.rewrite_tac(@list.List([@class.thm("ETA_AX")]))
+  let t1035 = @simp.once_rewrite_tac(@list.List([@equal.gsym(@trivia.thm("o_THM"))]))
   let t1034 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t1033 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.diff2c_domain()]))
-  let t1065 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))")), t1033), t1034), t1035), t1036), (x1037 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@multivariate_taylor_compiled.diff2c_exp_compose_v3(), x1037)), t1038), t1039), t1064, t1063, @tactics.all_tac])
+  let t1033 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("diff2c_domain")]))
+  let t1065 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))")), t1033), t1034), t1035), t1036), (x1037 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@multivariate_taylor_compiled.thm("diff2c_exp_compose#v3"), x1037)), t1038), t1039), t1064, t1063, @tactics.all_tac])
   let t1032 = @simp.asm_rewrite_tac(@list.List([]))
   let t1031 = @tactics.repeat_tac(@tactics.strip_tac)
   let t1029 = @simp.asm_rewrite_tac(@list.List([]))
   let t1028 = @tactics.exists_tac(@term_syntax.parse_term("(w : Cart[Real, N])"))
-  let t1027 = @tactics.match_mp_tac(@multivariate_taylor_compiled.y_in_domain_v1())
+  let t1027 = @tactics.match_mp_tac(@multivariate_taylor_compiled.thm("y_in_domain#v1"))
   let t1026 = @tactics.first_x_assum(@tactics.match_mp_tac)
   let t1025 = @simp.rewrite_tac(@list.List([]))
-  let t1023 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.diff2c_domain_alt_v1(), @multivariate_taylor_compiled.diff2_domain()]))
-  let t1030 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))")), t1023), @tactics.strip_tac), (x1024 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), @multivariate_taylor_compiled.diff2_imp_diff_v2(), x1024)), t1025), t1026), t1027), t1028), t1029), @tactics.all_tac])
+  let t1023 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("diff2c_domain_alt#v1"), @multivariate_taylor_compiled.thm("diff2_domain")]))
+  let t1030 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))")), t1023), @tactics.strip_tac), (x1024 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), @multivariate_taylor_compiled.thm("diff2_imp_diff#v2"), x1024)), t1025), t1026), t1027), t1028), t1029), @tactics.all_tac])
   let t1022 = @tactics.subgoal_then(@term_syntax.parse_term("differentiable(o(lift, (f : (Cart[Real, N]) -> Real)), at((y : Cart[Real, N])))"), fn(x1019 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s1020 = @tactics.assume_tac(x1019)
     fn(x1021 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
@@ -2185,9 +2011,9 @@ fn step_43() -> Unit raise {
     }
   })
   let t1018 = @tactics.repeat_tac(@tactics.disch_tac)
-  let t1093 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.m_taylor_interval(), @multivariate_taylor_compiled.m_lin_approx(), @multivariate_taylor_compiled.second_bounded(), @class.eta_ax()])), t1018), t1022), t1030), t1031), t1032), t1065), t1066), t1067), t1075), t1076), @tactics.disch_tac), t1078), t1079), t1086), t1087), (x1090 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t1089, t1088, x1090)), t1091), t1092)
+  let t1093 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("m_taylor_interval"), @multivariate_taylor_compiled.thm("m_lin_approx"), @multivariate_taylor_compiled.thm("second_bounded"), @class.thm("ETA_AX")])), t1018), t1022), t1030), t1031), t1032), t1065), t1066), t1067), t1075), t1076), @tactics.disch_tac), t1078), t1079), t1086), t1087), (x1090 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t1089, t1088, x1090)), t1091), t1092)
   let t1094 = (@term_syntax.parse_term("m_cell_domain((domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (w : Cart[Real, N])) → diff2c_domain(domain, (f : (Cart[Real, N]) -> Real)) → interval_arith(exp(f(y)), (bounds : (Real, Real))) → all_n(1, (d_bounds_list : List[(Real, Real)]), (i : Num) => (int : (Real, Real)) => interval_arith(exp(f(y)) * partial(i, f, y), int)) → (∀ x : Cart[Real, N], IN(x, interval([domain])) → all_n(1, (dd_bounds_list : List[List[(Real, Real)]]), (i : Num) => (list_i : List[(Real, Real)]) => all_n(1, list_i, (j : Num) => (int : (Real, Real)) => interval_arith(exp(f(x)) * partial(j, f, x) * partial(i, f, x) + exp(f(x)) * partial2(j, i, f, x), int)))) → m_taylor_interval((x : Cart[Real, N]) => exp(f(x)), domain, y, w, bounds, d_bounds_list, dd_bounds_list)"), t1093)
-  let t1013 = @simp.pure_rewrite_rule(@list.List([@more_float.float1_eq()]))
+  let t1013 = @simp.pure_rewrite_rule(@list.List([@more_float.thm("float1_eq")]))
   thm_store.set("MK_M_TAYLOR_EXP'", (fn(x1016 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x1015 : @kernel.Thm) -> @kernel.Thm raise {
       (fn(x1014 : @kernel.Thm) -> @kernel.Thm raise {
@@ -2200,21 +2026,15 @@ fn step_43() -> Unit raise {
 }
 
 ///|
-/// `M_taylor_arith.MK_M_TAYLOR_EXP'`
-pub fn mk_m_taylor_exp_p() -> @kernel.Thm {
-  thm_store.get("MK_M_TAYLOR_EXP'")
-}
-
-///|
 /// MK_M_TAYLOR_LOG'
 fn step_44() -> Unit raise {
-  let t1196 = @simp.asm_simp_tac(@list.List([@taylor_interval_compiled.second_derivative_log_v1(), @taylor_interval_compiled.derivative_log_v3(), @real.real_inv_pow()]))
-  let t1195 = @simp.rewrite_tac(@list.List([@class.eta_ax()]))
-  let t1192 = @equal.gsym(@trivia.o_thm())
+  let t1196 = @simp.asm_simp_tac(@list.List([@taylor_interval_compiled.thm("second_derivative_log#v1"), @taylor_interval_compiled.thm("derivative_log#v3"), @real.thm("REAL_INV_POW")]))
+  let t1195 = @simp.rewrite_tac(@list.List([@class.thm("ETA_AX")]))
+  let t1192 = @equal.gsym(@trivia.thm("o_THM"))
   let t1193 = @list.List([@term_syntax.parse_term("log((_any : Real))")])
   let t1190 = @simp.asm_rewrite_tac(@list.List([]))
   let t1189 = @tactics.first_x_assum(@tactics.match_mp_tac)
-  let t1191 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@taylor_interval_compiled.diff2_log_v1()), t1189), t1190), @tactics.all_tac])
+  let t1191 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@taylor_interval_compiled.thm("diff2_log#v1")), t1189), t1190), @tactics.all_tac])
   let t1185 = @term_syntax.parse_term("log")
   let t1188 = @tactics.disch_then(fn(x1187 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     (fn(x1182 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
@@ -2226,7 +2046,7 @@ fn step_44() -> Unit raise {
   })
   let t1181 = @simp.asm_rewrite_tac(@list.List([]))
   let t1179 = @term_syntax.parse_term("(f : (Cart[Real, N]) -> Real)")
-  let t1180 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(x : Cart[Real, N])"), t1179]), second_partial_uni_compose_p()))
+  let t1180 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(x : Cart[Real, N])"), t1179]), thm_store.get("second_partial_uni_compose'")))
   let t1178 = @simp.asm_rewrite_tac(@list.List([]))
   let t1173 = @term_syntax.parse_term("(x : Cart[Real, N])")
   let t1177 = @tactics.disch_then(fn(x1176 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
@@ -2239,11 +2059,11 @@ fn step_44() -> Unit raise {
       })(((x1174 : @kernel.Thm) => @bool.spec(t1173, x1174))(x1175))
     })(@bool.conjunct1(x1176))
   })
-  let t1169 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.diff2c_domain_alt_v1(), @multivariate_taylor_compiled.diff2_domain()]))
+  let t1169 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("diff2c_domain_alt#v1"), @multivariate_taylor_compiled.thm("diff2_domain")]))
   let t1168 = @tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))"))
-  let t1164 = @simp.asm_simp_tac(@list.List([@taylor_interval_compiled.derivative_log_v3()]))
+  let t1164 = @simp.asm_simp_tac(@list.List([@taylor_interval_compiled.thm("derivative_log#v3")]))
   let t1162 = @simp.asm_rewrite_tac(@list.List([]))
-  let t1163 = @list.List([@tactics.then_tac(@tactics.match_mp_tac(@realanalysis.real_differentiable_at_log()), t1162), @tactics.all_tac])
+  let t1163 = @list.List([@tactics.then_tac(@tactics.match_mp_tac(@realanalysis.thm("REAL_DIFFERENTIABLE_AT_LOG")), t1162), @tactics.all_tac])
   let t1158 = @term_syntax.parse_term("log")
   let t1161 = @tactics.disch_then(fn(x1160 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     (fn(x1155 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
@@ -2255,30 +2075,30 @@ fn step_44() -> Unit raise {
   })
   let t1154 = @simp.asm_rewrite_tac(@list.List([]))
   let t1152 = @term_syntax.parse_term("(f : (Cart[Real, N]) -> Real)")
-  let t1153 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(y : Cart[Real, N])"), t1152]), partial_uni_compose_p()))
-  let t1151 = @simp.rewrite_tac(@list.List([@class.eta_ax()]))
-  let t1148 = @equal.gsym(@trivia.o_thm())
+  let t1153 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(y : Cart[Real, N])"), t1152]), thm_store.get("partial_uni_compose'")))
+  let t1151 = @simp.rewrite_tac(@list.List([@class.thm("ETA_AX")]))
+  let t1148 = @equal.gsym(@trivia.thm("o_THM"))
   let t1149 = @list.List([@term_syntax.parse_term("log((_any : Real))")])
   let t1165 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x1150 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t1149, t1148, x1150), t1151), t1153), t1154), t1161), @tactics.ants_tac), t1163), t1164)
   let t1147 = @simp.asm_rewrite_tac(@list.List([]))
-  let t1146 = @tactics.match_mp_tac(@realanalysis.real_differentiable_at_log())
+  let t1146 = @tactics.match_mp_tac(@realanalysis.thm("REAL_DIFFERENTIABLE_AT_LOG"))
   let t1145 = @simp.asm_rewrite_tac(@list.List([]))
-  let t1143 = @simp.rewrite_tac(@list.List([@class.eta_ax()]))
-  let t1140 = @equal.gsym(@trivia.o_thm())
+  let t1143 = @simp.rewrite_tac(@list.List([@class.thm("ETA_AX")]))
+  let t1140 = @equal.gsym(@trivia.thm("o_THM"))
   let t1141 = @list.List([@term_syntax.parse_term("log((_any : Real))")])
-  let t1166 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x1142 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t1141, t1140, x1142), t1143), (x1144 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@multivariate_taylor_compiled.diff_uni_compose_v3(), x1144)), t1145), t1146), t1147)
+  let t1166 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x1142 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t1141, t1140, x1142), t1143), (x1144 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@multivariate_taylor_compiled.thm("diff_uni_compose#v3"), x1144)), t1145), t1146), t1147)
   let t1139 = @simp.asm_rewrite_tac(@list.List([]))
   let t1138 = @tactics.first_x_assum(@tactics.match_mp_tac)
-  let t1136 = @simp.rewrite_tac(@list.List([@class.eta_ax()]))
-  let t1135 = @simp.once_rewrite_tac(@list.List([@equal.gsym(@trivia.o_thm())]))
+  let t1136 = @simp.rewrite_tac(@list.List([@class.thm("ETA_AX")]))
+  let t1135 = @simp.once_rewrite_tac(@list.List([@equal.gsym(@trivia.thm("o_THM"))]))
   let t1134 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t1133 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.diff2c_domain()]))
-  let t1167 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))")), t1133), t1134), t1135), t1136), (x1137 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@multivariate_taylor_compiled.diff2c_log_compose_v3(), x1137)), @tactics.conj_tac), t1138), t1139), t1166, t1165, @tactics.all_tac])
+  let t1133 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("diff2c_domain")]))
+  let t1167 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))")), t1133), t1134), t1135), t1136), (x1137 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@multivariate_taylor_compiled.thm("diff2c_log_compose#v3"), x1137)), @tactics.conj_tac), t1138), t1139), t1166, t1165, @tactics.all_tac])
   let t1132 = @simp.asm_rewrite_tac(@list.List([]))
   let t1131 = @tactics.repeat_tac(@tactics.strip_tac)
   let t1129 = @simp.asm_rewrite_tac(@list.List([]))
   let t1128 = @tactics.exists_tac(@term_syntax.parse_term("(w : Cart[Real, N])"))
-  let t1127 = @tactics.match_mp_tac(@multivariate_taylor_compiled.y_in_domain_v1())
+  let t1127 = @tactics.match_mp_tac(@multivariate_taylor_compiled.thm("y_in_domain#v1"))
   let t1130 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.first_x_assum(@tactics.match_mp_tac), t1127), t1128), t1129), @tactics.all_tac])
   let t1126 = @tactics.subgoal_then(@term_syntax.parse_term("real_of_num(0) < (f : (Cart[Real, N]) -> Real)((y : Cart[Real, N]))"), fn(x1123 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s1124 = @tactics.assume_tac(x1123)
@@ -2290,7 +2110,7 @@ fn step_44() -> Unit raise {
   let t1120 = @tactics.first_x_assum(@tactics.match_mp_tac)
   let t1119 = @simp.asm_rewrite_tac(@list.List([]))
   let t1118 = @tactics.exists_tac(@term_syntax.parse_term("(f_bounds : (Real, Real))"))
-  let t1122 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.disch_tac), (x1117 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@taylor_interval_compiled.interval_arith_pos_v1(), x1117)), t1118), t1119), t1120), t1121), @tactics.all_tac])
+  let t1122 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.disch_tac), (x1117 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@taylor_interval_compiled.thm("interval_arith_pos#v1"), x1117)), t1118), t1119), t1120), t1121), @tactics.all_tac])
   let t1116 = @tactics.subgoal_then(@term_syntax.parse_term("∀ x : Cart[Real, N], IN(x, interval([(domain : (Cart[Real, N], Cart[Real, N]))])) → real_of_num(0) < (f : (Cart[Real, N]) -> Real)(x)"), fn(x1113 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s1114 = @tactics.assume_tac(x1113)
     fn(x1115 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
@@ -2299,11 +2119,11 @@ fn step_44() -> Unit raise {
   })
   let t1111 = @simp.asm_rewrite_tac(@list.List([]))
   let t1110 = @tactics.exists_tac(@term_syntax.parse_term("(w : Cart[Real, N])"))
-  let t1109 = @tactics.match_mp_tac(@multivariate_taylor_compiled.y_in_domain_v1())
+  let t1109 = @tactics.match_mp_tac(@multivariate_taylor_compiled.thm("y_in_domain#v1"))
   let t1108 = @tactics.first_x_assum(@tactics.match_mp_tac)
   let t1107 = @simp.rewrite_tac(@list.List([]))
-  let t1105 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.diff2c_domain_alt_v1(), @multivariate_taylor_compiled.diff2_domain()]))
-  let t1112 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))")), t1105), @tactics.strip_tac), (x1106 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), @multivariate_taylor_compiled.diff2_imp_diff_v2(), x1106)), t1107), t1108), t1109), t1110), t1111), @tactics.all_tac])
+  let t1105 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("diff2c_domain_alt#v1"), @multivariate_taylor_compiled.thm("diff2_domain")]))
+  let t1112 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))")), t1105), @tactics.strip_tac), (x1106 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), @multivariate_taylor_compiled.thm("diff2_imp_diff#v2"), x1106)), t1107), t1108), t1109), t1110), t1111), @tactics.all_tac])
   let t1104 = @tactics.subgoal_then(@term_syntax.parse_term("differentiable(o(lift, (f : (Cart[Real, N]) -> Real)), at((y : Cart[Real, N])))"), fn(x1101 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s1102 = @tactics.assume_tac(x1101)
     fn(x1103 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
@@ -2311,9 +2131,9 @@ fn step_44() -> Unit raise {
     }
   })
   let t1100 = @tactics.repeat_tac(@tactics.disch_tac)
-  let t1197 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.m_taylor_interval(), @multivariate_taylor_compiled.m_lin_approx(), @multivariate_taylor_compiled.second_bounded(), @class.eta_ax()])), t1100), t1104), t1112), t1116), t1122), t1126), t1130), t1131), t1132), t1167), t1168), t1169), t1177), t1178), @tactics.disch_tac), t1180), t1181), t1188), @tactics.ants_tac), t1191), (x1194 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t1193, t1192, x1194)), t1195), t1196)
+  let t1197 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("m_taylor_interval"), @multivariate_taylor_compiled.thm("m_lin_approx"), @multivariate_taylor_compiled.thm("second_bounded"), @class.thm("ETA_AX")])), t1100), t1104), t1112), t1116), t1122), t1126), t1130), t1131), t1132), t1167), t1168), t1169), t1177), t1178), @tactics.disch_tac), t1180), t1181), t1188), @tactics.ants_tac), t1191), (x1194 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t1193, t1192, x1194)), t1195), t1196)
   let t1198 = (@term_syntax.parse_term("m_cell_domain((domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (w : Cart[Real, N])) → (∀ x : Cart[Real, N], IN(x, interval([domain])) → interval_arith((f : (Cart[Real, N]) -> Real)(x), (f_bounds : (Real, Real)))) → interval_pos(f_bounds) → diff2c_domain(domain, f) → interval_arith(log(f(y)), (bounds : (Real, Real))) → all_n(1, (d_bounds_list : List[(Real, Real)]), (i : Num) => (int : (Real, Real)) => interval_arith(inv(f(y)) * partial(i, f, y), int)) → (∀ x : Cart[Real, N], IN(x, interval([domain])) → all_n(1, (dd_bounds_list : List[List[(Real, Real)]]), (i : Num) => (list_i : List[(Real, Real)]) => all_n(1, list_i, (j : Num) => (int : (Real, Real)) => interval_arith(-pow(inv(f(x)), 2) * partial(j, f, x) * partial(i, f, x) + inv(f(x)) * partial2(j, i, f, x), int)))) → m_taylor_interval((x : Cart[Real, N]) => log(f(x)), domain, y, w, bounds, d_bounds_list, dd_bounds_list)"), t1197)
-  let t1095 = @simp.pure_rewrite_rule(@list.List([@more_float.num2_eq()]))
+  let t1095 = @simp.pure_rewrite_rule(@list.List([@more_float.thm("num2_eq")]))
   thm_store.set("MK_M_TAYLOR_LOG'", (fn(x1098 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x1097 : @kernel.Thm) -> @kernel.Thm raise {
       (fn(x1096 : @kernel.Thm) -> @kernel.Thm raise {
@@ -2326,21 +2146,15 @@ fn step_44() -> Unit raise {
 }
 
 ///|
-/// `M_taylor_arith.MK_M_TAYLOR_LOG'`
-pub fn mk_m_taylor_log_p() -> @kernel.Thm {
-  thm_store.get("MK_M_TAYLOR_LOG'")
-}
-
-///|
 /// MK_M_TAYLOR_ATN'
 fn step_45() -> Unit raise {
   let t1281 = @simp.asm_simp_tac(@list.List([]))
   let t1279 = @list.List([@term_syntax.parse_term("pow((f : (_) -> Real)((x : _)), 2)")])
-  let t1278 = @simp.asm_simp_tac(@list.List([@taylor_interval_compiled.nth_derivative2_v1(), @taylor_interval_compiled.second_derivative_atn_v1(), @taylor_interval_compiled.derivative_atn_v3()]))
-  let t1277 = @simp.rewrite_tac(@list.List([@class.eta_ax()]))
-  let t1274 = @equal.gsym(@trivia.o_thm())
+  let t1278 = @simp.asm_simp_tac(@list.List([@taylor_interval_compiled.thm("nth_derivative2#v1"), @taylor_interval_compiled.thm("second_derivative_atn#v1"), @taylor_interval_compiled.thm("derivative_atn#v3")]))
+  let t1277 = @simp.rewrite_tac(@list.List([@class.thm("ETA_AX")]))
+  let t1274 = @equal.gsym(@trivia.thm("o_THM"))
   let t1275 = @list.List([@term_syntax.parse_term("atn((_any : Real))")])
-  let t1273 = @simp.rewrite_tac(@list.List([@taylor_interval_compiled.diff2_atn_v1()]))
+  let t1273 = @simp.rewrite_tac(@list.List([@taylor_interval_compiled.thm("diff2_atn#v1")]))
   let t1269 = @term_syntax.parse_term("atn")
   let t1272 = @tactics.disch_then(fn(x1271 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     (fn(x1266 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
@@ -2352,7 +2166,7 @@ fn step_45() -> Unit raise {
   })
   let t1265 = @simp.asm_rewrite_tac(@list.List([]))
   let t1263 = @term_syntax.parse_term("(f : (Cart[Real, N]) -> Real)")
-  let t1264 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(x : Cart[Real, N])"), t1263]), second_partial_uni_compose_p()))
+  let t1264 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(x : Cart[Real, N])"), t1263]), thm_store.get("second_partial_uni_compose'")))
   let t1262 = @simp.asm_rewrite_tac(@list.List([]))
   let t1257 = @term_syntax.parse_term("(x : Cart[Real, N])")
   let t1261 = @tactics.disch_then(fn(x1260 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
@@ -2365,10 +2179,10 @@ fn step_45() -> Unit raise {
       })(((x1258 : @kernel.Thm) => @bool.spec(t1257, x1258))(x1259))
     })(@bool.conjunct1(x1260))
   })
-  let t1253 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.diff2c_domain_alt_v1(), @multivariate_taylor_compiled.diff2_domain()]))
+  let t1253 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("diff2c_domain_alt#v1"), @multivariate_taylor_compiled.thm("diff2_domain")]))
   let t1252 = @tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))"))
-  let t1248 = @simp.asm_simp_tac(@list.List([@taylor_interval_compiled.derivative_atn_v3()]))
-  let t1247 = @simp.rewrite_tac(@list.List([@realanalysis.real_differentiable_at_atn()]))
+  let t1248 = @simp.asm_simp_tac(@list.List([@taylor_interval_compiled.thm("derivative_atn#v3")]))
+  let t1247 = @simp.rewrite_tac(@list.List([@realanalysis.thm("REAL_DIFFERENTIABLE_AT_ATN")]))
   let t1243 = @term_syntax.parse_term("atn")
   let t1246 = @tactics.disch_then(fn(x1245 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     (fn(x1240 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
@@ -2380,33 +2194,33 @@ fn step_45() -> Unit raise {
   })
   let t1239 = @simp.asm_rewrite_tac(@list.List([]))
   let t1237 = @term_syntax.parse_term("(f : (Cart[Real, N]) -> Real)")
-  let t1238 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(y : Cart[Real, N])"), t1237]), partial_uni_compose_p()))
-  let t1236 = @simp.rewrite_tac(@list.List([@class.eta_ax()]))
-  let t1233 = @equal.gsym(@trivia.o_thm())
+  let t1238 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(y : Cart[Real, N])"), t1237]), thm_store.get("partial_uni_compose'")))
+  let t1236 = @simp.rewrite_tac(@list.List([@class.thm("ETA_AX")]))
+  let t1233 = @equal.gsym(@trivia.thm("o_THM"))
   let t1234 = @list.List([@term_syntax.parse_term("atn((_any : Real))")])
   let t1249 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x1235 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t1234, t1233, x1235), t1236), t1238), t1239), t1246), t1247), t1248)
-  let t1232 = @simp.rewrite_tac(@list.List([@realanalysis.real_differentiable_at_atn()]))
+  let t1232 = @simp.rewrite_tac(@list.List([@realanalysis.thm("REAL_DIFFERENTIABLE_AT_ATN")]))
   let t1231 = @simp.asm_rewrite_tac(@list.List([]))
-  let t1229 = @simp.rewrite_tac(@list.List([@class.eta_ax()]))
-  let t1226 = @equal.gsym(@trivia.o_thm())
+  let t1229 = @simp.rewrite_tac(@list.List([@class.thm("ETA_AX")]))
+  let t1226 = @equal.gsym(@trivia.thm("o_THM"))
   let t1227 = @list.List([@term_syntax.parse_term("atn((_any : Real))")])
-  let t1250 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x1228 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t1227, t1226, x1228), t1229), (x1230 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@multivariate_taylor_compiled.diff_uni_compose_v3(), x1230)), t1231), t1232)
+  let t1250 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x1228 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t1227, t1226, x1228), t1229), (x1230 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@multivariate_taylor_compiled.thm("diff_uni_compose#v3"), x1230)), t1231), t1232)
   let t1225 = @simp.asm_rewrite_tac(@list.List([]))
   let t1224 = @tactics.first_x_assum(@tactics.match_mp_tac)
-  let t1222 = @simp.rewrite_tac(@list.List([@class.eta_ax()]))
-  let t1221 = @simp.once_rewrite_tac(@list.List([@equal.gsym(@trivia.o_thm())]))
+  let t1222 = @simp.rewrite_tac(@list.List([@class.thm("ETA_AX")]))
+  let t1221 = @simp.once_rewrite_tac(@list.List([@equal.gsym(@trivia.thm("o_THM"))]))
   let t1220 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t1219 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.diff2c_domain()]))
-  let t1251 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))")), t1219), t1220), t1221), t1222), (x1223 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@multivariate_taylor_compiled.diff2c_atn_compose_v3(), x1223)), t1224), t1225), t1250, t1249, @tactics.all_tac])
+  let t1219 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("diff2c_domain")]))
+  let t1251 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))")), t1219), t1220), t1221), t1222), (x1223 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@multivariate_taylor_compiled.thm("diff2c_atn_compose#v3"), x1223)), t1224), t1225), t1250, t1249, @tactics.all_tac])
   let t1218 = @simp.asm_rewrite_tac(@list.List([]))
   let t1217 = @tactics.repeat_tac(@tactics.strip_tac)
   let t1215 = @simp.asm_rewrite_tac(@list.List([]))
   let t1214 = @tactics.exists_tac(@term_syntax.parse_term("(w : Cart[Real, N])"))
-  let t1213 = @tactics.match_mp_tac(@multivariate_taylor_compiled.y_in_domain_v1())
+  let t1213 = @tactics.match_mp_tac(@multivariate_taylor_compiled.thm("y_in_domain#v1"))
   let t1212 = @tactics.first_x_assum(@tactics.match_mp_tac)
   let t1211 = @simp.rewrite_tac(@list.List([]))
-  let t1209 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.diff2c_domain_alt_v1(), @multivariate_taylor_compiled.diff2_domain()]))
-  let t1216 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))")), t1209), @tactics.strip_tac), (x1210 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), @multivariate_taylor_compiled.diff2_imp_diff_v2(), x1210)), t1211), t1212), t1213), t1214), t1215), @tactics.all_tac])
+  let t1209 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("diff2c_domain_alt#v1"), @multivariate_taylor_compiled.thm("diff2_domain")]))
+  let t1216 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))")), t1209), @tactics.strip_tac), (x1210 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), @multivariate_taylor_compiled.thm("diff2_imp_diff#v2"), x1210)), t1211), t1212), t1213), t1214), t1215), @tactics.all_tac])
   let t1208 = @tactics.subgoal_then(@term_syntax.parse_term("differentiable(o(lift, (f : (Cart[Real, N]) -> Real)), at((y : Cart[Real, N])))"), fn(x1205 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s1206 = @tactics.assume_tac(x1205)
     fn(x1207 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
@@ -2414,9 +2228,9 @@ fn step_45() -> Unit raise {
     }
   })
   let t1204 = @tactics.repeat_tac(@tactics.disch_tac)
-  let t1282 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.m_taylor_interval(), @multivariate_taylor_compiled.m_lin_approx(), @multivariate_taylor_compiled.second_bounded(), @class.eta_ax()])), t1204), t1208), t1216), t1217), t1218), t1251), t1252), t1253), t1261), t1262), @tactics.disch_tac), t1264), t1265), t1272), t1273), (x1276 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t1275, t1274, x1276)), t1277), t1278), (x1280 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t1279, @realarith.real_pow_2(), x1280)), t1281)
+  let t1282 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("m_taylor_interval"), @multivariate_taylor_compiled.thm("m_lin_approx"), @multivariate_taylor_compiled.thm("second_bounded"), @class.thm("ETA_AX")])), t1204), t1208), t1216), t1217), t1218), t1251), t1252), t1253), t1261), t1262), @tactics.disch_tac), t1264), t1265), t1272), t1273), (x1276 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t1275, t1274, x1276)), t1277), t1278), (x1280 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t1279, @realarith.thm("REAL_POW_2"), x1280)), t1281)
   let t1283 = (@term_syntax.parse_term("m_cell_domain((domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (w : Cart[Real, N])) → diff2c_domain(domain, (f : (Cart[Real, N]) -> Real)) → interval_arith(atn(f(y)), (bounds : (Real, Real))) → all_n(1, (d_bounds_list : List[(Real, Real)]), (i : Num) => (int : (Real, Real)) => interval_arith(inv(real_of_num(1) + f(y) * f(y)) * partial(i, f, y), int)) → (∀ x : Cart[Real, N], IN(x, interval([domain])) → all_n(1, (dd_bounds_list : List[List[(Real, Real)]]), (i : Num) => (list_i : List[(Real, Real)]) => all_n(1, list_i, (j : Num) => (int : (Real, Real)) => interval_arith(-real_of_num(2) * f(x) * pow(inv(real_of_num(1) + f(x) * f(x)), 2) * partial(j, f, x) * partial(i, f, x) + inv(real_of_num(1) + f(x) * f(x)) * partial2(j, i, f, x), int)))) → m_taylor_interval((x : Cart[Real, N]) => atn(f(x)), domain, y, w, bounds, d_bounds_list, dd_bounds_list)"), t1282)
-  let t1199 = @simp.pure_rewrite_rule(@list.List([@more_float.float1_eq(), @more_float.float2_eq(), @more_float.num2_eq()]))
+  let t1199 = @simp.pure_rewrite_rule(@list.List([@more_float.thm("float1_eq"), @more_float.thm("float2_eq"), @more_float.thm("num2_eq")]))
   thm_store.set("MK_M_TAYLOR_ATN'", (fn(x1202 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x1201 : @kernel.Thm) -> @kernel.Thm raise {
       (fn(x1200 : @kernel.Thm) -> @kernel.Thm raise {
@@ -2429,20 +2243,14 @@ fn step_45() -> Unit raise {
 }
 
 ///|
-/// `M_taylor_arith.MK_M_TAYLOR_ATN'`
-pub fn mk_m_taylor_atn_p() -> @kernel.Thm {
-  thm_store.get("MK_M_TAYLOR_ATN'")
-}
-
-///|
 /// MK_M_TAYLOR_COS'
 fn step_46() -> Unit raise {
   let t1364 = @simp.asm_simp_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("-(c : Real) * (p1 : Real) * (p2 : Real) + -(s : Real) * (p3 : Real) == -(c * p1 * p2 + s * p3)"))]))
-  let t1363 = @simp.asm_simp_tac(@list.List([@taylor_interval_compiled.second_derivative_cos_v1(), @taylor_interval_compiled.derivative_cos_v3()]))
-  let t1362 = @simp.rewrite_tac(@list.List([@class.eta_ax()]))
-  let t1359 = @equal.gsym(@trivia.o_thm())
+  let t1363 = @simp.asm_simp_tac(@list.List([@taylor_interval_compiled.thm("second_derivative_cos#v1"), @taylor_interval_compiled.thm("derivative_cos#v3")]))
+  let t1362 = @simp.rewrite_tac(@list.List([@class.thm("ETA_AX")]))
+  let t1359 = @equal.gsym(@trivia.thm("o_THM"))
   let t1360 = @list.List([@term_syntax.parse_term("cos((_any : Real))")])
-  let t1358 = @simp.rewrite_tac(@list.List([@taylor_interval_compiled.diff2_cos_v1()]))
+  let t1358 = @simp.rewrite_tac(@list.List([@taylor_interval_compiled.thm("diff2_cos#v1")]))
   let t1354 = @term_syntax.parse_term("cos")
   let t1357 = @tactics.disch_then(fn(x1356 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     (fn(x1351 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
@@ -2454,7 +2262,7 @@ fn step_46() -> Unit raise {
   })
   let t1350 = @simp.asm_rewrite_tac(@list.List([]))
   let t1348 = @term_syntax.parse_term("(f : (Cart[Real, N]) -> Real)")
-  let t1349 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(x : Cart[Real, N])"), t1348]), second_partial_uni_compose_p()))
+  let t1349 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(x : Cart[Real, N])"), t1348]), thm_store.get("second_partial_uni_compose'")))
   let t1347 = @simp.asm_rewrite_tac(@list.List([]))
   let t1342 = @term_syntax.parse_term("(x : Cart[Real, N])")
   let t1346 = @tactics.disch_then(fn(x1345 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
@@ -2467,10 +2275,10 @@ fn step_46() -> Unit raise {
       })(((x1343 : @kernel.Thm) => @bool.spec(t1342, x1343))(x1344))
     })(@bool.conjunct1(x1345))
   })
-  let t1338 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.diff2c_domain_alt_v1(), @multivariate_taylor_compiled.diff2_domain()]))
+  let t1338 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("diff2c_domain_alt#v1"), @multivariate_taylor_compiled.thm("diff2_domain")]))
   let t1337 = @tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))"))
-  let t1333 = @simp.asm_simp_tac(@list.List([@taylor_interval_compiled.derivative_cos_v3()]))
-  let t1332 = @simp.rewrite_tac(@list.List([@realanalysis.real_differentiable_at_cos()]))
+  let t1333 = @simp.asm_simp_tac(@list.List([@taylor_interval_compiled.thm("derivative_cos#v3")]))
+  let t1332 = @simp.rewrite_tac(@list.List([@realanalysis.thm("REAL_DIFFERENTIABLE_AT_COS")]))
   let t1328 = @term_syntax.parse_term("cos")
   let t1331 = @tactics.disch_then(fn(x1330 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     (fn(x1325 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
@@ -2482,33 +2290,33 @@ fn step_46() -> Unit raise {
   })
   let t1324 = @simp.asm_rewrite_tac(@list.List([]))
   let t1322 = @term_syntax.parse_term("(f : (Cart[Real, N]) -> Real)")
-  let t1323 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(y : Cart[Real, N])"), t1322]), partial_uni_compose_p()))
-  let t1321 = @simp.rewrite_tac(@list.List([@class.eta_ax()]))
-  let t1318 = @equal.gsym(@trivia.o_thm())
+  let t1323 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(y : Cart[Real, N])"), t1322]), thm_store.get("partial_uni_compose'")))
+  let t1321 = @simp.rewrite_tac(@list.List([@class.thm("ETA_AX")]))
+  let t1318 = @equal.gsym(@trivia.thm("o_THM"))
   let t1319 = @list.List([@term_syntax.parse_term("cos((_any : Real))")])
   let t1334 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x1320 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t1319, t1318, x1320), t1321), t1323), t1324), t1331), t1332), t1333)
-  let t1317 = @simp.rewrite_tac(@list.List([@realanalysis.real_differentiable_at_cos()]))
+  let t1317 = @simp.rewrite_tac(@list.List([@realanalysis.thm("REAL_DIFFERENTIABLE_AT_COS")]))
   let t1316 = @simp.asm_rewrite_tac(@list.List([]))
-  let t1314 = @simp.rewrite_tac(@list.List([@class.eta_ax()]))
-  let t1311 = @equal.gsym(@trivia.o_thm())
+  let t1314 = @simp.rewrite_tac(@list.List([@class.thm("ETA_AX")]))
+  let t1311 = @equal.gsym(@trivia.thm("o_THM"))
   let t1312 = @list.List([@term_syntax.parse_term("cos((_any : Real))")])
-  let t1335 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x1313 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t1312, t1311, x1313), t1314), (x1315 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@multivariate_taylor_compiled.diff_uni_compose_v3(), x1315)), t1316), t1317)
+  let t1335 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x1313 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t1312, t1311, x1313), t1314), (x1315 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@multivariate_taylor_compiled.thm("diff_uni_compose#v3"), x1315)), t1316), t1317)
   let t1310 = @simp.asm_rewrite_tac(@list.List([]))
   let t1309 = @tactics.first_x_assum(@tactics.match_mp_tac)
-  let t1307 = @simp.rewrite_tac(@list.List([@class.eta_ax()]))
-  let t1306 = @simp.once_rewrite_tac(@list.List([@equal.gsym(@trivia.o_thm())]))
+  let t1307 = @simp.rewrite_tac(@list.List([@class.thm("ETA_AX")]))
+  let t1306 = @simp.once_rewrite_tac(@list.List([@equal.gsym(@trivia.thm("o_THM"))]))
   let t1305 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t1304 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.diff2c_domain()]))
-  let t1336 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))")), t1304), t1305), t1306), t1307), (x1308 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@multivariate_taylor_compiled.diff2c_cos_compose_v3(), x1308)), t1309), t1310), t1335, t1334, @tactics.all_tac])
+  let t1304 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("diff2c_domain")]))
+  let t1336 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))")), t1304), t1305), t1306), t1307), (x1308 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@multivariate_taylor_compiled.thm("diff2c_cos_compose#v3"), x1308)), t1309), t1310), t1335, t1334, @tactics.all_tac])
   let t1303 = @simp.asm_rewrite_tac(@list.List([]))
   let t1302 = @tactics.repeat_tac(@tactics.strip_tac)
   let t1300 = @simp.asm_rewrite_tac(@list.List([]))
   let t1299 = @tactics.exists_tac(@term_syntax.parse_term("(w : Cart[Real, N])"))
-  let t1298 = @tactics.match_mp_tac(@multivariate_taylor_compiled.y_in_domain_v1())
+  let t1298 = @tactics.match_mp_tac(@multivariate_taylor_compiled.thm("y_in_domain#v1"))
   let t1297 = @tactics.first_x_assum(@tactics.match_mp_tac)
   let t1296 = @simp.rewrite_tac(@list.List([]))
-  let t1294 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.diff2c_domain_alt_v1(), @multivariate_taylor_compiled.diff2_domain()]))
-  let t1301 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))")), t1294), @tactics.strip_tac), (x1295 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), @multivariate_taylor_compiled.diff2_imp_diff_v2(), x1295)), t1296), t1297), t1298), t1299), t1300), @tactics.all_tac])
+  let t1294 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("diff2c_domain_alt#v1"), @multivariate_taylor_compiled.thm("diff2_domain")]))
+  let t1301 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))")), t1294), @tactics.strip_tac), (x1295 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), @multivariate_taylor_compiled.thm("diff2_imp_diff#v2"), x1295)), t1296), t1297), t1298), t1299), t1300), @tactics.all_tac])
   let t1293 = @tactics.subgoal_then(@term_syntax.parse_term("differentiable(o(lift, (f : (Cart[Real, N]) -> Real)), at((y : Cart[Real, N])))"), fn(x1290 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s1291 = @tactics.assume_tac(x1290)
     fn(x1292 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
@@ -2516,9 +2324,9 @@ fn step_46() -> Unit raise {
     }
   })
   let t1289 = @tactics.repeat_tac(@tactics.disch_tac)
-  let t1365 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.m_taylor_interval(), @multivariate_taylor_compiled.m_lin_approx(), @multivariate_taylor_compiled.second_bounded(), @class.eta_ax()])), t1289), t1293), t1301), t1302), t1303), t1336), t1337), t1338), t1346), t1347), @tactics.disch_tac), t1349), t1350), t1357), t1358), (x1361 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t1360, t1359, x1361)), t1362), t1363), t1364)
+  let t1365 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("m_taylor_interval"), @multivariate_taylor_compiled.thm("m_lin_approx"), @multivariate_taylor_compiled.thm("second_bounded"), @class.thm("ETA_AX")])), t1289), t1293), t1301), t1302), t1303), t1336), t1337), t1338), t1346), t1347), @tactics.disch_tac), t1349), t1350), t1357), t1358), (x1361 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t1360, t1359, x1361)), t1362), t1363), t1364)
   let t1366 = (@term_syntax.parse_term("m_cell_domain((domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (w : Cart[Real, N])) → diff2c_domain(domain, (f : (Cart[Real, N]) -> Real)) → interval_arith(cos(f(y)), (bounds : (Real, Real))) → all_n(1, (d_bounds_list : List[(Real, Real)]), (i : Num) => (int : (Real, Real)) => interval_arith(-sin(f(y)) * partial(i, f, y), int)) → (∀ x : Cart[Real, N], IN(x, interval([domain])) → all_n(1, (dd_bounds_list : List[List[(Real, Real)]]), (i : Num) => (list_i : List[(Real, Real)]) => all_n(1, list_i, (j : Num) => (int : (Real, Real)) => interval_arith(-(cos(f(x)) * partial(j, f, x) * partial(i, f, x) + sin(f(x)) * partial2(j, i, f, x)), int)))) → m_taylor_interval((x : Cart[Real, N]) => cos(f(x)), domain, y, w, bounds, d_bounds_list, dd_bounds_list)"), t1365)
-  let t1284 = @simp.pure_rewrite_rule(@list.List([@more_float.float1_eq(), @more_float.float2_eq(), @more_float.num2_eq()]))
+  let t1284 = @simp.pure_rewrite_rule(@list.List([@more_float.thm("float1_eq"), @more_float.thm("float2_eq"), @more_float.thm("num2_eq")]))
   thm_store.set("MK_M_TAYLOR_COS'", (fn(x1287 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x1286 : @kernel.Thm) -> @kernel.Thm raise {
       (fn(x1285 : @kernel.Thm) -> @kernel.Thm raise {
@@ -2531,19 +2339,13 @@ fn step_46() -> Unit raise {
 }
 
 ///|
-/// `M_taylor_arith.MK_M_TAYLOR_COS'`
-pub fn mk_m_taylor_cos_p() -> @kernel.Thm {
-  thm_store.get("MK_M_TAYLOR_COS'")
-}
-
-///|
 /// MK_M_TAYLOR_SIN'
 fn step_47() -> Unit raise {
-  let t1446 = @simp.asm_simp_tac(@list.List([@taylor_interval_compiled.second_derivative_sin_v1(), @taylor_interval_compiled.derivative_sin_v3()]))
-  let t1445 = @simp.rewrite_tac(@list.List([@class.eta_ax()]))
-  let t1442 = @equal.gsym(@trivia.o_thm())
+  let t1446 = @simp.asm_simp_tac(@list.List([@taylor_interval_compiled.thm("second_derivative_sin#v1"), @taylor_interval_compiled.thm("derivative_sin#v3")]))
+  let t1445 = @simp.rewrite_tac(@list.List([@class.thm("ETA_AX")]))
+  let t1442 = @equal.gsym(@trivia.thm("o_THM"))
   let t1443 = @list.List([@term_syntax.parse_term("sin((_any : Real))")])
-  let t1441 = @simp.rewrite_tac(@list.List([@taylor_interval_compiled.diff2_sin_v1()]))
+  let t1441 = @simp.rewrite_tac(@list.List([@taylor_interval_compiled.thm("diff2_sin#v1")]))
   let t1437 = @term_syntax.parse_term("sin")
   let t1440 = @tactics.disch_then(fn(x1439 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     (fn(x1434 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
@@ -2555,7 +2357,7 @@ fn step_47() -> Unit raise {
   })
   let t1433 = @simp.asm_rewrite_tac(@list.List([]))
   let t1431 = @term_syntax.parse_term("(f : (Cart[Real, N]) -> Real)")
-  let t1432 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(x : Cart[Real, N])"), t1431]), second_partial_uni_compose_p()))
+  let t1432 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(x : Cart[Real, N])"), t1431]), thm_store.get("second_partial_uni_compose'")))
   let t1430 = @simp.asm_rewrite_tac(@list.List([]))
   let t1425 = @term_syntax.parse_term("(x : Cart[Real, N])")
   let t1429 = @tactics.disch_then(fn(x1428 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
@@ -2568,10 +2370,10 @@ fn step_47() -> Unit raise {
       })(((x1426 : @kernel.Thm) => @bool.spec(t1425, x1426))(x1427))
     })(@bool.conjunct1(x1428))
   })
-  let t1421 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.diff2c_domain_alt_v1(), @multivariate_taylor_compiled.diff2_domain()]))
+  let t1421 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("diff2c_domain_alt#v1"), @multivariate_taylor_compiled.thm("diff2_domain")]))
   let t1420 = @tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))"))
-  let t1416 = @simp.asm_simp_tac(@list.List([@taylor_interval_compiled.derivative_sin_v3()]))
-  let t1415 = @simp.rewrite_tac(@list.List([@realanalysis.real_differentiable_at_sin()]))
+  let t1416 = @simp.asm_simp_tac(@list.List([@taylor_interval_compiled.thm("derivative_sin#v3")]))
+  let t1415 = @simp.rewrite_tac(@list.List([@realanalysis.thm("REAL_DIFFERENTIABLE_AT_SIN")]))
   let t1411 = @term_syntax.parse_term("sin")
   let t1414 = @tactics.disch_then(fn(x1413 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     (fn(x1408 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
@@ -2583,33 +2385,33 @@ fn step_47() -> Unit raise {
   })
   let t1407 = @simp.asm_rewrite_tac(@list.List([]))
   let t1405 = @term_syntax.parse_term("(f : (Cart[Real, N]) -> Real)")
-  let t1406 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(y : Cart[Real, N])"), t1405]), partial_uni_compose_p()))
-  let t1404 = @simp.rewrite_tac(@list.List([@class.eta_ax()]))
-  let t1401 = @equal.gsym(@trivia.o_thm())
+  let t1406 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(y : Cart[Real, N])"), t1405]), thm_store.get("partial_uni_compose'")))
+  let t1404 = @simp.rewrite_tac(@list.List([@class.thm("ETA_AX")]))
+  let t1401 = @equal.gsym(@trivia.thm("o_THM"))
   let t1402 = @list.List([@term_syntax.parse_term("sin((_any : Real))")])
   let t1417 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x1403 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t1402, t1401, x1403), t1404), t1406), t1407), t1414), t1415), t1416)
-  let t1400 = @simp.rewrite_tac(@list.List([@realanalysis.real_differentiable_at_sin()]))
+  let t1400 = @simp.rewrite_tac(@list.List([@realanalysis.thm("REAL_DIFFERENTIABLE_AT_SIN")]))
   let t1399 = @simp.asm_rewrite_tac(@list.List([]))
-  let t1397 = @simp.rewrite_tac(@list.List([@class.eta_ax()]))
-  let t1394 = @equal.gsym(@trivia.o_thm())
+  let t1397 = @simp.rewrite_tac(@list.List([@class.thm("ETA_AX")]))
+  let t1394 = @equal.gsym(@trivia.thm("o_THM"))
   let t1395 = @list.List([@term_syntax.parse_term("sin((_any : Real))")])
-  let t1418 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x1396 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t1395, t1394, x1396), t1397), (x1398 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@multivariate_taylor_compiled.diff_uni_compose_v3(), x1398)), t1399), t1400)
+  let t1418 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x1396 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t1395, t1394, x1396), t1397), (x1398 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@multivariate_taylor_compiled.thm("diff_uni_compose#v3"), x1398)), t1399), t1400)
   let t1393 = @simp.asm_rewrite_tac(@list.List([]))
   let t1392 = @tactics.first_x_assum(@tactics.match_mp_tac)
-  let t1390 = @simp.rewrite_tac(@list.List([@class.eta_ax()]))
-  let t1389 = @simp.once_rewrite_tac(@list.List([@equal.gsym(@trivia.o_thm())]))
+  let t1390 = @simp.rewrite_tac(@list.List([@class.thm("ETA_AX")]))
+  let t1389 = @simp.once_rewrite_tac(@list.List([@equal.gsym(@trivia.thm("o_THM"))]))
   let t1388 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t1387 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.diff2c_domain()]))
-  let t1419 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))")), t1387), t1388), t1389), t1390), (x1391 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@multivariate_taylor_compiled.diff2c_sin_compose_v3(), x1391)), t1392), t1393), t1418, t1417, @tactics.all_tac])
+  let t1387 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("diff2c_domain")]))
+  let t1419 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))")), t1387), t1388), t1389), t1390), (x1391 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@multivariate_taylor_compiled.thm("diff2c_sin_compose#v3"), x1391)), t1392), t1393), t1418, t1417, @tactics.all_tac])
   let t1386 = @simp.asm_rewrite_tac(@list.List([]))
   let t1385 = @tactics.repeat_tac(@tactics.strip_tac)
   let t1383 = @simp.asm_rewrite_tac(@list.List([]))
   let t1382 = @tactics.exists_tac(@term_syntax.parse_term("(w : Cart[Real, N])"))
-  let t1381 = @tactics.match_mp_tac(@multivariate_taylor_compiled.y_in_domain_v1())
+  let t1381 = @tactics.match_mp_tac(@multivariate_taylor_compiled.thm("y_in_domain#v1"))
   let t1380 = @tactics.first_x_assum(@tactics.match_mp_tac)
   let t1379 = @simp.rewrite_tac(@list.List([]))
-  let t1377 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.diff2c_domain_alt_v1(), @multivariate_taylor_compiled.diff2_domain()]))
-  let t1384 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))")), t1377), @tactics.strip_tac), (x1378 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), @multivariate_taylor_compiled.diff2_imp_diff_v2(), x1378)), t1379), t1380), t1381), t1382), t1383), @tactics.all_tac])
+  let t1377 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("diff2c_domain_alt#v1"), @multivariate_taylor_compiled.thm("diff2_domain")]))
+  let t1384 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))")), t1377), @tactics.strip_tac), (x1378 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), @multivariate_taylor_compiled.thm("diff2_imp_diff#v2"), x1378)), t1379), t1380), t1381), t1382), t1383), @tactics.all_tac])
   let t1376 = @tactics.subgoal_then(@term_syntax.parse_term("differentiable(o(lift, (f : (Cart[Real, N]) -> Real)), at((y : Cart[Real, N])))"), fn(x1373 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s1374 = @tactics.assume_tac(x1373)
     fn(x1375 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
@@ -2617,9 +2419,9 @@ fn step_47() -> Unit raise {
     }
   })
   let t1372 = @tactics.repeat_tac(@tactics.disch_tac)
-  let t1447 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.m_taylor_interval(), @multivariate_taylor_compiled.m_lin_approx(), @multivariate_taylor_compiled.second_bounded(), @class.eta_ax()])), t1372), t1376), t1384), t1385), t1386), t1419), t1420), t1421), t1429), t1430), @tactics.disch_tac), t1432), t1433), t1440), t1441), (x1444 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t1443, t1442, x1444)), t1445), t1446)
+  let t1447 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("m_taylor_interval"), @multivariate_taylor_compiled.thm("m_lin_approx"), @multivariate_taylor_compiled.thm("second_bounded"), @class.thm("ETA_AX")])), t1372), t1376), t1384), t1385), t1386), t1419), t1420), t1421), t1429), t1430), @tactics.disch_tac), t1432), t1433), t1440), t1441), (x1444 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t1443, t1442, x1444)), t1445), t1446)
   let t1448 = (@term_syntax.parse_term("m_cell_domain((domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (w : Cart[Real, N])) → diff2c_domain(domain, (f : (Cart[Real, N]) -> Real)) → interval_arith(sin(f(y)), (bounds : (Real, Real))) → all_n(1, (d_bounds_list : List[(Real, Real)]), (i : Num) => (int : (Real, Real)) => interval_arith(cos(f(y)) * partial(i, f, y), int)) → (∀ x : Cart[Real, N], IN(x, interval([domain])) → all_n(1, (dd_bounds_list : List[List[(Real, Real)]]), (i : Num) => (list_i : List[(Real, Real)]) => all_n(1, list_i, (j : Num) => (int : (Real, Real)) => interval_arith(-sin(f(x)) * partial(j, f, x) * partial(i, f, x) + cos(f(x)) * partial2(j, i, f, x), int)))) → m_taylor_interval((x : Cart[Real, N]) => sin(f(x)), domain, y, w, bounds, d_bounds_list, dd_bounds_list)"), t1447)
-  let t1367 = @simp.pure_rewrite_rule(@list.List([@more_float.float1_eq(), @more_float.float2_eq(), @more_float.num2_eq()]))
+  let t1367 = @simp.pure_rewrite_rule(@list.List([@more_float.thm("float1_eq"), @more_float.thm("float2_eq"), @more_float.thm("num2_eq")]))
   thm_store.set("MK_M_TAYLOR_SIN'", (fn(x1370 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x1369 : @kernel.Thm) -> @kernel.Thm raise {
       (fn(x1368 : @kernel.Thm) -> @kernel.Thm raise {
@@ -2629,12 +2431,6 @@ fn step_47() -> Unit raise {
   })((fn(x1371 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x1371.0, x1371.1)
   })(t1448)))
-}
-
-///|
-/// `M_taylor_arith.MK_M_TAYLOR_SIN'`
-pub fn mk_m_taylor_sin_p() -> @kernel.Thm {
-  thm_store.get("MK_M_TAYLOR_SIN'")
 }
 
 ///|
@@ -2653,26 +2449,20 @@ fn step_48() -> Unit raise {
         s1453(x1454)
       }
     })(x1455))
-  }, @list.List([@equal.gsym(@more_float.float1_eq())]))(t1456))
-}
-
-///|
-/// `M_taylor_arith.iabs_lemma`
-pub fn iabs_lemma() -> @kernel.Thm {
-  thm_store.get("iabs_lemma")
+  }, @list.List([@equal.gsym(@more_float.thm("float1_eq"))]))(t1456))
 }
 
 ///|
 /// MK_M_TAYLOR_ACS'
 fn step_49() -> Unit raise {
-  let t1561 = @simp.asm_simp_tac(@list.List([@equal.gsym(@calc_int.real_mul_lneg())]))
-  let t1560 = @simp.asm_simp_tac(@list.List([@taylor_interval_compiled.second_derivative_acs_v1(), @taylor_interval_compiled.derivative_acs_v3(), @calc_int.real_mul_lneg(), @equal.gsym(@realax.real_sub())]))
-  let t1559 = @simp.rewrite_tac(@list.List([@class.eta_ax()]))
-  let t1556 = @equal.gsym(@trivia.o_thm())
+  let t1561 = @simp.asm_simp_tac(@list.List([@equal.gsym(@calc_int.thm("REAL_MUL_LNEG"))]))
+  let t1560 = @simp.asm_simp_tac(@list.List([@taylor_interval_compiled.thm("second_derivative_acs#v1"), @taylor_interval_compiled.thm("derivative_acs#v3"), @calc_int.thm("REAL_MUL_LNEG"), @equal.gsym(@realax.thm("real_sub"))]))
+  let t1559 = @simp.rewrite_tac(@list.List([@class.thm("ETA_AX")]))
+  let t1556 = @equal.gsym(@trivia.thm("o_THM"))
   let t1557 = @list.List([@term_syntax.parse_term("acs((_any : Real))")])
   let t1554 = @simp.asm_rewrite_tac(@list.List([]))
   let t1553 = @tactics.first_x_assum(@tactics.match_mp_tac)
-  let t1555 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@taylor_interval_compiled.diff2_acs_v1()), t1553), t1554), @tactics.all_tac])
+  let t1555 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@taylor_interval_compiled.thm("diff2_acs#v1")), t1553), t1554), @tactics.all_tac])
   let t1549 = @term_syntax.parse_term("acs")
   let t1552 = @tactics.disch_then(fn(x1551 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     (fn(x1546 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
@@ -2684,7 +2474,7 @@ fn step_49() -> Unit raise {
   })
   let t1545 = @simp.asm_rewrite_tac(@list.List([]))
   let t1543 = @term_syntax.parse_term("(f : (Cart[Real, N]) -> Real)")
-  let t1544 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(x : Cart[Real, N])"), t1543]), second_partial_uni_compose_p()))
+  let t1544 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(x : Cart[Real, N])"), t1543]), thm_store.get("second_partial_uni_compose'")))
   let t1542 = @simp.asm_rewrite_tac(@list.List([]))
   let t1537 = @term_syntax.parse_term("(x : Cart[Real, N])")
   let t1541 = @tactics.disch_then(fn(x1540 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
@@ -2697,11 +2487,11 @@ fn step_49() -> Unit raise {
       })(((x1538 : @kernel.Thm) => @bool.spec(t1537, x1538))(x1539))
     })(@bool.conjunct1(x1540))
   })
-  let t1533 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.diff2c_domain_alt_v1(), @multivariate_taylor_compiled.diff2_domain()]))
+  let t1533 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("diff2c_domain_alt#v1"), @multivariate_taylor_compiled.thm("diff2_domain")]))
   let t1532 = @tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))"))
-  let t1528 = @simp.asm_simp_tac(@list.List([@taylor_interval_compiled.derivative_acs_v3()]))
+  let t1528 = @simp.asm_simp_tac(@list.List([@taylor_interval_compiled.thm("derivative_acs#v3")]))
   let t1526 = @simp.asm_rewrite_tac(@list.List([]))
-  let t1527 = @list.List([@tactics.then_tac(@tactics.match_mp_tac(@realanalysis.real_differentiable_at_acs()), t1526), @tactics.all_tac])
+  let t1527 = @list.List([@tactics.then_tac(@tactics.match_mp_tac(@realanalysis.thm("REAL_DIFFERENTIABLE_AT_ACS")), t1526), @tactics.all_tac])
   let t1522 = @term_syntax.parse_term("acs")
   let t1525 = @tactics.disch_then(fn(x1524 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     (fn(x1519 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
@@ -2713,30 +2503,30 @@ fn step_49() -> Unit raise {
   })
   let t1518 = @simp.asm_rewrite_tac(@list.List([]))
   let t1516 = @term_syntax.parse_term("(f : (Cart[Real, N]) -> Real)")
-  let t1517 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(y : Cart[Real, N])"), t1516]), partial_uni_compose_p()))
-  let t1515 = @simp.rewrite_tac(@list.List([@class.eta_ax()]))
-  let t1512 = @equal.gsym(@trivia.o_thm())
+  let t1517 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(y : Cart[Real, N])"), t1516]), thm_store.get("partial_uni_compose'")))
+  let t1515 = @simp.rewrite_tac(@list.List([@class.thm("ETA_AX")]))
+  let t1512 = @equal.gsym(@trivia.thm("o_THM"))
   let t1513 = @list.List([@term_syntax.parse_term("acs((_any : Real))")])
   let t1529 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x1514 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t1513, t1512, x1514), t1515), t1517), t1518), t1525), @tactics.ants_tac), t1527), t1528)
   let t1511 = @simp.asm_rewrite_tac(@list.List([]))
-  let t1510 = @tactics.match_mp_tac(@realanalysis.real_differentiable_at_acs())
+  let t1510 = @tactics.match_mp_tac(@realanalysis.thm("REAL_DIFFERENTIABLE_AT_ACS"))
   let t1509 = @simp.asm_rewrite_tac(@list.List([]))
-  let t1507 = @simp.rewrite_tac(@list.List([@class.eta_ax()]))
-  let t1504 = @equal.gsym(@trivia.o_thm())
+  let t1507 = @simp.rewrite_tac(@list.List([@class.thm("ETA_AX")]))
+  let t1504 = @equal.gsym(@trivia.thm("o_THM"))
   let t1505 = @list.List([@term_syntax.parse_term("acs((_any : Real))")])
-  let t1530 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x1506 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t1505, t1504, x1506), t1507), (x1508 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@multivariate_taylor_compiled.diff_uni_compose_v3(), x1508)), t1509), t1510), t1511)
+  let t1530 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x1506 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t1505, t1504, x1506), t1507), (x1508 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@multivariate_taylor_compiled.thm("diff_uni_compose#v3"), x1508)), t1509), t1510), t1511)
   let t1503 = @simp.asm_rewrite_tac(@list.List([]))
   let t1502 = @tactics.first_x_assum(@tactics.match_mp_tac)
-  let t1500 = @simp.rewrite_tac(@list.List([@class.eta_ax()]))
-  let t1499 = @simp.once_rewrite_tac(@list.List([@equal.gsym(@trivia.o_thm())]))
+  let t1500 = @simp.rewrite_tac(@list.List([@class.thm("ETA_AX")]))
+  let t1499 = @simp.once_rewrite_tac(@list.List([@equal.gsym(@trivia.thm("o_THM"))]))
   let t1498 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t1497 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.diff2c_domain()]))
-  let t1531 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))")), t1497), t1498), t1499), t1500), (x1501 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@multivariate_taylor_compiled.diff2c_acs_compose_v3(), x1501)), @tactics.conj_tac), t1502), t1503), t1530, t1529, @tactics.all_tac])
+  let t1497 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("diff2c_domain")]))
+  let t1531 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))")), t1497), t1498), t1499), t1500), (x1501 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@multivariate_taylor_compiled.thm("diff2c_acs_compose#v3"), x1501)), @tactics.conj_tac), t1502), t1503), t1530, t1529, @tactics.all_tac])
   let t1496 = @simp.asm_rewrite_tac(@list.List([]))
   let t1495 = @tactics.repeat_tac(@tactics.strip_tac)
   let t1493 = @simp.asm_rewrite_tac(@list.List([]))
   let t1492 = @tactics.exists_tac(@term_syntax.parse_term("(w : Cart[Real, N])"))
-  let t1491 = @tactics.match_mp_tac(@multivariate_taylor_compiled.y_in_domain_v1())
+  let t1491 = @tactics.match_mp_tac(@multivariate_taylor_compiled.thm("y_in_domain#v1"))
   let t1494 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.first_x_assum(@tactics.match_mp_tac), t1491), t1492), t1493), @tactics.all_tac])
   let t1490 = @tactics.subgoal_then(@term_syntax.parse_term("abs((f : (Cart[Real, N]) -> Real)((y : Cart[Real, N]))) < real_of_num(1)"), fn(x1487 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s1488 = @tactics.assume_tac(x1487)
@@ -2748,7 +2538,7 @@ fn step_49() -> Unit raise {
   let t1484 = @tactics.first_x_assum(@tactics.match_mp_tac)
   let t1483 = @simp.asm_rewrite_tac(@list.List([]))
   let t1482 = @tactics.exists_tac(@term_syntax.parse_term("(f_bounds : (Real, Real))"))
-  let t1486 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.disch_tac), (x1481 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@taylor_interval_compiled.interval_arith_abs_v1(), x1481)), t1482), t1483), t1484), t1485), @tactics.all_tac])
+  let t1486 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.disch_tac), (x1481 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@taylor_interval_compiled.thm("interval_arith_abs#v1"), x1481)), t1482), t1483), t1484), t1485), @tactics.all_tac])
   let t1480 = @tactics.subgoal_then(@term_syntax.parse_term("∀ x : Cart[Real, N], IN(x, interval([(domain : (Cart[Real, N], Cart[Real, N]))])) → abs((f : (Cart[Real, N]) -> Real)(x)) < real_of_num(1)"), fn(x1477 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s1478 = @tactics.assume_tac(x1477)
     fn(x1479 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
@@ -2757,11 +2547,11 @@ fn step_49() -> Unit raise {
   })
   let t1475 = @simp.asm_rewrite_tac(@list.List([]))
   let t1474 = @tactics.exists_tac(@term_syntax.parse_term("(w : Cart[Real, N])"))
-  let t1473 = @tactics.match_mp_tac(@multivariate_taylor_compiled.y_in_domain_v1())
+  let t1473 = @tactics.match_mp_tac(@multivariate_taylor_compiled.thm("y_in_domain#v1"))
   let t1472 = @tactics.first_x_assum(@tactics.match_mp_tac)
   let t1471 = @simp.rewrite_tac(@list.List([]))
-  let t1469 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.diff2c_domain_alt_v1(), @multivariate_taylor_compiled.diff2_domain()]))
-  let t1476 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))")), t1469), @tactics.strip_tac), (x1470 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), @multivariate_taylor_compiled.diff2_imp_diff_v2(), x1470)), t1471), t1472), t1473), t1474), t1475), @tactics.all_tac])
+  let t1469 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("diff2c_domain_alt#v1"), @multivariate_taylor_compiled.thm("diff2_domain")]))
+  let t1476 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))")), t1469), @tactics.strip_tac), (x1470 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), @multivariate_taylor_compiled.thm("diff2_imp_diff#v2"), x1470)), t1471), t1472), t1473), t1474), t1475), @tactics.all_tac])
   let t1468 = @tactics.subgoal_then(@term_syntax.parse_term("differentiable(o(lift, (f : (Cart[Real, N]) -> Real)), at((y : Cart[Real, N])))"), fn(x1465 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s1466 = @tactics.assume_tac(x1465)
     fn(x1467 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
@@ -2769,10 +2559,10 @@ fn step_49() -> Unit raise {
     }
   })
   let t1464 = @tactics.repeat_tac(@tactics.disch_tac)
-  let t1562 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.m_taylor_interval(), @multivariate_taylor_compiled.m_lin_approx(), @multivariate_taylor_compiled.second_bounded(), @class.eta_ax()])), t1464), t1468), t1476), t1480), t1486), t1490), t1494), t1495), t1496), t1531), t1532), t1533), t1541), t1542), @tactics.disch_tac), t1544), t1545), t1552), @tactics.ants_tac), t1555), (x1558 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t1557, t1556, x1558)), t1559), t1560), t1561)
+  let t1562 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("m_taylor_interval"), @multivariate_taylor_compiled.thm("m_lin_approx"), @multivariate_taylor_compiled.thm("second_bounded"), @class.thm("ETA_AX")])), t1464), t1468), t1476), t1480), t1486), t1490), t1494), t1495), t1496), t1531), t1532), t1533), t1541), t1542), @tactics.disch_tac), t1544), t1545), t1552), @tactics.ants_tac), t1555), (x1558 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t1557, t1556, x1558)), t1559), t1560), t1561)
   let t1563 = (@term_syntax.parse_term("m_cell_domain((domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (w : Cart[Real, N])) → (∀ x : Cart[Real, N], IN(x, interval([domain])) → interval_arith((f : (Cart[Real, N]) -> Real)(x), (f_bounds : (Real, Real)))) → iabs(f_bounds) < real_of_num(1) → diff2c_domain(domain, f) → interval_arith(acs(f(y)), (bounds : (Real, Real))) → all_n(1, (d_bounds_list : List[(Real, Real)]), (i : Num) => (int : (Real, Real)) => interval_arith(-inv(sqrt(real_of_num(1) - f(y) * f(y))) * partial(i, f, y), int)) → (∀ x : Cart[Real, N], IN(x, interval([domain])) → all_n(1, (dd_bounds_list : List[List[(Real, Real)]]), (i : Num) => (list_i : List[(Real, Real)]) => all_n(1, list_i, (j : Num) => (int : (Real, Real)) => interval_arith(-(f(x) / sqrt(pow(real_of_num(1) - f(x) * f(x), 3))) * partial(j, f, x) * partial(i, f, x) - inv(sqrt(real_of_num(1) - f(x) * f(x))) * partial2(j, i, f, x), int)))) → m_taylor_interval((x : Cart[Real, N]) => acs(f(x)), domain, y, w, bounds, d_bounds_list, dd_bounds_list)"), t1562)
-  let t1459 = @simp.pure_rewrite_rule(@list.List([@more_float.float1_eq(), @more_float.num3_eq()]))
-  let t1457 = @simp.pure_once_rewrite_rule(@list.List([iabs_lemma()]))
+  let t1459 = @simp.pure_rewrite_rule(@list.List([@more_float.thm("float1_eq"), @more_float.thm("num3_eq")]))
+  let t1457 = @simp.pure_once_rewrite_rule(@list.List([thm_store.get("iabs_lemma")]))
   thm_store.set("MK_M_TAYLOR_ACS'", (fn(x1462 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x1461 : @kernel.Thm) -> @kernel.Thm raise {
       (fn(x1460 : @kernel.Thm) -> @kernel.Thm raise {
@@ -2787,21 +2577,15 @@ fn step_49() -> Unit raise {
 }
 
 ///|
-/// `M_taylor_arith.MK_M_TAYLOR_ACS'`
-pub fn mk_m_taylor_acs_p() -> @kernel.Thm {
-  thm_store.get("MK_M_TAYLOR_ACS'")
-}
-
-///|
 /// MK_M_TAYLOR_ASN'
 fn step_50() -> Unit raise {
-  let t1667 = @simp.asm_simp_tac(@list.List([@taylor_interval_compiled.second_derivative_asn_v1(), @taylor_interval_compiled.derivative_asn_v3()]))
-  let t1666 = @simp.rewrite_tac(@list.List([@class.eta_ax()]))
-  let t1663 = @equal.gsym(@trivia.o_thm())
+  let t1667 = @simp.asm_simp_tac(@list.List([@taylor_interval_compiled.thm("second_derivative_asn#v1"), @taylor_interval_compiled.thm("derivative_asn#v3")]))
+  let t1666 = @simp.rewrite_tac(@list.List([@class.thm("ETA_AX")]))
+  let t1663 = @equal.gsym(@trivia.thm("o_THM"))
   let t1664 = @list.List([@term_syntax.parse_term("asn((_any : Real))")])
   let t1661 = @simp.asm_rewrite_tac(@list.List([]))
   let t1660 = @tactics.first_x_assum(@tactics.match_mp_tac)
-  let t1662 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@taylor_interval_compiled.diff2_asn_v1()), t1660), t1661), @tactics.all_tac])
+  let t1662 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@taylor_interval_compiled.thm("diff2_asn#v1")), t1660), t1661), @tactics.all_tac])
   let t1656 = @term_syntax.parse_term("asn")
   let t1659 = @tactics.disch_then(fn(x1658 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     (fn(x1653 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
@@ -2813,7 +2597,7 @@ fn step_50() -> Unit raise {
   })
   let t1652 = @simp.asm_rewrite_tac(@list.List([]))
   let t1650 = @term_syntax.parse_term("(f : (Cart[Real, N]) -> Real)")
-  let t1651 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(x : Cart[Real, N])"), t1650]), second_partial_uni_compose_p()))
+  let t1651 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(x : Cart[Real, N])"), t1650]), thm_store.get("second_partial_uni_compose'")))
   let t1649 = @simp.asm_rewrite_tac(@list.List([]))
   let t1644 = @term_syntax.parse_term("(x : Cart[Real, N])")
   let t1648 = @tactics.disch_then(fn(x1647 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
@@ -2826,11 +2610,11 @@ fn step_50() -> Unit raise {
       })(((x1645 : @kernel.Thm) => @bool.spec(t1644, x1645))(x1646))
     })(@bool.conjunct1(x1647))
   })
-  let t1640 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.diff2c_domain_alt_v1(), @multivariate_taylor_compiled.diff2_domain()]))
+  let t1640 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("diff2c_domain_alt#v1"), @multivariate_taylor_compiled.thm("diff2_domain")]))
   let t1639 = @tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))"))
-  let t1635 = @simp.asm_simp_tac(@list.List([@taylor_interval_compiled.derivative_asn_v3()]))
+  let t1635 = @simp.asm_simp_tac(@list.List([@taylor_interval_compiled.thm("derivative_asn#v3")]))
   let t1633 = @simp.asm_rewrite_tac(@list.List([]))
-  let t1634 = @list.List([@tactics.then_tac(@tactics.match_mp_tac(@realanalysis.real_differentiable_at_asn()), t1633), @tactics.all_tac])
+  let t1634 = @list.List([@tactics.then_tac(@tactics.match_mp_tac(@realanalysis.thm("REAL_DIFFERENTIABLE_AT_ASN")), t1633), @tactics.all_tac])
   let t1629 = @term_syntax.parse_term("asn")
   let t1632 = @tactics.disch_then(fn(x1631 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     (fn(x1626 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
@@ -2842,30 +2626,30 @@ fn step_50() -> Unit raise {
   })
   let t1625 = @simp.asm_rewrite_tac(@list.List([]))
   let t1623 = @term_syntax.parse_term("(f : (Cart[Real, N]) -> Real)")
-  let t1624 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(y : Cart[Real, N])"), t1623]), partial_uni_compose_p()))
-  let t1622 = @simp.rewrite_tac(@list.List([@class.eta_ax()]))
-  let t1619 = @equal.gsym(@trivia.o_thm())
+  let t1624 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(y : Cart[Real, N])"), t1623]), thm_store.get("partial_uni_compose'")))
+  let t1622 = @simp.rewrite_tac(@list.List([@class.thm("ETA_AX")]))
+  let t1619 = @equal.gsym(@trivia.thm("o_THM"))
   let t1620 = @list.List([@term_syntax.parse_term("asn((_any : Real))")])
   let t1636 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x1621 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t1620, t1619, x1621), t1622), t1624), t1625), t1632), @tactics.ants_tac), t1634), t1635)
   let t1618 = @simp.asm_rewrite_tac(@list.List([]))
-  let t1617 = @tactics.match_mp_tac(@realanalysis.real_differentiable_at_asn())
+  let t1617 = @tactics.match_mp_tac(@realanalysis.thm("REAL_DIFFERENTIABLE_AT_ASN"))
   let t1616 = @simp.asm_rewrite_tac(@list.List([]))
-  let t1614 = @simp.rewrite_tac(@list.List([@class.eta_ax()]))
-  let t1611 = @equal.gsym(@trivia.o_thm())
+  let t1614 = @simp.rewrite_tac(@list.List([@class.thm("ETA_AX")]))
+  let t1611 = @equal.gsym(@trivia.thm("o_THM"))
   let t1612 = @list.List([@term_syntax.parse_term("asn((_any : Real))")])
-  let t1637 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x1613 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t1612, t1611, x1613), t1614), (x1615 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@multivariate_taylor_compiled.diff_uni_compose_v3(), x1615)), t1616), t1617), t1618)
+  let t1637 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x1613 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t1612, t1611, x1613), t1614), (x1615 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@multivariate_taylor_compiled.thm("diff_uni_compose#v3"), x1615)), t1616), t1617), t1618)
   let t1610 = @simp.asm_rewrite_tac(@list.List([]))
   let t1609 = @tactics.first_x_assum(@tactics.match_mp_tac)
-  let t1607 = @simp.rewrite_tac(@list.List([@class.eta_ax()]))
-  let t1606 = @simp.once_rewrite_tac(@list.List([@equal.gsym(@trivia.o_thm())]))
+  let t1607 = @simp.rewrite_tac(@list.List([@class.thm("ETA_AX")]))
+  let t1606 = @simp.once_rewrite_tac(@list.List([@equal.gsym(@trivia.thm("o_THM"))]))
   let t1605 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t1604 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.diff2c_domain()]))
-  let t1638 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))")), t1604), t1605), t1606), t1607), (x1608 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@multivariate_taylor_compiled.diff2c_asn_compose_v3(), x1608)), @tactics.conj_tac), t1609), t1610), t1637, t1636, @tactics.all_tac])
+  let t1604 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("diff2c_domain")]))
+  let t1638 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))")), t1604), t1605), t1606), t1607), (x1608 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@multivariate_taylor_compiled.thm("diff2c_asn_compose#v3"), x1608)), @tactics.conj_tac), t1609), t1610), t1637, t1636, @tactics.all_tac])
   let t1603 = @simp.asm_rewrite_tac(@list.List([]))
   let t1602 = @tactics.repeat_tac(@tactics.strip_tac)
   let t1600 = @simp.asm_rewrite_tac(@list.List([]))
   let t1599 = @tactics.exists_tac(@term_syntax.parse_term("(w : Cart[Real, N])"))
-  let t1598 = @tactics.match_mp_tac(@multivariate_taylor_compiled.y_in_domain_v1())
+  let t1598 = @tactics.match_mp_tac(@multivariate_taylor_compiled.thm("y_in_domain#v1"))
   let t1601 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.first_x_assum(@tactics.match_mp_tac), t1598), t1599), t1600), @tactics.all_tac])
   let t1597 = @tactics.subgoal_then(@term_syntax.parse_term("abs((f : (Cart[Real, N]) -> Real)((y : Cart[Real, N]))) < real_of_num(1)"), fn(x1594 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s1595 = @tactics.assume_tac(x1594)
@@ -2877,7 +2661,7 @@ fn step_50() -> Unit raise {
   let t1591 = @tactics.first_x_assum(@tactics.match_mp_tac)
   let t1590 = @simp.asm_rewrite_tac(@list.List([]))
   let t1589 = @tactics.exists_tac(@term_syntax.parse_term("(f_bounds : (Real, Real))"))
-  let t1593 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.disch_tac), (x1588 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@taylor_interval_compiled.interval_arith_abs_v1(), x1588)), t1589), t1590), t1591), t1592), @tactics.all_tac])
+  let t1593 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.disch_tac), (x1588 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@taylor_interval_compiled.thm("interval_arith_abs#v1"), x1588)), t1589), t1590), t1591), t1592), @tactics.all_tac])
   let t1587 = @tactics.subgoal_then(@term_syntax.parse_term("∀ x : Cart[Real, N], IN(x, interval([(domain : (Cart[Real, N], Cart[Real, N]))])) → abs((f : (Cart[Real, N]) -> Real)(x)) < real_of_num(1)"), fn(x1584 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s1585 = @tactics.assume_tac(x1584)
     fn(x1586 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
@@ -2886,11 +2670,11 @@ fn step_50() -> Unit raise {
   })
   let t1582 = @simp.asm_rewrite_tac(@list.List([]))
   let t1581 = @tactics.exists_tac(@term_syntax.parse_term("(w : Cart[Real, N])"))
-  let t1580 = @tactics.match_mp_tac(@multivariate_taylor_compiled.y_in_domain_v1())
+  let t1580 = @tactics.match_mp_tac(@multivariate_taylor_compiled.thm("y_in_domain#v1"))
   let t1579 = @tactics.first_x_assum(@tactics.match_mp_tac)
   let t1578 = @simp.rewrite_tac(@list.List([]))
-  let t1576 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.diff2c_domain_alt_v1(), @multivariate_taylor_compiled.diff2_domain()]))
-  let t1583 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))")), t1576), @tactics.strip_tac), (x1577 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), @multivariate_taylor_compiled.diff2_imp_diff_v2(), x1577)), t1578), t1579), t1580), t1581), t1582), @tactics.all_tac])
+  let t1576 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("diff2c_domain_alt#v1"), @multivariate_taylor_compiled.thm("diff2_domain")]))
+  let t1583 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))")), t1576), @tactics.strip_tac), (x1577 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), @multivariate_taylor_compiled.thm("diff2_imp_diff#v2"), x1577)), t1578), t1579), t1580), t1581), t1582), @tactics.all_tac])
   let t1575 = @tactics.subgoal_then(@term_syntax.parse_term("differentiable(o(lift, (f : (Cart[Real, N]) -> Real)), at((y : Cart[Real, N])))"), fn(x1572 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s1573 = @tactics.assume_tac(x1572)
     fn(x1574 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
@@ -2898,10 +2682,10 @@ fn step_50() -> Unit raise {
     }
   })
   let t1571 = @tactics.repeat_tac(@tactics.disch_tac)
-  let t1668 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.m_taylor_interval(), @multivariate_taylor_compiled.m_lin_approx(), @multivariate_taylor_compiled.second_bounded(), @class.eta_ax()])), t1571), t1575), t1583), t1587), t1593), t1597), t1601), t1602), t1603), t1638), t1639), t1640), t1648), t1649), @tactics.disch_tac), t1651), t1652), t1659), @tactics.ants_tac), t1662), (x1665 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t1664, t1663, x1665)), t1666), t1667)
+  let t1668 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("m_taylor_interval"), @multivariate_taylor_compiled.thm("m_lin_approx"), @multivariate_taylor_compiled.thm("second_bounded"), @class.thm("ETA_AX")])), t1571), t1575), t1583), t1587), t1593), t1597), t1601), t1602), t1603), t1638), t1639), t1640), t1648), t1649), @tactics.disch_tac), t1651), t1652), t1659), @tactics.ants_tac), t1662), (x1665 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t1664, t1663, x1665)), t1666), t1667)
   let t1669 = (@term_syntax.parse_term("m_cell_domain((domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (w : Cart[Real, N])) → (∀ x : Cart[Real, N], IN(x, interval([domain])) → interval_arith((f : (Cart[Real, N]) -> Real)(x), (f_bounds : (Real, Real)))) → iabs(f_bounds) < real_of_num(1) → diff2c_domain(domain, f) → interval_arith(asn(f(y)), (bounds : (Real, Real))) → all_n(1, (d_bounds_list : List[(Real, Real)]), (i : Num) => (int : (Real, Real)) => interval_arith(inv(sqrt(real_of_num(1) - f(y) * f(y))) * partial(i, f, y), int)) → (∀ x : Cart[Real, N], IN(x, interval([domain])) → all_n(1, (dd_bounds_list : List[List[(Real, Real)]]), (i : Num) => (list_i : List[(Real, Real)]) => all_n(1, list_i, (j : Num) => (int : (Real, Real)) => interval_arith(f(x) / sqrt(pow(real_of_num(1) - f(x) * f(x), 3)) * partial(j, f, x) * partial(i, f, x) + inv(sqrt(real_of_num(1) - f(x) * f(x))) * partial2(j, i, f, x), int)))) → m_taylor_interval((x : Cart[Real, N]) => asn(f(x)), domain, y, w, bounds, d_bounds_list, dd_bounds_list)"), t1668)
-  let t1566 = @simp.pure_rewrite_rule(@list.List([@more_float.float1_eq(), @more_float.num3_eq()]))
-  let t1564 = @simp.pure_once_rewrite_rule(@list.List([iabs_lemma()]))
+  let t1566 = @simp.pure_rewrite_rule(@list.List([@more_float.thm("float1_eq"), @more_float.thm("num3_eq")]))
+  let t1564 = @simp.pure_once_rewrite_rule(@list.List([thm_store.get("iabs_lemma")]))
   thm_store.set("MK_M_TAYLOR_ASN'", (fn(x1569 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x1568 : @kernel.Thm) -> @kernel.Thm raise {
       (fn(x1567 : @kernel.Thm) -> @kernel.Thm raise {
@@ -2916,33 +2700,21 @@ fn step_50() -> Unit raise {
 }
 
 ///|
-/// `M_taylor_arith.MK_M_TAYLOR_ASN'`
-pub fn mk_m_taylor_asn_p() -> @kernel.Thm {
-  thm_store.get("MK_M_TAYLOR_ASN'")
-}
-
-///|
 /// float_neg1_eq
 fn step_51() -> Unit raise {
   thm_store.set("float_neg1_eq", @arith_float.float_to_num_conv(@arith_float.mk_float((-1L))(0L)))
 }
 
 ///|
-/// `M_taylor_arith.float_neg1_eq`
-pub fn float_neg1_eq() -> @kernel.Thm {
-  thm_store.get("float_neg1_eq")
-}
-
-///|
 /// MK_M_TAYLOR_MATAN'
 fn step_52() -> Unit raise {
-  let t1771 = @simp.asm_simp_tac(@list.List([@taylor_interval_compiled.second_derivative_matan_v1(), @taylor_interval_compiled.derivative_matan_v3()]))
-  let t1770 = @simp.rewrite_tac(@list.List([@class.eta_ax()]))
-  let t1767 = @equal.gsym(@trivia.o_thm())
+  let t1771 = @simp.asm_simp_tac(@list.List([@taylor_interval_compiled.thm("second_derivative_matan#v1"), @taylor_interval_compiled.thm("derivative_matan#v3")]))
+  let t1770 = @simp.rewrite_tac(@list.List([@class.thm("ETA_AX")]))
+  let t1767 = @equal.gsym(@trivia.thm("o_THM"))
   let t1768 = @list.List([@term_syntax.parse_term("matan((_any : Real))")])
   let t1765 = @simp.asm_rewrite_tac(@list.List([]))
   let t1764 = @tactics.first_x_assum(@tactics.match_mp_tac)
-  let t1766 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@taylor_interval_compiled.diff2_matan_v1()), t1764), t1765), @tactics.all_tac])
+  let t1766 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@taylor_interval_compiled.thm("diff2_matan#v1")), t1764), t1765), @tactics.all_tac])
   let t1760 = @term_syntax.parse_term("matan")
   let t1763 = @tactics.disch_then(fn(x1762 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     (fn(x1757 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
@@ -2954,7 +2726,7 @@ fn step_52() -> Unit raise {
   })
   let t1756 = @simp.asm_rewrite_tac(@list.List([]))
   let t1754 = @term_syntax.parse_term("(f : (Cart[Real, N]) -> Real)")
-  let t1755 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(x : Cart[Real, N])"), t1754]), second_partial_uni_compose_p()))
+  let t1755 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(x : Cart[Real, N])"), t1754]), thm_store.get("second_partial_uni_compose'")))
   let t1753 = @simp.asm_rewrite_tac(@list.List([]))
   let t1748 = @term_syntax.parse_term("(x : Cart[Real, N])")
   let t1752 = @tactics.disch_then(fn(x1751 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
@@ -2967,11 +2739,11 @@ fn step_52() -> Unit raise {
       })(((x1749 : @kernel.Thm) => @bool.spec(t1748, x1749))(x1750))
     })(@bool.conjunct1(x1751))
   })
-  let t1744 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.diff2c_domain_alt_v1(), @multivariate_taylor_compiled.diff2_domain()]))
+  let t1744 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("diff2c_domain_alt#v1"), @multivariate_taylor_compiled.thm("diff2_domain")]))
   let t1743 = @tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))"))
-  let t1739 = @simp.asm_simp_tac(@list.List([@taylor_interval_compiled.derivative_matan_v3()]))
+  let t1739 = @simp.asm_simp_tac(@list.List([@taylor_interval_compiled.thm("derivative_matan#v3")]))
   let t1737 = @simp.asm_rewrite_tac(@list.List([]))
-  let t1738 = @list.List([@tactics.then_tac(@tactics.match_mp_tac(@taylor_interval_compiled.matan_differentiable_v3()), t1737), @tactics.all_tac])
+  let t1738 = @list.List([@tactics.then_tac(@tactics.match_mp_tac(@taylor_interval_compiled.thm("matan_differentiable#v3")), t1737), @tactics.all_tac])
   let t1733 = @term_syntax.parse_term("matan")
   let t1736 = @tactics.disch_then(fn(x1735 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     (fn(x1730 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
@@ -2983,30 +2755,30 @@ fn step_52() -> Unit raise {
   })
   let t1729 = @simp.asm_rewrite_tac(@list.List([]))
   let t1727 = @term_syntax.parse_term("(f : (Cart[Real, N]) -> Real)")
-  let t1728 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(y : Cart[Real, N])"), t1727]), partial_uni_compose_p()))
-  let t1726 = @simp.rewrite_tac(@list.List([@class.eta_ax()]))
-  let t1723 = @equal.gsym(@trivia.o_thm())
+  let t1728 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(y : Cart[Real, N])"), t1727]), thm_store.get("partial_uni_compose'")))
+  let t1726 = @simp.rewrite_tac(@list.List([@class.thm("ETA_AX")]))
+  let t1723 = @equal.gsym(@trivia.thm("o_THM"))
   let t1724 = @list.List([@term_syntax.parse_term("matan((_any : Real))")])
   let t1740 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x1725 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t1724, t1723, x1725), t1726), t1728), t1729), t1736), @tactics.ants_tac), t1738), t1739)
   let t1722 = @simp.asm_rewrite_tac(@list.List([]))
-  let t1721 = @tactics.match_mp_tac(@taylor_interval_compiled.matan_differentiable_v3())
+  let t1721 = @tactics.match_mp_tac(@taylor_interval_compiled.thm("matan_differentiable#v3"))
   let t1720 = @simp.asm_rewrite_tac(@list.List([]))
-  let t1718 = @simp.rewrite_tac(@list.List([@class.eta_ax()]))
-  let t1715 = @equal.gsym(@trivia.o_thm())
+  let t1718 = @simp.rewrite_tac(@list.List([@class.thm("ETA_AX")]))
+  let t1715 = @equal.gsym(@trivia.thm("o_THM"))
   let t1716 = @list.List([@term_syntax.parse_term("matan((_any : Real))")])
-  let t1741 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x1717 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t1716, t1715, x1717), t1718), (x1719 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@multivariate_taylor_compiled.diff_uni_compose_v3(), x1719)), t1720), t1721), t1722)
+  let t1741 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x1717 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t1716, t1715, x1717), t1718), (x1719 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@multivariate_taylor_compiled.thm("diff_uni_compose#v3"), x1719)), t1720), t1721), t1722)
   let t1714 = @simp.asm_rewrite_tac(@list.List([]))
   let t1713 = @tactics.first_x_assum(@tactics.match_mp_tac)
-  let t1711 = @simp.rewrite_tac(@list.List([@class.eta_ax()]))
-  let t1710 = @simp.once_rewrite_tac(@list.List([@equal.gsym(@trivia.o_thm())]))
+  let t1711 = @simp.rewrite_tac(@list.List([@class.thm("ETA_AX")]))
+  let t1710 = @simp.once_rewrite_tac(@list.List([@equal.gsym(@trivia.thm("o_THM"))]))
   let t1709 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t1708 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.diff2c_domain()]))
-  let t1742 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))")), t1708), t1709), t1710), t1711), (x1712 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@multivariate_taylor_compiled.diff2c_matan_compose_v3(), x1712)), @tactics.conj_tac), t1713), t1714), t1741, t1740, @tactics.all_tac])
+  let t1708 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("diff2c_domain")]))
+  let t1742 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))")), t1708), t1709), t1710), t1711), (x1712 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@multivariate_taylor_compiled.thm("diff2c_matan_compose#v3"), x1712)), @tactics.conj_tac), t1713), t1714), t1741, t1740, @tactics.all_tac])
   let t1707 = @simp.asm_rewrite_tac(@list.List([]))
   let t1706 = @tactics.repeat_tac(@tactics.strip_tac)
   let t1704 = @simp.asm_rewrite_tac(@list.List([]))
   let t1703 = @tactics.exists_tac(@term_syntax.parse_term("(w : Cart[Real, N])"))
-  let t1702 = @tactics.match_mp_tac(@multivariate_taylor_compiled.y_in_domain_v1())
+  let t1702 = @tactics.match_mp_tac(@multivariate_taylor_compiled.thm("y_in_domain#v1"))
   let t1705 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.first_x_assum(@tactics.match_mp_tac), t1702), t1703), t1704), @tactics.all_tac])
   let t1701 = @tactics.subgoal_then(@term_syntax.parse_term("-real_of_num(1) < (f : (Cart[Real, N]) -> Real)((y : Cart[Real, N]))"), fn(x1698 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s1699 = @tactics.assume_tac(x1698)
@@ -3018,7 +2790,7 @@ fn step_52() -> Unit raise {
   let t1695 = @tactics.first_x_assum(@tactics.match_mp_tac)
   let t1694 = @simp.asm_rewrite_tac(@list.List([]))
   let t1693 = @tactics.exists_tac(@term_syntax.parse_term("(f_bounds : (Real, Real))"))
-  let t1697 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.disch_tac), (x1692 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@taylor_interval_compiled.interval_arith_gt_v1(), x1692)), t1693), t1694), t1695), t1696), @tactics.all_tac])
+  let t1697 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.disch_tac), (x1692 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@taylor_interval_compiled.thm("interval_arith_gt#v1"), x1692)), t1693), t1694), t1695), t1696), @tactics.all_tac])
   let t1691 = @tactics.subgoal_then(@term_syntax.parse_term("∀ x : Cart[Real, N], IN(x, interval([(domain : (Cart[Real, N], Cart[Real, N]))])) → -real_of_num(1) < (f : (Cart[Real, N]) -> Real)(x)"), fn(x1688 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s1689 = @tactics.assume_tac(x1688)
     fn(x1690 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
@@ -3027,11 +2799,11 @@ fn step_52() -> Unit raise {
   })
   let t1686 = @simp.asm_rewrite_tac(@list.List([]))
   let t1685 = @tactics.exists_tac(@term_syntax.parse_term("(w : Cart[Real, N])"))
-  let t1684 = @tactics.match_mp_tac(@multivariate_taylor_compiled.y_in_domain_v1())
+  let t1684 = @tactics.match_mp_tac(@multivariate_taylor_compiled.thm("y_in_domain#v1"))
   let t1683 = @tactics.first_x_assum(@tactics.match_mp_tac)
   let t1682 = @simp.rewrite_tac(@list.List([]))
-  let t1680 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.diff2c_domain_alt_v1(), @multivariate_taylor_compiled.diff2_domain()]))
-  let t1687 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))")), t1680), @tactics.strip_tac), (x1681 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), @multivariate_taylor_compiled.diff2_imp_diff_v2(), x1681)), t1682), t1683), t1684), t1685), t1686), @tactics.all_tac])
+  let t1680 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("diff2c_domain_alt#v1"), @multivariate_taylor_compiled.thm("diff2_domain")]))
+  let t1687 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("diff2c_domain((domain : (Cart[Real, N], Cart[Real, N])), (f : (Cart[Real, N]) -> Real))")), t1680), @tactics.strip_tac), (x1681 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), @multivariate_taylor_compiled.thm("diff2_imp_diff#v2"), x1681)), t1682), t1683), t1684), t1685), t1686), @tactics.all_tac])
   let t1679 = @tactics.subgoal_then(@term_syntax.parse_term("differentiable(o(lift, (f : (Cart[Real, N]) -> Real)), at((y : Cart[Real, N])))"), fn(x1676 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s1677 = @tactics.assume_tac(x1676)
     fn(x1678 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
@@ -3039,9 +2811,9 @@ fn step_52() -> Unit raise {
     }
   })
   let t1675 = @tactics.repeat_tac(@tactics.disch_tac)
-  let t1772 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.m_taylor_interval(), @multivariate_taylor_compiled.m_lin_approx(), @multivariate_taylor_compiled.second_bounded(), @class.eta_ax()])), t1675), t1679), t1687), t1691), t1697), t1701), t1705), t1706), t1707), t1742), t1743), t1744), t1752), t1753), @tactics.disch_tac), t1755), t1756), t1763), @tactics.ants_tac), t1766), (x1769 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t1768, t1767, x1769)), t1770), t1771)
+  let t1772 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.thm("m_taylor_interval"), @multivariate_taylor_compiled.thm("m_lin_approx"), @multivariate_taylor_compiled.thm("second_bounded"), @class.thm("ETA_AX")])), t1675), t1679), t1687), t1691), t1697), t1701), t1705), t1706), t1707), t1742), t1743), t1744), t1752), t1753), @tactics.disch_tac), t1755), t1756), t1763), @tactics.ants_tac), t1766), (x1769 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t1768, t1767, x1769)), t1770), t1771)
   let t1773 = (@term_syntax.parse_term("m_cell_domain((domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (w : Cart[Real, N])) → (∀ x : Cart[Real, N], IN(x, interval([domain])) → interval_arith((f : (Cart[Real, N]) -> Real)(x), (f_bounds : (Real, Real)))) → interval_gt(-real_of_num(1), f_bounds) → diff2c_domain(domain, f) → interval_arith(matan(f(y)), (bounds : (Real, Real))) → all_n(1, (d_bounds_list : List[(Real, Real)]), (i : Num) => (int : (Real, Real)) => interval_arith(dmatan(f(y)) * partial(i, f, y), int)) → (∀ x : Cart[Real, N], IN(x, interval([domain])) → all_n(1, (dd_bounds_list : List[List[(Real, Real)]]), (i : Num) => (list_i : List[(Real, Real)]) => all_n(1, list_i, (j : Num) => (int : (Real, Real)) => interval_arith(ddmatan(f(x)) * partial(j, f, x) * partial(i, f, x) + dmatan(f(x)) * partial2(j, i, f, x), int)))) → m_taylor_interval((x : Cart[Real, N]) => matan(f(x)), domain, y, w, bounds, d_bounds_list, dd_bounds_list)"), t1772)
-  let t1670 = @simp.pure_rewrite_rule(@list.List([@more_float.float1_eq(), @equal.sym(float_neg1_eq())]))
+  let t1670 = @simp.pure_rewrite_rule(@list.List([@more_float.thm("float1_eq"), @equal.sym(thm_store.get("float_neg1_eq"))]))
   thm_store.set("MK_M_TAYLOR_MATAN'", (fn(x1673 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x1672 : @kernel.Thm) -> @kernel.Thm raise {
       (fn(x1671 : @kernel.Thm) -> @kernel.Thm raise {
@@ -3054,22 +2826,10 @@ fn step_52() -> Unit raise {
 }
 
 ///|
-/// `M_taylor_arith.MK_M_TAYLOR_MATAN'`
-pub fn mk_m_taylor_matan_p() -> @kernel.Thm {
-  thm_store.get("MK_M_TAYLOR_MATAN'")
-}
-
-///|
 /// pow2_partial_lemma'
 fn step_53() -> Unit raise {
   let t1774 = @simp.rewrite_tac(@list.List([]))
   thm_store.set("pow2_partial_lemma'", @tactics.prove(@term_syntax.parse_term("interval_arith(real_of_num(2) * (f : (Cart[Real, N]) -> Real)((y : Cart[Real, N])) * partial((i : Num), f, y), (int : (Real, Real))) == ((i : Num) => (int : (Real, Real)) => interval_arith(real_of_num(2) * f(y) * partial(i, f, y), int))(i, int)"), t1774))
-}
-
-///|
-/// `M_taylor_arith.pow2_partial_lemma'`
-pub fn pow2_partial_lemma_p() -> @kernel.Thm {
-  thm_store.get("pow2_partial_lemma'")
 }
 
 ///|
@@ -3080,26 +2840,14 @@ fn step_54() -> Unit raise {
 }
 
 ///|
-/// `M_taylor_arith.pow2_second_lemma'`
-pub fn pow2_second_lemma_p() -> @kernel.Thm {
-  thm_store.get("pow2_second_lemma'")
-}
-
-///|
 /// pow2_second_lemma''
 fn step_55() -> Unit raise {
   let t1777 = @simp.rewrite_tac(@list.List([]))
   let t1778 = (@term_syntax.parse_term("all_n(1, (list : List[(Real, Real)]), (j : Num) => (int : (Real, Real)) => interval_arith(real_of_num(2) * (partial(j, (f : (Cart[Real, N]) -> Real), (x : Cart[Real, N])) * partial((i : Num), f, x) + f(x) * partial2(j, i, f, x)), int)) == ((i : Num) => (list : List[(Real, Real)]) => all_n(1, list, (j : Num) => (int : (Real, Real)) => interval_arith(real_of_num(2) * (partial(j, f, x) * partial(i, f, x) + f(x) * partial2(j, i, f, x)), int)))(i, list)"), t1777)
-  let t1779 = @simp.pure_rewrite_rule(@list.List([all_n1_raw()]))
+  let t1779 = @simp.pure_rewrite_rule(@list.List([thm_store.get("all_n1_raw")]))
   thm_store.set("pow2_second_lemma''", t1779((fn(x1776 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x1776.0, x1776.1)
   })(t1778)))
-}
-
-///|
-/// `M_taylor_arith.pow2_second_lemma''`
-pub fn pow2_second_lemma_p_p() -> @kernel.Thm {
-  thm_store.get("pow2_second_lemma''")
 }
 
 ///|
@@ -3133,9 +2881,9 @@ pub fn eval_m_taylor_pow2(x1780 : Int64, x1781 : Int64, x1782 : Int64, x1783 : @
   let t1789 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_lemma0 = ((x1788 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var), (y_tm, y_var)]), x1788))((fn(x1791 : @kernel.Thm) -> @kernel.Thm {
     ((x1790 : @kernel.Thm) => @kernel.inst_type(t1789, x1790))(x1791)
-  })(pow2_partial_lemma_p()))
+  })(thm_store.get("pow2_partial_lemma'")))
   let op_star : (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = @arith_float.float_interval_mul(p_lin)
-  let u_bounds = op_star(@more_float.two_interval())(bounds1_th)
+  let u_bounds = op_star(@more_float.thm("two_interval"))(bounds1_th)
   let u_lin : (@kernel.Thm) -> @kernel.Thm raise = fn(x1792 : @kernel.Thm) -> @kernel.Thm raise {
     let th1 = x1792
     let op_star_1 : (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = @arith_float.float_interval_mul(p_lin)
@@ -3160,11 +2908,11 @@ pub fn eval_m_taylor_pow2(x1780 : Int64, x1781 : Int64, x1782 : Int64, x1783 : @
   let t1799 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_second_lemma0 = ((x1798 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var)]), x1798))((fn(x1801 : @kernel.Thm) -> @kernel.Thm {
     ((x1800 : @kernel.Thm) => @kernel.inst_type(t1799, x1800))(x1801)
-  })(pow2_second_lemma_p()))
+  })(thm_store.get("pow2_second_lemma'")))
   let t1803 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_second_lemma1 = ((x1802 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var)]), x1802))((fn(x1805 : @kernel.Thm) -> @kernel.Thm {
     ((x1804 : @kernel.Thm) => @kernel.inst_type(t1803, x1804))(x1805)
-  })(pow2_second_lemma_p_p()))
+  })(thm_store.get("pow2_second_lemma''")))
   let d1_bounds = @lib.map(fn(x1806 : Int64) -> @kernel.Thm raise {
     let i = x1806
     let th0_1 = @m_taylor.eval_m_taylor_partial_bound(n)(p_second)(i)(taylor1_th)
@@ -3200,7 +2948,7 @@ pub fn eval_m_taylor_pow2(x1780 : Int64, x1781 : Int64, x1782 : Int64, x1783 : @
       })
       let t1819 = op_star_2(f1_bound)(th1_3)
       let t1820 = op_plus(op_star_2(dj1)(di1))(t1819)
-      let u_th_1 = op_star_2(@more_float.two_interval())(t1820)
+      let u_th_1 = op_star_2(@more_float.thm("two_interval"))(t1820)
       let int_tm_1 = @kernel.rand(@kernel.concl(u_th_1))
       let th0_2 = @kernel.inst_rule(@list.List([(j_tm, @misc_vars.j_var_num()), (int_tm_1, @misc_vars.int_var())]), lemma)
       @kernel.eq_mp(th0_2, u_th_1)
@@ -3234,7 +2982,7 @@ pub fn eval_m_taylor_pow2(x1780 : Int64, x1781 : Int64, x1782 : Int64, x1783 : @
     })(((x1834 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var), (domain_tm, domain_var), (y_tm, y_var), (w_tm, w_var), (bounds_tm, @misc_vars.bounds_var()), (d_bounds_list, @misc_vars.d_bounds_list_var()), (dd_list, @misc_vars.dd_bounds_list_var())]), x1834))(x1835))
   })((fn(x1838 : @kernel.Thm) -> @kernel.Thm {
     ((x1837 : @kernel.Thm) => @kernel.inst_type(t1836, x1837))(x1838)
-  })(mk_m_taylor_pow2_p()))
+  })(thm_store.get("MK_M_TAYLOR_POW2'")))
   let k_tm = @kernel.rand(@kernel.rand(@kernel.rator(@kernel.concl(bounds_th))))
   let eq_th = pow_beta_gen_eq(f1_tm, x_var, k_tm)
   m_taylor_interval_norm(th, eq_th)
@@ -3248,12 +2996,6 @@ fn step_56() -> Unit raise {
 }
 
 ///|
-/// `M_taylor_arith.pow_partial_lemma'`
-pub fn pow_partial_lemma_p() -> @kernel.Thm {
-  thm_store.get("pow_partial_lemma'")
-}
-
-///|
 /// pow_second_lemma'
 fn step_57() -> Unit raise {
   let t1840 = @simp.rewrite_tac(@list.List([]))
@@ -3261,26 +3003,14 @@ fn step_57() -> Unit raise {
 }
 
 ///|
-/// `M_taylor_arith.pow_second_lemma'`
-pub fn pow_second_lemma_p() -> @kernel.Thm {
-  thm_store.get("pow_second_lemma'")
-}
-
-///|
 /// pow_second_lemma''
 fn step_58() -> Unit raise {
   let t1842 = @simp.rewrite_tac(@list.List([]))
   let t1843 = (@term_syntax.parse_term("all_n(1, (list : List[(Real, Real)]), (j : Num) => (int : (Real, Real)) => interval_arith(real_of_num((k : Num)) * pow((f : (Cart[Real, N]) -> Real)((x : Cart[Real, N])), k - 2) * (real_of_num(k - 1) * partial(j, f, x) * partial((i : Num), f, x) + f(x) * partial2(j, i, f, x)), int)) == ((i : Num) => (list : List[(Real, Real)]) => all_n(1, list, (j : Num) => (int : (Real, Real)) => interval_arith(real_of_num(k) * pow(f(x), k - 2) * (real_of_num(k - 1) * partial(j, f, x) * partial(i, f, x) + f(x) * partial2(j, i, f, x)), int)))(i, list)"), t1842)
-  let t1844 = @simp.pure_rewrite_rule(@list.List([all_n1_raw()]))
+  let t1844 = @simp.pure_rewrite_rule(@list.List([thm_store.get("all_n1_raw")]))
   thm_store.set("pow_second_lemma''", t1844((fn(x1841 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x1841.0, x1841.1)
   })(t1843)))
-}
-
-///|
-/// `M_taylor_arith.pow_second_lemma''`
-pub fn pow_second_lemma_p_p() -> @kernel.Thm {
-  thm_store.get("pow_second_lemma''")
 }
 
 ///|
@@ -3313,12 +3043,12 @@ pub fn eval_m_taylor_pow(x1845 : Int64) -> ((Int64) -> ((Int64) -> ((Int64) -> (
       }
       let mk_pow = (fn(x1856 : @kernel.Thm) -> @kernel.Thm raise {
         (fn(x1855 : @kernel.Thm) -> @kernel.Thm raise {
-          ((x1854 : @kernel.Thm) => @bool.prove_hyp(@bool.truth(), x1854))(@bool.undisch_all(x1855))
+          ((x1854 : @kernel.Thm) => @bool.prove_hyp(@bool.thm("TRUTH"), x1854))(@bool.undisch_all(x1855))
         })(rule(x1856))
-      })(@bool.disch_all(mk_m_taylor_pow_p()))
-      let pow_partial_lemma_p_1 = rule(pow_partial_lemma_p())
-      let pow_second_lemma_p_1 = rule(pow_second_lemma_p())
-      let pow_second_lemma_p_p_1 = rule(pow_second_lemma_p_p())
+      })(@bool.disch_all(thm_store.get("MK_M_TAYLOR_POW'")))
+      let pow_partial_lemma_p_1 = rule(thm_store.get("pow_partial_lemma'"))
+      let pow_second_lemma_p_1 = rule(thm_store.get("pow_second_lemma'"))
+      let pow_second_lemma_p_p_1 = rule(thm_store.get("pow_second_lemma''"))
       fn(x1857 : Int64) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise) {
         let n = x1857
         fn(x1858 : Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) {
@@ -3478,12 +3208,6 @@ fn step_59() -> Unit raise {
 }
 
 ///|
-/// `M_taylor_arith.inv_partial_lemma'`
-pub fn inv_partial_lemma_p() -> @kernel.Thm {
-  thm_store.get("inv_partial_lemma'")
-}
-
-///|
 /// inv_second_lemma'
 fn step_60() -> Unit raise {
   let t1920 = @simp.rewrite_tac(@list.List([]))
@@ -3491,26 +3215,14 @@ fn step_60() -> Unit raise {
 }
 
 ///|
-/// `M_taylor_arith.inv_second_lemma'`
-pub fn inv_second_lemma_p() -> @kernel.Thm {
-  thm_store.get("inv_second_lemma'")
-}
-
-///|
 /// inv_second_lemma''
 fn step_61() -> Unit raise {
   let t1922 = @simp.rewrite_tac(@list.List([]))
   let t1923 = (@term_syntax.parse_term("all_n(1, (list : List[(Real, Real)]), (j : Num) => (int : (Real, Real)) => interval_arith(real_of_num(2) * inv((f : (Cart[Real, N]) -> Real)((x : Cart[Real, N])) * (f(x) * f(x))) * partial(j, f, x) * partial((i : Num), f, x) - inv(f(x) * f(x)) * partial2(j, i, f, x), int)) == ((i : Num) => (list : List[(Real, Real)]) => all_n(1, list, (j : Num) => (int : (Real, Real)) => interval_arith(real_of_num(2) * inv(f(x) * (f(x) * f(x))) * partial(j, f, x) * partial(i, f, x) - inv(f(x) * f(x)) * partial2(j, i, f, x), int)))(i, list)"), t1922)
-  let t1924 = @simp.pure_rewrite_rule(@list.List([@equal.gsym(@more_float.num1_eq())]))
+  let t1924 = @simp.pure_rewrite_rule(@list.List([@equal.gsym(@more_float.thm("num1_eq"))]))
   thm_store.set("inv_second_lemma''", t1924((fn(x1921 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x1921.0, x1921.1)
   })(t1923)))
-}
-
-///|
-/// `M_taylor_arith.inv_second_lemma''`
-pub fn inv_second_lemma_p_p() -> @kernel.Thm {
-  thm_store.get("inv_second_lemma''")
 }
 
 ///|
@@ -3548,7 +3260,7 @@ pub fn eval_m_taylor_inv(x1925 : Int64, x1926 : Int64, x1927 : Int64, x1928 : @k
   let t1935 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_lemma0 = ((x1934 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var), (y_tm, y_var)]), x1934))((fn(x1937 : @kernel.Thm) -> @kernel.Thm {
     ((x1936 : @kernel.Thm) => @kernel.inst_type(t1935, x1936))(x1937)
-  })(inv_partial_lemma_p()))
+  })(thm_store.get("inv_partial_lemma'")))
   let t1938 = @arith_float.float_interval_mul(p_lin)
   let (neg, inv, op_star) = (@arith_float.float_interval_neg_v1, @more_float.float_interval_inv(p_lin), t1938)
   let u_bounds = neg(inv(op_star(bounds1_th)(bounds1_th)))
@@ -3576,11 +3288,11 @@ pub fn eval_m_taylor_inv(x1925 : Int64, x1926 : Int64, x1927 : Int64, x1928 : @k
   let t1946 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_second_lemma0 = ((x1945 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var)]), x1945))((fn(x1948 : @kernel.Thm) -> @kernel.Thm {
     ((x1947 : @kernel.Thm) => @kernel.inst_type(t1946, x1947))(x1948)
-  })(inv_second_lemma_p()))
+  })(thm_store.get("inv_second_lemma'")))
   let t1950 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_second_lemma1 = ((x1949 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var)]), x1949))((fn(x1952 : @kernel.Thm) -> @kernel.Thm {
     ((x1951 : @kernel.Thm) => @kernel.inst_type(t1950, x1951))(x1952)
-  })(inv_second_lemma_p_p()))
+  })(thm_store.get("inv_second_lemma''")))
   let d1_bounds = @lib.map(fn(x1953 : Int64) -> @kernel.Thm raise {
     let i = x1953
     let th0_1 = @m_taylor.eval_m_taylor_partial_bound(n)(p_second)(i)(taylor1_th)
@@ -3590,7 +3302,7 @@ pub fn eval_m_taylor_inv(x1925 : Int64, x1926 : Int64, x1927 : Int64, x1928 : @k
   let (inv_1, op_star_2) = (@more_float.float_interval_inv(p_second), t1954)
   let ff = op_star_2(f1_bound)(f1_bound)
   let t1955 = inv_1(op_star_2(f1_bound)(ff))
-  let t1956 = op_star_2(@more_float.two_interval())(t1955)
+  let t1956 = op_star_2(@more_float.thm("two_interval"))(t1955)
   let (d1_th0, d2_th0) = (inv_1(ff), t1956)
   let u_second2 : (@kernel.Thm) -> @kernel.Thm raise = fn(x1957 : @kernel.Thm) -> @kernel.Thm raise {
     let th1_1 = x1957
@@ -3659,7 +3371,7 @@ pub fn eval_m_taylor_inv(x1925 : Int64, x1926 : Int64, x1927 : Int64, x1928 : @k
     })(((x1987 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var), (f_bounds_tm, @misc_vars.f_bounds_var()), (domain_tm, domain_var), (y_tm, y_var), (w_tm, w_var), (bounds_tm, @misc_vars.bounds_var()), (d_bounds_list, @misc_vars.d_bounds_list_var()), (dd_list, @misc_vars.dd_bounds_list_var())]), x1987))(x1988))
   })((fn(x1991 : @kernel.Thm) -> @kernel.Thm {
     ((x1990 : @kernel.Thm) => @kernel.inst_type(t1989, x1990))(x1991)
-  })(mk_m_taylor_inv_p()))
+  })(thm_store.get("MK_M_TAYLOR_INV'")))
   let eq_th = unary_beta_gen_eq(f1_tm, x_var, @misc_vars.inv_op_real())
   m_taylor_interval_norm(th, eq_th)
 }
@@ -3672,12 +3384,6 @@ fn step_62() -> Unit raise {
 }
 
 ///|
-/// `M_taylor_arith.sqrt_partial_lemma'`
-pub fn sqrt_partial_lemma_p() -> @kernel.Thm {
-  thm_store.get("sqrt_partial_lemma'")
-}
-
-///|
 /// sqrt_second_lemma'
 fn step_63() -> Unit raise {
   let t1993 = @simp.rewrite_tac(@list.List([]))
@@ -3685,26 +3391,14 @@ fn step_63() -> Unit raise {
 }
 
 ///|
-/// `M_taylor_arith.sqrt_second_lemma'`
-pub fn sqrt_second_lemma_p() -> @kernel.Thm {
-  thm_store.get("sqrt_second_lemma'")
-}
-
-///|
 /// sqrt_second_lemma''
 fn step_64() -> Unit raise {
   let t1995 = @simp.rewrite_tac(@list.List([]))
   let t1996 = (@term_syntax.parse_term("all_n(1, (list : List[(Real, Real)]), (j : Num) => (int : (Real, Real)) => interval_arith(-inv(real_of_num(2) * sqrt((f : (Cart[Real, N]) -> Real)((x : Cart[Real, N]))) * (real_of_num(2) * f(x))) * partial(j, f, x) * partial((i : Num), f, x) + inv(real_of_num(2) * sqrt(f(x))) * partial2(j, i, f, x), int)) == ((i : Num) => (list : List[(Real, Real)]) => all_n(1, list, (j : Num) => (int : (Real, Real)) => interval_arith(-inv(real_of_num(2) * sqrt(f(x)) * (real_of_num(2) * f(x))) * partial(j, f, x) * partial(i, f, x) + inv(real_of_num(2) * sqrt(f(x))) * partial2(j, i, f, x), int)))(i, list)"), t1995)
-  let t1997 = @simp.pure_rewrite_rule(@list.List([@equal.gsym(@more_float.num1_eq())]))
+  let t1997 = @simp.pure_rewrite_rule(@list.List([@equal.gsym(@more_float.thm("num1_eq"))]))
   thm_store.set("sqrt_second_lemma''", t1997((fn(x1994 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x1994.0, x1994.1)
   })(t1996)))
-}
-
-///|
-/// `M_taylor_arith.sqrt_second_lemma''`
-pub fn sqrt_second_lemma_p_p() -> @kernel.Thm {
-  thm_store.get("sqrt_second_lemma''")
 }
 
 ///|
@@ -3742,10 +3436,10 @@ pub fn eval_m_taylor_sqrt(x1998 : Int64, x1999 : Int64, x2000 : Int64, x2001 : @
   let t2008 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_lemma0 = ((x2007 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var), (y_tm, y_var)]), x2007))((fn(x2010 : @kernel.Thm) -> @kernel.Thm {
     ((x2009 : @kernel.Thm) => @kernel.inst_type(t2008, x2009))(x2010)
-  })(sqrt_partial_lemma_p()))
+  })(thm_store.get("sqrt_partial_lemma'")))
   let t2011 = @arith_float.float_interval_mul(p_lin)
   let (inv, op_star) = (@more_float.float_interval_inv(p_lin), t2011)
-  let u_bounds = inv(op_star(@more_float.two_interval())(bounds_th))
+  let u_bounds = inv(op_star(@more_float.thm("two_interval"))(bounds_th))
   let u_lin : (@kernel.Thm) -> @kernel.Thm raise = fn(x2012 : @kernel.Thm) -> @kernel.Thm raise {
     let th1 = x2012
     let op_star_1 : (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = @arith_float.float_interval_mul(p_lin)
@@ -3770,11 +3464,11 @@ pub fn eval_m_taylor_sqrt(x1998 : Int64, x1999 : Int64, x2000 : Int64, x2001 : @
   let t2019 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_second_lemma0 = ((x2018 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var)]), x2018))((fn(x2021 : @kernel.Thm) -> @kernel.Thm {
     ((x2020 : @kernel.Thm) => @kernel.inst_type(t2019, x2020))(x2021)
-  })(sqrt_second_lemma_p()))
+  })(thm_store.get("sqrt_second_lemma'")))
   let t2023 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_second_lemma1 = ((x2022 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var)]), x2022))((fn(x2025 : @kernel.Thm) -> @kernel.Thm {
     ((x2024 : @kernel.Thm) => @kernel.inst_type(t2023, x2024))(x2025)
-  })(sqrt_second_lemma_p_p()))
+  })(thm_store.get("sqrt_second_lemma''")))
   let d1_bounds = @lib.map(fn(x2026 : Int64) -> @kernel.Thm raise {
     let i = x2026
     let th0_1 = @m_taylor.eval_m_taylor_partial_bound(n)(p_second)(i)(taylor1_th)
@@ -3783,8 +3477,8 @@ pub fn eval_m_taylor_sqrt(x1998 : Int64, x1999 : Int64, x2000 : Int64, x2001 : @
   let t2028 = @arith_float.float_interval_mul(p_second)
   let (neg, sqrt, inv_1, op_star_2) = (@arith_float.float_interval_neg_v1, (x2027 : @kernel.Thm) => @arith_float.float_interval_sqrt_v1(p_second, x2027), @more_float.float_interval_inv(p_second), t2028)
   let t2029 = sqrt(f1_bound)
-  let two_sqrt_f = op_star_2(@more_float.two_interval())(t2029)
-  let t2030 = op_star_2(@more_float.two_interval())(f1_bound)
+  let two_sqrt_f = op_star_2(@more_float.thm("two_interval"))(t2029)
+  let t2030 = op_star_2(@more_float.thm("two_interval"))(f1_bound)
   let t2031 = neg(inv_1(op_star_2(two_sqrt_f)(t2030)))
   let (d1_th0, d2_th0) = (inv_1(two_sqrt_f), t2031)
   let u_second2 : (@kernel.Thm) -> @kernel.Thm raise = fn(x2032 : @kernel.Thm) -> @kernel.Thm raise {
@@ -3854,7 +3548,7 @@ pub fn eval_m_taylor_sqrt(x1998 : Int64, x1999 : Int64, x2000 : Int64, x2001 : @
     })(((x2062 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var), (f_bounds_tm, @misc_vars.f_bounds_var()), (domain_tm, domain_var), (y_tm, y_var), (w_tm, w_var), (bounds_tm, @misc_vars.bounds_var()), (d_bounds_list, @misc_vars.d_bounds_list_var()), (dd_list, @misc_vars.dd_bounds_list_var())]), x2062))(x2063))
   })((fn(x2066 : @kernel.Thm) -> @kernel.Thm {
     ((x2065 : @kernel.Thm) => @kernel.inst_type(t2064, x2065))(x2066)
-  })(mk_m_taylor_sqrt_p()))
+  })(thm_store.get("MK_M_TAYLOR_SQRT'")))
   let eq_th = unary_beta_gen_eq(f1_tm, x_var, sqrt_tm())
   m_taylor_interval_norm(th, eq_th)
 }
@@ -3867,12 +3561,6 @@ fn step_65() -> Unit raise {
 }
 
 ///|
-/// `M_taylor_arith.exp_partial_lemma'`
-pub fn exp_partial_lemma_p() -> @kernel.Thm {
-  thm_store.get("exp_partial_lemma'")
-}
-
-///|
 /// exp_second_lemma'
 fn step_66() -> Unit raise {
   let t2068 = @simp.rewrite_tac(@list.List([]))
@@ -3880,18 +3568,12 @@ fn step_66() -> Unit raise {
 }
 
 ///|
-/// `M_taylor_arith.exp_second_lemma'`
-pub fn exp_second_lemma_p() -> @kernel.Thm {
-  thm_store.get("exp_second_lemma'")
-}
-
-///|
 /// exp_second_lemma''
 fn step_67() -> Unit raise {
   let t2074 = @simp.rewrite_tac(@list.List([]))
   let t2075 = (@term_syntax.parse_term("all_n(1, (list : List[(Real, Real)]), (j : Num) => (int : (Real, Real)) => interval_arith(exp((f : (Cart[Real, N]) -> Real)((x : Cart[Real, N]))) * partial(j, f, x) * partial((i : Num), f, x) + exp(f(x)) * partial2(j, i, f, x), int)) == ((i : Num) => (list : List[(Real, Real)]) => all_n(1, list, (j : Num) => (int : (Real, Real)) => interval_arith(exp(f(x)) * partial(j, f, x) * partial(i, f, x) + exp(f(x)) * partial2(j, i, f, x), int)))(i, list)"), t2074)
-  let t2071 = @simp.pure_rewrite_rule(@list.List([@float_theory.float_of_num(), @float_theory.min_exp_def()]))
-  let t2069 = @simp.pure_rewrite_rule(@list.List([@more_float.float1_eq(), @more_float.float2_eq(), @more_float.num2_eq()]))
+  let t2071 = @simp.pure_rewrite_rule(@list.List([@float_theory.thm("FLOAT_OF_NUM"), @float_theory.thm("min_exp_def")]))
+  let t2069 = @simp.pure_rewrite_rule(@list.List([@more_float.thm("float1_eq"), @more_float.thm("float2_eq"), @more_float.thm("num2_eq")]))
   thm_store.set("exp_second_lemma''", (fn(x2072 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x2070 : @kernel.Thm) -> @kernel.Thm raise {
       t2069(@arith_nat.numerals_to_num(x2070))
@@ -3899,12 +3581,6 @@ fn step_67() -> Unit raise {
   })((fn(x2073 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x2073.0, x2073.1)
   })(t2075)))
-}
-
-///|
-/// `M_taylor_arith.exp_second_lemma''`
-pub fn exp_second_lemma_p_p() -> @kernel.Thm {
-  thm_store.get("exp_second_lemma''")
 }
 
 ///|
@@ -3938,7 +3614,7 @@ pub fn eval_m_taylor_exp(x2076 : Int64, x2077 : Int64, x2078 : Int64, x2079 : @k
   let t2085 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_lemma0 = ((x2084 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var), (y_tm, y_var)]), x2084))((fn(x2087 : @kernel.Thm) -> @kernel.Thm {
     ((x2086 : @kernel.Thm) => @kernel.inst_type(t2085, x2086))(x2087)
-  })(exp_partial_lemma_p()))
+  })(thm_store.get("exp_partial_lemma'")))
   let exp : (@kernel.Thm) -> @kernel.Thm raise = (x2088 : @kernel.Thm) => @exp_eval.float_interval_exp(p_lin, x2088)
   let u_bounds = exp(bounds1_th)
   let u_lin : (@kernel.Thm) -> @kernel.Thm raise = fn(x2089 : @kernel.Thm) -> @kernel.Thm raise {
@@ -3965,11 +3641,11 @@ pub fn eval_m_taylor_exp(x2076 : Int64, x2077 : Int64, x2078 : Int64, x2079 : @k
   let t2096 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_second_lemma0 = ((x2095 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var)]), x2095))((fn(x2098 : @kernel.Thm) -> @kernel.Thm {
     ((x2097 : @kernel.Thm) => @kernel.inst_type(t2096, x2097))(x2098)
-  })(exp_second_lemma_p()))
+  })(thm_store.get("exp_second_lemma'")))
   let t2100 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_second_lemma1 = ((x2099 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var)]), x2099))((fn(x2102 : @kernel.Thm) -> @kernel.Thm {
     ((x2101 : @kernel.Thm) => @kernel.inst_type(t2100, x2101))(x2102)
-  })(exp_second_lemma_p_p()))
+  })(thm_store.get("exp_second_lemma''")))
   let d1_bounds = @lib.map(fn(x2103 : Int64) -> @kernel.Thm raise {
     let i = x2103
     let th0_1 = @m_taylor.eval_m_taylor_partial_bound(n)(p_second)(i)(taylor1_th)
@@ -4041,7 +3717,7 @@ pub fn eval_m_taylor_exp(x2076 : Int64, x2077 : Int64, x2078 : Int64, x2079 : @k
     })(((x2131 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var), (domain_tm, domain_var), (y_tm, y_var), (w_tm, w_var), (bounds_tm, @misc_vars.bounds_var()), (d_bounds_list, @misc_vars.d_bounds_list_var()), (dd_list, @misc_vars.dd_bounds_list_var())]), x2131))(x2132))
   })((fn(x2135 : @kernel.Thm) -> @kernel.Thm {
     ((x2134 : @kernel.Thm) => @kernel.inst_type(t2133, x2134))(x2135)
-  })(mk_m_taylor_exp_p()))
+  })(thm_store.get("MK_M_TAYLOR_EXP'")))
   let eq_th = unary_beta_gen_eq(f1_tm, x_var, exp_tm())
   m_taylor_interval_norm(th, eq_th)
 }
@@ -4054,12 +3730,6 @@ fn step_68() -> Unit raise {
 }
 
 ///|
-/// `M_taylor_arith.log_partial_lemma'`
-pub fn log_partial_lemma_p() -> @kernel.Thm {
-  thm_store.get("log_partial_lemma'")
-}
-
-///|
 /// log_second_lemma'
 fn step_69() -> Unit raise {
   let t2137 = @simp.rewrite_tac(@list.List([]))
@@ -4067,26 +3737,14 @@ fn step_69() -> Unit raise {
 }
 
 ///|
-/// `M_taylor_arith.log_second_lemma'`
-pub fn log_second_lemma_p() -> @kernel.Thm {
-  thm_store.get("log_second_lemma'")
-}
-
-///|
 /// log_second_lemma''
 fn step_70() -> Unit raise {
   let t2139 = @simp.rewrite_tac(@list.List([]))
   let t2140 = (@term_syntax.parse_term("all_n(1, (list : List[(Real, Real)]), (j : Num) => (int : (Real, Real)) => interval_arith(-pow(inv((f : (Cart[Real, N]) -> Real)((x : Cart[Real, N]))), 2) * partial(j, f, x) * partial((i : Num), f, x) + inv(f(x)) * partial2(j, i, f, x), int)) == ((i : Num) => (list : List[(Real, Real)]) => all_n(1, list, (j : Num) => (int : (Real, Real)) => interval_arith(-pow(inv(f(x)), 2) * partial(j, f, x) * partial(i, f, x) + inv(f(x)) * partial2(j, i, f, x), int)))(i, list)"), t2139)
-  let t2141 = @simp.pure_rewrite_rule(@list.List([@equal.gsym(@more_float.num1_eq())]))
+  let t2141 = @simp.pure_rewrite_rule(@list.List([@equal.gsym(@more_float.thm("num1_eq"))]))
   thm_store.set("log_second_lemma''", t2141((fn(x2138 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x2138.0, x2138.1)
   })(t2140)))
-}
-
-///|
-/// `M_taylor_arith.log_second_lemma''`
-pub fn log_second_lemma_p_p() -> @kernel.Thm {
-  thm_store.get("log_second_lemma''")
 }
 
 ///|
@@ -4124,7 +3782,7 @@ pub fn eval_m_taylor_log(x2142 : Int64, x2143 : Int64, x2144 : Int64, x2145 : @k
   let t2152 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_lemma0 = ((x2151 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var), (y_tm, y_var)]), x2151))((fn(x2154 : @kernel.Thm) -> @kernel.Thm {
     ((x2153 : @kernel.Thm) => @kernel.inst_type(t2152, x2153))(x2154)
-  })(log_partial_lemma_p()))
+  })(thm_store.get("log_partial_lemma'")))
   let inv : (@kernel.Thm) -> @kernel.Thm raise = @more_float.float_interval_inv(p_lin)
   let u_bounds = inv(bounds1_th)
   let u_lin : (@kernel.Thm) -> @kernel.Thm raise = fn(x2155 : @kernel.Thm) -> @kernel.Thm raise {
@@ -4151,11 +3809,11 @@ pub fn eval_m_taylor_log(x2142 : Int64, x2143 : Int64, x2144 : Int64, x2145 : @k
   let t2162 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_second_lemma0 = ((x2161 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var)]), x2161))((fn(x2164 : @kernel.Thm) -> @kernel.Thm {
     ((x2163 : @kernel.Thm) => @kernel.inst_type(t2162, x2163))(x2164)
-  })(log_second_lemma_p()))
+  })(thm_store.get("log_second_lemma'")))
   let t2166 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_second_lemma1 = ((x2165 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var)]), x2165))((fn(x2168 : @kernel.Thm) -> @kernel.Thm {
     ((x2167 : @kernel.Thm) => @kernel.inst_type(t2166, x2167))(x2168)
-  })(log_second_lemma_p_p()))
+  })(thm_store.get("log_second_lemma''")))
   let d1_bounds = @lib.map(fn(x2169 : Int64) -> @kernel.Thm raise {
     let i = x2169
     let th0_1 = @m_taylor.eval_m_taylor_partial_bound(n)(p_second)(i)(taylor1_th)
@@ -4231,7 +3889,7 @@ pub fn eval_m_taylor_log(x2142 : Int64, x2143 : Int64, x2144 : Int64, x2145 : @k
     })(((x2201 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var), (f_bounds_tm, @misc_vars.f_bounds_var()), (domain_tm, domain_var), (y_tm, y_var), (w_tm, w_var), (bounds_tm, @misc_vars.bounds_var()), (d_bounds_list, @misc_vars.d_bounds_list_var()), (dd_list, @misc_vars.dd_bounds_list_var())]), x2201))(x2202))
   })((fn(x2205 : @kernel.Thm) -> @kernel.Thm {
     ((x2204 : @kernel.Thm) => @kernel.inst_type(t2203, x2204))(x2205)
-  })(mk_m_taylor_log_p()))
+  })(thm_store.get("MK_M_TAYLOR_LOG'")))
   let eq_th = unary_beta_gen_eq(f1_tm, x_var, log_tm())
   m_taylor_interval_norm(th, eq_th)
 }
@@ -4244,12 +3902,6 @@ fn step_71() -> Unit raise {
 }
 
 ///|
-/// `M_taylor_arith.atn_partial_lemma'`
-pub fn atn_partial_lemma_p() -> @kernel.Thm {
-  thm_store.get("atn_partial_lemma'")
-}
-
-///|
 /// atn_second_lemma'
 fn step_72() -> Unit raise {
   let t2207 = @simp.rewrite_tac(@list.List([]))
@@ -4257,18 +3909,12 @@ fn step_72() -> Unit raise {
 }
 
 ///|
-/// `M_taylor_arith.atn_second_lemma'`
-pub fn atn_second_lemma_p() -> @kernel.Thm {
-  thm_store.get("atn_second_lemma'")
-}
-
-///|
 /// atn_second_lemma''
 fn step_73() -> Unit raise {
   let t2213 = @simp.rewrite_tac(@list.List([]))
   let t2214 = (@term_syntax.parse_term("all_n(1, (list : List[(Real, Real)]), (j : Num) => (int : (Real, Real)) => interval_arith(-real_of_num(2) * (f : (Cart[Real, N]) -> Real)((x : Cart[Real, N])) * pow(inv(real_of_num(1) + f(x) * f(x)), 2) * partial(j, f, x) * partial((i : Num), f, x) + inv(real_of_num(1) + f(x) * f(x)) * partial2(j, i, f, x), int)) == ((i : Num) => (list : List[(Real, Real)]) => all_n(1, list, (j : Num) => (int : (Real, Real)) => interval_arith(-real_of_num(2) * f(x) * pow(inv(real_of_num(1) + f(x) * f(x)), 2) * partial(j, f, x) * partial(i, f, x) + inv(real_of_num(1) + f(x) * f(x)) * partial2(j, i, f, x), int)))(i, list)"), t2213)
-  let t2210 = @simp.pure_rewrite_rule(@list.List([@float_theory.float_of_num(), @float_theory.min_exp_def()]))
-  let t2208 = @simp.pure_rewrite_rule(@list.List([@more_float.float1_eq(), @more_float.float2_eq(), @more_float.num2_eq()]))
+  let t2210 = @simp.pure_rewrite_rule(@list.List([@float_theory.thm("FLOAT_OF_NUM"), @float_theory.thm("min_exp_def")]))
+  let t2208 = @simp.pure_rewrite_rule(@list.List([@more_float.thm("float1_eq"), @more_float.thm("float2_eq"), @more_float.thm("num2_eq")]))
   thm_store.set("atn_second_lemma''", (fn(x2211 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x2209 : @kernel.Thm) -> @kernel.Thm raise {
       t2208(@arith_nat.numerals_to_num(x2209))
@@ -4276,12 +3922,6 @@ fn step_73() -> Unit raise {
   })((fn(x2212 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x2212.0, x2212.1)
   })(t2214)))
-}
-
-///|
-/// `M_taylor_arith.atn_second_lemma''`
-pub fn atn_second_lemma_p_p() -> @kernel.Thm {
-  thm_store.get("atn_second_lemma''")
 }
 
 ///|
@@ -4315,7 +3955,7 @@ pub fn eval_m_taylor_atn(x2215 : Int64, x2216 : Int64, x2217 : Int64, x2218 : @k
   let t2224 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_lemma0 = ((x2223 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var), (y_tm, y_var)]), x2223))((fn(x2226 : @kernel.Thm) -> @kernel.Thm {
     ((x2225 : @kernel.Thm) => @kernel.inst_type(t2224, x2225))(x2226)
-  })(atn_partial_lemma_p()))
+  })(thm_store.get("atn_partial_lemma'")))
   let t2231 = @arith_float.float_interval_mul(p_lin)
   let (inv, op_plus, op_star) = (@more_float.float_interval_inv(p_lin), fn(x2229 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
     fn(x2230 : @kernel.Thm) -> @kernel.Thm raise {
@@ -4323,7 +3963,7 @@ pub fn eval_m_taylor_atn(x2215 : Int64, x2216 : Int64, x2217 : Int64, x2218 : @k
     }
   }, t2231)
   let t2232 = op_star(bounds1_th)(bounds1_th)
-  let u_bounds = inv(op_plus(@more_float.one_interval())(t2232))
+  let u_bounds = inv(op_plus(@more_float.thm("one_interval"))(t2232))
   let u_lin : (@kernel.Thm) -> @kernel.Thm raise = fn(x2233 : @kernel.Thm) -> @kernel.Thm raise {
     let th1 = x2233
     let op_star_1 : (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = @arith_float.float_interval_mul(p_lin)
@@ -4348,11 +3988,11 @@ pub fn eval_m_taylor_atn(x2215 : Int64, x2216 : Int64, x2217 : Int64, x2218 : @k
   let t2240 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_second_lemma0 = ((x2239 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var)]), x2239))((fn(x2242 : @kernel.Thm) -> @kernel.Thm {
     ((x2241 : @kernel.Thm) => @kernel.inst_type(t2240, x2241))(x2242)
-  })(atn_second_lemma_p()))
+  })(thm_store.get("atn_second_lemma'")))
   let t2244 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_second_lemma1 = ((x2243 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var)]), x2243))((fn(x2246 : @kernel.Thm) -> @kernel.Thm {
     ((x2245 : @kernel.Thm) => @kernel.inst_type(t2244, x2245))(x2246)
-  })(atn_second_lemma_p_p()))
+  })(thm_store.get("atn_second_lemma''")))
   let d1_bounds = @lib.map(fn(x2247 : Int64) -> @kernel.Thm raise {
     let i = x2247
     let th0_1 = @m_taylor.eval_m_taylor_partial_bound(n)(p_second)(i)(taylor1_th)
@@ -4365,9 +4005,9 @@ pub fn eval_m_taylor_atn(x2215 : Int64, x2216 : Int64, x2217 : Int64, x2218 : @k
     }
   }, t2253, (x2252 : @kernel.Thm) => @float_pow.float_interval_pow(p_second, 2L, x2252))
   let t2254 = op_star_2(f1_bound)(f1_bound)
-  let inv_one_ff = inv_1(op_plus_1(@more_float.one_interval())(t2254))
+  let inv_one_ff = inv_1(op_plus_1(@more_float.thm("one_interval"))(t2254))
   let t2255 = pow2(inv_one_ff)
-  let (d1_th0, d2_th0) = (inv_one_ff, op_star_2(op_star_2(@more_float.neg_two_interval())(f1_bound))(t2255))
+  let (d1_th0, d2_th0) = (inv_one_ff, op_star_2(op_star_2(@more_float.thm("neg_two_interval"))(f1_bound))(t2255))
   let u_second2 : (@kernel.Thm) -> @kernel.Thm raise = fn(x2256 : @kernel.Thm) -> @kernel.Thm raise {
     let th1_1 = x2256
     let i_tm_1 = (fn(x2257 : @kernel.Term) -> @kernel.Term raise {
@@ -4431,7 +4071,7 @@ pub fn eval_m_taylor_atn(x2215 : Int64, x2216 : Int64, x2217 : Int64, x2218 : @k
     })(((x2282 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var), (domain_tm, domain_var), (y_tm, y_var), (w_tm, w_var), (bounds_tm, @misc_vars.bounds_var()), (d_bounds_list, @misc_vars.d_bounds_list_var()), (dd_list, @misc_vars.dd_bounds_list_var())]), x2282))(x2283))
   })((fn(x2286 : @kernel.Thm) -> @kernel.Thm {
     ((x2285 : @kernel.Thm) => @kernel.inst_type(t2284, x2285))(x2286)
-  })(mk_m_taylor_atn_p()))
+  })(thm_store.get("MK_M_TAYLOR_ATN'")))
   let eq_th = unary_beta_gen_eq(f1_tm, x_var, atn_tm())
   m_taylor_interval_norm(th, eq_th)
 }
@@ -4444,12 +4084,6 @@ fn step_74() -> Unit raise {
 }
 
 ///|
-/// `M_taylor_arith.cos_partial_lemma'`
-pub fn cos_partial_lemma_p() -> @kernel.Thm {
-  thm_store.get("cos_partial_lemma'")
-}
-
-///|
 /// cos_second_lemma'
 fn step_75() -> Unit raise {
   let t2288 = @simp.rewrite_tac(@list.List([]))
@@ -4457,18 +4091,12 @@ fn step_75() -> Unit raise {
 }
 
 ///|
-/// `M_taylor_arith.cos_second_lemma'`
-pub fn cos_second_lemma_p() -> @kernel.Thm {
-  thm_store.get("cos_second_lemma'")
-}
-
-///|
 /// cos_second_lemma''
 fn step_76() -> Unit raise {
   let t2294 = @simp.rewrite_tac(@list.List([]))
   let t2295 = (@term_syntax.parse_term("all_n(1, (list : List[(Real, Real)]), (j : Num) => (int : (Real, Real)) => interval_arith(-(cos((f : (Cart[Real, N]) -> Real)((x : Cart[Real, N]))) * partial(j, f, x) * partial((i : Num), f, x) + sin(f(x)) * partial2(j, i, f, x)), int)) == ((i : Num) => (list : List[(Real, Real)]) => all_n(1, list, (j : Num) => (int : (Real, Real)) => interval_arith(-(cos(f(x)) * partial(j, f, x) * partial(i, f, x) + sin(f(x)) * partial2(j, i, f, x)), int)))(i, list)"), t2294)
-  let t2291 = @simp.pure_rewrite_rule(@list.List([@float_theory.float_of_num(), @float_theory.min_exp_def()]))
-  let t2289 = @simp.pure_rewrite_rule(@list.List([@more_float.float1_eq(), @more_float.float2_eq(), @more_float.num2_eq()]))
+  let t2291 = @simp.pure_rewrite_rule(@list.List([@float_theory.thm("FLOAT_OF_NUM"), @float_theory.thm("min_exp_def")]))
+  let t2289 = @simp.pure_rewrite_rule(@list.List([@more_float.thm("float1_eq"), @more_float.thm("float2_eq"), @more_float.thm("num2_eq")]))
   thm_store.set("cos_second_lemma''", (fn(x2292 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x2290 : @kernel.Thm) -> @kernel.Thm raise {
       t2289(@arith_nat.numerals_to_num(x2290))
@@ -4476,12 +4104,6 @@ fn step_76() -> Unit raise {
   })((fn(x2293 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x2293.0, x2293.1)
   })(t2295)))
-}
-
-///|
-/// `M_taylor_arith.cos_second_lemma''`
-pub fn cos_second_lemma_p_p() -> @kernel.Thm {
-  thm_store.get("cos_second_lemma''")
 }
 
 ///|
@@ -4515,7 +4137,7 @@ pub fn eval_m_taylor_cos(x2296 : Int64, x2297 : Int64, x2298 : Int64, x2299 : @k
   let t2305 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_lemma0 = ((x2304 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var), (y_tm, y_var)]), x2304))((fn(x2307 : @kernel.Thm) -> @kernel.Thm {
     ((x2306 : @kernel.Thm) => @kernel.inst_type(t2305, x2306))(x2307)
-  })(cos_partial_lemma_p()))
+  })(thm_store.get("cos_partial_lemma'")))
   let (sin, neg) = ((x2308 : @kernel.Thm) => @sin_eval.float_interval_sin(p_lin, x2308), @arith_float.float_interval_neg_v1)
   let u_bounds = neg(sin(bounds1_th))
   let u_lin : (@kernel.Thm) -> @kernel.Thm raise = fn(x2309 : @kernel.Thm) -> @kernel.Thm raise {
@@ -4542,11 +4164,11 @@ pub fn eval_m_taylor_cos(x2296 : Int64, x2297 : Int64, x2298 : Int64, x2299 : @k
   let t2316 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_second_lemma0 = ((x2315 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var)]), x2315))((fn(x2318 : @kernel.Thm) -> @kernel.Thm {
     ((x2317 : @kernel.Thm) => @kernel.inst_type(t2316, x2317))(x2318)
-  })(cos_second_lemma_p()))
+  })(thm_store.get("cos_second_lemma'")))
   let t2320 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_second_lemma1 = ((x2319 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var)]), x2319))((fn(x2322 : @kernel.Thm) -> @kernel.Thm {
     ((x2321 : @kernel.Thm) => @kernel.inst_type(t2320, x2321))(x2322)
-  })(cos_second_lemma_p_p()))
+  })(thm_store.get("cos_second_lemma''")))
   let d1_bounds = @lib.map(fn(x2323 : Int64) -> @kernel.Thm raise {
     let i = x2323
     let th0_1 = @m_taylor.eval_m_taylor_partial_bound(n)(p_second)(i)(taylor1_th)
@@ -4619,7 +4241,7 @@ pub fn eval_m_taylor_cos(x2296 : Int64, x2297 : Int64, x2298 : Int64, x2299 : @k
     })(((x2353 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var), (domain_tm, domain_var), (y_tm, y_var), (w_tm, w_var), (bounds_tm, @misc_vars.bounds_var()), (d_bounds_list, @misc_vars.d_bounds_list_var()), (dd_list, @misc_vars.dd_bounds_list_var())]), x2353))(x2354))
   })((fn(x2357 : @kernel.Thm) -> @kernel.Thm {
     ((x2356 : @kernel.Thm) => @kernel.inst_type(t2355, x2356))(x2357)
-  })(mk_m_taylor_cos_p()))
+  })(thm_store.get("MK_M_TAYLOR_COS'")))
   let eq_th = unary_beta_gen_eq(f1_tm, x_var, cos_tm())
   m_taylor_interval_norm(th, eq_th)
 }
@@ -4632,12 +4254,6 @@ fn step_77() -> Unit raise {
 }
 
 ///|
-/// `M_taylor_arith.sin_partial_lemma'`
-pub fn sin_partial_lemma_p() -> @kernel.Thm {
-  thm_store.get("sin_partial_lemma'")
-}
-
-///|
 /// sin_second_lemma'
 fn step_78() -> Unit raise {
   let t2359 = @simp.rewrite_tac(@list.List([]))
@@ -4645,18 +4261,12 @@ fn step_78() -> Unit raise {
 }
 
 ///|
-/// `M_taylor_arith.sin_second_lemma'`
-pub fn sin_second_lemma_p() -> @kernel.Thm {
-  thm_store.get("sin_second_lemma'")
-}
-
-///|
 /// sin_second_lemma''
 fn step_79() -> Unit raise {
   let t2365 = @simp.rewrite_tac(@list.List([]))
   let t2366 = (@term_syntax.parse_term("all_n(1, (list : List[(Real, Real)]), (j : Num) => (int : (Real, Real)) => interval_arith(-sin((f : (Cart[Real, N]) -> Real)((x : Cart[Real, N]))) * partial(j, f, x) * partial((i : Num), f, x) + cos(f(x)) * partial2(j, i, f, x), int)) == ((i : Num) => (list : List[(Real, Real)]) => all_n(1, list, (j : Num) => (int : (Real, Real)) => interval_arith(-sin(f(x)) * partial(j, f, x) * partial(i, f, x) + cos(f(x)) * partial2(j, i, f, x), int)))(i, list)"), t2365)
-  let t2362 = @simp.pure_rewrite_rule(@list.List([@float_theory.float_of_num(), @float_theory.min_exp_def()]))
-  let t2360 = @simp.pure_rewrite_rule(@list.List([@more_float.float1_eq(), @more_float.float2_eq(), @more_float.num2_eq()]))
+  let t2362 = @simp.pure_rewrite_rule(@list.List([@float_theory.thm("FLOAT_OF_NUM"), @float_theory.thm("min_exp_def")]))
+  let t2360 = @simp.pure_rewrite_rule(@list.List([@more_float.thm("float1_eq"), @more_float.thm("float2_eq"), @more_float.thm("num2_eq")]))
   thm_store.set("sin_second_lemma''", (fn(x2363 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x2361 : @kernel.Thm) -> @kernel.Thm raise {
       t2360(@arith_nat.numerals_to_num(x2361))
@@ -4664,12 +4274,6 @@ fn step_79() -> Unit raise {
   })((fn(x2364 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x2364.0, x2364.1)
   })(t2366)))
-}
-
-///|
-/// `M_taylor_arith.sin_second_lemma''`
-pub fn sin_second_lemma_p_p() -> @kernel.Thm {
-  thm_store.get("sin_second_lemma''")
 }
 
 ///|
@@ -4703,7 +4307,7 @@ pub fn eval_m_taylor_sin(x2367 : Int64, x2368 : Int64, x2369 : Int64, x2370 : @k
   let t2376 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_lemma0 = ((x2375 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var), (y_tm, y_var)]), x2375))((fn(x2378 : @kernel.Thm) -> @kernel.Thm {
     ((x2377 : @kernel.Thm) => @kernel.inst_type(t2376, x2377))(x2378)
-  })(sin_partial_lemma_p()))
+  })(thm_store.get("sin_partial_lemma'")))
   let cos : (@kernel.Thm) -> @kernel.Thm raise = (x2379 : @kernel.Thm) => @cos_eval.float_interval_cos(p_lin, x2379)
   let u_bounds = cos(bounds1_th)
   let u_lin : (@kernel.Thm) -> @kernel.Thm raise = fn(x2380 : @kernel.Thm) -> @kernel.Thm raise {
@@ -4730,11 +4334,11 @@ pub fn eval_m_taylor_sin(x2367 : Int64, x2368 : Int64, x2369 : Int64, x2370 : @k
   let t2387 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_second_lemma0 = ((x2386 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var)]), x2386))((fn(x2389 : @kernel.Thm) -> @kernel.Thm {
     ((x2388 : @kernel.Thm) => @kernel.inst_type(t2387, x2388))(x2389)
-  })(sin_second_lemma_p()))
+  })(thm_store.get("sin_second_lemma'")))
   let t2391 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_second_lemma1 = ((x2390 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var)]), x2390))((fn(x2393 : @kernel.Thm) -> @kernel.Thm {
     ((x2392 : @kernel.Thm) => @kernel.inst_type(t2391, x2392))(x2393)
-  })(sin_second_lemma_p_p()))
+  })(thm_store.get("sin_second_lemma''")))
   let d1_bounds = @lib.map(fn(x2394 : Int64) -> @kernel.Thm raise {
     let i = x2394
     let th0_1 = @m_taylor.eval_m_taylor_partial_bound(n)(p_second)(i)(taylor1_th)
@@ -4807,7 +4411,7 @@ pub fn eval_m_taylor_sin(x2367 : Int64, x2368 : Int64, x2369 : Int64, x2370 : @k
     })(((x2424 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var), (domain_tm, domain_var), (y_tm, y_var), (w_tm, w_var), (bounds_tm, @misc_vars.bounds_var()), (d_bounds_list, @misc_vars.d_bounds_list_var()), (dd_list, @misc_vars.dd_bounds_list_var())]), x2424))(x2425))
   })((fn(x2428 : @kernel.Thm) -> @kernel.Thm {
     ((x2427 : @kernel.Thm) => @kernel.inst_type(t2426, x2427))(x2428)
-  })(mk_m_taylor_sin_p()))
+  })(thm_store.get("MK_M_TAYLOR_SIN'")))
   let eq_th = unary_beta_gen_eq(f1_tm, x_var, sin_tm())
   m_taylor_interval_norm(th, eq_th)
 }
@@ -4820,12 +4424,6 @@ fn step_80() -> Unit raise {
 }
 
 ///|
-/// `M_taylor_arith.asn_partial_lemma'`
-pub fn asn_partial_lemma_p() -> @kernel.Thm {
-  thm_store.get("asn_partial_lemma'")
-}
-
-///|
 /// asn_second_lemma'
 fn step_81() -> Unit raise {
   let t2430 = @simp.rewrite_tac(@list.List([]))
@@ -4833,18 +4431,12 @@ fn step_81() -> Unit raise {
 }
 
 ///|
-/// `M_taylor_arith.asn_second_lemma'`
-pub fn asn_second_lemma_p() -> @kernel.Thm {
-  thm_store.get("asn_second_lemma'")
-}
-
-///|
 /// asn_second_lemma''
 fn step_82() -> Unit raise {
   let t2436 = @simp.rewrite_tac(@list.List([]))
   let t2437 = (@term_syntax.parse_term("all_n(1, (list : List[(Real, Real)]), (j : Num) => (int : (Real, Real)) => interval_arith((f : (Cart[Real, N]) -> Real)((x : Cart[Real, N])) / sqrt(pow(real_of_num(1) - f(x) * f(x), 3)) * partial(j, f, x) * partial((i : Num), f, x) + inv(sqrt(real_of_num(1) - f(x) * f(x))) * partial2(j, i, f, x), int)) == ((i : Num) => (list : List[(Real, Real)]) => all_n(1, list, (j : Num) => (int : (Real, Real)) => interval_arith(f(x) / sqrt(pow(real_of_num(1) - f(x) * f(x), 3)) * partial(j, f, x) * partial(i, f, x) + inv(sqrt(real_of_num(1) - f(x) * f(x))) * partial2(j, i, f, x), int)))(i, list)"), t2436)
-  let t2433 = @simp.pure_rewrite_rule(@list.List([@float_theory.float_of_num(), @float_theory.min_exp_def()]))
-  let t2431 = @simp.pure_rewrite_rule(@list.List([@more_float.float1_eq(), @more_float.float2_eq(), @more_float.num3_eq(), @more_float.num2_eq()]))
+  let t2433 = @simp.pure_rewrite_rule(@list.List([@float_theory.thm("FLOAT_OF_NUM"), @float_theory.thm("min_exp_def")]))
+  let t2431 = @simp.pure_rewrite_rule(@list.List([@more_float.thm("float1_eq"), @more_float.thm("float2_eq"), @more_float.thm("num3_eq"), @more_float.thm("num2_eq")]))
   thm_store.set("asn_second_lemma''", (fn(x2434 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x2432 : @kernel.Thm) -> @kernel.Thm raise {
       t2431(@arith_nat.numerals_to_num(x2432))
@@ -4852,12 +4444,6 @@ fn step_82() -> Unit raise {
   })((fn(x2435 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x2435.0, x2435.1)
   })(t2437)))
-}
-
-///|
-/// `M_taylor_arith.asn_second_lemma''`
-pub fn asn_second_lemma_p_p() -> @kernel.Thm {
-  thm_store.get("asn_second_lemma''")
 }
 
 ///|
@@ -4895,7 +4481,7 @@ pub fn eval_m_taylor_asn(x2438 : Int64, x2439 : Int64, x2440 : Int64, x2441 : @k
   let t2448 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_lemma0 = ((x2447 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var), (y_tm, y_var)]), x2447))((fn(x2450 : @kernel.Thm) -> @kernel.Thm {
     ((x2449 : @kernel.Thm) => @kernel.inst_type(t2448, x2449))(x2450)
-  })(asn_partial_lemma_p()))
+  })(thm_store.get("asn_partial_lemma'")))
   let (inv, sqrt) = (@more_float.float_interval_inv(p_lin), (x2451 : @kernel.Thm) => @arith_float.float_interval_sqrt_v1(p_lin, x2451))
   let (op_star, op_minus) = (@arith_float.float_interval_mul(p_lin), fn(x2454 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
     fn(x2455 : @kernel.Thm) -> @kernel.Thm raise {
@@ -4903,7 +4489,7 @@ pub fn eval_m_taylor_asn(x2438 : Int64, x2439 : Int64, x2440 : Int64, x2441 : @k
     }
   })
   let t2456 = op_star(bounds1_th)(bounds1_th)
-  let u_bounds = inv(sqrt(op_minus(@more_float.one_interval())(t2456)))
+  let u_bounds = inv(sqrt(op_minus(@more_float.thm("one_interval"))(t2456)))
   let u_lin : (@kernel.Thm) -> @kernel.Thm raise = fn(x2457 : @kernel.Thm) -> @kernel.Thm raise {
     let th1 = x2457
     let op_star_1 : (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = @arith_float.float_interval_mul(p_lin)
@@ -4928,11 +4514,11 @@ pub fn eval_m_taylor_asn(x2438 : Int64, x2439 : Int64, x2440 : Int64, x2441 : @k
   let t2464 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_second_lemma0 = ((x2463 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var)]), x2463))((fn(x2466 : @kernel.Thm) -> @kernel.Thm {
     ((x2465 : @kernel.Thm) => @kernel.inst_type(t2464, x2465))(x2466)
-  })(asn_second_lemma_p()))
+  })(thm_store.get("asn_second_lemma'")))
   let t2468 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_second_lemma1 = ((x2467 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var)]), x2467))((fn(x2470 : @kernel.Thm) -> @kernel.Thm {
     ((x2469 : @kernel.Thm) => @kernel.inst_type(t2468, x2469))(x2470)
-  })(asn_second_lemma_p_p()))
+  })(thm_store.get("asn_second_lemma''")))
   let d1_bounds = @lib.map(fn(x2471 : Int64) -> @kernel.Thm raise {
     let i = x2471
     let th0_1 = @m_taylor.eval_m_taylor_partial_bound(n)(p_second)(i)(taylor1_th)
@@ -4950,7 +4536,7 @@ pub fn eval_m_taylor_asn(x2438 : Int64, x2439 : Int64, x2440 : Int64, x2441 : @k
   })
   let pow3 : (@kernel.Thm) -> @kernel.Thm raise = (x2481 : @kernel.Thm) => @float_pow.float_interval_pow(p_second, 3L, x2481)
   let t2482 = op_star_2(f1_bound)(f1_bound)
-  let ff_1 = op_minus_1(@more_float.one_interval())(t2482)
+  let ff_1 = op_minus_1(@more_float.thm("one_interval"))(t2482)
   let t2483 = sqrt_1(pow3(ff_1))
   let t2484 = op_slash(f1_bound)(t2483)
   let (d1_th0, d2_th0) = (inv_1(sqrt_1(ff_1)), t2484)
@@ -5021,7 +4607,7 @@ pub fn eval_m_taylor_asn(x2438 : Int64, x2439 : Int64, x2440 : Int64, x2441 : @k
     })(((x2515 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var), (f_bounds_tm, @misc_vars.f_bounds_var()), (domain_tm, domain_var), (y_tm, y_var), (w_tm, w_var), (bounds_tm, @misc_vars.bounds_var()), (d_bounds_list, @misc_vars.d_bounds_list_var()), (dd_list, @misc_vars.dd_bounds_list_var())]), x2515))(x2516))
   })((fn(x2519 : @kernel.Thm) -> @kernel.Thm {
     ((x2518 : @kernel.Thm) => @kernel.inst_type(t2517, x2518))(x2519)
-  })(mk_m_taylor_asn_p()))
+  })(thm_store.get("MK_M_TAYLOR_ASN'")))
   let eq_th = unary_beta_gen_eq(f1_tm, x_var, asn_tm())
   m_taylor_interval_norm(th, eq_th)
 }
@@ -5034,12 +4620,6 @@ fn step_83() -> Unit raise {
 }
 
 ///|
-/// `M_taylor_arith.acs_partial_lemma'`
-pub fn acs_partial_lemma_p() -> @kernel.Thm {
-  thm_store.get("acs_partial_lemma'")
-}
-
-///|
 /// acs_second_lemma'
 fn step_84() -> Unit raise {
   let t2521 = @simp.rewrite_tac(@list.List([]))
@@ -5047,18 +4627,12 @@ fn step_84() -> Unit raise {
 }
 
 ///|
-/// `M_taylor_arith.acs_second_lemma'`
-pub fn acs_second_lemma_p() -> @kernel.Thm {
-  thm_store.get("acs_second_lemma'")
-}
-
-///|
 /// acs_second_lemma''
 fn step_85() -> Unit raise {
   let t2527 = @simp.rewrite_tac(@list.List([]))
   let t2528 = (@term_syntax.parse_term("all_n(1, (list : List[(Real, Real)]), (j : Num) => (int : (Real, Real)) => interval_arith(-((f : (Cart[Real, N]) -> Real)((x : Cart[Real, N])) / sqrt(pow(real_of_num(1) - f(x) * f(x), 3))) * partial(j, f, x) * partial((i : Num), f, x) - inv(sqrt(real_of_num(1) - f(x) * f(x))) * partial2(j, i, f, x), int)) == ((i : Num) => (list : List[(Real, Real)]) => all_n(1, list, (j : Num) => (int : (Real, Real)) => interval_arith(-(f(x) / sqrt(pow(real_of_num(1) - f(x) * f(x), 3))) * partial(j, f, x) * partial(i, f, x) - inv(sqrt(real_of_num(1) - f(x) * f(x))) * partial2(j, i, f, x), int)))(i, list)"), t2527)
-  let t2524 = @simp.pure_rewrite_rule(@list.List([@float_theory.float_of_num(), @float_theory.min_exp_def()]))
-  let t2522 = @simp.pure_rewrite_rule(@list.List([@more_float.float1_eq(), @more_float.float2_eq(), @more_float.num3_eq(), @more_float.num2_eq()]))
+  let t2524 = @simp.pure_rewrite_rule(@list.List([@float_theory.thm("FLOAT_OF_NUM"), @float_theory.thm("min_exp_def")]))
+  let t2522 = @simp.pure_rewrite_rule(@list.List([@more_float.thm("float1_eq"), @more_float.thm("float2_eq"), @more_float.thm("num3_eq"), @more_float.thm("num2_eq")]))
   thm_store.set("acs_second_lemma''", (fn(x2525 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x2523 : @kernel.Thm) -> @kernel.Thm raise {
       t2522(@arith_nat.numerals_to_num(x2523))
@@ -5066,12 +4640,6 @@ fn step_85() -> Unit raise {
   })((fn(x2526 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x2526.0, x2526.1)
   })(t2528)))
-}
-
-///|
-/// `M_taylor_arith.acs_second_lemma''`
-pub fn acs_second_lemma_p_p() -> @kernel.Thm {
-  thm_store.get("acs_second_lemma''")
 }
 
 ///|
@@ -5109,7 +4677,7 @@ pub fn eval_m_taylor_acs(x2529 : Int64, x2530 : Int64, x2531 : Int64, x2532 : @k
   let t2539 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_lemma0 = ((x2538 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var), (y_tm, y_var)]), x2538))((fn(x2541 : @kernel.Thm) -> @kernel.Thm {
     ((x2540 : @kernel.Thm) => @kernel.inst_type(t2539, x2540))(x2541)
-  })(acs_partial_lemma_p()))
+  })(thm_store.get("acs_partial_lemma'")))
   let (inv, sqrt, neg) = (@more_float.float_interval_inv(p_lin), (x2542 : @kernel.Thm) => @arith_float.float_interval_sqrt_v1(p_lin, x2542), @arith_float.float_interval_neg_v1)
   let (op_star, op_minus) = (@arith_float.float_interval_mul(p_lin), fn(x2545 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
     fn(x2546 : @kernel.Thm) -> @kernel.Thm raise {
@@ -5117,7 +4685,7 @@ pub fn eval_m_taylor_acs(x2529 : Int64, x2530 : Int64, x2531 : Int64, x2532 : @k
     }
   })
   let t2547 = op_star(bounds1_th)(bounds1_th)
-  let u_bounds = neg(inv(sqrt(op_minus(@more_float.one_interval())(t2547))))
+  let u_bounds = neg(inv(sqrt(op_minus(@more_float.thm("one_interval"))(t2547))))
   let u_lin : (@kernel.Thm) -> @kernel.Thm raise = fn(x2548 : @kernel.Thm) -> @kernel.Thm raise {
     let th1 = x2548
     let op_star_1 : (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = @arith_float.float_interval_mul(p_lin)
@@ -5142,11 +4710,11 @@ pub fn eval_m_taylor_acs(x2529 : Int64, x2530 : Int64, x2531 : Int64, x2532 : @k
   let t2555 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_second_lemma0 = ((x2554 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var)]), x2554))((fn(x2557 : @kernel.Thm) -> @kernel.Thm {
     ((x2556 : @kernel.Thm) => @kernel.inst_type(t2555, x2556))(x2557)
-  })(acs_second_lemma_p()))
+  })(thm_store.get("acs_second_lemma'")))
   let t2559 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_second_lemma1 = ((x2558 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var)]), x2558))((fn(x2561 : @kernel.Thm) -> @kernel.Thm {
     ((x2560 : @kernel.Thm) => @kernel.inst_type(t2559, x2560))(x2561)
-  })(acs_second_lemma_p_p()))
+  })(thm_store.get("acs_second_lemma''")))
   let d1_bounds = @lib.map(fn(x2562 : Int64) -> @kernel.Thm raise {
     let i = x2562
     let th0_1 = @m_taylor.eval_m_taylor_partial_bound(n)(p_second)(i)(taylor1_th)
@@ -5164,7 +4732,7 @@ pub fn eval_m_taylor_acs(x2529 : Int64, x2530 : Int64, x2531 : Int64, x2532 : @k
   })
   let pow3 : (@kernel.Thm) -> @kernel.Thm raise = (x2572 : @kernel.Thm) => @float_pow.float_interval_pow(p_second, 3L, x2572)
   let t2573 = op_star_2(f1_bound)(f1_bound)
-  let ff_1 = op_minus_1(@more_float.one_interval())(t2573)
+  let ff_1 = op_minus_1(@more_float.thm("one_interval"))(t2573)
   let t2574 = sqrt_1(pow3(ff_1))
   let t2575 = neg_1(op_slash(f1_bound)(t2574))
   let (d1_th0, d2_th0) = (inv_1(sqrt_1(ff_1)), t2575)
@@ -5235,7 +4803,7 @@ pub fn eval_m_taylor_acs(x2529 : Int64, x2530 : Int64, x2531 : Int64, x2532 : @k
     })(((x2606 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var), (f_bounds_tm, @misc_vars.f_bounds_var()), (domain_tm, domain_var), (y_tm, y_var), (w_tm, w_var), (bounds_tm, @misc_vars.bounds_var()), (d_bounds_list, @misc_vars.d_bounds_list_var()), (dd_list, @misc_vars.dd_bounds_list_var())]), x2606))(x2607))
   })((fn(x2610 : @kernel.Thm) -> @kernel.Thm {
     ((x2609 : @kernel.Thm) => @kernel.inst_type(t2608, x2609))(x2610)
-  })(mk_m_taylor_acs_p()))
+  })(thm_store.get("MK_M_TAYLOR_ACS'")))
   let eq_th = unary_beta_gen_eq(f1_tm, x_var, acs_tm())
   m_taylor_interval_norm(th, eq_th)
 }
@@ -5248,12 +4816,6 @@ fn step_86() -> Unit raise {
 }
 
 ///|
-/// `M_taylor_arith.matan_partial_lemma'`
-pub fn matan_partial_lemma_p() -> @kernel.Thm {
-  thm_store.get("matan_partial_lemma'")
-}
-
-///|
 /// matan_second_lemma'
 fn step_87() -> Unit raise {
   let t2612 = @simp.rewrite_tac(@list.List([]))
@@ -5261,17 +4823,11 @@ fn step_87() -> Unit raise {
 }
 
 ///|
-/// `M_taylor_arith.matan_second_lemma'`
-pub fn matan_second_lemma_p() -> @kernel.Thm {
-  thm_store.get("matan_second_lemma'")
-}
-
-///|
 /// matan_second_lemma''
 fn step_88() -> Unit raise {
   let t2616 = @simp.rewrite_tac(@list.List([]))
   let t2617 = (@term_syntax.parse_term("all_n(1, (list : List[(Real, Real)]), (j : Num) => (int : (Real, Real)) => interval_arith(ddmatan((f : (Cart[Real, N]) -> Real)((x : Cart[Real, N]))) * partial(j, f, x) * partial((i : Num), f, x) + dmatan(f(x)) * partial2(j, i, f, x), int)) == ((i : Num) => (list : List[(Real, Real)]) => all_n(1, list, (j : Num) => (int : (Real, Real)) => interval_arith(ddmatan(f(x)) * partial(j, f, x) * partial(i, f, x) + dmatan(f(x)) * partial2(j, i, f, x), int)))(i, list)"), t2616)
-  let t2613 = @simp.pure_rewrite_rule(@list.List([@float_theory.float_of_num(), @float_theory.min_exp_def()]))
+  let t2613 = @simp.pure_rewrite_rule(@list.List([@float_theory.thm("FLOAT_OF_NUM"), @float_theory.thm("min_exp_def")]))
   thm_store.set("matan_second_lemma''", (fn(x2614 : @kernel.Thm) -> @kernel.Thm raise {
     @arith_nat.numerals_to_num(t2613(x2614))
   })((fn(x2615 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
@@ -5280,17 +4836,11 @@ fn step_88() -> Unit raise {
 }
 
 ///|
-/// `M_taylor_arith.matan_second_lemma''`
-pub fn matan_second_lemma_p_p() -> @kernel.Thm {
-  thm_store.get("matan_second_lemma''")
-}
-
-///|
 /// neg_one_float
 fn step_89() -> Unit raise {
   neg_one_float_c.set(@equal.lhand((fn(x2618 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x2618)
-  })(float_neg1_eq())))
+  })(thm_store.get("float_neg1_eq"))))
 }
 
 ///|
@@ -5337,7 +4887,7 @@ pub fn eval_m_taylor_matan(x2619 : Int64, x2620 : Int64, x2621 : Int64, x2622 : 
   let t2629 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_lemma0 = ((x2628 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var), (y_tm, y_var)]), x2628))((fn(x2631 : @kernel.Thm) -> @kernel.Thm {
     ((x2630 : @kernel.Thm) => @kernel.inst_type(t2629, x2630))(x2631)
-  })(matan_partial_lemma_p()))
+  })(thm_store.get("matan_partial_lemma'")))
   let u_bounds = @matan_eval.float_interval_dmatan(p_lin)(bounds1_th)
   let u_lin : (@kernel.Thm) -> @kernel.Thm raise = fn(x2632 : @kernel.Thm) -> @kernel.Thm raise {
     let th1 = x2632
@@ -5363,11 +4913,11 @@ pub fn eval_m_taylor_matan(x2619 : Int64, x2620 : Int64, x2621 : Int64, x2622 : 
   let t2639 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_second_lemma0 = ((x2638 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var)]), x2638))((fn(x2641 : @kernel.Thm) -> @kernel.Thm {
     ((x2640 : @kernel.Thm) => @kernel.inst_type(t2639, x2640))(x2641)
-  })(matan_second_lemma_p()))
+  })(thm_store.get("matan_second_lemma'")))
   let t2643 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_second_lemma1 = ((x2642 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var)]), x2642))((fn(x2645 : @kernel.Thm) -> @kernel.Thm {
     ((x2644 : @kernel.Thm) => @kernel.inst_type(t2643, x2644))(x2645)
-  })(matan_second_lemma_p_p()))
+  })(thm_store.get("matan_second_lemma''")))
   let d1_bounds = @lib.map(fn(x2646 : Int64) -> @kernel.Thm raise {
     let i = x2646
     let th0_1 = @m_taylor.eval_m_taylor_partial_bound(n)(p_second)(i)(taylor1_th)
@@ -5442,7 +4992,7 @@ pub fn eval_m_taylor_matan(x2619 : Int64, x2620 : Int64, x2621 : Int64, x2622 : 
     })(((x2678 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var), (f_bounds_tm, @misc_vars.f_bounds_var()), (domain_tm, domain_var), (y_tm, y_var), (w_tm, w_var), (bounds_tm, @misc_vars.bounds_var()), (d_bounds_list, @misc_vars.d_bounds_list_var()), (dd_list, @misc_vars.dd_bounds_list_var())]), x2678))(x2679))
   })((fn(x2682 : @kernel.Thm) -> @kernel.Thm {
     ((x2681 : @kernel.Thm) => @kernel.inst_type(t2680, x2681))(x2682)
-  })(mk_m_taylor_matan_p()))
+  })(thm_store.get("MK_M_TAYLOR_MATAN'")))
   let eq_th = unary_beta_gen_eq(f1_tm, x_var, matan_tm())
   m_taylor_interval_norm(th, eq_th)
 }

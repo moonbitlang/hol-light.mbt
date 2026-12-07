@@ -32,13 +32,13 @@ test "Tutorial/Custom_tactics matches Tutorial/Custom_tactics.ml" {
   log.show_theory_trace("Tutorial/Custom_tactics")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("SQRT_2_POW", () => sthm(@Custom_tactics.sqrt_2_pow()))
+  log.attempt("SQRT_2_POW", () => sthm(@Custom_tactics.thm("SQRT_2_POW")))
   log.attempt("KOCHEN_SPECKER_LEMMA", () => {
-    sthm(@Custom_tactics.kochen_specker_lemma())
+    sthm(@Custom_tactics.thm("KOCHEN_SPECKER_LEMMA"))
   })
-  log.attempt("NONTRIVIAL_CROSS", () => sthm(@Custom_tactics.nontrivial_cross()))
+  log.attempt("NONTRIVIAL_CROSS", () => sthm(@Custom_tactics.thm("NONTRIVIAL_CROSS")))
   log.attempt("KOCHEN_SPECKER_PARADOX", () => {
-    sthm(@Custom_tactics.kochen_specker_paradox())
+    sthm(@Custom_tactics.thm("KOCHEN_SPECKER_PARADOX"))
   })
   // END generated theorem list
   let tm = @term_syntax.parse_term

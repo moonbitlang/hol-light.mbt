@@ -24,792 +24,792 @@ test "Multivariate/determinants matches Multivariate/determinants.ml" {
   log.show_theory_trace("Multivariate/determinants")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("trace", () => sthm(@determinants.trace()))
-  log.attempt("TRACE_0", () => sthm(@determinants.trace_0()))
-  log.attempt("TRACE_I", () => sthm(@determinants.trace_i()))
-  log.attempt("TRACE_ADD", () => sthm(@determinants.trace_add()))
-  log.attempt("TRACE_SUB", () => sthm(@determinants.trace_sub()))
-  log.attempt("TRACE_CMUL", () => sthm(@determinants.trace_cmul()))
-  log.attempt("TRACE_NEG", () => sthm(@determinants.trace_neg()))
-  log.attempt("TRACE_MUL_SYM", () => sthm(@determinants.trace_mul_sym()))
-  log.attempt("TRACE_TRANSP", () => sthm(@determinants.trace_transp()))
-  log.attempt("TRACE_SIMILAR", () => sthm(@determinants.trace_similar()))
-  log.attempt("TRACE_MUL_CYCLIC", () => sthm(@determinants.trace_mul_cyclic()))
-  log.attempt("det", () => sthm(@determinants.det()))
-  log.attempt("IN_DIMINDEX_SWAP", () => sthm(@determinants.in_dimindex_swap()))
-  log.attempt("LAMBDA_BETA_PERM", () => sthm(@determinants.lambda_beta_perm()))
-  log.attempt("PRODUCT_PERMUTE", () => sthm(@determinants.product_permute()))
+  log.attempt("trace", () => sthm(@determinants.thm("trace")))
+  log.attempt("TRACE_0", () => sthm(@determinants.thm("TRACE_0")))
+  log.attempt("TRACE_I", () => sthm(@determinants.thm("TRACE_I")))
+  log.attempt("TRACE_ADD", () => sthm(@determinants.thm("TRACE_ADD")))
+  log.attempt("TRACE_SUB", () => sthm(@determinants.thm("TRACE_SUB")))
+  log.attempt("TRACE_CMUL", () => sthm(@determinants.thm("TRACE_CMUL")))
+  log.attempt("TRACE_NEG", () => sthm(@determinants.thm("TRACE_NEG")))
+  log.attempt("TRACE_MUL_SYM", () => sthm(@determinants.thm("TRACE_MUL_SYM")))
+  log.attempt("TRACE_TRANSP", () => sthm(@determinants.thm("TRACE_TRANSP")))
+  log.attempt("TRACE_SIMILAR", () => sthm(@determinants.thm("TRACE_SIMILAR")))
+  log.attempt("TRACE_MUL_CYCLIC", () => sthm(@determinants.thm("TRACE_MUL_CYCLIC")))
+  log.attempt("det", () => sthm(@determinants.thm("det")))
+  log.attempt("IN_DIMINDEX_SWAP", () => sthm(@determinants.thm("IN_DIMINDEX_SWAP")))
+  log.attempt("LAMBDA_BETA_PERM", () => sthm(@determinants.thm("LAMBDA_BETA_PERM")))
+  log.attempt("PRODUCT_PERMUTE", () => sthm(@determinants.thm("PRODUCT_PERMUTE")))
   log.attempt("PRODUCT_PERMUTE_NUMSEG", () => {
-    sthm(@determinants.product_permute_numseg())
+    sthm(@determinants.thm("PRODUCT_PERMUTE_NUMSEG"))
   })
-  log.attempt("REAL_MUL_SUM", () => sthm(@determinants.real_mul_sum()))
+  log.attempt("REAL_MUL_SUM", () => sthm(@determinants.thm("REAL_MUL_SUM")))
   log.attempt("REAL_MUL_SUM_NUMSEG", () => {
-    sthm(@determinants.real_mul_sum_numseg())
+    sthm(@determinants.thm("REAL_MUL_SUM_NUMSEG"))
   })
-  log.attempt("DET_CMUL", () => sthm(@determinants.det_cmul()))
-  log.attempt("DET_NEG", () => sthm(@determinants.det_neg()))
-  log.attempt("DET_TRANSP", () => sthm(@determinants.det_transp()))
+  log.attempt("DET_CMUL", () => sthm(@determinants.thm("DET_CMUL")))
+  log.attempt("DET_NEG", () => sthm(@determinants.thm("DET_NEG")))
+  log.attempt("DET_TRANSP", () => sthm(@determinants.thm("DET_TRANSP")))
   log.attempt("DET_LOWERTRIANGULAR", () => {
-    sthm(@determinants.det_lowertriangular())
+    sthm(@determinants.thm("DET_LOWERTRIANGULAR"))
   })
   log.attempt("DET_UPPERTRIANGULAR", () => {
-    sthm(@determinants.det_uppertriangular())
+    sthm(@determinants.thm("DET_UPPERTRIANGULAR"))
   })
-  log.attempt("DET_I", () => sthm(@determinants.det_i()))
-  log.attempt("DET_0", () => sthm(@determinants.det_0()))
-  log.attempt("DET_PERMUTE_ROWS", () => sthm(@determinants.det_permute_rows()))
+  log.attempt("DET_I", () => sthm(@determinants.thm("DET_I")))
+  log.attempt("DET_0", () => sthm(@determinants.thm("DET_0")))
+  log.attempt("DET_PERMUTE_ROWS", () => sthm(@determinants.thm("DET_PERMUTE_ROWS")))
   log.attempt("DET_PERMUTE_COLUMNS", () => {
-    sthm(@determinants.det_permute_columns())
+    sthm(@determinants.thm("DET_PERMUTE_COLUMNS"))
   })
   log.attempt("DET_IDENTICAL_ROWS", () => {
-    sthm(@determinants.det_identical_rows())
+    sthm(@determinants.thm("DET_IDENTICAL_ROWS"))
   })
   log.attempt("DET_IDENTICAL_COLUMNS", () => {
-    sthm(@determinants.det_identical_columns())
+    sthm(@determinants.thm("DET_IDENTICAL_COLUMNS"))
   })
-  log.attempt("DET_ZERO_ROW", () => sthm(@determinants.det_zero_row()))
-  log.attempt("DET_ZERO_COLUMN", () => sthm(@determinants.det_zero_column()))
-  log.attempt("DET_ROW_ADD", () => sthm(@determinants.det_row_add()))
-  log.attempt("DET_ROW_MUL", () => sthm(@determinants.det_row_mul()))
-  log.attempt("DET_ROW_OPERATION", () => sthm(@determinants.det_row_operation()))
-  log.attempt("DET_ROW_SPAN", () => sthm(@determinants.det_row_span()))
+  log.attempt("DET_ZERO_ROW", () => sthm(@determinants.thm("DET_ZERO_ROW")))
+  log.attempt("DET_ZERO_COLUMN", () => sthm(@determinants.thm("DET_ZERO_COLUMN")))
+  log.attempt("DET_ROW_ADD", () => sthm(@determinants.thm("DET_ROW_ADD")))
+  log.attempt("DET_ROW_MUL", () => sthm(@determinants.thm("DET_ROW_MUL")))
+  log.attempt("DET_ROW_OPERATION", () => sthm(@determinants.thm("DET_ROW_OPERATION")))
+  log.attempt("DET_ROW_SPAN", () => sthm(@determinants.thm("DET_ROW_SPAN")))
   log.attempt("DET_DEPENDENT_ROWS", () => {
-    sthm(@determinants.det_dependent_rows())
+    sthm(@determinants.thm("DET_DEPENDENT_ROWS"))
   })
   log.attempt("DET_DEPENDENT_COLUMNS", () => {
-    sthm(@determinants.det_dependent_columns())
+    sthm(@determinants.thm("DET_DEPENDENT_COLUMNS"))
   })
   log.attempt("DET_LINEAR_ROW_VSUM", () => {
-    sthm(@determinants.det_linear_row_vsum())
+    sthm(@determinants.thm("DET_LINEAR_ROW_VSUM"))
   })
   log.attempt("BOUNDED_FUNCTIONS_BIJECTIONS_1", () => {
-    sthm(@determinants.bounded_functions_bijections_1())
+    sthm(@determinants.thm("BOUNDED_FUNCTIONS_BIJECTIONS_1"))
   })
   log.attempt("BOUNDED_FUNCTIONS_BIJECTIONS_2", () => {
-    sthm(@determinants.bounded_functions_bijections_2())
+    sthm(@determinants.thm("BOUNDED_FUNCTIONS_BIJECTIONS_2"))
   })
   log.attempt("FINITE_BOUNDED_FUNCTIONS", () => {
-    sthm(@determinants.finite_bounded_functions())
+    sthm(@determinants.thm("FINITE_BOUNDED_FUNCTIONS"))
   })
   log.attempt("DET_LINEAR_ROWS_VSUM_LEMMA", () => {
-    sthm(@determinants.det_linear_rows_vsum_lemma())
+    sthm(@determinants.thm("DET_LINEAR_ROWS_VSUM_LEMMA"))
   })
   log.attempt("DET_LINEAR_ROWS_VSUM", () => {
-    sthm(@determinants.det_linear_rows_vsum())
+    sthm(@determinants.thm("DET_LINEAR_ROWS_VSUM"))
   })
   log.attempt("MATRIX_MUL_VSUM_ALT", () => {
-    sthm(@determinants.matrix_mul_vsum_alt())
+    sthm(@determinants.thm("MATRIX_MUL_VSUM_ALT"))
   })
-  log.attempt("DET_ROWS_MUL", () => sthm(@determinants.det_rows_mul()))
-  log.attempt("DET_MUL", () => sthm(@determinants.det_mul()))
-  log.attempt("DET_LINEAR_ROWS", () => sthm(@determinants.det_linear_rows()))
-  log.attempt("INVERTIBLE_DET_NZ", () => sthm(@determinants.invertible_det_nz()))
-  log.attempt("DET_EQ_0", () => sthm(@determinants.det_eq_0()))
-  log.attempt("DET_MATRIX_INV", () => sthm(@determinants.det_matrix_inv()))
-  log.attempt("MATRIX_MUL_LINV", () => sthm(@determinants.matrix_mul_linv()))
-  log.attempt("MATRIX_MUL_RINV", () => sthm(@determinants.matrix_mul_rinv()))
-  log.attempt("DET_MATRIX_EQ_0", () => sthm(@determinants.det_matrix_eq_0()))
+  log.attempt("DET_ROWS_MUL", () => sthm(@determinants.thm("DET_ROWS_MUL")))
+  log.attempt("DET_MUL", () => sthm(@determinants.thm("DET_MUL")))
+  log.attempt("DET_LINEAR_ROWS", () => sthm(@determinants.thm("DET_LINEAR_ROWS")))
+  log.attempt("INVERTIBLE_DET_NZ", () => sthm(@determinants.thm("INVERTIBLE_DET_NZ")))
+  log.attempt("DET_EQ_0", () => sthm(@determinants.thm("DET_EQ_0")))
+  log.attempt("DET_MATRIX_INV", () => sthm(@determinants.thm("DET_MATRIX_INV")))
+  log.attempt("MATRIX_MUL_LINV", () => sthm(@determinants.thm("MATRIX_MUL_LINV")))
+  log.attempt("MATRIX_MUL_RINV", () => sthm(@determinants.thm("MATRIX_MUL_RINV")))
+  log.attempt("DET_MATRIX_EQ_0", () => sthm(@determinants.thm("DET_MATRIX_EQ_0")))
   log.attempt("DET_MATRIX_EQ_0_LEFT", () => {
-    sthm(@determinants.det_matrix_eq_0_left())
+    sthm(@determinants.thm("DET_MATRIX_EQ_0_LEFT"))
   })
   log.attempt("DET_MATRIX_EQ_0_RIGHT", () => {
-    sthm(@determinants.det_matrix_eq_0_right())
+    sthm(@determinants.thm("DET_MATRIX_EQ_0_RIGHT"))
   })
-  log.attempt("DET_EQ_0_RANK", () => sthm(@determinants.det_eq_0_rank()))
-  log.attempt("RANK_EQ_FULL_DET", () => sthm(@determinants.rank_eq_full_det()))
+  log.attempt("DET_EQ_0_RANK", () => sthm(@determinants.thm("DET_EQ_0_RANK")))
+  log.attempt("RANK_EQ_FULL_DET", () => sthm(@determinants.thm("RANK_EQ_FULL_DET")))
   log.attempt("INVERTIBLE_COVARIANCE_RANK", () => {
-    sthm(@determinants.invertible_covariance_rank())
+    sthm(@determinants.thm("INVERTIBLE_COVARIANCE_RANK"))
   })
   log.attempt("HOMOGENEOUS_LINEAR_EQUATIONS_DET", () => {
-    sthm(@determinants.homogeneous_linear_equations_det())
+    sthm(@determinants.thm("HOMOGENEOUS_LINEAR_EQUATIONS_DET"))
   })
   log.attempt("INVERTIBLE_MATRIX_MUL", () => {
-    sthm(@determinants.invertible_matrix_mul())
+    sthm(@determinants.thm("INVERTIBLE_MATRIX_MUL"))
   })
-  log.attempt("MATRIX_INV_MUL", () => sthm(@determinants.matrix_inv_mul()))
-  log.attempt("DET_SIMILAR", () => sthm(@determinants.det_similar()))
+  log.attempt("MATRIX_INV_MUL", () => sthm(@determinants.thm("MATRIX_INV_MUL")))
+  log.attempt("DET_SIMILAR", () => sthm(@determinants.thm("DET_SIMILAR")))
   log.attempt("INVERTIBLE_NEARBY_ONORM", () => {
-    sthm(@determinants.invertible_nearby_onorm())
+    sthm(@determinants.thm("INVERTIBLE_NEARBY_ONORM"))
   })
-  log.attempt("INVERTIBLE_NEARBY", () => sthm(@determinants.invertible_nearby()))
+  log.attempt("INVERTIBLE_NEARBY", () => sthm(@determinants.thm("INVERTIBLE_NEARBY")))
   log.attempt("CRAMER_LEMMA_TRANSP", () => {
-    sthm(@determinants.cramer_lemma_transp())
+    sthm(@determinants.thm("CRAMER_LEMMA_TRANSP"))
   })
-  log.attempt("CRAMER_LEMMA", () => sthm(@determinants.cramer_lemma()))
-  log.attempt("CRAMER", () => sthm(@determinants.cramer()))
+  log.attempt("CRAMER_LEMMA", () => sthm(@determinants.thm("CRAMER_LEMMA")))
+  log.attempt("CRAMER", () => sthm(@determinants.thm("CRAMER")))
   log.attempt("CRAMER_MATRIX_LEFT", () => {
-    sthm(@determinants.cramer_matrix_left())
+    sthm(@determinants.thm("CRAMER_MATRIX_LEFT"))
   })
   log.attempt("CRAMER_MATRIX_RIGHT", () => {
-    sthm(@determinants.cramer_matrix_right())
+    sthm(@determinants.thm("CRAMER_MATRIX_RIGHT"))
   })
   log.attempt("CRAMER_MATRIX_RIGHT_INVERSE", () => {
-    sthm(@determinants.cramer_matrix_right_inverse())
+    sthm(@determinants.thm("CRAMER_MATRIX_RIGHT_INVERSE"))
   })
   log.attempt("CRAMER_MATRIX_LEFT_INVERSE", () => {
-    sthm(@determinants.cramer_matrix_left_inverse())
+    sthm(@determinants.thm("CRAMER_MATRIX_LEFT_INVERSE"))
   })
-  log.attempt("cofactor", () => sthm(@determinants.cofactor()))
-  log.attempt("COFACTOR_TRANSP", () => sthm(@determinants.cofactor_transp()))
-  log.attempt("COFACTOR_COLUMN", () => sthm(@determinants.cofactor_column()))
-  log.attempt("COFACTOR_ROW", () => sthm(@determinants.cofactor_row()))
+  log.attempt("cofactor", () => sthm(@determinants.thm("cofactor")))
+  log.attempt("COFACTOR_TRANSP", () => sthm(@determinants.thm("COFACTOR_TRANSP")))
+  log.attempt("COFACTOR_COLUMN", () => sthm(@determinants.thm("COFACTOR_COLUMN")))
+  log.attempt("COFACTOR_ROW", () => sthm(@determinants.thm("COFACTOR_ROW")))
   log.attempt("MATRIX_RIGHT_INVERSE_COFACTOR", () => {
-    sthm(@determinants.matrix_right_inverse_cofactor())
+    sthm(@determinants.thm("MATRIX_RIGHT_INVERSE_COFACTOR"))
   })
   log.attempt("MATRIX_LEFT_INVERSE_COFACTOR", () => {
-    sthm(@determinants.matrix_left_inverse_cofactor())
+    sthm(@determinants.thm("MATRIX_LEFT_INVERSE_COFACTOR"))
   })
   log.attempt("MATRIX_INV_COFACTOR", () => {
-    sthm(@determinants.matrix_inv_cofactor())
+    sthm(@determinants.thm("MATRIX_INV_COFACTOR"))
   })
   log.attempt("COFACTOR_MATRIX_INV", () => {
-    sthm(@determinants.cofactor_matrix_inv())
+    sthm(@determinants.thm("COFACTOR_MATRIX_INV"))
   })
-  log.attempt("COFACTOR_I", () => sthm(@determinants.cofactor_i()))
+  log.attempt("COFACTOR_I", () => sthm(@determinants.thm("COFACTOR_I")))
   log.attempt("DET_COFACTOR_EXPANSION", () => {
-    sthm(@determinants.det_cofactor_expansion())
+    sthm(@determinants.thm("DET_COFACTOR_EXPANSION"))
   })
   log.attempt("MATRIX_MUL_RIGHT_COFACTOR", () => {
-    sthm(@determinants.matrix_mul_right_cofactor())
+    sthm(@determinants.thm("MATRIX_MUL_RIGHT_COFACTOR"))
   })
   log.attempt("MATRIX_MUL_LEFT_COFACTOR", () => {
-    sthm(@determinants.matrix_mul_left_cofactor())
+    sthm(@determinants.thm("MATRIX_MUL_LEFT_COFACTOR"))
   })
-  log.attempt("COFACTOR_CMUL", () => sthm(@determinants.cofactor_cmul()))
-  log.attempt("COFACTOR_0", () => sthm(@determinants.cofactor_0()))
-  log.attempt("PRODUCT_1", () => sthm(@determinants.product_1()))
-  log.attempt("PRODUCT_2", () => sthm(@determinants.product_2()))
-  log.attempt("PRODUCT_3", () => sthm(@determinants.product_3()))
-  log.attempt("PRODUCT_4", () => sthm(@determinants.product_4()))
-  log.attempt("DET_1_GEN", () => sthm(@determinants.det_1_gen()))
-  log.attempt("DET_1", () => sthm(@determinants.det_1()))
-  log.attempt("DET_2", () => sthm(@determinants.det_2()))
-  log.attempt("DET_3", () => sthm(@determinants.det_3()))
-  log.attempt("DET_4", () => sthm(@determinants.det_4()))
-  log.attempt("COFACTOR_1_GEN", () => sthm(@determinants.cofactor_1_gen()))
-  log.attempt("COFACTOR_1", () => sthm(@determinants.cofactor_1()))
+  log.attempt("COFACTOR_CMUL", () => sthm(@determinants.thm("COFACTOR_CMUL")))
+  log.attempt("COFACTOR_0", () => sthm(@determinants.thm("COFACTOR_0")))
+  log.attempt("PRODUCT_1", () => sthm(@determinants.thm("PRODUCT_1")))
+  log.attempt("PRODUCT_2", () => sthm(@determinants.thm("PRODUCT_2")))
+  log.attempt("PRODUCT_3", () => sthm(@determinants.thm("PRODUCT_3")))
+  log.attempt("PRODUCT_4", () => sthm(@determinants.thm("PRODUCT_4")))
+  log.attempt("DET_1_GEN", () => sthm(@determinants.thm("DET_1_GEN")))
+  log.attempt("DET_1", () => sthm(@determinants.thm("DET_1")))
+  log.attempt("DET_2", () => sthm(@determinants.thm("DET_2")))
+  log.attempt("DET_3", () => sthm(@determinants.thm("DET_3")))
+  log.attempt("DET_4", () => sthm(@determinants.thm("DET_4")))
+  log.attempt("COFACTOR_1_GEN", () => sthm(@determinants.thm("COFACTOR_1_GEN")))
+  log.attempt("COFACTOR_1", () => sthm(@determinants.thm("COFACTOR_1")))
   log.attempt("DISJOINT_HYPERPLANES_IMP_COLLINEAR", () => {
-    sthm(@determinants.disjoint_hyperplanes_imp_collinear())
+    sthm(@determinants.thm("DISJOINT_HYPERPLANES_IMP_COLLINEAR"))
   })
   log.attempt("DISJOINT_HALFSPACES_IMP_COLLINEAR", () => {
-    sthm(@determinants.disjoint_halfspaces_imp_collinear())
+    sthm(@determinants.thm("DISJOINT_HALFSPACES_IMP_COLLINEAR"))
   })
   log.attempt("SUBSET_HALFSPACES_IMP_COLLINEAR", () => {
-    sthm(@determinants.subset_halfspaces_imp_collinear())
+    sthm(@determinants.thm("SUBSET_HALFSPACES_IMP_COLLINEAR"))
   })
   log.attempt("SUBSET_HYPERPLANES", () => {
-    sthm(@determinants.subset_hyperplanes())
+    sthm(@determinants.thm("SUBSET_HYPERPLANES"))
   })
   log.attempt("EIGENVALUES_CHARACTERISTIC_ALT", () => {
-    sthm(@determinants.eigenvalues_characteristic_alt())
+    sthm(@determinants.thm("EIGENVALUES_CHARACTERISTIC_ALT"))
   })
   log.attempt("EIGENVALUES_CHARACTERISTIC", () => {
-    sthm(@determinants.eigenvalues_characteristic())
+    sthm(@determinants.thm("EIGENVALUES_CHARACTERISTIC"))
   })
   log.attempt("INVERTIBLE_EIGENVALUES", () => {
-    sthm(@determinants.invertible_eigenvalues())
+    sthm(@determinants.thm("INVERTIBLE_EIGENVALUES"))
   })
   log.attempt("CHARACTERISTIC_POLYNOMIAL", () => {
-    sthm(@determinants.characteristic_polynomial())
+    sthm(@determinants.thm("CHARACTERISTIC_POLYNOMIAL"))
   })
   log.attempt("FINITE_EIGENVALUES", () => {
-    sthm(@determinants.finite_eigenvalues())
+    sthm(@determinants.thm("FINITE_EIGENVALUES"))
   })
   log.attempt("GRASSMANN_PLUCKER_2", () => {
-    sthm(@determinants.grassmann_plucker_2())
+    sthm(@determinants.thm("GRASSMANN_PLUCKER_2"))
   })
   log.attempt("GRASSMANN_PLUCKER_3", () => {
-    sthm(@determinants.grassmann_plucker_3())
+    sthm(@determinants.thm("GRASSMANN_PLUCKER_3"))
   })
   log.attempt("GRASSMANN_PLUCKER_4", () => {
-    sthm(@determinants.grassmann_plucker_4())
+    sthm(@determinants.thm("GRASSMANN_PLUCKER_4"))
   })
-  log.attempt("INTEGER_PRODUCT", () => sthm(@determinants.integer_product()))
-  log.attempt("INTEGER_SIGN", () => sthm(@determinants.integer_sign()))
-  log.attempt("INTEGER_DET", () => sthm(@determinants.integer_det()))
-  log.attempt("diagonal_matrix", () => sthm(@determinants.diagonal_matrix()))
-  log.attempt("DIAGONAL_MATRIX", () => sthm(@determinants.diagonal_matrix_v1()))
+  log.attempt("INTEGER_PRODUCT", () => sthm(@determinants.thm("INTEGER_PRODUCT")))
+  log.attempt("INTEGER_SIGN", () => sthm(@determinants.thm("INTEGER_SIGN")))
+  log.attempt("INTEGER_DET", () => sthm(@determinants.thm("INTEGER_DET")))
+  log.attempt("diagonal_matrix", () => sthm(@determinants.thm("diagonal_matrix")))
+  log.attempt("DIAGONAL_MATRIX", () => sthm(@determinants.thm("DIAGONAL_MATRIX")))
   log.attempt("DIAGONAL_MATRIX_MAT", () => {
-    sthm(@determinants.diagonal_matrix_mat())
+    sthm(@determinants.thm("DIAGONAL_MATRIX_MAT"))
   })
   log.attempt("TRANSP_DIAGONAL_MATRIX", () => {
-    sthm(@determinants.transp_diagonal_matrix())
+    sthm(@determinants.thm("TRANSP_DIAGONAL_MATRIX"))
   })
   log.attempt("DIAGONAL_IMP_SYMMETRIC_MATRIX", () => {
-    sthm(@determinants.diagonal_imp_symmetric_matrix())
+    sthm(@determinants.thm("DIAGONAL_IMP_SYMMETRIC_MATRIX"))
   })
   log.attempt("DIAGONAL_MATRIX_ADD", () => {
-    sthm(@determinants.diagonal_matrix_add())
+    sthm(@determinants.thm("DIAGONAL_MATRIX_ADD"))
   })
   log.attempt("DIAGONAL_MATRIX_CMUL", () => {
-    sthm(@determinants.diagonal_matrix_cmul())
+    sthm(@determinants.thm("DIAGONAL_MATRIX_CMUL"))
   })
   log.attempt("MATRIX_MUL_DIAGONAL", () => {
-    sthm(@determinants.matrix_mul_diagonal())
+    sthm(@determinants.thm("MATRIX_MUL_DIAGONAL"))
   })
   log.attempt("DIAGONAL_MATRIX_MUL_COMPONENT", () => {
-    sthm(@determinants.diagonal_matrix_mul_component())
+    sthm(@determinants.thm("DIAGONAL_MATRIX_MUL_COMPONENT"))
   })
   log.attempt("DIAGONAL_MATRIX_MUL", () => {
-    sthm(@determinants.diagonal_matrix_mul())
+    sthm(@determinants.thm("DIAGONAL_MATRIX_MUL"))
   })
   log.attempt("DIAGONAL_MATRIX_MUL_EQ", () => {
-    sthm(@determinants.diagonal_matrix_mul_eq())
+    sthm(@determinants.thm("DIAGONAL_MATRIX_MUL_EQ"))
   })
   log.attempt("DIAGONAL_MATRIX_INV_EXPLICIT", () => {
-    sthm(@determinants.diagonal_matrix_inv_explicit())
+    sthm(@determinants.thm("DIAGONAL_MATRIX_INV_EXPLICIT"))
   })
   log.attempt("DIAGONAL_MATRIX_INV_COMPONENT", () => {
-    sthm(@determinants.diagonal_matrix_inv_component())
+    sthm(@determinants.thm("DIAGONAL_MATRIX_INV_COMPONENT"))
   })
   log.attempt("DIAGONAL_MATRIX_INV", () => {
-    sthm(@determinants.diagonal_matrix_inv())
+    sthm(@determinants.thm("DIAGONAL_MATRIX_INV"))
   })
-  log.attempt("DET_DIAGONAL", () => sthm(@determinants.det_diagonal()))
+  log.attempt("DET_DIAGONAL", () => sthm(@determinants.thm("DET_DIAGONAL")))
   log.attempt("INVERTIBLE_DIAGONAL_MATRIX", () => {
-    sthm(@determinants.invertible_diagonal_matrix())
+    sthm(@determinants.thm("INVERTIBLE_DIAGONAL_MATRIX"))
   })
   log.attempt("COMMUTING_WITH_DIAGONAL_MATRIX", () => {
-    sthm(@determinants.commuting_with_diagonal_matrix())
+    sthm(@determinants.thm("COMMUTING_WITH_DIAGONAL_MATRIX"))
   })
   log.attempt("RANK_DIAGONAL_MATRIX", () => {
-    sthm(@determinants.rank_diagonal_matrix())
+    sthm(@determinants.thm("RANK_DIAGONAL_MATRIX"))
   })
   log.attempt("ONORM_DIAGONAL_MATRIX", () => {
-    sthm(@determinants.onorm_diagonal_matrix())
+    sthm(@determinants.thm("ONORM_DIAGONAL_MATRIX"))
   })
   log.attempt("positive_semidefinite", () => {
-    sthm(@determinants.positive_semidefinite())
+    sthm(@determinants.thm("positive_semidefinite"))
   })
   log.attempt("POSITIVE_SEMIDEFINITE_IMP_SYMMETRIC_MATRIX", () => {
-    sthm(@determinants.positive_semidefinite_imp_symmetric_matrix())
+    sthm(@determinants.thm("POSITIVE_SEMIDEFINITE_IMP_SYMMETRIC_MATRIX"))
   })
   log.attempt("POSITIVE_SEMIDEFINITE_IMP_SYMMETRIC", () => {
-    sthm(@determinants.positive_semidefinite_imp_symmetric())
+    sthm(@determinants.thm("POSITIVE_SEMIDEFINITE_IMP_SYMMETRIC"))
   })
   log.attempt("POSITIVE_SEMIDEFINITE_ADD", () => {
-    sthm(@determinants.positive_semidefinite_add())
+    sthm(@determinants.thm("POSITIVE_SEMIDEFINITE_ADD"))
   })
   log.attempt("POSITIVE_SEMIDEFINITE_CMUL", () => {
-    sthm(@determinants.positive_semidefinite_cmul())
+    sthm(@determinants.thm("POSITIVE_SEMIDEFINITE_CMUL"))
   })
   log.attempt("POSITIVE_SEMIDEFINITE_TRANSP", () => {
-    sthm(@determinants.positive_semidefinite_transp())
+    sthm(@determinants.thm("POSITIVE_SEMIDEFINITE_TRANSP"))
   })
   log.attempt("POSITIVE_SEMIDEFINITE_COVARIANCE", () => {
-    sthm(@determinants.positive_semidefinite_covariance())
+    sthm(@determinants.thm("POSITIVE_SEMIDEFINITE_COVARIANCE"))
   })
   log.attempt("POSITIVE_SEMIDEFINITE_SIMILAR", () => {
-    sthm(@determinants.positive_semidefinite_similar())
+    sthm(@determinants.thm("POSITIVE_SEMIDEFINITE_SIMILAR"))
   })
   log.attempt("POSITIVE_SEMIDEFINITE_SIMILAR_EQ", () => {
-    sthm(@determinants.positive_semidefinite_similar_eq())
+    sthm(@determinants.thm("POSITIVE_SEMIDEFINITE_SIMILAR_EQ"))
   })
   log.attempt("POSITIVE_SEMIDEFINITE_DIAGONAL_MATRIX", () => {
-    sthm(@determinants.positive_semidefinite_diagonal_matrix())
+    sthm(@determinants.thm("POSITIVE_SEMIDEFINITE_DIAGONAL_MATRIX"))
   })
   log.attempt("POSITIVE_SEMIDEFINITE_DIAGONAL_MATRIX_EQ", () => {
-    sthm(@determinants.positive_semidefinite_diagonal_matrix_eq())
+    sthm(@determinants.thm("POSITIVE_SEMIDEFINITE_DIAGONAL_MATRIX_EQ"))
   })
   log.attempt("DIAGONAL_POSITIVE_SEMIDEFINITE", () => {
-    sthm(@determinants.diagonal_positive_semidefinite())
+    sthm(@determinants.thm("DIAGONAL_POSITIVE_SEMIDEFINITE"))
   })
   log.attempt("TRACE_POSITIVE_SEMIDEFINITE", () => {
-    sthm(@determinants.trace_positive_semidefinite())
+    sthm(@determinants.thm("TRACE_POSITIVE_SEMIDEFINITE"))
   })
   log.attempt("TRACE_LE_MUL_SQUARES", () => {
-    sthm(@determinants.trace_le_mul_squares())
+    sthm(@determinants.thm("TRACE_LE_MUL_SQUARES"))
   })
   log.attempt("POSITIVE_SEMIDEFINITE_ZERO_FORM", () => {
-    sthm(@determinants.positive_semidefinite_zero_form())
+    sthm(@determinants.thm("POSITIVE_SEMIDEFINITE_ZERO_FORM"))
   })
   log.attempt("POSITIVE_SEMIDEFINITE_ZERO_FORM_EQ", () => {
-    sthm(@determinants.positive_semidefinite_zero_form_eq())
+    sthm(@determinants.thm("POSITIVE_SEMIDEFINITE_ZERO_FORM_EQ"))
   })
   log.attempt("POSITIVE_SEMIDEFINITE_1_GEN", () => {
-    sthm(@determinants.positive_semidefinite_1_gen())
+    sthm(@determinants.thm("POSITIVE_SEMIDEFINITE_1_GEN"))
   })
   log.attempt("POSITIVE_SEMIDEFINITE_1", () => {
-    sthm(@determinants.positive_semidefinite_1())
+    sthm(@determinants.thm("POSITIVE_SEMIDEFINITE_1"))
   })
   log.attempt("POSITIVE_SEMIDEFINITE_SUBMATRIX_2", () => {
-    sthm(@determinants.positive_semidefinite_submatrix_2())
+    sthm(@determinants.thm("POSITIVE_SEMIDEFINITE_SUBMATRIX_2"))
   })
-  log.attempt("DOT_VECTORIZE", () => sthm(@determinants.dot_vectorize()))
+  log.attempt("DOT_VECTORIZE", () => sthm(@determinants.thm("DOT_VECTORIZE")))
   log.attempt("NORM_VECTORIZE_TRANSP", () => {
-    sthm(@determinants.norm_vectorize_transp())
+    sthm(@determinants.thm("NORM_VECTORIZE_TRANSP"))
   })
   log.attempt("COMPATIBLE_NORM_VECTORIZE", () => {
-    sthm(@determinants.compatible_norm_vectorize())
+    sthm(@determinants.thm("COMPATIBLE_NORM_VECTORIZE"))
   })
   log.attempt("ONORM_LE_NORM_VECTORIZE", () => {
-    sthm(@determinants.onorm_le_norm_vectorize())
+    sthm(@determinants.thm("ONORM_LE_NORM_VECTORIZE"))
   })
   log.attempt("NORM_VECTORIZE_POW_2", () => {
-    sthm(@determinants.norm_vectorize_pow_2())
+    sthm(@determinants.thm("NORM_VECTORIZE_POW_2"))
   })
   log.attempt("NORM_VECTORIZE_MUL_LE", () => {
-    sthm(@determinants.norm_vectorize_mul_le())
+    sthm(@determinants.thm("NORM_VECTORIZE_MUL_LE"))
   })
   log.attempt("NORM_VECTORIZE_HADAMARD_LE", () => {
-    sthm(@determinants.norm_vectorize_hadamard_le())
+    sthm(@determinants.thm("NORM_VECTORIZE_HADAMARD_LE"))
   })
   log.attempt("TRACE_COVARIANCE_POS_LE", () => {
-    sthm(@determinants.trace_covariance_pos_le())
+    sthm(@determinants.thm("TRACE_COVARIANCE_POS_LE"))
   })
   log.attempt("TRACE_COVARIANCE_EQ_0", () => {
-    sthm(@determinants.trace_covariance_eq_0())
+    sthm(@determinants.thm("TRACE_COVARIANCE_EQ_0"))
   })
   log.attempt("TRACE_COVARIANCE_POS_LT", () => {
-    sthm(@determinants.trace_covariance_pos_lt())
+    sthm(@determinants.thm("TRACE_COVARIANCE_POS_LT"))
   })
   log.attempt("TRACE_COVARIANCE_CAUCHY_SCHWARZ", () => {
-    sthm(@determinants.trace_covariance_cauchy_schwarz())
+    sthm(@determinants.thm("TRACE_COVARIANCE_CAUCHY_SCHWARZ"))
   })
   log.attempt("TRACE_COVARIANCE_CAUCHY_SCHWARZ_ABS", () => {
-    sthm(@determinants.trace_covariance_cauchy_schwarz_abs())
+    sthm(@determinants.thm("TRACE_COVARIANCE_CAUCHY_SCHWARZ_ABS"))
   })
   log.attempt("TRACE_COVARIANCE_CAUCHY_SCHWARZ_SQUARE", () => {
-    sthm(@determinants.trace_covariance_cauchy_schwarz_square())
+    sthm(@determinants.thm("TRACE_COVARIANCE_CAUCHY_SCHWARZ_SQUARE"))
   })
-  log.attempt("positive_definite", () => sthm(@determinants.positive_definite()))
+  log.attempt("positive_definite", () => sthm(@determinants.thm("positive_definite")))
   log.attempt("POSITIVE_DEFINITE_IMP_SYMMETRIC_MATRIX", () => {
-    sthm(@determinants.positive_definite_imp_symmetric_matrix())
+    sthm(@determinants.thm("POSITIVE_DEFINITE_IMP_SYMMETRIC_MATRIX"))
   })
   log.attempt("POSITIVE_DEFINITE_IMP_SYMMETRIC", () => {
-    sthm(@determinants.positive_definite_imp_symmetric())
+    sthm(@determinants.thm("POSITIVE_DEFINITE_IMP_SYMMETRIC"))
   })
   log.attempt("POSITIVE_DEFINITE_POSITIVE_SEMIDEFINITE", () => {
-    sthm(@determinants.positive_definite_positive_semidefinite())
+    sthm(@determinants.thm("POSITIVE_DEFINITE_POSITIVE_SEMIDEFINITE"))
   })
   log.attempt("POSITIVE_DEFINITE_SIMILAR_EQ", () => {
-    sthm(@determinants.positive_definite_similar_eq())
+    sthm(@determinants.thm("POSITIVE_DEFINITE_SIMILAR_EQ"))
   })
   log.attempt("POSITIVE_DEFINITE_1_GEN", () => {
-    sthm(@determinants.positive_definite_1_gen())
+    sthm(@determinants.thm("POSITIVE_DEFINITE_1_GEN"))
   })
   log.attempt("POSITIVE_DEFINITE_1", () => {
-    sthm(@determinants.positive_definite_1())
+    sthm(@determinants.thm("POSITIVE_DEFINITE_1"))
   })
   log.attempt("POSITIVE_DEFINITE_IMP_INVERTIBLE", () => {
-    sthm(@determinants.positive_definite_imp_invertible())
+    sthm(@determinants.thm("POSITIVE_DEFINITE_IMP_INVERTIBLE"))
   })
   log.attempt("POSITIVE_DEFINITE_IMP_POSITIVE_SEMIDEFINITE", () => {
-    sthm(@determinants.positive_definite_imp_positive_semidefinite())
+    sthm(@determinants.thm("POSITIVE_DEFINITE_IMP_POSITIVE_SEMIDEFINITE"))
   })
   log.attempt("POSITIVE_SEMIDEFINITE_POSITIVE_DEFINITE_ADD", () => {
-    sthm(@determinants.positive_semidefinite_positive_definite_add())
+    sthm(@determinants.thm("POSITIVE_SEMIDEFINITE_POSITIVE_DEFINITE_ADD"))
   })
   log.attempt("POSITIVE_DEFINITE_POSITIVE_SEMIDEFINITE_ADD", () => {
-    sthm(@determinants.positive_definite_positive_semidefinite_add())
+    sthm(@determinants.thm("POSITIVE_DEFINITE_POSITIVE_SEMIDEFINITE_ADD"))
   })
   log.attempt("POSITIVE_DEFINITE_ADD", () => {
-    sthm(@determinants.positive_definite_add())
+    sthm(@determinants.thm("POSITIVE_DEFINITE_ADD"))
   })
   log.attempt("POSITIVE_DEFINITE_CMUL", () => {
-    sthm(@determinants.positive_definite_cmul())
+    sthm(@determinants.thm("POSITIVE_DEFINITE_CMUL"))
   })
   log.attempt("NEARBY_POSITIVE_DEFINITE_MATRIX_GEN", () => {
-    sthm(@determinants.nearby_positive_definite_matrix_gen())
+    sthm(@determinants.thm("NEARBY_POSITIVE_DEFINITE_MATRIX_GEN"))
   })
   log.attempt("POSITIVE_DEFINITE_TRANSP", () => {
-    sthm(@determinants.positive_definite_transp())
+    sthm(@determinants.thm("POSITIVE_DEFINITE_TRANSP"))
   })
   log.attempt("POSITIVE_DEFINITE_COVARIANCE", () => {
-    sthm(@determinants.positive_definite_covariance())
+    sthm(@determinants.thm("POSITIVE_DEFINITE_COVARIANCE"))
   })
   log.attempt("POSITIVE_DEFINITE_SIMILAR", () => {
-    sthm(@determinants.positive_definite_similar())
+    sthm(@determinants.thm("POSITIVE_DEFINITE_SIMILAR"))
   })
   log.attempt("POSITIVE_DEFINITE_DIAGONAL_MATRIX", () => {
-    sthm(@determinants.positive_definite_diagonal_matrix())
+    sthm(@determinants.thm("POSITIVE_DEFINITE_DIAGONAL_MATRIX"))
   })
   log.attempt("POSITIVE_DEFINITE_DIAGONAL_MATRIX_EQ", () => {
-    sthm(@determinants.positive_definite_diagonal_matrix_eq())
+    sthm(@determinants.thm("POSITIVE_DEFINITE_DIAGONAL_MATRIX_EQ"))
   })
   log.attempt("DIAGONAL_POSITIVE_DEFINITE", () => {
-    sthm(@determinants.diagonal_positive_definite())
+    sthm(@determinants.thm("DIAGONAL_POSITIVE_DEFINITE"))
   })
   log.attempt("TRACE_POSITIVE_DEFINITE", () => {
-    sthm(@determinants.trace_positive_definite())
+    sthm(@determinants.thm("TRACE_POSITIVE_DEFINITE"))
   })
   log.attempt("POSITIVE_DEFINITE_MAT", () => {
-    sthm(@determinants.positive_definite_mat())
+    sthm(@determinants.thm("POSITIVE_DEFINITE_MAT"))
   })
   log.attempt("POSITIVE_DEFINITE_ID", () => {
-    sthm(@determinants.positive_definite_id())
+    sthm(@determinants.thm("POSITIVE_DEFINITE_ID"))
   })
   log.attempt("POSITIVE_SEMIDEFINITE_MAT", () => {
-    sthm(@determinants.positive_semidefinite_mat())
+    sthm(@determinants.thm("POSITIVE_SEMIDEFINITE_MAT"))
   })
   log.attempt("NEARBY_POSITIVE_DEFINITE_MATRIX", () => {
-    sthm(@determinants.nearby_positive_definite_matrix())
+    sthm(@determinants.thm("NEARBY_POSITIVE_DEFINITE_MATRIX"))
   })
   log.attempt("POSITIVE_SEMIDEFINITE_ANTISYM", () => {
-    sthm(@determinants.positive_semidefinite_antisym())
+    sthm(@determinants.thm("POSITIVE_SEMIDEFINITE_ANTISYM"))
   })
   log.attempt("LOEWNER_ORDER_ANTISYM", () => {
-    sthm(@determinants.loewner_order_antisym())
+    sthm(@determinants.thm("LOEWNER_ORDER_ANTISYM"))
   })
   log.attempt("HADAMARD_INEQUALITY_ROW", () => {
-    sthm(@determinants.hadamard_inequality_row())
+    sthm(@determinants.thm("HADAMARD_INEQUALITY_ROW"))
   })
   log.attempt("HADAMARD_INEQUALITY_COLUMN", () => {
-    sthm(@determinants.hadamard_inequality_column())
+    sthm(@determinants.thm("HADAMARD_INEQUALITY_COLUMN"))
   })
   log.attempt("orthogonal_transformation", () => {
-    sthm(@determinants.orthogonal_transformation())
+    sthm(@determinants.thm("orthogonal_transformation"))
   })
   log.attempt("ORTHOGONAL_TRANSFORMATION", () => {
-    sthm(@determinants.orthogonal_transformation_v1())
+    sthm(@determinants.thm("ORTHOGONAL_TRANSFORMATION"))
   })
   log.attempt("ORTHOGONAL_ORTHOGONAL_TRANSFORMATION", () => {
-    sthm(@determinants.orthogonal_orthogonal_transformation())
+    sthm(@determinants.thm("ORTHOGONAL_ORTHOGONAL_TRANSFORMATION"))
   })
   log.attempt("ORTHOGONAL_TRANSFORMATION_COMPOSE", () => {
-    sthm(@determinants.orthogonal_transformation_compose())
+    sthm(@determinants.thm("ORTHOGONAL_TRANSFORMATION_COMPOSE"))
   })
   log.attempt("ORTHOGONAL_TRANSFORMATION_NEG", () => {
-    sthm(@determinants.orthogonal_transformation_neg())
+    sthm(@determinants.thm("ORTHOGONAL_TRANSFORMATION_NEG"))
   })
   log.attempt("ORTHOGONAL_TRANSFORMATION_LINEAR", () => {
-    sthm(@determinants.orthogonal_transformation_linear())
+    sthm(@determinants.thm("ORTHOGONAL_TRANSFORMATION_LINEAR"))
   })
   log.attempt("ORTHOGONAL_TRANSFORMATION_INJECTIVE", () => {
-    sthm(@determinants.orthogonal_transformation_injective())
+    sthm(@determinants.thm("ORTHOGONAL_TRANSFORMATION_INJECTIVE"))
   })
   log.attempt("ORTHOGONAL_TRANSFORMATION_SURJECTIVE", () => {
-    sthm(@determinants.orthogonal_transformation_surjective())
+    sthm(@determinants.thm("ORTHOGONAL_TRANSFORMATION_SURJECTIVE"))
   })
-  log.attempt("orthogonal_matrix", () => sthm(@determinants.orthogonal_matrix()))
+  log.attempt("orthogonal_matrix", () => sthm(@determinants.thm("orthogonal_matrix")))
   log.attempt("ORTHOGONAL_MATRIX", () => {
-    sthm(@determinants.orthogonal_matrix_v1())
+    sthm(@determinants.thm("ORTHOGONAL_MATRIX"))
   })
   log.attempt("ORTHOGONAL_MATRIX_ALT", () => {
-    sthm(@determinants.orthogonal_matrix_alt())
+    sthm(@determinants.thm("ORTHOGONAL_MATRIX_ALT"))
   })
   log.attempt("ORTHOGONAL_MATRIX_TRANSP", () => {
-    sthm(@determinants.orthogonal_matrix_transp())
+    sthm(@determinants.thm("ORTHOGONAL_MATRIX_TRANSP"))
   })
   log.attempt("ORTHOGONAL_MATRIX_TRANSP_LMUL", () => {
-    sthm(@determinants.orthogonal_matrix_transp_lmul())
+    sthm(@determinants.thm("ORTHOGONAL_MATRIX_TRANSP_LMUL"))
   })
   log.attempt("ORTHOGONAL_MATRIX_TRANSP_RMUL", () => {
-    sthm(@determinants.orthogonal_matrix_transp_rmul())
+    sthm(@determinants.thm("ORTHOGONAL_MATRIX_TRANSP_RMUL"))
   })
   log.attempt("NORM_VECTORIZE_ORTHOGONAL_MATRIX_RMUL", () => {
-    sthm(@determinants.norm_vectorize_orthogonal_matrix_rmul())
+    sthm(@determinants.thm("NORM_VECTORIZE_ORTHOGONAL_MATRIX_RMUL"))
   })
   log.attempt("NORM_VECTORIZE_ORTHOGONAL_MATRIX_LMUL", () => {
-    sthm(@determinants.norm_vectorize_orthogonal_matrix_lmul())
+    sthm(@determinants.thm("NORM_VECTORIZE_ORTHOGONAL_MATRIX_LMUL"))
   })
   log.attempt("ORTHOGONAL_MATRIX_ID", () => {
-    sthm(@determinants.orthogonal_matrix_id())
+    sthm(@determinants.thm("ORTHOGONAL_MATRIX_ID"))
   })
   log.attempt("ORTHOGONAL_MATRIX_MUL", () => {
-    sthm(@determinants.orthogonal_matrix_mul())
+    sthm(@determinants.thm("ORTHOGONAL_MATRIX_MUL"))
   })
   log.attempt("ORTHOGONAL_TRANSFORMATION_MATRIX", () => {
-    sthm(@determinants.orthogonal_transformation_matrix())
+    sthm(@determinants.thm("ORTHOGONAL_TRANSFORMATION_MATRIX"))
   })
   log.attempt("ORTHOGONAL_MATRIX_TRANSFORMATION", () => {
-    sthm(@determinants.orthogonal_matrix_transformation())
+    sthm(@determinants.thm("ORTHOGONAL_MATRIX_TRANSFORMATION"))
   })
   log.attempt("ORTHOGONAL_MATRIX_MATRIX", () => {
-    sthm(@determinants.orthogonal_matrix_matrix())
+    sthm(@determinants.thm("ORTHOGONAL_MATRIX_MATRIX"))
   })
   log.attempt("ORTHOGONAL_MATRIX_NORM_EQ", () => {
-    sthm(@determinants.orthogonal_matrix_norm_eq())
+    sthm(@determinants.thm("ORTHOGONAL_MATRIX_NORM_EQ"))
   })
   log.attempt("ORTHOGONAL_MATRIX_NORM", () => {
-    sthm(@determinants.orthogonal_matrix_norm())
+    sthm(@determinants.thm("ORTHOGONAL_MATRIX_NORM"))
   })
   log.attempt("DET_ORTHOGONAL_MATRIX", () => {
-    sthm(@determinants.det_orthogonal_matrix())
+    sthm(@determinants.thm("DET_ORTHOGONAL_MATRIX"))
   })
   log.attempt("ORTHOGONAL_MATRIX_IMP_INVERTIBLE", () => {
-    sthm(@determinants.orthogonal_matrix_imp_invertible())
+    sthm(@determinants.thm("ORTHOGONAL_MATRIX_IMP_INVERTIBLE"))
   })
   log.attempt("MATRIX_MUL_LTRANSP_DOT_COLUMN", () => {
-    sthm(@determinants.matrix_mul_ltransp_dot_column())
+    sthm(@determinants.thm("MATRIX_MUL_LTRANSP_DOT_COLUMN"))
   })
   log.attempt("MATRIX_MUL_RTRANSP_DOT_ROW", () => {
-    sthm(@determinants.matrix_mul_rtransp_dot_row())
+    sthm(@determinants.thm("MATRIX_MUL_RTRANSP_DOT_ROW"))
   })
   log.attempt("ORTHOGONAL_MATRIX_ORTHONORMAL_COLUMNS", () => {
-    sthm(@determinants.orthogonal_matrix_orthonormal_columns())
+    sthm(@determinants.thm("ORTHOGONAL_MATRIX_ORTHONORMAL_COLUMNS"))
   })
   log.attempt("ORTHOGONAL_MATRIX_ORTHONORMAL_ROWS", () => {
-    sthm(@determinants.orthogonal_matrix_orthonormal_rows())
+    sthm(@determinants.thm("ORTHOGONAL_MATRIX_ORTHONORMAL_ROWS"))
   })
   log.attempt("ORTHOGONAL_MATRIX_ORTHONORMAL_ROWS_INDEXED", () => {
-    sthm(@determinants.orthogonal_matrix_orthonormal_rows_indexed())
+    sthm(@determinants.thm("ORTHOGONAL_MATRIX_ORTHONORMAL_ROWS_INDEXED"))
   })
   log.attempt("ORTHOGONAL_MATRIX_ORTHONORMAL_ROWS_PAIRWISE", () => {
-    sthm(@determinants.orthogonal_matrix_orthonormal_rows_pairwise())
+    sthm(@determinants.thm("ORTHOGONAL_MATRIX_ORTHONORMAL_ROWS_PAIRWISE"))
   })
   log.attempt("ORTHOGONAL_MATRIX_ORTHONORMAL_ROWS_SPAN", () => {
-    sthm(@determinants.orthogonal_matrix_orthonormal_rows_span())
+    sthm(@determinants.thm("ORTHOGONAL_MATRIX_ORTHONORMAL_ROWS_SPAN"))
   })
   log.attempt("ORTHOGONAL_MATRIX_ORTHONORMAL_COLUMNS_INDEXED", () => {
-    sthm(@determinants.orthogonal_matrix_orthonormal_columns_indexed())
+    sthm(@determinants.thm("ORTHOGONAL_MATRIX_ORTHONORMAL_COLUMNS_INDEXED"))
   })
   log.attempt("ORTHOGONAL_MATRIX_ORTHONORMAL_COLUMNS_PAIRWISE", () => {
-    sthm(@determinants.orthogonal_matrix_orthonormal_columns_pairwise())
+    sthm(@determinants.thm("ORTHOGONAL_MATRIX_ORTHONORMAL_COLUMNS_PAIRWISE"))
   })
   log.attempt("ORTHOGONAL_MATRIX_ORTHONORMAL_COLUMNS_SPAN", () => {
-    sthm(@determinants.orthogonal_matrix_orthonormal_columns_span())
+    sthm(@determinants.thm("ORTHOGONAL_MATRIX_ORTHONORMAL_COLUMNS_SPAN"))
   })
   log.attempt("ORTHOGONAL_MATRIX_2", () => {
-    sthm(@determinants.orthogonal_matrix_2())
+    sthm(@determinants.thm("ORTHOGONAL_MATRIX_2"))
   })
   log.attempt("ORTHOGONAL_MATRIX_2_ALT", () => {
-    sthm(@determinants.orthogonal_matrix_2_alt())
+    sthm(@determinants.thm("ORTHOGONAL_MATRIX_2_ALT"))
   })
   log.attempt("ORTHOGONAL_MATRIX_INV", () => {
-    sthm(@determinants.orthogonal_matrix_inv())
+    sthm(@determinants.thm("ORTHOGONAL_MATRIX_INV"))
   })
   log.attempt("ORTHOGONAL_MATRIX_INV_EQ", () => {
-    sthm(@determinants.orthogonal_matrix_inv_eq())
+    sthm(@determinants.thm("ORTHOGONAL_MATRIX_INV_EQ"))
   })
   log.attempt("ORTHOGONAL_TRANSFORMATION_ORTHOGONAL_EIGENVECTORS", () => {
-    sthm(@determinants.orthogonal_transformation_orthogonal_eigenvectors())
+    sthm(@determinants.thm("ORTHOGONAL_TRANSFORMATION_ORTHOGONAL_EIGENVECTORS"))
   })
   log.attempt("ORTHOGONAL_MATRIX_ORTHOGONAL_EIGENVECTORS", () => {
-    sthm(@determinants.orthogonal_matrix_orthogonal_eigenvectors())
+    sthm(@determinants.thm("ORTHOGONAL_MATRIX_ORTHOGONAL_EIGENVECTORS"))
   })
   log.attempt("ORTHOGONAL_TRANSFORMATION_ID", () => {
-    sthm(@determinants.orthogonal_transformation_id())
+    sthm(@determinants.thm("ORTHOGONAL_TRANSFORMATION_ID"))
   })
   log.attempt("ORTHOGONAL_TRANSFORMATION_I", () => {
-    sthm(@determinants.orthogonal_transformation_i())
+    sthm(@determinants.thm("ORTHOGONAL_TRANSFORMATION_I"))
   })
   log.attempt("ORTHOGONAL_TRANSFORMATION_NEGATION", () => {
-    sthm(@determinants.orthogonal_transformation_negation())
+    sthm(@determinants.thm("ORTHOGONAL_TRANSFORMATION_NEGATION"))
   })
   log.attempt("ORTHOGONAL_TRANSFORMATION_1_GEN", () => {
-    sthm(@determinants.orthogonal_transformation_1_gen())
+    sthm(@determinants.thm("ORTHOGONAL_TRANSFORMATION_1_GEN"))
   })
   log.attempt("ORTHOGONAL_MATRIX_1", () => {
-    sthm(@determinants.orthogonal_matrix_1())
+    sthm(@determinants.thm("ORTHOGONAL_MATRIX_1"))
   })
   log.attempt("MATRIX_INV_ORTHOGONAL_LMUL", () => {
-    sthm(@determinants.matrix_inv_orthogonal_lmul())
+    sthm(@determinants.thm("MATRIX_INV_ORTHOGONAL_LMUL"))
   })
   log.attempt("MATRIX_INV_ORTHOGONAL_RMUL", () => {
-    sthm(@determinants.matrix_inv_orthogonal_rmul())
+    sthm(@determinants.thm("MATRIX_INV_ORTHOGONAL_RMUL"))
   })
   log.attempt("ORTHOGONAL_TRANSFORMATION_EQ_ADJOINT_LEFT", () => {
-    sthm(@determinants.orthogonal_transformation_eq_adjoint_left())
+    sthm(@determinants.thm("ORTHOGONAL_TRANSFORMATION_EQ_ADJOINT_LEFT"))
   })
   log.attempt("ORTHOGONAL_TRANSFORMATION_EQ_ADJOINT_RIGHT", () => {
-    sthm(@determinants.orthogonal_transformation_eq_adjoint_right())
+    sthm(@determinants.thm("ORTHOGONAL_TRANSFORMATION_EQ_ADJOINT_RIGHT"))
   })
   log.attempt("ORTHOGONAL_TRANSFORMATION_EQ_ADJOINT", () => {
-    sthm(@determinants.orthogonal_transformation_eq_adjoint())
+    sthm(@determinants.thm("ORTHOGONAL_TRANSFORMATION_EQ_ADJOINT"))
   })
   log.attempt("ORTHOGONAL_TRANSFORMATION_ADJOINT", () => {
-    sthm(@determinants.orthogonal_transformation_adjoint())
+    sthm(@determinants.thm("ORTHOGONAL_TRANSFORMATION_ADJOINT"))
   })
   log.attempt("ONORM_ORTHOGONAL_TRANSFORMATION", () => {
-    sthm(@determinants.onorm_orthogonal_transformation())
+    sthm(@determinants.thm("ONORM_ORTHOGONAL_TRANSFORMATION"))
   })
   log.attempt("ONORM_ORTHOGONAL_MATRIX", () => {
-    sthm(@determinants.onorm_orthogonal_matrix())
+    sthm(@determinants.thm("ONORM_ORTHOGONAL_MATRIX"))
   })
-  log.attempt("SCALING_LINEAR", () => sthm(@determinants.scaling_linear()))
-  log.attempt("ISOMETRY_LINEAR", () => sthm(@determinants.isometry_linear()))
+  log.attempt("SCALING_LINEAR", () => sthm(@determinants.thm("SCALING_LINEAR")))
+  log.attempt("ISOMETRY_LINEAR", () => sthm(@determinants.thm("ISOMETRY_LINEAR")))
   log.attempt("ISOMETRY_IMP_AFFINITY", () => {
-    sthm(@determinants.isometry_imp_affinity())
+    sthm(@determinants.thm("ISOMETRY_IMP_AFFINITY"))
   })
   log.attempt("ORTHOGONALITY_PRESERVING_IMP_SCALING", () => {
-    sthm(@determinants.orthogonality_preserving_imp_scaling())
+    sthm(@determinants.thm("ORTHOGONALITY_PRESERVING_IMP_SCALING"))
   })
   log.attempt("ORTHOGONALITY_PRESERVING_EQ_SIMILARITY_ALT", () => {
-    sthm(@determinants.orthogonality_preserving_eq_similarity_alt())
+    sthm(@determinants.thm("ORTHOGONALITY_PRESERVING_EQ_SIMILARITY_ALT"))
   })
   log.attempt("ORTHOGONALITY_PRESERVING_EQ_SIMILARITY", () => {
-    sthm(@determinants.orthogonality_preserving_eq_similarity())
+    sthm(@determinants.thm("ORTHOGONALITY_PRESERVING_EQ_SIMILARITY"))
   })
   log.attempt("ORTHOGONAL_TRANSFORMATION_ISOMETRY", () => {
-    sthm(@determinants.orthogonal_transformation_isometry())
+    sthm(@determinants.thm("ORTHOGONAL_TRANSFORMATION_ISOMETRY"))
   })
   log.attempt("ISOMETRY_SPHERE_EXTEND", () => {
-    sthm(@determinants.isometry_sphere_extend())
+    sthm(@determinants.thm("ISOMETRY_SPHERE_EXTEND"))
   })
   log.attempt("ORTHOGONAL_TRANSFORMATION_INVERSE_o", () => {
-    sthm(@determinants.orthogonal_transformation_inverse_o())
+    sthm(@determinants.thm("ORTHOGONAL_TRANSFORMATION_INVERSE_o"))
   })
   log.attempt("ORTHOGONAL_TRANSFORMATION_INVERSE", () => {
-    sthm(@determinants.orthogonal_transformation_inverse())
+    sthm(@determinants.thm("ORTHOGONAL_TRANSFORMATION_INVERSE"))
   })
   log.attempt("ONORM_COMPOSE_ORTHOGONAL_TRANSFORMATION_LEFT", () => {
-    sthm(@determinants.onorm_compose_orthogonal_transformation_left())
+    sthm(@determinants.thm("ONORM_COMPOSE_ORTHOGONAL_TRANSFORMATION_LEFT"))
   })
   log.attempt("ONORM_COMPOSE_ORTHOGONAL_TRANSFORMATION_RIGHT", () => {
-    sthm(@determinants.onorm_compose_orthogonal_transformation_right())
+    sthm(@determinants.thm("ONORM_COMPOSE_ORTHOGONAL_TRANSFORMATION_RIGHT"))
   })
   log.attempt("SQNORM_LE_MAX_EIGENVECTOR_SPAN", () => {
-    sthm(@determinants.sqnorm_le_max_eigenvector_span())
+    sthm(@determinants.thm("SQNORM_LE_MAX_EIGENVECTOR_SPAN"))
   })
   log.attempt("NORM_LE_MAX_EIGENVECTOR_SPAN", () => {
-    sthm(@determinants.norm_le_max_eigenvector_span())
+    sthm(@determinants.thm("NORM_LE_MAX_EIGENVECTOR_SPAN"))
   })
   log.attempt("ONORM_EQ_MAX_EIGENVECTOR", () => {
-    sthm(@determinants.onorm_eq_max_eigenvector())
+    sthm(@determinants.thm("ONORM_EQ_MAX_EIGENVECTOR"))
   })
   log.attempt("ONORM_ORTHOGONAL_MATRIX_MUL_LEFT", () => {
-    sthm(@determinants.onorm_orthogonal_matrix_mul_left())
+    sthm(@determinants.thm("ONORM_ORTHOGONAL_MATRIX_MUL_LEFT"))
   })
   log.attempt("ONORM_ORTHOGONAL_MATRIX_MUL_RIGHT", () => {
-    sthm(@determinants.onorm_orthogonal_matrix_mul_right())
+    sthm(@determinants.thm("ONORM_ORTHOGONAL_MATRIX_MUL_RIGHT"))
   })
   log.attempt("ONORM_DIAGONALIZED_MATRIX", () => {
-    sthm(@determinants.onorm_diagonalized_matrix())
+    sthm(@determinants.thm("ONORM_DIAGONALIZED_MATRIX"))
   })
   log.attempt("ONORM_DIAGONALIZED_COVARIANCE_MATRIX", () => {
-    sthm(@determinants.onorm_diagonalized_covariance_matrix())
+    sthm(@determinants.thm("ONORM_DIAGONALIZED_COVARIANCE_MATRIX"))
   })
   log.attempt("ORTHOGONAL_MATRIX_EXISTS_BASIS", () => {
-    sthm(@determinants.orthogonal_matrix_exists_basis())
+    sthm(@determinants.thm("ORTHOGONAL_MATRIX_EXISTS_BASIS"))
   })
   log.attempt("ORTHOGONAL_TRANSFORMATION_EXISTS_1", () => {
-    sthm(@determinants.orthogonal_transformation_exists_1())
+    sthm(@determinants.thm("ORTHOGONAL_TRANSFORMATION_EXISTS_1"))
   })
   log.attempt("ORTHOGONAL_TRANSFORMATION_EXISTS", () => {
-    sthm(@determinants.orthogonal_transformation_exists())
+    sthm(@determinants.thm("ORTHOGONAL_TRANSFORMATION_EXISTS"))
   })
   log.attempt("ORTHOGONAL_TRANSFORMATION_INTO_SUBSPACE", () => {
-    sthm(@determinants.orthogonal_transformation_into_subspace())
+    sthm(@determinants.thm("ORTHOGONAL_TRANSFORMATION_INTO_SUBSPACE"))
   })
   log.attempt("ORTHOGONAL_TRANSFORMATION_ONTO_SUBSPACE", () => {
-    sthm(@determinants.orthogonal_transformation_onto_subspace())
+    sthm(@determinants.thm("ORTHOGONAL_TRANSFORMATION_ONTO_SUBSPACE"))
   })
-  log.attempt("rotation_matrix", () => sthm(@determinants.rotation_matrix()))
+  log.attempt("rotation_matrix", () => sthm(@determinants.thm("rotation_matrix")))
   log.attempt("rotoinversion_matrix", () => {
-    sthm(@determinants.rotoinversion_matrix())
+    sthm(@determinants.thm("rotoinversion_matrix"))
   })
   log.attempt("ORTHOGONAL_ROTATION_OR_ROTOINVERSION", () => {
-    sthm(@determinants.orthogonal_rotation_or_rotoinversion())
+    sthm(@determinants.thm("ORTHOGONAL_ROTATION_OR_ROTOINVERSION"))
   })
-  log.attempt("ROTATION_MATRIX_1", () => sthm(@determinants.rotation_matrix_1()))
+  log.attempt("ROTATION_MATRIX_1", () => sthm(@determinants.thm("ROTATION_MATRIX_1")))
   log.attempt("ROTOINVERSION_MATRIX_1", () => {
-    sthm(@determinants.rotoinversion_matrix_1())
+    sthm(@determinants.thm("ROTOINVERSION_MATRIX_1"))
   })
-  log.attempt("ROTATION_MATRIX_2", () => sthm(@determinants.rotation_matrix_2()))
+  log.attempt("ROTATION_MATRIX_2", () => sthm(@determinants.thm("ROTATION_MATRIX_2")))
   log.attempt("ROTATION_MATRIX_EXISTS_BASIS", () => {
-    sthm(@determinants.rotation_matrix_exists_basis())
+    sthm(@determinants.thm("ROTATION_MATRIX_EXISTS_BASIS"))
   })
-  log.attempt("ROTATION_EXISTS_1", () => sthm(@determinants.rotation_exists_1()))
-  log.attempt("ROTATION_EXISTS", () => sthm(@determinants.rotation_exists()))
+  log.attempt("ROTATION_EXISTS_1", () => sthm(@determinants.thm("ROTATION_EXISTS_1")))
+  log.attempt("ROTATION_EXISTS", () => sthm(@determinants.thm("ROTATION_EXISTS")))
   log.attempt("ROTATION_RIGHTWARD_LINE", () => {
-    sthm(@determinants.rotation_rightward_line())
+    sthm(@determinants.thm("ROTATION_RIGHTWARD_LINE"))
   })
   log.attempt("EULER_ROTATION_THEOREM", () => {
-    sthm(@determinants.euler_rotation_theorem())
+    sthm(@determinants.thm("EULER_ROTATION_THEOREM"))
   })
   log.attempt("EULER_ROTOINVERSION_THEOREM", () => {
-    sthm(@determinants.euler_rotoinversion_theorem())
+    sthm(@determinants.thm("EULER_ROTOINVERSION_THEOREM"))
   })
   log.attempt("ROTATION_LOWDIM_HORIZONTAL", () => {
-    sthm(@determinants.rotation_lowdim_horizontal())
+    sthm(@determinants.thm("ROTATION_LOWDIM_HORIZONTAL"))
   })
   log.attempt("ORTHOGONAL_TRANSFORMATION_LOWDIM_HORIZONTAL", () => {
-    sthm(@determinants.orthogonal_transformation_lowdim_horizontal())
+    sthm(@determinants.thm("ORTHOGONAL_TRANSFORMATION_LOWDIM_HORIZONTAL"))
   })
   log.attempt("ORTHOGONAL_TRANSFORMATION_BETWEEN_ORTHOGONAL_SETS", () => {
-    sthm(@determinants.orthogonal_transformation_between_orthogonal_sets())
+    sthm(@determinants.thm("ORTHOGONAL_TRANSFORMATION_BETWEEN_ORTHOGONAL_SETS"))
   })
-  log.attempt("reflect_along", () => sthm(@determinants.reflect_along()))
-  log.attempt("REFLECT_ALONG_ADD", () => sthm(@determinants.reflect_along_add()))
-  log.attempt("REFLECT_ALONG_MUL", () => sthm(@determinants.reflect_along_mul()))
+  log.attempt("reflect_along", () => sthm(@determinants.thm("reflect_along")))
+  log.attempt("REFLECT_ALONG_ADD", () => sthm(@determinants.thm("REFLECT_ALONG_ADD")))
+  log.attempt("REFLECT_ALONG_MUL", () => sthm(@determinants.thm("REFLECT_ALONG_MUL")))
   log.attempt("LINEAR_REFLECT_ALONG", () => {
-    sthm(@determinants.linear_reflect_along())
+    sthm(@determinants.thm("LINEAR_REFLECT_ALONG"))
   })
-  log.attempt("REFLECT_ALONG_0", () => sthm(@determinants.reflect_along_0()))
-  log.attempt("REFLECT_ALONG_NEG", () => sthm(@determinants.reflect_along_neg()))
+  log.attempt("REFLECT_ALONG_0", () => sthm(@determinants.thm("REFLECT_ALONG_0")))
+  log.attempt("REFLECT_ALONG_NEG", () => sthm(@determinants.thm("REFLECT_ALONG_NEG")))
   log.attempt("REFLECT_ALONG_REFL", () => {
-    sthm(@determinants.reflect_along_refl())
+    sthm(@determinants.thm("REFLECT_ALONG_REFL"))
   })
   log.attempt("REFLECT_ALONG_INVOLUTION", () => {
-    sthm(@determinants.reflect_along_involution())
+    sthm(@determinants.thm("REFLECT_ALONG_INVOLUTION"))
   })
   log.attempt("REFLECT_ALONG_GALOIS", () => {
-    sthm(@determinants.reflect_along_galois())
+    sthm(@determinants.thm("REFLECT_ALONG_GALOIS"))
   })
   log.attempt("REFLECT_ALONG_EQ_0", () => {
-    sthm(@determinants.reflect_along_eq_0())
+    sthm(@determinants.thm("REFLECT_ALONG_EQ_0"))
   })
   log.attempt("ORTHOGONAL_TRANSFORMATION_REFLECT_ALONG", () => {
-    sthm(@determinants.orthogonal_transformation_reflect_along())
+    sthm(@determinants.thm("ORTHOGONAL_TRANSFORMATION_REFLECT_ALONG"))
   })
   log.attempt("REFLECT_ALONG_EQ_SELF", () => {
-    sthm(@determinants.reflect_along_eq_self())
+    sthm(@determinants.thm("REFLECT_ALONG_EQ_SELF"))
   })
   log.attempt("REFLECT_ALONG_ZERO", () => {
-    sthm(@determinants.reflect_along_zero())
+    sthm(@determinants.thm("REFLECT_ALONG_ZERO"))
   })
   log.attempt("REFLECT_ALONG_LINEAR_IMAGE", () => {
-    sthm(@determinants.reflect_along_linear_image())
+    sthm(@determinants.thm("REFLECT_ALONG_LINEAR_IMAGE"))
   })
   log.attempt("REFLECT_ALONG_SCALE", () => {
-    sthm(@determinants.reflect_along_scale())
+    sthm(@determinants.thm("REFLECT_ALONG_SCALE"))
   })
   log.attempt("REFLECT_ALONG_NEGATION", () => {
-    sthm(@determinants.reflect_along_negation())
+    sthm(@determinants.thm("REFLECT_ALONG_NEGATION"))
   })
-  log.attempt("REFLECT_ALONG_1D", () => sthm(@determinants.reflect_along_1d()))
+  log.attempt("REFLECT_ALONG_1D", () => sthm(@determinants.thm("REFLECT_ALONG_1D")))
   log.attempt("REFLECT_ALONG_BASIS", () => {
-    sthm(@determinants.reflect_along_basis())
+    sthm(@determinants.thm("REFLECT_ALONG_BASIS"))
   })
   log.attempt("MATRIX_REFLECT_ALONG_BASIS", () => {
-    sthm(@determinants.matrix_reflect_along_basis())
+    sthm(@determinants.thm("MATRIX_REFLECT_ALONG_BASIS"))
   })
   log.attempt("ROTOINVERSION_MATRIX_REFLECT_ALONG", () => {
-    sthm(@determinants.rotoinversion_matrix_reflect_along())
+    sthm(@determinants.thm("ROTOINVERSION_MATRIX_REFLECT_ALONG"))
   })
   log.attempt("DET_MATRIX_REFLECT_ALONG", () => {
-    sthm(@determinants.det_matrix_reflect_along())
+    sthm(@determinants.thm("DET_MATRIX_REFLECT_ALONG"))
   })
   log.attempt("REFLECT_ALONG_BASIS_COMPONENT", () => {
-    sthm(@determinants.reflect_along_basis_component())
+    sthm(@determinants.thm("REFLECT_ALONG_BASIS_COMPONENT"))
   })
   log.attempt("REFLECT_BASIS_ALONG_BASIS", () => {
-    sthm(@determinants.reflect_basis_along_basis())
+    sthm(@determinants.thm("REFLECT_BASIS_ALONG_BASIS"))
   })
   log.attempt("NORM_REFLECT_ALONG", () => {
-    sthm(@determinants.norm_reflect_along())
+    sthm(@determinants.thm("NORM_REFLECT_ALONG"))
   })
-  log.attempt("REFLECT_ALONG_EQ", () => sthm(@determinants.reflect_along_eq()))
+  log.attempt("REFLECT_ALONG_EQ", () => sthm(@determinants.thm("REFLECT_ALONG_EQ")))
   log.attempt("REFLECT_ALONG_SURJECTIVE", () => {
-    sthm(@determinants.reflect_along_surjective())
+    sthm(@determinants.thm("REFLECT_ALONG_SURJECTIVE"))
   })
   log.attempt("REFLECT_ALONG_SWITCH", () => {
-    sthm(@determinants.reflect_along_switch())
+    sthm(@determinants.thm("REFLECT_ALONG_SWITCH"))
   })
   log.attempt("ROTOINVERSION_EXISTS_GEN", () => {
-    sthm(@determinants.rotoinversion_exists_gen())
+    sthm(@determinants.thm("ROTOINVERSION_EXISTS_GEN"))
   })
   log.attempt("ORTHOGONAL_TRANSFORMATION_EXISTS_GEN", () => {
-    sthm(@determinants.orthogonal_transformation_exists_gen())
+    sthm(@determinants.thm("ORTHOGONAL_TRANSFORMATION_EXISTS_GEN"))
   })
   log.attempt("ORTHOGONAL_TRANSFORMATION_GENERATED_BY_REFLECTIONS", () => {
-    sthm(@determinants.orthogonal_transformation_generated_by_reflections())
+    sthm(@determinants.thm("ORTHOGONAL_TRANSFORMATION_GENERATED_BY_REFLECTIONS"))
   })
   log.attempt("ORTHOGONAL_TRANSFORMATION_REFLECT_INDUCT", () => {
-    sthm(@determinants.orthogonal_transformation_reflect_induct())
+    sthm(@determinants.thm("ORTHOGONAL_TRANSFORMATION_REFLECT_INDUCT"))
   })
   log.attempt("COLLINEAR_TRANSLATION_EQ", () => {
-    sthm(@determinants.collinear_translation_eq())
+    sthm(@determinants.thm("COLLINEAR_TRANSLATION_EQ"))
   })
   log.attempt("COLLINEAR_TRANSLATION", () => {
-    sthm(@determinants.collinear_translation())
+    sthm(@determinants.thm("COLLINEAR_TRANSLATION"))
   })
   log.attempt("COLLINEAR_LINEAR_IMAGE", () => {
-    sthm(@determinants.collinear_linear_image())
+    sthm(@determinants.thm("COLLINEAR_LINEAR_IMAGE"))
   })
   log.attempt("COLLINEAR_LINEAR_IMAGE_EQ", () => {
-    sthm(@determinants.collinear_linear_image_eq())
+    sthm(@determinants.thm("COLLINEAR_LINEAR_IMAGE_EQ"))
   })
   // END generated theorem list
   let _ = @term_syntax.parse_term

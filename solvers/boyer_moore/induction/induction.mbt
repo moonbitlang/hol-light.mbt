@@ -62,7 +62,7 @@ pub fn conv_of_thm(x : @kernel.Thm) -> @equal.Conv raise {
 ///|
 /// RIGHT_IMP_FORALL_CONV
 fn step_3() -> Unit raise {
-  right_imp_forall_conv_c.set(conv_of_thm(@theorems.right_imp_forall_thm()))
+  right_imp_forall_conv_c.set(conv_of_thm(@theorems.thm("RIGHT_IMP_FORALL_THM")))
 }
 
 ///|

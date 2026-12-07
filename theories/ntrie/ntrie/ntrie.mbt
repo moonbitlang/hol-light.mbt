@@ -4,15 +4,15 @@
 let thm_store : @theory.Store = @theory.store("Ntrie/ntrie")
 
 ///|
-/// NTRIE
-fn step_1() -> Unit raise {
-  thm_store.set("NTRIE", @pair.new_definition(@term_syntax.parse_term("(NTRIE : ((Num) -> Bool, Num) -> Bool)((s : (Num) -> Bool)) == s")))
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
 }
 
 ///|
-/// `NTRIE`
-pub fn ntrie() -> @kernel.Thm {
-  thm_store.get("NTRIE")
+/// NTRIE
+fn step_1() -> Unit raise {
+  thm_store.set("NTRIE", @pair.new_definition(@term_syntax.parse_term("(NTRIE : ((Num) -> Bool, Num) -> Bool)((s : (Num) -> Bool)) == s")))
 }
 
 ///|
@@ -22,21 +22,9 @@ fn step_2() -> Unit raise {
 }
 
 ///|
-/// `NEMPTY`
-pub fn nempty() -> @kernel.Thm {
-  thm_store.get("NEMPTY")
-}
-
-///|
 /// NZERO
 fn step_3() -> Unit raise {
   thm_store.set("NZERO", @pair.new_definition(@term_syntax.parse_term("(NZERO : (Num) -> Bool) == {_0}")))
-}
-
-///|
-/// `NZERO`
-pub fn nzero() -> @kernel.Thm {
-  thm_store.get("NZERO")
 }
 
 ///|
@@ -46,172 +34,100 @@ fn step_4() -> Unit raise {
 }
 
 ///|
-/// `NNODE`
-pub fn nnode() -> @kernel.Thm {
-  thm_store.get("NNODE")
-}
-
-///|
 /// NTRIE_RELATIONS
 fn step_5() -> Unit raise {
-  let t1 = @sets.set_tac(@list.List([@calc_num.arith_eq()]))
-  let t2 = @tactics.then_tac(@simp.rewrite_tac(@list.List([nempty(), nzero(), nnode()])), t1)
+  let t1 = @sets.set_tac(@list.List([@calc_num.thm("ARITH_EQ")]))
+  let t2 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("NEMPTY"), thm_store.get("NZERO"), thm_store.get("NNODE")])), t1)
   thm_store.set("NTRIE_RELATIONS", @tactics.prove(@term_syntax.parse_term("NNODE(NEMPTY, NEMPTY) == NEMPTY && NNODE(NZERO, NEMPTY) == NZERO"), t2))
-}
-
-///|
-/// `NTRIE_RELATIONS`
-pub fn ntrie_relations() -> @kernel.Thm {
-  thm_store.get("NTRIE_RELATIONS")
 }
 
 ///|
 /// NTRIE_IN
 fn step_6() -> Unit raise {
-  let t3 = @sets.set_tac(@list.List([@calc_num.arith_eq()]))
-  let t4 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@nums.numeral(), ntrie(), nempty(), nzero(), nnode()])), t3)
+  let t3 = @sets.set_tac(@list.List([@calc_num.thm("ARITH_EQ")]))
+  let t4 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@nums.thm("NUMERAL"), thm_store.get("NTRIE"), thm_store.get("NEMPTY"), thm_store.get("NZERO"), thm_store.get("NNODE")])), t3)
   thm_store.set("NTRIE_IN", @tactics.prove(@term_syntax.parse_term("(∀ s : (Num) -> Bool, ∀ n : Num, IN(NUMERAL(n), NTRIE(s)) == IN(n, s)) && (∀ n : Num, !IN(n, NEMPTY)) && (∀ n : Num, IN(n, NZERO) == (n == _0)) && (∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, IN(_0, NNODE(s, t)) == IN(_0, s)) && (∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, ∀ n : Num, IN(BIT0(n), NNODE(s, t)) == IN(n, s)) && (∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, ∀ n : Num, IN(BIT1(n), NNODE(s, t)) == IN(n, t))"), t4))
-}
-
-///|
-/// `NTRIE_IN`
-pub fn ntrie_in() -> @kernel.Thm {
-  thm_store.get("NTRIE_IN")
 }
 
 ///|
 /// NTRIE_SUBSET
 fn step_7() -> Unit raise {
   let t6 = @sets.set_tac(@list.List([]))
-  let t5 = @simp.rewrite_tac(@list.List([@sets.in_union(), @sets.in_image(), @sets.in_insert(), @sets.not_in_empty(), @calc_num.arith_eq()]))
-  let t7 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([ntrie(), nempty(), nzero(), nnode(), @sets.subset(), @sets.forall_in_union(), @sets.forall_in_image(), @sets.forall_in_insert()])), t5), t6)
+  let t5 = @simp.rewrite_tac(@list.List([@sets.thm("IN_UNION"), @sets.thm("IN_IMAGE"), @sets.thm("IN_INSERT"), @sets.thm("NOT_IN_EMPTY"), @calc_num.thm("ARITH_EQ")]))
+  let t7 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("NTRIE"), thm_store.get("NEMPTY"), thm_store.get("NZERO"), thm_store.get("NNODE"), @sets.thm("SUBSET"), @sets.thm("FORALL_IN_UNION"), @sets.thm("FORALL_IN_IMAGE"), @sets.thm("FORALL_IN_INSERT")])), t5), t6)
   thm_store.set("NTRIE_SUBSET", @tactics.prove(@term_syntax.parse_term("(∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, SUBSET(NTRIE(s), NTRIE(t)) == SUBSET(s, t)) && (∀ s : (Num) -> Bool, SUBSET(NEMPTY, s)) && (∀ s : (Num) -> Bool, SUBSET(s, s)) && !SUBSET(NZERO, NEMPTY) && (∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, SUBSET(NNODE(s, t), NEMPTY) == (SUBSET(s, NEMPTY) && SUBSET(t, NEMPTY))) && (∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, SUBSET(NNODE(s, t), NZERO) == (SUBSET(s, NZERO) && SUBSET(t, NEMPTY))) && (∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, SUBSET(NZERO, NNODE(s, t)) == SUBSET(NZERO, s)) && (∀ s1 : (Num) -> Bool, ∀ s2 : (Num) -> Bool, ∀ t1 : (Num) -> Bool, ∀ t2 : (Num) -> Bool, SUBSET(NNODE(s1, t1), NNODE(s2, t2)) == (SUBSET(s1, s2) && SUBSET(t1, t2)))"), t7))
-}
-
-///|
-/// `NTRIE_SUBSET`
-pub fn ntrie_subset() -> @kernel.Thm {
-  thm_store.get("NTRIE_SUBSET")
 }
 
 ///|
 /// NTRIE_EQ
 fn step_8() -> Unit raise {
   let t8 = @sets.set_tac(@list.List([]))
-  let t9 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@equal.gsym(@sets.subset_antisym_eq()), ntrie_subset(), nempty(), nzero()])), t8)
+  let t9 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@equal.gsym(@sets.thm("SUBSET_ANTISYM_EQ")), thm_store.get("NTRIE_SUBSET"), thm_store.get("NEMPTY"), thm_store.get("NZERO")])), t8)
   thm_store.set("NTRIE_EQ", @tactics.prove(@term_syntax.parse_term("(∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, (NTRIE(s) == NTRIE(t)) == (s == t)) && !(NZERO == NEMPTY) && !(NEMPTY == NZERO) && (∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, (NNODE(s, t) == NEMPTY) == (s == NEMPTY && t == NEMPTY)) && (∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, (NEMPTY == NNODE(s, t)) == (s == NEMPTY && t == NEMPTY)) && (∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, (NNODE(s, t) == NZERO) == (s == NZERO && t == NEMPTY)) && (∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, (NZERO == NNODE(s, t)) == (s == NZERO && t == NEMPTY)) && (∀ s1 : (Num) -> Bool, ∀ s2 : (Num) -> Bool, ∀ t1 : (Num) -> Bool, ∀ t2 : (Num) -> Bool, (NNODE(s1, t1) == NNODE(s2, t2)) == (s1 == s2 && t1 == t2))"), t9))
-}
-
-///|
-/// `NTRIE_EQ`
-pub fn ntrie_eq() -> @kernel.Thm {
-  thm_store.get("NTRIE_EQ")
 }
 
 ///|
 /// NTRIE_SING
 fn step_9() -> Unit raise {
-  let t13 = @sets.set_tac(@list.List([@calc_num.arith_eq()]))
+  let t13 = @sets.set_tac(@list.List([@calc_num.thm("ARITH_EQ")]))
   let t12 = @simp.asm_rewrite_tac(@list.List([]))
   let t11 = @tactics.repeat_tac(@class.cond_cases_tac)
   let t10 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t14 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@nums.numeral(), ntrie(), nempty(), nzero(), nnode()])), t10), t11), t12), t13)
+  let t14 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@nums.thm("NUMERAL"), thm_store.get("NTRIE"), thm_store.get("NEMPTY"), thm_store.get("NZERO"), thm_store.get("NNODE")])), t10), t11), t12), t13)
   thm_store.set("NTRIE_SING", @tactics.prove(@term_syntax.parse_term("(∀ n : Num, {NUMERAL(n)} == NTRIE({n})) && {_0} == NZERO && (∀ n : Num, {BIT0(n)} == (if n == _0 { NZERO } else { NNODE({n}, NEMPTY) })) && (∀ n : Num, {BIT1(n)} == NNODE(NEMPTY, {n}))"), t14))
-}
-
-///|
-/// `NTRIE_SING`
-pub fn ntrie_sing() -> @kernel.Thm {
-  thm_store.get("NTRIE_SING")
 }
 
 ///|
 /// NTRIE_INSERT
 fn step_10() -> Unit raise {
-  let t18 = @sets.set_tac(@list.List([@calc_num.arith_eq()]))
+  let t18 = @sets.set_tac(@list.List([@calc_num.thm("ARITH_EQ")]))
   let t17 = @simp.asm_rewrite_tac(@list.List([]))
   let t16 = @tactics.repeat_tac(@class.cond_cases_tac)
   let t15 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t19 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@nums.numeral(), ntrie(), nempty(), nzero(), nnode()])), t15), t16), t17), t18)
+  let t19 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@nums.thm("NUMERAL"), thm_store.get("NTRIE"), thm_store.get("NEMPTY"), thm_store.get("NZERO"), thm_store.get("NNODE")])), t15), t16), t17), t18)
   thm_store.set("NTRIE_INSERT", @tactics.prove(@term_syntax.parse_term("(∀ s : (Num) -> Bool, ∀ n : Num, INSERT(NUMERAL(n), NTRIE(s)) == NTRIE(INSERT(n, s))) && INSERT(_0, NEMPTY) == NZERO && INSERT(_0, NZERO) == NZERO && (∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, INSERT(_0, NNODE(s, t)) == NNODE(INSERT(_0, s), t)) && (∀ n : Num, INSERT(BIT0(n), NZERO) == (if n == _0 { NZERO } else { NNODE(INSERT(n, NZERO), NEMPTY) })) && (∀ n : Num, INSERT(BIT1(n), NZERO) == NNODE(NZERO, {n})) && (∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, ∀ n : Num, INSERT(BIT0(n), NNODE(s, t)) == NNODE(INSERT(n, s), t)) && (∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, ∀ n : Num, INSERT(BIT1(n), NNODE(s, t)) == NNODE(s, INSERT(n, t)))"), t19))
-}
-
-///|
-/// `NTRIE_INSERT`
-pub fn ntrie_insert() -> @kernel.Thm {
-  thm_store.get("NTRIE_INSERT")
 }
 
 ///|
 /// NTRIE_UNION
 fn step_11() -> Unit raise {
-  let t20 = @sets.set_tac(@list.List([@calc_num.arith_eq()]))
-  let t21 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@nums.numeral(), ntrie(), nempty(), nzero(), nnode()])), t20)
+  let t20 = @sets.set_tac(@list.List([@calc_num.thm("ARITH_EQ")]))
+  let t21 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@nums.thm("NUMERAL"), thm_store.get("NTRIE"), thm_store.get("NEMPTY"), thm_store.get("NZERO"), thm_store.get("NNODE")])), t20)
   thm_store.set("NTRIE_UNION", @tactics.prove(@term_syntax.parse_term("(∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, UNION(NTRIE(s), NTRIE(t)) == NTRIE(UNION(s, t))) && (∀ s : (Num) -> Bool, UNION(s, NEMPTY) == s) && (∀ s : (Num) -> Bool, UNION(NEMPTY, s) == s) && UNION(NZERO, NZERO) == NZERO && (∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, UNION(NNODE(s, t), NZERO) == NNODE(UNION(s, NZERO), t)) && (∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, UNION(NZERO, NNODE(s, t)) == NNODE(UNION(s, NZERO), t)) && (∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, ∀ r : (Num) -> Bool, ∀ q : (Num) -> Bool, UNION(NNODE(s, t), NNODE(r, q)) == NNODE(UNION(s, r), UNION(t, q)))"), t21))
-}
-
-///|
-/// `NTRIE_UNION`
-pub fn ntrie_union() -> @kernel.Thm {
-  thm_store.get("NTRIE_UNION")
 }
 
 ///|
 /// NTRIE_INTER
 fn step_12() -> Unit raise {
-  let t22 = @sets.set_tac(@list.List([@calc_num.arith_eq()]))
-  let t23 = @tactics.then_tac(@simp.rewrite_tac(@list.List([ntrie(), nempty(), nzero(), nnode()])), t22)
+  let t22 = @sets.set_tac(@list.List([@calc_num.thm("ARITH_EQ")]))
+  let t23 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("NTRIE"), thm_store.get("NEMPTY"), thm_store.get("NZERO"), thm_store.get("NNODE")])), t22)
   thm_store.set("NTRIE_INTER", @tactics.prove(@term_syntax.parse_term("(∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, INTER(NTRIE(s), NTRIE(t)) == NTRIE(INTER(s, t))) && (∀ s : (Num) -> Bool, INTER(NEMPTY, s) == NEMPTY) && (∀ s : (Num) -> Bool, INTER(s, NEMPTY) == NEMPTY) && INTER(NZERO, NZERO) == NZERO && (∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, INTER(NZERO, NNODE(s, t)) == INTER(NZERO, s)) && (∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, INTER(NNODE(s, t), NZERO) == INTER(NZERO, s)) && (∀ s1 : (Num) -> Bool, ∀ s2 : (Num) -> Bool, ∀ t1 : (Num) -> Bool, ∀ t2 : (Num) -> Bool, INTER(NNODE(s1, t1), NNODE(s2, t2)) == NNODE(INTER(s1, s2), INTER(t1, t2)))"), t23))
-}
-
-///|
-/// `NTRIE_INTER`
-pub fn ntrie_inter() -> @kernel.Thm {
-  thm_store.get("NTRIE_INTER")
 }
 
 ///|
 /// NTRIE_DELETE
 fn step_13() -> Unit raise {
-  let t27 = @tactics.asm_tac(@sets.set_tac)(@list.List([@calc_num.arith_eq(), @calc_num.arith_zero()]))
+  let t27 = @tactics.asm_tac(@sets.set_tac)(@list.List([@calc_num.thm("ARITH_EQ"), @calc_num.thm("ARITH_ZERO")]))
   let t26 = @simp.asm_rewrite_tac(@list.List([]))
   let t25 = @tactics.repeat_tac(@class.cond_cases_tac)
   let t24 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t28 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@nums.numeral(), ntrie(), nempty(), nzero(), nnode()])), t24), t25), t26), t27)
+  let t28 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@nums.thm("NUMERAL"), thm_store.get("NTRIE"), thm_store.get("NEMPTY"), thm_store.get("NZERO"), thm_store.get("NNODE")])), t24), t25), t26), t27)
   thm_store.set("NTRIE_DELETE", @tactics.prove(@term_syntax.parse_term("(∀ s : (Num) -> Bool, ∀ n : Num, DELETE(NTRIE(s), NUMERAL(n)) == NTRIE(DELETE(s, n))) && (∀ n : Num, DELETE(NEMPTY, n) == NEMPTY) && (∀ n : Num, DELETE(NZERO, n) == (if n == _0 { NEMPTY } else { NZERO })) && (∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, DELETE(NNODE(s, t), _0) == NNODE(DELETE(s, _0), t)) && (∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, ∀ n : Num, DELETE(NNODE(s, t), BIT0(n)) == NNODE(DELETE(s, n), t)) && (∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, ∀ n : Num, DELETE(NNODE(s, t), BIT1(n)) == NNODE(s, DELETE(t, n)))"), t28))
-}
-
-///|
-/// `NTRIE_DELETE`
-pub fn ntrie_delete() -> @kernel.Thm {
-  thm_store.get("NTRIE_DELETE")
 }
 
 ///|
 /// NTRIE_DISJOINT
 fn step_14() -> Unit raise {
-  let t29 = @simp.rewrite_tac(@list.List([ntrie(), @sets.disjoint(), @equal.gsym(nempty()), ntrie_inter(), @sets.inter_aci(), ntrie_eq()]))
+  let t29 = @simp.rewrite_tac(@list.List([thm_store.get("NTRIE"), @sets.thm("DISJOINT"), @equal.gsym(thm_store.get("NEMPTY")), thm_store.get("NTRIE_INTER"), @sets.thm("INTER_ACI"), thm_store.get("NTRIE_EQ")]))
   thm_store.set("NTRIE_DISJOINT", @tactics.prove(@term_syntax.parse_term("(∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, DISJOINT(NTRIE(s), NTRIE(t)) == DISJOINT(s, t)) && (∀ s : (Num) -> Bool, DISJOINT(s, NEMPTY)) && (∀ s : (Num) -> Bool, DISJOINT(NEMPTY, s)) && !DISJOINT(NZERO, NZERO) && (∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, DISJOINT(NZERO, NNODE(s, t)) == DISJOINT(s, NZERO)) && (∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, DISJOINT(NNODE(s, t), NZERO) == DISJOINT(s, NZERO)) && (∀ s1 : (Num) -> Bool, ∀ s2 : (Num) -> Bool, ∀ t1 : (Num) -> Bool, ∀ t2 : (Num) -> Bool, DISJOINT(NNODE(s1, t1), NNODE(s2, t2)) == (DISJOINT(s1, s2) && DISJOINT(t1, t2)))"), t29))
-}
-
-///|
-/// `NTRIE_DISJOINT`
-pub fn ntrie_disjoint() -> @kernel.Thm {
-  thm_store.get("NTRIE_DISJOINT")
 }
 
 ///|
 /// NTRIE_DIFF
 fn step_15() -> Unit raise {
-  let t30 = @sets.set_tac(@list.List([@calc_num.arith_eq()]))
-  let t31 = @tactics.then_tac(@simp.rewrite_tac(@list.List([ntrie(), nempty(), nzero(), nnode()])), t30)
+  let t30 = @sets.set_tac(@list.List([@calc_num.thm("ARITH_EQ")]))
+  let t31 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("NTRIE"), thm_store.get("NEMPTY"), thm_store.get("NZERO"), thm_store.get("NNODE")])), t30)
   thm_store.set("NTRIE_DIFF", @tactics.prove(@term_syntax.parse_term("(∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, DIFF(NTRIE(s), NTRIE(t)) == NTRIE(DIFF(s, t))) && (∀ s : (Num) -> Bool, DIFF(NEMPTY, s) == NEMPTY) && (∀ s : (Num) -> Bool, DIFF(s, NEMPTY) == s) && DIFF(NZERO, NZERO) == NEMPTY && (∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, DIFF(NZERO, NNODE(s, t)) == DIFF(NZERO, s)) && (∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, DIFF(NNODE(s, t), NZERO) == NNODE(DIFF(s, NZERO), t)) && (∀ s1 : (Num) -> Bool, ∀ t1 : (Num) -> Bool, ∀ s2 : (Num) -> Bool, ∀ t2 : (Num) -> Bool, DIFF(NNODE(s1, t1), NNODE(s2, t2)) == NNODE(DIFF(s1, s2), DIFF(t1, t2)))"), t31))
-}
-
-///|
-/// `NTRIE_DIFF`
-pub fn ntrie_diff() -> @kernel.Thm {
-  thm_store.get("NTRIE_DIFF")
 }
 
 ///|
@@ -221,36 +137,18 @@ fn step_16() -> Unit raise {
 }
 
 ///|
-/// `NTRIE_IMAGE_DEF`
-pub fn ntrie_image_def() -> @kernel.Thm {
-  thm_store.get("NTRIE_IMAGE_DEF")
-}
-
-///|
 /// NTRIE_IMAGE
 fn step_17() -> Unit raise {
   let t32 = @sets.set_tac(@list.List([]))
-  let t33 = @tactics.then_tac(@simp.rewrite_tac(@list.List([ntrie(), nempty(), nzero(), nnode(), ntrie_image_def()])), t32)
+  let t33 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("NTRIE"), thm_store.get("NEMPTY"), thm_store.get("NZERO"), thm_store.get("NNODE"), thm_store.get("NTRIE_IMAGE_DEF")])), t32)
   thm_store.set("NTRIE_IMAGE", @tactics.prove(@term_syntax.parse_term("(∀ f : (Num) -> A, ∀ acc : (A) -> Bool, NTRIE_IMAGE(f, acc, NEMPTY) == acc) && (∀ f : (Num) -> A, ∀ acc : (A) -> Bool, NTRIE_IMAGE(f, acc, NZERO) == INSERT(f(_0), acc)) && (∀ f : (Num) -> A, ∀ acc : (A) -> Bool, ∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, NTRIE_IMAGE(f, acc, NNODE(s, t)) == NTRIE_IMAGE((n : Num) => f(BIT1(n)), NTRIE_IMAGE((n : Num) => f(BIT0(n)), acc, s), t))"), t33))
-}
-
-///|
-/// `NTRIE_IMAGE`
-pub fn ntrie_image() -> @kernel.Thm {
-  thm_store.get("NTRIE_IMAGE")
 }
 
 ///|
 /// IMAGE_EQ_NTRIE_IMAGE
 fn step_18() -> Unit raise {
-  let t34 = @simp.rewrite_tac(@list.List([@nums.numeral(), ntrie(), @class.eta_ax(), ntrie_image_def(), @sets.union_empty()]))
+  let t34 = @simp.rewrite_tac(@list.List([@nums.thm("NUMERAL"), thm_store.get("NTRIE"), @class.thm("ETA_AX"), thm_store.get("NTRIE_IMAGE_DEF"), @sets.thm("UNION_EMPTY")]))
   thm_store.set("IMAGE_EQ_NTRIE_IMAGE", @tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> A, ∀ s : (Num) -> Bool, IMAGE(f, NTRIE(s)) == NTRIE_IMAGE((n : Num) => f(NUMERAL(n)), {}, s)"), t34))
-}
-
-///|
-/// `IMAGE_EQ_NTRIE_IMAGE`
-pub fn image_eq_ntrie_image() -> @kernel.Thm {
-  thm_store.get("IMAGE_EQ_NTRIE_IMAGE")
 }
 
 ///|
@@ -313,7 +211,7 @@ fn step_19() -> Unit raise {
       @kernel.concl(x43)
     })(x44))
   }
-  match @lib.map(f, @list.List([ntrie(), nempty(), nzero(), nnode()])) {
+  match @lib.map(f, @list.List([thm_store.get("NTRIE"), thm_store.get("NEMPTY"), thm_store.get("NZERO"), thm_store.get("NNODE")])) {
     More(ntrie_tm, tail=More(nempty_tm, tail=More(nzero_tm, tail=More(nnode_tm, tail=Empty)))) => {
       ntrie_tm_c.set(ntrie_tm)
       nempty_tm_c.set(nempty_tm)
@@ -709,7 +607,7 @@ pub fn zero_tm() -> @kernel.Term {
 ///|
 /// NUMERAL_tm, BIT0_tm, BIT1_tm, zero_tm
 fn step_31() -> Unit raise {
-  match @equal.lhand(@kernel.concl(@arith.two())) {
+  match @equal.lhand(@kernel.concl(@arith.thm("TWO"))) {
     @kernel.Term::Comb(numeral_tm, @kernel.Term::Comb(bit0_tm, @kernel.Term::Comb(bit1_tm, zero_tm))) => {
       numeral_tm_c.set(numeral_tm)
       bit0_tm_c.set(bit0_tm)
@@ -1169,7 +1067,7 @@ pub fn ntrie_in_conv(x : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// NUM_NZ_RULE, NTRIE_ZERO_IN_RULE, NTRIE_CHOOSE_RULE, NTRIE_IN_CONV
 fn step_51() -> Unit raise {
-  let t124 = @simp.rewrite_tac(@list.List([@calc_num.arith_eq()]))
+  let t124 = @simp.rewrite_tac(@list.List([@calc_num.thm("ARITH_EQ")]))
   let t125 = (@term_syntax.parse_term("!(BIT1((n : Num)) == _0) && !(n == _0) == !(BIT0(n) == _0)"), t124)
   let (pth1, pth2) = (fn(x122 : @kernel.Thm) -> (@kernel.Thm, @kernel.Thm) raise {
     @bool.conj_pair(standardize(x122))
@@ -1187,7 +1085,7 @@ fn step_51() -> Unit raise {
       _ => raise Failure("NUM_NZ_RULE")
     }
   }
-  let t129 = @simp.rewrite_tac(@list.List([ntrie_in(), @calc_num.arith_eq()]))
+  let t129 = @simp.rewrite_tac(@list.List([thm_store.get("NTRIE_IN"), @calc_num.thm("ARITH_EQ")]))
   let t130 = (@term_syntax.parse_term("!IN(_0, NEMPTY) && IN(_0, NZERO) && !IN((n : Num), NEMPTY) && IN(_0, (s : (Num) -> Bool)) == IN(_0, NNODE(s, (t : (Num) -> Bool))) && IN(n, s) == IN(BIT0(n), NNODE(s, t)) && IN(n, t) == IN(BIT1(n), NNODE(s, t)) && !IN(BIT1(n), NZERO) && !(n == _0) == !IN(BIT0(n), NZERO)"), t129)
   let (num_nz_rule_1, ntrie_zero_in_rule_1, ntrie_choose_rule_1, ntrie_in_conv_2) = match (fn(x127 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
     @bool.conjuncts_rule(standardize(x127))
@@ -1268,7 +1166,7 @@ fn step_51() -> Unit raise {
               _ => raise Failure("NTRIE_IN_RULE")
             }
           }
-          let t137 = @simp.rewrite_tac(@list.List([@nums.numeral(), ntrie()]))
+          let t137 = @simp.rewrite_tac(@list.List([@nums.thm("NUMERAL"), thm_store.get("NTRIE")]))
           let t138 = (@term_syntax.parse_term("IN((n : Num), (s : (Num) -> Bool)) == (IN(NUMERAL(n), NTRIE(s)) == true) && !IN(n, s) == (IN(NUMERAL(n), NTRIE(s)) == false)"), t137)
           let (pth1_1, pth2_1) = (fn(x135 : @kernel.Thm) -> (@kernel.Thm, @kernel.Thm) raise {
             @bool.conj_pair(standardize(x135))
@@ -1307,8 +1205,8 @@ fn step_51() -> Unit raise {
 /// NTRIE_SUBSET_CONV
 fn step_52() -> Unit raise {
   let t143 = @sets.set_tac(@list.List([]))
-  let t142 = @simp.rewrite_tac(@list.List([nempty()]))
-  let t144 = @tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([ntrie_subset()])), t142), t143)
+  let t142 = @simp.rewrite_tac(@list.List([thm_store.get("NEMPTY")]))
+  let t144 = @tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([thm_store.get("NTRIE_SUBSET")])), t142), t143)
   let t145 = (@term_syntax.parse_term("SUBSET((s : (Num) -> Bool), s) && SUBSET(NEMPTY, NEMPTY) && SUBSET(NZERO, NZERO) && SUBSET(NEMPTY, NZERO) && SUBSET(NEMPTY, (t : (Num) -> Bool)) && !SUBSET(NZERO, NEMPTY) && (IN((n : Num), s) → !SUBSET(s, NEMPTY)) && SUBSET(NZERO, s) == SUBSET(NZERO, NNODE(s, t)) && !SUBSET(NZERO, s) == !SUBSET(NZERO, NNODE(s, t)) && SUBSET(s, NZERO) == SUBSET(NNODE(s, NEMPTY), NZERO) && !SUBSET(s, NZERO) == !SUBSET(NNODE(s, NEMPTY), NZERO) && (IN(n, t) → !SUBSET(NNODE(s, t), NZERO)) && (SUBSET((s1 : (Num) -> Bool), (s2 : (Num) -> Bool)) && SUBSET((t1 : (Num) -> Bool), (t2 : (Num) -> Bool))) == SUBSET(NNODE(s1, t1), NNODE(s2, t2)) && (!SUBSET(s1, s2) → !SUBSET(NNODE(s1, t1), NNODE(s2, t2))) && (!SUBSET(t1, t2) → !SUBSET(NNODE(s1, t1), NNODE(s2, t2)))"), t144)
   ntrie_subset_conv_c.set(match (fn(x140 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
     @bool.conjuncts_rule(standardize(x140))
@@ -1386,7 +1284,7 @@ fn step_52() -> Unit raise {
           _ => raise Failure("Malformed ntrie")
         }
       }
-      let t153 = @simp.rewrite_tac(@list.List([ntrie()]))
+      let t153 = @simp.rewrite_tac(@list.List([thm_store.get("NTRIE")]))
       let t154 = (@term_syntax.parse_term("SUBSET((s : (Num) -> Bool), (t : (Num) -> Bool)) == (SUBSET(NTRIE(s), NTRIE(t)) == true) && !SUBSET(s, t) == (SUBSET(NTRIE(s), NTRIE(t)) == false)"), t153)
       let (pth_sub_eqt, pth_sub_eqf) = (fn(x151 : @kernel.Thm) -> (@kernel.Thm, @kernel.Thm) raise {
         @bool.conj_pair(standardize(x151))
@@ -1425,8 +1323,8 @@ pub fn ntrie_subset_conv(x : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// NTRIE_EQ_CONV
 fn step_53() -> Unit raise {
-  let t158 = @sets.set_tac(@list.List([nempty(), nzero()]))
-  let t159 = @tactics.then_tac(@simp.simp_tac(@list.List([ntrie_eq()])), t158)
+  let t158 = @sets.set_tac(@list.List([thm_store.get("NEMPTY"), thm_store.get("NZERO")]))
+  let t159 = @tactics.then_tac(@simp.simp_tac(@list.List([thm_store.get("NTRIE_EQ")])), t158)
   let t160 = (@term_syntax.parse_term("(s : (Num) -> Bool) == s && NEMPTY == NEMPTY && NZERO == NZERO && !(NEMPTY == NZERO) && !(NZERO == NEMPTY) && (IN((n : Num), s) → !(s == NEMPTY)) && (IN(n, (t : (Num) -> Bool)) → !(NEMPTY == t)) && (!(n == _0) → IN(n, s) → !(s == NZERO)) && (!(n == _0) → IN(n, t) → !(NZERO == t)) && ((s1 : (Num) -> Bool) == (s2 : (Num) -> Bool) && (t1 : (Num) -> Bool) == (t2 : (Num) -> Bool)) == (NNODE(s1, t1) == NNODE(s2, t2)) && (!(s1 == s2) → !(NNODE(s1, t1) == NNODE(s2, t2))) && (!(t1 == t2) → !(NNODE(s1, t1) == NNODE(s2, t2)))"), t159)
   ntrie_eq_conv_c.set(match (fn(x156 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
     @bool.conjuncts_rule(standardize(x156))
@@ -1484,7 +1382,7 @@ fn step_53() -> Unit raise {
           _ => raise Failure("Malformed ntrie")
         }
       }
-      let t165 = @simp.rewrite_tac(@list.List([ntrie()]))
+      let t165 = @simp.rewrite_tac(@list.List([thm_store.get("NTRIE")]))
       let t166 = (@term_syntax.parse_term("((s : (Num) -> Bool) == (t : (Num) -> Bool)) == ((NTRIE(s) == NTRIE(t)) == true) && !(s == t) == ((NTRIE(s) == NTRIE(t)) == false)"), t165)
       let (pth1, pth2) = (fn(x163 : @kernel.Thm) -> (@kernel.Thm, @kernel.Thm) raise {
         @bool.conj_pair(standardize(x163))
@@ -1540,9 +1438,9 @@ pub fn ntrie_sing_conv(x : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// NTRIE_SING_RULE, NTRIE_SING_CONV
 fn step_54() -> Unit raise {
-  let t171 = @meson.meson_tac(@list.List([nzero()]))
-  let t170 = @simp.asm_rewrite_tac(@list.List([ntrie_eq()]))
-  let t172 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([ntrie_sing(), ntrie(), ntrie_eq()])), @class.cond_cases_tac), t170), t171)
+  let t171 = @meson.meson_tac(@list.List([thm_store.get("NZERO")]))
+  let t170 = @simp.asm_rewrite_tac(@list.List([thm_store.get("NTRIE_EQ")]))
+  let t172 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("NTRIE_SING"), thm_store.get("NTRIE"), thm_store.get("NTRIE_EQ")])), @class.cond_cases_tac), t170), t171)
   let t173 = (@term_syntax.parse_term("({(n : Num)} == (s : (Num) -> Bool)) == ({NUMERAL(n)} == NTRIE(s)) && {_0} == NZERO && ({n} == s → {BIT0(n)} == NNODE(s, NEMPTY)) && ({n} == s) == ({BIT1(n)} == NNODE(NEMPTY, s))"), t172)
   let (ntrie_sing_rule_1, ntrie_sing_conv_1) = match (fn(x168 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
     @bool.conjuncts_rule(standardize(x168))
@@ -1608,10 +1506,10 @@ pub fn ntrie_insert_conv(x : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// NTRIE_INSERT_RULE, NTRIE_INSERT_CONV
 fn step_55() -> Unit raise {
-  let t180 = @meson.meson_tac(@list.List([nempty(), nzero()]))
-  let t179 = @simp.asm_rewrite_tac(@list.List([ntrie_insert(), ntrie_eq()]))
+  let t180 = @meson.meson_tac(@list.List([thm_store.get("NEMPTY"), thm_store.get("NZERO")]))
+  let t179 = @simp.asm_rewrite_tac(@list.List([thm_store.get("NTRIE_INSERT"), thm_store.get("NTRIE_EQ")]))
   let t178 = @tactics.repeat_tac(@class.cond_cases_tac)
-  let t181 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([ntrie_insert(), ntrie_eq()])), t178), t179), t180)
+  let t181 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("NTRIE_INSERT"), thm_store.get("NTRIE_EQ")])), t178), t179), t180)
   let t182 = (@term_syntax.parse_term("(INSERT((n : Num), (s : (Num) -> Bool)) == (t : (Num) -> Bool)) == (INSERT(NUMERAL(n), NTRIE(s)) == NTRIE(t)) && ({n} == s) == (INSERT(n, NEMPTY) == s) && INSERT(_0, NEMPTY) == NZERO && INSERT(_0, NZERO) == NZERO && (INSERT(_0, s) == (s1 : (Num) -> Bool)) == (INSERT(_0, NNODE(s, t)) == NNODE(s1, t)) && (INSERT(n, NZERO) == t) == (INSERT(BIT0(n), NZERO) == NNODE(t, NEMPTY)) && ({n} == t) == (INSERT(BIT1(n), NZERO) == NNODE(NZERO, t)) && (INSERT(n, s) == s1) == (INSERT(BIT0(n), NNODE(s, t)) == NNODE(s1, t)) && (INSERT(n, t) == (t1 : (Num) -> Bool)) == (INSERT(BIT1(n), NNODE(s, t)) == NNODE(s, t1))"), t181)
   let (ntrie_insert_rule_1, ntrie_insert_conv_1) = match (fn(x176 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
     @bool.conjuncts_rule(standardize(x176))
@@ -1684,7 +1582,7 @@ fn step_55() -> Unit raise {
 ///|
 /// NTRIE_UNION_CONV
 fn step_56() -> Unit raise {
-  let t189 = @simp.rewrite_tac(@list.List([ntrie_union(), ntrie(), ntrie_eq()]))
+  let t189 = @simp.rewrite_tac(@list.List([thm_store.get("NTRIE_UNION"), thm_store.get("NTRIE"), thm_store.get("NTRIE_EQ")]))
   let t188 = @tactics.repeat_tac(@tactics.first_x_assum(@tactics.subst_var_tac))
   let t187 = @tactics.try_tac(@tactics.eq_tac)
   let t190 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t187), t188), t189)
@@ -1778,7 +1676,7 @@ fn ntrie_nzero_union_nnode_l(pth2 : @kernel.Thm, pth4 : @kernel.Thm, pth7 : @ker
 ///|
 /// MK_NNODE_RULE
 fn step_57() -> Unit raise {
-  let t201 = @simp.rewrite_tac(@list.List([ntrie_eq()]))
+  let t201 = @simp.rewrite_tac(@list.List([thm_store.get("NTRIE_EQ")]))
   let t202 = (@term_syntax.parse_term("NNODE(NEMPTY, NEMPTY) == NEMPTY && NNODE(NZERO, NEMPTY) == NZERO"), t201)
   let (pth0, pth1) = (fn(x199 : @kernel.Thm) -> (@kernel.Thm, @kernel.Thm) raise {
     @bool.conj_pair(standardize(x199))
@@ -1807,7 +1705,7 @@ pub fn mk_nnode_rule(x : (@kernel.Term, @kernel.Term)) -> @kernel.Thm raise {
 /// NTRIE_INTER_CONV
 fn step_58() -> Unit raise {
   let t206 = @sets.set_tac(@list.List([]))
-  let t207 = @tactics.then_tac(@simp.rewrite_tac(@list.List([ntrie_inter(), ntrie_eq(), ntrie(), nzero(), nempty()])), t206)
+  let t207 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("NTRIE_INTER"), thm_store.get("NTRIE_EQ"), thm_store.get("NTRIE"), thm_store.get("NZERO"), thm_store.get("NEMPTY")])), t206)
   let t208 = (@term_syntax.parse_term("(INTER((s1 : (Num) -> Bool), (s2 : (Num) -> Bool)) == (s : (Num) -> Bool)) == (INTER(NTRIE(s1), NTRIE(s2)) == NTRIE(s)) && INTER(NEMPTY, NEMPTY) == NEMPTY && INTER(NEMPTY, NZERO) == NEMPTY && INTER(NZERO, NEMPTY) == NEMPTY && INTER(s, NEMPTY) == NEMPTY && INTER(NEMPTY, (t : (Num) -> Bool)) == NEMPTY && INTER(NZERO, NZERO) == NZERO && (INTER(s, NZERO) == s1) == (INTER(NNODE(s, t), NZERO) == s1) && (INTER(s, NZERO) == s1) == (INTER(NZERO, NNODE(s, t)) == s1) && IN(_0, t) == (INTER(NZERO, t) == NZERO) && !IN(_0, t) == (INTER(NZERO, t) == NEMPTY) && (INTER(s1, s2) == s && INTER((t1 : (Num) -> Bool), (t2 : (Num) -> Bool)) == t) == (INTER(NNODE(s1, t1), NNODE(s2, t2)) == NNODE(s, t))"), t207)
   ntrie_inter_conv_c.set(match (fn(x204 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
     @bool.conjuncts_rule(standardize(x204))
@@ -1940,8 +1838,8 @@ pub fn ntrie_delete_conv(x : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// NTRIE_DELETE_ZERO, NTRIE_NNODE_DELETE_ZERO, NTRIE_DELETE_CONV
 fn step_59() -> Unit raise {
-  let t218 = @meson.meson_tac(@list.List([ntrie_eq(), ntrie_delete()]))
-  let t219 = @tactics.then_tac(@simp.rewrite_tac(@list.List([ntrie_delete(), @calc_num.arith_eq(), ntrie()])), t218)
+  let t218 = @meson.meson_tac(@list.List([thm_store.get("NTRIE_EQ"), thm_store.get("NTRIE_DELETE")]))
+  let t219 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("NTRIE_DELETE"), @calc_num.thm("ARITH_EQ"), thm_store.get("NTRIE")])), t218)
   let t220 = (@term_syntax.parse_term("(DELETE((s : (Num) -> Bool), (n : Num)) == (t : (Num) -> Bool)) == (DELETE(NTRIE(s), NUMERAL(n)) == NTRIE(t)) && DELETE(NEMPTY, _0) == NEMPTY && DELETE(NEMPTY, n) == NEMPTY && DELETE(NZERO, _0) == NEMPTY && !(n == _0) == (DELETE(NZERO, BIT0(n)) == NZERO) && DELETE(NZERO, BIT1(n)) == NZERO && (DELETE(s, _0) == (s1 : (Num) -> Bool)) == (DELETE(NNODE(s, t), _0) == NNODE(s1, t)) && (DELETE(s, n) == s1) == (DELETE(NNODE(s, t), BIT0(n)) == NNODE(s1, t)) && (DELETE(t, n) == (t1 : (Num) -> Bool)) == (DELETE(NNODE(s, t), BIT1(n)) == NNODE(s, t1))"), t219)
   let (ntrie_delete_zero_1, ntrie_nnode_delete_zero_1, ntrie_delete_conv_1) = match (fn(x216 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
     @bool.conjuncts_rule(standardize(x216))
@@ -2035,8 +1933,8 @@ fn ntrie_nnode_delete_zero_l(pth1 : @kernel.Thm, pth3 : @kernel.Thm, pth6 : @ker
 /// NTRIE_DISJOINT_CONV
 fn step_60() -> Unit raise {
   let t230 = @sets.set_tac(@list.List([]))
-  let t229 = @simp.rewrite_tac(@list.List([nzero()]))
-  let t231 = @tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([ntrie_disjoint()])), t229), t230)
+  let t229 = @simp.rewrite_tac(@list.List([thm_store.get("NZERO")]))
+  let t231 = @tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([thm_store.get("NTRIE_DISJOINT")])), t229), t230)
   let t232 = (@term_syntax.parse_term("DISJOINT(NEMPTY, NEMPTY) && DISJOINT(NEMPTY, NZERO) && DISJOINT(NZERO, NEMPTY) && !DISJOINT(NZERO, NZERO) && DISJOINT((s : (Num) -> Bool), NEMPTY) && DISJOINT(NEMPTY, (t : (Num) -> Bool)) && IN(_0, s) == !DISJOINT(s, NZERO) && !IN(_0, s) == DISJOINT(s, NZERO) && IN(_0, t) == !DISJOINT(NZERO, t) && !IN(_0, t) == DISJOINT(NZERO, t) && (DISJOINT((s1 : (Num) -> Bool), (s2 : (Num) -> Bool)) && DISJOINT((t1 : (Num) -> Bool), (t2 : (Num) -> Bool))) == DISJOINT(NNODE(s1, t1), NNODE(s2, t2)) && (!DISJOINT(s1, s2) → !DISJOINT(NNODE(s1, t1), NNODE(s2, t2))) && (!DISJOINT(t1, t2) → !DISJOINT(NNODE(s1, t1), NNODE(s2, t2)))"), t231)
   ntrie_disjoint_conv_c.set(match (fn(x227 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
     @bool.conjuncts_rule(standardize(x227))
@@ -2090,7 +1988,7 @@ fn step_60() -> Unit raise {
           _ => raise Failure("Malformed ntrie")
         }
       }
-      let t240 = @simp.rewrite_tac(@list.List([ntrie()]))
+      let t240 = @simp.rewrite_tac(@list.List([thm_store.get("NTRIE")]))
       let t241 = (@term_syntax.parse_term("DISJOINT((s : (Num) -> Bool), (t : (Num) -> Bool)) == (DISJOINT(NTRIE(s), NTRIE(t)) == true) && !DISJOINT(s, t) == (DISJOINT(NTRIE(s), NTRIE(t)) == false)"), t240)
       let (pth1_1, pth2_1) = (fn(x238 : @kernel.Thm) -> (@kernel.Thm, @kernel.Thm) raise {
         @bool.conj_pair(standardize(x238))
@@ -2129,8 +2027,8 @@ pub fn ntrie_disjoint_conv(x : @kernel.Term) -> @kernel.Thm raise {
 /// NTRIE_DIFF_CONV
 fn step_61() -> Unit raise {
   let t246 = @sets.set_tac(@list.List([]))
-  let t245 = @simp.rewrite_tac(@list.List([nzero(), nempty()]))
-  let t247 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([ntrie_diff(), ntrie_eq()])), t245), t246)
+  let t245 = @simp.rewrite_tac(@list.List([thm_store.get("NZERO"), thm_store.get("NEMPTY")]))
+  let t247 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("NTRIE_DIFF"), thm_store.get("NTRIE_EQ")])), t245), t246)
   let t248 = (@term_syntax.parse_term("DIFF(NEMPTY, NEMPTY) == NEMPTY && DIFF(NEMPTY, NZERO) == NEMPTY && DIFF(NZERO, NEMPTY) == NZERO && DIFF(NZERO, NZERO) == NEMPTY && DIFF(NEMPTY, (t : (Num) -> Bool)) == NEMPTY && DIFF((s : (Num) -> Bool), NEMPTY) == s && DIFF(s, NZERO) == DELETE(s, _0) && IN(_0, t) == (DIFF(NZERO, t) == NEMPTY) && !IN(_0, t) == (DIFF(NZERO, t) == NZERO) && (DIFF((s1 : (Num) -> Bool), (s2 : (Num) -> Bool)) == s && DIFF((t1 : (Num) -> Bool), (t2 : (Num) -> Bool)) == t) == (DIFF(NNODE(s1, t1), NNODE(s2, t2)) == NNODE(s, t))"), t247)
   ntrie_diff_conv_c.set(match (fn(x243 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
     @bool.conjuncts_rule(standardize(x243))
@@ -2178,7 +2076,7 @@ fn step_61() -> Unit raise {
           _ => raise Failure("Malformed ntrie")
         }
       }
-      let t252 = @simp.rewrite_tac(@list.List([ntrie()]))
+      let t252 = @simp.rewrite_tac(@list.List([thm_store.get("NTRIE")]))
       let t253 = (@term_syntax.parse_term("(DIFF((s : (Num) -> Bool), (t : (Num) -> Bool)) == (s1 : (Num) -> Bool)) == (DIFF(NTRIE(s), NTRIE(t)) == NTRIE(s1))"), t252)
       let pth_3 = standardize((fn(x251 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
         @tactics.prove(x251.0, x251.1)
@@ -2210,7 +2108,7 @@ pub fn ntrie_diff_conv(x : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// NTRIE_ENCODE_CONV
 fn step_62() -> Unit raise {
-  let t257 = @simp.rewrite_tac(@list.List([ntrie(), nempty(), @nums.numeral()]))
+  let t257 = @simp.rewrite_tac(@list.List([thm_store.get("NTRIE"), thm_store.get("NEMPTY"), @nums.thm("NUMERAL")]))
   let t258 = (@term_syntax.parse_term("{} == NEMPTY && (s : (Num) -> Bool) == NTRIE(s) && INSERT(NUMERAL((n : Num))) == INSERT(n)"), t257)
   ntrie_encode_conv_c.set(match (fn(x255 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
     @bool.conjuncts_rule(standardize(x255))

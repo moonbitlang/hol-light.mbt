@@ -289,8 +289,8 @@ fn step_3() -> Unit raise {
     }
   }
   let n_tm = @term_syntax.parse_term("(n : Num)")
-  let t67 = @bool.spec(n_tm, @realarith.real_pos())
-  let pth = @simp.rewrite_rule(@list.List([@equal.gsym(@realax.real_ge())]))(t67)
+  let t67 = @bool.spec(n_tm, @realarith.thm("REAL_POS"))
+  let pth = @simp.rewrite_rule(@list.List([@equal.gsym(@realax.thm("real_ge"))]))(t67)
   lp_prover_v1_c.set(fn(x68 : ((@list.List[@kernel.Thm], @list.List[@kernel.Thm], @list.List[@kernel.Thm])) -> ((@realarith.Positivstellensatz) -> @kernel.Thm raise) raise) -> (((@list.List[@kernel.Thm], @list.List[@kernel.Thm], @list.List[@kernel.Thm])) -> @kernel.Thm raise) {
     let translator = x68
     fn(x69 : (@list.List[@kernel.Thm], @list.List[@kernel.Thm], @list.List[@kernel.Thm])) -> @kernel.Thm raise {
@@ -356,7 +356,7 @@ fn step_4() -> Unit raise {
     fn(x88 : @kernel.Term) -> @kernel.Thm raise {
       s87(x88)
     }
-  }, @list.List([@calc_rat.decimal()]))
+  }, @list.List([@calc_rat.thm("DECIMAL")]))
   let pure_ : (@kernel.Term) -> @kernel.Thm raise = @calc_rat.gen_real_arith(lp_prover_v1)
   lp_arith_c.set(fn(x89 : @kernel.Term) -> @kernel.Thm raise {
     let tm = x89

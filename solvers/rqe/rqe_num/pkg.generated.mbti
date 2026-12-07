@@ -26,8 +26,6 @@ pub fn nlt() -> @hol_light_kernel.Term
 
 pub fn nm() -> @hol_light_kernel.Term
 
-pub fn nmax() -> @hol_light_kernel.Thm
-
 pub fn np() -> @hol_light_kernel.Term
 
 pub fn nzero() -> @hol_light_kernel.Term
@@ -38,7 +36,7 @@ pub fn odd_tm_v1() -> @hol_light_kernel.Term
 
 pub fn parity_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn suc_1() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

@@ -6,21 +6,11 @@ import {
 }
 
 // Values
-pub fn induction_from_1() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
-
-pub fn primerecip_diverges() -> @hol_light_kernel.Thm
-
-pub fn primerecip_diverges_numseg() -> @hol_light_kernel.Thm
-
-pub fn primerecip_harmonic_lbound() -> @hol_light_kernel.Thm
-
-pub fn primerecip_lbound() -> @hol_light_kernel.Thm
 
 pub fn sum_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn unbounded_divergent() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

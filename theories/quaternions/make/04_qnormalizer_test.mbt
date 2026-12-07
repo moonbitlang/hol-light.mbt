@@ -29,7 +29,7 @@ test "Quaternions/qnormalizer matches Quaternions/qnormalizer.ml" {
   log.capture_stdout()
   // BEGIN generated theorem list
   log.attempt("QUAT_MUL_HX_MUL_SYM", () => {
-    sthm(@qnormalizer.quat_mul_hx_mul_sym())
+    sthm(@qnormalizer.thm("QUAT_MUL_HX_MUL_SYM"))
   })
   // END generated theorem list
   let _ = @term_syntax.parse_term

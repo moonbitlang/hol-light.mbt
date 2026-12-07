@@ -28,67 +28,67 @@ test "100/cubedissection matches 100/cubedissection.ml" {
   log.show_theory_trace("100/cubedissection")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("cube", () => sthm(@cubedissection.cube()))
+  log.attempt("cube", () => sthm(@cubedissection.thm("cube")))
   log.attempt("CUBE_IMP_NONEMPTY_INTERIOR", () => {
-    sthm(@cubedissection.cube_imp_nonempty_interior())
+    sthm(@cubedissection.thm("CUBE_IMP_NONEMPTY_INTERIOR"))
   })
   log.attempt("CUBE_IMP_NONEMPTY", () => {
-    sthm(@cubedissection.cube_imp_nonempty())
+    sthm(@cubedissection.thm("CUBE_IMP_NONEMPTY"))
   })
-  log.attempt("interval_length", () => sthm(@cubedissection.interval_length()))
+  log.attempt("interval_length", () => sthm(@cubedissection.thm("interval_length")))
   log.attempt("INTERVAL_LENGTH_CUBE", () => {
-    sthm(@cubedissection.interval_length_cube())
+    sthm(@cubedissection.thm("INTERVAL_LENGTH_CUBE"))
   })
   log.attempt("INTERVAL_LENGTH_CUBE_COMPONENT", () => {
-    sthm(@cubedissection.interval_length_cube_component())
+    sthm(@cubedissection.thm("INTERVAL_LENGTH_CUBE_COMPONENT"))
   })
   log.attempt("INTERVAL_LENGTH_CUBE_POS", () => {
-    sthm(@cubedissection.interval_length_cube_pos())
+    sthm(@cubedissection.thm("INTERVAL_LENGTH_CUBE_POS"))
   })
-  log.attempt("VECTOR2_CUBE", () => sthm(@cubedissection.vector2_cube()))
-  log.attempt("cube_dissection", () => sthm(@cubedissection.cube_dissection()))
+  log.attempt("VECTOR2_CUBE", () => sthm(@cubedissection.thm("VECTOR2_CUBE")))
+  log.attempt("cube_dissection", () => sthm(@cubedissection.thm("cube_dissection")))
   log.attempt("POINT_IN_MULTIPLE_DIVISION_OF_GEN", () => {
-    sthm(@cubedissection.point_in_multiple_division_of_gen())
+    sthm(@cubedissection.thm("POINT_IN_MULTIPLE_DIVISION_OF_GEN"))
   })
   log.attempt("POINT_IN_MULTIPLE_DIVISION_OF", () => {
-    sthm(@cubedissection.point_in_multiple_division_of())
+    sthm(@cubedissection.thm("POINT_IN_MULTIPLE_DIVISION_OF"))
   })
-  log.attempt("CUBE_EXISTS_FORM", () => sthm(@cubedissection.cube_exists_form()))
+  log.attempt("CUBE_EXISTS_FORM", () => sthm(@cubedissection.thm("CUBE_EXISTS_FORM")))
   log.attempt("SQUARE_DISSECTION_NONEDGE", () => {
-    sthm(@cubedissection.square_dissection_nonedge())
+    sthm(@cubedissection.thm("SQUARE_DISSECTION_NONEDGE"))
   })
   log.attempt("FINITE_PAIRWISE_MINIMUM", () => {
-    sthm(@cubedissection.finite_pairwise_minimum())
+    sthm(@cubedissection.thm("FINITE_PAIRWISE_MINIMUM"))
   })
-  log.attempt("valley", () => sthm(@cubedissection.valley()))
+  log.attempt("valley", () => sthm(@cubedissection.thm("valley")))
   log.attempt("DIVISION_WHOLE_IS_SINGLETON", () => {
-    sthm(@cubedissection.division_whole_is_singleton())
+    sthm(@cubedissection.thm("DIVISION_WHOLE_IS_SINGLETON"))
   })
-  log.attempt("VALLEY_INITIAL", () => sthm(@cubedissection.valley_initial()))
+  log.attempt("VALLEY_INITIAL", () => sthm(@cubedissection.thm("VALLEY_INITIAL")))
   log.attempt("DIVISION_FACE_LOWERBOUND", () => {
-    sthm(@cubedissection.division_face_lowerbound())
+    sthm(@cubedissection.thm("DIVISION_FACE_LOWERBOUND"))
   })
   log.attempt("VALLEY_FACE_INTERIOR", () => {
-    sthm(@cubedissection.valley_face_interior())
+    sthm(@cubedissection.thm("VALLEY_FACE_INTERIOR"))
   })
   log.attempt("REAL_OPEN_INTERVAL_AVOID_FINITE", () => {
-    sthm(@cubedissection.real_open_interval_avoid_finite())
+    sthm(@cubedissection.thm("REAL_OPEN_INTERVAL_AVOID_FINITE"))
   })
   log.attempt("VALLEY_DESCENT_CONTAINMENT", () => {
-    sthm(@cubedissection.valley_descent_containment())
+    sthm(@cubedissection.thm("VALLEY_DESCENT_CONTAINMENT"))
   })
   log.attempt("VALLEY_FACE_EXISTS_ANOTHER", () => {
-    sthm(@cubedissection.valley_face_exists_another())
+    sthm(@cubedissection.thm("VALLEY_FACE_EXISTS_ANOTHER"))
   })
-  log.attempt("VALLEY_DESCENT", () => sthm(@cubedissection.valley_descent()))
+  log.attempt("VALLEY_DESCENT", () => sthm(@cubedissection.thm("VALLEY_DESCENT")))
   log.attempt("VALLEY_IMPOSSIBLE", () => {
-    sthm(@cubedissection.valley_impossible())
+    sthm(@cubedissection.thm("VALLEY_IMPOSSIBLE"))
   })
   log.attempt("ONLY_TRIVIAL_CUBE_DISSECTION_CUBE", () => {
-    sthm(@cubedissection.only_trivial_cube_dissection_cube())
+    sthm(@cubedissection.thm("ONLY_TRIVIAL_CUBE_DISSECTION_CUBE"))
   })
   log.attempt("ONLY_TRIVIAL_CUBE_DISSECTION", () => {
-    sthm(@cubedissection.only_trivial_cube_dissection())
+    sthm(@cubedissection.thm("ONLY_TRIVIAL_CUBE_DISSECTION"))
   })
   // END generated theorem list
   let tm = @term_syntax.parse_term

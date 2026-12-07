@@ -22,15 +22,15 @@ test "100/quartic matches 100/quartic.ml" {
   log.show_theory_trace("100/quartic")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("QUARTIC_2", () => sthm(@quartic.quartic_2()))
-  log.attempt("QUARTIC_3", () => sthm(@quartic.quartic_3()))
-  log.attempt("QUARTIC_4", () => sthm(@quartic.quartic_4()))
-  log.attempt("QUARTIC_1'", () => sthm(@quartic.quartic_1_p()))
-  log.attempt("QUARTIC_2'", () => sthm(@quartic.quartic_2_p()))
-  log.attempt("QUARTIC_3'", () => sthm(@quartic.quartic_3_p()))
-  log.attempt("QUARTIC_4'", () => sthm(@quartic.quartic_4_p()))
-  log.attempt("QUARTIC_1", () => sthm(@quartic.quartic_1()))
-  log.attempt("QUARTIC_CASES", () => sthm(@quartic.quartic_cases()))
+  log.attempt("QUARTIC_2", () => sthm(@quartic.thm("QUARTIC_2")))
+  log.attempt("QUARTIC_3", () => sthm(@quartic.thm("QUARTIC_3")))
+  log.attempt("QUARTIC_4", () => sthm(@quartic.thm("QUARTIC_4")))
+  log.attempt("QUARTIC_1'", () => sthm(@quartic.thm("QUARTIC_1'")))
+  log.attempt("QUARTIC_2'", () => sthm(@quartic.thm("QUARTIC_2'")))
+  log.attempt("QUARTIC_3'", () => sthm(@quartic.thm("QUARTIC_3'")))
+  log.attempt("QUARTIC_4'", () => sthm(@quartic.thm("QUARTIC_4'")))
+  log.attempt("QUARTIC_1", () => sthm(@quartic.thm("QUARTIC_1")))
+  log.attempt("QUARTIC_CASES", () => sthm(@quartic.thm("QUARTIC_CASES")))
   // END generated theorem list
   let tm = @term_syntax.parse_term
   log.attempt("types", () => {

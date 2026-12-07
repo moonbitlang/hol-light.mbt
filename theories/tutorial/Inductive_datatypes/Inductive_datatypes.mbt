@@ -4,15 +4,9 @@
 let thm_store : @theory.Store = @theory.store("Tutorial/Inductive_datatypes")
 
 ///|
-/// `line_INDUCT`
-pub fn line_induct() -> @kernel.Thm {
-  thm_store.get("line_INDUCT")
-}
-
-///|
-/// `line_RECURSION`
-pub fn line_recursion() -> @kernel.Thm {
-  thm_store.get("line_RECURSION")
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
 }
 
 ///|
@@ -21,18 +15,6 @@ fn step_1() -> Unit raise {
   let (line_induct, line_recursion) = @ind_types.define_type("enum Line { Line_1; Line_2; Line_3; Line_4; Line_5; Line_6; Line_7 }")
   thm_store.set("line_INDUCT", line_induct)
   thm_store.set("line_RECURSION", line_recursion)
-}
-
-///|
-/// `point_INDUCT`
-pub fn point_induct() -> @kernel.Thm {
-  thm_store.get("point_INDUCT")
-}
-
-///|
-/// `point_RECURSION`
-pub fn point_recursion() -> @kernel.Thm {
-  thm_store.get("point_RECURSION")
 }
 
 ///|
@@ -126,16 +108,10 @@ fn step_7() -> Unit raise {
 }
 
 ///|
-/// `ON`
-pub fn on() -> @kernel.Thm {
-  thm_store.get("ON")
-}
-
-///|
 /// ON_CLAUSES
 fn step_8() -> Unit raise {
   let t14 = @ind_types.distinctness("point")
-  let t15 = @simp.rewrite_tac(@list.List([on(), @ind_types.distinctness("line"), t14]))
+  let t15 = @simp.rewrite_tac(@list.List([thm_store.get("ON"), @ind_types.distinctness("line"), t14]))
   let t13 = @lib.range(1L, 7L)
   thm_store.set("ON_CLAUSES", @tactics.prove(@bool.list_mk_conj(@lib.allpairs(fn(x8 : Int64, x9 : Int64) -> @kernel.Term raise {
     let i = x8
@@ -152,72 +128,42 @@ fn step_8() -> Unit raise {
 }
 
 ///|
-/// `ON_CLAUSES`
-pub fn on_clauses() -> @kernel.Thm {
-  thm_store.get("ON_CLAUSES")
-}
-
-///|
 /// FORALL_POINT
 fn step_9() -> Unit raise {
-  let t16 = @simp.rewrite_tac(@list.List([point_induct()]))
+  let t16 = @simp.rewrite_tac(@list.List([thm_store.get("point_INDUCT")]))
   let t17 = @tactics.thenl(@tactics.eq_tac, @list.List([@simp.simp_tac(@list.List([])), t16]))
   thm_store.set("FORALL_POINT", @tactics.prove(@term_syntax.parse_term("(∀ p : Point, (P : (Point) -> Bool)(p)) == (P(Point_1) && P(Point_2) && P(Point_3) && P(Point_4) && P(Point_5) && P(Point_6) && P(Point_7))"), t17))
 }
 
 ///|
-/// `FORALL_POINT`
-pub fn forall_point() -> @kernel.Thm {
-  thm_store.get("FORALL_POINT")
-}
-
-///|
 /// FORALL_LINE
 fn step_10() -> Unit raise {
-  let t18 = @simp.rewrite_tac(@list.List([line_induct()]))
+  let t18 = @simp.rewrite_tac(@list.List([thm_store.get("line_INDUCT")]))
   let t19 = @tactics.thenl(@tactics.eq_tac, @list.List([@simp.simp_tac(@list.List([])), t18]))
   thm_store.set("FORALL_LINE", @tactics.prove(@term_syntax.parse_term("(∀ p : Line, (P : (Line) -> Bool)(p)) == (P(Line_1) && P(Line_2) && P(Line_3) && P(Line_4) && P(Line_5) && P(Line_6) && P(Line_7))"), t19))
 }
 
 ///|
-/// `FORALL_LINE`
-pub fn forall_line() -> @kernel.Thm {
-  thm_store.get("FORALL_LINE")
-}
-
-///|
 /// EXISTS_POINT
 fn step_11() -> Unit raise {
-  let t20 = @simp.rewrite_tac(@list.List([@class.de_morgan_thm(), @class.not_exists_thm(), forall_point()]))
+  let t20 = @simp.rewrite_tac(@list.List([@class.thm("DE_MORGAN_THM"), @class.thm("NOT_EXISTS_THM"), thm_store.get("FORALL_POINT")]))
   let t21 = @tactics.then_tac(@tactics.match_mp_tac(@class.taut(@term_syntax.parse_term("!(p : Bool) == !(q : Bool) → p == q"))), t20)
   thm_store.set("EXISTS_POINT", @tactics.prove(@term_syntax.parse_term("(∃ p : Point, (P : (Point) -> Bool)(p)) == (P(Point_1) || P(Point_2) || P(Point_3) || P(Point_4) || P(Point_5) || P(Point_6) || P(Point_7))"), t21))
 }
 
 ///|
-/// `EXISTS_POINT`
-pub fn exists_point() -> @kernel.Thm {
-  thm_store.get("EXISTS_POINT")
-}
-
-///|
 /// EXISTS_LINE
 fn step_12() -> Unit raise {
-  let t22 = @simp.rewrite_tac(@list.List([@class.de_morgan_thm(), @class.not_exists_thm(), forall_line()]))
+  let t22 = @simp.rewrite_tac(@list.List([@class.thm("DE_MORGAN_THM"), @class.thm("NOT_EXISTS_THM"), thm_store.get("FORALL_LINE")]))
   let t23 = @tactics.then_tac(@tactics.match_mp_tac(@class.taut(@term_syntax.parse_term("!(p : Bool) == !(q : Bool) → p == q"))), t22)
   thm_store.set("EXISTS_LINE", @tactics.prove(@term_syntax.parse_term("(∃ p : Line, (P : (Line) -> Bool)(p)) == (P(Line_1) || P(Line_2) || P(Line_3) || P(Line_4) || P(Line_5) || P(Line_6) || P(Line_7))"), t23))
-}
-
-///|
-/// `EXISTS_LINE`
-pub fn exists_line() -> @kernel.Thm {
-  thm_store.get("EXISTS_LINE")
 }
 
 ///|
 /// FANO_TAC
 fn step_13() -> Unit raise {
   let t30 = @ind_types.distinctness("line")
-  let t31 = @list.List([on_clauses(), @ind_types.distinctness("point"), t30])
+  let t31 = @list.List([thm_store.get("ON_CLAUSES"), @ind_types.distinctness("point"), t30])
   let t32 = @simp.gen_rewrite_tac(fn(x27 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     let s28 = @equal.depth_conv(x27)
     fn(x29 : @kernel.Term) -> @kernel.Thm raise {
@@ -229,7 +175,7 @@ fn step_13() -> Unit raise {
     fn(x26 : @kernel.Term) -> @kernel.Thm raise {
       s25(x26)
     }
-  }, @list.List([forall_point(), exists_line(), exists_point(), forall_line()])), t32))
+  }, @list.List([thm_store.get("FORALL_POINT"), thm_store.get("EXISTS_LINE"), thm_store.get("EXISTS_POINT"), thm_store.get("FORALL_LINE")])), t32))
 }
 
 ///|
@@ -255,21 +201,9 @@ fn step_14() -> Unit raise {
 }
 
 ///|
-/// `AXIOM_1`
-pub fn axiom_1() -> @kernel.Thm {
-  thm_store.get("AXIOM_1")
-}
-
-///|
 /// AXIOM_2
 fn step_15() -> Unit raise {
   thm_store.set("AXIOM_2", fano_rule(@term_syntax.parse_term("∀ l : Line, ∀ l' : Line, ∃ p : Point, ON(p, l) && ON(p, l')")))
-}
-
-///|
-/// `AXIOM_2`
-pub fn axiom_2() -> @kernel.Thm {
-  thm_store.get("AXIOM_2")
 }
 
 ///|
@@ -279,21 +213,9 @@ fn step_16() -> Unit raise {
 }
 
 ///|
-/// `AXIOM_3`
-pub fn axiom_3() -> @kernel.Thm {
-  thm_store.get("AXIOM_3")
-}
-
-///|
 /// AXIOM_4
 fn step_17() -> Unit raise {
   thm_store.set("AXIOM_4", fano_rule(@term_syntax.parse_term("∀ l : Line, ∃ p : Point, ∃ p' : Point, ∃ p'' : Point, !(p == p') && !(p' == p'') && !(p == p'') && ON(p, l) && ON(p', l) && ON(p'', l)")))
-}
-
-///|
-/// `AXIOM_4`
-pub fn axiom_4() -> @kernel.Thm {
-  thm_store.get("AXIOM_4")
 }
 
 ///|

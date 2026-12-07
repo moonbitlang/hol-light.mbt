@@ -20,58 +20,58 @@ fn step_1() -> Unit raise {
       fn(x3 : @kernel.Term) -> @kernel.Thm raise {
         let deriv_sign = x3
         if ((upper_sign == pos) && ((lower_sign == pos) && (deriv_sign == pos))) {
-          @work_thms.inferisign_pos_pos_pos()
+          @work_thms.thm("INFERISIGN_POS_POS_POS")
         } else {
           if ((upper_sign == pos) && ((lower_sign == pos) && (deriv_sign == neg))) {
-            @work_thms.inferisign_pos_pos_neg()
+            @work_thms.thm("INFERISIGN_POS_POS_NEG")
           } else {
             if ((upper_sign == pos) && ((lower_sign == neg) && (deriv_sign == pos))) {
-              @work_thms.inferisign_pos_neg_pos()
+              @work_thms.thm("INFERISIGN_POS_NEG_POS")
             } else {
               if ((upper_sign == pos) && ((lower_sign == neg) && (deriv_sign == neg))) {
-                @work_thms.inferisign_pos_neg_neg()
+                @work_thms.thm("INFERISIGN_POS_NEG_NEG")
               } else {
                 if ((upper_sign == pos) && ((lower_sign == zero) && (deriv_sign == pos))) {
-                  @work_thms.inferisign_pos_zero_pos()
+                  @work_thms.thm("INFERISIGN_POS_ZERO_POS")
                 } else {
                   if ((upper_sign == pos) && ((lower_sign == zero) && (deriv_sign == neg))) {
-                    @work_thms.inferisign_pos_zero_neg()
+                    @work_thms.thm("INFERISIGN_POS_ZERO_NEG")
                   } else {
                     if ((upper_sign == neg) && ((lower_sign == pos) && (deriv_sign == pos))) {
-                      @work_thms.inferisign_neg_pos_pos()
+                      @work_thms.thm("INFERISIGN_NEG_POS_POS")
                     } else {
                       if ((upper_sign == neg) && ((lower_sign == pos) && (deriv_sign == neg))) {
-                        @work_thms.inferisign_neg_pos_neg()
+                        @work_thms.thm("INFERISIGN_NEG_POS_NEG")
                       } else {
                         if ((upper_sign == neg) && ((lower_sign == neg) && (deriv_sign == pos))) {
-                          @work_thms.inferisign_neg_neg_pos()
+                          @work_thms.thm("INFERISIGN_NEG_NEG_POS")
                         } else {
                           if ((upper_sign == neg) && ((lower_sign == neg) && (deriv_sign == neg))) {
-                            @work_thms.inferisign_neg_neg_neg()
+                            @work_thms.thm("INFERISIGN_NEG_NEG_NEG")
                           } else {
                             if ((upper_sign == neg) && ((lower_sign == zero) && (deriv_sign == pos))) {
-                              @work_thms.inferisign_neg_zero_pos()
+                              @work_thms.thm("INFERISIGN_NEG_ZERO_POS")
                             } else {
                               if ((upper_sign == neg) && ((lower_sign == zero) && (deriv_sign == neg))) {
-                                @work_thms.inferisign_neg_zero_neg()
+                                @work_thms.thm("INFERISIGN_NEG_ZERO_NEG")
                               } else {
                                 if ((upper_sign == zero) && ((lower_sign == pos) && (deriv_sign == pos))) {
-                                  @work_thms.inferisign_zero_pos_pos()
+                                  @work_thms.thm("INFERISIGN_ZERO_POS_POS")
                                 } else {
                                   if ((upper_sign == zero) && ((lower_sign == pos) && (deriv_sign == neg))) {
-                                    @work_thms.inferisign_zero_pos_neg()
+                                    @work_thms.thm("INFERISIGN_ZERO_POS_NEG")
                                   } else {
                                     if ((upper_sign == zero) && ((lower_sign == neg) && (deriv_sign == pos))) {
-                                      @work_thms.inferisign_zero_neg_pos()
+                                      @work_thms.thm("INFERISIGN_ZERO_NEG_POS")
                                     } else {
                                       if ((upper_sign == zero) && ((lower_sign == neg) && (deriv_sign == neg))) {
-                                        @work_thms.inferisign_zero_neg_neg()
+                                        @work_thms.thm("INFERISIGN_ZERO_NEG_NEG")
                                       } else {
                                         if ((upper_sign == zero) && ((lower_sign == zero) && (deriv_sign == pos))) {
-                                          @work_thms.inferisign_zero_zero_pos()
+                                          @work_thms.thm("INFERISIGN_ZERO_ZERO_POS")
                                         } else {
                                           if ((upper_sign == zero) && ((lower_sign == zero) && (deriv_sign == neg))) {
-                                            @work_thms.inferisign_zero_zero_neg()
+                                            @work_thms.thm("INFERISIGN_ZERO_ZERO_NEG")
                                           } else {
                                             raise Failure("bad signs in thm")
                                           }
@@ -146,8 +146,8 @@ pub fn tex() -> Ref[@list.List[(@kernel.Term, @kernel.Thm)]] {
 /// tvars, tdiff, tmat, tex
 fn step_2() -> Unit {
   let t4 = Ref::{ val: @list.List([]) }
-  let t5 = Ref::{ val: @bool.truth() }
-  let t6 = Ref::{ val: @bool.truth() }
+  let t5 = Ref::{ val: @bool.thm("TRUTH") }
+  let t6 = Ref::{ val: @bool.thm("TRUTH") }
   let (tvars, tdiff, tmat, tex) = (Ref::{ val: @list.List([]) }, t6, t5, t4)
   tvars_c.set(tvars)
   tdiff_c.set(tdiff)
@@ -233,17 +233,17 @@ fn step_3() -> Unit raise {
               let pts2 = @lists.mk_list(pts1, real_ty)
               let t17 = @lists.mk_list(qts1, real_ty)
               let pts3 = @kernel.mk_comb(@kernel.mk_comb(real_app, pts2), t17)
-              let t18 = @simp.rewrite_tac(@list.List([@lists.append()]))
+              let t18 = @simp.rewrite_tac(@list.List([@lists.thm("APPEND")]))
               let pts_thm = @tactics.prove(@basics.mk_eq(pts, pts3), t18)
               let (sgns1, rgns1) = @lib.chop_list(@lib.int64_to_int((i - 1L)), sgns_p)
               let sgns2 = @lists.mk_list(sgns1, sl_ty)
               let t19 = @lists.mk_list(rgns1, sl_ty)
               let sgns3 = @kernel.mk_comb(@kernel.mk_comb(sign_app, sgns2), t19)
-              let t20 = @simp.rewrite_tac(@list.List([@lists.append()]))
+              let t20 = @simp.rewrite_tac(@list.List([@lists.thm("APPEND")]))
               let sgns_thm = @tactics.prove(@basics.mk_eq(sgns, sgns3), t20)
               let len1 = @kernel.mk_comb(sign_len, sgns2)
               let len2 = @basics.mk_binop(num_add, @basics.mk_binop(num_mul, two, @kernel.mk_comb(real_len, pts2)), one)
-              let t21 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@lists.length()])), @int.arith_tac)
+              let t21 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@lists.thm("LENGTH")])), @int.arith_tac)
               let len_thm = @tactics.prove(@basics.mk_eq(len1, len2), t21)
               let mat_thm1 = @kernel.mk_comb_rule(@kernel.mk_comb_rule(@equal.ap_term(imat, pts_thm), ps_thm), sgns_thm)
               let mat_thm2 = @kernel.eq_mp(mat_thm1, mat_thm)
@@ -253,7 +253,7 @@ fn step_3() -> Unit raise {
               let mp_thm = get_mp(upper_sign)(lower_sign)(deriv_sign)
               let mat_thm3 = @drule.match_mp(@drule.match_mp(mp_thm)(mat_thm2))(len_thm)
               let t22 = @equal.gsym(p_p_thm)
-              let mat_thm4 = @simp.rewrite_rule(@list.List([@equal.gsym(p_thm), t22, @lists.append()]))(mat_thm3)
+              let mat_thm4 = @simp.rewrite_rule(@list.List([@equal.gsym(p_thm), t22, @lists.thm("APPEND")]))(mat_thm3)
               let c = @kernel.concl(mat_thm4)
               if (c == f) {
                 raise Isign::Isign((mat_thm4, ex_thms))

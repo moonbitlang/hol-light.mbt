@@ -14,8 +14,8 @@ test "Formal_ineqs/arith/arith_num matches Formal_ineqs/arith/arith_num.ml" {
   log.show_theory_trace("Formal_ineqs/arith/arith_num")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("Arith_num.num_def", () => sthm(@arith_num.num_def()))
-  log.attempt("Arith_num.NUM_THM", () => sthm(@arith_num.num_thm()))
+  log.attempt("Arith_num.num_def", () => sthm(@arith_num.thm("num_def")))
+  log.attempt("Arith_num.NUM_THM", () => sthm(@arith_num.thm("NUM_THM")))
   // END generated theorem list
   let _ = @term_syntax.parse_term
   log.attempt("types", () => {

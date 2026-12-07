@@ -15,18 +15,18 @@ test "Formal_ineqs/lib/ssreflect/ssreflect matches Formal_ineqs/lib/ssreflect/ss
   log.capture_stdout()
   // BEGIN generated theorem list
   log.attempt("Ssreflect.ssreflect_eq_def", () => {
-    sthm(@ssreflect.ssreflect_eq_def())
+    sthm(@ssreflect.thm("ssreflect_eq_def"))
   })
-  log.attempt("Ssreflect.bool_cases", () => sthm(@ssreflect.bool_cases()))
-  log.attempt("Ssreflect.list_cases", () => sthm(@ssreflect.list_cases()))
-  log.attempt("Ssreflect.pair_cases", () => sthm(@ssreflect.pair_cases()))
-  log.attempt("Ssreflect.num_cases", () => sthm(@ssreflect.num_cases()))
-  log.attempt("Ssreflect.option_cases", () => sthm(@ssreflect.option_cases()))
-  log.attempt("Ssreflect.bool_elim", () => sthm(@ssreflect.bool_elim()))
-  log.attempt("Ssreflect.list_elim", () => sthm(@ssreflect.list_elim()))
-  log.attempt("Ssreflect.pair_elim", () => sthm(@ssreflect.pair_elim()))
-  log.attempt("Ssreflect.num_elim", () => sthm(@ssreflect.num_elim()))
-  log.attempt("Ssreflect.option_elim", () => sthm(@ssreflect.option_elim()))
+  log.attempt("Ssreflect.bool_cases", () => sthm(@ssreflect.thm("bool_cases")))
+  log.attempt("Ssreflect.list_cases", () => sthm(@ssreflect.thm("list_cases")))
+  log.attempt("Ssreflect.pair_cases", () => sthm(@ssreflect.thm("pair_cases")))
+  log.attempt("Ssreflect.num_cases", () => sthm(@ssreflect.thm("num_cases")))
+  log.attempt("Ssreflect.option_cases", () => sthm(@ssreflect.thm("option_cases")))
+  log.attempt("Ssreflect.bool_elim", () => sthm(@ssreflect.thm("bool_elim")))
+  log.attempt("Ssreflect.list_elim", () => sthm(@ssreflect.thm("list_elim")))
+  log.attempt("Ssreflect.pair_elim", () => sthm(@ssreflect.thm("pair_elim")))
+  log.attempt("Ssreflect.num_elim", () => sthm(@ssreflect.thm("num_elim")))
+  log.attempt("Ssreflect.option_elim", () => sthm(@ssreflect.thm("option_elim")))
   // END generated theorem list
   let _ = @term_syntax.parse_term
   log.attempt("types", () => {

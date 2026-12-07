@@ -27,12 +27,12 @@ test "Examples/sylvester_gallai matches Examples/sylvester_gallai.ml" {
   log.capture_stdout()
   // BEGIN generated theorem list
   log.attempt("SYLVESTER_GALLAI_LEMMA", () => {
-    sthm(@sylvester_gallai.sylvester_gallai_lemma())
+    sthm(@sylvester_gallai.thm("SYLVESTER_GALLAI_LEMMA"))
   })
-  log.attempt("cases_quick", () => sthm(@sylvester_gallai.cases_quick()))
-  log.attempt("cases_lemma", () => sthm(@sylvester_gallai.cases_lemma()))
+  log.attempt("cases_quick", () => sthm(@sylvester_gallai.thm("cases_quick")))
+  log.attempt("cases_lemma", () => sthm(@sylvester_gallai.thm("cases_lemma")))
   log.attempt("SYLVESTER_GALLAI", () => {
-    sthm(@sylvester_gallai.sylvester_gallai())
+    sthm(@sylvester_gallai.thm("SYLVESTER_GALLAI"))
   })
   // END generated theorem list
   let tm = @term_syntax.parse_term

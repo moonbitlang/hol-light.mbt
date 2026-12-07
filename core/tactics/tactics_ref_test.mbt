@@ -78,7 +78,7 @@ test "tactics matches tactics.ml" {
       sgls(tac((@list.List([]), w)))
     })
   }
-  let truth = @bool.truth()
+  let truth = @bool.thm("TRUTH")
   let accept : Tactic = g => first_assum(th => accept_tac(th))(g)
   pv("CONJ_TAC", () => {
     let w = tm("true && true")

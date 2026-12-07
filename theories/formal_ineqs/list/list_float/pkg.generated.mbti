@@ -6,41 +6,15 @@ import {
 }
 
 // Values
-pub fn error_mul_f1() -> @hol_light_kernel.Thm
-
 pub fn error_mul_f1_le_conv(@hol_light_kernel.Term, Int64, @hol_light_kernel.Term, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn error_mul_f1_lemma_p() -> @hol_light_kernel.Thm
-
-pub fn error_mul_f2() -> @hol_light_kernel.Thm
 
 pub fn error_mul_f2_le_conv(Int64, @hol_light_kernel.Term, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
 pub fn error_mul_f2_le_conv2(Int64, @hol_light_kernel.Term, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn error_mul_f2_lemma_p() -> @hol_light_kernel.Thm
-
-pub fn error_mul_f2_p() -> @hol_light_kernel.Thm
-
-pub fn list_sum() -> @hol_light_kernel.Thm
-
-pub fn list_sum2() -> @hol_light_kernel.Thm
-
-pub fn list_sum2_0_le_p() -> @hol_light_kernel.Thm
-
-pub fn list_sum2_1_le_p() -> @hol_light_kernel.Thm
-
 pub fn list_sum2_error2_const() -> @hol_light_kernel.Term
 
 pub fn list_sum2_le_conv(Int64, (Int64) -> ((@hol_light_kernel.Term) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise) raise, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn list_sum2_le_p() -> @hol_light_kernel.Thm
-
-pub fn list_sum_a_cons() -> @hol_light_kernel.Thm
-
-pub fn list_sum_a_empty() -> @hol_light_kernel.Thm
-
-pub fn list_sum_a_h() -> @hol_light_kernel.Thm
 
 pub fn list_sum_conv((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
@@ -53,6 +27,8 @@ pub fn load_alone() -> Unit
 pub fn my_rule_float(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
 pub fn rewrite_lhs(@hol_light_kernel.Thm, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 pub fn w_var_list() -> @hol_light_kernel.Term
 

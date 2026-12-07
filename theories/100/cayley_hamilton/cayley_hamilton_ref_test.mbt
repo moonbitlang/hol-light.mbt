@@ -29,40 +29,40 @@ test "100/cayley_hamilton matches 100/cayley_hamilton.ml" {
   log.show_theory_trace("100/cayley_hamilton")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("mpow", () => sthm(@cayley_hamilton.mpow()))
-  log.attempt("MPOW_ADD", () => sthm(@cayley_hamilton.mpow_add()))
-  log.attempt("MPOW_1", () => sthm(@cayley_hamilton.mpow_1()))
-  log.attempt("MPOW_SUC", () => sthm(@cayley_hamilton.mpow_suc()))
+  log.attempt("mpow", () => sthm(@cayley_hamilton.thm("mpow")))
+  log.attempt("MPOW_ADD", () => sthm(@cayley_hamilton.thm("MPOW_ADD")))
+  log.attempt("MPOW_1", () => sthm(@cayley_hamilton.thm("MPOW_1")))
+  log.attempt("MPOW_SUC", () => sthm(@cayley_hamilton.thm("MPOW_SUC")))
   log.attempt("MATRIC_POLYFUN_EQ_0", () => {
-    sthm(@cayley_hamilton.matric_polyfun_eq_0())
+    sthm(@cayley_hamilton.thm("MATRIC_POLYFUN_EQ_0"))
   })
   log.attempt("MATRIC_POLY_LEMMA", () => {
-    sthm(@cayley_hamilton.matric_poly_lemma())
+    sthm(@cayley_hamilton.thm("MATRIC_POLY_LEMMA"))
   })
-  log.attempt("POLYFUN_N_CONST", () => sthm(@cayley_hamilton.polyfun_n_const()))
-  log.attempt("POLYFUN_N_ADD", () => sthm(@cayley_hamilton.polyfun_n_add()))
-  log.attempt("POLYFUN_N_CMUL", () => sthm(@cayley_hamilton.polyfun_n_cmul()))
-  log.attempt("POLYFUN_N_SUM", () => sthm(@cayley_hamilton.polyfun_n_sum()))
+  log.attempt("POLYFUN_N_CONST", () => sthm(@cayley_hamilton.thm("POLYFUN_N_CONST")))
+  log.attempt("POLYFUN_N_ADD", () => sthm(@cayley_hamilton.thm("POLYFUN_N_ADD")))
+  log.attempt("POLYFUN_N_CMUL", () => sthm(@cayley_hamilton.thm("POLYFUN_N_CMUL")))
+  log.attempt("POLYFUN_N_SUM", () => sthm(@cayley_hamilton.thm("POLYFUN_N_SUM")))
   log.attempt("POLYFUN_N_PRODUCT", () => {
-    sthm(@cayley_hamilton.polyfun_n_product())
+    sthm(@cayley_hamilton.thm("POLYFUN_N_PRODUCT"))
   })
   log.attempt("COFACTOR_ENTRY_AS_POLYFUN", () => {
-    sthm(@cayley_hamilton.cofactor_entry_as_polyfun())
+    sthm(@cayley_hamilton.thm("COFACTOR_ENTRY_AS_POLYFUN"))
   })
   log.attempt("DETERMINANT_AS_POLYFUN", () => {
-    sthm(@cayley_hamilton.determinant_as_polyfun())
+    sthm(@cayley_hamilton.thm("DETERMINANT_AS_POLYFUN"))
   })
-  log.attempt("char_poly", () => sthm(@cayley_hamilton.char_poly()))
+  log.attempt("char_poly", () => sthm(@cayley_hamilton.thm("char_poly")))
   log.attempt("COFACTOR_AS_MATRIC_POLYNOMIAL", () => {
-    sthm(@cayley_hamilton.cofactor_as_matric_polynomial())
+    sthm(@cayley_hamilton.thm("COFACTOR_AS_MATRIC_POLYNOMIAL"))
   })
   log.attempt("MATRIC_POWER_DIFFERENCE", () => {
-    sthm(@cayley_hamilton.matric_power_difference())
+    sthm(@cayley_hamilton.thm("MATRIC_POWER_DIFFERENCE"))
   })
   log.attempt("MATRIC_CHARPOLY_DIFFERENCE", () => {
-    sthm(@cayley_hamilton.matric_charpoly_difference())
+    sthm(@cayley_hamilton.thm("MATRIC_CHARPOLY_DIFFERENCE"))
   })
-  log.attempt("CAYLEY_HAMILTON", () => sthm(@cayley_hamilton.cayley_hamilton()))
+  log.attempt("CAYLEY_HAMILTON", () => sthm(@cayley_hamilton.thm("CAYLEY_HAMILTON")))
   // END generated theorem list
   let tm = @term_syntax.parse_term
   log.attempt("types", () => {

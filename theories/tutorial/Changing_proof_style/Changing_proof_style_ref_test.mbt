@@ -22,7 +22,7 @@ test "Tutorial/Changing_proof_style matches Tutorial/Changing_proof_style.ml" {
   log.show_theory_trace("Tutorial/Changing_proof_style")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("NSQRT_2", () => sthm(@Changing_proof_style.nsqrt_2()))
+  log.attempt("NSQRT_2", () => sthm(@Changing_proof_style.thm("NSQRT_2")))
   // END generated theorem list
   let tm = @term_syntax.parse_term
   log.attempt("types", () => {

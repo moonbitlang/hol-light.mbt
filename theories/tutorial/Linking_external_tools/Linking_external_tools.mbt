@@ -4,6 +4,12 @@
 let thm_store : @theory.Store = @theory.store("Tutorial/Linking_external_tools")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// `maximas`
 pub fn maximas(x1 : String) -> String raise {
   let e = x1
@@ -422,17 +428,11 @@ fn step_15() -> Unit raise {
 /// SIN_N_CLAUSES
 fn step_16() -> Unit raise {
   let t77 = @tactics.conv_tac(@calc_rat.real_ring)
-  let t76 = @simp.rewrite_tac(@list.List([@real.real_add_rdistrib(), @transc.sin_add(), @transc.cos_add(), @realax.real_mul_lid()]))
-  let t75 = @simp.rewrite_tac(@list.List([@arith.add1(), @equal.gsym(@realax.real_of_num_add())]))
-  let t74 = @simp.rewrite_tac(@list.List([@nums.numeral(), @arith.bit0(), @arith.bit1()]))
-  let t78 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@real.real_mul_2(), @realarith.real_pow_2()])), t74), t75), t76), t77)
+  let t76 = @simp.rewrite_tac(@list.List([@real.thm("REAL_ADD_RDISTRIB"), @transc.thm("SIN_ADD"), @transc.thm("COS_ADD"), @realax.thm("REAL_MUL_LID")]))
+  let t75 = @simp.rewrite_tac(@list.List([@arith.thm("ADD1"), @equal.gsym(@realax.thm("REAL_OF_NUM_ADD"))]))
+  let t74 = @simp.rewrite_tac(@list.List([@nums.thm("NUMERAL"), @arith.thm("BIT0"), @arith.thm("BIT1")]))
+  let t78 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@real.thm("REAL_MUL_2"), @realarith.thm("REAL_POW_2")])), t74), t75), t76), t77)
   thm_store.set("SIN_N_CLAUSES", @tactics.prove(@term_syntax.parse_term("sin(real_of_num(NUMERAL(BIT0((n : Num)))) * (x : Real)) == real_of_num(2) * (sin(real_of_num(NUMERAL(n)) * x) * cos(real_of_num(NUMERAL(n)) * x)) && sin(real_of_num(NUMERAL(BIT1(n))) * x) == sin(real_of_num(NUMERAL(BIT0(n))) * x) * cos(x) + sin(x) * cos(real_of_num(NUMERAL(BIT0(n))) * x) && cos(real_of_num(NUMERAL(BIT0(n))) * x) == pow(cos(real_of_num(NUMERAL(n)) * x), 2) - pow(sin(real_of_num(NUMERAL(n)) * x), 2) && cos(real_of_num(NUMERAL(BIT1(n))) * x) == cos(real_of_num(NUMERAL(BIT0(n))) * x) * cos(x) - sin(x) * sin(real_of_num(NUMERAL(BIT0(n))) * x)"), t78))
-}
-
-///|
-/// `SIN_N_CLAUSES`
-pub fn sin_n_clauses() -> @kernel.Thm {
-  thm_store.get("SIN_N_CLAUSES")
 }
 
 ///|
@@ -440,9 +440,9 @@ pub fn sin_n_clauses() -> @kernel.Thm {
 pub fn trig_ident_tac(x79 : @kernel.Term) -> @tactics.Tactic raise {
   let x = x79
   let t83 = @tactics.conv_tac(@calc_rat.real_ring)
-  let t82 = @tactics.mp_tac(@bool.spec(x, @transc.sin_circle()))
-  let t81 = @simp.rewrite_tac(@list.List([@analysis.real_mul_lzero(), @transc.sin_0(), @transc.cos_0(), @analysis.real_mul_rzero()]))
-  @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([sin_n_clauses(), @transc.sin_add(), @transc.cos_add()])), t81), t82), t83)
+  let t82 = @tactics.mp_tac(@bool.spec(x, @transc.thm("SIN_CIRCLE")))
+  let t81 = @simp.rewrite_tac(@list.List([@analysis.thm("REAL_MUL_LZERO"), @transc.thm("SIN_0"), @transc.thm("COS_0"), @analysis.thm("REAL_MUL_RZERO")]))
+  @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("SIN_N_CLAUSES"), @transc.thm("SIN_ADD"), @transc.thm("COS_ADD")])), t81), t82), t83)
 }
 
 ///|
@@ -480,14 +480,8 @@ fn step_18() -> Unit raise {
 ///|
 /// FCT1_WEAK
 fn step_19() -> Unit raise {
-  let t91 = @meson.meson_tac(@list.List([@transc.ftc1()]))
+  let t91 = @meson.meson_tac(@list.List([@transc.thm("FTC1")]))
   thm_store.set("FCT1_WEAK", @tactics.prove(@term_syntax.parse_term("(∀ x : Real, diffl((f : (Real) -> Real), (f' : (Real) -> Real)(x), x)) → (∀ x : Real, real_of_num(0) <= x → defint((real_of_num(0), x), f', f(x) - f(real_of_num(0))))"), t91))
-}
-
-///|
-/// `FCT1_WEAK`
-pub fn fct1_weak() -> @kernel.Thm {
-  thm_store.get("FCT1_WEAK")
 }
 
 ///|
@@ -495,8 +489,8 @@ pub fn fct1_weak() -> @kernel.Thm {
 pub fn integral_conv(x92 : @kernel.Term) -> @kernel.Thm raise {
   let tm = x92
   let t93 = antideriv_conv(tm)
-  let th1 = @drule.match_mp(fct1_weak())(t93)
-  let t95 = @simp.rewrite_rule(@list.List([@transc.sin_0(), @transc.cos_0(), @analysis.real_mul_lzero(), @analysis.real_mul_rzero()]))
+  let th1 = @drule.match_mp(thm_store.get("FCT1_WEAK"))(t93)
+  let t95 = @simp.rewrite_rule(@list.List([@transc.thm("SIN_0"), @transc.thm("COS_0"), @analysis.thm("REAL_MUL_LZERO"), @analysis.thm("REAL_MUL_RZERO")]))
   (fn(x98 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x96 : @kernel.Thm) -> @kernel.Thm raise {
       ((x94 : @kernel.Thm) => @equal.conv_rule(@calc_rat.real_rat_reduce_conv, x94))(t95(x96))

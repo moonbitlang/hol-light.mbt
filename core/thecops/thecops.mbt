@@ -4,15 +4,15 @@
 let thm_store : @theory.Store = @theory.store("thecops")
 
 ///|
-/// hashek_def
-fn step_1() -> Unit raise {
-  thm_store.set("hashek_def", @drule.new_definition(@term_syntax.parse_term("(hashek : Bool) == true")))
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
 }
 
 ///|
-/// `hashek_def`
-fn hashek_def() -> @kernel.Thm {
-  thm_store.get("hashek_def")
+/// hashek_def
+fn step_1() -> Unit raise {
+  thm_store.set("hashek_def", @drule.new_definition(@term_syntax.parse_term("(hashek : Bool) == true")))
 }
 
 ///|
@@ -33,20 +33,14 @@ fn hashek_tm() -> @kernel.Term {
 ///|
 /// hashek_thm
 fn step_3() -> Unit raise {
-  let t1 = @simp.simp_tac(@list.List([hashek_def()]))
+  let t1 = @simp.simp_tac(@list.List([thm_store.get("hashek_def")]))
   thm_store.set("hashek_thm", @tactics.prove(@term_syntax.parse_term("hashek"), t1))
-}
-
-///|
-/// `hashek_thm`
-fn hashek_thm() -> @kernel.Thm {
-  thm_store.get("hashek_thm")
 }
 
 ///|
 /// hashek_prop
 fn step_4() -> Unit raise {
-  let t2 = @simp.simp_tac(@list.List([hashek_def()]))
+  let t2 = @simp.simp_tac(@list.List([thm_store.get("hashek_def")]))
   thm_store.set("hashek_prop",
     @tactics.prove(
       @term_syntax.parse_term("((x : Bool) && hashek → (y : Bool) && hashek) → x → y"),
@@ -56,22 +50,10 @@ fn step_4() -> Unit raise {
 }
 
 ///|
-/// `hashek_prop`
-fn hashek_prop() -> @kernel.Thm {
-  thm_store.get("hashek_prop")
-}
-
-///|
 /// hashek_eq
 fn step_5() -> Unit raise {
-  let t3 = @simp.simp_tac(@list.List([hashek_def()]))
+  let t3 = @simp.simp_tac(@list.List([thm_store.get("hashek_def")]))
   thm_store.set("hashek_eq", @tactics.prove(@term_syntax.parse_term("!hashek == false"), t3))
-}
-
-///|
-/// `hashek_eq`
-fn hashek_eq() -> @kernel.Thm {
-  thm_store.get("hashek_eq")
 }
 
 ///|
@@ -198,7 +180,7 @@ fn mark_concl(x4 : String) -> @tactics.Tactic raise {
       ),
     )
   })
-  let t26 = @tactics.match_mp_tac(hashek_prop())
+  let t26 = @tactics.match_mp_tac(thm_store.get("hashek_prop"))
   let t13 = @tactics.pop_assum_list(fn(
     x11 : @list.List[@kernel.Thm],
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -223,7 +205,7 @@ fn mark_concl(x4 : String) -> @tactics.Tactic raise {
     let l = x11
     @tactics.assume_tac(
       if l == @list.List([]) {
-        @bool.truth()
+        @bool.thm("TRUTH")
       } else {
         @lib.end_itlist(@bool.conj, l)
       },
@@ -3588,7 +3570,7 @@ fn leancop_deepen(
   )
   let hashek_neg = negate_lit(hashek.0, hashek.1)
   let th = hashek_of_proof(sub, @list.List([]), hashek_neg)(prf)
-  @kernel.eq_mp(hashek_eq(), th)
+  @kernel.eq_mp(thm_store.get("hashek_eq"), th)
 }
 
 ///|
@@ -3598,7 +3580,7 @@ fn prepare_lean_tac(
 ) -> @tactics.Tactic raise {
   let ths = x513
   let t529 = @tactics.repeat_tac(@tactics.first_x_assum(@tactics.subst_var_tac))
-  let t526 = @canon.assoc_conv(@theorems.disj_assoc())
+  let t526 = @canon.assoc_conv(@theorems.thm("DISJ_ASSOC"))
   let t528 = @tactics.rule_assum_tac((x527 : @kernel.Thm) => {
     @equal.conv_rule(t526, x527)
   })
@@ -9043,7 +9025,7 @@ fn nanocop_deepen(
     ) {
     ths
   } else {
-    ths.prepend(hashek_thm())
+    ths.prepend(thm_store.get("hashek_thm"))
   }
   let ths_p_1 = @lib.setify(ths_p.concat(gen_eq(ths_p)))
   let th_1 = @lib.end_itlist(@bool.conj, ths_p_1)
@@ -9175,13 +9157,13 @@ fn prepare_nanocop_tac(
     @tactics.first_x_assum(@tactics.subst_var_tac),
   )
   let t1107 = @equal.depth_conv(
-    @equal.changed_conv(@canon.assoc_conv(@theorems.conj_assoc())),
+    @equal.changed_conv(@canon.assoc_conv(@theorems.thm("CONJ_ASSOC"))),
   )
   let t1109 = @tactics.rule_assum_tac((x1108 : @kernel.Thm) => {
     @equal.conv_rule(t1107, x1108)
   })
   let t1104 = @equal.depth_conv(
-    @equal.changed_conv(@canon.assoc_conv(@theorems.disj_assoc())),
+    @equal.changed_conv(@canon.assoc_conv(@theorems.thm("DISJ_ASSOC"))),
   )
   let t1106 = @tactics.rule_assum_tac((x1105 : @kernel.Thm) => {
     @equal.conv_rule(t1104, x1105)

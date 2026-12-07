@@ -14,6 +14,12 @@
 let thm_store : @theory.Store = @theory.store("bool")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 using @kernel {type Term, type Thm, type HolType}
 
 ///|
@@ -112,21 +118,9 @@ pub fn prove_hyp(ath : Thm, bth : Thm) -> Thm raise {
 // ---------------------------------------------------------------------------
 
 ///|
-/// `T_DEF`: `|- T = ((\p. p) = (\p. p))`
-pub fn t_def() -> Thm {
-  thm_store.get("T_DEF")
-}
-
-///|
-/// `TRUTH`: `|- T`
-pub fn truth() -> Thm {
-  thm_store.get("TRUTH")
-}
-
-///|
 /// `EQT_ELIM`: from `|- t = T` derive `|- t`.
 pub fn eqt_elim(th : Thm) -> Thm raise {
-  @kernel.eq_mp(@equal.sym(th), truth()) catch {
+  @kernel.eq_mp(@equal.sym(th), thm_store.get("TRUTH")) catch {
     Failure(_) => raise Failure("EQT_ELIM")
     e => raise e
   }
@@ -150,12 +144,6 @@ pub fn eqt_intro(th : Thm) -> Thm raise {
 // ---------------------------------------------------------------------------
 // Conjunction.
 // ---------------------------------------------------------------------------
-
-///|
-/// `AND_DEF`
-pub fn and_def() -> Thm {
-  thm_store.get("AND_DEF")
-}
 
 ///|
 pub fn mk_conj(l : Term, r : Term) -> Term raise {
@@ -265,12 +253,6 @@ pub fn conjuncts_rule(th : Thm) -> List[Thm] raise {
 // ---------------------------------------------------------------------------
 // Implication.
 // ---------------------------------------------------------------------------
-
-///|
-/// `IMP_DEF`
-pub fn imp_def() -> Thm {
-  thm_store.get("IMP_DEF")
-}
 
 ///|
 pub fn mk_imp(l : Term, r : Term) -> Term raise {
@@ -439,12 +421,6 @@ pub fn imp_trans(th1 : Thm, th2 : Thm) -> Thm raise {
 // ---------------------------------------------------------------------------
 
 ///|
-/// `FORALL_DEF`
-pub fn forall_def() -> Thm {
-  thm_store.get("FORALL_DEF")
-}
-
-///|
 pub fn mk_forall(v : Term, tm : Term) -> Term raise {
   @basics.mk_binder("forall", v, tm)
 }
@@ -600,12 +576,6 @@ pub fn gen_all(th : Thm) -> Thm raise {
 // ---------------------------------------------------------------------------
 
 ///|
-/// `EXISTS_DEF`
-pub fn exists_def() -> Thm {
-  thm_store.get("EXISTS_DEF")
-}
-
-///|
 pub fn mk_exists(v : Term, tm : Term) -> Term raise {
   @basics.mk_binder("?", v, tm)
 }
@@ -688,12 +658,6 @@ pub fn simple_choose(v : Term, th : Thm) -> Thm raise {
 // ---------------------------------------------------------------------------
 // Disjunction.
 // ---------------------------------------------------------------------------
-
-///|
-/// `OR_DEF`
-pub fn or_def() -> Thm {
-  thm_store.get("OR_DEF")
-}
 
 ///|
 pub fn mk_disj(l : Term, r : Term) -> Term raise {
@@ -811,18 +775,6 @@ pub fn simple_disj_cases(th1 : Thm, th2 : Thm) -> Thm raise {
 // ---------------------------------------------------------------------------
 
 ///|
-/// `F_DEF`
-pub fn f_def() -> Thm {
-  thm_store.get("F_DEF")
-}
-
-///|
-/// `NOT_DEF`
-pub fn not_def() -> Thm {
-  thm_store.get("NOT_DEF")
-}
-
-///|
 let mk_neg_tm : Cell[Term] = tm_cell("mk_neg")
 
 ///|
@@ -938,12 +890,6 @@ pub fn contr(tm : Term, th : Thm) -> Thm raise {
 // ---------------------------------------------------------------------------
 
 ///|
-/// `EXISTS_UNIQUE_DEF`
-pub fn exists_unique_def() -> Thm {
-  thm_store.get("EXISTS_UNIQUE_DEF")
-}
-
-///|
 pub fn mk_uexists(v : Term, tm : Term) -> Term raise {
   @basics.mk_binder("?!", v, tm)
 }
@@ -1039,11 +985,11 @@ fn load_steps() -> Unit raise {
   )
   // `EQ_MP (SYM T_DEF) (REFL `\p:bool. p`)`: arguments right to left.
   let refl_id = @kernel.refl(@term_syntax.parse_term("(p : Bool) => p"))
-  thm_store.set("TRUTH", @kernel.eq_mp(@equal.sym(t_def()), refl_id))
+  thm_store.set("TRUTH", @kernel.eq_mp(@equal.sym(thm_store.get("T_DEF")), refl_id))
   let t = @term_syntax.parse_term("(t : Bool)")
   eqt_intro_t.set(t)
   {
-    let th1 = @kernel.deduct_antisym_rule(@kernel.assume_rule(t), truth())
+    let th1 = @kernel.deduct_antisym_rule(@kernel.assume_rule(t), thm_store.get("TRUTH"))
     let th2 = eqt_elim(@kernel.assume_rule(@kernel.concl(th1)))
     thm_store.set("EQT_INTRO", @kernel.deduct_antisym_rule(th2, th1))
   }
@@ -1061,7 +1007,7 @@ fn load_steps() -> Unit raise {
     let p = @term_syntax.parse_term("(p : Bool)")
     let qv = @term_syntax.parse_term("(q : Bool)")
     let pth1 = {
-      let th1 = rand_beta(@equal.ap_thm(and_def(), p))
+      let th1 = rand_beta(@equal.ap_thm(thm_store.get("AND_DEF"), p))
       let th2 = rand_beta(@equal.ap_thm(th1, qv))
       let th3 = @kernel.eq_mp(th2, @kernel.assume_rule(mk_conj(p, qv)))
       eqt_elim(
@@ -1079,7 +1025,7 @@ fn load_steps() -> Unit raise {
       let r = eqt_intro(qth)
       let th1 = @kernel.mk_comb_rule(@equal.ap_term(f, eqt_intro(pth)), r)
       let th2 = @kernel.abs_rule(f, th1)
-      let th3 = @equal.beta_rule(@equal.ap_thm(@equal.ap_thm(and_def(), p), qv))
+      let th3 = @equal.beta_rule(@equal.ap_thm(@equal.ap_thm(thm_store.get("AND_DEF"), p), qv))
       @kernel.eq_mp(@equal.sym(th3), th2)
     }
     conj_p.set(p)
@@ -1091,7 +1037,7 @@ fn load_steps() -> Unit raise {
     let qv = @term_syntax.parse_term("(Q : Bool)")
     cp.set(p)
     cq.set(qv)
-    let th1 = rand_beta(@equal.ap_thm(and_def(), p))
+    let th1 = rand_beta(@equal.ap_thm(thm_store.get("AND_DEF"), p))
     let th2 = rand_beta(@equal.ap_thm(th1, qv))
     let th3 = @kernel.eq_mp(th2, @kernel.assume_rule(mk_conj(p, qv)))
     eqt_elim(@equal.beta_rule(@equal.ap_thm(th3, sel())))
@@ -1121,13 +1067,13 @@ fn load_steps() -> Unit raise {
     let p = @term_syntax.parse_term("(p : Bool)")
     let qv = @term_syntax.parse_term("(q : Bool)")
     let pth = {
-      let th1 = @equal.beta_rule(@equal.ap_thm(@equal.ap_thm(imp_def(), p), qv))
+      let th1 = @equal.beta_rule(@equal.ap_thm(@equal.ap_thm(thm_store.get("IMP_DEF"), p), qv))
       let th2 = conj(@kernel.assume_rule(p), @kernel.assume_rule(qv))
       let th3 = conjunct1(@kernel.assume_rule(mk_conj(p, qv)))
       @kernel.eq_mp(@equal.sym(th1), @kernel.deduct_antisym_rule(th2, th3))
     }
     let qth = {
-      let th1 = @equal.beta_rule(@equal.ap_thm(@equal.ap_thm(imp_def(), p), qv))
+      let th1 = @equal.beta_rule(@equal.ap_thm(@equal.ap_thm(thm_store.get("IMP_DEF"), p), qv))
       let th2 = @kernel.eq_mp(th1, @kernel.assume_rule(mk_imp(p, qv)))
       conjunct2(@kernel.eq_mp(@equal.sym(th2), @kernel.assume_rule(p)))
     }
@@ -1143,7 +1089,7 @@ fn load_steps() -> Unit raise {
     thm_store.set(
       "DISCH",
       @equal.sym(
-        @equal.beta_rule(@equal.ap_thm(@equal.ap_thm(imp_def(), p), qv)),
+        @equal.beta_rule(@equal.ap_thm(@equal.ap_thm(thm_store.get("IMP_DEF"), p), qv)),
       ),
     )
   }
@@ -1228,7 +1174,7 @@ fn load_steps() -> Unit raise {
       @term_syntax.parse_term("forall((P : (A) -> Bool))"),
     )
     let th1 = @kernel.eq_mp(
-      @equal.ap_thm(forall_def(), @term_syntax.parse_term("(P : (A) -> Bool)")),
+      @equal.ap_thm(thm_store.get("FORALL_DEF"), @term_syntax.parse_term("(P : (A) -> Bool)")),
       a,
     )
     let xv = @term_syntax.parse_term("(x : A)")
@@ -1243,7 +1189,7 @@ fn load_steps() -> Unit raise {
     @equal.sym(
       rand_beta(
         @equal.ap_thm(
-          forall_def(),
+          thm_store.get("FORALL_DEF"),
           @term_syntax.parse_term("(P : (A) -> Bool)"),
         ),
       ),
@@ -1261,7 +1207,7 @@ fn load_steps() -> Unit raise {
   {
     let p = @term_syntax.parse_term("(P : (A) -> Bool)")
     let x = @term_syntax.parse_term("(x : A)")
-    let th1 = rand_beta(@equal.ap_thm(exists_def(), p))
+    let th1 = rand_beta(@equal.ap_thm(thm_store.get("EXISTS_DEF"), p))
     // `SPEC `x:A` (ASSUME `!x:A. P x ==> Q`)`: right to left.
     let a = @kernel.assume_rule(
       @term_syntax.parse_term("∀ x : A, (P : (A) -> Bool)(x) → (Q : Bool)"),
@@ -1285,7 +1231,7 @@ fn load_steps() -> Unit raise {
   {
     let p = @term_syntax.parse_term("(P : (A) -> Bool)")
     let qv = @term_syntax.parse_term("(Q : Bool)")
-    let th1 = rand_beta(@equal.ap_thm(exists_def(), p))
+    let th1 = rand_beta(@equal.ap_thm(thm_store.get("EXISTS_DEF"), p))
     let u = undisch(eq_imp_rule(th1).0)
     let th2 = spec(@term_syntax.parse_term("(Q : Bool)"), u)
     let u2 = undisch(th2)
@@ -1309,7 +1255,7 @@ fn load_steps() -> Unit raise {
     let p = @term_syntax.parse_term("(P : Bool)")
     let qv = @term_syntax.parse_term("(Q : Bool)")
     let th1 = rand_beta(
-      @equal.ap_thm(or_def(), @term_syntax.parse_term("(P : Bool)")),
+      @equal.ap_thm(thm_store.get("OR_DEF"), @term_syntax.parse_term("(P : Bool)")),
     )
     let th2 = rand_beta(
       @equal.ap_thm(th1, @term_syntax.parse_term("(Q : Bool)")),
@@ -1350,7 +1296,7 @@ fn load_steps() -> Unit raise {
     let qv = @term_syntax.parse_term("(Q : Bool)")
     let r = @term_syntax.parse_term("(R : Bool)")
     let th1 = rand_beta(
-      @equal.ap_thm(or_def(), @term_syntax.parse_term("(P : Bool)")),
+      @equal.ap_thm(thm_store.get("OR_DEF"), @term_syntax.parse_term("(P : Bool)")),
     )
     let th2 = rand_beta(
       @equal.ap_thm(th1, @term_syntax.parse_term("(Q : Bool)")),
@@ -1382,14 +1328,14 @@ fn load_steps() -> Unit raise {
   {
     let p = @term_syntax.parse_term("(P : Bool)")
     not_elim_p.set(p)
-    thm_store.set("NOT_ELIM", rand_beta(@equal.ap_thm(not_def(), p)))
+    thm_store.set("NOT_ELIM", rand_beta(@equal.ap_thm(thm_store.get("NOT_DEF"), p)))
   }
   {
     let p = @term_syntax.parse_term("(P : Bool)")
     not_intro_p.set(p)
     thm_store.set(
       "NOT_INTRO",
-      @equal.sym(rand_beta(@equal.ap_thm(not_def(), p))),
+      @equal.sym(rand_beta(@equal.ap_thm(thm_store.get("NOT_DEF"), p))),
     )
   }
   {
@@ -1401,7 +1347,7 @@ fn load_steps() -> Unit raise {
     let s = spec(
       p,
       @kernel.eq_mp(
-        f_def(),
+        thm_store.get("F_DEF"),
         @kernel.assume_rule(@term_syntax.parse_term("false")),
       ),
     )
@@ -1417,7 +1363,7 @@ fn load_steps() -> Unit raise {
       @kernel.assume_rule(@term_syntax.parse_term("(P : Bool) == false")),
       ap,
     )
-    let e = @kernel.eq_mp(f_def(), th1)
+    let e = @kernel.eq_mp(thm_store.get("F_DEF"), th1)
     let th2 = disch(p, spec(@term_syntax.parse_term("false"), e))
     eqf_elim_p.set(p)
     thm_store.set("EQF_ELIM", disch_all(not_intro(th2)))
@@ -1432,7 +1378,7 @@ fn load_steps() -> Unit raise {
       spec(
         p,
         @kernel.eq_mp(
-          f_def(),
+          thm_store.get("F_DEF"),
           @kernel.assume_rule(@term_syntax.parse_term("false")),
         ),
       ),
@@ -1449,7 +1395,7 @@ fn load_steps() -> Unit raise {
   )
   {
     let p = @term_syntax.parse_term("(P : (A) -> Bool)")
-    let th1 = rand_beta(@equal.ap_thm(exists_unique_def(), p))
+    let th1 = rand_beta(@equal.ap_thm(thm_store.get("EXISTS_UNIQUE_DEF"), p))
     let th2 = undisch(eq_imp_rule(th1).0)
     existence_p.set(p)
     thm_store.set("EXISTENCE", disch_all(conjunct1(th2)))

@@ -6,57 +6,11 @@ import {
 }
 
 // Values
-pub fn bitsize() -> @hol_light_kernel.Thm
-
-pub fn bitsize_0() -> @hol_light_kernel.Thm
-
-pub fn bitsize_1() -> @hol_light_kernel.Thm
-
-pub fn bitsize_2() -> @hol_light_kernel.Thm
-
 pub fn bitsize_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn bitsize_div() -> @hol_light_kernel.Thm
-
-pub fn bitsize_eq_0() -> @hol_light_kernel.Thm
-
-pub fn bitsize_le() -> @hol_light_kernel.Thm
-
-pub fn bitsize_max() -> @hol_light_kernel.Thm
-
-pub fn bitsize_min() -> @hol_light_kernel.Thm
-
-pub fn bitsize_mono() -> @hol_light_kernel.Thm
-
-pub fn bitsize_mult() -> @hol_light_kernel.Thm
-
-pub fn bitsize_mult_add() -> @hol_light_kernel.Thm
-
-pub fn bitsize_mult_le() -> @hol_light_kernel.Thm
-
-pub fn bitsize_pow2() -> @hol_light_kernel.Thm
-
-pub fn bitsize_rev() -> @hol_light_kernel.Thm
-
-pub fn bitsize_rev_alt() -> @hol_light_kernel.Thm
-
-pub fn bitsize_rev_eq() -> @hol_light_kernel.Thm
-
-pub fn bitsize_rev_eq_alt() -> @hol_light_kernel.Thm
-
-pub fn bitsize_unique() -> @hol_light_kernel.Thm
-
-pub fn bitsize_unique_alt() -> @hol_light_kernel.Thm
-
-pub fn bitsize_unique_eq() -> @hol_light_kernel.Thm
-
-pub fn bitsize_v1() -> @hol_light_kernel.Thm
-
-pub fn le_bitsize() -> @hol_light_kernel.Thm
-
-pub fn le_bitsize_alt() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
+
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

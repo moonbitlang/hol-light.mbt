@@ -4,6 +4,12 @@
 let thm_store : @theory.Store = @theory.store("Examples/hol88")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// upto
 fn step_1() -> Unit {
   upto_c.set(fn(x1 : Int64) -> ((Int64) -> @list.List[Int64] raise) {
@@ -127,7 +133,7 @@ pub fn select_elim(x9 : @kernel.Thm, x10 : (@kernel.Term, @kernel.Thm)) -> @kern
 fn step_4() -> Unit raise {
   let p = @term_syntax.parse_term("(P : (A) -> Bool)")
   let x = @term_syntax.parse_term("(x : A)")
-  let pth = @bool.specl(@list.List([p, x]), @class.select_ax())
+  let pth = @bool.specl(@list.List([p, x]), @class.thm("SELECT_AX"))
   select_intro_c.set(fn(x11 : @kernel.Thm) -> @kernel.Thm raise {
     let th = x11
     try {
@@ -154,7 +160,7 @@ pub fn select_intro(x : @kernel.Thm) -> @kernel.Thm raise {
 fn step_5() -> Unit raise {
   let f = @term_syntax.parse_term("(f : (A) -> B)")
   let g = @term_syntax.parse_term("(g : (A) -> B)")
-  let t12 = @tactics.match_accept_tac(@class.eq_ext())
+  let t12 = @tactics.match_accept_tac(@class.thm("EQ_EXT"))
   let pth = @tactics.prove(@term_syntax.parse_term("(∀ x : A, (f : (A) -> B)(x) == (g : (A) -> B)(x)) → f == g"), t12)
   ext_c.set(fn(x13 : @kernel.Thm) -> @kernel.Thm raise {
     let th = x13
@@ -270,7 +276,7 @@ pub fn conv_of_thm(x : @kernel.Thm) -> @equal.Conv raise {
 pub fn x_fun_eq_conv(x25 : @kernel.Term) -> @equal.Conv raise {
   let v = x25
   let t27 = @equal.gen_alpha_conv(v)
-  @equal.thenc(@simp.rewr_conv(@class.fun_eq_thm()), t27)
+  @equal.thenc(@simp.rewr_conv(@class.thm("FUN_EQ_THM")), t27)
 }
 
 ///|
@@ -331,7 +337,7 @@ pub fn single_depth_conv(x : @equal.Conv) -> @equal.Conv raise {
 ///|
 /// SKOLEM_CONV
 fn step_10() -> Unit raise {
-  skolem_conv_c.set(single_depth_conv(@simp.rewr_conv(@class.skolem_thm())))
+  skolem_conv_c.set(single_depth_conv(@simp.rewr_conv(@class.thm("SKOLEM_THM"))))
 }
 
 ///|
@@ -355,7 +361,7 @@ pub fn x_skolem_conv(x35 : @kernel.Term) -> @equal.Conv {
 pub fn exists_unique_conv(x37 : @kernel.Term) -> @kernel.Thm raise {
   let tm = x37
   let v = @basics.bndvar(@kernel.rand(tm))
-  let th1 = @simp.rewr_conv(@theorems.exists_unique_thm())(tm)
+  let th1 = @simp.rewr_conv(@theorems.thm("EXISTS_UNIQUE_THM"))(tm)
   let tm1 = @equal.rhs(@kernel.concl(th1))
   let vars = @kernel.frees(tm1)
   let v_1 = @kernel.variant(vars, v)
@@ -369,7 +375,7 @@ pub fn exists_unique_conv(x37 : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// NOT_FORALL_CONV
 fn step_11() -> Unit raise {
-  not_forall_conv_c.set(conv_of_thm(@class.not_forall_thm()))
+  not_forall_conv_c.set(conv_of_thm(@class.thm("NOT_FORALL_THM")))
 }
 
 ///|
@@ -384,7 +390,7 @@ pub fn not_forall_conv(x : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// NOT_EXISTS_CONV
 fn step_12() -> Unit raise {
-  not_exists_conv_c.set(conv_of_thm(@class.not_exists_thm()))
+  not_exists_conv_c.set(conv_of_thm(@class.thm("NOT_EXISTS_THM")))
 }
 
 ///|
@@ -399,7 +405,7 @@ pub fn not_exists_conv(x : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// RIGHT_IMP_EXISTS_CONV
 fn step_13() -> Unit raise {
-  right_imp_exists_conv_c.set(conv_of_thm(@class.right_imp_exists_thm()))
+  right_imp_exists_conv_c.set(conv_of_thm(@class.thm("RIGHT_IMP_EXISTS_THM")))
 }
 
 ///|
@@ -414,9 +420,9 @@ pub fn right_imp_exists_conv(x : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// FORALL_IMP_CONV
 fn step_14() -> Unit raise {
-  let t41 = @simp.rewr_conv(@theorems.left_forall_imp_thm())
-  let t40 = @simp.rewr_conv(@theorems.right_forall_imp_thm())
-  forall_imp_conv_c.set(conv_of_rconv(@equal.orelsec(@equal.orelsec(@simp.rewr_conv(@theorems.triv_forall_imp_thm()), t40), t41)))
+  let t41 = @simp.rewr_conv(@theorems.thm("LEFT_FORALL_IMP_THM"))
+  let t40 = @simp.rewr_conv(@theorems.thm("RIGHT_FORALL_IMP_THM"))
+  forall_imp_conv_c.set(conv_of_rconv(@equal.orelsec(@equal.orelsec(@simp.rewr_conv(@theorems.thm("TRIV_FORALL_IMP_THM")), t40), t41)))
 }
 
 ///|
@@ -431,9 +437,9 @@ pub fn forall_imp_conv(x : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// EXISTS_AND_CONV
 fn step_15() -> Unit raise {
-  let t43 = @simp.rewr_conv(@theorems.right_exists_and_thm())
-  let t42 = @simp.rewr_conv(@theorems.left_exists_and_thm())
-  exists_and_conv_c.set(conv_of_rconv(@equal.orelsec(@equal.orelsec(@simp.rewr_conv(@theorems.triv_exists_and_thm()), t42), t43)))
+  let t43 = @simp.rewr_conv(@theorems.thm("RIGHT_EXISTS_AND_THM"))
+  let t42 = @simp.rewr_conv(@theorems.thm("LEFT_EXISTS_AND_THM"))
+  exists_and_conv_c.set(conv_of_rconv(@equal.orelsec(@equal.orelsec(@simp.rewr_conv(@theorems.thm("TRIV_EXISTS_AND_THM")), t42), t43)))
 }
 
 ///|
@@ -448,7 +454,7 @@ pub fn exists_and_conv(x : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// LEFT_IMP_EXISTS_CONV
 fn step_16() -> Unit raise {
-  left_imp_exists_conv_c.set(conv_of_thm(@theorems.left_imp_exists_thm()))
+  left_imp_exists_conv_c.set(conv_of_thm(@theorems.thm("LEFT_IMP_EXISTS_THM")))
 }
 
 ///|
@@ -466,13 +472,13 @@ pub fn left_and_exists_conv(x44 : @kernel.Term) -> @kernel.Thm raise {
   let tm = x44
   let v = @basics.bndvar(@kernel.rand(@kernel.rand(@kernel.rator(tm))))
   let t45 = @equal.try_conv(@equal.gen_alpha_conv(v))
-  @equal.thenc(@simp.rewr_conv(@theorems.left_and_exists_thm()), t45)(tm)
+  @equal.thenc(@simp.rewr_conv(@theorems.thm("LEFT_AND_EXISTS_THM")), t45)(tm)
 }
 
 ///|
 /// RIGHT_AND_EXISTS_CONV
 fn step_17() -> Unit raise {
-  right_and_exists_conv_c.set(conv_of_thm(@theorems.right_and_exists_thm()))
+  right_and_exists_conv_c.set(conv_of_thm(@theorems.thm("RIGHT_AND_EXISTS_THM")))
 }
 
 ///|
@@ -487,7 +493,7 @@ pub fn right_and_exists_conv(x : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// AND_FORALL_CONV
 fn step_18() -> Unit raise {
-  and_forall_conv_c.set(conv_of_thm(@theorems.and_forall_thm()))
+  and_forall_conv_c.set(conv_of_thm(@theorems.thm("AND_FORALL_THM")))
 }
 
 ///|
@@ -503,14 +509,14 @@ pub fn and_forall_conv(x : @kernel.Term) -> @kernel.Thm raise {
 /// PAIRED_BETA_CONV
 fn step_19() -> Unit raise {
   let t46 = @term_syntax.parse_term("∀ P : (A) -> Bool, op_q(P) → P(GABS(P))")
-  let t47 = @simp.rewrite_conv(@list.List([@class.exists_thm(), @pair.gabs_def()]))
+  let t47 = @simp.rewrite_conv(@list.List([@class.thm("EXISTS_THM"), @pair.thm("GABS_DEF")]))
   let pth = @bool.eqt_elim(t47(t46))
-  let pth1 = @equal.gsym(@pair.passoc_def())
-  let pth2 = @equal.gsym(@pair.uncurry_def())
+  let pth1 = @equal.gsym(@pair.thm("PASSOC_DEF"))
+  let pth2 = @equal.gsym(@pair.thm("UNCURRY_DEF"))
   let dest_geq : (@kernel.Term) -> (@kernel.Term, @kernel.Term) raise = (x48 : @kernel.Term) => @basics.dest_binary("GEQ", x48)
-  let t49 = @simp.rewr_conv(@equal.gsym(@pair.geq_def()))
+  let t49 = @simp.rewr_conv(@equal.gsym(@pair.thm("GEQ_DEF")))
   let geq_rule : (@kernel.Thm) -> @kernel.Thm raise = (x50 : @kernel.Thm) => @equal.conv_rule(t49, x50)
-  let t51 = @simp.rewr_conv(@pair.geq_def())
+  let t51 = @simp.rewr_conv(@pair.thm("GEQ_DEF"))
   let ungeq_rule : (@kernel.Thm) -> @kernel.Thm raise = (x52 : @kernel.Thm) => @equal.conv_rule(t51, x52)
   fn uncurry_conv(x53 : @kernel.Term, x54 : @kernel.Term) -> @kernel.Thm raise {
     let fn_ = x53
@@ -585,21 +591,9 @@ fn step_20() -> Unit raise {
 }
 
 ///|
-/// `AND1_THM`
-pub fn and1_thm() -> @kernel.Thm {
-  thm_store.get("AND1_THM")
-}
-
-///|
 /// AND2_THM
 fn step_21() -> Unit raise {
   thm_store.set("AND2_THM", @class.taut(@term_syntax.parse_term("∀ t1 : Bool, ∀ t2 : Bool, t1 && t2 → t2")))
-}
-
-///|
-/// `AND2_THM`
-pub fn and2_thm() -> @kernel.Thm {
-  thm_store.get("AND2_THM")
 }
 
 ///|
@@ -609,21 +603,9 @@ fn step_22() -> Unit raise {
 }
 
 ///|
-/// `AND_IMP_INTRO`
-pub fn and_imp_intro() -> @kernel.Thm {
-  thm_store.get("AND_IMP_INTRO")
-}
-
-///|
 /// AND_INTRO_THM
 fn step_23() -> Unit raise {
   thm_store.set("AND_INTRO_THM", @class.taut(@term_syntax.parse_term("∀ t1 : Bool, ∀ t2 : Bool, t1 → t2 → t1 && t2")))
-}
-
-///|
-/// `AND_INTRO_THM`
-pub fn and_intro_thm() -> @kernel.Thm {
-  thm_store.get("AND_INTRO_THM")
 }
 
 ///|
@@ -633,21 +615,9 @@ fn step_24() -> Unit raise {
 }
 
 ///|
-/// `BOOL_EQ_DISTINCT`
-pub fn bool_eq_distinct() -> @kernel.Thm {
-  thm_store.get("BOOL_EQ_DISTINCT")
-}
-
-///|
 /// EQ_EXPAND
 fn step_25() -> Unit raise {
   thm_store.set("EQ_EXPAND", @class.taut(@term_syntax.parse_term("∀ t1 : Bool, ∀ t2 : Bool, (t1 == t2) == (t1 && t2 || !t1 && !t2)")))
-}
-
-///|
-/// `EQ_EXPAND`
-pub fn eq_expand() -> @kernel.Thm {
-  thm_store.get("EQ_EXPAND")
 }
 
 ///|
@@ -657,21 +627,9 @@ fn step_26() -> Unit raise {
 }
 
 ///|
-/// `EQ_IMP_THM`
-pub fn eq_imp_thm() -> @kernel.Thm {
-  thm_store.get("EQ_IMP_THM")
-}
-
-///|
 /// FALSITY
 fn step_27() -> Unit raise {
   thm_store.set("FALSITY", @class.taut(@term_syntax.parse_term("∀ t : Bool, false → t")))
-}
-
-///|
-/// `FALSITY`
-pub fn falsity() -> @kernel.Thm {
-  thm_store.get("FALSITY")
 }
 
 ///|
@@ -681,21 +639,9 @@ fn step_28() -> Unit raise {
 }
 
 ///|
-/// `F_IMP`
-pub fn f_imp() -> @kernel.Thm {
-  thm_store.get("F_IMP")
-}
-
-///|
 /// IMP_DISJ_THM
 fn step_29() -> Unit raise {
   thm_store.set("IMP_DISJ_THM", @class.taut(@term_syntax.parse_term("∀ t1 : Bool, ∀ t2 : Bool, (t1 → t2) == (!t1 || t2)")))
-}
-
-///|
-/// `IMP_DISJ_THM`
-pub fn imp_disj_thm() -> @kernel.Thm {
-  thm_store.get("IMP_DISJ_THM")
 }
 
 ///|
@@ -705,21 +651,9 @@ fn step_30() -> Unit raise {
 }
 
 ///|
-/// `IMP_F`
-pub fn imp_f() -> @kernel.Thm {
-  thm_store.get("IMP_F")
-}
-
-///|
 /// IMP_F_EQ_F
 fn step_31() -> Unit raise {
   thm_store.set("IMP_F_EQ_F", @class.taut(@term_syntax.parse_term("∀ t : Bool, (t → false) == (t == false)")))
-}
-
-///|
-/// `IMP_F_EQ_F`
-pub fn imp_f_eq_f() -> @kernel.Thm {
-  thm_store.get("IMP_F_EQ_F")
 }
 
 ///|
@@ -729,21 +663,9 @@ fn step_32() -> Unit raise {
 }
 
 ///|
-/// `LEFT_AND_OVER_OR`
-pub fn left_and_over_or() -> @kernel.Thm {
-  thm_store.get("LEFT_AND_OVER_OR")
-}
-
-///|
 /// LEFT_OR_OVER_AND
 fn step_33() -> Unit raise {
   thm_store.set("LEFT_OR_OVER_AND", @class.taut(@term_syntax.parse_term("∀ t1 : Bool, ∀ t2 : Bool, ∀ t3 : Bool, (t1 || t2 && t3) == ((t1 || t2) && (t1 || t3))")))
-}
-
-///|
-/// `LEFT_OR_OVER_AND`
-pub fn left_or_over_and() -> @kernel.Thm {
-  thm_store.get("LEFT_OR_OVER_AND")
 }
 
 ///|
@@ -753,21 +675,9 @@ fn step_34() -> Unit raise {
 }
 
 ///|
-/// `NOT_AND`
-pub fn not_and() -> @kernel.Thm {
-  thm_store.get("NOT_AND")
-}
-
-///|
 /// NOT_F
 fn step_35() -> Unit raise {
   thm_store.set("NOT_F", @class.taut(@term_syntax.parse_term("∀ t : Bool, !t → t == false")))
-}
-
-///|
-/// `NOT_F`
-pub fn not_f() -> @kernel.Thm {
-  thm_store.get("NOT_F")
 }
 
 ///|
@@ -777,21 +687,9 @@ fn step_36() -> Unit raise {
 }
 
 ///|
-/// `OR_ELIM_THM`
-pub fn or_elim_thm() -> @kernel.Thm {
-  thm_store.get("OR_ELIM_THM")
-}
-
-///|
 /// OR_IMP_THM
 fn step_37() -> Unit raise {
   thm_store.set("OR_IMP_THM", @class.taut(@term_syntax.parse_term("∀ t1 : Bool, ∀ t2 : Bool, (t1 == (t2 || t1)) == (t2 → t1)")))
-}
-
-///|
-/// `OR_IMP_THM`
-pub fn or_imp_thm() -> @kernel.Thm {
-  thm_store.get("OR_IMP_THM")
 }
 
 ///|
@@ -801,21 +699,9 @@ fn step_38() -> Unit raise {
 }
 
 ///|
-/// `OR_INTRO_THM1`
-pub fn or_intro_thm1() -> @kernel.Thm {
-  thm_store.get("OR_INTRO_THM1")
-}
-
-///|
 /// OR_INTRO_THM2
 fn step_39() -> Unit raise {
   thm_store.set("OR_INTRO_THM2", @class.taut(@term_syntax.parse_term("∀ t1 : Bool, ∀ t2 : Bool, t2 → t1 || t2")))
-}
-
-///|
-/// `OR_INTRO_THM2`
-pub fn or_intro_thm2() -> @kernel.Thm {
-  thm_store.get("OR_INTRO_THM2")
 }
 
 ///|
@@ -825,21 +711,9 @@ fn step_40() -> Unit raise {
 }
 
 ///|
-/// `RIGHT_AND_OVER_OR`
-pub fn right_and_over_or() -> @kernel.Thm {
-  thm_store.get("RIGHT_AND_OVER_OR")
-}
-
-///|
 /// RIGHT_OR_OVER_AND
 fn step_41() -> Unit raise {
   thm_store.set("RIGHT_OR_OVER_AND", @class.taut(@term_syntax.parse_term("∀ t1 : Bool, ∀ t2 : Bool, ∀ t3 : Bool, (t2 && t3 || t1) == ((t2 || t1) && (t3 || t1))")))
-}
-
-///|
-/// `RIGHT_OR_OVER_AND`
-pub fn right_or_over_and() -> @kernel.Thm {
-  thm_store.get("RIGHT_OR_OVER_AND")
 }
 
 ///|
@@ -1110,7 +984,7 @@ pub fn not_mp(x100 : @kernel.Thm, x101 : @kernel.Thm) -> @kernel.Thm raise {
     Failure(_) => {
       try {
         let t = @basics.dest_neg(@kernel.concl(thi))
-        @bool.mp(@bool.mp(@bool.spec(t, f_imp()), thi), th)
+        @bool.mp(@bool.mp(@bool.spec(t, thm_store.get("F_IMP")), thi), th)
       } catch {
         Failure(_) => raise Failure("NOT_MP")
         e => raise e
@@ -1626,7 +1500,7 @@ fn step_52() -> Unit raise {
     let tm = x193
     (@kernel.type_of(tm) == boolty)
   }, x194)
-  let t197 = @bool.conjuncts_rule(@bool.spec(@term_syntax.parse_term("(b : Bool)"), @theorems.eq_clauses()))
+  let t197 = @bool.conjuncts_rule(@bool.spec(@term_syntax.parse_term("(b : Bool)"), @theorems.thm("EQ_CLAUSES")))
   let t195 = @term_syntax.parse_term("(b : Bool)")
   let clist = @lib.map((x196 : @kernel.Thm) => @bool.gen(t195, x196), t197)
   let tb = @lib.hd(clist)
@@ -1678,7 +1552,7 @@ fn step_53() -> Unit raise {
   let vt = @basics.genvar(@term_syntax.parse_type("A"))
   let vf = @basics.genvar(@term_syntax.parse_type("A"))
   let gen : (@kernel.Thm) -> @kernel.Thm raise = (x202 : @kernel.Thm) => @bool.genl(@list.List([vt, vf]), x202)
-  let t203 = @bool.conj_pair(@bool.specl(@list.List([vt, vf]), @class.cond_clauses()))
+  let t203 = @bool.conj_pair(@bool.specl(@list.List([vt, vf]), @class.thm("COND_CLAUSES")))
   let t204 = gen(t203.1)
   let (ct, cf) = (gen(t203.0), t204)
   cond_conv_c.set(fn(x205 : @kernel.Term) -> @kernel.Thm raise {
@@ -1697,12 +1571,12 @@ fn step_53() -> Unit raise {
         @bool.spec(v, @bool.spec(u, @kernel.inst_type(@list.List([(ty, @term_syntax.parse_type("A"))]), cf)))
       } else {
         if (u == v) {
-          @bool.spec(u, @bool.spec(p, @kernel.inst_type(@list.List([(ty, @term_syntax.parse_type("A"))]), @class.cond_id())))
+          @bool.spec(u, @bool.spec(p, @kernel.inst_type(@list.List([(ty, @term_syntax.parse_type("A"))]), @class.thm("COND_ID"))))
         } else {
           if @basics.aconv(u, v) {
             let t206 = @equal.alpha_rule(v, u)
             let cnd = @equal.ap_term(@kernel.rator(tm), t206)
-            let thm = @bool.spec(u, @bool.spec(p, @kernel.inst_type(@list.List([(ty, @term_syntax.parse_type("A"))]), @class.cond_id())))
+            let thm = @bool.spec(u, @bool.spec(p, @kernel.inst_type(@list.List([(ty, @term_syntax.parse_type("A"))]), @class.thm("COND_ID"))))
             @kernel.trans(cnd, thm)
           } else {
             raise Failure("COND_CONV: can't simplify conditional")
@@ -2724,9 +2598,9 @@ fn step_61() -> Unit {
     }, w)
     let (p, (t, u)) = @class.dest_cond(cond)
     let t516 = @term_syntax.parse_type("A")
-    let inst = @kernel.inst_type(@list.List([(@kernel.type_of(t), t516)]), @class.cond_clauses())
+    let inst = @kernel.inst_type(@list.List([(@kernel.type_of(t), t516)]), @class.thm("COND_CLAUSES"))
     let (ct, cf) = @bool.conj_pair(@bool.spec(u, @bool.spec(t, inst)))
-    let t525 = @bool.spec(p, @class.excluded_middle())
+    let t525 = @bool.spec(p, @class.thm("EXCLUDED_MIDDLE"))
     @tactics.disj_cases_then2(fn(x517 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
       let th = x517
       let t520 = @tactics.assume_tac(th)
@@ -2754,287 +2628,149 @@ pub fn cond_cases_tac(x : @tactics.Goal) -> @tactics.Goalstate raise {
 /// `MATCH_MP_TAC`
 pub fn match_mp_tac(x526 : @kernel.Thm) -> @tactics.Tactic raise {
   let th = x526
-  let t528 = @tactics.match_mp_tac(@simp.pure_rewrite_rule(@list.List([@theorems.right_imp_forall_thm()]))(th))
+  let t528 = @tactics.match_mp_tac(@simp.pure_rewrite_rule(@list.List([@theorems.thm("RIGHT_IMP_FORALL_THM")]))(th))
   @tactics.orelse_tac(@tactics.match_mp_tac(th), t528)
 }
 
 ///|
 /// ZERO_LESS_EQ
 fn step_62() -> Unit {
-  thm_store.set("ZERO_LESS_EQ", @arith.le_0())
-}
-
-///|
-/// `ZERO_LESS_EQ`
-pub fn zero_less_eq() -> @kernel.Thm {
-  thm_store.get("ZERO_LESS_EQ")
+  thm_store.set("ZERO_LESS_EQ", @arith.thm("LE_0"))
 }
 
 ///|
 /// LESS_EQ_MONO
 fn step_63() -> Unit {
-  thm_store.set("LESS_EQ_MONO", @arith.le_suc())
-}
-
-///|
-/// `LESS_EQ_MONO`
-pub fn less_eq_mono() -> @kernel.Thm {
-  thm_store.get("LESS_EQ_MONO")
+  thm_store.set("LESS_EQ_MONO", @arith.thm("LE_SUC"))
 }
 
 ///|
 /// NOT_LESS
 fn step_64() -> Unit {
-  thm_store.set("NOT_LESS", @arith.not_lt())
-}
-
-///|
-/// `NOT_LESS`
-pub fn not_less() -> @kernel.Thm {
-  thm_store.get("NOT_LESS")
+  thm_store.set("NOT_LESS", @arith.thm("NOT_LT"))
 }
 
 ///|
 /// LESS_0
 fn step_65() -> Unit {
-  thm_store.set("LESS_0", @arith.lt_0())
-}
-
-///|
-/// `LESS_0`
-pub fn less_0() -> @kernel.Thm {
-  thm_store.get("LESS_0")
+  thm_store.set("LESS_0", @arith.thm("LT_0"))
 }
 
 ///|
 /// LESS_EQ_REFL
 fn step_66() -> Unit {
-  thm_store.set("LESS_EQ_REFL", @arith.le_refl())
-}
-
-///|
-/// `LESS_EQ_REFL`
-pub fn less_eq_refl() -> @kernel.Thm {
-  thm_store.get("LESS_EQ_REFL")
+  thm_store.set("LESS_EQ_REFL", @arith.thm("LE_REFL"))
 }
 
 ///|
 /// LESS_EQUAL_ANTISYM
 fn step_67() -> Unit raise {
-  thm_store.set("LESS_EQUAL_ANTISYM", @bool.gen_all(@bool.eq_imp_rule(@bool.spec_all(@arith.le_antisym())).0))
-}
-
-///|
-/// `LESS_EQUAL_ANTISYM`
-pub fn less_equal_antisym() -> @kernel.Thm {
-  thm_store.get("LESS_EQUAL_ANTISYM")
+  thm_store.set("LESS_EQUAL_ANTISYM", @bool.gen_all(@bool.eq_imp_rule(@bool.spec_all(@arith.thm("LE_ANTISYM"))).0))
 }
 
 ///|
 /// NOT_LESS_0
 fn step_68() -> Unit raise {
-  thm_store.set("NOT_LESS_0", @bool.gen_all(@bool.eqf_elim(@bool.spec_all(@bool.conjunct1(@arith.lt())))))
-}
-
-///|
-/// `NOT_LESS_0`
-pub fn not_less_0() -> @kernel.Thm {
-  thm_store.get("NOT_LESS_0")
+  thm_store.set("NOT_LESS_0", @bool.gen_all(@bool.eqf_elim(@bool.spec_all(@bool.conjunct1(@arith.thm("LT"))))))
 }
 
 ///|
 /// LESS_TRANS
 fn step_69() -> Unit {
-  thm_store.set("LESS_TRANS", @arith.lt_trans())
-}
-
-///|
-/// `LESS_TRANS`
-pub fn less_trans() -> @kernel.Thm {
-  thm_store.get("LESS_TRANS")
+  thm_store.set("LESS_TRANS", @arith.thm("LT_TRANS"))
 }
 
 ///|
 /// LESS_LEMMA1
 fn step_70() -> Unit raise {
-  thm_store.set("LESS_LEMMA1", @bool.gen_all(@bool.eq_imp_rule(@bool.spec_all(@bool.conjunct2(@arith.lt()))).0))
-}
-
-///|
-/// `LESS_LEMMA1`
-pub fn less_lemma1() -> @kernel.Thm {
-  thm_store.get("LESS_LEMMA1")
+  thm_store.set("LESS_LEMMA1", @bool.gen_all(@bool.eq_imp_rule(@bool.spec_all(@bool.conjunct2(@arith.thm("LT")))).0))
 }
 
 ///|
 /// LESS_SUC_REFL
 fn step_71() -> Unit raise {
-  let t529 = @simp.rewrite_tac(@list.List([@arith.lt()]))
+  let t529 = @simp.rewrite_tac(@list.List([@arith.thm("LT")]))
   thm_store.set("LESS_SUC_REFL", @tactics.prove(@term_syntax.parse_term("∀ n : Num, n < SUC(n)"), t529))
-}
-
-///|
-/// `LESS_SUC_REFL`
-pub fn less_suc_refl() -> @kernel.Thm {
-  thm_store.get("LESS_SUC_REFL")
 }
 
 ///|
 /// FACT_LESS
 fn step_72() -> Unit {
-  thm_store.set("FACT_LESS", @arith.fact_lt())
-}
-
-///|
-/// `FACT_LESS`
-pub fn fact_less() -> @kernel.Thm {
-  thm_store.get("FACT_LESS")
+  thm_store.set("FACT_LESS", @arith.thm("FACT_LT"))
 }
 
 ///|
 /// LESS_EQ_SUC_REFL
 fn step_73() -> Unit raise {
-  let t530 = @simp.rewrite_tac(@list.List([@arith.le(), @arith.le_refl()]))
+  let t530 = @simp.rewrite_tac(@list.List([@arith.thm("LE"), @arith.thm("LE_REFL")]))
   thm_store.set("LESS_EQ_SUC_REFL", @tactics.prove(@term_syntax.parse_term("∀ n : Num, n <= SUC(n)"), t530))
-}
-
-///|
-/// `LESS_EQ_SUC_REFL`
-pub fn less_eq_suc_refl() -> @kernel.Thm {
-  thm_store.get("LESS_EQ_SUC_REFL")
 }
 
 ///|
 /// LESS_EQ_ADD
 fn step_74() -> Unit {
-  thm_store.set("LESS_EQ_ADD", @arith.le_add())
-}
-
-///|
-/// `LESS_EQ_ADD`
-pub fn less_eq_add() -> @kernel.Thm {
-  thm_store.get("LESS_EQ_ADD")
+  thm_store.set("LESS_EQ_ADD", @arith.thm("LE_ADD"))
 }
 
 ///|
 /// GREATER_EQ
 fn step_75() -> Unit {
-  thm_store.set("GREATER_EQ", @arith.ge())
-}
-
-///|
-/// `GREATER_EQ`
-pub fn greater_eq() -> @kernel.Thm {
-  thm_store.get("GREATER_EQ")
+  thm_store.set("GREATER_EQ", @arith.thm("GE"))
 }
 
 ///|
 /// LESS_EQUAL_ADD
 fn step_76() -> Unit raise {
-  thm_store.set("LESS_EQUAL_ADD", @bool.gen_all(@bool.eq_imp_rule(@bool.spec_all(@arith.le_exists())).0))
-}
-
-///|
-/// `LESS_EQUAL_ADD`
-pub fn less_equal_add() -> @kernel.Thm {
-  thm_store.get("LESS_EQUAL_ADD")
+  thm_store.set("LESS_EQUAL_ADD", @bool.gen_all(@bool.eq_imp_rule(@bool.spec_all(@arith.thm("LE_EXISTS"))).0))
 }
 
 ///|
 /// LESS_EQ_IMP_LESS_SUC
 fn step_77() -> Unit raise {
-  thm_store.set("LESS_EQ_IMP_LESS_SUC", @bool.gen_all(@bool.eq_imp_rule(@bool.spec_all(@arith.lt_suc_le())).1))
-}
-
-///|
-/// `LESS_EQ_IMP_LESS_SUC`
-pub fn less_eq_imp_less_suc() -> @kernel.Thm {
-  thm_store.get("LESS_EQ_IMP_LESS_SUC")
+  thm_store.set("LESS_EQ_IMP_LESS_SUC", @bool.gen_all(@bool.eq_imp_rule(@bool.spec_all(@arith.thm("LT_SUC_LE"))).1))
 }
 
 ///|
 /// LESS_IMP_LESS_OR_EQ
 fn step_78() -> Unit {
-  thm_store.set("LESS_IMP_LESS_OR_EQ", @arith.lt_imp_le())
-}
-
-///|
-/// `LESS_IMP_LESS_OR_EQ`
-pub fn less_imp_less_or_eq() -> @kernel.Thm {
-  thm_store.get("LESS_IMP_LESS_OR_EQ")
+  thm_store.set("LESS_IMP_LESS_OR_EQ", @arith.thm("LT_IMP_LE"))
 }
 
 ///|
 /// LESS_MONO_ADD
 fn step_79() -> Unit raise {
-  thm_store.set("LESS_MONO_ADD", @bool.gen_all(@bool.eq_imp_rule(@bool.spec_all(@arith.lt_add_rcancel())).1))
-}
-
-///|
-/// `LESS_MONO_ADD`
-pub fn less_mono_add() -> @kernel.Thm {
-  thm_store.get("LESS_MONO_ADD")
+  thm_store.set("LESS_MONO_ADD", @bool.gen_all(@bool.eq_imp_rule(@bool.spec_all(@arith.thm("LT_ADD_RCANCEL"))).1))
 }
 
 ///|
 /// LESS_SUC
 fn step_80() -> Unit raise {
-  let t531 = @meson.meson_tac(@list.List([@arith.lt()]))
+  let t531 = @meson.meson_tac(@list.List([@arith.thm("LT")]))
   thm_store.set("LESS_SUC", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, m < n → m < SUC(n)"), t531))
-}
-
-///|
-/// `LESS_SUC`
-pub fn less_suc() -> @kernel.Thm {
-  thm_store.get("LESS_SUC")
 }
 
 ///|
 /// LESS_CASES
 fn step_81() -> Unit {
-  thm_store.set("LESS_CASES", @arith.lte_cases())
-}
-
-///|
-/// `LESS_CASES`
-pub fn less_cases() -> @kernel.Thm {
-  thm_store.get("LESS_CASES")
+  thm_store.set("LESS_CASES", @arith.thm("LTE_CASES"))
 }
 
 ///|
 /// LESS_EQ
 fn step_82() -> Unit raise {
-  thm_store.set("LESS_EQ", @equal.gsym(@arith.le_suc_lt()))
-}
-
-///|
-/// `LESS_EQ`
-pub fn less_eq() -> @kernel.Thm {
-  thm_store.get("LESS_EQ")
+  thm_store.set("LESS_EQ", @equal.gsym(@arith.thm("LE_SUC_LT")))
 }
 
 ///|
 /// LESS_OR_EQ
 fn step_83() -> Unit {
-  thm_store.set("LESS_OR_EQ", @arith.le_lt())
-}
-
-///|
-/// `LESS_OR_EQ`
-pub fn less_or_eq() -> @kernel.Thm {
-  thm_store.get("LESS_OR_EQ")
+  thm_store.set("LESS_OR_EQ", @arith.thm("LE_LT"))
 }
 
 ///|
 /// LESS_ADD_1
 fn step_84() -> Unit raise {
-  thm_store.set("LESS_ADD_1", @bool.gen_all(@bool.eq_imp_rule(@bool.spec_all(@simp.rewrite_rule(@list.List([@arith.add1()]))(@arith.lt_exists()))).0))
-}
-
-///|
-/// `LESS_ADD_1`
-pub fn less_add_1() -> @kernel.Thm {
-  thm_store.get("LESS_ADD_1")
+  thm_store.set("LESS_ADD_1", @bool.gen_all(@bool.eq_imp_rule(@bool.spec_all(@simp.rewrite_rule(@list.List([@arith.thm("ADD1")]))(@arith.thm("LT_EXISTS")))).0))
 }
 
 ///|
@@ -3044,21 +2780,9 @@ fn step_85() -> Unit raise {
 }
 
 ///|
-/// `SUC_SUB1`
-pub fn suc_sub1() -> @kernel.Thm {
-  thm_store.get("SUC_SUB1")
-}
-
-///|
 /// LESS_MONO_EQ
 fn step_86() -> Unit {
-  thm_store.set("LESS_MONO_EQ", @arith.lt_suc())
-}
-
-///|
-/// `LESS_MONO_EQ`
-pub fn less_mono_eq() -> @kernel.Thm {
-  thm_store.get("LESS_MONO_EQ")
+  thm_store.set("LESS_MONO_EQ", @arith.thm("LT_SUC"))
 }
 
 ///|
@@ -3068,129 +2792,63 @@ fn step_87() -> Unit raise {
 }
 
 ///|
-/// `LESS_ADD_SUC`
-pub fn less_add_suc() -> @kernel.Thm {
-  thm_store.get("LESS_ADD_SUC")
-}
-
-///|
 /// LESS_REFL
 fn step_88() -> Unit {
-  thm_store.set("LESS_REFL", @arith.lt_refl())
-}
-
-///|
-/// `LESS_REFL`
-pub fn less_refl() -> @kernel.Thm {
-  thm_store.get("LESS_REFL")
+  thm_store.set("LESS_REFL", @arith.thm("LT_REFL"))
 }
 
 ///|
 /// INV_SUC_EQ
 fn step_89() -> Unit {
-  thm_store.set("INV_SUC_EQ", @nums.suc_inj())
-}
-
-///|
-/// `INV_SUC_EQ`
-pub fn inv_suc_eq() -> @kernel.Thm {
-  thm_store.get("INV_SUC_EQ")
+  thm_store.set("INV_SUC_EQ", @nums.thm("SUC_INJ"))
 }
 
 ///|
 /// LESS_EQ_CASES
 fn step_90() -> Unit {
-  thm_store.set("LESS_EQ_CASES", @arith.le_cases())
-}
-
-///|
-/// `LESS_EQ_CASES`
-pub fn less_eq_cases() -> @kernel.Thm {
-  thm_store.get("LESS_EQ_CASES")
+  thm_store.set("LESS_EQ_CASES", @arith.thm("LE_CASES"))
 }
 
 ///|
 /// LESS_EQ_TRANS
 fn step_91() -> Unit {
-  thm_store.set("LESS_EQ_TRANS", @arith.le_trans())
-}
-
-///|
-/// `LESS_EQ_TRANS`
-pub fn less_eq_trans() -> @kernel.Thm {
-  thm_store.get("LESS_EQ_TRANS")
+  thm_store.set("LESS_EQ_TRANS", @arith.thm("LE_TRANS"))
 }
 
 ///|
 /// LESS_THM
 fn step_92() -> Unit raise {
-  thm_store.set("LESS_THM", @bool.conjunct2(@arith.lt()))
-}
-
-///|
-/// `LESS_THM`
-pub fn less_thm() -> @kernel.Thm {
-  thm_store.get("LESS_THM")
+  thm_store.set("LESS_THM", @bool.conjunct2(@arith.thm("LT")))
 }
 
 ///|
 /// GREATER
 fn step_93() -> Unit {
-  thm_store.set("GREATER", @arith.gt())
-}
-
-///|
-/// `GREATER`
-pub fn greater() -> @kernel.Thm {
-  thm_store.get("GREATER")
+  thm_store.set("GREATER", @arith.thm("GT"))
 }
 
 ///|
 /// LESS_EQ_0
 fn step_94() -> Unit raise {
-  thm_store.set("LESS_EQ_0", @bool.conjunct1(@arith.le()))
-}
-
-///|
-/// `LESS_EQ_0`
-pub fn less_eq_0() -> @kernel.Thm {
-  thm_store.get("LESS_EQ_0")
+  thm_store.set("LESS_EQ_0", @bool.conjunct1(@arith.thm("LE")))
 }
 
 ///|
 /// OR_LESS
 fn step_95() -> Unit raise {
-  thm_store.set("OR_LESS", @bool.gen_all(@bool.eq_imp_rule(@bool.spec_all(@arith.le_suc_lt())).0))
-}
-
-///|
-/// `OR_LESS`
-pub fn or_less() -> @kernel.Thm {
-  thm_store.get("OR_LESS")
+  thm_store.set("OR_LESS", @bool.gen_all(@bool.eq_imp_rule(@bool.spec_all(@arith.thm("LE_SUC_LT"))).0))
 }
 
 ///|
 /// SUB_EQUAL_0
 fn step_96() -> Unit {
-  thm_store.set("SUB_EQUAL_0", @arith.sub_refl())
-}
-
-///|
-/// `SUB_EQUAL_0`
-pub fn sub_equal_0() -> @kernel.Thm {
-  thm_store.get("SUB_EQUAL_0")
+  thm_store.set("SUB_EQUAL_0", @arith.thm("SUB_REFL"))
 }
 
 ///|
 /// SUB_MONO_EQ
 fn step_97() -> Unit {
-  thm_store.set("SUB_MONO_EQ", @arith.sub_suc())
-}
-
-///|
-/// `SUB_MONO_EQ`
-pub fn sub_mono_eq() -> @kernel.Thm {
-  thm_store.get("SUB_MONO_EQ")
+  thm_store.set("SUB_MONO_EQ", @arith.thm("SUB_SUC"))
 }
 
 ///|
@@ -3200,21 +2858,9 @@ fn step_98() -> Unit raise {
 }
 
 ///|
-/// `NOT_SUC_LESS_EQ`
-pub fn not_suc_less_eq() -> @kernel.Thm {
-  thm_store.get("NOT_SUC_LESS_EQ")
-}
-
-///|
 /// SUC_NOT
 fn step_99() -> Unit raise {
-  thm_store.set("SUC_NOT", @equal.gsym(@nums.not_suc()))
-}
-
-///|
-/// `SUC_NOT`
-pub fn suc_not() -> @kernel.Thm {
-  thm_store.get("SUC_NOT")
+  thm_store.set("SUC_NOT", @equal.gsym(@nums.thm("NOT_SUC")))
 }
 
 ///|
@@ -3224,57 +2870,27 @@ fn step_100() -> Unit raise {
 }
 
 ///|
-/// `LESS_LESS_CASES`
-pub fn less_less_cases() -> @kernel.Thm {
-  thm_store.get("LESS_LESS_CASES")
-}
-
-///|
 /// NOT_LESS_EQUAL
 fn step_101() -> Unit {
-  thm_store.set("NOT_LESS_EQUAL", @arith.not_le())
-}
-
-///|
-/// `NOT_LESS_EQUAL`
-pub fn not_less_equal() -> @kernel.Thm {
-  thm_store.get("NOT_LESS_EQUAL")
+  thm_store.set("NOT_LESS_EQUAL", @arith.thm("NOT_LE"))
 }
 
 ///|
 /// LESS_EQ_EXISTS
 fn step_102() -> Unit {
-  thm_store.set("LESS_EQ_EXISTS", @arith.le_exists())
-}
-
-///|
-/// `LESS_EQ_EXISTS`
-pub fn less_eq_exists() -> @kernel.Thm {
-  thm_store.get("LESS_EQ_EXISTS")
+  thm_store.set("LESS_EQ_EXISTS", @arith.thm("LE_EXISTS"))
 }
 
 ///|
 /// LESS_MONO_ADD_EQ
 fn step_103() -> Unit {
-  thm_store.set("LESS_MONO_ADD_EQ", @arith.lt_add_rcancel())
-}
-
-///|
-/// `LESS_MONO_ADD_EQ`
-pub fn less_mono_add_eq() -> @kernel.Thm {
-  thm_store.get("LESS_MONO_ADD_EQ")
+  thm_store.set("LESS_MONO_ADD_EQ", @arith.thm("LT_ADD_RCANCEL"))
 }
 
 ///|
 /// LESS_LESS_EQ_TRANS
 fn step_104() -> Unit {
-  thm_store.set("LESS_LESS_EQ_TRANS", @arith.lte_trans())
-}
-
-///|
-/// `LESS_LESS_EQ_TRANS`
-pub fn less_less_eq_trans() -> @kernel.Thm {
-  thm_store.get("LESS_LESS_EQ_TRANS")
+  thm_store.set("LESS_LESS_EQ_TRANS", @arith.thm("LTE_TRANS"))
 }
 
 ///|
@@ -3284,21 +2900,9 @@ fn step_105() -> Unit raise {
 }
 
 ///|
-/// `SUB_SUB`
-pub fn sub_sub() -> @kernel.Thm {
-  thm_store.get("SUB_SUB")
-}
-
-///|
 /// LESS_CASES_IMP
 fn step_106() -> Unit raise {
   thm_store.set("LESS_CASES_IMP", @int.arith_rule(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, !(m < n) && !(m == n) → n < m")))
-}
-
-///|
-/// `LESS_CASES_IMP`
-pub fn less_cases_imp() -> @kernel.Thm {
-  thm_store.get("LESS_CASES_IMP")
 }
 
 ///|
@@ -3308,21 +2912,9 @@ fn step_107() -> Unit raise {
 }
 
 ///|
-/// `SUB_LESS_EQ`
-pub fn sub_less_eq() -> @kernel.Thm {
-  thm_store.get("SUB_LESS_EQ")
-}
-
-///|
 /// SUB_EQ_EQ_0
 fn step_108() -> Unit raise {
   thm_store.set("SUB_EQ_EQ_0", @int.arith_rule(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, (m - n == m) == (m == 0) || n == 0")))
-}
-
-///|
-/// `SUB_EQ_EQ_0`
-pub fn sub_eq_eq_0() -> @kernel.Thm {
-  thm_store.get("SUB_EQ_EQ_0")
 }
 
 ///|
@@ -3332,33 +2924,15 @@ fn step_109() -> Unit raise {
 }
 
 ///|
-/// `SUB_LEFT_LESS_EQ`
-pub fn sub_left_less_eq() -> @kernel.Thm {
-  thm_store.get("SUB_LEFT_LESS_EQ")
-}
-
-///|
 /// SUB_LEFT_GREATER_EQ
 fn step_110() -> Unit raise {
   thm_store.set("SUB_LEFT_GREATER_EQ", @int.arith_rule(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ p : Num, (m >= n - p) == (m + p >= n)")))
 }
 
 ///|
-/// `SUB_LEFT_GREATER_EQ`
-pub fn sub_left_greater_eq() -> @kernel.Thm {
-  thm_store.get("SUB_LEFT_GREATER_EQ")
-}
-
-///|
 /// LESS_EQ_LESS_TRANS
 fn step_111() -> Unit {
-  thm_store.set("LESS_EQ_LESS_TRANS", @arith.let_trans())
-}
-
-///|
-/// `LESS_EQ_LESS_TRANS`
-pub fn less_eq_less_trans() -> @kernel.Thm {
-  thm_store.get("LESS_EQ_LESS_TRANS")
+  thm_store.set("LESS_EQ_LESS_TRANS", @arith.thm("LET_TRANS"))
 }
 
 ///|
@@ -3368,21 +2942,9 @@ fn step_112() -> Unit raise {
 }
 
 ///|
-/// `LESS_0_CASES`
-pub fn less_0_cases() -> @kernel.Thm {
-  thm_store.get("LESS_0_CASES")
-}
-
-///|
 /// LESS_OR
 fn step_113() -> Unit raise {
   thm_store.set("LESS_OR", @int.arith_rule(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, m < n → SUC(m) <= n")))
-}
-
-///|
-/// `LESS_OR`
-pub fn less_or() -> @kernel.Thm {
-  thm_store.get("LESS_OR")
 }
 
 ///|
@@ -3392,74 +2954,38 @@ fn step_114() -> Unit raise {
 }
 
 ///|
-/// `SUB`
-pub fn sub() -> @kernel.Thm {
-  thm_store.get("SUB")
-}
-
-///|
 /// LESS_MULT_MONO
 fn step_115() -> Unit raise {
-  let t532 = @simp.rewrite_tac(@list.List([@arith.lt_mult_lcancel(), @nums.not_suc()]))
+  let t532 = @simp.rewrite_tac(@list.List([@arith.thm("LT_MULT_LCANCEL"), @nums.thm("NOT_SUC")]))
   thm_store.set("LESS_MULT_MONO", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ i : Num, ∀ n : Num, (SUC(n) * m < SUC(n) * i) == (m < i)"), t532))
-}
-
-///|
-/// `LESS_MULT_MONO`
-pub fn less_mult_mono() -> @kernel.Thm {
-  thm_store.get("LESS_MULT_MONO")
 }
 
 ///|
 /// LESS_MONO_MULT
 fn step_116() -> Unit raise {
-  let t533 = @simp.simp_tac(@list.List([@arith.le_mult_rcancel()]))
+  let t533 = @simp.simp_tac(@list.List([@arith.thm("LE_MULT_RCANCEL")]))
   thm_store.set("LESS_MONO_MULT", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ p : Num, m <= n → m * p <= n * p"), t533))
-}
-
-///|
-/// `LESS_MONO_MULT`
-pub fn less_mono_mult() -> @kernel.Thm {
-  thm_store.get("LESS_MONO_MULT")
 }
 
 ///|
 /// LESS_MULT2
 fn step_117() -> Unit raise {
-  let t534 = @simp.rewrite_tac(@list.List([@arith.lt_mult()]))
+  let t534 = @simp.rewrite_tac(@list.List([@arith.thm("LT_MULT")]))
   thm_store.set("LESS_MULT2", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, 0 < m && 0 < n → 0 < m * n"), t534))
-}
-
-///|
-/// `LESS_MULT2`
-pub fn less_mult2() -> @kernel.Thm {
-  thm_store.get("LESS_MULT2")
 }
 
 ///|
 /// SUBSET_FINITE
 fn step_118() -> Unit raise {
-  let t535 = @meson.meson_tac(@list.List([@sets.finite_subset()]))
+  let t535 = @meson.meson_tac(@list.List([@sets.thm("FINITE_SUBSET")]))
   thm_store.set("SUBSET_FINITE", @tactics.prove(@term_syntax.parse_term("∀ s : (_) -> Bool, FINITE(s) → (∀ t : (_) -> Bool, SUBSET(t, s) → FINITE(t))"), t535))
-}
-
-///|
-/// `SUBSET_FINITE`
-pub fn subset_finite() -> @kernel.Thm {
-  thm_store.get("SUBSET_FINITE")
 }
 
 ///|
 /// LESS_EQ_SUC
 fn step_119() -> Unit raise {
-  let t536 = @simp.rewrite_tac(@list.List([@arith.le()]))
+  let t536 = @simp.rewrite_tac(@list.List([@arith.thm("LE")]))
   thm_store.set("LESS_EQ_SUC", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ((m : Num) <= SUC(n)) == (m == SUC(n) || m <= n)"), t536))
-}
-
-///|
-/// `LESS_EQ_SUC`
-pub fn less_eq_suc() -> @kernel.Thm {
-  thm_store.get("LESS_EQ_SUC")
 }
 
 ///|

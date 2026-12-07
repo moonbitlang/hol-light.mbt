@@ -22,11 +22,11 @@ test "100/arithmetic_geometric_mean matches 100/arithmetic_geometric_mean.ml" {
   log.show_theory_trace("100/arithmetic_geometric_mean")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("LEMMA_1", () => sthm(@arithmetic_geometric_mean.lemma_1()))
-  log.attempt("LEMMA_2", () => sthm(@arithmetic_geometric_mean.lemma_2()))
-  log.attempt("LEMMA_3", () => sthm(@arithmetic_geometric_mean.lemma_3()))
-  log.attempt("AGM", () => sthm(@arithmetic_geometric_mean.agm()))
-  log.attempt("AGM_ROOT", () => sthm(@arithmetic_geometric_mean.agm_root()))
+  log.attempt("LEMMA_1", () => sthm(@arithmetic_geometric_mean.thm("LEMMA_1")))
+  log.attempt("LEMMA_2", () => sthm(@arithmetic_geometric_mean.thm("LEMMA_2")))
+  log.attempt("LEMMA_3", () => sthm(@arithmetic_geometric_mean.thm("LEMMA_3")))
+  log.attempt("AGM", () => sthm(@arithmetic_geometric_mean.thm("AGM")))
+  log.attempt("AGM_ROOT", () => sthm(@arithmetic_geometric_mean.thm("AGM_ROOT")))
   // END generated theorem list
   let tm = @term_syntax.parse_term
   log.attempt("types", () => {

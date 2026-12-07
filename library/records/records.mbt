@@ -44,9 +44,9 @@ fn step_3() -> Unit raise {
   let t8 = @tactics.then_tac(
     @simp.rewrite_tac(
       @list.List([
-        @components.exists_component(),
-        @components.read(),
-        @components.write(),
+        @components.thm("EXISTS_COMPONENT"),
+        @components.thm("read"),
+        @components.thm("write"),
       ]),
     ),
     t7,
@@ -293,7 +293,7 @@ pub fn record_strongly_valid_component_thms(
               ) -> ((@kernel.Term) -> @kernel.Thm raise) {
                 x35
               },
-              @list.List([@components.strongly_valid_component()]),
+              @list.List([@components.thm("strongly_valid_component")]),
             ),
             t36,
           ),
@@ -320,7 +320,7 @@ pub fn record_valid_component_thms(
   let (ith, cth) = (x40, x41)
   let t42 = record_strongly_valid_component_thms(ith, cth)
   @lib.map(
-    @drule.match_mp(@components.strongly_valid_imp_valid_component()),
+    @drule.match_mp(@components.thm("STRONGLY_VALID_IMP_VALID_COMPONENT")),
     t42,
   )
 }
@@ -335,7 +335,7 @@ pub fn record_extensionally_valid_component_thms(
   let t45 = record_strongly_valid_component_thms(ith, cth)
   @lib.map(
     @drule.match_mp(
-      @components.strongly_valid_imp_extensionally_valid_component(),
+      @components.thm("STRONGLY_VALID_IMP_EXTENSIONALLY_VALID_COMPONENT"),
     ),
     t45,
   )
@@ -349,7 +349,7 @@ pub fn record_weakly_valid_component_thms(
 ) -> @list.List[@kernel.Thm] raise {
   let (ith, cth) = (x46, x47)
   let t48 = record_valid_component_thms(ith, cth)
-  @lib.map(@drule.match_mp(@components.valid_imp_weakly_valid_component()), t48)
+  @lib.map(@drule.match_mp(@components.thm("VALID_IMP_WEAKLY_VALID_COMPONENT")), t48)
 }
 
 ///|
@@ -412,7 +412,7 @@ pub fn record_orthogonality_thms(
     ) -> @kernel.Thm raise,
   ) raise = @tactics.then_tac(
     @tactics.then_tac(
-      @simp.rewrite_tac(@list.List([@components.orthogonal_components()])),
+      @simp.rewrite_tac(@list.List([@components.thm("orthogonal_components")])),
       t55,
     ),
     t56,

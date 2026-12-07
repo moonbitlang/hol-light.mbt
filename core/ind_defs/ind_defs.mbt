@@ -100,7 +100,7 @@ fn step_3() -> Unit raise {
         @tactics.then_tac(
           @tactics.then_tac(
             @tactics.then_tac(
-              @simp.rewrite_tac(@list.List([@bool.exists_def()])),
+              @simp.rewrite_tac(@list.List([@bool.thm("EXISTS_DEF")])),
               @tactics.beta_tac,
             ),
             t18,
@@ -168,7 +168,7 @@ fn step_4() -> Unit raise {
     }
   }
   let conj_aci_rule : (@kernel.Term) -> @kernel.Thm raise = @theorems.ac(
-    @theorems.conj_aci(),
+    @theorems.thm("CONJ_ACI"),
   )
   let simple_disj_pair : (@kernel.Thm) -> (@kernel.Thm, @kernel.Thm) raise = fn(
     x28 : @kernel.Thm,
@@ -1078,12 +1078,12 @@ fn[TA : Compare, TB : Compare] getequs_l(
 fn step_5() -> Unit {
   monotonicity_theorems_c.set(Ref::{
     val: @list.List([
-      @theorems.mono_and(),
-      @theorems.mono_or(),
-      @theorems.mono_imp(),
-      @theorems.mono_not(),
-      @theorems.mono_exists(),
-      @theorems.mono_forall(),
+      @theorems.thm("MONO_AND"),
+      @theorems.thm("MONO_OR"),
+      @theorems.thm("MONO_IMP"),
+      @theorems.thm("MONO_NOT"),
+      @theorems.thm("MONO_EXISTS"),
+      @theorems.thm("MONO_FORALL"),
     ]),
   })
 }
@@ -2102,7 +2102,7 @@ fn step_10() -> Unit raise {
     }
   }
   let match_imps : (@kernel.Thm) -> @kernel.Thm raise = @drule.match_mp(
-    @theorems.mono_and(),
+    @theorems.thm("MONO_AND"),
   )
   derive_strong_induction_c.set(fn(
     x308 : (@kernel.Thm, @kernel.Thm),

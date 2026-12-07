@@ -22,9 +22,9 @@ test "Minisat/sat_tools matches Minisat/sat_tools.ml" {
   log.show_theory_trace("Minisat/sat_tools")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("EQT_Imp1", () => sthm(@sat_tools.eqt_imp1()))
-  log.attempt("EQF_Imp1", () => sthm(@sat_tools.eqf_imp1()))
-  log.attempt("EQT_Imp2", () => sthm(@sat_tools.eqt_imp2()))
+  log.attempt("EQT_Imp1", () => sthm(@sat_tools.thm("EQT_Imp1")))
+  log.attempt("EQF_Imp1", () => sthm(@sat_tools.thm("EQF_Imp1")))
+  log.attempt("EQT_Imp2", () => sthm(@sat_tools.thm("EQT_Imp2")))
   // END generated theorem list
   let _ = @term_syntax.parse_term
   log.attempt("types", () => {

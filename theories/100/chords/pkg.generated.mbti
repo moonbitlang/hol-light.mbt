@@ -6,17 +6,9 @@ import {
 }
 
 // Values
-pub fn between_thm() -> @hol_light_kernel.Thm
-
-pub fn lemma() -> @hol_light_kernel.Thm
-
-pub fn length() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
-pub fn norm_cross() -> @hol_light_kernel.Thm
-
-pub fn segment_chords() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

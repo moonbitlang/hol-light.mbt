@@ -6,87 +6,11 @@ import {
 }
 
 // Values
-pub fn cmul_him() -> @hol_light_kernel.Thm
-
-pub fn cnj_hv() -> @hol_light_kernel.Thm
-
-pub fn dot_hv() -> @hol_light_kernel.Thm
-
-pub fn him() -> @hol_light_kernel.Thm
-
-pub fn him_add() -> @hol_light_kernel.Thm
-
-pub fn him_cnj() -> @hol_light_kernel.Thm
-
-pub fn him_component() -> @hol_light_kernel.Thm
-
-pub fn him_def() -> @hol_light_kernel.Thm
-
-pub fn him_eq() -> @hol_light_kernel.Thm
-
-pub fn him_hv() -> @hol_light_kernel.Thm
-
-pub fn him_hx() -> @hol_light_kernel.Thm
-
-pub fn him_mul_hx() -> @hol_light_kernel.Thm
-
-pub fn him_neg() -> @hol_light_kernel.Thm
-
-pub fn him_sub() -> @hol_light_kernel.Thm
-
-pub fn him_vsum() -> @hol_light_kernel.Thm
-
-pub fn hv() -> @hol_light_kernel.Thm
-
-pub fn hv_add() -> @hol_light_kernel.Thm
-
-pub fn hv_basis() -> @hol_light_kernel.Thm
-
-pub fn hv_cmul() -> @hol_light_kernel.Thm
-
-pub fn hv_components() -> @hol_light_kernel.Thm
-
-pub fn hv_eq_zero() -> @hol_light_kernel.Thm
-
-pub fn hv_him() -> @hol_light_kernel.Thm
-
-pub fn hv_him_eq() -> @hol_light_kernel.Thm
-
-pub fn hv_inj() -> @hol_light_kernel.Thm
-
-pub fn hv_neg() -> @hol_light_kernel.Thm
-
-pub fn hv_sub() -> @hol_light_kernel.Thm
-
-pub fn hv_vec() -> @hol_light_kernel.Thm
-
-pub fn hv_vector() -> @hol_light_kernel.Thm
-
-pub fn hv_vsum() -> @hol_light_kernel.Thm
-
-pub fn hv_zero() -> @hol_light_kernel.Thm
-
-pub fn linear_him() -> @hol_light_kernel.Thm
-
-pub fn linear_hv() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
 pub fn load_alone() -> Unit
 
-pub fn mul_hv_eq_cross_dot() -> @hol_light_kernel.Thm
-
-pub fn norm_hv() -> @hol_light_kernel.Thm
-
-pub fn orthogonal_transformation_as_quat_conjugation() -> @hol_light_kernel.Thm
-
-pub fn orthogonal_transformation_quat_congruence() -> @hol_light_kernel.Thm
-
-pub fn orthogonal_transformation_quat_conjugation() -> @hol_light_kernel.Thm
-
-pub fn reflect_along_eq_quat_conjugation() -> @hol_light_kernel.Thm
-
-pub fn reflect_along_eq_quat_product() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

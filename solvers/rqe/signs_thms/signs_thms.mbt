@@ -4,45 +4,15 @@
 let thm_store : @theory.Store = @theory.store("Rqe/signs_thms")
 
 ///|
-/// `pth_0g`
-pub fn pth_0g() -> @kernel.Thm {
-  thm_store.get("pth_0g")
-}
-
-///|
-/// `pth_0l`
-pub fn pth_0l() -> @kernel.Thm {
-  thm_store.get("pth_0l")
-}
-
-///|
-/// `pth_gg`
-pub fn pth_gg() -> @kernel.Thm {
-  thm_store.get("pth_gg")
-}
-
-///|
-/// `pth_gl`
-pub fn pth_gl() -> @kernel.Thm {
-  thm_store.get("pth_gl")
-}
-
-///|
-/// `pth_lg`
-pub fn pth_lg() -> @kernel.Thm {
-  thm_store.get("pth_lg")
-}
-
-///|
-/// `pth_ll`
-pub fn pth_ll() -> @kernel.Thm {
-  thm_store.get("pth_ll")
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
 }
 
 ///|
 /// pth_0g, pth_0l, pth_gg, pth_gl, pth_lg, pth_ll
 fn step_1() -> Unit raise {
-  let t9 = @drule.match_mp(@real.real_lt_mul())
+  let t9 = @drule.match_mp(@real.thm("REAL_LT_MUL"))
   let t11 = @tactics.disch_then(fn(x10 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     (fn(x6 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
       let s7 = @tactics.mp_tac(x6)
@@ -52,10 +22,10 @@ fn step_1() -> Unit raise {
     })(t9(x10))
   })
   let t5 = @tactics.repeat_tac(@tactics.conj_tac)
-  let t4 = @simp.rewrite_tac(@list.List([@theorems.imp_imp()]))
+  let t4 = @simp.rewrite_tac(@list.List([@theorems.thm("IMP_IMP")]))
   let t2 = @calc_rat.real_arith(@term_syntax.parse_term("!((p : Real) == real_of_num(0)) == (p < real_of_num(0) || p > real_of_num(0))"))
   let t3 = @simp.rewrite_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("((x : Real) > real_of_num(0)) == (real_of_num(0) < x) && (x < real_of_num(0)) == (real_of_num(0) < -x)")), t2]))
-  let t12 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([@analysis.real_mul_rzero()])), t3), t4), t5), t11), @calc_rat.real_arith_tac)
+  let t12 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([@analysis.thm("REAL_MUL_RZERO")])), t3), t4), t5), t11), @calc_rat.real_arith_tac)
   let t13 = (@term_syntax.parse_term("((p : Real) == real_of_num(0) → (c : Real) > real_of_num(0) → c * p == real_of_num(0)) && (p == real_of_num(0) → c < real_of_num(0) → c * p == real_of_num(0)) && (p > real_of_num(0) → c > real_of_num(0) → c * p > real_of_num(0)) && (p > real_of_num(0) → c < real_of_num(0) → c * p < real_of_num(0)) && (p < real_of_num(0) → c > real_of_num(0) → c * p < real_of_num(0)) && (p < real_of_num(0) → c < real_of_num(0) → c * p > real_of_num(0))"), t12)
   match @bool.conjuncts_rule((fn(x1 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x1.0, x1.1)
@@ -76,144 +46,78 @@ fn step_1() -> Unit raise {
 ///|
 /// pth_nzg
 fn step_2() -> Unit raise {
-  let t14 = @list.List([@tactics.then_tac(@simp.rewrite_tac(@list.List([@basic.neq(), @realarith.real_entire()])), @calc_rat.real_arith_tac)])
+  let t14 = @list.List([@tactics.then_tac(@simp.rewrite_tac(@list.List([@basic.thm("NEQ"), @realarith.thm("REAL_ENTIRE")])), @calc_rat.real_arith_tac)])
   thm_store.set("pth_nzg", @rqe_tactics_ext.prove_by_refinement(@term_syntax.parse_term("op_lt_gt((p : Real), real_of_num(0)) → (c : Real) > real_of_num(0) → op_lt_gt(c * p, real_of_num(0))"), t14))
-}
-
-///|
-/// `pth_nzg`
-pub fn pth_nzg() -> @kernel.Thm {
-  thm_store.get("pth_nzg")
 }
 
 ///|
 /// pth_nzl
 fn step_3() -> Unit raise {
-  let t15 = @list.List([@tactics.then_tac(@simp.rewrite_tac(@list.List([@basic.neq(), @realarith.real_entire()])), @calc_rat.real_arith_tac)])
+  let t15 = @list.List([@tactics.then_tac(@simp.rewrite_tac(@list.List([@basic.thm("NEQ"), @realarith.thm("REAL_ENTIRE")])), @calc_rat.real_arith_tac)])
   thm_store.set("pth_nzl", @rqe_tactics_ext.prove_by_refinement(@term_syntax.parse_term("op_lt_gt((p : Real), real_of_num(0)) → (c : Real) < real_of_num(0) → op_lt_gt(c * p, real_of_num(0))"), t15))
-}
-
-///|
-/// `pth_nzl`
-pub fn pth_nzl() -> @kernel.Thm {
-  thm_store.get("pth_nzl")
 }
 
 ///|
 /// signs_lem01
 fn step_4() -> Unit raise {
-  let t16 = @list.List([@meson.asm_meson_tac(@list.List([@rqe_real.real_mul_lt(), @rqe_real.real_mul_gt(), @realax.real_gt()]))])
+  let t16 = @list.List([@meson.asm_meson_tac(@list.List([@rqe_real.thm("REAL_MUL_LT"), @rqe_real.thm("REAL_MUL_GT"), @realax.thm("real_gt")]))])
   thm_store.set("signs_lem01", @rqe_tactics_ext.prove_by_refinement(@term_syntax.parse_term("(c : Real) < real_of_num(0) → (p : Real) < real_of_num(0) → c * p == (p' : Real) → p' > real_of_num(0)"), t16))
-}
-
-///|
-/// `signs_lem01`
-pub fn signs_lem01() -> @kernel.Thm {
-  thm_store.get("signs_lem01")
 }
 
 ///|
 /// signs_lem02
 fn step_5() -> Unit raise {
-  let t17 = @list.List([@meson.asm_meson_tac(@list.List([@rqe_real.real_mul_lt(), @rqe_real.real_mul_gt(), @realax.real_gt()]))])
+  let t17 = @list.List([@meson.asm_meson_tac(@list.List([@rqe_real.thm("REAL_MUL_LT"), @rqe_real.thm("REAL_MUL_GT"), @realax.thm("real_gt")]))])
   thm_store.set("signs_lem02", @rqe_tactics_ext.prove_by_refinement(@term_syntax.parse_term("(c : Real) > real_of_num(0) → (p : Real) < real_of_num(0) → c * p == (p' : Real) → p' < real_of_num(0)"), t17))
-}
-
-///|
-/// `signs_lem02`
-pub fn signs_lem02() -> @kernel.Thm {
-  thm_store.get("signs_lem02")
 }
 
 ///|
 /// signs_lem03
 fn step_6() -> Unit raise {
-  let t18 = @list.List([@meson.asm_meson_tac(@list.List([@rqe_real.real_mul_lt(), @rqe_real.real_mul_gt(), @realax.real_gt()]))])
+  let t18 = @list.List([@meson.asm_meson_tac(@list.List([@rqe_real.thm("REAL_MUL_LT"), @rqe_real.thm("REAL_MUL_GT"), @realax.thm("real_gt")]))])
   thm_store.set("signs_lem03", @rqe_tactics_ext.prove_by_refinement(@term_syntax.parse_term("(c : Real) < real_of_num(0) → (p : Real) > real_of_num(0) → c * p == (p' : Real) → p' < real_of_num(0)"), t18))
-}
-
-///|
-/// `signs_lem03`
-pub fn signs_lem03() -> @kernel.Thm {
-  thm_store.get("signs_lem03")
 }
 
 ///|
 /// signs_lem04
 fn step_7() -> Unit raise {
-  let t19 = @list.List([@meson.asm_meson_tac(@list.List([@rqe_real.real_mul_lt(), @rqe_real.real_mul_gt(), @realax.real_gt()]))])
+  let t19 = @list.List([@meson.asm_meson_tac(@list.List([@rqe_real.thm("REAL_MUL_LT"), @rqe_real.thm("REAL_MUL_GT"), @realax.thm("real_gt")]))])
   thm_store.set("signs_lem04", @rqe_tactics_ext.prove_by_refinement(@term_syntax.parse_term("(c : Real) > real_of_num(0) → (p : Real) > real_of_num(0) → c * p == (p' : Real) → p' > real_of_num(0)"), t19))
-}
-
-///|
-/// `signs_lem04`
-pub fn signs_lem04() -> @kernel.Thm {
-  thm_store.get("signs_lem04")
 }
 
 ///|
 /// signs_lem05
 fn step_8() -> Unit raise {
-  let t20 = @list.List([@meson.asm_meson_tac(@list.List([@rqe_real.real_mul_lt(), @rqe_real.real_mul_gt(), @realax.real_gt(), @analysis.real_mul_rzero()]))])
+  let t20 = @list.List([@meson.asm_meson_tac(@list.List([@rqe_real.thm("REAL_MUL_LT"), @rqe_real.thm("REAL_MUL_GT"), @realax.thm("real_gt"), @analysis.thm("REAL_MUL_RZERO")]))])
   thm_store.set("signs_lem05", @rqe_tactics_ext.prove_by_refinement(@term_syntax.parse_term("(c : Real) < real_of_num(0) → (p : Real) == real_of_num(0) → c * p == (p' : Real) → p' == real_of_num(0)"), t20))
-}
-
-///|
-/// `signs_lem05`
-pub fn signs_lem05() -> @kernel.Thm {
-  thm_store.get("signs_lem05")
 }
 
 ///|
 /// signs_lem06
 fn step_9() -> Unit raise {
-  let t21 = @list.List([@meson.asm_meson_tac(@list.List([@rqe_real.real_mul_lt(), @rqe_real.real_mul_gt(), @realax.real_gt(), @analysis.real_mul_rzero()]))])
+  let t21 = @list.List([@meson.asm_meson_tac(@list.List([@rqe_real.thm("REAL_MUL_LT"), @rqe_real.thm("REAL_MUL_GT"), @realax.thm("real_gt"), @analysis.thm("REAL_MUL_RZERO")]))])
   thm_store.set("signs_lem06", @rqe_tactics_ext.prove_by_refinement(@term_syntax.parse_term("(c : Real) > real_of_num(0) → (p : Real) == real_of_num(0) → c * p == (p' : Real) → p' == real_of_num(0)"), t21))
-}
-
-///|
-/// `signs_lem06`
-pub fn signs_lem06() -> @kernel.Thm {
-  thm_store.get("signs_lem06")
 }
 
 ///|
 /// signs_lem07
 fn step_10() -> Unit raise {
-  let t22 = @list.List([@meson.asm_meson_tac(@list.List([@basic.neq(), @rqe_real.real_mul_lt(), @rqe_real.real_mul_gt(), @realax.real_gt(), @analysis.real_mul_rzero(), @realarith.real_entire(), @rqe_real.real_gt_imp_nz()]))])
+  let t22 = @list.List([@meson.asm_meson_tac(@list.List([@basic.thm("NEQ"), @rqe_real.thm("REAL_MUL_LT"), @rqe_real.thm("REAL_MUL_GT"), @realax.thm("real_gt"), @analysis.thm("REAL_MUL_RZERO"), @realarith.thm("REAL_ENTIRE"), @rqe_real.thm("REAL_GT_IMP_NZ")]))])
   thm_store.set("signs_lem07", @rqe_tactics_ext.prove_by_refinement(@term_syntax.parse_term("(c : Real) < real_of_num(0) → op_lt_gt((p : Real), real_of_num(0)) → c * p == (p' : Real) → op_lt_gt(p', real_of_num(0))"), t22))
-}
-
-///|
-/// `signs_lem07`
-pub fn signs_lem07() -> @kernel.Thm {
-  thm_store.get("signs_lem07")
 }
 
 ///|
 /// signs_lem08
 fn step_11() -> Unit raise {
-  let t23 = @list.List([@meson.asm_meson_tac(@list.List([@basic.neq(), @rqe_real.real_mul_lt(), @rqe_real.real_mul_gt(), @realax.real_gt(), @analysis.real_mul_rzero(), @realarith.real_entire(), @analysis.real_lt_imp_nz()]))])
+  let t23 = @list.List([@meson.asm_meson_tac(@list.List([@basic.thm("NEQ"), @rqe_real.thm("REAL_MUL_LT"), @rqe_real.thm("REAL_MUL_GT"), @realax.thm("real_gt"), @analysis.thm("REAL_MUL_RZERO"), @realarith.thm("REAL_ENTIRE"), @analysis.thm("REAL_LT_IMP_NZ")]))])
   thm_store.set("signs_lem08", @rqe_tactics_ext.prove_by_refinement(@term_syntax.parse_term("(c : Real) > real_of_num(0) → op_lt_gt((p : Real), real_of_num(0)) → c * p == (p' : Real) → op_lt_gt(p', real_of_num(0))"), t23))
-}
-
-///|
-/// `signs_lem08`
-pub fn signs_lem08() -> @kernel.Thm {
-  thm_store.get("signs_lem08")
 }
 
 ///|
 /// signs_lem002
 fn step_12() -> Unit raise {
-  let t24 = @list.List([@meson.meson_tac(@list.List([@basic.neq()]))])
+  let t24 = @list.List([@meson.meson_tac(@list.List([@basic.thm("NEQ")]))])
   thm_store.set("signs_lem002", @rqe_tactics_ext.prove_by_refinement(@term_syntax.parse_term("∀ p : Real, p == real_of_num(0) || op_lt_gt(p, real_of_num(0))"), t24))
-}
-
-///|
-/// `signs_lem002`
-pub fn signs_lem002() -> @kernel.Thm {
-  thm_store.get("signs_lem002")
 }
 
 ///|
@@ -223,15 +127,9 @@ fn step_13() -> Unit raise {
 }
 
 ///|
-/// `signs_lem003`
-pub fn signs_lem003() -> @kernel.Thm {
-  thm_store.get("signs_lem003")
-}
-
-///|
 /// sz_z_thm
 fn step_14() -> Unit {
-  sz_z_thm_c.set(Ref::{ val: @bool.truth() })
+  sz_z_thm_c.set(Ref::{ val: @bool.thm("TRUTH") })
 }
 
 ///|
@@ -246,7 +144,7 @@ pub fn sz_z_thm() -> Ref[@kernel.Thm] {
 ///|
 /// sz_nz_thm
 fn step_15() -> Unit {
-  sz_nz_thm_c.set(Ref::{ val: @bool.truth() })
+  sz_nz_thm_c.set(Ref::{ val: @bool.thm("TRUTH") })
 }
 
 ///|
@@ -266,40 +164,22 @@ fn step_16() -> Unit raise {
   let t27 = @term_syntax.parse_term("(p1 : Bool)")
   let t28 = @term_syntax.parse_term("(p0 : Bool)")
   let t29 = @tactics.map_every(@class.bool_cases_tac, @list.List([@term_syntax.parse_term("(p : Bool)"), t28, t27, t26]))
-  let t25 = @simp.rewrite_tac(@list.List([@basic.neq()]))
+  let t25 = @simp.rewrite_tac(@list.List([@basic.thm("NEQ")]))
   let t31 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t25), t29), t30), @calc_rat.real_arith_tac)
   thm_store.set("PULL_CASES_THM", @tactics.prove(@term_syntax.parse_term("∀ a : Real, ∀ p : Bool, ∀ p0 : Bool, ∀ p1 : Bool, (a == real_of_num(0) && p == p0 || op_lt_gt(a, real_of_num(0)) && p == p1) == (p == (a == real_of_num(0) && p0 || op_lt_gt(a, real_of_num(0)) && p1))"), t31))
 }
 
 ///|
-/// `PULL_CASES_THM`
-pub fn pull_cases_thm() -> @kernel.Thm {
-  thm_store.get("PULL_CASES_THM")
-}
-
-///|
 /// signs_lem0002
 fn step_17() -> Unit raise {
-  let t32 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@basic.neq()])), @calc_rat.real_arith_tac)
+  let t32 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@basic.thm("NEQ")])), @calc_rat.real_arith_tac)
   thm_store.set("signs_lem0002", @tactics.prove(@term_syntax.parse_term("∀ p : Real, op_lt_gt(p, real_of_num(0)) → p > real_of_num(0) || p < real_of_num(0)"), t32))
-}
-
-///|
-/// `signs_lem0002`
-pub fn signs_lem0002() -> @kernel.Thm {
-  thm_store.get("signs_lem0002")
 }
 
 ///|
 /// signs_lem0003
 fn step_18() -> Unit raise {
   thm_store.set("signs_lem0003", @class.taut(@term_syntax.parse_term("(a : Bool) || (b : Bool) → (a → (x : Bool)) → (b → (y : Bool)) → a && x || b && y")))
-}
-
-///|
-/// `signs_lem0003`
-pub fn signs_lem0003() -> @kernel.Thm {
-  thm_store.get("signs_lem0003")
 }
 
 ///|
@@ -316,16 +196,10 @@ fn step_19() -> Unit raise {
   let t36 = @term_syntax.parse_term("(p1 : Bool)")
   let t37 = @term_syntax.parse_term("(p0 : Bool)")
   let t38 = @tactics.map_every(@class.bool_cases_tac, @list.List([@term_syntax.parse_term("(p : Bool)"), t37, t36, t35]))
-  let t34 = @simp.rewrite_tac(@list.List([@basic.neq()]))
+  let t34 = @simp.rewrite_tac(@list.List([@basic.thm("NEQ")]))
   let t33 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t44 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@basic.neq()])), t33), t34), t38), t39), t43)
+  let t44 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@basic.thm("NEQ")])), t33), t34), t38), t39), t43)
   thm_store.set("PULL_CASES_THM_NZ", @tactics.prove(@term_syntax.parse_term("∀ a : Real, ∀ p : Bool, ∀ p1 : Bool, ∀ p2 : Bool, op_lt_gt(a, real_of_num(0)) → (a > real_of_num(0) && p == p1 || a < real_of_num(0) && p == p2) == (p == (a > real_of_num(0) && p1 || a < real_of_num(0) && p2))"), t44))
-}
-
-///|
-/// `PULL_CASES_THM_NZ`
-pub fn pull_cases_thm_nz() -> @kernel.Thm {
-  thm_store.get("PULL_CASES_THM_NZ")
 }
 
 ///|

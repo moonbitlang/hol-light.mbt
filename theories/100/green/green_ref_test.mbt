@@ -30,276 +30,276 @@ test "100/green matches 100/green.ml" {
   log.show_theory_trace("100/green")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("wirtinger_dbar", () => sthm(@green.wirtinger_dbar()))
-  log.attempt("wirtinger_dz", () => sthm(@green.wirtinger_dz()))
+  log.attempt("wirtinger_dbar", () => sthm(@green.thm("wirtinger_dbar")))
+  log.attempt("wirtinger_dz", () => sthm(@green.thm("wirtinger_dz")))
   log.attempt("WIRTINGER_DBAR_EQ_ZERO", () => {
-    sthm(@green.wirtinger_dbar_eq_zero())
+    sthm(@green.thm("WIRTINGER_DBAR_EQ_ZERO"))
   })
   log.attempt("WIRTINGER_DZ_COMPLEX_DERIVATIVE", () => {
-    sthm(@green.wirtinger_dz_complex_derivative())
+    sthm(@green.thm("WIRTINGER_DZ_COMPLEX_DERIVATIVE"))
   })
-  log.attempt("FRECHET_WIRTINGER", () => sthm(@green.frechet_wirtinger()))
-  log.attempt("HAS_DERIVATIVE_CNJ", () => sthm(@green.has_derivative_cnj()))
-  log.attempt("JACOBIAN_CNJ", () => sthm(@green.jacobian_cnj()))
-  log.attempt("WIRTINGER_DBAR_CNJ", () => sthm(@green.wirtinger_dbar_cnj()))
-  log.attempt("WIRTINGER_DBAR_I", () => sthm(@green.wirtinger_dbar_i()))
+  log.attempt("FRECHET_WIRTINGER", () => sthm(@green.thm("FRECHET_WIRTINGER")))
+  log.attempt("HAS_DERIVATIVE_CNJ", () => sthm(@green.thm("HAS_DERIVATIVE_CNJ")))
+  log.attempt("JACOBIAN_CNJ", () => sthm(@green.thm("JACOBIAN_CNJ")))
+  log.attempt("WIRTINGER_DBAR_CNJ", () => sthm(@green.thm("WIRTINGER_DBAR_CNJ")))
+  log.attempt("WIRTINGER_DBAR_I", () => sthm(@green.thm("WIRTINGER_DBAR_I")))
   log.attempt("WIRTINGER_DBAR_FRECHET", () => {
-    sthm(@green.wirtinger_dbar_frechet())
+    sthm(@green.thm("WIRTINGER_DBAR_FRECHET"))
   })
   log.attempt("WIRTINGER_DBAR_CONTINUOUS", () => {
-    sthm(@green.wirtinger_dbar_continuous())
+    sthm(@green.thm("WIRTINGER_DBAR_CONTINUOUS"))
   })
   log.attempt("WIRTINGER_DBAR_BOUNDED_SUPPORT", () => {
-    sthm(@green.wirtinger_dbar_bounded_support())
+    sthm(@green.thm("WIRTINGER_DBAR_BOUNDED_SUPPORT"))
   })
   log.attempt("CAUCHY_TRANSFORM_DBAR_TRANSLATION", () => {
-    sthm(@green.cauchy_transform_dbar_translation())
+    sthm(@green.thm("CAUCHY_TRANSFORM_DBAR_TRANSLATION"))
   })
   log.attempt("CONTINUOUS_ON_TRANSLATE_UNIV", () => {
-    sthm(@green.continuous_on_translate_univ())
+    sthm(@green.thm("CONTINUOUS_ON_TRANSLATE_UNIV"))
   })
   log.attempt("BOUNDED_SUPPORT_TRANSLATE", () => {
-    sthm(@green.bounded_support_translate())
+    sthm(@green.thm("BOUNDED_SUPPORT_TRANSLATE"))
   })
-  log.attempt("POLAR_SIMPLIFY", () => sthm(@green.polar_simplify()))
-  log.attempt("INV_CEXP_II", () => sthm(@green.inv_cexp_ii()))
-  log.attempt("POLAR_CEXP_SIMPLIFY", () => sthm(@green.polar_cexp_simplify()))
+  log.attempt("POLAR_SIMPLIFY", () => sthm(@green.thm("POLAR_SIMPLIFY")))
+  log.attempt("INV_CEXP_II", () => sthm(@green.thm("INV_CEXP_II")))
+  log.attempt("POLAR_CEXP_SIMPLIFY", () => sthm(@green.thm("POLAR_CEXP_SIMPLIFY")))
   log.attempt("WIRTINGER_DBAR_FRECHET_POLAR", () => {
-    sthm(@green.wirtinger_dbar_frechet_polar())
+    sthm(@green.thm("WIRTINGER_DBAR_FRECHET_POLAR"))
   })
-  log.attempt("CEXP_2PII", () => sthm(@green.cexp_2pii()))
-  log.attempt("CEXP_0II", () => sthm(@green.cexp_0ii()))
-  log.attempt("NORM_CPOW_COMPLEX", () => sthm(@green.norm_cpow_complex()))
+  log.attempt("CEXP_2PII", () => sthm(@green.thm("CEXP_2PII")))
+  log.attempt("CEXP_0II", () => sthm(@green.thm("CEXP_0II")))
+  log.attempt("NORM_CPOW_COMPLEX", () => sthm(@green.thm("NORM_CPOW_COMPLEX")))
   log.attempt("ABSOLUTELY_INTEGRABLE_CPOW", () => {
-    sthm(@green.absolutely_integrable_cpow())
+    sthm(@green.thm("ABSOLUTELY_INTEGRABLE_CPOW"))
   })
   log.attempt("INV_ABSOLUTELY_INTEGRABLE_BOUNDED", () => {
-    sthm(@green.inv_absolutely_integrable_bounded())
+    sthm(@green.thm("INV_ABSOLUTELY_INTEGRABLE_BOUNDED"))
   })
-  log.attempt("LSPACE_COMPLEX_INV", () => sthm(@green.lspace_complex_inv()))
+  log.attempt("LSPACE_COMPLEX_INV", () => sthm(@green.thm("LSPACE_COMPLEX_INV")))
   log.attempt("CAUCHY_KERNEL_ABSOLUTELY_INTEGRABLE", () => {
-    sthm(@green.cauchy_kernel_absolutely_integrable())
+    sthm(@green.thm("CAUCHY_KERNEL_ABSOLUTELY_INTEGRABLE"))
   })
-  log.attempt("INTEGRAL_IF_CONST", () => sthm(@green.integral_if_const()))
+  log.attempt("INTEGRAL_IF_CONST", () => sthm(@green.thm("INTEGRAL_IF_CONST")))
   log.attempt("NEGLIGIBLE_GRAPH_PRODUCT", () => {
-    sthm(@green.negligible_graph_product())
+    sthm(@green.thm("NEGLIGIBLE_GRAPH_PRODUCT"))
   })
   log.attempt("MEASURABLE_ON_FUBINI_INTEGRAND", () => {
-    sthm(@green.measurable_on_fubini_integrand())
+    sthm(@green.thm("MEASURABLE_ON_FUBINI_INTEGRAND"))
   })
   log.attempt("CAUCHY_KERNEL_NORM_UNIFORM_BOUND", () => {
-    sthm(@green.cauchy_kernel_norm_uniform_bound())
+    sthm(@green.thm("CAUCHY_KERNEL_NORM_UNIFORM_BOUND"))
   })
   log.attempt("SUPPORT_BOUNDED_OUTSIDE", () => {
-    sthm(@green.support_bounded_outside())
+    sthm(@green.thm("SUPPORT_BOUNDED_OUTSIDE"))
   })
   log.attempt("CAUCHY_KERNEL_NORM_TRUNC_INTEGRABLE", () => {
-    sthm(@green.cauchy_kernel_norm_trunc_integrable())
+    sthm(@green.thm("CAUCHY_KERNEL_NORM_TRUNC_INTEGRABLE"))
   })
   log.attempt("CAUCHY_KERNEL_NORM_TRUNC_CONTINUOUS", () => {
-    sthm(@green.cauchy_kernel_norm_trunc_continuous())
+    sthm(@green.thm("CAUCHY_KERNEL_NORM_TRUNC_CONTINUOUS"))
   })
   log.attempt("CAUCHY_KERNEL_NORM_TRUNC_CONVERGES", () => {
-    sthm(@green.cauchy_kernel_norm_trunc_converges())
+    sthm(@green.thm("CAUCHY_KERNEL_NORM_TRUNC_CONVERGES"))
   })
   log.attempt("CAUCHY_KERNEL_WEIGHTED_MEASURABLE", () => {
-    sthm(@green.cauchy_kernel_weighted_measurable())
+    sthm(@green.thm("CAUCHY_KERNEL_WEIGHTED_MEASURABLE"))
   })
   log.attempt("NEGLIGIBLE_ABSOLUTELY_CONTINUOUS_PATH_IMAGE", () => {
-    sthm(@green.negligible_absolutely_continuous_path_image())
+    sthm(@green.thm("NEGLIGIBLE_ABSOLUTELY_CONTINUOUS_PATH_IMAGE"))
   })
   log.attempt("PATH_INTEGRABLE_CONTINUOUS_ABSOLUTELY_CONTINUOUS", () => {
-    sthm(@green.path_integrable_continuous_absolutely_continuous())
+    sthm(@green.thm("PATH_INTEGRABLE_CONTINUOUS_ABSOLUTELY_CONTINUOUS"))
   })
-  log.attempt("FUBINI_PATH_AREA", () => sthm(@green.fubini_path_area()))
+  log.attempt("FUBINI_PATH_AREA", () => sthm(@green.thm("FUBINI_PATH_AREA")))
   log.attempt("ABSOLUTELY_INTEGRABLE_DBAR_KERNEL", () => {
-    sthm(@green.absolutely_integrable_dbar_kernel())
+    sthm(@green.thm("ABSOLUTELY_INTEGRABLE_DBAR_KERNEL"))
   })
   log.attempt("HAS_DERIVATIVE_CX_DROP", () => {
-    sthm(@green.has_derivative_cx_drop())
+    sthm(@green.thm("HAS_DERIVATIVE_CX_DROP"))
   })
   log.attempt("HAS_DERIVATIVE_II_CX_DROP", () => {
-    sthm(@green.has_derivative_ii_cx_drop())
+    sthm(@green.thm("HAS_DERIVATIVE_II_CX_DROP"))
   })
   log.attempt("HAS_DERIVATIVE_CEXP_POLAR", () => {
-    sthm(@green.has_derivative_cexp_polar())
+    sthm(@green.thm("HAS_DERIVATIVE_CEXP_POLAR"))
   })
   log.attempt("HAS_DERIVATIVE_AFFINE_MUL", () => {
-    sthm(@green.has_derivative_affine_mul())
+    sthm(@green.thm("HAS_DERIVATIVE_AFFINE_MUL"))
   })
   log.attempt("HAS_DERIVATIVE_POLAR_PATH", () => {
-    sthm(@green.has_derivative_polar_path())
+    sthm(@green.thm("HAS_DERIVATIVE_POLAR_PATH"))
   })
   log.attempt("CONTINUOUS_ON_COMPLEX_LMUL_FN", () => {
-    sthm(@green.continuous_on_complex_lmul_fn())
+    sthm(@green.thm("CONTINUOUS_ON_COMPLEX_LMUL_FN"))
   })
-  log.attempt("CONT_II_CX_DROP", () => sthm(@green.cont_ii_cx_drop()))
-  log.attempt("CONT_CEXP_POLAR", () => sthm(@green.cont_cexp_polar()))
+  log.attempt("CONT_II_CX_DROP", () => sthm(@green.thm("CONT_II_CX_DROP")))
+  log.attempt("CONT_CEXP_POLAR", () => sthm(@green.thm("CONT_CEXP_POLAR")))
   log.attempt("CONTINUOUS_ON_POLAR_PATH", () => {
-    sthm(@green.continuous_on_polar_path())
+    sthm(@green.thm("CONTINUOUS_ON_POLAR_PATH"))
   })
   log.attempt("CONTINUOUS_ON_POLAR_PATH_INTERVAL", () => {
-    sthm(@green.continuous_on_polar_path_interval())
+    sthm(@green.thm("CONTINUOUS_ON_POLAR_PATH_INTERVAL"))
   })
   log.attempt("CONTINUOUS_ON_F_POLAR", () => {
-    sthm(@green.continuous_on_f_polar())
+    sthm(@green.thm("CONTINUOUS_ON_F_POLAR"))
   })
   log.attempt("HAS_VECTOR_DERIVATIVE_F_POLAR", () => {
-    sthm(@green.has_vector_derivative_f_polar())
+    sthm(@green.thm("HAS_VECTOR_DERIVATIVE_F_POLAR"))
   })
-  log.attempt("ANGULAR_FTC", () => sthm(@green.angular_ftc()))
+  log.attempt("ANGULAR_FTC", () => sthm(@green.thm("ANGULAR_FTC")))
   log.attempt("ANGULAR_INTEGRAL_ZERO", () => {
-    sthm(@green.angular_integral_zero())
+    sthm(@green.thm("ANGULAR_INTEGRAL_ZERO"))
   })
   log.attempt("FRECHET_DERIVATIVE_CX_LMUL", () => {
-    sthm(@green.frechet_derivative_cx_lmul())
+    sthm(@green.thm("FRECHET_DERIVATIVE_CX_LMUL"))
   })
   log.attempt("ANGULAR_INTEGRAL_II_ZERO", () => {
-    sthm(@green.angular_integral_ii_zero())
+    sthm(@green.thm("ANGULAR_INTEGRAL_II_ZERO"))
   })
   log.attempt("HAS_DERIVATIVE_RADIAL_PATH", () => {
-    sthm(@green.has_derivative_radial_path())
+    sthm(@green.thm("HAS_DERIVATIVE_RADIAL_PATH"))
   })
   log.attempt("HAS_VECTOR_DERIVATIVE_F_RADIAL", () => {
-    sthm(@green.has_vector_derivative_f_radial())
+    sthm(@green.thm("HAS_VECTOR_DERIVATIVE_F_RADIAL"))
   })
   log.attempt("CONTINUOUS_ON_RADIAL_PATH", () => {
-    sthm(@green.continuous_on_radial_path())
+    sthm(@green.thm("CONTINUOUS_ON_RADIAL_PATH"))
   })
   log.attempt("CONTINUOUS_ON_F_RADIAL", () => {
-    sthm(@green.continuous_on_f_radial())
+    sthm(@green.thm("CONTINUOUS_ON_F_RADIAL"))
   })
-  log.attempt("RADIAL_FTC", () => sthm(@green.radial_ftc()))
+  log.attempt("RADIAL_FTC", () => sthm(@green.thm("RADIAL_FTC")))
   log.attempt("INNER_INTEGRAL_SIMPLIFY", () => {
-    sthm(@green.inner_integral_simplify())
+    sthm(@green.thm("INNER_INTEGRAL_SIMPLIFY"))
   })
   log.attempt("RADIAL_INTEGRAL_NEG_FW", () => {
-    sthm(@green.radial_integral_neg_fw())
+    sthm(@green.thm("RADIAL_INTEGRAL_NEG_FW"))
   })
   log.attempt("DROP_POS_OF_NONNEG_NZ", () => {
-    sthm(@green.drop_pos_of_nonneg_nz())
+    sthm(@green.thm("DROP_POS_OF_NONNEG_NZ"))
   })
-  log.attempt("WIRTINGER_DZ_FRECHET", () => sthm(@green.wirtinger_dz_frechet()))
+  log.attempt("WIRTINGER_DZ_FRECHET", () => sthm(@green.thm("WIRTINGER_DZ_FRECHET")))
   log.attempt("WIRTINGER_DZ_CONTINUOUS", () => {
-    sthm(@green.wirtinger_dz_continuous())
+    sthm(@green.thm("WIRTINGER_DZ_CONTINUOUS"))
   })
   log.attempt("FRECHET_CONTINUOUS_ON_JOINT", () => {
-    sthm(@green.frechet_continuous_on_joint())
+    sthm(@green.thm("FRECHET_CONTINUOUS_ON_JOINT"))
   })
   log.attempt("CONTINUOUS_ON_CEXP_SNDCART", () => {
-    sthm(@green.continuous_on_cexp_sndcart())
+    sthm(@green.thm("CONTINUOUS_ON_CEXP_SNDCART"))
   })
   log.attempt("CONTINUOUS_ON_POLAR_PASTECART", () => {
-    sthm(@green.continuous_on_polar_pastecart())
+    sthm(@green.thm("CONTINUOUS_ON_POLAR_PASTECART"))
   })
   log.attempt("FRECHET_DERIVATIVE_ZERO_OUTSIDE", () => {
-    sthm(@green.frechet_derivative_zero_outside())
+    sthm(@green.thm("FRECHET_DERIVATIVE_ZERO_OUTSIDE"))
   })
   log.attempt("ZERO_OUTSIDE_SUPPORT_BALL", () => {
-    sthm(@green.zero_outside_support_ball())
+    sthm(@green.thm("ZERO_OUTSIDE_SUPPORT_BALL"))
   })
   log.attempt("POLAR_POINT_NORM_BOUND", () => {
-    sthm(@green.polar_point_norm_bound())
+    sthm(@green.thm("POLAR_POINT_NORM_BOUND"))
   })
-  log.attempt("POLAR_FUBINI_SWAP", () => sthm(@green.polar_fubini_swap()))
+  log.attempt("POLAR_FUBINI_SWAP", () => sthm(@green.thm("POLAR_FUBINI_SWAP")))
   log.attempt("POLAR_INTEGRAL_DECOMPOSITION", () => {
-    sthm(@green.polar_integral_decomposition())
+    sthm(@green.thm("POLAR_INTEGRAL_DECOMPOSITION"))
   })
-  log.attempt("INTEGRAL_CONST_2PI", () => sthm(@green.integral_const_2pi()))
-  log.attempt("INV_TWO_TIMES_TWO_PI", () => sthm(@green.inv_two_times_two_pi()))
+  log.attempt("INTEGRAL_CONST_2PI", () => sthm(@green.thm("INTEGRAL_CONST_2PI")))
+  log.attempt("INV_TWO_TIMES_TWO_PI", () => sthm(@green.thm("INV_TWO_TIMES_TWO_PI")))
   log.attempt("CAUCHY_TRANSFORM_INVERTS_DBAR", () => {
-    sthm(@green.cauchy_transform_inverts_dbar())
+    sthm(@green.thm("CAUCHY_TRANSFORM_INVERTS_DBAR"))
   })
   log.attempt("PIECEWISE_HAS_DERIVATIVE_LOCAL", () => {
-    sthm(@green.piecewise_has_derivative_local())
+    sthm(@green.thm("PIECEWISE_HAS_DERIVATIVE_LOCAL"))
   })
   log.attempt("PIECEWISE_HAS_REAL_DERIVATIVE_LOCAL", () => {
-    sthm(@green.piecewise_has_real_derivative_local())
+    sthm(@green.thm("PIECEWISE_HAS_REAL_DERIVATIVE_LOCAL"))
   })
-  log.attempt("hermite_cutoff", () => sthm(@green.hermite_cutoff()))
-  log.attempt("hermite_cutoff_deriv", () => sthm(@green.hermite_cutoff_deriv()))
+  log.attempt("hermite_cutoff", () => sthm(@green.thm("hermite_cutoff")))
+  log.attempt("hermite_cutoff_deriv", () => sthm(@green.thm("hermite_cutoff_deriv")))
   log.attempt("HAS_REAL_DERIVATIVE_HERMITE_INTERIOR", () => {
-    sthm(@green.has_real_derivative_hermite_interior())
+    sthm(@green.thm("HAS_REAL_DERIVATIVE_HERMITE_INTERIOR"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_HERMITE_LEFT", () => {
-    sthm(@green.has_real_derivative_hermite_left())
+    sthm(@green.thm("HAS_REAL_DERIVATIVE_HERMITE_LEFT"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_HERMITE_RIGHT", () => {
-    sthm(@green.has_real_derivative_hermite_right())
+    sthm(@green.thm("HAS_REAL_DERIVATIVE_HERMITE_RIGHT"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_HERMITE_AT_0", () => {
-    sthm(@green.has_real_derivative_hermite_at_0())
+    sthm(@green.thm("HAS_REAL_DERIVATIVE_HERMITE_AT_0"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_HERMITE_AT_1", () => {
-    sthm(@green.has_real_derivative_hermite_at_1())
+    sthm(@green.thm("HAS_REAL_DERIVATIVE_HERMITE_AT_1"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_HERMITE_EXPLICIT", () => {
-    sthm(@green.has_real_derivative_hermite_explicit())
+    sthm(@green.thm("HAS_REAL_DERIVATIVE_HERMITE_EXPLICIT"))
   })
   log.attempt("POLY_CONTINUOUS_REAL1", () => {
-    sthm(@green.poly_continuous_real1())
+    sthm(@green.thm("POLY_CONTINUOUS_REAL1"))
   })
   log.attempt("HERMITE_CUTOFF_DERIV_CONTINUOUS", () => {
-    sthm(@green.hermite_cutoff_deriv_continuous())
+    sthm(@green.thm("HERMITE_CUTOFF_DERIV_CONTINUOUS"))
   })
   log.attempt("HERMITE_CUTOFF_DIFFERENTIABLE", () => {
-    sthm(@green.hermite_cutoff_differentiable())
+    sthm(@green.thm("HERMITE_CUTOFF_DIFFERENTIABLE"))
   })
   log.attempt("HERMITE_CUTOFF_DIFFERENTIABLE_ON", () => {
-    sthm(@green.hermite_cutoff_differentiable_on())
+    sthm(@green.thm("HERMITE_CUTOFF_DIFFERENTIABLE_ON"))
   })
   log.attempt("HERMITE_CUTOFF_CONTINUOUS", () => {
-    sthm(@green.hermite_cutoff_continuous())
+    sthm(@green.thm("HERMITE_CUTOFF_CONTINUOUS"))
   })
   log.attempt("HERMITE_CUTOFF_CHI_HAS_DERIVATIVE", () => {
-    sthm(@green.hermite_cutoff_chi_has_derivative())
+    sthm(@green.thm("HERMITE_CUTOFF_CHI_HAS_DERIVATIVE"))
   })
-  log.attempt("HERMITE_CUTOFF_LE_0", () => sthm(@green.hermite_cutoff_le_0()))
-  log.attempt("HERMITE_CUTOFF_GE_1", () => sthm(@green.hermite_cutoff_ge_1()))
+  log.attempt("HERMITE_CUTOFF_LE_0", () => sthm(@green.thm("HERMITE_CUTOFF_LE_0")))
+  log.attempt("HERMITE_CUTOFF_GE_1", () => sthm(@green.thm("HERMITE_CUTOFF_GE_1")))
   log.attempt("HERMITE_CUTOFF_NONNEG", () => {
-    sthm(@green.hermite_cutoff_nonneg())
+    sthm(@green.thm("HERMITE_CUTOFF_NONNEG"))
   })
   log.attempt("HERMITE_CUTOFF_SHIFTED_HAS_DERIVATIVE", () => {
-    sthm(@green.hermite_cutoff_shifted_has_derivative())
+    sthm(@green.thm("HERMITE_CUTOFF_SHIFTED_HAS_DERIVATIVE"))
   })
   log.attempt("PHI_SHIFTED_CONTINUOUS_ON", () => {
-    sthm(@green.phi_shifted_continuous_on())
+    sthm(@green.thm("PHI_SHIFTED_CONTINUOUS_ON"))
   })
   log.attempt("HCD_SHIFTED_CONTINUOUS_ON", () => {
-    sthm(@green.hcd_shifted_continuous_on())
+    sthm(@green.thm("HCD_SHIFTED_CONTINUOUS_ON"))
   })
   log.attempt("HC_SHIFTED_CONTINUOUS_ON", () => {
-    sthm(@green.hc_shifted_continuous_on())
+    sthm(@green.thm("HC_SHIFTED_CONTINUOUS_ON"))
   })
   log.attempt("SMOOTH_EXTENSION_FROM_OPEN", () => {
-    sthm(@green.smooth_extension_from_open())
+    sthm(@green.thm("SMOOTH_EXTENSION_FROM_OPEN"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_CAUCHY_PATH_PRODUCT", () => {
-    sthm(@green.absolutely_integrable_cauchy_path_product())
+    sthm(@green.thm("ABSOLUTELY_INTEGRABLE_CAUCHY_PATH_PRODUCT"))
   })
   log.attempt("INTEGRABLE_WINDING_DBAR_PRODUCT", () => {
-    sthm(@green.integrable_winding_dbar_product())
+    sthm(@green.thm("INTEGRABLE_WINDING_DBAR_PRODUCT"))
   })
-  log.attempt("COMPLEX_GREEN_ALT", () => sthm(@green.complex_green_alt()))
-  log.attempt("COMPLEX_GREEN", () => sthm(@green.complex_green()))
-  log.attempt("COMPLEX_GREEN_INSIDE", () => sthm(@green.complex_green_inside()))
+  log.attempt("COMPLEX_GREEN_ALT", () => sthm(@green.thm("COMPLEX_GREEN_ALT")))
+  log.attempt("COMPLEX_GREEN", () => sthm(@green.thm("COMPLEX_GREEN")))
+  log.attempt("COMPLEX_GREEN_INSIDE", () => sthm(@green.thm("COMPLEX_GREEN_INSIDE")))
   log.attempt("HAS_PATH_INTEGRAL_CNJ", () => {
-    sthm(@green.has_path_integral_cnj())
+    sthm(@green.thm("HAS_PATH_INTEGRAL_CNJ"))
   })
-  log.attempt("COMPLEX_GREEN_CNJ", () => sthm(@green.complex_green_cnj()))
+  log.attempt("COMPLEX_GREEN_CNJ", () => sthm(@green.thm("COMPLEX_GREEN_CNJ")))
   log.attempt("HAS_PATH_INTEGRAL_I_CLOSED", () => {
-    sthm(@green.has_path_integral_i_closed())
+    sthm(@green.thm("HAS_PATH_INTEGRAL_I_CLOSED"))
   })
-  log.attempt("COMPLEX_GREEN_I", () => sthm(@green.complex_green_i()))
-  log.attempt("COMPLEX_GREEN_AREA", () => sthm(@green.complex_green_area()))
+  log.attempt("COMPLEX_GREEN_I", () => sthm(@green.thm("COMPLEX_GREEN_I")))
+  log.attempt("COMPLEX_GREEN_AREA", () => sthm(@green.thm("COMPLEX_GREEN_AREA")))
   log.attempt("COMPLEX_GREEN_AREA_ABS", () => {
-    sthm(@green.complex_green_area_abs())
+    sthm(@green.thm("COMPLEX_GREEN_AREA_ABS"))
   })
-  log.attempt("GREEN_THEOREM_CURL", () => sthm(@green.green_theorem_curl()))
-  log.attempt("GREEN_AREA", () => sthm(@green.green_area()))
-  log.attempt("GREEN_AREA_ALT", () => sthm(@green.green_area_alt()))
-  log.attempt("GREEN_AREA_ABS", () => sthm(@green.green_area_abs()))
-  log.attempt("GREEN_AREA_ABS_ALT", () => sthm(@green.green_area_abs_alt()))
+  log.attempt("GREEN_THEOREM_CURL", () => sthm(@green.thm("GREEN_THEOREM_CURL")))
+  log.attempt("GREEN_AREA", () => sthm(@green.thm("GREEN_AREA")))
+  log.attempt("GREEN_AREA_ALT", () => sthm(@green.thm("GREEN_AREA_ALT")))
+  log.attempt("GREEN_AREA_ABS", () => sthm(@green.thm("GREEN_AREA_ABS")))
+  log.attempt("GREEN_AREA_ABS_ALT", () => sthm(@green.thm("GREEN_AREA_ABS_ALT")))
   // END generated theorem list
   let tm = @term_syntax.parse_term
   log.attempt("types", () => {

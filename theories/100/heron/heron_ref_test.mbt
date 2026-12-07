@@ -28,7 +28,7 @@ test "100/heron matches 100/heron.ml" {
   log.show_theory_trace("100/heron")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("HERON", () => sthm(@heron.heron()))
+  log.attempt("HERON", () => sthm(@heron.thm("HERON")))
   // END generated theorem list
   let tm = @term_syntax.parse_term
   log.attempt("types", () => {

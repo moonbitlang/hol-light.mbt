@@ -22,7 +22,7 @@ test "Boyer_Moore/environment matches Boyer_Moore/environment.ml" {
   log.show_theory_trace("Boyer_Moore/environment")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("CONJ_IMP_IMP_IMP", () => sthm(@environment.conj_imp_imp_imp()))
+  log.attempt("CONJ_IMP_IMP_IMP", () => sthm(@environment.thm("CONJ_IMP_IMP_IMP")))
   // END generated theorem list
   log.attempt("types", () => {
     @kernel.types().map(p => p.0 + "/" + p.1.to_string()).to_array().join(" ")

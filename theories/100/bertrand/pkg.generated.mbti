@@ -8,183 +8,35 @@ import {
 }
 
 // Values
-pub fn aprimedivisor() -> @hol_light_kernel.Thm
-
 pub fn aprimedivisor_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn aprimedivisor_primepow() -> @hol_light_kernel.Thm
-
-pub fn aprimedivisor_v1() -> @hol_light_kernel.Thm
-
-pub fn bertrand() -> @hol_light_kernel.Thm
 
 pub fn bezout(@num.Num, @num.Num) -> (@num.Num, @num.Num) raise
 
-pub fn big_bertrand() -> @hol_light_kernel.Thm
-
-pub fn big_power_lemma() -> @hol_light_kernel.Thm
-
 pub fn double_cases_rule(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
-
-pub fn fact_expand_psi() -> @hol_light_kernel.Thm
-
-pub fn fact_psi_bound_2_3() -> @hol_light_kernel.Thm
-
-pub fn fact_psi_bound_even() -> @hol_light_kernel.Thm
-
-pub fn fact_psi_bound_odd() -> @hol_light_kernel.Thm
-
-pub fn floor_div_exists() -> @hol_light_kernel.Thm
-
-pub fn floor_div_interval() -> @hol_light_kernel.Thm
-
-pub fn floor_double_num() -> @hol_light_kernel.Thm
-
-pub fn floor_half_interval() -> @hol_light_kernel.Thm
-
-pub fn floor_num_exists() -> @hol_light_kernel.Thm
-
-pub fn floor_pos() -> @hol_light_kernel.Thm
-
-pub fn isqrt() -> @hol_light_kernel.Thm
-
-pub fn isqrt_0() -> @hol_light_kernel.Thm
-
-pub fn isqrt_suc() -> @hol_light_kernel.Thm
-
-pub fn isqrt_unique() -> @hol_light_kernel.Thm
-
-pub fn isqrt_works() -> @hol_light_kernel.Thm
-
-pub fn landau_trick() -> @hol_light_kernel.Thm
-
-pub fn ln_2_composition() -> @hol_light_kernel.Thm
-
-pub fn ln_fact() -> @hol_light_kernel.Thm
-
-pub fn ln_fact_bounds() -> @hol_light_kernel.Thm
-
-pub fn ln_fact_diff_bounds() -> @hol_light_kernel.Thm
 
 pub fn ln_n2_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
 pub fn ln_n_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn ln_primefact() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
-
-pub fn mangoldt() -> @hol_light_kernel.Thm
 
 pub fn mangoldt_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
 pub fn mangoldt_conv_v1(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn mangoldt_pos() -> @hol_light_kernel.Thm
-
-pub fn mangoldt_v1() -> @hol_light_kernel.Thm
-
 pub fn num_of_float(Double) -> @num.Num raise
-
-pub fn overpower_lemma() -> @hol_light_kernel.Thm
-
-pub fn pii() -> @hol_light_kernel.Thm
-
-pub fn pii_change() -> @hol_light_kernel.Thm
-
-pub fn pii_isqrt_induct() -> @hol_light_kernel.Thm
-
-pub fn pii_lbound() -> @hol_light_kernel.Thm
 
 pub fn pii_list(Int64) -> @list.List[@hol_light_kernel.Thm] raise
 
-pub fn pii_mono() -> @hol_light_kernel.Thm
-
-pub fn pii_pos() -> @hol_light_kernel.Thm
-
-pub fn pii_ubound_5() -> @hol_light_kernel.Thm
-
-pub fn pii_ubound_cases_50() -> @hol_light_kernel.Thm
-
-pub fn pii_v1() -> @hol_light_kernel.Thm
-
-pub fn prime_primepow() -> @hol_light_kernel.Thm
-
-pub fn primepow() -> @hol_light_kernel.Thm
-
-pub fn primepow_0() -> @hol_light_kernel.Thm
-
 pub fn primepow_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn primepow_ge_2() -> @hol_light_kernel.Thm
-
-pub fn primepow_odd_even() -> @hol_light_kernel.Thm
-
-pub fn primes_finite() -> @hol_light_kernel.Thm
-
-pub fn psi() -> @hol_light_kernel.Thm
-
-pub fn psi_bounds_induct() -> @hol_light_kernel.Thm
-
-pub fn psi_bounds_ln_fact() -> @hol_light_kernel.Thm
-
-pub fn psi_bounds_sustained() -> @hol_light_kernel.Thm
-
-pub fn psi_bounds_sustained_induct() -> @hol_light_kernel.Thm
-
-pub fn psi_double_lemma() -> @hol_light_kernel.Thm
-
-pub fn psi_expansion_cutoff() -> @hol_light_kernel.Thm
-
-pub fn psi_lbound_3_5() -> @hol_light_kernel.Thm
 
 pub fn psi_list(Int64) -> @list.List[@hol_light_kernel.Thm] raise
 
-pub fn psi_list_300() -> @list.List[@hol_light_kernel.Thm]
-
-pub fn psi_mono() -> @hol_light_kernel.Thm
-
-pub fn psi_pos() -> @hol_light_kernel.Thm
-
-pub fn psi_residues_compare() -> @hol_light_kernel.Thm
-
-pub fn psi_residues_compare_2() -> @hol_light_kernel.Thm
-
-pub fn psi_split() -> @hol_light_kernel.Thm
-
-pub fn psi_sqrt() -> @hol_light_kernel.Thm
-
-pub fn psi_theta() -> @hol_light_kernel.Thm
-
-pub fn psi_ubound_1024_log() -> @hol_light_kernel.Thm
-
-pub fn psi_ubound_128() -> @hol_light_kernel.Thm
-
-pub fn psi_ubound_128_log() -> @hol_light_kernel.Thm
-
-pub fn psi_ubound_30() -> @hol_light_kernel.Thm
-
-pub fn psi_ubound_3_2() -> @hol_light_kernel.Thm
-
-pub fn psi_ubound_log() -> @hol_light_kernel.Thm
-
-pub fn sum_expand_lemma() -> @hol_light_kernel.Thm
-
-pub fn sum_surject() -> @hol_light_kernel.Thm
-
-pub fn theta() -> @hol_light_kernel.Thm
-
-pub fn theta_double_lemma() -> @hol_light_kernel.Thm
-
-pub fn theta_lbound_1_2() -> @hol_light_kernel.Thm
-
-pub fn theta_le_psi() -> @hol_light_kernel.Thm
-
 pub fn theta_list(Int64) -> @list.List[@hol_light_kernel.Thm] raise
 
-pub fn theta_pos() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
-pub fn theta_ubound_3_2() -> @hol_light_kernel.Thm
+pub fn thm_list(String) -> @list.List[@hol_light_kernel.Thm]
 
 // Errors
 

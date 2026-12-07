@@ -4,22 +4,22 @@
 let thm_store : @theory.Store = @theory.store("Tutorial/Real_analysis")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// cheb
 fn step_1() -> Unit raise {
   thm_store.set("cheb", @define.define_(@term_syntax.parse_term("(∀ x : Real, (cheb : (Num, Real) -> Real)(0, x) == real_of_num(1)) && (∀ x : Real, cheb(1, x) == x) && (∀ n : Num, ∀ x : Real, cheb(n + 2, x) == real_of_num(2) * (x * cheb(n + 1, x)) - cheb(n, x))")))
 }
 
 ///|
-/// `cheb`
-pub fn cheb() -> @kernel.Thm {
-  thm_store.get("cheb")
-}
-
-///|
 /// CHEB_INDUCT
 fn step_2() -> Unit raise {
-  let t5 = @simp.asm_simp_tac(@list.List([@calc_num.arith()]))
-  let t4 = @simp.asm_simp_tac(@list.List([@arith.add1(), @equal.gsym(@arith.add_assoc())]))
+  let t5 = @simp.asm_simp_tac(@list.List([@calc_num.thm("ARITH")]))
+  let t4 = @simp.asm_simp_tac(@list.List([@arith.thm("ADD1"), @equal.gsym(@arith.thm("ADD_ASSOC"))]))
   let t3 = @tactics.subgoal_then(@term_syntax.parse_term("∀ n : Num, (P : (Num) -> Bool)(n) && P(n + 1)"), fn(x1 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     let th = x1
     @meson.meson_tac(@list.List([th]))
@@ -29,42 +29,24 @@ fn step_2() -> Unit raise {
 }
 
 ///|
-/// `CHEB_INDUCT`
-pub fn cheb_induct() -> @kernel.Thm {
-  thm_store.get("CHEB_INDUCT")
-}
-
-///|
 /// CHEB_COS
 fn step_3() -> Unit raise {
   let t12 = @tactics.conv_tac(@calc_rat.real_ring)
-  let t11 = @tactics.mp_tac(@bool.spec(@term_syntax.parse_term("(x : Real)"), @transc.sin_circle()))
-  let t10 = @simp.rewrite_tac(@list.List([@transc.cos_add(), @transc.cos_double(), @transc.sin_double()]))
-  let t9 = @simp.asm_rewrite_tac(@list.List([@equal.gsym(@realax.real_of_num_add()), @realax.real_mul_lid(), @real.real_add_rdistrib()]))
+  let t11 = @tactics.mp_tac(@bool.spec(@term_syntax.parse_term("(x : Real)"), @transc.thm("SIN_CIRCLE")))
+  let t10 = @simp.rewrite_tac(@list.List([@transc.thm("COS_ADD"), @transc.thm("COS_DOUBLE"), @transc.thm("SIN_DOUBLE")]))
+  let t9 = @simp.asm_rewrite_tac(@list.List([@equal.gsym(@realax.thm("REAL_OF_NUM_ADD")), @realax.thm("REAL_MUL_LID"), @real.thm("REAL_ADD_RDISTRIB")]))
   let t8 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t7 = @simp.rewrite_tac(@list.List([cheb(), @analysis.real_mul_lzero(), @realax.real_mul_lid(), @transc.cos_0()]))
-  let t13 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(cheb_induct()), t7), t8), t9), t10), t11), t12)
+  let t7 = @simp.rewrite_tac(@list.List([thm_store.get("cheb"), @analysis.thm("REAL_MUL_LZERO"), @realax.thm("REAL_MUL_LID"), @transc.thm("COS_0")]))
+  let t13 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(thm_store.get("CHEB_INDUCT")), t7), t8), t9), t10), t11), t12)
   thm_store.set("CHEB_COS", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ x : Real, cheb(n, cos(x)) == cos(real_of_num(n) * x)"), t13))
-}
-
-///|
-/// `CHEB_COS`
-pub fn cheb_cos() -> @kernel.Thm {
-  thm_store.get("CHEB_COS")
 }
 
 ///|
 /// CHEB_RIPPLE
 fn step_4() -> Unit raise {
-  let t14 = @meson.meson_tac(@list.List([cheb_cos(), @transc.acs_cos(), @transc.cos_bounds()]))
-  let t15 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@equal.gsym(@real.real_bounds_le())])), t14)
+  let t14 = @meson.meson_tac(@list.List([thm_store.get("CHEB_COS"), @transc.thm("ACS_COS"), @transc.thm("COS_BOUNDS")]))
+  let t15 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@equal.gsym(@real.thm("REAL_BOUNDS_LE"))])), t14)
   thm_store.set("CHEB_RIPPLE", @tactics.prove(@term_syntax.parse_term("∀ x : Real, abs(x) <= real_of_num(1) → abs(cheb((n : Num), x)) <= real_of_num(1)"), t15))
-}
-
-///|
-/// `CHEB_RIPPLE`
-pub fn cheb_ripple() -> @kernel.Thm {
-  thm_store.get("CHEB_RIPPLE")
 }
 
 ///|
@@ -93,7 +75,7 @@ pub fn num_add2_conv(x : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// CHEB_CONV
 fn step_6() -> Unit raise {
-  cheb_conv_c.set(match @bool.conjuncts_rule(cheb()) {
+  cheb_conv_c.set(match @bool.conjuncts_rule(thm_store.get("cheb")) {
     More(pth0, tail=More(pth1, tail=More(pth2, tail=Empty))) => {
       fn conv(x18 : @kernel.Term) -> @kernel.Thm raise {
         let tm = x18
@@ -138,49 +120,31 @@ fn step_8() -> Unit raise {
   let t34 = @tactics.conv_tac(@calc_rat.real_ring)
   let t30 = @int.arith_rule(@term_syntax.parse_term("(n : Num) + 3 == n + 1 + 2"))
   let t31 = @int.arith_rule(@term_syntax.parse_term("(n : Num) + 4 == n + 2 + 2"))
-  let t32 = @simp.rewrite_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("(n : Num) + 5 == n + 3 + 2")), t31, t30, cheb()]))
-  let t33 = @tactics.repeat_tac(@tactics.changed_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@equal.gsym(@arith.add_assoc()), @arith.left_add_distrib(), @calc_num.arith()])), t32)))
+  let t32 = @simp.rewrite_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("(n : Num) + 5 == n + 3 + 2")), t31, t30, thm_store.get("cheb")]))
+  let t33 = @tactics.repeat_tac(@tactics.changed_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@equal.gsym(@arith.thm("ADD_ASSOC")), @arith.thm("LEFT_ADD_DISTRIB"), @calc_num.thm("ARITH")])), t32)))
   let t28 = cheb_conv(@term_syntax.parse_term("cheb(3, (x : Real))"))
-  let t29 = @simp.rewrite_tac(@list.List([@calc_num.arith(), cheb(), cheb_conv(@term_syntax.parse_term("cheb(2, (x : Real))")), t28]))
-  let t27 = @tactics.match_mp_tac(cheb_induct())
-  let t35 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.once_rewrite_tac(@list.List([@theorems.swap_forall_thm()])), @tactics.gen_tac), t27), t29), t33), t34)
+  let t29 = @simp.rewrite_tac(@list.List([@calc_num.thm("ARITH"), thm_store.get("cheb"), cheb_conv(@term_syntax.parse_term("cheb(2, (x : Real))")), t28]))
+  let t27 = @tactics.match_mp_tac(thm_store.get("CHEB_INDUCT"))
+  let t35 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.once_rewrite_tac(@list.List([@theorems.thm("SWAP_FORALL_THM")])), @tactics.gen_tac), t27), t29), t33), t34)
   thm_store.set("CHEB_2N1", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ x : Real, (x - real_of_num(1)) * (cheb(2 * n + 1, x) - real_of_num(1)) == pow(cheb(n + 1, x) - cheb(n, x), 2) && real_of_num(2) * ((pow(x, 2) - real_of_num(1)) * (cheb(2 * n + 2, x) - real_of_num(1))) == pow(cheb(n + 2, x) - cheb(n, x), 2)"), t35))
-}
-
-///|
-/// `CHEB_2N1`
-pub fn cheb_2n1() -> @kernel.Thm {
-  thm_store.get("CHEB_2N1")
 }
 
 ///|
 /// IVT_LEMMA1
 fn step_9() -> Unit raise {
-  let t36 = @meson.asm_meson_tac(@list.List([@analysis.ivt(), @analysis.ivt2(), @analysis.real_le_total()]))
+  let t36 = @meson.asm_meson_tac(@list.List([@analysis.thm("IVT"), @analysis.thm("IVT2"), @analysis.thm("REAL_LE_TOTAL")]))
   thm_store.set("IVT_LEMMA1", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, (∀ x : Real, contl(f, x)) → (∀ x : Real, ∀ y : Real, f(x) <= real_of_num(0) && real_of_num(0) <= f(y) → (∃ x : Real, f(x) == real_of_num(0)))"), t36))
-}
-
-///|
-/// `IVT_LEMMA1`
-pub fn ivt_lemma1() -> @kernel.Thm {
-  thm_store.get("IVT_LEMMA1")
 }
 
 ///|
 /// IVT_LEMMA2
 fn step_10() -> Unit raise {
   let t40 = @meson.asm_meson_tac(@list.List([]))
-  let t39 = @simp.simp_tac(@list.List([@analysis.real_le_sub_ladd(), @analysis.real_le_sub_radd(), @analysis.real_sub_0(), @realax.real_add_lid()]))
-  let t38 = @simp.asm_simp_tac(@list.List([@analysis.cont_sub(), @analysis.cont_x()]))
-  let t37 = @tactics.mp_tac(@bool.spec(@term_syntax.parse_term("(x : Real) => (f : (Real) -> Real)(x) - x"), ivt_lemma1()))
+  let t39 = @simp.simp_tac(@list.List([@analysis.thm("REAL_LE_SUB_LADD"), @analysis.thm("REAL_LE_SUB_RADD"), @analysis.thm("REAL_SUB_0"), @realax.thm("REAL_ADD_LID")]))
+  let t38 = @simp.asm_simp_tac(@list.List([@analysis.thm("CONT_SUB"), @analysis.thm("CONT_X")]))
+  let t37 = @tactics.mp_tac(@bool.spec(@term_syntax.parse_term("(x : Real) => (f : (Real) -> Real)(x) - x"), thm_store.get("IVT_LEMMA1")))
   let t41 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t37), t38), t39), t40)
   thm_store.set("IVT_LEMMA2", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, (∀ x : Real, contl(f, x)) && (∃ x : Real, f(x) <= x) && (∃ y : Real, y <= f(y)) → (∃ x : Real, f(x) == x)"), t41))
-}
-
-///|
-/// `IVT_LEMMA2`
-pub fn ivt_lemma2() -> @kernel.Thm {
-  thm_store.get("IVT_LEMMA2")
 }
 
 ///|
@@ -202,15 +166,9 @@ fn step_11() -> Unit raise {
   })
   let t44 = @tactics.match_mp_tac(@meson.meson(@list.List([]), @term_syntax.parse_term("(P : (Real) -> Bool)((x : Real)) || P((f : (Real) -> Real)(x)) || P(f(f(x))) → (∃ x : Real, P(x))")))
   let t43 = @simp.asm_rewrite_tac(@list.List([]))
-  let t42 = @tactics.match_mp_tac(ivt_lemma2())
+  let t42 = @tactics.match_mp_tac(thm_store.get("IVT_LEMMA2"))
   let t54 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t42), t43), @tactics.conj_tac), t44), t53), @calc_rat.real_arith_tac)
   thm_store.set("SARKOVSKII_TRIVIAL", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, (∀ x : Real, contl(f, x)) && (∃ x : Real, f(f(f(x))) == x) → (∃ x : Real, f(x) == x)"), t54))
-}
-
-///|
-/// `SARKOVSKII_TRIVIAL`
-pub fn sarkovskii_trivial() -> @kernel.Thm {
-  thm_store.get("SARKOVSKII_TRIVIAL")
 }
 
 ///|

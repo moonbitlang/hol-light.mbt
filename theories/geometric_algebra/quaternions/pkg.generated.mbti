@@ -6,21 +6,11 @@ import {
 }
 
 // Values
-pub fn cnj_quat() -> @hol_light_kernel.Thm
-
-pub fn complex_product_ga010() -> @hol_light_kernel.Thm
-
-pub fn dimindex_ga010() -> @hol_light_kernel.Thm
-
-pub fn dimindex_ga020() -> @hol_light_kernel.Thm
-
-pub fn geomalg_300_quat() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
 pub fn load_alone() -> Unit
 
-pub fn quat_product_ga020() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

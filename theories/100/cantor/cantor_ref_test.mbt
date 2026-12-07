@@ -22,17 +22,17 @@ test "100/cantor matches 100/cantor.ml" {
   log.show_theory_trace("100/cantor")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("CANTOR_THM_INJ", () => sthm(@cantor.cantor_thm_inj()))
-  log.attempt("CANTOR_THM_SURJ", () => sthm(@cantor.cantor_thm_surj()))
-  log.attempt("CANTOR_THM_INJ'", () => sthm(@cantor.cantor_thm_inj_p()))
-  log.attempt("CANTOR_LAWVERE", () => sthm(@cantor.cantor_lawvere()))
-  log.attempt("CANTOR", () => sthm(@cantor.cantor()))
-  log.attempt("CANTOR_TAYLOR", () => sthm(@cantor.cantor_taylor()))
-  log.attempt("SURJECTIVE_COMPOSE", () => sthm(@cantor.surjective_compose()))
+  log.attempt("CANTOR_THM_INJ", () => sthm(@cantor.thm("CANTOR_THM_INJ")))
+  log.attempt("CANTOR_THM_SURJ", () => sthm(@cantor.thm("CANTOR_THM_SURJ")))
+  log.attempt("CANTOR_THM_INJ'", () => sthm(@cantor.thm("CANTOR_THM_INJ'")))
+  log.attempt("CANTOR_LAWVERE", () => sthm(@cantor.thm("CANTOR_LAWVERE")))
+  log.attempt("CANTOR", () => sthm(@cantor.thm("CANTOR")))
+  log.attempt("CANTOR_TAYLOR", () => sthm(@cantor.thm("CANTOR_TAYLOR")))
+  log.attempt("SURJECTIVE_COMPOSE", () => sthm(@cantor.thm("SURJECTIVE_COMPOSE")))
   log.attempt("INJECTIVE_SURJECTIVE_PREIMAGE", () => {
-    sthm(@cantor.injective_surjective_preimage())
+    sthm(@cantor.thm("INJECTIVE_SURJECTIVE_PREIMAGE"))
   })
-  log.attempt("CANTOR_JOHNSTONE", () => sthm(@cantor.cantor_johnstone()))
+  log.attempt("CANTOR_JOHNSTONE", () => sthm(@cantor.thm("CANTOR_JOHNSTONE")))
   // END generated theorem list
   let tm = @term_syntax.parse_term
   log.attempt("types", () => {

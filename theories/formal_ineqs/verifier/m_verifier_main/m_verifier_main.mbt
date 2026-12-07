@@ -887,11 +887,11 @@ pub fn mk_float_domain(x237 : Int64, x238 : (@kernel.Term, @kernel.Term)) -> ((@
   }
   let xx_ints = get_intervals(xx_list)
   let zz_ints = get_intervals(zz_list)
-  let t241 = @simp.once_rewrite_rule(@list.List([@interval_arith.interval_arith()]))
+  let t241 = @simp.once_rewrite_rule(@list.List([@interval_arith.thm("interval_arith")]))
   let xx_ineqs = @lib.map(fn(x242 : @kernel.Thm) -> @kernel.Thm raise {
     @bool.conjunct1(t241(x242))
   }, xx_ints)
-  let t243 = @simp.once_rewrite_rule(@list.List([@interval_arith.interval_arith()]))
+  let t243 = @simp.once_rewrite_rule(@list.List([@interval_arith.thm("interval_arith")]))
   let zz_ineqs = @lib.map(fn(x244 : @kernel.Thm) -> @kernel.Thm raise {
     @bool.conjunct2(t243(x244))
   }, zz_ints)
@@ -935,9 +935,9 @@ fn step_5() -> Unit raise {
     fn(x263 : @kernel.Term) -> @kernel.Thm raise {
       let tm = x263
       let t264 = @equal.depth_conv(@pair.let_conv)
-      let th0 = @equal.thenc(@simp.rewrite_conv((@list.List([@realax.real_gt(), @realax.real_ge(), @realax.real_div()])).concat(thms)), t264)(tm)
+      let th0 = @equal.thenc(@simp.rewrite_conv((@list.List([@realax.thm("real_gt"), @realax.thm("real_ge"), @realax.thm("real_div")])).concat(thms)), t264)(tm)
       let rhs = @kernel.rand(@kernel.concl(th0))
-      let t266 = @simp.pure_rewrite_conv(@list.List([@calc_int.real_neg_0(), @real.real_sub_rzero(), @real.real_sub_lzero()]))
+      let t266 = @simp.pure_rewrite_conv(@list.List([@calc_int.thm("REAL_NEG_0"), @real.thm("REAL_SUB_RZERO"), @real.thm("REAL_SUB_LZERO")]))
       let t265 = @simp.once_rewrite_conv(@list.List([lemma_lt]))
       let th1 = @equal.thenc(@equal.thenc(@simp.once_rewrite_conv(@list.List([lemma_le])), t265), t266)(rhs)
       let th2 = @kernel.trans(th0, th1)
@@ -966,7 +966,7 @@ fn step_5() -> Unit raise {
         }, x278, x279), q_lt_tms)
         let p_tm = @term_syntax.parse_term("(P : Bool)")
         let t280 = @bool.mk_imp(qs_lt, p_tm)
-        let q_th = @meson.meson(@list.List([@realarith.real_lt_imp_le()]), @bool.mk_imp(@basics.mk_eq(p_tm, qs_le), t280))
+        let q_th = @meson.meson(@list.List([@realarith.thm("REAL_LT_IMP_LE")]), @bool.mk_imp(@basics.mk_eq(p_tm, qs_le), t280))
         @drule.match_mp(q_th)(th2)
       } else {
         @drule.match_mp(lemma_imp)(th2)
@@ -1115,7 +1115,7 @@ pub fn dest_ineq(x312 : @kernel.Term) -> ((@kernel.Term, @list.List[String], (@k
   if @list.List::is_empty(@kernel.frees(ineq_tm)) {
     (ineq_tm, @list.List([]), (@misc_vars.real_empty_list(), @misc_vars.real_empty_list()))
   } else {
-    let t315 = @simp.pure_rewrite_conv(@list.List([@theorems.imp_imp(), @equal.gsym(@theorems.conj_assoc())]))
+    let t315 = @simp.pure_rewrite_conv(@list.List([@theorems.thm("IMP_IMP"), @equal.gsym(@theorems.thm("CONJ_ASSOC"))]))
     let tm0 = (fn(x314 : @kernel.Thm) -> @kernel.Term raise {
       @kernel.rand((fn(x313 : @kernel.Thm) -> @kernel.Term {
         @kernel.concl(x313)
@@ -1203,7 +1203,7 @@ pub fn normalize_result(x326 : Bool, x327 : @kernel.Term, x328 : @kernel.Thm, x3
   let imp_th1 = x328
   let domain_sub_th = x329
   let pass_thm = x330
-  let th0 = @simp.rewrite_rule(@list.List([@m_verifier.m_cell_pass()]))(pass_thm)
+  let th0 = @simp.rewrite_rule(@list.List([@m_verifier.thm("m_cell_pass")]))(pass_thm)
   let n = (fn(x333 : @kernel.Term) -> Int64 raise {
     (fn(x332 : (@kernel.Term, @kernel.Term)) -> Int64 raise {
       @m_taylor.get_dim((fn(x331 : (@kernel.Term, @kernel.Term)) -> @kernel.Term {
@@ -1217,13 +1217,13 @@ pub fn normalize_result(x326 : Bool, x327 : @kernel.Term, x328 : @kernel.Thm, x3
   let comp_thms = @lib.end_itlist(@bool.conj, @list.from_iter((@lib.array_get(@m_taylor.comp_thms_array(), @lib.int64_to_int(n))).iter()))
   let th2 = @bool.undisch_all(@simp.rewrite_rule(@list.List([comp_thms]))(th1))
   let th3 = @bool.mp(imp_th1, th2)
-  let t337 = @simp.rewrite_rule(@list.List([@sets.subset()]))
+  let t337 = @simp.rewrite_rule(@list.List([@sets.thm("SUBSET")]))
   let dom_th = (fn(x336 : @kernel.Thm) -> @kernel.Thm raise {
     @bool.undisch_all(((x335 : @kernel.Thm) => @bool.spec(v1, x335))(x336))
   })(t337(domain_sub_th))
   let th4 = @bool.disch_all(((x338 : @kernel.Thm) => @misc_functions.my_prove_hyp(dom_th, x338))(th3))
   let t339 = @m_taylor.gen_in_interval(n)
-  let th5 = @simp.rewrite_rule(@list.List([@vectors.in_interval(), @lib.array_get(@m_taylor.dimindex_array(), @lib.int64_to_int(n)), t339, comp_thms]))(th4)
+  let th5 = @simp.rewrite_rule(@list.List([@vectors.thm("IN_INTERVAL"), @lib.array_get(@m_taylor.dimindex_array(), @lib.int64_to_int(n)), t339, comp_thms]))(th4)
   if norm_flag {
     @bool.gen_all(th5)
   } else {
@@ -1394,9 +1394,9 @@ pub fn normalize_disj_result(x361 : Bool, x362 : @list.List[@kernel.Term], x363 
   let pass_thm = x366
   let (fs, dom) = @m_verifier.dest_m_cell_pass(@kernel.concl(pass_thm))
   let fs2 = @lists.mk_list(fun_tms, @kernel.type_of(@lib.hd(fun_tms)))
-  let append_th0 = @drule.match_mp(@bool.ispecl(@list.List([fs, fs2, dom]), @m_verifier.m_cell_list_pass_append()))(pass_thm)
-  let append_th1 = @simp.rewrite_rule(@list.List([@lists.append()]))(append_th0)
-  let th0 = @simp.rewrite_rule(@list.List([@m_verifier.m_cell_list_pass(), @lists.itlist()]))(append_th1)
+  let append_th0 = @drule.match_mp(@bool.ispecl(@list.List([fs, fs2, dom]), @m_verifier.thm("M_CELL_LIST_PASS_APPEND")))(pass_thm)
+  let append_th1 = @simp.rewrite_rule(@list.List([@lists.thm("APPEND")]))(append_th0)
+  let th0 = @simp.rewrite_rule(@list.List([@m_verifier.thm("m_cell_list_pass"), @lists.thm("ITLIST")]))(append_th1)
   let n = (fn(x369 : @kernel.Term) -> Int64 raise {
     (fn(x368 : (@kernel.Term, @kernel.Term)) -> Int64 raise {
       @m_taylor.get_dim((fn(x367 : (@kernel.Term, @kernel.Term)) -> @kernel.Term {
@@ -1418,13 +1418,13 @@ pub fn normalize_disj_result(x361 : Bool, x362 : @list.List[@kernel.Term], x363 
   let imp_th = @calc_rat.real_arith(@bool.mk_imp(r_tm0, r_tm1))
   let th3 = @bool.mp(imp_th, @bool.undisch_all(th2))
   let th4 = @bool.mp(imp_th1, th3)
-  let t375 = @simp.rewrite_rule(@list.List([@sets.subset()]))
+  let t375 = @simp.rewrite_rule(@list.List([@sets.thm("SUBSET")]))
   let dom_th = (fn(x374 : @kernel.Thm) -> @kernel.Thm raise {
     @bool.undisch_all(((x373 : @kernel.Thm) => @bool.spec(v1, x373))(x374))
   })(t375(domain_sub_th))
   let th5 = @bool.disch_all(((x376 : @kernel.Thm) => @misc_functions.my_prove_hyp(dom_th, x376))(th4))
   let t377 = @m_taylor.gen_in_interval(n)
-  let th6 = @simp.rewrite_rule(@list.List([@vectors.in_interval(), @lib.array_get(@m_taylor.dimindex_array(), @lib.int64_to_int(n)), t377, comp_thms]))(th5)
+  let th6 = @simp.rewrite_rule(@list.List([@vectors.thm("IN_INTERVAL"), @lib.array_get(@m_taylor.dimindex_array(), @lib.int64_to_int(n)), t377, comp_thms]))(th5)
   if norm_flag {
     @bool.gen_all(th6)
   } else {
@@ -1608,7 +1608,7 @@ fn step_8() -> Unit {
   verify_ineq_c.set(fn(x405 : VerificationParameters) -> ((Int64) -> ((@kernel.Term) -> (@kernel.Thm, VerificationStats) raise) raise) {
     fn(x406 : Int64) -> ((@kernel.Term) -> (@kernel.Thm, VerificationStats) raise) {
       fn(x407 : @kernel.Term) -> (@kernel.Thm, VerificationStats) raise {
-        ((x402 : VerificationParameters, x403 : Int64, x404 : @kernel.Term) => verify_ineq_and_rewrite(@list.List([@real.real_pow_1(), @realax.real_pow()]), x402, x403, x404))(x405, x406, x407)
+        ((x402 : VerificationParameters, x403 : Int64, x404 : @kernel.Term) => verify_ineq_and_rewrite(@list.List([@real.thm("REAL_POW_1"), @realax.thm("real_pow")]), x402, x403, x404))(x405, x406, x407)
       }
     }
   })

@@ -4,6 +4,12 @@
 let thm_store : @theory.Store = @theory.store("Boyer_Moore/environment")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// my_gen_terms
 fn step_1() -> Unit {
   my_gen_terms_c.set(Ref::{ val: @list.List([]) })
@@ -231,17 +237,11 @@ fn step_6() -> Unit raise {
 }
 
 ///|
-/// `CONJ_IMP_IMP_IMP`
-pub fn conj_imp_imp_imp() -> @kernel.Thm {
-  thm_store.get("CONJ_IMP_IMP_IMP")
-}
-
-///|
 /// `CONJ_UNDISCH`
 pub fn conj_undisch(x29 : @kernel.Thm) -> @kernel.Thm raise {
   let th = x29
   try {
-    let th_p = @equal.conv_rule(@simp.rewr_conv(conj_imp_imp_imp()), th)
+    let th_p = @equal.conv_rule(@simp.rewr_conv(thm_store.get("CONJ_IMP_IMP_IMP")), th)
     let th_p_p = @bool.undisch(th_p)
     conj_undisch(th_p_p)
   } catch {

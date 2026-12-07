@@ -23,88 +23,88 @@ test "Library/multiplicative matches Library/multiplicative.ml" {
   log.show_theory_trace("Library/multiplicative")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("multiplicative", () => sthm(@multiplicative.multiplicative()))
-  log.attempt("MULTIPLICATIVE_1", () => sthm(@multiplicative.multiplicative_1()))
-  log.attempt("MULTIPLICATIVE", () => sthm(@multiplicative.multiplicative_v1()))
+  log.attempt("multiplicative", () => sthm(@multiplicative.thm("multiplicative")))
+  log.attempt("MULTIPLICATIVE_1", () => sthm(@multiplicative.thm("MULTIPLICATIVE_1")))
+  log.attempt("MULTIPLICATIVE", () => sthm(@multiplicative.thm("MULTIPLICATIVE")))
   log.attempt("MULTIPLICATIVE_IGNOREZERO", () => {
-    sthm(@multiplicative.multiplicative_ignorezero())
+    sthm(@multiplicative.thm("MULTIPLICATIVE_IGNOREZERO"))
   })
   log.attempt("MULTIPLICATIVE_EXPAND", () => {
-    sthm(@multiplicative.multiplicative_expand())
+    sthm(@multiplicative.thm("MULTIPLICATIVE_EXPAND"))
   })
   log.attempt("MULTIPLICATIVE_CONVOLUTION", () => {
-    sthm(@multiplicative.multiplicative_convolution())
+    sthm(@multiplicative.thm("MULTIPLICATIVE_CONVOLUTION"))
   })
   log.attempt("MULTIPLICATIVE_CONST", () => {
-    sthm(@multiplicative.multiplicative_const())
+    sthm(@multiplicative.thm("MULTIPLICATIVE_CONST"))
   })
   log.attempt("MULTIPLICATIVE_DELTA", () => {
-    sthm(@multiplicative.multiplicative_delta())
+    sthm(@multiplicative.thm("MULTIPLICATIVE_DELTA"))
   })
   log.attempt("MULTIPLICATIVE_DIVISORSUM", () => {
-    sthm(@multiplicative.multiplicative_divisorsum())
+    sthm(@multiplicative.thm("MULTIPLICATIVE_DIVISORSUM"))
   })
   log.attempt("MULTIPLICATIVE_ID", () => {
-    sthm(@multiplicative.multiplicative_id())
+    sthm(@multiplicative.thm("MULTIPLICATIVE_ID"))
   })
   log.attempt("MULTIPLICATIVE_POWERSUM", () => {
-    sthm(@multiplicative.multiplicative_powersum())
+    sthm(@multiplicative.thm("MULTIPLICATIVE_POWERSUM"))
   })
-  log.attempt("sigma", () => sthm(@multiplicative.sigma()))
-  log.attempt("tau", () => sthm(@multiplicative.tau()))
+  log.attempt("sigma", () => sthm(@multiplicative.thm("sigma")))
+  log.attempt("tau", () => sthm(@multiplicative.thm("tau")))
   log.attempt("MULTIPLICATIVE_SIGMA", () => {
-    sthm(@multiplicative.multiplicative_sigma())
+    sthm(@multiplicative.thm("MULTIPLICATIVE_SIGMA"))
   })
   log.attempt("MULTIPLICATIVE_TAU", () => {
-    sthm(@multiplicative.multiplicative_tau())
+    sthm(@multiplicative.thm("MULTIPLICATIVE_TAU"))
   })
   log.attempt("MULTIPLICATIVE_PHI", () => {
-    sthm(@multiplicative.multiplicative_phi())
+    sthm(@multiplicative.thm("MULTIPLICATIVE_PHI"))
   })
   log.attempt("MULTIPLICATIVE_GCD", () => {
-    sthm(@multiplicative.multiplicative_gcd())
+    sthm(@multiplicative.thm("MULTIPLICATIVE_GCD"))
   })
-  log.attempt("PHI_EXPAND", () => sthm(@multiplicative.phi_expand()))
+  log.attempt("PHI_EXPAND", () => sthm(@multiplicative.thm("PHI_EXPAND")))
   log.attempt("MULTIPLICATIVE_UNIQUE", () => {
-    sthm(@multiplicative.multiplicative_unique())
+    sthm(@multiplicative.thm("MULTIPLICATIVE_UNIQUE"))
   })
-  log.attempt("PHI_DIVISORSUM", () => sthm(@multiplicative.phi_divisorsum()))
+  log.attempt("PHI_DIVISORSUM", () => sthm(@multiplicative.thm("PHI_DIVISORSUM")))
   log.attempt("real_multiplicative", () => {
-    sthm(@multiplicative.real_multiplicative())
+    sthm(@multiplicative.thm("real_multiplicative"))
   })
   log.attempt("REAL_MULTIPLICATIVE", () => {
-    sthm(@multiplicative.real_multiplicative_v1())
+    sthm(@multiplicative.thm("REAL_MULTIPLICATIVE"))
   })
   log.attempt("REAL_MULTIPLICATIVE_CONST", () => {
-    sthm(@multiplicative.real_multiplicative_const())
+    sthm(@multiplicative.thm("REAL_MULTIPLICATIVE_CONST"))
   })
   log.attempt("REAL_MULTIPLICATIVE_DELTA", () => {
-    sthm(@multiplicative.real_multiplicative_delta())
+    sthm(@multiplicative.thm("REAL_MULTIPLICATIVE_DELTA"))
   })
   log.attempt("REAL_MULTIPLICATIVE_IGNOREZERO", () => {
-    sthm(@multiplicative.real_multiplicative_ignorezero())
+    sthm(@multiplicative.thm("REAL_MULTIPLICATIVE_IGNOREZERO"))
   })
   log.attempt("REAL_MULTIPLICATIVE_CONVOLUTION", () => {
-    sthm(@multiplicative.real_multiplicative_convolution())
+    sthm(@multiplicative.thm("REAL_MULTIPLICATIVE_CONVOLUTION"))
   })
   log.attempt("REAL_MULTIPLICATIVE_DIVISORSUM", () => {
-    sthm(@multiplicative.real_multiplicative_divisorsum())
+    sthm(@multiplicative.thm("REAL_MULTIPLICATIVE_DIVISORSUM"))
   })
-  log.attempt("mobius", () => sthm(@multiplicative.mobius()))
-  log.attempt("MOBIUS_ALT", () => sthm(@multiplicative.mobius_alt()))
-  log.attempt("MOBIUS_0", () => sthm(@multiplicative.mobius_0()))
-  log.attempt("MOBIUS_1", () => sthm(@multiplicative.mobius_1()))
-  log.attempt("REAL_ABS_MOBIUS", () => sthm(@multiplicative.real_abs_mobius()))
-  log.attempt("MOBIUS_MULT", () => sthm(@multiplicative.mobius_mult()))
+  log.attempt("mobius", () => sthm(@multiplicative.thm("mobius")))
+  log.attempt("MOBIUS_ALT", () => sthm(@multiplicative.thm("MOBIUS_ALT")))
+  log.attempt("MOBIUS_0", () => sthm(@multiplicative.thm("MOBIUS_0")))
+  log.attempt("MOBIUS_1", () => sthm(@multiplicative.thm("MOBIUS_1")))
+  log.attempt("REAL_ABS_MOBIUS", () => sthm(@multiplicative.thm("REAL_ABS_MOBIUS")))
+  log.attempt("MOBIUS_MULT", () => sthm(@multiplicative.thm("MOBIUS_MULT")))
   log.attempt("REAL_MULTIPLICATIVE_MOBIUS", () => {
-    sthm(@multiplicative.real_multiplicative_mobius())
+    sthm(@multiplicative.thm("REAL_MULTIPLICATIVE_MOBIUS"))
   })
-  log.attempt("MOBIUS_PRIME", () => sthm(@multiplicative.mobius_prime()))
-  log.attempt("MOBIUS_PRIMEPOW", () => sthm(@multiplicative.mobius_primepow()))
+  log.attempt("MOBIUS_PRIME", () => sthm(@multiplicative.thm("MOBIUS_PRIME")))
+  log.attempt("MOBIUS_PRIMEPOW", () => sthm(@multiplicative.thm("MOBIUS_PRIMEPOW")))
   log.attempt("DIVISORSUM_MOBIUS", () => {
-    sthm(@multiplicative.divisorsum_mobius())
+    sthm(@multiplicative.thm("DIVISORSUM_MOBIUS"))
   })
-  log.attempt("MOBIUS_INVERSION", () => sthm(@multiplicative.mobius_inversion()))
+  log.attempt("MOBIUS_INVERSION", () => sthm(@multiplicative.thm("MOBIUS_INVERSION")))
   // END generated theorem list
   let tm = @term_syntax.parse_term
   log.attempt("types", () => {

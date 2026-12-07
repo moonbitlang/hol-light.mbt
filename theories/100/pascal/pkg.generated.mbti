@@ -7,141 +7,15 @@ import {
 }
 
 // Values
-pub fn affine_conic() -> @hol_light_kernel.Thm
-
-pub fn affine_projective_conic() -> @hol_light_kernel.Thm
-
-pub fn axiom_1() -> @hol_light_kernel.Thm
-
-pub fn axiom_2() -> @hol_light_kernel.Thm
-
-pub fn axiom_3() -> @hol_light_kernel.Thm
-
-pub fn axiom_4() -> @hol_light_kernel.Thm
-
-pub fn bracket() -> @hol_light_kernel.Thm
-
-pub fn collinear() -> @hol_light_kernel.Thm
-
-pub fn collinear_bracket() -> @hol_light_kernel.Thm
-
-pub fn collinear_not_cocircular() -> @hol_light_kernel.Thm
-
-pub fn collinear_pair() -> @hol_light_kernel.Thm
-
-pub fn collinear_projectivize() -> @hol_light_kernel.Thm
-
-pub fn collinear_singleton() -> @hol_light_kernel.Thm
-
-pub fn collinear_triple() -> @hol_light_kernel.Thm
-
-pub fn direction_axiom_1() -> @hol_light_kernel.Thm
-
-pub fn direction_axiom_2() -> @hol_light_kernel.Thm
-
-pub fn direction_axiom_3() -> @hol_light_kernel.Thm
-
-pub fn direction_axiom_4() -> @hol_light_kernel.Thm
-
-pub fn direction_axiom_4_weak() -> @hol_light_kernel.Thm
-
-pub fn direction_clauses() -> @hol_light_kernel.Thm
-
-pub fn direction_tybij() -> @hol_light_kernel.Thm
-
-pub fn eq_homol() -> @hol_light_kernel.Thm
-
-pub fn eq_homop() -> @hol_light_kernel.Thm
-
-pub fn homogeneous_conic() -> @hol_light_kernel.Thm
-
-pub fn homogeneous_conic_bracket() -> @hol_light_kernel.Thm
-
-pub fn homogenize() -> @hol_light_kernel.Thm
-
-pub fn homogenize_nonzero() -> @hol_light_kernel.Thm
-
-pub fn homol() -> @hol_light_kernel.Thm
-
-pub fn homop() -> @hol_light_kernel.Thm
-
-pub fn homop_def() -> @hol_light_kernel.Thm
-
-pub fn line_axiom_1() -> @hol_light_kernel.Thm
-
-pub fn line_axiom_2() -> @hol_light_kernel.Thm
-
-pub fn line_axiom_3() -> @hol_light_kernel.Thm
-
-pub fn line_axiom_4() -> @hol_light_kernel.Thm
-
 pub fn line_lift_thm(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
 pub fn line_tybij() -> (@hol_light_kernel.Thm, @hol_light_kernel.Thm)
 
 pub fn load() -> Unit
 
-pub fn normal_exists() -> @hol_light_kernel.Thm
-
-pub fn on() -> @hol_light_kernel.Thm
-
-pub fn on_homol() -> @hol_light_kernel.Thm
-
-pub fn orthogonal_combine() -> @hol_light_kernel.Thm
-
-pub fn parallel() -> @hol_light_kernel.Thm
-
-pub fn parallel_projl_homol() -> @hol_light_kernel.Thm
-
-pub fn parallel_projp_homop() -> @hol_light_kernel.Thm
-
-pub fn parallel_projp_homop_explicit() -> @hol_light_kernel.Thm
-
-pub fn pardir() -> @hol_light_kernel.Thm
-
-pub fn pardir_equiv() -> @hol_light_kernel.Thm
-
-pub fn pardir_refl() -> @hol_light_kernel.Thm
-
-pub fn pardir_sym() -> @hol_light_kernel.Thm
-
-pub fn pardir_trans() -> @hol_light_kernel.Thm
-
-pub fn pascal() -> @hol_light_kernel.Thm
-
-pub fn pascal_affine() -> @hol_light_kernel.Thm
-
-pub fn pascal_affine_circle() -> @hol_light_kernel.Thm
-
-pub fn pascal_direct() -> @hol_light_kernel.Thm
-
-pub fn perpdir() -> @hol_light_kernel.Thm
-
-pub fn perpdir_welldef() -> @hol_light_kernel.Thm
-
-pub fn perpl() -> @hol_light_kernel.Thm
-
-pub fn perpl_th() -> @hol_light_kernel.Thm
-
-pub fn point_clauses() -> @hol_light_kernel.Thm
-
 pub fn point_tac(@hol_light_kernel.Thm) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
 
-pub fn point_tybij() -> @hol_light_kernel.Thm
-
-pub fn projective_conic() -> @hol_light_kernel.Thm
-
-pub fn projective_conic_bracket() -> @hol_light_kernel.Thm
-
-pub fn projectivize() -> @hol_light_kernel.Thm
-
-pub fn projl() -> @hol_light_kernel.Thm
-
-pub fn projl_total() -> @hol_light_kernel.Thm
-
-pub fn projp() -> @hol_light_kernel.Thm
-
-pub fn projp_total() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

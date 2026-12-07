@@ -71,7 +71,7 @@ test "canon matches canon.ml" {
   )
   log.attempt("ASSOC_CONV", () => {
     let t = tm("((a : Bool) && (b : Bool)) && (c : Bool) && (d : Bool)")
-    sthm(@canon.assoc_conv(@theorems.conj_assoc())(t))
+    sthm(@canon.assoc_conv(@theorems.thm("CONJ_ASSOC"))(t))
   })
   log.attempt("PROP_ATOM_CONV", () => {
     let t = tm("(a : Bool) && !((b : Bool) → ((x : Bool) => x)((c : Bool)))")

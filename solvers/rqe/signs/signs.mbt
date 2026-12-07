@@ -23,7 +23,7 @@ pub fn xterm_lt(x1 : @kernel.Term, x2 : @kernel.Term) -> Bool raise {
 fn step_1() -> Unit raise {
   let p_tm = @term_syntax.parse_term("(p : Real)")
   let c_tm = @term_syntax.parse_term("(c : Real)")
-  let t5 = @simp.asm_rewrite_tac(@list.List([@realax.real_mul_assoc(), @realax.real_mul_lid()]))
+  let t5 = @simp.asm_rewrite_tac(@list.List([@realax.thm("REAL_MUL_ASSOC"), @realax.thm("REAL_MUL_LID")]))
   let t6 = @tactics.then_tac(@tactics.disch_then(fn(x3 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let th = x3
     @tactics.then_tac(@tactics.disch_tac, @tactics.mp_tac(th))
@@ -52,30 +52,30 @@ fn step_1() -> Unit raise {
           let rel_p = @lib.funpow(2, @kernel.rator, @kernel.concl(pth))
           let th1 = if (rel_p == @rqe_real.req()) {
             if (rel_c == @rqe_real.rgt()) {
-              @signs_thms.pth_0g()
+              @signs_thms.thm("pth_0g")
             } else {
-              @signs_thms.pth_0l()
+              @signs_thms.thm("pth_0l")
             }
           } else {
             if (rel_p == @rqe_real.rgt()) {
               if (rel_c == @rqe_real.rgt()) {
-                @signs_thms.pth_gg()
+                @signs_thms.thm("pth_gg")
               } else {
-                @signs_thms.pth_gl()
+                @signs_thms.thm("pth_gl")
               }
             } else {
               if (rel_p == @rqe_real.rlt()) {
                 if (rel_c == @rqe_real.rgt()) {
-                  @signs_thms.pth_lg()
+                  @signs_thms.thm("pth_lg")
                 } else {
-                  @signs_thms.pth_ll()
+                  @signs_thms.thm("pth_ll")
                 }
               } else {
                 if (rel_p == @rqe_real.rneq()) {
                   if (rel_c == @rqe_real.rgt()) {
-                    @signs_thms.pth_nzg()
+                    @signs_thms.thm("pth_nzg")
                   } else {
-                    @signs_thms.pth_nzl()
+                    @signs_thms.thm("pth_nzl")
                   }
                 } else {
                   raise Failure("FINDSIGN")
@@ -130,28 +130,28 @@ pub fn assertsign(x18 : @list.List[@kernel.Term], x19 : @list.List[@kernel.Thm],
   let c_thm = @poly_ext.sign_const(c)
   let (c_op, _, _) = @rqe_lib.get_binop(@kernel.concl(c_thm))
   let sgn_thm_p = if ((c_op == @rqe_real.rlt()) && (op == @rqe_real.rlt())) {
-    @rqe_tactics_ext.match_mpl(@list.List([@signs_thms.signs_lem01(), c_thm, sgn_thm, p_thm]))
+    @rqe_tactics_ext.match_mpl(@list.List([@signs_thms.thm("signs_lem01"), c_thm, sgn_thm, p_thm]))
   } else {
     if ((c_op == @rqe_real.rgt()) && (op == @rqe_real.rlt())) {
-      @rqe_tactics_ext.match_mpl(@list.List([@signs_thms.signs_lem02(), c_thm, sgn_thm, p_thm]))
+      @rqe_tactics_ext.match_mpl(@list.List([@signs_thms.thm("signs_lem02"), c_thm, sgn_thm, p_thm]))
     } else {
       if ((c_op == @rqe_real.rlt()) && (op == @rqe_real.rgt())) {
-        @rqe_tactics_ext.match_mpl(@list.List([@signs_thms.signs_lem03(), c_thm, sgn_thm, p_thm]))
+        @rqe_tactics_ext.match_mpl(@list.List([@signs_thms.thm("signs_lem03"), c_thm, sgn_thm, p_thm]))
       } else {
         if ((c_op == @rqe_real.rgt()) && (op == @rqe_real.rgt())) {
-          @rqe_tactics_ext.match_mpl(@list.List([@signs_thms.signs_lem04(), c_thm, sgn_thm, p_thm]))
+          @rqe_tactics_ext.match_mpl(@list.List([@signs_thms.thm("signs_lem04"), c_thm, sgn_thm, p_thm]))
         } else {
           if ((c_op == @rqe_real.rlt()) && (op == @rqe_real.req())) {
-            @rqe_tactics_ext.match_mpl(@list.List([@signs_thms.signs_lem05(), c_thm, sgn_thm, p_thm]))
+            @rqe_tactics_ext.match_mpl(@list.List([@signs_thms.thm("signs_lem05"), c_thm, sgn_thm, p_thm]))
           } else {
             if ((c_op == @rqe_real.rgt()) && (op == @rqe_real.req())) {
-              @rqe_tactics_ext.match_mpl(@list.List([@signs_thms.signs_lem06(), c_thm, sgn_thm, p_thm]))
+              @rqe_tactics_ext.match_mpl(@list.List([@signs_thms.thm("signs_lem06"), c_thm, sgn_thm, p_thm]))
             } else {
               if ((c_op == @rqe_real.rlt()) && (op == @rqe_real.rneq())) {
-                @rqe_tactics_ext.match_mpl(@list.List([@signs_thms.signs_lem07(), c_thm, sgn_thm, p_thm]))
+                @rqe_tactics_ext.match_mpl(@list.List([@signs_thms.thm("signs_lem07"), c_thm, sgn_thm, p_thm]))
               } else {
                 if ((c_op == @rqe_real.rgt()) && (op == @rqe_real.rneq())) {
-                  @rqe_tactics_ext.match_mpl(@list.List([@signs_thms.signs_lem08(), c_thm, sgn_thm, p_thm]))
+                  @rqe_tactics_ext.match_mpl(@list.List([@signs_thms.thm("signs_lem08"), c_thm, sgn_thm, p_thm]))
                 } else {
                   raise Failure("ASSERTSIGN : 0")
                 }
@@ -208,19 +208,19 @@ pub fn[TA] split_zero(x24 : @list.List[@kernel.Term], x25 : @list.List[@kernel.T
     Failure("FINDSIGN") => {
       let eq_tm = @basics.mk_eq(p, @rqe_real.rzero())
       let neq_tm = @basic.mk_neq(p, @rqe_real.rzero())
-      let or_thm = @bool.ispec(p, @signs_thms.signs_lem002())
+      let or_thm = @bool.ispec(p, @signs_thms.thm("signs_lem002"))
       let z_thm = cont_z(assertsign(vars, sgns, @kernel.assume_rule(eq_tm)))(ex_thms)
       let z_thm_p = @bool.disch(eq_tm, z_thm)
       let nz_thm = cont_n(assertsign(vars, sgns, @kernel.assume_rule(neq_tm)))(ex_thms)
       let nz_thm_p = @bool.disch(neq_tm, nz_thm)
-      let ret = @rqe_tactics_ext.match_mpl(@list.List([@signs_thms.signs_lem003(), or_thm, z_thm_p, nz_thm_p]))
+      let ret = @rqe_tactics_ext.match_mpl(@list.List([@signs_thms.thm("signs_lem003"), or_thm, z_thm_p, nz_thm_p]))
       let (ldj, rdj) = @basics.dest_disj(@kernel.concl(ret))
       let (lcj, rcj) = @basics.dest_conj(ldj)
       let (a, _) = @basics.dest_binop(@rqe_real.req(), lcj)
       let (p_1, p1) = @basic.dest_beq(rcj)
       let (_, rcj_1) = @basics.dest_conj(rdj)
       let p2 = @equal.rhs(rcj_1)
-      let pull_thm = @bool.ispecl(@list.List([a, p_1, p1, p2]), @signs_thms.pull_cases_thm())
+      let pull_thm = @bool.ispecl(@list.List([a, p_1, p1, p2]), @signs_thms.thm("PULL_CASES_THM"))
       let ret_p = @rqe_tactics_ext.match_eq_mp(pull_thm, ret)
       ret_p
     }
@@ -256,21 +256,21 @@ pub fn[TA] split_sign(x30 : @list.List[@kernel.Term], x31 : @list.List[@kernel.T
         raise Failure("SPLIT_SIGN: lead coef is 0")
       } else {
         if (op == @rqe_real.rneq()) {
-          let or_thm = @drule.match_mp(@signs_thms.signs_lem0002())(sgn_thm)
+          let or_thm = @drule.match_mp(@signs_thms.thm("signs_lem0002"))(sgn_thm)
           let lt_sgns = assertsign(vars, sgns, @kernel.assume_rule(lt_tm))
           let lt_thm = cont_n(lt_sgns)(ex_thms)
           let lt_thm_p = @bool.disch(lt_tm, lt_thm)
           let gt_sgns = assertsign(vars, sgns, @kernel.assume_rule(gt_tm))
           let gt_thm = cont_p(gt_sgns)(ex_thms)
           let gt_thm_p = @bool.disch(gt_tm, gt_thm)
-          let ret = @rqe_tactics_ext.match_mpl(@list.List([@signs_thms.signs_lem0003(), or_thm, gt_thm_p, lt_thm_p]))
+          let ret = @rqe_tactics_ext.match_mpl(@list.List([@signs_thms.thm("signs_lem0003"), or_thm, gt_thm_p, lt_thm_p]))
           let (ldj, rdj) = @basics.dest_disj(@kernel.concl(ret))
           let (lcj, rcj) = @basics.dest_conj(ldj)
           let (a, _) = @basics.dest_binop(@rqe_real.rgt(), lcj)
           let (p_1, p1) = @basic.dest_beq(rcj)
           let (_, rcj_1) = @basics.dest_conj(rdj)
           let p2 = @equal.rhs(rcj_1)
-          let pull_thm = @bool.ispecl(@list.List([a, p_1, p1, p2]), @signs_thms.pull_cases_thm_nz())
+          let pull_thm = @bool.ispecl(@list.List([a, p_1, p1, p2]), @signs_thms.thm("PULL_CASES_THM_NZ"))
           let ret_p = @rqe_tactics_ext.match_eq_mp(@drule.match_mp(pull_thm)(sgn_thm), ret)
           ret_p
         } else {

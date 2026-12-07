@@ -6,89 +6,13 @@ import {
 }
 
 // Values
-pub fn append_lemma01() -> @hol_light_kernel.Thm
-
-pub fn append_lemma02() -> @hol_light_kernel.Thm
-
-pub fn append_lemma03() -> @hol_light_kernel.Thm
-
-pub fn append_lemma04() -> @hol_light_kernel.Thm
-
-pub fn ensures() -> @hol_light_kernel.Thm
-
-pub fn ensures_cor1() -> @hol_light_kernel.Thm
-
-pub fn ensures_cor2() -> @hol_light_kernel.Thm
-
-pub fn ensures_cor3() -> @hol_light_kernel.Thm
-
-pub fn ensures_cor4() -> @hol_light_kernel.Thm
-
-pub fn ensures_cor5() -> @hol_light_kernel.Thm
-
-pub fn ensures_cor6() -> @hol_light_kernel.Thm
-
-pub fn ensures_cor7() -> @hol_light_kernel.Thm
-
-pub fn ensures_lemma0() -> @hol_light_kernel.Thm
-
-pub fn ensures_lemma1() -> @hol_light_kernel.Thm
-
-pub fn ensures_lemma2() -> @hol_light_kernel.Thm
-
-pub fn ensures_lemma3() -> @hol_light_kernel.Thm
-
-pub fn ensures_lemma4() -> @hol_light_kernel.Thm
-
-pub fn ensures_stmt() -> @hol_light_kernel.Thm
-
-pub fn ensures_thm0() -> @hol_light_kernel.Thm
-
-pub fn ensures_thm1() -> @hol_light_kernel.Thm
-
-pub fn ensures_thm2() -> @hol_light_kernel.Thm
-
-pub fn ensures_thm3() -> @hol_light_kernel.Thm
-
-pub fn ensures_thm4() -> @hol_light_kernel.Thm
-
-pub fn ensures_thm5() -> @hol_light_kernel.Thm
-
-pub fn exist_transition() -> @hol_light_kernel.Thm
-
 pub fn exist_transition_term() -> @hol_light_kernel.Term
-
-pub fn exist_transition_thm1() -> @hol_light_kernel.Thm
-
-pub fn exist_transition_thm10() -> @hol_light_kernel.Thm
-
-pub fn exist_transition_thm11() -> @hol_light_kernel.Thm
-
-pub fn exist_transition_thm12() -> @hol_light_kernel.Thm
-
-pub fn exist_transition_thm12a() -> @hol_light_kernel.Thm
-
-pub fn exist_transition_thm12b() -> @hol_light_kernel.Thm
-
-pub fn exist_transition_thm2() -> @hol_light_kernel.Thm
-
-pub fn exist_transition_thm3() -> @hol_light_kernel.Thm
-
-pub fn exist_transition_thm4() -> @hol_light_kernel.Thm
-
-pub fn exist_transition_thm5() -> @hol_light_kernel.Thm
-
-pub fn exist_transition_thm6() -> @hol_light_kernel.Thm
-
-pub fn exist_transition_thm7() -> @hol_light_kernel.Thm
-
-pub fn exist_transition_thm8() -> @hol_light_kernel.Thm
-
-pub fn exist_transition_thm9() -> @hol_light_kernel.Thm
 
 pub fn load() -> Unit
 
 pub fn load_alone() -> Unit
+
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

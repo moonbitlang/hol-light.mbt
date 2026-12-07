@@ -6,85 +6,9 @@ import {
 }
 
 // Values
-pub fn card_subcross_determinate() -> @hol_light_kernel.Thm
-
-pub fn card_subcross_swap() -> @hol_light_kernel.Thm
-
-pub fn cong_cond_lemma() -> @hol_light_kernel.Thm
-
-pub fn cong_exp_minus1() -> @hol_light_kernel.Thm
-
-pub fn cong_minus1_square() -> @hol_light_kernel.Thm
-
-pub fn cong_nproduct() -> @hol_light_kernel.Thm
-
-pub fn coprime_nproduct() -> @hol_light_kernel.Thm
-
-pub fn euler_criterion() -> @hol_light_kernel.Thm
-
-pub fn even_div() -> @hol_light_kernel.Thm
-
-pub fn fact_nproduct() -> @hol_light_kernel.Thm
-
-pub fn finite_subcross() -> @hol_light_kernel.Thm
-
-pub fn gauss_lemma() -> @hol_light_kernel.Thm
-
-pub fn gauss_lemma_1() -> @hol_light_kernel.Thm
-
-pub fn gauss_lemma_2() -> @hol_light_kernel.Thm
-
-pub fn gauss_lemma_3() -> @hol_light_kernel.Thm
-
-pub fn gauss_lemma_4() -> @hol_light_kernel.Thm
-
-pub fn gauss_lemma_sym() -> @hol_light_kernel.Thm
-
-pub fn gauss_lemma_sym_p() -> @hol_light_kernel.Thm
-
-pub fn in_numseg_1() -> @hol_light_kernel.Thm
-
-pub fn is_quadratic_residue() -> @hol_light_kernel.Thm
-
-pub fn is_quadratic_residue_common() -> @hol_light_kernel.Thm
-
-pub fn is_quadratic_residue_pair() -> @hol_light_kernel.Thm
-
-pub fn is_quadratic_residue_v1() -> @hol_light_kernel.Thm
-
-pub fn legendre() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
-pub fn not_cong_minus1() -> @hol_light_kernel.Thm
-
-pub fn nproduct() -> @hol_light_kernel.Thm
-
-pub fn nproduct_delta_const() -> @hol_light_kernel.Thm
-
-pub fn nproduct_pairup_induct() -> @hol_light_kernel.Thm
-
-pub fn quadratic_nonresidue_fact() -> @hol_light_kernel.Thm
-
-pub fn quadratic_residue_fact() -> @hol_light_kernel.Thm
-
-pub fn quadratic_residue_pair() -> @hol_light_kernel.Thm
-
-pub fn quadratic_residue_pair_add() -> @hol_light_kernel.Thm
-
-pub fn quadratic_residue_pair_product() -> @hol_light_kernel.Thm
-
-pub fn reciprocity_legendre() -> @hol_light_kernel.Thm
-
-pub fn reciprocity_set_lemma() -> @hol_light_kernel.Thm
-
-pub fn reciprocity_simple() -> @hol_light_kernel.Thm
-
-pub fn wilson() -> @hol_light_kernel.Thm
-
-pub fn wilson_imp() -> @hol_light_kernel.Thm
-
-pub fn wilson_lemma() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

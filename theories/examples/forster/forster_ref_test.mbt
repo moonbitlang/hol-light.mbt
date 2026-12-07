@@ -22,7 +22,7 @@ test "Examples/forster matches Examples/forster.ml" {
   log.show_theory_trace("Examples/forster")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("FORSTER_PUZZLE", () => sthm(@forster.forster_puzzle()))
+  log.attempt("FORSTER_PUZZLE", () => sthm(@forster.thm("FORSTER_PUZZLE")))
   // END generated theorem list
   let tm = @term_syntax.parse_term
   log.attempt("types", () => {

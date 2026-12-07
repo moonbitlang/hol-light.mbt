@@ -23,40 +23,40 @@ test "Logic/herbrand matches Logic/herbrand.ml" {
   log.show_theory_trace("Logic/herbrand")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("herbase_RULES", () => sthm(@herbrand.herbase_rules()))
-  log.attempt("herbase_INDUCT", () => sthm(@herbrand.herbase_induct()))
-  log.attempt("herbase_CASES", () => sthm(@herbrand.herbase_cases()))
-  log.attempt("herbrand", () => sthm(@herbrand.herbrand()))
+  log.attempt("herbase_RULES", () => sthm(@herbrand.thm("herbase_RULES")))
+  log.attempt("herbase_INDUCT", () => sthm(@herbrand.thm("herbase_INDUCT")))
+  log.attempt("herbase_CASES", () => sthm(@herbrand.thm("herbase_CASES")))
+  log.attempt("herbrand", () => sthm(@herbrand.thm("herbrand")))
   log.attempt("HERBRAND_INTERPRETATION", () => {
-    sthm(@herbrand.herbrand_interpretation())
+    sthm(@herbrand.thm("HERBRAND_INTERPRETATION"))
   })
-  log.attempt("HERBASE_FUNCTIONS", () => sthm(@herbrand.herbase_functions()))
-  log.attempt("HERBASE_NONEMPTY", () => sthm(@herbrand.herbase_nonempty()))
-  log.attempt("HERBRAND_NONEMPTY", () => sthm(@herbrand.herbrand_nonempty()))
-  log.attempt("herbrand_of_prop", () => sthm(@herbrand.herbrand_of_prop()))
+  log.attempt("HERBASE_FUNCTIONS", () => sthm(@herbrand.thm("HERBASE_FUNCTIONS")))
+  log.attempt("HERBASE_NONEMPTY", () => sthm(@herbrand.thm("HERBASE_NONEMPTY")))
+  log.attempt("HERBRAND_NONEMPTY", () => sthm(@herbrand.thm("HERBRAND_NONEMPTY")))
+  log.attempt("herbrand_of_prop", () => sthm(@herbrand.thm("herbrand_of_prop")))
   log.attempt("PROP_OF_HERBRAND_OF_PROP", () => {
-    sthm(@herbrand.prop_of_herbrand_of_prop())
+    sthm(@herbrand.thm("PROP_OF_HERBRAND_OF_PROP"))
   })
   log.attempt("HOLDS_HERBRAND_OF_PROP", () => {
-    sthm(@herbrand.holds_herbrand_of_prop())
+    sthm(@herbrand.thm("HOLDS_HERBRAND_OF_PROP"))
   })
   log.attempt("HOLDS_HERBRAND_OF_PROP_GENERAL", () => {
-    sthm(@herbrand.holds_herbrand_of_prop_general())
+    sthm(@herbrand.thm("HOLDS_HERBRAND_OF_PROP_GENERAL"))
   })
   log.attempt("HERBRAND_HERBRAND_OF_PROP", () => {
-    sthm(@herbrand.herbrand_herbrand_of_prop())
+    sthm(@herbrand.thm("HERBRAND_HERBRAND_OF_PROP"))
   })
   log.attempt("INTERPRETATION_HERBRAND_OF_PROP", () => {
-    sthm(@herbrand.interpretation_herbrand_of_prop())
+    sthm(@herbrand.thm("INTERPRETATION_HERBRAND_OF_PROP"))
   })
   log.attempt("PSATISFIES_HERBRAND_INSTANCES", () => {
-    sthm(@herbrand.psatisfies_herbrand_instances())
+    sthm(@herbrand.thm("PSATISFIES_HERBRAND_INSTANCES"))
   })
-  log.attempt("SATISFIES_SUBSET", () => sthm(@herbrand.satisfies_subset()))
+  log.attempt("SATISFIES_SUBSET", () => sthm(@herbrand.thm("SATISFIES_SUBSET")))
   log.attempt("HERBASE_SUBSET_TERMS", () => {
-    sthm(@herbrand.herbase_subset_terms())
+    sthm(@herbrand.thm("HERBASE_SUBSET_TERMS"))
   })
-  log.attempt("HERBRAND_THEOREM", () => sthm(@herbrand.herbrand_theorem()))
+  log.attempt("HERBRAND_THEOREM", () => sthm(@herbrand.thm("HERBRAND_THEOREM")))
   // END generated theorem list
   let _ = @term_syntax.parse_term
   log.attempt("types", () => {

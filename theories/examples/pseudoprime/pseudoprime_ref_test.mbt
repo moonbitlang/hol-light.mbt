@@ -25,140 +25,140 @@ test "Examples/pseudoprime matches Examples/pseudoprime.ml" {
   log.capture_stdout()
   // BEGIN generated theorem list
   log.attempt("CARD_SUBSET_HALF_LEMMA", () => {
-    sthm(@pseudoprime.card_subset_half_lemma())
+    sthm(@pseudoprime.thm("CARD_SUBSET_HALF_LEMMA"))
   })
   log.attempt("fermat_pseudoprime", () => {
-    sthm(@pseudoprime.fermat_pseudoprime())
+    sthm(@pseudoprime.thm("fermat_pseudoprime"))
   })
-  log.attempt("carmichael_number", () => sthm(@pseudoprime.carmichael_number()))
+  log.attempt("carmichael_number", () => sthm(@pseudoprime.thm("carmichael_number")))
   log.attempt("CARMICHAEL_NUMBER", () => {
-    sthm(@pseudoprime.carmichael_number_v1())
+    sthm(@pseudoprime.thm("CARMICHAEL_NUMBER"))
   })
   log.attempt("CARMICHAEL_NUMBER_KORSELT_ALT", () => {
-    sthm(@pseudoprime.carmichael_number_korselt_alt())
+    sthm(@pseudoprime.thm("CARMICHAEL_NUMBER_KORSELT_ALT"))
   })
   log.attempt("CARMICHAEL_NUMBER_KORSELT", () => {
-    sthm(@pseudoprime.carmichael_number_korselt())
+    sthm(@pseudoprime.thm("CARMICHAEL_NUMBER_KORSELT"))
   })
   log.attempt("CARMICHAEL_NUMBER_IMP_ODD", () => {
-    sthm(@pseudoprime.carmichael_number_imp_odd())
+    sthm(@pseudoprime.thm("CARMICHAEL_NUMBER_IMP_ODD"))
   })
   log.attempt("CARMICHAEL_NUMBER_IMP_SQUAREFREE", () => {
-    sthm(@pseudoprime.carmichael_number_imp_squarefree())
+    sthm(@pseudoprime.thm("CARMICHAEL_NUMBER_IMP_SQUAREFREE"))
   })
   log.attempt("CARMICHAEL_NUMBER_IMP_NZ", () => {
-    sthm(@pseudoprime.carmichael_number_imp_nz())
+    sthm(@pseudoprime.thm("CARMICHAEL_NUMBER_IMP_NZ"))
   })
   log.attempt("CARMICHAEL_NUMBER_IMP_TRIPLET", () => {
-    sthm(@pseudoprime.carmichael_number_imp_triplet())
+    sthm(@pseudoprime.thm("CARMICHAEL_NUMBER_IMP_TRIPLET"))
   })
   log.attempt("CARMICHAEL_NUMBER_PRIME_FACTOR_CONG_1", () => {
-    sthm(@pseudoprime.carmichael_number_prime_factor_cong_1())
+    sthm(@pseudoprime.thm("CARMICHAEL_NUMBER_PRIME_FACTOR_CONG_1"))
   })
   log.attempt("FERMAT_PSEUDOPRIME_IMP_COPRIME", () => {
-    sthm(@pseudoprime.fermat_pseudoprime_imp_coprime())
+    sthm(@pseudoprime.thm("FERMAT_PSEUDOPRIME_IMP_COPRIME"))
   })
   log.attempt("PRIME_IMP_FERMAT_PSEUDOPRIME", () => {
-    sthm(@pseudoprime.prime_imp_fermat_pseudoprime())
+    sthm(@pseudoprime.thm("PRIME_IMP_FERMAT_PSEUDOPRIME"))
   })
   log.attempt("PRIME_EQ_FERMAT_PSEUDOPRIME", () => {
-    sthm(@pseudoprime.prime_eq_fermat_pseudoprime())
+    sthm(@pseudoprime.thm("PRIME_EQ_FERMAT_PSEUDOPRIME"))
   })
   log.attempt("ABSOLUTE_FERMAT_PSEUDOPRIME", () => {
-    sthm(@pseudoprime.absolute_fermat_pseudoprime())
+    sthm(@pseudoprime.thm("ABSOLUTE_FERMAT_PSEUDOPRIME"))
   })
   log.attempt("FERMAT_PSEUDOPRIME_BOUND_PHI_ALT", () => {
-    sthm(@pseudoprime.fermat_pseudoprime_bound_phi_alt())
+    sthm(@pseudoprime.thm("FERMAT_PSEUDOPRIME_BOUND_PHI_ALT"))
   })
   log.attempt("FERMAT_PSEUDOPRIME_BOUND_PHI", () => {
-    sthm(@pseudoprime.fermat_pseudoprime_bound_phi())
+    sthm(@pseudoprime.thm("FERMAT_PSEUDOPRIME_BOUND_PHI"))
   })
   log.attempt("FERMAT_PSEUDOPRIME_BOUND_LT", () => {
-    sthm(@pseudoprime.fermat_pseudoprime_bound_lt())
+    sthm(@pseudoprime.thm("FERMAT_PSEUDOPRIME_BOUND_LT"))
   })
   log.attempt("MILLER_RABIN_IMP_FERMAT_PSEUDOPRIME", () => {
-    sthm(@pseudoprime.miller_rabin_imp_fermat_pseudoprime())
+    sthm(@pseudoprime.thm("MILLER_RABIN_IMP_FERMAT_PSEUDOPRIME"))
   })
   log.attempt("MILLER_RABIN_EQ_FERMAT_PSEUDOPRIME", () => {
-    sthm(@pseudoprime.miller_rabin_eq_fermat_pseudoprime())
+    sthm(@pseudoprime.thm("MILLER_RABIN_EQ_FERMAT_PSEUDOPRIME"))
   })
   log.attempt("weak_euler_pseudoprime", () => {
-    sthm(@pseudoprime.weak_euler_pseudoprime())
+    sthm(@pseudoprime.thm("weak_euler_pseudoprime"))
   })
   log.attempt("WEAK_EULER_IMP_FERMAT_PSEUDOPRIME", () => {
-    sthm(@pseudoprime.weak_euler_imp_fermat_pseudoprime())
+    sthm(@pseudoprime.thm("WEAK_EULER_IMP_FERMAT_PSEUDOPRIME"))
   })
   log.attempt("WEAK_EULER_PSEUDOPRIME_IMP_ODD", () => {
-    sthm(@pseudoprime.weak_euler_pseudoprime_imp_odd())
+    sthm(@pseudoprime.thm("WEAK_EULER_PSEUDOPRIME_IMP_ODD"))
   })
   log.attempt("WEAK_EULER_PSEUDOPRIME_IMP_COPRIME", () => {
-    sthm(@pseudoprime.weak_euler_pseudoprime_imp_coprime())
+    sthm(@pseudoprime.thm("WEAK_EULER_PSEUDOPRIME_IMP_COPRIME"))
   })
   log.attempt("PRIME_IMP_WEAK_EULER_PSEUDOPRIME", () => {
-    sthm(@pseudoprime.prime_imp_weak_euler_pseudoprime())
+    sthm(@pseudoprime.thm("PRIME_IMP_WEAK_EULER_PSEUDOPRIME"))
   })
   log.attempt("PRIME_EQ_WEAK_EULER_PSEUDOPRIME", () => {
-    sthm(@pseudoprime.prime_eq_weak_euler_pseudoprime())
+    sthm(@pseudoprime.thm("PRIME_EQ_WEAK_EULER_PSEUDOPRIME"))
   })
   log.attempt("MILLER_RABIN_IMP_WEAK_EULER_PSEUDOPRIME", () => {
-    sthm(@pseudoprime.miller_rabin_imp_weak_euler_pseudoprime())
+    sthm(@pseudoprime.thm("MILLER_RABIN_IMP_WEAK_EULER_PSEUDOPRIME"))
   })
   log.attempt("MILLER_RABIN_EQ_WEAK_EULER_PSEUDOPRIME", () => {
-    sthm(@pseudoprime.miller_rabin_eq_weak_euler_pseudoprime())
+    sthm(@pseudoprime.thm("MILLER_RABIN_EQ_WEAK_EULER_PSEUDOPRIME"))
   })
   log.attempt("ABSOLUTE_WEAK_EULER_PSEUDOPRIME", () => {
-    sthm(@pseudoprime.absolute_weak_euler_pseudoprime())
+    sthm(@pseudoprime.thm("ABSOLUTE_WEAK_EULER_PSEUDOPRIME"))
   })
   log.attempt("ABSOLUTE_WEAK_EULER_PSEUDOPRIME_ALT", () => {
-    sthm(@pseudoprime.absolute_weak_euler_pseudoprime_alt())
+    sthm(@pseudoprime.thm("ABSOLUTE_WEAK_EULER_PSEUDOPRIME_ALT"))
   })
   log.attempt("WEAK_EULER_PSEUDOPRIME_BOUND_PHI_ALT", () => {
-    sthm(@pseudoprime.weak_euler_pseudoprime_bound_phi_alt())
+    sthm(@pseudoprime.thm("WEAK_EULER_PSEUDOPRIME_BOUND_PHI_ALT"))
   })
   log.attempt("WEAK_EULER_PSEUDOPRIME_BOUND_PHI", () => {
-    sthm(@pseudoprime.weak_euler_pseudoprime_bound_phi())
+    sthm(@pseudoprime.thm("WEAK_EULER_PSEUDOPRIME_BOUND_PHI"))
   })
   log.attempt("WEAK_EULER_PSEUDOPRIME_BOUND_LT", () => {
-    sthm(@pseudoprime.weak_euler_pseudoprime_bound_lt())
+    sthm(@pseudoprime.thm("WEAK_EULER_PSEUDOPRIME_BOUND_LT"))
   })
   log.attempt("euler_jacobi_pseudoprime", () => {
-    sthm(@pseudoprime.euler_jacobi_pseudoprime())
+    sthm(@pseudoprime.thm("euler_jacobi_pseudoprime"))
   })
   log.attempt("EULER_JACOBI_PSEUDOPRIME_IMP_COPRIME", () => {
-    sthm(@pseudoprime.euler_jacobi_pseudoprime_imp_coprime())
+    sthm(@pseudoprime.thm("EULER_JACOBI_PSEUDOPRIME_IMP_COPRIME"))
   })
   log.attempt("EULER_JACOBI_PSEUDOPRIME_IMP_ODD", () => {
-    sthm(@pseudoprime.euler_jacobi_pseudoprime_imp_odd())
+    sthm(@pseudoprime.thm("EULER_JACOBI_PSEUDOPRIME_IMP_ODD"))
   })
   log.attempt("EULER_JACOBI_IMP_WEAK_EULER_PSEUDOPRIME", () => {
-    sthm(@pseudoprime.euler_jacobi_imp_weak_euler_pseudoprime())
+    sthm(@pseudoprime.thm("EULER_JACOBI_IMP_WEAK_EULER_PSEUDOPRIME"))
   })
   log.attempt("EULER_JACOBI_IMP_FERMAT_PSEUDOPRIME", () => {
-    sthm(@pseudoprime.euler_jacobi_imp_fermat_pseudoprime())
+    sthm(@pseudoprime.thm("EULER_JACOBI_IMP_FERMAT_PSEUDOPRIME"))
   })
   log.attempt("PRIME_IMP_EULER_JACOBI_PSEUDOPRIME", () => {
-    sthm(@pseudoprime.prime_imp_euler_jacobi_pseudoprime())
+    sthm(@pseudoprime.thm("PRIME_IMP_EULER_JACOBI_PSEUDOPRIME"))
   })
   log.attempt("PRIME_EQ_EULER_JACOBI_PSEUDOPRIME", () => {
-    sthm(@pseudoprime.prime_eq_euler_jacobi_pseudoprime())
+    sthm(@pseudoprime.thm("PRIME_EQ_EULER_JACOBI_PSEUDOPRIME"))
   })
   log.attempt("ABSOLUTE_EULER_JACOBI_PSEUDOPRIME", () => {
-    sthm(@pseudoprime.absolute_euler_jacobi_pseudoprime())
+    sthm(@pseudoprime.thm("ABSOLUTE_EULER_JACOBI_PSEUDOPRIME"))
   })
   log.attempt("EULER_JACOBI_PSEUDOPRIME_BOUND_PHI_ALT", () => {
-    sthm(@pseudoprime.euler_jacobi_pseudoprime_bound_phi_alt())
+    sthm(@pseudoprime.thm("EULER_JACOBI_PSEUDOPRIME_BOUND_PHI_ALT"))
   })
   log.attempt("EULER_JACOBI_PSEUDOPRIME_BOUND_PHI", () => {
-    sthm(@pseudoprime.euler_jacobi_pseudoprime_bound_phi())
+    sthm(@pseudoprime.thm("EULER_JACOBI_PSEUDOPRIME_BOUND_PHI"))
   })
   log.attempt("EULER_JACOBI_PSEUDOPRIME_BOUND_LT", () => {
-    sthm(@pseudoprime.euler_jacobi_pseudoprime_bound_lt())
+    sthm(@pseudoprime.thm("EULER_JACOBI_PSEUDOPRIME_BOUND_LT"))
   })
   log.attempt("MILLER_RABIN_IMP_EULER_JACOBI_PSEUDOPRIME", () => {
-    sthm(@pseudoprime.miller_rabin_imp_euler_jacobi_pseudoprime())
+    sthm(@pseudoprime.thm("MILLER_RABIN_IMP_EULER_JACOBI_PSEUDOPRIME"))
   })
   log.attempt("MILLER_RABIN_EQ_EULER_JACOBI_PSEUDOPRIME", () => {
-    sthm(@pseudoprime.miller_rabin_eq_euler_jacobi_pseudoprime())
+    sthm(@pseudoprime.thm("MILLER_RABIN_EQ_EULER_JACOBI_PSEUDOPRIME"))
   })
   // END generated theorem list
   let tm = @term_syntax.parse_term

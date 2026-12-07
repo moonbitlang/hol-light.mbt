@@ -7,43 +7,19 @@ import {
 }
 
 // Values
-pub fn add_0_n() -> @hol_light_kernel.Thm
-
-pub fn add_assoc_p() -> @hol_light_kernel.Thm
-
-pub fn add_n_0() -> @hol_light_kernel.Thm
-
-pub fn add_num() -> @hol_light_kernel.Thm
-
 pub fn arith_base() -> Int64
-
-pub fn b0_0() -> @hol_light_kernel.Thm
-
-pub fn b0_add() -> @hol_light_kernel.Thm
 
 pub fn b0_const() -> @hol_light_kernel.Term
 
-pub fn b0_def() -> @hol_light_kernel.Thm
-
-pub fn b0_explicit() -> @hol_light_kernel.Thm
-
 pub fn b0_name() -> String
 
-pub fn b0_suc() -> @hol_light_kernel.Thm
-
 pub fn b1_name() -> String
-
-pub fn b1_pre_thm() -> @hol_light_kernel.Thm
 
 pub fn bit0_const() -> @hol_light_kernel.Term
 
 pub fn bit1_const() -> @hol_light_kernel.Term
 
 pub fn bit_max_name() -> String
-
-pub fn cadd_0_n() -> @hol_light_kernel.Thm
-
-pub fn cadd_n_0() -> @hol_light_kernel.Thm
 
 pub fn const_array() -> FixedArray[@hol_light_kernel.Term]
 
@@ -65,41 +41,13 @@ pub fn dest_op(@hol_light_kernel.Term) -> (@hol_light_kernel.Term, @hol_light_ke
 
 pub fn dest_table_num() -> Map[String, @num.Num]
 
-pub fn div_base() -> @hol_light_kernel.Thm
-
-pub fn div_num() -> @hol_light_kernel.Thm
-
-pub fn div_uniq_p() -> @hol_light_kernel.Thm
-
-pub fn eq_0_0() -> @hol_light_kernel.Thm
-
 pub fn eq_0_i(Int64) -> @hol_light_kernel.Thm raise
-
-pub fn eq_0_lemma() -> @hol_light_kernel.Thm
-
-pub fn eq_0_num() -> @hol_light_kernel.Thm
-
-pub fn eq_0_sym() -> @hol_light_kernel.Thm
-
-pub fn eq_b0_0() -> @hol_light_kernel.Thm
 
 pub fn eq_const() -> @hol_light_kernel.Term
 
-pub fn eq_num() -> @hol_light_kernel.Thm
-
-pub fn even_b0() -> @hol_light_kernel.Thm
-
 pub fn even_const() -> @hol_light_kernel.Term
 
-pub fn even_num() -> @hol_light_kernel.Thm
-
-pub fn even_suc_f() -> @hol_light_kernel.Thm
-
-pub fn even_suc_t() -> @hol_light_kernel.Thm
-
 pub fn even_thm_table() -> Map[String, @hol_light_kernel.Thm]
-
-pub fn even_zero() -> @hol_light_kernel.Thm
 
 pub fn fnum_type() -> @hol_light_kernel.HolType
 
@@ -123,29 +71,13 @@ pub fn gen_next_le_thm(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
 pub fn gen_next_lt_thm(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
-pub fn gt0_0() -> @hol_light_kernel.Thm
-
-pub fn gt0_b0() -> @hol_light_kernel.Thm
-
-pub fn gt0_num() -> @hol_light_kernel.Thm
-
 pub fn gt0_table() -> Map[String, @hol_light_kernel.Thm]
 
 pub fn gt0_th(Int64) -> @hol_light_kernel.Thm raise
 
-pub fn le_0_n() -> @hol_light_kernel.Thm
-
-pub fn le_lemma() -> @hol_light_kernel.Thm
-
-pub fn le_num() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
 pub fn load_alone() -> Unit
-
-pub fn lt_n_0() -> @hol_light_kernel.Thm
-
-pub fn lt_num() -> @hol_light_kernel.Thm
 
 pub fn max_const() -> @hol_light_kernel.Term
 
@@ -175,31 +107,11 @@ pub fn mul1_right_th(Int64, Int64) -> @hol_light_kernel.Thm raise
 
 pub fn mul1_right_th_table() -> Map[String, (Bool, @hol_light_kernel.Thm)]
 
-pub fn mul_0_n() -> @hol_light_kernel.Thm
-
-pub fn mul_1_n() -> @hol_light_kernel.Thm
-
 pub fn mul_array() -> FixedArray[@hol_light_kernel.Thm]
-
-pub fn mul_b0_t() -> @hol_light_kernel.Thm
-
-pub fn mul_n_0() -> @hol_light_kernel.Thm
-
-pub fn mul_n_0_v1() -> @hol_light_kernel.Thm
-
-pub fn mul_n_1() -> @hol_light_kernel.Thm
-
-pub fn mul_num() -> @hol_light_kernel.Thm
-
-pub fn mul_suc_right() -> @hol_light_kernel.Thm
-
-pub fn mul_t_b0() -> @hol_light_kernel.Thm
 
 pub fn mul_table() -> Map[String, @hol_light_kernel.Thm]
 
 pub fn mul_th_next_right(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
-
-pub fn mult_ac_p() -> @hol_light_kernel.Thm
 
 pub fn names_array() -> FixedArray[String]
 
@@ -210,10 +122,6 @@ pub fn next_odd_th(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 pub fn num_add_hash_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
 pub fn num_const() -> @hol_light_kernel.Term
-
-pub fn num_def() -> @hol_light_kernel.Thm
-
-pub fn num_def_sym() -> @hol_light_kernel.Thm
 
 pub fn num_div_hash_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
@@ -241,43 +149,17 @@ pub fn num_sub_hash_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
 pub fn num_suc_hash_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn num_thm() -> @hol_light_kernel.Thm
-
 pub fn num_to_numeral_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
 pub fn numeral_const() -> @hol_light_kernel.Term
 
 pub fn numeral_to_num_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn odd_b0() -> @hol_light_kernel.Thm
-
 pub fn odd_const() -> @hol_light_kernel.Term
-
-pub fn odd_num() -> @hol_light_kernel.Thm
-
-pub fn odd_suc_f() -> @hol_light_kernel.Thm
-
-pub fn odd_suc_t() -> @hol_light_kernel.Thm
 
 pub fn odd_thm_table() -> Map[String, @hol_light_kernel.Thm]
 
-pub fn odd_zero() -> @hol_light_kernel.Thm
-
-pub fn pre_0() -> @hol_light_kernel.Thm
-
-pub fn pre_b0_n0() -> @hol_light_kernel.Thm
-
-pub fn pre_b0_n1() -> @hol_light_kernel.Thm
-
-pub fn pre_b1_0() -> @hol_light_kernel.Thm
-
-pub fn pre_lemma() -> @hol_light_kernel.Thm
-
-pub fn pre_num() -> @hol_light_kernel.Thm
-
 pub fn pre_th(Int64) -> @hol_light_kernel.Thm raise
-
-pub fn prod_lemma() -> @hol_light_kernel.Thm
 
 pub fn raw_adc_conv_hash(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
@@ -319,29 +201,7 @@ pub fn replace_numerals(@hol_light_kernel.Term) -> @hol_light_kernel.Term raise
 
 pub fn replace_numerals_v1(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
-pub fn sub_lemma1() -> @hol_light_kernel.Thm
-
-pub fn sub_lemma2() -> @hol_light_kernel.Thm
-
-pub fn sub_num() -> @hol_light_kernel.Thm
-
-pub fn suc_0() -> @hol_light_kernel.Thm
-
-pub fn suc_add_right() -> @hol_light_kernel.Thm
-
-pub fn suc_le_thm() -> @hol_light_kernel.Thm
-
-pub fn suc_lt_thm() -> @hol_light_kernel.Thm
-
-pub fn suc_max() -> @hol_light_kernel.Thm
-
-pub fn suc_num() -> @hol_light_kernel.Thm
-
 pub fn suc_th(Int64) -> @hol_light_kernel.Thm raise
-
-pub fn sym_num_thm() -> @hol_light_kernel.Thm
-
-pub fn sym_zero_eq_zero() -> @hol_light_kernel.Thm
 
 pub fn th_add_array() -> FixedArray[@hol_light_kernel.Thm]
 
@@ -379,7 +239,7 @@ pub fn th_suc_array() -> FixedArray[@hol_light_kernel.Thm]
 
 pub fn th_suc_table() -> Map[String, @hol_light_kernel.Thm]
 
-pub fn zero_eq_zero() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

@@ -4,40 +4,40 @@
 let thm_store : @theory.Store = @theory.store("GL/decid")
 
 ///|
-/// HOLDS_NNFC_UNFOLD
-fn step_1() -> Unit raise {
-  let t1 = @meson.meson_tac(@list.List([]))
-  let t2 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@modal.holds()])), t1)
-  thm_store.set("HOLDS_NNFC_UNFOLD", @tactics.prove(@term_syntax.parse_term("(∀ V : (List[Char], W) -> Bool, ∀ w : W, !holds(((W : (W) -> Bool), (R : (W, W) -> Bool)), V, False, w)) && (∀ V : (List[Char], W) -> Bool, ∀ w : W, holds((W, R), V, True, w)) && (∀ V : (List[Char], W) -> Bool, ∀ s : List[Char], ∀ w : W, holds((W, R), V, Atom(s), w) == V(s, w)) && (∀ V : (List[Char], W) -> Bool, ∀ p : Form, ∀ w : W, holds((W, R), V, Not(p), w) == !holds((W, R), V, p, w)) && (∀ p : Form, ∀ V : (List[Char], W) -> Bool, ∀ q : Form, ∀ w : W, holds((W, R), V, op_amp_amp(p, q), w) == (holds((W, R), V, p, w) && holds((W, R), V, q, w))) && (∀ p : Form, ∀ V : (List[Char], W) -> Bool, ∀ q : Form, ∀ w : W, holds((W, R), V, op_bar_bar(p, q), w) == (holds((W, R), V, p, w) || holds((W, R), V, q, w))) && (∀ p : Form, ∀ V : (List[Char], W) -> Bool, ∀ q : Form, ∀ w : W, holds((W, R), V, op_minus_minus_gt(p, q), w) == (!holds((W, R), V, p, w) || holds((W, R), V, q, w))) && (∀ p : Form, ∀ V : (List[Char], W) -> Bool, ∀ q : Form, ∀ w : W, holds((W, R), V, op_lt_minus_gt(p, q), w) == ((holds((W, R), V, p, w) || !holds((W, R), V, q, w)) && (!holds((W, R), V, p, w) || holds((W, R), V, q, w))))"), t2))
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
 }
 
 ///|
-/// `HOLDS_NNFC_UNFOLD`
-pub fn holds_nnfc_unfold() -> @kernel.Thm {
-  thm_store.get("HOLDS_NNFC_UNFOLD")
+/// HOLDS_NNFC_UNFOLD
+fn step_1() -> Unit raise {
+  let t1 = @meson.meson_tac(@list.List([]))
+  let t2 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@modal.thm("holds")])), t1)
+  thm_store.set("HOLDS_NNFC_UNFOLD", @tactics.prove(@term_syntax.parse_term("(∀ V : (List[Char], W) -> Bool, ∀ w : W, !holds(((W : (W) -> Bool), (R : (W, W) -> Bool)), V, False, w)) && (∀ V : (List[Char], W) -> Bool, ∀ w : W, holds((W, R), V, True, w)) && (∀ V : (List[Char], W) -> Bool, ∀ s : List[Char], ∀ w : W, holds((W, R), V, Atom(s), w) == V(s, w)) && (∀ V : (List[Char], W) -> Bool, ∀ p : Form, ∀ w : W, holds((W, R), V, Not(p), w) == !holds((W, R), V, p, w)) && (∀ p : Form, ∀ V : (List[Char], W) -> Bool, ∀ q : Form, ∀ w : W, holds((W, R), V, op_amp_amp(p, q), w) == (holds((W, R), V, p, w) && holds((W, R), V, q, w))) && (∀ p : Form, ∀ V : (List[Char], W) -> Bool, ∀ q : Form, ∀ w : W, holds((W, R), V, op_bar_bar(p, q), w) == (holds((W, R), V, p, w) || holds((W, R), V, q, w))) && (∀ p : Form, ∀ V : (List[Char], W) -> Bool, ∀ q : Form, ∀ w : W, holds((W, R), V, op_minus_minus_gt(p, q), w) == (!holds((W, R), V, p, w) || holds((W, R), V, q, w))) && (∀ p : Form, ∀ V : (List[Char], W) -> Bool, ∀ q : Form, ∀ w : W, holds((W, R), V, op_lt_minus_gt(p, q), w) == ((holds((W, R), V, p, w) || !holds((W, R), V, q, w)) && (!holds((W, R), V, p, w) || holds((W, R), V, q, w))))"), t2))
 }
 
 ///|
 /// COMPLETENESS_NUM
 fn step_2() -> Unit raise {
   let t3 = @term_syntax.parse_type("A")
-  let t4 = @kernel.inst_type(@list.List([(@term_syntax.parse_type("Num"), t3)]), @completeness.completeness_theorem_gen())
-  let completeness_theorem_num = @simp.rewrite_rule(@list.List([@sets.num_infinite()]))(t4)
+  let t4 = @kernel.inst_type(@list.List([(@term_syntax.parse_type("Num"), t3)]), @completeness.thm("COMPLETENESS_THEOREM_GEN"))
+  let completeness_theorem_num = @simp.rewrite_rule(@list.List([@sets.thm("num_INFINITE")]))(t4)
   let t15 = @meson.asm_meson_tac(@list.List([]))
   let t14 = @simp.asm_rewrite_tac(@list.List([]))
-  let t13 = @theorems.hyp_tac("tnt", @simp.rewrite_rule(@list.List([@modal.transnt()])))
+  let t13 = @theorems.hyp_tac("tnt", @simp.rewrite_rule(@list.List([@modal.thm("TRANSNT")])))
   let t12 = @tactics.exists_tac(@term_syntax.parse_term("(w : A)"))
-  let t11 = @tactics.match_mp_tac(@simp.rewrite_rule(@list.List([@modal.holds_in(), @modal.holds(), @theorems.right_imp_forall_thm(), @theorems.imp_imp()]))(@gl.transnt_imp_lob()))
+  let t11 = @tactics.match_mp_tac(@simp.rewrite_rule(@list.List([@modal.thm("holds_in"), @modal.thm("holds"), @theorems.thm("RIGHT_IMP_FORALL_THM"), @theorems.thm("IMP_IMP")]))(@gl.thm("TRANSNT_IMP_LOB")))
   let t10 = @tactics.repeat_tac(@tactics.strip_tac)
   let t8 = @simp.asm_rewrite_tac(@list.List([]))
-  let t9 = @list.List([@tactics.then_tac(@tactics.match_mp_tac(@gl.itf_nt()), t8), @tactics.all_tac])
+  let t9 = @list.List([@tactics.then_tac(@tactics.match_mp_tac(@gl.thm("ITF_NT")), t8), @tactics.all_tac])
   let t7 = @theorems.claim_tac("tnt", @term_syntax.parse_term("TRANSNT(((W : (A) -> Bool), (R : (A, A) -> Bool)))"))
   let t6 = @list.List([@meson.meson_tac(@list.List([])), @tactics.all_tac])
-  let t5 = @simp.rewrite_tac(@list.List([@modal.holds()]))
+  let t5 = @simp.rewrite_tac(@list.List([@modal.thm("holds")]))
   let t16 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@theorems.intro_tac("forall W R p w; WR w"), t5), @tactics.eq_tac), t6), t7), t9), t10), t11), t12), t13), t14), t15)
   let holds_box_eq = @tactics.prove(@term_syntax.parse_term("∀ W : (A) -> Bool, ∀ R : (A, A) -> Bool, ∀ p : Form, ∀ w : A, ITF((W, R)) && IN(w, W) → holds((W, R), (V : (List[Char], A) -> Bool), Box(p), w) == (∀ y : A, IN(y, W) && R(w, y) → holds((W, R), V, op_minus_minus_gt(Box(p), p), y))"), t16)
-  let t36 = @meson.asm_meson_tac(@list.List([@gl.itf()]))
-  let t35 = @simp.once_rewrite_tac(@list.List([@modal.holds()]))
+  let t36 = @meson.asm_meson_tac(@list.List([@gl.thm("ITF")]))
+  let t35 = @simp.once_rewrite_tac(@list.List([@modal.thm("holds")]))
   let t33 = @meson.meson_tac(@list.List([]))
   let t34 = @list.List([@tactics.then_tac(@tactics.pop_assum(fn(x30 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s31 = @tactics.mp_tac(x30)
@@ -46,32 +46,26 @@ fn step_2() -> Unit raise {
     }
   }), t33), @tactics.all_tac])
   let t28 = @meson.asm_meson_tac(@list.List([]))
-  let t27 = @simp.once_rewrite_tac(@list.List([@modal.holds()]))
+  let t27 = @simp.once_rewrite_tac(@list.List([@modal.thm("holds")]))
   let t26 = @simp.asm_simp_tac(@list.List([holds_box_eq]))
   let t29 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t26), t27), t28), @tactics.all_tac])
   let t25 = @tactics.match_mp_tac(@meson.meson(@list.List([]), @term_syntax.parse_term("(P : Bool) && (P → (Q : Bool)) → P && Q")))
-  let t24 = @list.List([@meson.asm_meson_tac(@list.List([@gl.itf()])), @tactics.all_tac])
+  let t24 = @list.List([@meson.asm_meson_tac(@list.List([@gl.thm("ITF")])), @tactics.all_tac])
   let t23 = @simp.asm_rewrite_tac(@list.List([]))
   let t22 = @tactics.first_x_assum(@tactics.match_mp_tac)
   let t21 = @tactics.repeat_tac(@tactics.strip_tac)
   let t20 = @theorems.intro_tac("itf")
   let t19 = @tactics.repeat_tac(@tactics.gen_tac)
-  let t18 = @simp.rewrite_tac(@list.List([@modal.valid(), @pair.forall_pair_thm(), @modal.holds_in()]))
+  let t18 = @simp.rewrite_tac(@list.List([@modal.thm("valid"), @pair.thm("FORALL_PAIR_THM"), @modal.thm("holds_in")]))
   let t17 = @tactics.match_mp_tac(completeness_theorem_num)
-  let t37 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@theorems.imp_imp()]))), @tactics.disch_tac), t17), t18), t19), t20), t21), t22), t23), @tactics.conj_tac), t24), t25), @tactics.conj_tac), t29), @tactics.disch_tac), @tactics.conj_tac), t34), t35), t36)
+  let t37 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@theorems.thm("IMP_IMP")]))), @tactics.disch_tac), t17), t18), t19), t20), t21), t22), t23), @tactics.conj_tac), t24), t25), @tactics.conj_tac), t29), @tactics.disch_tac), @tactics.conj_tac), t34), t35), t36)
   thm_store.set("COMPLETENESS_NUM", @tactics.prove(@term_syntax.parse_term("∀ p : Form, (∀ W : (Num) -> Bool, ∀ R : (Num, Num) -> Bool, ∀ V : (List[Char], Num) -> Bool, ∀ w : Num, (∀ x : Num, ∀ y : Num, ∀ z : Num, R(y, z) → R(x, y) → R(x, z)) && (∀ p : Form, ∀ w : Num, IN(w, W) && (∀ y : Num, IN(y, W) && R(w, y) && holds((W, R), V, Box(p), y) → holds((W, R), V, p, y)) → holds((W, R), V, Box(p), w)) && (∀ Q : Bool, ∀ p : Form, ∀ w : Num, IN(w, W) && (∀ y : Num, IN(y, W) && R(w, y) && holds((W, R), V, Box(p), y) → holds((W, R), V, p, y) || Q) → holds((W, R), V, Box(p), w) || Q) && (∀ w : Num, ∀ w' : Num, R(w, w') → (∀ p : Form, holds((W, R), V, Box(p), w) → holds((W, R), V, p, w'))) && (∀ p : Form, ∀ w : Num, holds((W, R), V, Box(p), w) → (∀ w' : Num, R(w, w') → holds((W, R), V, p, w'))) && IN(w, W) → holds((W, R), V, p, w)) → op_bar_minus_minus(p)"), t37))
-}
-
-///|
-/// `COMPLETENESS_NUM`
-pub fn completeness_num() -> @kernel.Thm {
-  thm_store.get("COMPLETENESS_NUM")
 }
 
 ///|
 /// DISCARD_TAC
 fn step_3() -> Unit {
-  let truth_tm = @kernel.concl(@bool.truth())
+  let truth_tm = @kernel.concl(@bool.thm("TRUTH"))
   discard_tac_c.set(fn(x38 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let th = x38
     let tm = @kernel.concl(th)
@@ -190,7 +184,7 @@ fn step_6() -> Unit raise {
     fn(x69 : @kernel.Term) -> @kernel.Thm raise {
       s68(x69)
     }
-  }, @list.List([holds_nnfc_unfold(), @theorems.or_clauses(), @theorems.and_clauses()])), @canon.nnfc_conv))
+  }, @list.List([thm_store.get("HOLDS_NNFC_UNFOLD"), @theorems.thm("OR_CLAUSES"), @theorems.thm("AND_CLAUSES")])), @canon.nnfc_conv))
 }
 
 ///|
@@ -502,7 +496,7 @@ fn step_13() -> Unit raise {
   let t146 = @tactics.try_tac(neg_right_tac(holds_tac))
   let t145 = @tactics.repeat_tac(@tactics.conj_tac)
   let t144 = @tactics.conv_tac(@canon.cnf_conv)
-  let t143 = @simp.pure_asm_rewrite_tac(@list.List([@theorems.and_clauses(), @theorems.or_clauses(), @class.not_clauses()]))
+  let t143 = @simp.pure_asm_rewrite_tac(@list.List([@theorems.thm("AND_CLAUSES"), @theorems.thm("OR_CLAUSES"), @class.thm("NOT_CLAUSES")]))
   gl_right_tac_c.set(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.conv_tac(holds_nnfc_unfold_conv), t143), t144), t145), t146))
 }
 
@@ -615,8 +609,8 @@ fn step_18() -> Unit raise {
   let t168 = @tactics.repeat_tac(@tactics.gen_tac)
   let t167 = @theorems.intro_tac("trans boxr1 boxr2 boxl1 boxl2 w")
   let t166 = @tactics.repeat_tac(@tactics.gen_tac)
-  let t165 = @tactics.match_mp_tac(completeness_num())
-  let t164 = @simp.rewrite_tac(@list.List([@modal.diam_def(), @modal.dotbox_def()]))
+  let t165 = @tactics.match_mp_tac(thm_store.get("COMPLETENESS_NUM"))
+  let t164 = @simp.rewrite_tac(@list.List([@modal.thm("diam_DEF"), @modal.thm("dotbox_DEF")]))
   let t163 = @tactics.repeat_tac(@tactics.gen_tac)
   let t162 = @tactics.repeat_tac(@tactics.conv_tac(@pair.let_conv))
   gl_tac_c.set(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t162), t163), t164), t165), t166), t167), t168), inner_gl_tac), gl_build_countermodel))
@@ -645,21 +639,9 @@ fn step_19() -> Unit raise {
 }
 
 ///|
-/// `GL_second_incompleteness_theorem`
-pub fn gl_second_incompleteness_theorem() -> @kernel.Thm {
-  thm_store.get("GL_second_incompleteness_theorem")
-}
-
-///|
 /// GL_PA_ignorance
 fn step_20() -> Unit raise {
   thm_store.set("GL_PA_ignorance", @lib.time(gl_rule, @term_syntax.parse_term("∀ p : Form, op_bar_minus_minus(op_lt_minus_gt(Box(False), Box(Diam(p))))")))
-}
-
-///|
-/// `GL_PA_ignorance`
-pub fn gl_pa_ignorance() -> @kernel.Thm {
-  thm_store.get("GL_PA_ignorance")
 }
 
 ///|
@@ -669,21 +651,9 @@ fn step_21() -> Unit raise {
 }
 
 ///|
-/// `GL_PA_undecidability_of_consistency`
-pub fn gl_pa_undecidability_of_consistency() -> @kernel.Thm {
-  thm_store.get("GL_PA_undecidability_of_consistency")
-}
-
-///|
 /// GL_undecidability_of_Godels_formula
 fn step_22() -> Unit raise {
   thm_store.set("GL_undecidability_of_Godels_formula", @lib.time(gl_rule, @term_syntax.parse_term("∀ p : Form, op_bar_minus_minus(op_minus_minus_gt(op_amp_amp(Box(op_lt_minus_gt(p, Not(Box(p)))), Not(Box(Box(False)))), op_amp_amp(Not(Box(p)), Not(Box(Not(p))))))")))
-}
-
-///|
-/// `GL_undecidability_of_Godels_formula`
-pub fn gl_undecidability_of_godels_formula() -> @kernel.Thm {
-  thm_store.get("GL_undecidability_of_Godels_formula")
 }
 
 ///|
@@ -693,33 +663,15 @@ fn step_23() -> Unit raise {
 }
 
 ///|
-/// `GL_reflection_and_iterated_consistency`
-pub fn gl_reflection_and_iterated_consistency() -> @kernel.Thm {
-  thm_store.get("GL_reflection_and_iterated_consistency")
-}
-
-///|
 /// GL_Godel_sentence_equiconsistent_consistency
 fn step_24() -> Unit raise {
   thm_store.set("GL_Godel_sentence_equiconsistent_consistency", @lib.time(gl_rule, @term_syntax.parse_term("∀ p : Form, op_bar_minus_minus(op_lt_minus_gt(Box(op_lt_minus_gt(p, Not(Box(p)))), Box(op_lt_minus_gt(p, Not(Box(False))))))")))
 }
 
 ///|
-/// `GL_Godel_sentence_equiconsistent_consistency`
-pub fn gl_godel_sentence_equiconsistent_consistency() -> @kernel.Thm {
-  thm_store.get("GL_Godel_sentence_equiconsistent_consistency")
-}
-
-///|
 /// GL_arithmetical_fixpoint
 fn step_25() -> Unit raise {
   thm_store.set("GL_arithmetical_fixpoint", @lib.time(gl_rule, @term_syntax.parse_term("∀ p : Form, ∀ q : Form, op_bar_minus_minus(op_lt_minus_gt(Dotbox(op_lt_minus_gt(p, Not(Box(op_minus_minus_gt(q, p))))), Dotbox(op_lt_minus_gt(p, Diam(q)))))")))
-}
-
-///|
-/// `GL_arithmetical_fixpoint`
-pub fn gl_arithmetical_fixpoint() -> @kernel.Thm {
-  thm_store.get("GL_arithmetical_fixpoint")
 }
 
 ///|

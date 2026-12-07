@@ -4,16 +4,16 @@
 let thm_store : @theory.Store = @theory.store("Minisat/sat_script")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// AND_IMP
 fn step_1() -> Unit raise {
   let t1 = @tactics.conv_tac(@class.taut)
   thm_store.set("AND_IMP", @tactics.prove(@term_syntax.parse_term("∀ a : Bool, ∀ b : Bool, ∀ c : Bool, (a && b → c) == (a → b → c)"), t1))
-}
-
-///|
-/// `AND_IMP`
-pub fn and_imp() -> @kernel.Thm {
-  thm_store.get("AND_IMP")
 }
 
 ///|
@@ -24,12 +24,6 @@ fn step_2() -> Unit raise {
 }
 
 ///|
-/// `AND_IMP2`
-pub fn and_imp2() -> @kernel.Thm {
-  thm_store.get("AND_IMP2")
-}
-
-///|
 /// AND_IMP3
 fn step_3() -> Unit raise {
   let t3 = @tactics.conv_tac(@class.taut)
@@ -37,21 +31,9 @@ fn step_3() -> Unit raise {
 }
 
 ///|
-/// `AND_IMP3`
-pub fn and_imp3() -> @kernel.Thm {
-  thm_store.get("AND_IMP3")
-}
-
-///|
 /// NOT_NOT
 fn step_4() -> Unit raise {
-  thm_store.set("NOT_NOT", @bool.gen_all(@lib.hd(@bool.conjuncts_rule(@bool.spec_all(@class.not_clauses())))))
-}
-
-///|
-/// `NOT_NOT`
-pub fn not_not() -> @kernel.Thm {
-  thm_store.get("NOT_NOT")
+  thm_store.set("NOT_NOT", @bool.gen_all(@lib.hd(@bool.conjuncts_rule(@bool.spec_all(@class.thm("NOT_CLAUSES"))))))
 }
 
 ///|
@@ -62,22 +44,10 @@ fn step_5() -> Unit raise {
 }
 
 ///|
-/// `AND_INV`
-pub fn and_inv() -> @kernel.Thm {
-  thm_store.get("AND_INV")
-}
-
-///|
 /// AND_INV_IMP
 fn step_6() -> Unit raise {
   let t5 = @tactics.conv_tac(@class.taut)
   thm_store.set("AND_INV_IMP", @tactics.prove(@term_syntax.parse_term("∀ a : Bool, a → !a → false"), t5))
-}
-
-///|
-/// `AND_INV_IMP`
-pub fn and_inv_imp() -> @kernel.Thm {
-  thm_store.get("AND_INV_IMP")
 }
 
 ///|
@@ -88,22 +58,10 @@ fn step_7() -> Unit raise {
 }
 
 ///|
-/// `OR_DUAL`
-pub fn or_dual() -> @kernel.Thm {
-  thm_store.get("OR_DUAL")
-}
-
-///|
 /// OR_DUAL2
 fn step_8() -> Unit raise {
   let t7 = @tactics.conv_tac(@class.taut)
   thm_store.set("OR_DUAL2", @tactics.prove(@term_syntax.parse_term("(!((a : Bool) || (b : Bool)) → false) == ((a → false) → !b → false)"), t7))
-}
-
-///|
-/// `OR_DUAL2`
-pub fn or_dual2() -> @kernel.Thm {
-  thm_store.get("OR_DUAL2")
 }
 
 ///|
@@ -114,22 +72,10 @@ fn step_9() -> Unit raise {
 }
 
 ///|
-/// `OR_DUAL3`
-pub fn or_dual3() -> @kernel.Thm {
-  thm_store.get("OR_DUAL3")
-}
-
-///|
 /// AND_INV2
 fn step_10() -> Unit raise {
   let t9 = @tactics.conv_tac(@class.taut)
   thm_store.set("AND_INV2", @tactics.prove(@term_syntax.parse_term("(!(a : Bool) → false) → (a → false) → false"), t9))
-}
-
-///|
-/// `AND_INV2`
-pub fn and_inv2() -> @kernel.Thm {
-  thm_store.get("AND_INV2")
 }
 
 ///|
@@ -140,22 +86,10 @@ fn step_11() -> Unit raise {
 }
 
 ///|
-/// `NOT_ELIM2`
-pub fn not_elim2() -> @kernel.Thm {
-  thm_store.get("NOT_ELIM2")
-}
-
-///|
 /// IMP_F_EQ_F
 fn step_12() -> Unit raise {
   let t11 = @tactics.conv_tac(@class.taut)
   thm_store.set("IMP_F_EQ_F", @tactics.prove(@term_syntax.parse_term("∀ t : Bool, (t → false) == (t == false)"), t11))
-}
-
-///|
-/// `IMP_F_EQ_F`
-pub fn imp_f_eq_f() -> @kernel.Thm {
-  thm_store.get("IMP_F_EQ_F")
 }
 
 ///|

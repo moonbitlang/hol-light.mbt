@@ -15,797 +15,797 @@ test "Formal_ineqs/taylor/theory/taylor_interval-compiled matches Formal_ineqs/t
   log.capture_stdout()
   // BEGIN generated theorem list
   log.attempt("Taylor_interval.derivative", () => {
-    sthm(@taylor_interval_compiled.derivative())
+    sthm(@taylor_interval_compiled.thm("derivative"))
   })
   log.attempt("Taylor_interval.nth_derivative", () => {
-    sthm(@taylor_interval_compiled.nth_derivative())
+    sthm(@taylor_interval_compiled.thm("nth_derivative"))
   })
   log.attempt("Taylor_interval.nth_differentiable", () => {
-    sthm(@taylor_interval_compiled.nth_differentiable())
+    sthm(@taylor_interval_compiled.thm("nth_differentiable"))
   })
   log.attempt("Taylor_interval.nth_differentiable_on", () => {
-    sthm(@taylor_interval_compiled.nth_differentiable_on())
+    sthm(@taylor_interval_compiled.thm("nth_differentiable_on"))
   })
   log.attempt("Taylor_interval.nth_differentiable_on_int", () => {
-    sthm(@taylor_interval_compiled.nth_differentiable_on_int())
+    sthm(@taylor_interval_compiled.thm("nth_differentiable_on_int"))
   })
   log.attempt("Taylor_interval.nth_diff_weak", () => {
-    sthm(@taylor_interval_compiled.nth_diff_weak())
+    sthm(@taylor_interval_compiled.thm("nth_diff_weak"))
   })
   log.attempt("Taylor_interval.nth_diff_strong", () => {
-    sthm(@taylor_interval_compiled.nth_diff_strong())
+    sthm(@taylor_interval_compiled.thm("nth_diff_strong"))
   })
   log.attempt("Taylor_interval.nth_diff_strong_int", () => {
-    sthm(@taylor_interval_compiled.nth_diff_strong_int())
+    sthm(@taylor_interval_compiled.thm("nth_diff_strong_int"))
   })
   log.attempt("Taylor_interval.derivative_eq_real_derivative", () => {
-    sthm(@taylor_interval_compiled.derivative_eq_real_derivative_v1())
+    sthm(@taylor_interval_compiled.thm("derivative_eq_real_derivative#v1"))
   })
   log.attempt("Taylor_interval.has_derivative_cond", () => {
-    sthm(@taylor_interval_compiled.has_derivative_cond_v1())
+    sthm(@taylor_interval_compiled.thm("has_derivative_cond#v1"))
   })
   log.attempt("Taylor_interval.has_derivative_alt", () => {
-    sthm(@taylor_interval_compiled.has_derivative_alt_v1())
+    sthm(@taylor_interval_compiled.thm("has_derivative_alt#v1"))
   })
   log.attempt("Taylor_interval.derivative_unique", () => {
-    sthm(@taylor_interval_compiled.derivative_unique_v1())
+    sthm(@taylor_interval_compiled.thm("derivative_unique#v1"))
   })
   log.attempt("Taylor_interval.derivative_unique_on", () => {
-    sthm(@taylor_interval_compiled.derivative_unique_on_v1())
+    sthm(@taylor_interval_compiled.thm("derivative_unique_on#v1"))
   })
   log.attempt("Taylor_interval.has_derivative_lemma", () => {
-    sthm(@taylor_interval_compiled.has_derivative_lemma_v1())
+    sthm(@taylor_interval_compiled.thm("has_derivative_lemma#v1"))
   })
   log.attempt("Taylor_interval.nth_derivative0", () => {
-    sthm(@taylor_interval_compiled.nth_derivative0_v1())
+    sthm(@taylor_interval_compiled.thm("nth_derivative0#v1"))
   })
   log.attempt("Taylor_interval.nth_derivativeS", () => {
-    sthm(@taylor_interval_compiled.nth_derivatives_v1())
+    sthm(@taylor_interval_compiled.thm("nth_derivativeS#v1"))
   })
   log.attempt("Taylor_interval.nth_Sderivative", () => {
-    sthm(@taylor_interval_compiled.nth_sderivative_v1())
+    sthm(@taylor_interval_compiled.thm("nth_Sderivative#v1"))
   })
   log.attempt("Taylor_interval.nth_derivative1", () => {
-    sthm(@taylor_interval_compiled.nth_derivative1_v1())
+    sthm(@taylor_interval_compiled.thm("nth_derivative1#v1"))
   })
   log.attempt("Taylor_interval.nth_derivative2", () => {
-    sthm(@taylor_interval_compiled.nth_derivative2_v1())
+    sthm(@taylor_interval_compiled.thm("nth_derivative2#v1"))
   })
   log.attempt("Taylor_interval.nth_diff_continuous", () => {
-    sthm(@taylor_interval_compiled.nth_diff_continuous_v1())
+    sthm(@taylor_interval_compiled.thm("nth_diff_continuous#v1"))
   })
   log.attempt("Taylor_interval.nth_differentiable_cond", () => {
-    sthm(@taylor_interval_compiled.nth_differentiable_cond_v1())
+    sthm(@taylor_interval_compiled.thm("nth_differentiable_cond#v1"))
   })
   log.attempt("Taylor_interval.nth_differentiable_on_cond", () => {
-    sthm(@taylor_interval_compiled.nth_differentiable_on_cond_v1())
+    sthm(@taylor_interval_compiled.thm("nth_differentiable_on_cond#v1"))
   })
   log.attempt("Taylor_interval.nth_differentiable_eq", () => {
-    sthm(@taylor_interval_compiled.nth_differentiable_eq_v1())
+    sthm(@taylor_interval_compiled.thm("nth_differentiable_eq#v1"))
   })
   log.attempt("Taylor_interval.nth_differentiable_on_int2", () => {
-    sthm(@taylor_interval_compiled.nth_differentiable_on_int2_v1())
+    sthm(@taylor_interval_compiled.thm("nth_differentiable_on_int2#v1"))
   })
   log.attempt("Taylor_interval.nth_mth_diff", () => {
-    sthm(@taylor_interval_compiled.nth_mth_diff_v1())
+    sthm(@taylor_interval_compiled.thm("nth_mth_diff#v1"))
   })
   log.attempt("Taylor_interval.nth_differentiable1", () => {
-    sthm(@taylor_interval_compiled.nth_differentiable1_v1())
+    sthm(@taylor_interval_compiled.thm("nth_differentiable1#v1"))
   })
   log.attempt("Taylor_interval.nth_diff_imp_diff", () => {
-    sthm(@taylor_interval_compiled.nth_diff_imp_diff_v1())
+    sthm(@taylor_interval_compiled.thm("nth_diff_imp_diff#v1"))
   })
   log.attempt("Taylor_interval.nth_derivative_continuous", () => {
-    sthm(@taylor_interval_compiled.nth_derivative_continuous_v1())
+    sthm(@taylor_interval_compiled.thm("nth_derivative_continuous#v1"))
   })
   log.attempt("Taylor_interval.ith_derivative_differentiable", () => {
-    sthm(@taylor_interval_compiled.ith_derivative_differentiable_v1())
+    sthm(@taylor_interval_compiled.thm("ith_derivative_differentiable#v1"))
   })
   log.attempt("Taylor_interval.nth_diff_strong_imp_diff", () => {
-    sthm(@taylor_interval_compiled.nth_diff_strong_imp_diff_v1())
+    sthm(@taylor_interval_compiled.thm("nth_diff_strong_imp_diff#v1"))
   })
   log.attempt("Taylor_interval.HAS_REAL_DERIVATIVE_ABS_POS", () => {
-    sthm(@taylor_interval_compiled.has_real_derivative_abs_pos_v3())
+    sthm(@taylor_interval_compiled.thm("HAS_REAL_DERIVATIVE_ABS_POS#v3"))
   })
   log.attempt("Taylor_interval.HAS_REAL_DERIVATIVE_ABS_NEG", () => {
-    sthm(@taylor_interval_compiled.has_real_derivative_abs_neg_v3())
+    sthm(@taylor_interval_compiled.thm("HAS_REAL_DERIVATIVE_ABS_NEG#v3"))
   })
   log.attempt("Taylor_interval.derivative_x", () => {
-    sthm(@taylor_interval_compiled.derivative_x_v3())
+    sthm(@taylor_interval_compiled.thm("derivative_x#v3"))
   })
   log.attempt("Taylor_interval.derivative_const", () => {
-    sthm(@taylor_interval_compiled.derivative_const_v3())
+    sthm(@taylor_interval_compiled.thm("derivative_const#v3"))
   })
   log.attempt("Taylor_interval.derivative_abs_pos", () => {
-    sthm(@taylor_interval_compiled.derivative_abs_pos_v3())
+    sthm(@taylor_interval_compiled.thm("derivative_abs_pos#v3"))
   })
   log.attempt("Taylor_interval.derivative_abs_neg", () => {
-    sthm(@taylor_interval_compiled.derivative_abs_neg_v3())
+    sthm(@taylor_interval_compiled.thm("derivative_abs_neg#v3"))
   })
   log.attempt("Taylor_interval.derivative_pow_x", () => {
-    sthm(@taylor_interval_compiled.derivative_pow_x_v3())
+    sthm(@taylor_interval_compiled.thm("derivative_pow_x#v3"))
   })
   log.attempt("Taylor_interval.derivative_pow2_x", () => {
-    sthm(@taylor_interval_compiled.derivative_pow2_x_v3())
+    sthm(@taylor_interval_compiled.thm("derivative_pow2_x#v3"))
   })
   log.attempt("Taylor_interval.derivative_pow3_x", () => {
-    sthm(@taylor_interval_compiled.derivative_pow3_x_v3())
+    sthm(@taylor_interval_compiled.thm("derivative_pow3_x#v3"))
   })
   log.attempt("Taylor_interval.derivative_inv", () => {
-    sthm(@taylor_interval_compiled.derivative_inv_v3())
+    sthm(@taylor_interval_compiled.thm("derivative_inv#v3"))
   })
   log.attempt("Taylor_interval.derivative_atn", () => {
-    sthm(@taylor_interval_compiled.derivative_atn_v3())
+    sthm(@taylor_interval_compiled.thm("derivative_atn#v3"))
   })
   log.attempt("Taylor_interval.derivative_exp", () => {
-    sthm(@taylor_interval_compiled.derivative_exp_v3())
+    sthm(@taylor_interval_compiled.thm("derivative_exp#v3"))
   })
   log.attempt("Taylor_interval.derivative_log", () => {
-    sthm(@taylor_interval_compiled.derivative_log_v3())
+    sthm(@taylor_interval_compiled.thm("derivative_log#v3"))
   })
   log.attempt("Taylor_interval.derivative_sin", () => {
-    sthm(@taylor_interval_compiled.derivative_sin_v3())
+    sthm(@taylor_interval_compiled.thm("derivative_sin#v3"))
   })
   log.attempt("Taylor_interval.derivative_cos", () => {
-    sthm(@taylor_interval_compiled.derivative_cos_v3())
+    sthm(@taylor_interval_compiled.thm("derivative_cos#v3"))
   })
   log.attempt("Taylor_interval.derivative_asn", () => {
-    sthm(@taylor_interval_compiled.derivative_asn_v3())
+    sthm(@taylor_interval_compiled.thm("derivative_asn#v3"))
   })
   log.attempt("Taylor_interval.derivative_acs", () => {
-    sthm(@taylor_interval_compiled.derivative_acs_v3())
+    sthm(@taylor_interval_compiled.thm("derivative_acs#v3"))
   })
   log.attempt("Taylor_interval.derivative_sqrt", () => {
-    sthm(@taylor_interval_compiled.derivative_sqrt_v3())
+    sthm(@taylor_interval_compiled.thm("derivative_sqrt#v3"))
   })
   log.attempt("Taylor_interval.derivative_matan", () => {
-    sthm(@taylor_interval_compiled.derivative_matan_v3())
+    sthm(@taylor_interval_compiled.thm("derivative_matan#v3"))
   })
   log.attempt("Taylor_interval.matan_differentiable", () => {
-    sthm(@taylor_interval_compiled.matan_differentiable_v3())
+    sthm(@taylor_interval_compiled.thm("matan_differentiable#v3"))
   })
   log.attempt("Taylor_interval.derivative_composition", () => {
-    sthm(@taylor_interval_compiled.derivative_composition_v3())
+    sthm(@taylor_interval_compiled.thm("derivative_composition#v3"))
   })
   log.attempt("Taylor_interval.REAL_DIFFERENTIABLE_AT_INV", () => {
-    sthm(@taylor_interval_compiled.real_differentiable_at_inv_v4())
+    sthm(@taylor_interval_compiled.thm("REAL_DIFFERENTIABLE_AT_INV#v4"))
   })
   log.attempt("Taylor_interval.REAL_DIFFERENTIABLE_AT_ABS_POS", () => {
-    sthm(@taylor_interval_compiled.real_differentiable_at_abs_pos_v4())
+    sthm(@taylor_interval_compiled.thm("REAL_DIFFERENTIABLE_AT_ABS_POS#v4"))
   })
   log.attempt("Taylor_interval.REAL_DIFFERENTIABLE_AT_ABS_NEG", () => {
-    sthm(@taylor_interval_compiled.real_differentiable_at_abs_neg_v4())
+    sthm(@taylor_interval_compiled.thm("REAL_DIFFERENTIABLE_AT_ABS_NEG#v4"))
   })
   log.attempt("Taylor_interval.derivative_compose_abs_pos", () => {
-    sthm(@taylor_interval_compiled.derivative_compose_abs_pos_v4())
+    sthm(@taylor_interval_compiled.thm("derivative_compose_abs_pos#v4"))
   })
   log.attempt("Taylor_interval.derivative_compose_abs_neg", () => {
-    sthm(@taylor_interval_compiled.derivative_compose_abs_neg_v4())
+    sthm(@taylor_interval_compiled.thm("derivative_compose_abs_neg#v4"))
   })
   log.attempt("Taylor_interval.derivative_compose_pow", () => {
-    sthm(@taylor_interval_compiled.derivative_compose_pow_v4())
+    sthm(@taylor_interval_compiled.thm("derivative_compose_pow#v4"))
   })
   log.attempt("Taylor_interval.derivative_compose_pow2", () => {
-    sthm(@taylor_interval_compiled.derivative_compose_pow2_v4())
+    sthm(@taylor_interval_compiled.thm("derivative_compose_pow2#v4"))
   })
   log.attempt("Taylor_interval.derivative_compose_pow3", () => {
-    sthm(@taylor_interval_compiled.derivative_compose_pow3_v4())
+    sthm(@taylor_interval_compiled.thm("derivative_compose_pow3#v4"))
   })
   log.attempt("Taylor_interval.derivative_compose_atn", () => {
-    sthm(@taylor_interval_compiled.derivative_compose_atn_v4())
+    sthm(@taylor_interval_compiled.thm("derivative_compose_atn#v4"))
   })
   log.attempt("Taylor_interval.derivative_compose_exp", () => {
-    sthm(@taylor_interval_compiled.derivative_compose_exp_v4())
+    sthm(@taylor_interval_compiled.thm("derivative_compose_exp#v4"))
   })
   log.attempt("Taylor_interval.derivative_compose_log", () => {
-    sthm(@taylor_interval_compiled.derivative_compose_log_v4())
+    sthm(@taylor_interval_compiled.thm("derivative_compose_log#v4"))
   })
   log.attempt("Taylor_interval.derivative_compose_cos", () => {
-    sthm(@taylor_interval_compiled.derivative_compose_cos_v4())
+    sthm(@taylor_interval_compiled.thm("derivative_compose_cos#v4"))
   })
   log.attempt("Taylor_interval.derivative_compose_sin", () => {
-    sthm(@taylor_interval_compiled.derivative_compose_sin_v4())
+    sthm(@taylor_interval_compiled.thm("derivative_compose_sin#v4"))
   })
   log.attempt("Taylor_interval.derivative_compose_inv", () => {
-    sthm(@taylor_interval_compiled.derivative_compose_inv_v4())
+    sthm(@taylor_interval_compiled.thm("derivative_compose_inv#v4"))
   })
   log.attempt("Taylor_interval.derivative_compose_sqrt", () => {
-    sthm(@taylor_interval_compiled.derivative_compose_sqrt_v4())
+    sthm(@taylor_interval_compiled.thm("derivative_compose_sqrt#v4"))
   })
   log.attempt("Taylor_interval.derivative_compose_acs", () => {
-    sthm(@taylor_interval_compiled.derivative_compose_acs_v4())
+    sthm(@taylor_interval_compiled.thm("derivative_compose_acs#v4"))
   })
   log.attempt("Taylor_interval.derivative_compose_asn", () => {
-    sthm(@taylor_interval_compiled.derivative_compose_asn_v4())
+    sthm(@taylor_interval_compiled.thm("derivative_compose_asn#v4"))
   })
   log.attempt("Taylor_interval.derivative_compose_matan", () => {
-    sthm(@taylor_interval_compiled.derivative_compose_matan_v4())
+    sthm(@taylor_interval_compiled.thm("derivative_compose_matan#v4"))
   })
   log.attempt("Taylor_interval.derivative_scale", () => {
-    sthm(@taylor_interval_compiled.derivative_scale_v2())
+    sthm(@taylor_interval_compiled.thm("derivative_scale#v2"))
   })
   log.attempt("Taylor_interval.derivative_neg", () => {
-    sthm(@taylor_interval_compiled.derivative_neg_v2())
+    sthm(@taylor_interval_compiled.thm("derivative_neg#v2"))
   })
   log.attempt("Taylor_interval.derivative_pow", () => {
-    sthm(@taylor_interval_compiled.derivative_pow_v2())
+    sthm(@taylor_interval_compiled.thm("derivative_pow#v2"))
   })
   log.attempt("Taylor_interval.derivative_add", () => {
-    sthm(@taylor_interval_compiled.derivative_add_v2())
+    sthm(@taylor_interval_compiled.thm("derivative_add#v2"))
   })
   log.attempt("Taylor_interval.derivative_mul", () => {
-    sthm(@taylor_interval_compiled.derivative_mul_v2())
+    sthm(@taylor_interval_compiled.thm("derivative_mul#v2"))
   })
   log.attempt("Taylor_interval.derivative_sub", () => {
-    sthm(@taylor_interval_compiled.derivative_sub_v2())
+    sthm(@taylor_interval_compiled.thm("derivative_sub#v2"))
   })
   log.attempt("Taylor_interval.derivative_div", () => {
-    sthm(@taylor_interval_compiled.derivative_div_v2())
+    sthm(@taylor_interval_compiled.thm("derivative_div#v2"))
   })
   log.attempt("Taylor_interval.differentiable_sum_numseg", () => {
-    sthm(@taylor_interval_compiled.differentiable_sum_numseg_v2())
+    sthm(@taylor_interval_compiled.thm("differentiable_sum_numseg#v2"))
   })
   log.attempt("Taylor_interval.derivative_sum_numseg", () => {
-    sthm(@taylor_interval_compiled.derivative_sum_numseg_v2())
+    sthm(@taylor_interval_compiled.thm("derivative_sum_numseg#v2"))
   })
   log.attempt("Taylor_interval.HAS_REAL_DERIVATIVE_LOCAL", () => {
-    sthm(@taylor_interval_compiled.has_real_derivative_local_v1())
+    sthm(@taylor_interval_compiled.thm("HAS_REAL_DERIVATIVE_LOCAL#v1"))
   })
   log.attempt("Taylor_interval.differentiable_local", () => {
-    sthm(@taylor_interval_compiled.differentiable_local_v1())
+    sthm(@taylor_interval_compiled.thm("differentiable_local#v1"))
   })
   log.attempt("Taylor_interval.nth_derivative_scale_strong", () => {
-    sthm(@taylor_interval_compiled.nth_derivative_scale_strong_v2())
+    sthm(@taylor_interval_compiled.thm("nth_derivative_scale_strong#v2"))
   })
   log.attempt("Taylor_interval.nth_derivative_scale_strong_all", () => {
-    sthm(@taylor_interval_compiled.nth_derivative_scale_strong_all_v2())
+    sthm(@taylor_interval_compiled.thm("nth_derivative_scale_strong_all#v2"))
   })
   log.attempt("Taylor_interval.nth_derivative_scale", () => {
-    sthm(@taylor_interval_compiled.nth_derivative_scale_v2())
+    sthm(@taylor_interval_compiled.thm("nth_derivative_scale#v2"))
   })
   log.attempt("Taylor_interval.nth_diff_scale", () => {
-    sthm(@taylor_interval_compiled.nth_diff_scale_v2())
+    sthm(@taylor_interval_compiled.thm("nth_diff_scale#v2"))
   })
   log.attempt("Taylor_interval.nth_derivative_add_strong", () => {
-    sthm(@taylor_interval_compiled.nth_derivative_add_strong_v2())
+    sthm(@taylor_interval_compiled.thm("nth_derivative_add_strong#v2"))
   })
   log.attempt("Taylor_interval.nth_derivative_add_strong_all", () => {
-    sthm(@taylor_interval_compiled.nth_derivative_add_strong_all_v2())
+    sthm(@taylor_interval_compiled.thm("nth_derivative_add_strong_all#v2"))
   })
   log.attempt("Taylor_interval.nth_derivative_add", () => {
-    sthm(@taylor_interval_compiled.nth_derivative_add_v4())
+    sthm(@taylor_interval_compiled.thm("nth_derivative_add#v4"))
   })
   log.attempt("Taylor_interval.nth_diff_add", () => {
-    sthm(@taylor_interval_compiled.nth_diff_add_v2())
+    sthm(@taylor_interval_compiled.thm("nth_diff_add#v2"))
   })
   log.attempt("Taylor_interval.nth_derivative_sub_strong", () => {
-    sthm(@taylor_interval_compiled.nth_derivative_sub_strong_v2())
+    sthm(@taylor_interval_compiled.thm("nth_derivative_sub_strong#v2"))
   })
   log.attempt("Taylor_interval.nth_derivative_sub_strong_all", () => {
-    sthm(@taylor_interval_compiled.nth_derivative_sub_strong_all_v2())
+    sthm(@taylor_interval_compiled.thm("nth_derivative_sub_strong_all#v2"))
   })
   log.attempt("Taylor_interval.nth_derivative_sub", () => {
-    sthm(@taylor_interval_compiled.nth_derivative_sub_v2())
+    sthm(@taylor_interval_compiled.thm("nth_derivative_sub#v2"))
   })
   log.attempt("Taylor_interval.nth_diff_sub", () => {
-    sthm(@taylor_interval_compiled.nth_diff_sub_v2())
+    sthm(@taylor_interval_compiled.thm("nth_diff_sub#v2"))
   })
   log.attempt("Taylor_interval.nth_derivative_mul_strong", () => {
-    sthm(@taylor_interval_compiled.nth_derivative_mul_strong_v2())
+    sthm(@taylor_interval_compiled.thm("nth_derivative_mul_strong#v2"))
   })
   log.attempt("Taylor_interval.nth_derivative_mul_strong_all", () => {
-    sthm(@taylor_interval_compiled.nth_derivative_mul_strong_all_v2())
+    sthm(@taylor_interval_compiled.thm("nth_derivative_mul_strong_all#v2"))
   })
   log.attempt("Taylor_interval.nth_derivative_mul", () => {
-    sthm(@taylor_interval_compiled.nth_derivative_mul_v2())
+    sthm(@taylor_interval_compiled.thm("nth_derivative_mul#v2"))
   })
   log.attempt("Taylor_interval.nth_diff_mul", () => {
-    sthm(@taylor_interval_compiled.nth_diff_mul_v2())
+    sthm(@taylor_interval_compiled.thm("nth_diff_mul#v2"))
   })
   log.attempt("Taylor_interval.lin_approx", () => {
-    sthm(@taylor_interval_compiled.lin_approx())
+    sthm(@taylor_interval_compiled.thm("lin_approx"))
   })
   log.attempt("Taylor_interval.has_bounded_second_derivative", () => {
-    sthm(@taylor_interval_compiled.has_bounded_second_derivative())
+    sthm(@taylor_interval_compiled.thm("has_bounded_second_derivative"))
   })
   log.attempt("Taylor_interval.taylor_interval", () => {
-    sthm(@taylor_interval_compiled.taylor_interval())
+    sthm(@taylor_interval_compiled.thm("taylor_interval"))
   })
   log.attempt("Taylor_interval.nth_diff_strong_imp_diff_int", () => {
-    sthm(@taylor_interval_compiled.nth_diff_strong_imp_diff_int())
+    sthm(@taylor_interval_compiled.thm("nth_diff_strong_imp_diff_int"))
   })
   log.attempt("Taylor_interval.has_bounded_second_derivative_old", () => {
-    sthm(@taylor_interval_compiled.has_bounded_second_derivative_old())
+    sthm(@taylor_interval_compiled.thm("has_bounded_second_derivative_old"))
   })
   log.attempt("Taylor_interval.exists_and_left", () => {
-    sthm(@taylor_interval_compiled.exists_and_left())
+    sthm(@taylor_interval_compiled.thm("exists_and_left"))
   })
   log.attempt("Taylor_interval.lim_ineq", () => {
-    sthm(@taylor_interval_compiled.lim_ineq())
+    sthm(@taylor_interval_compiled.thm("lim_ineq"))
   })
   log.attempt("Taylor_interval.continuous_leq", () => {
-    sthm(@taylor_interval_compiled.continuous_leq())
+    sthm(@taylor_interval_compiled.thm("continuous_leq"))
   })
   log.attempt("Taylor_interval.continuous_reflection", () => {
-    sthm(@taylor_interval_compiled.continuous_reflection())
+    sthm(@taylor_interval_compiled.thm("continuous_reflection"))
   })
   log.attempt("Taylor_interval.continuous_leq_segment", () => {
-    sthm(@taylor_interval_compiled.continuous_leq_segment())
+    sthm(@taylor_interval_compiled.thm("continuous_leq_segment"))
   })
   log.attempt("Taylor_interval.pair_eq", () => {
-    sthm(@taylor_interval_compiled.pair_eq())
+    sthm(@taylor_interval_compiled.thm("pair_eq"))
   })
   log.attempt("Taylor_interval.iabs_alt", () => {
-    sthm(@taylor_interval_compiled.iabs_alt_v1())
+    sthm(@taylor_interval_compiled.thm("iabs_alt#v1"))
   })
   log.attempt("Taylor_interval.iabs_pos", () => {
-    sthm(@taylor_interval_compiled.iabs_pos_v1())
+    sthm(@taylor_interval_compiled.thm("iabs_pos#v1"))
   })
   log.attempt("Taylor_interval.f_continuous", () => {
-    sthm(@taylor_interval_compiled.f_continuous_v1())
+    sthm(@taylor_interval_compiled.thm("f_continuous#v1"))
   })
   log.attempt("Taylor_interval.taylor_error", () => {
-    sthm(@taylor_interval_compiled.taylor_error_v1())
+    sthm(@taylor_interval_compiled.thm("taylor_error#v1"))
   })
   log.attempt("Taylor_interval.taylor_upper_bound", () => {
-    sthm(@taylor_interval_compiled.taylor_upper_bound_v1())
+    sthm(@taylor_interval_compiled.thm("taylor_upper_bound#v1"))
   })
   log.attempt("Taylor_interval.taylor_lower_bound", () => {
-    sthm(@taylor_interval_compiled.taylor_lower_bound_v1())
+    sthm(@taylor_interval_compiled.thm("taylor_lower_bound#v1"))
   })
   log.attempt("Taylor_interval.taylor_derivative_error", () => {
-    sthm(@taylor_interval_compiled.taylor_derivative_error_v1())
+    sthm(@taylor_interval_compiled.thm("taylor_derivative_error#v1"))
   })
   log.attempt("Taylor_interval.derivative_interval", () => {
-    sthm(@taylor_interval_compiled.derivative_interval_v1())
+    sthm(@taylor_interval_compiled.thm("derivative_interval#v1"))
   })
   log.attempt("Taylor_interval.taylor_derivative_upper_bound", () => {
-    sthm(@taylor_interval_compiled.taylor_derivative_upper_bound_v1())
+    sthm(@taylor_interval_compiled.thm("taylor_derivative_upper_bound#v1"))
   })
   log.attempt("Taylor_interval.taylor_derivative_lower_bound", () => {
-    sthm(@taylor_interval_compiled.taylor_derivative_lower_bound_v1())
+    sthm(@taylor_interval_compiled.thm("taylor_derivative_lower_bound#v1"))
   })
   log.attempt("Taylor_interval.lin_approx_eq", () => {
-    sthm(@taylor_interval_compiled.lin_approx_eq_v1())
+    sthm(@taylor_interval_compiled.thm("lin_approx_eq#v1"))
   })
   log.attempt("Taylor_interval.lin_approx_imp_f_interval", () => {
-    sthm(@taylor_interval_compiled.lin_approx_imp_f_interval_v1())
+    sthm(@taylor_interval_compiled.thm("lin_approx_imp_f_interval#v1"))
   })
   log.attempt("Taylor_interval.lin_approx_imp_df_interval", () => {
-    sthm(@taylor_interval_compiled.lin_approx_imp_df_interval_v1())
+    sthm(@taylor_interval_compiled.thm("lin_approx_imp_df_interval#v1"))
   })
   log.attempt("Taylor_interval.lin_approx_imp_f_diff", () => {
-    sthm(@taylor_interval_compiled.lin_approx_imp_f_diff_v1())
+    sthm(@taylor_interval_compiled.thm("lin_approx_imp_f_diff#v1"))
   })
   log.attempt("Taylor_interval.interval_arith_not_zero", () => {
-    sthm(@taylor_interval_compiled.interval_arith_not_zero_v1())
+    sthm(@taylor_interval_compiled.thm("interval_arith_not_zero#v1"))
   })
   log.attempt("Taylor_interval.interval_arith_pos", () => {
-    sthm(@taylor_interval_compiled.interval_arith_pos_v1())
+    sthm(@taylor_interval_compiled.thm("interval_arith_pos#v1"))
   })
   log.attempt("Taylor_interval.interval_arith_neg", () => {
-    sthm(@taylor_interval_compiled.interval_arith_neg_v1())
+    sthm(@taylor_interval_compiled.thm("interval_arith_neg#v1"))
   })
   log.attempt("Taylor_interval.interval_arith_abs", () => {
-    sthm(@taylor_interval_compiled.interval_arith_abs_v1())
+    sthm(@taylor_interval_compiled.thm("interval_arith_abs#v1"))
   })
   log.attempt("Taylor_interval.lin_approx_x", () => {
-    sthm(@taylor_interval_compiled.lin_approx_x_v1())
+    sthm(@taylor_interval_compiled.thm("lin_approx_x#v1"))
   })
   log.attempt("Taylor_interval.lin_approx_const", () => {
-    sthm(@taylor_interval_compiled.lin_approx_const_v1())
+    sthm(@taylor_interval_compiled.thm("lin_approx_const#v1"))
   })
   log.attempt("Taylor_interval.lin_approx_compose_atn", () => {
-    sthm(@taylor_interval_compiled.lin_approx_compose_atn_v2())
+    sthm(@taylor_interval_compiled.thm("lin_approx_compose_atn#v2"))
   })
   log.attempt("Taylor_interval.lin_approx_compose_exp", () => {
-    sthm(@taylor_interval_compiled.lin_approx_compose_exp_v2())
+    sthm(@taylor_interval_compiled.thm("lin_approx_compose_exp#v2"))
   })
   log.attempt("Taylor_interval.lin_approx_compose_log", () => {
-    sthm(@taylor_interval_compiled.lin_approx_compose_log_v2())
+    sthm(@taylor_interval_compiled.thm("lin_approx_compose_log#v2"))
   })
   log.attempt("Taylor_interval.lin_approx_compose_cos", () => {
-    sthm(@taylor_interval_compiled.lin_approx_compose_cos_v2())
+    sthm(@taylor_interval_compiled.thm("lin_approx_compose_cos#v2"))
   })
   log.attempt("Taylor_interval.lin_approx_compose_sin", () => {
-    sthm(@taylor_interval_compiled.lin_approx_compose_sin_v2())
+    sthm(@taylor_interval_compiled.thm("lin_approx_compose_sin#v2"))
   })
   log.attempt("Taylor_interval.lin_approx_compose_inv", () => {
-    sthm(@taylor_interval_compiled.lin_approx_compose_inv_v2())
+    sthm(@taylor_interval_compiled.thm("lin_approx_compose_inv#v2"))
   })
   log.attempt("Taylor_interval.lin_approx_compose_sqrt", () => {
-    sthm(@taylor_interval_compiled.lin_approx_compose_sqrt_v2())
+    sthm(@taylor_interval_compiled.thm("lin_approx_compose_sqrt#v2"))
   })
   log.attempt("Taylor_interval.lin_approx_compose_acs", () => {
-    sthm(@taylor_interval_compiled.lin_approx_compose_acs_v2())
+    sthm(@taylor_interval_compiled.thm("lin_approx_compose_acs#v2"))
   })
   log.attempt("Taylor_interval.lin_approx_compose_asn", () => {
-    sthm(@taylor_interval_compiled.lin_approx_compose_asn_v2())
+    sthm(@taylor_interval_compiled.thm("lin_approx_compose_asn#v2"))
   })
   log.attempt("Taylor_interval.lin_approx_compose_matan", () => {
-    sthm(@taylor_interval_compiled.lin_approx_compose_matan_v2())
+    sthm(@taylor_interval_compiled.thm("lin_approx_compose_matan#v2"))
   })
   log.attempt("Taylor_interval.lin_approx_imp_add_diff", () => {
-    sthm(@taylor_interval_compiled.lin_approx_imp_add_diff_v1())
+    sthm(@taylor_interval_compiled.thm("lin_approx_imp_add_diff#v1"))
   })
   log.attempt("Taylor_interval.lin_approx_imp_sub_diff", () => {
-    sthm(@taylor_interval_compiled.lin_approx_imp_sub_diff_v1())
+    sthm(@taylor_interval_compiled.thm("lin_approx_imp_sub_diff#v1"))
   })
   log.attempt("Taylor_interval.lin_approx_imp_mul_diff", () => {
-    sthm(@taylor_interval_compiled.lin_approx_imp_mul_diff_v1())
+    sthm(@taylor_interval_compiled.thm("lin_approx_imp_mul_diff#v1"))
   })
   log.attempt("Taylor_interval.lin_approx_imp_div_diff", () => {
-    sthm(@taylor_interval_compiled.lin_approx_imp_div_diff_v1())
+    sthm(@taylor_interval_compiled.thm("lin_approx_imp_div_diff#v1"))
   })
   log.attempt("Taylor_interval.lin_approx_scale", () => {
-    sthm(@taylor_interval_compiled.lin_approx_scale_v1())
+    sthm(@taylor_interval_compiled.thm("lin_approx_scale#v1"))
   })
   log.attempt("Taylor_interval.lin_approx_add", () => {
-    sthm(@taylor_interval_compiled.lin_approx_add_v1())
+    sthm(@taylor_interval_compiled.thm("lin_approx_add#v1"))
   })
   log.attempt("Taylor_interval.nth_diff_strong2_eq_alt", () => {
-    sthm(@taylor_interval_compiled.nth_diff_strong2_eq_alt_v1())
+    sthm(@taylor_interval_compiled.thm("nth_diff_strong2_eq_alt#v1"))
   })
   log.attempt("Taylor_interval.nth_diff_strong2_eq", () => {
-    sthm(@taylor_interval_compiled.nth_diff_strong2_eq_v1())
+    sthm(@taylor_interval_compiled.thm("nth_diff_strong2_eq#v1"))
   })
   log.attempt("Taylor_interval.lin_approx_compose", () => {
-    sthm(@taylor_interval_compiled.lin_approx_compose_v1())
+    sthm(@taylor_interval_compiled.thm("lin_approx_compose#v1"))
   })
   log.attempt("Taylor_interval.second_derivative_abs_pos", () => {
-    sthm(@taylor_interval_compiled.second_derivative_abs_pos_v1())
+    sthm(@taylor_interval_compiled.thm("second_derivative_abs_pos#v1"))
   })
   log.attempt("Taylor_interval.second_derivative_abs_neg", () => {
-    sthm(@taylor_interval_compiled.second_derivative_abs_neg_v1())
+    sthm(@taylor_interval_compiled.thm("second_derivative_abs_neg#v1"))
   })
   log.attempt("Taylor_interval.diff2_abs_pos", () => {
-    sthm(@taylor_interval_compiled.diff2_abs_pos_v1())
+    sthm(@taylor_interval_compiled.thm("diff2_abs_pos#v1"))
   })
   log.attempt("Taylor_interval.diff2_abs_neg", () => {
-    sthm(@taylor_interval_compiled.diff2_abs_neg_v1())
+    sthm(@taylor_interval_compiled.thm("diff2_abs_neg#v1"))
   })
   log.attempt("Taylor_interval.pow_x_has_real_derivative", () => {
-    sthm(@taylor_interval_compiled.pow_x_has_real_derivative_v1())
+    sthm(@taylor_interval_compiled.thm("pow_x_has_real_derivative#v1"))
   })
   log.attempt("Taylor_interval.second_derivative_pow_x", () => {
-    sthm(@taylor_interval_compiled.second_derivative_pow_x_v1())
+    sthm(@taylor_interval_compiled.thm("second_derivative_pow_x#v1"))
   })
   log.attempt("Taylor_interval.diff2_pow_x", () => {
-    sthm(@taylor_interval_compiled.diff2_pow_x_v1())
+    sthm(@taylor_interval_compiled.thm("diff2_pow_x#v1"))
   })
   log.attempt("Taylor_interval.second_derivative_pow2_x", () => {
-    sthm(@taylor_interval_compiled.second_derivative_pow2_x_v1())
+    sthm(@taylor_interval_compiled.thm("second_derivative_pow2_x#v1"))
   })
   log.attempt("Taylor_interval.second_derivative_pow3_x", () => {
-    sthm(@taylor_interval_compiled.second_derivative_pow3_x_v1())
+    sthm(@taylor_interval_compiled.thm("second_derivative_pow3_x#v1"))
   })
   log.attempt("Taylor_interval.second_derivative_atn_eq", () => {
-    sthm(@taylor_interval_compiled.second_derivative_atn_eq_v1())
+    sthm(@taylor_interval_compiled.thm("second_derivative_atn_eq#v1"))
   })
   log.attempt("Taylor_interval.second_derivative_atn", () => {
-    sthm(@taylor_interval_compiled.second_derivative_atn_v1())
+    sthm(@taylor_interval_compiled.thm("second_derivative_atn#v1"))
   })
   log.attempt("Taylor_interval.diff2_atn", () => {
-    sthm(@taylor_interval_compiled.diff2_atn_v1())
+    sthm(@taylor_interval_compiled.thm("diff2_atn#v1"))
   })
   log.attempt("Taylor_interval.second_derivative_cos", () => {
-    sthm(@taylor_interval_compiled.second_derivative_cos_v1())
+    sthm(@taylor_interval_compiled.thm("second_derivative_cos#v1"))
   })
   log.attempt("Taylor_interval.diff2_cos", () => {
-    sthm(@taylor_interval_compiled.diff2_cos_v1())
+    sthm(@taylor_interval_compiled.thm("diff2_cos#v1"))
   })
   log.attempt("Taylor_interval.second_derivative_sin", () => {
-    sthm(@taylor_interval_compiled.second_derivative_sin_v1())
+    sthm(@taylor_interval_compiled.thm("second_derivative_sin#v1"))
   })
   log.attempt("Taylor_interval.diff2_sin", () => {
-    sthm(@taylor_interval_compiled.diff2_sin_v1())
+    sthm(@taylor_interval_compiled.thm("diff2_sin#v1"))
   })
   log.attempt("Taylor_interval.second_derivative_exp", () => {
-    sthm(@taylor_interval_compiled.second_derivative_exp_v1())
+    sthm(@taylor_interval_compiled.thm("second_derivative_exp#v1"))
   })
   log.attempt("Taylor_interval.diff2_exp", () => {
-    sthm(@taylor_interval_compiled.diff2_exp_v1())
+    sthm(@taylor_interval_compiled.thm("diff2_exp#v1"))
   })
   log.attempt("Taylor_interval.second_derivative_log", () => {
-    sthm(@taylor_interval_compiled.second_derivative_log_v1())
+    sthm(@taylor_interval_compiled.thm("second_derivative_log#v1"))
   })
   log.attempt("Taylor_interval.diff2_log", () => {
-    sthm(@taylor_interval_compiled.diff2_log_v1())
+    sthm(@taylor_interval_compiled.thm("diff2_log#v1"))
   })
   log.attempt("Taylor_interval.second_derivative_inv", () => {
-    sthm(@taylor_interval_compiled.second_derivative_inv_v1())
+    sthm(@taylor_interval_compiled.thm("second_derivative_inv#v1"))
   })
   log.attempt("Taylor_interval.diff2_inv", () => {
-    sthm(@taylor_interval_compiled.diff2_inv_v1())
+    sthm(@taylor_interval_compiled.thm("diff2_inv#v1"))
   })
   log.attempt("Taylor_interval.SQRT_POW", () => {
-    sthm(@taylor_interval_compiled.sqrt_pow_v1())
+    sthm(@taylor_interval_compiled.thm("SQRT_POW#v1"))
   })
   log.attempt("Taylor_interval.second_derivative_sqrt", () => {
-    sthm(@taylor_interval_compiled.second_derivative_sqrt_v1())
+    sthm(@taylor_interval_compiled.thm("second_derivative_sqrt#v1"))
   })
   log.attempt("Taylor_interval.diff2_sqrt", () => {
-    sthm(@taylor_interval_compiled.diff2_sqrt_v1())
+    sthm(@taylor_interval_compiled.thm("diff2_sqrt#v1"))
   })
   log.attempt("Taylor_interval.real_powS", () => {
-    sthm(@taylor_interval_compiled.real_pows_v1())
+    sthm(@taylor_interval_compiled.thm("real_powS#v1"))
   })
   log.attempt("Taylor_interval.second_derivative_acs", () => {
-    sthm(@taylor_interval_compiled.second_derivative_acs_v1())
+    sthm(@taylor_interval_compiled.thm("second_derivative_acs#v1"))
   })
   log.attempt("Taylor_interval.diff2_acs", () => {
-    sthm(@taylor_interval_compiled.diff2_acs_v1())
+    sthm(@taylor_interval_compiled.thm("diff2_acs#v1"))
   })
   log.attempt("Taylor_interval.second_derivative_asn", () => {
-    sthm(@taylor_interval_compiled.second_derivative_asn_v1())
+    sthm(@taylor_interval_compiled.thm("second_derivative_asn#v1"))
   })
   log.attempt("Taylor_interval.diff2_asn", () => {
-    sthm(@taylor_interval_compiled.diff2_asn_v1())
+    sthm(@taylor_interval_compiled.thm("diff2_asn#v1"))
   })
   log.attempt("Taylor_interval.second_derivative_matan", () => {
-    sthm(@taylor_interval_compiled.second_derivative_matan_v1())
+    sthm(@taylor_interval_compiled.thm("second_derivative_matan#v1"))
   })
   log.attempt("Taylor_interval.diff2_matan", () => {
-    sthm(@taylor_interval_compiled.diff2_matan_v1())
+    sthm(@taylor_interval_compiled.thm("diff2_matan#v1"))
   })
   log.attempt("Taylor_interval.REAL_CONTINUOUS_OPEN_PREIMAGE", () => {
-    sthm(@taylor_interval_compiled.real_continuous_open_preimage_v2())
+    sthm(@taylor_interval_compiled.thm("REAL_CONTINUOUS_OPEN_PREIMAGE#v2"))
   })
   log.attempt("Taylor_interval.second_derivative_compose", () => {
-    sthm(@taylor_interval_compiled.second_derivative_compose_v2())
+    sthm(@taylor_interval_compiled.thm("second_derivative_compose#v2"))
   })
   log.attempt("Taylor_interval.diff2_compose", () => {
-    sthm(@taylor_interval_compiled.diff2_compose_v2())
+    sthm(@taylor_interval_compiled.thm("diff2_compose#v2"))
   })
   log.attempt("Taylor_interval.continuous_not0_exists_open", () => {
-    sthm(@taylor_interval_compiled.continuous_not0_exists_open_v2())
+    sthm(@taylor_interval_compiled.thm("continuous_not0_exists_open#v2"))
   })
   log.attempt("Taylor_interval.continuous_gt_exists_open", () => {
-    sthm(@taylor_interval_compiled.continuous_gt_exists_open_v2())
+    sthm(@taylor_interval_compiled.thm("continuous_gt_exists_open#v2"))
   })
   log.attempt("Taylor_interval.continuous_lt_exists_open", () => {
-    sthm(@taylor_interval_compiled.continuous_lt_exists_open_v2())
+    sthm(@taylor_interval_compiled.thm("continuous_lt_exists_open#v2"))
   })
   log.attempt("Taylor_interval.second_derivative_compose_abs_pos", () => {
-    sthm(@taylor_interval_compiled.second_derivative_compose_abs_pos_v2())
+    sthm(@taylor_interval_compiled.thm("second_derivative_compose_abs_pos#v2"))
   })
   log.attempt("Taylor_interval.second_derivative_compose_abs_neg", () => {
-    sthm(@taylor_interval_compiled.second_derivative_compose_abs_neg_v2())
+    sthm(@taylor_interval_compiled.thm("second_derivative_compose_abs_neg#v2"))
   })
   log.attempt("Taylor_interval.second_derivative_compose_pow", () => {
-    sthm(@taylor_interval_compiled.second_derivative_compose_pow_v2())
+    sthm(@taylor_interval_compiled.thm("second_derivative_compose_pow#v2"))
   })
   log.attempt("Taylor_interval.second_derivative_compose_pow2", () => {
-    sthm(@taylor_interval_compiled.second_derivative_compose_pow2_v2())
+    sthm(@taylor_interval_compiled.thm("second_derivative_compose_pow2#v2"))
   })
   log.attempt("Taylor_interval.second_derivative_compose_pow3", () => {
-    sthm(@taylor_interval_compiled.second_derivative_compose_pow3_v2())
+    sthm(@taylor_interval_compiled.thm("second_derivative_compose_pow3#v2"))
   })
   log.attempt("Taylor_interval.second_derivative_compose_atn", () => {
-    sthm(@taylor_interval_compiled.second_derivative_compose_atn_v2())
+    sthm(@taylor_interval_compiled.thm("second_derivative_compose_atn#v2"))
   })
   log.attempt("Taylor_interval.second_derivative_compose_cos", () => {
-    sthm(@taylor_interval_compiled.second_derivative_compose_cos_v2())
+    sthm(@taylor_interval_compiled.thm("second_derivative_compose_cos#v2"))
   })
   log.attempt("Taylor_interval.second_derivative_compose_sin", () => {
-    sthm(@taylor_interval_compiled.second_derivative_compose_sin_v2())
+    sthm(@taylor_interval_compiled.thm("second_derivative_compose_sin#v2"))
   })
   log.attempt("Taylor_interval.second_derivative_compose_exp", () => {
-    sthm(@taylor_interval_compiled.second_derivative_compose_exp_v2())
+    sthm(@taylor_interval_compiled.thm("second_derivative_compose_exp#v2"))
   })
   log.attempt("Taylor_interval.second_derivative_compose_log", () => {
-    sthm(@taylor_interval_compiled.second_derivative_compose_log_v2())
+    sthm(@taylor_interval_compiled.thm("second_derivative_compose_log#v2"))
   })
   log.attempt("Taylor_interval.second_derivative_compose_inv", () => {
-    sthm(@taylor_interval_compiled.second_derivative_compose_inv_v2())
+    sthm(@taylor_interval_compiled.thm("second_derivative_compose_inv#v2"))
   })
   log.attempt("Taylor_interval.second_derivative_compose_sqrt", () => {
-    sthm(@taylor_interval_compiled.second_derivative_compose_sqrt_v2())
+    sthm(@taylor_interval_compiled.thm("second_derivative_compose_sqrt#v2"))
   })
   log.attempt("Taylor_interval.second_derivative_compose_acs", () => {
-    sthm(@taylor_interval_compiled.second_derivative_compose_acs_v2())
+    sthm(@taylor_interval_compiled.thm("second_derivative_compose_acs#v2"))
   })
   log.attempt("Taylor_interval.second_derivative_compose_asn", () => {
-    sthm(@taylor_interval_compiled.second_derivative_compose_asn_v2())
+    sthm(@taylor_interval_compiled.thm("second_derivative_compose_asn#v2"))
   })
   log.attempt("Taylor_interval.second_derivative_compose_matan", () => {
-    sthm(@taylor_interval_compiled.second_derivative_compose_matan_v2())
+    sthm(@taylor_interval_compiled.thm("second_derivative_compose_matan#v2"))
   })
   log.attempt("Taylor_interval.diff2_compose_abs_pos", () => {
-    sthm(@taylor_interval_compiled.diff2_compose_abs_pos_v2())
+    sthm(@taylor_interval_compiled.thm("diff2_compose_abs_pos#v2"))
   })
   log.attempt("Taylor_interval.diff2_compose_abs_neg", () => {
-    sthm(@taylor_interval_compiled.diff2_compose_abs_neg_v2())
+    sthm(@taylor_interval_compiled.thm("diff2_compose_abs_neg#v2"))
   })
   log.attempt("Taylor_interval.diff2_compose_pow", () => {
-    sthm(@taylor_interval_compiled.diff2_compose_pow_v2())
+    sthm(@taylor_interval_compiled.thm("diff2_compose_pow#v2"))
   })
   log.attempt("Taylor_interval.diff2_compose_atn", () => {
-    sthm(@taylor_interval_compiled.diff2_compose_atn_v2())
+    sthm(@taylor_interval_compiled.thm("diff2_compose_atn#v2"))
   })
   log.attempt("Taylor_interval.diff2_compose_cos", () => {
-    sthm(@taylor_interval_compiled.diff2_compose_cos_v2())
+    sthm(@taylor_interval_compiled.thm("diff2_compose_cos#v2"))
   })
   log.attempt("Taylor_interval.diff2_compose_sin", () => {
-    sthm(@taylor_interval_compiled.diff2_compose_sin_v2())
+    sthm(@taylor_interval_compiled.thm("diff2_compose_sin#v2"))
   })
   log.attempt("Taylor_interval.diff2_compose_exp", () => {
-    sthm(@taylor_interval_compiled.diff2_compose_exp_v2())
+    sthm(@taylor_interval_compiled.thm("diff2_compose_exp#v2"))
   })
   log.attempt("Taylor_interval.diff2_compose_log", () => {
-    sthm(@taylor_interval_compiled.diff2_compose_log_v2())
+    sthm(@taylor_interval_compiled.thm("diff2_compose_log#v2"))
   })
   log.attempt("Taylor_interval.diff2_compose_inv", () => {
-    sthm(@taylor_interval_compiled.diff2_compose_inv_v2())
+    sthm(@taylor_interval_compiled.thm("diff2_compose_inv#v2"))
   })
   log.attempt("Taylor_interval.diff2_compose_sqrt", () => {
-    sthm(@taylor_interval_compiled.diff2_compose_sqrt_v2())
+    sthm(@taylor_interval_compiled.thm("diff2_compose_sqrt#v2"))
   })
   log.attempt("Taylor_interval.diff2_compose_acs", () => {
-    sthm(@taylor_interval_compiled.diff2_compose_acs_v2())
+    sthm(@taylor_interval_compiled.thm("diff2_compose_acs#v2"))
   })
   log.attempt("Taylor_interval.diff2_compose_asn", () => {
-    sthm(@taylor_interval_compiled.diff2_compose_asn_v2())
+    sthm(@taylor_interval_compiled.thm("diff2_compose_asn#v2"))
   })
   log.attempt("Taylor_interval.diff2_compose_matan", () => {
-    sthm(@taylor_interval_compiled.diff2_compose_matan_v2())
+    sthm(@taylor_interval_compiled.thm("diff2_compose_matan#v2"))
   })
   log.attempt("Taylor_interval.second_derivative_mul", () => {
-    sthm(@taylor_interval_compiled.second_derivative_mul_v1())
+    sthm(@taylor_interval_compiled.thm("second_derivative_mul#v1"))
   })
   log.attempt("Taylor_interval.second_derivative_div", () => {
-    sthm(@taylor_interval_compiled.second_derivative_div_v1())
+    sthm(@taylor_interval_compiled.thm("second_derivative_div#v1"))
   })
   log.attempt("Taylor_interval.diff2_div", () => {
-    sthm(@taylor_interval_compiled.diff2_div_v1())
+    sthm(@taylor_interval_compiled.thm("diff2_div#v1"))
   })
   log.attempt("Taylor_interval.second_derivative_scale", () => {
-    sthm(@taylor_interval_compiled.second_derivative_scale_v1())
+    sthm(@taylor_interval_compiled.thm("second_derivative_scale#v1"))
   })
   log.attempt("Taylor_interval.second_derivative_add", () => {
-    sthm(@taylor_interval_compiled.second_derivative_add_v1())
+    sthm(@taylor_interval_compiled.thm("second_derivative_add#v1"))
   })
   log.attempt("Taylor_interval.second_derivative_sub", () => {
-    sthm(@taylor_interval_compiled.second_derivative_sub_v1())
+    sthm(@taylor_interval_compiled.thm("second_derivative_sub#v1"))
   })
   log.attempt("Taylor_interval.second_derivative_compose_bounds", () => {
-    sthm(@taylor_interval_compiled.second_derivative_compose_bounds_v1())
+    sthm(@taylor_interval_compiled.thm("second_derivative_compose_bounds#v1"))
   })
   log.attempt("Taylor_interval.second_derivative_abs_pos_bounds", () => {
-    sthm(@taylor_interval_compiled.second_derivative_abs_pos_bounds_v1())
+    sthm(@taylor_interval_compiled.thm("second_derivative_abs_pos_bounds#v1"))
   })
   log.attempt("Taylor_interval.second_derivative_abs_neg_bounds", () => {
-    sthm(@taylor_interval_compiled.second_derivative_abs_neg_bounds_v1())
+    sthm(@taylor_interval_compiled.thm("second_derivative_abs_neg_bounds#v1"))
   })
   log.attempt("Taylor_interval.second_derivative_compose_abs_pos_bounds", () => {
     sthm(
-      @taylor_interval_compiled.second_derivative_compose_abs_pos_bounds_v1(),
+      @taylor_interval_compiled.thm("second_derivative_compose_abs_pos_bounds#v1"),
     )
   })
   log.attempt("Taylor_interval.second_derivative_compose_abs_neg_bounds", () => {
     sthm(
-      @taylor_interval_compiled.second_derivative_compose_abs_neg_bounds_v1(),
+      @taylor_interval_compiled.thm("second_derivative_compose_abs_neg_bounds#v1"),
     )
   })
   log.attempt("Taylor_interval.second_derivative_pow_bounds", () => {
-    sthm(@taylor_interval_compiled.second_derivative_pow_bounds_v1())
+    sthm(@taylor_interval_compiled.thm("second_derivative_pow_bounds#v1"))
   })
   log.attempt("Taylor_interval.second_derivative_compose_pow_bounds", () => {
-    sthm(@taylor_interval_compiled.second_derivative_compose_pow_bounds_v1())
+    sthm(@taylor_interval_compiled.thm("second_derivative_compose_pow_bounds#v1"))
   })
   log.attempt("Taylor_interval.second_derivative_pow2_bounds", () => {
-    sthm(@taylor_interval_compiled.second_derivative_pow2_bounds_v1())
+    sthm(@taylor_interval_compiled.thm("second_derivative_pow2_bounds#v1"))
   })
   log.attempt("Taylor_interval.second_derivative_compose_pow2_bounds", () => {
-    sthm(@taylor_interval_compiled.second_derivative_compose_pow2_bounds_v1())
+    sthm(@taylor_interval_compiled.thm("second_derivative_compose_pow2_bounds#v1"))
   })
   log.attempt("Taylor_interval.second_derivative_pow3_bounds", () => {
-    sthm(@taylor_interval_compiled.second_derivative_pow3_bounds_v1())
+    sthm(@taylor_interval_compiled.thm("second_derivative_pow3_bounds#v1"))
   })
   log.attempt("Taylor_interval.second_derivative_compose_pow3_bounds", () => {
-    sthm(@taylor_interval_compiled.second_derivative_compose_pow3_bounds_v1())
+    sthm(@taylor_interval_compiled.thm("second_derivative_compose_pow3_bounds#v1"))
   })
   log.attempt("Taylor_interval.second_derivative_atn_bounds", () => {
-    sthm(@taylor_interval_compiled.second_derivative_atn_bounds_v1())
+    sthm(@taylor_interval_compiled.thm("second_derivative_atn_bounds#v1"))
   })
   log.attempt("Taylor_interval.second_derivative_compose_atn_bounds", () => {
-    sthm(@taylor_interval_compiled.second_derivative_compose_atn_bounds_v1())
+    sthm(@taylor_interval_compiled.thm("second_derivative_compose_atn_bounds#v1"))
   })
   log.attempt("Taylor_interval.second_derivative_cos_bounds", () => {
-    sthm(@taylor_interval_compiled.second_derivative_cos_bounds_v1())
+    sthm(@taylor_interval_compiled.thm("second_derivative_cos_bounds#v1"))
   })
   log.attempt("Taylor_interval.second_derivative_compose_cos_bounds", () => {
-    sthm(@taylor_interval_compiled.second_derivative_compose_cos_bounds_v1())
+    sthm(@taylor_interval_compiled.thm("second_derivative_compose_cos_bounds#v1"))
   })
   log.attempt("Taylor_interval.second_derivative_sin_bounds", () => {
-    sthm(@taylor_interval_compiled.second_derivative_sin_bounds_v1())
+    sthm(@taylor_interval_compiled.thm("second_derivative_sin_bounds#v1"))
   })
   log.attempt("Taylor_interval.second_derivative_compose_sin_bounds", () => {
-    sthm(@taylor_interval_compiled.second_derivative_compose_sin_bounds_v1())
+    sthm(@taylor_interval_compiled.thm("second_derivative_compose_sin_bounds#v1"))
   })
   log.attempt("Taylor_interval.second_derivative_exp_bounds", () => {
-    sthm(@taylor_interval_compiled.second_derivative_exp_bounds_v1())
+    sthm(@taylor_interval_compiled.thm("second_derivative_exp_bounds#v1"))
   })
   log.attempt("Taylor_interval.second_derivative_compose_exp_bounds", () => {
-    sthm(@taylor_interval_compiled.second_derivative_compose_exp_bounds_v1())
+    sthm(@taylor_interval_compiled.thm("second_derivative_compose_exp_bounds#v1"))
   })
   log.attempt("Taylor_interval.second_derivative_log_bounds", () => {
-    sthm(@taylor_interval_compiled.second_derivative_log_bounds_v1())
+    sthm(@taylor_interval_compiled.thm("second_derivative_log_bounds#v1"))
   })
   log.attempt("Taylor_interval.second_derivative_compose_log_bounds", () => {
-    sthm(@taylor_interval_compiled.second_derivative_compose_log_bounds_v1())
+    sthm(@taylor_interval_compiled.thm("second_derivative_compose_log_bounds#v1"))
   })
   log.attempt("Taylor_interval.second_derivative_inv_bounds", () => {
-    sthm(@taylor_interval_compiled.second_derivative_inv_bounds_v1())
+    sthm(@taylor_interval_compiled.thm("second_derivative_inv_bounds#v1"))
   })
   log.attempt("Taylor_interval.second_derivative_compose_inv_bounds", () => {
-    sthm(@taylor_interval_compiled.second_derivative_compose_inv_bounds_v1())
+    sthm(@taylor_interval_compiled.thm("second_derivative_compose_inv_bounds#v1"))
   })
   log.attempt("Taylor_interval.second_derivative_sqrt_bounds", () => {
-    sthm(@taylor_interval_compiled.second_derivative_sqrt_bounds_v1())
+    sthm(@taylor_interval_compiled.thm("second_derivative_sqrt_bounds#v1"))
   })
   log.attempt("Taylor_interval.second_derivative_compose_sqrt_bounds", () => {
-    sthm(@taylor_interval_compiled.second_derivative_compose_sqrt_bounds_v1())
+    sthm(@taylor_interval_compiled.thm("second_derivative_compose_sqrt_bounds#v1"))
   })
   log.attempt("Taylor_interval.second_derivative_acs_bounds", () => {
-    sthm(@taylor_interval_compiled.second_derivative_acs_bounds_v1())
+    sthm(@taylor_interval_compiled.thm("second_derivative_acs_bounds#v1"))
   })
   log.attempt("Taylor_interval.second_derivative_compose_acs_bounds", () => {
-    sthm(@taylor_interval_compiled.second_derivative_compose_acs_bounds_v1())
+    sthm(@taylor_interval_compiled.thm("second_derivative_compose_acs_bounds#v1"))
   })
   log.attempt("Taylor_interval.second_derivative_asn_bounds", () => {
-    sthm(@taylor_interval_compiled.second_derivative_asn_bounds_v1())
+    sthm(@taylor_interval_compiled.thm("second_derivative_asn_bounds#v1"))
   })
   log.attempt("Taylor_interval.second_derivative_compose_asn_bounds", () => {
-    sthm(@taylor_interval_compiled.second_derivative_compose_asn_bounds_v1())
+    sthm(@taylor_interval_compiled.thm("second_derivative_compose_asn_bounds#v1"))
   })
   log.attempt("Taylor_interval.interval_arith_gt", () => {
-    sthm(@taylor_interval_compiled.interval_arith_gt_v1())
+    sthm(@taylor_interval_compiled.thm("interval_arith_gt#v1"))
   })
   log.attempt("Taylor_interval.second_derivative_matan_bounds", () => {
-    sthm(@taylor_interval_compiled.second_derivative_matan_bounds_v1())
+    sthm(@taylor_interval_compiled.thm("second_derivative_matan_bounds#v1"))
   })
   log.attempt("Taylor_interval.second_derivative_compose_matan_bounds", () => {
-    sthm(@taylor_interval_compiled.second_derivative_compose_matan_bounds_v1())
+    sthm(@taylor_interval_compiled.thm("second_derivative_compose_matan_bounds#v1"))
   })
   log.attempt("Taylor_interval.second_derivative_scale_bounds", () => {
-    sthm(@taylor_interval_compiled.second_derivative_scale_bounds_v1())
+    sthm(@taylor_interval_compiled.thm("second_derivative_scale_bounds#v1"))
   })
   log.attempt("Taylor_interval.second_derivative_add_bounds", () => {
-    sthm(@taylor_interval_compiled.second_derivative_add_bounds_v1())
+    sthm(@taylor_interval_compiled.thm("second_derivative_add_bounds#v1"))
   })
   log.attempt("Taylor_interval.second_derivative_sub_bounds", () => {
-    sthm(@taylor_interval_compiled.second_derivative_sub_bounds_v1())
+    sthm(@taylor_interval_compiled.thm("second_derivative_sub_bounds#v1"))
   })
   log.attempt("Taylor_interval.second_derivative_mul_bounds", () => {
-    sthm(@taylor_interval_compiled.second_derivative_mul_bounds_v1())
+    sthm(@taylor_interval_compiled.thm("second_derivative_mul_bounds#v1"))
   })
   log.attempt("Taylor_interval.second_derivative_div_bounds", () => {
-    sthm(@taylor_interval_compiled.second_derivative_div_bounds_v1())
+    sthm(@taylor_interval_compiled.thm("second_derivative_div_bounds#v1"))
   })
   log.attempt("Taylor_interval.cell_domain", () => {
-    sthm(@taylor_interval_compiled.cell_domain())
+    sthm(@taylor_interval_compiled.thm("cell_domain"))
   })
   log.attempt("Taylor_interval.taylor_x", () => {
-    sthm(@taylor_interval_compiled.taylor_x_v1())
+    sthm(@taylor_interval_compiled.thm("taylor_x#v1"))
   })
   log.attempt("Taylor_interval.taylor_const", () => {
-    sthm(@taylor_interval_compiled.taylor_const_v1())
+    sthm(@taylor_interval_compiled.thm("taylor_const#v1"))
   })
   log.attempt("Taylor_interval.taylor_f_bounds", () => {
-    sthm(@taylor_interval_compiled.taylor_f_bounds_v1())
+    sthm(@taylor_interval_compiled.thm("taylor_f_bounds#v1"))
   })
   log.attempt("Taylor_interval.taylor_df_bounds", () => {
-    sthm(@taylor_interval_compiled.taylor_df_bounds_v1())
+    sthm(@taylor_interval_compiled.thm("taylor_df_bounds#v1"))
   })
   log.attempt("Taylor_interval.bounded_on_int_compose", () => {
-    sthm(@taylor_interval_compiled.bounded_on_int_compose_v1())
+    sthm(@taylor_interval_compiled.thm("bounded_on_int_compose#v1"))
   })
   log.attempt("Taylor_interval.bounded_on_int_imp_interval_arith", () => {
-    sthm(@taylor_interval_compiled.bounded_on_int_imp_interval_arith_v1())
+    sthm(@taylor_interval_compiled.thm("bounded_on_int_imp_interval_arith#v1"))
   })
   log.attempt("Taylor_interval.taylor_interval_narrow", () => {
-    sthm(@taylor_interval_compiled.taylor_interval_narrow_v1())
+    sthm(@taylor_interval_compiled.thm("taylor_interval_narrow#v1"))
   })
   // END generated theorem list
   let _ = @term_syntax.parse_term

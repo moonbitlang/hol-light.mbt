@@ -26,73 +26,73 @@ test "Multivariate/wlog_examples matches Multivariate/wlog_examples.ml" {
   log.show_theory_trace("Multivariate/wlog_examples")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("TRUONG_1", () => sthm(@wlog_examples.truong_1()))
-  log.attempt("opposite", () => sthm(@wlog_examples.opposite()))
+  log.attempt("TRUONG_1", () => sthm(@wlog_examples.thm("TRUONG_1")))
+  log.attempt("opposite", () => sthm(@wlog_examples.thm("opposite")))
   log.attempt("OPPOSITE_TRANSLATION_EQ", () => {
-    sthm(@wlog_examples.opposite_translation_eq())
+    sthm(@wlog_examples.thm("OPPOSITE_TRANSLATION_EQ"))
   })
   log.attempt("OPPOSITE_LINEAR_IMAGE_EQ", () => {
-    sthm(@wlog_examples.opposite_linear_image_eq())
+    sthm(@wlog_examples.thm("OPPOSITE_LINEAR_IMAGE_EQ"))
   })
-  log.attempt("AFFINE_PLANE", () => sthm(@wlog_examples.affine_plane()))
-  log.attempt("lemma", () => sthm(@wlog_examples.lemma()))
+  log.attempt("AFFINE_PLANE", () => sthm(@wlog_examples.thm("AFFINE_PLANE")))
+  log.attempt("lemma", () => sthm(@wlog_examples.thm("lemma")))
   log.attempt("TRUONG_OPPOSITE_LEMMA", () => {
-    sthm(@wlog_examples.truong_opposite_lemma())
+    sthm(@wlog_examples.thm("TRUONG_OPPOSITE_LEMMA"))
   })
   log.attempt("TRUONG_OPPOSITE_THM", () => {
-    sthm(@wlog_examples.truong_opposite_thm())
+    sthm(@wlog_examples.thm("TRUONG_OPPOSITE_THM"))
   })
-  log.attempt("lin_combo", () => sthm(@wlog_examples.lin_combo()))
-  log.attempt("affsign", () => sthm(@wlog_examples.affsign()))
-  log.attempt("sgn_gt", () => sthm(@wlog_examples.sgn_gt()))
-  log.attempt("sgn_ge", () => sthm(@wlog_examples.sgn_ge()))
-  log.attempt("sgn_lt", () => sthm(@wlog_examples.sgn_lt()))
-  log.attempt("sgn_le", () => sthm(@wlog_examples.sgn_le()))
-  log.attempt("aff_gt_def", () => sthm(@wlog_examples.aff_gt_def()))
-  log.attempt("aff_ge_def", () => sthm(@wlog_examples.aff_ge_def()))
-  log.attempt("aff_lt_def", () => sthm(@wlog_examples.aff_lt_def()))
-  log.attempt("aff_le_def", () => sthm(@wlog_examples.aff_le_def()))
-  log.attempt("AFFSIGN_ALT", () => sthm(@wlog_examples.affsign_alt()))
+  log.attempt("lin_combo", () => sthm(@wlog_examples.thm("lin_combo")))
+  log.attempt("affsign", () => sthm(@wlog_examples.thm("affsign")))
+  log.attempt("sgn_gt", () => sthm(@wlog_examples.thm("sgn_gt")))
+  log.attempt("sgn_ge", () => sthm(@wlog_examples.thm("sgn_ge")))
+  log.attempt("sgn_lt", () => sthm(@wlog_examples.thm("sgn_lt")))
+  log.attempt("sgn_le", () => sthm(@wlog_examples.thm("sgn_le")))
+  log.attempt("aff_gt_def", () => sthm(@wlog_examples.thm("aff_gt_def")))
+  log.attempt("aff_ge_def", () => sthm(@wlog_examples.thm("aff_ge_def")))
+  log.attempt("aff_lt_def", () => sthm(@wlog_examples.thm("aff_lt_def")))
+  log.attempt("aff_le_def", () => sthm(@wlog_examples.thm("aff_le_def")))
+  log.attempt("AFFSIGN_ALT", () => sthm(@wlog_examples.thm("AFFSIGN_ALT")))
   log.attempt("AFFSIGN_INJECTIVE_LINEAR_IMAGE", () => {
-    sthm(@wlog_examples.affsign_injective_linear_image())
+    sthm(@wlog_examples.thm("AFFSIGN_INJECTIVE_LINEAR_IMAGE"))
   })
   log.attempt("AFF_GE_INJECTIVE_LINEAR_IMAGE", () => {
-    sthm(@wlog_examples.aff_ge_injective_linear_image())
+    sthm(@wlog_examples.thm("AFF_GE_INJECTIVE_LINEAR_IMAGE"))
   })
   log.attempt("AFF_GT_INJECTIVE_LINEAR_IMAGE", () => {
-    sthm(@wlog_examples.aff_gt_injective_linear_image())
+    sthm(@wlog_examples.thm("AFF_GT_INJECTIVE_LINEAR_IMAGE"))
   })
   log.attempt("AFF_LE_INJECTIVE_LINEAR_IMAGE", () => {
-    sthm(@wlog_examples.aff_le_injective_linear_image())
+    sthm(@wlog_examples.thm("AFF_LE_INJECTIVE_LINEAR_IMAGE"))
   })
   log.attempt("AFF_LT_INJECTIVE_LINEAR_IMAGE", () => {
-    sthm(@wlog_examples.aff_lt_injective_linear_image())
+    sthm(@wlog_examples.thm("AFF_LT_INJECTIVE_LINEAR_IMAGE"))
   })
   log.attempt("IN_AFFSIGN_TRANSLATION", () => {
-    sthm(@wlog_examples.in_affsign_translation())
+    sthm(@wlog_examples.thm("IN_AFFSIGN_TRANSLATION"))
   })
   log.attempt("AFFSIGN_TRANSLATION", () => {
-    sthm(@wlog_examples.affsign_translation())
+    sthm(@wlog_examples.thm("AFFSIGN_TRANSLATION"))
   })
   log.attempt("AFF_GE_TRANSLATION", () => {
-    sthm(@wlog_examples.aff_ge_translation())
+    sthm(@wlog_examples.thm("AFF_GE_TRANSLATION"))
   })
   log.attempt("AFF_GT_TRANSLATION", () => {
-    sthm(@wlog_examples.aff_gt_translation())
+    sthm(@wlog_examples.thm("AFF_GT_TRANSLATION"))
   })
   log.attempt("AFF_LE_TRANSLATION", () => {
-    sthm(@wlog_examples.aff_le_translation())
+    sthm(@wlog_examples.thm("AFF_LE_TRANSLATION"))
   })
   log.attempt("AFF_LT_TRANSLATION", () => {
-    sthm(@wlog_examples.aff_lt_translation())
+    sthm(@wlog_examples.thm("AFF_LT_TRANSLATION"))
   })
   log.attempt("NOT_COPLANAR_NOT_COLLINEAR", () => {
-    sthm(@wlog_examples.not_coplanar_not_collinear())
+    sthm(@wlog_examples.thm("NOT_COPLANAR_NOT_COLLINEAR"))
   })
-  log.attempt("AFFSIGN", () => sthm(@wlog_examples.affsign_v2()))
-  log.attempt("IN_AFFSIGN", () => sthm(@wlog_examples.in_affsign()))
-  log.attempt("LEMMA", () => sthm(@wlog_examples.lemma_v2()))
-  log.attempt("THEOREM", () => sthm(@wlog_examples.theorem()))
+  log.attempt("AFFSIGN", () => sthm(@wlog_examples.thm("AFFSIGN#v2")))
+  log.attempt("IN_AFFSIGN", () => sthm(@wlog_examples.thm("IN_AFFSIGN")))
+  log.attempt("LEMMA", () => sthm(@wlog_examples.thm("LEMMA")))
+  log.attempt("THEOREM", () => sthm(@wlog_examples.thm("THEOREM")))
   // END generated theorem list
   let tm = @term_syntax.parse_term
   log.attempt("types", () => {

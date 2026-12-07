@@ -31,1565 +31,1565 @@ test "100/transcendence matches 100/transcendence.ml" {
   log.show_theory_trace("100/transcendence")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("subset_y", () => sthm(@transcendence.subset_y()))
-  log.attempt("extension_z", () => sthm(@transcendence.extension_z()))
+  log.attempt("subset_y", () => sthm(@transcendence.thm("subset_y")))
+  log.attempt("extension_z", () => sthm(@transcendence.thm("extension_z")))
   log.attempt("insert_delete_nonmember", () => {
-    sthm(@transcendence.insert_delete_nonmember())
+    sthm(@transcendence.thm("insert_delete_nonmember"))
   })
   log.attempt("surjective_finite", () => {
-    sthm(@transcendence.surjective_finite())
+    sthm(@transcendence.thm("surjective_finite"))
   })
-  log.attempt("is_inters", () => sthm(@transcendence.is_inters()))
-  log.attempt("card_empty", () => sthm(@transcendence.card_empty()))
-  log.attempt("card_insert", () => sthm(@transcendence.card_insert()))
-  log.attempt("subset_full_card", () => sthm(@transcendence.subset_full_card()))
+  log.attempt("is_inters", () => sthm(@transcendence.thm("is_inters")))
+  log.attempt("card_empty", () => sthm(@transcendence.thm("card_empty")))
+  log.attempt("card_insert", () => sthm(@transcendence.thm("card_insert")))
+  log.attempt("subset_full_card", () => sthm(@transcendence.thm("subset_full_card")))
   log.attempt("finite_subsets_card", () => {
-    sthm(@transcendence.finite_subsets_card())
+    sthm(@transcendence.thm("finite_subsets_card"))
   })
   log.attempt("subsets_full_card", () => {
-    sthm(@transcendence.subsets_full_card())
+    sthm(@transcendence.thm("subsets_full_card"))
   })
-  log.attempt("subsets_card_0", () => sthm(@transcendence.subsets_card_0()))
+  log.attempt("subsets_card_0", () => sthm(@transcendence.thm("subsets_card_0")))
   log.attempt("subsets_full_card_empty", () => {
-    sthm(@transcendence.subsets_full_card_empty())
+    sthm(@transcendence.thm("subsets_full_card_empty"))
   })
   log.attempt("subsets_card_toobig", () => {
-    sthm(@transcendence.subsets_card_toobig())
+    sthm(@transcendence.thm("subsets_card_toobig"))
   })
   log.attempt("powerset_insert_disjoint", () => {
-    sthm(@transcendence.powerset_insert_disjoint())
+    sthm(@transcendence.thm("powerset_insert_disjoint"))
   })
   log.attempt("image_card_powerset", () => {
-    sthm(@transcendence.image_card_powerset())
+    sthm(@transcendence.thm("image_card_powerset"))
   })
-  log.attempt("le_lt_numseg", () => sthm(@transcendence.le_lt_numseg()))
-  log.attempt("finite_le_lt", () => sthm(@transcendence.finite_le_lt()))
-  log.attempt("card_le_lt", () => sthm(@transcendence.card_le_lt()))
-  log.attempt("insert_empty", () => sthm(@transcendence.insert_empty()))
-  log.attempt("max_finite", () => sthm(@transcendence.max_finite()))
-  log.attempt("image_surj", () => sthm(@transcendence.image_surj()))
+  log.attempt("le_lt_numseg", () => sthm(@transcendence.thm("le_lt_numseg")))
+  log.attempt("finite_le_lt", () => sthm(@transcendence.thm("finite_le_lt")))
+  log.attempt("card_le_lt", () => sthm(@transcendence.thm("card_le_lt")))
+  log.attempt("insert_empty", () => sthm(@transcendence.thm("insert_empty")))
+  log.attempt("max_finite", () => sthm(@transcendence.thm("max_finite")))
+  log.attempt("image_surj", () => sthm(@transcendence.thm("image_surj")))
   log.attempt("elim_image_subset_u", () => {
-    sthm(@transcendence.elim_image_subset_u())
+    sthm(@transcendence.thm("elim_image_subset_u"))
   })
   log.attempt("elim_image_subset_v", () => {
-    sthm(@transcendence.elim_image_subset_v())
+    sthm(@transcendence.thm("elim_image_subset_v"))
   })
-  log.attempt("select_foreach", () => sthm(@transcendence.select_foreach()))
-  log.attempt("o_def_s", () => sthm(@transcendence.o_def_s()))
-  log.attempt("in_image_cd", () => sthm(@transcendence.in_image_cd()))
-  log.attempt("in_image_vw", () => sthm(@transcendence.in_image_vw()))
-  log.attempt("lambda_pair_ab", () => sthm(@transcendence.lambda_pair_ab()))
+  log.attempt("select_foreach", () => sthm(@transcendence.thm("select_foreach")))
+  log.attempt("o_def_s", () => sthm(@transcendence.thm("o_def_s")))
+  log.attempt("in_image_cd", () => sthm(@transcendence.thm("in_image_cd")))
+  log.attempt("in_image_vw", () => sthm(@transcendence.thm("in_image_vw")))
+  log.attempt("lambda_pair_ab", () => sthm(@transcendence.thm("lambda_pair_ab")))
   log.attempt("injective_pair_rewrite", () => {
-    sthm(@transcendence.injective_pair_rewrite())
+    sthm(@transcendence.thm("injective_pair_rewrite"))
   })
-  log.attempt("image_pair", () => sthm(@transcendence.image_pair()))
-  log.attempt("functions", () => sthm(@transcendence.functions()))
-  log.attempt("in_functions", () => sthm(@transcendence.in_functions()))
-  log.attempt("fun_eq_thm_e", () => sthm(@transcendence.fun_eq_thm_e()))
-  log.attempt("fun_eq_thm_v", () => sthm(@transcendence.fun_eq_thm_v()))
+  log.attempt("image_pair", () => sthm(@transcendence.thm("image_pair")))
+  log.attempt("functions", () => sthm(@transcendence.thm("functions")))
+  log.attempt("in_functions", () => sthm(@transcendence.thm("in_functions")))
+  log.attempt("fun_eq_thm_e", () => sthm(@transcendence.thm("fun_eq_thm_e")))
+  log.attempt("fun_eq_thm_v", () => sthm(@transcendence.thm("fun_eq_thm_v")))
   log.attempt("image_functions_subset", () => {
-    sthm(@transcendence.image_functions_subset())
+    sthm(@transcendence.thm("image_functions_subset"))
   })
-  log.attempt("functions_to", () => sthm(@transcendence.functions_to()))
-  log.attempt("finite_functions", () => sthm(@transcendence.finite_functions()))
-  log.attempt("functions_empty", () => sthm(@transcendence.functions_empty()))
-  log.attempt("functions_insert", () => sthm(@transcendence.functions_insert()))
+  log.attempt("functions_to", () => sthm(@transcendence.thm("functions_to")))
+  log.attempt("finite_functions", () => sthm(@transcendence.thm("finite_functions")))
+  log.attempt("functions_empty", () => sthm(@transcendence.thm("functions_empty")))
+  log.attempt("functions_insert", () => sthm(@transcendence.thm("functions_insert")))
   log.attempt("functions_insert_injective", () => {
-    sthm(@transcendence.functions_insert_injective())
+    sthm(@transcendence.thm("functions_insert_injective"))
   })
-  log.attempt("perm", () => sthm(@transcendence.perm()))
-  log.attempt("perm_in_permutes", () => sthm(@transcendence.perm_in_permutes()))
+  log.attempt("perm", () => sthm(@transcendence.thm("perm")))
+  log.attempt("perm_in_permutes", () => sthm(@transcendence.thm("perm_in_permutes")))
   log.attempt("perm_set_permutes", () => {
-    sthm(@transcendence.perm_set_permutes())
+    sthm(@transcendence.thm("perm_set_permutes"))
   })
-  log.attempt("card_perm", () => sthm(@transcendence.card_perm()))
-  log.attempt("finite_perm", () => sthm(@transcendence.finite_perm()))
+  log.attempt("card_perm", () => sthm(@transcendence.thm("card_perm")))
+  log.attempt("finite_perm", () => sthm(@transcendence.thm("finite_perm")))
   log.attempt("permutes_o_inverse_refl_o", () => {
-    sthm(@transcendence.permutes_o_inverse_refl_o())
+    sthm(@transcendence.thm("permutes_o_inverse_refl_o"))
   })
   log.attempt("inverse_permutes_o_refl_o", () => {
-    sthm(@transcendence.inverse_permutes_o_refl_o())
+    sthm(@transcendence.thm("inverse_permutes_o_refl_o"))
   })
   log.attempt("image_permutes_o_perm", () => {
-    sthm(@transcendence.image_permutes_o_perm())
+    sthm(@transcendence.thm("image_permutes_o_perm"))
   })
   log.attempt("image_permutes_o_functions_perm", () => {
-    sthm(@transcendence.image_permutes_o_functions_perm())
+    sthm(@transcendence.thm("image_permutes_o_functions_perm"))
   })
   log.attempt("injective_permutes_arbo_functions", () => {
-    sthm(@transcendence.injective_permutes_arbo_functions())
+    sthm(@transcendence.thm("injective_permutes_arbo_functions"))
   })
   log.attempt("image_permutes_arbo_functions", () => {
-    sthm(@transcendence.image_permutes_arbo_functions())
+    sthm(@transcendence.thm("image_permutes_arbo_functions"))
   })
   log.attempt("injective_permutes_arbo_functions_functions", () => {
-    sthm(@transcendence.injective_permutes_arbo_functions_functions())
+    sthm(@transcendence.thm("injective_permutes_arbo_functions_functions"))
   })
   log.attempt("image_permutes_arbo_functions_functions", () => {
-    sthm(@transcendence.image_permutes_arbo_functions_functions())
+    sthm(@transcendence.thm("image_permutes_arbo_functions_functions"))
   })
-  log.attempt("min_le", () => sthm(@transcendence.min_le()))
-  log.attempt("le_min", () => sthm(@transcendence.le_min()))
-  log.attempt("max_le", () => sthm(@transcendence.max_le()))
-  log.attempt("fact_1", () => sthm(@transcendence.fact_1()))
-  log.attempt("binom_stair_sum", () => sthm(@transcendence.binom_stair_sum()))
-  log.attempt("nsum_reflect_0", () => sthm(@transcendence.nsum_reflect_0()))
-  log.attempt("nsum_delta", () => sthm(@transcendence.nsum_delta()))
-  log.attempt("term_le_nsum", () => sthm(@transcendence.term_le_nsum()))
+  log.attempt("min_le", () => sthm(@transcendence.thm("min_le")))
+  log.attempt("le_min", () => sthm(@transcendence.thm("le_min")))
+  log.attempt("max_le", () => sthm(@transcendence.thm("max_le")))
+  log.attempt("fact_1", () => sthm(@transcendence.thm("fact_1")))
+  log.attempt("binom_stair_sum", () => sthm(@transcendence.thm("binom_stair_sum")))
+  log.attempt("nsum_reflect_0", () => sthm(@transcendence.thm("nsum_reflect_0")))
+  log.attempt("nsum_delta", () => sthm(@transcendence.thm("nsum_delta")))
+  log.attempt("term_le_nsum", () => sthm(@transcendence.thm("term_le_nsum")))
   log.attempt("binom_reverse_stair_sum", () => {
-    sthm(@transcendence.binom_reverse_stair_sum())
+    sthm(@transcendence.thm("binom_reverse_stair_sum"))
   })
   log.attempt("fact_binom_lemma_37", () => {
-    sthm(@transcendence.fact_binom_lemma_37())
+    sthm(@transcendence.thm("fact_binom_lemma_37"))
   })
-  log.attempt("properly_le", () => sthm(@transcendence.properly_le()))
+  log.attempt("properly_le", () => sthm(@transcendence.thm("properly_le")))
   log.attempt("o_permutes_subset", () => {
-    sthm(@transcendence.o_permutes_subset())
+    sthm(@transcendence.thm("o_permutes_subset"))
   })
   log.attempt("image_permutes_subset", () => {
-    sthm(@transcendence.image_permutes_subset())
+    sthm(@transcendence.thm("image_permutes_subset"))
   })
   log.attempt("image_inverse_permutes", () => {
-    sthm(@transcendence.image_inverse_permutes())
+    sthm(@transcendence.thm("image_inverse_permutes"))
   })
-  log.attempt("image_o_permutes", () => sthm(@transcendence.image_o_permutes()))
-  log.attempt("o_image_permutes", () => sthm(@transcendence.o_image_permutes()))
+  log.attempt("image_o_permutes", () => sthm(@transcendence.thm("image_o_permutes")))
+  log.attempt("o_image_permutes", () => sthm(@transcendence.thm("o_image_permutes")))
   log.attempt("card_image_permutes", () => {
-    sthm(@transcendence.card_image_permutes())
+    sthm(@transcendence.thm("card_image_permutes"))
   })
-  log.attempt("card_o_permutes", () => sthm(@transcendence.card_o_permutes()))
+  log.attempt("card_o_permutes", () => sthm(@transcendence.thm("card_o_permutes")))
   log.attempt("o_permutes_cancel", () => {
-    sthm(@transcendence.o_permutes_cancel())
+    sthm(@transcendence.thm("o_permutes_cancel"))
   })
-  log.attempt("range", () => sthm(@transcendence.range()))
-  log.attempt("range_lt", () => sthm(@transcendence.range_lt()))
-  log.attempt("range_set_lt", () => sthm(@transcendence.range_set_lt()))
-  log.attempt("range_0", () => sthm(@transcendence.range_0()))
+  log.attempt("range", () => sthm(@transcendence.thm("range")))
+  log.attempt("range_lt", () => sthm(@transcendence.thm("range_lt")))
+  log.attempt("range_set_lt", () => sthm(@transcendence.thm("range_set_lt")))
+  log.attempt("range_0", () => sthm(@transcendence.thm("range_0")))
   log.attempt("range_add_1_delete_refl", () => {
-    sthm(@transcendence.range_add_1_delete_refl())
+    sthm(@transcendence.thm("range_add_1_delete_refl"))
   })
-  log.attempt("finite_range", () => sthm(@transcendence.finite_range()))
-  log.attempt("card_range", () => sthm(@transcendence.card_range()))
+  log.attempt("finite_range", () => sthm(@transcendence.thm("finite_range")))
+  log.attempt("card_range", () => sthm(@transcendence.thm("card_range")))
   log.attempt("swap_permutes_range", () => {
-    sthm(@transcendence.swap_permutes_range())
+    sthm(@transcendence.thm("swap_permutes_range"))
   })
-  log.attempt("finite_ordering", () => sthm(@transcendence.finite_ordering()))
+  log.attempt("finite_ordering", () => sthm(@transcendence.thm("finite_ordering")))
   log.attempt("injective_finite_ordering", () => {
-    sthm(@transcendence.injective_finite_ordering())
+    sthm(@transcendence.thm("injective_finite_ordering"))
   })
   log.attempt("bij_finite_ordering", () => {
-    sthm(@transcendence.bij_finite_ordering())
+    sthm(@transcendence.thm("bij_finite_ordering"))
   })
   log.attempt("image_numseg_antidiagonal", () => {
-    sthm(@transcendence.image_numseg_antidiagonal())
+    sthm(@transcendence.thm("image_numseg_antidiagonal"))
   })
   log.attempt("numseg_le_lt_reflect", () => {
-    sthm(@transcendence.numseg_le_lt_reflect())
+    sthm(@transcendence.thm("numseg_le_lt_reflect"))
   })
   log.attempt("numseg_le_reflect_0", () => {
-    sthm(@transcendence.numseg_le_reflect_0())
+    sthm(@transcendence.thm("numseg_le_reflect_0"))
   })
   log.attempt("real_of_num_plus_minus_minus", () => {
-    sthm(@transcendence.real_of_num_plus_minus_minus())
+    sthm(@transcendence.thm("real_of_num_plus_minus_minus"))
   })
   log.attempt("fact_binom_lemma_37_real", () => {
-    sthm(@transcendence.fact_binom_lemma_37_real())
+    sthm(@transcendence.thm("fact_binom_lemma_37_real"))
   })
-  log.attempt("isum_integer_sum", () => sthm(@transcendence.isum_integer_sum()))
-  log.attempt("sum_real_of_int", () => sthm(@transcendence.sum_real_of_int()))
-  log.attempt("int_of_num_sum", () => sthm(@transcendence.int_of_num_sum()))
-  log.attempt("ring_div_refl", () => sthm(@transcendence.ring_div_refl()))
+  log.attempt("isum_integer_sum", () => sthm(@transcendence.thm("isum_integer_sum")))
+  log.attempt("sum_real_of_int", () => sthm(@transcendence.thm("sum_real_of_int")))
+  log.attempt("int_of_num_sum", () => sthm(@transcendence.thm("int_of_num_sum")))
+  log.attempt("ring_div_refl", () => sthm(@transcendence.thm("ring_div_refl")))
   log.attempt("ring_add_sub_cancel", () => {
-    sthm(@transcendence.ring_add_sub_cancel())
+    sthm(@transcendence.thm("ring_add_sub_cancel"))
   })
   log.attempt("ring_sum_image_injective", () => {
-    sthm(@transcendence.ring_sum_image_injective())
+    sthm(@transcendence.thm("ring_sum_image_injective"))
   })
   log.attempt("ring_sum_image_injective_pair", () => {
-    sthm(@transcendence.ring_sum_image_injective_pair())
+    sthm(@transcendence.thm("ring_sum_image_injective_pair"))
   })
-  log.attempt("ring_sum_delete2", () => sthm(@transcendence.ring_sum_delete2()))
-  log.attempt("ring_sum_shift1", () => sthm(@transcendence.ring_sum_shift1()))
+  log.attempt("ring_sum_delete2", () => sthm(@transcendence.thm("ring_sum_delete2")))
+  log.attempt("ring_sum_shift1", () => sthm(@transcendence.thm("ring_sum_shift1")))
   log.attempt("ring_sum_insert_top", () => {
-    sthm(@transcendence.ring_sum_insert_top())
+    sthm(@transcendence.thm("ring_sum_insert_top"))
   })
   log.attempt("ring_mul_sum_mul_delete", () => {
-    sthm(@transcendence.ring_mul_sum_mul_delete())
+    sthm(@transcendence.thm("ring_mul_sum_mul_delete"))
   })
   log.attempt("ring_sum_numseg_le_reflect", () => {
-    sthm(@transcendence.ring_sum_numseg_le_reflect())
+    sthm(@transcendence.thm("ring_sum_numseg_le_reflect"))
   })
   log.attempt("ring_sum_numseg_le_offset", () => {
-    sthm(@transcendence.ring_sum_numseg_le_offset())
+    sthm(@transcendence.thm("ring_sum_numseg_le_offset"))
   })
   log.attempt("ring_sum_numseg_le_expand", () => {
-    sthm(@transcendence.ring_sum_numseg_le_expand())
+    sthm(@transcendence.thm("ring_sum_numseg_le_expand"))
   })
-  log.attempt("num_in_subring", () => sthm(@transcendence.num_in_subring()))
-  log.attempt("int_in_subring", () => sthm(@transcendence.int_in_subring()))
+  log.attempt("num_in_subring", () => sthm(@transcendence.thm("num_in_subring")))
+  log.attempt("int_in_subring", () => sthm(@transcendence.thm("int_in_subring")))
   log.attempt("ring_sum_subring_generated", () => {
-    sthm(@transcendence.ring_sum_subring_generated())
+    sthm(@transcendence.thm("ring_sum_subring_generated"))
   })
   log.attempt("ring_sum_subring_generated_v2", () => {
-    sthm(@transcendence.ring_sum_subring_generated_v2())
+    sthm(@transcendence.thm("ring_sum_subring_generated_v2"))
   })
   log.attempt("ring_sum_in_subring", () => {
-    sthm(@transcendence.ring_sum_in_subring())
+    sthm(@transcendence.thm("ring_sum_in_subring"))
   })
   log.attempt("ring_product_subring_generated", () => {
-    sthm(@transcendence.ring_product_subring_generated())
+    sthm(@transcendence.thm("ring_product_subring_generated"))
   })
   log.attempt("ring_product_subring_generated_v2", () => {
-    sthm(@transcendence.ring_product_subring_generated_v2())
+    sthm(@transcendence.thm("ring_product_subring_generated_v2"))
   })
   log.attempt("ring_product_in_subring", () => {
-    sthm(@transcendence.ring_product_in_subring())
+    sthm(@transcendence.thm("ring_product_in_subring"))
   })
   log.attempt("ring_pow_in_subring", () => {
-    sthm(@transcendence.ring_pow_in_subring())
+    sthm(@transcendence.thm("ring_pow_in_subring"))
   })
-  log.attempt("ring_sum_1", () => sthm(@transcendence.ring_sum_1()))
-  log.attempt("ring_sum_num", () => sthm(@transcendence.ring_sum_num()))
-  log.attempt("ring_pow_sub1", () => sthm(@transcendence.ring_pow_sub1()))
-  log.attempt("ring_pow_product", () => sthm(@transcendence.ring_pow_product()))
+  log.attempt("ring_sum_1", () => sthm(@transcendence.thm("ring_sum_1")))
+  log.attempt("ring_sum_num", () => sthm(@transcendence.thm("ring_sum_num")))
+  log.attempt("ring_pow_sub1", () => sthm(@transcendence.thm("ring_pow_sub1")))
+  log.attempt("ring_pow_product", () => sthm(@transcendence.thm("ring_pow_product")))
   log.attempt("ring_sum_numseg_0_diff", () => {
-    sthm(@transcendence.ring_sum_numseg_0_diff())
+    sthm(@transcendence.thm("ring_sum_numseg_0_diff"))
   })
   log.attempt("ring_sum_numseg_0_diff_reflect", () => {
-    sthm(@transcendence.ring_sum_numseg_0_diff_reflect())
+    sthm(@transcendence.thm("ring_sum_numseg_0_diff_reflect"))
   })
   log.attempt("ring_pow_is_product", () => {
-    sthm(@transcendence.ring_pow_is_product())
+    sthm(@transcendence.thm("ring_pow_is_product"))
   })
-  log.attempt("ring_sum_sub", () => sthm(@transcendence.ring_sum_sub()))
+  log.attempt("ring_sum_sub", () => sthm(@transcendence.thm("ring_sum_sub")))
   log.attempt("unique_prime_valuation_lemma", () => {
-    sthm(@transcendence.unique_prime_valuation_lemma())
+    sthm(@transcendence.thm("unique_prime_valuation_lemma"))
   })
   log.attempt("unique_prime_valuation", () => {
-    sthm(@transcendence.unique_prime_valuation())
+    sthm(@transcendence.thm("unique_prime_valuation"))
   })
-  log.attempt("ring_sum_const", () => sthm(@transcendence.ring_sum_const()))
+  log.attempt("ring_sum_const", () => sthm(@transcendence.thm("ring_sum_const")))
   log.attempt("ring_product_const", () => {
-    sthm(@transcendence.ring_product_const())
+    sthm(@transcendence.thm("ring_product_const"))
   })
   log.attempt("ring_of_num_injective_lemma", () => {
-    sthm(@transcendence.ring_of_num_injective_lemma())
+    sthm(@transcendence.thm("ring_of_num_injective_lemma"))
   })
   log.attempt("ring_of_num_injective", () => {
-    sthm(@transcendence.ring_of_num_injective())
+    sthm(@transcendence.thm("ring_of_num_injective"))
   })
   log.attempt("ring_of_num_nonzero", () => {
-    sthm(@transcendence.ring_of_num_nonzero())
+    sthm(@transcendence.thm("ring_of_num_nonzero"))
   })
   log.attempt("neg_ring_of_num_nonzero", () => {
-    sthm(@transcendence.neg_ring_of_num_nonzero())
+    sthm(@transcendence.thm("neg_ring_of_num_nonzero"))
   })
   log.attempt("ring_pow_neg_1_mul_refl", () => {
-    sthm(@transcendence.ring_pow_neg_1_mul_refl())
+    sthm(@transcendence.thm("ring_pow_neg_1_mul_refl"))
   })
   log.attempt("ring_pow_neg_1_plus1", () => {
-    sthm(@transcendence.ring_pow_neg_1_plus1())
+    sthm(@transcendence.thm("ring_pow_neg_1_plus1"))
   })
   log.attempt("ring_sum_cross_mul", () => {
-    sthm(@transcendence.ring_sum_cross_mul())
+    sthm(@transcendence.thm("ring_sum_cross_mul"))
   })
   log.attempt("ring_product_1_plus_expand", () => {
-    sthm(@transcendence.ring_product_1_plus_expand())
+    sthm(@transcendence.thm("ring_product_1_plus_expand"))
   })
   log.attempt("ring_product_sum_expand", () => {
-    sthm(@transcendence.ring_product_sum_expand())
+    sthm(@transcendence.thm("ring_product_sum_expand"))
   })
-  log.attempt("sub_in_subring", () => sthm(@transcendence.sub_in_subring()))
+  log.attempt("sub_in_subring", () => sthm(@transcendence.thm("sub_in_subring")))
   log.attempt("ring_sum_eq_name_d", () => {
-    sthm(@transcendence.ring_sum_eq_name_d())
+    sthm(@transcendence.thm("ring_sum_eq_name_d"))
   })
   log.attempt("ring_product_delete", () => {
-    sthm(@transcendence.ring_product_delete())
+    sthm(@transcendence.thm("ring_product_delete"))
   })
   log.attempt("ring_divides_pow_pow", () => {
-    sthm(@transcendence.ring_divides_pow_pow())
+    sthm(@transcendence.thm("ring_divides_pow_pow"))
   })
   log.attempt("ring_product_collect", () => {
-    sthm(@transcendence.ring_product_collect())
+    sthm(@transcendence.thm("ring_product_collect"))
   })
-  log.attempt("ring_coprime_1", () => sthm(@transcendence.ring_coprime_1()))
+  log.attempt("ring_coprime_1", () => sthm(@transcendence.thm("ring_coprime_1")))
   log.attempt("ring_coprime_product", () => {
-    sthm(@transcendence.ring_coprime_product())
+    sthm(@transcendence.thm("ring_coprime_product"))
   })
   log.attempt("ring_product_divides_if_coprime", () => {
-    sthm(@transcendence.ring_product_divides_if_coprime())
+    sthm(@transcendence.thm("ring_product_divides_if_coprime"))
   })
   log.attempt("ring_coprime_lpow", () => {
-    sthm(@transcendence.ring_coprime_lpow())
+    sthm(@transcendence.thm("ring_coprime_lpow"))
   })
   log.attempt("ring_coprime_rpow", () => {
-    sthm(@transcendence.ring_coprime_rpow())
+    sthm(@transcendence.thm("ring_coprime_rpow"))
   })
   log.attempt("ring_coprime_lrpow", () => {
-    sthm(@transcendence.ring_coprime_lrpow())
+    sthm(@transcendence.thm("ring_coprime_lrpow"))
   })
   log.attempt("ring_coprime_associates_prime", () => {
-    sthm(@transcendence.ring_coprime_associates_prime())
+    sthm(@transcendence.thm("ring_coprime_associates_prime"))
   })
   log.attempt("ring_divides_associates_prime", () => {
-    sthm(@transcendence.ring_divides_associates_prime())
+    sthm(@transcendence.thm("ring_divides_associates_prime"))
   })
   log.attempt("ring_divides_product", () => {
-    sthm(@transcendence.ring_divides_product())
+    sthm(@transcendence.thm("ring_divides_product"))
   })
   log.attempt("ring_sum_restrict_subset", () => {
-    sthm(@transcendence.ring_sum_restrict_subset())
+    sthm(@transcendence.thm("ring_sum_restrict_subset"))
   })
   log.attempt("ring_sum_range_add_1", () => {
-    sthm(@transcendence.ring_sum_range_add_1())
+    sthm(@transcendence.thm("ring_sum_range_add_1"))
   })
   log.attempt("ring_sum_range_add_1_sub", () => {
-    sthm(@transcendence.ring_sum_range_add_1_sub())
+    sthm(@transcendence.thm("ring_sum_range_add_1_sub"))
   })
-  log.attempt("ring_exp_sum", () => sthm(@transcendence.ring_exp_sum()))
-  log.attempt("ring_hasQ", () => sthm(@transcendence.ring_hasq()))
-  log.attempt("ring_hasQ_neg", () => sthm(@transcendence.ring_hasq_neg()))
-  log.attempt("numpreimages", () => sthm(@transcendence.numpreimages()))
+  log.attempt("ring_exp_sum", () => sthm(@transcendence.thm("ring_exp_sum")))
+  log.attempt("ring_hasQ", () => sthm(@transcendence.thm("ring_hasQ")))
+  log.attempt("ring_hasQ_neg", () => sthm(@transcendence.thm("ring_hasQ_neg")))
+  log.attempt("numpreimages", () => sthm(@transcendence.thm("numpreimages")))
   log.attempt("image_numpreimages", () => {
-    sthm(@transcendence.image_numpreimages())
+    sthm(@transcendence.thm("image_numpreimages"))
   })
   log.attempt("numpreimages_o_permutes", () => {
-    sthm(@transcendence.numpreimages_o_permutes())
+    sthm(@transcendence.thm("numpreimages_o_permutes"))
   })
   log.attempt("numpreimages_permutes_o_perm", () => {
-    sthm(@transcendence.numpreimages_permutes_o_perm())
+    sthm(@transcendence.thm("numpreimages_permutes_o_perm"))
   })
-  log.attempt("ring_sum_fiber_o", () => sthm(@transcendence.ring_sum_fiber_o()))
+  log.attempt("ring_sum_fiber_o", () => sthm(@transcendence.thm("ring_sum_fiber_o")))
   log.attempt("ring_product_fiber_o", () => {
-    sthm(@transcendence.ring_product_fiber_o())
+    sthm(@transcendence.thm("ring_product_fiber_o"))
   })
-  log.attempt("ring_sum_o", () => sthm(@transcendence.ring_sum_o()))
-  log.attempt("ring_sum_o_v2", () => sthm(@transcendence.ring_sum_o_v2()))
-  log.attempt("ring_sum_o_v3", () => sthm(@transcendence.ring_sum_o_v3()))
-  log.attempt("ring_product_o", () => sthm(@transcendence.ring_product_o()))
+  log.attempt("ring_sum_o", () => sthm(@transcendence.thm("ring_sum_o")))
+  log.attempt("ring_sum_o_v2", () => sthm(@transcendence.thm("ring_sum_o_v2")))
+  log.attempt("ring_sum_o_v3", () => sthm(@transcendence.thm("ring_sum_o_v3")))
+  log.attempt("ring_product_o", () => sthm(@transcendence.thm("ring_product_o")))
   log.attempt("ring_product_o_v2", () => {
-    sthm(@transcendence.ring_product_o_v2())
+    sthm(@transcendence.thm("ring_product_o_v2"))
   })
   log.attempt("not_squarefree_if_divisible_by_square", () => {
-    sthm(@transcendence.not_squarefree_if_divisible_by_square())
+    sthm(@transcendence.thm("not_squarefree_if_divisible_by_square"))
   })
   log.attempt("product_coprime_primes_divides", () => {
-    sthm(@transcendence.product_coprime_primes_divides())
+    sthm(@transcendence.thm("product_coprime_primes_divides"))
   })
   log.attempt("ring_squarefree_if_product_coprime_primes_indexed", () => {
-    sthm(@transcendence.ring_squarefree_if_product_coprime_primes_indexed())
+    sthm(@transcendence.thm("ring_squarefree_if_product_coprime_primes_indexed"))
   })
   log.attempt("ring_squarefree_if_product_coprime_primes", () => {
-    sthm(@transcendence.ring_squarefree_if_product_coprime_primes())
+    sthm(@transcendence.thm("ring_squarefree_if_product_coprime_primes"))
   })
   log.attempt("ring_squarefree_if_unit", () => {
-    sthm(@transcendence.ring_squarefree_if_unit())
+    sthm(@transcendence.thm("ring_squarefree_if_unit"))
   })
   log.attempt("ring_squarefree_if_prime", () => {
-    sthm(@transcendence.ring_squarefree_if_prime())
+    sthm(@transcendence.thm("ring_squarefree_if_prime"))
   })
   log.attempt("ring_coprime_if_unit", () => {
-    sthm(@transcendence.ring_coprime_if_unit())
+    sthm(@transcendence.thm("ring_coprime_if_unit"))
   })
   log.attempt("ring_product_divides_factor_by_factor", () => {
-    sthm(@transcendence.ring_product_divides_factor_by_factor())
+    sthm(@transcendence.thm("ring_product_divides_factor_by_factor"))
   })
   log.attempt("ring_sum_delta_delta", () => {
-    sthm(@transcendence.ring_sum_delta_delta())
+    sthm(@transcendence.thm("ring_sum_delta_delta"))
   })
   log.attempt("ring_product_delta_delta", () => {
-    sthm(@transcendence.ring_product_delta_delta())
+    sthm(@transcendence.thm("ring_product_delta_delta"))
   })
   log.attempt("square_divides_product_if_factor_divides_factor", () => {
-    sthm(@transcendence.square_divides_product_if_factor_divides_factor())
+    sthm(@transcendence.thm("square_divides_product_if_factor_divides_factor"))
   })
   log.attempt("prime_divides_prime_and", () => {
-    sthm(@transcendence.prime_divides_prime_and())
+    sthm(@transcendence.thm("prime_divides_prime_and"))
   })
   log.attempt("ring_squarefree_associates", () => {
-    sthm(@transcendence.ring_squarefree_associates())
+    sthm(@transcendence.thm("ring_squarefree_associates"))
   })
-  log.attempt("poly_neg_subring", () => sthm(@transcendence.poly_neg_subring()))
-  log.attempt("poly_add_subring", () => sthm(@transcendence.poly_add_subring()))
-  log.attempt("poly_mul_subring", () => sthm(@transcendence.poly_mul_subring()))
-  log.attempt("poly_sub_subring", () => sthm(@transcendence.poly_sub_subring()))
-  log.attempt("poly_deg_subring", () => sthm(@transcendence.poly_deg_subring()))
+  log.attempt("poly_neg_subring", () => sthm(@transcendence.thm("poly_neg_subring")))
+  log.attempt("poly_add_subring", () => sthm(@transcendence.thm("poly_add_subring")))
+  log.attempt("poly_mul_subring", () => sthm(@transcendence.thm("poly_mul_subring")))
+  log.attempt("poly_sub_subring", () => sthm(@transcendence.thm("poly_sub_subring")))
+  log.attempt("poly_deg_subring", () => sthm(@transcendence.thm("poly_deg_subring")))
   log.attempt("poly_evaluate_subring", () => {
-    sthm(@transcendence.poly_evaluate_subring())
+    sthm(@transcendence.thm("poly_evaluate_subring"))
   })
   log.attempt("poly_eval_subring", () => {
-    sthm(@transcendence.poly_eval_subring())
+    sthm(@transcendence.thm("poly_eval_subring"))
   })
   log.attempt("ring_powerseries_subring", () => {
-    sthm(@transcendence.ring_powerseries_subring())
+    sthm(@transcendence.thm("ring_powerseries_subring"))
   })
   log.attempt("ring_polynomial_if_subring", () => {
-    sthm(@transcendence.ring_polynomial_if_subring())
+    sthm(@transcendence.thm("ring_polynomial_if_subring"))
   })
-  log.attempt("deg_zero_ring", () => sthm(@transcendence.deg_zero_ring()))
+  log.attempt("deg_zero_ring", () => sthm(@transcendence.thm("deg_zero_ring")))
   log.attempt("poly_const_subring", () => {
-    sthm(@transcendence.poly_const_subring())
+    sthm(@transcendence.thm("poly_const_subring"))
   })
-  log.attempt("poly_0_subring", () => sthm(@transcendence.poly_0_subring()))
-  log.attempt("poly_1_subring", () => sthm(@transcendence.poly_1_subring()))
-  log.attempt("POWSER_MUL_0", () => sthm(@transcendence.powser_mul_0()))
+  log.attempt("poly_0_subring", () => sthm(@transcendence.thm("poly_0_subring")))
+  log.attempt("poly_1_subring", () => sthm(@transcendence.thm("poly_1_subring")))
+  log.attempt("POWSER_MUL_0", () => sthm(@transcendence.thm("POWSER_MUL_0")))
   log.attempt("powser_ring_carrier", () => {
-    sthm(@transcendence.powser_ring_carrier())
+    sthm(@transcendence.thm("powser_ring_carrier"))
   })
   log.attempt("poly_ring_carrier", () => {
-    sthm(@transcendence.poly_ring_carrier())
+    sthm(@transcendence.thm("poly_ring_carrier"))
   })
   log.attempt("poly_in_full_ring", () => {
-    sthm(@transcendence.poly_in_full_ring())
+    sthm(@transcendence.thm("poly_in_full_ring"))
   })
   log.attempt("series_in_full_ring", () => {
-    sthm(@transcendence.series_in_full_ring())
+    sthm(@transcendence.thm("series_in_full_ring"))
   })
   log.attempt("poly_sub_ldistrib_lemma", () => {
-    sthm(@transcendence.poly_sub_ldistrib_lemma())
+    sthm(@transcendence.thm("poly_sub_ldistrib_lemma"))
   })
   log.attempt("poly_sub_ldistrib", () => {
-    sthm(@transcendence.poly_sub_ldistrib())
+    sthm(@transcendence.thm("poly_sub_ldistrib"))
   })
   log.attempt("poly_sub_rdistrib_lemma", () => {
-    sthm(@transcendence.poly_sub_rdistrib_lemma())
+    sthm(@transcendence.thm("poly_sub_rdistrib_lemma"))
   })
   log.attempt("poly_sub_rdistrib", () => {
-    sthm(@transcendence.poly_sub_rdistrib())
+    sthm(@transcendence.thm("poly_sub_rdistrib"))
   })
-  log.attempt("poly_sub_0", () => sthm(@transcendence.poly_sub_0()))
-  log.attempt("poly_0_sub", () => sthm(@transcendence.poly_0_sub()))
-  log.attempt("poly_vars_empty", () => sthm(@transcendence.poly_vars_empty()))
+  log.attempt("poly_sub_0", () => sthm(@transcendence.thm("poly_sub_0")))
+  log.attempt("poly_0_sub", () => sthm(@transcendence.thm("poly_0_sub")))
+  log.attempt("poly_vars_empty", () => sthm(@transcendence.thm("poly_vars_empty")))
   log.attempt("poly_neg_in_poly_ring", () => {
-    sthm(@transcendence.poly_neg_in_poly_ring())
+    sthm(@transcendence.thm("poly_neg_in_poly_ring"))
   })
   log.attempt("poly_add_in_poly_ring", () => {
-    sthm(@transcendence.poly_add_in_poly_ring())
+    sthm(@transcendence.thm("poly_add_in_poly_ring"))
   })
   log.attempt("poly_sub_in_poly_ring", () => {
-    sthm(@transcendence.poly_sub_in_poly_ring())
+    sthm(@transcendence.thm("poly_sub_in_poly_ring"))
   })
   log.attempt("poly_mul_in_poly_ring", () => {
-    sthm(@transcendence.poly_mul_in_poly_ring())
+    sthm(@transcendence.thm("poly_mul_in_poly_ring"))
   })
   log.attempt("poly_var_o_permutes", () => {
-    sthm(@transcendence.poly_var_o_permutes())
+    sthm(@transcendence.thm("poly_var_o_permutes"))
   })
   log.attempt("poly_neg_o_permutes", () => {
-    sthm(@transcendence.poly_neg_o_permutes())
+    sthm(@transcendence.thm("poly_neg_o_permutes"))
   })
   log.attempt("poly_add_o_permutes", () => {
-    sthm(@transcendence.poly_add_o_permutes())
+    sthm(@transcendence.thm("poly_add_o_permutes"))
   })
   log.attempt("poly_sub_o_permutes", () => {
-    sthm(@transcendence.poly_sub_o_permutes())
+    sthm(@transcendence.thm("poly_sub_o_permutes"))
   })
   log.attempt("poly_mul_o_permutes", () => {
-    sthm(@transcendence.poly_mul_o_permutes())
+    sthm(@transcendence.thm("poly_mul_o_permutes"))
   })
   log.attempt("monomial_1_o_permutes", () => {
-    sthm(@transcendence.monomial_1_o_permutes())
+    sthm(@transcendence.thm("monomial_1_o_permutes"))
   })
   log.attempt("monomial_1_o_permutes_eq", () => {
-    sthm(@transcendence.monomial_1_o_permutes_eq())
+    sthm(@transcendence.thm("monomial_1_o_permutes_eq"))
   })
   log.attempt("poly_const_o_permutes", () => {
-    sthm(@transcendence.poly_const_o_permutes())
+    sthm(@transcendence.thm("poly_const_o_permutes"))
   })
   log.attempt("poly_0_o_permutes", () => {
-    sthm(@transcendence.poly_0_o_permutes())
+    sthm(@transcendence.thm("poly_0_o_permutes"))
   })
   log.attempt("poly_1_o_permutes", () => {
-    sthm(@transcendence.poly_1_o_permutes())
+    sthm(@transcendence.thm("poly_1_o_permutes"))
   })
   log.attempt("finite_monomial_vars_permutes_lemma", () => {
-    sthm(@transcendence.finite_monomial_vars_permutes_lemma())
+    sthm(@transcendence.thm("finite_monomial_vars_permutes_lemma"))
   })
   log.attempt("finite_monomial_vars_permutes", () => {
-    sthm(@transcendence.finite_monomial_vars_permutes())
+    sthm(@transcendence.thm("finite_monomial_vars_permutes"))
   })
   log.attempt("infinite_monomial_vars_permutes", () => {
-    sthm(@transcendence.infinite_monomial_vars_permutes())
+    sthm(@transcendence.thm("infinite_monomial_vars_permutes"))
   })
   log.attempt("powerseries_o_permutes", () => {
-    sthm(@transcendence.powerseries_o_permutes())
+    sthm(@transcendence.thm("powerseries_o_permutes"))
   })
   log.attempt("polynomial_o_permutes", () => {
-    sthm(@transcendence.polynomial_o_permutes())
+    sthm(@transcendence.thm("polynomial_o_permutes"))
   })
-  log.attempt("poly_var_subring", () => sthm(@transcendence.poly_var_subring()))
+  log.attempt("poly_var_subring", () => sthm(@transcendence.thm("poly_var_subring")))
   log.attempt("poly_vars_subring", () => {
-    sthm(@transcendence.poly_vars_subring())
+    sthm(@transcendence.thm("poly_vars_subring"))
   })
   log.attempt("ring_powerseries_if_polynomial", () => {
-    sthm(@transcendence.ring_powerseries_if_polynomial())
+    sthm(@transcendence.thm("ring_powerseries_if_polynomial"))
   })
   log.attempt("ring_polynomial_subring_var", () => {
-    sthm(@transcendence.ring_polynomial_subring_var())
+    sthm(@transcendence.thm("ring_polynomial_subring_var"))
   })
   log.attempt("ring_sum_poly_o_permutes", () => {
-    sthm(@transcendence.ring_sum_poly_o_permutes())
+    sthm(@transcendence.thm("ring_sum_poly_o_permutes"))
   })
   log.attempt("ring_product_poly_o_permutes_waterfall", () => {
-    sthm(@transcendence.ring_product_poly_o_permutes_waterfall())
+    sthm(@transcendence.thm("ring_product_poly_o_permutes_waterfall"))
   })
   log.attempt("ring_product_poly_o_permutes", () => {
-    sthm(@transcendence.ring_product_poly_o_permutes())
+    sthm(@transcendence.thm("ring_product_poly_o_permutes"))
   })
-  log.attempt("x_series", () => sthm(@transcendence.x_series()))
-  log.attempt("x_poly", () => sthm(@transcendence.x_poly()))
+  log.attempt("x_series", () => sthm(@transcendence.thm("x_series")))
+  log.attempt("x_poly", () => sthm(@transcendence.thm("x_poly")))
   log.attempt("series_from_coeffs", () => {
-    sthm(@transcendence.series_from_coeffs())
+    sthm(@transcendence.thm("series_from_coeffs"))
   })
-  log.attempt("x_poly_vars_1", () => sthm(@transcendence.x_poly_vars_1()))
-  log.attempt("x_series_carrier", () => sthm(@transcendence.x_series_carrier()))
-  log.attempt("powser_use", () => sthm(@transcendence.powser_use()))
-  log.attempt("x_series_use", () => sthm(@transcendence.x_series_use()))
-  log.attempt("x_poly_carrier", () => sthm(@transcendence.x_poly_carrier()))
-  log.attempt("poly_use", () => sthm(@transcendence.poly_use()))
-  log.attempt("x_poly_use", () => sthm(@transcendence.x_poly_use()))
-  log.attempt("x_series_sub_use", () => sthm(@transcendence.x_series_sub_use()))
-  log.attempt("x_poly_sub_use", () => sthm(@transcendence.x_poly_sub_use()))
+  log.attempt("x_poly_vars_1", () => sthm(@transcendence.thm("x_poly_vars_1")))
+  log.attempt("x_series_carrier", () => sthm(@transcendence.thm("x_series_carrier")))
+  log.attempt("powser_use", () => sthm(@transcendence.thm("powser_use")))
+  log.attempt("x_series_use", () => sthm(@transcendence.thm("x_series_use")))
+  log.attempt("x_poly_carrier", () => sthm(@transcendence.thm("x_poly_carrier")))
+  log.attempt("poly_use", () => sthm(@transcendence.thm("poly_use")))
+  log.attempt("x_poly_use", () => sthm(@transcendence.thm("x_poly_use")))
+  log.attempt("x_series_sub_use", () => sthm(@transcendence.thm("x_series_sub_use")))
+  log.attempt("x_poly_sub_use", () => sthm(@transcendence.thm("x_poly_sub_use")))
   log.attempt("x_poly_carrier_in_series_carrier", () => {
-    sthm(@transcendence.x_poly_carrier_in_series_carrier())
+    sthm(@transcendence.thm("x_poly_carrier_in_series_carrier"))
   })
   log.attempt("x_poly_carrier_subset_series_carrier", () => {
-    sthm(@transcendence.x_poly_carrier_subset_series_carrier())
+    sthm(@transcendence.thm("x_poly_carrier_subset_series_carrier"))
   })
   log.attempt("x_poly_subring_in_poly_carrier", () => {
-    sthm(@transcendence.x_poly_subring_in_poly_carrier())
+    sthm(@transcendence.thm("x_poly_subring_in_poly_carrier"))
   })
   log.attempt("ring_of_num_x_series", () => {
-    sthm(@transcendence.ring_of_num_x_series())
+    sthm(@transcendence.thm("ring_of_num_x_series"))
   })
   log.attempt("ring_char_x_series", () => {
-    sthm(@transcendence.ring_char_x_series())
+    sthm(@transcendence.thm("ring_char_x_series"))
   })
-  log.attempt("x_monomial", () => sthm(@transcendence.x_monomial()))
-  log.attempt("x_monomial_deg", () => sthm(@transcendence.x_monomial_deg()))
+  log.attempt("x_monomial", () => sthm(@transcendence.thm("x_monomial")))
+  log.attempt("x_monomial_deg", () => sthm(@transcendence.thm("x_monomial_deg")))
   log.attempt("x_monomial_0_monomial_1", () => {
-    sthm(@transcendence.x_monomial_0_monomial_1())
+    sthm(@transcendence.thm("x_monomial_0_monomial_1"))
   })
-  log.attempt("x_monomial_add", () => sthm(@transcendence.x_monomial_add()))
+  log.attempt("x_monomial_add", () => sthm(@transcendence.thm("x_monomial_add")))
   log.attempt("x_monomial_surjective", () => {
-    sthm(@transcendence.x_monomial_surjective())
+    sthm(@transcendence.thm("x_monomial_surjective"))
   })
   log.attempt("x_monomial_injective", () => {
-    sthm(@transcendence.x_monomial_injective())
+    sthm(@transcendence.thm("x_monomial_injective"))
   })
   log.attempt("ring_sum_image_x_monomial", () => {
-    sthm(@transcendence.ring_sum_image_x_monomial())
+    sthm(@transcendence.thm("ring_sum_image_x_monomial"))
   })
   log.attempt("x_series_monomial_mul_finite", () => {
-    sthm(@transcendence.x_series_monomial_mul_finite())
+    sthm(@transcendence.thm("x_series_monomial_mul_finite"))
   })
   log.attempt("x_monomial_pair_injective", () => {
-    sthm(@transcendence.x_monomial_pair_injective())
+    sthm(@transcendence.thm("x_monomial_pair_injective"))
   })
   log.attempt("ring_sum_image_x_monomial_pair", () => {
-    sthm(@transcendence.ring_sum_image_x_monomial_pair())
+    sthm(@transcendence.thm("ring_sum_image_x_monomial_pair"))
   })
   log.attempt("x_monomial_factorizations", () => {
-    sthm(@transcendence.x_monomial_factorizations())
+    sthm(@transcendence.thm("x_monomial_factorizations"))
   })
   log.attempt("x_monomial_factorizations_set", () => {
-    sthm(@transcendence.x_monomial_factorizations_set())
+    sthm(@transcendence.thm("x_monomial_factorizations_set"))
   })
-  log.attempt("coeff_x_monomial", () => sthm(@transcendence.coeff_x_monomial()))
-  log.attempt("eq_coeff", () => sthm(@transcendence.eq_coeff()))
+  log.attempt("coeff_x_monomial", () => sthm(@transcendence.thm("coeff_x_monomial")))
+  log.attempt("eq_coeff", () => sthm(@transcendence.thm("eq_coeff")))
   log.attempt("coeff_series_in_ring", () => {
-    sthm(@transcendence.coeff_series_in_ring())
+    sthm(@transcendence.thm("coeff_series_in_ring"))
   })
   log.attempt("coeff_series_from_coeffs", () => {
-    sthm(@transcendence.coeff_series_from_coeffs())
+    sthm(@transcendence.thm("coeff_series_from_coeffs"))
   })
   log.attempt("series_from_coeffs_coeff", () => {
-    sthm(@transcendence.series_from_coeffs_coeff())
+    sthm(@transcendence.thm("series_from_coeffs_coeff"))
   })
   log.attempt("series_series_from_coeffs", () => {
-    sthm(@transcendence.series_series_from_coeffs())
+    sthm(@transcendence.thm("series_series_from_coeffs"))
   })
   log.attempt("poly_series_from_coeffs", () => {
-    sthm(@transcendence.poly_series_from_coeffs())
+    sthm(@transcendence.thm("poly_series_from_coeffs"))
   })
-  log.attempt("poly_coeff", () => sthm(@transcendence.poly_coeff()))
+  log.attempt("poly_coeff", () => sthm(@transcendence.thm("poly_coeff")))
   log.attempt("ring_polynomial_subring_if_coeffs", () => {
-    sthm(@transcendence.ring_polynomial_subring_if_coeffs())
+    sthm(@transcendence.thm("ring_polynomial_subring_if_coeffs"))
   })
   log.attempt("coeff_series_carrier_in_ring", () => {
-    sthm(@transcendence.coeff_series_carrier_in_ring())
+    sthm(@transcendence.thm("coeff_series_carrier_in_ring"))
   })
   log.attempt("coeff_poly_in_ring", () => {
-    sthm(@transcendence.coeff_poly_in_ring())
+    sthm(@transcendence.thm("coeff_poly_in_ring"))
   })
   log.attempt("coeff_poly_carrier_in_ring", () => {
-    sthm(@transcendence.coeff_poly_carrier_in_ring())
+    sthm(@transcendence.thm("coeff_poly_carrier_in_ring"))
   })
-  log.attempt("coeff_poly_const", () => sthm(@transcendence.coeff_poly_const()))
-  log.attempt("coeff_poly_0", () => sthm(@transcendence.coeff_poly_0()))
-  log.attempt("coeff_poly_1", () => sthm(@transcendence.coeff_poly_1()))
-  log.attempt("coeff_poly_neg", () => sthm(@transcendence.coeff_poly_neg()))
-  log.attempt("coeff_poly_add", () => sthm(@transcendence.coeff_poly_add()))
-  log.attempt("coeff_series_add", () => sthm(@transcendence.coeff_series_add()))
-  log.attempt("coeff_poly_sub", () => sthm(@transcendence.coeff_poly_sub()))
+  log.attempt("coeff_poly_const", () => sthm(@transcendence.thm("coeff_poly_const")))
+  log.attempt("coeff_poly_0", () => sthm(@transcendence.thm("coeff_poly_0")))
+  log.attempt("coeff_poly_1", () => sthm(@transcendence.thm("coeff_poly_1")))
+  log.attempt("coeff_poly_neg", () => sthm(@transcendence.thm("coeff_poly_neg")))
+  log.attempt("coeff_poly_add", () => sthm(@transcendence.thm("coeff_poly_add")))
+  log.attempt("coeff_series_add", () => sthm(@transcendence.thm("coeff_series_add")))
+  log.attempt("coeff_poly_sub", () => sthm(@transcendence.thm("coeff_poly_sub")))
   log.attempt("coeff_poly_mul_lemma", () => {
-    sthm(@transcendence.coeff_poly_mul_lemma())
+    sthm(@transcendence.thm("coeff_poly_mul_lemma"))
   })
-  log.attempt("coeff_poly_mul", () => sthm(@transcendence.coeff_poly_mul()))
+  log.attempt("coeff_poly_mul", () => sthm(@transcendence.thm("coeff_poly_mul")))
   log.attempt("coeff_poly_mul_oneindex", () => {
-    sthm(@transcendence.coeff_poly_mul_oneindex())
+    sthm(@transcendence.thm("coeff_poly_mul_oneindex"))
   })
-  log.attempt("poly_const_times", () => sthm(@transcendence.poly_const_times()))
+  log.attempt("poly_const_times", () => sthm(@transcendence.thm("poly_const_times")))
   log.attempt("coeff_poly_const_times", () => {
-    sthm(@transcendence.coeff_poly_const_times())
+    sthm(@transcendence.thm("coeff_poly_const_times"))
   })
   log.attempt("coeff_times_poly_const", () => {
-    sthm(@transcendence.coeff_times_poly_const())
+    sthm(@transcendence.thm("coeff_times_poly_const"))
   })
   log.attempt("polynomial_if_coeff", () => {
-    sthm(@transcendence.polynomial_if_coeff())
+    sthm(@transcendence.thm("polynomial_if_coeff"))
   })
-  log.attempt("deg_le_coeff", () => sthm(@transcendence.deg_le_coeff()))
-  log.attempt("deg_coeff", () => sthm(@transcendence.deg_coeff()))
-  log.attempt("topcoeff_nonzero", () => sthm(@transcendence.topcoeff_nonzero()))
-  log.attempt("coeff_deg_le", () => sthm(@transcendence.coeff_deg_le()))
-  log.attempt("coeff_le_deg", () => sthm(@transcendence.coeff_le_deg()))
-  log.attempt("finite_coeff", () => sthm(@transcendence.finite_coeff()))
-  log.attempt("poly_if_coeff", () => sthm(@transcendence.poly_if_coeff()))
+  log.attempt("deg_le_coeff", () => sthm(@transcendence.thm("deg_le_coeff")))
+  log.attempt("deg_coeff", () => sthm(@transcendence.thm("deg_coeff")))
+  log.attempt("topcoeff_nonzero", () => sthm(@transcendence.thm("topcoeff_nonzero")))
+  log.attempt("coeff_deg_le", () => sthm(@transcendence.thm("coeff_deg_le")))
+  log.attempt("coeff_le_deg", () => sthm(@transcendence.thm("coeff_le_deg")))
+  log.attempt("finite_coeff", () => sthm(@transcendence.thm("finite_coeff")))
+  log.attempt("poly_if_coeff", () => sthm(@transcendence.thm("poly_if_coeff")))
   log.attempt("deg_coeff_from_le", () => {
-    sthm(@transcendence.deg_coeff_from_le())
+    sthm(@transcendence.thm("deg_coeff_from_le"))
   })
   log.attempt("poly_eval_expand_coeff", () => {
-    sthm(@transcendence.poly_eval_expand_coeff())
+    sthm(@transcendence.thm("poly_eval_expand_coeff"))
   })
-  log.attempt("deg_mul_const_le", () => sthm(@transcendence.deg_mul_const_le()))
-  log.attempt("deg_const_mul_le", () => sthm(@transcendence.deg_const_mul_le()))
+  log.attempt("deg_mul_const_le", () => sthm(@transcendence.thm("deg_mul_const_le")))
+  log.attempt("deg_const_mul_le", () => sthm(@transcendence.thm("deg_const_mul_le")))
   log.attempt("poly_mul_const_const", () => {
-    sthm(@transcendence.poly_mul_const_const())
+    sthm(@transcendence.thm("poly_mul_const_const"))
   })
   log.attempt("poly_mul_const_const_1", () => {
-    sthm(@transcendence.poly_mul_const_const_1())
+    sthm(@transcendence.thm("poly_mul_const_const_1"))
   })
   log.attempt("deg_mul_const_const_1", () => {
-    sthm(@transcendence.deg_mul_const_const_1())
+    sthm(@transcendence.thm("deg_mul_const_const_1"))
   })
   log.attempt("deg_mul_unit_const", () => {
-    sthm(@transcendence.deg_mul_unit_const())
+    sthm(@transcendence.thm("deg_mul_unit_const"))
   })
   log.attempt("associates_if_mul_unit_const", () => {
-    sthm(@transcendence.associates_if_mul_unit_const())
+    sthm(@transcendence.thm("associates_if_mul_unit_const"))
   })
-  log.attempt("const_x_pow", () => sthm(@transcendence.const_x_pow()))
-  log.attempt("const_x_pow_0", () => sthm(@transcendence.const_x_pow_0()))
-  log.attempt("const_0_x_pow", () => sthm(@transcendence.const_0_x_pow()))
+  log.attempt("const_x_pow", () => sthm(@transcendence.thm("const_x_pow")))
+  log.attempt("const_x_pow_0", () => sthm(@transcendence.thm("const_x_pow_0")))
+  log.attempt("const_0_x_pow", () => sthm(@transcendence.thm("const_0_x_pow")))
   log.attempt("const_x_pow_series", () => {
-    sthm(@transcendence.const_x_pow_series())
+    sthm(@transcendence.thm("const_x_pow_series"))
   })
   log.attempt("const_x_pow_poly_lemma", () => {
-    sthm(@transcendence.const_x_pow_poly_lemma())
+    sthm(@transcendence.thm("const_x_pow_poly_lemma"))
   })
   log.attempt("const_x_pow_poly_lemma2", () => {
-    sthm(@transcendence.const_x_pow_poly_lemma2())
+    sthm(@transcendence.thm("const_x_pow_poly_lemma2"))
   })
-  log.attempt("const_x_pow_poly", () => sthm(@transcendence.const_x_pow_poly()))
+  log.attempt("const_x_pow_poly", () => sthm(@transcendence.thm("const_x_pow_poly")))
   log.attempt("coeff_const_x_pow", () => {
-    sthm(@transcendence.coeff_const_x_pow())
+    sthm(@transcendence.thm("coeff_const_x_pow"))
   })
   log.attempt("coeff_const_x_pow_times", () => {
-    sthm(@transcendence.coeff_const_x_pow_times())
+    sthm(@transcendence.thm("coeff_const_x_pow_times"))
   })
   log.attempt("deg_const_x_pow_le", () => {
-    sthm(@transcendence.deg_const_x_pow_le())
+    sthm(@transcendence.thm("deg_const_x_pow_le"))
   })
-  log.attempt("deg_const_x_pow", () => sthm(@transcendence.deg_const_x_pow()))
-  log.attempt("eval_const_x_pow", () => sthm(@transcendence.eval_const_x_pow()))
+  log.attempt("deg_const_x_pow", () => sthm(@transcendence.thm("deg_const_x_pow")))
+  log.attempt("eval_const_x_pow", () => sthm(@transcendence.thm("eval_const_x_pow")))
   log.attempt("subring_const_x_pow", () => {
-    sthm(@transcendence.subring_const_x_pow())
+    sthm(@transcendence.thm("subring_const_x_pow"))
   })
-  log.attempt("const_1_x_pow", () => sthm(@transcendence.const_1_x_pow()))
-  log.attempt("x_pow", () => sthm(@transcendence.x_pow()))
-  log.attempt("x_pow_1", () => sthm(@transcendence.x_pow_1()))
-  log.attempt("x_pow_0", () => sthm(@transcendence.x_pow_0()))
-  log.attempt("x_pow_poly", () => sthm(@transcendence.x_pow_poly()))
-  log.attempt("x_pow_series", () => sthm(@transcendence.x_pow_series()))
-  log.attempt("coeff_x_pow", () => sthm(@transcendence.coeff_x_pow()))
+  log.attempt("const_1_x_pow", () => sthm(@transcendence.thm("const_1_x_pow")))
+  log.attempt("x_pow", () => sthm(@transcendence.thm("x_pow")))
+  log.attempt("x_pow_1", () => sthm(@transcendence.thm("x_pow_1")))
+  log.attempt("x_pow_0", () => sthm(@transcendence.thm("x_pow_0")))
+  log.attempt("x_pow_poly", () => sthm(@transcendence.thm("x_pow_poly")))
+  log.attempt("x_pow_series", () => sthm(@transcendence.thm("x_pow_series")))
+  log.attempt("coeff_x_pow", () => sthm(@transcendence.thm("coeff_x_pow")))
   log.attempt("coeff_x_pow_times", () => {
-    sthm(@transcendence.coeff_x_pow_times())
+    sthm(@transcendence.thm("coeff_x_pow_times"))
   })
-  log.attempt("x_pow_add", () => sthm(@transcendence.x_pow_add()))
-  log.attempt("deg_x_pow_le", () => sthm(@transcendence.deg_x_pow_le()))
-  log.attempt("deg_x_pow", () => sthm(@transcendence.deg_x_pow()))
-  log.attempt("eval_x_pow", () => sthm(@transcendence.eval_x_pow()))
-  log.attempt("subring_x_pow", () => sthm(@transcendence.subring_x_pow()))
-  log.attempt("x_minus_const", () => sthm(@transcendence.x_minus_const()))
+  log.attempt("x_pow_add", () => sthm(@transcendence.thm("x_pow_add")))
+  log.attempt("deg_x_pow_le", () => sthm(@transcendence.thm("deg_x_pow_le")))
+  log.attempt("deg_x_pow", () => sthm(@transcendence.thm("deg_x_pow")))
+  log.attempt("eval_x_pow", () => sthm(@transcendence.thm("eval_x_pow")))
+  log.attempt("subring_x_pow", () => sthm(@transcendence.thm("subring_x_pow")))
+  log.attempt("x_minus_const", () => sthm(@transcendence.thm("x_minus_const")))
   log.attempt("x_minus_const_poly", () => {
-    sthm(@transcendence.x_minus_const_poly())
+    sthm(@transcendence.thm("x_minus_const_poly"))
   })
   log.attempt("x_minus_const_series", () => {
-    sthm(@transcendence.x_minus_const_series())
+    sthm(@transcendence.thm("x_minus_const_series"))
   })
   log.attempt("coeff_x_minus_const", () => {
-    sthm(@transcendence.coeff_x_minus_const())
+    sthm(@transcendence.thm("coeff_x_minus_const"))
   })
   log.attempt("coeff_x_minus_const_times", () => {
-    sthm(@transcendence.coeff_x_minus_const_times())
+    sthm(@transcendence.thm("coeff_x_minus_const_times"))
   })
-  log.attempt("x_minus_const_0", () => sthm(@transcendence.x_minus_const_0()))
+  log.attempt("x_minus_const_0", () => sthm(@transcendence.thm("x_minus_const_0")))
   log.attempt("deg_x_minus_const_le", () => {
-    sthm(@transcendence.deg_x_minus_const_le())
+    sthm(@transcendence.thm("deg_x_minus_const_le"))
   })
   log.attempt("deg_x_minus_const", () => {
-    sthm(@transcendence.deg_x_minus_const())
+    sthm(@transcendence.thm("deg_x_minus_const"))
   })
   log.attempt("x_minus_const_nonzero", () => {
-    sthm(@transcendence.x_minus_const_nonzero())
+    sthm(@transcendence.thm("x_minus_const_nonzero"))
   })
   log.attempt("eval_x_minus_const", () => {
-    sthm(@transcendence.eval_x_minus_const())
+    sthm(@transcendence.thm("eval_x_minus_const"))
   })
   log.attempt("eval_x_minus_const_refl", () => {
-    sthm(@transcendence.eval_x_minus_const_refl())
+    sthm(@transcendence.thm("eval_x_minus_const_refl"))
   })
   log.attempt("x_minus_const_not_unit", () => {
-    sthm(@transcendence.x_minus_const_not_unit())
+    sthm(@transcendence.thm("x_minus_const_not_unit"))
   })
-  log.attempt("one_minus_constx", () => sthm(@transcendence.one_minus_constx()))
+  log.attempt("one_minus_constx", () => sthm(@transcendence.thm("one_minus_constx")))
   log.attempt("one_minus_constx_poly", () => {
-    sthm(@transcendence.one_minus_constx_poly())
+    sthm(@transcendence.thm("one_minus_constx_poly"))
   })
   log.attempt("one_minus_constx_series", () => {
-    sthm(@transcendence.one_minus_constx_series())
+    sthm(@transcendence.thm("one_minus_constx_series"))
   })
   log.attempt("coeff_one_minus_constx", () => {
-    sthm(@transcendence.coeff_one_minus_constx())
+    sthm(@transcendence.thm("coeff_one_minus_constx"))
   })
   log.attempt("coeff_one_minus_constx_times", () => {
-    sthm(@transcendence.coeff_one_minus_constx_times())
+    sthm(@transcendence.thm("coeff_one_minus_constx_times"))
   })
   log.attempt("deg_one_minus_constx_le", () => {
-    sthm(@transcendence.deg_one_minus_constx_le())
+    sthm(@transcendence.thm("deg_one_minus_constx_le"))
   })
   log.attempt("eval_one_minus_constx", () => {
-    sthm(@transcendence.eval_one_minus_constx())
+    sthm(@transcendence.thm("eval_one_minus_constx"))
   })
   log.attempt("nonzero_one_minus_constx", () => {
-    sthm(@transcendence.nonzero_one_minus_constx())
+    sthm(@transcendence.thm("nonzero_one_minus_constx"))
   })
   log.attempt("infinite_geometric_series", () => {
-    sthm(@transcendence.infinite_geometric_series())
+    sthm(@transcendence.thm("infinite_geometric_series"))
   })
   log.attempt("infinite_geometric_series_powerseries", () => {
-    sthm(@transcendence.infinite_geometric_series_powerseries())
+    sthm(@transcendence.thm("infinite_geometric_series_powerseries"))
   })
   log.attempt("infinite_geometric_series_x_series", () => {
-    sthm(@transcendence.infinite_geometric_series_x_series())
+    sthm(@transcendence.thm("infinite_geometric_series_x_series"))
   })
   log.attempt("coeff_infinite_geometric_series", () => {
-    sthm(@transcendence.coeff_infinite_geometric_series())
+    sthm(@transcendence.thm("coeff_infinite_geometric_series"))
   })
   log.attempt("infinite_geometric_series_inverse", () => {
-    sthm(@transcendence.infinite_geometric_series_inverse())
+    sthm(@transcendence.thm("infinite_geometric_series_inverse"))
   })
-  log.attempt("poly_pow", () => sthm(@transcendence.poly_pow()))
-  log.attempt("poly_pow_series", () => sthm(@transcendence.poly_pow_series()))
-  log.attempt("poly_pow_poly", () => sthm(@transcendence.poly_pow_poly()))
+  log.attempt("poly_pow", () => sthm(@transcendence.thm("poly_pow")))
+  log.attempt("poly_pow_series", () => sthm(@transcendence.thm("poly_pow_series")))
+  log.attempt("poly_pow_poly", () => sthm(@transcendence.thm("poly_pow_poly")))
   log.attempt("poly_pow_in_poly_ring", () => {
-    sthm(@transcendence.poly_pow_in_poly_ring())
+    sthm(@transcendence.thm("poly_pow_in_poly_ring"))
   })
-  log.attempt("x_series_use_pow", () => sthm(@transcendence.x_series_use_pow()))
-  log.attempt("x_poly_use_pow", () => sthm(@transcendence.x_poly_use_pow()))
+  log.attempt("x_series_use_pow", () => sthm(@transcendence.thm("x_series_use_pow")))
+  log.attempt("x_poly_use_pow", () => sthm(@transcendence.thm("x_poly_use_pow")))
   log.attempt("poly_ring_use_pow", () => {
-    sthm(@transcendence.poly_ring_use_pow())
+    sthm(@transcendence.thm("poly_ring_use_pow"))
   })
-  log.attempt("poly_pow_0", () => sthm(@transcendence.poly_pow_0()))
-  log.attempt("poly_pow_1", () => sthm(@transcendence.poly_pow_1()))
-  log.attempt("poly_1_pow", () => sthm(@transcendence.poly_1_pow()))
-  log.attempt("poly_pow_add", () => sthm(@transcendence.poly_pow_add()))
-  log.attempt("x_pow_pow", () => sthm(@transcendence.x_pow_pow()))
-  log.attempt("poly_pow_mul", () => sthm(@transcendence.poly_pow_mul()))
-  log.attempt("poly_mul_pow", () => sthm(@transcendence.poly_mul_pow()))
-  log.attempt("poly_deg_pow_le", () => sthm(@transcendence.poly_deg_pow_le()))
+  log.attempt("poly_pow_0", () => sthm(@transcendence.thm("poly_pow_0")))
+  log.attempt("poly_pow_1", () => sthm(@transcendence.thm("poly_pow_1")))
+  log.attempt("poly_1_pow", () => sthm(@transcendence.thm("poly_1_pow")))
+  log.attempt("poly_pow_add", () => sthm(@transcendence.thm("poly_pow_add")))
+  log.attempt("x_pow_pow", () => sthm(@transcendence.thm("x_pow_pow")))
+  log.attempt("poly_pow_mul", () => sthm(@transcendence.thm("poly_pow_mul")))
+  log.attempt("poly_mul_pow", () => sthm(@transcendence.thm("poly_mul_pow")))
+  log.attempt("poly_deg_pow_le", () => sthm(@transcendence.thm("poly_deg_pow_le")))
   log.attempt("coeff_pow_infinite_geometric_series", () => {
-    sthm(@transcendence.coeff_pow_infinite_geometric_series())
+    sthm(@transcendence.thm("coeff_pow_infinite_geometric_series"))
   })
   log.attempt("pow_infinite_geometric_series", () => {
-    sthm(@transcendence.pow_infinite_geometric_series())
+    sthm(@transcendence.thm("pow_infinite_geometric_series"))
   })
   log.attempt("pow_infinite_geometric_series_inverse_lemma", () => {
-    sthm(@transcendence.pow_infinite_geometric_series_inverse_lemma())
+    sthm(@transcendence.thm("pow_infinite_geometric_series_inverse_lemma"))
   })
   log.attempt("pow_infinite_geometric_series_inverse", () => {
-    sthm(@transcendence.pow_infinite_geometric_series_inverse())
+    sthm(@transcendence.thm("pow_infinite_geometric_series_inverse"))
   })
   log.attempt("poly_pow_o_permutes", () => {
-    sthm(@transcendence.poly_pow_o_permutes())
+    sthm(@transcendence.thm("poly_pow_o_permutes"))
   })
   log.attempt("eval_poly_pow_multi", () => {
-    sthm(@transcendence.eval_poly_pow_multi())
+    sthm(@transcendence.thm("eval_poly_pow_multi"))
   })
-  log.attempt("poly_const_pow", () => sthm(@transcendence.poly_const_pow()))
-  log.attempt("x_monomial_shift", () => sthm(@transcendence.x_monomial_shift()))
+  log.attempt("poly_const_pow", () => sthm(@transcendence.thm("poly_const_pow")))
+  log.attempt("x_monomial_shift", () => sthm(@transcendence.thm("x_monomial_shift")))
   log.attempt("x_monomial_shift_eq_x_monomial", () => {
-    sthm(@transcendence.x_monomial_shift_eq_x_monomial())
+    sthm(@transcendence.thm("x_monomial_shift_eq_x_monomial"))
   })
   log.attempt("x_monomial_shift_is_not_monomial_1", () => {
-    sthm(@transcendence.x_monomial_shift_is_not_monomial_1())
+    sthm(@transcendence.thm("x_monomial_shift_is_not_monomial_1"))
   })
   log.attempt("x_monomial_shift_mul", () => {
-    sthm(@transcendence.x_monomial_shift_mul())
+    sthm(@transcendence.thm("x_monomial_shift_mul"))
   })
   log.attempt("x_monomial_mul_shift", () => {
-    sthm(@transcendence.x_monomial_mul_shift())
+    sthm(@transcendence.thm("x_monomial_mul_shift"))
   })
   log.attempt("x_monomial_shift_injective", () => {
-    sthm(@transcendence.x_monomial_shift_injective())
+    sthm(@transcendence.thm("x_monomial_shift_injective"))
   })
-  log.attempt("x_derivative", () => sthm(@transcendence.x_derivative()))
+  log.attempt("x_derivative", () => sthm(@transcendence.thm("x_derivative")))
   log.attempt("X_DERIVATIVE_EQ_POLY_DERIV", () => {
-    sthm(@transcendence.x_derivative_eq_poly_deriv())
+    sthm(@transcendence.thm("X_DERIVATIVE_EQ_POLY_DERIV"))
   })
   log.attempt("x_derivative_series", () => {
-    sthm(@transcendence.x_derivative_series())
+    sthm(@transcendence.thm("x_derivative_series"))
   })
   log.attempt("x_derivative_polynomial", () => {
-    sthm(@transcendence.x_derivative_polynomial())
+    sthm(@transcendence.thm("x_derivative_polynomial"))
   })
   log.attempt("coeff_x_derivative", () => {
-    sthm(@transcendence.coeff_x_derivative())
+    sthm(@transcendence.thm("coeff_x_derivative"))
   })
   log.attempt("x_derivative_add_series", () => {
-    sthm(@transcendence.x_derivative_add_series())
+    sthm(@transcendence.thm("x_derivative_add_series"))
   })
   log.attempt("x_derivative_neg_series", () => {
-    sthm(@transcendence.x_derivative_neg_series())
+    sthm(@transcendence.thm("x_derivative_neg_series"))
   })
   log.attempt("x_derivative_sub_series", () => {
-    sthm(@transcendence.x_derivative_sub_series())
+    sthm(@transcendence.thm("x_derivative_sub_series"))
   })
   log.attempt("x_derivative_poly_const", () => {
-    sthm(@transcendence.x_derivative_poly_const())
+    sthm(@transcendence.thm("x_derivative_poly_const"))
   })
   log.attempt("x_derivative_poly_0", () => {
-    sthm(@transcendence.x_derivative_poly_0())
+    sthm(@transcendence.thm("x_derivative_poly_0"))
   })
   log.attempt("x_derivative_poly_1", () => {
-    sthm(@transcendence.x_derivative_poly_1())
+    sthm(@transcendence.thm("x_derivative_poly_1"))
   })
   log.attempt("x_derivative_poly_const_mul_series", () => {
-    sthm(@transcendence.x_derivative_poly_const_mul_series())
+    sthm(@transcendence.thm("x_derivative_poly_const_mul_series"))
   })
   log.attempt("x_derivative_const_x_pow", () => {
-    sthm(@transcendence.x_derivative_const_x_pow())
+    sthm(@transcendence.thm("x_derivative_const_x_pow"))
   })
   log.attempt("x_derivative_x_pow", () => {
-    sthm(@transcendence.x_derivative_x_pow())
+    sthm(@transcendence.thm("x_derivative_x_pow"))
   })
-  log.attempt("x_derivative_mul", () => sthm(@transcendence.x_derivative_mul()))
+  log.attempt("x_derivative_mul", () => sthm(@transcendence.thm("x_derivative_mul")))
   log.attempt("x_derivative_mul_const", () => {
-    sthm(@transcendence.x_derivative_mul_const())
+    sthm(@transcendence.thm("x_derivative_mul_const"))
   })
   log.attempt("x_derivative_x_minus_const", () => {
-    sthm(@transcendence.x_derivative_x_minus_const())
+    sthm(@transcendence.thm("x_derivative_x_minus_const"))
   })
   log.attempt("x_derivative_one_minus_constx", () => {
-    sthm(@transcendence.x_derivative_one_minus_constx())
+    sthm(@transcendence.thm("x_derivative_one_minus_constx"))
   })
   log.attempt("x_derivative_subring", () => {
-    sthm(@transcendence.x_derivative_subring())
+    sthm(@transcendence.thm("x_derivative_subring"))
   })
   log.attempt("x_derivative_ratio_scaling", () => {
-    sthm(@transcendence.x_derivative_ratio_scaling())
+    sthm(@transcendence.thm("x_derivative_ratio_scaling"))
   })
-  log.attempt("poly_sum", () => sthm(@transcendence.poly_sum()))
-  log.attempt("poly_sum_empty", () => sthm(@transcendence.poly_sum_empty()))
-  log.attempt("poly_sum_insert", () => sthm(@transcendence.poly_sum_insert()))
-  log.attempt("poly_sum_delete2", () => sthm(@transcendence.poly_sum_delete2()))
-  log.attempt("poly_sum_series", () => sthm(@transcendence.poly_sum_series()))
+  log.attempt("poly_sum", () => sthm(@transcendence.thm("poly_sum")))
+  log.attempt("poly_sum_empty", () => sthm(@transcendence.thm("poly_sum_empty")))
+  log.attempt("poly_sum_insert", () => sthm(@transcendence.thm("poly_sum_insert")))
+  log.attempt("poly_sum_delete2", () => sthm(@transcendence.thm("poly_sum_delete2")))
+  log.attempt("poly_sum_series", () => sthm(@transcendence.thm("poly_sum_series")))
   log.attempt("series_sum_series_multi", () => {
-    sthm(@transcendence.series_sum_series_multi())
+    sthm(@transcendence.thm("series_sum_series_multi"))
   })
   log.attempt("poly_sum_ring_sum_x_poly", () => {
-    sthm(@transcendence.poly_sum_ring_sum_x_poly())
+    sthm(@transcendence.thm("poly_sum_ring_sum_x_poly"))
   })
-  log.attempt("poly_sum_poly", () => sthm(@transcendence.poly_sum_poly()))
-  log.attempt("poly_sum_eq", () => sthm(@transcendence.poly_sum_eq()))
-  log.attempt("coeff_poly_sum", () => sthm(@transcendence.coeff_poly_sum()))
-  log.attempt("x_derivative_sum", () => sthm(@transcendence.x_derivative_sum()))
-  log.attempt("poly_deg_sum_le", () => sthm(@transcendence.poly_deg_sum_le()))
-  log.attempt("poly_sum_lmul", () => sthm(@transcendence.poly_sum_lmul()))
-  log.attempt("poly_sum_const", () => sthm(@transcendence.poly_sum_const()))
+  log.attempt("poly_sum_poly", () => sthm(@transcendence.thm("poly_sum_poly")))
+  log.attempt("poly_sum_eq", () => sthm(@transcendence.thm("poly_sum_eq")))
+  log.attempt("coeff_poly_sum", () => sthm(@transcendence.thm("coeff_poly_sum")))
+  log.attempt("x_derivative_sum", () => sthm(@transcendence.thm("x_derivative_sum")))
+  log.attempt("poly_deg_sum_le", () => sthm(@transcendence.thm("poly_deg_sum_le")))
+  log.attempt("poly_sum_lmul", () => sthm(@transcendence.thm("poly_sum_lmul")))
+  log.attempt("poly_sum_const", () => sthm(@transcendence.thm("poly_sum_const")))
   log.attempt("poly_sum_poly_multi", () => {
-    sthm(@transcendence.poly_sum_poly_multi())
+    sthm(@transcendence.thm("poly_sum_poly_multi"))
   })
   log.attempt("poly_sum_subring_multi", () => {
-    sthm(@transcendence.poly_sum_subring_multi())
+    sthm(@transcendence.thm("poly_sum_subring_multi"))
   })
   log.attempt("ring_polynomial_subring_sum", () => {
-    sthm(@transcendence.ring_polynomial_subring_sum())
+    sthm(@transcendence.thm("ring_polynomial_subring_sum"))
   })
   log.attempt("poly_sum_restrict_subset", () => {
-    sthm(@transcendence.poly_sum_restrict_subset())
+    sthm(@transcendence.thm("poly_sum_restrict_subset"))
   })
-  log.attempt("poly_const_sum", () => sthm(@transcendence.poly_const_sum()))
-  log.attempt("poly_product", () => sthm(@transcendence.poly_product()))
+  log.attempt("poly_const_sum", () => sthm(@transcendence.thm("poly_const_sum")))
+  log.attempt("poly_product", () => sthm(@transcendence.thm("poly_product")))
   log.attempt("poly_product_empty", () => {
-    sthm(@transcendence.poly_product_empty())
+    sthm(@transcendence.thm("poly_product_empty"))
   })
   log.attempt("poly_product_insert", () => {
-    sthm(@transcendence.poly_product_insert())
+    sthm(@transcendence.thm("poly_product_insert"))
   })
-  log.attempt("poly_product_1", () => sthm(@transcendence.poly_product_1()))
-  log.attempt("poly_product_eq", () => sthm(@transcendence.poly_product_eq()))
+  log.attempt("poly_product_1", () => sthm(@transcendence.thm("poly_product_1")))
+  log.attempt("poly_product_eq", () => sthm(@transcendence.thm("poly_product_eq")))
   log.attempt("poly_product_series_multi", () => {
-    sthm(@transcendence.poly_product_series_multi())
+    sthm(@transcendence.thm("poly_product_series_multi"))
   })
   log.attempt("poly_product_poly_multi", () => {
-    sthm(@transcendence.poly_product_poly_multi())
+    sthm(@transcendence.thm("poly_product_poly_multi"))
   })
   log.attempt("poly_product_series", () => {
-    sthm(@transcendence.poly_product_series())
+    sthm(@transcendence.thm("poly_product_series"))
   })
   log.attempt("poly_product_poly", () => {
-    sthm(@transcendence.poly_product_poly())
+    sthm(@transcendence.thm("poly_product_poly"))
   })
   log.attempt("poly_product_ring_product_x_poly", () => {
-    sthm(@transcendence.poly_product_ring_product_x_poly())
+    sthm(@transcendence.thm("poly_product_ring_product_x_poly"))
   })
-  log.attempt("poly_product_pow", () => sthm(@transcendence.poly_product_pow()))
+  log.attempt("poly_product_pow", () => sthm(@transcendence.thm("poly_product_pow")))
   log.attempt("poly_mul_sum_mul_delete", () => {
-    sthm(@transcendence.poly_mul_sum_mul_delete())
+    sthm(@transcendence.thm("poly_mul_sum_mul_delete"))
   })
   log.attempt("x_derivative_product", () => {
-    sthm(@transcendence.x_derivative_product())
+    sthm(@transcendence.thm("x_derivative_product"))
   })
   log.attempt("poly_product_const", () => {
-    sthm(@transcendence.poly_product_const())
+    sthm(@transcendence.thm("poly_product_const"))
   })
   log.attempt("poly_pow_is_product", () => {
-    sthm(@transcendence.poly_pow_is_product())
+    sthm(@transcendence.thm("poly_pow_is_product"))
   })
-  log.attempt("x_derivative_pow", () => sthm(@transcendence.x_derivative_pow()))
+  log.attempt("x_derivative_pow", () => sthm(@transcendence.thm("x_derivative_pow")))
   log.attempt("eval_poly_product", () => {
-    sthm(@transcendence.eval_poly_product())
+    sthm(@transcendence.thm("eval_poly_product"))
   })
   log.attempt("poly_product_subring_multi", () => {
-    sthm(@transcendence.poly_product_subring_multi())
+    sthm(@transcendence.thm("poly_product_subring_multi"))
   })
   log.attempt("poly_product_subring", () => {
-    sthm(@transcendence.poly_product_subring())
+    sthm(@transcendence.thm("poly_product_subring"))
   })
   log.attempt("ring_polynomial_subring_product", () => {
-    sthm(@transcendence.ring_polynomial_subring_product())
+    sthm(@transcendence.thm("ring_polynomial_subring_product"))
   })
   log.attempt("poly_product_image", () => {
-    sthm(@transcendence.poly_product_image())
+    sthm(@transcendence.thm("poly_product_image"))
   })
   log.attempt("poly_deg_product_le", () => {
-    sthm(@transcendence.poly_deg_product_le())
+    sthm(@transcendence.thm("poly_deg_product_le"))
   })
   log.attempt("poly_deg_product_each_le", () => {
-    sthm(@transcendence.poly_deg_product_each_le())
+    sthm(@transcendence.thm("poly_deg_product_each_le"))
   })
   log.attempt("poly_product_delete", () => {
-    sthm(@transcendence.poly_product_delete())
+    sthm(@transcendence.thm("poly_product_delete"))
   })
-  log.attempt("poly_pow_subring", () => sthm(@transcendence.poly_pow_subring()))
+  log.attempt("poly_pow_subring", () => sthm(@transcendence.thm("poly_pow_subring")))
   log.attempt("poly_product_botcoeff1", () => {
-    sthm(@transcendence.poly_product_botcoeff1())
+    sthm(@transcendence.thm("poly_product_botcoeff1"))
   })
   log.attempt("poly_product_in_poly_ring", () => {
-    sthm(@transcendence.poly_product_in_poly_ring())
+    sthm(@transcendence.thm("poly_product_in_poly_ring"))
   })
   log.attempt("powser_product_o_permutes", () => {
-    sthm(@transcendence.powser_product_o_permutes())
+    sthm(@transcendence.thm("powser_product_o_permutes"))
   })
   log.attempt("poly_product_o_permutes", () => {
-    sthm(@transcendence.poly_product_o_permutes())
+    sthm(@transcendence.thm("poly_product_o_permutes"))
   })
   log.attempt("eval_poly_product_multi", () => {
-    sthm(@transcendence.eval_poly_product_multi())
+    sthm(@transcendence.thm("eval_poly_product_multi"))
   })
   log.attempt("poly_product_restrict_subset", () => {
-    sthm(@transcendence.poly_product_restrict_subset())
+    sthm(@transcendence.thm("poly_product_restrict_subset"))
   })
   log.attempt("poly_const_product", () => {
-    sthm(@transcendence.poly_const_product())
+    sthm(@transcendence.thm("poly_const_product"))
   })
   log.attempt("monic_vanishing_at", () => {
-    sthm(@transcendence.monic_vanishing_at())
+    sthm(@transcendence.thm("monic_vanishing_at"))
   })
   log.attempt("monic_vanishing_at_empty", () => {
-    sthm(@transcendence.monic_vanishing_at_empty())
+    sthm(@transcendence.thm("monic_vanishing_at_empty"))
   })
   log.attempt("monic_vanishing_at_insert", () => {
-    sthm(@transcendence.monic_vanishing_at_insert())
+    sthm(@transcendence.thm("monic_vanishing_at_insert"))
   })
   log.attempt("monic_vanishing_at_plus1", () => {
-    sthm(@transcendence.monic_vanishing_at_plus1())
+    sthm(@transcendence.thm("monic_vanishing_at_plus1"))
   })
   log.attempt("monic_vanishing_at_eq", () => {
-    sthm(@transcendence.monic_vanishing_at_eq())
+    sthm(@transcendence.thm("monic_vanishing_at_eq"))
   })
   log.attempt("monic_vanishing_at_poly", () => {
-    sthm(@transcendence.monic_vanishing_at_poly())
+    sthm(@transcendence.thm("monic_vanishing_at_poly"))
   })
   log.attempt("monic_vanishing_at_series", () => {
-    sthm(@transcendence.monic_vanishing_at_series())
+    sthm(@transcendence.thm("monic_vanishing_at_series"))
   })
   log.attempt("x_derivative_monic_vanishing_at", () => {
-    sthm(@transcendence.x_derivative_monic_vanishing_at())
+    sthm(@transcendence.thm("x_derivative_monic_vanishing_at"))
   })
   log.attempt("eval_monic_vanishing_at", () => {
-    sthm(@transcendence.eval_monic_vanishing_at())
+    sthm(@transcendence.thm("eval_monic_vanishing_at"))
   })
   log.attempt("ring_product_eq_0", () => {
-    sthm(@transcendence.ring_product_eq_0())
+    sthm(@transcendence.thm("ring_product_eq_0"))
   })
   log.attempt("eval_monic_vanishing_at_refl", () => {
-    sthm(@transcendence.eval_monic_vanishing_at_refl())
+    sthm(@transcendence.thm("eval_monic_vanishing_at_refl"))
   })
   log.attempt("monic_vanishing_at_image", () => {
-    sthm(@transcendence.monic_vanishing_at_image())
+    sthm(@transcendence.thm("monic_vanishing_at_image"))
   })
-  log.attempt("monic_zero_ring", () => sthm(@transcendence.monic_zero_ring()))
-  log.attempt("monic_poly_0", () => sthm(@transcendence.monic_poly_0()))
-  log.attempt("monic_poly_1", () => sthm(@transcendence.monic_poly_1()))
+  log.attempt("monic_zero_ring", () => sthm(@transcendence.thm("monic_zero_ring")))
+  log.attempt("monic_poly_0", () => sthm(@transcendence.thm("monic_poly_0")))
+  log.attempt("monic_poly_1", () => sthm(@transcendence.thm("monic_poly_1")))
   log.attempt("poly_1_if_monic_deg_0", () => {
-    sthm(@transcendence.poly_1_if_monic_deg_0())
+    sthm(@transcendence.thm("poly_1_if_monic_deg_0"))
   })
-  log.attempt("monic_x_pow", () => sthm(@transcendence.monic_x_pow()))
+  log.attempt("monic_x_pow", () => sthm(@transcendence.thm("monic_x_pow")))
   log.attempt("monic_x_minus_const", () => {
-    sthm(@transcendence.monic_x_minus_const())
+    sthm(@transcendence.thm("monic_x_minus_const"))
   })
   log.attempt("deg_monic_poly_mul", () => {
-    sthm(@transcendence.deg_monic_poly_mul())
+    sthm(@transcendence.thm("deg_monic_poly_mul"))
   })
-  log.attempt("monic_poly_mul", () => sthm(@transcendence.monic_poly_mul()))
+  log.attempt("monic_poly_mul", () => sthm(@transcendence.thm("monic_poly_mul")))
   log.attempt("monic_poly_product", () => {
-    sthm(@transcendence.monic_poly_product())
+    sthm(@transcendence.thm("monic_poly_product"))
   })
   log.attempt("monic_vanishing_at_monic", () => {
-    sthm(@transcendence.monic_vanishing_at_monic())
+    sthm(@transcendence.thm("monic_vanishing_at_monic"))
   })
-  log.attempt("monic_subring", () => sthm(@transcendence.monic_subring()))
-  log.attempt("PID_x_poly_field", () => sthm(@transcendence.pid_x_poly_field()))
-  log.attempt("UFD_x_poly_field", () => sthm(@transcendence.ufd_x_poly_field()))
+  log.attempt("monic_subring", () => sthm(@transcendence.thm("monic_subring")))
+  log.attempt("PID_x_poly_field", () => sthm(@transcendence.thm("PID_x_poly_field")))
+  log.attempt("UFD_x_poly_field", () => sthm(@transcendence.thm("UFD_x_poly_field")))
   log.attempt("integral_domain_x_poly_field", () => {
-    sthm(@transcendence.integral_domain_x_poly_field())
+    sthm(@transcendence.thm("integral_domain_x_poly_field"))
   })
   log.attempt("prime_iff_irreducible_over_field", () => {
-    sthm(@transcendence.prime_iff_irreducible_over_field())
+    sthm(@transcendence.thm("prime_iff_irreducible_over_field"))
   })
   log.attempt("squarefree_if_irreducible_over_field", () => {
-    sthm(@transcendence.squarefree_if_irreducible_over_field())
+    sthm(@transcendence.thm("squarefree_if_irreducible_over_field"))
   })
   log.attempt("x_poly_field_monic_associate", () => {
-    sthm(@transcendence.x_poly_field_monic_associate())
+    sthm(@transcendence.thm("x_poly_field_monic_associate"))
   })
   log.attempt("mul_unit_const_if_associates", () => {
-    sthm(@transcendence.mul_unit_const_if_associates())
+    sthm(@transcendence.thm("mul_unit_const_if_associates"))
   })
-  log.attempt("monic_associates", () => sthm(@transcendence.monic_associates()))
+  log.attempt("monic_associates", () => sthm(@transcendence.thm("monic_associates")))
   log.attempt("no_square_divisor_if_coprime_derivative", () => {
-    sthm(@transcendence.no_square_divisor_if_coprime_derivative())
+    sthm(@transcendence.thm("no_square_divisor_if_coprime_derivative"))
   })
   log.attempt("nonzero_if_coprime_derivative", () => {
-    sthm(@transcendence.nonzero_if_coprime_derivative())
+    sthm(@transcendence.thm("nonzero_if_coprime_derivative"))
   })
   log.attempt("squarefree_if_coprime_derivative", () => {
-    sthm(@transcendence.squarefree_if_coprime_derivative())
+    sthm(@transcendence.thm("squarefree_if_coprime_derivative"))
   })
   log.attempt("deg_x_derivative_le", () => {
-    sthm(@transcendence.deg_x_derivative_le())
+    sthm(@transcendence.thm("deg_x_derivative_le"))
   })
-  log.attempt("deg_x_derivative", () => sthm(@transcendence.deg_x_derivative()))
+  log.attempt("deg_x_derivative", () => sthm(@transcendence.thm("deg_x_derivative")))
   log.attempt("x_derivative_nonzero", () => {
-    sthm(@transcendence.x_derivative_nonzero())
+    sthm(@transcendence.thm("x_derivative_nonzero"))
   })
-  log.attempt("deg_divides", () => sthm(@transcendence.deg_divides()))
-  log.attempt("poly_deg_product", () => sthm(@transcendence.poly_deg_product()))
-  log.attempt("deg_prime", () => sthm(@transcendence.deg_prime()))
-  log.attempt("deg_0_if_unit", () => sthm(@transcendence.deg_0_if_unit()))
-  log.attempt("prime_if_deg_1", () => sthm(@transcendence.prime_if_deg_1()))
+  log.attempt("deg_divides", () => sthm(@transcendence.thm("deg_divides")))
+  log.attempt("poly_deg_product", () => sthm(@transcendence.thm("poly_deg_product")))
+  log.attempt("deg_prime", () => sthm(@transcendence.thm("deg_prime")))
+  log.attempt("deg_0_if_unit", () => sthm(@transcendence.thm("deg_0_if_unit")))
+  log.attempt("prime_if_deg_1", () => sthm(@transcendence.thm("prime_if_deg_1")))
   log.attempt("coprime_prime_derivative", () => {
-    sthm(@transcendence.coprime_prime_derivative())
+    sthm(@transcendence.thm("coprime_prime_derivative"))
   })
   log.attempt("square_divides_if_also_divides_derivative", () => {
-    sthm(@transcendence.square_divides_if_also_divides_derivative())
+    sthm(@transcendence.thm("square_divides_if_also_divides_derivative"))
   })
   log.attempt("poly_divides_product", () => {
-    sthm(@transcendence.poly_divides_product())
+    sthm(@transcendence.thm("poly_divides_product"))
   })
-  log.attempt("poly_divides_sum", () => sthm(@transcendence.poly_divides_sum()))
+  log.attempt("poly_divides_sum", () => sthm(@transcendence.thm("poly_divides_sum")))
   log.attempt("poly_divides_delta", () => {
-    sthm(@transcendence.poly_divides_delta())
+    sthm(@transcendence.thm("poly_divides_delta"))
   })
-  log.attempt("coprime_product", () => sthm(@transcendence.coprime_product()))
+  log.attempt("coprime_product", () => sthm(@transcendence.thm("coprime_product")))
   log.attempt("divides_factor_and_derivative_product", () => {
-    sthm(@transcendence.divides_factor_and_derivative_product())
+    sthm(@transcendence.thm("divides_factor_and_derivative_product"))
   })
   log.attempt("coprime_derivative_if_squarefree", () => {
-    sthm(@transcendence.coprime_derivative_if_squarefree())
+    sthm(@transcendence.thm("coprime_derivative_if_squarefree"))
   })
   log.attempt("gcd_poly_linear_combination", () => {
-    sthm(@transcendence.gcd_poly_linear_combination())
+    sthm(@transcendence.thm("gcd_poly_linear_combination"))
   })
   log.attempt("linear_combination_if_coprime_poly", () => {
-    sthm(@transcendence.linear_combination_if_coprime_poly())
+    sthm(@transcendence.thm("linear_combination_if_coprime_poly"))
   })
   log.attempt("coprime_poly_if_linear_combination", () => {
-    sthm(@transcendence.coprime_poly_if_linear_combination())
+    sthm(@transcendence.thm("coprime_poly_if_linear_combination"))
   })
-  log.attempt("nonzero_poly_mul", () => sthm(@transcendence.nonzero_poly_mul()))
-  log.attempt("nonzero_poly_pow", () => sthm(@transcendence.nonzero_poly_pow()))
+  log.attempt("nonzero_poly_mul", () => sthm(@transcendence.thm("nonzero_poly_mul")))
+  log.attempt("nonzero_poly_pow", () => sthm(@transcendence.thm("nonzero_poly_pow")))
   log.attempt("nonzero_poly_product", () => {
-    sthm(@transcendence.nonzero_poly_product())
+    sthm(@transcendence.thm("nonzero_poly_product"))
   })
   log.attempt("irred_x_minus_const", () => {
-    sthm(@transcendence.irred_x_minus_const())
+    sthm(@transcendence.thm("irred_x_minus_const"))
   })
   log.attempt("monic_factorization", () => {
-    sthm(@transcendence.monic_factorization())
+    sthm(@transcendence.thm("monic_factorization"))
   })
   log.attempt("monic_factorization_exponents", () => {
-    sthm(@transcendence.monic_factorization_exponents())
+    sthm(@transcendence.thm("monic_factorization_exponents"))
   })
-  log.attempt("x_truncreverse", () => sthm(@transcendence.x_truncreverse()))
+  log.attempt("x_truncreverse", () => sthm(@transcendence.thm("x_truncreverse")))
   log.attempt("coeff_x_truncreverse", () => {
-    sthm(@transcendence.coeff_x_truncreverse())
+    sthm(@transcendence.thm("coeff_x_truncreverse"))
   })
   log.attempt("x_truncreverse_series", () => {
-    sthm(@transcendence.x_truncreverse_series())
+    sthm(@transcendence.thm("x_truncreverse_series"))
   })
   log.attempt("x_truncreverse_poly", () => {
-    sthm(@transcendence.x_truncreverse_poly())
+    sthm(@transcendence.thm("x_truncreverse_poly"))
   })
   log.attempt("deg_x_truncreverse_le", () => {
-    sthm(@transcendence.deg_x_truncreverse_le())
+    sthm(@transcendence.thm("deg_x_truncreverse_le"))
   })
   log.attempt("x_truncreverse_poly_add", () => {
-    sthm(@transcendence.x_truncreverse_poly_add())
+    sthm(@transcendence.thm("x_truncreverse_poly_add"))
   })
   log.attempt("x_truncreverse_poly_sub", () => {
-    sthm(@transcendence.x_truncreverse_poly_sub())
+    sthm(@transcendence.thm("x_truncreverse_poly_sub"))
   })
   log.attempt("x_truncreverse_poly_const", () => {
-    sthm(@transcendence.x_truncreverse_poly_const())
+    sthm(@transcendence.thm("x_truncreverse_poly_const"))
   })
   log.attempt("x_truncreverse_0_poly_const", () => {
-    sthm(@transcendence.x_truncreverse_0_poly_const())
+    sthm(@transcendence.thm("x_truncreverse_0_poly_const"))
   })
   log.attempt("x_truncreverse_poly_1", () => {
-    sthm(@transcendence.x_truncreverse_poly_1())
+    sthm(@transcendence.thm("x_truncreverse_poly_1"))
   })
   log.attempt("x_truncreverse_poly_0", () => {
-    sthm(@transcendence.x_truncreverse_poly_0())
+    sthm(@transcendence.thm("x_truncreverse_poly_0"))
   })
   log.attempt("x_truncreverse_poly_sum", () => {
-    sthm(@transcendence.x_truncreverse_poly_sum())
+    sthm(@transcendence.thm("x_truncreverse_poly_sum"))
   })
   log.attempt("x_truncreverse_const_x_pow", () => {
-    sthm(@transcendence.x_truncreverse_const_x_pow())
+    sthm(@transcendence.thm("x_truncreverse_const_x_pow"))
   })
   log.attempt("x_truncreverse_x_pow", () => {
-    sthm(@transcendence.x_truncreverse_x_pow())
+    sthm(@transcendence.thm("x_truncreverse_x_pow"))
   })
   log.attempt("x_truncreverse_x_minus_const", () => {
-    sthm(@transcendence.x_truncreverse_x_minus_const())
+    sthm(@transcendence.thm("x_truncreverse_x_minus_const"))
   })
   log.attempt("x_truncreverse_one_minus_constx", () => {
-    sthm(@transcendence.x_truncreverse_one_minus_constx())
+    sthm(@transcendence.thm("x_truncreverse_one_minus_constx"))
   })
   log.attempt("x_truncreverse_mul", () => {
-    sthm(@transcendence.x_truncreverse_mul())
+    sthm(@transcendence.thm("x_truncreverse_mul"))
   })
   log.attempt("x_truncreverse_product", () => {
-    sthm(@transcendence.x_truncreverse_product())
+    sthm(@transcendence.thm("x_truncreverse_product"))
   })
   log.attempt("x_truncreverse_pow", () => {
-    sthm(@transcendence.x_truncreverse_pow())
+    sthm(@transcendence.thm("x_truncreverse_pow"))
   })
   log.attempt("deg_monic_vanishing_at", () => {
-    sthm(@transcendence.deg_monic_vanishing_at())
+    sthm(@transcendence.thm("deg_monic_vanishing_at"))
   })
   log.attempt("deg_monic_vanishing_at_le", () => {
-    sthm(@transcendence.deg_monic_vanishing_at_le())
+    sthm(@transcendence.thm("deg_monic_vanishing_at_le"))
   })
   log.attempt("topcoeff_monic_vanishing_at", () => {
-    sthm(@transcendence.topcoeff_monic_vanishing_at())
+    sthm(@transcendence.thm("topcoeff_monic_vanishing_at"))
   })
   log.attempt("coeff_monic_vanishing_at_lemma", () => {
-    sthm(@transcendence.coeff_monic_vanishing_at_lemma())
+    sthm(@transcendence.thm("coeff_monic_vanishing_at_lemma"))
   })
   log.attempt("coeff_monic_vanishing_at_lemma2", () => {
-    sthm(@transcendence.coeff_monic_vanishing_at_lemma2())
+    sthm(@transcendence.thm("coeff_monic_vanishing_at_lemma2"))
   })
   log.attempt("coeff_monic_vanishing_at", () => {
-    sthm(@transcendence.coeff_monic_vanishing_at())
+    sthm(@transcendence.thm("coeff_monic_vanishing_at"))
   })
   log.attempt("x_truncreverse_monic_vanishing_at", () => {
-    sthm(@transcendence.x_truncreverse_monic_vanishing_at())
+    sthm(@transcendence.thm("x_truncreverse_monic_vanishing_at"))
   })
   log.attempt("x_truncreverse_derivative_monic_vanishing_at", () => {
-    sthm(@transcendence.x_truncreverse_derivative_monic_vanishing_at())
+    sthm(@transcendence.thm("x_truncreverse_derivative_monic_vanishing_at"))
   })
   log.attempt("x_truncreverse_subring", () => {
-    sthm(@transcendence.x_truncreverse_subring())
+    sthm(@transcendence.thm("x_truncreverse_subring"))
   })
   log.attempt("botcoeff1_if_x_truncreverse_monic", () => {
-    sthm(@transcendence.botcoeff1_if_x_truncreverse_monic())
+    sthm(@transcendence.thm("botcoeff1_if_x_truncreverse_monic"))
   })
   log.attempt("nonzero_if_x_truncreverse_monic", () => {
-    sthm(@transcendence.nonzero_if_x_truncreverse_monic())
+    sthm(@transcendence.thm("nonzero_if_x_truncreverse_monic"))
   })
   log.attempt("product_times_sum_reciprocals", () => {
-    sthm(@transcendence.product_times_sum_reciprocals())
+    sthm(@transcendence.thm("product_times_sum_reciprocals"))
   })
   log.attempt("newton_identities_natural", () => {
-    sthm(@transcendence.newton_identities_natural())
+    sthm(@transcendence.thm("newton_identities_natural"))
   })
   log.attempt("newton_identities_monic_vanishing_at", () => {
-    sthm(@transcendence.newton_identities_monic_vanishing_at())
+    sthm(@transcendence.thm("newton_identities_monic_vanishing_at"))
   })
   log.attempt("newton_identities", () => {
-    sthm(@transcendence.newton_identities())
+    sthm(@transcendence.thm("newton_identities"))
   })
   log.attempt("newton_identities_recurrence", () => {
-    sthm(@transcendence.newton_identities_recurrence())
+    sthm(@transcendence.thm("newton_identities_recurrence"))
   })
   log.attempt("powersums_subring_if_poly_subring", () => {
-    sthm(@transcendence.powersums_subring_if_poly_subring())
+    sthm(@transcendence.thm("powersums_subring_if_poly_subring"))
   })
   log.attempt("powersums_subring_if_poly_subring_denominators_waterfall", () => {
     sthm(
-      @transcendence.powersums_subring_if_poly_subring_denominators_waterfall(),
+      @transcendence.thm("powersums_subring_if_poly_subring_denominators_waterfall"),
     )
   })
   log.attempt("powersums_subring_if_poly_subring_denominators", () => {
-    sthm(@transcendence.powersums_subring_if_poly_subring_denominators())
+    sthm(@transcendence.thm("powersums_subring_if_poly_subring_denominators"))
   })
   log.attempt("newton_identities_reverse", () => {
-    sthm(@transcendence.newton_identities_reverse())
+    sthm(@transcendence.thm("newton_identities_reverse"))
   })
   log.attempt("coeff_poly_subring_if_powersums_subring_lemma", () => {
-    sthm(@transcendence.coeff_poly_subring_if_powersums_subring_lemma())
+    sthm(@transcendence.thm("coeff_poly_subring_if_powersums_subring_lemma"))
   })
   log.attempt("coeff_poly_subring_if_powersums_subring", () => {
-    sthm(@transcendence.coeff_poly_subring_if_powersums_subring())
+    sthm(@transcendence.thm("coeff_poly_subring_if_powersums_subring"))
   })
   log.attempt("poly_subring_if_powersums_subring", () => {
-    sthm(@transcendence.poly_subring_if_powersums_subring())
+    sthm(@transcendence.thm("poly_subring_if_powersums_subring"))
   })
   log.attempt("symfun_subring_if_powersums_subring", () => {
-    sthm(@transcendence.symfun_subring_if_powersums_subring())
+    sthm(@transcendence.thm("symfun_subring_if_powersums_subring"))
   })
   log.attempt("pow_newton_identities_natural", () => {
-    sthm(@transcendence.pow_newton_identities_natural())
+    sthm(@transcendence.thm("pow_newton_identities_natural"))
   })
   log.attempt("pow_newton_identities_monic_vanishing_at", () => {
-    sthm(@transcendence.pow_newton_identities_monic_vanishing_at())
+    sthm(@transcendence.thm("pow_newton_identities_monic_vanishing_at"))
   })
   log.attempt("scaled_pow_newton_identities_monic_vanishing_at_lemma", () => {
-    sthm(@transcendence.scaled_pow_newton_identities_monic_vanishing_at_lemma())
+    sthm(@transcendence.thm("scaled_pow_newton_identities_monic_vanishing_at_lemma"))
   })
   log.attempt("scaled_pow_newton_rightside", () => {
-    sthm(@transcendence.scaled_pow_newton_rightside())
+    sthm(@transcendence.thm("scaled_pow_newton_rightside"))
   })
   log.attempt("scaled_pow_newton_identities_monic_vanishing_at", () => {
-    sthm(@transcendence.scaled_pow_newton_identities_monic_vanishing_at())
+    sthm(@transcendence.thm("scaled_pow_newton_identities_monic_vanishing_at"))
   })
   log.attempt("poly_pow_newton_identities_monic_vanishing_at_lemma", () => {
-    sthm(@transcendence.poly_pow_newton_identities_monic_vanishing_at_lemma())
+    sthm(@transcendence.thm("poly_pow_newton_identities_monic_vanishing_at_lemma"))
   })
   log.attempt("poly_pow_newton_identities_monic_vanishing_at", () => {
-    sthm(@transcendence.poly_pow_newton_identities_monic_vanishing_at())
+    sthm(@transcendence.thm("poly_pow_newton_identities_monic_vanishing_at"))
   })
   log.attempt("poly_scaled_pow_newton_rightside", () => {
-    sthm(@transcendence.poly_scaled_pow_newton_rightside())
+    sthm(@transcendence.thm("poly_scaled_pow_newton_rightside"))
   })
   log.attempt("deg_pow_newton_identities_monic_vanishing_at_lemma", () => {
-    sthm(@transcendence.deg_pow_newton_identities_monic_vanishing_at_lemma())
+    sthm(@transcendence.thm("deg_pow_newton_identities_monic_vanishing_at_lemma"))
   })
   log.attempt("deg_pow_newton_identities_monic_vanishing_at", () => {
-    sthm(@transcendence.deg_pow_newton_identities_monic_vanishing_at())
+    sthm(@transcendence.thm("deg_pow_newton_identities_monic_vanishing_at"))
   })
   log.attempt("deg_scaled_pow_newton_rightside", () => {
-    sthm(@transcendence.deg_scaled_pow_newton_rightside())
+    sthm(@transcendence.thm("deg_scaled_pow_newton_rightside"))
   })
-  log.attempt("complex_ring", () => sthm(@transcendence.complex_ring()))
-  log.attempt("complex_of_num", () => sthm(@transcendence.complex_of_num()))
-  log.attempt("complex_of_int", () => sthm(@transcendence.complex_of_int()))
+  log.attempt("complex_ring", () => sthm(@transcendence.thm("complex_ring")))
+  log.attempt("complex_of_num", () => sthm(@transcendence.thm("complex_of_num")))
+  log.attempt("complex_of_int", () => sthm(@transcendence.thm("complex_of_int")))
   log.attempt("complex_ring_clauses", () => {
-    sthm(@transcendence.complex_ring_clauses())
+    sthm(@transcendence.thm("complex_ring_clauses"))
   })
-  log.attempt("in_complex_ring", () => sthm(@transcendence.in_complex_ring()))
-  log.attempt("field_complex", () => sthm(@transcendence.field_complex()))
+  log.attempt("in_complex_ring", () => sthm(@transcendence.thm("in_complex_ring")))
+  log.attempt("field_complex", () => sthm(@transcendence.thm("field_complex")))
   log.attempt("integral_domain_complex", () => {
-    sthm(@transcendence.integral_domain_complex())
+    sthm(@transcendence.thm("integral_domain_complex"))
   })
   log.attempt("ring_of_num_complex", () => {
-    sthm(@transcendence.ring_of_num_complex())
+    sthm(@transcendence.thm("ring_of_num_complex"))
   })
   log.attempt("ring_of_int_complex", () => {
-    sthm(@transcendence.ring_of_int_complex())
+    sthm(@transcendence.thm("ring_of_int_complex"))
   })
   log.attempt("ring_char_complex", () => {
-    sthm(@transcendence.ring_char_complex())
+    sthm(@transcendence.thm("ring_char_complex"))
   })
-  log.attempt("ring_sub_complex", () => sthm(@transcendence.ring_sub_complex()))
+  log.attempt("ring_sub_complex", () => sthm(@transcendence.thm("ring_sub_complex")))
   log.attempt("COMPLEX_MUL_RINV_UNIQ", () => {
-    sthm(@transcendence.complex_mul_rinv_uniq())
+    sthm(@transcendence.thm("COMPLEX_MUL_RINV_UNIQ"))
   })
-  log.attempt("ring_inv_complex", () => sthm(@transcendence.ring_inv_complex()))
-  log.attempt("ring_div_complex", () => sthm(@transcendence.ring_div_complex()))
-  log.attempt("ring_pow_complex", () => sthm(@transcendence.ring_pow_complex()))
+  log.attempt("ring_inv_complex", () => sthm(@transcendence.thm("ring_inv_complex")))
+  log.attempt("ring_div_complex", () => sthm(@transcendence.thm("ring_div_complex")))
+  log.attempt("ring_pow_complex", () => sthm(@transcendence.thm("ring_pow_complex")))
   log.attempt("complex_field_clauses", () => {
-    sthm(@transcendence.complex_field_clauses())
+    sthm(@transcendence.thm("complex_field_clauses"))
   })
   log.attempt("vsum_ring_sum_complex", () => {
-    sthm(@transcendence.vsum_ring_sum_complex())
+    sthm(@transcendence.thm("vsum_ring_sum_complex"))
   })
   log.attempt("cproduct_ring_product_complex", () => {
-    sthm(@transcendence.cproduct_ring_product_complex())
+    sthm(@transcendence.thm("cproduct_ring_product_complex"))
   })
   log.attempt("vsum_delta_complex", () => {
-    sthm(@transcendence.vsum_delta_complex())
+    sthm(@transcendence.thm("vsum_delta_complex"))
   })
-  log.attempt("ring_1_0_complex", () => sthm(@transcendence.ring_1_0_complex()))
-  log.attempt("series_complex", () => sthm(@transcendence.series_complex()))
+  log.attempt("ring_1_0_complex", () => sthm(@transcendence.thm("ring_1_0_complex")))
+  log.attempt("series_complex", () => sthm(@transcendence.thm("series_complex")))
   log.attempt("complex_coeff_x_pow_times", () => {
-    sthm(@transcendence.complex_coeff_x_pow_times())
+    sthm(@transcendence.thm("complex_coeff_x_pow_times"))
   })
-  log.attempt("poly_1_0_complex", () => sthm(@transcendence.poly_1_0_complex()))
-  log.attempt("ZinC", () => sthm(@transcendence.zinc()))
-  log.attempt("ZinC_ring", () => sthm(@transcendence.zinc_ring()))
-  log.attempt("ii_not_in_ZinC", () => sthm(@transcendence.ii_not_in_zinc()))
-  log.attempt("half_not_in_ZinC", () => sthm(@transcendence.half_not_in_zinc()))
-  log.attempt("num_in_ZinC", () => sthm(@transcendence.num_in_zinc()))
-  log.attempt("int_in_ZinC", () => sthm(@transcendence.int_in_zinc()))
-  log.attempt("ZinC_0", () => sthm(@transcendence.zinc_0()))
-  log.attempt("ZinC_1", () => sthm(@transcendence.zinc_1()))
-  log.attempt("neg_in_ZinC", () => sthm(@transcendence.neg_in_zinc()))
-  log.attempt("add_in_ZinC", () => sthm(@transcendence.add_in_zinc()))
-  log.attempt("mul_in_ZinC", () => sthm(@transcendence.mul_in_zinc()))
+  log.attempt("poly_1_0_complex", () => sthm(@transcendence.thm("poly_1_0_complex")))
+  log.attempt("ZinC", () => sthm(@transcendence.thm("ZinC")))
+  log.attempt("ZinC_ring", () => sthm(@transcendence.thm("ZinC_ring")))
+  log.attempt("ii_not_in_ZinC", () => sthm(@transcendence.thm("ii_not_in_ZinC")))
+  log.attempt("half_not_in_ZinC", () => sthm(@transcendence.thm("half_not_in_ZinC")))
+  log.attempt("num_in_ZinC", () => sthm(@transcendence.thm("num_in_ZinC")))
+  log.attempt("int_in_ZinC", () => sthm(@transcendence.thm("int_in_ZinC")))
+  log.attempt("ZinC_0", () => sthm(@transcendence.thm("ZinC_0")))
+  log.attempt("ZinC_1", () => sthm(@transcendence.thm("ZinC_1")))
+  log.attempt("neg_in_ZinC", () => sthm(@transcendence.thm("neg_in_ZinC")))
+  log.attempt("add_in_ZinC", () => sthm(@transcendence.thm("add_in_ZinC")))
+  log.attempt("mul_in_ZinC", () => sthm(@transcendence.thm("mul_in_ZinC")))
   log.attempt("ZinC_ring_clauses", () => {
-    sthm(@transcendence.zinc_ring_clauses())
+    sthm(@transcendence.thm("ZinC_ring_clauses"))
   })
   log.attempt("ZinC_subring_complex", () => {
-    sthm(@transcendence.zinc_subring_complex())
+    sthm(@transcendence.thm("ZinC_subring_complex"))
   })
   log.attempt("ZinC_subring_generated_carrier", () => {
-    sthm(@transcendence.zinc_subring_generated_carrier())
+    sthm(@transcendence.thm("ZinC_subring_generated_carrier"))
   })
   log.attempt("subring_complex_empty_lemma", () => {
-    sthm(@transcendence.subring_complex_empty_lemma())
+    sthm(@transcendence.thm("subring_complex_empty_lemma"))
   })
   log.attempt("subring_complex_empty", () => {
-    sthm(@transcendence.subring_complex_empty())
+    sthm(@transcendence.thm("subring_complex_empty"))
   })
-  log.attempt("ring_char_ZinC", () => sthm(@transcendence.ring_char_zinc()))
+  log.attempt("ring_char_ZinC", () => sthm(@transcendence.thm("ring_char_ZinC")))
   log.attempt("subring_complex_ZinC_lemma", () => {
-    sthm(@transcendence.subring_complex_zinc_lemma())
+    sthm(@transcendence.thm("subring_complex_ZinC_lemma"))
   })
   log.attempt("subring_complex_ZinC", () => {
-    sthm(@transcendence.subring_complex_zinc())
+    sthm(@transcendence.thm("subring_complex_ZinC"))
   })
-  log.attempt("ring_of_num_ZinC", () => sthm(@transcendence.ring_of_num_zinc()))
-  log.attempt("ring_pow_ZinC", () => sthm(@transcendence.ring_pow_zinc()))
+  log.attempt("ring_of_num_ZinC", () => sthm(@transcendence.thm("ring_of_num_ZinC")))
+  log.attempt("ring_pow_ZinC", () => sthm(@transcendence.thm("ring_pow_ZinC")))
   log.attempt("integral_domain_ZinC", () => {
-    sthm(@transcendence.integral_domain_zinc())
+    sthm(@transcendence.thm("integral_domain_ZinC"))
   })
   log.attempt("poly_complex_if_poly_ZinC", () => {
-    sthm(@transcendence.poly_complex_if_poly_zinc())
+    sthm(@transcendence.thm("poly_complex_if_poly_ZinC"))
   })
   log.attempt("poly_0_ZinC_eq_poly_0_complex", () => {
-    sthm(@transcendence.poly_0_zinc_eq_poly_0_complex())
+    sthm(@transcendence.thm("poly_0_ZinC_eq_poly_0_complex"))
   })
   log.attempt("zero_if_ZinC_norm_lt1", () => {
-    sthm(@transcendence.zero_if_zinc_norm_lt1())
+    sthm(@transcendence.thm("zero_if_ZinC_norm_lt1"))
   })
   log.attempt("zero_if_ZinC_scale_bound", () => {
-    sthm(@transcendence.zero_if_zinc_scale_bound())
+    sthm(@transcendence.thm("zero_if_ZinC_scale_bound"))
   })
-  log.attempt("QinC", () => sthm(@transcendence.qinc()))
-  log.attempt("QinC_ring", () => sthm(@transcendence.qinc_ring()))
-  log.attempt("ZinC_in_QinC", () => sthm(@transcendence.zinc_in_qinc()))
-  log.attempt("ZinC_subset_QinC", () => sthm(@transcendence.zinc_subset_qinc()))
-  log.attempt("QinC_0", () => sthm(@transcendence.qinc_0()))
-  log.attempt("QinC_1", () => sthm(@transcendence.qinc_1()))
-  log.attempt("neg_in_QinC", () => sthm(@transcendence.neg_in_qinc()))
-  log.attempt("add_in_QinC", () => sthm(@transcendence.add_in_qinc()))
-  log.attempt("mul_in_QinC", () => sthm(@transcendence.mul_in_qinc()))
+  log.attempt("QinC", () => sthm(@transcendence.thm("QinC")))
+  log.attempt("QinC_ring", () => sthm(@transcendence.thm("QinC_ring")))
+  log.attempt("ZinC_in_QinC", () => sthm(@transcendence.thm("ZinC_in_QinC")))
+  log.attempt("ZinC_subset_QinC", () => sthm(@transcendence.thm("ZinC_subset_QinC")))
+  log.attempt("QinC_0", () => sthm(@transcendence.thm("QinC_0")))
+  log.attempt("QinC_1", () => sthm(@transcendence.thm("QinC_1")))
+  log.attempt("neg_in_QinC", () => sthm(@transcendence.thm("neg_in_QinC")))
+  log.attempt("add_in_QinC", () => sthm(@transcendence.thm("add_in_QinC")))
+  log.attempt("mul_in_QinC", () => sthm(@transcendence.thm("mul_in_QinC")))
   log.attempt("QinC_ring_clauses", () => {
-    sthm(@transcendence.qinc_ring_clauses())
+    sthm(@transcendence.thm("QinC_ring_clauses"))
   })
   log.attempt("ZinC_subring_QinC", () => {
-    sthm(@transcendence.zinc_subring_qinc())
+    sthm(@transcendence.thm("ZinC_subring_QinC"))
   })
   log.attempt("QinC_subring_complex", () => {
-    sthm(@transcendence.qinc_subring_complex())
+    sthm(@transcendence.thm("QinC_subring_complex"))
   })
   log.attempt("series_QinC_if_series_ZinC", () => {
-    sthm(@transcendence.series_qinc_if_series_zinc())
+    sthm(@transcendence.thm("series_QinC_if_series_ZinC"))
   })
   log.attempt("poly_QinC_if_poly_ZinC", () => {
-    sthm(@transcendence.poly_qinc_if_poly_zinc())
+    sthm(@transcendence.thm("poly_QinC_if_poly_ZinC"))
   })
   log.attempt("poly_complex_if_poly_QinC", () => {
-    sthm(@transcendence.poly_complex_if_poly_qinc())
+    sthm(@transcendence.thm("poly_complex_if_poly_QinC"))
   })
   log.attempt("series_complex_if_series_QinC", () => {
-    sthm(@transcendence.series_complex_if_series_qinc())
+    sthm(@transcendence.thm("series_complex_if_series_QinC"))
   })
   log.attempt("poly_0_QinC_eq_poly_0_complex", () => {
-    sthm(@transcendence.poly_0_qinc_eq_poly_0_complex())
+    sthm(@transcendence.thm("poly_0_QinC_eq_poly_0_complex"))
   })
   log.attempt("poly_1_QinC_eq_poly_1_complex", () => {
-    sthm(@transcendence.poly_1_qinc_eq_poly_1_complex())
+    sthm(@transcendence.thm("poly_1_QinC_eq_poly_1_complex"))
   })
   log.attempt("poly_neg_QinC_eq_poly_neg_complex", () => {
-    sthm(@transcendence.poly_neg_qinc_eq_poly_neg_complex())
+    sthm(@transcendence.thm("poly_neg_QinC_eq_poly_neg_complex"))
   })
   log.attempt("poly_add_QinC_eq_poly_add_complex", () => {
-    sthm(@transcendence.poly_add_qinc_eq_poly_add_complex())
+    sthm(@transcendence.thm("poly_add_QinC_eq_poly_add_complex"))
   })
   log.attempt("x_pow_QinC_eq_x_pow_complex", () => {
-    sthm(@transcendence.x_pow_qinc_eq_x_pow_complex())
+    sthm(@transcendence.thm("x_pow_QinC_eq_x_pow_complex"))
   })
   log.attempt("poly_0_ZinC_eq_poly_0_QinC", () => {
-    sthm(@transcendence.poly_0_zinc_eq_poly_0_qinc())
+    sthm(@transcendence.thm("poly_0_ZinC_eq_poly_0_QinC"))
   })
-  log.attempt("ring_of_num_QinC", () => sthm(@transcendence.ring_of_num_qinc()))
-  log.attempt("num_in_QinC", () => sthm(@transcendence.num_in_qinc()))
+  log.attempt("ring_of_num_QinC", () => sthm(@transcendence.thm("ring_of_num_QinC")))
+  log.attempt("num_in_QinC", () => sthm(@transcendence.thm("num_in_QinC")))
   log.attempt("num_over_num_in_QinC", () => {
-    sthm(@transcendence.num_over_num_in_qinc())
+    sthm(@transcendence.thm("num_over_num_in_QinC"))
   })
   log.attempt("neg_num_over_num_in_QinC", () => {
-    sthm(@transcendence.neg_num_over_num_in_qinc())
+    sthm(@transcendence.thm("neg_num_over_num_in_QinC"))
   })
-  log.attempt("field_QinC", () => sthm(@transcendence.field_qinc()))
+  log.attempt("field_QinC", () => sthm(@transcendence.thm("field_QinC")))
   log.attempt("integral_domain_QinC", () => {
-    sthm(@transcendence.integral_domain_qinc())
+    sthm(@transcendence.thm("integral_domain_QinC"))
   })
-  log.attempt("QinC_over_num", () => sthm(@transcendence.qinc_over_num()))
-  log.attempt("div_in_QinC", () => sthm(@transcendence.div_in_qinc()))
-  log.attempt("QinC_to_ZinC", () => sthm(@transcendence.qinc_to_zinc()))
+  log.attempt("QinC_over_num", () => sthm(@transcendence.thm("QinC_over_num")))
+  log.attempt("div_in_QinC", () => sthm(@transcendence.thm("div_in_QinC")))
+  log.attempt("QinC_to_ZinC", () => sthm(@transcendence.thm("QinC_to_ZinC")))
   log.attempt("multi_QinC_to_ZinC", () => {
-    sthm(@transcendence.multi_qinc_to_zinc())
+    sthm(@transcendence.thm("multi_QinC_to_ZinC"))
   })
   log.attempt("subring_complex_QinC_lemma", () => {
-    sthm(@transcendence.subring_complex_qinc_lemma())
+    sthm(@transcendence.thm("subring_complex_QinC_lemma"))
   })
   log.attempt("subring_complex_QinC", () => {
-    sthm(@transcendence.subring_complex_qinc())
+    sthm(@transcendence.thm("subring_complex_QinC"))
   })
-  log.attempt("ring_char_QinC", () => sthm(@transcendence.ring_char_qinc()))
-  log.attempt("ring_hasQ_QinC", () => sthm(@transcendence.ring_hasq_qinc()))
-  log.attempt("ring_sub_QinC", () => sthm(@transcendence.ring_sub_qinc()))
+  log.attempt("ring_char_QinC", () => sthm(@transcendence.thm("ring_char_QinC")))
+  log.attempt("ring_hasQ_QinC", () => sthm(@transcendence.thm("ring_hasQ_QinC")))
+  log.attempt("ring_sub_QinC", () => sthm(@transcendence.thm("ring_sub_QinC")))
   log.attempt("x_minus_const_QinC_eq_x_minus_const_complex", () => {
-    sthm(@transcendence.x_minus_const_qinc_eq_x_minus_const_complex())
+    sthm(@transcendence.thm("x_minus_const_QinC_eq_x_minus_const_complex"))
   })
   log.attempt("subring_QinC_empty_lemma", () => {
-    sthm(@transcendence.subring_qinc_empty_lemma())
+    sthm(@transcendence.thm("subring_QinC_empty_lemma"))
   })
   log.attempt("subring_QinC_empty", () => {
-    sthm(@transcendence.subring_qinc_empty())
+    sthm(@transcendence.thm("subring_QinC_empty"))
   })
-  log.attempt("ring_1_0_QinC", () => sthm(@transcendence.ring_1_0_qinc()))
-  log.attempt("ring_pow_QinC", () => sthm(@transcendence.ring_pow_qinc()))
+  log.attempt("ring_1_0_QinC", () => sthm(@transcendence.thm("ring_1_0_QinC")))
+  log.attempt("ring_pow_QinC", () => sthm(@transcendence.thm("ring_pow_QinC")))
   log.attempt("sum_QinC_eq_sum_complex", () => {
-    sthm(@transcendence.sum_qinc_eq_sum_complex())
+    sthm(@transcendence.thm("sum_QinC_eq_sum_complex"))
   })
   log.attempt("poly_mul_QinC_eq_poly_mul_complex", () => {
-    sthm(@transcendence.poly_mul_qinc_eq_poly_mul_complex())
+    sthm(@transcendence.thm("poly_mul_QinC_eq_poly_mul_complex"))
   })
   log.attempt("ring_divides_poly_complex_if_ring_divides_poly_QinC", () => {
-    sthm(@transcendence.ring_divides_poly_complex_if_ring_divides_poly_qinc())
+    sthm(@transcendence.thm("ring_divides_poly_complex_if_ring_divides_poly_QinC"))
   })
-  log.attempt("PID_x_poly_QinC", () => sthm(@transcendence.pid_x_poly_qinc()))
+  log.attempt("PID_x_poly_QinC", () => sthm(@transcendence.thm("PID_x_poly_QinC")))
   log.attempt("integral_domain_x_poly_QinC", () => {
-    sthm(@transcendence.integral_domain_x_poly_qinc())
+    sthm(@transcendence.thm("integral_domain_x_poly_QinC"))
   })
-  log.attempt("UFD_x_poly_QinC", () => sthm(@transcendence.ufd_x_poly_qinc()))
+  log.attempt("UFD_x_poly_QinC", () => sthm(@transcendence.thm("UFD_x_poly_QinC")))
   log.attempt("x_poly_mul_in_QinC_eq_0", () => {
-    sthm(@transcendence.x_poly_mul_in_qinc_eq_0())
+    sthm(@transcendence.thm("x_poly_mul_in_QinC_eq_0"))
   })
   log.attempt("x_poly_ZinC_denominator_is_QinC", () => {
-    sthm(@transcendence.x_poly_zinc_denominator_is_qinc())
+    sthm(@transcendence.thm("x_poly_ZinC_denominator_is_QinC"))
   })
   log.attempt("x_poly_ZinC_denominator_is_QinC_v2_lemma", () => {
-    sthm(@transcendence.x_poly_zinc_denominator_is_qinc_v2_lemma())
+    sthm(@transcendence.thm("x_poly_ZinC_denominator_is_QinC_v2_lemma"))
   })
-  log.attempt("poly_const_QinC", () => sthm(@transcendence.poly_const_qinc()))
+  log.attempt("poly_const_QinC", () => sthm(@transcendence.thm("poly_const_QinC")))
   log.attempt("poly_const_QinC_poly_const_complex", () => {
-    sthm(@transcendence.poly_const_qinc_poly_const_complex())
+    sthm(@transcendence.thm("poly_const_QinC_poly_const_complex"))
   })
   log.attempt("poly_mul_QinC_poly_mul_complex", () => {
-    sthm(@transcendence.poly_mul_qinc_poly_mul_complex())
+    sthm(@transcendence.thm("poly_mul_QinC_poly_mul_complex"))
   })
   log.attempt("x_poly_ZinC_denominator_is_QinC_v2_lemma2", () => {
-    sthm(@transcendence.x_poly_zinc_denominator_is_qinc_v2_lemma2())
+    sthm(@transcendence.thm("x_poly_ZinC_denominator_is_QinC_v2_lemma2"))
   })
   log.attempt("x_poly_ZinC_denominator_is_QinC_v2", () => {
-    sthm(@transcendence.x_poly_zinc_denominator_is_qinc_v2())
+    sthm(@transcendence.thm("x_poly_ZinC_denominator_is_QinC_v2"))
   })
   log.attempt("x_poly_QinC_is_ZinC_denominator", () => {
-    sthm(@transcendence.x_poly_qinc_is_zinc_denominator())
+    sthm(@transcendence.thm("x_poly_QinC_is_ZinC_denominator"))
   })
   log.attempt("x_poly_QinC_is_ZinC_denominator_v2_lemma", () => {
-    sthm(@transcendence.x_poly_qinc_is_zinc_denominator_v2_lemma())
+    sthm(@transcendence.thm("x_poly_QinC_is_ZinC_denominator_v2_lemma"))
   })
   log.attempt("x_poly_QinC_is_ZinC_denominator_v2_lemma2", () => {
-    sthm(@transcendence.x_poly_qinc_is_zinc_denominator_v2_lemma2())
+    sthm(@transcendence.thm("x_poly_QinC_is_ZinC_denominator_v2_lemma2"))
   })
   log.attempt("x_poly_QinC_is_ZinC_denominator_v2", () => {
-    sthm(@transcendence.x_poly_qinc_is_zinc_denominator_v2())
+    sthm(@transcendence.thm("x_poly_QinC_is_ZinC_denominator_v2"))
   })
   log.attempt("ring_hasQ_subring_series_complex", () => {
-    sthm(@transcendence.ring_hasq_subring_series_complex())
+    sthm(@transcendence.thm("ring_hasQ_subring_series_complex"))
   })
-  log.attempt("algebraic_number", () => sthm(@transcendence.algebraic_number()))
+  log.attempt("algebraic_number", () => sthm(@transcendence.thm("algebraic_number")))
   log.attempt("algebraic_number_ZinC_explicit", () => {
-    sthm(@transcendence.algebraic_number_zinc_explicit())
+    sthm(@transcendence.thm("algebraic_number_ZinC_explicit"))
   })
   log.attempt("algebraic_number_ZinC", () => {
-    sthm(@transcendence.algebraic_number_zinc())
+    sthm(@transcendence.thm("algebraic_number_ZinC"))
   })
   log.attempt("algebraic_number_ii", () => {
-    sthm(@transcendence.algebraic_number_ii())
+    sthm(@transcendence.thm("algebraic_number_ii"))
   })
   log.attempt("algebraic_number_half", () => {
-    sthm(@transcendence.algebraic_number_half())
+    sthm(@transcendence.thm("algebraic_number_half"))
   })
   log.attempt("algebraic_number_if_monic_vanishing_at", () => {
-    sthm(@transcendence.algebraic_number_if_monic_vanishing_at())
+    sthm(@transcendence.thm("algebraic_number_if_monic_vanishing_at"))
   })
   log.attempt("algebraic_number_root_QinC_poly", () => {
-    sthm(@transcendence.algebraic_number_root_qinc_poly())
+    sthm(@transcendence.thm("algebraic_number_root_QinC_poly"))
   })
   log.attempt("algebraic_number_if_monic_vanishing_at_QinC", () => {
-    sthm(@transcendence.algebraic_number_if_monic_vanishing_at_qinc())
+    sthm(@transcendence.thm("algebraic_number_if_monic_vanishing_at_QinC"))
   })
   log.attempt("algebraic_number_if_root_irreducible_QinC_poly", () => {
-    sthm(@transcendence.algebraic_number_if_root_irreducible_qinc_poly())
+    sthm(@transcendence.thm("algebraic_number_if_root_irreducible_QinC_poly"))
   })
   log.attempt("algebraic_number_is_root_irreducible_QinC_poly", () => {
-    sthm(@transcendence.algebraic_number_is_root_irreducible_qinc_poly())
+    sthm(@transcendence.thm("algebraic_number_is_root_irreducible_QinC_poly"))
   })
   log.attempt("algebraic_number_root_irreducible_QinC_poly", () => {
-    sthm(@transcendence.algebraic_number_root_irreducible_qinc_poly())
+    sthm(@transcendence.thm("algebraic_number_root_irreducible_QinC_poly"))
   })
   log.attempt("algebraic_number_is_root_monic_irreducible_QinC_poly", () => {
-    sthm(@transcendence.algebraic_number_is_root_monic_irreducible_qinc_poly())
+    sthm(@transcendence.thm("algebraic_number_is_root_monic_irreducible_QinC_poly"))
   })
   log.attempt("coprimes_sharing_root", () => {
-    sthm(@transcendence.coprimes_sharing_root())
+    sthm(@transcendence.thm("coprimes_sharing_root"))
   })
   log.attempt(
     "algebraic_number_is_root_unique_monic_irreducible_QinC_poly_lemma",
     () => {
       sthm(
-        @transcendence.algebraic_number_is_root_unique_monic_irreducible_qinc_poly_lemma(),
+        @transcendence.thm("algebraic_number_is_root_unique_monic_irreducible_QinC_poly_lemma"),
       )
     },
   )
@@ -1597,843 +1597,843 @@ test "100/transcendence matches 100/transcendence.ml" {
     "algebraic_number_is_root_unique_monic_irreducible_QinC_poly_simple",
     () => {
       sthm(
-        @transcendence.algebraic_number_is_root_unique_monic_irreducible_qinc_poly_simple(),
+        @transcendence.thm("algebraic_number_is_root_unique_monic_irreducible_QinC_poly_simple"),
       )
     },
   )
   log.attempt("algebraic_number_is_root_unique_monic_irreducible_QinC_poly", () => {
     sthm(
-      @transcendence.algebraic_number_is_root_unique_monic_irreducible_qinc_poly(),
+      @transcendence.thm("algebraic_number_is_root_unique_monic_irreducible_QinC_poly"),
     )
   })
   log.attempt("algebraic_number_QinC_explicit", () => {
-    sthm(@transcendence.algebraic_number_qinc_explicit())
+    sthm(@transcendence.thm("algebraic_number_QinC_explicit"))
   })
   log.attempt("algebraic_number_QinC", () => {
-    sthm(@transcendence.algebraic_number_qinc())
+    sthm(@transcendence.thm("algebraic_number_QinC"))
   })
   log.attempt("minimal_polynomial", () => {
-    sthm(@transcendence.minimal_polynomial())
+    sthm(@transcendence.thm("minimal_polynomial"))
   })
   log.attempt("algebraic_has_minimal_polynomial", () => {
-    sthm(@transcendence.algebraic_has_minimal_polynomial())
+    sthm(@transcendence.thm("algebraic_has_minimal_polynomial"))
   })
   log.attempt("maybe_algebraic_minimal_polynomial", () => {
-    sthm(@transcendence.maybe_algebraic_minimal_polynomial())
+    sthm(@transcendence.thm("maybe_algebraic_minimal_polynomial"))
   })
   log.attempt("minimal_polynomial_QinC", () => {
-    sthm(@transcendence.minimal_polynomial_qinc())
+    sthm(@transcendence.thm("minimal_polynomial_QinC"))
   })
   log.attempt("poly_eval_vsum_lemma", () => {
-    sthm(@transcendence.poly_eval_vsum_lemma())
+    sthm(@transcendence.thm("poly_eval_vsum_lemma"))
   })
-  log.attempt("poly_eval_vsum", () => sthm(@transcendence.poly_eval_vsum()))
+  log.attempt("poly_eval_vsum", () => sthm(@transcendence.thm("poly_eval_vsum")))
   log.attempt("nonconstant_complex_root", () => {
-    sthm(@transcendence.nonconstant_complex_root())
+    sthm(@transcendence.thm("nonconstant_complex_root"))
   })
   log.attempt("nonconstant_complex_x_minus_root", () => {
-    sthm(@transcendence.nonconstant_complex_x_minus_root())
+    sthm(@transcendence.thm("nonconstant_complex_x_minus_root"))
   })
   log.attempt("associates_monic_vanishing_at_if_complex_lemma", () => {
-    sthm(@transcendence.associates_monic_vanishing_at_if_complex_lemma())
+    sthm(@transcendence.thm("associates_monic_vanishing_at_if_complex_lemma"))
   })
   log.attempt("associates_monic_vanishing_at_if_complex", () => {
-    sthm(@transcendence.associates_monic_vanishing_at_if_complex())
+    sthm(@transcendence.thm("associates_monic_vanishing_at_if_complex"))
   })
   log.attempt("monic_vanishing_at_if_monic_complex", () => {
-    sthm(@transcendence.monic_vanishing_at_if_monic_complex())
+    sthm(@transcendence.thm("monic_vanishing_at_if_monic_complex"))
   })
   log.attempt("monic_QinC_squarefree_complex_squarefree_lemma", () => {
-    sthm(@transcendence.monic_qinc_squarefree_complex_squarefree_lemma())
+    sthm(@transcendence.thm("monic_QinC_squarefree_complex_squarefree_lemma"))
   })
   log.attempt("monic_QinC_squarefree_complex_squarefree", () => {
-    sthm(@transcendence.monic_qinc_squarefree_complex_squarefree())
+    sthm(@transcendence.thm("monic_QinC_squarefree_complex_squarefree"))
   })
   log.attempt("monic_squarefree_complex_roots", () => {
-    sthm(@transcendence.monic_squarefree_complex_roots())
+    sthm(@transcendence.thm("monic_squarefree_complex_roots"))
   })
   log.attempt("QinC_monic_irreducible_complex_roots", () => {
-    sthm(@transcendence.qinc_monic_irreducible_complex_roots())
+    sthm(@transcendence.thm("QinC_monic_irreducible_complex_roots"))
   })
-  log.attempt("complex_root", () => sthm(@transcendence.complex_root()))
+  log.attempt("complex_root", () => sthm(@transcendence.thm("complex_root")))
   log.attempt("complex_root_ring", () => {
-    sthm(@transcendence.complex_root_ring())
+    sthm(@transcendence.thm("complex_root_ring"))
   })
   log.attempt("complex_root_divides", () => {
-    sthm(@transcendence.complex_root_divides())
+    sthm(@transcendence.thm("complex_root_divides"))
   })
   log.attempt("complex_root_associates", () => {
-    sthm(@transcendence.complex_root_associates())
+    sthm(@transcendence.thm("complex_root_associates"))
   })
   log.attempt("complex_root_le_deg", () => {
-    sthm(@transcendence.complex_root_le_deg())
+    sthm(@transcendence.thm("complex_root_le_deg"))
   })
   log.attempt("complex_root_monic_vanishing_at", () => {
-    sthm(@transcendence.complex_root_monic_vanishing_at())
+    sthm(@transcendence.thm("complex_root_monic_vanishing_at"))
   })
   log.attempt("monic_vanishing_at_complex_root", () => {
-    sthm(@transcendence.monic_vanishing_at_complex_root())
+    sthm(@transcendence.thm("monic_vanishing_at_complex_root"))
   })
   log.attempt("complex_root_if_x_minus_const_divides", () => {
-    sthm(@transcendence.complex_root_if_x_minus_const_divides())
+    sthm(@transcendence.thm("complex_root_if_x_minus_const_divides"))
   })
   log.attempt("complex_root_x_pow", () => {
-    sthm(@transcendence.complex_root_x_pow())
+    sthm(@transcendence.thm("complex_root_x_pow"))
   })
   log.attempt("complex_root_x_minus_const", () => {
-    sthm(@transcendence.complex_root_x_minus_const())
+    sthm(@transcendence.thm("complex_root_x_minus_const"))
   })
   log.attempt("not_coprime_QinC_if_shared_complex_root", () => {
-    sthm(@transcendence.not_coprime_qinc_if_shared_complex_root())
+    sthm(@transcendence.thm("not_coprime_QinC_if_shared_complex_root"))
   })
   log.attempt("complex_root_minimal_polynomial_refl", () => {
-    sthm(@transcendence.complex_root_minimal_polynomial_refl())
+    sthm(@transcendence.thm("complex_root_minimal_polynomial_refl"))
   })
   log.attempt("minimal_polynomial_divides", () => {
-    sthm(@transcendence.minimal_polynomial_divides())
+    sthm(@transcendence.thm("minimal_polynomial_divides"))
   })
   log.attempt("complex_root_powersums", () => {
-    sthm(@transcendence.complex_root_powersums())
+    sthm(@transcendence.thm("complex_root_powersums"))
   })
   log.attempt("complex_root_powersums_ring", () => {
-    sthm(@transcendence.complex_root_powersums_ring())
+    sthm(@transcendence.thm("complex_root_powersums_ring"))
   })
   log.attempt("complex_root_powersums_QinC_monic_irreducible_QinC", () => {
-    sthm(@transcendence.complex_root_powersums_qinc_monic_irreducible_qinc())
+    sthm(@transcendence.thm("complex_root_powersums_QinC_monic_irreducible_QinC"))
   })
   log.attempt("complex_root_powersums_QinC_monic_irreducible_ZinC", () => {
-    sthm(@transcendence.complex_root_powersums_qinc_monic_irreducible_zinc())
+    sthm(@transcendence.thm("complex_root_powersums_QinC_monic_irreducible_ZinC"))
   })
   log.attempt("denominator_if_monic_QinC", () => {
-    sthm(@transcendence.denominator_if_monic_qinc())
+    sthm(@transcendence.thm("denominator_if_monic_QinC"))
   })
   log.attempt("denominator_reverse", () => {
-    sthm(@transcendence.denominator_reverse())
+    sthm(@transcendence.thm("denominator_reverse"))
   })
   log.attempt("denominator_reverse_mul", () => {
-    sthm(@transcendence.denominator_reverse_mul())
+    sthm(@transcendence.thm("denominator_reverse_mul"))
   })
   log.attempt("denominator_reverse_product", () => {
-    sthm(@transcendence.denominator_reverse_product())
+    sthm(@transcendence.thm("denominator_reverse_product"))
   })
   log.attempt("denominator_reverse_pow", () => {
-    sthm(@transcendence.denominator_reverse_pow())
+    sthm(@transcendence.thm("denominator_reverse_pow"))
   })
   log.attempt("distinct_minpolys", () => {
-    sthm(@transcendence.distinct_minpolys())
+    sthm(@transcendence.thm("distinct_minpolys"))
   })
   log.attempt("polynomial_product_distinct_minpolys", () => {
-    sthm(@transcendence.polynomial_product_distinct_minpolys())
+    sthm(@transcendence.thm("polynomial_product_distinct_minpolys"))
   })
   log.attempt("monic_product_distinct_minpolys", () => {
-    sthm(@transcendence.monic_product_distinct_minpolys())
+    sthm(@transcendence.thm("monic_product_distinct_minpolys"))
   })
   log.attempt("distinct_minpolys_nonzero", () => {
-    sthm(@transcendence.distinct_minpolys_nonzero())
+    sthm(@transcendence.thm("distinct_minpolys_nonzero"))
   })
   log.attempt("distinct_minpolys_reverse_nonzero", () => {
-    sthm(@transcendence.distinct_minpolys_reverse_nonzero())
+    sthm(@transcendence.thm("distinct_minpolys_reverse_nonzero"))
   })
   log.attempt("distinct_minpolys_total_deg", () => {
-    sthm(@transcendence.distinct_minpolys_total_deg())
+    sthm(@transcendence.thm("distinct_minpolys_total_deg"))
   })
   log.attempt("distinct_minpolys_monic_vanishing_at_simple", () => {
-    sthm(@transcendence.distinct_minpolys_monic_vanishing_at_simple())
+    sthm(@transcendence.thm("distinct_minpolys_monic_vanishing_at_simple"))
   })
   log.attempt("distinct_minpolys_monic_vanishing_at", () => {
-    sthm(@transcendence.distinct_minpolys_monic_vanishing_at())
+    sthm(@transcendence.thm("distinct_minpolys_monic_vanishing_at"))
   })
   log.attempt("distinct_minpolys_deg_nonzero", () => {
-    sthm(@transcendence.distinct_minpolys_deg_nonzero())
+    sthm(@transcendence.thm("distinct_minpolys_deg_nonzero"))
   })
   log.attempt("distinct_minpolys_finite_root_simple", () => {
-    sthm(@transcendence.distinct_minpolys_finite_root_simple())
+    sthm(@transcendence.thm("distinct_minpolys_finite_root_simple"))
   })
   log.attempt("distinct_minpolys_finite_root", () => {
-    sthm(@transcendence.distinct_minpolys_finite_root())
+    sthm(@transcendence.thm("distinct_minpolys_finite_root"))
   })
   log.attempt("distinct_minpolys_card_root", () => {
-    sthm(@transcendence.distinct_minpolys_card_root())
+    sthm(@transcendence.thm("distinct_minpolys_card_root"))
   })
   log.attempt("distinct_minpolys_denominator", () => {
-    sthm(@transcendence.distinct_minpolys_denominator())
+    sthm(@transcendence.thm("distinct_minpolys_denominator"))
   })
   log.attempt("weighted_powersums_distinct_minpolys", () => {
-    sthm(@transcendence.weighted_powersums_distinct_minpolys())
+    sthm(@transcendence.thm("weighted_powersums_distinct_minpolys"))
   })
   log.attempt("distinct_minpolys_distinct_roots", () => {
-    sthm(@transcendence.distinct_minpolys_distinct_roots())
+    sthm(@transcendence.thm("distinct_minpolys_distinct_roots"))
   })
   log.attempt("distinct_minpolys_zero_root", () => {
-    sthm(@transcendence.distinct_minpolys_zero_root())
+    sthm(@transcendence.thm("distinct_minpolys_zero_root"))
   })
   log.attempt("monic_factorization_distinct_minpolys", () => {
-    sthm(@transcendence.monic_factorization_distinct_minpolys())
+    sthm(@transcendence.thm("monic_factorization_distinct_minpolys"))
   })
   log.attempt("multi_monic_factorization_distinct_minpolys", () => {
-    sthm(@transcendence.multi_monic_factorization_distinct_minpolys())
+    sthm(@transcendence.thm("multi_monic_factorization_distinct_minpolys"))
   })
-  log.attempt("binom_coeff", () => sthm(@transcendence.binom_coeff()))
-  log.attempt("binom_sum", () => sthm(@transcendence.binom_sum()))
-  log.attempt("binom_rowsum", () => sthm(@transcendence.binom_rowsum()))
+  log.attempt("binom_coeff", () => sthm(@transcendence.thm("binom_coeff")))
+  log.attempt("binom_sum", () => sthm(@transcendence.thm("binom_sum")))
+  log.attempt("binom_rowsum", () => sthm(@transcendence.thm("binom_rowsum")))
   log.attempt("binom_rowsum_partial", () => {
-    sthm(@transcendence.binom_rowsum_partial())
+    sthm(@transcendence.thm("binom_rowsum_partial"))
   })
   log.attempt("coeff_root_bound_1", () => {
-    sthm(@transcendence.coeff_root_bound_1())
+    sthm(@transcendence.thm("coeff_root_bound_1"))
   })
   log.attempt("coeff_root_bound_one_minus_constx", () => {
-    sthm(@transcendence.coeff_root_bound_one_minus_constx())
+    sthm(@transcendence.thm("coeff_root_bound_one_minus_constx"))
   })
   log.attempt("coeff_root_bound_mul", () => {
-    sthm(@transcendence.coeff_root_bound_mul())
+    sthm(@transcendence.thm("coeff_root_bound_mul"))
   })
   log.attempt("coeff_root_bound_product", () => {
-    sthm(@transcendence.coeff_root_bound_product())
+    sthm(@transcendence.thm("coeff_root_bound_product"))
   })
   log.attempt("coeff_root_bound_pow", () => {
-    sthm(@transcendence.coeff_root_bound_pow())
+    sthm(@transcendence.thm("coeff_root_bound_pow"))
   })
   log.attempt("factorial_lower_bound", () => {
-    sthm(@transcendence.factorial_lower_bound())
+    sthm(@transcendence.thm("factorial_lower_bound"))
   })
-  log.attempt("poly_ord", () => sthm(@transcendence.poly_ord()))
+  log.attempt("poly_ord", () => sthm(@transcendence.thm("poly_ord")))
   log.attempt("poly_ord_exists_lemma", () => {
-    sthm(@transcendence.poly_ord_exists_lemma())
+    sthm(@transcendence.thm("poly_ord_exists_lemma"))
   })
   log.attempt("poly_ord_exists_lemma2", () => {
-    sthm(@transcendence.poly_ord_exists_lemma2())
+    sthm(@transcendence.thm("poly_ord_exists_lemma2"))
   })
-  log.attempt("poly_ord_exists", () => sthm(@transcendence.poly_ord_exists()))
-  log.attempt("poly_ord_unique", () => sthm(@transcendence.poly_ord_unique()))
+  log.attempt("poly_ord_exists", () => sthm(@transcendence.thm("poly_ord_exists")))
+  log.attempt("poly_ord_unique", () => sthm(@transcendence.thm("poly_ord_unique")))
   log.attempt("poly_ord_unique_0", () => {
-    sthm(@transcendence.poly_ord_unique_0())
+    sthm(@transcendence.thm("poly_ord_unique_0"))
   })
   log.attempt("poly_ord_unique_1", () => {
-    sthm(@transcendence.poly_ord_unique_1())
+    sthm(@transcendence.thm("poly_ord_unique_1"))
   })
-  log.attempt("poly_ord_const", () => sthm(@transcendence.poly_ord_const()))
-  log.attempt("poly_ord_1", () => sthm(@transcendence.poly_ord_1()))
+  log.attempt("poly_ord_const", () => sthm(@transcendence.thm("poly_ord_const")))
+  log.attempt("poly_ord_1", () => sthm(@transcendence.thm("poly_ord_1")))
   log.attempt("poly_ord_x_minus_const", () => {
-    sthm(@transcendence.poly_ord_x_minus_const())
+    sthm(@transcendence.thm("poly_ord_x_minus_const"))
   })
-  log.attempt("poly_ord_mul", () => sthm(@transcendence.poly_ord_mul()))
-  log.attempt("poly_ord_product", () => sthm(@transcendence.poly_ord_product()))
+  log.attempt("poly_ord_mul", () => sthm(@transcendence.thm("poly_ord_mul")))
+  log.attempt("poly_ord_product", () => sthm(@transcendence.thm("poly_ord_product")))
   log.attempt("poly_ord_monic_vanishing_at", () => {
-    sthm(@transcendence.poly_ord_monic_vanishing_at())
+    sthm(@transcendence.thm("poly_ord_monic_vanishing_at"))
   })
   log.attempt("poly_ord_monic_vanishing_at_numpreimages", () => {
-    sthm(@transcendence.poly_ord_monic_vanishing_at_numpreimages())
+    sthm(@transcendence.thm("poly_ord_monic_vanishing_at_numpreimages"))
   })
   log.attempt("poly_ord_one_minus_constx", () => {
-    sthm(@transcendence.poly_ord_one_minus_constx())
+    sthm(@transcendence.thm("poly_ord_one_minus_constx"))
   })
-  log.attempt("poly_ord_pow", () => sthm(@transcendence.poly_ord_pow()))
-  log.attempt("poly_ord_x_pow_1", () => sthm(@transcendence.poly_ord_x_pow_1()))
-  log.attempt("poly_ord_x_pow", () => sthm(@transcendence.poly_ord_x_pow()))
-  log.attempt("poly_ord_mul_0", () => sthm(@transcendence.poly_ord_mul_0()))
-  log.attempt("poly_ord_ge_if", () => sthm(@transcendence.poly_ord_ge_if()))
-  log.attempt("poly_ord_ge", () => sthm(@transcendence.poly_ord_ge()))
+  log.attempt("poly_ord_pow", () => sthm(@transcendence.thm("poly_ord_pow")))
+  log.attempt("poly_ord_x_pow_1", () => sthm(@transcendence.thm("poly_ord_x_pow_1")))
+  log.attempt("poly_ord_x_pow", () => sthm(@transcendence.thm("poly_ord_x_pow")))
+  log.attempt("poly_ord_mul_0", () => sthm(@transcendence.thm("poly_ord_mul_0")))
+  log.attempt("poly_ord_ge_if", () => sthm(@transcendence.thm("poly_ord_ge_if")))
+  log.attempt("poly_ord_ge", () => sthm(@transcendence.thm("poly_ord_ge")))
   log.attempt("poly_ord_mul_ge_ge", () => {
-    sthm(@transcendence.poly_ord_mul_ge_ge())
+    sthm(@transcendence.thm("poly_ord_mul_ge_ge"))
   })
   log.attempt("poly_ord_mul_ge_ge0", () => {
-    sthm(@transcendence.poly_ord_mul_ge_ge0())
+    sthm(@transcendence.thm("poly_ord_mul_ge_ge0"))
   })
   log.attempt("poly_ord_mul_ge0_ge", () => {
-    sthm(@transcendence.poly_ord_mul_ge0_ge())
+    sthm(@transcendence.thm("poly_ord_mul_ge0_ge"))
   })
-  log.attempt("poly_ord_neg_ge", () => sthm(@transcendence.poly_ord_neg_ge()))
-  log.attempt("poly_ord_add_ge", () => sthm(@transcendence.poly_ord_add_ge()))
-  log.attempt("poly_ord_sum_ge", () => sthm(@transcendence.poly_ord_sum_ge()))
-  log.attempt("poly_ord_sub_ge", () => sthm(@transcendence.poly_ord_sub_ge()))
+  log.attempt("poly_ord_neg_ge", () => sthm(@transcendence.thm("poly_ord_neg_ge")))
+  log.attempt("poly_ord_add_ge", () => sthm(@transcendence.thm("poly_ord_add_ge")))
+  log.attempt("poly_ord_sum_ge", () => sthm(@transcendence.thm("poly_ord_sum_ge")))
+  log.attempt("poly_ord_sub_ge", () => sthm(@transcendence.thm("poly_ord_sub_ge")))
   log.attempt("poly_ord_add_dominant", () => {
-    sthm(@transcendence.poly_ord_add_dominant())
+    sthm(@transcendence.thm("poly_ord_add_dominant"))
   })
   log.attempt("poly_ord_sub_dominant", () => {
-    sthm(@transcendence.poly_ord_sub_dominant())
+    sthm(@transcendence.thm("poly_ord_sub_dominant"))
   })
   log.attempt("poly_ord_sum_dominant", () => {
-    sthm(@transcendence.poly_ord_sum_dominant())
+    sthm(@transcendence.thm("poly_ord_sum_dominant"))
   })
   log.attempt("poly_ord_derivative_ge", () => {
-    sthm(@transcendence.poly_ord_derivative_ge())
+    sthm(@transcendence.thm("poly_ord_derivative_ge"))
   })
   log.attempt("poly_ord_derivative_pole_lemma", () => {
-    sthm(@transcendence.poly_ord_derivative_pole_lemma())
+    sthm(@transcendence.thm("poly_ord_derivative_pole_lemma"))
   })
   log.attempt("poly_ord_derivative_pole", () => {
-    sthm(@transcendence.poly_ord_derivative_pole())
+    sthm(@transcendence.thm("poly_ord_derivative_pole"))
   })
-  log.attempt("ord_minpoly", () => sthm(@transcendence.ord_minpoly()))
-  log.attempt("ord_pow_minpoly", () => sthm(@transcendence.ord_pow_minpoly()))
+  log.attempt("ord_minpoly", () => sthm(@transcendence.thm("ord_minpoly")))
+  log.attempt("ord_pow_minpoly", () => sthm(@transcendence.thm("ord_pow_minpoly")))
   log.attempt("ord_product_distinct_minpolys", () => {
-    sthm(@transcendence.ord_product_distinct_minpolys())
+    sthm(@transcendence.thm("ord_product_distinct_minpolys"))
   })
   log.attempt("ord_product_distinct_minpolys_root", () => {
-    sthm(@transcendence.ord_product_distinct_minpolys_root())
+    sthm(@transcendence.thm("ord_product_distinct_minpolys_root"))
   })
   log.attempt(
     "sum_root_decomposition_if_monic_vanishing_at_factorization_lemma",
     () => {
       sthm(
-        @transcendence.sum_root_decomposition_if_monic_vanishing_at_factorization_lemma(),
+        @transcendence.thm("sum_root_decomposition_if_monic_vanishing_at_factorization_lemma"),
       )
     },
   )
   log.attempt("sum_root_decomposition_if_monic_vanishing_at_factorization", () => {
     sthm(
-      @transcendence.sum_root_decomposition_if_monic_vanishing_at_factorization(),
+      @transcendence.thm("sum_root_decomposition_if_monic_vanishing_at_factorization"),
     )
   })
   log.attempt("transcendence_v_denom", () => {
-    sthm(@transcendence.transcendence_v_denom())
+    sthm(@transcendence.thm("transcendence_v_denom"))
   })
   log.attempt("transcendence_w_denom", () => {
-    sthm(@transcendence.transcendence_w_denom())
+    sthm(@transcendence.thm("transcendence_w_denom"))
   })
   log.attempt("transcendence_H_poly", () => {
-    sthm(@transcendence.transcendence_h_poly())
+    sthm(@transcendence.thm("transcendence_H_poly"))
   })
   log.attempt("transcendence_Gp_poly", () => {
-    sthm(@transcendence.transcendence_gp_poly())
+    sthm(@transcendence.thm("transcendence_Gp_poly"))
   })
   log.attempt("transcendence_H_product", () => {
-    sthm(@transcendence.transcendence_h_product())
+    sthm(@transcendence.thm("transcendence_H_product"))
   })
   log.attempt("transcendence_H_product_complex_ring", () => {
-    sthm(@transcendence.transcendence_h_product_complex_ring())
+    sthm(@transcendence.thm("transcendence_H_product_complex_ring"))
   })
   log.attempt("transcendence_H_botcoeff1", () => {
-    sthm(@transcendence.transcendence_h_botcoeff1())
+    sthm(@transcendence.thm("transcendence_H_botcoeff1"))
   })
   log.attempt("transcendence_H_denom", () => {
-    sthm(@transcendence.transcendence_h_denom())
+    sthm(@transcendence.thm("transcendence_H_denom"))
   })
   log.attempt("transcendence_H_pow_denom", () => {
-    sthm(@transcendence.transcendence_h_pow_denom())
+    sthm(@transcendence.thm("transcendence_H_pow_denom"))
   })
   log.attempt("transcendence_newton_pe", () => {
-    sthm(@transcendence.transcendence_newton_pe())
+    sthm(@transcendence.thm("transcendence_newton_pe"))
   })
   log.attempt("transcendence_newton_He_Ge", () => {
-    sthm(@transcendence.transcendence_newton_he_ge())
+    sthm(@transcendence.thm("transcendence_newton_He_Ge"))
   })
   log.attempt("transcendence_newton_Hk", () => {
-    sthm(@transcendence.transcendence_newton_hk())
+    sthm(@transcendence.thm("transcendence_newton_Hk"))
   })
   log.attempt("transcendence_newton_Hk_psum", () => {
-    sthm(@transcendence.transcendence_newton_hk_psum())
+    sthm(@transcendence.thm("transcendence_newton_Hk_psum"))
   })
   log.attempt("transcendence_Huv_lemma", () => {
-    sthm(@transcendence.transcendence_huv_lemma())
+    sthm(@transcendence.thm("transcendence_Huv_lemma"))
   })
   log.attempt("transcendence_H_main", () => {
-    sthm(@transcendence.transcendence_h_main())
+    sthm(@transcendence.thm("transcendence_H_main"))
   })
   log.attempt("transcendence_Htimes_poly", () => {
-    sthm(@transcendence.transcendence_htimes_poly())
+    sthm(@transcendence.thm("transcendence_Htimes_poly"))
   })
   log.attempt("transcendence_H_deg_G_lemma", () => {
-    sthm(@transcendence.transcendence_h_deg_g_lemma())
+    sthm(@transcendence.thm("transcendence_H_deg_G_lemma"))
   })
   log.attempt("transcendence_H_deg_G", () => {
-    sthm(@transcendence.transcendence_h_deg_g())
+    sthm(@transcendence.thm("transcendence_H_deg_G"))
   })
   log.attempt("transcendence_H_deg_HG", () => {
-    sthm(@transcendence.transcendence_h_deg_hg())
+    sthm(@transcendence.thm("transcendence_H_deg_HG"))
   })
   log.attempt("transcendence_H_deg_HG_simpler", () => {
-    sthm(@transcendence.transcendence_h_deg_hg_simpler())
+    sthm(@transcendence.thm("transcendence_H_deg_HG_simpler"))
   })
   log.attempt("transcendence_H_deg_overall", () => {
-    sthm(@transcendence.transcendence_h_deg_overall())
+    sthm(@transcendence.thm("transcendence_H_deg_overall"))
   })
   log.attempt("transcendence_vw_diff", () => {
-    sthm(@transcendence.transcendence_vw_diff())
+    sthm(@transcendence.thm("transcendence_vw_diff"))
   })
   log.attempt("transcendence_vw_diff_series", () => {
-    sthm(@transcendence.transcendence_vw_diff_series())
+    sthm(@transcendence.thm("transcendence_vw_diff_series"))
   })
   log.attempt("transcendence_vw_diff_series_H", () => {
-    sthm(@transcendence.transcendence_vw_diff_series_h())
+    sthm(@transcendence.thm("transcendence_vw_diff_series_H"))
   })
   log.attempt("transcendence_uv_trivial", () => {
-    sthm(@transcendence.transcendence_uv_trivial())
+    sthm(@transcendence.thm("transcendence_uv_trivial"))
   })
   log.attempt("transcendence_vw_match", () => {
-    sthm(@transcendence.transcendence_vw_match())
+    sthm(@transcendence.thm("transcendence_vw_match"))
   })
   log.attempt("transcendence_Hw_denom", () => {
-    sthm(@transcendence.transcendence_hw_denom())
+    sthm(@transcendence.thm("transcendence_Hw_denom"))
   })
   log.attempt("transcendence_Hv_denom", () => {
-    sthm(@transcendence.transcendence_hv_denom())
+    sthm(@transcendence.thm("transcendence_Hv_denom"))
   })
   log.attempt("transcendence_u_tail", () => {
-    sthm(@transcendence.transcendence_u_tail())
+    sthm(@transcendence.thm("transcendence_u_tail"))
   })
   log.attempt("transcendence_v_bound", () => {
-    sthm(@transcendence.transcendence_v_bound())
+    sthm(@transcendence.thm("transcendence_v_bound"))
   })
   log.attempt("transcendence_p_bound", () => {
-    sthm(@transcendence.transcendence_p_bound())
+    sthm(@transcendence.thm("transcendence_p_bound"))
   })
   log.attempt("transcendence_H_bound", () => {
-    sthm(@transcendence.transcendence_h_bound())
+    sthm(@transcendence.thm("transcendence_H_bound"))
   })
   log.attempt("transcendence_Hk_bound", () => {
-    sthm(@transcendence.transcendence_hk_bound())
+    sthm(@transcendence.thm("transcendence_Hk_bound"))
   })
   log.attempt("transcendence_A_nonnegative", () => {
-    sthm(@transcendence.transcendence_a_nonnegative())
+    sthm(@transcendence.thm("transcendence_A_nonnegative"))
   })
   log.attempt("transcendence_Hv_bound", () => {
-    sthm(@transcendence.transcendence_hv_bound())
+    sthm(@transcendence.thm("transcendence_Hv_bound"))
   })
   log.attempt("transcendence_Hv_zero", () => {
-    sthm(@transcendence.transcendence_hv_zero())
+    sthm(@transcendence.thm("transcendence_Hv_zero"))
   })
   log.attempt("transcendence_Hv_zero_Ptrivial", () => {
-    sthm(@transcendence.transcendence_hv_zero_ptrivial())
+    sthm(@transcendence.thm("transcendence_Hv_zero_Ptrivial"))
   })
   log.attempt("transcendence_Hv_zero_k0", () => {
-    sthm(@transcendence.transcendence_hv_zero_k0())
+    sthm(@transcendence.thm("transcendence_Hv_zero_k0"))
   })
   log.attempt("transcendence_Hv_induction", () => {
-    sthm(@transcendence.transcendence_hv_induction())
+    sthm(@transcendence.thm("transcendence_Hv_induction"))
   })
   log.attempt("transcendence_Hv_noupperbound", () => {
-    sthm(@transcendence.transcendence_hv_noupperbound())
+    sthm(@transcendence.thm("transcendence_Hv_noupperbound"))
   })
   log.attempt("transcendence_Hv_kexists", () => {
-    sthm(@transcendence.transcendence_hv_kexists())
+    sthm(@transcendence.thm("transcendence_Hv_kexists"))
   })
   log.attempt("transcendence_Hv_kexists_v2", () => {
-    sthm(@transcendence.transcendence_hv_kexists_v2())
+    sthm(@transcendence.thm("transcendence_Hv_kexists_v2"))
   })
   log.attempt("transcendence_Hv_poly", () => {
-    sthm(@transcendence.transcendence_hv_poly())
+    sthm(@transcendence.thm("transcendence_Hv_poly"))
   })
   log.attempt("transcendence_uv_diffeq", () => {
-    sthm(@transcendence.transcendence_uv_diffeq())
+    sthm(@transcendence.thm("transcendence_uv_diffeq"))
   })
   log.attempt("ord_product_one_minus_constx_I", () => {
-    sthm(@transcendence.ord_product_one_minus_constx_i())
+    sthm(@transcendence.thm("ord_product_one_minus_constx_I"))
   })
   log.attempt("ord_sum_product_one_minus_constx_I", () => {
-    sthm(@transcendence.ord_sum_product_one_minus_constx_i())
+    sthm(@transcendence.thm("ord_sum_product_one_minus_constx_I"))
   })
   log.attempt("transcendence_ord_revp", () => {
-    sthm(@transcendence.transcendence_ord_revp())
+    sthm(@transcendence.thm("transcendence_ord_revp"))
   })
   log.attempt("transcendence_ord_H", () => {
-    sthm(@transcendence.transcendence_ord_h())
+    sthm(@transcendence.thm("transcendence_ord_H"))
   })
   log.attempt("transcendence_ord_Hk", () => {
-    sthm(@transcendence.transcendence_ord_hk())
+    sthm(@transcendence.thm("transcendence_ord_Hk"))
   })
   log.attempt("transcendence_ord_Hu", () => {
-    sthm(@transcendence.transcendence_ord_hu())
+    sthm(@transcendence.thm("transcendence_ord_Hu"))
   })
   log.attempt("transcendence_ord_Hku", () => {
-    sthm(@transcendence.transcendence_ord_hku())
+    sthm(@transcendence.thm("transcendence_ord_Hku"))
   })
   log.attempt("transcendence_pole_order_ne1", () => {
-    sthm(@transcendence.transcendence_pole_order_ne1())
+    sthm(@transcendence.thm("transcendence_pole_order_ne1"))
   })
   log.attempt("transcendence_mostly_0", () => {
-    sthm(@transcendence.transcendence_mostly_0())
+    sthm(@transcendence.thm("transcendence_mostly_0"))
   })
   log.attempt("transcendence_mostly_0_x", () => {
-    sthm(@transcendence.transcendence_mostly_0_x())
+    sthm(@transcendence.thm("transcendence_mostly_0_x"))
   })
   log.attempt("transcendence_all_0", () => {
-    sthm(@transcendence.transcendence_all_0())
+    sthm(@transcendence.thm("transcendence_all_0"))
   })
   log.attempt("transcendence_all_0_ZinC", () => {
-    sthm(@transcendence.transcendence_all_0_zinc())
+    sthm(@transcendence.thm("transcendence_all_0_ZinC"))
   })
   log.attempt("transcendence_all_0_QinC", () => {
-    sthm(@transcendence.transcendence_all_0_qinc())
+    sthm(@transcendence.thm("transcendence_all_0_QinC"))
   })
   log.attempt("transcendence_all_0_QinC_weight1", () => {
-    sthm(@transcendence.transcendence_all_0_qinc_weight1())
+    sthm(@transcendence.thm("transcendence_all_0_QinC_weight1"))
   })
   log.attempt("transcendence_all_0_QinC_monic_vanishing_at", () => {
-    sthm(@transcendence.transcendence_all_0_qinc_monic_vanishing_at())
+    sthm(@transcendence.thm("transcendence_all_0_QinC_monic_vanishing_at"))
   })
   log.attempt("transcendence_weighted_QinC_monic_vanishing_at", () => {
-    sthm(@transcendence.transcendence_weighted_qinc_monic_vanishing_at())
+    sthm(@transcendence.thm("transcendence_weighted_QinC_monic_vanishing_at"))
   })
   log.attempt("algebraic_number_mul", () => {
-    sthm(@transcendence.algebraic_number_mul())
+    sthm(@transcendence.thm("algebraic_number_mul"))
   })
   log.attempt("algebraic_number_neg", () => {
-    sthm(@transcendence.algebraic_number_neg())
+    sthm(@transcendence.thm("algebraic_number_neg"))
   })
   log.attempt("algebraic_number_add", () => {
-    sthm(@transcendence.algebraic_number_add())
+    sthm(@transcendence.thm("algebraic_number_add"))
   })
   log.attempt("algebraic_number_subring", () => {
-    sthm(@transcendence.algebraic_number_subring())
+    sthm(@transcendence.thm("algebraic_number_subring"))
   })
   log.attempt("algebraic_number_sum", () => {
-    sthm(@transcendence.algebraic_number_sum())
+    sthm(@transcendence.thm("algebraic_number_sum"))
   })
-  log.attempt("expformal", () => sthm(@transcendence.expformal()))
-  log.attempt("mul_expformal", () => sthm(@transcendence.mul_expformal()))
-  log.attempt("expformal_0", () => sthm(@transcendence.expformal_0()))
-  log.attempt("pow_expformal", () => sthm(@transcendence.pow_expformal()))
+  log.attempt("expformal", () => sthm(@transcendence.thm("expformal")))
+  log.attempt("mul_expformal", () => sthm(@transcendence.thm("mul_expformal")))
+  log.attempt("expformal_0", () => sthm(@transcendence.thm("expformal_0")))
+  log.attempt("pow_expformal", () => sthm(@transcendence.thm("pow_expformal")))
   log.attempt("product_expformal", () => {
-    sthm(@transcendence.product_expformal())
+    sthm(@transcendence.thm("product_expformal"))
   })
   log.attempt("product_expformal_I", () => {
-    sthm(@transcendence.product_expformal_i())
+    sthm(@transcendence.thm("product_expformal_I"))
   })
   log.attempt("expformal_powersums_QinC", () => {
-    sthm(@transcendence.expformal_powersums_qinc())
+    sthm(@transcendence.thm("expformal_powersums_QinC"))
   })
   log.attempt("pow_expformal_powersums_QinC", () => {
-    sthm(@transcendence.pow_expformal_powersums_qinc())
+    sthm(@transcendence.thm("pow_expformal_powersums_QinC"))
   })
   log.attempt("carrier_QinC_series_subring_generated_refl", () => {
-    sthm(@transcendence.carrier_qinc_series_subring_generated_refl())
+    sthm(@transcendence.thm("carrier_QinC_series_subring_generated_refl"))
   })
   log.attempt("symfun_expformal_powersums_QinC", () => {
-    sthm(@transcendence.symfun_expformal_powersums_qinc())
+    sthm(@transcendence.thm("symfun_expformal_powersums_QinC"))
   })
   log.attempt("symfun_expformal_powersums_QinC_v2", () => {
-    sthm(@transcendence.symfun_expformal_powersums_qinc_v2())
+    sthm(@transcendence.thm("symfun_expformal_powersums_QinC_v2"))
   })
   log.attempt("symfun_expformal_powersums_QinC_v3", () => {
-    sthm(@transcendence.symfun_expformal_powersums_qinc_v3())
+    sthm(@transcendence.thm("symfun_expformal_powersums_QinC_v3"))
   })
   log.attempt("resolvent_if_powersums_QinC", () => {
-    sthm(@transcendence.resolvent_if_powersums_qinc())
+    sthm(@transcendence.thm("resolvent_if_powersums_QinC"))
   })
   log.attempt("resolvent_if_poly_QinC", () => {
-    sthm(@transcendence.resolvent_if_poly_qinc())
+    sthm(@transcendence.thm("resolvent_if_poly_QinC"))
   })
   log.attempt("prod_resolvent_if_poly_QinC_lemma", () => {
-    sthm(@transcendence.prod_resolvent_if_poly_qinc_lemma())
+    sthm(@transcendence.thm("prod_resolvent_if_poly_QinC_lemma"))
   })
   log.attempt("prod_resolvent_if_poly_QinC", () => {
-    sthm(@transcendence.prod_resolvent_if_poly_qinc())
+    sthm(@transcendence.thm("prod_resolvent_if_poly_QinC"))
   })
-  log.attempt("monomial_pow", () => sthm(@transcendence.monomial_pow()))
-  log.attempt("monomial_product", () => sthm(@transcendence.monomial_product()))
+  log.attempt("monomial_pow", () => sthm(@transcendence.thm("monomial_pow")))
+  log.attempt("monomial_product", () => sthm(@transcendence.thm("monomial_product")))
   log.attempt("finite_monomial_vars_permutation", () => {
-    sthm(@transcendence.finite_monomial_vars_permutation())
+    sthm(@transcendence.thm("finite_monomial_vars_permutation"))
   })
   log.attempt("finite_monomial_vars_swap", () => {
-    sthm(@transcendence.finite_monomial_vars_swap())
+    sthm(@transcendence.thm("finite_monomial_vars_swap"))
   })
-  log.attempt("monomial_eq_swap", () => sthm(@transcendence.monomial_eq_swap()))
-  log.attempt("monomial_le_swap", () => sthm(@transcendence.monomial_le_swap()))
+  log.attempt("monomial_eq_swap", () => sthm(@transcendence.thm("monomial_eq_swap")))
+  log.attempt("monomial_le_swap", () => sthm(@transcendence.thm("monomial_le_swap")))
   log.attempt("monomial_induction", () => {
-    sthm(@transcendence.monomial_induction())
+    sthm(@transcendence.thm("monomial_induction"))
   })
   log.attempt("monomial_le_mul2_eq", () => {
-    sthm(@transcendence.monomial_le_mul2_eq())
+    sthm(@transcendence.thm("monomial_le_mul2_eq"))
   })
-  log.attempt("monomial_pow_0", () => sthm(@transcendence.monomial_pow_0()))
-  log.attempt("monomial_pow_1", () => sthm(@transcendence.monomial_pow_1()))
-  log.attempt("monomial_pow_add", () => sthm(@transcendence.monomial_pow_add()))
-  log.attempt("monomial_1_le", () => sthm(@transcendence.monomial_1_le()))
+  log.attempt("monomial_pow_0", () => sthm(@transcendence.thm("monomial_pow_0")))
+  log.attempt("monomial_pow_1", () => sthm(@transcendence.thm("monomial_pow_1")))
+  log.attempt("monomial_pow_add", () => sthm(@transcendence.thm("monomial_pow_add")))
+  log.attempt("monomial_1_le", () => sthm(@transcendence.thm("monomial_1_le")))
   log.attempt("monomial_product_empty", () => {
-    sthm(@transcendence.monomial_product_empty())
+    sthm(@transcendence.thm("monomial_product_empty"))
   })
   log.attempt("monomial_product_insert", () => {
-    sthm(@transcendence.monomial_product_insert())
+    sthm(@transcendence.thm("monomial_product_insert"))
   })
-  log.attempt("support_lt", () => sthm(@transcendence.support_lt()))
-  log.attempt("support_le", () => sthm(@transcendence.support_le()))
-  log.attempt("support_le1", () => sthm(@transcendence.support_le1()))
+  log.attempt("support_lt", () => sthm(@transcendence.thm("support_lt")))
+  log.attempt("support_le", () => sthm(@transcendence.thm("support_le")))
+  log.attempt("support_le1", () => sthm(@transcendence.thm("support_le1")))
   log.attempt("poly_first_monomial", () => {
-    sthm(@transcendence.poly_first_monomial())
+    sthm(@transcendence.thm("poly_first_monomial"))
   })
-  log.attempt("support_le_0", () => sthm(@transcendence.support_le_0()))
+  log.attempt("support_le_0", () => sthm(@transcendence.thm("support_le_0")))
   log.attempt("support_le_exists", () => {
-    sthm(@transcendence.support_le_exists())
+    sthm(@transcendence.thm("support_le_exists"))
   })
-  log.attempt("support_le_mul", () => sthm(@transcendence.support_le_mul()))
+  log.attempt("support_le_mul", () => sthm(@transcendence.thm("support_le_mul")))
   log.attempt("support_le_mul_top", () => {
-    sthm(@transcendence.support_le_mul_top())
+    sthm(@transcendence.thm("support_le_mul_top"))
   })
-  log.attempt("support_le1_mul", () => sthm(@transcendence.support_le1_mul()))
+  log.attempt("support_le1_mul", () => sthm(@transcendence.thm("support_le1_mul")))
   log.attempt("support_le_poly_1", () => {
-    sthm(@transcendence.support_le_poly_1())
+    sthm(@transcendence.thm("support_le_poly_1"))
   })
   log.attempt("support_le1_poly_1", () => {
-    sthm(@transcendence.support_le1_poly_1())
+    sthm(@transcendence.thm("support_le1_poly_1"))
   })
-  log.attempt("support_le1_pow", () => sthm(@transcendence.support_le1_pow()))
+  log.attempt("support_le1_pow", () => sthm(@transcendence.thm("support_le1_pow")))
   log.attempt("support_le1_product", () => {
-    sthm(@transcendence.support_le1_product())
+    sthm(@transcendence.thm("support_le1_product"))
   })
   log.attempt("support_le_cancel", () => {
-    sthm(@transcendence.support_le_cancel())
+    sthm(@transcendence.thm("support_le_cancel"))
   })
   log.attempt("elementary_sympoly_range", () => {
-    sthm(@transcendence.elementary_sympoly_range())
+    sthm(@transcendence.thm("elementary_sympoly_range"))
   })
   log.attempt("elementary_sympoly_range_subring", () => {
-    sthm(@transcendence.elementary_sympoly_range_subring())
+    sthm(@transcendence.thm("elementary_sympoly_range_subring"))
   })
   log.attempt("powerseries_elementary_sympoly_range", () => {
-    sthm(@transcendence.powerseries_elementary_sympoly_range())
+    sthm(@transcendence.thm("powerseries_elementary_sympoly_range"))
   })
   log.attempt("polynomial_elementary_sympoly_range", () => {
-    sthm(@transcendence.polynomial_elementary_sympoly_range())
+    sthm(@transcendence.thm("polynomial_elementary_sympoly_range"))
   })
   log.attempt("elementary_sympoly_range_in_poly_ring", () => {
-    sthm(@transcendence.elementary_sympoly_range_in_poly_ring())
+    sthm(@transcendence.thm("elementary_sympoly_range_in_poly_ring"))
   })
   log.attempt("eval_elementary_sympoly_range", () => {
-    sthm(@transcendence.eval_elementary_sympoly_range())
+    sthm(@transcendence.thm("eval_elementary_sympoly_range"))
   })
   log.attempt("eval_elementary_sympoly_range_coeff", () => {
-    sthm(@transcendence.eval_elementary_sympoly_range_coeff())
+    sthm(@transcendence.thm("eval_elementary_sympoly_range_coeff"))
   })
   log.attempt("elementary_sympoly_range_o_permutes", () => {
-    sthm(@transcendence.elementary_sympoly_range_o_permutes())
+    sthm(@transcendence.thm("elementary_sympoly_range_o_permutes"))
   })
   log.attempt("elementary_sympoly_range_le", () => {
-    sthm(@transcendence.elementary_sympoly_range_le())
+    sthm(@transcendence.thm("elementary_sympoly_range_le"))
   })
   log.attempt("support_le_elementary_sympoly_range", () => {
-    sthm(@transcendence.support_le_elementary_sympoly_range())
+    sthm(@transcendence.thm("support_le_elementary_sympoly_range"))
   })
   log.attempt("support_le1_elementary_sympoly_range", () => {
-    sthm(@transcendence.support_le1_elementary_sympoly_range())
+    sthm(@transcendence.thm("support_le1_elementary_sympoly_range"))
   })
   log.attempt("support_le1_pow_elementary_sympoly_range", () => {
-    sthm(@transcendence.support_le1_pow_elementary_sympoly_range())
+    sthm(@transcendence.thm("support_le1_pow_elementary_sympoly_range"))
   })
   log.attempt("support_le1_product_pow_elementary_sympoly_range", () => {
-    sthm(@transcendence.support_le1_product_pow_elementary_sympoly_range())
+    sthm(@transcendence.thm("support_le1_product_pow_elementary_sympoly_range"))
   })
   log.attempt("support_le1_product_pow_elementary_sympoly_range_v2", () => {
-    sthm(@transcendence.support_le1_product_pow_elementary_sympoly_range_v2())
+    sthm(@transcendence.thm("support_le1_product_pow_elementary_sympoly_range_v2"))
   })
   log.attempt("symmetric_subring_if_poly_subring_lemma", () => {
-    sthm(@transcendence.symmetric_subring_if_poly_subring_lemma())
+    sthm(@transcendence.thm("symmetric_subring_if_poly_subring_lemma"))
   })
   log.attempt("symmetric_subring_if_poly_subring_range", () => {
-    sthm(@transcendence.symmetric_subring_if_poly_subring_range())
+    sthm(@transcendence.thm("symmetric_subring_if_poly_subring_range"))
   })
   log.attempt("poly_vars_poly_reindex", () => {
-    sthm(@transcendence.poly_vars_poly_reindex())
+    sthm(@transcendence.thm("poly_vars_poly_reindex"))
   })
   log.attempt("powerseries_poly_reindex", () => {
-    sthm(@transcendence.powerseries_poly_reindex())
+    sthm(@transcendence.thm("powerseries_poly_reindex"))
   })
   log.attempt("monomials_poly_reindex", () => {
-    sthm(@transcendence.monomials_poly_reindex())
+    sthm(@transcendence.thm("monomials_poly_reindex"))
   })
   log.attempt("polynomial_poly_reindex", () => {
-    sthm(@transcendence.polynomial_poly_reindex())
+    sthm(@transcendence.thm("polynomial_poly_reindex"))
   })
   log.attempt("poly_reindex_permutes", () => {
-    sthm(@transcendence.poly_reindex_permutes())
+    sthm(@transcendence.thm("poly_reindex_permutes"))
   })
   log.attempt("poly_evaluate_poly_reindex", () => {
-    sthm(@transcendence.poly_evaluate_poly_reindex())
+    sthm(@transcendence.thm("poly_evaluate_poly_reindex"))
   })
   log.attempt("poly_reindex_subring", () => {
-    sthm(@transcendence.poly_reindex_subring())
+    sthm(@transcendence.thm("poly_reindex_subring"))
   })
   log.attempt("symmetric_subring_if_poly_subring", () => {
-    sthm(@transcendence.symmetric_subring_if_poly_subring())
+    sthm(@transcendence.thm("symmetric_subring_if_poly_subring"))
   })
-  log.attempt("ring_ord", () => sthm(@transcendence.ring_ord()))
-  log.attempt("ring_ord_1", () => sthm(@transcendence.ring_ord_1()))
+  log.attempt("ring_ord", () => sthm(@transcendence.thm("ring_ord")))
+  log.attempt("ring_ord_1", () => sthm(@transcendence.thm("ring_ord_1")))
   log.attempt("ring_ord_notdivides", () => {
-    sthm(@transcendence.ring_ord_notdivides())
+    sthm(@transcendence.thm("ring_ord_notdivides"))
   })
-  log.attempt("ring_ord_unit", () => sthm(@transcendence.ring_ord_unit()))
+  log.attempt("ring_ord_unit", () => sthm(@transcendence.thm("ring_ord_unit")))
   log.attempt("ring_ord_pow_refl", () => {
-    sthm(@transcendence.ring_ord_pow_refl())
+    sthm(@transcendence.thm("ring_ord_pow_refl"))
   })
-  log.attempt("ring_ord_refl", () => sthm(@transcendence.ring_ord_refl()))
-  log.attempt("ring_ord_exists", () => sthm(@transcendence.ring_ord_exists()))
+  log.attempt("ring_ord_refl", () => sthm(@transcendence.thm("ring_ord_refl")))
+  log.attempt("ring_ord_exists", () => sthm(@transcendence.thm("ring_ord_exists")))
   log.attempt("ring_ord_unique_lemma", () => {
-    sthm(@transcendence.ring_ord_unique_lemma())
+    sthm(@transcendence.thm("ring_ord_unique_lemma"))
   })
-  log.attempt("ring_ord_unique", () => sthm(@transcendence.ring_ord_unique()))
+  log.attempt("ring_ord_unique", () => sthm(@transcendence.thm("ring_ord_unique")))
   log.attempt("ring_ord_exists_unique", () => {
-    sthm(@transcendence.ring_ord_exists_unique())
+    sthm(@transcendence.thm("ring_ord_exists_unique"))
   })
   log.attempt("divides_pow_ring_ord", () => {
-    sthm(@transcendence.divides_pow_ring_ord())
+    sthm(@transcendence.thm("divides_pow_ring_ord"))
   })
   log.attempt("divides_le_pow_ring_ord", () => {
-    sthm(@transcendence.divides_le_pow_ring_ord())
+    sthm(@transcendence.thm("divides_le_pow_ring_ord"))
   })
   log.attempt("nonzero_ring_ord_if_divides", () => {
-    sthm(@transcendence.nonzero_ring_ord_if_divides())
+    sthm(@transcendence.thm("nonzero_ring_ord_if_divides"))
   })
-  log.attempt("ring_ord_mul", () => sthm(@transcendence.ring_ord_mul()))
-  log.attempt("ring_ord_pow", () => sthm(@transcendence.ring_ord_pow()))
+  log.attempt("ring_ord_mul", () => sthm(@transcendence.thm("ring_ord_mul")))
+  log.attempt("ring_ord_pow", () => sthm(@transcendence.thm("ring_ord_pow")))
   log.attempt("ring_ord_product_waterfall", () => {
-    sthm(@transcendence.ring_ord_product_waterfall())
+    sthm(@transcendence.thm("ring_ord_product_waterfall"))
   })
-  log.attempt("ring_ord_product", () => sthm(@transcendence.ring_ord_product()))
-  log.attempt("ring_ord_divides", () => sthm(@transcendence.ring_ord_divides()))
+  log.attempt("ring_ord_product", () => sthm(@transcendence.thm("ring_ord_product")))
+  log.attempt("ring_ord_divides", () => sthm(@transcendence.thm("ring_ord_divides")))
   log.attempt("ring_ord_prime_divides", () => {
-    sthm(@transcendence.ring_ord_prime_divides())
+    sthm(@transcendence.thm("ring_ord_prime_divides"))
   })
-  log.attempt("ring_ord_gcd", () => sthm(@transcendence.ring_ord_gcd()))
+  log.attempt("ring_ord_gcd", () => sthm(@transcendence.thm("ring_ord_gcd")))
   log.attempt("ring_ord_associates", () => {
-    sthm(@transcendence.ring_ord_associates())
+    sthm(@transcendence.thm("ring_ord_associates"))
   })
   log.attempt("ring_associates_ord", () => {
-    sthm(@transcendence.ring_associates_ord())
+    sthm(@transcendence.thm("ring_associates_ord"))
   })
-  log.attempt("ring_ord_prime", () => sthm(@transcendence.ring_ord_prime()))
+  log.attempt("ring_ord_prime", () => sthm(@transcendence.thm("ring_ord_prime")))
   log.attempt("primefact_ord_waterfall", () => {
-    sthm(@transcendence.primefact_ord_waterfall())
+    sthm(@transcendence.thm("primefact_ord_waterfall"))
   })
-  log.attempt("primefact_ord", () => sthm(@transcendence.primefact_ord()))
+  log.attempt("primefact_ord", () => sthm(@transcendence.thm("primefact_ord")))
   log.attempt("primefact_divides", () => {
-    sthm(@transcendence.primefact_divides())
+    sthm(@transcendence.thm("primefact_divides"))
   })
   log.attempt("ring_ord_divides_eq", () => {
-    sthm(@transcendence.ring_ord_divides_eq())
+    sthm(@transcendence.thm("ring_ord_divides_eq"))
   })
   log.attempt("ring_ord_associates_eq", () => {
-    sthm(@transcendence.ring_ord_associates_eq())
+    sthm(@transcendence.thm("ring_ord_associates_eq"))
   })
-  log.attempt("lcm_exists", () => sthm(@transcendence.lcm_exists()))
-  log.attempt("lcm_set_exists", () => sthm(@transcendence.lcm_set_exists()))
-  log.attempt("lcm_set_units", () => sthm(@transcendence.lcm_set_units()))
-  log.attempt("zero_lcm_set", () => sthm(@transcendence.zero_lcm_set()))
-  log.attempt("zero_lcm", () => sthm(@transcendence.zero_lcm()))
-  log.attempt("ring_ord_lcm_set", () => sthm(@transcendence.ring_ord_lcm_set()))
-  log.attempt("ring_ord_lcm", () => sthm(@transcendence.ring_ord_lcm()))
+  log.attempt("lcm_exists", () => sthm(@transcendence.thm("lcm_exists")))
+  log.attempt("lcm_set_exists", () => sthm(@transcendence.thm("lcm_set_exists")))
+  log.attempt("lcm_set_units", () => sthm(@transcendence.thm("lcm_set_units")))
+  log.attempt("zero_lcm_set", () => sthm(@transcendence.thm("zero_lcm_set")))
+  log.attempt("zero_lcm", () => sthm(@transcendence.thm("zero_lcm")))
+  log.attempt("ring_ord_lcm_set", () => sthm(@transcendence.thm("ring_ord_lcm_set")))
+  log.attempt("ring_ord_lcm", () => sthm(@transcendence.thm("ring_ord_lcm")))
   log.attempt("ring_ord_squarefree", () => {
-    sthm(@transcendence.ring_ord_squarefree())
+    sthm(@transcendence.thm("ring_ord_squarefree"))
   })
   log.attempt("ring_squarefree_lcm", () => {
-    sthm(@transcendence.ring_squarefree_lcm())
+    sthm(@transcendence.thm("ring_squarefree_lcm"))
   })
   log.attempt("ring_squarefree_lcm_set", () => {
-    sthm(@transcendence.ring_squarefree_lcm_set())
+    sthm(@transcendence.thm("ring_squarefree_lcm_set"))
   })
   log.attempt("ring_prime_divides_lcm_set", () => {
-    sthm(@transcendence.ring_prime_divides_lcm_set())
+    sthm(@transcendence.thm("ring_prime_divides_lcm_set"))
   })
   log.attempt("poly_lcm_set_exists", () => {
-    sthm(@transcendence.poly_lcm_set_exists())
+    sthm(@transcendence.thm("poly_lcm_set_exists"))
   })
   log.attempt("monic_lcm_set_exists", () => {
-    sthm(@transcendence.monic_lcm_set_exists())
+    sthm(@transcendence.thm("monic_lcm_set_exists"))
   })
   log.attempt("minimal_squarefree_from_algebraic_set", () => {
-    sthm(@transcendence.minimal_squarefree_from_algebraic_set())
+    sthm(@transcendence.thm("minimal_squarefree_from_algebraic_set"))
   })
   log.attempt("squarefree_from_algebraic_set", () => {
-    sthm(@transcendence.squarefree_from_algebraic_set())
+    sthm(@transcendence.thm("squarefree_from_algebraic_set"))
   })
   log.attempt("squarefree_from_algebraic_set_avoiding_0", () => {
-    sthm(@transcendence.squarefree_from_algebraic_set_avoiding_0())
+    sthm(@transcendence.thm("squarefree_from_algebraic_set_avoiding_0"))
   })
   log.attempt("poly_vars_sum_poly_subset", () => {
-    sthm(@transcendence.poly_vars_sum_poly_subset())
+    sthm(@transcendence.thm("poly_vars_sum_poly_subset"))
   })
   log.attempt("poly_vars_product_poly_subset", () => {
-    sthm(@transcendence.poly_vars_product_poly_subset())
+    sthm(@transcendence.thm("poly_vars_product_poly_subset"))
   })
-  log.attempt("poly_vars_pow", () => sthm(@transcendence.poly_vars_pow()))
+  log.attempt("poly_vars_pow", () => sthm(@transcendence.thm("poly_vars_pow")))
   log.attempt("poly_vars_pow_subset", () => {
-    sthm(@transcendence.poly_vars_pow_subset())
+    sthm(@transcendence.thm("poly_vars_pow_subset"))
   })
   log.attempt("poly_evaluate_pow", () => {
-    sthm(@transcendence.poly_evaluate_pow())
+    sthm(@transcendence.thm("poly_evaluate_pow"))
   })
   log.attempt("poly_evaluate_sum", () => {
-    sthm(@transcendence.poly_evaluate_sum())
+    sthm(@transcendence.thm("poly_evaluate_sum"))
   })
   log.attempt("poly_evaluate_product", () => {
-    sthm(@transcendence.poly_evaluate_product())
+    sthm(@transcendence.thm("poly_evaluate_product"))
   })
   log.attempt("vandermonde_indep_range", () => {
-    sthm(@transcendence.vandermonde_indep_range())
+    sthm(@transcendence.thm("vandermonde_indep_range"))
   })
   log.attempt("vandermonde_indep", () => {
-    sthm(@transcendence.vandermonde_indep())
+    sthm(@transcendence.thm("vandermonde_indep"))
   })
   log.attempt("expformal_linearly_independent", () => {
-    sthm(@transcendence.expformal_linearly_independent())
+    sthm(@transcendence.thm("expformal_linearly_independent"))
   })
   log.attempt("expformal_perm_linearly_independent", () => {
-    sthm(@transcendence.expformal_perm_linearly_independent())
+    sthm(@transcendence.thm("expformal_perm_linearly_independent"))
   })
   log.attempt("ring_product_perm_sum_mul_exp_expand", () => {
-    sthm(@transcendence.ring_product_perm_sum_mul_exp_expand())
+    sthm(@transcendence.thm("ring_product_perm_sum_mul_exp_expand"))
   })
   log.attempt("product_perm_sum_mul_cexp_expand", () => {
-    sthm(@transcendence.product_perm_sum_mul_cexp_expand())
+    sthm(@transcendence.thm("product_perm_sum_mul_cexp_expand"))
   })
   log.attempt("product_perm_sum_mul_expformal_expand", () => {
-    sthm(@transcendence.product_perm_sum_mul_expformal_expand())
+    sthm(@transcendence.thm("product_perm_sum_mul_expformal_expand"))
   })
   log.attempt("product_perm_sum_mul_expformal_expand_v2", () => {
-    sthm(@transcendence.product_perm_sum_mul_expformal_expand_v2())
+    sthm(@transcendence.thm("product_perm_sum_mul_expformal_expand_v2"))
   })
   log.attempt("product_perm_sum_mul_expformal_expand_v3", () => {
-    sthm(@transcendence.product_perm_sum_mul_expformal_expand_v3())
+    sthm(@transcendence.thm("product_perm_sum_mul_expformal_expand_v3"))
   })
   log.attempt("zero_sum_QinC_exp_squarefree_roots_lemma_sym_powersums", () => {
     sthm(
-      @transcendence.zero_sum_qinc_exp_squarefree_roots_lemma_sym_powersums(),
+      @transcendence.thm("zero_sum_QinC_exp_squarefree_roots_lemma_sym_powersums"),
     )
   })
   log.attempt("zero_sum_QinC_exp_squarefree_roots_lemma_sym_coeff_poly", () => {
     sthm(
-      @transcendence.zero_sum_qinc_exp_squarefree_roots_lemma_sym_coeff_poly(),
+      @transcendence.thm("zero_sum_QinC_exp_squarefree_roots_lemma_sym_coeff_poly"),
     )
   })
   log.attempt("zero_sum_QinC_exp_squarefree_roots_lemma_sym_poly", () => {
-    sthm(@transcendence.zero_sum_qinc_exp_squarefree_roots_lemma_sym_poly())
+    sthm(@transcendence.thm("zero_sum_QinC_exp_squarefree_roots_lemma_sym_poly"))
   })
   log.attempt("zero_sum_QinC_exp_squarefree_roots_lemma_denouement", () => {
-    sthm(@transcendence.zero_sum_qinc_exp_squarefree_roots_lemma_denouement())
+    sthm(@transcendence.thm("zero_sum_QinC_exp_squarefree_roots_lemma_denouement"))
   })
   log.attempt("zero_sum_QinC_exp_squarefree_roots", () => {
-    sthm(@transcendence.zero_sum_qinc_exp_squarefree_roots())
+    sthm(@transcendence.thm("zero_sum_QinC_exp_squarefree_roots"))
   })
   log.attempt("zero_sum_QinC_exp_algebraic", () => {
-    sthm(@transcendence.zero_sum_qinc_exp_algebraic())
+    sthm(@transcendence.thm("zero_sum_QinC_exp_algebraic"))
   })
   log.attempt("ring_product_functions_sum_mul_exp_expand", () => {
-    sthm(@transcendence.ring_product_functions_sum_mul_exp_expand())
+    sthm(@transcendence.thm("ring_product_functions_sum_mul_exp_expand"))
   })
   log.attempt("product_functions_sum_mul_cexp_expand", () => {
-    sthm(@transcendence.product_functions_sum_mul_cexp_expand())
+    sthm(@transcendence.thm("product_functions_sum_mul_cexp_expand"))
   })
   log.attempt("product_functions_sum_mul_expformal_expand", () => {
-    sthm(@transcendence.product_functions_sum_mul_expformal_expand())
+    sthm(@transcendence.thm("product_functions_sum_mul_expformal_expand"))
   })
   log.attempt("zero_sum_nonzero_algebraic_exp_algebraic_lemma_sym", () => {
-    sthm(@transcendence.zero_sum_nonzero_algebraic_exp_algebraic_lemma_sym())
+    sthm(@transcendence.thm("zero_sum_nonzero_algebraic_exp_algebraic_lemma_sym"))
   })
   log.attempt("zero_sum_nonzero_algebraic_exp_algebraic", () => {
-    sthm(@transcendence.zero_sum_nonzero_algebraic_exp_algebraic())
+    sthm(@transcendence.thm("zero_sum_nonzero_algebraic_exp_algebraic"))
   })
-  log.attempt("e_is_irrational", () => sthm(@transcendence.e_is_irrational()))
+  log.attempt("e_is_irrational", () => sthm(@transcendence.thm("e_is_irrational")))
   log.attempt("e_is_transcendental", () => {
-    sthm(@transcendence.e_is_transcendental())
+    sthm(@transcendence.thm("e_is_transcendental"))
   })
   log.attempt("pi_is_transcendental", () => {
-    sthm(@transcendence.pi_is_transcendental())
+    sthm(@transcendence.thm("pi_is_transcendental"))
   })
   log.attempt("transcendental_if_exp_nonzero_algebraic", () => {
-    sthm(@transcendence.transcendental_if_exp_nonzero_algebraic())
+    sthm(@transcendence.thm("transcendental_if_exp_nonzero_algebraic"))
   })
   log.attempt("zero_sum_algebraic_exp_algebraic", () => {
-    sthm(@transcendence.zero_sum_algebraic_exp_algebraic())
+    sthm(@transcendence.thm("zero_sum_algebraic_exp_algebraic"))
   })
   // END generated theorem list
   let tm = @term_syntax.parse_term

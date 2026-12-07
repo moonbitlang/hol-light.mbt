@@ -6,49 +6,11 @@ import {
 }
 
 // Values
-pub fn binarysum() -> @hol_light_kernel.Thm
-
-pub fn binarysum_bitset() -> @hol_light_kernel.Thm
-
-pub fn binarysum_bound() -> @hol_light_kernel.Thm
-
-pub fn binarysum_bound_eq() -> @hol_light_kernel.Thm
-
-pub fn binarysum_bound_lemma() -> @hol_light_kernel.Thm
-
-pub fn binarysum_div() -> @hol_light_kernel.Thm
-
-pub fn binarysum_div_divisible() -> @hol_light_kernel.Thm
-
-pub fn bitset() -> @hol_light_kernel.Thm
-
-pub fn bitset_0() -> @hol_light_kernel.Thm
-
-pub fn bitset_binarysum() -> @hol_light_kernel.Thm
-
-pub fn bitset_bound() -> @hol_light_kernel.Thm
-
-pub fn bitset_bound_eq() -> @hol_light_kernel.Thm
-
-pub fn bitset_bound_lemma() -> @hol_light_kernel.Thm
-
-pub fn bitset_bound_weak() -> @hol_light_kernel.Thm
-
-pub fn bitset_eq() -> @hol_light_kernel.Thm
-
-pub fn bitset_eq_empty() -> @hol_light_kernel.Thm
-
-pub fn bitset_step() -> @hol_light_kernel.Thm
-
-pub fn bounded_finite() -> @hol_light_kernel.Thm
-
-pub fn even_nsum() -> @hol_light_kernel.Thm
-
-pub fn finite_bitset() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
 pub fn skip_load() -> Unit
+
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

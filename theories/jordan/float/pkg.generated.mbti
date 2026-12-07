@@ -9,10 +9,6 @@ import {
 }
 
 // Values
-pub fn abs_num() -> @hol_light_kernel.Thm
-
-pub fn abs_to_interval() -> @hol_light_kernel.Thm
-
 pub fn add_real_constant(@hol_light_kernel.Thm) -> Unit raise
 
 pub fn add_test((String, Bool)) -> Unit raise
@@ -39,129 +35,17 @@ pub fn factor_c(Int64) -> (@num.Num) -> (@num.Num, @num.Num) raise
 
 pub fn[TA] falsify_ex((TA) -> Bool raise, TA) -> Bool
 
-pub fn float() -> @hol_light_kernel.Thm
-
-pub fn float_abs() -> @hol_light_kernel.Thm
-
-pub fn float_add() -> @hol_light_kernel.Thm
-
-pub fn float_add_eq() -> @hol_light_kernel.Thm
-
-pub fn float_add_nn() -> @hol_light_kernel.Thm
-
-pub fn float_add_nnv2() -> @hol_light_kernel.Thm
-
-pub fn float_add_np() -> @hol_light_kernel.Thm
-
-pub fn float_add_pn() -> @hol_light_kernel.Thm
-
-pub fn float_add_pp() -> @hol_light_kernel.Thm
-
-pub fn float_add_ppv2() -> @hol_light_kernel.Thm
-
 pub fn float_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn float_eq() -> @hol_light_kernel.Thm
-
 pub fn float_ineq_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn float_le() -> @hol_light_kernel.Thm
-
-pub fn float_lt() -> @hol_light_kernel.Thm
-
-pub fn float_mul() -> @hol_light_kernel.Thm
-
-pub fn float_neg() -> @hol_light_kernel.Thm
-
-pub fn float_nn() -> @hol_light_kernel.Thm
-
-pub fn float_pos() -> @hol_light_kernel.Thm
-
-pub fn float_pow() -> @hol_light_kernel.Thm
-
-pub fn float_sub() -> @hol_light_kernel.Thm
-
-pub fn float_zero() -> @hol_light_kernel.Thm
 
 pub fn get_real_constant(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
 pub fn heron_sqrt(Int64, @num.Num, @num.Num, @num.Num) -> @num.Num raise
 
-pub fn int_abs_neg_num() -> @hol_light_kernel.Thm
-
-pub fn int_abs_num() -> @hol_light_kernel.Thm
-
-pub fn int_add_neg() -> @hol_light_kernel.Thm
-
-pub fn int_add_neg_num() -> @hol_light_kernel.Thm
-
-pub fn int_add_negv2() -> @hol_light_kernel.Thm
-
-pub fn int_nn() -> @hol_light_kernel.Thm
-
-pub fn int_nn_neg() -> @hol_light_kernel.Thm
-
-pub fn int_pos_neg() -> @hol_light_kernel.Thm
-
-pub fn int_pos_p() -> @hol_light_kernel.Thm
-
-pub fn int_pow_even_neg1() -> @hol_light_kernel.Thm
-
-pub fn int_pow_mul() -> @hol_light_kernel.Thm
-
-pub fn int_pow_neg1() -> @hol_light_kernel.Thm
-
-pub fn int_pow_odd_neg1() -> @hol_light_kernel.Thm
-
-pub fn int_pow_pow() -> @hol_light_kernel.Thm
-
-pub fn int_rep3() -> @hol_light_kernel.Thm
-
-pub fn int_sub() -> @hol_light_kernel.Thm
-
 pub fn int_sub_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn int_zero() -> @hol_light_kernel.Thm
-
-pub fn int_zero_neg() -> @hol_light_kernel.Thm
-
-pub fn interval() -> @hol_light_kernel.Thm
-
-pub fn interval_0() -> @hol_light_kernel.Thm
-
-pub fn interval_abs_max() -> @hol_light_kernel.Thm
-
-pub fn interval_abs_min() -> @hol_light_kernel.Thm
-
-pub fn interval_absv() -> @hol_light_kernel.Thm
-
-pub fn interval_add() -> @hol_light_kernel.Thm
-
-pub fn interval_center() -> @hol_light_kernel.Thm
-
 pub fn interval_clean_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn interval_div() -> @hol_light_kernel.Thm
-
-pub fn interval_eps_0() -> @hol_light_kernel.Thm
-
-pub fn interval_eps_pos() -> @hol_light_kernel.Thm
-
-pub fn interval_max() -> @hol_light_kernel.Thm
-
-pub fn interval_min() -> @hol_light_kernel.Thm
-
-pub fn interval_minmax() -> @hol_light_kernel.Thm
-
-pub fn interval_mk() -> @hol_light_kernel.Thm
-
-pub fn interval_mul() -> @hol_light_kernel.Thm
-
-pub fn interval_neg() -> @hol_light_kernel.Thm
-
-pub fn interval_neg2() -> @hol_light_kernel.Thm
-
-pub fn interval_num() -> @hol_light_kernel.Thm
 
 pub fn interval_of_decimal(Int64, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
@@ -171,17 +55,7 @@ pub fn interval_of_num(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
 pub fn interval_of_term(Int64, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn interval_of_twopow() -> @hol_light_kernel.Thm
-
-pub fn interval_ssqrt() -> @hol_light_kernel.Thm
-
-pub fn interval_sub() -> @hol_light_kernel.Thm
-
-pub fn interval_to_less() -> @hol_light_kernel.Thm
-
 pub fn interval_to_less_conv(@hol_light_kernel.Thm, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
-
-pub fn interval_width() -> @hol_light_kernel.Thm
 
 pub fn is_bits_format(@hol_light_kernel.Term) -> Bool raise
 
@@ -209,12 +83,6 @@ pub fn iwrite_real_le_lhs(@hol_light_kernel.Thm, @hol_light_kernel.Thm) -> @hol_
 
 pub fn iwrite_real_le_rhs(@hol_light_kernel.Thm, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
-pub fn lemma1() -> @hol_light_kernel.Thm
-
-pub fn lemma2() -> @hol_light_kernel.Thm
-
-pub fn lemma3() -> @hol_light_kernel.Thm
-
 pub fn let_tac((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
 
 pub fn load() -> Unit
@@ -233,49 +101,7 @@ pub fn mk_pos_decimal(@num.Num) -> @hol_light_kernel.Term raise
 
 pub fn num_exponent(@num.Num) -> @num.Num
 
-pub fn rat_lemma1_sub() -> @hol_light_kernel.Thm
-
-pub fn real_add_le_subst_lhs() -> @hol_light_kernel.Thm
-
-pub fn real_add_le_subst_rhs() -> @hol_light_kernel.Thm
-
-pub fn real_eq_inv() -> @hol_light_kernel.Thm
-
-pub fn real_eq_rcancel_imp_p() -> @hol_light_kernel.Thm
-
 pub fn real_ineq(Int64, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn real_inv2() -> @hol_light_kernel.Thm
-
-pub fn real_le_abs_mul() -> @hol_light_kernel.Thm
-
-pub fn real_mk_nn_ssqrt() -> @hol_light_kernel.Thm
-
-pub fn real_mk_pos_abs__p() -> @hol_light_kernel.Thm
-
-pub fn real_pow_pow() -> @hol_light_kernel.Thm
-
-pub fn real_prop_le_labs() -> @hol_light_kernel.Thm
-
-pub fn real_prop_le_rabs() -> @hol_light_kernel.Thm
-
-pub fn real_rinv_2() -> @hol_light_kernel.Thm
-
-pub fn real_ssqrt_char() -> @hol_light_kernel.Thm
-
-pub fn real_ssqrt_eq_0() -> @hol_light_kernel.Thm
-
-pub fn real_ssqrt_mono() -> @hol_light_kernel.Thm
-
-pub fn real_ssqrt_neg() -> @hol_light_kernel.Thm
-
-pub fn real_ssqrt_nn() -> @hol_light_kernel.Thm
-
-pub fn real_ssqrt_square() -> @hol_light_kernel.Thm
-
-pub fn real_ssqrt_square_p() -> @hol_light_kernel.Thm
-
-pub fn real_sv_ssqrt_0() -> @hol_light_kernel.Thm
 
 pub fn remove_real_constant(@hol_light_kernel.Term) -> Unit
 
@@ -293,8 +119,6 @@ pub fn round_rat(Int64, @num.Num) -> @num.Num raise
 
 pub fn split_ratio(@num.Num) -> (@num.Num, @num.Num) raise
 
-pub fn ssqrt() -> @hol_light_kernel.Thm
-
 pub fn subst_term(@list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @hol_light_kernel.Term) -> @hol_light_kernel.Term raise
 
 pub fn t1() -> @hol_light_kernel.Term
@@ -303,31 +127,7 @@ pub fn test_(Unit) -> Unit raise
 
 pub fn test__v1(Unit) -> Unit raise
 
-pub fn twopow() -> @hol_light_kernel.Thm
-
-pub fn twopow_0() -> @hol_light_kernel.Thm
-
-pub fn twopow_abs() -> @hol_light_kernel.Thm
-
-pub fn twopow_add_1() -> @hol_light_kernel.Thm
-
-pub fn twopow_add_int() -> @hol_light_kernel.Thm
-
-pub fn twopow_add_num() -> @hol_light_kernel.Thm
-
-pub fn twopow_inv() -> @hol_light_kernel.Thm
-
-pub fn twopow_mk_pos() -> @hol_light_kernel.Thm
-
-pub fn twopow_neg() -> @hol_light_kernel.Thm
-
-pub fn twopow_nz() -> @hol_light_kernel.Thm
-
-pub fn twopow_pos() -> @hol_light_kernel.Thm
-
-pub fn twopow_pow() -> @hol_light_kernel.Thm
-
-pub fn twopow_sub_num() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

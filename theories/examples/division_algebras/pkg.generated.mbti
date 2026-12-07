@@ -6,21 +6,9 @@ import {
 }
 
 // Values
-pub fn alternative_division_algebra_has_identity() -> @hol_light_kernel.Thm
-
-pub fn alternative_division_algebra_is_quadratic() -> @hol_light_kernel.Thm
-
-pub fn associative_division_algebra() -> @hol_light_kernel.Thm
-
-pub fn associative_division_algebra_has_identity() -> @hol_light_kernel.Thm
-
-pub fn commutative_division_algebra() -> @hol_light_kernel.Thm
-
-pub fn commutative_division_algebra_gen() -> @hol_light_kernel.Thm
-
-pub fn division_algebra() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
+
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

@@ -25,25 +25,25 @@ test "Logic/trs matches Logic/trs.ml" {
   log.show_theory_trace("Logic/trs")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("TRS_RULES", () => sthm(@trs.trs_rules()))
-  log.attempt("TRS_INDUCT", () => sthm(@trs.trs_induct()))
-  log.attempt("TRS_CASES", () => sthm(@trs.trs_cases()))
-  log.attempt("CONVERGENT_MODIFY", () => sthm(@trs.convergent_modify()))
+  log.attempt("TRS_RULES", () => sthm(@trs.thm("TRS_RULES")))
+  log.attempt("TRS_INDUCT", () => sthm(@trs.thm("TRS_INDUCT")))
+  log.attempt("TRS_CASES", () => sthm(@trs.thm("TRS_CASES")))
+  log.attempt("CONVERGENT_MODIFY", () => sthm(@trs.thm("CONVERGENT_MODIFY")))
   log.attempt("EQUIVALENT_JOINABLE_MODIFY", () => {
-    sthm(@trs.equivalent_joinable_modify())
+    sthm(@trs.thm("EQUIVALENT_JOINABLE_MODIFY"))
   })
   log.attempt("EQUIVALENT_RSTC_MODIFY", () => {
-    sthm(@trs.equivalent_rstc_modify())
+    sthm(@trs.thm("EQUIVALENT_RSTC_MODIFY"))
   })
-  log.attempt("EQUIVALENT_MODIFY", () => sthm(@trs.equivalent_modify()))
+  log.attempt("EQUIVALENT_MODIFY", () => sthm(@trs.thm("EQUIVALENT_MODIFY")))
   log.attempt("EQUIVALENT_MODIFY_RIGHT", () => {
-    sthm(@trs.equivalent_modify_right())
+    sthm(@trs.thm("EQUIVALENT_MODIFY_RIGHT"))
   })
   log.attempt("CONVERGENT_DELETE_LEFT", () => {
-    sthm(@trs.convergent_delete_left())
+    sthm(@trs.thm("CONVERGENT_DELETE_LEFT"))
   })
   log.attempt("CONVERGENT_MODIFY_LEMMA", () => {
-    sthm(@trs.convergent_modify_lemma())
+    sthm(@trs.thm("CONVERGENT_MODIFY_LEMMA"))
   })
   // END generated theorem list
   let _ = @term_syntax.parse_term

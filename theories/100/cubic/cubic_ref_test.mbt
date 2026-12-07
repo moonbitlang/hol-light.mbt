@@ -23,11 +23,11 @@ test "100/cubic matches 100/cubic.ml" {
   log.show_theory_trace("100/cubic")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("ccbrt", () => sthm(@cubic.ccbrt()))
-  log.attempt("CCBRT", () => sthm(@cubic.ccbrt_v1()))
-  log.attempt("CUBIC_REDUCTION", () => sthm(@cubic.cubic_reduction()))
-  log.attempt("CUBIC_BASIC", () => sthm(@cubic.cubic_basic()))
-  log.attempt("CUBIC", () => sthm(@cubic.cubic()))
+  log.attempt("ccbrt", () => sthm(@cubic.thm("ccbrt")))
+  log.attempt("CCBRT", () => sthm(@cubic.thm("CCBRT")))
+  log.attempt("CUBIC_REDUCTION", () => sthm(@cubic.thm("CUBIC_REDUCTION")))
+  log.attempt("CUBIC_BASIC", () => sthm(@cubic.thm("CUBIC_BASIC")))
+  log.attempt("CUBIC", () => sthm(@cubic.thm("CUBIC")))
   // END generated theorem list
   let tm = @term_syntax.parse_term
   log.attempt("types", () => {

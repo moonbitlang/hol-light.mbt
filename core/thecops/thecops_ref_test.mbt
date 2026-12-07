@@ -23,7 +23,7 @@ test "thecops matches thecops.ml" {
   }
   let none : @list.List[@kernel.Thm] = @list.List([])
   let trans = "(∀ x : A, ∀ y : A, (R : (A, A) -> Bool)(x, y) → R(y, x)) && (∀ x : A, ∀ y : A, ∀ z : A, R(x, y) && R(y, z) → R(x, z)) && (∀ x : A, ∃ y : A, R(x, y)) → (∀ x : A, R(x, x))"
-  let sym = @list.singleton(@theorems.conj_sym())
+  let sym = @list.singleton(@theorems.thm("CONJ_SYM"))
   pv(
     "lean_refl",
     "∀ x : A, (P : (A) -> Bool)(x) → P(x)",

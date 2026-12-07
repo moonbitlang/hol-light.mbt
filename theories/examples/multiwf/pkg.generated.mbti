@@ -6,89 +6,9 @@ import {
 }
 
 // Values
-pub fn empty_is_finite() -> @hol_light_kernel.Thm
-
-pub fn lemma_2_0() -> @hol_light_kernel.Thm
-
-pub fn lemma_2_1() -> @hol_light_kernel.Thm
-
-pub fn lemma_2_2() -> @hol_light_kernel.Thm
-
-pub fn lemma_2_3() -> @hol_light_kernel.Thm
-
-pub fn lemma_2_4() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
-pub fn mdiff() -> @hol_light_kernel.Thm
-
-pub fn mdiff_v1() -> @hol_light_kernel.Thm
-
-pub fn mempty() -> @hol_light_kernel.Thm
-
-pub fn mempty_v1() -> @hol_light_kernel.Thm
-
-pub fn mextension() -> @hol_light_kernel.Thm
-
-pub fn mmember() -> @hol_light_kernel.Thm
-
-pub fn mmember_mdiff() -> @hol_light_kernel.Thm
-
-pub fn mmember_msing() -> @hol_light_kernel.Thm
-
-pub fn mmember_munion() -> @hol_light_kernel.Thm
-
-pub fn morder() -> @hol_light_kernel.Thm
-
-pub fn morder_wf() -> @hol_light_kernel.Thm
-
-pub fn msing() -> @hol_light_kernel.Thm
-
-pub fn msing_v1() -> @hol_light_kernel.Thm
-
-pub fn multiplicity_multiset() -> @hol_light_kernel.Thm
-
-pub fn multiset_induct() -> @hol_light_kernel.Thm
-
-pub fn multiset_induct_lemma1() -> @hol_light_kernel.Thm
-
-pub fn multiset_induct_lemma2() -> @hol_light_kernel.Thm
-
-pub fn multiset_tybij() -> @hol_light_kernel.Thm
-
-pub fn multiset_tybij_th() -> @hol_light_kernel.Thm
-
-pub fn munion() -> @hol_light_kernel.Thm
-
-pub fn munion_11() -> @hol_light_kernel.Thm
-
-pub fn munion_ac() -> @hol_light_kernel.Thm
-
-pub fn munion_assoc() -> @hol_light_kernel.Thm
-
-pub fn munion_empty() -> @hol_light_kernel.Thm
-
-pub fn munion_inunion() -> @hol_light_kernel.Thm
-
-pub fn munion_mempty() -> @hol_light_kernel.Thm
-
-pub fn munion_v1() -> @hol_light_kernel.Thm
-
-pub fn sing_is_finite() -> @hol_light_kernel.Thm
-
-pub fn union_nonzero() -> @hol_light_kernel.Thm
-
-pub fn wfp_cases() -> @hol_light_kernel.Thm
-
-pub fn wfp_dchain() -> @hol_light_kernel.Thm
-
-pub fn wfp_induct() -> @hol_light_kernel.Thm
-
-pub fn wfp_part_induct() -> @hol_light_kernel.Thm
-
-pub fn wfp_rules() -> @hol_light_kernel.Thm
-
-pub fn wfp_wf() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

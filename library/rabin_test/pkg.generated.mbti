@@ -6,41 +6,9 @@ import {
 }
 
 // Values
-pub fn field_nonzero_product_permute() -> @hol_light_kernel.Thm
-
-pub fn field_roots_bound() -> @hol_light_kernel.Thm
-
-pub fn finite_field_card_char_power() -> @hol_light_kernel.Thm
-
-pub fn finite_field_element_pow() -> @hol_light_kernel.Thm
-
-pub fn finite_field_pow_iterate() -> @hol_light_kernel.Thm
-
-pub fn irreducible_divides_degree() -> @hol_light_kernel.Thm
-
-pub fn irreducible_divides_degree_bound() -> @hol_light_kernel.Thm
-
-pub fn irreducible_divides_xq_minus_x() -> @hol_light_kernel.Thm
-
-pub fn irreducible_divides_xq_minus_x_gen() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
-pub fn poly_nonunit_degree_ge_1() -> @hol_light_kernel.Thm
-
-pub fn quotient_poly_ring_finite_card() -> @hol_light_kernel.Thm
-
-pub fn rabin_irreducibility_necessary() -> @hol_light_kernel.Thm
-
-pub fn rabin_irreducibility_sufficient() -> @hol_light_kernel.Thm
-
-pub fn rabin_irreducibility_test() -> @hol_light_kernel.Thm
-
-pub fn ring_divides_pow_iterate() -> @hol_light_kernel.Thm
-
-pub fn ring_divides_reduce() -> @hol_light_kernel.Thm
-
-pub fn ring_endomorphism_frobenius_iterate() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 
