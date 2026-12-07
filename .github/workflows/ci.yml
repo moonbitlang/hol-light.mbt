@@ -53,3 +53,39 @@ jobs:
           python3 tools/test_hol_notation.py
           python3 tools/test_runner_test.py
           python3 tools/test.py core --build-jobs 4 -j 4
+
+  theory-cache:
+    name: theory cache (.holthm, wasm-gc & native)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout this repo
+        uses: actions/checkout@v7
+
+      - name: Install MoonBit
+        run: |
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash -s -- latest
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+
+      - name: Restore _build/hol_cache
+        id: hol-cache
+        uses: actions/cache@v4
+        with:
+          path: _build/hol_cache
+          key: holthm-v2-${{ hashFiles('kernel/**', 'core/theory/artifact.mbt', 'core/theory/store.mbt', 'library/prime/prime.mbt', 'library/grouptheory/grouptheory.mbt', 'library/ringtheory/ringtheory.mbt') }}
+
+      - name: Build missing .holthm artifacts into _build/hol_cache
+        run: |
+          python3 tools/gen_artifact.py --build library/prime library/grouptheory library/ringtheory
+          ls -lh _build/hol_cache/
+
+      - name: Verify fast_load on native (direct _build/hol_cache/*.holthm read)
+        run: |
+          moon test --target native library/prime/artifact_wbtest.mbt -j 4
+          moon test --target native library/grouptheory/artifact_wbtest.mbt -j 4
+          moon test --target native library/ringtheory/artifact_wbtest.mbt -j 4
+
+      - name: Verify fast_load on wasm-gc (gitignored build-time embed from _build/hol_cache)
+        run: |
+          python3 tools/gen_artifact.py --embed
+          python3 tools/test.py library/prime/artifact_wbtest.mbt library/grouptheory/artifact_wbtest.mbt library/ringtheory/artifact_wbtest.mbt --target wasm-gc --build-jobs 4 -j 3

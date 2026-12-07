@@ -3,3 +3,11 @@ import {
   "moonbitlang/hol_light/pp",
   "moonbitlang/hol_light_kernel" @kernel,
 }
+
+options(
+  "native-stub": [ "store_stub.c" ],
+  targets: {
+    "store_native.mbt": [ "native", "llvm" ],
+    "store_other.mbt": [ "wasm", "wasm-gc", "js" ],
+  },
+)

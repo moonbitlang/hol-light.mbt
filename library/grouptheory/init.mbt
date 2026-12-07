@@ -16,6 +16,18 @@ pub fn load() -> Unit {
   if skipped.val {
     return
   }
+  if @theory.fast_load.val {
+    let hit = thm_store.try_fast_load(load_hooks) catch {
+      e =>
+        abort(
+          "HOL Light: fast-loading Library/grouptheory failed: " + e.to_string(),
+        )
+    }
+    if hit {
+      return
+    }
+  }
+  thm_store.mark_proof_start()
   @theory.begin_theory("Library/grouptheory")
   load_steps() catch {
     e =>
@@ -35,4 +47,11 @@ let skipped : Ref[Bool] = Ref::{ val: false, }
 /// CHAIN_SKIP).
 pub fn skip_load() -> Unit {
   skipped.val = true
+}
+
+///|
+fn load_hooks() -> Unit raise {
+  step_121()
+  step_122()
+  step_127()
 }
