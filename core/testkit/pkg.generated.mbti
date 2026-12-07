@@ -10,6 +10,8 @@ pub fn check_axioms() -> Unit raise
 
 pub fn normalize_counters(String) -> String
 
+pub fn normalize_genvars(String) -> String
+
 pub fn normalize_times(String) -> String
 
 pub fn ocaml_escaped(String) -> String
@@ -34,6 +36,7 @@ pub fn Log::attempt(Self, String, () -> String raise) -> Unit
 pub fn Log::capture_reports(Self) -> Unit
 pub fn Log::capture_stdout(Self) -> Unit
 pub fn Log::contents(Self) -> String
+pub fn Log::contents_theory(Self) -> String
 pub fn Log::new() -> Self
 pub fn Log::out(Self, String) -> Unit
 pub fn Log::probe_counters(Self) -> Unit

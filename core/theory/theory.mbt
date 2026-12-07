@@ -20,14 +20,24 @@ let theory_traces : Map[String, Array[String]] = Map([])
 let loading_theories : Array[(String, Int32)] = []
 
 ///|
-/// Called by a theory's `load` before its steps: the quotations it parses
-/// are recorded under `name` (see `theory_trace`), and under the theories
-/// it is loaded inside of, as upstream's trace of such a file has them.
+fn should_trace_theory(name : String) -> Bool {
+  !name.contains("/") || name == "Examples/holby"
+}
+
+///|
+/// Called by a theory's `load` before its steps: for core theories, the
+/// quotations parsed and stdout lines printed are recorded for `core/*_ref_test`.
+/// Non-core theories skip accumulating traces (e.g. `fifteen_theorem` parses
+/// 2.4M quotations, which would exhaust V8's heap if retained).
 pub fn begin_theory(name : String) -> Unit {
-  theory_traces[name] = []
-  // Theories load in `fn init`, where wasm cannot write to stdout yet.
-  @pp.defer_stdout.val = true
-  loading_theories.push((name, @pp.stdout_backlog_length()))
+  if should_trace_theory(name) {
+    theory_traces[name] = []
+    // Theories load in `fn init`, where wasm cannot write to stdout yet.
+    @pp.defer_stdout.val = true
+    loading_theories.push((name, @pp.stdout_backlog_length()))
+  } else {
+    loading_theories.push((name, -1))
+  }
 }
 
 ///|
@@ -45,10 +55,12 @@ pub fn end_theory() -> Unit {
   @pp.std_formatter.print_flush()
   match loading_theories.pop() {
     Some((name, start)) =>
-      theory_outputs[name] = @pp.stdout_backlog_since(start)
+      if start >= 0 {
+        theory_outputs[name] = @pp.stdout_backlog_since(start)
+      }
     None => ()
   }
-  if loading_theories.is_empty() {
+  if !loading_theories.iter().any(th => th.1 >= 0) {
     @pp.defer_stdout.val = false
   }
 }

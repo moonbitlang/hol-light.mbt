@@ -351,6 +351,145 @@ let approved_axioms : Array[String] = [
 ]
 
 ///|
+/// Check whether `s` at `[pos, end)` is a 5+ digit decimal number.
+fn is_genvar_digits(cs : Array[Char], pos : Int, end : Int) -> Bool {
+  if end - pos < 5 {
+    return false
+  }
+  for i in pos..<end {
+    if !(cs[i] is ('0'..<='9')) {
+      return false
+    }
+  }
+  true
+}
+
+///|
+fn is_ident_char(c : Char) -> Bool {
+  c is ('a'..='z') || c is ('A'..='Z') || c is ('0'..='9') || c == '_'
+}
+
+///|
+/// Normalize non-semantic genvar numbers (`_<5+ digits>` standalone tokens,
+/// plus `<ty>_<5+ digits>` and `_mk_`/`_dest_<ty>_<5+ digits>` on `types =`
+/// and `constants =` lines) by order of first appearance.
+pub fn normalize_genvars(s : String) -> String {
+  let out = StringBuilder(capacity=s.length())
+  let seen : Map[String, Int] = Map([])
+  let mut next_id = 1
+  fn id_for(num_str : String) -> String {
+    match seen.get(num_str) {
+      Some(n) => n.to_string()
+      None => {
+        let n = next_id
+        next_id += 1
+        seen[num_str] = n
+        n.to_string()
+      }
+    }
+  }
+
+  let lines = s.split("\n").map(l => l.to_owned()).to_array()
+  for li, line in lines {
+    if li > 0 {
+      out.write_char('\n')
+    }
+    let is_ty_or_const = line.has_prefix("types = ") ||
+      line.has_prefix("constants = ")
+    if is_ty_or_const {
+      let sep = if line.has_prefix("types = ") {
+        "types = "
+      } else {
+        "constants = "
+      }
+      out.write_string(sep)
+      let rest = line[sep.length():line.length()].to_owned()
+      let toks = rest.split(" ").map(t => t.to_owned()).to_array()
+      for ti, tok in toks {
+        if ti > 0 {
+          out.write_char(' ')
+        }
+        let cs = tok.to_array()
+        // Case 1: standalone `_<5+ digits>`
+        if cs.length() >= 6 &&
+          cs[0] == '_' &&
+          is_genvar_digits(cs, 1, cs.length()) {
+          let num_s = String::from_array(cs[1:cs.length()])
+          out.write_string("_g" + id_for(num_s))
+          continue
+        }
+        // Case 2: `<ty>_<5+ digits>/<arity>` on `types =`
+        if sep == "types = " {
+          let mut slash = -1
+          for i in 0..<cs.length() {
+            if cs[i] == '/' {
+              slash = i
+              break
+            }
+          }
+          if slash > 6 {
+            let mut us = slash - 1
+            while us > 0 && cs[us] is ('0'..='9') {
+              us -= 1
+            }
+            if cs[us] == '_' && is_genvar_digits(cs, us + 1, slash) {
+              let num_s = String::from_array(cs[us + 1:slash])
+              out.write_string(String::from_array(cs[0:us]))
+              out.write_string("_g" + id_for(num_s))
+              out.write_string(String::from_array(cs[slash:cs.length()]))
+              continue
+            }
+          }
+        }
+        // Case 3: `_mk_<ty>_<5+ digits>` or `_dest_<ty>_<5+ digits>` on `constants =`
+        if sep == "constants = " &&
+          (tok.has_prefix("_mk_") || tok.has_prefix("_dest_")) {
+          let mut us = cs.length() - 1
+          while us > 0 && cs[us] is ('0'..='9') {
+            us -= 1
+          }
+          if cs[us] == '_' && is_genvar_digits(cs, us + 1, cs.length()) {
+            let num_s = String::from_array(cs[us + 1:cs.length()])
+            out.write_string(String::from_array(cs[0:us]))
+            out.write_string("_g" + id_for(num_s))
+            continue
+          }
+        }
+        out.write_string(tok)
+      }
+      continue
+    }
+    // On theorem / other lines: normalize standalone `_<5+ digits>` (not preceded by ident char)
+    let cs = line.to_array()
+    let mut i = 0
+    while i < cs.length() {
+      if cs[i] == '_' && (i == 0 || !is_ident_char(cs[i - 1])) {
+        let mut j = i + 1
+        while j < cs.length() && cs[j] is ('0'..='9') {
+          j += 1
+        }
+        if j - (i + 1) >= 5 && (j == cs.length() || !is_ident_char(cs[j])) {
+          let num_s = String::from_array(cs[i + 1:j])
+          out.write_string("_g" + id_for(num_s))
+          i = j
+          continue
+        }
+      }
+      out.write_char(cs[i])
+      i += 1
+    }
+  }
+  out.to_string()
+}
+
+///|
+/// Normalized log output for theory verification tests (normalizes invented
+/// type variables, pattern variables, and genvar-numbered internal names).
+pub fn Log::contents_theory(self : Log) -> String {
+  normalize_genvars(self.contents())
+}
+
+///|
 /// Fail unless every axiom asserted so far (`@kernel.axioms()`) is one of
 /// upstream's three, each at most once. `new_axiom` is unrestricted, as
 /// upstream (`mk_thm` and `CHEAT_TAC` go through it), so this is the audit:
