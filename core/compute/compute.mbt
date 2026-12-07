@@ -4,6 +4,18 @@
 let thm_store : @theory.Store = @theory.store("compute")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
+/// Look up a proved theorem list in this theory by name.
+pub fn thm_list(name : String) -> @list.List[@kernel.Thm] {
+  thm_store.get_list(name)
+}
+
+///|
 /// `with_flag`
 fn[TA, TB, TC] with_flag(
   x1 : (Ref[TB], TB),
@@ -314,7 +326,7 @@ fn funify(x32 : @kernel.Thm) -> @kernel.Thm raise {
       @equal.rator_conv(
         @equal.rand_conv(
           @equal.changed_conv(
-            @simp.pure_rewrite_conv(@list.List([@class.eta_ax()])),
+            @simp.pure_rewrite_conv(@list.List([@class.thm("ETA_AX")])),
           ),
         ),
       ),
@@ -905,7 +917,7 @@ fn add_extern(
 fn new_rws(x90 : Unit) -> Compset raise {
   let _ = x90
   let rws = empty_rws(())
-  add_thms(@list.List([@theorems.refl_clause()]), rws)
+  add_thms(@list.List([@theorems.thm("REFL_CLAUSE")]), rws)
   rws
 }
 
@@ -1972,29 +1984,23 @@ fn step_12() -> Unit raise {
   let t191 = @lib.map(
     lazyfy_thm,
     @list.List([
-      @class.cond_clauses(),
-      @class.cond_id(),
-      @class.not_clauses(),
-      @theorems.and_clauses(),
-      @theorems.or_clauses(),
-      @theorems.imp_clauses(),
-      @theorems.eq_clauses(),
+      @class.thm("COND_CLAUSES"),
+      @class.thm("COND_ID"),
+      @class.thm("NOT_CLAUSES"),
+      @theorems.thm("AND_CLAUSES"),
+      @theorems.thm("OR_CLAUSES"),
+      @theorems.thm("IMP_CLAUSES"),
+      @theorems.thm("EQ_CLAUSES"),
     ]),
   )
-  thm_store.set_list("bool_redns", t191.prepend(strictify_thm(@pair.let_def())))
-}
-
-///|
-/// `bool_redns`
-fn bool_redns() -> @list.List[@kernel.Thm] {
-  thm_store.get_list("bool_redns")
+  thm_store.set_list("bool_redns", t191.prepend(strictify_thm(@pair.thm("LET_DEF"))))
 }
 
 ///|
 /// `bool_compset`
 pub fn bool_compset(x192 : Unit) -> Compset raise {
   let _ = x192
-  let base = from_list(bool_redns())
+  let base = from_list(thm_store.get_list("bool_redns"))
   match set_skip(base, @term_syntax.parse_term("(COND : (Bool, A, A) -> A)"), None) {
     _ => base
   }
@@ -2008,9 +2014,9 @@ pub fn basic_compset(x193 : Unit) -> Compset raise {
   let lhs_lambda_rules = @lib.map(
     @bool.spec_all,
     @list.List([
-      @class.select_refl(),
-      @theorems.forall_simp(),
-      @theorems.exists_simp(),
+      @class.thm("SELECT_REFL"),
+      @theorems.thm("FORALL_SIMP"),
+      @theorems.thm("EXISTS_SIMP"),
     ]),
   )
   let basic_rws = @lib.list_filter(

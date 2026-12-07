@@ -4,6 +4,12 @@
 let thm_store : @theory.Store = @theory.store("RichterHilbertAxiomGeometry/Topology")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// RichterHilbertAxiomGeometry/Topology.ml:23
 fn step_1() -> Unit raise {
   @readable.parseasinfix("∉", (11L, "right"))
@@ -16,24 +22,12 @@ fn step_2() -> Unit raise {
 }
 
 ///|
-/// `NOTIN`
-pub fn notin() -> @kernel.Thm {
-  thm_store.get("NOTIN")
-}
-
-///|
 /// DIFF_UNION
 fn step_3() -> Unit raise {
   thm_store.set("DIFF_UNION", @readable.prove(
     "∀ u : (_) -> Bool, ∀ s : (_) -> Bool, ∀ t : (_) -> Bool, DIFF(u, UNION(s, t)) == INTER(DIFF(u, s), DIFF(u, t))",
     @readable.by(@readable.set, []),
   ))
-}
-
-///|
-/// `DIFF_UNION`
-pub fn diff_union() -> @kernel.Thm {
-  thm_store.get("DIFF_UNION")
 }
 
 ///|
@@ -46,24 +40,12 @@ fn step_5() -> Unit raise {
 }
 
 ///|
-/// `DIFF_INTER`
-pub fn diff_inter() -> @kernel.Thm {
-  thm_store.get("DIFF_INTER")
-}
-
-///|
 /// DIFF_REFL
 fn step_6() -> Unit raise {
   thm_store.set("DIFF_REFL", @readable.prove(
     "∀ u : (_) -> Bool, ∀ t : (_) -> Bool, SUBSET(t, u) → DIFF(u, DIFF(u, t)) == t",
     @readable.by(@readable.set, []),
   ))
-}
-
-///|
-/// `DIFF_REFL`
-pub fn diff_refl() -> @kernel.Thm {
-  thm_store.get("DIFF_REFL")
 }
 
 ///|
@@ -76,24 +58,12 @@ fn step_7() -> Unit raise {
 }
 
 ///|
-/// `DIFF_SUBSET`
-pub fn diff_subset() -> @kernel.Thm {
-  thm_store.get("DIFF_SUBSET")
-}
-
-///|
 /// DOUBLE_DIFF_UNION
 fn step_8() -> Unit raise {
   thm_store.set("DOUBLE_DIFF_UNION", @readable.prove(
     "∀ A : (_) -> Bool, ∀ s : (_) -> Bool, ∀ t : (_) -> Bool, DIFF(DIFF(A, s), t) == DIFF(A, UNION(s, t))",
     @readable.by(@readable.set, []),
   ))
-}
-
-///|
-/// `DOUBLE_DIFF_UNION`
-pub fn double_diff_union() -> @kernel.Thm {
-  thm_store.get("DOUBLE_DIFF_UNION")
 }
 
 ///|
@@ -106,24 +76,12 @@ fn step_9() -> Unit raise {
 }
 
 ///|
-/// `SUBSET_COMPLEMENT`
-pub fn subset_complement() -> @kernel.Thm {
-  thm_store.get("SUBSET_COMPLEMENT")
-}
-
-///|
 /// COMPLEMENT_DISJOINT
 fn step_10() -> Unit raise {
   thm_store.set("COMPLEMENT_DISJOINT", @readable.prove(
     "∀ A : (_) -> Bool, ∀ s : (_) -> Bool, ∀ t : (_) -> Bool, SUBSET(s, A) → SUBSET(s, t) == (INTER(s, DIFF(A, t)) == {})",
     @readable.by(@readable.set, []),
   ))
-}
-
-///|
-/// `COMPLEMENT_DISJOINT`
-pub fn complement_disjoint() -> @kernel.Thm {
-  thm_store.get("COMPLEMENT_DISJOINT")
 }
 
 ///|
@@ -136,24 +94,12 @@ fn step_11() -> Unit raise {
 }
 
 ///|
-/// `COMPLEMENT_DUALITY`
-pub fn complement_duality() -> @kernel.Thm {
-  thm_store.get("COMPLEMENT_DUALITY")
-}
-
-///|
 /// COMPLEMENT_DUALITY_UNION
 fn step_12() -> Unit raise {
   thm_store.set("COMPLEMENT_DUALITY_UNION", @readable.prove(
     "∀ A : (_) -> Bool, ∀ s : (_) -> Bool, ∀ t : (_) -> Bool, SUBSET(s, A) && SUBSET(t, A) && SUBSET((u : (_) -> Bool), A) → (s == UNION(t, u)) == (DIFF(A, s) == INTER(DIFF(A, t), DIFF(A, u)))",
     @readable.by(@readable.set, []),
   ))
-}
-
-///|
-/// `COMPLEMENT_DUALITY_UNION`
-pub fn complement_duality_union() -> @kernel.Thm {
-  thm_store.get("COMPLEMENT_DUALITY_UNION")
 }
 
 ///|
@@ -166,24 +112,12 @@ fn step_13() -> Unit raise {
 }
 
 ///|
-/// `SUBSET_DUALITY`
-pub fn subset_duality() -> @kernel.Thm {
-  thm_store.get("SUBSET_DUALITY")
-}
-
-///|
 /// COMPLEMENT_INTER_DIFF
 fn step_14() -> Unit raise {
   thm_store.set("COMPLEMENT_INTER_DIFF", @readable.prove(
     "∀ A : (_) -> Bool, ∀ s : (_) -> Bool, ∀ t : (_) -> Bool, SUBSET(s, A) → DIFF(s, t) == INTER(s, DIFF(A, t))",
     @readable.by(@readable.set, []),
   ))
-}
-
-///|
-/// `COMPLEMENT_INTER_DIFF`
-pub fn complement_inter_diff() -> @kernel.Thm {
-  thm_store.get("COMPLEMENT_INTER_DIFF")
 }
 
 ///|
@@ -196,24 +130,12 @@ fn step_15() -> Unit raise {
 }
 
 ///|
-/// `INTERS_SUBSET`
-pub fn inters_subset() -> @kernel.Thm {
-  thm_store.get("INTERS_SUBSET")
-}
-
-///|
 /// IN_SET_FUNCTION_PREDICATE
 fn step_16() -> Unit raise {
   thm_store.set("IN_SET_FUNCTION_PREDICATE", @readable.prove(
     "∀ x : _, ∀ f : (_) -> _, ∀ P : (_) -> Bool, IN(x, {f((y : _)) | P(y)}) == (∃ y : _, x == f(y) && P(y))",
     @readable.by(@readable.set, []),
   ))
-}
-
-///|
-/// `IN_SET_FUNCTION_PREDICATE`
-pub fn in_set_function_predicate() -> @kernel.Thm {
-  thm_store.get("IN_SET_FUNCTION_PREDICATE")
 }
 
 ///|
@@ -226,24 +148,12 @@ fn step_17() -> Unit raise {
 }
 
 ///|
-/// `INTER_TENSOR`
-pub fn inter_tensor() -> @kernel.Thm {
-  thm_store.get("INTER_TENSOR")
-}
-
-///|
 /// UNION_TENSOR
 fn step_18() -> Unit raise {
   thm_store.set("UNION_TENSOR", @readable.prove(
     "∀ s : (_) -> Bool, ∀ s' : (_) -> Bool, ∀ t : (_) -> Bool, ∀ t' : (_) -> Bool, SUBSET(s, s') && SUBSET(t, t') → SUBSET(UNION(s, t), UNION(s', t'))",
     @readable.by(@readable.set, []),
   ))
-}
-
-///|
-/// `UNION_TENSOR`
-pub fn union_tensor() -> @kernel.Thm {
-  thm_store.get("UNION_TENSOR")
 }
 
 ///|
@@ -256,21 +166,9 @@ fn step_19() -> Unit raise {
 }
 
 ///|
-/// `ExistsTensorInter`
-pub fn existstensorinter() -> @kernel.Thm {
-  thm_store.get("ExistsTensorInter")
-}
-
-///|
 /// istopology
 fn step_21() -> Unit raise {
   thm_store.set("istopology", @readable.newdefinition("(istopology : (((_) -> Bool, ((_) -> Bool) -> Bool)) -> Bool)(((X : (_) -> Bool), (L : ((_) -> Bool) -> Bool))) == ((∀ U : (_) -> Bool, IN(U, L) → SUBSET(U, X)) && IN({}, L) && IN(X, L) && (∀ s : (_) -> Bool, ∀ t : (_) -> Bool, IN(s, L) && IN(t, L) → IN(INTER(s, t), L)) && (∀ k : ((_) -> Bool) -> Bool, SUBSET(k, L) → IN(UNIONS(k), L)))"))
-}
-
-///|
-/// `istopology`
-pub fn istopology() -> @kernel.Thm {
-  thm_store.get("istopology")
 }
 
 ///|
@@ -280,21 +178,9 @@ fn step_22() -> Unit raise {
 }
 
 ///|
-/// `UnderlyingSpace`
-pub fn underlyingspace() -> @kernel.Thm {
-  thm_store.get("UnderlyingSpace")
-}
-
-///|
 /// OpenSets
 fn step_23() -> Unit raise {
   thm_store.set("OpenSets", @readable.newdefinition("(OpenSets : ((_, _)) -> _)((alpha : (_, _))) == SND(alpha)"))
-}
-
-///|
-/// `OpenSets`
-pub fn opensets() -> @kernel.Thm {
-  thm_store.get("OpenSets")
 }
 
 ///|
@@ -315,10 +201,10 @@ fn step_24() -> Unit raise {
         @readable.by(
           @readable.rewrite,
           [
-            @readable.Thm("istopology", () => istopology()),
-            @readable.Thm("IN_ELIM_THM", () => @sets.in_elim_thm()),
+            @readable.Thm("istopology", () => thm_store.get("istopology")),
+            @readable.Thm("IN_ELIM_THM", () => @sets.thm("IN_ELIM_THM")),
             @readable.Label("Lexists"),
-            @readable.Thm("UnderlyingSpace", () => underlyingspace()),
+            @readable.Thm("UnderlyingSpace", () => thm_store.get("UnderlyingSpace")),
           ],
         ),
         @readable.by(@readable.set, []),
@@ -328,39 +214,21 @@ fn step_24() -> Unit raise {
 }
 
 ///|
-/// `ExistsTopology`
-pub fn existstopology() -> @kernel.Thm {
-  thm_store.get("ExistsTopology")
-}
-
-///|
 /// topology_tybij_th
 fn step_29() -> Unit raise {
   thm_store.set("topology_tybij_th", @readable.prove(
     "∃ t : ((_) -> Bool, ((_) -> Bool) -> Bool), istopology(t)",
     @readable.by(
       @readable.fol,
-      [@readable.Thm("ExistsTopology", () => existstopology())],
+      [@readable.Thm("ExistsTopology", () => thm_store.get("ExistsTopology"))],
     ),
   ))
 }
 
 ///|
-/// `topology_tybij_th`
-pub fn topology_tybij_th() -> @kernel.Thm {
-  thm_store.get("topology_tybij_th")
-}
-
-///|
 /// topology_tybij
 fn step_31() -> Unit raise {
-  thm_store.set("topology_tybij", @class.new_type_definition("topology", ("mk_topology", "dest_topology"), topology_tybij_th()))
-}
-
-///|
-/// `topology_tybij`
-pub fn topology_tybij() -> @kernel.Thm {
-  thm_store.get("topology_tybij")
+  thm_store.set("topology_tybij", @class.new_type_definition("topology", ("mk_topology", "dest_topology"), thm_store.get("topology_tybij_th")))
 }
 
 ///|
@@ -370,15 +238,9 @@ fn step_32() -> Unit raise {
     "∀ alpha : Topology[_], istopology(dest_topology(alpha))",
     @readable.by(
       @readable.fol,
-      [@readable.Thm("topology_tybij", () => topology_tybij())],
+      [@readable.Thm("topology_tybij", () => thm_store.get("topology_tybij"))],
     ),
   ))
-}
-
-///|
-/// `ISTOPOLOGYdest_topology`
-pub fn istopologydest_topology() -> @kernel.Thm {
-  thm_store.get("ISTOPOLOGYdest_topology")
 }
 
 ///|
@@ -388,21 +250,9 @@ fn step_34() -> Unit raise {
 }
 
 ///|
-/// `OpenIn`
-pub fn openin() -> @kernel.Thm {
-  thm_store.get("OpenIn")
-}
-
-///|
 /// topspace
 fn step_35() -> Unit raise {
   thm_store.set("topspace", @readable.newdefinition("∀ alpha : Topology[_], (topspace : (Topology[_], _) -> Bool)(alpha) == UnderlyingSpace(dest_topology(alpha))"))
-}
-
-///|
-/// `topspace`
-pub fn topspace() -> @kernel.Thm {
-  thm_store.get("topspace")
 }
 
 ///|
@@ -413,20 +263,14 @@ fn step_36() -> Unit raise {
     @readable.by(
       @readable.rewrite,
       [
-        @readable.Thm("PAIR_EQ", () => @pair.pair_eq()),
-        @readable.Thm("OpenIn", () => openin()),
-        @readable.Thm("topspace", () => topspace()),
-        @readable.Thm("UnderlyingSpace", () => underlyingspace()),
-        @readable.Thm("OpenSets", () => opensets()),
+        @readable.Thm("PAIR_EQ", () => @pair.thm("PAIR_EQ")),
+        @readable.Thm("OpenIn", () => thm_store.get("OpenIn")),
+        @readable.Thm("topspace", () => thm_store.get("topspace")),
+        @readable.Thm("UnderlyingSpace", () => thm_store.get("UnderlyingSpace")),
+        @readable.Thm("OpenSets", () => thm_store.get("OpenSets")),
       ],
     ),
   ))
-}
-
-///|
-/// `TopologyPAIR`
-pub fn topologypair() -> @kernel.Thm {
-  thm_store.get("TopologyPAIR")
 }
 
 ///|
@@ -445,27 +289,21 @@ fn step_41() -> Unit raise {
           @readable.by(
             @readable.simplify,
             [
-              @readable.Thm("TopologyPAIR", () => topologypair()),
-              @readable.Thm("PAIR_EQ", () => @pair.pair_eq()),
+              @readable.Thm("TopologyPAIR", () => thm_store.get("TopologyPAIR")),
+              @readable.Thm("PAIR_EQ", () => @pair.thm("PAIR_EQ")),
               @readable.Label("H1"),
               @readable.Label("H2"),
-              @readable.Thm("FUN_EQ_THM", () => @class.fun_eq_thm()),
+              @readable.Thm("FUN_EQ_THM", () => @class.thm("FUN_EQ_THM")),
             ],
           ),
         ),
         @readable.by(
           @readable.fol,
-          [@readable.Prev, @readable.Thm("topology_tybij", () => topology_tybij())],
+          [@readable.Prev, @readable.Thm("topology_tybij", () => thm_store.get("topology_tybij"))],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `Topology_Eq`
-pub fn topology_eq() -> @kernel.Thm {
-  thm_store.get("Topology_Eq")
 }
 
 ///|
@@ -490,9 +328,9 @@ fn step_45() -> Unit raise {
             [
               @readable.Label("H1"),
               @readable.Label("Ldef"),
-              @readable.Thm("TopologyPAIR", () => topologypair()),
-              @readable.Thm("PAIR_EQ", () => @pair.pair_eq()),
-              @readable.Thm("ISTOPOLOGYdest_topology", () => istopologydest_topology()),
+              @readable.Thm("TopologyPAIR", () => thm_store.get("TopologyPAIR")),
+              @readable.Thm("PAIR_EQ", () => @pair.thm("PAIR_EQ")),
+              @readable.Thm("ISTOPOLOGYdest_topology", () => thm_store.get("ISTOPOLOGYdest_topology")),
             ],
           ),
         ),
@@ -501,9 +339,9 @@ fn step_45() -> Unit raise {
           [
             @readable.Label("Ldef"),
             @readable.Prev,
-            @readable.Thm("istopology", () => istopology()),
-            @readable.Thm("IN", () => @sets.in_()),
-            @readable.Thm("SUBSET", () => @sets.subset()),
+            @readable.Thm("istopology", () => thm_store.get("istopology")),
+            @readable.Thm("IN", () => @sets.thm("IN")),
+            @readable.Thm("SUBSET", () => @sets.thm("SUBSET")),
           ],
         ),
       ],
@@ -512,24 +350,12 @@ fn step_45() -> Unit raise {
 }
 
 ///|
-/// `OpenInCLAUSES`
-pub fn openinclauses() -> @kernel.Thm {
-  thm_store.get("OpenInCLAUSES")
-}
-
-///|
 /// OPEN_IN_SUBSET
 fn step_49() -> Unit raise {
   thm_store.set("OPEN_IN_SUBSET", @readable.prove(
     "∀ alpha : Topology[_], ∀ s : (_) -> Bool, open_in(alpha, s) → SUBSET(s, topspace(alpha))",
-    @readable.by(@readable.fol, [@readable.Thm("OpenInCLAUSES", () => openinclauses())]),
+    @readable.by(@readable.fol, [@readable.Thm("OpenInCLAUSES", () => thm_store.get("OpenInCLAUSES"))]),
   ))
-}
-
-///|
-/// `OPEN_IN_SUBSET`
-pub fn open_in_subset() -> @kernel.Thm {
-  thm_store.get("OPEN_IN_SUBSET")
 }
 
 ///|
@@ -537,14 +363,8 @@ pub fn open_in_subset() -> @kernel.Thm {
 fn step_51() -> Unit raise {
   thm_store.set("OPEN_IN_EMPTY", @readable.prove(
     "∀ alpha : Topology[_], open_in(alpha, {})",
-    @readable.by(@readable.fol, [@readable.Thm("OpenInCLAUSES", () => openinclauses())]),
+    @readable.by(@readable.fol, [@readable.Thm("OpenInCLAUSES", () => thm_store.get("OpenInCLAUSES"))]),
   ))
-}
-
-///|
-/// `OPEN_IN_EMPTY`
-pub fn open_in_empty() -> @kernel.Thm {
-  thm_store.get("OPEN_IN_EMPTY")
 }
 
 ///|
@@ -552,14 +372,8 @@ pub fn open_in_empty() -> @kernel.Thm {
 fn step_52() -> Unit raise {
   thm_store.set("OPEN_IN_INTER", @readable.prove(
     "∀ alpha : Topology[_], ∀ s : (_) -> Bool, ∀ t : (_) -> Bool, open_in(alpha, s) && open_in(alpha, t) → open_in(alpha, INTER(s, t))",
-    @readable.by(@readable.fol, [@readable.Thm("OpenInCLAUSES", () => openinclauses())]),
+    @readable.by(@readable.fol, [@readable.Thm("OpenInCLAUSES", () => thm_store.get("OpenInCLAUSES"))]),
   ))
-}
-
-///|
-/// `OPEN_IN_INTER`
-pub fn open_in_inter() -> @kernel.Thm {
-  thm_store.get("OPEN_IN_INTER")
 }
 
 ///|
@@ -567,14 +381,8 @@ pub fn open_in_inter() -> @kernel.Thm {
 fn step_53() -> Unit raise {
   thm_store.set("OPEN_IN_UNIONS", @readable.prove(
     "∀ alpha : Topology[_], ∀ k : ((_) -> Bool) -> Bool, (∀ s : (_) -> Bool, IN(s, k) → open_in(alpha, s)) → open_in(alpha, UNIONS(k))",
-    @readable.by(@readable.fol, [@readable.Thm("OpenInCLAUSES", () => openinclauses())]),
+    @readable.by(@readable.fol, [@readable.Thm("OpenInCLAUSES", () => thm_store.get("OpenInCLAUSES"))]),
   ))
-}
-
-///|
-/// `OPEN_IN_UNIONS`
-pub fn open_in_unions() -> @kernel.Thm {
-  thm_store.get("OPEN_IN_UNIONS")
 }
 
 ///|
@@ -582,14 +390,8 @@ pub fn open_in_unions() -> @kernel.Thm {
 fn step_54() -> Unit raise {
   thm_store.set("OpenInTopspace", @readable.prove(
     "∀ alpha : Topology[_], open_in(alpha, topspace(alpha))",
-    @readable.by(@readable.fol, [@readable.Thm("OpenInCLAUSES", () => openinclauses())]),
+    @readable.by(@readable.fol, [@readable.Thm("OpenInCLAUSES", () => thm_store.get("OpenInCLAUSES"))]),
   ))
-}
-
-///|
-/// `OpenInTopspace`
-pub fn openintopspace() -> @kernel.Thm {
-  thm_store.get("OpenInTopspace")
 }
 
 ///|
@@ -606,8 +408,8 @@ fn step_55() -> Unit raise {
           @readable.by(
             @readable.fol,
             [
-              @readable.Thm("IN_INSERT", () => @sets.in_insert()),
-              @readable.Thm("NOT_IN_EMPTY", () => @sets.not_in_empty()),
+              @readable.Thm("IN_INSERT", () => @sets.thm("IN_INSERT")),
+              @readable.Thm("NOT_IN_EMPTY", () => @sets.thm("NOT_IN_EMPTY")),
             ],
           ),
         ),
@@ -615,9 +417,9 @@ fn step_55() -> Unit raise {
           @readable.fol,
           [
             @readable.Prev,
-            @readable.Thm("UNIONS_2", () => @sets.unions_2()),
+            @readable.Thm("UNIONS_2", () => @sets.thm("UNIONS_2")),
             @readable.Label("H"),
-            @readable.Thm("OPEN_IN_UNIONS", () => open_in_unions()),
+            @readable.Thm("OPEN_IN_UNIONS", () => thm_store.get("OPEN_IN_UNIONS")),
           ],
         ),
       ],
@@ -626,24 +428,12 @@ fn step_55() -> Unit raise {
 }
 
 ///|
-/// `OPEN_IN_UNION`
-pub fn open_in_union() -> @kernel.Thm {
-  thm_store.get("OPEN_IN_UNION")
-}
-
-///|
 /// OPEN_IN_TOPSPACE
 fn step_60() -> Unit raise {
   thm_store.set("OPEN_IN_TOPSPACE", @readable.prove(
     "∀ alpha : Topology[_], open_in(alpha, topspace(alpha))",
-    @readable.by(@readable.fol, [@readable.Thm("OpenInCLAUSES", () => openinclauses())]),
+    @readable.by(@readable.fol, [@readable.Thm("OpenInCLAUSES", () => thm_store.get("OpenInCLAUSES"))]),
   ))
-}
-
-///|
-/// `OPEN_IN_TOPSPACE`
-pub fn open_in_topspace() -> @kernel.Thm {
-  thm_store.get("OPEN_IN_TOPSPACE")
 }
 
 ///|
@@ -656,18 +446,18 @@ fn step_61() -> Unit raise {
         @readable.intro_tac("forall alpha"),
         @readable.by(
           @readable.rewrite,
-          [@readable.Thm("IMP_CONJ", () => @theorems.imp_conj())],
+          [@readable.Thm("IMP_CONJ", () => @theorems.thm("IMP_CONJ"))],
         ),
         @readable.by_thm(
           @tactics.match_mp_tac,
-          @readable.Thm("FINITE_INDUCT", () => @sets.finite_induct()),
+          @readable.Thm("FINITE_INDUCT", () => @sets.thm("FINITE_INDUCT")),
         ),
         @readable.by(
           @readable.rewrite,
           [
-            @readable.Thm("INTERS_INSERT", () => @sets.inters_insert()),
-            @readable.Thm("NOT_INSERT_EMPTY", () => @sets.not_insert_empty()),
-            @readable.Thm("FORALL_IN_INSERT", () => @sets.forall_in_insert()),
+            @readable.Thm("INTERS_INSERT", () => @sets.thm("INTERS_INSERT")),
+            @readable.Thm("NOT_INSERT_EMPTY", () => @sets.thm("NOT_INSERT_EMPTY")),
+            @readable.Thm("FORALL_IN_INSERT", () => @sets.thm("FORALL_IN_INSERT")),
           ],
         ),
         @readable.intro_tac("forall x s, H1, xWorks sWorks"),
@@ -677,8 +467,8 @@ fn step_61() -> Unit raise {
           @readable.by(
             @readable.simplify,
             [
-              @readable.Thm("INTERS_0", () => @sets.inters_0()),
-              @readable.Thm("INTER_UNIV", () => @sets.inter_univ()),
+              @readable.Thm("INTERS_0", () => @sets.thm("INTERS_0")),
+              @readable.Thm("INTER_UNIV", () => @sets.thm("INTER_UNIV")),
               @readable.Label("xWorks"),
             ],
           ),
@@ -690,18 +480,12 @@ fn step_61() -> Unit raise {
             @readable.Label("Nonempty"),
             @readable.Label("H1"),
             @readable.Label("sWorks"),
-            @readable.Thm("OPEN_IN_INTER", () => open_in_inter()),
+            @readable.Thm("OPEN_IN_INTER", () => thm_store.get("OPEN_IN_INTER")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `OPEN_IN_INTERS`
-pub fn open_in_inters() -> @kernel.Thm {
-  thm_store.get("OPEN_IN_INTERS")
 }
 
 ///|
@@ -722,7 +506,7 @@ fn step_71() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("ALLtExist"),
-              @readable.Thm("SKOLEM_THM_GEN", () => @readable.skolem_thm_gen()),
+              @readable.Thm("SKOLEM_THM_GEN", () => @readable.thm("SKOLEM_THM_GEN")),
             ],
           ),
         ),
@@ -736,19 +520,13 @@ fn step_71() -> Unit raise {
           [
             @readable.Prev,
             @readable.Label("fExists"),
-            @readable.Thm("FORALL_IN_IMAGE", () => @sets.forall_in_image()),
-            @readable.Thm("OPEN_IN_UNIONS", () => open_in_unions()),
+            @readable.Thm("FORALL_IN_IMAGE", () => @sets.thm("FORALL_IN_IMAGE")),
+            @readable.Thm("OPEN_IN_UNIONS", () => thm_store.get("OPEN_IN_UNIONS")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `OPEN_IN_SUBOPEN`
-pub fn open_in_subopen() -> @kernel.Thm {
-  thm_store.get("OPEN_IN_SUBOPEN")
 }
 
 ///|
@@ -758,24 +536,12 @@ fn step_74() -> Unit raise {
 }
 
 ///|
-/// `closed_in`
-pub fn closed_in() -> @kernel.Thm {
-  thm_store.get("closed_in")
-}
-
-///|
 /// CLOSED_IN_SUBSET
 fn step_75() -> Unit raise {
   thm_store.set("CLOSED_IN_SUBSET", @readable.prove(
     "∀ alpha : Topology[_], ∀ s : (_) -> Bool, closed_in(alpha, s) → SUBSET(s, topspace(alpha))",
-    @readable.by(@readable.fol, [@readable.Thm("closed_in", () => closed_in())]),
+    @readable.by(@readable.fol, [@readable.Thm("closed_in", () => thm_store.get("closed_in"))]),
   ))
-}
-
-///|
-/// `CLOSED_IN_SUBSET`
-pub fn closed_in_subset() -> @kernel.Thm {
-  thm_store.get("CLOSED_IN_SUBSET")
 }
 
 ///|
@@ -786,19 +552,13 @@ fn step_77() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("closed_in", () => closed_in()),
-        @readable.Thm("EMPTY_SUBSET", () => @sets.empty_subset()),
-        @readable.Thm("DIFF_EMPTY", () => @sets.diff_empty()),
-        @readable.Thm("OPEN_IN_TOPSPACE", () => open_in_topspace()),
+        @readable.Thm("closed_in", () => thm_store.get("closed_in")),
+        @readable.Thm("EMPTY_SUBSET", () => @sets.thm("EMPTY_SUBSET")),
+        @readable.Thm("DIFF_EMPTY", () => @sets.thm("DIFF_EMPTY")),
+        @readable.Thm("OPEN_IN_TOPSPACE", () => thm_store.get("OPEN_IN_TOPSPACE")),
       ],
     ),
   ))
-}
-
-///|
-/// `CLOSED_IN_EMPTY`
-pub fn closed_in_empty() -> @kernel.Thm {
-  thm_store.get("CLOSED_IN_EMPTY")
 }
 
 ///|
@@ -809,19 +569,13 @@ fn step_81() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("closed_in", () => closed_in()),
-        @readable.Thm("SUBSET_REFL", () => @sets.subset_refl()),
-        @readable.Thm("DIFF_EQ_EMPTY", () => @sets.diff_eq_empty()),
-        @readable.Thm("OPEN_IN_EMPTY", () => open_in_empty()),
+        @readable.Thm("closed_in", () => thm_store.get("closed_in")),
+        @readable.Thm("SUBSET_REFL", () => @sets.thm("SUBSET_REFL")),
+        @readable.Thm("DIFF_EQ_EMPTY", () => @sets.thm("DIFF_EQ_EMPTY")),
+        @readable.Thm("OPEN_IN_EMPTY", () => thm_store.get("OPEN_IN_EMPTY")),
       ],
     ),
   ))
-}
-
-///|
-/// `CLOSED_IN_TOPSPACE`
-pub fn closed_in_topspace() -> @kernel.Thm {
-  thm_store.get("CLOSED_IN_TOPSPACE")
 }
 
 ///|
@@ -836,21 +590,15 @@ fn step_85() -> Unit raise {
           @readable.fol,
           [
             @readable.Label("Hst"),
-            @readable.Thm("closed_in", () => closed_in()),
-            @readable.Thm("DIFF_UNION", () => diff_union()),
-            @readable.Thm("UNION_SUBSET", () => @sets.union_subset()),
-            @readable.Thm("OPEN_IN_INTER", () => open_in_inter()),
+            @readable.Thm("closed_in", () => thm_store.get("closed_in")),
+            @readable.Thm("DIFF_UNION", () => thm_store.get("DIFF_UNION")),
+            @readable.Thm("UNION_SUBSET", () => @sets.thm("UNION_SUBSET")),
+            @readable.Thm("OPEN_IN_INTER", () => thm_store.get("OPEN_IN_INTER")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `CLOSED_IN_UNION`
-pub fn closed_in_union() -> @kernel.Thm {
-  thm_store.get("CLOSED_IN_UNION")
 }
 
 ///|
@@ -871,9 +619,9 @@ fn step_88() -> Unit raise {
           @readable.simplify,
           [
             @readable.Rule(@equal.gsym, @readable.Label("Xdef")),
-            @readable.Thm("closed_in", () => closed_in()),
-            @readable.Thm("DIFF_INTERS", () => @sets.diff_inters()),
-            @readable.Thm("SIMPLE_IMAGE", () => @sets.simple_image()),
+            @readable.Thm("closed_in", () => thm_store.get("closed_in")),
+            @readable.Thm("DIFF_INTERS", () => @sets.thm("DIFF_INTERS")),
+            @readable.Thm("SIMPLE_IMAGE", () => @sets.thm("SIMPLE_IMAGE")),
           ],
         ),
         @readable.by(
@@ -882,21 +630,15 @@ fn step_88() -> Unit raise {
             @readable.Label("H1"),
             @readable.Label("H2"),
             @readable.Label("Xdef"),
-            @readable.Thm("INTERS_SUBSET", () => inters_subset()),
-            @readable.Thm("closed_in", () => closed_in()),
-            @readable.Thm("FORALL_IN_IMAGE", () => @sets.forall_in_image()),
-            @readable.Thm("OPEN_IN_UNIONS", () => open_in_unions()),
+            @readable.Thm("INTERS_SUBSET", () => thm_store.get("INTERS_SUBSET")),
+            @readable.Thm("closed_in", () => thm_store.get("closed_in")),
+            @readable.Thm("FORALL_IN_IMAGE", () => @sets.thm("FORALL_IN_IMAGE")),
+            @readable.Thm("OPEN_IN_UNIONS", () => thm_store.get("OPEN_IN_UNIONS")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `CLOSED_IN_INTERS`
-pub fn closed_in_inters() -> @kernel.Thm {
-  thm_store.get("CLOSED_IN_INTERS")
 }
 
 ///|
@@ -928,7 +670,7 @@ fn step_93() -> Unit raise {
             @readable.simplify,
             [
               @readable.Label("fDef"),
-              @readable.Thm("FORALL_IN_GSPEC", () => @sets.forall_in_gspec()),
+              @readable.Thm("FORALL_IN_GSPEC", () => @sets.thm("FORALL_IN_GSPEC")),
             ],
           ),
         ),
@@ -941,7 +683,7 @@ fn step_93() -> Unit raise {
               @readable.Label("fNonempty"),
               @readable.Label("H1"),
               @readable.Prev,
-              @readable.Thm("CLOSED_IN_INTERS", () => closed_in_inters()),
+              @readable.Thm("CLOSED_IN_INTERS", () => thm_store.get("CLOSED_IN_INTERS")),
             ],
           ),
         ),
@@ -955,19 +697,13 @@ fn step_93() -> Unit raise {
           @readable.simplify,
           [
             @readable.Label("fDef"),
-            @readable.Thm("INTERS_GSPEC", () => @sets.inters_gspec()),
+            @readable.Thm("INTERS_GSPEC", () => @sets.thm("INTERS_GSPEC")),
             @readable.Prev,
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `CLOSED_IN_FORALL_IN`
-pub fn closed_in_forall_in() -> @kernel.Thm {
-  thm_store.get("CLOSED_IN_FORALL_IN")
 }
 
 ///|
@@ -983,24 +719,18 @@ fn step_98() -> Unit raise {
           [
             @readable.Rule(
               @equal.gsym,
-              @readable.Thm("INTERS_2", () => @sets.inters_2()),
+              @readable.Thm("INTERS_2", () => @sets.thm("INTERS_2")),
             ),
           ],
         ),
         @readable.by_thm(
           @tactics.match_mp_tac,
-          @readable.Thm("CLOSED_IN_INTERS", () => closed_in_inters()),
+          @readable.Thm("CLOSED_IN_INTERS", () => thm_store.get("CLOSED_IN_INTERS")),
         ),
         @readable.by(@readable.set, [@readable.Label("Hs"), @readable.Label("Ht")]),
       ],
     ),
   ))
-}
-
-///|
-/// `CLOSED_IN_INTER`
-pub fn closed_in_inter() -> @kernel.Thm {
-  thm_store.get("CLOSED_IN_INTER")
 }
 
 ///|
@@ -1014,9 +744,9 @@ fn step_100() -> Unit raise {
         @readable.by(
           @readable.simplify,
           [
-            @readable.Thm("closed_in", () => closed_in()),
-            @readable.Thm("SUBSET_DIFF", () => @sets.subset_diff()),
-            @readable.Thm("OPEN_IN_SUBSET", () => open_in_subset()),
+            @readable.Thm("closed_in", () => thm_store.get("closed_in")),
+            @readable.Thm("SUBSET_DIFF", () => @sets.thm("SUBSET_DIFF")),
+            @readable.Thm("OPEN_IN_SUBSET", () => thm_store.get("OPEN_IN_SUBSET")),
           ],
         ),
         @readable.by(
@@ -1026,18 +756,12 @@ fn step_100() -> Unit raise {
               @sets.set_rule,
               "DIFF((X : (_) -> Bool), DIFF(X, s)) == INTER(X, s) && (SUBSET(s, X) → INTER(X, s) == s)",
             ),
-            @readable.Thm("OPEN_IN_SUBSET", () => open_in_subset()),
+            @readable.Thm("OPEN_IN_SUBSET", () => thm_store.get("OPEN_IN_SUBSET")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `OPEN_IN_CLOSED_IN_EQ`
-pub fn open_in_closed_in_eq() -> @kernel.Thm {
-  thm_store.get("OPEN_IN_CLOSED_IN_EQ")
 }
 
 ///|
@@ -1047,15 +771,9 @@ fn step_104() -> Unit raise {
     "∀ s : (_) -> Bool, SUBSET(s, topspace((alpha : Topology[_]))) → open_in(alpha, s) == closed_in(alpha, DIFF(topspace(alpha), s))",
     @readable.by(
       @readable.fol,
-      [@readable.Thm("OPEN_IN_CLOSED_IN_EQ", () => open_in_closed_in_eq())],
+      [@readable.Thm("OPEN_IN_CLOSED_IN_EQ", () => thm_store.get("OPEN_IN_CLOSED_IN_EQ"))],
     ),
   ))
-}
-
-///|
-/// `OPEN_IN_CLOSED_IN`
-pub fn open_in_closed_in() -> @kernel.Thm {
-  thm_store.get("OPEN_IN_CLOSED_IN")
 }
 
 ///|
@@ -1075,24 +793,18 @@ fn step_106() -> Unit raise {
         @readable.by(
           @readable.fol,
           [
-            @readable.Thm("COMPLEMENT_INTER_DIFF", () => complement_inter_diff()),
-            @readable.Thm("OPEN_IN_SUBSET", () => open_in_subset()),
+            @readable.Thm("COMPLEMENT_INTER_DIFF", () => thm_store.get("COMPLEMENT_INTER_DIFF")),
+            @readable.Thm("OPEN_IN_SUBSET", () => thm_store.get("OPEN_IN_SUBSET")),
             @readable.Prev,
             @readable.Label("H1"),
             @readable.Label("H2"),
-            @readable.Thm("closed_in", () => closed_in()),
-            @readable.Thm("OPEN_IN_INTER", () => open_in_inter()),
+            @readable.Thm("closed_in", () => thm_store.get("closed_in")),
+            @readable.Thm("OPEN_IN_INTER", () => thm_store.get("OPEN_IN_INTER")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `OPEN_IN_DIFF`
-pub fn open_in_diff() -> @kernel.Thm {
-  thm_store.get("OPEN_IN_DIFF")
 }
 
 ///|
@@ -1112,26 +824,20 @@ fn step_108() -> Unit raise {
         @readable.by(
           @readable.fol,
           [
-            @readable.Thm("COMPLEMENT_INTER_DIFF", () => complement_inter_diff()),
+            @readable.Thm("COMPLEMENT_INTER_DIFF", () => thm_store.get("COMPLEMENT_INTER_DIFF")),
             @readable.Label("H1"),
             @readable.Prev,
-            @readable.Thm("OPEN_IN_SUBSET", () => open_in_subset()),
-            @readable.Thm("SUBSET_DIFF", () => @sets.subset_diff()),
-            @readable.Thm("DIFF_REFL", () => diff_refl()),
+            @readable.Thm("OPEN_IN_SUBSET", () => thm_store.get("OPEN_IN_SUBSET")),
+            @readable.Thm("SUBSET_DIFF", () => @sets.thm("SUBSET_DIFF")),
+            @readable.Thm("DIFF_REFL", () => thm_store.get("DIFF_REFL")),
             @readable.Label("H2"),
-            @readable.Thm("closed_in", () => closed_in()),
-            @readable.Thm("CLOSED_IN_INTER", () => closed_in_inter()),
+            @readable.Thm("closed_in", () => thm_store.get("closed_in")),
+            @readable.Thm("CLOSED_IN_INTER", () => thm_store.get("CLOSED_IN_INTER")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `CLOSED_IN_DIFF`
-pub fn closed_in_diff() -> @kernel.Thm {
-  thm_store.get("CLOSED_IN_DIFF")
 }
 
 ///|
@@ -1144,20 +850,20 @@ fn step_111() -> Unit raise {
         @readable.intro_tac("forall alpha"),
         @readable.by(
           @readable.rewrite,
-          [@readable.Thm("IMP_CONJ", () => @theorems.imp_conj())],
+          [@readable.Thm("IMP_CONJ", () => @theorems.thm("IMP_CONJ"))],
         ),
         @readable.by_thm(
           @tactics.match_mp_tac,
-          @readable.Thm("FINITE_INDUCT", () => @sets.finite_induct()),
+          @readable.Thm("FINITE_INDUCT", () => @sets.thm("FINITE_INDUCT")),
         ),
         @readable.by(
           @readable.fol,
           [
-            @readable.Thm("UNIONS_INSERT", () => @sets.unions_insert()),
-            @readable.Thm("UNIONS_0", () => @sets.unions_0()),
-            @readable.Thm("CLOSED_IN_EMPTY", () => closed_in_empty()),
-            @readable.Thm("IN_INSERT", () => @sets.in_insert()),
-            @readable.Thm("CLOSED_IN_UNION", () => closed_in_union()),
+            @readable.Thm("UNIONS_INSERT", () => @sets.thm("UNIONS_INSERT")),
+            @readable.Thm("UNIONS_0", () => @sets.thm("UNIONS_0")),
+            @readable.Thm("CLOSED_IN_EMPTY", () => thm_store.get("CLOSED_IN_EMPTY")),
+            @readable.Thm("IN_INSERT", () => @sets.thm("IN_INSERT")),
+            @readable.Thm("CLOSED_IN_UNION", () => thm_store.get("CLOSED_IN_UNION")),
           ],
         ),
       ],
@@ -1166,21 +872,9 @@ fn step_111() -> Unit raise {
 }
 
 ///|
-/// `CLOSED_IN_UNIONS`
-pub fn closed_in_unions() -> @kernel.Thm {
-  thm_store.get("CLOSED_IN_UNIONS")
-}
-
-///|
 /// subtopology
 fn step_116() -> Unit raise {
   thm_store.set("subtopology", @readable.newdefinition("∀ alpha : Topology[_], ∀ u : (_) -> Bool, (subtopology : (Topology[_], (_) -> Bool) -> Topology[_])(alpha, u) == mk_topology((u, {INTER((s : (_) -> Bool), u) | open_in(alpha, s)}))"))
-}
-
-///|
-/// `subtopology`
-pub fn subtopology() -> @kernel.Thm {
-  thm_store.get("subtopology")
 }
 
 ///|
@@ -1197,8 +891,8 @@ fn step_117() -> Unit raise {
           @readable.by(
             @readable.fol,
             [
-              @readable.Thm("INTER_EMPTY", () => @sets.inter_empty()),
-              @readable.Thm("OPEN_IN_EMPTY", () => open_in_empty()),
+              @readable.Thm("INTER_EMPTY", () => @sets.thm("INTER_EMPTY")),
+              @readable.Thm("OPEN_IN_EMPTY", () => thm_store.get("OPEN_IN_EMPTY")),
             ],
           ),
         ),
@@ -1208,12 +902,12 @@ fn step_117() -> Unit raise {
           @readable.by(
             @readable.fol,
             [
-              @readable.Thm("OPEN_IN_TOPSPACE", () => open_in_topspace()),
+              @readable.Thm("OPEN_IN_TOPSPACE", () => thm_store.get("OPEN_IN_TOPSPACE")),
               @readable.Label("H1"),
-              @readable.Thm("INTER_COMM", () => @sets.inter_comm()),
+              @readable.Thm("INTER_COMM", () => @sets.thm("INTER_COMM")),
               @readable.Thm(
                 "SUBSET_INTER_ABSORPTION",
-                () => @sets.subset_inter_absorption(),
+                () => @sets.thm("SUBSET_INTER_ABSORPTION"),
               ),
             ],
           ),
@@ -1232,7 +926,7 @@ fn step_117() -> Unit raise {
                     [
                       @readable.Label("H1"),
                       @readable.Label("H2"),
-                      @readable.Thm("OPEN_IN_INTER", () => open_in_inter()),
+                      @readable.Thm("OPEN_IN_INTER", () => thm_store.get("OPEN_IN_INTER")),
                     ],
                     "open_in(alpha, INTER(s', s))",
                   ),
@@ -1254,9 +948,9 @@ fn step_117() -> Unit raise {
                   @readable.fol,
                   [
                     @readable.Label("kProp"),
-                    @readable.Thm("SUBSET", () => @sets.subset()),
-                    @readable.Thm("IN_ELIM_THM", () => @sets.in_elim_thm()),
-                    @readable.Thm("OPEN_IN_UNIONS", () => open_in_unions()),
+                    @readable.Thm("SUBSET", () => @sets.thm("SUBSET")),
+                    @readable.Thm("IN_ELIM_THM", () => @sets.thm("IN_ELIM_THM")),
+                    @readable.Thm("OPEN_IN_UNIONS", () => thm_store.get("OPEN_IN_UNIONS")),
                   ],
                 ),
               ),
@@ -1264,9 +958,9 @@ fn step_117() -> Unit raise {
                 @readable.simplify,
                 [
                   @readable.Prev,
-                  @readable.Thm("UNIONS_IMAGE", () => @sets.unions_image()),
-                  @readable.Thm("UNIONS_GSPEC", () => @sets.unions_gspec()),
-                  @readable.Thm("INTER_UNIONS", () => @sets.inter_unions()),
+                  @readable.Thm("UNIONS_IMAGE", () => @sets.thm("UNIONS_IMAGE")),
+                  @readable.Thm("UNIONS_GSPEC", () => @sets.thm("UNIONS_GSPEC")),
+                  @readable.Thm("INTER_UNIONS", () => @sets.thm("INTER_UNIONS")),
                 ],
               ),
             ],
@@ -1280,15 +974,15 @@ fn step_117() -> Unit raise {
         @readable.by(
           @readable.simplify,
           [
-            @readable.Thm("istopology", () => istopology()),
+            @readable.Thm("istopology", () => thm_store.get("istopology")),
             @readable.Thm(
               "IN_SET_FUNCTION_PREDICATE",
-              () => in_set_function_predicate(),
+              () => thm_store.get("IN_SET_FUNCTION_PREDICATE"),
             ),
-            @readable.Thm("LEFT_IMP_EXISTS_THM", () => @theorems.left_imp_exists_thm()),
-            @readable.Thm("INTER_SUBSET", () => @sets.inter_subset()),
+            @readable.Thm("LEFT_IMP_EXISTS_THM", () => @theorems.thm("LEFT_IMP_EXISTS_THM")),
+            @readable.Thm("INTER_SUBSET", () => @sets.thm("INTER_SUBSET")),
             @readable.Prev,
-            @readable.Thm("FORALL_SUBSET_IMAGE", () => @sets.forall_subset_image()),
+            @readable.Thm("FORALL_SUBSET_IMAGE", () => @sets.thm("FORALL_SUBSET_IMAGE")),
           ],
         ),
         @readable.by(
@@ -1306,12 +1000,6 @@ fn step_117() -> Unit raise {
 }
 
 ///|
-/// `IstopologySubtopology`
-pub fn istopologysubtopology() -> @kernel.Thm {
-  thm_store.get("IstopologySubtopology")
-}
-
-///|
 /// OpenInSubtopology
 fn step_129() -> Unit raise {
   thm_store.set("OpenInSubtopology", @readable.prove(
@@ -1325,11 +1013,11 @@ fn step_129() -> Unit raise {
           @readable.by(
             @readable.fol,
             [
-              @readable.Thm("subtopology", () => subtopology()),
+              @readable.Thm("subtopology", () => thm_store.get("subtopology")),
               @readable.Label("H1"),
-              @readable.Thm("IstopologySubtopology", () => istopologysubtopology()),
-              @readable.Thm("topology_tybij", () => topology_tybij()),
-              @readable.Thm("OpenIn", () => openin()),
+              @readable.Thm("IstopologySubtopology", () => thm_store.get("IstopologySubtopology")),
+              @readable.Thm("topology_tybij", () => thm_store.get("topology_tybij")),
+              @readable.Thm("OpenIn", () => thm_store.get("OpenIn")),
             ],
           ),
         ),
@@ -1337,22 +1025,16 @@ fn step_129() -> Unit raise {
           @readable.rewrite,
           [
             @readable.Prev,
-            @readable.Thm("OpenSets", () => opensets()),
-            @readable.Thm("PAIR_EQ", () => @pair.pair_eq()),
-            @readable.Thm("SND", () => @pair.snd()),
-            @readable.Thm("EXTENSION", () => @sets.extension()),
-            @readable.Thm("IN_ELIM_THM", () => @sets.in_elim_thm()),
+            @readable.Thm("OpenSets", () => thm_store.get("OpenSets")),
+            @readable.Thm("PAIR_EQ", () => @pair.thm("PAIR_EQ")),
+            @readable.Thm("SND", () => @pair.thm("SND")),
+            @readable.Thm("EXTENSION", () => @sets.thm("EXTENSION")),
+            @readable.Thm("IN_ELIM_THM", () => @sets.thm("IN_ELIM_THM")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `OpenInSubtopology`
-pub fn openinsubtopology() -> @kernel.Thm {
-  thm_store.get("OpenInSubtopology")
 }
 
 ///|
@@ -1369,11 +1051,11 @@ fn step_134() -> Unit raise {
           @readable.by(
             @readable.fol,
             [
-              @readable.Thm("subtopology", () => subtopology()),
+              @readable.Thm("subtopology", () => thm_store.get("subtopology")),
               @readable.Label("H1"),
-              @readable.Thm("IstopologySubtopology", () => istopologysubtopology()),
-              @readable.Thm("topology_tybij", () => topology_tybij()),
-              @readable.Thm("topspace", () => topspace()),
+              @readable.Thm("IstopologySubtopology", () => thm_store.get("IstopologySubtopology")),
+              @readable.Thm("topology_tybij", () => thm_store.get("topology_tybij")),
+              @readable.Thm("topspace", () => thm_store.get("topspace")),
             ],
           ),
         ),
@@ -1381,31 +1063,25 @@ fn step_134() -> Unit raise {
           @readable.rewrite,
           [
             @readable.Prev,
-            @readable.Thm("UnderlyingSpace", () => underlyingspace()),
-            @readable.Thm("PAIR_EQ", () => @pair.pair_eq()),
-            @readable.Thm("FST", () => @pair.fst()),
+            @readable.Thm("UnderlyingSpace", () => thm_store.get("UnderlyingSpace")),
+            @readable.Thm("PAIR_EQ", () => @pair.thm("PAIR_EQ")),
+            @readable.Thm("FST", () => @pair.thm("FST")),
           ],
         ),
         @readable.by(
           @readable.fol,
           [
-            @readable.Thm("INTER_COMM", () => @sets.inter_comm()),
+            @readable.Thm("INTER_COMM", () => @sets.thm("INTER_COMM")),
             @readable.Label("H1"),
             @readable.Thm(
               "SUBSET_INTER_ABSORPTION",
-              () => @sets.subset_inter_absorption(),
+              () => @sets.thm("SUBSET_INTER_ABSORPTION"),
             ),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `TopspaceSubtopology`
-pub fn topspacesubtopology() -> @kernel.Thm {
-  thm_store.get("TopspaceSubtopology")
 }
 
 ///|
@@ -1416,17 +1092,11 @@ fn step_136() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("TopspaceSubtopology", () => topspacesubtopology()),
-        @readable.Thm("OPEN_IN_TOPSPACE", () => open_in_topspace()),
+        @readable.Thm("TopspaceSubtopology", () => thm_store.get("TopspaceSubtopology")),
+        @readable.Thm("OPEN_IN_TOPSPACE", () => thm_store.get("OPEN_IN_TOPSPACE")),
       ],
     ),
   ))
-}
-
-///|
-/// `OpenInRefl`
-pub fn openinrefl() -> @kernel.Thm {
-  thm_store.get("OpenInRefl")
 }
 
 ///|
@@ -1437,17 +1107,11 @@ fn step_138() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("TopspaceSubtopology", () => topspacesubtopology()),
-        @readable.Thm("CLOSED_IN_TOPSPACE", () => closed_in_topspace()),
+        @readable.Thm("TopspaceSubtopology", () => thm_store.get("TopspaceSubtopology")),
+        @readable.Thm("CLOSED_IN_TOPSPACE", () => thm_store.get("CLOSED_IN_TOPSPACE")),
       ],
     ),
   ))
-}
-
-///|
-/// `ClosedInRefl`
-pub fn closedinrefl() -> @kernel.Thm {
-  thm_store.get("ClosedInRefl")
 }
 
 ///|
@@ -1470,12 +1134,12 @@ fn step_140() -> Unit raise {
           @readable.by(
             @readable.fol,
             [
-              @readable.Thm("closed_in", () => closed_in()),
+              @readable.Thm("closed_in", () => thm_store.get("closed_in")),
               @readable.Label("H1"),
               @readable.Label("Xdef"),
-              @readable.Thm("OpenInSubtopology", () => openinsubtopology()),
-              @readable.Thm("OPEN_IN_SUBSET", () => open_in_subset()),
-              @readable.Thm("TopspaceSubtopology", () => topspacesubtopology()),
+              @readable.Thm("OpenInSubtopology", () => thm_store.get("OpenInSubtopology")),
+              @readable.Thm("OPEN_IN_SUBSET", () => thm_store.get("OPEN_IN_SUBSET")),
+              @readable.Thm("TopspaceSubtopology", () => thm_store.get("TopspaceSubtopology")),
             ],
           ),
         ),
@@ -1495,9 +1159,9 @@ fn step_140() -> Unit raise {
                       @simp.asm_simp_tac,
                       [
                         @readable.Label("H1"),
-                        @readable.Thm("OPEN_IN_SUBSET", () => open_in_subset()),
-                        @readable.Thm("DIFF_REFL", () => diff_refl()),
-                        @readable.Thm("SUBSET_DIFF", () => @sets.subset_diff()),
+                        @readable.Thm("OPEN_IN_SUBSET", () => thm_store.get("OPEN_IN_SUBSET")),
+                        @readable.Thm("DIFF_REFL", () => thm_store.get("DIFF_REFL")),
+                        @readable.Thm("SUBSET_DIFF", () => @sets.thm("SUBSET_DIFF")),
                       ],
                     ),
                   ],
@@ -1507,7 +1171,7 @@ fn step_140() -> Unit raise {
               @readable.exists("DIFF(X, D)"),
               @readable.by(
                 @simp.asm_simp_tac,
-                [@readable.Thm("SUBSET_DIFF", () => @sets.subset_diff())],
+                [@readable.Thm("SUBSET_DIFF", () => @sets.thm("SUBSET_DIFF"))],
               ),
             ],
           ),
@@ -1518,7 +1182,7 @@ fn step_140() -> Unit raise {
             @readable.Prev,
             @readable.Rule(@equal.gsym, @readable.Label("Xdef")),
             @readable.Label("H1"),
-            @readable.Thm("closed_in", () => closed_in()),
+            @readable.Thm("closed_in", () => thm_store.get("closed_in")),
           ],
         ),
         @readable.have(
@@ -1528,8 +1192,8 @@ fn step_140() -> Unit raise {
             @readable.set,
             [
               @readable.Label("Xdef"),
-              @readable.Thm("DIFF_REFL", () => diff_refl()),
-              @readable.Thm("INTER_SUBSET", () => @sets.inter_subset()),
+              @readable.Thm("DIFF_REFL", () => thm_store.get("DIFF_REFL")),
+              @readable.Thm("INTER_SUBSET", () => @sets.thm("INTER_SUBSET")),
             ],
           ),
         ),
@@ -1537,12 +1201,6 @@ fn step_140() -> Unit raise {
       ],
     ),
   ))
-}
-
-///|
-/// `ClosedInSubtopology`
-pub fn closedinsubtopology() -> @kernel.Thm {
-  thm_store.get("ClosedInSubtopology")
 }
 
 ///|
@@ -1555,24 +1213,18 @@ fn step_144() -> Unit raise {
         @readable.by(
           @readable.simplify,
           [
-            @readable.Thm("EMPTY_SUBSET", () => @sets.empty_subset()),
-            @readable.Thm("OpenInSubtopology", () => openinsubtopology()),
-            @readable.Thm("INTER_EMPTY", () => @sets.inter_empty()),
+            @readable.Thm("EMPTY_SUBSET", () => @sets.thm("EMPTY_SUBSET")),
+            @readable.Thm("OpenInSubtopology", () => thm_store.get("OpenInSubtopology")),
+            @readable.Thm("INTER_EMPTY", () => @sets.thm("INTER_EMPTY")),
           ],
         ),
         @readable.by(
           @readable.fol,
-          [@readable.Thm("OPEN_IN_EMPTY", () => open_in_empty())],
+          [@readable.Thm("OPEN_IN_EMPTY", () => thm_store.get("OPEN_IN_EMPTY"))],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `OPEN_IN_SUBTOPOLOGY_EMPTY`
-pub fn open_in_subtopology_empty() -> @kernel.Thm {
-  thm_store.get("OPEN_IN_SUBTOPOLOGY_EMPTY")
 }
 
 ///|
@@ -1585,24 +1237,18 @@ fn step_145() -> Unit raise {
         @readable.by(
           @readable.simplify,
           [
-            @readable.Thm("EMPTY_SUBSET", () => @sets.empty_subset()),
-            @readable.Thm("ClosedInSubtopology", () => closedinsubtopology()),
-            @readable.Thm("INTER_EMPTY", () => @sets.inter_empty()),
+            @readable.Thm("EMPTY_SUBSET", () => @sets.thm("EMPTY_SUBSET")),
+            @readable.Thm("ClosedInSubtopology", () => thm_store.get("ClosedInSubtopology")),
+            @readable.Thm("INTER_EMPTY", () => @sets.thm("INTER_EMPTY")),
           ],
         ),
         @readable.by(
           @readable.fol,
-          [@readable.Thm("CLOSED_IN_EMPTY", () => closed_in_empty())],
+          [@readable.Thm("CLOSED_IN_EMPTY", () => thm_store.get("CLOSED_IN_EMPTY"))],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `CLOSED_IN_SUBTOPOLOGY_EMPTY`
-pub fn closed_in_subtopology_empty() -> @kernel.Thm {
-  thm_store.get("CLOSED_IN_SUBTOPOLOGY_EMPTY")
 }
 
 ///|
@@ -1619,8 +1265,8 @@ fn step_147() -> Unit raise {
           @readable.by(
             @readable.simplify,
             [
-              @readable.Thm("SUBSET_REFL", () => @sets.subset_refl()),
-              @readable.Thm("TopspaceSubtopology", () => topspacesubtopology()),
+              @readable.Thm("SUBSET_REFL", () => @sets.thm("SUBSET_REFL")),
+              @readable.Thm("TopspaceSubtopology", () => thm_store.get("TopspaceSubtopology")),
             ],
           ),
         ),
@@ -1630,7 +1276,7 @@ fn step_147() -> Unit raise {
             @readable.Label("topXsub"),
             @readable.Rule(
               @equal.gsym,
-              @readable.Thm("Topology_Eq", () => topology_eq()),
+              @readable.Thm("Topology_Eq", () => thm_store.get("Topology_Eq")),
             ),
           ],
         ),
@@ -1639,26 +1285,20 @@ fn step_147() -> Unit raise {
           [
             @readable.ThmsTermRule(
               ths => tm => @meson.meson(ths, tm),
-              [@readable.Thm("SUBSET_REFL", () => @sets.subset_refl())],
+              [@readable.Thm("SUBSET_REFL", () => @sets.thm("SUBSET_REFL"))],
               "SUBSET(topspace(alpha), topspace(alpha))",
             ),
-            @readable.Thm("OpenInSubtopology", () => openinsubtopology()),
-            @readable.Thm("OPEN_IN_SUBSET", () => open_in_subset()),
+            @readable.Thm("OpenInSubtopology", () => thm_store.get("OpenInSubtopology")),
+            @readable.Thm("OPEN_IN_SUBSET", () => thm_store.get("OPEN_IN_SUBSET")),
             @readable.Thm(
               "SUBSET_INTER_ABSORPTION",
-              () => @sets.subset_inter_absorption(),
+              () => @sets.thm("SUBSET_INTER_ABSORPTION"),
             ),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `SUBTOPOLOGY_TOPSPACE`
-pub fn subtopology_topspace() -> @kernel.Thm {
-  thm_store.get("SUBTOPOLOGY_TOPSPACE")
 }
 
 ///|
@@ -1669,17 +1309,11 @@ fn step_149() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("OpenInSubtopology", () => openinsubtopology()),
-        @readable.Thm("INTER_SUBSET", () => @sets.inter_subset()),
+        @readable.Thm("OpenInSubtopology", () => thm_store.get("OpenInSubtopology")),
+        @readable.Thm("INTER_SUBSET", () => @sets.thm("INTER_SUBSET")),
       ],
     ),
   ))
-}
-
-///|
-/// `OpenInImpSubset`
-pub fn openinimpsubset() -> @kernel.Thm {
-  thm_store.get("OpenInImpSubset")
 }
 
 ///|
@@ -1690,17 +1324,11 @@ fn step_150() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("ClosedInSubtopology", () => closedinsubtopology()),
-        @readable.Thm("INTER_SUBSET", () => @sets.inter_subset()),
+        @readable.Thm("ClosedInSubtopology", () => thm_store.get("ClosedInSubtopology")),
+        @readable.Thm("INTER_SUBSET", () => @sets.thm("INTER_SUBSET")),
       ],
     ),
   ))
-}
-
-///|
-/// `ClosedInImpSubset`
-pub fn closedinimpsubset() -> @kernel.Thm {
-  thm_store.get("ClosedInImpSubset")
 }
 
 ///|
@@ -1718,8 +1346,8 @@ fn step_151() -> Unit raise {
             @readable.Label("Hu"),
             @readable.Label("Ht"),
             @readable.Label("Hu"),
-            @readable.Thm("UNION_SUBSET", () => @sets.union_subset()),
-            @readable.Thm("OpenInSubtopology", () => openinsubtopology()),
+            @readable.Thm("UNION_SUBSET", () => @sets.thm("UNION_SUBSET")),
+            @readable.Thm("OpenInSubtopology", () => thm_store.get("OpenInSubtopology")),
           ],
         ),
         @readable.intro_tac("sOpenSub_t sOpenSub_u"),
@@ -1740,7 +1368,7 @@ fn step_151() -> Unit raise {
               ths => tm => @meson.meson(ths, tm),
               [
                 @readable.Label("abExist"),
-                @readable.Thm("OPEN_IN_INTER", () => open_in_inter()),
+                @readable.Thm("OPEN_IN_INTER", () => thm_store.get("OPEN_IN_INTER")),
               ],
               "open_in(alpha, INTER(a, b))",
             ),
@@ -1750,12 +1378,6 @@ fn step_151() -> Unit raise {
       ],
     ),
   ))
-}
-
-///|
-/// `OpenInSubtopologyUnion`
-pub fn openinsubtopologyunion() -> @kernel.Thm {
-  thm_store.get("OpenInSubtopologyUnion")
 }
 
 ///|
@@ -1773,8 +1395,8 @@ fn step_152() -> Unit raise {
             @readable.Label("Hu"),
             @readable.Label("Ht"),
             @readable.Label("Hu"),
-            @readable.Thm("UNION_SUBSET", () => @sets.union_subset()),
-            @readable.Thm("ClosedInSubtopology", () => closedinsubtopology()),
+            @readable.Thm("UNION_SUBSET", () => @sets.thm("UNION_SUBSET")),
+            @readable.Thm("ClosedInSubtopology", () => thm_store.get("ClosedInSubtopology")),
           ],
         ),
         @readable.intro_tac("sClosedSub_t sClosedSub_u"),
@@ -1795,7 +1417,7 @@ fn step_152() -> Unit raise {
               ths => tm => @meson.meson(ths, tm),
               [
                 @readable.Label("abExist"),
-                @readable.Thm("CLOSED_IN_INTER", () => closed_in_inter()),
+                @readable.Thm("CLOSED_IN_INTER", () => thm_store.get("CLOSED_IN_INTER")),
               ],
               "closed_in(alpha, INTER(a, b))",
             ),
@@ -1805,12 +1427,6 @@ fn step_152() -> Unit raise {
       ],
     ),
   ))
-}
-
-///|
-/// `ClosedInSubtopologyUnion`
-pub fn closedinsubtopologyunion() -> @kernel.Thm {
-  thm_store.get("ClosedInSubtopologyUnion")
 }
 
 ///|
@@ -1830,7 +1446,7 @@ fn step_153() -> Unit raise {
             [
               @readable.Label("sOpenSub_t"),
               @readable.Label("H1"),
-              @readable.Thm("OpenInSubtopology", () => openinsubtopology()),
+              @readable.Thm("OpenInSubtopology", () => thm_store.get("OpenInSubtopology")),
             ],
           ),
         ),
@@ -1839,21 +1455,15 @@ fn step_153() -> Unit raise {
           [
             @readable.Prev,
             @readable.Label("tOpen"),
-            @readable.Thm("OPEN_IN_INTER", () => open_in_inter()),
-            @readable.Thm("INTER_ACI", () => @sets.inter_aci()),
+            @readable.Thm("OPEN_IN_INTER", () => thm_store.get("OPEN_IN_INTER")),
+            @readable.Thm("INTER_ACI", () => @sets.thm("INTER_ACI")),
             @readable.Label("H1"),
-            @readable.Thm("OpenInSubtopology", () => openinsubtopology()),
+            @readable.Thm("OpenInSubtopology", () => thm_store.get("OpenInSubtopology")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `OpenInSubtopologyInterOpen`
-pub fn openinsubtopologyinteropen() -> @kernel.Thm {
-  thm_store.get("OpenInSubtopologyInterOpen")
 }
 
 ///|
@@ -1864,17 +1474,11 @@ fn step_155() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("INTER_COMM", () => @sets.inter_comm()),
-        @readable.Thm("OpenInSubtopology", () => openinsubtopology()),
+        @readable.Thm("INTER_COMM", () => @sets.thm("INTER_COMM")),
+        @readable.Thm("OpenInSubtopology", () => thm_store.get("OpenInSubtopology")),
       ],
     ),
   ))
-}
-
-///|
-/// `OpenInOpenInter`
-pub fn openinopeninter() -> @kernel.Thm {
-  thm_store.get("OpenInOpenInter")
 }
 
 ///|
@@ -1885,18 +1489,12 @@ fn step_156() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("OPEN_IN_SUBSET", () => open_in_subset()),
-        @readable.Thm("SUBSET_INTER_ABSORPTION", () => @sets.subset_inter_absorption()),
-        @readable.Thm("OpenInSubtopology", () => openinsubtopology()),
+        @readable.Thm("OPEN_IN_SUBSET", () => thm_store.get("OPEN_IN_SUBSET")),
+        @readable.Thm("SUBSET_INTER_ABSORPTION", () => @sets.thm("SUBSET_INTER_ABSORPTION")),
+        @readable.Thm("OpenInSubtopology", () => thm_store.get("OpenInSubtopology")),
       ],
     ),
   ))
-}
-
-///|
-/// `OpenOpenInTrans`
-pub fn openopenintrans() -> @kernel.Thm {
-  thm_store.get("OpenOpenInTrans")
 }
 
 ///|
@@ -1907,18 +1505,12 @@ fn step_157() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("CLOSED_IN_SUBSET", () => closed_in_subset()),
-        @readable.Thm("SUBSET_INTER_ABSORPTION", () => @sets.subset_inter_absorption()),
-        @readable.Thm("ClosedInSubtopology", () => closedinsubtopology()),
+        @readable.Thm("CLOSED_IN_SUBSET", () => thm_store.get("CLOSED_IN_SUBSET")),
+        @readable.Thm("SUBSET_INTER_ABSORPTION", () => @sets.thm("SUBSET_INTER_ABSORPTION")),
+        @readable.Thm("ClosedInSubtopology", () => thm_store.get("ClosedInSubtopology")),
       ],
     ),
   ))
-}
-
-///|
-/// `ClosedClosedInTrans`
-pub fn closedclosedintrans() -> @kernel.Thm {
-  thm_store.get("ClosedClosedInTrans")
 }
 
 ///|
@@ -1929,17 +1521,11 @@ fn step_159() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("OpenInSubtopology", () => openinsubtopology()),
-        @readable.Thm("SUBSET_INTER_ABSORPTION", () => @sets.subset_inter_absorption()),
+        @readable.Thm("OpenInSubtopology", () => thm_store.get("OpenInSubtopology")),
+        @readable.Thm("SUBSET_INTER_ABSORPTION", () => @sets.thm("SUBSET_INTER_ABSORPTION")),
       ],
     ),
   ))
-}
-
-///|
-/// `OpenSubset`
-pub fn opensubset() -> @kernel.Thm {
-  thm_store.get("OpenSubset")
 }
 
 ///|
@@ -1950,18 +1536,12 @@ fn step_160() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("ClosedInSubtopology", () => closedinsubtopology()),
-        @readable.Thm("INTER_SUBSET", () => @sets.inter_subset()),
-        @readable.Thm("SUBSET_INTER_ABSORPTION", () => @sets.subset_inter_absorption()),
+        @readable.Thm("ClosedInSubtopology", () => thm_store.get("ClosedInSubtopology")),
+        @readable.Thm("INTER_SUBSET", () => @sets.thm("INTER_SUBSET")),
+        @readable.Thm("SUBSET_INTER_ABSORPTION", () => @sets.thm("SUBSET_INTER_ABSORPTION")),
       ],
     ),
   ))
-}
-
-///|
-/// `ClosedSubsetEq`
-pub fn closedsubseteq() -> @kernel.Thm {
-  thm_store.get("ClosedSubsetEq")
 }
 
 ///|
@@ -1981,7 +1561,7 @@ fn step_161() -> Unit raise {
             [
               @readable.Label("sClosedSub_t"),
               @readable.Label("H1"),
-              @readable.Thm("ClosedInSubtopology", () => closedinsubtopology()),
+              @readable.Thm("ClosedInSubtopology", () => thm_store.get("ClosedInSubtopology")),
             ],
           ),
         ),
@@ -1990,21 +1570,15 @@ fn step_161() -> Unit raise {
           [
             @readable.Prev,
             @readable.Label("tClosed"),
-            @readable.Thm("CLOSED_IN_INTER", () => closed_in_inter()),
-            @readable.Thm("INTER_ACI", () => @sets.inter_aci()),
+            @readable.Thm("CLOSED_IN_INTER", () => thm_store.get("CLOSED_IN_INTER")),
+            @readable.Thm("INTER_ACI", () => @sets.thm("INTER_ACI")),
             @readable.Label("H1"),
-            @readable.Thm("ClosedInSubtopology", () => closedinsubtopology()),
+            @readable.Thm("ClosedInSubtopology", () => thm_store.get("ClosedInSubtopology")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `ClosedInInterClosed`
-pub fn closedininterclosed() -> @kernel.Thm {
-  thm_store.get("ClosedInInterClosed")
 }
 
 ///|
@@ -2015,17 +1589,11 @@ fn step_162() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("INTER_COMM", () => @sets.inter_comm()),
-        @readable.Thm("ClosedInSubtopology", () => closedinsubtopology()),
+        @readable.Thm("INTER_COMM", () => @sets.thm("INTER_COMM")),
+        @readable.Thm("ClosedInSubtopology", () => thm_store.get("ClosedInSubtopology")),
       ],
     ),
   ))
-}
-
-///|
-/// `ClosedInClosedInter`
-pub fn closedinclosedinter() -> @kernel.Thm {
-  thm_store.get("ClosedInClosedInter")
 }
 
 ///|
@@ -2036,17 +1604,11 @@ fn step_163() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("ClosedInSubtopology", () => closedinsubtopology()),
-        @readable.Thm("SUBSET_INTER_ABSORPTION", () => @sets.subset_inter_absorption()),
+        @readable.Thm("ClosedInSubtopology", () => thm_store.get("ClosedInSubtopology")),
+        @readable.Thm("SUBSET_INTER_ABSORPTION", () => @sets.thm("SUBSET_INTER_ABSORPTION")),
       ],
     ),
   ))
-}
-
-///|
-/// `ClosedSubset`
-pub fn closedsubset() -> @kernel.Thm {
-  thm_store.get("ClosedSubset")
 }
 
 ///|
@@ -2062,7 +1624,7 @@ fn step_164() -> Unit raise {
           [
             @readable.Label("uSubset"),
             @readable.Label("tSubset"),
-            @readable.Thm("OpenInSubtopology", () => openinsubtopology()),
+            @readable.Thm("OpenInSubtopology", () => thm_store.get("OpenInSubtopology")),
           ],
         ),
         @readable.intro_tac("sOpen_u s_t t_u"),
@@ -2075,7 +1637,7 @@ fn step_164() -> Unit raise {
             [
               @readable.Label("uSubset"),
               @readable.Label("sOpen_u"),
-              @readable.Thm("OpenInSubtopology", () => openinsubtopology()),
+              @readable.Thm("OpenInSubtopology", () => thm_store.get("OpenInSubtopology")),
             ],
           ),
         ),
@@ -2086,12 +1648,6 @@ fn step_164() -> Unit raise {
       ],
     ),
   ))
-}
-
-///|
-/// `OpenInSubsetTrans`
-pub fn openinsubsettrans() -> @kernel.Thm {
-  thm_store.get("OpenInSubsetTrans")
 }
 
 ///|
@@ -2107,7 +1663,7 @@ fn step_165() -> Unit raise {
           [
             @readable.Label("uSubset"),
             @readable.Label("tSubset"),
-            @readable.Thm("ClosedInSubtopology", () => closedinsubtopology()),
+            @readable.Thm("ClosedInSubtopology", () => thm_store.get("ClosedInSubtopology")),
           ],
         ),
         @readable.intro_tac("sClosed_u s_t t_u"),
@@ -2120,7 +1676,7 @@ fn step_165() -> Unit raise {
             [
               @readable.Label("uSubset"),
               @readable.Label("sClosed_u"),
-              @readable.Thm("ClosedInSubtopology", () => closedinsubtopology()),
+              @readable.Thm("ClosedInSubtopology", () => thm_store.get("ClosedInSubtopology")),
             ],
           ),
         ),
@@ -2131,12 +1687,6 @@ fn step_165() -> Unit raise {
       ],
     ),
   ))
-}
-
-///|
-/// `ClosedInSubsetTrans`
-pub fn closedinsubsettrans() -> @kernel.Thm {
-  thm_store.get("ClosedInSubsetTrans")
 }
 
 ///|
@@ -2152,7 +1702,7 @@ fn step_166() -> Unit raise {
           [
             @readable.Label("H1"),
             @readable.Label("H2"),
-            @readable.Thm("OpenInSubtopology", () => openinsubtopology()),
+            @readable.Thm("OpenInSubtopology", () => thm_store.get("OpenInSubtopology")),
           ],
         ),
         @readable.by(
@@ -2160,20 +1710,14 @@ fn step_166() -> Unit raise {
           [
             @readable.Label("H1"),
             @readable.Label("H2"),
-            @readable.Thm("OpenInSubtopology", () => openinsubtopology()),
-            @readable.Thm("OPEN_IN_INTER", () => open_in_inter()),
-            @readable.Thm("INTER_ASSOC", () => @sets.inter_assoc()),
+            @readable.Thm("OpenInSubtopology", () => thm_store.get("OpenInSubtopology")),
+            @readable.Thm("OPEN_IN_INTER", () => thm_store.get("OPEN_IN_INTER")),
+            @readable.Thm("INTER_ASSOC", () => @sets.thm("INTER_ASSOC")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `OpenInTrans`
-pub fn openintrans() -> @kernel.Thm {
-  thm_store.get("OpenInTrans")
 }
 
 ///|
@@ -2184,17 +1728,11 @@ fn step_168() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("OpenInTrans", () => openintrans()),
-        @readable.Thm("OpenInRefl", () => openinrefl()),
+        @readable.Thm("OpenInTrans", () => thm_store.get("OpenInTrans")),
+        @readable.Thm("OpenInRefl", () => thm_store.get("OpenInRefl")),
       ],
     ),
   ))
-}
-
-///|
-/// `OpenInTransEq`
-pub fn openintranseq() -> @kernel.Thm {
-  thm_store.get("OpenInTransEq")
 }
 
 ///|
@@ -2205,17 +1743,11 @@ fn step_171() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("OpenInSubtopology", () => openinsubtopology()),
-        @readable.Thm("OPEN_IN_INTER", () => open_in_inter()),
+        @readable.Thm("OpenInSubtopology", () => thm_store.get("OpenInSubtopology")),
+        @readable.Thm("OPEN_IN_INTER", () => thm_store.get("OPEN_IN_INTER")),
       ],
     ),
   ))
-}
-
-///|
-/// `OpenInOpenTrans`
-pub fn openinopentrans() -> @kernel.Thm {
-  thm_store.get("OpenInOpenTrans")
 }
 
 ///|
@@ -2227,24 +1759,18 @@ fn step_172() -> Unit raise {
       [
         @readable.by(
           @readable.simplify,
-          [@readable.Thm("OpenInSubtopology", () => openinsubtopology())],
+          [@readable.Thm("OpenInSubtopology", () => thm_store.get("OpenInSubtopology"))],
         ),
         @readable.by(
           @readable.fol,
           [
-            @readable.Thm("OPEN_IN_INTER", () => open_in_inter()),
-            @readable.Thm("INTER_ASSOC", () => @sets.inter_assoc()),
+            @readable.Thm("OPEN_IN_INTER", () => thm_store.get("OPEN_IN_INTER")),
+            @readable.Thm("INTER_ASSOC", () => @sets.thm("INTER_ASSOC")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `OpenInSubtopologyTrans`
-pub fn openinsubtopologytrans() -> @kernel.Thm {
-  thm_store.get("OpenInSubtopologyTrans")
 }
 
 ///|
@@ -2257,13 +1783,13 @@ fn step_173() -> Unit raise {
         @readable.intro_tac("forall alpha u s, H1"),
         @readable.by(
           @readable.rewritel,
-          [@readable.Thm("OPEN_IN_SUBOPEN", () => open_in_subopen())],
+          [@readable.Thm("OPEN_IN_SUBOPEN", () => thm_store.get("OPEN_IN_SUBOPEN"))],
         ),
         @readable.by(
           @readable.simplify,
           [
             @readable.Label("H1"),
-            @readable.Thm("OpenInSubtopology", () => openinsubtopology()),
+            @readable.Thm("OpenInSubtopology", () => thm_store.get("OpenInSubtopology")),
           ],
         ),
         @readable.eq_tac(
@@ -2271,8 +1797,8 @@ fn step_173() -> Unit raise {
           @readable.by(
             @readable.fol,
             [
-              @readable.Thm("SUBSET", () => @sets.subset()),
-              @readable.Thm("IN_INTER", () => @sets.in_inter()),
+              @readable.Thm("SUBSET", () => @sets.thm("SUBSET")),
+              @readable.Thm("IN_INTER", () => @sets.thm("IN_INTER")),
             ],
           ),
         ),
@@ -2283,13 +1809,13 @@ fn step_173() -> Unit raise {
             [
               @readable.by(
                 @readable.simplify,
-                [@readable.Thm("SUBSET", () => @sets.subset())],
+                [@readable.Thm("SUBSET", () => @sets.thm("SUBSET"))],
               ),
               @readable.by(
                 @readable.fol,
                 [
                   @readable.Label("H2"),
-                  @readable.Thm("IN_INTER", () => @sets.in_inter()),
+                  @readable.Thm("IN_INTER", () => @sets.thm("IN_INTER")),
                 ],
               ),
             ],
@@ -2304,17 +1830,11 @@ fn step_173() -> Unit raise {
         ),
         @readable.by(
           @readable.fol,
-          [@readable.Prev, @readable.Thm("IN_INTER", () => @sets.in_inter())],
+          [@readable.Prev, @readable.Thm("IN_INTER", () => @sets.thm("IN_INTER"))],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `SubtopologyOpenInSubopen`
-pub fn subtopologyopeninsubopen() -> @kernel.Thm {
-  thm_store.get("SubtopologyOpenInSubopen")
 }
 
 ///|
@@ -2326,24 +1846,18 @@ fn step_177() -> Unit raise {
       [
         @readable.by(
           @readable.simplify,
-          [@readable.Thm("ClosedInSubtopology", () => closedinsubtopology())],
+          [@readable.Thm("ClosedInSubtopology", () => thm_store.get("ClosedInSubtopology"))],
         ),
         @readable.by(
           @readable.fol,
           [
-            @readable.Thm("CLOSED_IN_INTER", () => closed_in_inter()),
-            @readable.Thm("INTER_ASSOC", () => @sets.inter_assoc()),
+            @readable.Thm("CLOSED_IN_INTER", () => thm_store.get("CLOSED_IN_INTER")),
+            @readable.Thm("INTER_ASSOC", () => @sets.thm("INTER_ASSOC")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `ClosedInSubtopologyTrans`
-pub fn closedinsubtopologytrans() -> @kernel.Thm {
-  thm_store.get("ClosedInSubtopologyTrans")
 }
 
 ///|
@@ -2359,19 +1873,13 @@ fn step_178() -> Unit raise {
           [
             @readable.Label("H1"),
             @readable.Label("H2"),
-            @readable.Thm("ClosedInSubtopologyTrans", () => closedinsubtopologytrans()),
-            @readable.Thm("CLOSED_IN_TOPSPACE", () => closed_in_topspace()),
+            @readable.Thm("ClosedInSubtopologyTrans", () => thm_store.get("ClosedInSubtopologyTrans")),
+            @readable.Thm("CLOSED_IN_TOPSPACE", () => thm_store.get("CLOSED_IN_TOPSPACE")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `ClosedInSubtopologyTransEq`
-pub fn closedinsubtopologytranseq() -> @kernel.Thm {
-  thm_store.get("ClosedInSubtopologyTransEq")
 }
 
 ///|
@@ -2382,17 +1890,11 @@ fn step_180() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("ClosedInSubtopology", () => closedinsubtopology()),
-        @readable.Thm("CLOSED_IN_INTER", () => closed_in_inter()),
+        @readable.Thm("ClosedInSubtopology", () => thm_store.get("ClosedInSubtopology")),
+        @readable.Thm("CLOSED_IN_INTER", () => thm_store.get("CLOSED_IN_INTER")),
       ],
     ),
   ))
-}
-
-///|
-/// `ClosedInClosedTrans`
-pub fn closedinclosedtrans() -> @kernel.Thm {
-  thm_store.get("ClosedInClosedTrans")
 }
 
 ///|
@@ -2404,18 +1906,12 @@ fn step_181() -> Unit raise {
       [
         @readable.by(
           @readable.simplify,
-          [@readable.Thm("OpenInSubtopology", () => openinsubtopology())],
+          [@readable.Thm("OpenInSubtopology", () => thm_store.get("OpenInSubtopology"))],
         ),
         @readable.by(@readable.set, []),
       ],
     ),
   ))
-}
-
-///|
-/// `OpenInSubtopologyInterSubset`
-pub fn openinsubtopologyintersubset() -> @kernel.Thm {
-  thm_store.get("OpenInSubtopologyInterSubset")
 }
 
 ///|
@@ -2426,19 +1922,13 @@ fn step_182() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("OpenOpenInTrans", () => openopenintrans()),
-        @readable.Thm("OPEN_IN_SUBSET", () => open_in_subset()),
-        @readable.Thm("TopspaceSubtopology", () => topspacesubtopology()),
-        @readable.Thm("OpenInOpenTrans", () => openinopentrans()),
+        @readable.Thm("OpenOpenInTrans", () => thm_store.get("OpenOpenInTrans")),
+        @readable.Thm("OPEN_IN_SUBSET", () => thm_store.get("OPEN_IN_SUBSET")),
+        @readable.Thm("TopspaceSubtopology", () => thm_store.get("TopspaceSubtopology")),
+        @readable.Thm("OpenInOpenTrans", () => thm_store.get("OpenInOpenTrans")),
       ],
     ),
   ))
-}
-
-///|
-/// `OpenInOpenEq`
-pub fn openinopeneq() -> @kernel.Thm {
-  thm_store.get("OpenInOpenEq")
 }
 
 ///|
@@ -2449,19 +1939,13 @@ fn step_185() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("ClosedClosedInTrans", () => closedclosedintrans()),
-        @readable.Thm("CLOSED_IN_SUBSET", () => closed_in_subset()),
-        @readable.Thm("TopspaceSubtopology", () => topspacesubtopology()),
-        @readable.Thm("ClosedInClosedTrans", () => closedinclosedtrans()),
+        @readable.Thm("ClosedClosedInTrans", () => thm_store.get("ClosedClosedInTrans")),
+        @readable.Thm("CLOSED_IN_SUBSET", () => thm_store.get("CLOSED_IN_SUBSET")),
+        @readable.Thm("TopspaceSubtopology", () => thm_store.get("TopspaceSubtopology")),
+        @readable.Thm("ClosedInClosedTrans", () => thm_store.get("ClosedInClosedTrans")),
       ],
     ),
   ))
-}
-
-///|
-/// `ClosedInClosedEq`
-pub fn closedinclosedeq() -> @kernel.Thm {
-  thm_store.get("ClosedInClosedEq")
 }
 
 ///|
@@ -2472,17 +1956,11 @@ fn step_188() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("OpenInSubtopology", () => openinsubtopology()),
-        @readable.Thm("INTER_COMM", () => @sets.inter_comm()),
+        @readable.Thm("OpenInSubtopology", () => thm_store.get("OpenInSubtopology")),
+        @readable.Thm("INTER_COMM", () => @sets.thm("INTER_COMM")),
       ],
     ),
   ))
-}
-
-///|
-/// `OpenImpliesSubtopologyInterOpen`
-pub fn openimpliessubtopologyinteropen() -> @kernel.Thm {
-  thm_store.get("OpenImpliesSubtopologyInterOpen")
 }
 
 ///|
@@ -2506,7 +1984,7 @@ fn step_189() -> Unit raise {
             @readable.simplify,
             [
               @readable.Label("fDef"),
-              @readable.Thm("FORALL_IN_GSPEC", () => @sets.forall_in_gspec()),
+              @readable.Thm("FORALL_IN_GSPEC", () => @sets.thm("FORALL_IN_GSPEC")),
             ],
           ),
         ),
@@ -2517,7 +1995,7 @@ fn step_189() -> Unit raise {
             [
               @readable.Label("H1"),
               @readable.Prev,
-              @readable.Thm("OPEN_IN_UNIONS", () => open_in_unions()),
+              @readable.Thm("OPEN_IN_UNIONS", () => thm_store.get("OPEN_IN_UNIONS")),
             ],
             "open_in(alpha, UNIONS(f))",
           ),
@@ -2526,7 +2004,7 @@ fn step_189() -> Unit raise {
           @readable.simplify,
           [
             @readable.Label("fDef"),
-            @readable.Thm("UNIONS_GSPEC", () => @sets.unions_gspec()),
+            @readable.Thm("UNIONS_GSPEC", () => @sets.thm("UNIONS_GSPEC")),
           ],
         ),
         @readable.by(@readable.set, []),
@@ -2536,21 +2014,9 @@ fn step_189() -> Unit raise {
 }
 
 ///|
-/// `OPEN_IN_EXISTS_IN`
-pub fn open_in_exists_in() -> @kernel.Thm {
-  thm_store.get("OPEN_IN_EXISTS_IN")
-}
-
-///|
 /// Connected_DEF
 fn step_190() -> Unit raise {
   thm_store.set("Connected_DEF", @readable.newdefinition("∀ alpha : Topology[_], (Connected : (Topology[_]) -> Bool)(alpha) == !(∃ e1 : (_) -> Bool, ∃ e2 : (_) -> Bool, open_in(alpha, e1) && open_in(alpha, e2) && topspace(alpha) == UNION(e1, e2) && INTER(e1, e2) == {} && !(e1 == {}) && !(e2 == {}))"))
-}
-
-///|
-/// `Connected_DEF`
-pub fn connected_def() -> @kernel.Thm {
-  thm_store.get("Connected_DEF")
 }
 
 ///|
@@ -2570,20 +2036,14 @@ fn step_191() -> Unit raise {
           @readable.fol,
           [
             @readable.Label("H1"),
-            @readable.Thm("SUBSET_UNION", () => @sets.subset_union()),
+            @readable.Thm("SUBSET_UNION", () => @sets.thm("SUBSET_UNION")),
             @readable.Label("e12Complements"),
-            @readable.Thm("OPEN_IN_CLOSED_IN_EQ", () => open_in_closed_in_eq()),
+            @readable.Thm("OPEN_IN_CLOSED_IN_EQ", () => thm_store.get("OPEN_IN_CLOSED_IN_EQ")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `ConnectedClosedHelp`
-pub fn connectedclosedhelp() -> @kernel.Thm {
-  thm_store.get("ConnectedClosedHelp")
 }
 
 ///|
@@ -2595,21 +2055,15 @@ fn step_193() -> Unit raise {
       [
         @readable.by(
           @readable.rewrite,
-          [@readable.Thm("Connected_DEF", () => connected_def())],
+          [@readable.Thm("Connected_DEF", () => thm_store.get("Connected_DEF"))],
         ),
         @readable.by(
           @readable.fol,
-          [@readable.Thm("ConnectedClosedHelp", () => connectedclosedhelp())],
+          [@readable.Thm("ConnectedClosedHelp", () => thm_store.get("ConnectedClosedHelp"))],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `ConnectedClosed`
-pub fn connectedclosed() -> @kernel.Thm {
-  thm_store.get("ConnectedClosed")
 }
 
 ///|
@@ -2622,28 +2076,22 @@ fn step_196() -> Unit raise {
         @readable.by(
           @readable.simplify,
           [
-            @readable.Thm("Connected_DEF", () => connected_def()),
-            @readable.Thm("TopspaceSubtopology", () => topspacesubtopology()),
+            @readable.Thm("Connected_DEF", () => thm_store.get("Connected_DEF")),
+            @readable.Thm("TopspaceSubtopology", () => thm_store.get("TopspaceSubtopology")),
           ],
         ),
         @readable.by(
           @readable.fol,
           [
-            @readable.Thm("SUBSET_REFL", () => @sets.subset_refl()),
-            @readable.Thm("OpenInImpSubset", () => openinimpsubset()),
-            @readable.Thm("UNION_SUBSET", () => @sets.union_subset()),
-            @readable.Thm("SUBSET_ANTISYM", () => @sets.subset_antisym()),
+            @readable.Thm("SUBSET_REFL", () => @sets.thm("SUBSET_REFL")),
+            @readable.Thm("OpenInImpSubset", () => thm_store.get("OpenInImpSubset")),
+            @readable.Thm("UNION_SUBSET", () => @sets.thm("UNION_SUBSET")),
+            @readable.Thm("SUBSET_ANTISYM", () => @sets.thm("SUBSET_ANTISYM")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `ConnectedOpenIn`
-pub fn connectedopenin() -> @kernel.Thm {
-  thm_store.get("ConnectedOpenIn")
 }
 
 ///|
@@ -2656,28 +2104,22 @@ fn step_199() -> Unit raise {
         @readable.by(
           @readable.simplify,
           [
-            @readable.Thm("ConnectedClosed", () => connectedclosed()),
-            @readable.Thm("TopspaceSubtopology", () => topspacesubtopology()),
+            @readable.Thm("ConnectedClosed", () => thm_store.get("ConnectedClosed")),
+            @readable.Thm("TopspaceSubtopology", () => thm_store.get("TopspaceSubtopology")),
           ],
         ),
         @readable.by(
           @readable.fol,
           [
-            @readable.Thm("SUBSET_REFL", () => @sets.subset_refl()),
-            @readable.Thm("ClosedInImpSubset", () => closedinimpsubset()),
-            @readable.Thm("UNION_SUBSET", () => @sets.union_subset()),
-            @readable.Thm("SUBSET_ANTISYM", () => @sets.subset_antisym()),
+            @readable.Thm("SUBSET_REFL", () => @sets.thm("SUBSET_REFL")),
+            @readable.Thm("ClosedInImpSubset", () => thm_store.get("ClosedInImpSubset")),
+            @readable.Thm("UNION_SUBSET", () => @sets.thm("UNION_SUBSET")),
+            @readable.Thm("SUBSET_ANTISYM", () => @sets.thm("SUBSET_ANTISYM")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `ConnectedClosedIn`
-pub fn connectedclosedin() -> @kernel.Thm {
-  thm_store.get("ConnectedClosedIn")
 }
 
 ///|
@@ -2692,9 +2134,9 @@ fn step_202() -> Unit raise {
           @readable.simplify,
           [
             @readable.Label("H1"),
-            @readable.Thm("Connected_DEF", () => connected_def()),
-            @readable.Thm("OpenInSubtopology", () => openinsubtopology()),
-            @readable.Thm("TopspaceSubtopology", () => topspacesubtopology()),
+            @readable.Thm("Connected_DEF", () => thm_store.get("Connected_DEF")),
+            @readable.Thm("OpenInSubtopology", () => thm_store.get("OpenInSubtopology")),
+            @readable.Thm("TopspaceSubtopology", () => thm_store.get("TopspaceSubtopology")),
           ],
         ),
         @tactics.ap_term_tac,
@@ -2720,7 +2162,7 @@ fn step_202() -> Unit raise {
         ),
         @readable.by(
           @readable.rewrite,
-          [@readable.Thm("LEFT_IMP_EXISTS_THM", () => @theorems.left_imp_exists_thm())],
+          [@readable.Thm("LEFT_IMP_EXISTS_THM", () => @theorems.thm("LEFT_IMP_EXISTS_THM"))],
         ),
         @readable.intro_tac("forall e1 e2, e12Exist"),
         @readable.exists("INTER(e1, s)"),
@@ -2732,12 +2174,6 @@ fn step_202() -> Unit raise {
 }
 
 ///|
-/// `ConnectedSubtopology`
-pub fn connectedsubtopology() -> @kernel.Thm {
-  thm_store.get("ConnectedSubtopology")
-}
-
-///|
 /// ConnectedSubtopology_ALT
 fn step_204() -> Unit raise {
   thm_store.set("ConnectedSubtopology_ALT", @readable.prove(
@@ -2746,18 +2182,12 @@ fn step_204() -> Unit raise {
       [
         @readable.by(
           @readable.simplify,
-          [@readable.Thm("ConnectedSubtopology", () => connectedsubtopology())],
+          [@readable.Thm("ConnectedSubtopology", () => thm_store.get("ConnectedSubtopology"))],
         ),
         @readable.by(@readable.fol, []),
       ],
     ),
   ))
-}
-
-///|
-/// `ConnectedSubtopology_ALT`
-pub fn connectedsubtopology_alt() -> @kernel.Thm {
-  thm_store.get("ConnectedSubtopology_ALT")
 }
 
 ///|
@@ -2772,7 +2202,7 @@ fn step_206() -> Unit raise {
           @readable.simplify,
           [
             @readable.Label("H1"),
-            @readable.Thm("ConnectedSubtopology", () => connectedsubtopology()),
+            @readable.Thm("ConnectedSubtopology", () => thm_store.get("ConnectedSubtopology")),
           ],
         ),
         @tactics.ap_term_tac,
@@ -2785,7 +2215,7 @@ fn step_206() -> Unit raise {
                 [
                   @readable.Thm(
                     "LEFT_IMP_EXISTS_THM",
-                    () => @theorems.left_imp_exists_thm(),
+                    () => @theorems.thm("LEFT_IMP_EXISTS_THM"),
                   ),
                 ],
               ),
@@ -2795,11 +2225,11 @@ fn step_206() -> Unit raise {
               @readable.by(
                 @readable.simplify,
                 [
-                  @readable.Thm("OPEN_IN_SUBSET", () => open_in_subset()),
+                  @readable.Thm("OPEN_IN_SUBSET", () => thm_store.get("OPEN_IN_SUBSET")),
                   @readable.Label("H1"),
-                  @readable.Thm("SUBSET_DIFF", () => @sets.subset_diff()),
-                  @readable.Thm("DIFF_REFL", () => diff_refl()),
-                  @readable.Thm("closed_in", () => closed_in()),
+                  @readable.Thm("SUBSET_DIFF", () => @sets.thm("SUBSET_DIFF")),
+                  @readable.Thm("DIFF_REFL", () => thm_store.get("DIFF_REFL")),
+                  @readable.Thm("closed_in", () => thm_store.get("closed_in")),
                   @readable.Label("e12Exist"),
                 ],
               ),
@@ -2812,7 +2242,7 @@ fn step_206() -> Unit raise {
         ),
         @readable.by(
           @readable.rewrite,
-          [@readable.Thm("LEFT_IMP_EXISTS_THM", () => @theorems.left_imp_exists_thm())],
+          [@readable.Thm("LEFT_IMP_EXISTS_THM", () => @theorems.thm("LEFT_IMP_EXISTS_THM"))],
         ),
         @readable.intro_tac("forall e1 e2, e12Exist"),
         @readable.exists("DIFF(topspace(alpha), e2)"),
@@ -2822,16 +2252,16 @@ fn step_206() -> Unit raise {
           "e12Top",
           @readable.by(
             @readable.fol,
-            [@readable.Thm("closed_in", () => closed_in()), @readable.Label("e12Exist")],
+            [@readable.Thm("closed_in", () => thm_store.get("closed_in")), @readable.Label("e12Exist")],
           ),
         ),
         @readable.by(
           @readable.simplify,
           [
-            @readable.Thm("DIFF_REFL", () => diff_refl()),
-            @readable.Thm("SUBSET_DIFF", () => @sets.subset_diff()),
+            @readable.Thm("DIFF_REFL", () => thm_store.get("DIFF_REFL")),
+            @readable.Thm("SUBSET_DIFF", () => @sets.thm("SUBSET_DIFF")),
             @readable.Label("e12Top"),
-            @readable.Thm("OPEN_IN_CLOSED_IN", () => open_in_closed_in()),
+            @readable.Thm("OPEN_IN_CLOSED_IN", () => thm_store.get("OPEN_IN_CLOSED_IN")),
           ],
         ),
         @readable.by(
@@ -2841,12 +2271,6 @@ fn step_206() -> Unit raise {
       ],
     ),
   ))
-}
-
-///|
-/// `ConnectedClosedSubtopology`
-pub fn connectedclosedsubtopology() -> @kernel.Thm {
-  thm_store.get("ConnectedClosedSubtopology")
 }
 
 ///|
@@ -2861,7 +2285,7 @@ fn step_208() -> Unit raise {
           [
             @readable.Thm(
               "ConnectedClosedSubtopology",
-              () => connectedclosedsubtopology(),
+              () => thm_store.get("ConnectedClosedSubtopology"),
             ),
           ],
         ),
@@ -2869,12 +2293,6 @@ fn step_208() -> Unit raise {
       ],
     ),
   ))
-}
-
-///|
-/// `ConnectedClosedSubtopology_ALT`
-pub fn connectedclosedsubtopology_alt() -> @kernel.Thm {
-  thm_store.get("ConnectedClosedSubtopology_ALT")
 }
 
 ///|
@@ -2888,12 +2306,12 @@ fn step_210() -> Unit raise {
         @readable.by(
           @readable.simplify,
           [
-            @readable.Thm("Connected_DEF", () => connected_def()),
-            @readable.Thm("closed_in", () => closed_in()),
+            @readable.Thm("Connected_DEF", () => thm_store.get("Connected_DEF")),
+            @readable.Thm("closed_in", () => thm_store.get("closed_in")),
             @readable.TermRule(@class.taut, "(!(a : Bool) == (b : Bool)) == (a == !b)"),
-            @readable.Thm("NOT_FORALL_THM", () => @class.not_forall_thm()),
-            @readable.Thm("NOT_IMP", () => @class.not_imp()),
-            @readable.Thm("DE_MORGAN_THM", () => @class.de_morgan_thm()),
+            @readable.Thm("NOT_FORALL_THM", () => @class.thm("NOT_FORALL_THM")),
+            @readable.Thm("NOT_IMP", () => @class.thm("NOT_IMP")),
+            @readable.Thm("DE_MORGAN_THM", () => @class.thm("DE_MORGAN_THM")),
           ],
         ),
         @readable.eq_tac(
@@ -2905,7 +2323,7 @@ fn step_210() -> Unit raise {
                 [
                   @readable.Thm(
                     "LEFT_IMP_EXISTS_THM",
-                    () => @theorems.left_imp_exists_thm(),
+                    () => @theorems.thm("LEFT_IMP_EXISTS_THM"),
                   ),
                 ],
               ),
@@ -2933,7 +2351,7 @@ fn step_210() -> Unit raise {
         ),
         @readable.by(
           @readable.rewrite,
-          [@readable.Thm("LEFT_IMP_EXISTS_THM", () => @theorems.left_imp_exists_thm())],
+          [@readable.Thm("LEFT_IMP_EXISTS_THM", () => @theorems.thm("LEFT_IMP_EXISTS_THM"))],
         ),
         @readable.intro_tac("forall t, H1"),
         @readable.exists("t"),
@@ -2942,12 +2360,6 @@ fn step_210() -> Unit raise {
       ],
     ),
   ))
-}
-
-///|
-/// `ConnectedClopen`
-pub fn connectedclopen() -> @kernel.Thm {
-  thm_store.get("ConnectedClopen")
 }
 
 ///|
@@ -2964,7 +2376,7 @@ fn step_215() -> Unit raise {
             @readable.Label("H1"),
             @readable.Thm(
               "ConnectedClosedSubtopology",
-              () => connectedclosedsubtopology(),
+              () => thm_store.get("ConnectedClosedSubtopology"),
             ),
           ],
         ),
@@ -2978,7 +2390,7 @@ fn step_215() -> Unit raise {
                 [
                   @readable.Thm(
                     "LEFT_IMP_EXISTS_THM",
-                    () => @theorems.left_imp_exists_thm(),
+                    () => @theorems.thm("LEFT_IMP_EXISTS_THM"),
                   ),
                 ],
               ),
@@ -2993,7 +2405,7 @@ fn step_215() -> Unit raise {
                   @readable.Label("H4"),
                   @readable.Label("H7"),
                   @readable.Label("H8"),
-                  @readable.Thm("CLOSED_IN_INTER", () => closed_in_inter()),
+                  @readable.Thm("CLOSED_IN_INTER", () => thm_store.get("CLOSED_IN_INTER")),
                 ],
               ),
               @readable.by(
@@ -3005,7 +2417,7 @@ fn step_215() -> Unit raise {
         ),
         @readable.by(
           @readable.rewrite,
-          [@readable.Thm("LEFT_IMP_EXISTS_THM", () => @theorems.left_imp_exists_thm())],
+          [@readable.Thm("LEFT_IMP_EXISTS_THM", () => @theorems.thm("LEFT_IMP_EXISTS_THM"))],
         ),
         @readable.intro_tac("forall e1 e2, H3 H4 H5 H6 H7 H8"),
         @readable.exists("e1"),
@@ -3027,12 +2439,6 @@ fn step_215() -> Unit raise {
 }
 
 ///|
-/// `ConnectedClosedSet`
-pub fn connectedclosedset() -> @kernel.Thm {
-  thm_store.get("ConnectedClosedSet")
-}
-
-///|
 /// ConnectedOpenSet
 fn step_216() -> Unit raise {
   thm_store.set("ConnectedOpenSet", @readable.prove(
@@ -3044,8 +2450,8 @@ fn step_216() -> Unit raise {
           @readable.simplify,
           [
             @readable.Label("H1"),
-            @readable.Thm("OPEN_IN_SUBSET", () => open_in_subset()),
-            @readable.Thm("ConnectedSubtopology", () => connectedsubtopology()),
+            @readable.Thm("OPEN_IN_SUBSET", () => thm_store.get("OPEN_IN_SUBSET")),
+            @readable.Thm("ConnectedSubtopology", () => thm_store.get("ConnectedSubtopology")),
           ],
         ),
         @tactics.ap_term_tac,
@@ -3058,7 +2464,7 @@ fn step_216() -> Unit raise {
                 [
                   @readable.Thm(
                     "LEFT_IMP_EXISTS_THM",
-                    () => @theorems.left_imp_exists_thm(),
+                    () => @theorems.thm("LEFT_IMP_EXISTS_THM"),
                   ),
                 ],
               ),
@@ -3073,7 +2479,7 @@ fn step_216() -> Unit raise {
                   [
                     @readable.Label("H3"),
                     @readable.Label("H4"),
-                    @readable.Thm("OPEN_IN_SUBSET", () => open_in_subset()),
+                    @readable.Thm("OPEN_IN_SUBSET", () => thm_store.get("OPEN_IN_SUBSET")),
                   ],
                 ),
               ),
@@ -3083,7 +2489,7 @@ fn step_216() -> Unit raise {
                   @readable.Label("H1"),
                   @readable.Label("H3"),
                   @readable.Label("H4"),
-                  @readable.Thm("OPEN_IN_INTER", () => open_in_inter()),
+                  @readable.Thm("OPEN_IN_INTER", () => thm_store.get("OPEN_IN_INTER")),
                   @readable.Label("H7"),
                   @readable.Label("H8"),
                 ],
@@ -3101,7 +2507,7 @@ fn step_216() -> Unit raise {
         ),
         @readable.by(
           @readable.rewrite,
-          [@readable.Thm("LEFT_IMP_EXISTS_THM", () => @theorems.left_imp_exists_thm())],
+          [@readable.Thm("LEFT_IMP_EXISTS_THM", () => @theorems.thm("LEFT_IMP_EXISTS_THM"))],
         ),
         @readable.intro_tac("forall e1 e2, H3 H4 H5 H6 H7 H8"),
         @readable.exists("e1"),
@@ -3123,12 +2529,6 @@ fn step_216() -> Unit raise {
 }
 
 ///|
-/// `ConnectedOpenSet`
-pub fn connectedopenset() -> @kernel.Thm {
-  thm_store.get("ConnectedOpenSet")
-}
-
-///|
 /// ConnectedEmpty
 fn step_217() -> Unit raise {
   thm_store.set("ConnectedEmpty", @readable.prove(
@@ -3138,28 +2538,22 @@ fn step_217() -> Unit raise {
         @readable.by(
           @readable.simplify,
           [
-            @readable.Thm("Connected_DEF", () => connected_def()),
-            @readable.Thm("INTER_EMPTY", () => @sets.inter_empty()),
-            @readable.Thm("EMPTY_SUBSET", () => @sets.empty_subset()),
-            @readable.Thm("TopspaceSubtopology", () => topspacesubtopology()),
+            @readable.Thm("Connected_DEF", () => thm_store.get("Connected_DEF")),
+            @readable.Thm("INTER_EMPTY", () => @sets.thm("INTER_EMPTY")),
+            @readable.Thm("EMPTY_SUBSET", () => @sets.thm("EMPTY_SUBSET")),
+            @readable.Thm("TopspaceSubtopology", () => thm_store.get("TopspaceSubtopology")),
           ],
         ),
         @readable.by(
           @readable.fol,
           [
-            @readable.Thm("UNION_SUBSET", () => @sets.union_subset()),
-            @readable.Thm("SUBSET_EMPTY", () => @sets.subset_empty()),
+            @readable.Thm("UNION_SUBSET", () => @sets.thm("UNION_SUBSET")),
+            @readable.Thm("SUBSET_EMPTY", () => @sets.thm("SUBSET_EMPTY")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `ConnectedEmpty`
-pub fn connectedempty() -> @kernel.Thm {
-  thm_store.get("ConnectedEmpty")
 }
 
 ///|
@@ -3172,21 +2566,15 @@ fn step_219() -> Unit raise {
         @readable.by(
           @readable.simplify,
           [
-            @readable.Thm("Connected_DEF", () => connected_def()),
-            @readable.Thm("SING_SUBSET", () => @sets.sing_subset()),
-            @readable.Thm("TopspaceSubtopology", () => topspacesubtopology()),
+            @readable.Thm("Connected_DEF", () => thm_store.get("Connected_DEF")),
+            @readable.Thm("SING_SUBSET", () => @sets.thm("SING_SUBSET")),
+            @readable.Thm("TopspaceSubtopology", () => thm_store.get("TopspaceSubtopology")),
           ],
         ),
         @readable.by(@readable.set, []),
       ],
     ),
   ))
-}
-
-///|
-/// `ConnectedSing`
-pub fn connectedsing() -> @kernel.Thm {
-  thm_store.get("ConnectedSing")
 }
 
 ///|
@@ -3201,9 +2589,9 @@ fn step_221() -> Unit raise {
           @readable.simplify,
           [
             @readable.Label("H1"),
-            @readable.Thm("ConnectedSubtopology", () => connectedsubtopology()),
-            @readable.Thm("UNIONS_SUBSET", () => @sets.unions_subset()),
-            @readable.Thm("NOT_EXISTS_THM", () => @class.not_exists_thm()),
+            @readable.Thm("ConnectedSubtopology", () => thm_store.get("ConnectedSubtopology")),
+            @readable.Thm("UNIONS_SUBSET", () => @sets.thm("UNIONS_SUBSET")),
+            @readable.Thm("NOT_EXISTS_THM", () => @class.thm("NOT_EXISTS_THM")),
           ],
         ),
         @readable.intro_tac("allConnected PnotDisjoint, forall [d/e1] [e/e2]"),
@@ -3215,8 +2603,8 @@ fn step_221() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("PnotDisjoint"),
-              @readable.Thm("MEMBER_NOT_EMPTY", () => @sets.member_not_empty()),
-              @readable.Thm("IN_INTERS", () => @sets.in_inters()),
+              @readable.Thm("MEMBER_NOT_EMPTY", () => @sets.thm("MEMBER_NOT_EMPTY")),
+              @readable.Thm("IN_INTERS", () => @sets.thm("IN_INTERS")),
             ],
           ),
         ),
@@ -3281,12 +2669,6 @@ fn step_221() -> Unit raise {
 }
 
 ///|
-/// `ConnectedUnions`
-pub fn connectedunions() -> @kernel.Thm {
-  thm_store.get("ConnectedUnions")
-}
-
-///|
 /// ConnectedUnion
 fn step_227() -> Unit raise {
   thm_store.set("ConnectedUnion", @readable.prove(
@@ -3298,11 +2680,11 @@ fn step_227() -> Unit raise {
           [
             @readable.Rule(
               @equal.gsym,
-              @readable.Thm("UNIONS_2", () => @sets.unions_2()),
+              @readable.Thm("UNIONS_2", () => @sets.thm("UNIONS_2")),
             ),
             @readable.Rule(
               @equal.gsym,
-              @readable.Thm("INTERS_2", () => @sets.inters_2()),
+              @readable.Thm("INTERS_2", () => @sets.thm("INTERS_2")),
             ),
           ],
         ),
@@ -3323,18 +2705,12 @@ fn step_227() -> Unit raise {
             @readable.Label("stEuclidean"),
             @readable.Prev,
             @readable.Label("H3"),
-            @readable.Thm("ConnectedUnions", () => connectedunions()),
+            @readable.Thm("ConnectedUnions", () => thm_store.get("ConnectedUnions")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `ConnectedUnion`
-pub fn connectedunion() -> @kernel.Thm {
-  thm_store.get("ConnectedUnion")
 }
 
 ///|
@@ -3362,11 +2738,11 @@ fn step_229() -> Unit raise {
             [
               @readable.Label("uSubset"),
               @readable.Label("sOpen"),
-              @readable.Thm("OPEN_IN_SUBSET", () => open_in_subset()),
+              @readable.Thm("OPEN_IN_SUBSET", () => thm_store.get("OPEN_IN_SUBSET")),
               @readable.Label("tClosed"),
-              @readable.Thm("closed_in", () => closed_in()),
-              @readable.Thm("SUBSET_DIFF", () => @sets.subset_diff()),
-              @readable.Thm("SUBSET_TRANS", () => @sets.subset_trans()),
+              @readable.Thm("closed_in", () => thm_store.get("closed_in")),
+              @readable.Thm("SUBSET_DIFF", () => @sets.thm("SUBSET_DIFF")),
+              @readable.Thm("SUBSET_TRANS", () => @sets.thm("SUBSET_TRANS")),
             ],
           ),
         ),
@@ -3375,12 +2751,12 @@ fn step_229() -> Unit raise {
           [
             @readable.Label("uSubset"),
             @readable.Prev,
-            @readable.Thm("ConnectedSubtopology", () => connectedsubtopology()),
+            @readable.Thm("ConnectedSubtopology", () => thm_store.get("ConnectedSubtopology")),
           ],
         ),
         @readable.by(
           @readable.rewrite,
-          [@readable.Thm("LEFT_IMP_EXISTS_THM", () => @theorems.left_imp_exists_thm())],
+          [@readable.Thm("LEFT_IMP_EXISTS_THM", () => @theorems.thm("LEFT_IMP_EXISTS_THM"))],
         ),
         @readable.intro_tac("forall [v/e1] [w/e2]"),
         @readable.intro_tac(
@@ -3388,7 +2764,7 @@ fn step_229() -> Unit raise {
         ),
         @readable.by(
           @readable.rewrite,
-          [@readable.Thm("NOT_EXISTS_THM", () => @class.not_exists_thm())],
+          [@readable.Thm("NOT_EXISTS_THM", () => @class.thm("NOT_EXISTS_THM"))],
         ),
         @readable.intro_tac("t_sConnected"),
         @readable.have(
@@ -3434,8 +2810,8 @@ fn step_229() -> Unit raise {
                     @readable.Label("wOpen"),
                     @readable.Label("sOpen"),
                     @readable.Label("tClosed"),
-                    @readable.Thm("OPEN_IN_UNION", () => open_in_union()),
-                    @readable.Thm("OPEN_IN_DIFF", () => open_in_diff()),
+                    @readable.Thm("OPEN_IN_UNION", () => thm_store.get("OPEN_IN_UNION")),
+                    @readable.Thm("OPEN_IN_DIFF", () => thm_store.get("OPEN_IN_DIFF")),
                   ],
                 ),
                 @readable.by(
@@ -3463,8 +2839,8 @@ fn step_229() -> Unit raise {
                     @readable.Label("wOpen"),
                     @readable.Label("sOpen"),
                     @readable.Label("tClosed"),
-                    @readable.Thm("OPEN_IN_UNION", () => open_in_union()),
-                    @readable.Thm("OPEN_IN_DIFF", () => open_in_diff()),
+                    @readable.Thm("OPEN_IN_UNION", () => thm_store.get("OPEN_IN_UNION")),
+                    @readable.Thm("OPEN_IN_DIFF", () => thm_store.get("OPEN_IN_DIFF")),
                   ],
                 ),
                 @readable.by(
@@ -3489,12 +2865,6 @@ fn step_229() -> Unit raise {
 }
 
 ///|
-/// `ConnectedDiffOpenFromClosed`
-pub fn connecteddiffopenfromclosed() -> @kernel.Thm {
-  thm_store.get("ConnectedDiffOpenFromClosed")
-}
-
-///|
 /// ConnectedDisjointUnionsOpenUniquePart1
 fn step_233() -> Unit raise {
   thm_store.set("ConnectedDisjointUnionsOpenUniquePart1", @readable.prove(
@@ -3511,7 +2881,7 @@ fn step_233() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("fConn"),
-              @readable.Thm("OPEN_IN_SUBSET", () => open_in_subset()),
+              @readable.Thm("OPEN_IN_SUBSET", () => thm_store.get("OPEN_IN_SUBSET")),
             ],
           ),
         ),
@@ -3522,11 +2892,11 @@ fn step_233() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("f'Conn"),
-              @readable.Thm("OPEN_IN_SUBSET", () => open_in_subset()),
+              @readable.Thm("OPEN_IN_SUBSET", () => thm_store.get("OPEN_IN_SUBSET")),
             ],
           ),
         ),
-        @readable.by(@readable.rewrite, [@readable.Thm("SUBSET", () => @sets.subset())]),
+        @readable.by(@readable.rewrite, [@readable.Thm("SUBSET", () => @sets.thm("SUBSET"))]),
         @readable.intro_tac("forall [b], bs"),
         @readable.assuming(
           "!IN(b, t)",
@@ -3545,8 +2915,8 @@ fn step_233() -> Unit raise {
                 [
                   @readable.Label("tf'"),
                   @readable.Label("f'Conn"),
-                  @readable.Thm("IN_DELETE", () => @sets.in_delete()),
-                  @readable.Thm("OPEN_IN_UNIONS", () => open_in_unions()),
+                  @readable.Thm("IN_DELETE", () => @sets.thm("IN_DELETE")),
+                  @readable.Thm("OPEN_IN_UNIONS", () => thm_store.get("OPEN_IN_UNIONS")),
                 ],
               ),
               @readable.conj_tac(
@@ -3574,18 +2944,18 @@ fn step_233() -> Unit raise {
               @readable.by(
                 @readable.rewrite,
                 [
-                  @readable.Thm("INTER_UNIONS", () => @sets.inter_unions()),
-                  @readable.Thm("EMPTY_UNIONS", () => @sets.empty_unions()),
-                  @readable.Thm("FORALL_IN_GSPEC", () => @sets.forall_in_gspec()),
+                  @readable.Thm("INTER_UNIONS", () => @sets.thm("INTER_UNIONS")),
+                  @readable.Thm("EMPTY_UNIONS", () => @sets.thm("EMPTY_UNIONS")),
+                  @readable.Thm("FORALL_IN_GSPEC", () => @sets.thm("FORALL_IN_GSPEC")),
                 ],
               ),
               @readable.by(
                 @readable.rewrite,
                 [
-                  @readable.Thm("IN_DELETE", () => @sets.in_delete()),
+                  @readable.Thm("IN_DELETE", () => @sets.thm("IN_DELETE")),
                   @readable.Rule(
                     @equal.gsym,
-                    @readable.Thm("DISJOINT", () => @sets.disjoint()),
+                    @readable.Thm("DISJOINT", () => @sets.thm("DISJOINT")),
                   ),
                 ],
               ),
@@ -3594,7 +2964,7 @@ fn step_233() -> Unit raise {
                 [
                   @readable.Label("pDISJf'"),
                   @readable.Label("tf'"),
-                  @readable.Thm("pairwise", () => @sets.pairwise()),
+                  @readable.Thm("pairwise", () => @sets.thm("pairwise")),
                 ],
               ),
             ],
@@ -3607,18 +2977,12 @@ fn step_233() -> Unit raise {
             @readable.Label("sf"),
             @readable.Label("fTop"),
             @readable.Label("fConn"),
-            @readable.Thm("ConnectedSubtopology", () => connectedsubtopology()),
+            @readable.Thm("ConnectedSubtopology", () => thm_store.get("ConnectedSubtopology")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `ConnectedDisjointUnionsOpenUniquePart1`
-pub fn connecteddisjointunionsopenuniquepart1() -> @kernel.Thm {
-  thm_store.get("ConnectedDisjointUnionsOpenUniquePart1")
 }
 
 ///|
@@ -3632,13 +2996,13 @@ fn step_238() -> Unit raise {
           @tactics.match_mp_tac,
           @readable.ThmsTermRule(
             ths => tm => @meson.meson(ths, tm),
-            [@readable.Thm("SUBSET_ANTISYM", () => @sets.subset_antisym())],
+            [@readable.Thm("SUBSET_ANTISYM", () => @sets.thm("SUBSET_ANTISYM"))],
             "(∀ alpha : _, ∀ s : (_) -> Bool, ∀ t : (_) -> Bool, (P : (_, (_) -> Bool, (_) -> Bool) -> Bool)(alpha, s, t) → P(alpha, t, s)) && (∀ alpha : _, ∀ s : (_) -> Bool, ∀ t : (_) -> Bool, P(alpha, s, t) → SUBSET(s, t)) → (∀ alpha : _, ∀ s : (_) -> Bool, ∀ t : (_) -> Bool, P(alpha, s, t) → s == t)",
           ),
         ),
         @readable.conj_tac("Left", @readable.by(@readable.fol, [])),
         @readable.intro_tac("forall alpha f f', pDISJf pDISJf' fConn f'Conn Uf_Uf'"),
-        @readable.by(@readable.rewrite, [@readable.Thm("SUBSET", () => @sets.subset())]),
+        @readable.by(@readable.rewrite, [@readable.Thm("SUBSET", () => @sets.thm("SUBSET"))]),
         @readable.intro_tac("forall [s], sf"),
         @readable.consider(
           "t a",
@@ -3656,7 +3020,7 @@ fn step_238() -> Unit raise {
             ["alpha", "f", "f'", "s", "t"],
             @readable.Thm(
               "ConnectedDisjointUnionsOpenUniquePart1",
-              () => connecteddisjointunionsopenuniquepart1(),
+              () => thm_store.get("ConnectedDisjointUnionsOpenUniquePart1"),
             ),
           ),
         ),
@@ -3667,7 +3031,7 @@ fn step_238() -> Unit raise {
             ["alpha", "f'", "f", "t", "s"],
             @readable.Thm(
               "ConnectedDisjointUnionsOpenUniquePart1",
-              () => connecteddisjointunionsopenuniquepart1(),
+              () => thm_store.get("ConnectedDisjointUnionsOpenUniquePart1"),
             ),
           ),
         ),
@@ -3681,19 +3045,13 @@ fn step_238() -> Unit raise {
             @readable.Label("Uf_Uf'"),
             @readable.Label("sf"),
             @readable.Label("taExist"),
-            @readable.Thm("SUBSET_ANTISYM", () => @sets.subset_antisym()),
+            @readable.Thm("SUBSET_ANTISYM", () => @sets.thm("SUBSET_ANTISYM")),
             @readable.Label("taExist"),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `ConnectedDisjointUnionsOpenUnique`
-pub fn connecteddisjointunionsopenunique() -> @kernel.Thm {
-  thm_store.get("ConnectedDisjointUnionsOpenUnique")
 }
 
 ///|
@@ -3716,8 +3074,8 @@ fn step_241() -> Unit raise {
           @readable.by(
             @readable.fol,
             [
-              @readable.Thm("UNION_COMM", () => @sets.union_comm()),
-              @readable.Thm("INTER_COMM", () => @sets.inter_comm()),
+              @readable.Thm("UNION_COMM", () => @sets.thm("UNION_COMM")),
+              @readable.Thm("INTER_COMM", () => @sets.thm("INTER_COMM")),
             ],
           ),
         ),
@@ -3740,9 +3098,9 @@ fn step_241() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("stUnionTop"),
-              @readable.Thm("UNION_SUBSET", () => @sets.union_subset()),
-              @readable.Thm("INTER_SUBSET", () => @sets.inter_subset()),
-              @readable.Thm("SUBSET_TRANS", () => @sets.subset_trans()),
+              @readable.Thm("UNION_SUBSET", () => @sets.thm("UNION_SUBSET")),
+              @readable.Thm("INTER_SUBSET", () => @sets.thm("INTER_SUBSET")),
+              @readable.Thm("SUBSET_TRANS", () => @sets.thm("SUBSET_TRANS")),
             ],
           ),
         ),
@@ -3752,7 +3110,7 @@ fn step_241() -> Unit raise {
             @readable.Label("stUnionTop"),
             @readable.Thm(
               "ConnectedClosedSubtopology",
-              () => connectedclosedsubtopology(),
+              () => thm_store.get("ConnectedClosedSubtopology"),
             ),
           ],
         ),
@@ -3767,7 +3125,7 @@ fn step_241() -> Unit raise {
                 @readable.TermsRule(
                   tms => th => @bool.ispecl(tms, th),
                   ["alpha", "s"],
-                  @readable.Thm("ConnectedClosedSet", () => connectedclosedset()),
+                  @readable.Thm("ConnectedClosedSet", () => thm_store.get("ConnectedClosedSet")),
                 ),
               ),
               @readable.by(
@@ -3798,7 +3156,7 @@ fn step_241() -> Unit raise {
               @readable.Prev,
               @readable.Thm(
                 "ConnectedClosedSubtopology_ALT",
-                () => connectedclosedsubtopology_alt(),
+                () => thm_store.get("ConnectedClosedSubtopology_ALT"),
               ),
             ],
           ),
@@ -3819,7 +3177,7 @@ fn step_241() -> Unit raise {
                   [
                     @readable.Label("tClosed"),
                     @readable.Label("sDisConn"),
-                    @readable.Thm("CLOSED_IN_UNION", () => closed_in_union()),
+                    @readable.Thm("CLOSED_IN_UNION", () => thm_store.get("CLOSED_IN_UNION")),
                   ],
                 ),
                 @readable.by(
@@ -3841,7 +3199,7 @@ fn step_241() -> Unit raise {
                   [
                     @readable.Label("tClosed"),
                     @readable.Label("sDisConn"),
-                    @readable.Thm("CLOSED_IN_UNION", () => closed_in_union()),
+                    @readable.Thm("CLOSED_IN_UNION", () => thm_store.get("CLOSED_IN_UNION")),
                   ],
                 ),
                 @readable.by(
@@ -3859,12 +3217,6 @@ fn step_241() -> Unit raise {
       ),
     ),
   ))
-}
-
-///|
-/// `ConnectedFromClosedUnionAndInter`
-pub fn connectedfromclosedunionandinter() -> @kernel.Thm {
-  thm_store.get("ConnectedFromClosedUnionAndInter")
 }
 
 ///|
@@ -3887,8 +3239,8 @@ fn step_245() -> Unit raise {
           @readable.by(
             @readable.fol,
             [
-              @readable.Thm("UNION_COMM", () => @sets.union_comm()),
-              @readable.Thm("INTER_COMM", () => @sets.inter_comm()),
+              @readable.Thm("UNION_COMM", () => @sets.thm("UNION_COMM")),
+              @readable.Thm("INTER_COMM", () => @sets.thm("INTER_COMM")),
             ],
           ),
         ),
@@ -3911,9 +3263,9 @@ fn step_245() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("stUnionTop"),
-              @readable.Thm("UNION_SUBSET", () => @sets.union_subset()),
-              @readable.Thm("INTER_SUBSET", () => @sets.inter_subset()),
-              @readable.Thm("SUBSET_TRANS", () => @sets.subset_trans()),
+              @readable.Thm("UNION_SUBSET", () => @sets.thm("UNION_SUBSET")),
+              @readable.Thm("INTER_SUBSET", () => @sets.thm("INTER_SUBSET")),
+              @readable.Thm("SUBSET_TRANS", () => @sets.thm("SUBSET_TRANS")),
             ],
           ),
         ),
@@ -3921,7 +3273,7 @@ fn step_245() -> Unit raise {
           @readable.simplify,
           [
             @readable.Label("stUnionTop"),
-            @readable.Thm("ConnectedSubtopology", () => connectedsubtopology()),
+            @readable.Thm("ConnectedSubtopology", () => thm_store.get("ConnectedSubtopology")),
           ],
         ),
         @readable.consider(
@@ -3935,7 +3287,7 @@ fn step_245() -> Unit raise {
                 @readable.TermsRule(
                   tms => th => @bool.ispecl(tms, th),
                   ["alpha", "s"],
-                  @readable.Thm("ConnectedOpenSet", () => connectedopenset()),
+                  @readable.Thm("ConnectedOpenSet", () => thm_store.get("ConnectedOpenSet")),
                 ),
               ),
               @readable.by(
@@ -3966,7 +3318,7 @@ fn step_245() -> Unit raise {
               @readable.Prev,
               @readable.Thm(
                 "ConnectedSubtopology_ALT",
-                () => connectedsubtopology_alt(),
+                () => thm_store.get("ConnectedSubtopology_ALT"),
               ),
             ],
           ),
@@ -3987,7 +3339,7 @@ fn step_245() -> Unit raise {
                   [
                     @readable.Label("tOpen"),
                     @readable.Label("sDisConn"),
-                    @readable.Thm("OPEN_IN_UNION", () => open_in_union()),
+                    @readable.Thm("OPEN_IN_UNION", () => thm_store.get("OPEN_IN_UNION")),
                   ],
                 ),
                 @readable.by(
@@ -4009,7 +3361,7 @@ fn step_245() -> Unit raise {
                   [
                     @readable.Label("tOpen"),
                     @readable.Label("sDisConn"),
-                    @readable.Thm("OPEN_IN_UNION", () => open_in_union()),
+                    @readable.Thm("OPEN_IN_UNION", () => thm_store.get("OPEN_IN_UNION")),
                   ],
                 ),
                 @readable.by(
@@ -4027,12 +3379,6 @@ fn step_245() -> Unit raise {
       ),
     ),
   ))
-}
-
-///|
-/// `ConnectedFromOpenUnionAndInter`
-pub fn connectedfromopenunionandinter() -> @kernel.Thm {
-  thm_store.get("ConnectedFromOpenUnionAndInter")
 }
 
 ///|
@@ -4055,7 +3401,7 @@ fn step_248() -> Unit raise {
                 @readable.simplify,
                 [
                   @readable.Label("sTop"),
-                  @readable.Thm("ConnectedOpenIn", () => connectedopenin()),
+                  @readable.Thm("ConnectedOpenIn", () => thm_store.get("ConnectedOpenIn")),
                 ],
               ),
               @readable.exists(
@@ -4070,16 +3416,16 @@ fn step_248() -> Unit raise {
                   [
                     @readable.by(
                       @simp.once_rewrite_tac,
-                      [@readable.Thm("OPEN_IN_SUBOPEN", () => open_in_subopen())],
+                      [@readable.Thm("OPEN_IN_SUBOPEN", () => thm_store.get("OPEN_IN_SUBOPEN"))],
                     ),
                     @readable.intro_tac("forall [c]"),
                     @readable.by(
                       @readable.rewrite,
-                      [@readable.Thm("IN_ELIM_THM", () => @sets.in_elim_thm())],
+                      [@readable.Thm("IN_ELIM_THM", () => @sets.thm("IN_ELIM_THM"))],
                     ),
                     @readable.by_thm(
                       @tactics.match_mp_tac,
-                      @readable.Thm("MONO_EXISTS", () => @theorems.mono_exists()),
+                      @readable.Thm("MONO_EXISTS", () => @theorems.thm("MONO_EXISTS")),
                     ),
                     @readable.by(@readable.set, [@readable.Label("atOpenImplies_ztPz")]),
                   ],
@@ -4091,16 +3437,16 @@ fn step_248() -> Unit raise {
                   [
                     @readable.by(
                       @simp.once_rewrite_tac,
-                      [@readable.Thm("OPEN_IN_SUBOPEN", () => open_in_subopen())],
+                      [@readable.Thm("OPEN_IN_SUBOPEN", () => thm_store.get("OPEN_IN_SUBOPEN"))],
                     ),
                     @readable.intro_tac("forall [c]"),
                     @readable.by(
                       @readable.rewrite,
-                      [@readable.Thm("IN_ELIM_THM", () => @sets.in_elim_thm())],
+                      [@readable.Thm("IN_ELIM_THM", () => @sets.thm("IN_ELIM_THM"))],
                     ),
                     @readable.by_thm(
                       @tactics.match_mp_tac,
-                      @readable.Thm("MONO_EXISTS", () => @theorems.mono_exists()),
+                      @readable.Thm("MONO_EXISTS", () => @theorems.thm("MONO_EXISTS")),
                     ),
                     @readable.by(@readable.set, [@readable.Label("atOpenImplies_ztPz")]),
                   ],
@@ -4113,9 +3459,9 @@ fn step_248() -> Unit raise {
                     @readable.by(
                       @readable.rewrite,
                       [
-                        @readable.Thm("SUBSET", () => @sets.subset()),
-                        @readable.Thm("IN_ELIM_THM", () => @sets.in_elim_thm()),
-                        @readable.Thm("IN_UNION", () => @sets.in_union()),
+                        @readable.Thm("SUBSET", () => @sets.thm("SUBSET")),
+                        @readable.Thm("IN_ELIM_THM", () => @sets.thm("IN_ELIM_THM")),
+                        @readable.Thm("IN_UNION", () => @sets.thm("IN_UNION")),
                       ],
                     ),
                     @readable.intro_tac("forall [c], cs"),
@@ -4149,10 +3495,10 @@ fn step_248() -> Unit raise {
               @readable.by(
                 @readable.rewrite,
                 [
-                  @readable.Thm("EXTENSION", () => @sets.extension()),
-                  @readable.Thm("IN_INTER", () => @sets.in_inter()),
-                  @readable.Thm("NOT_IN_EMPTY", () => @sets.not_in_empty()),
-                  @readable.Thm("IN_ELIM_THM", () => @sets.in_elim_thm()),
+                  @readable.Thm("EXTENSION", () => @sets.thm("EXTENSION")),
+                  @readable.Thm("IN_INTER", () => @sets.thm("IN_INTER")),
+                  @readable.Thm("NOT_IN_EMPTY", () => @sets.thm("NOT_IN_EMPTY")),
+                  @readable.Thm("IN_ELIM_THM", () => @sets.thm("IN_ELIM_THM")),
                 ],
               ),
               @readable.intro_tac("forall [c]"),
@@ -4186,7 +3532,7 @@ fn step_248() -> Unit raise {
                 [
                   @readable.Label("tExists"),
                   @readable.Label("uExists"),
-                  @readable.Thm("OPEN_IN_INTER", () => open_in_inter()),
+                  @readable.Thm("OPEN_IN_INTER", () => thm_store.get("OPEN_IN_INTER")),
                 ],
               ),
               @readable.by(
@@ -4200,12 +3546,6 @@ fn step_248() -> Unit raise {
       ],
     ),
   ))
-}
-
-///|
-/// `ConnectedInduction`
-pub fn connectedinduction() -> @kernel.Thm {
-  thm_store.get("ConnectedInduction")
 }
 
 ///|
@@ -4229,7 +3569,7 @@ fn step_253() -> Unit raise {
                 @readable.TermsRule(
                   tms => th => @bool.ispecl(tms, th),
                   ["alpha", "P", "(x : _) => R(p, x)", "s"],
-                  @readable.Thm("ConnectedInduction", () => connectedinduction()),
+                  @readable.Thm("ConnectedInduction", () => thm_store.get("ConnectedInduction")),
                 ),
               ),
               @readable.by(
@@ -4267,12 +3607,6 @@ fn step_253() -> Unit raise {
 }
 
 ///|
-/// `ConnectedEquivalenceRelationGen`
-pub fn connectedequivalencerelationgen() -> @kernel.Thm {
-  thm_store.get("ConnectedEquivalenceRelationGen")
-}
-
-///|
 /// ConnectedInductionSimple
 fn step_255() -> Unit raise {
   thm_store.set("ConnectedInductionSimple", @readable.prove(
@@ -4285,19 +3619,13 @@ fn step_255() -> Unit raise {
           @readable.TermsRule(
             tms => th => @bool.ispecl(tms, th),
             ["alpha", "(x : _) => true || IN(x, s)", "P", "s"],
-            @readable.Thm("ConnectedInduction", () => connectedinduction()),
+            @readable.Thm("ConnectedInduction", () => thm_store.get("ConnectedInduction")),
           ),
         ),
         @readable.by(@readable.fol, [@readable.Label("sTop")]),
       ],
     ),
   ))
-}
-
-///|
-/// `ConnectedInductionSimple`
-pub fn connectedinductionsimple() -> @kernel.Thm {
-  thm_store.get("ConnectedInductionSimple")
 }
 
 ///|
@@ -4323,7 +3651,7 @@ fn step_256() -> Unit raise {
                   ["alpha", "(x : _) => R(p, x)", "s"],
                   @readable.Thm(
                     "ConnectedInductionSimple",
-                    () => connectedinductionsimple(),
+                    () => thm_store.get("ConnectedInductionSimple"),
                   ),
                 ),
               ),
@@ -4352,21 +3680,9 @@ fn step_256() -> Unit raise {
 }
 
 ///|
-/// `ConnectedEquivalenceRelation`
-pub fn connectedequivalencerelation() -> @kernel.Thm {
-  thm_store.get("ConnectedEquivalenceRelation")
-}
-
-///|
 /// LimitPointOf
 fn step_258() -> Unit raise {
   thm_store.set("LimitPointOf", @readable.newdefinition("∀ alpha : Topology[_], ∀ s : (_) -> Bool, (LimitPointOf : (Topology[_], (_) -> Bool, _) -> Bool)(alpha, s) == {(x : _) | SUBSET(s, topspace(alpha)) && IN(x, topspace(alpha)) && (∀ t : (_) -> Bool, IN(x, t) && open_in(alpha, t) → (∃ y : _, !(y == x) && IN(y, s) && IN(y, t)))}"))
-}
-
-///|
-/// `LimitPointOf`
-pub fn limitpointof() -> @kernel.Thm {
-  thm_store.get("LimitPointOf")
 }
 
 ///|
@@ -4377,17 +3693,11 @@ fn step_259() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("IN_ELIM_THM", () => @sets.in_elim_thm()),
-        @readable.Thm("LimitPointOf", () => limitpointof()),
+        @readable.Thm("IN_ELIM_THM", () => @sets.thm("IN_ELIM_THM")),
+        @readable.Thm("LimitPointOf", () => thm_store.get("LimitPointOf")),
       ],
     ),
   ))
-}
-
-///|
-/// `IN_LimitPointOf`
-pub fn in_limitpointof() -> @kernel.Thm {
-  thm_store.get("IN_LimitPointOf")
 }
 
 ///|
@@ -4404,32 +3714,26 @@ fn step_261() -> Unit raise {
         @readable.by(
           @readable.simplify,
           [
-            @readable.Thm("NOTIN", () => notin()),
-            @readable.Thm("NOT_EXISTS_THM", () => @class.not_exists_thm()),
-            @readable.Thm("IN_LimitPointOf", () => in_limitpointof()),
+            @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
+            @readable.Thm("NOT_EXISTS_THM", () => @class.thm("NOT_EXISTS_THM")),
+            @readable.Thm("IN_LimitPointOf", () => thm_store.get("IN_LimitPointOf")),
             @readable.TermRule(
               @class.taut,
               "∀ a : Bool, ∀ b : Bool, !(a && b && (c : Bool)) == (a && b → !c)",
             ),
             @readable.Rule(
               @equal.gsym,
-              @readable.Thm("MEMBER_NOT_EMPTY", () => @sets.member_not_empty()),
+              @readable.Thm("MEMBER_NOT_EMPTY", () => @sets.thm("MEMBER_NOT_EMPTY")),
             ),
-            @readable.Thm("IN_INTER", () => @sets.in_inter()),
-            @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-            @readable.Thm("IN_SING", () => @sets.in_sing()),
+            @readable.Thm("IN_INTER", () => @sets.thm("IN_INTER")),
+            @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+            @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
           ],
         ),
         @readable.by(@readable.fol, []),
       ],
     ),
   ))
-}
-
-///|
-/// `NotLimitPointOf`
-pub fn notlimitpointof() -> @kernel.Thm {
-  thm_store.get("NotLimitPointOf")
 }
 
 ///|
@@ -4448,7 +3752,7 @@ fn step_266() -> Unit raise {
             [
               @readable.Label("tTop"),
               @readable.Label("st"),
-              @readable.Thm("SUBSET_TRANS", () => @sets.subset_trans()),
+              @readable.Thm("SUBSET_TRANS", () => @sets.thm("SUBSET_TRANS")),
             ],
           ),
         ),
@@ -4457,23 +3761,17 @@ fn step_266() -> Unit raise {
           [
             @readable.Label("tTop"),
             @readable.Label("sTop"),
-            @readable.Thm("IN_LimitPointOf", () => in_limitpointof()),
-            @readable.Thm("SUBSET", () => @sets.subset()),
+            @readable.Thm("IN_LimitPointOf", () => thm_store.get("IN_LimitPointOf")),
+            @readable.Thm("SUBSET", () => @sets.thm("SUBSET")),
           ],
         ),
         @readable.by(
           @readable.fol,
-          [@readable.Label("st"), @readable.Thm("SUBSET", () => @sets.subset())],
+          [@readable.Label("st"), @readable.Thm("SUBSET", () => @sets.thm("SUBSET"))],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `LimptSubset`
-pub fn limptsubset() -> @kernel.Thm {
-  thm_store.get("LimptSubset")
 }
 
 ///|
@@ -4486,19 +3784,19 @@ fn step_267() -> Unit raise {
         @readable.intro_tac("forall alpha s, H1"),
         @readable.by(
           @readable.simplify,
-          [@readable.Label("H1"), @readable.Thm("closed_in", () => closed_in())],
+          [@readable.Label("H1"), @readable.Thm("closed_in", () => thm_store.get("closed_in"))],
         ),
         @readable.by(
           @simp.once_rewrite_tac,
-          [@readable.Thm("OPEN_IN_SUBOPEN", () => open_in_subopen())],
+          [@readable.Thm("OPEN_IN_SUBOPEN", () => thm_store.get("OPEN_IN_SUBOPEN"))],
         ),
         @readable.by(
           @readable.simplify,
           [
             @readable.Label("H1"),
-            @readable.Thm("IN_LimitPointOf", () => in_limitpointof()),
-            @readable.Thm("SUBSET", () => @sets.subset()),
-            @readable.Thm("IN_DIFF", () => @sets.in_diff()),
+            @readable.Thm("IN_LimitPointOf", () => thm_store.get("IN_LimitPointOf")),
+            @readable.Thm("SUBSET", () => @sets.thm("SUBSET")),
+            @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
           ],
         ),
         @tactics.ap_term_tac,
@@ -4506,19 +3804,13 @@ fn step_267() -> Unit raise {
         @readable.by(
           @readable.fol,
           [
-            @readable.Thm("OPEN_IN_SUBSET", () => open_in_subset()),
-            @readable.Thm("SUBSET", () => @sets.subset()),
+            @readable.Thm("OPEN_IN_SUBSET", () => thm_store.get("OPEN_IN_SUBSET")),
+            @readable.Thm("SUBSET", () => @sets.thm("SUBSET")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `ClosedLimpt`
-pub fn closedlimpt() -> @kernel.Thm {
-  thm_store.get("ClosedLimpt")
 }
 
 ///|
@@ -4529,20 +3821,14 @@ fn step_269() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("EMPTY_SUBSET", () => @sets.empty_subset()),
-        @readable.Thm("IN_LimitPointOf", () => in_limitpointof()),
-        @readable.Thm("OPEN_IN_TOPSPACE", () => open_in_topspace()),
-        @readable.Thm("NOT_IN_EMPTY", () => @sets.not_in_empty()),
-        @readable.Thm("NOTIN", () => notin()),
+        @readable.Thm("EMPTY_SUBSET", () => @sets.thm("EMPTY_SUBSET")),
+        @readable.Thm("IN_LimitPointOf", () => thm_store.get("IN_LimitPointOf")),
+        @readable.Thm("OPEN_IN_TOPSPACE", () => thm_store.get("OPEN_IN_TOPSPACE")),
+        @readable.Thm("NOT_IN_EMPTY", () => @sets.thm("NOT_IN_EMPTY")),
+        @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
       ],
     ),
   ))
-}
-
-///|
-/// `LimptEmpty`
-pub fn limptempty() -> @kernel.Thm {
-  thm_store.get("LimptEmpty")
 }
 
 ///|
@@ -4553,18 +3839,12 @@ fn step_270() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("ClosedLimpt", () => closedlimpt()),
-        @readable.Thm("SUBSET", () => @sets.subset()),
-        @readable.Thm("NOTIN", () => notin()),
+        @readable.Thm("ClosedLimpt", () => thm_store.get("ClosedLimpt")),
+        @readable.Thm("SUBSET", () => @sets.thm("SUBSET")),
+        @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
       ],
     ),
   ))
-}
-
-///|
-/// `NoLimitPointImpClosed`
-pub fn nolimitpointimpclosed() -> @kernel.Thm {
-  thm_store.get("NoLimitPointImpClosed")
 }
 
 ///|
@@ -4582,15 +3862,15 @@ fn step_272() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("UNION_SUBSET", () => @sets.union_subset()),
+              @readable.Thm("UNION_SUBSET", () => @sets.thm("UNION_SUBSET")),
             ],
           ),
         ),
         @readable.by(
           @readable.rewrite,
           [
-            @readable.Thm("EXTENSION", () => @sets.extension()),
-            @readable.Thm("IN_UNION", () => @sets.in_union()),
+            @readable.Thm("EXTENSION", () => @sets.thm("EXTENSION")),
+            @readable.Thm("IN_UNION", () => @sets.thm("IN_UNION")),
           ],
         ),
         @readable.intro_tac("forall x"),
@@ -4602,7 +3882,7 @@ fn step_272() -> Unit raise {
             [
               @readable.Label("H1"),
               @readable.Label("stTop"),
-              @readable.Thm("IN_LimitPointOf", () => in_limitpointof()),
+              @readable.Thm("IN_LimitPointOf", () => thm_store.get("IN_LimitPointOf")),
             ],
           ),
         ),
@@ -4613,24 +3893,24 @@ fn step_272() -> Unit raise {
         @readable.by(
           @readable.simplify,
           [
-            @readable.Rule(@equal.gsym, @readable.Thm("NOTIN", () => notin())),
-            @readable.Thm("DE_MORGAN_THM", () => @class.de_morgan_thm()),
+            @readable.Rule(@equal.gsym, @readable.Thm("NOTIN", () => thm_store.get("NOTIN"))),
+            @readable.Thm("DE_MORGAN_THM", () => @class.thm("DE_MORGAN_THM")),
             @readable.Label("H1"),
             @readable.Label("stTop"),
-            @readable.Thm("NotLimitPointOf", () => notlimitpointof()),
+            @readable.Thm("NotLimitPointOf", () => thm_store.get("NotLimitPointOf")),
             @readable.Label("xTop"),
           ],
         ),
         @readable.eq_tac("Left", @readable.by(@readable.set, [])),
         @readable.by_thm(
           @tactics.match_mp_tac,
-          @readable.Thm("ExistsTensorInter", () => existstensorinter()),
+          @readable.Thm("ExistsTensorInter", () => thm_store.get("ExistsTensorInter")),
         ),
         @readable.by(
           @readable.simplify,
           [
-            @readable.Thm("IN_INTER", () => @sets.in_inter()),
-            @readable.Thm("OPEN_IN_INTER", () => open_in_inter()),
+            @readable.Thm("IN_INTER", () => @sets.thm("IN_INTER")),
+            @readable.Thm("OPEN_IN_INTER", () => thm_store.get("OPEN_IN_INTER")),
           ],
         ),
         @readable.by(@readable.set, []),
@@ -4640,21 +3920,9 @@ fn step_272() -> Unit raise {
 }
 
 ///|
-/// `LimitPointUnion`
-pub fn limitpointunion() -> @kernel.Thm {
-  thm_store.get("LimitPointUnion")
-}
-
-///|
 /// Interior_DEF
 fn step_275() -> Unit raise {
   thm_store.set("Interior_DEF", @readable.newdefinition("∀ alpha : Topology[_], ∀ s : (_) -> Bool, (Interior : (Topology[_], (_) -> Bool, _) -> Bool)(alpha, s) == {(x : _) | SUBSET(s, topspace(alpha)) && (∃ t : (_) -> Bool, open_in(alpha, t) && IN(x, t) && SUBSET(t, s))}"))
-}
-
-///|
-/// `Interior_DEF`
-pub fn interior_def() -> @kernel.Thm {
-  thm_store.get("Interior_DEF")
 }
 
 ///|
@@ -4662,14 +3930,8 @@ pub fn interior_def() -> @kernel.Thm {
 fn step_276() -> Unit raise {
   thm_store.set("Interior_THM", @readable.prove(
     "∀ alpha : Topology[_], ∀ s : (_) -> Bool, SUBSET(s, topspace(alpha)) → Interior(alpha, s) == {(x : _) | SUBSET(s, topspace(alpha)) && (∃ t : (_) -> Bool, open_in(alpha, t) && IN(x, t) && SUBSET(t, s))}",
-    @readable.by(@readable.fol, [@readable.Thm("Interior_DEF", () => interior_def())]),
+    @readable.by(@readable.fol, [@readable.Thm("Interior_DEF", () => thm_store.get("Interior_DEF"))]),
   ))
-}
-
-///|
-/// `Interior_THM`
-pub fn interior_thm() -> @kernel.Thm {
-  thm_store.get("Interior_THM")
 }
 
 ///|
@@ -4680,17 +3942,11 @@ fn step_278() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("Interior_THM", () => interior_thm()),
-        @readable.Thm("IN_ELIM_THM", () => @sets.in_elim_thm()),
+        @readable.Thm("Interior_THM", () => thm_store.get("Interior_THM")),
+        @readable.Thm("IN_ELIM_THM", () => @sets.thm("IN_ELIM_THM")),
       ],
     ),
   ))
-}
-
-///|
-/// `IN_Interior`
-pub fn in_interior() -> @kernel.Thm {
-  thm_store.get("IN_Interior")
 }
 
 ///|
@@ -4703,26 +3959,20 @@ fn step_280() -> Unit raise {
         @readable.intro_tac("forall alpha s, H1"),
         @readable.by(
           @readable.rewritel,
-          [@readable.Thm("OPEN_IN_SUBOPEN", () => open_in_subopen())],
+          [@readable.Thm("OPEN_IN_SUBOPEN", () => thm_store.get("OPEN_IN_SUBOPEN"))],
         ),
         @readable.by(
           @readable.simplify,
           [
-            @readable.Thm("EXTENSION", () => @sets.extension()),
+            @readable.Thm("EXTENSION", () => @sets.thm("EXTENSION")),
             @readable.Label("H1"),
-            @readable.Thm("IN_Interior", () => in_interior()),
+            @readable.Thm("IN_Interior", () => thm_store.get("IN_Interior")),
           ],
         ),
         @readable.by(@readable.set, []),
       ],
     ),
   ))
-}
-
-///|
-/// `InteriorEq`
-pub fn interioreq() -> @kernel.Thm {
-  thm_store.get("InteriorEq")
 }
 
 ///|
@@ -4733,17 +3983,11 @@ fn step_282() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("OPEN_IN_SUBSET", () => open_in_subset()),
-        @readable.Thm("InteriorEq", () => interioreq()),
+        @readable.Thm("OPEN_IN_SUBSET", () => thm_store.get("OPEN_IN_SUBSET")),
+        @readable.Thm("InteriorEq", () => thm_store.get("InteriorEq")),
       ],
     ),
   ))
-}
-
-///|
-/// `InteriorOpen`
-pub fn interioropen() -> @kernel.Thm {
-  thm_store.get("InteriorOpen")
 }
 
 ///|
@@ -4754,18 +3998,12 @@ fn step_284() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("OPEN_IN_EMPTY", () => open_in_empty()),
-        @readable.Thm("EMPTY_SUBSET", () => @sets.empty_subset()),
-        @readable.Thm("InteriorOpen", () => interioropen()),
+        @readable.Thm("OPEN_IN_EMPTY", () => thm_store.get("OPEN_IN_EMPTY")),
+        @readable.Thm("EMPTY_SUBSET", () => @sets.thm("EMPTY_SUBSET")),
+        @readable.Thm("InteriorOpen", () => thm_store.get("InteriorOpen")),
       ],
     ),
   ))
-}
-
-///|
-/// `InteriorEmpty`
-pub fn interiorempty() -> @kernel.Thm {
-  thm_store.get("InteriorEmpty")
 }
 
 ///|
@@ -4776,17 +4014,11 @@ fn step_286() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("OpenInTopspace", () => openintopspace()),
-        @readable.Thm("InteriorOpen", () => interioropen()),
+        @readable.Thm("OpenInTopspace", () => thm_store.get("OpenInTopspace")),
+        @readable.Thm("InteriorOpen", () => thm_store.get("InteriorOpen")),
       ],
     ),
   ))
-}
-
-///|
-/// `InteriorUniv`
-pub fn interioruniv() -> @kernel.Thm {
-  thm_store.get("InteriorUniv")
 }
 
 ///|
@@ -4798,24 +4030,18 @@ fn step_288() -> Unit raise {
       [
         @readable.by(
           @simp.once_rewrite_tac,
-          [@readable.Thm("OPEN_IN_SUBOPEN", () => open_in_subopen())],
+          [@readable.Thm("OPEN_IN_SUBOPEN", () => thm_store.get("OPEN_IN_SUBOPEN"))],
         ),
         @readable.by(
           @readable.fol,
           [
-            @readable.Thm("IN_Interior", () => in_interior()),
-            @readable.Thm("SUBSET", () => @sets.subset()),
+            @readable.Thm("IN_Interior", () => thm_store.get("IN_Interior")),
+            @readable.Thm("SUBSET", () => @sets.thm("SUBSET")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `OpenInterior`
-pub fn openinterior() -> @kernel.Thm {
-  thm_store.get("OpenInterior")
 }
 
 ///|
@@ -4826,17 +4052,11 @@ fn step_289() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("OpenInterior", () => openinterior()),
-        @readable.Thm("InteriorOpen", () => interioropen()),
+        @readable.Thm("OpenInterior", () => thm_store.get("OpenInterior")),
+        @readable.Thm("InteriorOpen", () => thm_store.get("InteriorOpen")),
       ],
     ),
   ))
-}
-
-///|
-/// `InteriorInterior`
-pub fn interiorinterior() -> @kernel.Thm {
-  thm_store.get("InteriorInterior")
 }
 
 ///|
@@ -4850,24 +4070,18 @@ fn step_291() -> Unit raise {
         @readable.by(
           @readable.simplify,
           [
-            @readable.Thm("SUBSET", () => @sets.subset()),
-            @readable.Thm("Interior_DEF", () => interior_def()),
-            @readable.Thm("IN_ELIM_THM", () => @sets.in_elim_thm()),
+            @readable.Thm("SUBSET", () => @sets.thm("SUBSET")),
+            @readable.Thm("Interior_DEF", () => thm_store.get("Interior_DEF")),
+            @readable.Thm("IN_ELIM_THM", () => @sets.thm("IN_ELIM_THM")),
           ],
         ),
         @readable.by(
           @readable.fol,
-          [@readable.Label("H1"), @readable.Thm("SUBSET", () => @sets.subset())],
+          [@readable.Label("H1"), @readable.Thm("SUBSET", () => @sets.thm("SUBSET"))],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `InteriorSubset`
-pub fn interiorsubset() -> @kernel.Thm {
-  thm_store.get("InteriorSubset")
 }
 
 ///|
@@ -4878,17 +4092,11 @@ fn step_292() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("SUBSET_TRANS", () => @sets.subset_trans()),
-        @readable.Thm("InteriorSubset", () => interiorsubset()),
+        @readable.Thm("SUBSET_TRANS", () => @sets.thm("SUBSET_TRANS")),
+        @readable.Thm("InteriorSubset", () => thm_store.get("InteriorSubset")),
       ],
     ),
   ))
-}
-
-///|
-/// `InteriorTopspace`
-pub fn interiortopspace() -> @kernel.Thm {
-  thm_store.get("InteriorTopspace")
 }
 
 ///|
@@ -4899,19 +4107,13 @@ fn step_294() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("SUBSET_TRANS", () => @sets.subset_trans()),
-        @readable.Thm("SUBSET", () => @sets.subset()),
-        @readable.Thm("IN_Interior", () => in_interior()),
-        @readable.Thm("SUBSET", () => @sets.subset()),
+        @readable.Thm("SUBSET_TRANS", () => @sets.thm("SUBSET_TRANS")),
+        @readable.Thm("SUBSET", () => @sets.thm("SUBSET")),
+        @readable.Thm("IN_Interior", () => thm_store.get("IN_Interior")),
+        @readable.Thm("SUBSET", () => @sets.thm("SUBSET")),
       ],
     ),
   ))
-}
-
-///|
-/// `SubsetInterior`
-pub fn subsetinterior() -> @kernel.Thm {
-  thm_store.get("SubsetInterior")
 }
 
 ///|
@@ -4922,18 +4124,12 @@ fn step_295() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("SUBSET", () => @sets.subset()),
-        @readable.Thm("IN_Interior", () => in_interior()),
-        @readable.Thm("SUBSET", () => @sets.subset()),
+        @readable.Thm("SUBSET", () => @sets.thm("SUBSET")),
+        @readable.Thm("IN_Interior", () => thm_store.get("IN_Interior")),
+        @readable.Thm("SUBSET", () => @sets.thm("SUBSET")),
       ],
     ),
   ))
-}
-
-///|
-/// `InteriorMaximal`
-pub fn interiormaximal() -> @kernel.Thm {
-  thm_store.get("InteriorMaximal")
 }
 
 ///|
@@ -4944,18 +4140,12 @@ fn step_296() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("InteriorMaximal", () => interiormaximal()),
-        @readable.Thm("SUBSET_TRANS", () => @sets.subset_trans()),
-        @readable.Thm("InteriorSubset", () => interiorsubset()),
+        @readable.Thm("InteriorMaximal", () => thm_store.get("InteriorMaximal")),
+        @readable.Thm("SUBSET_TRANS", () => @sets.thm("SUBSET_TRANS")),
+        @readable.Thm("InteriorSubset", () => thm_store.get("InteriorSubset")),
       ],
     ),
   ))
-}
-
-///|
-/// `InteriorMaximalEq`
-pub fn interiormaximaleq() -> @kernel.Thm {
-  thm_store.get("InteriorMaximalEq")
 }
 
 ///|
@@ -4966,19 +4156,13 @@ fn step_298() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("SUBSET_ANTISYM", () => @sets.subset_antisym()),
-        @readable.Thm("InteriorSubset", () => interiorsubset()),
-        @readable.Thm("OpenInterior", () => openinterior()),
-        @readable.Thm("InteriorMaximal", () => interiormaximal()),
+        @readable.Thm("SUBSET_ANTISYM", () => @sets.thm("SUBSET_ANTISYM")),
+        @readable.Thm("InteriorSubset", () => thm_store.get("InteriorSubset")),
+        @readable.Thm("OpenInterior", () => thm_store.get("OpenInterior")),
+        @readable.Thm("InteriorMaximal", () => thm_store.get("InteriorMaximal")),
       ],
     ),
   ))
-}
-
-///|
-/// `InteriorUnique`
-pub fn interiorunique() -> @kernel.Thm {
-  thm_store.get("InteriorUnique")
 }
 
 ///|
@@ -4989,18 +4173,12 @@ fn step_299() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("InteriorMaximal", () => interiormaximal()),
-        @readable.Thm("InteriorSubset", () => interiorsubset()),
-        @readable.Thm("SUBSET_TRANS", () => @sets.subset_trans()),
+        @readable.Thm("InteriorMaximal", () => thm_store.get("InteriorMaximal")),
+        @readable.Thm("InteriorSubset", () => thm_store.get("InteriorSubset")),
+        @readable.Thm("SUBSET_TRANS", () => @sets.thm("SUBSET_TRANS")),
       ],
     ),
   ))
-}
-
-///|
-/// `OpenSubsetInterior`
-pub fn opensubsetinterior() -> @kernel.Thm {
-  thm_store.get("OpenSubsetInterior")
 }
 
 ///|
@@ -5016,9 +4194,9 @@ fn step_300() -> Unit raise {
           [
             @readable.Rule(
               @equal.gsym,
-              @readable.Thm("SUBSET_ANTISYM_EQ", () => @sets.subset_antisym_eq()),
+              @readable.Thm("SUBSET_ANTISYM_EQ", () => @sets.thm("SUBSET_ANTISYM_EQ")),
             ),
-            @readable.Thm("SUBSET_INTER", () => @sets.subset_inter()),
+            @readable.Thm("SUBSET_INTER", () => @sets.thm("SUBSET_INTER")),
           ],
         ),
         @readable.conj_tac(
@@ -5028,8 +4206,8 @@ fn step_300() -> Unit raise {
             [
               @readable.Label("sTop"),
               @readable.Label("tTop"),
-              @readable.Thm("SubsetInterior", () => subsetinterior()),
-              @readable.Thm("INTER_SUBSET", () => @sets.inter_subset()),
+              @readable.Thm("SubsetInterior", () => thm_store.get("SubsetInterior")),
+              @readable.Thm("INTER_SUBSET", () => @sets.thm("INTER_SUBSET")),
             ],
           ),
         ),
@@ -5040,8 +4218,8 @@ fn step_300() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("sTop"),
-              @readable.Thm("INTER_SUBSET", () => @sets.inter_subset()),
-              @readable.Thm("SUBSET_TRANS", () => @sets.subset_trans()),
+              @readable.Thm("INTER_SUBSET", () => @sets.thm("INTER_SUBSET")),
+              @readable.Thm("SUBSET_TRANS", () => @sets.thm("SUBSET_TRANS")),
             ],
           ),
         ),
@@ -5051,22 +4229,16 @@ fn step_300() -> Unit raise {
             @readable.Prev,
             @readable.Label("sTop"),
             @readable.Label("tTop"),
-            @readable.Thm("OpenInterior", () => openinterior()),
-            @readable.Thm("OPEN_IN_INTER", () => open_in_inter()),
-            @readable.Thm("InteriorSubset", () => interiorsubset()),
-            @readable.Thm("InteriorMaximal", () => interiormaximal()),
-            @readable.Thm("INTER_TENSOR", () => inter_tensor()),
+            @readable.Thm("OpenInterior", () => thm_store.get("OpenInterior")),
+            @readable.Thm("OPEN_IN_INTER", () => thm_store.get("OPEN_IN_INTER")),
+            @readable.Thm("InteriorSubset", () => thm_store.get("InteriorSubset")),
+            @readable.Thm("InteriorMaximal", () => thm_store.get("InteriorMaximal")),
+            @readable.Thm("INTER_TENSOR", () => thm_store.get("INTER_TENSOR")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `InteriorInter`
-pub fn interiorinter() -> @kernel.Thm {
-  thm_store.get("InteriorInter")
 }
 
 ///|
@@ -5079,14 +4251,14 @@ fn step_305() -> Unit raise {
         @readable.intro_tac("forall alpha"),
         @readable.by_thm(
           @tactics.match_mp_tac,
-          @readable.Thm("FINITE_INDUCT", () => @sets.finite_induct()),
+          @readable.Thm("FINITE_INDUCT", () => @sets.thm("FINITE_INDUCT")),
         ),
         @readable.by(
           @readable.rewrite,
           [
-            @readable.Thm("INTERS_INSERT", () => @sets.inters_insert()),
-            @readable.Thm("IMAGE_CLAUSES", () => @sets.image_clauses()),
-            @readable.Thm("IN_INSERT", () => @sets.in_insert()),
+            @readable.Thm("INTERS_INSERT", () => @sets.thm("INTERS_INSERT")),
+            @readable.Thm("IMAGE_CLAUSES", () => @sets.thm("IMAGE_CLAUSES")),
+            @readable.Thm("IN_INSERT", () => @sets.thm("IN_INSERT")),
           ],
         ),
         @readable.intro_tac("forall x s, sCase, xsNonempty, sSetOfSubsets"),
@@ -5096,18 +4268,18 @@ fn step_305() -> Unit raise {
           @readable.by(
             @readable.simplify,
             [
-              @readable.Thm("INTERS_0", () => @sets.inters_0()),
-              @readable.Thm("INTER_UNIV", () => @sets.inter_univ()),
-              @readable.Thm("IMAGE_CLAUSES", () => @sets.image_clauses()),
+              @readable.Thm("INTERS_0", () => @sets.thm("INTERS_0")),
+              @readable.Thm("INTER_UNIV", () => @sets.thm("INTER_UNIV")),
+              @readable.Thm("IMAGE_CLAUSES", () => @sets.thm("IMAGE_CLAUSES")),
             ],
           ),
         ),
         @readable.by(
           @readable.simplify,
           [
-            @readable.Thm("INTERS_SUBSET", () => inters_subset()),
+            @readable.Thm("INTERS_SUBSET", () => thm_store.get("INTERS_SUBSET")),
             @readable.Label("sSetOfSubsets"),
-            @readable.Thm("InteriorInter", () => interiorinter()),
+            @readable.Thm("InteriorInter", () => thm_store.get("InteriorInter")),
             @readable.Label("sNonempty"),
             @readable.Label("sSetOfSubsets"),
             @readable.Label("sCase"),
@@ -5116,12 +4288,6 @@ fn step_305() -> Unit raise {
       ],
     ),
   ))
-}
-
-///|
-/// `InteriorFiniteInters`
-pub fn interiorfiniteinters() -> @kernel.Thm {
-  thm_store.get("InteriorFiniteInters")
 }
 
 ///|
@@ -5140,24 +4306,18 @@ fn step_308() -> Unit raise {
         @readable.by(
           @readable.simplify,
           [
-            @readable.Thm("SUBSET", () => @sets.subset()),
-            @readable.Thm("IN_INTERS", () => @sets.in_inters()),
-            @readable.Thm("FORALL_IN_IMAGE", () => @sets.forall_in_image()),
+            @readable.Thm("SUBSET", () => @sets.thm("SUBSET")),
+            @readable.Thm("IN_INTERS", () => @sets.thm("IN_INTERS")),
+            @readable.Thm("FORALL_IN_IMAGE", () => @sets.thm("FORALL_IN_IMAGE")),
             @readable.Prev,
             @readable.Label("H2"),
-            @readable.Thm("IN_Interior", () => in_interior()),
+            @readable.Thm("IN_Interior", () => thm_store.get("IN_Interior")),
           ],
         ),
         @readable.by(@readable.fol, []),
       ],
     ),
   ))
-}
-
-///|
-/// `InteriorIntersSubset`
-pub fn interiorinterssubset() -> @kernel.Thm {
-  thm_store.get("InteriorIntersSubset")
 }
 
 ///|
@@ -5176,7 +4336,7 @@ fn step_309() -> Unit raise {
             [
               @readable.Label("sTop"),
               @readable.Label("tTop"),
-              @readable.Thm("UNION_SUBSET", () => @sets.union_subset()),
+              @readable.Thm("UNION_SUBSET", () => @sets.thm("UNION_SUBSET")),
             ],
           ),
         ),
@@ -5186,22 +4346,16 @@ fn step_309() -> Unit raise {
             @readable.Label("sTop"),
             @readable.Label("tTop"),
             @readable.Prev,
-            @readable.Thm("OpenInterior", () => openinterior()),
-            @readable.Thm("OPEN_IN_UNION", () => open_in_union()),
-            @readable.Thm("InteriorMaximal", () => interiormaximal()),
-            @readable.Thm("UNION_TENSOR", () => union_tensor()),
-            @readable.Thm("InteriorSubset", () => interiorsubset()),
+            @readable.Thm("OpenInterior", () => thm_store.get("OpenInterior")),
+            @readable.Thm("OPEN_IN_UNION", () => thm_store.get("OPEN_IN_UNION")),
+            @readable.Thm("InteriorMaximal", () => thm_store.get("InteriorMaximal")),
+            @readable.Thm("UNION_TENSOR", () => thm_store.get("UNION_TENSOR")),
+            @readable.Thm("InteriorSubset", () => thm_store.get("InteriorSubset")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `UnionInteriorSubset`
-pub fn unioninteriorsubset() -> @kernel.Thm {
-  thm_store.get("UnionInteriorSubset")
 }
 
 ///|
@@ -5212,20 +4366,14 @@ fn step_311() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("InteriorMaximal", () => interiormaximal()),
-        @readable.Thm("SUBSET_EMPTY", () => @sets.subset_empty()),
-        @readable.Thm("OpenInterior", () => openinterior()),
-        @readable.Thm("SUBSET_REFL", () => @sets.subset_refl()),
-        @readable.Thm("InteriorSubset", () => interiorsubset()),
+        @readable.Thm("InteriorMaximal", () => thm_store.get("InteriorMaximal")),
+        @readable.Thm("SUBSET_EMPTY", () => @sets.thm("SUBSET_EMPTY")),
+        @readable.Thm("OpenInterior", () => thm_store.get("OpenInterior")),
+        @readable.Thm("SUBSET_REFL", () => @sets.thm("SUBSET_REFL")),
+        @readable.Thm("InteriorSubset", () => thm_store.get("InteriorSubset")),
       ],
     ),
   ))
-}
-
-///|
-/// `InteriorEqEmpty`
-pub fn interioreqempty() -> @kernel.Thm {
-  thm_store.get("InteriorEqEmpty")
 }
 
 ///|
@@ -5237,18 +4385,12 @@ fn step_312() -> Unit raise {
       [
         @readable.by(
           @readable.simplify,
-          [@readable.Thm("InteriorEqEmpty", () => interioreqempty())],
+          [@readable.Thm("InteriorEqEmpty", () => thm_store.get("InteriorEqEmpty"))],
         ),
         @readable.by(@readable.set, []),
       ],
     ),
   ))
-}
-
-///|
-/// `InteriorEqEmptyAlt`
-pub fn interioreqemptyalt() -> @kernel.Thm {
-  thm_store.get("InteriorEqEmptyAlt")
 }
 
 ///|
@@ -5276,20 +4418,14 @@ fn step_314() -> Unit raise {
             @readable.Label("H1"),
             @readable.Label("tDef"),
             @readable.Prev,
-            @readable.Thm("OPEN_IN_UNIONS", () => open_in_unions()),
-            @readable.Thm("IN_ELIM_THM", () => @sets.in_elim_thm()),
-            @readable.Thm("InteriorUnique", () => interiorunique()),
+            @readable.Thm("OPEN_IN_UNIONS", () => thm_store.get("OPEN_IN_UNIONS")),
+            @readable.Thm("IN_ELIM_THM", () => @sets.thm("IN_ELIM_THM")),
+            @readable.Thm("InteriorUnique", () => thm_store.get("InteriorUnique")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `InteriorUnionsOpenSubsets`
-pub fn interiorunionsopensubsets() -> @kernel.Thm {
-  thm_store.get("InteriorUnionsOpenSubsets")
 }
 
 ///|
@@ -5308,7 +4444,7 @@ fn step_316() -> Unit raise {
             [
               @readable.Label("H1"),
               @readable.Label("H2"),
-              @readable.Thm("UNION_SUBSET", () => @sets.union_subset()),
+              @readable.Thm("UNION_SUBSET", () => @sets.thm("UNION_SUBSET")),
             ],
           ),
         ),
@@ -5320,12 +4456,12 @@ fn step_316() -> Unit raise {
               @readable.by(
                 @readable.simplify,
                 [
-                  @readable.Thm("SUBSET", () => @sets.subset()),
+                  @readable.Thm("SUBSET", () => @sets.thm("SUBSET")),
                   @readable.Label("stTop"),
-                  @readable.Thm("IN_Interior", () => in_interior()),
+                  @readable.Thm("IN_Interior", () => thm_store.get("IN_Interior")),
                   @readable.Thm(
                     "LEFT_IMP_EXISTS_THM",
-                    () => @theorems.left_imp_exists_thm(),
+                    () => @theorems.thm("LEFT_IMP_EXISTS_THM"),
                   ),
                 ],
               ),
@@ -5347,7 +4483,7 @@ fn step_316() -> Unit raise {
               @readable.assuming(
                 "NOTIN(y, s)",
                 "yNOTs",
-                @readable.by(@readable.fol, [@readable.Thm("NOTIN", () => notin())]),
+                @readable.by(@readable.fol, [@readable.Thm("NOTIN", () => thm_store.get("NOTIN"))]),
               ),
               @readable.have(
                 "IN(y, DIFF(topspace(alpha), s))",
@@ -5356,12 +4492,12 @@ fn step_316() -> Unit raise {
                   @readable.fol,
                   [
                     @readable.Label("openO"),
-                    @readable.Thm("OPEN_IN_SUBSET", () => open_in_subset()),
+                    @readable.Thm("OPEN_IN_SUBSET", () => thm_store.get("OPEN_IN_SUBSET")),
                     @readable.Label("yO"),
-                    @readable.Thm("SUBSET", () => @sets.subset()),
+                    @readable.Thm("SUBSET", () => @sets.thm("SUBSET")),
                     @readable.Label("yNOTs"),
-                    @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-                    @readable.Thm("NOTIN", () => notin()),
+                    @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+                    @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
                   ],
                 ),
               ),
@@ -5374,11 +4510,11 @@ fn step_316() -> Unit raise {
                     @readable.Label("O'def"),
                     @readable.Prev,
                     @readable.Label("yO"),
-                    @readable.Thm("IN_INTER", () => @sets.in_inter()),
+                    @readable.Thm("IN_INTER", () => @sets.thm("IN_INTER")),
                     @readable.Label("H3"),
-                    @readable.Thm("closed_in", () => closed_in()),
+                    @readable.Thm("closed_in", () => thm_store.get("closed_in")),
                     @readable.Label("openO"),
-                    @readable.Thm("OPEN_IN_INTER", () => open_in_inter()),
+                    @readable.Thm("OPEN_IN_INTER", () => thm_store.get("OPEN_IN_INTER")),
                   ],
                 ),
               ),
@@ -5389,9 +4525,9 @@ fn step_316() -> Unit raise {
                   @readable.Prev,
                   @readable.Label("O't"),
                   @readable.Label("H2"),
-                  @readable.Thm("IN_Interior", () => in_interior()),
-                  @readable.Thm("SUBSET", () => @sets.subset()),
-                  @readable.Thm("MEMBER_NOT_EMPTY", () => @sets.member_not_empty()),
+                  @readable.Thm("IN_Interior", () => thm_store.get("IN_Interior")),
+                  @readable.Thm("SUBSET", () => @sets.thm("SUBSET")),
+                  @readable.Thm("MEMBER_NOT_EMPTY", () => @sets.thm("MEMBER_NOT_EMPTY")),
                   @readable.Label("H4"),
                 ],
               ),
@@ -5401,25 +4537,19 @@ fn step_316() -> Unit raise {
         @readable.by(
           @readable.fol,
           [
-            @readable.Thm("SUBSET_ANTISYM", () => @sets.subset_antisym()),
+            @readable.Thm("SUBSET_ANTISYM", () => @sets.thm("SUBSET_ANTISYM")),
             @readable.Label("H1"),
             @readable.Label("stTop"),
-            @readable.Thm("OpenInterior", () => openinterior()),
+            @readable.Thm("OpenInterior", () => thm_store.get("OpenInterior")),
             @readable.Prev,
-            @readable.Thm("InteriorMaximal", () => interiormaximal()),
-            @readable.Thm("SUBSET_UNION", () => @sets.subset_union()),
-            @readable.Thm("SubsetInterior", () => subsetinterior()),
+            @readable.Thm("InteriorMaximal", () => thm_store.get("InteriorMaximal")),
+            @readable.Thm("SUBSET_UNION", () => @sets.thm("SUBSET_UNION")),
+            @readable.Thm("SubsetInterior", () => thm_store.get("SubsetInterior")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `InteriorClosedUnionEmptyInterior`
-pub fn interiorclosedunionemptyinterior() -> @kernel.Thm {
-  thm_store.get("InteriorClosedUnionEmptyInterior")
 }
 
 ///|
@@ -5437,7 +4567,7 @@ fn step_317() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("UNION_SUBSET", () => @sets.union_subset()),
+              @readable.Thm("UNION_SUBSET", () => @sets.thm("UNION_SUBSET")),
             ],
           ),
         ),
@@ -5448,21 +4578,21 @@ fn step_317() -> Unit raise {
             [
               @readable.Prev,
               @readable.Label("H1"),
-              @readable.Thm("SUBSET_UNION", () => @sets.subset_union()),
-              @readable.Thm("SubsetInterior", () => subsetinterior()),
-              @readable.Thm("SUBSET_EMPTY", () => @sets.subset_empty()),
+              @readable.Thm("SUBSET_UNION", () => @sets.thm("SUBSET_UNION")),
+              @readable.Thm("SubsetInterior", () => thm_store.get("SubsetInterior")),
+              @readable.Thm("SUBSET_EMPTY", () => @sets.thm("SUBSET_EMPTY")),
             ],
           ),
         ),
         @readable.by(
           @readable.fol,
           [
-            @readable.Thm("UNION_COMM", () => @sets.union_comm()),
+            @readable.Thm("UNION_COMM", () => @sets.thm("UNION_COMM")),
             @readable.Prev,
             @readable.Label("H2"),
             @readable.Thm(
               "InteriorClosedUnionEmptyInterior",
-              () => interiorclosedunionemptyinterior(),
+              () => thm_store.get("InteriorClosedUnionEmptyInterior"),
             ),
           ],
         ),
@@ -5472,21 +4602,9 @@ fn step_317() -> Unit raise {
 }
 
 ///|
-/// `InteriorUnionEqEmpty`
-pub fn interiorunioneqempty() -> @kernel.Thm {
-  thm_store.get("InteriorUnionEqEmpty")
-}
-
-///|
 /// Closure_DEF
 fn step_319() -> Unit raise {
   thm_store.set("Closure_DEF", @readable.newdefinition("∀ alpha : Topology[_], ∀ s : (_) -> Bool, (Closure : (Topology[_], (_) -> Bool, _) -> Bool)(alpha, s) == UNION(s, LimitPointOf(alpha, s))"))
-}
-
-///|
-/// `Closure_DEF`
-pub fn closure_def() -> @kernel.Thm {
-  thm_store.get("Closure_DEF")
 }
 
 ///|
@@ -5494,14 +4612,8 @@ pub fn closure_def() -> @kernel.Thm {
 fn step_320() -> Unit raise {
   thm_store.set("Closure_THM", @readable.prove(
     "∀ alpha : Topology[_], ∀ s : (_) -> Bool, SUBSET(s, topspace(alpha)) → Closure(alpha, s) == UNION(s, LimitPointOf(alpha, s))",
-    @readable.by(@readable.fol, [@readable.Thm("Closure_DEF", () => closure_def())]),
+    @readable.by(@readable.fol, [@readable.Thm("Closure_DEF", () => thm_store.get("Closure_DEF"))]),
   ))
-}
-
-///|
-/// `Closure_THM`
-pub fn closure_thm() -> @kernel.Thm {
-  thm_store.get("Closure_THM")
 }
 
 ///|
@@ -5516,24 +4628,18 @@ fn step_322() -> Unit raise {
           @readable.simplify,
           [
             @readable.Label("H1"),
-            @readable.Thm("Closure_THM", () => closure_thm()),
-            @readable.Thm("IN_UNION", () => @sets.in_union()),
-            @readable.Thm("IN_LimitPointOf", () => in_limitpointof()),
+            @readable.Thm("Closure_THM", () => thm_store.get("Closure_THM")),
+            @readable.Thm("IN_UNION", () => @sets.thm("IN_UNION")),
+            @readable.Thm("IN_LimitPointOf", () => thm_store.get("IN_LimitPointOf")),
           ],
         ),
         @readable.by(
           @readable.fol,
-          [@readable.Label("H1"), @readable.Thm("SUBSET", () => @sets.subset())],
+          [@readable.Label("H1"), @readable.Thm("SUBSET", () => @sets.thm("SUBSET"))],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `IN_Closure`
-pub fn in_closure() -> @kernel.Thm {
-  thm_store.get("IN_Closure")
 }
 
 ///|
@@ -5544,17 +4650,11 @@ fn step_324() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("SUBSET", () => @sets.subset()),
-        @readable.Thm("IN_Closure", () => in_closure()),
+        @readable.Thm("SUBSET", () => @sets.thm("SUBSET")),
+        @readable.Thm("IN_Closure", () => thm_store.get("IN_Closure")),
       ],
     ),
   ))
-}
-
-///|
-/// `ClosureSubset`
-pub fn closuresubset() -> @kernel.Thm {
-  thm_store.get("ClosureSubset")
 }
 
 ///|
@@ -5565,17 +4665,11 @@ fn step_326() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("SUBSET", () => @sets.subset()),
-        @readable.Thm("IN_Closure", () => in_closure()),
+        @readable.Thm("SUBSET", () => @sets.thm("SUBSET")),
+        @readable.Thm("IN_Closure", () => thm_store.get("IN_Closure")),
       ],
     ),
   ))
-}
-
-///|
-/// `ClosureTopspace`
-pub fn closuretopspace() -> @kernel.Thm {
-  thm_store.get("ClosureTopspace")
 }
 
 ///|
@@ -5590,29 +4684,23 @@ fn step_327() -> Unit raise {
           @readable.simplify,
           [
             @readable.Label("H1"),
-            @readable.Thm("EXTENSION", () => @sets.extension()),
-            @readable.Thm("IN_Closure", () => in_closure()),
-            @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-            @readable.Thm("IN_Interior", () => in_interior()),
-            @readable.Thm("SUBSET", () => @sets.subset()),
+            @readable.Thm("EXTENSION", () => @sets.thm("EXTENSION")),
+            @readable.Thm("IN_Closure", () => thm_store.get("IN_Closure")),
+            @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+            @readable.Thm("IN_Interior", () => thm_store.get("IN_Interior")),
+            @readable.Thm("SUBSET", () => @sets.thm("SUBSET")),
           ],
         ),
         @readable.by(
           @readable.fol,
           [
-            @readable.Thm("OPEN_IN_SUBSET", () => open_in_subset()),
-            @readable.Thm("SUBSET", () => @sets.subset()),
+            @readable.Thm("OPEN_IN_SUBSET", () => thm_store.get("OPEN_IN_SUBSET")),
+            @readable.Thm("SUBSET", () => @sets.thm("SUBSET")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `ClosureInterior`
-pub fn closureinterior() -> @kernel.Thm {
-  thm_store.get("ClosureInterior")
 }
 
 ///|
@@ -5623,19 +4711,13 @@ fn step_328() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("SUBSET_DIFF", () => @sets.subset_diff()),
-        @readable.Thm("InteriorTopspace", () => interiortopspace()),
-        @readable.Thm("DIFF_REFL", () => diff_refl()),
-        @readable.Thm("ClosureInterior", () => closureinterior()),
+        @readable.Thm("SUBSET_DIFF", () => @sets.thm("SUBSET_DIFF")),
+        @readable.Thm("InteriorTopspace", () => thm_store.get("InteriorTopspace")),
+        @readable.Thm("DIFF_REFL", () => thm_store.get("DIFF_REFL")),
+        @readable.Thm("ClosureInterior", () => thm_store.get("ClosureInterior")),
       ],
     ),
   ))
-}
-
-///|
-/// `InteriorClosure`
-pub fn interiorclosure() -> @kernel.Thm {
-  thm_store.get("InteriorClosure")
 }
 
 ///|
@@ -5646,21 +4728,15 @@ fn step_331() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("closed_in", () => closed_in()),
-        @readable.Thm("ClosureInterior", () => closureinterior()),
-        @readable.Thm("DIFF_REFL", () => diff_refl()),
-        @readable.Thm("SUBSET_DIFF", () => @sets.subset_diff()),
-        @readable.Thm("InteriorTopspace", () => interiortopspace()),
-        @readable.Thm("OpenInterior", () => openinterior()),
+        @readable.Thm("closed_in", () => thm_store.get("closed_in")),
+        @readable.Thm("ClosureInterior", () => thm_store.get("ClosureInterior")),
+        @readable.Thm("DIFF_REFL", () => thm_store.get("DIFF_REFL")),
+        @readable.Thm("SUBSET_DIFF", () => @sets.thm("SUBSET_DIFF")),
+        @readable.Thm("InteriorTopspace", () => thm_store.get("InteriorTopspace")),
+        @readable.Thm("OpenInterior", () => thm_store.get("OpenInterior")),
       ],
     ),
   ))
-}
-
-///|
-/// `ClosedClosure`
-pub fn closedclosure() -> @kernel.Thm {
-  thm_store.get("ClosedClosure")
 }
 
 ///|
@@ -5679,7 +4755,7 @@ fn step_332() -> Unit raise {
             [
               @readable.Label("tSubset"),
               @readable.Label("st"),
-              @readable.Thm("SUBSET_TRANS", () => @sets.subset_trans()),
+              @readable.Thm("SUBSET_TRANS", () => @sets.thm("SUBSET_TRANS")),
             ],
           ),
         ),
@@ -5688,21 +4764,15 @@ fn step_332() -> Unit raise {
           [
             @readable.Label("tSubset"),
             @readable.Prev,
-            @readable.Thm("Closure_THM", () => closure_thm()),
+            @readable.Thm("Closure_THM", () => thm_store.get("Closure_THM")),
             @readable.Label("st"),
-            @readable.Thm("LimptSubset", () => limptsubset()),
-            @readable.Thm("UNION_TENSOR", () => union_tensor()),
+            @readable.Thm("LimptSubset", () => thm_store.get("LimptSubset")),
+            @readable.Thm("UNION_TENSOR", () => thm_store.get("UNION_TENSOR")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `SubsetClosure`
-pub fn subsetclosure() -> @kernel.Thm {
-  thm_store.get("SubsetClosure")
 }
 
 ///|
@@ -5717,37 +4787,31 @@ fn step_334() -> Unit raise {
           @tactics.match_mp_tac,
           @readable.Rule(
             @equal.gsym,
-            @readable.Thm("HULL_UNIQUE", () => @misc.hull_unique()),
+            @readable.Thm("HULL_UNIQUE", () => @misc.thm("HULL_UNIQUE")),
           ),
         ),
         @readable.by(
           @readable.simplify,
           [
             @readable.Label("H1"),
-            @readable.Thm("ClosureSubset", () => closuresubset()),
-            @readable.Thm("ClosedClosure", () => closedclosure()),
-            @readable.Thm("Closure_THM", () => closure_thm()),
-            @readable.Thm("UNION_SUBSET", () => @sets.union_subset()),
+            @readable.Thm("ClosureSubset", () => thm_store.get("ClosureSubset")),
+            @readable.Thm("ClosedClosure", () => thm_store.get("ClosedClosure")),
+            @readable.Thm("Closure_THM", () => thm_store.get("Closure_THM")),
+            @readable.Thm("UNION_SUBSET", () => @sets.thm("UNION_SUBSET")),
           ],
         ),
         @readable.by(
           @readable.fol,
           [
-            @readable.Thm("LimptSubset", () => limptsubset()),
-            @readable.Thm("CLOSED_IN_SUBSET", () => closed_in_subset()),
-            @readable.Thm("ClosedLimpt", () => closedlimpt()),
-            @readable.Thm("SUBSET_TRANS", () => @sets.subset_trans()),
+            @readable.Thm("LimptSubset", () => thm_store.get("LimptSubset")),
+            @readable.Thm("CLOSED_IN_SUBSET", () => thm_store.get("CLOSED_IN_SUBSET")),
+            @readable.Thm("ClosedLimpt", () => thm_store.get("ClosedLimpt")),
+            @readable.Thm("SUBSET_TRANS", () => @sets.thm("SUBSET_TRANS")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `ClosureHull`
-pub fn closurehull() -> @kernel.Thm {
-  thm_store.get("ClosureHull")
 }
 
 ///|
@@ -5758,20 +4822,14 @@ fn step_338() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("ClosedClosure", () => closedclosure()),
-        @readable.Thm("ClosedLimpt", () => closedlimpt()),
-        @readable.Thm("Closure_THM", () => closure_thm()),
-        @readable.Thm("SUBSET_UNION_ABSORPTION", () => @sets.subset_union_absorption()),
-        @readable.Thm("UNION_COMM", () => @sets.union_comm()),
+        @readable.Thm("ClosedClosure", () => thm_store.get("ClosedClosure")),
+        @readable.Thm("ClosedLimpt", () => thm_store.get("ClosedLimpt")),
+        @readable.Thm("Closure_THM", () => thm_store.get("Closure_THM")),
+        @readable.Thm("SUBSET_UNION_ABSORPTION", () => @sets.thm("SUBSET_UNION_ABSORPTION")),
+        @readable.Thm("UNION_COMM", () => @sets.thm("UNION_COMM")),
       ],
     ),
   ))
-}
-
-///|
-/// `ClosureEq`
-pub fn closureeq() -> @kernel.Thm {
-  thm_store.get("ClosureEq")
 }
 
 ///|
@@ -5782,17 +4840,11 @@ fn step_340() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("closed_in", () => closed_in()),
-        @readable.Thm("ClosureEq", () => closureeq()),
+        @readable.Thm("closed_in", () => thm_store.get("closed_in")),
+        @readable.Thm("ClosureEq", () => thm_store.get("ClosureEq")),
       ],
     ),
   ))
-}
-
-///|
-/// `ClosureClosed`
-pub fn closureclosed() -> @kernel.Thm {
-  thm_store.get("ClosureClosed")
 }
 
 ///|
@@ -5803,18 +4855,12 @@ fn step_342() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("ClosureTopspace", () => closuretopspace()),
-        @readable.Thm("ClosureHull", () => closurehull()),
-        @readable.Thm("HULL_HULL", () => @misc.hull_hull()),
+        @readable.Thm("ClosureTopspace", () => thm_store.get("ClosureTopspace")),
+        @readable.Thm("ClosureHull", () => thm_store.get("ClosureHull")),
+        @readable.Thm("HULL_HULL", () => @misc.thm("HULL_HULL")),
       ],
     ),
   ))
-}
-
-///|
-/// `ClosureClosure`
-pub fn closureclosure() -> @kernel.Thm {
-  thm_store.get("ClosureClosure")
 }
 
 ///|
@@ -5832,7 +4878,7 @@ fn step_346() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("UNION_SUBSET", () => @sets.union_subset()),
+              @readable.Thm("UNION_SUBSET", () => @sets.thm("UNION_SUBSET")),
             ],
           ),
         ),
@@ -5841,20 +4887,14 @@ fn step_346() -> Unit raise {
           [
             @readable.Label("H1"),
             @readable.Label("stTop"),
-            @readable.Thm("Closure_THM", () => closure_thm()),
-            @readable.Thm("LimitPointUnion", () => limitpointunion()),
+            @readable.Thm("Closure_THM", () => thm_store.get("Closure_THM")),
+            @readable.Thm("LimitPointUnion", () => thm_store.get("LimitPointUnion")),
           ],
         ),
         @readable.by(@readable.set, []),
       ],
     ),
   ))
-}
-
-///|
-/// `ClosureUnion`
-pub fn closureunion() -> @kernel.Thm {
-  thm_store.get("ClosureUnion")
 }
 
 ///|
@@ -5865,18 +4905,12 @@ fn step_348() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("SUBSET_INTER", () => @sets.subset_inter()),
-        @readable.Thm("INTER_SUBSET", () => @sets.inter_subset()),
-        @readable.Thm("SubsetClosure", () => subsetclosure()),
+        @readable.Thm("SUBSET_INTER", () => @sets.thm("SUBSET_INTER")),
+        @readable.Thm("INTER_SUBSET", () => @sets.thm("INTER_SUBSET")),
+        @readable.Thm("SubsetClosure", () => thm_store.get("SubsetClosure")),
       ],
     ),
   ))
-}
-
-///|
-/// `ClosureInterSubset`
-pub fn closureintersubset() -> @kernel.Thm {
-  thm_store.get("ClosureInterSubset")
 }
 
 ///|
@@ -5894,7 +4928,7 @@ fn step_350() -> Unit raise {
               @sets.set_rule,
               "SUBSET((s : (_) -> Bool), INTERS(f)) == (∀ t : (_) -> Bool, IN(t, f) → SUBSET(s, t))",
             ),
-            @readable.Thm("FORALL_IN_IMAGE", () => @sets.forall_in_image()),
+            @readable.Thm("FORALL_IN_IMAGE", () => @sets.thm("FORALL_IN_IMAGE")),
           ],
         ),
         @readable.intro_tac("forall [s], sf"),
@@ -5905,17 +4939,11 @@ fn step_350() -> Unit raise {
         ),
         @readable.by(
           @readable.fol,
-          [@readable.Thm("SubsetClosure", () => subsetclosure()), @readable.Prev],
+          [@readable.Thm("SubsetClosure", () => thm_store.get("SubsetClosure")), @readable.Prev],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `ClosureIntersSubset`
-pub fn closureinterssubset() -> @kernel.Thm {
-  thm_store.get("ClosureIntersSubset")
 }
 
 ///|
@@ -5926,18 +4954,12 @@ fn step_351() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("closed_in", () => closed_in()),
-        @readable.Thm("SubsetClosure", () => subsetclosure()),
-        @readable.Thm("ClosureClosed", () => closureclosed()),
+        @readable.Thm("closed_in", () => thm_store.get("closed_in")),
+        @readable.Thm("SubsetClosure", () => thm_store.get("SubsetClosure")),
+        @readable.Thm("ClosureClosed", () => thm_store.get("ClosureClosed")),
       ],
     ),
   ))
-}
-
-///|
-/// `ClosureMinimal`
-pub fn closureminimal() -> @kernel.Thm {
-  thm_store.get("ClosureMinimal")
 }
 
 ///|
@@ -5948,19 +4970,13 @@ fn step_353() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("closed_in", () => closed_in()),
-        @readable.Thm("SUBSET_TRANS", () => @sets.subset_trans()),
-        @readable.Thm("ClosureSubset", () => closuresubset()),
-        @readable.Thm("ClosureMinimal", () => closureminimal()),
+        @readable.Thm("closed_in", () => thm_store.get("closed_in")),
+        @readable.Thm("SUBSET_TRANS", () => @sets.thm("SUBSET_TRANS")),
+        @readable.Thm("ClosureSubset", () => thm_store.get("ClosureSubset")),
+        @readable.Thm("ClosureMinimal", () => thm_store.get("ClosureMinimal")),
       ],
     ),
   ))
-}
-
-///|
-/// `ClosureMinimalEq`
-pub fn closureminimaleq() -> @kernel.Thm {
-  thm_store.get("ClosureMinimalEq")
 }
 
 ///|
@@ -5971,21 +4987,15 @@ fn step_355() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("closed_in", () => closed_in()),
-        @readable.Thm("SUBSET_ANTISYM_EQ", () => @sets.subset_antisym_eq()),
-        @readable.Thm("ClosureMinimal", () => closureminimal()),
-        @readable.Thm("SUBSET_TRANS", () => @sets.subset_trans()),
-        @readable.Thm("ClosureSubset", () => closuresubset()),
-        @readable.Thm("ClosedClosure", () => closedclosure()),
+        @readable.Thm("closed_in", () => thm_store.get("closed_in")),
+        @readable.Thm("SUBSET_ANTISYM_EQ", () => @sets.thm("SUBSET_ANTISYM_EQ")),
+        @readable.Thm("ClosureMinimal", () => thm_store.get("ClosureMinimal")),
+        @readable.Thm("SUBSET_TRANS", () => @sets.thm("SUBSET_TRANS")),
+        @readable.Thm("ClosureSubset", () => thm_store.get("ClosureSubset")),
+        @readable.Thm("ClosedClosure", () => thm_store.get("ClosedClosure")),
       ],
     ),
   ))
-}
-
-///|
-/// `ClosureUnique`
-pub fn closureunique() -> @kernel.Thm {
-  thm_store.get("ClosureUnique")
 }
 
 ///|
@@ -5996,18 +5006,12 @@ fn step_356() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_REFL", () => @sets.subset_refl()),
-        @readable.Thm("CLOSED_IN_TOPSPACE", () => closed_in_topspace()),
-        @readable.Thm("ClosureEq", () => closureeq()),
+        @readable.Thm("SUBSET_REFL", () => @sets.thm("SUBSET_REFL")),
+        @readable.Thm("CLOSED_IN_TOPSPACE", () => thm_store.get("CLOSED_IN_TOPSPACE")),
+        @readable.Thm("ClosureEq", () => thm_store.get("ClosureEq")),
       ],
     ),
   ))
-}
-
-///|
-/// `ClosureUniv`
-pub fn closureuniv() -> @kernel.Thm {
-  thm_store.get("ClosureUniv")
 }
 
 ///|
@@ -6018,18 +5022,12 @@ fn step_357() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("EMPTY_SUBSET", () => @sets.empty_subset()),
-        @readable.Thm("CLOSED_IN_EMPTY", () => closed_in_empty()),
-        @readable.Thm("ClosureClosed", () => closureclosed()),
+        @readable.Thm("EMPTY_SUBSET", () => @sets.thm("EMPTY_SUBSET")),
+        @readable.Thm("CLOSED_IN_EMPTY", () => thm_store.get("CLOSED_IN_EMPTY")),
+        @readable.Thm("ClosureClosed", () => thm_store.get("ClosureClosed")),
       ],
     ),
   ))
-}
-
-///|
-/// `ClosureEmpty`
-pub fn closureempty() -> @kernel.Thm {
-  thm_store.get("ClosureEmpty")
 }
 
 ///|
@@ -6042,40 +5040,34 @@ fn step_358() -> Unit raise {
         @readable.intro_tac("forall alpha"),
         @readable.by_thm(
           @tactics.match_mp_tac,
-          @readable.Thm("FINITE_INDUCT", () => @sets.finite_induct()),
+          @readable.Thm("FINITE_INDUCT", () => @sets.thm("FINITE_INDUCT")),
         ),
         @readable.by(
           @readable.rewrite,
           [
-            @readable.Thm("UNIONS_0", () => @sets.unions_0()),
+            @readable.Thm("UNIONS_0", () => @sets.thm("UNIONS_0")),
             @readable.TermRule(@sets.set_rule, "{(f : (_) -> _)((x : _)) | IN(x, {})} == {}"),
-            @readable.Thm("ClosureEmpty", () => closureempty()),
-            @readable.Thm("UNIONS_INSERT", () => @sets.unions_insert()),
+            @readable.Thm("ClosureEmpty", () => thm_store.get("ClosureEmpty")),
+            @readable.Thm("UNIONS_INSERT", () => @sets.thm("UNIONS_INSERT")),
             @readable.TermRule(
               @sets.set_rule,
               "{(f : (_) -> _)((x : _)) | IN(x, INSERT((a : _), (t : (_) -> Bool)))} == INSERT(f(a), {f((x : _)) | IN(x, t)})",
             ),
-            @readable.Thm("IN_INSERT", () => @sets.in_insert()),
+            @readable.Thm("IN_INSERT", () => @sets.thm("IN_INSERT")),
           ],
         ),
         @readable.by(
           @readable.fol,
           [
-            @readable.Thm("UNION_SUBSET", () => @sets.union_subset()),
-            @readable.Thm("UNIONS_SUBSET", () => @sets.unions_subset()),
-            @readable.Thm("IN_UNIONS", () => @sets.in_unions()),
-            @readable.Thm("ClosureUnion", () => closureunion()),
+            @readable.Thm("UNION_SUBSET", () => @sets.thm("UNION_SUBSET")),
+            @readable.Thm("UNIONS_SUBSET", () => @sets.thm("UNIONS_SUBSET")),
+            @readable.Thm("IN_UNIONS", () => @sets.thm("IN_UNIONS")),
+            @readable.Thm("ClosureUnion", () => thm_store.get("ClosureUnion")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `ClosureUnions`
-pub fn closureunions() -> @kernel.Thm {
-  thm_store.get("ClosureUnions")
 }
 
 ///|
@@ -6086,18 +5078,12 @@ fn step_362() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("ClosureEmpty", () => closureempty()),
-        @readable.Thm("ClosureSubset", () => closuresubset()),
-        @readable.Thm("SUBSET_EMPTY", () => @sets.subset_empty()),
+        @readable.Thm("ClosureEmpty", () => thm_store.get("ClosureEmpty")),
+        @readable.Thm("ClosureSubset", () => thm_store.get("ClosureSubset")),
+        @readable.Thm("SUBSET_EMPTY", () => @sets.thm("SUBSET_EMPTY")),
       ],
     ),
   ))
-}
-
-///|
-/// `ClosureEqEmpty`
-pub fn closureeqempty() -> @kernel.Thm {
-  thm_store.get("ClosureEqEmpty")
 }
 
 ///|
@@ -6108,18 +5094,12 @@ fn step_363() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("ClosureEq", () => closureeq()),
-        @readable.Thm("ClosureSubset", () => closuresubset()),
-        @readable.Thm("SUBSET_ANTISYM", () => @sets.subset_antisym()),
+        @readable.Thm("ClosureEq", () => thm_store.get("ClosureEq")),
+        @readable.Thm("ClosureSubset", () => thm_store.get("ClosureSubset")),
+        @readable.Thm("SUBSET_ANTISYM", () => @sets.thm("SUBSET_ANTISYM")),
       ],
     ),
   ))
-}
-
-///|
-/// `ClosureSubsetEq`
-pub fn closuresubseteq() -> @kernel.Thm {
-  thm_store.get("ClosureSubsetEq")
 }
 
 ///|
@@ -6136,10 +5116,10 @@ fn step_364() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H2"),
-              @readable.Thm("ClosureSubset", () => closuresubset()),
-              @readable.Thm("INTER_TENSOR", () => inter_tensor()),
-              @readable.Thm("SUBSET_REFL", () => @sets.subset_refl()),
-              @readable.Thm("SUBSET_EMPTY", () => @sets.subset_empty()),
+              @readable.Thm("ClosureSubset", () => thm_store.get("ClosureSubset")),
+              @readable.Thm("INTER_TENSOR", () => thm_store.get("INTER_TENSOR")),
+              @readable.Thm("SUBSET_REFL", () => @sets.thm("SUBSET_REFL")),
+              @readable.Thm("SUBSET_EMPTY", () => @sets.thm("SUBSET_EMPTY")),
             ],
           ),
         ),
@@ -6151,13 +5131,13 @@ fn step_364() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H2"),
-              @readable.Thm("SUBSET_DIFF", () => @sets.subset_diff()),
+              @readable.Thm("SUBSET_DIFF", () => @sets.thm("SUBSET_DIFF")),
               @readable.Label("H3"),
               @readable.Label("H1"),
               @readable.Label("H2"),
               @readable.Label("stDisjoint"),
-              @readable.Thm("SUBSET_COMPLEMENT", () => subset_complement()),
-              @readable.Thm("OpenSubsetInterior", () => opensubsetinterior()),
+              @readable.Thm("SUBSET_COMPLEMENT", () => thm_store.get("SUBSET_COMPLEMENT")),
+              @readable.Thm("OpenSubsetInterior", () => thm_store.get("OpenSubsetInterior")),
             ],
           ),
         ),
@@ -6166,22 +5146,16 @@ fn step_364() -> Unit raise {
           [
             @readable.Label("H1"),
             @readable.Label("H2"),
-            @readable.Thm("InteriorTopspace", () => interiortopspace()),
+            @readable.Thm("InteriorTopspace", () => thm_store.get("InteriorTopspace")),
             @readable.Prev,
-            @readable.Thm("COMPLEMENT_DISJOINT", () => complement_disjoint()),
+            @readable.Thm("COMPLEMENT_DISJOINT", () => thm_store.get("COMPLEMENT_DISJOINT")),
             @readable.Label("H2"),
-            @readable.Thm("ClosureInterior", () => closureinterior()),
+            @readable.Thm("ClosureInterior", () => thm_store.get("ClosureInterior")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `OpenInterClosureEqEmpty`
-pub fn openinterclosureeqempty() -> @kernel.Thm {
-  thm_store.get("OpenInterClosureEqEmpty")
 }
 
 ///|
@@ -6198,7 +5172,7 @@ fn step_368() -> Unit raise {
           @readable.by(
             @readable.fol,
             [
-              @readable.Thm("OPEN_IN_SUBSET", () => open_in_subset()),
+              @readable.Thm("OPEN_IN_SUBSET", () => thm_store.get("OPEN_IN_SUBSET")),
               @readable.Label("sOpen"),
             ],
           ),
@@ -6211,8 +5185,8 @@ fn step_368() -> Unit raise {
             [
               @readable.Label("sTop"),
               @readable.Label("sTop"),
-              @readable.Thm("INTER_SUBSET", () => @sets.inter_subset()),
-              @readable.Thm("SUBSET_TRANS", () => @sets.subset_trans()),
+              @readable.Thm("INTER_SUBSET", () => @sets.thm("INTER_SUBSET")),
+              @readable.Thm("SUBSET_TRANS", () => @sets.thm("SUBSET_TRANS")),
             ],
           ),
         ),
@@ -6221,10 +5195,10 @@ fn step_368() -> Unit raise {
           [
             @readable.Label("tTop"),
             @readable.Prev,
-            @readable.Thm("Closure_THM", () => closure_thm()),
-            @readable.Thm("UNION_OVER_INTER", () => @sets.union_over_inter()),
-            @readable.Thm("SUBSET_UNION", () => @sets.subset_union()),
-            @readable.Thm("SUBSET_UNION", () => @sets.subset_union()),
+            @readable.Thm("Closure_THM", () => thm_store.get("Closure_THM")),
+            @readable.Thm("UNION_OVER_INTER", () => @sets.thm("UNION_OVER_INTER")),
+            @readable.Thm("SUBSET_UNION", () => @sets.thm("SUBSET_UNION")),
+            @readable.Thm("SUBSET_UNION", () => @sets.thm("SUBSET_UNION")),
           ],
         ),
         @readable.have(
@@ -6235,11 +5209,11 @@ fn step_368() -> Unit raise {
               @readable.by(
                 @readable.simplify,
                 [
-                  @readable.Thm("SUBSET", () => @sets.subset()),
-                  @readable.Thm("IN_INTER", () => @sets.in_inter()),
+                  @readable.Thm("SUBSET", () => @sets.thm("SUBSET")),
+                  @readable.Thm("IN_INTER", () => @sets.thm("IN_INTER")),
                   @readable.Label("tTop"),
                   @readable.Label("stTop"),
-                  @readable.Thm("IN_LimitPointOf", () => in_limitpointof()),
+                  @readable.Thm("IN_LimitPointOf", () => thm_store.get("IN_LimitPointOf")),
                 ],
               ),
               @readable.intro_tac("forall [x], xs xTop xLIMt, forall [O], xO Oopen"),
@@ -6251,10 +5225,10 @@ fn step_368() -> Unit raise {
                   [
                     @readable.Label("xs"),
                     @readable.Label("xO"),
-                    @readable.Thm("IN_INTER", () => @sets.in_inter()),
+                    @readable.Thm("IN_INTER", () => @sets.thm("IN_INTER")),
                     @readable.Label("Oopen"),
                     @readable.Label("sOpen"),
-                    @readable.Thm("OPEN_IN_INTER", () => open_in_inter()),
+                    @readable.Thm("OPEN_IN_INTER", () => thm_store.get("OPEN_IN_INTER")),
                   ],
                 ),
               ),
@@ -6263,7 +5237,7 @@ fn step_368() -> Unit raise {
                 [
                   @readable.Label("xOsOpen"),
                   @readable.Label("xLIMt"),
-                  @readable.Thm("IN_INTER", () => @sets.in_inter()),
+                  @readable.Thm("IN_INTER", () => @sets.thm("IN_INTER")),
                 ],
               ),
             ],
@@ -6273,19 +5247,13 @@ fn step_368() -> Unit raise {
           @readable.simplify,
           [
             @readable.Prev,
-            @readable.Thm("UNION_TENSOR", () => union_tensor()),
-            @readable.Thm("SUBSET_REFL", () => @sets.subset_refl()),
+            @readable.Thm("UNION_TENSOR", () => thm_store.get("UNION_TENSOR")),
+            @readable.Thm("SUBSET_REFL", () => @sets.thm("SUBSET_REFL")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `OpenInterClosureSubset`
-pub fn openinterclosuresubset() -> @kernel.Thm {
-  thm_store.get("OpenInterClosureSubset")
 }
 
 ///|
@@ -6302,15 +5270,15 @@ fn step_370() -> Unit raise {
           @readable.by(
             @readable.fol,
             [
-              @readable.Thm("INTER_SUBSET", () => @sets.inter_subset()),
+              @readable.Thm("INTER_SUBSET", () => @sets.thm("INTER_SUBSET")),
               @readable.Label("sTop"),
-              @readable.Thm("SUBSET_TRANS", () => @sets.subset_trans()),
+              @readable.Thm("SUBSET_TRANS", () => @sets.thm("SUBSET_TRANS")),
             ],
           ),
         ),
         @readable.by_thm(
           @tactics.match_mp_tac,
-          @readable.Thm("SUBSET_ANTISYM", () => @sets.subset_antisym()),
+          @readable.Thm("SUBSET_ANTISYM", () => @sets.thm("SUBSET_ANTISYM")),
         ),
         @readable.conj_tac(
           "Left",
@@ -6318,8 +5286,8 @@ fn step_370() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("sTop"),
-              @readable.Thm("INTER_SUBSET", () => @sets.inter_subset()),
-              @readable.Thm("SubsetClosure", () => subsetclosure()),
+              @readable.Thm("INTER_SUBSET", () => @sets.thm("INTER_SUBSET")),
+              @readable.Thm("SubsetClosure", () => thm_store.get("SubsetClosure")),
             ],
           ),
         ),
@@ -6331,11 +5299,11 @@ fn step_370() -> Unit raise {
             [
               @readable.Label("tTop"),
               @readable.Label("sOpen"),
-              @readable.Thm("OpenInterClosureSubset", () => openinterclosuresubset()),
-              @readable.Thm("SUBSET_REFL", () => @sets.subset_refl()),
+              @readable.Thm("OpenInterClosureSubset", () => thm_store.get("OpenInterClosureSubset")),
+              @readable.Thm("SUBSET_REFL", () => @sets.thm("SUBSET_REFL")),
               @readable.Label("sSUBtC"),
-              @readable.Thm("SUBSET_INTER", () => @sets.subset_inter()),
-              @readable.Thm("SUBSET_TRANS", () => @sets.subset_trans()),
+              @readable.Thm("SUBSET_INTER", () => @sets.thm("SUBSET_INTER")),
+              @readable.Thm("SUBSET_TRANS", () => @sets.thm("SUBSET_TRANS")),
             ],
           ),
         ),
@@ -6344,19 +5312,13 @@ fn step_370() -> Unit raise {
           [
             @readable.Label("stTop"),
             @readable.Prev,
-            @readable.Thm("ClosedClosure", () => closedclosure()),
-            @readable.Thm("ClosureMinimal", () => closureminimal()),
+            @readable.Thm("ClosedClosure", () => thm_store.get("ClosedClosure")),
+            @readable.Thm("ClosureMinimal", () => thm_store.get("ClosureMinimal")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `ClosureOpenInterSuperset`
-pub fn closureopenintersuperset() -> @kernel.Thm {
-  thm_store.get("ClosureOpenInterSuperset")
 }
 
 ///|
@@ -6367,19 +5329,13 @@ fn step_372() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("InteriorClosure", () => interiorclosure()),
-        @readable.Thm("SUBSET_DIFF", () => @sets.subset_diff()),
-        @readable.Thm("ClosureTopspace", () => closuretopspace()),
-        @readable.Thm("DIFF_REFL", () => diff_refl()),
+        @readable.Thm("InteriorClosure", () => thm_store.get("InteriorClosure")),
+        @readable.Thm("SUBSET_DIFF", () => @sets.thm("SUBSET_DIFF")),
+        @readable.Thm("ClosureTopspace", () => thm_store.get("ClosureTopspace")),
+        @readable.Thm("DIFF_REFL", () => thm_store.get("DIFF_REFL")),
       ],
     ),
   ))
-}
-
-///|
-/// `ClosureComplement`
-pub fn closurecomplement() -> @kernel.Thm {
-  thm_store.get("ClosureComplement")
 }
 
 ///|
@@ -6390,20 +5346,14 @@ fn step_374() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("SUBSET_DIFF", () => @sets.subset_diff()),
-        @readable.Thm("InteriorTopspace", () => interiortopspace()),
-        @readable.Thm("DIFF_REFL", () => diff_refl()),
-        @readable.Thm("ClosureInterior", () => closureinterior()),
-        @readable.Thm("DIFF_REFL", () => diff_refl()),
+        @readable.Thm("SUBSET_DIFF", () => @sets.thm("SUBSET_DIFF")),
+        @readable.Thm("InteriorTopspace", () => thm_store.get("InteriorTopspace")),
+        @readable.Thm("DIFF_REFL", () => thm_store.get("DIFF_REFL")),
+        @readable.Thm("ClosureInterior", () => thm_store.get("ClosureInterior")),
+        @readable.Thm("DIFF_REFL", () => thm_store.get("DIFF_REFL")),
       ],
     ),
   ))
-}
-
-///|
-/// `InteriorComplement`
-pub fn interiorcomplement() -> @kernel.Thm {
-  thm_store.get("InteriorComplement")
 }
 
 ///|
@@ -6414,18 +5364,12 @@ fn step_375() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("InteriorTopspace", () => interiortopspace()),
-        @readable.Thm("InteriorComplement", () => interiorcomplement()),
-        @readable.Thm("ClosureComplement", () => closurecomplement()),
+        @readable.Thm("InteriorTopspace", () => thm_store.get("InteriorTopspace")),
+        @readable.Thm("InteriorComplement", () => thm_store.get("InteriorComplement")),
+        @readable.Thm("ClosureComplement", () => thm_store.get("ClosureComplement")),
       ],
     ),
   ))
-}
-
-///|
-/// `ClosureInteriorComplement`
-pub fn closureinteriorcomplement() -> @kernel.Thm {
-  thm_store.get("ClosureInteriorComplement")
 }
 
 ///|
@@ -6436,19 +5380,13 @@ fn step_378() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("ClosureTopspace", () => closuretopspace()),
-        @readable.Thm("SUBSET_TRANS", () => @sets.subset_trans()),
-        @readable.Thm("InteriorComplement", () => interiorcomplement()),
-        @readable.Thm("ClosureComplement", () => closurecomplement()),
+        @readable.Thm("ClosureTopspace", () => thm_store.get("ClosureTopspace")),
+        @readable.Thm("SUBSET_TRANS", () => @sets.thm("SUBSET_TRANS")),
+        @readable.Thm("InteriorComplement", () => thm_store.get("InteriorComplement")),
+        @readable.Thm("ClosureComplement", () => thm_store.get("ClosureComplement")),
       ],
     ),
   ))
-}
-
-///|
-/// `InteriorClosureComplement`
-pub fn interiorclosurecomplement() -> @kernel.Thm {
-  thm_store.get("InteriorClosureComplement")
 }
 
 ///|
@@ -6467,8 +5405,8 @@ fn step_379() -> Unit raise {
             [
               @readable.Label("tCs"),
               @readable.Label("sTop"),
-              @readable.Thm("ClosureTopspace", () => closuretopspace()),
-              @readable.Thm("SUBSET_TRANS", () => @sets.subset_trans()),
+              @readable.Thm("ClosureTopspace", () => thm_store.get("ClosureTopspace")),
+              @readable.Thm("SUBSET_TRANS", () => @sets.thm("SUBSET_TRANS")),
             ],
           ),
         ),
@@ -6476,7 +5414,7 @@ fn step_379() -> Unit raise {
           @readable.simplify,
           [
             @readable.Label("tTop"),
-            @readable.Thm("ConnectedSubtopology_ALT", () => connectedsubtopology_alt()),
+            @readable.Thm("ConnectedSubtopology_ALT", () => thm_store.get("ConnectedSubtopology_ALT")),
           ],
         ),
         @readable.intro_tac("forall [u] [v], uOpen vOpen t_uv uvtEmpty"),
@@ -6488,7 +5426,7 @@ fn step_379() -> Unit raise {
             [
               @readable.Label("uOpen"),
               @readable.Label("vOpen"),
-              @readable.Thm("OPEN_IN_SUBSET", () => open_in_subset()),
+              @readable.Thm("OPEN_IN_SUBSET", () => thm_store.get("OPEN_IN_SUBSET")),
             ],
           ),
         ),
@@ -6505,14 +5443,14 @@ fn step_379() -> Unit raise {
               @readable.Label("st"),
               @readable.Label("t_uv"),
               @readable.Label("uvtEmpty"),
-              @readable.Thm("SUBSET_TRANS", () => @sets.subset_trans()),
-              @readable.Thm("SUBSET_REFL", () => @sets.subset_refl()),
-              @readable.Thm("INTER_TENSOR", () => inter_tensor()),
-              @readable.Thm("SUBSET_EMPTY", () => @sets.subset_empty()),
+              @readable.Thm("SUBSET_TRANS", () => @sets.thm("SUBSET_TRANS")),
+              @readable.Thm("SUBSET_REFL", () => @sets.thm("SUBSET_REFL")),
+              @readable.Thm("INTER_TENSOR", () => thm_store.get("INTER_TENSOR")),
+              @readable.Thm("SUBSET_EMPTY", () => @sets.thm("SUBSET_EMPTY")),
               @readable.Label("sCon"),
               @readable.Thm(
                 "ConnectedSubtopology_ALT",
-                () => connectedsubtopology_alt(),
+                () => thm_store.get("ConnectedSubtopology_ALT"),
               ),
             ],
           ),
@@ -6526,8 +5464,8 @@ fn step_379() -> Unit raise {
               @readable.Prev,
               @readable.Label("sTop"),
               @readable.Label("uvTop"),
-              @readable.Thm("INTER_COMM", () => @sets.inter_comm()),
-              @readable.Thm("SUBSET_COMPLEMENT", () => subset_complement()),
+              @readable.Thm("INTER_COMM", () => @sets.thm("INTER_COMM")),
+              @readable.Thm("SUBSET_COMPLEMENT", () => thm_store.get("SUBSET_COMPLEMENT")),
             ],
           ),
         ),
@@ -6537,15 +5475,15 @@ fn step_379() -> Unit raise {
           @readable.by(
             @readable.fol,
             [
-              @readable.Thm("SUBSET_DIFF", () => @sets.subset_diff()),
+              @readable.Thm("SUBSET_DIFF", () => @sets.thm("SUBSET_DIFF")),
               @readable.Prev,
               @readable.Label("uvTop"),
               @readable.Label("uOpen"),
               @readable.Label("vOpen"),
-              @readable.Thm("OPEN_IN_CLOSED_IN", () => open_in_closed_in()),
-              @readable.Thm("ClosureMinimal", () => closureminimal()),
+              @readable.Thm("OPEN_IN_CLOSED_IN", () => thm_store.get("OPEN_IN_CLOSED_IN")),
+              @readable.Thm("ClosureMinimal", () => thm_store.get("ClosureMinimal")),
               @readable.Label("tCs"),
-              @readable.Thm("SUBSET_TRANS", () => @sets.subset_trans()),
+              @readable.Thm("SUBSET_TRANS", () => @sets.thm("SUBSET_TRANS")),
             ],
           ),
         ),
@@ -6555,19 +5493,13 @@ fn step_379() -> Unit raise {
             @readable.Label("tTop"),
             @readable.Label("uvTop"),
             @readable.Prev,
-            @readable.Thm("SUBSET_COMPLEMENT", () => subset_complement()),
-            @readable.Thm("INTER_COMM", () => @sets.inter_comm()),
+            @readable.Thm("SUBSET_COMPLEMENT", () => thm_store.get("SUBSET_COMPLEMENT")),
+            @readable.Thm("INTER_COMM", () => @sets.thm("INTER_COMM")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `ConnectedIntermediateClosure`
-pub fn connectedintermediateclosure() -> @kernel.Thm {
-  thm_store.get("ConnectedIntermediateClosure")
 }
 
 ///|
@@ -6578,22 +5510,16 @@ fn step_380() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("ClosureTopspace", () => closuretopspace()),
-        @readable.Thm("ClosureSubset", () => closuresubset()),
-        @readable.Thm("SUBSET_REFL", () => @sets.subset_refl()),
+        @readable.Thm("ClosureTopspace", () => thm_store.get("ClosureTopspace")),
+        @readable.Thm("ClosureSubset", () => thm_store.get("ClosureSubset")),
+        @readable.Thm("SUBSET_REFL", () => @sets.thm("SUBSET_REFL")),
         @readable.Thm(
           "ConnectedIntermediateClosure",
-          () => connectedintermediateclosure(),
+          () => thm_store.get("ConnectedIntermediateClosure"),
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `ConnectedClosure`
-pub fn connectedclosure() -> @kernel.Thm {
-  thm_store.get("ConnectedClosure")
 }
 
 ///|
@@ -6612,8 +5538,8 @@ fn step_382() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H4"),
-              @readable.Thm("MEMBER_NOT_EMPTY", () => @sets.member_not_empty()),
-              @readable.Thm("IN_INTER", () => @sets.in_inter()),
+              @readable.Thm("MEMBER_NOT_EMPTY", () => @sets.thm("MEMBER_NOT_EMPTY")),
+              @readable.Thm("IN_INTER", () => @sets.thm("IN_INTER")),
             ],
           ),
         ),
@@ -6623,12 +5549,12 @@ fn step_382() -> Unit raise {
           @readable.by(
             @readable.fol,
             [
-              @readable.Thm("IN_INSERT", () => @sets.in_insert()),
-              @readable.Thm("SUBSET", () => @sets.subset()),
+              @readable.Thm("IN_INSERT", () => @sets.thm("IN_INSERT")),
+              @readable.Thm("SUBSET", () => @sets.thm("SUBSET")),
               @readable.Label("pCst"),
               @readable.Label("sTop"),
-              @readable.Thm("ClosureSubset", () => closuresubset()),
-              @readable.Thm("INSERT_SUBSET", () => @sets.insert_subset()),
+              @readable.Thm("ClosureSubset", () => thm_store.get("ClosureSubset")),
+              @readable.Thm("INSERT_SUBSET", () => @sets.thm("INSERT_SUBSET")),
             ],
           ),
         ),
@@ -6643,7 +5569,7 @@ fn step_382() -> Unit raise {
               @readable.Label("s_ps_Cs"),
               @readable.Thm(
                 "ConnectedIntermediateClosure",
-                () => connectedintermediateclosure(),
+                () => thm_store.get("ConnectedIntermediateClosure"),
               ),
             ],
           ),
@@ -6655,10 +5581,10 @@ fn step_382() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("pCst"),
-              @readable.Thm("INSERT_UNION", () => @sets.insert_union()),
-              @readable.Thm("IN_INSERT", () => @sets.in_insert()),
-              @readable.Thm("IN_INTER", () => @sets.in_inter()),
-              @readable.Thm("MEMBER_NOT_EMPTY", () => @sets.member_not_empty()),
+              @readable.Thm("INSERT_UNION", () => @sets.thm("INSERT_UNION")),
+              @readable.Thm("IN_INSERT", () => @sets.thm("IN_INSERT")),
+              @readable.Thm("IN_INTER", () => @sets.thm("IN_INTER")),
+              @readable.Thm("MEMBER_NOT_EMPTY", () => @sets.thm("MEMBER_NOT_EMPTY")),
             ],
           ),
         ),
@@ -6667,24 +5593,18 @@ fn step_382() -> Unit raise {
           [
             @readable.Label("s_ps_Cs"),
             @readable.Label("sTop"),
-            @readable.Thm("ClosureTopspace", () => closuretopspace()),
-            @readable.Thm("SUBSET_TRANS", () => @sets.subset_trans()),
+            @readable.Thm("ClosureTopspace", () => thm_store.get("ClosureTopspace")),
+            @readable.Thm("SUBSET_TRANS", () => @sets.thm("SUBSET_TRANS")),
             @readable.Label("tTop"),
             @readable.Prev,
             @readable.Label("s'Con"),
             @readable.Label("H3"),
-            @readable.Thm("ConnectedUnion", () => connectedunion()),
+            @readable.Thm("ConnectedUnion", () => thm_store.get("ConnectedUnion")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `ConnectedUnionStrong`
-pub fn connectedunionstrong() -> @kernel.Thm {
-  thm_store.get("ConnectedUnionStrong")
 }
 
 ///|
@@ -6695,21 +5615,15 @@ fn step_386() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("ClosureTopspace", () => closuretopspace()),
-        @readable.Thm("InteriorTopspace", () => interiortopspace()),
-        @readable.Thm("COMPLEMENT_INTER_DIFF", () => complement_inter_diff()),
-        @readable.Thm("InteriorComplement", () => interiorcomplement()),
-        @readable.Thm("SUBSET_DIFF", () => @sets.subset_diff()),
-        @readable.Thm("InteriorInter", () => interiorinter()),
+        @readable.Thm("ClosureTopspace", () => thm_store.get("ClosureTopspace")),
+        @readable.Thm("InteriorTopspace", () => thm_store.get("InteriorTopspace")),
+        @readable.Thm("COMPLEMENT_INTER_DIFF", () => thm_store.get("COMPLEMENT_INTER_DIFF")),
+        @readable.Thm("InteriorComplement", () => thm_store.get("InteriorComplement")),
+        @readable.Thm("SUBSET_DIFF", () => @sets.thm("SUBSET_DIFF")),
+        @readable.Thm("InteriorInter", () => thm_store.get("InteriorInter")),
       ],
     ),
   ))
-}
-
-///|
-/// `InteriorDiff`
-pub fn interiordiff() -> @kernel.Thm {
-  thm_store.get("InteriorDiff")
 }
 
 ///|
@@ -6724,7 +5638,7 @@ fn step_387() -> Unit raise {
           @readable.simplify,
           [
             @readable.Label("H2"),
-            @readable.Thm("ClosedInSubtopology", () => closedinsubtopology()),
+            @readable.Thm("ClosedInSubtopology", () => thm_store.get("ClosedInSubtopology")),
           ],
         ),
         @readable.eq_tac(
@@ -6737,10 +5651,10 @@ fn step_387() -> Unit raise {
                 @readable.simplify,
                 [
                   @readable.Label("H1"),
-                  @readable.Thm("ClosedClosure", () => closedclosure()),
-                  @readable.Thm("Closure_THM", () => closure_thm()),
-                  @readable.Thm("INTER_COMM", () => @sets.inter_comm()),
-                  @readable.Thm("UNION_OVER_INTER", () => @sets.union_over_inter()),
+                  @readable.Thm("ClosedClosure", () => thm_store.get("ClosedClosure")),
+                  @readable.Thm("Closure_THM", () => thm_store.get("Closure_THM")),
+                  @readable.Thm("INTER_COMM", () => @sets.thm("INTER_COMM")),
+                  @readable.Thm("UNION_OVER_INTER", () => @sets.thm("UNION_OVER_INTER")),
                 ],
               ),
               @readable.by(
@@ -6752,7 +5666,7 @@ fn step_387() -> Unit raise {
         ),
         @readable.by(
           @readable.rewrite,
-          [@readable.Thm("LEFT_IMP_EXISTS_THM", () => @theorems.left_imp_exists_thm())],
+          [@readable.Thm("LEFT_IMP_EXISTS_THM", () => @theorems.thm("LEFT_IMP_EXISTS_THM"))],
         ),
         @readable.intro_tac("forall [D], Dexists"),
         @readable.have(
@@ -6762,11 +5676,11 @@ fn step_387() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("Dexists"),
-              @readable.Thm("CLOSED_IN_SUBSET", () => closed_in_subset()),
-              @readable.Thm("INTER_SUBSET", () => @sets.inter_subset()),
-              @readable.Thm("LimptSubset", () => limptsubset()),
-              @readable.Thm("ClosedLimpt", () => closedlimpt()),
-              @readable.Thm("SUBSET_TRANS", () => @sets.subset_trans()),
+              @readable.Thm("CLOSED_IN_SUBSET", () => thm_store.get("CLOSED_IN_SUBSET")),
+              @readable.Thm("INTER_SUBSET", () => @sets.thm("INTER_SUBSET")),
+              @readable.Thm("LimptSubset", () => thm_store.get("LimptSubset")),
+              @readable.Thm("ClosedLimpt", () => thm_store.get("ClosedLimpt")),
+              @readable.Thm("SUBSET_TRANS", () => @sets.thm("SUBSET_TRANS")),
             ],
           ),
         ),
@@ -6774,21 +5688,15 @@ fn step_387() -> Unit raise {
           @readable.fol,
           [
             @readable.Label("Dexists"),
-            @readable.Thm("INTER_SUBSET", () => @sets.inter_subset()),
+            @readable.Thm("INTER_SUBSET", () => @sets.thm("INTER_SUBSET")),
             @readable.Prev,
-            @readable.Thm("SUBSET_REFL", () => @sets.subset_refl()),
-            @readable.Thm("INTER_TENSOR", () => inter_tensor()),
+            @readable.Thm("SUBSET_REFL", () => @sets.thm("SUBSET_REFL")),
+            @readable.Thm("INTER_TENSOR", () => thm_store.get("INTER_TENSOR")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `ClosedInLimpt`
-pub fn closedinlimpt() -> @kernel.Thm {
-  thm_store.get("ClosedInLimpt")
 }
 
 ///|
@@ -6799,18 +5707,12 @@ fn step_388() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET", () => @sets.subset()),
-        @readable.Thm("IN_INTER", () => @sets.in_inter()),
-        @readable.Thm("ClosedInLimpt", () => closedinlimpt()),
+        @readable.Thm("SUBSET", () => @sets.thm("SUBSET")),
+        @readable.Thm("IN_INTER", () => @sets.thm("IN_INTER")),
+        @readable.Thm("ClosedInLimpt", () => thm_store.get("ClosedInLimpt")),
       ],
     ),
   ))
-}
-
-///|
-/// `ClosedInLimpt_ALT`
-pub fn closedinlimpt_alt() -> @kernel.Thm {
-  thm_store.get("ClosedInLimpt_ALT")
 }
 
 ///|
@@ -6823,20 +5725,14 @@ fn step_390() -> Unit raise {
         @readable.by(
           @readable.simplify,
           [
-            @readable.Thm("Closure_THM", () => closure_thm()),
-            @readable.Thm("ClosedInLimpt", () => closedinlimpt()),
+            @readable.Thm("Closure_THM", () => thm_store.get("Closure_THM")),
+            @readable.Thm("ClosedInLimpt", () => thm_store.get("ClosedInLimpt")),
           ],
         ),
         @readable.by(@readable.set, []),
       ],
     ),
   ))
-}
-
-///|
-/// `ClosedInInterClosure`
-pub fn closedininterclosure() -> @kernel.Thm {
-  thm_store.get("ClosedInInterClosure")
 }
 
 ///|
@@ -6860,7 +5756,7 @@ fn step_391() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("ClosureTopspace", () => closuretopspace()),
+              @readable.Thm("ClosureTopspace", () => thm_store.get("ClosureTopspace")),
             ],
           ),
         ),
@@ -6873,7 +5769,7 @@ fn step_391() -> Unit raise {
               @readable.Label("CICdef"),
               @readable.Prev,
               @readable.Label("H1"),
-              @readable.Thm("InteriorTopspace", () => interiortopspace()),
+              @readable.Thm("InteriorTopspace", () => thm_store.get("InteriorTopspace")),
             ],
           ),
         ),
@@ -6885,7 +5781,7 @@ fn step_391() -> Unit raise {
             [
               @readable.Label("CICdef"),
               @readable.Prev,
-              @readable.Thm("ClosureTopspace", () => closuretopspace()),
+              @readable.Thm("ClosureTopspace", () => thm_store.get("ClosureTopspace")),
             ],
           ),
         ),
@@ -6897,7 +5793,7 @@ fn step_391() -> Unit raise {
             [
               @readable.Label("CICdef"),
               @readable.Label("ICtop"),
-              @readable.Thm("ClosureSubset", () => closuresubset()),
+              @readable.Thm("ClosureSubset", () => thm_store.get("ClosureSubset")),
             ],
           ),
         ),
@@ -6909,12 +5805,12 @@ fn step_391() -> Unit raise {
             [
               @readable.Label("CICdef"),
               @readable.Label("Ctop"),
-              @readable.Thm("InteriorSubset", () => interiorsubset()),
-              @readable.Thm("SubsetClosure", () => subsetclosure()),
+              @readable.Thm("InteriorSubset", () => thm_store.get("InteriorSubset")),
+              @readable.Thm("SubsetClosure", () => thm_store.get("SubsetClosure")),
               @readable.Label("H1"),
-              @readable.Thm("ClosureClosure", () => closureclosure()),
-              @readable.Thm("SUBSET_TRANS", () => @sets.subset_trans()),
-              @readable.Thm("OpenSubsetInterior", () => opensubsetinterior()),
+              @readable.Thm("ClosureClosure", () => thm_store.get("ClosureClosure")),
+              @readable.Thm("SUBSET_TRANS", () => @sets.thm("SUBSET_TRANS")),
+              @readable.Thm("OpenSubsetInterior", () => thm_store.get("OpenSubsetInterior")),
             ],
           ),
         ),
@@ -6925,20 +5821,14 @@ fn step_391() -> Unit raise {
             @readable.Label("CICtop"),
             @readable.Label("ICsubCIC"),
             @readable.Label("Ctop"),
-            @readable.Thm("OpenInterior", () => openinterior()),
+            @readable.Thm("OpenInterior", () => thm_store.get("OpenInterior")),
             @readable.Prev,
-            @readable.Thm("InteriorUnique", () => interiorunique()),
+            @readable.Thm("InteriorUnique", () => thm_store.get("InteriorUnique")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `InteriorClosureIdemp`
-pub fn interiorclosureidemp_v1() -> @kernel.Thm {
-  thm_store.get("InteriorClosureIdemp#v1")
 }
 
 ///|
@@ -6956,7 +5846,7 @@ fn step_393() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("ClosureTopspace", () => closuretopspace()),
+              @readable.Thm("ClosureTopspace", () => thm_store.get("ClosureTopspace")),
             ],
           ),
         ),
@@ -6975,7 +5865,7 @@ fn step_393() -> Unit raise {
               @readable.Prev,
               @readable.Label("Ctop"),
               @readable.Label("H1"),
-              @readable.Thm("InteriorTopspace", () => interiortopspace()),
+              @readable.Thm("InteriorTopspace", () => thm_store.get("InteriorTopspace")),
             ],
           ),
         ),
@@ -6988,14 +5878,14 @@ fn step_393() -> Unit raise {
               @readable.Label("ICdefs"),
               @readable.Label("Ctop"),
               @readable.Prev,
-              @readable.Thm("ClosureTopspace", () => closuretopspace()),
-              @readable.Thm("ClosureSubset", () => closuresubset()),
-              @readable.Thm("InteriorSubset", () => interiorsubset()),
-              @readable.Thm("SubsetClosure", () => subsetclosure()),
+              @readable.Thm("ClosureTopspace", () => thm_store.get("ClosureTopspace")),
+              @readable.Thm("ClosureSubset", () => thm_store.get("ClosureSubset")),
+              @readable.Thm("InteriorSubset", () => thm_store.get("InteriorSubset")),
+              @readable.Thm("SubsetClosure", () => thm_store.get("SubsetClosure")),
               @readable.Label("H1"),
-              @readable.Thm("ClosureClosure", () => closureclosure()),
-              @readable.Thm("SUBSET_TRANS", () => @sets.subset_trans()),
-              @readable.Thm("OpenSubsetInterior", () => opensubsetinterior()),
+              @readable.Thm("ClosureClosure", () => thm_store.get("ClosureClosure")),
+              @readable.Thm("SUBSET_TRANS", () => @sets.thm("SUBSET_TRANS")),
+              @readable.Thm("OpenSubsetInterior", () => thm_store.get("OpenSubsetInterior")),
             ],
           ),
         ),
@@ -7005,19 +5895,13 @@ fn step_393() -> Unit raise {
             @readable.Label("ICdefs"),
             @readable.Prev,
             @readable.Label("Ctop"),
-            @readable.Thm("OpenInterior", () => openinterior()),
-            @readable.Thm("InteriorUnique", () => interiorunique()),
+            @readable.Thm("OpenInterior", () => thm_store.get("OpenInterior")),
+            @readable.Thm("InteriorUnique", () => thm_store.get("InteriorUnique")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `InteriorClosureIdemp`
-pub fn interiorclosureidemp() -> @kernel.Thm {
-  thm_store.get("InteriorClosureIdemp")
 }
 
 ///|
@@ -7042,8 +5926,8 @@ fn step_394() -> Unit raise {
             [
               @readable.Prev,
               @readable.Label("H1"),
-              @readable.Thm("SUBSET_DIFF", () => @sets.subset_diff()),
-              @readable.Thm("DIFF_REFL", () => diff_refl()),
+              @readable.Thm("SUBSET_DIFF", () => @sets.thm("SUBSET_DIFF")),
+              @readable.Thm("DIFF_REFL", () => thm_store.get("DIFF_REFL")),
             ],
           ),
         ),
@@ -7054,8 +5938,8 @@ fn step_394() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("ClosureTopspace", () => closuretopspace()),
-              @readable.Thm("InteriorTopspace", () => interiortopspace()),
+              @readable.Thm("ClosureTopspace", () => thm_store.get("ClosureTopspace")),
+              @readable.Thm("InteriorTopspace", () => thm_store.get("InteriorTopspace")),
             ],
           ),
         ),
@@ -7068,21 +5952,15 @@ fn step_394() -> Unit raise {
               @equal.gsym,
               @readable.Thm(
                 "InteriorClosureComplement",
-                () => interiorclosurecomplement(),
+                () => thm_store.get("InteriorClosureComplement"),
               ),
             ),
-            @readable.Thm("InteriorClosureIdemp", () => interiorclosureidemp()),
+            @readable.Thm("InteriorClosureIdemp", () => thm_store.get("InteriorClosureIdemp")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `ClosureInteriorIdemp`
-pub fn closureinterioridemp() -> @kernel.Thm {
-  thm_store.get("ClosureInteriorIdemp")
 }
 
 ///|
@@ -7100,9 +5978,9 @@ fn step_397() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("ClosureTopspace", () => closuretopspace()),
-              @readable.Thm("SUBSET_DIFF", () => @sets.subset_diff()),
-              @readable.Thm("SUBSET_TRANS", () => @sets.subset_trans()),
+              @readable.Thm("ClosureTopspace", () => thm_store.get("ClosureTopspace")),
+              @readable.Thm("SUBSET_DIFF", () => @sets.thm("SUBSET_DIFF")),
+              @readable.Thm("SUBSET_TRANS", () => @sets.thm("SUBSET_TRANS")),
             ],
           ),
         ),
@@ -7119,7 +5997,7 @@ fn step_397() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("MEMBER_NOT_EMPTY", () => @sets.member_not_empty()),
+              @readable.Thm("MEMBER_NOT_EMPTY", () => @sets.thm("MEMBER_NOT_EMPTY")),
             ],
           ),
         ),
@@ -7132,8 +6010,8 @@ fn step_397() -> Unit raise {
             [
               @readable.Prev,
               @readable.Label("Cs_sTop"),
-              @readable.Thm("IN_Interior", () => in_interior()),
-              @readable.Thm("Closure_DEF", () => closure_def()),
+              @readable.Thm("IN_Interior", () => thm_store.get("IN_Interior")),
+              @readable.Thm("Closure_DEF", () => thm_store.get("Closure_DEF")),
             ],
           ),
         ),
@@ -7150,9 +6028,9 @@ fn step_397() -> Unit raise {
             [
               @readable.Label("tProps"),
               @readable.Prev,
-              @readable.Thm("SUBSET", () => @sets.subset()),
-              @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("SUBSET", () => @sets.thm("SUBSET")),
+              @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -7161,22 +6039,16 @@ fn step_397() -> Unit raise {
           [
             @readable.Label("H1"),
             @readable.Label("xLims"),
-            @readable.Thm("IN_LimitPointOf", () => in_limitpointof()),
+            @readable.Thm("IN_LimitPointOf", () => thm_store.get("IN_LimitPointOf")),
             @readable.Label("tProps"),
             @readable.Label("tSubLIMs"),
-            @readable.Thm("NotLimitPointOf", () => notlimitpointof()),
-            @readable.Thm("NOTIN", () => notin()),
+            @readable.Thm("NotLimitPointOf", () => thm_store.get("NotLimitPointOf")),
+            @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `InteriorClosureDiffSpaceEmpty`
-pub fn interiorclosurediffspaceempty() -> @kernel.Thm {
-  thm_store.get("InteriorClosureDiffSpaceEmpty")
 }
 
 ///|
@@ -7194,7 +6066,7 @@ fn step_398() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("UNION_SUBSET", () => @sets.union_subset()),
+              @readable.Thm("UNION_SUBSET", () => @sets.thm("UNION_SUBSET")),
             ],
           ),
         ),
@@ -7203,22 +6075,16 @@ fn step_398() -> Unit raise {
           [
             @readable.Label("H1"),
             @readable.Prev,
-            @readable.Thm("ClosureUnion", () => closureunion()),
-            @readable.Thm("ClosureTopspace", () => closuretopspace()),
-            @readable.Thm("UNION_SUBSET", () => @sets.union_subset()),
-            @readable.Thm("ClosedClosure", () => closedclosure()),
-            @readable.Thm("InteriorUnionEqEmpty", () => interiorunioneqempty()),
+            @readable.Thm("ClosureUnion", () => thm_store.get("ClosureUnion")),
+            @readable.Thm("ClosureTopspace", () => thm_store.get("ClosureTopspace")),
+            @readable.Thm("UNION_SUBSET", () => @sets.thm("UNION_SUBSET")),
+            @readable.Thm("ClosedClosure", () => thm_store.get("ClosedClosure")),
+            @readable.Thm("InteriorUnionEqEmpty", () => thm_store.get("InteriorUnionEqEmpty")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `NowhereDenseUnion`
-pub fn nowheredenseunion() -> @kernel.Thm {
-  thm_store.get("NowhereDenseUnion")
 }
 
 ///|
@@ -7233,8 +6099,8 @@ fn step_400() -> Unit raise {
           @readable.simplify,
           [
             @readable.Label("H1"),
-            @readable.Thm("ClosureTopspace", () => closuretopspace()),
-            @readable.Thm("InteriorEqEmptyAlt", () => interioreqemptyalt()),
+            @readable.Thm("ClosureTopspace", () => thm_store.get("ClosureTopspace")),
+            @readable.Thm("InteriorEqEmptyAlt", () => thm_store.get("InteriorEqEmptyAlt")),
           ],
         ),
         @readable.eq_tac(
@@ -7248,14 +6114,14 @@ fn step_400() -> Unit raise {
                 [
                   @readable.Label("tOpen"),
                   @readable.Label("H1"),
-                  @readable.Thm("ClosedClosure", () => closedclosure()),
-                  @readable.Thm("OPEN_IN_DIFF", () => open_in_diff()),
+                  @readable.Thm("ClosedClosure", () => thm_store.get("ClosedClosure")),
+                  @readable.Thm("OPEN_IN_DIFF", () => thm_store.get("OPEN_IN_DIFF")),
                   @readable.Label("tOpen"),
                   @readable.Label("tNonempty"),
                   @readable.Label("H2"),
-                  @readable.Thm("SUBSET_DIFF", () => @sets.subset_diff()),
+                  @readable.Thm("SUBSET_DIFF", () => @sets.thm("SUBSET_DIFF")),
                   @readable.Label("H1"),
-                  @readable.Thm("ClosureSubset", () => closuresubset()),
+                  @readable.Thm("ClosureSubset", () => thm_store.get("ClosureSubset")),
                   @readable.TermRule(
                     @sets.set_rule,
                     "∀ s : (_) -> Bool, ∀ t : (_) -> Bool, ∀ A : (_) -> Bool, SUBSET(s, t) → INTER(DIFF(A, t), s) == {}",
@@ -7284,14 +6150,14 @@ fn step_400() -> Unit raise {
           @readable.TermsRule(
             tms => th => @bool.ispecl(tms, th),
             ["alpha", "u", "s"],
-            @readable.Thm("OpenInterClosureEqEmpty", () => openinterclosureeqempty()),
+            @readable.Thm("OpenInterClosureEqEmpty", () => thm_store.get("OpenInterClosureEqEmpty")),
           ),
         ),
         @readable.by(
           @readable.simplify,
           [
             @readable.Label("uExists"),
-            @readable.Thm("OPEN_IN_SUBSET", () => open_in_subset()),
+            @readable.Thm("OPEN_IN_SUBSET", () => thm_store.get("OPEN_IN_SUBSET")),
             @readable.Label("H1"),
           ],
         ),
@@ -7299,12 +6165,6 @@ fn step_400() -> Unit raise {
       ],
     ),
   ))
-}
-
-///|
-/// `NowhereDense`
-pub fn nowheredense() -> @kernel.Thm {
-  thm_store.get("NowhereDense")
 }
 
 ///|
@@ -7322,7 +6182,7 @@ fn step_403() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("sOpen"),
-              @readable.Thm("OPEN_IN_SUBSET", () => open_in_subset()),
+              @readable.Thm("OPEN_IN_SUBSET", () => thm_store.get("OPEN_IN_SUBSET")),
             ],
           ),
         ),
@@ -7333,7 +6193,7 @@ fn step_403() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("tOpen"),
-              @readable.Thm("OPEN_IN_SUBSET", () => open_in_subset()),
+              @readable.Thm("OPEN_IN_SUBSET", () => thm_store.get("OPEN_IN_SUBSET")),
             ],
           ),
         ),
@@ -7351,10 +6211,10 @@ fn step_403() -> Unit raise {
           [
             @readable.Label("sTop"),
             @readable.Label("tTop"),
-            @readable.Thm("INTER_SUBSET", () => @sets.inter_subset()),
-            @readable.Thm("SubsetClosure", () => subsetclosure()),
-            @readable.Thm("ClosureTopspace", () => closuretopspace()),
-            @readable.Thm("SubsetInterior", () => subsetinterior()),
+            @readable.Thm("INTER_SUBSET", () => @sets.thm("INTER_SUBSET")),
+            @readable.Thm("SubsetClosure", () => thm_store.get("SubsetClosure")),
+            @readable.Thm("ClosureTopspace", () => thm_store.get("ClosureTopspace")),
+            @readable.Thm("SubsetInterior", () => thm_store.get("SubsetInterior")),
           ],
         ),
         @readable.have(
@@ -7363,9 +6223,9 @@ fn step_403() -> Unit raise {
           @readable.by(
             @readable.fol,
             [
-              @readable.Thm("INTER_SUBSET", () => @sets.inter_subset()),
+              @readable.Thm("INTER_SUBSET", () => @sets.thm("INTER_SUBSET")),
               @readable.Label("sTop"),
-              @readable.Thm("SUBSET_TRANS", () => @sets.subset_trans()),
+              @readable.Thm("SUBSET_TRANS", () => @sets.thm("SUBSET_TRANS")),
             ],
           ),
         ),
@@ -7377,7 +6237,7 @@ fn step_403() -> Unit raise {
             [
               @readable.Label("sTop"),
               @readable.Label("tTop"),
-              @readable.Thm("ClosureTopspace", () => closuretopspace()),
+              @readable.Thm("ClosureTopspace", () => thm_store.get("ClosureTopspace")),
             ],
           ),
         ),
@@ -7388,8 +6248,8 @@ fn step_403() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("INTER_SUBSET", () => @sets.inter_subset()),
-              @readable.Thm("SUBSET_TRANS", () => @sets.subset_trans()),
+              @readable.Thm("INTER_SUBSET", () => @sets.thm("INTER_SUBSET")),
+              @readable.Thm("SUBSET_TRANS", () => @sets.thm("SUBSET_TRANS")),
             ],
           ),
         ),
@@ -7400,9 +6260,9 @@ fn step_403() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("CsCtTop"),
-              @readable.Thm("SUBSET_DIFF", () => @sets.subset_diff()),
-              @readable.Thm("UNION_SUBSET", () => @sets.union_subset()),
-              @readable.Thm("SUBSET_TRANS", () => @sets.subset_trans()),
+              @readable.Thm("SUBSET_DIFF", () => @sets.thm("SUBSET_DIFF")),
+              @readable.Thm("UNION_SUBSET", () => @sets.thm("UNION_SUBSET")),
+              @readable.Thm("SUBSET_TRANS", () => @sets.thm("SUBSET_TRANS")),
             ],
           ),
         ),
@@ -7412,7 +6272,7 @@ fn step_403() -> Unit raise {
             @readable.Label("CsCtTop"),
             @readable.Rule(
               @equal.gsym,
-              @readable.Thm("InteriorInter", () => interiorinter()),
+              @readable.Thm("InteriorInter", () => thm_store.get("InteriorInter")),
             ),
           ],
         ),
@@ -7425,27 +6285,27 @@ fn step_403() -> Unit raise {
                 @readable.simplify,
                 [
                   @readable.Label("CsIntCtTop"),
-                  @readable.Thm("InteriorTopspace", () => interiortopspace()),
+                  @readable.Thm("InteriorTopspace", () => thm_store.get("InteriorTopspace")),
                   @readable.TermsRule(
                     tms => th => @bool.ispecl(tms, th),
                     ["topspace(alpha)"],
-                    @readable.Thm("COMPLEMENT_DISJOINT", () => complement_disjoint()),
+                    @readable.Thm("COMPLEMENT_DISJOINT", () => thm_store.get("COMPLEMENT_DISJOINT")),
                   ),
                   @readable.Label("stTop"),
-                  @readable.Thm("ClosureTopspace", () => closuretopspace()),
+                  @readable.Thm("ClosureTopspace", () => thm_store.get("ClosureTopspace")),
                   @readable.Rule(
                     @equal.gsym,
-                    @readable.Thm("ClosureComplement", () => closurecomplement()),
+                    @readable.Thm("ClosureComplement", () => thm_store.get("ClosureComplement")),
                   ),
                   @readable.Rule(
                     @equal.gsym,
-                    @readable.Thm("InteriorComplement", () => interiorcomplement()),
+                    @readable.Thm("InteriorComplement", () => thm_store.get("InteriorComplement")),
                   ),
                   @readable.Label("CsIntCtTop"),
-                  @readable.Thm("SUBSET_DIFF", () => @sets.subset_diff()),
+                  @readable.Thm("SUBSET_DIFF", () => @sets.thm("SUBSET_DIFF")),
                   @readable.Rule(
                     @equal.gsym,
-                    @readable.Thm("InteriorInter", () => interiorinter()),
+                    @readable.Thm("InteriorInter", () => thm_store.get("InteriorInter")),
                   ),
                 ],
               ),
@@ -7457,10 +6317,10 @@ fn step_403() -> Unit raise {
                   [
                     @readable.Label("sTop"),
                     @readable.Label("tTop"),
-                    @readable.Thm("ClosedClosure", () => closedclosure()),
+                    @readable.Thm("ClosedClosure", () => thm_store.get("ClosedClosure")),
                     @readable.Label("sOpen"),
                     @readable.Label("tOpen"),
-                    @readable.Thm("CLOSED_IN_DIFF", () => closed_in_diff()),
+                    @readable.Thm("CLOSED_IN_DIFF", () => thm_store.get("CLOSED_IN_DIFF")),
                   ],
                 ),
               ),
@@ -7476,9 +6336,9 @@ fn step_403() -> Unit raise {
                     @readable.Label("tTop"),
                     @readable.Thm(
                       "InteriorClosureDiffSpaceEmpty",
-                      () => interiorclosurediffspaceempty(),
+                      () => thm_store.get("InteriorClosureDiffSpaceEmpty"),
                     ),
-                    @readable.Thm("InteriorUnionEqEmpty", () => interiorunioneqempty()),
+                    @readable.Thm("InteriorUnionEqEmpty", () => thm_store.get("InteriorUnionEqEmpty")),
                   ],
                 ),
               ),
@@ -7492,10 +6352,10 @@ fn step_403() -> Unit raise {
                 [
                   @readable.Label("Cs_sUNIONCt_tTop"),
                   @readable.Prev,
-                  @readable.Thm("SubsetInterior", () => subsetinterior()),
+                  @readable.Thm("SubsetInterior", () => thm_store.get("SubsetInterior")),
                   @readable.Label("IntEmpty"),
-                  @readable.Thm("INTER_ACI", () => @sets.inter_aci()),
-                  @readable.Thm("SUBSET_EMPTY", () => @sets.subset_empty()),
+                  @readable.Thm("INTER_ACI", () => @sets.thm("INTER_ACI")),
+                  @readable.Thm("SUBSET_EMPTY", () => @sets.thm("SUBSET_EMPTY")),
                 ],
               ),
             ],
@@ -7505,22 +6365,16 @@ fn step_403() -> Unit raise {
           @readable.fol,
           [
             @readable.Label("stTop"),
-            @readable.Thm("ClosureTopspace", () => closuretopspace()),
+            @readable.Thm("ClosureTopspace", () => thm_store.get("ClosureTopspace")),
             @readable.Prev,
             @readable.Label("CsIntCtTop"),
-            @readable.Thm("OpenInterior", () => openinterior()),
-            @readable.Thm("InteriorMaximal", () => interiormaximal()),
+            @readable.Thm("OpenInterior", () => thm_store.get("OpenInterior")),
+            @readable.Thm("InteriorMaximal", () => thm_store.get("InteriorMaximal")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `InteriorClosureInterOpen`
-pub fn interiorclosureinteropen() -> @kernel.Thm {
-  thm_store.get("InteriorClosureInterOpen")
 }
 
 ///|
@@ -7530,22 +6384,22 @@ fn step_406() -> Unit raise {
     "∀ alpha : Topology[_], ∀ s : (_) -> Bool, ∀ t : (_) -> Bool, closed_in(alpha, s) && closed_in(alpha, t) → Closure(alpha, Interior(alpha, UNION(s, t))) == UNION(Closure(alpha, Interior(alpha, s)), Closure(alpha, Interior(alpha, t)))",
     @readable.steps(
       [
-        @readable.by(@readable.rewrite, [@readable.Thm("closed_in", () => closed_in())]),
+        @readable.by(@readable.rewrite, [@readable.Thm("closed_in", () => thm_store.get("closed_in"))]),
         @readable.intro_tac("forall alpha s t, sClosed tClosed"),
         @readable.by(
           @readable.simplify,
           [
             @readable.Label("sClosed"),
             @readable.Label("tClosed"),
-            @readable.Thm("ClosureTopspace", () => closuretopspace()),
-            @readable.Thm("UNION_SUBSET", () => @sets.union_subset()),
-            @readable.Thm("InteriorTopspace", () => interiortopspace()),
+            @readable.Thm("ClosureTopspace", () => thm_store.get("ClosureTopspace")),
+            @readable.Thm("UNION_SUBSET", () => @sets.thm("UNION_SUBSET")),
+            @readable.Thm("InteriorTopspace", () => thm_store.get("InteriorTopspace")),
             @readable.TermsRule(
               tms => th => @bool.ispecl(tms, th),
               ["topspace(alpha)"],
               @readable.Thm(
                 "COMPLEMENT_DUALITY_UNION",
-                () => complement_duality_union(),
+                () => thm_store.get("COMPLEMENT_DUALITY_UNION"),
               ),
             ),
           ],
@@ -7555,27 +6409,21 @@ fn step_406() -> Unit raise {
           [
             @readable.Label("sClosed"),
             @readable.Label("tClosed"),
-            @readable.Thm("UNION_SUBSET", () => @sets.union_subset()),
-            @readable.Thm("ClosureTopspace", () => closuretopspace()),
-            @readable.Thm("InteriorTopspace", () => interiortopspace()),
+            @readable.Thm("UNION_SUBSET", () => @sets.thm("UNION_SUBSET")),
+            @readable.Thm("ClosureTopspace", () => thm_store.get("ClosureTopspace")),
+            @readable.Thm("InteriorTopspace", () => thm_store.get("InteriorTopspace")),
             @readable.Thm(
               "ClosureInteriorComplement",
-              () => closureinteriorcomplement(),
+              () => thm_store.get("ClosureInteriorComplement"),
             ),
-            @readable.Thm("DIFF_UNION", () => diff_union()),
-            @readable.Thm("SUBSET_DIFF", () => @sets.subset_diff()),
-            @readable.Thm("InteriorClosureInterOpen", () => interiorclosureinteropen()),
+            @readable.Thm("DIFF_UNION", () => thm_store.get("DIFF_UNION")),
+            @readable.Thm("SUBSET_DIFF", () => @sets.thm("SUBSET_DIFF")),
+            @readable.Thm("InteriorClosureInterOpen", () => thm_store.get("InteriorClosureInterOpen")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `ClosureInteriorUnionClosed`
-pub fn closureinteriorunionclosed() -> @kernel.Thm {
-  thm_store.get("ClosureInteriorUnionClosed")
 }
 
 ///|
@@ -7586,18 +6434,12 @@ fn step_410() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("ClosureTopspace", () => closuretopspace()),
-        @readable.Thm("OpenInterior", () => openinterior()),
-        @readable.Thm("InteriorClosureInterOpen", () => interiorclosureinteropen()),
+        @readable.Thm("ClosureTopspace", () => thm_store.get("ClosureTopspace")),
+        @readable.Thm("OpenInterior", () => thm_store.get("OpenInterior")),
+        @readable.Thm("InteriorClosureInterOpen", () => thm_store.get("InteriorClosureInterOpen")),
       ],
     ),
   ))
-}
-
-///|
-/// `RegularOpenInter`
-pub fn regularopeninter() -> @kernel.Thm {
-  thm_store.get("RegularOpenInter")
 }
 
 ///|
@@ -7608,18 +6450,12 @@ fn step_411() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("InteriorTopspace", () => interiortopspace()),
-        @readable.Thm("ClosureInteriorUnionClosed", () => closureinteriorunionclosed()),
-        @readable.Thm("ClosedClosure", () => closedclosure()),
+        @readable.Thm("InteriorTopspace", () => thm_store.get("InteriorTopspace")),
+        @readable.Thm("ClosureInteriorUnionClosed", () => thm_store.get("ClosureInteriorUnionClosed")),
+        @readable.Thm("ClosedClosure", () => thm_store.get("ClosedClosure")),
       ],
     ),
   ))
-}
-
-///|
-/// `RegularClosedUnion`
-pub fn regularclosedunion() -> @kernel.Thm {
-  thm_store.get("RegularClosedUnion")
 }
 
 ///|
@@ -7637,14 +6473,14 @@ fn step_413() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("sTop"),
-              @readable.Thm("ClosureTopspace", () => closuretopspace()),
+              @readable.Thm("ClosureTopspace", () => thm_store.get("ClosureTopspace")),
               @readable.Label("tTop"),
-              @readable.Thm("ClosedClosure", () => closedclosure()),
+              @readable.Thm("ClosedClosure", () => thm_store.get("ClosedClosure")),
               @readable.Label("tTop"),
-              @readable.Thm("closed_in", () => closed_in()),
-              @readable.Thm("OpenInterClosureSubset", () => openinterclosuresubset()),
-              @readable.Thm("INTER_COMM", () => @sets.inter_comm()),
-              @readable.Thm("COMPLEMENT_INTER_DIFF", () => complement_inter_diff()),
+              @readable.Thm("closed_in", () => thm_store.get("closed_in")),
+              @readable.Thm("OpenInterClosureSubset", () => thm_store.get("OpenInterClosureSubset")),
+              @readable.Thm("INTER_COMM", () => @sets.thm("INTER_COMM")),
+              @readable.Thm("COMPLEMENT_INTER_DIFF", () => thm_store.get("COMPLEMENT_INTER_DIFF")),
             ],
           ),
         ),
@@ -7653,23 +6489,17 @@ fn step_413() -> Unit raise {
           [
             @readable.Prev,
             @readable.Label("tTop"),
-            @readable.Thm("ClosureSubset", () => closuresubset()),
-            @readable.Thm("SUBSET_DUALITY", () => subset_duality()),
+            @readable.Thm("ClosureSubset", () => thm_store.get("ClosureSubset")),
+            @readable.Thm("SUBSET_DUALITY", () => thm_store.get("SUBSET_DUALITY")),
             @readable.Label("sTop"),
-            @readable.Thm("SUBSET_DIFF", () => @sets.subset_diff()),
-            @readable.Thm("SUBSET_TRANS", () => @sets.subset_trans()),
-            @readable.Thm("SubsetClosure", () => subsetclosure()),
+            @readable.Thm("SUBSET_DIFF", () => @sets.thm("SUBSET_DIFF")),
+            @readable.Thm("SUBSET_TRANS", () => @sets.thm("SUBSET_TRANS")),
+            @readable.Thm("SubsetClosure", () => thm_store.get("SubsetClosure")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `DiffClosureSubset`
-pub fn diffclosuresubset() -> @kernel.Thm {
-  thm_store.get("DiffClosureSubset")
 }
 
 ///|
@@ -7679,24 +6509,12 @@ fn step_415() -> Unit raise {
 }
 
 ///|
-/// `Frontier_DEF`
-pub fn frontier_def() -> @kernel.Thm {
-  thm_store.get("Frontier_DEF")
-}
-
-///|
 /// Frontier_THM
 fn step_416() -> Unit raise {
   thm_store.set("Frontier_THM", @readable.prove(
     "∀ alpha : Topology[_], ∀ s : (_) -> Bool, SUBSET(s, topspace(alpha)) → Frontier(alpha, s) == DIFF(Closure(alpha, s), Interior(alpha, s))",
-    @readable.by(@readable.fol, [@readable.Thm("Frontier_DEF", () => frontier_def())]),
+    @readable.by(@readable.fol, [@readable.Thm("Frontier_DEF", () => thm_store.get("Frontier_DEF"))]),
   ))
-}
-
-///|
-/// `Frontier_THM`
-pub fn frontier_thm() -> @kernel.Thm {
-  thm_store.get("Frontier_THM")
 }
 
 ///|
@@ -7707,19 +6525,13 @@ fn step_418() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("Frontier_THM", () => frontier_thm()),
-        @readable.Thm("SUBSET_DIFF", () => @sets.subset_diff()),
-        @readable.Thm("ClosureTopspace", () => closuretopspace()),
-        @readable.Thm("SUBSET_TRANS", () => @sets.subset_trans()),
+        @readable.Thm("Frontier_THM", () => thm_store.get("Frontier_THM")),
+        @readable.Thm("SUBSET_DIFF", () => @sets.thm("SUBSET_DIFF")),
+        @readable.Thm("ClosureTopspace", () => thm_store.get("ClosureTopspace")),
+        @readable.Thm("SUBSET_TRANS", () => @sets.thm("SUBSET_TRANS")),
       ],
     ),
   ))
-}
-
-///|
-/// `FrontierTopspace`
-pub fn frontiertopspace() -> @kernel.Thm {
-  thm_store.get("FrontierTopspace")
 }
 
 ///|
@@ -7730,19 +6542,13 @@ fn step_420() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("Frontier_THM", () => frontier_thm()),
-        @readable.Thm("ClosedClosure", () => closedclosure()),
-        @readable.Thm("OpenInterior", () => openinterior()),
-        @readable.Thm("CLOSED_IN_DIFF", () => closed_in_diff()),
+        @readable.Thm("Frontier_THM", () => thm_store.get("Frontier_THM")),
+        @readable.Thm("ClosedClosure", () => thm_store.get("ClosedClosure")),
+        @readable.Thm("OpenInterior", () => thm_store.get("OpenInterior")),
+        @readable.Thm("CLOSED_IN_DIFF", () => thm_store.get("CLOSED_IN_DIFF")),
       ],
     ),
   ))
-}
-
-///|
-/// `FrontierClosed`
-pub fn frontierclosed() -> @kernel.Thm {
-  thm_store.get("FrontierClosed")
 }
 
 ///|
@@ -7757,19 +6563,13 @@ fn step_421() -> Unit raise {
           @sets.set_rule,
           "∀ A : (_) -> Bool, ∀ s : (_) -> Bool, ∀ t : (_) -> Bool, SUBSET(s, A) && SUBSET(t, A) → DIFF(s, DIFF(A, t)) == INTER(s, t)",
         ),
-        @readable.Thm("Frontier_THM", () => frontier_thm()),
-        @readable.Thm("InteriorClosure", () => interiorclosure()),
-        @readable.Thm("ClosureTopspace", () => closuretopspace()),
-        @readable.Thm("SUBSET_DIFF", () => @sets.subset_diff()),
+        @readable.Thm("Frontier_THM", () => thm_store.get("Frontier_THM")),
+        @readable.Thm("InteriorClosure", () => thm_store.get("InteriorClosure")),
+        @readable.Thm("ClosureTopspace", () => thm_store.get("ClosureTopspace")),
+        @readable.Thm("SUBSET_DIFF", () => @sets.thm("SUBSET_DIFF")),
       ],
     ),
   ))
-}
-
-///|
-/// `FrontierClosures`
-pub fn frontierclosures() -> @kernel.Thm {
-  thm_store.get("FrontierClosures")
 }
 
 ///|
@@ -7782,30 +6582,24 @@ fn step_422() -> Unit raise {
         @readable.by(
           @readable.simplify,
           [
-            @readable.Thm("SUBSET_DIFF", () => @sets.subset_diff()),
-            @readable.Thm("FrontierClosures", () => frontierclosures()),
-            @readable.Thm("IN_INTER", () => @sets.in_inter()),
-            @readable.Thm("SUBSET_DIFF", () => @sets.subset_diff()),
-            @readable.Thm("IN_Closure", () => in_closure()),
-            @readable.Thm("IN_DIFF", () => @sets.in_diff()),
+            @readable.Thm("SUBSET_DIFF", () => @sets.thm("SUBSET_DIFF")),
+            @readable.Thm("FrontierClosures", () => thm_store.get("FrontierClosures")),
+            @readable.Thm("IN_INTER", () => @sets.thm("IN_INTER")),
+            @readable.Thm("SUBSET_DIFF", () => @sets.thm("SUBSET_DIFF")),
+            @readable.Thm("IN_Closure", () => thm_store.get("IN_Closure")),
+            @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
           ],
         ),
         @readable.by(
           @readable.fol,
           [
-            @readable.Thm("OPEN_IN_SUBSET", () => open_in_subset()),
-            @readable.Thm("SUBSET", () => @sets.subset()),
+            @readable.Thm("OPEN_IN_SUBSET", () => thm_store.get("OPEN_IN_SUBSET")),
+            @readable.Thm("SUBSET", () => @sets.thm("SUBSET")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `FrontierStraddle`
-pub fn frontierstraddle() -> @kernel.Thm {
-  thm_store.get("FrontierStraddle")
 }
 
 ///|
@@ -7816,19 +6610,13 @@ fn step_424() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("closed_in", () => closed_in()),
-        @readable.Thm("Frontier_THM", () => frontier_thm()),
-        @readable.Thm("ClosureClosed", () => closureclosed()),
-        @readable.Thm("SUBSET_DIFF", () => @sets.subset_diff()),
+        @readable.Thm("closed_in", () => thm_store.get("closed_in")),
+        @readable.Thm("Frontier_THM", () => thm_store.get("Frontier_THM")),
+        @readable.Thm("ClosureClosed", () => thm_store.get("ClosureClosed")),
+        @readable.Thm("SUBSET_DIFF", () => @sets.thm("SUBSET_DIFF")),
       ],
     ),
   ))
-}
-
-///|
-/// `FrontierSubsetClosed`
-pub fn frontiersubsetclosed() -> @kernel.Thm {
-  thm_store.get("FrontierSubsetClosed")
 }
 
 ///|
@@ -7839,19 +6627,13 @@ fn step_425() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("Frontier_THM", () => frontier_thm()),
-        @readable.Thm("EMPTY_SUBSET", () => @sets.empty_subset()),
-        @readable.Thm("ClosureEmpty", () => closureempty()),
-        @readable.Thm("EMPTY_DIFF", () => @sets.empty_diff()),
+        @readable.Thm("Frontier_THM", () => thm_store.get("Frontier_THM")),
+        @readable.Thm("EMPTY_SUBSET", () => @sets.thm("EMPTY_SUBSET")),
+        @readable.Thm("ClosureEmpty", () => thm_store.get("ClosureEmpty")),
+        @readable.Thm("EMPTY_DIFF", () => @sets.thm("EMPTY_DIFF")),
       ],
     ),
   ))
-}
-
-///|
-/// `FrontierEmpty`
-pub fn frontierempty() -> @kernel.Thm {
-  thm_store.get("FrontierEmpty")
 }
 
 ///|
@@ -7862,19 +6644,13 @@ fn step_427() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("Frontier_DEF", () => frontier_def()),
-        @readable.Thm("ClosureUniv", () => closureuniv()),
-        @readable.Thm("InteriorUniv", () => interioruniv()),
-        @readable.Thm("DIFF_EQ_EMPTY", () => @sets.diff_eq_empty()),
+        @readable.Thm("Frontier_DEF", () => thm_store.get("Frontier_DEF")),
+        @readable.Thm("ClosureUniv", () => thm_store.get("ClosureUniv")),
+        @readable.Thm("InteriorUniv", () => thm_store.get("InteriorUniv")),
+        @readable.Thm("DIFF_EQ_EMPTY", () => @sets.thm("DIFF_EQ_EMPTY")),
       ],
     ),
   ))
-}
-
-///|
-/// `FrontierUniv`
-pub fn frontieruniv() -> @kernel.Thm {
-  thm_store.get("FrontierUniv")
 }
 
 ///|
@@ -7889,34 +6665,28 @@ fn step_430() -> Unit raise {
           "Right",
           @readable.by(
             @readable.fol,
-            [@readable.Thm("FrontierSubsetClosed", () => frontiersubsetclosed())],
+            [@readable.Thm("FrontierSubsetClosed", () => thm_store.get("FrontierSubsetClosed"))],
           ),
         ),
         @readable.by(
           @readable.simplify,
-          [@readable.Label("sTop"), @readable.Thm("Frontier_THM", () => frontier_thm())],
+          [@readable.Label("sTop"), @readable.Thm("Frontier_THM", () => thm_store.get("Frontier_THM"))],
         ),
         @readable.by(
           @readable.fol,
           [
             @readable.Label("sTop"),
-            @readable.Thm("InteriorSubset", () => interiorsubset()),
+            @readable.Thm("InteriorSubset", () => thm_store.get("InteriorSubset")),
             @readable.TermRule(
               @sets.set_rule,
               "∀ s : (_) -> Bool, ∀ t : (_) -> Bool, ∀ u : (_) -> Bool, SUBSET(DIFF(s, t), u) && SUBSET(t, u) → SUBSET(s, u)",
             ),
-            @readable.Thm("ClosureSubsetEq", () => closuresubseteq()),
+            @readable.Thm("ClosureSubsetEq", () => thm_store.get("ClosureSubsetEq")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `FrontierSubsetEq`
-pub fn frontiersubseteq() -> @kernel.Thm {
-  thm_store.get("FrontierSubsetEq")
 }
 
 ///|
@@ -7931,18 +6701,18 @@ fn step_433() -> Unit raise {
           @readable.simplify,
           [
             @readable.Label("sTop"),
-            @readable.Thm("SUBSET_DIFF", () => @sets.subset_diff()),
-            @readable.Thm("Frontier_THM", () => frontier_thm()),
-            @readable.Thm("ClosureComplement", () => closurecomplement()),
-            @readable.Thm("InteriorComplement", () => interiorcomplement()),
+            @readable.Thm("SUBSET_DIFF", () => @sets.thm("SUBSET_DIFF")),
+            @readable.Thm("Frontier_THM", () => thm_store.get("Frontier_THM")),
+            @readable.Thm("ClosureComplement", () => thm_store.get("ClosureComplement")),
+            @readable.Thm("InteriorComplement", () => thm_store.get("InteriorComplement")),
           ],
         ),
         @readable.by(
           @readable.fol,
           [
             @readable.Label("sTop"),
-            @readable.Thm("InteriorTopspace", () => interiortopspace()),
-            @readable.Thm("ClosureTopspace", () => closuretopspace()),
+            @readable.Thm("InteriorTopspace", () => thm_store.get("InteriorTopspace")),
+            @readable.Thm("ClosureTopspace", () => thm_store.get("ClosureTopspace")),
             @readable.TermRule(
               @sets.set_rule,
               "∀ Top : (_) -> Bool, ∀ Int : (_) -> Bool, ∀ Clo : (_) -> Bool, SUBSET(Int, Top) && SUBSET(Clo, Top) → DIFF(DIFF(Top, Int), DIFF(Top, Clo)) == DIFF(Clo, Int)",
@@ -7952,12 +6722,6 @@ fn step_433() -> Unit raise {
       ],
     ),
   ))
-}
-
-///|
-/// `FrontierComplement`
-pub fn frontiercomplement_v1() -> @kernel.Thm {
-  thm_store.get("FrontierComplement#v1")
 }
 
 ///|
@@ -7972,18 +6736,18 @@ fn step_434() -> Unit raise {
           @readable.simplify,
           [
             @readable.Label("sTop"),
-            @readable.Thm("SUBSET_DIFF", () => @sets.subset_diff()),
-            @readable.Thm("Frontier_THM", () => frontier_thm()),
-            @readable.Thm("ClosureComplement", () => closurecomplement()),
-            @readable.Thm("InteriorComplement", () => interiorcomplement()),
+            @readable.Thm("SUBSET_DIFF", () => @sets.thm("SUBSET_DIFF")),
+            @readable.Thm("Frontier_THM", () => thm_store.get("Frontier_THM")),
+            @readable.Thm("ClosureComplement", () => thm_store.get("ClosureComplement")),
+            @readable.Thm("InteriorComplement", () => thm_store.get("InteriorComplement")),
           ],
         ),
         @readable.by(
           @readable.fol,
           [
             @readable.Label("sTop"),
-            @readable.Thm("InteriorTopspace", () => interiortopspace()),
-            @readable.Thm("ClosureTopspace", () => closuretopspace()),
+            @readable.Thm("InteriorTopspace", () => thm_store.get("InteriorTopspace")),
+            @readable.Thm("ClosureTopspace", () => thm_store.get("ClosureTopspace")),
             @readable.TermRule(
               @sets.set_rule,
               "∀ Top : (_) -> Bool, ∀ Int : (_) -> Bool, ∀ Clo : (_) -> Bool, SUBSET(Int, Top) && SUBSET(Clo, Top) → DIFF(DIFF(Top, Int), DIFF(Top, Clo)) == DIFF(Clo, Int)",
@@ -7993,12 +6757,6 @@ fn step_434() -> Unit raise {
       ],
     ),
   ))
-}
-
-///|
-/// `FrontierComplement`
-pub fn frontiercomplement() -> @kernel.Thm {
-  thm_store.get("FrontierComplement")
 }
 
 ///|
@@ -8016,7 +6774,7 @@ fn step_435() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("sTop"),
-              @readable.Thm("SUBSET_DIFF", () => @sets.subset_diff()),
+              @readable.Thm("SUBSET_DIFF", () => @sets.thm("SUBSET_DIFF")),
             ],
           ),
         ),
@@ -8026,9 +6784,9 @@ fn step_435() -> Unit raise {
             @readable.Label("sTop"),
             @readable.Rule(
               @equal.gsym,
-              @readable.Thm("FrontierComplement", () => frontiercomplement()),
+              @readable.Thm("FrontierComplement", () => thm_store.get("FrontierComplement")),
             ),
-            @readable.Thm("OPEN_IN_CLOSED_IN", () => open_in_closed_in()),
+            @readable.Thm("OPEN_IN_CLOSED_IN", () => thm_store.get("OPEN_IN_CLOSED_IN")),
           ],
         ),
         @readable.by(
@@ -8037,21 +6795,15 @@ fn step_435() -> Unit raise {
             @readable.Label("COMPsTop"),
             @readable.Rule(
               @equal.gsym,
-              @readable.Thm("FrontierSubsetEq", () => frontiersubseteq()),
+              @readable.Thm("FrontierSubsetEq", () => thm_store.get("FrontierSubsetEq")),
             ),
-            @readable.Thm("FrontierTopspace", () => frontiertopspace()),
-            @readable.Thm("SUBSET_COMPLEMENT", () => subset_complement()),
+            @readable.Thm("FrontierTopspace", () => thm_store.get("FrontierTopspace")),
+            @readable.Thm("SUBSET_COMPLEMENT", () => thm_store.get("SUBSET_COMPLEMENT")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `FrontierDisjointEq`
-pub fn frontierdisjointeq() -> @kernel.Thm {
-  thm_store.get("FrontierDisjointEq")
 }
 
 ///|
@@ -8069,9 +6821,9 @@ fn step_439() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("SUBSET_UNION", () => @sets.subset_union()),
-              @readable.Thm("INTER_SUBSET", () => @sets.inter_subset()),
-              @readable.Thm("SUBSET_TRANS", () => @sets.subset_trans()),
+              @readable.Thm("SUBSET_UNION", () => @sets.thm("SUBSET_UNION")),
+              @readable.Thm("INTER_SUBSET", () => @sets.thm("INTER_SUBSET")),
+              @readable.Thm("SUBSET_TRANS", () => @sets.thm("SUBSET_TRANS")),
             ],
           ),
         ),
@@ -8079,24 +6831,18 @@ fn step_439() -> Unit raise {
           @readable.simplify,
           [
             @readable.Prev,
-            @readable.Thm("Frontier_THM", () => frontier_thm()),
-            @readable.Thm("InteriorInter", () => interiorinter()),
-            @readable.Thm("DIFF_INTER", () => diff_inter()),
-            @readable.Thm("INTER_SUBSET", () => @sets.inter_subset()),
-            @readable.Thm("SubsetClosure", () => subsetclosure()),
-            @readable.Thm("DIFF_SUBSET", () => diff_subset()),
-            @readable.Thm("UNION_TENSOR", () => union_tensor()),
+            @readable.Thm("Frontier_THM", () => thm_store.get("Frontier_THM")),
+            @readable.Thm("InteriorInter", () => thm_store.get("InteriorInter")),
+            @readable.Thm("DIFF_INTER", () => thm_store.get("DIFF_INTER")),
+            @readable.Thm("INTER_SUBSET", () => @sets.thm("INTER_SUBSET")),
+            @readable.Thm("SubsetClosure", () => thm_store.get("SubsetClosure")),
+            @readable.Thm("DIFF_SUBSET", () => thm_store.get("DIFF_SUBSET")),
+            @readable.Thm("UNION_TENSOR", () => thm_store.get("UNION_TENSOR")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `FrontierInterSubset`
-pub fn frontierintersubset() -> @kernel.Thm {
-  thm_store.get("FrontierInterSubset")
 }
 
 ///|
@@ -8114,8 +6860,8 @@ fn step_442() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("SUBSET_UNION", () => @sets.subset_union()),
-              @readable.Thm("SUBSET_TRANS", () => @sets.subset_trans()),
+              @readable.Thm("SUBSET_UNION", () => @sets.thm("SUBSET_UNION")),
+              @readable.Thm("SUBSET_TRANS", () => @sets.thm("SUBSET_TRANS")),
             ],
           ),
         ),
@@ -8126,9 +6872,9 @@ fn step_442() -> Unit raise {
             @readable.Prev,
             @readable.Rule(
               @equal.gsym,
-              @readable.Thm("FrontierComplement", () => frontiercomplement()),
+              @readable.Thm("FrontierComplement", () => thm_store.get("FrontierComplement")),
             ),
-            @readable.Thm("DIFF_UNION", () => diff_union()),
+            @readable.Thm("DIFF_UNION", () => thm_store.get("DIFF_UNION")),
           ],
         ),
         @readable.have(
@@ -8137,9 +6883,9 @@ fn step_442() -> Unit raise {
           @readable.by(
             @readable.fol,
             [
-              @readable.Thm("SUBSET_DIFF", () => @sets.subset_diff()),
-              @readable.Thm("UNION_SUBSET", () => @sets.union_subset()),
-              @readable.Thm("SUBSET_TRANS", () => @sets.subset_trans()),
+              @readable.Thm("SUBSET_DIFF", () => @sets.thm("SUBSET_DIFF")),
+              @readable.Thm("UNION_SUBSET", () => @sets.thm("UNION_SUBSET")),
+              @readable.Thm("SUBSET_TRANS", () => @sets.thm("SUBSET_TRANS")),
             ],
           ),
         ),
@@ -8147,18 +6893,12 @@ fn step_442() -> Unit raise {
           @readable.fol,
           [
             @readable.Prev,
-            @readable.Thm("FrontierInterSubset", () => frontierintersubset()),
+            @readable.Thm("FrontierInterSubset", () => thm_store.get("FrontierInterSubset")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `FrontierUnionSubset`
-pub fn frontierunionsubset() -> @kernel.Thm {
-  thm_store.get("FrontierUnionSubset")
 }
 
 ///|
@@ -8169,19 +6909,13 @@ fn step_444() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("Frontier_THM", () => frontier_thm()),
-        @readable.Thm("ClosureInterior", () => closureinterior()),
-        @readable.Thm("DOUBLE_DIFF_UNION", () => double_diff_union()),
-        @readable.Thm("UNION_COMM", () => @sets.union_comm()),
+        @readable.Thm("Frontier_THM", () => thm_store.get("Frontier_THM")),
+        @readable.Thm("ClosureInterior", () => thm_store.get("ClosureInterior")),
+        @readable.Thm("DOUBLE_DIFF_UNION", () => thm_store.get("DOUBLE_DIFF_UNION")),
+        @readable.Thm("UNION_COMM", () => @sets.thm("UNION_COMM")),
       ],
     ),
   ))
-}
-
-///|
-/// `FrontierInteriors`
-pub fn frontierinteriors() -> @kernel.Thm {
-  thm_store.get("FrontierInteriors")
 }
 
 ///|
@@ -8192,20 +6926,14 @@ fn step_446() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("FrontierTopspace", () => frontiertopspace()),
-        @readable.Thm("Frontier_THM", () => frontier_thm()),
-        @readable.Thm("FrontierClosed", () => frontierclosed()),
-        @readable.Thm("ClosureClosed", () => closureclosed()),
-        @readable.Thm("SUBSET_DIFF", () => @sets.subset_diff()),
+        @readable.Thm("FrontierTopspace", () => thm_store.get("FrontierTopspace")),
+        @readable.Thm("Frontier_THM", () => thm_store.get("Frontier_THM")),
+        @readable.Thm("FrontierClosed", () => thm_store.get("FrontierClosed")),
+        @readable.Thm("ClosureClosed", () => thm_store.get("ClosureClosed")),
+        @readable.Thm("SUBSET_DIFF", () => @sets.thm("SUBSET_DIFF")),
       ],
     ),
   ))
-}
-
-///|
-/// `FrontierFrontierSubset`
-pub fn frontierfrontiersubset() -> @kernel.Thm {
-  thm_store.get("FrontierFrontierSubset")
 }
 
 ///|
@@ -8223,9 +6951,9 @@ fn step_448() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("sTop"),
-              @readable.Thm("Frontier_THM", () => frontier_thm()),
-              @readable.Thm("ClosureTopspace", () => closuretopspace()),
-              @readable.Thm("COMPLEMENT_INTER_DIFF", () => complement_inter_diff()),
+              @readable.Thm("Frontier_THM", () => thm_store.get("Frontier_THM")),
+              @readable.Thm("ClosureTopspace", () => thm_store.get("ClosureTopspace")),
+              @readable.Thm("COMPLEMENT_INTER_DIFF", () => thm_store.get("COMPLEMENT_INTER_DIFF")),
             ],
           ),
         ),
@@ -8237,11 +6965,11 @@ fn step_448() -> Unit raise {
             [
               @readable.Prev,
               @readable.Label("sTop"),
-              @readable.Thm("ClosureTopspace", () => closuretopspace()),
-              @readable.Thm("InteriorTopspace", () => interiortopspace()),
-              @readable.Thm("SUBSET_DIFF", () => @sets.subset_diff()),
-              @readable.Thm("InteriorInter", () => interiorinter()),
-              @readable.Thm("InteriorComplement", () => interiorcomplement()),
+              @readable.Thm("ClosureTopspace", () => thm_store.get("ClosureTopspace")),
+              @readable.Thm("InteriorTopspace", () => thm_store.get("InteriorTopspace")),
+              @readable.Thm("SUBSET_DIFF", () => @sets.thm("SUBSET_DIFF")),
+              @readable.Thm("InteriorInter", () => thm_store.get("InteriorInter")),
+              @readable.Thm("InteriorComplement", () => thm_store.get("InteriorComplement")),
             ],
           ),
         ),
@@ -8250,20 +6978,14 @@ fn step_448() -> Unit raise {
           [
             @readable.Prev,
             @readable.Label("sTop"),
-            @readable.Thm("ClosureTopspace", () => closuretopspace()),
-            @readable.Thm("InteriorTopspace", () => interiortopspace()),
-            @readable.Thm("COMPLEMENT_INTER_DIFF", () => complement_inter_diff()),
+            @readable.Thm("ClosureTopspace", () => thm_store.get("ClosureTopspace")),
+            @readable.Thm("InteriorTopspace", () => thm_store.get("InteriorTopspace")),
+            @readable.Thm("COMPLEMENT_INTER_DIFF", () => thm_store.get("COMPLEMENT_INTER_DIFF")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `InteriorFrontier`
-pub fn interiorfrontier() -> @kernel.Thm {
-  thm_store.get("InteriorFrontier")
 }
 
 ///|
@@ -8274,25 +6996,19 @@ fn step_449() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("InteriorFrontier", () => interiorfrontier()),
+        @readable.Thm("InteriorFrontier", () => thm_store.get("InteriorFrontier")),
         @readable.TermRule(@sets.set_rule, "∀ s : (_) -> Bool, ∀ t : (_) -> Bool, (DIFF(s, t) == {}) == SUBSET(s, t)"),
-        @readable.Thm("OPEN_IN_SUBSET", () => open_in_subset()),
-        @readable.Thm("closed_in", () => closed_in()),
-        @readable.Thm("InteriorOpen", () => interioropen()),
-        @readable.Thm("ClosureTopspace", () => closuretopspace()),
-        @readable.Thm("InteriorSubset", () => interiorsubset()),
-        @readable.Thm("ClosureClosed", () => closureclosed()),
-        @readable.Thm("InteriorTopspace", () => interiortopspace()),
-        @readable.Thm("ClosureSubset", () => closuresubset()),
+        @readable.Thm("OPEN_IN_SUBSET", () => thm_store.get("OPEN_IN_SUBSET")),
+        @readable.Thm("closed_in", () => thm_store.get("closed_in")),
+        @readable.Thm("InteriorOpen", () => thm_store.get("InteriorOpen")),
+        @readable.Thm("ClosureTopspace", () => thm_store.get("ClosureTopspace")),
+        @readable.Thm("InteriorSubset", () => thm_store.get("InteriorSubset")),
+        @readable.Thm("ClosureClosed", () => thm_store.get("ClosureClosed")),
+        @readable.Thm("InteriorTopspace", () => thm_store.get("InteriorTopspace")),
+        @readable.Thm("ClosureSubset", () => thm_store.get("ClosureSubset")),
       ],
     ),
   ))
-}
-
-///|
-/// `InteriorFrontierEmpty`
-pub fn interiorfrontierempty() -> @kernel.Thm {
-  thm_store.get("InteriorFrontierEmpty")
 }
 
 ///|
@@ -8310,8 +7026,8 @@ fn step_451() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("openORclosed"),
-              @readable.Thm("OPEN_IN_SUBSET", () => open_in_subset()),
-              @readable.Thm("closed_in", () => closed_in()),
+              @readable.Thm("OPEN_IN_SUBSET", () => thm_store.get("OPEN_IN_SUBSET")),
+              @readable.Thm("closed_in", () => thm_store.get("closed_in")),
             ],
           ),
         ),
@@ -8322,11 +7038,11 @@ fn step_451() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("sTop"),
-              @readable.Thm("FrontierTopspace", () => frontiertopspace()),
-              @readable.Thm("Frontier_THM", () => frontier_thm()),
+              @readable.Thm("FrontierTopspace", () => thm_store.get("FrontierTopspace")),
+              @readable.Thm("Frontier_THM", () => thm_store.get("Frontier_THM")),
               @readable.Label("openORclosed"),
-              @readable.Thm("InteriorFrontierEmpty", () => interiorfrontierempty()),
-              @readable.Thm("DIFF_EMPTY", () => @sets.diff_empty()),
+              @readable.Thm("InteriorFrontierEmpty", () => thm_store.get("InteriorFrontierEmpty")),
+              @readable.Thm("DIFF_EMPTY", () => @sets.thm("DIFF_EMPTY")),
             ],
           ),
         ),
@@ -8335,19 +7051,13 @@ fn step_451() -> Unit raise {
           [
             @readable.Prev,
             @readable.Label("sTop"),
-            @readable.Thm("FrontierClosed", () => frontierclosed()),
-            @readable.Thm("ClosureClosed", () => closureclosed()),
+            @readable.Thm("FrontierClosed", () => thm_store.get("FrontierClosed")),
+            @readable.Thm("ClosureClosed", () => thm_store.get("ClosureClosed")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `FrontierFrontier`
-pub fn frontierfrontier() -> @kernel.Thm {
-  thm_store.get("FrontierFrontier")
 }
 
 ///|
@@ -8365,17 +7075,17 @@ fn step_453() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("SUBSET_UNION", () => @sets.subset_union()),
-              @readable.Thm("INTER_SUBSET", () => @sets.inter_subset()),
-              @readable.Thm("SUBSET_TRANS", () => @sets.subset_trans()),
+              @readable.Thm("SUBSET_UNION", () => @sets.thm("SUBSET_UNION")),
+              @readable.Thm("INTER_SUBSET", () => @sets.thm("INTER_SUBSET")),
+              @readable.Thm("SUBSET_TRANS", () => @sets.thm("SUBSET_TRANS")),
             ],
           ),
         ),
         @readable.by(
           @readable.rewrite,
           [
-            @readable.Thm("SUBSET", () => @sets.subset()),
-            @readable.Thm("IN_INTER", () => @sets.in_inter()),
+            @readable.Thm("SUBSET", () => @sets.thm("SUBSET")),
+            @readable.Thm("IN_INTER", () => @sets.thm("IN_INTER")),
           ],
         ),
         @readable.intro_tac("forall [a], aFs aIt"),
@@ -8388,7 +7098,7 @@ fn step_453() -> Unit raise {
             [
               @readable.Label("aIt"),
               @readable.Label("stTop"),
-              @readable.Thm("IN_Interior", () => in_interior()),
+              @readable.Thm("IN_Interior", () => thm_store.get("IN_Interior")),
             ],
           ),
         ),
@@ -8400,8 +7110,8 @@ fn step_453() -> Unit raise {
             [
               @readable.Label("stTop"),
               @readable.Label("aFs"),
-              @readable.Thm("FrontierTopspace", () => frontiertopspace()),
-              @readable.Thm("SUBSET", () => @sets.subset()),
+              @readable.Thm("FrontierTopspace", () => thm_store.get("FrontierTopspace")),
+              @readable.Thm("SUBSET", () => @sets.thm("SUBSET")),
             ],
           ),
         ),
@@ -8409,7 +7119,7 @@ fn step_453() -> Unit raise {
           @readable.simplify,
           [
             @readable.Label("stTop"),
-            @readable.Thm("FrontierStraddle", () => frontierstraddle()),
+            @readable.Thm("FrontierStraddle", () => thm_store.get("FrontierStraddle")),
             @readable.Prev,
           ],
         ),
@@ -8422,9 +7132,9 @@ fn step_453() -> Unit raise {
             [
               @readable.Label("aOs"),
               @readable.Label("aP"),
-              @readable.Thm("IN_INTER", () => @sets.in_inter()),
+              @readable.Thm("IN_INTER", () => @sets.thm("IN_INTER")),
               @readable.Label("Popen"),
-              @readable.Thm("OPEN_IN_INTER", () => open_in_inter()),
+              @readable.Thm("OPEN_IN_INTER", () => thm_store.get("OPEN_IN_INTER")),
             ],
           ),
         ),
@@ -8437,11 +7147,11 @@ fn step_453() -> Unit raise {
             [
               @readable.Label("aOs"),
               @readable.Label("Popen"),
-              @readable.Thm("OPEN_IN_INTER", () => open_in_inter()),
+              @readable.Thm("OPEN_IN_INTER", () => thm_store.get("OPEN_IN_INTER")),
               @readable.Label("aOPopen"),
               @readable.Label("stTop"),
               @readable.Label("aFs"),
-              @readable.Thm("FrontierStraddle", () => frontierstraddle()),
+              @readable.Thm("FrontierStraddle", () => thm_store.get("FrontierStraddle")),
             ],
           ),
         ),
@@ -8450,19 +7160,13 @@ fn step_453() -> Unit raise {
           [
             @readable.Label("xExists"),
             @readable.Label("aOs"),
-            @readable.Thm("IN_INTER", () => @sets.in_inter()),
-            @readable.Thm("SUBSET", () => @sets.subset()),
+            @readable.Thm("IN_INTER", () => @sets.thm("IN_INTER")),
+            @readable.Thm("SUBSET", () => @sets.thm("SUBSET")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `UnionFrontierPart1`
-pub fn unionfrontierpart1() -> @kernel.Thm {
-  thm_store.get("UnionFrontierPart1")
 }
 
 ///|
@@ -8480,9 +7184,9 @@ fn step_455() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("stTop"),
-              @readable.Thm("SUBSET_UNION", () => @sets.subset_union()),
-              @readable.Thm("INTER_SUBSET", () => @sets.inter_subset()),
-              @readable.Thm("SUBSET_TRANS", () => @sets.subset_trans()),
+              @readable.Thm("SUBSET_UNION", () => @sets.thm("SUBSET_UNION")),
+              @readable.Thm("INTER_SUBSET", () => @sets.thm("INTER_SUBSET")),
+              @readable.Thm("SUBSET_TRANS", () => @sets.thm("SUBSET_TRANS")),
             ],
           ),
         ),
@@ -8493,9 +7197,9 @@ fn step_455() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("FrontierTopspace", () => frontiertopspace()),
-              @readable.Thm("FrontierInteriors", () => frontierinteriors()),
-              @readable.Thm("FrontierComplement", () => frontiercomplement()),
+              @readable.Thm("FrontierTopspace", () => thm_store.get("FrontierTopspace")),
+              @readable.Thm("FrontierInteriors", () => thm_store.get("FrontierInteriors")),
+              @readable.Thm("FrontierComplement", () => thm_store.get("FrontierComplement")),
               @readable.TermRule(
                 @sets.set_rule,
                 "∀ A : (_) -> Bool, ∀ s : (_) -> Bool, ∀ t : (_) -> Bool, ∀ u : (_) -> Bool, SUBSET(s, A) → DIFF(s, DIFF(DIFF(A, t), u)) == UNION(INTER(s, t), INTER(s, u))",
@@ -8511,11 +7215,11 @@ fn step_455() -> Unit raise {
             [
               @readable.Prev,
               @readable.Label("stTop"),
-              @readable.Thm("UnionFrontierPart1", () => unionfrontierpart1()),
-              @readable.Thm("UNION_TENSOR", () => union_tensor()),
-              @readable.Thm("SUBSET_DIFF", () => @sets.subset_diff()),
-              @readable.Thm("UNION_SUBSET", () => @sets.union_subset()),
-              @readable.Thm("DIFF_UNION", () => diff_union()),
+              @readable.Thm("UnionFrontierPart1", () => thm_store.get("UnionFrontierPart1")),
+              @readable.Thm("UNION_TENSOR", () => thm_store.get("UNION_TENSOR")),
+              @readable.Thm("SUBSET_DIFF", () => @sets.thm("SUBSET_DIFF")),
+              @readable.Thm("UNION_SUBSET", () => @sets.thm("UNION_SUBSET")),
+              @readable.Thm("DIFF_UNION", () => thm_store.get("DIFF_UNION")),
             ],
           ),
         ),
@@ -8524,18 +7228,12 @@ fn step_455() -> Unit raise {
           [
             @readable.Prev,
             @readable.Label("stTop"),
-            @readable.Thm("FrontierComplement", () => frontiercomplement()),
+            @readable.Thm("FrontierComplement", () => thm_store.get("FrontierComplement")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `UnionFrontierPart2`
-pub fn unionfrontierpart2() -> @kernel.Thm {
-  thm_store.get("UnionFrontierPart2")
 }
 
 ///|
@@ -8549,15 +7247,15 @@ fn step_458() -> Unit raise {
         @readable.by(
           @readable.rewrite,
           [
-            @readable.Thm("NOTIN", () => notin()),
+            @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             @readable.Rule(
               @equal.gsym,
-              @readable.Thm("IN_INTER", () => @sets.in_inter()),
+              @readable.Thm("IN_INTER", () => @sets.thm("IN_INTER")),
             ),
-            @readable.Rule(@equal.gsym, @readable.Thm("IN_DIFF", () => @sets.in_diff())),
+            @readable.Rule(@equal.gsym, @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF"))),
             @readable.Rule(
               @equal.gsym,
-              @readable.Thm("IN_UNION", () => @sets.in_union()),
+              @readable.Thm("IN_UNION", () => @sets.thm("IN_UNION")),
             ),
           ],
         ),
@@ -8565,19 +7263,13 @@ fn step_458() -> Unit raise {
           @readable.fol,
           [
             @readable.Label("H1"),
-            @readable.Thm("UnionFrontierPart2", () => unionfrontierpart2()),
-            @readable.Thm("SUBSET", () => @sets.subset()),
+            @readable.Thm("UnionFrontierPart2", () => thm_store.get("UnionFrontierPart2")),
+            @readable.Thm("SUBSET", () => @sets.thm("SUBSET")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `UnionFrontierPart3`
-pub fn unionfrontierpart3() -> @kernel.Thm {
-  thm_store.get("UnionFrontierPart3")
 }
 
 ///|
@@ -8595,9 +7287,9 @@ fn step_460() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("SUBSET_UNION", () => @sets.subset_union()),
-              @readable.Thm("INTER_SUBSET", () => @sets.inter_subset()),
-              @readable.Thm("SUBSET_TRANS", () => @sets.subset_trans()),
+              @readable.Thm("SUBSET_UNION", () => @sets.thm("SUBSET_UNION")),
+              @readable.Thm("INTER_SUBSET", () => @sets.thm("INTER_SUBSET")),
+              @readable.Thm("SUBSET_TRANS", () => @sets.thm("SUBSET_TRANS")),
             ],
           ),
         ),
@@ -8606,7 +7298,7 @@ fn step_460() -> Unit raise {
           [
             @readable.Rule(
               @equal.gsym,
-              @readable.Thm("SUBSET_ANTISYM_EQ", () => @sets.subset_antisym_eq()),
+              @readable.Thm("SUBSET_ANTISYM_EQ", () => @sets.thm("SUBSET_ANTISYM_EQ")),
             ),
           ],
         ),
@@ -8620,39 +7312,33 @@ fn step_460() -> Unit raise {
                 "∀ s : (_) -> Bool, ∀ t : (_) -> Bool, SUBSET(INTER(s, t), UNION(s, t))",
               ),
               @readable.Label("stTop"),
-              @readable.Thm("FrontierUnionSubset", () => frontierunionsubset()),
-              @readable.Thm("UNION_SUBSET", () => @sets.union_subset()),
-              @readable.Thm("FrontierInterSubset", () => frontierintersubset()),
+              @readable.Thm("FrontierUnionSubset", () => thm_store.get("FrontierUnionSubset")),
+              @readable.Thm("UNION_SUBSET", () => @sets.thm("UNION_SUBSET")),
+              @readable.Thm("FrontierInterSubset", () => thm_store.get("FrontierInterSubset")),
             ],
           ),
         ),
         @readable.by(
           @readable.rewrite,
           [
-            @readable.Thm("SUBSET", () => @sets.subset()),
-            @readable.Thm("IN_INTER", () => @sets.in_inter()),
-            @readable.Thm("IN_UNION", () => @sets.in_union()),
+            @readable.Thm("SUBSET", () => @sets.thm("SUBSET")),
+            @readable.Thm("IN_INTER", () => @sets.thm("IN_INTER")),
+            @readable.Thm("IN_UNION", () => @sets.thm("IN_UNION")),
           ],
         ),
         @readable.by(
           @readable.fol,
           [
             @readable.Label("H1"),
-            @readable.Thm("UnionFrontierPart3", () => unionfrontierpart3()),
-            @readable.Thm("INTER_COMM", () => @sets.inter_comm()),
-            @readable.Thm("UNION_COMM", () => @sets.union_comm()),
-            @readable.Thm("NOTIN", () => notin()),
+            @readable.Thm("UnionFrontierPart3", () => thm_store.get("UnionFrontierPart3")),
+            @readable.Thm("INTER_COMM", () => @sets.thm("INTER_COMM")),
+            @readable.Thm("UNION_COMM", () => @sets.thm("UNION_COMM")),
+            @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `UnionFrontier`
-pub fn unionfrontier() -> @kernel.Thm {
-  thm_store.get("UnionFrontier")
 }
 
 ///|
@@ -8670,8 +7356,8 @@ fn step_463() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("SUBSET_UNION", () => @sets.subset_union()),
-              @readable.Thm("SUBSET_TRANS", () => @sets.subset_trans()),
+              @readable.Thm("SUBSET_UNION", () => @sets.thm("SUBSET_UNION")),
+              @readable.Thm("SUBSET_TRANS", () => @sets.thm("SUBSET_TRANS")),
             ],
           ),
         ),
@@ -8689,7 +7375,7 @@ fn step_463() -> Unit raise {
           @readable.simplify,
           [
             @readable.Label("stTop"),
-            @readable.Thm("ConnectedOpenIn", () => connectedopenin()),
+            @readable.Thm("ConnectedOpenIn", () => thm_store.get("ConnectedOpenIn")),
           ],
         ),
         @readable.exists("INTER(s, Interior(alpha, t))"),
@@ -8698,9 +7384,9 @@ fn step_463() -> Unit raise {
           @readable.simplify,
           [
             @readable.Label("stTop"),
-            @readable.Thm("SUBSET_DIFF", () => @sets.subset_diff()),
-            @readable.Thm("OpenInterior", () => openinterior()),
-            @readable.Thm("OpenInOpenInter", () => openinopeninter()),
+            @readable.Thm("SUBSET_DIFF", () => @sets.thm("SUBSET_DIFF")),
+            @readable.Thm("OpenInterior", () => thm_store.get("OpenInterior")),
+            @readable.Thm("OpenInOpenInter", () => thm_store.get("OpenInOpenInter")),
           ],
         ),
         @readable.have(
@@ -8710,8 +7396,8 @@ fn step_463() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("stTop"),
-              @readable.Thm("SUBSET_DIFF", () => @sets.subset_diff()),
-              @readable.Thm("InteriorSubset", () => interiorsubset()),
+              @readable.Thm("SUBSET_DIFF", () => @sets.thm("SUBSET_DIFF")),
+              @readable.Thm("InteriorSubset", () => thm_store.get("InteriorSubset")),
             ],
           ),
         ),
@@ -8723,9 +7409,9 @@ fn step_463() -> Unit raise {
             [
               @readable.Label("stTop"),
               @readable.Label("sInterFtEmpty"),
-              @readable.Thm("FrontierInteriors", () => frontierinteriors()),
-              @readable.Thm("DOUBLE_DIFF_UNION", () => double_diff_union()),
-              @readable.Thm("COMPLEMENT_DISJOINT", () => complement_disjoint()),
+              @readable.Thm("FrontierInteriors", () => thm_store.get("FrontierInteriors")),
+              @readable.Thm("DOUBLE_DIFF_UNION", () => thm_store.get("DOUBLE_DIFF_UNION")),
+              @readable.Thm("COMPLEMENT_DISJOINT", () => thm_store.get("COMPLEMENT_DISJOINT")),
             ],
           ),
         ),
@@ -8744,12 +7430,6 @@ fn step_463() -> Unit raise {
 }
 
 ///|
-/// `ConnectedInterFrontier`
-pub fn connectedinterfrontier() -> @kernel.Thm {
-  thm_store.get("ConnectedInterFrontier")
-}
-
-///|
 /// InteriorClosedEqEmptyAsFrontier
 fn step_465() -> Unit raise {
   thm_store.set("InteriorClosedEqEmptyAsFrontier", @readable.prove(
@@ -8762,9 +7442,9 @@ fn step_465() -> Unit raise {
           @readable.by(
             @readable.fol,
             [
-              @readable.Thm("OPEN_IN_SUBSET", () => open_in_subset()),
-              @readable.Thm("FrontierClosed", () => frontierclosed()),
-              @readable.Thm("InteriorFrontierEmpty", () => interiorfrontierempty()),
+              @readable.Thm("OPEN_IN_SUBSET", () => thm_store.get("OPEN_IN_SUBSET")),
+              @readable.Thm("FrontierClosed", () => thm_store.get("FrontierClosed")),
+              @readable.Thm("InteriorFrontierEmpty", () => thm_store.get("InteriorFrontierEmpty")),
             ],
           ),
         ),
@@ -8774,24 +7454,18 @@ fn step_465() -> Unit raise {
           @readable.fol,
           [
             @readable.Label("sClosed"),
-            @readable.Thm("closed_in", () => closed_in()),
+            @readable.Thm("closed_in", () => thm_store.get("closed_in")),
             @readable.Label("sTop"),
-            @readable.Thm("FrontierComplement", () => frontiercomplement()),
-            @readable.Thm("Frontier_THM", () => frontier_thm()),
+            @readable.Thm("FrontierComplement", () => thm_store.get("FrontierComplement")),
+            @readable.Thm("Frontier_THM", () => thm_store.get("Frontier_THM")),
             @readable.Label("sEmptyInt"),
-            @readable.Thm("DIFF_EMPTY", () => @sets.diff_empty()),
-            @readable.Thm("ClosureClosed", () => closureclosed()),
+            @readable.Thm("DIFF_EMPTY", () => @sets.thm("DIFF_EMPTY")),
+            @readable.Thm("ClosureClosed", () => thm_store.get("ClosureClosed")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `InteriorClosedEqEmptyAsFrontier`
-pub fn interiorclosedeqemptyasfrontier() -> @kernel.Thm {
-  thm_store.get("InteriorClosedEqEmptyAsFrontier")
 }
 
 ///|
@@ -8804,7 +7478,7 @@ fn step_466() -> Unit raise {
         @readable.intro_tac("forall alpha s, sTop"),
         @readable.by(
           @readable.simplify,
-          [@readable.Label("sTop"), @readable.Thm("Frontier_THM", () => frontier_thm())],
+          [@readable.Label("sTop"), @readable.Thm("Frontier_THM", () => thm_store.get("Frontier_THM"))],
         ),
         @readable.have(
           "SUBSET(s, Closure(alpha, s)) && SUBSET(Interior(alpha, s), s)",
@@ -8813,8 +7487,8 @@ fn step_466() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("sTop"),
-              @readable.Thm("ClosureSubset", () => closuresubset()),
-              @readable.Thm("InteriorSubset", () => interiorsubset()),
+              @readable.Thm("ClosureSubset", () => thm_store.get("ClosureSubset")),
+              @readable.Thm("InteriorSubset", () => thm_store.get("InteriorSubset")),
             ],
           ),
         ),
@@ -8825,12 +7499,6 @@ fn step_466() -> Unit raise {
 }
 
 ///|
-/// `ClosureUnionFrontier`
-pub fn closureunionfrontier() -> @kernel.Thm {
-  thm_store.get("ClosureUnionFrontier")
-}
-
-///|
 /// FrontierInteriorSubset
 fn step_467() -> Unit raise {
   thm_store.set("FrontierInteriorSubset", @readable.prove(
@@ -8838,21 +7506,15 @@ fn step_467() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("InteriorTopspace", () => interiortopspace()),
-        @readable.Thm("Frontier_THM", () => frontier_thm()),
-        @readable.Thm("InteriorInterior", () => interiorinterior()),
-        @readable.Thm("InteriorSubset", () => interiorsubset()),
-        @readable.Thm("SubsetClosure", () => subsetclosure()),
-        @readable.Thm("DIFF_SUBSET", () => diff_subset()),
+        @readable.Thm("InteriorTopspace", () => thm_store.get("InteriorTopspace")),
+        @readable.Thm("Frontier_THM", () => thm_store.get("Frontier_THM")),
+        @readable.Thm("InteriorInterior", () => thm_store.get("InteriorInterior")),
+        @readable.Thm("InteriorSubset", () => thm_store.get("InteriorSubset")),
+        @readable.Thm("SubsetClosure", () => thm_store.get("SubsetClosure")),
+        @readable.Thm("DIFF_SUBSET", () => thm_store.get("DIFF_SUBSET")),
       ],
     ),
   ))
-}
-
-///|
-/// `FrontierInteriorSubset`
-pub fn frontierinteriorsubset() -> @kernel.Thm {
-  thm_store.get("FrontierInteriorSubset")
 }
 
 ///|
@@ -8863,22 +7525,16 @@ fn step_469() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("ClosureTopspace", () => closuretopspace()),
-        @readable.Thm("Frontier_THM", () => frontier_thm()),
-        @readable.Thm("ClosureClosure", () => closureclosure()),
-        @readable.Thm("ClosureTopspace", () => closuretopspace()),
-        @readable.Thm("ClosureSubset", () => closuresubset()),
-        @readable.Thm("SubsetInterior", () => subsetinterior()),
-        @readable.Thm("SUBSET_DUALITY", () => subset_duality()),
+        @readable.Thm("ClosureTopspace", () => thm_store.get("ClosureTopspace")),
+        @readable.Thm("Frontier_THM", () => thm_store.get("Frontier_THM")),
+        @readable.Thm("ClosureClosure", () => thm_store.get("ClosureClosure")),
+        @readable.Thm("ClosureTopspace", () => thm_store.get("ClosureTopspace")),
+        @readable.Thm("ClosureSubset", () => thm_store.get("ClosureSubset")),
+        @readable.Thm("SubsetInterior", () => thm_store.get("SubsetInterior")),
+        @readable.Thm("SUBSET_DUALITY", () => thm_store.get("SUBSET_DUALITY")),
       ],
     ),
   ))
-}
-
-///|
-/// `FrontierClosureSubset`
-pub fn frontierclosuresubset() -> @kernel.Thm {
-  thm_store.get("FrontierClosureSubset")
 }
 
 ///|
@@ -8891,7 +7547,7 @@ fn step_470() -> Unit raise {
         @readable.intro_tac("forall alpha s, sTop"),
         @readable.by(
           @readable.simplify,
-          [@readable.Label("sTop"), @readable.Thm("Frontier_THM", () => frontier_thm())],
+          [@readable.Label("sTop"), @readable.Thm("Frontier_THM", () => thm_store.get("Frontier_THM"))],
         ),
         @readable.have(
           "SUBSET(s, Closure(alpha, s)) && SUBSET(Interior(alpha, s), s)",
@@ -8900,8 +7556,8 @@ fn step_470() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("sTop"),
-              @readable.Thm("ClosureSubset", () => closuresubset()),
-              @readable.Thm("InteriorSubset", () => interiorsubset()),
+              @readable.Thm("ClosureSubset", () => thm_store.get("ClosureSubset")),
+              @readable.Thm("InteriorSubset", () => thm_store.get("InteriorSubset")),
             ],
           ),
         ),
@@ -8909,12 +7565,6 @@ fn step_470() -> Unit raise {
       ],
     ),
   ))
-}
-
-///|
-/// `SetDiffFrontier`
-pub fn setdifffrontier() -> @kernel.Thm {
-  thm_store.get("SetDiffFrontier")
 }
 
 ///|
@@ -8932,9 +7582,9 @@ fn step_471() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("SUBSET_UNION", () => @sets.subset_union()),
-              @readable.Thm("INTER_SUBSET", () => @sets.inter_subset()),
-              @readable.Thm("SUBSET_TRANS", () => @sets.subset_trans()),
+              @readable.Thm("SUBSET_UNION", () => @sets.thm("SUBSET_UNION")),
+              @readable.Thm("INTER_SUBSET", () => @sets.thm("INTER_SUBSET")),
+              @readable.Thm("SUBSET_TRANS", () => @sets.thm("SUBSET_TRANS")),
             ],
           ),
         ),
@@ -8943,8 +7593,8 @@ fn step_471() -> Unit raise {
           [
             @readable.Label("H1"),
             @readable.Label("stTop"),
-            @readable.Thm("Frontier_THM", () => frontier_thm()),
-            @readable.Thm("InteriorInter", () => interiorinter()),
+            @readable.Thm("Frontier_THM", () => thm_store.get("Frontier_THM")),
+            @readable.Thm("InteriorInter", () => thm_store.get("InteriorInter")),
           ],
         ),
         @readable.have(
@@ -8954,7 +7604,7 @@ fn step_471() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("stTop"),
-              @readable.Thm("ClosureInterSubset", () => closureintersubset()),
+              @readable.Thm("ClosureInterSubset", () => thm_store.get("ClosureInterSubset")),
             ],
           ),
         ),
@@ -8962,12 +7612,6 @@ fn step_471() -> Unit raise {
       ],
     ),
   ))
-}
-
-///|
-/// `FrontierInterSubsetInter`
-pub fn frontierintersubsetinter() -> @kernel.Thm {
-  thm_store.get("FrontierInterSubsetInter")
 }
 
 ///|
@@ -8985,9 +7629,9 @@ fn step_473() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("SUBSET_UNION", () => @sets.subset_union()),
-              @readable.Thm("INTER_SUBSET", () => @sets.inter_subset()),
-              @readable.Thm("SUBSET_TRANS", () => @sets.subset_trans()),
+              @readable.Thm("SUBSET_UNION", () => @sets.thm("SUBSET_UNION")),
+              @readable.Thm("INTER_SUBSET", () => @sets.thm("INTER_SUBSET")),
+              @readable.Thm("SUBSET_TRANS", () => @sets.thm("SUBSET_TRANS")),
             ],
           ),
         ),
@@ -8998,9 +7642,9 @@ fn step_473() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("stTop"),
-              @readable.Thm("FrontierTopspace", () => frontiertopspace()),
-              @readable.Thm("INTER_SUBSET", () => @sets.inter_subset()),
-              @readable.Thm("SUBSET_TRANS", () => @sets.subset_trans()),
+              @readable.Thm("FrontierTopspace", () => thm_store.get("FrontierTopspace")),
+              @readable.Thm("INTER_SUBSET", () => @sets.thm("INTER_SUBSET")),
+              @readable.Thm("SUBSET_TRANS", () => @sets.thm("SUBSET_TRANS")),
             ],
           ),
         ),
@@ -9015,12 +7659,12 @@ fn step_473() -> Unit raise {
                   @readable.Label("stTop"),
                   @readable.Rule(
                     @equal.gsym,
-                    @readable.Thm("InteriorComplement", () => interiorcomplement()),
+                    @readable.Thm("InteriorComplement", () => thm_store.get("InteriorComplement")),
                   ),
                   @readable.Label("H1"),
-                  @readable.Thm("SUBSET_DIFF", () => @sets.subset_diff()),
-                  @readable.Thm("InteriorInter", () => interiorinter()),
-                  @readable.Thm("Frontier_THM", () => frontier_thm()),
+                  @readable.Thm("SUBSET_DIFF", () => @sets.thm("SUBSET_DIFF")),
+                  @readable.Thm("InteriorInter", () => thm_store.get("InteriorInter")),
+                  @readable.Thm("Frontier_THM", () => thm_store.get("Frontier_THM")),
                 ],
               ),
               @readable.have(
@@ -9034,10 +7678,10 @@ fn step_473() -> Unit raise {
                       "∀ A : (_) -> Bool, ∀ s : (_) -> Bool, ∀ t : (_) -> Bool, SUBSET(s, A) → INTER(UNION(s, t), DIFF(A, t)) == DIFF(s, t)",
                     ),
                     @readable.Label("H1"),
-                    @readable.Thm("SUBSET_DIFF", () => @sets.subset_diff()),
-                    @readable.Thm("InteriorInter", () => interiorinter()),
+                    @readable.Thm("SUBSET_DIFF", () => @sets.thm("SUBSET_DIFF")),
+                    @readable.Thm("InteriorInter", () => thm_store.get("InteriorInter")),
                     @readable.Label("stTop"),
-                    @readable.Thm("SubsetInterior", () => subsetinterior()),
+                    @readable.Thm("SubsetInterior", () => thm_store.get("SubsetInterior")),
                   ],
                 ),
               ),
@@ -9055,8 +7699,8 @@ fn step_473() -> Unit raise {
               @readable.Label("CsCtDisjoint"),
               @readable.Prev,
               @readable.Label("FIstTop"),
-              @readable.Thm("COMPLEMENT_DISJOINT", () => complement_disjoint()),
-              @readable.Thm("INTER_ACI", () => @sets.inter_aci()),
+              @readable.Thm("COMPLEMENT_DISJOINT", () => thm_store.get("COMPLEMENT_DISJOINT")),
+              @readable.Thm("INTER_ACI", () => @sets.thm("INTER_ACI")),
             ],
           ),
         ),
@@ -9069,20 +7713,14 @@ fn step_473() -> Unit raise {
             ),
             @readable.Label("CsCtDisjoint"),
             @readable.Label("stTop"),
-            @readable.Thm("Frontier_THM", () => frontier_thm()),
-            @readable.Thm("SUBSET_DIFF", () => @sets.subset_diff()),
+            @readable.Thm("Frontier_THM", () => thm_store.get("Frontier_THM")),
+            @readable.Thm("SUBSET_DIFF", () => @sets.thm("SUBSET_DIFF")),
             @readable.Prev,
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `FrontierUnionPart1`
-pub fn frontierunionpart1() -> @kernel.Thm {
-  thm_store.get("FrontierUnionPart1")
 }
 
 ///|
@@ -9100,22 +7738,22 @@ fn step_474() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("SUBSET_UNION", () => @sets.subset_union()),
-              @readable.Thm("INTER_SUBSET", () => @sets.inter_subset()),
-              @readable.Thm("SUBSET_TRANS", () => @sets.subset_trans()),
+              @readable.Thm("SUBSET_UNION", () => @sets.thm("SUBSET_UNION")),
+              @readable.Thm("INTER_SUBSET", () => @sets.thm("INTER_SUBSET")),
+              @readable.Thm("SUBSET_TRANS", () => @sets.thm("SUBSET_TRANS")),
             ],
           ),
         ),
         @readable.by_thm(
           @tactics.match_mp_tac,
-          @readable.Thm("SUBSET_ANTISYM", () => @sets.subset_antisym()),
+          @readable.Thm("SUBSET_ANTISYM", () => @sets.thm("SUBSET_ANTISYM")),
         ),
         @readable.by(
           @readable.simplify,
           [
             @readable.Label("H1"),
-            @readable.Thm("FrontierUnionSubset", () => frontierunionsubset()),
-            @readable.Thm("Frontier_THM", () => frontier_thm()),
+            @readable.Thm("FrontierUnionSubset", () => thm_store.get("FrontierUnionSubset")),
+            @readable.Thm("Frontier_THM", () => thm_store.get("Frontier_THM")),
           ],
         ),
         @readable.have(
@@ -9126,9 +7764,9 @@ fn step_474() -> Unit raise {
             [
               @readable.Label("H1"),
               @readable.Label("CsCtDisjoint"),
-              @readable.Thm("FrontierUnionPart1", () => frontierunionpart1()),
-              @readable.Thm("INTER_COMM", () => @sets.inter_comm()),
-              @readable.Thm("UNION_COMM", () => @sets.union_comm()),
+              @readable.Thm("FrontierUnionPart1", () => thm_store.get("FrontierUnionPart1")),
+              @readable.Thm("INTER_COMM", () => @sets.thm("INTER_COMM")),
+              @readable.Thm("UNION_COMM", () => @sets.thm("UNION_COMM")),
             ],
           ),
         ),
@@ -9139,12 +7777,12 @@ fn step_474() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("stTop"),
-              @readable.Thm("Frontier_THM", () => frontier_thm()),
-              @readable.Thm("SUBSET_DIFF", () => @sets.subset_diff()),
+              @readable.Thm("Frontier_THM", () => thm_store.get("Frontier_THM")),
+              @readable.Thm("SUBSET_DIFF", () => @sets.thm("SUBSET_DIFF")),
               @readable.Label("H1"),
-              @readable.Thm("SUBSET_UNION", () => @sets.subset_union()),
-              @readable.Thm("SubsetClosure", () => subsetclosure()),
-              @readable.Thm("SUBSET_TRANS", () => @sets.subset_trans()),
+              @readable.Thm("SUBSET_UNION", () => @sets.thm("SUBSET_UNION")),
+              @readable.Thm("SubsetClosure", () => thm_store.get("SubsetClosure")),
+              @readable.Thm("SUBSET_TRANS", () => @sets.thm("SUBSET_TRANS")),
             ],
           ),
         ),
@@ -9155,21 +7793,9 @@ fn step_474() -> Unit raise {
 }
 
 ///|
-/// `FrontierUnion`
-pub fn frontierunion() -> @kernel.Thm {
-  thm_store.get("FrontierUnion")
-}
-
-///|
 /// open_def
 fn step_476() -> Unit raise {
   thm_store.set("open_def", @readable.newdefinition("(open : ((Cart[Real, _]) -> Bool) -> Bool)((s : (Cart[Real, _]) -> Bool)) == (∀ x : Cart[Real, _], IN(x, s) → (∃ e : Real, real_of_num(0) < e && (∀ x' : Cart[Real, _], distance((x', x)) < e → IN(x', s))))"))
-}
-
-///|
-/// `open_def`
-pub fn open_def() -> @kernel.Thm {
-  thm_store.get("open_def")
 }
 
 ///|
@@ -9179,21 +7805,9 @@ fn step_477() -> Unit raise {
 }
 
 ///|
-/// `closed`
-pub fn closed() -> @kernel.Thm {
-  thm_store.get("closed")
-}
-
-///|
 /// euclidean
 fn step_478() -> Unit raise {
   thm_store.set("euclidean", @pair.new_definition(@term_syntax.parse_term("(euclidean : Topology[Cart[Real, _]]) == mk_topology((UNIV, open))")))
-}
-
-///|
-/// `euclidean`
-pub fn euclidean() -> @kernel.Thm {
-  thm_store.get("euclidean")
 }
 
 ///|
@@ -9204,17 +7818,11 @@ fn step_479() -> Unit raise {
     @readable.by(
       @readable.rewrite,
       [
-        @readable.Thm("open_def", () => open_def()),
-        @readable.Thm("NOT_IN_EMPTY", () => @sets.not_in_empty()),
+        @readable.Thm("open_def", () => thm_store.get("open_def")),
+        @readable.Thm("NOT_IN_EMPTY", () => @sets.thm("NOT_IN_EMPTY")),
       ],
     ),
   ))
-}
-
-///|
-/// `OPEN_EMPTY`
-pub fn open_empty() -> @kernel.Thm {
-  thm_store.get("OPEN_EMPTY")
 }
 
 ///|
@@ -9225,18 +7833,12 @@ fn step_481() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("open_def", () => open_def()),
-        @readable.Thm("IN_UNIV", () => @sets.in_univ()),
-        @readable.Thm("REAL_LT_01", () => @real.real_lt_01()),
+        @readable.Thm("open_def", () => thm_store.get("open_def")),
+        @readable.Thm("IN_UNIV", () => @sets.thm("IN_UNIV")),
+        @readable.Thm("REAL_LT_01", () => @real.thm("REAL_LT_01")),
       ],
     ),
   ))
-}
-
-///|
-/// `OPEN_UNIV`
-pub fn open_univ() -> @kernel.Thm {
-  thm_store.get("OPEN_UNIV")
 }
 
 ///|
@@ -9250,8 +7852,8 @@ fn step_484() -> Unit raise {
         @readable.by(
           @readable.rewrite,
           [
-            @readable.Thm("open_def", () => open_def()),
-            @readable.Thm("IN_INTER", () => @sets.in_inter()),
+            @readable.Thm("open_def", () => thm_store.get("open_def")),
+            @readable.Thm("IN_INTER", () => @sets.thm("IN_INTER")),
           ],
         ),
         @readable.intro_tac("forall x, xs xt"),
@@ -9264,7 +7866,7 @@ fn step_484() -> Unit raise {
             [
               @readable.Label("sOpen"),
               @readable.Label("xs"),
-              @readable.Thm("open_def", () => open_def()),
+              @readable.Thm("open_def", () => thm_store.get("open_def")),
             ],
           ),
         ),
@@ -9277,7 +7879,7 @@ fn step_484() -> Unit raise {
             [
               @readable.Label("tOpen"),
               @readable.Label("xt"),
-              @readable.Thm("open_def", () => open_def()),
+              @readable.Thm("open_def", () => thm_store.get("open_def")),
             ],
           ),
         ),
@@ -9290,7 +7892,7 @@ fn step_484() -> Unit raise {
             [
               @readable.Label("d1Exists"),
               @readable.Label("d2Exists"),
-              @readable.Thm("REAL_DOWN2", () => @real.real_down2()),
+              @readable.Thm("REAL_DOWN2", () => @real.thm("REAL_DOWN2")),
             ],
           ),
         ),
@@ -9300,18 +7902,12 @@ fn step_484() -> Unit raise {
             @readable.Prev,
             @readable.Label("d1Exists"),
             @readable.Label("d2Exists"),
-            @readable.Thm("REAL_LT_TRANS", () => @realarith.real_lt_trans()),
+            @readable.Thm("REAL_LT_TRANS", () => @realarith.thm("REAL_LT_TRANS")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `OPEN_INTER`
-pub fn open_inter() -> @kernel.Thm {
-  thm_store.get("OPEN_INTER")
 }
 
 ///|
@@ -9322,17 +7918,11 @@ fn step_487() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("open_def", () => open_def()),
-        @readable.Thm("IN_UNIONS", () => @sets.in_unions()),
+        @readable.Thm("open_def", () => thm_store.get("open_def")),
+        @readable.Thm("IN_UNIONS", () => @sets.thm("IN_UNIONS")),
       ],
     ),
   ))
-}
-
-///|
-/// `OPEN_UNIONS`
-pub fn open_unions() -> @kernel.Thm {
-  thm_store.get("OPEN_UNIONS")
 }
 
 ///|
@@ -9343,23 +7933,17 @@ fn step_488() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("istopology", () => istopology()),
-        @readable.Thm("IN", () => @sets.in_()),
-        @readable.Thm("IN_UNIV", () => @sets.in_univ()),
-        @readable.Thm("SUBSET", () => @sets.subset()),
-        @readable.Thm("OPEN_EMPTY", () => open_empty()),
-        @readable.Thm("OPEN_UNIV", () => open_univ()),
-        @readable.Thm("OPEN_INTER", () => open_inter()),
-        @readable.Thm("OPEN_UNIONS", () => open_unions()),
+        @readable.Thm("istopology", () => thm_store.get("istopology")),
+        @readable.Thm("IN", () => @sets.thm("IN")),
+        @readable.Thm("IN_UNIV", () => @sets.thm("IN_UNIV")),
+        @readable.Thm("SUBSET", () => @sets.thm("SUBSET")),
+        @readable.Thm("OPEN_EMPTY", () => thm_store.get("OPEN_EMPTY")),
+        @readable.Thm("OPEN_UNIV", () => thm_store.get("OPEN_UNIV")),
+        @readable.Thm("OPEN_INTER", () => thm_store.get("OPEN_INTER")),
+        @readable.Thm("OPEN_UNIONS", () => thm_store.get("OPEN_UNIONS")),
       ],
     ),
   ))
-}
-
-///|
-/// `IstopologyEuclidean`
-pub fn istopologyeuclidean() -> @kernel.Thm {
-  thm_store.get("IstopologyEuclidean")
 }
 
 ///|
@@ -9370,20 +7954,14 @@ fn step_493() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("euclidean", () => euclidean()),
-        @readable.Thm("topology_tybij", () => topology_tybij()),
-        @readable.Thm("IstopologyEuclidean", () => istopologyeuclidean()),
-        @readable.Thm("TopologyPAIR", () => topologypair()),
-        @readable.Thm("PAIR_EQ", () => @pair.pair_eq()),
+        @readable.Thm("euclidean", () => thm_store.get("euclidean")),
+        @readable.Thm("topology_tybij", () => thm_store.get("topology_tybij")),
+        @readable.Thm("IstopologyEuclidean", () => thm_store.get("IstopologyEuclidean")),
+        @readable.Thm("TopologyPAIR", () => thm_store.get("TopologyPAIR")),
+        @readable.Thm("PAIR_EQ", () => @pair.thm("PAIR_EQ")),
       ],
     ),
   ))
-}
-
-///|
-/// `OPEN_IN`
-pub fn open_in() -> @kernel.Thm {
-  thm_store.get("OPEN_IN")
 }
 
 ///|
@@ -9394,20 +7972,14 @@ fn step_496() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("euclidean", () => euclidean()),
-        @readable.Thm("IstopologyEuclidean", () => istopologyeuclidean()),
-        @readable.Thm("topology_tybij", () => topology_tybij()),
-        @readable.Thm("TopologyPAIR", () => topologypair()),
-        @readable.Thm("PAIR_EQ", () => @pair.pair_eq()),
+        @readable.Thm("euclidean", () => thm_store.get("euclidean")),
+        @readable.Thm("IstopologyEuclidean", () => thm_store.get("IstopologyEuclidean")),
+        @readable.Thm("topology_tybij", () => thm_store.get("topology_tybij")),
+        @readable.Thm("TopologyPAIR", () => thm_store.get("TopologyPAIR")),
+        @readable.Thm("PAIR_EQ", () => @pair.thm("PAIR_EQ")),
       ],
     ),
   ))
-}
-
-///|
-/// `TOPSPACE_EUCLIDEAN`
-pub fn topspace_euclidean() -> @kernel.Thm {
-  thm_store.get("TOPSPACE_EUCLIDEAN")
 }
 
 ///|
@@ -9418,19 +7990,13 @@ fn step_497() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("OPEN_IN", () => open_in()),
-        @readable.Thm("OPEN_IN_EXISTS_IN", () => open_in_exists_in()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("OPEN_IN", () => thm_store.get("OPEN_IN")),
+        @readable.Thm("OPEN_IN_EXISTS_IN", () => thm_store.get("OPEN_IN_EXISTS_IN")),
       ],
     ),
   ))
-}
-
-///|
-/// `OPEN_EXISTS_IN`
-pub fn open_exists_in() -> @kernel.Thm {
-  thm_store.get("OPEN_EXISTS_IN")
 }
 
 ///|
@@ -9446,7 +8012,7 @@ fn step_502() -> Unit raise {
           "",
           @readable.by(
             @readable.simplify,
-            [@readable.Thm("OPEN_EXISTS_IN", () => open_exists_in())],
+            [@readable.Thm("OPEN_EXISTS_IN", () => thm_store.get("OPEN_EXISTS_IN"))],
           ),
         ),
         @readable.by_thm(th => @tactics.mp_tac(th), @readable.Prev),
@@ -9457,12 +8023,6 @@ fn step_502() -> Unit raise {
 }
 
 ///|
-/// `OPEN_EXISTS`
-pub fn open_exists() -> @kernel.Thm {
-  thm_store.get("OPEN_EXISTS")
-}
-
-///|
 /// TOPSPACE_EUCLIDEAN_SUBTOPOLOGY
 fn step_504() -> Unit raise {
   thm_store.set("TOPSPACE_EUCLIDEAN_SUBTOPOLOGY", @readable.prove(
@@ -9470,18 +8030,12 @@ fn step_504() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("TopspaceSubtopology", () => topspacesubtopology()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("TopspaceSubtopology", () => thm_store.get("TopspaceSubtopology")),
       ],
     ),
   ))
-}
-
-///|
-/// `TOPSPACE_EUCLIDEAN_SUBTOPOLOGY`
-pub fn topspace_euclidean_subtopology() -> @kernel.Thm {
-  thm_store.get("TOPSPACE_EUCLIDEAN_SUBTOPOLOGY")
 }
 
 ///|
@@ -9492,18 +8046,12 @@ fn step_505() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("OpenInRefl", () => openinrefl()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("OpenInRefl", () => thm_store.get("OpenInRefl")),
       ],
     ),
   ))
-}
-
-///|
-/// `OPEN_IN_REFL`
-pub fn open_in_refl() -> @kernel.Thm {
-  thm_store.get("OPEN_IN_REFL")
 }
 
 ///|
@@ -9514,18 +8062,12 @@ fn step_506() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("ClosedInRefl", () => closedinrefl()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("ClosedInRefl", () => thm_store.get("ClosedInRefl")),
       ],
     ),
   ))
-}
-
-///|
-/// `CLOSED_IN_REFL`
-pub fn closed_in_refl() -> @kernel.Thm {
-  thm_store.get("CLOSED_IN_REFL")
 }
 
 ///|
@@ -9536,22 +8078,16 @@ fn step_508() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("closed", () => closed()),
-        @readable.Thm("closed_in", () => closed_in()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("OPEN_IN", () => open_in()),
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("EXTENSION", () => @sets.extension()),
-        @readable.Thm("IN", () => @sets.in_()),
+        @readable.Thm("closed", () => thm_store.get("closed")),
+        @readable.Thm("closed_in", () => thm_store.get("closed_in")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("OPEN_IN", () => thm_store.get("OPEN_IN")),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("EXTENSION", () => @sets.thm("EXTENSION")),
+        @readable.Thm("IN", () => @sets.thm("IN")),
       ],
     ),
   ))
-}
-
-///|
-/// `CLOSED_IN`
-pub fn closed_in_v1() -> @kernel.Thm {
-  thm_store.get("CLOSED_IN")
 }
 
 ///|
@@ -9562,17 +8098,11 @@ fn step_510() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("OPEN_IN", () => open_in()),
-        @readable.Thm("OPEN_IN_UNION", () => open_in_union()),
+        @readable.Thm("OPEN_IN", () => thm_store.get("OPEN_IN")),
+        @readable.Thm("OPEN_IN_UNION", () => thm_store.get("OPEN_IN_UNION")),
       ],
     ),
   ))
-}
-
-///|
-/// `OPEN_UNION`
-pub fn open_union() -> @kernel.Thm {
-  thm_store.get("OPEN_UNION")
 }
 
 ///|
@@ -9583,17 +8113,11 @@ fn step_511() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("OPEN_IN", () => open_in()),
-        @readable.Thm("OPEN_IN_SUBOPEN", () => open_in_subopen()),
+        @readable.Thm("OPEN_IN", () => thm_store.get("OPEN_IN")),
+        @readable.Thm("OPEN_IN_SUBOPEN", () => thm_store.get("OPEN_IN_SUBOPEN")),
       ],
     ),
   ))
-}
-
-///|
-/// `OPEN_SUBOPEN`
-pub fn open_subopen() -> @kernel.Thm {
-  thm_store.get("OPEN_SUBOPEN")
 }
 
 ///|
@@ -9604,17 +8128,11 @@ fn step_512() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("CLOSED_IN", () => closed_in_v1()),
-        @readable.Thm("CLOSED_IN_EMPTY", () => closed_in_empty()),
+        @readable.Thm("CLOSED_IN", () => thm_store.get("CLOSED_IN")),
+        @readable.Thm("CLOSED_IN_EMPTY", () => thm_store.get("CLOSED_IN_EMPTY")),
       ],
     ),
   ))
-}
-
-///|
-/// `CLOSED_EMPTY`
-pub fn closed_empty() -> @kernel.Thm {
-  thm_store.get("CLOSED_EMPTY")
 }
 
 ///|
@@ -9625,18 +8143,12 @@ fn step_514() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("CLOSED_IN", () => closed_in_v1()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("CLOSED_IN_TOPSPACE", () => closed_in_topspace()),
+        @readable.Thm("CLOSED_IN", () => thm_store.get("CLOSED_IN")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("CLOSED_IN_TOPSPACE", () => thm_store.get("CLOSED_IN_TOPSPACE")),
       ],
     ),
   ))
-}
-
-///|
-/// `CLOSED_UNIV`
-pub fn closed_univ() -> @kernel.Thm {
-  thm_store.get("CLOSED_UNIV")
 }
 
 ///|
@@ -9647,17 +8159,11 @@ fn step_515() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("CLOSED_IN", () => closed_in_v1()),
-        @readable.Thm("CLOSED_IN_UNION", () => closed_in_union()),
+        @readable.Thm("CLOSED_IN", () => thm_store.get("CLOSED_IN")),
+        @readable.Thm("CLOSED_IN_UNION", () => thm_store.get("CLOSED_IN_UNION")),
       ],
     ),
   ))
-}
-
-///|
-/// `CLOSED_UNION`
-pub fn closed_union() -> @kernel.Thm {
-  thm_store.get("CLOSED_UNION")
 }
 
 ///|
@@ -9668,17 +8174,11 @@ fn step_516() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("CLOSED_IN", () => closed_in_v1()),
-        @readable.Thm("CLOSED_IN_INTER", () => closed_in_inter()),
+        @readable.Thm("CLOSED_IN", () => thm_store.get("CLOSED_IN")),
+        @readable.Thm("CLOSED_IN_INTER", () => thm_store.get("CLOSED_IN_INTER")),
       ],
     ),
   ))
-}
-
-///|
-/// `CLOSED_INTER`
-pub fn closed_inter() -> @kernel.Thm {
-  thm_store.get("CLOSED_INTER")
 }
 
 ///|
@@ -9689,19 +8189,13 @@ fn step_517() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("CLOSED_IN", () => closed_in_v1()),
-        @readable.Thm("CLOSED_IN_INTERS", () => closed_in_inters()),
-        @readable.Thm("INTERS_0", () => @sets.inters_0()),
-        @readable.Thm("CLOSED_UNIV", () => closed_univ()),
+        @readable.Thm("CLOSED_IN", () => thm_store.get("CLOSED_IN")),
+        @readable.Thm("CLOSED_IN_INTERS", () => thm_store.get("CLOSED_IN_INTERS")),
+        @readable.Thm("INTERS_0", () => @sets.thm("INTERS_0")),
+        @readable.Thm("CLOSED_UNIV", () => thm_store.get("CLOSED_UNIV")),
       ],
     ),
   ))
-}
-
-///|
-/// `CLOSED_INTERS`
-pub fn closed_inters() -> @kernel.Thm {
-  thm_store.get("CLOSED_INTERS")
 }
 
 ///|
@@ -9722,9 +8216,9 @@ fn step_519() -> Unit raise {
                 @readable.by(
                   @readable.simplify,
                   [
-                    @readable.Thm("CLOSED_IN", () => closed_in_v1()),
+                    @readable.Thm("CLOSED_IN", () => thm_store.get("CLOSED_IN")),
                     @readable.Label("Pnonempty"),
-                    @readable.Thm("CLOSED_IN_FORALL_IN", () => closed_in_forall_in()),
+                    @readable.Thm("CLOSED_IN_FORALL_IN", () => thm_store.get("CLOSED_IN_FORALL_IN")),
                   ],
                 ),
               ],
@@ -9738,7 +8232,7 @@ fn step_519() -> Unit raise {
                 ),
                 @readable.by(
                   @readable.simplify,
-                  [@readable.Prev, @readable.Thm("CLOSED_UNIV", () => closed_univ())],
+                  [@readable.Prev, @readable.Thm("CLOSED_UNIV", () => thm_store.get("CLOSED_UNIV"))],
                 ),
               ],
             ),
@@ -9747,12 +8241,6 @@ fn step_519() -> Unit raise {
       ),
     ),
   ))
-}
-
-///|
-/// `CLOSED_FORALL_IN`
-pub fn closed_forall_in() -> @kernel.Thm {
-  thm_store.get("CLOSED_FORALL_IN")
 }
 
 ///|
@@ -9768,7 +8256,7 @@ fn step_521() -> Unit raise {
           "",
           @readable.by(
             @readable.simplify,
-            [@readable.Thm("CLOSED_FORALL_IN", () => closed_forall_in())],
+            [@readable.Thm("CLOSED_FORALL_IN", () => thm_store.get("CLOSED_FORALL_IN"))],
           ),
         ),
         @readable.by_thm(th => @tactics.mp_tac(th), @readable.Prev),
@@ -9779,12 +8267,6 @@ fn step_521() -> Unit raise {
 }
 
 ///|
-/// `CLOSED_FORALL`
-pub fn closed_forall() -> @kernel.Thm {
-  thm_store.get("CLOSED_FORALL")
-}
-
-///|
 /// OPEN_CLOSED
 fn step_523() -> Unit raise {
   thm_store.set("OPEN_CLOSED", @readable.prove(
@@ -9792,20 +8274,14 @@ fn step_523() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("OPEN_IN", () => open_in()),
-        @readable.Thm("CLOSED_IN", () => closed_in_v1()),
-        @readable.Thm("OPEN_IN_CLOSED_IN", () => open_in_closed_in()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("OPEN_IN", () => thm_store.get("OPEN_IN")),
+        @readable.Thm("CLOSED_IN", () => thm_store.get("CLOSED_IN")),
+        @readable.Thm("OPEN_IN_CLOSED_IN", () => thm_store.get("OPEN_IN_CLOSED_IN")),
       ],
     ),
   ))
-}
-
-///|
-/// `OPEN_CLOSED`
-pub fn open_closed() -> @kernel.Thm {
-  thm_store.get("OPEN_CLOSED")
 }
 
 ///|
@@ -9816,20 +8292,14 @@ fn step_524() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("OPEN_IN", () => open_in()),
-        @readable.Thm("CLOSED_IN", () => closed_in_v1()),
-        @readable.Thm("OPEN_IN_DIFF", () => open_in_diff()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("OPEN_IN", () => thm_store.get("OPEN_IN")),
+        @readable.Thm("CLOSED_IN", () => thm_store.get("CLOSED_IN")),
+        @readable.Thm("OPEN_IN_DIFF", () => thm_store.get("OPEN_IN_DIFF")),
       ],
     ),
   ))
-}
-
-///|
-/// `OPEN_DIFF`
-pub fn open_diff() -> @kernel.Thm {
-  thm_store.get("OPEN_DIFF")
 }
 
 ///|
@@ -9840,20 +8310,14 @@ fn step_525() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("OPEN_IN", () => open_in()),
-        @readable.Thm("CLOSED_IN", () => closed_in_v1()),
-        @readable.Thm("CLOSED_IN_DIFF", () => closed_in_diff()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("OPEN_IN", () => thm_store.get("OPEN_IN")),
+        @readable.Thm("CLOSED_IN", () => thm_store.get("CLOSED_IN")),
+        @readable.Thm("CLOSED_IN_DIFF", () => thm_store.get("CLOSED_IN_DIFF")),
       ],
     ),
   ))
-}
-
-///|
-/// `CLOSED_DIFF`
-pub fn closed_diff() -> @kernel.Thm {
-  thm_store.get("CLOSED_DIFF")
 }
 
 ///|
@@ -9864,19 +8328,13 @@ fn step_526() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("OPEN_IN", () => open_in()),
-        @readable.Thm("OPEN_IN_INTERS", () => open_in_inters()),
-        @readable.Thm("INTERS_0", () => @sets.inters_0()),
-        @readable.Thm("OPEN_UNIV", () => open_univ()),
+        @readable.Thm("OPEN_IN", () => thm_store.get("OPEN_IN")),
+        @readable.Thm("OPEN_IN_INTERS", () => thm_store.get("OPEN_IN_INTERS")),
+        @readable.Thm("INTERS_0", () => @sets.thm("INTERS_0")),
+        @readable.Thm("OPEN_UNIV", () => thm_store.get("OPEN_UNIV")),
       ],
     ),
   ))
-}
-
-///|
-/// `OPEN_INTERS`
-pub fn open_inters() -> @kernel.Thm {
-  thm_store.get("OPEN_INTERS")
 }
 
 ///|
@@ -9887,17 +8345,11 @@ fn step_528() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("CLOSED_IN", () => closed_in_v1()),
-        @readable.Thm("CLOSED_IN_UNIONS", () => closed_in_unions()),
+        @readable.Thm("CLOSED_IN", () => thm_store.get("CLOSED_IN")),
+        @readable.Thm("CLOSED_IN_UNIONS", () => thm_store.get("CLOSED_IN_UNIONS")),
       ],
     ),
   ))
-}
-
-///|
-/// `CLOSED_UNIONS`
-pub fn closed_unions() -> @kernel.Thm {
-  thm_store.get("CLOSED_UNIONS")
 }
 
 ///|
@@ -9907,21 +8359,9 @@ fn step_530() -> Unit raise {
 }
 
 ///|
-/// `ball`
-pub fn ball() -> @kernel.Thm {
-  thm_store.get("ball")
-}
-
-///|
 /// cball
 fn step_531() -> Unit raise {
   thm_store.set("cball", @pair.new_definition(@term_syntax.parse_term("(cball : ((Cart[Real, _], Real), Cart[Real, _]) -> Bool)(((x : Cart[Real, _]), (e : Real))) == {(y : Cart[Real, _]) | distance((x, y)) <= e}")))
-}
-
-///|
-/// `cball`
-pub fn cball() -> @kernel.Thm {
-  thm_store.get("cball")
 }
 
 ///|
@@ -9932,17 +8372,11 @@ fn step_532() -> Unit raise {
     @readable.by(
       @readable.rewrite,
       [
-        @readable.Thm("ball", () => ball()),
-        @readable.Thm("IN_ELIM_THM", () => @sets.in_elim_thm()),
+        @readable.Thm("ball", () => thm_store.get("ball")),
+        @readable.Thm("IN_ELIM_THM", () => @sets.thm("IN_ELIM_THM")),
       ],
     ),
   ))
-}
-
-///|
-/// `IN_BALL`
-pub fn in_ball() -> @kernel.Thm {
-  thm_store.get("IN_BALL")
 }
 
 ///|
@@ -9953,17 +8387,11 @@ fn step_534() -> Unit raise {
     @readable.by(
       @readable.rewrite,
       [
-        @readable.Thm("cball", () => cball()),
-        @readable.Thm("IN_ELIM_THM", () => @sets.in_elim_thm()),
+        @readable.Thm("cball", () => thm_store.get("cball")),
+        @readable.Thm("IN_ELIM_THM", () => @sets.thm("IN_ELIM_THM")),
       ],
     ),
   ))
-}
-
-///|
-/// `IN_CBALL`
-pub fn in_cball() -> @kernel.Thm {
-  thm_store.get("IN_CBALL")
 }
 
 ///|
@@ -9976,21 +8404,15 @@ fn step_536() -> Unit raise {
         @readable.by(
           @readable.rewrite,
           [
-            @readable.Thm("IN_BALL", () => in_ball()),
-            @readable.Thm("IN_CBALL", () => in_cball()),
-            @readable.Thm("SUBSET", () => @sets.subset()),
+            @readable.Thm("IN_BALL", () => thm_store.get("IN_BALL")),
+            @readable.Thm("IN_CBALL", () => thm_store.get("IN_CBALL")),
+            @readable.Thm("SUBSET", () => @sets.thm("SUBSET")),
           ],
         ),
         @readable.by(@readable.real_arithmetic, []),
       ],
     ),
   ))
-}
-
-///|
-/// `BALL_SUBSET_CBALL`
-pub fn ball_subset_cball() -> @kernel.Thm {
-  thm_store.get("BALL_SUBSET_CBALL")
 }
 
 ///|
@@ -10003,31 +8425,25 @@ fn step_540() -> Unit raise {
         @readable.by(
           @readable.rewrite,
           [
-            @readable.Thm("open_def", () => open_def()),
-            @readable.Thm("ball", () => ball()),
-            @readable.Thm("IN_ELIM_THM", () => @sets.in_elim_thm()),
+            @readable.Thm("open_def", () => thm_store.get("open_def")),
+            @readable.Thm("ball", () => thm_store.get("ball")),
+            @readable.Thm("IN_ELIM_THM", () => @sets.thm("IN_ELIM_THM")),
           ],
         ),
         @readable.by(
           @readable.fol,
           [
-            @readable.Thm("DIST_SYM", () => @vectors.dist_sym()),
-            @readable.Thm("REAL_SUB_LT", () => @realarith.real_sub_lt()),
-            @readable.Thm("REAL_LT_SUB_LADD", () => @real.real_lt_sub_ladd()),
-            @readable.Thm("REAL_ADD_SYM", () => @realax.real_add_sym()),
-            @readable.Thm("REAL_LET_TRANS", () => @realarith.real_let_trans()),
-            @readable.Thm("DIST_TRIANGLE", () => @vectors.dist_triangle()),
+            @readable.Thm("DIST_SYM", () => @vectors.thm("DIST_SYM")),
+            @readable.Thm("REAL_SUB_LT", () => @realarith.thm("REAL_SUB_LT")),
+            @readable.Thm("REAL_LT_SUB_LADD", () => @real.thm("REAL_LT_SUB_LADD")),
+            @readable.Thm("REAL_ADD_SYM", () => @realax.thm("REAL_ADD_SYM")),
+            @readable.Thm("REAL_LET_TRANS", () => @realarith.thm("REAL_LET_TRANS")),
+            @readable.Thm("DIST_TRIANGLE", () => @vectors.thm("DIST_TRIANGLE")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `OPEN_BALL`
-pub fn open_ball() -> @kernel.Thm {
-  thm_store.get("OPEN_BALL")
 }
 
 ///|
@@ -10038,17 +8454,11 @@ fn step_547() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("IN_BALL", () => in_ball()),
-        @readable.Thm("DIST_REFL", () => @vectors.dist_refl()),
+        @readable.Thm("IN_BALL", () => thm_store.get("IN_BALL")),
+        @readable.Thm("DIST_REFL", () => @vectors.thm("DIST_REFL")),
       ],
     ),
   ))
-}
-
-///|
-/// `CENTRE_IN_BALL`
-pub fn centre_in_ball() -> @kernel.Thm {
-  thm_store.get("CENTRE_IN_BALL")
 }
 
 ///|
@@ -10059,19 +8469,13 @@ fn step_549() -> Unit raise {
     @readable.by(
       @readable.rewrite,
       [
-        @readable.Thm("open_def", () => open_def()),
-        @readable.Thm("SUBSET", () => @sets.subset()),
-        @readable.Thm("IN_BALL", () => in_ball()),
-        @readable.Thm("DIST_SYM", () => @vectors.dist_sym()),
+        @readable.Thm("open_def", () => thm_store.get("open_def")),
+        @readable.Thm("SUBSET", () => @sets.thm("SUBSET")),
+        @readable.Thm("IN_BALL", () => thm_store.get("IN_BALL")),
+        @readable.Thm("DIST_SYM", () => @vectors.thm("DIST_SYM")),
       ],
     ),
   ))
-}
-
-///|
-/// `OPEN_CONTAINS_BALL`
-pub fn open_contains_ball() -> @kernel.Thm {
-  thm_store.get("OPEN_CONTAINS_BALL")
 }
 
 ///|
@@ -10091,21 +8495,15 @@ fn step_550() -> Unit raise {
           @readable.fol,
           [
             @readable.Prev,
-            @readable.Thm("SUBSET", () => @sets.subset()),
-            @readable.Thm("IN_CBALL", () => in_cball()),
-            @readable.Thm("IN_BALL", () => in_ball()),
-            @readable.Thm("REAL_LET_TRANS", () => @realarith.real_let_trans()),
+            @readable.Thm("SUBSET", () => @sets.thm("SUBSET")),
+            @readable.Thm("IN_CBALL", () => thm_store.get("IN_CBALL")),
+            @readable.Thm("IN_BALL", () => thm_store.get("IN_BALL")),
+            @readable.Thm("REAL_LET_TRANS", () => @realarith.thm("REAL_LET_TRANS")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `HALF_CBALL_IN_BALL`
-pub fn half_cball_in_ball() -> @kernel.Thm {
-  thm_store.get("HALF_CBALL_IN_BALL")
 }
 
 ///|
@@ -10116,20 +8514,14 @@ fn step_551() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("BALL_SUBSET_CBALL", () => ball_subset_cball()),
-        @readable.Thm("HALF_CBALL_IN_BALL", () => half_cball_in_ball()),
-        @readable.Thm("INTER_TENSOR", () => inter_tensor()),
-        @readable.Thm("SUBSET_REFL", () => @sets.subset_refl()),
-        @readable.Thm("SUBSET_TRANS", () => @sets.subset_trans()),
+        @readable.Thm("BALL_SUBSET_CBALL", () => thm_store.get("BALL_SUBSET_CBALL")),
+        @readable.Thm("HALF_CBALL_IN_BALL", () => thm_store.get("HALF_CBALL_IN_BALL")),
+        @readable.Thm("INTER_TENSOR", () => thm_store.get("INTER_TENSOR")),
+        @readable.Thm("SUBSET_REFL", () => @sets.thm("SUBSET_REFL")),
+        @readable.Thm("SUBSET_TRANS", () => @sets.thm("SUBSET_TRANS")),
       ],
     ),
   ))
-}
-
-///|
-/// `OPEN_IN_CONTAINS_CBALL_LEMMA`
-pub fn open_in_contains_cball_lemma() -> @kernel.Thm {
-  thm_store.get("OPEN_IN_CONTAINS_CBALL_LEMMA")
 }
 
 ///|
@@ -10140,20 +8532,14 @@ fn step_554() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("OPEN_IN", () => open_in()),
-        @readable.Thm("OpenInSubtopology", () => openinsubtopology()),
-        @readable.Thm("INTER_COMM", () => @sets.inter_comm()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("OPEN_IN", () => thm_store.get("OPEN_IN")),
+        @readable.Thm("OpenInSubtopology", () => thm_store.get("OpenInSubtopology")),
+        @readable.Thm("INTER_COMM", () => @sets.thm("INTER_COMM")),
       ],
     ),
   ))
-}
-
-///|
-/// `OPEN_IN_OPEN`
-pub fn open_in_open() -> @kernel.Thm {
-  thm_store.get("OPEN_IN_OPEN")
 }
 
 ///|
@@ -10164,19 +8550,13 @@ fn step_555() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("OPEN_IN", () => open_in()),
-        @readable.Thm("OpenInSubtopologyInterOpen", () => openinsubtopologyinteropen()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("OPEN_IN", () => thm_store.get("OPEN_IN")),
+        @readable.Thm("OpenInSubtopologyInterOpen", () => thm_store.get("OpenInSubtopologyInterOpen")),
       ],
     ),
   ))
-}
-
-///|
-/// `OPEN_IN_INTER_OPEN`
-pub fn open_in_inter_open() -> @kernel.Thm {
-  thm_store.get("OPEN_IN_INTER_OPEN")
 }
 
 ///|
@@ -10187,19 +8567,13 @@ fn step_557() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("OPEN_IN", () => open_in()),
-        @readable.Thm("OpenInOpenInter", () => openinopeninter()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("OPEN_IN", () => thm_store.get("OPEN_IN")),
+        @readable.Thm("OpenInOpenInter", () => thm_store.get("OpenInOpenInter")),
       ],
     ),
   ))
-}
-
-///|
-/// `OPEN_IN_OPEN_INTER`
-pub fn open_in_open_inter() -> @kernel.Thm {
-  thm_store.get("OPEN_IN_OPEN_INTER")
 }
 
 ///|
@@ -10210,17 +8584,11 @@ fn step_558() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("OPEN_IN", () => open_in()),
-        @readable.Thm("OpenOpenInTrans", () => openopenintrans()),
+        @readable.Thm("OPEN_IN", () => thm_store.get("OPEN_IN")),
+        @readable.Thm("OpenOpenInTrans", () => thm_store.get("OpenOpenInTrans")),
       ],
     ),
   ))
-}
-
-///|
-/// `OPEN_OPEN_IN_TRANS`
-pub fn open_open_in_trans() -> @kernel.Thm {
-  thm_store.get("OPEN_OPEN_IN_TRANS")
 }
 
 ///|
@@ -10231,19 +8599,13 @@ fn step_559() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("OPEN_IN", () => open_in()),
-        @readable.Thm("OpenSubset", () => opensubset()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("OPEN_IN", () => thm_store.get("OPEN_IN")),
+        @readable.Thm("OpenSubset", () => thm_store.get("OpenSubset")),
       ],
     ),
   ))
-}
-
-///|
-/// `OPEN_SUBSET`
-pub fn open_subset() -> @kernel.Thm {
-  thm_store.get("OPEN_SUBSET")
 }
 
 ///|
@@ -10254,20 +8616,14 @@ fn step_561() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("CLOSED_IN", () => closed_in_v1()),
-        @readable.Thm("ClosedInSubtopology", () => closedinsubtopology()),
-        @readable.Thm("INTER_COMM", () => @sets.inter_comm()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("CLOSED_IN", () => thm_store.get("CLOSED_IN")),
+        @readable.Thm("ClosedInSubtopology", () => thm_store.get("ClosedInSubtopology")),
+        @readable.Thm("INTER_COMM", () => @sets.thm("INTER_COMM")),
       ],
     ),
   ))
-}
-
-///|
-/// `CLOSED_IN_CLOSED`
-pub fn closed_in_closed() -> @kernel.Thm {
-  thm_store.get("CLOSED_IN_CLOSED")
 }
 
 ///|
@@ -10278,19 +8634,13 @@ fn step_562() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("CLOSED_IN", () => closed_in_v1()),
-        @readable.Thm("ClosedSubsetEq", () => closedsubseteq()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("CLOSED_IN", () => thm_store.get("CLOSED_IN")),
+        @readable.Thm("ClosedSubsetEq", () => thm_store.get("ClosedSubsetEq")),
       ],
     ),
   ))
-}
-
-///|
-/// `CLOSED_SUBSET_EQ`
-pub fn closed_subset_eq() -> @kernel.Thm {
-  thm_store.get("CLOSED_SUBSET_EQ")
 }
 
 ///|
@@ -10301,19 +8651,13 @@ fn step_564() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("CLOSED_IN", () => closed_in_v1()),
-        @readable.Thm("ClosedInInterClosed", () => closedininterclosed()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("CLOSED_IN", () => thm_store.get("CLOSED_IN")),
+        @readable.Thm("ClosedInInterClosed", () => thm_store.get("ClosedInInterClosed")),
       ],
     ),
   ))
-}
-
-///|
-/// `CLOSED_IN_INTER_CLOSED`
-pub fn closed_in_inter_closed() -> @kernel.Thm {
-  thm_store.get("CLOSED_IN_INTER_CLOSED")
 }
 
 ///|
@@ -10324,19 +8668,13 @@ fn step_566() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("CLOSED_IN", () => closed_in_v1()),
-        @readable.Thm("ClosedInClosedInter", () => closedinclosedinter()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("CLOSED_IN", () => thm_store.get("CLOSED_IN")),
+        @readable.Thm("ClosedInClosedInter", () => thm_store.get("ClosedInClosedInter")),
       ],
     ),
   ))
-}
-
-///|
-/// `CLOSED_IN_CLOSED_INTER`
-pub fn closed_in_closed_inter() -> @kernel.Thm {
-  thm_store.get("CLOSED_IN_CLOSED_INTER")
 }
 
 ///|
@@ -10347,19 +8685,13 @@ fn step_568() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("CLOSED_IN", () => closed_in_v1()),
-        @readable.Thm("ClosedSubset", () => closedsubset()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("CLOSED_IN", () => thm_store.get("CLOSED_IN")),
+        @readable.Thm("ClosedSubset", () => thm_store.get("ClosedSubset")),
       ],
     ),
   ))
-}
-
-///|
-/// `CLOSED_SUBSET`
-pub fn closed_subset() -> @kernel.Thm {
-  thm_store.get("CLOSED_SUBSET")
 }
 
 ///|
@@ -10370,19 +8702,13 @@ fn step_570() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("CLOSED_IN", () => closed_in_v1()),
-        @readable.Thm("OpenInSubsetTrans", () => openinsubsettrans()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("CLOSED_IN", () => thm_store.get("CLOSED_IN")),
+        @readable.Thm("OpenInSubsetTrans", () => thm_store.get("OpenInSubsetTrans")),
       ],
     ),
   ))
-}
-
-///|
-/// `OPEN_IN_SUBSET_TRANS`
-pub fn open_in_subset_trans() -> @kernel.Thm {
-  thm_store.get("OPEN_IN_SUBSET_TRANS")
 }
 
 ///|
@@ -10393,19 +8719,13 @@ fn step_572() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("CLOSED_IN", () => closed_in_v1()),
-        @readable.Thm("ClosedInSubsetTrans", () => closedinsubsettrans()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("CLOSED_IN", () => thm_store.get("CLOSED_IN")),
+        @readable.Thm("ClosedInSubsetTrans", () => thm_store.get("ClosedInSubsetTrans")),
       ],
     ),
   ))
-}
-
-///|
-/// `CLOSED_IN_SUBSET_TRANS`
-pub fn closed_in_subset_trans() -> @kernel.Thm {
-  thm_store.get("CLOSED_IN_SUBSET_TRANS")
 }
 
 ///|
@@ -10421,8 +8741,8 @@ fn step_574() -> Unit raise {
           @readable.by(
             @readable.fol,
             [
-              @readable.Thm("CENTRE_IN_BALL", () => centre_in_ball()),
-              @readable.Thm("OPEN_BALL", () => open_ball()),
+              @readable.Thm("CENTRE_IN_BALL", () => thm_store.get("CENTRE_IN_BALL")),
+              @readable.Thm("OPEN_BALL", () => thm_store.get("OPEN_BALL")),
             ],
           ),
         ),
@@ -10441,7 +8761,7 @@ fn step_574() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("OPEN_CONTAINS_BALL", () => open_contains_ball()),
+              @readable.Thm("OPEN_CONTAINS_BALL", () => thm_store.get("OPEN_CONTAINS_BALL")),
             ],
           ),
         ),
@@ -10450,23 +8770,17 @@ fn step_574() -> Unit raise {
           [
             @readable.Label("aExists"),
             @readable.Prev,
-            @readable.Thm("INTER_SUBSET", () => @sets.inter_subset()),
+            @readable.Thm("INTER_SUBSET", () => @sets.thm("INTER_SUBSET")),
             @readable.Rule(
               @equal.gsym,
-              @readable.Thm("SUBSET_INTER", () => @sets.subset_inter()),
+              @readable.Thm("SUBSET_INTER", () => @sets.thm("SUBSET_INTER")),
             ),
-            @readable.Thm("SUBSET_TRANS", () => @sets.subset_trans()),
+            @readable.Thm("SUBSET_TRANS", () => @sets.thm("SUBSET_TRANS")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `OPEN_IN_CONTAINS_BALL_LEMMA`
-pub fn open_in_contains_ball_lemma() -> @kernel.Thm {
-  thm_store.get("OPEN_IN_CONTAINS_BALL_LEMMA")
 }
 
 ///|
@@ -10477,26 +8791,20 @@ fn step_578() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("SubtopologyOpenInSubopen", () => subtopologyopeninsubopen()),
-        @readable.Rule(@equal.gsym, @readable.Thm("OPEN_IN", () => open_in())),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("SubtopologyOpenInSubopen", () => thm_store.get("SubtopologyOpenInSubopen")),
+        @readable.Rule(@equal.gsym, @readable.Thm("OPEN_IN", () => thm_store.get("OPEN_IN"))),
         @readable.Rule(
           @equal.gsym,
           @readable.Thm(
             "OPEN_IN_CONTAINS_BALL_LEMMA",
-            () => open_in_contains_ball_lemma(),
+            () => thm_store.get("OPEN_IN_CONTAINS_BALL_LEMMA"),
           ),
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `OPEN_IN_CONTAINS_BALL`
-pub fn open_in_contains_ball() -> @kernel.Thm {
-  thm_store.get("OPEN_IN_CONTAINS_BALL")
 }
 
 ///|
@@ -10507,20 +8815,14 @@ fn step_581() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("OPEN_IN_CONTAINS_BALL", () => open_in_contains_ball()),
+        @readable.Thm("OPEN_IN_CONTAINS_BALL", () => thm_store.get("OPEN_IN_CONTAINS_BALL")),
         @readable.Thm(
           "OPEN_IN_CONTAINS_CBALL_LEMMA",
-          () => open_in_contains_cball_lemma(),
+          () => thm_store.get("OPEN_IN_CONTAINS_CBALL_LEMMA"),
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `OPEN_IN_CONTAINS_CBALL`
-pub fn open_in_contains_cball() -> @kernel.Thm {
-  thm_store.get("OPEN_IN_CONTAINS_CBALL")
 }
 
 ///|
@@ -10531,21 +8833,15 @@ fn step_584() -> Unit raise {
     @readable.by(
       @readable.rewrite,
       [
-        @readable.Thm("OPEN_IN_CONTAINS_BALL", () => open_in_contains_ball()),
-        @readable.Thm("IN_INTER", () => @sets.in_inter()),
-        @readable.Thm("SUBSET", () => @sets.subset()),
-        @readable.Thm("IN_BALL", () => in_ball()),
-        @readable.Thm("CONJ_SYM", () => @theorems.conj_sym()),
-        @readable.Thm("DIST_SYM", () => @vectors.dist_sym()),
+        @readable.Thm("OPEN_IN_CONTAINS_BALL", () => thm_store.get("OPEN_IN_CONTAINS_BALL")),
+        @readable.Thm("IN_INTER", () => @sets.thm("IN_INTER")),
+        @readable.Thm("SUBSET", () => @sets.thm("SUBSET")),
+        @readable.Thm("IN_BALL", () => thm_store.get("IN_BALL")),
+        @readable.Thm("CONJ_SYM", () => @theorems.thm("CONJ_SYM")),
+        @readable.Thm("DIST_SYM", () => @vectors.thm("DIST_SYM")),
       ],
     ),
   ))
-}
-
-///|
-/// `open_in`
-pub fn open_in_v1() -> @kernel.Thm {
-  thm_store.get("open_in")
 }
 
 ///|
@@ -10562,8 +8858,8 @@ fn step_586() -> Unit raise {
           @readable.by(
             @readable.fol,
             [
-              @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-              @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
+              @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+              @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
             ],
           ),
         ),
@@ -10571,19 +8867,13 @@ fn step_586() -> Unit raise {
           @readable.fol,
           [
             @readable.Prev,
-            @readable.Thm("OPEN_IN", () => open_in()),
-            @readable.Thm("OpenInTrans", () => openintrans()),
+            @readable.Thm("OPEN_IN", () => thm_store.get("OPEN_IN")),
+            @readable.Thm("OpenInTrans", () => thm_store.get("OpenInTrans")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `OPEN_IN_TRANS`
-pub fn open_in_trans() -> @kernel.Thm {
-  thm_store.get("OPEN_IN_TRANS")
 }
 
 ///|
@@ -10594,18 +8884,12 @@ fn step_587() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("OpenInTransEq", () => openintranseq()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("OpenInTransEq", () => thm_store.get("OpenInTransEq")),
       ],
     ),
   ))
-}
-
-///|
-/// `OPEN_IN_TRANS_EQ`
-pub fn open_in_trans_eq() -> @kernel.Thm {
-  thm_store.get("OPEN_IN_TRANS_EQ")
 }
 
 ///|
@@ -10622,8 +8906,8 @@ fn step_589() -> Unit raise {
           @readable.by(
             @readable.fol,
             [
-              @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-              @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
+              @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+              @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
             ],
           ),
         ),
@@ -10632,19 +8916,13 @@ fn step_589() -> Unit raise {
           [
             @readable.Prev,
             @readable.Label("H1"),
-            @readable.Thm("OPEN_IN", () => open_in()),
-            @readable.Thm("OpenInOpenTrans", () => openinopentrans()),
+            @readable.Thm("OPEN_IN", () => thm_store.get("OPEN_IN")),
+            @readable.Thm("OpenInOpenTrans", () => thm_store.get("OpenInOpenTrans")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `OPEN_IN_OPEN_TRANS`
-pub fn open_in_open_trans() -> @kernel.Thm {
-  thm_store.get("OPEN_IN_OPEN_TRANS")
 }
 
 ///|
@@ -10661,8 +8939,8 @@ fn step_590() -> Unit raise {
           @readable.by(
             @readable.fol,
             [
-              @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-              @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
+              @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+              @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
             ],
           ),
         ),
@@ -10670,18 +8948,12 @@ fn step_590() -> Unit raise {
           @readable.fol,
           [
             @readable.Prev,
-            @readable.Thm("ClosedInSubtopologyTrans", () => closedinsubtopologytrans()),
+            @readable.Thm("ClosedInSubtopologyTrans", () => thm_store.get("ClosedInSubtopologyTrans")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `CLOSED_IN_TRANS`
-pub fn closed_in_trans() -> @kernel.Thm {
-  thm_store.get("CLOSED_IN_TRANS")
 }
 
 ///|
@@ -10692,18 +8964,12 @@ fn step_591() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("ClosedInSubtopologyTransEq", () => closedinsubtopologytranseq()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("ClosedInSubtopologyTransEq", () => thm_store.get("ClosedInSubtopologyTransEq")),
       ],
     ),
   ))
-}
-
-///|
-/// `CLOSED_IN_TRANS_EQ`
-pub fn closed_in_trans_eq() -> @kernel.Thm {
-  thm_store.get("CLOSED_IN_TRANS_EQ")
 }
 
 ///|
@@ -10720,8 +8986,8 @@ fn step_593() -> Unit raise {
           @readable.by(
             @readable.fol,
             [
-              @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-              @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
+              @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+              @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
             ],
           ),
         ),
@@ -10729,19 +8995,13 @@ fn step_593() -> Unit raise {
           @readable.fol,
           [
             @readable.Prev,
-            @readable.Thm("CLOSED_IN", () => closed_in_v1()),
-            @readable.Thm("ClosedInClosedTrans", () => closedinclosedtrans()),
+            @readable.Thm("CLOSED_IN", () => thm_store.get("CLOSED_IN")),
+            @readable.Thm("ClosedInClosedTrans", () => thm_store.get("ClosedInClosedTrans")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `CLOSED_IN_CLOSED_TRANS`
-pub fn closed_in_closed_trans() -> @kernel.Thm {
-  thm_store.get("CLOSED_IN_CLOSED_TRANS")
 }
 
 ///|
@@ -10752,21 +9012,15 @@ fn step_594() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
         @readable.Thm(
           "OpenInSubtopologyInterSubset",
-          () => openinsubtopologyintersubset(),
+          () => thm_store.get("OpenInSubtopologyInterSubset"),
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `OPEN_IN_SUBTOPOLOGY_INTER_SUBSET`
-pub fn open_in_subtopology_inter_subset() -> @kernel.Thm {
-  thm_store.get("OPEN_IN_SUBTOPOLOGY_INTER_SUBSET")
 }
 
 ///|
@@ -10777,19 +9031,13 @@ fn step_596() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("OPEN_IN", () => open_in()),
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("OpenInOpenEq", () => openinopeneq()),
+        @readable.Thm("OPEN_IN", () => thm_store.get("OPEN_IN")),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("OpenInOpenEq", () => thm_store.get("OpenInOpenEq")),
       ],
     ),
   ))
-}
-
-///|
-/// `OPEN_IN_OPEN_EQ`
-pub fn open_in_open_eq() -> @kernel.Thm {
-  thm_store.get("OPEN_IN_OPEN_EQ")
 }
 
 ///|
@@ -10800,19 +9048,13 @@ fn step_598() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("CLOSED_IN", () => closed_in_v1()),
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("ClosedInClosedEq", () => closedinclosedeq()),
+        @readable.Thm("CLOSED_IN", () => thm_store.get("CLOSED_IN")),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("ClosedInClosedEq", () => thm_store.get("ClosedInClosedEq")),
       ],
     ),
   ))
-}
-
-///|
-/// `CLOSED_IN_CLOSED_EQ`
-pub fn closed_in_closed_eq() -> @kernel.Thm {
-  thm_store.get("CLOSED_IN_CLOSED_EQ")
 }
 
 ///|
@@ -10825,10 +9067,10 @@ fn step_600() -> Unit raise {
         @readable.by(
           @readable.rewrite,
           [
-            @readable.Thm("open_in", () => open_in_v1()),
-            @readable.Thm("FORALL_IN_IMAGE", () => @sets.forall_in_image()),
-            @readable.Thm("IMP_CONJ", () => @theorems.imp_conj()),
-            @readable.Thm("SUBSET", () => @sets.subset()),
+            @readable.Thm("open_in", () => thm_store.get("open_in")),
+            @readable.Thm("FORALL_IN_IMAGE", () => @sets.thm("FORALL_IN_IMAGE")),
+            @readable.Thm("IMP_CONJ", () => @theorems.thm("IMP_CONJ")),
+            @readable.Thm("SUBSET", () => @sets.thm("SUBSET")),
           ],
         ),
         @readable.intro_tac("forall f s t, H1, H2"),
@@ -10845,7 +9087,7 @@ fn step_600() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("LINEAR_SUB", () => @vectors.linear_sub()),
+              @readable.Thm("LINEAR_SUB", () => @vectors.thm("LINEAR_SUB")),
             ],
           ),
         ),
@@ -10857,7 +9099,7 @@ fn step_600() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("LINEAR_BOUNDED_POS", () => @vectors.linear_bounded_pos()),
+              @readable.Thm("LINEAR_BOUNDED_POS", () => @vectors.thm("LINEAR_BOUNDED_POS")),
             ],
           ),
         ),
@@ -10872,7 +9114,7 @@ fn step_600() -> Unit raise {
               @readable.Label("H2"),
               @readable.Thm(
                 "LINEAR_INJECTIVE_BOUNDED_BELOW_POS",
-                () => @vectors.linear_injective_bounded_below_pos(),
+                () => @vectors.thm("LINEAR_INJECTIVE_BOUNDED_BELOW_POS"),
               ),
             ],
           ),
@@ -10896,7 +9138,7 @@ fn step_600() -> Unit raise {
               @readable.by(
                 @readable.simplify,
                 [
-                  @readable.Thm("REAL_LT_DIV", () => @real.real_lt_div()),
+                  @readable.Thm("REAL_LT_DIV", () => @real.thm("REAL_LT_DIV")),
                   @readable.Label("eExists"),
                   @readable.Label("B1exists"),
                 ],
@@ -10916,8 +9158,8 @@ fn step_600() -> Unit raise {
                   @readable.Label("eExists"),
                   @readable.Label("x't"),
                   @readable.Label("normB1"),
-                  @readable.Thm("dist", () => @vectors.dist()),
-                  @readable.Thm("REAL_LT_RDIV_EQ", () => @real.real_lt_rdiv_eq()),
+                  @readable.Thm("dist", () => @vectors.thm("dist")),
+                  @readable.Thm("REAL_LT_RDIV_EQ", () => @real.thm("REAL_LT_RDIV_EQ")),
                 ],
               ),
             ],
@@ -10934,7 +9176,7 @@ fn step_600() -> Unit raise {
         @readable.by(
           @readable.simplify,
           [
-            @readable.Thm("REAL_LT_MUL", () => @real.real_lt_mul()),
+            @readable.Thm("REAL_LT_MUL", () => @real.thm("REAL_LT_MUL")),
             @readable.Label("eExists"),
             @readable.Label("B2exists"),
           ],
@@ -10954,9 +9196,9 @@ fn step_600() -> Unit raise {
             @readable.Label("eExists"),
             @readable.Label("x't"),
             @readable.Label("normB2"),
-            @readable.Thm("dist", () => @vectors.dist()),
-            @readable.Thm("REAL_LE_RDIV_EQ", () => @real.real_le_rdiv_eq()),
-            @readable.Thm("REAL_LT_LDIV_EQ", () => @real.real_lt_ldiv_eq()),
+            @readable.Thm("dist", () => @vectors.thm("dist")),
+            @readable.Thm("REAL_LE_RDIV_EQ", () => @real.thm("REAL_LE_RDIV_EQ")),
+            @readable.Thm("REAL_LT_LDIV_EQ", () => @real.thm("REAL_LT_LDIV_EQ")),
           ],
         ),
       ],
@@ -10965,15 +9207,9 @@ fn step_600() -> Unit raise {
 }
 
 ///|
-/// `OPEN_IN_INJECTIVE_LINEAR_IMAGE`
-pub fn open_in_injective_linear_image() -> @kernel.Thm {
-  thm_store.get("OPEN_IN_INJECTIVE_LINEAR_IMAGE")
-}
-
-///|
 /// RichterHilbertAxiomGeometry/Topology.ml:2740
 fn step_611() -> Unit raise {
-  @vectors.add_linear_invariants(@list.List([open_in_injective_linear_image()]))
+  @vectors.add_linear_invariants(@list.List([thm_store.get("OPEN_IN_INJECTIVE_LINEAR_IMAGE")]))
 }
 
 ///|
@@ -10986,10 +9222,10 @@ fn step_612() -> Unit raise {
         @readable.by(
           @readable.rewrite,
           [
-            @readable.Thm("closed_in", () => closed_in()),
+            @readable.Thm("closed_in", () => thm_store.get("closed_in")),
             @readable.Thm(
               "TOPSPACE_EUCLIDEAN_SUBTOPOLOGY",
-              () => topspace_euclidean_subtopology(),
+              () => thm_store.get("TOPSPACE_EUCLIDEAN_SUBTOPOLOGY"),
             ),
           ],
         ),
@@ -11000,15 +9236,9 @@ fn step_612() -> Unit raise {
 }
 
 ///|
-/// `CLOSED_IN_INJECTIVE_LINEAR_IMAGE`
-pub fn closed_in_injective_linear_image() -> @kernel.Thm {
-  thm_store.get("CLOSED_IN_INJECTIVE_LINEAR_IMAGE")
-}
-
-///|
 /// RichterHilbertAxiomGeometry/Topology.ml:2753
 fn step_615() -> Unit raise {
-  @vectors.add_linear_invariants(@list.List([closed_in_injective_linear_image()]))
+  @vectors.add_linear_invariants(@list.List([thm_store.get("CLOSED_IN_INJECTIVE_LINEAR_IMAGE")]))
 }
 
 ///|
@@ -11019,18 +9249,12 @@ fn step_616() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("OpenInSubtopology", () => openinsubtopology()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("OpenInSubtopology", () => thm_store.get("OpenInSubtopology")),
       ],
     ),
   ))
-}
-
-///|
-/// `OPEN_IN_SUBTOPOLOGY`
-pub fn open_in_subtopology() -> @kernel.Thm {
-  thm_store.get("OPEN_IN_SUBTOPOLOGY")
 }
 
 ///|
@@ -11047,8 +9271,8 @@ fn step_617() -> Unit raise {
           @readable.by(
             @readable.fol,
             [
-              @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-              @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
+              @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+              @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
             ],
           ),
         ),
@@ -11056,23 +9280,17 @@ fn step_617() -> Unit raise {
           @readable.fol,
           [
             @readable.Prev,
-            @readable.Thm("TopspaceSubtopology", () => topspacesubtopology()),
-            @readable.Thm("INTER_COMM", () => @sets.inter_comm()),
+            @readable.Thm("TopspaceSubtopology", () => thm_store.get("TopspaceSubtopology")),
+            @readable.Thm("INTER_COMM", () => @sets.thm("INTER_COMM")),
             @readable.Thm(
               "SUBSET_INTER_ABSORPTION",
-              () => @sets.subset_inter_absorption(),
+              () => @sets.thm("SUBSET_INTER_ABSORPTION"),
             ),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `TOPSPACE_SUBTOPOLOGY`
-pub fn topspace_subtopology() -> @kernel.Thm {
-  thm_store.get("TOPSPACE_SUBTOPOLOGY")
 }
 
 ///|
@@ -11083,19 +9301,13 @@ fn step_618() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("closed_in", () => closed_in()),
-        @readable.Thm("ClosedInSubtopology", () => closedinsubtopology()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("closed_in", () => thm_store.get("closed_in")),
+        @readable.Thm("ClosedInSubtopology", () => thm_store.get("ClosedInSubtopology")),
       ],
     ),
   ))
-}
-
-///|
-/// `CLOSED_IN_SUBTOPOLOGY`
-pub fn closed_in_subtopology() -> @kernel.Thm {
-  thm_store.get("CLOSED_IN_SUBTOPOLOGY")
 }
 
 ///|
@@ -11106,18 +9318,12 @@ fn step_619() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("OPEN_IN_REFL", () => open_in_refl()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("OPEN_IN_REFL", () => thm_store.get("OPEN_IN_REFL")),
       ],
     ),
   ))
-}
-
-///|
-/// `OPEN_IN_SUBTOPOLOGY_REFL`
-pub fn open_in_subtopology_refl() -> @kernel.Thm {
-  thm_store.get("OPEN_IN_SUBTOPOLOGY_REFL")
 }
 
 ///|
@@ -11128,18 +9334,12 @@ fn step_621() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("CLOSED_IN_REFL", () => closed_in_refl()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("CLOSED_IN_REFL", () => thm_store.get("CLOSED_IN_REFL")),
       ],
     ),
   ))
-}
-
-///|
-/// `CLOSED_IN_SUBTOPOLOGY_REFL`
-pub fn closed_in_subtopology_refl() -> @kernel.Thm {
-  thm_store.get("CLOSED_IN_SUBTOPOLOGY_REFL")
 }
 
 ///|
@@ -11154,7 +9354,7 @@ fn step_623() -> Unit raise {
           [
             @readable.Rule(
               @equal.gsym,
-              @readable.Thm("Topology_Eq", () => topology_eq()),
+              @readable.Thm("Topology_Eq", () => thm_store.get("Topology_Eq")),
             ),
           ],
         ),
@@ -11163,10 +9363,10 @@ fn step_623() -> Unit raise {
           @readable.by(
             @readable.fol,
             [
-              @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
+              @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
               @readable.Thm(
                 "TOPSPACE_EUCLIDEAN_SUBTOPOLOGY",
-                () => topspace_euclidean_subtopology(),
+                () => thm_store.get("TOPSPACE_EUCLIDEAN_SUBTOPOLOGY"),
               ),
             ],
           ),
@@ -11174,21 +9374,15 @@ fn step_623() -> Unit raise {
         @readable.by(
           @readable.rewrite,
           [
-            @readable.Rule(@equal.gsym, @readable.Thm("OPEN_IN", () => open_in())),
-            @readable.Thm("OPEN_IN_OPEN", () => open_in_open()),
-            @readable.Thm("INTER_UNIV", () => @sets.inter_univ()),
+            @readable.Rule(@equal.gsym, @readable.Thm("OPEN_IN", () => thm_store.get("OPEN_IN"))),
+            @readable.Thm("OPEN_IN_OPEN", () => thm_store.get("OPEN_IN_OPEN")),
+            @readable.Thm("INTER_UNIV", () => @sets.thm("INTER_UNIV")),
           ],
         ),
         @readable.by(@readable.fol, []),
       ],
     ),
   ))
-}
-
-///|
-/// `SUBTOPOLOGY_UNIV`
-pub fn subtopology_univ() -> @kernel.Thm {
-  thm_store.get("SUBTOPOLOGY_UNIV")
 }
 
 ///|
@@ -11199,18 +9393,12 @@ fn step_625() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("UNIV_SUBSET", () => @sets.univ_subset()),
-        @readable.Thm("SUBTOPOLOGY_UNIV", () => subtopology_univ()),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("UNIV_SUBSET", () => @sets.thm("UNIV_SUBSET")),
+        @readable.Thm("SUBTOPOLOGY_UNIV", () => thm_store.get("SUBTOPOLOGY_UNIV")),
       ],
     ),
   ))
-}
-
-///|
-/// `SUBTOPOLOGY_SUPERSET`
-pub fn subtopology_superset() -> @kernel.Thm {
-  thm_store.get("SUBTOPOLOGY_SUPERSET")
 }
 
 ///|
@@ -11221,18 +9409,12 @@ fn step_628() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("OpenInImpSubset", () => openinimpsubset()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("OpenInImpSubset", () => thm_store.get("OpenInImpSubset")),
       ],
     ),
   ))
-}
-
-///|
-/// `OPEN_IN_IMP_SUBSET`
-pub fn open_in_imp_subset() -> @kernel.Thm {
-  thm_store.get("OPEN_IN_IMP_SUBSET")
 }
 
 ///|
@@ -11243,18 +9425,12 @@ fn step_629() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("ClosedInImpSubset", () => closedinimpsubset()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("ClosedInImpSubset", () => thm_store.get("ClosedInImpSubset")),
       ],
     ),
   ))
-}
-
-///|
-/// `CLOSED_IN_IMP_SUBSET`
-pub fn closed_in_imp_subset() -> @kernel.Thm {
-  thm_store.get("CLOSED_IN_IMP_SUBSET")
 }
 
 ///|
@@ -11265,18 +9441,12 @@ fn step_630() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("OpenInSubtopologyUnion", () => openinsubtopologyunion()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("OpenInSubtopologyUnion", () => thm_store.get("OpenInSubtopologyUnion")),
       ],
     ),
   ))
-}
-
-///|
-/// `OPEN_IN_SUBTOPOLOGY_UNION`
-pub fn open_in_subtopology_union() -> @kernel.Thm {
-  thm_store.get("OPEN_IN_SUBTOPOLOGY_UNION")
 }
 
 ///|
@@ -11287,30 +9457,18 @@ fn step_632() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("ClosedInSubtopologyUnion", () => closedinsubtopologyunion()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("ClosedInSubtopologyUnion", () => thm_store.get("ClosedInSubtopologyUnion")),
       ],
     ),
   ))
 }
 
 ///|
-/// `CLOSED_IN_SUBTOPOLOGY_UNION`
-pub fn closed_in_subtopology_union() -> @kernel.Thm {
-  thm_store.get("CLOSED_IN_SUBTOPOLOGY_UNION")
-}
-
-///|
 /// connected_DEF
 fn step_634() -> Unit raise {
   thm_store.set("connected_DEF", @readable.newdefinition("(connected : ((Cart[Real, _]) -> Bool) -> Bool)((s : (Cart[Real, _]) -> Bool)) == Connected(subtopology(euclidean, s))"))
-}
-
-///|
-/// `connected_DEF`
-pub fn connected_def_v1() -> @kernel.Thm {
-  thm_store.get("connected_DEF")
 }
 
 ///|
@@ -11321,20 +9479,14 @@ fn step_635() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("connected_DEF", () => connected_def_v1()),
-        @readable.Thm("OPEN_IN", () => open_in()),
-        @readable.Thm("ConnectedSubtopology", () => connectedsubtopology()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("connected_DEF", () => thm_store.get("connected_DEF")),
+        @readable.Thm("OPEN_IN", () => thm_store.get("OPEN_IN")),
+        @readable.Thm("ConnectedSubtopology", () => thm_store.get("ConnectedSubtopology")),
       ],
     ),
   ))
-}
-
-///|
-/// `connected`
-pub fn connected() -> @kernel.Thm {
-  thm_store.get("connected")
 }
 
 ///|
@@ -11345,22 +9497,16 @@ fn step_637() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("connected_DEF", () => connected_def_v1()),
-        @readable.Thm("CLOSED_IN", () => closed_in_v1()),
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("connected_DEF", () => connected_def_v1()),
-        @readable.Thm("CLOSED_IN", () => closed_in_v1()),
-        @readable.Thm("ConnectedClosedSubtopology", () => connectedclosedsubtopology()),
+        @readable.Thm("connected_DEF", () => thm_store.get("connected_DEF")),
+        @readable.Thm("CLOSED_IN", () => thm_store.get("CLOSED_IN")),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("connected_DEF", () => thm_store.get("connected_DEF")),
+        @readable.Thm("CLOSED_IN", () => thm_store.get("CLOSED_IN")),
+        @readable.Thm("ConnectedClosedSubtopology", () => thm_store.get("ConnectedClosedSubtopology")),
       ],
     ),
   ))
-}
-
-///|
-/// `CONNECTED_CLOSED`
-pub fn connected_closed() -> @kernel.Thm {
-  thm_store.get("CONNECTED_CLOSED")
 }
 
 ///|
@@ -11371,20 +9517,14 @@ fn step_638() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("connected_DEF", () => connected_def_v1()),
-        @readable.Thm("OPEN_IN", () => open_in()),
-        @readable.Thm("ConnectedOpenIn", () => connectedopenin()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("connected_DEF", () => thm_store.get("connected_DEF")),
+        @readable.Thm("OPEN_IN", () => thm_store.get("OPEN_IN")),
+        @readable.Thm("ConnectedOpenIn", () => thm_store.get("ConnectedOpenIn")),
       ],
     ),
   ))
-}
-
-///|
-/// `CONNECTED_OPEN_IN`
-pub fn connected_open_in() -> @kernel.Thm {
-  thm_store.get("CONNECTED_OPEN_IN")
 }
 
 ///|
@@ -11395,21 +9535,15 @@ fn step_639() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("connected_DEF", () => connected_def_v1()),
-        @readable.Thm("Connected_DEF", () => connected_def()),
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("TopspaceSubtopology", () => topspacesubtopology()),
-        @readable.Thm("EQ_SYM_EQ", () => @theorems.eq_sym_eq()),
+        @readable.Thm("connected_DEF", () => thm_store.get("connected_DEF")),
+        @readable.Thm("Connected_DEF", () => thm_store.get("Connected_DEF")),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("TopspaceSubtopology", () => thm_store.get("TopspaceSubtopology")),
+        @readable.Thm("EQ_SYM_EQ", () => @theorems.thm("EQ_SYM_EQ")),
       ],
     ),
   ))
-}
-
-///|
-/// `CONNECTED_OPEN_IN_EQ`
-pub fn connected_open_in_eq() -> @kernel.Thm {
-  thm_store.get("CONNECTED_OPEN_IN_EQ")
 }
 
 ///|
@@ -11420,20 +9554,14 @@ fn step_641() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("connected_DEF", () => connected_def_v1()),
-        @readable.Thm("CLOSED_IN", () => closed_in_v1()),
-        @readable.Thm("ConnectedClosedIn", () => connectedclosedin()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("connected_DEF", () => thm_store.get("connected_DEF")),
+        @readable.Thm("CLOSED_IN", () => thm_store.get("CLOSED_IN")),
+        @readable.Thm("ConnectedClosedIn", () => thm_store.get("ConnectedClosedIn")),
       ],
     ),
   ))
-}
-
-///|
-/// `CONNECTED_CLOSED_IN`
-pub fn connected_closed_in() -> @kernel.Thm {
-  thm_store.get("CONNECTED_CLOSED_IN")
 }
 
 ///|
@@ -11444,21 +9572,15 @@ fn step_643() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("connected_DEF", () => connected_def_v1()),
-        @readable.Thm("ConnectedClosed", () => connectedclosed()),
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("TopspaceSubtopology", () => topspacesubtopology()),
-        @readable.Thm("EQ_SYM_EQ", () => @theorems.eq_sym_eq()),
+        @readable.Thm("connected_DEF", () => thm_store.get("connected_DEF")),
+        @readable.Thm("ConnectedClosed", () => thm_store.get("ConnectedClosed")),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("TopspaceSubtopology", () => thm_store.get("TopspaceSubtopology")),
+        @readable.Thm("EQ_SYM_EQ", () => @theorems.thm("EQ_SYM_EQ")),
       ],
     ),
   ))
-}
-
-///|
-/// `CONNECTED_CLOSED_IN_EQ`
-pub fn connected_closed_in_eq() -> @kernel.Thm {
-  thm_store.get("CONNECTED_CLOSED_IN_EQ")
 }
 
 ///|
@@ -11469,20 +9591,14 @@ fn step_644() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("connected_DEF", () => connected_def_v1()),
-        @readable.Thm("ConnectedClopen", () => connectedclopen()),
-        @readable.Thm("TopspaceSubtopology", () => topspacesubtopology()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("connected_DEF", () => thm_store.get("connected_DEF")),
+        @readable.Thm("ConnectedClopen", () => thm_store.get("ConnectedClopen")),
+        @readable.Thm("TopspaceSubtopology", () => thm_store.get("TopspaceSubtopology")),
       ],
     ),
   ))
-}
-
-///|
-/// `CONNECTED_CLOPEN`
-pub fn connected_clopen() -> @kernel.Thm {
-  thm_store.get("CONNECTED_CLOPEN")
 }
 
 ///|
@@ -11493,19 +9609,13 @@ fn step_646() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("connected_DEF", () => connected_def_v1()),
-        @readable.Thm("CLOSED_IN", () => closed_in_v1()),
-        @readable.Thm("closed_in", () => closed_in()),
-        @readable.Thm("ConnectedClosedSet", () => connectedclosedset()),
+        @readable.Thm("connected_DEF", () => thm_store.get("connected_DEF")),
+        @readable.Thm("CLOSED_IN", () => thm_store.get("CLOSED_IN")),
+        @readable.Thm("closed_in", () => thm_store.get("closed_in")),
+        @readable.Thm("ConnectedClosedSet", () => thm_store.get("ConnectedClosedSet")),
       ],
     ),
   ))
-}
-
-///|
-/// `CONNECTED_CLOSED_SET`
-pub fn connected_closed_set() -> @kernel.Thm {
-  thm_store.get("CONNECTED_CLOSED_SET")
 }
 
 ///|
@@ -11516,18 +9626,12 @@ fn step_647() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("connected_DEF", () => connected_def_v1()),
-        @readable.Thm("OPEN_IN", () => open_in()),
-        @readable.Thm("ConnectedOpenSet", () => connectedopenset()),
+        @readable.Thm("connected_DEF", () => thm_store.get("connected_DEF")),
+        @readable.Thm("OPEN_IN", () => thm_store.get("OPEN_IN")),
+        @readable.Thm("ConnectedOpenSet", () => thm_store.get("ConnectedOpenSet")),
       ],
     ),
   ))
-}
-
-///|
-/// `CONNECTED_OPEN_SET`
-pub fn connected_open_set() -> @kernel.Thm {
-  thm_store.get("CONNECTED_OPEN_SET")
 }
 
 ///|
@@ -11538,17 +9642,11 @@ fn step_648() -> Unit raise {
     @readable.by(
       @readable.rewrite,
       [
-        @readable.Thm("connected_DEF", () => connected_def_v1()),
-        @readable.Thm("ConnectedEmpty", () => connectedempty()),
+        @readable.Thm("connected_DEF", () => thm_store.get("connected_DEF")),
+        @readable.Thm("ConnectedEmpty", () => thm_store.get("ConnectedEmpty")),
       ],
     ),
   ))
-}
-
-///|
-/// `CONNECTED_EMPTY`
-pub fn connected_empty() -> @kernel.Thm {
-  thm_store.get("CONNECTED_EMPTY")
 }
 
 ///|
@@ -11565,8 +9663,8 @@ fn step_650() -> Unit raise {
           @readable.by(
             @readable.fol,
             [
-              @readable.Thm("IN_UNIV", () => @sets.in_univ()),
-              @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
+              @readable.Thm("IN_UNIV", () => @sets.thm("IN_UNIV")),
+              @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
             ],
           ),
         ),
@@ -11574,19 +9672,13 @@ fn step_650() -> Unit raise {
           @readable.fol,
           [
             @readable.Prev,
-            @readable.Thm("ConnectedSing", () => connectedsing()),
-            @readable.Thm("connected_DEF", () => connected_def_v1()),
+            @readable.Thm("ConnectedSing", () => thm_store.get("ConnectedSing")),
+            @readable.Thm("connected_DEF", () => thm_store.get("connected_DEF")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `CONNECTED_SING`
-pub fn connected_sing() -> @kernel.Thm {
-  thm_store.get("CONNECTED_SING")
 }
 
 ///|
@@ -11603,8 +9695,8 @@ fn step_652() -> Unit raise {
           @readable.by(
             @readable.fol,
             [
-              @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-              @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
+              @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+              @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
             ],
           ),
         ),
@@ -11612,19 +9704,13 @@ fn step_652() -> Unit raise {
           @readable.fol,
           [
             @readable.Prev,
-            @readable.Thm("connected_DEF", () => connected_def_v1()),
-            @readable.Thm("ConnectedUnions", () => connectedunions()),
+            @readable.Thm("connected_DEF", () => thm_store.get("connected_DEF")),
+            @readable.Thm("ConnectedUnions", () => thm_store.get("ConnectedUnions")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `CONNECTED_UNIONS`
-pub fn connected_unions() -> @kernel.Thm {
-  thm_store.get("CONNECTED_UNIONS")
 }
 
 ///|
@@ -11641,8 +9727,8 @@ fn step_653() -> Unit raise {
           @readable.by(
             @readable.fol,
             [
-              @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-              @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
+              @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+              @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
             ],
           ),
         ),
@@ -11650,19 +9736,13 @@ fn step_653() -> Unit raise {
           @readable.fol,
           [
             @readable.Prev,
-            @readable.Thm("connected_DEF", () => connected_def_v1()),
-            @readable.Thm("ConnectedUnion", () => connectedunion()),
+            @readable.Thm("connected_DEF", () => thm_store.get("connected_DEF")),
+            @readable.Thm("ConnectedUnion", () => thm_store.get("ConnectedUnion")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `CONNECTED_UNION`
-pub fn connected_union() -> @kernel.Thm {
-  thm_store.get("CONNECTED_UNION")
 }
 
 ///|
@@ -11673,24 +9753,18 @@ fn step_654() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("connected_DEF", () => connected_def_v1()),
-        @readable.Thm("OPEN_IN", () => open_in()),
-        @readable.Thm("CLOSED_IN", () => closed_in_v1()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("connected_DEF", () => thm_store.get("connected_DEF")),
+        @readable.Thm("OPEN_IN", () => thm_store.get("OPEN_IN")),
+        @readable.Thm("CLOSED_IN", () => thm_store.get("CLOSED_IN")),
         @readable.Thm(
           "ConnectedDiffOpenFromClosed",
-          () => connecteddiffopenfromclosed(),
+          () => thm_store.get("ConnectedDiffOpenFromClosed"),
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `CONNECTED_DIFF_OPEN_FROM_CLOSED`
-pub fn connected_diff_open_from_closed() -> @kernel.Thm {
-  thm_store.get("CONNECTED_DIFF_OPEN_FROM_CLOSED")
 }
 
 ///|
@@ -11701,21 +9775,15 @@ fn step_656() -> Unit raise {
     @readable.by(
       @readable.rewrite,
       [
-        @readable.Thm("connected_DEF", () => connected_def_v1()),
-        @readable.Thm("OPEN_IN", () => open_in()),
+        @readable.Thm("connected_DEF", () => thm_store.get("connected_DEF")),
+        @readable.Thm("OPEN_IN", () => thm_store.get("OPEN_IN")),
         @readable.Thm(
           "ConnectedDisjointUnionsOpenUnique",
-          () => connecteddisjointunionsopenunique(),
+          () => thm_store.get("ConnectedDisjointUnionsOpenUnique"),
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `CONNECTED_DISJOINT_UNIONS_OPEN_UNIQUE`
-pub fn connected_disjoint_unions_open_unique() -> @kernel.Thm {
-  thm_store.get("CONNECTED_DISJOINT_UNIONS_OPEN_UNIQUE")
 }
 
 ///|
@@ -11732,8 +9800,8 @@ fn step_658() -> Unit raise {
           @readable.by(
             @readable.fol,
             [
-              @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-              @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
+              @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+              @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
             ],
           ),
         ),
@@ -11741,23 +9809,17 @@ fn step_658() -> Unit raise {
           @readable.fol,
           [
             @readable.Prev,
-            @readable.Thm("connected_DEF", () => connected_def_v1()),
-            @readable.Thm("CLOSED_IN", () => closed_in_v1()),
+            @readable.Thm("connected_DEF", () => thm_store.get("connected_DEF")),
+            @readable.Thm("CLOSED_IN", () => thm_store.get("CLOSED_IN")),
             @readable.Thm(
               "ConnectedFromClosedUnionAndInter",
-              () => connectedfromclosedunionandinter(),
+              () => thm_store.get("ConnectedFromClosedUnionAndInter"),
             ),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `CONNECTED_FROM_CLOSED_UNION_AND_INTER`
-pub fn connected_from_closed_union_and_inter() -> @kernel.Thm {
-  thm_store.get("CONNECTED_FROM_CLOSED_UNION_AND_INTER")
 }
 
 ///|
@@ -11774,8 +9836,8 @@ fn step_660() -> Unit raise {
           @readable.by(
             @readable.fol,
             [
-              @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-              @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
+              @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+              @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
             ],
           ),
         ),
@@ -11783,23 +9845,17 @@ fn step_660() -> Unit raise {
           @readable.fol,
           [
             @readable.Prev,
-            @readable.Thm("connected_DEF", () => connected_def_v1()),
-            @readable.Thm("OPEN_IN", () => open_in()),
+            @readable.Thm("connected_DEF", () => thm_store.get("connected_DEF")),
+            @readable.Thm("OPEN_IN", () => thm_store.get("OPEN_IN")),
             @readable.Thm(
               "ConnectedFromOpenUnionAndInter",
-              () => connectedfromopenunionandinter(),
+              () => thm_store.get("ConnectedFromOpenUnionAndInter"),
             ),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `CONNECTED_FROM_OPEN_UNION_AND_INTER`
-pub fn connected_from_open_union_and_inter() -> @kernel.Thm {
-  thm_store.get("CONNECTED_FROM_OPEN_UNION_AND_INTER")
 }
 
 ///|
@@ -11816,8 +9872,8 @@ fn step_662() -> Unit raise {
           @readable.by(
             @readable.fol,
             [
-              @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-              @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
+              @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+              @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
             ],
           ),
         ),
@@ -11825,19 +9881,13 @@ fn step_662() -> Unit raise {
         @readable.by(
           @readable.rewrite,
           [
-            @readable.Thm("connected_DEF", () => connected_def_v1()),
-            @readable.Thm("ConnectedInduction", () => connectedinduction()),
+            @readable.Thm("connected_DEF", () => thm_store.get("connected_DEF")),
+            @readable.Thm("ConnectedInduction", () => thm_store.get("ConnectedInduction")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `CONNECTED_INDUCTION`
-pub fn connected_induction() -> @kernel.Thm {
-  thm_store.get("CONNECTED_INDUCTION")
 }
 
 ///|
@@ -11854,8 +9904,8 @@ fn step_663() -> Unit raise {
           @readable.by(
             @readable.fol,
             [
-              @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-              @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
+              @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+              @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
             ],
           ),
         ),
@@ -11863,22 +9913,16 @@ fn step_663() -> Unit raise {
         @readable.by(
           @readable.rewrite,
           [
-            @readable.Thm("connected_DEF", () => connected_def_v1()),
+            @readable.Thm("connected_DEF", () => thm_store.get("connected_DEF")),
             @readable.Thm(
               "ConnectedEquivalenceRelationGen",
-              () => connectedequivalencerelationgen(),
+              () => thm_store.get("ConnectedEquivalenceRelationGen"),
             ),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `CONNECTED_EQUIVALENCE_RELATION_GEN_LEMMA`
-pub fn connected_equivalence_relation_gen_lemma() -> @kernel.Thm {
-  thm_store.get("CONNECTED_EQUIVALENCE_RELATION_GEN_LEMMA")
 }
 
 ///|
@@ -11896,7 +9940,7 @@ fn step_665() -> Unit raise {
             ["P", "R", "s"],
             @readable.Thm(
               "CONNECTED_EQUIVALENCE_RELATION_GEN_LEMMA",
-              () => connected_equivalence_relation_gen_lemma(),
+              () => thm_store.get("CONNECTED_EQUIVALENCE_RELATION_GEN_LEMMA"),
             ),
           ),
         ),
@@ -11904,12 +9948,6 @@ fn step_665() -> Unit raise {
       ],
     ),
   ))
-}
-
-///|
-/// `CONNECTED_EQUIVALENCE_RELATION_GEN`
-pub fn connected_equivalence_relation_gen() -> @kernel.Thm {
-  thm_store.get("CONNECTED_EQUIVALENCE_RELATION_GEN")
 }
 
 ///|
@@ -11926,8 +9964,8 @@ fn step_667() -> Unit raise {
           @readable.by(
             @readable.fol,
             [
-              @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-              @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
+              @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+              @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
             ],
           ),
         ),
@@ -11935,19 +9973,13 @@ fn step_667() -> Unit raise {
         @readable.by(
           @readable.rewrite,
           [
-            @readable.Thm("connected_DEF", () => connected_def_v1()),
-            @readable.Thm("ConnectedInductionSimple", () => connectedinductionsimple()),
+            @readable.Thm("connected_DEF", () => thm_store.get("connected_DEF")),
+            @readable.Thm("ConnectedInductionSimple", () => thm_store.get("ConnectedInductionSimple")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `CONNECTED_INDUCTION_SIMPLE`
-pub fn connected_induction_simple() -> @kernel.Thm {
-  thm_store.get("CONNECTED_INDUCTION_SIMPLE")
 }
 
 ///|
@@ -11964,8 +9996,8 @@ fn step_668() -> Unit raise {
           @readable.by(
             @readable.fol,
             [
-              @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-              @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
+              @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+              @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
             ],
           ),
         ),
@@ -11973,22 +10005,16 @@ fn step_668() -> Unit raise {
         @readable.by(
           @readable.rewrite,
           [
-            @readable.Thm("connected_DEF", () => connected_def_v1()),
+            @readable.Thm("connected_DEF", () => thm_store.get("connected_DEF")),
             @readable.Thm(
               "ConnectedEquivalenceRelation",
-              () => connectedequivalencerelation(),
+              () => thm_store.get("ConnectedEquivalenceRelation"),
             ),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `CONNECTED_EQUIVALENCE_RELATION`
-pub fn connected_equivalence_relation() -> @kernel.Thm {
-  thm_store.get("CONNECTED_EQUIVALENCE_RELATION")
 }
 
 ///|
@@ -12004,12 +10030,6 @@ fn step_671() -> Unit raise {
 }
 
 ///|
-/// `limit_point_of_DEF`
-pub fn limit_point_of_def() -> @kernel.Thm {
-  thm_store.get("limit_point_of_DEF")
-}
-
-///|
 /// limit_point_of
 fn step_672() -> Unit raise {
   thm_store.set("limit_point_of", @readable.prove(
@@ -12017,21 +10037,15 @@ fn step_672() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("IN_UNIV", () => @sets.in_univ()),
-        @readable.Thm("IN_LimitPointOf", () => in_limitpointof()),
-        @readable.Thm("limit_point_of_DEF", () => limit_point_of_def()),
-        @readable.Thm("OPEN_IN", () => open_in()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("IN_UNIV", () => @sets.thm("IN_UNIV")),
+        @readable.Thm("IN_LimitPointOf", () => thm_store.get("IN_LimitPointOf")),
+        @readable.Thm("limit_point_of_DEF", () => thm_store.get("limit_point_of_DEF")),
+        @readable.Thm("OPEN_IN", () => thm_store.get("OPEN_IN")),
       ],
     ),
   ))
-}
-
-///|
-/// `limit_point_of`
-pub fn limit_point_of() -> @kernel.Thm {
-  thm_store.get("limit_point_of")
 }
 
 ///|
@@ -12042,20 +10056,14 @@ fn step_674() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("limit_point_of_DEF", () => limit_point_of_def()),
-        @readable.Thm("LimptSubset", () => limptsubset()),
-        @readable.Thm("SUBSET", () => @sets.subset()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("limit_point_of_DEF", () => thm_store.get("limit_point_of_DEF")),
+        @readable.Thm("LimptSubset", () => thm_store.get("LimptSubset")),
+        @readable.Thm("SUBSET", () => @sets.thm("SUBSET")),
       ],
     ),
   ))
-}
-
-///|
-/// `LIMPT_SUBSET`
-pub fn limpt_subset() -> @kernel.Thm {
-  thm_store.get("LIMPT_SUBSET")
 }
 
 ///|
@@ -12066,22 +10074,16 @@ fn step_675() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("IN_UNIV", () => @sets.in_univ()),
-        @readable.Thm("limit_point_of_DEF", () => limit_point_of_def()),
-        @readable.Thm("CLOSED_IN", () => closed_in_v1()),
-        @readable.Thm("ClosedLimpt", () => closedlimpt()),
-        @readable.Thm("SUBSET", () => @sets.subset()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("IN_UNIV", () => @sets.thm("IN_UNIV")),
+        @readable.Thm("limit_point_of_DEF", () => thm_store.get("limit_point_of_DEF")),
+        @readable.Thm("CLOSED_IN", () => thm_store.get("CLOSED_IN")),
+        @readable.Thm("ClosedLimpt", () => thm_store.get("ClosedLimpt")),
+        @readable.Thm("SUBSET", () => @sets.thm("SUBSET")),
       ],
     ),
   ))
-}
-
-///|
-/// `CLOSED_LIMPT`
-pub fn closed_limpt() -> @kernel.Thm {
-  thm_store.get("CLOSED_LIMPT")
 }
 
 ///|
@@ -12092,21 +10094,15 @@ fn step_676() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("IN_UNIV", () => @sets.in_univ()),
-        @readable.Thm("limit_point_of_DEF", () => limit_point_of_def()),
-        @readable.Rule(@equal.gsym, @readable.Thm("NOTIN", () => notin())),
-        @readable.Thm("LimptEmpty", () => limptempty()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("IN_UNIV", () => @sets.thm("IN_UNIV")),
+        @readable.Thm("limit_point_of_DEF", () => thm_store.get("limit_point_of_DEF")),
+        @readable.Rule(@equal.gsym, @readable.Thm("NOTIN", () => thm_store.get("NOTIN"))),
+        @readable.Thm("LimptEmpty", () => thm_store.get("LimptEmpty")),
       ],
     ),
   ))
-}
-
-///|
-/// `LIMPT_EMPTY`
-pub fn limpt_empty() -> @kernel.Thm {
-  thm_store.get("LIMPT_EMPTY")
 }
 
 ///|
@@ -12117,23 +10113,17 @@ fn step_678() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("IN_UNIV", () => @sets.in_univ()),
-        @readable.Thm("limit_point_of_DEF", () => limit_point_of_def()),
-        @readable.Thm("CLOSED_IN", () => closed_in_v1()),
-        @readable.Thm("NoLimitPointImpClosed", () => nolimitpointimpclosed()),
-        @readable.Thm("NOT_EXISTS_THM", () => @class.not_exists_thm()),
-        @readable.Thm("NOTIN", () => notin()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("IN_UNIV", () => @sets.thm("IN_UNIV")),
+        @readable.Thm("limit_point_of_DEF", () => thm_store.get("limit_point_of_DEF")),
+        @readable.Thm("CLOSED_IN", () => thm_store.get("CLOSED_IN")),
+        @readable.Thm("NoLimitPointImpClosed", () => thm_store.get("NoLimitPointImpClosed")),
+        @readable.Thm("NOT_EXISTS_THM", () => @class.thm("NOT_EXISTS_THM")),
+        @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
       ],
     ),
   ))
-}
-
-///|
-/// `NO_LIMIT_POINT_IMP_CLOSED`
-pub fn no_limit_point_imp_closed() -> @kernel.Thm {
-  thm_store.get("NO_LIMIT_POINT_IMP_CLOSED")
 }
 
 ///|
@@ -12144,22 +10134,16 @@ fn step_680() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("IN_UNIV", () => @sets.in_univ()),
-        @readable.Thm("limit_point_of_DEF", () => limit_point_of_def()),
-        @readable.Thm("LimitPointUnion", () => limitpointunion()),
-        @readable.Thm("EXTENSION", () => @sets.extension()),
-        @readable.Thm("IN_UNION", () => @sets.in_union()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("IN_UNIV", () => @sets.thm("IN_UNIV")),
+        @readable.Thm("limit_point_of_DEF", () => thm_store.get("limit_point_of_DEF")),
+        @readable.Thm("LimitPointUnion", () => thm_store.get("LimitPointUnion")),
+        @readable.Thm("EXTENSION", () => @sets.thm("EXTENSION")),
+        @readable.Thm("IN_UNION", () => @sets.thm("IN_UNION")),
       ],
     ),
   ))
-}
-
-///|
-/// `LIMIT_POINT_UNION`
-pub fn limit_point_union() -> @kernel.Thm {
-  thm_store.get("LIMIT_POINT_UNION")
 }
 
 ///|
@@ -12170,34 +10154,22 @@ fn step_681() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("IN_UNIV", () => @sets.in_univ()),
-        @readable.Thm("limit_point_of_DEF", () => limit_point_of_def()),
-        @readable.Thm("LimitPointOf", () => limitpointof()),
-        @readable.Thm("IN_ELIM_THM", () => @sets.in_elim_thm()),
-        @readable.Thm("EXTENSION", () => @sets.extension()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("IN_UNIV", () => @sets.thm("IN_UNIV")),
+        @readable.Thm("limit_point_of_DEF", () => thm_store.get("limit_point_of_DEF")),
+        @readable.Thm("LimitPointOf", () => thm_store.get("LimitPointOf")),
+        @readable.Thm("IN_ELIM_THM", () => @sets.thm("IN_ELIM_THM")),
+        @readable.Thm("EXTENSION", () => @sets.thm("EXTENSION")),
       ],
     ),
   ))
 }
 
 ///|
-/// `LimitPointOf_euclidean`
-pub fn limitpointof_euclidean() -> @kernel.Thm {
-  thm_store.get("LimitPointOf_euclidean")
-}
-
-///|
 /// interior_DEF
 fn step_682() -> Unit raise {
   thm_store.set("interior_DEF", @readable.newdefinition("(interior : ((Cart[Real, _]) -> Bool, Cart[Real, _]) -> Bool) == Interior(euclidean)"))
-}
-
-///|
-/// `interior_DEF`
-pub fn interior_def_v1() -> @kernel.Thm {
-  thm_store.get("interior_DEF")
 }
 
 ///|
@@ -12208,20 +10180,14 @@ fn step_683() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("interior_DEF", () => interior_def_v1()),
-        @readable.Thm("Interior_DEF", () => interior_def()),
-        @readable.Thm("OPEN_IN", () => open_in()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("interior_DEF", () => thm_store.get("interior_DEF")),
+        @readable.Thm("Interior_DEF", () => thm_store.get("Interior_DEF")),
+        @readable.Thm("OPEN_IN", () => thm_store.get("OPEN_IN")),
       ],
     ),
   ))
-}
-
-///|
-/// `interior`
-pub fn interior() -> @kernel.Thm {
-  thm_store.get("interior")
 }
 
 ///|
@@ -12232,21 +10198,15 @@ fn step_685() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("interior_DEF", () => interior_def_v1()),
-        @readable.Thm("OPEN_IN", () => open_in()),
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("InteriorEq", () => interioreq()),
-        @readable.Thm("EQ_SYM_EQ", () => @theorems.eq_sym_eq()),
+        @readable.Thm("interior_DEF", () => thm_store.get("interior_DEF")),
+        @readable.Thm("OPEN_IN", () => thm_store.get("OPEN_IN")),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("InteriorEq", () => thm_store.get("InteriorEq")),
+        @readable.Thm("EQ_SYM_EQ", () => @theorems.thm("EQ_SYM_EQ")),
       ],
     ),
   ))
-}
-
-///|
-/// `INTERIOR_EQ`
-pub fn interior_eq() -> @kernel.Thm {
-  thm_store.get("INTERIOR_EQ")
 }
 
 ///|
@@ -12257,18 +10217,12 @@ fn step_686() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("interior_DEF", () => interior_def_v1()),
-        @readable.Thm("OPEN_IN", () => open_in()),
-        @readable.Thm("InteriorOpen", () => interioropen()),
+        @readable.Thm("interior_DEF", () => thm_store.get("interior_DEF")),
+        @readable.Thm("OPEN_IN", () => thm_store.get("OPEN_IN")),
+        @readable.Thm("InteriorOpen", () => thm_store.get("InteriorOpen")),
       ],
     ),
   ))
-}
-
-///|
-/// `INTERIOR_OPEN`
-pub fn interior_open() -> @kernel.Thm {
-  thm_store.get("INTERIOR_OPEN")
 }
 
 ///|
@@ -12279,18 +10233,12 @@ fn step_687() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("interior_DEF", () => interior_def_v1()),
-        @readable.Thm("OPEN_IN", () => open_in()),
-        @readable.Thm("InteriorEmpty", () => interiorempty()),
+        @readable.Thm("interior_DEF", () => thm_store.get("interior_DEF")),
+        @readable.Thm("OPEN_IN", () => thm_store.get("OPEN_IN")),
+        @readable.Thm("InteriorEmpty", () => thm_store.get("InteriorEmpty")),
       ],
     ),
   ))
-}
-
-///|
-/// `INTERIOR_EMPTY`
-pub fn interior_empty() -> @kernel.Thm {
-  thm_store.get("INTERIOR_EMPTY")
 }
 
 ///|
@@ -12301,19 +10249,13 @@ fn step_689() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("interior_DEF", () => interior_def_v1()),
-        @readable.Thm("InteriorUniv", () => interioruniv()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("interior_DEF", () => thm_store.get("interior_DEF")),
+        @readable.Thm("InteriorUniv", () => thm_store.get("InteriorUniv")),
       ],
     ),
   ))
-}
-
-///|
-/// `INTERIOR_UNIV`
-pub fn interior_univ() -> @kernel.Thm {
-  thm_store.get("INTERIOR_UNIV")
 }
 
 ///|
@@ -12324,20 +10266,14 @@ fn step_690() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("interior_DEF", () => interior_def_v1()),
-        @readable.Thm("OPEN_IN", () => open_in()),
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("OpenInterior", () => openinterior()),
+        @readable.Thm("interior_DEF", () => thm_store.get("interior_DEF")),
+        @readable.Thm("OPEN_IN", () => thm_store.get("OPEN_IN")),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("OpenInterior", () => thm_store.get("OpenInterior")),
       ],
     ),
   ))
-}
-
-///|
-/// `OPEN_INTERIOR`
-pub fn open_interior() -> @kernel.Thm {
-  thm_store.get("OPEN_INTERIOR")
 }
 
 ///|
@@ -12348,20 +10284,14 @@ fn step_691() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("interior_DEF", () => interior_def_v1()),
-        @readable.Thm("OPEN_IN", () => open_in()),
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("InteriorInterior", () => interiorinterior()),
+        @readable.Thm("interior_DEF", () => thm_store.get("interior_DEF")),
+        @readable.Thm("OPEN_IN", () => thm_store.get("OPEN_IN")),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("InteriorInterior", () => thm_store.get("InteriorInterior")),
       ],
     ),
   ))
-}
-
-///|
-/// `INTERIOR_INTERIOR`
-pub fn interior_interior() -> @kernel.Thm {
-  thm_store.get("INTERIOR_INTERIOR")
 }
 
 ///|
@@ -12372,20 +10302,14 @@ fn step_692() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("interior_DEF", () => interior_def_v1()),
-        @readable.Thm("OPEN_IN", () => open_in()),
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("InteriorSubset", () => interiorsubset()),
+        @readable.Thm("interior_DEF", () => thm_store.get("interior_DEF")),
+        @readable.Thm("OPEN_IN", () => thm_store.get("OPEN_IN")),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("InteriorSubset", () => thm_store.get("InteriorSubset")),
       ],
     ),
   ))
-}
-
-///|
-/// `INTERIOR_SUBSET`
-pub fn interior_subset() -> @kernel.Thm {
-  thm_store.get("INTERIOR_SUBSET")
 }
 
 ///|
@@ -12396,20 +10320,14 @@ fn step_693() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("interior_DEF", () => interior_def_v1()),
-        @readable.Thm("OPEN_IN", () => open_in()),
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("SubsetInterior", () => subsetinterior()),
+        @readable.Thm("interior_DEF", () => thm_store.get("interior_DEF")),
+        @readable.Thm("OPEN_IN", () => thm_store.get("OPEN_IN")),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("SubsetInterior", () => thm_store.get("SubsetInterior")),
       ],
     ),
   ))
-}
-
-///|
-/// `SUBSET_INTERIOR`
-pub fn subset_interior() -> @kernel.Thm {
-  thm_store.get("SUBSET_INTERIOR")
 }
 
 ///|
@@ -12420,20 +10338,14 @@ fn step_694() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("interior_DEF", () => interior_def_v1()),
-        @readable.Thm("OPEN_IN", () => open_in()),
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("InteriorMaximal", () => interiormaximal()),
+        @readable.Thm("interior_DEF", () => thm_store.get("interior_DEF")),
+        @readable.Thm("OPEN_IN", () => thm_store.get("OPEN_IN")),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("InteriorMaximal", () => thm_store.get("InteriorMaximal")),
       ],
     ),
   ))
-}
-
-///|
-/// `INTERIOR_MAXIMAL`
-pub fn interior_maximal() -> @kernel.Thm {
-  thm_store.get("INTERIOR_MAXIMAL")
 }
 
 ///|
@@ -12444,20 +10356,14 @@ fn step_695() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("interior_DEF", () => interior_def_v1()),
-        @readable.Thm("OPEN_IN", () => open_in()),
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("InteriorMaximalEq", () => interiormaximaleq()),
+        @readable.Thm("interior_DEF", () => thm_store.get("interior_DEF")),
+        @readable.Thm("OPEN_IN", () => thm_store.get("OPEN_IN")),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("InteriorMaximalEq", () => thm_store.get("InteriorMaximalEq")),
       ],
     ),
   ))
-}
-
-///|
-/// `INTERIOR_MAXIMAL_EQ`
-pub fn interior_maximal_eq() -> @kernel.Thm {
-  thm_store.get("INTERIOR_MAXIMAL_EQ")
 }
 
 ///|
@@ -12468,20 +10374,14 @@ fn step_697() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("interior_DEF", () => interior_def_v1()),
-        @readable.Thm("OPEN_IN", () => open_in()),
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("InteriorUnique", () => interiorunique()),
+        @readable.Thm("interior_DEF", () => thm_store.get("interior_DEF")),
+        @readable.Thm("OPEN_IN", () => thm_store.get("OPEN_IN")),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("InteriorUnique", () => thm_store.get("InteriorUnique")),
       ],
     ),
   ))
-}
-
-///|
-/// `INTERIOR_UNIQUE`
-pub fn interior_unique() -> @kernel.Thm {
-  thm_store.get("INTERIOR_UNIQUE")
 }
 
 ///|
@@ -12494,31 +10394,25 @@ fn step_698() -> Unit raise {
         @readable.by(
           @readable.simplify,
           [
-            @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-            @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-            @readable.Thm("interior_DEF", () => interior_def_v1()),
-            @readable.Thm("IN_Interior", () => in_interior()),
-            @readable.Rule(@equal.gsym, @readable.Thm("OPEN_IN", () => open_in())),
+            @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+            @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+            @readable.Thm("interior_DEF", () => thm_store.get("interior_DEF")),
+            @readable.Thm("IN_Interior", () => thm_store.get("IN_Interior")),
+            @readable.Rule(@equal.gsym, @readable.Thm("OPEN_IN", () => thm_store.get("OPEN_IN"))),
           ],
         ),
         @readable.by(
           @readable.fol,
           [
-            @readable.Thm("OPEN_CONTAINS_BALL", () => open_contains_ball()),
-            @readable.Thm("SUBSET_TRANS", () => @sets.subset_trans()),
-            @readable.Thm("CENTRE_IN_BALL", () => centre_in_ball()),
-            @readable.Thm("OPEN_BALL", () => open_ball()),
+            @readable.Thm("OPEN_CONTAINS_BALL", () => thm_store.get("OPEN_CONTAINS_BALL")),
+            @readable.Thm("SUBSET_TRANS", () => @sets.thm("SUBSET_TRANS")),
+            @readable.Thm("CENTRE_IN_BALL", () => thm_store.get("CENTRE_IN_BALL")),
+            @readable.Thm("OPEN_BALL", () => thm_store.get("OPEN_BALL")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `IN_INTERIOR`
-pub fn in_interior_v1() -> @kernel.Thm {
-  thm_store.get("IN_INTERIOR")
 }
 
 ///|
@@ -12529,20 +10423,14 @@ fn step_699() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("interior_DEF", () => interior_def_v1()),
-        @readable.Thm("OPEN_IN", () => open_in()),
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("OpenSubsetInterior", () => opensubsetinterior()),
+        @readable.Thm("interior_DEF", () => thm_store.get("interior_DEF")),
+        @readable.Thm("OPEN_IN", () => thm_store.get("OPEN_IN")),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("OpenSubsetInterior", () => thm_store.get("OpenSubsetInterior")),
       ],
     ),
   ))
-}
-
-///|
-/// `OPEN_SUBSET_INTERIOR`
-pub fn open_subset_interior() -> @kernel.Thm {
-  thm_store.get("OPEN_SUBSET_INTERIOR")
 }
 
 ///|
@@ -12553,19 +10441,13 @@ fn step_700() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("interior_DEF", () => interior_def_v1()),
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("InteriorInter", () => interiorinter()),
+        @readable.Thm("interior_DEF", () => thm_store.get("interior_DEF")),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("InteriorInter", () => thm_store.get("InteriorInter")),
       ],
     ),
   ))
-}
-
-///|
-/// `INTERIOR_INTER`
-pub fn interior_inter() -> @kernel.Thm {
-  thm_store.get("INTERIOR_INTER")
 }
 
 ///|
@@ -12582,32 +10464,26 @@ fn step_701() -> Unit raise {
           @readable.by(
             @readable.simplify,
             [
-              @readable.Thm("INTERS_0", () => @sets.inters_0()),
-              @readable.Thm("IMAGE_CLAUSES", () => @sets.image_clauses()),
-              @readable.Thm("INTERIOR_UNIV", () => interior_univ()),
+              @readable.Thm("INTERS_0", () => @sets.thm("INTERS_0")),
+              @readable.Thm("IMAGE_CLAUSES", () => @sets.thm("IMAGE_CLAUSES")),
+              @readable.Thm("INTERIOR_UNIV", () => thm_store.get("INTERIOR_UNIV")),
             ],
           ),
         ),
         @readable.by(
           @readable.simplify,
           [
-            @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-            @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
+            @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+            @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
             @readable.Label("H1"),
             @readable.Label("sNonempty"),
-            @readable.Thm("interior_DEF", () => interior_def_v1()),
-            @readable.Thm("InteriorFiniteInters", () => interiorfiniteinters()),
+            @readable.Thm("interior_DEF", () => thm_store.get("interior_DEF")),
+            @readable.Thm("InteriorFiniteInters", () => thm_store.get("InteriorFiniteInters")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `INTERIOR_FINITE_INTERS`
-pub fn interior_finite_inters_v1() -> @kernel.Thm {
-  thm_store.get("INTERIOR_FINITE_INTERS#v1")
 }
 
 ///|
@@ -12624,32 +10500,26 @@ fn step_704() -> Unit raise {
           @readable.by(
             @readable.simplify,
             [
-              @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-              @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
+              @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+              @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
               @readable.Label("H1"),
-              @readable.Thm("interior_DEF", () => interior_def_v1()),
-              @readable.Thm("InteriorFiniteInters", () => interiorfiniteinters()),
+              @readable.Thm("interior_DEF", () => thm_store.get("interior_DEF")),
+              @readable.Thm("InteriorFiniteInters", () => thm_store.get("InteriorFiniteInters")),
             ],
           ),
         ),
         @readable.by(
           @readable.rewrite,
           [
-            @readable.Thm("INTERS_0", () => @sets.inters_0()),
-            @readable.Thm("IMAGE_CLAUSES", () => @sets.image_clauses()),
+            @readable.Thm("INTERS_0", () => @sets.thm("INTERS_0")),
+            @readable.Thm("IMAGE_CLAUSES", () => @sets.thm("IMAGE_CLAUSES")),
             @readable.Label("sEmpty"),
-            @readable.Thm("INTERIOR_UNIV", () => interior_univ()),
+            @readable.Thm("INTERIOR_UNIV", () => thm_store.get("INTERIOR_UNIV")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `INTERIOR_FINITE_INTERS`
-pub fn interior_finite_inters() -> @kernel.Thm {
-  thm_store.get("INTERIOR_FINITE_INTERS")
 }
 
 ///|
@@ -12666,32 +10536,26 @@ fn step_705() -> Unit raise {
           @readable.by(
             @readable.fol,
             [
-              @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-              @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-              @readable.Thm("interior_DEF", () => interior_def_v1()),
-              @readable.Thm("InteriorIntersSubset", () => interiorinterssubset()),
+              @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+              @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+              @readable.Thm("interior_DEF", () => thm_store.get("interior_DEF")),
+              @readable.Thm("InteriorIntersSubset", () => thm_store.get("InteriorIntersSubset")),
             ],
           ),
         ),
         @readable.by(
           @readable.rewrite,
           [
-            @readable.Thm("INTERS_0", () => @sets.inters_0()),
-            @readable.Thm("IMAGE_CLAUSES", () => @sets.image_clauses()),
+            @readable.Thm("INTERS_0", () => @sets.thm("INTERS_0")),
+            @readable.Thm("IMAGE_CLAUSES", () => @sets.thm("IMAGE_CLAUSES")),
             @readable.Prev,
-            @readable.Thm("INTERIOR_UNIV", () => interior_univ()),
-            @readable.Thm("SUBSET_REFL", () => @sets.subset_refl()),
+            @readable.Thm("INTERIOR_UNIV", () => thm_store.get("INTERIOR_UNIV")),
+            @readable.Thm("SUBSET_REFL", () => @sets.thm("SUBSET_REFL")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `INTERIOR_INTERS_SUBSET`
-pub fn interior_inters_subset() -> @kernel.Thm {
-  thm_store.get("INTERIOR_INTERS_SUBSET")
 }
 
 ///|
@@ -12702,19 +10566,13 @@ fn step_707() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("interior_DEF", () => interior_def_v1()),
-        @readable.Thm("UnionInteriorSubset", () => unioninteriorsubset()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("interior_DEF", () => thm_store.get("interior_DEF")),
+        @readable.Thm("UnionInteriorSubset", () => thm_store.get("UnionInteriorSubset")),
       ],
     ),
   ))
-}
-
-///|
-/// `UNION_INTERIOR_SUBSET`
-pub fn union_interior_subset() -> @kernel.Thm {
-  thm_store.get("UNION_INTERIOR_SUBSET")
 }
 
 ///|
@@ -12725,20 +10583,14 @@ fn step_709() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("interior_DEF", () => interior_def_v1()),
-        @readable.Thm("OPEN_IN", () => open_in()),
-        @readable.Thm("InteriorEqEmpty", () => interioreqempty()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("interior_DEF", () => thm_store.get("interior_DEF")),
+        @readable.Thm("OPEN_IN", () => thm_store.get("OPEN_IN")),
+        @readable.Thm("InteriorEqEmpty", () => thm_store.get("InteriorEqEmpty")),
       ],
     ),
   ))
-}
-
-///|
-/// `INTERIOR_EQ_EMPTY`
-pub fn interior_eq_empty() -> @kernel.Thm {
-  thm_store.get("INTERIOR_EQ_EMPTY")
 }
 
 ///|
@@ -12749,20 +10601,14 @@ fn step_710() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("interior_DEF", () => interior_def_v1()),
-        @readable.Thm("OPEN_IN", () => open_in()),
-        @readable.Thm("InteriorEqEmptyAlt", () => interioreqemptyalt()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("interior_DEF", () => thm_store.get("interior_DEF")),
+        @readable.Thm("OPEN_IN", () => thm_store.get("OPEN_IN")),
+        @readable.Thm("InteriorEqEmptyAlt", () => thm_store.get("InteriorEqEmptyAlt")),
       ],
     ),
   ))
-}
-
-///|
-/// `INTERIOR_EQ_EMPTY_ALT`
-pub fn interior_eq_empty_alt() -> @kernel.Thm {
-  thm_store.get("INTERIOR_EQ_EMPTY_ALT")
 }
 
 ///|
@@ -12773,32 +10619,20 @@ fn step_711() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("interior_DEF", () => interior_def_v1()),
-        @readable.Thm("OPEN_IN", () => open_in()),
-        @readable.Thm("InteriorUnionsOpenSubsets", () => interiorunionsopensubsets()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("interior_DEF", () => thm_store.get("interior_DEF")),
+        @readable.Thm("OPEN_IN", () => thm_store.get("OPEN_IN")),
+        @readable.Thm("InteriorUnionsOpenSubsets", () => thm_store.get("InteriorUnionsOpenSubsets")),
       ],
     ),
   ))
 }
 
 ///|
-/// `INTERIOR_UNIONS_OPEN_SUBSETS`
-pub fn interior_unions_open_subsets() -> @kernel.Thm {
-  thm_store.get("INTERIOR_UNIONS_OPEN_SUBSETS")
-}
-
-///|
 /// closure_DEF
 fn step_713() -> Unit raise {
   thm_store.set("closure_DEF", @readable.newdefinition("(closure : ((Cart[Real, _]) -> Bool, Cart[Real, _]) -> Bool) == Closure(euclidean)"))
-}
-
-///|
-/// `closure_DEF`
-pub fn closure_def_v1() -> @kernel.Thm {
-  thm_store.get("closure_DEF")
 }
 
 ///|
@@ -12809,20 +10643,14 @@ fn step_714() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("closure_DEF", () => closure_def_v1()),
-        @readable.Thm("LimitPointOf_euclidean", () => limitpointof_euclidean()),
-        @readable.Thm("Closure_THM", () => closure_thm()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("closure_DEF", () => thm_store.get("closure_DEF")),
+        @readable.Thm("LimitPointOf_euclidean", () => thm_store.get("LimitPointOf_euclidean")),
+        @readable.Thm("Closure_THM", () => thm_store.get("Closure_THM")),
       ],
     ),
   ))
-}
-
-///|
-/// `closure`
-pub fn closure() -> @kernel.Thm {
-  thm_store.get("closure")
 }
 
 ///|
@@ -12835,31 +10663,25 @@ fn step_717() -> Unit raise {
         @readable.by(
           @readable.rewrite,
           [
-            @readable.Thm("closure_DEF", () => closure_def_v1()),
+            @readable.Thm("closure_DEF", () => thm_store.get("closure_DEF")),
             @readable.Rule(
               @equal.gsym,
-              @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
+              @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
             ),
-            @readable.Thm("interior_DEF", () => interior_def_v1()),
+            @readable.Thm("interior_DEF", () => thm_store.get("interior_DEF")),
           ],
         ),
         @readable.by(
           @readable.simplify,
           [
-            @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-            @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-            @readable.Thm("ClosureInterior", () => closureinterior()),
+            @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+            @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+            @readable.Thm("ClosureInterior", () => thm_store.get("ClosureInterior")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `CLOSURE_INTERIOR`
-pub fn closure_interior() -> @kernel.Thm {
-  thm_store.get("CLOSURE_INTERIOR")
 }
 
 ///|
@@ -12872,31 +10694,25 @@ fn step_718() -> Unit raise {
         @readable.by(
           @readable.rewrite,
           [
-            @readable.Thm("closure_DEF", () => closure_def_v1()),
+            @readable.Thm("closure_DEF", () => thm_store.get("closure_DEF")),
             @readable.Rule(
               @equal.gsym,
-              @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
+              @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
             ),
-            @readable.Thm("interior_DEF", () => interior_def_v1()),
+            @readable.Thm("interior_DEF", () => thm_store.get("interior_DEF")),
           ],
         ),
         @readable.by(
           @readable.simplify,
           [
-            @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-            @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-            @readable.Thm("InteriorClosure", () => interiorclosure()),
+            @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+            @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+            @readable.Thm("InteriorClosure", () => thm_store.get("InteriorClosure")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `INTERIOR_CLOSURE`
-pub fn interior_closure() -> @kernel.Thm {
-  thm_store.get("INTERIOR_CLOSURE")
 }
 
 ///|
@@ -12907,20 +10723,14 @@ fn step_719() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("CLOSED_IN", () => closed_in_v1()),
-        @readable.Thm("closure_DEF", () => closure_def_v1()),
-        @readable.Thm("ClosedClosure", () => closedclosure()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("CLOSED_IN", () => thm_store.get("CLOSED_IN")),
+        @readable.Thm("closure_DEF", () => thm_store.get("closure_DEF")),
+        @readable.Thm("ClosedClosure", () => thm_store.get("ClosedClosure")),
       ],
     ),
   ))
-}
-
-///|
-/// `CLOSED_CLOSURE`
-pub fn closed_closure() -> @kernel.Thm {
-  thm_store.get("CLOSED_CLOSURE")
 }
 
 ///|
@@ -12931,20 +10741,14 @@ fn step_720() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("CLOSED_IN", () => closed_in_v1()),
-        @readable.Thm("closure_DEF", () => closure_def_v1()),
-        @readable.Thm("ClosureSubset", () => closuresubset()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("CLOSED_IN", () => thm_store.get("CLOSED_IN")),
+        @readable.Thm("closure_DEF", () => thm_store.get("closure_DEF")),
+        @readable.Thm("ClosureSubset", () => thm_store.get("ClosureSubset")),
       ],
     ),
   ))
-}
-
-///|
-/// `CLOSURE_SUBSET`
-pub fn closure_subset() -> @kernel.Thm {
-  thm_store.get("CLOSURE_SUBSET")
 }
 
 ///|
@@ -12955,19 +10759,13 @@ fn step_721() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("closure_DEF", () => closure_def_v1()),
-        @readable.Thm("SubsetClosure", () => subsetclosure()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("closure_DEF", () => thm_store.get("closure_DEF")),
+        @readable.Thm("SubsetClosure", () => thm_store.get("SubsetClosure")),
       ],
     ),
   ))
-}
-
-///|
-/// `SUBSET_CLOSURE`
-pub fn subset_closure() -> @kernel.Thm {
-  thm_store.get("SUBSET_CLOSURE")
 }
 
 ///|
@@ -12978,20 +10776,14 @@ fn step_722() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("CLOSED_IN", () => closed_in_v1()),
-        @readable.Thm("closure_DEF", () => closure_def_v1()),
-        @readable.Thm("ClosureHull", () => closurehull()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("CLOSED_IN", () => thm_store.get("CLOSED_IN")),
+        @readable.Thm("closure_DEF", () => thm_store.get("closure_DEF")),
+        @readable.Thm("ClosureHull", () => thm_store.get("ClosureHull")),
       ],
     ),
   ))
-}
-
-///|
-/// `CLOSURE_HULL`
-pub fn closure_hull() -> @kernel.Thm {
-  thm_store.get("CLOSURE_HULL")
 }
 
 ///|
@@ -13002,20 +10794,14 @@ fn step_723() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("CLOSED_IN", () => closed_in_v1()),
-        @readable.Thm("closure_DEF", () => closure_def_v1()),
-        @readable.Thm("ClosureEq", () => closureeq()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("CLOSED_IN", () => thm_store.get("CLOSED_IN")),
+        @readable.Thm("closure_DEF", () => thm_store.get("closure_DEF")),
+        @readable.Thm("ClosureEq", () => thm_store.get("ClosureEq")),
       ],
     ),
   ))
-}
-
-///|
-/// `CLOSURE_EQ`
-pub fn closure_eq() -> @kernel.Thm {
-  thm_store.get("CLOSURE_EQ")
 }
 
 ///|
@@ -13026,18 +10812,12 @@ fn step_724() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("CLOSED_IN", () => closed_in_v1()),
-        @readable.Thm("closure_DEF", () => closure_def_v1()),
-        @readable.Thm("ClosureClosed", () => closureclosed()),
+        @readable.Thm("CLOSED_IN", () => thm_store.get("CLOSED_IN")),
+        @readable.Thm("closure_DEF", () => thm_store.get("closure_DEF")),
+        @readable.Thm("ClosureClosed", () => thm_store.get("ClosureClosed")),
       ],
     ),
   ))
-}
-
-///|
-/// `CLOSURE_CLOSED`
-pub fn closure_closed() -> @kernel.Thm {
-  thm_store.get("CLOSURE_CLOSED")
 }
 
 ///|
@@ -13048,20 +10828,14 @@ fn step_725() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("CLOSED_IN", () => closed_in_v1()),
-        @readable.Thm("closure_DEF", () => closure_def_v1()),
-        @readable.Thm("ClosureClosure", () => closureclosure()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("CLOSED_IN", () => thm_store.get("CLOSED_IN")),
+        @readable.Thm("closure_DEF", () => thm_store.get("closure_DEF")),
+        @readable.Thm("ClosureClosure", () => thm_store.get("ClosureClosure")),
       ],
     ),
   ))
-}
-
-///|
-/// `CLOSURE_CLOSURE`
-pub fn closure_closure() -> @kernel.Thm {
-  thm_store.get("CLOSURE_CLOSURE")
 }
 
 ///|
@@ -13072,20 +10846,14 @@ fn step_726() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("CLOSED_IN", () => closed_in_v1()),
-        @readable.Thm("closure_DEF", () => closure_def_v1()),
-        @readable.Thm("ClosureUnion", () => closureunion()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("CLOSED_IN", () => thm_store.get("CLOSED_IN")),
+        @readable.Thm("closure_DEF", () => thm_store.get("closure_DEF")),
+        @readable.Thm("ClosureUnion", () => thm_store.get("ClosureUnion")),
       ],
     ),
   ))
-}
-
-///|
-/// `CLOSURE_UNION`
-pub fn closure_union() -> @kernel.Thm {
-  thm_store.get("CLOSURE_UNION")
 }
 
 ///|
@@ -13096,20 +10864,14 @@ fn step_727() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("CLOSED_IN", () => closed_in_v1()),
-        @readable.Thm("closure_DEF", () => closure_def_v1()),
-        @readable.Thm("ClosureInterSubset", () => closureintersubset()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("CLOSED_IN", () => thm_store.get("CLOSED_IN")),
+        @readable.Thm("closure_DEF", () => thm_store.get("closure_DEF")),
+        @readable.Thm("ClosureInterSubset", () => thm_store.get("ClosureInterSubset")),
       ],
     ),
   ))
-}
-
-///|
-/// `CLOSURE_INTER_SUBSET`
-pub fn closure_inter_subset() -> @kernel.Thm {
-  thm_store.get("CLOSURE_INTER_SUBSET")
 }
 
 ///|
@@ -13120,20 +10882,14 @@ fn step_728() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("CLOSED_IN", () => closed_in_v1()),
-        @readable.Thm("closure_DEF", () => closure_def_v1()),
-        @readable.Thm("ClosureIntersSubset", () => closureinterssubset()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("CLOSED_IN", () => thm_store.get("CLOSED_IN")),
+        @readable.Thm("closure_DEF", () => thm_store.get("closure_DEF")),
+        @readable.Thm("ClosureIntersSubset", () => thm_store.get("ClosureIntersSubset")),
       ],
     ),
   ))
-}
-
-///|
-/// `CLOSURE_INTERS_SUBSET`
-pub fn closure_inters_subset() -> @kernel.Thm {
-  thm_store.get("CLOSURE_INTERS_SUBSET")
 }
 
 ///|
@@ -13144,18 +10900,12 @@ fn step_730() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("CLOSED_IN", () => closed_in_v1()),
-        @readable.Thm("closure_DEF", () => closure_def_v1()),
-        @readable.Thm("ClosureMinimal", () => closureminimal()),
+        @readable.Thm("CLOSED_IN", () => thm_store.get("CLOSED_IN")),
+        @readable.Thm("closure_DEF", () => thm_store.get("closure_DEF")),
+        @readable.Thm("ClosureMinimal", () => thm_store.get("ClosureMinimal")),
       ],
     ),
   ))
-}
-
-///|
-/// `CLOSURE_MINIMAL`
-pub fn closure_minimal() -> @kernel.Thm {
-  thm_store.get("CLOSURE_MINIMAL")
 }
 
 ///|
@@ -13166,20 +10916,14 @@ fn step_731() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("CLOSED_IN", () => closed_in_v1()),
-        @readable.Thm("closure_DEF", () => closure_def_v1()),
-        @readable.Thm("ClosureMinimalEq", () => closureminimaleq()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("CLOSED_IN", () => thm_store.get("CLOSED_IN")),
+        @readable.Thm("closure_DEF", () => thm_store.get("closure_DEF")),
+        @readable.Thm("ClosureMinimalEq", () => thm_store.get("ClosureMinimalEq")),
       ],
     ),
   ))
-}
-
-///|
-/// `CLOSURE_MINIMAL_EQ`
-pub fn closure_minimal_eq() -> @kernel.Thm {
-  thm_store.get("CLOSURE_MINIMAL_EQ")
 }
 
 ///|
@@ -13190,18 +10934,12 @@ fn step_733() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("CLOSED_IN", () => closed_in_v1()),
-        @readable.Thm("closure_DEF", () => closure_def_v1()),
-        @readable.Thm("ClosureUnique", () => closureunique()),
+        @readable.Thm("CLOSED_IN", () => thm_store.get("CLOSED_IN")),
+        @readable.Thm("closure_DEF", () => thm_store.get("closure_DEF")),
+        @readable.Thm("ClosureUnique", () => thm_store.get("ClosureUnique")),
       ],
     ),
   ))
-}
-
-///|
-/// `CLOSURE_UNIQUE`
-pub fn closure_unique() -> @kernel.Thm {
-  thm_store.get("CLOSURE_UNIQUE")
 }
 
 ///|
@@ -13212,17 +10950,11 @@ fn step_735() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("closure_DEF", () => closure_def_v1()),
-        @readable.Thm("ClosureEmpty", () => closureempty()),
+        @readable.Thm("closure_DEF", () => thm_store.get("closure_DEF")),
+        @readable.Thm("ClosureEmpty", () => thm_store.get("ClosureEmpty")),
       ],
     ),
   ))
-}
-
-///|
-/// `CLOSURE_EMPTY`
-pub fn closure_empty() -> @kernel.Thm {
-  thm_store.get("CLOSURE_EMPTY")
 }
 
 ///|
@@ -13233,18 +10965,12 @@ fn step_736() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("closure_DEF", () => closure_def_v1()),
-        @readable.Thm("ClosureUniv", () => closureuniv()),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("closure_DEF", () => thm_store.get("closure_DEF")),
+        @readable.Thm("ClosureUniv", () => thm_store.get("ClosureUniv")),
       ],
     ),
   ))
-}
-
-///|
-/// `CLOSURE_UNIV`
-pub fn closure_univ() -> @kernel.Thm {
-  thm_store.get("CLOSURE_UNIV")
 }
 
 ///|
@@ -13255,19 +10981,13 @@ fn step_737() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("closure_DEF", () => closure_def_v1()),
-        @readable.Thm("ClosureUnions", () => closureunions()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("closure_DEF", () => thm_store.get("closure_DEF")),
+        @readable.Thm("ClosureUnions", () => thm_store.get("ClosureUnions")),
       ],
     ),
   ))
-}
-
-///|
-/// `CLOSURE_UNIONS`
-pub fn closure_unions() -> @kernel.Thm {
-  thm_store.get("CLOSURE_UNIONS")
 }
 
 ///|
@@ -13278,19 +10998,13 @@ fn step_739() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("closure_DEF", () => closure_def_v1()),
-        @readable.Thm("ClosureEqEmpty", () => closureeqempty()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("closure_DEF", () => thm_store.get("closure_DEF")),
+        @readable.Thm("ClosureEqEmpty", () => thm_store.get("ClosureEqEmpty")),
       ],
     ),
   ))
-}
-
-///|
-/// `CLOSURE_EQ_EMPTY`
-pub fn closure_eq_empty() -> @kernel.Thm {
-  thm_store.get("CLOSURE_EQ_EMPTY")
 }
 
 ///|
@@ -13301,20 +11015,14 @@ fn step_741() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("closure_DEF", () => closure_def_v1()),
-        @readable.Thm("CLOSED_IN", () => closed_in_v1()),
-        @readable.Thm("ClosureSubsetEq", () => closuresubseteq()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("closure_DEF", () => thm_store.get("closure_DEF")),
+        @readable.Thm("CLOSED_IN", () => thm_store.get("CLOSED_IN")),
+        @readable.Thm("ClosureSubsetEq", () => thm_store.get("ClosureSubsetEq")),
       ],
     ),
   ))
-}
-
-///|
-/// `CLOSURE_SUBSET_EQ`
-pub fn closure_subset_eq() -> @kernel.Thm {
-  thm_store.get("CLOSURE_SUBSET_EQ")
 }
 
 ///|
@@ -13325,20 +11033,14 @@ fn step_742() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("closure_DEF", () => closure_def_v1()),
-        @readable.Thm("OPEN_IN", () => open_in()),
-        @readable.Thm("OpenInterClosureEqEmpty", () => openinterclosureeqempty()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("closure_DEF", () => thm_store.get("closure_DEF")),
+        @readable.Thm("OPEN_IN", () => thm_store.get("OPEN_IN")),
+        @readable.Thm("OpenInterClosureEqEmpty", () => thm_store.get("OpenInterClosureEqEmpty")),
       ],
     ),
   ))
-}
-
-///|
-/// `OPEN_INTER_CLOSURE_EQ_EMPTY`
-pub fn open_inter_closure_eq_empty() -> @kernel.Thm {
-  thm_store.get("OPEN_INTER_CLOSURE_EQ_EMPTY")
 }
 
 ///|
@@ -13349,20 +11051,14 @@ fn step_743() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("closure_DEF", () => closure_def_v1()),
-        @readable.Thm("OPEN_IN", () => open_in()),
-        @readable.Thm("OpenInterClosureSubset", () => openinterclosuresubset()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("closure_DEF", () => thm_store.get("closure_DEF")),
+        @readable.Thm("OPEN_IN", () => thm_store.get("OPEN_IN")),
+        @readable.Thm("OpenInterClosureSubset", () => thm_store.get("OpenInterClosureSubset")),
       ],
     ),
   ))
-}
-
-///|
-/// `OPEN_INTER_CLOSURE_SUBSET`
-pub fn open_inter_closure_subset() -> @kernel.Thm {
-  thm_store.get("OPEN_INTER_CLOSURE_SUBSET")
 }
 
 ///|
@@ -13373,20 +11069,14 @@ fn step_744() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("closure_DEF", () => closure_def_v1()),
-        @readable.Thm("OPEN_IN", () => open_in()),
-        @readable.Thm("ClosureOpenInterSuperset", () => closureopenintersuperset()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("closure_DEF", () => thm_store.get("closure_DEF")),
+        @readable.Thm("OPEN_IN", () => thm_store.get("OPEN_IN")),
+        @readable.Thm("ClosureOpenInterSuperset", () => thm_store.get("ClosureOpenInterSuperset")),
       ],
     ),
   ))
-}
-
-///|
-/// `CLOSURE_OPEN_INTER_SUPERSET`
-pub fn closure_open_inter_superset() -> @kernel.Thm {
-  thm_store.get("CLOSURE_OPEN_INTER_SUPERSET")
 }
 
 ///|
@@ -13399,31 +11089,25 @@ fn step_746() -> Unit raise {
         @readable.by(
           @readable.rewrite,
           [
-            @readable.Thm("closure_DEF", () => closure_def_v1()),
+            @readable.Thm("closure_DEF", () => thm_store.get("closure_DEF")),
             @readable.Rule(
               @equal.gsym,
-              @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
+              @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
             ),
-            @readable.Thm("interior_DEF", () => interior_def_v1()),
+            @readable.Thm("interior_DEF", () => thm_store.get("interior_DEF")),
           ],
         ),
         @readable.by(
           @readable.simplify,
           [
-            @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-            @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-            @readable.Thm("ClosureComplement", () => closurecomplement()),
+            @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+            @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+            @readable.Thm("ClosureComplement", () => thm_store.get("ClosureComplement")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `CLOSURE_COMPLEMENT`
-pub fn closure_complement() -> @kernel.Thm {
-  thm_store.get("CLOSURE_COMPLEMENT")
 }
 
 ///|
@@ -13436,31 +11120,25 @@ fn step_747() -> Unit raise {
         @readable.by(
           @readable.rewrite,
           [
-            @readable.Thm("closure_DEF", () => closure_def_v1()),
+            @readable.Thm("closure_DEF", () => thm_store.get("closure_DEF")),
             @readable.Rule(
               @equal.gsym,
-              @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
+              @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
             ),
-            @readable.Thm("interior_DEF", () => interior_def_v1()),
+            @readable.Thm("interior_DEF", () => thm_store.get("interior_DEF")),
           ],
         ),
         @readable.by(
           @readable.simplify,
           [
-            @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-            @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-            @readable.Thm("InteriorComplement", () => interiorcomplement()),
+            @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+            @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+            @readable.Thm("InteriorComplement", () => thm_store.get("InteriorComplement")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `INTERIOR_COMPLEMENT`
-pub fn interior_complement() -> @kernel.Thm {
-  thm_store.get("INTERIOR_COMPLEMENT")
 }
 
 ///|
@@ -13471,23 +11149,17 @@ fn step_748() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("closure_DEF", () => closure_def_v1()),
-        @readable.Thm("connected_DEF", () => connected_def_v1()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("closure_DEF", () => thm_store.get("closure_DEF")),
+        @readable.Thm("connected_DEF", () => thm_store.get("connected_DEF")),
         @readable.Thm(
           "ConnectedIntermediateClosure",
-          () => connectedintermediateclosure(),
+          () => thm_store.get("ConnectedIntermediateClosure"),
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `CONNECTED_INTERMEDIATE_CLOSURE`
-pub fn connected_intermediate_closure() -> @kernel.Thm {
-  thm_store.get("CONNECTED_INTERMEDIATE_CLOSURE")
 }
 
 ///|
@@ -13498,20 +11170,14 @@ fn step_749() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("closure_DEF", () => closure_def_v1()),
-        @readable.Thm("connected_DEF", () => connected_def_v1()),
-        @readable.Thm("ConnectedClosure", () => connectedclosure()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("closure_DEF", () => thm_store.get("closure_DEF")),
+        @readable.Thm("connected_DEF", () => thm_store.get("connected_DEF")),
+        @readable.Thm("ConnectedClosure", () => thm_store.get("ConnectedClosure")),
       ],
     ),
   ))
-}
-
-///|
-/// `CONNECTED_CLOSURE`
-pub fn connected_closure() -> @kernel.Thm {
-  thm_store.get("CONNECTED_CLOSURE")
 }
 
 ///|
@@ -13522,20 +11188,14 @@ fn step_751() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("closure_DEF", () => closure_def_v1()),
-        @readable.Thm("connected_DEF", () => connected_def_v1()),
-        @readable.Thm("ConnectedUnionStrong", () => connectedunionstrong()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("closure_DEF", () => thm_store.get("closure_DEF")),
+        @readable.Thm("connected_DEF", () => thm_store.get("connected_DEF")),
+        @readable.Thm("ConnectedUnionStrong", () => thm_store.get("ConnectedUnionStrong")),
       ],
     ),
   ))
-}
-
-///|
-/// `CONNECTED_UNION_STRONG`
-pub fn connected_union_strong() -> @kernel.Thm {
-  thm_store.get("CONNECTED_UNION_STRONG")
 }
 
 ///|
@@ -13546,20 +11206,14 @@ fn step_753() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("closure_DEF", () => closure_def_v1()),
-        @readable.Thm("interior_DEF", () => interior_def_v1()),
-        @readable.Thm("InteriorDiff", () => interiordiff()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("closure_DEF", () => thm_store.get("closure_DEF")),
+        @readable.Thm("interior_DEF", () => thm_store.get("interior_DEF")),
+        @readable.Thm("InteriorDiff", () => thm_store.get("InteriorDiff")),
       ],
     ),
   ))
-}
-
-///|
-/// `INTERIOR_DIFF`
-pub fn interior_diff() -> @kernel.Thm {
-  thm_store.get("INTERIOR_DIFF")
 }
 
 ///|
@@ -13570,20 +11224,14 @@ fn step_755() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("closure_DEF", () => closure_def_v1()),
-        @readable.Thm("limit_point_of_DEF", () => limit_point_of_def()),
-        @readable.Thm("ClosedInLimpt_ALT", () => closedinlimpt_alt()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("closure_DEF", () => thm_store.get("closure_DEF")),
+        @readable.Thm("limit_point_of_DEF", () => thm_store.get("limit_point_of_DEF")),
+        @readable.Thm("ClosedInLimpt_ALT", () => thm_store.get("ClosedInLimpt_ALT")),
       ],
     ),
   ))
-}
-
-///|
-/// `CLOSED_IN_LIMPT`
-pub fn closed_in_limpt() -> @kernel.Thm {
-  thm_store.get("CLOSED_IN_LIMPT")
 }
 
 ///|
@@ -13594,20 +11242,14 @@ fn step_757() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("closure_DEF", () => closure_def_v1()),
-        @readable.Thm("limit_point_of_DEF", () => limit_point_of_def()),
-        @readable.Thm("ClosedInInterClosure", () => closedininterclosure()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("closure_DEF", () => thm_store.get("closure_DEF")),
+        @readable.Thm("limit_point_of_DEF", () => thm_store.get("limit_point_of_DEF")),
+        @readable.Thm("ClosedInInterClosure", () => thm_store.get("ClosedInInterClosure")),
       ],
     ),
   ))
-}
-
-///|
-/// `CLOSED_IN_INTER_CLOSURE`
-pub fn closed_in_inter_closure() -> @kernel.Thm {
-  thm_store.get("CLOSED_IN_INTER_CLOSURE")
 }
 
 ///|
@@ -13618,20 +11260,14 @@ fn step_759() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("closure_DEF", () => closure_def_v1()),
-        @readable.Thm("interior_DEF", () => interior_def_v1()),
-        @readable.Thm("InteriorClosureIdemp", () => interiorclosureidemp()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("closure_DEF", () => thm_store.get("closure_DEF")),
+        @readable.Thm("interior_DEF", () => thm_store.get("interior_DEF")),
+        @readable.Thm("InteriorClosureIdemp", () => thm_store.get("InteriorClosureIdemp")),
       ],
     ),
   ))
-}
-
-///|
-/// `INTERIOR_CLOSURE_IDEMP`
-pub fn interior_closure_idemp() -> @kernel.Thm {
-  thm_store.get("INTERIOR_CLOSURE_IDEMP")
 }
 
 ///|
@@ -13642,20 +11278,14 @@ fn step_760() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("closure_DEF", () => closure_def_v1()),
-        @readable.Thm("interior_DEF", () => interior_def_v1()),
-        @readable.Thm("ClosureInteriorIdemp", () => closureinterioridemp()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("closure_DEF", () => thm_store.get("closure_DEF")),
+        @readable.Thm("interior_DEF", () => thm_store.get("interior_DEF")),
+        @readable.Thm("ClosureInteriorIdemp", () => thm_store.get("ClosureInteriorIdemp")),
       ],
     ),
   ))
-}
-
-///|
-/// `CLOSURE_INTERIOR_IDEMP`
-pub fn closure_interior_idemp() -> @kernel.Thm {
-  thm_store.get("CLOSURE_INTERIOR_IDEMP")
 }
 
 ///|
@@ -13666,23 +11296,17 @@ fn step_762() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("CLOSED_IN", () => closed_in_v1()),
-        @readable.Thm("interior_DEF", () => interior_def_v1()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("CLOSED_IN", () => thm_store.get("CLOSED_IN")),
+        @readable.Thm("interior_DEF", () => thm_store.get("interior_DEF")),
         @readable.Thm(
           "InteriorClosedUnionEmptyInterior",
-          () => interiorclosedunionemptyinterior(),
+          () => thm_store.get("InteriorClosedUnionEmptyInterior"),
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `INTERIOR_CLOSED_UNION_EMPTY_INTERIOR`
-pub fn interior_closed_union_empty_interior() -> @kernel.Thm {
-  thm_store.get("INTERIOR_CLOSED_UNION_EMPTY_INTERIOR")
 }
 
 ///|
@@ -13693,20 +11317,14 @@ fn step_763() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("CLOSED_IN", () => closed_in_v1()),
-        @readable.Thm("interior_DEF", () => interior_def_v1()),
-        @readable.Thm("InteriorUnionEqEmpty", () => interiorunioneqempty()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("CLOSED_IN", () => thm_store.get("CLOSED_IN")),
+        @readable.Thm("interior_DEF", () => thm_store.get("interior_DEF")),
+        @readable.Thm("InteriorUnionEqEmpty", () => thm_store.get("InteriorUnionEqEmpty")),
       ],
     ),
   ))
-}
-
-///|
-/// `INTERIOR_UNION_EQ_EMPTY`
-pub fn interior_union_eq_empty() -> @kernel.Thm {
-  thm_store.get("INTERIOR_UNION_EQ_EMPTY")
 }
 
 ///|
@@ -13717,20 +11335,14 @@ fn step_764() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("closure_DEF", () => closure_def_v1()),
-        @readable.Thm("interior_DEF", () => interior_def_v1()),
-        @readable.Thm("NowhereDenseUnion", () => nowheredenseunion()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("closure_DEF", () => thm_store.get("closure_DEF")),
+        @readable.Thm("interior_DEF", () => thm_store.get("interior_DEF")),
+        @readable.Thm("NowhereDenseUnion", () => thm_store.get("NowhereDenseUnion")),
       ],
     ),
   ))
-}
-
-///|
-/// `NOWHERE_DENSE_UNION`
-pub fn nowhere_dense_union() -> @kernel.Thm {
-  thm_store.get("NOWHERE_DENSE_UNION")
 }
 
 ///|
@@ -13741,21 +11353,15 @@ fn step_766() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("interior_DEF", () => interior_def_v1()),
-        @readable.Thm("closure_DEF", () => closure_def_v1()),
-        @readable.Thm("OPEN_IN", () => open_in()),
-        @readable.Thm("NowhereDense", () => nowheredense()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("interior_DEF", () => thm_store.get("interior_DEF")),
+        @readable.Thm("closure_DEF", () => thm_store.get("closure_DEF")),
+        @readable.Thm("OPEN_IN", () => thm_store.get("OPEN_IN")),
+        @readable.Thm("NowhereDense", () => thm_store.get("NowhereDense")),
       ],
     ),
   ))
-}
-
-///|
-/// `NOWHERE_DENSE`
-pub fn nowhere_dense() -> @kernel.Thm {
-  thm_store.get("NOWHERE_DENSE")
 }
 
 ///|
@@ -13766,19 +11372,13 @@ fn step_768() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("interior_DEF", () => interior_def_v1()),
-        @readable.Thm("closure_DEF", () => closure_def_v1()),
-        @readable.Thm("OPEN_IN", () => open_in()),
-        @readable.Thm("InteriorClosureInterOpen", () => interiorclosureinteropen()),
+        @readable.Thm("interior_DEF", () => thm_store.get("interior_DEF")),
+        @readable.Thm("closure_DEF", () => thm_store.get("closure_DEF")),
+        @readable.Thm("OPEN_IN", () => thm_store.get("OPEN_IN")),
+        @readable.Thm("InteriorClosureInterOpen", () => thm_store.get("InteriorClosureInterOpen")),
       ],
     ),
   ))
-}
-
-///|
-/// `INTERIOR_CLOSURE_INTER_OPEN`
-pub fn interior_closure_inter_open() -> @kernel.Thm {
-  thm_store.get("INTERIOR_CLOSURE_INTER_OPEN")
 }
 
 ///|
@@ -13789,19 +11389,13 @@ fn step_769() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("interior_DEF", () => interior_def_v1()),
-        @readable.Thm("closure_DEF", () => closure_def_v1()),
-        @readable.Thm("CLOSED_IN", () => closed_in_v1()),
-        @readable.Thm("ClosureInteriorUnionClosed", () => closureinteriorunionclosed()),
+        @readable.Thm("interior_DEF", () => thm_store.get("interior_DEF")),
+        @readable.Thm("closure_DEF", () => thm_store.get("closure_DEF")),
+        @readable.Thm("CLOSED_IN", () => thm_store.get("CLOSED_IN")),
+        @readable.Thm("ClosureInteriorUnionClosed", () => thm_store.get("ClosureInteriorUnionClosed")),
       ],
     ),
   ))
-}
-
-///|
-/// `CLOSURE_INTERIOR_UNION_CLOSED`
-pub fn closure_interior_union_closed() -> @kernel.Thm {
-  thm_store.get("CLOSURE_INTERIOR_UNION_CLOSED")
 }
 
 ///|
@@ -13812,20 +11406,14 @@ fn step_770() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("interior_DEF", () => interior_def_v1()),
-        @readable.Thm("closure_DEF", () => closure_def_v1()),
-        @readable.Thm("RegularOpenInter", () => regularopeninter()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("interior_DEF", () => thm_store.get("interior_DEF")),
+        @readable.Thm("closure_DEF", () => thm_store.get("closure_DEF")),
+        @readable.Thm("RegularOpenInter", () => thm_store.get("RegularOpenInter")),
       ],
     ),
   ))
-}
-
-///|
-/// `REGULAR_OPEN_INTER`
-pub fn regular_open_inter() -> @kernel.Thm {
-  thm_store.get("REGULAR_OPEN_INTER")
 }
 
 ///|
@@ -13836,20 +11424,14 @@ fn step_772() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("interior_DEF", () => interior_def_v1()),
-        @readable.Thm("closure_DEF", () => closure_def_v1()),
-        @readable.Thm("RegularClosedUnion", () => regularclosedunion()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("interior_DEF", () => thm_store.get("interior_DEF")),
+        @readable.Thm("closure_DEF", () => thm_store.get("closure_DEF")),
+        @readable.Thm("RegularClosedUnion", () => thm_store.get("RegularClosedUnion")),
       ],
     ),
   ))
-}
-
-///|
-/// `REGULAR_CLOSED_UNION`
-pub fn regular_closed_union() -> @kernel.Thm {
-  thm_store.get("REGULAR_CLOSED_UNION")
 }
 
 ///|
@@ -13860,31 +11442,19 @@ fn step_774() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("closure_DEF", () => closure_def_v1()),
-        @readable.Thm("DiffClosureSubset", () => diffclosuresubset()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("closure_DEF", () => thm_store.get("closure_DEF")),
+        @readable.Thm("DiffClosureSubset", () => thm_store.get("DiffClosureSubset")),
       ],
     ),
   ))
 }
 
 ///|
-/// `DIFF_CLOSURE_SUBSET`
-pub fn diff_closure_subset() -> @kernel.Thm {
-  thm_store.get("DIFF_CLOSURE_SUBSET")
-}
-
-///|
 /// frontier_DEF
 fn step_776() -> Unit raise {
   thm_store.set("frontier_DEF", @readable.newdefinition("(frontier : ((Cart[Real, _]) -> Bool, Cart[Real, _]) -> Bool) == Frontier(euclidean)"))
-}
-
-///|
-/// `frontier_DEF`
-pub fn frontier_def_v1() -> @kernel.Thm {
-  thm_store.get("frontier_DEF")
 }
 
 ///|
@@ -13895,21 +11465,15 @@ fn step_777() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("frontier_DEF", () => frontier_def_v1()),
-        @readable.Thm("closure_DEF", () => closure_def_v1()),
-        @readable.Thm("interior_DEF", () => interior_def_v1()),
-        @readable.Thm("Frontier_THM", () => frontier_thm()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("frontier_DEF", () => thm_store.get("frontier_DEF")),
+        @readable.Thm("closure_DEF", () => thm_store.get("closure_DEF")),
+        @readable.Thm("interior_DEF", () => thm_store.get("interior_DEF")),
+        @readable.Thm("Frontier_THM", () => thm_store.get("Frontier_THM")),
       ],
     ),
   ))
-}
-
-///|
-/// `frontier`
-pub fn frontier() -> @kernel.Thm {
-  thm_store.get("frontier")
 }
 
 ///|
@@ -13920,20 +11484,14 @@ fn step_779() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("frontier_DEF", () => frontier_def_v1()),
-        @readable.Thm("CLOSED_IN", () => closed_in_v1()),
-        @readable.Thm("FrontierClosed", () => frontierclosed()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("frontier_DEF", () => thm_store.get("frontier_DEF")),
+        @readable.Thm("CLOSED_IN", () => thm_store.get("CLOSED_IN")),
+        @readable.Thm("FrontierClosed", () => thm_store.get("FrontierClosed")),
       ],
     ),
   ))
-}
-
-///|
-/// `FRONTIER_CLOSED`
-pub fn frontier_closed() -> @kernel.Thm {
-  thm_store.get("FRONTIER_CLOSED")
 }
 
 ///|
@@ -13944,20 +11502,14 @@ fn step_780() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("frontier_DEF", () => frontier_def_v1()),
-        @readable.Thm("closure_DEF", () => closure_def_v1()),
-        @readable.Thm("FrontierClosures", () => frontierclosures()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("frontier_DEF", () => thm_store.get("frontier_DEF")),
+        @readable.Thm("closure_DEF", () => thm_store.get("closure_DEF")),
+        @readable.Thm("FrontierClosures", () => thm_store.get("FrontierClosures")),
       ],
     ),
   ))
-}
-
-///|
-/// `FRONTIER_CLOSURES`
-pub fn frontier_closures() -> @kernel.Thm {
-  thm_store.get("FRONTIER_CLOSURES")
 }
 
 ///|
@@ -13970,34 +11522,28 @@ fn step_781() -> Unit raise {
         @readable.by(
           @readable.simplify,
           [
-            @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-            @readable.Thm("IN_UNIV", () => @sets.in_univ()),
-            @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-            @readable.Thm("frontier_DEF", () => frontier_def_v1()),
-            @readable.Thm("closure_DEF", () => closure_def_v1()),
-            @readable.Thm("FrontierStraddle", () => frontierstraddle()),
-            @readable.Rule(@equal.gsym, @readable.Thm("OPEN_IN", () => open_in())),
+            @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+            @readable.Thm("IN_UNIV", () => @sets.thm("IN_UNIV")),
+            @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+            @readable.Thm("frontier_DEF", () => thm_store.get("frontier_DEF")),
+            @readable.Thm("closure_DEF", () => thm_store.get("closure_DEF")),
+            @readable.Thm("FrontierStraddle", () => thm_store.get("FrontierStraddle")),
+            @readable.Rule(@equal.gsym, @readable.Thm("OPEN_IN", () => thm_store.get("OPEN_IN"))),
           ],
         ),
         @readable.by(
           @readable.fol,
           [
-            @readable.Thm("IN_BALL", () => in_ball()),
-            @readable.Thm("SUBSET", () => @sets.subset()),
-            @readable.Thm("OPEN_CONTAINS_BALL", () => open_contains_ball()),
-            @readable.Thm("CENTRE_IN_BALL", () => centre_in_ball()),
-            @readable.Thm("OPEN_BALL", () => open_ball()),
+            @readable.Thm("IN_BALL", () => thm_store.get("IN_BALL")),
+            @readable.Thm("SUBSET", () => @sets.thm("SUBSET")),
+            @readable.Thm("OPEN_CONTAINS_BALL", () => thm_store.get("OPEN_CONTAINS_BALL")),
+            @readable.Thm("CENTRE_IN_BALL", () => thm_store.get("CENTRE_IN_BALL")),
+            @readable.Thm("OPEN_BALL", () => thm_store.get("OPEN_BALL")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `FRONTIER_STRADDLE`
-pub fn frontier_straddle() -> @kernel.Thm {
-  thm_store.get("FRONTIER_STRADDLE")
 }
 
 ///|
@@ -14008,18 +11554,12 @@ fn step_782() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("frontier_DEF", () => frontier_def_v1()),
-        @readable.Thm("CLOSED_IN", () => closed_in_v1()),
-        @readable.Thm("FrontierSubsetClosed", () => frontiersubsetclosed()),
+        @readable.Thm("frontier_DEF", () => thm_store.get("frontier_DEF")),
+        @readable.Thm("CLOSED_IN", () => thm_store.get("CLOSED_IN")),
+        @readable.Thm("FrontierSubsetClosed", () => thm_store.get("FrontierSubsetClosed")),
       ],
     ),
   ))
-}
-
-///|
-/// `FRONTIER_SUBSET_CLOSED`
-pub fn frontier_subset_closed() -> @kernel.Thm {
-  thm_store.get("FRONTIER_SUBSET_CLOSED")
 }
 
 ///|
@@ -14030,17 +11570,11 @@ fn step_783() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("frontier_DEF", () => frontier_def_v1()),
-        @readable.Thm("FrontierEmpty", () => frontierempty()),
+        @readable.Thm("frontier_DEF", () => thm_store.get("frontier_DEF")),
+        @readable.Thm("FrontierEmpty", () => thm_store.get("FrontierEmpty")),
       ],
     ),
   ))
-}
-
-///|
-/// `FRONTIER_EMPTY`
-pub fn frontier_empty() -> @kernel.Thm {
-  thm_store.get("FRONTIER_EMPTY")
 }
 
 ///|
@@ -14051,18 +11585,12 @@ fn step_785() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("frontier_DEF", () => frontier_def_v1()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("FrontierUniv", () => frontieruniv()),
+        @readable.Thm("frontier_DEF", () => thm_store.get("frontier_DEF")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("FrontierUniv", () => thm_store.get("FrontierUniv")),
       ],
     ),
   ))
-}
-
-///|
-/// `FRONTIER_UNIV`
-pub fn frontier_univ() -> @kernel.Thm {
-  thm_store.get("FRONTIER_UNIV")
 }
 
 ///|
@@ -14073,20 +11601,14 @@ fn step_787() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("frontier_DEF", () => frontier_def_v1()),
-        @readable.Thm("CLOSED_IN", () => closed_in_v1()),
-        @readable.Thm("FrontierSubsetEq", () => frontiersubseteq()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("frontier_DEF", () => thm_store.get("frontier_DEF")),
+        @readable.Thm("CLOSED_IN", () => thm_store.get("CLOSED_IN")),
+        @readable.Thm("FrontierSubsetEq", () => thm_store.get("FrontierSubsetEq")),
       ],
     ),
   ))
-}
-
-///|
-/// `FRONTIER_SUBSET_EQ`
-pub fn frontier_subset_eq() -> @kernel.Thm {
-  thm_store.get("FRONTIER_SUBSET_EQ")
 }
 
 ///|
@@ -14097,19 +11619,13 @@ fn step_788() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("frontier_DEF", () => frontier_def_v1()),
-        @readable.Thm("FrontierComplement", () => frontiercomplement()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("frontier_DEF", () => thm_store.get("frontier_DEF")),
+        @readable.Thm("FrontierComplement", () => thm_store.get("FrontierComplement")),
       ],
     ),
   ))
-}
-
-///|
-/// `FRONTIER_COMPLEMENT`
-pub fn frontier_complement() -> @kernel.Thm {
-  thm_store.get("FRONTIER_COMPLEMENT")
 }
 
 ///|
@@ -14120,20 +11636,14 @@ fn step_789() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("frontier_DEF", () => frontier_def_v1()),
-        @readable.Thm("OPEN_IN", () => open_in()),
-        @readable.Thm("FrontierDisjointEq", () => frontierdisjointeq()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("frontier_DEF", () => thm_store.get("frontier_DEF")),
+        @readable.Thm("OPEN_IN", () => thm_store.get("OPEN_IN")),
+        @readable.Thm("FrontierDisjointEq", () => thm_store.get("FrontierDisjointEq")),
       ],
     ),
   ))
-}
-
-///|
-/// `FRONTIER_DISJOINT_EQ`
-pub fn frontier_disjoint_eq() -> @kernel.Thm {
-  thm_store.get("FRONTIER_DISJOINT_EQ")
 }
 
 ///|
@@ -14144,19 +11654,13 @@ fn step_791() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("frontier_DEF", () => frontier_def_v1()),
-        @readable.Thm("FrontierInterSubset", () => frontierintersubset()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("frontier_DEF", () => thm_store.get("frontier_DEF")),
+        @readable.Thm("FrontierInterSubset", () => thm_store.get("FrontierInterSubset")),
       ],
     ),
   ))
-}
-
-///|
-/// `FRONTIER_INTER_SUBSET`
-pub fn frontier_inter_subset() -> @kernel.Thm {
-  thm_store.get("FRONTIER_INTER_SUBSET")
 }
 
 ///|
@@ -14167,19 +11671,13 @@ fn step_792() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("frontier_DEF", () => frontier_def_v1()),
-        @readable.Thm("FrontierUnionSubset", () => frontierunionsubset()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("frontier_DEF", () => thm_store.get("frontier_DEF")),
+        @readable.Thm("FrontierUnionSubset", () => thm_store.get("FrontierUnionSubset")),
       ],
     ),
   ))
-}
-
-///|
-/// `FRONTIER_UNION_SUBSET`
-pub fn frontier_union_subset() -> @kernel.Thm {
-  thm_store.get("FRONTIER_UNION_SUBSET")
 }
 
 ///|
@@ -14190,20 +11688,14 @@ fn step_793() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("frontier_DEF", () => frontier_def_v1()),
-        @readable.Thm("interior_DEF", () => interior_def_v1()),
-        @readable.Thm("FrontierInteriors", () => frontierinteriors()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("frontier_DEF", () => thm_store.get("frontier_DEF")),
+        @readable.Thm("interior_DEF", () => thm_store.get("interior_DEF")),
+        @readable.Thm("FrontierInteriors", () => thm_store.get("FrontierInteriors")),
       ],
     ),
   ))
-}
-
-///|
-/// `FRONTIER_INTERIORS`
-pub fn frontier_interiors() -> @kernel.Thm {
-  thm_store.get("FRONTIER_INTERIORS")
 }
 
 ///|
@@ -14214,19 +11706,13 @@ fn step_794() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("frontier_DEF", () => frontier_def_v1()),
-        @readable.Thm("FrontierFrontierSubset", () => frontierfrontiersubset()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("frontier_DEF", () => thm_store.get("frontier_DEF")),
+        @readable.Thm("FrontierFrontierSubset", () => thm_store.get("FrontierFrontierSubset")),
       ],
     ),
   ))
-}
-
-///|
-/// `FRONTIER_FRONTIER_SUBSET`
-pub fn frontier_frontier_subset() -> @kernel.Thm {
-  thm_store.get("FRONTIER_FRONTIER_SUBSET")
 }
 
 ///|
@@ -14237,21 +11723,15 @@ fn step_796() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("interior_DEF", () => interior_def_v1()),
-        @readable.Thm("frontier_DEF", () => frontier_def_v1()),
-        @readable.Thm("closure_DEF", () => closure_def_v1()),
-        @readable.Thm("InteriorFrontier", () => interiorfrontier()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("interior_DEF", () => thm_store.get("interior_DEF")),
+        @readable.Thm("frontier_DEF", () => thm_store.get("frontier_DEF")),
+        @readable.Thm("closure_DEF", () => thm_store.get("closure_DEF")),
+        @readable.Thm("InteriorFrontier", () => thm_store.get("InteriorFrontier")),
       ],
     ),
   ))
-}
-
-///|
-/// `INTERIOR_FRONTIER`
-pub fn interior_frontier() -> @kernel.Thm {
-  thm_store.get("INTERIOR_FRONTIER")
 }
 
 ///|
@@ -14262,20 +11742,14 @@ fn step_797() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("OPEN_IN", () => open_in()),
-        @readable.Thm("CLOSED_IN", () => closed_in_v1()),
-        @readable.Thm("interior_DEF", () => interior_def_v1()),
-        @readable.Thm("frontier_DEF", () => frontier_def_v1()),
-        @readable.Thm("InteriorFrontierEmpty", () => interiorfrontierempty()),
+        @readable.Thm("OPEN_IN", () => thm_store.get("OPEN_IN")),
+        @readable.Thm("CLOSED_IN", () => thm_store.get("CLOSED_IN")),
+        @readable.Thm("interior_DEF", () => thm_store.get("interior_DEF")),
+        @readable.Thm("frontier_DEF", () => thm_store.get("frontier_DEF")),
+        @readable.Thm("InteriorFrontierEmpty", () => thm_store.get("InteriorFrontierEmpty")),
       ],
     ),
   ))
-}
-
-///|
-/// `INTERIOR_FRONTIER_EMPTY`
-pub fn interior_frontier_empty() -> @kernel.Thm {
-  thm_store.get("INTERIOR_FRONTIER_EMPTY")
 }
 
 ///|
@@ -14286,19 +11760,13 @@ fn step_798() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("frontier_DEF", () => frontier_def_v1()),
-        @readable.Thm("UnionFrontier", () => unionfrontier()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("frontier_DEF", () => thm_store.get("frontier_DEF")),
+        @readable.Thm("UnionFrontier", () => thm_store.get("UnionFrontier")),
       ],
     ),
   ))
-}
-
-///|
-/// `UNION_FRONTIER`
-pub fn union_frontier() -> @kernel.Thm {
-  thm_store.get("UNION_FRONTIER")
 }
 
 ///|
@@ -14309,20 +11777,14 @@ fn step_800() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("connected_DEF", () => connected_def_v1()),
-        @readable.Thm("frontier_DEF", () => frontier_def_v1()),
-        @readable.Thm("ConnectedInterFrontier", () => connectedinterfrontier()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("connected_DEF", () => thm_store.get("connected_DEF")),
+        @readable.Thm("frontier_DEF", () => thm_store.get("frontier_DEF")),
+        @readable.Thm("ConnectedInterFrontier", () => thm_store.get("ConnectedInterFrontier")),
       ],
     ),
   ))
-}
-
-///|
-/// `CONNECTED_INTER_FRONTIER`
-pub fn connected_inter_frontier() -> @kernel.Thm {
-  thm_store.get("CONNECTED_INTER_FRONTIER")
 }
 
 ///|
@@ -14333,25 +11795,19 @@ fn step_802() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("CLOSED_IN", () => closed_in_v1()),
-        @readable.Thm("interior_DEF", () => interior_def_v1()),
-        @readable.Thm("OPEN_IN", () => open_in()),
-        @readable.Thm("frontier_DEF", () => frontier_def_v1()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("CLOSED_IN", () => thm_store.get("CLOSED_IN")),
+        @readable.Thm("interior_DEF", () => thm_store.get("interior_DEF")),
+        @readable.Thm("OPEN_IN", () => thm_store.get("OPEN_IN")),
+        @readable.Thm("frontier_DEF", () => thm_store.get("frontier_DEF")),
         @readable.Thm(
           "InteriorClosedEqEmptyAsFrontier",
-          () => interiorclosedeqemptyasfrontier(),
+          () => thm_store.get("InteriorClosedEqEmptyAsFrontier"),
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `INTERIOR_CLOSED_EQ_EMPTY_AS_FRONTIER`
-pub fn interior_closed_eq_empty_as_frontier() -> @kernel.Thm {
-  thm_store.get("INTERIOR_CLOSED_EQ_EMPTY_AS_FRONTIER")
 }
 
 ///|
@@ -14362,20 +11818,14 @@ fn step_804() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("frontier_DEF", () => frontier_def_v1()),
-        @readable.Thm("closure_DEF", () => closure_def_v1()),
-        @readable.Thm("FrontierUnion", () => frontierunion()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("frontier_DEF", () => thm_store.get("frontier_DEF")),
+        @readable.Thm("closure_DEF", () => thm_store.get("closure_DEF")),
+        @readable.Thm("FrontierUnion", () => thm_store.get("FrontierUnion")),
       ],
     ),
   ))
-}
-
-///|
-/// `FRONTIER_UNION`
-pub fn frontier_union() -> @kernel.Thm {
-  thm_store.get("FRONTIER_UNION")
 }
 
 ///|
@@ -14386,20 +11836,14 @@ fn step_806() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("closure_DEF", () => closure_def_v1()),
-        @readable.Thm("frontier_DEF", () => frontier_def_v1()),
-        @readable.Thm("ClosureUnionFrontier", () => closureunionfrontier()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("closure_DEF", () => thm_store.get("closure_DEF")),
+        @readable.Thm("frontier_DEF", () => thm_store.get("frontier_DEF")),
+        @readable.Thm("ClosureUnionFrontier", () => thm_store.get("ClosureUnionFrontier")),
       ],
     ),
   ))
-}
-
-///|
-/// `CLOSURE_UNION_FRONTIER`
-pub fn closure_union_frontier() -> @kernel.Thm {
-  thm_store.get("CLOSURE_UNION_FRONTIER")
 }
 
 ///|
@@ -14410,20 +11854,14 @@ fn step_808() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("frontier_DEF", () => frontier_def_v1()),
-        @readable.Thm("interior_DEF", () => interior_def_v1()),
-        @readable.Thm("FrontierInteriorSubset", () => frontierinteriorsubset()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("frontier_DEF", () => thm_store.get("frontier_DEF")),
+        @readable.Thm("interior_DEF", () => thm_store.get("interior_DEF")),
+        @readable.Thm("FrontierInteriorSubset", () => thm_store.get("FrontierInteriorSubset")),
       ],
     ),
   ))
-}
-
-///|
-/// `FRONTIER_INTERIOR_SUBSET`
-pub fn frontier_interior_subset() -> @kernel.Thm {
-  thm_store.get("FRONTIER_INTERIOR_SUBSET")
 }
 
 ///|
@@ -14434,20 +11872,14 @@ fn step_810() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("frontier_DEF", () => frontier_def_v1()),
-        @readable.Thm("closure_DEF", () => closure_def_v1()),
-        @readable.Thm("FrontierClosureSubset", () => frontierclosuresubset()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("frontier_DEF", () => thm_store.get("frontier_DEF")),
+        @readable.Thm("closure_DEF", () => thm_store.get("closure_DEF")),
+        @readable.Thm("FrontierClosureSubset", () => thm_store.get("FrontierClosureSubset")),
       ],
     ),
   ))
-}
-
-///|
-/// `FRONTIER_CLOSURE_SUBSET`
-pub fn frontier_closure_subset() -> @kernel.Thm {
-  thm_store.get("FRONTIER_CLOSURE_SUBSET")
 }
 
 ///|
@@ -14458,20 +11890,14 @@ fn step_812() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("frontier_DEF", () => frontier_def_v1()),
-        @readable.Thm("interior_DEF", () => interior_def_v1()),
-        @readable.Thm("SetDiffFrontier", () => setdifffrontier()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("frontier_DEF", () => thm_store.get("frontier_DEF")),
+        @readable.Thm("interior_DEF", () => thm_store.get("interior_DEF")),
+        @readable.Thm("SetDiffFrontier", () => thm_store.get("SetDiffFrontier")),
       ],
     ),
   ))
-}
-
-///|
-/// `SET_DIFF_FRONTIER`
-pub fn set_diff_frontier() -> @kernel.Thm {
-  thm_store.get("SET_DIFF_FRONTIER")
 }
 
 ///|
@@ -14482,20 +11908,14 @@ fn step_814() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("SUBSET_UNIV", () => @sets.subset_univ()),
-        @readable.Thm("TOPSPACE_EUCLIDEAN", () => topspace_euclidean()),
-        @readable.Thm("frontier_DEF", () => frontier_def_v1()),
-        @readable.Thm("closure_DEF", () => closure_def_v1()),
-        @readable.Thm("FrontierInterSubsetInter", () => frontierintersubsetinter()),
+        @readable.Thm("SUBSET_UNIV", () => @sets.thm("SUBSET_UNIV")),
+        @readable.Thm("TOPSPACE_EUCLIDEAN", () => thm_store.get("TOPSPACE_EUCLIDEAN")),
+        @readable.Thm("frontier_DEF", () => thm_store.get("frontier_DEF")),
+        @readable.Thm("closure_DEF", () => thm_store.get("closure_DEF")),
+        @readable.Thm("FrontierInterSubsetInter", () => thm_store.get("FrontierInterSubsetInter")),
       ],
     ),
   ))
-}
-
-///|
-/// `FRONTIER_INTER_SUBSET_INTER`
-pub fn frontier_inter_subset_inter() -> @kernel.Thm {
-  thm_store.get("FRONTIER_INTER_SUBSET_INTER")
 }
 
 ///|

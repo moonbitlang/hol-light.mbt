@@ -4,22 +4,22 @@
 let thm_store : @theory.Store = @theory.store("class")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// ETA_AX
 fn step_1() -> Unit raise {
   thm_store.set("ETA_AX", @kernel.new_axiom(@term_syntax.parse_term("∀ t : (A) -> B, ((x : A) => t(x)) == t")))
 }
 
 ///|
-/// `ETA_AX`
-pub fn eta_ax() -> @kernel.Thm {
-  thm_store.get("ETA_AX")
-}
-
-///|
 /// ETA_CONV
 fn step_2() -> Unit raise {
   let t = @term_syntax.parse_term("(t : (A) -> B)")
-  let t1 = @tactics.match_accept_tac(eta_ax())
+  let t1 = @tactics.match_accept_tac(thm_store.get("ETA_AX"))
   let pth = @tactics.prove(@term_syntax.parse_term("((x : A) => (t : (A) -> B)(x)) == t"), t1)
   eta_conv_c.set(fn(x2 : @kernel.Term) -> @kernel.Thm raise {
     let tm = x2
@@ -58,7 +58,7 @@ pub fn eta_conv(x : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// EQ_EXT
 fn step_3() -> Unit raise {
-  let t15 = @simp.rewrite_tac(@list.List([eta_ax()]))
+  let t15 = @simp.rewrite_tac(@list.List([thm_store.get("ETA_AX")]))
   let t11 = @term_syntax.parse_term("(x : A)")
   let t8 = @term_syntax.parse_term("(x : A)")
   let t14 = @tactics.disch_then(fn(
@@ -164,15 +164,9 @@ fn step_3() -> Unit raise {
 }
 
 ///|
-/// `EQ_EXT`
-pub fn eq_ext() -> @kernel.Thm {
-  thm_store.get("EQ_EXT")
-}
-
-///|
 /// FUN_EQ_THM
 fn step_4() -> Unit raise {
-  let t20 = @tactics.match_accept_tac(eq_ext())
+  let t20 = @tactics.match_accept_tac(thm_store.get("EQ_EXT"))
   let t21 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(
@@ -238,12 +232,6 @@ fn step_4() -> Unit raise {
       t22,
     ),
   )
-}
-
-///|
-/// `FUN_EQ_THM`
-pub fn fun_eq_thm() -> @kernel.Thm {
-  thm_store.get("FUN_EQ_THM")
 }
 
 ///|
@@ -324,12 +312,6 @@ fn step_10() -> Unit raise {
 }
 
 ///|
-/// `SELECT_AX`
-pub fn select_ax() -> @kernel.Thm {
-  thm_store.get("SELECT_AX")
-}
-
-///|
 /// EXISTS_THM
 fn step_11() -> Unit raise {
   let t45 = @tactics.pop_assum(fn(
@@ -385,7 +367,7 @@ fn step_11() -> Unit raise {
     ),
     t45,
   )
-  let t41 = @tactics.match_accept_tac(select_ax())
+  let t41 = @tactics.match_accept_tac(thm_store.get("SELECT_AX"))
   let t47 = @list.List([
     @tactics.then_tac(
       @tactics.disch_then(
@@ -458,14 +440,14 @@ fn step_11() -> Unit raise {
         })(x36),
       )
     },
-    @list.List([@equal.gsym(eta_ax())]),
+    @list.List([@equal.gsym(thm_store.get("ETA_AX"))]),
   )
   let t29 = @tactics.x_gen_tac(@term_syntax.parse_term("(P : (A) -> Bool)"))
   let t48 = @tactics.thenl(
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.then_tac(
-          @tactics.then_tac(@tactics.match_mp_tac(eq_ext()), @tactics.beta_tac),
+          @tactics.then_tac(@tactics.match_mp_tac(thm_store.get("EQ_EXT")), @tactics.beta_tac),
           t29,
         ),
         t37,
@@ -480,16 +462,10 @@ fn step_11() -> Unit raise {
 }
 
 ///|
-/// `EXISTS_THM`
-pub fn exists_thm() -> @kernel.Thm {
-  thm_store.get("EXISTS_THM")
-}
-
-///|
 /// SELECT_RULE
 fn step_12() -> Unit raise {
   let p = @term_syntax.parse_term("(P : (A) -> Bool)")
-  let t49 = @simp.simp_tac(@list.List([select_ax(), eta_ax()]))
+  let t49 = @simp.simp_tac(@list.List([thm_store.get("SELECT_AX"), thm_store.get("ETA_AX")]))
   let pth = @tactics.prove(
     @term_syntax.parse_term("op_q((P : (A) -> Bool)) → P(select(P))"),
     t49,
@@ -534,7 +510,7 @@ fn step_13() -> Unit raise {
   let p = @term_syntax.parse_term("(P : (A) -> Bool)")
   let t51 = @tactics.then_tac(
     @tactics.then_tac(
-      @simp.rewrite_tac(@list.List([exists_thm()])),
+      @simp.rewrite_tac(@list.List([thm_store.get("EXISTS_THM")])),
       @tactics.beta_tac,
     ),
     @tactics.refl_tac,
@@ -601,15 +577,9 @@ fn step_14() -> Unit raise {
 }
 
 ///|
-/// `SELECT_REFL`
-pub fn select_refl() -> @kernel.Thm {
-  thm_store.get("SELECT_REFL")
-}
-
-///|
 /// SELECT_UNIQUE
 fn step_15() -> Unit raise {
-  let t65 = @simp.asm_rewrite_tac(@list.List([select_refl()]))
+  let t65 = @simp.asm_rewrite_tac(@list.List([thm_store.get("SELECT_REFL")]))
   let t64 = @simp.gen_rewrite_tac(
     fn(
       x63 : (@kernel.Term) -> @kernel.Thm raise,
@@ -628,7 +598,7 @@ fn step_15() -> Unit raise {
         })(x63),
       )
     },
-    @list.List([@equal.gsym(eta_ax())]),
+    @list.List([@equal.gsym(thm_store.get("ETA_AX"))]),
   )
   let t66 = @tactics.then_tac(
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t64),
@@ -643,15 +613,9 @@ fn step_15() -> Unit raise {
 }
 
 ///|
-/// `SELECT_UNIQUE`
-pub fn select_unique() -> @kernel.Thm {
-  thm_store.get("SELECT_UNIQUE")
-}
-
-///|
 /// class.ml:113
 fn step_16() -> Unit raise {
-  @simp.extend_basic_rewrites(@list.List([select_refl()]))
+  @simp.extend_basic_rewrites(@list.List([thm_store.get("SELECT_REFL")]))
 }
 
 ///|
@@ -699,7 +663,7 @@ pub fn new_type_definition(
     Failure(_) => {
       let th0 = @equal.conv_rule(
         @equal.thenc(
-          @equal.rator_conv(@simp.rewr_conv(exists_thm())),
+          @equal.rator_conv(@simp.rewr_conv(thm_store.get("EXISTS_THM"))),
           @equal.beta_conv,
         ),
         th,
@@ -900,12 +864,6 @@ fn step_18() -> Unit raise {
 }
 
 ///|
-/// `EXCLUDED_MIDDLE`
-pub fn excluded_middle() -> @kernel.Thm {
-  thm_store.get("EXCLUDED_MIDDLE")
-}
-
-///|
 /// BOOL_CASES_AX
 fn step_19() -> Unit raise {
   let t88 = @simp.asm_rewrite_tac(@list.List([]))
@@ -913,7 +871,7 @@ fn step_19() -> Unit raise {
     @tactics.then_tac(
       @tactics.gen_tac,
       @tactics.disj_cases_tac(
-        @bool.spec(@term_syntax.parse_term("(t : Bool)"), excluded_middle()),
+        @bool.spec(@term_syntax.parse_term("(t : Bool)"), thm_store.get("EXCLUDED_MIDDLE")),
       ),
     ),
     t88,
@@ -924,23 +882,17 @@ fn step_19() -> Unit raise {
 }
 
 ///|
-/// `BOOL_CASES_AX`
-pub fn bool_cases_ax() -> @kernel.Thm {
-  thm_store.get("BOOL_CASES_AX")
-}
-
-///|
 /// `BOOL_CASES_TAC`
 pub fn bool_cases_tac(x90 : @kernel.Term) -> @tactics.Tactic raise {
   let p = x90
-  @tactics.struct_cases_tac(@bool.spec(p, bool_cases_ax()))
+  @tactics.struct_cases_tac(@bool.spec(p, thm_store.get("BOOL_CASES_AX")))
 }
 
 ///|
 /// `ASM_CASES_TAC`
 pub fn asm_cases_tac(x92 : @kernel.Term) -> @tactics.Tactic raise {
   let t = x92
-  @tactics.disj_cases_tac(@bool.spec(t, excluded_middle()))
+  @tactics.disj_cases_tac(@bool.spec(t, thm_store.get("EXCLUDED_MIDDLE")))
 }
 
 ///|
@@ -1326,12 +1278,6 @@ fn step_21() -> Unit raise {
 }
 
 ///|
-/// `DE_MORGAN_THM`
-pub fn de_morgan_thm() -> @kernel.Thm {
-  thm_store.get("DE_MORGAN_THM")
-}
-
-///|
 /// NOT_CLAUSES
 fn step_22() -> Unit raise {
   thm_store.set("NOT_CLAUSES",
@@ -1339,12 +1285,6 @@ fn step_22() -> Unit raise {
       @term_syntax.parse_term("(∀ t : Bool, !!t == t) && !true == false && !false == true"),
     ),
   )
-}
-
-///|
-/// `NOT_CLAUSES`
-pub fn not_clauses() -> @kernel.Thm {
-  thm_store.get("NOT_CLAUSES")
 }
 
 ///|
@@ -1356,12 +1296,6 @@ fn step_23() -> Unit raise {
 }
 
 ///|
-/// `NOT_IMP`
-pub fn not_imp() -> @kernel.Thm {
-  thm_store.get("NOT_IMP")
-}
-
-///|
 /// CONTRAPOS_THM
 fn step_24() -> Unit raise {
   thm_store.set("CONTRAPOS_THM",
@@ -1370,15 +1304,9 @@ fn step_24() -> Unit raise {
 }
 
 ///|
-/// `CONTRAPOS_THM`
-pub fn contrapos_thm() -> @kernel.Thm {
-  thm_store.get("CONTRAPOS_THM")
-}
-
-///|
 /// class.ml:195
 fn step_25() -> Unit raise {
-  @simp.extend_basic_rewrites(@list.List([@bool.conjunct1(not_clauses())]))
+  @simp.extend_basic_rewrites(@list.List([@bool.conjunct1(thm_store.get("NOT_CLAUSES"))]))
 }
 
 ///|
@@ -1674,15 +1602,9 @@ fn step_29() -> Unit raise {
 }
 
 ///|
-/// `NOT_EXISTS_THM`
-pub fn not_exists_thm() -> @kernel.Thm {
-  thm_store.get("NOT_EXISTS_THM")
-}
-
-///|
 /// EXISTS_NOT_THM
 fn step_30() -> Unit raise {
-  let t136 = @simp.rewrite_tac(@list.List([not_exists_thm()]))
+  let t136 = @simp.rewrite_tac(@list.List([thm_store.get("NOT_EXISTS_THM")]))
   let t137 = @tactics.then_tac(
     @simp.once_rewrite_tac(
       @list.List([taut_v1(@term_syntax.parse_term("((a : Bool) == !(b : Bool)) == (!a == b)"))]),
@@ -1698,15 +1620,9 @@ fn step_30() -> Unit raise {
 }
 
 ///|
-/// `EXISTS_NOT_THM`
-pub fn exists_not_thm() -> @kernel.Thm {
-  thm_store.get("EXISTS_NOT_THM")
-}
-
-///|
 /// NOT_FORALL_THM
 fn step_31() -> Unit raise {
-  let t138 = @tactics.match_accept_tac(@equal.gsym(exists_not_thm()))
+  let t138 = @tactics.match_accept_tac(@equal.gsym(thm_store.get("EXISTS_NOT_THM")))
   thm_store.set("NOT_FORALL_THM",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (A) -> Bool, !(∀ x : A, P(x)) == (∃ x : A, !P(x))"),
@@ -1716,27 +1632,15 @@ fn step_31() -> Unit raise {
 }
 
 ///|
-/// `NOT_FORALL_THM`
-pub fn not_forall_thm() -> @kernel.Thm {
-  thm_store.get("NOT_FORALL_THM")
-}
-
-///|
 /// FORALL_NOT_THM
 fn step_32() -> Unit raise {
-  let t139 = @tactics.match_accept_tac(@equal.gsym(not_exists_thm()))
+  let t139 = @tactics.match_accept_tac(@equal.gsym(thm_store.get("NOT_EXISTS_THM")))
   thm_store.set("FORALL_NOT_THM",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (A) -> Bool, (∀ x : A, !P(x)) == !(∃ x : A, P(x))"),
       t139,
     ),
   )
-}
-
-///|
-/// `FORALL_NOT_THM`
-pub fn forall_not_thm() -> @kernel.Thm {
-  thm_store.get("FORALL_NOT_THM")
 }
 
 ///|
@@ -1764,16 +1668,10 @@ fn step_33() -> Unit raise {
 }
 
 ///|
-/// `FORALL_BOOL_THM`
-pub fn forall_bool_thm() -> @kernel.Thm {
-  thm_store.get("FORALL_BOOL_THM")
-}
-
-///|
 /// EXISTS_BOOL_THM
 fn step_34() -> Unit raise {
   let t144 = @simp.rewrite_tac(
-    @list.List([de_morgan_thm(), not_exists_thm(), forall_bool_thm()]),
+    @list.List([thm_store.get("DE_MORGAN_THM"), thm_store.get("NOT_EXISTS_THM"), thm_store.get("FORALL_BOOL_THM")]),
   )
   let t145 = @tactics.then_tac(
     @tactics.match_mp_tac(
@@ -1787,19 +1685,13 @@ fn step_34() -> Unit raise {
 }
 
 ///|
-/// `EXISTS_BOOL_THM`
-pub fn exists_bool_thm() -> @kernel.Thm {
-  thm_store.get("EXISTS_BOOL_THM")
-}
-
-///|
 /// LEFT_FORALL_OR_THM
 fn step_35() -> Unit raise {
   let t147 = @simp.rewrite_tac(
     @list.List([
-      not_forall_thm(),
-      de_morgan_thm(),
-      @theorems.left_exists_and_thm(),
+      thm_store.get("NOT_FORALL_THM"),
+      thm_store.get("DE_MORGAN_THM"),
+      @theorems.thm("LEFT_EXISTS_AND_THM"),
     ]),
   )
   let t146 = @simp.once_rewrite_tac(
@@ -1818,19 +1710,13 @@ fn step_35() -> Unit raise {
 }
 
 ///|
-/// `LEFT_FORALL_OR_THM`
-pub fn left_forall_or_thm() -> @kernel.Thm {
-  thm_store.get("LEFT_FORALL_OR_THM")
-}
-
-///|
 /// RIGHT_FORALL_OR_THM
 fn step_36() -> Unit raise {
   let t150 = @simp.rewrite_tac(
     @list.List([
-      not_forall_thm(),
-      de_morgan_thm(),
-      @theorems.right_exists_and_thm(),
+      thm_store.get("NOT_FORALL_THM"),
+      thm_store.get("DE_MORGAN_THM"),
+      @theorems.thm("RIGHT_EXISTS_AND_THM"),
     ]),
   )
   let t149 = @simp.once_rewrite_tac(
@@ -1849,15 +1735,9 @@ fn step_36() -> Unit raise {
 }
 
 ///|
-/// `RIGHT_FORALL_OR_THM`
-pub fn right_forall_or_thm() -> @kernel.Thm {
-  thm_store.get("RIGHT_FORALL_OR_THM")
-}
-
-///|
 /// LEFT_OR_FORALL_THM
 fn step_37() -> Unit raise {
-  let t152 = @tactics.match_accept_tac(@equal.gsym(left_forall_or_thm()))
+  let t152 = @tactics.match_accept_tac(@equal.gsym(thm_store.get("LEFT_FORALL_OR_THM")))
   thm_store.set("LEFT_OR_FORALL_THM",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (A) -> Bool, ∀ Q : Bool, ((∀ x : A, P(x)) || Q) == (∀ x : A, P(x) || Q)"),
@@ -1867,15 +1747,9 @@ fn step_37() -> Unit raise {
 }
 
 ///|
-/// `LEFT_OR_FORALL_THM`
-pub fn left_or_forall_thm() -> @kernel.Thm {
-  thm_store.get("LEFT_OR_FORALL_THM")
-}
-
-///|
 /// RIGHT_OR_FORALL_THM
 fn step_38() -> Unit raise {
-  let t153 = @tactics.match_accept_tac(@equal.gsym(right_forall_or_thm()))
+  let t153 = @tactics.match_accept_tac(@equal.gsym(thm_store.get("RIGHT_FORALL_OR_THM")))
   thm_store.set("RIGHT_OR_FORALL_THM",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : Bool, ∀ Q : (A) -> Bool, (P || (∀ x : A, Q(x))) == (∀ x : A, P || Q(x))"),
@@ -1885,16 +1759,10 @@ fn step_38() -> Unit raise {
 }
 
 ///|
-/// `RIGHT_OR_FORALL_THM`
-pub fn right_or_forall_thm() -> @kernel.Thm {
-  thm_store.get("RIGHT_OR_FORALL_THM")
-}
-
-///|
 /// LEFT_IMP_FORALL_THM
 fn step_39() -> Unit raise {
   let t155 = @simp.rewrite_tac(
-    @list.List([not_exists_thm(), not_imp(), @theorems.left_and_forall_thm()]),
+    @list.List([thm_store.get("NOT_EXISTS_THM"), thm_store.get("NOT_IMP"), @theorems.thm("LEFT_AND_FORALL_THM")]),
   )
   let t154 = @simp.once_rewrite_tac(
     @list.List([taut_v1(@term_syntax.parse_term("((a : Bool) == (b : Bool)) == (!a == !b)"))]),
@@ -1912,15 +1780,9 @@ fn step_39() -> Unit raise {
 }
 
 ///|
-/// `LEFT_IMP_FORALL_THM`
-pub fn left_imp_forall_thm() -> @kernel.Thm {
-  thm_store.get("LEFT_IMP_FORALL_THM")
-}
-
-///|
 /// LEFT_EXISTS_IMP_THM
 fn step_40() -> Unit raise {
-  let t157 = @tactics.match_accept_tac(@equal.gsym(left_imp_forall_thm()))
+  let t157 = @tactics.match_accept_tac(@equal.gsym(thm_store.get("LEFT_IMP_FORALL_THM")))
   thm_store.set("LEFT_EXISTS_IMP_THM",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (A) -> Bool, ∀ Q : Bool, (∃ x : A, P(x) → Q) == ((∀ x : A, P(x)) → Q)"),
@@ -1930,16 +1792,10 @@ fn step_40() -> Unit raise {
 }
 
 ///|
-/// `LEFT_EXISTS_IMP_THM`
-pub fn left_exists_imp_thm() -> @kernel.Thm {
-  thm_store.get("LEFT_EXISTS_IMP_THM")
-}
-
-///|
 /// RIGHT_IMP_EXISTS_THM
 fn step_41() -> Unit raise {
   let t159 = @simp.rewrite_tac(
-    @list.List([not_exists_thm(), not_imp(), @theorems.right_and_forall_thm()]),
+    @list.List([thm_store.get("NOT_EXISTS_THM"), thm_store.get("NOT_IMP"), @theorems.thm("RIGHT_AND_FORALL_THM")]),
   )
   let t158 = @simp.once_rewrite_tac(
     @list.List([taut_v1(@term_syntax.parse_term("((a : Bool) == (b : Bool)) == (!a == !b)"))]),
@@ -1957,27 +1813,15 @@ fn step_41() -> Unit raise {
 }
 
 ///|
-/// `RIGHT_IMP_EXISTS_THM`
-pub fn right_imp_exists_thm() -> @kernel.Thm {
-  thm_store.get("RIGHT_IMP_EXISTS_THM")
-}
-
-///|
 /// RIGHT_EXISTS_IMP_THM
 fn step_42() -> Unit raise {
-  let t161 = @tactics.match_accept_tac(@equal.gsym(right_imp_exists_thm()))
+  let t161 = @tactics.match_accept_tac(@equal.gsym(thm_store.get("RIGHT_IMP_EXISTS_THM")))
   thm_store.set("RIGHT_EXISTS_IMP_THM",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : Bool, ∀ Q : (A) -> Bool, (∃ x : A, P → Q(x)) == (P → (∃ x : A, Q(x)))"),
       t161,
     ),
   )
-}
-
-///|
-/// `RIGHT_EXISTS_IMP_THM`
-pub fn right_exists_imp_thm() -> @kernel.Thm {
-  thm_store.get("RIGHT_EXISTS_IMP_THM")
 }
 
 ///|
@@ -1991,27 +1835,15 @@ fn step_43() -> Unit raise {
 }
 
 ///|
-/// `COND_DEF`
-pub fn cond_def() -> @kernel.Thm {
-  thm_store.get("COND_DEF")
-}
-
-///|
 /// COND_CLAUSES
 fn step_44() -> Unit raise {
-  let t162 = @simp.rewrite_tac(@list.List([cond_def()]))
+  let t162 = @simp.rewrite_tac(@list.List([thm_store.get("COND_DEF")]))
   thm_store.set("COND_CLAUSES",
     @tactics.prove(
       @term_syntax.parse_term("∀ t1 : A, ∀ t2 : A, (if true { t1 } else { t2 }) == t1 && (if false { t1 } else { t2 }) == t2"),
       t162,
     ),
   )
-}
-
-///|
-/// `COND_CLAUSES`
-pub fn cond_clauses() -> @kernel.Thm {
-  thm_store.get("COND_CLAUSES")
 }
 
 ///|
@@ -2071,7 +1903,7 @@ pub fn dest_cond(
 ///|
 /// class.ml:340
 fn step_45() -> Unit raise {
-  @simp.extend_basic_rewrites(@list.List([cond_clauses()]))
+  @simp.extend_basic_rewrites(@list.List([thm_store.get("COND_CLAUSES")]))
 }
 
 ///|
@@ -2092,12 +1924,6 @@ fn step_46() -> Unit raise {
 }
 
 ///|
-/// `COND_EXPAND`
-pub fn cond_expand() -> @kernel.Thm {
-  thm_store.get("COND_EXPAND")
-}
-
-///|
 /// COND_ID
 fn step_47() -> Unit raise {
   let t172 = @simp.rewrite_tac(@list.List([]))
@@ -2112,12 +1938,6 @@ fn step_47() -> Unit raise {
       t173,
     ),
   )
-}
-
-///|
-/// `COND_ID`
-pub fn cond_id() -> @kernel.Thm {
-  thm_store.get("COND_ID")
 }
 
 ///|
@@ -2138,12 +1958,6 @@ fn step_48() -> Unit raise {
 }
 
 ///|
-/// `COND_RAND`
-pub fn cond_rand() -> @kernel.Thm {
-  thm_store.get("COND_RAND")
-}
-
-///|
 /// COND_RATOR
 fn step_49() -> Unit raise {
   let t178 = @simp.rewrite_tac(@list.List([]))
@@ -2161,15 +1975,9 @@ fn step_49() -> Unit raise {
 }
 
 ///|
-/// `COND_RATOR`
-pub fn cond_rator() -> @kernel.Thm {
-  thm_store.get("COND_RATOR")
-}
-
-///|
 /// COND_ABS
 fn step_50() -> Unit raise {
-  let t181 = @simp.rewrite_tac(@list.List([eta_ax()]))
+  let t181 = @simp.rewrite_tac(@list.List([thm_store.get("ETA_AX")]))
   let t180 = bool_cases_tac(@term_syntax.parse_term("(b : Bool)"))
   let t182 = @tactics.then_tac(
     @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t180),
@@ -2181,12 +1989,6 @@ fn step_50() -> Unit raise {
       t182,
     ),
   )
-}
-
-///|
-/// `COND_ABS`
-pub fn cond_abs() -> @kernel.Thm {
-  thm_store.get("COND_ABS")
 }
 
 ///|
@@ -2204,12 +2006,6 @@ fn step_51() -> Unit raise {
       t185,
     ),
   )
-}
-
-///|
-/// `COND_SWAP`
-pub fn cond_swap() -> @kernel.Thm {
-  thm_store.get("COND_SWAP")
 }
 
 ///|
@@ -2610,16 +2406,10 @@ fn step_53() -> Unit raise {
 }
 
 ///|
-/// `MONO_COND`
-pub fn mono_cond() -> @kernel.Thm {
-  thm_store.get("MONO_COND")
-}
-
-///|
 /// class.ml:393
 fn step_54() -> Unit {
   @ind_defs.monotonicity_theorems().val = @ind_defs.monotonicity_theorems().val.prepend(
-    mono_cond(),
+    thm_store.get("MONO_COND"),
   )
   ()
 }
@@ -2641,16 +2431,10 @@ fn step_55() -> Unit raise {
 }
 
 ///|
-/// `COND_ELIM_THM`
-pub fn cond_elim_thm() -> @kernel.Thm {
-  thm_store.get("COND_ELIM_THM")
-}
-
-///|
 /// COND_ELIM_CONV
 fn step_56() -> Unit raise {
   cond_elim_conv_c.set(
-    @drule.higher_rewrite_conv(@list.List([cond_elim_thm()]))(true),
+    @drule.higher_rewrite_conv(@list.List([thm_store.get("COND_ELIM_THM")]))(true),
   )
 }
 
@@ -2839,16 +2623,10 @@ fn step_58() -> Unit raise {
 }
 
 ///|
-/// `SKOLEM_THM`
-pub fn skolem_thm() -> @kernel.Thm {
-  thm_store.get("SKOLEM_THM")
-}
-
-///|
 /// SKOLEM_THM_GEN
 fn step_59() -> Unit raise {
   let t229 = @simp.rewrite_tac(
-    @list.List([right_imp_exists_thm(), skolem_thm()]),
+    @list.List([thm_store.get("RIGHT_IMP_EXISTS_THM"), thm_store.get("SKOLEM_THM")]),
   )
   thm_store.set("SKOLEM_THM_GEN",
     @tactics.prove(
@@ -2859,17 +2637,11 @@ fn step_59() -> Unit raise {
 }
 
 ///|
-/// `SKOLEM_THM_GEN`
-pub fn skolem_thm_gen() -> @kernel.Thm {
-  thm_store.get("SKOLEM_THM_GEN")
-}
-
-///|
 /// UNIQUE_SKOLEM_ALT
 fn step_60() -> Unit raise {
   let t230 = @tactics.then_tac(
     @tactics.gen_tac,
-    @simp.rewrite_tac(@list.List([@theorems.exists_unique_alt(), skolem_thm()])),
+    @simp.rewrite_tac(@list.List([@theorems.thm("EXISTS_UNIQUE_ALT"), thm_store.get("SKOLEM_THM")])),
   )
   thm_store.set("UNIQUE_SKOLEM_ALT",
     @tactics.prove(
@@ -2877,12 +2649,6 @@ fn step_60() -> Unit raise {
       t230,
     ),
   )
-}
-
-///|
-/// `UNIQUE_SKOLEM_ALT`
-pub fn unique_skolem_alt() -> @kernel.Thm {
-  thm_store.get("UNIQUE_SKOLEM_ALT")
 }
 
 ///|
@@ -3061,7 +2827,7 @@ fn step_61() -> Unit raise {
   let t239 = @tactics.exists_tac(@term_syntax.parse_term("(x : A)"))
   let t238 = @tactics.first_assum(@tactics.match_mp_tac)
   let t237 = @tactics.x_gen_tac(@term_syntax.parse_term("(x : A)"))
-  let t236 = @simp.once_rewrite_tac(@list.List([fun_eq_thm()]))
+  let t236 = @simp.once_rewrite_tac(@list.List([thm_store.get("FUN_EQ_THM")]))
   let t264 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(
@@ -3135,9 +2901,9 @@ fn step_61() -> Unit raise {
             @tactics.gen_tac,
             @simp.rewrite_tac(
               @list.List([
-                @theorems.exists_unique_thm(),
-                skolem_thm(),
-                @theorems.forall_and_thm(),
+                @theorems.thm("EXISTS_UNIQUE_THM"),
+                thm_store.get("SKOLEM_THM"),
+                @theorems.thm("FORALL_AND_THM"),
               ]),
             ),
           ),
@@ -3155,12 +2921,6 @@ fn step_61() -> Unit raise {
       t265,
     ),
   )
-}
-
-///|
-/// `UNIQUE_SKOLEM_THM`
-pub fn unique_skolem_thm() -> @kernel.Thm {
-  thm_store.get("UNIQUE_SKOLEM_THM")
 }
 
 ///|
@@ -3188,7 +2948,7 @@ fn step_63() -> Unit raise {
 fn step_64() -> Unit raise {
   let t268 = @simp.asm_rewrite_tac(@list.List([]))
   let t267 = @tactics.disj_cases_tac(
-    @bool.spec(@term_syntax.parse_term("(x : Bool)"), bool_cases_ax()),
+    @bool.spec(@term_syntax.parse_term("(x : Bool)"), thm_store.get("BOOL_CASES_AX")),
   )
   let t269 = @tactics.then_tac(
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t267),
@@ -3197,12 +2957,6 @@ fn step_64() -> Unit raise {
   thm_store.set("bool_INDUCT",
     @tactics.prove(@term_syntax.parse_term("∀ P : (Bool) -> Bool, P(false) && P(true) → (∀ x : Bool, P(x))"), t269),
   )
-}
-
-///|
-/// `bool_INDUCT`
-pub fn bool_induct() -> @kernel.Thm {
-  thm_store.get("bool_INDUCT")
 }
 
 ///|
@@ -3222,16 +2976,10 @@ fn step_65() -> Unit raise {
 }
 
 ///|
-/// `bool_RECURSION`
-pub fn bool_recursion() -> @kernel.Thm {
-  thm_store.get("bool_RECURSION")
-}
-
-///|
 /// inductive_type_store
 fn step_66() -> Unit {
   inductive_type_store_c.set(Ref::{
-    val: @list.List([("bool", (2L, bool_induct(), bool_recursion()))]),
+    val: @list.List([("bool", (2L, thm_store.get("bool_INDUCT"), thm_store.get("bool_RECURSION")))]),
   })
 }
 

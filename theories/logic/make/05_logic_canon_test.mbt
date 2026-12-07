@@ -23,80 +23,80 @@ test "Logic/canon matches Logic/canon.ml" {
   log.show_theory_trace("Logic/canon")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("terms_RULES", () => sthm(@logic_canon.terms_rules()))
-  log.attempt("terms_INDUCT", () => sthm(@logic_canon.terms_induct()))
-  log.attempt("terms_CASES", () => sthm(@logic_canon.terms_cases()))
+  log.attempt("terms_RULES", () => sthm(@logic_canon.thm("terms_RULES")))
+  log.attempt("terms_INDUCT", () => sthm(@logic_canon.thm("terms_INDUCT")))
+  log.attempt("terms_CASES", () => sthm(@logic_canon.thm("terms_CASES")))
   log.attempt("STUPID_CANONDOM_LEMMA", () => {
-    sthm(@logic_canon.stupid_canondom_lemma())
+    sthm(@logic_canon.thm("STUPID_CANONDOM_LEMMA"))
   })
   log.attempt("FINITE_SUBSET_INSTANCE", () => {
-    sthm(@logic_canon.finite_subset_instance())
+    sthm(@logic_canon.thm("FINITE_SUBSET_INSTANCE"))
   })
   log.attempt("FINITE_SUBSET_SKOLEM", () => {
-    sthm(@logic_canon.finite_subset_skolem())
+    sthm(@logic_canon.thm("FINITE_SUBSET_SKOLEM"))
   })
-  log.attempt("VALUATION_EXISTS", () => sthm(@logic_canon.valuation_exists()))
+  log.attempt("VALUATION_EXISTS", () => sthm(@logic_canon.thm("VALUATION_EXISTS")))
   log.attempt("HOLDS_ITLIST_EXISTS", () => {
-    sthm(@logic_canon.holds_itlist_exists())
+    sthm(@logic_canon.thm("HOLDS_ITLIST_EXISTS"))
   })
-  log.attempt("canonical", () => sthm(@logic_canon.canonical()))
-  log.attempt("prop_of_model", () => sthm(@logic_canon.prop_of_model()))
-  log.attempt("canon_of_prop", () => sthm(@logic_canon.canon_of_prop()))
+  log.attempt("canonical", () => sthm(@logic_canon.thm("canonical")))
+  log.attempt("prop_of_model", () => sthm(@logic_canon.thm("prop_of_model")))
+  log.attempt("canon_of_prop", () => sthm(@logic_canon.thm("canon_of_prop")))
   log.attempt("PHOLDS_PROP_OF_MODEL", () => {
-    sthm(@logic_canon.pholds_prop_of_model())
+    sthm(@logic_canon.thm("PHOLDS_PROP_OF_MODEL"))
   })
   log.attempt("PROP_OF_CANON_OF_PROP", () => {
-    sthm(@logic_canon.prop_of_canon_of_prop())
+    sthm(@logic_canon.thm("PROP_OF_CANON_OF_PROP"))
   })
   log.attempt("HOLDS_CANON_OF_PROP", () => {
-    sthm(@logic_canon.holds_canon_of_prop())
+    sthm(@logic_canon.thm("HOLDS_CANON_OF_PROP"))
   })
   log.attempt("HOLDS_CANON_OF_PROP_GENERAL", () => {
-    sthm(@logic_canon.holds_canon_of_prop_general())
+    sthm(@logic_canon.thm("HOLDS_CANON_OF_PROP_GENERAL"))
   })
   log.attempt("CANONICAL_CANON_OF_PROP", () => {
-    sthm(@logic_canon.canonical_canon_of_prop())
+    sthm(@logic_canon.thm("CANONICAL_CANON_OF_PROP"))
   })
   log.attempt("INTERPRETATION_CANON_OF_PROP", () => {
-    sthm(@logic_canon.interpretation_canon_of_prop())
+    sthm(@logic_canon.thm("INTERPRETATION_CANON_OF_PROP"))
   })
   log.attempt("PROP_VALID_IMP_FOL_VALID", () => {
-    sthm(@logic_canon.prop_valid_imp_fol_valid())
+    sthm(@logic_canon.thm("PROP_VALID_IMP_FOL_VALID"))
   })
   log.attempt("FOL_VALID_IMP_PROP_VALID", () => {
-    sthm(@logic_canon.fol_valid_imp_prop_valid())
+    sthm(@logic_canon.thm("FOL_VALID_IMP_PROP_VALID"))
   })
   log.attempt("SATISFIES_PSATISFIES", () => {
-    sthm(@logic_canon.satisfies_psatisfies())
+    sthm(@logic_canon.thm("SATISFIES_PSATISFIES"))
   })
   log.attempt("PSATISFIES_INSTANCES", () => {
-    sthm(@logic_canon.psatisfies_instances())
+    sthm(@logic_canon.thm("PSATISFIES_INSTANCES"))
   })
   log.attempt("SATISFIES_INSTANCES", () => {
-    sthm(@logic_canon.satisfies_instances())
+    sthm(@logic_canon.thm("SATISFIES_INSTANCES"))
   })
   log.attempt("COMPACT_CANON_QFREE", () => {
-    sthm(@logic_canon.compact_canon_qfree())
+    sthm(@logic_canon.thm("COMPACT_CANON_QFREE"))
   })
   log.attempt("INTERPRETATION_RESTRICTLANGUAGE", () => {
-    sthm(@logic_canon.interpretation_restrictlanguage())
+    sthm(@logic_canon.thm("INTERPRETATION_RESTRICTLANGUAGE"))
   })
   log.attempt("INTERPRETATION_EXTENDLANGUAGE", () => {
-    sthm(@logic_canon.interpretation_extendlanguage())
+    sthm(@logic_canon.thm("INTERPRETATION_EXTENDLANGUAGE"))
   })
-  log.attempt("COMPACT_LS", () => sthm(@logic_canon.compact_ls()))
-  log.attempt("CANON", () => sthm(@logic_canon.canon()))
-  log.attempt("term_of_num", () => sthm(@logic_canon.term_of_num()))
-  log.attempt("TERM_OF_NUM", () => sthm(@logic_canon.term_of_num_v1()))
-  log.attempt("LOWMOD", () => sthm(@logic_canon.lowmod()))
-  log.attempt("LOWMOD_DOM_EMPTY", () => sthm(@logic_canon.lowmod_dom_empty()))
-  log.attempt("LOWMOD_TERMVAL", () => sthm(@logic_canon.lowmod_termval()))
-  log.attempt("LOWMOD_HOLDS", () => sthm(@logic_canon.lowmod_holds()))
+  log.attempt("COMPACT_LS", () => sthm(@logic_canon.thm("COMPACT_LS")))
+  log.attempt("CANON", () => sthm(@logic_canon.thm("CANON")))
+  log.attempt("term_of_num", () => sthm(@logic_canon.thm("term_of_num")))
+  log.attempt("TERM_OF_NUM", () => sthm(@logic_canon.thm("TERM_OF_NUM")))
+  log.attempt("LOWMOD", () => sthm(@logic_canon.thm("LOWMOD")))
+  log.attempt("LOWMOD_DOM_EMPTY", () => sthm(@logic_canon.thm("LOWMOD_DOM_EMPTY")))
+  log.attempt("LOWMOD_TERMVAL", () => sthm(@logic_canon.thm("LOWMOD_TERMVAL")))
+  log.attempt("LOWMOD_HOLDS", () => sthm(@logic_canon.thm("LOWMOD_HOLDS")))
   log.attempt("LOWMOD_INTERPRETATION", () => {
-    sthm(@logic_canon.lowmod_interpretation())
+    sthm(@logic_canon.thm("LOWMOD_INTERPRETATION"))
   })
-  log.attempt("LS", () => sthm(@logic_canon.ls()))
-  log.attempt("UNIFORMITY", () => sthm(@logic_canon.uniformity()))
+  log.attempt("LS", () => sthm(@logic_canon.thm("LS")))
+  log.attempt("UNIFORMITY", () => sthm(@logic_canon.thm("UNIFORMITY")))
   // END generated theorem list
   let _ = @term_syntax.parse_term
   log.attempt("types", () => {

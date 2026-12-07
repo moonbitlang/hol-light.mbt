@@ -27,167 +27,167 @@ test "100/polyhedron matches 100/polyhedron.ml" {
   log.show_theory_trace("100/polyhedron")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("hyperplane_side", () => sthm(@polyhedron.hyperplane_side()))
-  log.attempt("hyperplane_equiv", () => sthm(@polyhedron.hyperplane_equiv()))
+  log.attempt("hyperplane_side", () => sthm(@polyhedron.thm("hyperplane_side")))
+  log.attempt("hyperplane_equiv", () => sthm(@polyhedron.thm("hyperplane_equiv")))
   log.attempt("HYPERPLANE_EQUIV_REFL", () => {
-    sthm(@polyhedron.hyperplane_equiv_refl())
+    sthm(@polyhedron.thm("HYPERPLANE_EQUIV_REFL"))
   })
   log.attempt("HYPERPLANE_EQUIV_SYM", () => {
-    sthm(@polyhedron.hyperplane_equiv_sym())
+    sthm(@polyhedron.thm("HYPERPLANE_EQUIV_SYM"))
   })
   log.attempt("HYPERPLANE_EQUIV_TRANS", () => {
-    sthm(@polyhedron.hyperplane_equiv_trans())
+    sthm(@polyhedron.thm("HYPERPLANE_EQUIV_TRANS"))
   })
   log.attempt("HYPERPLANE_EQUIV_UNION", () => {
-    sthm(@polyhedron.hyperplane_equiv_union())
+    sthm(@polyhedron.thm("HYPERPLANE_EQUIV_UNION"))
   })
-  log.attempt("hyperplane_cell", () => sthm(@polyhedron.hyperplane_cell()))
-  log.attempt("HYPERPLANE_CELL", () => sthm(@polyhedron.hyperplane_cell_v1()))
+  log.attempt("hyperplane_cell", () => sthm(@polyhedron.thm("hyperplane_cell")))
+  log.attempt("HYPERPLANE_CELL", () => sthm(@polyhedron.thm("HYPERPLANE_CELL")))
   log.attempt("NOT_HYPERPLANE_CELL_EMPTY", () => {
-    sthm(@polyhedron.not_hyperplane_cell_empty())
+    sthm(@polyhedron.thm("NOT_HYPERPLANE_CELL_EMPTY"))
   })
   log.attempt("NONEMPTY_HYPERPLANE_CELL", () => {
-    sthm(@polyhedron.nonempty_hyperplane_cell())
+    sthm(@polyhedron.thm("NONEMPTY_HYPERPLANE_CELL"))
   })
   log.attempt("UNIONS_HYPERPLANE_CELLS", () => {
-    sthm(@polyhedron.unions_hyperplane_cells())
+    sthm(@polyhedron.thm("UNIONS_HYPERPLANE_CELLS"))
   })
   log.attempt("DISJOINT_HYPERPLANE_CELLS", () => {
-    sthm(@polyhedron.disjoint_hyperplane_cells())
+    sthm(@polyhedron.thm("DISJOINT_HYPERPLANE_CELLS"))
   })
   log.attempt("DISJOINT_HYPERPLANE_CELLS_EQ", () => {
-    sthm(@polyhedron.disjoint_hyperplane_cells_eq())
+    sthm(@polyhedron.thm("DISJOINT_HYPERPLANE_CELLS_EQ"))
   })
   log.attempt("HYPERPLANE_CELL_EMPTY", () => {
-    sthm(@polyhedron.hyperplane_cell_empty())
+    sthm(@polyhedron.thm("HYPERPLANE_CELL_EMPTY"))
   })
   log.attempt("HYPERPLANE_CELL_SING_CASES", () => {
-    sthm(@polyhedron.hyperplane_cell_sing_cases())
+    sthm(@polyhedron.thm("HYPERPLANE_CELL_SING_CASES"))
   })
   log.attempt("HYPERPLANE_CELL_SING", () => {
-    sthm(@polyhedron.hyperplane_cell_sing())
+    sthm(@polyhedron.thm("HYPERPLANE_CELL_SING"))
   })
   log.attempt("HYPERPLANE_CELL_UNION", () => {
-    sthm(@polyhedron.hyperplane_cell_union())
+    sthm(@polyhedron.thm("HYPERPLANE_CELL_UNION"))
   })
   log.attempt("FINITE_HYPERPLANE_CELLS", () => {
-    sthm(@polyhedron.finite_hyperplane_cells())
+    sthm(@polyhedron.thm("FINITE_HYPERPLANE_CELLS"))
   })
   log.attempt("FINITE_RESTRICT_HYPERPLANE_CELLS", () => {
-    sthm(@polyhedron.finite_restrict_hyperplane_cells())
+    sthm(@polyhedron.thm("FINITE_RESTRICT_HYPERPLANE_CELLS"))
   })
   log.attempt("PAIRWISE_DISJOINT_HYPERPLANE_CELLS", () => {
-    sthm(@polyhedron.pairwise_disjoint_hyperplane_cells())
+    sthm(@polyhedron.thm("PAIRWISE_DISJOINT_HYPERPLANE_CELLS"))
   })
   log.attempt("HYPERPLANE_CELL_INTER_OPEN_AFFINE", () => {
-    sthm(@polyhedron.hyperplane_cell_inter_open_affine())
+    sthm(@polyhedron.thm("HYPERPLANE_CELL_INTER_OPEN_AFFINE"))
   })
   log.attempt("HYPERPLANE_CELL_RELATIVELY_OPEN", () => {
-    sthm(@polyhedron.hyperplane_cell_relatively_open())
+    sthm(@polyhedron.thm("HYPERPLANE_CELL_RELATIVELY_OPEN"))
   })
   log.attempt("HYPERPLANE_CELL_RELATIVE_INTERIOR", () => {
-    sthm(@polyhedron.hyperplane_cell_relative_interior())
+    sthm(@polyhedron.thm("HYPERPLANE_CELL_RELATIVE_INTERIOR"))
   })
   log.attempt("HYPERPLANE_CELL_CONVEX", () => {
-    sthm(@polyhedron.hyperplane_cell_convex())
+    sthm(@polyhedron.thm("HYPERPLANE_CELL_CONVEX"))
   })
   log.attempt("HYPERPLANE_CELL_INTERS", () => {
-    sthm(@polyhedron.hyperplane_cell_inters())
+    sthm(@polyhedron.thm("HYPERPLANE_CELL_INTERS"))
   })
   log.attempt("HYPERPLANE_CELL_INTER", () => {
-    sthm(@polyhedron.hyperplane_cell_inter())
+    sthm(@polyhedron.thm("HYPERPLANE_CELL_INTER"))
   })
   log.attempt("hyperplane_cellcomplex", () => {
-    sthm(@polyhedron.hyperplane_cellcomplex())
+    sthm(@polyhedron.thm("hyperplane_cellcomplex"))
   })
   log.attempt("HYPERPLANE_CELLCOMPLEX_EMPTY", () => {
-    sthm(@polyhedron.hyperplane_cellcomplex_empty())
+    sthm(@polyhedron.thm("HYPERPLANE_CELLCOMPLEX_EMPTY"))
   })
   log.attempt("HYPERPLANE_CELL_CELLCOMPLEX", () => {
-    sthm(@polyhedron.hyperplane_cell_cellcomplex())
+    sthm(@polyhedron.thm("HYPERPLANE_CELL_CELLCOMPLEX"))
   })
   log.attempt("HYPERPLANE_CELLCOMPLEX_UNIONS", () => {
-    sthm(@polyhedron.hyperplane_cellcomplex_unions())
+    sthm(@polyhedron.thm("HYPERPLANE_CELLCOMPLEX_UNIONS"))
   })
   log.attempt("HYPERPLANE_CELLCOMPLEX_UNION", () => {
-    sthm(@polyhedron.hyperplane_cellcomplex_union())
+    sthm(@polyhedron.thm("HYPERPLANE_CELLCOMPLEX_UNION"))
   })
   log.attempt("HYPERPLANE_CELLCOMPLEX_UNIV", () => {
-    sthm(@polyhedron.hyperplane_cellcomplex_univ())
+    sthm(@polyhedron.thm("HYPERPLANE_CELLCOMPLEX_UNIV"))
   })
   log.attempt("HYPERPLANE_CELLCOMPLEX_INTERS", () => {
-    sthm(@polyhedron.hyperplane_cellcomplex_inters())
+    sthm(@polyhedron.thm("HYPERPLANE_CELLCOMPLEX_INTERS"))
   })
   log.attempt("HYPERPLANE_CELLCOMPLEX_INTER", () => {
-    sthm(@polyhedron.hyperplane_cellcomplex_inter())
+    sthm(@polyhedron.thm("HYPERPLANE_CELLCOMPLEX_INTER"))
   })
   log.attempt("HYPERPLANE_CELLCOMPLEX_COMPL", () => {
-    sthm(@polyhedron.hyperplane_cellcomplex_compl())
+    sthm(@polyhedron.thm("HYPERPLANE_CELLCOMPLEX_COMPL"))
   })
   log.attempt("HYPERPLANE_CELLCOMPLEX_DIFF", () => {
-    sthm(@polyhedron.hyperplane_cellcomplex_diff())
+    sthm(@polyhedron.thm("HYPERPLANE_CELLCOMPLEX_DIFF"))
   })
   log.attempt("HYPERPLANE_CELLCOMPLEX_MONO", () => {
-    sthm(@polyhedron.hyperplane_cellcomplex_mono())
+    sthm(@polyhedron.thm("HYPERPLANE_CELLCOMPLEX_MONO"))
   })
   log.attempt("FINITE_HYPERPLANE_CELLCOMPLEXES", () => {
-    sthm(@polyhedron.finite_hyperplane_cellcomplexes())
+    sthm(@polyhedron.thm("FINITE_HYPERPLANE_CELLCOMPLEXES"))
   })
   log.attempt("FINITE_RESTRICT_HYPERPLANE_CELLCOMPLEXES", () => {
-    sthm(@polyhedron.finite_restrict_hyperplane_cellcomplexes())
+    sthm(@polyhedron.thm("FINITE_RESTRICT_HYPERPLANE_CELLCOMPLEXES"))
   })
   log.attempt("FINITE_SET_OF_HYPERPLANE_CELLS", () => {
-    sthm(@polyhedron.finite_set_of_hyperplane_cells())
+    sthm(@polyhedron.thm("FINITE_SET_OF_HYPERPLANE_CELLS"))
   })
   log.attempt("CELL_SUBSET_CELLCOMPLEX", () => {
-    sthm(@polyhedron.cell_subset_cellcomplex())
+    sthm(@polyhedron.thm("CELL_SUBSET_CELLCOMPLEX"))
   })
   log.attempt("euler_characteristic", () => {
-    sthm(@polyhedron.euler_characteristic())
+    sthm(@polyhedron.thm("euler_characteristic"))
   })
   log.attempt("EULER_CHARACTERISTIC_EMPTY", () => {
-    sthm(@polyhedron.euler_characteristic_empty())
+    sthm(@polyhedron.thm("EULER_CHARACTERISTIC_EMPTY"))
   })
   log.attempt("EULER_CHARACTERISTIC_CELL_UNIONS", () => {
-    sthm(@polyhedron.euler_characteristic_cell_unions())
+    sthm(@polyhedron.thm("EULER_CHARACTERISTIC_CELL_UNIONS"))
   })
   log.attempt("EULER_CHARACTERISTIC_CELL", () => {
-    sthm(@polyhedron.euler_characteristic_cell())
+    sthm(@polyhedron.thm("EULER_CHARACTERISTIC_CELL"))
   })
   log.attempt("EULER_CHARACTERISTIC_CELLCOMPLEX_UNION", () => {
-    sthm(@polyhedron.euler_characteristic_cellcomplex_union())
+    sthm(@polyhedron.thm("EULER_CHARACTERISTIC_CELLCOMPLEX_UNION"))
   })
   log.attempt("EULER_CHARACTERISTIC_CELLCOMPLEX_UNIONS", () => {
-    sthm(@polyhedron.euler_characteristic_cellcomplex_unions())
+    sthm(@polyhedron.thm("EULER_CHARACTERISTIC_CELLCOMPLEX_UNIONS"))
   })
   log.attempt("EULER_CHARACTERISTIC", () => {
-    sthm(@polyhedron.euler_characteristic_v1())
+    sthm(@polyhedron.thm("EULER_CHARACTERISTIC"))
   })
   log.attempt("HYPERPLANE_CELLS_DISTINCT_LEMMA", () => {
-    sthm(@polyhedron.hyperplane_cells_distinct_lemma())
+    sthm(@polyhedron.thm("HYPERPLANE_CELLS_DISTINCT_LEMMA"))
   })
   log.attempt("EULER_CHARACTERSTIC_LEMMA", () => {
-    sthm(@polyhedron.euler_characterstic_lemma())
+    sthm(@polyhedron.thm("EULER_CHARACTERSTIC_LEMMA"))
   })
   log.attempt("EULER_CHARACTERSTIC_INVARIANT", () => {
-    sthm(@polyhedron.euler_characterstic_invariant())
+    sthm(@polyhedron.thm("EULER_CHARACTERSTIC_INVARIANT"))
   })
   log.attempt("EULER_CHARACTERISTIC_INCLUSION_EXCLUSION", () => {
-    sthm(@polyhedron.euler_characteristic_inclusion_exclusion())
+    sthm(@polyhedron.thm("EULER_CHARACTERISTIC_INCLUSION_EXCLUSION"))
   })
   log.attempt("EULER_POLYHEDRAL_CONE", () => {
-    sthm(@polyhedron.euler_polyhedral_cone())
+    sthm(@polyhedron.thm("EULER_POLYHEDRAL_CONE"))
   })
   log.attempt("EULER_POINCARE_LEMMA", () => {
-    sthm(@polyhedron.euler_poincare_lemma())
+    sthm(@polyhedron.thm("EULER_POINCARE_LEMMA"))
   })
   log.attempt("EULER_POINCARE_SPECIAL", () => {
-    sthm(@polyhedron.euler_poincare_special())
+    sthm(@polyhedron.thm("EULER_POINCARE_SPECIAL"))
   })
   log.attempt("EULER_POINCARE_FULL", () => {
-    sthm(@polyhedron.euler_poincare_full())
+    sthm(@polyhedron.thm("EULER_POINCARE_FULL"))
   })
-  log.attempt("EULER_RELATION", () => sthm(@polyhedron.euler_relation()))
+  log.attempt("EULER_RELATION", () => sthm(@polyhedron.thm("EULER_RELATION")))
   // END generated theorem list
   let tm = @term_syntax.parse_term
   log.attempt("types", () => {

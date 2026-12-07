@@ -31,1026 +31,1026 @@ test "Probability/martingale_convergence matches Probability/martingale_converge
   log.show_theory_trace("Probability/martingale_convergence")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("pos_part", () => sthm(@martingale_convergence.pos_part()))
-  log.attempt("POS_PART_POS", () => sthm(@martingale_convergence.pos_part_pos()))
+  log.attempt("pos_part", () => sthm(@martingale_convergence.thm("pos_part")))
+  log.attempt("POS_PART_POS", () => sthm(@martingale_convergence.thm("POS_PART_POS")))
   log.attempt("POS_PART_NONNEG", () => {
-    sthm(@martingale_convergence.pos_part_nonneg())
+    sthm(@martingale_convergence.thm("POS_PART_NONNEG"))
   })
-  log.attempt("POS_PART_NEG", () => sthm(@martingale_convergence.pos_part_neg()))
+  log.attempt("POS_PART_NEG", () => sthm(@martingale_convergence.thm("POS_PART_NEG")))
   log.attempt("POS_PART_LE_IFF", () => {
-    sthm(@martingale_convergence.pos_part_le_iff())
+    sthm(@martingale_convergence.thm("POS_PART_LE_IFF"))
   })
   log.attempt("upcrossing_phase", () => {
-    sthm(@martingale_convergence.upcrossing_phase())
+    sthm(@martingale_convergence.thm("upcrossing_phase"))
   })
   log.attempt("upcrossing_count", () => {
-    sthm(@martingale_convergence.upcrossing_count())
+    sthm(@martingale_convergence.thm("upcrossing_count"))
   })
   log.attempt("downcrossing_phase", () => {
-    sthm(@martingale_convergence.downcrossing_phase())
+    sthm(@martingale_convergence.thm("downcrossing_phase"))
   })
   log.attempt("downcrossing_count", () => {
-    sthm(@martingale_convergence.downcrossing_count())
+    sthm(@martingale_convergence.thm("downcrossing_count"))
   })
   log.attempt("num_upcrossings", () => {
-    sthm(@martingale_convergence.num_upcrossings())
+    sthm(@martingale_convergence.thm("num_upcrossings"))
   })
   log.attempt("UPCROSSING_COUNT_MONO", () => {
-    sthm(@martingale_convergence.upcrossing_count_mono())
+    sthm(@martingale_convergence.thm("UPCROSSING_COUNT_MONO"))
   })
   log.attempt("UPCROSSING_COUNT_INCREASING", () => {
-    sthm(@martingale_convergence.upcrossing_count_increasing())
+    sthm(@martingale_convergence.thm("UPCROSSING_COUNT_INCREASING"))
   })
   log.attempt("UPCROSSING_PHASE_BINARY", () => {
-    sthm(@martingale_convergence.upcrossing_phase_binary())
+    sthm(@martingale_convergence.thm("UPCROSSING_PHASE_BINARY"))
   })
   log.attempt("UPCROSSING_PHASE_SUC_1", () => {
-    sthm(@martingale_convergence.upcrossing_phase_suc_1())
+    sthm(@martingale_convergence.thm("UPCROSSING_PHASE_SUC_1"))
   })
   log.attempt("UPCROSSING_PHASE_SUC_0", () => {
-    sthm(@martingale_convergence.upcrossing_phase_suc_0())
+    sthm(@martingale_convergence.thm("UPCROSSING_PHASE_SUC_0"))
   })
   log.attempt("upcrossing_bet", () => {
-    sthm(@martingale_convergence.upcrossing_bet())
+    sthm(@martingale_convergence.thm("upcrossing_bet"))
   })
-  log.attempt("bet_gain", () => sthm(@martingale_convergence.bet_gain()))
+  log.attempt("bet_gain", () => sthm(@martingale_convergence.thm("bet_gain")))
   log.attempt("UPCROSSING_BOUND_INVARIANT", () => {
-    sthm(@martingale_convergence.upcrossing_bound_invariant())
+    sthm(@martingale_convergence.thm("UPCROSSING_BOUND_INVARIANT"))
   })
   log.attempt("UPCROSSING_BOUND", () => {
-    sthm(@martingale_convergence.upcrossing_bound())
+    sthm(@martingale_convergence.thm("UPCROSSING_BOUND"))
   })
-  log.attempt("not_bet_gain", () => sthm(@martingale_convergence.not_bet_gain()))
+  log.attempt("not_bet_gain", () => sthm(@martingale_convergence.thm("not_bet_gain")))
   log.attempt("BET_GAIN_DECOMPOSITION", () => {
-    sthm(@martingale_convergence.bet_gain_decomposition())
+    sthm(@martingale_convergence.thm("BET_GAIN_DECOMPOSITION"))
   })
   log.attempt("UPCROSSING_PHASE_SHIFT", () => {
-    sthm(@martingale_convergence.upcrossing_phase_shift())
+    sthm(@martingale_convergence.thm("UPCROSSING_PHASE_SHIFT"))
   })
   log.attempt("UPCROSSING_COUNT_SHIFT", () => {
-    sthm(@martingale_convergence.upcrossing_count_shift())
+    sthm(@martingale_convergence.thm("UPCROSSING_COUNT_SHIFT"))
   })
   log.attempt("UPCROSSING_INEQUALITY_POINTWISE", () => {
-    sthm(@martingale_convergence.upcrossing_inequality_pointwise())
+    sthm(@martingale_convergence.thm("UPCROSSING_INEQUALITY_POINTWISE"))
   })
   log.attempt("SIMPLE_RV_POS_PART", () => {
-    sthm(@martingale_convergence.simple_rv_pos_part())
+    sthm(@martingale_convergence.thm("SIMPLE_RV_POS_PART"))
   })
   log.attempt("SIMPLE_RV_POS_PART_SUB", () => {
-    sthm(@martingale_convergence.simple_rv_pos_part_sub())
+    sthm(@martingale_convergence.thm("SIMPLE_RV_POS_PART_SUB"))
   })
   log.attempt("SIMPLE_SUBMARTINGALE_SUB_CONST_STEP", () => {
-    sthm(@martingale_convergence.simple_submartingale_sub_const_step())
+    sthm(@martingale_convergence.thm("SIMPLE_SUBMARTINGALE_SUB_CONST_STEP"))
   })
   log.attempt("POS_PART_INDICATOR_FORM", () => {
-    sthm(@martingale_convergence.pos_part_indicator_form())
+    sthm(@martingale_convergence.thm("POS_PART_INDICATOR_FORM"))
   })
   log.attempt("SIMPLE_SUBMARTINGALE_POS_PART_STEP", () => {
-    sthm(@martingale_convergence.simple_submartingale_pos_part_step())
+    sthm(@martingale_convergence.thm("SIMPLE_SUBMARTINGALE_POS_PART_STEP"))
   })
   log.attempt("MEASURABLE_WRT_LT", () => {
-    sthm(@martingale_convergence.measurable_wrt_lt())
+    sthm(@martingale_convergence.thm("MEASURABLE_WRT_LT"))
   })
   log.attempt("UPCROSSING_PHASE_SET_IN_FILTRATION", () => {
-    sthm(@martingale_convergence.upcrossing_phase_set_in_filtration())
+    sthm(@martingale_convergence.thm("UPCROSSING_PHASE_SET_IN_FILTRATION"))
   })
   log.attempt("SIMPLE_RV_NOT_BET_INDICATOR", () => {
-    sthm(@martingale_convergence.simple_rv_not_bet_indicator())
+    sthm(@martingale_convergence.thm("SIMPLE_RV_NOT_BET_INDICATOR"))
   })
   log.attempt("NOT_BET_GAIN_POS_PART_NONNEG", () => {
-    sthm(@martingale_convergence.not_bet_gain_pos_part_nonneg())
+    sthm(@martingale_convergence.thm("NOT_BET_GAIN_POS_PART_NONNEG"))
   })
   log.attempt("SIMPLE_RV_AGREE", () => {
-    sthm(@martingale_convergence.simple_rv_agree())
+    sthm(@martingale_convergence.thm("SIMPLE_RV_AGREE"))
   })
   log.attempt("REAL_OF_NUM_COND_01", () => {
-    sthm(@martingale_convergence.real_of_num_cond_01())
+    sthm(@martingale_convergence.thm("REAL_OF_NUM_COND_01"))
   })
   log.attempt("SIMPLE_RV_NUM_UPCROSSINGS", () => {
-    sthm(@martingale_convergence.simple_rv_num_upcrossings())
+    sthm(@martingale_convergence.thm("SIMPLE_RV_NUM_UPCROSSINGS"))
   })
   log.attempt("UPCROSSING_POINTWISE_SUM_BOUND", () => {
-    sthm(@martingale_convergence.upcrossing_pointwise_sum_bound())
+    sthm(@martingale_convergence.thm("UPCROSSING_POINTWISE_SUM_BOUND"))
   })
   log.attempt("SIMPLE_DOOB_UPCROSSING_INEQUALITY", () => {
-    sthm(@martingale_convergence.simple_doob_upcrossing_inequality())
+    sthm(@martingale_convergence.thm("SIMPLE_DOOB_UPCROSSING_INEQUALITY"))
   })
   log.attempt("POS_PART_BOUND", () => {
-    sthm(@martingale_convergence.pos_part_bound())
+    sthm(@martingale_convergence.thm("POS_PART_BOUND"))
   })
   log.attempt("SIMPLE_UPCROSSING_EXPECTATION_BOUND", () => {
-    sthm(@martingale_convergence.simple_upcrossing_expectation_bound())
+    sthm(@martingale_convergence.thm("SIMPLE_UPCROSSING_EXPECTATION_BOUND"))
   })
   log.attempt("NUM_UPCROSSINGS_MONO", () => {
-    sthm(@martingale_convergence.num_upcrossings_mono())
+    sthm(@martingale_convergence.thm("NUM_UPCROSSINGS_MONO"))
   })
   log.attempt("SIMPLE_NUM_UPCROSSINGS_GE_EVENT", () => {
-    sthm(@martingale_convergence.simple_num_upcrossings_ge_event())
+    sthm(@martingale_convergence.thm("SIMPLE_NUM_UPCROSSINGS_GE_EVENT"))
   })
   log.attempt("SIMPLE_UPCROSSING_PROB_BOUND", () => {
-    sthm(@martingale_convergence.simple_upcrossing_prob_bound())
+    sthm(@martingale_convergence.thm("SIMPLE_UPCROSSING_PROB_BOUND"))
   })
   log.attempt("PROB_UNIONS_INCREASING_BOUND", () => {
-    sthm(@martingale_convergence.prob_unions_increasing_bound())
+    sthm(@martingale_convergence.thm("PROB_UNIONS_INCREASING_BOUND"))
   })
   log.attempt("SIMPLE_INFINITE_UPCROSSINGS_NULL", () => {
-    sthm(@martingale_convergence.simple_infinite_upcrossings_null())
+    sthm(@martingale_convergence.thm("SIMPLE_INFINITE_UPCROSSINGS_NULL"))
   })
   log.attempt("REAL_EQ_0_FROM_INV_BOUND", () => {
-    sthm(@martingale_convergence.real_eq_0_from_inv_bound())
+    sthm(@martingale_convergence.thm("REAL_EQ_0_FROM_INV_BOUND"))
   })
   log.attempt("SIMPLE_FINITE_UPCROSSINGS_AS", () => {
-    sthm(@martingale_convergence.simple_finite_upcrossings_as())
+    sthm(@martingale_convergence.thm("SIMPLE_FINITE_UPCROSSINGS_AS"))
   })
   log.attempt("UPCROSSING_PHASE_BELOW", () => {
-    sthm(@martingale_convergence.upcrossing_phase_below())
+    sthm(@martingale_convergence.thm("UPCROSSING_PHASE_BELOW"))
   })
   log.attempt("UPCROSSING_PHASE_TRANSITION_1", () => {
-    sthm(@martingale_convergence.upcrossing_phase_transition_1())
+    sthm(@martingale_convergence.thm("UPCROSSING_PHASE_TRANSITION_1"))
   })
   log.attempt("UPCROSSING_COUNT_AT_TRANSITION", () => {
-    sthm(@martingale_convergence.upcrossing_count_at_transition())
+    sthm(@martingale_convergence.thm("UPCROSSING_COUNT_AT_TRANSITION"))
   })
   log.attempt("UPCROSSING_COUNT_PHASE1_INCREMENT", () => {
-    sthm(@martingale_convergence.upcrossing_count_phase1_increment())
+    sthm(@martingale_convergence.thm("UPCROSSING_COUNT_PHASE1_INCREMENT"))
   })
   log.attempt("UPCROSSING_COUNT_INCREMENT", () => {
-    sthm(@martingale_convergence.upcrossing_count_increment())
+    sthm(@martingale_convergence.thm("UPCROSSING_COUNT_INCREMENT"))
   })
   log.attempt("UPCROSSING_COUNT_ITERATE", () => {
-    sthm(@martingale_convergence.upcrossing_count_iterate())
+    sthm(@martingale_convergence.thm("UPCROSSING_COUNT_ITERATE"))
   })
   log.attempt("BOUNDED_NOT_CONVERGENT_IMP_OSCILLATION", () => {
-    sthm(@martingale_convergence.bounded_not_convergent_imp_oscillation())
+    sthm(@martingale_convergence.thm("BOUNDED_NOT_CONVERGENT_IMP_OSCILLATION"))
   })
   log.attempt("BOUNDED_FINITE_UPCROSSINGS_IMP_CONVERGENT", () => {
-    sthm(@martingale_convergence.bounded_finite_upcrossings_imp_convergent())
+    sthm(@martingale_convergence.thm("BOUNDED_FINITE_UPCROSSINGS_IMP_CONVERGENT"))
   })
   log.attempt("RATIONAL_ENUMERATION", () => {
-    sthm(@martingale_convergence.rational_enumeration())
+    sthm(@martingale_convergence.thm("RATIONAL_ENUMERATION"))
   })
   log.attempt("ALMOST_SURELY_UNIV", () => {
-    sthm(@martingale_convergence.almost_surely_univ())
+    sthm(@martingale_convergence.thm("ALMOST_SURELY_UNIV"))
   })
   log.attempt("SIMPLE_MARTINGALE_CONVERGENCE_BOUNDED", () => {
-    sthm(@martingale_convergence.simple_martingale_convergence_bounded())
+    sthm(@martingale_convergence.thm("SIMPLE_MARTINGALE_CONVERGENCE_BOUNDED"))
   })
-  log.attempt("sigma_atom", () => sthm(@martingale_convergence.sigma_atom()))
+  log.attempt("sigma_atom", () => sthm(@martingale_convergence.thm("sigma_atom")))
   log.attempt("SIGMA_ATOM_CONTAINS", () => {
-    sthm(@martingale_convergence.sigma_atom_contains())
+    sthm(@martingale_convergence.thm("SIGMA_ATOM_CONTAINS"))
   })
   log.attempt("SIGMA_ATOM_SUBSET", () => {
-    sthm(@martingale_convergence.sigma_atom_subset())
+    sthm(@martingale_convergence.thm("SIGMA_ATOM_SUBSET"))
   })
   log.attempt("SIGMA_ATOM_SUBSET_CARRIER", () => {
-    sthm(@martingale_convergence.sigma_atom_subset_carrier())
+    sthm(@martingale_convergence.thm("SIGMA_ATOM_SUBSET_CARRIER"))
   })
   log.attempt("SIGMA_ATOM_IN_G", () => {
-    sthm(@martingale_convergence.sigma_atom_in_g())
+    sthm(@martingale_convergence.thm("SIGMA_ATOM_IN_G"))
   })
   log.attempt("SIGMA_ATOM_SAME", () => {
-    sthm(@martingale_convergence.sigma_atom_same())
+    sthm(@martingale_convergence.thm("SIGMA_ATOM_SAME"))
   })
   log.attempt("SIGMA_ATOM_EQUAL_OR_DISJOINT", () => {
-    sthm(@martingale_convergence.sigma_atom_equal_or_disjoint())
+    sthm(@martingale_convergence.thm("SIGMA_ATOM_EQUAL_OR_DISJOINT"))
   })
   log.attempt("FINITE_SIGMA_ATOMS", () => {
-    sthm(@martingale_convergence.finite_sigma_atoms())
+    sthm(@martingale_convergence.thm("FINITE_SIGMA_ATOMS"))
   })
   log.attempt("G_SET_UNION_OF_ATOMS", () => {
-    sthm(@martingale_convergence.g_set_union_of_atoms())
+    sthm(@martingale_convergence.thm("G_SET_UNION_OF_ATOMS"))
   })
   log.attempt("simple_cond_exp", () => {
-    sthm(@martingale_convergence.simple_cond_exp())
+    sthm(@martingale_convergence.thm("simple_cond_exp"))
   })
   log.attempt("SIMPLE_COND_EXP_CONSTANT_ON_ATOM", () => {
-    sthm(@martingale_convergence.simple_cond_exp_constant_on_atom())
+    sthm(@martingale_convergence.thm("SIMPLE_COND_EXP_CONSTANT_ON_ATOM"))
   })
   log.attempt("SIMPLE_EXPECTATION_MUL_INDICATOR_ZERO_PROB", () => {
-    sthm(@martingale_convergence.simple_expectation_mul_indicator_zero_prob())
+    sthm(@martingale_convergence.thm("SIMPLE_EXPECTATION_MUL_INDICATOR_ZERO_PROB"))
   })
   log.attempt("SIMPLE_COND_EXP_RANGE_FINITE", () => {
-    sthm(@martingale_convergence.simple_cond_exp_range_finite())
+    sthm(@martingale_convergence.thm("SIMPLE_COND_EXP_RANGE_FINITE"))
   })
   log.attempt("SIMPLE_COND_EXP_MEASURABLE_WRT_G", () => {
-    sthm(@martingale_convergence.simple_cond_exp_measurable_wrt_g())
+    sthm(@martingale_convergence.thm("SIMPLE_COND_EXP_MEASURABLE_WRT_G"))
   })
   log.attempt("SIMPLE_COND_EXP_ATOM_COND", () => {
-    sthm(@martingale_convergence.simple_cond_exp_atom_cond())
+    sthm(@martingale_convergence.thm("SIMPLE_COND_EXP_ATOM_COND"))
   })
   log.attempt("SIMPLE_COND_EXP_CONDITIONING", () => {
-    sthm(@martingale_convergence.simple_cond_exp_conditioning())
+    sthm(@martingale_convergence.thm("SIMPLE_COND_EXP_CONDITIONING"))
   })
   log.attempt("SIMPLE_COND_EXP_EXISTS", () => {
-    sthm(@martingale_convergence.simple_cond_exp_exists())
+    sthm(@martingale_convergence.thm("SIMPLE_COND_EXP_EXISTS"))
   })
   log.attempt("SIMPLE_COND_EXP_PROPERTY", () => {
-    sthm(@martingale_convergence.simple_cond_exp_property())
+    sthm(@martingale_convergence.thm("SIMPLE_COND_EXP_PROPERTY"))
   })
   log.attempt("SIMPLE_COND_EXP_SIMPLE_RV_WRT", () => {
-    sthm(@martingale_convergence.simple_cond_exp_simple_rv_wrt())
+    sthm(@martingale_convergence.thm("SIMPLE_COND_EXP_SIMPLE_RV_WRT"))
   })
   log.attempt("SIMPLE_COND_EXP_SIMPLE_RV", () => {
-    sthm(@martingale_convergence.simple_cond_exp_simple_rv())
+    sthm(@martingale_convergence.thm("SIMPLE_COND_EXP_SIMPLE_RV"))
   })
   log.attempt("MEASURABLE_WRT_CONSTANT_ON_ATOM", () => {
-    sthm(@martingale_convergence.measurable_wrt_constant_on_atom())
+    sthm(@martingale_convergence.thm("MEASURABLE_WRT_CONSTANT_ON_ATOM"))
   })
-  log.attempt("cond_exp", () => sthm(@martingale_convergence.cond_exp()))
+  log.attempt("cond_exp", () => sthm(@martingale_convergence.thm("cond_exp")))
   log.attempt("COND_EXP_CONSTANT_ON_ATOM", () => {
-    sthm(@martingale_convergence.cond_exp_constant_on_atom())
+    sthm(@martingale_convergence.thm("COND_EXP_CONSTANT_ON_ATOM"))
   })
   log.attempt("COND_EXP_RANGE_FINITE", () => {
-    sthm(@martingale_convergence.cond_exp_range_finite())
+    sthm(@martingale_convergence.thm("COND_EXP_RANGE_FINITE"))
   })
   log.attempt("COND_EXP_MEASURABLE_WRT", () => {
-    sthm(@martingale_convergence.cond_exp_measurable_wrt())
+    sthm(@martingale_convergence.thm("COND_EXP_MEASURABLE_WRT"))
   })
   log.attempt("COND_EXP_SIMPLE_RV", () => {
-    sthm(@martingale_convergence.cond_exp_simple_rv())
+    sthm(@martingale_convergence.thm("COND_EXP_SIMPLE_RV"))
   })
   log.attempt("COND_EXP_INTEGRABLE", () => {
-    sthm(@martingale_convergence.cond_exp_integrable())
+    sthm(@martingale_convergence.thm("COND_EXP_INTEGRABLE"))
   })
   log.attempt("EXPECTATION_MUL_INDICATOR_ZERO_PROB", () => {
-    sthm(@martingale_convergence.expectation_mul_indicator_zero_prob())
+    sthm(@martingale_convergence.thm("EXPECTATION_MUL_INDICATOR_ZERO_PROB"))
   })
   log.attempt("COND_EXP_ATOM_COND", () => {
-    sthm(@martingale_convergence.cond_exp_atom_cond())
+    sthm(@martingale_convergence.thm("COND_EXP_ATOM_COND"))
   })
   log.attempt("COND_EXP_CONDITIONING", () => {
-    sthm(@martingale_convergence.cond_exp_conditioning())
+    sthm(@martingale_convergence.thm("COND_EXP_CONDITIONING"))
   })
   log.attempt("COND_EXP_TOWER", () => {
-    sthm(@martingale_convergence.cond_exp_tower())
+    sthm(@martingale_convergence.thm("COND_EXP_TOWER"))
   })
   log.attempt("COND_EXP_AGREES_SIMPLE", () => {
-    sthm(@martingale_convergence.cond_exp_agrees_simple())
+    sthm(@martingale_convergence.thm("COND_EXP_AGREES_SIMPLE"))
   })
   log.attempt("COND_EXP_TAKE_OUT", () => {
-    sthm(@martingale_convergence.cond_exp_take_out())
+    sthm(@martingale_convergence.thm("COND_EXP_TAKE_OUT"))
   })
   log.attempt("DOOB_MARTINGALE", () => {
-    sthm(@martingale_convergence.doob_martingale())
+    sthm(@martingale_convergence.thm("DOOB_MARTINGALE"))
   })
   log.attempt("POS_PART_SUB_LE_ABS", () => {
-    sthm(@martingale_convergence.pos_part_sub_le_abs())
+    sthm(@martingale_convergence.thm("POS_PART_SUB_LE_ABS"))
   })
   log.attempt("SIMPLE_UPCROSSING_EXPECTATION_BOUND_L1", () => {
-    sthm(@martingale_convergence.simple_upcrossing_expectation_bound_l1())
+    sthm(@martingale_convergence.thm("SIMPLE_UPCROSSING_EXPECTATION_BOUND_L1"))
   })
   log.attempt("SIMPLE_UPCROSSING_PROB_BOUND_L1", () => {
-    sthm(@martingale_convergence.simple_upcrossing_prob_bound_l1())
+    sthm(@martingale_convergence.thm("SIMPLE_UPCROSSING_PROB_BOUND_L1"))
   })
   log.attempt("SIMPLE_INFINITE_UPCROSSINGS_NULL_L1", () => {
-    sthm(@martingale_convergence.simple_infinite_upcrossings_null_l1())
+    sthm(@martingale_convergence.thm("SIMPLE_INFINITE_UPCROSSINGS_NULL_L1"))
   })
   log.attempt("SIMPLE_FINITE_UPCROSSINGS_AS_L1", () => {
-    sthm(@martingale_convergence.simple_finite_upcrossings_as_l1())
+    sthm(@martingale_convergence.thm("SIMPLE_FINITE_UPCROSSINGS_AS_L1"))
   })
   log.attempt("SIMPLE_SUBMARTINGALE_POS_PART", () => {
-    sthm(@martingale_convergence.simple_submartingale_pos_part())
+    sthm(@martingale_convergence.thm("SIMPLE_SUBMARTINGALE_POS_PART"))
   })
   log.attempt("SIMPLE_DOOB_MAXIMAL_POS_PART", () => {
-    sthm(@martingale_convergence.simple_doob_maximal_pos_part())
+    sthm(@martingale_convergence.thm("SIMPLE_DOOB_MAXIMAL_POS_PART"))
   })
   log.attempt("FINITE_PREFIX_LOWER_BOUND", () => {
-    sthm(@martingale_convergence.finite_prefix_lower_bound())
+    sthm(@martingale_convergence.thm("FINITE_PREFIX_LOWER_BOUND"))
   })
   log.attempt("FINITE_UPCROSSINGS_CONVERGENT_OR_MINUS_INF", () => {
-    sthm(@martingale_convergence.finite_upcrossings_convergent_or_minus_inf())
+    sthm(@martingale_convergence.thm("FINITE_UPCROSSINGS_CONVERGENT_OR_MINUS_INF"))
   })
   log.attempt("SIMPLE_RUNNING_MAX_POS_PART_EVENT", () => {
-    sthm(@martingale_convergence.simple_running_max_pos_part_event())
+    sthm(@martingale_convergence.thm("SIMPLE_RUNNING_MAX_POS_PART_EVENT"))
   })
   log.attempt("RUNNING_MAX_MONO_SUC", () => {
-    sthm(@martingale_convergence.running_max_mono_suc())
+    sthm(@martingale_convergence.thm("RUNNING_MAX_MONO_SUC"))
   })
   log.attempt("RUNNING_MAX_GE", () => {
-    sthm(@martingale_convergence.running_max_ge())
+    sthm(@martingale_convergence.thm("RUNNING_MAX_GE"))
   })
   log.attempt("SIMPLE_RV_LE_EVENT", () => {
-    sthm(@martingale_convergence.simple_rv_le_event())
+    sthm(@martingale_convergence.thm("SIMPLE_RV_LE_EVENT"))
   })
   log.attempt("INTERS_UNIONS_IN_EVENTS", () => {
-    sthm(@martingale_convergence.inters_unions_in_events())
+    sthm(@martingale_convergence.thm("INTERS_UNIONS_IN_EVENTS"))
   })
   log.attempt("SIMPLE_RUNNING_MAX_NEG_PART_EVENT", () => {
-    sthm(@martingale_convergence.simple_running_max_neg_part_event())
+    sthm(@martingale_convergence.thm("SIMPLE_RUNNING_MAX_NEG_PART_EVENT"))
   })
   log.attempt("SIMPLE_EXPECTATION_PARTITION", () => {
-    sthm(@martingale_convergence.simple_expectation_partition())
+    sthm(@martingale_convergence.thm("SIMPLE_EXPECTATION_PARTITION"))
   })
   log.attempt("SIMPLE_SUBMARTINGALE_NEG_PART_MAXIMAL", () => {
-    sthm(@martingale_convergence.simple_submartingale_neg_part_maximal())
+    sthm(@martingale_convergence.thm("SIMPLE_SUBMARTINGALE_NEG_PART_MAXIMAL"))
   })
   log.attempt("SIMPLE_MARTINGALE_CONVERGENCE_L1_BOUNDED", () => {
-    sthm(@martingale_convergence.simple_martingale_convergence_l1_bounded())
+    sthm(@martingale_convergence.thm("SIMPLE_MARTINGALE_CONVERGENCE_L1_BOUNDED"))
   })
   log.attempt("SIMPLE_UI_SUBMARTINGALE_CONVERGENCE_AS", () => {
-    sthm(@martingale_convergence.simple_ui_submartingale_convergence_as())
+    sthm(@martingale_convergence.thm("SIMPLE_UI_SUBMARTINGALE_CONVERGENCE_AS"))
   })
   log.attempt("SIMPLE_EXPECTATION_NULL_EVENT", () => {
-    sthm(@martingale_convergence.simple_expectation_null_event())
+    sthm(@martingale_convergence.thm("SIMPLE_EXPECTATION_NULL_EVENT"))
   })
   log.attempt("UP_PHASE_WHEN_LE_A", () => {
-    sthm(@martingale_convergence.up_phase_when_le_a())
+    sthm(@martingale_convergence.thm("UP_PHASE_WHEN_LE_A"))
   })
   log.attempt("UP_PHASE_1_NOT_GE_B", () => {
-    sthm(@martingale_convergence.up_phase_1_not_ge_b())
+    sthm(@martingale_convergence.thm("UP_PHASE_1_NOT_GE_B"))
   })
   log.attempt("DC_PHASE_STAYS_1", () => {
-    sthm(@martingale_convergence.dc_phase_stays_1())
+    sthm(@martingale_convergence.thm("DC_PHASE_STAYS_1"))
   })
-  log.attempt("DC_RESTART", () => sthm(@martingale_convergence.dc_restart()))
+  log.attempt("DC_RESTART", () => sthm(@martingale_convergence.thm("DC_RESTART")))
   log.attempt("DC_CONTINUATION", () => {
-    sthm(@martingale_convergence.dc_continuation())
+    sthm(@martingale_convergence.thm("DC_CONTINUATION"))
   })
   log.attempt("DC_PHASE_SHIFT", () => {
-    sthm(@martingale_convergence.dc_phase_shift())
+    sthm(@martingale_convergence.thm("DC_PHASE_SHIFT"))
   })
-  log.attempt("UP_PHASE_01", () => sthm(@martingale_convergence.up_phase_01()))
-  log.attempt("UC_PREFIX", () => sthm(@martingale_convergence.uc_prefix()))
+  log.attempt("UP_PHASE_01", () => sthm(@martingale_convergence.thm("UP_PHASE_01")))
+  log.attempt("UC_PREFIX", () => sthm(@martingale_convergence.thm("UC_PREFIX")))
   log.attempt("UC_INCREMENT_PHASE_CHANGE", () => {
-    sthm(@martingale_convergence.uc_increment_phase_change())
+    sthm(@martingale_convergence.thm("UC_INCREMENT_PHASE_CHANGE"))
   })
-  log.attempt("UC_COMPLETES", () => sthm(@martingale_convergence.uc_completes()))
+  log.attempt("UC_COMPLETES", () => sthm(@martingale_convergence.thm("UC_COMPLETES")))
   log.attempt("DC_LE_REV_UC_CASE_LT", () => {
-    sthm(@martingale_convergence.dc_le_rev_uc_case_lt())
+    sthm(@martingale_convergence.thm("DC_LE_REV_UC_CASE_LT"))
   })
   log.attempt("DC_LE_REV_UC_CASE_GE", () => {
-    sthm(@martingale_convergence.dc_le_rev_uc_case_ge())
+    sthm(@martingale_convergence.thm("DC_LE_REV_UC_CASE_GE"))
   })
-  log.attempt("DC_LE_REV_UC", () => sthm(@martingale_convergence.dc_le_rev_uc()))
+  log.attempt("DC_LE_REV_UC", () => sthm(@martingale_convergence.thm("DC_LE_REV_UC")))
   log.attempt("SIMPLE_REVERSED_IS_SUBMARTINGALE", () => {
-    sthm(@martingale_convergence.simple_reversed_is_submartingale())
+    sthm(@martingale_convergence.thm("SIMPLE_REVERSED_IS_SUBMARTINGALE"))
   })
   log.attempt("num_downcrossings", () => {
-    sthm(@martingale_convergence.num_downcrossings())
+    sthm(@martingale_convergence.thm("num_downcrossings"))
   })
   log.attempt("DOWNCROSSING_PHASE_EQ_NEG", () => {
-    sthm(@martingale_convergence.downcrossing_phase_eq_neg())
+    sthm(@martingale_convergence.thm("DOWNCROSSING_PHASE_EQ_NEG"))
   })
   log.attempt("DOWNCROSSING_COUNT_EQ_NEG", () => {
-    sthm(@martingale_convergence.downcrossing_count_eq_neg())
+    sthm(@martingale_convergence.thm("DOWNCROSSING_COUNT_EQ_NEG"))
   })
   log.attempt("NUM_DOWNCROSSINGS_MONO", () => {
-    sthm(@martingale_convergence.num_downcrossings_mono())
+    sthm(@martingale_convergence.thm("NUM_DOWNCROSSINGS_MONO"))
   })
   log.attempt("SUB_SIGMA_ALGEBRA_SELF", () => {
-    sthm(@martingale_convergence.sub_sigma_algebra_self())
+    sthm(@martingale_convergence.thm("SUB_SIGMA_ALGEBRA_SELF"))
   })
   log.attempt("SIMPLE_RV_NUM_DOWNCROSSINGS", () => {
-    sthm(@martingale_convergence.simple_rv_num_downcrossings())
+    sthm(@martingale_convergence.thm("SIMPLE_RV_NUM_DOWNCROSSINGS"))
   })
   log.attempt("SIMPLE_NUM_DOWNCROSSINGS_GE_EVENT", () => {
-    sthm(@martingale_convergence.simple_num_downcrossings_ge_event())
+    sthm(@martingale_convergence.thm("SIMPLE_NUM_DOWNCROSSINGS_GE_EVENT"))
   })
   log.attempt("BACKWARD_DOWNCROSSING_EXPECTATION_BOUND", () => {
-    sthm(@martingale_convergence.backward_downcrossing_expectation_bound())
+    sthm(@martingale_convergence.thm("BACKWARD_DOWNCROSSING_EXPECTATION_BOUND"))
   })
   log.attempt("DOWNCROSSING_PROB_BOUND", () => {
-    sthm(@martingale_convergence.downcrossing_prob_bound())
+    sthm(@martingale_convergence.thm("DOWNCROSSING_PROB_BOUND"))
   })
   log.attempt("INFINITE_DOWNCROSSINGS_NULL", () => {
-    sthm(@martingale_convergence.infinite_downcrossings_null())
+    sthm(@martingale_convergence.thm("INFINITE_DOWNCROSSINGS_NULL"))
   })
   log.attempt("FINITE_DOWNCROSSINGS_AS", () => {
-    sthm(@martingale_convergence.finite_downcrossings_as())
+    sthm(@martingale_convergence.thm("FINITE_DOWNCROSSINGS_AS"))
   })
   log.attempt("BOUNDED_FINITE_DOWNCROSSINGS_IMP_CONVERGENT", () => {
-    sthm(@martingale_convergence.bounded_finite_downcrossings_imp_convergent())
+    sthm(@martingale_convergence.thm("BOUNDED_FINITE_DOWNCROSSINGS_IMP_CONVERGENT"))
   })
   log.attempt("SIMPLE_BACKWARD_MARTINGALE_CONVERGENCE_BOUNDED", () => {
     sthm(
-      @martingale_convergence.simple_backward_martingale_convergence_bounded(),
+      @martingale_convergence.thm("SIMPLE_BACKWARD_MARTINGALE_CONVERGENCE_BOUNDED"),
     )
   })
   log.attempt("REVERSED_IS_SUBMARTINGALE", () => {
-    sthm(@martingale_convergence.reversed_is_submartingale())
+    sthm(@martingale_convergence.thm("REVERSED_IS_SUBMARTINGALE"))
   })
   log.attempt("FILTRATION_CONST_EVENTS", () => {
-    sthm(@martingale_convergence.filtration_const_events())
+    sthm(@martingale_convergence.thm("FILTRATION_CONST_EVENTS"))
   })
   log.attempt("ADAPTED_NEG_BACKWARD", () => {
-    sthm(@martingale_convergence.adapted_neg_backward())
+    sthm(@martingale_convergence.thm("ADAPTED_NEG_BACKWARD"))
   })
   log.attempt("SUB_SIGMA_ALGEBRA_PRED", () => {
-    sthm(@martingale_convergence.sub_sigma_algebra_pred())
+    sthm(@martingale_convergence.thm("SUB_SIGMA_ALGEBRA_PRED"))
   })
   log.attempt("restrict_prob_space", () => {
-    sthm(@martingale_convergence.restrict_prob_space())
+    sthm(@martingale_convergence.thm("restrict_prob_space"))
   })
   log.attempt("RESTRICT_PROB_SPACE_OPS", () => {
-    sthm(@martingale_convergence.restrict_prob_space_ops())
+    sthm(@martingale_convergence.thm("RESTRICT_PROB_SPACE_OPS"))
   })
   log.attempt("RESTRICT_PROB_SPACE_EVENTS", () => {
-    sthm(@martingale_convergence.restrict_prob_space_events())
+    sthm(@martingale_convergence.thm("RESTRICT_PROB_SPACE_EVENTS"))
   })
   log.attempt("RESTRICT_PROB_SPACE_PROB", () => {
-    sthm(@martingale_convergence.restrict_prob_space_prob())
+    sthm(@martingale_convergence.thm("RESTRICT_PROB_SPACE_PROB"))
   })
   log.attempt("RESTRICT_PROB_SPACE_CARRIER", () => {
-    sthm(@martingale_convergence.restrict_prob_space_carrier())
+    sthm(@martingale_convergence.thm("RESTRICT_PROB_SPACE_CARRIER"))
   })
   log.attempt("SIMPLE_EXPECTATION_RESTRICT", () => {
-    sthm(@martingale_convergence.simple_expectation_restrict())
+    sthm(@martingale_convergence.thm("SIMPLE_EXPECTATION_RESTRICT"))
   })
   log.attempt("IN_SUBSET_TRANSFER", () => {
-    sthm(@martingale_convergence.in_subset_transfer())
+    sthm(@martingale_convergence.thm("IN_SUBSET_TRANSFER"))
   })
   log.attempt("SUB_SIGMA_ALGEBRA_SUBSET", () => {
-    sthm(@martingale_convergence.sub_sigma_algebra_subset())
+    sthm(@martingale_convergence.thm("SUB_SIGMA_ALGEBRA_SUBSET"))
   })
   log.attempt("SIMPLE_RV_RESTRICT_FORWARD", () => {
-    sthm(@martingale_convergence.simple_rv_restrict_forward())
+    sthm(@martingale_convergence.thm("SIMPLE_RV_RESTRICT_FORWARD"))
   })
   log.attempt("RANDOM_VARIABLE_RESTRICT_FORWARD", () => {
-    sthm(@martingale_convergence.random_variable_restrict_forward())
+    sthm(@martingale_convergence.thm("RANDOM_VARIABLE_RESTRICT_FORWARD"))
   })
   log.attempt("NONNEG_SIMPLE_FN_APPROX_RESTRICT", () => {
-    sthm(@martingale_convergence.nonneg_simple_fn_approx_restrict())
+    sthm(@martingale_convergence.thm("NONNEG_SIMPLE_FN_APPROX_RESTRICT"))
   })
   log.attempt("NN_EXPECTATION_RESTRICT_BOUNDED", () => {
-    sthm(@martingale_convergence.nn_expectation_restrict_bounded())
+    sthm(@martingale_convergence.thm("NN_EXPECTATION_RESTRICT_BOUNDED"))
   })
   log.attempt("INTEGRABLE_RESTRICT_IMP", () => {
-    sthm(@martingale_convergence.integrable_restrict_imp())
+    sthm(@martingale_convergence.thm("INTEGRABLE_RESTRICT_IMP"))
   })
   log.attempt("NN_EXPECTATION_RESTRICT", () => {
-    sthm(@martingale_convergence.nn_expectation_restrict())
+    sthm(@martingale_convergence.thm("NN_EXPECTATION_RESTRICT"))
   })
   log.attempt("EXPECTATION_RESTRICT", () => {
-    sthm(@martingale_convergence.expectation_restrict())
+    sthm(@martingale_convergence.thm("EXPECTATION_RESTRICT"))
   })
-  log.attempt("gen_cond_exp", () => sthm(@martingale_convergence.gen_cond_exp()))
+  log.attempt("gen_cond_exp", () => sthm(@martingale_convergence.thm("gen_cond_exp")))
   log.attempt("ABSOLUTELY_CONTINUOUS_RESTRICT", () => {
-    sthm(@martingale_convergence.absolutely_continuous_restrict())
+    sthm(@martingale_convergence.thm("ABSOLUTELY_CONTINUOUS_RESTRICT"))
   })
   log.attempt("GEN_COND_EXP_EXISTS", () => {
-    sthm(@martingale_convergence.gen_cond_exp_exists())
+    sthm(@martingale_convergence.thm("GEN_COND_EXP_EXISTS"))
   })
   log.attempt("GEN_COND_EXP_CONDITIONING", () => {
-    sthm(@martingale_convergence.gen_cond_exp_conditioning())
+    sthm(@martingale_convergence.thm("GEN_COND_EXP_CONDITIONING"))
   })
   log.attempt("GEN_COND_EXP_MEASURABLE_WRT", () => {
-    sthm(@martingale_convergence.gen_cond_exp_measurable_wrt())
+    sthm(@martingale_convergence.thm("GEN_COND_EXP_MEASURABLE_WRT"))
   })
   log.attempt("GEN_COND_EXP_INTEGRABLE", () => {
-    sthm(@martingale_convergence.gen_cond_exp_integrable())
+    sthm(@martingale_convergence.thm("GEN_COND_EXP_INTEGRABLE"))
   })
   log.attempt("GEN_COND_EXP_TOWER", () => {
-    sthm(@martingale_convergence.gen_cond_exp_tower())
+    sthm(@martingale_convergence.thm("GEN_COND_EXP_TOWER"))
   })
   log.attempt("GEN_DOOB_MARTINGALE", () => {
-    sthm(@martingale_convergence.gen_doob_martingale())
+    sthm(@martingale_convergence.thm("GEN_DOOB_MARTINGALE"))
   })
   log.attempt("MEASURABLE_WRT_STRICT_LT", () => {
-    sthm(@martingale_convergence.measurable_wrt_strict_lt())
+    sthm(@martingale_convergence.thm("MEASURABLE_WRT_STRICT_LT"))
   })
   log.attempt("MEASURABLE_WRT_LEVEL_SET", () => {
-    sthm(@martingale_convergence.measurable_wrt_level_set())
+    sthm(@martingale_convergence.thm("MEASURABLE_WRT_LEVEL_SET"))
   })
   log.attempt("SIMPLE_RV_ABS_BOUNDED", () => {
-    sthm(@martingale_convergence.simple_rv_abs_bounded())
+    sthm(@martingale_convergence.thm("SIMPLE_RV_ABS_BOUNDED"))
   })
   log.attempt("SIMPLE_RV_SUM_INDICATOR", () => {
-    sthm(@martingale_convergence.simple_rv_sum_indicator())
+    sthm(@martingale_convergence.thm("SIMPLE_RV_SUM_INDICATOR"))
   })
   log.attempt("INTEGRABLE_SUM_FINITE", () => {
-    sthm(@martingale_convergence.integrable_sum_finite())
+    sthm(@martingale_convergence.thm("INTEGRABLE_SUM_FINITE"))
   })
   log.attempt("EXPECTATION_SUM_FINITE", () => {
-    sthm(@martingale_convergence.expectation_sum_finite())
+    sthm(@martingale_convergence.thm("EXPECTATION_SUM_FINITE"))
   })
-  log.attempt("TO_POINTWISE", () => sthm(@martingale_convergence.to_pointwise()))
+  log.attempt("TO_POINTWISE", () => sthm(@martingale_convergence.thm("TO_POINTWISE")))
   log.attempt("EXP_SIMPLE_MUL_DECOMP", () => {
-    sthm(@martingale_convergence.exp_simple_mul_decomp())
+    sthm(@martingale_convergence.thm("EXP_SIMPLE_MUL_DECOMP"))
   })
   log.attempt("MEASURABLE_WRT_NEG", () => {
-    sthm(@martingale_convergence.measurable_wrt_neg())
+    sthm(@martingale_convergence.thm("MEASURABLE_WRT_NEG"))
   })
   log.attempt("MEASURABLE_WRT_CMUL", () => {
-    sthm(@martingale_convergence.measurable_wrt_cmul())
+    sthm(@martingale_convergence.thm("MEASURABLE_WRT_CMUL"))
   })
   log.attempt("NONNEG_RATIONALS_DENSE", () => {
-    sthm(@martingale_convergence.nonneg_rationals_dense())
+    sthm(@martingale_convergence.thm("NONNEG_RATIONALS_DENSE"))
   })
   log.attempt("MEASURABLE_WRT_DIFF_LT", () => {
-    sthm(@martingale_convergence.measurable_wrt_diff_lt())
+    sthm(@martingale_convergence.thm("MEASURABLE_WRT_DIFF_LT"))
   })
   log.attempt("MEASURABLE_WRT_SUB", () => {
-    sthm(@martingale_convergence.measurable_wrt_sub())
+    sthm(@martingale_convergence.thm("MEASURABLE_WRT_SUB"))
   })
   log.attempt("MEASURABLE_WRT_ADD", () => {
-    sthm(@martingale_convergence.measurable_wrt_add())
+    sthm(@martingale_convergence.thm("MEASURABLE_WRT_ADD"))
   })
   log.attempt("NONNEG_MEASURABLE_WRT_ZERO_INTEGRALS_AE_ZERO", () => {
-    sthm(@martingale_convergence.nonneg_measurable_wrt_zero_integrals_ae_zero())
+    sthm(@martingale_convergence.thm("NONNEG_MEASURABLE_WRT_ZERO_INTEGRALS_AE_ZERO"))
   })
   log.attempt("EXPECTATION_NONNEG_ZERO_AE_ZERO", () => {
-    sthm(@martingale_convergence.expectation_nonneg_zero_ae_zero())
+    sthm(@martingale_convergence.thm("EXPECTATION_NONNEG_ZERO_AE_ZERO"))
   })
   log.attempt("GEN_COND_EXP_AE_UNIQUE", () => {
-    sthm(@martingale_convergence.gen_cond_exp_ae_unique())
+    sthm(@martingale_convergence.thm("GEN_COND_EXP_AE_UNIQUE"))
   })
   log.attempt("RADON_NIKODYM_UNIQUE", () => {
-    sthm(@martingale_convergence.radon_nikodym_unique())
+    sthm(@martingale_convergence.thm("RADON_NIKODYM_UNIQUE"))
   })
   log.attempt("GEN_COND_EXP_NONNEG", () => {
-    sthm(@martingale_convergence.gen_cond_exp_nonneg())
+    sthm(@martingale_convergence.thm("GEN_COND_EXP_NONNEG"))
   })
   log.attempt("GEN_COND_EXP_CMUL", () => {
-    sthm(@martingale_convergence.gen_cond_exp_cmul())
+    sthm(@martingale_convergence.thm("GEN_COND_EXP_CMUL"))
   })
   log.attempt("GEN_COND_EXP_ADD", () => {
-    sthm(@martingale_convergence.gen_cond_exp_add())
+    sthm(@martingale_convergence.thm("GEN_COND_EXP_ADD"))
   })
   log.attempt("GEN_COND_EXP_SUB", () => {
-    sthm(@martingale_convergence.gen_cond_exp_sub())
+    sthm(@martingale_convergence.thm("GEN_COND_EXP_SUB"))
   })
   log.attempt("GEN_COND_EXP_MONOTONE", () => {
-    sthm(@martingale_convergence.gen_cond_exp_monotone())
+    sthm(@martingale_convergence.thm("GEN_COND_EXP_MONOTONE"))
   })
   log.attempt("GEN_COND_EXP_SEQ_MONO_AE", () => {
-    sthm(@martingale_convergence.gen_cond_exp_seq_mono_ae())
+    sthm(@martingale_convergence.thm("GEN_COND_EXP_SEQ_MONO_AE"))
   })
   log.attempt("INTEGRAL_GAP_TENDS_0", () => {
-    sthm(@martingale_convergence.integral_gap_tends_0())
+    sthm(@martingale_convergence.thm("INTEGRAL_GAP_TENDS_0"))
   })
   log.attempt("MEASURABLE_WRT_REALLIM", () => {
-    sthm(@martingale_convergence.measurable_wrt_reallim())
+    sthm(@martingale_convergence.thm("MEASURABLE_WRT_REALLIM"))
   })
   log.attempt("DECR_INTEGRAL_TENDS_0", () => {
-    sthm(@martingale_convergence.decr_integral_tends_0())
+    sthm(@martingale_convergence.thm("DECR_INTEGRAL_TENDS_0"))
   })
   log.attempt("DECR_INTEGRAL_TENDS_0_AE", () => {
-    sthm(@martingale_convergence.decr_integral_tends_0_ae())
+    sthm(@martingale_convergence.thm("DECR_INTEGRAL_TENDS_0_AE"))
   })
   log.attempt("EXPECTATION_MUL_INDICATOR_CONULL", () => {
-    sthm(@martingale_convergence.expectation_mul_indicator_conull())
+    sthm(@martingale_convergence.thm("EXPECTATION_MUL_INDICATOR_CONULL"))
   })
   log.attempt("GEN_COND_EXP_DECR_TENDS_0", () => {
-    sthm(@martingale_convergence.gen_cond_exp_decr_tends_0())
+    sthm(@martingale_convergence.thm("GEN_COND_EXP_DECR_TENDS_0"))
   })
   log.attempt("GEN_COND_EXP_MCT", () => {
-    sthm(@martingale_convergence.gen_cond_exp_mct())
+    sthm(@martingale_convergence.thm("GEN_COND_EXP_MCT"))
   })
   log.attempt("GEN_COND_EXP_ABS_BOUND", () => {
-    sthm(@martingale_convergence.gen_cond_exp_abs_bound())
+    sthm(@martingale_convergence.thm("GEN_COND_EXP_ABS_BOUND"))
   })
   log.attempt("SUP_SEQ_VIA_INF", () => {
-    sthm(@martingale_convergence.sup_seq_via_inf())
+    sthm(@martingale_convergence.thm("SUP_SEQ_VIA_INF"))
   })
   log.attempt("RANDOM_VARIABLE_SUP_SEQ_FN", () => {
-    sthm(@martingale_convergence.random_variable_sup_seq_fn())
+    sthm(@martingale_convergence.thm("RANDOM_VARIABLE_SUP_SEQ_FN"))
   })
   log.attempt("SUP_TAIL_TENDS_0", () => {
-    sthm(@martingale_convergence.sup_tail_tends_0())
+    sthm(@martingale_convergence.thm("SUP_TAIL_TENDS_0"))
   })
   log.attempt("GEN_COND_EXP_DCT", () => {
-    sthm(@martingale_convergence.gen_cond_exp_dct())
+    sthm(@martingale_convergence.thm("GEN_COND_EXP_DCT"))
   })
   log.attempt("GEN_COND_EXP_SELF", () => {
-    sthm(@martingale_convergence.gen_cond_exp_self())
+    sthm(@martingale_convergence.thm("GEN_COND_EXP_SELF"))
   })
   log.attempt("GEN_COND_EXP_CONST", () => {
-    sthm(@martingale_convergence.gen_cond_exp_const())
+    sthm(@martingale_convergence.thm("GEN_COND_EXP_CONST"))
   })
   log.attempt("GEN_COND_EXP_ITERATED", () => {
-    sthm(@martingale_convergence.gen_cond_exp_iterated())
+    sthm(@martingale_convergence.thm("GEN_COND_EXP_ITERATED"))
   })
   log.attempt("MEASURABLE_WRT_INDICATOR", () => {
-    sthm(@martingale_convergence.measurable_wrt_indicator())
+    sthm(@martingale_convergence.thm("MEASURABLE_WRT_INDICATOR"))
   })
   log.attempt("MEASURABLE_WRT_SUM", () => {
-    sthm(@martingale_convergence.measurable_wrt_sum())
+    sthm(@martingale_convergence.thm("MEASURABLE_WRT_SUM"))
   })
   log.attempt("MEASURABLE_WRT_MUL_INDICATOR", () => {
-    sthm(@martingale_convergence.measurable_wrt_mul_indicator())
+    sthm(@martingale_convergence.thm("MEASURABLE_WRT_MUL_INDICATOR"))
   })
   log.attempt("GEN_COND_EXP_TAKE_OUT_INDICATOR", () => {
-    sthm(@martingale_convergence.gen_cond_exp_take_out_indicator())
+    sthm(@martingale_convergence.thm("GEN_COND_EXP_TAKE_OUT_INDICATOR"))
   })
-  log.attempt("RV_LE_EVENT", () => sthm(@martingale_convergence.rv_le_event()))
+  log.attempt("RV_LE_EVENT", () => sthm(@martingale_convergence.thm("RV_LE_EVENT")))
   log.attempt("SUBMARTINGALE_MULTI_STEP", () => {
-    sthm(@martingale_convergence.submartingale_multi_step())
+    sthm(@martingale_convergence.thm("SUBMARTINGALE_MULTI_STEP"))
   })
   log.attempt("SUBMARTINGALE_POS_PART", () => {
-    sthm(@martingale_convergence.submartingale_pos_part())
+    sthm(@martingale_convergence.thm("SUBMARTINGALE_POS_PART"))
   })
   log.attempt("INTEGRABLE_CARRIER_AGREE", () => {
-    sthm(@martingale_convergence.integrable_carrier_agree())
+    sthm(@martingale_convergence.thm("INTEGRABLE_CARRIER_AGREE"))
   })
   log.attempt("SUBMARTINGALE_SUB_CONST", () => {
-    sthm(@martingale_convergence.submartingale_sub_const())
+    sthm(@martingale_convergence.thm("SUBMARTINGALE_SUB_CONST"))
   })
   log.attempt("NOT_BET_GAIN_NONNEG_EXPECTATION", () => {
-    sthm(@martingale_convergence.not_bet_gain_nonneg_expectation())
+    sthm(@martingale_convergence.thm("NOT_BET_GAIN_NONNEG_EXPECTATION"))
   })
   log.attempt("DOOB_UPCROSSING_INEQUALITY", () => {
-    sthm(@martingale_convergence.doob_upcrossing_inequality())
+    sthm(@martingale_convergence.thm("DOOB_UPCROSSING_INEQUALITY"))
   })
   log.attempt("NONNEG_SUBMARTINGALE_MAXIMAL", () => {
-    sthm(@martingale_convergence.nonneg_submartingale_maximal())
+    sthm(@martingale_convergence.thm("NONNEG_SUBMARTINGALE_MAXIMAL"))
   })
   log.attempt("DOOB_MAXIMAL_POS_PART", () => {
-    sthm(@martingale_convergence.doob_maximal_pos_part())
+    sthm(@martingale_convergence.thm("DOOB_MAXIMAL_POS_PART"))
   })
   log.attempt("ADAPTED_IMP_RV", () => {
-    sthm(@martingale_convergence.adapted_imp_rv())
+    sthm(@martingale_convergence.thm("ADAPTED_IMP_RV"))
   })
   log.attempt("SUBMARTINGALE_NEG_PART_MAXIMAL", () => {
-    sthm(@martingale_convergence.submartingale_neg_part_maximal())
+    sthm(@martingale_convergence.thm("SUBMARTINGALE_NEG_PART_MAXIMAL"))
   })
   log.attempt("RUNNING_MAX_POS_PART_EVENT", () => {
-    sthm(@martingale_convergence.running_max_pos_part_event())
+    sthm(@martingale_convergence.thm("RUNNING_MAX_POS_PART_EVENT"))
   })
   log.attempt("RUNNING_MAX_NEG_PART_EVENT", () => {
-    sthm(@martingale_convergence.running_max_neg_part_event())
+    sthm(@martingale_convergence.thm("RUNNING_MAX_NEG_PART_EVENT"))
   })
   log.attempt("UPCROSSING_EXPECTATION_BOUND_L1", () => {
-    sthm(@martingale_convergence.upcrossing_expectation_bound_l1())
+    sthm(@martingale_convergence.thm("UPCROSSING_EXPECTATION_BOUND_L1"))
   })
   log.attempt("RV_NUM_UPCROSSINGS", () => {
-    sthm(@martingale_convergence.rv_num_upcrossings())
+    sthm(@martingale_convergence.thm("RV_NUM_UPCROSSINGS"))
   })
   log.attempt("NUM_UPCROSSINGS_GE_EVENT", () => {
-    sthm(@martingale_convergence.num_upcrossings_ge_event())
+    sthm(@martingale_convergence.thm("NUM_UPCROSSINGS_GE_EVENT"))
   })
   log.attempt("UPCROSSING_COUNT_LE", () => {
-    sthm(@martingale_convergence.upcrossing_count_le())
+    sthm(@martingale_convergence.thm("UPCROSSING_COUNT_LE"))
   })
   log.attempt("INTEGRABLE_NUM_UPCROSSINGS", () => {
-    sthm(@martingale_convergence.integrable_num_upcrossings())
+    sthm(@martingale_convergence.thm("INTEGRABLE_NUM_UPCROSSINGS"))
   })
-  log.attempt("MARKOV_GE", () => sthm(@martingale_convergence.markov_ge()))
+  log.attempt("MARKOV_GE", () => sthm(@martingale_convergence.thm("MARKOV_GE")))
   log.attempt("NUM_DOWNCROSSINGS_GE_EVENT", () => {
-    sthm(@martingale_convergence.num_downcrossings_ge_event())
+    sthm(@martingale_convergence.thm("NUM_DOWNCROSSINGS_GE_EVENT"))
   })
   log.attempt("RV_NUM_DOWNCROSSINGS", () => {
-    sthm(@martingale_convergence.rv_num_downcrossings())
+    sthm(@martingale_convergence.thm("RV_NUM_DOWNCROSSINGS"))
   })
   log.attempt("INTEGRABLE_NUM_DOWNCROSSINGS", () => {
-    sthm(@martingale_convergence.integrable_num_downcrossings())
+    sthm(@martingale_convergence.thm("INTEGRABLE_NUM_DOWNCROSSINGS"))
   })
   log.attempt("BACKWARD_DOWNCROSSING_EXPECTATION_BOUND_L1", () => {
-    sthm(@martingale_convergence.backward_downcrossing_expectation_bound_l1())
+    sthm(@martingale_convergence.thm("BACKWARD_DOWNCROSSING_EXPECTATION_BOUND_L1"))
   })
   log.attempt("BACKWARD_DOWNCROSSING_PROB_BOUND_L1", () => {
-    sthm(@martingale_convergence.backward_downcrossing_prob_bound_l1())
+    sthm(@martingale_convergence.thm("BACKWARD_DOWNCROSSING_PROB_BOUND_L1"))
   })
   log.attempt("FINITE_DOWNCROSSINGS_AS_L1_BACKWARD", () => {
-    sthm(@martingale_convergence.finite_downcrossings_as_l1_backward())
+    sthm(@martingale_convergence.thm("FINITE_DOWNCROSSINGS_AS_L1_BACKWARD"))
   })
   log.attempt("RUNNING_MAX_BOUNDED", () => {
-    sthm(@martingale_convergence.running_max_bounded())
+    sthm(@martingale_convergence.thm("RUNNING_MAX_BOUNDED"))
   })
   log.attempt("RUNNING_MAX_REV", () => {
-    sthm(@martingale_convergence.running_max_rev())
+    sthm(@martingale_convergence.thm("RUNNING_MAX_REV"))
   })
   log.attempt("BACKWARD_MARTINGALE_RV", () => {
-    sthm(@martingale_convergence.backward_martingale_rv())
+    sthm(@martingale_convergence.thm("BACKWARD_MARTINGALE_RV"))
   })
   log.attempt("BACKWARD_SIMPLE_RUNNING_MAX_POS_PART_EVENT", () => {
-    sthm(@martingale_convergence.backward_simple_running_max_pos_part_event())
+    sthm(@martingale_convergence.thm("BACKWARD_SIMPLE_RUNNING_MAX_POS_PART_EVENT"))
   })
   log.attempt("BACKWARD_SIMPLE_RUNNING_MAX_NEG_PART_EVENT", () => {
-    sthm(@martingale_convergence.backward_simple_running_max_neg_part_event())
+    sthm(@martingale_convergence.thm("BACKWARD_SIMPLE_RUNNING_MAX_NEG_PART_EVENT"))
   })
   log.attempt("BACKWARD_MAXIMAL_POS_PART", () => {
-    sthm(@martingale_convergence.backward_maximal_pos_part())
+    sthm(@martingale_convergence.thm("BACKWARD_MAXIMAL_POS_PART"))
   })
   log.attempt("BACKWARD_NEG_PART_MAXIMAL", () => {
-    sthm(@martingale_convergence.backward_neg_part_maximal())
+    sthm(@martingale_convergence.thm("BACKWARD_NEG_PART_MAXIMAL"))
   })
   log.attempt("BACKWARD_MARTINGALE_ALMOST_SURELY_BOUNDED", () => {
-    sthm(@martingale_convergence.backward_martingale_almost_surely_bounded())
+    sthm(@martingale_convergence.thm("BACKWARD_MARTINGALE_ALMOST_SURELY_BOUNDED"))
   })
   log.attempt("BACKWARD_MARTINGALE_CONVERGENCE_L1_BOUNDED", () => {
-    sthm(@martingale_convergence.backward_martingale_convergence_l1_bounded())
+    sthm(@martingale_convergence.thm("BACKWARD_MARTINGALE_CONVERGENCE_L1_BOUNDED"))
   })
   log.attempt("UPCROSSING_PROB_BOUND_L1", () => {
-    sthm(@martingale_convergence.upcrossing_prob_bound_l1())
+    sthm(@martingale_convergence.thm("UPCROSSING_PROB_BOUND_L1"))
   })
   log.attempt("PROB_INCREASING_UNION_BOUND", () => {
-    sthm(@martingale_convergence.prob_increasing_union_bound())
+    sthm(@martingale_convergence.thm("PROB_INCREASING_UNION_BOUND"))
   })
   log.attempt("INFINITE_UPCROSSINGS_NULL_L1", () => {
-    sthm(@martingale_convergence.infinite_upcrossings_null_l1())
+    sthm(@martingale_convergence.thm("INFINITE_UPCROSSINGS_NULL_L1"))
   })
   log.attempt("REAL_LE_ZERO_FROM_BOUND", () => {
-    sthm(@martingale_convergence.real_le_zero_from_bound())
+    sthm(@martingale_convergence.thm("REAL_LE_ZERO_FROM_BOUND"))
   })
   log.attempt("FINITE_UPCROSSINGS_AS_L1", () => {
-    sthm(@martingale_convergence.finite_upcrossings_as_l1())
+    sthm(@martingale_convergence.thm("FINITE_UPCROSSINGS_AS_L1"))
   })
   log.attempt("SUBMARTINGALE_ALMOST_SURELY_BOUNDED", () => {
-    sthm(@martingale_convergence.submartingale_almost_surely_bounded())
+    sthm(@martingale_convergence.thm("SUBMARTINGALE_ALMOST_SURELY_BOUNDED"))
   })
   log.attempt("SUBMARTINGALE_CONVERGENCE_L1_BOUNDED", () => {
-    sthm(@martingale_convergence.submartingale_convergence_l1_bounded())
+    sthm(@martingale_convergence.thm("SUBMARTINGALE_CONVERGENCE_L1_BOUNDED"))
   })
   log.attempt("UI_SUBMARTINGALE_CONVERGENCE_AS", () => {
-    sthm(@martingale_convergence.ui_submartingale_convergence_as())
+    sthm(@martingale_convergence.thm("UI_SUBMARTINGALE_CONVERGENCE_AS"))
   })
   log.attempt("UI_BACKWARD_MARTINGALE_CONVERGENCE_AS", () => {
-    sthm(@martingale_convergence.ui_backward_martingale_convergence_as())
+    sthm(@martingale_convergence.thm("UI_BACKWARD_MARTINGALE_CONVERGENCE_AS"))
   })
-  log.attempt("MIN_LE_RIGHT", () => sthm(@martingale_convergence.min_le_right()))
-  log.attempt("MIN_LE_IFF", () => sthm(@martingale_convergence.min_le_iff()))
+  log.attempt("MIN_LE_RIGHT", () => sthm(@martingale_convergence.thm("MIN_LE_RIGHT")))
+  log.attempt("MIN_LE_IFF", () => sthm(@martingale_convergence.thm("MIN_LE_IFF")))
   log.attempt("STOPPING_TIME_MIN", () => {
-    sthm(@martingale_convergence.stopping_time_min())
+    sthm(@martingale_convergence.thm("STOPPING_TIME_MIN"))
   })
   log.attempt("STOPPED_PROCESS_TRUNCATION_AGREE", () => {
-    sthm(@martingale_convergence.stopped_process_truncation_agree())
+    sthm(@martingale_convergence.thm("STOPPED_PROCESS_TRUNCATION_AGREE"))
   })
   log.attempt("STOPPED_PROCESS_POINTWISE_LIMIT", () => {
-    sthm(@martingale_convergence.stopped_process_pointwise_limit())
+    sthm(@martingale_convergence.thm("STOPPED_PROCESS_POINTWISE_LIMIT"))
   })
   log.attempt("OPTIONAL_STOPPING_UI", () => {
-    sthm(@martingale_convergence.optional_stopping_ui())
+    sthm(@martingale_convergence.thm("OPTIONAL_STOPPING_UI"))
   })
   log.attempt("SUBMARTINGALE_OPTIONAL_STOPPING_UI", () => {
-    sthm(@martingale_convergence.submartingale_optional_stopping_ui())
+    sthm(@martingale_convergence.thm("SUBMARTINGALE_OPTIONAL_STOPPING_UI"))
   })
   log.attempt("SUPERMARTINGALE_OPTIONAL_STOPPING_UI", () => {
-    sthm(@martingale_convergence.supermartingale_optional_stopping_ui())
+    sthm(@martingale_convergence.thm("SUPERMARTINGALE_OPTIONAL_STOPPING_UI"))
   })
   log.attempt("gen_predictable", () => {
-    sthm(@martingale_convergence.gen_predictable())
+    sthm(@martingale_convergence.thm("gen_predictable"))
   })
   log.attempt("gen_doob_compensator", () => {
-    sthm(@martingale_convergence.gen_doob_compensator())
+    sthm(@martingale_convergence.thm("gen_doob_compensator"))
   })
   log.attempt("SUBMARTINGALE_GEN_COND_EXP_GE", () => {
-    sthm(@martingale_convergence.submartingale_gen_cond_exp_ge())
+    sthm(@martingale_convergence.thm("SUBMARTINGALE_GEN_COND_EXP_GE"))
   })
   log.attempt("GEN_DOOB_COMPENSATOR_INTEGRABLE", () => {
-    sthm(@martingale_convergence.gen_doob_compensator_integrable())
+    sthm(@martingale_convergence.thm("GEN_DOOB_COMPENSATOR_INTEGRABLE"))
   })
   log.attempt("GEN_DOOB_COMPENSATOR_MEASURABLE_WRT", () => {
-    sthm(@martingale_convergence.gen_doob_compensator_measurable_wrt())
+    sthm(@martingale_convergence.thm("GEN_DOOB_COMPENSATOR_MEASURABLE_WRT"))
   })
   log.attempt("GEN_DOOB_COMPENSATOR_GEN_PREDICTABLE", () => {
-    sthm(@martingale_convergence.gen_doob_compensator_gen_predictable())
+    sthm(@martingale_convergence.thm("GEN_DOOB_COMPENSATOR_GEN_PREDICTABLE"))
   })
   log.attempt("GEN_DOOB_COMPENSATOR_AE_INCREASING", () => {
-    sthm(@martingale_convergence.gen_doob_compensator_ae_increasing())
+    sthm(@martingale_convergence.thm("GEN_DOOB_COMPENSATOR_AE_INCREASING"))
   })
   log.attempt("GEN_DOOB_COMPENSATOR_MARTINGALE", () => {
-    sthm(@martingale_convergence.gen_doob_compensator_martingale())
+    sthm(@martingale_convergence.thm("GEN_DOOB_COMPENSATOR_MARTINGALE"))
   })
   log.attempt("GEN_DOOB_DECOMPOSITION", () => {
-    sthm(@martingale_convergence.gen_doob_decomposition())
+    sthm(@martingale_convergence.thm("GEN_DOOB_DECOMPOSITION"))
   })
   log.attempt("SUPERMARTINGALE_NEG_SUBMARTINGALE", () => {
-    sthm(@martingale_convergence.supermartingale_neg_submartingale())
+    sthm(@martingale_convergence.thm("SUPERMARTINGALE_NEG_SUBMARTINGALE"))
   })
   log.attempt("MARTINGALE_NEG", () => {
-    sthm(@martingale_convergence.martingale_neg())
+    sthm(@martingale_convergence.thm("MARTINGALE_NEG"))
   })
   log.attempt("GEN_DOOB_DECOMPOSITION_SUPER", () => {
-    sthm(@martingale_convergence.gen_doob_decomposition_super())
+    sthm(@martingale_convergence.thm("GEN_DOOB_DECOMPOSITION_SUPER"))
   })
   log.attempt("INDICATOR_SUM_SUBMARTINGALE", () => {
-    sthm(@martingale_convergence.indicator_sum_submartingale())
+    sthm(@martingale_convergence.thm("INDICATOR_SUM_SUBMARTINGALE"))
   })
   log.attempt("TELESCOPING_STEP", () => {
-    sthm(@martingale_convergence.telescoping_step())
+    sthm(@martingale_convergence.thm("TELESCOPING_STEP"))
   })
   log.attempt("TELESCOPING_SUM_BOUND", () => {
-    sthm(@martingale_convergence.telescoping_sum_bound())
+    sthm(@martingale_convergence.thm("TELESCOPING_SUM_BOUND"))
   })
   log.attempt("TELESCOPING_SUM_BOUND_SIMPLE", () => {
-    sthm(@martingale_convergence.telescoping_sum_bound_simple())
+    sthm(@martingale_convergence.thm("TELESCOPING_SUM_BOUND_SIMPLE"))
   })
   log.attempt("SUMMATION_BY_PARTS", () => {
-    sthm(@martingale_convergence.summation_by_parts())
+    sthm(@martingale_convergence.thm("SUMMATION_BY_PARTS"))
   })
   log.attempt("INDICATOR_SUM_BOUNDED", () => {
-    sthm(@martingale_convergence.indicator_sum_bounded())
+    sthm(@martingale_convergence.thm("INDICATOR_SUM_BOUNDED"))
   })
   log.attempt("LIMSUP_EVENTS_IFF_SUM_UNBOUNDED", () => {
-    sthm(@martingale_convergence.limsup_events_iff_sum_unbounded())
+    sthm(@martingale_convergence.thm("LIMSUP_EVENTS_IFF_SUM_UNBOUNDED"))
   })
   log.attempt("TELESCOPING_VARIANCE_BOUND", () => {
-    sthm(@martingale_convergence.telescoping_variance_bound())
+    sthm(@martingale_convergence.thm("TELESCOPING_VARIANCE_BOUND"))
   })
   log.attempt("TELESCOPING_VARIANCE_BOUND_SIMPLE", () => {
-    sthm(@martingale_convergence.telescoping_variance_bound_simple())
+    sthm(@martingale_convergence.thm("TELESCOPING_VARIANCE_BOUND_SIMPLE"))
   })
   log.attempt("INDICATOR_SUM_COND_EXP_STEP", () => {
-    sthm(@martingale_convergence.indicator_sum_cond_exp_step())
+    sthm(@martingale_convergence.thm("INDICATOR_SUM_COND_EXP_STEP"))
   })
   log.attempt("INDICATOR_SUM_COMPENSATOR_IDENTITY", () => {
-    sthm(@martingale_convergence.indicator_sum_compensator_identity())
+    sthm(@martingale_convergence.thm("INDICATOR_SUM_COMPENSATOR_IDENTITY"))
   })
   log.attempt("KRONECKER_RESCALED", () => {
-    sthm(@martingale_convergence.kronecker_rescaled())
+    sthm(@martingale_convergence.thm("KRONECKER_RESCALED"))
   })
   log.attempt("ABEL_SUMMATION_CONVERGENCE", () => {
-    sthm(@martingale_convergence.abel_summation_convergence())
+    sthm(@martingale_convergence.thm("ABEL_SUMMATION_CONVERGENCE"))
   })
   log.attempt("DECOMPOSITION_UNBOUNDED_IFF", () => {
-    sthm(@martingale_convergence.decomposition_unbounded_iff())
+    sthm(@martingale_convergence.thm("DECOMPOSITION_UNBOUNDED_IFF"))
   })
   log.attempt("MEASURABLE_WRT_POW2", () => {
-    sthm(@martingale_convergence.measurable_wrt_pow2())
+    sthm(@martingale_convergence.thm("MEASURABLE_WRT_POW2"))
   })
   log.attempt("MEASURABLE_WRT_MUL", () => {
-    sthm(@martingale_convergence.measurable_wrt_mul())
+    sthm(@martingale_convergence.thm("MEASURABLE_WRT_MUL"))
   })
-  log.attempt("MWRT_AFFINE", () => sthm(@martingale_convergence.mwrt_affine()))
+  log.attempt("MWRT_AFFINE", () => sthm(@martingale_convergence.thm("MWRT_AFFINE")))
   log.attempt("INTEGRABLE_AFFINE_IND_MUL", () => {
-    sthm(@martingale_convergence.integrable_affine_ind_mul())
+    sthm(@martingale_convergence.thm("INTEGRABLE_AFFINE_IND_MUL"))
   })
   log.attempt("EXP_AFFINE_DECOMP", () => {
-    sthm(@martingale_convergence.exp_affine_decomp())
+    sthm(@martingale_convergence.thm("EXP_AFFINE_DECOMP"))
   })
   log.attempt("GEN_COND_EXP_TAKE_OUT_AFFINE", () => {
-    sthm(@martingale_convergence.gen_cond_exp_take_out_affine())
+    sthm(@martingale_convergence.thm("GEN_COND_EXP_TAKE_OUT_AFFINE"))
   })
   log.attempt("INTEGRABLE_MUL_BOUNDED", () => {
-    sthm(@martingale_convergence.integrable_mul_bounded())
+    sthm(@martingale_convergence.thm("INTEGRABLE_MUL_BOUNDED"))
   })
   log.attempt("GEN_COND_EXP_TAKE_OUT_SIMPLE", () => {
-    sthm(@martingale_convergence.gen_cond_exp_take_out_simple())
+    sthm(@martingale_convergence.thm("GEN_COND_EXP_TAKE_OUT_SIMPLE"))
   })
   log.attempt("DYADIC_APPROX_BOUND", () => {
-    sthm(@martingale_convergence.dyadic_approx_bound())
+    sthm(@martingale_convergence.thm("DYADIC_APPROX_BOUND"))
   })
-  log.attempt("DYADIC_LEVEL", () => sthm(@martingale_convergence.dyadic_level()))
+  log.attempt("DYADIC_LEVEL", () => sthm(@martingale_convergence.thm("DYADIC_LEVEL")))
   log.attempt("DYADIC_MEASURABLE", () => {
-    sthm(@martingale_convergence.dyadic_measurable())
+    sthm(@martingale_convergence.thm("DYADIC_MEASURABLE"))
   })
   log.attempt("DYADIC_SIMPLE", () => {
-    sthm(@martingale_convergence.dyadic_simple())
+    sthm(@martingale_convergence.thm("DYADIC_SIMPLE"))
   })
-  log.attempt("DYADIC_CONV", () => sthm(@martingale_convergence.dyadic_conv()))
-  log.attempt("DYADIC_BOUND", () => sthm(@martingale_convergence.dyadic_bound()))
+  log.attempt("DYADIC_CONV", () => sthm(@martingale_convergence.thm("DYADIC_CONV")))
+  log.attempt("DYADIC_BOUND", () => sthm(@martingale_convergence.thm("DYADIC_BOUND")))
   log.attempt("GEN_COND_EXP_TAKE_OUT_BOUNDED", () => {
-    sthm(@martingale_convergence.gen_cond_exp_take_out_bounded())
+    sthm(@martingale_convergence.thm("GEN_COND_EXP_TAKE_OUT_BOUNDED"))
   })
   log.attempt("DISCRIMINANT_NONNEG", () => {
-    sthm(@martingale_convergence.discriminant_nonneg())
+    sthm(@martingale_convergence.thm("DISCRIMINANT_NONNEG"))
   })
   log.attempt("RATIONAL_DISCRIMINANT_DENSITY", () => {
-    sthm(@martingale_convergence.rational_discriminant_density())
+    sthm(@martingale_convergence.thm("RATIONAL_DISCRIMINANT_DENSITY"))
   })
   log.attempt("RATIONAL_DISCRIMINANT", () => {
-    sthm(@martingale_convergence.rational_discriminant())
+    sthm(@martingale_convergence.thm("RATIONAL_DISCRIMINANT"))
   })
   log.attempt("GEN_COND_EXP_LINEAR3", () => {
-    sthm(@martingale_convergence.gen_cond_exp_linear3())
+    sthm(@martingale_convergence.thm("GEN_COND_EXP_LINEAR3"))
   })
   log.attempt("GEN_COND_EXP_CAUCHY_SCHWARZ", () => {
-    sthm(@martingale_convergence.gen_cond_exp_cauchy_schwarz())
+    sthm(@martingale_convergence.thm("GEN_COND_EXP_CAUCHY_SCHWARZ"))
   })
-  log.attempt("THREE_SLOPES", () => sthm(@martingale_convergence.three_slopes()))
+  log.attempt("THREE_SLOPES", () => sthm(@martingale_convergence.thm("THREE_SLOPES")))
   log.attempt("REAL_CONVEX_SUPPORTING_LINE", () => {
-    sthm(@martingale_convergence.real_convex_supporting_line())
+    sthm(@martingale_convergence.thm("REAL_CONVEX_SUPPORTING_LINE"))
   })
   log.attempt("SUPPORTING_SLOPE", () => {
-    sthm(@martingale_convergence.supporting_slope())
+    sthm(@martingale_convergence.thm("SUPPORTING_SLOPE"))
   })
   log.attempt("CONVEX_CONT_AT", () => {
-    sthm(@martingale_convergence.convex_cont_at())
+    sthm(@martingale_convergence.thm("CONVEX_CONT_AT"))
   })
   log.attempt("CONTINUOUS_COMPOSE_SEQ", () => {
-    sthm(@martingale_convergence.continuous_compose_seq())
+    sthm(@martingale_convergence.thm("CONTINUOUS_COMPOSE_SEQ"))
   })
-  log.attempt("ABS_CONT", () => sthm(@martingale_convergence.abs_cont()))
-  log.attempt("ABS_LIM", () => sthm(@martingale_convergence.abs_lim()))
+  log.attempt("ABS_CONT", () => sthm(@martingale_convergence.thm("ABS_CONT")))
+  log.attempt("ABS_LIM", () => sthm(@martingale_convergence.thm("ABS_LIM")))
   log.attempt("CONVEX_AFFINE_MINORANT_SUP", () => {
-    sthm(@martingale_convergence.convex_affine_minorant_sup())
+    sthm(@martingale_convergence.thm("CONVEX_AFFINE_MINORANT_SUP"))
   })
   log.attempt("GEN_COND_EXP_AFFINE", () => {
-    sthm(@martingale_convergence.gen_cond_exp_affine())
+    sthm(@martingale_convergence.thm("GEN_COND_EXP_AFFINE"))
   })
   log.attempt("GEN_COND_EXP_JENSEN", () => {
-    sthm(@martingale_convergence.gen_cond_exp_jensen())
+    sthm(@martingale_convergence.thm("GEN_COND_EXP_JENSEN"))
   })
-  log.attempt("X2_CONVEX", () => sthm(@martingale_convergence.x2_convex()))
+  log.attempt("X2_CONVEX", () => sthm(@martingale_convergence.thm("X2_CONVEX")))
   log.attempt("GEN_COND_EXP_L2_CONTRACTION", () => {
-    sthm(@martingale_convergence.gen_cond_exp_l2_contraction())
+    sthm(@martingale_convergence.thm("GEN_COND_EXP_L2_CONTRACTION"))
   })
   log.attempt("GEN_COND_EXP_JENSEN_EXP", () => {
-    sthm(@martingale_convergence.gen_cond_exp_jensen_exp())
+    sthm(@martingale_convergence.thm("GEN_COND_EXP_JENSEN_EXP"))
   })
   log.attempt("GEN_COND_EXP_TRIANGLE", () => {
-    sthm(@martingale_convergence.gen_cond_exp_triangle())
+    sthm(@martingale_convergence.thm("GEN_COND_EXP_TRIANGLE"))
   })
   log.attempt("INTEGRABLE_PRODUCT_INDICATOR", () => {
-    sthm(@martingale_convergence.integrable_product_indicator())
+    sthm(@martingale_convergence.thm("INTEGRABLE_PRODUCT_INDICATOR"))
   })
   log.attempt("INTEGRABLE_ABS_INDICATOR", () => {
-    sthm(@martingale_convergence.integrable_abs_indicator())
+    sthm(@martingale_convergence.thm("INTEGRABLE_ABS_INDICATOR"))
   })
   log.attempt("EXPECTATION_ZERO_HALVING", () => {
-    sthm(@martingale_convergence.expectation_zero_halving())
+    sthm(@martingale_convergence.thm("EXPECTATION_ZERO_HALVING"))
   })
   log.attempt("POW2_SHRINK_ZERO", () => {
-    sthm(@martingale_convergence.pow2_shrink_zero())
+    sthm(@martingale_convergence.thm("POW2_SHRINK_ZERO"))
   })
   log.attempt("EXPECTATION_ZERO_BOUNDED_MEASURABLE", () => {
-    sthm(@martingale_convergence.expectation_zero_bounded_measurable())
+    sthm(@martingale_convergence.thm("EXPECTATION_ZERO_BOUNDED_MEASURABLE"))
   })
   log.attempt("COND_EXP_L2_CONTRACTION", () => {
-    sthm(@martingale_convergence.cond_exp_l2_contraction())
+    sthm(@martingale_convergence.thm("COND_EXP_L2_CONTRACTION"))
   })
   log.attempt("cond_variance", () => {
-    sthm(@martingale_convergence.cond_variance())
+    sthm(@martingale_convergence.thm("cond_variance"))
   })
   log.attempt("LAW_OF_TOTAL_VARIANCE", () => {
-    sthm(@martingale_convergence.law_of_total_variance())
+    sthm(@martingale_convergence.thm("LAW_OF_TOTAL_VARIANCE"))
   })
   log.attempt("SHIFTED_FILTRATION", () => {
-    sthm(@martingale_convergence.shifted_filtration())
+    sthm(@martingale_convergence.thm("SHIFTED_FILTRATION"))
   })
   log.attempt("MEASURABLE_WRT_MAX_CONST", () => {
-    sthm(@martingale_convergence.measurable_wrt_max_const())
+    sthm(@martingale_convergence.thm("MEASURABLE_WRT_MAX_CONST"))
   })
   log.attempt("MEASURABLE_WRT_INV_GE_ONE", () => {
-    sthm(@martingale_convergence.measurable_wrt_inv_ge_one())
+    sthm(@martingale_convergence.thm("MEASURABLE_WRT_INV_GE_ONE"))
   })
   log.attempt("EXPECTATION_ABS_FROM_SQUARE", () => {
-    sthm(@martingale_convergence.expectation_abs_from_square())
+    sthm(@martingale_convergence.thm("EXPECTATION_ABS_FROM_SQUARE"))
   })
   log.attempt("EXPECTATION_AE_ZERO", () => {
-    sthm(@martingale_convergence.expectation_ae_zero())
+    sthm(@martingale_convergence.thm("EXPECTATION_AE_ZERO"))
   })
   log.attempt("EXPECTATION_ZERO_AE_BOUNDED_MEASURABLE", () => {
-    sthm(@martingale_convergence.expectation_zero_ae_bounded_measurable())
+    sthm(@martingale_convergence.thm("EXPECTATION_ZERO_AE_BOUNDED_MEASURABLE"))
   })
   log.attempt("EXPECTATION_MONO_AE", () => {
-    sthm(@martingale_convergence.expectation_mono_ae())
+    sthm(@martingale_convergence.thm("EXPECTATION_MONO_AE"))
   })
   log.attempt("COND_EXP_INDICATOR_BOUNDED_AE", () => {
-    sthm(@martingale_convergence.cond_exp_indicator_bounded_ae())
+    sthm(@martingale_convergence.thm("COND_EXP_INDICATOR_BOUNDED_AE"))
   })
   log.attempt("MEASURABLE_WRT_MIN_CONST", () => {
-    sthm(@martingale_convergence.measurable_wrt_min_const())
+    sthm(@martingale_convergence.thm("MEASURABLE_WRT_MIN_CONST"))
   })
   log.attempt("MARTINGALE_DIFF_ORTHOGONAL", () => {
-    sthm(@martingale_convergence.martingale_diff_orthogonal())
+    sthm(@martingale_convergence.thm("MARTINGALE_DIFF_ORTHOGONAL"))
   })
   log.attempt("RESCALED_MAX_MARTINGALE", () => {
-    sthm(@martingale_convergence.rescaled_max_martingale())
+    sthm(@martingale_convergence.thm("RESCALED_MAX_MARTINGALE"))
   })
   log.attempt("TRUNCATED_DIFF_EXPECTATION_ZERO", () => {
-    sthm(@martingale_convergence.truncated_diff_expectation_zero())
+    sthm(@martingale_convergence.thm("TRUNCATED_DIFF_EXPECTATION_ZERO"))
   })
   log.attempt("TRUNCATED_DIFF_SQ_BOUND", () => {
-    sthm(@martingale_convergence.truncated_diff_sq_bound())
+    sthm(@martingale_convergence.thm("TRUNCATED_DIFF_SQ_BOUND"))
   })
   log.attempt("RANDOM_VARIABLE_DIV_POS", () => {
-    sthm(@martingale_convergence.random_variable_div_pos())
+    sthm(@martingale_convergence.thm("RANDOM_VARIABLE_DIV_POS"))
   })
   log.attempt("REAL_DIV_ABS_LE_1", () => {
-    sthm(@martingale_convergence.real_div_abs_le_1())
+    sthm(@martingale_convergence.thm("REAL_DIV_ABS_LE_1"))
   })
   log.attempt("REAL_ABS_DIV_LE", () => {
-    sthm(@martingale_convergence.real_abs_div_le())
+    sthm(@martingale_convergence.thm("REAL_ABS_DIV_LE"))
   })
   log.attempt("EXPECTATION_SQ_ORTHOGONAL", () => {
-    sthm(@martingale_convergence.expectation_sq_orthogonal())
+    sthm(@martingale_convergence.thm("EXPECTATION_SQ_ORTHOGONAL"))
   })
   log.attempt("RESCALED_TRUNCATED_L2", () => {
-    sthm(@martingale_convergence.rescaled_truncated_l2())
+    sthm(@martingale_convergence.thm("RESCALED_TRUNCATED_L2"))
   })
   log.attempt("RESCALED_MAX_L2_BOUNDED", () => {
-    sthm(@martingale_convergence.rescaled_max_l2_bounded())
+    sthm(@martingale_convergence.thm("RESCALED_MAX_L2_BOUNDED"))
   })
   log.attempt("RESCALED_INDICATOR_CONVERGENCE_MAX", () => {
-    sthm(@martingale_convergence.rescaled_indicator_convergence_max())
+    sthm(@martingale_convergence.thm("RESCALED_INDICATOR_CONVERGENCE_MAX"))
   })
   log.attempt("RESCALED_INDICATOR_CONVERGENCE", () => {
-    sthm(@martingale_convergence.rescaled_indicator_convergence())
+    sthm(@martingale_convergence.thm("RESCALED_INDICATOR_CONVERGENCE"))
   })
   log.attempt("LEVY_CONDITIONAL_BOREL_CANTELLI", () => {
-    sthm(@martingale_convergence.levy_conditional_borel_cantelli())
+    sthm(@martingale_convergence.thm("LEVY_CONDITIONAL_BOREL_CANTELLI"))
   })
   log.attempt("TRUNCATION_ABS_DIFF", () => {
-    sthm(@martingale_convergence.truncation_abs_diff())
+    sthm(@martingale_convergence.thm("TRUNCATION_ABS_DIFF"))
   })
   log.attempt("TRUNCATION_PRESERVES_LIMIT", () => {
-    sthm(@martingale_convergence.truncation_preserves_limit())
+    sthm(@martingale_convergence.thm("TRUNCATION_PRESERVES_LIMIT"))
   })
   log.attempt("RANDOM_VARIABLE_TRUNCATION", () => {
-    sthm(@martingale_convergence.random_variable_truncation())
+    sthm(@martingale_convergence.thm("RANDOM_VARIABLE_TRUNCATION"))
   })
   log.attempt("INTEGRABLE_TRUNCATION", () => {
-    sthm(@martingale_convergence.integrable_truncation())
+    sthm(@martingale_convergence.thm("INTEGRABLE_TRUNCATION"))
   })
   log.attempt("UI_POINTWISE_L1_AE", () => {
-    sthm(@martingale_convergence.ui_pointwise_l1_ae())
+    sthm(@martingale_convergence.thm("UI_POINTWISE_L1_AE"))
   })
   log.attempt("REAL_EQ_EPSILON", () => {
-    sthm(@martingale_convergence.real_eq_epsilon())
+    sthm(@martingale_convergence.thm("REAL_EQ_EPSILON"))
   })
   log.attempt("UI_MARTINGALE_CLOSURE", () => {
-    sthm(@martingale_convergence.ui_martingale_closure())
+    sthm(@martingale_convergence.thm("UI_MARTINGALE_CLOSURE"))
   })
   // END generated theorem list
   let _ = @term_syntax.parse_term

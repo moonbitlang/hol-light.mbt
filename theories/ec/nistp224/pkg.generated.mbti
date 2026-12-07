@@ -6,51 +6,9 @@ import {
 }
 
 // Values
-pub fn abelian_p224_group() -> @hol_light_kernel.Thm
-
-pub fn b_224() -> @hol_light_kernel.Thm
-
-pub fn c_224() -> @hol_light_kernel.Thm
-
-pub fn cyclic_p224_group() -> @hol_light_kernel.Thm
-
-pub fn finite_group_carrier_p224() -> @hol_light_kernel.Thm
-
-pub fn g_224() -> @hol_light_kernel.Thm
-
-pub fn generated_p224_group() -> @hol_light_kernel.Thm
-
-pub fn generator_in_group_carrier_224() -> @hol_light_kernel.Thm
-
-pub fn group_element_order_g224() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
-pub fn n_224() -> @hol_light_kernel.Thm
-
-pub fn no_roots_p224() -> @hol_light_kernel.Thm
-
-pub fn p224_group() -> @hol_light_kernel.Thm
-
-pub fn p224_group_element_order() -> @hol_light_kernel.Thm
-
-pub fn p224_group_v1() -> @hol_light_kernel.Thm
-
-pub fn p256_group_order() -> @hol_light_kernel.Thm
-
-pub fn p_224() -> @hol_light_kernel.Thm
-
-pub fn p_224_v1() -> @hol_light_kernel.Thm
-
-pub fn prime_n224() -> @hol_light_kernel.Thm
-
-pub fn prime_p224() -> @hol_light_kernel.Thm
-
-pub fn sanity_check_224() -> @hol_light_kernel.Thm
-
-pub fn seed_224() -> @hol_light_kernel.Thm
-
-pub fn size_p224_group() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

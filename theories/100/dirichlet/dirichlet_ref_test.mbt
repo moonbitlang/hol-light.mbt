@@ -30,193 +30,193 @@ test "100/dirichlet matches 100/dirichlet.ml" {
   log.show_theory_trace("100/dirichlet")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("VSUM_VSUM_DIVISORS", () => sthm(@dirichlet.vsum_vsum_divisors()))
-  log.attempt("REAL_EXP_1_LE_4", () => sthm(@dirichlet.real_exp_1_le_4()))
+  log.attempt("VSUM_VSUM_DIVISORS", () => sthm(@dirichlet.thm("VSUM_VSUM_DIVISORS")))
+  log.attempt("REAL_EXP_1_LE_4", () => sthm(@dirichlet.thm("REAL_EXP_1_LE_4")))
   log.attempt("DECREASING_LOG_OVER_N", () => {
-    sthm(@dirichlet.decreasing_log_over_n())
+    sthm(@dirichlet.thm("DECREASING_LOG_OVER_N"))
   })
   log.attempt("EXISTS_COMPLEX_ROOT_NONTRIVIAL", () => {
-    sthm(@dirichlet.exists_complex_root_nontrivial())
+    sthm(@dirichlet.thm("EXISTS_COMPLEX_ROOT_NONTRIVIAL"))
   })
   log.attempt("dirichlet_character", () => {
-    sthm(@dirichlet.dirichlet_character())
+    sthm(@dirichlet.thm("dirichlet_character"))
   })
   log.attempt("DIRICHLET_CHARACTER_PERIODIC", () => {
-    sthm(@dirichlet.dirichlet_character_periodic())
+    sthm(@dirichlet.thm("DIRICHLET_CHARACTER_PERIODIC"))
   })
   log.attempt("DIRICHLET_CHARACTER_EQ_0", () => {
-    sthm(@dirichlet.dirichlet_character_eq_0())
+    sthm(@dirichlet.thm("DIRICHLET_CHARACTER_EQ_0"))
   })
   log.attempt("DIRICHLET_CHARACTER_MUL", () => {
-    sthm(@dirichlet.dirichlet_character_mul())
+    sthm(@dirichlet.thm("DIRICHLET_CHARACTER_MUL"))
   })
   log.attempt("DIRICHLET_CHARACTER_EQ_1", () => {
-    sthm(@dirichlet.dirichlet_character_eq_1())
+    sthm(@dirichlet.thm("DIRICHLET_CHARACTER_EQ_1"))
   })
   log.attempt("DIRICHLET_CHARACTER_POW", () => {
-    sthm(@dirichlet.dirichlet_character_pow())
+    sthm(@dirichlet.thm("DIRICHLET_CHARACTER_POW"))
   })
   log.attempt("DIRICHLET_CHARACTER_PERIODIC_GEN", () => {
-    sthm(@dirichlet.dirichlet_character_periodic_gen())
+    sthm(@dirichlet.thm("DIRICHLET_CHARACTER_PERIODIC_GEN"))
   })
   log.attempt("DIRICHLET_CHARACTER_CONG", () => {
-    sthm(@dirichlet.dirichlet_character_cong())
+    sthm(@dirichlet.thm("DIRICHLET_CHARACTER_CONG"))
   })
   log.attempt("DIRICHLET_CHARACTER_ROOT", () => {
-    sthm(@dirichlet.dirichlet_character_root())
+    sthm(@dirichlet.thm("DIRICHLET_CHARACTER_ROOT"))
   })
   log.attempt("DIRICHLET_CHARACTER_NORM", () => {
-    sthm(@dirichlet.dirichlet_character_norm())
+    sthm(@dirichlet.thm("DIRICHLET_CHARACTER_NORM"))
   })
-  log.attempt("chi_0", () => sthm(@dirichlet.chi_0()))
+  log.attempt("chi_0", () => sthm(@dirichlet.thm("chi_0")))
   log.attempt("DIRICHLET_CHARACTER_CHI_0", () => {
-    sthm(@dirichlet.dirichlet_character_chi_0())
+    sthm(@dirichlet.thm("DIRICHLET_CHARACTER_CHI_0"))
   })
   log.attempt("DIRICHLET_CHARACTER_EQ_PRINCIPAL", () => {
-    sthm(@dirichlet.dirichlet_character_eq_principal())
+    sthm(@dirichlet.thm("DIRICHLET_CHARACTER_EQ_PRINCIPAL"))
   })
   log.attempt("DIRICHLET_CHARACTER_NONPRINCIPAL", () => {
-    sthm(@dirichlet.dirichlet_character_nonprincipal())
+    sthm(@dirichlet.thm("DIRICHLET_CHARACTER_NONPRINCIPAL"))
   })
   log.attempt("DIRICHLET_CHARACTER_0", () => {
-    sthm(@dirichlet.dirichlet_character_0())
+    sthm(@dirichlet.thm("DIRICHLET_CHARACTER_0"))
   })
   log.attempt("DIRICHLET_CHARACTER_1", () => {
-    sthm(@dirichlet.dirichlet_character_1())
+    sthm(@dirichlet.thm("DIRICHLET_CHARACTER_1"))
   })
   log.attempt("DIRICHLET_CHARACTER_NONPRINCIPAL_NONTRIVIAL", () => {
-    sthm(@dirichlet.dirichlet_character_nonprincipal_nontrivial())
+    sthm(@dirichlet.thm("DIRICHLET_CHARACTER_NONPRINCIPAL_NONTRIVIAL"))
   })
   log.attempt("DIRICHLET_CHARACTER_ZEROSUM", () => {
-    sthm(@dirichlet.dirichlet_character_zerosum())
+    sthm(@dirichlet.thm("DIRICHLET_CHARACTER_ZEROSUM"))
   })
   log.attempt("DIRICHLET_CHARACTER_ZEROSUM_MUL", () => {
-    sthm(@dirichlet.dirichlet_character_zerosum_mul())
+    sthm(@dirichlet.thm("DIRICHLET_CHARACTER_ZEROSUM_MUL"))
   })
   log.attempt("DIRICHLET_CHARACTER_SUM_MOD", () => {
-    sthm(@dirichlet.dirichlet_character_sum_mod())
+    sthm(@dirichlet.thm("DIRICHLET_CHARACTER_SUM_MOD"))
   })
   log.attempt("FINITE_DIRICHLET_CHARACTERS", () => {
-    sthm(@dirichlet.finite_dirichlet_characters())
+    sthm(@dirichlet.thm("FINITE_DIRICHLET_CHARACTERS"))
   })
   log.attempt("DIRICHLET_CHARACTER_MUL_CNJ", () => {
-    sthm(@dirichlet.dirichlet_character_mul_cnj())
+    sthm(@dirichlet.thm("DIRICHLET_CHARACTER_MUL_CNJ"))
   })
   log.attempt("DIRICHLET_CHARACTER_CNJ", () => {
-    sthm(@dirichlet.dirichlet_character_cnj())
+    sthm(@dirichlet.thm("DIRICHLET_CHARACTER_CNJ"))
   })
   log.attempt("DIRICHLET_CHARACTER_GROUPMUL", () => {
-    sthm(@dirichlet.dirichlet_character_groupmul())
+    sthm(@dirichlet.thm("DIRICHLET_CHARACTER_GROUPMUL"))
   })
   log.attempt("DIRICHLET_CHARACTER_GROUPINV", () => {
-    sthm(@dirichlet.dirichlet_character_groupinv())
+    sthm(@dirichlet.thm("DIRICHLET_CHARACTER_GROUPINV"))
   })
   log.attempt("DIRICHLET_CHARACTER_SUM_OVER_NUMBERS", () => {
-    sthm(@dirichlet.dirichlet_character_sum_over_numbers())
+    sthm(@dirichlet.thm("DIRICHLET_CHARACTER_SUM_OVER_NUMBERS"))
   })
   log.attempt("DIRICHLET_CHARACTER_SUM_OVER_CHARACTERS_WEAK", () => {
-    sthm(@dirichlet.dirichlet_character_sum_over_characters_weak())
+    sthm(@dirichlet.thm("DIRICHLET_CHARACTER_SUM_OVER_CHARACTERS_WEAK"))
   })
   log.attempt("DIRICHLET_CHARACTER_SUM_OVER_CHARACTERS_POS", () => {
-    sthm(@dirichlet.dirichlet_character_sum_over_characters_pos())
+    sthm(@dirichlet.thm("DIRICHLET_CHARACTER_SUM_OVER_CHARACTERS_POS"))
   })
   log.attempt("CHARACTER_EXTEND_FROM_SUBGROUP", () => {
-    sthm(@dirichlet.character_extend_from_subgroup())
+    sthm(@dirichlet.thm("CHARACTER_EXTEND_FROM_SUBGROUP"))
   })
   log.attempt("DIRICHLET_CHARACTER_DISCRIMINATOR", () => {
-    sthm(@dirichlet.dirichlet_character_discriminator())
+    sthm(@dirichlet.thm("DIRICHLET_CHARACTER_DISCRIMINATOR"))
   })
   log.attempt("DIRICHLET_CHARACTER_SUM_OVER_CHARACTERS_INEXPLICIT", () => {
-    sthm(@dirichlet.dirichlet_character_sum_over_characters_inexplicit())
+    sthm(@dirichlet.thm("DIRICHLET_CHARACTER_SUM_OVER_CHARACTERS_INEXPLICIT"))
   })
   log.attempt("DIRICHLET_CHARACTER_SUM_OVER_CHARACTERS", () => {
-    sthm(@dirichlet.dirichlet_character_sum_over_characters())
+    sthm(@dirichlet.thm("DIRICHLET_CHARACTER_SUM_OVER_CHARACTERS"))
   })
-  log.attempt("Lfunction_DEF", () => sthm(@dirichlet.lfunction_def()))
+  log.attempt("Lfunction_DEF", () => sthm(@dirichlet.thm("Lfunction_DEF")))
   log.attempt("BOUNDED_LFUNCTION_PARTIAL_SUMS", () => {
-    sthm(@dirichlet.bounded_lfunction_partial_sums())
+    sthm(@dirichlet.thm("BOUNDED_LFUNCTION_PARTIAL_SUMS"))
   })
-  log.attempt("LFUNCTION", () => sthm(@dirichlet.lfunction()))
-  log.attempt("CNJ_CHI_0", () => sthm(@dirichlet.cnj_chi_0()))
-  log.attempt("LFUNCTION_CNJ", () => sthm(@dirichlet.lfunction_cnj()))
+  log.attempt("LFUNCTION", () => sthm(@dirichlet.thm("LFUNCTION")))
+  log.attempt("CNJ_CHI_0", () => sthm(@dirichlet.thm("CNJ_CHI_0")))
+  log.attempt("LFUNCTION_CNJ", () => sthm(@dirichlet.thm("LFUNCTION_CNJ")))
   log.attempt("LFUNCTION_PARTIAL_SUM", () => {
-    sthm(@dirichlet.lfunction_partial_sum())
+    sthm(@dirichlet.thm("LFUNCTION_PARTIAL_SUM"))
   })
   log.attempt("LFUNCTION_PARTIAL_SUM_STRONG", () => {
-    sthm(@dirichlet.lfunction_partial_sum_strong())
+    sthm(@dirichlet.thm("LFUNCTION_PARTIAL_SUM_STRONG"))
   })
   log.attempt("BOUNDED_LFUNCTION_DIRICHLET_MANGOLDT_LEMMA", () => {
-    sthm(@dirichlet.bounded_lfunction_dirichlet_mangoldt_lemma())
+    sthm(@dirichlet.thm("BOUNDED_LFUNCTION_DIRICHLET_MANGOLDT_LEMMA"))
   })
   log.attempt("SUMMABLE_CHARACTER_LOG_OVER_N", () => {
-    sthm(@dirichlet.summable_character_log_over_n())
+    sthm(@dirichlet.thm("SUMMABLE_CHARACTER_LOG_OVER_N"))
   })
   log.attempt("BOUNDED_LFUNCTION_DIRICHLET_MANGOLDT", () => {
-    sthm(@dirichlet.bounded_lfunction_dirichlet_mangoldt())
+    sthm(@dirichlet.thm("BOUNDED_LFUNCTION_DIRICHLET_MANGOLDT"))
   })
   log.attempt("BOUNDED_DIRICHLET_MANGOLDT_NONZERO", () => {
-    sthm(@dirichlet.bounded_dirichlet_mangoldt_nonzero())
+    sthm(@dirichlet.thm("BOUNDED_DIRICHLET_MANGOLDT_NONZERO"))
   })
-  log.attempt("MANGOLDT_LOG_SUM", () => sthm(@dirichlet.mangoldt_log_sum()))
+  log.attempt("MANGOLDT_LOG_SUM", () => sthm(@dirichlet.thm("MANGOLDT_LOG_SUM")))
   log.attempt("BOUNDED_DIRICHLET_MANGOLDT_LEMMA", () => {
-    sthm(@dirichlet.bounded_dirichlet_mangoldt_lemma())
+    sthm(@dirichlet.thm("BOUNDED_DIRICHLET_MANGOLDT_LEMMA"))
   })
   log.attempt("SUM_LOG_OVER_X_BOUND", () => {
-    sthm(@dirichlet.sum_log_over_x_bound())
+    sthm(@dirichlet.thm("SUM_LOG_OVER_X_BOUND"))
   })
   log.attempt("BOUNDED_DIRICHLET_MANGOLDT_ZERO", () => {
-    sthm(@dirichlet.bounded_dirichlet_mangoldt_zero())
+    sthm(@dirichlet.thm("BOUNDED_DIRICHLET_MANGOLDT_ZERO"))
   })
   log.attempt("BOUNDED_DIRICHLET_MANGOLDT_PRINCIPAL_LEMMA", () => {
-    sthm(@dirichlet.bounded_dirichlet_mangoldt_principal_lemma())
+    sthm(@dirichlet.thm("BOUNDED_DIRICHLET_MANGOLDT_PRINCIPAL_LEMMA"))
   })
   log.attempt("BOUNDED_DIRICHLET_MANGOLDT_PRINCIPAL", () => {
-    sthm(@dirichlet.bounded_dirichlet_mangoldt_principal())
+    sthm(@dirichlet.thm("BOUNDED_DIRICHLET_MANGOLDT_PRINCIPAL"))
   })
-  log.attempt("SUM_OF_NUMBERS", () => sthm(@dirichlet.sum_of_numbers()))
-  log.attempt("PRODUCT_POW_NSUM", () => sthm(@dirichlet.product_pow_nsum()))
-  log.attempt("PRODUCT_SPECIAL", () => sthm(@dirichlet.product_special()))
-  log.attempt("AGM_SPECIAL", () => sthm(@dirichlet.agm_special()))
+  log.attempt("SUM_OF_NUMBERS", () => sthm(@dirichlet.thm("SUM_OF_NUMBERS")))
+  log.attempt("PRODUCT_POW_NSUM", () => sthm(@dirichlet.thm("PRODUCT_POW_NSUM")))
+  log.attempt("PRODUCT_SPECIAL", () => sthm(@dirichlet.thm("PRODUCT_SPECIAL")))
+  log.attempt("AGM_SPECIAL", () => sthm(@dirichlet.thm("AGM_SPECIAL")))
   log.attempt("DIVISORSUM_PRIMEPOW", () => {
-    sthm(@dirichlet.divisorsum_primepow())
+    sthm(@dirichlet.thm("DIVISORSUM_PRIMEPOW"))
   })
   log.attempt("DIVISORVSUM_PRIMEPOW", () => {
-    sthm(@dirichlet.divisorvsum_primepow())
+    sthm(@dirichlet.thm("DIVISORVSUM_PRIMEPOW"))
   })
   log.attempt("DIRICHLET_CHARACTER_DIVISORSUM_EQ_1", () => {
-    sthm(@dirichlet.dirichlet_character_divisorsum_eq_1())
+    sthm(@dirichlet.thm("DIRICHLET_CHARACTER_DIVISORSUM_EQ_1"))
   })
   log.attempt("DIRICHLET_CHARACTER_REAL_CASES", () => {
-    sthm(@dirichlet.dirichlet_character_real_cases())
+    sthm(@dirichlet.thm("DIRICHLET_CHARACTER_REAL_CASES"))
   })
   log.attempt("DIRICHLET_CHARACTER_DIVISORSUM_PRIMEPOW_POS", () => {
-    sthm(@dirichlet.dirichlet_character_divisorsum_primepow_pos())
+    sthm(@dirichlet.thm("DIRICHLET_CHARACTER_DIVISORSUM_PRIMEPOW_POS"))
   })
   log.attempt("DIRICHLET_CHARACTER_DIVISORSUM_POS", () => {
-    sthm(@dirichlet.dirichlet_character_divisorsum_pos())
+    sthm(@dirichlet.thm("DIRICHLET_CHARACTER_DIVISORSUM_POS"))
   })
-  log.attempt("lemma", () => sthm(@dirichlet.lemma()))
+  log.attempt("lemma", () => sthm(@dirichlet.thm("lemma")))
   log.attempt("LFUNCTION_NONZERO_REAL", () => {
-    sthm(@dirichlet.lfunction_nonzero_real())
+    sthm(@dirichlet.thm("LFUNCTION_NONZERO_REAL"))
   })
   log.attempt("BOUNDED_DIFF_LOGMUL", () => {
-    sthm(@dirichlet.bounded_diff_logmul())
+    sthm(@dirichlet.thm("BOUNDED_DIFF_LOGMUL"))
   })
   log.attempt("LFUNCTION_NONZERO_NONPRINCIPAL", () => {
-    sthm(@dirichlet.lfunction_nonzero_nonprincipal())
+    sthm(@dirichlet.thm("LFUNCTION_NONZERO_NONPRINCIPAL"))
   })
   log.attempt("BOUNDED_DIRICHLET_MANGOLDT_NONPRINCIPAL", () => {
-    sthm(@dirichlet.bounded_dirichlet_mangoldt_nonprincipal())
+    sthm(@dirichlet.thm("BOUNDED_DIRICHLET_MANGOLDT_NONPRINCIPAL"))
   })
   log.attempt("BOUNDED_SUM_OVER_DIRICHLET_CHARACTERS", () => {
-    sthm(@dirichlet.bounded_sum_over_dirichlet_characters())
+    sthm(@dirichlet.thm("BOUNDED_SUM_OVER_DIRICHLET_CHARACTERS"))
   })
-  log.attempt("DIRICHLET_MANGOLDT", () => sthm(@dirichlet.dirichlet_mangoldt()))
+  log.attempt("DIRICHLET_MANGOLDT", () => sthm(@dirichlet.thm("DIRICHLET_MANGOLDT")))
   log.attempt("DIRICHLET_MANGOLDT_EXPLICIT", () => {
-    sthm(@dirichlet.dirichlet_mangoldt_explicit())
+    sthm(@dirichlet.thm("DIRICHLET_MANGOLDT_EXPLICIT"))
   })
-  log.attempt("DIRICHLET_STRONG", () => sthm(@dirichlet.dirichlet_strong()))
-  log.attempt("DIRICHLET", () => sthm(@dirichlet.dirichlet()))
+  log.attempt("DIRICHLET_STRONG", () => sthm(@dirichlet.thm("DIRICHLET_STRONG")))
+  log.attempt("DIRICHLET", () => sthm(@dirichlet.thm("DIRICHLET")))
   // END generated theorem list
   let tm = @term_syntax.parse_term
   log.attempt("types", () => {

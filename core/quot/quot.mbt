@@ -29,7 +29,7 @@ pub fn define_quotient_type(
 ///|
 /// lift_function
 fn step_1() -> Unit raise {
-  let t12 = @tactics.match_accept_tac(@class.select_refl())
+  let t12 = @tactics.match_accept_tac(@class.thm("SELECT_REFL"))
   let t13 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.gen_tac,
@@ -51,7 +51,7 @@ fn step_1() -> Unit raise {
             })(x11),
           )
         },
-        @list.List([@theorems.eq_sym_eq()]),
+        @list.List([@theorems.thm("EQ_SYM_EQ")]),
       ),
     ),
     t12,
@@ -360,7 +360,7 @@ fn step_2() -> Unit raise {
         })(x73),
       )
     },
-    @list.List([@equal.gsym(@class.eta_ax())]),
+    @list.List([@equal.gsym(@class.thm("ETA_AX"))]),
   )
   let t66 = @list.List([@meson.asm_meson_tac(@list.List([])), @tactics.all_tac])
   let t65 = @tactics.subgoal_then(
@@ -440,7 +440,7 @@ fn step_2() -> Unit raise {
     }),
   )
   let t56 = @meson.asm_meson_tac(@list.List([]))
-  let t55 = @simp.rewrite_tac(@list.List([@class.fun_eq_thm()]))
+  let t55 = @simp.rewrite_tac(@list.List([@class.thm("FUN_EQ_THM")]))
   let t57 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(@simp.asm_rewrite_tac(@list.List([])), t55),

@@ -10,9 +10,7 @@ pub fn load() -> Unit
 
 pub fn load_alone() -> Unit
 
-pub fn mul_odd_lem() -> @hol_light_kernel.Thm
-
-pub fn neg_odd_lem() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

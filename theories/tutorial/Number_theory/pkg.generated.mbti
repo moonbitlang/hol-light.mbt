@@ -6,29 +6,13 @@ import {
 }
 
 // Values
-pub fn cong_trivial() -> @hol_light_kernel.Thm
-
-pub fn divides_binom_prime() -> @hol_light_kernel.Thm
-
-pub fn divides_fact_prime() -> @hol_light_kernel.Thm
-
-pub fn divides_nsum() -> @hol_light_kernel.Thm
-
-pub fn fermat_little() -> @hol_light_kernel.Thm
-
-pub fn fermat_little_coprime() -> @hol_light_kernel.Thm
-
-pub fn fermat_little_variant() -> @hol_light_kernel.Thm
-
 pub fn fermat_prime_conv(Int64) -> @hol_light_kernel.Thm raise
-
-pub fn flt_lemma() -> @hol_light_kernel.Thm
 
 pub fn little_check_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
 pub fn load() -> Unit
 
-pub fn rsa() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

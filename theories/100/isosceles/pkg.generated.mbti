@@ -6,25 +6,9 @@ import {
 }
 
 // Values
-pub fn isosceles_triangle_1() -> @hol_light_kernel.Thm
-
-pub fn isosceles_triangle_2() -> @hol_light_kernel.Thm
-
-pub fn isosceles_triangle_3() -> @hol_light_kernel.Thm
-
-pub fn isosceles_triangle_4() -> @hol_light_kernel.Thm
-
-pub fn isosceles_triangle_5() -> @hol_light_kernel.Thm
-
-pub fn isosceles_triangle_6() -> @hol_light_kernel.Thm
-
-pub fn isosceles_triangle_converse() -> @hol_light_kernel.Thm
-
-pub fn isosceles_triangle_theorem() -> @hol_light_kernel.Thm
-
-pub fn lemma() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
+
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

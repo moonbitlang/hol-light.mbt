@@ -26,38 +26,38 @@ test "Rqe/inferisign_thms matches Rqe/inferisign_thms.ml" {
   log.capture_stdout()
   // BEGIN generated theorem list
   log.attempt("inferisign_lem00", () => {
-    sthm(@inferisign_thms.inferisign_lem00())
+    sthm(@inferisign_thms.thm("inferisign_lem00"))
   })
-  log.attempt("neg_neg_neq_thm", () => sthm(@inferisign_thms.neg_neg_neq_thm()))
+  log.attempt("neg_neg_neq_thm", () => sthm(@inferisign_thms.thm("neg_neg_neq_thm")))
   log.attempt("neg_neg_neq_thm2", () => {
-    sthm(@inferisign_thms.neg_neg_neq_thm2())
+    sthm(@inferisign_thms.thm("neg_neg_neq_thm2"))
   })
-  log.attempt("pos_pos_neq_thm", () => sthm(@inferisign_thms.pos_pos_neq_thm()))
+  log.attempt("pos_pos_neq_thm", () => sthm(@inferisign_thms.thm("pos_pos_neq_thm")))
   log.attempt("pos_pos_neq_thm2", () => {
-    sthm(@inferisign_thms.pos_pos_neq_thm2())
+    sthm(@inferisign_thms.thm("pos_pos_neq_thm2"))
   })
-  log.attempt("pos_neg_neq_thm", () => sthm(@inferisign_thms.pos_neg_neq_thm()))
+  log.attempt("pos_neg_neq_thm", () => sthm(@inferisign_thms.thm("pos_neg_neq_thm")))
   log.attempt("pos_neg_neq_thm2", () => {
-    sthm(@inferisign_thms.pos_neg_neq_thm2())
+    sthm(@inferisign_thms.thm("pos_neg_neq_thm2"))
   })
-  log.attempt("neg_pos_neq_thm", () => sthm(@inferisign_thms.neg_pos_neq_thm()))
+  log.attempt("neg_pos_neq_thm", () => sthm(@inferisign_thms.thm("neg_pos_neq_thm")))
   log.attempt("neg_pos_neq_thm2", () => {
-    sthm(@inferisign_thms.neg_pos_neq_thm2())
+    sthm(@inferisign_thms.thm("neg_pos_neq_thm2"))
   })
-  log.attempt("lt_nz_thm", () => sthm(@inferisign_thms.lt_nz_thm()))
-  log.attempt("gt_nz_thm", () => sthm(@inferisign_thms.gt_nz_thm()))
-  log.attempt("eq_eq_false_thm", () => sthm(@inferisign_thms.eq_eq_false_thm()))
+  log.attempt("lt_nz_thm", () => sthm(@inferisign_thms.thm("lt_nz_thm")))
+  log.attempt("gt_nz_thm", () => sthm(@inferisign_thms.thm("gt_nz_thm")))
+  log.attempt("eq_eq_false_thm", () => sthm(@inferisign_thms.thm("eq_eq_false_thm")))
   log.attempt("neg_zero_neg_thm", () => {
-    sthm(@inferisign_thms.neg_zero_neg_thm())
+    sthm(@inferisign_thms.thm("neg_zero_neg_thm"))
   })
   log.attempt("pos_zero_pos_thm", () => {
-    sthm(@inferisign_thms.pos_zero_pos_thm())
+    sthm(@inferisign_thms.thm("pos_zero_pos_thm"))
   })
   log.attempt("zero_neg_neg_thm", () => {
-    sthm(@inferisign_thms.zero_neg_neg_thm())
+    sthm(@inferisign_thms.thm("zero_neg_neg_thm"))
   })
   log.attempt("zero_pos_pos_thm", () => {
-    sthm(@inferisign_thms.zero_pos_pos_thm())
+    sthm(@inferisign_thms.thm("zero_pos_pos_thm"))
   })
   // END generated theorem list
   let _ = @term_syntax.parse_term

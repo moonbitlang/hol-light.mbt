@@ -6,11 +6,9 @@ import {
 }
 
 // Values
-pub fn borsuk_ulam() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
-pub fn theorem_1() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

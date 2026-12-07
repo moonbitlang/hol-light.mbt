@@ -6,33 +6,11 @@ import {
 }
 
 // Values
-pub fn and_imp() -> @hol_light_kernel.Thm
-
-pub fn and_imp2() -> @hol_light_kernel.Thm
-
-pub fn and_imp3() -> @hol_light_kernel.Thm
-
-pub fn and_inv() -> @hol_light_kernel.Thm
-
-pub fn and_inv2() -> @hol_light_kernel.Thm
-
-pub fn and_inv_imp() -> @hol_light_kernel.Thm
-
-pub fn imp_f_eq_f() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
 pub fn load_alone() -> Unit
 
-pub fn not_elim2() -> @hol_light_kernel.Thm
-
-pub fn not_not() -> @hol_light_kernel.Thm
-
-pub fn or_dual() -> @hol_light_kernel.Thm
-
-pub fn or_dual2() -> @hol_light_kernel.Thm
-
-pub fn or_dual3() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

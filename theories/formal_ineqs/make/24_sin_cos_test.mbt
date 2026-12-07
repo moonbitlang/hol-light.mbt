@@ -14,32 +14,32 @@ test "Formal_ineqs/trig/sin_cos matches Formal_ineqs/trig/sin_cos.ml" {
   log.show_theory_trace("Formal_ineqs/trig/sin_cos")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("Sin_cos.cos_pi_2", () => sthm(@sin_cos.cos_pi_2()))
-  log.attempt("Sin_cos.cos_derivatives", () => sthm(@sin_cos.cos_derivatives()))
-  log.attempt("Sin_cos.taylor_cos_raw", () => sthm(@sin_cos.taylor_cos_raw()))
-  log.attempt("Sin_cos.sum_pair_from_0", () => sthm(@sin_cos.sum_pair_from_0()))
-  log.attempt("Sin_cos.taylor_cos", () => sthm(@sin_cos.taylor_cos()))
+  log.attempt("Sin_cos.cos_pi_2", () => sthm(@sin_cos.thm("cos_pi_2")))
+  log.attempt("Sin_cos.cos_derivatives", () => sthm(@sin_cos.thm("cos_derivatives")))
+  log.attempt("Sin_cos.taylor_cos_raw", () => sthm(@sin_cos.thm("taylor_cos_raw")))
+  log.attempt("Sin_cos.sum_pair_from_0", () => sthm(@sin_cos.thm("sum_pair_from_0")))
+  log.attempt("Sin_cos.taylor_cos", () => sthm(@sin_cos.thm("taylor_cos")))
   log.attempt("Sin_cos.cos_poly_upper_bound", () => {
-    sthm(@sin_cos.cos_poly_upper_bound())
+    sthm(@sin_cos.thm("cos_poly_upper_bound"))
   })
   log.attempt("Sin_cos.cos_poly_lower_bound", () => {
-    sthm(@sin_cos.cos_poly_lower_bound())
+    sthm(@sin_cos.thm("cos_poly_lower_bound"))
   })
-  log.attempt("Sin_cos.sin_pi_2", () => sthm(@sin_cos.sin_pi_2()))
-  log.attempt("Sin_cos.sin_derivatives", () => sthm(@sin_cos.sin_derivatives()))
-  log.attempt("Sin_cos.taylor_sin_raw", () => sthm(@sin_cos.taylor_sin_raw()))
-  log.attempt("Sin_cos.taylor_sin", () => sthm(@sin_cos.taylor_sin()))
+  log.attempt("Sin_cos.sin_pi_2", () => sthm(@sin_cos.thm("sin_pi_2")))
+  log.attempt("Sin_cos.sin_derivatives", () => sthm(@sin_cos.thm("sin_derivatives")))
+  log.attempt("Sin_cos.taylor_sin_raw", () => sthm(@sin_cos.thm("taylor_sin_raw")))
+  log.attempt("Sin_cos.taylor_sin", () => sthm(@sin_cos.thm("taylor_sin")))
   log.attempt("Sin_cos.sin_pos_poly_upper_bound", () => {
-    sthm(@sin_cos.sin_pos_poly_upper_bound())
+    sthm(@sin_cos.thm("sin_pos_poly_upper_bound"))
   })
   log.attempt("Sin_cos.sin_pos_poly_lower_bound", () => {
-    sthm(@sin_cos.sin_pos_poly_lower_bound())
+    sthm(@sin_cos.thm("sin_pos_poly_lower_bound"))
   })
   log.attempt("Sin_cos.sin_neg_poly_upper_bound", () => {
-    sthm(@sin_cos.sin_neg_poly_upper_bound())
+    sthm(@sin_cos.thm("sin_neg_poly_upper_bound"))
   })
   log.attempt("Sin_cos.sin_neg_poly_lower_bound", () => {
-    sthm(@sin_cos.sin_neg_poly_lower_bound())
+    sthm(@sin_cos.thm("sin_neg_poly_lower_bound"))
   })
   // END generated theorem list
   let _ = @term_syntax.parse_term

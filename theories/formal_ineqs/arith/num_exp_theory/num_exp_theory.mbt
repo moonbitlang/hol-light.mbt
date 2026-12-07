@@ -4,6 +4,12 @@
 let thm_store : @theory.Store = @theory.store("Formal_ineqs/arith/num_exp_theory")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// base_const
 fn step_1() -> Unit raise {
   base_const_c.set(@nums.mk_small_numeral(@arith_num.arith_base()))
@@ -44,141 +50,81 @@ fn step_3() -> Unit raise {
 }
 
 ///|
-/// `Num_exp_theory.num_exp`
-pub fn num_exp() -> @kernel.Thm {
-  thm_store.get("num_exp")
-}
-
-///|
 /// NUM_EXP_EXP
 fn step_4() -> Unit raise {
-  let t5 = @simp.rewrite_tac(@list.List([num_exp(), @arith.exp_add()]))
+  let t5 = @simp.rewrite_tac(@list.List([thm_store.get("num_exp"), @arith.thm("EXP_ADD")]))
   let t6 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t5), @int.arith_tac)
   thm_store.set("NUM_EXP_EXP", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ e1 : Num, ∀ e2 : Num, num_exp(num_exp(n, e1), e2) == num_exp(n, e1 + e2)"), t6))
 }
 
 ///|
-/// `Num_exp_theory.NUM_EXP_EXP`
-pub fn num_exp_exp() -> @kernel.Thm {
-  thm_store.get("NUM_EXP_EXP")
-}
-
-///|
 /// NUM_EXP_SUM
 fn step_5() -> Unit raise {
-  let t7 = @simp.rewrite_tac(@list.List([num_exp(), @arith.exp_add()]))
+  let t7 = @simp.rewrite_tac(@list.List([thm_store.get("num_exp"), @arith.thm("EXP_ADD")]))
   let t8 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t7), @int.arith_tac)
   thm_store.set("NUM_EXP_SUM", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ e1 : Num, ∀ e2 : Num, num_exp(n, e1 + e2) == num_exp(n, e1) * num_exp(1, e2)"), t8))
 }
 
 ///|
-/// `Num_exp_theory.NUM_EXP_SUM`
-pub fn num_exp_sum() -> @kernel.Thm {
-  thm_store.get("NUM_EXP_SUM")
-}
-
-///|
 /// NUM_EXP_SUM1
 fn step_6() -> Unit raise {
-  let t9 = @simp.rewrite_tac(@list.List([num_exp(), @arith.exp_add()]))
+  let t9 = @simp.rewrite_tac(@list.List([thm_store.get("num_exp"), @arith.thm("EXP_ADD")]))
   let t10 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t9), @int.arith_tac)
   thm_store.set("NUM_EXP_SUM1", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ e1 : Num, ∀ e2 : Num, num_exp(n, e1 + e2) == num_exp(1, e1) * num_exp(n, e2)"), t10))
 }
 
 ///|
-/// `Num_exp_theory.NUM_EXP_SUM1`
-pub fn num_exp_sum1() -> @kernel.Thm {
-  thm_store.get("NUM_EXP_SUM1")
-}
-
-///|
 /// NUM_EXP_0
 fn step_7() -> Unit raise {
-  let t11 = @tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([num_exp(), @arith.exp(), @arith.mult_clauses()])))
+  let t11 = @tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([thm_store.get("num_exp"), @arith.thm("EXP"), @arith.thm("MULT_CLAUSES")])))
   thm_store.set("NUM_EXP_0", @tactics.prove(@term_syntax.parse_term("∀ n : Num, n == num_exp(n, 0)"), t11))
-}
-
-///|
-/// `Num_exp_theory.NUM_EXP_0`
-pub fn num_exp_0() -> @kernel.Thm {
-  thm_store.get("NUM_EXP_0")
 }
 
 ///|
 /// NUM_EXP_LE
 fn step_8() -> Unit raise {
-  let t12 = @simp.simp_tac(@list.List([num_exp(), @arith.le_mult_rcancel()]))
+  let t12 = @simp.simp_tac(@list.List([thm_store.get("num_exp"), @arith.thm("LE_MULT_RCANCEL")]))
   thm_store.set("NUM_EXP_LE", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ e : Num, m <= n → num_exp(m, e) <= num_exp(n, e)"), t12))
-}
-
-///|
-/// `Num_exp_theory.NUM_EXP_LE`
-pub fn num_exp_le() -> @kernel.Thm {
-  thm_store.get("NUM_EXP_LE")
 }
 
 ///|
 /// NUM_EXP_LT
 fn step_9() -> Unit raise {
-  let t13 = @tactics.then_tac(@simp.simp_tac(@list.List([num_exp(), @arith.lt_mult_rcancel(), @arith.exp_eq_0()])), @int.arith_tac)
+  let t13 = @tactics.then_tac(@simp.simp_tac(@list.List([thm_store.get("num_exp"), @arith.thm("LT_MULT_RCANCEL"), @arith.thm("EXP_EQ_0")])), @int.arith_tac)
   thm_store.set("NUM_EXP_LT", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ e : Num, m < n → num_exp(m, e) < num_exp(n, e)"), t13))
-}
-
-///|
-/// `Num_exp_theory.NUM_EXP_LT`
-pub fn num_exp_lt() -> @kernel.Thm {
-  thm_store.get("NUM_EXP_LT")
 }
 
 ///|
 /// NUM_EXP_EQ_0
 fn step_10() -> Unit raise {
-  let t14 = @simp.asm_rewrite_tac(@list.List([num_exp(), @arith.mult_eq_0(), @arith.exp_eq_0()]))
+  let t14 = @simp.asm_rewrite_tac(@list.List([thm_store.get("num_exp"), @arith.thm("MULT_EQ_0"), @arith.thm("EXP_EQ_0")]))
   let t15 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t14), @int.arith_tac)
   thm_store.set("NUM_EXP_EQ_0", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ e : Num, (num_exp(n, e) == 0) == (n == 0)"), t15))
 }
 
 ///|
-/// `Num_exp_theory.NUM_EXP_EQ_0`
-pub fn num_exp_eq_0() -> @kernel.Thm {
-  thm_store.get("NUM_EXP_EQ_0")
-}
-
-///|
 /// NUM_EXP_MUL
 fn step_11() -> Unit raise {
-  let t16 = @tactics.then_tac(@simp.rewrite_tac(@list.List([num_exp(), @arith.exp_add()])), @int.arith_tac)
+  let t16 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("num_exp"), @arith.thm("EXP_ADD")])), @int.arith_tac)
   thm_store.set("NUM_EXP_MUL", @tactics.prove(@term_syntax.parse_term("∀ n1 : Num, ∀ e1 : Num, ∀ n2 : Num, ∀ e2 : Num, num_exp(n1, e1) * num_exp(n2, e2) == num_exp(n1 * n2, e1 + e2)"), t16))
-}
-
-///|
-/// `Num_exp_theory.NUM_EXP_MUL`
-pub fn num_exp_mul() -> @kernel.Thm {
-  thm_store.get("NUM_EXP_MUL")
 }
 
 ///|
 /// NUM_EXP_ADD
 fn step_12() -> Unit raise {
   let t20 = @simp.asm_simp_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("(e1 : Num) <= (e2 : Num) → e2 - e1 + e1 == e2"))]))
-  let t19 = @simp.rewrite_tac(@list.List([@equal.gsym(@arith.exp_add())]))
+  let t19 = @simp.rewrite_tac(@list.List([@equal.gsym(@arith.thm("EXP_ADD"))]))
   let t18 = @simp.rewrite_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("((a : Num) + (b : Num) * (c : Num)) * (d : Num) == a * d + b * (c * d)"))]))
-  let t17 = @simp.rewrite_tac(@list.List([num_exp()]))
+  let t17 = @simp.rewrite_tac(@list.List([thm_store.get("num_exp")]))
   let t21 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t17), t18), t19), t20)
   thm_store.set("NUM_EXP_ADD", @tactics.prove(@term_syntax.parse_term("∀ n1 : Num, ∀ e1 : Num, ∀ n2 : Num, ∀ e2 : Num, e1 <= e2 → num_exp(n1, e1) + num_exp(n2, e2) == num_exp(n1 + num_exp(n2, e2 - e1), e1)"), t21))
 }
 
 ///|
-/// `Num_exp_theory.NUM_EXP_ADD`
-pub fn num_exp_add() -> @kernel.Thm {
-  thm_store.get("NUM_EXP_ADD")
-}
-
-///|
 /// NUM_EXP_SUB2
 fn step_13() -> Unit raise {
-  let t39 = @simp.rewrite_tac(@list.List([@equal.gsym(@arith.right_sub_distrib())]))
-  let t38 = @simp.rewrite_tac(@list.List([@arith.exp_add(), @arith.mult_assoc()]))
+  let t39 = @simp.rewrite_tac(@list.List([@equal.gsym(@arith.thm("RIGHT_SUB_DISTRIB"))]))
+  let t38 = @simp.rewrite_tac(@list.List([@arith.thm("EXP_ADD"), @arith.thm("MULT_ASSOC")]))
   let t37 = @tactics.disch_then(fn(x28 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     let th_1 = x28
     @simp.gen_rewrite_tac(fn(x36 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
@@ -197,7 +143,7 @@ fn step_13() -> Unit raise {
   })
   let t27 = @simp.asm_rewrite_tac(@list.List([]))
   let t26 = @tactics.mp_tac(@int.arith_rule(@term_syntax.parse_term("(e1 : Num) <= (e2 : Num) → e2 == e2 - e1 + e1")))
-  let t25 = @simp.rewrite_tac(@list.List([num_exp()]))
+  let t25 = @simp.rewrite_tac(@list.List([thm_store.get("num_exp")]))
   let t24 = @tactics.pop_assum(fn(x22 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     let th = x22
     @simp.rewrite_tac(@list.List([@equal.sym(th)]))
@@ -207,16 +153,10 @@ fn step_13() -> Unit raise {
 }
 
 ///|
-/// `Num_exp_theory.NUM_EXP_SUB2`
-pub fn num_exp_sub2() -> @kernel.Thm {
-  thm_store.get("NUM_EXP_SUB2")
-}
-
-///|
 /// NUM_EXP_SUB1
 fn step_14() -> Unit raise {
-  let t58 = @simp.rewrite_tac(@list.List([@equal.gsym(@arith.right_sub_distrib())]))
-  let t57 = @simp.rewrite_tac(@list.List([@arith.exp_add(), @arith.mult_assoc()]))
+  let t58 = @simp.rewrite_tac(@list.List([@equal.gsym(@arith.thm("RIGHT_SUB_DISTRIB"))]))
+  let t57 = @simp.rewrite_tac(@list.List([@arith.thm("EXP_ADD"), @arith.thm("MULT_ASSOC")]))
   let t56 = @tactics.disch_then(fn(x47 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     let th_1 = x47
     @simp.gen_rewrite_tac(fn(x55 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
@@ -235,7 +175,7 @@ fn step_14() -> Unit raise {
   })
   let t46 = @simp.asm_rewrite_tac(@list.List([]))
   let t45 = @tactics.mp_tac(@int.arith_rule(@term_syntax.parse_term("(e2 : Num) <= (e1 : Num) → e1 == e1 - e2 + e2")))
-  let t44 = @simp.rewrite_tac(@list.List([num_exp()]))
+  let t44 = @simp.rewrite_tac(@list.List([thm_store.get("num_exp")]))
   let t43 = @tactics.pop_assum(fn(x41 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     let th = x41
     @simp.rewrite_tac(@list.List([@equal.sym(th)]))
@@ -245,16 +185,10 @@ fn step_14() -> Unit raise {
 }
 
 ///|
-/// `Num_exp_theory.NUM_EXP_SUB1`
-pub fn num_exp_sub1() -> @kernel.Thm {
-  thm_store.get("NUM_EXP_SUB1")
-}
-
-///|
 /// NUM_EXP_LE1
 fn step_15() -> Unit raise {
-  let t74 = @simp.asm_rewrite_tac(@list.List([@arith.le_mult_rcancel()]))
-  let t73 = @simp.rewrite_tac(@list.List([@arith.exp_add(), @arith.mult_assoc()]))
+  let t74 = @simp.asm_rewrite_tac(@list.List([@arith.thm("LE_MULT_RCANCEL")]))
+  let t73 = @simp.rewrite_tac(@list.List([@arith.thm("EXP_ADD"), @arith.thm("MULT_ASSOC")]))
   let t72 = @tactics.disch_then(fn(x70 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     let th_1 = x70
     @simp.once_rewrite_tac(@list.List([th_1]))
@@ -271,22 +205,16 @@ fn step_15() -> Unit raise {
       s62(x63)
     }
   })
-  let t60 = @simp.rewrite_tac(@list.List([num_exp()]))
+  let t60 = @simp.rewrite_tac(@list.List([thm_store.get("num_exp")]))
   let t75 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t60), @tactics.strip_tac), t64), t67), @tactics.disch_tac), t68), t69), t72), t73), t74)
   thm_store.set("NUM_EXP_LE1", @tactics.prove(@term_syntax.parse_term("∀ n1 : Num, ∀ e1 : Num, ∀ n2 : Num, ∀ e2 : Num, ∀ r : Num, e2 <= e1 && e1 - e2 == r && n2 <= num_exp(n1, r) → num_exp(n2, e2) <= num_exp(n1, e1)"), t75))
 }
 
 ///|
-/// `Num_exp_theory.NUM_EXP_LE1`
-pub fn num_exp_le1() -> @kernel.Thm {
-  thm_store.get("NUM_EXP_LE1")
-}
-
-///|
 /// NUM_EXP_LE2
 fn step_16() -> Unit raise {
-  let t90 = @simp.asm_rewrite_tac(@list.List([@arith.le_mult_rcancel()]))
-  let t89 = @simp.rewrite_tac(@list.List([@arith.exp_add(), @arith.mult_assoc()]))
+  let t90 = @simp.asm_rewrite_tac(@list.List([@arith.thm("LE_MULT_RCANCEL")]))
+  let t89 = @simp.rewrite_tac(@list.List([@arith.thm("EXP_ADD"), @arith.thm("MULT_ASSOC")]))
   let t88 = @tactics.disch_then(fn(x86 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     let th_1 = x86
     @simp.once_rewrite_tac(@list.List([th_1]))
@@ -303,22 +231,16 @@ fn step_16() -> Unit raise {
       s78(x79)
     }
   })
-  let t76 = @simp.rewrite_tac(@list.List([num_exp()]))
+  let t76 = @simp.rewrite_tac(@list.List([thm_store.get("num_exp")]))
   let t91 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t76), @tactics.strip_tac), t80), t83), @tactics.disch_tac), t84), t85), t88), t89), t90)
   thm_store.set("NUM_EXP_LE2", @tactics.prove(@term_syntax.parse_term("∀ n1 : Num, ∀ e1 : Num, ∀ n2 : Num, ∀ e2 : Num, ∀ r : Num, e1 <= e2 && e2 - e1 == r && num_exp(n2, r) <= n1 → num_exp(n2, e2) <= num_exp(n1, e1)"), t91))
 }
 
 ///|
-/// `Num_exp_theory.NUM_EXP_LE2`
-pub fn num_exp_le2() -> @kernel.Thm {
-  thm_store.get("NUM_EXP_LE2")
-}
-
-///|
 /// NUM_EXP_LE1_EQ
 fn step_17() -> Unit raise {
-  let t109 = @simp.asm_rewrite_tac(@list.List([@arith.le_mult_rcancel(), @arith.exp_eq_0(), @calc_num.arith_eq()]))
-  let t108 = @simp.rewrite_tac(@list.List([@arith.exp_add(), @arith.mult_assoc()]))
+  let t109 = @simp.asm_rewrite_tac(@list.List([@arith.thm("LE_MULT_RCANCEL"), @arith.thm("EXP_EQ_0"), @calc_num.thm("ARITH_EQ")]))
+  let t108 = @simp.rewrite_tac(@list.List([@arith.thm("EXP_ADD"), @arith.thm("MULT_ASSOC")]))
   let t107 = @tactics.disch_then(fn(x98 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     let th_1 = x98
     @simp.gen_rewrite_tac(fn(x106 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
@@ -341,22 +263,16 @@ fn step_17() -> Unit raise {
     let th = x93
     @simp.rewrite_tac(@list.List([@equal.sym(th)]))
   }))
-  let t92 = @simp.rewrite_tac(@list.List([num_exp()]))
+  let t92 = @simp.rewrite_tac(@list.List([thm_store.get("num_exp")]))
   let t110 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t92), @tactics.strip_tac), t95), t96), t97), t107), t108), t109)
   thm_store.set("NUM_EXP_LE1_EQ", @tactics.prove(@term_syntax.parse_term("∀ n1 : Num, ∀ e1 : Num, ∀ n2 : Num, ∀ e2 : Num, ∀ r : Num, ∀ x : Num, e2 <= e1 && e1 - e2 == r && num_exp(n1, r) == x → (num_exp(n1, e1) <= num_exp(n2, e2)) == (x <= n2)"), t110))
 }
 
 ///|
-/// `Num_exp_theory.NUM_EXP_LE1_EQ`
-pub fn num_exp_le1_eq() -> @kernel.Thm {
-  thm_store.get("NUM_EXP_LE1_EQ")
-}
-
-///|
 /// NUM_EXP_LE2_EQ
 fn step_18() -> Unit raise {
-  let t128 = @simp.asm_rewrite_tac(@list.List([@arith.le_mult_rcancel(), @arith.exp_eq_0(), @calc_num.arith_eq()]))
-  let t127 = @simp.rewrite_tac(@list.List([@arith.exp_add(), @arith.mult_assoc()]))
+  let t128 = @simp.asm_rewrite_tac(@list.List([@arith.thm("LE_MULT_RCANCEL"), @arith.thm("EXP_EQ_0"), @calc_num.thm("ARITH_EQ")]))
+  let t127 = @simp.rewrite_tac(@list.List([@arith.thm("EXP_ADD"), @arith.thm("MULT_ASSOC")]))
   let t126 = @tactics.disch_then(fn(x117 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     let th_1 = x117
     @simp.gen_rewrite_tac(fn(x125 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
@@ -379,22 +295,16 @@ fn step_18() -> Unit raise {
     let th = x112
     @simp.rewrite_tac(@list.List([@equal.sym(th)]))
   }))
-  let t111 = @simp.rewrite_tac(@list.List([num_exp()]))
+  let t111 = @simp.rewrite_tac(@list.List([thm_store.get("num_exp")]))
   let t129 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t111), @tactics.strip_tac), t114), t115), t116), t126), t127), t128)
   thm_store.set("NUM_EXP_LE2_EQ", @tactics.prove(@term_syntax.parse_term("∀ n1 : Num, ∀ e1 : Num, ∀ n2 : Num, ∀ e2 : Num, ∀ r : Num, ∀ x : Num, e1 <= e2 && e2 - e1 == r && num_exp(n2, r) == x → (num_exp(n1, e1) <= num_exp(n2, e2)) == (n1 <= x)"), t129))
 }
 
 ///|
-/// `Num_exp_theory.NUM_EXP_LE2_EQ`
-pub fn num_exp_le2_eq() -> @kernel.Thm {
-  thm_store.get("NUM_EXP_LE2_EQ")
-}
-
-///|
 /// NUM_EXP_LT1
 fn step_19() -> Unit raise {
-  let t144 = @simp.asm_rewrite_tac(@list.List([@arith.lt_mult_rcancel(), @arith.exp_eq_0(), @calc_num.arith_eq()]))
-  let t143 = @simp.rewrite_tac(@list.List([@arith.exp_add(), @arith.mult_assoc()]))
+  let t144 = @simp.asm_rewrite_tac(@list.List([@arith.thm("LT_MULT_RCANCEL"), @arith.thm("EXP_EQ_0"), @calc_num.thm("ARITH_EQ")]))
+  let t143 = @simp.rewrite_tac(@list.List([@arith.thm("EXP_ADD"), @arith.thm("MULT_ASSOC")]))
   let t142 = @tactics.disch_then(fn(x140 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     let th_1 = x140
     @simp.once_rewrite_tac(@list.List([th_1]))
@@ -411,22 +321,16 @@ fn step_19() -> Unit raise {
       s132(x133)
     }
   })
-  let t130 = @simp.rewrite_tac(@list.List([num_exp()]))
+  let t130 = @simp.rewrite_tac(@list.List([thm_store.get("num_exp")]))
   let t145 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t130), @tactics.strip_tac), t134), t137), @tactics.disch_tac), t138), t139), t142), t143), t144)
   thm_store.set("NUM_EXP_LT1", @tactics.prove(@term_syntax.parse_term("∀ n1 : Num, ∀ e1 : Num, ∀ n2 : Num, ∀ e2 : Num, ∀ r : Num, e2 <= e1 && e1 - e2 == r && n2 < num_exp(n1, r) → num_exp(n2, e2) < num_exp(n1, e1)"), t145))
 }
 
 ///|
-/// `Num_exp_theory.NUM_EXP_LT1`
-pub fn num_exp_lt1() -> @kernel.Thm {
-  thm_store.get("NUM_EXP_LT1")
-}
-
-///|
 /// NUM_EXP_LT2
 fn step_20() -> Unit raise {
-  let t160 = @simp.asm_rewrite_tac(@list.List([@arith.lt_mult_rcancel(), @arith.exp_eq_0(), @calc_num.arith_eq()]))
-  let t159 = @simp.rewrite_tac(@list.List([@arith.exp_add(), @arith.mult_assoc()]))
+  let t160 = @simp.asm_rewrite_tac(@list.List([@arith.thm("LT_MULT_RCANCEL"), @arith.thm("EXP_EQ_0"), @calc_num.thm("ARITH_EQ")]))
+  let t159 = @simp.rewrite_tac(@list.List([@arith.thm("EXP_ADD"), @arith.thm("MULT_ASSOC")]))
   let t158 = @tactics.disch_then(fn(x156 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     let th_1 = x156
     @simp.once_rewrite_tac(@list.List([th_1]))
@@ -443,22 +347,16 @@ fn step_20() -> Unit raise {
       s148(x149)
     }
   })
-  let t146 = @simp.rewrite_tac(@list.List([num_exp()]))
+  let t146 = @simp.rewrite_tac(@list.List([thm_store.get("num_exp")]))
   let t161 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t146), @tactics.strip_tac), t150), t153), @tactics.disch_tac), t154), t155), t158), t159), t160)
   thm_store.set("NUM_EXP_LT2", @tactics.prove(@term_syntax.parse_term("∀ n1 : Num, ∀ e1 : Num, ∀ n2 : Num, ∀ e2 : Num, ∀ r : Num, e1 <= e2 && e2 - e1 == r && num_exp(n2, r) < n1 → num_exp(n2, e2) < num_exp(n1, e1)"), t161))
 }
 
 ///|
-/// `Num_exp_theory.NUM_EXP_LT2`
-pub fn num_exp_lt2() -> @kernel.Thm {
-  thm_store.get("NUM_EXP_LT2")
-}
-
-///|
 /// NUM_EXP_LT1_EQ
 fn step_21() -> Unit raise {
-  let t179 = @simp.asm_rewrite_tac(@list.List([@arith.lt_mult_rcancel(), @arith.exp_eq_0(), @calc_num.arith_eq()]))
-  let t178 = @simp.rewrite_tac(@list.List([@arith.exp_add(), @arith.mult_assoc()]))
+  let t179 = @simp.asm_rewrite_tac(@list.List([@arith.thm("LT_MULT_RCANCEL"), @arith.thm("EXP_EQ_0"), @calc_num.thm("ARITH_EQ")]))
+  let t178 = @simp.rewrite_tac(@list.List([@arith.thm("EXP_ADD"), @arith.thm("MULT_ASSOC")]))
   let t177 = @tactics.disch_then(fn(x168 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     let th_1 = x168
     @simp.gen_rewrite_tac(fn(x176 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
@@ -481,22 +379,16 @@ fn step_21() -> Unit raise {
     let th = x163
     @simp.rewrite_tac(@list.List([@equal.sym(th)]))
   }))
-  let t162 = @simp.rewrite_tac(@list.List([num_exp()]))
+  let t162 = @simp.rewrite_tac(@list.List([thm_store.get("num_exp")]))
   let t180 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t162), @tactics.strip_tac), t165), t166), t167), t177), t178), t179)
   thm_store.set("NUM_EXP_LT1_EQ", @tactics.prove(@term_syntax.parse_term("∀ n1 : Num, ∀ e1 : Num, ∀ n2 : Num, ∀ e2 : Num, ∀ r : Num, ∀ x : Num, e2 <= e1 && e1 - e2 == r && num_exp(n1, r) == x → (num_exp(n1, e1) < num_exp(n2, e2)) == (x < n2)"), t180))
 }
 
 ///|
-/// `Num_exp_theory.NUM_EXP_LT1_EQ`
-pub fn num_exp_lt1_eq() -> @kernel.Thm {
-  thm_store.get("NUM_EXP_LT1_EQ")
-}
-
-///|
 /// NUM_EXP_LT2_EQ
 fn step_22() -> Unit raise {
-  let t198 = @simp.asm_rewrite_tac(@list.List([@arith.lt_mult_rcancel(), @arith.exp_eq_0(), @calc_num.arith_eq()]))
-  let t197 = @simp.rewrite_tac(@list.List([@arith.exp_add(), @arith.mult_assoc()]))
+  let t198 = @simp.asm_rewrite_tac(@list.List([@arith.thm("LT_MULT_RCANCEL"), @arith.thm("EXP_EQ_0"), @calc_num.thm("ARITH_EQ")]))
+  let t197 = @simp.rewrite_tac(@list.List([@arith.thm("EXP_ADD"), @arith.thm("MULT_ASSOC")]))
   let t196 = @tactics.disch_then(fn(x187 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     let th_1 = x187
     @simp.gen_rewrite_tac(fn(x195 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
@@ -519,15 +411,9 @@ fn step_22() -> Unit raise {
     let th = x182
     @simp.rewrite_tac(@list.List([@equal.sym(th)]))
   }))
-  let t181 = @simp.rewrite_tac(@list.List([num_exp()]))
+  let t181 = @simp.rewrite_tac(@list.List([thm_store.get("num_exp")]))
   let t199 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t181), @tactics.strip_tac), t184), t185), t186), t196), t197), t198)
   thm_store.set("NUM_EXP_LT2_EQ", @tactics.prove(@term_syntax.parse_term("∀ n1 : Num, ∀ e1 : Num, ∀ n2 : Num, ∀ e2 : Num, ∀ r : Num, ∀ x : Num, e1 <= e2 && e2 - e1 == r && num_exp(n2, r) == x → (num_exp(n1, e1) < num_exp(n2, e2)) == (n1 < x)"), t199))
-}
-
-///|
-/// `Num_exp_theory.NUM_EXP_LT2_EQ`
-pub fn num_exp_lt2_eq() -> @kernel.Thm {
-  thm_store.get("NUM_EXP_LT2_EQ")
 }
 
 ///|
@@ -548,13 +434,13 @@ pub fn mul_op_num() -> @kernel.Term {
 ///|
 /// NUM_EXP_DIV1
 fn step_24() -> Unit raise {
-  let t225 = @simp.asm_rewrite_tac(@list.List([@arith.mult_eq_0(), @class.de_morgan_thm(), @arith.exp_eq_0()]))
-  let t224 = @tactics.match_mp_tac(@arith.div_mult2())
+  let t225 = @simp.asm_rewrite_tac(@list.List([@arith.thm("MULT_EQ_0"), @class.thm("DE_MORGAN_THM"), @arith.thm("EXP_EQ_0")]))
+  let t224 = @tactics.match_mp_tac(@arith.thm("DIV_MULT2"))
   let t223 = @tactics.disch_then(fn(x221 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     let th_1 = x221
     @simp.rewrite_tac(@list.List([th_1]))
   })
-  let t220 = @list.List([@simp.rewrite_tac(@list.List([num_exp(), @arith.mult_ac()])), @tactics.all_tac])
+  let t220 = @list.List([@simp.rewrite_tac(@list.List([thm_store.get("num_exp"), @arith.thm("MULT_AC")])), @tactics.all_tac])
   let t214 = @term_syntax.parse_term("(n2 : Num)")
   let t213 = @term_syntax.parse_term("(e2 : Num)")
   let t215 = @basics.mk_binop(mul_op_num(), @basics.mk_binop(@term_syntax.parse_term("EXP"), base_const(), t213), t214)
@@ -569,9 +455,9 @@ fn step_24() -> Unit raise {
     @simp.rewrite_tac(@list.List([th]))
   })
   let t208 = @simp.asm_simp_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("(e2 : Num) <= (e1 : Num) → e2 + (e1 - e2) == e1"))]))
-  let t207 = @simp.rewrite_tac(@list.List([@equal.gsym(@arith.exp_add())]))
+  let t207 = @simp.rewrite_tac(@list.List([@equal.gsym(@arith.thm("EXP_ADD"))]))
   let t206 = @simp.once_rewrite_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("(a : Num) * ((b : Num) * (c : Num)) == b * (a * c)"))]))
-  let t209 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([num_exp()])), t206), t207), t208), @tactics.all_tac])
+  let t209 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("num_exp")])), t206), t207), t208), @tactics.all_tac])
   let t201 = @term_syntax.parse_term("num_exp((n1 : Num), (e1 : Num) - (e2 : Num))")
   let t200 = @term_syntax.parse_term("(e2 : Num)")
   let t202 = @basics.mk_binop(mul_op_num(), @basics.mk_binop(@term_syntax.parse_term("EXP"), base_const(), t200), t201)
@@ -585,21 +471,15 @@ fn step_24() -> Unit raise {
 }
 
 ///|
-/// `Num_exp_theory.NUM_EXP_DIV1`
-pub fn num_exp_div1() -> @kernel.Thm {
-  thm_store.get("NUM_EXP_DIV1")
-}
-
-///|
 /// NUM_EXP_DIV2
 fn step_25() -> Unit raise {
-  let t252 = @simp.asm_rewrite_tac(@list.List([num_exp(), @arith.mult_eq_0(), @class.de_morgan_thm(), @arith.exp_eq_0()]))
-  let t251 = @tactics.match_mp_tac(@arith.div_mult2())
+  let t252 = @simp.asm_rewrite_tac(@list.List([thm_store.get("num_exp"), @arith.thm("MULT_EQ_0"), @class.thm("DE_MORGAN_THM"), @arith.thm("EXP_EQ_0")]))
+  let t251 = @tactics.match_mp_tac(@arith.thm("DIV_MULT2"))
   let t250 = @tactics.disch_then(fn(x248 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     let th_1 = x248
     @simp.rewrite_tac(@list.List([th_1]))
   })
-  let t247 = @list.List([@simp.rewrite_tac(@list.List([num_exp(), @arith.mult_ac()])), @tactics.all_tac])
+  let t247 = @list.List([@simp.rewrite_tac(@list.List([thm_store.get("num_exp"), @arith.thm("MULT_AC")])), @tactics.all_tac])
   let t241 = @term_syntax.parse_term("(n1 : Num)")
   let t240 = @term_syntax.parse_term("(e1 : Num)")
   let t242 = @basics.mk_binop(mul_op_num(), @basics.mk_binop(@term_syntax.parse_term("EXP"), base_const(), t240), t241)
@@ -614,9 +494,9 @@ fn step_25() -> Unit raise {
     @simp.rewrite_tac(@list.List([th]))
   })
   let t235 = @simp.asm_simp_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("(e1 : Num) <= (e2 : Num) → e1 + (e2 - e1) == e2"))]))
-  let t234 = @simp.rewrite_tac(@list.List([@equal.gsym(@arith.exp_add())]))
+  let t234 = @simp.rewrite_tac(@list.List([@equal.gsym(@arith.thm("EXP_ADD"))]))
   let t233 = @simp.once_rewrite_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("(a : Num) * ((b : Num) * (c : Num)) == b * (a * c)"))]))
-  let t236 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([num_exp()])), t233), t234), t235), @tactics.all_tac])
+  let t236 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("num_exp")])), t233), t234), t235), @tactics.all_tac])
   let t228 = @term_syntax.parse_term("num_exp((n2 : Num), (e2 : Num) - (e1 : Num))")
   let t227 = @term_syntax.parse_term("(e1 : Num)")
   let t229 = @basics.mk_binop(mul_op_num(), @basics.mk_binop(@term_syntax.parse_term("EXP"), base_const(), t227), t228)
@@ -630,27 +510,15 @@ fn step_25() -> Unit raise {
 }
 
 ///|
-/// `Num_exp_theory.NUM_EXP_DIV2`
-pub fn num_exp_div2() -> @kernel.Thm {
-  thm_store.get("NUM_EXP_DIV2")
-}
-
-///|
 /// EXP_INV_lemma
 fn step_26() -> Unit raise {
-  let t258 = @simp.asm_rewrite_tac(@list.List([@realax.real_of_num_eq(), @realax.real_div()]))
+  let t258 = @simp.asm_rewrite_tac(@list.List([@realax.thm("REAL_OF_NUM_EQ"), @realax.thm("real_div")]))
   let t255 = @term_syntax.parse_term("(e1 : Num)")
   let t256 = @term_syntax.parse_term("(e2 : Num)")
-  let t257 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("real_of_num((n : Num))"), t256, t255]), @real.real_pow_sub()))
-  let t254 = @simp.rewrite_tac(@list.List([@equal.gsym(@calc_int.real_of_num_pow())]))
+  let t257 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("real_of_num((n : Num))"), t256, t255]), @real.thm("REAL_POW_SUB")))
+  let t254 = @simp.rewrite_tac(@list.List([@equal.gsym(@calc_int.thm("REAL_OF_NUM_POW"))]))
   let t259 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t254), t257), t258)
   thm_store.set("EXP_INV_lemma", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ e1 : Num, ∀ e2 : Num, !(n == 0) && e2 <= e1 → real_of_num(EXP(n, e1 - e2)) == real_of_num(EXP(n, e1)) * inv(real_of_num(EXP(n, e2)))"), t259))
-}
-
-///|
-/// `Num_exp_theory.EXP_INV_lemma`
-pub fn exp_inv_lemma() -> @kernel.Thm {
-  thm_store.get("EXP_INV_lemma")
 }
 
 ///|
@@ -662,17 +530,11 @@ fn step_27() -> Unit raise {
   })
   let t264 = @list.List([@tactics.then_tac(@simp.asm_rewrite_tac(@list.List([])), @int.arith_tac), @tactics.all_tac])
   let t262 = @term_syntax.parse_term("(e2 : Num)")
-  let t263 = @tactics.mp_tac(@bool.specl(@list.List([base_const(), @term_syntax.parse_term("(e1 : Num)"), t262]), exp_inv_lemma()))
-  let t261 = @simp.rewrite_tac(@list.List([@equal.gsym(@realax.real_of_num_mul())]))
-  let t260 = @simp.rewrite_tac(@list.List([num_exp()]))
+  let t263 = @tactics.mp_tac(@bool.specl(@list.List([base_const(), @term_syntax.parse_term("(e1 : Num)"), t262]), thm_store.get("EXP_INV_lemma")))
+  let t261 = @simp.rewrite_tac(@list.List([@equal.gsym(@realax.thm("REAL_OF_NUM_MUL"))]))
+  let t260 = @simp.rewrite_tac(@list.List([thm_store.get("num_exp")]))
   let t268 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t260), t261), t263), @tactics.ants_tac), t264), t267), @calc_rat.real_arith_tac)
   thm_store.set("NUM_EXP_SUB_lemma", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ e1 : Num, ∀ e2 : Num, e2 <= e1 → real_of_num(num_exp(n, e1 - e2)) == real_of_num(num_exp(n, e1)) * inv(real_of_num(num_exp(1, e2)))"), t268))
-}
-
-///|
-/// `Num_exp_theory.NUM_EXP_SUB_lemma`
-pub fn num_exp_sub_lemma() -> @kernel.Thm {
-  thm_store.get("NUM_EXP_SUB_lemma")
 }
 
 ///|

@@ -10,7 +10,7 @@ pub fn load() -> Unit
 
 pub fn load_alone() -> Unit
 
-pub fn matinsert_lem0() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

@@ -6,51 +6,13 @@ import {
 }
 
 // Values
-pub fn fe() -> @hol_light_kernel.Thm
-
-pub fn ff() -> @hol_light_kernel.Thm
-
-pub fn fformat_typbij() -> @hol_light_kernel.Thm
-
-pub fn finf() -> @hol_light_kernel.Thm
-
-pub fn fixed() -> @hol_light_kernel.Thm
-
-pub fn fp() -> @hol_light_kernel.Thm
-
-pub fn fr() -> @hol_light_kernel.Thm
-
-pub fn fround() -> @hol_light_kernel.Thm
-
-pub fn fulp() -> @hol_light_kernel.Thm
-
-pub fn glb() -> @hol_light_kernel.Thm
-
 pub fn is_finite_fixed() -> @hol_light_kernel.Term
-
-pub fn is_fixed() -> @hol_light_kernel.Thm
-
-pub fn is_frac() -> @hol_light_kernel.Thm
-
-pub fn is_glb() -> @hol_light_kernel.Thm
-
-pub fn is_lb() -> @hol_light_kernel.Thm
-
-pub fn is_lub() -> @hol_light_kernel.Thm
-
-pub fn is_ub() -> @hol_light_kernel.Thm
-
-pub fn is_valid_fformat() -> @hol_light_kernel.Thm
 
 pub fn load() -> Unit
 
 pub fn load_alone() -> Unit
 
-pub fn lub() -> @hol_light_kernel.Thm
-
-pub fn roundmode_induct() -> @hol_light_kernel.Thm
-
-pub fn roundmode_recursion() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

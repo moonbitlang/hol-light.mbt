@@ -4,6 +4,12 @@
 let thm_store : @theory.Store = @theory.store("Quaternions/qcalc")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// `dest_quat`
 pub fn dest_quat(x1 : @kernel.Term) -> ((@kernel.Term, @kernel.Term, @kernel.Term, @kernel.Term)) raise {
   let tm = x1
@@ -22,14 +28,8 @@ pub fn dest_quat(x1 : @kernel.Term) -> ((@kernel.Term, @kernel.Term, @kernel.Ter
 ///|
 /// CNJ_QUAT
 fn step_1() -> Unit raise {
-  let t2 = @simp.rewrite_tac(@list.List([@quaternion.quat_eq(), @quaternion.quat_cnj_components(), @quaternion.quat_components()]))
+  let t2 = @simp.rewrite_tac(@list.List([@quaternion.thm("QUAT_EQ"), @quaternion.thm("QUAT_CNJ_COMPONENTS"), @quaternion.thm("QUAT_COMPONENTS")]))
   thm_store.set("CNJ_QUAT", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, ∀ z : Real, ∀ w : Real, quat_cnj(quat((x, y, z, w))) == quat((x, -y, -z, -w))"), t2))
-}
-
-///|
-/// `CNJ_QUAT`
-pub fn cnj_quat() -> @kernel.Thm {
-  thm_store.get("CNJ_QUAT")
 }
 
 ///|
@@ -44,7 +44,7 @@ pub fn quat_components_conv(x3 : (@kernel.Term) -> @kernel.Thm raise) -> @equal.
 ///|
 /// RAT_QUAT_EQ_CONV
 fn step_2() -> Unit raise {
-  let t7 = @simp.rewrite_tac(@list.List([@quaternion.quat_eq(), @quaternion.quat_components()]))
+  let t7 = @simp.rewrite_tac(@list.List([@quaternion.thm("QUAT_EQ"), @quaternion.thm("QUAT_COMPONENTS")]))
   let qth_eq = @tactics.prove(@term_syntax.parse_term("∀ x1 : Real, ∀ x2 : Real, ∀ x3 : Real, ∀ x4 : Real, ∀ y1 : Real, ∀ y2 : Real, ∀ y3 : Real, ∀ y4 : Real, (quat((x1, x2, x3, x4)) == quat((y1, y2, y3, y4))) == (x1 == y1 && x2 == y2 && x3 == y3 && x4 == y4)"), t7)
   let (th1, th2) = @bool.conj_pair(@class.taut(@term_syntax.parse_term("(false && (p : Bool)) == false && (true && p) == p")))
   let t8 = @simp.rewr_conv(th2)
@@ -68,7 +68,7 @@ pub fn rat_quat_eq_conv(x : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// RAT_QUAT_ADD_CONV
 fn step_3() -> Unit raise {
-  let t13 = @simp.rewrite_tac(@list.List([@quaternion.quat_add(), @quaternion.quat_eq(), @quaternion.quat_components()]))
+  let t13 = @simp.rewrite_tac(@list.List([@quaternion.thm("quat_add"), @quaternion.thm("QUAT_EQ"), @quaternion.thm("QUAT_COMPONENTS")]))
   let qth_add = @tactics.prove(@term_syntax.parse_term("∀ x1 : Real, ∀ x2 : Real, ∀ x3 : Real, ∀ x4 : Real, ∀ y1 : Real, ∀ y2 : Real, ∀ y3 : Real, ∀ y4 : Real, quat((x1, x2, x3, x4)) + quat((y1, y2, y3, y4)) == quat((x1 + y1, x2 + y2, x3 + y3, x4 + y4))"), t13)
   let t14 = quat_components_conv(@calc_rat.real_rat_add_conv)
   rat_quat_add_conv_c.set(@equal.thenc(@simp.rewr_conv(qth_add), t14))
@@ -86,7 +86,7 @@ pub fn rat_quat_add_conv(x : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// RAT_QUAT_NEG_CONV
 fn step_4() -> Unit raise {
-  let t15 = @simp.rewrite_tac(@list.List([@quaternion.quat_neg(), @quaternion.quat_eq(), @quaternion.quat_components()]))
+  let t15 = @simp.rewrite_tac(@list.List([@quaternion.thm("quat_neg"), @quaternion.thm("QUAT_EQ"), @quaternion.thm("QUAT_COMPONENTS")]))
   let qth_neg = @tactics.prove(@term_syntax.parse_term("∀ x1 : Real, ∀ x2 : Real, ∀ x3 : Real, ∀ x4 : Real, -quat((x1, x2, x3, x4)) == quat((-x1, -x2, -x3, -x4))"), t15)
   let t16 = quat_components_conv(@calc_rat.real_rat_neg_conv)
   rat_quat_neg_conv_c.set(@equal.thenc(@simp.rewr_conv(qth_neg), t16))
@@ -104,7 +104,7 @@ pub fn rat_quat_neg_conv(x : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// RAT_QUAT_SUB_CONV
 fn step_5() -> Unit raise {
-  let t17 = @simp.rewrite_tac(@list.List([@quaternion.quat_sub(), @quaternion.quat_neg(), @quaternion.quat_add(), @realax.real_sub(), @quaternion.quat_eq(), @quaternion.quat_components()]))
+  let t17 = @simp.rewrite_tac(@list.List([@quaternion.thm("quat_sub"), @quaternion.thm("quat_neg"), @quaternion.thm("quat_add"), @realax.thm("real_sub"), @quaternion.thm("QUAT_EQ"), @quaternion.thm("QUAT_COMPONENTS")]))
   let qth_sub = @tactics.prove(@term_syntax.parse_term("∀ x1 : Real, ∀ x2 : Real, ∀ x3 : Real, ∀ x4 : Real, ∀ y1 : Real, ∀ y2 : Real, ∀ y3 : Real, ∀ y4 : Real, quat((x1, x2, x3, x4)) - quat((y1, y2, y3, y4)) == quat((x1 - y1, x2 - y2, x3 - y3, x4 - y4))"), t17)
   let t18 = quat_components_conv(@calc_rat.real_rat_sub_conv)
   rat_quat_sub_conv_c.set(@equal.thenc(@simp.rewr_conv(qth_sub), t18))
@@ -122,7 +122,7 @@ pub fn rat_quat_sub_conv(x : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// RAT_QUAT_MUL_CONV
 fn step_6() -> Unit raise {
-  let t19 = @simp.rewrite_tac(@list.List([@quaternion.quat_mul(), @quaternion.quat_eq(), @quaternion.quat_components()]))
+  let t19 = @simp.rewrite_tac(@list.List([@quaternion.thm("quat_mul"), @quaternion.thm("QUAT_EQ"), @quaternion.thm("QUAT_COMPONENTS")]))
   let qth_mul = @tactics.prove(@term_syntax.parse_term("∀ x1 : Real, ∀ x2 : Real, ∀ x3 : Real, ∀ x4 : Real, ∀ y1 : Real, ∀ y2 : Real, ∀ y3 : Real, ∀ y4 : Real, quat_mul(quat((x1, x2, x3, x4)), quat((y1, y2, y3, y4))) == quat((x1 * y1 - x2 * y2 - x3 * y3 - x4 * y4, x1 * y2 + (x2 * y1 + (x3 * y4 - x4 * y3)), x1 * y3 - x2 * y4 + (x3 * y1 + x4 * y2), x1 * y4 + (x2 * y3 - x3 * y2 + x4 * y1)))"), t19)
   let t20 = quat_components_conv(@calc_rat.real_rat_reduce_conv)
   rat_quat_mul_conv_c.set(@equal.thenc(@simp.rewr_conv(qth_mul), t20))
@@ -140,7 +140,7 @@ pub fn rat_quat_mul_conv(x : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// RAT_QUAT_INV_CONV
 fn step_7() -> Unit raise {
-  let t21 = @simp.rewrite_tac(@list.List([@quaternion.quat_inv(), @quaternion.quat_eq(), @quaternion.quat_components()]))
+  let t21 = @simp.rewrite_tac(@list.List([@quaternion.thm("quat_inv"), @quaternion.thm("QUAT_EQ"), @quaternion.thm("QUAT_COMPONENTS")]))
   let qth_inv = @tactics.prove(@term_syntax.parse_term("∀ x1 : Real, ∀ x2 : Real, ∀ x3 : Real, ∀ x4 : Real, quat_inv(quat((x1, x2, x3, x4))) == quat((x1 / (pow(x1, 2) + (pow(x2, 2) + (pow(x3, 2) + pow(x4, 2)))), -x2 / (pow(x1, 2) + (pow(x2, 2) + (pow(x3, 2) + pow(x4, 2)))), -x3 / (pow(x1, 2) + (pow(x2, 2) + (pow(x3, 2) + pow(x4, 2)))), -x4 / (pow(x1, 2) + (pow(x2, 2) + (pow(x3, 2) + pow(x4, 2))))))"), t21)
   let t22 = quat_components_conv(@calc_rat.real_rat_reduce_conv)
   rat_quat_inv_conv_c.set(@equal.thenc(@simp.rewr_conv(qth_inv), t22))
@@ -166,7 +166,7 @@ fn step_8() -> Unit raise {
   let t = @term_syntax.parse_term("(t : Cart[Real, 4])")
   let bit0 = @term_syntax.parse_term("BIT0")
   let mul = @term_syntax.parse_term("quat_mul")
-  let t29 = @simp.rewrite_tac(@list.List([@arith.bit0(), @arith.bit1(), @quaternion.quat_pow(), @quaternion.quat_pow_add()]))
+  let t29 = @simp.rewrite_tac(@list.List([@arith.thm("BIT0"), @arith.thm("BIT1"), @quaternion.thm("quat_pow"), @quaternion.thm("QUAT_POW_ADD")]))
   let t28 = @tactics.repeat_tac(@tactics.disch_then(fn(x27 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     (fn(x24 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
       let s25 = @tactics.subst1_tac(x24)
@@ -175,8 +175,8 @@ fn step_8() -> Unit raise {
       }
     })(@equal.gsym(x27))
   }))
-  let t23 = @equal.gsym(@quaternion.hx_def())
-  let t30 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@nums.numeral(), @calc_num.denumeral(@quaternion.quat_pow()), t23])), @tactics.conj_tac), t28), t29)
+  let t23 = @equal.gsym(@quaternion.thm("HX_DEF"))
+  let t30 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@nums.thm("NUMERAL"), @calc_num.denumeral(@quaternion.thm("quat_pow")), t23])), @tactics.conj_tac), t28), t29)
   let th_pow = @tactics.prove(@term_syntax.parse_term("quat_pow((x : Cart[Real, 4]), NUMERAL((n : Num))) == quat_pow(x, n) && quat_pow(x, _0) == quat((real_of_num(1), real_of_num(0), real_of_num(0), real_of_num(0))) && (quat_pow(x, n) == (y : Cart[Real, 4]) → quat_mul(y, y) == (z : Cart[Real, 4]) → quat_pow(x, BIT0(n)) == z) && (quat_pow(x, n) == y → quat_mul(y, y) == z → quat_mul(x, z) == (t : Cart[Real, 4]) → quat_pow(x, BIT1(n)) == t)"), t30)
   rat_quat_pow_conv_c.set(match @bool.conjuncts_rule(th_pow) {
     More(pth0, tail=More(pth1, tail=More(pth2, tail=More(pth3, tail=Empty)))) => {
@@ -238,7 +238,7 @@ fn step_9() -> Unit raise {
   let z_p_tm = @term_syntax.parse_term("(z' : Real)")
   let w_tm = @term_syntax.parse_term("(w : Real)")
   let w_p_tm = @term_syntax.parse_term("(w' : Real)")
-  let t35 = @simp.simp_tac(@list.List([cnj_quat()]))
+  let t35 = @simp.simp_tac(@list.List([thm_store.get("CNJ_QUAT")]))
   let cnj_th = @tactics.prove(@term_syntax.parse_term("-(y : Real) == (y' : Real) → -(z : Real) == (z' : Real) → -(w : Real) == (w' : Real) → quat_cnj(quat(((x : Real), y, z, w))) == quat((x, y', z', w'))"), t35)
   rat_quat_cnj_conv_c.set(fn(x36 : @kernel.Term) -> @kernel.Thm raise {
     let tm = x36
@@ -336,8 +336,8 @@ fn step_13() -> Unit raise {
     fn(x53 : @kernel.Term) -> @kernel.Thm raise {
       s52(x53)
     }
-  }, @list.List([@quaternion.quat_mul_rid(), @quaternion.quat_mul_rzero(), @quaternion.quat_add_lid(), @quaternion.quat_add_rid()]))
-  quat_trad_conv_c.set(@equal.thenc(@simp.rewr_conv(@quaternion.quat_trad()), t54))
+  }, @list.List([@quaternion.thm("QUAT_MUL_RID"), @quaternion.thm("QUAT_MUL_RZERO"), @quaternion.thm("QUAT_ADD_LID"), @quaternion.thm("QUAT_ADD_RID")]))
+  quat_trad_conv_c.set(@equal.thenc(@simp.rewr_conv(@quaternion.thm("QUAT_TRAD")), t54))
 }
 
 ///|
@@ -357,7 +357,7 @@ fn step_14() -> Unit raise {
     fn(x57 : @kernel.Term) -> @kernel.Thm raise {
       s56(x57)
     }
-  }, @list.List([@quaternion.hx_def(), @quaternion.quat_ii(), @quaternion.quat_jj(), @quaternion.quat_kk()])), rat_quat_reduce_conv), quat_trad_conv))
+  }, @list.List([@quaternion.thm("HX_DEF"), @quaternion.thm("quat_ii"), @quaternion.thm("quat_jj"), @quaternion.thm("quat_kk")])), rat_quat_reduce_conv), quat_trad_conv))
 }
 
 ///|

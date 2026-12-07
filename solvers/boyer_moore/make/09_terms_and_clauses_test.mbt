@@ -23,17 +23,17 @@ test "Boyer_Moore/terms_and_clauses matches Boyer_Moore/terms_and_clauses.ml" {
   log.show_theory_trace("Boyer_Moore/terms_and_clauses")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("COND_T", () => sthm(@terms_and_clauses.cond_t()))
-  log.attempt("COND_F", () => sthm(@terms_and_clauses.cond_f()))
-  log.attempt("COND_LEFT", () => sthm(@terms_and_clauses.cond_left()))
-  log.attempt("COND_RIGHT", () => sthm(@terms_and_clauses.cond_right()))
-  log.attempt("COND_RIGHT_F", () => sthm(@terms_and_clauses.cond_right_f()))
-  log.attempt("COND_T_F", () => sthm(@terms_and_clauses.cond_t_f()))
-  log.attempt("EQ_T", () => sthm(@terms_and_clauses.eq_t()))
-  log.attempt("EQ_EQ", () => sthm(@terms_and_clauses.eq_eq()))
-  log.attempt("EQ_F", () => sthm(@terms_and_clauses.eq_f()))
-  log.attempt("COND_OR", () => sthm(@terms_and_clauses.cond_or()))
-  log.attempt("NOT_EQ_F", () => sthm(@terms_and_clauses.not_eq_f()))
+  log.attempt("COND_T", () => sthm(@terms_and_clauses.thm("COND_T")))
+  log.attempt("COND_F", () => sthm(@terms_and_clauses.thm("COND_F")))
+  log.attempt("COND_LEFT", () => sthm(@terms_and_clauses.thm("COND_LEFT")))
+  log.attempt("COND_RIGHT", () => sthm(@terms_and_clauses.thm("COND_RIGHT")))
+  log.attempt("COND_RIGHT_F", () => sthm(@terms_and_clauses.thm("COND_RIGHT_F")))
+  log.attempt("COND_T_F", () => sthm(@terms_and_clauses.thm("COND_T_F")))
+  log.attempt("EQ_T", () => sthm(@terms_and_clauses.thm("EQ_T")))
+  log.attempt("EQ_EQ", () => sthm(@terms_and_clauses.thm("EQ_EQ")))
+  log.attempt("EQ_F", () => sthm(@terms_and_clauses.thm("EQ_F")))
+  log.attempt("COND_OR", () => sthm(@terms_and_clauses.thm("COND_OR")))
+  log.attempt("NOT_EQ_F", () => sthm(@terms_and_clauses.thm("NOT_EQ_F")))
   // END generated theorem list
   let _ = @term_syntax.parse_term
   log.attempt("types", () => {

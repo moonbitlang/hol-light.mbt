@@ -6,13 +6,9 @@ import {
 }
 
 // Values
-pub fn lhopital() -> @hol_light_kernel.Thm
-
-pub fn lhopital_weak() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
-pub fn mvt2() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

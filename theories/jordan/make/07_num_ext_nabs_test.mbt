@@ -23,15 +23,15 @@ test "Jordan/num_ext_nabs matches Jordan/num_ext_nabs.ml" {
   log.show_theory_trace("Jordan/num_ext_nabs")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("INT_NUM", () => sthm(@num_ext_nabs.int_num()))
-  log.attempt("INT_NUM_REAL", () => sthm(@num_ext_nabs.int_num_real()))
-  log.attempt("INT_IS_INT", () => sthm(@num_ext_nabs.int_is_int()))
-  log.attempt("INT_OF_NUM_DEST", () => sthm(@num_ext_nabs.int_of_num_dest()))
-  log.attempt("INT_REP", () => sthm(@num_ext_nabs.int_rep()))
-  log.attempt("INT_REP2", () => sthm(@num_ext_nabs.int_rep2()))
-  log.attempt("nabs", () => sthm(@num_ext_nabs.nabs()))
-  log.attempt("NABS_POS", () => sthm(@num_ext_nabs.nabs_pos()))
-  log.attempt("NABS_NEG", () => sthm(@num_ext_nabs.nabs_neg()))
+  log.attempt("INT_NUM", () => sthm(@num_ext_nabs.thm("INT_NUM")))
+  log.attempt("INT_NUM_REAL", () => sthm(@num_ext_nabs.thm("INT_NUM_REAL")))
+  log.attempt("INT_IS_INT", () => sthm(@num_ext_nabs.thm("INT_IS_INT")))
+  log.attempt("INT_OF_NUM_DEST", () => sthm(@num_ext_nabs.thm("INT_OF_NUM_DEST")))
+  log.attempt("INT_REP", () => sthm(@num_ext_nabs.thm("INT_REP")))
+  log.attempt("INT_REP2", () => sthm(@num_ext_nabs.thm("INT_REP2")))
+  log.attempt("nabs", () => sthm(@num_ext_nabs.thm("nabs")))
+  log.attempt("NABS_POS", () => sthm(@num_ext_nabs.thm("NABS_POS")))
+  log.attempt("NABS_NEG", () => sthm(@num_ext_nabs.thm("NABS_NEG")))
   // END generated theorem list
   let _ = @term_syntax.parse_term
   log.attempt("types", () => {

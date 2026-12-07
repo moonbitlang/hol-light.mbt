@@ -31,1209 +31,1209 @@ test "Probability/expectation matches Probability/expectation.ml" {
   log.capture_stdout()
   // BEGIN generated theorem list
   log.attempt("OPEN_HALFLINE_AS_UNION_BACKWARD", () => {
-    sthm(@expectation.open_halfline_as_union_backward())
+    sthm(@expectation.thm("OPEN_HALFLINE_AS_UNION_BACKWARD"))
   })
   log.attempt("OPEN_HALFLINE_AS_UNION_FORWARD", () => {
-    sthm(@expectation.open_halfline_as_union_forward())
+    sthm(@expectation.thm("OPEN_HALFLINE_AS_UNION_FORWARD"))
   })
   log.attempt("OPEN_HALFLINE_AS_UNION", () => {
-    sthm(@expectation.open_halfline_as_union())
+    sthm(@expectation.thm("OPEN_HALFLINE_AS_UNION"))
   })
   log.attempt("RANDOM_VARIABLE_LEVEL_SET", () => {
-    sthm(@expectation.random_variable_level_set())
+    sthm(@expectation.thm("RANDOM_VARIABLE_LEVEL_SET"))
   })
   log.attempt("RANDOM_VARIABLE_OPEN_INTERVAL", () => {
-    sthm(@expectation.random_variable_open_interval())
+    sthm(@expectation.thm("RANDOM_VARIABLE_OPEN_INTERVAL"))
   })
   log.attempt("REAL_OPEN_HALFSPACE_LT", () => {
-    sthm(@expectation.real_open_halfspace_lt())
+    sthm(@expectation.thm("REAL_OPEN_HALFSPACE_LT"))
   })
   log.attempt("RANDOM_VARIABLE_PREIMAGE_OPEN", () => {
-    sthm(@expectation.random_variable_preimage_open())
+    sthm(@expectation.thm("RANDOM_VARIABLE_PREIMAGE_OPEN"))
   })
   log.attempt("CONTINUOUS_MAP_EUCLIDEANREAL", () => {
-    sthm(@expectation.continuous_map_euclideanreal())
+    sthm(@expectation.thm("CONTINUOUS_MAP_EUCLIDEANREAL"))
   })
   log.attempt("RANDOM_VARIABLE_COMP_CONTINUOUS", () => {
-    sthm(@expectation.random_variable_comp_continuous())
+    sthm(@expectation.thm("RANDOM_VARIABLE_COMP_CONTINUOUS"))
   })
   log.attempt("RANDOM_VARIABLE_MAX", () => {
-    sthm(@expectation.random_variable_max())
+    sthm(@expectation.thm("RANDOM_VARIABLE_MAX"))
   })
   log.attempt("RANDOM_VARIABLE_MIN", () => {
-    sthm(@expectation.random_variable_min())
+    sthm(@expectation.thm("RANDOM_VARIABLE_MIN"))
   })
   log.attempt("RANDOM_VARIABLE_ABS", () => {
-    sthm(@expectation.random_variable_abs())
+    sthm(@expectation.thm("RANDOM_VARIABLE_ABS"))
   })
-  log.attempt("simple_rv", () => sthm(@expectation.simple_rv()))
-  log.attempt("SIMPLE_RV_CONST", () => sthm(@expectation.simple_rv_const()))
+  log.attempt("simple_rv", () => sthm(@expectation.thm("simple_rv")))
+  log.attempt("SIMPLE_RV_CONST", () => sthm(@expectation.thm("SIMPLE_RV_CONST")))
   log.attempt("SIMPLE_RV_INDICATOR", () => {
-    sthm(@expectation.simple_rv_indicator())
+    sthm(@expectation.thm("SIMPLE_RV_INDICATOR"))
   })
   log.attempt("RANDOM_VARIABLE_SHIFT", () => {
-    sthm(@expectation.random_variable_shift())
+    sthm(@expectation.thm("RANDOM_VARIABLE_SHIFT"))
   })
   log.attempt("RANDOM_VARIABLE_SUB_CONST", () => {
-    sthm(@expectation.random_variable_sub_const())
+    sthm(@expectation.thm("RANDOM_VARIABLE_SUB_CONST"))
   })
   log.attempt("RANDOM_VARIABLE_POS_PART", () => {
-    sthm(@expectation.random_variable_pos_part())
+    sthm(@expectation.thm("RANDOM_VARIABLE_POS_PART"))
   })
   log.attempt("RANDOM_VARIABLE_NEG_PART", () => {
-    sthm(@expectation.random_variable_neg_part())
+    sthm(@expectation.thm("RANDOM_VARIABLE_NEG_PART"))
   })
   log.attempt("RANDOM_VARIABLE_SQUARE", () => {
-    sthm(@expectation.random_variable_square())
+    sthm(@expectation.thm("RANDOM_VARIABLE_SQUARE"))
   })
-  log.attempt("NEG_DIV_NEG", () => sthm(@expectation.neg_div_neg()))
-  log.attempt("MUL_LNEG_LE", () => sthm(@expectation.mul_lneg_le()))
+  log.attempt("NEG_DIV_NEG", () => sthm(@expectation.thm("NEG_DIV_NEG")))
+  log.attempt("MUL_LNEG_LE", () => sthm(@expectation.thm("MUL_LNEG_LE")))
   log.attempt("RANDOM_VARIABLE_CMUL", () => {
-    sthm(@expectation.random_variable_cmul())
+    sthm(@expectation.thm("RANDOM_VARIABLE_CMUL"))
   })
-  log.attempt("REAL_ARCH_INV_SUC", () => sthm(@expectation.real_arch_inv_suc()))
+  log.attempt("REAL_ARCH_INV_SUC", () => sthm(@expectation.thm("REAL_ARCH_INV_SUC")))
   log.attempt("SUM_OPEN_HALFLINE_AS_RATIONAL_UNION", () => {
-    sthm(@expectation.sum_open_halfline_as_rational_union())
+    sthm(@expectation.thm("SUM_OPEN_HALFLINE_AS_RATIONAL_UNION"))
   })
   log.attempt("COUNTABLE_RATIONAL_SETS", () => {
-    sthm(@expectation.countable_rational_sets())
+    sthm(@expectation.thm("COUNTABLE_RATIONAL_SETS"))
   })
   log.attempt("RANDOM_VARIABLE_ADD", () => {
-    sthm(@expectation.random_variable_add())
+    sthm(@expectation.thm("RANDOM_VARIABLE_ADD"))
   })
   log.attempt("RANDOM_VARIABLE_SUB", () => {
-    sthm(@expectation.random_variable_sub())
+    sthm(@expectation.thm("RANDOM_VARIABLE_SUB"))
   })
-  log.attempt("RV_LEVEL_LE_RV", () => sthm(@expectation.rv_level_le_rv()))
+  log.attempt("RV_LEVEL_LE_RV", () => sthm(@expectation.thm("RV_LEVEL_LE_RV")))
   log.attempt("PROB_CARRIER_NONEMPTY", () => {
-    sthm(@expectation.prob_carrier_nonempty())
+    sthm(@expectation.thm("PROB_CARRIER_NONEMPTY"))
   })
   log.attempt("simple_expectation", () => {
-    sthm(@expectation.simple_expectation())
+    sthm(@expectation.thm("simple_expectation"))
   })
-  log.attempt("SET_IN_SIMP", () => sthm(@expectation.set_in_simp()))
+  log.attempt("SET_IN_SIMP", () => sthm(@expectation.thm("SET_IN_SIMP")))
   log.attempt("SIMPLE_EXPECTATION_CONST", () => {
-    sthm(@expectation.simple_expectation_const())
+    sthm(@expectation.thm("SIMPLE_EXPECTATION_CONST"))
   })
-  log.attempt("INDICATOR_FN_ETA", () => sthm(@expectation.indicator_fn_eta()))
+  log.attempt("INDICATOR_FN_ETA", () => sthm(@expectation.thm("INDICATOR_FN_ETA")))
   log.attempt("SIMPLE_EXPECTATION_INDICATOR", () => {
-    sthm(@expectation.simple_expectation_indicator())
+    sthm(@expectation.thm("SIMPLE_EXPECTATION_INDICATOR"))
   })
   log.attempt("SIMPLE_EXPECTATION_POS", () => {
-    sthm(@expectation.simple_expectation_pos())
+    sthm(@expectation.thm("SIMPLE_EXPECTATION_POS"))
   })
   log.attempt("SIMPLE_EXPECTATION_CMUL", () => {
-    sthm(@expectation.simple_expectation_cmul())
+    sthm(@expectation.thm("SIMPLE_EXPECTATION_CMUL"))
   })
-  log.attempt("SIMPLE_RV_ADD", () => sthm(@expectation.simple_rv_add()))
-  log.attempt("null_event", () => sthm(@expectation.null_event()))
-  log.attempt("almost_surely", () => sthm(@expectation.almost_surely()))
-  log.attempt("NULL_EVENT_EMPTY", () => sthm(@expectation.null_event_empty()))
-  log.attempt("NULL_EVENT_SUBSET", () => sthm(@expectation.null_event_subset()))
-  log.attempt("NULL_EVENT_UNION", () => sthm(@expectation.null_event_union()))
+  log.attempt("SIMPLE_RV_ADD", () => sthm(@expectation.thm("SIMPLE_RV_ADD")))
+  log.attempt("null_event", () => sthm(@expectation.thm("null_event")))
+  log.attempt("almost_surely", () => sthm(@expectation.thm("almost_surely")))
+  log.attempt("NULL_EVENT_EMPTY", () => sthm(@expectation.thm("NULL_EVENT_EMPTY")))
+  log.attempt("NULL_EVENT_SUBSET", () => sthm(@expectation.thm("NULL_EVENT_SUBSET")))
+  log.attempt("NULL_EVENT_UNION", () => sthm(@expectation.thm("NULL_EVENT_UNION")))
   log.attempt("NULL_EVENT_COUNTABLE_UNION", () => {
-    sthm(@expectation.null_event_countable_union())
+    sthm(@expectation.thm("NULL_EVENT_COUNTABLE_UNION"))
   })
   log.attempt("NULL_EVENT_COMPL_ONE", () => {
-    sthm(@expectation.null_event_compl_one())
+    sthm(@expectation.thm("NULL_EVENT_COMPL_ONE"))
   })
-  log.attempt("NULL_EVENT_INTER", () => sthm(@expectation.null_event_inter()))
-  log.attempt("NULL_EVENT_DIFF", () => sthm(@expectation.null_event_diff()))
-  log.attempt("NULL_EVENT_COMPL", () => sthm(@expectation.null_event_compl()))
+  log.attempt("NULL_EVENT_INTER", () => sthm(@expectation.thm("NULL_EVENT_INTER")))
+  log.attempt("NULL_EVENT_DIFF", () => sthm(@expectation.thm("NULL_EVENT_DIFF")))
+  log.attempt("NULL_EVENT_COMPL", () => sthm(@expectation.thm("NULL_EVENT_COMPL")))
   log.attempt("NULL_EVENT_IFF_PROB_ZERO", () => {
-    sthm(@expectation.null_event_iff_prob_zero())
+    sthm(@expectation.thm("NULL_EVENT_IFF_PROB_ZERO"))
   })
   log.attempt("ALMOST_SURELY_INTER", () => {
-    sthm(@expectation.almost_surely_inter())
+    sthm(@expectation.thm("ALMOST_SURELY_INTER"))
   })
   log.attempt("ALMOST_SURELY_EVENT", () => {
-    sthm(@expectation.almost_surely_event())
+    sthm(@expectation.thm("ALMOST_SURELY_EVENT"))
   })
   log.attempt("ALMOST_SURELY_FROM_PROB_ONE", () => {
-    sthm(@expectation.almost_surely_from_prob_one())
+    sthm(@expectation.thm("ALMOST_SURELY_FROM_PROB_ONE"))
   })
   log.attempt("ALMOST_SURELY_COUNTABLE_INTER", () => {
-    sthm(@expectation.almost_surely_countable_inter())
+    sthm(@expectation.thm("ALMOST_SURELY_COUNTABLE_INTER"))
   })
   log.attempt("ALMOST_SURELY_UNION", () => {
-    sthm(@expectation.almost_surely_union())
+    sthm(@expectation.thm("ALMOST_SURELY_UNION"))
   })
   log.attempt("ALMOST_SURELY_CARRIER", () => {
-    sthm(@expectation.almost_surely_carrier())
+    sthm(@expectation.thm("ALMOST_SURELY_CARRIER"))
   })
-  log.attempt("ALMOST_SURELY_EQ", () => sthm(@expectation.almost_surely_eq()))
-  log.attempt("liminf_events", () => sthm(@expectation.liminf_events()))
-  log.attempt("LIMINF_EVENTS_ALT", () => sthm(@expectation.liminf_events_alt()))
+  log.attempt("ALMOST_SURELY_EQ", () => sthm(@expectation.thm("ALMOST_SURELY_EQ")))
+  log.attempt("liminf_events", () => sthm(@expectation.thm("liminf_events")))
+  log.attempt("LIMINF_EVENTS_ALT", () => sthm(@expectation.thm("LIMINF_EVENTS_ALT")))
   log.attempt("LIMINF_SUBSET_LIMSUP", () => {
-    sthm(@expectation.liminf_subset_limsup())
+    sthm(@expectation.thm("LIMINF_SUBSET_LIMSUP"))
   })
   log.attempt("LIMINF_EVENTS_IN_EVENTS", () => {
-    sthm(@expectation.liminf_events_in_events())
+    sthm(@expectation.thm("LIMINF_EVENTS_IN_EVENTS"))
   })
-  log.attempt("distribution_fn", () => sthm(@expectation.distribution_fn()))
-  log.attempt("DIST_FN_IN_EVENTS", () => sthm(@expectation.dist_fn_in_events()))
-  log.attempt("DIST_FN_NONNEG", () => sthm(@expectation.dist_fn_nonneg()))
-  log.attempt("DIST_FN_LE_1", () => sthm(@expectation.dist_fn_le_1()))
-  log.attempt("DIST_FN_MONO", () => sthm(@expectation.dist_fn_mono()))
-  log.attempt("indep_rv", () => sthm(@expectation.indep_rv()))
-  log.attempt("INDEP_RV_SYM", () => sthm(@expectation.indep_rv_sym()))
-  log.attempt("INDEP_RV_IMP_RV", () => sthm(@expectation.indep_rv_imp_rv()))
-  log.attempt("INDEP_RV_DIST_FN", () => sthm(@expectation.indep_rv_dist_fn()))
-  log.attempt("DISTRIBUTION_CDF", () => sthm(@expectation.distribution_cdf()))
+  log.attempt("distribution_fn", () => sthm(@expectation.thm("distribution_fn")))
+  log.attempt("DIST_FN_IN_EVENTS", () => sthm(@expectation.thm("DIST_FN_IN_EVENTS")))
+  log.attempt("DIST_FN_NONNEG", () => sthm(@expectation.thm("DIST_FN_NONNEG")))
+  log.attempt("DIST_FN_LE_1", () => sthm(@expectation.thm("DIST_FN_LE_1")))
+  log.attempt("DIST_FN_MONO", () => sthm(@expectation.thm("DIST_FN_MONO")))
+  log.attempt("indep_rv", () => sthm(@expectation.thm("indep_rv")))
+  log.attempt("INDEP_RV_SYM", () => sthm(@expectation.thm("INDEP_RV_SYM")))
+  log.attempt("INDEP_RV_IMP_RV", () => sthm(@expectation.thm("INDEP_RV_IMP_RV")))
+  log.attempt("INDEP_RV_DIST_FN", () => sthm(@expectation.thm("INDEP_RV_DIST_FN")))
+  log.attempt("DISTRIBUTION_CDF", () => sthm(@expectation.thm("DISTRIBUTION_CDF")))
   log.attempt("JOINT_DISTRIBUTION_LE_MARGINAL_X", () => {
-    sthm(@expectation.joint_distribution_le_marginal_x())
+    sthm(@expectation.thm("JOINT_DISTRIBUTION_LE_MARGINAL_X"))
   })
   log.attempt("INDEP_RV_JOINT_DISTRIBUTION", () => {
-    sthm(@expectation.indep_rv_joint_distribution())
+    sthm(@expectation.thm("INDEP_RV_JOINT_DISTRIBUTION"))
   })
   log.attempt("SIGMA_ALGEBRA_POWERSET", () => {
-    sthm(@expectation.sigma_algebra_powerset())
+    sthm(@expectation.thm("SIGMA_ALGEBRA_POWERSET"))
   })
   log.attempt("SIGMA_ALGEBRA_POWERSET_CARRIER", () => {
-    sthm(@expectation.sigma_algebra_powerset_carrier())
+    sthm(@expectation.thm("SIGMA_ALGEBRA_POWERSET_CARRIER"))
   })
-  log.attempt("sigma_generated", () => sthm(@expectation.sigma_generated()))
+  log.attempt("sigma_generated", () => sthm(@expectation.thm("sigma_generated")))
   log.attempt("SIGMA_GENERATED_SUPERSET", () => {
-    sthm(@expectation.sigma_generated_superset())
+    sthm(@expectation.thm("SIGMA_GENERATED_SUPERSET"))
   })
   log.attempt("IN_SIGMA_GENERATED_GEN", () => {
-    sthm(@expectation.in_sigma_generated_gen())
+    sthm(@expectation.thm("IN_SIGMA_GENERATED_GEN"))
   })
   log.attempt("SIGMA_GENERATED_MEM", () => {
-    sthm(@expectation.sigma_generated_mem())
+    sthm(@expectation.thm("SIGMA_GENERATED_MEM"))
   })
   log.attempt("SIGMA_GENERATED_CARRIER", () => {
-    sthm(@expectation.sigma_generated_carrier())
+    sthm(@expectation.thm("SIGMA_GENERATED_CARRIER"))
   })
   log.attempt("SIGMA_GENERATED_IS_SIGMA_ALGEBRA", () => {
-    sthm(@expectation.sigma_generated_is_sigma_algebra())
+    sthm(@expectation.thm("SIGMA_GENERATED_IS_SIGMA_ALGEBRA"))
   })
   log.attempt("SIGMA_GENERATED_MINIMAL", () => {
-    sthm(@expectation.sigma_generated_minimal())
+    sthm(@expectation.thm("SIGMA_GENERATED_MINIMAL"))
   })
-  log.attempt("pi_system", () => sthm(@expectation.pi_system()))
+  log.attempt("pi_system", () => sthm(@expectation.thm("pi_system")))
   log.attempt("SIGMA_ALGEBRA_IS_PI_SYSTEM", () => {
-    sthm(@expectation.sigma_algebra_is_pi_system())
+    sthm(@expectation.thm("SIGMA_ALGEBRA_IS_PI_SYSTEM"))
   })
-  log.attempt("lambda_system", () => sthm(@expectation.lambda_system()))
+  log.attempt("lambda_system", () => sthm(@expectation.thm("lambda_system")))
   log.attempt("LAMBDA_SYSTEM_EMPTY", () => {
-    sthm(@expectation.lambda_system_empty())
+    sthm(@expectation.thm("LAMBDA_SYSTEM_EMPTY"))
   })
   log.attempt("LAMBDA_SYSTEM_UNION2", () => {
-    sthm(@expectation.lambda_system_union2())
+    sthm(@expectation.thm("LAMBDA_SYSTEM_UNION2"))
   })
   log.attempt("LAMBDA_SYSTEM_DIFF", () => {
-    sthm(@expectation.lambda_system_diff())
+    sthm(@expectation.thm("LAMBDA_SYSTEM_DIFF"))
   })
   log.attempt("COUNTABLE_UNION_DISJOINT_DECOMP", () => {
-    sthm(@expectation.countable_union_disjoint_decomp())
+    sthm(@expectation.thm("COUNTABLE_UNION_DISJOINT_DECOMP"))
   })
   log.attempt("COUNTABLE_DISJOINT_DECOMP_DISJOINT", () => {
-    sthm(@expectation.countable_disjoint_decomp_disjoint())
+    sthm(@expectation.thm("COUNTABLE_DISJOINT_DECOMP_DISJOINT"))
   })
   log.attempt("LAMBDA_SYSTEM_INTER_IMP_SIGMA", () => {
-    sthm(@expectation.lambda_system_inter_imp_sigma())
+    sthm(@expectation.thm("LAMBDA_SYSTEM_INTER_IMP_SIGMA"))
   })
-  log.attempt("lambda_generated", () => sthm(@expectation.lambda_generated()))
+  log.attempt("lambda_generated", () => sthm(@expectation.thm("lambda_generated")))
   log.attempt("LAMBDA_GENERATED_MEM", () => {
-    sthm(@expectation.lambda_generated_mem())
+    sthm(@expectation.thm("LAMBDA_GENERATED_MEM"))
   })
   log.attempt("LAMBDA_GENERATED_IS_LAMBDA", () => {
-    sthm(@expectation.lambda_generated_is_lambda())
+    sthm(@expectation.thm("LAMBDA_GENERATED_IS_LAMBDA"))
   })
   log.attempt("LAMBDA_GENERATED_SUBSET", () => {
-    sthm(@expectation.lambda_generated_subset())
+    sthm(@expectation.thm("LAMBDA_GENERATED_SUBSET"))
   })
   log.attempt("LAMBDA_GENERATED_MINIMAL", () => {
-    sthm(@expectation.lambda_generated_minimal())
+    sthm(@expectation.thm("LAMBDA_GENERATED_MINIMAL"))
   })
   log.attempt("LAMBDA_GENERATED_SUBSET_U", () => {
-    sthm(@expectation.lambda_generated_subset_u())
+    sthm(@expectation.thm("LAMBDA_GENERATED_SUBSET_U"))
   })
   log.attempt("LAMBDA_GENERATED_GA_IS_LAMBDA", () => {
-    sthm(@expectation.lambda_generated_ga_is_lambda())
+    sthm(@expectation.thm("LAMBDA_GENERATED_GA_IS_LAMBDA"))
   })
   log.attempt("LAMBDA_GENERATED_INTER_PI", () => {
-    sthm(@expectation.lambda_generated_inter_pi())
+    sthm(@expectation.thm("LAMBDA_GENERATED_INTER_PI"))
   })
   log.attempt("LAMBDA_GENERATED_INTER_CLOSED", () => {
-    sthm(@expectation.lambda_generated_inter_closed())
+    sthm(@expectation.thm("LAMBDA_GENERATED_INTER_CLOSED"))
   })
-  log.attempt("DYNKIN_PI_LAMBDA", () => sthm(@expectation.dynkin_pi_lambda()))
+  log.attempt("DYNKIN_PI_LAMBDA", () => sthm(@expectation.thm("DYNKIN_PI_LAMBDA")))
   log.attempt("PROB_FINITE_ADDITIVE_IMAGE", () => {
-    sthm(@expectation.prob_finite_additive_image())
+    sthm(@expectation.thm("PROB_FINITE_ADDITIVE_IMAGE"))
   })
   log.attempt("JOINT_LEVEL_SETS_DISJOINT_Y", () => {
-    sthm(@expectation.joint_level_sets_disjoint_y())
+    sthm(@expectation.thm("JOINT_LEVEL_SETS_DISJOINT_Y"))
   })
   log.attempt("PROB_LEVEL_SET_AS_SUM", () => {
-    sthm(@expectation.prob_level_set_as_sum())
+    sthm(@expectation.thm("PROB_LEVEL_SET_AS_SUM"))
   })
   log.attempt("SIMPLE_EXPECTATION_DOUBLE_SUM", () => {
-    sthm(@expectation.simple_expectation_double_sum())
+    sthm(@expectation.thm("SIMPLE_EXPECTATION_DOUBLE_SUM"))
   })
-  log.attempt("SUM_SUPPORT_EQ", () => sthm(@expectation.sum_support_eq()))
-  log.attempt("INNER_SUM_REINDEX", () => sthm(@expectation.inner_sum_reindex()))
+  log.attempt("SUM_SUPPORT_EQ", () => sthm(@expectation.thm("SUM_SUPPORT_EQ")))
+  log.attempt("INNER_SUM_REINDEX", () => sthm(@expectation.thm("INNER_SUM_REINDEX")))
   log.attempt("SIMPLE_EXPECTATION_ADD", () => {
-    sthm(@expectation.simple_expectation_add())
+    sthm(@expectation.thm("SIMPLE_EXPECTATION_ADD"))
   })
-  log.attempt("SIMPLE_RV_CMUL", () => sthm(@expectation.simple_rv_cmul()))
-  log.attempt("SIMPLE_RV_NEG", () => sthm(@expectation.simple_rv_neg()))
-  log.attempt("SIMPLE_RV_SUB", () => sthm(@expectation.simple_rv_sub()))
-  log.attempt("SIMPLE_RV_ABS", () => sthm(@expectation.simple_rv_abs()))
-  log.attempt("SIMPLE_RV_MUL", () => sthm(@expectation.simple_rv_mul()))
-  log.attempt("SIMPLE_RV_SQUARE", () => sthm(@expectation.simple_rv_square()))
+  log.attempt("SIMPLE_RV_CMUL", () => sthm(@expectation.thm("SIMPLE_RV_CMUL")))
+  log.attempt("SIMPLE_RV_NEG", () => sthm(@expectation.thm("SIMPLE_RV_NEG")))
+  log.attempt("SIMPLE_RV_SUB", () => sthm(@expectation.thm("SIMPLE_RV_SUB")))
+  log.attempt("SIMPLE_RV_ABS", () => sthm(@expectation.thm("SIMPLE_RV_ABS")))
+  log.attempt("SIMPLE_RV_MUL", () => sthm(@expectation.thm("SIMPLE_RV_MUL")))
+  log.attempt("SIMPLE_RV_SQUARE", () => sthm(@expectation.thm("SIMPLE_RV_SQUARE")))
   log.attempt("SIMPLE_EXPECTATION_NEG", () => {
-    sthm(@expectation.simple_expectation_neg())
+    sthm(@expectation.thm("SIMPLE_EXPECTATION_NEG"))
   })
   log.attempt("SIMPLE_EXPECTATION_SUB", () => {
-    sthm(@expectation.simple_expectation_sub())
+    sthm(@expectation.thm("SIMPLE_EXPECTATION_SUB"))
   })
   log.attempt("SIMPLE_EXPECTATION_MONO", () => {
-    sthm(@expectation.simple_expectation_mono())
+    sthm(@expectation.thm("SIMPLE_EXPECTATION_MONO"))
   })
   log.attempt("SIMPLE_EXPECTATION_ABS_LE", () => {
-    sthm(@expectation.simple_expectation_abs_le())
+    sthm(@expectation.thm("SIMPLE_EXPECTATION_ABS_LE"))
   })
   log.attempt("MARKOV_INEQUALITY_SIMPLE", () => {
-    sthm(@expectation.markov_inequality_simple())
+    sthm(@expectation.thm("MARKOV_INEQUALITY_SIMPLE"))
   })
   log.attempt("SIMPLE_EXPECTATION_QUADRATIC", () => {
-    sthm(@expectation.simple_expectation_quadratic())
+    sthm(@expectation.thm("SIMPLE_EXPECTATION_QUADRATIC"))
   })
   log.attempt("SIMPLE_EXPECTATION_CAUCHY_SCHWARZ", () => {
-    sthm(@expectation.simple_expectation_cauchy_schwarz())
+    sthm(@expectation.thm("SIMPLE_EXPECTATION_CAUCHY_SCHWARZ"))
   })
-  log.attempt("simple_variance", () => sthm(@expectation.simple_variance()))
+  log.attempt("simple_variance", () => sthm(@expectation.thm("simple_variance")))
   log.attempt("SIMPLE_VARIANCE_NONNEG", () => {
-    sthm(@expectation.simple_variance_nonneg())
+    sthm(@expectation.thm("SIMPLE_VARIANCE_NONNEG"))
   })
   log.attempt("SIMPLE_VARIANCE_ALT", () => {
-    sthm(@expectation.simple_variance_alt())
+    sthm(@expectation.thm("SIMPLE_VARIANCE_ALT"))
   })
   log.attempt("CHEBYSHEV_INEQUALITY_SIMPLE", () => {
-    sthm(@expectation.chebyshev_inequality_simple())
+    sthm(@expectation.thm("CHEBYSHEV_INEQUALITY_SIMPLE"))
   })
   log.attempt("SIMPLE_VARIANCE_CMUL", () => {
-    sthm(@expectation.simple_variance_cmul())
+    sthm(@expectation.thm("SIMPLE_VARIANCE_CMUL"))
   })
-  log.attempt("converges_in_prob", () => sthm(@expectation.converges_in_prob()))
-  log.attempt("converges_as", () => sthm(@expectation.converges_as()))
+  log.attempt("converges_in_prob", () => sthm(@expectation.thm("converges_in_prob")))
+  log.attempt("converges_as", () => sthm(@expectation.thm("converges_as")))
   log.attempt("converges_in_prob_const", () => {
-    sthm(@expectation.converges_in_prob_const())
+    sthm(@expectation.thm("converges_in_prob_const"))
   })
   log.attempt("simple_converges_L2", () => {
-    sthm(@expectation.simple_converges_l2())
+    sthm(@expectation.thm("simple_converges_L2"))
   })
   log.attempt("SIMPLE_CHEBYSHEV_CONVERGENCE", () => {
-    sthm(@expectation.simple_chebyshev_convergence())
+    sthm(@expectation.thm("SIMPLE_CHEBYSHEV_CONVERGENCE"))
   })
-  log.attempt("simple_covariance", () => sthm(@expectation.simple_covariance()))
+  log.attempt("simple_covariance", () => sthm(@expectation.thm("simple_covariance")))
   log.attempt("SIMPLE_VARIANCE_ADD", () => {
-    sthm(@expectation.simple_variance_add())
+    sthm(@expectation.thm("SIMPLE_VARIANCE_ADD"))
   })
   log.attempt("SIMPLE_VARIANCE_ADD_UNCORRELATED", () => {
-    sthm(@expectation.simple_variance_add_uncorrelated())
+    sthm(@expectation.thm("SIMPLE_VARIANCE_ADD_UNCORRELATED"))
   })
   log.attempt("SIMPLE_RV_SUM_NUMSEG", () => {
-    sthm(@expectation.simple_rv_sum_numseg())
+    sthm(@expectation.thm("SIMPLE_RV_SUM_NUMSEG"))
   })
   log.attempt("SIMPLE_EXPECTATION_SUM_NUMSEG", () => {
-    sthm(@expectation.simple_expectation_sum_numseg())
+    sthm(@expectation.thm("SIMPLE_EXPECTATION_SUM_NUMSEG"))
   })
   log.attempt("SIMPLE_COVARIANCE_ADD_LEFT", () => {
-    sthm(@expectation.simple_covariance_add_left())
+    sthm(@expectation.thm("SIMPLE_COVARIANCE_ADD_LEFT"))
   })
   log.attempt("SIMPLE_COVARIANCE_SUM_LEFT", () => {
-    sthm(@expectation.simple_covariance_sum_left())
+    sthm(@expectation.thm("SIMPLE_COVARIANCE_SUM_LEFT"))
   })
   log.attempt("SIMPLE_VARIANCE_SUM_UNCORRELATED", () => {
-    sthm(@expectation.simple_variance_sum_uncorrelated())
+    sthm(@expectation.thm("SIMPLE_VARIANCE_SUM_UNCORRELATED"))
   })
   log.attempt("SIMPLE_EXPECTATION_POW2_DIV", () => {
-    sthm(@expectation.simple_expectation_pow2_div())
+    sthm(@expectation.thm("SIMPLE_EXPECTATION_POW2_DIV"))
   })
   log.attempt("SIMPLE_EXPECTATION_SUM_ZERO", () => {
-    sthm(@expectation.simple_expectation_sum_zero())
+    sthm(@expectation.thm("SIMPLE_EXPECTATION_SUM_ZERO"))
   })
   log.attempt("SIMPLE_VARIANCE_SUM_IID", () => {
-    sthm(@expectation.simple_variance_sum_iid())
+    sthm(@expectation.thm("SIMPLE_VARIANCE_SUM_IID"))
   })
   log.attempt("WEAK_LAW_OF_LARGE_NUMBERS_SIMPLE", () => {
-    sthm(@expectation.weak_law_of_large_numbers_simple())
+    sthm(@expectation.thm("WEAK_LAW_OF_LARGE_NUMBERS_SIMPLE"))
   })
-  log.attempt("NUM_SQRT_EXISTS", () => sthm(@expectation.num_sqrt_exists()))
+  log.attempt("NUM_SQRT_EXISTS", () => sthm(@expectation.thm("NUM_SQRT_EXISTS")))
   log.attempt("SUMMABLE_INV_SUC_SQUARES", () => {
-    sthm(@expectation.summable_inv_suc_squares())
+    sthm(@expectation.thm("SUMMABLE_INV_SUC_SQUARES"))
   })
   log.attempt("REALLIM_SUBSEQUENCE_SQUARES", () => {
-    sthm(@expectation.reallim_subsequence_squares())
+    sthm(@expectation.thm("REALLIM_SUBSEQUENCE_SQUARES"))
   })
-  log.attempt("BCL1_CONVERGENCE", () => sthm(@expectation.bcl1_convergence()))
+  log.attempt("BCL1_CONVERGENCE", () => sthm(@expectation.thm("BCL1_CONVERGENCE")))
   log.attempt("SIMPLE_SLLN_SUBSEQ", () => {
-    sthm(@expectation.simple_slln_subseq())
+    sthm(@expectation.thm("SIMPLE_SLLN_SUBSEQ"))
   })
   log.attempt("ALMOST_SURELY_SUBSET", () => {
-    sthm(@expectation.almost_surely_subset())
+    sthm(@expectation.thm("ALMOST_SURELY_SUBSET"))
   })
   log.attempt("SAMPLE_MEAN_INTERPOLATION", () => {
-    sthm(@expectation.sample_mean_interpolation())
+    sthm(@expectation.thm("SAMPLE_MEAN_INTERPOLATION"))
   })
-  log.attempt("CROSS_MULT_BOUND", () => sthm(@expectation.cross_mult_bound()))
-  log.attempt("REAL_LE_INV_CROSS", () => sthm(@expectation.real_le_inv_cross()))
-  log.attempt("GAP_LIMIT", () => sthm(@expectation.gap_limit()))
+  log.attempt("CROSS_MULT_BOUND", () => sthm(@expectation.thm("CROSS_MULT_BOUND")))
+  log.attempt("REAL_LE_INV_CROSS", () => sthm(@expectation.thm("REAL_LE_INV_CROSS")))
+  log.attempt("GAP_LIMIT", () => sthm(@expectation.thm("GAP_LIMIT")))
   log.attempt("STRONG_LAW_OF_LARGE_NUMBERS_SIMPLE", () => {
-    sthm(@expectation.strong_law_of_large_numbers_simple())
+    sthm(@expectation.thm("STRONG_LAW_OF_LARGE_NUMBERS_SIMPLE"))
   })
   log.attempt("nonneg_simple_fn_approx", () => {
-    sthm(@expectation.nonneg_simple_fn_approx())
+    sthm(@expectation.thm("nonneg_simple_fn_approx"))
   })
   log.attempt("NONNEG_APPROX_INDEX_FINITE", () => {
-    sthm(@expectation.nonneg_approx_index_finite())
+    sthm(@expectation.thm("NONNEG_APPROX_INDEX_FINITE"))
   })
   log.attempt("NONNEG_APPROX_SET_FINITE", () => {
-    sthm(@expectation.nonneg_approx_set_finite())
+    sthm(@expectation.thm("NONNEG_APPROX_SET_FINITE"))
   })
   log.attempt("NONNEG_APPROX_INDEX_NONEMPTY", () => {
-    sthm(@expectation.nonneg_approx_index_nonempty())
+    sthm(@expectation.thm("NONNEG_APPROX_INDEX_NONEMPTY"))
   })
   log.attempt("NONNEG_APPROX_SET_NONEMPTY", () => {
-    sthm(@expectation.nonneg_approx_set_nonempty())
+    sthm(@expectation.thm("NONNEG_APPROX_SET_NONEMPTY"))
   })
   log.attempt("NONNEG_SIMPLE_FN_APPROX_NONNEG", () => {
-    sthm(@expectation.nonneg_simple_fn_approx_nonneg())
+    sthm(@expectation.thm("NONNEG_SIMPLE_FN_APPROX_NONNEG"))
   })
   log.attempt("NONNEG_SIMPLE_FN_APPROX_LE", () => {
-    sthm(@expectation.nonneg_simple_fn_approx_le())
+    sthm(@expectation.thm("NONNEG_SIMPLE_FN_APPROX_LE"))
   })
   log.attempt("NONNEG_SIMPLE_FN_APPROX_IN_GRID", () => {
-    sthm(@expectation.nonneg_simple_fn_approx_in_grid())
+    sthm(@expectation.thm("NONNEG_SIMPLE_FN_APPROX_IN_GRID"))
   })
   log.attempt("NONNEG_SIMPLE_FN_APPROX_RV", () => {
-    sthm(@expectation.nonneg_simple_fn_approx_rv())
+    sthm(@expectation.thm("NONNEG_SIMPLE_FN_APPROX_RV"))
   })
   log.attempt("NONNEG_SIMPLE_FN_APPROX_SIMPLE_RV", () => {
-    sthm(@expectation.nonneg_simple_fn_approx_simple_rv())
+    sthm(@expectation.thm("NONNEG_SIMPLE_FN_APPROX_SIMPLE_RV"))
   })
   log.attempt("NONNEG_SIMPLE_FN_APPROX_MONO", () => {
-    sthm(@expectation.nonneg_simple_fn_approx_mono())
+    sthm(@expectation.thm("NONNEG_SIMPLE_FN_APPROX_MONO"))
   })
   log.attempt("NONNEG_SIMPLE_FN_APPROX_GAP", () => {
-    sthm(@expectation.nonneg_simple_fn_approx_gap())
+    sthm(@expectation.thm("NONNEG_SIMPLE_FN_APPROX_GAP"))
   })
   log.attempt("NONNEG_SIMPLE_FN_APPROX_CONVERGES", () => {
-    sthm(@expectation.nonneg_simple_fn_approx_converges())
+    sthm(@expectation.thm("NONNEG_SIMPLE_FN_APPROX_CONVERGES"))
   })
-  log.attempt("nn_expectation", () => sthm(@expectation.nn_expectation()))
+  log.attempt("nn_expectation", () => sthm(@expectation.thm("nn_expectation")))
   log.attempt("NN_EXPECT_SET_NONEMPTY", () => {
-    sthm(@expectation.nn_expect_set_nonempty())
+    sthm(@expectation.thm("NN_EXPECT_SET_NONEMPTY"))
   })
   log.attempt("NN_EXPECTATION_SIMPLE", () => {
-    sthm(@expectation.nn_expectation_simple())
+    sthm(@expectation.thm("NN_EXPECTATION_SIMPLE"))
   })
   log.attempt("BOUNDED_NN_EXPECTATION_MONO", () => {
-    sthm(@expectation.bounded_nn_expectation_mono())
+    sthm(@expectation.thm("BOUNDED_NN_EXPECTATION_MONO"))
   })
-  log.attempt("SIMPLE_RV_BOUNDED", () => sthm(@expectation.simple_rv_bounded()))
+  log.attempt("SIMPLE_RV_BOUNDED", () => sthm(@expectation.thm("SIMPLE_RV_BOUNDED")))
   log.attempt("SIMPLE_RV_GE_EVENT", () => {
-    sthm(@expectation.simple_rv_ge_event())
+    sthm(@expectation.thm("SIMPLE_RV_GE_EVENT"))
   })
   log.attempt("SIMPLE_EXPECTATION_GE_ON_EVENT", () => {
-    sthm(@expectation.simple_expectation_ge_on_event())
+    sthm(@expectation.thm("SIMPLE_EXPECTATION_GE_ON_EVENT"))
   })
   log.attempt("BOUNDED_NN_EXPECTATION_GE_SIMPLE", () => {
-    sthm(@expectation.bounded_nn_expectation_ge_simple())
+    sthm(@expectation.thm("BOUNDED_NN_EXPECTATION_GE_SIMPLE"))
   })
   log.attempt("NN_EXPECTATION_UPPER_BOUND", () => {
-    sthm(@expectation.nn_expectation_upper_bound())
+    sthm(@expectation.thm("NN_EXPECTATION_UPPER_BOUND"))
   })
   log.attempt("NN_EXPECTATION_LE_FROM_SIMPLE", () => {
-    sthm(@expectation.nn_expectation_le_from_simple())
+    sthm(@expectation.thm("NN_EXPECTATION_LE_FROM_SIMPLE"))
   })
   log.attempt("NN_EXPECTATION_ADD_GE", () => {
-    sthm(@expectation.nn_expectation_add_ge())
+    sthm(@expectation.thm("NN_EXPECTATION_ADD_GE"))
   })
-  log.attempt("SIMPLE_RV_MAX", () => sthm(@expectation.simple_rv_max()))
-  log.attempt("integrable", () => sthm(@expectation.integrable()))
-  log.attempt("expectation", () => sthm(@expectation.expectation()))
-  log.attempt("INTEGRABLE_SIMPLE", () => sthm(@expectation.integrable_simple()))
+  log.attempt("SIMPLE_RV_MAX", () => sthm(@expectation.thm("SIMPLE_RV_MAX")))
+  log.attempt("integrable", () => sthm(@expectation.thm("integrable")))
+  log.attempt("expectation", () => sthm(@expectation.thm("expectation")))
+  log.attempt("INTEGRABLE_SIMPLE", () => sthm(@expectation.thm("INTEGRABLE_SIMPLE")))
   log.attempt("EXPECTATION_SIMPLE_AGREE", () => {
-    sthm(@expectation.expectation_simple_agree())
+    sthm(@expectation.thm("EXPECTATION_SIMPLE_AGREE"))
   })
   log.attempt("SIMPLE_EXPECTATION_EXT", () => {
-    sthm(@expectation.simple_expectation_ext())
+    sthm(@expectation.thm("SIMPLE_EXPECTATION_EXT"))
   })
   log.attempt("SIMPLE_EXPECTATION_MUL_INDICATOR_CARRIER", () => {
-    sthm(@expectation.simple_expectation_mul_indicator_carrier())
+    sthm(@expectation.thm("SIMPLE_EXPECTATION_MUL_INDICATOR_CARRIER"))
   })
   log.attempt("REAL_LE_FROM_SCALE", () => {
-    sthm(@expectation.real_le_from_scale())
+    sthm(@expectation.thm("REAL_LE_FROM_SCALE"))
   })
   log.attempt("SIMPLE_MCT_NN_EXPECTATION", () => {
-    sthm(@expectation.simple_mct_nn_expectation())
+    sthm(@expectation.thm("SIMPLE_MCT_NN_EXPECTATION"))
   })
   log.attempt("BOUNDED_NN_EXPECTATION_ADD", () => {
-    sthm(@expectation.bounded_nn_expectation_add())
+    sthm(@expectation.thm("BOUNDED_NN_EXPECTATION_ADD"))
   })
   log.attempt("REAL_SUB_MUL_FACTOR", () => {
-    sthm(@expectation.real_sub_mul_factor())
+    sthm(@expectation.thm("REAL_SUB_MUL_FACTOR"))
   })
   log.attempt("SIMPLE_RV_GAP_BELOW", () => {
-    sthm(@expectation.simple_rv_gap_below())
+    sthm(@expectation.thm("SIMPLE_RV_GAP_BELOW"))
   })
   log.attempt("INDEP_RV_POINT_MASS", () => {
-    sthm(@expectation.indep_rv_point_mass())
+    sthm(@expectation.thm("INDEP_RV_POINT_MASS"))
   })
-  log.attempt("REAL_MUL_4_FACTOR", () => sthm(@expectation.real_mul_4_factor()))
+  log.attempt("REAL_MUL_4_FACTOR", () => sthm(@expectation.thm("REAL_MUL_4_FACTOR")))
   log.attempt("SIMPLE_RV_LEVEL_SET_INTER_IN_EVENTS", () => {
-    sthm(@expectation.simple_rv_level_set_inter_in_events())
+    sthm(@expectation.thm("SIMPLE_RV_LEVEL_SET_INTER_IN_EVENTS"))
   })
   log.attempt("SIMPLE_RV_CMUL_INDICATOR_PAIR", () => {
-    sthm(@expectation.simple_rv_cmul_indicator_pair())
+    sthm(@expectation.thm("SIMPLE_RV_CMUL_INDICATOR_PAIR"))
   })
   log.attempt("SIMPLE_EXPECTATION_CMUL_INDICATOR_PAIR", () => {
-    sthm(@expectation.simple_expectation_cmul_indicator_pair())
+    sthm(@expectation.thm("SIMPLE_EXPECTATION_CMUL_INDICATOR_PAIR"))
   })
   log.attempt("SIMPLE_RV_PRODUCT_SUM_INDICATOR", () => {
-    sthm(@expectation.simple_rv_product_sum_indicator())
+    sthm(@expectation.thm("SIMPLE_RV_PRODUCT_SUM_INDICATOR"))
   })
   log.attempt("SIMPLE_RV_SUM_FINITE", () => {
-    sthm(@expectation.simple_rv_sum_finite())
+    sthm(@expectation.thm("SIMPLE_RV_SUM_FINITE"))
   })
   log.attempt("SIMPLE_EXPECTATION_SUM_FINITE", () => {
-    sthm(@expectation.simple_expectation_sum_finite())
+    sthm(@expectation.thm("SIMPLE_EXPECTATION_SUM_FINITE"))
   })
   log.attempt("SIMPLE_EXPECTATION_PRODUCT_DOUBLE_SUM", () => {
-    sthm(@expectation.simple_expectation_product_double_sum())
+    sthm(@expectation.thm("SIMPLE_EXPECTATION_PRODUCT_DOUBLE_SUM"))
   })
   log.attempt("SIMPLE_EXPECTATION_PRODUCT_INDEP", () => {
-    sthm(@expectation.simple_expectation_product_indep())
+    sthm(@expectation.thm("SIMPLE_EXPECTATION_PRODUCT_INDEP"))
   })
   log.attempt("SIMPLE_COVARIANCE_ALT", () => {
-    sthm(@expectation.simple_covariance_alt())
+    sthm(@expectation.thm("SIMPLE_COVARIANCE_ALT"))
   })
   log.attempt("SIMPLE_COVARIANCE_INDEP", () => {
-    sthm(@expectation.simple_covariance_indep())
+    sthm(@expectation.thm("SIMPLE_COVARIANCE_INDEP"))
   })
-  log.attempt("variance", () => sthm(@expectation.variance()))
-  log.attempt("char_fn_re", () => sthm(@expectation.char_fn_re()))
-  log.attempt("char_fn_im", () => sthm(@expectation.char_fn_im()))
-  log.attempt("cdf", () => sthm(@expectation.cdf()))
+  log.attempt("variance", () => sthm(@expectation.thm("variance")))
+  log.attempt("char_fn_re", () => sthm(@expectation.thm("char_fn_re")))
+  log.attempt("char_fn_im", () => sthm(@expectation.thm("char_fn_im")))
+  log.attempt("cdf", () => sthm(@expectation.thm("cdf")))
   log.attempt("INTEGRABLE_BOUNDED", () => {
-    sthm(@expectation.integrable_bounded())
+    sthm(@expectation.thm("INTEGRABLE_BOUNDED"))
   })
-  log.attempt("VARIANCE_SIMPLE", () => sthm(@expectation.variance_simple()))
+  log.attempt("VARIANCE_SIMPLE", () => sthm(@expectation.thm("VARIANCE_SIMPLE")))
   log.attempt("NN_EXPECTATION_EXT", () => {
-    sthm(@expectation.nn_expectation_ext())
+    sthm(@expectation.thm("NN_EXPECTATION_EXT"))
   })
   log.attempt("NN_EXPECTATION_POS", () => {
-    sthm(@expectation.nn_expectation_pos())
+    sthm(@expectation.thm("NN_EXPECTATION_POS"))
   })
-  log.attempt("EXPECTATION_EXT", () => sthm(@expectation.expectation_ext()))
-  log.attempt("EXPECTATION_CONST", () => sthm(@expectation.expectation_const()))
+  log.attempt("EXPECTATION_EXT", () => sthm(@expectation.thm("EXPECTATION_EXT")))
+  log.attempt("EXPECTATION_CONST", () => sthm(@expectation.thm("EXPECTATION_CONST")))
   log.attempt("BOUNDED_EXPECTATION_POS", () => {
-    sthm(@expectation.bounded_expectation_pos())
+    sthm(@expectation.thm("BOUNDED_EXPECTATION_POS"))
   })
   log.attempt("SIMPLE_CHEBYSHEV_INEQUALITY", () => {
-    sthm(@expectation.simple_chebyshev_inequality())
+    sthm(@expectation.thm("SIMPLE_CHEBYSHEV_INEQUALITY"))
   })
   log.attempt("SIMPLE_STRONG_LAW_OF_LARGE_NUMBERS", () => {
-    sthm(@expectation.simple_strong_law_of_large_numbers())
+    sthm(@expectation.thm("SIMPLE_STRONG_LAW_OF_LARGE_NUMBERS"))
   })
-  log.attempt("covariance", () => sthm(@expectation.covariance()))
+  log.attempt("covariance", () => sthm(@expectation.thm("covariance")))
   log.attempt("COVARIANCE_SIMPLE_AGREE", () => {
-    sthm(@expectation.covariance_simple_agree())
+    sthm(@expectation.thm("COVARIANCE_SIMPLE_AGREE"))
   })
   log.attempt("EXPECTATION_PRODUCT_INDEP_SIMPLE", () => {
-    sthm(@expectation.expectation_product_indep_simple())
+    sthm(@expectation.thm("EXPECTATION_PRODUCT_INDEP_SIMPLE"))
   })
   log.attempt("COVARIANCE_INDEP_SIMPLE", () => {
-    sthm(@expectation.covariance_indep_simple())
+    sthm(@expectation.thm("COVARIANCE_INDEP_SIMPLE"))
   })
   log.attempt("VARIANCE_SUM_UNCORRELATED_SIMPLE", () => {
-    sthm(@expectation.variance_sum_uncorrelated_simple())
+    sthm(@expectation.thm("VARIANCE_SUM_UNCORRELATED_SIMPLE"))
   })
-  log.attempt("VARIANCE_SUM_IID", () => sthm(@expectation.variance_sum_iid()))
-  log.attempt("converges_L2", () => sthm(@expectation.converges_l2()))
+  log.attempt("VARIANCE_SUM_IID", () => sthm(@expectation.thm("VARIANCE_SUM_IID")))
+  log.attempt("converges_L2", () => sthm(@expectation.thm("converges_L2")))
   log.attempt("CONVERGES_L2_AGREE", () => {
-    sthm(@expectation.converges_l2_agree())
+    sthm(@expectation.thm("CONVERGES_L2_AGREE"))
   })
   log.attempt("REAL_MAX_MUL_NONNEG", () => {
-    sthm(@expectation.real_max_mul_nonneg())
+    sthm(@expectation.thm("REAL_MAX_MUL_NONNEG"))
   })
   log.attempt("BOUNDED_NN_EXPECTATION_CMUL", () => {
-    sthm(@expectation.bounded_nn_expectation_cmul())
+    sthm(@expectation.thm("BOUNDED_NN_EXPECTATION_CMUL"))
   })
-  log.attempt("EXPECTATION_NEG", () => sthm(@expectation.expectation_neg()))
+  log.attempt("EXPECTATION_NEG", () => sthm(@expectation.thm("EXPECTATION_NEG")))
   log.attempt("EXPECTATION_CMUL_NONNEG", () => {
-    sthm(@expectation.expectation_cmul_nonneg())
+    sthm(@expectation.thm("EXPECTATION_CMUL_NONNEG"))
   })
   log.attempt("BOUNDED_EXPECTATION_CMUL", () => {
-    sthm(@expectation.bounded_expectation_cmul())
+    sthm(@expectation.thm("BOUNDED_EXPECTATION_CMUL"))
   })
   log.attempt("BOUNDED_EXPECTATION_ADD", () => {
-    sthm(@expectation.bounded_expectation_add())
+    sthm(@expectation.thm("BOUNDED_EXPECTATION_ADD"))
   })
   log.attempt("BOUNDED_EXPECTATION_MONO", () => {
-    sthm(@expectation.bounded_expectation_mono())
+    sthm(@expectation.thm("BOUNDED_EXPECTATION_MONO"))
   })
-  log.attempt("EXPECTATION_BOUND", () => sthm(@expectation.expectation_bound()))
+  log.attempt("EXPECTATION_BOUND", () => sthm(@expectation.thm("EXPECTATION_BOUND")))
   log.attempt("BOUNDED_EXPECTATION_SUB", () => {
-    sthm(@expectation.bounded_expectation_sub())
+    sthm(@expectation.thm("BOUNDED_EXPECTATION_SUB"))
   })
   log.attempt("EXPECTATION_AFFINE", () => {
-    sthm(@expectation.expectation_affine())
+    sthm(@expectation.thm("EXPECTATION_AFFINE"))
   })
   log.attempt("RANDOM_VARIABLE_MUL", () => {
-    sthm(@expectation.random_variable_mul())
+    sthm(@expectation.thm("RANDOM_VARIABLE_MUL"))
   })
-  log.attempt("COVARIANCE_SYM", () => sthm(@expectation.covariance_sym()))
-  log.attempt("COVARIANCE_SELF", () => sthm(@expectation.covariance_self()))
+  log.attempt("COVARIANCE_SYM", () => sthm(@expectation.thm("COVARIANCE_SYM")))
+  log.attempt("COVARIANCE_SELF", () => sthm(@expectation.thm("COVARIANCE_SELF")))
   log.attempt("BOUNDED_COVARIANCE_ALT", () => {
-    sthm(@expectation.bounded_covariance_alt())
+    sthm(@expectation.thm("BOUNDED_COVARIANCE_ALT"))
   })
   log.attempt("BOUNDED_COVARIANCE_CMUL", () => {
-    sthm(@expectation.bounded_covariance_cmul())
+    sthm(@expectation.thm("BOUNDED_COVARIANCE_CMUL"))
   })
   log.attempt("BOUNDED_VARIANCE_ADD", () => {
-    sthm(@expectation.bounded_variance_add())
+    sthm(@expectation.thm("BOUNDED_VARIANCE_ADD"))
   })
-  log.attempt("SIMPLE_RV_MIN", () => sthm(@expectation.simple_rv_min()))
+  log.attempt("SIMPLE_RV_MIN", () => sthm(@expectation.thm("SIMPLE_RV_MIN")))
   log.attempt("INTEGRABLE_NONNEG_NN_BOUNDED", () => {
-    sthm(@expectation.integrable_nonneg_nn_bounded())
+    sthm(@expectation.thm("INTEGRABLE_NONNEG_NN_BOUNDED"))
   })
   log.attempt("NN_EXPECTATION_INTEGRABLE_BOUND", () => {
-    sthm(@expectation.nn_expectation_integrable_bound())
+    sthm(@expectation.thm("NN_EXPECTATION_INTEGRABLE_BOUND"))
   })
   log.attempt("NN_EXPECTATION_GE_SIMPLE", () => {
-    sthm(@expectation.nn_expectation_ge_simple())
+    sthm(@expectation.thm("NN_EXPECTATION_GE_SIMPLE"))
   })
   log.attempt("NN_EXPECTATION_MONO", () => {
-    sthm(@expectation.nn_expectation_mono())
+    sthm(@expectation.thm("NN_EXPECTATION_MONO"))
   })
   log.attempt("NN_EXPECTATION_ADD", () => {
-    sthm(@expectation.nn_expectation_add())
+    sthm(@expectation.thm("NN_EXPECTATION_ADD"))
   })
-  log.attempt("INTEGRABLE_ABS", () => sthm(@expectation.integrable_abs()))
-  log.attempt("INTEGRABLE_NEG", () => sthm(@expectation.integrable_neg()))
+  log.attempt("INTEGRABLE_ABS", () => sthm(@expectation.thm("INTEGRABLE_ABS")))
+  log.attempt("INTEGRABLE_NEG", () => sthm(@expectation.thm("INTEGRABLE_NEG")))
   log.attempt("INTEGRABLE_POS_PART", () => {
-    sthm(@expectation.integrable_pos_part())
+    sthm(@expectation.thm("INTEGRABLE_POS_PART"))
   })
   log.attempt("INTEGRABLE_NEG_PART", () => {
-    sthm(@expectation.integrable_neg_part())
+    sthm(@expectation.thm("INTEGRABLE_NEG_PART"))
   })
-  log.attempt("INTEGRABLE_CMUL", () => sthm(@expectation.integrable_cmul()))
-  log.attempt("INTEGRABLE_ADD", () => sthm(@expectation.integrable_add()))
-  log.attempt("NN_EXPECTATION_LE", () => sthm(@expectation.nn_expectation_le()))
+  log.attempt("INTEGRABLE_CMUL", () => sthm(@expectation.thm("INTEGRABLE_CMUL")))
+  log.attempt("INTEGRABLE_ADD", () => sthm(@expectation.thm("INTEGRABLE_ADD")))
+  log.attempt("NN_EXPECTATION_LE", () => sthm(@expectation.thm("NN_EXPECTATION_LE")))
   log.attempt("NN_EXPECTATION_CMUL", () => {
-    sthm(@expectation.nn_expectation_cmul())
+    sthm(@expectation.thm("NN_EXPECTATION_CMUL"))
   })
-  log.attempt("EXPECTATION_CMUL", () => sthm(@expectation.expectation_cmul()))
+  log.attempt("EXPECTATION_CMUL", () => sthm(@expectation.thm("EXPECTATION_CMUL")))
   log.attempt("EXPECTATION_NEG_INTEGRABLE", () => {
-    sthm(@expectation.expectation_neg_integrable())
+    sthm(@expectation.thm("EXPECTATION_NEG_INTEGRABLE"))
   })
-  log.attempt("EXPECTATION_ADD", () => sthm(@expectation.expectation_add()))
-  log.attempt("EXPECTATION_POS", () => sthm(@expectation.expectation_pos()))
-  log.attempt("EXPECTATION_MONO", () => sthm(@expectation.expectation_mono()))
-  log.attempt("EXPECTATION_SUB", () => sthm(@expectation.expectation_sub()))
+  log.attempt("EXPECTATION_ADD", () => sthm(@expectation.thm("EXPECTATION_ADD")))
+  log.attempt("EXPECTATION_POS", () => sthm(@expectation.thm("EXPECTATION_POS")))
+  log.attempt("EXPECTATION_MONO", () => sthm(@expectation.thm("EXPECTATION_MONO")))
+  log.attempt("EXPECTATION_SUB", () => sthm(@expectation.thm("EXPECTATION_SUB")))
   log.attempt("EXPECTATION_ABS_BOUND", () => {
-    sthm(@expectation.expectation_abs_bound())
+    sthm(@expectation.thm("EXPECTATION_ABS_BOUND"))
   })
-  log.attempt("INTEGRABLE_SUB", () => sthm(@expectation.integrable_sub()))
-  log.attempt("INTEGRABLE_CONST", () => sthm(@expectation.integrable_const()))
+  log.attempt("INTEGRABLE_SUB", () => sthm(@expectation.thm("INTEGRABLE_SUB")))
+  log.attempt("INTEGRABLE_CONST", () => sthm(@expectation.thm("INTEGRABLE_CONST")))
   log.attempt("RV_LEVEL_GT_IN_EVENTS", () => {
-    sthm(@expectation.rv_level_gt_in_events())
+    sthm(@expectation.thm("RV_LEVEL_GT_IN_EVENTS"))
   })
   log.attempt("RV_LEVEL_GE_IN_EVENTS", () => {
-    sthm(@expectation.rv_level_ge_in_events())
+    sthm(@expectation.thm("RV_LEVEL_GE_IN_EVENTS"))
   })
   log.attempt("INTEGRABLE_INDICATOR", () => {
-    sthm(@expectation.integrable_indicator())
+    sthm(@expectation.thm("INTEGRABLE_INDICATOR"))
   })
   log.attempt("EXPECTATION_INDICATOR", () => {
-    sthm(@expectation.expectation_indicator())
+    sthm(@expectation.thm("EXPECTATION_INDICATOR"))
   })
-  log.attempt("VARIANCE_CONST", () => sthm(@expectation.variance_const()))
+  log.attempt("VARIANCE_CONST", () => sthm(@expectation.thm("VARIANCE_CONST")))
   log.attempt("SIMPLE_VARIANCE_CONST", () => {
-    sthm(@expectation.simple_variance_const())
+    sthm(@expectation.thm("SIMPLE_VARIANCE_CONST"))
   })
-  log.attempt("VARIANCE_NONNEG", () => sthm(@expectation.variance_nonneg()))
-  log.attempt("VARIANCE_ALT", () => sthm(@expectation.variance_alt()))
-  log.attempt("VARIANCE_CMUL", () => sthm(@expectation.variance_cmul()))
-  log.attempt("VARIANCE_SHIFT", () => sthm(@expectation.variance_shift()))
-  log.attempt("MARKOV_INEQUALITY", () => sthm(@expectation.markov_inequality()))
+  log.attempt("VARIANCE_NONNEG", () => sthm(@expectation.thm("VARIANCE_NONNEG")))
+  log.attempt("VARIANCE_ALT", () => sthm(@expectation.thm("VARIANCE_ALT")))
+  log.attempt("VARIANCE_CMUL", () => sthm(@expectation.thm("VARIANCE_CMUL")))
+  log.attempt("VARIANCE_SHIFT", () => sthm(@expectation.thm("VARIANCE_SHIFT")))
+  log.attempt("MARKOV_INEQUALITY", () => sthm(@expectation.thm("MARKOV_INEQUALITY")))
   log.attempt("CHEBYSHEV_INEQUALITY", () => {
-    sthm(@expectation.chebyshev_inequality())
+    sthm(@expectation.thm("CHEBYSHEV_INEQUALITY"))
   })
-  log.attempt("SIMPLE_RV_SUM", () => sthm(@expectation.simple_rv_sum()))
-  log.attempt("INTEGRABLE_SUM", () => sthm(@expectation.integrable_sum()))
-  log.attempt("EXPECTATION_SUM", () => sthm(@expectation.expectation_sum()))
-  log.attempt("AM_GM_ABS", () => sthm(@expectation.am_gm_abs()))
+  log.attempt("SIMPLE_RV_SUM", () => sthm(@expectation.thm("SIMPLE_RV_SUM")))
+  log.attempt("INTEGRABLE_SUM", () => sthm(@expectation.thm("INTEGRABLE_SUM")))
+  log.attempt("EXPECTATION_SUM", () => sthm(@expectation.thm("EXPECTATION_SUM")))
+  log.attempt("AM_GM_ABS", () => sthm(@expectation.thm("AM_GM_ABS")))
   log.attempt("INTEGRABLE_DOMINATED", () => {
-    sthm(@expectation.integrable_dominated())
+    sthm(@expectation.thm("INTEGRABLE_DOMINATED"))
   })
   log.attempt("INTEGRABLE_MUL_SQUARE", () => {
-    sthm(@expectation.integrable_mul_square())
+    sthm(@expectation.thm("INTEGRABLE_MUL_SQUARE"))
   })
-  log.attempt("COVARIANCE_ALT", () => sthm(@expectation.covariance_alt()))
+  log.attempt("COVARIANCE_ALT", () => sthm(@expectation.thm("COVARIANCE_ALT")))
   log.attempt("COVARIANCE_ADD_LEFT", () => {
-    sthm(@expectation.covariance_add_left())
+    sthm(@expectation.thm("COVARIANCE_ADD_LEFT"))
   })
   log.attempt("INTEGRABLE_SUM_SQUARE", () => {
-    sthm(@expectation.integrable_sum_square())
+    sthm(@expectation.thm("INTEGRABLE_SUM_SQUARE"))
   })
   log.attempt("COVARIANCE_SUM_LEFT", () => {
-    sthm(@expectation.covariance_sum_left())
+    sthm(@expectation.thm("COVARIANCE_SUM_LEFT"))
   })
-  log.attempt("VARIANCE_ADD", () => sthm(@expectation.variance_add()))
-  log.attempt("COVARIANCE_CMUL", () => sthm(@expectation.covariance_cmul()))
+  log.attempt("VARIANCE_ADD", () => sthm(@expectation.thm("VARIANCE_ADD")))
+  log.attempt("COVARIANCE_CMUL", () => sthm(@expectation.thm("COVARIANCE_CMUL")))
   log.attempt("VARIANCE_SUM_UNCORRELATED", () => {
-    sthm(@expectation.variance_sum_uncorrelated())
+    sthm(@expectation.thm("VARIANCE_SUM_UNCORRELATED"))
   })
   log.attempt("WEAK_LAW_OF_LARGE_NUMBERS", () => {
-    sthm(@expectation.weak_law_of_large_numbers())
+    sthm(@expectation.thm("WEAK_LAW_OF_LARGE_NUMBERS"))
   })
   log.attempt("EXPECTATION_ABS_LE", () => {
-    sthm(@expectation.expectation_abs_le())
+    sthm(@expectation.thm("EXPECTATION_ABS_LE"))
   })
   log.attempt("REAL_CONVEX_ON_SUBGRADIENT", () => {
-    sthm(@expectation.real_convex_on_subgradient())
+    sthm(@expectation.thm("REAL_CONVEX_ON_SUBGRADIENT"))
   })
-  log.attempt("JENSEN", () => sthm(@expectation.jensen()))
+  log.attempt("JENSEN", () => sthm(@expectation.thm("JENSEN")))
   log.attempt("BCL1_CONVERGENCE_RV", () => {
-    sthm(@expectation.bcl1_convergence_rv())
+    sthm(@expectation.thm("BCL1_CONVERGENCE_RV"))
   })
-  log.attempt("SLLN_SUBSEQ", () => sthm(@expectation.slln_subseq()))
+  log.attempt("SLLN_SUBSEQ", () => sthm(@expectation.thm("SLLN_SUBSEQ")))
   log.attempt("CHEBYSHEV_CONVERGENCE", () => {
-    sthm(@expectation.chebyshev_convergence())
+    sthm(@expectation.thm("CHEBYSHEV_CONVERGENCE"))
   })
-  log.attempt("WLLN_CONVERGENCE", () => sthm(@expectation.wlln_convergence()))
+  log.attempt("WLLN_CONVERGENCE", () => sthm(@expectation.thm("WLLN_CONVERGENCE")))
   log.attempt("STRONG_LAW_OF_LARGE_NUMBERS", () => {
-    sthm(@expectation.strong_law_of_large_numbers())
+    sthm(@expectation.thm("STRONG_LAW_OF_LARGE_NUMBERS"))
   })
   log.attempt("PROB_STRICT_INEQ_LIMIT", () => {
-    sthm(@expectation.prob_strict_ineq_limit())
+    sthm(@expectation.thm("PROB_STRICT_INEQ_LIMIT"))
   })
   log.attempt("RANDOM_VARIABLE_POW", () => {
-    sthm(@expectation.random_variable_pow())
+    sthm(@expectation.thm("RANDOM_VARIABLE_POW"))
   })
   log.attempt("RANDOM_VARIABLE_SUM", () => {
-    sthm(@expectation.random_variable_sum())
+    sthm(@expectation.thm("RANDOM_VARIABLE_SUM"))
   })
   log.attempt("RANDOM_VARIABLE_POINTWISE_LIMIT", () => {
-    sthm(@expectation.random_variable_pointwise_limit())
+    sthm(@expectation.thm("RANDOM_VARIABLE_POINTWISE_LIMIT"))
   })
   log.attempt("RANDOM_VARIABLE_COS", () => {
-    sthm(@expectation.random_variable_cos())
+    sthm(@expectation.thm("RANDOM_VARIABLE_COS"))
   })
   log.attempt("RANDOM_VARIABLE_SIN", () => {
-    sthm(@expectation.random_variable_sin())
+    sthm(@expectation.thm("RANDOM_VARIABLE_SIN"))
   })
   log.attempt("INTEGRABLE_COS_CMUL", () => {
-    sthm(@expectation.integrable_cos_cmul())
+    sthm(@expectation.thm("INTEGRABLE_COS_CMUL"))
   })
   log.attempt("INTEGRABLE_SIN_CMUL", () => {
-    sthm(@expectation.integrable_sin_cmul())
+    sthm(@expectation.thm("INTEGRABLE_SIN_CMUL"))
   })
-  log.attempt("CHAR_FN_RE_BOUND", () => sthm(@expectation.char_fn_re_bound()))
-  log.attempt("CHAR_FN_IM_BOUND", () => sthm(@expectation.char_fn_im_bound()))
-  log.attempt("CHAR_FN_RE_ZERO", () => sthm(@expectation.char_fn_re_zero()))
-  log.attempt("LE_2_EXP", () => sthm(@expectation.le_2_exp()))
-  log.attempt("MONO_SEQ_LE", () => sthm(@expectation.mono_seq_le()))
+  log.attempt("CHAR_FN_RE_BOUND", () => sthm(@expectation.thm("CHAR_FN_RE_BOUND")))
+  log.attempt("CHAR_FN_IM_BOUND", () => sthm(@expectation.thm("CHAR_FN_IM_BOUND")))
+  log.attempt("CHAR_FN_RE_ZERO", () => sthm(@expectation.thm("CHAR_FN_RE_ZERO")))
+  log.attempt("LE_2_EXP", () => sthm(@expectation.thm("LE_2_EXP")))
+  log.attempt("MONO_SEQ_LE", () => sthm(@expectation.thm("MONO_SEQ_LE")))
   log.attempt("MCT_NN_EXPECTATION_RV", () => {
-    sthm(@expectation.mct_nn_expectation_rv())
+    sthm(@expectation.thm("MCT_NN_EXPECTATION_RV"))
   })
   log.attempt("MCT_NN_EXPECTATION", () => {
-    sthm(@expectation.mct_nn_expectation())
+    sthm(@expectation.thm("MCT_NN_EXPECTATION"))
   })
   log.attempt("MCT_NN_EXPECTATION_INTEGRABLE", () => {
-    sthm(@expectation.mct_nn_expectation_integrable())
+    sthm(@expectation.thm("MCT_NN_EXPECTATION_INTEGRABLE"))
   })
-  log.attempt("real_liminf", () => sthm(@expectation.real_liminf()))
+  log.attempt("real_liminf", () => sthm(@expectation.thm("real_liminf")))
   log.attempt("REAL_LIMINF_LBOUND", () => {
-    sthm(@expectation.real_liminf_lbound())
+    sthm(@expectation.thm("REAL_LIMINF_LBOUND"))
   })
   log.attempt("REAL_LIMINF_UBOUND", () => {
-    sthm(@expectation.real_liminf_ubound())
+    sthm(@expectation.thm("REAL_LIMINF_UBOUND"))
   })
-  log.attempt("REAL_LIMINF_MONO", () => sthm(@expectation.real_liminf_mono()))
+  log.attempt("REAL_LIMINF_MONO", () => sthm(@expectation.thm("REAL_LIMINF_MONO")))
   log.attempt("REALLIM_IMP_REAL_LIMINF", () => {
-    sthm(@expectation.reallim_imp_real_liminf())
+    sthm(@expectation.thm("REALLIM_IMP_REAL_LIMINF"))
   })
-  log.attempt("iter_min", () => sthm(@expectation.iter_min()))
-  log.attempt("ITER_MIN_MONO", () => sthm(@expectation.iter_min_mono()))
-  log.attempt("ITER_MIN_LE", () => sthm(@expectation.iter_min_le()))
-  log.attempt("ITER_MIN_POS", () => sthm(@expectation.iter_min_pos()))
+  log.attempt("iter_min", () => sthm(@expectation.thm("iter_min")))
+  log.attempt("ITER_MIN_MONO", () => sthm(@expectation.thm("ITER_MIN_MONO")))
+  log.attempt("ITER_MIN_LE", () => sthm(@expectation.thm("ITER_MIN_LE")))
+  log.attempt("ITER_MIN_POS", () => sthm(@expectation.thm("ITER_MIN_POS")))
   log.attempt("RANDOM_VARIABLE_ITER_MIN", () => {
-    sthm(@expectation.random_variable_iter_min())
+    sthm(@expectation.thm("RANDOM_VARIABLE_ITER_MIN"))
   })
   log.attempt("RANDOM_VARIABLE_INF_SEQ", () => {
-    sthm(@expectation.random_variable_inf_seq())
+    sthm(@expectation.thm("RANDOM_VARIABLE_INF_SEQ"))
   })
-  log.attempt("MONOTONE_EXTENDS", () => sthm(@expectation.monotone_extends()))
+  log.attempt("MONOTONE_EXTENDS", () => sthm(@expectation.thm("MONOTONE_EXTENDS")))
   log.attempt("INCREASING_BOUNDED_CONVERGES_TO_SUP", () => {
-    sthm(@expectation.increasing_bounded_converges_to_sup())
+    sthm(@expectation.thm("INCREASING_BOUNDED_CONVERGES_TO_SUP"))
   })
   log.attempt("FATOU_NN_EXPECTATION", () => {
-    sthm(@expectation.fatou_nn_expectation())
+    sthm(@expectation.thm("FATOU_NN_EXPECTATION"))
   })
-  log.attempt("real_limsup", () => sthm(@expectation.real_limsup()))
+  log.attempt("real_limsup", () => sthm(@expectation.thm("real_limsup")))
   log.attempt("REAL_LIMINF_EVENTUALLY_LBOUND", () => {
-    sthm(@expectation.real_liminf_eventually_lbound())
+    sthm(@expectation.thm("REAL_LIMINF_EVENTUALLY_LBOUND"))
   })
   log.attempt("BOUNDED_LIMINF_SANDWICH", () => {
-    sthm(@expectation.bounded_liminf_sandwich())
+    sthm(@expectation.thm("BOUNDED_LIMINF_SANDWICH"))
   })
   log.attempt("NN_EXPECTATION_CONST", () => {
-    sthm(@expectation.nn_expectation_const())
+    sthm(@expectation.thm("NN_EXPECTATION_CONST"))
   })
   log.attempt("NN_EXPECTATION_CONST_MINUS", () => {
-    sthm(@expectation.nn_expectation_const_minus())
+    sthm(@expectation.thm("NN_EXPECTATION_CONST_MINUS"))
   })
   log.attempt("BOUNDED_CONVERGENCE_NN", () => {
-    sthm(@expectation.bounded_convergence_nn())
+    sthm(@expectation.thm("BOUNDED_CONVERGENCE_NN"))
   })
-  log.attempt("FATOU_INTEGRABLE", () => sthm(@expectation.fatou_integrable()))
+  log.attempt("FATOU_INTEGRABLE", () => sthm(@expectation.thm("FATOU_INTEGRABLE")))
   log.attempt("REAL_LIMINF_MIN_CONST_LE", () => {
-    sthm(@expectation.real_liminf_min_const_le())
+    sthm(@expectation.thm("REAL_LIMINF_MIN_CONST_LE"))
   })
-  log.attempt("FATOU_LEMMA_GEN", () => sthm(@expectation.fatou_lemma_gen()))
-  log.attempt("FATOU_LEMMA", () => sthm(@expectation.fatou_lemma()))
-  log.attempt("tail_sigma", () => sthm(@expectation.tail_sigma()))
-  log.attempt("fin_inters", () => sthm(@expectation.fin_inters()))
+  log.attempt("FATOU_LEMMA_GEN", () => sthm(@expectation.thm("FATOU_LEMMA_GEN")))
+  log.attempt("FATOU_LEMMA", () => sthm(@expectation.thm("FATOU_LEMMA")))
+  log.attempt("tail_sigma", () => sthm(@expectation.thm("tail_sigma")))
+  log.attempt("fin_inters", () => sthm(@expectation.thm("fin_inters")))
   log.attempt("INTERS_IMAGE_IN_EVENTS", () => {
-    sthm(@expectation.inters_image_in_events())
+    sthm(@expectation.thm("INTERS_IMAGE_IN_EVENTS"))
   })
   log.attempt("FIN_INTERS_PI_SYSTEM", () => {
-    sthm(@expectation.fin_inters_pi_system())
+    sthm(@expectation.thm("FIN_INTERS_PI_SYSTEM"))
   })
   log.attempt("SIGMA_GENERATED_SUBSET_EVENTS", () => {
-    sthm(@expectation.sigma_generated_subset_events())
+    sthm(@expectation.thm("SIGMA_GENERATED_SUBSET_EVENTS"))
   })
   log.attempt("INDEP_LAMBDA_SYSTEM", () => {
-    sthm(@expectation.indep_lambda_system())
+    sthm(@expectation.thm("INDEP_LAMBDA_SYSTEM"))
   })
   log.attempt("INDEP_EXTENDS_TO_SIGMA", () => {
-    sthm(@expectation.indep_extends_to_sigma())
+    sthm(@expectation.thm("INDEP_EXTENDS_TO_SIGMA"))
   })
   log.attempt("MEASURE_AGREE_LAMBDA_SYSTEM", () => {
-    sthm(@expectation.measure_agree_lambda_system())
+    sthm(@expectation.thm("MEASURE_AGREE_LAMBDA_SYSTEM"))
   })
   log.attempt("MEASURE_UNIQUE_ON_PI_SYSTEM", () => {
-    sthm(@expectation.measure_unique_on_pi_system())
+    sthm(@expectation.thm("MEASURE_UNIQUE_ON_PI_SYSTEM"))
   })
   log.attempt("SIGMA_GENERATED_MONO", () => {
-    sthm(@expectation.sigma_generated_mono())
+    sthm(@expectation.thm("SIGMA_GENERATED_MONO"))
   })
-  log.attempt("real_halflines", () => sthm(@expectation.real_halflines()))
+  log.attempt("real_halflines", () => sthm(@expectation.thm("real_halflines")))
   log.attempt("HALFLINES_SUBSET_UNIV", () => {
-    sthm(@expectation.halflines_subset_univ())
+    sthm(@expectation.thm("HALFLINES_SUBSET_UNIV"))
   })
   log.attempt("SIGMA_ALGEBRA_SIGMA_GENERATED_HALFLINES", () => {
-    sthm(@expectation.sigma_algebra_sigma_generated_halflines())
+    sthm(@expectation.thm("SIGMA_ALGEBRA_SIGMA_GENERATED_HALFLINES"))
   })
   log.attempt("UNIONS_SIGMA_GENERATED_HALFLINES", () => {
-    sthm(@expectation.unions_sigma_generated_halflines())
+    sthm(@expectation.thm("UNIONS_SIGMA_GENERATED_HALFLINES"))
   })
   log.attempt("REAL_HALFLINE_LE_IN_SIGMA", () => {
-    sthm(@expectation.real_halfline_le_in_sigma())
+    sthm(@expectation.thm("REAL_HALFLINE_LE_IN_SIGMA"))
   })
   log.attempt("REAL_HALFLINE_LT_IN_SIGMA", () => {
-    sthm(@expectation.real_halfline_lt_in_sigma())
+    sthm(@expectation.thm("REAL_HALFLINE_LT_IN_SIGMA"))
   })
   log.attempt("REAL_INTERVAL_IN_SIGMA", () => {
-    sthm(@expectation.real_interval_in_sigma())
+    sthm(@expectation.thm("REAL_INTERVAL_IN_SIGMA"))
   })
   log.attempt("REAL_OPEN_IN_SIGMA", () => {
-    sthm(@expectation.real_open_in_sigma())
+    sthm(@expectation.thm("REAL_OPEN_IN_SIGMA"))
   })
   log.attempt("BOREL_IN_EUCLIDEANREAL_EQ_SIGMA_GENERATED", () => {
-    sthm(@expectation.borel_in_euclideanreal_eq_sigma_generated())
+    sthm(@expectation.thm("BOREL_IN_EUCLIDEANREAL_EQ_SIGMA_GENERATED"))
   })
   log.attempt("INDEP_FIN_INTER_SIGMA_FUTURE", () => {
-    sthm(@expectation.indep_fin_inter_sigma_future())
+    sthm(@expectation.thm("INDEP_FIN_INTER_SIGMA_FUTURE"))
   })
   log.attempt("KOLMOGOROV_ZERO_ONE", () => {
-    sthm(@expectation.kolmogorov_zero_one())
+    sthm(@expectation.thm("KOLMOGOROV_ZERO_ONE"))
   })
   log.attempt("TAIL_INTERS_INCREASING", () => {
-    sthm(@expectation.tail_inters_increasing())
+    sthm(@expectation.thm("TAIL_INTERS_INCREASING"))
   })
   log.attempt("TAIL_INTERS_IN_EVENTS", () => {
-    sthm(@expectation.tail_inters_in_events())
+    sthm(@expectation.thm("TAIL_INTERS_IN_EVENTS"))
   })
   log.attempt("FATOU_EVENTS_LIMINF", () => {
-    sthm(@expectation.fatou_events_liminf())
+    sthm(@expectation.thm("FATOU_EVENTS_LIMINF"))
   })
   log.attempt("FATOU_EVENTS_LIMSUP", () => {
-    sthm(@expectation.fatou_events_limsup())
+    sthm(@expectation.thm("FATOU_EVENTS_LIMSUP"))
   })
   log.attempt("REAL_LIMINF_LE_LIMSUP", () => {
-    sthm(@expectation.real_liminf_le_limsup())
+    sthm(@expectation.thm("REAL_LIMINF_LE_LIMSUP"))
   })
   log.attempt("REAL_LIMSUP_EVENTUALLY_UBOUND", () => {
-    sthm(@expectation.real_limsup_eventually_ubound())
+    sthm(@expectation.thm("REAL_LIMSUP_EVENTUALLY_UBOUND"))
   })
   log.attempt("REAL_LIMINF_LIMSUP_CONVERGES", () => {
-    sthm(@expectation.real_liminf_limsup_converges())
+    sthm(@expectation.thm("REAL_LIMINF_LIMSUP_CONVERGES"))
   })
   log.attempt("REAL_LIMSUP_LBOUND", () => {
-    sthm(@expectation.real_limsup_lbound())
+    sthm(@expectation.thm("REAL_LIMSUP_LBOUND"))
   })
   log.attempt("REAL_LIMSUP_UBOUND", () => {
-    sthm(@expectation.real_limsup_ubound())
+    sthm(@expectation.thm("REAL_LIMSUP_UBOUND"))
   })
-  log.attempt("REAL_LIMSUP_MONO", () => sthm(@expectation.real_limsup_mono()))
-  log.attempt("REAL_LT_SUB_SWAP", () => sthm(@expectation.real_lt_sub_swap()))
+  log.attempt("REAL_LIMSUP_MONO", () => sthm(@expectation.thm("REAL_LIMSUP_MONO")))
+  log.attempt("REAL_LT_SUB_SWAP", () => sthm(@expectation.thm("REAL_LT_SUB_SWAP")))
   log.attempt("REAL_LIMINF_CONST_MINUS", () => {
-    sthm(@expectation.real_liminf_const_minus())
+    sthm(@expectation.thm("REAL_LIMINF_CONST_MINUS"))
   })
   log.attempt("REVERSE_FATOU_LEMMA", () => {
-    sthm(@expectation.reverse_fatou_lemma())
+    sthm(@expectation.thm("REVERSE_FATOU_LEMMA"))
   })
   log.attempt("RANDOM_VARIABLE_REAL_LIMINF", () => {
-    sthm(@expectation.random_variable_real_liminf())
+    sthm(@expectation.thm("RANDOM_VARIABLE_REAL_LIMINF"))
   })
   log.attempt("RANDOM_VARIABLE_REAL_LIMSUP", () => {
-    sthm(@expectation.random_variable_real_limsup())
+    sthm(@expectation.thm("RANDOM_VARIABLE_REAL_LIMSUP"))
   })
   log.attempt("REAL_LIMSUP_SUB_CONST", () => {
-    sthm(@expectation.real_limsup_sub_const())
+    sthm(@expectation.thm("REAL_LIMSUP_SUB_CONST"))
   })
   log.attempt("REAL_LIMINF_SUB_CONST", () => {
-    sthm(@expectation.real_liminf_sub_const())
+    sthm(@expectation.thm("REAL_LIMINF_SUB_CONST"))
   })
   log.attempt("EXPECTATION_NONNEG_EQ_NN", () => {
-    sthm(@expectation.expectation_nonneg_eq_nn())
+    sthm(@expectation.thm("EXPECTATION_NONNEG_EQ_NN"))
   })
   log.attempt("REVERSE_FATOU_EXPECTATION", () => {
-    sthm(@expectation.reverse_fatou_expectation())
+    sthm(@expectation.thm("REVERSE_FATOU_EXPECTATION"))
   })
   log.attempt("RANDOM_VARIABLE_REAL_LIMSUP_DOMINATED", () => {
-    sthm(@expectation.random_variable_real_limsup_dominated())
+    sthm(@expectation.thm("RANDOM_VARIABLE_REAL_LIMSUP_DOMINATED"))
   })
   log.attempt("INTEGRABLE_IMP_RANDOM_VARIABLE", () => {
-    sthm(@expectation.integrable_imp_random_variable())
+    sthm(@expectation.thm("INTEGRABLE_IMP_RANDOM_VARIABLE"))
   })
   log.attempt("REVERSE_FATOU_DOMINATED", () => {
-    sthm(@expectation.reverse_fatou_dominated())
+    sthm(@expectation.thm("REVERSE_FATOU_DOMINATED"))
   })
-  log.attempt("FATOU_EXPECTATION", () => sthm(@expectation.fatou_expectation()))
+  log.attempt("FATOU_EXPECTATION", () => sthm(@expectation.thm("FATOU_EXPECTATION")))
   log.attempt("PROB_CONVERGENCE_EVENTS", () => {
-    sthm(@expectation.prob_convergence_events())
+    sthm(@expectation.thm("PROB_CONVERGENCE_EVENTS"))
   })
   log.attempt("LIMSUP_BAD_SUBSET_COMPL_CONV", () => {
-    sthm(@expectation.limsup_bad_subset_compl_conv())
+    sthm(@expectation.thm("LIMSUP_BAD_SUBSET_COMPL_CONV"))
   })
   log.attempt("ALMOST_SURE_IMP_IN_PROB", () => {
-    sthm(@expectation.almost_sure_imp_in_prob())
+    sthm(@expectation.thm("ALMOST_SURE_IMP_IN_PROB"))
   })
-  log.attempt("L2_IMP_IN_PROB", () => sthm(@expectation.l2_imp_in_prob()))
+  log.attempt("L2_IMP_IN_PROB", () => sthm(@expectation.thm("L2_IMP_IN_PROB")))
   log.attempt("CONVERGES_L2_IMP_IN_PROB", () => {
-    sthm(@expectation.converges_l2_imp_in_prob())
+    sthm(@expectation.thm("CONVERGES_L2_IMP_IN_PROB"))
   })
   log.attempt("CONVERGES_IN_PROB_ADD", () => {
-    sthm(@expectation.converges_in_prob_add())
+    sthm(@expectation.thm("CONVERGES_IN_PROB_ADD"))
   })
   log.attempt("CONVERGES_IN_PROB_NEG", () => {
-    sthm(@expectation.converges_in_prob_neg())
+    sthm(@expectation.thm("CONVERGES_IN_PROB_NEG"))
   })
   log.attempt("CONVERGES_IN_PROB_SUB", () => {
-    sthm(@expectation.converges_in_prob_sub())
+    sthm(@expectation.thm("CONVERGES_IN_PROB_SUB"))
   })
   log.attempt("CONVERGES_IN_PROB_CMUL", () => {
-    sthm(@expectation.converges_in_prob_cmul())
+    sthm(@expectation.thm("CONVERGES_IN_PROB_CMUL"))
   })
   log.attempt("CONVERGES_IN_PROB_CONST", () => {
-    sthm(@expectation.converges_in_prob_const_v1())
+    sthm(@expectation.thm("CONVERGES_IN_PROB_CONST"))
   })
   log.attempt("CONVERGES_IN_PROB_UNIQUE", () => {
-    sthm(@expectation.converges_in_prob_unique())
+    sthm(@expectation.thm("CONVERGES_IN_PROB_UNIQUE"))
   })
   log.attempt("CONVERGES_IN_PROB_ABS", () => {
-    sthm(@expectation.converges_in_prob_abs())
+    sthm(@expectation.thm("CONVERGES_IN_PROB_ABS"))
   })
   log.attempt("CONVERGES_IN_PROB_MAX", () => {
-    sthm(@expectation.converges_in_prob_max())
+    sthm(@expectation.thm("CONVERGES_IN_PROB_MAX"))
   })
   log.attempt("CONVERGES_IN_PROB_MIN", () => {
-    sthm(@expectation.converges_in_prob_min())
+    sthm(@expectation.thm("CONVERGES_IN_PROB_MIN"))
   })
   log.attempt("PROB_ABS_GE_TENDS_TO_ZERO", () => {
-    sthm(@expectation.prob_abs_ge_tends_to_zero())
+    sthm(@expectation.thm("PROB_ABS_GE_TENDS_TO_ZERO"))
   })
-  log.attempt("ABS_MUL_LT_SQRT", () => sthm(@expectation.abs_mul_lt_sqrt()))
-  log.attempt("ABS_MUL_GE_SPLIT", () => sthm(@expectation.abs_mul_ge_split()))
+  log.attempt("ABS_MUL_LT_SQRT", () => sthm(@expectation.thm("ABS_MUL_LT_SQRT")))
+  log.attempt("ABS_MUL_GE_SPLIT", () => sthm(@expectation.thm("ABS_MUL_GE_SPLIT")))
   log.attempt("CONVERGES_IN_PROB_NULL_MUL", () => {
-    sthm(@expectation.converges_in_prob_null_mul())
+    sthm(@expectation.thm("CONVERGES_IN_PROB_NULL_MUL"))
   })
   log.attempt("ABS_MUL_GE_SPLIT_BOUND", () => {
-    sthm(@expectation.abs_mul_ge_split_bound())
+    sthm(@expectation.thm("ABS_MUL_GE_SPLIT_BOUND"))
   })
   log.attempt("CONVERGES_IN_PROB_BOUNDED_MUL", () => {
-    sthm(@expectation.converges_in_prob_bounded_mul())
+    sthm(@expectation.thm("CONVERGES_IN_PROB_BOUNDED_MUL"))
   })
   log.attempt("CONVERGES_IN_PROB_DIFF_ZERO", () => {
-    sthm(@expectation.converges_in_prob_diff_zero())
+    sthm(@expectation.thm("CONVERGES_IN_PROB_DIFF_ZERO"))
   })
   log.attempt("CONVERGES_IN_PROB_NULL_ADD", () => {
-    sthm(@expectation.converges_in_prob_null_add())
+    sthm(@expectation.thm("CONVERGES_IN_PROB_NULL_ADD"))
   })
   log.attempt("CONVERGES_IN_PROB_MUL", () => {
-    sthm(@expectation.converges_in_prob_mul())
+    sthm(@expectation.thm("CONVERGES_IN_PROB_MUL"))
   })
   log.attempt("CONVERGES_IN_PROB_CONTINUOUS_COMPOSE", () => {
-    sthm(@expectation.converges_in_prob_continuous_compose())
+    sthm(@expectation.thm("CONVERGES_IN_PROB_CONTINUOUS_COMPOSE"))
   })
   log.attempt("ADAPTIVE_SELECTOR_DEP", () => {
-    sthm(@expectation.adaptive_selector_dep())
+    sthm(@expectation.thm("ADAPTIVE_SELECTOR_DEP"))
   })
   log.attempt("OFF_LIMSUP_CONVERGES", () => {
-    sthm(@expectation.off_limsup_converges())
+    sthm(@expectation.thm("OFF_LIMSUP_CONVERGES"))
   })
   log.attempt("ABEL_SUMMATION_IDENTITY", () => {
-    sthm(@expectation.abel_summation_identity())
+    sthm(@expectation.thm("ABEL_SUMMATION_IDENTITY"))
   })
   log.attempt("REAL_ABS_TRIANGLE_SUB", () => {
-    sthm(@expectation.real_abs_triangle_sub())
+    sthm(@expectation.thm("REAL_ABS_TRIANGLE_SUB"))
   })
-  log.attempt("KRONECKER_LEMMA", () => sthm(@expectation.kronecker_lemma()))
-  log.attempt("REAL_MIN_REFL", () => sthm(@expectation.real_min_refl()))
-  log.attempt("REALLIM_MIN_CONST", () => sthm(@expectation.reallim_min_const()))
+  log.attempt("KRONECKER_LEMMA", () => sthm(@expectation.thm("KRONECKER_LEMMA")))
+  log.attempt("REAL_MIN_REFL", () => sthm(@expectation.thm("REAL_MIN_REFL")))
+  log.attempt("REALLIM_MIN_CONST", () => sthm(@expectation.thm("REALLIM_MIN_CONST")))
   log.attempt("SIMPLE_RV_UPPER_BOUND", () => {
-    sthm(@expectation.simple_rv_upper_bound())
+    sthm(@expectation.thm("SIMPLE_RV_UPPER_BOUND"))
   })
   log.attempt("NN_EXPECTATION_MIN_LIMIT", () => {
-    sthm(@expectation.nn_expectation_min_limit())
+    sthm(@expectation.thm("NN_EXPECTATION_MIN_LIMIT"))
   })
-  log.attempt("SCHEFFE_LEMMA", () => sthm(@expectation.scheffe_lemma()))
-  log.attempt("INTEGRABLE_MAX", () => sthm(@expectation.integrable_max()))
-  log.attempt("INTEGRABLE_MIN", () => sthm(@expectation.integrable_min()))
+  log.attempt("SCHEFFE_LEMMA", () => sthm(@expectation.thm("SCHEFFE_LEMMA")))
+  log.attempt("INTEGRABLE_MAX", () => sthm(@expectation.thm("INTEGRABLE_MAX")))
+  log.attempt("INTEGRABLE_MIN", () => sthm(@expectation.thm("INTEGRABLE_MIN")))
   log.attempt("PROB_POINTWISE_TAIL_VANISHES", () => {
-    sthm(@expectation.prob_pointwise_tail_vanishes())
+    sthm(@expectation.thm("PROB_POINTWISE_TAIL_VANISHES"))
   })
   log.attempt("BOUNDED_CONVERGENCE_EXPECTATION_GEN", () => {
-    sthm(@expectation.bounded_convergence_expectation_gen())
+    sthm(@expectation.thm("BOUNDED_CONVERGENCE_EXPECTATION_GEN"))
   })
   log.attempt("BOUNDED_CONVERGENCE_EXPECTATION", () => {
-    sthm(@expectation.bounded_convergence_expectation())
+    sthm(@expectation.thm("BOUNDED_CONVERGENCE_EXPECTATION"))
   })
   log.attempt("DOMINATED_CONVERGENCE_NULL", () => {
-    sthm(@expectation.dominated_convergence_null())
+    sthm(@expectation.thm("DOMINATED_CONVERGENCE_NULL"))
   })
   log.attempt("DOMINATED_CONVERGENCE", () => {
-    sthm(@expectation.dominated_convergence())
+    sthm(@expectation.thm("DOMINATED_CONVERGENCE"))
   })
   log.attempt("DOMINATED_CONVERGENCE_NN", () => {
-    sthm(@expectation.dominated_convergence_nn())
+    sthm(@expectation.thm("DOMINATED_CONVERGENCE_NN"))
   })
   log.attempt("CHEBYSHEV_SHIFTED_SUM", () => {
-    sthm(@expectation.chebyshev_shifted_sum())
+    sthm(@expectation.thm("CHEBYSHEV_SHIFTED_SUM"))
   })
-  log.attempt("SLLN_GAP_CONTROL", () => sthm(@expectation.slln_gap_control()))
+  log.attempt("SLLN_GAP_CONTROL", () => sthm(@expectation.thm("SLLN_GAP_CONTROL")))
   log.attempt("STRONG_LAW_FINITE_VARIANCE", () => {
-    sthm(@expectation.strong_law_finite_variance())
+    sthm(@expectation.thm("STRONG_LAW_FINITE_VARIANCE"))
   })
   log.attempt("CHEBYSHEV_SHIFTED_SUM_BOUNDED", () => {
-    sthm(@expectation.chebyshev_shifted_sum_bounded())
+    sthm(@expectation.thm("CHEBYSHEV_SHIFTED_SUM_BOUNDED"))
   })
   log.attempt("SLLN_SUBSEQ_BOUNDED", () => {
-    sthm(@expectation.slln_subseq_bounded())
+    sthm(@expectation.thm("SLLN_SUBSEQ_BOUNDED"))
   })
   log.attempt("SLLN_GAP_CONTROL_BOUNDED", () => {
-    sthm(@expectation.slln_gap_control_bounded())
+    sthm(@expectation.thm("SLLN_GAP_CONTROL_BOUNDED"))
   })
-  log.attempt("COVARIANCE_SHIFT", () => sthm(@expectation.covariance_shift()))
+  log.attempt("COVARIANCE_SHIFT", () => sthm(@expectation.thm("COVARIANCE_SHIFT")))
   log.attempt("SLLN_BOUNDED_VARIANCE", () => {
-    sthm(@expectation.slln_bounded_variance())
+    sthm(@expectation.thm("SLLN_BOUNDED_VARIANCE"))
   })
   log.attempt("DYADIC_PARTITION_SUM", () => {
-    sthm(@expectation.dyadic_partition_sum())
+    sthm(@expectation.thm("DYADIC_PARTITION_SUM"))
   })
   log.attempt("DYADIC_BLOCK_INV_BOUND", () => {
-    sthm(@expectation.dyadic_block_inv_bound())
+    sthm(@expectation.thm("DYADIC_BLOCK_INV_BOUND"))
   })
   log.attempt("REAL_SUMMABLE_BOUND_PARTIAL", () => {
-    sthm(@expectation.real_summable_bound_partial())
+    sthm(@expectation.thm("REAL_SUMMABLE_BOUND_PARTIAL"))
   })
   log.attempt("SUMMABLE_VARIANCE_DYADIC_BLOCK", () => {
-    sthm(@expectation.summable_variance_dyadic_block())
+    sthm(@expectation.thm("SUMMABLE_VARIANCE_DYADIC_BLOCK"))
   })
   log.attempt("SUMMABLE_VARIANCE_DYADIC", () => {
-    sthm(@expectation.summable_variance_dyadic())
+    sthm(@expectation.thm("SUMMABLE_VARIANCE_DYADIC"))
   })
   log.attempt("SLLN_SUBSEQ_DYADIC", () => {
-    sthm(@expectation.slln_subseq_dyadic())
+    sthm(@expectation.thm("SLLN_SUBSEQ_DYADIC"))
   })
   log.attempt("FIRST_CROSSING_EVENTS_MEASURABLE", () => {
-    sthm(@expectation.first_crossing_events_measurable())
+    sthm(@expectation.thm("FIRST_CROSSING_EVENTS_MEASURABLE"))
   })
   log.attempt("FIRST_CROSSING_EVENTS_DISJOINT", () => {
-    sthm(@expectation.first_crossing_events_disjoint())
+    sthm(@expectation.thm("FIRST_CROSSING_EVENTS_DISJOINT"))
   })
   log.attempt("FIRST_CROSSING_EVENTS_UNION", () => {
-    sthm(@expectation.first_crossing_events_union())
+    sthm(@expectation.thm("FIRST_CROSSING_EVENTS_UNION"))
   })
   log.attempt("INTEGRABLE_MUL_INDICATOR_FN", () => {
-    sthm(@expectation.integrable_mul_indicator_fn())
+    sthm(@expectation.thm("INTEGRABLE_MUL_INDICATOR_FN"))
   })
   log.attempt("INTEGRABLE_CMUL_ALT", () => {
-    sthm(@expectation.integrable_cmul_alt())
+    sthm(@expectation.thm("INTEGRABLE_CMUL_ALT"))
   })
   log.attempt("KOLMOGOROV_MAXIMAL_INEQ", () => {
-    sthm(@expectation.kolmogorov_maximal_ineq())
+    sthm(@expectation.thm("KOLMOGOROV_MAXIMAL_INEQ"))
   })
   log.attempt("KOLMOGOROV_MAXIMAL_INEQ_SHIFTED", () => {
-    sthm(@expectation.kolmogorov_maximal_ineq_shifted())
+    sthm(@expectation.thm("KOLMOGOROV_MAXIMAL_INEQ_SHIFTED"))
   })
-  log.attempt("SLLN_GAP_DYADIC", () => sthm(@expectation.slln_gap_dyadic()))
+  log.attempt("SLLN_GAP_DYADIC", () => sthm(@expectation.thm("SLLN_GAP_DYADIC")))
   log.attempt("SLLN_SUMMABLE_VARIANCE", () => {
-    sthm(@expectation.slln_summable_variance())
+    sthm(@expectation.thm("SLLN_SUMMABLE_VARIANCE"))
   })
-  log.attempt("REAL_CESARO_MEAN", () => sthm(@expectation.real_cesaro_mean()))
+  log.attempt("REAL_CESARO_MEAN", () => sthm(@expectation.thm("REAL_CESARO_MEAN")))
   log.attempt("SUM_INDICATOR_LE_REAL", () => {
-    sthm(@expectation.sum_indicator_le_real())
+    sthm(@expectation.thm("SUM_INDICATOR_LE_REAL"))
   })
   log.attempt("TAIL_PROB_SUM_LE_EXPECTATION", () => {
-    sthm(@expectation.tail_prob_sum_le_expectation())
+    sthm(@expectation.thm("TAIL_PROB_SUM_LE_EXPECTATION"))
   })
   log.attempt("TAIL_PROB_SUMMABLE", () => {
-    sthm(@expectation.tail_prob_summable())
+    sthm(@expectation.thm("TAIL_PROB_SUMMABLE"))
   })
   log.attempt("SUM_INDICATOR_EQ_NAT", () => {
-    sthm(@expectation.sum_indicator_eq_nat())
+    sthm(@expectation.thm("SUM_INDICATOR_EQ_NAT"))
   })
   log.attempt("TAIL_SUM_EQ_NN_EXPECTATION", () => {
-    sthm(@expectation.tail_sum_eq_nn_expectation())
+    sthm(@expectation.thm("TAIL_SUM_EQ_NN_EXPECTATION"))
   })
   log.attempt("EXPECTATION_EQ_TAIL_SUM", () => {
-    sthm(@expectation.expectation_eq_tail_sum())
+    sthm(@expectation.thm("EXPECTATION_EQ_TAIL_SUM"))
   })
   log.attempt("SUM_TELESCOPING_INV", () => {
-    sthm(@expectation.sum_telescoping_inv())
+    sthm(@expectation.thm("SUM_TELESCOPING_INV"))
   })
-  log.attempt("SUM_INV_SQ_LE_INV", () => sthm(@expectation.sum_inv_sq_le_inv()))
-  log.attempt("SUM_INV_SQ_BOUND", () => sthm(@expectation.sum_inv_sq_bound()))
-  log.attempt("MIN_POW2_SPLIT", () => sthm(@expectation.min_pow2_split()))
-  log.attempt("REAL_FLOOR_EXISTS", () => sthm(@expectation.real_floor_exists()))
-  log.attempt("MIN_EQ_LEFT", () => sthm(@expectation.min_eq_left()))
-  log.attempt("MINPOW_DIV_LE_ONE", () => sthm(@expectation.minpow_div_le_one()))
+  log.attempt("SUM_INV_SQ_LE_INV", () => sthm(@expectation.thm("SUM_INV_SQ_LE_INV")))
+  log.attempt("SUM_INV_SQ_BOUND", () => sthm(@expectation.thm("SUM_INV_SQ_BOUND")))
+  log.attempt("MIN_POW2_SPLIT", () => sthm(@expectation.thm("MIN_POW2_SPLIT")))
+  log.attempt("REAL_FLOOR_EXISTS", () => sthm(@expectation.thm("REAL_FLOOR_EXISTS")))
+  log.attempt("MIN_EQ_LEFT", () => sthm(@expectation.thm("MIN_EQ_LEFT")))
+  log.attempt("MINPOW_DIV_LE_ONE", () => sthm(@expectation.thm("MINPOW_DIV_LE_ONE")))
   log.attempt("TRUNCATED_VARIANCE_SUM_BOUND", () => {
-    sthm(@expectation.truncated_variance_sum_bound())
+    sthm(@expectation.thm("TRUNCATED_VARIANCE_SUM_BOUND"))
   })
   log.attempt("TRUNCATED_VARIANCE_SUMMABLE", () => {
-    sthm(@expectation.truncated_variance_summable())
+    sthm(@expectation.thm("TRUNCATED_VARIANCE_SUMMABLE"))
   })
-  log.attempt("gseq", () => sthm(@expectation.gseq()))
-  log.attempt("GSEQ_SUC_GT", () => sthm(@expectation.gseq_suc_gt()))
-  log.attempt("GSEQ_POS", () => sthm(@expectation.gseq_pos()))
-  log.attempt("GSEQ_LINEAR_LOWER", () => sthm(@expectation.gseq_linear_lower()))
-  log.attempt("GSEQ_NZ", () => sthm(@expectation.gseq_nz()))
-  log.attempt("GSEQ_MONOTONE", () => sthm(@expectation.gseq_monotone()))
-  log.attempt("GSEQ_UNBOUNDED", () => sthm(@expectation.gseq_unbounded()))
-  log.attempt("REAL_DIV_FLOOR_LE", () => sthm(@expectation.real_div_floor_le()))
-  log.attempt("GSEQ_DIV_IDENTITY", () => sthm(@expectation.gseq_div_identity()))
-  log.attempt("GSEQ_GROWTH_STEP", () => sthm(@expectation.gseq_growth_step()))
+  log.attempt("gseq", () => sthm(@expectation.thm("gseq")))
+  log.attempt("GSEQ_SUC_GT", () => sthm(@expectation.thm("GSEQ_SUC_GT")))
+  log.attempt("GSEQ_POS", () => sthm(@expectation.thm("GSEQ_POS")))
+  log.attempt("GSEQ_LINEAR_LOWER", () => sthm(@expectation.thm("GSEQ_LINEAR_LOWER")))
+  log.attempt("GSEQ_NZ", () => sthm(@expectation.thm("GSEQ_NZ")))
+  log.attempt("GSEQ_MONOTONE", () => sthm(@expectation.thm("GSEQ_MONOTONE")))
+  log.attempt("GSEQ_UNBOUNDED", () => sthm(@expectation.thm("GSEQ_UNBOUNDED")))
+  log.attempt("REAL_DIV_FLOOR_LE", () => sthm(@expectation.thm("REAL_DIV_FLOOR_LE")))
+  log.attempt("GSEQ_DIV_IDENTITY", () => sthm(@expectation.thm("GSEQ_DIV_IDENTITY")))
+  log.attempt("GSEQ_GROWTH_STEP", () => sthm(@expectation.thm("GSEQ_GROWTH_STEP")))
   log.attempt("GSEQ_UPPER_STEP_NAT", () => {
-    sthm(@expectation.gseq_upper_step_nat())
+    sthm(@expectation.thm("GSEQ_UPPER_STEP_NAT"))
   })
-  log.attempt("GSEQ_UPPER_STEP", () => sthm(@expectation.gseq_upper_step()))
+  log.attempt("GSEQ_UPPER_STEP", () => sthm(@expectation.thm("GSEQ_UPPER_STEP")))
   log.attempt("GSEQ_GROWTH_ITERATED", () => {
-    sthm(@expectation.gseq_growth_iterated())
+    sthm(@expectation.thm("GSEQ_GROWTH_ITERATED"))
   })
   log.attempt("GSEQ_GEOMETRIC_LOWER", () => {
-    sthm(@expectation.gseq_geometric_lower())
+    sthm(@expectation.thm("GSEQ_GEOMETRIC_LOWER"))
   })
   log.attempt("GSEQ_INV_POW2_RATIO", () => {
-    sthm(@expectation.gseq_inv_pow2_ratio())
+    sthm(@expectation.thm("GSEQ_INV_POW2_RATIO"))
   })
-  log.attempt("GSEQ_SUM_SPLIT", () => sthm(@expectation.gseq_sum_split()))
+  log.attempt("GSEQ_SUM_SPLIT", () => sthm(@expectation.thm("GSEQ_SUM_SPLIT")))
   log.attempt("SUMMABLE_VARIANCE_GSEQ", () => {
-    sthm(@expectation.summable_variance_gseq())
+    sthm(@expectation.thm("SUMMABLE_VARIANCE_GSEQ"))
   })
-  log.attempt("SLLN_SUBSEQ_GSEQ", () => sthm(@expectation.slln_subseq_gseq()))
-  log.attempt("REAL_LE_DIV_MONO", () => sthm(@expectation.real_le_div_mono()))
-  log.attempt("GSEQ_BRACKET", () => sthm(@expectation.gseq_bracket()))
-  log.attempt("GSEQ_STEP_BOUND", () => sthm(@expectation.gseq_step_bound()))
-  log.attempt("GSEQ_STEP_RATIO", () => sthm(@expectation.gseq_step_ratio()))
+  log.attempt("SLLN_SUBSEQ_GSEQ", () => sthm(@expectation.thm("SLLN_SUBSEQ_GSEQ")))
+  log.attempt("REAL_LE_DIV_MONO", () => sthm(@expectation.thm("REAL_LE_DIV_MONO")))
+  log.attempt("GSEQ_BRACKET", () => sthm(@expectation.thm("GSEQ_BRACKET")))
+  log.attempt("GSEQ_STEP_BOUND", () => sthm(@expectation.thm("GSEQ_STEP_BOUND")))
+  log.attempt("GSEQ_STEP_RATIO", () => sthm(@expectation.thm("GSEQ_STEP_RATIO")))
   log.attempt("NONDECREASING_CONVERGENCE_GSEQ", () => {
-    sthm(@expectation.nondecreasing_convergence_gseq())
+    sthm(@expectation.thm("NONDECREASING_CONVERGENCE_GSEQ"))
   })
-  log.attempt("NONNEG_SLLN", () => sthm(@expectation.nonneg_slln()))
+  log.attempt("NONNEG_SLLN", () => sthm(@expectation.thm("NONNEG_SLLN")))
   log.attempt("uniformly_integrable", () => {
-    sthm(@expectation.uniformly_integrable())
+    sthm(@expectation.thm("uniformly_integrable"))
   })
   log.attempt("MAX_ABS_SUB_TRIANGLE", () => {
-    sthm(@expectation.max_abs_sub_triangle())
+    sthm(@expectation.thm("MAX_ABS_SUB_TRIANGLE"))
   })
   log.attempt("INTEGRABLE_MAX_SUB_CONST", () => {
-    sthm(@expectation.integrable_max_sub_const())
+    sthm(@expectation.thm("INTEGRABLE_MAX_SUB_CONST"))
   })
   log.attempt("EXPECTATION_TAIL_BOUND", () => {
-    sthm(@expectation.expectation_tail_bound())
+    sthm(@expectation.thm("EXPECTATION_TAIL_BOUND"))
   })
   log.attempt("EXPECTATION_TAIL_POS", () => {
-    sthm(@expectation.expectation_tail_pos())
+    sthm(@expectation.thm("EXPECTATION_TAIL_POS"))
   })
   log.attempt("EXPECTATION_MIN_ABS_LIMIT", () => {
-    sthm(@expectation.expectation_min_abs_limit())
+    sthm(@expectation.thm("EXPECTATION_MIN_ABS_LIMIT"))
   })
   log.attempt("EXPECTATION_TAIL_DECOMP", () => {
-    sthm(@expectation.expectation_tail_decomp())
+    sthm(@expectation.thm("EXPECTATION_TAIL_DECOMP"))
   })
   log.attempt("INTEGRABLE_TAIL_VANISHES", () => {
-    sthm(@expectation.integrable_tail_vanishes())
+    sthm(@expectation.thm("INTEGRABLE_TAIL_VANISHES"))
   })
-  log.attempt("UI_IMP_L1_BOUNDED", () => sthm(@expectation.ui_imp_l1_bounded()))
-  log.attempt("DOMINATED_IMP_UI", () => sthm(@expectation.dominated_imp_ui()))
+  log.attempt("UI_IMP_L1_BOUNDED", () => sthm(@expectation.thm("UI_IMP_L1_BOUNDED")))
+  log.attempt("DOMINATED_IMP_UI", () => sthm(@expectation.thm("DOMINATED_IMP_UI")))
   log.attempt("INTEGRABLE_POINTWISE_LIMIT_UI", () => {
-    sthm(@expectation.integrable_pointwise_limit_ui())
+    sthm(@expectation.thm("INTEGRABLE_POINTWISE_LIMIT_UI"))
   })
-  log.attempt("UI_POINTWISE_L1", () => sthm(@expectation.ui_pointwise_l1()))
-  log.attempt("TAIL_MUL_LE_SQ", () => sthm(@expectation.tail_mul_le_sq()))
-  log.attempt("TAIL_LE_SQ_DIV", () => sthm(@expectation.tail_le_sq_div()))
+  log.attempt("UI_POINTWISE_L1", () => sthm(@expectation.thm("UI_POINTWISE_L1")))
+  log.attempt("TAIL_MUL_LE_SQ", () => sthm(@expectation.thm("TAIL_MUL_LE_SQ")))
+  log.attempt("TAIL_LE_SQ_DIV", () => sthm(@expectation.thm("TAIL_LE_SQ_DIV")))
   log.attempt("INTEGRABLE_POW2_IMP", () => {
-    sthm(@expectation.integrable_pow2_imp())
+    sthm(@expectation.thm("INTEGRABLE_POW2_IMP"))
   })
-  log.attempt("L2_BOUNDED_IMP_UI", () => sthm(@expectation.l2_bounded_imp_ui()))
+  log.attempt("L2_BOUNDED_IMP_UI", () => sthm(@expectation.thm("L2_BOUNDED_IMP_UI")))
   log.attempt("SIGNED_MEASURE_DIFFERENCE", () => {
-    sthm(@expectation.signed_measure_difference())
+    sthm(@expectation.thm("SIGNED_MEASURE_DIFFERENCE"))
   })
   log.attempt("SET_INTEGRAL_ZERO_ON_NULL", () => {
-    sthm(@expectation.set_integral_zero_on_null())
+    sthm(@expectation.thm("SET_INTEGRAL_ZERO_ON_NULL"))
   })
   log.attempt("DOMINATED_CONVERGENCE_AE", () => {
-    sthm(@expectation.dominated_convergence_ae())
+    sthm(@expectation.thm("DOMINATED_CONVERGENCE_AE"))
   })
   log.attempt("SIGNED_MEASURE_FROM_INTEGRAL", () => {
-    sthm(@expectation.signed_measure_from_integral())
+    sthm(@expectation.thm("SIGNED_MEASURE_FROM_INTEGRAL"))
   })
   log.attempt("SIGNED_MEASURE_CMUL", () => {
-    sthm(@expectation.signed_measure_cmul())
+    sthm(@expectation.thm("SIGNED_MEASURE_CMUL"))
   })
   log.attempt("MAX_IN_FEASIBLE_SET", () => {
-    sthm(@expectation.max_in_feasible_set())
+    sthm(@expectation.thm("MAX_IN_FEASIBLE_SET"))
   })
   log.attempt("ABSOLUTELY_CONTINUOUS_FROM_INTEGRAL", () => {
-    sthm(@expectation.absolutely_continuous_from_integral())
+    sthm(@expectation.thm("ABSOLUTELY_CONTINUOUS_FROM_INTEGRAL"))
   })
   log.attempt("SIMPLE_EXPECTATION_ZERO_MUL", () => {
-    sthm(@expectation.simple_expectation_zero_mul())
+    sthm(@expectation.thm("SIMPLE_EXPECTATION_ZERO_MUL"))
   })
   log.attempt("SIMPLE_EXPECTATION_ON_CARRIER", () => {
-    sthm(@expectation.simple_expectation_on_carrier())
+    sthm(@expectation.thm("SIMPLE_EXPECTATION_ON_CARRIER"))
   })
   log.attempt("SIMPLE_EXPECTATION_NULL_SET", () => {
-    sthm(@expectation.simple_expectation_null_set())
+    sthm(@expectation.thm("SIMPLE_EXPECTATION_NULL_SET"))
   })
-  log.attempt("MCT_SIMPLE_NONNEG", () => sthm(@expectation.mct_simple_nonneg()))
+  log.attempt("MCT_SIMPLE_NONNEG", () => sthm(@expectation.thm("MCT_SIMPLE_NONNEG")))
   log.attempt("FEASIBLE_IMPROVEMENT_BOUND", () => {
-    sthm(@expectation.feasible_improvement_bound())
+    sthm(@expectation.thm("FEASIBLE_IMPROVEMENT_BOUND"))
   })
   log.attempt("RADON_NIKODYM_NONNEG", () => {
-    sthm(@expectation.radon_nikodym_nonneg())
+    sthm(@expectation.thm("RADON_NIKODYM_NONNEG"))
   })
-  log.attempt("RADON_NIKODYM", () => sthm(@expectation.radon_nikodym()))
+  log.attempt("RADON_NIKODYM", () => sthm(@expectation.thm("RADON_NIKODYM")))
   // END generated theorem list
   let _ = @term_syntax.parse_term
   log.attempt("types", () => {

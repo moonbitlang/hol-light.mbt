@@ -26,8 +26,6 @@ pub fn dest_poly(@hol_light_kernel.Term) -> (@hol_light_kernel.Term, @hol_light_
 
 pub fn[TA : Compare] earlier(@list.List[TA], TA, TA) -> Bool raise
 
-pub fn eq_lem() -> @hol_light_kernel.Thm
-
 pub fn head(@list.List[@hol_light_kernel.Term], @hol_light_kernel.Term) -> @hol_light_kernel.Term raise
 
 pub fn headconst(@hol_light_kernel.Term) -> @num.Num raise
@@ -38,25 +36,13 @@ pub fn is_constant(@list.List[@hol_light_kernel.Term], @hol_light_kernel.Term) -
 
 pub fn is_poly(@hol_light_kernel.Term) -> Bool raise
 
-pub fn le_lem() -> @hol_light_kernel.Thm
-
-pub fn lem1() -> @hol_light_kernel.Thm
-
-pub fn lem2() -> @hol_light_kernel.Thm
-
-pub fn lem3() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
 pub fn load_alone() -> Unit
 
-pub fn lt_lem() -> @hol_light_kernel.Thm
-
 pub fn monic_conv(@list.List[@hol_light_kernel.Term]) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
 
 pub fn pdivide(@list.List[@hol_light_kernel.Term]) -> ((@hol_light_kernel.Term) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise) raise
-
-pub fn poly() -> @hol_light_kernel.Thm
 
 pub fn poly_add_(@list.List[@hol_light_kernel.Term]) -> ((@hol_light_kernel.Term) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Term raise) raise) raise
 
@@ -65,12 +51,6 @@ pub fn poly_add_conv(@list.List[@hol_light_kernel.Term]) -> ((@hol_light_kernel.
 pub fn poly_delist_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
 pub fn poly_deriv_conv(@list.List[@hol_light_kernel.Term]) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
-
-pub fn poly_diff() -> @hol_light_kernel.Thm
-
-pub fn poly_diff_clauses() -> @hol_light_kernel.Thm
-
-pub fn poly_diff_lemma() -> @hol_light_kernel.Thm
 
 pub fn poly_enlist_conv(@list.List[@hol_light_kernel.Term]) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
 
@@ -100,11 +80,11 @@ pub fn polynate_conv(@list.List[@hol_light_kernel.Term]) -> ((@hol_light_kernel.
 
 pub fn polyvar(@hol_light_kernel.Term) -> @hol_light_kernel.Term raise
 
-pub fn pow_prod_sum() -> @hol_light_kernel.Thm
-
 pub fn sign_const(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
 pub fn simp_pow_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 pub fn weakfactor(@hol_light_kernel.Term, @hol_light_kernel.Term) -> (Int64, @hol_light_kernel.Term) raise
 

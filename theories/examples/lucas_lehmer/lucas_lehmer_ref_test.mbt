@@ -25,10 +25,10 @@ test "Examples/lucas_lehmer matches Examples/lucas_lehmer.ml" {
   log.show_theory_trace("Examples/lucas_lehmer")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("REAL_POW_ITER", () => sthm(@lucas_lehmer.real_pow_iter()))
-  log.attempt("llseq", () => sthm(@lucas_lehmer.llseq()))
-  log.attempt("LLSEQ_CLOSEDFORM", () => sthm(@lucas_lehmer.llseq_closedform()))
-  log.attempt("LUCAS_LEHMER", () => sthm(@lucas_lehmer.lucas_lehmer()))
+  log.attempt("REAL_POW_ITER", () => sthm(@lucas_lehmer.thm("REAL_POW_ITER")))
+  log.attempt("llseq", () => sthm(@lucas_lehmer.thm("llseq")))
+  log.attempt("LLSEQ_CLOSEDFORM", () => sthm(@lucas_lehmer.thm("LLSEQ_CLOSEDFORM")))
+  log.attempt("LUCAS_LEHMER", () => sthm(@lucas_lehmer.thm("LUCAS_LEHMER")))
   // END generated theorem list
   let tm = @term_syntax.parse_term
   log.attempt("types", () => {

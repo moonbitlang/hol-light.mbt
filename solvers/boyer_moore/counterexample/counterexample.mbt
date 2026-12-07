@@ -126,8 +126,8 @@ pub fn hl_rewrite_ground_term_p(x14 : @kernel.Term) -> @kernel.Term raise {
     let rules = @lib.union((fn(x15 : @list.List[@list.List[@kernel.Thm]]) -> @list.List[@kernel.Thm] {
       @lib.flat(x15)
     })(@environment.defs(())), t16)
-    let arith_rules = @list.List([@arith.pre(), @arith.add(), @arith.mult(), @arith.exp(), @arith.even(), @arith.odd(), @arith.le(), @arith.lt(), @arith.ge(), @arith.gt(), @arith.sub()])
-    let rew : (@kernel.Term) -> @kernel.Thm raise = @simp.rewrite_conv(@lib.subtract(rules, arith_rules).prepend(@calc_num.arith()))
+    let arith_rules = @list.List([@arith.thm("PRE"), @arith.thm("ADD"), @arith.thm("MULT"), @arith.thm("EXP"), @arith.thm("EVEN"), @arith.thm("ODD"), @arith.thm("LE"), @arith.thm("LT"), @arith.thm("GE"), @arith.thm("GT"), @arith.thm("SUB")])
+    let rew : (@kernel.Term) -> @kernel.Thm raise = @simp.rewrite_conv(@lib.subtract(rules, arith_rules).prepend(@calc_num.thm("ARITH")))
     (fn(x18 : @kernel.Thm) -> @kernel.Term raise {
       @equal.rhs((fn(x17 : @kernel.Thm) -> @kernel.Term {
         @kernel.concl(x17)

@@ -29,20 +29,20 @@ test "Examples/complexpolygon matches Examples/complexpolygon.ml" {
   log.show_theory_trace("Examples/complexpolygon")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("circle_group", () => sthm(@complexpolygon.circle_group()))
-  log.attempt("CIRCLE_GROUP", () => sthm(@complexpolygon.circle_group_v1()))
+  log.attempt("circle_group", () => sthm(@complexpolygon.thm("circle_group")))
+  log.attempt("CIRCLE_GROUP", () => sthm(@complexpolygon.thm("CIRCLE_GROUP")))
   log.attempt("ABELIAN_CIRCLE_GROUP", () => {
-    sthm(@complexpolygon.abelian_circle_group())
+    sthm(@complexpolygon.thm("ABELIAN_CIRCLE_GROUP"))
   })
   log.attempt("GROUP_POW_CIRCLE_GROUP", () => {
-    sthm(@complexpolygon.group_pow_circle_group())
+    sthm(@complexpolygon.thm("GROUP_POW_CIRCLE_GROUP"))
   })
   log.attempt("FINITE_SUBGROUP_OF_CIRCLE_GROUP", () => {
-    sthm(@complexpolygon.finite_subgroup_of_circle_group())
+    sthm(@complexpolygon.thm("FINITE_SUBGROUP_OF_CIRCLE_GROUP"))
   })
-  log.attempt("DARIO_LEMMA1", () => sthm(@complexpolygon.dario_lemma1()))
-  log.attempt("DARIO_LEMMA2", () => sthm(@complexpolygon.dario_lemma2()))
-  log.attempt("DARIO", () => sthm(@complexpolygon.dario()))
+  log.attempt("DARIO_LEMMA1", () => sthm(@complexpolygon.thm("DARIO_LEMMA1")))
+  log.attempt("DARIO_LEMMA2", () => sthm(@complexpolygon.thm("DARIO_LEMMA2")))
+  log.attempt("DARIO", () => sthm(@complexpolygon.thm("DARIO")))
   // END generated theorem list
   let tm = @term_syntax.parse_term
   log.attempt("types", () => {

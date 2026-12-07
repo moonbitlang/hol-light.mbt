@@ -26,13 +26,13 @@ test "100/feuerbach matches 100/feuerbach.ml" {
   log.show_theory_trace("100/feuerbach")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("CIRCLES_TANGENT", () => sthm(@feuerbach.circles_tangent()))
-  log.attempt("FEUERBACH", () => sthm(@feuerbach.feuerbach()))
+  log.attempt("CIRCLES_TANGENT", () => sthm(@feuerbach.thm("CIRCLES_TANGENT")))
+  log.attempt("FEUERBACH", () => sthm(@feuerbach.thm("FEUERBACH")))
   log.attempt("NINE_POINT_CIRCLE_1", () => {
-    sthm(@feuerbach.nine_point_circle_1())
+    sthm(@feuerbach.thm("NINE_POINT_CIRCLE_1"))
   })
   log.attempt("NINE_POINT_CIRCLE_2", () => {
-    sthm(@feuerbach.nine_point_circle_2())
+    sthm(@feuerbach.thm("NINE_POINT_CIRCLE_2"))
   })
   // END generated theorem list
   let tm = @term_syntax.parse_term

@@ -6,13 +6,9 @@ import {
 }
 
 // Values
-pub fn irrational_sqrt_2() -> @hol_light_kernel.Thm
-
-pub fn irrational_sqrt_nonsquare() -> @hol_light_kernel.Thm
-
-pub fn irrational_sqrt_prime() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
+
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

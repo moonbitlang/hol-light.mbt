@@ -30,7 +30,7 @@ test "Examples/vitali matches Examples/vitali.ml" {
   log.show_theory_trace("Examples/vitali")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("NON_MEASURABLE_SET", () => sthm(@vitali.non_measurable_set()))
+  log.attempt("NON_MEASURABLE_SET", () => sthm(@vitali.thm("NON_MEASURABLE_SET")))
   // END generated theorem list
   let tm = @term_syntax.parse_term
   log.attempt("types", () => {

@@ -7,34 +7,6 @@ import {
 }
 
 // Values
-pub fn a1_case1() -> @hol_light_kernel.Thm
-
-pub fn a1_case2() -> @hol_light_kernel.Thm
-
-pub fn a_b_correction() -> @hol_light_kernel.Thm
-
-pub fn a_neg_pi_correction() -> @hol_light_kernel.Thm
-
-pub fn a_pi_correction1() -> @hol_light_kernel.Thm
-
-pub fn a_pi_correction2() -> @hol_light_kernel.Thm
-
-pub fn ab_sum1_correction() -> @hol_light_kernel.Thm
-
-pub fn ab_sum2_correction() -> @hol_light_kernel.Thm
-
-pub fn ab_sum3_correction() -> @hol_light_kernel.Thm
-
-pub fn ab_sum4_correction() -> @hol_light_kernel.Thm
-
-pub fn b1_interval_0_pi_1() -> @hol_light_kernel.Thm
-
-pub fn b1_interval_0_pi_2() -> @hol_light_kernel.Thm
-
-pub fn b1_interval_neg_pi_0() -> @hol_light_kernel.Thm
-
-pub fn b1_interval_pi_2pi() -> @hol_light_kernel.Thm
-
 pub fn case_rule(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
 pub fn correct_ab(@hol_light_kernel.Thm) -> ((@hol_light_kernel.Term) -> ((@hol_light_kernel.Term) -> ((@hol_light_kernel.Term) -> ((@hol_light_kernel.Term) -> ((@list.List[@hol_light_kernel.Thm]) -> ((@list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise) raise) raise) raise) raise
@@ -44,52 +16,6 @@ pub fn correct_ab_sum(Int64, @hol_light_kernel.Term, @hol_light_kernel.Term) -> 
 pub fn correct_neg_pi(Int64, @hol_light_kernel.Thm, @hol_light_kernel.Term, @hol_light_kernel.Term, @hol_light_kernel.Term, @hol_light_kernel.Term) -> (@hol_light_kernel.Term, @hol_light_kernel.Term, @hol_light_kernel.Thm) raise
 
 pub fn correct_pi(Int64, @hol_light_kernel.Term, @hol_light_kernel.Thm) -> (@list.List[@hol_light_kernel.Thm], @hol_light_kernel.Term, @hol_light_kernel.Thm, @hol_light_kernel.Thm) raise
-
-pub fn cos_2pi_minus() -> @hol_light_kernel.Thm
-
-pub fn cos_case0() -> @hol_light_kernel.Thm
-
-pub fn cos_case1() -> @hol_light_kernel.Thm
-
-pub fn cos_case2() -> @hol_light_kernel.Thm
-
-pub fn cos_case3() -> @hol_light_kernel.Thm
-
-pub fn cos_case4() -> @hol_light_kernel.Thm
-
-pub fn cos_case5() -> @hol_light_kernel.Thm
-
-pub fn cos_case6() -> @hol_light_kernel.Thm
-
-pub fn cos_case7() -> @hol_light_kernel.Thm
-
-pub fn cos_case_neg1() -> @hol_light_kernel.Thm
-
-pub fn cos_full_interval() -> @hol_light_kernel.Thm
-
-pub fn cos_high_trivial() -> @hol_light_kernel.Thm
-
-pub fn cos_low_trivial() -> @hol_light_kernel.Thm
-
-pub fn cos_minus_pi() -> @hol_light_kernel.Thm
-
-pub fn cos_pi_minus() -> @hol_light_kernel.Thm
-
-pub fn cos_reduction_0_pi_1() -> @hol_light_kernel.Thm
-
-pub fn cos_reduction_0_pi_2() -> @hol_light_kernel.Thm
-
-pub fn cos_reduction_0_pi_2a() -> @hol_light_kernel.Thm
-
-pub fn cos_reduction_0_pi_2b() -> @hol_light_kernel.Thm
-
-pub fn cos_reduction_neg_pi_0_1() -> @hol_light_kernel.Thm
-
-pub fn cos_reduction_neg_pi_0_2() -> @hol_light_kernel.Thm
-
-pub fn cos_reduction_neg_pi_0_2a() -> @hol_light_kernel.Thm
-
-pub fn cos_reduction_neg_pi_0_2b() -> @hol_light_kernel.Thm
 
 pub fn eval_high_0_pi(Int64, @hol_light_kernel.Thm, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
@@ -113,8 +39,6 @@ pub fn float_interval_cos(Int64, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm
 
 pub fn get_i(@hol_light_kernel.Term) -> Int64 raise
 
-pub fn interval_neg_pi_0() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
 pub fn load_alone() -> Unit
@@ -125,35 +49,15 @@ pub fn neg_pi_le_pi_lo_array() -> FixedArray[@hol_light_kernel.Thm]
 
 pub fn pi32_array() -> FixedArray[(@hol_light_kernel.Thm, (@hol_light_kernel.Term, @hol_light_kernel.Term))]
 
-pub fn reduction_high_0_pi() -> @hol_light_kernel.Thm
-
-pub fn reduction_high_neg() -> @hol_light_kernel.Thm
-
-pub fn reduction_high_pi_2pi_1() -> @hol_light_kernel.Thm
-
-pub fn reduction_high_pi_2pi_2() -> @hol_light_kernel.Thm
-
-pub fn reduction_low_0_pi() -> @hol_light_kernel.Thm
-
-pub fn reduction_low_neg() -> @hol_light_kernel.Thm
-
-pub fn reduction_low_pi_2pi_1() -> @hol_light_kernel.Thm
-
-pub fn reduction_low_pi_2pi_2() -> @hol_light_kernel.Thm
-
 pub fn reduction_neg(Int64, Int64, @hol_light_kernel.Term, @hol_light_kernel.Term) -> (@hol_light_kernel.Term, @hol_light_kernel.Term, @hol_light_kernel.Thm) raise
-
-pub fn reduction_neg_th() -> @hol_light_kernel.Thm
 
 pub fn reduction_pos(Int64, Int64, @hol_light_kernel.Term, @hol_light_kernel.Term) -> (@hol_light_kernel.Term, @hol_light_kernel.Term, @hol_light_kernel.Thm) raise
 
-pub fn reduction_pos_th() -> @hol_light_kernel.Thm
-
 pub fn reduction_zero(@hol_light_kernel.Term, @hol_light_kernel.Term) -> (@hol_light_kernel.Term, @hol_light_kernel.Term, @hol_light_kernel.Thm) raise
 
-pub fn reduction_zero_th() -> @hol_light_kernel.Thm
-
 pub fn th_rule(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 pub fn two_pi_array() -> FixedArray[(@hol_light_kernel.Thm, @hol_light_kernel.Thm, (@hol_light_kernel.Term, @hol_light_kernel.Term))]
 

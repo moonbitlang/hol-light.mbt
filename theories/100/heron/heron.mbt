@@ -4,6 +4,12 @@
 let thm_store : @theory.Store = @theory.store("100/heron")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// 100/heron.ml:7
 fn step_1() -> Unit raise {
   @realax.prioritize_real(())
@@ -44,7 +50,7 @@ fn step_2() -> Unit raise {
             fn(x10 : @kernel.Thm) -> @kernel.Thm raise {
               @bool.spec(x9, x10)
             }
-          })(x11)(@real.sqrt_pow_2())
+          })(x11)(@real.thm("SQRT_POW_2"))
         })(x12))
       })(@kernel.rand(x13))
     }, stms), t17)((asl, w))
@@ -64,24 +70,18 @@ pub fn sqrt_elim_tac(x : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> @
 /// HERON
 fn step_3() -> Unit raise {
   let t28 = @tactics.conv_tac(@calc_rat.real_ring)
-  let t27 = @simp.simp_tac(@list.List([@realarith.real_le_square(), @realarith.real_le_add()]))
-  let t26 = @simp.simp_tac(@list.List([@vectors.vector_sub_component(), @calc_num.arith(), @cart.dimindex_2()]))
-  let t25 = @simp.rewrite_tac(@list.List([@vectors.dot(), @vectors.sum_2(), @cart.dimindex_2()]))
-  let t24 = @simp.rewrite_tac(@list.List([@vectors.dist(), @vectors.vector_norm()]))
-  let t23 = @simp.rewrite_tac(@list.List([@real.real_pow_div(), @real.real_pow2_abs()]))
-  let t22 = @simp.simp_tac(@list.List([@real.real_le_div(), @real.real_abs_pos(), @realarith.real_pos()]))
-  let t21 = @tactics.match_mp_tac(@real.sqrt_unique())
+  let t27 = @simp.simp_tac(@list.List([@realarith.thm("REAL_LE_SQUARE"), @realarith.thm("REAL_LE_ADD")]))
+  let t26 = @simp.simp_tac(@list.List([@vectors.thm("VECTOR_SUB_COMPONENT"), @calc_num.thm("ARITH"), @cart.thm("DIMINDEX_2")]))
+  let t25 = @simp.rewrite_tac(@list.List([@vectors.thm("dot"), @vectors.thm("SUM_2"), @cart.thm("DIMINDEX_2")]))
+  let t24 = @simp.rewrite_tac(@list.List([@vectors.thm("dist"), @vectors.thm("vector_norm")]))
+  let t23 = @simp.rewrite_tac(@list.List([@real.thm("REAL_POW_DIV"), @real.thm("REAL_POW2_ABS")]))
+  let t22 = @simp.simp_tac(@list.List([@real.thm("REAL_LE_DIV"), @real.thm("REAL_ABS_POS"), @realarith.thm("REAL_POS")]))
+  let t21 = @tactics.match_mp_tac(@real.thm("SQRT_UNIQUE"))
   let t20 = @tactics.conv_tac(@equal.sym_conv)
-  let t19 = @simp.rewrite_tac(@list.List([@measure.measure_triangle()]))
-  let t18 = @simp.rewrite_tac(@list.List([@pair.let_def(), @pair.let_end_def()]))
+  let t19 = @simp.rewrite_tac(@list.List([@measure.thm("MEASURE_TRIANGLE")]))
+  let t18 = @simp.rewrite_tac(@list.List([@pair.thm("LET_DEF"), @pair.thm("LET_END_DEF")]))
   let t29 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t18), t19), t20), t21), t22), t23), t24), t25), t26), sqrt_elim_tac), t27), t28)
   thm_store.set("HERON", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Real, 2], ∀ B : Cart[Real, 2], ∀ C : Cart[Real, 2], LET((a : Real) => (b : Real) => (c : Real) => LET_END(LET((s : Real) => LET_END(measure(hull(convex, {A, B, C})) == sqrt(s * ((s - a) * ((s - b) * (s - c))))), (a + (b + c)) / real_of_num(2))), distance((C, B)), distance((A, C)), distance((B, A)))"), t29))
-}
-
-///|
-/// `HERON`
-pub fn heron() -> @kernel.Thm {
-  thm_store.get("HERON")
 }
 
 ///|

@@ -4,157 +4,103 @@
 let thm_store : @theory.Store = @theory.store("IEEE/ieee_thms")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// IEEE_FORMAT_SPLIT
 fn step_1() -> Unit raise {
   thm_store.set("IEEE_FORMAT_SPLIT", @class.taut(@term_syntax.parse_term("∀ fmt : Ieee_format, dest_ieee_format(fmt) == (FST(dest_ieee_format(fmt)), FST(SND(dest_ieee_format(fmt))), FST(SND(SND(dest_ieee_format(fmt)))), SND(SND(SND(dest_ieee_format(fmt)))))")))
 }
 
 ///|
-/// `IEEE_FORMAT_SPLIT`
-pub fn ieee_format_split() -> @kernel.Thm {
-  thm_store.get("IEEE_FORMAT_SPLIT")
-}
-
-///|
 /// IEEE_FORMAT_VALID_IMP_RADIX_LT_1
 fn step_2() -> Unit raise {
-  let t1 = @simp.rewrite_tac(@list.List([@ieee.is_valid_ieee_format()]))
+  let t1 = @simp.rewrite_tac(@list.List([@ieee.thm("is_valid_ieee_format")]))
   let t2 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1), @int.arith_tac)
   thm_store.set("IEEE_FORMAT_VALID_IMP_RADIX_LT_1", @tactics.prove(@term_syntax.parse_term("∀ r : Num, ∀ p : Num, ∀ emin : Int, ∀ emax : Int, is_valid_ieee_format((r, p, emin, emax)) → 1 < FST((r, p, emin, emax))"), t2))
-}
-
-///|
-/// `IEEE_FORMAT_VALID_IMP_RADIX_LT_1`
-pub fn ieee_format_valid_imp_radix_lt_1() -> @kernel.Thm {
-  thm_store.get("IEEE_FORMAT_VALID_IMP_RADIX_LT_1")
 }
 
 ///|
 /// IEEE_FORMAT_VALID_IMP_RADIX_EVEN
 fn step_3() -> Unit raise {
   let t4 = @meson.meson_tac(@list.List([]))
-  let t3 = @simp.rewrite_tac(@list.List([@ieee.is_valid_ieee_format()]))
+  let t3 = @simp.rewrite_tac(@list.List([@ieee.thm("is_valid_ieee_format")]))
   let t5 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t3), t4)
   thm_store.set("IEEE_FORMAT_VALID_IMP_RADIX_EVEN", @tactics.prove(@term_syntax.parse_term("∀ r : Num, ∀ p : Num, ∀ emin : Int, ∀ emax : Int, is_valid_ieee_format((r, p, emin, emax)) → EVEN(FST((r, p, emin, emax)))"), t5))
-}
-
-///|
-/// `IEEE_FORMAT_VALID_IMP_RADIX_EVEN`
-pub fn ieee_format_valid_imp_radix_even() -> @kernel.Thm {
-  thm_store.get("IEEE_FORMAT_VALID_IMP_RADIX_EVEN")
 }
 
 ///|
 /// IEEE_FORMAT_VALID_IMP_PREC_LT_1
 fn step_4() -> Unit raise {
   let t7 = @meson.meson_tac(@list.List([]))
-  let t6 = @simp.rewrite_tac(@list.List([@ieee.is_valid_ieee_format()]))
+  let t6 = @simp.rewrite_tac(@list.List([@ieee.thm("is_valid_ieee_format")]))
   let t8 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t6), t7)
   thm_store.set("IEEE_FORMAT_VALID_IMP_PREC_LT_1", @tactics.prove(@term_syntax.parse_term("∀ r : Num, ∀ p : Num, ∀ emin : Int, ∀ emax : Int, is_valid_ieee_format((r, p, emin, emax)) → 1 < FST(SND((r, p, emin, emax)))"), t8))
-}
-
-///|
-/// `IEEE_FORMAT_VALID_IMP_PREC_LT_1`
-pub fn ieee_format_valid_imp_prec_lt_1() -> @kernel.Thm {
-  thm_store.get("IEEE_FORMAT_VALID_IMP_PREC_LT_1")
 }
 
 ///|
 /// IEEE_FORMAT_VALID_IMP_EMIN_LE_EMAX
 fn step_5() -> Unit raise {
   let t10 = @meson.meson_tac(@list.List([]))
-  let t9 = @simp.rewrite_tac(@list.List([@ieee.is_valid_ieee_format()]))
+  let t9 = @simp.rewrite_tac(@list.List([@ieee.thm("is_valid_ieee_format")]))
   let t11 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t9), t10)
   thm_store.set("IEEE_FORMAT_VALID_IMP_EMIN_LE_EMAX", @tactics.prove(@term_syntax.parse_term("∀ r : Num, ∀ p : Num, ∀ emin : Int, ∀ emax : Int, is_valid_ieee_format((r, p, emin, emax)) → FST(SND(SND((r, p, emin, emax)))) <= SND(SND(SND((r, p, emin, emax))))"), t11))
 }
 
 ///|
-/// `IEEE_FORMAT_VALID_IMP_EMIN_LE_EMAX`
-pub fn ieee_format_valid_imp_emin_le_emax() -> @kernel.Thm {
-  thm_store.get("IEEE_FORMAT_VALID_IMP_EMIN_LE_EMAX")
-}
-
-///|
 /// IEEE_FORMAT_VALID
 fn step_6() -> Unit raise {
-  let t12 = @simp.rewrite_tac(@list.List([@ieee.ieee_format_typbij()]))
+  let t12 = @simp.rewrite_tac(@list.List([@ieee.thm("ieee_format_typbij")]))
   thm_store.set("IEEE_FORMAT_VALID", @tactics.prove(@term_syntax.parse_term("∀ fmt : Ieee_format, is_valid_ieee_format(dest_ieee_format(fmt))"), t12))
-}
-
-///|
-/// `IEEE_FORMAT_VALID`
-pub fn ieee_format_valid() -> @kernel.Thm {
-  thm_store.get("IEEE_FORMAT_VALID")
 }
 
 ///|
 /// IEEE_FORMAT_RADIX_LT_1
 fn step_7() -> Unit raise {
-  let t15 = @simp.rewrite_tac(@list.List([ieee_format_valid()]))
-  let t14 = @tactics.match_mp_tac(ieee_format_valid_imp_radix_lt_1())
-  let t13 = @simp.once_rewrite_tac(@list.List([ieee_format_split()]))
-  let t16 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@ieee.ieee_r()]))), t13), t14), t15)
+  let t15 = @simp.rewrite_tac(@list.List([thm_store.get("IEEE_FORMAT_VALID")]))
+  let t14 = @tactics.match_mp_tac(thm_store.get("IEEE_FORMAT_VALID_IMP_RADIX_LT_1"))
+  let t13 = @simp.once_rewrite_tac(@list.List([thm_store.get("IEEE_FORMAT_SPLIT")]))
+  let t16 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@ieee.thm("ieee_r")]))), t13), t14), t15)
   thm_store.set("IEEE_FORMAT_RADIX_LT_1", @tactics.prove(@term_syntax.parse_term("∀ fmt : Ieee_format, 1 < ieee_r(fmt)"), t16))
-}
-
-///|
-/// `IEEE_FORMAT_RADIX_LT_1`
-pub fn ieee_format_radix_lt_1() -> @kernel.Thm {
-  thm_store.get("IEEE_FORMAT_RADIX_LT_1")
 }
 
 ///|
 /// IEEE_FORMAT_RADIX_LT_0
 fn step_8() -> Unit raise {
-  let t17 = @simp.rewrite_tac(@list.List([ieee_format_radix_lt_1()]))
+  let t17 = @simp.rewrite_tac(@list.List([thm_store.get("IEEE_FORMAT_RADIX_LT_1")]))
   let t18 = @tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.match_mp_tac(@int.arith_rule(@term_syntax.parse_term("1 < (x : Num) → 0 < x")))), t17)
   thm_store.set("IEEE_FORMAT_RADIX_LT_0", @tactics.prove(@term_syntax.parse_term("∀ fmt : Ieee_format, 0 < ieee_r(fmt)"), t18))
 }
 
 ///|
-/// `IEEE_FORMAT_RADIX_LT_0`
-pub fn ieee_format_radix_lt_0() -> @kernel.Thm {
-  thm_store.get("IEEE_FORMAT_RADIX_LT_0")
-}
-
-///|
 /// IEEE_FORMAT_RADIX_NE_0
 fn step_9() -> Unit raise {
-  let t20 = @simp.rewrite_tac(@list.List([ieee_format_radix_lt_0()]))
+  let t20 = @simp.rewrite_tac(@list.List([thm_store.get("IEEE_FORMAT_RADIX_LT_0")]))
   let t19 = @tactics.match_mp_tac(@int.arith_rule(@term_syntax.parse_term("0 < (x : Num) → !(x == 0)")))
-  let t21 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@realax.real_of_num_eq()]))), t19), t20)
+  let t21 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@realax.thm("REAL_OF_NUM_EQ")]))), t19), t20)
   thm_store.set("IEEE_FORMAT_RADIX_NE_0", @tactics.prove(@term_syntax.parse_term("∀ fmt : Ieee_format, !(real_of_num(ieee_r(fmt)) == real_of_num(0))"), t21))
-}
-
-///|
-/// `IEEE_FORMAT_RADIX_NE_0`
-pub fn ieee_format_radix_ne_0() -> @kernel.Thm {
-  thm_store.get("IEEE_FORMAT_RADIX_NE_0")
 }
 
 ///|
 /// IEEE_FORMAT_RADIX_EVEN
 fn step_10() -> Unit raise {
-  let t24 = @simp.rewrite_tac(@list.List([ieee_format_valid()]))
-  let t23 = @tactics.match_mp_tac(ieee_format_valid_imp_radix_even())
-  let t22 = @simp.once_rewrite_tac(@list.List([ieee_format_split()]))
-  let t25 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@ieee.ieee_r()]))), t22), t23), t24)
+  let t24 = @simp.rewrite_tac(@list.List([thm_store.get("IEEE_FORMAT_VALID")]))
+  let t23 = @tactics.match_mp_tac(thm_store.get("IEEE_FORMAT_VALID_IMP_RADIX_EVEN"))
+  let t22 = @simp.once_rewrite_tac(@list.List([thm_store.get("IEEE_FORMAT_SPLIT")]))
+  let t25 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@ieee.thm("ieee_r")]))), t22), t23), t24)
   thm_store.set("IEEE_FORMAT_RADIX_EVEN", @tactics.prove(@term_syntax.parse_term("∀ fmt : Ieee_format, EVEN(ieee_r(fmt))"), t25))
-}
-
-///|
-/// `IEEE_FORMAT_RADIX_EVEN`
-pub fn ieee_format_radix_even() -> @kernel.Thm {
-  thm_store.get("IEEE_FORMAT_RADIX_EVEN")
 }
 
 ///|
 /// IEEE_FORMAT_RADIX_LE_2
 fn step_11() -> Unit raise {
-  let t36 = @simp.rewrite_tac(@list.List([ieee_format_radix_even()]))
-  let t35 = @simp.rewrite_tac(@list.List([@simp.rewrite_rule(@list.List([@realax.real_of_num_eq()]))(ieee_format_radix_ne_0())]))
+  let t36 = @simp.rewrite_tac(@list.List([thm_store.get("IEEE_FORMAT_RADIX_EVEN")]))
+  let t35 = @simp.rewrite_tac(@list.List([@simp.rewrite_rule(@list.List([@realax.thm("REAL_OF_NUM_EQ")]))(thm_store.get("IEEE_FORMAT_RADIX_NE_0"))]))
   let t31 = @int.arith_rule(@term_syntax.parse_term("ODD(1)"))
-  let t32 = @tactics.assume_tac(@simp.rewrite_rule(@list.List([@equal.gsym(@arith.not_even())]))(t31))
+  let t32 = @tactics.assume_tac(@simp.rewrite_rule(@list.List([@equal.gsym(@arith.thm("NOT_EVEN"))]))(t31))
   let t33 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.use_then("evenx", fn(x29 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     let evenx = x29
     @tactics.assume_tac(@simp.rewrite_rule(@list.List([@kernel.assume_rule(@term_syntax.parse_term("(x : Num) == 1"))]))(evenx))
@@ -167,300 +113,198 @@ fn step_11() -> Unit raise {
 }
 
 ///|
-/// `IEEE_FORMAT_RADIX_LE_2`
-pub fn ieee_format_radix_le_2() -> @kernel.Thm {
-  thm_store.get("IEEE_FORMAT_RADIX_LE_2")
-}
-
-///|
 /// IEEE_FORMAT_PREC_LT_1
 fn step_12() -> Unit raise {
-  let t40 = @simp.rewrite_tac(@list.List([ieee_format_valid()]))
-  let t39 = @tactics.match_mp_tac(ieee_format_valid_imp_prec_lt_1())
-  let t38 = @simp.once_rewrite_tac(@list.List([ieee_format_split()]))
-  let t41 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@ieee.ieee_p()]))), t38), t39), t40)
+  let t40 = @simp.rewrite_tac(@list.List([thm_store.get("IEEE_FORMAT_VALID")]))
+  let t39 = @tactics.match_mp_tac(thm_store.get("IEEE_FORMAT_VALID_IMP_PREC_LT_1"))
+  let t38 = @simp.once_rewrite_tac(@list.List([thm_store.get("IEEE_FORMAT_SPLIT")]))
+  let t41 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@ieee.thm("ieee_p")]))), t38), t39), t40)
   thm_store.set("IEEE_FORMAT_PREC_LT_1", @tactics.prove(@term_syntax.parse_term("∀ fmt : Ieee_format, 1 < ieee_p(fmt)"), t41))
-}
-
-///|
-/// `IEEE_FORMAT_PREC_LT_1`
-pub fn ieee_format_prec_lt_1() -> @kernel.Thm {
-  thm_store.get("IEEE_FORMAT_PREC_LT_1")
 }
 
 ///|
 /// IEEE_FORMAT_PREC_LE_1
 fn step_13() -> Unit raise {
-  let t42 = @simp.rewrite_tac(@list.List([ieee_format_prec_lt_1()]))
+  let t42 = @simp.rewrite_tac(@list.List([thm_store.get("IEEE_FORMAT_PREC_LT_1")]))
   let t43 = @tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.match_mp_tac(@int.arith_rule(@term_syntax.parse_term("1 < (x : Num) → 1 <= x")))), t42)
   thm_store.set("IEEE_FORMAT_PREC_LE_1", @tactics.prove(@term_syntax.parse_term("∀ fmt : Ieee_format, 1 <= ieee_p(fmt)"), t43))
 }
 
 ///|
-/// `IEEE_FORMAT_PREC_LE_1`
-pub fn ieee_format_prec_le_1() -> @kernel.Thm {
-  thm_store.get("IEEE_FORMAT_PREC_LE_1")
-}
-
-///|
 /// IEEE_FORMAT_PREC_LT_0
 fn step_14() -> Unit raise {
-  let t44 = @simp.rewrite_tac(@list.List([ieee_format_prec_lt_1()]))
+  let t44 = @simp.rewrite_tac(@list.List([thm_store.get("IEEE_FORMAT_PREC_LT_1")]))
   let t45 = @tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.match_mp_tac(@int.arith_rule(@term_syntax.parse_term("1 < (x : Num) → 0 < x")))), t44)
   thm_store.set("IEEE_FORMAT_PREC_LT_0", @tactics.prove(@term_syntax.parse_term("∀ fmt : Ieee_format, 0 < ieee_p(fmt)"), t45))
 }
 
 ///|
-/// `IEEE_FORMAT_PREC_LT_0`
-pub fn ieee_format_prec_lt_0() -> @kernel.Thm {
-  thm_store.get("IEEE_FORMAT_PREC_LT_0")
-}
-
-///|
 /// IEEE_FORMAT_PREC_NE_0
 fn step_15() -> Unit raise {
-  let t46 = @simp.rewrite_tac(@list.List([ieee_format_prec_lt_0()]))
+  let t46 = @simp.rewrite_tac(@list.List([thm_store.get("IEEE_FORMAT_PREC_LT_0")]))
   let t47 = @tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.match_mp_tac(@int.arith_rule(@term_syntax.parse_term("0 < (n : Num) → !(n == 0)")))), t46)
   thm_store.set("IEEE_FORMAT_PREC_NE_0", @tactics.prove(@term_syntax.parse_term("∀ fmt : Ieee_format, !(ieee_p(fmt) == 0)"), t47))
 }
 
 ///|
-/// `IEEE_FORMAT_PREC_NE_0`
-pub fn ieee_format_prec_ne_0() -> @kernel.Thm {
-  thm_store.get("IEEE_FORMAT_PREC_NE_0")
-}
-
-///|
 /// IEEE_FORMAT_PREC_MINUS_1
 fn step_16() -> Unit raise {
-  let t50 = @simp.rewrite_tac(@list.List([ieee_format_prec_lt_0()]))
+  let t50 = @simp.rewrite_tac(@list.List([thm_store.get("IEEE_FORMAT_PREC_LT_0")]))
   let t49 = @simp.rewrite_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("(1 <= (n : Num)) == (0 < n)"))]))
-  let t48 = @simp.rewrite_tac(@list.List([@int.int_of_num_le()]))
+  let t48 = @simp.rewrite_tac(@list.List([@int.thm("INT_OF_NUM_LE")]))
   let t51 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("(int_of_num(0) <= (x : Int) - int_of_num(1)) == (int_of_num(1) <= x)"))])), t48), t49), t50)
   thm_store.set("IEEE_FORMAT_PREC_MINUS_1", @tactics.prove(@term_syntax.parse_term("∀ fmt : Ieee_format, int_of_num(0) <= int_of_num(ieee_p(fmt)) - int_of_num(1)"), t51))
 }
 
 ///|
-/// `IEEE_FORMAT_PREC_MINUS_1`
-pub fn ieee_format_prec_minus_1() -> @kernel.Thm {
-  thm_store.get("IEEE_FORMAT_PREC_MINUS_1")
-}
-
-///|
 /// IEEE_FORMAT_PREC_IPOW_EQ_EXP
 fn step_17() -> Unit raise {
-  let t53 = @simp.rewrite_tac(@list.List([ieee_format_prec_lt_0()]))
-  let t52 = @tactics.match_mp_tac(@common.ipow_eq_exp_p())
+  let t53 = @simp.rewrite_tac(@list.List([thm_store.get("IEEE_FORMAT_PREC_LT_0")]))
+  let t52 = @tactics.match_mp_tac(@common.thm("IPOW_EQ_EXP_P"))
   let t54 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t52), t53)
   thm_store.set("IEEE_FORMAT_PREC_IPOW_EQ_EXP", @tactics.prove(@term_syntax.parse_term("∀ fmt : Ieee_format, ipow(real_of_num(ieee_r(fmt)), int_of_num(ieee_p(fmt)) - int_of_num(1)) == real_of_num(EXP(ieee_r(fmt), ieee_p(fmt) - 1))"), t54))
 }
 
 ///|
-/// `IEEE_FORMAT_PREC_IPOW_EQ_EXP`
-pub fn ieee_format_prec_ipow_eq_exp() -> @kernel.Thm {
-  thm_store.get("IEEE_FORMAT_PREC_IPOW_EQ_EXP")
-}
-
-///|
 /// IEEE_FORMAT_RADIX_IPOW_LE_0
 fn step_18() -> Unit raise {
-  let t58 = @simp.rewrite_tac(@list.List([ieee_format_radix_lt_0()]))
-  let t57 = @simp.rewrite_tac(@list.List([@real.real_of_num_lt()]))
-  let t56 = @tactics.match_mp_tac(@common.ipow_lt_0())
+  let t58 = @simp.rewrite_tac(@list.List([thm_store.get("IEEE_FORMAT_RADIX_LT_0")]))
+  let t57 = @simp.rewrite_tac(@list.List([@real.thm("REAL_OF_NUM_LT")]))
+  let t56 = @tactics.match_mp_tac(@common.thm("IPOW_LT_0"))
   let t55 = @tactics.match_mp_tac(@int.arith_rule(@term_syntax.parse_term("real_of_num(0) < (x : Real) → real_of_num(0) <= x")))
   let t59 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t55), t56), t57), t58)
   thm_store.set("IEEE_FORMAT_RADIX_IPOW_LE_0", @tactics.prove(@term_syntax.parse_term("∀ fmt : Ieee_format, ∀ e : Int, real_of_num(0) <= ipow(real_of_num(ieee_r(fmt)), e)"), t59))
 }
 
 ///|
-/// `IEEE_FORMAT_RADIX_IPOW_LE_0`
-pub fn ieee_format_radix_ipow_le_0() -> @kernel.Thm {
-  thm_store.get("IEEE_FORMAT_RADIX_IPOW_LE_0")
-}
-
-///|
 /// IEEE_FORMAT_RADIX_IPOW_LT_0
 fn step_19() -> Unit raise {
-  let t62 = @simp.rewrite_tac(@list.List([ieee_format_radix_lt_0()]))
-  let t61 = @simp.rewrite_tac(@list.List([@real.real_of_num_lt()]))
-  let t60 = @tactics.match_mp_tac(@common.ipow_lt_0())
+  let t62 = @simp.rewrite_tac(@list.List([thm_store.get("IEEE_FORMAT_RADIX_LT_0")]))
+  let t61 = @simp.rewrite_tac(@list.List([@real.thm("REAL_OF_NUM_LT")]))
+  let t60 = @tactics.match_mp_tac(@common.thm("IPOW_LT_0"))
   let t63 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t60), t61), t62)
   thm_store.set("IEEE_FORMAT_RADIX_IPOW_LT_0", @tactics.prove(@term_syntax.parse_term("∀ fmt : Ieee_format, ∀ e : Int, real_of_num(0) < ipow(real_of_num(ieee_r(fmt)), e)"), t63))
 }
 
 ///|
-/// `IEEE_FORMAT_RADIX_IPOW_LT_0`
-pub fn ieee_format_radix_ipow_lt_0() -> @kernel.Thm {
-  thm_store.get("IEEE_FORMAT_RADIX_IPOW_LT_0")
-}
-
-///|
 /// IEEE_FORMAT_RADIX_IPOW_NEQ_0
 fn step_20() -> Unit raise {
-  let t67 = @simp.rewrite_tac(@list.List([ieee_format_radix_lt_0()]))
-  let t66 = @simp.rewrite_tac(@list.List([@real.real_of_num_lt()]))
-  let t65 = @tactics.match_mp_tac(@common.ipow_lt_0())
+  let t67 = @simp.rewrite_tac(@list.List([thm_store.get("IEEE_FORMAT_RADIX_LT_0")]))
+  let t66 = @simp.rewrite_tac(@list.List([@real.thm("REAL_OF_NUM_LT")]))
+  let t65 = @tactics.match_mp_tac(@common.thm("IPOW_LT_0"))
   let t64 = @tactics.match_mp_tac(@int.arith_rule(@term_syntax.parse_term("real_of_num(0) < (x : Real) → !(x == real_of_num(0))")))
   let t68 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t64), t65), t66), t67)
   thm_store.set("IEEE_FORMAT_RADIX_IPOW_NEQ_0", @tactics.prove(@term_syntax.parse_term("∀ fmt : Ieee_format, ∀ e : Int, !(ipow(real_of_num(ieee_r(fmt)), e) == real_of_num(0))"), t68))
 }
 
 ///|
-/// `IEEE_FORMAT_RADIX_IPOW_NEQ_0`
-pub fn ieee_format_radix_ipow_neq_0() -> @kernel.Thm {
-  thm_store.get("IEEE_FORMAT_RADIX_IPOW_NEQ_0")
-}
-
-///|
 /// IEEE_FORMAT_RADIX_IPOW_ADD_EXP
 fn step_21() -> Unit raise {
-  let t70 = @simp.rewrite_tac(@list.List([ieee_format_radix_ne_0()]))
-  let t69 = @tactics.match_mp_tac(@common.ipow_add_exp())
+  let t70 = @simp.rewrite_tac(@list.List([thm_store.get("IEEE_FORMAT_RADIX_NE_0")]))
+  let t69 = @tactics.match_mp_tac(@common.thm("IPOW_ADD_EXP"))
   let t71 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t69), t70)
   thm_store.set("IEEE_FORMAT_RADIX_IPOW_ADD_EXP", @tactics.prove(@term_syntax.parse_term("∀ fmt : Ieee_format, ∀ u : Int, ∀ v : Int, ipow(real_of_num(ieee_r(fmt)), u) * ipow(real_of_num(ieee_r(fmt)), v) == ipow(real_of_num(ieee_r(fmt)), u + v)"), t71))
 }
 
 ///|
-/// `IEEE_FORMAT_RADIX_IPOW_ADD_EXP`
-pub fn ieee_format_radix_ipow_add_exp() -> @kernel.Thm {
-  thm_store.get("IEEE_FORMAT_RADIX_IPOW_ADD_EXP")
-}
-
-///|
 /// IEEE_FORMAT_EMIN_LE_EMAX
 fn step_22() -> Unit raise {
-  let t75 = @simp.rewrite_tac(@list.List([ieee_format_valid()]))
-  let t74 = @tactics.match_mp_tac(ieee_format_valid_imp_emin_le_emax())
-  let t73 = @simp.once_rewrite_tac(@list.List([ieee_format_split()]))
-  let t72 = @simp.rewrite_tac(@list.List([@ieee.ieee_emax()]))
-  let t76 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@ieee.ieee_emin()]))), t72), t73), t74), t75)
+  let t75 = @simp.rewrite_tac(@list.List([thm_store.get("IEEE_FORMAT_VALID")]))
+  let t74 = @tactics.match_mp_tac(thm_store.get("IEEE_FORMAT_VALID_IMP_EMIN_LE_EMAX"))
+  let t73 = @simp.once_rewrite_tac(@list.List([thm_store.get("IEEE_FORMAT_SPLIT")]))
+  let t72 = @simp.rewrite_tac(@list.List([@ieee.thm("ieee_emax")]))
+  let t76 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@ieee.thm("ieee_emin")]))), t72), t73), t74), t75)
   thm_store.set("IEEE_FORMAT_EMIN_LE_EMAX", @tactics.prove(@term_syntax.parse_term("∀ fmt : Ieee_format, ieee_emin(fmt) <= ieee_emax(fmt)"), t76))
-}
-
-///|
-/// `IEEE_FORMAT_EMIN_LE_EMAX`
-pub fn ieee_format_emin_le_emax() -> @kernel.Thm {
-  thm_store.get("IEEE_FORMAT_EMIN_LE_EMAX")
 }
 
 ///|
 /// IEEE_FORMAT_TO_FFORMAT
 fn step_23() -> Unit raise {
   let t85 = @simp.asm_rewrite_tac(@list.List([]))
-  let t84 = @simp.rewrite_tac(@list.List([@fixed.fr(), @fixed.fp(), @fixed.fe()]))
-  let t82 = @simp.rewrite_tac(@list.List([ieee_format_prec_lt_0()]))
-  let t81 = @simp.rewrite_tac(@list.List([ieee_format_radix_even()]))
-  let t80 = @simp.rewrite_tac(@list.List([ieee_format_radix_lt_1()]))
-  let t83 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@fixed.is_valid_fformat()])), t80), t81), t82), @tactics.all_tac])
+  let t84 = @simp.rewrite_tac(@list.List([@fixed.thm("fr"), @fixed.thm("fp"), @fixed.thm("fe")]))
+  let t82 = @simp.rewrite_tac(@list.List([thm_store.get("IEEE_FORMAT_PREC_LT_0")]))
+  let t81 = @simp.rewrite_tac(@list.List([thm_store.get("IEEE_FORMAT_RADIX_EVEN")]))
+  let t80 = @simp.rewrite_tac(@list.List([thm_store.get("IEEE_FORMAT_RADIX_LT_1")]))
+  let t83 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@fixed.thm("is_valid_fformat")])), t80), t81), t82), @tactics.all_tac])
   let t79 = @tactics.subgoal_then(@term_syntax.parse_term("is_valid_fformat((ieee_r((fmt : Ieee_format)), ieee_p(fmt), ieee_emin(fmt)))"), fn(x77 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     let thm = x77
-    @tactics.assume_tac(@simp.rewrite_rule(@list.List([@fixed.fformat_typbij()]))(thm))
+    @tactics.assume_tac(@simp.rewrite_rule(@list.List([@fixed.thm("fformat_typbij")]))(thm))
   })
-  let t86 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@ieee.ieee_to_fformat()]))), t79), t83), t84), t85)
+  let t86 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@ieee.thm("ieee_to_fformat")]))), t79), t83), t84), t85)
   thm_store.set("IEEE_FORMAT_TO_FFORMAT", @tactics.prove(@term_syntax.parse_term("∀ fmt : Ieee_format, fr(ieee_to_fformat(fmt)) == ieee_r(fmt) && fp(ieee_to_fformat(fmt)) == ieee_p(fmt) && fe(ieee_to_fformat(fmt)) == ieee_emin(fmt)"), t86))
-}
-
-///|
-/// `IEEE_FORMAT_TO_FFORMAT`
-pub fn ieee_format_to_fformat() -> @kernel.Thm {
-  thm_store.get("IEEE_FORMAT_TO_FFORMAT")
 }
 
 ///|
 /// IEEE_FORMAT_TO_FLFORMAT
 fn step_24() -> Unit raise {
   let t95 = @simp.asm_rewrite_tac(@list.List([]))
-  let t94 = @simp.rewrite_tac(@list.List([@float.flr(), @float.flp()]))
-  let t92 = @simp.rewrite_tac(@list.List([ieee_format_prec_lt_1()]))
-  let t91 = @simp.rewrite_tac(@list.List([ieee_format_radix_even()]))
-  let t90 = @simp.rewrite_tac(@list.List([ieee_format_radix_lt_1()]))
-  let t93 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@float.is_valid_flformat()])), t90), t91), t92), @tactics.all_tac])
+  let t94 = @simp.rewrite_tac(@list.List([@float.thm("flr"), @float.thm("flp")]))
+  let t92 = @simp.rewrite_tac(@list.List([thm_store.get("IEEE_FORMAT_PREC_LT_1")]))
+  let t91 = @simp.rewrite_tac(@list.List([thm_store.get("IEEE_FORMAT_RADIX_EVEN")]))
+  let t90 = @simp.rewrite_tac(@list.List([thm_store.get("IEEE_FORMAT_RADIX_LT_1")]))
+  let t93 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@float.thm("is_valid_flformat")])), t90), t91), t92), @tactics.all_tac])
   let t89 = @tactics.subgoal_then(@term_syntax.parse_term("is_valid_flformat((ieee_r((fmt : Ieee_format)), ieee_p(fmt)))"), fn(x87 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     let thm = x87
-    @tactics.assume_tac(@simp.rewrite_rule(@list.List([@float.flformat_typbij()]))(thm))
+    @tactics.assume_tac(@simp.rewrite_rule(@list.List([@float.thm("flformat_typbij")]))(thm))
   })
-  let t96 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@ieee.ieee_to_flformat()]))), t89), t93), t94), t95)
+  let t96 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@ieee.thm("ieee_to_flformat")]))), t89), t93), t94), t95)
   thm_store.set("IEEE_FORMAT_TO_FLFORMAT", @tactics.prove(@term_syntax.parse_term("∀ fmt : Ieee_format, flr(ieee_to_flformat(fmt)) == ieee_r(fmt) && flp(ieee_to_flformat(fmt)) == ieee_p(fmt)"), t96))
-}
-
-///|
-/// `IEEE_FORMAT_TO_FLFORMAT`
-pub fn ieee_format_to_flformat() -> @kernel.Thm {
-  thm_store.get("IEEE_FORMAT_TO_FLFORMAT")
 }
 
 ///|
 /// IEEE_FORMAT_DISJ_EXP
 fn step_25() -> Unit raise {
-  let t97 = @simp.rewrite_tac(@list.List([ieee_format_emin_le_emax()]))
+  let t97 = @simp.rewrite_tac(@list.List([thm_store.get("IEEE_FORMAT_EMIN_LE_EMAX")]))
   let t98 = @tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.match_mp_tac(@int.arith_rule(@term_syntax.parse_term("(a : Int) <= (b : Int) → a == b || a < b")))), t97)
   thm_store.set("IEEE_FORMAT_DISJ_EXP", @tactics.prove(@term_syntax.parse_term("∀ fmt : Ieee_format, ieee_emin(fmt) == ieee_emax(fmt) || ieee_emin(fmt) < ieee_emax(fmt)"), t98))
 }
 
 ///|
-/// `IEEE_FORMAT_DISJ_EXP`
-pub fn ieee_format_disj_exp() -> @kernel.Thm {
-  thm_store.get("IEEE_FORMAT_DISJ_EXP")
-}
-
-///|
 /// IEEE_RADIX_EXP_PREC_LT_1
 fn step_26() -> Unit raise {
-  let t101 = @simp.rewrite_tac(@list.List([ieee_format_prec_ne_0()]))
-  let t100 = @simp.rewrite_tac(@list.List([ieee_format_radix_lt_1()]))
-  let t99 = @simp.rewrite_tac(@list.List([@arith.exp_mono_lt()]))
-  let t102 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.once_rewrite_tac(@list.List([@equal.gsym(@bool.spec(@term_syntax.parse_term("ieee_p((fmt : Ieee_format))"), @arith.exp_one()))]))), t99), t100), t101)
+  let t101 = @simp.rewrite_tac(@list.List([thm_store.get("IEEE_FORMAT_PREC_NE_0")]))
+  let t100 = @simp.rewrite_tac(@list.List([thm_store.get("IEEE_FORMAT_RADIX_LT_1")]))
+  let t99 = @simp.rewrite_tac(@list.List([@arith.thm("EXP_MONO_LT")]))
+  let t102 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.once_rewrite_tac(@list.List([@equal.gsym(@bool.spec(@term_syntax.parse_term("ieee_p((fmt : Ieee_format))"), @arith.thm("EXP_ONE")))]))), t99), t100), t101)
   thm_store.set("IEEE_RADIX_EXP_PREC_LT_1", @tactics.prove(@term_syntax.parse_term("∀ fmt : Ieee_format, 1 < EXP(ieee_r(fmt), ieee_p(fmt))"), t102))
-}
-
-///|
-/// `IEEE_RADIX_EXP_PREC_LT_1`
-pub fn ieee_radix_exp_prec_lt_1() -> @kernel.Thm {
-  thm_store.get("IEEE_RADIX_EXP_PREC_LT_1")
 }
 
 ///|
 /// IEEE_MAX_IEEE_LE_0
 fn step_27() -> Unit raise {
-  let t114 = @simp.rewrite_tac(@list.List([ieee_format_radix_ipow_le_0()]))
-  let t113 = @simp.rewrite_tac(@list.List([ieee_radix_exp_prec_lt_1()]))
+  let t114 = @simp.rewrite_tac(@list.List([thm_store.get("IEEE_FORMAT_RADIX_IPOW_LE_0")]))
+  let t113 = @simp.rewrite_tac(@list.List([thm_store.get("IEEE_RADIX_EXP_PREC_LT_1")]))
   let t112 = @tactics.match_mp_tac(@int.arith_rule(@term_syntax.parse_term("1 < (x : Num) → 1 <= x")))
-  let t111 = @simp.rewrite_tac(@list.List([@realax.real_of_num_le()]))
+  let t111 = @simp.rewrite_tac(@list.List([@realax.thm("REAL_OF_NUM_LE")]))
   let t110 = @simp.rewrite_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("(real_of_num(0) <= (x : Real) - real_of_num(1)) == (real_of_num(1) <= x)"))]))
-  let t108 = @simp.rewrite_tac(@list.List([ieee_radix_exp_prec_lt_1()]))
+  let t108 = @simp.rewrite_tac(@list.List([thm_store.get("IEEE_RADIX_EXP_PREC_LT_1")]))
   let t107 = @tactics.match_mp_tac(@int.arith_rule(@term_syntax.parse_term("1 < (x : Num) → 1 <= x")))
-  let t106 = @tactics.match_mp_tac(@real.real_of_num_sub())
-  let t109 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.once_rewrite_tac(@list.List([@theorems.eq_sym_eq()])), t106), t107), t108), @tactics.all_tac])
+  let t106 = @tactics.match_mp_tac(@real.thm("REAL_OF_NUM_SUB"))
+  let t109 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.once_rewrite_tac(@list.List([@theorems.thm("EQ_SYM_EQ")])), t106), t107), t108), @tactics.all_tac])
   let t115 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.subgoal_then(@term_syntax.parse_term("real_of_num(EXP(ieee_r((fmt : Ieee_format)), ieee_p(fmt)) - 1) == real_of_num(EXP(ieee_r(fmt), ieee_p(fmt))) - real_of_num(1)"), fn(x104 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     let thm = x104
     @simp.rewrite_tac(@list.List([thm]))
   }), t109), t110), t111), t112), t113), t114])
-  let t103 = @tactics.match_mp_tac(@realax.real_le_mul())
-  let t116 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@ieee.max_ieee()]))), t103), @tactics.conj_tac), t115)
+  let t103 = @tactics.match_mp_tac(@realax.thm("REAL_LE_MUL"))
+  let t116 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@ieee.thm("max_ieee")]))), t103), @tactics.conj_tac), t115)
   thm_store.set("IEEE_MAX_IEEE_LE_0", @tactics.prove(@term_syntax.parse_term("∀ fmt : Ieee_format, real_of_num(0) <= max_ieee(fmt)"), t116))
-}
-
-///|
-/// `IEEE_MAX_IEEE_LE_0`
-pub fn ieee_max_ieee_le_0() -> @kernel.Thm {
-  thm_store.get("IEEE_MAX_IEEE_LE_0")
 }
 
 ///|
 /// IEEE_MAX_IEEE_IS_IEEE
 fn step_28() -> Unit raise {
-  let t208 = @simp.rewrite_tac(@list.List([ieee_format_emin_le_emax()]))
-  let t204 = @simp.rewrite_tac(@list.List([ieee_format_radix_ne_0()]))
-  let t203 = @simp.rewrite_tac(@list.List([@equal.gsym(@realax.real_of_num_eq())]))
-  let t202 = @simp.rewrite_tac(@list.List([@arith.exp_lt_0()]))
+  let t208 = @simp.rewrite_tac(@list.List([thm_store.get("IEEE_FORMAT_EMIN_LE_EMAX")]))
+  let t204 = @simp.rewrite_tac(@list.List([thm_store.get("IEEE_FORMAT_RADIX_NE_0")]))
+  let t203 = @simp.rewrite_tac(@list.List([@equal.gsym(@realax.thm("REAL_OF_NUM_EQ"))]))
+  let t202 = @simp.rewrite_tac(@list.List([@arith.thm("EXP_LT_0")]))
   let t205 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@int.arith_rule(@term_syntax.parse_term("0 < (x : Num) → x - 1 < x"))), t202), @tactics.disj1_tac), t203), t204)
-  let t201 = @simp.rewrite_tac(@list.List([ieee_format_radix_le_2()]))
-  let t200 = @simp.rewrite_tac(@list.List([@realax.real_of_num_le()]))
+  let t201 = @simp.rewrite_tac(@list.List([thm_store.get("IEEE_FORMAT_RADIX_LE_2")]))
+  let t200 = @simp.rewrite_tac(@list.List([@realax.thm("REAL_OF_NUM_LE")]))
   let t199 = @simp.rewrite_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("(real_of_num(1) <= (x : Real) - real_of_num(1)) == (real_of_num(2) <= x)"))]))
-  let t197 = @simp.rewrite_tac(@list.List([ieee_format_radix_lt_1()]))
-  let t196 = @simp.rewrite_tac(@list.List([@real.real_of_num_lt()]))
+  let t197 = @simp.rewrite_tac(@list.List([thm_store.get("IEEE_FORMAT_RADIX_LT_1")]))
+  let t196 = @simp.rewrite_tac(@list.List([@real.thm("REAL_OF_NUM_LT")]))
   let t195 = @tactics.match_mp_tac(@int.arith_rule(@term_syntax.parse_term("real_of_num(1) < (x : Real) → real_of_num(1) <= x")))
-  let t194 = @tactics.match_mp_tac(@real.real_pow_le2())
+  let t194 = @tactics.match_mp_tac(@real.thm("REAL_POW_LE2"))
   let t198 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.gen_rewrite_tac(fn(x193 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     (fn(x187 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
       let s188 = @equal.rator_conv(x187)
@@ -473,8 +317,8 @@ fn step_28() -> Unit raise {
         s191(x192)
       }
     })(x193))
-  }, @list.List([@equal.gsym(@bool.spec(@term_syntax.parse_term("ieee_p((fmt : Ieee_format)) - 1"), @real.real_pow_one()))])), t194), @tactics.conj_tac), @list.List([@int.arith_tac, @tactics.all_tac])), t195), t196), t197), @tactics.all_tac])
-  let t186 = @tactics.match_mp_tac(@real.real_le_mul2())
+  }, @list.List([@equal.gsym(@bool.spec(@term_syntax.parse_term("ieee_p((fmt : Ieee_format)) - 1"), @real.thm("REAL_POW_ONE")))])), t194), @tactics.conj_tac), @list.List([@int.arith_tac, @tactics.all_tac])), t195), t196), t197), @tactics.all_tac])
+  let t186 = @tactics.match_mp_tac(@real.thm("REAL_LE_MUL2"))
   let t185 = @simp.gen_rewrite_tac(fn(x184 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     (fn(x178 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
       let s179 = @equal.rator_conv(x178)
@@ -488,7 +332,7 @@ fn step_28() -> Unit raise {
       }
     })(x184))
   }, @list.List([@int.arith_rule(@term_syntax.parse_term("real_of_num(1) == real_of_num(1) * real_of_num(1)"))]))
-  let t177 = @simp.rewrite_tac(@list.List([@equal.gsym(@real.real_sub_ldistrib())]))
+  let t177 = @simp.rewrite_tac(@list.List([@equal.gsym(@real.thm("REAL_SUB_LDISTRIB"))]))
   let t176 = @simp.gen_rewrite_tac(fn(x175 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     (fn(x171 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
       (fn(x165 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
@@ -509,9 +353,9 @@ fn step_28() -> Unit raise {
       }
     })(x175))
   }, @list.List([@int.arith_rule(@term_syntax.parse_term("(x : Real) == x * real_of_num(1)"))]))
-  let t164 = @simp.rewrite_tac(@list.List([@real.real_pow_1()]))
-  let t163 = @simp.rewrite_tac(@list.List([@real.real_pow_add()]))
-  let t161 = @simp.rewrite_tac(@list.List([ieee_format_prec_le_1()]))
+  let t164 = @simp.rewrite_tac(@list.List([@real.thm("REAL_POW_1")]))
+  let t163 = @simp.rewrite_tac(@list.List([@real.thm("REAL_POW_ADD")]))
+  let t161 = @simp.rewrite_tac(@list.List([thm_store.get("IEEE_FORMAT_PREC_LE_1")]))
   let t162 = @list.List([@tactics.then_tac(@tactics.match_mp_tac(@int.arith_rule(@term_syntax.parse_term("1 <= (n : Num) → n == n - 1 + 1"))), t161), @tactics.all_tac])
   let t160 = @tactics.subgoal_then(@term_syntax.parse_term("ieee_p((fmt : Ieee_format)) == ieee_p(fmt) - 1 + 1"), fn(x147 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     let thm_2 = x147
@@ -536,78 +380,72 @@ fn step_28() -> Unit raise {
       })(x159))
     }, @list.List([thm_2]))
   })
-  let t146 = @simp.rewrite_tac(@list.List([@equal.gsym(@calc_int.real_of_num_pow())]))
+  let t146 = @simp.rewrite_tac(@list.List([@equal.gsym(@calc_int.thm("REAL_OF_NUM_POW"))]))
   let t145 = @simp.rewrite_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("((x : Real) <= (y : Real) - real_of_num(1)) == (real_of_num(1) <= y - x)"))]))
-  let t143 = @simp.rewrite_tac(@list.List([ieee_format_radix_lt_1()]))
+  let t143 = @simp.rewrite_tac(@list.List([thm_store.get("IEEE_FORMAT_RADIX_LT_1")]))
   let t142 = @tactics.match_mp_tac(@int.arith_rule(@term_syntax.parse_term("1 < (x : Num) → 1 <= x")))
-  let t141 = @simp.rewrite_tac(@list.List([@arith.exp_mono_le()]))
-  let t140 = @simp.once_rewrite_tac(@list.List([@equal.gsym(@bool.spec(@term_syntax.parse_term("ieee_p((fmt : Ieee_format))"), @arith.exp_one()))]))
-  let t139 = @tactics.match_mp_tac(@real.real_of_num_sub())
-  let t144 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.once_rewrite_tac(@list.List([@theorems.eq_sym_eq()])), t139), t140), t141), @tactics.disj1_tac), t142), t143), @tactics.all_tac])
+  let t141 = @simp.rewrite_tac(@list.List([@arith.thm("EXP_MONO_LE")]))
+  let t140 = @simp.once_rewrite_tac(@list.List([@equal.gsym(@bool.spec(@term_syntax.parse_term("ieee_p((fmt : Ieee_format))"), @arith.thm("EXP_ONE")))]))
+  let t139 = @tactics.match_mp_tac(@real.thm("REAL_OF_NUM_SUB"))
+  let t144 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.once_rewrite_tac(@list.List([@theorems.thm("EQ_SYM_EQ")])), t139), t140), t141), @tactics.disj1_tac), t142), t143), @tactics.all_tac])
   let t138 = @tactics.subgoal_then(@term_syntax.parse_term("real_of_num(EXP(ieee_r((fmt : Ieee_format)), ieee_p(fmt)) - 1) == real_of_num(EXP(ieee_r(fmt), ieee_p(fmt))) - real_of_num(1)"), fn(x136 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     let thm_1 = x136
     @simp.rewrite_tac(@list.List([thm_1]))
   })
-  let t206 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@simp.rewrite_tac(@list.List([@equal.gsym(@realax.real_of_num_le())])), t138), t144), t145), t146), t160), t162), t163), t164), t176), t177), t185), t186), @tactics.conj_tac), @list.List([@int.arith_tac, @tactics.all_tac])), @tactics.conj_tac), t198), @tactics.conj_tac), @list.List([@int.arith_tac, @tactics.all_tac])), t199), t200), t201), t205])
-  let t135 = @simp.rewrite_tac(@list.List([ieee_format_to_flformat()]))
-  let t134 = @tactics.match_mp_tac(@float_thms.float_greatest_e_of())
-  let t207 = @list.List([@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@equal.gsym(ieee_format_to_flformat())])), t134), t135), @tactics.conj_tac), t206), @tactics.all_tac])
+  let t206 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@simp.rewrite_tac(@list.List([@equal.gsym(@realax.thm("REAL_OF_NUM_LE"))])), t138), t144), t145), t146), t160), t162), t163), t164), t176), t177), t185), t186), @tactics.conj_tac), @list.List([@int.arith_tac, @tactics.all_tac])), @tactics.conj_tac), t198), @tactics.conj_tac), @list.List([@int.arith_tac, @tactics.all_tac])), t199), t200), t201), t205])
+  let t135 = @simp.rewrite_tac(@list.List([thm_store.get("IEEE_FORMAT_TO_FLFORMAT")]))
+  let t134 = @tactics.match_mp_tac(@float_thms.thm("FLOAT_GREATEST_E_OF"))
+  let t207 = @list.List([@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@equal.gsym(thm_store.get("IEEE_FORMAT_TO_FLFORMAT"))])), t134), t135), @tactics.conj_tac), t206), @tactics.all_tac])
   let t133 = @tactics.subgoal_then(@term_syntax.parse_term("greatest_e(ieee_to_flformat((fmt : Ieee_format)), real_of_num(EXP(ieee_r(fmt), ieee_p(fmt)) - 1) * ipow(real_of_num(ieee_r(fmt)), ieee_emax(fmt) - int_of_num(ieee_p(fmt)) + int_of_num(1))) == ieee_emax(fmt)"), fn(x131 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     let thm = x131
     @simp.rewrite_tac(@list.List([thm]))
   })
-  let t130 = @simp.rewrite_tac(@list.List([@ieee.max_ieee()]))
-  let t128 = @simp.rewrite_tac(@list.List([@ieee.max_ieee()]))
-  let t127 = @simp.rewrite_tac(@list.List([ieee_format_to_flformat()]))
-  let t125 = @bool.spec(@term_syntax.parse_term("(fmt : Ieee_format)"), ieee_max_ieee_le_0())
+  let t130 = @simp.rewrite_tac(@list.List([@ieee.thm("max_ieee")]))
+  let t128 = @simp.rewrite_tac(@list.List([@ieee.thm("max_ieee")]))
+  let t127 = @simp.rewrite_tac(@list.List([thm_store.get("IEEE_FORMAT_TO_FLFORMAT")]))
+  let t125 = @bool.spec(@term_syntax.parse_term("(fmt : Ieee_format)"), thm_store.get("IEEE_MAX_IEEE_LE_0"))
   let t126 = @simp.rewrite_tac(@list.List([@drule.match_mp(@int.arith_rule(@term_syntax.parse_term("real_of_num(0) <= (x : Real) → abs(x) == x")))(t125)]))
-  let t123 = @simp.rewrite_tac(@list.List([ieee_radix_exp_prec_lt_1()]))
+  let t123 = @simp.rewrite_tac(@list.List([thm_store.get("IEEE_RADIX_EXP_PREC_LT_1")]))
   let t122 = @tactics.match_mp_tac(@int.arith_rule(@term_syntax.parse_term("1 < (x : Num) → x - 1 < x")))
-  let t124 = @list.List([@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([ieee_format_to_flformat()])), t122), t123), @tactics.all_tac])
-  let t120 = @simp.rewrite_tac(@list.List([ieee_radix_exp_prec_lt_1()]))
+  let t124 = @list.List([@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("IEEE_FORMAT_TO_FLFORMAT")])), t122), t123), @tactics.all_tac])
+  let t120 = @simp.rewrite_tac(@list.List([thm_store.get("IEEE_RADIX_EXP_PREC_LT_1")]))
   let t121 = @list.List([@tactics.then_tac(@tactics.match_mp_tac(@int.arith_rule(@term_syntax.parse_term("1 < (x : Num) → 0 < x - 1"))), t120), @tactics.all_tac])
-  let t119 = @simp.rewrite_tac(@list.List([@float.is_frac_and_exp()]))
+  let t119 = @simp.rewrite_tac(@list.List([@float.thm("is_frac_and_exp")]))
   let t118 = @tactics.exists_tac(@term_syntax.parse_term("ieee_emax((fmt : Ieee_format))"))
   let t129 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.exists_tac(@term_syntax.parse_term("EXP(ieee_r((fmt : Ieee_format)), ieee_p(fmt)) - 1")), t118), t119), @tactics.conj_tac), t121), @tactics.conj_tac), t124), t126), t127), t128), @tactics.all_tac])
-  let t117 = @simp.rewrite_tac(@list.List([@float.is_float()]))
-  let t209 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@ieee.is_ieee()]))), @tactics.disj2_tac), @tactics.disj1_tac), t117), @tactics.conj_tac), t129), t130), t133), t207), t208), @int.arith_tac)
+  let t117 = @simp.rewrite_tac(@list.List([@float.thm("is_float")]))
+  let t209 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@ieee.thm("is_ieee")]))), @tactics.disj2_tac), @tactics.disj1_tac), t117), @tactics.conj_tac), t129), t130), t133), t207), t208), @int.arith_tac)
   thm_store.set("IEEE_MAX_IEEE_IS_IEEE", @tactics.prove(@term_syntax.parse_term("∀ fmt : Ieee_format, is_ieee(fmt, max_ieee(fmt))"), t209))
-}
-
-///|
-/// `IEEE_MAX_IEEE_IS_IEEE`
-pub fn ieee_max_ieee_is_ieee() -> @kernel.Thm {
-  thm_store.get("IEEE_MAX_IEEE_IS_IEEE")
 }
 
 ///|
 /// IEEE_ROUND_NEAR_ABS_ERR
 fn step_29() -> Unit raise {
-  let t235 = @simp.rewrite_tac(@list.List([@fixed_thms.fformat_radix_ipow_lt_0()]))
-  let t236 = @list.List([@tactics.then_tac(@simp.rewrite_tac(@list.List([@fixed.finf()])), t235), @int.asm_arith_tac])
+  let t235 = @simp.rewrite_tac(@list.List([@fixed_thms.thm("FFORMAT_RADIX_IPOW_LT_0")]))
+  let t236 = @list.List([@tactics.then_tac(@simp.rewrite_tac(@list.List([@fixed.thm("finf")])), t235), @int.asm_arith_tac])
   let t234 = @tactics.exists_tac(@term_syntax.parse_term("finf(ieee_to_fformat((fmt : Ieee_format)))"))
-  let t233 = @tactics.match_mp_tac(@realarith.real_lt_trans())
+  let t233 = @tactics.match_mp_tac(@realarith.thm("REAL_LT_TRANS"))
   let t232 = @tactics.match_mp_tac(@int.arith_rule(@term_syntax.parse_term("real_of_num(0) < abs((x : Real)) → !(x == real_of_num(0))")))
-  let t231 = @tactics.match_mp_tac(@float_thms.float_rd_near_abs_err())
-  let t229 = @simp.rewrite_tac(@list.List([ieee_format_to_flformat()]))
-  let t228 = @simp.rewrite_tac(@list.List([@float_thms.flformat_to_fformat_2()]))
-  let t230 = @list.List([@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@fixed.fulp()])), t228), t229), @tactics.all_tac])
+  let t231 = @tactics.match_mp_tac(@float_thms.thm("FLOAT_RD_NEAR_ABS_ERR"))
+  let t229 = @simp.rewrite_tac(@list.List([thm_store.get("IEEE_FORMAT_TO_FLFORMAT")]))
+  let t228 = @simp.rewrite_tac(@list.List([@float_thms.thm("FLFORMAT_TO_FFORMAT_2")]))
+  let t230 = @list.List([@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@fixed.thm("fulp")])), t228), t229), @tactics.all_tac])
   let t227 = @tactics.subgoal_then(@term_syntax.parse_term("ipow(real_of_num(ieee_r((fmt : Ieee_format))), greatest_e(ieee_to_flformat(fmt), (x : Real)) - int_of_num(ieee_p(fmt)) + int_of_num(1)) == fulp(to_fformat(ieee_to_flformat(fmt), greatest_e(ieee_to_flformat(fmt), x)))"), fn(x225 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     let thm = x225
     @simp.rewrite_tac(@list.List([thm]))
   })
   let t224 = @simp.once_rewrite_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("abs((x : Real) - (y : Real)) == abs(y - x)"))]))
   let t223 = @simp.asm_rewrite_tac(@list.List([]))
-  let t222 = @simp.rewrite_tac(@list.List([@ieee.ieee_exp()]))
+  let t222 = @simp.rewrite_tac(@list.List([@ieee.thm("ieee_exp")]))
   let t237 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.asm_rewrite_tac(@list.List([])), t222), t223), t224), t227), t230), t231), t232), t233), t234), @tactics.conj_tac), t236)
   let t221 = @simp.asm_rewrite_tac(@list.List([]))
-  let t220 = @tactics.match_mp_tac(@fixed_thms.fixed_rd_nearest_abs_error())
+  let t220 = @tactics.match_mp_tac(@fixed_thms.thm("FIXED_RD_NEAREST_ABS_ERROR"))
   let t219 = @simp.once_rewrite_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("abs((x : Real) - (y : Real)) == abs(y - x)"))]))
-  let t218 = @simp.rewrite_tac(@list.List([@equal.gsym(@fixed.fulp())]))
-  let t217 = @simp.once_rewrite_tac(@list.List([@equal.gsym(ieee_format_to_fformat())]))
+  let t218 = @simp.rewrite_tac(@list.List([@equal.gsym(@fixed.thm("fulp"))]))
+  let t217 = @simp.once_rewrite_tac(@list.List([@equal.gsym(thm_store.get("IEEE_FORMAT_TO_FFORMAT"))]))
   let t216 = @simp.asm_rewrite_tac(@list.List([]))
-  let t238 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@ieee.ieee_exp()])), t216), t217), t218), t219), t220), t221), t237])
-  let t215 = @simp.rewrite_tac(@list.List([@ieee.ieee_round()]))
+  let t238 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@ieee.thm("ieee_exp")])), t216), t217), t218), t219), t220), t221), t237])
+  let t215 = @simp.rewrite_tac(@list.List([@ieee.thm("ieee_round")]))
   let t214 = @tactics.disch_then(fn(x211 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s212 = ((x210 : @kernel.Thm) => @tactics.label_tac("absxthresh", x210))(x211)
     fn(x213 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
@@ -619,39 +457,33 @@ fn step_29() -> Unit raise {
 }
 
 ///|
-/// `IEEE_ROUND_NEAR_ABS_ERR`
-pub fn ieee_round_near_abs_err() -> @kernel.Thm {
-  thm_store.get("IEEE_ROUND_NEAR_ABS_ERR")
-}
-
-///|
 /// IEEE_ROUND_ZERO_ABS_ERR
 fn step_30() -> Unit raise {
-  let t265 = @simp.rewrite_tac(@list.List([@fixed_thms.fformat_radix_ipow_lt_0()]))
-  let t266 = @list.List([@tactics.then_tac(@simp.rewrite_tac(@list.List([@fixed.finf()])), t265), @int.asm_arith_tac])
+  let t265 = @simp.rewrite_tac(@list.List([@fixed_thms.thm("FFORMAT_RADIX_IPOW_LT_0")]))
+  let t266 = @list.List([@tactics.then_tac(@simp.rewrite_tac(@list.List([@fixed.thm("finf")])), t265), @int.asm_arith_tac])
   let t264 = @tactics.exists_tac(@term_syntax.parse_term("finf(ieee_to_fformat((fmt : Ieee_format)))"))
-  let t263 = @tactics.match_mp_tac(@realarith.real_lt_trans())
+  let t263 = @tactics.match_mp_tac(@realarith.thm("REAL_LT_TRANS"))
   let t262 = @tactics.match_mp_tac(@int.arith_rule(@term_syntax.parse_term("real_of_num(0) < abs((x : Real)) → !(x == real_of_num(0))")))
-  let t261 = @tactics.match_mp_tac(@float_thms.float_rd_zero_abs_err())
-  let t259 = @simp.rewrite_tac(@list.List([ieee_format_to_flformat()]))
-  let t258 = @simp.rewrite_tac(@list.List([@float_thms.flformat_to_fformat_2()]))
-  let t260 = @list.List([@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@fixed.fulp()])), t258), t259), @tactics.all_tac])
+  let t261 = @tactics.match_mp_tac(@float_thms.thm("FLOAT_RD_ZERO_ABS_ERR"))
+  let t259 = @simp.rewrite_tac(@list.List([thm_store.get("IEEE_FORMAT_TO_FLFORMAT")]))
+  let t258 = @simp.rewrite_tac(@list.List([@float_thms.thm("FLFORMAT_TO_FFORMAT_2")]))
+  let t260 = @list.List([@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@fixed.thm("fulp")])), t258), t259), @tactics.all_tac])
   let t257 = @tactics.subgoal_then(@term_syntax.parse_term("ipow(real_of_num(ieee_r((fmt : Ieee_format))), greatest_e(ieee_to_flformat(fmt), (x : Real)) - int_of_num(ieee_p(fmt)) + int_of_num(1)) == fulp(to_fformat(ieee_to_flformat(fmt), greatest_e(ieee_to_flformat(fmt), x)))"), fn(x255 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     let thm = x255
     @simp.rewrite_tac(@list.List([thm]))
   })
   let t254 = @simp.once_rewrite_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("abs((x : Real) - (y : Real)) == abs(y - x)"))]))
   let t253 = @simp.asm_rewrite_tac(@list.List([]))
-  let t252 = @simp.rewrite_tac(@list.List([@ieee.ieee_exp()]))
+  let t252 = @simp.rewrite_tac(@list.List([@ieee.thm("ieee_exp")]))
   let t267 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.asm_rewrite_tac(@list.List([])), t252), t253), t254), t257), t260), t261), t262), t263), t264), @tactics.conj_tac), t266)
   let t251 = @simp.asm_rewrite_tac(@list.List([]))
-  let t250 = @tactics.match_mp_tac(@fixed_thms.fixed_rd_zero_abs_error())
+  let t250 = @tactics.match_mp_tac(@fixed_thms.thm("FIXED_RD_ZERO_ABS_ERROR"))
   let t249 = @simp.once_rewrite_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("abs((x : Real) - (y : Real)) == abs(y - x)"))]))
-  let t248 = @simp.rewrite_tac(@list.List([@equal.gsym(@fixed.fulp())]))
-  let t247 = @simp.once_rewrite_tac(@list.List([@equal.gsym(ieee_format_to_fformat())]))
+  let t248 = @simp.rewrite_tac(@list.List([@equal.gsym(@fixed.thm("fulp"))]))
+  let t247 = @simp.once_rewrite_tac(@list.List([@equal.gsym(thm_store.get("IEEE_FORMAT_TO_FFORMAT"))]))
   let t246 = @simp.asm_rewrite_tac(@list.List([]))
-  let t268 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@ieee.ieee_exp()])), t246), t247), t248), t249), t250), t251), t267])
-  let t245 = @simp.rewrite_tac(@list.List([@ieee.ieee_round()]))
+  let t268 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@ieee.thm("ieee_exp")])), t246), t247), t248), t249), t250), t251), t267])
+  let t245 = @simp.rewrite_tac(@list.List([@ieee.thm("ieee_round")]))
   let t244 = @tactics.disch_then(fn(x241 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s242 = ((x240 : @kernel.Thm) => @tactics.label_tac("absxthresh", x240))(x241)
     fn(x243 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
@@ -663,50 +495,32 @@ fn step_30() -> Unit raise {
 }
 
 ///|
-/// `IEEE_ROUND_ZERO_ABS_ERR`
-pub fn ieee_round_zero_abs_err() -> @kernel.Thm {
-  thm_store.get("IEEE_ROUND_ZERO_ABS_ERR")
-}
-
-///|
 /// IEEE_ROUND_NEAR_REL_ERR
 fn step_31() -> Unit raise {
-  let t279 = @simp.rewrite_tac(@list.List([@fixed_thms.fformat_radix_ipow_lt_0()]))
-  let t280 = @list.List([@tactics.then_tac(@simp.rewrite_tac(@list.List([@fixed.finf()])), t279), @int.asm_arith_tac])
+  let t279 = @simp.rewrite_tac(@list.List([@fixed_thms.thm("FFORMAT_RADIX_IPOW_LT_0")]))
+  let t280 = @list.List([@tactics.then_tac(@simp.rewrite_tac(@list.List([@fixed.thm("finf")])), t279), @int.asm_arith_tac])
   let t278 = @tactics.exists_tac(@term_syntax.parse_term("finf(ieee_to_fformat((fmt : Ieee_format)))"))
-  let t277 = @tactics.match_mp_tac(@realarith.real_lt_trans())
+  let t277 = @tactics.match_mp_tac(@realarith.thm("REAL_LT_TRANS"))
   let t276 = @tactics.match_mp_tac(@int.arith_rule(@term_syntax.parse_term("real_of_num(0) < abs((x : Real)) → !(x == real_of_num(0))")))
-  let t275 = @tactics.match_mp_tac(@float_thms.float_rd_near_rel_error())
-  let t274 = @simp.rewrite_tac(@list.List([@ieee.ieee_eps()]))
+  let t275 = @tactics.match_mp_tac(@float_thms.thm("FLOAT_RD_NEAR_REL_ERROR"))
+  let t274 = @simp.rewrite_tac(@list.List([@ieee.thm("ieee_eps")]))
   let t273 = @simp.asm_rewrite_tac(@list.List([]))
-  let t272 = @simp.rewrite_tac(@list.List([@ieee.ieee_round()]))
+  let t272 = @simp.rewrite_tac(@list.List([@ieee.thm("ieee_round")]))
   let t271 = @tactics.disch_then((x270 : @kernel.Thm) => @common.label_conjuncts_tac(@list.List(["absxlow", "absxhi"]), x270))
   let t281 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t271), t272), t273), t274), t275), t276), t277), t278), @tactics.conj_tac), t280)
   thm_store.set("IEEE_ROUND_NEAR_REL_ERR#v1", @tactics.prove(@term_syntax.parse_term("∀ fmt : Ieee_format, ∀ x : Real, !(abs(x) <= finf(ieee_to_fformat(fmt))) && abs(x) <= ieee_threshold(fmt) → rerror(x, ieee_round(fmt, To_near, x)) <= ieee_eps(fmt)"), t281))
 }
 
 ///|
-/// `IEEE_ROUND_NEAR_REL_ERR`
-pub fn ieee_round_near_rel_err_v1() -> @kernel.Thm {
-  thm_store.get("IEEE_ROUND_NEAR_REL_ERR#v1")
-}
-
-///|
 /// IEEE_ROUND_NEAR_REL_ERR
 fn step_32() -> Unit raise {
   let t287 = @simp.asm_rewrite_tac(@list.List([]))
-  let t286 = @tactics.match_mp_tac(@fixed_thms.fixed_rd_nearest_rel_error())
+  let t286 = @tactics.match_mp_tac(@fixed_thms.thm("FIXED_RD_NEAREST_REL_ERROR"))
   let t285 = @simp.asm_rewrite_tac(@list.List([]))
-  let t284 = @simp.rewrite_tac(@list.List([@ieee.ieee_round()]))
+  let t284 = @simp.rewrite_tac(@list.List([@ieee.thm("ieee_round")]))
   let t283 = @tactics.disch_then((x282 : @kernel.Thm) => @common.label_conjuncts_tac(@list.List(["absxlow", "absxhi"]), x282))
   let t288 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t283), t284), t285), t286), t287)
   thm_store.set("IEEE_ROUND_NEAR_REL_ERR", @tactics.prove(@term_syntax.parse_term("∀ fmt : Ieee_format, ∀ x : Real, abs(x) <= finf(ieee_to_fformat(fmt)) && !(x == real_of_num(0)) → rerror(x, ieee_round(fmt, To_near, x)) <= real_of_num(1)"), t288))
-}
-
-///|
-/// `IEEE_ROUND_NEAR_REL_ERR`
-pub fn ieee_round_near_rel_err() -> @kernel.Thm {
-  thm_store.get("IEEE_ROUND_NEAR_REL_ERR")
 }
 
 ///|

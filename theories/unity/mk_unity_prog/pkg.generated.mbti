@@ -9,45 +9,13 @@ import {
 // Values
 pub fn act() -> @hol_light_kernel.HolType
 
-pub fn after_abs() -> @hol_light_kernel.Thm
-
-pub fn after_lbl() -> @hol_light_kernel.Thm
-
-pub fn after_rel() -> @hol_light_kernel.Thm
-
 pub fn asg(@hol_light_kernel.HolType) -> @hol_light_kernel.HolType raise
-
-pub fn asg_act() -> @hol_light_kernel.Thm
-
-pub fn at_abs() -> @hol_light_kernel.Thm
-
-pub fn at_lbl() -> @hol_light_kernel.Thm
-
-pub fn at_rel() -> @hol_light_kernel.Thm
-
-pub fn before_abs() -> @hol_light_kernel.Thm
-
-pub fn before_lbl() -> @hol_light_kernel.Thm
-
-pub fn before_rel() -> @hol_light_kernel.Thm
 
 pub fn bool() -> @hol_light_kernel.HolType
 
-pub fn conja() -> @hol_light_kernel.Thm
-
-pub fn conja0() -> @hol_light_kernel.Thm
-
 pub fn conja0_term() -> @hol_light_kernel.Term
 
-pub fn conja_s() -> @hol_light_kernel.Thm
-
-pub fn disja() -> @hol_light_kernel.Thm
-
-pub fn disja0() -> @hol_light_kernel.Thm
-
 pub fn disja0_term() -> @hol_light_kernel.Term
-
-pub fn disja_s() -> @hol_light_kernel.Thm
 
 pub fn ds() -> @hol_light_kernel.Term
 
@@ -55,75 +23,21 @@ pub fn e() -> @hol_light_kernel.Term
 
 pub fn fnc((@hol_light_kernel.HolType, @list.List[@hol_light_kernel.HolType])) -> @hol_light_kernel.HolType raise
 
-pub fn follow_abs() -> @hol_light_kernel.Thm
-
-pub fn follow_lbl() -> @hol_light_kernel.Thm
-
-pub fn follow_rel() -> @hol_light_kernel.Thm
-
-pub fn fst_var() -> @hol_light_kernel.Thm
-
 pub fn fun(@hol_light_kernel.HolType, @hol_light_kernel.HolType) -> @hol_light_kernel.HolType raise
-
-pub fn gto_act() -> @hol_light_kernel.Thm
-
-pub fn id_int() -> @hol_light_kernel.Thm
-
-pub fn id_par() -> @hol_light_kernel.Thm
-
-pub fn id_seq() -> @hol_light_kernel.Thm
-
-pub fn if1_seq() -> @hol_light_kernel.Thm
-
-pub fn if2_seq() -> @hol_light_kernel.Thm
-
-pub fn if_par() -> @hol_light_kernel.Thm
-
-pub fn index_exp() -> @hol_light_kernel.Thm
-
-pub fn inside_abs() -> @hol_light_kernel.Thm
-
-pub fn inside_lbl() -> @hol_light_kernel.Thm
-
-pub fn inside_rel() -> @hol_light_kernel.Thm
 
 pub fn int() -> @hol_light_kernel.HolType
 
-pub fn int_int() -> @hol_light_kernel.Thm
-
-pub fn iter_int() -> @hol_light_kernel.Thm
-
-pub fn iter_int0() -> @hol_light_kernel.Thm
-
 pub fn iter_int0_term() -> @hol_light_kernel.Term
-
-pub fn iter_par() -> @hol_light_kernel.Thm
-
-pub fn iter_par0() -> @hol_light_kernel.Thm
 
 pub fn iter_par0_term() -> @hol_light_kernel.Term
 
-pub fn iter_seq() -> @hol_light_kernel.Thm
-
-pub fn iter_seq0() -> @hol_light_kernel.Thm
-
 pub fn iter_seq0_term() -> @hol_light_kernel.Term
-
-pub fn k_def() -> @hol_light_kernel.Thm
-
-pub fn list_exp() -> @hol_light_kernel.Thm
 
 pub fn list_exp_term() -> @hol_light_kernel.Term
 
-pub fn list_int() -> @hol_light_kernel.Thm
-
 pub fn list_int_term() -> @hol_light_kernel.Term
 
-pub fn list_par() -> @hol_light_kernel.Thm
-
 pub fn list_par_term() -> @hol_light_kernel.Term
-
-pub fn list_seq() -> @hol_light_kernel.Thm
 
 pub fn list_seq_term() -> @hol_light_kernel.Term
 
@@ -133,65 +47,25 @@ pub fn load_alone() -> Unit
 
 pub fn loc() -> @hol_light_kernel.HolType
 
-pub fn loc_asg() -> @hol_light_kernel.Thm
-
-pub fn loc_exp() -> @hol_light_kernel.Thm
-
 pub fn loc_v1() -> @hol_light_kernel.Term
 
-pub fn loc_var() -> @hol_light_kernel.Thm
-
 pub fn lst(@hol_light_kernel.HolType) -> @hol_light_kernel.HolType raise
-
-pub fn member_() -> @hol_light_kernel.Thm
 
 pub fn member_term() -> @hol_light_kernel.Term
 
 pub fn mk() -> @hol_light_kernel.Term
 
-pub fn multa() -> @hol_light_kernel.Thm
-
-pub fn multa0() -> @hol_light_kernel.Thm
-
 pub fn multa0_term() -> @hol_light_kernel.Term
-
-pub fn multa_s() -> @hol_light_kernel.Thm
 
 pub fn num() -> @hol_light_kernel.HolType
 
 pub fn par() -> @hol_light_kernel.HolType
 
-pub fn par_atom() -> @hol_light_kernel.Thm
-
-pub fn par_int() -> @hol_light_kernel.Thm
-
-pub fn par_par() -> @hol_light_kernel.Thm
-
-pub fn par_seq() -> @hol_light_kernel.Thm
-
 pub fn prd(@hol_light_kernel.HolType, @hol_light_kernel.HolType) -> @hol_light_kernel.HolType raise
-
-pub fn restricted_ensures() -> @hol_light_kernel.Thm
-
-pub fn restricted_exists_transition() -> @hol_light_kernel.Thm
-
-pub fn restricted_exists_transition_stmt() -> @hol_light_kernel.Thm
 
 pub fn restricted_exists_transition_term() -> @hol_light_kernel.Term
 
-pub fn restricted_leadsto() -> @hol_light_kernel.Thm
-
-pub fn restricted_stable() -> @hol_light_kernel.Thm
-
-pub fn restricted_stable_stmt() -> @hol_light_kernel.Thm
-
 pub fn restricted_stable_term() -> @hol_light_kernel.Term
-
-pub fn restricted_triple() -> @hol_light_kernel.Thm
-
-pub fn restricted_unless() -> @hol_light_kernel.Thm
-
-pub fn restricted_unless_stmt() -> @hol_light_kernel.Thm
 
 pub fn restricted_unless_term() -> @hol_light_kernel.Term
 
@@ -199,71 +73,27 @@ pub fn s() -> @hol_light_kernel.Term
 
 pub fn s0() -> @hol_light_kernel.Term
 
-pub fn s_fst() -> @hol_light_kernel.Thm
-
-pub fn s_snd() -> @hol_light_kernel.Thm
-
 pub fn seq() -> @hol_light_kernel.HolType
-
-pub fn seq_seq() -> @hol_light_kernel.Thm
-
-pub fn snd_var() -> @hol_light_kernel.Thm
 
 pub fn sta() -> @hol_light_kernel.HolType
 
-pub fn summa() -> @hol_light_kernel.Thm
-
-pub fn summa0() -> @hol_light_kernel.Thm
-
 pub fn summa0_term() -> @hol_light_kernel.Term
-
-pub fn summa_s() -> @hol_light_kernel.Thm
 
 pub fn t() -> @hol_light_kernel.HolType
 
+pub fn thm(String) -> @hol_light_kernel.Thm
+
 pub fn triple_term() -> @hol_light_kernel.Term
 
-pub fn tst_act() -> @hol_light_kernel.Thm
-
-pub fn unique() -> @hol_light_kernel.Thm
-
 pub fn unique_term() -> @hol_light_kernel.Term
-
-pub fn upd_fst() -> @hol_light_kernel.Thm
-
-pub fn upd_index() -> @hol_light_kernel.Thm
-
-pub fn upd_index_exp() -> @hol_light_kernel.Thm
-
-pub fn upd_snd() -> @hol_light_kernel.Thm
 
 pub fn v() -> @hol_light_kernel.Term
 
 pub fn val() -> @hol_light_kernel.HolType
 
-pub fn valid() -> @hol_light_kernel.Thm
-
 pub fn var_(@hol_light_kernel.HolType) -> @hol_light_kernel.HolType raise
 
-pub fn var_asg() -> @hol_light_kernel.Thm
-
-pub fn var_exp() -> @hol_light_kernel.Thm
-
-pub fn var_fst_asg() -> @hol_light_kernel.Thm
-
-pub fn var_index_asg() -> @hol_light_kernel.Thm
-
-pub fn var_index_exp() -> @hol_light_kernel.Thm
-
-pub fn var_indexvar() -> @hol_light_kernel.Thm
-
-pub fn var_snd_asg() -> @hol_light_kernel.Thm
-
 pub fn var_tp(String) -> @hol_light_kernel.HolType
-
-pub fn when_par() -> @hol_light_kernel.Thm
-
-pub fn whl_seq() -> @hol_light_kernel.Thm
 
 pub fn xpr(@hol_light_kernel.HolType) -> @hol_light_kernel.HolType raise
 

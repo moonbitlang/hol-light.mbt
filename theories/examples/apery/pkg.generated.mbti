@@ -7,30 +7,6 @@ import {
 }
 
 // Values
-pub fn aa() -> @hol_light_kernel.Thm
-
-pub fn aa_increasing() -> @hol_light_kernel.Thm
-
-pub fn aa_integer() -> @hol_light_kernel.Thm
-
-pub fn aa_lemma() -> @hol_light_kernel.Thm
-
-pub fn aa_lemma_p() -> @hol_light_kernel.Thm
-
-pub fn aa_lowerbound() -> @hol_light_kernel.Thm
-
-pub fn aa_monotonic() -> @hol_light_kernel.Thm
-
-pub fn aa_nonzero() -> @hol_light_kernel.Thm
-
-pub fn aa_pos_lt() -> @hol_light_kernel.Thm
-
-pub fn aa_rec_row() -> @hol_light_kernel.Thm
-
-pub fn aa_recurrence() -> @hol_light_kernel.Thm
-
-pub fn aa_recurrence_scaled() -> @hol_light_kernel.Thm
-
 pub fn add_tm() -> @hol_light_kernel.Term
 
 pub fn apery_abstract_identity(@list.List[@hol_light_kernel.Term], @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
@@ -41,31 +17,17 @@ pub fn apery_atoms() -> @list.List[@hol_light_kernel.Term]
 
 pub fn apery_bigd() -> @hol_light_kernel.Term
 
-pub fn apery_bigd_nz() -> @hol_light_kernel.Thm
-
-pub fn apery_bigd_poly() -> @hol_light_kernel.Thm
-
 pub fn apery_coeffs() -> @list.List[@hol_light_kernel.Term]
 
 pub fn apery_has_atom(@hol_light_kernel.Term) -> Bool raise
 
 pub fn apery_hyp() -> @hol_light_kernel.Term
 
-pub fn apery_k0_zero() -> @hol_light_kernel.Thm
-
-pub fn apery_k1_zero() -> @hol_light_kernel.Thm
-
-pub fn apery_k2_zero() -> @hol_light_kernel.Thm
-
 pub fn apery_lift_recurrence(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
 pub fn apery_linear_form() -> @hol_light_kernel.Term
 
-pub fn apery_linear_form_zero() -> @hol_light_kernel.Thm
-
 pub fn apery_linearize(@hol_light_kernel.Term) -> @list.List[@hol_light_kernel.Term] raise
-
-pub fn apery_main_coeff_lim() -> @hol_light_kernel.Thm
 
 pub fn apery_make_raw(@list.List[@hol_light_kernel.Term]) -> @list.List[(@hol_light_kernel.Thm, @hol_light_kernel.Term, @hol_light_kernel.Term)] raise
 
@@ -89,23 +51,11 @@ pub fn apery_prove_nz_product(@hol_light_kernel.Term) -> @hol_light_kernel.Thm r
 
 pub fn apery_prove_poly_eq(@hol_light_kernel.Term, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn apery_rat_cancel() -> @hol_light_kernel.Thm
-
-pub fn apery_rat_scale() -> @hol_light_kernel.Thm
-
-pub fn apery_ratio_coeff_lim() -> @hol_light_kernel.Thm
-
 pub fn apery_rational_leaves(@hol_light_kernel.Term) -> @list.List[@hol_light_kernel.Term] raise
 
 pub fn apery_rational_summands(@hol_light_kernel.Term) -> @list.List[@hol_light_kernel.Term] raise
 
-pub fn apery_reconstruction() -> @hol_light_kernel.Thm
-
-pub fn apery_recurrences() -> @list.List[@hol_light_kernel.Thm]
-
 pub fn[TA] apery_reduce_fractions(@list.List[(@hol_light_kernel.Thm, @hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term, TA, @hol_light_kernel.Term)]) -> @list.List[@hol_light_kernel.Thm] raise
-
-pub fn apery_reduced() -> @hol_light_kernel.Thm
 
 pub fn apery_scalar_leaves(@hol_light_kernel.Term) -> @list.List[@hol_light_kernel.Term] raise
 
@@ -115,15 +65,11 @@ pub fn apery_scale_sum(@list.List[@hol_light_kernel.Term], @list.List[@hol_light
 
 pub fn apery_sub(@hol_light_kernel.Term, @hol_light_kernel.Term) -> @hol_light_kernel.Term raise
 
-pub fn apery_sub_eq_zero() -> @hol_light_kernel.Thm
-
 pub fn apery_sum(@list.List[@hol_light_kernel.Term]) -> @hol_light_kernel.Term raise
 
 pub fn apery_sum_theorems(@list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise
 
 pub fn apery_target() -> @hol_light_kernel.Term
-
-pub fn apery_target_zero() -> @hol_light_kernel.Thm
 
 pub fn apery_unfold_coeff(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
@@ -137,29 +83,7 @@ pub fn apery_vec_sub(@list.List[@hol_light_kernel.Term], @list.List[@hol_light_k
 
 pub fn apery_zero() -> @hol_light_kernel.Term
 
-pub fn approximation_bound() -> @hol_light_kernel.Thm
-
-pub fn bb() -> @hol_light_kernel.Thm
-
-pub fn bb_alt() -> @hol_light_kernel.Thm
-
-pub fn bb_as_aazz_ww() -> @hol_light_kernel.Thm
-
-pub fn bb_integer() -> @hol_light_kernel.Thm
-
-pub fn bb_over_aa_increases() -> @hol_light_kernel.Thm
-
-pub fn bb_over_aa_lim() -> @hol_light_kernel.Thm
-
-pub fn bb_over_aa_lt_zeta3() -> @hol_light_kernel.Thm
-
-pub fn bb_recurrence() -> @hol_light_kernel.Thm
-
-pub fn bdry_bigd_nz() -> @hol_light_kernel.Thm
-
 pub fn bdry_bigd_tm() -> @hol_light_kernel.Term
-
-pub fn bdry_cert_eq() -> @hol_light_kernel.Thm
 
 pub fn bdry_cl_inst(@hol_light_kernel.Thm, Int64, Int64) -> @hol_light_kernel.Thm raise
 
@@ -197,10 +121,6 @@ pub fn bdry_cof8_tm() -> @hol_light_kernel.Term
 
 pub fn bdry_cof9_tm() -> @hol_light_kernel.Term
 
-pub fn bdry_connect() -> @hol_light_kernel.Thm
-
-pub fn bdry_dcom_nz() -> @hol_light_kernel.Thm
-
 pub fn bdry_dcom_tm() -> @hol_light_kernel.Term
 
 pub fn bdry_gen0_tm() -> @hol_light_kernel.Term
@@ -237,63 +157,17 @@ pub fn bdry_gen8_tm() -> @hol_light_kernel.Term
 
 pub fn bdry_gen9_tm() -> @hol_light_kernel.Term
 
-pub fn bdry_gz() -> @list.List[@hol_light_kernel.Thm]
-
 pub fn bdry_target_tm() -> @hol_light_kernel.Term
-
-pub fn bdry_target_zero() -> @hol_light_kernel.Thm
-
-pub fn binom_multiple_divides_lcm() -> @hol_light_kernel.Thm
-
-pub fn boundary() -> @hol_light_kernel.Thm
-
-pub fn bsum_expand() -> @hol_light_kernel.Thm
-
-pub fn cancel_lem() -> @hol_light_kernel.Thm
-
-pub fn cc() -> @hol_light_kernel.Thm
-
-pub fn cc_eq_0() -> @hol_light_kernel.Thm
-
-pub fn cc_n2r() -> @hol_light_kernel.Thm
-
-pub fn cc_nr() -> @hol_light_kernel.Thm
-
-pub fn cc_pos_lt() -> @hol_light_kernel.Thm
-
-pub fn cc_step_k() -> @hol_light_kernel.Thm
-
-pub fn cc_step_n() -> @hol_light_kernel.Thm
 
 pub fn cof_tms() -> @list.List[@hol_light_kernel.Term]
 
 pub fn conn_rhs() -> @hol_light_kernel.Term
 
-pub fn d_step_k() -> @hol_light_kernel.Thm
-
-pub fn d_step_n() -> @hol_light_kernel.Thm
-
-pub fn d_term() -> @hol_light_kernel.Thm
-
-pub fn dd() -> @hol_light_kernel.Thm
-
-pub fn dd_explicit() -> @hol_light_kernel.Thm
-
-pub fn dd_recurrence() -> @hol_light_kernel.Thm
-
 pub fn denom_factors(@hol_light_kernel.Term, @list.List[@hol_light_kernel.Term]) -> @list.List[@hol_light_kernel.Term] raise
 
 pub fn dest_div(@hol_light_kernel.Term) -> (@hol_light_kernel.Term, @hol_light_kernel.Term) raise
 
-pub fn div1() -> @hol_light_kernel.Thm
-
 pub fn div_tm() -> @hol_light_kernel.Term
-
-pub fn divides_lcm_numseg() -> @hol_light_kernel.Thm
-
-pub fn divides_lcm_set() -> @hol_light_kernel.Thm
-
-pub fn divides_nproduct_from_member() -> @hol_light_kernel.Thm
 
 pub fn factor_collect(@hol_light_kernel.Term, @list.List[@hol_light_kernel.Term]) -> @list.List[@hol_light_kernel.Term] raise
 
@@ -301,63 +175,13 @@ pub fn gen_specs() -> @list.List[(@hol_light_kernel.Thm, Int64, Int64)]
 
 pub fn gen_tms() -> @list.List[@hol_light_kernel.Term]
 
-pub fn gidx() -> @list.List[@hol_light_kernel.Thm]
-
 pub fn has_div(@hol_light_kernel.Term) -> Bool raise
-
-pub fn hyp1p() -> @hol_light_kernel.Thm
-
-pub fn hyp_thm() -> @hol_light_kernel.Thm
-
-pub fn idx_norm() -> @list.List[@hol_light_kernel.Thm]
-
-pub fn interior_full() -> @hol_light_kernel.Thm
-
-pub fn interior_tele() -> @hol_light_kernel.Thm
 
 pub fn inv_tm() -> @hol_light_kernel.Term
 
-pub fn irrational_zeta3() -> @hol_light_kernel.Thm
-
 pub fn is_binop_op(@hol_light_kernel.Term, @hol_light_kernel.Term) -> Bool raise
 
-pub fn lcm_bound() -> @hol_light_kernel.Thm
-
-pub fn lcm_bound_simple() -> @hol_light_kernel.Thm
-
-pub fn lcm_clauses() -> @hol_light_kernel.Thm
-
-pub fn lcm_clauses_numseg() -> @hol_light_kernel.Thm
-
-pub fn lcm_def() -> @hol_light_kernel.Thm
-
-pub fn lcm_eq_0() -> @hol_light_kernel.Thm
-
-pub fn lcm_nonzero() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
-
-pub fn log_lcm_bound() -> @hol_light_kernel.Thm
-
-pub fn lop() -> @hol_light_kernel.Thm
-
-pub fn lop_aazz() -> @hol_light_kernel.Thm
-
-pub fn lop_bb_0() -> @hol_light_kernel.Thm
-
-pub fn lop_bb_1() -> @hol_light_kernel.Thm
-
-pub fn m0c() -> @hol_light_kernel.Thm
-
-pub fn m1c() -> @hol_light_kernel.Thm
-
-pub fn m2c() -> @hol_light_kernel.Thm
-
-pub fn m2c_nonzero() -> @hol_light_kernel.Thm
-
-pub fn m_kernel_trivial() -> @hol_light_kernel.Thm
-
-pub fn mol_factor() -> @hol_light_kernel.Thm
 
 pub fn mul_tm() -> @hol_light_kernel.Term
 
@@ -365,31 +189,7 @@ pub fn neg_tm() -> @hol_light_kernel.Term
 
 pub fn nz_for(@hol_light_kernel.Term) -> @list.List[@hol_light_kernel.Thm] raise
 
-pub fn p_eq_delta_q() -> @hol_light_kernel.Thm
-
-pub fn pflat() -> @hol_light_kernel.Thm
-
-pub fn pflat2() -> @hol_light_kernel.Thm
-
-pub fn pflat_aazz() -> @hol_light_kernel.Thm
-
-pub fn pflat_bb() -> @hol_light_kernel.Thm
-
-pub fn pflat_ww() -> @hol_light_kernel.Thm
-
-pub fn pflat_ww_decomp() -> @hol_light_kernel.Thm
-
-pub fn pflat_ww_ge3() -> @hol_light_kernel.Thm
-
 pub fn pow_tm() -> @hol_light_kernel.Term
-
-pub fn pp() -> @hol_light_kernel.Thm
-
-pub fn primepow_divides_numseg_lcm() -> @hol_light_kernel.Thm
-
-pub fn primepow_divides_numseg_lcm_simple() -> @hol_light_kernel.Thm
-
-pub fn primepow_divides_set_lcm() -> @hol_light_kernel.Thm
 
 pub fn prove_bdry_gen_zero2(@hol_light_kernel.Thm, Int64, Int64, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
@@ -401,125 +201,19 @@ pub fn prove_pnz(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
 pub fn prove_rat_eq(@list.List[@hol_light_kernel.Thm], @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn qc00() -> @hol_light_kernel.Thm
-
-pub fn qc01() -> @hol_light_kernel.Thm
-
-pub fn qc10() -> @hol_light_kernel.Thm
-
-pub fn qflat() -> @hol_light_kernel.Thm
-
-pub fn qflat_n1_bracket() -> @hol_light_kernel.Thm
-
-pub fn qflat_n1_zero() -> @hol_light_kernel.Thm
-
-pub fn qq() -> @hol_light_kernel.Thm
-
-pub fn rat_add() -> @hol_light_kernel.Thm
-
-pub fn rat_div() -> @hol_light_kernel.Thm
-
-pub fn rat_eq_cross() -> @hol_light_kernel.Thm
-
-pub fn rat_inv() -> @hol_light_kernel.Thm
-
-pub fn rat_mul() -> @hol_light_kernel.Thm
-
-pub fn rat_neg() -> @hol_light_kernel.Thm
-
-pub fn rat_sub() -> @hol_light_kernel.Thm
-
 pub fn rationalize_conv(@list.List[@hol_light_kernel.Thm], @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn re_summand() -> @hol_light_kernel.Thm
-
-pub fn real_mul_nz() -> @hol_light_kernel.Thm
-
-pub fn real_pow_nz() -> @hol_light_kernel.Thm
-
-pub fn sigma_1() -> @hol_light_kernel.Thm
-
-pub fn sigma_def() -> @hol_light_kernel.Thm
-
-pub fn sigma_kp1() -> @hol_light_kernel.Thm
-
-pub fn ss() -> @hol_light_kernel.Thm
-
-pub fn ss_as_dterm() -> @hol_light_kernel.Thm
-
-pub fn ss_diff_k() -> @hol_light_kernel.Thm
-
-pub fn ss_sk2() -> @hol_light_kernel.Thm
-
-pub fn ss_sn2() -> @hol_light_kernel.Thm
-
-pub fn ss_snsk() -> @hol_light_kernel.Thm
-
-pub fn ssn2_lhs() -> @hol_light_kernel.Thm
-
-pub fn ssn2_sumeq() -> @hol_light_kernel.Thm
-
-pub fn ssn2_summand() -> @hol_light_kernel.Thm
 
 pub fn sub_tm() -> @hol_light_kernel.Term
 
-pub fn sum_6() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
-pub fn supp_rules() -> @list.List[@hol_light_kernel.Thm]
-
-pub fn telescoping_rational_sum() -> @hol_light_kernel.Thm
-
-pub fn telescoping_rational_sum_p() -> @hol_light_kernel.Thm
+pub fn thm_list(String) -> @list.List[@hol_light_kernel.Thm]
 
 pub fn tri_k0_reduced() -> @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term, @hol_light_kernel.Term, @hol_light_kernel.Term)]
 
 pub fn tri_k1_reduced() -> @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term, @hol_light_kernel.Term, @hol_light_kernel.Term)]
 
 pub fn tri_k2_reduced() -> @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term, @hol_light_kernel.Term, @hol_light_kernel.Term)]
-
-pub fn v_sk2() -> @hol_light_kernel.Thm
-
-pub fn v_sk2_cl() -> @hol_light_kernel.Thm
-
-pub fn v_sk2_cl_g() -> @hol_light_kernel.Thm
-
-pub fn v_sn2() -> @hol_light_kernel.Thm
-
-pub fn v_sn2_cl() -> @hol_light_kernel.Thm
-
-pub fn v_sn2_cl_g() -> @hol_light_kernel.Thm
-
-pub fn v_snsk() -> @hol_light_kernel.Thm
-
-pub fn v_snsk_cl() -> @hol_light_kernel.Thm
-
-pub fn v_snsk_cl_g() -> @hol_light_kernel.Thm
-
-pub fn vsk2_k0() -> @hol_light_kernel.Thm
-
-pub fn vsnsk_k0() -> @hol_light_kernel.Thm
-
-pub fn vv() -> @hol_light_kernel.Thm
-
-pub fn vv_support() -> @hol_light_kernel.Thm
-
-pub fn vv_zero_k() -> @hol_light_kernel.Thm
-
-pub fn ww() -> @hol_light_kernel.Thm
-
-pub fn ww_ext() -> @hol_light_kernel.Thm
-
-pub fn zeta() -> @hol_light_kernel.Thm
-
-pub fn zeta3_pos() -> @hol_light_kernel.Thm
-
-pub fn zz() -> @hol_light_kernel.Thm
-
-pub fn zz_lim() -> @hol_light_kernel.Thm
-
-pub fn zz_step() -> @hol_light_kernel.Thm
-
-pub fn zz_sums() -> @hol_light_kernel.Thm
 
 // Errors
 

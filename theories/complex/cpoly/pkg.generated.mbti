@@ -12,167 +12,21 @@ pub fn complex_rat_eq_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm rais
 
 pub fn complex_rat_mul_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn degree() -> @hol_light_kernel.Thm
-
-pub fn degree_welldef() -> @hol_light_kernel.Thm
-
-pub fn degree_zero() -> @hol_light_kernel.Thm
-
-pub fn divides() -> @hol_light_kernel.Thm
-
-pub fn finite_lemma() -> @hol_light_kernel.Thm
-
-pub fn last_linear_mul() -> @hol_light_kernel.Thm
-
-pub fn last_linear_mul_lemma() -> @hol_light_kernel.Thm
-
-pub fn length_normalize_le() -> @hol_light_kernel.Thm
-
-pub fn linear_mul_degree() -> @hol_light_kernel.Thm
-
-pub fn linear_pow_mul_degree() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
 pub fn load_alone() -> Unit
 
-pub fn normal_degree() -> @hol_light_kernel.Thm
-
-pub fn normal_normalize() -> @hol_light_kernel.Thm
-
-pub fn normalize() -> @hol_light_kernel.Thm
-
-pub fn normalize_eq() -> @hol_light_kernel.Thm
-
-pub fn order() -> @hol_light_kernel.Thm
-
-pub fn order_decomp() -> @hol_light_kernel.Thm
-
-pub fn order_degree() -> @hol_light_kernel.Thm
-
-pub fn order_divides() -> @hol_light_kernel.Thm
-
-pub fn order_mul() -> @hol_light_kernel.Thm
-
-pub fn order_poly() -> @hol_light_kernel.Thm
-
-pub fn order_root() -> @hol_light_kernel.Thm
-
-pub fn order_thm() -> @hol_light_kernel.Thm
-
-pub fn order_unique() -> @hol_light_kernel.Thm
-
-pub fn order_v1() -> @hol_light_kernel.Thm
-
-pub fn poly() -> @hol_light_kernel.Thm
-
-pub fn poly_add() -> @hol_light_kernel.Thm
-
-pub fn poly_add_clauses() -> @hol_light_kernel.Thm
-
 pub fn poly_add_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn poly_add_rzero() -> @hol_light_kernel.Thm
-
-pub fn poly_add_v1() -> @hol_light_kernel.Thm
-
-pub fn poly_cmul() -> @hol_light_kernel.Thm
-
-pub fn poly_cmul_clauses() -> @hol_light_kernel.Thm
 
 pub fn poly_cmul_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn poly_cmul_v1() -> @hol_light_kernel.Thm
-
-pub fn poly_cons_eq() -> @hol_light_kernel.Thm
-
-pub fn poly_divides_add() -> @hol_light_kernel.Thm
-
-pub fn poly_divides_exp() -> @hol_light_kernel.Thm
-
-pub fn poly_divides_refl() -> @hol_light_kernel.Thm
-
-pub fn poly_divides_sub() -> @hol_light_kernel.Thm
-
-pub fn poly_divides_sub2() -> @hol_light_kernel.Thm
-
-pub fn poly_divides_trans() -> @hol_light_kernel.Thm
-
-pub fn poly_divides_zero() -> @hol_light_kernel.Thm
-
-pub fn poly_entire() -> @hol_light_kernel.Thm
-
-pub fn poly_entire_lemma() -> @hol_light_kernel.Thm
-
-pub fn poly_exp() -> @hol_light_kernel.Thm
-
-pub fn poly_exp_add() -> @hol_light_kernel.Thm
-
-pub fn poly_exp_divides() -> @hol_light_kernel.Thm
-
-pub fn poly_exp_eq_0() -> @hol_light_kernel.Thm
-
-pub fn poly_exp_prime_eq_0() -> @hol_light_kernel.Thm
-
-pub fn poly_exp_v1() -> @hol_light_kernel.Thm
-
-pub fn poly_length_mul() -> @hol_light_kernel.Thm
-
-pub fn poly_linear_divides() -> @hol_light_kernel.Thm
-
-pub fn poly_linear_rem() -> @hol_light_kernel.Thm
-
-pub fn poly_mul() -> @hol_light_kernel.Thm
-
-pub fn poly_mul_assoc() -> @hol_light_kernel.Thm
-
-pub fn poly_mul_clauses() -> @hol_light_kernel.Thm
-
 pub fn poly_mul_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn poly_mul_lcancel() -> @hol_light_kernel.Thm
-
-pub fn poly_mul_v1() -> @hol_light_kernel.Thm
-
-pub fn poly_neg() -> @hol_light_kernel.Thm
-
-pub fn poly_neg_clauses() -> @hol_light_kernel.Thm
-
-pub fn poly_neg_v1() -> @hol_light_kernel.Thm
-
-pub fn poly_normalize() -> @hol_light_kernel.Thm
 
 pub fn poly_normalize_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn poly_normalize_eq() -> @hol_light_kernel.Thm
-
-pub fn poly_normalize_eq_lemma() -> @hol_light_kernel.Thm
-
-pub fn poly_normalize_zero() -> @hol_light_kernel.Thm
-
-pub fn poly_order() -> @hol_light_kernel.Thm
-
-pub fn poly_order_exists() -> @hol_light_kernel.Thm
-
-pub fn poly_prime_eq_0() -> @hol_light_kernel.Thm
-
-pub fn poly_primes() -> @hol_light_kernel.Thm
-
-pub fn poly_roots_finite() -> @hol_light_kernel.Thm
-
-pub fn poly_roots_finite_lemma() -> @hol_light_kernel.Thm
-
-pub fn poly_roots_finite_set() -> @hol_light_kernel.Thm
-
-pub fn poly_roots_index_lemma() -> @hol_light_kernel.Thm
-
-pub fn poly_roots_index_length() -> @hol_light_kernel.Thm
-
-pub fn poly_zero() -> @hol_light_kernel.Thm
-
-pub fn poly_zero_lemma() -> @hol_light_kernel.Thm
-
 pub fn simple_complex_arith(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

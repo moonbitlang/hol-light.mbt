@@ -6,55 +6,9 @@ import {
 }
 
 // Values
-pub fn in_triple() -> @hol_light_kernel.Thm
-
-pub fn involution() -> @hol_light_kernel.Thm
-
-pub fn involution_delete() -> @hol_light_kernel.Thm
-
-pub fn involution_even() -> @hol_light_kernel.Thm
-
-pub fn involution_fix_fix() -> @hol_light_kernel.Thm
-
-pub fn involution_fix_odd() -> @hol_light_kernel.Thm
-
-pub fn involution_image() -> @hol_light_kernel.Thm
-
-pub fn involution_nofixes() -> @hol_light_kernel.Thm
-
-pub fn involution_odd() -> @hol_light_kernel.Thm
-
-pub fn involution_stepdown() -> @hol_light_kernel.Thm
-
-pub fn involution_subset() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
-pub fn prime_4x() -> @hol_light_kernel.Thm
-
-pub fn prime_square() -> @hol_light_kernel.Thm
-
-pub fn prime_xyz_nonzero() -> @hol_light_kernel.Thm
-
-pub fn sum_of_two_squares() -> @hol_light_kernel.Thm
-
-pub fn tag() -> @hol_light_kernel.Thm
-
-pub fn tag_involution() -> @hol_light_kernel.Thm
-
-pub fn zag() -> @hol_light_kernel.Thm
-
-pub fn zag_involution() -> @hol_light_kernel.Thm
-
-pub fn zag_involution_general() -> @hol_light_kernel.Thm
-
-pub fn zag_lemma() -> @hol_light_kernel.Thm
-
-pub fn zset() -> @hol_light_kernel.Thm
-
-pub fn zset_bound() -> @hol_light_kernel.Thm
-
-pub fn zset_finite() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

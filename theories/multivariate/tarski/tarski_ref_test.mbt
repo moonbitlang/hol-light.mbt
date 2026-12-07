@@ -27,37 +27,37 @@ test "Multivariate/tarski matches Multivariate/tarski.ml" {
   log.capture_stdout()
   // BEGIN generated theorem list
   log.attempt("TARSKI_AXIOM_1_EUCLIDEAN", () => {
-    sthm(@tarski.tarski_axiom_1_euclidean())
+    sthm(@tarski.thm("TARSKI_AXIOM_1_EUCLIDEAN"))
   })
   log.attempt("TARSKI_AXIOM_2_EUCLIDEAN", () => {
-    sthm(@tarski.tarski_axiom_2_euclidean())
+    sthm(@tarski.thm("TARSKI_AXIOM_2_EUCLIDEAN"))
   })
   log.attempt("TARSKI_AXIOM_3_EUCLIDEAN", () => {
-    sthm(@tarski.tarski_axiom_3_euclidean())
+    sthm(@tarski.thm("TARSKI_AXIOM_3_EUCLIDEAN"))
   })
   log.attempt("TARSKI_AXIOM_4_EUCLIDEAN", () => {
-    sthm(@tarski.tarski_axiom_4_euclidean())
+    sthm(@tarski.thm("TARSKI_AXIOM_4_EUCLIDEAN"))
   })
   log.attempt("TARSKI_AXIOM_5_EUCLIDEAN", () => {
-    sthm(@tarski.tarski_axiom_5_euclidean())
+    sthm(@tarski.thm("TARSKI_AXIOM_5_EUCLIDEAN"))
   })
   log.attempt("TARSKI_AXIOM_6_EUCLIDEAN", () => {
-    sthm(@tarski.tarski_axiom_6_euclidean())
+    sthm(@tarski.thm("TARSKI_AXIOM_6_EUCLIDEAN"))
   })
   log.attempt("TARSKI_AXIOM_7_EUCLIDEAN", () => {
-    sthm(@tarski.tarski_axiom_7_euclidean())
+    sthm(@tarski.thm("TARSKI_AXIOM_7_EUCLIDEAN"))
   })
   log.attempt("TARSKI_AXIOM_8_EUCLIDEAN", () => {
-    sthm(@tarski.tarski_axiom_8_euclidean())
+    sthm(@tarski.thm("TARSKI_AXIOM_8_EUCLIDEAN"))
   })
   log.attempt("TARSKI_AXIOM_9_EUCLIDEAN", () => {
-    sthm(@tarski.tarski_axiom_9_euclidean())
+    sthm(@tarski.thm("TARSKI_AXIOM_9_EUCLIDEAN"))
   })
   log.attempt("TARSKI_AXIOM_10_EUCLIDEAN", () => {
-    sthm(@tarski.tarski_axiom_10_euclidean())
+    sthm(@tarski.thm("TARSKI_AXIOM_10_EUCLIDEAN"))
   })
   log.attempt("TARSKI_AXIOM_11_EUCLIDEAN", () => {
-    sthm(@tarski.tarski_axiom_11_euclidean())
+    sthm(@tarski.thm("TARSKI_AXIOM_11_EUCLIDEAN"))
   })
   // END generated theorem list
   let tm = @term_syntax.parse_term

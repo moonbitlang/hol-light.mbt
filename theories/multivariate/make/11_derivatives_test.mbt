@@ -26,598 +26,598 @@ test "Multivariate/derivatives matches Multivariate/derivatives.ml" {
   log.show_theory_trace("Multivariate/derivatives")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("has_derivative", () => sthm(@derivatives.has_derivative()))
+  log.attempt("has_derivative", () => sthm(@derivatives.thm("has_derivative")))
   log.attempt("has_derivative_within", () => {
-    sthm(@derivatives.has_derivative_within())
+    sthm(@derivatives.thm("has_derivative_within"))
   })
-  log.attempt("has_derivative_at", () => sthm(@derivatives.has_derivative_at()))
+  log.attempt("has_derivative_at", () => sthm(@derivatives.thm("has_derivative_at")))
   log.attempt("HAS_DERIVATIVE_WITHIN", () => {
-    sthm(@derivatives.has_derivative_within_v1())
+    sthm(@derivatives.thm("HAS_DERIVATIVE_WITHIN"))
   })
   log.attempt("HAS_DERIVATIVE_AT", () => {
-    sthm(@derivatives.has_derivative_at_v1())
+    sthm(@derivatives.thm("HAS_DERIVATIVE_AT"))
   })
   log.attempt("HAS_DERIVATIVE_AT_WITHIN", () => {
-    sthm(@derivatives.has_derivative_at_within())
+    sthm(@derivatives.thm("HAS_DERIVATIVE_AT_WITHIN"))
   })
   log.attempt("HAS_DERIVATIVE_WITHIN_OPEN", () => {
-    sthm(@derivatives.has_derivative_within_open())
+    sthm(@derivatives.thm("HAS_DERIVATIVE_WITHIN_OPEN"))
   })
   log.attempt("HAS_DERIVATIVE_WITHIN_OPEN_IN", () => {
-    sthm(@derivatives.has_derivative_within_open_in())
+    sthm(@derivatives.thm("HAS_DERIVATIVE_WITHIN_OPEN_IN"))
   })
   log.attempt("HAS_DERIVATIVE_LINEAR", () => {
-    sthm(@derivatives.has_derivative_linear())
+    sthm(@derivatives.thm("HAS_DERIVATIVE_LINEAR"))
   })
-  log.attempt("HAS_DERIVATIVE_ID", () => sthm(@derivatives.has_derivative_id()))
+  log.attempt("HAS_DERIVATIVE_ID", () => sthm(@derivatives.thm("HAS_DERIVATIVE_ID")))
   log.attempt("HAS_DERIVATIVE_CONST", () => {
-    sthm(@derivatives.has_derivative_const())
+    sthm(@derivatives.thm("HAS_DERIVATIVE_CONST"))
   })
   log.attempt("HAS_DERIVATIVE_LIFT_COMPONENT", () => {
-    sthm(@derivatives.has_derivative_lift_component())
+    sthm(@derivatives.thm("HAS_DERIVATIVE_LIFT_COMPONENT"))
   })
   log.attempt("HAS_DERIVATIVE_CMUL", () => {
-    sthm(@derivatives.has_derivative_cmul())
+    sthm(@derivatives.thm("HAS_DERIVATIVE_CMUL"))
   })
   log.attempt("HAS_DERIVATIVE_CMUL_EQ", () => {
-    sthm(@derivatives.has_derivative_cmul_eq())
+    sthm(@derivatives.thm("HAS_DERIVATIVE_CMUL_EQ"))
   })
   log.attempt("HAS_DERIVATIVE_NEG", () => {
-    sthm(@derivatives.has_derivative_neg())
+    sthm(@derivatives.thm("HAS_DERIVATIVE_NEG"))
   })
   log.attempt("HAS_DERIVATIVE_NEG_EQ", () => {
-    sthm(@derivatives.has_derivative_neg_eq())
+    sthm(@derivatives.thm("HAS_DERIVATIVE_NEG_EQ"))
   })
   log.attempt("HAS_DERIVATIVE_ADD", () => {
-    sthm(@derivatives.has_derivative_add())
+    sthm(@derivatives.thm("HAS_DERIVATIVE_ADD"))
   })
   log.attempt("HAS_DERIVATIVE_SUB", () => {
-    sthm(@derivatives.has_derivative_sub())
+    sthm(@derivatives.thm("HAS_DERIVATIVE_SUB"))
   })
   log.attempt("HAS_DERIVATIVE_VSUM", () => {
-    sthm(@derivatives.has_derivative_vsum())
+    sthm(@derivatives.thm("HAS_DERIVATIVE_VSUM"))
   })
   log.attempt("HAS_DERIVATIVE_VSUM_NUMSEG", () => {
-    sthm(@derivatives.has_derivative_vsum_numseg())
+    sthm(@derivatives.thm("HAS_DERIVATIVE_VSUM_NUMSEG"))
   })
   log.attempt("HAS_DERIVATIVE_COMPONENTWISE_WITHIN", () => {
-    sthm(@derivatives.has_derivative_componentwise_within())
+    sthm(@derivatives.thm("HAS_DERIVATIVE_COMPONENTWISE_WITHIN"))
   })
   log.attempt("HAS_DERIVATIVE_COMPONENTWISE_AT", () => {
-    sthm(@derivatives.has_derivative_componentwise_at())
+    sthm(@derivatives.thm("HAS_DERIVATIVE_COMPONENTWISE_AT"))
   })
   log.attempt("HAS_DERIVATIVE_PASTECART_EQ", () => {
-    sthm(@derivatives.has_derivative_pastecart_eq())
+    sthm(@derivatives.thm("HAS_DERIVATIVE_PASTECART_EQ"))
   })
   log.attempt("HAS_DERIVATIVE_PASTECART", () => {
-    sthm(@derivatives.has_derivative_pastecart())
+    sthm(@derivatives.thm("HAS_DERIVATIVE_PASTECART"))
   })
   log.attempt("HAS_DERIVATIVE_VMUL_COMPONENT", () => {
-    sthm(@derivatives.has_derivative_vmul_component())
+    sthm(@derivatives.thm("HAS_DERIVATIVE_VMUL_COMPONENT"))
   })
   log.attempt("HAS_DERIVATIVE_VMUL_DROP", () => {
-    sthm(@derivatives.has_derivative_vmul_drop())
+    sthm(@derivatives.thm("HAS_DERIVATIVE_VMUL_DROP"))
   })
   log.attempt("HAS_DERIVATIVE_LIFT_DOT", () => {
-    sthm(@derivatives.has_derivative_lift_dot())
+    sthm(@derivatives.thm("HAS_DERIVATIVE_LIFT_DOT"))
   })
   log.attempt("HAS_DERIVATIVE_TRANSFORM_WITHIN", () => {
-    sthm(@derivatives.has_derivative_transform_within())
+    sthm(@derivatives.thm("HAS_DERIVATIVE_TRANSFORM_WITHIN"))
   })
   log.attempt("HAS_DERIVATIVE_TRANSFORM_AT", () => {
-    sthm(@derivatives.has_derivative_transform_at())
+    sthm(@derivatives.thm("HAS_DERIVATIVE_TRANSFORM_AT"))
   })
   log.attempt("HAS_DERIVATIVE_TRANSFORM_WITHIN_OPEN", () => {
-    sthm(@derivatives.has_derivative_transform_within_open())
+    sthm(@derivatives.thm("HAS_DERIVATIVE_TRANSFORM_WITHIN_OPEN"))
   })
-  log.attempt("differentiable", () => sthm(@derivatives.differentiable()))
-  log.attempt("differentiable_on", () => sthm(@derivatives.differentiable_on()))
+  log.attempt("differentiable", () => sthm(@derivatives.thm("differentiable")))
+  log.attempt("differentiable_on", () => sthm(@derivatives.thm("differentiable_on")))
   log.attempt("HAS_DERIVATIVE_IMP_DIFFERENTIABLE", () => {
-    sthm(@derivatives.has_derivative_imp_differentiable())
+    sthm(@derivatives.thm("HAS_DERIVATIVE_IMP_DIFFERENTIABLE"))
   })
   log.attempt("DIFFERENTIABLE_AT_WITHIN", () => {
-    sthm(@derivatives.differentiable_at_within())
+    sthm(@derivatives.thm("DIFFERENTIABLE_AT_WITHIN"))
   })
   log.attempt("DIFFERENTIABLE_WITHIN_OPEN", () => {
-    sthm(@derivatives.differentiable_within_open())
+    sthm(@derivatives.thm("DIFFERENTIABLE_WITHIN_OPEN"))
   })
   log.attempt("DIFFERENTIABLE_AT_IMP_DIFFERENTIABLE_ON", () => {
-    sthm(@derivatives.differentiable_at_imp_differentiable_on())
+    sthm(@derivatives.thm("DIFFERENTIABLE_AT_IMP_DIFFERENTIABLE_ON"))
   })
   log.attempt("DIFFERENTIABLE_ON_EQ_DIFFERENTIABLE_AT", () => {
-    sthm(@derivatives.differentiable_on_eq_differentiable_at())
+    sthm(@derivatives.thm("DIFFERENTIABLE_ON_EQ_DIFFERENTIABLE_AT"))
   })
   log.attempt("DIFFERENTIABLE_TRANSFORM_WITHIN", () => {
-    sthm(@derivatives.differentiable_transform_within())
+    sthm(@derivatives.thm("DIFFERENTIABLE_TRANSFORM_WITHIN"))
   })
   log.attempt("DIFFERENTIABLE_TRANSFORM_AT", () => {
-    sthm(@derivatives.differentiable_transform_at())
+    sthm(@derivatives.thm("DIFFERENTIABLE_TRANSFORM_AT"))
   })
   log.attempt("DIFFERENTIABLE_ON_EQ", () => {
-    sthm(@derivatives.differentiable_on_eq())
+    sthm(@derivatives.thm("DIFFERENTIABLE_ON_EQ"))
   })
   log.attempt("frechet_derivative", () => {
-    sthm(@derivatives.frechet_derivative())
+    sthm(@derivatives.thm("frechet_derivative"))
   })
   log.attempt("FRECHET_DERIVATIVE_WORKS", () => {
-    sthm(@derivatives.frechet_derivative_works())
+    sthm(@derivatives.thm("FRECHET_DERIVATIVE_WORKS"))
   })
   log.attempt("LINEAR_FRECHET_DERIVATIVE", () => {
-    sthm(@derivatives.linear_frechet_derivative())
+    sthm(@derivatives.thm("LINEAR_FRECHET_DERIVATIVE"))
   })
-  log.attempt("jacobian", () => sthm(@derivatives.jacobian()))
-  log.attempt("JACOBIAN_WORKS", () => sthm(@derivatives.jacobian_works()))
+  log.attempt("jacobian", () => sthm(@derivatives.thm("jacobian")))
+  log.attempt("JACOBIAN_WORKS", () => sthm(@derivatives.thm("JACOBIAN_WORKS")))
   log.attempt("LIM_MUL_NORM_WITHIN", () => {
-    sthm(@derivatives.lim_mul_norm_within())
+    sthm(@derivatives.thm("LIM_MUL_NORM_WITHIN"))
   })
   log.attempt("DIFFERENTIABLE_IMP_CONTINUOUS_WITHIN", () => {
-    sthm(@derivatives.differentiable_imp_continuous_within())
+    sthm(@derivatives.thm("DIFFERENTIABLE_IMP_CONTINUOUS_WITHIN"))
   })
   log.attempt("DIFFERENTIABLE_IMP_CONTINUOUS_AT", () => {
-    sthm(@derivatives.differentiable_imp_continuous_at())
+    sthm(@derivatives.thm("DIFFERENTIABLE_IMP_CONTINUOUS_AT"))
   })
   log.attempt("DIFFERENTIABLE_IMP_CONTINUOUS_ON", () => {
-    sthm(@derivatives.differentiable_imp_continuous_on())
+    sthm(@derivatives.thm("DIFFERENTIABLE_IMP_CONTINUOUS_ON"))
   })
   log.attempt("HAS_DERIVATIVE_WITHIN_SUBSET", () => {
-    sthm(@derivatives.has_derivative_within_subset())
+    sthm(@derivatives.thm("HAS_DERIVATIVE_WITHIN_SUBSET"))
   })
   log.attempt("DIFFERENTIABLE_WITHIN_SUBSET", () => {
-    sthm(@derivatives.differentiable_within_subset())
+    sthm(@derivatives.thm("DIFFERENTIABLE_WITHIN_SUBSET"))
   })
   log.attempt("DIFFERENTIABLE_ON_SUBSET", () => {
-    sthm(@derivatives.differentiable_on_subset())
+    sthm(@derivatives.thm("DIFFERENTIABLE_ON_SUBSET"))
   })
   log.attempt("DIFFERENTIABLE_ON_EMPTY", () => {
-    sthm(@derivatives.differentiable_on_empty())
+    sthm(@derivatives.thm("DIFFERENTIABLE_ON_EMPTY"))
   })
   log.attempt("HAS_DERIVATIVE_WITHIN_ALT", () => {
-    sthm(@derivatives.has_derivative_within_alt())
+    sthm(@derivatives.thm("HAS_DERIVATIVE_WITHIN_ALT"))
   })
   log.attempt("HAS_DERIVATIVE_AT_ALT", () => {
-    sthm(@derivatives.has_derivative_at_alt())
+    sthm(@derivatives.thm("HAS_DERIVATIVE_AT_ALT"))
   })
-  log.attempt("DIFF_CHAIN_WITHIN", () => sthm(@derivatives.diff_chain_within()))
-  log.attempt("DIFF_CHAIN_AT", () => sthm(@derivatives.diff_chain_at()))
+  log.attempt("DIFF_CHAIN_WITHIN", () => sthm(@derivatives.thm("DIFF_CHAIN_WITHIN")))
+  log.attempt("DIFF_CHAIN_AT", () => sthm(@derivatives.thm("DIFF_CHAIN_AT")))
   log.attempt("HAS_DERIVATIVE_WITHIN_REFLECT", () => {
-    sthm(@derivatives.has_derivative_within_reflect())
+    sthm(@derivatives.thm("HAS_DERIVATIVE_WITHIN_REFLECT"))
   })
   log.attempt("HAS_DERIVATIVE_AT_REFLECT", () => {
-    sthm(@derivatives.has_derivative_at_reflect())
+    sthm(@derivatives.thm("HAS_DERIVATIVE_AT_REFLECT"))
   })
   log.attempt("DIFFERENTIABLE_ON_REFLECT", () => {
-    sthm(@derivatives.differentiable_on_reflect())
+    sthm(@derivatives.thm("DIFFERENTIABLE_ON_REFLECT"))
   })
   log.attempt("DIFFERENTIABLE_LINEAR", () => {
-    sthm(@derivatives.differentiable_linear())
+    sthm(@derivatives.thm("DIFFERENTIABLE_LINEAR"))
   })
   log.attempt("DIFFERENTIABLE_CONST", () => {
-    sthm(@derivatives.differentiable_const())
+    sthm(@derivatives.thm("DIFFERENTIABLE_CONST"))
   })
-  log.attempt("DIFFERENTIABLE_ID", () => sthm(@derivatives.differentiable_id()))
+  log.attempt("DIFFERENTIABLE_ID", () => sthm(@derivatives.thm("DIFFERENTIABLE_ID")))
   log.attempt("DIFFERENTIABLE_LIFT_COMPONENT", () => {
-    sthm(@derivatives.differentiable_lift_component())
+    sthm(@derivatives.thm("DIFFERENTIABLE_LIFT_COMPONENT"))
   })
   log.attempt("DIFFERENTIABLE_CMUL", () => {
-    sthm(@derivatives.differentiable_cmul())
+    sthm(@derivatives.thm("DIFFERENTIABLE_CMUL"))
   })
   log.attempt("DIFFERENTIABLE_NEG", () => {
-    sthm(@derivatives.differentiable_neg())
+    sthm(@derivatives.thm("DIFFERENTIABLE_NEG"))
   })
   log.attempt("DIFFERENTIABLE_ADD", () => {
-    sthm(@derivatives.differentiable_add())
+    sthm(@derivatives.thm("DIFFERENTIABLE_ADD"))
   })
   log.attempt("DIFFERENTIABLE_SUB", () => {
-    sthm(@derivatives.differentiable_sub())
+    sthm(@derivatives.thm("DIFFERENTIABLE_SUB"))
   })
   log.attempt("DIFFERENTIABLE_VSUM", () => {
-    sthm(@derivatives.differentiable_vsum())
+    sthm(@derivatives.thm("DIFFERENTIABLE_VSUM"))
   })
   log.attempt("DIFFERENTIABLE_VSUM_NUMSEG", () => {
-    sthm(@derivatives.differentiable_vsum_numseg())
+    sthm(@derivatives.thm("DIFFERENTIABLE_VSUM_NUMSEG"))
   })
   log.attempt("DIFFERENTIABLE_CHAIN_AT", () => {
-    sthm(@derivatives.differentiable_chain_at())
+    sthm(@derivatives.thm("DIFFERENTIABLE_CHAIN_AT"))
   })
   log.attempt("DIFFERENTIABLE_CHAIN_WITHIN", () => {
-    sthm(@derivatives.differentiable_chain_within())
+    sthm(@derivatives.thm("DIFFERENTIABLE_CHAIN_WITHIN"))
   })
   log.attempt("DIFFERENTIABLE_COMPONENTWISE_WITHIN", () => {
-    sthm(@derivatives.differentiable_componentwise_within())
+    sthm(@derivatives.thm("DIFFERENTIABLE_COMPONENTWISE_WITHIN"))
   })
   log.attempt("DIFFERENTIABLE_COMPONENTWISE_AT", () => {
-    sthm(@derivatives.differentiable_componentwise_at())
+    sthm(@derivatives.thm("DIFFERENTIABLE_COMPONENTWISE_AT"))
   })
   log.attempt("DIFFERENTIABLE_ON_LINEAR", () => {
-    sthm(@derivatives.differentiable_on_linear())
+    sthm(@derivatives.thm("DIFFERENTIABLE_ON_LINEAR"))
   })
   log.attempt("DIFFERENTIABLE_ON_CONST", () => {
-    sthm(@derivatives.differentiable_on_const())
+    sthm(@derivatives.thm("DIFFERENTIABLE_ON_CONST"))
   })
   log.attempt("DIFFERENTIABLE_ON_ID", () => {
-    sthm(@derivatives.differentiable_on_id())
+    sthm(@derivatives.thm("DIFFERENTIABLE_ON_ID"))
   })
   log.attempt("DIFFERENTIABLE_ON_COMPOSE", () => {
-    sthm(@derivatives.differentiable_on_compose())
+    sthm(@derivatives.thm("DIFFERENTIABLE_ON_COMPOSE"))
   })
   log.attempt("DIFFERENTIABLE_ON_NEG", () => {
-    sthm(@derivatives.differentiable_on_neg())
+    sthm(@derivatives.thm("DIFFERENTIABLE_ON_NEG"))
   })
   log.attempt("DIFFERENTIABLE_ON_ADD", () => {
-    sthm(@derivatives.differentiable_on_add())
+    sthm(@derivatives.thm("DIFFERENTIABLE_ON_ADD"))
   })
   log.attempt("DIFFERENTIABLE_ON_SUB", () => {
-    sthm(@derivatives.differentiable_on_sub())
+    sthm(@derivatives.thm("DIFFERENTIABLE_ON_SUB"))
   })
   log.attempt("FRECHET_DERIVATIVE_UNIQUE_WITHIN", () => {
-    sthm(@derivatives.frechet_derivative_unique_within())
+    sthm(@derivatives.thm("FRECHET_DERIVATIVE_UNIQUE_WITHIN"))
   })
   log.attempt("FRECHET_DERIVATIVE_UNIQUE_AT", () => {
-    sthm(@derivatives.frechet_derivative_unique_at())
+    sthm(@derivatives.thm("FRECHET_DERIVATIVE_UNIQUE_AT"))
   })
   log.attempt("HAS_FRECHET_DERIVATIVE_UNIQUE_AT", () => {
-    sthm(@derivatives.has_frechet_derivative_unique_at())
+    sthm(@derivatives.thm("HAS_FRECHET_DERIVATIVE_UNIQUE_AT"))
   })
   log.attempt("FRECHET_DERIVATIVE_CONST_AT", () => {
-    sthm(@derivatives.frechet_derivative_const_at())
+    sthm(@derivatives.thm("FRECHET_DERIVATIVE_CONST_AT"))
   })
   log.attempt("FRECHET_DERIVATIVE_UNIQUE_WITHIN_CLOSED_INTERVAL", () => {
-    sthm(@derivatives.frechet_derivative_unique_within_closed_interval())
+    sthm(@derivatives.thm("FRECHET_DERIVATIVE_UNIQUE_WITHIN_CLOSED_INTERVAL"))
   })
   log.attempt("FRECHET_DERIVATIVE_UNIQUE_WITHIN_OPEN_INTERVAL", () => {
-    sthm(@derivatives.frechet_derivative_unique_within_open_interval())
+    sthm(@derivatives.thm("FRECHET_DERIVATIVE_UNIQUE_WITHIN_OPEN_INTERVAL"))
   })
   log.attempt("FRECHET_DERIVATIVE_AT", () => {
-    sthm(@derivatives.frechet_derivative_at())
+    sthm(@derivatives.thm("FRECHET_DERIVATIVE_AT"))
   })
   log.attempt("FRECHET_DERIVATIVE_WITHIN_CLOSED_INTERVAL", () => {
-    sthm(@derivatives.frechet_derivative_within_closed_interval())
+    sthm(@derivatives.thm("FRECHET_DERIVATIVE_WITHIN_CLOSED_INTERVAL"))
   })
   log.attempt("DIFFERENTIAL_COMPONENT_POS_AT_MINIMUM", () => {
-    sthm(@derivatives.differential_component_pos_at_minimum())
+    sthm(@derivatives.thm("DIFFERENTIAL_COMPONENT_POS_AT_MINIMUM"))
   })
   log.attempt("DIFFERENTIAL_COMPONENT_NEG_AT_MAXIMUM", () => {
-    sthm(@derivatives.differential_component_neg_at_maximum())
+    sthm(@derivatives.thm("DIFFERENTIAL_COMPONENT_NEG_AT_MAXIMUM"))
   })
   log.attempt("DROP_DIFFERENTIAL_POS_AT_MINIMUM", () => {
-    sthm(@derivatives.drop_differential_pos_at_minimum())
+    sthm(@derivatives.thm("DROP_DIFFERENTIAL_POS_AT_MINIMUM"))
   })
   log.attempt("DROP_DIFFERENTIAL_NEG_AT_MAXIMUM", () => {
-    sthm(@derivatives.drop_differential_neg_at_maximum())
+    sthm(@derivatives.thm("DROP_DIFFERENTIAL_NEG_AT_MAXIMUM"))
   })
   log.attempt("DIFFERENTIAL_COMPONENT_ZERO_AT_MAXMIN", () => {
-    sthm(@derivatives.differential_component_zero_at_maxmin())
+    sthm(@derivatives.thm("DIFFERENTIAL_COMPONENT_ZERO_AT_MAXMIN"))
   })
   log.attempt("DIFFERENTIAL_ZERO_MAXMIN_COMPONENT", () => {
-    sthm(@derivatives.differential_zero_maxmin_component())
+    sthm(@derivatives.thm("DIFFERENTIAL_ZERO_MAXMIN_COMPONENT"))
   })
   log.attempt("DIFFERENTIAL_ZERO_MAXMIN", () => {
-    sthm(@derivatives.differential_zero_maxmin())
+    sthm(@derivatives.thm("DIFFERENTIAL_ZERO_MAXMIN"))
   })
-  log.attempt("ROLLE", () => sthm(@derivatives.rolle()))
-  log.attempt("MVT", () => sthm(@derivatives.mvt()))
-  log.attempt("MVT_SIMPLE", () => sthm(@derivatives.mvt_simple()))
-  log.attempt("MVT_VERY_SIMPLE", () => sthm(@derivatives.mvt_very_simple()))
-  log.attempt("MVT_SEGMENT", () => sthm(@derivatives.mvt_segment()))
+  log.attempt("ROLLE", () => sthm(@derivatives.thm("ROLLE")))
+  log.attempt("MVT", () => sthm(@derivatives.thm("MVT")))
+  log.attempt("MVT_SIMPLE", () => sthm(@derivatives.thm("MVT_SIMPLE")))
+  log.attempt("MVT_VERY_SIMPLE", () => sthm(@derivatives.thm("MVT_VERY_SIMPLE")))
+  log.attempt("MVT_SEGMENT", () => sthm(@derivatives.thm("MVT_SEGMENT")))
   log.attempt("MVT_SEGMENT_SIMPLE", () => {
-    sthm(@derivatives.mvt_segment_simple())
+    sthm(@derivatives.thm("MVT_SEGMENT_SIMPLE"))
   })
-  log.attempt("MVT_GENERAL", () => sthm(@derivatives.mvt_general()))
+  log.attempt("MVT_GENERAL", () => sthm(@derivatives.thm("MVT_GENERAL")))
   log.attempt("DIFFERENTIABLE_BOUND", () => {
-    sthm(@derivatives.differentiable_bound())
+    sthm(@derivatives.thm("DIFFERENTIABLE_BOUND"))
   })
   log.attempt("ONORM_DERIVATIVES_LE", () => {
-    sthm(@derivatives.onorm_derivatives_le())
+    sthm(@derivatives.thm("ONORM_DERIVATIVES_LE"))
   })
   log.attempt("HAS_DERIVATIVE_ZERO_CONSTANT", () => {
-    sthm(@derivatives.has_derivative_zero_constant())
+    sthm(@derivatives.thm("HAS_DERIVATIVE_ZERO_CONSTANT"))
   })
   log.attempt("HAS_DERIVATIVE_ZERO_UNIQUE", () => {
-    sthm(@derivatives.has_derivative_zero_unique())
+    sthm(@derivatives.thm("HAS_DERIVATIVE_ZERO_UNIQUE"))
   })
   log.attempt("HAS_DERIVATIVE_ZERO_CONNECTED_CONSTANT", () => {
-    sthm(@derivatives.has_derivative_zero_connected_constant())
+    sthm(@derivatives.thm("HAS_DERIVATIVE_ZERO_CONNECTED_CONSTANT"))
   })
   log.attempt("HAS_DERIVATIVE_ZERO_CONNECTED_UNIQUE", () => {
-    sthm(@derivatives.has_derivative_zero_connected_unique())
+    sthm(@derivatives.thm("HAS_DERIVATIVE_ZERO_CONNECTED_UNIQUE"))
   })
   log.attempt("DIFFERENTIABLE_DISCRETE_PREIMAGES", () => {
-    sthm(@derivatives.differentiable_discrete_preimages())
+    sthm(@derivatives.thm("DIFFERENTIABLE_DISCRETE_PREIMAGES"))
   })
   log.attempt("DIFFERENTIABLE_DISCRETE_PREIMAGES_CLOSED", () => {
-    sthm(@derivatives.differentiable_discrete_preimages_closed())
+    sthm(@derivatives.thm("DIFFERENTIABLE_DISCRETE_PREIMAGES_CLOSED"))
   })
   log.attempt("DIFFERENTIABLE_COUNTABLE_PREIMAGES", () => {
-    sthm(@derivatives.differentiable_countable_preimages())
+    sthm(@derivatives.thm("DIFFERENTIABLE_COUNTABLE_PREIMAGES"))
   })
   log.attempt("DIFFERENTIABLE_FINITE_PREIMAGES", () => {
-    sthm(@derivatives.differentiable_finite_preimages())
+    sthm(@derivatives.thm("DIFFERENTIABLE_FINITE_PREIMAGES"))
   })
   log.attempt("DIFFERENTIABLE_FINITE_PREIMAGES_GEN", () => {
-    sthm(@derivatives.differentiable_finite_preimages_gen())
+    sthm(@derivatives.thm("DIFFERENTIABLE_FINITE_PREIMAGES_GEN"))
   })
   log.attempt("HAS_DERIVATIVE_INVERSE_WITHIN", () => {
-    sthm(@derivatives.has_derivative_inverse_within())
+    sthm(@derivatives.thm("HAS_DERIVATIVE_INVERSE_WITHIN"))
   })
   log.attempt("HAS_DERIVATIVE_INVERSE_BASIC", () => {
-    sthm(@derivatives.has_derivative_inverse_basic())
+    sthm(@derivatives.thm("HAS_DERIVATIVE_INVERSE_BASIC"))
   })
   log.attempt("HAS_DERIVATIVE_INVERSE_BASIC_X", () => {
-    sthm(@derivatives.has_derivative_inverse_basic_x())
+    sthm(@derivatives.thm("HAS_DERIVATIVE_INVERSE_BASIC_X"))
   })
   log.attempt("HAS_DERIVATIVE_INVERSE_DIEUDONNE", () => {
-    sthm(@derivatives.has_derivative_inverse_dieudonne())
+    sthm(@derivatives.thm("HAS_DERIVATIVE_INVERSE_DIEUDONNE"))
   })
   log.attempt("HAS_DERIVATIVE_INVERSE", () => {
-    sthm(@derivatives.has_derivative_inverse())
+    sthm(@derivatives.thm("HAS_DERIVATIVE_INVERSE"))
   })
   log.attempt("BROUWER_SURJECTIVE", () => {
-    sthm(@derivatives.brouwer_surjective())
+    sthm(@derivatives.thm("BROUWER_SURJECTIVE"))
   })
   log.attempt("BROUWER_SURJECTIVE_CBALL", () => {
-    sthm(@derivatives.brouwer_surjective_cball())
+    sthm(@derivatives.thm("BROUWER_SURJECTIVE_CBALL"))
   })
   log.attempt("SUSSMANN_OPEN_MAPPING", () => {
-    sthm(@derivatives.sussmann_open_mapping())
+    sthm(@derivatives.thm("SUSSMANN_OPEN_MAPPING"))
   })
   log.attempt("DIFFERENTIABLE_IMP_OPEN_MAP_GEN", () => {
-    sthm(@derivatives.differentiable_imp_open_map_gen())
+    sthm(@derivatives.thm("DIFFERENTIABLE_IMP_OPEN_MAP_GEN"))
   })
   log.attempt("DIFFERENTIABLE_IMP_OPEN_MAP", () => {
-    sthm(@derivatives.differentiable_imp_open_map())
+    sthm(@derivatives.thm("DIFFERENTIABLE_IMP_OPEN_MAP"))
   })
   log.attempt("DIFFERENTIABLE_IMP_OPEN_MAP_ALT", () => {
-    sthm(@derivatives.differentiable_imp_open_map_alt())
+    sthm(@derivatives.thm("DIFFERENTIABLE_IMP_OPEN_MAP_ALT"))
   })
   log.attempt("HAS_DERIVATIVE_INVERSE_STRONG", () => {
-    sthm(@derivatives.has_derivative_inverse_strong())
+    sthm(@derivatives.thm("HAS_DERIVATIVE_INVERSE_STRONG"))
   })
   log.attempt("HAS_DERIVATIVE_INVERSE_STRONG_X", () => {
-    sthm(@derivatives.has_derivative_inverse_strong_x())
+    sthm(@derivatives.thm("HAS_DERIVATIVE_INVERSE_STRONG_X"))
   })
   log.attempt("HAS_DERIVATIVE_INVERSE_ON", () => {
-    sthm(@derivatives.has_derivative_inverse_on())
+    sthm(@derivatives.thm("HAS_DERIVATIVE_INVERSE_ON"))
   })
   log.attempt("HAS_DERIVATIVE_SEQUENCE_LIPSCHITZ", () => {
-    sthm(@derivatives.has_derivative_sequence_lipschitz())
+    sthm(@derivatives.thm("HAS_DERIVATIVE_SEQUENCE_LIPSCHITZ"))
   })
   log.attempt("HAS_DERIVATIVE_SEQUENCE", () => {
-    sthm(@derivatives.has_derivative_sequence())
+    sthm(@derivatives.thm("HAS_DERIVATIVE_SEQUENCE"))
   })
   log.attempt("HAS_ANTIDERIVATIVE_SEQUENCE", () => {
-    sthm(@derivatives.has_antiderivative_sequence())
+    sthm(@derivatives.thm("HAS_ANTIDERIVATIVE_SEQUENCE"))
   })
   log.attempt("HAS_ANTIDERIVATIVE_LIMIT", () => {
-    sthm(@derivatives.has_antiderivative_limit())
+    sthm(@derivatives.thm("HAS_ANTIDERIVATIVE_LIMIT"))
   })
   log.attempt("HAS_DERIVATIVE_SERIES", () => {
-    sthm(@derivatives.has_derivative_series())
+    sthm(@derivatives.thm("HAS_DERIVATIVE_SERIES"))
   })
   log.attempt("HAS_DERIVATIVE_BILINEAR_WITHIN", () => {
-    sthm(@derivatives.has_derivative_bilinear_within())
+    sthm(@derivatives.thm("HAS_DERIVATIVE_BILINEAR_WITHIN"))
   })
   log.attempt("HAS_DERIVATIVE_BILINEAR_AT", () => {
-    sthm(@derivatives.has_derivative_bilinear_at())
+    sthm(@derivatives.thm("HAS_DERIVATIVE_BILINEAR_AT"))
   })
   log.attempt("BILINEAR_DIFFERENTIABLE_AT_COMPOSE", () => {
-    sthm(@derivatives.bilinear_differentiable_at_compose())
+    sthm(@derivatives.thm("BILINEAR_DIFFERENTIABLE_AT_COMPOSE"))
   })
   log.attempt("BILINEAR_DIFFERENTIABLE_WITHIN_COMPOSE", () => {
-    sthm(@derivatives.bilinear_differentiable_within_compose())
+    sthm(@derivatives.thm("BILINEAR_DIFFERENTIABLE_WITHIN_COMPOSE"))
   })
   log.attempt("BILINEAR_DIFFERENTIABLE_ON_COMPOSE", () => {
-    sthm(@derivatives.bilinear_differentiable_on_compose())
+    sthm(@derivatives.thm("BILINEAR_DIFFERENTIABLE_ON_COMPOSE"))
   })
   log.attempt("DIFFERENTIABLE_AT_LIFT_DOT2", () => {
-    sthm(@derivatives.differentiable_at_lift_dot2())
+    sthm(@derivatives.thm("DIFFERENTIABLE_AT_LIFT_DOT2"))
   })
   log.attempt("DIFFERENTIABLE_WITHIN_LIFT_DOT2", () => {
-    sthm(@derivatives.differentiable_within_lift_dot2())
+    sthm(@derivatives.thm("DIFFERENTIABLE_WITHIN_LIFT_DOT2"))
   })
   log.attempt("DIFFERENTIABLE_ON_LIFT_DOT2", () => {
-    sthm(@derivatives.differentiable_on_lift_dot2())
+    sthm(@derivatives.thm("DIFFERENTIABLE_ON_LIFT_DOT2"))
   })
   log.attempt("HAS_DERIVATIVE_MUL_WITHIN", () => {
-    sthm(@derivatives.has_derivative_mul_within())
+    sthm(@derivatives.thm("HAS_DERIVATIVE_MUL_WITHIN"))
   })
   log.attempt("HAS_DERIVATIVE_MUL_AT", () => {
-    sthm(@derivatives.has_derivative_mul_at())
+    sthm(@derivatives.thm("HAS_DERIVATIVE_MUL_AT"))
   })
   log.attempt("HAS_DERIVATIVE_SQNORM_AT", () => {
-    sthm(@derivatives.has_derivative_sqnorm_at())
+    sthm(@derivatives.thm("HAS_DERIVATIVE_SQNORM_AT"))
   })
   log.attempt("DIFFERENTIABLE_MUL_WITHIN", () => {
-    sthm(@derivatives.differentiable_mul_within())
+    sthm(@derivatives.thm("DIFFERENTIABLE_MUL_WITHIN"))
   })
   log.attempt("DIFFERENTIABLE_MUL_AT", () => {
-    sthm(@derivatives.differentiable_mul_at())
+    sthm(@derivatives.thm("DIFFERENTIABLE_MUL_AT"))
   })
   log.attempt("DIFFERENTIABLE_SQNORM_AT", () => {
-    sthm(@derivatives.differentiable_sqnorm_at())
+    sthm(@derivatives.thm("DIFFERENTIABLE_SQNORM_AT"))
   })
   log.attempt("DIFFERENTIABLE_ON_MUL", () => {
-    sthm(@derivatives.differentiable_on_mul())
+    sthm(@derivatives.thm("DIFFERENTIABLE_ON_MUL"))
   })
   log.attempt("DIFFERENTIABLE_ON_SQNORM", () => {
-    sthm(@derivatives.differentiable_on_sqnorm())
+    sthm(@derivatives.thm("DIFFERENTIABLE_ON_SQNORM"))
   })
   log.attempt("BAIRE1_PARTIAL_DERIVATIVES", () => {
-    sthm(@derivatives.baire1_partial_derivatives())
+    sthm(@derivatives.thm("BAIRE1_PARTIAL_DERIVATIVES"))
   })
   log.attempt("BAIRE1_DET_JACOBIAN", () => {
-    sthm(@derivatives.baire1_det_jacobian())
+    sthm(@derivatives.thm("BAIRE1_DET_JACOBIAN"))
   })
   log.attempt("GATEAUX_DERIVATIVE_WITHIN", () => {
-    sthm(@derivatives.gateaux_derivative_within())
+    sthm(@derivatives.thm("GATEAUX_DERIVATIVE_WITHIN"))
   })
   log.attempt("GATEAUX_DERIVATIVE", () => {
-    sthm(@derivatives.gateaux_derivative())
+    sthm(@derivatives.thm("GATEAUX_DERIVATIVE"))
   })
   log.attempt("GATEAUX_DERIVATIVE_LIPSCHITZ", () => {
-    sthm(@derivatives.gateaux_derivative_lipschitz())
+    sthm(@derivatives.thm("GATEAUX_DERIVATIVE_LIPSCHITZ"))
   })
   log.attempt("INVERSE_FUNCTION_THEOREM", () => {
-    sthm(@derivatives.inverse_function_theorem())
+    sthm(@derivatives.thm("INVERSE_FUNCTION_THEOREM"))
   })
   log.attempt("JACOBIAN_SIGN_INVARIANCE", () => {
-    sthm(@derivatives.jacobian_sign_invariance())
+    sthm(@derivatives.thm("JACOBIAN_SIGN_INVARIANCE"))
   })
   log.attempt("HAS_DERIVATIVE_LOCALLY_INJECTIVE", () => {
-    sthm(@derivatives.has_derivative_locally_injective())
+    sthm(@derivatives.thm("HAS_DERIVATIVE_LOCALLY_INJECTIVE"))
   })
   log.attempt("INVERSE_FUNCTION_THEOREM_C1_POINTWISE", () => {
-    sthm(@derivatives.inverse_function_theorem_c1_pointwise())
+    sthm(@derivatives.thm("INVERSE_FUNCTION_THEOREM_C1_POINTWISE"))
   })
   log.attempt("INVERSE_FUNCTION_C1", () => {
-    sthm(@derivatives.inverse_function_c1())
+    sthm(@derivatives.thm("INVERSE_FUNCTION_C1"))
   })
   log.attempt("INVERSE_FUNCTION_THEOREM_GLOBAL", () => {
-    sthm(@derivatives.inverse_function_theorem_global())
+    sthm(@derivatives.thm("INVERSE_FUNCTION_THEOREM_GLOBAL"))
   })
   log.attempt("INVERSE_FUNCTION_THEOREM_SUBSPACE", () => {
-    sthm(@derivatives.inverse_function_theorem_subspace())
+    sthm(@derivatives.thm("INVERSE_FUNCTION_THEOREM_SUBSPACE"))
   })
   log.attempt("INVERSE_FUNCTION_THEOREM_AFFINE", () => {
-    sthm(@derivatives.inverse_function_theorem_affine())
+    sthm(@derivatives.thm("INVERSE_FUNCTION_THEOREM_AFFINE"))
   })
   log.attempt("has_vector_derivative", () => {
-    sthm(@derivatives.has_vector_derivative())
+    sthm(@derivatives.thm("has_vector_derivative"))
   })
-  log.attempt("vector_derivative", () => sthm(@derivatives.vector_derivative()))
+  log.attempt("vector_derivative", () => sthm(@derivatives.thm("vector_derivative")))
   log.attempt("VECTOR_DERIVATIVE_WORKS", () => {
-    sthm(@derivatives.vector_derivative_works())
+    sthm(@derivatives.thm("VECTOR_DERIVATIVE_WORKS"))
   })
   log.attempt("VECTOR_DIFFERENTIABLE", () => {
-    sthm(@derivatives.vector_differentiable())
+    sthm(@derivatives.thm("VECTOR_DIFFERENTIABLE"))
   })
   log.attempt("HAS_VECTOR_DERIVATIVE_IMP_DIFFERENTIABLE", () => {
-    sthm(@derivatives.has_vector_derivative_imp_differentiable())
+    sthm(@derivatives.thm("HAS_VECTOR_DERIVATIVE_IMP_DIFFERENTIABLE"))
   })
   log.attempt("VECTOR_DERIVATIVE_UNIQUE_AT", () => {
-    sthm(@derivatives.vector_derivative_unique_at())
+    sthm(@derivatives.thm("VECTOR_DERIVATIVE_UNIQUE_AT"))
   })
   log.attempt("VECTOR_DERIVATIVE_AT", () => {
-    sthm(@derivatives.vector_derivative_at())
+    sthm(@derivatives.thm("VECTOR_DERIVATIVE_AT"))
   })
   log.attempt("HAS_VECTOR_DERIVATIVE_COMPONENTWISE_WITHIN", () => {
-    sthm(@derivatives.has_vector_derivative_componentwise_within())
+    sthm(@derivatives.thm("HAS_VECTOR_DERIVATIVE_COMPONENTWISE_WITHIN"))
   })
   log.attempt("HAS_VECTOR_DERIVATIVE_COMPONENTWISE_AT", () => {
-    sthm(@derivatives.has_vector_derivative_componentwise_at())
+    sthm(@derivatives.thm("HAS_VECTOR_DERIVATIVE_COMPONENTWISE_AT"))
   })
   log.attempt("HAS_VECTOR_DERIVATIVE_LIFT_COMPONENT_WITHIN", () => {
-    sthm(@derivatives.has_vector_derivative_lift_component_within())
+    sthm(@derivatives.thm("HAS_VECTOR_DERIVATIVE_LIFT_COMPONENT_WITHIN"))
   })
   log.attempt("HAS_VECTOR_DERIVATIVE_LIFT_COMPONENT_AT", () => {
-    sthm(@derivatives.has_vector_derivative_lift_component_at())
+    sthm(@derivatives.thm("HAS_VECTOR_DERIVATIVE_LIFT_COMPONENT_AT"))
   })
   log.attempt("HAS_VECTOR_DERIVATIVE_WITHIN_1D", () => {
-    sthm(@derivatives.has_vector_derivative_within_1d())
+    sthm(@derivatives.thm("HAS_VECTOR_DERIVATIVE_WITHIN_1D"))
   })
   log.attempt("HAS_VECTOR_DERIVATIVE_AT_1D", () => {
-    sthm(@derivatives.has_vector_derivative_at_1d())
+    sthm(@derivatives.thm("HAS_VECTOR_DERIVATIVE_AT_1D"))
   })
   log.attempt("VECTOR_DERIVATIVE_UNIQUE_WITHIN", () => {
-    sthm(@derivatives.vector_derivative_unique_within())
+    sthm(@derivatives.thm("VECTOR_DERIVATIVE_UNIQUE_WITHIN"))
   })
   log.attempt("VECTOR_DERIVATIVE_UNIQUE_WITHIN_CLOSED_INTERVAL", () => {
-    sthm(@derivatives.vector_derivative_unique_within_closed_interval())
+    sthm(@derivatives.thm("VECTOR_DERIVATIVE_UNIQUE_WITHIN_CLOSED_INTERVAL"))
   })
   log.attempt("VECTOR_DERIVATIVE_WITHIN_CLOSED_INTERVAL", () => {
-    sthm(@derivatives.vector_derivative_within_closed_interval())
+    sthm(@derivatives.thm("VECTOR_DERIVATIVE_WITHIN_CLOSED_INTERVAL"))
   })
   log.attempt("HAS_VECTOR_DERIVATIVE_WITHIN_SUBSET", () => {
-    sthm(@derivatives.has_vector_derivative_within_subset())
+    sthm(@derivatives.thm("HAS_VECTOR_DERIVATIVE_WITHIN_SUBSET"))
   })
   log.attempt("HAS_VECTOR_DERIVATIVE_CONST", () => {
-    sthm(@derivatives.has_vector_derivative_const())
+    sthm(@derivatives.thm("HAS_VECTOR_DERIVATIVE_CONST"))
   })
   log.attempt("VECTOR_DERIVATIVE_CONST_AT", () => {
-    sthm(@derivatives.vector_derivative_const_at())
+    sthm(@derivatives.thm("VECTOR_DERIVATIVE_CONST_AT"))
   })
   log.attempt("HAS_VECTOR_DERIVATIVE_ID", () => {
-    sthm(@derivatives.has_vector_derivative_id())
+    sthm(@derivatives.thm("HAS_VECTOR_DERIVATIVE_ID"))
   })
   log.attempt("HAS_VECTOR_DERIVATIVE_CMUL", () => {
-    sthm(@derivatives.has_vector_derivative_cmul())
+    sthm(@derivatives.thm("HAS_VECTOR_DERIVATIVE_CMUL"))
   })
   log.attempt("HAS_VECTOR_DERIVATIVE_CMUL_EQ", () => {
-    sthm(@derivatives.has_vector_derivative_cmul_eq())
+    sthm(@derivatives.thm("HAS_VECTOR_DERIVATIVE_CMUL_EQ"))
   })
   log.attempt("HAS_VECTOR_DERIVATIVE_NEG", () => {
-    sthm(@derivatives.has_vector_derivative_neg())
+    sthm(@derivatives.thm("HAS_VECTOR_DERIVATIVE_NEG"))
   })
   log.attempt("HAS_VECTOR_DERIVATIVE_NEG_EQ", () => {
-    sthm(@derivatives.has_vector_derivative_neg_eq())
+    sthm(@derivatives.thm("HAS_VECTOR_DERIVATIVE_NEG_EQ"))
   })
   log.attempt("HAS_VECTOR_DERIVATIVE_ADD", () => {
-    sthm(@derivatives.has_vector_derivative_add())
+    sthm(@derivatives.thm("HAS_VECTOR_DERIVATIVE_ADD"))
   })
   log.attempt("HAS_VECTOR_DERIVATIVE_SUB", () => {
-    sthm(@derivatives.has_vector_derivative_sub())
+    sthm(@derivatives.thm("HAS_VECTOR_DERIVATIVE_SUB"))
   })
   log.attempt("HAS_VECTOR_DERIVATIVE_BILINEAR_WITHIN", () => {
-    sthm(@derivatives.has_vector_derivative_bilinear_within())
+    sthm(@derivatives.thm("HAS_VECTOR_DERIVATIVE_BILINEAR_WITHIN"))
   })
   log.attempt("HAS_VECTOR_DERIVATIVE_BILINEAR_AT", () => {
-    sthm(@derivatives.has_vector_derivative_bilinear_at())
+    sthm(@derivatives.thm("HAS_VECTOR_DERIVATIVE_BILINEAR_AT"))
   })
   log.attempt("HAS_VECTOR_DERIVATIVE_AT_WITHIN", () => {
-    sthm(@derivatives.has_vector_derivative_at_within())
+    sthm(@derivatives.thm("HAS_VECTOR_DERIVATIVE_AT_WITHIN"))
   })
   log.attempt("HAS_VECTOR_DERIVATIVE_TRANSFORM_WITHIN", () => {
-    sthm(@derivatives.has_vector_derivative_transform_within())
+    sthm(@derivatives.thm("HAS_VECTOR_DERIVATIVE_TRANSFORM_WITHIN"))
   })
   log.attempt("HAS_VECTOR_DERIVATIVE_TRANSFORM_AT", () => {
-    sthm(@derivatives.has_vector_derivative_transform_at())
+    sthm(@derivatives.thm("HAS_VECTOR_DERIVATIVE_TRANSFORM_AT"))
   })
   log.attempt("HAS_VECTOR_DERIVATIVE_TRANSFORM_WITHIN_OPEN", () => {
-    sthm(@derivatives.has_vector_derivative_transform_within_open())
+    sthm(@derivatives.thm("HAS_VECTOR_DERIVATIVE_TRANSFORM_WITHIN_OPEN"))
   })
   log.attempt("VECTOR_DIFF_CHAIN_AT", () => {
-    sthm(@derivatives.vector_diff_chain_at())
+    sthm(@derivatives.thm("VECTOR_DIFF_CHAIN_AT"))
   })
   log.attempt("VECTOR_DIFF_CHAIN_WITHIN", () => {
-    sthm(@derivatives.vector_diff_chain_within())
+    sthm(@derivatives.thm("VECTOR_DIFF_CHAIN_WITHIN"))
   })
   log.attempt("VECTOR_DIFFERENTIABLE_BOUND", () => {
-    sthm(@derivatives.vector_differentiable_bound())
+    sthm(@derivatives.thm("VECTOR_DIFFERENTIABLE_BOUND"))
   })
   log.attempt("HAS_BOUNDED_VECTOR_DERIVATIVE_IMP_LIPSCHITZ", () => {
-    sthm(@derivatives.has_bounded_vector_derivative_imp_lipschitz())
+    sthm(@derivatives.thm("HAS_BOUNDED_VECTOR_DERIVATIVE_IMP_LIPSCHITZ"))
   })
   log.attempt("RESTRICTION_HAS_DERIVATIVE", () => {
-    sthm(@derivatives.restriction_has_derivative())
+    sthm(@derivatives.thm("RESTRICTION_HAS_DERIVATIVE"))
   })
   log.attempt("BAIRE1_VECTOR_DERIVATIVE", () => {
-    sthm(@derivatives.baire1_vector_derivative())
+    sthm(@derivatives.thm("BAIRE1_VECTOR_DERIVATIVE"))
   })
   log.attempt("VECTOR_DERIVATIVE_INCREASING_WITHIN", () => {
-    sthm(@derivatives.vector_derivative_increasing_within())
+    sthm(@derivatives.thm("VECTOR_DERIVATIVE_INCREASING_WITHIN"))
   })
   log.attempt("NORM_VECTOR_DERIVATIVES_LE_WITHIN", () => {
-    sthm(@derivatives.norm_vector_derivatives_le_within())
+    sthm(@derivatives.thm("NORM_VECTOR_DERIVATIVES_LE_WITHIN"))
   })
   log.attempt("NORM_VECTOR_DERIVATIVES_LE_AT", () => {
-    sthm(@derivatives.norm_vector_derivatives_le_at())
+    sthm(@derivatives.thm("NORM_VECTOR_DERIVATIVES_LE_AT"))
   })
   log.attempt("CONVEX_ON_DERIVATIVE_SECANT_IMP", () => {
-    sthm(@derivatives.convex_on_derivative_secant_imp())
+    sthm(@derivatives.thm("CONVEX_ON_DERIVATIVE_SECANT_IMP"))
   })
   log.attempt("CONVEX_ON_SECANT_DERIVATIVE_IMP", () => {
-    sthm(@derivatives.convex_on_secant_derivative_imp())
+    sthm(@derivatives.thm("CONVEX_ON_SECANT_DERIVATIVE_IMP"))
   })
   log.attempt("CONVEX_ON_DERIVATIVES_IMP", () => {
-    sthm(@derivatives.convex_on_derivatives_imp())
+    sthm(@derivatives.thm("CONVEX_ON_DERIVATIVES_IMP"))
   })
   log.attempt("CONVEX_ON_DERIVATIVE_SECANT", () => {
-    sthm(@derivatives.convex_on_derivative_secant())
+    sthm(@derivatives.thm("CONVEX_ON_DERIVATIVE_SECANT"))
   })
   log.attempt("CONVEX_ON_DERIVATIVES", () => {
-    sthm(@derivatives.convex_on_derivatives())
+    sthm(@derivatives.thm("CONVEX_ON_DERIVATIVES"))
   })
   log.attempt("CONVEX_ON_SECANT_DERIVATIVE", () => {
-    sthm(@derivatives.convex_on_secant_derivative())
+    sthm(@derivatives.thm("CONVEX_ON_SECANT_DERIVATIVE"))
   })
   // END generated theorem list
   let _ = @term_syntax.parse_term

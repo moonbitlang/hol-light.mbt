@@ -22,13 +22,13 @@ test "RichterHilbertAxiomGeometry/readable matches RichterHilbertAxiomGeometry/r
   log.show_theory_trace("RichterHilbertAxiomGeometry/readable")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("SKOLEM_THM_GEN", () => sthm(@readable.skolem_thm_gen()))
-  log.attempt("MOD_MOD_REFL'", () => sthm(@readable.mod_mod_refl_p()))
-  log.attempt("NSQRT_2", () => sthm(@readable.nsqrt_2()))
-  log.attempt("EXP_2", () => sthm(@readable.exp_2()))
-  log.attempt("binom", () => sthm(@readable.binom()))
-  log.attempt("BINOM_LT", () => sthm(@readable.binom_lt()))
-  log.attempt("BINOMIAL_THEOREM", () => sthm(@readable.binomial_theorem()))
+  log.attempt("SKOLEM_THM_GEN", () => sthm(@readable.thm("SKOLEM_THM_GEN")))
+  log.attempt("MOD_MOD_REFL'", () => sthm(@readable.thm("MOD_MOD_REFL'")))
+  log.attempt("NSQRT_2", () => sthm(@readable.thm("NSQRT_2")))
+  log.attempt("EXP_2", () => sthm(@readable.thm("EXP_2")))
+  log.attempt("binom", () => sthm(@readable.thm("binom")))
+  log.attempt("BINOM_LT", () => sthm(@readable.thm("BINOM_LT")))
+  log.attempt("BINOMIAL_THEOREM", () => sthm(@readable.thm("BINOMIAL_THEOREM")))
   // END generated theorem list
   let tm = @term_syntax.parse_term
   log.attempt("types", () => {

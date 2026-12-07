@@ -949,7 +949,7 @@ fn[TA] insertan(
     raise Failure("insertan: loop")
   } else {
     otheranc.prepend(
-      (p_p, ouranc.prepend(((@list.List([]), t_p), (0L, @bool.truth())))),
+      (p_p, ouranc.prepend(((@list.List([]), t_p), (0L, @bool.thm("TRUTH"))))),
     )
   }
 }
@@ -2327,7 +2327,7 @@ pub fn make_hol_contrapos(x : (Int64, @kernel.Thm)) -> @kernel.Thm raise {
 /// clear_contrapos_cache, make_hol_contrapos
 fn step_14() -> Unit raise {
   let disj_ac : (@kernel.Term) -> @kernel.Thm raise = @theorems.ac(
-    @theorems.disj_aci(),
+    @theorems.thm("DISJ_ACI"),
   )
   let imp_conv : (@kernel.Term) -> @kernel.Thm raise = @simp.rewr_conv(
     @class.taut(@term_syntax.parse_term("((a : Bool) || (b : Bool)) == (!b → a)")),
@@ -2482,7 +2482,7 @@ fn step_16() -> Unit {
         let g_p = fol_inst(newins, g)
         let hol_g = hol_of_literal(g_p.0, g_p.1)
         let ths = @lib.map((x216 : FolGoal) => meson_to_hol_1(newins, x216), gs)
-        let hth = if @basics.equals_thm(th, @bool.truth()) {
+        let hth = if @basics.equals_thm(th, @bool.thm("TRUTH")) {
           @kernel.assume_rule(hol_g)
         } else {
           let cth = make_hol_contrapos((n, th))
@@ -3001,7 +3001,7 @@ fn step_18() -> Unit raise {
       }
     }
   }
-  let t307 = @simp.rewr_conv(@equal.gsym(@theorems.disj_assoc()))
+  let t307 = @simp.rewr_conv(@equal.gsym(@theorems.thm("DISJ_ASSOC")))
   let associate : (@kernel.Thm) -> @kernel.Thm raise = (x308 : @kernel.Thm) => {
     @equal.conv_rule(t307, x308)
   }
@@ -3898,16 +3898,16 @@ fn step_20() -> Unit raise {
   quant_bool_conv_c.set(
     @simp.pure_rewrite_conv(
       @list.List([
-        @class.forall_bool_thm(),
-        @class.exists_bool_thm(),
-        @class.cond_clauses(),
-        @class.not_clauses(),
-        @theorems.imp_clauses(),
-        @theorems.and_clauses(),
-        @theorems.or_clauses(),
-        @theorems.eq_clauses(),
-        @theorems.forall_simp(),
-        @theorems.exists_simp(),
+        @class.thm("FORALL_BOOL_THM"),
+        @class.thm("EXISTS_BOOL_THM"),
+        @class.thm("COND_CLAUSES"),
+        @class.thm("NOT_CLAUSES"),
+        @theorems.thm("IMP_CLAUSES"),
+        @theorems.thm("AND_CLAUSES"),
+        @theorems.thm("OR_CLAUSES"),
+        @theorems.thm("EQ_CLAUSES"),
+        @theorems.thm("FORALL_SIMP"),
+        @theorems.thm("EXISTS_SIMP"),
       ]),
     ),
   )
@@ -4017,7 +4017,7 @@ pub fn gen_meson_tac(
   let step = x435
   let ths = x436
   let t484 = @tactics.repeat_tac(@tactics.first_x_assum(@tactics.subst_var_tac))
-  let t481 = @canon.assoc_conv(@theorems.disj_assoc())
+  let t481 = @canon.assoc_conv(@theorems.thm("DISJ_ASSOC"))
   let t483 = @tactics.rule_assum_tac((x482 : @kernel.Thm) => {
     @equal.conv_rule(t481, x482)
   })

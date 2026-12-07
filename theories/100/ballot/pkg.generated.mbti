@@ -6,65 +6,9 @@ import {
 }
 
 // Values
-pub fn add1_not_in_numseg() -> @hol_light_kernel.Thm
-
-pub fn all_countings() -> @hol_light_kernel.Thm
-
-pub fn all_countings_0() -> @hol_light_kernel.Thm
-
-pub fn all_countings_suc() -> @hol_light_kernel.Thm
-
-pub fn all_countings_v1() -> @hol_light_kernel.Thm
-
-pub fn ballot() -> @hol_light_kernel.Thm
-
-pub fn card_numseg_restrict_extrema() -> @hol_light_kernel.Thm
-
-pub fn card_numseg_restrict_suc() -> @hol_light_kernel.Thm
-
-pub fn counting_lemma() -> @hol_light_kernel.Thm
-
-pub fn finite_countings() -> @hol_light_kernel.Thm
-
-pub fn finite_funspace() -> @hol_light_kernel.Thm
-
-pub fn forall_range_suc() -> @hol_light_kernel.Thm
-
-pub fn funspace() -> @hol_light_kernel.Thm
-
-pub fn funspace_empty() -> @hol_light_kernel.Thm
-
-pub fn funspace_fixed() -> @hol_light_kernel.Thm
-
-pub fn has_size_funspace() -> @hol_light_kernel.Thm
-
-pub fn in_numseg_restrict_false() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
-pub fn numseg_1_clauses() -> @hol_light_kernel.Thm
-
-pub fn numseg_restrict_suc() -> @hol_light_kernel.Thm
-
-pub fn univ_vote() -> @hol_light_kernel.Thm
-
-pub fn valid_countings() -> @hol_light_kernel.Thm
-
-pub fn valid_countings_0() -> @hol_light_kernel.Thm
-
-pub fn valid_countings_suc() -> @hol_light_kernel.Thm
-
-pub fn valid_countings_v1() -> @hol_light_kernel.Thm
-
-pub fn vote_cases() -> @hol_light_kernel.Thm
-
-pub fn vote_distinct() -> @hol_light_kernel.Thm
-
-pub fn vote_induct() -> @hol_light_kernel.Thm
-
-pub fn vote_not_eq() -> @hol_light_kernel.Thm
-
-pub fn vote_recursion() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

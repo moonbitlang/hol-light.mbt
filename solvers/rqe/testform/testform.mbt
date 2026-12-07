@@ -11,19 +11,19 @@ pub fn testform_v1(x1 : @kernel.Term, x2 : @kernel.Thm, x3 : @kernel.Thm, x4 : @
   let polys_p = @basics.dest_list(polys)
   let signs_p = @basics.dest_list(signs)
   if (fm == @lift_qelim.t_tm()) {
-    @equal.beta_rule(@bool.ispecl(@list.List([set]), @testform_thms.t_thm()))
+    @equal.beta_rule(@bool.ispecl(@list.List([set]), @testform_thms.thm("t_thm")))
   } else {
     if (fm == @lift_qelim.f_tm()) {
-      @equal.beta_rule(@bool.ispecl(@list.List([set]), @testform_thms.f_thm()))
+      @equal.beta_rule(@bool.ispecl(@list.List([set]), @testform_thms.thm("f_thm")))
     } else {
       if @basics.is_neg(fm) {
         let lam = @kernel.mk_abs(var_, @basics.dest_neg(fm))
         let thm = testform_v1(var_, interpsigns_thm, set_thm, @basics.dest_neg(fm))
         if @basic.is_pos(@kernel.concl(thm)) {
-          @drule.match_mp(@equal.beta_rule(@bool.ispecl(@list.List([lam, set]), @testform_thms.neg_thm_p())))(thm)
+          @drule.match_mp(@equal.beta_rule(@bool.ispecl(@list.List([lam, set]), @testform_thms.thm("neg_thm_p"))))(thm)
         } else {
           if @basics.is_neg(@kernel.concl(thm)) {
-            @drule.match_mp(@equal.beta_rule(@bool.ispecl(@list.List([lam, set]), @testform_thms.neg_thm_n())))(thm)
+            @drule.match_mp(@equal.beta_rule(@bool.ispecl(@list.List([lam, set]), @testform_thms.thm("neg_thm_n"))))(thm)
           } else {
             raise Failure("error")
           }
@@ -36,16 +36,16 @@ pub fn testform_v1(x1 : @kernel.Term, x2 : @kernel.Thm, x3 : @kernel.Thm, x4 : @
           let thma = testform_v1(var_, interpsigns_thm, set_thm, a)
           let thmb = testform_v1(var_, interpsigns_thm, set_thm, b)
           if (@basics.is_neg(@kernel.concl(thma)) && @basics.is_neg(@kernel.concl(thmb))) {
-            @rqe_tactics_ext.match_mpl(@list.List([@equal.beta_rule(@bool.ispecl(@list.List([a_p, b_p, set]), @testform_thms.and_thm_nn())), set_thm, thma, thmb]))
+            @rqe_tactics_ext.match_mpl(@list.List([@equal.beta_rule(@bool.ispecl(@list.List([a_p, b_p, set]), @testform_thms.thm("and_thm_nn"))), set_thm, thma, thmb]))
           } else {
             if (@basics.is_neg(@kernel.concl(thma)) && @basic.is_pos(@kernel.concl(thmb))) {
-              @rqe_tactics_ext.match_mpl(@list.List([@equal.beta_rule(@bool.ispecl(@list.List([a_p, b_p, set]), @testform_thms.and_thm_np())), set_thm, thma, thmb]))
+              @rqe_tactics_ext.match_mpl(@list.List([@equal.beta_rule(@bool.ispecl(@list.List([a_p, b_p, set]), @testform_thms.thm("and_thm_np"))), set_thm, thma, thmb]))
             } else {
               if (@basic.is_pos(@kernel.concl(thma)) && @basics.is_neg(@kernel.concl(thmb))) {
-                @rqe_tactics_ext.match_mpl(@list.List([@equal.beta_rule(@bool.ispecl(@list.List([a_p, b_p, set]), @testform_thms.and_thm_pn())), set_thm, thma, thmb]))
+                @rqe_tactics_ext.match_mpl(@list.List([@equal.beta_rule(@bool.ispecl(@list.List([a_p, b_p, set]), @testform_thms.thm("and_thm_pn"))), set_thm, thma, thmb]))
               } else {
                 if (@basic.is_pos(@kernel.concl(thma)) && @basic.is_pos(@kernel.concl(thmb))) {
-                  @rqe_tactics_ext.match_mpl(@list.List([@equal.beta_rule(@bool.ispecl(@list.List([a_p, b_p, set]), @testform_thms.and_thm_pp())), set_thm, thma, thmb]))
+                  @rqe_tactics_ext.match_mpl(@list.List([@equal.beta_rule(@bool.ispecl(@list.List([a_p, b_p, set]), @testform_thms.thm("and_thm_pp"))), set_thm, thma, thmb]))
                 } else {
                   raise Failure("error")
                 }
@@ -60,13 +60,13 @@ pub fn testform_v1(x1 : @kernel.Term, x2 : @kernel.Thm, x3 : @kernel.Thm, x4 : @
             let thma_1 = testform_v1(var_, interpsigns_thm, set_thm, a_1)
             let thmb_1 = testform_v1(var_, interpsigns_thm, set_thm, b_1)
             if (@basics.is_neg(@kernel.concl(thma_1)) && @basics.is_neg(@kernel.concl(thmb_1))) {
-              @rqe_tactics_ext.match_mpl(@list.List([@equal.beta_rule(@bool.ispecl(@list.List([a_p_1, b_p_1, set]), @testform_thms.or_thm_nn())), set_thm, thma_1, thmb_1]))
+              @rqe_tactics_ext.match_mpl(@list.List([@equal.beta_rule(@bool.ispecl(@list.List([a_p_1, b_p_1, set]), @testform_thms.thm("or_thm_nn"))), set_thm, thma_1, thmb_1]))
             } else {
               if @basic.is_pos(@kernel.concl(thma_1)) {
-                @rqe_tactics_ext.match_mpl(@list.List([@equal.beta_rule(@bool.ispecl(@list.List([a_p_1, b_p_1, set]), @testform_thms.or_thm_p())), set_thm, thma_1]))
+                @rqe_tactics_ext.match_mpl(@list.List([@equal.beta_rule(@bool.ispecl(@list.List([a_p_1, b_p_1, set]), @testform_thms.thm("or_thm_p"))), set_thm, thma_1]))
               } else {
                 if @basic.is_pos(@kernel.concl(thmb_1)) {
-                  @rqe_tactics_ext.match_mpl(@list.List([@equal.beta_rule(@bool.ispecl(@list.List([a_p_1, b_p_1, set]), @testform_thms.or_thm_q())), set_thm, thmb_1]))
+                  @rqe_tactics_ext.match_mpl(@list.List([@equal.beta_rule(@bool.ispecl(@list.List([a_p_1, b_p_1, set]), @testform_thms.thm("or_thm_q"))), set_thm, thmb_1]))
                 } else {
                   raise Failure("error")
                 }
@@ -80,13 +80,13 @@ pub fn testform_v1(x1 : @kernel.Term, x2 : @kernel.Thm, x3 : @kernel.Thm, x4 : @
               let thma_2 = testform_v1(var_, interpsigns_thm, set_thm, a_2)
               let thmb_2 = testform_v1(var_, interpsigns_thm, set_thm, b_2)
               if @basics.is_neg(@kernel.concl(thma_2)) {
-                @rqe_tactics_ext.match_mpl(@list.List([@equal.beta_rule(@bool.ispecl(@list.List([a_p_2, b_p_2, set]), @testform_thms.imp_thm_n())), set_thm, thma_2]))
+                @rqe_tactics_ext.match_mpl(@list.List([@equal.beta_rule(@bool.ispecl(@list.List([a_p_2, b_p_2, set]), @testform_thms.thm("imp_thm_n"))), set_thm, thma_2]))
               } else {
                 if (@basic.is_pos(@kernel.concl(thma_2)) && @basics.is_neg(@kernel.concl(thmb_2))) {
-                  @rqe_tactics_ext.match_mpl(@list.List([@equal.beta_rule(@bool.ispecl(@list.List([a_p_2, b_p_2, set]), @testform_thms.imp_thm_pn())), set_thm, thma_2, thmb_2]))
+                  @rqe_tactics_ext.match_mpl(@list.List([@equal.beta_rule(@bool.ispecl(@list.List([a_p_2, b_p_2, set]), @testform_thms.thm("imp_thm_pn"))), set_thm, thma_2, thmb_2]))
                 } else {
                   if (@basic.is_pos(@kernel.concl(thma_2)) && @basic.is_pos(@kernel.concl(thmb_2))) {
-                    @rqe_tactics_ext.match_mpl(@list.List([@equal.beta_rule(@bool.ispecl(@list.List([a_p_2, b_p_2, set]), @testform_thms.imp_thm_pp())), set_thm, thmb_2]))
+                    @rqe_tactics_ext.match_mpl(@list.List([@equal.beta_rule(@bool.ispecl(@list.List([a_p_2, b_p_2, set]), @testform_thms.thm("imp_thm_pp"))), set_thm, thmb_2]))
                   } else {
                     raise Failure("error")
                   }
@@ -100,16 +100,16 @@ pub fn testform_v1(x1 : @kernel.Term, x2 : @kernel.Thm, x3 : @kernel.Thm, x4 : @
                 let thma_3 = testform_v1(var_, interpsigns_thm, set_thm, a_3)
                 let thmb_3 = testform_v1(var_, interpsigns_thm, set_thm, b_3)
                 if (@basics.is_neg(@kernel.concl(thma_3)) && @basics.is_neg(@kernel.concl(thmb_3))) {
-                  @rqe_tactics_ext.match_mpl(@list.List([@equal.beta_rule(@bool.ispecl(@list.List([a_p_3, b_p_3, set]), @testform_thms.iff_thm_nn())), set_thm, thma_3, thmb_3]))
+                  @rqe_tactics_ext.match_mpl(@list.List([@equal.beta_rule(@bool.ispecl(@list.List([a_p_3, b_p_3, set]), @testform_thms.thm("iff_thm_nn"))), set_thm, thma_3, thmb_3]))
                 } else {
                   if (@basics.is_neg(@kernel.concl(thma_3)) && @basic.is_pos(@kernel.concl(thmb_3))) {
-                    @rqe_tactics_ext.match_mpl(@list.List([@equal.beta_rule(@bool.ispecl(@list.List([a_p_3, b_p_3, set]), @testform_thms.iff_thm_np())), set_thm, thma_3, thmb_3]))
+                    @rqe_tactics_ext.match_mpl(@list.List([@equal.beta_rule(@bool.ispecl(@list.List([a_p_3, b_p_3, set]), @testform_thms.thm("iff_thm_np"))), set_thm, thma_3, thmb_3]))
                   } else {
                     if (@basic.is_pos(@kernel.concl(thma_3)) && @basics.is_neg(@kernel.concl(thmb_3))) {
-                      @rqe_tactics_ext.match_mpl(@list.List([@equal.beta_rule(@bool.ispecl(@list.List([a_p_3, b_p_3, set]), @testform_thms.iff_thm_pn())), set_thm, thma_3, thmb_3]))
+                      @rqe_tactics_ext.match_mpl(@list.List([@equal.beta_rule(@bool.ispecl(@list.List([a_p_3, b_p_3, set]), @testform_thms.thm("iff_thm_pn"))), set_thm, thma_3, thmb_3]))
                     } else {
                       if (@basic.is_pos(@kernel.concl(thma_3)) && @basic.is_pos(@kernel.concl(thmb_3))) {
-                        @rqe_tactics_ext.match_mpl(@list.List([@equal.beta_rule(@bool.ispecl(@list.List([a_p_3, b_p_3, set]), @testform_thms.iff_thm_pp())), set_thm, thma_3, thmb_3]))
+                        @rqe_tactics_ext.match_mpl(@list.List([@equal.beta_rule(@bool.ispecl(@list.List([a_p_3, b_p_3, set]), @testform_thms.thm("iff_thm_pp"))), set_thm, thma_3, thmb_3]))
                       } else {
                         raise Failure("error")
                       }
@@ -133,10 +133,10 @@ pub fn testform_v1(x1 : @kernel.Term, x2 : @kernel.Thm, x3 : @kernel.Thm, x4 : @
                     thm_1
                   } else {
                     if (thm_op == @rqe_real.rlt()) {
-                      @rqe_tactics_ext.match_mpl(@list.List([@equal.beta_rule(@bool.ispecl(@list.List([lam_1, set]), @testform_thms.lt_eq_thm())), thm_1]))
+                      @rqe_tactics_ext.match_mpl(@list.List([@equal.beta_rule(@bool.ispecl(@list.List([lam_1, set]), @testform_thms.thm("lt_eq_thm"))), thm_1]))
                     } else {
                       if (thm_op == @rqe_real.rgt()) {
-                        @rqe_tactics_ext.match_mpl(@list.List([@equal.beta_rule(@bool.ispecl(@list.List([lam_1, set]), @testform_thms.gt_eq_thm())), thm_1]))
+                        @rqe_tactics_ext.match_mpl(@list.List([@equal.beta_rule(@bool.ispecl(@list.List([lam_1, set]), @testform_thms.thm("gt_eq_thm"))), thm_1]))
                       } else {
                         raise Failure("error")
                       }
@@ -148,10 +148,10 @@ pub fn testform_v1(x1 : @kernel.Term, x2 : @kernel.Thm, x3 : @kernel.Thm, x4 : @
                       thm_1
                     } else {
                       if (thm_op == @rqe_real.req()) {
-                        @rqe_tactics_ext.match_mpl(@list.List([@equal.beta_rule(@bool.ispecl(@list.List([lam_1, set]), @testform_thms.eq_lt_thm())), thm_1]))
+                        @rqe_tactics_ext.match_mpl(@list.List([@equal.beta_rule(@bool.ispecl(@list.List([lam_1, set]), @testform_thms.thm("eq_lt_thm"))), thm_1]))
                       } else {
                         if (thm_op == @rqe_real.rgt()) {
-                          @rqe_tactics_ext.match_mpl(@list.List([@equal.beta_rule(@bool.ispecl(@list.List([lam_1, set]), @testform_thms.gt_lt_thm())), thm_1]))
+                          @rqe_tactics_ext.match_mpl(@list.List([@equal.beta_rule(@bool.ispecl(@list.List([lam_1, set]), @testform_thms.thm("gt_lt_thm"))), thm_1]))
                         } else {
                           raise Failure("error")
                         }
@@ -163,10 +163,10 @@ pub fn testform_v1(x1 : @kernel.Term, x2 : @kernel.Thm, x3 : @kernel.Thm, x4 : @
                         thm_1
                       } else {
                         if (thm_op == @rqe_real.req()) {
-                          @rqe_tactics_ext.match_mpl(@list.List([@equal.beta_rule(@bool.ispecl(@list.List([lam_1, set]), @testform_thms.eq_gt_thm())), thm_1]))
+                          @rqe_tactics_ext.match_mpl(@list.List([@equal.beta_rule(@bool.ispecl(@list.List([lam_1, set]), @testform_thms.thm("eq_gt_thm"))), thm_1]))
                         } else {
                           if (thm_op == @rqe_real.rlt()) {
-                            @rqe_tactics_ext.match_mpl(@list.List([@equal.beta_rule(@bool.ispecl(@list.List([lam_1, set]), @testform_thms.lt_gt_thm())), thm_1]))
+                            @rqe_tactics_ext.match_mpl(@list.List([@equal.beta_rule(@bool.ispecl(@list.List([lam_1, set]), @testform_thms.thm("lt_gt_thm"))), thm_1]))
                           } else {
                             raise Failure("error")
                           }
@@ -175,13 +175,13 @@ pub fn testform_v1(x1 : @kernel.Term, x2 : @kernel.Thm, x3 : @kernel.Thm, x4 : @
                     } else {
                       if (op == @rqe_real.rle()) {
                         if (thm_op == @rqe_real.rlt()) {
-                          @rqe_tactics_ext.match_mpl(@list.List([@equal.beta_rule(@bool.ispecl(@list.List([lam_1, set]), @testform_thms.lt_le_thm())), thm_1]))
+                          @rqe_tactics_ext.match_mpl(@list.List([@equal.beta_rule(@bool.ispecl(@list.List([lam_1, set]), @testform_thms.thm("lt_le_thm"))), thm_1]))
                         } else {
                           if (thm_op == @rqe_real.req()) {
-                            @rqe_tactics_ext.match_mpl(@list.List([@equal.beta_rule(@bool.ispecl(@list.List([lam_1, set]), @testform_thms.eq_le_thm())), thm_1]))
+                            @rqe_tactics_ext.match_mpl(@list.List([@equal.beta_rule(@bool.ispecl(@list.List([lam_1, set]), @testform_thms.thm("eq_le_thm"))), thm_1]))
                           } else {
                             if (thm_op == @rqe_real.rgt()) {
-                              @rqe_tactics_ext.match_mpl(@list.List([@equal.beta_rule(@bool.ispecl(@list.List([lam_1, set]), @testform_thms.gt_le_thm())), thm_1]))
+                              @rqe_tactics_ext.match_mpl(@list.List([@equal.beta_rule(@bool.ispecl(@list.List([lam_1, set]), @testform_thms.thm("gt_le_thm"))), thm_1]))
                             } else {
                               raise Failure("error")
                             }
@@ -190,13 +190,13 @@ pub fn testform_v1(x1 : @kernel.Term, x2 : @kernel.Thm, x3 : @kernel.Thm, x4 : @
                       } else {
                         if (op == @rqe_real.rge()) {
                           if (thm_op == @rqe_real.rlt()) {
-                            @rqe_tactics_ext.match_mpl(@list.List([@equal.beta_rule(@bool.ispecl(@list.List([lam_1, set]), @testform_thms.lt_ge_thm())), thm_1]))
+                            @rqe_tactics_ext.match_mpl(@list.List([@equal.beta_rule(@bool.ispecl(@list.List([lam_1, set]), @testform_thms.thm("lt_ge_thm"))), thm_1]))
                           } else {
                             if (thm_op == @rqe_real.req()) {
-                              @rqe_tactics_ext.match_mpl(@list.List([@equal.beta_rule(@bool.ispecl(@list.List([lam_1, set]), @testform_thms.eq_ge_thm())), thm_1]))
+                              @rqe_tactics_ext.match_mpl(@list.List([@equal.beta_rule(@bool.ispecl(@list.List([lam_1, set]), @testform_thms.thm("eq_ge_thm"))), thm_1]))
                             } else {
                               if (thm_op == @rqe_real.rgt()) {
-                                @rqe_tactics_ext.match_mpl(@list.List([@equal.beta_rule(@bool.ispecl(@list.List([lam_1, set]), @testform_thms.gt_ge_thm())), thm_1]))
+                                @rqe_tactics_ext.match_mpl(@list.List([@equal.beta_rule(@bool.ispecl(@list.List([lam_1, set]), @testform_thms.thm("gt_ge_thm"))), thm_1]))
                               } else {
                                 raise Failure("error")
                               }
@@ -266,7 +266,7 @@ pub fn tfm() -> Ref[@kernel.Term] {
 /// tvar, tmat, tfm
 fn step_1() -> Unit raise {
   let t13 = Ref::{ val: @term_syntax.parse_term("true") }
-  let t14 = Ref::{ val: @bool.truth() }
+  let t14 = Ref::{ val: @bool.thm("TRUTH") }
   let (tvar, tmat, tfm) = (Ref::{ val: @term_syntax.parse_term("true") }, t14, t13)
   tvar_c.set(tvar)
   tmat_c.set(tmat)
@@ -302,7 +302,7 @@ fn step_2() -> Unit raise {
         let (rol_thm, all2_thm) = @defs.interpmat_thms(mat_thm_p)
         let ord_thms = @rol.rol_nonempty_thms(rol_thm)
         let part_thm = @defs.partition_line_conv(@kernel.dest_comb(@kernel.concl(rol_thm)).1)
-        let isigns_thms = @bool.conjuncts_rule(@simp.rewrite_rule(@list.List([@lists.all2(), part_thm]))(all2_thm))
+        let isigns_thms = @bool.conjuncts_rule(@simp.rewrite_rule(@list.List([@lists.thm("ALL2"), part_thm]))(all2_thm))
         let ex_thms = @lib.map2(fn(x20 : @kernel.Thm, x21 : @kernel.Thm) -> @kernel.Thm raise {
           let x = x20
           let y = x21
@@ -343,21 +343,21 @@ fn step_2() -> Unit raise {
             let t24 = @bool.eqf_intro(@lib.hd(ex_thms))
             @simp.pure_rewrite_rule(@list.List([lem2]))(t24)
           } else {
-            let ex_thms_p = @lib.map(@drule.match_mp(@testform_thms.not_exists_conj_thm()), ex_thms)
+            let ex_thms_p = @lib.map(@drule.match_mp(@testform_thms.thm("NOT_EXISTS_CONJ_THM")), ex_thms)
             let len = Int::to_int64(@lib.length(ex_thms_p))
             match @lib.chop_list(@lib.int64_to_int((len - 2L)), ex_thms_p) {
               (first, More(t1, tail=More(t2, tail=Empty))) => {
-                let base = @rqe_tactics_ext.match_mpl(@list.List([@testform_thms.testform_itlem(), t1, t2]))
+                let base = @rqe_tactics_ext.match_mpl(@list.List([@testform_thms.thm("testform_itlem"), t1, t2]))
                 let ex_thm = @lib.itlist(fn(x25 : @kernel.Thm, x26 : @kernel.Thm) -> @kernel.Thm raise {
                   let x_4 = x25
                   let y_2 = x26
-                  @rqe_tactics_ext.match_mpl(@list.List([@testform_thms.testform_itlem(), x_4, y_2]))
+                  @rqe_tactics_ext.match_mpl(@list.List([@testform_thms.thm("testform_itlem"), x_4, y_2]))
                 }, first, base)
                 let cover_thm = @rol.rol_covers(rol_thm)
                 let t27 = @bool.ispec(var_, cover_thm)
                 let pre_thm = @drule.match_mp(ex_thm)(t27)
                 let gen_thm = @bool.gen(var_, pre_thm)
-                let ret_1 = @rqe_tactics_ext.match_eq_mp(@class.forall_not_thm(), gen_thm)
+                let ret_1 = @rqe_tactics_ext.match_eq_mp(@class.thm("FORALL_NOT_THM"), gen_thm)
                 @bool.eqf_intro(ret_1)
               }
               _ => raise @lib.MatchFailure("tscript.ml:172")

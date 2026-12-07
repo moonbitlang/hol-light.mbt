@@ -6,37 +6,9 @@ import {
 }
 
 // Values
-pub fn card_adjust_lemma() -> @hol_light_kernel.Thm
-
-pub fn card_subsets_step() -> @hol_light_kernel.Thm
-
-pub fn card_subsupersets_even_odd() -> @hol_light_kernel.Thm
-
-pub fn finite_subsets_restrict() -> @hol_light_kernel.Thm
-
-pub fn finite_subsets_restrict_v1() -> @hol_light_kernel.Thm
-
-pub fn inclusion_exclusion() -> @hol_light_kernel.Thm
-
-pub fn inclusion_exclusion_mobius() -> @hol_light_kernel.Thm
-
-pub fn inclusion_exclusion_real() -> @hol_light_kernel.Thm
-
-pub fn inclusion_exclusion_real_indexed() -> @hol_light_kernel.Thm
-
-pub fn inclusion_exclusion_real_restricted() -> @hol_light_kernel.Thm
-
-pub fn inclusion_exclusion_real_restricted_indexed() -> @hol_light_kernel.Thm
-
-pub fn inclusion_exclusion_symmetric() -> @hol_light_kernel.Thm
-
-pub fn inclusion_exclusion_usual() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
-pub fn subset_insert_exists() -> @hol_light_kernel.Thm
-
-pub fn sum_alternating_cancels() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

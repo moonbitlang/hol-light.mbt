@@ -4,6 +4,18 @@
 let thm_store : @theory.Store = @theory.store("Examples/kb")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
+/// Look up a proved theorem list in this theory by name.
+pub fn thm_list(name : String) -> @list.List[@kernel.Thm] {
+  thm_store.get_list(name)
+}
+
+///|
 /// `is_realvar`
 pub fn is_realvar(x1 : @list.List[@kernel.Term], x2 : @kernel.Term) -> Bool {
   let w = x1
@@ -478,17 +490,11 @@ fn step_5() -> Unit raise {
 }
 
 ///|
-/// `eqs`
-pub fn eqs_v1() -> @list.List[@kernel.Thm] {
-  thm_store.get_list("eqs#v1")
-}
-
-///|
 /// Examples/kb.ml:239
 fn step_6() -> Unit raise {
   let t133 = @term_syntax.parse_term("(i : (Num) -> Num)")
   let t134 = @term_syntax.parse_term("op_star")
-  ignore(complete_equations(@list.List([@term_syntax.parse_term("1"), t134, t133]), eqs_v1()))
+  ignore(complete_equations(@list.List([@term_syntax.parse_term("1"), t134, t133]), thm_store.get_list("eqs#v1")))
 }
 
 ///|
@@ -498,24 +504,12 @@ fn step_7() -> Unit raise {
 }
 
 ///|
-/// `eqs`
-pub fn eqs() -> @list.List[@kernel.Thm] {
-  thm_store.get_list("eqs")
-}
-
-///|
 /// nreqs
 fn step_8() -> Unit raise {
   let t135 = @term_syntax.parse_term("op_star")
   let t136 = @term_syntax.parse_term("(neg : (Num) -> Num)")
   let t137 = @term_syntax.parse_term("op_plus")
-  thm_store.set_list("nreqs", complete_equations(@list.List([@term_syntax.parse_term("0"), t137, t136, t135]), eqs()))
-}
-
-///|
-/// `nreqs`
-pub fn nreqs() -> @list.List[@kernel.Thm] {
-  thm_store.get_list("nreqs")
+  thm_store.set_list("nreqs", complete_equations(@list.List([@term_syntax.parse_term("0"), t137, t136, t135]), thm_store.get_list("eqs")))
 }
 
 ///|

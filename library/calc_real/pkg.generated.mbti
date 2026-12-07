@@ -9,12 +9,6 @@ import {
 }
 
 // Values
-pub fn approx_exp() -> @hol_light_kernel.Thm
-
-pub fn approx_lemma1() -> @hol_light_kernel.Thm
-
-pub fn approx_ln() -> @hol_light_kernel.Thm
-
 pub fn eliminate_def(@list.List[@hol_light_kernel.Term]) -> ((@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise) raise
 
 pub fn expand_range_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
@@ -23,69 +17,11 @@ pub fn load() -> Unit
 
 pub fn log2(@num.Num) -> @num.Num raise
 
-pub fn mclaurin_exp_le1() -> @hol_light_kernel.Thm
-
 pub fn raw_eval((@ref.Ref[(@num.Num, @num.Num)], (@num.Num) -> @num.Num raise)) -> ((@num.Num) -> @num.Num raise) raise
-
-pub fn real_abs_lemma() -> @hol_light_kernel.Thm
-
-pub fn real_abs_lemma1() -> @hol_light_kernel.Thm
-
-pub fn real_abs_triangle_lemma() -> @hol_light_kernel.Thm
-
-pub fn real_exp_13() -> @hol_light_kernel.Thm
-
-pub fn real_exp_15() -> @hol_light_kernel.Thm
-
-pub fn real_le_suc_pow2() -> @hol_light_kernel.Thm
-
-pub fn real_mono_pow2() -> @hol_light_kernel.Thm
-
-pub fn real_mul_rsum0() -> @hol_light_kernel.Thm
-
-pub fn real_ndiv_lemma1a() -> @hol_light_kernel.Thm
-
-pub fn real_ndiv_lemma1b() -> @hol_light_kernel.Thm
-
-pub fn real_ndiv_lemma2() -> @hol_light_kernel.Thm
-
-pub fn real_ndiv_lemma3() -> @hol_light_kernel.Thm
-
-pub fn real_oppsign() -> @hol_light_kernel.Thm
-
-pub fn real_oppsign_lemma() -> @hol_light_kernel.Thm
-
-pub fn real_sub_sum0() -> @hol_light_kernel.Thm
-
-pub fn realcalc_abs() -> @hol_light_kernel.Thm
-
-pub fn realcalc_add() -> @hol_light_kernel.Thm
 
 pub fn realcalc_cache() -> @ref.Ref[@list.List[(@hol_light_kernel.Term, ((@ref.Ref[(@num.Num, @num.Num)], (@num.Num) -> @num.Num raise), (@ref.Ref[(@num.Num, @hol_light_kernel.Thm)], (@num.Num) -> @hol_light_kernel.Thm raise)))]]
 
 pub fn realcalc_conv(@hol_light_kernel.Term) -> ((@ref.Ref[(@num.Num, @num.Num)], (@num.Num) -> @num.Num raise), (@ref.Ref[(@num.Num, @hol_light_kernel.Thm)], (@num.Num) -> @hol_light_kernel.Thm raise)) raise
-
-pub fn realcalc_downgrade() -> @hol_light_kernel.Thm
-
-pub fn realcalc_eq() -> @hol_light_kernel.Thm
-
-pub fn realcalc_ge() -> @hol_light_kernel.Thm
-
-pub fn realcalc_gt() -> @hol_light_kernel.Thm
-
-pub fn realcalc_int() -> @hol_light_kernel.Thm
-
-pub fn realcalc_inv() -> @hol_light_kernel.Thm
-
-pub fn realcalc_inv_lemma() -> @hol_light_kernel.Thm
-
-pub fn realcalc_le() -> @hol_light_kernel.Thm
-
-pub fn realcalc_lt() -> @hol_light_kernel.Thm
-
-pub fn realcalc_mul() -> @hol_light_kernel.Thm
-
-pub fn realcalc_neg() -> @hol_light_kernel.Thm
 
 pub fn[TA] realcalc_preconv((TA) -> @hol_light_kernel.Thm raise, TA) -> ((@ref.Ref[(@num.Num, @num.Num)], (@num.Num) -> @num.Num raise), (@ref.Ref[(@num.Num, @hol_light_kernel.Thm)], (@num.Num) -> @hol_light_kernel.Thm raise)) raise
 
@@ -93,59 +29,9 @@ pub fn realcalc_rel_conv(@hol_light_kernel.Term) -> Bool raise
 
 pub fn realcalc_rel_conv_v1(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn realcalc_sqrt() -> @hol_light_kernel.Thm
-
-pub fn step_cos() -> @hol_light_kernel.Thm
-
-pub fn step_exp() -> @hol_light_kernel.Thm
-
-pub fn step_exp_0() -> @hol_light_kernel.Thm
-
-pub fn step_exp_1() -> @hol_light_kernel.Thm
-
-pub fn step_exp_2() -> @hol_light_kernel.Thm
-
-pub fn step_exp_3() -> @hol_light_kernel.Thm
-
-pub fn step_exp_4() -> @hol_light_kernel.Thm
-
-pub fn step_exp_4_plus() -> @hol_light_kernel.Thm
-
-pub fn step_exp_5() -> @hol_light_kernel.Thm
-
 pub fn step_exp_rule(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
-pub fn step_exp_thm() -> @hol_light_kernel.Thm
-
-pub fn step_lemma1() -> @hol_light_kernel.Thm
-
-pub fn step_lemma2() -> @hol_light_kernel.Thm
-
-pub fn step_ln() -> @hol_light_kernel.Thm
-
-pub fn step_sin() -> @hol_light_kernel.Thm
-
-pub fn steps_exp() -> @hol_light_kernel.Thm
-
-pub fn steps_exp_0() -> @hol_light_kernel.Thm
-
-pub fn steps_exp_1() -> @hol_light_kernel.Thm
-
-pub fn steps_exp_2() -> @hol_light_kernel.Thm
-
-pub fn steps_exp_3() -> @hol_light_kernel.Thm
-
-pub fn steps_exp_4() -> @hol_light_kernel.Thm
-
-pub fn steps_exp_lemma() -> @hol_light_kernel.Thm
-
-pub fn steps_ln() -> @hol_light_kernel.Thm
-
-pub fn taylor_exp() -> @hol_light_kernel.Thm
-
-pub fn taylor_exp_weak() -> @hol_light_kernel.Thm
-
-pub fn taylor_ln() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 pub fn thm_eval((@ref.Ref[(@num.Num, @hol_light_kernel.Thm)], (@num.Num) -> @hol_light_kernel.Thm raise)) -> ((@num.Num) -> @hol_light_kernel.Thm raise) raise
 

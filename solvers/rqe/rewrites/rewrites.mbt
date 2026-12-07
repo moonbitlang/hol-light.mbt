@@ -6,7 +6,7 @@ fn step_1() -> Unit raise {
   let t1 = @int.arith_rule(@term_syntax.parse_term("(x : Num) * 1 == x"))
   let t2 = @int.arith_rule(@term_syntax.parse_term("1 * (x : Num) == x"))
   let t3 = @int.arith_rule(@term_syntax.parse_term("0 + (x : Num) == x"))
-  num_rewrites_c.set(Ref::{ val: @list.List([@arith.lt_trans(), @arith.let_trans(), @arith.lte_trans(), @arith.le_trans(), @arith.gt(), @arith.ge(), @arith.pre(), @int.arith_rule(@term_syntax.parse_term("(x : Num) + 0 == x")), t3, t2, t1]) })
+  num_rewrites_c.set(Ref::{ val: @list.List([@arith.thm("LT_TRANS"), @arith.thm("LET_TRANS"), @arith.thm("LTE_TRANS"), @arith.thm("LE_TRANS"), @arith.thm("GT"), @arith.thm("GE"), @arith.thm("PRE"), @int.arith_rule(@term_syntax.parse_term("(x : Num) + 0 == x")), t3, t2, t1]) })
 }
 
 ///|
@@ -50,7 +50,7 @@ fn step_3() -> Unit raise {
   let t6 = @int.arith_rule(@term_syntax.parse_term("-(-(x : Real) * (y : Real)) == x * y"))
   let t7 = @int.arith_rule(@term_syntax.parse_term("-real_of_num(1) * -real_of_num(1) == real_of_num(1)"))
   let t8 = @int.arith_rule(@term_syntax.parse_term("-real_of_num(1) * (x : Real) == -x"))
-  real_rewrites_c.set(Ref::{ val: @list.List([@realax.real_mul_lid(), @analysis.real_mul_rid(), @analysis.real_mul_rzero(), @analysis.real_mul_lzero(), @realarith.real_lt_trans(), @realarith.real_let_trans(), @analysis.real_lte_trans(), @analysis.real_le_trans(), @analysis.real_le_mul(), @analysis.real_not_lt(), @realarith.real_lt_refl(), @analysis.real_le_refl(), @calc_int.real_add_rid(), @realax.real_add_lid(), @realax.real_add_ldistrib(), @real.real_add_rdistrib(), @analysis.real_neg_0(), @analysis.real_neg_mul2(), @real.real_of_num_lt(), @real.real_max_max(), @realax.real_pow(), @calc_rat.real_arith(@term_syntax.parse_term("(x : Real) - real_of_num(0) == x")), @analysis.real_not_lt(), @analysis.real_not_le(), @real.real_inv_inv(), @real.real_inv_mul(), @realax.real_gt(), @realax.real_ge(), @real.real_pow_1(), t8, t7, t6, t5, @real.real_pow_one(), @analysis.real_neg_neg()]) })
+  real_rewrites_c.set(Ref::{ val: @list.List([@realax.thm("REAL_MUL_LID"), @analysis.thm("REAL_MUL_RID"), @analysis.thm("REAL_MUL_RZERO"), @analysis.thm("REAL_MUL_LZERO"), @realarith.thm("REAL_LT_TRANS"), @realarith.thm("REAL_LET_TRANS"), @analysis.thm("REAL_LTE_TRANS"), @analysis.thm("REAL_LE_TRANS"), @analysis.thm("REAL_LE_MUL"), @analysis.thm("REAL_NOT_LT"), @realarith.thm("REAL_LT_REFL"), @analysis.thm("REAL_LE_REFL"), @calc_int.thm("REAL_ADD_RID"), @realax.thm("REAL_ADD_LID"), @realax.thm("REAL_ADD_LDISTRIB"), @real.thm("REAL_ADD_RDISTRIB"), @analysis.thm("REAL_NEG_0"), @analysis.thm("REAL_NEG_MUL2"), @real.thm("REAL_OF_NUM_LT"), @real.thm("REAL_MAX_MAX"), @realax.thm("real_pow"), @calc_rat.real_arith(@term_syntax.parse_term("(x : Real) - real_of_num(0) == x")), @analysis.thm("REAL_NOT_LT"), @analysis.thm("REAL_NOT_LE"), @real.thm("REAL_INV_INV"), @real.thm("REAL_INV_MUL"), @realax.thm("real_gt"), @realax.thm("real_ge"), @real.thm("REAL_POW_1"), t8, t7, t6, t5, @real.thm("REAL_POW_ONE"), @analysis.thm("REAL_NEG_NEG")]) })
 }
 
 ///|
@@ -65,7 +65,7 @@ pub fn real_rewrites() -> Ref[@list.List[@kernel.Thm]] {
 ///|
 /// REAL_ELIM
 fn step_4() -> Unit {
-  real_elim_c.set(Ref::{ val: @list.List([@real.real_lt_inv(), @realax.real_add_sym(), @realax.real_add_assoc(), @realax.real_mul_sym(), @realax.real_mul_assoc(), @analysis.real_lt_le(), @analysis.real_le_lt(), @realax.real_div()]) })
+  real_elim_c.set(Ref::{ val: @list.List([@real.thm("REAL_LT_INV"), @realax.thm("REAL_ADD_SYM"), @realax.thm("REAL_ADD_ASSOC"), @realax.thm("REAL_MUL_SYM"), @realax.thm("REAL_MUL_ASSOC"), @analysis.thm("REAL_LT_LE"), @analysis.thm("REAL_LE_LT"), @realax.thm("real_div")]) })
 }
 
 ///|

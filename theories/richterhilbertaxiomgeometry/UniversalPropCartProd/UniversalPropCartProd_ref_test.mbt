@@ -22,66 +22,66 @@ test "RichterHilbertAxiomGeometry/UniversalPropCartProd matches RichterHilbertAx
   log.show_theory_trace("RichterHilbertAxiomGeometry/UniversalPropCartProd")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("NOTIN", () => sthm(@UniversalPropCartProd.notin()))
+  log.attempt("NOTIN", () => sthm(@UniversalPropCartProd.thm("NOTIN")))
   log.attempt("CartesianProduct", () => {
-    sthm(@UniversalPropCartProd.cartesianproduct())
+    sthm(@UniversalPropCartProd.thm("CartesianProduct"))
   })
-  log.attempt("FUNCTION", () => sthm(@UniversalPropCartProd.function()))
-  log.attempt("SOURCE", () => sthm(@UniversalPropCartProd.source()))
-  log.attempt("FUN", () => sthm(@UniversalPropCartProd.fun()))
-  log.attempt("TARGET", () => sthm(@UniversalPropCartProd.target()))
+  log.attempt("FUNCTION", () => sthm(@UniversalPropCartProd.thm("FUNCTION")))
+  log.attempt("SOURCE", () => sthm(@UniversalPropCartProd.thm("SOURCE")))
+  log.attempt("FUN", () => sthm(@UniversalPropCartProd.thm("FUN")))
+  log.attempt("TARGET", () => sthm(@UniversalPropCartProd.thm("TARGET")))
   log.attempt("FunctionSpace", () => {
-    sthm(@UniversalPropCartProd.functionspace())
+    sthm(@UniversalPropCartProd.thm("FunctionSpace"))
   })
-  log.attempt("makeFunction", () => sthm(@UniversalPropCartProd.makefunction()))
+  log.attempt("makeFunction", () => sthm(@UniversalPropCartProd.thm("makeFunction")))
   log.attempt("Projection1Function", () => {
-    sthm(@UniversalPropCartProd.projection1function())
+    sthm(@UniversalPropCartProd.thm("Projection1Function"))
   })
   log.attempt("Projection2Function", () => {
-    sthm(@UniversalPropCartProd.projection2function())
+    sthm(@UniversalPropCartProd.thm("Projection2Function"))
   })
   log.attempt("FunctionComposition", () => {
-    sthm(@UniversalPropCartProd.functioncomposition())
+    sthm(@UniversalPropCartProd.thm("FunctionComposition"))
   })
   log.attempt("IN_CartesianProduct", () => {
-    sthm(@UniversalPropCartProd.in_cartesianproduct())
+    sthm(@UniversalPropCartProd.thm("IN_CartesianProduct"))
   })
   log.attempt("CartesianFstSnd", () => {
-    sthm(@UniversalPropCartProd.cartesianfstsnd())
+    sthm(@UniversalPropCartProd.thm("CartesianFstSnd"))
   })
-  log.attempt("FUNCTION_EQ", () => sthm(@UniversalPropCartProd.function_eq()))
+  log.attempt("FUNCTION_EQ", () => sthm(@UniversalPropCartProd.thm("FUNCTION_EQ")))
   log.attempt("IN_FunctionSpace", () => {
-    sthm(@UniversalPropCartProd.in_functionspace())
+    sthm(@UniversalPropCartProd.thm("IN_FunctionSpace"))
   })
   log.attempt("makeFunction_EQ", () => {
-    sthm(@UniversalPropCartProd.makefunction_eq())
+    sthm(@UniversalPropCartProd.thm("makeFunction_EQ"))
   })
   log.attempt("makeFunctionyieldsFUN", () => {
-    sthm(@UniversalPropCartProd.makefunctionyieldsfun())
+    sthm(@UniversalPropCartProd.thm("makeFunctionyieldsFUN"))
   })
   log.attempt("makeFunctionEq", () => {
-    sthm(@UniversalPropCartProd.makefunctioneq())
+    sthm(@UniversalPropCartProd.thm("makeFunctionEq"))
   })
   log.attempt("FunctionSpaceOnSource", () => {
-    sthm(@UniversalPropCartProd.functionspaceonsource())
+    sthm(@UniversalPropCartProd.thm("FunctionSpaceOnSource"))
   })
   log.attempt("FunctionSpaceOnOffSource", () => {
-    sthm(@UniversalPropCartProd.functionspaceonoffsource())
+    sthm(@UniversalPropCartProd.thm("FunctionSpaceOnOffSource"))
   })
   log.attempt("ImpliesTruncatedFunctionSpace", () => {
-    sthm(@UniversalPropCartProd.impliestruncatedfunctionspace())
+    sthm(@UniversalPropCartProd.thm("ImpliesTruncatedFunctionSpace"))
   })
   log.attempt("FunFunctionSpaceImplyFunction", () => {
-    sthm(@UniversalPropCartProd.funfunctionspaceimplyfunction())
+    sthm(@UniversalPropCartProd.thm("FunFunctionSpaceImplyFunction"))
   })
   log.attempt("UseFunctionComposition", () => {
-    sthm(@UniversalPropCartProd.usefunctioncomposition())
+    sthm(@UniversalPropCartProd.thm("UseFunctionComposition"))
   })
   log.attempt("PairProjectionFunctions", () => {
-    sthm(@UniversalPropCartProd.pairprojectionfunctions())
+    sthm(@UniversalPropCartProd.thm("PairProjectionFunctions"))
   })
   log.attempt("UniversalPropertyProduct", () => {
-    sthm(@UniversalPropCartProd.universalpropertyproduct())
+    sthm(@UniversalPropCartProd.thm("UniversalPropertyProduct"))
   })
   // END generated theorem list
   let tm = @term_syntax.parse_term

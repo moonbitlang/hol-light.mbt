@@ -30,7 +30,7 @@ test "recursion matches recursion.ml" {
   // BEGIN EXTRA
   log.attempt("recdef", () => {
     sthm(
-      @recursion.new_recursive_definition(@nums.num_recursion())(
+      @recursion.new_recursive_definition(@nums.thm("num_RECURSION"))(
         tm(
           "(dbl : (Num) -> Num)(0) == 0 && (∀ n : Num, dbl(SUC(n)) == SUC(SUC(dbl(n))))",
         ),
@@ -39,7 +39,7 @@ test "recursion matches recursion.ml" {
   })
   log.attempt("recdef_fail", () => {
     sthm(
-      @recursion.new_recursive_definition(@nums.num_recursion())(
+      @recursion.new_recursive_definition(@nums.thm("num_RECURSION"))(
         tm("(bad : (Num) -> _)(SUC((n : Num))) == bad(n)"),
       ),
     )

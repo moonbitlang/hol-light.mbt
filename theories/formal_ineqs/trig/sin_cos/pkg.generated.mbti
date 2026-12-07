@@ -6,39 +6,11 @@ import {
 }
 
 // Values
-pub fn cos_derivatives() -> @hol_light_kernel.Thm
-
-pub fn cos_pi_2() -> @hol_light_kernel.Thm
-
-pub fn cos_poly_lower_bound() -> @hol_light_kernel.Thm
-
-pub fn cos_poly_upper_bound() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
 pub fn load_alone() -> Unit
 
-pub fn sin_derivatives() -> @hol_light_kernel.Thm
-
-pub fn sin_neg_poly_lower_bound() -> @hol_light_kernel.Thm
-
-pub fn sin_neg_poly_upper_bound() -> @hol_light_kernel.Thm
-
-pub fn sin_pi_2() -> @hol_light_kernel.Thm
-
-pub fn sin_pos_poly_lower_bound() -> @hol_light_kernel.Thm
-
-pub fn sin_pos_poly_upper_bound() -> @hol_light_kernel.Thm
-
-pub fn sum_pair_from_0() -> @hol_light_kernel.Thm
-
-pub fn taylor_cos() -> @hol_light_kernel.Thm
-
-pub fn taylor_cos_raw() -> @hol_light_kernel.Thm
-
-pub fn taylor_sin() -> @hol_light_kernel.Thm
-
-pub fn taylor_sin_raw() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

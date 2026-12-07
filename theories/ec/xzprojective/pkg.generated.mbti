@@ -8,31 +8,7 @@ import {
 // Values
 pub fn load() -> Unit
 
-pub fn montgomery_add_yrecovery() -> @hol_light_kernel.Thm
-
-pub fn montgomery_xmap() -> @hol_light_kernel.Thm
-
-pub fn montgomery_xmap_eq_0() -> @hol_light_kernel.Thm
-
-pub fn montgomery_xmap_eq_0_pow() -> @hol_light_kernel.Thm
-
-pub fn montgomery_xz() -> @hol_light_kernel.Thm
-
-pub fn montgomery_xz_in_carrier() -> @hol_light_kernel.Thm
-
-pub fn montgomery_xz_xmap() -> @hol_light_kernel.Thm
-
-pub fn montgomery_xzdiffadd() -> @hol_light_kernel.Thm
-
-pub fn montgomery_xzdiffadd_group() -> @hol_light_kernel.Thm
-
-pub fn montgomery_xzdiffadd_v1() -> @hol_light_kernel.Thm
-
-pub fn montgomery_xzdouble() -> @hol_light_kernel.Thm
-
-pub fn montgomery_xzdouble_group() -> @hol_light_kernel.Thm
-
-pub fn montgomery_xzdouble_v1() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

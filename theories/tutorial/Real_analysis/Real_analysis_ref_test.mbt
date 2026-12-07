@@ -22,15 +22,15 @@ test "Tutorial/Real_analysis matches Tutorial/Real_analysis.ml" {
   log.show_theory_trace("Tutorial/Real_analysis")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("cheb", () => sthm(@Real_analysis.cheb()))
-  log.attempt("CHEB_INDUCT", () => sthm(@Real_analysis.cheb_induct()))
-  log.attempt("CHEB_COS", () => sthm(@Real_analysis.cheb_cos()))
-  log.attempt("CHEB_RIPPLE", () => sthm(@Real_analysis.cheb_ripple()))
-  log.attempt("CHEB_2N1", () => sthm(@Real_analysis.cheb_2n1()))
-  log.attempt("IVT_LEMMA1", () => sthm(@Real_analysis.ivt_lemma1()))
-  log.attempt("IVT_LEMMA2", () => sthm(@Real_analysis.ivt_lemma2()))
+  log.attempt("cheb", () => sthm(@Real_analysis.thm("cheb")))
+  log.attempt("CHEB_INDUCT", () => sthm(@Real_analysis.thm("CHEB_INDUCT")))
+  log.attempt("CHEB_COS", () => sthm(@Real_analysis.thm("CHEB_COS")))
+  log.attempt("CHEB_RIPPLE", () => sthm(@Real_analysis.thm("CHEB_RIPPLE")))
+  log.attempt("CHEB_2N1", () => sthm(@Real_analysis.thm("CHEB_2N1")))
+  log.attempt("IVT_LEMMA1", () => sthm(@Real_analysis.thm("IVT_LEMMA1")))
+  log.attempt("IVT_LEMMA2", () => sthm(@Real_analysis.thm("IVT_LEMMA2")))
   log.attempt("SARKOVSKII_TRIVIAL", () => {
-    sthm(@Real_analysis.sarkovskii_trivial())
+    sthm(@Real_analysis.thm("SARKOVSKII_TRIVIAL"))
   })
   // END generated theorem list
   let tm = @term_syntax.parse_term

@@ -25,58 +25,58 @@ test "EC/montgomery matches EC/montgomery.ml" {
   log.show_theory_trace("EC/montgomery")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("montgomery_point", () => sthm(@montgomery.montgomery_point()))
-  log.attempt("montgomery_curve", () => sthm(@montgomery.montgomery_curve()))
+  log.attempt("montgomery_point", () => sthm(@montgomery.thm("montgomery_point")))
+  log.attempt("montgomery_curve", () => sthm(@montgomery.thm("montgomery_curve")))
   log.attempt("montgomery_nonsingular", () => {
-    sthm(@montgomery.montgomery_nonsingular())
+    sthm(@montgomery.thm("montgomery_nonsingular"))
   })
-  log.attempt("montgomery_neg", () => sthm(@montgomery.montgomery_neg()))
-  log.attempt("montgomery_add", () => sthm(@montgomery.montgomery_add()))
-  log.attempt("montgomery_group", () => sthm(@montgomery.montgomery_group()))
+  log.attempt("montgomery_neg", () => sthm(@montgomery.thm("montgomery_neg")))
+  log.attempt("montgomery_add", () => sthm(@montgomery.thm("montgomery_add")))
+  log.attempt("montgomery_group", () => sthm(@montgomery.thm("montgomery_group")))
   log.attempt("FINITE_MONTGOMERY_CURVE", () => {
-    sthm(@montgomery.finite_montgomery_curve())
+    sthm(@montgomery.thm("FINITE_MONTGOMERY_CURVE"))
   })
   log.attempt("CARD_BOUND_MONTGOMERY_CURVE", () => {
-    sthm(@montgomery.card_bound_montgomery_curve())
+    sthm(@montgomery.thm("CARD_BOUND_MONTGOMERY_CURVE"))
   })
   log.attempt("montgomery_strongly_nonsingular", () => {
-    sthm(@montgomery.montgomery_strongly_nonsingular())
+    sthm(@montgomery.thm("montgomery_strongly_nonsingular"))
   })
   log.attempt("MONTGOMERY_STRONGLY_NONSINGULAR", () => {
-    sthm(@montgomery.montgomery_strongly_nonsingular_v1())
+    sthm(@montgomery.thm("MONTGOMERY_STRONGLY_NONSINGULAR"))
   })
   log.attempt("MONTGOMERY_STRONGLY_NONSINGULAR_IMP_NONSINGULAR", () => {
-    sthm(@montgomery.montgomery_strongly_nonsingular_imp_nonsingular())
+    sthm(@montgomery.thm("MONTGOMERY_STRONGLY_NONSINGULAR_IMP_NONSINGULAR"))
   })
   log.attempt("MONTGOMERY_CURVE_IMP_POINT", () => {
-    sthm(@montgomery.montgomery_curve_imp_point())
+    sthm(@montgomery.thm("MONTGOMERY_CURVE_IMP_POINT"))
   })
   log.attempt("MONTGOMERY_POINT_NEG", () => {
-    sthm(@montgomery.montgomery_point_neg())
+    sthm(@montgomery.thm("MONTGOMERY_POINT_NEG"))
   })
   log.attempt("MONTGOMERY_POINT_ADD", () => {
-    sthm(@montgomery.montgomery_point_add())
+    sthm(@montgomery.thm("MONTGOMERY_POINT_ADD"))
   })
-  log.attempt("MONTGOMERY_CURVE_0", () => sthm(@montgomery.montgomery_curve_0()))
+  log.attempt("MONTGOMERY_CURVE_0", () => sthm(@montgomery.thm("MONTGOMERY_CURVE_0")))
   log.attempt("MONTGOMERY_CURVE_NEG", () => {
-    sthm(@montgomery.montgomery_curve_neg())
+    sthm(@montgomery.thm("MONTGOMERY_CURVE_NEG"))
   })
   log.attempt("MONTGOMERY_CURVE_ADD", () => {
-    sthm(@montgomery.montgomery_curve_add())
+    sthm(@montgomery.thm("MONTGOMERY_CURVE_ADD"))
   })
   log.attempt("MONTGOMERY_ADD_LNEG", () => {
-    sthm(@montgomery.montgomery_add_lneg())
+    sthm(@montgomery.thm("MONTGOMERY_ADD_LNEG"))
   })
-  log.attempt("MONTGOMERY_ADD_SYM", () => sthm(@montgomery.montgomery_add_sym()))
+  log.attempt("MONTGOMERY_ADD_SYM", () => sthm(@montgomery.thm("MONTGOMERY_ADD_SYM")))
   log.attempt("MONTGOMERY_ADD_ASSOC", () => {
-    sthm(@montgomery.montgomery_add_assoc())
+    sthm(@montgomery.thm("MONTGOMERY_ADD_ASSOC"))
   })
-  log.attempt("MONTGOMERY_GROUP", () => sthm(@montgomery.montgomery_group_v1()))
+  log.attempt("MONTGOMERY_GROUP", () => sthm(@montgomery.thm("MONTGOMERY_GROUP")))
   log.attempt("ABELIAN_MONTGOMERY_GROUP", () => {
-    sthm(@montgomery.abelian_montgomery_group())
+    sthm(@montgomery.thm("ABELIAN_MONTGOMERY_GROUP"))
   })
   log.attempt("GROUP_POW_MONTGOMERY_TORSION", () => {
-    sthm(@montgomery.group_pow_montgomery_torsion())
+    sthm(@montgomery.thm("GROUP_POW_MONTGOMERY_TORSION"))
   })
   // END generated theorem list
   let tm = @term_syntax.parse_term

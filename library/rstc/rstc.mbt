@@ -4,6 +4,12 @@
 let thm_store : @theory.Store = @theory.store("Library/rstc")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// Library/rstc.ml:5
 fn step_1() -> Unit raise {
   @realax.prioritize_num(())
@@ -222,17 +228,11 @@ fn step_3() -> Unit raise {
 }
 
 ///|
-/// `SYM_ALT`
-pub fn sym_alt() -> @kernel.Thm {
-  thm_store.get("SYM_ALT")
-}
-
-///|
 /// TRANS_ALT
 fn step_4() -> Unit raise {
   let t18 = @simp.asm_rewrite_tac(@list.List([]))
   let t17 = @simp.once_rewrite_tac(
-    @list.List([@theorems.left_imp_exists_thm()]),
+    @list.List([@theorems.thm("LEFT_IMP_EXISTS_THM")]),
   )
   let t19 = @tactics.then_tac(
     @tactics.then_tac(
@@ -253,30 +253,6 @@ fn step_4() -> Unit raise {
 }
 
 ///|
-/// `TRANS_ALT`
-pub fn trans_alt() -> @kernel.Thm {
-  thm_store.get("TRANS_ALT")
-}
-
-///|
-/// `RC_RULES`
-pub fn rc_rules() -> @kernel.Thm {
-  thm_store.get("RC_RULES")
-}
-
-///|
-/// `RC_INDUCT`
-pub fn rc_induct() -> @kernel.Thm {
-  thm_store.get("RC_INDUCT")
-}
-
-///|
-/// `RC_CASES`
-pub fn rc_cases() -> @kernel.Thm {
-  thm_store.get("RC_CASES")
-}
-
-///|
 /// RC_RULES, RC_INDUCT, RC_CASES
 fn step_5() -> Unit raise {
   let (rc_rules, rc_induct, rc_cases) = @ind_defs.new_inductive_definition(
@@ -290,7 +266,7 @@ fn step_5() -> Unit raise {
 ///|
 /// RC_INC
 fn step_6() -> Unit raise {
-  let t20 = @simp.rewrite_tac(@list.List([rc_rules()]))
+  let t20 = @simp.rewrite_tac(@list.List([thm_store.get("RC_RULES")]))
   thm_store.set("RC_INC",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ x : A, ∀ y : A, R(x, y) → RC(R, x, y)"),
@@ -300,30 +276,18 @@ fn step_6() -> Unit raise {
 }
 
 ///|
-/// `RC_INC`
-pub fn rc_inc() -> @kernel.Thm {
-  thm_store.get("RC_INC")
-}
-
-///|
 /// RC_REFL
 fn step_7() -> Unit raise {
-  let t21 = @simp.rewrite_tac(@list.List([rc_rules()]))
+  let t21 = @simp.rewrite_tac(@list.List([thm_store.get("RC_RULES")]))
   thm_store.set("RC_REFL",
     @tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ x : A, RC(R, x, x)"), t21),
   )
 }
 
 ///|
-/// `RC_REFL`
-pub fn rc_refl() -> @kernel.Thm {
-  thm_store.get("RC_REFL")
-}
-
-///|
 /// RC_EXPLICIT
 fn step_8() -> Unit raise {
-  let t22 = @simp.rewrite_tac(@list.List([rc_cases(), @theorems.eq_sym_eq()]))
+  let t22 = @simp.rewrite_tac(@list.List([thm_store.get("RC_CASES"), @theorems.thm("EQ_SYM_EQ")]))
   thm_store.set("RC_EXPLICIT",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ x : A, ∀ y : A, RC(R, x, y) == (R(x, y) || x == y)"),
@@ -333,15 +297,9 @@ fn step_8() -> Unit raise {
 }
 
 ///|
-/// `RC_EXPLICIT`
-pub fn rc_explicit() -> @kernel.Thm {
-  thm_store.get("RC_EXPLICIT")
-}
-
-///|
 /// RC_MONO
 fn step_9() -> Unit raise {
-  let t23 = @meson.meson_tac(@list.List([rc_cases()]))
+  let t23 = @meson.meson_tac(@list.List([thm_store.get("RC_CASES")]))
   thm_store.set("RC_MONO",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ S : (A, A) -> Bool, (∀ x : A, ∀ y : A, R(x, y) → S(x, y)) → (∀ x : A, ∀ y : A, RC(R, x, y) → RC(S, x, y))"),
@@ -351,17 +309,11 @@ fn step_9() -> Unit raise {
 }
 
 ///|
-/// `RC_MONO`
-pub fn rc_mono() -> @kernel.Thm {
-  thm_store.get("RC_MONO")
-}
-
-///|
 /// RC_CLOSED
 fn step_10() -> Unit raise {
   let t24 = @meson.meson_tac(@list.List([]))
   let t25 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([@class.fun_eq_thm(), rc_explicit()])),
+    @simp.rewrite_tac(@list.List([@class.thm("FUN_EQ_THM"), thm_store.get("RC_EXPLICIT")])),
     t24,
   )
   thm_store.set("RC_CLOSED",
@@ -373,30 +325,18 @@ fn step_10() -> Unit raise {
 }
 
 ///|
-/// `RC_CLOSED`
-pub fn rc_closed() -> @kernel.Thm {
-  thm_store.get("RC_CLOSED")
-}
-
-///|
 /// RC_IDEMP
 fn step_11() -> Unit raise {
-  let t26 = @simp.rewrite_tac(@list.List([rc_closed(), rc_refl()]))
+  let t26 = @simp.rewrite_tac(@list.List([thm_store.get("RC_CLOSED"), thm_store.get("RC_REFL")]))
   thm_store.set("RC_IDEMP",
     @tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, RC(RC(R)) == RC(R)"), t26),
   )
 }
 
 ///|
-/// `RC_IDEMP`
-pub fn rc_idemp() -> @kernel.Thm {
-  thm_store.get("RC_IDEMP")
-}
-
-///|
 /// RC_SYM
 fn step_12() -> Unit raise {
-  let t27 = @meson.meson_tac(@list.List([rc_cases()]))
+  let t27 = @meson.meson_tac(@list.List([thm_store.get("RC_CASES")]))
   thm_store.set("RC_SYM",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, A) -> Bool, (∀ x : A, ∀ y : A, R(x, y) → R(y, x)) → (∀ x : A, ∀ y : A, RC(R, x, y) → RC(R, y, x))"),
@@ -406,46 +346,16 @@ fn step_12() -> Unit raise {
 }
 
 ///|
-/// `RC_SYM`
-pub fn rc_sym() -> @kernel.Thm {
-  thm_store.get("RC_SYM")
-}
-
-///|
 /// RC_TRANS
 fn step_13() -> Unit raise {
   let t28 = @meson.meson_tac(@list.List([]))
-  let t29 = @tactics.then_tac(@simp.rewrite_tac(@list.List([rc_cases()])), t28)
+  let t29 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("RC_CASES")])), t28)
   thm_store.set("RC_TRANS",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, A) -> Bool, (∀ x : A, ∀ y : A, ∀ z : A, R(x, y) && R(y, z) → R(x, z)) → (∀ x : A, ∀ y : A, ∀ z : A, RC(R, x, y) && RC(R, y, z) → RC(R, x, z))"),
       t29,
     ),
   )
-}
-
-///|
-/// `RC_TRANS`
-pub fn rc_trans() -> @kernel.Thm {
-  thm_store.get("RC_TRANS")
-}
-
-///|
-/// `SC_RULES`
-pub fn sc_rules() -> @kernel.Thm {
-  thm_store.get("SC_RULES")
-}
-
-///|
-/// `SC_INDUCT`
-pub fn sc_induct() -> @kernel.Thm {
-  thm_store.get("SC_INDUCT")
-}
-
-///|
-/// `SC_CASES`
-pub fn sc_cases() -> @kernel.Thm {
-  thm_store.get("SC_CASES")
 }
 
 ///|
@@ -462,7 +372,7 @@ fn step_14() -> Unit raise {
 ///|
 /// SC_INC
 fn step_15() -> Unit raise {
-  let t30 = @simp.rewrite_tac(@list.List([sc_rules()]))
+  let t30 = @simp.rewrite_tac(@list.List([thm_store.get("SC_RULES")]))
   thm_store.set("SC_INC",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ x : A, ∀ y : A, R(x, y) → SC(R, x, y)"),
@@ -472,15 +382,9 @@ fn step_15() -> Unit raise {
 }
 
 ///|
-/// `SC_INC`
-pub fn sc_inc() -> @kernel.Thm {
-  thm_store.get("SC_INC")
-}
-
-///|
 /// SC_SYM
 fn step_16() -> Unit raise {
-  let t31 = @simp.rewrite_tac(@list.List([sc_rules()]))
+  let t31 = @simp.rewrite_tac(@list.List([thm_store.get("SC_RULES")]))
   thm_store.set("SC_SYM",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ x : A, ∀ y : A, SC(R, x, y) → SC(R, y, x)"),
@@ -490,18 +394,12 @@ fn step_16() -> Unit raise {
 }
 
 ///|
-/// `SC_SYM`
-pub fn sc_sym() -> @kernel.Thm {
-  thm_store.get("SC_SYM")
-}
-
-///|
 /// SC_EXPLICIT
 fn step_17() -> Unit raise {
-  let t33 = @meson.meson_tac(@list.List([sc_cases()]))
+  let t33 = @meson.meson_tac(@list.List([thm_store.get("SC_CASES")]))
   let t32 = @meson.meson_tac(@list.List([]))
   let t34 = @list.List([
-    @tactics.then_tac(rule_induct_tac(sc_induct()), t32),
+    @tactics.then_tac(rule_induct_tac(thm_store.get("SC_INDUCT")), t32),
     t33,
   ])
   let t35 = @tactics.thenl(
@@ -517,15 +415,9 @@ fn step_17() -> Unit raise {
 }
 
 ///|
-/// `SC_EXPLICIT`
-pub fn sc_explicit() -> @kernel.Thm {
-  thm_store.get("SC_EXPLICIT")
-}
-
-///|
 /// SC_MONO
 fn step_18() -> Unit raise {
-  let t36 = @meson.meson_tac(@list.List([sc_explicit()]))
+  let t36 = @meson.meson_tac(@list.List([thm_store.get("SC_EXPLICIT")]))
   thm_store.set("SC_MONO",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ S : (A, A) -> Bool, (∀ x : A, ∀ y : A, R(x, y) → S(x, y)) → (∀ x : A, ∀ y : A, SC(R, x, y) → SC(S, x, y))"),
@@ -535,17 +427,11 @@ fn step_18() -> Unit raise {
 }
 
 ///|
-/// `SC_MONO`
-pub fn sc_mono() -> @kernel.Thm {
-  thm_store.get("SC_MONO")
-}
-
-///|
 /// SC_CLOSED
 fn step_19() -> Unit raise {
   let t37 = @meson.meson_tac(@list.List([]))
   let t38 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([@class.fun_eq_thm(), sc_explicit()])),
+    @simp.rewrite_tac(@list.List([@class.thm("FUN_EQ_THM"), thm_store.get("SC_EXPLICIT")])),
     t37,
   )
   thm_store.set("SC_CLOSED",
@@ -557,60 +443,24 @@ fn step_19() -> Unit raise {
 }
 
 ///|
-/// `SC_CLOSED`
-pub fn sc_closed() -> @kernel.Thm {
-  thm_store.get("SC_CLOSED")
-}
-
-///|
 /// SC_IDEMP
 fn step_20() -> Unit raise {
-  let t39 = @simp.rewrite_tac(@list.List([sc_closed(), sc_sym()]))
+  let t39 = @simp.rewrite_tac(@list.List([thm_store.get("SC_CLOSED"), thm_store.get("SC_SYM")]))
   thm_store.set("SC_IDEMP",
     @tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, SC(SC(R)) == SC(R)"), t39),
   )
 }
 
 ///|
-/// `SC_IDEMP`
-pub fn sc_idemp() -> @kernel.Thm {
-  thm_store.get("SC_IDEMP")
-}
-
-///|
 /// SC_REFL
 fn step_21() -> Unit raise {
-  let t40 = @meson.meson_tac(@list.List([sc_explicit()]))
+  let t40 = @meson.meson_tac(@list.List([thm_store.get("SC_EXPLICIT")]))
   thm_store.set("SC_REFL",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, A) -> Bool, (∀ x : A, R(x, x)) → (∀ x : A, SC(R, x, x))"),
       t40,
     ),
   )
-}
-
-///|
-/// `SC_REFL`
-pub fn sc_refl() -> @kernel.Thm {
-  thm_store.get("SC_REFL")
-}
-
-///|
-/// `TC_RULES`
-pub fn tc_rules() -> @kernel.Thm {
-  thm_store.get("TC_RULES")
-}
-
-///|
-/// `TC_INDUCT`
-pub fn tc_induct() -> @kernel.Thm {
-  thm_store.get("TC_INDUCT")
-}
-
-///|
-/// `TC_CASES`
-pub fn tc_cases() -> @kernel.Thm {
-  thm_store.get("TC_CASES")
 }
 
 ///|
@@ -627,7 +477,7 @@ fn step_22() -> Unit raise {
 ///|
 /// TC_INC
 fn step_23() -> Unit raise {
-  let t41 = @simp.rewrite_tac(@list.List([tc_rules()]))
+  let t41 = @simp.rewrite_tac(@list.List([thm_store.get("TC_RULES")]))
   thm_store.set("TC_INC",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ x : A, ∀ y : A, R(x, y) → TC(R, x, y)"),
@@ -637,15 +487,9 @@ fn step_23() -> Unit raise {
 }
 
 ///|
-/// `TC_INC`
-pub fn tc_inc() -> @kernel.Thm {
-  thm_store.get("TC_INC")
-}
-
-///|
 /// TC_TRANS
 fn step_24() -> Unit raise {
-  let t42 = @simp.rewrite_tac(@list.List([tc_rules()]))
+  let t42 = @simp.rewrite_tac(@list.List([thm_store.get("TC_RULES")]))
   thm_store.set("TC_TRANS",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ x : A, ∀ y : A, ∀ z : A, TC(R, x, y) && TC(R, y, z) → TC(R, x, z)"),
@@ -655,16 +499,10 @@ fn step_24() -> Unit raise {
 }
 
 ///|
-/// `TC_TRANS`
-pub fn tc_trans() -> @kernel.Thm {
-  thm_store.get("TC_TRANS")
-}
-
-///|
 /// TC_MONO
 fn step_25() -> Unit raise {
-  let t44 = @meson.asm_meson_tac(@list.List([tc_rules()]))
-  let t43 = @tactics.match_mp_tac(tc_induct())
+  let t44 = @meson.asm_meson_tac(@list.List([thm_store.get("TC_RULES")]))
+  let t43 = @tactics.match_mp_tac(thm_store.get("TC_INDUCT"))
   let t45 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -684,29 +522,23 @@ fn step_25() -> Unit raise {
 }
 
 ///|
-/// `TC_MONO`
-pub fn tc_mono() -> @kernel.Thm {
-  thm_store.get("TC_MONO")
-}
-
-///|
 /// TC_CLOSED
 fn step_26() -> Unit raise {
-  let t49 = @meson.meson_tac(@list.List([tc_rules()]))
+  let t49 = @meson.meson_tac(@list.List([thm_store.get("TC_RULES")]))
   let t48 = @meson.asm_meson_tac(@list.List([]))
   let t50 = @list.List([
-    @tactics.then_tac(rule_induct_tac(tc_induct()), t48),
+    @tactics.then_tac(rule_induct_tac(thm_store.get("TC_INDUCT")), t48),
     t49,
   ])
   let t46 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t47 = @list.List([@meson.meson_tac(@list.List([tc_rules()])), t46])
+  let t47 = @list.List([@meson.meson_tac(@list.List([thm_store.get("TC_RULES")])), t46])
   let t51 = @tactics.thenl(
     @tactics.then_tac(
       @tactics.thenl(
         @tactics.then_tac(
           @tactics.then_tac(
             @tactics.gen_tac,
-            @simp.rewrite_tac(@list.List([@class.fun_eq_thm()])),
+            @simp.rewrite_tac(@list.List([@class.thm("FUN_EQ_THM")])),
           ),
           @tactics.eq_tac,
         ),
@@ -725,30 +557,18 @@ fn step_26() -> Unit raise {
 }
 
 ///|
-/// `TC_CLOSED`
-pub fn tc_closed() -> @kernel.Thm {
-  thm_store.get("TC_CLOSED")
-}
-
-///|
 /// TC_IDEMP
 fn step_27() -> Unit raise {
-  let t52 = @simp.rewrite_tac(@list.List([tc_closed(), tc_trans()]))
+  let t52 = @simp.rewrite_tac(@list.List([thm_store.get("TC_CLOSED"), thm_store.get("TC_TRANS")]))
   thm_store.set("TC_IDEMP",
     @tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, TC(TC(R)) == TC(R)"), t52),
   )
 }
 
 ///|
-/// `TC_IDEMP`
-pub fn tc_idemp() -> @kernel.Thm {
-  thm_store.get("TC_IDEMP")
-}
-
-///|
 /// TC_REFL
 fn step_28() -> Unit raise {
-  let t53 = @meson.meson_tac(@list.List([tc_inc()]))
+  let t53 = @meson.meson_tac(@list.List([thm_store.get("TC_INC")]))
   thm_store.set("TC_REFL",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, A) -> Bool, (∀ x : A, R(x, x)) → (∀ x : A, TC(R, x, x))"),
@@ -758,16 +578,10 @@ fn step_28() -> Unit raise {
 }
 
 ///|
-/// `TC_REFL`
-pub fn tc_refl() -> @kernel.Thm {
-  thm_store.get("TC_REFL")
-}
-
-///|
 /// TC_SYM
 fn step_29() -> Unit raise {
-  let t55 = @meson.asm_meson_tac(@list.List([tc_rules()]))
-  let t54 = @tactics.match_mp_tac(tc_induct())
+  let t55 = @meson.asm_meson_tac(@list.List([thm_store.get("TC_RULES")]))
+  let t54 = @tactics.match_mp_tac(thm_store.get("TC_INDUCT"))
   let t56 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(@tactics.gen_tac, @tactics.disch_tac),
@@ -784,18 +598,12 @@ fn step_29() -> Unit raise {
 }
 
 ///|
-/// `TC_SYM`
-pub fn tc_sym() -> @kernel.Thm {
-  thm_store.get("TC_SYM")
-}
-
-///|
 /// RC_SC
 fn step_30() -> Unit raise {
   let t57 = @meson.meson_tac(@list.List([]))
   let t58 = @tactics.then_tac(
     @simp.rewrite_tac(
-      @list.List([@class.fun_eq_thm(), rc_explicit(), sc_explicit()]),
+      @list.List([@class.thm("FUN_EQ_THM"), thm_store.get("RC_EXPLICIT"), thm_store.get("SC_EXPLICIT")]),
     ),
     t57,
   )
@@ -808,15 +616,9 @@ fn step_30() -> Unit raise {
 }
 
 ///|
-/// `RC_SC`
-pub fn rc_sc() -> @kernel.Thm {
-  thm_store.get("RC_SC")
-}
-
-///|
 /// SC_RC
 fn step_31() -> Unit raise {
-  let t59 = @simp.rewrite_tac(@list.List([rc_sc()]))
+  let t59 = @simp.rewrite_tac(@list.List([thm_store.get("RC_SC")]))
   thm_store.set("SC_RC",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, A) -> Bool, SC(RC(R)) == RC(SC(R))"),
@@ -826,26 +628,20 @@ fn step_31() -> Unit raise {
 }
 
 ///|
-/// `SC_RC`
-pub fn sc_rc() -> @kernel.Thm {
-  thm_store.get("SC_RC")
-}
-
-///|
 /// RC_TC
 fn step_32() -> Unit raise {
-  let t62 = @meson.meson_tac(@list.List([rc_trans(), tc_rules(), rc_mono()]))
-  let t63 = @tactics.then_tac(rule_induct_tac(tc_induct()), t62)
-  let t61 = @meson.meson_tac(@list.List([tc_rules(), rc_rules(), tc_mono()]))
+  let t62 = @meson.meson_tac(@list.List([thm_store.get("RC_TRANS"), thm_store.get("TC_RULES"), thm_store.get("RC_MONO")]))
+  let t63 = @tactics.then_tac(rule_induct_tac(thm_store.get("TC_INDUCT")), t62)
+  let t61 = @meson.meson_tac(@list.List([thm_store.get("TC_RULES"), thm_store.get("RC_RULES"), thm_store.get("TC_MONO")]))
   let t64 = @list.List([
-    @tactics.then_tac(rule_induct_tac(rc_induct()), t61),
+    @tactics.then_tac(rule_induct_tac(thm_store.get("RC_INDUCT")), t61),
     t63,
   ])
   let t60 = @tactics.repeat_tac(@tactics.gen_tac)
   let t65 = @tactics.thenl(
     @tactics.then_tac(
       @tactics.then_tac(
-        @simp.rewrite_tac(@list.List([@class.fun_eq_thm()])),
+        @simp.rewrite_tac(@list.List([@class.thm("FUN_EQ_THM")])),
         t60,
       ),
       @tactics.eq_tac,
@@ -861,15 +657,9 @@ fn step_32() -> Unit raise {
 }
 
 ///|
-/// `RC_TC`
-pub fn rc_tc() -> @kernel.Thm {
-  thm_store.get("RC_TC")
-}
-
-///|
 /// TC_RC
 fn step_33() -> Unit raise {
-  let t66 = @simp.rewrite_tac(@list.List([rc_tc()]))
+  let t66 = @simp.rewrite_tac(@list.List([thm_store.get("RC_TC")]))
   thm_store.set("TC_RC",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, A) -> Bool, TC(RC(R)) == RC(TC(R))"),
@@ -879,17 +669,11 @@ fn step_33() -> Unit raise {
 }
 
 ///|
-/// `TC_RC`
-pub fn tc_rc() -> @kernel.Thm {
-  thm_store.get("TC_RC")
-}
-
-///|
 /// TC_SC
 fn step_34() -> Unit raise {
-  let t67 = @meson.meson_tac(@list.List([tc_mono(), tc_sym(), sc_rules()]))
+  let t67 = @meson.meson_tac(@list.List([thm_store.get("TC_MONO"), thm_store.get("TC_SYM"), thm_store.get("SC_RULES")]))
   let t68 = @tactics.then_tac(
-    @tactics.then_tac(@tactics.gen_tac, @tactics.match_mp_tac(sc_induct())),
+    @tactics.then_tac(@tactics.gen_tac, @tactics.match_mp_tac(thm_store.get("SC_INDUCT"))),
     t67,
   )
   thm_store.set("TC_SC",
@@ -901,15 +685,9 @@ fn step_34() -> Unit raise {
 }
 
 ///|
-/// `TC_SC`
-pub fn tc_sc() -> @kernel.Thm {
-  thm_store.get("TC_SC")
-}
-
-///|
 /// SC_TC
 fn step_35() -> Unit raise {
-  let t69 = @simp.rewrite_tac(@list.List([tc_sc()]))
+  let t69 = @simp.rewrite_tac(@list.List([thm_store.get("TC_SC")]))
   thm_store.set("SC_TC",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ x : A, ∀ y : A, SC(TC(R), x, y) → TC(SC(R), x, y)"),
@@ -919,15 +697,9 @@ fn step_35() -> Unit raise {
 }
 
 ///|
-/// `SC_TC`
-pub fn sc_tc() -> @kernel.Thm {
-  thm_store.get("SC_TC")
-}
-
-///|
 /// TC_TRANS_L
 fn step_36() -> Unit raise {
-  let t70 = @meson.meson_tac(@list.List([tc_rules()]))
+  let t70 = @meson.meson_tac(@list.List([thm_store.get("TC_RULES")]))
   thm_store.set("TC_TRANS_L",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ x : A, ∀ y : A, ∀ z : A, TC(R, x, y) && R(y, z) → TC(R, x, z)"),
@@ -937,15 +709,9 @@ fn step_36() -> Unit raise {
 }
 
 ///|
-/// `TC_TRANS_L`
-pub fn tc_trans_l() -> @kernel.Thm {
-  thm_store.get("TC_TRANS_L")
-}
-
-///|
 /// TC_TRANS_R
 fn step_37() -> Unit raise {
-  let t71 = @meson.meson_tac(@list.List([tc_rules()]))
+  let t71 = @meson.meson_tac(@list.List([thm_store.get("TC_RULES")]))
   thm_store.set("TC_TRANS_R",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ x : A, ∀ y : A, ∀ z : A, R(x, y) && TC(R, y, z) → TC(R, x, z)"),
@@ -955,18 +721,12 @@ fn step_37() -> Unit raise {
 }
 
 ///|
-/// `TC_TRANS_R`
-pub fn tc_trans_r() -> @kernel.Thm {
-  thm_store.get("TC_TRANS_R")
-}
-
-///|
 /// TC_CASES_L
 fn step_38() -> Unit raise {
-  let t73 = @meson.meson_tac(@list.List([tc_rules()]))
-  let t72 = @meson.meson_tac(@list.List([tc_rules()]))
+  let t73 = @meson.meson_tac(@list.List([thm_store.get("TC_RULES")]))
+  let t72 = @meson.meson_tac(@list.List([thm_store.get("TC_RULES")]))
   let t74 = @list.List([
-    @tactics.then_tac(rule_induct_tac(tc_induct()), t72),
+    @tactics.then_tac(rule_induct_tac(thm_store.get("TC_INDUCT")), t72),
     t73,
   ])
   let t75 = @tactics.thenl(
@@ -982,18 +742,12 @@ fn step_38() -> Unit raise {
 }
 
 ///|
-/// `TC_CASES_L`
-pub fn tc_cases_l() -> @kernel.Thm {
-  thm_store.get("TC_CASES_L")
-}
-
-///|
 /// TC_CASES_R
 fn step_39() -> Unit raise {
-  let t77 = @meson.meson_tac(@list.List([tc_rules()]))
-  let t76 = @meson.meson_tac(@list.List([tc_rules()]))
+  let t77 = @meson.meson_tac(@list.List([thm_store.get("TC_RULES")]))
+  let t76 = @meson.meson_tac(@list.List([thm_store.get("TC_RULES")]))
   let t78 = @list.List([
-    @tactics.then_tac(rule_induct_tac(tc_induct()), t76),
+    @tactics.then_tac(rule_induct_tac(thm_store.get("TC_INDUCT")), t76),
     t77,
   ])
   let t79 = @tactics.thenl(
@@ -1009,18 +763,12 @@ fn step_39() -> Unit raise {
 }
 
 ///|
-/// `TC_CASES_R`
-pub fn tc_cases_r() -> @kernel.Thm {
-  thm_store.get("TC_CASES_R")
-}
-
-///|
 /// TC_INDUCT_L
 fn step_40() -> Unit raise {
-  let t85 = @meson.asm_meson_tac(@list.List([tc_cases_r()]))
+  let t85 = @meson.asm_meson_tac(@list.List([thm_store.get("TC_CASES_R")]))
   let t84 = @meson.asm_meson_tac(@list.List([]))
   let t86 = @list.List([
-    @tactics.then_tac(@tactics.match_mp_tac(tc_induct()), t84),
+    @tactics.then_tac(@tactics.match_mp_tac(thm_store.get("TC_INDUCT")), t84),
     t85,
   ])
   let t83 = @tactics.subgoal_then(
@@ -1091,18 +839,12 @@ fn step_40() -> Unit raise {
 }
 
 ///|
-/// `TC_INDUCT_L`
-pub fn tc_induct_l() -> @kernel.Thm {
-  thm_store.get("TC_INDUCT_L")
-}
-
-///|
 /// TC_INDUCT_R
 fn step_41() -> Unit raise {
-  let t93 = @meson.asm_meson_tac(@list.List([tc_cases_l()]))
+  let t93 = @meson.asm_meson_tac(@list.List([thm_store.get("TC_CASES_L")]))
   let t92 = @meson.asm_meson_tac(@list.List([]))
   let t94 = @list.List([
-    @tactics.then_tac(@tactics.match_mp_tac(tc_induct()), t92),
+    @tactics.then_tac(@tactics.match_mp_tac(thm_store.get("TC_INDUCT")), t92),
     t93,
   ])
   let t91 = @tactics.subgoal_then(
@@ -1173,15 +915,9 @@ fn step_41() -> Unit raise {
 }
 
 ///|
-/// `TC_INDUCT_R`
-pub fn tc_induct_r() -> @kernel.Thm {
-  thm_store.get("TC_INDUCT_R")
-}
-
-///|
 /// WF_TC
 fn step_42() -> Unit raise {
-  let t105 = @meson.meson_tac(@list.List([tc_cases_l()]))
+  let t105 = @meson.meson_tac(@list.List([thm_store.get("TC_CASES_L")]))
   let t104 = @simp.rewrite_tac(@list.List([]))
   let t100 = @term_syntax.parse_term("(y : A) => ∃ z : A, (P : (A) -> Bool)(z) && TC((R : (A, A) -> Bool), z, y)")
   let t103 = @tactics.first_x_assum(fn(
@@ -1258,7 +994,7 @@ fn step_42() -> Unit raise {
       @tactics.then_tac(
         @tactics.then_tac(
           @tactics.then_tac(
-            @simp.rewrite_tac(@list.List([@wf.wf()])),
+            @simp.rewrite_tac(@list.List([@wf.thm("WF")])),
             @tactics.disch_tac,
           ),
           t96,
@@ -1270,7 +1006,7 @@ fn step_42() -> Unit raise {
     t105,
   )
   let t107 = @list.List([
-    @meson.meson_tac(@list.List([@wf.wf_subset(), tc_inc()])),
+    @meson.meson_tac(@list.List([@wf.thm("WF_SUBSET"), thm_store.get("TC_INC")])),
     t106,
   ])
   let t108 = @tactics.thenl(
@@ -1286,12 +1022,6 @@ fn step_42() -> Unit raise {
 }
 
 ///|
-/// `WF_TC`
-pub fn wf_tc() -> @kernel.Thm {
-  thm_store.get("WF_TC")
-}
-
-///|
 /// RSC
 fn step_43() -> Unit raise {
   thm_store.set("RSC",
@@ -1300,16 +1030,10 @@ fn step_43() -> Unit raise {
 }
 
 ///|
-/// `RSC`
-pub fn rsc() -> @kernel.Thm {
-  thm_store.get("RSC")
-}
-
-///|
 /// RSC_INC
 fn step_44() -> Unit raise {
-  let t109 = @meson.meson_tac(@list.List([rc_inc(), sc_inc()]))
-  let t110 = @tactics.then_tac(@simp.rewrite_tac(@list.List([rsc()])), t109)
+  let t109 = @meson.meson_tac(@list.List([thm_store.get("RC_INC"), thm_store.get("SC_INC")]))
+  let t110 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("RSC")])), t109)
   thm_store.set("RSC_INC",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ x : A, ∀ y : A, R(x, y) → RSC(R, x, y)"),
@@ -1319,30 +1043,18 @@ fn step_44() -> Unit raise {
 }
 
 ///|
-/// `RSC_INC`
-pub fn rsc_inc() -> @kernel.Thm {
-  thm_store.get("RSC_INC")
-}
-
-///|
 /// RSC_REFL
 fn step_45() -> Unit raise {
-  let t111 = @simp.rewrite_tac(@list.List([rsc(), rc_refl()]))
+  let t111 = @simp.rewrite_tac(@list.List([thm_store.get("RSC"), thm_store.get("RC_REFL")]))
   thm_store.set("RSC_REFL",
     @tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ x : A, RSC(R, x, x)"), t111),
   )
 }
 
 ///|
-/// `RSC_REFL`
-pub fn rsc_refl() -> @kernel.Thm {
-  thm_store.get("RSC_REFL")
-}
-
-///|
 /// RSC_SYM
 fn step_46() -> Unit raise {
-  let t112 = @simp.rewrite_tac(@list.List([rsc(), rc_sc(), sc_sym()]))
+  let t112 = @simp.rewrite_tac(@list.List([thm_store.get("RSC"), thm_store.get("RC_SC"), thm_store.get("SC_SYM")]))
   thm_store.set("RSC_SYM",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ x : A, ∀ y : A, RSC(R, x, y) → RSC(R, y, x)"),
@@ -1352,16 +1064,10 @@ fn step_46() -> Unit raise {
 }
 
 ///|
-/// `RSC_SYM`
-pub fn rsc_sym() -> @kernel.Thm {
-  thm_store.get("RSC_SYM")
-}
-
-///|
 /// RSC_CASES
 fn step_47() -> Unit raise {
   let t113 = @simp.rewrite_tac(
-    @list.List([rsc(), rc_explicit(), sc_explicit(), @theorems.disj_aci()]),
+    @list.List([thm_store.get("RSC"), thm_store.get("RC_EXPLICIT"), thm_store.get("SC_EXPLICIT"), @theorems.thm("DISJ_ACI")]),
   )
   thm_store.set("RSC_CASES",
     @tactics.prove(
@@ -1372,17 +1078,11 @@ fn step_47() -> Unit raise {
 }
 
 ///|
-/// `RSC_CASES`
-pub fn rsc_cases() -> @kernel.Thm {
-  thm_store.get("RSC_CASES")
-}
-
-///|
 /// RSC_INDUCT
 fn step_48() -> Unit raise {
   let t114 = @meson.meson_tac(@list.List([]))
   let t115 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([rsc(), rc_explicit(), sc_explicit()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("RSC"), thm_store.get("RC_EXPLICIT"), thm_store.get("SC_EXPLICIT")])),
     t114,
   )
   thm_store.set("RSC_INDUCT",
@@ -1394,16 +1094,10 @@ fn step_48() -> Unit raise {
 }
 
 ///|
-/// `RSC_INDUCT`
-pub fn rsc_induct() -> @kernel.Thm {
-  thm_store.get("RSC_INDUCT")
-}
-
-///|
 /// RSC_MONO
 fn step_49() -> Unit raise {
-  let t116 = @meson.meson_tac(@list.List([sc_mono(), rc_mono()]))
-  let t117 = @tactics.then_tac(@simp.rewrite_tac(@list.List([rsc()])), t116)
+  let t116 = @meson.meson_tac(@list.List([thm_store.get("SC_MONO"), thm_store.get("RC_MONO")]))
+  let t117 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("RSC")])), t116)
   thm_store.set("RSC_MONO",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ S : (A, A) -> Bool, (∀ x : A, ∀ y : A, R(x, y) → S(x, y)) → (∀ x : A, ∀ y : A, RSC(R, x, y) → RSC(S, x, y))"),
@@ -1413,18 +1107,12 @@ fn step_49() -> Unit raise {
 }
 
 ///|
-/// `RSC_MONO`
-pub fn rsc_mono() -> @kernel.Thm {
-  thm_store.get("RSC_MONO")
-}
-
-///|
 /// RSC_CLOSED
 fn step_50() -> Unit raise {
   let t118 = @meson.meson_tac(@list.List([]))
   let t119 = @tactics.then_tac(
     @simp.rewrite_tac(
-      @list.List([@class.fun_eq_thm(), rsc(), rc_explicit(), sc_explicit()]),
+      @list.List([@class.thm("FUN_EQ_THM"), thm_store.get("RSC"), thm_store.get("RC_EXPLICIT"), thm_store.get("SC_EXPLICIT")]),
     ),
     t118,
   )
@@ -1437,16 +1125,10 @@ fn step_50() -> Unit raise {
 }
 
 ///|
-/// `RSC_CLOSED`
-pub fn rsc_closed() -> @kernel.Thm {
-  thm_store.get("RSC_CLOSED")
-}
-
-///|
 /// RSC_IDEMP
 fn step_51() -> Unit raise {
   let t120 = @simp.rewrite_tac(
-    @list.List([rsc_closed(), rsc_refl(), rsc_sym()]),
+    @list.List([thm_store.get("RSC_CLOSED"), thm_store.get("RSC_REFL"), thm_store.get("RSC_SYM")]),
   )
   thm_store.set("RSC_IDEMP",
     @tactics.prove(
@@ -1454,12 +1136,6 @@ fn step_51() -> Unit raise {
       t120,
     ),
   )
-}
-
-///|
-/// `RSC_IDEMP`
-pub fn rsc_idemp() -> @kernel.Thm {
-  thm_store.get("RSC_IDEMP")
 }
 
 ///|
@@ -1471,16 +1147,10 @@ fn step_52() -> Unit raise {
 }
 
 ///|
-/// `RTC`
-pub fn rtc() -> @kernel.Thm {
-  thm_store.get("RTC")
-}
-
-///|
 /// RTC_INC
 fn step_53() -> Unit raise {
-  let t121 = @meson.meson_tac(@list.List([rc_inc(), tc_inc()]))
-  let t122 = @tactics.then_tac(@simp.rewrite_tac(@list.List([rtc()])), t121)
+  let t121 = @meson.meson_tac(@list.List([thm_store.get("RC_INC"), thm_store.get("TC_INC")]))
+  let t122 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("RTC")])), t121)
   thm_store.set("RTC_INC",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ x : A, ∀ y : A, R(x, y) → RTC(R, x, y)"),
@@ -1490,30 +1160,18 @@ fn step_53() -> Unit raise {
 }
 
 ///|
-/// `RTC_INC`
-pub fn rtc_inc() -> @kernel.Thm {
-  thm_store.get("RTC_INC")
-}
-
-///|
 /// RTC_REFL
 fn step_54() -> Unit raise {
-  let t123 = @simp.rewrite_tac(@list.List([rtc(), rc_refl()]))
+  let t123 = @simp.rewrite_tac(@list.List([thm_store.get("RTC"), thm_store.get("RC_REFL")]))
   thm_store.set("RTC_REFL",
     @tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ x : A, RTC(R, x, x)"), t123),
   )
 }
 
 ///|
-/// `RTC_REFL`
-pub fn rtc_refl() -> @kernel.Thm {
-  thm_store.get("RTC_REFL")
-}
-
-///|
 /// RTC_TRANS
 fn step_55() -> Unit raise {
-  let t124 = @simp.rewrite_tac(@list.List([rtc(), rc_tc(), tc_trans()]))
+  let t124 = @simp.rewrite_tac(@list.List([thm_store.get("RTC"), thm_store.get("RC_TC"), thm_store.get("TC_TRANS")]))
   thm_store.set("RTC_TRANS",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ x : A, ∀ y : A, ∀ z : A, RTC(R, x, y) && RTC(R, y, z) → RTC(R, x, z)"),
@@ -1523,15 +1181,9 @@ fn step_55() -> Unit raise {
 }
 
 ///|
-/// `RTC_TRANS`
-pub fn rtc_trans() -> @kernel.Thm {
-  thm_store.get("RTC_TRANS")
-}
-
-///|
 /// RTC_RULES
 fn step_56() -> Unit raise {
-  let t125 = @simp.rewrite_tac(@list.List([rtc_inc(), rtc_refl(), rtc_trans()]))
+  let t125 = @simp.rewrite_tac(@list.List([thm_store.get("RTC_INC"), thm_store.get("RTC_REFL"), thm_store.get("RTC_TRANS")]))
   thm_store.set("RTC_RULES",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, A) -> Bool, (∀ x : A, ∀ y : A, R(x, y) → RTC(R, x, y)) && (∀ x : A, RTC(R, x, x)) && (∀ x : A, ∀ y : A, ∀ z : A, RTC(R, x, y) && RTC(R, y, z) → RTC(R, x, z))"),
@@ -1541,17 +1193,11 @@ fn step_56() -> Unit raise {
 }
 
 ///|
-/// `RTC_RULES`
-pub fn rtc_rules() -> @kernel.Thm {
-  thm_store.get("RTC_RULES")
-}
-
-///|
 /// RTC_TRANS_L
 fn step_57() -> Unit raise {
-  let t126 = @meson.meson_tac(@list.List([tc_trans_l(), rc_inc()]))
+  let t126 = @meson.meson_tac(@list.List([thm_store.get("TC_TRANS_L"), thm_store.get("RC_INC")]))
   let t127 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([rtc(), rc_tc()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("RTC"), thm_store.get("RC_TC")])),
     t126,
   )
   thm_store.set("RTC_TRANS_L",
@@ -1563,17 +1209,11 @@ fn step_57() -> Unit raise {
 }
 
 ///|
-/// `RTC_TRANS_L`
-pub fn rtc_trans_l() -> @kernel.Thm {
-  thm_store.get("RTC_TRANS_L")
-}
-
-///|
 /// RTC_TRANS_R
 fn step_58() -> Unit raise {
-  let t128 = @meson.meson_tac(@list.List([tc_trans_r(), rc_inc()]))
+  let t128 = @meson.meson_tac(@list.List([thm_store.get("TC_TRANS_R"), thm_store.get("RC_INC")]))
   let t129 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([rtc(), rc_tc()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("RTC"), thm_store.get("RC_TC")])),
     t128,
   )
   thm_store.set("RTC_TRANS_R",
@@ -1585,17 +1225,11 @@ fn step_58() -> Unit raise {
 }
 
 ///|
-/// `RTC_TRANS_R`
-pub fn rtc_trans_r() -> @kernel.Thm {
-  thm_store.get("RTC_TRANS_R")
-}
-
-///|
 /// RTC_CASES
 fn step_59() -> Unit raise {
-  let t130 = @meson.meson_tac(@list.List([tc_trans()]))
+  let t130 = @meson.meson_tac(@list.List([thm_store.get("TC_TRANS")]))
   let t131 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([rtc(), rc_explicit()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("RTC"), thm_store.get("RC_EXPLICIT")])),
     t130,
   )
   thm_store.set("RTC_CASES",
@@ -1607,17 +1241,11 @@ fn step_59() -> Unit raise {
 }
 
 ///|
-/// `RTC_CASES`
-pub fn rtc_cases() -> @kernel.Thm {
-  thm_store.get("RTC_CASES")
-}
-
-///|
 /// RTC_CASES_L
 fn step_60() -> Unit raise {
-  let t132 = @meson.meson_tac(@list.List([tc_cases_l(), tc_trans_l()]))
+  let t132 = @meson.meson_tac(@list.List([thm_store.get("TC_CASES_L"), thm_store.get("TC_TRANS_L")]))
   let t133 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([rtc(), rc_explicit()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("RTC"), thm_store.get("RC_EXPLICIT")])),
     t132,
   )
   thm_store.set("RTC_CASES_L",
@@ -1629,17 +1257,11 @@ fn step_60() -> Unit raise {
 }
 
 ///|
-/// `RTC_CASES_L`
-pub fn rtc_cases_l() -> @kernel.Thm {
-  thm_store.get("RTC_CASES_L")
-}
-
-///|
 /// RTC_CASES_R
 fn step_61() -> Unit raise {
-  let t134 = @meson.meson_tac(@list.List([tc_cases_r(), tc_trans_r()]))
+  let t134 = @meson.meson_tac(@list.List([thm_store.get("TC_CASES_R"), thm_store.get("TC_TRANS_R")]))
   let t135 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([rtc(), rc_explicit()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("RTC"), thm_store.get("RC_EXPLICIT")])),
     t134,
   )
   thm_store.set("RTC_CASES_R",
@@ -1651,18 +1273,12 @@ fn step_61() -> Unit raise {
 }
 
 ///|
-/// `RTC_CASES_R`
-pub fn rtc_cases_r() -> @kernel.Thm {
-  thm_store.get("RTC_CASES_R")
-}
-
-///|
 /// RTC_INDUCT
 fn step_62() -> Unit raise {
   let t139 = @meson.asm_meson_tac(@list.List([]))
-  let t138 = @simp.rewrite_tac(@list.List([rc_explicit()]))
-  let t137 = @tactics.match_mp_tac(tc_induct())
-  let t136 = @simp.rewrite_tac(@list.List([rtc(), rc_tc()]))
+  let t138 = @simp.rewrite_tac(@list.List([thm_store.get("RC_EXPLICIT")]))
+  let t137 = @tactics.match_mp_tac(thm_store.get("TC_INDUCT"))
+  let t136 = @simp.rewrite_tac(@list.List([thm_store.get("RTC"), thm_store.get("RC_TC")]))
   let t140 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -1688,18 +1304,12 @@ fn step_62() -> Unit raise {
 }
 
 ///|
-/// `RTC_INDUCT`
-pub fn rtc_induct() -> @kernel.Thm {
-  thm_store.get("RTC_INDUCT")
-}
-
-///|
 /// RTC_INDUCT_L
 fn step_63() -> Unit raise {
   let t144 = @meson.asm_meson_tac(@list.List([]))
-  let t143 = @simp.rewrite_tac(@list.List([rc_explicit()]))
-  let t142 = @tactics.match_mp_tac(tc_induct_l())
-  let t141 = @simp.rewrite_tac(@list.List([rtc(), rc_tc()]))
+  let t143 = @simp.rewrite_tac(@list.List([thm_store.get("RC_EXPLICIT")]))
+  let t142 = @tactics.match_mp_tac(thm_store.get("TC_INDUCT_L"))
+  let t141 = @simp.rewrite_tac(@list.List([thm_store.get("RTC"), thm_store.get("RC_TC")]))
   let t145 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -1725,18 +1335,12 @@ fn step_63() -> Unit raise {
 }
 
 ///|
-/// `RTC_INDUCT_L`
-pub fn rtc_induct_l() -> @kernel.Thm {
-  thm_store.get("RTC_INDUCT_L")
-}
-
-///|
 /// RTC_INDUCT_R
 fn step_64() -> Unit raise {
   let t149 = @meson.asm_meson_tac(@list.List([]))
-  let t148 = @simp.rewrite_tac(@list.List([rc_explicit()]))
-  let t147 = @tactics.match_mp_tac(tc_induct_r())
-  let t146 = @simp.rewrite_tac(@list.List([rtc(), rc_tc()]))
+  let t148 = @simp.rewrite_tac(@list.List([thm_store.get("RC_EXPLICIT")]))
+  let t147 = @tactics.match_mp_tac(thm_store.get("TC_INDUCT_R"))
+  let t146 = @simp.rewrite_tac(@list.List([thm_store.get("RTC"), thm_store.get("RC_TC")]))
   let t150 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -1762,16 +1366,10 @@ fn step_64() -> Unit raise {
 }
 
 ///|
-/// `RTC_INDUCT_R`
-pub fn rtc_induct_r() -> @kernel.Thm {
-  thm_store.get("RTC_INDUCT_R")
-}
-
-///|
 /// RTC_MONO
 fn step_65() -> Unit raise {
-  let t151 = @meson.meson_tac(@list.List([rc_mono(), tc_mono()]))
-  let t152 = @tactics.then_tac(@simp.rewrite_tac(@list.List([rtc()])), t151)
+  let t151 = @meson.meson_tac(@list.List([thm_store.get("RC_MONO"), thm_store.get("TC_MONO")]))
+  let t152 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("RTC")])), t151)
   thm_store.set("RTC_MONO",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ S : (A, A) -> Bool, (∀ x : A, ∀ y : A, R(x, y) → S(x, y)) → (∀ x : A, ∀ y : A, RTC(R, x, y) → RTC(S, x, y))"),
@@ -1781,17 +1379,11 @@ fn step_65() -> Unit raise {
 }
 
 ///|
-/// `RTC_MONO`
-pub fn rtc_mono() -> @kernel.Thm {
-  thm_store.get("RTC_MONO")
-}
-
-///|
 /// RTC_CLOSED
 fn step_66() -> Unit raise {
-  let t153 = @meson.meson_tac(@list.List([tc_closed(), tc_rules()]))
+  let t153 = @meson.meson_tac(@list.List([thm_store.get("TC_CLOSED"), thm_store.get("TC_RULES")]))
   let t154 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([@class.fun_eq_thm(), rtc(), rc_explicit()])),
+    @simp.rewrite_tac(@list.List([@class.thm("FUN_EQ_THM"), thm_store.get("RTC"), thm_store.get("RC_EXPLICIT")])),
     t153,
   )
   thm_store.set("RTC_CLOSED",
@@ -1803,16 +1395,10 @@ fn step_66() -> Unit raise {
 }
 
 ///|
-/// `RTC_CLOSED`
-pub fn rtc_closed() -> @kernel.Thm {
-  thm_store.get("RTC_CLOSED")
-}
-
-///|
 /// RTC_IDEMP
 fn step_67() -> Unit raise {
   let t155 = @simp.rewrite_tac(
-    @list.List([rtc_closed(), rtc_refl(), rtc_trans()]),
+    @list.List([thm_store.get("RTC_CLOSED"), thm_store.get("RTC_REFL"), thm_store.get("RTC_TRANS")]),
   )
   thm_store.set("RTC_IDEMP",
     @tactics.prove(
@@ -1823,16 +1409,10 @@ fn step_67() -> Unit raise {
 }
 
 ///|
-/// `RTC_IDEMP`
-pub fn rtc_idemp() -> @kernel.Thm {
-  thm_store.get("RTC_IDEMP")
-}
-
-///|
 /// RTC_SYM
 fn step_68() -> Unit raise {
-  let t156 = @meson.meson_tac(@list.List([rc_sym(), tc_sym()]))
-  let t157 = @tactics.then_tac(@simp.rewrite_tac(@list.List([rtc()])), t156)
+  let t156 = @meson.meson_tac(@list.List([thm_store.get("RC_SYM"), thm_store.get("TC_SYM")]))
+  let t157 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("RTC")])), t156)
   thm_store.set("RTC_SYM",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, A) -> Bool, (∀ x : A, ∀ y : A, R(x, y) → R(y, x)) → (∀ x : A, ∀ y : A, RTC(R, x, y) → RTC(R, y, x))"),
@@ -1842,22 +1422,16 @@ fn step_68() -> Unit raise {
 }
 
 ///|
-/// `RTC_SYM`
-pub fn rtc_sym() -> @kernel.Thm {
-  thm_store.get("RTC_SYM")
-}
-
-///|
 /// RTC_STUTTER
 fn step_69() -> Unit raise {
   let t160 = @meson.meson_tac(@list.List([]))
-  let t159 = @simp.rewrite_tac(@list.List([rc_cases()]))
-  let t158 = @simp.rewrite_tac(@list.List([@class.fun_eq_thm()]))
+  let t159 = @simp.rewrite_tac(@list.List([thm_store.get("RC_CASES")]))
+  let t158 = @simp.rewrite_tac(@list.List([@class.thm("FUN_EQ_THM")]))
   let t161 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.then_tac(
-          @simp.rewrite_tac(@list.List([rc_tc(), rtc()])),
+          @simp.rewrite_tac(@list.List([thm_store.get("RC_TC"), thm_store.get("RTC")])),
           @tactics.ap_term_tac,
         ),
         t158,
@@ -1875,17 +1449,11 @@ fn step_69() -> Unit raise {
 }
 
 ///|
-/// `RTC_STUTTER`
-pub fn rtc_stutter() -> @kernel.Thm {
-  thm_store.get("RTC_STUTTER")
-}
-
-///|
 /// TC_RTC_CASES_L
 fn step_70() -> Unit raise {
-  let t162 = @meson.meson_tac(@list.List([tc_cases_l(), tc_inc()]))
+  let t162 = @meson.meson_tac(@list.List([thm_store.get("TC_CASES_L"), thm_store.get("TC_INC")]))
   let t163 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([rtc(), rc_cases()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("RTC"), thm_store.get("RC_CASES")])),
     t162,
   )
   thm_store.set("TC_RTC_CASES_L",
@@ -1897,17 +1465,11 @@ fn step_70() -> Unit raise {
 }
 
 ///|
-/// `TC_RTC_CASES_L`
-pub fn tc_rtc_cases_l() -> @kernel.Thm {
-  thm_store.get("TC_RTC_CASES_L")
-}
-
-///|
 /// TC_RTC_CASES_R
 fn step_71() -> Unit raise {
-  let t164 = @meson.meson_tac(@list.List([tc_cases_r(), tc_inc()]))
+  let t164 = @meson.meson_tac(@list.List([thm_store.get("TC_CASES_R"), thm_store.get("TC_INC")]))
   let t165 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([rtc(), rc_cases()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("RTC"), thm_store.get("RC_CASES")])),
     t164,
   )
   thm_store.set("TC_RTC_CASES_R",
@@ -1919,17 +1481,11 @@ fn step_71() -> Unit raise {
 }
 
 ///|
-/// `TC_RTC_CASES_R`
-pub fn tc_rtc_cases_r() -> @kernel.Thm {
-  thm_store.get("TC_RTC_CASES_R")
-}
-
-///|
 /// TC_TC_RTC_CASES
 fn step_72() -> Unit raise {
-  let t166 = @meson.meson_tac(@list.List([tc_trans()]))
+  let t166 = @meson.meson_tac(@list.List([thm_store.get("TC_TRANS")]))
   let t167 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([rtc(), rc_cases()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("RTC"), thm_store.get("RC_CASES")])),
     t166,
   )
   thm_store.set("TC_TC_RTC_CASES",
@@ -1941,17 +1497,11 @@ fn step_72() -> Unit raise {
 }
 
 ///|
-/// `TC_TC_RTC_CASES`
-pub fn tc_tc_rtc_cases() -> @kernel.Thm {
-  thm_store.get("TC_TC_RTC_CASES")
-}
-
-///|
 /// TC_RTC_TC_CASES
 fn step_73() -> Unit raise {
-  let t168 = @meson.meson_tac(@list.List([tc_trans()]))
+  let t168 = @meson.meson_tac(@list.List([thm_store.get("TC_TRANS")]))
   let t169 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([rtc(), rc_cases()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("RTC"), thm_store.get("RC_CASES")])),
     t168,
   )
   thm_store.set("TC_RTC_TC_CASES",
@@ -1963,23 +1513,17 @@ fn step_73() -> Unit raise {
 }
 
 ///|
-/// `TC_RTC_TC_CASES`
-pub fn tc_rtc_tc_cases() -> @kernel.Thm {
-  thm_store.get("TC_RTC_TC_CASES")
-}
-
-///|
 /// RTC_NE_IMP_TC
 fn step_74() -> Unit raise {
-  let t172 = @meson.meson_tac(@list.List([tc_inc(), tc_cases()]))
+  let t172 = @meson.meson_tac(@list.List([thm_store.get("TC_INC"), thm_store.get("TC_CASES")]))
   let t171 = @simp.rewrite_tac(@list.List([]))
-  let t170 = @tactics.match_mp_tac(rtc_induct())
+  let t170 = @tactics.match_mp_tac(thm_store.get("RTC_INDUCT"))
   let t173 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.then_tac(
           @tactics.gen_tac,
-          @simp.once_rewrite_tac(@list.List([@equal.gsym(@theorems.imp_imp())])),
+          @simp.once_rewrite_tac(@list.List([@equal.gsym(@theorems.thm("IMP_IMP"))])),
         ),
         t170,
       ),
@@ -1996,12 +1540,6 @@ fn step_74() -> Unit raise {
 }
 
 ///|
-/// `RTC_NE_IMP_TC`
-pub fn rtc_ne_imp_tc() -> @kernel.Thm {
-  thm_store.get("RTC_NE_IMP_TC")
-}
-
-///|
 /// STC
 fn step_75() -> Unit raise {
   thm_store.set("STC",
@@ -2010,16 +1548,10 @@ fn step_75() -> Unit raise {
 }
 
 ///|
-/// `STC`
-pub fn stc() -> @kernel.Thm {
-  thm_store.get("STC")
-}
-
-///|
 /// STC_INC
 fn step_76() -> Unit raise {
-  let t174 = @meson.meson_tac(@list.List([sc_inc(), tc_inc()]))
-  let t175 = @tactics.then_tac(@simp.rewrite_tac(@list.List([stc()])), t174)
+  let t174 = @meson.meson_tac(@list.List([thm_store.get("SC_INC"), thm_store.get("TC_INC")]))
+  let t175 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("STC")])), t174)
   thm_store.set("STC_INC",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ x : A, ∀ y : A, R(x, y) → STC(R, x, y)"),
@@ -2029,16 +1561,10 @@ fn step_76() -> Unit raise {
 }
 
 ///|
-/// `STC_INC`
-pub fn stc_inc() -> @kernel.Thm {
-  thm_store.get("STC_INC")
-}
-
-///|
 /// STC_SYM
 fn step_77() -> Unit raise {
-  let t176 = @meson.meson_tac(@list.List([tc_sym(), sc_sym()]))
-  let t177 = @tactics.then_tac(@simp.rewrite_tac(@list.List([stc()])), t176)
+  let t176 = @meson.meson_tac(@list.List([thm_store.get("TC_SYM"), thm_store.get("SC_SYM")]))
+  let t177 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("STC")])), t176)
   thm_store.set("STC_SYM",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ x : A, ∀ y : A, STC(R, x, y) → STC(R, y, x)"),
@@ -2048,15 +1574,9 @@ fn step_77() -> Unit raise {
 }
 
 ///|
-/// `STC_SYM`
-pub fn stc_sym() -> @kernel.Thm {
-  thm_store.get("STC_SYM")
-}
-
-///|
 /// STC_TRANS
 fn step_78() -> Unit raise {
-  let t178 = @simp.rewrite_tac(@list.List([stc(), tc_trans()]))
+  let t178 = @simp.rewrite_tac(@list.List([thm_store.get("STC"), thm_store.get("TC_TRANS")]))
   thm_store.set("STC_TRANS",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ x : A, ∀ y : A, ∀ z : A, STC(R, x, y) && STC(R, y, z) → STC(R, x, z)"),
@@ -2066,16 +1586,10 @@ fn step_78() -> Unit raise {
 }
 
 ///|
-/// `STC_TRANS`
-pub fn stc_trans() -> @kernel.Thm {
-  thm_store.get("STC_TRANS")
-}
-
-///|
 /// STC_TRANS_L
 fn step_79() -> Unit raise {
-  let t179 = @meson.meson_tac(@list.List([tc_trans_l(), sc_inc()]))
-  let t180 = @tactics.then_tac(@simp.rewrite_tac(@list.List([stc()])), t179)
+  let t179 = @meson.meson_tac(@list.List([thm_store.get("TC_TRANS_L"), thm_store.get("SC_INC")]))
+  let t180 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("STC")])), t179)
   thm_store.set("STC_TRANS_L",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ x : A, ∀ y : A, ∀ z : A, STC(R, x, y) && R(y, z) → STC(R, x, z)"),
@@ -2085,16 +1599,10 @@ fn step_79() -> Unit raise {
 }
 
 ///|
-/// `STC_TRANS_L`
-pub fn stc_trans_l() -> @kernel.Thm {
-  thm_store.get("STC_TRANS_L")
-}
-
-///|
 /// STC_TRANS_R
 fn step_80() -> Unit raise {
-  let t181 = @meson.meson_tac(@list.List([tc_trans_r(), sc_inc()]))
-  let t182 = @tactics.then_tac(@simp.rewrite_tac(@list.List([stc()])), t181)
+  let t181 = @meson.meson_tac(@list.List([thm_store.get("TC_TRANS_R"), thm_store.get("SC_INC")]))
+  let t182 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("STC")])), t181)
   thm_store.set("STC_TRANS_R",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ x : A, ∀ y : A, ∀ z : A, R(x, y) && STC(R, y, z) → STC(R, x, z)"),
@@ -2104,18 +1612,12 @@ fn step_80() -> Unit raise {
 }
 
 ///|
-/// `STC_TRANS_R`
-pub fn stc_trans_r() -> @kernel.Thm {
-  thm_store.get("STC_TRANS_R")
-}
-
-///|
 /// STC_CASES
 fn step_81() -> Unit raise {
   let t183 = @meson.meson_tac(
-    @list.List([sc_sym(), tc_sym(), tc_inc(), tc_trans(), sc_inc()]),
+    @list.List([thm_store.get("SC_SYM"), thm_store.get("TC_SYM"), thm_store.get("TC_INC"), thm_store.get("TC_TRANS"), thm_store.get("SC_INC")]),
   )
-  let t184 = @tactics.then_tac(@simp.rewrite_tac(@list.List([stc()])), t183)
+  let t184 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("STC")])), t183)
   thm_store.set("STC_CASES",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ x : A, ∀ z : A, STC(R, x, z) == (R(x, z) || STC(R, z, x) || (∃ y : A, STC(R, x, y) && STC(R, y, z)))"),
@@ -2125,18 +1627,12 @@ fn step_81() -> Unit raise {
 }
 
 ///|
-/// `STC_CASES`
-pub fn stc_cases() -> @kernel.Thm {
-  thm_store.get("STC_CASES")
-}
-
-///|
 /// STC_CASES_L
 fn step_82() -> Unit raise {
   let t185 = @meson.meson_tac(
-    @list.List([sc_sym(), tc_sym(), tc_inc(), tc_trans(), sc_inc()]),
+    @list.List([thm_store.get("SC_SYM"), thm_store.get("TC_SYM"), thm_store.get("TC_INC"), thm_store.get("TC_TRANS"), thm_store.get("SC_INC")]),
   )
-  let t186 = @tactics.then_tac(@simp.rewrite_tac(@list.List([stc()])), t185)
+  let t186 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("STC")])), t185)
   thm_store.set("STC_CASES_L",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ x : A, ∀ z : A, STC(R, x, z) == (R(x, z) || STC(R, z, x) || (∃ y : A, STC(R, x, y) && R(y, z)))"),
@@ -2146,18 +1642,12 @@ fn step_82() -> Unit raise {
 }
 
 ///|
-/// `STC_CASES_L`
-pub fn stc_cases_l() -> @kernel.Thm {
-  thm_store.get("STC_CASES_L")
-}
-
-///|
 /// STC_CASES_R
 fn step_83() -> Unit raise {
   let t187 = @meson.meson_tac(
-    @list.List([sc_sym(), tc_sym(), tc_inc(), tc_trans(), sc_inc()]),
+    @list.List([thm_store.get("SC_SYM"), thm_store.get("TC_SYM"), thm_store.get("TC_INC"), thm_store.get("TC_TRANS"), thm_store.get("SC_INC")]),
   )
-  let t188 = @tactics.then_tac(@simp.rewrite_tac(@list.List([stc()])), t187)
+  let t188 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("STC")])), t187)
   thm_store.set("STC_CASES_R",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ x : A, ∀ z : A, STC(R, x, z) == (R(x, z) || STC(R, z, x) || (∃ y : A, R(x, y) && STC(R, y, z)))"),
@@ -2167,17 +1657,11 @@ fn step_83() -> Unit raise {
 }
 
 ///|
-/// `STC_CASES_R`
-pub fn stc_cases_r() -> @kernel.Thm {
-  thm_store.get("STC_CASES_R")
-}
-
-///|
 /// STC_INDUCT
 fn step_84() -> Unit raise {
-  let t191 = @meson.asm_meson_tac(@list.List([sc_explicit()]))
-  let t190 = @tactics.match_mp_tac(tc_induct())
-  let t189 = @simp.rewrite_tac(@list.List([stc()]))
+  let t191 = @meson.asm_meson_tac(@list.List([thm_store.get("SC_EXPLICIT")]))
+  let t190 = @tactics.match_mp_tac(thm_store.get("TC_INDUCT"))
+  let t189 = @simp.rewrite_tac(@list.List([thm_store.get("STC")]))
   let t192 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -2200,16 +1684,10 @@ fn step_84() -> Unit raise {
 }
 
 ///|
-/// `STC_INDUCT`
-pub fn stc_induct() -> @kernel.Thm {
-  thm_store.get("STC_INDUCT")
-}
-
-///|
 /// STC_MONO
 fn step_85() -> Unit raise {
-  let t193 = @meson.meson_tac(@list.List([sc_mono(), tc_mono()]))
-  let t194 = @tactics.then_tac(@simp.rewrite_tac(@list.List([stc()])), t193)
+  let t193 = @meson.meson_tac(@list.List([thm_store.get("SC_MONO"), thm_store.get("TC_MONO")]))
+  let t194 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("STC")])), t193)
   thm_store.set("STC_MONO",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ S : (A, A) -> Bool, (∀ x : A, ∀ y : A, R(x, y) → S(x, y)) → (∀ x : A, ∀ y : A, STC(R, x, y) → STC(S, x, y))"),
@@ -2219,21 +1697,15 @@ fn step_85() -> Unit raise {
 }
 
 ///|
-/// `STC_MONO`
-pub fn stc_mono() -> @kernel.Thm {
-  thm_store.get("STC_MONO")
-}
-
-///|
 /// STC_CLOSED
 fn step_86() -> Unit raise {
   let t201 = @meson.meson_tac(@list.List([]))
-  let t200 = @equal.gsym(tc_closed())
+  let t200 = @equal.gsym(thm_store.get("TC_CLOSED"))
   let t202 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([@equal.gsym(sc_closed()), t200])),
+    @simp.rewrite_tac(@list.List([@equal.gsym(thm_store.get("SC_CLOSED")), t200])),
     t201,
   )
-  let t199 = @meson.meson_tac(@list.List([tc_trans(), tc_sym(), sc_sym()]))
+  let t199 = @meson.meson_tac(@list.List([thm_store.get("TC_TRANS"), thm_store.get("TC_SYM"), thm_store.get("SC_SYM")]))
   let t203 = @list.List([
     @tactics.then_tac(
       @tactics.disch_then(fn(
@@ -2312,7 +1784,7 @@ fn step_86() -> Unit raise {
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.gen_tac,
-        @simp.rewrite_tac(@list.List([stc(), sc_explicit()])),
+        @simp.rewrite_tac(@list.List([thm_store.get("STC"), thm_store.get("SC_EXPLICIT")])),
       ),
       @tactics.eq_tac,
     ),
@@ -2327,16 +1799,10 @@ fn step_86() -> Unit raise {
 }
 
 ///|
-/// `STC_CLOSED`
-pub fn stc_closed() -> @kernel.Thm {
-  thm_store.get("STC_CLOSED")
-}
-
-///|
 /// STC_IDEMP
 fn step_87() -> Unit raise {
   let t205 = @simp.rewrite_tac(
-    @list.List([stc_closed(), stc_sym(), stc_trans()]),
+    @list.List([thm_store.get("STC_CLOSED"), thm_store.get("STC_SYM"), thm_store.get("STC_TRANS")]),
   )
   thm_store.set("STC_IDEMP",
     @tactics.prove(
@@ -2347,27 +1813,15 @@ fn step_87() -> Unit raise {
 }
 
 ///|
-/// `STC_IDEMP`
-pub fn stc_idemp() -> @kernel.Thm {
-  thm_store.get("STC_IDEMP")
-}
-
-///|
 /// STC_REFL
 fn step_88() -> Unit raise {
-  let t206 = @meson.meson_tac(@list.List([stc_inc()]))
+  let t206 = @meson.meson_tac(@list.List([thm_store.get("STC_INC")]))
   thm_store.set("STC_REFL",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, A) -> Bool, (∀ x : A, R(x, x)) → (∀ x : A, STC(R, x, x))"),
       t206,
     ),
   )
-}
-
-///|
-/// `STC_REFL`
-pub fn stc_refl() -> @kernel.Thm {
-  thm_store.get("STC_REFL")
 }
 
 ///|
@@ -2381,16 +1835,10 @@ fn step_89() -> Unit raise {
 }
 
 ///|
-/// `RSTC`
-pub fn rstc() -> @kernel.Thm {
-  thm_store.get("RSTC")
-}
-
-///|
 /// RSTC_INC
 fn step_90() -> Unit raise {
-  let t207 = @meson.meson_tac(@list.List([rc_inc(), tc_inc(), sc_inc()]))
-  let t208 = @tactics.then_tac(@simp.rewrite_tac(@list.List([rstc()])), t207)
+  let t207 = @meson.meson_tac(@list.List([thm_store.get("RC_INC"), thm_store.get("TC_INC"), thm_store.get("SC_INC")]))
+  let t208 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("RSTC")])), t207)
   thm_store.set("RSTC_INC",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ x : A, ∀ y : A, R(x, y) → RSTC(R, x, y)"),
@@ -2400,31 +1848,19 @@ fn step_90() -> Unit raise {
 }
 
 ///|
-/// `RSTC_INC`
-pub fn rstc_inc() -> @kernel.Thm {
-  thm_store.get("RSTC_INC")
-}
-
-///|
 /// RSTC_REFL
 fn step_91() -> Unit raise {
-  let t209 = @simp.rewrite_tac(@list.List([rstc(), rc_refl()]))
+  let t209 = @simp.rewrite_tac(@list.List([thm_store.get("RSTC"), thm_store.get("RC_REFL")]))
   thm_store.set("RSTC_REFL",
     @tactics.prove(@term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ x : A, RSTC(R, x, x)"), t209),
   )
 }
 
 ///|
-/// `RSTC_REFL`
-pub fn rstc_refl() -> @kernel.Thm {
-  thm_store.get("RSTC_REFL")
-}
-
-///|
 /// RSTC_SYM
 fn step_92() -> Unit raise {
-  let t210 = @meson.meson_tac(@list.List([sc_sym(), tc_sym(), rc_sym()]))
-  let t211 = @tactics.then_tac(@simp.rewrite_tac(@list.List([rstc()])), t210)
+  let t210 = @meson.meson_tac(@list.List([thm_store.get("SC_SYM"), thm_store.get("TC_SYM"), thm_store.get("RC_SYM")]))
+  let t211 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("RSTC")])), t210)
   thm_store.set("RSTC_SYM",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ x : A, ∀ y : A, RSTC(R, x, y) → RSTC(R, y, x)"),
@@ -2434,15 +1870,9 @@ fn step_92() -> Unit raise {
 }
 
 ///|
-/// `RSTC_SYM`
-pub fn rstc_sym() -> @kernel.Thm {
-  thm_store.get("RSTC_SYM")
-}
-
-///|
 /// RSTC_TRANS
 fn step_93() -> Unit raise {
-  let t212 = @simp.rewrite_tac(@list.List([rstc(), rc_tc(), tc_trans()]))
+  let t212 = @simp.rewrite_tac(@list.List([thm_store.get("RSTC"), thm_store.get("RC_TC"), thm_store.get("TC_TRANS")]))
   thm_store.set("RSTC_TRANS",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ x : A, ∀ y : A, ∀ z : A, RSTC(R, x, y) && RSTC(R, y, z) → RSTC(R, x, z)"),
@@ -2452,16 +1882,10 @@ fn step_93() -> Unit raise {
 }
 
 ///|
-/// `RSTC_TRANS`
-pub fn rstc_trans() -> @kernel.Thm {
-  thm_store.get("RSTC_TRANS")
-}
-
-///|
 /// RSTC_RULES
 fn step_94() -> Unit raise {
   let t213 = @simp.rewrite_tac(
-    @list.List([rstc_inc(), rstc_refl(), rstc_sym(), rstc_trans()]),
+    @list.List([thm_store.get("RSTC_INC"), thm_store.get("RSTC_REFL"), thm_store.get("RSTC_SYM"), thm_store.get("RSTC_TRANS")]),
   )
   thm_store.set("RSTC_RULES",
     @tactics.prove(
@@ -2472,17 +1896,11 @@ fn step_94() -> Unit raise {
 }
 
 ///|
-/// `RSTC_RULES`
-pub fn rstc_rules() -> @kernel.Thm {
-  thm_store.get("RSTC_RULES")
-}
-
-///|
 /// RSTC_TRANS_L
 fn step_95() -> Unit raise {
-  let t214 = @meson.meson_tac(@list.List([tc_trans_l(), rc_inc(), sc_inc()]))
+  let t214 = @meson.meson_tac(@list.List([thm_store.get("TC_TRANS_L"), thm_store.get("RC_INC"), thm_store.get("SC_INC")]))
   let t215 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([rstc(), rc_tc()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("RSTC"), thm_store.get("RC_TC")])),
     t214,
   )
   thm_store.set("RSTC_TRANS_L",
@@ -2494,17 +1912,11 @@ fn step_95() -> Unit raise {
 }
 
 ///|
-/// `RSTC_TRANS_L`
-pub fn rstc_trans_l() -> @kernel.Thm {
-  thm_store.get("RSTC_TRANS_L")
-}
-
-///|
 /// RSTC_TRANS_R
 fn step_96() -> Unit raise {
-  let t216 = @meson.meson_tac(@list.List([tc_trans_r(), rc_inc(), sc_inc()]))
+  let t216 = @meson.meson_tac(@list.List([thm_store.get("TC_TRANS_R"), thm_store.get("RC_INC"), thm_store.get("SC_INC")]))
   let t217 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([rstc(), rc_tc()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("RSTC"), thm_store.get("RC_TC")])),
     t216,
   )
   thm_store.set("RSTC_TRANS_R",
@@ -2516,19 +1928,13 @@ fn step_96() -> Unit raise {
 }
 
 ///|
-/// `RSTC_TRANS_R`
-pub fn rstc_trans_r() -> @kernel.Thm {
-  thm_store.get("RSTC_TRANS_R")
-}
-
-///|
 /// RSTC_CASES
 fn step_97() -> Unit raise {
-  let t219 = @meson.meson_tac(@list.List([stc_cases(), rc_cases()]))
-  let t218 = @simp.rewrite_tac(@list.List([@equal.gsym(stc())]))
+  let t219 = @meson.meson_tac(@list.List([thm_store.get("STC_CASES"), thm_store.get("RC_CASES")]))
+  let t218 = @simp.rewrite_tac(@list.List([@equal.gsym(thm_store.get("STC"))]))
   let t220 = @tactics.then_tac(
     @tactics.then_tac(
-      @simp.rewrite_tac(@list.List([rstc(), rc_tc(), rc_sc()])),
+      @simp.rewrite_tac(@list.List([thm_store.get("RSTC"), thm_store.get("RC_TC"), thm_store.get("RC_SC")])),
       t218,
     ),
     t219,
@@ -2542,19 +1948,13 @@ fn step_97() -> Unit raise {
 }
 
 ///|
-/// `RSTC_CASES`
-pub fn rstc_cases() -> @kernel.Thm {
-  thm_store.get("RSTC_CASES")
-}
-
-///|
 /// RSTC_CASES_L
 fn step_98() -> Unit raise {
-  let t222 = @meson.meson_tac(@list.List([stc_cases_l(), rc_cases()]))
-  let t221 = @simp.rewrite_tac(@list.List([@equal.gsym(stc())]))
+  let t222 = @meson.meson_tac(@list.List([thm_store.get("STC_CASES_L"), thm_store.get("RC_CASES")]))
+  let t221 = @simp.rewrite_tac(@list.List([@equal.gsym(thm_store.get("STC"))]))
   let t223 = @tactics.then_tac(
     @tactics.then_tac(
-      @simp.rewrite_tac(@list.List([rstc(), rc_tc(), rc_sc()])),
+      @simp.rewrite_tac(@list.List([thm_store.get("RSTC"), thm_store.get("RC_TC"), thm_store.get("RC_SC")])),
       t221,
     ),
     t222,
@@ -2568,19 +1968,13 @@ fn step_98() -> Unit raise {
 }
 
 ///|
-/// `RSTC_CASES_L`
-pub fn rstc_cases_l() -> @kernel.Thm {
-  thm_store.get("RSTC_CASES_L")
-}
-
-///|
 /// RSTC_CASES_R
 fn step_99() -> Unit raise {
-  let t225 = @meson.meson_tac(@list.List([stc_cases_r(), rc_cases()]))
-  let t224 = @simp.rewrite_tac(@list.List([@equal.gsym(stc())]))
+  let t225 = @meson.meson_tac(@list.List([thm_store.get("STC_CASES_R"), thm_store.get("RC_CASES")]))
+  let t224 = @simp.rewrite_tac(@list.List([@equal.gsym(thm_store.get("STC"))]))
   let t226 = @tactics.then_tac(
     @tactics.then_tac(
-      @simp.rewrite_tac(@list.List([rstc(), rc_tc(), rc_sc()])),
+      @simp.rewrite_tac(@list.List([thm_store.get("RSTC"), thm_store.get("RC_TC"), thm_store.get("RC_SC")])),
       t224,
     ),
     t225,
@@ -2594,19 +1988,13 @@ fn step_99() -> Unit raise {
 }
 
 ///|
-/// `RSTC_CASES_R`
-pub fn rstc_cases_r() -> @kernel.Thm {
-  thm_store.get("RSTC_CASES_R")
-}
-
-///|
 /// RSTC_INDUCT
 fn step_100() -> Unit raise {
   let t231 = @meson.asm_meson_tac(@list.List([]))
-  let t230 = @simp.rewrite_tac(@list.List([rc_explicit()]))
-  let t229 = @tactics.match_mp_tac(stc_induct())
-  let t228 = @simp.rewrite_tac(@list.List([@equal.gsym(stc())]))
-  let t227 = @simp.rewrite_tac(@list.List([rstc(), rc_tc(), rc_sc()]))
+  let t230 = @simp.rewrite_tac(@list.List([thm_store.get("RC_EXPLICIT")]))
+  let t229 = @tactics.match_mp_tac(thm_store.get("STC_INDUCT"))
+  let t228 = @simp.rewrite_tac(@list.List([@equal.gsym(thm_store.get("STC"))]))
+  let t227 = @simp.rewrite_tac(@list.List([thm_store.get("RSTC"), thm_store.get("RC_TC"), thm_store.get("RC_SC")]))
   let t232 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -2635,16 +2023,10 @@ fn step_100() -> Unit raise {
 }
 
 ///|
-/// `RSTC_INDUCT`
-pub fn rstc_induct() -> @kernel.Thm {
-  thm_store.get("RSTC_INDUCT")
-}
-
-///|
 /// RSTC_MONO
 fn step_101() -> Unit raise {
-  let t233 = @meson.meson_tac(@list.List([rc_mono(), sc_mono(), tc_mono()]))
-  let t234 = @tactics.then_tac(@simp.rewrite_tac(@list.List([rstc()])), t233)
+  let t233 = @meson.meson_tac(@list.List([thm_store.get("RC_MONO"), thm_store.get("SC_MONO"), thm_store.get("TC_MONO")]))
+  let t234 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("RSTC")])), t233)
   thm_store.set("RSTC_MONO",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ S : (A, A) -> Bool, (∀ x : A, ∀ y : A, R(x, y) → S(x, y)) → (∀ x : A, ∀ y : A, RSTC(R, x, y) → RSTC(S, x, y))"),
@@ -2654,21 +2036,15 @@ fn step_101() -> Unit raise {
 }
 
 ///|
-/// `RSTC_MONO`
-pub fn rstc_mono() -> @kernel.Thm {
-  thm_store.get("RSTC_MONO")
-}
-
-///|
 /// RSTC_CLOSED
 fn step_102() -> Unit raise {
-  let t238 = @meson.meson_tac(@list.List([stc_inc()]))
-  let t237 = @simp.rewrite_tac(@list.List([rc_explicit(), @class.fun_eq_thm()]))
-  let t235 = @equal.gsym(stc_closed())
-  let t236 = @simp.rewrite_tac(@list.List([@equal.gsym(stc()), t235]))
+  let t238 = @meson.meson_tac(@list.List([thm_store.get("STC_INC")]))
+  let t237 = @simp.rewrite_tac(@list.List([thm_store.get("RC_EXPLICIT"), @class.thm("FUN_EQ_THM")]))
+  let t235 = @equal.gsym(thm_store.get("STC_CLOSED"))
+  let t236 = @simp.rewrite_tac(@list.List([@equal.gsym(thm_store.get("STC")), t235]))
   let t239 = @tactics.then_tac(
     @tactics.then_tac(
-      @tactics.then_tac(@simp.rewrite_tac(@list.List([rstc()])), t236),
+      @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("RSTC")])), t236),
       t237,
     ),
     t238,
@@ -2682,16 +2058,10 @@ fn step_102() -> Unit raise {
 }
 
 ///|
-/// `RSTC_CLOSED`
-pub fn rstc_closed() -> @kernel.Thm {
-  thm_store.get("RSTC_CLOSED")
-}
-
-///|
 /// RSTC_IDEMP
 fn step_103() -> Unit raise {
   let t240 = @simp.rewrite_tac(
-    @list.List([rstc_closed(), rstc_refl(), rstc_sym(), rstc_trans()]),
+    @list.List([thm_store.get("RSTC_CLOSED"), thm_store.get("RSTC_REFL"), thm_store.get("RSTC_SYM"), thm_store.get("RSTC_TRANS")]),
   )
   thm_store.set("RSTC_IDEMP",
     @tactics.prove(
@@ -2702,15 +2072,9 @@ fn step_103() -> Unit raise {
 }
 
 ///|
-/// `RSTC_IDEMP`
-pub fn rstc_idemp() -> @kernel.Thm {
-  thm_store.get("RSTC_IDEMP")
-}
-
-///|
 /// RSC_INC_RC
 fn step_104() -> Unit raise {
-  let t241 = @simp.rewrite_tac(@list.List([rsc(), rc_sc(), sc_inc()]))
+  let t241 = @simp.rewrite_tac(@list.List([thm_store.get("RSC"), thm_store.get("RC_SC"), thm_store.get("SC_INC")]))
   thm_store.set("RSC_INC_RC",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ x : A, ∀ y : A, RC(R, x, y) → RSC(R, x, y)"),
@@ -2720,15 +2084,9 @@ fn step_104() -> Unit raise {
 }
 
 ///|
-/// `RSC_INC_RC`
-pub fn rsc_inc_rc() -> @kernel.Thm {
-  thm_store.get("RSC_INC_RC")
-}
-
-///|
 /// RSC_INC_SC
 fn step_105() -> Unit raise {
-  let t242 = @simp.rewrite_tac(@list.List([rsc(), rc_inc()]))
+  let t242 = @simp.rewrite_tac(@list.List([thm_store.get("RSC"), thm_store.get("RC_INC")]))
   thm_store.set("RSC_INC_SC",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ x : A, ∀ y : A, SC(R, x, y) → RSC(R, x, y)"),
@@ -2738,15 +2096,9 @@ fn step_105() -> Unit raise {
 }
 
 ///|
-/// `RSC_INC_SC`
-pub fn rsc_inc_sc() -> @kernel.Thm {
-  thm_store.get("RSC_INC_SC")
-}
-
-///|
 /// RTC_INC_RC
 fn step_106() -> Unit raise {
-  let t243 = @simp.rewrite_tac(@list.List([rtc(), rc_tc(), tc_inc()]))
+  let t243 = @simp.rewrite_tac(@list.List([thm_store.get("RTC"), thm_store.get("RC_TC"), thm_store.get("TC_INC")]))
   thm_store.set("RTC_INC_RC",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ x : A, ∀ y : A, RC(R, x, y) → RTC(R, x, y)"),
@@ -2756,15 +2108,9 @@ fn step_106() -> Unit raise {
 }
 
 ///|
-/// `RTC_INC_RC`
-pub fn rtc_inc_rc() -> @kernel.Thm {
-  thm_store.get("RTC_INC_RC")
-}
-
-///|
 /// RTC_INC_TC
 fn step_107() -> Unit raise {
-  let t244 = @simp.rewrite_tac(@list.List([rtc(), rc_inc()]))
+  let t244 = @simp.rewrite_tac(@list.List([thm_store.get("RTC"), thm_store.get("RC_INC")]))
   thm_store.set("RTC_INC_TC",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ x : A, ∀ y : A, TC(R, x, y) → RTC(R, x, y)"),
@@ -2774,15 +2120,9 @@ fn step_107() -> Unit raise {
 }
 
 ///|
-/// `RTC_INC_TC`
-pub fn rtc_inc_tc() -> @kernel.Thm {
-  thm_store.get("RTC_INC_TC")
-}
-
-///|
 /// STC_INC_SC
 fn step_108() -> Unit raise {
-  let t245 = @simp.rewrite_tac(@list.List([stc(), tc_inc()]))
+  let t245 = @simp.rewrite_tac(@list.List([thm_store.get("STC"), thm_store.get("TC_INC")]))
   thm_store.set("STC_INC_SC",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ x : A, ∀ y : A, SC(R, x, y) → STC(R, x, y)"),
@@ -2792,16 +2132,10 @@ fn step_108() -> Unit raise {
 }
 
 ///|
-/// `STC_INC_SC`
-pub fn stc_inc_sc() -> @kernel.Thm {
-  thm_store.get("STC_INC_SC")
-}
-
-///|
 /// STC_INC_TC
 fn step_109() -> Unit raise {
-  let t246 = @meson.meson_tac(@list.List([tc_mono(), sc_inc()]))
-  let t247 = @tactics.then_tac(@simp.rewrite_tac(@list.List([stc()])), t246)
+  let t246 = @meson.meson_tac(@list.List([thm_store.get("TC_MONO"), thm_store.get("SC_INC")]))
+  let t247 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("STC")])), t246)
   thm_store.set("STC_INC_TC",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ x : A, ∀ y : A, TC(R, x, y) → STC(R, x, y)"),
@@ -2811,16 +2145,10 @@ fn step_109() -> Unit raise {
 }
 
 ///|
-/// `STC_INC_TC`
-pub fn stc_inc_tc() -> @kernel.Thm {
-  thm_store.get("STC_INC_TC")
-}
-
-///|
 /// RSTC_INC_RC
 fn step_110() -> Unit raise {
   let t248 = @simp.rewrite_tac(
-    @list.List([rstc(), rc_tc(), rc_sc(), @equal.gsym(stc()), stc_inc()]),
+    @list.List([thm_store.get("RSTC"), thm_store.get("RC_TC"), thm_store.get("RC_SC"), @equal.gsym(thm_store.get("STC")), thm_store.get("STC_INC")]),
   )
   thm_store.set("RSTC_INC_RC",
     @tactics.prove(
@@ -2831,16 +2159,10 @@ fn step_110() -> Unit raise {
 }
 
 ///|
-/// `RSTC_INC_RC`
-pub fn rstc_inc_rc() -> @kernel.Thm {
-  thm_store.get("RSTC_INC_RC")
-}
-
-///|
 /// RSTC_INC_SC
 fn step_111() -> Unit raise {
   let t249 = @simp.rewrite_tac(
-    @list.List([rstc(), @equal.gsym(rtc()), rtc_inc()]),
+    @list.List([thm_store.get("RSTC"), @equal.gsym(thm_store.get("RTC")), thm_store.get("RTC_INC")]),
   )
   thm_store.set("RSTC_INC_SC",
     @tactics.prove(
@@ -2851,17 +2173,11 @@ fn step_111() -> Unit raise {
 }
 
 ///|
-/// `RSTC_INC_SC`
-pub fn rstc_inc_sc() -> @kernel.Thm {
-  thm_store.get("RSTC_INC_SC")
-}
-
-///|
 /// RSTC_INC_TC
 fn step_112() -> Unit raise {
-  let t250 = @meson.meson_tac(@list.List([tc_mono(), rsc_inc()]))
+  let t250 = @meson.meson_tac(@list.List([thm_store.get("TC_MONO"), thm_store.get("RSC_INC")]))
   let t251 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([rstc(), rc_tc(), @equal.gsym(rsc())])),
+    @simp.rewrite_tac(@list.List([thm_store.get("RSTC"), thm_store.get("RC_TC"), @equal.gsym(thm_store.get("RSC"))])),
     t250,
   )
   thm_store.set("RSTC_INC_TC",
@@ -2873,15 +2189,9 @@ fn step_112() -> Unit raise {
 }
 
 ///|
-/// `RSTC_INC_TC`
-pub fn rstc_inc_tc() -> @kernel.Thm {
-  thm_store.get("RSTC_INC_TC")
-}
-
-///|
 /// RSTC_INC_RSC
 fn step_113() -> Unit raise {
-  let t252 = @simp.rewrite_tac(@list.List([rsc(), rstc(), rc_tc(), tc_inc()]))
+  let t252 = @simp.rewrite_tac(@list.List([thm_store.get("RSC"), thm_store.get("RSTC"), thm_store.get("RC_TC"), thm_store.get("TC_INC")]))
   thm_store.set("RSTC_INC_RSC",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ x : A, ∀ y : A, RSC(R, x, y) → RSTC(R, x, y)"),
@@ -2891,17 +2201,11 @@ fn step_113() -> Unit raise {
 }
 
 ///|
-/// `RSTC_INC_RSC`
-pub fn rstc_inc_rsc() -> @kernel.Thm {
-  thm_store.get("RSTC_INC_RSC")
-}
-
-///|
 /// RSTC_INC_RTC
 fn step_114() -> Unit raise {
-  let t253 = @meson.meson_tac(@list.List([rtc_mono(), sc_inc()]))
+  let t253 = @meson.meson_tac(@list.List([thm_store.get("RTC_MONO"), thm_store.get("SC_INC")]))
   let t254 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([@equal.gsym(rtc()), rstc()])),
+    @simp.rewrite_tac(@list.List([@equal.gsym(thm_store.get("RTC")), thm_store.get("RSTC")])),
     t253,
   )
   thm_store.set("RSTC_INC_RTC",
@@ -2913,16 +2217,10 @@ fn step_114() -> Unit raise {
 }
 
 ///|
-/// `RSTC_INC_RTC`
-pub fn rstc_inc_rtc() -> @kernel.Thm {
-  thm_store.get("RSTC_INC_RTC")
-}
-
-///|
 /// RSTC_INC_STC
 fn step_115() -> Unit raise {
   let t255 = @simp.rewrite_tac(
-    @list.List([@equal.gsym(stc()), rstc(), rc_inc()]),
+    @list.List([@equal.gsym(thm_store.get("STC")), thm_store.get("RSTC"), thm_store.get("RC_INC")]),
   )
   thm_store.set("RSTC_INC_STC",
     @tactics.prove(
@@ -2930,12 +2228,6 @@ fn step_115() -> Unit raise {
       t255,
     ),
   )
-}
-
-///|
-/// `RSTC_INC_STC`
-pub fn rstc_inc_stc() -> @kernel.Thm {
-  thm_store.get("RSTC_INC_STC")
 }
 
 ///|
@@ -2947,20 +2239,14 @@ fn step_116() -> Unit raise {
 }
 
 ///|
-/// `INV`
-pub fn inv() -> @kernel.Thm {
-  thm_store.get("INV")
-}
-
-///|
 /// RC_INV
 fn step_117() -> Unit raise {
   let t256 = @simp.rewrite_tac(
     @list.List([
-      @class.fun_eq_thm(),
-      rc_explicit(),
-      inv(),
-      @theorems.eq_sym_eq(),
+      @class.thm("FUN_EQ_THM"),
+      thm_store.get("RC_EXPLICIT"),
+      thm_store.get("INV"),
+      @theorems.thm("EQ_SYM_EQ"),
     ]),
   )
   thm_store.set("RC_INV",
@@ -2969,16 +2255,10 @@ fn step_117() -> Unit raise {
 }
 
 ///|
-/// `RC_INV`
-pub fn rc_inv() -> @kernel.Thm {
-  thm_store.get("RC_INV")
-}
-
-///|
 /// SC_INV
 fn step_118() -> Unit raise {
   let t257 = @simp.rewrite_tac(
-    @list.List([@class.fun_eq_thm(), sc_explicit(), inv(), @theorems.disj_sym()]),
+    @list.List([@class.thm("FUN_EQ_THM"), thm_store.get("SC_EXPLICIT"), thm_store.get("INV"), @theorems.thm("DISJ_SYM")]),
   )
   thm_store.set("SC_INV",
     @tactics.prove(@term_syntax.parse_term("SC(INV((R : (_, _) -> Bool))) == INV(SC(R))"), t257),
@@ -2986,16 +2266,10 @@ fn step_118() -> Unit raise {
 }
 
 ///|
-/// `SC_INV`
-pub fn sc_inv() -> @kernel.Thm {
-  thm_store.get("SC_INV")
-}
-
-///|
 /// SC_INV_STRONG
 fn step_119() -> Unit raise {
   let t258 = @simp.rewrite_tac(
-    @list.List([@class.fun_eq_thm(), sc_explicit(), inv(), @theorems.disj_sym()]),
+    @list.List([@class.thm("FUN_EQ_THM"), thm_store.get("SC_EXPLICIT"), thm_store.get("INV"), @theorems.thm("DISJ_SYM")]),
   )
   thm_store.set("SC_INV_STRONG",
     @tactics.prove(@term_syntax.parse_term("SC(INV((R : (_, _) -> Bool))) == SC(R)"), t258),
@@ -3003,22 +2277,16 @@ fn step_119() -> Unit raise {
 }
 
 ///|
-/// `SC_INV_STRONG`
-pub fn sc_inv_strong() -> @kernel.Thm {
-  thm_store.get("SC_INV_STRONG")
-}
-
-///|
 /// TC_INV
 fn step_120() -> Unit raise {
-  let t261 = @meson.meson_tac(@list.List([inv(), tc_rules()]))
-  let t260 = rule_induct_tac(tc_induct())
+  let t261 = @meson.meson_tac(@list.List([thm_store.get("INV"), thm_store.get("TC_RULES")]))
+  let t260 = rule_induct_tac(thm_store.get("TC_INDUCT"))
   let t259 = @tactics.repeat_tac(@tactics.gen_tac)
   let t262 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.then_tac(
-          @simp.rewrite_tac(@list.List([@class.fun_eq_thm(), inv()])),
+          @simp.rewrite_tac(@list.List([@class.thm("FUN_EQ_THM"), thm_store.get("INV")])),
           t259,
         ),
         @tactics.eq_tac,
@@ -3033,61 +2301,37 @@ fn step_120() -> Unit raise {
 }
 
 ///|
-/// `TC_INV`
-pub fn tc_inv() -> @kernel.Thm {
-  thm_store.get("TC_INV")
-}
-
-///|
 /// RSC_INV
 fn step_121() -> Unit raise {
-  let t263 = @simp.rewrite_tac(@list.List([rsc(), rc_inv(), sc_inv()]))
+  let t263 = @simp.rewrite_tac(@list.List([thm_store.get("RSC"), thm_store.get("RC_INV"), thm_store.get("SC_INV")]))
   thm_store.set("RSC_INV",
     @tactics.prove(@term_syntax.parse_term("RSC(INV((R : (_, _) -> Bool))) == INV(RSC(R))"), t263),
   )
 }
 
 ///|
-/// `RSC_INV`
-pub fn rsc_inv() -> @kernel.Thm {
-  thm_store.get("RSC_INV")
-}
-
-///|
 /// RTC_INV
 fn step_122() -> Unit raise {
-  let t264 = @simp.rewrite_tac(@list.List([rtc(), rc_inv(), tc_inv()]))
+  let t264 = @simp.rewrite_tac(@list.List([thm_store.get("RTC"), thm_store.get("RC_INV"), thm_store.get("TC_INV")]))
   thm_store.set("RTC_INV",
     @tactics.prove(@term_syntax.parse_term("RTC(INV((R : (_, _) -> Bool))) == INV(RTC(R))"), t264),
   )
 }
 
 ///|
-/// `RTC_INV`
-pub fn rtc_inv() -> @kernel.Thm {
-  thm_store.get("RTC_INV")
-}
-
-///|
 /// STC_INV
 fn step_123() -> Unit raise {
-  let t265 = @simp.rewrite_tac(@list.List([stc(), sc_inv(), tc_inv()]))
+  let t265 = @simp.rewrite_tac(@list.List([thm_store.get("STC"), thm_store.get("SC_INV"), thm_store.get("TC_INV")]))
   thm_store.set("STC_INV",
     @tactics.prove(@term_syntax.parse_term("STC(INV((R : (_, _) -> Bool))) == INV(STC(R))"), t265),
   )
 }
 
 ///|
-/// `STC_INV`
-pub fn stc_inv() -> @kernel.Thm {
-  thm_store.get("STC_INV")
-}
-
-///|
 /// RSTC_INV
 fn step_124() -> Unit raise {
   let t266 = @simp.rewrite_tac(
-    @list.List([rstc(), rc_inv(), sc_inv(), tc_inv()]),
+    @list.List([thm_store.get("RSTC"), thm_store.get("RC_INV"), thm_store.get("SC_INV"), thm_store.get("TC_INV")]),
   )
   thm_store.set("RSTC_INV",
     @tactics.prove(@term_syntax.parse_term("RSTC(INV((R : (_, _) -> Bool))) == INV(RSTC(R))"), t266),
@@ -3095,28 +2339,16 @@ fn step_124() -> Unit raise {
 }
 
 ///|
-/// `RSTC_INV`
-pub fn rstc_inv() -> @kernel.Thm {
-  thm_store.get("RSTC_INV")
-}
-
-///|
 /// RELPOW
 fn step_125() -> Unit raise {
   let t267 = @term_syntax.parse_term("(RELPOW : (Num, (A, A) -> Bool, A, A) -> Bool)(0, (R : (A, A) -> Bool), (x : A), (y : A)) == (x == y) && RELPOW(SUC((n : Num)), R, x, y) == (∃ z : A, RELPOW(n, R, x, z) && R(z, y))")
-  thm_store.set("RELPOW", @recursion.new_recursive_definition(@nums.num_recursion())(t267))
-}
-
-///|
-/// `RELPOW`
-pub fn relpow() -> @kernel.Thm {
-  thm_store.get("RELPOW")
+  thm_store.set("RELPOW", @recursion.new_recursive_definition(@nums.thm("num_RECURSION"))(t267))
 }
 
 ///|
 /// RELPOW_R
 fn step_126() -> Unit raise {
-  let t273 = @meson.asm_meson_tac(@list.List([relpow()]))
+  let t273 = @meson.asm_meson_tac(@list.List([thm_store.get("RELPOW")]))
   let t270 = @term_syntax.parse_term("(n : Num)")
   let t271 = @term_syntax.parse_term("(y : A)")
   let t272 = @tactics.map_every(
@@ -3152,7 +2384,7 @@ fn step_126() -> Unit raise {
         @tactics.thenl(
           @tactics.conj_tac,
           @list.List([
-            @simp.rewrite_tac(@list.List([relpow()])),
+            @simp.rewrite_tac(@list.List([thm_store.get("RELPOW")])),
             @tactics.all_tac,
           ]),
         ),
@@ -3171,12 +2403,6 @@ fn step_126() -> Unit raise {
 }
 
 ///|
-/// `RELPOW_R`
-pub fn relpow_r() -> @kernel.Thm {
-  thm_store.get("RELPOW_R")
-}
-
-///|
 /// RELPOW_M
 fn step_127() -> Unit raise {
   let t275 = @meson.meson_tac(@list.List([]))
@@ -3184,7 +2410,7 @@ fn step_127() -> Unit raise {
     @tactics.then_tac(
       @nums.induct_tac,
       @simp.asm_rewrite_tac(
-        @list.List([@arith.add_clauses(), relpow_r(), @theorems.unwind_thm1()]),
+        @list.List([@arith.thm("ADD_CLAUSES"), thm_store.get("RELPOW_R"), @theorems.thm("UNWIND_THM1")]),
       ),
     ),
     t275,
@@ -3198,17 +2424,11 @@ fn step_127() -> Unit raise {
 }
 
 ///|
-/// `RELPOW_M`
-pub fn relpow_m() -> @kernel.Thm {
-  thm_store.get("RELPOW_M")
-}
-
-///|
 /// RTC_RELPOW
 fn step_128() -> Unit raise {
-  let t282 = @meson.asm_meson_tac(@list.List([rtc_refl(), rtc_trans_l()]))
-  let t281 = @simp.rewrite_tac(@list.List([relpow()]))
-  let t280 = @simp.once_rewrite_tac(@list.List([@theorems.swap_forall_thm()]))
+  let t282 = @meson.asm_meson_tac(@list.List([thm_store.get("RTC_REFL"), thm_store.get("RTC_TRANS_L")]))
+  let t281 = @simp.rewrite_tac(@list.List([thm_store.get("RELPOW")]))
+  let t280 = @simp.once_rewrite_tac(@list.List([@theorems.thm("SWAP_FORALL_THM")]))
   let t278 = @term_syntax.parse_term("(y : A)")
   let t279 = @tactics.spec_tac(@term_syntax.parse_term("(y : A)"), t278)
   let t283 = @tactics.then_tac(
@@ -3216,7 +2436,7 @@ fn step_128() -> Unit raise {
       @tactics.then_tac(
         @tactics.then_tac(
           @tactics.then_tac(
-            @simp.rewrite_tac(@list.List([@theorems.left_imp_exists_thm()])),
+            @simp.rewrite_tac(@list.List([@theorems.thm("LEFT_IMP_EXISTS_THM")])),
             t279,
           ),
           t280,
@@ -3227,9 +2447,9 @@ fn step_128() -> Unit raise {
     ),
     t282,
   )
-  let t277 = @meson.meson_tac(@list.List([relpow()]))
+  let t277 = @meson.meson_tac(@list.List([thm_store.get("RELPOW")]))
   let t284 = @list.List([
-    @tactics.then_tac(rule_induct_tac(rtc_induct_l()), t277),
+    @tactics.then_tac(rule_induct_tac(thm_store.get("RTC_INDUCT_L")), t277),
     t283,
   ])
   let t285 = @tactics.thenl(
@@ -3245,26 +2465,20 @@ fn step_128() -> Unit raise {
 }
 
 ///|
-/// `RTC_RELPOW`
-pub fn rtc_relpow() -> @kernel.Thm {
-  thm_store.get("RTC_RELPOW")
-}
-
-///|
 /// TC_RELPOW
 fn step_129() -> Unit raise {
   let t290 = @meson.meson_tac(@list.List([]))
-  let t289 = @simp.rewrite_tac(@list.List([rtc(), rc_explicit()]))
-  let t288 = @simp.once_rewrite_tac(@list.List([tc_cases_l()]))
+  let t289 = @simp.rewrite_tac(@list.List([thm_store.get("RTC"), thm_store.get("RC_EXPLICIT")]))
+  let t288 = @simp.once_rewrite_tac(@list.List([thm_store.get("TC_CASES_L")]))
   let t287 = @simp.rewrite_tac(
-    @list.List([@theorems.left_exists_and_thm(), @equal.gsym(rtc_relpow())]),
+    @list.List([@theorems.thm("LEFT_EXISTS_AND_THM"), @equal.gsym(thm_store.get("RTC_RELPOW"))]),
   )
-  let t286 = @simp.once_rewrite_tac(@list.List([@theorems.swap_exists_thm()]))
+  let t286 = @simp.once_rewrite_tac(@list.List([@theorems.thm("SWAP_EXISTS_THM")]))
   let t291 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.then_tac(
-          @tactics.then_tac(@simp.rewrite_tac(@list.List([relpow()])), t286),
+          @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("RELPOW")])), t286),
           t287,
         ),
         t288,
@@ -3279,12 +2493,6 @@ fn step_129() -> Unit raise {
       t291,
     ),
   )
-}
-
-///|
-/// `TC_RELPOW`
-pub fn tc_relpow() -> @kernel.Thm {
-  thm_store.get("TC_RELPOW")
 }
 
 ///|
@@ -3320,18 +2528,18 @@ fn step_130() -> Unit raise {
   )
   let t311 = @simp.asm_rewrite_tac(@list.List([]))
   let t310 = @tactics.first_assum(@tactics.match_mp_tac)
-  let t309 = @simp.asm_rewrite_tac(@list.List([@arith.le_lt()]))
-  let t308 = @simp.asm_rewrite_tac(@list.List([@arith.le_suc_lt()]))
+  let t309 = @simp.asm_rewrite_tac(@list.List([@arith.thm("LE_LT")]))
+  let t308 = @simp.asm_rewrite_tac(@list.List([@arith.thm("LE_SUC_LT")]))
   let t307 = @simp.asm_rewrite_tac(
     @list.List([
-      @arith.le_refl(),
+      @arith.thm("LE_REFL"),
       @int.arith_rule(@term_syntax.parse_term("!(SUC((n : Num)) <= n)")),
     ]),
   )
   let t306 = @tactics.repeat_tac(@tactics.strip_tac)
   let t305 = @simp.asm_rewrite_tac(
     @list.List([
-      @arith.le_0(),
+      @arith.thm("LE_0"),
       @int.arith_rule(@term_syntax.parse_term("!(SUC((n : Num)) <= n)")),
     ]),
   )
@@ -3360,9 +2568,9 @@ fn step_130() -> Unit raise {
     t311,
   )
   let t304 = @meson.asm_meson_tac(@list.List([]))
-  let t303 = @simp.asm_rewrite_tac(@list.List([@nums.not_suc()]))
+  let t303 = @simp.asm_rewrite_tac(@list.List([@nums.thm("NOT_SUC")]))
   let t302 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t301 = @simp.asm_rewrite_tac(@list.List([@calc_num.arith(), @arith.lt()]))
+  let t301 = @simp.asm_rewrite_tac(@list.List([@calc_num.thm("ARITH"), @arith.thm("LT")]))
   let t313 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(
@@ -3463,7 +2671,7 @@ fn step_130() -> Unit raise {
     ),
     t322,
   ])
-  let t292 = @simp.asm_rewrite_tac(@list.List([@arith.lt(), relpow()]))
+  let t292 = @simp.asm_rewrite_tac(@list.List([@arith.thm("LT"), thm_store.get("RELPOW")]))
   let t324 = @tactics.thenl(
     @tactics.then_tac(
       @tactics.then_tac(@tactics.gen_tac, @nums.induct_tac),
@@ -3477,12 +2685,6 @@ fn step_130() -> Unit raise {
       t324,
     ),
   )
-}
-
-///|
-/// `RELPOW_SEQUENCE`
-pub fn relpow_sequence() -> @kernel.Thm {
-  thm_store.get("RELPOW_SEQUENCE")
 }
 
 ///|

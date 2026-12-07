@@ -8,125 +8,27 @@ import {
 }
 
 // Values
-pub fn _function() -> @hol_light_kernel.Thm
-
-pub fn _guarded_pattern() -> @hol_light_kernel.Thm
-
-pub fn _match() -> @hol_light_kernel.Thm
-
-pub fn _seqpattern() -> @hol_light_kernel.Thm
-
-pub fn _unguarded_pattern() -> @hol_light_kernel.Thm
-
-pub fn choice_paired_thm() -> @hol_light_kernel.Thm
-
-pub fn choice_unpair_thm() -> @hol_light_kernel.Thm
-
-pub fn comma_def() -> @hol_light_kernel.Thm
-
-pub fn curry_def() -> @hol_light_kernel.Thm
-
 pub fn dest_pair(@hol_light_kernel.Term) -> (@hol_light_kernel.Term, @hol_light_kernel.Term) raise
-
-pub fn exists_curry() -> @hol_light_kernel.Thm
-
-pub fn exists_pair_fun_thm() -> @hol_light_kernel.Thm
-
-pub fn exists_pair_thm() -> @hol_light_kernel.Thm
-
-pub fn exists_paired_thm() -> @hol_light_kernel.Thm
-
-pub fn exists_swap_fun_thm() -> @hol_light_kernel.Thm
-
-pub fn exists_tripled_thm() -> @hol_light_kernel.Thm
-
-pub fn exists_uncurry() -> @hol_light_kernel.Thm
-
-pub fn exists_unpair_fun_thm() -> @hol_light_kernel.Thm
-
-pub fn exists_unpair_thm() -> @hol_light_kernel.Thm
-
-pub fn forall_curry() -> @hol_light_kernel.Thm
-
-pub fn forall_pair_fun_thm() -> @hol_light_kernel.Thm
-
-pub fn forall_pair_thm() -> @hol_light_kernel.Thm
-
-pub fn forall_paired_thm() -> @hol_light_kernel.Thm
-
-pub fn forall_tripled_thm() -> @hol_light_kernel.Thm
-
-pub fn forall_uncurry() -> @hol_light_kernel.Thm
-
-pub fn forall_unpair_fun_thm() -> @hol_light_kernel.Thm
-
-pub fn forall_unpair_thm() -> @hol_light_kernel.Thm
-
-pub fn fst() -> @hol_light_kernel.Thm
-
-pub fn fst_def() -> @hol_light_kernel.Thm
 
 pub fn gabs_conv((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn gabs_def() -> @hol_light_kernel.Thm
-
 pub fn gen_beta_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn geq_def() -> @hol_light_kernel.Thm
 
 pub fn is_pair(@hol_light_kernel.Term) -> Bool raise
 
-pub fn lambda_pair() -> @hol_light_kernel.Thm
-
-pub fn lambda_pair_thm() -> @hol_light_kernel.Thm
-
-pub fn lambda_triple() -> @hol_light_kernel.Thm
-
-pub fn lambda_triple_thm() -> @hol_light_kernel.Thm
-
 pub fn let_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn let_def() -> @hol_light_kernel.Thm
-
-pub fn let_end_def() -> @hol_light_kernel.Thm
 
 pub fn let_tac((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
 
 pub fn mk_pair((@hol_light_kernel.Term, @hol_light_kernel.Term)) -> @hol_light_kernel.Term raise
 
-pub fn mk_pair_def() -> @hol_light_kernel.Thm
-
 pub fn new_definition(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn pair() -> @hol_light_kernel.Thm
-
-pub fn pair_eq() -> @hol_light_kernel.Thm
-
-pub fn pair_exists_thm() -> @hol_light_kernel.Thm
-
-pub fn pair_induct() -> @hol_light_kernel.Thm
-
-pub fn pair_recursion() -> @hol_light_kernel.Thm
-
-pub fn pair_surjective() -> @hol_light_kernel.Thm
-
-pub fn paired_eta_thm() -> @hol_light_kernel.Thm
-
-pub fn passoc_def() -> @hol_light_kernel.Thm
-
-pub fn prod_tybij() -> @hol_light_kernel.Thm
-
-pub fn rep_abs_pair() -> @hol_light_kernel.Thm
-
-pub fn snd() -> @hol_light_kernel.Thm
-
-pub fn snd_def() -> @hol_light_kernel.Thm
 
 pub fn sublet_conv((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) -> (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
 pub fn the_definitions() -> @ref.Ref[@list.List[@hol_light_kernel.Thm]]
 
-pub fn uncurry_def() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

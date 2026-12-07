@@ -9,8 +9,6 @@ import {
 // Values
 pub fn add_assum(@hol_light_kernel.Term, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
-pub fn and_def() -> @hol_light_kernel.Thm
-
 pub fn choose_rule(@hol_light_kernel.Term, @hol_light_kernel.Thm, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
 pub fn conj(@hol_light_kernel.Thm, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
@@ -49,15 +47,7 @@ pub fn eqt_intro(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
 pub fn existence(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
-pub fn exists_def() -> @hol_light_kernel.Thm
-
 pub fn exists_rule(@hol_light_kernel.Term, @hol_light_kernel.Term, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
-
-pub fn exists_unique_def() -> @hol_light_kernel.Thm
-
-pub fn f_def() -> @hol_light_kernel.Thm
-
-pub fn forall_def() -> @hol_light_kernel.Thm
 
 pub fn gen(@hol_light_kernel.Term, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
@@ -66,8 +56,6 @@ pub fn gen_all(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 pub fn genl(@list.List[@hol_light_kernel.Term], @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
 pub fn imp_antisym_rule(@hol_light_kernel.Thm, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
-
-pub fn imp_def() -> @hol_light_kernel.Thm
 
 pub fn imp_trans(@hol_light_kernel.Thm, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
@@ -103,13 +91,9 @@ pub fn mk_uexists(@hol_light_kernel.Term, @hol_light_kernel.Term) -> @hol_light_
 
 pub fn mp(@hol_light_kernel.Thm, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
-pub fn not_def() -> @hol_light_kernel.Thm
-
 pub fn not_elim(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
 pub fn not_intro(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
-
-pub fn or_def() -> @hol_light_kernel.Thm
 
 pub fn pinst(@list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
@@ -129,9 +113,7 @@ pub fn spec_var(@hol_light_kernel.Thm) -> (@hol_light_kernel.Term, @hol_light_ke
 
 pub fn specl(@list.List[@hol_light_kernel.Term], @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
-pub fn t_def() -> @hol_light_kernel.Thm
-
-pub fn truth() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 pub fn undisch(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 

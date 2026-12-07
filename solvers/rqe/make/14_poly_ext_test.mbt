@@ -23,17 +23,17 @@ test "Rqe/poly_ext matches Rqe/poly_ext.ml" {
   log.show_theory_trace("Rqe/poly_ext")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("POLY", () => sthm(@poly_ext.poly()))
-  log.attempt("POLY_DIFF_CLAUSES", () => sthm(@poly_ext.poly_diff_clauses()))
-  log.attempt("POLY_DIFF_LEMMA", () => sthm(@poly_ext.poly_diff_lemma()))
-  log.attempt("POLY_DIFF", () => sthm(@poly_ext.poly_diff()))
-  log.attempt("lt_lem", () => sthm(@poly_ext.lt_lem()))
-  log.attempt("le_lem", () => sthm(@poly_ext.le_lem()))
-  log.attempt("eq_lem", () => sthm(@poly_ext.eq_lem()))
-  log.attempt("POW_PROD_SUM", () => sthm(@poly_ext.pow_prod_sum()))
-  log.attempt("lem1", () => sthm(@poly_ext.lem1()))
-  log.attempt("lem2", () => sthm(@poly_ext.lem2()))
-  log.attempt("lem3", () => sthm(@poly_ext.lem3()))
+  log.attempt("POLY", () => sthm(@poly_ext.thm("POLY")))
+  log.attempt("POLY_DIFF_CLAUSES", () => sthm(@poly_ext.thm("POLY_DIFF_CLAUSES")))
+  log.attempt("POLY_DIFF_LEMMA", () => sthm(@poly_ext.thm("POLY_DIFF_LEMMA")))
+  log.attempt("POLY_DIFF", () => sthm(@poly_ext.thm("POLY_DIFF")))
+  log.attempt("lt_lem", () => sthm(@poly_ext.thm("lt_lem")))
+  log.attempt("le_lem", () => sthm(@poly_ext.thm("le_lem")))
+  log.attempt("eq_lem", () => sthm(@poly_ext.thm("eq_lem")))
+  log.attempt("POW_PROD_SUM", () => sthm(@poly_ext.thm("POW_PROD_SUM")))
+  log.attempt("lem1", () => sthm(@poly_ext.thm("lem1")))
+  log.attempt("lem2", () => sthm(@poly_ext.thm("lem2")))
+  log.attempt("lem3", () => sthm(@poly_ext.thm("lem3")))
   // END generated theorem list
   let _ = @term_syntax.parse_term
   log.attempt("types", () => {

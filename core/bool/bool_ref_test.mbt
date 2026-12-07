@@ -42,16 +42,16 @@ test "bool matches bool.ml" {
     .join(" "),
   )
   let theorems : Array[(String, @kernel.Thm)] = [
-    ("T_DEF", @bool.t_def()),
-    ("TRUTH", @bool.truth()),
-    ("AND_DEF", @bool.and_def()),
-    ("IMP_DEF", @bool.imp_def()),
-    ("FORALL_DEF", @bool.forall_def()),
-    ("EXISTS_DEF", @bool.exists_def()),
-    ("OR_DEF", @bool.or_def()),
-    ("F_DEF", @bool.f_def()),
-    ("NOT_DEF", @bool.not_def()),
-    ("EXISTS_UNIQUE_DEF", @bool.exists_unique_def()),
+    ("T_DEF", @bool.thm("T_DEF")),
+    ("TRUTH", @bool.thm("TRUTH")),
+    ("AND_DEF", @bool.thm("AND_DEF")),
+    ("IMP_DEF", @bool.thm("IMP_DEF")),
+    ("FORALL_DEF", @bool.thm("FORALL_DEF")),
+    ("EXISTS_DEF", @bool.thm("EXISTS_DEF")),
+    ("OR_DEF", @bool.thm("OR_DEF")),
+    ("F_DEF", @bool.thm("F_DEF")),
+    ("NOT_DEF", @bool.thm("NOT_DEF")),
+    ("EXISTS_UNIQUE_DEF", @bool.thm("EXISTS_UNIQUE_DEF")),
   ]
   for t in theorems {
     th(t.0, () => t.1)

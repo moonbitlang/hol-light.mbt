@@ -15,151 +15,151 @@ test "Formal_ineqs/trig/series matches Formal_ineqs/trig/series.ml" {
   log.capture_stdout()
   // BEGIN generated theorem list
   log.attempt("Series.real_infsum_offset", () => {
-    sthm(@series.real_infsum_offset())
+    sthm(@series.thm("real_infsum_offset"))
   })
   log.attempt("Series.real_infsum_offset_alt", () => {
-    sthm(@series.real_infsum_offset_alt())
+    sthm(@series.thm("real_infsum_offset_alt"))
   })
   log.attempt("Series.power_series_simple_bound", () => {
-    sthm(@series.power_series_simple_bound())
+    sthm(@series.thm("power_series_simple_bound"))
   })
   log.attempt("Series.power_series_simple_bound2", () => {
-    sthm(@series.power_series_simple_bound2())
+    sthm(@series.thm("power_series_simple_bound2"))
   })
   log.attempt("Series.real_sums_simple_bound", () => {
-    sthm(@series.real_sums_simple_bound())
+    sthm(@series.thm("real_sums_simple_bound"))
   })
   log.attempt("Series.real_sums_simple_bound2", () => {
-    sthm(@series.real_sums_simple_bound2())
+    sthm(@series.thm("real_sums_simple_bound2"))
   })
   log.attempt("Series.abs_sum_lemma_pos", () => {
-    sthm(@series.abs_sum_lemma_pos())
+    sthm(@series.thm("abs_sum_lemma_pos"))
   })
   log.attempt("Series.abs_sum_lemma_neg", () => {
-    sthm(@series.abs_sum_lemma_neg())
+    sthm(@series.thm("abs_sum_lemma_neg"))
   })
-  log.attempt("Series.sign_mul_lemma", () => sthm(@series.sign_mul_lemma()))
-  log.attempt("Series.sum_bound_lemma", () => sthm(@series.sum_bound_lemma()))
+  log.attempt("Series.sign_mul_lemma", () => sthm(@series.thm("sign_mul_lemma")))
+  log.attempt("Series.sum_bound_lemma", () => sthm(@series.thm("sum_bound_lemma")))
   log.attempt("Series.alt_sign_converges", () => {
-    sthm(@series.alt_sign_converges())
+    sthm(@series.thm("alt_sign_converges"))
   })
   log.attempt("Series.alt_sign_summable", () => {
-    sthm(@series.alt_sign_summable())
+    sthm(@series.thm("alt_sign_summable"))
   })
   log.attempt("Series.alt_sign_converges2", () => {
-    sthm(@series.alt_sign_converges2())
+    sthm(@series.thm("alt_sign_converges2"))
   })
-  log.attempt("Series.alt_sign_bound", () => sthm(@series.alt_sign_bound()))
+  log.attempt("Series.alt_sign_bound", () => sthm(@series.thm("alt_sign_bound")))
   log.attempt("Series.alt_sign_abs_bound", () => {
-    sthm(@series.alt_sign_abs_bound())
+    sthm(@series.thm("alt_sign_abs_bound"))
   })
   log.attempt("Series.alt_sign_upper_bound", () => {
-    sthm(@series.alt_sign_upper_bound())
+    sthm(@series.thm("alt_sign_upper_bound"))
   })
   log.attempt("Series.alt_sign_lower_bound", () => {
-    sthm(@series.alt_sign_lower_bound())
+    sthm(@series.thm("alt_sign_lower_bound"))
   })
-  log.attempt("Series.abs_neg_pow", () => sthm(@series.abs_neg_pow_v1()))
-  log.attempt("Series.abs_neg_one_pow", () => sthm(@series.abs_neg_one_pow_v1()))
+  log.attempt("Series.abs_neg_pow", () => sthm(@series.thm("abs_neg_pow#v1")))
+  log.attempt("Series.abs_neg_one_pow", () => sthm(@series.thm("abs_neg_one_pow#v1")))
   log.attempt("Series.integral_uniform_limit", () => {
-    sthm(@series.integral_uniform_limit())
+    sthm(@series.thm("integral_uniform_limit"))
   })
-  log.attempt("Series.integral_series", () => sthm(@series.integral_series()))
+  log.attempt("Series.integral_series", () => sthm(@series.thm("integral_series")))
   log.attempt("Series.power_series_uniform", () => {
-    sthm(@series.power_series_uniform())
+    sthm(@series.thm("power_series_uniform"))
   })
   log.attempt("Series.has_real_integral_pow_pos", () => {
-    sthm(@series.has_real_integral_pow_pos())
+    sthm(@series.thm("has_real_integral_pow_pos"))
   })
   log.attempt("Series.has_real_integral_pow_neg", () => {
-    sthm(@series.has_real_integral_pow_neg())
+    sthm(@series.thm("has_real_integral_pow_neg"))
   })
   log.attempt("Series.power_series_integral", () => {
-    sthm(@series.power_series_integral())
+    sthm(@series.thm("power_series_integral"))
   })
   log.attempt("Series.power_series_integral2", () => {
-    sthm(@series.power_series_integral2())
+    sthm(@series.thm("power_series_integral2"))
   })
   log.attempt("Series.strict_increasing_num_le", () => {
-    sthm(@series.strict_increasing_num_le())
+    sthm(@series.thm("strict_increasing_num_le"))
   })
   log.attempt("Series.strict_increasing_num_lt", () => {
-    sthm(@series.strict_increasing_num_lt())
+    sthm(@series.thm("strict_increasing_num_lt"))
   })
   log.attempt("Series.strict_increasing_num_inj", () => {
-    sthm(@series.strict_increasing_num_inj())
+    sthm(@series.thm("strict_increasing_num_inj"))
   })
   log.attempt("Series.strict_increasing_num_le_eq", () => {
-    sthm(@series.strict_increasing_num_le_eq())
+    sthm(@series.thm("strict_increasing_num_le_eq"))
   })
   log.attempt("Series.strict_increasing_num_lt_eq", () => {
-    sthm(@series.strict_increasing_num_lt_eq())
+    sthm(@series.thm("strict_increasing_num_lt_eq"))
   })
   log.attempt("Series.strict_increasing_num_le2", () => {
-    sthm(@series.strict_increasing_num_le2())
+    sthm(@series.thm("strict_increasing_num_le2"))
   })
-  log.attempt("Series.real_sums_image", () => sthm(@series.real_sums_image()))
+  log.attempt("Series.real_sums_image", () => sthm(@series.thm("real_sums_image")))
   log.attempt("Series.real_summable_image", () => {
-    sthm(@series.real_summable_image())
+    sthm(@series.thm("real_summable_image"))
   })
   log.attempt("Series.real_sums_image_odd", () => {
-    sthm(@series.real_sums_image_odd())
+    sthm(@series.thm("real_sums_image_odd"))
   })
   log.attempt("Series.real_sums_image_even", () => {
-    sthm(@series.real_sums_image_even())
+    sthm(@series.thm("real_sums_image_even"))
   })
-  log.attempt("Series.n_le_pow_lemma", () => sthm(@series.n_le_pow_lemma()))
+  log.attempt("Series.n_le_pow_lemma", () => sthm(@series.thm("n_le_pow_lemma")))
   log.attempt("Series.real_summable_lmul_eq", () => {
-    sthm(@series.real_summable_lmul_eq())
+    sthm(@series.thm("real_summable_lmul_eq"))
   })
   log.attempt("Series.summable_power_series_shift", () => {
-    sthm(@series.summable_power_series_shift())
+    sthm(@series.thm("summable_power_series_shift"))
   })
   log.attempt("Series.power_sum_derivative_shift_lemma", () => {
-    sthm(@series.power_sum_derivative_shift_lemma())
+    sthm(@series.thm("power_sum_derivative_shift_lemma"))
   })
   log.attempt("Series.power_sum_derivative_shift_lemma2", () => {
-    sthm(@series.power_sum_derivative_shift_lemma2())
+    sthm(@series.thm("power_sum_derivative_shift_lemma2"))
   })
   log.attempt("Series.power_sum_derivative_shift_lemma3", () => {
-    sthm(@series.power_sum_derivative_shift_lemma3())
+    sthm(@series.thm("power_sum_derivative_shift_lemma3"))
   })
   log.attempt("Series.power_series_derivative_shift_lemma", () => {
-    sthm(@series.power_series_derivative_shift_lemma())
+    sthm(@series.thm("power_series_derivative_shift_lemma"))
   })
   log.attempt("Series.power_series_derivative_shift", () => {
-    sthm(@series.power_series_derivative_shift())
+    sthm(@series.thm("power_series_derivative_shift"))
   })
   log.attempt("Series.summable_power_series_derivative", () => {
-    sthm(@series.summable_power_series_derivative())
+    sthm(@series.thm("summable_power_series_derivative"))
   })
   log.attempt("Series.power_series_has_derivative", () => {
-    sthm(@series.power_series_has_derivative())
+    sthm(@series.thm("power_series_has_derivative"))
   })
   log.attempt("Series.power_series_has_derivative2", () => {
-    sthm(@series.power_series_has_derivative2())
+    sthm(@series.thm("power_series_has_derivative2"))
   })
-  log.attempt("Series.real_sums_i_xi", () => sthm(@series.real_sums_i_xi()))
+  log.attempt("Series.real_sums_i_xi", () => sthm(@series.thm("real_sums_i_xi")))
   log.attempt("Series.real_sums_neg_i_xi", () => {
-    sthm(@series.real_sums_neg_i_xi())
+    sthm(@series.thm("real_sums_neg_i_xi"))
   })
-  log.attempt("Series.real_sums_neg_xi", () => sthm(@series.real_sums_neg_xi()))
-  log.attempt("Series.exp_series", () => sthm(@series.exp_series()))
-  log.attempt("Series.exp_infsum", () => sthm(@series.exp_infsum()))
+  log.attempt("Series.real_sums_neg_xi", () => sthm(@series.thm("real_sums_neg_xi")))
+  log.attempt("Series.exp_series", () => sthm(@series.thm("exp_series")))
+  log.attempt("Series.exp_infsum", () => sthm(@series.thm("exp_infsum")))
   log.attempt("Series.log_derivative_series", () => {
-    sthm(@series.log_derivative_series())
+    sthm(@series.thm("log_derivative_series"))
   })
-  log.attempt("Series.log_series", () => sthm(@series.log_series()))
-  log.attempt("Series.log_infsum", () => sthm(@series.log_infsum()))
+  log.attempt("Series.log_series", () => sthm(@series.thm("log_series")))
+  log.attempt("Series.log_infsum", () => sthm(@series.thm("log_infsum")))
   log.attempt("Series.atn_derivative_series", () => {
-    sthm(@series.atn_derivative_series())
+    sthm(@series.thm("atn_derivative_series"))
   })
-  log.attempt("Series.atn_series", () => sthm(@series.atn_series()))
-  log.attempt("Series.atn_infsum", () => sthm(@series.atn_infsum()))
-  log.attempt("Series.sin_series", () => sthm(@series.sin_series()))
-  log.attempt("Series.sin_infsum", () => sthm(@series.sin_infsum()))
-  log.attempt("Series.cos_series", () => sthm(@series.cos_series()))
-  log.attempt("Series.cos_infsum", () => sthm(@series.cos_infsum()))
+  log.attempt("Series.atn_series", () => sthm(@series.thm("atn_series")))
+  log.attempt("Series.atn_infsum", () => sthm(@series.thm("atn_infsum")))
+  log.attempt("Series.sin_series", () => sthm(@series.thm("sin_series")))
+  log.attempt("Series.sin_infsum", () => sthm(@series.thm("sin_infsum")))
+  log.attempt("Series.cos_series", () => sthm(@series.thm("cos_series")))
+  log.attempt("Series.cos_infsum", () => sthm(@series.thm("cos_infsum")))
   // END generated theorem list
   let _ = @term_syntax.parse_term
   log.attempt("types", () => {

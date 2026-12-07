@@ -4,6 +4,12 @@
 let thm_store : @theory.Store = @theory.store("Library/components")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// component_read_write_thms
 fn step_1() -> Unit {
   component_read_write_thms_c.set(Ref::{ val: @list.List([]), })
@@ -209,15 +215,9 @@ fn step_8() -> Unit raise {
 }
 
 ///|
-/// `component_tybij`
-pub fn component_tybij() -> @kernel.Thm {
-  thm_store.get("component_tybij")
-}
-
-///|
 /// COMPONENT_INJ
 fn step_9() -> Unit raise {
-  let t9 = @meson.meson_tac(@list.List([component_tybij()]))
+  let t9 = @meson.meson_tac(@list.List([thm_store.get("component_tybij")]))
   thm_store.set("COMPONENT_INJ",
     @tactics.prove(
       @term_syntax.parse_term("∀ rw : ((_) -> _, (_, _) -> _), ∀ rw' : ((_) -> _, (_, _) -> _), (component(rw) == component(rw')) == (rw == rw')"),
@@ -227,15 +227,9 @@ fn step_9() -> Unit raise {
 }
 
 ///|
-/// `COMPONENT_INJ`
-pub fn component_inj() -> @kernel.Thm {
-  thm_store.get("COMPONENT_INJ")
-}
-
-///|
 /// FORALL_COMPONENT
 fn step_10() -> Unit raise {
-  let t10 = @meson.meson_tac(@list.List([component_tybij(), @pair.pair()]))
+  let t10 = @meson.meson_tac(@list.List([thm_store.get("component_tybij"), @pair.thm("PAIR")]))
   thm_store.set("FORALL_COMPONENT",
     @tactics.prove(
       @term_syntax.parse_term("(∀ c : Component[S, V], (P : (Component[S, V]) -> Bool)(c)) == (∀ r : (S) -> V, ∀ w : (V, S) -> S, P(component((r, w))))"),
@@ -245,27 +239,15 @@ fn step_10() -> Unit raise {
 }
 
 ///|
-/// `FORALL_COMPONENT`
-pub fn forall_component() -> @kernel.Thm {
-  thm_store.get("FORALL_COMPONENT")
-}
-
-///|
 /// EXISTS_COMPONENT
 fn step_11() -> Unit raise {
-  let t11 = @meson.meson_tac(@list.List([component_tybij(), @pair.pair()]))
+  let t11 = @meson.meson_tac(@list.List([thm_store.get("component_tybij"), @pair.thm("PAIR")]))
   thm_store.set("EXISTS_COMPONENT",
     @tactics.prove(
       @term_syntax.parse_term("(∃ c : Component[S, V], (P : (Component[S, V]) -> Bool)(c)) == (∃ r : (S) -> V, ∃ w : (V, S) -> S, P(component((r, w))))"),
       t11,
     ),
   )
-}
-
-///|
-/// `EXISTS_COMPONENT`
-pub fn exists_component() -> @kernel.Thm {
-  thm_store.get("EXISTS_COMPONENT")
 }
 
 ///|
@@ -279,12 +261,6 @@ fn step_12() -> Unit raise {
 }
 
 ///|
-/// `read_def`
-pub fn read_def() -> @kernel.Thm {
-  thm_store.get("read_def")
-}
-
-///|
 /// write_def
 fn step_13() -> Unit raise {
   thm_store.set("write_def",
@@ -295,15 +271,9 @@ fn step_13() -> Unit raise {
 }
 
 ///|
-/// `write_def`
-pub fn write_def() -> @kernel.Thm {
-  thm_store.get("write_def")
-}
-
-///|
 /// read
 fn step_14() -> Unit raise {
-  let t12 = @simp.rewrite_tac(@list.List([read_def(), component_tybij()]))
+  let t12 = @simp.rewrite_tac(@list.List([thm_store.get("read_def"), thm_store.get("component_tybij")]))
   thm_store.set("read",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : (S) -> V, ∀ w : (V, S) -> S, read(component((r, w))) == r"),
@@ -313,15 +283,9 @@ fn step_14() -> Unit raise {
 }
 
 ///|
-/// `read`
-pub fn read() -> @kernel.Thm {
-  thm_store.get("read")
-}
-
-///|
 /// write
 fn step_15() -> Unit raise {
-  let t13 = @simp.rewrite_tac(@list.List([write_def(), component_tybij()]))
+  let t13 = @simp.rewrite_tac(@list.List([thm_store.get("write_def"), thm_store.get("component_tybij")]))
   thm_store.set("write",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : (S) -> V, ∀ w : (V, S) -> S, write(component((r, w))) == w"),
@@ -331,21 +295,15 @@ fn step_15() -> Unit raise {
 }
 
 ///|
-/// `write`
-pub fn write() -> @kernel.Thm {
-  thm_store.get("write")
-}
-
-///|
 /// COMPONENT_EQ
 fn step_16() -> Unit raise {
   let t14 = @simp.rewrite_tac(
     @list.List([
-      component_inj(),
-      forall_component(),
-      read(),
-      write(),
-      @pair.pair_eq(),
+      thm_store.get("COMPONENT_INJ"),
+      thm_store.get("FORALL_COMPONENT"),
+      thm_store.get("read"),
+      thm_store.get("write"),
+      @pair.thm("PAIR_EQ"),
     ]),
   )
   thm_store.set("COMPONENT_EQ",
@@ -354,12 +312,6 @@ fn step_16() -> Unit raise {
       t14,
     ),
   )
-}
-
-///|
-/// `COMPONENT_EQ`
-pub fn component_eq() -> @kernel.Thm {
-  thm_store.get("COMPONENT_EQ")
 }
 
 ///|
@@ -373,16 +325,10 @@ fn step_17() -> Unit raise {
 }
 
 ///|
-/// `entirety`
-pub fn entirety() -> @kernel.Thm {
-  thm_store.get("entirety")
-}
-
-///|
 /// READ_ENTIRETY
 fn step_18() -> Unit raise {
   let t15 = @simp.rewrite_tac(
-    @list.List([read(), entirety(), @trivia.i_thm(), @class.fun_eq_thm()]),
+    @list.List([thm_store.get("read"), thm_store.get("entirety"), @trivia.thm("I_THM"), @class.thm("FUN_EQ_THM")]),
   )
   thm_store.set("READ_ENTIRETY",
     @tactics.prove(
@@ -393,16 +339,10 @@ fn step_18() -> Unit raise {
 }
 
 ///|
-/// `READ_ENTIRETY`
-pub fn read_entirety() -> @kernel.Thm {
-  thm_store.get("READ_ENTIRETY")
-}
-
-///|
 /// WRITE_ENTIRETY
 fn step_19() -> Unit raise {
   let t16 = @simp.rewrite_tac(
-    @list.List([write(), entirety(), @trivia.i_thm(), @class.fun_eq_thm()]),
+    @list.List([thm_store.get("write"), thm_store.get("entirety"), @trivia.thm("I_THM"), @class.thm("FUN_EQ_THM")]),
   )
   thm_store.set("WRITE_ENTIRETY",
     @tactics.prove(
@@ -413,16 +353,10 @@ fn step_19() -> Unit raise {
 }
 
 ///|
-/// `WRITE_ENTIRETY`
-pub fn write_entirety() -> @kernel.Thm {
-  thm_store.get("WRITE_ENTIRETY")
-}
-
-///|
 /// READ_WRITE_ENTIRETY
 fn step_20() -> Unit raise {
   let t17 = @simp.rewrite_tac(
-    @list.List([write_entirety(), read_entirety(), @trivia.i_def()]),
+    @list.List([thm_store.get("WRITE_ENTIRETY"), thm_store.get("READ_ENTIRETY"), @trivia.thm("I_DEF")]),
   )
   thm_store.set("READ_WRITE_ENTIRETY",
     @tactics.prove(
@@ -433,15 +367,9 @@ fn step_20() -> Unit raise {
 }
 
 ///|
-/// `READ_WRITE_ENTIRETY`
-pub fn read_write_entirety() -> @kernel.Thm {
-  thm_store.get("READ_WRITE_ENTIRETY")
-}
-
-///|
 /// Library/components.ml:112
 fn step_21() -> Unit {
-  add_component_read_write_thms(@list.List([read_write_entirety()]))
+  add_component_read_write_thms(@list.List([thm_store.get("READ_WRITE_ENTIRETY")]))
 }
 
 ///|
@@ -461,21 +389,15 @@ fn step_23() -> Unit raise {
 }
 
 ///|
-/// `component_compose`
-pub fn component_compose() -> @kernel.Thm {
-  thm_store.get("component_compose")
-}
-
-///|
 /// COMPONENT_COMPOSE_ASSOC
 fn step_24() -> Unit raise {
   let t18 = @simp.rewrite_tac(
     @list.List([
-      forall_component(),
-      component_compose(),
-      read(),
-      write(),
-      @trivia.o_def(),
+      thm_store.get("FORALL_COMPONENT"),
+      thm_store.get("component_compose"),
+      thm_store.get("read"),
+      thm_store.get("write"),
+      @trivia.thm("o_DEF"),
     ]),
   )
   thm_store.set("COMPONENT_COMPOSE_ASSOC",
@@ -487,22 +409,16 @@ fn step_24() -> Unit raise {
 }
 
 ///|
-/// `COMPONENT_COMPOSE_ASSOC`
-pub fn component_compose_assoc() -> @kernel.Thm {
-  thm_store.get("COMPONENT_COMPOSE_ASSOC")
-}
-
-///|
 /// READ_COMPONENT_COMPOSE
 fn step_25() -> Unit raise {
   let t19 = @simp.rewrite_tac(
     @list.List([
-      forall_component(),
-      read(),
-      component_compose(),
-      read(),
-      write(),
-      @trivia.o_def(),
+      thm_store.get("FORALL_COMPONENT"),
+      thm_store.get("read"),
+      thm_store.get("component_compose"),
+      thm_store.get("read"),
+      thm_store.get("write"),
+      @trivia.thm("o_DEF"),
     ]),
   )
   thm_store.set("READ_COMPONENT_COMPOSE",
@@ -514,16 +430,10 @@ fn step_25() -> Unit raise {
 }
 
 ///|
-/// `READ_COMPONENT_COMPOSE`
-pub fn read_component_compose() -> @kernel.Thm {
-  thm_store.get("READ_COMPONENT_COMPOSE")
-}
-
-///|
 /// WRITE_COMPONENT_COMPOSE
 fn step_26() -> Unit raise {
   let t20 = @simp.rewrite_tac(
-    @list.List([forall_component(), read(), write(), component_compose()]),
+    @list.List([thm_store.get("FORALL_COMPONENT"), thm_store.get("read"), thm_store.get("write"), thm_store.get("component_compose")]),
   )
   thm_store.set("WRITE_COMPONENT_COMPOSE",
     @tactics.prove(
@@ -534,24 +444,18 @@ fn step_26() -> Unit raise {
 }
 
 ///|
-/// `WRITE_COMPONENT_COMPOSE`
-pub fn write_component_compose() -> @kernel.Thm {
-  thm_store.get("WRITE_COMPONENT_COMPOSE")
-}
-
-///|
 /// COMPOSE_ENTIRETY
 fn step_27() -> Unit raise {
   let t21 = @simp.rewrite_tac(
     @list.List([
-      forall_component(),
-      component_compose(),
-      entirety(),
-      @class.fun_eq_thm(),
-      read(),
-      write(),
-      component_eq(),
-      @trivia.o_def(),
+      thm_store.get("FORALL_COMPONENT"),
+      thm_store.get("component_compose"),
+      thm_store.get("entirety"),
+      @class.thm("FUN_EQ_THM"),
+      thm_store.get("read"),
+      thm_store.get("write"),
+      thm_store.get("COMPONENT_EQ"),
+      @trivia.thm("o_DEF"),
     ]),
   )
   thm_store.set("COMPOSE_ENTIRETY",
@@ -563,16 +467,10 @@ fn step_27() -> Unit raise {
 }
 
 ///|
-/// `COMPOSE_ENTIRETY`
-pub fn compose_entirety() -> @kernel.Thm {
-  thm_store.get("COMPOSE_ENTIRETY")
-}
-
-///|
 /// READ_WRITE_COMPONENT_COMPOSE
 fn step_28() -> Unit raise {
   let t22 = @simp.simp_tac(
-    @list.List([read_component_compose(), write_component_compose()]),
+    @list.List([thm_store.get("READ_COMPONENT_COMPOSE"), thm_store.get("WRITE_COMPONENT_COMPOSE")]),
   )
   thm_store.set("READ_WRITE_COMPONENT_COMPOSE",
     @tactics.prove(
@@ -580,12 +478,6 @@ fn step_28() -> Unit raise {
       t22,
     ),
   )
-}
-
-///|
-/// `READ_WRITE_COMPONENT_COMPOSE`
-pub fn read_write_component_compose() -> @kernel.Thm {
-  thm_store.get("READ_WRITE_COMPONENT_COMPOSE")
 }
 
 ///|
@@ -599,12 +491,6 @@ fn step_29() -> Unit raise {
 }
 
 ///|
-/// `read_over_write`
-pub fn read_over_write() -> @kernel.Thm {
-  thm_store.get("read_over_write")
-}
-
-///|
 /// write_over_write
 fn step_30() -> Unit raise {
   thm_store.set("write_over_write",
@@ -612,12 +498,6 @@ fn step_30() -> Unit raise {
       @term_syntax.parse_term("(write_over_write : (Component[S, A]) -> Bool)((c : Component[S, A])) == (∀ y : A, ∀ z : A, ∀ s : S, write(c, z, write(c, y, s)) == write(c, z, s))"),
     ),
   )
-}
-
-///|
-/// `write_over_write`
-pub fn write_over_write() -> @kernel.Thm {
-  thm_store.get("write_over_write")
 }
 
 ///|
@@ -631,12 +511,6 @@ fn step_31() -> Unit raise {
 }
 
 ///|
-/// `write_over_read`
-pub fn write_over_read() -> @kernel.Thm {
-  thm_store.get("write_over_read")
-}
-
-///|
 /// weak_read_over_write
 fn step_32() -> Unit raise {
   thm_store.set("weak_read_over_write",
@@ -644,12 +518,6 @@ fn step_32() -> Unit raise {
       @term_syntax.parse_term("(weak_read_over_write : (Component[S, A]) -> Bool)((c : Component[S, A])) == (∃ f : (A) -> A, ∀ y : A, ∀ s : S, read(c, write(c, y, s)) == f(y))"),
     ),
   )
-}
-
-///|
-/// `weak_read_over_write`
-pub fn weak_read_over_write() -> @kernel.Thm {
-  thm_store.get("weak_read_over_write")
 }
 
 ///|
@@ -663,18 +531,12 @@ fn step_33() -> Unit raise {
 }
 
 ///|
-/// `valid_component`
-pub fn valid_component() -> @kernel.Thm {
-  thm_store.get("valid_component")
-}
-
-///|
 /// VALID_COMPONENT_COMPOSE
 fn step_34() -> Unit raise {
   let t24 = @simp.asm_rewrite_tac(
-    @list.List([write_component_compose(), read_component_compose()]),
+    @list.List([thm_store.get("WRITE_COMPONENT_COMPOSE"), thm_store.get("READ_COMPONENT_COMPOSE")]),
   )
-  let t23 = @simp.rewrite_tac(@list.List([valid_component()]))
+  let t23 = @simp.rewrite_tac(@list.List([thm_store.get("valid_component")]))
   let t25 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t23),
@@ -691,20 +553,14 @@ fn step_34() -> Unit raise {
 }
 
 ///|
-/// `VALID_COMPONENT_COMPOSE`
-pub fn valid_component_compose() -> @kernel.Thm {
-  thm_store.get("VALID_COMPONENT_COMPOSE")
-}
-
-///|
 /// VALID_COMPONENT_ENTIRETY
 fn step_35() -> Unit raise {
   let t26 = @simp.rewrite_tac(
     @list.List([
-      valid_component(),
-      write_entirety(),
-      read_entirety(),
-      @trivia.i_def(),
+      thm_store.get("valid_component"),
+      thm_store.get("WRITE_ENTIRETY"),
+      thm_store.get("READ_ENTIRETY"),
+      @trivia.thm("I_DEF"),
     ]),
   )
   thm_store.set("VALID_COMPONENT_ENTIRETY",
@@ -713,15 +569,9 @@ fn step_35() -> Unit raise {
 }
 
 ///|
-/// `VALID_COMPONENT_ENTIRETY`
-pub fn valid_component_entirety() -> @kernel.Thm {
-  thm_store.get("VALID_COMPONENT_ENTIRETY")
-}
-
-///|
 /// Library/components.ml:189
 fn step_36() -> Unit {
-  add_valid_component_thms(@list.List([valid_component_entirety()]))
+  add_valid_component_thms(@list.List([thm_store.get("VALID_COMPONENT_ENTIRETY")]))
 }
 
 ///|
@@ -732,12 +582,6 @@ fn step_37() -> Unit raise {
       @term_syntax.parse_term("(weakly_valid_component : (Component[_, _]) -> Bool)((c : Component[_, _])) == ((∃ f : (_) -> _, ∀ y : _, ∀ s : _, read(c, write(c, y, s)) == f(y)) && (∀ y : _, ∀ z : _, ∀ s : _, write(c, z, write(c, y, s)) == write(c, z, s)))"),
     ),
   )
-}
-
-///|
-/// `weakly_valid_component`
-pub fn weakly_valid_component() -> @kernel.Thm {
-  thm_store.get("weakly_valid_component")
 }
 
 ///|
@@ -752,7 +596,7 @@ fn step_38() -> Unit raise {
       @tactics.then_tac(
         @tactics.then_tac(
           @simp.rewrite_tac(
-            @list.List([valid_component(), weakly_valid_component()]),
+            @list.List([thm_store.get("valid_component"), thm_store.get("weakly_valid_component")]),
           ),
           t27,
         ),
@@ -771,16 +615,10 @@ fn step_38() -> Unit raise {
 }
 
 ///|
-/// `VALID_IMP_WEAKLY_VALID_COMPONENT`
-pub fn valid_imp_weakly_valid_component() -> @kernel.Thm {
-  thm_store.get("VALID_IMP_WEAKLY_VALID_COMPONENT")
-}
-
-///|
 /// WEAKLY_VALID_COMPONENT_ENTIRETY
 fn step_39() -> Unit raise {
   let t32 = @simp.simp_tac(
-    @list.List([valid_imp_weakly_valid_component(), valid_component_entirety()]),
+    @list.List([thm_store.get("VALID_IMP_WEAKLY_VALID_COMPONENT"), thm_store.get("VALID_COMPONENT_ENTIRETY")]),
   )
   thm_store.set("WEAKLY_VALID_COMPONENT_ENTIRETY",
     @tactics.prove(@term_syntax.parse_term("(weakly_valid_component : (Component[_, _]) -> Bool)((entirety : Component[_, _]))"), t32),
@@ -788,16 +626,10 @@ fn step_39() -> Unit raise {
 }
 
 ///|
-/// `WEAKLY_VALID_COMPONENT_ENTIRETY`
-pub fn weakly_valid_component_entirety() -> @kernel.Thm {
-  thm_store.get("WEAKLY_VALID_COMPONENT_ENTIRETY")
-}
-
-///|
 /// Library/components.ml:210
 fn step_40() -> Unit {
   add_weakly_valid_component_thms(
-    @list.List([weakly_valid_component_entirety()]),
+    @list.List([thm_store.get("WEAKLY_VALID_COMPONENT_ENTIRETY")]),
   )
 }
 
@@ -812,16 +644,10 @@ fn step_41() -> Unit raise {
 }
 
 ///|
-/// `strongly_valid_component`
-pub fn strongly_valid_component() -> @kernel.Thm {
-  thm_store.get("strongly_valid_component")
-}
-
-///|
 /// STRONGLY_VALID_IMP_VALID_COMPONENT
 fn step_42() -> Unit raise {
   let t33 = @simp.simp_tac(
-    @list.List([valid_component(), strongly_valid_component()]),
+    @list.List([thm_store.get("valid_component"), thm_store.get("strongly_valid_component")]),
   )
   thm_store.set("STRONGLY_VALID_IMP_VALID_COMPONENT",
     @tactics.prove(
@@ -832,18 +658,12 @@ fn step_42() -> Unit raise {
 }
 
 ///|
-/// `STRONGLY_VALID_IMP_VALID_COMPONENT`
-pub fn strongly_valid_imp_valid_component() -> @kernel.Thm {
-  thm_store.get("STRONGLY_VALID_IMP_VALID_COMPONENT")
-}
-
-///|
 /// STRONGLY_VALID_COMPONENT_COMPOSE
 fn step_43() -> Unit raise {
   let t35 = @simp.asm_rewrite_tac(
-    @list.List([write_component_compose(), read_component_compose()]),
+    @list.List([thm_store.get("WRITE_COMPONENT_COMPOSE"), thm_store.get("READ_COMPONENT_COMPOSE")]),
   )
-  let t34 = @simp.rewrite_tac(@list.List([strongly_valid_component()]))
+  let t34 = @simp.rewrite_tac(@list.List([thm_store.get("strongly_valid_component")]))
   let t36 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t34),
@@ -860,16 +680,10 @@ fn step_43() -> Unit raise {
 }
 
 ///|
-/// `STRONGLY_VALID_COMPONENT_COMPOSE`
-pub fn strongly_valid_component_compose() -> @kernel.Thm {
-  thm_store.get("STRONGLY_VALID_COMPONENT_COMPOSE")
-}
-
-///|
 /// STRONGLY_VALID_COMPONENT_ENTIRETY
 fn step_44() -> Unit raise {
   let t37 = @simp.rewrite_tac(
-    @list.List([strongly_valid_component(), read_entirety(), write_entirety()]),
+    @list.List([thm_store.get("strongly_valid_component"), thm_store.get("READ_ENTIRETY"), thm_store.get("WRITE_ENTIRETY")]),
   )
   thm_store.set("STRONGLY_VALID_COMPONENT_ENTIRETY",
     @tactics.prove(@term_syntax.parse_term("(strongly_valid_component : (Component[_, _]) -> Bool)((entirety : Component[_, _]))"), t37),
@@ -877,16 +691,10 @@ fn step_44() -> Unit raise {
 }
 
 ///|
-/// `STRONGLY_VALID_COMPONENT_ENTIRETY`
-pub fn strongly_valid_component_entirety() -> @kernel.Thm {
-  thm_store.get("STRONGLY_VALID_COMPONENT_ENTIRETY")
-}
-
-///|
 /// Library/components.ml:236
 fn step_45() -> Unit {
   add_strongly_valid_component_thms(
-    @list.List([strongly_valid_component_entirety()]),
+    @list.List([thm_store.get("STRONGLY_VALID_COMPONENT_ENTIRETY")]),
   )
 }
 
@@ -898,12 +706,6 @@ fn step_46() -> Unit raise {
       @term_syntax.parse_term("(extensionally_valid_component : (Component[S, A]) -> Bool)((c : Component[S, A])) == ((∃ f : (A) -> A, ∀ y : A, ∀ s : S, read(c, write(c, y, s)) == f(y)) && (∀ s : S, write(c, read(c, s), s) == s) && (∀ y : A, ∀ z : A, ∀ s : S, write(c, z, write(c, y, s)) == write(c, z, s)))"),
     ),
   )
-}
-
-///|
-/// `extensionally_valid_component`
-pub fn extensionally_valid_component() -> @kernel.Thm {
-  thm_store.get("extensionally_valid_component")
 }
 
 ///|
@@ -919,8 +721,8 @@ fn step_47() -> Unit raise {
         @tactics.then_tac(
           @simp.rewrite_tac(
             @list.List([
-              extensionally_valid_component(),
-              strongly_valid_component(),
+              thm_store.get("extensionally_valid_component"),
+              thm_store.get("strongly_valid_component"),
             ]),
           ),
           t38,
@@ -940,18 +742,12 @@ fn step_47() -> Unit raise {
 }
 
 ///|
-/// `STRONGLY_VALID_IMP_EXTENSIONALLY_VALID_COMPONENT`
-pub fn strongly_valid_imp_extensionally_valid_component() -> @kernel.Thm {
-  thm_store.get("STRONGLY_VALID_IMP_EXTENSIONALLY_VALID_COMPONENT")
-}
-
-///|
 /// EXTENSIONALLY_VALID_COMPONENT_ENTIRETY
 fn step_48() -> Unit raise {
   let t43 = @simp.simp_tac(
     @list.List([
-      strongly_valid_component_entirety(),
-      strongly_valid_imp_extensionally_valid_component(),
+      thm_store.get("STRONGLY_VALID_COMPONENT_ENTIRETY"),
+      thm_store.get("STRONGLY_VALID_IMP_EXTENSIONALLY_VALID_COMPONENT"),
     ]),
   )
   thm_store.set("EXTENSIONALLY_VALID_COMPONENT_ENTIRETY",
@@ -963,16 +759,10 @@ fn step_48() -> Unit raise {
 }
 
 ///|
-/// `EXTENSIONALLY_VALID_COMPONENT_ENTIRETY`
-pub fn extensionally_valid_component_entirety() -> @kernel.Thm {
-  thm_store.get("EXTENSIONALLY_VALID_COMPONENT_ENTIRETY")
-}
-
-///|
 /// Library/components.ml:260
 fn step_49() -> Unit {
   add_extensionally_valid_component_thms(
-    @list.List([extensionally_valid_component_entirety()]),
+    @list.List([thm_store.get("EXTENSIONALLY_VALID_COMPONENT_ENTIRETY")]),
   )
 }
 
@@ -987,17 +777,11 @@ fn step_50() -> Unit raise {
 }
 
 ///|
-/// `orthogonal_components`
-pub fn orthogonal_components() -> @kernel.Thm {
-  thm_store.get("orthogonal_components")
-}
-
-///|
 /// ORTHOGONAL_COMPONENTS_SYM
 fn step_51() -> Unit raise {
   let t44 = @meson.meson_tac(@list.List([]))
   let t45 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([orthogonal_components()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("orthogonal_components")])),
     t44,
   )
   thm_store.set("ORTHOGONAL_COMPONENTS_SYM",
@@ -1006,12 +790,6 @@ fn step_51() -> Unit raise {
       t45,
     ),
   )
-}
-
-///|
-/// `ORTHOGONAL_COMPONENTS_SYM`
-pub fn orthogonal_components_sym() -> @kernel.Thm {
-  thm_store.get("ORTHOGONAL_COMPONENTS_SYM")
 }
 
 ///|

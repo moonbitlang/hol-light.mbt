@@ -6,47 +6,9 @@ import {
 }
 
 // Values
-pub fn cong() -> @hol_light_kernel.Thm
-
-pub fn cong_add() -> @hol_light_kernel.Thm
-
-pub fn cong_mod_0() -> @hol_light_kernel.Thm
-
-pub fn cong_mod_1() -> @hol_light_kernel.Thm
-
-pub fn cong_mod_1_v1() -> @hol_light_kernel.Thm
-
-pub fn cong_mod_abs() -> @hol_light_kernel.Thm
-
-pub fn cong_mod_neg() -> @hol_light_kernel.Thm
-
-pub fn cong_mul() -> @hol_light_kernel.Thm
-
-pub fn cong_multiple() -> @hol_light_kernel.Thm
-
-pub fn cong_neg() -> @hol_light_kernel.Thm
-
-pub fn cong_refl() -> @hol_light_kernel.Thm
-
-pub fn cong_rep_min() -> @hol_light_kernel.Thm
-
-pub fn cong_rep_min_abs() -> @hol_light_kernel.Thm
-
-pub fn cong_rep_pos() -> @hol_light_kernel.Thm
-
-pub fn cong_rep_pos_pos() -> @hol_light_kernel.Thm
-
-pub fn cong_self() -> @hol_light_kernel.Thm
-
-pub fn cong_self_abs() -> @hol_light_kernel.Thm
-
-pub fn cong_sub() -> @hol_light_kernel.Thm
-
-pub fn cong_sym() -> @hol_light_kernel.Thm
-
-pub fn cong_trans() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
+
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

@@ -4,29 +4,23 @@
 let thm_store : @theory.Store = @theory.store("IEEE/float")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// is_valid_flformat
 fn step_1() -> Unit raise {
   thm_store.set("is_valid_flformat", @define.define_(@term_syntax.parse_term("(is_valid_flformat : ((Num, Num)) -> Bool)(((r : Num), (p : Num))) == (1 < r && EVEN(r) && 1 < p)")))
 }
 
 ///|
-/// `is_valid_flformat`
-pub fn is_valid_flformat() -> @kernel.Thm {
-  thm_store.get("is_valid_flformat")
-}
-
-///|
 /// flformat_typbij
 fn step_2() -> Unit raise {
-  let t1 = @simp.rewrite_tac(@list.List([is_valid_flformat()]))
+  let t1 = @simp.rewrite_tac(@list.List([thm_store.get("is_valid_flformat")]))
   let t2 = @tactics.then_tac(@tactics.then_tac(@tactics.exists_tac(@term_syntax.parse_term("(2, 2)")), t1), @int.arith_tac)
   thm_store.set("flformat_typbij", @class.new_type_definition("flformat", ("mk_flformat", "dest_flformat"), @tactics.prove(@term_syntax.parse_term("∃ fmt : (Num, Num), is_valid_flformat(fmt)"), t2)))
-}
-
-///|
-/// `flformat_typbij`
-pub fn flformat_typbij() -> @kernel.Thm {
-  thm_store.get("flformat_typbij")
 }
 
 ///|
@@ -36,21 +30,9 @@ fn step_3() -> Unit raise {
 }
 
 ///|
-/// `flr`
-pub fn flr() -> @kernel.Thm {
-  thm_store.get("flr")
-}
-
-///|
 /// flp
 fn step_4() -> Unit raise {
   thm_store.set("flp", @define.define_(@term_syntax.parse_term("(flp : (Flformat) -> Num)((fmt : Flformat)) == SND(dest_flformat(fmt))")))
-}
-
-///|
-/// `flp`
-pub fn flp() -> @kernel.Thm {
-  thm_store.get("flp")
 }
 
 ///|
@@ -60,21 +42,9 @@ fn step_5() -> Unit raise {
 }
 
 ///|
-/// `is_frac_and_exp`
-pub fn is_frac_and_exp() -> @kernel.Thm {
-  thm_store.get("is_frac_and_exp")
-}
-
-///|
 /// is_float
 fn step_6() -> Unit raise {
   thm_store.set("is_float", @define.define_(@term_syntax.parse_term("(is_float : (Flformat, Real) -> Bool)((fmt : Flformat), (x : Real)) == (∃ f : Num, ∃ e : Int, is_frac_and_exp(fmt, x, f, e))")))
-}
-
-///|
-/// `is_float`
-pub fn is_float() -> @kernel.Thm {
-  thm_store.get("is_float")
 }
 
 ///|
@@ -84,21 +54,9 @@ fn step_7() -> Unit raise {
 }
 
 ///|
-/// `to_fformat`
-pub fn to_fformat() -> @kernel.Thm {
-  thm_store.get("to_fformat")
-}
-
-///|
 /// greatest_e
 fn step_8() -> Unit raise {
   thm_store.set("greatest_e", @define.define_(@term_syntax.parse_term("(greatest_e : (Flformat, Real) -> Int)((fmt : Flformat), (x : Real)) == sup_int({(z : Int) | ipow(real_of_num(flr(fmt)), z) <= abs(x)})")))
-}
-
-///|
-/// `greatest_e`
-pub fn greatest_e() -> @kernel.Thm {
-  thm_store.get("greatest_e")
 }
 
 ///|
@@ -108,21 +66,9 @@ fn step_9() -> Unit raise {
 }
 
 ///|
-/// `greatest_m`
-pub fn greatest_m() -> @kernel.Thm {
-  thm_store.get("greatest_m")
-}
-
-///|
 /// greatest_r
 fn step_10() -> Unit raise {
   thm_store.set("greatest_r", @define.define_(@term_syntax.parse_term("(greatest_r : (Flformat, Real) -> Real)((fmt : Flformat), (x : Real)) == (if real_of_num(0) <= x { x - real_of_num(greatest_m(fmt, x)) * ipow(real_of_num(flr(fmt)), greatest_e(fmt, x)) } else { x + real_of_num(greatest_m(fmt, x)) * ipow(real_of_num(flr(fmt)), greatest_e(fmt, x)) })")))
-}
-
-///|
-/// `greatest_r`
-pub fn greatest_r() -> @kernel.Thm {
-  thm_store.get("greatest_r")
 }
 
 ///|
@@ -132,21 +78,9 @@ fn step_11() -> Unit raise {
 }
 
 ///|
-/// `flround`
-pub fn flround() -> @kernel.Thm {
-  thm_store.get("flround")
-}
-
-///|
 /// fl_eps
 fn step_12() -> Unit raise {
   thm_store.set("fl_eps", @define.define_(@term_syntax.parse_term("(fl_eps : (Flformat) -> Real)((fmt : Flformat)) == ipow(real_of_num(flr(fmt)), int_of_num(1) - int_of_num(flp(fmt))) / real_of_num(2)")))
-}
-
-///|
-/// `fl_eps`
-pub fn fl_eps() -> @kernel.Thm {
-  thm_store.get("fl_eps")
 }
 
 ///|

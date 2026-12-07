@@ -30,22 +30,22 @@ test "Quaternions/qderivative matches Quaternions/qderivative.ml" {
   log.capture_stdout()
   // BEGIN generated theorem list
   log.attempt("QUAT_HAS_DERIVATIVE_CONST", () => {
-    sthm(@qderivative.quat_has_derivative_const())
+    sthm(@qderivative.thm("QUAT_HAS_DERIVATIVE_CONST"))
   })
   log.attempt("QUAT_HAS_DERIVATIVE_RMUL", () => {
-    sthm(@qderivative.quat_has_derivative_rmul())
+    sthm(@qderivative.thm("QUAT_HAS_DERIVATIVE_RMUL"))
   })
   log.attempt("QUAT_HAS_DERIVATIVE_MUL_AT", () => {
-    sthm(@qderivative.quat_has_derivative_mul_at())
+    sthm(@qderivative.thm("QUAT_HAS_DERIVATIVE_MUL_AT"))
   })
   log.attempt("QUAT_HAS_DERIVATIVE_MUL_WITHIN", () => {
-    sthm(@qderivative.quat_has_derivative_mul_within())
+    sthm(@qderivative.thm("QUAT_HAS_DERIVATIVE_MUL_WITHIN"))
   })
   log.attempt("QUAT_HAS_DERIVATIVE_SQUARE", () => {
-    sthm(@qderivative.quat_has_derivative_square())
+    sthm(@qderivative.thm("QUAT_HAS_DERIVATIVE_SQUARE"))
   })
   log.attempt("QUAT_HAS_DERIVATIVE_POW", () => {
-    sthm(@qderivative.quat_has_derivative_pow())
+    sthm(@qderivative.thm("QUAT_HAS_DERIVATIVE_POW"))
   })
   // END generated theorem list
   let _ = @term_syntax.parse_term

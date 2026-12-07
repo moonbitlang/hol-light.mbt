@@ -22,36 +22,36 @@ test "Tutorial/Inductive_definitions matches Tutorial/Inductive_definitions.ml" 
   log.show_theory_trace("Tutorial/Inductive_definitions")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("move", () => sthm(@Inductive_definitions.move_()))
+  log.attempt("move", () => sthm(@Inductive_definitions.thm("move")))
   log.attempt("reachable_RULES", () => {
-    sthm(@Inductive_definitions.reachable_rules())
+    sthm(@Inductive_definitions.thm("reachable_RULES"))
   })
   log.attempt("reachable_INDUCT", () => {
-    sthm(@Inductive_definitions.reachable_induct())
+    sthm(@Inductive_definitions.thm("reachable_INDUCT"))
   })
   log.attempt("reachable_CASES", () => {
-    sthm(@Inductive_definitions.reachable_cases())
+    sthm(@Inductive_definitions.thm("reachable_CASES"))
   })
   log.attempt("oriented_area", () => {
-    sthm(@Inductive_definitions.oriented_area())
+    sthm(@Inductive_definitions.thm("oriented_area"))
   })
   log.attempt("MOVE_INVARIANT", () => {
-    sthm(@Inductive_definitions.move_invariant())
+    sthm(@Inductive_definitions.thm("MOVE_INVARIANT"))
   })
   log.attempt("REACHABLE_INVARIANT", () => {
-    sthm(@Inductive_definitions.reachable_invariant())
+    sthm(@Inductive_definitions.thm("REACHABLE_INVARIANT"))
   })
   log.attempt("IMPOSSIBILITY_B", () => {
-    sthm(@Inductive_definitions.impossibility_b())
+    sthm(@Inductive_definitions.thm("IMPOSSIBILITY_B"))
   })
-  log.attempt("init", () => sthm(@Inductive_definitions.init_()))
-  log.attempt("trans", () => sthm(@Inductive_definitions.trans()))
-  log.attempt("mutex", () => sthm(@Inductive_definitions.mutex()))
-  log.attempt("indinv", () => sthm(@Inductive_definitions.indinv()))
+  log.attempt("init", () => sthm(@Inductive_definitions.thm("init")))
+  log.attempt("trans", () => sthm(@Inductive_definitions.thm("trans")))
+  log.attempt("mutex", () => sthm(@Inductive_definitions.thm("mutex")))
+  log.attempt("indinv", () => sthm(@Inductive_definitions.thm("indinv")))
   log.attempt("INDUCTIVE_INVARIANT", () => {
-    sthm(@Inductive_definitions.inductive_invariant())
+    sthm(@Inductive_definitions.thm("INDUCTIVE_INVARIANT"))
   })
-  log.attempt("MUTEX", () => sthm(@Inductive_definitions.mutex_v1()))
+  log.attempt("MUTEX", () => sthm(@Inductive_definitions.thm("MUTEX")))
   // END generated theorem list
   let tm = @term_syntax.parse_term
   log.attempt("types", () => {

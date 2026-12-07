@@ -4,11 +4,17 @@
 let thm_store : @theory.Store = @theory.store("ind_types")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// INJ_INVERSE2
 fn step_1() -> Unit raise {
   let t6 = @simp.asm_rewrite_tac(@list.List([]))
-  let t5 = @tactics.match_mp_tac(@class.select_unique())
-  let t4 = @simp.asm_rewrite_tac(@list.List([@theorems.beta_thm()]))
+  let t5 = @tactics.match_mp_tac(@class.thm("SELECT_UNIQUE"))
+  let t4 = @simp.asm_rewrite_tac(@list.List([@theorems.thm("BETA_THM")]))
   let t3 = @tactics.repeat_tac(@tactics.gen_tac)
   let t2 = @tactics.exists_tac(
     @term_syntax.parse_term("(z : C) => select((y : B) => ∃ x : A, (P : (A, B) -> C)(x, y) == z)"),
@@ -234,12 +240,6 @@ fn step_1() -> Unit raise {
 }
 
 ///|
-/// `INJ_INVERSE2`
-pub fn inj_inverse2() -> @kernel.Thm {
-  thm_store.get("INJ_INVERSE2")
-}
-
-///|
 /// NUMPAIR
 fn step_2() -> Unit raise {
   thm_store.set("NUMPAIR",
@@ -250,16 +250,10 @@ fn step_2() -> Unit raise {
 }
 
 ///|
-/// `NUMPAIR`
-pub fn numpair() -> @kernel.Thm {
-  thm_store.get("NUMPAIR")
-}
-
-///|
 /// NUMPAIR_INJ_LEMMA
 fn step_3() -> Unit raise {
   let t28 = @simp.rewrite_tac(
-    @list.List([@arith.even_mult(), @arith.even_add(), @calc_num.arith()]),
+    @list.List([@arith.thm("EVEN_MULT"), @arith.thm("EVEN_ADD"), @calc_num.thm("ARITH")]),
   )
   let t24 = @term_syntax.parse_term("EVEN")
   let t27 = @tactics.disch_then(fn(
@@ -330,16 +324,16 @@ fn step_3() -> Unit raise {
       }
     })(((x25 : @kernel.Thm) => @equal.ap_term(t24, x25))(x26))
   })
-  let t19 = @equal.gsym(@nums.not_suc())
+  let t19 = @equal.gsym(@nums.thm("NOT_SUC"))
   let t20 = @simp.asm_rewrite_tac(
     @list.List([
-      @arith.exp(),
-      @equal.gsym(@arith.mult_assoc()),
-      @calc_num.arith(),
-      @arith.eq_mult_lcancel(),
-      @nums.not_suc(),
+      @arith.thm("EXP"),
+      @equal.gsym(@arith.thm("MULT_ASSOC")),
+      @calc_num.thm("ARITH"),
+      @arith.thm("EQ_MULT_LCANCEL"),
+      @nums.thm("NOT_SUC"),
       t19,
-      @nums.suc_inj(),
+      @nums.thm("SUC_INJ"),
     ]),
   )
   let t18 = @tactics.repeat_tac(
@@ -348,7 +342,7 @@ fn step_3() -> Unit raise {
   let t29 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
-        @tactics.then_tac(@simp.rewrite_tac(@list.List([numpair()])), t18),
+        @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("NUMPAIR")])), t18),
         t20,
       ),
       t27,
@@ -364,23 +358,17 @@ fn step_3() -> Unit raise {
 }
 
 ///|
-/// `NUMPAIR_INJ_LEMMA`
-pub fn numpair_inj_lemma() -> @kernel.Thm {
-  thm_store.get("NUMPAIR_INJ_LEMMA")
-}
-
-///|
 /// NUMPAIR_INJ
 fn step_4() -> Unit raise {
   let t42 = @simp.rewrite_tac(
     @list.List([
-      @arith.eq_mult_lcancel(),
-      @arith.eq_add_rcancel(),
-      @arith.exp_eq_0(),
-      @calc_num.arith(),
+      @arith.thm("EQ_MULT_LCANCEL"),
+      @arith.thm("EQ_ADD_RCANCEL"),
+      @arith.thm("EXP_EQ_0"),
+      @calc_num.thm("ARITH"),
     ]),
   )
-  let t41 = @simp.rewrite_tac(@list.List([numpair()]))
+  let t41 = @simp.rewrite_tac(@list.List([thm_store.get("NUMPAIR")]))
   let t40 = @tactics.pop_assum(fn(
     x37 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -427,7 +415,7 @@ fn step_4() -> Unit raise {
       s38(x39)
     }
   })
-  let t34 = @drule.match_mp(numpair_inj_lemma())
+  let t34 = @drule.match_mp(thm_store.get("NUMPAIR_INJ_LEMMA"))
   let t36 = @tactics.first_assum(fn(
     x35 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -528,24 +516,12 @@ fn step_4() -> Unit raise {
 }
 
 ///|
-/// `NUMPAIR_INJ`
-pub fn numpair_inj() -> @kernel.Thm {
-  thm_store.get("NUMPAIR_INJ")
-}
-
-///|
 /// NUMPAIR_DEST
 fn step_5() -> Unit raise {
-  let t44 = @drule.match_mp(inj_inverse2())(numpair_inj())
+  let t44 = @drule.match_mp(thm_store.get("INJ_INVERSE2"))(thm_store.get("NUMPAIR_INJ"))
   thm_store.set("NUMPAIR_DEST",
     @nums.new_specification(@list.List(["NUMFST", "NUMSND"]))(t44),
   )
-}
-
-///|
-/// `NUMPAIR_DEST`
-pub fn numpair_dest() -> @kernel.Thm {
-  thm_store.get("NUMPAIR_DEST")
 }
 
 ///|
@@ -559,18 +535,12 @@ fn step_6() -> Unit raise {
 }
 
 ///|
-/// `NUMSUM`
-pub fn numsum() -> @kernel.Thm {
-  thm_store.get("NUMSUM")
-}
-
-///|
 /// NUMSUM_INJ
 fn step_7() -> Unit raise {
   let t58 = @simp.rewrite_tac(
-    @list.List([@nums.suc_inj(), @arith.eq_mult_lcancel(), @calc_num.arith()]),
+    @list.List([@nums.thm("SUC_INJ"), @arith.thm("EQ_MULT_LCANCEL"), @calc_num.thm("ARITH")]),
   )
-  let t57 = @simp.rewrite_tac(@list.List([@arith.even(), @arith.even_double()]))
+  let t57 = @simp.rewrite_tac(@list.List([@arith.thm("EVEN"), @arith.thm("EVEN_DOUBLE")]))
   let t56 = @tactics.repeat_tac(@class.cond_cases_tac)
   let t55 = @tactics.disch_then(fn(
     x52 : @kernel.Thm,
@@ -597,7 +567,7 @@ fn step_7() -> Unit raise {
     let t54 = @tactics.mp_tac(@equal.ap_term(@term_syntax.parse_term("EVEN"), th))
     @tactics.then_tac(@tactics.mp_tac(th), t54)
   })
-  let t49 = @simp.rewrite_rule(@list.List([numsum()]))
+  let t49 = @simp.rewrite_rule(@list.List([thm_store.get("NUMSUM")]))
   let t51 = @tactics.pop_assum(fn(
     x50 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -701,24 +671,12 @@ fn step_7() -> Unit raise {
 }
 
 ///|
-/// `NUMSUM_INJ`
-pub fn numsum_inj() -> @kernel.Thm {
-  thm_store.get("NUMSUM_INJ")
-}
-
-///|
 /// NUMSUM_DEST
 fn step_8() -> Unit raise {
-  let t60 = @drule.match_mp(inj_inverse2())(numsum_inj())
+  let t60 = @drule.match_mp(thm_store.get("INJ_INVERSE2"))(thm_store.get("NUMSUM_INJ"))
   thm_store.set("NUMSUM_DEST",
     @nums.new_specification(@list.List(["NUMLEFT", "NUMRIGHT"]))(t60),
   )
-}
-
-///|
-/// `NUMSUM_DEST`
-pub fn numsum_dest() -> @kernel.Thm {
-  thm_store.get("NUMSUM_DEST")
 }
 
 ///|
@@ -732,15 +690,9 @@ fn step_9() -> Unit raise {
 }
 
 ///|
-/// `INJN`
-pub fn injn() -> @kernel.Thm {
-  thm_store.get("INJN")
-}
-
-///|
 /// INJN_INJ
 fn step_10() -> Unit raise {
-  let t82 = @simp.rewrite_tac(@list.List([@theorems.beta_thm()]))
+  let t82 = @simp.rewrite_tac(@list.List([@theorems.thm("BETA_THM")]))
   let t78 = @term_syntax.parse_term("(a : A)")
   let t81 = @tactics.disch_then(fn(
     x80 : @kernel.Thm,
@@ -818,7 +770,7 @@ fn step_10() -> Unit raise {
       })(x80),
     )
   })
-  let t70 = @simp.rewrite_rule(@list.List([injn()]))
+  let t70 = @simp.rewrite_rule(@list.List([thm_store.get("INJN")]))
   let t67 = @term_syntax.parse_term("(n1 : Num)")
   let t72 = @tactics.pop_assum(fn(
     x71 : @kernel.Thm,
@@ -949,23 +901,11 @@ fn step_10() -> Unit raise {
 }
 
 ///|
-/// `INJN_INJ`
-pub fn injn_inj() -> @kernel.Thm {
-  thm_store.get("INJN_INJ")
-}
-
-///|
 /// INJA
 fn step_11() -> Unit raise {
   thm_store.set("INJA",
     @pair.new_definition(@term_syntax.parse_term("(INJA : (A, Num, A) -> Bool)((a : A)) == ((n : Num) => (b : A) => b == a)")),
   )
-}
-
-///|
-/// `INJA`
-pub fn inja() -> @kernel.Thm {
-  thm_store.get("INJA")
 }
 
 ///|
@@ -1097,7 +1037,7 @@ fn step_12() -> Unit raise {
     ),
     t96,
   ])
-  let t84 = @simp.rewrite_tac(@list.List([inja(), @class.fun_eq_thm()]))
+  let t84 = @simp.rewrite_tac(@list.List([thm_store.get("INJA"), @class.thm("FUN_EQ_THM")]))
   let t98 = @tactics.thenl(
     @tactics.then_tac(
       @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t84),
@@ -1114,12 +1054,6 @@ fn step_12() -> Unit raise {
 }
 
 ///|
-/// `INJA_INJ`
-pub fn inja_inj() -> @kernel.Thm {
-  thm_store.get("INJA_INJ")
-}
-
-///|
 /// INJF
 fn step_13() -> Unit raise {
   thm_store.set("INJF",
@@ -1130,15 +1064,9 @@ fn step_13() -> Unit raise {
 }
 
 ///|
-/// `INJF`
-pub fn injf() -> @kernel.Thm {
-  thm_store.get("INJF")
-}
-
-///|
 /// INJF_INJ
 fn step_14() -> Unit raise {
-  let t124 = @simp.rewrite_tac(@list.List([numpair_dest()]))
+  let t124 = @simp.rewrite_tac(@list.List([thm_store.get("NUMPAIR_DEST")]))
   let t120 = @term_syntax.parse_term("NUMPAIR((n : Num), (m : Num))")
   let t115 = @term_syntax.parse_term("(a : A)")
   let t123 = @tactics.disch_then(fn(
@@ -1249,7 +1177,7 @@ fn step_14() -> Unit raise {
       })(x122),
     )
   })
-  let t107 = @simp.rewrite_rule(@list.List([injf()]))
+  let t107 = @simp.rewrite_rule(@list.List([thm_store.get("INJF")]))
   let t109 = @tactics.pop_assum(fn(
     x108 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -1324,7 +1252,7 @@ fn step_14() -> Unit raise {
     @tactics.x_gen_tac,
     @list.List([@term_syntax.parse_term("(n : Num)"), t102, t101]),
   )
-  let t100 = @simp.rewrite_tac(@list.List([@class.fun_eq_thm()]))
+  let t100 = @simp.rewrite_tac(@list.List([@class.thm("FUN_EQ_THM")]))
   let t99 = @simp.asm_rewrite_tac(@list.List([]))
   let t125 = @tactics.then_tac(
     @tactics.then_tac(
@@ -1360,12 +1288,6 @@ fn step_14() -> Unit raise {
 }
 
 ///|
-/// `INJF_INJ`
-pub fn injf_inj() -> @kernel.Thm {
-  thm_store.get("INJF_INJ")
-}
-
-///|
 /// INJP
 fn step_15() -> Unit raise {
   thm_store.set("INJP",
@@ -1376,15 +1298,9 @@ fn step_15() -> Unit raise {
 }
 
 ///|
-/// `INJP`
-pub fn injp() -> @kernel.Thm {
-  thm_store.get("INJP")
-}
-
-///|
 /// INJP_INJ
 fn step_16() -> Unit raise {
-  let t152 = @simp.asm_simp_tac(@list.List([numsum_dest(), @class.eta_ax()]))
+  let t152 = @simp.asm_simp_tac(@list.List([thm_store.get("NUMSUM_DEST"), @class.thm("ETA_AX")]))
   let t151 = @tactics.disch_then(fn(
     x148 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -1513,7 +1429,7 @@ fn step_16() -> Unit raise {
       })(x146),
     )
   })
-  let t133 = @simp.rewrite_rule(@list.List([injp()]))
+  let t133 = @simp.rewrite_rule(@list.List([thm_store.get("INJP")]))
   let t135 = @tactics.pop_assum(fn(
     x134 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -1583,8 +1499,8 @@ fn step_16() -> Unit raise {
     })(t133(x134))
   })
   let t129 = @tactics.x_gen_tac(@term_syntax.parse_term("(n : Num)"))
-  let t128 = @simp.rewrite_tac(@list.List([@theorems.and_forall_thm()]))
-  let t127 = @simp.once_rewrite_tac(@list.List([@class.fun_eq_thm()]))
+  let t128 = @simp.rewrite_tac(@list.List([@theorems.thm("AND_FORALL_THM")]))
+  let t127 = @simp.once_rewrite_tac(@list.List([@class.thm("FUN_EQ_THM")]))
   let t126 = @simp.asm_rewrite_tac(@list.List([]))
   let t153 = @tactics.then_tac(
     @tactics.then_tac(
@@ -1626,12 +1542,6 @@ fn step_16() -> Unit raise {
 }
 
 ///|
-/// `INJP_INJ`
-pub fn injp_inj() -> @kernel.Thm {
-  thm_store.get("INJP_INJ")
-}
-
-///|
 /// ZCONSTR
 fn step_17() -> Unit raise {
   thm_store.set("ZCONSTR",
@@ -1639,12 +1549,6 @@ fn step_17() -> Unit raise {
       @term_syntax.parse_term("(ZCONSTR : (Num, A, (Num, Num, A) -> Bool, Num, A) -> Bool)((c : Num), (i : A), (r : (Num, Num, A) -> Bool)) == INJP(INJN(SUC(c)), INJP(INJA(i), INJF(r)))"),
     ),
   )
-}
-
-///|
-/// `ZCONSTR`
-pub fn zconstr() -> @kernel.Thm {
-  thm_store.get("ZCONSTR")
 }
 
 ///|
@@ -1658,16 +1562,10 @@ fn step_18() -> Unit raise {
 }
 
 ///|
-/// `ZBOT`
-pub fn zbot() -> @kernel.Thm {
-  thm_store.get("ZBOT")
-}
-
-///|
 /// ZCONSTR_ZBOT
 fn step_19() -> Unit raise {
   let t154 = @simp.rewrite_tac(
-    @list.List([zconstr(), zbot(), injp_inj(), injn_inj(), @nums.not_suc()]),
+    @list.List([thm_store.get("ZCONSTR"), thm_store.get("ZBOT"), thm_store.get("INJP_INJ"), thm_store.get("INJN_INJ"), @nums.thm("NOT_SUC")]),
   )
   thm_store.set("ZCONSTR_ZBOT",
     @tactics.prove(
@@ -1675,30 +1573,6 @@ fn step_19() -> Unit raise {
       t154,
     ),
   )
-}
-
-///|
-/// `ZCONSTR_ZBOT`
-pub fn zconstr_zbot() -> @kernel.Thm {
-  thm_store.get("ZCONSTR_ZBOT")
-}
-
-///|
-/// `ZRECSPACE_RULES`
-pub fn zrecspace_rules() -> @kernel.Thm {
-  thm_store.get("ZRECSPACE_RULES")
-}
-
-///|
-/// `ZRECSPACE_INDUCT`
-pub fn zrecspace_induct() -> @kernel.Thm {
-  thm_store.get("ZRECSPACE_INDUCT")
-}
-
-///|
-/// `ZRECSPACE_CASES`
-pub fn zrecspace_cases() -> @kernel.Thm {
-  thm_store.get("ZRECSPACE_CASES")
 }
 
 ///|
@@ -1720,7 +1594,7 @@ fn step_21() -> Unit raise {
       "recspace",
       "_mk_rec",
       "_dest_rec",
-      @bool.conjunct1(zrecspace_rules()),
+      @bool.conjunct1(thm_store.get("ZRECSPACE_RULES")),
     ),
   )
 }
@@ -1747,12 +1621,6 @@ fn step_22() -> Unit raise {
 }
 
 ///|
-/// `BOTTOM`
-pub fn bottom() -> @kernel.Thm {
-  thm_store.get("BOTTOM")
-}
-
-///|
 /// CONSTR
 fn step_23() -> Unit raise {
   thm_store.set("CONSTR",
@@ -1760,12 +1628,6 @@ fn step_23() -> Unit raise {
       @term_syntax.parse_term("(CONSTR : (Num, A, (Num) -> Recspace[A]) -> Recspace[A])((c : Num), (i : A), (r : (Num) -> Recspace[A])) == _mk_rec(ZCONSTR(c, i, (n : Num) => _dest_rec(r(n))))"),
     ),
   )
-}
-
-///|
-/// `CONSTR`
-pub fn constr() -> @kernel.Thm {
-  thm_store.get("CONSTR")
 }
 
 ///|
@@ -1816,12 +1678,6 @@ fn step_24() -> Unit raise {
       t160,
     ),
   )
-}
-
-///|
-/// `MK_REC_INJ`
-pub fn mk_rec_inj() -> @kernel.Thm {
-  thm_store.get("MK_REC_INJ")
 }
 
 ///|
@@ -1923,20 +1779,14 @@ fn step_25() -> Unit raise {
 }
 
 ///|
-/// `DEST_REC_INJ`
-pub fn dest_rec_inj() -> @kernel.Thm {
-  thm_store.get("DEST_REC_INJ")
-}
-
-///|
 /// CONSTR_BOT
 fn step_26() -> Unit raise {
   let t180 = @simp.rewrite_tac(
     @list.List([recspace_tydef().0, recspace_tydef().1]),
   )
-  let t179 = @tactics.match_mp_tac(@bool.conjunct2(zrecspace_rules()))
-  let t178 = @simp.rewrite_tac(@list.List([zconstr_zbot(), zrecspace_rules()]))
-  let t175 = @drule.match_mp(mk_rec_inj())
+  let t179 = @tactics.match_mp_tac(@bool.conjunct2(thm_store.get("ZRECSPACE_RULES")))
+  let t178 = @simp.rewrite_tac(@list.List([thm_store.get("ZCONSTR_ZBOT"), thm_store.get("ZRECSPACE_RULES")]))
+  let t175 = @drule.match_mp(thm_store.get("MK_REC_INJ"))
   let t177 = @tactics.disch_then(fn(
     x176 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -2005,7 +1855,7 @@ fn step_26() -> Unit raise {
       }
     })(t175(x176))
   })
-  let t171 = @simp.rewrite_tac(@list.List([constr(), bottom()]))
+  let t171 = @simp.rewrite_tac(@list.List([thm_store.get("CONSTR"), thm_store.get("BOTTOM")]))
   let t181 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -2028,20 +1878,14 @@ fn step_26() -> Unit raise {
 }
 
 ///|
-/// `CONSTR_BOT`
-pub fn constr_bot() -> @kernel.Thm {
-  thm_store.get("CONSTR_BOT")
-}
-
-///|
 /// CONSTR_INJ
 fn step_27() -> Unit raise {
-  let t212 = @simp.rewrite_tac(@list.List([@nums.suc_inj(), dest_rec_inj()]))
-  let t211 = @simp.once_rewrite_tac(@list.List([@class.fun_eq_thm()]))
+  let t212 = @simp.rewrite_tac(@list.List([@nums.thm("SUC_INJ"), thm_store.get("DEST_REC_INJ")]))
+  let t211 = @simp.once_rewrite_tac(@list.List([@class.thm("FUN_EQ_THM")]))
   let t210 = @simp.rewrite_tac(
-    @list.List([injp_inj(), injn_inj(), injf_inj(), inja_inj()]),
+    @list.List([thm_store.get("INJP_INJ"), thm_store.get("INJN_INJ"), thm_store.get("INJF_INJ"), thm_store.get("INJA_INJ")]),
   )
-  let t209 = @simp.rewrite_tac(@list.List([zconstr()]))
+  let t209 = @simp.rewrite_tac(@list.List([thm_store.get("ZCONSTR")]))
   let t213 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -2062,13 +1906,13 @@ fn step_27() -> Unit raise {
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.conj_tac,
-        @tactics.match_mp_tac(@bool.conjunct2(zrecspace_rules())),
+        @tactics.match_mp_tac(@bool.conjunct2(thm_store.get("ZRECSPACE_RULES"))),
       ),
       t208,
     ),
     t213,
   ])
-  let t192 = @drule.match_mp(mk_rec_inj())
+  let t192 = @drule.match_mp(thm_store.get("MK_REC_INJ"))
   let t194 = @tactics.disch_then(fn(
     x193 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -2137,7 +1981,7 @@ fn step_27() -> Unit raise {
       }
     })(t192(x193))
   })
-  let t186 = @simp.rewrite_rule(@list.List([constr()]))
+  let t186 = @simp.rewrite_rule(@list.List([thm_store.get("CONSTR")]))
   let t188 = @tactics.pop_assum(fn(
     x187 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -2494,12 +2338,6 @@ fn step_27() -> Unit raise {
 }
 
 ///|
-/// `CONSTR_INJ`
-pub fn constr_inj() -> @kernel.Thm {
-  thm_store.get("CONSTR_INJ")
-}
-
-///|
 /// CONSTR_IND
 fn step_28() -> Unit raise {
   let t252 = @simp.rewrite_tac(
@@ -2594,11 +2432,11 @@ fn step_28() -> Unit raise {
     ),
     t252,
   )
-  let t239 = @simp.asm_simp_tac(@list.List([@class.eta_ax()]))
+  let t239 = @simp.asm_simp_tac(@list.List([@class.thm("ETA_AX")]))
   let t238 = @tactics.rule_assum_tac(
     @simp.rewrite_rule(@list.List([recspace_tydef().1])),
   )
-  let t237 = @simp.rewrite_tac(@list.List([constr()]))
+  let t237 = @simp.rewrite_tac(@list.List([thm_store.get("CONSTR")]))
   let t240 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -2659,13 +2497,13 @@ fn step_28() -> Unit raise {
   let t233 = @simp.asm_rewrite_tac(@list.List([]))
   let t241 = @list.List([
     @tactics.then_tac(
-      @tactics.match_mp_tac(@bool.conjunct2(zrecspace_rules())),
+      @tactics.match_mp_tac(@bool.conjunct2(thm_store.get("ZRECSPACE_RULES"))),
       t233,
     ),
     t240,
   ])
   let t232 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t231 = @simp.rewrite_tac(@list.List([@theorems.forall_and_thm()]))
+  let t231 = @simp.rewrite_tac(@list.List([@theorems.thm("FORALL_AND_THM")]))
   let t254 = @list.List([
     @tactics.thenl(
       @tactics.then_tac(
@@ -2677,12 +2515,12 @@ fn step_28() -> Unit raise {
     t253,
   ])
   let t217 = @simp.asm_rewrite_tac(
-    @list.List([zrecspace_rules(), @equal.gsym(bottom())]),
+    @list.List([thm_store.get("ZRECSPACE_RULES"), @equal.gsym(thm_store.get("BOTTOM"))]),
   )
   let t216 = @tactics.mp_tac(
     @bool.spec(
       @term_syntax.parse_term("(z : (Num, A) -> Bool) => ZRECSPACE(z) && (P : (Recspace[A]) -> Bool)(_mk_rec(z))"),
-      zrecspace_induct(),
+      thm_store.get("ZRECSPACE_INDUCT"),
     ),
   )
   let t255 = @tactics.thenl(
@@ -2963,15 +2801,9 @@ fn step_28() -> Unit raise {
 }
 
 ///|
-/// `CONSTR_IND`
-pub fn constr_ind() -> @kernel.Thm {
-  thm_store.get("CONSTR_IND")
-}
-
-///|
 /// CONSTR_REC
 fn step_29() -> Unit raise {
-  let t349 = @simp.rewrite_tac(@list.List([@theorems.beta_thm()]))
+  let t349 = @simp.rewrite_tac(@list.List([@theorems.thm("BETA_THM")]))
   let t348 = @tactics.first_assum(fn(
     x345 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -3085,7 +2917,7 @@ fn step_29() -> Unit raise {
             @tactics.then_tac(
               @tactics.then_tac(
                 @tactics.then_tac(
-                  @simp.rewrite_tac(@list.List([@class.unique_skolem_alt()])),
+                  @simp.rewrite_tac(@list.List([@class.thm("UNIQUE_SKOLEM_ALT")])),
                   t340,
                 ),
                 t341,
@@ -3106,12 +2938,12 @@ fn step_29() -> Unit raise {
   let t330 = @tactics.exists_tac(@term_syntax.parse_term("(w : Num)"))
   let t329 = @tactics.first_assum(@tactics.match_mp_tac)
   let t328 = @tactics.x_gen_tac(@term_syntax.parse_term("(w : Num)"))
-  let t327 = @simp.once_rewrite_tac(@list.List([@class.fun_eq_thm()]))
+  let t327 = @simp.once_rewrite_tac(@list.List([@class.thm("FUN_EQ_THM")]))
   let t326 = @tactics.repeat_tac(@tactics.ap_term_tac)
   let t325 = @simp.asm_rewrite_tac(@list.List([]))
   let t324 = @tactics.repeat_tac(@tactics.strip_tac)
   let t323 = @simp.rewrite_tac(
-    @list.List([@theorems.unwind_thm1(), @theorems.right_exists_and_thm()]),
+    @list.List([@theorems.thm("UNWIND_THM1"), @theorems.thm("RIGHT_EXISTS_AND_THM")]),
   )
   let t332 = @tactics.then_tac(
     @tactics.then_tac(
@@ -3124,9 +2956,9 @@ fn step_29() -> Unit raise {
                   @tactics.then_tac(
                     @simp.rewrite_tac(
                       @list.List([
-                        constr_bot(),
-                        constr_inj(),
-                        @equal.gsym(@theorems.conj_assoc()),
+                        thm_store.get("CONSTR_BOT"),
+                        thm_store.get("CONSTR_INJ"),
+                        @equal.gsym(@theorems.thm("CONJ_ASSOC")),
                       ]),
                     ),
                     t323,
@@ -3150,10 +2982,10 @@ fn step_29() -> Unit raise {
   let t322 = @simp.asm_rewrite_tac(@list.List([]))
   let t321 = @tactics.exists_tac(@term_syntax.parse_term("(y : (Num) -> B)"))
   let t320 = @simp.rewrite_tac(
-    @list.List([@theorems.unwind_thm1(), @theorems.right_exists_and_thm()]),
+    @list.List([@theorems.thm("UNWIND_THM1"), @theorems.thm("RIGHT_EXISTS_AND_THM")]),
   )
   let t319 = @simp.rewrite_tac(
-    @list.List([constr_bot(), constr_inj(), @equal.gsym(@theorems.conj_assoc())]),
+    @list.List([thm_store.get("CONSTR_BOT"), thm_store.get("CONSTR_INJ"), @equal.gsym(@theorems.thm("CONJ_ASSOC"))]),
   )
   let t333 = @list.List([
     @tactics.then_tac(
@@ -3197,7 +3029,7 @@ fn step_29() -> Unit raise {
     let th = x316
     @tactics.changed_tac(@simp.once_rewrite_tac(@list.List([@equal.gsym(th)])))
   })
-  let t315 = @simp.rewrite_tac(@list.List([@theorems.exists_unique_thm()]))
+  let t315 = @simp.rewrite_tac(@list.List([@theorems.thm("EXISTS_UNIQUE_THM")]))
   let t314 = @tactics.disch_then(
     @tactics.x_choose_then(@term_syntax.parse_term("(y : (Num) -> B)"))(fn(
       x311 : @kernel.Thm,
@@ -3246,7 +3078,7 @@ fn step_29() -> Unit raise {
       }
     }),
   )
-  let t308 = @simp.rewrite_rule(@list.List([@class.skolem_thm()]))
+  let t308 = @simp.rewrite_rule(@list.List([@class.thm("SKOLEM_THM")]))
   let t310 = @tactics.disch_then(fn(
     x309 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -3412,7 +3244,7 @@ fn step_29() -> Unit raise {
     ),
   )
   let t296 = @simp.rewrite_rule(
-    @list.List([@theorems.exists_unique_thm(), @theorems.forall_and_thm()]),
+    @list.List([@theorems.thm("EXISTS_UNIQUE_THM"), @theorems.thm("FORALL_AND_THM")]),
   )
   let t334 = @tactics.thenl(
     @tactics.then_tac(
@@ -3508,7 +3340,7 @@ fn step_29() -> Unit raise {
     t333,
   )
   let t292 = @simp.rewrite_tac(
-    @list.List([@equal.gsym(constr_bot()), @theorems.exists_unique_refl()]),
+    @list.List([@equal.gsym(thm_store.get("CONSTR_BOT")), @theorems.thm("EXISTS_UNIQUE_REFL")]),
   )
   let t335 = @list.List([
     @tactics.then_tac(
@@ -3550,7 +3382,7 @@ fn step_29() -> Unit raise {
   ])
   let t286 = @tactics.repeat_tac(@tactics.gen_tac)
   let t285 = @tactics.disch_then(@tactics.match_mp_tac)
-  let t280 = @drule.part_match(@kernel.rand, constr_ind())
+  let t280 = @drule.part_match(@kernel.rand, thm_store.get("CONSTR_IND"))
   let t351 = @list.List([
     @tactics.thenl(
       @tactics.then_tac(
@@ -3974,33 +3806,21 @@ fn step_29() -> Unit raise {
 }
 
 ///|
-/// `CONSTR_REC`
-pub fn constr_rec() -> @kernel.Thm {
-  thm_store.get("CONSTR_REC")
-}
-
-///|
 /// FCONS
 fn step_30() -> Unit raise {
   let t353 = @term_syntax.parse_term("(∀ a : A, ∀ f : (Num) -> A, (FCONS : (A, (Num) -> A, Num) -> A)(a, f, 0) == a) && (∀ a : A, ∀ f : (Num) -> A, ∀ n : Num, FCONS(a, f, SUC(n)) == f(n))")
-  thm_store.set("FCONS", @recursion.new_recursive_definition(@nums.num_recursion())(t353))
-}
-
-///|
-/// `FCONS`
-pub fn fcons() -> @kernel.Thm {
-  thm_store.get("FCONS")
+  thm_store.set("FCONS", @recursion.new_recursive_definition(@nums.thm("num_RECURSION"))(t353))
 }
 
 ///|
 /// FCONS_UNDO
 fn step_31() -> Unit raise {
-  let t354 = @simp.rewrite_tac(@list.List([fcons(), @trivia.o_thm()]))
+  let t354 = @simp.rewrite_tac(@list.List([thm_store.get("FCONS"), @trivia.thm("o_THM")]))
   let t355 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.gen_tac,
-        @simp.rewrite_tac(@list.List([@class.fun_eq_thm()])),
+        @simp.rewrite_tac(@list.List([@class.thm("FUN_EQ_THM")])),
       ),
       @nums.induct_tac,
     ),
@@ -4015,21 +3835,9 @@ fn step_31() -> Unit raise {
 }
 
 ///|
-/// `FCONS_UNDO`
-pub fn fcons_undo() -> @kernel.Thm {
-  thm_store.get("FCONS_UNDO")
-}
-
-///|
 /// FNIL
 fn step_32() -> Unit raise {
   thm_store.set("FNIL", @pair.new_definition(@term_syntax.parse_term("(FNIL : (Num) -> A)((n : Num)) == select((x : A) => true)")))
-}
-
-///|
-/// `FNIL`
-pub fn fnil() -> @kernel.Thm {
-  thm_store.get("FNIL")
 }
 
 ///|
@@ -5042,7 +4850,7 @@ fn step_33() -> Unit raise {
                 let ths2 = @lib.map(
                   fn(x616 : @kernel.Term) -> @kernel.Thm raise {
                     let t_4 = x616
-                    @kernel.eq_mp(@equal.sym(sconv(t_4)), @bool.truth())
+                    @kernel.eq_mp(@equal.sym(sconv(t_4)), @bool.thm("TRUTH"))
                   },
                   tms1,
                 )
@@ -5185,9 +4993,9 @@ fn step_33() -> Unit raise {
       let pair_th = @bool.ispecl(
         @list.List([t1, t2]),
         if @basics.free_in(v_3, t1) {
-          @pair.fst()
+          @pair.thm("FST")
         } else {
-          @pair.snd()
+          @pair.thm("SND")
         },
       )
       let tup_p = @kernel.rand(@kernel.concl(pair_th))
@@ -5364,7 +5172,7 @@ fn step_33() -> Unit raise {
         ) -> ((@kernel.Term) -> @kernel.Thm raise) {
           x682
         },
-        @list.List([fcons()]),
+        @list.List([thm_store.get("FCONS")]),
       ),
     ),
   )
@@ -5406,7 +5214,7 @@ fn step_33() -> Unit raise {
             isocons,
             fnil_1,
           )
-          let eth = @bool.ispec(bigfun, constr_rec())
+          let eth = @bool.ispec(bigfun, thm_store.get("CONSTR_REC"))
           let fn__1 = @kernel.rator(
             @kernel.rand(@lib.hd(@basics.conjuncts(@kernel.concl(rath)))),
           )
@@ -5431,7 +5239,7 @@ fn step_33() -> Unit raise {
             },
             tybijpairs_4,
           ).concat(
-            @list.List([@pair.fst(), @pair.snd(), fcons(), @theorems.beta_thm()]),
+            @list.List([@pair.thm("FST"), @pair.thm("SND"), thm_store.get("FCONS"), @theorems.thm("BETA_THM")]),
           )
           let simper : (@kernel.Thm) -> @kernel.Thm raise = @simp.pure_rewrite_rule(
             @lib.map(@equal.sym, fnths).concat(t692),
@@ -5983,18 +5791,6 @@ fn[TD] derive_induction_theorem_l(
 }
 
 ///|
-/// `sum_INDUCT`
-pub fn sum_induct() -> @kernel.Thm {
-  thm_store.get("sum_INDUCT")
-}
-
-///|
-/// `sum_RECURSION`
-pub fn sum_recursion() -> @kernel.Thm {
-  thm_store.get("sum_RECURSION")
-}
-
-///|
 /// sum_INDUCT, sum_RECURSION
 fn step_35() -> Unit raise {
   let (sum_induct, sum_recursion) = define_type_raw_v1(
@@ -6008,26 +5804,14 @@ fn step_35() -> Unit raise {
 /// OUTL
 fn step_36() -> Unit raise {
   let t736 = @term_syntax.parse_term("(OUTL : (Sum[A, B]) -> A)(INL((x : A))) == x")
-  thm_store.set("OUTL", @recursion.new_recursive_definition(sum_recursion())(t736))
-}
-
-///|
-/// `OUTL`
-pub fn outl() -> @kernel.Thm {
-  thm_store.get("OUTL")
+  thm_store.set("OUTL", @recursion.new_recursive_definition(thm_store.get("sum_RECURSION"))(t736))
 }
 
 ///|
 /// OUTR
 fn step_37() -> Unit raise {
   let t737 = @term_syntax.parse_term("(OUTR : (Sum[A, B]) -> B)(INR((y : B))) == y")
-  thm_store.set("OUTR", @recursion.new_recursive_definition(sum_recursion())(t737))
-}
-
-///|
-/// `OUTR`
-pub fn outr() -> @kernel.Thm {
-  thm_store.get("OUTR")
+  thm_store.set("OUTR", @recursion.new_recursive_definition(thm_store.get("sum_RECURSION"))(t737))
 }
 
 ///|
@@ -6040,7 +5824,7 @@ fn step_38() -> Unit raise {
       let s739 = @equal.top_depth_conv(x738)
       fn(x740 : @kernel.Term) -> @kernel.Thm raise { s739(x740) }
     },
-    @list.List([outl(), outr()]),
+    @list.List([thm_store.get("OUTL"), thm_store.get("OUTR")]),
   )
   fn mk_sum(x741 : @list.List[@kernel.HolType]) -> @kernel.HolType raise {
     let tys = x741
@@ -6431,18 +6215,6 @@ pub fn define_type_raw_v2(
 }
 
 ///|
-/// `option_INDUCT`
-pub fn option_induct() -> @kernel.Thm {
-  thm_store.get("option_INDUCT")
-}
-
-///|
-/// `option_RECURSION`
-pub fn option_recursion() -> @kernel.Thm {
-  thm_store.get("option_RECURSION")
-}
-
-///|
 /// option_INDUCT, option_RECURSION
 fn step_39() -> Unit raise {
   let (option_induct, option_recursion) = define_type_raw_v2(
@@ -6450,18 +6222,6 @@ fn step_39() -> Unit raise {
   )
   thm_store.set("option_INDUCT", option_induct)
   thm_store.set("option_RECURSION", option_recursion)
-}
-
-///|
-/// `list_INDUCT`
-pub fn list_induct() -> @kernel.Thm {
-  thm_store.get("list_INDUCT")
-}
-
-///|
-/// `list_RECURSION`
-pub fn list_recursion() -> @kernel.Thm {
-  thm_store.get("list_RECURSION")
 }
 
 ///|
@@ -6478,7 +6238,7 @@ fn step_40() -> Unit raise {
 /// FORALL_OPTION_THM
 fn step_41() -> Unit raise {
   let t796 = @simp.simp_tac(@list.List([]))
-  let t795 = @simp.rewrite_tac(@list.List([option_induct()]))
+  let t795 = @simp.rewrite_tac(@list.List([thm_store.get("option_INDUCT")]))
   let t797 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(@tactics.gen_tac, @tactics.eq_tac),
@@ -6495,16 +6255,10 @@ fn step_41() -> Unit raise {
 }
 
 ///|
-/// `FORALL_OPTION_THM`
-pub fn forall_option_thm() -> @kernel.Thm {
-  thm_store.get("FORALL_OPTION_THM")
-}
-
-///|
 /// EXISTS_OPTION_THM
 fn step_42() -> Unit raise {
   let t799 = @meson.meson_tac(@list.List([]))
-  let t798 = @simp.rewrite_tac(@list.List([forall_option_thm()]))
+  let t798 = @simp.rewrite_tac(@list.List([thm_store.get("FORALL_OPTION_THM")]))
   let t800 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -6531,12 +6285,6 @@ fn step_42() -> Unit raise {
 }
 
 ///|
-/// `EXISTS_OPTION_THM`
-pub fn exists_option_thm() -> @kernel.Thm {
-  thm_store.get("EXISTS_OPTION_THM")
-}
-
-///|
 /// prove_constructors_injective
 fn step_43() -> Unit raise {
   let depair : (@kernel.Thm) -> @kernel.Thm raise = @simp.gen_rewrite_rule(
@@ -6546,7 +6294,7 @@ fn step_43() -> Unit raise {
       let s802 = @equal.top_sweep_conv(x801)
       fn(x803 : @kernel.Term) -> @kernel.Thm raise { s802(x803) }
     },
-    @list.List([@pair.pair_eq()]),
+    @list.List([@pair.thm("PAIR_EQ")]),
   )
   let prove_distinctness : (@kernel.Thm) -> ((@kernel.Term) -> @kernel.Thm raise) raise = fn(
     x804 : @kernel.Thm,
@@ -7121,9 +6869,9 @@ pub fn prove_cases_thm(x : @kernel.Thm) -> @kernel.Thm raise {
 /// ind_types.ml:1010
 fn step_46() -> Unit {
   @class.inductive_type_store().val = @list.List([
-    ("list", (2L, list_induct(), list_recursion())),
-    ("option", (2L, option_induct(), option_recursion())),
-    ("sum", (2L, sum_induct(), sum_recursion())),
+    ("list", (2L, thm_store.get("list_INDUCT"), thm_store.get("list_RECURSION"))),
+    ("option", (2L, thm_store.get("option_INDUCT"), thm_store.get("option_RECURSION"))),
+    ("sum", (2L, thm_store.get("sum_INDUCT"), thm_store.get("sum_RECURSION"))),
   ]).concat(@class.inductive_type_store().val)
   ()
 }
@@ -7270,7 +7018,7 @@ pub fn injectivity(x930 : String) -> @kernel.Thm raise {
 pub fn cases(x931 : String) -> @kernel.Thm raise {
   let ty = x931
   if ty == "num" {
-    @nums.num_cases()
+    @nums.thm("num_CASES")
   } else {
     let (_, ith, _) = @lib.assoc(ty, @class.inductive_type_store().val)
     prove_cases_thm(ith)
@@ -7287,12 +7035,6 @@ fn step_51() -> Unit raise {
 }
 
 ///|
-/// `option_DISTINCT`
-pub fn option_distinct() -> @kernel.Thm {
-  thm_store.get("option_DISTINCT")
-}
-
-///|
 /// option_INJ
 fn step_52() -> Unit raise {
   let t933 = @simp.rewrite_tac(@list.List([injectivity("option")]))
@@ -7302,12 +7044,6 @@ fn step_52() -> Unit raise {
       t933,
     ),
   )
-}
-
-///|
-/// `option_INJ`
-pub fn option_inj() -> @kernel.Thm {
-  thm_store.get("option_INJ")
 }
 
 ///|
@@ -7321,24 +7057,12 @@ fn step_53() -> Unit raise {
 }
 
 ///|
-/// `ISO`
-pub fn iso() -> @kernel.Thm {
-  thm_store.get("ISO")
-}
-
-///|
 /// ISO_REFL
 fn step_54() -> Unit raise {
-  let t934 = @simp.rewrite_tac(@list.List([iso()]))
+  let t934 = @simp.rewrite_tac(@list.List([thm_store.get("ISO")]))
   thm_store.set("ISO_REFL",
     @tactics.prove(@term_syntax.parse_term("ISO((x : A) => x, (x : A) => x)"), t934),
   )
-}
-
-///|
-/// `ISO_REFL`
-pub fn iso_refl() -> @kernel.Thm {
-  thm_store.get("ISO_REFL")
 }
 
 ///|
@@ -7346,7 +7070,7 @@ pub fn iso_refl() -> @kernel.Thm {
 fn step_55() -> Unit raise {
   let t935 = @meson.meson_tac(@list.List([]))
   let t936 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([iso(), @class.fun_eq_thm()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("ISO"), @class.thm("FUN_EQ_THM")])),
     t935,
   )
   thm_store.set("ISO_FUN",
@@ -7358,17 +7082,11 @@ fn step_55() -> Unit raise {
 }
 
 ///|
-/// `ISO_FUN`
-pub fn iso_fun() -> @kernel.Thm {
-  thm_store.get("ISO_FUN")
-}
-
-///|
 /// ISO_USAGE
 fn step_56() -> Unit raise {
   let t937 = @meson.meson_tac(@list.List([]))
   let t938 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([iso(), @class.fun_eq_thm()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("ISO"), @class.thm("FUN_EQ_THM")])),
     t937,
   )
   thm_store.set("ISO_USAGE",
@@ -7377,12 +7095,6 @@ fn step_56() -> Unit raise {
       t938,
     ),
   )
-}
-
-///|
-/// `ISO_USAGE`
-pub fn iso_usage() -> @kernel.Thm {
-  thm_store.get("ISO_USAGE")
 }
 
 ///|
@@ -7420,7 +7132,7 @@ fn step_57() -> Unit raise {
     }
   }
   let iso_expand_conv : (@kernel.Term) -> @kernel.Thm raise = @simp.pure_once_rewrite_conv(
-    @list.List([iso()]),
+    @list.List([thm_store.get("ISO")]),
   )
   fn lift_type_bijections(
     x942 : @list.List[@kernel.Thm],
@@ -7472,7 +7184,7 @@ fn step_57() -> Unit raise {
             },
             itys,
           ) {
-          @kernel.inst_type(@list.List([(cty, @kernel.aty)]), iso_refl())
+          @kernel.inst_type(@list.List([(cty, @kernel.aty)]), thm_store.get("ISO_REFL"))
         } else {
           let (tycon, isotys) = @kernel.dest_type(cty)
           if tycon == "fun" {
@@ -7483,7 +7195,7 @@ fn step_57() -> Unit raise {
                 isotys,
               ),
             )
-            @drule.match_mp(iso_fun())(t956)
+            @drule.match_mp(thm_store.get("ISO_FUN"))(t956)
           } else {
             raise Failure(
               "lift_type_bijections: Unexpected type operator \"" +
@@ -7540,7 +7252,7 @@ fn step_57() -> Unit raise {
       s970(x971)
     }
   })
-  let t968 = @tactics.match_mp_tac(@class.select_ax())
+  let t968 = @tactics.match_mp_tac(@class.thm("SELECT_AX"))
   let t967 = @tactics.disch_then(fn(
     x964 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -7609,7 +7321,7 @@ fn step_57() -> Unit raise {
                 })(x963),
               )
             },
-            @list.List([@equal.gsym(@class.eta_ax())]),
+            @list.List([@equal.gsym(@class.thm("ETA_AX"))]),
           ),
           @tactics.disch_tac,
         ),
@@ -7713,7 +7425,7 @@ fn step_57() -> Unit raise {
           let (ith1, rth1) = x988
           let sth0 = @bool.spec_all(rth0)
           let sth1 = @bool.spec_all(rth1)
-          let t_tm = @kernel.concl(@bool.truth())
+          let t_tm = @kernel.concl(@bool.thm("TRUTH"))
           let (pevs0, pbod0) = @basics.strip_exists(@kernel.concl(sth0))
           let (pevs1, pbod1) = @basics.strip_exists(@kernel.concl(sth1))
           let t989 = @basics.conjuncts(pbod0)
@@ -8172,7 +7884,7 @@ fn step_57() -> Unit raise {
           let t1060 = @bool.conjuncts_rule(jth1)
           let cths4 = @lib.map2(@bool.conj, @bool.conjuncts_rule(jth0), t1060)
           let cths5 = @lib.map(
-            @simp.pure_once_rewrite_rule(@list.List([@equal.gsym(iso())])),
+            @simp.pure_once_rewrite_rule(@list.List([@equal.gsym(thm_store.get("ISO"))])),
             cths4,
           )
           let cth6 = @lib.end_itlist(@bool.conj, cths5)
@@ -8208,7 +7920,7 @@ fn step_57() -> Unit raise {
     )
   }
   let t1074 = @simp.pure_rewrite_rule(
-    @list.List([@theorems.beta_thm(), @class.fun_eq_thm()]),
+    @list.List([@theorems.thm("BETA_THM"), @class.thm("FUN_EQ_THM")]),
   )
   let simple_beta_rule : (@kernel.Thm) -> @kernel.Thm raise = fn(
     x1075 : @kernel.Thm,
@@ -8216,9 +7928,9 @@ fn step_57() -> Unit raise {
     @equal.gsym(t1074(x1075))
   }
   let iso_usage_rule : (@kernel.Thm) -> @kernel.Thm raise = @drule.match_mp(
-    iso_usage(),
+    thm_store.get("ISO_USAGE"),
   )
-  let t1076 = @simp.rewr_conv(iso())
+  let t1076 = @simp.rewr_conv(thm_store.get("ISO"))
   let simple_iso_expand_rule : (@kernel.Thm) -> @kernel.Thm raise = (
     x1077 : @kernel.Thm,
   ) => @equal.conv_rule(t1076, x1077)
@@ -8226,7 +7938,7 @@ fn step_57() -> Unit raise {
     (x1078 : @kernel.Thm, x1079 : @list.List[@kernel.Thm]) => {
       @simp.mk_rewrites(false, x1078, x1079)
     },
-    @list.List([@class.fun_eq_thm()]),
+    @list.List([@class.thm("FUN_EQ_THM")]),
     @list.List([]),
   )
   let net = @lib.itlist(
@@ -9106,9 +8818,9 @@ fn[TD, TE] modify_clause_l(
 fn step_58() -> Unit {
   the_inductive_types_c.set(Ref::{
     val: @list.List([
-      ("list = NIL | CONS A list", (list_induct(), list_recursion())),
-      ("option = NONE | SOME A", (option_induct(), option_recursion())),
-      ("sum = INL A | INR B", (sum_induct(), sum_recursion())),
+      ("list = NIL | CONS A list", (thm_store.get("list_INDUCT"), thm_store.get("list_RECURSION"))),
+      ("option = NONE | SOME A", (thm_store.get("option_INDUCT"), thm_store.get("option_RECURSION"))),
+      ("sum = INL A | INR B", (thm_store.get("sum_INDUCT"), thm_store.get("sum_RECURSION"))),
     ]),
   })
 }
@@ -9253,7 +8965,7 @@ pub fn match_conv(x : @kernel.Term) -> @kernel.Thm raise {
 /// UNWIND_CONV, MATCH_CONV
 fn step_59() -> Unit raise {
   let t1234 = @meson.meson_tac(@list.List([]))
-  let t1233 = @simp.asm_rewrite_tac(@list.List([@class.cond_id()]))
+  let t1233 = @simp.asm_rewrite_tac(@list.List([@class.thm("COND_ID")]))
   let t1235 = @tactics.then_tac(
     @tactics.then_tac(
       @class.bool_cases_tac(@term_syntax.parse_term("(p : Bool)")),
@@ -9268,7 +8980,7 @@ fn step_59() -> Unit raise {
   let t1236 = @meson.meson_tac(@list.List([]))
   let t1237 = @tactics.then_tac(
     @simp.rewrite_tac(
-      @list.List([@pair._match(), @pair._seqpattern(), @pair._function()]),
+      @list.List([@pair.thm("_MATCH"), @pair.thm("_SEQPATTERN"), @pair.thm("_FUNCTION")]),
     ),
     t1236,
   )
@@ -9280,9 +8992,9 @@ fn step_59() -> Unit raise {
   let t1239 = @tactics.then_tac(
     @simp.rewrite_tac(
       @list.List([
-        @pair._unguarded_pattern(),
-        @pair._guarded_pattern(),
-        @pair.geq_def(),
+        @pair.thm("_UNGUARDED_PATTERN"),
+        @pair.thm("_GUARDED_PATTERN"),
+        @pair.thm("GEQ_DEF"),
       ]),
     ),
     t1238,
@@ -9291,7 +9003,7 @@ fn step_59() -> Unit raise {
     @term_syntax.parse_term("(∃ y : _, _UNGUARDED_PATTERN(GEQ((s : _), (t : _)), GEQ((u : _), y))) == (s == t) && (∃ y : _, _GUARDED_PATTERN(GEQ(s, t), (p : Bool), GEQ(u, y))) == (s == t && p)"),
     t1239,
   )
-  let t1240 = @simp.rewrite_tac(@list.List([@pair._match(), @pair._function()]))
+  let t1240 = @simp.rewrite_tac(@list.List([@pair.thm("_MATCH"), @pair.thm("_FUNCTION")]))
   let pth_3 = @tactics.prove(
     @term_syntax.parse_term("_MATCH((x : _), (y : _) => (z : _) => (P : (_, _) -> Bool)(y, z)) == (if existsunique((z : _) => P(x, z)) { select((z : _) => P(x, z)) } else { select((x : _) => false) }) && _FUNCTION((y : _) => (z : _) => P(y, z), x) == (if existsunique((z : _) => P(x, z)) { select((z : _) => P(x, z)) } else { select((x : _) => false) })"),
     t1240,
@@ -9300,9 +9012,9 @@ fn step_59() -> Unit raise {
   let t1242 = @tactics.then_tac(
     @simp.rewrite_tac(
       @list.List([
-        @pair._unguarded_pattern(),
-        @pair._guarded_pattern(),
-        @pair.geq_def(),
+        @pair.thm("_UNGUARDED_PATTERN"),
+        @pair.thm("_GUARDED_PATTERN"),
+        @pair.thm("GEQ_DEF"),
       ]),
     ),
     t1241,
@@ -9331,7 +9043,7 @@ fn step_59() -> Unit raise {
     }
   }
   let econv : (@kernel.Term) -> @kernel.Thm raise = @simp.rewr_conv(
-    @theorems.swap_exists_thm(),
+    @theorems.thm("SWAP_EXISTS_THM"),
   )
   fn conv_1(
     x1247 : (@kernel.Term) -> @kernel.Thm raise,
@@ -9354,7 +9066,7 @@ fn step_59() -> Unit raise {
   ) -> ((@kernel.Term) -> @kernel.Thm raise) {
     fn(x1251 : @kernel.Term) -> @kernel.Thm raise { conv_1(x1250, x1251) }
   }
-  let t1255 = @canon.assoc_conv(@theorems.conj_assoc())
+  let t1255 = @canon.assoc_conv(@theorems.thm("CONJ_ASSOC"))
   let conv2 : (@kernel.Term) -> @kernel.Thm raise = @equal.thenc(
     @simp.gen_rewrite_conv(
       fn(
@@ -9363,7 +9075,7 @@ fn step_59() -> Unit raise {
         let s1253 = @equal.depth_conv(x1252)
         fn(x1254 : @kernel.Term) -> @kernel.Thm raise { s1253(x1254) }
       },
-      @list.List([@theorems.and_clauses(), @theorems.or_clauses()]),
+      @list.List([@theorems.thm("AND_CLAUSES"), @theorems.thm("OR_CLAUSES")]),
     ),
     t1255,
   )
@@ -9382,7 +9094,7 @@ fn step_59() -> Unit raise {
     @equal.thenc(conv1, conv2)(tm_2)
   }
   let t1258 = @bool.eqt_intro(
-    @equal.gsym(@bool.spec_all(@theorems.exists_refl())),
+    @equal.gsym(@bool.spec_all(@theorems.thm("EXISTS_REFL"))),
   )
   let baseconv : (@kernel.Term) -> @kernel.Thm raise = @simp.gen_rewrite_conv(
     fn(
@@ -9391,9 +9103,9 @@ fn step_59() -> Unit raise {
       x1257
     },
     @list.List([
-      @theorems.unwind_thm1(),
-      @theorems.unwind_thm2(),
-      @bool.eqt_intro(@bool.spec_all(@theorems.exists_refl())),
+      @theorems.thm("UNWIND_THM1"),
+      @theorems.thm("UNWIND_THM2"),
+      @bool.eqt_intro(@bool.spec_all(@theorems.thm("EXISTS_REFL"))),
       t1258,
     ]),
   )
@@ -9455,7 +9167,7 @@ fn step_59() -> Unit raise {
       let s1276 = @equal.depth_conv(x1275)
       fn(x1277 : @kernel.Term) -> @kernel.Thm raise { s1276(x1277) }
     },
-    @list.List([@theorems.exists_simp()]),
+    @list.List([@theorems.thm("EXISTS_SIMP")]),
   )
   let t1274 = @simp.gen_rewrite_conv(
     fn(
@@ -9465,8 +9177,8 @@ fn step_59() -> Unit raise {
       fn(x1273 : @kernel.Term) -> @kernel.Thm raise { s1272(x1273) }
     },
     @list.List([
-      @bool.eqt_intro(@bool.spec_all(@theorems.eq_refl())),
-      @theorems.and_clauses(),
+      @bool.eqt_intro(@bool.spec_all(@theorems.thm("EQ_REFL"))),
+      @theorems.thm("AND_CLAUSES"),
     ]),
   )
   let t1270 = push_exists_conv(
@@ -9537,7 +9249,7 @@ fn step_59() -> Unit raise {
         let s1291 = @equal.depth_conv(x1290)
         fn(x1292 : @kernel.Term) -> @kernel.Thm raise { s1291(x1292) }
       },
-      @list.List([@theorems.exists_simp()]),
+      @list.List([@theorems.thm("EXISTS_SIMP")]),
     )
     let t1289 = @simp.gen_rewrite_conv(
       fn(
@@ -9547,8 +9259,8 @@ fn step_59() -> Unit raise {
         fn(x1288 : @kernel.Term) -> @kernel.Thm raise { s1287(x1288) }
       },
       @list.List([
-        @bool.eqt_intro(@bool.spec_all(@theorems.eq_refl())),
-        @theorems.and_clauses(),
+        @bool.eqt_intro(@bool.spec_all(@theorems.thm("EQ_REFL"))),
+        @theorems.thm("AND_CLAUSES"),
       ]),
     )
     let t1283 = @equal.rand_conv(break_cons_conv)
@@ -9601,7 +9313,7 @@ fn step_59() -> Unit raise {
       ) -> ((@kernel.Term) -> @kernel.Thm raise) {
         x1296
       },
-      @list.List([@class.cond_clauses()]),
+      @list.List([@class.thm("COND_CLAUSES")]),
     ),
   )
   let match_seqpattern_conv_gen : (@kernel.Term) -> @kernel.Thm raise = @equal.thenc(
@@ -9613,7 +9325,7 @@ fn step_59() -> Unit raise {
         let s1298 = @equal.try_conv(x1297)
         fn(x1299 : @kernel.Term) -> @kernel.Thm raise { s1298(x1299) }
       },
-      @list.List([@class.cond_clauses()]),
+      @list.List([@class.thm("COND_CLAUSES")]),
     ),
   )
   let match_onepattern_conv_triv : (@kernel.Term) -> @kernel.Thm raise = @equal.thenc(
@@ -9688,7 +9400,7 @@ fn step_59() -> Unit raise {
 /// FORALL_UNWIND_CONV
 fn step_60() -> Unit raise {
   let econv : (@kernel.Term) -> @kernel.Thm raise = @simp.rewr_conv(
-    @theorems.swap_forall_thm(),
+    @theorems.thm("SWAP_FORALL_THM"),
   )
   fn conv(
     x1309 : (@kernel.Term) -> @kernel.Thm raise,

@@ -23,10 +23,10 @@ test "100/sqrt matches 100/sqrt.ml" {
   log.capture_stdout()
   // BEGIN generated theorem list
   log.attempt("IRRATIONAL_SQRT_NONSQUARE", () => {
-    sthm(@sqrt.irrational_sqrt_nonsquare())
+    sthm(@sqrt.thm("IRRATIONAL_SQRT_NONSQUARE"))
   })
-  log.attempt("IRRATIONAL_SQRT_PRIME", () => sthm(@sqrt.irrational_sqrt_prime()))
-  log.attempt("IRRATIONAL_SQRT_2", () => sthm(@sqrt.irrational_sqrt_2()))
+  log.attempt("IRRATIONAL_SQRT_PRIME", () => sthm(@sqrt.thm("IRRATIONAL_SQRT_PRIME")))
+  log.attempt("IRRATIONAL_SQRT_2", () => sthm(@sqrt.thm("IRRATIONAL_SQRT_2")))
   // END generated theorem list
   let tm = @term_syntax.parse_term
   log.attempt("types", () => {

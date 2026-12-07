@@ -6,63 +6,9 @@ import {
 }
 
 // Values
-pub fn abelian_edwards_group() -> @hol_light_kernel.Thm
-
-pub fn card_bound_edwards_curve() -> @hol_light_kernel.Thm
-
-pub fn edwards_0() -> @hol_light_kernel.Thm
-
-pub fn edwards_add() -> @hol_light_kernel.Thm
-
-pub fn edwards_add_assoc() -> @hol_light_kernel.Thm
-
-pub fn edwards_add_lid() -> @hol_light_kernel.Thm
-
-pub fn edwards_add_lneg() -> @hol_light_kernel.Thm
-
-pub fn edwards_add_sym() -> @hol_light_kernel.Thm
-
-pub fn edwards_curve() -> @hol_light_kernel.Thm
-
-pub fn edwards_curve_0() -> @hol_light_kernel.Thm
-
-pub fn edwards_curve_add() -> @hol_light_kernel.Thm
-
-pub fn edwards_curve_imp_point() -> @hol_light_kernel.Thm
-
-pub fn edwards_curve_neg() -> @hol_light_kernel.Thm
-
-pub fn edwards_group() -> @hol_light_kernel.Thm
-
-pub fn edwards_group_element_order_eq_2() -> @hol_light_kernel.Thm
-
-pub fn edwards_group_element_order_eq_4() -> @hol_light_kernel.Thm
-
-pub fn edwards_group_element_order_eq_4_equiv() -> @hol_light_kernel.Thm
-
-pub fn edwards_group_element_order_eq_8_equiv() -> @hol_light_kernel.Thm
-
-pub fn edwards_group_v1() -> @hol_light_kernel.Thm
-
-pub fn edwards_neg() -> @hol_light_kernel.Thm
-
-pub fn edwards_nonsingular() -> @hol_light_kernel.Thm
-
-pub fn edwards_nonsingular_alt() -> @hol_light_kernel.Thm
-
-pub fn edwards_nonsingular_denominators() -> @hol_light_kernel.Thm
-
-pub fn edwards_nonsingular_denominators_points() -> @hol_light_kernel.Thm
-
-pub fn edwards_point() -> @hol_light_kernel.Thm
-
-pub fn edwards_point_add() -> @hol_light_kernel.Thm
-
-pub fn edwards_point_neg() -> @hol_light_kernel.Thm
-
-pub fn finite_edwards_curve() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
+
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

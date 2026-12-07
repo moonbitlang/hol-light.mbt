@@ -32,548 +32,548 @@ test "Probability/distributions matches Probability/distributions.ml" {
   log.show_theory_trace("Probability/distributions")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("bernoulli_rv", () => sthm(@distributions.bernoulli_rv()))
+  log.attempt("bernoulli_rv", () => sthm(@distributions.thm("bernoulli_rv")))
   log.attempt("BERNOULLI_RV_PROB_ZERO", () => {
-    sthm(@distributions.bernoulli_rv_prob_zero())
+    sthm(@distributions.thm("BERNOULLI_RV_PROB_ZERO"))
   })
   log.attempt("BERNOULLI_RV_EXPECTATION", () => {
-    sthm(@distributions.bernoulli_rv_expectation())
+    sthm(@distributions.thm("BERNOULLI_RV_EXPECTATION"))
   })
   log.attempt("BERNOULLI_RV_VARIANCE", () => {
-    sthm(@distributions.bernoulli_rv_variance())
+    sthm(@distributions.thm("BERNOULLI_RV_VARIANCE"))
   })
   log.attempt("INDICATOR_BERNOULLI", () => {
-    sthm(@distributions.indicator_bernoulli())
+    sthm(@distributions.thm("INDICATOR_BERNOULLI"))
   })
-  log.attempt("binomial_rv", () => sthm(@distributions.binomial_rv()))
+  log.attempt("binomial_rv", () => sthm(@distributions.thm("binomial_rv")))
   log.attempt("BERNOULLI_IS_BINOMIAL_1", () => {
-    sthm(@distributions.bernoulli_is_binomial_1())
+    sthm(@distributions.thm("BERNOULLI_IS_BINOMIAL_1"))
   })
   log.attempt("SUM_BINOMIAL_FIRST_MOMENT", () => {
-    sthm(@distributions.sum_binomial_first_moment())
+    sthm(@distributions.thm("SUM_BINOMIAL_FIRST_MOMENT"))
   })
   log.attempt("SUM_BINOMIAL_SECOND_MOMENT", () => {
-    sthm(@distributions.sum_binomial_second_moment())
+    sthm(@distributions.thm("SUM_BINOMIAL_SECOND_MOMENT"))
   })
   log.attempt("BINOMIAL_RV_EXPECTATION", () => {
-    sthm(@distributions.binomial_rv_expectation())
+    sthm(@distributions.thm("BINOMIAL_RV_EXPECTATION"))
   })
   log.attempt("SUM_BINOMIAL_SECOND_RAW_MOMENT", () => {
-    sthm(@distributions.sum_binomial_second_raw_moment())
+    sthm(@distributions.thm("SUM_BINOMIAL_SECOND_RAW_MOMENT"))
   })
   log.attempt("BINOMIAL_RV_VARIANCE", () => {
-    sthm(@distributions.binomial_rv_variance())
+    sthm(@distributions.thm("BINOMIAL_RV_VARIANCE"))
   })
   log.attempt("REAL_EXP_CONVERGES", () => {
-    sthm(@distributions.real_exp_converges())
+    sthm(@distributions.thm("REAL_EXP_CONVERGES"))
   })
-  log.attempt("poisson_pmf", () => sthm(@distributions.poisson_pmf()))
-  log.attempt("POISSON_PMF_SUMS", () => sthm(@distributions.poisson_pmf_sums()))
-  log.attempt("POISSON_PMF_POS", () => sthm(@distributions.poisson_pmf_pos()))
+  log.attempt("poisson_pmf", () => sthm(@distributions.thm("poisson_pmf")))
+  log.attempt("POISSON_PMF_SUMS", () => sthm(@distributions.thm("POISSON_PMF_SUMS")))
+  log.attempt("POISSON_PMF_POS", () => sthm(@distributions.thm("POISSON_PMF_POS")))
   log.attempt("REALLIM_SHIFT_SUC", () => {
-    sthm(@distributions.reallim_shift_suc())
+    sthm(@distributions.thm("REALLIM_SHIFT_SUC"))
   })
   log.attempt("REALLIM_POW_EXP_NEG'", () => {
-    sthm(@distributions.reallim_pow_exp_neg_p())
+    sthm(@distributions.thm("REALLIM_POW_EXP_NEG'"))
   })
   log.attempt("REALLIM_RATIO_TO_1", () => {
-    sthm(@distributions.reallim_ratio_to_1())
+    sthm(@distributions.thm("REALLIM_RATIO_TO_1"))
   })
   log.attempt("REALLIM_BINOM_OVER_NPOWER", () => {
-    sthm(@distributions.reallim_binom_over_npower())
+    sthm(@distributions.thm("REALLIM_BINOM_OVER_NPOWER"))
   })
-  log.attempt("POISSON_LIMIT", () => sthm(@distributions.poisson_limit()))
-  log.attempt("geometric_pmf", () => sthm(@distributions.geometric_pmf()))
+  log.attempt("POISSON_LIMIT", () => sthm(@distributions.thm("POISSON_LIMIT")))
+  log.attempt("geometric_pmf", () => sthm(@distributions.thm("geometric_pmf")))
   log.attempt("GEOMETRIC_PMF_SUMS", () => {
-    sthm(@distributions.geometric_pmf_sums())
+    sthm(@distributions.thm("GEOMETRIC_PMF_SUMS"))
   })
   log.attempt("GEOMETRIC_PMF_POS", () => {
-    sthm(@distributions.geometric_pmf_pos())
+    sthm(@distributions.thm("GEOMETRIC_PMF_POS"))
   })
   log.attempt("SUM_GP_DERIVATIVE", () => {
-    sthm(@distributions.sum_gp_derivative())
+    sthm(@distributions.thm("SUM_GP_DERIVATIVE"))
   })
-  log.attempt("SUM_KX_POW", () => sthm(@distributions.sum_kx_pow()))
+  log.attempt("SUM_KX_POW", () => sthm(@distributions.thm("SUM_KX_POW")))
   log.attempt("REALLIM_N_TIMES_POWN", () => {
-    sthm(@distributions.reallim_n_times_pown())
+    sthm(@distributions.thm("REALLIM_N_TIMES_POWN"))
   })
-  log.attempt("REAL_SUMS_KX_POW", () => sthm(@distributions.real_sums_kx_pow()))
+  log.attempt("REAL_SUMS_KX_POW", () => sthm(@distributions.thm("REAL_SUMS_KX_POW")))
   log.attempt("GEOMETRIC_MEAN_SERIES", () => {
-    sthm(@distributions.geometric_mean_series())
+    sthm(@distributions.thm("GEOMETRIC_MEAN_SERIES"))
   })
-  log.attempt("REAL_POW_OFFSET2", () => sthm(@distributions.real_pow_offset2()))
+  log.attempt("REAL_POW_OFFSET2", () => sthm(@distributions.thm("REAL_POW_OFFSET2")))
   log.attempt("REALLIM_NSQUARED_TIMES_POWN", () => {
-    sthm(@distributions.reallim_nsquared_times_pown())
+    sthm(@distributions.thm("REALLIM_NSQUARED_TIMES_POWN"))
   })
-  log.attempt("POLY_IDENTITY", () => sthm(@distributions.poly_identity()))
+  log.attempt("POLY_IDENTITY", () => sthm(@distributions.thm("POLY_IDENTITY")))
   log.attempt("SUM_GP_SECOND_DERIVATIVE", () => {
-    sthm(@distributions.sum_gp_second_derivative())
+    sthm(@distributions.thm("SUM_GP_SECOND_DERIVATIVE"))
   })
-  log.attempt("SUM_KK1X_POW", () => sthm(@distributions.sum_kk1x_pow()))
-  log.attempt("POW_PRED", () => sthm(@distributions.pow_pred()))
-  log.attempt("NUMERATOR_LIMIT", () => sthm(@distributions.numerator_limit()))
+  log.attempt("SUM_KK1X_POW", () => sthm(@distributions.thm("SUM_KK1X_POW")))
+  log.attempt("POW_PRED", () => sthm(@distributions.thm("POW_PRED")))
+  log.attempt("NUMERATOR_LIMIT", () => sthm(@distributions.thm("NUMERATOR_LIMIT")))
   log.attempt("REAL_SUMS_KK1X_POW", () => {
-    sthm(@distributions.real_sums_kk1x_pow())
+    sthm(@distributions.thm("REAL_SUMS_KK1X_POW"))
   })
   log.attempt("GEOMETRIC_SECOND_FACTORIAL_MOMENT", () => {
-    sthm(@distributions.geometric_second_factorial_moment())
+    sthm(@distributions.thm("GEOMETRIC_SECOND_FACTORIAL_MOMENT"))
   })
   log.attempt("GEOMETRIC_SECOND_MOMENT", () => {
-    sthm(@distributions.geometric_second_moment())
+    sthm(@distributions.thm("GEOMETRIC_SECOND_MOMENT"))
   })
   log.attempt("GEOMETRIC_VARIANCE_SERIES", () => {
-    sthm(@distributions.geometric_variance_series())
+    sthm(@distributions.thm("GEOMETRIC_VARIANCE_SERIES"))
   })
   log.attempt("REALLIM_POW_TIMES_POWN", () => {
-    sthm(@distributions.reallim_pow_times_pown())
+    sthm(@distributions.thm("REALLIM_POW_TIMES_POWN"))
   })
-  log.attempt("BINOM_LE_POW", () => sthm(@distributions.binom_le_pow()))
-  log.attempt("BINOM_SYMM_ADD", () => sthm(@distributions.binom_symm_add()))
+  log.attempt("BINOM_LE_POW", () => sthm(@distributions.thm("BINOM_LE_POW")))
+  log.attempt("BINOM_SYMM_ADD", () => sthm(@distributions.thm("BINOM_SYMM_ADD")))
   log.attempt("REALLIM_BINOM_POWN", () => {
-    sthm(@distributions.reallim_binom_pown())
+    sthm(@distributions.thm("REALLIM_BINOM_POWN"))
   })
-  log.attempt("BINOM_DIAG", () => sthm(@distributions.binom_diag()))
-  log.attempt("BINOM_PASCAL_ADD", () => sthm(@distributions.binom_pascal_add()))
+  log.attempt("BINOM_DIAG", () => sthm(@distributions.thm("BINOM_DIAG")))
+  log.attempt("BINOM_PASCAL_ADD", () => sthm(@distributions.thm("BINOM_PASCAL_ADD")))
   log.attempt("NB_SERIES_TELESCOPING", () => {
-    sthm(@distributions.nb_series_telescoping())
+    sthm(@distributions.thm("NB_SERIES_TELESCOPING"))
   })
-  log.attempt("NB_SERIES", () => sthm(@distributions.nb_series()))
-  log.attempt("neg_binomial_pmf", () => sthm(@distributions.neg_binomial_pmf()))
+  log.attempt("NB_SERIES", () => sthm(@distributions.thm("NB_SERIES")))
+  log.attempt("neg_binomial_pmf", () => sthm(@distributions.thm("neg_binomial_pmf")))
   log.attempt("NEG_BINOMIAL_PMF_POS", () => {
-    sthm(@distributions.neg_binomial_pmf_pos())
+    sthm(@distributions.thm("NEG_BINOMIAL_PMF_POS"))
   })
   log.attempt("NEG_BINOMIAL_PMF_SUMS", () => {
-    sthm(@distributions.neg_binomial_pmf_sums())
+    sthm(@distributions.thm("NEG_BINOMIAL_PMF_SUMS"))
   })
   log.attempt("GEOMETRIC_IS_NEG_BINOMIAL_1", () => {
-    sthm(@distributions.geometric_is_neg_binomial_1())
+    sthm(@distributions.thm("GEOMETRIC_IS_NEG_BINOMIAL_1"))
   })
   log.attempt("BINOM_KBINOM_IDENTITY", () => {
-    sthm(@distributions.binom_kbinom_identity())
+    sthm(@distributions.thm("BINOM_KBINOM_IDENTITY"))
   })
   log.attempt("NEG_BINOMIAL_MEAN_SERIES", () => {
-    sthm(@distributions.neg_binomial_mean_series())
+    sthm(@distributions.thm("NEG_BINOMIAL_MEAN_SERIES"))
   })
   log.attempt("BINOM_KBINOM_IDENTITY2", () => {
-    sthm(@distributions.binom_kbinom_identity2())
+    sthm(@distributions.thm("BINOM_KBINOM_IDENTITY2"))
   })
   log.attempt("NEG_BINOMIAL_SECOND_FACTORIAL_MOMENT", () => {
-    sthm(@distributions.neg_binomial_second_factorial_moment())
+    sthm(@distributions.thm("NEG_BINOMIAL_SECOND_FACTORIAL_MOMENT"))
   })
   log.attempt("NEG_BINOMIAL_VARIANCE_SERIES", () => {
-    sthm(@distributions.neg_binomial_variance_series())
+    sthm(@distributions.thm("NEG_BINOMIAL_VARIANCE_SERIES"))
   })
   log.attempt("STD_NORMAL_CDF_COMPLEMENT", () => {
-    sthm(@distributions.std_normal_cdf_complement())
+    sthm(@distributions.thm("STD_NORMAL_CDF_COMPLEMENT"))
   })
   log.attempt("STD_NORMAL_CDF_ZERO", () => {
-    sthm(@distributions.std_normal_cdf_zero())
+    sthm(@distributions.thm("STD_NORMAL_CDF_ZERO"))
   })
   log.attempt("STD_NORMAL_INTEGRAL_INTERVAL_TENDS_1", () => {
-    sthm(@distributions.std_normal_integral_interval_tends_1())
+    sthm(@distributions.thm("STD_NORMAL_INTEGRAL_INTERVAL_TENDS_1"))
   })
   log.attempt("STD_NORMAL_CDF_SEQ_TENDS_1", () => {
-    sthm(@distributions.std_normal_cdf_seq_tends_1())
+    sthm(@distributions.thm("STD_NORMAL_CDF_SEQ_TENDS_1"))
   })
   log.attempt("STD_NORMAL_CDF_LIMIT_POS", () => {
-    sthm(@distributions.std_normal_cdf_limit_pos())
+    sthm(@distributions.thm("STD_NORMAL_CDF_LIMIT_POS"))
   })
   log.attempt("STD_NORMAL_CDF_LIMIT_NEG", () => {
-    sthm(@distributions.std_normal_cdf_limit_neg())
+    sthm(@distributions.thm("STD_NORMAL_CDF_LIMIT_NEG"))
   })
-  log.attempt("normal_density", () => sthm(@distributions.normal_density()))
-  log.attempt("normal_cdf", () => sthm(@distributions.normal_cdf()))
+  log.attempt("normal_density", () => sthm(@distributions.thm("normal_density")))
+  log.attempt("normal_cdf", () => sthm(@distributions.thm("normal_cdf")))
   log.attempt("NORMAL_DENSITY_STANDARDIZE", () => {
-    sthm(@distributions.normal_density_standardize())
+    sthm(@distributions.thm("NORMAL_DENSITY_STANDARDIZE"))
   })
   log.attempt("NORMAL_DENSITY_STANDARD", () => {
-    sthm(@distributions.normal_density_standard())
+    sthm(@distributions.thm("NORMAL_DENSITY_STANDARD"))
   })
   log.attempt("NORMAL_CDF_STANDARD", () => {
-    sthm(@distributions.normal_cdf_standard())
+    sthm(@distributions.thm("NORMAL_CDF_STANDARD"))
   })
   log.attempt("NORMAL_DENSITY_POS", () => {
-    sthm(@distributions.normal_density_pos())
+    sthm(@distributions.thm("NORMAL_DENSITY_POS"))
   })
   log.attempt("NORMAL_DENSITY_NONNEG", () => {
-    sthm(@distributions.normal_density_nonneg())
+    sthm(@distributions.thm("NORMAL_DENSITY_NONNEG"))
   })
   log.attempt("NORMAL_DENSITY_SYM", () => {
-    sthm(@distributions.normal_density_sym())
+    sthm(@distributions.thm("NORMAL_DENSITY_SYM"))
   })
   log.attempt("NORMAL_CDF_BOUNDS", () => {
-    sthm(@distributions.normal_cdf_bounds())
+    sthm(@distributions.thm("NORMAL_CDF_BOUNDS"))
   })
-  log.attempt("NORMAL_CDF_MONO", () => sthm(@distributions.normal_cdf_mono()))
+  log.attempt("NORMAL_CDF_MONO", () => sthm(@distributions.thm("NORMAL_CDF_MONO")))
   log.attempt("NORMAL_CDF_CONTINUOUS", () => {
-    sthm(@distributions.normal_cdf_continuous())
+    sthm(@distributions.thm("NORMAL_CDF_CONTINUOUS"))
   })
   log.attempt("NORMAL_CDF_COMPLEMENT", () => {
-    sthm(@distributions.normal_cdf_complement())
+    sthm(@distributions.thm("NORMAL_CDF_COMPLEMENT"))
   })
-  log.attempt("NORMAL_CDF_MEAN", () => sthm(@distributions.normal_cdf_mean()))
+  log.attempt("NORMAL_CDF_MEAN", () => sthm(@distributions.thm("NORMAL_CDF_MEAN")))
   log.attempt("NORMAL_CDF_LIMIT_POS", () => {
-    sthm(@distributions.normal_cdf_limit_pos())
+    sthm(@distributions.thm("NORMAL_CDF_LIMIT_POS"))
   })
   log.attempt("NORMAL_CDF_LIMIT_NEG", () => {
-    sthm(@distributions.normal_cdf_limit_neg())
+    sthm(@distributions.thm("NORMAL_CDF_LIMIT_NEG"))
   })
   log.attempt("HAS_REAL_INTEGRAL_AFFINITY_UNIV", () => {
-    sthm(@distributions.has_real_integral_affinity_univ())
+    sthm(@distributions.thm("HAS_REAL_INTEGRAL_AFFINITY_UNIV"))
   })
   log.attempt("NORMAL_DENSITY_INTEGRAL", () => {
-    sthm(@distributions.normal_density_integral())
+    sthm(@distributions.thm("NORMAL_DENSITY_INTEGRAL"))
   })
   log.attempt("NORMAL_DENSITY_INTEGRABLE", () => {
-    sthm(@distributions.normal_density_integrable())
+    sthm(@distributions.thm("NORMAL_DENSITY_INTEGRABLE"))
   })
   log.attempt("NORMAL_MEAN_HELPER", () => {
-    sthm(@distributions.normal_mean_helper())
+    sthm(@distributions.thm("NORMAL_MEAN_HELPER"))
   })
-  log.attempt("NORMAL_MEAN", () => sthm(@distributions.normal_mean()))
+  log.attempt("NORMAL_MEAN", () => sthm(@distributions.thm("NORMAL_MEAN")))
   log.attempt("NORMAL_MEAN_INTEGRAL", () => {
-    sthm(@distributions.normal_mean_integral())
+    sthm(@distributions.thm("NORMAL_MEAN_INTEGRAL"))
   })
-  log.attempt("NORMAL_VARIANCE", () => sthm(@distributions.normal_variance()))
+  log.attempt("NORMAL_VARIANCE", () => sthm(@distributions.thm("NORMAL_VARIANCE")))
   log.attempt("NORMAL_VARIANCE_INTEGRAL", () => {
-    sthm(@distributions.normal_variance_integral())
+    sthm(@distributions.thm("NORMAL_VARIANCE_INTEGRAL"))
   })
   log.attempt("exponential_density", () => {
-    sthm(@distributions.exponential_density())
+    sthm(@distributions.thm("exponential_density"))
   })
   log.attempt("EXPONENTIAL_DENSITY_NONNEG", () => {
-    sthm(@distributions.exponential_density_nonneg())
+    sthm(@distributions.thm("EXPONENTIAL_DENSITY_NONNEG"))
   })
   log.attempt("EXPONENTIAL_DENSITY_POS", () => {
-    sthm(@distributions.exponential_density_pos())
+    sthm(@distributions.thm("EXPONENTIAL_DENSITY_POS"))
   })
   log.attempt("EXPONENTIAL_DENSITY_ZERO", () => {
-    sthm(@distributions.exponential_density_zero())
+    sthm(@distributions.thm("EXPONENTIAL_DENSITY_ZERO"))
   })
   log.attempt("EXPONENTIAL_HAS_REAL_DERIVATIVE", () => {
-    sthm(@distributions.exponential_has_real_derivative())
+    sthm(@distributions.thm("EXPONENTIAL_HAS_REAL_DERIVATIVE"))
   })
   log.attempt("EXPONENTIAL_HAS_REAL_DERIVATIVE_WITHIN", () => {
-    sthm(@distributions.exponential_has_real_derivative_within())
+    sthm(@distributions.thm("EXPONENTIAL_HAS_REAL_DERIVATIVE_WITHIN"))
   })
   log.attempt("EXPONENTIAL_INTEGRAL_INTERVAL", () => {
-    sthm(@distributions.exponential_integral_interval())
+    sthm(@distributions.thm("EXPONENTIAL_INTEGRAL_INTERVAL"))
   })
   log.attempt("EXPONENTIAL_REAL_CONTINUOUS", () => {
-    sthm(@distributions.exponential_real_continuous())
+    sthm(@distributions.thm("EXPONENTIAL_REAL_CONTINUOUS"))
   })
   log.attempt("EXPONENTIAL_INTEGRABLE_INTERVAL", () => {
-    sthm(@distributions.exponential_integrable_interval())
+    sthm(@distributions.thm("EXPONENTIAL_INTEGRABLE_INTERVAL"))
   })
   log.attempt("EXPONENTIAL_LIMIT_POSINFINITY", () => {
-    sthm(@distributions.exponential_limit_posinfinity())
+    sthm(@distributions.thm("EXPONENTIAL_LIMIT_POSINFINITY"))
   })
   log.attempt("EXPONENTIAL_INTEGRAL_SEQ_TENDS_1", () => {
-    sthm(@distributions.exponential_integral_seq_tends_1())
+    sthm(@distributions.thm("EXPONENTIAL_INTEGRAL_SEQ_TENDS_1"))
   })
   log.attempt("EXPONENTIAL_DENSITY_INTEGRAL", () => {
-    sthm(@distributions.exponential_density_integral())
+    sthm(@distributions.thm("EXPONENTIAL_DENSITY_INTEGRAL"))
   })
-  log.attempt("exponential_cdf", () => sthm(@distributions.exponential_cdf()))
+  log.attempt("exponential_cdf", () => sthm(@distributions.thm("exponential_cdf")))
   log.attempt("EXPONENTIAL_CDF_ZERO", () => {
-    sthm(@distributions.exponential_cdf_zero())
+    sthm(@distributions.thm("EXPONENTIAL_CDF_ZERO"))
   })
   log.attempt("EXPONENTIAL_CDF_NONNEG", () => {
-    sthm(@distributions.exponential_cdf_nonneg())
+    sthm(@distributions.thm("EXPONENTIAL_CDF_NONNEG"))
   })
   log.attempt("EXPONENTIAL_CDF_LE_1", () => {
-    sthm(@distributions.exponential_cdf_le_1())
+    sthm(@distributions.thm("EXPONENTIAL_CDF_LE_1"))
   })
   log.attempt("EXPONENTIAL_MEMORYLESS", () => {
-    sthm(@distributions.exponential_memoryless())
+    sthm(@distributions.thm("EXPONENTIAL_MEMORYLESS"))
   })
   log.attempt("REAL_EXP_QUADRATIC_BOUND", () => {
-    sthm(@distributions.real_exp_quadratic_bound())
+    sthm(@distributions.thm("REAL_EXP_QUADRATIC_BOUND"))
   })
   log.attempt("EXPONENTIAL_LINEAR_DECAY_SEQ", () => {
-    sthm(@distributions.exponential_linear_decay_seq())
+    sthm(@distributions.thm("EXPONENTIAL_LINEAR_DECAY_SEQ"))
   })
   log.attempt("EXPONENTIAL_MEAN_ANTIDERIV", () => {
-    sthm(@distributions.exponential_mean_antideriv())
+    sthm(@distributions.thm("EXPONENTIAL_MEAN_ANTIDERIV"))
   })
   log.attempt("EXPONENTIAL_MEAN_INTEGRAL_INTERVAL", () => {
-    sthm(@distributions.exponential_mean_integral_interval())
+    sthm(@distributions.thm("EXPONENTIAL_MEAN_INTEGRAL_INTERVAL"))
   })
   log.attempt("EXPONENTIAL_MEAN_SEQ_TENDS", () => {
-    sthm(@distributions.exponential_mean_seq_tends())
+    sthm(@distributions.thm("EXPONENTIAL_MEAN_SEQ_TENDS"))
   })
-  log.attempt("EXPONENTIAL_MEAN", () => sthm(@distributions.exponential_mean()))
+  log.attempt("EXPONENTIAL_MEAN", () => sthm(@distributions.thm("EXPONENTIAL_MEAN")))
   log.attempt("EXPONENTIAL_MEAN_INTEGRAL", () => {
-    sthm(@distributions.exponential_mean_integral())
+    sthm(@distributions.thm("EXPONENTIAL_MEAN_INTEGRAL"))
   })
   log.attempt("EXPONENTIAL_QUADRATIC_DECAY_SEQ", () => {
-    sthm(@distributions.exponential_quadratic_decay_seq())
+    sthm(@distributions.thm("EXPONENTIAL_QUADRATIC_DECAY_SEQ"))
   })
   log.attempt("EXPONENTIAL_PRODUCT_DECAY_SEQ", () => {
-    sthm(@distributions.exponential_product_decay_seq())
+    sthm(@distributions.thm("EXPONENTIAL_PRODUCT_DECAY_SEQ"))
   })
   log.attempt("EXPONENTIAL_SECOND_MOMENT_ANTIDERIV", () => {
-    sthm(@distributions.exponential_second_moment_antideriv())
+    sthm(@distributions.thm("EXPONENTIAL_SECOND_MOMENT_ANTIDERIV"))
   })
   log.attempt("EXPONENTIAL_SECOND_MOMENT_INTEGRAL_INTERVAL", () => {
-    sthm(@distributions.exponential_second_moment_integral_interval())
+    sthm(@distributions.thm("EXPONENTIAL_SECOND_MOMENT_INTEGRAL_INTERVAL"))
   })
   log.attempt("EXPONENTIAL_SECOND_MOMENT_SEQ_TENDS", () => {
-    sthm(@distributions.exponential_second_moment_seq_tends())
+    sthm(@distributions.thm("EXPONENTIAL_SECOND_MOMENT_SEQ_TENDS"))
   })
   log.attempt("EXPONENTIAL_SECOND_MOMENT", () => {
-    sthm(@distributions.exponential_second_moment())
+    sthm(@distributions.thm("EXPONENTIAL_SECOND_MOMENT"))
   })
   log.attempt("EXPONENTIAL_SECOND_MOMENT_INTEGRAL", () => {
-    sthm(@distributions.exponential_second_moment_integral())
+    sthm(@distributions.thm("EXPONENTIAL_SECOND_MOMENT_INTEGRAL"))
   })
   log.attempt("EXPONENTIAL_VARIANCE_INTEGRAL", () => {
-    sthm(@distributions.exponential_variance_integral())
+    sthm(@distributions.thm("EXPONENTIAL_VARIANCE_INTEGRAL"))
   })
-  log.attempt("uniform_density", () => sthm(@distributions.uniform_density()))
-  log.attempt("uniform_cdf", () => sthm(@distributions.uniform_cdf()))
+  log.attempt("uniform_density", () => sthm(@distributions.thm("uniform_density")))
+  log.attempt("uniform_cdf", () => sthm(@distributions.thm("uniform_cdf")))
   log.attempt("UNIFORM_DENSITY_NONNEG", () => {
-    sthm(@distributions.uniform_density_nonneg())
+    sthm(@distributions.thm("UNIFORM_DENSITY_NONNEG"))
   })
   log.attempt("UNIFORM_DENSITY_POS", () => {
-    sthm(@distributions.uniform_density_pos())
+    sthm(@distributions.thm("UNIFORM_DENSITY_POS"))
   })
   log.attempt("UNIFORM_DENSITY_ZERO", () => {
-    sthm(@distributions.uniform_density_zero())
+    sthm(@distributions.thm("UNIFORM_DENSITY_ZERO"))
   })
   log.attempt("UNIFORM_DENSITY_VALUE", () => {
-    sthm(@distributions.uniform_density_value())
+    sthm(@distributions.thm("UNIFORM_DENSITY_VALUE"))
   })
   log.attempt("UNIFORM_DENSITY_INTEGRAL", () => {
-    sthm(@distributions.uniform_density_integral())
+    sthm(@distributions.thm("UNIFORM_DENSITY_INTEGRAL"))
   })
   log.attempt("UNIFORM_DENSITY_INTEGRABLE", () => {
-    sthm(@distributions.uniform_density_integrable())
+    sthm(@distributions.thm("UNIFORM_DENSITY_INTEGRABLE"))
   })
-  log.attempt("UNIFORM_CDF_LEFT", () => sthm(@distributions.uniform_cdf_left()))
+  log.attempt("UNIFORM_CDF_LEFT", () => sthm(@distributions.thm("UNIFORM_CDF_LEFT")))
   log.attempt("UNIFORM_CDF_RIGHT", () => {
-    sthm(@distributions.uniform_cdf_right())
+    sthm(@distributions.thm("UNIFORM_CDF_RIGHT"))
   })
   log.attempt("UNIFORM_CDF_BOUNDS", () => {
-    sthm(@distributions.uniform_cdf_bounds())
+    sthm(@distributions.thm("UNIFORM_CDF_BOUNDS"))
   })
-  log.attempt("UNIFORM_CDF_MONO", () => sthm(@distributions.uniform_cdf_mono()))
+  log.attempt("UNIFORM_CDF_MONO", () => sthm(@distributions.thm("UNIFORM_CDF_MONO")))
   log.attempt("IDENTITY_HAS_REAL_INTEGRAL", () => {
-    sthm(@distributions.identity_has_real_integral())
+    sthm(@distributions.thm("IDENTITY_HAS_REAL_INTEGRAL"))
   })
-  log.attempt("UNIFORM_MEAN", () => sthm(@distributions.uniform_mean()))
+  log.attempt("UNIFORM_MEAN", () => sthm(@distributions.thm("UNIFORM_MEAN")))
   log.attempt("UNIFORM_MEAN_INTEGRAL", () => {
-    sthm(@distributions.uniform_mean_integral())
+    sthm(@distributions.thm("UNIFORM_MEAN_INTEGRAL"))
   })
   log.attempt("SQUARE_HAS_REAL_INTEGRAL", () => {
-    sthm(@distributions.square_has_real_integral())
+    sthm(@distributions.thm("SQUARE_HAS_REAL_INTEGRAL"))
   })
   log.attempt("UNIFORM_SECOND_MOMENT", () => {
-    sthm(@distributions.uniform_second_moment())
+    sthm(@distributions.thm("UNIFORM_SECOND_MOMENT"))
   })
   log.attempt("UNIFORM_SECOND_MOMENT_INTEGRAL", () => {
-    sthm(@distributions.uniform_second_moment_integral())
+    sthm(@distributions.thm("UNIFORM_SECOND_MOMENT_INTEGRAL"))
   })
   log.attempt("UNIFORM_VARIANCE_INTEGRAL", () => {
-    sthm(@distributions.uniform_variance_integral())
+    sthm(@distributions.thm("UNIFORM_VARIANCE_INTEGRAL"))
   })
   log.attempt("NORMAL_SHIFTED_COS_INTEGRAL", () => {
-    sthm(@distributions.normal_shifted_cos_integral())
+    sthm(@distributions.thm("NORMAL_SHIFTED_COS_INTEGRAL"))
   })
   log.attempt("NORMAL_SHIFTED_SIN_INTEGRAL", () => {
-    sthm(@distributions.normal_shifted_sin_integral())
+    sthm(@distributions.thm("NORMAL_SHIFTED_SIN_INTEGRAL"))
   })
   log.attempt("NORMAL_CHAR_FN_RE", () => {
-    sthm(@distributions.normal_char_fn_re())
+    sthm(@distributions.thm("NORMAL_CHAR_FN_RE"))
   })
   log.attempt("NORMAL_CHAR_FN_IM", () => {
-    sthm(@distributions.normal_char_fn_im())
+    sthm(@distributions.thm("NORMAL_CHAR_FN_IM"))
   })
   log.attempt("COS_HAS_REAL_INTEGRAL", () => {
-    sthm(@distributions.cos_has_real_integral())
+    sthm(@distributions.thm("COS_HAS_REAL_INTEGRAL"))
   })
   log.attempt("SIN_HAS_REAL_INTEGRAL", () => {
-    sthm(@distributions.sin_has_real_integral())
+    sthm(@distributions.thm("SIN_HAS_REAL_INTEGRAL"))
   })
   log.attempt("UNIFORM_CHAR_FN_RE", () => {
-    sthm(@distributions.uniform_char_fn_re())
+    sthm(@distributions.thm("UNIFORM_CHAR_FN_RE"))
   })
   log.attempt("UNIFORM_CHAR_FN_IM", () => {
-    sthm(@distributions.uniform_char_fn_im())
+    sthm(@distributions.thm("UNIFORM_CHAR_FN_IM"))
   })
   log.attempt("EXP_COS_ANTIDERIV", () => {
-    sthm(@distributions.exp_cos_antideriv())
+    sthm(@distributions.thm("EXP_COS_ANTIDERIV"))
   })
   log.attempt("EXP_SIN_ANTIDERIV", () => {
-    sthm(@distributions.exp_sin_antideriv())
+    sthm(@distributions.thm("EXP_SIN_ANTIDERIV"))
   })
   log.attempt("EXP_COS_INTEGRAL_INTERVAL", () => {
-    sthm(@distributions.exp_cos_integral_interval())
+    sthm(@distributions.thm("EXP_COS_INTEGRAL_INTERVAL"))
   })
   log.attempt("EXP_SIN_INTEGRAL_INTERVAL", () => {
-    sthm(@distributions.exp_sin_integral_interval())
+    sthm(@distributions.thm("EXP_SIN_INTEGRAL_INTERVAL"))
   })
   log.attempt("EXPONENTIAL_DENSITY_INTEGRABLE_NONNEG", () => {
-    sthm(@distributions.exponential_density_integrable_nonneg())
+    sthm(@distributions.thm("EXPONENTIAL_DENSITY_INTEGRABLE_NONNEG"))
   })
   log.attempt("EXPONENTIAL_CHAR_FN_RE", () => {
-    sthm(@distributions.exponential_char_fn_re())
+    sthm(@distributions.thm("EXPONENTIAL_CHAR_FN_RE"))
   })
   log.attempt("EXPONENTIAL_CHAR_FN_IM", () => {
-    sthm(@distributions.exponential_char_fn_im())
+    sthm(@distributions.thm("EXPONENTIAL_CHAR_FN_IM"))
   })
   log.attempt("BERNOULLI_CHAR_FN_RE", () => {
-    sthm(@distributions.bernoulli_char_fn_re())
+    sthm(@distributions.thm("BERNOULLI_CHAR_FN_RE"))
   })
   log.attempt("BERNOULLI_CHAR_FN_IM", () => {
-    sthm(@distributions.bernoulli_char_fn_im())
+    sthm(@distributions.thm("BERNOULLI_CHAR_FN_IM"))
   })
   log.attempt("BINOMIAL_CHAR_FN_RE", () => {
-    sthm(@distributions.binomial_char_fn_re())
+    sthm(@distributions.thm("BINOMIAL_CHAR_FN_RE"))
   })
   log.attempt("BINOMIAL_CHAR_FN_IM", () => {
-    sthm(@distributions.binomial_char_fn_im())
+    sthm(@distributions.thm("BINOMIAL_CHAR_FN_IM"))
   })
   log.attempt("POISSON_CHAR_FN_RE", () => {
-    sthm(@distributions.poisson_char_fn_re())
+    sthm(@distributions.thm("POISSON_CHAR_FN_RE"))
   })
   log.attempt("POISSON_CHAR_FN_IM", () => {
-    sthm(@distributions.poisson_char_fn_im())
+    sthm(@distributions.thm("POISSON_CHAR_FN_IM"))
   })
   log.attempt("GEOMETRIC_CHAR_FN_RE", () => {
-    sthm(@distributions.geometric_char_fn_re())
+    sthm(@distributions.thm("GEOMETRIC_CHAR_FN_RE"))
   })
   log.attempt("GEOMETRIC_CHAR_FN_IM", () => {
-    sthm(@distributions.geometric_char_fn_im())
+    sthm(@distributions.thm("GEOMETRIC_CHAR_FN_IM"))
   })
-  log.attempt("has_density", () => sthm(@distributions.has_density()))
-  log.attempt("HAS_DENSITY_RV", () => sthm(@distributions.has_density_rv()))
+  log.attempt("has_density", () => sthm(@distributions.thm("has_density")))
+  log.attempt("HAS_DENSITY_RV", () => sthm(@distributions.thm("HAS_DENSITY_RV")))
   log.attempt("HAS_DENSITY_NONNEG", () => {
-    sthm(@distributions.has_density_nonneg())
+    sthm(@distributions.thm("HAS_DENSITY_NONNEG"))
   })
   log.attempt("HAS_DENSITY_INTEGRAL_ONE", () => {
-    sthm(@distributions.has_density_integral_one())
+    sthm(@distributions.thm("HAS_DENSITY_INTEGRAL_ONE"))
   })
   log.attempt("HAS_DENSITY_INTERVAL_PROB", () => {
-    sthm(@distributions.has_density_interval_prob())
+    sthm(@distributions.thm("HAS_DENSITY_INTERVAL_PROB"))
   })
   log.attempt("HAS_DENSITY_INTEGRABLE", () => {
-    sthm(@distributions.has_density_integrable())
+    sthm(@distributions.thm("HAS_DENSITY_INTEGRABLE"))
   })
   log.attempt("LOTUS_BOUNDED_CONTINUOUS", () => {
-    sthm(@distributions.lotus_bounded_continuous())
+    sthm(@distributions.thm("LOTUS_BOUNDED_CONTINUOUS"))
   })
   log.attempt("LOTUS_NONNEG_CONTINUOUS", () => {
-    sthm(@distributions.lotus_nonneg_continuous())
+    sthm(@distributions.thm("LOTUS_NONNEG_CONTINUOUS"))
   })
-  log.attempt("LOTUS_CONTINUOUS", () => sthm(@distributions.lotus_continuous()))
-  log.attempt("LOTUS_COS", () => sthm(@distributions.lotus_cos()))
-  log.attempt("LOTUS_SIN", () => sthm(@distributions.lotus_sin()))
+  log.attempt("LOTUS_CONTINUOUS", () => sthm(@distributions.thm("LOTUS_CONTINUOUS")))
+  log.attempt("LOTUS_COS", () => sthm(@distributions.thm("LOTUS_COS")))
+  log.attempt("LOTUS_SIN", () => sthm(@distributions.thm("LOTUS_SIN")))
   log.attempt("normal_distributed", () => {
-    sthm(@distributions.normal_distributed())
+    sthm(@distributions.thm("normal_distributed"))
   })
   log.attempt("uniform_distributed", () => {
-    sthm(@distributions.uniform_distributed())
+    sthm(@distributions.thm("uniform_distributed"))
   })
   log.attempt("exponential_distributed", () => {
-    sthm(@distributions.exponential_distributed())
+    sthm(@distributions.thm("exponential_distributed"))
   })
   log.attempt("CHAR_FN_RE_NORMAL_DIST", () => {
-    sthm(@distributions.char_fn_re_normal_dist())
+    sthm(@distributions.thm("CHAR_FN_RE_NORMAL_DIST"))
   })
   log.attempt("CHAR_FN_IM_NORMAL_DIST", () => {
-    sthm(@distributions.char_fn_im_normal_dist())
+    sthm(@distributions.thm("CHAR_FN_IM_NORMAL_DIST"))
   })
   log.attempt("CHAR_FN_RE_UNIFORM_DIST", () => {
-    sthm(@distributions.char_fn_re_uniform_dist())
+    sthm(@distributions.thm("CHAR_FN_RE_UNIFORM_DIST"))
   })
   log.attempt("CHAR_FN_IM_UNIFORM_DIST", () => {
-    sthm(@distributions.char_fn_im_uniform_dist())
+    sthm(@distributions.thm("CHAR_FN_IM_UNIFORM_DIST"))
   })
   log.attempt("CHAR_FN_RE_EXPONENTIAL_DIST", () => {
-    sthm(@distributions.char_fn_re_exponential_dist())
+    sthm(@distributions.thm("CHAR_FN_RE_EXPONENTIAL_DIST"))
   })
   log.attempt("CHAR_FN_IM_EXPONENTIAL_DIST", () => {
-    sthm(@distributions.char_fn_im_exponential_dist())
+    sthm(@distributions.thm("CHAR_FN_IM_EXPONENTIAL_DIST"))
   })
   log.attempt("EXPECTATION_NORMAL_DIST", () => {
-    sthm(@distributions.expectation_normal_dist())
+    sthm(@distributions.thm("EXPECTATION_NORMAL_DIST"))
   })
   log.attempt("VARIANCE_NORMAL_DIST", () => {
-    sthm(@distributions.variance_normal_dist())
+    sthm(@distributions.thm("VARIANCE_NORMAL_DIST"))
   })
   log.attempt("EXPECTATION_UNIFORM_DIST", () => {
-    sthm(@distributions.expectation_uniform_dist())
+    sthm(@distributions.thm("EXPECTATION_UNIFORM_DIST"))
   })
   log.attempt("VARIANCE_UNIFORM_DIST", () => {
-    sthm(@distributions.variance_uniform_dist())
+    sthm(@distributions.thm("VARIANCE_UNIFORM_DIST"))
   })
   log.attempt("EXPECTATION_EXPONENTIAL_DIST", () => {
-    sthm(@distributions.expectation_exponential_dist())
+    sthm(@distributions.thm("EXPECTATION_EXPONENTIAL_DIST"))
   })
   log.attempt("VARIANCE_EXPONENTIAL_DIST", () => {
-    sthm(@distributions.variance_exponential_dist())
+    sthm(@distributions.thm("VARIANCE_EXPONENTIAL_DIST"))
   })
   log.attempt("POISSON_PMF_RECURSION", () => {
-    sthm(@distributions.poisson_pmf_recursion())
+    sthm(@distributions.thm("POISSON_PMF_RECURSION"))
   })
   log.attempt("POISSON_MEAN_SERIES", () => {
-    sthm(@distributions.poisson_mean_series())
+    sthm(@distributions.thm("POISSON_MEAN_SERIES"))
   })
   log.attempt("POISSON_SECOND_FACTORIAL_MOMENT", () => {
-    sthm(@distributions.poisson_second_factorial_moment())
+    sthm(@distributions.thm("POISSON_SECOND_FACTORIAL_MOMENT"))
   })
   log.attempt("POISSON_SECOND_MOMENT", () => {
-    sthm(@distributions.poisson_second_moment())
+    sthm(@distributions.thm("POISSON_SECOND_MOMENT"))
   })
   log.attempt("POISSON_VARIANCE_SERIES", () => {
-    sthm(@distributions.poisson_variance_series())
+    sthm(@distributions.thm("POISSON_VARIANCE_SERIES"))
   })
-  log.attempt("has_pmf", () => sthm(@distributions.has_pmf()))
-  log.attempt("HAS_PMF_RV", () => sthm(@distributions.has_pmf_rv()))
-  log.attempt("HAS_PMF_NONNEG", () => sthm(@distributions.has_pmf_nonneg()))
-  log.attempt("HAS_PMF_SUMS_ONE", () => sthm(@distributions.has_pmf_sums_one()))
-  log.attempt("HAS_PMF_PROB", () => sthm(@distributions.has_pmf_prob()))
-  log.attempt("LOTUS_PMF_COS", () => sthm(@distributions.lotus_pmf_cos()))
-  log.attempt("LOTUS_PMF_SIN", () => sthm(@distributions.lotus_pmf_sin()))
+  log.attempt("has_pmf", () => sthm(@distributions.thm("has_pmf")))
+  log.attempt("HAS_PMF_RV", () => sthm(@distributions.thm("HAS_PMF_RV")))
+  log.attempt("HAS_PMF_NONNEG", () => sthm(@distributions.thm("HAS_PMF_NONNEG")))
+  log.attempt("HAS_PMF_SUMS_ONE", () => sthm(@distributions.thm("HAS_PMF_SUMS_ONE")))
+  log.attempt("HAS_PMF_PROB", () => sthm(@distributions.thm("HAS_PMF_PROB")))
+  log.attempt("LOTUS_PMF_COS", () => sthm(@distributions.thm("LOTUS_PMF_COS")))
+  log.attempt("LOTUS_PMF_SIN", () => sthm(@distributions.thm("LOTUS_PMF_SIN")))
   log.attempt("LOTUS_PMF_INTEGRABLE", () => {
-    sthm(@distributions.lotus_pmf_integrable())
+    sthm(@distributions.thm("LOTUS_PMF_INTEGRABLE"))
   })
   log.attempt("poisson_distributed", () => {
-    sthm(@distributions.poisson_distributed())
+    sthm(@distributions.thm("poisson_distributed"))
   })
   log.attempt("geometric_distributed", () => {
-    sthm(@distributions.geometric_distributed())
+    sthm(@distributions.thm("geometric_distributed"))
   })
   log.attempt("CHAR_FN_RE_POISSON_DIST", () => {
-    sthm(@distributions.char_fn_re_poisson_dist())
+    sthm(@distributions.thm("CHAR_FN_RE_POISSON_DIST"))
   })
   log.attempt("CHAR_FN_IM_POISSON_DIST", () => {
-    sthm(@distributions.char_fn_im_poisson_dist())
+    sthm(@distributions.thm("CHAR_FN_IM_POISSON_DIST"))
   })
   log.attempt("CHAR_FN_RE_GEOMETRIC_DIST", () => {
-    sthm(@distributions.char_fn_re_geometric_dist())
+    sthm(@distributions.thm("CHAR_FN_RE_GEOMETRIC_DIST"))
   })
   log.attempt("CHAR_FN_IM_GEOMETRIC_DIST", () => {
-    sthm(@distributions.char_fn_im_geometric_dist())
+    sthm(@distributions.thm("CHAR_FN_IM_GEOMETRIC_DIST"))
   })
   log.attempt("EXPECTATION_POISSON_DIST", () => {
-    sthm(@distributions.expectation_poisson_dist())
+    sthm(@distributions.thm("EXPECTATION_POISSON_DIST"))
   })
   log.attempt("VARIANCE_POISSON_DIST", () => {
-    sthm(@distributions.variance_poisson_dist())
+    sthm(@distributions.thm("VARIANCE_POISSON_DIST"))
   })
   log.attempt("EXPECTATION_GEOMETRIC_DIST", () => {
-    sthm(@distributions.expectation_geometric_dist())
+    sthm(@distributions.thm("EXPECTATION_GEOMETRIC_DIST"))
   })
   log.attempt("VARIANCE_GEOMETRIC_DIST", () => {
-    sthm(@distributions.variance_geometric_dist())
+    sthm(@distributions.thm("VARIANCE_GEOMETRIC_DIST"))
   })
   log.attempt("CHAR_FN_RE_BINOMIAL_RV", () => {
-    sthm(@distributions.char_fn_re_binomial_rv())
+    sthm(@distributions.thm("CHAR_FN_RE_BINOMIAL_RV"))
   })
   log.attempt("CHAR_FN_IM_BINOMIAL_RV", () => {
-    sthm(@distributions.char_fn_im_binomial_rv())
+    sthm(@distributions.thm("CHAR_FN_IM_BINOMIAL_RV"))
   })
   // END generated theorem list
   let _ = @term_syntax.parse_term

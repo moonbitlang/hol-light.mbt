@@ -25,15 +25,15 @@ test "EC/formulary_xzprojective matches EC/formulary_xzprojective.ml" {
   log.show_theory_trace("EC/formulary_xzprojective")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("mladd_1987_m", () => sthm(@formulary_xzprojective.mladd_1987_m()))
+  log.attempt("mladd_1987_m", () => sthm(@formulary_xzprojective.thm("mladd_1987_m")))
   log.attempt("MLADD_1987_M", () => {
-    sthm(@formulary_xzprojective.mladd_1987_m_v1())
+    sthm(@formulary_xzprojective.thm("MLADD_1987_M"))
   })
   log.attempt("okeya_sakurai_1", () => {
-    sthm(@formulary_xzprojective.okeya_sakurai_1())
+    sthm(@formulary_xzprojective.thm("okeya_sakurai_1"))
   })
   log.attempt("OKEYA_SAKURAI_1", () => {
-    sthm(@formulary_xzprojective.okeya_sakurai_1_v1())
+    sthm(@formulary_xzprojective.thm("OKEYA_SAKURAI_1"))
   })
   // END generated theorem list
   let tm = @term_syntax.parse_term

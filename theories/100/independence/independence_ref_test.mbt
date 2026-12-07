@@ -30,104 +30,104 @@ test "100/independence matches 100/independence.ml" {
   log.show_theory_trace("100/independence")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("ddist", () => sthm(@independence.ddist()))
+  log.attempt("ddist", () => sthm(@independence.thm("ddist")))
   log.attempt("DDIST_INCREASES_ONLINE", () => {
-    sthm(@independence.ddist_increases_online())
+    sthm(@independence.thm("DDIST_INCREASES_ONLINE"))
   })
-  log.attempt("DDIST_REFL", () => sthm(@independence.ddist_refl()))
-  log.attempt("DDIST_SYM", () => sthm(@independence.ddist_sym()))
-  log.attempt("DDIST_POS_LT", () => sthm(@independence.ddist_pos_lt()))
-  log.attempt("DDIST_POS_LE", () => sthm(@independence.ddist_pos_le()))
-  log.attempt("DDIST_EQ_0", () => sthm(@independence.ddist_eq_0()))
+  log.attempt("DDIST_REFL", () => sthm(@independence.thm("DDIST_REFL")))
+  log.attempt("DDIST_SYM", () => sthm(@independence.thm("DDIST_SYM")))
+  log.attempt("DDIST_POS_LT", () => sthm(@independence.thm("DDIST_POS_LT")))
+  log.attempt("DDIST_POS_LE", () => sthm(@independence.thm("DDIST_POS_LE")))
+  log.attempt("DDIST_EQ_0", () => sthm(@independence.thm("DDIST_EQ_0")))
   log.attempt("BETWEEN_COLLINEAR_DDIST_EQ", () => {
-    sthm(@independence.between_collinear_ddist_eq())
+    sthm(@independence.thm("BETWEEN_COLLINEAR_DDIST_EQ"))
   })
   log.attempt("CONTINUOUS_AT_LIFT_DDIST", () => {
-    sthm(@independence.continuous_at_lift_ddist())
+    sthm(@independence.thm("CONTINUOUS_AT_LIFT_DDIST"))
   })
   log.attempt("HYPERBOLIC_MIDPOINT", () => {
-    sthm(@independence.hyperbolic_midpoint())
+    sthm(@independence.thm("HYPERBOLIC_MIDPOINT"))
   })
-  log.attempt("DDIST_EQ_ORIGIN", () => sthm(@independence.ddist_eq_origin()))
+  log.attempt("DDIST_EQ_ORIGIN", () => sthm(@independence.thm("DDIST_EQ_ORIGIN")))
   log.attempt("DDIST_CONGRUENT_TRIPLES_0", () => {
-    sthm(@independence.ddist_congruent_triples_0())
+    sthm(@independence.thm("DDIST_CONGRUENT_TRIPLES_0"))
   })
-  log.attempt("kleinify", () => sthm(@independence.kleinify()))
-  log.attempt("poincarify", () => sthm(@independence.poincarify()))
-  log.attempt("KLEINIFY_0", () => sthm(@independence.kleinify_0()))
-  log.attempt("POINCARIFY_0", () => sthm(@independence.poincarify_0()))
-  log.attempt("NORM_KLEINIFY", () => sthm(@independence.norm_kleinify()))
-  log.attempt("NORM_KLEINIFY_LT", () => sthm(@independence.norm_kleinify_lt()))
+  log.attempt("kleinify", () => sthm(@independence.thm("kleinify")))
+  log.attempt("poincarify", () => sthm(@independence.thm("poincarify")))
+  log.attempt("KLEINIFY_0", () => sthm(@independence.thm("KLEINIFY_0")))
+  log.attempt("POINCARIFY_0", () => sthm(@independence.thm("POINCARIFY_0")))
+  log.attempt("NORM_KLEINIFY", () => sthm(@independence.thm("NORM_KLEINIFY")))
+  log.attempt("NORM_KLEINIFY_LT", () => sthm(@independence.thm("NORM_KLEINIFY_LT")))
   log.attempt("NORM_POINCARIFY_LT", () => {
-    sthm(@independence.norm_poincarify_lt())
+    sthm(@independence.thm("NORM_POINCARIFY_LT"))
   })
   log.attempt("KLEINIFY_POINCARIFY", () => {
-    sthm(@independence.kleinify_poincarify())
+    sthm(@independence.thm("KLEINIFY_POINCARIFY"))
   })
   log.attempt("POINCARIFY_KLEINIFY", () => {
-    sthm(@independence.poincarify_kleinify())
+    sthm(@independence.thm("POINCARIFY_KLEINIFY"))
   })
-  log.attempt("DDIST_KLEINIFY", () => sthm(@independence.ddist_kleinify()))
-  log.attempt("DDIST_KLEINIFY_EQ", () => sthm(@independence.ddist_kleinify_eq()))
+  log.attempt("DDIST_KLEINIFY", () => sthm(@independence.thm("DDIST_KLEINIFY")))
+  log.attempt("DDIST_KLEINIFY_EQ", () => sthm(@independence.thm("DDIST_KLEINIFY_EQ")))
   log.attempt("NORM_KLEINIFY_MOEBIUS_LT", () => {
-    sthm(@independence.norm_kleinify_moebius_lt())
+    sthm(@independence.thm("NORM_KLEINIFY_MOEBIUS_LT"))
   })
   log.attempt("DDIST_KLEINIFY_MOEBIUS", () => {
-    sthm(@independence.ddist_kleinify_moebius())
+    sthm(@independence.thm("DDIST_KLEINIFY_MOEBIUS"))
   })
   log.attempt("COLLINEAR_KLEINIFY_MOEBIUS", () => {
-    sthm(@independence.collinear_kleinify_moebius())
+    sthm(@independence.thm("COLLINEAR_KLEINIFY_MOEBIUS"))
   })
   log.attempt("BETWEEN_KLEINIFY_MOEBIUS", () => {
-    sthm(@independence.between_kleinify_moebius())
+    sthm(@independence.thm("BETWEEN_KLEINIFY_MOEBIUS"))
   })
   log.attempt("hyperbolic_isometry", () => {
-    sthm(@independence.hyperbolic_isometry())
+    sthm(@independence.thm("hyperbolic_isometry"))
   })
   log.attempt("HYPERBOLIC_TRANSLATION", () => {
-    sthm(@independence.hyperbolic_translation())
+    sthm(@independence.thm("HYPERBOLIC_TRANSLATION"))
   })
-  log.attempt("plane_tybij", () => sthm(@independence.plane_tybij()))
-  log.attempt("pbetween", () => sthm(@independence.pbetween()))
-  log.attempt("pdist", () => sthm(@independence.pdist()))
+  log.attempt("plane_tybij", () => sthm(@independence.thm("plane_tybij")))
+  log.attempt("pbetween", () => sthm(@independence.thm("pbetween")))
+  log.attempt("pdist", () => sthm(@independence.thm("pdist")))
   log.attempt("DEST_PLANE_NORM_LT", () => {
-    sthm(@independence.dest_plane_norm_lt())
+    sthm(@independence.thm("DEST_PLANE_NORM_LT"))
   })
-  log.attempt("DEST_PLANE_EQ", () => sthm(@independence.dest_plane_eq()))
-  log.attempt("FORALL_DEST_PLANE", () => sthm(@independence.forall_dest_plane()))
-  log.attempt("EXISTS_DEST_PLANE", () => sthm(@independence.exists_dest_plane()))
+  log.attempt("DEST_PLANE_EQ", () => sthm(@independence.thm("DEST_PLANE_EQ")))
+  log.attempt("FORALL_DEST_PLANE", () => sthm(@independence.thm("FORALL_DEST_PLANE")))
+  log.attempt("EXISTS_DEST_PLANE", () => sthm(@independence.thm("EXISTS_DEST_PLANE")))
   log.attempt("TARSKI_AXIOM_1_NONEUCLIDEAN", () => {
-    sthm(@independence.tarski_axiom_1_noneuclidean())
+    sthm(@independence.thm("TARSKI_AXIOM_1_NONEUCLIDEAN"))
   })
   log.attempt("TARSKI_AXIOM_2_NONEUCLIDEAN", () => {
-    sthm(@independence.tarski_axiom_2_noneuclidean())
+    sthm(@independence.thm("TARSKI_AXIOM_2_NONEUCLIDEAN"))
   })
   log.attempt("TARSKI_AXIOM_3_NONEUCLIDEAN", () => {
-    sthm(@independence.tarski_axiom_3_noneuclidean())
+    sthm(@independence.thm("TARSKI_AXIOM_3_NONEUCLIDEAN"))
   })
   log.attempt("TARSKI_AXIOM_4_NONEUCLIDEAN", () => {
-    sthm(@independence.tarski_axiom_4_noneuclidean())
+    sthm(@independence.thm("TARSKI_AXIOM_4_NONEUCLIDEAN"))
   })
   log.attempt("TARSKI_AXIOM_5_NONEUCLIDEAN", () => {
-    sthm(@independence.tarski_axiom_5_noneuclidean())
+    sthm(@independence.thm("TARSKI_AXIOM_5_NONEUCLIDEAN"))
   })
   log.attempt("TARSKI_AXIOM_6_NONEUCLIDEAN", () => {
-    sthm(@independence.tarski_axiom_6_noneuclidean())
+    sthm(@independence.thm("TARSKI_AXIOM_6_NONEUCLIDEAN"))
   })
   log.attempt("TARSKI_AXIOM_7_NONEUCLIDEAN", () => {
-    sthm(@independence.tarski_axiom_7_noneuclidean())
+    sthm(@independence.thm("TARSKI_AXIOM_7_NONEUCLIDEAN"))
   })
   log.attempt("TARSKI_AXIOM_8_NONEUCLIDEAN", () => {
-    sthm(@independence.tarski_axiom_8_noneuclidean())
+    sthm(@independence.thm("TARSKI_AXIOM_8_NONEUCLIDEAN"))
   })
   log.attempt("TARSKI_AXIOM_9_NONEUCLIDEAN", () => {
-    sthm(@independence.tarski_axiom_9_noneuclidean())
+    sthm(@independence.thm("TARSKI_AXIOM_9_NONEUCLIDEAN"))
   })
   log.attempt("NOT_TARSKI_AXIOM_10_NONEUCLIDEAN", () => {
-    sthm(@independence.not_tarski_axiom_10_noneuclidean())
+    sthm(@independence.thm("NOT_TARSKI_AXIOM_10_NONEUCLIDEAN"))
   })
   log.attempt("TARSKI_AXIOM_11_NONEUCLIDEAN", () => {
-    sthm(@independence.tarski_axiom_11_noneuclidean())
+    sthm(@independence.thm("TARSKI_AXIOM_11_NONEUCLIDEAN"))
   })
   // END generated theorem list
   let tm = @term_syntax.parse_term

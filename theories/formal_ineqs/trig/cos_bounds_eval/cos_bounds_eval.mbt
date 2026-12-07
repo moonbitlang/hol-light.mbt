@@ -4,6 +4,12 @@
 let thm_store : @theory.Store = @theory.store("Formal_ineqs/trig/cos_bounds_eval")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// Formal_ineqs/trig/cos_bounds_eval.hl:35
 fn step_1() -> Unit raise {
   @realax.prioritize_real(())
@@ -12,7 +18,7 @@ fn step_1() -> Unit raise {
 ///|
 /// th_rule
 fn step_2() -> Unit raise {
-  let t1 = @simp.pure_rewrite_rule(@list.List([@equal.gsym(@theorems.imp_imp())]))
+  let t1 = @simp.pure_rewrite_rule(@list.List([@equal.gsym(@theorems.thm("IMP_IMP"))]))
   th_rule_c.set(fn(x3 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x2 : @kernel.Thm) -> @kernel.Thm raise {
       @bool.undisch_all(t1(x2))
@@ -32,7 +38,7 @@ pub fn th_rule(x : @kernel.Thm) -> @kernel.Thm raise {
 ///|
 /// case_rule
 fn step_3() -> Unit raise {
-  let t4 = @simp.pure_rewrite_rule(@list.List([@class.not_clauses(), @equal.gsym(@more_float.float1_eq()), @float_theory.float_neg()]))
+  let t4 = @simp.pure_rewrite_rule(@list.List([@class.thm("NOT_CLAUSES"), @equal.gsym(@more_float.thm("float1_eq")), @float_theory.thm("FLOAT_NEG")]))
   case_rule_c.set(fn(x5 : @kernel.Thm) -> @kernel.Thm raise {
     t4(th_rule(x5))
   })
@@ -50,7 +56,7 @@ pub fn case_rule(x : @kernel.Thm) -> @kernel.Thm raise {
 ///|
 /// cos_high_trivial
 fn step_4() -> Unit raise {
-  let t7 = @simp.rewrite_tac(@list.List([@transcendentals.cos_bounds()]))
+  let t7 = @simp.rewrite_tac(@list.List([@transcendentals.thm("COS_BOUNDS")]))
   let t8 = (@term_syntax.parse_term("cos((x : Real)) <= real_of_num(1)"), t7)
   thm_store.set("cos_high_trivial", case_rule((fn(x6 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x6.0, x6.1)
@@ -58,15 +64,9 @@ fn step_4() -> Unit raise {
 }
 
 ///|
-/// `cos_high_trivial` (not in the signature of its module)
-pub fn cos_high_trivial() -> @kernel.Thm {
-  thm_store.get("cos_high_trivial")
-}
-
-///|
 /// cos_low_trivial
 fn step_5() -> Unit raise {
-  let t10 = @simp.rewrite_tac(@list.List([@transcendentals.cos_bounds()]))
+  let t10 = @simp.rewrite_tac(@list.List([@transcendentals.thm("COS_BOUNDS")]))
   let t11 = (@term_syntax.parse_term("-real_of_num(1) <= cos((x : Real))"), t10)
   thm_store.set("cos_low_trivial", case_rule((fn(x9 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x9.0, x9.1)
@@ -74,73 +74,55 @@ fn step_5() -> Unit raise {
 }
 
 ///|
-/// `cos_low_trivial` (not in the signature of its module)
-pub fn cos_low_trivial() -> @kernel.Thm {
-  thm_store.get("cos_low_trivial")
-}
-
-///|
 /// bound_high_transformation
 fn step_6() -> Unit raise {
   let t26 = @simp.asm_rewrite_tac(@list.List([]))
-  let t25 = @tactics.match_mp_tac(@real.real_le_mul2())
+  let t25 = @tactics.match_mp_tac(@real.thm("REAL_LE_MUL2"))
   let t24 = @simp.asm_rewrite_tac(@list.List([]))
   let t23 = @tactics.exists_tac(@term_syntax.parse_term("(m : Real) * (b : Real)"))
-  let t22 = @tactics.match_mp_tac(@realax.real_le_trans())
-  let t21 = @simp.asm_rewrite_tac(@list.List([@calc_int.real_le_neg2()]))
-  let t20 = @tactics.match_mp_tac(@real.real_le_add2())
-  let t19 = @simp.rewrite_tac(@list.List([@realax.real_sub()]))
+  let t22 = @tactics.match_mp_tac(@realax.thm("REAL_LE_TRANS"))
+  let t21 = @simp.asm_rewrite_tac(@list.List([@calc_int.thm("REAL_LE_NEG2")]))
+  let t20 = @tactics.match_mp_tac(@real.thm("REAL_LE_ADD2"))
+  let t19 = @simp.rewrite_tac(@list.List([@realax.thm("real_sub")]))
   let t18 = @simp.asm_rewrite_tac(@list.List([]))
   let t17 = @tactics.exists_tac(@term_syntax.parse_term("(p1 : Real) - (x : Real) * (p2 : Real)"))
-  let t16 = @tactics.match_mp_tac(@realax.real_le_trans())
+  let t16 = @tactics.match_mp_tac(@realax.thm("REAL_LE_TRANS"))
   let t15 = @simp.asm_rewrite_tac(@list.List([]))
   let t14 = @tactics.exists_tac(@term_syntax.parse_term("(a : Real) - (n : Real)"))
-  let t13 = @tactics.match_mp_tac(@realax.real_le_trans())
+  let t13 = @tactics.match_mp_tac(@realax.thm("REAL_LE_TRANS"))
   let t12 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t27 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@interval_arith.interval_arith()])), t12), t13), t14), t15), t16), t17), t18), t19), t20), t21), t22), t23), t24), t25), t26)
+  let t27 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@interval_arith.thm("interval_arith")])), t12), t13), t14), t15), t16), t17), t18), t19), t20), t21), t22), t23), t24), t25), t26)
   thm_store.set("bound_high_transformation", @tactics.prove(@term_syntax.parse_term("∀ c : Real, ∀ x : Real, ∀ p1 : Real, ∀ p2 : Real, ∀ a : Real, ∀ b : Real, ∀ m : Real, ∀ n : Real, ∀ r : Real, c <= p1 - x * p2 → interval_arith(p1, (real_of_num(0), a)) && interval_arith(b, (real_of_num(0), p2)) && interval_arith(m, (real_of_num(0), x)) && n <= m * b && a - n <= r → c <= r"), t27))
-}
-
-///|
-/// `bound_high_transformation` (not in the signature of its module)
-pub fn bound_high_transformation() -> @kernel.Thm {
-  thm_store.get("bound_high_transformation")
 }
 
 ///|
 /// bound_low_transformation
 fn step_7() -> Unit raise {
   let t42 = @simp.asm_rewrite_tac(@list.List([]))
-  let t41 = @tactics.match_mp_tac(@real.real_le_mul2())
+  let t41 = @tactics.match_mp_tac(@real.thm("REAL_LE_MUL2"))
   let t40 = @simp.asm_rewrite_tac(@list.List([]))
   let t39 = @tactics.exists_tac(@term_syntax.parse_term("(m : Real) * (b : Real)"))
-  let t38 = @tactics.match_mp_tac(@realax.real_le_trans())
-  let t37 = @simp.asm_rewrite_tac(@list.List([@calc_int.real_le_neg2()]))
-  let t36 = @tactics.match_mp_tac(@real.real_le_add2())
-  let t35 = @simp.rewrite_tac(@list.List([@realax.real_sub()]))
+  let t38 = @tactics.match_mp_tac(@realax.thm("REAL_LE_TRANS"))
+  let t37 = @simp.asm_rewrite_tac(@list.List([@calc_int.thm("REAL_LE_NEG2")]))
+  let t36 = @tactics.match_mp_tac(@real.thm("REAL_LE_ADD2"))
+  let t35 = @simp.rewrite_tac(@list.List([@realax.thm("real_sub")]))
   let t34 = @simp.asm_rewrite_tac(@list.List([]))
   let t33 = @tactics.exists_tac(@term_syntax.parse_term("(p1 : Real) - (x : Real) * (p2 : Real)"))
-  let t32 = @tactics.match_mp_tac(@realax.real_le_trans())
+  let t32 = @tactics.match_mp_tac(@realax.thm("REAL_LE_TRANS"))
   let t31 = @simp.asm_rewrite_tac(@list.List([]))
   let t30 = @tactics.exists_tac(@term_syntax.parse_term("(a : Real) - (n : Real)"))
-  let t29 = @tactics.match_mp_tac(@realax.real_le_trans())
+  let t29 = @tactics.match_mp_tac(@realax.thm("REAL_LE_TRANS"))
   let t28 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t43 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@interval_arith.interval_arith()])), t28), t29), t30), t31), t32), t33), t34), t35), t36), t37), t38), t39), t40), t41), t42)
+  let t43 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@interval_arith.thm("interval_arith")])), t28), t29), t30), t31), t32), t33), t34), t35), t36), t37), t38), t39), t40), t41), t42)
   thm_store.set("bound_low_transformation", @tactics.prove(@term_syntax.parse_term("∀ c : Real, ∀ x : Real, ∀ p1 : Real, ∀ p2 : Real, ∀ a : Real, ∀ b : Real, ∀ m : Real, ∀ n : Real, ∀ r : Real, p1 - x * p2 <= c → interval_arith(a, (real_of_num(0), p1)) && interval_arith(p2, (real_of_num(0), b)) && interval_arith(x, (real_of_num(0), m)) && m * b <= n && r <= a - n → r <= c"), t43))
-}
-
-///|
-/// `bound_low_transformation` (not in the signature of its module)
-pub fn bound_low_transformation() -> @kernel.Thm {
-  thm_store.get("bound_low_transformation")
 }
 
 ///|
 /// `mk_cos_bound_tables`
 pub fn mk_cos_bound_tables(x44 : @kernel.Thm) -> ((Int64) -> ((Int64) -> (@kernel.Thm, @list.List[(@kernel.Term, @list.List[@poly_eval.PolyCoeff])]) raise) raise) raise {
   let cos_bound_th = x44
-  let t48 = @simp.rewrite_rule(@list.List([@poly.alt_sum_eq_poly_f_even(), @realax.real_div()]))
-  let t46 = @simp.rewrite_rule(@list.List([@poly.poly_f_even(), @poly.poly_f_odd(), @equal.gsym(@realarith.real_pow_2()), @real.real_pow_pow()]))
+  let t48 = @simp.rewrite_rule(@list.List([@poly.thm("alt_sum_eq_poly_f_even"), @realax.thm("real_div")]))
+  let t46 = @simp.rewrite_rule(@list.List([@poly.thm("poly_f_even"), @poly.thm("poly_f_odd"), @equal.gsym(@realarith.thm("REAL_POW_2")), @real.thm("REAL_POW_POW")]))
   let cos_bound = (fn(x47 : @kernel.Thm) -> @kernel.Thm raise {
     @bool.spec_all(t46(x47))
   })(t48(cos_bound_th))
@@ -176,7 +158,7 @@ pub fn mk_cos_bound_tables(x44 : @kernel.Thm) -> ((Int64) -> ((Int64) -> (@kerne
           })(@kernel.rand(x60))
         })(@kernel.rator(x61))
       }, poly_tms0)
-      let th2 = @simp.rewrite_rule(ns_th.concat(@list.List([@more_list.table_suc(), @more_list.table_0(), @lists.append()])))(th1)
+      let th2 = @simp.rewrite_rule(ns_th.concat(@list.List([@more_list.thm("TABLE_SUC"), @more_list.thm("TABLE_0"), @lists.thm("APPEND")])))(th1)
       let bound_th = reduce_rule(th2)
       let poly_tms = find_poly_f(@kernel.concl(bound_th))
       let cs_tms = @lib.map(fn(x62 : @kernel.Term) -> @kernel.Term raise {
@@ -239,15 +221,15 @@ pub fn mk_cos_upper(x71 : Int64) -> ((@kernel.Thm, (@kernel.Term, @list.List[@po
     ((i & 1L) == 0L)
   })
   let t73 = (pp + 1L)
-  let (bound_th0, css) = mk_cos_bound_tables(@sin_cos.cos_poly_upper_bound())(t73)(n)
+  let (bound_th0, css) = mk_cos_bound_tables(@sin_cos.thm("cos_poly_upper_bound"))(t73)(n)
   let (cs1, cs2) = @misc_functions.pair_of_list(css)
-  let t74 = @simp.rewrite_rule(@list.List([@equal.gsym(@theorems.imp_imp())]))
+  let t74 = @simp.rewrite_rule(@list.List([@equal.gsym(@theorems.thm("IMP_IMP"))]))
   let rule2 : (@kernel.Thm) -> @kernel.Thm raise = fn(x76 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x75 : @kernel.Thm) -> @kernel.Thm raise {
       @bool.undisch_all(t74(x75))
     })(@bool.spec_all(x76))
   }
-  let t77 = @drule.match_mp(bound_high_transformation())
+  let t77 = @drule.match_mp(thm_store.get("bound_high_transformation"))
   let bound_th = rule2(t77(bound_th0))
   (bound_th, cs1, cs2)
 }
@@ -261,15 +243,15 @@ pub fn mk_cos_lower(x78 : Int64) -> ((@kernel.Thm, (@kernel.Term, @list.List[@po
     ((i & 1L) == 1L)
   })
   let t80 = (pp + 1L)
-  let (bound_th0, css) = mk_cos_bound_tables(@sin_cos.cos_poly_lower_bound())(t80)(n)
+  let (bound_th0, css) = mk_cos_bound_tables(@sin_cos.thm("cos_poly_lower_bound"))(t80)(n)
   let (cs1, cs2) = @misc_functions.pair_of_list(css)
-  let t81 = @simp.rewrite_rule(@list.List([@equal.gsym(@theorems.imp_imp())]))
+  let t81 = @simp.rewrite_rule(@list.List([@equal.gsym(@theorems.thm("IMP_IMP"))]))
   let rule2 : (@kernel.Thm) -> @kernel.Thm raise = fn(x83 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x82 : @kernel.Thm) -> @kernel.Thm raise {
       @bool.undisch_all(t81(x82))
     })(@bool.spec_all(x83))
   }
-  let t84 = @drule.match_mp(bound_low_transformation())
+  let t84 = @drule.match_mp(thm_store.get("bound_low_transformation"))
   let bound_th = rule2(t84(bound_th0))
   (bound_th, cs1, cs2)
 }
@@ -323,7 +305,7 @@ fn step_8() -> Unit raise {
       })((fn(x99 : @kernel.Thm) -> @kernel.Term {
         @kernel.concl(x99)
       })(cmp_1)) == "F") {
-        @kernel.inst_rule(@list.List([(x_tm, @misc_vars.x_var_real())]), cos_high_trivial())
+        @kernel.inst_rule(@list.List([(x_tm, @misc_vars.x_var_real())]), thm_store.get("cos_high_trivial"))
       } else {
         let th0 = @kernel.inst_rule(@list.List([(a_tm, @misc_vars.a_var_real()), (b_tm, @misc_vars.b_var_real()), (m_tm, @misc_vars.m_var_real()), (n_tm, @misc_vars.n_var_real()), (r_tm, @misc_vars.r_var_real()), (x_tm, @misc_vars.x_var_real())]), bound_th)
         @lib.itlist(@misc_functions.my_prove_hyp, @list.List([p1_high_th, p2_low_th, x_pow2_low, n_le_mb_th, an_le_r_th]), th0)
@@ -391,7 +373,7 @@ fn step_9() -> Unit raise {
       })((fn(x114 : @kernel.Thm) -> @kernel.Term {
         @kernel.concl(x114)
       })(cmp_1)) == "F") {
-        @kernel.inst_rule(@list.List([(x_tm, @misc_vars.x_var_real())]), cos_low_trivial())
+        @kernel.inst_rule(@list.List([(x_tm, @misc_vars.x_var_real())]), thm_store.get("cos_low_trivial"))
       } else {
         let th0 = @kernel.inst_rule(@list.List([(a_tm, @misc_vars.a_var_real()), (b_tm, @misc_vars.b_var_real()), (m_tm, @misc_vars.m_var_real()), (n_tm, @misc_vars.n_var_real()), (r_tm, @misc_vars.r_var_real()), (x_tm, @misc_vars.x_var_real())]), bound_th)
         @lib.itlist(@misc_functions.my_prove_hyp, @list.List([p1_low_th, p2_high_th, x_pow2_high, mb_le_n, r_le_an]), th0)

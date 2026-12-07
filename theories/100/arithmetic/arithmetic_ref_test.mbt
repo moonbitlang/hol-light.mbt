@@ -23,10 +23,10 @@ test "100/arithmetic matches 100/arithmetic.ml" {
   log.capture_stdout()
   // BEGIN generated theorem list
   log.attempt("ARITHMETIC_PROGRESSION_LEMMA", () => {
-    sthm(@arithmetic.arithmetic_progression_lemma())
+    sthm(@arithmetic.thm("ARITHMETIC_PROGRESSION_LEMMA"))
   })
   log.attempt("ARITHMETIC_PROGRESSION", () => {
-    sthm(@arithmetic.arithmetic_progression())
+    sthm(@arithmetic.thm("ARITHMETIC_PROGRESSION"))
   })
   // END generated theorem list
   let tm = @term_syntax.parse_term

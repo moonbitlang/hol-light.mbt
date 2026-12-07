@@ -4,26 +4,32 @@
 let thm_store : @theory.Store = @theory.store("Library/modmul_group")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// MULT_EQ_2
 fn step_1() -> Unit raise {
-  let t10 = @tactics.match_mp_tac(@arith.le_mult2())
+  let t10 = @tactics.match_mp_tac(@arith.thm("LE_MULT2"))
   let t9 = @tactics.match_mp_tac(
     @int.arith_rule(@term_syntax.parse_term("2 * 2 <= (p : Num) → !(p == 2)")),
   )
   let t8 = @simp.asm_rewrite_tac(
-    @list.List([@arith.mult_clauses(), @calc_num.arith()]),
+    @list.List([@arith.thm("MULT_CLAUSES"), @calc_num.thm("ARITH")]),
   )
   let t7 = @class.asm_cases_tac(@term_syntax.parse_term("(n : Num) == 1"))
   let t6 = @simp.asm_rewrite_tac(
-    @list.List([@arith.mult_clauses(), @calc_num.arith()]),
+    @list.List([@arith.thm("MULT_CLAUSES"), @calc_num.thm("ARITH")]),
   )
   let t5 = @class.asm_cases_tac(@term_syntax.parse_term("(m : Num) == 1"))
   let t4 = @simp.asm_rewrite_tac(
-    @list.List([@arith.mult_clauses(), @calc_num.arith()]),
+    @list.List([@arith.thm("MULT_CLAUSES"), @calc_num.thm("ARITH")]),
   )
   let t3 = @class.asm_cases_tac(@term_syntax.parse_term("(n : Num) == 0"))
   let t2 = @simp.asm_rewrite_tac(
-    @list.List([@arith.mult_clauses(), @calc_num.arith()]),
+    @list.List([@arith.thm("MULT_CLAUSES"), @calc_num.thm("ARITH")]),
   )
   let t1 = @class.asm_cases_tac(@term_syntax.parse_term("(m : Num) == 0"))
   let t11 = @tactics.then_tac(
@@ -69,12 +75,6 @@ fn step_1() -> Unit raise {
 }
 
 ///|
-/// `MULT_EQ_2`
-pub fn mult_eq_2() -> @kernel.Thm {
-  thm_store.get("MULT_EQ_2")
-}
-
-///|
 /// modmul_group
 fn step_2() -> Unit raise {
   thm_store.set("modmul_group",
@@ -85,15 +85,9 @@ fn step_2() -> Unit raise {
 }
 
 ///|
-/// `modmul_group`
-pub fn modmul_group() -> @kernel.Thm {
-  thm_store.get("modmul_group")
-}
-
-///|
 /// MODMUL_GROUP
 fn step_3() -> Unit raise {
-  let t36 = @meson.meson_tac(@list.List([@prime.coprime_sym()]))
+  let t36 = @meson.meson_tac(@list.List([@prime.thm("COPRIME_SYM")]))
   let t35 = @simp.asm_simp_tac(
     @list.List([@int.arith_rule(@term_syntax.parse_term("2 <= (n : Num) → 1 < n"))]),
   )
@@ -101,21 +95,21 @@ fn step_3() -> Unit raise {
     @tactics.then_tac(
       @simp.rewrite_tac(
         @list.List([
-          @pocklington.mod_unique(),
-          @pocklington.inverse_mod_rmul_eq(),
-          @pocklington.inverse_mod_lmul_eq(),
+          @pocklington.thm("MOD_UNIQUE"),
+          @pocklington.thm("INVERSE_MOD_RMUL_EQ"),
+          @pocklington.thm("INVERSE_MOD_LMUL_EQ"),
         ]),
       ),
       t35,
     ),
     t36,
   )
-  let t38 = @simp.simp_tac(@list.List([@arith.mult_clauses(), @arith.mod_lt()]))
-  let t34 = @simp.rewrite_tac(@list.List([@arith.mult_assoc()]))
-  let t33 = @simp.rewrite_tac(@list.List([@arith.mod_mult_mod2()]))
-  let t32 = @simp.rewrite_tac(@list.List([@arith.mod_mod_refl()]))
+  let t38 = @simp.simp_tac(@list.List([@arith.thm("MULT_CLAUSES"), @arith.thm("MOD_LT")]))
+  let t34 = @simp.rewrite_tac(@list.List([@arith.thm("MULT_ASSOC")]))
+  let t33 = @simp.rewrite_tac(@list.List([@arith.thm("MOD_MULT_MOD2")]))
+  let t32 = @simp.rewrite_tac(@list.List([@arith.thm("MOD_MOD_REFL")]))
   let t31 = @simp.once_rewrite_tac(
-    @list.List([@equal.gsym(@arith.mod_mult_mod2())]),
+    @list.List([@equal.gsym(@arith.thm("MOD_MULT_MOD2"))]),
   )
   let t39 = @tactics.then_tac(
     @tactics.then_tac(
@@ -129,16 +123,16 @@ fn step_3() -> Unit raise {
   )
   let t30 = @simp.asm_simp_tac(
     @list.List([
-      @arith.mod_lt_eq(),
+      @arith.thm("MOD_LT_EQ"),
       @int.arith_rule(@term_syntax.parse_term("2 <= (n : Num) → !(n == 0)")),
     ]),
   )
   let t40 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([@int.coprime_lmod(), @prime.coprime_lmul()])),
+    @simp.rewrite_tac(@list.List([@int.thm("COPRIME_LMOD"), @prime.thm("COPRIME_LMUL")])),
     t30,
   )
-  let t29 = @meson.asm_meson_tac(@list.List([@prime.coprime_sym()]))
-  let t28 = @simp.rewrite_tac(@list.List([@pocklington.inverse_mod_lmul_eq()]))
+  let t29 = @meson.asm_meson_tac(@list.List([@prime.thm("COPRIME_SYM")]))
+  let t28 = @simp.rewrite_tac(@list.List([@pocklington.thm("INVERSE_MOD_LMUL_EQ")]))
   let t27 = @tactics.exists_tac(@term_syntax.parse_term("(m : Num)"))
   let t26 = @tactics.match_mp_tac(
     @int.number_rule(
@@ -146,7 +140,7 @@ fn step_3() -> Unit raise {
     ),
   )
   let t25 = @simp.asm_rewrite_tac(
-    @list.List([@pocklington.inverse_mod_bound()]),
+    @list.List([@pocklington.thm("INVERSE_MOD_BOUND")]),
   )
   let t41 = @list.List([
     @tactics.then_tac(
@@ -177,23 +171,23 @@ fn step_3() -> Unit raise {
   let t23 = @simp.rewrite_tac(
     @list.List([
       @int.number_rule(@term_syntax.parse_term("coprime((1, (n : Num)))")),
-      @pair.pair_eq(),
+      @pair.thm("PAIR_EQ"),
     ]),
   )
   let t22 = @simp.asm_rewrite_tac(
     @list.List([
-      @sets.in_elim_thm(),
+      @sets.thm("IN_ELIM_THM"),
       @int.arith_rule(@term_syntax.parse_term("(1 < (n : Num)) == (2 <= n)")),
     ]),
   )
-  let t20 = @equal.gsym(@bool.conjunct2(@grouptheory.group_tybij()))
-  let t21 = @simp.rewrite_tac(@list.List([@equal.gsym(@pair.pair_eq()), t20]))
+  let t20 = @equal.gsym(@bool.conjunct2(@grouptheory.thm("group_tybij")))
+  let t21 = @simp.rewrite_tac(@list.List([@equal.gsym(@pair.thm("PAIR_EQ")), t20]))
   let t19 = @simp.rewrite_tac(
     @list.List([
-      @grouptheory.group_carrier(),
-      @grouptheory.group_id(),
-      @grouptheory.group_inv(),
-      @grouptheory.group_mul(),
+      @grouptheory.thm("group_carrier"),
+      @grouptheory.thm("group_id"),
+      @grouptheory.thm("group_inv"),
+      @grouptheory.thm("group_mul"),
     ]),
   )
   let t17 = @tactics.rule_assum_tac(
@@ -202,18 +196,18 @@ fn step_3() -> Unit raise {
     ),
   )
   let t16 = @simp.asm_rewrite_tac(
-    @list.List([@class.fun_eq_thm(), @pocklington.inverse_mod()]),
+    @list.List([@class.thm("FUN_EQ_THM"), @pocklington.thm("inverse_mod")]),
   )
   let t18 = @list.List([
     @tactics.then_tac(
-      @simp.rewrite_tac(@list.List([@grouptheory.singleton_group_v1()])),
+      @simp.rewrite_tac(@list.List([@grouptheory.thm("SINGLETON_GROUP")])),
       t16,
     ),
     t17,
   ])
   let t15 = @simp.asm_rewrite_tac(@list.List([]))
   let t14 = @class.asm_cases_tac(@term_syntax.parse_term("(n : Num) <= 1"))
-  let t13 = @simp.rewrite_tac(@list.List([modmul_group()]))
+  let t13 = @simp.rewrite_tac(@list.List([thm_store.get("modmul_group")]))
   let t12 = @tactics.x_gen_tac(@term_syntax.parse_term("(n : Num)"))
   let t42 = @tactics.thenl(
     @tactics.then_tac(
@@ -227,7 +221,7 @@ fn step_3() -> Unit raise {
                     @tactics.then_tac(
                       @tactics.then_tac(
                         @simp.rewrite_tac(
-                          @list.List([@theorems.and_forall_thm()]),
+                          @list.List([@theorems.thm("AND_FORALL_THM")]),
                         ),
                         t12,
                       ),
@@ -260,25 +254,19 @@ fn step_3() -> Unit raise {
 }
 
 ///|
-/// `MODMUL_GROUP`
-pub fn modmul_group_v1() -> @kernel.Thm {
-  thm_store.get("MODMUL_GROUP")
-}
-
-///|
 /// FINITE_MODMUL_GROUP
 fn step_4() -> Unit raise {
   let t46 = @simp.rewrite_tac(
     @list.List([
-      @iterate.finite_numseg(),
-      @sets.subset(),
-      @sets.in_elim_thm(),
-      @iterate.in_numseg(),
+      @iterate.thm("FINITE_NUMSEG"),
+      @sets.thm("SUBSET"),
+      @sets.thm("IN_ELIM_THM"),
+      @iterate.thm("IN_NUMSEG"),
     ]),
   )
   let t45 = @tactics.exists_tac(@term_syntax.parse_term("op_dot_dot(0, (n : Num))"))
-  let t44 = @tactics.match_mp_tac(@sets.finite_subset())
-  let t43 = @simp.asm_rewrite_tac(@list.List([@sets.finite_sing()]))
+  let t44 = @tactics.match_mp_tac(@sets.thm("FINITE_SUBSET"))
+  let t43 = @simp.asm_rewrite_tac(@list.List([@sets.thm("FINITE_SING")]))
   let t47 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -287,7 +275,7 @@ fn step_4() -> Unit raise {
             @tactics.then_tac(
               @tactics.then_tac(
                 @tactics.gen_tac,
-                @simp.rewrite_tac(@list.List([modmul_group_v1()])),
+                @simp.rewrite_tac(@list.List([thm_store.get("MODMUL_GROUP")])),
               ),
               @class.cond_cases_tac,
             ),
@@ -310,27 +298,21 @@ fn step_4() -> Unit raise {
 }
 
 ///|
-/// `FINITE_MODMUL_GROUP`
-pub fn finite_modmul_group() -> @kernel.Thm {
-  thm_store.get("FINITE_MODMUL_GROUP")
-}
-
-///|
 /// ORDER_MODMUL_GROUP
 fn step_5() -> Unit raise {
-  let t53 = @simp.rewrite_tac(@list.List([@pocklington.phi_alt()]))
-  let t52 = @simp.once_rewrite_tac(@list.List([@theorems.conj_sym()]))
+  let t53 = @simp.rewrite_tac(@list.List([@pocklington.thm("PHI_ALT")]))
+  let t52 = @simp.once_rewrite_tac(@list.List([@theorems.thm("CONJ_SYM")]))
   let t51 = @simp.asm_rewrite_tac(
     @list.List([
       @int.arith_rule(@term_syntax.parse_term("((n : Num) <= 1) == (n == 0 || n == 1)")),
     ]),
   )
   let t50 = @simp.asm_rewrite_tac(
-    @list.List([@arith.le_refl(), @pocklington.phi_1(), @sets.card_sing()]),
+    @list.List([@arith.thm("LE_REFL"), @pocklington.thm("PHI_1"), @sets.thm("CARD_SING")]),
   )
   let t49 = @class.asm_cases_tac(@term_syntax.parse_term("(n : Num) == 1"))
   let t48 = @simp.asm_rewrite_tac(
-    @list.List([modmul_group_v1(), @arith.le_0(), @sets.card_sing()]),
+    @list.List([thm_store.get("MODMUL_GROUP"), @arith.thm("LE_0"), @sets.thm("CARD_SING")]),
   )
   let t54 = @tactics.then_tac(
     @tactics.then_tac(
@@ -360,17 +342,11 @@ fn step_5() -> Unit raise {
 }
 
 ///|
-/// `ORDER_MODMUL_GROUP`
-pub fn order_modmul_group() -> @kernel.Thm {
-  thm_store.get("ORDER_MODMUL_GROUP")
-}
-
-///|
 /// HAS_SIZE_MODMUL_GROUP
 fn step_6() -> Unit raise {
-  let t55 = @simp.simp_tac(@list.List([order_modmul_group()]))
+  let t55 = @simp.simp_tac(@list.List([thm_store.get("ORDER_MODMUL_GROUP")]))
   let t56 = @tactics.then_tac(
-    @simp.simp_tac(@list.List([@sets.has_size(), finite_modmul_group()])),
+    @simp.simp_tac(@list.List([@sets.thm("HAS_SIZE"), thm_store.get("FINITE_MODMUL_GROUP")])),
     t55,
   )
   thm_store.set("HAS_SIZE_MODMUL_GROUP",
@@ -382,15 +358,9 @@ fn step_6() -> Unit raise {
 }
 
 ///|
-/// `HAS_SIZE_MODMUL_GROUP`
-pub fn has_size_modmul_group() -> @kernel.Thm {
-  thm_store.get("HAS_SIZE_MODMUL_GROUP")
-}
-
-///|
 /// ABELIAN_MODMUL_GROUP
 fn step_7() -> Unit raise {
-  let t59 = @simp.rewrite_tac(@list.List([@arith.mult_sym()]))
+  let t59 = @simp.rewrite_tac(@list.List([@arith.thm("MULT_SYM")]))
   let t58 = @simp.asm_rewrite_tac(@list.List([]))
   let t57 = @tactics.repeat_tac(@tactics.gen_tac)
   let t60 = @tactics.then_tac(
@@ -400,7 +370,7 @@ fn step_7() -> Unit raise {
           @tactics.then_tac(
             @tactics.gen_tac,
             @simp.rewrite_tac(
-              @list.List([@grouptheory.abelian_group(), modmul_group_v1()]),
+              @list.List([@grouptheory.thm("abelian_group"), thm_store.get("MODMUL_GROUP")]),
             ),
           ),
           t57,
@@ -417,17 +387,11 @@ fn step_7() -> Unit raise {
 }
 
 ///|
-/// `ABELIAN_MODMUL_GROUP`
-pub fn abelian_modmul_group() -> @kernel.Thm {
-  thm_store.get("ABELIAN_MODMUL_GROUP")
-}
-
-///|
 /// TRIVIAL_MODMUL_GROUP
 fn step_8() -> Unit raise {
   let t69 = @list.List([
     @tactics.all_tac,
-    @tactics.match_mp_tac(@pocklington.phi_lowerbound_2()),
+    @tactics.match_mp_tac(@pocklington.thm("PHI_LOWERBOUND_2")),
   ])
   let t68 = @tactics.match_mp_tac(
     @int.arith_rule(
@@ -435,16 +399,16 @@ fn step_8() -> Unit raise {
     ),
   )
   let t67 = @simp.asm_rewrite_tac(
-    @list.List([@pocklington.phi_2(), @calc_num.arith()]),
+    @list.List([@pocklington.thm("PHI_2"), @calc_num.thm("ARITH")]),
   )
   let t66 = @class.asm_cases_tac(@term_syntax.parse_term("(n : Num) == 2"))
   let t65 = @simp.asm_rewrite_tac(
-    @list.List([@pocklington.phi_1(), @calc_num.arith()]),
+    @list.List([@pocklington.thm("PHI_1"), @calc_num.thm("ARITH")]),
   )
   let t64 = @class.asm_cases_tac(@term_syntax.parse_term("(n : Num) == 1"))
-  let t63 = @simp.asm_rewrite_tac(@list.List([@calc_num.arith()]))
-  let t62 = @simp.rewrite_tac(@list.List([order_modmul_group()]))
-  let t61 = @simp.rewrite_tac(@list.List([finite_modmul_group()]))
+  let t63 = @simp.asm_rewrite_tac(@list.List([@calc_num.thm("ARITH")]))
+  let t62 = @simp.rewrite_tac(@list.List([thm_store.get("ORDER_MODMUL_GROUP")]))
+  let t61 = @simp.rewrite_tac(@list.List([thm_store.get("FINITE_MODMUL_GROUP")]))
   let t70 = @tactics.then_tac(
     @tactics.thenl(
       @tactics.then_tac(
@@ -461,8 +425,8 @@ fn step_8() -> Unit raise {
                             @tactics.gen_tac,
                             @simp.rewrite_tac(
                               @list.List([
-                                @grouptheory.trivial_group_has_size_1(),
-                                @sets.has_size(),
+                                @grouptheory.thm("TRIVIAL_GROUP_HAS_SIZE_1"),
+                                @sets.thm("HAS_SIZE"),
                               ]),
                             ),
                           ),
@@ -499,30 +463,24 @@ fn step_8() -> Unit raise {
 }
 
 ///|
-/// `TRIVIAL_MODMUL_GROUP`
-pub fn trivial_modmul_group() -> @kernel.Thm {
-  thm_store.get("TRIVIAL_MODMUL_GROUP")
-}
-
-///|
 /// GROUP_HOMOMORPHISM_PROD_MODMUL_GROUP
 fn step_9() -> Unit raise {
-  let t77 = @simp.rewrite_tac(@list.List([@arith.mod_mult_mod2()]))
+  let t77 = @simp.rewrite_tac(@list.List([@arith.thm("MOD_MULT_MOD2")]))
   let t76 = @simp.simp_tac(
     @list.List([
-      @prime.coprime_rmul(),
-      @arith.mod_mod(),
-      @simp.once_rewrite_rule(@list.List([@arith.mult_sym()]))(@arith.mod_mod()),
+      @prime.thm("COPRIME_RMUL"),
+      @arith.thm("MOD_MOD"),
+      @simp.once_rewrite_rule(@list.List([@arith.thm("MULT_SYM")]))(@arith.thm("MOD_MOD")),
     ]),
   )
   let t75 = @simp.asm_simp_tac(
     @list.List([
-      @arith.mult_eq_0(),
-      @arith.mult_eq_1(),
-      @sets.in_elim_thm(),
-      @arith.mod_lt_eq(),
-      @int.coprime_lmod(),
-      @pair.pair_eq(),
+      @arith.thm("MULT_EQ_0"),
+      @arith.thm("MULT_EQ_1"),
+      @sets.thm("IN_ELIM_THM"),
+      @arith.thm("MOD_LT_EQ"),
+      @int.thm("COPRIME_LMOD"),
+      @pair.thm("PAIR_EQ"),
       @int.arith_rule(@term_syntax.parse_term("2 <= (n : Num) → !(n == 0) && !(n == 1)")),
     ]),
   )
@@ -531,19 +489,19 @@ fn step_9() -> Unit raise {
       @int.arith_rule(@term_syntax.parse_term("((n : Num) <= 1) == (n == 0 || n == 1)")),
     ]),
   )
-  let t73 = @simp.rewrite_tac(@list.List([modmul_group_v1()]))
+  let t73 = @simp.rewrite_tac(@list.List([thm_store.get("MODMUL_GROUP")]))
   let t72 = @simp.rewrite_tac(
     @list.List([
-      @sets.forall_in_image(),
-      @pair.forall_pair_thm(),
-      @sets.in_cross(),
+      @sets.thm("FORALL_IN_IMAGE"),
+      @pair.thm("FORALL_PAIR_THM"),
+      @sets.thm("IN_CROSS"),
     ]),
   )
   let t71 = @simp.rewrite_tac(
     @list.List([
-      @grouptheory.group_homomorphism_v1(),
-      @grouptheory.prod_group_v1(),
-      @sets.subset(),
+      @grouptheory.thm("GROUP_HOMOMORPHISM"),
+      @grouptheory.thm("PROD_GROUP"),
+      @sets.thm("SUBSET"),
     ]),
   )
   let t78 = @tactics.then_tac(
@@ -574,12 +532,6 @@ fn step_9() -> Unit raise {
 }
 
 ///|
-/// `GROUP_HOMOMORPHISM_PROD_MODMUL_GROUP`
-pub fn group_homomorphism_prod_modmul_group() -> @kernel.Thm {
-  thm_store.get("GROUP_HOMOMORPHISM_PROD_MODMUL_GROUP")
-}
-
-///|
 /// GROUP_ISOMORPHISM_PROD_MODMUL_GROUP
 fn step_10() -> Unit raise {
   let t103 = @meson.asm_meson_tac(
@@ -591,13 +543,13 @@ fn step_10() -> Unit raise {
   )
   let t102 = @simp.asm_rewrite_tac(@list.List([]))
   let t101 = @tactics.exists_tac(@term_syntax.parse_term("(m : Num) * (n : Num)"))
-  let t100 = @tactics.match_mp_tac(@pocklington.cong_imp_eq())
+  let t100 = @tactics.match_mp_tac(@pocklington.thm("CONG_IMP_EQ"))
   let t99 = @tactics.repeat_tac(@tactics.strip_tac)
   let t98 = @simp.rewrite_tac(
     @list.List([
-      @pair.pair_eq(),
-      @sets.in_elim_thm(),
-      @equal.gsym(@int.cong_v1()),
+      @pair.thm("PAIR_EQ"),
+      @sets.thm("IN_ELIM_THM"),
+      @equal.gsym(@int.thm("CONG")),
     ]),
   )
   let t96 = @int.arith_rule(
@@ -605,17 +557,17 @@ fn step_10() -> Unit raise {
   )
   let t97 = @simp.asm_simp_tac(
     @list.List([
-      modmul_group_v1(),
-      @arith.mult_eq_0(),
-      @arith.mult_eq_1(),
+      thm_store.get("MODMUL_GROUP"),
+      @arith.thm("MULT_EQ_0"),
+      @arith.thm("MULT_EQ_1"),
       @int.arith_rule(@term_syntax.parse_term("((n : Num) <= 1) == (n == 0 || n == 1)")),
       t96,
     ]),
   )
   let t95 = @simp.asm_simp_tac(
-    @list.List([group_homomorphism_prod_modmul_group()]),
+    @list.List([thm_store.get("GROUP_HOMOMORPHISM_PROD_MODMUL_GROUP")]),
   )
-  let t94 = @simp.rewrite_tac(@list.List([@grouptheory.group_monomorphism()]))
+  let t94 = @simp.rewrite_tac(@list.List([@grouptheory.thm("group_monomorphism")]))
   let t93 = @tactics.disch_then(fn(
     x90 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -665,13 +617,13 @@ fn step_10() -> Unit raise {
   let t88 = @int.arith_rule(@term_syntax.parse_term("2 <= (n : Num) → !(n == 0)"))
   let t89 = @simp.asm_simp_tac(
     @list.List([
-      order_modmul_group(),
-      @grouptheory.finite_prod_group(),
-      finite_modmul_group(),
-      @arith.mult_eq_0(),
-      @bool.conjunct1(@grouptheory.prod_group_v1()),
-      @sets.card_cross(),
-      @pocklington.phi_multiplicative(),
+      thm_store.get("ORDER_MODMUL_GROUP"),
+      @grouptheory.thm("FINITE_PROD_GROUP"),
+      thm_store.get("FINITE_MODMUL_GROUP"),
+      @arith.thm("MULT_EQ_0"),
+      @bool.conjunct1(@grouptheory.thm("PROD_GROUP")),
+      @sets.thm("CARD_CROSS"),
+      @pocklington.thm("PHI_MULTIPLICATIVE"),
       t88,
     ]),
   )
@@ -679,7 +631,7 @@ fn step_10() -> Unit raise {
     fn(x82 : @kernel.Term) -> @kernel.Term raise {
       @equal.lhand(@kernel.rand(x82))
     },
-    @grouptheory.group_isomorphism_eq_monomorphism_finite(),
+    @grouptheory.thm("GROUP_ISOMORPHISM_EQ_MONOMORPHISM_FINITE"),
   )
   let t104 = @tactics.then_tac(
     @tactics.then_tac(
@@ -902,20 +854,14 @@ fn step_10() -> Unit raise {
 }
 
 ///|
-/// `GROUP_ISOMORPHISM_PROD_MODMUL_GROUP`
-pub fn group_isomorphism_prod_modmul_group() -> @kernel.Thm {
-  thm_store.get("GROUP_ISOMORPHISM_PROD_MODMUL_GROUP")
-}
-
-///|
 /// ISOMORPHIC_GROUP_MODMUL_GROUP
 fn step_11() -> Unit raise {
   let t128 = @simp.asm_rewrite_tac(@list.List([]))
-  let t127 = @tactics.match_mp_tac(group_isomorphism_prod_modmul_group())
+  let t127 = @tactics.match_mp_tac(thm_store.get("GROUP_ISOMORPHISM_PROD_MODMUL_GROUP"))
   let t126 = @tactics.exists_tac(@term_syntax.parse_term("(a : Num) => (MOD(a, (m : Num)), MOD(a, (n : Num)))"))
-  let t125 = @simp.rewrite_tac(@list.List([@grouptheory.isomorphic_group()]))
+  let t125 = @simp.rewrite_tac(@list.List([@grouptheory.thm("isomorphic_group")]))
   let t124 = @simp.once_rewrite_tac(
-    @list.List([@grouptheory.isomorphic_group_sym()]),
+    @list.List([@grouptheory.thm("ISOMORPHIC_GROUP_SYM")]),
   )
   let t122 = @tactics.disch_then(fn(
     _ : @kernel.Thm,
@@ -941,11 +887,11 @@ fn step_11() -> Unit raise {
     @tactics.all_tac
   })
   let t123 = @list.List([
-    @meson.asm_meson_tac(@list.List([@prime.coprime_refl()])),
+    @meson.asm_meson_tac(@list.List([@prime.thm("COPRIME_REFL")])),
     t122,
   ])
   let t120 = @simp.asm_rewrite_tac(
-    @list.List([@arith.mult_eq_0(), @arith.mult_eq_1(), mult_eq_2()]),
+    @list.List([@arith.thm("MULT_EQ_0"), @arith.thm("MULT_EQ_1"), thm_store.get("MULT_EQ_2")]),
   )
   let t119 = @simp.asm_rewrite_tac(
     @list.List([
@@ -956,28 +902,28 @@ fn step_11() -> Unit raise {
   )
   let t118 = @simp.asm_simp_tac(
     @list.List([
-      @arith.mult_clauses(),
-      @grouptheory.isomorphic_prod_trivial_group(),
-      trivial_modmul_group(),
-      @calc_num.arith(),
+      @arith.thm("MULT_CLAUSES"),
+      @grouptheory.thm("ISOMORPHIC_PROD_TRIVIAL_GROUP"),
+      thm_store.get("TRIVIAL_MODMUL_GROUP"),
+      @calc_num.thm("ARITH"),
     ]),
   )
   let t117 = @class.asm_cases_tac(@term_syntax.parse_term("(n : Num) == 1"))
   let t116 = @simp.asm_simp_tac(
     @list.List([
-      @arith.mult_clauses(),
-      @grouptheory.isomorphic_prod_trivial_group(),
-      trivial_modmul_group(),
-      @calc_num.arith(),
+      @arith.thm("MULT_CLAUSES"),
+      @grouptheory.thm("ISOMORPHIC_PROD_TRIVIAL_GROUP"),
+      thm_store.get("TRIVIAL_MODMUL_GROUP"),
+      @calc_num.thm("ARITH"),
     ]),
   )
   let t115 = @class.asm_cases_tac(@term_syntax.parse_term("(m : Num) == 1"))
   let t114 = @simp.asm_simp_tac(
-    @list.List([@prime.coprime_0(), @calc_num.arith()]),
+    @list.List([@prime.thm("COPRIME_0"), @calc_num.thm("ARITH")]),
   )
   let t113 = @class.asm_cases_tac(@term_syntax.parse_term("(n : Num) == 0"))
   let t112 = @simp.asm_simp_tac(
-    @list.List([@prime.coprime_0(), @calc_num.arith()]),
+    @list.List([@prime.thm("COPRIME_0"), @calc_num.thm("ARITH")]),
   )
   let t111 = @class.asm_cases_tac(@term_syntax.parse_term("(m : Num) == 0"))
   let t110 = @tactics.pop_assum(fn(
@@ -1027,11 +973,11 @@ fn step_11() -> Unit raise {
     }
   })
   let t106 = @simp.rewrite_tac(
-    @list.List([@grouptheory.trivial_prod_group(), trivial_modmul_group()]),
+    @list.List([@grouptheory.thm("TRIVIAL_PROD_GROUP"), thm_store.get("TRIVIAL_MODMUL_GROUP")]),
   )
   let t105 = @tactics.match_mp_tac(
     @meson.meson(
-      @list.List([@grouptheory.isomorphic_trivial_groups()]),
+      @list.List([@grouptheory.thm("ISOMORPHIC_TRIVIAL_GROUPS")]),
       @term_syntax.parse_term("trivial_group((G : Group[_])) == trivial_group((H : Group[_])) && (!trivial_group(G) && !trivial_group(H) → isomorphic_group(G, H)) → isomorphic_group(G, H)"),
     ),
   )
@@ -1113,22 +1059,16 @@ fn step_11() -> Unit raise {
 }
 
 ///|
-/// `ISOMORPHIC_GROUP_MODMUL_GROUP`
-pub fn isomorphic_group_modmul_group() -> @kernel.Thm {
-  thm_store.get("ISOMORPHIC_GROUP_MODMUL_GROUP")
-}
-
-///|
 /// GROUP_POW_MODMUL_GROUP
 fn step_12() -> Unit raise {
   let t133 = @meson.meson_tac(
     @list.List([
-      @arith.mod_mult_mod2(),
-      @arith.mod_mod_refl(),
-      @arith.mod_exp_mod(),
+      @arith.thm("MOD_MULT_MOD2"),
+      @arith.thm("MOD_MOD_REFL"),
+      @arith.thm("MOD_EXP_MOD"),
     ]),
   )
-  let t132 = @tactics.match_mp_tac(@arith.mod_lt())
+  let t132 = @tactics.match_mp_tac(@arith.thm("MOD_LT"))
   let t134 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(@tactics.conv_tac(@equal.sym_conv), t132),
@@ -1136,9 +1076,9 @@ fn step_12() -> Unit raise {
     ),
     t133,
   ])
-  let t131 = @simp.asm_rewrite_tac(@list.List([@arith.exp()]))
+  let t131 = @simp.asm_rewrite_tac(@list.List([@arith.thm("EXP")]))
   let t130 = @simp.asm_rewrite_tac(
-    @list.List([@grouptheory.group_pow(), modmul_group_v1()]),
+    @list.List([@grouptheory.thm("group_pow"), thm_store.get("MODMUL_GROUP")]),
   )
   let t135 = @tactics.thenl(
     @tactics.then_tac(
@@ -1165,17 +1105,11 @@ fn step_12() -> Unit raise {
 }
 
 ///|
-/// `GROUP_POW_MODMUL_GROUP`
-pub fn group_pow_modmul_group() -> @kernel.Thm {
-  thm_store.get("GROUP_POW_MODMUL_GROUP")
-}
-
-///|
 /// GROUP_ELEMENT_ORDER_MODMUL_GROUP
 fn step_13() -> Unit raise {
-  let t149 = @simp.asm_simp_tac(@list.List([@arith.mod_lt()]))
+  let t149 = @simp.asm_simp_tac(@list.List([@arith.thm("MOD_LT")]))
   let t148 = @tactics.rule_assum_tac(
-    @simp.rewrite_rule(@list.List([@arith.not_le()])),
+    @simp.rewrite_rule(@list.List([@arith.thm("NOT_LE")])),
   )
   let t147 = @tactics.disch_then(fn(
     _ : @kernel.Thm,
@@ -1201,10 +1135,10 @@ fn step_13() -> Unit raise {
     @tactics.all_tac
   })
   let t145 = @simp.asm_simp_tac(
-    @list.List([@sets.in_sing(), @arith.exp_one(), @int.cong_v1()]),
+    @list.List([@sets.thm("IN_SING"), @arith.thm("EXP_ONE"), @int.thm("CONG")]),
   )
-  let t144 = @simp.rewrite_tac(@list.List([modmul_group_v1()]))
-  let t143 = @simp.rewrite_tac(@list.List([group_pow_modmul_group()]))
+  let t144 = @simp.rewrite_tac(@list.List([thm_store.get("MODMUL_GROUP")]))
+  let t143 = @simp.rewrite_tac(@list.List([thm_store.get("GROUP_POW_MODMUL_GROUP")]))
   let t142 = @tactics.pop_assum(fn(
     x139 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -1253,10 +1187,10 @@ fn step_13() -> Unit raise {
   })
   let t138 = @tactics.x_gen_tac(@term_syntax.parse_term("(k : Num)"))
   let t137 = @simp.rewrite_tac(
-    @list.List([@equal.gsym(@pocklington.order_divides())]),
+    @list.List([@equal.gsym(@pocklington.thm("ORDER_DIVIDES"))]),
   )
   let t136 = @simp.asm_simp_tac(
-    @list.List([@grouptheory.group_element_order_unique()]),
+    @list.List([@grouptheory.thm("GROUP_ELEMENT_ORDER_UNIQUE")]),
   )
   let t150 = @tactics.then_tac(
     @tactics.then_tac(
@@ -1301,18 +1235,12 @@ fn step_13() -> Unit raise {
 }
 
 ///|
-/// `GROUP_ELEMENT_ORDER_MODMUL_GROUP`
-pub fn group_element_order_modmul_group() -> @kernel.Thm {
-  thm_store.get("GROUP_ELEMENT_ORDER_MODMUL_GROUP")
-}
-
-///|
 /// CYCLIC_MODMUL_GROUP
 fn step_14() -> Unit raise {
   let t186 = @simp.rewrite_tac(
-    @list.List([@int.cong_lmod(), @pocklington.cong_refl()]),
+    @list.List([@int.thm("CONG_LMOD"), @pocklington.thm("CONG_REFL")]),
   )
-  let t185 = @tactics.match_mp_tac(@pocklington.order_cong())
+  let t185 = @tactics.match_mp_tac(@pocklington.thm("ORDER_CONG"))
   let t184 = @tactics.first_x_assum(fn(
     x183 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -1383,7 +1311,7 @@ fn step_14() -> Unit raise {
   })
   let t179 = @simp.asm_simp_tac(
     @list.List([
-      @pocklington.phi_eq_0(),
+      @pocklington.thm("PHI_EQ_0"),
       @int.arith_rule(@term_syntax.parse_term("2 < (n : Num) → !(n == 0)")),
     ]),
   )
@@ -1405,18 +1333,18 @@ fn step_14() -> Unit raise {
         })(x177),
       )
     },
-    @list.List([@theorems.eq_sym_eq()]),
+    @list.List([@theorems.thm("EQ_SYM_EQ")]),
   )
   let t170 = @simp.simp_tac(
-    @list.List([@equal.gsym(@pocklington.order_eq_0())]),
+    @list.List([@equal.gsym(@pocklington.thm("ORDER_EQ_0"))]),
   )
-  let t169 = @simp.once_rewrite_tac(@list.List([@prime.coprime_sym()]))
+  let t169 = @simp.once_rewrite_tac(@list.List([@prime.thm("COPRIME_SYM")]))
   let t168 = @tactics.match_mp_tac(
     @class.taut(@term_syntax.parse_term("(!(p : Bool) → !(q : Bool)) && q → p && q")),
   )
   let t167 = @simp.asm_simp_tac(
     @list.List([
-      @arith.mod_lt_eq(),
+      @arith.thm("MOD_LT_EQ"),
       @int.arith_rule(@term_syntax.parse_term("2 < (n : Num) → !(n == 0)")),
     ]),
   )
@@ -1496,40 +1424,40 @@ fn step_14() -> Unit raise {
     })(@equal.sym(x162))
   })
   let t158 = @simp.rewrite_tac(
-    @list.List([@sets.in_elim_thm(), @class.not_imp()]),
+    @list.List([@sets.thm("IN_ELIM_THM"), @class.thm("NOT_IMP")]),
   )
   let t157 = @simp.asm_simp_tac(
     @list.List([
-      order_modmul_group(),
-      finite_modmul_group(),
-      modmul_group_v1(),
+      thm_store.get("ORDER_MODMUL_GROUP"),
+      thm_store.get("FINITE_MODMUL_GROUP"),
+      thm_store.get("MODMUL_GROUP"),
       @int.arith_rule(
         @term_syntax.parse_term("2 < (n : Num) → !(n == 0) && !(n == 1) && !(n <= 1)"),
       ),
     ]),
   )
   let t156 = @tactics.mp_tac(
-    @bool.spec(@term_syntax.parse_term("(n : Num)"), @primitive.primitive_root_exists()),
+    @bool.spec(@term_syntax.parse_term("(n : Num)"), @primitive.thm("PRIMITIVE_ROOT_EXISTS")),
   )
-  let t155 = @simp.simp_tac(@list.List([group_element_order_modmul_group()]))
+  let t155 = @simp.simp_tac(@list.List([thm_store.get("GROUP_ELEMENT_ORDER_MODMUL_GROUP")]))
   let t154 = @simp.once_rewrite_tac(
     @list.List([@class.taut(@term_syntax.parse_term("((p : Bool) && (q : Bool)) == !(p → !q)"))]),
   )
   let t153 = @simp.simp_tac(
     @list.List([
-      @grouptheory.cyclic_group_element_order(),
-      finite_modmul_group(),
+      @grouptheory.thm("CYCLIC_GROUP_ELEMENT_ORDER"),
+      thm_store.get("FINITE_MODMUL_GROUP"),
     ]),
   )
   let t151 = @tactics.rule_assum_tac(
-    @simp.rewrite_rule(@list.List([@arith.not_le()])),
+    @simp.rewrite_rule(@list.List([@arith.thm("NOT_LE")])),
   )
   let t152 = @list.List([
     @tactics.then_tac(
       @simp.asm_simp_tac(
         @list.List([
-          trivial_modmul_group(),
-          @grouptheory.trivial_imp_cyclic_group(),
+          thm_store.get("TRIVIAL_MODMUL_GROUP"),
+          @grouptheory.thm("TRIVIAL_IMP_CYCLIC_GROUP"),
         ]),
       ),
       @int.asm_arith_tac,
@@ -1611,12 +1539,6 @@ fn step_14() -> Unit raise {
       t187,
     ),
   )
-}
-
-///|
-/// `CYCLIC_MODMUL_GROUP`
-pub fn cyclic_modmul_group() -> @kernel.Thm {
-  thm_store.get("CYCLIC_MODMUL_GROUP")
 }
 
 ///|

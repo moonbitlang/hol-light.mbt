@@ -29,43 +29,43 @@ test "100/morley matches 100/morley.ml" {
   log.show_theory_trace("100/morley")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("reflect2d", () => sthm(@morley.reflect2d()))
-  log.attempt("REFLECT2D_COMPOSE", () => sthm(@morley.reflect2d_compose()))
-  log.attempt("rotate_about", () => sthm(@morley.rotate_about()))
-  log.attempt("reflect_across", () => sthm(@morley.reflect_across()))
+  log.attempt("reflect2d", () => sthm(@morley.thm("reflect2d")))
+  log.attempt("REFLECT2D_COMPOSE", () => sthm(@morley.thm("REFLECT2D_COMPOSE")))
+  log.attempt("rotate_about", () => sthm(@morley.thm("rotate_about")))
+  log.attempt("reflect_across", () => sthm(@morley.thm("reflect_across")))
   log.attempt("REFLECT_ACROSS_COMPOSE", () => {
-    sthm(@morley.reflect_across_compose())
+    sthm(@morley.thm("REFLECT_ACROSS_COMPOSE"))
   })
   log.attempt("REFLECT_ACROSS_COMPOSE_ANGLE", () => {
-    sthm(@morley.reflect_across_compose_angle())
+    sthm(@morley.thm("REFLECT_ACROSS_COMPOSE_ANGLE"))
   })
   log.attempt("REFLECT_ACROSS_COMPOSE_INVOLUTION", () => {
-    sthm(@morley.reflect_across_compose_involution())
+    sthm(@morley.thm("REFLECT_ACROSS_COMPOSE_INVOLUTION"))
   })
-  log.attempt("REFLECT_ACROSS_SYM", () => sthm(@morley.reflect_across_sym()))
-  log.attempt("ITER_ROTATE_ABOUT", () => sthm(@morley.iter_rotate_about()))
+  log.attempt("REFLECT_ACROSS_SYM", () => sthm(@morley.thm("REFLECT_ACROSS_SYM")))
+  log.attempt("ITER_ROTATE_ABOUT", () => sthm(@morley.thm("ITER_ROTATE_ABOUT")))
   log.attempt("REAL_LE_IM_DIV_CYCLIC", () => {
-    sthm(@morley.real_le_im_div_cyclic())
+    sthm(@morley.thm("REAL_LE_IM_DIV_CYCLIC"))
   })
-  log.attempt("ROTATE_ABOUT_INVERT", () => sthm(@morley.rotate_about_invert()))
+  log.attempt("ROTATE_ABOUT_INVERT", () => sthm(@morley.thm("ROTATE_ABOUT_INVERT")))
   log.attempt("ROTATE_EQ_REFLECT_LEMMA", () => {
-    sthm(@morley.rotate_eq_reflect_lemma())
+    sthm(@morley.thm("ROTATE_EQ_REFLECT_LEMMA"))
   })
   log.attempt("ROTATE_EQ_REFLECT_PI_LEMMA", () => {
-    sthm(@morley.rotate_eq_reflect_pi_lemma())
+    sthm(@morley.thm("ROTATE_EQ_REFLECT_PI_LEMMA"))
   })
   log.attempt("EQUILATERAL_TRIANGLE_ALGEBRAIC", () => {
-    sthm(@morley.equilateral_triangle_algebraic())
+    sthm(@morley.thm("EQUILATERAL_TRIANGLE_ALGEBRAIC"))
   })
-  log.attempt("AFFINE_GROUP_ITER_3", () => sthm(@morley.affine_group_iter_3()))
-  log.attempt("AFFINE_GROUP_COMPOSE", () => sthm(@morley.affine_group_compose()))
-  log.attempt("AFFINE_GROUP_I", () => sthm(@morley.affine_group_i()))
-  log.attempt("AFFINE_GROUP_EQ", () => sthm(@morley.affine_group_eq()))
+  log.attempt("AFFINE_GROUP_ITER_3", () => sthm(@morley.thm("AFFINE_GROUP_ITER_3")))
+  log.attempt("AFFINE_GROUP_COMPOSE", () => sthm(@morley.thm("AFFINE_GROUP_COMPOSE")))
+  log.attempt("AFFINE_GROUP_I", () => sthm(@morley.thm("AFFINE_GROUP_I")))
+  log.attempt("AFFINE_GROUP_EQ", () => sthm(@morley.thm("AFFINE_GROUP_EQ")))
   log.attempt("AFFINE_GROUP_ROTATE_ABOUT", () => {
-    sthm(@morley.affine_group_rotate_about())
+    sthm(@morley.thm("AFFINE_GROUP_ROTATE_ABOUT"))
   })
-  log.attempt("ALGEBRAIC_LEMMA", () => sthm(@morley.algebraic_lemma()))
-  log.attempt("MORLEY", () => sthm(@morley.morley()))
+  log.attempt("ALGEBRAIC_LEMMA", () => sthm(@morley.thm("ALGEBRAIC_LEMMA")))
+  log.attempt("MORLEY", () => sthm(@morley.thm("MORLEY")))
   // END generated theorem list
   let tm = @term_syntax.parse_term
   log.attempt("types", () => {

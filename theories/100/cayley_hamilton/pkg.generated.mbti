@@ -6,43 +6,9 @@ import {
 }
 
 // Values
-pub fn cayley_hamilton() -> @hol_light_kernel.Thm
-
-pub fn char_poly() -> @hol_light_kernel.Thm
-
-pub fn cofactor_as_matric_polynomial() -> @hol_light_kernel.Thm
-
-pub fn cofactor_entry_as_polyfun() -> @hol_light_kernel.Thm
-
-pub fn determinant_as_polyfun() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
-pub fn matric_charpoly_difference() -> @hol_light_kernel.Thm
-
-pub fn matric_poly_lemma() -> @hol_light_kernel.Thm
-
-pub fn matric_polyfun_eq_0() -> @hol_light_kernel.Thm
-
-pub fn matric_power_difference() -> @hol_light_kernel.Thm
-
-pub fn mpow() -> @hol_light_kernel.Thm
-
-pub fn mpow_1() -> @hol_light_kernel.Thm
-
-pub fn mpow_add() -> @hol_light_kernel.Thm
-
-pub fn mpow_suc() -> @hol_light_kernel.Thm
-
-pub fn polyfun_n_add() -> @hol_light_kernel.Thm
-
-pub fn polyfun_n_cmul() -> @hol_light_kernel.Thm
-
-pub fn polyfun_n_const() -> @hol_light_kernel.Thm
-
-pub fn polyfun_n_product() -> @hol_light_kernel.Thm
-
-pub fn polyfun_n_sum() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

@@ -88,7 +88,7 @@ pub fn remove_column_v1(x19 : Int64, x20 : @kernel.Thm) -> @kernel.Thm raise {
   let (rol_thm, all_thm) = @defs.interpmat_thms(mat_thm)
   let (_, part, _) = @defs.dest_all2(@kernel.concl(all_thm))
   let part_thm = @defs.partition_line_conv(@kernel.dest_comb(part).1)
-  let isigns_thms = @bool.conjuncts_rule(@simp.rewrite_rule(@list.List([@lists.all2(), part_thm]))(all_thm))
+  let isigns_thms = @bool.conjuncts_rule(@simp.rewrite_rule(@list.List([@lists.thm("ALL2"), part_thm]))(all_thm))
   let isigns_thms_p = @lib.map((x21 : @kernel.Thm) => remove_column(n, x21), isigns_thms)
   let all_thm_p = @defs.mk_all2_interpsigns(part_thm, isigns_thms_p)
   let all_thm_p_p = @simp.rewrite_rule(@list.List([@equal.gsym(part_thm)]))(all_thm_p)
@@ -134,8 +134,8 @@ pub fn duplicate_columns_v1(x27 : @kernel.Thm, x28 : @list.List[Int64]) -> @kern
   let mat_thm = x27
   let ls = x28
   if @list.List::is_empty(ls) {
-    if (mat_thm == @main_thms.empty_mat()) {
-      @main_thms.empty_mat()
+    if (mat_thm == @main_thms.thm("empty_mat")) {
+      @main_thms.thm("empty_mat")
     } else {
       raise Failure("empty duplication list")
     }
@@ -143,7 +143,7 @@ pub fn duplicate_columns_v1(x27 : @kernel.Thm, x28 : @list.List[Int64]) -> @kern
     let (rol_thm, all_thm) = @defs.interpmat_thms(mat_thm)
     let (_, part, _) = @defs.dest_all2(@kernel.concl(all_thm))
     let part_thm = @defs.partition_line_conv(@kernel.dest_comb(part).1)
-    let isigns_thms = @bool.conjuncts_rule(@simp.rewrite_rule(@list.List([@lists.all2(), part_thm]))(all_thm))
+    let isigns_thms = @bool.conjuncts_rule(@simp.rewrite_rule(@list.List([@lists.thm("ALL2"), part_thm]))(all_thm))
     let isigns_thms_p = @lib.map((x29 : @kernel.Thm) => duplicate_columns(ls, x29), isigns_thms)
     let all_thm_p = @defs.mk_all2_interpsigns(part_thm, isigns_thms_p)
     let all_thm_p_p = @simp.rewrite_rule(@list.List([@equal.gsym(part_thm)]))(all_thm_p)
@@ -187,13 +187,13 @@ pub fn unmonicize_isign(x32 : @list.List[@kernel.Term], x33 : @kernel.Thm, x34 :
   let (op, _, _) = @rqe_lib.get_binop(@kernel.concl(const_thm))
   let mp_thm = if (op == @rqe_real.rgt()) {
     if (sign == @defs.spos_tm()) {
-      @main_thms.gtpos()
+      @main_thms.thm("gtpos")
     } else {
       if (sign == @defs.sneg_tm()) {
-        @main_thms.gtneg()
+        @main_thms.thm("gtneg")
       } else {
         if (sign == @defs.szero_tm()) {
-          @main_thms.gtzero()
+          @main_thms.thm("gtzero")
         } else {
           raise Failure("bad sign")
         }
@@ -202,13 +202,13 @@ pub fn unmonicize_isign(x32 : @list.List[@kernel.Term], x33 : @kernel.Thm, x34 :
   } else {
     if (op == @rqe_real.rlt()) {
       if (sign == @defs.spos_tm()) {
-        @main_thms.ltpos()
+        @main_thms.thm("ltpos")
       } else {
         if (sign == @defs.sneg_tm()) {
-          @main_thms.ltneg()
+          @main_thms.thm("ltneg")
         } else {
           if (sign == @defs.szero_tm()) {
-            @main_thms.ltzero()
+            @main_thms.thm("ltzero")
           } else {
             raise Failure("bad sign")
           }
@@ -256,7 +256,7 @@ pub fn unmonicize_mat_v1(x44 : @list.List[@kernel.Term], x45 : @list.List[@kerne
         @kernel.concl(x50)
       })(x51))
     }, monic_thms)
-    let isigns_thms = @bool.conjuncts_rule(@simp.rewrite_rule(@list.List([@lists.all2(), part_thm]))(all_thm))
+    let isigns_thms = @bool.conjuncts_rule(@simp.rewrite_rule(@list.List([@lists.thm("ALL2"), part_thm]))(all_thm))
     let isigns_thms_p = @lib.map((x52 : @kernel.Thm) => unmonicize_isigns(vars, monic_thms, x52), isigns_thms)
     let all_thm_p = @defs.mk_all2_interpsigns(part_thm, isigns_thms_p)
     let all_thm_p_p = @simp.rewrite_rule(@list.List([@equal.gsym(part_thm)]))(all_thm_p)
@@ -300,7 +300,7 @@ pub fn swap_head_col_v1(x59 : Int64, x60 : @kernel.Thm) -> @kernel.Thm raise {
   let (rol_thm, all_thm) = @defs.interpmat_thms(mat_thm)
   let (_, part, _) = @defs.dest_all2(@kernel.concl(all_thm))
   let part_thm = @defs.partition_line_conv(@kernel.dest_comb(part).1)
-  let isigns_thms = @bool.conjuncts_rule(@simp.rewrite_rule(@list.List([@lists.all2(), part_thm]))(all_thm))
+  let isigns_thms = @bool.conjuncts_rule(@simp.rewrite_rule(@list.List([@lists.thm("ALL2"), part_thm]))(all_thm))
   let isigns_thms_p = @lib.map((x61 : @kernel.Thm) => swap_head_col_row(i, x61), isigns_thms)
   let all_thm_p = @defs.mk_all2_interpsigns(part_thm, isigns_thms_p)
   @defs.mk_interpmat_thm(rol_thm, all_thm_p)
@@ -335,8 +335,8 @@ fn step_1() -> Unit raise {
             raise Failure("LENGTH_CONV: not a list")
           } else {
             let ltm = @kernel.mk_comb(@kernel.inst(@list.List([(cty, @kernel.aty)]), alength_tm), tm)
-            let lthm = @simp.rewrite_conv(@list.List([@lists.length()]))(ltm)
-            @drule.match_mp(@main_thms.main_lem000())(lthm)
+            let lthm = @simp.rewrite_conv(@list.List([@lists.thm("LENGTH")]))(ltm)
+            @drule.match_mp(@main_thms.thm("main_lem000"))(lthm)
           }
         }
         _ => raise @lib.MatchFailure("tscript.ml:213")
@@ -372,8 +372,8 @@ fn step_2() -> Unit raise {
               raise Failure("LAST_NZ_CONV: not a list")
             } else {
               let ltm = @kernel.mk_comb(@kernel.inst(@list.List([(cty, @kernel.aty)]), alast_tm), tm)
-              let lthm = @simp.rewrite_conv(@list.List([@lists.last(), @lists.not_cons_nil()]))(ltm)
-              @rqe_tactics_ext.match_mpl(@list.List([@main_thms.main_lem001(), nz_thm, lthm]))
+              let lthm = @simp.rewrite_conv(@list.List([@lists.thm("LAST"), @lists.thm("NOT_CONS_NIL")]))(ltm)
+              @rqe_tactics_ext.match_mpl(@list.List([@main_thms.thm("main_lem001"), nz_thm, lthm]))
             }
           }
           _ => raise @lib.MatchFailure("tscript.ml:225")
@@ -415,7 +415,7 @@ pub fn[TA, TB] first(x67 : (TB) -> TA raise, x68 : @list.List[TB]) -> TA raise {
 /// `NEQ_RULE`
 pub fn neq_rule(x69 : @kernel.Thm) -> @kernel.Thm raise {
   let thm = x69
-  let thms = @bool.conjuncts_rule(@main_thms.main_lem002())
+  let thms = @bool.conjuncts_rule(@main_thms.thm("main_lem002"))
   first(fn(x70 : @kernel.Thm) -> @kernel.Thm raise {
     @drule.match_mp(x70)(thm)
   }, thms)
@@ -430,7 +430,7 @@ pub fn normal_list_conv(x71 : @kernel.Thm, x72 : @kernel.Term) -> @kernel.Thm ra
   let len_thm = length_conv(tm)
   let last_thm = last_nz_conv(nz_thm_p)(tm)
   let cthm = @bool.conj(len_thm, last_thm)
-  @rqe_tactics_ext.match_eq_mp(@equal.gsym(@simp.rewrite_rule(@list.List([@equal.gsym(@basic.neq())]))(@asym.normal_id())), cthm)
+  @rqe_tactics_ext.match_eq_mp(@equal.gsym(@simp.rewrite_rule(@list.List([@equal.gsym(@basic.thm("NEQ"))]))(@asym.thm("NORMAL_ID"))), cthm)
 }
 
 ///|
@@ -482,8 +482,8 @@ pub fn rpmat() -> Ref[@kernel.Thm] {
 ///|
 /// rppeq, rpmat
 fn step_4() -> Unit {
-  let t77 = Ref::{ val: @bool.truth() }
-  let (rppeq, rpmat) = (Ref::{ val: @bool.truth() }, t77)
+  let t77 = Ref::{ val: @bool.thm("TRUTH") }
+  let (rppeq, rpmat) = (Ref::{ val: @bool.thm("TRUTH") }, t77)
   rppeq_c.set(rppeq)
   rpmat_c.set(rpmat)
 }
@@ -575,13 +575,13 @@ pub fn unfactor_isign(x93 : @list.List[@kernel.Term], x94 : @kernel.Thm, x95 : @
     let (parity, _) = @kernel.dest_comb(@kernel.concl(par_thm))
     if (xsign == @defs.spos_tm()) {
       let mp_thm = if (psign == @defs.spos_tm()) {
-        @main_thms.factor_pos_pos()
+        @main_thms.thm("factor_pos_pos")
       } else {
         if (psign == @defs.sneg_tm()) {
-          @main_thms.factor_pos_neg()
+          @main_thms.thm("factor_pos_neg")
         } else {
           if (psign == @defs.szero_tm()) {
-            @main_thms.factor_pos_zero()
+            @main_thms.thm("factor_pos_zero")
           } else {
             raise Failure("bad sign")
           }
@@ -593,13 +593,13 @@ pub fn unfactor_isign(x93 : @list.List[@kernel.Term], x94 : @kernel.Thm, x95 : @
       if (xsign == @defs.szero_tm()) {
         let k_thm = @tactics.prove(@bool.mk_neg(@basics.mk_eq(@nums.mk_small_numeral(k), @rqe_num.nzero())), @int.arith_tac)
         let mp_thm_1 = if (psign == @defs.spos_tm()) {
-          @main_thms.factor_zero_pos()
+          @main_thms.thm("factor_zero_pos")
         } else {
           if (psign == @defs.sneg_tm()) {
-            @main_thms.factor_zero_neg()
+            @main_thms.thm("factor_zero_neg")
           } else {
             if (psign == @defs.szero_tm()) {
-              @main_thms.factor_zero_zero()
+              @main_thms.thm("factor_zero_zero")
             } else {
               raise Failure("bad sign")
             }
@@ -611,13 +611,13 @@ pub fn unfactor_isign(x93 : @list.List[@kernel.Term], x94 : @kernel.Thm, x95 : @
         if ((xsign == @defs.sneg_tm()) && (parity == @rqe_num.even_tm())) {
           let k_thm_1 = @tactics.prove(@bool.mk_neg(@basics.mk_eq(@nums.mk_small_numeral(k), @rqe_num.nzero())), @int.arith_tac)
           let mp_thm_2 = if (psign == @defs.spos_tm()) {
-            @main_thms.factor_neg_even_pos()
+            @main_thms.thm("factor_neg_even_pos")
           } else {
             if (psign == @defs.sneg_tm()) {
-              @main_thms.factor_neg_even_neg()
+              @main_thms.thm("factor_neg_even_neg")
             } else {
               if (psign == @defs.szero_tm()) {
-                @main_thms.factor_neg_even_zero()
+                @main_thms.thm("factor_neg_even_zero")
               } else {
                 raise Failure("bad sign")
               }
@@ -629,13 +629,13 @@ pub fn unfactor_isign(x93 : @list.List[@kernel.Term], x94 : @kernel.Thm, x95 : @
           if ((xsign == @defs.sneg_tm()) && (parity == @rqe_num.odd_tm())) {
             let k_thm_2 = @tactics.prove(@bool.mk_neg(@basics.mk_eq(@nums.mk_small_numeral(k), @rqe_num.nzero())), @int.arith_tac)
             let mp_thm_3 = if (psign == @defs.spos_tm()) {
-              @main_thms.factor_neg_odd_pos()
+              @main_thms.thm("factor_neg_odd_pos")
             } else {
               if (psign == @defs.sneg_tm()) {
-                @main_thms.factor_neg_odd_neg()
+                @main_thms.thm("factor_neg_odd_neg")
               } else {
                 if (psign == @defs.szero_tm()) {
-                  @main_thms.factor_neg_odd_zero()
+                  @main_thms.thm("factor_neg_odd_zero")
                 } else {
                   raise Failure("bad sign")
                 }
@@ -674,7 +674,7 @@ pub fn unfactor_mat_v1(x104 : @list.List[@kernel.Term], x105 : @list.List[@kerne
   let (rol_thm, all_thm) = @defs.interpmat_thms(mat_thm)
   let (_, part, _) = @defs.dest_all2(@kernel.concl(all_thm))
   let part_thm = @defs.partition_line_conv(@kernel.dest_comb(part).1)
-  let isigns_thms = @bool.conjuncts_rule(@simp.rewrite_rule(@list.List([@lists.all2(), part_thm]))(all_thm))
+  let isigns_thms = @bool.conjuncts_rule(@simp.rewrite_rule(@list.List([@lists.thm("ALL2"), part_thm]))(all_thm))
   let isigns_thms_p = @lib.map((x107 : @kernel.Thm) => unfactor_isigns(vars, pols, x107), isigns_thms)
   let all_thm_p = @defs.mk_all2_interpsigns(part_thm, isigns_thms_p)
   let all_thm_p_p = @simp.rewrite_rule(@list.List([@equal.gsym(part_thm)]))(all_thm_p)
@@ -800,7 +800,7 @@ pub fn[TA] matrix(x122 : @list.List[@kernel.Term], x123 : @list.List[@kernel.Ter
   let fm = x127
   matrix_count().val += 1L
   if @list.List::is_empty(pols) {
-    trapout(cont, @main_thms.empty_mat(), @list.List([]), fm)
+    trapout(cont, @main_thms.thm("empty_mat"), @list.List([]), fm)
   } else {
     if @lib.exists((x128 : @kernel.Term) => @poly_ext.is_constant(vars, x128), pols) {
       let p = @lib.find((x129 : @kernel.Term) => @poly_ext.is_constant(vars, x129), pols)
@@ -1090,11 +1090,11 @@ pub fn basic_real_qelim_conv(x214 : @list.List[@kernel.Term], x215 : @kernel.Ter
     @list.List([]),
     pols,
     cont,
-    @main_thms.empty_sgns(),
+    @main_thms.thm_list("empty_sgns"),
     (@list.List([]) : @list.List[Unit]),
     fm,
   )
-  @simp.pure_rewrite_rule(@list.List([@basic.neq()]))(ret_thm)
+  @simp.pure_rewrite_rule(@list.List([@basic.thm("NEQ")]))(ret_thm)
 }
 
 ///|

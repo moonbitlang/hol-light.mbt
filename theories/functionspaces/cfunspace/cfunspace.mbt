@@ -4,145 +4,85 @@
 let thm_store : @theory.Store = @theory.store("Functionspaces/cfunspace")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// real_of_complex
 fn step_1() -> Unit raise {
   thm_store.set("real_of_complex", @pair.new_definition(@term_syntax.parse_term("(real_of_complex : (Cart[Real, 2]) -> Real)((c : Cart[Real, 2])) == select((r : Real) => c == Cx(r))")))
 }
 
 ///|
-/// `real_of_complex`
-pub fn real_of_complex() -> @kernel.Thm {
-  thm_store.get("real_of_complex")
-}
-
-///|
 /// REAL_OF_COMPLEX
 fn step_2() -> Unit raise {
-  let t1 = @meson.meson_tac(@list.List([@complexes.real_v1(), real_of_complex()]))
+  let t1 = @meson.meson_tac(@list.List([@complexes.thm("REAL"), thm_store.get("real_of_complex")]))
   thm_store.set("REAL_OF_COMPLEX", @tactics.prove(@term_syntax.parse_term("∀ c : Cart[Real, 2], real(c) → Cx(real_of_complex(c)) == c"), t1))
-}
-
-///|
-/// `REAL_OF_COMPLEX`
-pub fn real_of_complex_v1() -> @kernel.Thm {
-  thm_store.get("REAL_OF_COMPLEX")
 }
 
 ///|
 /// REAL_OF_COMPLEX_RE
 fn step_3() -> Unit raise {
-  let t2 = @meson.meson_tac(@list.List([@complexes.re_cx(), real_of_complex_v1()]))
+  let t2 = @meson.meson_tac(@list.List([@complexes.thm("RE_CX"), thm_store.get("REAL_OF_COMPLEX")]))
   thm_store.set("REAL_OF_COMPLEX_RE", @tactics.prove(@term_syntax.parse_term("∀ c : Cart[Real, 2], real(c) → real_of_complex(c) == Re(c)"), t2))
-}
-
-///|
-/// `REAL_OF_COMPLEX_RE`
-pub fn real_of_complex_re() -> @kernel.Thm {
-  thm_store.get("REAL_OF_COMPLEX_RE")
 }
 
 ///|
 /// REAL_OF_COMPLEX_CX
 fn step_4() -> Unit raise {
-  let t3 = @simp.simp_tac(@list.List([@complexes.real_cx(), real_of_complex_re(), @complexes.re_cx()]))
+  let t3 = @simp.simp_tac(@list.List([@complexes.thm("REAL_CX"), thm_store.get("REAL_OF_COMPLEX_RE"), @complexes.thm("RE_CX")]))
   thm_store.set("REAL_OF_COMPLEX_CX", @tactics.prove(@term_syntax.parse_term("∀ r : Real, real_of_complex(Cx(r)) == r"), t3))
-}
-
-///|
-/// `REAL_OF_COMPLEX_CX`
-pub fn real_of_complex_cx() -> @kernel.Thm {
-  thm_store.get("REAL_OF_COMPLEX_CX")
 }
 
 ///|
 /// REAL_OF_COMPLEX_NORM
 fn step_5() -> Unit raise {
-  let t4 = @impconv.imp_rewrite_tac(@list.List([@complexes.real_norm(), real_of_complex_re()]))
+  let t4 = @impconv.imp_rewrite_tac(@list.List([@complexes.thm("REAL_NORM"), thm_store.get("REAL_OF_COMPLEX_RE")]))
   thm_store.set("REAL_OF_COMPLEX_NORM", @tactics.prove(@term_syntax.parse_term("∀ c : Cart[Real, 2], real(c) → norm(c) == abs(real_of_complex(c))"), t4))
-}
-
-///|
-/// `REAL_OF_COMPLEX_NORM`
-pub fn real_of_complex_norm() -> @kernel.Thm {
-  thm_store.get("REAL_OF_COMPLEX_NORM")
 }
 
 ///|
 /// REAL_OF_COMPLEX_ADD
 fn step_6() -> Unit raise {
-  let t5 = @meson.meson_tac(@list.List([@complexes.real_add(), real_of_complex_re(), @complexes.re_add()]))
+  let t5 = @meson.meson_tac(@list.List([@complexes.thm("REAL_ADD"), thm_store.get("REAL_OF_COMPLEX_RE"), @complexes.thm("RE_ADD")]))
   thm_store.set("REAL_OF_COMPLEX_ADD", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, 2], ∀ y : Cart[Real, 2], real(x) && real(y) → real_of_complex(x + y) == real_of_complex(x) + real_of_complex(y)"), t5))
-}
-
-///|
-/// `REAL_OF_COMPLEX_ADD`
-pub fn real_of_complex_add() -> @kernel.Thm {
-  thm_store.get("REAL_OF_COMPLEX_ADD")
 }
 
 ///|
 /// REAL_OF_COMPLEX_SUB
 fn step_7() -> Unit raise {
-  let t6 = @meson.meson_tac(@list.List([@complexes.real_sub(), real_of_complex_re(), @complexes.re_sub()]))
+  let t6 = @meson.meson_tac(@list.List([@complexes.thm("REAL_SUB"), thm_store.get("REAL_OF_COMPLEX_RE"), @complexes.thm("RE_SUB")]))
   thm_store.set("REAL_OF_COMPLEX_SUB", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, 2], ∀ y : Cart[Real, 2], real(x) && real(y) → real_of_complex(x - y) == real_of_complex(x) - real_of_complex(y)"), t6))
-}
-
-///|
-/// `REAL_OF_COMPLEX_SUB`
-pub fn real_of_complex_sub() -> @kernel.Thm {
-  thm_store.get("REAL_OF_COMPLEX_SUB")
 }
 
 ///|
 /// REAL_OF_COMPLEX_ZERO
 fn step_8() -> Unit raise {
-  let t7 = @meson.meson_tac(@list.List([real_of_complex_re(), @complexes.real(), @complexes.simple_complex_arith(@term_syntax.parse_term("Im((x : Cart[Real, 2])) == real_of_num(0) → (Re(x) == real_of_num(0)) == (x == Cx(real_of_num(0)))"))]))
+  let t7 = @meson.meson_tac(@list.List([thm_store.get("REAL_OF_COMPLEX_RE"), @complexes.thm("real"), @complexes.simple_complex_arith(@term_syntax.parse_term("Im((x : Cart[Real, 2])) == real_of_num(0) → (Re(x) == real_of_num(0)) == (x == Cx(real_of_num(0)))"))]))
   thm_store.set("REAL_OF_COMPLEX_ZERO", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, 2], ∀ y : _, real(x) → (real_of_complex(x) == real_of_num(0)) == (x == Cx(real_of_num(0)))"), t7))
-}
-
-///|
-/// `REAL_OF_COMPLEX_ZERO`
-pub fn real_of_complex_zero() -> @kernel.Thm {
-  thm_store.get("REAL_OF_COMPLEX_ZERO")
 }
 
 ///|
 /// REAL_MUL
 fn step_9() -> Unit raise {
-  let t8 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@complexes.real()])), @complexes.simple_complex_arith_tac)
+  let t8 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@complexes.thm("real")])), @complexes.simple_complex_arith_tac)
   thm_store.set("REAL_MUL", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, 2], ∀ y : Cart[Real, 2], real(x) && real(y) → real(x * y)"), t8))
-}
-
-///|
-/// `REAL_MUL`
-pub fn real_mul() -> @kernel.Thm {
-  thm_store.get("REAL_MUL")
 }
 
 ///|
 /// REAL_OF_COMPLEX_MUL
 fn step_10() -> Unit raise {
-  let t9 = @meson.meson_tac(@list.List([real_mul(), real_of_complex_v1(), @complexes.cx_mul(), real_of_complex_cx()]))
+  let t9 = @meson.meson_tac(@list.List([thm_store.get("REAL_MUL"), thm_store.get("REAL_OF_COMPLEX"), @complexes.thm("CX_MUL"), thm_store.get("REAL_OF_COMPLEX_CX")]))
   thm_store.set("REAL_OF_COMPLEX_MUL", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, 2], ∀ y : Cart[Real, 2], real(x) && real(y) → real_of_complex(x * y) == real_of_complex(x) * real_of_complex(y)"), t9))
-}
-
-///|
-/// `REAL_OF_COMPLEX_MUL`
-pub fn real_of_complex_mul() -> @kernel.Thm {
-  thm_store.get("REAL_OF_COMPLEX_MUL")
 }
 
 ///|
 /// NORM2_ADD_REAL
 fn step_11() -> Unit raise {
-  let t10 = @simp.simp_tac(@list.List([@complexes.real(), @complexes.complex_norm(), @complexes.re_add(), @complexes.im_add(), @complexes.re_mul_ii(), @complexes.im_mul_ii(), @calc_int.real_neg_0(), @realax.real_add_lid(), @calc_int.real_add_rid(), @real.real_pow_zero(), @int.arith_rule(@term_syntax.parse_term("!(2 == 0)")), @real.real_le_pow_2(), @real.sqrt_pow_2(), @realarith.real_le_add()]))
+  let t10 = @simp.simp_tac(@list.List([@complexes.thm("real"), @complexes.thm("complex_norm"), @complexes.thm("RE_ADD"), @complexes.thm("IM_ADD"), @complexes.thm("RE_MUL_II"), @complexes.thm("IM_MUL_II"), @calc_int.thm("REAL_NEG_0"), @realax.thm("REAL_ADD_LID"), @calc_int.thm("REAL_ADD_RID"), @real.thm("REAL_POW_ZERO"), @int.arith_rule(@term_syntax.parse_term("!(2 == 0)")), @real.thm("REAL_LE_POW_2"), @real.thm("SQRT_POW_2"), @realarith.thm("REAL_LE_ADD")]))
   thm_store.set("NORM2_ADD_REAL", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, 2], ∀ y : Cart[Real, 2], real(x) && real(y) → pow(norm(x + ii * y), 2) == pow(norm(x), 2) + pow(norm(y), 2)"), t10))
-}
-
-///|
-/// `NORM2_ADD_REAL`
-pub fn norm2_add_real() -> @kernel.Thm {
-  thm_store.get("NORM2_ADD_REAL")
 }
 
 ///|
@@ -227,7 +167,7 @@ pub fn real_tac_v1(x14 : @list.List[((@list.List[(String, @kernel.Thm)], @kernel
     }, x27))(t28)
     let t31 = @tactics.first(alternatives)
     let t29 = @tactics.conv_tac(@complexes.complex_field)
-    let t30 = @tactics.then_tac(@tactics.changed_tac(@simp.asm_simp_tac(@list.List([@complexes.real()]))), t29)
+    let t30 = @tactics.then_tac(@tactics.changed_tac(@simp.asm_simp_tac(@list.List([@complexes.thm("real")]))), t29)
     let loop_ : ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise = @tactics.orelse_tac(@tactics.orelse_tac(@tactics.orelse_tac(try_real_thm, @tactics.then_tac(@simp.asm_simp_tac(@list.List([])), @tactics.no_tac)), t30), t31)
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), fn(x32 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
       let (_, concl_1) as g_3 = x32
@@ -244,7 +184,7 @@ pub fn real_tac_v1(x14 : @list.List[((@list.List[(String, @kernel.Thm)], @kernel
 ///|
 /// Functionspaces/cfunspace.ml:91
 fn step_14() -> Unit raise {
-  add_real_thm(real_mul())
+  add_real_thm(thm_store.get("REAL_MUL"))
 }
 
 ///|
@@ -254,22 +194,10 @@ fn step_15() -> Unit raise {
 }
 
 ///|
-/// `fun_map2`
-pub fn fun_map2() -> @kernel.Thm {
-  thm_store.get("fun_map2")
-}
-
-///|
 /// FUN_MAP2_THM
 fn step_16() -> Unit raise {
-  let t34 = @simp.rewrite_tac(@list.List([fun_map2()]))
+  let t34 = @simp.rewrite_tac(@list.List([thm_store.get("fun_map2")]))
   thm_store.set("FUN_MAP2_THM", @tactics.prove(@term_syntax.parse_term("∀ f : (_, _) -> _, ∀ g1 : (_) -> _, ∀ g2 : (_) -> _, ∀ x : _, fun_map2(f, g1, g2, x) == f(g1(x), g2(x))"), t34))
-}
-
-///|
-/// `FUN_MAP2_THM`
-pub fn fun_map2_thm() -> @kernel.Thm {
-  thm_store.get("FUN_MAP2_THM")
 }
 
 ///|
@@ -279,46 +207,22 @@ fn step_17() -> Unit raise {
 }
 
 ///|
-/// `K_DEF`
-pub fn k_def() -> @kernel.Thm {
-  thm_store.get("K_DEF")
-}
-
-///|
 /// K_THM
 fn step_18() -> Unit raise {
-  let t35 = @simp.rewrite_tac(@list.List([k_def()]))
+  let t35 = @simp.rewrite_tac(@list.List([thm_store.get("K_DEF")]))
   thm_store.set("K_THM", @tactics.prove(@term_syntax.parse_term("∀ x : _, ∀ y : _, K(x, y) == x"), t35))
-}
-
-///|
-/// `K_THM`
-pub fn k_thm() -> @kernel.Thm {
-  thm_store.get("K_THM")
 }
 
 ///|
 /// fun_map_defs
 fn step_19() -> Unit raise {
-  thm_store.set("fun_map_defs", @utils.conjs(@list.List([k_def(), @trivia.o_def(), fun_map2()])))
-}
-
-///|
-/// `fun_map_defs`
-pub fn fun_map_defs() -> @kernel.Thm {
-  thm_store.get("fun_map_defs")
+  thm_store.set("fun_map_defs", @utils.conjs(@list.List([thm_store.get("K_DEF"), @trivia.thm("o_DEF"), thm_store.get("fun_map2")])))
 }
 
 ///|
 /// FUN_MAP_THMS
 fn step_20() -> Unit raise {
-  thm_store.set("FUN_MAP_THMS", @utils.conjs(@list.List([k_thm(), @trivia.o_thm(), fun_map2_thm()])))
-}
-
-///|
-/// `FUN_MAP_THMS`
-pub fn fun_map_thms() -> @kernel.Thm {
-  thm_store.get("FUN_MAP_THMS")
+  thm_store.set("FUN_MAP_THMS", @utils.conjs(@list.List([thm_store.get("K_THM"), @trivia.thm("o_THM"), thm_store.get("FUN_MAP2_THM")])))
 }
 
 ///|
@@ -346,21 +250,9 @@ fn step_24() -> Unit raise {
 }
 
 ///|
-/// `cfun_add`
-pub fn cfun_add() -> @kernel.Thm {
-  thm_store.get("cfun_add")
-}
-
-///|
 /// cfun_smul
 fn step_25() -> Unit raise {
   thm_store.set("cfun_smul", @pair.new_definition(@term_syntax.parse_term("(cfun_smul : (Cart[Real, 2], (A) -> Cart[Real, 2], A) -> Cart[Real, 2])((a : Cart[Real, 2])) == o(op_star(a))")))
-}
-
-///|
-/// `cfun_smul`
-pub fn cfun_smul() -> @kernel.Thm {
-  thm_store.get("cfun_smul")
 }
 
 ///|
@@ -370,21 +262,9 @@ fn step_26() -> Unit raise {
 }
 
 ///|
-/// `cfun_neg`
-pub fn cfun_neg() -> @kernel.Thm {
-  thm_store.get("cfun_neg")
-}
-
-///|
 /// cfun_sub
 fn step_27() -> Unit raise {
   thm_store.set("cfun_sub", @pair.new_definition(@term_syntax.parse_term("(cfun_sub : ((A) -> Cart[Real, 2], (A) -> Cart[Real, 2], A) -> Cart[Real, 2]) == fun_map2(op_minus)")))
-}
-
-///|
-/// `cfun_sub`
-pub fn cfun_sub() -> @kernel.Thm {
-  thm_store.get("cfun_sub")
 }
 
 ///|
@@ -394,33 +274,15 @@ fn step_28() -> Unit raise {
 }
 
 ///|
-/// `cfun_zero`
-pub fn cfun_zero() -> @kernel.Thm {
-  thm_store.get("cfun_zero")
-}
-
-///|
 /// cfun_cnj
 fn step_29() -> Unit raise {
   thm_store.set("cfun_cnj", @pair.new_definition(@term_syntax.parse_term("(cfun_cnj : ((A) -> Cart[Real, 2], A) -> Cart[Real, 2]) == o(cnj)")))
 }
 
 ///|
-/// `cfun_cnj`
-pub fn cfun_cnj() -> @kernel.Thm {
-  thm_store.get("cfun_cnj")
-}
-
-///|
 /// cfun_defs
 fn step_30() -> Unit raise {
-  thm_store.set("cfun_defs", @utils.conjs(@list.List([cfun_add(), cfun_sub(), cfun_smul(), cfun_neg(), cfun_cnj(), cfun_zero()])))
-}
-
-///|
-/// `cfun_defs`
-pub fn cfun_defs() -> @kernel.Thm {
-  thm_store.get("cfun_defs")
+  thm_store.set("cfun_defs", @utils.conjs(@list.List([thm_store.get("cfun_add"), thm_store.get("cfun_sub"), thm_store.get("cfun_smul"), thm_store.get("cfun_neg"), thm_store.get("cfun_cnj"), thm_store.get("cfun_zero")])))
 }
 
 ///|
@@ -454,26 +316,14 @@ fn step_33() -> Unit raise {
 ///|
 /// CFUN_EQ
 fn step_34() -> Unit raise {
-  let t37 = @simp.rewrite_tac(@list.List([@class.fun_eq_thm()]))
+  let t37 = @simp.rewrite_tac(@list.List([@class.thm("FUN_EQ_THM")]))
   thm_store.set("CFUN_EQ", @tactics.prove(@term_syntax.parse_term("∀ f : (A) -> Cart[Real, 2], ∀ g : (A) -> Cart[Real, 2], (f == g) == (∀ x : A, f(x) == g(x))"), t37))
-}
-
-///|
-/// `CFUN_EQ`
-pub fn cfun_eq() -> @kernel.Thm {
-  thm_store.get("CFUN_EQ")
 }
 
 ///|
 /// CFUN_TO_COMPLEX
 fn step_35() -> Unit raise {
-  thm_store.set("CFUN_TO_COMPLEX", @utils.conjs(@list.List([fun_map_thms(), cfun_defs(), cfun_eq()])))
-}
-
-///|
-/// `CFUN_TO_COMPLEX`
-pub fn cfun_to_complex() -> @kernel.Thm {
-  thm_store.get("CFUN_TO_COMPLEX")
+  thm_store.set("CFUN_TO_COMPLEX", @utils.conjs(@list.List([thm_store.get("FUN_MAP_THMS"), thm_store.get("cfun_defs"), thm_store.get("CFUN_EQ")])))
 }
 
 ///|
@@ -485,7 +335,7 @@ fn step_36() -> Unit raise {
   let t38 = @tactics.conv_tac(@canon.prenex_conv)
   let t41 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t38), t39), t40)
   let t42 = @tactics.orelse_tac(@tactics.orelse_tac(@tactics.conv_tac(@complexes.complex_field), @complexes.simple_complex_arith_tac), t41)
-  cfun_arith_tac_c.set(@tactics.then_tac(@simp.rewrite_tac(@list.List([cfun_to_complex()])), t42))
+  cfun_arith_tac_c.set(@tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("CFUN_TO_COMPLEX")])), t42))
 }
 
 ///|
@@ -511,21 +361,9 @@ fn step_37() -> Unit raise {
 }
 
 ///|
-/// `CFUN_SUB`
-pub fn cfun_sub_v1() -> @kernel.Thm {
-  thm_store.get("CFUN_SUB")
-}
-
-///|
 /// CFUN_SUB_THM
 fn step_38() -> Unit raise {
   thm_store.set("CFUN_SUB_THM", cfun_arith(@term_syntax.parse_term("∀ f : (_) -> Cart[Real, 2], ∀ g : (_) -> Cart[Real, 2], op_minus(f, g, (x : _)) == f(x) - g(x)")))
-}
-
-///|
-/// `CFUN_SUB_THM`
-pub fn cfun_sub_thm() -> @kernel.Thm {
-  thm_store.get("CFUN_SUB_THM")
 }
 
 ///|
@@ -535,21 +373,9 @@ fn step_39() -> Unit raise {
 }
 
 ///|
-/// `CFUN_ADD`
-pub fn cfun_add_v1() -> @kernel.Thm {
-  thm_store.get("CFUN_ADD")
-}
-
-///|
 /// CFUN_ADD_THM
 fn step_40() -> Unit raise {
   thm_store.set("CFUN_ADD_THM", cfun_arith(@term_syntax.parse_term("∀ f : (_) -> Cart[Real, 2], ∀ g : (_) -> Cart[Real, 2], op_plus(f, g, (x : _)) == f(x) + g(x)")))
-}
-
-///|
-/// `CFUN_ADD_THM`
-pub fn cfun_add_thm() -> @kernel.Thm {
-  thm_store.get("CFUN_ADD_THM")
 }
 
 ///|
@@ -559,21 +385,9 @@ fn step_41() -> Unit raise {
 }
 
 ///|
-/// `CFUN_SMUL`
-pub fn cfun_smul_v1() -> @kernel.Thm {
-  thm_store.get("CFUN_SMUL")
-}
-
-///|
 /// CFUN_NEG_LAMBDA
 fn step_42() -> Unit raise {
   thm_store.set("CFUN_NEG_LAMBDA", cfun_arith(@term_syntax.parse_term("∀ f : (_) -> Cart[Real, 2], -f == ((x : _) => -f(x))")))
-}
-
-///|
-/// `CFUN_NEG_LAMBDA`
-pub fn cfun_neg_lambda() -> @kernel.Thm {
-  thm_store.get("CFUN_NEG_LAMBDA")
 }
 
 ///|
@@ -583,21 +397,9 @@ fn step_43() -> Unit raise {
 }
 
 ///|
-/// `CFUN_SMUL_LNEG`
-pub fn cfun_smul_lneg() -> @kernel.Thm {
-  thm_store.get("CFUN_SMUL_LNEG")
-}
-
-///|
 /// CFUN_SMUL_RNEG
 fn step_44() -> Unit raise {
   thm_store.set("CFUN_SMUL_RNEG", cfun_arith(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ f : (_) -> Cart[Real, 2], cfun_smul(a, -f) == -cfun_smul(a, f)")))
-}
-
-///|
-/// `CFUN_SMUL_RNEG`
-pub fn cfun_smul_rneg() -> @kernel.Thm {
-  thm_store.get("CFUN_SMUL_RNEG")
 }
 
 ///|
@@ -607,21 +409,9 @@ fn step_45() -> Unit raise {
 }
 
 ///|
-/// `CFUN_ADD_SYM`
-pub fn cfun_add_sym() -> @kernel.Thm {
-  thm_store.get("CFUN_ADD_SYM")
-}
-
-///|
 /// CFUN_ADD_ASSOC
 fn step_46() -> Unit raise {
   thm_store.set("CFUN_ADD_ASSOC", cfun_arith(@term_syntax.parse_term("∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], ∀ z : (_) -> Cart[Real, 2], x + y + z == x + (y + z)")))
-}
-
-///|
-/// `CFUN_ADD_ASSOC`
-pub fn cfun_add_assoc() -> @kernel.Thm {
-  thm_store.get("CFUN_ADD_ASSOC")
 }
 
 ///|
@@ -631,21 +421,9 @@ fn step_47() -> Unit raise {
 }
 
 ///|
-/// `CFUN_SUB_NEG`
-pub fn cfun_sub_neg() -> @kernel.Thm {
-  thm_store.get("CFUN_SUB_NEG")
-}
-
-///|
 /// CFUN_SMUL_LZERO
 fn step_48() -> Unit raise {
   thm_store.set("CFUN_SMUL_LZERO", cfun_arith(@term_syntax.parse_term("∀ x : (_) -> Cart[Real, 2], cfun_smul(Cx(real_of_num(0)), x) == cfun_zero")))
-}
-
-///|
-/// `CFUN_SMUL_LZERO`
-pub fn cfun_smul_lzero() -> @kernel.Thm {
-  thm_store.get("CFUN_SMUL_LZERO")
 }
 
 ///|
@@ -655,21 +433,9 @@ fn step_49() -> Unit raise {
 }
 
 ///|
-/// `CFUN_ADD_LID`
-pub fn cfun_add_lid() -> @kernel.Thm {
-  thm_store.get("CFUN_ADD_LID")
-}
-
-///|
 /// CFUN_ADD_RID
 fn step_50() -> Unit raise {
   thm_store.set("CFUN_ADD_RID", cfun_arith(@term_syntax.parse_term("∀ x : (_) -> Cart[Real, 2], x + cfun_zero == x")))
-}
-
-///|
-/// `CFUN_ADD_RID`
-pub fn cfun_add_rid() -> @kernel.Thm {
-  thm_store.get("CFUN_ADD_RID")
 }
 
 ///|
@@ -679,21 +445,9 @@ fn step_51() -> Unit raise {
 }
 
 ///|
-/// `CFUN_SUB_RID`
-pub fn cfun_sub_rid() -> @kernel.Thm {
-  thm_store.get("CFUN_SUB_RID")
-}
-
-///|
 /// CFUN_SMUL_RZERO
 fn step_52() -> Unit raise {
   thm_store.set("CFUN_SMUL_RZERO", cfun_arith(@term_syntax.parse_term("∀ a : Cart[Real, 2], (cfun_smul : (Cart[Real, 2], (_) -> Cart[Real, 2], _) -> Cart[Real, 2])(a, (cfun_zero : (_) -> Cart[Real, 2])) == (cfun_zero : (_) -> Cart[Real, 2])")))
-}
-
-///|
-/// `CFUN_SMUL_RZERO`
-pub fn cfun_smul_rzero() -> @kernel.Thm {
-  thm_store.get("CFUN_SMUL_RZERO")
 }
 
 ///|
@@ -703,21 +457,9 @@ fn step_53() -> Unit raise {
 }
 
 ///|
-/// `CFUN_SUB_REFL`
-pub fn cfun_sub_refl() -> @kernel.Thm {
-  thm_store.get("CFUN_SUB_REFL")
-}
-
-///|
 /// CFUN_ZERO_CLAUSES
 fn step_54() -> Unit raise {
-  thm_store.set("CFUN_ZERO_CLAUSES", @utils.conjs(@list.List([cfun_sub_refl(), cfun_add_rid(), cfun_smul_lzero(), cfun_smul_rzero()])))
-}
-
-///|
-/// `CFUN_ZERO_CLAUSES`
-pub fn cfun_zero_clauses() -> @kernel.Thm {
-  thm_store.get("CFUN_ZERO_CLAUSES")
+  thm_store.set("CFUN_ZERO_CLAUSES", @utils.conjs(@list.List([thm_store.get("CFUN_SUB_REFL"), thm_store.get("CFUN_ADD_RID"), thm_store.get("CFUN_SMUL_LZERO"), thm_store.get("CFUN_SMUL_RZERO")])))
 }
 
 ///|
@@ -727,21 +469,9 @@ fn step_55() -> Unit raise {
 }
 
 ///|
-/// `CFUN_SMUL_SYM`
-pub fn cfun_smul_sym() -> @kernel.Thm {
-  thm_store.get("CFUN_SMUL_SYM")
-}
-
-///|
 /// CFUN_SMUL_DIS
 fn step_56() -> Unit raise {
   thm_store.set("CFUN_SMUL_DIS", cfun_arith(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], cfun_smul(a, x + y) == cfun_smul(a, x) + cfun_smul(a, y)")))
-}
-
-///|
-/// `CFUN_SMUL_DIS`
-pub fn cfun_smul_dis() -> @kernel.Thm {
-  thm_store.get("CFUN_SMUL_DIS")
 }
 
 ///|
@@ -751,21 +481,9 @@ fn step_57() -> Unit raise {
 }
 
 ///|
-/// `CFUN_SMUL_ASSOC`
-pub fn cfun_smul_assoc() -> @kernel.Thm {
-  thm_store.get("CFUN_SMUL_ASSOC")
-}
-
-///|
 /// CFUN_ADD_RDISTRIB
 fn step_58() -> Unit raise {
   thm_store.set("CFUN_ADD_RDISTRIB", cfun_arith(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ b : Cart[Real, 2], ∀ x : (_) -> Cart[Real, 2], cfun_smul(a + b, x) == cfun_smul(a, x) + cfun_smul(b, x)")))
-}
-
-///|
-/// `CFUN_ADD_RDISTRIB`
-pub fn cfun_add_rdistrib() -> @kernel.Thm {
-  thm_store.get("CFUN_ADD_RDISTRIB")
 }
 
 ///|
@@ -775,21 +493,9 @@ fn step_59() -> Unit raise {
 }
 
 ///|
-/// `CFUN_SUB_RDISTRIB`
-pub fn cfun_sub_rdistrib() -> @kernel.Thm {
-  thm_store.get("CFUN_SUB_RDISTRIB")
-}
-
-///|
 /// CFUN_SUB_RADD
 fn step_60() -> Unit raise {
   thm_store.set("CFUN_SUB_RADD", cfun_arith(@term_syntax.parse_term("∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], ∀ z : (_) -> Cart[Real, 2], x - (y + z) == x - y - z")))
-}
-
-///|
-/// `CFUN_SUB_RADD`
-pub fn cfun_sub_radd() -> @kernel.Thm {
-  thm_store.get("CFUN_SUB_RADD")
 }
 
 ///|
@@ -799,21 +505,9 @@ fn step_61() -> Unit raise {
 }
 
 ///|
-/// `CFUN_ADD_RSUB`
-pub fn cfun_add_rsub() -> @kernel.Thm {
-  thm_store.get("CFUN_ADD_RSUB")
-}
-
-///|
 /// CFUN_SUB_ADD
 fn step_62() -> Unit raise {
   thm_store.set("CFUN_SUB_ADD", cfun_arith(@term_syntax.parse_term("∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], ∀ z : (_) -> Cart[Real, 2], x - y + z == x + z - y")))
-}
-
-///|
-/// `CFUN_SUB_ADD`
-pub fn cfun_sub_add() -> @kernel.Thm {
-  thm_store.get("CFUN_SUB_ADD")
 }
 
 ///|
@@ -823,21 +517,9 @@ fn step_63() -> Unit raise {
 }
 
 ///|
-/// `CFUN_SUB_SUB`
-pub fn cfun_sub_sub() -> @kernel.Thm {
-  thm_store.get("CFUN_SUB_SUB")
-}
-
-///|
 /// CFUN_EQ_LSUB
 fn step_64() -> Unit raise {
   thm_store.set("CFUN_EQ_LSUB", cfun_arith(@term_syntax.parse_term("∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], ∀ z : (_) -> Cart[Real, 2], (x - y == z) == (x == z + y)")))
-}
-
-///|
-/// `CFUN_EQ_LSUB`
-pub fn cfun_eq_lsub() -> @kernel.Thm {
-  thm_store.get("CFUN_EQ_LSUB")
 }
 
 ///|
@@ -847,21 +529,9 @@ fn step_65() -> Unit raise {
 }
 
 ///|
-/// `CFUN_EQ_RSUB`
-pub fn cfun_eq_rsub() -> @kernel.Thm {
-  thm_store.get("CFUN_EQ_RSUB")
-}
-
-///|
 /// CFUN_ZERO_ADD
 fn step_66() -> Unit raise {
   thm_store.set("CFUN_ZERO_ADD", cfun_arith(@term_syntax.parse_term("∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], (y + x == x) == (y == cfun_zero)")))
-}
-
-///|
-/// `CFUN_ZERO_ADD`
-pub fn cfun_zero_add() -> @kernel.Thm {
-  thm_store.get("CFUN_ZERO_ADD")
 }
 
 ///|
@@ -871,21 +541,9 @@ fn step_67() -> Unit raise {
 }
 
 ///|
-/// `CFUN_SUB_LDISTRIB`
-pub fn cfun_sub_ldistrib() -> @kernel.Thm {
-  thm_store.get("CFUN_SUB_LDISTRIB")
-}
-
-///|
 /// CFUN_ADD_LDISTRIB
 fn step_68() -> Unit raise {
   thm_store.set("CFUN_ADD_LDISTRIB", cfun_arith(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], cfun_smul(a, x + y) == cfun_smul(a, x) + cfun_smul(a, y)")))
-}
-
-///|
-/// `CFUN_ADD_LDISTRIB`
-pub fn cfun_add_ldistrib() -> @kernel.Thm {
-  thm_store.get("CFUN_ADD_LDISTRIB")
 }
 
 ///|
@@ -895,21 +553,9 @@ fn step_69() -> Unit raise {
 }
 
 ///|
-/// `CFUN_SMUL_DISTRIB`
-pub fn cfun_smul_distrib() -> @kernel.Thm {
-  thm_store.get("CFUN_SMUL_DISTRIB")
-}
-
-///|
 /// CFUN_SMUL_LID
 fn step_70() -> Unit raise {
   thm_store.set("CFUN_SMUL_LID", cfun_arith(@term_syntax.parse_term("∀ v : (_) -> Cart[Real, 2], cfun_smul(Cx(real_of_num(1)), v) == v")))
-}
-
-///|
-/// `CFUN_SMUL_LID`
-pub fn cfun_smul_lid() -> @kernel.Thm {
-  thm_store.get("CFUN_SMUL_LID")
 }
 
 ///|
@@ -919,21 +565,9 @@ fn step_71() -> Unit raise {
 }
 
 ///|
-/// `CFUN_SMUL_LID_NEG`
-pub fn cfun_smul_lid_neg() -> @kernel.Thm {
-  thm_store.get("CFUN_SMUL_LID_NEG")
-}
-
-///|
 /// CFUN_EQ_NEG2
 fn step_72() -> Unit raise {
   thm_store.set("CFUN_EQ_NEG2", cfun_arith(@term_syntax.parse_term("∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], (-x == -y) == (x == y)")))
-}
-
-///|
-/// `CFUN_EQ_NEG2`
-pub fn cfun_eq_neg2() -> @kernel.Thm {
-  thm_store.get("CFUN_EQ_NEG2")
 }
 
 ///|
@@ -943,21 +577,9 @@ fn step_73() -> Unit raise {
 }
 
 ///|
-/// `CFUN_EQ_ADD_LCANCEL`
-pub fn cfun_eq_add_lcancel() -> @kernel.Thm {
-  thm_store.get("CFUN_EQ_ADD_LCANCEL")
-}
-
-///|
 /// CFUN_EQ_ADD_RCANCEL
 fn step_74() -> Unit raise {
   thm_store.set("CFUN_EQ_ADD_RCANCEL", cfun_arith(@term_syntax.parse_term("∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], ∀ z : (_) -> Cart[Real, 2], (x + z == y + z) == (x == y)")))
-}
-
-///|
-/// `CFUN_EQ_ADD_RCANCEL`
-pub fn cfun_eq_add_rcancel() -> @kernel.Thm {
-  thm_store.get("CFUN_EQ_ADD_RCANCEL")
 }
 
 ///|
@@ -967,21 +589,9 @@ fn step_75() -> Unit raise {
 }
 
 ///|
-/// `CFUN_EQ_SUB_LCANCEL`
-pub fn cfun_eq_sub_lcancel() -> @kernel.Thm {
-  thm_store.get("CFUN_EQ_SUB_LCANCEL")
-}
-
-///|
 /// CFUN_EQ_SUB_RADD
 fn step_76() -> Unit raise {
   thm_store.set("CFUN_EQ_SUB_RADD", cfun_arith(@term_syntax.parse_term("∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], ∀ z : (_) -> Cart[Real, 2], (x - y == z) == (x == z + y)")))
-}
-
-///|
-/// `CFUN_EQ_SUB_RADD`
-pub fn cfun_eq_sub_radd() -> @kernel.Thm {
-  thm_store.get("CFUN_EQ_SUB_RADD")
 }
 
 ///|
@@ -991,21 +601,9 @@ fn step_77() -> Unit raise {
 }
 
 ///|
-/// `CFUN_SUB_ADD2`
-pub fn cfun_sub_add2() -> @kernel.Thm {
-  thm_store.get("CFUN_SUB_ADD2")
-}
-
-///|
 /// CFUN_SUB_0
 fn step_78() -> Unit raise {
   thm_store.set("CFUN_SUB_0", cfun_arith(@term_syntax.parse_term("∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], (x - y == cfun_zero) == (x == y)")))
-}
-
-///|
-/// `CFUN_SUB_0`
-pub fn cfun_sub_0() -> @kernel.Thm {
-  thm_store.get("CFUN_SUB_0")
 }
 
 ///|
@@ -1015,21 +613,9 @@ fn step_79() -> Unit raise {
 }
 
 ///|
-/// `CFUN_ENTIRE`
-pub fn cfun_entire() -> @kernel.Thm {
-  thm_store.get("CFUN_ENTIRE")
-}
-
-///|
 /// CFUN_EQ_SMUL_LCANCEL
 fn step_80() -> Unit raise {
   thm_store.set("CFUN_EQ_SMUL_LCANCEL", cfun_arith(@term_syntax.parse_term("∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], ∀ a : Cart[Real, 2], (cfun_smul(a, x) == cfun_smul(a, y)) == (a == Cx(real_of_num(0)) || x == y)")))
-}
-
-///|
-/// `CFUN_EQ_SMUL_LCANCEL`
-pub fn cfun_eq_smul_lcancel() -> @kernel.Thm {
-  thm_store.get("CFUN_EQ_SMUL_LCANCEL")
 }
 
 ///|
@@ -1044,14 +630,8 @@ fn step_81() -> Unit raise {
   })
   let t45 = @tactics.match_mp_tac(@meson.meson(@list.List([]), @term_syntax.parse_term("(∀ x : _, (P : (_) -> Bool)(x) == (Q : (_) -> Bool)(x)) → (∀ x : _, P(x)) == (∀ x : _, Q(x))")))
   let t44 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t51 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([cfun_to_complex()])), t44), t45), @tactics.gen_tac), t49), t50)
+  let t51 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("CFUN_TO_COMPLEX")])), t44), t45), @tactics.gen_tac), t49), t50)
   thm_store.set("CFUN_EQ_SMUL_LCANCEL2", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], !(a == Cx(real_of_num(0))) → (cfun_smul(a, x) == y) == (x == cfun_smul(inv(a), y))"), t51))
-}
-
-///|
-/// `CFUN_EQ_SMUL_LCANCEL2`
-pub fn cfun_eq_smul_lcancel2() -> @kernel.Thm {
-  thm_store.get("CFUN_EQ_SMUL_LCANCEL2")
 }
 
 ///|
@@ -1061,99 +641,45 @@ fn step_82() -> Unit raise {
 }
 
 ///|
-/// `is_cfun_subspace`
-pub fn is_cfun_subspace() -> @kernel.Thm {
-  thm_store.get("is_cfun_subspace")
-}
-
-///|
 /// CFUN_SUBSPACE_ZERO
 fn step_83() -> Unit raise {
-  let t52 = @simp.simp_tac(@list.List([is_cfun_subspace()]))
+  let t52 = @simp.simp_tac(@list.List([thm_store.get("is_cfun_subspace")]))
   thm_store.set("CFUN_SUBSPACE_ZERO", @tactics.prove(@term_syntax.parse_term("∀ s : ((_) -> Cart[Real, 2]) -> Bool, is_cfun_subspace(s) → IN(cfun_zero, s)"), t52))
-}
-
-///|
-/// `CFUN_SUBSPACE_ZERO`
-pub fn cfun_subspace_zero() -> @kernel.Thm {
-  thm_store.get("CFUN_SUBSPACE_ZERO")
 }
 
 ///|
 /// CFUN_SUBSPACE_SMUL
 fn step_84() -> Unit raise {
-  let t53 = @simp.simp_tac(@list.List([is_cfun_subspace()]))
+  let t53 = @simp.simp_tac(@list.List([thm_store.get("is_cfun_subspace")]))
   thm_store.set("CFUN_SUBSPACE_SMUL", @tactics.prove(@term_syntax.parse_term("∀ s : ((_) -> Cart[Real, 2]) -> Bool, ∀ a : Cart[Real, 2], ∀ x : (_) -> Cart[Real, 2], is_cfun_subspace(s) && IN(x, s) → IN(cfun_smul(a, x), s)"), t53))
-}
-
-///|
-/// `CFUN_SUBSPACE_SMUL`
-pub fn cfun_subspace_smul() -> @kernel.Thm {
-  thm_store.get("CFUN_SUBSPACE_SMUL")
 }
 
 ///|
 /// CFUN_SUBSPACE_ADD
 fn step_85() -> Unit raise {
-  let t54 = @simp.simp_tac(@list.List([is_cfun_subspace()]))
+  let t54 = @simp.simp_tac(@list.List([thm_store.get("is_cfun_subspace")]))
   thm_store.set("CFUN_SUBSPACE_ADD", @tactics.prove(@term_syntax.parse_term("∀ s : ((_) -> Cart[Real, 2]) -> Bool, ∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], is_cfun_subspace(s) && IN(x, s) && IN(y, s) → IN(x + y, s)"), t54))
-}
-
-///|
-/// `CFUN_SUBSPACE_ADD`
-pub fn cfun_subspace_add() -> @kernel.Thm {
-  thm_store.get("CFUN_SUBSPACE_ADD")
 }
 
 ///|
 /// CFUN_SUBSPACE_NEG
 fn step_86() -> Unit raise {
-  let t55 = @simp.simp_tac(@list.List([@equal.gsym(cfun_smul_lid_neg()), cfun_subspace_smul()]))
+  let t55 = @simp.simp_tac(@list.List([@equal.gsym(thm_store.get("CFUN_SMUL_LID_NEG")), thm_store.get("CFUN_SUBSPACE_SMUL")]))
   thm_store.set("CFUN_SUBSPACE_NEG", @tactics.prove(@term_syntax.parse_term("∀ s : ((_) -> Cart[Real, 2]) -> Bool, ∀ x : (_) -> Cart[Real, 2], is_cfun_subspace(s) && IN(x, s) → IN(-x, s)"), t55))
-}
-
-///|
-/// `CFUN_SUBSPACE_NEG`
-pub fn cfun_subspace_neg() -> @kernel.Thm {
-  thm_store.get("CFUN_SUBSPACE_NEG")
 }
 
 ///|
 /// CFUN_SUBSPACE_SUB
 fn step_87() -> Unit raise {
-  let t56 = @simp.simp_tac(@list.List([cfun_sub_neg(), cfun_subspace_neg(), cfun_subspace_add()]))
+  let t56 = @simp.simp_tac(@list.List([thm_store.get("CFUN_SUB_NEG"), thm_store.get("CFUN_SUBSPACE_NEG"), thm_store.get("CFUN_SUBSPACE_ADD")]))
   thm_store.set("CFUN_SUBSPACE_SUB", @tactics.prove(@term_syntax.parse_term("∀ s : ((_) -> Cart[Real, 2]) -> Bool, ∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], is_cfun_subspace(s) && IN(x, s) && IN(y, s) → IN(x - y, s)"), t56))
-}
-
-///|
-/// `CFUN_SUBSPACE_SUB`
-pub fn cfun_subspace_sub() -> @kernel.Thm {
-  thm_store.get("CFUN_SUBSPACE_SUB")
 }
 
 ///|
 /// CFUN_SUBSPACE_SING_CFUNZERO
 fn step_88() -> Unit raise {
-  let t57 = @simp.simp_tac(@list.List([is_cfun_subspace(), @sets.in_sing(), cfun_smul_rzero(), cfun_add_rid()]))
+  let t57 = @simp.simp_tac(@list.List([thm_store.get("is_cfun_subspace"), @sets.thm("IN_SING"), thm_store.get("CFUN_SMUL_RZERO"), thm_store.get("CFUN_ADD_RID")]))
   thm_store.set("CFUN_SUBSPACE_SING_CFUNZERO", @tactics.prove(@term_syntax.parse_term("(is_cfun_subspace : (((_) -> Cart[Real, 2]) -> Bool) -> Bool)({(cfun_zero : (_) -> Cart[Real, 2])})"), t57))
-}
-
-///|
-/// `CFUN_SUBSPACE_SING_CFUNZERO`
-pub fn cfun_subspace_sing_cfunzero() -> @kernel.Thm {
-  thm_store.get("CFUN_SUBSPACE_SING_CFUNZERO")
-}
-
-///|
-/// `SING_IND`
-pub fn sing_ind() -> @kernel.Thm {
-  thm_store.get("SING_IND")
-}
-
-///|
-/// `SING_REC`
-pub fn sing_rec() -> @kernel.Thm {
-  thm_store.get("SING_REC")
 }
 
 ///|
@@ -1167,14 +693,8 @@ fn step_89() -> Unit raise {
 ///|
 /// SING_EQ
 fn step_90() -> Unit raise {
-  let t58 = @tactics.then_tac(@tactics.match_mp_tac(sing_ind()), @tactics.refl_tac)
+  let t58 = @tactics.then_tac(@tactics.match_mp_tac(thm_store.get("SING_IND")), @tactics.refl_tac)
   thm_store.set("SING_EQ", @tactics.prove(@term_syntax.parse_term("∀ x : Singleton, x == SING_ELT"), t58))
-}
-
-///|
-/// `SING_EQ`
-pub fn sing_eq() -> @kernel.Thm {
-  thm_store.get("SING_EQ")
 }
 
 ///|
@@ -1184,87 +704,45 @@ fn step_91() -> Unit raise {
 }
 
 ///|
-/// `cfun_of_complex`
-pub fn cfun_of_complex() -> @kernel.Thm {
-  thm_store.get("cfun_of_complex")
-}
-
-///|
 /// CFUN_OF_COMPLEX_ADD
 fn step_92() -> Unit raise {
-  let t59 = @tactics.then_tac(@simp.rewrite_tac(@list.List([cfun_of_complex()])), cfun_arith_tac)
+  let t59 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("cfun_of_complex")])), cfun_arith_tac)
   thm_store.set("CFUN_OF_COMPLEX_ADD", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, 2], ∀ y : Cart[Real, 2], cfun_of_complex(x + y) == cfun_of_complex(x) + cfun_of_complex(y)"), t59))
-}
-
-///|
-/// `CFUN_OF_COMPLEX_ADD`
-pub fn cfun_of_complex_add() -> @kernel.Thm {
-  thm_store.get("CFUN_OF_COMPLEX_ADD")
 }
 
 ///|
 /// CFUN_OF_COMPLEX_SUB
 fn step_93() -> Unit raise {
-  let t60 = @tactics.then_tac(@simp.rewrite_tac(@list.List([cfun_of_complex()])), cfun_arith_tac)
+  let t60 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("cfun_of_complex")])), cfun_arith_tac)
   thm_store.set("CFUN_OF_COMPLEX_SUB", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, 2], ∀ y : Cart[Real, 2], cfun_of_complex(x - y) == cfun_of_complex(x) - cfun_of_complex(y)"), t60))
-}
-
-///|
-/// `CFUN_OF_COMPLEX_SUB`
-pub fn cfun_of_complex_sub() -> @kernel.Thm {
-  thm_store.get("CFUN_OF_COMPLEX_SUB")
 }
 
 ///|
 /// CFUN_OF_COMPLEX_NEG
 fn step_94() -> Unit raise {
-  let t61 = @tactics.then_tac(@simp.rewrite_tac(@list.List([cfun_of_complex()])), cfun_arith_tac)
+  let t61 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("cfun_of_complex")])), cfun_arith_tac)
   thm_store.set("CFUN_OF_COMPLEX_NEG", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, 2], cfun_of_complex(-x) == -cfun_of_complex(x)"), t61))
-}
-
-///|
-/// `CFUN_OF_COMPLEX_NEG`
-pub fn cfun_of_complex_neg() -> @kernel.Thm {
-  thm_store.get("CFUN_OF_COMPLEX_NEG")
 }
 
 ///|
 /// CFUN_OF_COMPLEX_SMUL
 fn step_95() -> Unit raise {
-  let t62 = @tactics.then_tac(@simp.rewrite_tac(@list.List([cfun_of_complex()])), cfun_arith_tac)
+  let t62 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("cfun_of_complex")])), cfun_arith_tac)
   thm_store.set("CFUN_OF_COMPLEX_SMUL", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ x : Cart[Real, 2], cfun_of_complex(a * x) == cfun_smul(a, cfun_of_complex(x))"), t62))
-}
-
-///|
-/// `CFUN_OF_COMPLEX_SMUL`
-pub fn cfun_of_complex_smul() -> @kernel.Thm {
-  thm_store.get("CFUN_OF_COMPLEX_SMUL")
 }
 
 ///|
 /// CFUN_OF_COMPLEX_CNJ
 fn step_96() -> Unit raise {
-  let t63 = @tactics.then_tac(@simp.rewrite_tac(@list.List([cfun_of_complex()])), cfun_arith_tac)
+  let t63 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("cfun_of_complex")])), cfun_arith_tac)
   thm_store.set("CFUN_OF_COMPLEX_CNJ", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, 2], cfun_of_complex(cnj(x)) == cfun_cnj(cfun_of_complex(x))"), t63))
-}
-
-///|
-/// `CFUN_OF_COMPLEX_CNJ`
-pub fn cfun_of_complex_cnj() -> @kernel.Thm {
-  thm_store.get("CFUN_OF_COMPLEX_CNJ")
 }
 
 ///|
 /// CFUN_OF_COMPLEX_ZERO
 fn step_97() -> Unit raise {
-  let t64 = @tactics.then_tac(@simp.rewrite_tac(@list.List([cfun_of_complex()])), cfun_arith_tac)
+  let t64 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("cfun_of_complex")])), cfun_arith_tac)
   thm_store.set("CFUN_OF_COMPLEX_ZERO", @tactics.prove(@term_syntax.parse_term("cfun_of_complex(Cx(real_of_num(0))) == cfun_zero"), t64))
-}
-
-///|
-/// `CFUN_OF_COMPLEX_ZERO`
-pub fn cfun_of_complex_zero() -> @kernel.Thm {
-  thm_store.get("CFUN_OF_COMPLEX_ZERO")
 }
 
 ///|
@@ -1274,89 +752,47 @@ fn step_98() -> Unit raise {
 }
 
 ///|
-/// `complex_of_cfun`
-pub fn complex_of_cfun() -> @kernel.Thm {
-  thm_store.get("complex_of_cfun")
-}
-
-///|
 /// COMPLEX_OF_CFUN_ADD
 fn step_99() -> Unit raise {
-  let t65 = @tactics.then_tac(@simp.rewrite_tac(@list.List([complex_of_cfun()])), cfun_arith_tac)
+  let t65 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("complex_of_cfun")])), cfun_arith_tac)
   thm_store.set("COMPLEX_OF_CFUN_ADD", @tactics.prove(@term_syntax.parse_term("∀ x : (Singleton) -> Cart[Real, 2], ∀ y : (Singleton) -> Cart[Real, 2], complex_of_cfun(x + y) == complex_of_cfun(x) + complex_of_cfun(y)"), t65))
-}
-
-///|
-/// `COMPLEX_OF_CFUN_ADD`
-pub fn complex_of_cfun_add() -> @kernel.Thm {
-  thm_store.get("COMPLEX_OF_CFUN_ADD")
 }
 
 ///|
 /// COMPLEX_OF_CFUN_SUB
 fn step_100() -> Unit raise {
-  let t66 = @tactics.then_tac(@simp.rewrite_tac(@list.List([complex_of_cfun()])), cfun_arith_tac)
+  let t66 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("complex_of_cfun")])), cfun_arith_tac)
   thm_store.set("COMPLEX_OF_CFUN_SUB", @tactics.prove(@term_syntax.parse_term("∀ x : (Singleton) -> Cart[Real, 2], ∀ y : (Singleton) -> Cart[Real, 2], complex_of_cfun(x - y) == complex_of_cfun(x) - complex_of_cfun(y)"), t66))
-}
-
-///|
-/// `COMPLEX_OF_CFUN_SUB`
-pub fn complex_of_cfun_sub() -> @kernel.Thm {
-  thm_store.get("COMPLEX_OF_CFUN_SUB")
 }
 
 ///|
 /// COMPLEX_OF_CFUN_NEG
 fn step_101() -> Unit raise {
-  let t67 = @tactics.then_tac(@simp.rewrite_tac(@list.List([complex_of_cfun()])), cfun_arith_tac)
+  let t67 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("complex_of_cfun")])), cfun_arith_tac)
   thm_store.set("COMPLEX_OF_CFUN_NEG", @tactics.prove(@term_syntax.parse_term("∀ x : (Singleton) -> Cart[Real, 2], complex_of_cfun(-x) == -complex_of_cfun(x)"), t67))
-}
-
-///|
-/// `COMPLEX_OF_CFUN_NEG`
-pub fn complex_of_cfun_neg() -> @kernel.Thm {
-  thm_store.get("COMPLEX_OF_CFUN_NEG")
 }
 
 ///|
 /// COMPLEX_OF_CFUN_SMUL
 fn step_102() -> Unit raise {
-  let t68 = @tactics.then_tac(@simp.rewrite_tac(@list.List([complex_of_cfun()])), cfun_arith_tac)
+  let t68 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("complex_of_cfun")])), cfun_arith_tac)
   thm_store.set("COMPLEX_OF_CFUN_SMUL", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ x : (Singleton) -> Cart[Real, 2], complex_of_cfun(cfun_smul(a, x)) == a * complex_of_cfun(x)"), t68))
-}
-
-///|
-/// `COMPLEX_OF_CFUN_SMUL`
-pub fn complex_of_cfun_smul() -> @kernel.Thm {
-  thm_store.get("COMPLEX_OF_CFUN_SMUL")
 }
 
 ///|
 /// COMPLEX_OF_CFUN_OF_COMPLEX
 fn step_103() -> Unit raise {
-  let t69 = @simp.rewrite_tac(@list.List([complex_of_cfun(), cfun_of_complex(), @trivia.o_def(), k_thm(), @trivia.i_def()]))
+  let t69 = @simp.rewrite_tac(@list.List([thm_store.get("complex_of_cfun"), thm_store.get("cfun_of_complex"), @trivia.thm("o_DEF"), thm_store.get("K_THM"), @trivia.thm("I_DEF")]))
   thm_store.set("COMPLEX_OF_CFUN_OF_COMPLEX", @tactics.prove(@term_syntax.parse_term("o(complex_of_cfun, cfun_of_complex) == I"), t69))
-}
-
-///|
-/// `COMPLEX_OF_CFUN_OF_COMPLEX`
-pub fn complex_of_cfun_of_complex() -> @kernel.Thm {
-  thm_store.get("COMPLEX_OF_CFUN_OF_COMPLEX")
 }
 
 ///|
 /// CFUN_OF_COMPLEX_OF_CFUN
 fn step_104() -> Unit raise {
   let t71 = @simp.rewrite_tac(@list.List([]))
-  let t70 = @simp.once_rewrite_tac(@list.List([sing_eq()]))
-  let t72 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([complex_of_cfun(), cfun_of_complex(), @trivia.o_def(), k_def(), @class.fun_eq_thm(), @trivia.i_thm()])), t70), t71)
+  let t70 = @simp.once_rewrite_tac(@list.List([thm_store.get("SING_EQ")]))
+  let t72 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("complex_of_cfun"), thm_store.get("cfun_of_complex"), @trivia.thm("o_DEF"), thm_store.get("K_DEF"), @class.thm("FUN_EQ_THM"), @trivia.thm("I_THM")])), t70), t71)
   thm_store.set("CFUN_OF_COMPLEX_OF_CFUN", @tactics.prove(@term_syntax.parse_term("o(cfun_of_complex, complex_of_cfun) == I"), t72))
-}
-
-///|
-/// `CFUN_OF_COMPLEX_OF_CFUN`
-pub fn cfun_of_complex_of_cfun() -> @kernel.Thm {
-  thm_store.get("CFUN_OF_COMPLEX_OF_CFUN")
 }
 
 ///|
@@ -1378,12 +814,6 @@ fn step_107() -> Unit raise {
 }
 
 ///|
-/// `are_equv`
-pub fn are_equv() -> @kernel.Thm {
-  thm_store.get("are_equv")
-}
-
-///|
 /// Functionspaces/cfunspace.ml:386
 fn step_108() -> Unit raise {
   @preterm.new_type_abbrev("inner_space", @term_syntax.parse_type("((Cfun) -> Bool, Inprod)"))
@@ -1393,12 +823,6 @@ fn step_108() -> Unit raise {
 /// is_inner_space
 fn step_109() -> Unit raise {
   thm_store.set("is_inner_space", @pair.new_definition(@term_syntax.parse_term("(is_inner_space : ((((A) -> Cart[Real, 2]) -> Bool, ((A) -> Cart[Real, 2], (A) -> Cart[Real, 2]) -> Cart[Real, 2])) -> Bool)(((s : ((A) -> Cart[Real, 2]) -> Bool), (inprod : ((A) -> Cart[Real, 2], (A) -> Cart[Real, 2]) -> Cart[Real, 2]))) == (is_cfun_subspace(s) && (∀ x : (A) -> Cart[Real, 2], IN(x, s) → real(inprod(x, x)) && real_of_num(0) <= real_of_complex(inprod(x, x)) && (∀ y : (A) -> Cart[Real, 2], IN(y, s) → (inprod(x, x) == Cx(real_of_num(0)) → inprod(y, x) == Cx(real_of_num(0))) && cnj(inprod(y, x)) == inprod(x, y) && (∀ a : Cart[Real, 2], inprod(x, cfun_smul(a, y)) == a * inprod(x, y)) && (∀ z : (A) -> Cart[Real, 2], IN(z, s) → inprod(x + y, z) == inprod(x, z) + inprod(y, z)))))")))
-}
-
-///|
-/// `is_inner_space`
-pub fn is_inner_space() -> @kernel.Thm {
-  thm_store.get("is_inner_space")
 }
 
 ///|
@@ -1446,465 +870,243 @@ pub fn full_inner_space_g(x80 : String) -> @tactics.Goalstack raise {
 ///|
 /// FORALL_INNER_SPACE_THM
 fn step_110() -> Unit raise {
-  let t81 = @simp.rewrite_tac(@list.List([@pair.forall_pair_thm()]))
+  let t81 = @simp.rewrite_tac(@list.List([@pair.thm("FORALL_PAIR_THM")]))
   thm_store.set("FORALL_INNER_SPACE_THM", @tactics.prove(@term_syntax.parse_term("∀ P : ((((A) -> Cart[Real, 2]) -> Bool, ((A) -> Cart[Real, 2], (A) -> Cart[Real, 2]) -> Cart[Real, 2])) -> Bool, (∀ is_ : (((A) -> Cart[Real, 2]) -> Bool, ((A) -> Cart[Real, 2], (A) -> Cart[Real, 2]) -> Cart[Real, 2]), P(is_)) == (∀ s : ((A) -> Cart[Real, 2]) -> Bool, ∀ inprod : ((A) -> Cart[Real, 2], (A) -> Cart[Real, 2]) -> Cart[Real, 2], P((s, inprod)))"), t81))
-}
-
-///|
-/// `FORALL_INNER_SPACE_THM`
-pub fn forall_inner_space_thm() -> @kernel.Thm {
-  thm_store.get("FORALL_INNER_SPACE_THM")
 }
 
 ///|
 /// INNER_SPACE_IS_SUBSPACE
 fn step_111() -> Unit raise {
-  thm_store.set("INNER_SPACE_IS_SUBSPACE", inner_space_prove("is_cfun_subspace(s)", @simp.simp_tac(@list.List([is_inner_space()]))))
-}
-
-///|
-/// `INNER_SPACE_IS_SUBSPACE`
-pub fn inner_space_is_subspace() -> @kernel.Thm {
-  thm_store.get("INNER_SPACE_IS_SUBSPACE")
+  thm_store.set("INNER_SPACE_IS_SUBSPACE", inner_space_prove("is_cfun_subspace(s)", @simp.simp_tac(@list.List([thm_store.get("is_inner_space")]))))
 }
 
 ///|
 /// INNER_SPACE_ZERO
 fn step_112() -> Unit raise {
-  thm_store.set("INNER_SPACE_ZERO", inner_space_prove("IN(cfun_zero, s)", @meson.meson_tac(@list.List([inner_space_is_subspace(), cfun_subspace_zero()]))))
-}
-
-///|
-/// `INNER_SPACE_ZERO`
-pub fn inner_space_zero() -> @kernel.Thm {
-  thm_store.get("INNER_SPACE_ZERO")
+  thm_store.set("INNER_SPACE_ZERO", inner_space_prove("IN(cfun_zero, s)", @meson.meson_tac(@list.List([thm_store.get("INNER_SPACE_IS_SUBSPACE"), thm_store.get("CFUN_SUBSPACE_ZERO")]))))
 }
 
 ///|
 /// INNER_SPACE_SMUL
 fn step_113() -> Unit raise {
-  thm_store.set("INNER_SPACE_SMUL", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], ∀ a : Cart[Real, 2], IN(x, s) → IN(cfun_smul(a, x), s))", @meson.meson_tac(@list.List([inner_space_is_subspace(), cfun_subspace_smul()]))))
-}
-
-///|
-/// `INNER_SPACE_SMUL`
-pub fn inner_space_smul() -> @kernel.Thm {
-  thm_store.get("INNER_SPACE_SMUL")
+  thm_store.set("INNER_SPACE_SMUL", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], ∀ a : Cart[Real, 2], IN(x, s) → IN(cfun_smul(a, x), s))", @meson.meson_tac(@list.List([thm_store.get("INNER_SPACE_IS_SUBSPACE"), thm_store.get("CFUN_SUBSPACE_SMUL")]))))
 }
 
 ///|
 /// INNER_SPACE_ADD
 fn step_114() -> Unit raise {
-  thm_store.set("INNER_SPACE_ADD", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], IN(x, s) && IN(y, s) → IN(x + y, s))", @meson.meson_tac(@list.List([inner_space_is_subspace(), cfun_subspace_add()]))))
-}
-
-///|
-/// `INNER_SPACE_ADD`
-pub fn inner_space_add() -> @kernel.Thm {
-  thm_store.get("INNER_SPACE_ADD")
+  thm_store.set("INNER_SPACE_ADD", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], IN(x, s) && IN(y, s) → IN(x + y, s))", @meson.meson_tac(@list.List([thm_store.get("INNER_SPACE_IS_SUBSPACE"), thm_store.get("CFUN_SUBSPACE_ADD")]))))
 }
 
 ///|
 /// INNER_SPACE_NEG
 fn step_115() -> Unit raise {
-  thm_store.set("INNER_SPACE_NEG", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], IN(x, s) → IN(-x, s))", @meson.meson_tac(@list.List([inner_space_is_subspace(), cfun_subspace_neg()]))))
-}
-
-///|
-/// `INNER_SPACE_NEG`
-pub fn inner_space_neg() -> @kernel.Thm {
-  thm_store.get("INNER_SPACE_NEG")
+  thm_store.set("INNER_SPACE_NEG", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], IN(x, s) → IN(-x, s))", @meson.meson_tac(@list.List([thm_store.get("INNER_SPACE_IS_SUBSPACE"), thm_store.get("CFUN_SUBSPACE_NEG")]))))
 }
 
 ///|
 /// INNER_SPACE_SUB
 fn step_116() -> Unit raise {
-  thm_store.set("INNER_SPACE_SUB", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], IN(x, s) && IN(y, s) → IN(x - y, s))", @meson.meson_tac(@list.List([inner_space_is_subspace(), cfun_subspace_sub()]))))
-}
-
-///|
-/// `INNER_SPACE_SUB`
-pub fn inner_space_sub() -> @kernel.Thm {
-  thm_store.get("INNER_SPACE_SUB")
+  thm_store.set("INNER_SPACE_SUB", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], IN(x, s) && IN(y, s) → IN(x - y, s))", @meson.meson_tac(@list.List([thm_store.get("INNER_SPACE_IS_SUBSPACE"), thm_store.get("CFUN_SUBSPACE_SUB")]))))
 }
 
 ///|
 /// INPROD_CNJ
 fn step_117() -> Unit raise {
-  thm_store.set("INPROD_CNJ", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], IN(x, s) && IN(y, s) → cnj(inprod(y, x)) == inprod(x, y))", @simp.simp_tac(@list.List([is_inner_space()]))))
-}
-
-///|
-/// `INPROD_CNJ`
-pub fn inprod_cnj() -> @kernel.Thm {
-  thm_store.get("INPROD_CNJ")
+  thm_store.set("INPROD_CNJ", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], IN(x, s) && IN(y, s) → cnj(inprod(y, x)) == inprod(x, y))", @simp.simp_tac(@list.List([thm_store.get("is_inner_space")]))))
 }
 
 ///|
 /// INPROD_SELF_REAL
 fn step_118() -> Unit raise {
-  thm_store.set("INPROD_SELF_REAL", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], IN(x, s) → real(inprod(x, x)))", @simp.simp_tac(@list.List([is_inner_space()]))))
-}
-
-///|
-/// `INPROD_SELF_REAL`
-pub fn inprod_self_real() -> @kernel.Thm {
-  thm_store.get("INPROD_SELF_REAL")
+  thm_store.set("INPROD_SELF_REAL", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], IN(x, s) → real(inprod(x, x)))", @simp.simp_tac(@list.List([thm_store.get("is_inner_space")]))))
 }
 
 ///|
 /// INPROD_SELF_POS
 fn step_119() -> Unit raise {
-  thm_store.set("INPROD_SELF_POS", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], IN(x, s) → real_of_num(0) <= real_of_complex(inprod(x, x)))", @simp.simp_tac(@list.List([is_inner_space()]))))
-}
-
-///|
-/// `INPROD_SELF_POS`
-pub fn inprod_self_pos() -> @kernel.Thm {
-  thm_store.get("INPROD_SELF_POS")
+  thm_store.set("INPROD_SELF_POS", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], IN(x, s) → real_of_num(0) <= real_of_complex(inprod(x, x)))", @simp.simp_tac(@list.List([thm_store.get("is_inner_space")]))))
 }
 
 ///|
 /// INPROD_RSMUL
 fn step_120() -> Unit raise {
-  thm_store.set("INPROD_RSMUL", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], ∀ a : Cart[Real, 2], IN(x, s) && IN(y, s) → inprod(x, cfun_smul(a, y)) == a * inprod(x, y))", @simp.simp_tac(@list.List([is_inner_space()]))))
-}
-
-///|
-/// `INPROD_RSMUL`
-pub fn inprod_rsmul() -> @kernel.Thm {
-  thm_store.get("INPROD_RSMUL")
+  thm_store.set("INPROD_RSMUL", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], ∀ a : Cart[Real, 2], IN(x, s) && IN(y, s) → inprod(x, cfun_smul(a, y)) == a * inprod(x, y))", @simp.simp_tac(@list.List([thm_store.get("is_inner_space")]))))
 }
 
 ///|
 /// INPROD_ADD_RDIST
 fn step_121() -> Unit raise {
-  thm_store.set("INPROD_ADD_RDIST", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], ∀ z : (_) -> Cart[Real, 2], IN(x, s) && IN(y, s) && IN(z, s) → inprod(x + y, z) == inprod(x, z) + inprod(y, z))", @simp.simp_tac(@list.List([is_inner_space()]))))
-}
-
-///|
-/// `INPROD_ADD_RDIST`
-pub fn inprod_add_rdist() -> @kernel.Thm {
-  thm_store.get("INPROD_ADD_RDIST")
+  thm_store.set("INPROD_ADD_RDIST", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], ∀ z : (_) -> Cart[Real, 2], IN(x, s) && IN(y, s) && IN(z, s) → inprod(x + y, z) == inprod(x, z) + inprod(y, z))", @simp.simp_tac(@list.List([thm_store.get("is_inner_space")]))))
 }
 
 ///|
 /// INPROD_ZERO_EQ
 fn step_122() -> Unit raise {
-  thm_store.set("INPROD_ZERO_EQ", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], IN(x, s) && IN(y, s) → inprod(x, x) == Cx(real_of_num(0)) → inprod(y, x) == Cx(real_of_num(0)))", @simp.simp_tac(@list.List([is_inner_space()]))))
-}
-
-///|
-/// `INPROD_ZERO_EQ`
-pub fn inprod_zero_eq() -> @kernel.Thm {
-  thm_store.get("INPROD_ZERO_EQ")
+  thm_store.set("INPROD_ZERO_EQ", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], IN(x, s) && IN(y, s) → inprod(x, x) == Cx(real_of_num(0)) → inprod(y, x) == Cx(real_of_num(0)))", @simp.simp_tac(@list.List([thm_store.get("is_inner_space")]))))
 }
 
 ///|
 /// INPROD_LZERO_EQ
 fn step_123() -> Unit raise {
-  thm_store.set("INPROD_LZERO_EQ", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], IN(x, s) && IN(y, s) → inprod(x, x) == Cx(real_of_num(0)) → inprod(x, y) == Cx(real_of_num(0)))", @meson.meson_tac(@list.List([inprod_zero_eq(), inprod_cnj()]))))
-}
-
-///|
-/// `INPROD_LZERO_EQ`
-pub fn inprod_lzero_eq() -> @kernel.Thm {
-  thm_store.get("INPROD_LZERO_EQ")
+  thm_store.set("INPROD_LZERO_EQ", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], IN(x, s) && IN(y, s) → inprod(x, x) == Cx(real_of_num(0)) → inprod(x, y) == Cx(real_of_num(0)))", @meson.meson_tac(@list.List([thm_store.get("INPROD_ZERO_EQ"), thm_store.get("INPROD_CNJ")]))))
 }
 
 ///|
 /// INPROD_NORM
 fn step_124() -> Unit raise {
-  thm_store.set("INPROD_NORM", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], IN(x, s) → real(inprod(x, x)) && real_of_num(0) <= real_of_complex(inprod(x, x)))", @simp.simp_tac(@list.List([is_inner_space()]))))
-}
-
-///|
-/// `INPROD_NORM`
-pub fn inprod_norm() -> @kernel.Thm {
-  thm_store.get("INPROD_NORM")
+  thm_store.set("INPROD_NORM", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], IN(x, s) → real(inprod(x, x)) && real_of_num(0) <= real_of_complex(inprod(x, x)))", @simp.simp_tac(@list.List([thm_store.get("is_inner_space")]))))
 }
 
 ///|
 /// Functionspaces/cfunspace.ml:475
 fn step_125() -> Unit raise {
-  add_real_thm(@meson.meson(@list.List([inprod_self_real()]), @term_syntax.parse_term("∀ s : ((_) -> Cart[Real, 2]) -> Bool, ∀ inprod : ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2], ∀ x : (_) -> Cart[Real, 2], is_inner_space((s, inprod)) && IN(x, s) → real(inprod(x, x))")))
+  add_real_thm(@meson.meson(@list.List([thm_store.get("INPROD_SELF_REAL")]), @term_syntax.parse_term("∀ s : ((_) -> Cart[Real, 2]) -> Bool, ∀ inprod : ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2], ∀ x : (_) -> Cart[Real, 2], is_inner_space((s, inprod)) && IN(x, s) → real(inprod(x, x))")))
 }
 
 ///|
 /// INPROD_LSMUL
 fn step_126() -> Unit raise {
-  thm_store.set("INPROD_LSMUL", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], ∀ a : Cart[Real, 2], IN(x, s) && IN(y, s) → inprod(cfun_smul(a, x), y) == cnj(a) * inprod(x, y))", @meson.meson_tac(@list.List([is_inner_space(), is_cfun_subspace(), @complexes.cnj_mul()]))))
-}
-
-///|
-/// `INPROD_LSMUL`
-pub fn inprod_lsmul() -> @kernel.Thm {
-  thm_store.get("INPROD_LSMUL")
+  thm_store.set("INPROD_LSMUL", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], ∀ a : Cart[Real, 2], IN(x, s) && IN(y, s) → inprod(cfun_smul(a, x), y) == cnj(a) * inprod(x, y))", @meson.meson_tac(@list.List([thm_store.get("is_inner_space"), thm_store.get("is_cfun_subspace"), @complexes.thm("CNJ_MUL")]))))
 }
 
 ///|
 /// INPROD_LNEG
 fn step_127() -> Unit raise {
-  thm_store.set("INPROD_LNEG", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], IN(x, s) && IN(y, s) → inprod(-x, y) == -inprod(x, y))", @meson.meson_tac(@list.List([@equal.gsym(cfun_smul_lid_neg()), inprod_lsmul(), @complexes.cnj_neg(), @complexes.cnj_cx(), @complexes.complex_neg_minus1()]))))
-}
-
-///|
-/// `INPROD_LNEG`
-pub fn inprod_lneg() -> @kernel.Thm {
-  thm_store.get("INPROD_LNEG")
+  thm_store.set("INPROD_LNEG", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], IN(x, s) && IN(y, s) → inprod(-x, y) == -inprod(x, y))", @meson.meson_tac(@list.List([@equal.gsym(thm_store.get("CFUN_SMUL_LID_NEG")), thm_store.get("INPROD_LSMUL"), @complexes.thm("CNJ_NEG"), @complexes.thm("CNJ_CX"), @complexes.thm("COMPLEX_NEG_MINUS1")]))))
 }
 
 ///|
 /// INPROD_SUB_RDIST
 fn step_128() -> Unit raise {
-  thm_store.set("INPROD_SUB_RDIST", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], ∀ z : (_) -> Cart[Real, 2], IN(x, s) && IN(y, s) && IN(z, s) → inprod(x - y, z) == inprod(x, z) - inprod(y, z))", @impconv.imp_rewrite_tac(@list.List([cfun_sub_neg(), @complexes.complex_sub(), inprod_add_rdist(), inprod_lneg(), cfun_subspace_neg(), inner_space_is_subspace()]))))
-}
-
-///|
-/// `INPROD_SUB_RDIST`
-pub fn inprod_sub_rdist() -> @kernel.Thm {
-  thm_store.get("INPROD_SUB_RDIST")
+  thm_store.set("INPROD_SUB_RDIST", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], ∀ z : (_) -> Cart[Real, 2], IN(x, s) && IN(y, s) && IN(z, s) → inprod(x - y, z) == inprod(x, z) - inprod(y, z))", @impconv.imp_rewrite_tac(@list.List([thm_store.get("CFUN_SUB_NEG"), @complexes.thm("complex_sub"), thm_store.get("INPROD_ADD_RDIST"), thm_store.get("INPROD_LNEG"), thm_store.get("CFUN_SUBSPACE_NEG"), thm_store.get("INNER_SPACE_IS_SUBSPACE")]))))
 }
 
 ///|
 /// INPROD_RNEG
 fn step_129() -> Unit raise {
-  thm_store.set("INPROD_RNEG", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], IN(x, s) && IN(y, s) → inprod(x, -y) == -inprod(x, y))", @meson.meson_tac(@list.List([@equal.gsym(cfun_smul_lid_neg()), inprod_rsmul(), @complexes.complex_neg_minus1()]))))
-}
-
-///|
-/// `INPROD_RNEG`
-pub fn inprod_rneg() -> @kernel.Thm {
-  thm_store.get("INPROD_RNEG")
+  thm_store.set("INPROD_RNEG", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], IN(x, s) && IN(y, s) → inprod(x, -y) == -inprod(x, y))", @meson.meson_tac(@list.List([@equal.gsym(thm_store.get("CFUN_SMUL_LID_NEG")), thm_store.get("INPROD_RSMUL"), @complexes.thm("COMPLEX_NEG_MINUS1")]))))
 }
 
 ///|
 /// INPROD_ADD_LDIST
 fn step_130() -> Unit raise {
-  thm_store.set("INPROD_ADD_LDIST", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], ∀ z : (_) -> Cart[Real, 2], IN(x, s) && IN(y, s) && IN(z, s) → inprod(z, x + y) == inprod(z, x) + inprod(z, y))", @meson.meson_tac(@list.List([inprod_cnj(), inner_space_is_subspace(), cfun_subspace_add(), inprod_add_rdist(), @complexes.cnj_add()]))))
-}
-
-///|
-/// `INPROD_ADD_LDIST`
-pub fn inprod_add_ldist() -> @kernel.Thm {
-  thm_store.get("INPROD_ADD_LDIST")
+  thm_store.set("INPROD_ADD_LDIST", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], ∀ z : (_) -> Cart[Real, 2], IN(x, s) && IN(y, s) && IN(z, s) → inprod(z, x + y) == inprod(z, x) + inprod(z, y))", @meson.meson_tac(@list.List([thm_store.get("INPROD_CNJ"), thm_store.get("INNER_SPACE_IS_SUBSPACE"), thm_store.get("CFUN_SUBSPACE_ADD"), thm_store.get("INPROD_ADD_RDIST"), @complexes.thm("CNJ_ADD")]))))
 }
 
 ///|
 /// INPROD_SUB_LDIST
 fn step_131() -> Unit raise {
-  thm_store.set("INPROD_SUB_LDIST", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], ∀ z : (_) -> Cart[Real, 2], IN(x, s) && IN(y, s) && IN(z, s) → inprod(z, x - y) == inprod(z, x) - inprod(z, y))", @impconv.imp_rewrite_tac(@list.List([cfun_sub_neg(), @complexes.complex_sub(), inprod_add_ldist(), inprod_rneg(), cfun_subspace_neg(), inner_space_is_subspace()]))))
-}
-
-///|
-/// `INPROD_SUB_LDIST`
-pub fn inprod_sub_ldist() -> @kernel.Thm {
-  thm_store.get("INPROD_SUB_LDIST")
+  thm_store.set("INPROD_SUB_LDIST", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], ∀ z : (_) -> Cart[Real, 2], IN(x, s) && IN(y, s) && IN(z, s) → inprod(z, x - y) == inprod(z, x) - inprod(z, y))", @impconv.imp_rewrite_tac(@list.List([thm_store.get("CFUN_SUB_NEG"), @complexes.thm("complex_sub"), thm_store.get("INPROD_ADD_LDIST"), thm_store.get("INPROD_RNEG"), thm_store.get("CFUN_SUBSPACE_NEG"), thm_store.get("INNER_SPACE_IS_SUBSPACE")]))))
 }
 
 ///|
 /// INPROD_RZERO
 fn step_132() -> Unit raise {
-  thm_store.set("INPROD_RZERO", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], IN(x, s) → inprod(x, cfun_zero) == Cx(real_of_num(0)))", @impconv.imp_rewrite_tac(@list.List([@equal.gsym(cfun_smul_lzero()), inprod_rsmul(), @complexes.complex_mul_lzero()]))))
-}
-
-///|
-/// `INPROD_RZERO`
-pub fn inprod_rzero() -> @kernel.Thm {
-  thm_store.get("INPROD_RZERO")
+  thm_store.set("INPROD_RZERO", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], IN(x, s) → inprod(x, cfun_zero) == Cx(real_of_num(0)))", @impconv.imp_rewrite_tac(@list.List([@equal.gsym(thm_store.get("CFUN_SMUL_LZERO")), thm_store.get("INPROD_RSMUL"), @complexes.thm("COMPLEX_MUL_LZERO")]))))
 }
 
 ///|
 /// INPROD_LZERO
 fn step_133() -> Unit raise {
-  thm_store.set("INPROD_LZERO", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], IN(x, s) → inprod(cfun_zero, x) == Cx(real_of_num(0)))", @impconv.imp_rewrite_tac(@list.List([@equal.gsym(cfun_smul_lzero()), inprod_lsmul(), @complexes.cnj_cx(), @complexes.complex_mul_lzero()]))))
-}
-
-///|
-/// `INPROD_LZERO`
-pub fn inprod_lzero() -> @kernel.Thm {
-  thm_store.get("INPROD_LZERO")
+  thm_store.set("INPROD_LZERO", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], IN(x, s) → inprod(cfun_zero, x) == Cx(real_of_num(0)))", @impconv.imp_rewrite_tac(@list.List([@equal.gsym(thm_store.get("CFUN_SMUL_LZERO")), thm_store.get("INPROD_LSMUL"), @complexes.thm("CNJ_CX"), @complexes.thm("COMPLEX_MUL_LZERO")]))))
 }
 
 ///|
 /// INPROD_ZERO
 fn step_134() -> Unit raise {
-  thm_store.set("INPROD_ZERO", inner_space_prove("inprod(cfun_zero, cfun_zero) == Cx(real_of_num(0))", @meson.meson_tac(@list.List([inprod_lzero(), inner_space_zero()]))))
-}
-
-///|
-/// `INPROD_ZERO`
-pub fn inprod_zero() -> @kernel.Thm {
-  thm_store.get("INPROD_ZERO")
+  thm_store.set("INPROD_ZERO", inner_space_prove("inprod(cfun_zero, cfun_zero) == Cx(real_of_num(0))", @meson.meson_tac(@list.List([thm_store.get("INPROD_LZERO"), thm_store.get("INNER_SPACE_ZERO")]))))
 }
 
 ///|
 /// INPROD_SELF_CNJ
 fn step_135() -> Unit raise {
-  thm_store.set("INPROD_SELF_CNJ", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], IN(x, s) → cnj(inprod(x, x)) == inprod(x, x))", @simp.simp_tac(@list.List([@equal.gsym(@complexes.real_cnj()), is_inner_space()]))))
-}
-
-///|
-/// `INPROD_SELF_CNJ`
-pub fn inprod_self_cnj() -> @kernel.Thm {
-  thm_store.get("INPROD_SELF_CNJ")
+  thm_store.set("INPROD_SELF_CNJ", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], IN(x, s) → cnj(inprod(x, x)) == inprod(x, x))", @simp.simp_tac(@list.List([@equal.gsym(@complexes.thm("REAL_CNJ")), thm_store.get("is_inner_space")]))))
 }
 
 ///|
 /// INPROD_ADD_CNJ
 fn step_136() -> Unit raise {
-  thm_store.set("INPROD_ADD_CNJ", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], IN(x, s) && IN(y, s) → inprod(x, y) + inprod(y, x) == Cx(real_of_num(2) * Re(inprod(x, y))))", @impconv.imp_rewrite_tac(@list.List([@equal.gsym(@complexes.complex_add_cnj()), inprod_cnj()]))))
-}
-
-///|
-/// `INPROD_ADD_CNJ`
-pub fn inprod_add_cnj() -> @kernel.Thm {
-  thm_store.get("INPROD_ADD_CNJ")
+  thm_store.set("INPROD_ADD_CNJ", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], IN(x, s) && IN(y, s) → inprod(x, y) + inprod(y, x) == Cx(real_of_num(2) * Re(inprod(x, y))))", @impconv.imp_rewrite_tac(@list.List([@equal.gsym(@complexes.thm("COMPLEX_ADD_CNJ")), thm_store.get("INPROD_CNJ")]))))
 }
 
 ///|
 /// INPROD_SELF_NORM
 fn step_137() -> Unit raise {
-  thm_store.set("INPROD_SELF_NORM", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], IN(x, s) → norm(inprod(x, x)) == real_of_complex(inprod(x, x)))", @meson.meson_tac(@list.List([is_inner_space(), real_of_complex_v1(), @complexes.complex_norm_cx(), @real.real_abs_refl()]))))
-}
-
-///|
-/// `INPROD_SELF_NORM`
-pub fn inprod_self_norm() -> @kernel.Thm {
-  thm_store.get("INPROD_SELF_NORM")
+  thm_store.set("INPROD_SELF_NORM", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], IN(x, s) → norm(inprod(x, x)) == real_of_complex(inprod(x, x)))", @meson.meson_tac(@list.List([thm_store.get("is_inner_space"), thm_store.get("REAL_OF_COMPLEX"), @complexes.thm("COMPLEX_NORM_CX"), @real.thm("REAL_ABS_REFL")]))))
 }
 
 ///|
 /// INPROD_SELF_RE
 fn step_138() -> Unit raise {
-  thm_store.set("INPROD_SELF_RE", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], IN(x, s) → real_of_complex(inprod(x, x)) == Re(inprod(x, x)))", @meson.meson_tac(@list.List([is_inner_space(), real_of_complex_re()]))))
-}
-
-///|
-/// `INPROD_SELF_RE`
-pub fn inprod_self_re() -> @kernel.Thm {
-  thm_store.get("INPROD_SELF_RE")
+  thm_store.set("INPROD_SELF_RE", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], IN(x, s) → real_of_complex(inprod(x, x)) == Re(inprod(x, x)))", @meson.meson_tac(@list.List([thm_store.get("is_inner_space"), thm_store.get("REAL_OF_COMPLEX_RE")]))))
 }
 
 ///|
 /// INPROD_NEG
 fn step_139() -> Unit raise {
-  thm_store.set("INPROD_NEG", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], IN(x, s) && IN(y, s) → inprod(-x, -y) == inprod(x, y))", @impconv.imp_rewrite_tac(@list.List([cfun_subspace_neg(), inner_space_is_subspace(), inprod_rneg(), inprod_lneg(), @complexes.complex_neg_neg()]))))
-}
-
-///|
-/// `INPROD_NEG`
-pub fn inprod_neg() -> @kernel.Thm {
-  thm_store.get("INPROD_NEG")
+  thm_store.set("INPROD_NEG", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], IN(x, s) && IN(y, s) → inprod(-x, -y) == inprod(x, y))", @impconv.imp_rewrite_tac(@list.List([thm_store.get("CFUN_SUBSPACE_NEG"), thm_store.get("INNER_SPACE_IS_SUBSPACE"), thm_store.get("INPROD_RNEG"), thm_store.get("INPROD_LNEG"), @complexes.thm("COMPLEX_NEG_NEG")]))))
 }
 
 ///|
 /// EQUV_ZERO
 fn step_140() -> Unit raise {
-  let t82 = @simp.rewrite_tac(@list.List([are_equv(), cfun_sub_rid()]))
+  let t82 = @simp.rewrite_tac(@list.List([thm_store.get("are_equv"), thm_store.get("CFUN_SUB_RID")]))
   thm_store.set("EQUV_ZERO", @tactics.prove(@term_syntax.parse_term("∀ x : (_) -> Cart[Real, 2], ∀ inprod : ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2], (inprod(x, x) == Cx(real_of_num(0))) == equv(x, cfun_zero, inprod)"), t82))
-}
-
-///|
-/// `EQUV_ZERO`
-pub fn equv_zero() -> @kernel.Thm {
-  thm_store.get("EQUV_ZERO")
 }
 
 ///|
 /// INPROD_NOT_ZERO
 fn step_141() -> Unit raise {
-  thm_store.set("INPROD_NOT_ZERO", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], IN(x, s) && !equv(x, cfun_zero, inprod) → !(x == cfun_zero))", @meson.meson_tac(@list.List([are_equv(), inprod_zero(), cfun_sub_rid()]))))
-}
-
-///|
-/// `INPROD_NOT_ZERO`
-pub fn inprod_not_zero() -> @kernel.Thm {
-  thm_store.get("INPROD_NOT_ZERO")
+  thm_store.set("INPROD_NOT_ZERO", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], IN(x, s) && !equv(x, cfun_zero, inprod) → !(x == cfun_zero))", @meson.meson_tac(@list.List([thm_store.get("are_equv"), thm_store.get("INPROD_ZERO"), thm_store.get("CFUN_SUB_RID")]))))
 }
 
 ///|
 /// EQUV_SUB_ZERO
 fn step_142() -> Unit raise {
-  let t83 = @simp.rewrite_tac(@list.List([are_equv(), cfun_sub_rid()]))
+  let t83 = @simp.rewrite_tac(@list.List([thm_store.get("are_equv"), thm_store.get("CFUN_SUB_RID")]))
   thm_store.set("EQUV_SUB_ZERO", @tactics.prove(@term_syntax.parse_term("∀ x : (_) -> Cart[Real, 2], ∀ inprod : ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2], equv(x, (y : (_) -> Cart[Real, 2]), inprod) == equv(x - y, cfun_zero, inprod)"), t83))
-}
-
-///|
-/// `EQUV_SUB_ZERO`
-pub fn equv_sub_zero() -> @kernel.Thm {
-  thm_store.get("EQUV_SUB_ZERO")
 }
 
 ///|
 /// INPROD_ZERO_EQUV
 fn step_143() -> Unit raise {
-  thm_store.set("INPROD_ZERO_EQUV", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], IN(x, s) && IN(y, s) → equv(x, cfun_zero, inprod) → inprod(y, x) == Cx(real_of_num(0)))", @meson.meson_tac(@list.List([equv_zero(), inprod_zero_eq()]))))
-}
-
-///|
-/// `INPROD_ZERO_EQUV`
-pub fn inprod_zero_equv() -> @kernel.Thm {
-  thm_store.get("INPROD_ZERO_EQUV")
+  thm_store.set("INPROD_ZERO_EQUV", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], IN(x, s) && IN(y, s) → equv(x, cfun_zero, inprod) → inprod(y, x) == Cx(real_of_num(0)))", @meson.meson_tac(@list.List([thm_store.get("EQUV_ZERO"), thm_store.get("INPROD_ZERO_EQ")]))))
 }
 
 ///|
 /// INPROD_EQUV_SYM
 fn step_144() -> Unit raise {
-  let t86 = @meson.asm_meson_tac(@list.List([inner_space_sub()]))
-  let t85 = @impconv.target_rewrite_tac(@list.List([cfun_arith(@term_syntax.parse_term("∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], x - y == -(y - x)"))]))(inprod_neg())
-  let t84 = @simp.rewrite_tac(@list.List([are_equv()]))
+  let t86 = @meson.asm_meson_tac(@list.List([thm_store.get("INNER_SPACE_SUB")]))
+  let t85 = @impconv.target_rewrite_tac(@list.List([cfun_arith(@term_syntax.parse_term("∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], x - y == -(y - x)"))]))(thm_store.get("INPROD_NEG"))
+  let t84 = @simp.rewrite_tac(@list.List([thm_store.get("are_equv")]))
   thm_store.set("INPROD_EQUV_SYM", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], IN(x, s) && IN(y, s) → equv(x, y, inprod) == equv(y, x, inprod))", @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), @tactics.eq_tac), t84), @tactics.disch_tac), t85), t86)))
-}
-
-///|
-/// `INPROD_EQUV_SYM`
-pub fn inprod_equv_sym() -> @kernel.Thm {
-  thm_store.get("INPROD_EQUV_SYM")
 }
 
 ///|
 /// INPROD_EQUV_RREPLACE
 fn step_145() -> Unit raise {
-  let t88 = @meson.meson_tac(@list.List([inner_space_sub(), @q.specl(@list.List(["s", "inprod", "(x : (_) -> Cart[Real, 2]) - (y : (_) -> Cart[Real, 2])", "z"]), @equal.gsym(inprod_zero_equv())), inprod_sub_ldist()]))
+  let t88 = @meson.meson_tac(@list.List([thm_store.get("INNER_SPACE_SUB"), @q.specl(@list.List(["s", "inprod", "(x : (_) -> Cart[Real, 2]) - (y : (_) -> Cart[Real, 2])", "z"]), @equal.gsym(thm_store.get("INPROD_ZERO_EQUV"))), thm_store.get("INPROD_SUB_LDIST")]))
   let t87 = @tactics.repeat_tac(@tactics.gen_tac)
-  let t89 = @tactics.then_tac(@tactics.then_tac(@simp.once_rewrite_tac(@list.List([@equal.gsym(@complexes.complex_sub_0()), equv_sub_zero()])), t87), t88)
+  let t89 = @tactics.then_tac(@tactics.then_tac(@simp.once_rewrite_tac(@list.List([@equal.gsym(@complexes.thm("COMPLEX_SUB_0")), thm_store.get("EQUV_SUB_ZERO")])), t87), t88)
   thm_store.set("INPROD_EQUV_RREPLACE", @tactics.prove(@term_syntax.parse_term("∀ s : ((_) -> Cart[Real, 2]) -> Bool, ∀ inprod : ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2], ∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], ∀ z : (_) -> Cart[Real, 2], equv(x, y, inprod) → is_inner_space((s, inprod)) && IN(x, s) && IN(y, s) && IN(z, s) → inprod(z, x) == inprod(z, y)"), t89))
-}
-
-///|
-/// `INPROD_EQUV_RREPLACE`
-pub fn inprod_equv_rreplace() -> @kernel.Thm {
-  thm_store.get("INPROD_EQUV_RREPLACE")
 }
 
 ///|
 /// INPROD_EQUV_LREPLACE
 fn step_146() -> Unit raise {
-  let t90 = @meson.meson_tac(@list.List([@equal.gsym(inprod_cnj()), inprod_equv_rreplace()]))
+  let t90 = @meson.meson_tac(@list.List([@equal.gsym(thm_store.get("INPROD_CNJ")), thm_store.get("INPROD_EQUV_RREPLACE")]))
   thm_store.set("INPROD_EQUV_LREPLACE", @tactics.prove(@term_syntax.parse_term("∀ s : ((_) -> Cart[Real, 2]) -> Bool, ∀ inprod : ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2], ∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], ∀ z : (_) -> Cart[Real, 2], equv(x, y, inprod) → is_inner_space((s, inprod)) && IN(x, s) && IN(y, s) && IN(z, s) → inprod(x, z) == inprod(y, z)"), t90))
-}
-
-///|
-/// `INPROD_EQUV_LREPLACE`
-pub fn inprod_equv_lreplace() -> @kernel.Thm {
-  thm_store.get("INPROD_EQUV_LREPLACE")
 }
 
 ///|
 /// INPROD_INJ_ALT
 fn step_147() -> Unit raise {
-  let t94 = @meson.asm_meson_tac(@list.List([are_equv(), @complexes.complex_sub_0(), cfun_subspace_sub(), inner_space_is_subspace()]))
-  let t92 = @equal.gsym(inprod_sub_rdist())
-  let t93 = @impconv.target_rewrite_tac(@list.List([@equal.gsym(@complexes.complex_sub_0())]))(t92)
-  let t91 = @list.List([@meson.asm_meson_tac(@list.List([inprod_equv_lreplace()])), @tactics.all_tac])
+  let t94 = @meson.asm_meson_tac(@list.List([thm_store.get("are_equv"), @complexes.thm("COMPLEX_SUB_0"), thm_store.get("CFUN_SUBSPACE_SUB"), thm_store.get("INNER_SPACE_IS_SUBSPACE")]))
+  let t92 = @equal.gsym(thm_store.get("INPROD_SUB_RDIST"))
+  let t93 = @impconv.target_rewrite_tac(@list.List([@equal.gsym(@complexes.thm("COMPLEX_SUB_0"))]))(t92)
+  let t91 = @list.List([@meson.asm_meson_tac(@list.List([thm_store.get("INPROD_EQUV_LREPLACE")])), @tactics.all_tac])
   thm_store.set("INPROD_INJ_ALT", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], IN(x, s) && IN(y, s) → equv(x, y, inprod) == (∀ z : (_) -> Cart[Real, 2], IN(z, s) → inprod(x, z) == inprod(y, z)))", @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), @tactics.eq_tac), t91), t93), t94)))
-}
-
-///|
-/// `INPROD_INJ_ALT`
-pub fn inprod_inj_alt() -> @kernel.Thm {
-  thm_store.get("INPROD_INJ_ALT")
 }
 
 ///|
@@ -1916,8 +1118,8 @@ pub fn inprod_equv_tac(x95 : @list.List[@kernel.Thm]) -> @tactics.Tactic {
     let mthl = @lib.map(fn(x99 : @kernel.Thm) -> @kernel.Thm raise {
       let th = x99
       try {
-        let t100 = @drule.match_mp(inprod_equv_lreplace())(th)
-        @bool.conj(@drule.match_mp(inprod_equv_rreplace())(th), t100)
+        let t100 = @drule.match_mp(thm_store.get("INPROD_EQUV_LREPLACE"))(th)
+        @bool.conj(@drule.match_mp(thm_store.get("INPROD_EQUV_RREPLACE"))(th), t100)
       } catch {
         Failure(_) => th
         e => raise e
@@ -1930,14 +1132,8 @@ pub fn inprod_equv_tac(x95 : @list.List[@kernel.Thm]) -> @tactics.Tactic {
 ///|
 /// INPROD_EQUV_TRANSTIVE
 fn step_148() -> Unit raise {
-  let t101 = inprod_equv_tac(@list.List([are_equv(), inprod_sub_rdist(), inprod_sub_ldist(), inner_space_sub(), @complexes.complex_sub_refl()]))
+  let t101 = inprod_equv_tac(@list.List([thm_store.get("are_equv"), thm_store.get("INPROD_SUB_RDIST"), thm_store.get("INPROD_SUB_LDIST"), thm_store.get("INNER_SPACE_SUB"), @complexes.thm("COMPLEX_SUB_REFL")]))
   thm_store.set("INPROD_EQUV_TRANSTIVE", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], ∀ z : (_) -> Cart[Real, 2], IN(x, s) && IN(y, s) && IN(z, s) → equv(x, y, inprod) && equv(y, z, inprod) → equv(x, z, inprod))", @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t101)))
-}
-
-///|
-/// `INPROD_EQUV_TRANSTIVE`
-pub fn inprod_equv_transtive() -> @kernel.Thm {
-  thm_store.get("INPROD_EQUV_TRANSTIVE")
 }
 
 ///|
@@ -1947,54 +1143,30 @@ fn step_149() -> Unit raise {
 }
 
 ///|
-/// `are_orthogonal`
-pub fn are_orthogonal() -> @kernel.Thm {
-  thm_store.get("are_orthogonal")
-}
-
-///|
 /// ARE_ORTHOGONAL
 fn step_150() -> Unit raise {
-  thm_store.set("ARE_ORTHOGONAL", inner_space_prove("(∀ u : (_) -> Cart[Real, 2], ∀ v : (_) -> Cart[Real, 2], IN(u, s) && IN(v, s) → are_orthogonal1((s, inprod), u, v) == (inprod(u, v) == Cx(real_of_num(0))))", @meson.meson_tac(@list.List([are_orthogonal()]))))
-}
-
-///|
-/// `ARE_ORTHOGONAL`
-pub fn are_orthogonal_v1() -> @kernel.Thm {
-  thm_store.get("ARE_ORTHOGONAL")
+  thm_store.set("ARE_ORTHOGONAL", inner_space_prove("(∀ u : (_) -> Cart[Real, 2], ∀ v : (_) -> Cart[Real, 2], IN(u, s) && IN(v, s) → are_orthogonal1((s, inprod), u, v) == (inprod(u, v) == Cx(real_of_num(0))))", @meson.meson_tac(@list.List([thm_store.get("are_orthogonal")]))))
 }
 
 ///|
 /// ARE_ORTHOGONAL_SYM
 fn step_151() -> Unit raise {
-  let t104 = @meson.asm_meson_tac(@list.List([@complexes.cnj_cx(), inprod_cnj()]))
-  let t103 = @simp.once_rewrite_tac(@list.List([@equal.gsym(@complexes.cnj_inj())]))
+  let t104 = @meson.asm_meson_tac(@list.List([@complexes.thm("CNJ_CX"), thm_store.get("INPROD_CNJ")]))
+  let t103 = @simp.once_rewrite_tac(@list.List([@equal.gsym(@complexes.thm("CNJ_INJ"))]))
   let t102 = @tactics.repeat_tac(@tactics.orelse_tac(@tactics.strip_tac, @tactics.eq_tac))
-  thm_store.set("ARE_ORTHOGONAL_SYM", inner_space_prove("(∀ u : (_) -> Cart[Real, 2], ∀ v : (_) -> Cart[Real, 2], IN(u, s) && IN(v, s) → are_orthogonal1((s, inprod), u, v) == are_orthogonal1((s, inprod), v, u))", @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([are_orthogonal_v1()])), t102), t103), t104)))
-}
-
-///|
-/// `ARE_ORTHOGONAL_SYM`
-pub fn are_orthogonal_sym() -> @kernel.Thm {
-  thm_store.get("ARE_ORTHOGONAL_SYM")
+  thm_store.set("ARE_ORTHOGONAL_SYM", inner_space_prove("(∀ u : (_) -> Cart[Real, 2], ∀ v : (_) -> Cart[Real, 2], IN(u, s) && IN(v, s) → are_orthogonal1((s, inprod), u, v) == are_orthogonal1((s, inprod), v, u))", @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([thm_store.get("ARE_ORTHOGONAL")])), t102), t103), t104)))
 }
 
 ///|
 /// ARE_ORTHOGONAL_LSCALAR
 fn step_152() -> Unit raise {
-  thm_store.set("ARE_ORTHOGONAL_LSCALAR", inner_space_prove("(∀ u : (_) -> Cart[Real, 2], ∀ v : (_) -> Cart[Real, 2], IN(u, s) && IN(v, s) && are_orthogonal1((s, inprod), u, v) → (∀ a : Cart[Real, 2], are_orthogonal1((s, inprod), cfun_smul(a, u), v)))", @impconv.imp_rewrite_tac(@list.List([are_orthogonal(), inprod_lsmul(), @complexes.complex_mul_rzero()]))))
-}
-
-///|
-/// `ARE_ORTHOGONAL_LSCALAR`
-pub fn are_orthogonal_lscalar() -> @kernel.Thm {
-  thm_store.get("ARE_ORTHOGONAL_LSCALAR")
+  thm_store.set("ARE_ORTHOGONAL_LSCALAR", inner_space_prove("(∀ u : (_) -> Cart[Real, 2], ∀ v : (_) -> Cart[Real, 2], IN(u, s) && IN(v, s) && are_orthogonal1((s, inprod), u, v) → (∀ a : Cart[Real, 2], are_orthogonal1((s, inprod), cfun_smul(a, u), v)))", @impconv.imp_rewrite_tac(@list.List([thm_store.get("are_orthogonal"), thm_store.get("INPROD_LSMUL"), @complexes.thm("COMPLEX_MUL_RZERO")]))))
 }
 
 ///|
 /// ORTHOGONAL_SUM_NORM
 fn step_153() -> Unit raise {
-  let t117 = @meson.meson_tac(@list.List([inprod_cnj(), @complexes.cnj_cx()]))
+  let t117 = @meson.meson_tac(@list.List([thm_store.get("INPROD_CNJ"), @complexes.thm("CNJ_CX")]))
   let t116 = (fn(x112 : (@kernel.Term) -> @kernel.Thm raise) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     (fn(x106 : (@kernel.Term) -> @kernel.Thm raise) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
       let s107 = @tactics.conv_tac(x106)
@@ -2013,83 +1185,59 @@ fn step_153() -> Unit raise {
       s114(x115)
     }
   })(@complexes.complex_poly_conv))
-  let t105 = @simp.once_rewrite_tac(@list.List([@equal.gsym(@complexes.complex_sub_0())]))
-  thm_store.set("ORTHOGONAL_SUM_NORM", inner_space_prove("(∀ u : (_) -> Cart[Real, 2], ∀ v : (_) -> Cart[Real, 2], IN(u, s) && IN(v, s) && are_orthogonal1((s, inprod), u, v) → inprod(u + v, u + v) == inprod(u, u) + inprod(v, v))", @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@impconv.imp_rewrite_tac(@list.List([are_orthogonal(), inprod_add_ldist(), inprod_add_rdist(), cfun_subspace_add(), inner_space_is_subspace()])), t105), t116), t117)))
-}
-
-///|
-/// `ORTHOGONAL_SUM_NORM`
-pub fn orthogonal_sum_norm() -> @kernel.Thm {
-  thm_store.get("ORTHOGONAL_SUM_NORM")
+  let t105 = @simp.once_rewrite_tac(@list.List([@equal.gsym(@complexes.thm("COMPLEX_SUB_0"))]))
+  thm_store.set("ORTHOGONAL_SUM_NORM", inner_space_prove("(∀ u : (_) -> Cart[Real, 2], ∀ v : (_) -> Cart[Real, 2], IN(u, s) && IN(v, s) && are_orthogonal1((s, inprod), u, v) → inprod(u + v, u + v) == inprod(u, u) + inprod(v, v))", @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@impconv.imp_rewrite_tac(@list.List([thm_store.get("are_orthogonal"), thm_store.get("INPROD_ADD_LDIST"), thm_store.get("INPROD_ADD_RDIST"), thm_store.get("CFUN_SUBSPACE_ADD"), thm_store.get("INNER_SPACE_IS_SUBSPACE")])), t105), t116), t117)))
 }
 
 ///|
 /// ORTHOGONAL_DECOMPOS_WRT_CFUN
 fn step_154() -> Unit raise {
-  let t121 = @impconv.imp_rewrite_tac(@list.List([@complexes.complex_div_rmul(), inprod_not_zero(), equv_zero()]))
-  let t122 = @list.List([inprod_equv_tac(@list.List([cfun_smul_rzero(), inprod_lzero(), cfun_subspace_zero(), inner_space_is_subspace()])), t121])
+  let t121 = @impconv.imp_rewrite_tac(@list.List([@complexes.thm("COMPLEX_DIV_RMUL"), thm_store.get("INPROD_NOT_ZERO"), thm_store.get("EQUV_ZERO")]))
+  let t122 = @list.List([inprod_equv_tac(@list.List([thm_store.get("CFUN_SMUL_RZERO"), thm_store.get("INPROD_LZERO"), thm_store.get("CFUN_SUBSPACE_ZERO"), thm_store.get("INNER_SPACE_IS_SUBSPACE")])), t121])
   let t120 = @q.asm_cases_tac("equv(v, cfun_zero, inprod)")
   let t119 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t118 = @impconv.imp_rewrite_tac(@list.List([inprod_sub_ldist(), inprod_rsmul(), cfun_subspace_smul(), inner_space_is_subspace()]))
-  thm_store.set("ORTHOGONAL_DECOMPOS_WRT_CFUN", inner_space_prove("(∀ u : (_) -> Cart[Real, 2], ∀ v : (_) -> Cart[Real, 2], IN(u, s) && IN(v, s) → LET((proj_v : Cart[Real, 2]) => LET_END(LET((orthogonal_component : (_) -> Cart[Real, 2]) => LET_END(u == cfun_smul(proj_v, v) + orthogonal_component && are_orthogonal1((s, inprod), v, orthogonal_component)), u - cfun_smul(proj_v, v))), inprod(v, u) / inprod(v, v)))", @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@utils.let_defs(), cfun_sub_add2(), are_orthogonal()])), t118), t119), t120), t122), @complexes.simple_complex_arith_tac)))
-}
-
-///|
-/// `ORTHOGONAL_DECOMPOS_WRT_CFUN`
-pub fn orthogonal_decompos_wrt_cfun() -> @kernel.Thm {
-  thm_store.get("ORTHOGONAL_DECOMPOS_WRT_CFUN")
+  let t118 = @impconv.imp_rewrite_tac(@list.List([thm_store.get("INPROD_SUB_LDIST"), thm_store.get("INPROD_RSMUL"), thm_store.get("CFUN_SUBSPACE_SMUL"), thm_store.get("INNER_SPACE_IS_SUBSPACE")]))
+  thm_store.set("ORTHOGONAL_DECOMPOS_WRT_CFUN", inner_space_prove("(∀ u : (_) -> Cart[Real, 2], ∀ v : (_) -> Cart[Real, 2], IN(u, s) && IN(v, s) → LET((proj_v : Cart[Real, 2]) => LET_END(LET((orthogonal_component : (_) -> Cart[Real, 2]) => LET_END(u == cfun_smul(proj_v, v) + orthogonal_component && are_orthogonal1((s, inprod), v, orthogonal_component)), u - cfun_smul(proj_v, v))), inprod(v, u) / inprod(v, v)))", @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@utils.thm("LET_DEFS"), thm_store.get("CFUN_SUB_ADD2"), thm_store.get("are_orthogonal")])), t118), t119), t120), t122), @complexes.simple_complex_arith_tac)))
 }
 
 ///|
 /// ORTHOGONAL_DECOMPOS_WRT_CFUN_DECOMPOSITION
 fn step_155() -> Unit raise {
-  let t123 = @meson.meson_tac(@list.List([@simp.rewrite_rule(@list.List([@utils.let_defs()]))(orthogonal_decompos_wrt_cfun())]))
-  thm_store.set("ORTHOGONAL_DECOMPOS_WRT_CFUN_DECOMPOSITION", inner_space_prove("(∀ u : (_) -> Cart[Real, 2], ∀ v : (_) -> Cart[Real, 2], IN(u, s) && IN(v, s) → LET((proj_v : Cart[Real, 2]) => LET_END(LET((orthogonal_component : (_) -> Cart[Real, 2]) => LET_END(u == cfun_smul(proj_v, v) + orthogonal_component), u - cfun_smul(proj_v, v))), inprod(v, u) / inprod(v, v)))", @tactics.then_tac(@simp.rewrite_tac(@list.List([@utils.let_defs()])), t123)))
-}
-
-///|
-/// `ORTHOGONAL_DECOMPOS_WRT_CFUN_DECOMPOSITION`
-pub fn orthogonal_decompos_wrt_cfun_decomposition() -> @kernel.Thm {
-  thm_store.get("ORTHOGONAL_DECOMPOS_WRT_CFUN_DECOMPOSITION")
+  let t123 = @meson.meson_tac(@list.List([@simp.rewrite_rule(@list.List([@utils.thm("LET_DEFS")]))(thm_store.get("ORTHOGONAL_DECOMPOS_WRT_CFUN"))]))
+  thm_store.set("ORTHOGONAL_DECOMPOS_WRT_CFUN_DECOMPOSITION", inner_space_prove("(∀ u : (_) -> Cart[Real, 2], ∀ v : (_) -> Cart[Real, 2], IN(u, s) && IN(v, s) → LET((proj_v : Cart[Real, 2]) => LET_END(LET((orthogonal_component : (_) -> Cart[Real, 2]) => LET_END(u == cfun_smul(proj_v, v) + orthogonal_component), u - cfun_smul(proj_v, v))), inprod(v, u) / inprod(v, v)))", @tactics.then_tac(@simp.rewrite_tac(@list.List([@utils.thm("LET_DEFS")])), t123)))
 }
 
 ///|
 /// ORTHOGONAL_DECOMPOS_WRT_CFUN_ORTHOGONAL
 fn step_156() -> Unit raise {
-  let t124 = @meson.meson_tac(@list.List([@simp.rewrite_rule(@list.List([@utils.let_defs()]))(orthogonal_decompos_wrt_cfun())]))
-  thm_store.set("ORTHOGONAL_DECOMPOS_WRT_CFUN_ORTHOGONAL", inner_space_prove("(∀ u : (_) -> Cart[Real, 2], ∀ v : (_) -> Cart[Real, 2], IN(u, s) && IN(v, s) → are_orthogonal1((s, inprod), v, u - cfun_smul(inprod(v, u) / inprod(v, v), v)))", @tactics.then_tac(@simp.rewrite_tac(@list.List([@utils.let_defs()])), t124)))
-}
-
-///|
-/// `ORTHOGONAL_DECOMPOS_WRT_CFUN_ORTHOGONAL`
-pub fn orthogonal_decompos_wrt_cfun_orthogonal() -> @kernel.Thm {
-  thm_store.get("ORTHOGONAL_DECOMPOS_WRT_CFUN_ORTHOGONAL")
+  let t124 = @meson.meson_tac(@list.List([@simp.rewrite_rule(@list.List([@utils.thm("LET_DEFS")]))(thm_store.get("ORTHOGONAL_DECOMPOS_WRT_CFUN"))]))
+  thm_store.set("ORTHOGONAL_DECOMPOS_WRT_CFUN_ORTHOGONAL", inner_space_prove("(∀ u : (_) -> Cart[Real, 2], ∀ v : (_) -> Cart[Real, 2], IN(u, s) && IN(v, s) → are_orthogonal1((s, inprod), v, u - cfun_smul(inprod(v, u) / inprod(v, v), v)))", @tactics.then_tac(@simp.rewrite_tac(@list.List([@utils.thm("LET_DEFS")])), t124)))
 }
 
 ///|
 /// SCHWARZ_INEQUALITY
 fn step_157() -> Unit raise {
-  let t159 = @simp.rewrite_tac(@list.List([@complexes.complex_norm_0(), @complexes.re_cx()]))
-  let t158 = @impconv.imp_rewrite_tac(@list.List([inprod_zero_eq()]))
+  let t159 = @simp.rewrite_tac(@list.List([@complexes.thm("COMPLEX_NORM_0"), @complexes.thm("RE_CX")]))
+  let t158 = @impconv.imp_rewrite_tac(@list.List([thm_store.get("INPROD_ZERO_EQ")]))
   let t157 = @utils.gconv_tac(@complexes.complex_poly_conv)
   let t160 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.asm_rewrite_tac(@list.List([])), t157), t158), t159), @int.arith_tac)
   let t156 = @simp.asm_rewrite_tac(@list.List([]))
-  let t155 = @impconv.imp_rewrite_tac(@list.List([cfun_subspace_sub(), cfun_subspace_smul(), inner_space_is_subspace()]))
+  let t155 = @impconv.imp_rewrite_tac(@list.List([thm_store.get("CFUN_SUBSPACE_SUB"), thm_store.get("CFUN_SUBSPACE_SMUL"), thm_store.get("INNER_SPACE_IS_SUBSPACE")]))
   let arg : (@list.List[((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise]?) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) = real_tac_v1
-  let t153 = @impconv.imp_rewrite_tac(@list.List([@equal.gsym(real_of_complex_re()), real_of_complex_mul(), @realax.real_le_mul(), inprod_self_pos(), inprod_self_pos(), cfun_subspace_sub(), cfun_subspace_smul(), inner_space_is_subspace()]))
-  let t152 = @simp.rewrite_tac(@list.List([@complexes.re_add(), @complexes.re_cx(), @complexes.complex_mul_rid(), @equal.gsym(@complexes.cx_pow()), @real.real_le_addr()]))
-  let t161 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@impconv.imp_rewrite_tac(@list.List([inprod_cnj()])), t152), t153), fn(x154 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
+  let t153 = @impconv.imp_rewrite_tac(@list.List([@equal.gsym(thm_store.get("REAL_OF_COMPLEX_RE")), thm_store.get("REAL_OF_COMPLEX_MUL"), @realax.thm("REAL_LE_MUL"), thm_store.get("INPROD_SELF_POS"), thm_store.get("INPROD_SELF_POS"), thm_store.get("CFUN_SUBSPACE_SUB"), thm_store.get("CFUN_SUBSPACE_SMUL"), thm_store.get("INNER_SPACE_IS_SUBSPACE")]))
+  let t152 = @simp.rewrite_tac(@list.List([@complexes.thm("RE_ADD"), @complexes.thm("RE_CX"), @complexes.thm("COMPLEX_MUL_RID"), @equal.gsym(@complexes.thm("CX_POW")), @real.thm("REAL_LE_ADDR")]))
+  let t161 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@impconv.imp_rewrite_tac(@list.List([thm_store.get("INPROD_CNJ")])), t152), t153), fn(x154 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
     let eta = x154
     arg(None)(eta)
   }), @utils.hint_exists_tac), t155), t156), t160])
-  let t149 = @simp.once_rewrite_rule(@list.List([@equal.gsym(@complexes.complex_norm_cnj())]))(@complexes.complex_mul_cnj())
-  let t150 = @simp.rewrite_tac(@list.List([@complexes.complex_add_rdistrib(), @complexes.complex_field(@term_syntax.parse_term("(x : Cart[Real, 2]) * (y : Cart[Real, 2]) * ((z : Cart[Real, 2]) * (t : Cart[Real, 2]) * (u : Cart[Real, 2])) * (v : Cart[Real, 2]) == x * z * (u * t * (v * y))")), t149]))
-  let t148 = @impconv.imp_rewrite_tac(@list.List([inprod_self_cnj()]))
-  let t147 = @impconv.imp_rewrite_tac(@list.List([real_of_complex_v1(), inprod_self_real()]))
-  let t146 = @simp.rewrite_tac(@list.List([@equal.gsym(@complexes.re_mul_cx())]))
-  let t145 = @impconv.imp_rewrite_tac(@list.List([inprod_self_norm()]))
-  let t144 = @simp.rewrite_tac(@list.List([@complexes.complex_div(), @complexes.cnj_mul(), @complexes.cnj_inv()]))
-  let t143 = @impconv.imp_rewrite_tac(@list.List([orthogonal_sum_norm(), are_orthogonal_lscalar(), cfun_subspace_sub(), inprod_rsmul(), cfun_subspace_smul(), inner_space_is_subspace(), inprod_lsmul()]))
+  let t149 = @simp.once_rewrite_rule(@list.List([@equal.gsym(@complexes.thm("COMPLEX_NORM_CNJ"))]))(@complexes.thm("COMPLEX_MUL_CNJ"))
+  let t150 = @simp.rewrite_tac(@list.List([@complexes.thm("COMPLEX_ADD_RDISTRIB"), @complexes.complex_field(@term_syntax.parse_term("(x : Cart[Real, 2]) * (y : Cart[Real, 2]) * ((z : Cart[Real, 2]) * (t : Cart[Real, 2]) * (u : Cart[Real, 2])) * (v : Cart[Real, 2]) == x * z * (u * t * (v * y))")), t149]))
+  let t148 = @impconv.imp_rewrite_tac(@list.List([thm_store.get("INPROD_SELF_CNJ")]))
+  let t147 = @impconv.imp_rewrite_tac(@list.List([thm_store.get("REAL_OF_COMPLEX"), thm_store.get("INPROD_SELF_REAL")]))
+  let t146 = @simp.rewrite_tac(@list.List([@equal.gsym(@complexes.thm("RE_MUL_CX"))]))
+  let t145 = @impconv.imp_rewrite_tac(@list.List([thm_store.get("INPROD_SELF_NORM")]))
+  let t144 = @simp.rewrite_tac(@list.List([@complexes.thm("complex_div"), @complexes.thm("CNJ_MUL"), @complexes.thm("CNJ_INV")]))
+  let t143 = @impconv.imp_rewrite_tac(@list.List([thm_store.get("ORTHOGONAL_SUM_NORM"), thm_store.get("ARE_ORTHOGONAL_LSCALAR"), thm_store.get("CFUN_SUBSPACE_SUB"), thm_store.get("INPROD_RSMUL"), thm_store.get("CFUN_SUBSPACE_SMUL"), thm_store.get("INNER_SPACE_IS_SUBSPACE"), thm_store.get("INPROD_LSMUL")]))
   let t142 = @tactics.first_x_assum((x141 : @kernel.Thm) => @utils.wrap(fn(x140 : @list.List[@kernel.Thm]) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     (fn(x128 : ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
       let s129 = @tactics.changed_tac(x128)
@@ -2111,51 +1259,33 @@ fn step_157() -> Unit raise {
     }, x139))(x140))
   }, x141))
   let t127 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t125 = @bool.spec_all(@simp.rewrite_rule(@list.List([@utils.let_defs()]))(orthogonal_decompos_wrt_cfun()))
+  let t125 = @bool.spec_all(@simp.rewrite_rule(@list.List([@utils.thm("LET_DEFS")]))(thm_store.get("ORTHOGONAL_DECOMPOS_WRT_CFUN")))
   let t126 = @simp.rewrite_tac(@list.List([@drule.match_mp(@class.taut(@term_syntax.parse_term("((A : Bool) → (B : Bool)) → (A → (C : Bool)) == (A && B → C)")))(t125)]))
-  thm_store.set("SCHWARZ_INEQUALITY", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], IN(x, s) && IN(y, s) → pow(norm(inprod(x, y)), 2) <= real_of_complex(inprod(x, x)) * real_of_complex(inprod(y, y)))", @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@impconv.imp_rewrite_tac(@list.List([@equal.gsym(inprod_self_norm()), inprod_self_re()])), t126), t127), t142), t143), t144), t145), t146), t147), t148), t150), (x151 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @utils.cases_rewrite_tac(@complexes.complex_mul_rinv(), x151)), t161)))
-}
-
-///|
-/// `SCHWARZ_INEQUALITY`
-pub fn schwarz_inequality() -> @kernel.Thm {
-  thm_store.get("SCHWARZ_INEQUALITY")
+  thm_store.set("SCHWARZ_INEQUALITY", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], IN(x, s) && IN(y, s) → pow(norm(inprod(x, y)), 2) <= real_of_complex(inprod(x, x)) * real_of_complex(inprod(y, y)))", @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@impconv.imp_rewrite_tac(@list.List([@equal.gsym(thm_store.get("INPROD_SELF_NORM")), thm_store.get("INPROD_SELF_RE")])), t126), t127), t142), t143), t144), t145), t146), t147), t148), t150), (x151 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @utils.cases_rewrite_tac(@complexes.thm("COMPLEX_MUL_RINV"), x151)), t161)))
 }
 
 ///|
 /// SCHWARZ_INEQUALITY2
 fn step_158() -> Unit raise {
-  let t163 = @impconv.imp_rewrite_tac(@list.List([schwarz_inequality(), inprod_self_pos(), @vectors.norm_pos_le(), @realax.real_le_mul(), @real.real_le_pow_2()]))
-  let t162 = @equal.gsym(@real.sqrt_mul())
-  thm_store.set("SCHWARZ_INEQUALITY2", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], IN(x, s) && IN(y, s) → norm(inprod(x, y)) <= sqrt(real_of_complex(inprod(x, x))) * sqrt(real_of_complex(inprod(y, y))))", @tactics.then_tac(@impconv.target_rewrite_tac(@list.List([@equal.gsym(@bool.gen_all(@q.spec("norm(z)", @real.pow_2_sqrt()))), t162]))(@real.sqrt_mono_le_eq()), t163)))
-}
-
-///|
-/// `SCHWARZ_INEQUALITY2`
-pub fn schwarz_inequality2() -> @kernel.Thm {
-  thm_store.get("SCHWARZ_INEQUALITY2")
+  let t163 = @impconv.imp_rewrite_tac(@list.List([thm_store.get("SCHWARZ_INEQUALITY"), thm_store.get("INPROD_SELF_POS"), @vectors.thm("NORM_POS_LE"), @realax.thm("REAL_LE_MUL"), @real.thm("REAL_LE_POW_2")]))
+  let t162 = @equal.gsym(@real.thm("SQRT_MUL"))
+  thm_store.set("SCHWARZ_INEQUALITY2", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], IN(x, s) && IN(y, s) → norm(inprod(x, y)) <= sqrt(real_of_complex(inprod(x, x))) * sqrt(real_of_complex(inprod(y, y))))", @tactics.then_tac(@impconv.target_rewrite_tac(@list.List([@equal.gsym(@bool.gen_all(@q.spec("norm(z)", @real.thm("POW_2_SQRT")))), t162]))(@real.thm("SQRT_MONO_LE_EQ")), t163)))
 }
 
 ///|
 /// SCHWARZ_INEQUALITY_ENHANCED
 fn step_159() -> Unit raise {
-  let t173 = @meson.meson_tac(@list.List([inprod_cnj(), @complexes.cx_im_cnj(), @complexes.real_cx()]))
-  let t171 = @equal.gsym(@complexes.complex_div())
-  let t172 = @simp.rewrite_tac(@list.List([@complexes.simple_complex_arith(@term_syntax.parse_term("(x : Cart[Real, 2]) * ((y : Cart[Real, 2]) * inv(ii)) == inv(ii) * (x * y)")), @complexes.complex_inv_ii(), t171]))
-  let t170 = @impconv.imp_rewrite_tac(@list.List([inprod_cnj(), real_of_complex_v1()]))
-  let t169 = @simp.rewrite_tac(@list.List([@complexes.cx_im_cnj(), @equal.gsym(@complexes.complex_inv_ii()), @complexes.complex_div(), @complexes.complex_inv_mul()]))
-  let t168 = @simp.once_rewrite_tac(@list.List([@equal.gsym(@complexes.cx_inj())]))
+  let t173 = @meson.meson_tac(@list.List([thm_store.get("INPROD_CNJ"), @complexes.thm("CX_IM_CNJ"), @complexes.thm("REAL_CX")]))
+  let t171 = @equal.gsym(@complexes.thm("complex_div"))
+  let t172 = @simp.rewrite_tac(@list.List([@complexes.simple_complex_arith(@term_syntax.parse_term("(x : Cart[Real, 2]) * ((y : Cart[Real, 2]) * inv(ii)) == inv(ii) * (x * y)")), @complexes.thm("COMPLEX_INV_II"), t171]))
+  let t170 = @impconv.imp_rewrite_tac(@list.List([thm_store.get("INPROD_CNJ"), thm_store.get("REAL_OF_COMPLEX")]))
+  let t169 = @simp.rewrite_tac(@list.List([@complexes.thm("CX_IM_CNJ"), @equal.gsym(@complexes.thm("COMPLEX_INV_II")), @complexes.thm("complex_div"), @complexes.thm("COMPLEX_INV_MUL")]))
+  let t168 = @simp.once_rewrite_tac(@list.List([@equal.gsym(@complexes.thm("CX_INJ"))]))
   let t167 = @impconv.imp_rewrite_tac(@list.List([@meson.meson(@list.List([]), @term_syntax.parse_term("(x : Real) == (y : Real) → pow(x, 2) == pow(y, 2)"))]))
-  let t166 = @simp.rewrite_tac(@list.List([@real.real_le_pow_2()]))
-  let t165 = @drule.match_mp(@calc_rat.real_arith(@term_syntax.parse_term("(x : Real) == (y : Real) + (z : Real) → real_of_num(0) <= y && (t : Real) == z → t <= x")))(@complexes.complex_sqnorm())
-  let t164 = @bool.spec_all(schwarz_inequality())
-  thm_store.set("SCHWARZ_INEQUALITY_ENHANCED", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], IN(x, s) && IN(y, s) → pow(real_of_complex((inprod(x, y) - inprod(y, x)) / (Cx(real_of_num(2)) * ii)), 2) <= real_of_complex(inprod(x, x)) * real_of_complex(inprod(y, y)))", @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@impconv.imp_rewrite_tac(@list.List([@drule.match_mp(@meson.meson(@list.List([@realax.real_le_trans()]), @term_syntax.parse_term("∀ f : (_, _) -> Real, ∀ g : (_, _) -> Real, ((P : Bool) → f((x : _), (y : _)) <= g(x, y)) → P && (z : Real) <= f(x, y) → z <= g(x, y)")))(t164), t165])), t166), t167), t168), t169), t170), t172), t173)))
-}
-
-///|
-/// `SCHWARZ_INEQUALITY_ENHANCED`
-pub fn schwarz_inequality_enhanced() -> @kernel.Thm {
-  thm_store.get("SCHWARZ_INEQUALITY_ENHANCED")
+  let t166 = @simp.rewrite_tac(@list.List([@real.thm("REAL_LE_POW_2")]))
+  let t165 = @drule.match_mp(@calc_rat.real_arith(@term_syntax.parse_term("(x : Real) == (y : Real) + (z : Real) → real_of_num(0) <= y && (t : Real) == z → t <= x")))(@complexes.thm("COMPLEX_SQNORM"))
+  let t164 = @bool.spec_all(thm_store.get("SCHWARZ_INEQUALITY"))
+  thm_store.set("SCHWARZ_INEQUALITY_ENHANCED", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], IN(x, s) && IN(y, s) → pow(real_of_complex((inprod(x, y) - inprod(y, x)) / (Cx(real_of_num(2)) * ii)), 2) <= real_of_complex(inprod(x, x)) * real_of_complex(inprod(y, y)))", @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@impconv.imp_rewrite_tac(@list.List([@drule.match_mp(@meson.meson(@list.List([@realax.thm("REAL_LE_TRANS")]), @term_syntax.parse_term("∀ f : (_, _) -> Real, ∀ g : (_, _) -> Real, ((P : Bool) → f((x : _), (y : _)) <= g(x, y)) → P && (z : Real) <= f(x, y) → z <= g(x, y)")))(t164), t165])), t166), t167), t168), t169), t170), t172), t173)))
 }
 
 ///|
@@ -2183,21 +1313,9 @@ fn step_163() -> Unit raise {
 }
 
 ///|
-/// `cop_add`
-pub fn cop_add() -> @kernel.Thm {
-  thm_store.get("cop_add")
-}
-
-///|
 /// cop_sub
 fn step_164() -> Unit raise {
   thm_store.set("cop_sub", @pair.new_definition(@term_syntax.parse_term("(cop_sub : (((B) -> Cart[Real, 2], A) -> Cart[Real, 2], ((B) -> Cart[Real, 2], A) -> Cart[Real, 2], (B) -> Cart[Real, 2], A) -> Cart[Real, 2]) == fun_map2(op_minus)")))
-}
-
-///|
-/// `cop_sub`
-pub fn cop_sub() -> @kernel.Thm {
-  thm_store.get("cop_sub")
 }
 
 ///|
@@ -2207,21 +1325,9 @@ fn step_165() -> Unit raise {
 }
 
 ///|
-/// `cop_neg`
-pub fn cop_neg() -> @kernel.Thm {
-  thm_store.get("cop_neg")
-}
-
-///|
 /// cop_mul
 fn step_166() -> Unit raise {
   thm_store.set("cop_mul", @pair.new_definition(@term_syntax.parse_term("(cop_mul : (((B) -> Cart[Real, 2], A) -> Cart[Real, 2], ((C) -> Cart[Real, 2], B) -> Cart[Real, 2], (C) -> Cart[Real, 2], A) -> Cart[Real, 2]) == o")))
-}
-
-///|
-/// `cop_mul`
-pub fn cop_mul() -> @kernel.Thm {
-  thm_store.get("cop_mul")
 }
 
 ///|
@@ -2231,21 +1337,9 @@ fn step_167() -> Unit raise {
 }
 
 ///|
-/// `cop_smul`
-pub fn cop_smul() -> @kernel.Thm {
-  thm_store.get("cop_smul")
-}
-
-///|
 /// cop_zero
 fn step_168() -> Unit raise {
   thm_store.set("cop_zero", @pair.new_definition(@term_syntax.parse_term("(cop_zero : ((B) -> Cart[Real, 2], A) -> Cart[Real, 2]) == K(cfun_zero)")))
-}
-
-///|
-/// `cop_zero`
-pub fn cop_zero() -> @kernel.Thm {
-  thm_store.get("cop_zero")
 }
 
 ///|
@@ -2255,33 +1349,15 @@ fn step_169() -> Unit raise {
 }
 
 ///|
-/// `cop_pow`
-pub fn cop_pow() -> @kernel.Thm {
-  thm_store.get("cop_pow")
-}
-
-///|
 /// cop_cnj
 fn step_170() -> Unit raise {
   thm_store.set("cop_cnj", @pair.new_definition(@term_syntax.parse_term("(cop_cnj : (((B) -> Cart[Real, 2], A) -> Cart[Real, 2], (B) -> Cart[Real, 2], A) -> Cart[Real, 2]) == o(cfun_cnj)")))
 }
 
 ///|
-/// `cop_cnj`
-pub fn cop_cnj() -> @kernel.Thm {
-  thm_store.get("cop_cnj")
-}
-
-///|
 /// cop_defs
 fn step_171() -> Unit raise {
-  thm_store.set("cop_defs", @utils.conjs(@list.List([cop_add(), cop_sub(), cop_neg(), cop_mul(), cop_smul(), cop_zero(), @trivia.i_thm(), cop_pow(), cop_cnj()])))
-}
-
-///|
-/// `cop_defs`
-pub fn cop_defs() -> @kernel.Thm {
-  thm_store.get("cop_defs")
+  thm_store.set("cop_defs", @utils.conjs(@list.List([thm_store.get("cop_add"), thm_store.get("cop_sub"), thm_store.get("cop_neg"), thm_store.get("cop_mul"), thm_store.get("cop_smul"), thm_store.get("cop_zero"), @trivia.thm("I_THM"), thm_store.get("cop_pow"), thm_store.get("cop_cnj")])))
 }
 
 ///|
@@ -2305,38 +1381,26 @@ fn step_172() -> Unit raise {
 ///|
 /// COP_EQ
 fn step_173() -> Unit raise {
-  let t175 = @simp.rewrite_tac(@list.List([@class.fun_eq_thm()]))
+  let t175 = @simp.rewrite_tac(@list.List([@class.thm("FUN_EQ_THM")]))
   thm_store.set("COP_EQ", @tactics.prove(@term_syntax.parse_term("∀ f : ((B) -> Cart[Real, 2], A) -> Cart[Real, 2], ∀ g : ((B) -> Cart[Real, 2], A) -> Cart[Real, 2], (f == g) == (∀ x : (B) -> Cart[Real, 2], f(x) == g(x))"), t175))
-}
-
-///|
-/// `COP_EQ`
-pub fn cop_eq() -> @kernel.Thm {
-  thm_store.get("COP_EQ")
 }
 
 ///|
 /// COP_TO_CFUN
 fn step_174() -> Unit raise {
-  thm_store.set("COP_TO_CFUN", @utils.conjs(@list.List([fun_map_thms(), @trivia.o_thm(), cop_defs(), cop_eq()])))
-}
-
-///|
-/// `COP_TO_CFUN`
-pub fn cop_to_cfun() -> @kernel.Thm {
-  thm_store.get("COP_TO_CFUN")
+  thm_store.set("COP_TO_CFUN", @utils.conjs(@list.List([thm_store.get("FUN_MAP_THMS"), @trivia.thm("o_THM"), thm_store.get("cop_defs"), thm_store.get("COP_EQ")])))
 }
 
 ///|
 /// COP_POW_CONV
 fn step_175() -> Unit raise {
   let t176 = @term_syntax.parse_term("pow((t : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2]), SUC(0))")
-  let th = @simp.rewrite_conv(@list.List([cop_pow(), cop_mul(), @trivia.i_o_id()]))(t176)
+  let th = @simp.rewrite_conv(@list.List([thm_store.get("cop_pow"), thm_store.get("cop_mul"), @trivia.thm("I_O_ID")]))(t176)
   cop_pow_conv_c.set(fn(x177 : @kernel.Term) -> @kernel.Thm raise {
     let t = x177
     let (h, _) = @basics.strip_comb(t)
     if (@printer.name_of(h) == "cop_pow") {
-      let t178 = @simp.rewrite_conv(@list.List([cop_pow(), th]))
+      let t178 = @simp.rewrite_conv(@list.List([thm_store.get("cop_pow"), th]))
       @equal.changed_conv(@equal.thenc(@equal.rand_conv(@equal.redepth_conv(@calc_num.num_conv)), t178))(t)
     } else {
       raise Failure("COP_POW_CONV")
@@ -2360,7 +1424,7 @@ fn step_176() -> Unit raise {
   let t181 = @tactics.match_mp_tac(lemma)
   let t180 = @tactics.conv_tac(@canon.prenex_conv)
   let t182 = @tactics.orelse_tac(cfun_arith_tac, @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t180), t181), cfun_arith_tac))
-  let t179 = @simp.rewrite_tac(@list.List([cop_to_cfun()]))
+  let t179 = @simp.rewrite_tac(@list.List([thm_store.get("COP_TO_CFUN")]))
   cop_arith_tac_c.set(@tactics.then_tac(@tactics.then_tac(@tactics.conv_tac(@equal.top_depth_conv(cop_pow_conv)), t179), t182))
 }
 
@@ -2387,21 +1451,9 @@ fn step_177() -> Unit raise {
 }
 
 ///|
-/// `COP_ZERO`
-pub fn cop_zero_v1() -> @kernel.Thm {
-  thm_store.get("COP_ZERO")
-}
-
-///|
 /// COP_SMUL
 fn step_178() -> Unit raise {
   thm_store.set("COP_SMUL", cop_arith(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ op : (_) -> Cart[Real, 2], cfun_smul(a, op) == ((x : _) => a * op(x))")))
-}
-
-///|
-/// `COP_SMUL`
-pub fn cop_smul_v1() -> @kernel.Thm {
-  thm_store.get("COP_SMUL")
 }
 
 ///|
@@ -2411,21 +1463,9 @@ fn step_179() -> Unit raise {
 }
 
 ///|
-/// `COP_SMUL_THM`
-pub fn cop_smul_thm() -> @kernel.Thm {
-  thm_store.get("COP_SMUL_THM")
-}
-
-///|
 /// COP_SMUL_ALT
 fn step_180() -> Unit raise {
   thm_store.set("COP_SMUL_ALT", cop_arith(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ op : (_) -> Cart[Real, 2], cfun_smul(a, op) == ((x : _) => a * op(x))")))
-}
-
-///|
-/// `COP_SMUL_ALT`
-pub fn cop_smul_alt() -> @kernel.Thm {
-  thm_store.get("COP_SMUL_ALT")
 }
 
 ///|
@@ -2435,21 +1475,9 @@ fn step_181() -> Unit raise {
 }
 
 ///|
-/// `COP_MUL`
-pub fn cop_mul_v1() -> @kernel.Thm {
-  thm_store.get("COP_MUL")
-}
-
-///|
 /// COP_ADD
 fn step_182() -> Unit raise {
   thm_store.set("COP_ADD", cop_arith(@term_syntax.parse_term("∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], op1 + op2 == ((x : (_) -> Cart[Real, 2]) => op1(x) + op2(x))")))
-}
-
-///|
-/// `COP_ADD`
-pub fn cop_add_v1() -> @kernel.Thm {
-  thm_store.get("COP_ADD")
 }
 
 ///|
@@ -2459,21 +1487,9 @@ fn step_183() -> Unit raise {
 }
 
 ///|
-/// `COP_SUB_ABS`
-pub fn cop_sub_abs() -> @kernel.Thm {
-  thm_store.get("COP_SUB_ABS")
-}
-
-///|
 /// COP_ADD_THM
 fn step_184() -> Unit raise {
   thm_store.set("COP_ADD_THM", cop_arith(@term_syntax.parse_term("∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ x : (_) -> Cart[Real, 2], op_plus(op1, op2, x) == op1(x) + op2(x)")))
-}
-
-///|
-/// `COP_ADD_THM`
-pub fn cop_add_thm() -> @kernel.Thm {
-  thm_store.get("COP_ADD_THM")
 }
 
 ///|
@@ -2483,21 +1499,9 @@ fn step_185() -> Unit raise {
 }
 
 ///|
-/// `COP_SUB_THM`
-pub fn cop_sub_thm() -> @kernel.Thm {
-  thm_store.get("COP_SUB_THM")
-}
-
-///|
 /// COP_ZERO_THM
 fn step_186() -> Unit raise {
   thm_store.set("COP_ZERO_THM", cop_arith(@term_syntax.parse_term("(cop_zero : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2])((x : (_) -> Cart[Real, 2])) == (cfun_zero : (_) -> Cart[Real, 2])")))
-}
-
-///|
-/// `COP_ZERO_THM`
-pub fn cop_zero_thm() -> @kernel.Thm {
-  thm_store.get("COP_ZERO_THM")
 }
 
 ///|
@@ -2507,33 +1511,15 @@ fn step_187() -> Unit raise {
 }
 
 ///|
-/// `COP_MUL_LID`
-pub fn cop_mul_lid() -> @kernel.Thm {
-  thm_store.get("COP_MUL_LID")
-}
-
-///|
 /// COP_MUL_RID
 fn step_188() -> Unit raise {
   thm_store.set("COP_MUL_RID", cop_arith(@term_syntax.parse_term("∀ op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], cop_mul(op, I) == op")))
 }
 
 ///|
-/// `COP_MUL_RID`
-pub fn cop_mul_rid() -> @kernel.Thm {
-  thm_store.get("COP_MUL_RID")
-}
-
-///|
 /// COP_I_ID
 fn step_189() -> Unit raise {
-  thm_store.set("COP_I_ID", @bool.conj(cop_mul_lid(), cop_mul_rid()))
-}
-
-///|
-/// `COP_I_ID`
-pub fn cop_i_id() -> @kernel.Thm {
-  thm_store.get("COP_I_ID")
+  thm_store.set("COP_I_ID", @bool.conj(thm_store.get("COP_MUL_LID"), thm_store.get("COP_MUL_RID")))
 }
 
 ///|
@@ -2543,36 +1529,18 @@ fn step_190() -> Unit raise {
 }
 
 ///|
-/// `COP_ENTIRE`
-pub fn cop_entire() -> @kernel.Thm {
-  thm_store.get("COP_ENTIRE")
-}
-
-///|
 /// COP_ZERO_NEQ_ID
 fn step_191() -> Unit raise {
   let t185 = @tactics.conv_tac(@complexes.complex_field)
-  let t186 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([cop_to_cfun(), cfun_to_complex(), @class.not_forall_thm()])), (x184 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @q.exists_tac("(x : _) => Cx(real_of_num(1))", x184)), t185)
+  let t186 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("COP_TO_CFUN"), thm_store.get("CFUN_TO_COMPLEX"), @class.thm("NOT_FORALL_THM")])), (x184 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @q.exists_tac("(x : _) => Cx(real_of_num(1))", x184)), t185)
   thm_store.set("COP_ZERO_NEQ_ID", @tactics.prove(@term_syntax.parse_term("!((I : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2]) == (cop_zero : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2]))"), t186))
-}
-
-///|
-/// `COP_ZERO_NEQ_ID`
-pub fn cop_zero_neq_id() -> @kernel.Thm {
-  thm_store.get("COP_ZERO_NEQ_ID")
 }
 
 ///|
 /// COP_SMUL_I_ZERO
 fn step_192() -> Unit raise {
-  let t187 = @simp.rewrite_tac(@list.List([cop_entire(), cop_zero_neq_id()]))
+  let t187 = @simp.rewrite_tac(@list.List([thm_store.get("COP_ENTIRE"), thm_store.get("COP_ZERO_NEQ_ID")]))
   thm_store.set("COP_SMUL_I_ZERO", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 2], ((cop_smul : (Cart[Real, 2], ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], (_) -> Cart[Real, 2], _) -> Cart[Real, 2])(a, (I : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2])) == (cop_zero : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2])) == (a == Cx(real_of_num(0)))"), t187))
-}
-
-///|
-/// `COP_SMUL_I_ZERO`
-pub fn cop_smul_i_zero() -> @kernel.Thm {
-  thm_store.get("COP_SMUL_I_ZERO")
 }
 
 ///|
@@ -2587,14 +1555,8 @@ fn step_193() -> Unit raise {
       }
     })(((x191 : @kernel.Thm) => @q.spec("(x : _) => Cx(real_of_num(1))", x191))(x192))
   }), @tactics.all_tac])
-  let t195 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([cop_to_cfun(), cfun_to_complex()])), @tactics.gen_tac), @tactics.eq_tac), t193), t194)
+  let t195 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("COP_TO_CFUN"), thm_store.get("CFUN_TO_COMPLEX")])), @tactics.gen_tac), @tactics.eq_tac), t193), t194)
   thm_store.set("COP_SMUL_I_ONE", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 2], ((cop_smul : (Cart[Real, 2], ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], (_) -> Cart[Real, 2], _) -> Cart[Real, 2])(a, (I : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2])) == (I : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2])) == (a == Cx(real_of_num(1)))"), t195))
-}
-
-///|
-/// `COP_SMUL_I_ONE`
-pub fn cop_smul_i_one() -> @kernel.Thm {
-  thm_store.get("COP_SMUL_I_ONE")
 }
 
 ///|
@@ -2604,21 +1566,9 @@ fn step_194() -> Unit raise {
 }
 
 ///|
-/// `COP_MUL_I_SYM`
-pub fn cop_mul_i_sym() -> @kernel.Thm {
-  thm_store.get("COP_MUL_I_SYM")
-}
-
-///|
 /// COP_ADD_I_SYM
 fn step_195() -> Unit raise {
   thm_store.set("COP_ADD_I_SYM", cop_arith(@term_syntax.parse_term("∀ op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], op + I == I + op")))
-}
-
-///|
-/// `COP_ADD_I_SYM`
-pub fn cop_add_i_sym() -> @kernel.Thm {
-  thm_store.get("COP_ADD_I_SYM")
 }
 
 ///|
@@ -2628,21 +1578,9 @@ fn step_196() -> Unit raise {
 }
 
 ///|
-/// `COP_I_SCALAR`
-pub fn cop_i_scalar() -> @kernel.Thm {
-  thm_store.get("COP_I_SCALAR")
-}
-
-///|
 /// COP_MUL_THM
 fn step_197() -> Unit raise {
   thm_store.set("COP_MUL_THM", cop_arith(@term_syntax.parse_term("∀ x : (_) -> Cart[Real, 2], ∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], cop_mul(op1, op2, x) == op1(op2(x))")))
-}
-
-///|
-/// `COP_MUL_THM`
-pub fn cop_mul_thm() -> @kernel.Thm {
-  thm_store.get("COP_MUL_THM")
 }
 
 ///|
@@ -2652,21 +1590,9 @@ fn step_198() -> Unit raise {
 }
 
 ///|
-/// `COP_SMUL_LNEG`
-pub fn cop_smul_lneg() -> @kernel.Thm {
-  thm_store.get("COP_SMUL_LNEG")
-}
-
-///|
 /// COP_SMUL_RNEG
 fn step_199() -> Unit raise {
   thm_store.set("COP_SMUL_RNEG", cop_arith(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], cop_smul(a, -op) == -cop_smul(a, op)")))
-}
-
-///|
-/// `COP_SMUL_RNEG`
-pub fn cop_smul_rneg() -> @kernel.Thm {
-  thm_store.get("COP_SMUL_RNEG")
 }
 
 ///|
@@ -2676,21 +1602,9 @@ fn step_200() -> Unit raise {
 }
 
 ///|
-/// `COP_SUB`
-pub fn cop_sub_v1() -> @kernel.Thm {
-  thm_store.get("COP_SUB")
-}
-
-///|
 /// COP_SUB_NEG
 fn step_201() -> Unit raise {
   thm_store.set("COP_SUB_NEG", cop_arith(@term_syntax.parse_term("∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], op1 - op2 == op1 + -op2")))
-}
-
-///|
-/// `COP_SUB_NEG`
-pub fn cop_sub_neg() -> @kernel.Thm {
-  thm_store.get("COP_SUB_NEG")
 }
 
 ///|
@@ -2700,21 +1614,9 @@ fn step_202() -> Unit raise {
 }
 
 ///|
-/// `COP_NEG_NEG`
-pub fn cop_neg_neg() -> @kernel.Thm {
-  thm_store.get("COP_NEG_NEG")
-}
-
-///|
 /// COP_NEG_ADD
 fn step_203() -> Unit raise {
   thm_store.set("COP_NEG_ADD", cop_arith(@term_syntax.parse_term("∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], -(op1 + op2) == -op1 + -op2")))
-}
-
-///|
-/// `COP_NEG_ADD`
-pub fn cop_neg_add() -> @kernel.Thm {
-  thm_store.get("COP_NEG_ADD")
 }
 
 ///|
@@ -2724,21 +1626,9 @@ fn step_204() -> Unit raise {
 }
 
 ///|
-/// `COP_NEG_SUB`
-pub fn cop_neg_sub() -> @kernel.Thm {
-  thm_store.get("COP_NEG_SUB")
-}
-
-///|
 /// COP_NEG_CLAUSES
 fn step_205() -> Unit raise {
-  thm_store.set("COP_NEG_CLAUSES", @utils.conjs(@list.List([cop_neg_neg(), cop_neg_add(), cop_neg_sub(), cop_sub_v1(), cop_sub_neg()])))
-}
-
-///|
-/// `COP_NEG_CLAUSES`
-pub fn cop_neg_clauses() -> @kernel.Thm {
-  thm_store.get("COP_NEG_CLAUSES")
+  thm_store.set("COP_NEG_CLAUSES", @utils.conjs(@list.List([thm_store.get("COP_NEG_NEG"), thm_store.get("COP_NEG_ADD"), thm_store.get("COP_NEG_SUB"), thm_store.get("COP_SUB"), thm_store.get("COP_SUB_NEG")])))
 }
 
 ///|
@@ -2748,21 +1638,9 @@ fn step_206() -> Unit raise {
 }
 
 ///|
-/// `COP_SMUL_ASSOC`
-pub fn cop_smul_assoc() -> @kernel.Thm {
-  thm_store.get("COP_SMUL_ASSOC")
-}
-
-///|
 /// COP_SMUL_SYM
 fn step_207() -> Unit raise {
   thm_store.set("COP_SMUL_SYM", cop_arith(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ b : Cart[Real, 2], ∀ op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], cop_smul(a, cop_smul(b, op)) == cop_smul(b, cop_smul(a, op))")))
-}
-
-///|
-/// `COP_SMUL_SYM`
-pub fn cop_smul_sym() -> @kernel.Thm {
-  thm_store.get("COP_SMUL_SYM")
 }
 
 ///|
@@ -2772,21 +1650,9 @@ fn step_208() -> Unit raise {
 }
 
 ///|
-/// `COP_MUL_LSMUL`
-pub fn cop_mul_lsmul() -> @kernel.Thm {
-  thm_store.get("COP_MUL_LSMUL")
-}
-
-///|
 /// COP_ADD_LDISTRIB
 fn step_209() -> Unit raise {
   thm_store.set("COP_ADD_LDISTRIB", cop_arith(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], cop_smul(a, op1 + op2) == cop_smul(a, op1) + cop_smul(a, op2)")))
-}
-
-///|
-/// `COP_ADD_LDISTRIB`
-pub fn cop_add_ldistrib() -> @kernel.Thm {
-  thm_store.get("COP_ADD_LDISTRIB")
 }
 
 ///|
@@ -2796,21 +1662,9 @@ fn step_210() -> Unit raise {
 }
 
 ///|
-/// `COP_ADD_RDISTRIB`
-pub fn cop_add_rdistrib() -> @kernel.Thm {
-  thm_store.get("COP_ADD_RDISTRIB")
-}
-
-///|
 /// COP_SMUL_INV_ID
 fn step_211() -> Unit raise {
   thm_store.set("COP_SMUL_INV_ID", cop_arith(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], !(a == Cx(real_of_num(0))) → cop_smul(a, cop_smul(inv(a), op)) == op")))
-}
-
-///|
-/// `COP_SMUL_INV_ID`
-pub fn cop_smul_inv_id() -> @kernel.Thm {
-  thm_store.get("COP_SMUL_INV_ID")
 }
 
 ///|
@@ -2820,21 +1674,9 @@ fn step_212() -> Unit raise {
 }
 
 ///|
-/// `COP_SUB_LDISTRIB`
-pub fn cop_sub_ldistrib() -> @kernel.Thm {
-  thm_store.get("COP_SUB_LDISTRIB")
-}
-
-///|
 /// COP_SUB_RADD
 fn step_213() -> Unit raise {
   thm_store.set("COP_SUB_RADD", cop_arith(@term_syntax.parse_term("∀ x : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ y : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ z : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], x - (y + z) == x - y - z")))
-}
-
-///|
-/// `COP_SUB_RADD`
-pub fn cop_sub_radd() -> @kernel.Thm {
-  thm_store.get("COP_SUB_RADD")
 }
 
 ///|
@@ -2844,21 +1686,9 @@ fn step_214() -> Unit raise {
 }
 
 ///|
-/// `COP_ADD_RSUB`
-pub fn cop_add_rsub() -> @kernel.Thm {
-  thm_store.get("COP_ADD_RSUB")
-}
-
-///|
 /// COP_SUB_SUB
 fn step_215() -> Unit raise {
   thm_store.set("COP_SUB_SUB", cop_arith(@term_syntax.parse_term("∀ x : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ y : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ z : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], x - (y - z) == x - y + z")))
-}
-
-///|
-/// `COP_SUB_SUB`
-pub fn cop_sub_sub() -> @kernel.Thm {
-  thm_store.get("COP_SUB_SUB")
 }
 
 ///|
@@ -2868,21 +1698,9 @@ fn step_216() -> Unit raise {
 }
 
 ///|
-/// `COP_ADD_SYM`
-pub fn cop_add_sym() -> @kernel.Thm {
-  thm_store.get("COP_ADD_SYM")
-}
-
-///|
 /// COP_ADD_ASSOC
 fn step_217() -> Unit raise {
   thm_store.set("COP_ADD_ASSOC", cop_arith(@term_syntax.parse_term("∀ x : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ y : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ z : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], x + y + z == x + (y + z)")))
-}
-
-///|
-/// `COP_ADD_ASSOC`
-pub fn cop_add_assoc() -> @kernel.Thm {
-  thm_store.get("COP_ADD_ASSOC")
 }
 
 ///|
@@ -2892,21 +1710,9 @@ fn step_218() -> Unit raise {
 }
 
 ///|
-/// `COP_ADD_AC`
-pub fn cop_add_ac() -> @kernel.Thm {
-  thm_store.get("COP_ADD_AC")
-}
-
-///|
 /// COP_MUL_ASSOC
 fn step_219() -> Unit raise {
   thm_store.set("COP_MUL_ASSOC", cop_arith(@term_syntax.parse_term("∀ x : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ y : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ z : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], cop_mul(cop_mul(x, y), z) == cop_mul(x, cop_mul(y, z))")))
-}
-
-///|
-/// `COP_MUL_ASSOC`
-pub fn cop_mul_assoc() -> @kernel.Thm {
-  thm_store.get("COP_MUL_ASSOC")
 }
 
 ///|
@@ -2916,21 +1722,9 @@ fn step_220() -> Unit raise {
 }
 
 ///|
-/// `COP_SUB_ADD`
-pub fn cop_sub_add() -> @kernel.Thm {
-  thm_store.get("COP_SUB_ADD")
-}
-
-///|
 /// COP_NEG_INJ
 fn step_221() -> Unit raise {
   thm_store.set("COP_NEG_INJ", cop_arith(@term_syntax.parse_term("∀ x : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ y : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], (-x == -y) == (x == y)")))
-}
-
-///|
-/// `COP_NEG_INJ`
-pub fn cop_neg_inj() -> @kernel.Thm {
-  thm_store.get("COP_NEG_INJ")
 }
 
 ///|
@@ -2940,21 +1734,9 @@ fn step_222() -> Unit raise {
 }
 
 ///|
-/// `COP_EQ_ADD_LCANCEL`
-pub fn cop_eq_add_lcancel() -> @kernel.Thm {
-  thm_store.get("COP_EQ_ADD_LCANCEL")
-}
-
-///|
 /// COP_EQ_ADD_RCANCEL
 fn step_223() -> Unit raise {
   thm_store.set("COP_EQ_ADD_RCANCEL", cop_arith(@term_syntax.parse_term("∀ x : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ y : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ z : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], (x + z == y + z) == (x == y)")))
-}
-
-///|
-/// `COP_EQ_ADD_RCANCEL`
-pub fn cop_eq_add_rcancel() -> @kernel.Thm {
-  thm_store.get("COP_EQ_ADD_RCANCEL")
 }
 
 ///|
@@ -2964,21 +1746,9 @@ fn step_224() -> Unit raise {
 }
 
 ///|
-/// `COP_EQ_SUB_LCANCEL`
-pub fn cop_eq_sub_lcancel() -> @kernel.Thm {
-  thm_store.get("COP_EQ_SUB_LCANCEL")
-}
-
-///|
 /// COP_EQ_LSUB
 fn step_225() -> Unit raise {
   thm_store.set("COP_EQ_LSUB", cop_arith(@term_syntax.parse_term("∀ x : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ y : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ z : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], (x - y == z) == (x == z + y)")))
-}
-
-///|
-/// `COP_EQ_LSUB`
-pub fn cop_eq_lsub() -> @kernel.Thm {
-  thm_store.get("COP_EQ_LSUB")
 }
 
 ///|
@@ -2988,21 +1758,9 @@ fn step_226() -> Unit raise {
 }
 
 ///|
-/// `COP_EQ_RSUB`
-pub fn cop_eq_rsub() -> @kernel.Thm {
-  thm_store.get("COP_EQ_RSUB")
-}
-
-///|
 /// COP_MUL_LZERO
 fn step_227() -> Unit raise {
   thm_store.set("COP_MUL_LZERO", cop_arith(@term_syntax.parse_term("∀ op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], (cop_mul : (((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], (_) -> Cart[Real, 2], _) -> Cart[Real, 2])((cop_zero : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2]), op) == (cop_zero : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2])")))
-}
-
-///|
-/// `COP_MUL_LZERO`
-pub fn cop_mul_lzero() -> @kernel.Thm {
-  thm_store.get("COP_MUL_LZERO")
 }
 
 ///|
@@ -3012,21 +1770,9 @@ fn step_228() -> Unit raise {
 }
 
 ///|
-/// `COP_SUB_REFL`
-pub fn cop_sub_refl() -> @kernel.Thm {
-  thm_store.get("COP_SUB_REFL")
-}
-
-///|
 /// COP_SMUL_LID_NEG
 fn step_229() -> Unit raise {
   thm_store.set("COP_SMUL_LID_NEG", cop_arith(@term_syntax.parse_term("∀ x : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], cop_smul(-Cx(real_of_num(1)), x) == -x")))
-}
-
-///|
-/// `COP_SMUL_LID_NEG`
-pub fn cop_smul_lid_neg() -> @kernel.Thm {
-  thm_store.get("COP_SMUL_LID_NEG")
 }
 
 ///|
@@ -3036,21 +1782,9 @@ fn step_230() -> Unit raise {
 }
 
 ///|
-/// `COP_ADD_RID`
-pub fn cop_add_rid() -> @kernel.Thm {
-  thm_store.get("COP_ADD_RID")
-}
-
-///|
 /// COP_ADD_LID
 fn step_231() -> Unit raise {
   thm_store.set("COP_ADD_LID", cop_arith(@term_syntax.parse_term("∀ op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], cop_zero + op == op")))
-}
-
-///|
-/// `COP_ADD_LID`
-pub fn cop_add_lid() -> @kernel.Thm {
-  thm_store.get("COP_ADD_LID")
 }
 
 ///|
@@ -3060,21 +1794,9 @@ fn step_232() -> Unit raise {
 }
 
 ///|
-/// `COP_SMUL_LID`
-pub fn cop_smul_lid() -> @kernel.Thm {
-  thm_store.get("COP_SMUL_LID")
-}
-
-///|
 /// COP_SMUL_RZERO
 fn step_233() -> Unit raise {
   thm_store.set("COP_SMUL_RZERO", cop_arith(@term_syntax.parse_term("∀ op : _, (cop_smul : (Cart[Real, 2], ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], (_) -> Cart[Real, 2], _) -> Cart[Real, 2])((a : Cart[Real, 2]), (cop_zero : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2])) == (cop_zero : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2])")))
-}
-
-///|
-/// `COP_SMUL_RZERO`
-pub fn cop_smul_rzero() -> @kernel.Thm {
-  thm_store.get("COP_SMUL_RZERO")
 }
 
 ///|
@@ -3084,21 +1806,9 @@ fn step_234() -> Unit raise {
 }
 
 ///|
-/// `COP_SUB_LZERO`
-pub fn cop_sub_lzero() -> @kernel.Thm {
-  thm_store.get("COP_SUB_LZERO")
-}
-
-///|
 /// COP_SUB_RZERO
 fn step_235() -> Unit raise {
   thm_store.set("COP_SUB_RZERO", cop_arith(@term_syntax.parse_term("∀ op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], op - cop_zero == op")))
-}
-
-///|
-/// `COP_SUB_RZERO`
-pub fn cop_sub_rzero() -> @kernel.Thm {
-  thm_store.get("COP_SUB_RZERO")
 }
 
 ///|
@@ -3108,21 +1818,9 @@ fn step_236() -> Unit raise {
 }
 
 ///|
-/// `COP_SMUL_LZERO`
-pub fn cop_smul_lzero() -> @kernel.Thm {
-  thm_store.get("COP_SMUL_LZERO")
-}
-
-///|
 /// COP_ZERO_CLAUSES
 fn step_237() -> Unit raise {
-  thm_store.set("COP_ZERO_CLAUSES", @utils.conjs(@list.List([cop_mul_lzero(), cop_sub_refl(), cop_add_rid(), cop_add_lid(), cop_smul_rzero()])))
-}
-
-///|
-/// `COP_ZERO_CLAUSES`
-pub fn cop_zero_clauses() -> @kernel.Thm {
-  thm_store.get("COP_ZERO_CLAUSES")
+  thm_store.set("COP_ZERO_CLAUSES", @utils.conjs(@list.List([thm_store.get("COP_MUL_LZERO"), thm_store.get("COP_SUB_REFL"), thm_store.get("COP_ADD_RID"), thm_store.get("COP_ADD_LID"), thm_store.get("COP_SMUL_RZERO")])))
 }
 
 ///|
@@ -3132,21 +1830,9 @@ fn step_238() -> Unit raise {
 }
 
 ///|
-/// `COP_ADD_MUL_RDISTRIB`
-pub fn cop_add_mul_rdistrib() -> @kernel.Thm {
-  thm_store.get("COP_ADD_MUL_RDISTRIB")
-}
-
-///|
 /// COP_SUB_MUL_RDISTRIB
 fn step_239() -> Unit raise {
   thm_store.set("COP_SUB_MUL_RDISTRIB", cop_arith(@term_syntax.parse_term("∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op3 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], cop_mul(op1 - op2, op3) == cop_mul(op1, op3) - cop_mul(op2, op3)")))
-}
-
-///|
-/// `COP_SUB_MUL_RDISTRIB`
-pub fn cop_sub_mul_rdistrib() -> @kernel.Thm {
-  thm_store.get("COP_SUB_MUL_RDISTRIB")
 }
 
 ///|
@@ -3156,21 +1842,9 @@ fn step_240() -> Unit raise {
 }
 
 ///|
-/// `COP_EQ_LSUB_LSUB`
-pub fn cop_eq_lsub_lsub() -> @kernel.Thm {
-  thm_store.get("COP_EQ_LSUB_LSUB")
-}
-
-///|
 /// COP_EQ_LSMUL
 fn step_241() -> Unit raise {
   thm_store.set("COP_EQ_LSMUL", cop_arith(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ x : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ y : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], (cop_smul(a, x) == cop_smul(a, y)) == (x == y || a == Cx(real_of_num(0)))")))
-}
-
-///|
-/// `COP_EQ_LSMUL`
-pub fn cop_eq_lsmul() -> @kernel.Thm {
-  thm_store.get("COP_EQ_LSMUL")
 }
 
 ///|
@@ -3186,14 +1860,8 @@ fn step_242() -> Unit raise {
   let t198 = @tactics.repeat_tac(@tactics.gen_tac)
   let t197 = @tactics.match_mp_tac(@meson.meson(@list.List([]), @term_syntax.parse_term("(∀ x : _, ∀ y : _, (P : (_, _) -> Bool)(x, y) == (Q : (_, _) -> Bool)(x, y)) → (∀ x : _, ∀ y : _, P(x, y)) == (∀ x : _, ∀ y : _, Q(x, y))")))
   let t196 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t204 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([cop_to_cfun(), cfun_to_complex()])), t196), t197), t198), t202), t203)
+  let t204 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("COP_TO_CFUN"), thm_store.get("CFUN_TO_COMPLEX")])), t196), t197), t198), t202), t203)
   thm_store.set("COP_EQ_MUL_LCANCEL2", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, 2], ∀ y : ((B) -> Cart[Real, 2], A) -> Cart[Real, 2], ∀ z : Cart[Real, 2], ∀ t : ((B) -> Cart[Real, 2], A) -> Cart[Real, 2], !(x == Cx(real_of_num(0))) → (cop_smul(x, y) == cop_smul(z, t)) == (y == cop_smul(z / x, t))"), t204))
-}
-
-///|
-/// `COP_EQ_MUL_LCANCEL2`
-pub fn cop_eq_mul_lcancel2() -> @kernel.Thm {
-  thm_store.get("COP_EQ_MUL_LCANCEL2")
 }
 
 ///|
@@ -3203,50 +1871,26 @@ fn step_243() -> Unit raise {
 }
 
 ///|
-/// `COP_POW_2`
-pub fn cop_pow_2() -> @kernel.Thm {
-  thm_store.get("COP_POW_2")
-}
-
-///|
 /// COP_POW_I
 fn step_244() -> Unit raise {
-  let t205 = @tactics.then_tac(@nums.induct_tac, @simp.asm_simp_tac(@list.List([cop_pow(), cop_mul_lid()])))
+  let t205 = @tactics.then_tac(@nums.induct_tac, @simp.asm_simp_tac(@list.List([thm_store.get("cop_pow"), thm_store.get("COP_MUL_LID")])))
   thm_store.set("COP_POW_I", @tactics.prove(@term_syntax.parse_term("∀ n : Num, (pow : (((_) -> Cart[Real, 2], _) -> Cart[Real, 2], Num, (_) -> Cart[Real, 2], _) -> Cart[Real, 2])((I : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2]), n) == (I : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2])"), t205))
-}
-
-///|
-/// `COP_POW_I`
-pub fn cop_pow_i() -> @kernel.Thm {
-  thm_store.get("COP_POW_I")
 }
 
 ///|
 /// COP_POW_ZERO
 fn step_245() -> Unit raise {
-  let t206 = @tactics.then_tac(@nums.induct_tac, @meson.asm_meson_tac(@list.List([cop_pow(), @arith.add_clauses(), @arith.add1(), cop_mul_lzero(), cop_mul_rid()])))
+  let t206 = @tactics.then_tac(@nums.induct_tac, @meson.asm_meson_tac(@list.List([thm_store.get("cop_pow"), @arith.thm("ADD_CLAUSES"), @arith.thm("ADD1"), thm_store.get("COP_MUL_LZERO"), thm_store.get("COP_MUL_RID")])))
   thm_store.set("COP_POW_ZERO", @tactics.prove(@term_syntax.parse_term("∀ n : Num, (pow : (((_) -> Cart[Real, 2], _) -> Cart[Real, 2], Num, (_) -> Cart[Real, 2], _) -> Cart[Real, 2])((cop_zero : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2]), n + 1) == (cop_zero : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2])"), t206))
-}
-
-///|
-/// `COP_POW_ZERO`
-pub fn cop_pow_zero() -> @kernel.Thm {
-  thm_store.get("COP_POW_ZERO")
 }
 
 ///|
 /// COP_POW_COMMUTE_N
 fn step_246() -> Unit raise {
-  let t208 = @simp.asm_rewrite_tac(@list.List([@equal.gsym(cop_pow()), cop_mul_assoc()]))
-  let t207 = @simp.asm_rewrite_tac(@list.List([cop_pow(), @equal.gsym(cop_mul_assoc()), cop_mul_lid(), cop_mul_rid()]))
+  let t208 = @simp.asm_rewrite_tac(@list.List([@equal.gsym(thm_store.get("cop_pow")), thm_store.get("COP_MUL_ASSOC")]))
+  let t207 = @simp.asm_rewrite_tac(@list.List([thm_store.get("cop_pow"), @equal.gsym(thm_store.get("COP_MUL_ASSOC")), thm_store.get("COP_MUL_LID"), thm_store.get("COP_MUL_RID")]))
   let t209 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), @nums.induct_tac), t207), t208)
   thm_store.set("COP_POW_COMMUTE_N", @tactics.prove(@term_syntax.parse_term("∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], cop_mul(op1, op2) == cop_mul(op2, op1) → (∀ n : Num, cop_mul(op1, pow(op2, n)) == cop_mul(pow(op2, n), op1))"), t209))
-}
-
-///|
-/// `COP_POW_COMMUTE_N`
-pub fn cop_pow_commute_n() -> @kernel.Thm {
-  thm_store.get("COP_POW_COMMUTE_N")
 }
 
 ///|
@@ -3256,245 +1900,131 @@ fn step_247() -> Unit raise {
 }
 
 ///|
-/// `COP_ADD_2`
-pub fn cop_add_2() -> @kernel.Thm {
-  thm_store.get("COP_ADD_2")
-}
-
-///|
 /// is_linear_cop
 fn step_248() -> Unit raise {
   thm_store.set("is_linear_cop", @pair.new_definition(@term_syntax.parse_term("(is_linear_cop : (((B) -> Cart[Real, 2], A) -> Cart[Real, 2]) -> Bool)((op : ((B) -> Cart[Real, 2], A) -> Cart[Real, 2])) == (∀ x : (B) -> Cart[Real, 2], ∀ y : (B) -> Cart[Real, 2], op(x + y) == op(x) + op(y) && (∀ a : Cart[Real, 2], op(cfun_smul(a, x)) == cfun_smul(a, op(x))))")))
 }
 
 ///|
-/// `is_linear_cop`
-pub fn is_linear_cop() -> @kernel.Thm {
-  thm_store.get("is_linear_cop")
-}
-
-///|
 /// LINCOP_ADD
 fn step_249() -> Unit raise {
-  let t210 = @simp.simp_tac(@list.List([is_linear_cop()]))
+  let t210 = @simp.simp_tac(@list.List([thm_store.get("is_linear_cop")]))
   thm_store.set("LINCOP_ADD", @tactics.prove(@term_syntax.parse_term("∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], ∀ op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_linear_cop(op) → op(x + y) == op(x) + op(y)"), t210))
-}
-
-///|
-/// `LINCOP_ADD`
-pub fn lincop_add() -> @kernel.Thm {
-  thm_store.get("LINCOP_ADD")
 }
 
 ///|
 /// LINCOP_SMUL
 fn step_250() -> Unit raise {
-  let t211 = @simp.simp_tac(@list.List([is_linear_cop()]))
+  let t211 = @simp.simp_tac(@list.List([thm_store.get("is_linear_cop")]))
   thm_store.set("LINCOP_SMUL", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ x : (_) -> Cart[Real, 2], ∀ op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_linear_cop(op) → op(cfun_smul(a, x)) == cfun_smul(a, op(x))"), t211))
-}
-
-///|
-/// `LINCOP_SMUL`
-pub fn lincop_smul() -> @kernel.Thm {
-  thm_store.get("LINCOP_SMUL")
 }
 
 ///|
 /// LINCOP_SUB
 fn step_251() -> Unit raise {
-  let t212 = @simp.simp_tac(@list.List([is_linear_cop(), cfun_sub_neg(), @equal.gsym(cfun_smul_lid_neg())]))
+  let t212 = @simp.simp_tac(@list.List([thm_store.get("is_linear_cop"), thm_store.get("CFUN_SUB_NEG"), @equal.gsym(thm_store.get("CFUN_SMUL_LID_NEG"))]))
   thm_store.set("LINCOP_SUB", @tactics.prove(@term_syntax.parse_term("∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], ∀ op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_linear_cop(op) → op(x - y) == op(x) - op(y)"), t212))
-}
-
-///|
-/// `LINCOP_SUB`
-pub fn lincop_sub() -> @kernel.Thm {
-  thm_store.get("LINCOP_SUB")
 }
 
 ///|
 /// LINCOP_MUL_RSMUL
 fn step_252() -> Unit raise {
-  let t213 = @simp.simp_tac(@list.List([is_linear_cop(), cop_to_cfun()]))
+  let t213 = @simp.simp_tac(@list.List([thm_store.get("is_linear_cop"), thm_store.get("COP_TO_CFUN")]))
   thm_store.set("LINCOP_MUL_RSMUL", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_linear_cop(op2) → cop_mul(op2, cop_smul(a, op1)) == cop_smul(a, cop_mul(op2, op1))"), t213))
-}
-
-///|
-/// `LINCOP_MUL_RSMUL`
-pub fn lincop_mul_rsmul() -> @kernel.Thm {
-  thm_store.get("LINCOP_MUL_RSMUL")
 }
 
 ///|
 /// LINCOP_SMUL_CLAUSES
 fn step_253() -> Unit raise {
-  thm_store.set("LINCOP_SMUL_CLAUSES", @utils.conjs(@list.List([lincop_mul_rsmul(), cop_add_ldistrib(), cop_sub_ldistrib(), cop_mul_lsmul(), cop_mul_assoc(), cop_mul_lid()])))
-}
-
-///|
-/// `LINCOP_SMUL_CLAUSES`
-pub fn lincop_smul_clauses() -> @kernel.Thm {
-  thm_store.get("LINCOP_SMUL_CLAUSES")
+  thm_store.set("LINCOP_SMUL_CLAUSES", @utils.conjs(@list.List([thm_store.get("LINCOP_MUL_RSMUL"), thm_store.get("COP_ADD_LDISTRIB"), thm_store.get("COP_SUB_LDISTRIB"), thm_store.get("COP_MUL_LSMUL"), thm_store.get("COP_MUL_ASSOC"), thm_store.get("COP_MUL_LID")])))
 }
 
 ///|
 /// LINCOP_MUL_RMUL
 fn step_254() -> Unit raise {
-  let t214 = @simp.simp_tac(@list.List([is_linear_cop(), cop_to_cfun()]))
+  let t214 = @simp.simp_tac(@list.List([thm_store.get("is_linear_cop"), thm_store.get("COP_TO_CFUN")]))
   thm_store.set("LINCOP_MUL_RMUL", @tactics.prove(@term_syntax.parse_term("∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_linear_cop(op2) → cop_mul(op2, cop_smul((a : Cart[Real, 2]), op1)) == cop_smul(a, cop_mul(op2, op1))"), t214))
-}
-
-///|
-/// `LINCOP_MUL_RMUL`
-pub fn lincop_mul_rmul() -> @kernel.Thm {
-  thm_store.get("LINCOP_MUL_RMUL")
 }
 
 ///|
 /// LINCOP_ADD_MUL_LDISTRIB
 fn step_255() -> Unit raise {
-  let t215 = @simp.simp_tac(@list.List([is_linear_cop(), cop_to_cfun()]))
+  let t215 = @simp.simp_tac(@list.List([thm_store.get("is_linear_cop"), thm_store.get("COP_TO_CFUN")]))
   thm_store.set("LINCOP_ADD_MUL_LDISTRIB", @tactics.prove(@term_syntax.parse_term("∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op3 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_linear_cop(op3) → cop_mul(op3, op1 + op2) == cop_mul(op3, op1) + cop_mul(op3, op2)"), t215))
-}
-
-///|
-/// `LINCOP_ADD_MUL_LDISTRIB`
-pub fn lincop_add_mul_ldistrib() -> @kernel.Thm {
-  thm_store.get("LINCOP_ADD_MUL_LDISTRIB")
 }
 
 ///|
 /// LINCOP_SUB_MUL_LDISTRIB
 fn step_256() -> Unit raise {
-  let t216 = @simp.simp_tac(@list.List([is_linear_cop(), cop_to_cfun(), lincop_sub()]))
+  let t216 = @simp.simp_tac(@list.List([thm_store.get("is_linear_cop"), thm_store.get("COP_TO_CFUN"), thm_store.get("LINCOP_SUB")]))
   thm_store.set("LINCOP_SUB_MUL_LDISTRIB", @tactics.prove(@term_syntax.parse_term("∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op3 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_linear_cop(op3) → cop_mul(op3, op1 - op2) == cop_mul(op3, op1) - cop_mul(op3, op2)"), t216))
-}
-
-///|
-/// `LINCOP_SUB_MUL_LDISTRIB`
-pub fn lincop_sub_mul_ldistrib() -> @kernel.Thm {
-  thm_store.get("LINCOP_SUB_MUL_LDISTRIB")
 }
 
 ///|
 /// LINCOP_MUL_DISTRIB_CLAUSES
 fn step_257() -> Unit raise {
-  thm_store.set("LINCOP_MUL_DISTRIB_CLAUSES", @utils.conjs(@list.List([cop_add_mul_rdistrib(), cop_sub_mul_rdistrib(), lincop_add_mul_ldistrib(), lincop_sub_mul_ldistrib()])))
-}
-
-///|
-/// `LINCOP_MUL_DISTRIB_CLAUSES`
-pub fn lincop_mul_distrib_clauses() -> @kernel.Thm {
-  thm_store.get("LINCOP_MUL_DISTRIB_CLAUSES")
+  thm_store.set("LINCOP_MUL_DISTRIB_CLAUSES", @utils.conjs(@list.List([thm_store.get("COP_ADD_MUL_RDISTRIB"), thm_store.get("COP_SUB_MUL_RDISTRIB"), thm_store.get("LINCOP_ADD_MUL_LDISTRIB"), thm_store.get("LINCOP_SUB_MUL_LDISTRIB")])))
 }
 
 ///|
 /// LINCOP_CFUN_ZERO
 fn step_258() -> Unit raise {
-  let t217 = @meson.meson_tac(@list.List([is_linear_cop(), cfun_smul_lzero()]))
+  let t217 = @meson.meson_tac(@list.List([thm_store.get("is_linear_cop"), thm_store.get("CFUN_SMUL_LZERO")]))
   thm_store.set("LINCOP_CFUN_ZERO", @tactics.prove(@term_syntax.parse_term("∀ op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_linear_cop(op) → op(cfun_zero) == cfun_zero"), t217))
-}
-
-///|
-/// `LINCOP_CFUN_ZERO`
-pub fn lincop_cfun_zero() -> @kernel.Thm {
-  thm_store.get("LINCOP_CFUN_ZERO")
 }
 
 ///|
 /// COP_POW_SMUL
 fn step_259() -> Unit raise {
-  let t219 = @simp.asm_rewrite_tac(@list.List([cop_to_cfun(), @complexes.complex_pow()]))
+  let t219 = @simp.asm_rewrite_tac(@list.List([thm_store.get("COP_TO_CFUN"), @complexes.thm("complex_pow")]))
   let t218 = @tactics.repeat_tac(@tactics.orelse_tac(@nums.induct_tac, @tactics.strip_tac))
-  let t220 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([is_linear_cop()])), t218), t219), cfun_arith_tac)
+  let t220 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("is_linear_cop")])), t218), t219), cfun_arith_tac)
   thm_store.set("COP_POW_SMUL", @tactics.prove(@term_syntax.parse_term("∀ op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_linear_cop(op) → (∀ n : Num, ∀ a : Cart[Real, 2], pow(cop_smul(a, op), n) == cop_smul(pow(a, n), pow(op, n)))"), t220))
-}
-
-///|
-/// `COP_POW_SMUL`
-pub fn cop_pow_smul() -> @kernel.Thm {
-  thm_store.get("COP_POW_SMUL")
 }
 
 ///|
 /// COP_POW_SMUL2
 fn step_260() -> Unit raise {
-  let t221 = @meson.meson_tac(@list.List([cop_pow_smul()]))
+  let t221 = @meson.meson_tac(@list.List([thm_store.get("COP_POW_SMUL")]))
   thm_store.set("COP_POW_SMUL2", @tactics.prove(@term_syntax.parse_term("∀ op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ n : Num, ∀ a : Cart[Real, 2], is_linear_cop(op) → pow(cop_smul(a, op), n) == cop_smul(pow(a, n), pow(op, n))"), t221))
-}
-
-///|
-/// `COP_POW_SMUL2`
-pub fn cop_pow_smul2() -> @kernel.Thm {
-  thm_store.get("COP_POW_SMUL2")
 }
 
 ///|
 /// ADD_LINCOP
 fn step_261() -> Unit raise {
   let t222 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t223 = @tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([is_linear_cop(), cop_to_cfun()])), t222), cop_arith_tac)
+  let t223 = @tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([thm_store.get("is_linear_cop"), thm_store.get("COP_TO_CFUN")])), t222), cop_arith_tac)
   thm_store.set("ADD_LINCOP", @tactics.prove(@term_syntax.parse_term("∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_linear_cop(op1) && is_linear_cop(op2) → is_linear_cop(op1 + op2)"), t223))
-}
-
-///|
-/// `ADD_LINCOP`
-pub fn add_lincop() -> @kernel.Thm {
-  thm_store.get("ADD_LINCOP")
 }
 
 ///|
 /// SUB_LINCOP
 fn step_262() -> Unit raise {
   let t224 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t225 = @tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([is_linear_cop(), cop_to_cfun()])), t224), cop_arith_tac)
+  let t225 = @tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([thm_store.get("is_linear_cop"), thm_store.get("COP_TO_CFUN")])), t224), cop_arith_tac)
   thm_store.set("SUB_LINCOP", @tactics.prove(@term_syntax.parse_term("∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_linear_cop(op1) && is_linear_cop(op2) → is_linear_cop(op1 - op2)"), t225))
-}
-
-///|
-/// `SUB_LINCOP`
-pub fn sub_lincop() -> @kernel.Thm {
-  thm_store.get("SUB_LINCOP")
 }
 
 ///|
 /// SMUL_LINCOP
 fn step_263() -> Unit raise {
   let t226 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t227 = @tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([is_linear_cop(), cop_to_cfun()])), t226), cop_arith_tac)
+  let t227 = @tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([thm_store.get("is_linear_cop"), thm_store.get("COP_TO_CFUN")])), t226), cop_arith_tac)
   thm_store.set("SMUL_LINCOP", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_linear_cop(op) → is_linear_cop(cop_smul(a, op))"), t227))
-}
-
-///|
-/// `SMUL_LINCOP`
-pub fn smul_lincop() -> @kernel.Thm {
-  thm_store.get("SMUL_LINCOP")
 }
 
 ///|
 /// MUL_LINCOP
 fn step_264() -> Unit raise {
   let t228 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t229 = @tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([is_linear_cop(), cop_to_cfun()])), t228), cop_arith_tac)
+  let t229 = @tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([thm_store.get("is_linear_cop"), thm_store.get("COP_TO_CFUN")])), t228), cop_arith_tac)
   thm_store.set("MUL_LINCOP", @tactics.prove(@term_syntax.parse_term("∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_linear_cop(op1) && is_linear_cop(op2) → is_linear_cop(cop_mul(op1, op2))"), t229))
-}
-
-///|
-/// `MUL_LINCOP`
-pub fn mul_lincop() -> @kernel.Thm {
-  thm_store.get("MUL_LINCOP")
 }
 
 ///|
 /// ARITH_LINCOP_CLAUSES
 fn step_265() -> Unit raise {
-  thm_store.set("ARITH_LINCOP_CLAUSES", @utils.conjs(@list.List([add_lincop(), sub_lincop(), smul_lincop(), mul_lincop()])))
-}
-
-///|
-/// `ARITH_LINCOP_CLAUSES`
-pub fn arith_lincop_clauses() -> @kernel.Thm {
-  thm_store.get("ARITH_LINCOP_CLAUSES")
+  thm_store.set("ARITH_LINCOP_CLAUSES", @utils.conjs(@list.List([thm_store.get("ADD_LINCOP"), thm_store.get("SUB_LINCOP"), thm_store.get("SMUL_LINCOP"), thm_store.get("MUL_LINCOP")])))
 }
 
 ///|
@@ -3521,7 +2051,7 @@ pub fn add_linearity_thm(x230 : @kernel.Thm) -> Unit raise {
     linearity_thms().val = (linearity_thms().val).prepend(thm_1)
     ()
   }
-  let eta_thm = @simp.simp_rule(@list.List([@class.eta_ax()]))(thm_1)
+  let eta_thm = @simp.simp_rule(@list.List([@class.thm("ETA_AX")]))(thm_1)
   if !@basics.equals_thm(thm_1, eta_thm) {
     {
       linearity_thms().val = (linearity_thms().val).prepend(eta_thm)
@@ -3550,91 +2080,61 @@ pub fn add_linearity_thms(x : @list.List[@kernel.Thm]) -> Unit raise {
 ///|
 /// Functionspaces/cfunspace.ml:1090
 fn step_268() -> Unit raise {
-  add_linearity_thms(@list.List([add_lincop(), sub_lincop(), smul_lincop(), mul_lincop(), @simp.rewrite_rule(@list.List([cop_smul()]))(smul_lincop())]))
+  add_linearity_thms(@list.List([thm_store.get("ADD_LINCOP"), thm_store.get("SUB_LINCOP"), thm_store.get("SMUL_LINCOP"), thm_store.get("MUL_LINCOP"), @simp.rewrite_rule(@list.List([thm_store.get("cop_smul")]))(thm_store.get("SMUL_LINCOP"))]))
 }
 
 ///|
 /// I_LINCOP
 fn step_269() -> Unit raise {
-  let t232 = @simp.rewrite_tac(@list.List([is_linear_cop(), @trivia.i_def()]))
+  let t232 = @simp.rewrite_tac(@list.List([thm_store.get("is_linear_cop"), @trivia.thm("I_DEF")]))
   thm_store.set("I_LINCOP", @tactics.prove(@term_syntax.parse_term("(is_linear_cop : (((_) -> Cart[Real, 2], _) -> Cart[Real, 2]) -> Bool)((I : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2]))"), t232))
-}
-
-///|
-/// `I_LINCOP`
-pub fn i_lincop() -> @kernel.Thm {
-  thm_store.get("I_LINCOP")
 }
 
 ///|
 /// COP_POW_SCALAR
 fn step_270() -> Unit raise {
-  let t233 = @simp.simp_tac(@list.List([cop_arith(@term_syntax.parse_term("((x : (_) -> Cart[Real, 2]) => cfun_smul((a : Cart[Real, 2]), x)) == cop_smul(a, I)")), cop_pow_smul(), i_lincop(), cop_pow_i()]))
+  let t233 = @simp.simp_tac(@list.List([cop_arith(@term_syntax.parse_term("((x : (_) -> Cart[Real, 2]) => cfun_smul((a : Cart[Real, 2]), x)) == cop_smul(a, I)")), thm_store.get("COP_POW_SMUL"), thm_store.get("I_LINCOP"), thm_store.get("COP_POW_I")]))
   thm_store.set("COP_POW_SCALAR", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ n : Num, pow((x : (_) -> Cart[Real, 2]) => cfun_smul(a, x), n) == ((x : (_) -> Cart[Real, 2]) => cfun_smul(pow(a, n), x))"), t233))
-}
-
-///|
-/// `COP_POW_SCALAR`
-pub fn cop_pow_scalar() -> @kernel.Thm {
-  thm_store.get("COP_POW_SCALAR")
 }
 
 ///|
 /// Functionspaces/cfunspace.ml:1101
 fn step_271() -> Unit raise {
-  add_linearity_thms(@list.List([i_lincop(), @simp.rewrite_rule(@list.List([@trivia.i_def()]))(i_lincop())]))
+  add_linearity_thms(@list.List([thm_store.get("I_LINCOP"), @simp.rewrite_rule(@list.List([@trivia.thm("I_DEF")]))(thm_store.get("I_LINCOP"))]))
 }
 
 ///|
 /// ZERO_LINCOP
 fn step_272() -> Unit raise {
-  let t234 = @tactics.then_tac(@simp.rewrite_tac(@list.List([is_linear_cop(), cop_zero_thm()])), cop_arith_tac)
+  let t234 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("is_linear_cop"), thm_store.get("COP_ZERO_THM")])), cop_arith_tac)
   thm_store.set("ZERO_LINCOP", @tactics.prove(@term_syntax.parse_term("(is_linear_cop : (((_) -> Cart[Real, 2], _) -> Cart[Real, 2]) -> Bool)((cop_zero : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2]))"), t234))
-}
-
-///|
-/// `ZERO_LINCOP`
-pub fn zero_lincop() -> @kernel.Thm {
-  thm_store.get("ZERO_LINCOP")
 }
 
 ///|
 /// Functionspaces/cfunspace.ml:1107
 fn step_273() -> Unit raise {
-  add_linearity_thms(@list.List([zero_lincop()]))
+  add_linearity_thms(@list.List([thm_store.get("ZERO_LINCOP")]))
 }
 
 ///|
 /// SCALAR_LINCOP
 fn step_274() -> Unit raise {
-  let t235 = @tactics.then_tac(@simp.rewrite_tac(@list.List([is_linear_cop()])), cfun_arith_tac)
+  let t235 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("is_linear_cop")])), cfun_arith_tac)
   thm_store.set("SCALAR_LINCOP", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 2], is_linear_cop((x : (_) -> Cart[Real, 2]) => cfun_smul(a, x))"), t235))
-}
-
-///|
-/// `SCALAR_LINCOP`
-pub fn scalar_lincop() -> @kernel.Thm {
-  thm_store.get("SCALAR_LINCOP")
 }
 
 ///|
 /// POW_LINCOP
 fn step_275() -> Unit raise {
-  let t236 = @simp.asm_simp_tac(@list.List([cop_pow(), i_lincop(), mul_lincop()]))
+  let t236 = @simp.asm_simp_tac(@list.List([thm_store.get("cop_pow"), thm_store.get("I_LINCOP"), thm_store.get("MUL_LINCOP")]))
   let t237 = @tactics.then_tac(@tactics.repeat_tac(@tactics.orelse_tac(@nums.induct_tac, @tactics.strip_tac)), t236)
   thm_store.set("POW_LINCOP", @tactics.prove(@term_syntax.parse_term("∀ op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_linear_cop(op) → (∀ n : Num, is_linear_cop(pow(op, n)))"), t237))
 }
 
 ///|
-/// `POW_LINCOP`
-pub fn pow_lincop() -> @kernel.Thm {
-  thm_store.get("POW_LINCOP")
-}
-
-///|
 /// Functionspaces/cfunspace.ml:1118
 fn step_276() -> Unit raise {
-  add_linearity_thms(@list.List([scalar_lincop(), pow_lincop()]))
+  add_linearity_thms(@list.List([thm_store.get("SCALAR_LINCOP"), thm_store.get("POW_LINCOP")]))
 }
 
 ///|
@@ -3655,7 +2155,7 @@ pub fn linearity_tac(x238 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -
     @tactics.orelse_tac(@tactics.match_accept_tac(x_1), t243)
   }, x244))(t245)
   let t246 = @tactics.then_tac(@simp.asm_simp_tac(@list.List([])), @tactics.no_tac)
-  let loop_ : ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise = @tactics.orelse_tac(@tactics.orelse_tac(try_linearity_thm, @tactics.then_tac(@simp.simp_tac(@list.List([@class.eta_ax()])), try_linearity_thm)), t246)
+  let loop_ : ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise = @tactics.orelse_tac(@tactics.orelse_tac(try_linearity_thm, @tactics.then_tac(@simp.simp_tac(@list.List([@class.thm("ETA_AX")])), try_linearity_thm)), t246)
   let t247 = @tactics.changed_tac(@tactics.repeat_tac(@tactics.then_tac(loop_, @tactics.repeat_tac(@tactics.conj_tac))))
   @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t247)(g)
 }
@@ -3667,75 +2167,39 @@ fn step_277() -> Unit raise {
 }
 
 ///|
-/// `is_set_linear_cop`
-pub fn is_set_linear_cop() -> @kernel.Thm {
-  thm_store.get("is_set_linear_cop")
-}
-
-///|
 /// LINCOP_SLINCOP
 fn step_278() -> Unit raise {
-  let t248 = @simp.simp_tac(@list.List([is_linear_cop(), is_set_linear_cop()]))
+  let t248 = @simp.simp_tac(@list.List([thm_store.get("is_linear_cop"), thm_store.get("is_set_linear_cop")]))
   thm_store.set("LINCOP_SLINCOP", @tactics.prove(@term_syntax.parse_term("∀ s : ((_) -> Cart[Real, 2]) -> Bool, ∀ op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_linear_cop(op) → is_set_linear_cop(s, op)"), t248))
-}
-
-///|
-/// `LINCOP_SLINCOP`
-pub fn lincop_slincop() -> @kernel.Thm {
-  thm_store.get("LINCOP_SLINCOP")
 }
 
 ///|
 /// SLINCOP_SMUL
 fn step_279() -> Unit raise {
-  let t249 = @meson.meson_tac(@list.List([is_set_linear_cop()]))
+  let t249 = @meson.meson_tac(@list.List([thm_store.get("is_set_linear_cop")]))
   thm_store.set("SLINCOP_SMUL", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ x : (_) -> Cart[Real, 2], ∀ op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ s : ((_) -> Cart[Real, 2]) -> Bool, IN(x, s) && is_set_linear_cop(s, op) → op(cfun_smul(a, x)) == cfun_smul(a, op(x))"), t249))
-}
-
-///|
-/// `SLINCOP_SMUL`
-pub fn slincop_smul() -> @kernel.Thm {
-  thm_store.get("SLINCOP_SMUL")
 }
 
 ///|
 /// SLINCOP_ADD
 fn step_280() -> Unit raise {
-  let t250 = @simp.simp_tac(@list.List([is_set_linear_cop()]))
+  let t250 = @simp.simp_tac(@list.List([thm_store.get("is_set_linear_cop")]))
   thm_store.set("SLINCOP_ADD", @tactics.prove(@term_syntax.parse_term("∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], ∀ op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ s : ((_) -> Cart[Real, 2]) -> Bool, is_set_linear_cop(s, op) && IN(x, s) && IN(y, s) → op(x + y) == op(x) + op(y)"), t250))
-}
-
-///|
-/// `SLINCOP_ADD`
-pub fn slincop_add() -> @kernel.Thm {
-  thm_store.get("SLINCOP_ADD")
 }
 
 ///|
 /// SLINCOP_SUB
 fn step_281() -> Unit raise {
-  let t251 = @meson.meson_tac(@list.List([slincop_smul(), cfun_subspace_smul(), slincop_add(), cfun_sub_neg(), @equal.gsym(cfun_smul_lid_neg())]))
+  let t251 = @meson.meson_tac(@list.List([thm_store.get("SLINCOP_SMUL"), thm_store.get("CFUN_SUBSPACE_SMUL"), thm_store.get("SLINCOP_ADD"), thm_store.get("CFUN_SUB_NEG"), @equal.gsym(thm_store.get("CFUN_SMUL_LID_NEG"))]))
   thm_store.set("SLINCOP_SUB", @tactics.prove(@term_syntax.parse_term("∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], ∀ op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ s : ((_) -> Cart[Real, 2]) -> Bool, is_cfun_subspace(s) && is_set_linear_cop(s, op) && IN(x, s) && IN(y, s) → op(x - y) == op(x) - op(y)"), t251))
-}
-
-///|
-/// `SLINCOP_SUB`
-pub fn slincop_sub() -> @kernel.Thm {
-  thm_store.get("SLINCOP_SUB")
 }
 
 ///|
 /// SLINCOP_CFUN_ZERO
 fn step_282() -> Unit raise {
-  let t252 = @meson.meson_tac(@list.List([slincop_smul(), cfun_smul_lzero(), cfun_subspace_zero()]))
-  let t253 = @tactics.then_tac(@simp.once_rewrite_tac(@list.List([@equal.gsym(@q.spec("cfun_zero", cfun_smul_lzero()))])), t252)
+  let t252 = @meson.meson_tac(@list.List([thm_store.get("SLINCOP_SMUL"), thm_store.get("CFUN_SMUL_LZERO"), thm_store.get("CFUN_SUBSPACE_ZERO")]))
+  let t253 = @tactics.then_tac(@simp.once_rewrite_tac(@list.List([@equal.gsym(@q.spec("cfun_zero", thm_store.get("CFUN_SMUL_LZERO")))])), t252)
   thm_store.set("SLINCOP_CFUN_ZERO", @tactics.prove(@term_syntax.parse_term("∀ op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ s : ((_) -> Cart[Real, 2]) -> Bool, is_set_linear_cop(s, op) && is_cfun_subspace(s) → op(cfun_zero) == cfun_zero"), t253))
-}
-
-///|
-/// `SLINCOP_CFUN_ZERO`
-pub fn slincop_cfun_zero() -> @kernel.Thm {
-  thm_store.get("SLINCOP_CFUN_ZERO")
 }
 
 ///|
@@ -3757,33 +2221,15 @@ fn step_285() -> Unit raise {
 }
 
 ///|
-/// `cfun_dual`
-pub fn cfun_dual() -> @kernel.Thm {
-  thm_store.get("cfun_dual")
-}
-
-///|
 /// cop_transpose
 fn step_286() -> Unit raise {
   thm_store.set("cop_transpose", @pair.new_definition(@term_syntax.parse_term("(cop_transpose : (((B) -> Cart[Real, 2], A) -> Cart[Real, 2], ((A) -> Cart[Real, 2]) -> Cart[Real, 2], (B) -> Cart[Real, 2]) -> Cart[Real, 2])((f : ((B) -> Cart[Real, 2], A) -> Cart[Real, 2])) == ((phi : ((A) -> Cart[Real, 2]) -> Cart[Real, 2]) => o(phi, f))")))
 }
 
 ///|
-/// `cop_transpose`
-pub fn cop_transpose() -> @kernel.Thm {
-  thm_store.get("cop_transpose")
-}
-
-///|
 /// commutator
 fn step_287() -> Unit raise {
   thm_store.set("commutator", @pair.new_definition(@term_syntax.parse_term("(commutator : (((A) -> Cart[Real, 2], A) -> Cart[Real, 2], ((A) -> Cart[Real, 2], A) -> Cart[Real, 2], (A) -> Cart[Real, 2], A) -> Cart[Real, 2])((op1 : ((A) -> Cart[Real, 2], A) -> Cart[Real, 2]), (op2 : ((A) -> Cart[Real, 2], A) -> Cart[Real, 2])) == cop_mul(op1, op2) - cop_mul(op2, op1)")))
-}
-
-///|
-/// `commutator`
-pub fn commutator() -> @kernel.Thm {
-  thm_store.get("commutator")
 }
 
 ///|
@@ -3807,113 +2253,65 @@ fn step_290() -> Unit raise {
 ///|
 /// COMMUTATOR_NEG
 fn step_291() -> Unit raise {
-  let t254 = @tactics.then_tac(@simp.rewrite_tac(@list.List([commutator()])), cop_arith_tac)
+  let t254 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("commutator")])), cop_arith_tac)
   thm_store.set("COMMUTATOR_NEG", @tactics.prove(@term_syntax.parse_term("∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], com(op1, op2) == -com(op2, op1)"), t254))
-}
-
-///|
-/// `COMMUTATOR_NEG`
-pub fn commutator_neg() -> @kernel.Thm {
-  thm_store.get("COMMUTATOR_NEG")
 }
 
 ///|
 /// COMMUTATOR_COMPOSIT
 fn step_292() -> Unit raise {
-  let t255 = @tactics.then_tac(@simp.simp_tac(@list.List([commutator(), lincop_mul_distrib_clauses(), lincop_smul_clauses(), cop_smul_assoc(), cop_sub_radd()])), cop_arith_tac)
+  let t255 = @tactics.then_tac(@simp.simp_tac(@list.List([thm_store.get("commutator"), thm_store.get("LINCOP_MUL_DISTRIB_CLAUSES"), thm_store.get("LINCOP_SMUL_CLAUSES"), thm_store.get("COP_SMUL_ASSOC"), thm_store.get("COP_SUB_RADD")])), cop_arith_tac)
   thm_store.set("COMMUTATOR_COMPOSIT", @tactics.prove(@term_syntax.parse_term("∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ a : Cart[Real, 2], ∀ b : Cart[Real, 2], ∀ c : Cart[Real, 2], ∀ d : Cart[Real, 2], is_linear_cop(op1) && is_linear_cop(op2) → com(cop_smul(a, op1) + cop_smul(b, op2), cop_smul(c, op1) + cop_smul(d, op2)) == cop_smul(a * d, com(op1, op2)) - cop_smul(b * c, com(op1, op2))"), t255))
-}
-
-///|
-/// `COMMUTATOR_COMPOSIT`
-pub fn commutator_composit() -> @kernel.Thm {
-  thm_store.get("COMMUTATOR_COMPOSIT")
 }
 
 ///|
 /// COMMUTATOR_SMUL
 fn step_293() -> Unit raise {
-  let t256 = @utils.spec_v(("b", "Cx(real_of_num(0))"), @utils.spec_v(("c", "Cx(real_of_num(0))"), commutator_composit()))
-  thm_store.set("COMMUTATOR_SMUL", @bool.gen_all(@simp.rewrite_rule(@list.List([cop_smul_lzero(), @complexes.complex_mul_lzero(), cop_sub_rzero(), cop_add_rid(), cop_add_lid()]))(t256)))
-}
-
-///|
-/// `COMMUTATOR_SMUL`
-pub fn commutator_smul() -> @kernel.Thm {
-  thm_store.get("COMMUTATOR_SMUL")
+  let t256 = @utils.spec_v(("b", "Cx(real_of_num(0))"), @utils.spec_v(("c", "Cx(real_of_num(0))"), thm_store.get("COMMUTATOR_COMPOSIT")))
+  thm_store.set("COMMUTATOR_SMUL", @bool.gen_all(@simp.rewrite_rule(@list.List([thm_store.get("COP_SMUL_LZERO"), @complexes.thm("COMPLEX_MUL_LZERO"), thm_store.get("COP_SUB_RZERO"), thm_store.get("COP_ADD_RID"), thm_store.get("COP_ADD_LID")]))(t256)))
 }
 
 ///|
 /// COMMUTATOR_ZERO_SYM
 fn step_294() -> Unit raise {
   let t257 = @meson.meson_tac(@list.List([]))
-  let t258 = @tactics.then_tac(@simp.rewrite_tac(@list.List([commutator(), cop_eq_lsub(), cop_add_lid()])), t257)
+  let t258 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("commutator"), thm_store.get("COP_EQ_LSUB"), thm_store.get("COP_ADD_LID")])), t257)
   thm_store.set("COMMUTATOR_ZERO_SYM", @tactics.prove(@term_syntax.parse_term("∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], (com(op1, op2) == cop_zero) == (com(op2, op1) == cop_zero)"), t258))
-}
-
-///|
-/// `COMMUTATOR_ZERO_SYM`
-pub fn commutator_zero_sym() -> @kernel.Thm {
-  thm_store.get("COMMUTATOR_ZERO_SYM")
 }
 
 ///|
 /// COMMUTATOR_SCALAR
 fn step_295() -> Unit raise {
-  let t259 = @tactics.then_tac(@simp.simp_tac(@list.List([commutator(), cop_sub_abs(), cop_mul_v1(), lincop_smul()])), cop_arith_tac)
+  let t259 = @tactics.then_tac(@simp.simp_tac(@list.List([thm_store.get("commutator"), thm_store.get("COP_SUB_ABS"), thm_store.get("COP_MUL"), thm_store.get("LINCOP_SMUL")])), cop_arith_tac)
   thm_store.set("COMMUTATOR_SCALAR", @tactics.prove(@term_syntax.parse_term("∀ op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ a : Cart[Real, 2], is_linear_cop(op) → com(op, (x : (_) -> Cart[Real, 2]) => cfun_smul(a, x)) == cop_zero"), t259))
-}
-
-///|
-/// `COMMUTATOR_SCALAR`
-pub fn commutator_scalar() -> @kernel.Thm {
-  thm_store.get("COMMUTATOR_SCALAR")
 }
 
 ///|
 /// COMMUTATOR_SCALAR_OP
 fn step_296() -> Unit raise {
-  let t260 = @tactics.then_tac(@simp.simp_tac(@list.List([commutator(), lincop_mul_rsmul()])), cop_arith_tac)
+  let t260 = @tactics.then_tac(@simp.simp_tac(@list.List([thm_store.get("commutator"), thm_store.get("LINCOP_MUL_RSMUL")])), cop_arith_tac)
   thm_store.set("COMMUTATOR_SCALAR_OP", @tactics.prove(@term_syntax.parse_term("∀ op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ a : Cart[Real, 2], is_linear_cop(op) → com(op, cop_smul(a, op)) == cop_zero"), t260))
-}
-
-///|
-/// `COMMUTATOR_SCALAR_OP`
-pub fn commutator_scalar_op() -> @kernel.Thm {
-  thm_store.get("COMMUTATOR_SCALAR_OP")
 }
 
 ///|
 /// COMMUTATOR_ZERO
 fn step_297() -> Unit raise {
-  let t261 = @tactics.then_tac(@simp.simp_tac(@list.List([cop_zero(), k_def(), @equal.gsym(cfun_smul_lzero()), commutator(), cop_sub_abs(), cop_mul_v1(), lincop_smul()])), cop_arith_tac)
+  let t261 = @tactics.then_tac(@simp.simp_tac(@list.List([thm_store.get("cop_zero"), thm_store.get("K_DEF"), @equal.gsym(thm_store.get("CFUN_SMUL_LZERO")), thm_store.get("commutator"), thm_store.get("COP_SUB_ABS"), thm_store.get("COP_MUL"), thm_store.get("LINCOP_SMUL")])), cop_arith_tac)
   thm_store.set("COMMUTATOR_ZERO", @tactics.prove(@term_syntax.parse_term("∀ op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_linear_cop(op) → com(op, cop_zero) == cop_zero"), t261))
-}
-
-///|
-/// `COMMUTATOR_ZERO`
-pub fn commutator_zero() -> @kernel.Thm {
-  thm_store.get("COMMUTATOR_ZERO")
 }
 
 ///|
 /// LINCOP_COMMUTATOR
 fn step_298() -> Unit raise {
   let t262 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t263 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([commutator()])), t262), linearity_tac)
+  let t263 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("commutator")])), t262), linearity_tac)
   thm_store.set("LINCOP_COMMUTATOR", @tactics.prove(@term_syntax.parse_term("∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_linear_cop(op1) && is_linear_cop(op2) → is_linear_cop(com(op1, op2))"), t263))
-}
-
-///|
-/// `LINCOP_COMMUTATOR`
-pub fn lincop_commutator() -> @kernel.Thm {
-  thm_store.get("LINCOP_COMMUTATOR")
 }
 
 ///|
 /// Functionspaces/cfunspace.ml:1239
 fn step_299() -> Unit raise {
-  add_linearity_thm(lincop_commutator())
+  add_linearity_thm(thm_store.get("LINCOP_COMMUTATOR"))
 }
 
 ///|
@@ -3923,53 +2321,29 @@ fn step_300() -> Unit raise {
 }
 
 ///|
-/// `expectation`
-pub fn expectation() -> @kernel.Thm {
-  thm_store.get("expectation")
-}
-
-///|
 /// deviation
 fn step_301() -> Unit raise {
   thm_store.set("deviation", @pair.new_definition(@term_syntax.parse_term("(deviation : (((A) -> Cart[Real, 2], (A) -> Cart[Real, 2]) -> Cart[Real, 2], (A) -> Cart[Real, 2], ((A) -> Cart[Real, 2], A) -> Cart[Real, 2], (A) -> Cart[Real, 2], A) -> Cart[Real, 2])((inprod : ((A) -> Cart[Real, 2], (A) -> Cart[Real, 2]) -> Cart[Real, 2]), (f : (A) -> Cart[Real, 2]), (op : ((A) -> Cart[Real, 2], A) -> Cart[Real, 2])) == op - ((x : (A) -> Cart[Real, 2]) => cfun_smul(expectation(inprod, f, op), x))")))
 }
 
 ///|
-/// `deviation`
-pub fn deviation() -> @kernel.Thm {
-  thm_store.get("deviation")
-}
-
-///|
 /// DEVIATION_ALT
 fn step_302() -> Unit raise {
-  let t264 = @tactics.then_tac(@simp.rewrite_tac(@list.List([deviation()])), cop_arith_tac)
+  let t264 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("deviation")])), cop_arith_tac)
   thm_store.set("DEVIATION_ALT", @tactics.prove(@term_syntax.parse_term("∀ inprod : ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2], ∀ f : (_) -> Cart[Real, 2], ∀ op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], deviation(inprod, f, op) == op - cop_smul(expectation(inprod, f, op), I)"), t264))
-}
-
-///|
-/// `DEVIATION_ALT`
-pub fn deviation_alt() -> @kernel.Thm {
-  thm_store.get("DEVIATION_ALT")
 }
 
 ///|
 /// LINCOP_DEVIATION
 fn step_303() -> Unit raise {
-  let t265 = @tactics.then_tac(@simp.rewrite_tac(@list.List([deviation(), @equal.gsym(cop_smul_v1())])), linearity_tac)
+  let t265 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("deviation"), @equal.gsym(thm_store.get("COP_SMUL"))])), linearity_tac)
   thm_store.set("LINCOP_DEVIATION", @tactics.prove(@term_syntax.parse_term("∀ inprod : ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2], ∀ state : (_) -> Cart[Real, 2], ∀ op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_linear_cop(op) → is_linear_cop(deviation(inprod, state, op))"), t265))
-}
-
-///|
-/// `LINCOP_DEVIATION`
-pub fn lincop_deviation() -> @kernel.Thm {
-  thm_store.get("LINCOP_DEVIATION")
 }
 
 ///|
 /// Functionspaces/cfunspace.ml:1256
 fn step_304() -> Unit raise {
-  add_linearity_thm(lincop_deviation())
+  add_linearity_thm(thm_store.get("LINCOP_DEVIATION"))
 }
 
 ///|
@@ -3979,39 +2353,21 @@ fn step_305() -> Unit raise {
 }
 
 ///|
-/// `variance`
-pub fn variance() -> @kernel.Thm {
-  thm_store.get("variance")
-}
-
-///|
 /// DEVIATION_COMMUTATOR
 fn step_306() -> Unit raise {
-  let t269 = @simp.asm_simp_tac(@list.List([lincop_mul_distrib_clauses(), cop_mul_lsmul(), cop_i_id(), lincop_mul_rmul(), @meson.meson(@list.List([cop_smul_sym()]), @term_syntax.parse_term("(f : (((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ((_) -> Cart[Real, 2], _) -> Cart[Real, 2]) -> _)(cop_smul((a : Cart[Real, 2]), cop_smul((b : Cart[Real, 2]), (op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2]))), cop_smul(b, cop_smul(a, op))) == f(cop_smul(a, cop_smul(b, op)), cop_smul(a, cop_smul(b, op)))"))]))
+  let t269 = @simp.asm_simp_tac(@list.List([thm_store.get("LINCOP_MUL_DISTRIB_CLAUSES"), thm_store.get("COP_MUL_LSMUL"), thm_store.get("COP_I_ID"), thm_store.get("LINCOP_MUL_RMUL"), @meson.meson(@list.List([thm_store.get("COP_SMUL_SYM")]), @term_syntax.parse_term("(f : (((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ((_) -> Cart[Real, 2], _) -> Cart[Real, 2]) -> _)(cop_smul((a : Cart[Real, 2]), cop_smul((b : Cart[Real, 2]), (op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2]))), cop_smul(b, cop_smul(a, op))) == f(cop_smul(a, cop_smul(b, op)), cop_smul(a, cop_smul(b, op)))"))]))
   let t268 = @tactics.try_tac(linearity_tac)
   let t267 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t266 = @impconv.imp_rewrite_tac(@list.List([lincop_sub_mul_ldistrib()]))
-  let t270 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([deviation_alt(), commutator()])), t266), t267), t268), t269), cop_arith_tac)
+  let t266 = @impconv.imp_rewrite_tac(@list.List([thm_store.get("LINCOP_SUB_MUL_LDISTRIB")]))
+  let t270 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([thm_store.get("DEVIATION_ALT"), thm_store.get("commutator")])), t266), t267), t268), t269), cop_arith_tac)
   thm_store.set("DEVIATION_COMMUTATOR", @tactics.prove(@term_syntax.parse_term("∀ inprod : ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2], ∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ state : (_) -> Cart[Real, 2], is_linear_cop(op1) && is_linear_cop(op2) → com(deviation(inprod, state, op1), deviation(inprod, state, op2)) == com(op1, op2)"), t270))
-}
-
-///|
-/// `DEVIATION_COMMUTATOR`
-pub fn deviation_commutator() -> @kernel.Thm {
-  thm_store.get("DEVIATION_COMMUTATOR")
 }
 
 ///|
 /// EXPEC_ZERO_STATE
 fn step_307() -> Unit raise {
-  let t271 = @meson.meson_tac(@list.List([expectation(), inprod_zero(), lincop_cfun_zero()]))
+  let t271 = @meson.meson_tac(@list.List([thm_store.get("expectation"), thm_store.get("INPROD_ZERO"), thm_store.get("LINCOP_CFUN_ZERO")]))
   thm_store.set("EXPEC_ZERO_STATE", @tactics.prove(@term_syntax.parse_term("∀ s : ((_) -> Cart[Real, 2]) -> Bool, ∀ inprod : ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2], ∀ op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_linear_cop(op) && is_inner_space((s, inprod)) → expectation(inprod, cfun_zero, op) == Cx(real_of_num(0))"), t271))
-}
-
-///|
-/// `EXPEC_ZERO_STATE`
-pub fn expec_zero_state() -> @kernel.Thm {
-  thm_store.get("EXPEC_ZERO_STATE")
 }
 
 ///|
@@ -4021,142 +2377,76 @@ fn step_308() -> Unit raise {
 }
 
 ///|
-/// `is_closed_by`
-pub fn is_closed_by() -> @kernel.Thm {
-  thm_store.get("is_closed_by")
-}
-
-///|
 /// IS_CLOSED_BY_THM
 fn step_309() -> Unit raise {
-  let t272 = @simp.simp_tac(@list.List([is_closed_by()]))
+  let t272 = @simp.simp_tac(@list.List([thm_store.get("is_closed_by")]))
   thm_store.set("IS_CLOSED_BY_THM", @tactics.prove(@term_syntax.parse_term("∀ x : _, ∀ s : (_) -> Bool, ∀ f : (_) -> _, is_closed_by(s, f) && IN(x, s) → IN(f(x), s)"), t272))
-}
-
-///|
-/// `IS_CLOSED_BY_THM`
-pub fn is_closed_by_thm() -> @kernel.Thm {
-  thm_store.get("IS_CLOSED_BY_THM")
 }
 
 ///|
 /// IS_CLOSED_BY_COMPOSE
 fn step_310() -> Unit raise {
   let t273 = @meson.meson_tac(@list.List([]))
-  let t274 = @tactics.then_tac(@simp.rewrite_tac(@list.List([is_closed_by(), @trivia.o_def()])), t273)
+  let t274 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("is_closed_by"), @trivia.thm("o_DEF")])), t273)
   thm_store.set("IS_CLOSED_BY_COMPOSE", @tactics.prove(@term_syntax.parse_term("∀ s : (_) -> Bool, ∀ f : (_) -> _, ∀ g : (_) -> _, is_closed_by(s, f) && is_closed_by(s, g) → is_closed_by(s, o(f, g))"), t274))
-}
-
-///|
-/// `IS_CLOSED_BY_COMPOSE`
-pub fn is_closed_by_compose() -> @kernel.Thm {
-  thm_store.get("IS_CLOSED_BY_COMPOSE")
 }
 
 ///|
 /// IS_CLOSED_BY_I
 fn step_311() -> Unit raise {
-  let t275 = @simp.rewrite_tac(@list.List([is_closed_by(), @trivia.i_thm()]))
+  let t275 = @simp.rewrite_tac(@list.List([thm_store.get("is_closed_by"), @trivia.thm("I_THM")]))
   thm_store.set("IS_CLOSED_BY_I", @tactics.prove(@term_syntax.parse_term("∀ s : (_) -> Bool, is_closed_by(s, I)"), t275))
-}
-
-///|
-/// `IS_CLOSED_BY_I`
-pub fn is_closed_by_i() -> @kernel.Thm {
-  thm_store.get("IS_CLOSED_BY_I")
 }
 
 ///|
 /// IS_CLOSED_BY_COP_ADD
 fn step_312() -> Unit raise {
-  let t276 = @meson.meson_tac(@list.List([cfun_subspace_add()]))
-  let t277 = @tactics.then_tac(@simp.rewrite_tac(@list.List([is_closed_by(), cop_to_cfun()])), t276)
+  let t276 = @meson.meson_tac(@list.List([thm_store.get("CFUN_SUBSPACE_ADD")]))
+  let t277 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("is_closed_by"), thm_store.get("COP_TO_CFUN")])), t276)
   thm_store.set("IS_CLOSED_BY_COP_ADD", @tactics.prove(@term_syntax.parse_term("∀ s : ((_) -> Cart[Real, 2]) -> Bool, ∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_cfun_subspace(s) && is_closed_by(s, op1) && is_closed_by(s, op2) → is_closed_by(s, op1 + op2)"), t277))
-}
-
-///|
-/// `IS_CLOSED_BY_COP_ADD`
-pub fn is_closed_by_cop_add() -> @kernel.Thm {
-  thm_store.get("IS_CLOSED_BY_COP_ADD")
 }
 
 ///|
 /// IS_CLOSED_BY_COP_SUB
 fn step_313() -> Unit raise {
-  let t278 = @meson.meson_tac(@list.List([cfun_subspace_sub()]))
-  let t279 = @tactics.then_tac(@simp.rewrite_tac(@list.List([is_closed_by(), cop_to_cfun()])), t278)
+  let t278 = @meson.meson_tac(@list.List([thm_store.get("CFUN_SUBSPACE_SUB")]))
+  let t279 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("is_closed_by"), thm_store.get("COP_TO_CFUN")])), t278)
   thm_store.set("IS_CLOSED_BY_COP_SUB", @tactics.prove(@term_syntax.parse_term("∀ s : ((_) -> Cart[Real, 2]) -> Bool, ∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_cfun_subspace(s) && is_closed_by(s, op1) && is_closed_by(s, op2) → is_closed_by(s, op1 - op2)"), t279))
-}
-
-///|
-/// `IS_CLOSED_BY_COP_SUB`
-pub fn is_closed_by_cop_sub() -> @kernel.Thm {
-  thm_store.get("IS_CLOSED_BY_COP_SUB")
 }
 
 ///|
 /// IS_CLOSED_BY_COP_MUL
 fn step_314() -> Unit raise {
   let t280 = @meson.meson_tac(@list.List([]))
-  let t281 = @tactics.then_tac(@simp.rewrite_tac(@list.List([is_closed_by(), cop_to_cfun()])), t280)
+  let t281 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("is_closed_by"), thm_store.get("COP_TO_CFUN")])), t280)
   thm_store.set("IS_CLOSED_BY_COP_MUL", @tactics.prove(@term_syntax.parse_term("∀ s : ((_) -> Cart[Real, 2]) -> Bool, ∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_closed_by(s, op1) && is_closed_by(s, op2) → is_closed_by(s, cop_mul(op1, op2))"), t281))
-}
-
-///|
-/// `IS_CLOSED_BY_COP_MUL`
-pub fn is_closed_by_cop_mul() -> @kernel.Thm {
-  thm_store.get("IS_CLOSED_BY_COP_MUL")
 }
 
 ///|
 /// IS_CLOSED_SCALAR
 fn step_315() -> Unit raise {
-  let t282 = @simp.simp_tac(@list.List([is_closed_by(), is_cfun_subspace(), cop_to_cfun()]))
+  let t282 = @simp.simp_tac(@list.List([thm_store.get("is_closed_by"), thm_store.get("is_cfun_subspace"), thm_store.get("COP_TO_CFUN")]))
   thm_store.set("IS_CLOSED_SCALAR", @tactics.prove(@term_syntax.parse_term("∀ s : ((_) -> Cart[Real, 2]) -> Bool, ∀ a : Cart[Real, 2], is_cfun_subspace(s) → is_closed_by(s, cop_smul(a, I))"), t282))
-}
-
-///|
-/// `IS_CLOSED_SCALAR`
-pub fn is_closed_scalar() -> @kernel.Thm {
-  thm_store.get("IS_CLOSED_SCALAR")
 }
 
 ///|
 /// IS_CLOSED_INPROD_SCALAR
 fn step_316() -> Unit raise {
-  thm_store.set("IS_CLOSED_INPROD_SCALAR", inner_space_prove("(∀ a : Cart[Real, 2], is_closed_by(s, cop_smul(a, I)))", @simp.simp_tac(@list.List([is_closed_by(), is_inner_space(), is_closed_scalar()]))))
-}
-
-///|
-/// `IS_CLOSED_INPROD_SCALAR`
-pub fn is_closed_inprod_scalar() -> @kernel.Thm {
-  thm_store.get("IS_CLOSED_INPROD_SCALAR")
+  thm_store.set("IS_CLOSED_INPROD_SCALAR", inner_space_prove("(∀ a : Cart[Real, 2], is_closed_by(s, cop_smul(a, I)))", @simp.simp_tac(@list.List([thm_store.get("is_closed_by"), thm_store.get("is_inner_space"), thm_store.get("IS_CLOSED_SCALAR")]))))
 }
 
 ///|
 /// IS_CLOSED_BY_COP_SMUL
 fn step_317() -> Unit raise {
-  let t283 = @impconv.imp_rewrite_tac(@list.List([is_closed_by(), cop_to_cfun(), cfun_subspace_smul()]))
+  let t283 = @impconv.imp_rewrite_tac(@list.List([thm_store.get("is_closed_by"), thm_store.get("COP_TO_CFUN"), thm_store.get("CFUN_SUBSPACE_SMUL")]))
   thm_store.set("IS_CLOSED_BY_COP_SMUL", @tactics.prove(@term_syntax.parse_term("∀ s : ((_) -> Cart[Real, 2]) -> Bool, ∀ a : Cart[Real, 2], ∀ op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_cfun_subspace(s) && is_closed_by(s, op) → is_closed_by(s, cop_smul(a, op))"), t283))
-}
-
-///|
-/// `IS_CLOSED_BY_COP_SMUL`
-pub fn is_closed_by_cop_smul() -> @kernel.Thm {
-  thm_store.get("IS_CLOSED_BY_COP_SMUL")
 }
 
 ///|
 /// IS_CLOSED_BY_COMMUTATOR
 fn step_318() -> Unit raise {
-  let t284 = @impconv.imp_rewrite_tac(@list.List([commutator(), is_closed_by_cop_mul(), is_closed_by_cop_sub()]))
+  let t284 = @impconv.imp_rewrite_tac(@list.List([thm_store.get("commutator"), thm_store.get("IS_CLOSED_BY_COP_MUL"), thm_store.get("IS_CLOSED_BY_COP_SUB")]))
   thm_store.set("IS_CLOSED_BY_COMMUTATOR", @tactics.prove(@term_syntax.parse_term("∀ s : ((_) -> Cart[Real, 2]) -> Bool, ∀ a : _, ∀ op : _, is_cfun_subspace(s) && is_closed_by(s, (op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2])) && is_closed_by(s, (op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2])) → is_closed_by(s, com(op1, op2))"), t284))
-}
-
-///|
-/// `IS_CLOSED_BY_COMMUTATOR`
-pub fn is_closed_by_commutator() -> @kernel.Thm {
-  thm_store.get("IS_CLOSED_BY_COMMUTATOR")
 }
 
 ///|
@@ -4166,235 +2456,127 @@ fn step_319() -> Unit raise {
 }
 
 ///|
-/// `is_hermitian`
-pub fn is_hermitian() -> @kernel.Thm {
-  thm_store.get("is_hermitian")
-}
-
-///|
 /// HERM_LINCOP
 fn step_320() -> Unit raise {
-  thm_store.set("HERM_LINCOP", full_inner_space_prove("(∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_hermitian(is_, op1, op2) → is_linear_cop(op1) && is_linear_cop(op2))", @simp.simp_tac(@list.List([forall_inner_space_thm(), is_hermitian()]))))
-}
-
-///|
-/// `HERM_LINCOP`
-pub fn herm_lincop() -> @kernel.Thm {
-  thm_store.get("HERM_LINCOP")
+  thm_store.set("HERM_LINCOP", full_inner_space_prove("(∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_hermitian(is_, op1, op2) → is_linear_cop(op1) && is_linear_cop(op2))", @simp.simp_tac(@list.List([thm_store.get("FORALL_INNER_SPACE_THM"), thm_store.get("is_hermitian")]))))
 }
 
 ///|
 /// HERM_LINCOP_L
 fn step_321() -> Unit raise {
-  thm_store.set("HERM_LINCOP_L", full_inner_space_prove("(∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_hermitian(is_, op1, op2) → is_linear_cop(op1))", @simp.simp_tac(@list.List([forall_inner_space_thm(), is_hermitian()]))))
-}
-
-///|
-/// `HERM_LINCOP_L`
-pub fn herm_lincop_l() -> @kernel.Thm {
-  thm_store.get("HERM_LINCOP_L")
+  thm_store.set("HERM_LINCOP_L", full_inner_space_prove("(∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_hermitian(is_, op1, op2) → is_linear_cop(op1))", @simp.simp_tac(@list.List([thm_store.get("FORALL_INNER_SPACE_THM"), thm_store.get("is_hermitian")]))))
 }
 
 ///|
 /// HERM_LINCOP_R
 fn step_322() -> Unit raise {
-  thm_store.set("HERM_LINCOP_R", full_inner_space_prove("(∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_hermitian(is_, op1, op2) → is_linear_cop(op2))", @simp.simp_tac(@list.List([forall_inner_space_thm(), is_hermitian()]))))
-}
-
-///|
-/// `HERM_LINCOP_R`
-pub fn herm_lincop_r() -> @kernel.Thm {
-  thm_store.get("HERM_LINCOP_R")
+  thm_store.set("HERM_LINCOP_R", full_inner_space_prove("(∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_hermitian(is_, op1, op2) → is_linear_cop(op2))", @simp.simp_tac(@list.List([thm_store.get("FORALL_INNER_SPACE_THM"), thm_store.get("is_hermitian")]))))
 }
 
 ///|
 /// HERM_IS_CLOSED_BY_L
 fn step_323() -> Unit raise {
-  thm_store.set("HERM_IS_CLOSED_BY_L", inner_space_prove("(∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_hermitian((s, inprod), op1, op2) → is_closed_by(s, op1))", @simp.simp_tac(@list.List([is_hermitian()]))))
-}
-
-///|
-/// `HERM_IS_CLOSED_BY_L`
-pub fn herm_is_closed_by_l() -> @kernel.Thm {
-  thm_store.get("HERM_IS_CLOSED_BY_L")
+  thm_store.set("HERM_IS_CLOSED_BY_L", inner_space_prove("(∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_hermitian((s, inprod), op1, op2) → is_closed_by(s, op1))", @simp.simp_tac(@list.List([thm_store.get("is_hermitian")]))))
 }
 
 ///|
 /// HERM_IS_CLOSED_BY_R
 fn step_324() -> Unit raise {
-  thm_store.set("HERM_IS_CLOSED_BY_R", inner_space_prove("(∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_hermitian((s, inprod), op1, op2) → is_closed_by(s, op2))", @simp.simp_tac(@list.List([is_hermitian()]))))
-}
-
-///|
-/// `HERM_IS_CLOSED_BY_R`
-pub fn herm_is_closed_by_r() -> @kernel.Thm {
-  thm_store.get("HERM_IS_CLOSED_BY_R")
+  thm_store.set("HERM_IS_CLOSED_BY_R", inner_space_prove("(∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_hermitian((s, inprod), op1, op2) → is_closed_by(s, op2))", @simp.simp_tac(@list.List([thm_store.get("is_hermitian")]))))
 }
 
 ///|
 /// HERM_ITSELF
 fn step_325() -> Unit raise {
-  thm_store.set("HERM_ITSELF", inner_space_prove("(∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], is_hermitian((s, inprod), op1, op2) && IN(x, s) && IN(y, s) → inprod(x, op1(y)) == inprod(op2(x), y))", @simp.simp_tac(@list.List([is_hermitian()]))))
-}
-
-///|
-/// `HERM_ITSELF`
-pub fn herm_itself() -> @kernel.Thm {
-  thm_store.get("HERM_ITSELF")
+  thm_store.set("HERM_ITSELF", inner_space_prove("(∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], is_hermitian((s, inprod), op1, op2) && IN(x, s) && IN(y, s) → inprod(x, op1(y)) == inprod(op2(x), y))", @simp.simp_tac(@list.List([thm_store.get("is_hermitian")]))))
 }
 
 ///|
 /// ADD_HERM
 fn step_326() -> Unit raise {
-  let t287 = @impconv.imp_rewrite_tac(@list.List([cop_to_cfun(), cfun_subspace_add(), inner_space_is_subspace(), inprod_add_ldist(), inprod_add_rdist()]))
+  let t287 = @impconv.imp_rewrite_tac(@list.List([thm_store.get("COP_TO_CFUN"), thm_store.get("CFUN_SUBSPACE_ADD"), thm_store.get("INNER_SPACE_IS_SUBSPACE"), thm_store.get("INPROD_ADD_LDIST"), thm_store.get("INPROD_ADD_RDIST")]))
   let t286 = @tactics.try_tac(linearity_tac)
   let t285 = @tactics.repeat_tac(@tactics.strip_tac)
-  thm_store.set("ADD_HERM", full_inner_space_prove("(∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op3 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op4 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_hermitian(is_, op1, op2) && is_hermitian(is_, op3, op4) → is_hermitian(is_, op1 + op3, op2 + op4))", @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([forall_inner_space_thm(), is_hermitian(), is_closed_by()])), @utils.simp_horn_tac), t285), t286), t287)))
-}
-
-///|
-/// `ADD_HERM`
-pub fn add_herm() -> @kernel.Thm {
-  thm_store.get("ADD_HERM")
+  thm_store.set("ADD_HERM", full_inner_space_prove("(∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op3 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op4 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_hermitian(is_, op1, op2) && is_hermitian(is_, op3, op4) → is_hermitian(is_, op1 + op3, op2 + op4))", @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("FORALL_INNER_SPACE_THM"), thm_store.get("is_hermitian"), thm_store.get("is_closed_by")])), @utils.simp_horn_tac), t285), t286), t287)))
 }
 
 ///|
 /// SUB_HERM
 fn step_327() -> Unit raise {
-  let t290 = @impconv.imp_rewrite_tac(@list.List([cop_to_cfun(), cfun_subspace_sub(), inner_space_is_subspace(), inprod_sub_ldist(), inprod_sub_rdist()]))
+  let t290 = @impconv.imp_rewrite_tac(@list.List([thm_store.get("COP_TO_CFUN"), thm_store.get("CFUN_SUBSPACE_SUB"), thm_store.get("INNER_SPACE_IS_SUBSPACE"), thm_store.get("INPROD_SUB_LDIST"), thm_store.get("INPROD_SUB_RDIST")]))
   let t289 = @tactics.try_tac(linearity_tac)
   let t288 = @tactics.repeat_tac(@tactics.strip_tac)
-  thm_store.set("SUB_HERM", full_inner_space_prove("(∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op3 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op4 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_hermitian(is_, op1, op2) && is_hermitian(is_, op3, op4) → is_hermitian(is_, op1 - op3, op2 - op4))", @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([forall_inner_space_thm(), is_hermitian(), is_closed_by()])), @utils.simp_horn_tac), t288), t289), t290)))
-}
-
-///|
-/// `SUB_HERM`
-pub fn sub_herm() -> @kernel.Thm {
-  thm_store.get("SUB_HERM")
+  thm_store.set("SUB_HERM", full_inner_space_prove("(∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op3 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op4 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_hermitian(is_, op1, op2) && is_hermitian(is_, op3, op4) → is_hermitian(is_, op1 - op3, op2 - op4))", @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("FORALL_INNER_SPACE_THM"), thm_store.get("is_hermitian"), thm_store.get("is_closed_by")])), @utils.simp_horn_tac), t288), t289), t290)))
 }
 
 ///|
 /// MUL_HERM
 fn step_328() -> Unit raise {
   let t294 = @meson.asm_meson_tac(@list.List([]))
-  let t293 = @simp.rewrite_tac(@list.List([cop_to_cfun(), cop_mul(), @trivia.o_def()]))
+  let t293 = @simp.rewrite_tac(@list.List([thm_store.get("COP_TO_CFUN"), thm_store.get("cop_mul"), @trivia.thm("o_DEF")]))
   let t292 = @tactics.try_tac(linearity_tac)
   let t291 = @tactics.repeat_tac(@tactics.strip_tac)
-  thm_store.set("MUL_HERM", full_inner_space_prove("(∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op3 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op4 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_hermitian(is_, op1, op2) && is_hermitian(is_, op3, op4) → is_hermitian(is_, cop_mul(op1, op3), cop_mul(op4, op2)))", @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([forall_inner_space_thm(), is_hermitian(), is_closed_by()])), @utils.simp_horn_tac), t291), t292), t293), t294)))
-}
-
-///|
-/// `MUL_HERM`
-pub fn mul_herm() -> @kernel.Thm {
-  thm_store.get("MUL_HERM")
+  thm_store.set("MUL_HERM", full_inner_space_prove("(∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op3 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op4 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_hermitian(is_, op1, op2) && is_hermitian(is_, op3, op4) → is_hermitian(is_, cop_mul(op1, op3), cop_mul(op4, op2)))", @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("FORALL_INNER_SPACE_THM"), thm_store.get("is_hermitian"), thm_store.get("is_closed_by")])), @utils.simp_horn_tac), t291), t292), t293), t294)))
 }
 
 ///|
 /// SMUL_HERM
 fn step_329() -> Unit raise {
-  let t298 = @meson.asm_meson_tac(@list.List([@complexes.cnj_cnj()]))
-  let t297 = @impconv.imp_rewrite_tac(@list.List([cop_to_cfun(), cfun_subspace_smul(), inner_space_is_subspace(), inprod_lsmul(), inprod_rsmul()]))
+  let t298 = @meson.asm_meson_tac(@list.List([@complexes.thm("CNJ_CNJ")]))
+  let t297 = @impconv.imp_rewrite_tac(@list.List([thm_store.get("COP_TO_CFUN"), thm_store.get("CFUN_SUBSPACE_SMUL"), thm_store.get("INNER_SPACE_IS_SUBSPACE"), thm_store.get("INPROD_LSMUL"), thm_store.get("INPROD_RSMUL")]))
   let t296 = @tactics.try_tac(linearity_tac)
   let t295 = @tactics.repeat_tac(@tactics.strip_tac)
-  thm_store.set("SMUL_HERM", full_inner_space_prove("(∀ a : Cart[Real, 2], ∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op3 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op4 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_hermitian(is_, op1, op2) && is_hermitian(is_, op3, op4) → is_hermitian(is_, cop_smul(a, op1), cop_smul(cnj(a), op2)))", @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([forall_inner_space_thm(), is_hermitian(), is_closed_by()])), @utils.simp_horn_tac), t295), t296), t297), t298)))
-}
-
-///|
-/// `SMUL_HERM`
-pub fn smul_herm() -> @kernel.Thm {
-  thm_store.get("SMUL_HERM")
+  thm_store.set("SMUL_HERM", full_inner_space_prove("(∀ a : Cart[Real, 2], ∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op3 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op4 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_hermitian(is_, op1, op2) && is_hermitian(is_, op3, op4) → is_hermitian(is_, cop_smul(a, op1), cop_smul(cnj(a), op2)))", @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("FORALL_INNER_SPACE_THM"), thm_store.get("is_hermitian"), thm_store.get("is_closed_by")])), @utils.simp_horn_tac), t295), t296), t297), t298)))
 }
 
 ///|
 /// HERMITAIN_INPROD
 fn step_330() -> Unit raise {
-  thm_store.set("HERMITAIN_INPROD", inner_space_prove("(∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op3 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_hermitian((s, inprod), op1, op2) && is_closed_by(s, op3) → (∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], IN(x, s) && IN(y, s) → inprod(x, cop_mul(op1, op3, y)) == inprod(op2(x), op3(y))))", @meson.meson_tac(@list.List([herm_itself(), cop_mul_v1(), is_closed_by()]))))
-}
-
-///|
-/// `HERMITAIN_INPROD`
-pub fn hermitain_inprod() -> @kernel.Thm {
-  thm_store.get("HERMITAIN_INPROD")
+  thm_store.set("HERMITAIN_INPROD", inner_space_prove("(∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op3 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_hermitian((s, inprod), op1, op2) && is_closed_by(s, op3) → (∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], IN(x, s) && IN(y, s) → inprod(x, cop_mul(op1, op3, y)) == inprod(op2(x), op3(y))))", @meson.meson_tac(@list.List([thm_store.get("HERM_ITSELF"), thm_store.get("COP_MUL"), thm_store.get("is_closed_by")]))))
 }
 
 ///|
 /// ZERO_HERM
 fn step_331() -> Unit raise {
-  let t299 = @impconv.imp_rewrite_tac(@list.List([is_closed_by(), zero_lincop(), cop_zero_thm(), cfun_subspace_zero(), inner_space_is_subspace(), inprod_rzero(), inprod_lzero()]))
-  let t300 = @tactics.then_tac(@simp.rewrite_tac(@list.List([forall_inner_space_thm(), is_hermitian()])), t299)
+  let t299 = @impconv.imp_rewrite_tac(@list.List([thm_store.get("is_closed_by"), thm_store.get("ZERO_LINCOP"), thm_store.get("COP_ZERO_THM"), thm_store.get("CFUN_SUBSPACE_ZERO"), thm_store.get("INNER_SPACE_IS_SUBSPACE"), thm_store.get("INPROD_RZERO"), thm_store.get("INPROD_LZERO")]))
+  let t300 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("FORALL_INNER_SPACE_THM"), thm_store.get("is_hermitian")])), t299)
   thm_store.set("ZERO_HERM", @tactics.prove(@term_syntax.parse_term("∀ is_ : (((_) -> Cart[Real, 2]) -> Bool, ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2]), is_hermitian(is_, cop_zero, cop_zero)"), t300))
-}
-
-///|
-/// `ZERO_HERM`
-pub fn zero_herm() -> @kernel.Thm {
-  thm_store.get("ZERO_HERM")
 }
 
 ///|
 /// ARITH_HERM_CLAUSES
 fn step_332() -> Unit raise {
-  thm_store.set("ARITH_HERM_CLAUSES", @utils.conjs(@list.List([add_herm(), sub_herm(), mul_herm(), smul_herm()])))
-}
-
-///|
-/// `ARITH_HERM_CLAUSES`
-pub fn arith_herm_clauses() -> @kernel.Thm {
-  thm_store.get("ARITH_HERM_CLAUSES")
+  thm_store.set("ARITH_HERM_CLAUSES", @utils.conjs(@list.List([thm_store.get("ADD_HERM"), thm_store.get("SUB_HERM"), thm_store.get("MUL_HERM"), thm_store.get("SMUL_HERM")])))
 }
 
 ///|
 /// HERM_SYM
 fn step_333() -> Unit raise {
-  let t301 = @meson.meson_tac(@list.List([@complexes.cx_inj(), inprod_cnj()]))
-  let t302 = @tactics.then_tac(@simp.rewrite_tac(@list.List([forall_inner_space_thm(), is_hermitian(), is_closed_by()])), t301)
+  let t301 = @meson.meson_tac(@list.List([@complexes.thm("CX_INJ"), thm_store.get("INPROD_CNJ")]))
+  let t302 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("FORALL_INNER_SPACE_THM"), thm_store.get("is_hermitian"), thm_store.get("is_closed_by")])), t301)
   thm_store.set("HERM_SYM", @tactics.prove(@term_syntax.parse_term("∀ is_ : (((_) -> Cart[Real, 2]) -> Bool, ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2]), ∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_hermitian(is_, op1, op2) == is_hermitian(is_, op2, op1)"), t302))
-}
-
-///|
-/// `HERM_SYM`
-pub fn herm_sym() -> @kernel.Thm {
-  thm_store.get("HERM_SYM")
 }
 
 ///|
 /// HERM_UNIQUENESS
 fn step_334() -> Unit raise {
   let t303 = @meson.asm_meson_tac(@list.List([]))
-  let t304 = @tactics.then_tac(@impconv.imp_rewrite_tac(@list.List([is_hermitian(), cop_eq(), is_closed_by(), inprod_inj_alt()])), t303)
+  let t304 = @tactics.then_tac(@impconv.imp_rewrite_tac(@list.List([thm_store.get("is_hermitian"), thm_store.get("COP_EQ"), thm_store.get("is_closed_by"), thm_store.get("INPROD_INJ_ALT")])), t303)
   thm_store.set("HERM_UNIQUENESS", @tactics.prove(@term_syntax.parse_term("∀ s : ((_) -> Cart[Real, 2]) -> Bool, ∀ inprod : ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2], ∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op3 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_inner_space((s, inprod)) && is_hermitian((s, inprod), op1, op2) && is_hermitian((s, inprod), op1, op3) → (∀ x : (_) -> Cart[Real, 2], IN(x, s) → equv(op2(x), op3(x), inprod))"), t304))
-}
-
-///|
-/// `HERM_UNIQUENESS`
-pub fn herm_uniqueness() -> @kernel.Thm {
-  thm_store.get("HERM_UNIQUENESS")
 }
 
 ///|
 /// HERM_UNIQUENESS_ALT
 fn step_335() -> Unit raise {
-  let t305 = @meson.meson_tac(@list.List([herm_sym(), herm_uniqueness()]))
+  let t305 = @meson.meson_tac(@list.List([thm_store.get("HERM_SYM"), thm_store.get("HERM_UNIQUENESS")]))
   thm_store.set("HERM_UNIQUENESS_ALT", @tactics.prove(@term_syntax.parse_term("∀ s : ((_) -> Cart[Real, 2]) -> Bool, ∀ inprod : ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2], ∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op3 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_inner_space((s, inprod)) && is_hermitian((s, inprod), op2, op1) && is_hermitian((s, inprod), op3, op1) → (∀ x : (_) -> Cart[Real, 2], IN(x, s) → equv(op2(x), op3(x), inprod))"), t305))
-}
-
-///|
-/// `HERM_UNIQUENESS_ALT`
-pub fn herm_uniqueness_alt() -> @kernel.Thm {
-  thm_store.get("HERM_UNIQUENESS_ALT")
 }
 
 ///|
 /// HERM_PROP_ADVANCED
 fn step_336() -> Unit raise {
-  let t306 = @meson.meson_tac(@list.List([arith_herm_clauses(), @complexes.cnj_cnj(), herm_sym()]))
-  thm_store.set("HERM_PROP_ADVANCED", inner_space_prove("(∀ a : Cart[Real, 2], ∀ b : Cart[Real, 2], ∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op3 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op4 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op5 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_hermitian((s, inprod), op1, op2) && is_hermitian((s, inprod), op3, op4) && is_hermitian((s, inprod), op5, cop_smul(a, op1) + cop_smul(b, op3)) → (∀ x : (_) -> Cart[Real, 2], IN(x, s) → equv(op5(x), op_plus(cop_smul(cnj(a), op2), cop_smul(cnj(b), op4), x), inprod)))", @tactics.then_tac(@impconv.imp_rewrite_tac(@list.List([cop_eq(), @utils.gimp_imp_v1(herm_uniqueness_alt())])), t306)))
-}
-
-///|
-/// `HERM_PROP_ADVANCED`
-pub fn herm_prop_advanced() -> @kernel.Thm {
-  thm_store.get("HERM_PROP_ADVANCED")
+  let t306 = @meson.meson_tac(@list.List([thm_store.get("ARITH_HERM_CLAUSES"), @complexes.thm("CNJ_CNJ"), thm_store.get("HERM_SYM")]))
+  thm_store.set("HERM_PROP_ADVANCED", inner_space_prove("(∀ a : Cart[Real, 2], ∀ b : Cart[Real, 2], ∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op3 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op4 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op5 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_hermitian((s, inprod), op1, op2) && is_hermitian((s, inprod), op3, op4) && is_hermitian((s, inprod), op5, cop_smul(a, op1) + cop_smul(b, op3)) → (∀ x : (_) -> Cart[Real, 2], IN(x, s) → equv(op5(x), op_plus(cop_smul(cnj(a), op2), cop_smul(cnj(b), op4), x), inprod)))", @tactics.then_tac(@impconv.imp_rewrite_tac(@list.List([thm_store.get("COP_EQ"), @utils.gimp_imp_v1(thm_store.get("HERM_UNIQUENESS_ALT"))])), t306)))
 }
 
 ///|
@@ -4404,132 +2586,66 @@ fn step_337() -> Unit raise {
 }
 
 ///|
-/// `is_self_adjoint`
-pub fn is_self_adjoint() -> @kernel.Thm {
-  thm_store.get("is_self_adjoint")
-}
-
-///|
 /// IS_SELF_ADJOINT
 fn step_338() -> Unit raise {
-  thm_store.set("IS_SELF_ADJOINT", @simp.rewrite_rule(@list.List([forall_inner_space_thm(), is_hermitian()]))(is_self_adjoint()))
-}
-
-///|
-/// `IS_SELF_ADJOINT`
-pub fn is_self_adjoint_v1() -> @kernel.Thm {
-  thm_store.get("IS_SELF_ADJOINT")
+  thm_store.set("IS_SELF_ADJOINT", @simp.rewrite_rule(@list.List([thm_store.get("FORALL_INNER_SPACE_THM"), thm_store.get("is_hermitian")]))(thm_store.get("is_self_adjoint")))
 }
 
 ///|
 /// SELF_ADJ_IS_LINCOP
 fn step_339() -> Unit raise {
-  thm_store.set("SELF_ADJ_IS_LINCOP", full_inner_space_prove("(∀ op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_self_adjoint1(is_, op) → is_linear_cop(op))", @impconv.imp_rewrite_tac(@list.List([is_self_adjoint(), herm_lincop_l()]))))
-}
-
-///|
-/// `SELF_ADJ_IS_LINCOP`
-pub fn self_adj_is_lincop() -> @kernel.Thm {
-  thm_store.get("SELF_ADJ_IS_LINCOP")
+  thm_store.set("SELF_ADJ_IS_LINCOP", full_inner_space_prove("(∀ op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_self_adjoint1(is_, op) → is_linear_cop(op))", @impconv.imp_rewrite_tac(@list.List([thm_store.get("is_self_adjoint"), thm_store.get("HERM_LINCOP_L")]))))
 }
 
 ///|
 /// SELF_ADJ_IS_CLOSED_BY
 fn step_340() -> Unit raise {
-  thm_store.set("SELF_ADJ_IS_CLOSED_BY", inner_space_prove("(∀ op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_self_adjoint1((s, inprod), op) → is_closed_by(s, op))", @impconv.imp_rewrite_tac(@list.List([is_self_adjoint(), herm_is_closed_by_l()]))))
-}
-
-///|
-/// `SELF_ADJ_IS_CLOSED_BY`
-pub fn self_adj_is_closed_by() -> @kernel.Thm {
-  thm_store.get("SELF_ADJ_IS_CLOSED_BY")
+  thm_store.set("SELF_ADJ_IS_CLOSED_BY", inner_space_prove("(∀ op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_self_adjoint1((s, inprod), op) → is_closed_by(s, op))", @impconv.imp_rewrite_tac(@list.List([thm_store.get("is_self_adjoint"), thm_store.get("HERM_IS_CLOSED_BY_L")]))))
 }
 
 ///|
 /// SELF_ADJ_INPROD
 fn step_341() -> Unit raise {
   let t307 = @meson.meson_tac(@list.List([]))
-  thm_store.set("SELF_ADJ_INPROD", inner_space_prove("(∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_self_adjoint1((s, inprod), op1) && is_closed_by(s, op2) → (∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], IN(x, s) && IN(y, s) → inprod(x, cop_mul(op1, op2, y)) == inprod(op1(x), op2(y))))", @tactics.then_tac(@simp.rewrite_tac(@list.List([is_self_adjoint_v1(), cop_mul_v1(), is_closed_by()])), t307)))
-}
-
-///|
-/// `SELF_ADJ_INPROD`
-pub fn self_adj_inprod() -> @kernel.Thm {
-  thm_store.get("SELF_ADJ_INPROD")
+  thm_store.set("SELF_ADJ_INPROD", inner_space_prove("(∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_self_adjoint1((s, inprod), op1) && is_closed_by(s, op2) → (∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], IN(x, s) && IN(y, s) → inprod(x, cop_mul(op1, op2, y)) == inprod(op1(x), op2(y))))", @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("IS_SELF_ADJOINT"), thm_store.get("COP_MUL"), thm_store.get("is_closed_by")])), t307)))
 }
 
 ///|
 /// ADD_SELF_ADJ
 fn step_342() -> Unit raise {
-  thm_store.set("ADD_SELF_ADJ", full_inner_space_prove("(∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_self_adjoint1(is_, op1) && is_self_adjoint1(is_, op2) → is_self_adjoint1(is_, op1 + op2))", @impconv.imp_rewrite_tac(@list.List([is_self_adjoint(), add_herm()]))))
-}
-
-///|
-/// `ADD_SELF_ADJ`
-pub fn add_self_adj() -> @kernel.Thm {
-  thm_store.get("ADD_SELF_ADJ")
+  thm_store.set("ADD_SELF_ADJ", full_inner_space_prove("(∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_self_adjoint1(is_, op1) && is_self_adjoint1(is_, op2) → is_self_adjoint1(is_, op1 + op2))", @impconv.imp_rewrite_tac(@list.List([thm_store.get("is_self_adjoint"), thm_store.get("ADD_HERM")]))))
 }
 
 ///|
 /// SUB_SELF_ADJ
 fn step_343() -> Unit raise {
-  thm_store.set("SUB_SELF_ADJ", full_inner_space_prove("(∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_self_adjoint1(is_, op1) && is_self_adjoint1(is_, op2) → is_self_adjoint1(is_, op1 - op2))", @impconv.imp_rewrite_tac(@list.List([is_self_adjoint(), sub_herm()]))))
-}
-
-///|
-/// `SUB_SELF_ADJ`
-pub fn sub_self_adj() -> @kernel.Thm {
-  thm_store.get("SUB_SELF_ADJ")
+  thm_store.set("SUB_SELF_ADJ", full_inner_space_prove("(∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_self_adjoint1(is_, op1) && is_self_adjoint1(is_, op2) → is_self_adjoint1(is_, op1 - op2))", @impconv.imp_rewrite_tac(@list.List([thm_store.get("is_self_adjoint"), thm_store.get("SUB_HERM")]))))
 }
 
 ///|
 /// SMUL_SELF_ADJ
 fn step_344() -> Unit raise {
-  thm_store.set("SMUL_SELF_ADJ", full_inner_space_prove("(∀ a : Cart[Real, 2], ∀ op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], real(a) && is_self_adjoint1(is_, op) → is_self_adjoint1(is_, cop_smul(a, op)))", @meson.meson_tac(@list.List([is_self_adjoint(), smul_herm(), @complexes.real_cnj()]))))
-}
-
-///|
-/// `SMUL_SELF_ADJ`
-pub fn smul_self_adj() -> @kernel.Thm {
-  thm_store.get("SMUL_SELF_ADJ")
+  thm_store.set("SMUL_SELF_ADJ", full_inner_space_prove("(∀ a : Cart[Real, 2], ∀ op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], real(a) && is_self_adjoint1(is_, op) → is_self_adjoint1(is_, cop_smul(a, op)))", @meson.meson_tac(@list.List([thm_store.get("is_self_adjoint"), thm_store.get("SMUL_HERM"), @complexes.thm("REAL_CNJ")]))))
 }
 
 ///|
 /// MUL_SELF_ADJ
 fn step_345() -> Unit raise {
-  thm_store.set("MUL_SELF_ADJ", full_inner_space_prove("(∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_self_adjoint1(is_, op1) && is_self_adjoint1(is_, op2) && cop_mul(op1, op2) == cop_mul(op2, op1) → is_self_adjoint1(is_, cop_mul(op1, op2)))", @meson.meson_tac(@list.List([is_self_adjoint(), mul_herm()]))))
-}
-
-///|
-/// `MUL_SELF_ADJ`
-pub fn mul_self_adj() -> @kernel.Thm {
-  thm_store.get("MUL_SELF_ADJ")
+  thm_store.set("MUL_SELF_ADJ", full_inner_space_prove("(∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_self_adjoint1(is_, op1) && is_self_adjoint1(is_, op2) && cop_mul(op1, op2) == cop_mul(op2, op1) → is_self_adjoint1(is_, cop_mul(op1, op2)))", @meson.meson_tac(@list.List([thm_store.get("is_self_adjoint"), thm_store.get("MUL_HERM")]))))
 }
 
 ///|
 /// I_SELF_ADJ
 fn step_346() -> Unit raise {
-  let t308 = @simp.rewrite_tac(@list.List([forall_inner_space_thm(), is_self_adjoint_v1(), i_lincop(), @trivia.i_thm(), is_closed_by_i()]))
+  let t308 = @simp.rewrite_tac(@list.List([thm_store.get("FORALL_INNER_SPACE_THM"), thm_store.get("IS_SELF_ADJOINT"), thm_store.get("I_LINCOP"), @trivia.thm("I_THM"), thm_store.get("IS_CLOSED_BY_I")]))
   thm_store.set("I_SELF_ADJ", @tactics.prove(@term_syntax.parse_term("∀ is_ : (((_) -> Cart[Real, 2]) -> Bool, ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2]), is_self_adjoint1(is_, I)"), t308))
-}
-
-///|
-/// `I_SELF_ADJ`
-pub fn i_self_adj() -> @kernel.Thm {
-  thm_store.get("I_SELF_ADJ")
 }
 
 ///|
 /// ZERO_SELF_ADJ
 fn step_347() -> Unit raise {
-  let t309 = @simp.rewrite_tac(@list.List([is_self_adjoint(), zero_herm()]))
+  let t309 = @simp.rewrite_tac(@list.List([thm_store.get("is_self_adjoint"), thm_store.get("ZERO_HERM")]))
   thm_store.set("ZERO_SELF_ADJ", @tactics.prove(@term_syntax.parse_term("∀ is_ : (((_) -> Cart[Real, 2]) -> Bool, ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2]), is_self_adjoint1(is_, cop_zero)"), t309))
-}
-
-///|
-/// `ZERO_SELF_ADJ`
-pub fn zero_self_adj() -> @kernel.Thm {
-  thm_store.get("ZERO_SELF_ADJ")
 }
 
 ///|
@@ -4556,7 +2672,7 @@ pub fn add_selfadjoint_thm(x310 : @kernel.Thm) -> Unit raise {
     selfadjoint_thms().val = (selfadjoint_thms().val).prepend(thm_1)
     ()
   }
-  let eta_thm = @simp.simp_rule(@list.List([@class.eta_ax()]))(thm_1)
+  let eta_thm = @simp.simp_rule(@list.List([@class.thm("ETA_AX")]))(thm_1)
   if !@basics.equals_thm(thm_1, eta_thm) {
     {
       selfadjoint_thms().val = (selfadjoint_thms().val).prepend(eta_thm)
@@ -4601,7 +2717,7 @@ pub fn self_adjoint_tac(x312 : (@list.List[(String, @kernel.Thm)], @kernel.Term)
   }, x318))(t319)
   let t321 = real_tac_v1(Some(@list.List([self_adjoint_tac, linearity_tac])))
   let t320 = @tactics.then_tac(@simp.asm_simp_tac(@list.List([])), @tactics.no_tac)
-  let loop_ : ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise = @tactics.orelse_tac(@tactics.orelse_tac(@tactics.orelse_tac(@tactics.orelse_tac(try_selfadjoint_thm, @tactics.then_tac(@simp.simp_tac(@list.List([@class.eta_ax()])), try_selfadjoint_thm)), t320), linearity_tac), t321)
+  let loop_ : ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise = @tactics.orelse_tac(@tactics.orelse_tac(@tactics.orelse_tac(@tactics.orelse_tac(try_selfadjoint_thm, @tactics.then_tac(@simp.simp_tac(@list.List([@class.thm("ETA_AX")])), try_selfadjoint_thm)), t320), linearity_tac), t321)
   @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), fn(x322 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
     let (_, c) as g_1 = x322
     let head = @basics.strip_comb(c).0
@@ -4633,164 +2749,116 @@ pub fn real_tac_v2(x326 : @list.List[((@list.List[(String, @kernel.Thm)], @kerne
 ///|
 /// Functionspaces/cfunspace.ml:1537
 fn step_350() -> Unit raise {
-  add_selfadjoint_thms(@list.List([add_self_adj(), sub_self_adj(), smul_self_adj(), @simp.rewrite_rule(@list.List([cop_smul_v1()]))(smul_self_adj()), mul_self_adj(), i_self_adj(), zero_self_adj()]))
+  add_selfadjoint_thms(@list.List([thm_store.get("ADD_SELF_ADJ"), thm_store.get("SUB_SELF_ADJ"), thm_store.get("SMUL_SELF_ADJ"), @simp.rewrite_rule(@list.List([thm_store.get("COP_SMUL")]))(thm_store.get("SMUL_SELF_ADJ")), thm_store.get("MUL_SELF_ADJ"), thm_store.get("I_SELF_ADJ"), thm_store.get("ZERO_SELF_ADJ")]))
 }
 
 ///|
 /// ANTI_COMMUTATOR_SELF_ADJ
 fn step_351() -> Unit raise {
-  let t331 = @meson.asm_meson_tac(@list.List([@complexes.complex_add_sym(), is_closed_by()]))
-  let t330 = @tactics.asm_tac(@impconv.imp_rewrite_tac)(@list.List([is_closed_by_cop_add(), is_closed_by_cop_mul(), cop_mul_v1(), cop_add_v1(), is_closed_by_cop_mul(), inner_space_is_subspace(), inprod_add_ldist(), inprod_add_rdist()]))
+  let t331 = @meson.asm_meson_tac(@list.List([@complexes.thm("COMPLEX_ADD_SYM"), thm_store.get("is_closed_by")]))
+  let t330 = @tactics.asm_tac(@impconv.imp_rewrite_tac)(@list.List([thm_store.get("IS_CLOSED_BY_COP_ADD"), thm_store.get("IS_CLOSED_BY_COP_MUL"), thm_store.get("COP_MUL"), thm_store.get("COP_ADD"), thm_store.get("IS_CLOSED_BY_COP_MUL"), thm_store.get("INNER_SPACE_IS_SUBSPACE"), thm_store.get("INPROD_ADD_LDIST"), thm_store.get("INPROD_ADD_RDIST")]))
   let t329 = @tactics.try_tac(linearity_tac)
   let t328 = @tactics.repeat_tac(@tactics.strip_tac)
-  thm_store.set("ANTI_COMMUTATOR_SELF_ADJ", full_inner_space_prove("(∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_self_adjoint1(is_, op1) && is_self_adjoint1(is_, op2) → is_self_adjoint1(is_, cop_mul(op1, op2) + cop_mul(op2, op1)))", @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([forall_inner_space_thm(), is_self_adjoint_v1()])), @utils.simp_horn_tac), t328), t329), t330), t331)))
-}
-
-///|
-/// `ANTI_COMMUTATOR_SELF_ADJ`
-pub fn anti_commutator_self_adj() -> @kernel.Thm {
-  thm_store.get("ANTI_COMMUTATOR_SELF_ADJ")
+  thm_store.set("ANTI_COMMUTATOR_SELF_ADJ", full_inner_space_prove("(∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_self_adjoint1(is_, op1) && is_self_adjoint1(is_, op2) → is_self_adjoint1(is_, cop_mul(op1, op2) + cop_mul(op2, op1)))", @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("FORALL_INNER_SPACE_THM"), thm_store.get("IS_SELF_ADJOINT")])), @utils.simp_horn_tac), t328), t329), t330), t331)))
 }
 
 ///|
 /// Functionspaces/cfunspace.ml:1550
 fn step_352() -> Unit raise {
-  add_selfadjoint_thm(anti_commutator_self_adj())
+  add_selfadjoint_thm(thm_store.get("ANTI_COMMUTATOR_SELF_ADJ"))
 }
 
 ///|
 /// NEG_SELF_ADJ
 fn step_353() -> Unit raise {
-  thm_store.set("NEG_SELF_ADJ", full_inner_space_prove("(∀ op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_linear_cop(op) && is_self_adjoint1(is_, op) → is_self_adjoint1(is_, -op))", @tactics.then_tac(@simp.once_rewrite_tac(@list.List([@equal.gsym(cop_sub_lzero())])), self_adjoint_tac)))
-}
-
-///|
-/// `NEG_SELF_ADJ`
-pub fn neg_self_adj() -> @kernel.Thm {
-  thm_store.get("NEG_SELF_ADJ")
+  thm_store.set("NEG_SELF_ADJ", full_inner_space_prove("(∀ op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_linear_cop(op) && is_self_adjoint1(is_, op) → is_self_adjoint1(is_, -op))", @tactics.then_tac(@simp.once_rewrite_tac(@list.List([@equal.gsym(thm_store.get("COP_SUB_LZERO"))])), self_adjoint_tac)))
 }
 
 ///|
 /// Functionspaces/cfunspace.ml:1557
 fn step_354() -> Unit raise {
-  add_selfadjoint_thm(neg_self_adj())
+  add_selfadjoint_thm(thm_store.get("NEG_SELF_ADJ"))
 }
 
 ///|
 /// SCALAR_II_HERM
 fn step_355() -> Unit raise {
-  thm_store.set("SCALAR_II_HERM", inner_space_prove("(∀ op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_linear_cop(op) && (∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], inprod(op(x), y) == -inprod(x, op(y))) && is_closed_by(s, op) → is_self_adjoint1((s, inprod), cop_smul(ii, op)))", @tactics.then_tac(@impconv.imp_rewrite_tac(@list.List([is_self_adjoint_v1(), cop_smul_thm(), is_closed_by_cop_smul(), is_closed_by(), inner_space_is_subspace(), inprod_lsmul(), inprod_rsmul(), @complexes.cnj_ii(), @complexes.complex_neg_mul2()])), linearity_tac)))
-}
-
-///|
-/// `SCALAR_II_HERM`
-pub fn scalar_ii_herm() -> @kernel.Thm {
-  thm_store.get("SCALAR_II_HERM")
+  thm_store.set("SCALAR_II_HERM", inner_space_prove("(∀ op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_linear_cop(op) && (∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], inprod(op(x), y) == -inprod(x, op(y))) && is_closed_by(s, op) → is_self_adjoint1((s, inprod), cop_smul(ii, op)))", @tactics.then_tac(@impconv.imp_rewrite_tac(@list.List([thm_store.get("IS_SELF_ADJOINT"), thm_store.get("COP_SMUL_THM"), thm_store.get("IS_CLOSED_BY_COP_SMUL"), thm_store.get("is_closed_by"), thm_store.get("INNER_SPACE_IS_SUBSPACE"), thm_store.get("INPROD_LSMUL"), thm_store.get("INPROD_RSMUL"), @complexes.thm("CNJ_II"), @complexes.thm("COMPLEX_NEG_MUL2")])), linearity_tac)))
 }
 
 ///|
 /// Functionspaces/cfunspace.ml:1567
 fn step_356() -> Unit raise {
-  add_selfadjoint_thm(scalar_ii_herm())
+  add_selfadjoint_thm(thm_store.get("SCALAR_II_HERM"))
 }
 
 ///|
 /// COMMUTATOR_ANTI_HERM
 fn step_357() -> Unit raise {
-  thm_store.set("COMMUTATOR_ANTI_HERM", inner_space_prove("(∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_self_adjoint1((s, inprod), op1) && is_self_adjoint1((s, inprod), op2) → (∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], IN(x, s) && IN(y, s) → inprod(com(op1, op2, x), y) == -inprod(x, com(op1, op2, y))))", @impconv.imp_rewrite_tac(@list.List([commutator(), is_self_adjoint_v1(), cop_mul_thm(), cop_sub_thm(), is_closed_by(), inprod_sub_ldist(), inprod_sub_rdist(), @complexes.complex_neg_sub()]))))
-}
-
-///|
-/// `COMMUTATOR_ANTI_HERM`
-pub fn commutator_anti_herm() -> @kernel.Thm {
-  thm_store.get("COMMUTATOR_ANTI_HERM")
+  thm_store.set("COMMUTATOR_ANTI_HERM", inner_space_prove("(∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_self_adjoint1((s, inprod), op1) && is_self_adjoint1((s, inprod), op2) → (∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], IN(x, s) && IN(y, s) → inprod(com(op1, op2, x), y) == -inprod(x, com(op1, op2, y))))", @impconv.imp_rewrite_tac(@list.List([thm_store.get("commutator"), thm_store.get("IS_SELF_ADJOINT"), thm_store.get("COP_MUL_THM"), thm_store.get("COP_SUB_THM"), thm_store.get("is_closed_by"), thm_store.get("INPROD_SUB_LDIST"), thm_store.get("INPROD_SUB_RDIST"), @complexes.thm("COMPLEX_NEG_SUB")]))))
 }
 
 ///|
 /// Functionspaces/cfunspace.ml:1576
 fn step_358() -> Unit raise {
-  add_selfadjoint_thm(commutator_anti_herm())
+  add_selfadjoint_thm(thm_store.get("COMMUTATOR_ANTI_HERM"))
 }
 
 ///|
 /// II_COMMUTATOR_HERM
 fn step_359() -> Unit raise {
-  let t334 = @simp.rewrite_rule(@list.List([is_closed_by()]))(is_closed_by_commutator())
-  let t335 = @impconv.imp_rewrite_tac(@list.List([@utils.gimp_imp_v1(commutator_anti_herm()), is_self_adjoint(), is_hermitian(), t334, inner_space_is_subspace(), is_closed_by()]))
+  let t334 = @simp.rewrite_rule(@list.List([thm_store.get("is_closed_by")]))(thm_store.get("IS_CLOSED_BY_COMMUTATOR"))
+  let t335 = @impconv.imp_rewrite_tac(@list.List([@utils.gimp_imp_v1(thm_store.get("COMMUTATOR_ANTI_HERM")), thm_store.get("is_self_adjoint"), thm_store.get("is_hermitian"), t334, thm_store.get("INNER_SPACE_IS_SUBSPACE"), thm_store.get("is_closed_by")]))
   let t333 = @simp.once_rewrite_tac(@list.List([@complexes.complex_field(@term_syntax.parse_term("((x : Cart[Real, 2]) == -(y : Cart[Real, 2])) == (y == -x)"))]))
-  let t332 = @impconv.imp_rewrite_tac(@list.List([cop_smul_thm(), inprod_rsmul(), inprod_lsmul(), is_closed_by_commutator(), is_closed_by_cop_smul(), @complexes.cnj_ii(), @complexes.ii_nz(), inner_space_is_subspace(), @complexes.complex_mul_lneg(), @equal.gsym(@complexes.complex_mul_rneg()), @complexes.complex_eq_mul_lcancel()]))
-  thm_store.set("II_COMMUTATOR_HERM", full_inner_space_prove("(∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_self_adjoint1(is_, op1) && is_self_adjoint1(is_, op2) → is_self_adjoint1(is_, cop_smul(ii, com(op1, op2))))", @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([forall_inner_space_thm(), is_self_adjoint_v1()])), t332), t333), t335), linearity_tac)))
-}
-
-///|
-/// `II_COMMUTATOR_HERM`
-pub fn ii_commutator_herm() -> @kernel.Thm {
-  thm_store.get("II_COMMUTATOR_HERM")
+  let t332 = @impconv.imp_rewrite_tac(@list.List([thm_store.get("COP_SMUL_THM"), thm_store.get("INPROD_RSMUL"), thm_store.get("INPROD_LSMUL"), thm_store.get("IS_CLOSED_BY_COMMUTATOR"), thm_store.get("IS_CLOSED_BY_COP_SMUL"), @complexes.thm("CNJ_II"), @complexes.thm("II_NZ"), thm_store.get("INNER_SPACE_IS_SUBSPACE"), @complexes.thm("COMPLEX_MUL_LNEG"), @equal.gsym(@complexes.thm("COMPLEX_MUL_RNEG")), @complexes.thm("COMPLEX_EQ_MUL_LCANCEL")]))
+  thm_store.set("II_COMMUTATOR_HERM", full_inner_space_prove("(∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_self_adjoint1(is_, op1) && is_self_adjoint1(is_, op2) → is_self_adjoint1(is_, cop_smul(ii, com(op1, op2))))", @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("FORALL_INNER_SPACE_THM"), thm_store.get("IS_SELF_ADJOINT")])), t332), t333), t335), linearity_tac)))
 }
 
 ///|
 /// Functionspaces/cfunspace.ml:1591
 fn step_360() -> Unit raise {
-  add_selfadjoint_thm(ii_commutator_herm())
+  add_selfadjoint_thm(thm_store.get("II_COMMUTATOR_HERM"))
 }
 
 ///|
 /// EXPEC_HERM_REAL
 fn step_361() -> Unit raise {
-  thm_store.set("EXPEC_HERM_REAL", inner_space_prove("(∀ op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ state : (_) -> Cart[Real, 2], is_self_adjoint1((s, inprod), op) && IN(state, s) → real(expectation(inprod, state, op)))", @impconv.imp_rewrite_tac(@list.List([is_self_adjoint_v1(), expectation(), is_closed_by(), @complexes.real_cnj(), inprod_cnj()]))))
-}
-
-///|
-/// `EXPEC_HERM_REAL`
-pub fn expec_herm_real() -> @kernel.Thm {
-  thm_store.get("EXPEC_HERM_REAL")
+  thm_store.set("EXPEC_HERM_REAL", inner_space_prove("(∀ op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ state : (_) -> Cart[Real, 2], is_self_adjoint1((s, inprod), op) && IN(state, s) → real(expectation(inprod, state, op)))", @impconv.imp_rewrite_tac(@list.List([thm_store.get("IS_SELF_ADJOINT"), thm_store.get("expectation"), thm_store.get("is_closed_by"), @complexes.thm("REAL_CNJ"), thm_store.get("INPROD_CNJ")]))))
 }
 
 ///|
 /// Functionspaces/cfunspace.ml:1599
 fn step_362() -> Unit raise {
-  add_real_thms(@list.List([expec_herm_real(), @simp.rewrite_rule(@list.List([expectation()]))(expec_herm_real())]))
+  add_real_thms(@list.List([thm_store.get("EXPEC_HERM_REAL"), @simp.rewrite_rule(@list.List([thm_store.get("expectation")]))(thm_store.get("EXPEC_HERM_REAL"))]))
 }
 
 ///|
 /// DEVIATION_HERM
 fn step_363() -> Unit raise {
   let t336 = @meson.asm_meson_tac(@list.List([]))
-  thm_store.set("DEVIATION_HERM", inner_space_prove("(∀ op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ state : (_) -> Cart[Real, 2], is_self_adjoint1((s, inprod), op) && IN(state, s) → is_self_adjoint1((s, inprod), deviation(inprod, state, op)))", @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([deviation_alt()])), self_adjoint_tac), t336)))
-}
-
-///|
-/// `DEVIATION_HERM`
-pub fn deviation_herm() -> @kernel.Thm {
-  thm_store.get("DEVIATION_HERM")
+  thm_store.set("DEVIATION_HERM", inner_space_prove("(∀ op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ state : (_) -> Cart[Real, 2], is_self_adjoint1((s, inprod), op) && IN(state, s) → is_self_adjoint1((s, inprod), deviation(inprod, state, op)))", @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("DEVIATION_ALT")])), self_adjoint_tac), t336)))
 }
 
 ///|
 /// Functionspaces/cfunspace.ml:1606
 fn step_364() -> Unit raise {
-  add_selfadjoint_thms(@list.List([deviation_herm(), @simp.rewrite_rule(@list.List([deviation()]))(deviation_herm())]))
+  add_selfadjoint_thms(@list.List([thm_store.get("DEVIATION_HERM"), @simp.rewrite_rule(@list.List([thm_store.get("deviation")]))(thm_store.get("DEVIATION_HERM"))]))
 }
 
 ///|
 /// VARIANCE_REAL
 fn step_365() -> Unit raise {
   let arg : (@list.List[((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise]?) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) = real_tac_v2
-  thm_store.set("VARIANCE_REAL", inner_space_prove("(∀ op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ state : (_) -> Cart[Real, 2], IN(state, s) && is_self_adjoint1((s, inprod), op) → real(variance(inprod, state, op)))", @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([variance()])), fn(x337 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
+  thm_store.set("VARIANCE_REAL", inner_space_prove("(∀ op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ state : (_) -> Cart[Real, 2], IN(state, s) && is_self_adjoint1((s, inprod), op) → real(variance(inprod, state, op)))", @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("variance")])), fn(x337 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
     let eta = x337
     arg(None)(eta)
   }), @utils.hint_exists_tac), self_adjoint_tac)))
 }
 
 ///|
-/// `VARIANCE_REAL`
-pub fn variance_real() -> @kernel.Thm {
-  thm_store.get("VARIANCE_REAL")
-}
-
-///|
 /// Functionspaces/cfunspace.ml:1614
 fn step_366() -> Unit raise {
-  add_real_thm(variance_real())
+  add_real_thm(thm_store.get("VARIANCE_REAL"))
 }
 
 ///|
@@ -4800,51 +2868,27 @@ fn step_367() -> Unit raise {
 }
 
 ///|
-/// `is_eigen_pair`
-pub fn is_eigen_pair() -> @kernel.Thm {
-  thm_store.get("is_eigen_pair")
-}
-
-///|
 /// EIGEN_PAIR_SMUL
 fn step_368() -> Unit raise {
-  let t338 = @simp.simp_tac(@list.List([is_eigen_pair(), cfun_entire(), lincop_smul(), cfun_smul_sym()]))
+  let t338 = @simp.simp_tac(@list.List([thm_store.get("is_eigen_pair"), thm_store.get("CFUN_ENTIRE"), thm_store.get("LINCOP_SMUL"), thm_store.get("CFUN_SMUL_SYM")]))
   thm_store.set("EIGEN_PAIR_SMUL", @tactics.prove(@term_syntax.parse_term("∀ op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ v : Cart[Real, 2], ∀ x : (_) -> Cart[Real, 2], is_eigen_pair(op, (x, v)) → (∀ a : Cart[Real, 2], !(a == Cx(real_of_num(0))) → is_eigen_pair(op, (cfun_smul(a, x), v)))"), t338))
-}
-
-///|
-/// `EIGEN_PAIR_SMUL`
-pub fn eigen_pair_smul() -> @kernel.Thm {
-  thm_store.get("EIGEN_PAIR_SMUL")
 }
 
 ///|
 /// EIGEN_PAIR_ADD
 fn step_369() -> Unit raise {
-  let t339 = @simp.simp_tac(@list.List([is_eigen_pair(), lincop_add(), cfun_add_ldistrib()]))
+  let t339 = @simp.simp_tac(@list.List([thm_store.get("is_eigen_pair"), thm_store.get("LINCOP_ADD"), thm_store.get("CFUN_ADD_LDISTRIB")]))
   thm_store.set("EIGEN_PAIR_ADD", @tactics.prove(@term_syntax.parse_term("∀ op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ v : Cart[Real, 2], ∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], is_eigen_pair(op, (x, v)) && is_eigen_pair(op, (y, v)) && !(x + y == cfun_zero) → is_eigen_pair(op, (x + y, v))"), t339))
-}
-
-///|
-/// `EIGEN_PAIR_ADD`
-pub fn eigen_pair_add() -> @kernel.Thm {
-  thm_store.get("EIGEN_PAIR_ADD")
 }
 
 ///|
 /// EIGEN_SPACE_THM
 fn step_370() -> Unit raise {
-  let t342 = @meson.asm_meson_tac(@list.List([eigen_pair_smul(), eigen_pair_add()]))
-  let t341 = @simp.asm_simp_tac(@list.List([cfun_add_rid(), cfun_add_lid()]))
+  let t342 = @meson.asm_meson_tac(@list.List([thm_store.get("EIGEN_PAIR_SMUL"), thm_store.get("EIGEN_PAIR_ADD")]))
+  let t341 = @simp.asm_simp_tac(@list.List([thm_store.get("CFUN_ADD_RID"), thm_store.get("CFUN_ADD_LID")]))
   let t340 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t343 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([is_cfun_subspace(), @sets.in_elim_thm(), @sets.in_union(), @sets.in_sing(), cfun_entire()])), t340), t341), t342)
+  let t343 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([thm_store.get("is_cfun_subspace"), @sets.thm("IN_ELIM_THM"), @sets.thm("IN_UNION"), @sets.thm("IN_SING"), thm_store.get("CFUN_ENTIRE")])), t340), t341), t342)
   thm_store.set("EIGEN_SPACE_THM", @tactics.prove(@term_syntax.parse_term("∀ op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_linear_cop(op) → (∀ a : Cart[Real, 2], is_cfun_subspace(UNION({(x : (_) -> Cart[Real, 2]) | is_eigen_pair(op, (x, a))}, {cfun_zero})))"), t343))
-}
-
-///|
-/// `EIGEN_SPACE_THM`
-pub fn eigen_space_thm() -> @kernel.Thm {
-  thm_store.get("EIGEN_SPACE_THM")
 }
 
 ///|
@@ -4854,21 +2898,9 @@ fn step_371() -> Unit raise {
 }
 
 ///|
-/// `is_eigen_val`
-pub fn is_eigen_val() -> @kernel.Thm {
-  thm_store.get("is_eigen_val")
-}
-
-///|
 /// is_eigen_fun
 fn step_372() -> Unit raise {
   thm_store.set("is_eigen_fun", @pair.new_definition(@term_syntax.parse_term("(is_eigen_fun : (((A) -> Cart[Real, 2], A) -> Cart[Real, 2], (A) -> Cart[Real, 2]) -> Bool)((op : ((A) -> Cart[Real, 2], A) -> Cart[Real, 2]), (x : (A) -> Cart[Real, 2])) == (∃ a : Cart[Real, 2], is_eigen_pair(op, (x, a)))")))
-}
-
-///|
-/// `is_eigen_fun`
-pub fn is_eigen_fun() -> @kernel.Thm {
-  thm_store.get("is_eigen_fun")
 }
 
 ///|
@@ -4878,102 +2910,54 @@ fn step_373() -> Unit raise {
 }
 
 ///|
-/// `is_unbounded_linear_cop`
-pub fn is_unbounded_linear_cop() -> @kernel.Thm {
-  thm_store.get("is_unbounded_linear_cop")
-}
-
-///|
 /// ULINCOP_SUBSPACE
 fn step_374() -> Unit raise {
-  let t344 = @meson.meson_tac(@list.List([is_unbounded_linear_cop()]))
+  let t344 = @meson.meson_tac(@list.List([thm_store.get("is_unbounded_linear_cop")]))
   thm_store.set("ULINCOP_SUBSPACE#v1", @tactics.prove(@term_syntax.parse_term("∀ op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ s : ((_) -> Cart[Real, 2]) -> Bool, is_unbounded_linear_cop(s, op) → is_cfun_subspace(s)"), t344))
-}
-
-///|
-/// `ULINCOP_SUBSPACE`
-pub fn ulincop_subspace_v1() -> @kernel.Thm {
-  thm_store.get("ULINCOP_SUBSPACE#v1")
 }
 
 ///|
 /// ULINCOP_SMUL
 fn step_375() -> Unit raise {
-  let t345 = @meson.meson_tac(@list.List([is_unbounded_linear_cop()]))
+  let t345 = @meson.meson_tac(@list.List([thm_store.get("is_unbounded_linear_cop")]))
   thm_store.set("ULINCOP_SMUL", @tactics.prove(@term_syntax.parse_term("∀ op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ s : ((_) -> Cart[Real, 2]) -> Bool, ∀ a : Cart[Real, 2], ∀ x : (_) -> Cart[Real, 2], is_unbounded_linear_cop(s, op) && IN(x, s) → op(cfun_smul(a, x)) == cfun_smul(a, op(x))"), t345))
-}
-
-///|
-/// `ULINCOP_SMUL`
-pub fn ulincop_smul() -> @kernel.Thm {
-  thm_store.get("ULINCOP_SMUL")
 }
 
 ///|
 /// ULINCOP_ADD
 fn step_376() -> Unit raise {
-  let t346 = @simp.simp_tac(@list.List([is_unbounded_linear_cop()]))
+  let t346 = @simp.simp_tac(@list.List([thm_store.get("is_unbounded_linear_cop")]))
   thm_store.set("ULINCOP_ADD", @tactics.prove(@term_syntax.parse_term("∀ op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ s : ((_) -> Cart[Real, 2]) -> Bool, ∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], is_unbounded_linear_cop(s, op) && IN(x, s) && IN(y, s) → op(x + y) == op(x) + op(y)"), t346))
-}
-
-///|
-/// `ULINCOP_ADD`
-pub fn ulincop_add() -> @kernel.Thm {
-  thm_store.get("ULINCOP_ADD")
 }
 
 ///|
 /// ULINCOP_SUBSPACE
 fn step_377() -> Unit raise {
-  let t347 = @simp.simp_tac(@list.List([is_unbounded_linear_cop()]))
+  let t347 = @simp.simp_tac(@list.List([thm_store.get("is_unbounded_linear_cop")]))
   thm_store.set("ULINCOP_SUBSPACE", @tactics.prove(@term_syntax.parse_term("∀ op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ s : ((_) -> Cart[Real, 2]) -> Bool, is_unbounded_linear_cop(s, op) → is_cfun_subspace(s)"), t347))
-}
-
-///|
-/// `ULINCOP_SUBSPACE`
-pub fn ulincop_subspace() -> @kernel.Thm {
-  thm_store.get("ULINCOP_SUBSPACE")
 }
 
 ///|
 /// ULINCOP_SUB
 fn step_378() -> Unit raise {
-  let t348 = @meson.asm_meson_tac(@list.List([ulincop_smul()]))
-  let t349 = @tactics.then_tac(@impconv.imp_rewrite_tac(@list.List([cfun_subspace_smul(), ulincop_subspace(), ulincop_add(), cfun_sub_neg(), @equal.gsym(cfun_smul_lid_neg())])), t348)
+  let t348 = @meson.asm_meson_tac(@list.List([thm_store.get("ULINCOP_SMUL")]))
+  let t349 = @tactics.then_tac(@impconv.imp_rewrite_tac(@list.List([thm_store.get("CFUN_SUBSPACE_SMUL"), thm_store.get("ULINCOP_SUBSPACE"), thm_store.get("ULINCOP_ADD"), thm_store.get("CFUN_SUB_NEG"), @equal.gsym(thm_store.get("CFUN_SMUL_LID_NEG"))])), t348)
   thm_store.set("ULINCOP_SUB", @tactics.prove(@term_syntax.parse_term("∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], ∀ op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ s : ((_) -> Cart[Real, 2]) -> Bool, is_unbounded_linear_cop(s, op) && IN(x, s) && IN(y, s) → op(x - y) == op(x) - op(y)"), t349))
-}
-
-///|
-/// `ULINCOP_SUB`
-pub fn ulincop_sub() -> @kernel.Thm {
-  thm_store.get("ULINCOP_SUB")
 }
 
 ///|
 /// ULINCOP_ZERO
 fn step_379() -> Unit raise {
-  let t350 = @meson.meson_tac(@list.List([ulincop_smul(), cfun_smul_lzero(), cfun_subspace_zero(), ulincop_subspace()]))
-  let t351 = @tactics.then_tac(@simp.once_rewrite_tac(@list.List([@equal.gsym(@q.spec("cfun_zero", cfun_smul_lzero()))])), t350)
+  let t350 = @meson.meson_tac(@list.List([thm_store.get("ULINCOP_SMUL"), thm_store.get("CFUN_SMUL_LZERO"), thm_store.get("CFUN_SUBSPACE_ZERO"), thm_store.get("ULINCOP_SUBSPACE")]))
+  let t351 = @tactics.then_tac(@simp.once_rewrite_tac(@list.List([@equal.gsym(@q.spec("cfun_zero", thm_store.get("CFUN_SMUL_LZERO")))])), t350)
   thm_store.set("ULINCOP_ZERO", @tactics.prove(@term_syntax.parse_term("∀ op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ s : ((_) -> Cart[Real, 2]) -> Bool, is_unbounded_linear_cop(s, op) → op(cfun_zero) == cfun_zero"), t351))
-}
-
-///|
-/// `ULINCOP_ZERO`
-pub fn ulincop_zero() -> @kernel.Thm {
-  thm_store.get("ULINCOP_ZERO")
 }
 
 ///|
 /// SUBSPACE_INTER
 fn step_380() -> Unit raise {
-  let t352 = @simp.simp_tac(@list.List([is_cfun_subspace(), @sets.inter(), @sets.in_elim_thm()]))
+  let t352 = @simp.simp_tac(@list.List([thm_store.get("is_cfun_subspace"), @sets.thm("INTER"), @sets.thm("IN_ELIM_THM")]))
   thm_store.set("SUBSPACE_INTER", @tactics.prove(@term_syntax.parse_term("∀ s1 : ((_) -> Cart[Real, 2]) -> Bool, ∀ s2 : ((_) -> Cart[Real, 2]) -> Bool, is_cfun_subspace(s1) && is_cfun_subspace(s2) → is_cfun_subspace(INTER(s1, s2))"), t352))
-}
-
-///|
-/// `SUBSPACE_INTER`
-pub fn subspace_inter() -> @kernel.Thm {
-  thm_store.get("SUBSPACE_INTER")
 }
 
 ///|
@@ -4983,88 +2967,52 @@ fn step_381() -> Unit raise {
 }
 
 ///|
-/// `CFUN_ADD_AC`
-pub fn cfun_add_ac() -> @kernel.Thm {
-  thm_store.get("CFUN_ADD_AC")
-}
-
-///|
 /// ADD_ULINCOP
 fn step_382() -> Unit raise {
-  let t353 = @meson.meson_tac(@list.List([cfun_add_ldistrib()]))
-  let t354 = @tactics.then_tac(@simp.simp_tac(@list.List([is_unbounded_linear_cop(), subspace_inter(), @sets.in_inter(), cfun_add_ac(), cop_add_thm()])), t353)
+  let t353 = @meson.meson_tac(@list.List([thm_store.get("CFUN_ADD_LDISTRIB")]))
+  let t354 = @tactics.then_tac(@simp.simp_tac(@list.List([thm_store.get("is_unbounded_linear_cop"), thm_store.get("SUBSPACE_INTER"), @sets.thm("IN_INTER"), thm_store.get("CFUN_ADD_AC"), thm_store.get("COP_ADD_THM")])), t353)
   thm_store.set("ADD_ULINCOP", @tactics.prove(@term_syntax.parse_term("∀ s1 : ((_) -> Cart[Real, 2]) -> Bool, ∀ s2 : ((_) -> Cart[Real, 2]) -> Bool, ∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_unbounded_linear_cop(s1, op1) && is_unbounded_linear_cop(s2, op2) → is_unbounded_linear_cop(INTER(s1, s2), op1 + op2)"), t354))
-}
-
-///|
-/// `ADD_ULINCOP`
-pub fn add_ulincop() -> @kernel.Thm {
-  thm_store.get("ADD_ULINCOP")
 }
 
 ///|
 /// SMUL_ULINCOP
 fn step_383() -> Unit raise {
-  let t355 = @meson.meson_tac(@list.List([@complexes.complex_mul_sym(), cfun_smul_distrib()]))
-  let t356 = @tactics.then_tac(@simp.simp_tac(@list.List([is_unbounded_linear_cop(), cop_to_cfun(), cop_add_thm(), cfun_add_ldistrib()])), t355)
+  let t355 = @meson.meson_tac(@list.List([@complexes.thm("COMPLEX_MUL_SYM"), thm_store.get("CFUN_SMUL_DISTRIB")]))
+  let t356 = @tactics.then_tac(@simp.simp_tac(@list.List([thm_store.get("is_unbounded_linear_cop"), thm_store.get("COP_TO_CFUN"), thm_store.get("COP_ADD_THM"), thm_store.get("CFUN_ADD_LDISTRIB")])), t355)
   thm_store.set("SMUL_ULINCOP", @tactics.prove(@term_syntax.parse_term("∀ s : ((_) -> Cart[Real, 2]) -> Bool, ∀ op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ a : Cart[Real, 2], is_unbounded_linear_cop(s, op) → is_unbounded_linear_cop(s, cop_smul(a, op))"), t356))
-}
-
-///|
-/// `SMUL_ULINCOP`
-pub fn smul_ulincop() -> @kernel.Thm {
-  thm_store.get("SMUL_ULINCOP")
 }
 
 ///|
 /// SUB_ULINCOP
 fn step_384() -> Unit raise {
-  let t358 = @equal.gsym(@complexes.cx_neg())
-  let t359 = @equal.gsym(cop_smul_lid_neg())
-  let t357 = @utils.spec_v(("a", "Cx((x : Real))"), smul_ulincop())
-  let t360 = @impconv.imp_rewrite_tac(@list.List([add_ulincop(), @simp.rewrite_rule(@list.List([@complexes.cnj_cx()]))(t357), cop_sub_v1(), t359, t358]))
+  let t358 = @equal.gsym(@complexes.thm("CX_NEG"))
+  let t359 = @equal.gsym(thm_store.get("COP_SMUL_LID_NEG"))
+  let t357 = @utils.spec_v(("a", "Cx((x : Real))"), thm_store.get("SMUL_ULINCOP"))
+  let t360 = @impconv.imp_rewrite_tac(@list.List([thm_store.get("ADD_ULINCOP"), @simp.rewrite_rule(@list.List([@complexes.thm("CNJ_CX")]))(t357), thm_store.get("COP_SUB"), t359, t358]))
   thm_store.set("SUB_ULINCOP", @tactics.prove(@term_syntax.parse_term("∀ s1 : ((_) -> Cart[Real, 2]) -> Bool, ∀ s2 : ((_) -> Cart[Real, 2]) -> Bool, ∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_unbounded_linear_cop(s1, op1) && is_unbounded_linear_cop(s2, op2) → is_unbounded_linear_cop(INTER(s1, s2), op1 - op2)"), t360))
-}
-
-///|
-/// `SUB_ULINCOP`
-pub fn sub_ulincop() -> @kernel.Thm {
-  thm_store.get("SUB_ULINCOP")
 }
 
 ///|
 /// I_ULINCOP
 fn step_385() -> Unit raise {
-  let t361 = @simp.rewrite_tac(@list.List([is_unbounded_linear_cop(), @trivia.i_thm()]))
+  let t361 = @simp.rewrite_tac(@list.List([thm_store.get("is_unbounded_linear_cop"), @trivia.thm("I_THM")]))
   thm_store.set("I_ULINCOP", @tactics.prove(@term_syntax.parse_term("∀ s1 : ((_) -> Cart[Real, 2]) -> Bool, is_cfun_subspace(s1) → is_unbounded_linear_cop(s1, I)"), t361))
-}
-
-///|
-/// `I_ULINCOP`
-pub fn i_ulincop() -> @kernel.Thm {
-  thm_store.get("I_ULINCOP")
 }
 
 ///|
 /// MUL_LEMMA
 fn step_386() -> Unit raise {
-  let t363 = @impconv.imp_rewrite_tac(@list.List([ulincop_smul(), ulincop_subspace(), cfun_subspace_smul(), cfun_subspace_add(), ulincop_add(), cfun_subspace_zero(), ulincop_zero()]))
-  let t362 = @simp.rewrite_tac(@list.List([is_cfun_subspace(), @sets.in_elim_thm()]))
+  let t363 = @impconv.imp_rewrite_tac(@list.List([thm_store.get("ULINCOP_SMUL"), thm_store.get("ULINCOP_SUBSPACE"), thm_store.get("CFUN_SUBSPACE_SMUL"), thm_store.get("CFUN_SUBSPACE_ADD"), thm_store.get("ULINCOP_ADD"), thm_store.get("CFUN_SUBSPACE_ZERO"), thm_store.get("ULINCOP_ZERO")]))
+  let t362 = @simp.rewrite_tac(@list.List([thm_store.get("is_cfun_subspace"), @sets.thm("IN_ELIM_THM")]))
   let t364 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t362), t363)
   thm_store.set("MUL_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ s1 : ((_) -> Cart[Real, 2]) -> Bool, ∀ s2 : ((_) -> Cart[Real, 2]) -> Bool, ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_cfun_subspace(s1) && is_unbounded_linear_cop(s2, op2) → is_cfun_subspace({(x : (_) -> Cart[Real, 2]) | IN(x, s2) && IN(op2(x), s1)})"), t364))
 }
 
 ///|
-/// `MUL_LEMMA`
-pub fn mul_lemma() -> @kernel.Thm {
-  thm_store.get("MUL_LEMMA")
-}
-
-///|
 /// MUL_ULINCOP
 fn step_387() -> Unit raise {
-  let t376 = @meson.asm_meson_tac(@list.List([@complexes.complex_mul_sym(), cfun_smul_distrib()]))
-  let t375 = @simp.simp_tac(@list.List([is_unbounded_linear_cop(), cop_to_cfun(), cop_add_thm(), cfun_add_ldistrib(), @sets.in_elim_thm()]))
+  let t376 = @meson.asm_meson_tac(@list.List([@complexes.thm("COMPLEX_MUL_SYM"), thm_store.get("CFUN_SMUL_DISTRIB")]))
+  let t375 = @simp.simp_tac(@list.List([thm_store.get("is_unbounded_linear_cop"), thm_store.get("COP_TO_CFUN"), thm_store.get("COP_ADD_THM"), thm_store.get("CFUN_ADD_LDISTRIB"), @sets.thm("IN_ELIM_THM")]))
   let t374 = @tactics.pop_assum(fn(x371 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s372 = @tactics.mp_tac(x371)
     fn(x373 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
@@ -5077,16 +3025,10 @@ fn step_387() -> Unit raise {
       s368(x369)
     }
   })
-  let t366 = @impconv.imp_rewrite_tac(@list.List([mul_lemma(), ulincop_subspace()]))
-  let t365 = @simp.rewrite_tac(@list.List([is_unbounded_linear_cop()]))
+  let t366 = @impconv.imp_rewrite_tac(@list.List([thm_store.get("MUL_LEMMA"), thm_store.get("ULINCOP_SUBSPACE")]))
+  let t365 = @simp.rewrite_tac(@list.List([thm_store.get("is_unbounded_linear_cop")]))
   let t377 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t365), t366), t370), t374), t375), t376)
   thm_store.set("MUL_ULINCOP", @tactics.prove(@term_syntax.parse_term("∀ s1 : ((_) -> Cart[Real, 2]) -> Bool, ∀ s2 : ((_) -> Cart[Real, 2]) -> Bool, ∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], is_unbounded_linear_cop(s1, op1) && is_unbounded_linear_cop(s2, op2) → is_unbounded_linear_cop({(x : (_) -> Cart[Real, 2]) | IN(x, s2) && IN(op2(x), s1)}, cop_mul(op1, op2))"), t377))
-}
-
-///|
-/// `MUL_ULINCOP`
-pub fn mul_ulincop() -> @kernel.Thm {
-  thm_store.get("MUL_ULINCOP")
 }
 
 ///|
@@ -5113,7 +3055,7 @@ pub fn add_ulinearity_thm(x378 : @kernel.Thm) -> Unit raise {
     ulinearity_thms().val = (ulinearity_thms().val).prepend(thm_1)
     ()
   }
-  let eta_thm = @simp.simp_rule(@list.List([@class.eta_ax()]))(thm_1)
+  let eta_thm = @simp.simp_rule(@list.List([@class.thm("ETA_AX")]))(thm_1)
   if !@basics.equals_thm(thm_1, eta_thm) {
     {
       ulinearity_thms().val = (ulinearity_thms().val).prepend(eta_thm)
@@ -5142,7 +3084,7 @@ pub fn add_ulinearity_thms(x : @list.List[@kernel.Thm]) -> Unit raise {
 ///|
 /// Functionspaces/cfunspace.ml:1765
 fn step_390() -> Unit raise {
-  add_ulinearity_thms(@list.List([add_ulincop(), sub_ulincop(), smul_ulincop(), mul_ulincop(), @simp.rewrite_rule(@list.List([cop_smul()]))(smul_ulincop())]))
+  add_ulinearity_thms(@list.List([thm_store.get("ADD_ULINCOP"), thm_store.get("SUB_ULINCOP"), thm_store.get("SMUL_ULINCOP"), thm_store.get("MUL_ULINCOP"), @simp.rewrite_rule(@list.List([thm_store.get("cop_smul")]))(thm_store.get("SMUL_ULINCOP"))]))
 }
 
 ///|
@@ -5163,7 +3105,7 @@ pub fn ulinearity_tac(x380 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) 
     @tactics.orelse_tac(@tactics.match_accept_tac(x_1), t385)
   }, x386))(t387)
   let t388 = @tactics.then_tac(@simp.asm_simp_tac(@list.List([])), @tactics.no_tac)
-  let loop_ : ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise = @tactics.orelse_tac(@tactics.orelse_tac(try_linearity_thm, @tactics.then_tac(@simp.simp_tac(@list.List([@class.eta_ax()])), try_linearity_thm)), t388)
+  let loop_ : ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise = @tactics.orelse_tac(@tactics.orelse_tac(try_linearity_thm, @tactics.then_tac(@simp.simp_tac(@list.List([@class.thm("ETA_AX")])), try_linearity_thm)), t388)
   let t389 = @tactics.changed_tac(@tactics.repeat_tac(@tactics.then_tac(loop_, @tactics.repeat_tac(@tactics.conj_tac))))
   @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t389)(g)
 }
@@ -5171,14 +3113,8 @@ pub fn ulinearity_tac(x380 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) 
 ///|
 /// COMMUTAOR_ULINCOP
 fn step_391() -> Unit raise {
-  let t390 = @tactics.then_tac(@simp.rewrite_tac(@list.List([commutator()])), ulinearity_tac)
+  let t390 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("commutator")])), ulinearity_tac)
   thm_store.set("COMMUTAOR_ULINCOP", @tactics.prove(@term_syntax.parse_term("∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ s1 : ((_) -> Cart[Real, 2]) -> Bool, ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ s2 : ((_) -> Cart[Real, 2]) -> Bool, is_unbounded_linear_cop(s1, op1) && is_unbounded_linear_cop(s2, op2) → is_unbounded_linear_cop(INTER({(x : (_) -> Cart[Real, 2]) | IN(x, s2) && IN(op2(x), s1)}, {(x : (_) -> Cart[Real, 2]) | IN(x, s1) && IN(op1(x), s2)}), com(op1, op2))"), t390))
-}
-
-///|
-/// `COMMUTAOR_ULINCOP`
-pub fn commutaor_ulincop() -> @kernel.Thm {
-  thm_store.get("COMMUTAOR_ULINCOP")
 }
 
 ///|
@@ -5188,117 +3124,69 @@ fn step_392() -> Unit raise {
 }
 
 ///|
-/// `is_hermitian_unbounded`
-pub fn is_hermitian_unbounded() -> @kernel.Thm {
-  thm_store.get("is_hermitian_unbounded")
-}
-
-///|
 /// ADD_HERM_UNBOUNDED
 fn step_393() -> Unit raise {
-  let t394 = @meson.asm_meson_tac(@list.List([inner_space_add(), @sets.subset()]))
-  let t395 = @tactics.then_tac(@impconv.imp_rewrite_tac(@list.List([cop_add_thm(), inprod_add_rdist(), inprod_add_ldist()])), t394)
-  let t393 = @meson.asm_meson_tac(@list.List([inner_space_add(), @sets.subset()]))
-  let t396 = @tactics.then_tac(@simp.rewrite_tac(@list.List([cop_add_thm()])), t393)
-  let t392 = @meson.asm_meson_tac(@list.List([inner_space_add(), @sets.subset()]))
-  let t397 = @tactics.then_tac(@simp.rewrite_tac(@list.List([cop_add_thm()])), t392)
-  let t398 = @simp.asm_simp_tac(@list.List([add_ulincop()]))
-  let t399 = @simp.asm_simp_tac(@list.List([add_ulincop()]))
+  let t394 = @meson.asm_meson_tac(@list.List([thm_store.get("INNER_SPACE_ADD"), @sets.thm("SUBSET")]))
+  let t395 = @tactics.then_tac(@impconv.imp_rewrite_tac(@list.List([thm_store.get("COP_ADD_THM"), thm_store.get("INPROD_ADD_RDIST"), thm_store.get("INPROD_ADD_LDIST")])), t394)
+  let t393 = @meson.asm_meson_tac(@list.List([thm_store.get("INNER_SPACE_ADD"), @sets.thm("SUBSET")]))
+  let t396 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("COP_ADD_THM")])), t393)
+  let t392 = @meson.asm_meson_tac(@list.List([thm_store.get("INNER_SPACE_ADD"), @sets.thm("SUBSET")]))
+  let t397 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("COP_ADD_THM")])), t392)
+  let t398 = @simp.asm_simp_tac(@list.List([thm_store.get("ADD_ULINCOP")]))
+  let t399 = @simp.asm_simp_tac(@list.List([thm_store.get("ADD_ULINCOP")]))
   let t400 = @tactics.assum_list(@sets.set_tac)
   let t401 = @list.List([@tactics.assum_list(@sets.set_tac), t400, t399, t398, t397, t396, t395])
   let t391 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t402 = @tactics.thenl(@tactics.then_tac(@simp.rewrite_tac(@list.List([is_hermitian_unbounded(), @sets.in_inter()])), t391), t401)
+  let t402 = @tactics.thenl(@tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("is_hermitian_unbounded"), @sets.thm("IN_INTER")])), t391), t401)
   thm_store.set("ADD_HERM_UNBOUNDED", @tactics.prove(@term_syntax.parse_term("∀ op1 : ((A) -> Cart[Real, 2], A) -> Cart[Real, 2], ∀ op2 : ((A) -> Cart[Real, 2], A) -> Cart[Real, 2], ∀ op3 : ((A) -> Cart[Real, 2], A) -> Cart[Real, 2], ∀ op4 : ((A) -> Cart[Real, 2], A) -> Cart[Real, 2], ∀ s1 : ((A) -> Cart[Real, 2]) -> Bool, ∀ s2 : ((A) -> Cart[Real, 2]) -> Bool, ∀ s3 : ((A) -> Cart[Real, 2]) -> Bool, ∀ s4 : ((A) -> Cart[Real, 2]) -> Bool, ∀ s : ((A) -> Cart[Real, 2]) -> Bool, ∀ inprod : ((A) -> Cart[Real, 2], (A) -> Cart[Real, 2]) -> Cart[Real, 2], is_hermitian_unbounded((s, inprod), s1, s2, op1, op2) && is_hermitian_unbounded((s, inprod), s3, s4, op3, op4) → is_hermitian_unbounded((s, inprod), INTER(s1, s3), INTER(s2, s4), op1 + op3, op2 + op4)"), t402))
-}
-
-///|
-/// `ADD_HERM_UNBOUNDED`
-pub fn add_herm_unbounded() -> @kernel.Thm {
-  thm_store.get("ADD_HERM_UNBOUNDED")
 }
 
 ///|
 /// SMUL_HERM_UNBOUNDED
 fn step_394() -> Unit raise {
-  let t405 = @meson.asm_meson_tac(@list.List([inner_space_smul(), @sets.subset(), cop_to_cfun()]))
-  let t404 = @impconv.imp_rewrite_tac(@list.List([inprod_lsmul(), inprod_rsmul(), @complexes.cnj_cnj(), inner_space_smul(), @sets.subset(), cop_to_cfun()]))
+  let t405 = @meson.asm_meson_tac(@list.List([thm_store.get("INNER_SPACE_SMUL"), @sets.thm("SUBSET"), thm_store.get("COP_TO_CFUN")]))
+  let t404 = @impconv.imp_rewrite_tac(@list.List([thm_store.get("INPROD_LSMUL"), thm_store.get("INPROD_RSMUL"), @complexes.thm("CNJ_CNJ"), thm_store.get("INNER_SPACE_SMUL"), @sets.thm("SUBSET"), thm_store.get("COP_TO_CFUN")]))
   let t403 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t406 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([is_hermitian_unbounded(), smul_ulincop()])), t403), t404), t405)
+  let t406 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([thm_store.get("is_hermitian_unbounded"), thm_store.get("SMUL_ULINCOP")])), t403), t404), t405)
   thm_store.set("SMUL_HERM_UNBOUNDED", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ op1 : ((A) -> Cart[Real, 2], A) -> Cart[Real, 2], ∀ op2 : ((A) -> Cart[Real, 2], A) -> Cart[Real, 2], ∀ op3 : _, ∀ op4 : _, ∀ s1 : ((A) -> Cart[Real, 2]) -> Bool, ∀ s2 : ((A) -> Cart[Real, 2]) -> Bool, ∀ s3 : _, ∀ s4 : _, ∀ s : ((A) -> Cart[Real, 2]) -> Bool, ∀ inprod : ((A) -> Cart[Real, 2], (A) -> Cart[Real, 2]) -> Cart[Real, 2], is_hermitian_unbounded((s, inprod), s1, s2, op1, op2) → is_hermitian_unbounded((s, inprod), s1, s2, cop_smul(a, op1), cop_smul(cnj(a), op2))"), t406))
-}
-
-///|
-/// `SMUL_HERM_UNBOUNDED`
-pub fn smul_herm_unbounded() -> @kernel.Thm {
-  thm_store.get("SMUL_HERM_UNBOUNDED")
 }
 
 ///|
 /// SUB_HERM_UNBOUNDED
 fn step_395() -> Unit raise {
-  let t408 = @equal.gsym(@complexes.cx_neg())
-  let t409 = @equal.gsym(cop_smul_lid_neg())
-  let t407 = @utils.spec_v(("a", "Cx((x : Real))"), smul_herm_unbounded())
-  let t410 = @impconv.imp_rewrite_tac(@list.List([add_herm_unbounded(), @simp.rewrite_rule(@list.List([@complexes.cnj_cx()]))(t407), cop_sub_v1(), t409, t408]))
+  let t408 = @equal.gsym(@complexes.thm("CX_NEG"))
+  let t409 = @equal.gsym(thm_store.get("COP_SMUL_LID_NEG"))
+  let t407 = @utils.spec_v(("a", "Cx((x : Real))"), thm_store.get("SMUL_HERM_UNBOUNDED"))
+  let t410 = @impconv.imp_rewrite_tac(@list.List([thm_store.get("ADD_HERM_UNBOUNDED"), @simp.rewrite_rule(@list.List([@complexes.thm("CNJ_CX")]))(t407), thm_store.get("COP_SUB"), t409, t408]))
   thm_store.set("SUB_HERM_UNBOUNDED", @tactics.prove(@term_syntax.parse_term("∀ op1 : ((A) -> Cart[Real, 2], A) -> Cart[Real, 2], ∀ op2 : ((A) -> Cart[Real, 2], A) -> Cart[Real, 2], ∀ op3 : ((A) -> Cart[Real, 2], A) -> Cart[Real, 2], ∀ op4 : ((A) -> Cart[Real, 2], A) -> Cart[Real, 2], ∀ s1 : ((A) -> Cart[Real, 2]) -> Bool, ∀ s2 : ((A) -> Cart[Real, 2]) -> Bool, ∀ s3 : ((A) -> Cart[Real, 2]) -> Bool, ∀ s4 : ((A) -> Cart[Real, 2]) -> Bool, ∀ s : ((A) -> Cart[Real, 2]) -> Bool, ∀ inprod : ((A) -> Cart[Real, 2], (A) -> Cart[Real, 2]) -> Cart[Real, 2], is_hermitian_unbounded((s, inprod), s1, s2, op1, op2) && is_hermitian_unbounded((s, inprod), s3, s4, op3, op4) → is_hermitian_unbounded((s, inprod), INTER(s1, s3), INTER(s2, s4), op1 - op3, op2 - op4)"), t410))
-}
-
-///|
-/// `SUB_HERM_UNBOUNDED`
-pub fn sub_herm_unbounded() -> @kernel.Thm {
-  thm_store.get("SUB_HERM_UNBOUNDED")
 }
 
 ///|
 /// MUL_HERM_UNBOUNDED
 fn step_396() -> Unit raise {
-  let t411 = @simp.simp_tac(@list.List([@sets.in_elim_thm(), cop_mul_v1(), @sets.subset()]))
-  let t412 = @tactics.then_tac(@simp.simp_tac(@list.List([is_hermitian_unbounded(), mul_ulincop()])), t411)
+  let t411 = @simp.simp_tac(@list.List([@sets.thm("IN_ELIM_THM"), thm_store.get("COP_MUL"), @sets.thm("SUBSET")]))
+  let t412 = @tactics.then_tac(@simp.simp_tac(@list.List([thm_store.get("is_hermitian_unbounded"), thm_store.get("MUL_ULINCOP")])), t411)
   thm_store.set("MUL_HERM_UNBOUNDED", @tactics.prove(@term_syntax.parse_term("∀ op1 : ((A) -> Cart[Real, 2], A) -> Cart[Real, 2], ∀ op2 : ((A) -> Cart[Real, 2], A) -> Cart[Real, 2], ∀ op3 : ((A) -> Cart[Real, 2], A) -> Cart[Real, 2], ∀ op4 : ((A) -> Cart[Real, 2], A) -> Cart[Real, 2], ∀ s1 : ((A) -> Cart[Real, 2]) -> Bool, ∀ s2 : ((A) -> Cart[Real, 2]) -> Bool, ∀ s3 : ((A) -> Cart[Real, 2]) -> Bool, ∀ s4 : ((A) -> Cart[Real, 2]) -> Bool, ∀ s : ((A) -> Cart[Real, 2]) -> Bool, ∀ inprod : ((A) -> Cart[Real, 2], (A) -> Cart[Real, 2]) -> Cart[Real, 2], is_hermitian_unbounded((s, inprod), s1, s2, op1, op2) && is_hermitian_unbounded((s, inprod), s3, s4, op3, op4) → is_hermitian_unbounded((s, inprod), {(x : (A) -> Cart[Real, 2]) | IN(x, s3) && IN(op3(x), s1)}, {(x : (A) -> Cart[Real, 2]) | IN(x, s2) && IN(op2(x), s4)}, cop_mul(op1, op3), cop_mul(op4, op2))"), t412))
-}
-
-///|
-/// `MUL_HERM_UNBOUNDED`
-pub fn mul_herm_unbounded() -> @kernel.Thm {
-  thm_store.get("MUL_HERM_UNBOUNDED")
 }
 
 ///|
 /// HERM_ITSELF_UNBOUNDED
 fn step_397() -> Unit raise {
-  thm_store.set("HERM_ITSELF_UNBOUNDED", inner_space_prove("(∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ s1 : ((_) -> Cart[Real, 2]) -> Bool, ∀ s2 : ((_) -> Cart[Real, 2]) -> Bool, ∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], is_hermitian_unbounded((s, inprod), s1, s2, op1, op2) && IN(x, s2) && IN(y, s1) → inprod(x, op1(y)) == inprod(op2(x), y))", @simp.simp_tac(@list.List([is_hermitian_unbounded()]))))
-}
-
-///|
-/// `HERM_ITSELF_UNBOUNDED`
-pub fn herm_itself_unbounded() -> @kernel.Thm {
-  thm_store.get("HERM_ITSELF_UNBOUNDED")
+  thm_store.set("HERM_ITSELF_UNBOUNDED", inner_space_prove("(∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ s1 : ((_) -> Cart[Real, 2]) -> Bool, ∀ s2 : ((_) -> Cart[Real, 2]) -> Bool, ∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], is_hermitian_unbounded((s, inprod), s1, s2, op1, op2) && IN(x, s2) && IN(y, s1) → inprod(x, op1(y)) == inprod(op2(x), y))", @simp.simp_tac(@list.List([thm_store.get("is_hermitian_unbounded")]))))
 }
 
 ///|
 /// HERMITAIN_INPROD_UNBOUNDED
 fn step_398() -> Unit raise {
-  thm_store.set("HERMITAIN_INPROD_UNBOUNDED", inner_space_prove("(∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op3 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ s1 : ((_) -> Cart[Real, 2]) -> Bool, ∀ s2 : ((_) -> Cart[Real, 2]) -> Bool, is_hermitian_unbounded((s, inprod), s1, s2, op1, op2) → (∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], IN(x, s2) && IN(op3(y), s1) → inprod(x, cop_mul(op1, op3, y)) == inprod(op2(x), op3(y))))", @meson.meson_tac(@list.List([herm_itself_unbounded(), cop_mul_v1()]))))
-}
-
-///|
-/// `HERMITAIN_INPROD_UNBOUNDED`
-pub fn hermitain_inprod_unbounded() -> @kernel.Thm {
-  thm_store.get("HERMITAIN_INPROD_UNBOUNDED")
+  thm_store.set("HERMITAIN_INPROD_UNBOUNDED", inner_space_prove("(∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op3 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ s1 : ((_) -> Cart[Real, 2]) -> Bool, ∀ s2 : ((_) -> Cart[Real, 2]) -> Bool, is_hermitian_unbounded((s, inprod), s1, s2, op1, op2) → (∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], IN(x, s2) && IN(op3(y), s1) → inprod(x, cop_mul(op1, op3, y)) == inprod(op2(x), op3(y))))", @meson.meson_tac(@list.List([thm_store.get("HERM_ITSELF_UNBOUNDED"), thm_store.get("COP_MUL")]))))
 }
 
 ///|
 /// HERM_SYM_UNBOUNDED
 fn step_399() -> Unit raise {
-  let t413 = @meson.meson_tac(@list.List([@sets.subset(), inprod_cnj()]))
-  let t414 = @tactics.then_tac(@simp.rewrite_tac(@list.List([forall_inner_space_thm(), is_hermitian_unbounded()])), t413)
+  let t413 = @meson.meson_tac(@list.List([@sets.thm("SUBSET"), thm_store.get("INPROD_CNJ")]))
+  let t414 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("FORALL_INNER_SPACE_THM"), thm_store.get("is_hermitian_unbounded")])), t413)
   thm_store.set("HERM_SYM_UNBOUNDED", @tactics.prove(@term_syntax.parse_term("∀ is_ : (((_) -> Cart[Real, 2]) -> Bool, ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2]), ∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ s1 : ((_) -> Cart[Real, 2]) -> Bool, ∀ s2 : ((_) -> Cart[Real, 2]) -> Bool, is_hermitian_unbounded(is_, s1, s2, op1, op2) == is_hermitian_unbounded(is_, s2, s1, op2, op1)"), t414))
-}
-
-///|
-/// `HERM_SYM_UNBOUNDED`
-pub fn herm_sym_unbounded() -> @kernel.Thm {
-  thm_store.get("HERM_SYM_UNBOUNDED")
 }
 
 ///|
@@ -5308,151 +3196,79 @@ fn step_400() -> Unit raise {
 }
 
 ///|
-/// `is_symmetric`
-pub fn is_symmetric() -> @kernel.Thm {
-  thm_store.get("is_symmetric")
-}
-
-///|
 /// IS_SYMMETRIC
 fn step_401() -> Unit raise {
-  thm_store.set("IS_SYMMETRIC", @simp.rewrite_rule(@list.List([forall_inner_space_thm(), is_hermitian_unbounded()]))(is_symmetric()))
-}
-
-///|
-/// `IS_SYMMETRIC`
-pub fn is_symmetric_v1() -> @kernel.Thm {
-  thm_store.get("IS_SYMMETRIC")
+  thm_store.set("IS_SYMMETRIC", @simp.rewrite_rule(@list.List([thm_store.get("FORALL_INNER_SPACE_THM"), thm_store.get("is_hermitian_unbounded")]))(thm_store.get("is_symmetric")))
 }
 
 ///|
 /// SYMMETRIC_IS_LINCOP
 fn step_402() -> Unit raise {
-  let t415 = @meson.meson_tac(@list.List([is_symmetric(), is_hermitian_unbounded()]))
+  let t415 = @meson.meson_tac(@list.List([thm_store.get("is_symmetric"), thm_store.get("is_hermitian_unbounded")]))
   thm_store.set("SYMMETRIC_IS_LINCOP", @tactics.prove(@term_syntax.parse_term("∀ op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ s1 : ((_) -> Cart[Real, 2]) -> Bool, ∀ s : ((_) -> Cart[Real, 2]) -> Bool, ∀ inprod : ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2], is_inner_space((s, inprod)) && is_symmetric((s, inprod), s1, op) → is_unbounded_linear_cop(s1, op)"), t415))
-}
-
-///|
-/// `SYMMETRIC_IS_LINCOP`
-pub fn symmetric_is_lincop() -> @kernel.Thm {
-  thm_store.get("SYMMETRIC_IS_LINCOP")
 }
 
 ///|
 /// SYMMETRIC_SUBSET
 fn step_403() -> Unit raise {
-  let t416 = @meson.meson_tac(@list.List([is_symmetric(), is_hermitian_unbounded()]))
+  let t416 = @meson.meson_tac(@list.List([thm_store.get("is_symmetric"), thm_store.get("is_hermitian_unbounded")]))
   thm_store.set("SYMMETRIC_SUBSET", @tactics.prove(@term_syntax.parse_term("∀ op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ s1 : ((_) -> Cart[Real, 2]) -> Bool, ∀ s : ((_) -> Cart[Real, 2]) -> Bool, ∀ inprod : ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2], is_inner_space((s, inprod)) && is_symmetric((s, inprod), s1, op) → SUBSET(s1, s)"), t416))
-}
-
-///|
-/// `SYMMETRIC_SUBSET`
-pub fn symmetric_subset() -> @kernel.Thm {
-  thm_store.get("SYMMETRIC_SUBSET")
 }
 
 ///|
 /// SYMMETRIC_CLOSURE
 fn step_404() -> Unit raise {
-  let t417 = @meson.meson_tac(@list.List([is_symmetric(), is_hermitian_unbounded()]))
+  let t417 = @meson.meson_tac(@list.List([thm_store.get("is_symmetric"), thm_store.get("is_hermitian_unbounded")]))
   thm_store.set("SYMMETRIC_CLOSURE", @tactics.prove(@term_syntax.parse_term("∀ op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ s1 : ((_) -> Cart[Real, 2]) -> Bool, ∀ s : ((_) -> Cart[Real, 2]) -> Bool, ∀ inprod : ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2], is_inner_space((s, inprod)) && is_symmetric((s, inprod), s1, op) → (∀ x : (_) -> Cart[Real, 2], IN(x, s1) → IN(op(x), s))"), t417))
-}
-
-///|
-/// `SYMMETRIC_CLOSURE`
-pub fn symmetric_closure() -> @kernel.Thm {
-  thm_store.get("SYMMETRIC_CLOSURE")
 }
 
 ///|
 /// SYMMETRIC_ITSELF
 fn step_405() -> Unit raise {
-  let t418 = @meson.meson_tac(@list.List([is_symmetric(), is_hermitian_unbounded()]))
+  let t418 = @meson.meson_tac(@list.List([thm_store.get("is_symmetric"), thm_store.get("is_hermitian_unbounded")]))
   thm_store.set("SYMMETRIC_ITSELF", @tactics.prove(@term_syntax.parse_term("∀ op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ s1 : ((_) -> Cart[Real, 2]) -> Bool, ∀ s : ((_) -> Cart[Real, 2]) -> Bool, ∀ inprod : ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2], is_inner_space((s, inprod)) && is_symmetric((s, inprod), s1, op) → (∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], IN(x, s1) && IN(y, s1) → inprod(x, op(y)) == inprod(op(x), y))"), t418))
-}
-
-///|
-/// `SYMMETRIC_ITSELF`
-pub fn symmetric_itself() -> @kernel.Thm {
-  thm_store.get("SYMMETRIC_ITSELF")
 }
 
 ///|
 /// IS_SYMMETRIC_INPROD
 fn step_406() -> Unit raise {
-  let t419 = @meson.meson_tac(@list.List([is_symmetric(), hermitain_inprod_unbounded()]))
+  let t419 = @meson.meson_tac(@list.List([thm_store.get("is_symmetric"), thm_store.get("HERMITAIN_INPROD_UNBOUNDED")]))
   thm_store.set("IS_SYMMETRIC_INPROD", @tactics.prove(@term_syntax.parse_term("∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ s1 : ((_) -> Cart[Real, 2]) -> Bool, ∀ s : ((_) -> Cart[Real, 2]) -> Bool, ∀ inprod : ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2], is_inner_space((s, inprod)) && is_symmetric((s, inprod), s1, op1) → (∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], IN(x, s1) && IN(op2(y), s1) → inprod(x, cop_mul(op1, op2, y)) == inprod(op1(x), op2(y)))"), t419))
-}
-
-///|
-/// `IS_SYMMETRIC_INPROD`
-pub fn is_symmetric_inprod() -> @kernel.Thm {
-  thm_store.get("IS_SYMMETRIC_INPROD")
 }
 
 ///|
 /// ADD_SYMMETRIC
 fn step_407() -> Unit raise {
-  let t420 = @meson.meson_tac(@list.List([is_symmetric(), add_herm_unbounded()]))
+  let t420 = @meson.meson_tac(@list.List([thm_store.get("is_symmetric"), thm_store.get("ADD_HERM_UNBOUNDED")]))
   thm_store.set("ADD_SYMMETRIC", @tactics.prove(@term_syntax.parse_term("∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ s1 : ((_) -> Cart[Real, 2]) -> Bool, ∀ s2 : ((_) -> Cart[Real, 2]) -> Bool, ∀ s : ((_) -> Cart[Real, 2]) -> Bool, ∀ inprod : ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2], is_symmetric((s, inprod), s1, op1) && is_symmetric((s, inprod), s2, op2) → is_symmetric((s, inprod), INTER(s1, s2), op1 + op2)"), t420))
-}
-
-///|
-/// `ADD_SYMMETRIC`
-pub fn add_symmetric() -> @kernel.Thm {
-  thm_store.get("ADD_SYMMETRIC")
 }
 
 ///|
 /// SUB_SYMMETRIC
 fn step_408() -> Unit raise {
-  let t421 = @meson.meson_tac(@list.List([is_symmetric(), sub_herm_unbounded()]))
+  let t421 = @meson.meson_tac(@list.List([thm_store.get("is_symmetric"), thm_store.get("SUB_HERM_UNBOUNDED")]))
   thm_store.set("SUB_SYMMETRIC", @tactics.prove(@term_syntax.parse_term("∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ s1 : ((_) -> Cart[Real, 2]) -> Bool, ∀ s2 : ((_) -> Cart[Real, 2]) -> Bool, ∀ s : ((_) -> Cart[Real, 2]) -> Bool, ∀ inprod : ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2], is_symmetric((s, inprod), s1, op1) && is_symmetric((s, inprod), s2, op2) → is_symmetric((s, inprod), INTER(s1, s2), op1 - op2)"), t421))
-}
-
-///|
-/// `SUB_SYMMETRIC`
-pub fn sub_symmetric() -> @kernel.Thm {
-  thm_store.get("SUB_SYMMETRIC")
 }
 
 ///|
 /// SMUL_SYMMETRIC
 fn step_409() -> Unit raise {
-  let t422 = @meson.meson_tac(@list.List([is_symmetric(), smul_herm_unbounded(), @complexes.real_cnj()]))
+  let t422 = @meson.meson_tac(@list.List([thm_store.get("is_symmetric"), thm_store.get("SMUL_HERM_UNBOUNDED"), @complexes.thm("REAL_CNJ")]))
   thm_store.set("SMUL_SYMMETRIC", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ ops : _, ∀ s : ((_) -> Cart[Real, 2]) -> Bool, ∀ inprod : ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2], real(a) && is_symmetric((s, inprod), (s1 : ((_) -> Cart[Real, 2]) -> Bool), (op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2])) → is_symmetric((s, inprod), s1, cop_smul(a, op))"), t422))
-}
-
-///|
-/// `SMUL_SYMMETRIC`
-pub fn smul_symmetric() -> @kernel.Thm {
-  thm_store.get("SMUL_SYMMETRIC")
 }
 
 ///|
 /// POW2_SYM_UNBOUNDED
 fn step_410() -> Unit raise {
-  let t423 = @simp.simp_tac(@list.List([is_symmetric(), mul_herm_unbounded()]))
+  let t423 = @simp.simp_tac(@list.List([thm_store.get("is_symmetric"), thm_store.get("MUL_HERM_UNBOUNDED")]))
   thm_store.set("POW2_SYM_UNBOUNDED", @tactics.prove(@term_syntax.parse_term("∀ op : ((A) -> Cart[Real, 2], A) -> Cart[Real, 2], ∀ s1 : ((A) -> Cart[Real, 2]) -> Bool, ∀ s : ((A) -> Cart[Real, 2]) -> Bool, ∀ inprod : ((A) -> Cart[Real, 2], (A) -> Cart[Real, 2]) -> Cart[Real, 2], is_symmetric((s, inprod), s1, op) → is_symmetric((s, inprod), {(x : (A) -> Cart[Real, 2]) | IN(x, s1) && IN(op(x), s1)}, cop_mul(op, op))"), t423))
-}
-
-///|
-/// `POW2_SYM_UNBOUNDED`
-pub fn pow2_sym_unbounded() -> @kernel.Thm {
-  thm_store.get("POW2_SYM_UNBOUNDED")
 }
 
 ///|
 /// I_SYMMETRIC
 fn step_411() -> Unit raise {
-  let t424 = @simp.simp_tac(@list.List([is_symmetric_v1(), i_ulincop(), is_unbounded_linear_cop(), @trivia.i_thm(), @sets.subset()]))
+  let t424 = @simp.simp_tac(@list.List([thm_store.get("IS_SYMMETRIC"), thm_store.get("I_ULINCOP"), thm_store.get("is_unbounded_linear_cop"), @trivia.thm("I_THM"), @sets.thm("SUBSET")]))
   thm_store.set("I_SYMMETRIC", @tactics.prove(@term_syntax.parse_term("∀ s1 : ((_) -> Cart[Real, 2]) -> Bool, ∀ s : ((_) -> Cart[Real, 2]) -> Bool, ∀ inprod : ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2], SUBSET(s1, s) && is_cfun_subspace(s1) → is_symmetric((s, inprod), s1, I)"), t424))
-}
-
-///|
-/// `I_SYMMETRIC`
-pub fn i_symmetric() -> @kernel.Thm {
-  thm_store.get("I_SYMMETRIC")
 }
 
 ///|
@@ -5479,7 +3295,7 @@ pub fn add_symmetric_thm(x425 : @kernel.Thm) -> Unit raise {
     symmetric_thms().val = (symmetric_thms().val).prepend(thm_1)
     ()
   }
-  let eta_thm = @simp.simp_rule(@list.List([@class.eta_ax()]))(thm_1)
+  let eta_thm = @simp.simp_rule(@list.List([@class.thm("ETA_AX")]))(thm_1)
   if !@basics.equals_thm(thm_1, eta_thm) {
     {
       selfadjoint_thms().val = (symmetric_thms().val).prepend(eta_thm)
@@ -5508,7 +3324,7 @@ pub fn add_symmetric_thms(x : @list.List[@kernel.Thm]) -> Unit raise {
 ///|
 /// Functionspaces/cfunspace.ml:1943
 fn step_414() -> Unit raise {
-  add_symmetric_thms(@list.List([add_symmetric(), sub_symmetric(), smul_symmetric(), @simp.rewrite_rule(@list.List([cop_smul_v1()]))(smul_symmetric()), i_symmetric(), pow2_sym_unbounded()]))
+  add_symmetric_thms(@list.List([thm_store.get("ADD_SYMMETRIC"), thm_store.get("SUB_SYMMETRIC"), thm_store.get("SMUL_SYMMETRIC"), @simp.rewrite_rule(@list.List([thm_store.get("COP_SMUL")]))(thm_store.get("SMUL_SYMMETRIC")), thm_store.get("I_SYMMETRIC"), thm_store.get("POW2_SYM_UNBOUNDED")]))
 }
 
 ///|
@@ -5530,7 +3346,7 @@ pub fn symmetric_tac(x427 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -
   }, x433))(t434)
   let t436 = real_tac_v2(Some(@list.List([symmetric_tac, ulinearity_tac])))
   let t435 = @tactics.then_tac(@simp.asm_simp_tac(@list.List([])), @tactics.no_tac)
-  let loop_ : ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise = @tactics.orelse_tac(@tactics.orelse_tac(@tactics.orelse_tac(@tactics.orelse_tac(try_symmetric_thm, @tactics.then_tac(@simp.simp_tac(@list.List([@class.eta_ax()])), try_symmetric_thm)), t435), ulinearity_tac), t436)
+  let loop_ : ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise = @tactics.orelse_tac(@tactics.orelse_tac(@tactics.orelse_tac(@tactics.orelse_tac(try_symmetric_thm, @tactics.then_tac(@simp.simp_tac(@list.List([@class.thm("ETA_AX")])), try_symmetric_thm)), t435), ulinearity_tac), t436)
   @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), fn(x437 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
     let (_, c) as g_1 = x437
     let head = @basics.strip_comb(c).0
@@ -5564,175 +3380,127 @@ pub fn real_tac(x441 : @list.List[((@list.List[(String, @kernel.Thm)], @kernel.T
 fn step_415() -> Unit raise {
   let t448 = @tactics.assum_list(@sets.set_tac)
   let t447 = @tactics.assum_list(@sets.set_tac)
-  let t449 = @tactics.then_tac(@impconv.imp_rewrite_tac(@list.List([@sets.subset(), inner_space_add(), cop_add_thm(), cop_mul_v1()])), t447)
-  let t446 = @meson.asm_meson_tac(@list.List([@sets.subset()]))
-  let t445 = @simp.asm_simp_tac(@list.List([@complexes.complex_add_sym()]))
-  let t444 = @impconv.imp_rewrite_tac(@list.List([cop_mul_v1(), inprod_add_ldist(), inprod_add_rdist(), @sets.subset(), @sets.inter(), cop_add_thm()]))
-  let t450 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.rule_assum_tac(@simp.rewrite_rule(@list.List([@sets.inter(), @sets.in_elim_thm()]))), t444), t445), t446), t449, ulinearity_tac, t448])
+  let t449 = @tactics.then_tac(@impconv.imp_rewrite_tac(@list.List([@sets.thm("SUBSET"), thm_store.get("INNER_SPACE_ADD"), thm_store.get("COP_ADD_THM"), thm_store.get("COP_MUL")])), t447)
+  let t446 = @meson.asm_meson_tac(@list.List([@sets.thm("SUBSET")]))
+  let t445 = @simp.asm_simp_tac(@list.List([@complexes.thm("COMPLEX_ADD_SYM")]))
+  let t444 = @impconv.imp_rewrite_tac(@list.List([thm_store.get("COP_MUL"), thm_store.get("INPROD_ADD_LDIST"), thm_store.get("INPROD_ADD_RDIST"), @sets.thm("SUBSET"), @sets.thm("INTER"), thm_store.get("COP_ADD_THM")]))
+  let t450 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.rule_assum_tac(@simp.rewrite_rule(@list.List([@sets.thm("INTER"), @sets.thm("IN_ELIM_THM")]))), t444), t445), t446), t449, ulinearity_tac, t448])
   let t443 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t451 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([is_symmetric_v1()])), @utils.simp_horn_tac), t443), t450)
+  let t451 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("IS_SYMMETRIC")])), @utils.simp_horn_tac), t443), t450)
   thm_store.set("ANTI_COMMUTATOR_SYMMETRIC", @tactics.prove(@term_syntax.parse_term("∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ s1 : ((_) -> Cart[Real, 2]) -> Bool, ∀ s2 : ((_) -> Cart[Real, 2]) -> Bool, ∀ s : ((_) -> Cart[Real, 2]) -> Bool, ∀ inprod : ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2], is_symmetric((s, inprod), s1, op1) && is_symmetric((s, inprod), s2, op2) → is_symmetric((s, inprod), INTER({(x : (_) -> Cart[Real, 2]) | IN(x, s2) && IN(op2(x), s1)}, {(x : (_) -> Cart[Real, 2]) | IN(x, s1) && IN(op1(x), s2)}), cop_mul(op1, op2) + cop_mul(op2, op1))"), t451))
-}
-
-///|
-/// `ANTI_COMMUTATOR_SYMMETRIC`
-pub fn anti_commutator_symmetric() -> @kernel.Thm {
-  thm_store.get("ANTI_COMMUTATOR_SYMMETRIC")
 }
 
 ///|
 /// Functionspaces/cfunspace.ml:1980
 fn step_416() -> Unit raise {
-  add_symmetric_thm(anti_commutator_symmetric())
+  add_symmetric_thm(thm_store.get("ANTI_COMMUTATOR_SYMMETRIC"))
 }
 
 ///|
 /// NEG_SYMMETRIC
 fn step_417() -> Unit raise {
-  let t452 = @simp.rewrite_tac(@list.List([@complexes.real_cx(), @equal.gsym(@complexes.cx_neg())]))
+  let t452 = @simp.rewrite_tac(@list.List([@complexes.thm("REAL_CX"), @equal.gsym(@complexes.thm("CX_NEG"))]))
   let t453 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([cop_arith(@term_syntax.parse_term("-(op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2]) == cop_smul(-Cx(real_of_num(1)), op)"))])), symmetric_tac), t452)
   thm_store.set("NEG_SYMMETRIC", @tactics.prove(@term_syntax.parse_term("∀ op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ s1 : ((_) -> Cart[Real, 2]) -> Bool, ∀ s : ((_) -> Cart[Real, 2]) -> Bool, ∀ inprod : ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2], is_symmetric((s, inprod), s1, op) → is_symmetric((s, inprod), s1, -op)"), t453))
 }
 
 ///|
-/// `NEG_SYMMETRIC`
-pub fn neg_symmetric() -> @kernel.Thm {
-  thm_store.get("NEG_SYMMETRIC")
-}
-
-///|
 /// Functionspaces/cfunspace.ml:1988
 fn step_418() -> Unit raise {
-  add_symmetric_thm(neg_symmetric())
+  add_symmetric_thm(thm_store.get("NEG_SYMMETRIC"))
 }
 
 ///|
 /// SCALAR_II_HERM_UNBOUND
 fn step_419() -> Unit raise {
   let t455 = @tactics.assum_list(@sets.set_tac)
-  let t454 = @impconv.imp_rewrite_tac(@list.List([is_symmetric_v1(), cop_smul_thm(), inprod_lsmul(), inprod_rsmul(), @complexes.cnj_ii(), @complexes.complex_neg_mul2(), @sets.subset(), inner_space_smul(), smul_ulincop()]))
+  let t454 = @impconv.imp_rewrite_tac(@list.List([thm_store.get("IS_SYMMETRIC"), thm_store.get("COP_SMUL_THM"), thm_store.get("INPROD_LSMUL"), thm_store.get("INPROD_RSMUL"), @complexes.thm("CNJ_II"), @complexes.thm("COMPLEX_NEG_MUL2"), @sets.thm("SUBSET"), thm_store.get("INNER_SPACE_SMUL"), thm_store.get("SMUL_ULINCOP")]))
   let t456 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t454), t455)
   thm_store.set("SCALAR_II_HERM_UNBOUND", @tactics.prove(@term_syntax.parse_term("∀ op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ s1 : ((_) -> Cart[Real, 2]) -> Bool, ∀ s : ((_) -> Cart[Real, 2]) -> Bool, ∀ inprod : ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2], is_unbounded_linear_cop(s1, op) && SUBSET(s1, s) && (∀ x : (_) -> Cart[Real, 2], IN(x, s1) → IN(op(x), s)) && (∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], IN(x, s1) && IN(y, s1) → inprod(op(x), y) == -inprod(x, op(y))) → is_symmetric((s, inprod), s1, cop_smul(ii, op))"), t456))
 }
 
 ///|
-/// `SCALAR_II_HERM_UNBOUND`
-pub fn scalar_ii_herm_unbound() -> @kernel.Thm {
-  thm_store.get("SCALAR_II_HERM_UNBOUND")
-}
-
-///|
 /// Functionspaces/cfunspace.ml:2001
 fn step_420() -> Unit raise {
-  add_symmetric_thm(scalar_ii_herm_unbound())
+  add_symmetric_thm(thm_store.get("SCALAR_II_HERM_UNBOUND"))
 }
 
 ///|
 /// COMMUTATOR_ANTI_UNBOUNDED_HERM
 fn step_421() -> Unit raise {
   let t457 = @sets.set_tac(@list.List([]))
-  let t458 = @tactics.then_tac(@impconv.imp_rewrite_tac(@list.List([commutator(), is_symmetric_v1(), cop_mul_thm(), cop_sub_thm(), inprod_sub_ldist(), inprod_sub_rdist(), @complexes.complex_neg_sub(), inprod_sub_ldist(), inprod_sub_rdist(), @complexes.complex_neg_sub()])), t457)
+  let t458 = @tactics.then_tac(@impconv.imp_rewrite_tac(@list.List([thm_store.get("commutator"), thm_store.get("IS_SYMMETRIC"), thm_store.get("COP_MUL_THM"), thm_store.get("COP_SUB_THM"), thm_store.get("INPROD_SUB_LDIST"), thm_store.get("INPROD_SUB_RDIST"), @complexes.thm("COMPLEX_NEG_SUB"), thm_store.get("INPROD_SUB_LDIST"), thm_store.get("INPROD_SUB_RDIST"), @complexes.thm("COMPLEX_NEG_SUB")])), t457)
   thm_store.set("COMMUTATOR_ANTI_UNBOUNDED_HERM", @tactics.prove(@term_syntax.parse_term("∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ s1 : ((_) -> Cart[Real, 2]) -> Bool, ∀ s2 : ((_) -> Cart[Real, 2]) -> Bool, ∀ s : ((_) -> Cart[Real, 2]) -> Bool, ∀ inprod : ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2], is_inner_space((s, inprod)) && is_symmetric((s, inprod), s1, op1) && is_symmetric((s, inprod), s2, op2) → (∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], IN(x, s2) && IN(op2(x), s1) && IN(x, s1) && IN(op1(x), s2) && IN(y, s2) && IN(op2(y), s1) && IN(y, s1) && IN(op1(y), s2) → inprod(com(op1, op2, x), y) == -inprod(x, com(op1, op2, y)))"), t458))
-}
-
-///|
-/// `COMMUTATOR_ANTI_UNBOUNDED_HERM`
-pub fn commutator_anti_unbounded_herm() -> @kernel.Thm {
-  thm_store.get("COMMUTATOR_ANTI_UNBOUNDED_HERM")
 }
 
 ///|
 /// Functionspaces/cfunspace.ml:2014
 fn step_422() -> Unit raise {
-  add_symmetric_thm(commutator_anti_unbounded_herm())
+  add_symmetric_thm(thm_store.get("COMMUTATOR_ANTI_UNBOUNDED_HERM"))
 }
 
 ///|
 /// II_COMMUTATOR_UNBOUNDED_HERM
 fn step_423() -> Unit raise {
-  let t464 = @meson.asm_meson_tac(@list.List([symmetric_subset(), @sets.subset()]))
-  let t463 = @impconv.imp_rewrite_tac(@list.List([symmetric_itself(), @complexes.complex_field(@term_syntax.parse_term("-((a : Cart[Real, 2]) - (b : Cart[Real, 2])) == b - a")), symmetric_subset(), symmetric_closure()]))
-  let t462 = @impconv.imp_rewrite_tac(@list.List([inprod_sub_rdist(), inprod_sub_ldist()]))
-  let t465 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([commutator(), @sets.inter(), @sets.in_elim_thm(), cop_sub_thm(), cop_mul_v1()])), t462), t463), t464)
-  let t461 = @meson.asm_meson_tac(@list.List([symmetric_closure(), symmetric_subset(), @sets.subset(), inner_space_sub()]))
-  let t466 = @tactics.then_tac(@simp.rewrite_tac(@list.List([commutator(), @sets.inter(), @sets.in_elim_thm(), cop_sub_thm(), cop_mul_v1()])), t461)
-  let t460 = @meson.asm_meson_tac(@list.List([@sets.subset(), symmetric_subset()]))
-  let t467 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.subset(), @sets.inter(), @sets.in_elim_thm()])), t460)
-  let t459 = @meson.asm_meson_tac(@list.List([symmetric_is_lincop()]))
-  let t468 = @tactics.thenl(symmetric_tac, @list.List([@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([commutator()])), ulinearity_tac), t459), t467, t466, t465]))
+  let t464 = @meson.asm_meson_tac(@list.List([thm_store.get("SYMMETRIC_SUBSET"), @sets.thm("SUBSET")]))
+  let t463 = @impconv.imp_rewrite_tac(@list.List([thm_store.get("SYMMETRIC_ITSELF"), @complexes.complex_field(@term_syntax.parse_term("-((a : Cart[Real, 2]) - (b : Cart[Real, 2])) == b - a")), thm_store.get("SYMMETRIC_SUBSET"), thm_store.get("SYMMETRIC_CLOSURE")]))
+  let t462 = @impconv.imp_rewrite_tac(@list.List([thm_store.get("INPROD_SUB_RDIST"), thm_store.get("INPROD_SUB_LDIST")]))
+  let t465 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("commutator"), @sets.thm("INTER"), @sets.thm("IN_ELIM_THM"), thm_store.get("COP_SUB_THM"), thm_store.get("COP_MUL")])), t462), t463), t464)
+  let t461 = @meson.asm_meson_tac(@list.List([thm_store.get("SYMMETRIC_CLOSURE"), thm_store.get("SYMMETRIC_SUBSET"), @sets.thm("SUBSET"), thm_store.get("INNER_SPACE_SUB")]))
+  let t466 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("commutator"), @sets.thm("INTER"), @sets.thm("IN_ELIM_THM"), thm_store.get("COP_SUB_THM"), thm_store.get("COP_MUL")])), t461)
+  let t460 = @meson.asm_meson_tac(@list.List([@sets.thm("SUBSET"), thm_store.get("SYMMETRIC_SUBSET")]))
+  let t467 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.thm("SUBSET"), @sets.thm("INTER"), @sets.thm("IN_ELIM_THM")])), t460)
+  let t459 = @meson.asm_meson_tac(@list.List([thm_store.get("SYMMETRIC_IS_LINCOP")]))
+  let t468 = @tactics.thenl(symmetric_tac, @list.List([@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("commutator")])), ulinearity_tac), t459), t467, t466, t465]))
   thm_store.set("II_COMMUTATOR_UNBOUNDED_HERM", @tactics.prove(@term_syntax.parse_term("∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ s1 : ((_) -> Cart[Real, 2]) -> Bool, ∀ s2 : ((_) -> Cart[Real, 2]) -> Bool, ∀ s : ((_) -> Cart[Real, 2]) -> Bool, ∀ inprod : ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2], is_inner_space((s, inprod)) && is_symmetric((s, inprod), s1, op1) && is_symmetric((s, inprod), s2, op2) → is_symmetric((s, inprod), INTER({(x : (_) -> Cart[Real, 2]) | IN(x, s2) && IN(op2(x), s1)}, {(x : (_) -> Cart[Real, 2]) | IN(x, s1) && IN(op1(x), s2)}), cop_smul(ii, com(op1, op2)))"), t468))
-}
-
-///|
-/// `II_COMMUTATOR_UNBOUNDED_HERM`
-pub fn ii_commutator_unbounded_herm() -> @kernel.Thm {
-  thm_store.get("II_COMMUTATOR_UNBOUNDED_HERM")
 }
 
 ///|
 /// Functionspaces/cfunspace.ml:2032
 fn step_424() -> Unit raise {
-  add_symmetric_thm(ii_commutator_unbounded_herm())
+  add_symmetric_thm(thm_store.get("II_COMMUTATOR_UNBOUNDED_HERM"))
 }
 
 ///|
 /// EXPEC_UNBOUNDED_HERM_REAL
 fn step_425() -> Unit raise {
-  let t469 = @simp.simp_tac(@list.List([@sets.subset()]))
-  let t470 = @tactics.then_tac(@impconv.imp_rewrite_tac(@list.List([is_symmetric_v1(), expectation(), @complexes.real_cnj(), inprod_cnj()])), t469)
+  let t469 = @simp.simp_tac(@list.List([@sets.thm("SUBSET")]))
+  let t470 = @tactics.then_tac(@impconv.imp_rewrite_tac(@list.List([thm_store.get("IS_SYMMETRIC"), thm_store.get("expectation"), @complexes.thm("REAL_CNJ"), thm_store.get("INPROD_CNJ")])), t469)
   thm_store.set("EXPEC_UNBOUNDED_HERM_REAL", @tactics.prove(@term_syntax.parse_term("∀ op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ s1 : ((_) -> Cart[Real, 2]) -> Bool, ∀ s : ((_) -> Cart[Real, 2]) -> Bool, ∀ inprod : ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2], is_inner_space((s, inprod)) && is_symmetric((s, inprod), s1, op) → (∀ state : (_) -> Cart[Real, 2], IN(state, s1) → real(expectation(inprod, state, op)))"), t470))
-}
-
-///|
-/// `EXPEC_UNBOUNDED_HERM_REAL`
-pub fn expec_unbounded_herm_real() -> @kernel.Thm {
-  thm_store.get("EXPEC_UNBOUNDED_HERM_REAL")
 }
 
 ///|
 /// Functionspaces/cfunspace.ml:2041
 fn step_426() -> Unit raise {
-  add_real_thms(@list.List([expec_unbounded_herm_real(), @simp.rewrite_rule(@list.List([expectation()]))(expec_unbounded_herm_real())]))
+  add_real_thms(@list.List([thm_store.get("EXPEC_UNBOUNDED_HERM_REAL"), @simp.rewrite_rule(@list.List([thm_store.get("expectation")]))(thm_store.get("EXPEC_UNBOUNDED_HERM_REAL"))]))
 }
 
 ///|
 /// DEVIATION_UNBOUNDED_HERM_ALT
 fn step_427() -> Unit raise {
-  let t471 = @meson.asm_meson_tac(@list.List([symmetric_subset(), @sets.subset(), symmetric_is_lincop(), ulincop_subspace()]))
-  let t472 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([deviation_alt()])), symmetric_tac), t471)
+  let t471 = @meson.asm_meson_tac(@list.List([thm_store.get("SYMMETRIC_SUBSET"), @sets.thm("SUBSET"), thm_store.get("SYMMETRIC_IS_LINCOP"), thm_store.get("ULINCOP_SUBSPACE")]))
+  let t472 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("DEVIATION_ALT")])), symmetric_tac), t471)
   thm_store.set("DEVIATION_UNBOUNDED_HERM_ALT", @tactics.prove(@term_syntax.parse_term("∀ op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ s1 : ((_) -> Cart[Real, 2]) -> Bool, ∀ s : ((_) -> Cart[Real, 2]) -> Bool, ∀ inprod : ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2], ∀ state : (_) -> Cart[Real, 2], is_inner_space((s, inprod)) && is_symmetric((s, inprod), s1, op) && IN(state, s1) → is_symmetric((s, inprod), INTER(s1, s1), deviation(inprod, state, op))"), t472))
-}
-
-///|
-/// `DEVIATION_UNBOUNDED_HERM_ALT`
-pub fn deviation_unbounded_herm_alt() -> @kernel.Thm {
-  thm_store.get("DEVIATION_UNBOUNDED_HERM_ALT")
 }
 
 ///|
 /// DEVIATION_UNBOUNDED_HERM
 fn step_428() -> Unit raise {
-  thm_store.set("DEVIATION_UNBOUNDED_HERM", @simp.rewrite_rule(@list.List([@sets.set_rule(@term_syntax.parse_term("INTER((s : (_) -> Bool), s) == s"))]))(deviation_unbounded_herm_alt()))
-}
-
-///|
-/// `DEVIATION_UNBOUNDED_HERM`
-pub fn deviation_unbounded_herm() -> @kernel.Thm {
-  thm_store.get("DEVIATION_UNBOUNDED_HERM")
+  thm_store.set("DEVIATION_UNBOUNDED_HERM", @simp.rewrite_rule(@list.List([@sets.set_rule(@term_syntax.parse_term("INTER((s : (_) -> Bool), s) == s"))]))(thm_store.get("DEVIATION_UNBOUNDED_HERM_ALT")))
 }
 
 ///|
 /// Functionspaces/cfunspace.ml:2053
 fn step_429() -> Unit raise {
-  add_symmetric_thms(@list.List([deviation_unbounded_herm(), @simp.rewrite_rule(@list.List([deviation()]))(deviation_unbounded_herm())]))
+  add_symmetric_thms(@list.List([thm_store.get("DEVIATION_UNBOUNDED_HERM"), @simp.rewrite_rule(@list.List([thm_store.get("deviation")]))(thm_store.get("DEVIATION_UNBOUNDED_HERM"))]))
 }
 
 ///|
 /// VARIANCE_UNBOUNDED_REAL
 fn step_430() -> Unit raise {
-  let t476 = @simp.asm_simp_tac(@list.List([@sets.in_elim_thm()]))
+  let t476 = @simp.asm_simp_tac(@list.List([@sets.thm("IN_ELIM_THM")]))
   let arg : (@list.List[((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise]?) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) = real_tac
-  let t477 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([variance()])), fn(x473 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
+  let t477 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("variance")])), fn(x473 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
     let eta = x473
     arg(None)(eta)
   }), (x474 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @q.exists_tac("{x | IN(x, s1) && IN(deviation(inprod, state, op, x), s1)}", x474)), (x475 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @q.exists_tac("s", x475)), t476), symmetric_tac)
@@ -5740,15 +3508,9 @@ fn step_430() -> Unit raise {
 }
 
 ///|
-/// `VARIANCE_UNBOUNDED_REAL`
-pub fn variance_unbounded_real() -> @kernel.Thm {
-  thm_store.get("VARIANCE_UNBOUNDED_REAL")
-}
-
-///|
 /// Functionspaces/cfunspace.ml:2066
 fn step_431() -> Unit raise {
-  add_real_thm(variance_real())
+  add_real_thm(thm_store.get("VARIANCE_REAL"))
 }
 
 ///|
@@ -5758,37 +3520,19 @@ fn step_432() -> Unit raise {
 }
 
 ///|
-/// `is_eigen_pair_unbounded`
-pub fn is_eigen_pair_unbounded() -> @kernel.Thm {
-  thm_store.get("is_eigen_pair_unbounded")
-}
-
-///|
 /// EIGEN_PAIR_SMUL_UNBOUNDED
 fn step_433() -> Unit raise {
-  let t478 = @meson.meson_tac(@list.List([ulincop_smul(), ulincop_subspace(), cfun_smul_sym(), cfun_subspace_smul()]))
-  let t479 = @tactics.then_tac(@simp.simp_tac(@list.List([is_eigen_pair_unbounded(), cfun_entire()])), t478)
+  let t478 = @meson.meson_tac(@list.List([thm_store.get("ULINCOP_SMUL"), thm_store.get("ULINCOP_SUBSPACE"), thm_store.get("CFUN_SMUL_SYM"), thm_store.get("CFUN_SUBSPACE_SMUL")]))
+  let t479 = @tactics.then_tac(@simp.simp_tac(@list.List([thm_store.get("is_eigen_pair_unbounded"), thm_store.get("CFUN_ENTIRE")])), t478)
   thm_store.set("EIGEN_PAIR_SMUL_UNBOUNDED", @tactics.prove(@term_syntax.parse_term("∀ op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ s : ((_) -> Cart[Real, 2]) -> Bool, ∀ v : Cart[Real, 2], ∀ x : (_) -> Cart[Real, 2], is_eigen_pair_unbounded(s, op, (x, v)) → (∀ a : Cart[Real, 2], !(a == Cx(real_of_num(0))) → is_eigen_pair_unbounded(s, op, (cfun_smul(a, x), v)))"), t479))
-}
-
-///|
-/// `EIGEN_PAIR_SMUL_UNBOUNDED`
-pub fn eigen_pair_smul_unbounded() -> @kernel.Thm {
-  thm_store.get("EIGEN_PAIR_SMUL_UNBOUNDED")
 }
 
 ///|
 /// EIGEN_PAIR_ADD_UNBOUNDED
 fn step_434() -> Unit raise {
-  let t480 = @meson.meson_tac(@list.List([ulincop_add(), cfun_add_ldistrib(), ulincop_subspace(), cfun_subspace_add()]))
-  let t481 = @tactics.then_tac(@simp.simp_tac(@list.List([is_eigen_pair_unbounded()])), t480)
+  let t480 = @meson.meson_tac(@list.List([thm_store.get("ULINCOP_ADD"), thm_store.get("CFUN_ADD_LDISTRIB"), thm_store.get("ULINCOP_SUBSPACE"), thm_store.get("CFUN_SUBSPACE_ADD")]))
+  let t481 = @tactics.then_tac(@simp.simp_tac(@list.List([thm_store.get("is_eigen_pair_unbounded")])), t480)
   thm_store.set("EIGEN_PAIR_ADD_UNBOUNDED", @tactics.prove(@term_syntax.parse_term("∀ op : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ s : ((_) -> Cart[Real, 2]) -> Bool, ∀ v : Cart[Real, 2], ∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], is_eigen_pair_unbounded(s, op, (x, v)) && is_eigen_pair_unbounded(s, op, (y, v)) && !(x + y == cfun_zero) → is_eigen_pair_unbounded(s, op, (x + y, v))"), t481))
-}
-
-///|
-/// `EIGEN_PAIR_ADD_UNBOUNDED`
-pub fn eigen_pair_add_unbounded() -> @kernel.Thm {
-  thm_store.get("EIGEN_PAIR_ADD_UNBOUNDED")
 }
 
 ///|
@@ -5798,82 +3542,46 @@ fn step_435() -> Unit raise {
 }
 
 ///|
-/// `cfun_norm`
-pub fn cfun_norm() -> @kernel.Thm {
-  thm_store.get("cfun_norm")
-}
-
-///|
 /// INPROD_SUB_SELF
 fn step_436() -> Unit raise {
-  let t482 = @impconv.imp_rewrite_tac(@list.List([real_of_complex_add(), real_of_complex_cx(), real_of_complex_sub(), inprod_self_real(), @complexes.real_cx(), @complexes.real_sub()]))
-  thm_store.set("INPROD_SUB_SELF", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], IN(x, s) && IN(y, s) → real_of_complex(inprod(x - y, x - y)) == real_of_complex(inprod(x, x)) + (real_of_complex(inprod(y, y)) - real_of_num(2) * Re(inprod(y, x))))", @tactics.then_tac(@impconv.imp_rewrite_tac(@list.List([inner_space_sub(), inprod_sub_ldist(), inprod_sub_rdist(), @complexes.complex_field(@term_syntax.parse_term("(x : Cart[Real, 2]) - (y : Cart[Real, 2]) - ((z : Cart[Real, 2]) - (h : Cart[Real, 2])) == x + (h - (z + y))")), inprod_add_cnj()])), t482)))
-}
-
-///|
-/// `INPROD_SUB_SELF`
-pub fn inprod_sub_self() -> @kernel.Thm {
-  thm_store.get("INPROD_SUB_SELF")
+  let t482 = @impconv.imp_rewrite_tac(@list.List([thm_store.get("REAL_OF_COMPLEX_ADD"), thm_store.get("REAL_OF_COMPLEX_CX"), thm_store.get("REAL_OF_COMPLEX_SUB"), thm_store.get("INPROD_SELF_REAL"), @complexes.thm("REAL_CX"), @complexes.thm("REAL_SUB")]))
+  thm_store.set("INPROD_SUB_SELF", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], IN(x, s) && IN(y, s) → real_of_complex(inprod(x - y, x - y)) == real_of_complex(inprod(x, x)) + (real_of_complex(inprod(y, y)) - real_of_num(2) * Re(inprod(y, x))))", @tactics.then_tac(@impconv.imp_rewrite_tac(@list.List([thm_store.get("INNER_SPACE_SUB"), thm_store.get("INPROD_SUB_LDIST"), thm_store.get("INPROD_SUB_RDIST"), @complexes.complex_field(@term_syntax.parse_term("(x : Cart[Real, 2]) - (y : Cart[Real, 2]) - ((z : Cart[Real, 2]) - (h : Cart[Real, 2])) == x + (h - (z + y))")), thm_store.get("INPROD_ADD_CNJ")])), t482)))
 }
 
 ///|
 /// INPROD_ADD_SELF
 fn step_437() -> Unit raise {
-  let t483 = @impconv.imp_rewrite_tac(@list.List([real_of_complex_add(), real_of_complex_cx(), inprod_self_real(), @complexes.real_cx(), @complexes.real_add()]))
-  thm_store.set("INPROD_ADD_SELF", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], IN(x, s) && IN(y, s) → real_of_complex(inprod(x + y, x + y)) == real_of_complex(inprod(x, x)) + (real_of_complex(inprod(y, y)) + real_of_num(2) * Re(inprod(x, y))))", @tactics.then_tac(@impconv.imp_rewrite_tac(@list.List([inner_space_add(), inprod_add_ldist(), inprod_add_rdist(), @complexes.complex_field(@term_syntax.parse_term("(x : Cart[Real, 2]) + (y : Cart[Real, 2]) + ((z : Cart[Real, 2]) + (h : Cart[Real, 2])) == x + (h + (y + z))")), inprod_add_cnj()])), t483)))
-}
-
-///|
-/// `INPROD_ADD_SELF`
-pub fn inprod_add_self() -> @kernel.Thm {
-  thm_store.get("INPROD_ADD_SELF")
+  let t483 = @impconv.imp_rewrite_tac(@list.List([thm_store.get("REAL_OF_COMPLEX_ADD"), thm_store.get("REAL_OF_COMPLEX_CX"), thm_store.get("INPROD_SELF_REAL"), @complexes.thm("REAL_CX"), @complexes.thm("REAL_ADD")]))
+  thm_store.set("INPROD_ADD_SELF", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], IN(x, s) && IN(y, s) → real_of_complex(inprod(x + y, x + y)) == real_of_complex(inprod(x, x)) + (real_of_complex(inprod(y, y)) + real_of_num(2) * Re(inprod(x, y))))", @tactics.then_tac(@impconv.imp_rewrite_tac(@list.List([thm_store.get("INNER_SPACE_ADD"), thm_store.get("INPROD_ADD_LDIST"), thm_store.get("INPROD_ADD_RDIST"), @complexes.complex_field(@term_syntax.parse_term("(x : Cart[Real, 2]) + (y : Cart[Real, 2]) + ((z : Cart[Real, 2]) + (h : Cart[Real, 2])) == x + (h + (y + z))")), thm_store.get("INPROD_ADD_CNJ")])), t483)))
 }
 
 ///|
 /// INPROD_TRIANGLE_INEQ
 fn step_438() -> Unit raise {
   let t488 = @calc_int.real_int_lt_conv(@term_syntax.parse_term("real_of_num(0) < real_of_num(2)"))
-  let t489 = @meson.meson_tac(@list.List([@bool.gen_all(@q.spec("Re((z : Cart[Real, 2]))", @real.real_abs_le())), @complexes.complex_norm_ge_re_im(), t488, schwarz_inequality2(), @realax.real_le_trans()]))
-  let t487 = @impconv.imp_rewrite_tac(@list.List([inprod_add_self(), @realax.real_add_assoc(), @realax.real_le_ladd_imp(), @real.real_le_lmul_eq()]))
-  let t486 = @impconv.imp_rewrite_tac(@list.List([@real.sqrt_pow_2(), inprod_self_pos()]))
+  let t489 = @meson.meson_tac(@list.List([@bool.gen_all(@q.spec("Re((z : Cart[Real, 2]))", @real.thm("REAL_ABS_LE"))), @complexes.thm("COMPLEX_NORM_GE_RE_IM"), t488, thm_store.get("SCHWARZ_INEQUALITY2"), @realax.thm("REAL_LE_TRANS")]))
+  let t487 = @impconv.imp_rewrite_tac(@list.List([thm_store.get("INPROD_ADD_SELF"), @realax.thm("REAL_ADD_ASSOC"), @realax.thm("REAL_LE_LADD_IMP"), @real.thm("REAL_LE_LMUL_EQ")]))
+  let t486 = @impconv.imp_rewrite_tac(@list.List([@real.thm("SQRT_POW_2"), thm_store.get("INPROD_SELF_POS")]))
   let t484 = @calc_rat.real_arith(@term_syntax.parse_term("(x : Real) * x + (x * (y : Real) + (x * y + y * y)) == pow(x, 2) + (pow(y, 2) + real_of_num(2) * (x * y))"))
-  let t485 = @simp.simp_tac(@list.List([@realax.real_add_ldistrib(), @real.real_add_rdistrib(), @realax.real_mul_sym(), @equal.gsym(@realax.real_add_assoc()), t484]))
-  thm_store.set("INPROD_TRIANGLE_INEQ", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], IN(x, s) && IN(y, s) → real_of_complex(inprod(x + y, x + y)) <= pow(sqrt(real_of_complex(inprod(x, x))) + sqrt(real_of_complex(inprod(y, y))), 2))", @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@realarith.real_pow_2()])), t485), t486), t487), t489)))
-}
-
-///|
-/// `INPROD_TRIANGLE_INEQ`
-pub fn inprod_triangle_ineq() -> @kernel.Thm {
-  thm_store.get("INPROD_TRIANGLE_INEQ")
+  let t485 = @simp.simp_tac(@list.List([@realax.thm("REAL_ADD_LDISTRIB"), @real.thm("REAL_ADD_RDISTRIB"), @realax.thm("REAL_MUL_SYM"), @equal.gsym(@realax.thm("REAL_ADD_ASSOC")), t484]))
+  thm_store.set("INPROD_TRIANGLE_INEQ", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], IN(x, s) && IN(y, s) → real_of_complex(inprod(x + y, x + y)) <= pow(sqrt(real_of_complex(inprod(x, x))) + sqrt(real_of_complex(inprod(y, y))), 2))", @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@realarith.thm("REAL_POW_2")])), t485), t486), t487), t489)))
 }
 
 ///|
 /// INPROD_TRIANGLE_INEQ2
 fn step_439() -> Unit raise {
   let real_manop = @bool.gen_all(@q.specl(@list.List(["sqrt((x : Real))", "sqrt((y : Real)) + sqrt((z : Real))"]), @bool.gen_all(@calc_rat.real_arith(@term_syntax.parse_term("real_of_num(0) <= (x : Real) && real_of_num(0) <= (y : Real) → (x <= y) == (abs(x) <= abs(y))")))))
-  thm_store.set("INPROD_TRIANGLE_INEQ2", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], IN(x, s) && IN(y, s) → sqrt(real_of_complex(inprod(x + y, x + y))) <= sqrt(real_of_complex(inprod(x, x))) + sqrt(real_of_complex(inprod(y, y))))", @impconv.imp_rewrite_tac(@list.List([real_manop, @real.real_le_square_abs(), @real.sqrt_pow_2(), inprod_triangle_ineq(), inprod_self_pos(), @real.sqrt_pos_le(), inner_space_add(), @realarith.real_le_add()]))))
-}
-
-///|
-/// `INPROD_TRIANGLE_INEQ2`
-pub fn inprod_triangle_ineq2() -> @kernel.Thm {
-  thm_store.get("INPROD_TRIANGLE_INEQ2")
+  thm_store.set("INPROD_TRIANGLE_INEQ2", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], IN(x, s) && IN(y, s) → sqrt(real_of_complex(inprod(x + y, x + y))) <= sqrt(real_of_complex(inprod(x, x))) + sqrt(real_of_complex(inprod(y, y))))", @impconv.imp_rewrite_tac(@list.List([real_manop, @real.thm("REAL_LE_SQUARE_ABS"), @real.thm("SQRT_POW_2"), thm_store.get("INPROD_TRIANGLE_INEQ"), thm_store.get("INPROD_SELF_POS"), @real.thm("SQRT_POS_LE"), thm_store.get("INNER_SPACE_ADD"), @realarith.thm("REAL_LE_ADD")]))))
 }
 
 ///|
 /// CFUN_NORM_SUB
 fn step_440() -> Unit raise {
   let t493 = @simp.rewrite_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("(x : Real) + ((y : Real) - (z : Real)) == y + (x - z)"))]))
-  let t492 = @simp.once_simp_tac(@list.List([@complexes.complex_add_sym()]))
-  let t491 = @impconv.imp_rewrite_tac(@list.List([@equal.gsym(inprod_add_cnj())]))
-  let t490 = @simp.once_rewrite_tac(@list.List([@equal.gsym(@q.spec("real_of_num(2) * Re((r : Cart[Real, 2]))", @complexes.re_cx()))]))
-  thm_store.set("CFUN_NORM_SUB", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], IN(x, s) && IN(y, s) → cfun_norm(inprod, x - y) == cfun_norm(inprod, y - x))", @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@impconv.imp_rewrite_tac(@list.List([cfun_norm(), inprod_sub_self()])), t490), t491), t492), t493)))
-}
-
-///|
-/// `CFUN_NORM_SUB`
-pub fn cfun_norm_sub() -> @kernel.Thm {
-  thm_store.get("CFUN_NORM_SUB")
+  let t492 = @simp.once_simp_tac(@list.List([@complexes.thm("COMPLEX_ADD_SYM")]))
+  let t491 = @impconv.imp_rewrite_tac(@list.List([@equal.gsym(thm_store.get("INPROD_ADD_CNJ"))]))
+  let t490 = @simp.once_rewrite_tac(@list.List([@equal.gsym(@q.spec("real_of_num(2) * Re((r : Cart[Real, 2]))", @complexes.thm("RE_CX")))]))
+  thm_store.set("CFUN_NORM_SUB", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], IN(x, s) && IN(y, s) → cfun_norm(inprod, x - y) == cfun_norm(inprod, y - x))", @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@impconv.imp_rewrite_tac(@list.List([thm_store.get("cfun_norm"), thm_store.get("INPROD_SUB_SELF")])), t490), t491), t492), t493)))
 }
 
 ///|
@@ -5881,14 +3589,8 @@ pub fn cfun_norm_sub() -> @kernel.Thm {
 fn step_441() -> Unit raise {
   let t494 = @term_syntax.parse_term("cfun_norm((inprod : ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2]), (x : (_) -> Cart[Real, 2])) - cfun_norm(inprod, (y : (_) -> Cart[Real, 2])) == cfun_norm(inprod, x - y + y) - cfun_norm(inprod, y)")
   let arrange = @meson.meson(@list.List([cfun_arith(@term_syntax.parse_term("(x : (A) -> Cart[Real, 2]) == x - (y : (A) -> Cart[Real, 2]) + y"))]), t494)
-  let t495 = @impconv.imp_rewrite_tac(@list.List([inprod_triangle_ineq2(), @real.real_le_sub_radd(), cfun_norm(), inner_space_sub()]))
+  let t495 = @impconv.imp_rewrite_tac(@list.List([thm_store.get("INPROD_TRIANGLE_INEQ2"), @real.thm("REAL_LE_SUB_RADD"), thm_store.get("cfun_norm"), thm_store.get("INNER_SPACE_SUB")]))
   thm_store.set("CFUN_NORM_SUB_INEQ", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], IN(x, s) && IN(y, s) → cfun_norm(inprod, x) - cfun_norm(inprod, y) <= cfun_norm(inprod, x - y))", @tactics.then_tac(@simp.once_rewrite_tac(@list.List([arrange])), t495)))
-}
-
-///|
-/// `CFUN_NORM_SUB_INEQ`
-pub fn cfun_norm_sub_ineq() -> @kernel.Thm {
-  thm_store.get("CFUN_NORM_SUB_INEQ")
 }
 
 ///|
@@ -5898,136 +3600,70 @@ fn step_442() -> Unit raise {
 }
 
 ///|
-/// `cfun_dist`
-pub fn cfun_dist() -> @kernel.Thm {
-  thm_store.get("cfun_dist")
-}
-
-///|
 /// CFUN_DIST_TRIANGLE_ADD
 fn step_443() -> Unit raise {
-  thm_store.set("CFUN_DIST_TRIANGLE_ADD", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], ∀ x' : (_) -> Cart[Real, 2], ∀ y' : (_) -> Cart[Real, 2], IN(x, s) && IN(y, s) && IN(x', s) && IN(y', s) → cfun_dist(inprod, x + y, x' + y') <= cfun_dist(inprod, x, x') + cfun_dist(inprod, y, y'))", @impconv.imp_rewrite_tac(@list.List([cfun_dist(), cfun_arith(@term_syntax.parse_term("(x : (A) -> Cart[Real, 2]) + (y : (A) -> Cart[Real, 2]) - ((x' : (A) -> Cart[Real, 2]) + (y' : (A) -> Cart[Real, 2])) == x - x' + (y - y')")), inprod_triangle_ineq2(), inner_space_sub(), inprod_self_pos(), @real.sqrt_pos_le(), @real.sqrt_mono_le(), @real.real_abs_refl(), @real.sqrt_pow_2(), @real.pow_2_sqrt()]))))
-}
-
-///|
-/// `CFUN_DIST_TRIANGLE_ADD`
-pub fn cfun_dist_triangle_add() -> @kernel.Thm {
-  thm_store.get("CFUN_DIST_TRIANGLE_ADD")
+  thm_store.set("CFUN_DIST_TRIANGLE_ADD", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], ∀ x' : (_) -> Cart[Real, 2], ∀ y' : (_) -> Cart[Real, 2], IN(x, s) && IN(y, s) && IN(x', s) && IN(y', s) → cfun_dist(inprod, x + y, x' + y') <= cfun_dist(inprod, x, x') + cfun_dist(inprod, y, y'))", @impconv.imp_rewrite_tac(@list.List([thm_store.get("cfun_dist"), cfun_arith(@term_syntax.parse_term("(x : (A) -> Cart[Real, 2]) + (y : (A) -> Cart[Real, 2]) - ((x' : (A) -> Cart[Real, 2]) + (y' : (A) -> Cart[Real, 2])) == x - x' + (y - y')")), thm_store.get("INPROD_TRIANGLE_INEQ2"), thm_store.get("INNER_SPACE_SUB"), thm_store.get("INPROD_SELF_POS"), @real.thm("SQRT_POS_LE"), @real.thm("SQRT_MONO_LE"), @real.thm("REAL_ABS_REFL"), @real.thm("SQRT_POW_2"), @real.thm("POW_2_SQRT")]))))
 }
 
 ///|
 /// CFUN_DIST_REFL
 fn step_444() -> Unit raise {
-  let t496 = @meson.meson_tac(@list.List([inprod_zero(), @real.sqrt_0(), real_of_complex_cx()]))
-  thm_store.set("CFUN_DIST_REFL", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], cfun_dist(inprod, x, x) == real_of_num(0))", @tactics.then_tac(@simp.rewrite_tac(@list.List([cfun_dist(), cfun_sub_refl()])), t496)))
-}
-
-///|
-/// `CFUN_DIST_REFL`
-pub fn cfun_dist_refl() -> @kernel.Thm {
-  thm_store.get("CFUN_DIST_REFL")
+  let t496 = @meson.meson_tac(@list.List([thm_store.get("INPROD_ZERO"), @real.thm("SQRT_0"), thm_store.get("REAL_OF_COMPLEX_CX")]))
+  thm_store.set("CFUN_DIST_REFL", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], cfun_dist(inprod, x, x) == real_of_num(0))", @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("cfun_dist"), thm_store.get("CFUN_SUB_REFL")])), t496)))
 }
 
 ///|
 /// CFUN_NORM_0
 fn step_445() -> Unit raise {
-  thm_store.set("CFUN_NORM_0", inner_space_prove("cfun_norm(inprod, cfun_zero) == real_of_num(0)", @meson.meson_tac(@list.List([cfun_norm(), inprod_zero(), real_of_complex_cx(), @real.sqrt_0()]))))
-}
-
-///|
-/// `CFUN_NORM_0`
-pub fn cfun_norm_0() -> @kernel.Thm {
-  thm_store.get("CFUN_NORM_0")
+  thm_store.set("CFUN_NORM_0", inner_space_prove("cfun_norm(inprod, cfun_zero) == real_of_num(0)", @meson.meson_tac(@list.List([thm_store.get("cfun_norm"), thm_store.get("INPROD_ZERO"), thm_store.get("REAL_OF_COMPLEX_CX"), @real.thm("SQRT_0")]))))
 }
 
 ///|
 /// CFUN_NORM_EQ_0
 fn step_446() -> Unit raise {
-  thm_store.set("CFUN_NORM_EQ_0", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], IN(x, s) → (cfun_norm(inprod, x) == real_of_num(0)) == equv(x, cfun_zero, inprod))", @meson.meson_tac(@list.List([cfun_norm(), @real.sqrt_eq_0(), real_of_complex_zero(), inprod_norm(), @equal.gsym(equv_zero())]))))
-}
-
-///|
-/// `CFUN_NORM_EQ_0`
-pub fn cfun_norm_eq_0() -> @kernel.Thm {
-  thm_store.get("CFUN_NORM_EQ_0")
+  thm_store.set("CFUN_NORM_EQ_0", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], IN(x, s) → (cfun_norm(inprod, x) == real_of_num(0)) == equv(x, cfun_zero, inprod))", @meson.meson_tac(@list.List([thm_store.get("cfun_norm"), @real.thm("SQRT_EQ_0"), thm_store.get("REAL_OF_COMPLEX_ZERO"), thm_store.get("INPROD_NORM"), @equal.gsym(thm_store.get("EQUV_ZERO"))]))))
 }
 
 ///|
 /// CFUN_NORM_POS_LE
 fn step_447() -> Unit raise {
-  thm_store.set("CFUN_NORM_POS_LE", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], IN(x, s) → real_of_num(0) <= cfun_norm(inprod, x))", @meson.meson_tac(@list.List([cfun_norm(), @real.sqrt_pos_le(), inprod_self_pos()]))))
-}
-
-///|
-/// `CFUN_NORM_POS_LE`
-pub fn cfun_norm_pos_le() -> @kernel.Thm {
-  thm_store.get("CFUN_NORM_POS_LE")
+  thm_store.set("CFUN_NORM_POS_LE", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], IN(x, s) → real_of_num(0) <= cfun_norm(inprod, x))", @meson.meson_tac(@list.List([thm_store.get("cfun_norm"), @real.thm("SQRT_POS_LE"), thm_store.get("INPROD_SELF_POS")]))))
 }
 
 ///|
 /// CFUN_NORM_POW2
 fn step_448() -> Unit raise {
-  thm_store.set("CFUN_NORM_POW2", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], IN(x, s) → pow(cfun_norm(inprod, x), 2) == real_of_complex(inprod(x, x)))", @meson.meson_tac(@list.List([cfun_norm(), @real.sqrt_pow_2(), inprod_self_pos()]))))
-}
-
-///|
-/// `CFUN_NORM_POW2`
-pub fn cfun_norm_pow2() -> @kernel.Thm {
-  thm_store.get("CFUN_NORM_POW2")
+  thm_store.set("CFUN_NORM_POW2", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], IN(x, s) → pow(cfun_norm(inprod, x), 2) == real_of_complex(inprod(x, x)))", @meson.meson_tac(@list.List([thm_store.get("cfun_norm"), @real.thm("SQRT_POW_2"), thm_store.get("INPROD_SELF_POS")]))))
 }
 
 ///|
 /// CFUN_NORM_INPROD_0
 fn step_449() -> Unit raise {
-  thm_store.set("CFUN_NORM_INPROD_0", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], IN(x, s) → (cfun_norm(inprod, x) == real_of_num(0)) == (real_of_complex(inprod(x, x)) == real_of_num(0)))", @meson.meson_tac(@list.List([cfun_norm(), inprod_self_pos(), @real.sqrt_eq_0()]))))
-}
-
-///|
-/// `CFUN_NORM_INPROD_0`
-pub fn cfun_norm_inprod_0() -> @kernel.Thm {
-  thm_store.get("CFUN_NORM_INPROD_0")
+  thm_store.set("CFUN_NORM_INPROD_0", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], IN(x, s) → (cfun_norm(inprod, x) == real_of_num(0)) == (real_of_complex(inprod(x, x)) == real_of_num(0)))", @meson.meson_tac(@list.List([thm_store.get("cfun_norm"), thm_store.get("INPROD_SELF_POS"), @real.thm("SQRT_EQ_0")]))))
 }
 
 ///|
 /// CFUN_NORM_NZ
 fn step_450() -> Unit raise {
-  let t497 = @meson.meson_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("(y : Real) <= (x : Real) → !(x == y) == (y < x)")), cfun_norm_pos_le()]))
-  thm_store.set("CFUN_NORM_NZ", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], IN(x, s) → !equv(x, cfun_zero, inprod) == (real_of_num(0) < cfun_norm(inprod, x)))", @tactics.then_tac(@impconv.imp_rewrite_tac(@list.List([@equal.gsym(cfun_norm_eq_0())])), t497)))
-}
-
-///|
-/// `CFUN_NORM_NZ`
-pub fn cfun_norm_nz() -> @kernel.Thm {
-  thm_store.get("CFUN_NORM_NZ")
+  let t497 = @meson.meson_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("(y : Real) <= (x : Real) → !(x == y) == (y < x)")), thm_store.get("CFUN_NORM_POS_LE")]))
+  thm_store.set("CFUN_NORM_NZ", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], IN(x, s) → !equv(x, cfun_zero, inprod) == (real_of_num(0) < cfun_norm(inprod, x)))", @tactics.then_tac(@impconv.imp_rewrite_tac(@list.List([@equal.gsym(thm_store.get("CFUN_NORM_EQ_0"))])), t497)))
 }
 
 ///|
 /// CFUN_NORM_SMUL
 fn step_451() -> Unit raise {
-  let t500 = @impconv.imp_rewrite_tac(@list.List([@complexes.real_cx(), inprod_self_real(), real_of_complex_mul(), real_of_complex_cx(), @real.sqrt_mul(), inprod_self_pos(), @real.real_le_pow_2(), @real.pow_2_sqrt(), @vectors.norm_pos_le()]))
-  let t498 = @equal.gsym(@realarith.real_pow_2())
-  let t499 = @simp.rewrite_tac(@list.List([@complexes.complex_mul_assoc(), @complexes.complex_mul_cnj(), @complexes.complex_pow_2(), @equal.gsym(@complexes.cx_mul()), t498]))
-  thm_store.set("CFUN_NORM_SMUL", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], ∀ a : Cart[Real, 2], IN(x, s) → cfun_norm(inprod, cfun_smul(a, x)) == norm(a) * cfun_norm(inprod, x))", @tactics.then_tac(@tactics.then_tac(@impconv.imp_rewrite_tac(@list.List([cfun_norm(), inprod_rsmul(), inprod_lsmul(), inner_space_smul()])), t499), t500)))
-}
-
-///|
-/// `CFUN_NORM_SMUL`
-pub fn cfun_norm_smul() -> @kernel.Thm {
-  thm_store.get("CFUN_NORM_SMUL")
+  let t500 = @impconv.imp_rewrite_tac(@list.List([@complexes.thm("REAL_CX"), thm_store.get("INPROD_SELF_REAL"), thm_store.get("REAL_OF_COMPLEX_MUL"), thm_store.get("REAL_OF_COMPLEX_CX"), @real.thm("SQRT_MUL"), thm_store.get("INPROD_SELF_POS"), @real.thm("REAL_LE_POW_2"), @real.thm("POW_2_SQRT"), @vectors.thm("NORM_POS_LE")]))
+  let t498 = @equal.gsym(@realarith.thm("REAL_POW_2"))
+  let t499 = @simp.rewrite_tac(@list.List([@complexes.thm("COMPLEX_MUL_ASSOC"), @complexes.thm("COMPLEX_MUL_CNJ"), @complexes.thm("COMPLEX_POW_2"), @equal.gsym(@complexes.thm("CX_MUL")), t498]))
+  thm_store.set("CFUN_NORM_SMUL", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], ∀ a : Cart[Real, 2], IN(x, s) → cfun_norm(inprod, cfun_smul(a, x)) == norm(a) * cfun_norm(inprod, x))", @tactics.then_tac(@tactics.then_tac(@impconv.imp_rewrite_tac(@list.List([thm_store.get("cfun_norm"), thm_store.get("INPROD_RSMUL"), thm_store.get("INPROD_LSMUL"), thm_store.get("INNER_SPACE_SMUL")])), t499), t500)))
 }
 
 ///|
 /// CFUN_DIST_NZ
 fn step_452() -> Unit raise {
-  let t502 = @meson.meson_tac(@list.List([cfun_norm_nz(), equv_sub_zero(), inner_space_sub()]))
-  let t501 = @simp.rewrite_tac(@list.List([cfun_dist(), @equal.gsym(cfun_norm())]))
-  thm_store.set("CFUN_DIST_NZ", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], IN(x, s) && IN(y, s) → !equv(x, y, inprod) == (real_of_num(0) < cfun_dist(inprod, x, y)))", @tactics.then_tac(@tactics.then_tac(@simp.once_rewrite_tac(@list.List([@equal.gsym(cfun_sub_0())])), t501), t502)))
-}
-
-///|
-/// `CFUN_DIST_NZ`
-pub fn cfun_dist_nz() -> @kernel.Thm {
-  thm_store.get("CFUN_DIST_NZ")
+  let t502 = @meson.meson_tac(@list.List([thm_store.get("CFUN_NORM_NZ"), thm_store.get("EQUV_SUB_ZERO"), thm_store.get("INNER_SPACE_SUB")]))
+  let t501 = @simp.rewrite_tac(@list.List([thm_store.get("cfun_dist"), @equal.gsym(thm_store.get("cfun_norm"))]))
+  thm_store.set("CFUN_DIST_NZ", inner_space_prove("(∀ x : (_) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], IN(x, s) && IN(y, s) → !equv(x, y, inprod) == (real_of_num(0) < cfun_dist(inprod, x, y)))", @tactics.then_tac(@tactics.then_tac(@simp.once_rewrite_tac(@list.List([@equal.gsym(thm_store.get("CFUN_SUB_0"))])), t501), t502)))
 }
 
 ///|
@@ -6037,293 +3673,167 @@ fn step_453() -> Unit raise {
 }
 
 ///|
-/// `cfun_sum`
-pub fn cfun_sum() -> @kernel.Thm {
-  thm_store.get("cfun_sum")
-}
-
-///|
 /// NEUTRAL_CFUN_ADD
 fn step_454() -> Unit raise {
-  let t504 = @meson.meson_tac(@list.List([cfun_add_lid(), cfun_add_rid()]))
-  let t503 = @tactics.match_mp_tac(@class.select_unique())
-  let t505 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@iterate.neutral()])), t503), t504)
+  let t504 = @meson.meson_tac(@list.List([thm_store.get("CFUN_ADD_LID"), thm_store.get("CFUN_ADD_RID")]))
+  let t503 = @tactics.match_mp_tac(@class.thm("SELECT_UNIQUE"))
+  let t505 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@iterate.thm("neutral")])), t503), t504)
   thm_store.set("NEUTRAL_CFUN_ADD", @tactics.prove(@term_syntax.parse_term("(neutral : (((_) -> Cart[Real, 2], (_) -> Cart[Real, 2], _) -> Cart[Real, 2], _) -> Cart[Real, 2])((op_plus : ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2], _) -> Cart[Real, 2])) == (cfun_zero : (_) -> Cart[Real, 2])"), t505))
-}
-
-///|
-/// `NEUTRAL_CFUN_ADD`
-pub fn neutral_cfun_add() -> @kernel.Thm {
-  thm_store.get("NEUTRAL_CFUN_ADD")
 }
 
 ///|
 /// MONOIDAL_CFUN_ADD
 fn step_455() -> Unit raise {
-  let t506 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@iterate.monoidal(), neutral_cfun_add()])), cfun_arith_tac)
+  let t506 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@iterate.thm("monoidal"), thm_store.get("NEUTRAL_CFUN_ADD")])), cfun_arith_tac)
   thm_store.set("MONOIDAL_CFUN_ADD", @tactics.prove(@term_syntax.parse_term("(monoidal : (((_) -> Cart[Real, 2], (_) -> Cart[Real, 2], _) -> Cart[Real, 2]) -> Bool)((op_plus : ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2], _) -> Cart[Real, 2]))"), t506))
-}
-
-///|
-/// `MONOIDAL_CFUN_ADD`
-pub fn monoidal_cfun_add() -> @kernel.Thm {
-  thm_store.get("MONOIDAL_CFUN_ADD")
 }
 
 ///|
 /// CFUN_SUM_CLAUSES
 fn step_456() -> Unit raise {
-  let t508 = @meson.meson_tac(@list.List([@iterate.iterate_clauses(), monoidal_cfun_add()]))
-  let t507 = @simp.once_rewrite_tac(@list.List([@theorems.swap_forall_thm()]))
-  let t509 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([cfun_sum(), @equal.gsym(neutral_cfun_add())])), t507), t508)
+  let t508 = @meson.meson_tac(@list.List([@iterate.thm("ITERATE_CLAUSES"), thm_store.get("MONOIDAL_CFUN_ADD")]))
+  let t507 = @simp.once_rewrite_tac(@list.List([@theorems.thm("SWAP_FORALL_THM")]))
+  let t509 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("cfun_sum"), @equal.gsym(thm_store.get("NEUTRAL_CFUN_ADD"))])), t507), t508)
   thm_store.set("CFUN_SUM_CLAUSES", @tactics.prove(@term_syntax.parse_term("(∀ f : (_, _) -> Cart[Real, 2], cfun_sum({}, f) == cfun_zero) && (∀ x : _, ∀ f : (_, _) -> Cart[Real, 2], ∀ s : (_) -> Bool, FINITE(s) → cfun_sum(INSERT(x, s), f) == (if IN(x, s) { cfun_sum(s, f) } else { f(x) + cfun_sum(s, f) }))"), t509))
-}
-
-///|
-/// `CFUN_SUM_CLAUSES`
-pub fn cfun_sum_clauses() -> @kernel.Thm {
-  thm_store.get("CFUN_SUM_CLAUSES")
 }
 
 ///|
 /// CFUN_SUM_CLAUSES_NUMSEG
 fn step_457() -> Unit raise {
-  let t511 = @drule.match_mp(@iterate.iterate_clauses_numseg())(monoidal_cfun_add())
-  let t510 = @equal.gsym(cfun_sum())
-  thm_store.set("CFUN_SUM_CLAUSES_NUMSEG", @simp.rewrite_rule(@list.List([@equal.gsym(neutral_cfun_add()), t510]))(t511))
-}
-
-///|
-/// `CFUN_SUM_CLAUSES_NUMSEG`
-pub fn cfun_sum_clauses_numseg() -> @kernel.Thm {
-  thm_store.get("CFUN_SUM_CLAUSES_NUMSEG")
+  let t511 = @drule.match_mp(@iterate.thm("ITERATE_CLAUSES_NUMSEG"))(thm_store.get("MONOIDAL_CFUN_ADD"))
+  let t510 = @equal.gsym(thm_store.get("cfun_sum"))
+  thm_store.set("CFUN_SUM_CLAUSES_NUMSEG", @simp.rewrite_rule(@list.List([@equal.gsym(thm_store.get("NEUTRAL_CFUN_ADD")), t510]))(t511))
 }
 
 ///|
 /// CFUN_SUM_CLAUSES_LEFT
 fn step_458() -> Unit raise {
-  let t512 = @tactics.then_tac(@simp.simp_tac(@list.List([@equal.gsym(@iterate.numseg_lrec()), cfun_sum_clauses(), @iterate.finite_numseg(), @iterate.in_numseg()])), @int.arith_tac)
+  let t512 = @tactics.then_tac(@simp.simp_tac(@list.List([@equal.gsym(@iterate.thm("NUMSEG_LREC")), thm_store.get("CFUN_SUM_CLAUSES"), @iterate.thm("FINITE_NUMSEG"), @iterate.thm("IN_NUMSEG")])), @int.arith_tac)
   thm_store.set("CFUN_SUM_CLAUSES_LEFT", @tactics.prove(@term_syntax.parse_term("∀ f : (Num, _) -> Cart[Real, 2], ∀ m : Num, ∀ n : Num, m <= n → cfun_sum(op_dot_dot(m, n), f) == f(m) + cfun_sum(op_dot_dot(m + 1, n), f)"), t512))
-}
-
-///|
-/// `CFUN_SUM_CLAUSES_LEFT`
-pub fn cfun_sum_clauses_left() -> @kernel.Thm {
-  thm_store.get("CFUN_SUM_CLAUSES_LEFT")
 }
 
 ///|
 /// CFUN_SUM_IMAGE
 fn step_459() -> Unit raise {
-  let t514 = @simp.rewrite_tac(@list.List([monoidal_cfun_add()]))
-  let t513 = @tactics.match_mp_tac(@iterate.iterate_image())
-  let t515 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([cfun_sum(), @equal.gsym(neutral_cfun_add())])), t513), t514)
+  let t514 = @simp.rewrite_tac(@list.List([thm_store.get("MONOIDAL_CFUN_ADD")]))
+  let t513 = @tactics.match_mp_tac(@iterate.thm("ITERATE_IMAGE"))
+  let t515 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("cfun_sum"), @equal.gsym(thm_store.get("NEUTRAL_CFUN_ADD"))])), t513), t514)
   thm_store.set("CFUN_SUM_IMAGE", @tactics.prove(@term_syntax.parse_term("∀ f : (_) -> _, ∀ g : (_, _) -> Cart[Real, 2], ∀ s : (_) -> Bool, (∀ x : _, ∀ y : _, IN(x, s) && IN(y, s) && f(x) == f(y) → x == y) → cfun_sum(IMAGE(f, s), g) == cfun_sum(s, o(g, f))"), t515))
-}
-
-///|
-/// `CFUN_SUM_IMAGE`
-pub fn cfun_sum_image() -> @kernel.Thm {
-  thm_store.get("CFUN_SUM_IMAGE")
 }
 
 ///|
 /// NUMSEG_EMPTY_IMP
 fn step_460() -> Unit raise {
-  let t516 = @simp.simp_tac(@list.List([@iterate.numseg_empty()]))
+  let t516 = @simp.simp_tac(@list.List([@iterate.thm("NUMSEG_EMPTY")]))
   thm_store.set("NUMSEG_EMPTY_IMP", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, n < m → op_dot_dot(m, n) == {}"), t516))
-}
-
-///|
-/// `NUMSEG_EMPTY_IMP`
-pub fn numseg_empty_imp() -> @kernel.Thm {
-  thm_store.get("NUMSEG_EMPTY_IMP")
 }
 
 ///|
 /// CFUN_SUM_TRIV_NUMSEG
 fn step_461() -> Unit raise {
-  let t517 = @simp.simp_tac(@list.List([numseg_empty_imp(), cfun_sum_clauses()]))
+  let t517 = @simp.simp_tac(@list.List([thm_store.get("NUMSEG_EMPTY_IMP"), thm_store.get("CFUN_SUM_CLAUSES")]))
   thm_store.set("CFUN_SUM_TRIV_NUMSEG", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ f : (Num, _) -> Cart[Real, 2], n < m → cfun_sum(op_dot_dot(m, n), f) == cfun_zero"), t517))
-}
-
-///|
-/// `CFUN_SUM_TRIV_NUMSEG`
-pub fn cfun_sum_triv_numseg() -> @kernel.Thm {
-  thm_store.get("CFUN_SUM_TRIV_NUMSEG")
 }
 
 ///|
 /// CFUN_SUM_OFFSET
 fn step_462() -> Unit raise {
-  let t518 = @simp.rewrite_tac(@list.List([@trivia.o_def()]))
-  let t519 = @tactics.then_tac(@simp.simp_tac(@list.List([@iterate.numseg_offset_image(), cfun_sum_image(), @arith.eq_add_rcancel(), @iterate.finite_numseg()])), t518)
+  let t518 = @simp.rewrite_tac(@list.List([@trivia.thm("o_DEF")]))
+  let t519 = @tactics.then_tac(@simp.simp_tac(@list.List([@iterate.thm("NUMSEG_OFFSET_IMAGE"), thm_store.get("CFUN_SUM_IMAGE"), @arith.thm("EQ_ADD_RCANCEL"), @iterate.thm("FINITE_NUMSEG")])), t518)
   thm_store.set("CFUN_SUM_OFFSET", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ f : (Num, _) -> Cart[Real, 2], ∀ m : Num, ∀ n : Num, cfun_sum(op_dot_dot(m + p, n + p), f) == cfun_sum(op_dot_dot(m, n), (i : Num) => f(i + p))"), t519))
-}
-
-///|
-/// `CFUN_SUM_OFFSET`
-pub fn cfun_sum_offset() -> @kernel.Thm {
-  thm_store.get("CFUN_SUM_OFFSET")
 }
 
 ///|
 /// CFUN_SUM_OFFSET_0
 fn step_463() -> Unit raise {
-  let t520 = @simp.simp_tac(@list.List([@equal.gsym(cfun_sum_offset()), @arith.add_clauses(), @arith.sub_add()]))
+  let t520 = @simp.simp_tac(@list.List([@equal.gsym(thm_store.get("CFUN_SUM_OFFSET")), @arith.thm("ADD_CLAUSES"), @arith.thm("SUB_ADD")]))
   thm_store.set("CFUN_SUM_OFFSET_0", @tactics.prove(@term_syntax.parse_term("∀ f : (Num, _) -> Cart[Real, 2], ∀ m : Num, ∀ n : Num, m <= n → cfun_sum(op_dot_dot(m, n), f) == cfun_sum(op_dot_dot(0, n - m), (i : Num) => f(i + m))"), t520))
-}
-
-///|
-/// `CFUN_SUM_OFFSET_0`
-pub fn cfun_sum_offset_0() -> @kernel.Thm {
-  thm_store.get("CFUN_SUM_OFFSET_0")
 }
 
 ///|
 /// CFUN_SUM_CONST
 fn step_464() -> Unit raise {
   let t522 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t521 = @simp.simp_tac(@list.List([cfun_sum_clauses(), @sets.card_clauses(), @equal.gsym(@real.real_of_num_suc())]))
-  let t523 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.match_mp_tac(@sets.finite_induct_strong())), t521), t522), cfun_arith_tac)
+  let t521 = @simp.simp_tac(@list.List([thm_store.get("CFUN_SUM_CLAUSES"), @sets.thm("CARD_CLAUSES"), @equal.gsym(@real.thm("REAL_OF_NUM_SUC"))]))
+  let t523 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.match_mp_tac(@sets.thm("FINITE_INDUCT_STRONG"))), t521), t522), cfun_arith_tac)
   thm_store.set("CFUN_SUM_CONST", @tactics.prove(@term_syntax.parse_term("∀ c : (_) -> Cart[Real, 2], ∀ s : (_) -> Bool, FINITE(s) → cfun_sum(s, (n : _) => c) == cfun_smul(Cx(real_of_num(CARD(s))), c)"), t523))
-}
-
-///|
-/// `CFUN_SUM_CONST`
-pub fn cfun_sum_const() -> @kernel.Thm {
-  thm_store.get("CFUN_SUM_CONST")
 }
 
 ///|
 /// CFUN_SUM_EQ_0
 fn step_465() -> Unit raise {
-  let t524 = @simp.simp_tac(@list.List([@iterate.iterate_eq_neutral(), monoidal_cfun_add()]))
-  let t525 = @tactics.then_tac(@simp.rewrite_tac(@list.List([cfun_sum(), @equal.gsym(neutral_cfun_add())])), t524)
+  let t524 = @simp.simp_tac(@list.List([@iterate.thm("ITERATE_EQ_NEUTRAL"), thm_store.get("MONOIDAL_CFUN_ADD")]))
+  let t525 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("cfun_sum"), @equal.gsym(thm_store.get("NEUTRAL_CFUN_ADD"))])), t524)
   thm_store.set("CFUN_SUM_EQ_0", @tactics.prove(@term_syntax.parse_term("∀ f : (A, _) -> Cart[Real, 2], ∀ s : (A) -> Bool, (∀ x : A, IN(x, s) → f(x) == cfun_zero) → cfun_sum(s, f) == cfun_zero"), t525))
-}
-
-///|
-/// `CFUN_SUM_EQ_0`
-pub fn cfun_sum_eq_0() -> @kernel.Thm {
-  thm_store.get("CFUN_SUM_EQ_0")
 }
 
 ///|
 /// CFUN_SUM_0
 fn step_466() -> Unit raise {
-  let t526 = @simp.simp_tac(@list.List([cfun_sum_eq_0()]))
+  let t526 = @simp.simp_tac(@list.List([thm_store.get("CFUN_SUM_EQ_0")]))
   thm_store.set("CFUN_SUM_0", @tactics.prove(@term_syntax.parse_term("∀ s : (A) -> Bool, (cfun_sum : ((A) -> Bool, (A, _) -> Cart[Real, 2], _) -> Cart[Real, 2])(s, (n : A) => (cfun_zero : (_) -> Cart[Real, 2])) == (cfun_zero : (_) -> Cart[Real, 2])"), t526))
-}
-
-///|
-/// `CFUN_SUM_0`
-pub fn cfun_sum_0() -> @kernel.Thm {
-  thm_store.get("CFUN_SUM_0")
 }
 
 ///|
 /// CFUN_SUM_EQ
 fn step_467() -> Unit raise {
-  let t528 = @simp.rewrite_tac(@list.List([monoidal_cfun_add()]))
-  let t527 = @tactics.match_mp_tac(@iterate.iterate_eq())
-  let t529 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([cfun_sum()])), t527), t528)
+  let t528 = @simp.rewrite_tac(@list.List([thm_store.get("MONOIDAL_CFUN_ADD")]))
+  let t527 = @tactics.match_mp_tac(@iterate.thm("ITERATE_EQ"))
+  let t529 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("cfun_sum")])), t527), t528)
   thm_store.set("CFUN_SUM_EQ", @tactics.prove(@term_syntax.parse_term("∀ f : (_, _) -> Cart[Real, 2], ∀ g : (_, _) -> Cart[Real, 2], ∀ s : (_) -> Bool, (∀ x : _, IN(x, s) → f(x) == g(x)) → cfun_sum(s, f) == cfun_sum(s, g)"), t529))
-}
-
-///|
-/// `CFUN_SUM_EQ`
-pub fn cfun_sum_eq() -> @kernel.Thm {
-  thm_store.get("CFUN_SUM_EQ")
 }
 
 ///|
 /// CFUN_SUM_SING
 fn step_468() -> Unit raise {
-  let t530 = @simp.simp_tac(@list.List([cfun_sum_clauses(), @sets.finite_rules(), @sets.not_in_empty(), cfun_add_rid()]))
+  let t530 = @simp.simp_tac(@list.List([thm_store.get("CFUN_SUM_CLAUSES"), @sets.thm("FINITE_RULES"), @sets.thm("NOT_IN_EMPTY"), thm_store.get("CFUN_ADD_RID")]))
   thm_store.set("CFUN_SUM_SING", @tactics.prove(@term_syntax.parse_term("∀ f : (_, _) -> Cart[Real, 2], ∀ x : _, cfun_sum({x}, f) == f(x)"), t530))
-}
-
-///|
-/// `CFUN_SUM_SING`
-pub fn cfun_sum_sing() -> @kernel.Thm {
-  thm_store.get("CFUN_SUM_SING")
 }
 
 ///|
 /// CFUN_SUM_SING_NUMSEG
 fn step_469() -> Unit raise {
-  let t531 = @simp.simp_tac(@list.List([cfun_sum_sing(), @iterate.numseg_sing()]))
+  let t531 = @simp.simp_tac(@list.List([thm_store.get("CFUN_SUM_SING"), @iterate.thm("NUMSEG_SING")]))
   thm_store.set("CFUN_SUM_SING_NUMSEG", @tactics.prove(@term_syntax.parse_term("∀ f : (Num, _) -> Cart[Real, 2], ∀ n : Num, cfun_sum(op_dot_dot(n, n), f) == f(n)"), t531))
-}
-
-///|
-/// `CFUN_SUM_SING_NUMSEG`
-pub fn cfun_sum_sing_numseg() -> @kernel.Thm {
-  thm_store.get("CFUN_SUM_SING_NUMSEG")
 }
 
 ///|
 /// CFUN_SUM_EQ_NUMSEG
 fn step_470() -> Unit raise {
-  let t532 = @meson.meson_tac(@list.List([cfun_sum_eq(), @iterate.finite_numseg(), @iterate.in_numseg()]))
+  let t532 = @meson.meson_tac(@list.List([thm_store.get("CFUN_SUM_EQ"), @iterate.thm("FINITE_NUMSEG"), @iterate.thm("IN_NUMSEG")]))
   thm_store.set("CFUN_SUM_EQ_NUMSEG", @tactics.prove(@term_syntax.parse_term("∀ f : (Num, _) -> Cart[Real, 2], ∀ g : (Num, _) -> Cart[Real, 2], ∀ m : Num, ∀ n : Num, (∀ i : Num, m <= i && i <= n → f(i) == g(i)) → cfun_sum(op_dot_dot(m, n), f) == cfun_sum(op_dot_dot(m, n), g)"), t532))
-}
-
-///|
-/// `CFUN_SUM_EQ_NUMSEG`
-pub fn cfun_sum_eq_numseg() -> @kernel.Thm {
-  thm_store.get("CFUN_SUM_EQ_NUMSEG")
 }
 
 ///|
 /// CFUN_SUM_IN_SPC
 fn step_471() -> Unit raise {
-  let t536 = @simp.asm_simp_tac(@list.List([cfun_subspace_zero(), cfun_subspace_add()]))
-  let t535 = @simp.simp_tac(@list.List([cfun_sum_clauses()]))
-  let t534 = @tactics.match_mp_tac(@sets.finite_induct_strong())
-  let t533 = @simp.simp_tac(@list.List([@theorems.imp_conj(), @theorems.right_forall_imp_thm()]))
+  let t536 = @simp.asm_simp_tac(@list.List([thm_store.get("CFUN_SUBSPACE_ZERO"), thm_store.get("CFUN_SUBSPACE_ADD")]))
+  let t535 = @simp.simp_tac(@list.List([thm_store.get("CFUN_SUM_CLAUSES")]))
+  let t534 = @tactics.match_mp_tac(@sets.thm("FINITE_INDUCT_STRONG"))
+  let t533 = @simp.simp_tac(@list.List([@theorems.thm("IMP_CONJ"), @theorems.thm("RIGHT_FORALL_IMP_THM")]))
   let t537 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.disch_tac), t533), t534), t535), t536)
   thm_store.set("CFUN_SUM_IN_SPC", @tactics.prove(@term_syntax.parse_term("∀ g : (_, _) -> Cart[Real, 2], ∀ spc : ((_) -> Cart[Real, 2]) -> Bool, is_cfun_subspace(spc) && (∀ n : _, IN(g(n), spc)) → (∀ s : (_) -> Bool, FINITE(s) → IN(cfun_sum(s, g), spc))"), t537))
 }
 
 ///|
-/// `CFUN_SUM_IN_SPC`
-pub fn cfun_sum_in_spc() -> @kernel.Thm {
-  thm_store.get("CFUN_SUM_IN_SPC")
-}
-
-///|
 /// SLINEAR_CFUN_SUM
 fn step_472() -> Unit raise {
-  let t545 = @simp.asm_simp_tac(@list.List([cfun_sum_in_spc(), @trivia.o_def()]))
-  let t542 = @impconv.imp_rewrite_tac(@list.List([slincop_add()]))
-  let t543 = @list.List([@meson.asm_meson_tac(@list.List([slincop_cfun_zero()])), t542])
+  let t545 = @simp.asm_simp_tac(@list.List([thm_store.get("CFUN_SUM_IN_SPC"), @trivia.thm("o_DEF")]))
+  let t542 = @impconv.imp_rewrite_tac(@list.List([thm_store.get("SLINCOP_ADD")]))
+  let t543 = @list.List([@meson.asm_meson_tac(@list.List([thm_store.get("SLINCOP_CFUN_ZERO")])), t542])
   let t541 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t540 = @simp.simp_tac(@list.List([cfun_sum_clauses()]))
-  let t539 = @tactics.match_mp_tac(@sets.finite_induct_strong())
-  let t538 = @simp.simp_tac(@list.List([@theorems.imp_conj(), @theorems.right_forall_imp_thm()]))
+  let t540 = @simp.simp_tac(@list.List([thm_store.get("CFUN_SUM_CLAUSES")]))
+  let t539 = @tactics.match_mp_tac(@sets.thm("FINITE_INDUCT_STRONG"))
+  let t538 = @simp.simp_tac(@list.List([@theorems.thm("IMP_CONJ"), @theorems.thm("RIGHT_FORALL_IMP_THM")]))
   let t546 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.disch_tac), t538), t539), t540), t541), t543), (x544 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @q.exists_tac("spc", x544)), t545)
   thm_store.set("SLINEAR_CFUN_SUM", @tactics.prove(@term_syntax.parse_term("∀ spc : ((_) -> Cart[Real, 2]) -> Bool, ∀ f : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ g : (_, _) -> Cart[Real, 2], is_cfun_subspace(spc) && (∀ n : _, IN(g(n), spc)) && is_set_linear_cop(spc, f) → (∀ s : (_) -> Bool, FINITE(s) → f(cfun_sum(s, g)) == cfun_sum(s, o(f, g)))"), t546))
 }
 
 ///|
-/// `SLINEAR_CFUN_SUM`
-pub fn slinear_cfun_sum() -> @kernel.Thm {
-  thm_store.get("SLINEAR_CFUN_SUM")
-}
-
-///|
 /// SLINEAR_CFUN_SUM_IMP
 fn step_473() -> Unit raise {
-  let t547 = @meson.meson_tac(@list.List([slinear_cfun_sum()]))
+  let t547 = @meson.meson_tac(@list.List([thm_store.get("SLINEAR_CFUN_SUM")]))
   thm_store.set("SLINEAR_CFUN_SUM_IMP", @tactics.prove(@term_syntax.parse_term("∀ spc : ((_) -> Cart[Real, 2]) -> Bool, ∀ f : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ g : (_, _) -> Cart[Real, 2], ∀ s : (_) -> Bool, is_cfun_subspace(spc) && (∀ n : _, IN(g(n), spc)) && is_set_linear_cop(spc, f) && FINITE(s) → f(cfun_sum(s, g)) == cfun_sum(s, o(f, g))"), t547))
-}
-
-///|
-/// `SLINEAR_CFUN_SUM_IMP`
-pub fn slinear_cfun_sum_imp() -> @kernel.Thm {
-  thm_store.get("SLINEAR_CFUN_SUM_IMP")
 }
 
 ///|
@@ -6331,76 +3841,46 @@ pub fn slinear_cfun_sum_imp() -> @kernel.Thm {
 fn step_474() -> Unit raise {
   let t554 = @tactics.first_assum(fn(x551 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     let th = x551
-    let t553 = @drule.match_mp(lincop_add())(th)
-    @simp.simp_tac(@list.List([@drule.match_mp(lincop_cfun_zero())(th), t553, @trivia.o_thm()]))
+    let t553 = @drule.match_mp(thm_store.get("LINCOP_ADD"))(th)
+    @simp.simp_tac(@list.List([@drule.match_mp(thm_store.get("LINCOP_CFUN_ZERO"))(th), t553, @trivia.thm("o_THM")]))
   })
-  let t550 = @simp.simp_tac(@list.List([cfun_sum_clauses()]))
-  let t549 = @tactics.match_mp_tac(@sets.finite_induct_strong())
-  let t548 = @simp.simp_tac(@list.List([@theorems.imp_conj(), @theorems.right_forall_imp_thm()]))
+  let t550 = @simp.simp_tac(@list.List([thm_store.get("CFUN_SUM_CLAUSES")]))
+  let t549 = @tactics.match_mp_tac(@sets.thm("FINITE_INDUCT_STRONG"))
+  let t548 = @simp.simp_tac(@list.List([@theorems.thm("IMP_CONJ"), @theorems.thm("RIGHT_FORALL_IMP_THM")]))
   let t555 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac), t548), @tactics.disch_tac), t549), t550), t554)
   thm_store.set("LINEAR_CFUN_SUM", @tactics.prove(@term_syntax.parse_term("∀ f : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ g : (_, _) -> Cart[Real, 2], ∀ s : (_) -> Bool, is_linear_cop(f) && FINITE(s) → f(cfun_sum(s, g)) == cfun_sum(s, o(f, g))"), t555))
 }
 
 ///|
-/// `LINEAR_CFUN_SUM`
-pub fn linear_cfun_sum() -> @kernel.Thm {
-  thm_store.get("LINEAR_CFUN_SUM")
-}
-
-///|
 /// CFUN_SUM_ADD
 fn step_475() -> Unit raise {
-  let t556 = @simp.simp_tac(@list.List([cfun_sum(), @iterate.iterate_op(), monoidal_cfun_add()]))
+  let t556 = @simp.simp_tac(@list.List([thm_store.get("cfun_sum"), @iterate.thm("ITERATE_OP"), thm_store.get("MONOIDAL_CFUN_ADD")]))
   thm_store.set("CFUN_SUM_ADD", @tactics.prove(@term_syntax.parse_term("∀ f : (_, _) -> Cart[Real, 2], ∀ g : (_, _) -> Cart[Real, 2], ∀ s : (_) -> Bool, FINITE(s) → cfun_sum(s, (x : _) => f(x) + g(x)) == cfun_sum(s, f) + cfun_sum(s, g)"), t556))
-}
-
-///|
-/// `CFUN_SUM_ADD`
-pub fn cfun_sum_add() -> @kernel.Thm {
-  thm_store.get("CFUN_SUM_ADD")
 }
 
 ///|
 /// CFUN_SUM_SMUL
 fn step_476() -> Unit raise {
-  let t557 = @equal.gsym(linear_cfun_sum())
-  let t558 = @simp.simp_tac(@list.List([@simp.rewrite_rule(@list.List([@trivia.o_def()]))(t557), scalar_lincop()]))
+  let t557 = @equal.gsym(thm_store.get("LINEAR_CFUN_SUM"))
+  let t558 = @simp.simp_tac(@list.List([@simp.rewrite_rule(@list.List([@trivia.thm("o_DEF")]))(t557), thm_store.get("SCALAR_LINCOP")]))
   let t559 = @tactics.then_tac(@simp.once_rewrite_tac(@list.List([@meson.meson(@list.List([]), @term_syntax.parse_term("cfun_smul((a : Cart[Real, 2]), (y : (A) -> Cart[Real, 2])) == ((x : (A) -> Cart[Real, 2]) => cfun_smul(a, x))(y)"))])), t558)
   thm_store.set("CFUN_SUM_SMUL", @tactics.prove(@term_syntax.parse_term("∀ f : (_, _) -> Cart[Real, 2], ∀ a : Cart[Real, 2], ∀ s : (_) -> Bool, FINITE(s) → cfun_sum(s, (x : _) => cfun_smul(a, f(x))) == cfun_smul(a, cfun_sum(s, f))"), t559))
 }
 
 ///|
-/// `CFUN_SUM_SMUL`
-pub fn cfun_sum_smul() -> @kernel.Thm {
-  thm_store.get("CFUN_SUM_SMUL")
-}
-
-///|
 /// CFUN_SUM_SUB
 fn step_477() -> Unit raise {
-  let t561 = @simp.simp_tac(@list.List([cfun_sum_smul(), cfun_sum_add()]))
-  let t560 = @simp.once_rewrite_tac(@list.List([@equal.gsym(cfun_smul_lid_neg())]))
-  let t562 = @tactics.then_tac(@tactics.then_tac(@simp.once_rewrite_tac(@list.List([cfun_sub_neg()])), t560), t561)
+  let t561 = @simp.simp_tac(@list.List([thm_store.get("CFUN_SUM_SMUL"), thm_store.get("CFUN_SUM_ADD")]))
+  let t560 = @simp.once_rewrite_tac(@list.List([@equal.gsym(thm_store.get("CFUN_SMUL_LID_NEG"))]))
+  let t562 = @tactics.then_tac(@tactics.then_tac(@simp.once_rewrite_tac(@list.List([thm_store.get("CFUN_SUB_NEG")])), t560), t561)
   thm_store.set("CFUN_SUM_SUB", @tactics.prove(@term_syntax.parse_term("∀ f : (_, _) -> Cart[Real, 2], ∀ g : (_, _) -> Cart[Real, 2], ∀ s : (_) -> Bool, FINITE(s) → cfun_sum(s, (x : _) => f(x) - g(x)) == cfun_sum(s, f) - cfun_sum(s, g)"), t562))
-}
-
-///|
-/// `CFUN_SUM_SUB`
-pub fn cfun_sum_sub() -> @kernel.Thm {
-  thm_store.get("CFUN_SUM_SUB")
 }
 
 ///|
 /// CUN_SUM_ADD_NUMSEG
 fn step_478() -> Unit raise {
-  let t563 = @simp.simp_tac(@list.List([cfun_sum_add(), @iterate.finite_numseg()]))
+  let t563 = @simp.simp_tac(@list.List([thm_store.get("CFUN_SUM_ADD"), @iterate.thm("FINITE_NUMSEG")]))
   thm_store.set("CUN_SUM_ADD_NUMSEG", @tactics.prove(@term_syntax.parse_term("∀ f : (Num, _) -> Cart[Real, 2], ∀ g : (Num, _) -> Cart[Real, 2], ∀ m : Num, ∀ n : Num, cfun_sum(op_dot_dot(m, n), (i : Num) => f(i) + g(i)) == cfun_sum(op_dot_dot(m, n), f) + cfun_sum(op_dot_dot(m, n), g)"), t563))
-}
-
-///|
-/// `CUN_SUM_ADD_NUMSEG`
-pub fn cun_sum_add_numseg() -> @kernel.Thm {
-  thm_store.get("CUN_SUM_ADD_NUMSEG")
 }
 
 ///|
@@ -6410,22 +3890,10 @@ fn step_479() -> Unit raise {
 }
 
 ///|
-/// `cfun_lim`
-pub fn cfun_lim() -> @kernel.Thm {
-  thm_store.get("cfun_lim")
-}
-
-///|
 /// CFUN_LIM_INNER_SPACE
 fn step_480() -> Unit raise {
-  let t564 = @simp.simp_tac(@list.List([forall_inner_space_thm(), cfun_lim()]))
+  let t564 = @simp.simp_tac(@list.List([thm_store.get("FORALL_INNER_SPACE_THM"), thm_store.get("cfun_lim")]))
   thm_store.set("CFUN_LIM_INNER_SPACE", @tactics.prove(@term_syntax.parse_term("∀ innerspc : (((_) -> Cart[Real, 2]) -> Bool, ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2]), ∀ f : (_, _) -> Cart[Real, 2], ∀ l : (_) -> Cart[Real, 2], ∀ net : Net[_], cfun_lim1(innerspc, f, l, net) → is_inner_space(innerspc)"), t564))
-}
-
-///|
-/// `CFUN_LIM_INNER_SPACE`
-pub fn cfun_lim_inner_space() -> @kernel.Thm {
-  thm_store.get("CFUN_LIM_INNER_SPACE")
 }
 
 ///|
@@ -6435,52 +3903,34 @@ fn step_481() -> Unit raise {
 }
 
 ///|
-/// `is_bounded`
-pub fn is_bounded() -> @kernel.Thm {
-  thm_store.get("is_bounded")
-}
-
-///|
 /// is_bounded_linear
 fn step_482() -> Unit raise {
   thm_store.set("is_bounded_linear", @pair.new_definition(@term_syntax.parse_term("(is_bounded_linear1 : ((((_) -> Cart[Real, 2]) -> Bool, ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2]), ((_) -> Cart[Real, 2], _) -> Cart[Real, 2]) -> Bool)(((s : ((_) -> Cart[Real, 2]) -> Bool), (inprod : ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2])), (h : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2])) == (is_inner_space((s, inprod)) → is_linear_cop(h) && is_closed_by(s, h) && (∃ B : Real, real_of_num(0) < B && (∀ x : (_) -> Cart[Real, 2], IN(x, s) → sqrt(real_of_complex(inprod(h(x), h(x)))) <= B * sqrt(real_of_complex(inprod(x, x))))))")))
 }
 
 ///|
-/// `is_bounded_linear`
-pub fn is_bounded_linear() -> @kernel.Thm {
-  thm_store.get("is_bounded_linear")
-}
-
-///|
 /// SCALAR_BOUNDED
 fn step_483() -> Unit raise {
-  let t570 = @tactics.then_tac((x569 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @q.exists_tac("norm(a)", x569), @impconv.imp_rewrite_tac(@list.List([@complexes.complex_norm_nz(), @realax.real_le_refl(), @equal.gsym(cfun_norm()), cfun_norm_smul()])))
-  let t568 = @meson.asm_meson_tac(@list.List([@real.sqrt_pos_le(), real_of_complex_cx(), @real.sqrt_0(), inprod_zero(), inprod_self_pos()]))
-  let t571 = @list.List([@tactics.then_tac(@tactics.then_tac((x567 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @q.exists_tac("real_of_num(1)", x567), @simp.asm_rewrite_tac(@list.List([@real.real_lt_01(), cfun_smul_lzero(), @realax.real_mul_lid()]))), t568), t570])
+  let t570 = @tactics.then_tac((x569 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @q.exists_tac("norm(a)", x569), @impconv.imp_rewrite_tac(@list.List([@complexes.thm("COMPLEX_NORM_NZ"), @realax.thm("REAL_LE_REFL"), @equal.gsym(thm_store.get("cfun_norm")), thm_store.get("CFUN_NORM_SMUL")])))
+  let t568 = @meson.asm_meson_tac(@list.List([@real.thm("SQRT_POS_LE"), thm_store.get("REAL_OF_COMPLEX_CX"), @real.thm("SQRT_0"), thm_store.get("INPROD_ZERO"), thm_store.get("INPROD_SELF_POS")]))
+  let t571 = @list.List([@tactics.then_tac(@tactics.then_tac((x567 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @q.exists_tac("real_of_num(1)", x567), @simp.asm_rewrite_tac(@list.List([@real.thm("REAL_LT_01"), thm_store.get("CFUN_SMUL_LZERO"), @realax.thm("REAL_MUL_LID")]))), t568), t570])
   let t566 = @q.asm_cases_tac("a == Cx(real_of_num(0))")
   let t565 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t572 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([forall_inner_space_thm(), is_bounded()])), t565), t566), t571)
+  let t572 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([thm_store.get("FORALL_INNER_SPACE_THM"), thm_store.get("is_bounded")])), t565), t566), t571)
   thm_store.set("SCALAR_BOUNDED", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ is_ : (((A) -> Cart[Real, 2]) -> Bool, ((A) -> Cart[Real, 2], (A) -> Cart[Real, 2]) -> Cart[Real, 2]), is_bounded1(is_, (x : (A) -> Cart[Real, 2]) => cfun_smul(a, x))"), t572))
-}
-
-///|
-/// `SCALAR_BOUNDED`
-pub fn scalar_bounded() -> @kernel.Thm {
-  thm_store.get("SCALAR_BOUNDED")
 }
 
 ///|
 /// CFUN_LIM_ULINEAR
 fn step_484() -> Unit raise {
-  let t599 = @meson.asm_meson_tac(@list.List([ulincop_sub(), inner_space_sub()]))
-  let t598 = @impconv.imp_rewrite_tac(@list.List([inner_space_sub()]))
-  let t597 = @simp.once_rewrite_tac(@list.List([@realax.real_mul_sym()]))
-  let t596 = @tactics.match_mp_tac(@simp.rewrite_rule(@list.List([@theorems.imp_conj()]))(@realarith.real_let_trans()))
-  let t595 = @impconv.imp_rewrite_tac(@list.List([@equal.gsym(@q.spec("s1", ulincop_sub())), ulincop_subspace()]))
+  let t599 = @meson.asm_meson_tac(@list.List([thm_store.get("ULINCOP_SUB"), thm_store.get("INNER_SPACE_SUB")]))
+  let t598 = @impconv.imp_rewrite_tac(@list.List([thm_store.get("INNER_SPACE_SUB")]))
+  let t597 = @simp.once_rewrite_tac(@list.List([@realax.thm("REAL_MUL_SYM")]))
+  let t596 = @tactics.match_mp_tac(@simp.rewrite_rule(@list.List([@theorems.thm("IMP_CONJ")]))(@realarith.thm("REAL_LET_TRANS")))
+  let t595 = @impconv.imp_rewrite_tac(@list.List([@equal.gsym(@q.spec("s1", thm_store.get("ULINCOP_SUB"))), thm_store.get("ULINCOP_SUBSPACE")]))
   let t593 = @simp.rewrite_tac(@list.List([]))
-  let t592 = @tactics.match_mp_tac(@simp.rewrite_rule(@list.List([@theorems.imp_conj()]))(@metric.eventually_mono()))
-  let t591 = @simp.asm_simp_tac(@list.List([@real.real_lt_div(), cfun_dist(), @real.real_lt_rdiv_eq()]))
+  let t592 = @tactics.match_mp_tac(@simp.rewrite_rule(@list.List([@theorems.thm("IMP_CONJ")]))(@metric.thm("EVENTUALLY_MONO")))
+  let t591 = @simp.asm_simp_tac(@list.List([@real.thm("REAL_LT_DIV"), thm_store.get("cfun_dist"), @real.thm("REAL_LT_RDIV_EQ")]))
   let t590 = @tactics.first_x_assum(fn(x589 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     (fn(x585 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
       let s586 = @tactics.mp_tac(x585)
@@ -6490,10 +3940,10 @@ fn step_484() -> Unit raise {
     })(((x588 : @kernel.Thm) => @q.spec("(e : Real) / (B : Real)", x588))(x589))
   })
   let t584 = @tactics.x_gen_tac(@term_syntax.parse_term("(B : Real)"))
-  let t583 = @simp.asm_rewrite_tac(@list.List([@theorems.left_imp_exists_thm()]))
+  let t583 = @simp.asm_rewrite_tac(@list.List([@theorems.thm("LEFT_IMP_EXISTS_THM")]))
   let t580 = @simp.gen_rewrite_rule(fn(x579 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     x579
-  }, @list.List([is_bounded()]))
+  }, @list.List([thm_store.get("is_bounded")]))
   let t582 = @tactics.first_x_assum(fn(x581 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     (fn(x576 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
       let s577 = @tactics.mp_tac(x576)
@@ -6503,16 +3953,10 @@ fn step_484() -> Unit raise {
     })(t580(x581))
   })
   let t575 = @tactics.x_gen_tac(@term_syntax.parse_term("(e : Real)"))
-  let t574 = @simp.simp_tac(@list.List([cfun_lim()]))
+  let t574 = @simp.simp_tac(@list.List([thm_store.get("cfun_lim")]))
   let t573 = @tactics.repeat_tac(@tactics.gen_tac)
-  let t600 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([forall_inner_space_thm()])), t573), t574), @tactics.strip_tac), t575), @tactics.disch_tac), t582), t583), t584), @tactics.strip_tac), t590), t591), t592), t593), (x594 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @q.x_gen_tac("x", x594)), t595), t596), t597), t598), t599)
+  let t600 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("FORALL_INNER_SPACE_THM")])), t573), t574), @tactics.strip_tac), t575), @tactics.disch_tac), t582), t583), t584), @tactics.strip_tac), t590), t591), t592), t593), (x594 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @q.x_gen_tac("x", x594)), t595), t596), t597), t598), t599)
   thm_store.set("CFUN_LIM_ULINEAR", @tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ h : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ s1 : ((_) -> Cart[Real, 2]) -> Bool, ∀ f : (A, _) -> Cart[Real, 2], ∀ l : (_) -> Cart[Real, 2], ∀ s : ((_) -> Cart[Real, 2]) -> Bool, ∀ inprod : ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2], cfun_lim1((s, inprod), f, l, net) && is_unbounded_linear_cop(s1, h) && (∀ x : (_) -> Cart[Real, 2], IN(x, s1) → IN(x, s) && IN(h(x), s)) && (∀ x : A, IN(f(x), s1)) && IN(l, s1) && is_bounded1((s, inprod), h) → cfun_lim1((s, inprod), (x : A) => h(f(x)), h(l), net)"), t600))
-}
-
-///|
-/// `CFUN_LIM_ULINEAR`
-pub fn cfun_lim_ulinear() -> @kernel.Thm {
-  thm_store.get("CFUN_LIM_ULINEAR")
 }
 
 ///|
@@ -6522,21 +3966,9 @@ fn step_485() -> Unit raise {
 }
 
 ///|
-/// `cfun_sums`
-pub fn cfun_sums() -> @kernel.Thm {
-  thm_store.get("cfun_sums")
-}
-
-///|
 /// cfun_infsum
 fn step_486() -> Unit raise {
   thm_store.set("cfun_infsum", @pair.new_definition(@term_syntax.parse_term("(cfun_infsum : ((((_) -> Cart[Real, 2]) -> Bool, ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2]), (Num) -> Bool, (Num, _) -> Cart[Real, 2], _) -> Cart[Real, 2])((innerspc : (((_) -> Cart[Real, 2]) -> Bool, ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2])), (s : (Num) -> Bool), (f : (Num, _) -> Cart[Real, 2])) == select((l : (_) -> Cart[Real, 2]) => cfun_sums(innerspc, f, l, s))")))
-}
-
-///|
-/// `cfun_infsum`
-pub fn cfun_infsum() -> @kernel.Thm {
-  thm_store.get("cfun_infsum")
 }
 
 ///|
@@ -6546,98 +3978,56 @@ fn step_487() -> Unit raise {
 }
 
 ///|
-/// `cfun_summable`
-pub fn cfun_summable() -> @kernel.Thm {
-  thm_store.get("cfun_summable")
-}
-
-///|
 /// CFUN_SUMS_INNER_SPACE
 fn step_488() -> Unit raise {
-  let t601 = @simp.simp_tac(@list.List([forall_inner_space_thm(), cfun_sums(), cfun_lim()]))
+  let t601 = @simp.simp_tac(@list.List([thm_store.get("FORALL_INNER_SPACE_THM"), thm_store.get("cfun_sums"), thm_store.get("cfun_lim")]))
   thm_store.set("CFUN_SUMS_INNER_SPACE", @tactics.prove(@term_syntax.parse_term("∀ innerspc : (((_) -> Cart[Real, 2]) -> Bool, ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2]), ∀ f : (Num, _) -> Cart[Real, 2], ∀ l : (_) -> Cart[Real, 2], ∀ s : (Num) -> Bool, cfun_sums(innerspc, f, l, s) → is_inner_space(innerspc)"), t601))
-}
-
-///|
-/// `CFUN_SUMS_INNER_SPACE`
-pub fn cfun_sums_inner_space() -> @kernel.Thm {
-  thm_store.get("CFUN_SUMS_INNER_SPACE")
 }
 
 ///|
 /// CFUN_SUMS_SUMMABLE
 fn step_489() -> Unit raise {
   let t602 = @meson.meson_tac(@list.List([]))
-  let t603 = @tactics.then_tac(@simp.rewrite_tac(@list.List([cfun_summable()])), t602)
+  let t603 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("cfun_summable")])), t602)
   thm_store.set("CFUN_SUMS_SUMMABLE", @tactics.prove(@term_syntax.parse_term("∀ f : (Num, _) -> Cart[Real, 2], ∀ l : (_) -> Cart[Real, 2], ∀ s : (Num) -> Bool, ∀ innerspc : (((_) -> Cart[Real, 2]) -> Bool, ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2]), cfun_sums(innerspc, f, l, s) → cfun_summable(innerspc, s, f)"), t603))
-}
-
-///|
-/// `CFUN_SUMS_SUMMABLE`
-pub fn cfun_sums_summable() -> @kernel.Thm {
-  thm_store.get("CFUN_SUMS_SUMMABLE")
 }
 
 ///|
 /// CFUN_SUMS_INFSUM
 fn step_490() -> Unit raise {
   let t604 = @meson.meson_tac(@list.List([]))
-  let t605 = @tactics.then_tac(@simp.rewrite_tac(@list.List([cfun_infsum(), cfun_summable()])), t604)
+  let t605 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("cfun_infsum"), thm_store.get("cfun_summable")])), t604)
   thm_store.set("CFUN_SUMS_INFSUM", @tactics.prove(@term_syntax.parse_term("∀ f : (Num, _) -> Cart[Real, 2], ∀ s : (Num) -> Bool, ∀ innerspc : (((_) -> Cart[Real, 2]) -> Bool, ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2]), cfun_sums(innerspc, f, cfun_infsum(innerspc, s, f), s) == cfun_summable(innerspc, s, f)"), t605))
-}
-
-///|
-/// `CFUN_SUMS_INFSUM`
-pub fn cfun_sums_infsum() -> @kernel.Thm {
-  thm_store.get("CFUN_SUMS_INFSUM")
 }
 
 ///|
 /// CFUN_SUM_RESTRICT
 fn step_491() -> Unit raise {
   let t607 = @simp.asm_simp_tac(@list.List([]))
-  let t606 = @tactics.match_mp_tac(cfun_sum_eq())
+  let t606 = @tactics.match_mp_tac(thm_store.get("CFUN_SUM_EQ"))
   let t608 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t606), t607)
   thm_store.set("CFUN_SUM_RESTRICT", @tactics.prove(@term_syntax.parse_term("∀ f : (_, _) -> Cart[Real, 2], ∀ s : (_) -> Bool, FINITE(s) → cfun_sum(s, (x : _) => if IN(x, s) { f(x) } else { cfun_zero }) == cfun_sum(s, f)"), t608))
 }
 
 ///|
-/// `CFUN_SUM_RESTRICT`
-pub fn cfun_sum_restrict() -> @kernel.Thm {
-  thm_store.get("CFUN_SUM_RESTRICT")
-}
-
-///|
 /// CFUN_SUM_SUPERSET
 fn step_492() -> Unit raise {
-  let t609 = @simp.simp_tac(@list.List([cfun_sum(), @equal.gsym(neutral_cfun_add()), @iterate.iterate_superset(), monoidal_cfun_add()]))
+  let t609 = @simp.simp_tac(@list.List([thm_store.get("cfun_sum"), @equal.gsym(thm_store.get("NEUTRAL_CFUN_ADD")), @iterate.thm("ITERATE_SUPERSET"), thm_store.get("MONOIDAL_CFUN_ADD")]))
   thm_store.set("CFUN_SUM_SUPERSET", @tactics.prove(@term_syntax.parse_term("∀ f : (_, _) -> Cart[Real, 2], ∀ u : (_) -> Bool, ∀ v : (_) -> Bool, SUBSET(u, v) && (∀ x : _, IN(x, v) && !IN(x, u) → f(x) == cfun_zero) → cfun_sum(v, f) == cfun_sum(u, f)"), t609))
-}
-
-///|
-/// `CFUN_SUM_SUPERSET`
-pub fn cfun_sum_superset() -> @kernel.Thm {
-  thm_store.get("CFUN_SUM_SUPERSET")
 }
 
 ///|
 /// CFUN_LIM_SEQUENTIALLY
 fn step_493() -> Unit raise {
   let t610 = @meson.meson_tac(@list.List([]))
-  let t611 = @tactics.then_tac(@simp.rewrite_tac(@list.List([cfun_lim(), @metric.eventually_sequentially()])), t610)
+  let t611 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("cfun_lim"), @metric.thm("EVENTUALLY_SEQUENTIALLY")])), t610)
   thm_store.set("CFUN_LIM_SEQUENTIALLY", @tactics.prove(@term_syntax.parse_term("∀ f : (Num, _) -> Cart[Real, 2], ∀ l : (_) -> Cart[Real, 2], ∀ s : ((_) -> Cart[Real, 2]) -> Bool, ∀ inprod : ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2], cfun_lim1((s, inprod), f, l, sequentially) == (is_inner_space((s, inprod)) && IN(l, s) && (∀ x : Num, IN(f(x), s)) && (∀ e : Real, real_of_num(0) < e → (∃ N : Num, ∀ n : Num, N <= n → cfun_dist(inprod, f(n), l) < e)))"), t611))
-}
-
-///|
-/// `CFUN_LIM_SEQUENTIALLY`
-pub fn cfun_lim_sequentially() -> @kernel.Thm {
-  thm_store.get("CFUN_LIM_SEQUENTIALLY")
 }
 
 ///|
 /// CFUN_LIM_NEG
 fn step_494() -> Unit raise {
-  let t632 = @impconv.imp_rewrite_tac(@list.List([cfun_arith(@term_syntax.parse_term("-(x : (A) -> Cart[Real, 2]) - -(y : (A) -> Cart[Real, 2]) == -(x - y)")), inprod_neg(), cfun_subspace_sub(), cfun_subspace_neg(), inner_space_is_subspace()]))
+  let t632 = @impconv.imp_rewrite_tac(@list.List([cfun_arith(@term_syntax.parse_term("-(x : (A) -> Cart[Real, 2]) - -(y : (A) -> Cart[Real, 2]) == -(x - y)")), thm_store.get("INPROD_NEG"), thm_store.get("CFUN_SUBSPACE_SUB"), thm_store.get("CFUN_SUBSPACE_NEG"), thm_store.get("INNER_SPACE_IS_SUBSPACE")]))
   let t631 = @simp.rewrite_tac(@list.List([]))
   let t630 = @tactics.repeat_tac(@tactics.pop_assum(fn(x627 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s628 = @tactics.mp_tac(x627)
@@ -6645,11 +4035,11 @@ fn step_494() -> Unit raise {
       s628(x629)
     }
   }))
-  let t626 = @tactics.match_mp_tac(@simp.rewrite_rule(@list.List([@theorems.imp_conj()]))(@metric.eventually_mono()))
+  let t626 = @tactics.match_mp_tac(@simp.rewrite_rule(@list.List([@theorems.thm("IMP_CONJ")]))(@metric.thm("EVENTUALLY_MONO")))
   let t625 = @simp.rewrite_tac(@list.List([]))
-  let t624 = @tactics.match_mp_tac(@theorems.mono_imp())
+  let t624 = @tactics.match_mp_tac(@theorems.thm("MONO_IMP"))
   let t623 = @tactics.x_gen_tac(@term_syntax.parse_term("(e : Real)"))
-  let t622 = @tactics.match_mp_tac(@theorems.mono_forall())
+  let t622 = @tactics.match_mp_tac(@theorems.thm("MONO_FORALL"))
   let t621 = @tactics.repeat_tac(@tactics.disch_then(@tactics.conjuncts_then2(fn(x615 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s616 = @tactics.assume_tac(x615)
     fn(x617 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
@@ -6661,27 +4051,21 @@ fn step_494() -> Unit raise {
       s619(x620)
     }
   })))
-  let t614 = @impconv.imp_rewrite_tac(@list.List([cfun_arith(@term_syntax.parse_term("-(x : (A) -> Cart[Real, 2]) - -(y : (A) -> Cart[Real, 2]) == -(x - y)")), inprod_neg(), cfun_subspace_sub(), cfun_subspace_neg(), inner_space_is_subspace()]))
-  let t613 = @simp.rewrite_tac(@list.List([cfun_lim(), cfun_dist()]))
+  let t614 = @impconv.imp_rewrite_tac(@list.List([cfun_arith(@term_syntax.parse_term("-(x : (A) -> Cart[Real, 2]) - -(y : (A) -> Cart[Real, 2]) == -(x - y)")), thm_store.get("INPROD_NEG"), thm_store.get("CFUN_SUBSPACE_SUB"), thm_store.get("CFUN_SUBSPACE_NEG"), thm_store.get("INNER_SPACE_IS_SUBSPACE")]))
+  let t613 = @simp.rewrite_tac(@list.List([thm_store.get("cfun_lim"), thm_store.get("cfun_dist")]))
   let t612 = @tactics.repeat_tac(@tactics.gen_tac)
-  let t633 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([forall_inner_space_thm()])), t612), t613), t614), t621), t622), t623), t624), t625), t626), t630), t631), t632)
+  let t633 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("FORALL_INNER_SPACE_THM")])), t612), t613), t614), t621), t622), t623), t624), t625), t626), t630), t631), t632)
   thm_store.set("CFUN_LIM_NEG", @tactics.prove(@term_syntax.parse_term("∀ net : Net[_], ∀ f : (_, _) -> Cart[Real, 2], ∀ l : (_) -> Cart[Real, 2], ∀ innerspc : (((_) -> Cart[Real, 2]) -> Bool, ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2]), cfun_lim1(innerspc, f, l, net) → cfun_lim1(innerspc, (x : _) => -f(x), -l, net)"), t633))
-}
-
-///|
-/// `CFUN_LIM_NEG`
-pub fn cfun_lim_neg() -> @kernel.Thm {
-  thm_store.get("CFUN_LIM_NEG")
 }
 
 ///|
 /// CFUN_LIM_ADD
 fn step_495() -> Unit raise {
-  let t649 = @meson.asm_meson_tac(@list.List([cfun_dist_triangle_add()]))
+  let t649 = @meson.asm_meson_tac(@list.List([thm_store.get("CFUN_DIST_TRIANGLE_ADD")]))
   let t648 = @tactics.match_mp_tac(@calc_rat.real_arith(@term_syntax.parse_term("(z : Real) <= (x : Real) + (y : Real) → x < (e : Real) / real_of_num(2) && y < e / real_of_num(2) → z < e")))
   let t647 = @simp.rewrite_tac(@list.List([]))
-  let t646 = @tactics.match_mp_tac(@simp.rewrite_rule(@list.List([@theorems.imp_conj()]))(@metric.eventually_mono()))
-  let t645 = @simp.asm_rewrite_tac(@list.List([@misc.real_half(), @theorems.imp_imp(), @equal.gsym(@metric.eventually_and())]))
+  let t646 = @tactics.match_mp_tac(@simp.rewrite_rule(@list.List([@theorems.thm("IMP_CONJ")]))(@metric.thm("EVENTUALLY_MONO")))
+  let t645 = @simp.asm_rewrite_tac(@list.List([@misc.thm("REAL_HALF"), @theorems.thm("IMP_IMP"), @equal.gsym(@metric.thm("EVENTUALLY_AND"))]))
   let t641 = @term_syntax.parse_term("(e : Real) / real_of_num(2)")
   let t644 = @tactics.repeat_tac(@tactics.first_x_assum(fn(x643 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     (fn(x638 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
@@ -6692,72 +4076,48 @@ fn step_495() -> Unit raise {
     })(((x642 : @kernel.Thm) => @bool.spec(t641, x642))(x643))
   }))
   let t637 = @tactics.x_gen_tac(@term_syntax.parse_term("(e : Real)"))
-  let t636 = @impconv.imp_rewrite_tac(@list.List([inner_space_add()]))
-  let t635 = @simp.rewrite_tac(@list.List([cfun_lim(), @theorems.conj_aci()]))
+  let t636 = @impconv.imp_rewrite_tac(@list.List([thm_store.get("INNER_SPACE_ADD")]))
+  let t635 = @simp.rewrite_tac(@list.List([thm_store.get("cfun_lim"), @theorems.thm("CONJ_ACI")]))
   let t634 = @tactics.repeat_tac(@tactics.gen_tac)
-  let t650 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([forall_inner_space_thm()])), t634), t635), t636), @tactics.strip_tac), t637), @tactics.disch_tac), t644), t645), t646), @tactics.gen_tac), t647), t648), t649)
+  let t650 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("FORALL_INNER_SPACE_THM")])), t634), t635), t636), @tactics.strip_tac), t637), @tactics.disch_tac), t644), t645), t646), @tactics.gen_tac), t647), t648), t649)
   thm_store.set("CFUN_LIM_ADD", @tactics.prove(@term_syntax.parse_term("∀ net : Net[_], ∀ f : (_, _) -> Cart[Real, 2], ∀ g : (_, _) -> Cart[Real, 2], ∀ l : (_) -> Cart[Real, 2], ∀ m : (_) -> Cart[Real, 2], ∀ innerspc : (((_) -> Cart[Real, 2]) -> Bool, ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2]), cfun_lim1(innerspc, f, l, net) && cfun_lim1(innerspc, g, m, net) → cfun_lim1(innerspc, (x : _) => f(x) + g(x), l + m, net)"), t650))
-}
-
-///|
-/// `CFUN_LIM_ADD`
-pub fn cfun_lim_add() -> @kernel.Thm {
-  thm_store.get("CFUN_LIM_ADD")
 }
 
 ///|
 /// CFUN_LIM_SUB
 fn step_496() -> Unit raise {
-  let t651 = @simp.asm_simp_tac(@list.List([cfun_lim_add(), cfun_lim_neg()]))
-  let t652 = @tactics.then_tac(@simp.rewrite_tac(@list.List([cfun_sub_neg()])), t651)
+  let t651 = @simp.asm_simp_tac(@list.List([thm_store.get("CFUN_LIM_ADD"), thm_store.get("CFUN_LIM_NEG")]))
+  let t652 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("CFUN_SUB_NEG")])), t651)
   thm_store.set("CFUN_LIM_SUB", @tactics.prove(@term_syntax.parse_term("∀ net : Net[_], ∀ f : (_, _) -> Cart[Real, 2], ∀ g : (_, _) -> Cart[Real, 2], ∀ l : (_) -> Cart[Real, 2], ∀ m : (_) -> Cart[Real, 2], ∀ innerspc : (((_) -> Cart[Real, 2]) -> Bool, ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2]), cfun_lim1(innerspc, f, l, net) && cfun_lim1(innerspc, g, m, net) → cfun_lim1(innerspc, (x : _) => f(x) - g(x), l - m, net)"), t652))
-}
-
-///|
-/// `CFUN_LIM_SUB`
-pub fn cfun_lim_sub() -> @kernel.Thm {
-  thm_store.get("CFUN_LIM_SUB")
 }
 
 ///|
 /// CFUN_LIM_CONST
 fn step_497() -> Unit raise {
-  let t653 = @impconv.imp_rewrite_tac(@list.List([cfun_lim(), cfun_dist_refl(), @metric.eventually_true()]))
+  let t653 = @impconv.imp_rewrite_tac(@list.List([thm_store.get("cfun_lim"), thm_store.get("CFUN_DIST_REFL"), @metric.thm("EVENTUALLY_TRUE")]))
   thm_store.set("CFUN_LIM_CONST", @tactics.prove(@term_syntax.parse_term("∀ net : Net[_], ∀ s : ((_) -> Cart[Real, 2]) -> Bool, ∀ inprod : ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2], ∀ y : (_) -> Cart[Real, 2], IN(y, s) && is_inner_space((s, inprod)) → cfun_lim1((s, inprod), (x : _) => y, y, net)"), t653))
-}
-
-///|
-/// `CFUN_LIM_CONST`
-pub fn cfun_lim_const() -> @kernel.Thm {
-  thm_store.get("CFUN_LIM_CONST")
 }
 
 ///|
 /// CFUN_LIM_SMUL
 fn step_498() -> Unit raise {
-  let t659 = @meson.asm_meson_tac(@list.List([inner_space_is_subspace(), cfun_subspace_smul(), cfun_add_ldistrib(), cfun_smul_assoc(), @complexes.complex_mul_sym()]))
-  let t658 = @tactics.rule_assum_tac(@simp.rewrite_rule(@list.List([cfun_lim()])))
-  let t657 = @simp.asm_simp_tac(@list.List([@simp.rewrite_rule(@list.List([@class.eta_ax()]))(scalar_bounded()), is_unbounded_linear_cop()]))
-  let t655 = @tactics.match_mp_tac(cfun_lim_ulinear())
+  let t659 = @meson.asm_meson_tac(@list.List([thm_store.get("INNER_SPACE_IS_SUBSPACE"), thm_store.get("CFUN_SUBSPACE_SMUL"), thm_store.get("CFUN_ADD_LDISTRIB"), thm_store.get("CFUN_SMUL_ASSOC"), @complexes.thm("COMPLEX_MUL_SYM")]))
+  let t658 = @tactics.rule_assum_tac(@simp.rewrite_rule(@list.List([thm_store.get("cfun_lim")])))
+  let t657 = @simp.asm_simp_tac(@list.List([@simp.rewrite_rule(@list.List([@class.thm("ETA_AX")]))(thm_store.get("SCALAR_BOUNDED")), thm_store.get("is_unbounded_linear_cop")]))
+  let t655 = @tactics.match_mp_tac(thm_store.get("CFUN_LIM_ULINEAR"))
   let t654 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t660 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([forall_inner_space_thm()])), t654), t655), (x656 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @q.exists_tac("s", x656)), t657), t658), t659)
+  let t660 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("FORALL_INNER_SPACE_THM")])), t654), t655), (x656 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @q.exists_tac("s", x656)), t657), t658), t659)
   thm_store.set("CFUN_LIM_SMUL", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ net : Net[_], ∀ f : (_, _) -> Cart[Real, 2], ∀ l : (_) -> Cart[Real, 2], ∀ innerspc : (((_) -> Cart[Real, 2]) -> Bool, ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2]), cfun_lim1(innerspc, f, l, net) → cfun_lim1(innerspc, (x : _) => cfun_smul(a, f(x)), cfun_smul(a, l), net)"), t660))
-}
-
-///|
-/// `CFUN_LIM_SMUL`
-pub fn cfun_lim_smul() -> @kernel.Thm {
-  thm_store.get("CFUN_LIM_SMUL")
 }
 
 ///|
 /// CFUN_LIM_NORM_UBOUND
 fn step_499() -> Unit raise {
   let t661 = @term_syntax.parse_term("is_inner_space(((s : ((_) -> Cart[Real, 2]) -> Bool), (inprod : ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2]))) && IN((l : (_) -> Cart[Real, 2]), s) && IN((f : (_) -> Cart[Real, 2]), s) → cfun_norm(inprod, l) <= cfun_norm(inprod, f - l) + (b : Real) || !(cfun_norm(inprod, f) <= b)")
-  let step = @meson.meson(@list.List([cfun_norm_sub_ineq(), cfun_norm_sub(), @calc_rat.real_arith(@term_syntax.parse_term("(z : Real) <= (b : Real) && (x : Real) - z <= (y : Real) → x <= y + b"))]), t661)
+  let step = @meson.meson(@list.List([thm_store.get("CFUN_NORM_SUB_INEQ"), thm_store.get("CFUN_NORM_SUB"), @calc_rat.real_arith(@term_syntax.parse_term("(z : Real) <= (b : Real) && (x : Real) - z <= (y : Real) → x <= y + b"))]), t661)
   let t696 = @simp.asm_rewrite_tac(@list.List([]))
   let t695 = @tactics.match_mp_tac(step)
-  let t694 = @simp.rewrite_tac(@list.List([@realarith.real_not_lt(), @real.real_le_sub_radd(), @class.de_morgan_thm(), cfun_dist(), @equal.gsym(cfun_norm())]))
+  let t694 = @simp.rewrite_tac(@list.List([@realarith.thm("REAL_NOT_LT"), @real.thm("REAL_LE_SUB_RADD"), @class.thm("DE_MORGAN_THM"), thm_store.get("cfun_dist"), @equal.gsym(thm_store.get("cfun_norm"))]))
   let t693 = @tactics.disch_then(@tactics.x_choose_then(@term_syntax.parse_term("(x : A)"))(fn(x690 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s691 = @tactics.mp_tac(x690)
     fn(x692 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
@@ -6765,7 +4125,7 @@ fn step_499() -> Unit raise {
     }
   }))
   let t689 = @simp.asm_rewrite_tac(@list.List([]))
-  let t686 = @drule.match_mp(@metric.eventually_happens())
+  let t686 = @drule.match_mp(@metric.thm("EVENTUALLY_HAPPENS"))
   let t688 = @tactics.disch_then(fn(x687 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     (fn(x683 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
       let s684 = @tactics.mp_tac(x683)
@@ -6774,7 +4134,7 @@ fn step_499() -> Unit raise {
       }
     })(t686(x687))
   })
-  let t681 = @equal.gsym(@metric.eventually_and())
+  let t681 = @equal.gsym(@metric.thm("EVENTUALLY_AND"))
   let t682 = @simp.rewrite_tac(@list.List([@class.taut(@term_syntax.parse_term("((p : Bool) → (q : Bool) → false) == !(p && q)")), t681]))
   let t680 = @tactics.first_x_assum(@tactics.ante_res_then(fn(x677 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s678 = @tactics.mp_tac(x677)
@@ -6788,11 +4148,11 @@ fn step_499() -> Unit raise {
       s674(x675)
     }
   }))
-  let t672 = @simp.rewrite_tac(@list.List([cfun_lim()]))
+  let t672 = @simp.rewrite_tac(@list.List([thm_store.get("cfun_lim")]))
   let t671 = @simp.rewrite_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("!((l : Real) <= (b : Real)) == (real_of_num(0) < l - b)"))]))
   let t670 = @simp.gen_rewrite_tac(fn(x669 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     x669
-  }, @list.List([@equal.gsym(@class.contrapos_thm())]))
+  }, @list.List([@equal.gsym(@class.thm("CONTRAPOS_THM"))]))
   let t668 = @tactics.disch_then(@tactics.conjuncts_then2(fn(x662 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s663 = @tactics.assume_tac(x662)
     fn(x664 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
@@ -6809,15 +4169,9 @@ fn step_499() -> Unit raise {
 }
 
 ///|
-/// `CFUN_LIM_NORM_UBOUND`
-pub fn cfun_lim_norm_ubound() -> @kernel.Thm {
-  thm_store.get("CFUN_LIM_NORM_UBOUND")
-}
-
-///|
 /// CFUN_LIM_UNIQUE
 fn step_500() -> Unit raise {
-  let t735 = @simp.asm_simp_tac(@list.List([@real.real_lt_rdiv_eq(), @real.real_le_rdiv_eq(), @real.real_of_num_lt(), @calc_num.arith()]))
+  let t735 = @simp.asm_simp_tac(@list.List([@real.thm("REAL_LT_RDIV_EQ"), @real.thm("REAL_LE_RDIV_EQ"), @real.thm("REAL_OF_NUM_LT"), @calc_num.thm("ARITH")]))
   let t734 = @tactics.disch_then(fn(x729 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let thm_1 = x729
     @tactics.assum_list(fn(x731 : @list.List[@kernel.Thm]) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
@@ -6826,9 +4180,9 @@ fn step_500() -> Unit raise {
       @tactics.mp_tac(@simp.rewrite_rule(thms)(t733))
     })
   })
-  let t728 = @simp.rewrite_tac(@list.List([cfun_dist(), @equal.gsym(cfun_norm())]))
-  let t727 = @impconv.imp_rewrite_tac(@list.List([cfun_dist_nz()]))
-  let t726 = @simp.once_rewrite_tac(@list.List([@equal.gsym(@class.contrapos_thm())]))
+  let t728 = @simp.rewrite_tac(@list.List([thm_store.get("cfun_dist"), @equal.gsym(thm_store.get("cfun_norm"))]))
+  let t727 = @impconv.imp_rewrite_tac(@list.List([thm_store.get("CFUN_DIST_NZ")]))
+  let t726 = @simp.once_rewrite_tac(@list.List([@equal.gsym(@class.thm("CONTRAPOS_THM"))]))
   let t736 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.disch_then(fn(x725 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     (fn(x721 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
       let s722 = @tactics.mp_tac(x721)
@@ -6837,15 +4191,15 @@ fn step_500() -> Unit raise {
       }
     })(((x724 : @kernel.Thm) => @q.spec("cfun_norm(inprod, l - l') / real_of_num(2)", x724))(x725))
   }), t726), t727), t728), t734), t735), @calc_rat.real_arith_tac)
-  let t720 = @meson.asm_meson_tac(@list.List([@metric.eventually()]))
-  let t719 = @impconv.imp_rewrite_tac(@list.List([cfun_norm_0(), @realarith.real_lt_imp_le()]))
+  let t720 = @meson.asm_meson_tac(@list.List([@metric.thm("eventually")]))
+  let t719 = @impconv.imp_rewrite_tac(@list.List([thm_store.get("CFUN_NORM_0"), @realarith.thm("REAL_LT_IMP_LE")]))
   let t718 = @simp.asm_rewrite_tac(@list.List([]))
   let t717 = @tactics.map_every(fn(x715 : String) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     fn(x716 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
       @q.exists_tac(x715, x716)
     }
   }, @list.List(["net", "(x : A) => (cfun_zero : (_) -> Cart[Real, 2])", "s"]))
-  let t714 = @tactics.match_mp_tac(cfun_lim_norm_ubound())
+  let t714 = @tactics.match_mp_tac(thm_store.get("CFUN_LIM_NORM_UBOUND"))
   let t737 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.disch_tac), t714), t717), t718), t719), t720), t736])
   let t713 = @q.subgoal_then("∀ e : Real, real_of_num(0) < e → cfun_norm(inprod, l - l') <= e", fn(x710 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s711 = @tactics.mp_tac(x710)
@@ -6855,9 +4209,9 @@ fn step_500() -> Unit raise {
   })
   let t709 = @tactics.disch_then(fn(x705 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     let thm = x705
-    let t707 = @drule.match_mp(cfun_lim_sub())(thm)
-    let t708 = @tactics.assume_tac(@simp.rewrite_rule(@list.List([cfun_sub_refl()]))(t707))
-    @tactics.then_tac(@tactics.assume_tac(@simp.rewrite_rule(@list.List([cfun_lim()]))(thm)), t708)
+    let t707 = @drule.match_mp(thm_store.get("CFUN_LIM_SUB"))(thm)
+    let t708 = @tactics.assume_tac(@simp.rewrite_rule(@list.List([thm_store.get("CFUN_SUB_REFL")]))(t707))
+    @tactics.then_tac(@tactics.assume_tac(@simp.rewrite_rule(@list.List([thm_store.get("cfun_lim")]))(thm)), t708)
   })
   let t704 = @tactics.disch_then(@tactics.conjuncts_then2(fn(x698 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s699 = @tactics.assume_tac(x698)
@@ -6875,109 +4229,61 @@ fn step_500() -> Unit raise {
 }
 
 ///|
-/// `CFUN_LIM_UNIQUE`
-pub fn cfun_lim_unique() -> @kernel.Thm {
-  thm_store.get("CFUN_LIM_UNIQUE")
-}
-
-///|
 /// CFUN_SERIES_ADD
 fn step_501() -> Unit raise {
-  let t739 = @simp.simp_tac(@list.List([cfun_sums(), @misc.finite_inter_numseg(), cfun_sum_add(), cfun_lim_add()]))
+  let t739 = @simp.simp_tac(@list.List([thm_store.get("cfun_sums"), @misc.thm("FINITE_INTER_NUMSEG"), thm_store.get("CFUN_SUM_ADD"), thm_store.get("CFUN_LIM_ADD")]))
   thm_store.set("CFUN_SERIES_ADD", @tactics.prove(@term_syntax.parse_term("∀ f : (Num, _) -> Cart[Real, 2], ∀ g : (Num, _) -> Cart[Real, 2], ∀ l : (_) -> Cart[Real, 2], ∀ l' : (_) -> Cart[Real, 2], ∀ s : (Num) -> Bool, ∀ innerspc : (((_) -> Cart[Real, 2]) -> Bool, ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2]), cfun_sums(innerspc, f, l, s) && cfun_sums(innerspc, g, l', s) → cfun_sums(innerspc, (n : Num) => f(n) + g(n), l + l', s)"), t739))
-}
-
-///|
-/// `CFUN_SERIES_ADD`
-pub fn cfun_series_add() -> @kernel.Thm {
-  thm_store.get("CFUN_SERIES_ADD")
 }
 
 ///|
 /// CFUN_SERIES_SUB
 fn step_502() -> Unit raise {
-  let t740 = @simp.simp_tac(@list.List([cfun_sums(), @misc.finite_inter_numseg(), cfun_sum_sub(), cfun_lim_sub()]))
+  let t740 = @simp.simp_tac(@list.List([thm_store.get("cfun_sums"), @misc.thm("FINITE_INTER_NUMSEG"), thm_store.get("CFUN_SUM_SUB"), thm_store.get("CFUN_LIM_SUB")]))
   thm_store.set("CFUN_SERIES_SUB", @tactics.prove(@term_syntax.parse_term("∀ f : (Num, _) -> Cart[Real, 2], ∀ g : (Num, _) -> Cart[Real, 2], ∀ l : (_) -> Cart[Real, 2], ∀ l' : (_) -> Cart[Real, 2], ∀ s : (Num) -> Bool, ∀ innerspc : (((_) -> Cart[Real, 2]) -> Bool, ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2]), cfun_sums(innerspc, f, l, s) && cfun_sums(innerspc, g, l', s) → cfun_sums(innerspc, (n : Num) => f(n) - g(n), l - l', s)"), t740))
-}
-
-///|
-/// `CFUN_SERIES_SUB`
-pub fn cfun_series_sub() -> @kernel.Thm {
-  thm_store.get("CFUN_SERIES_SUB")
 }
 
 ///|
 /// CFUN_SERIES_SMUL
 fn step_503() -> Unit raise {
-  let t741 = @simp.simp_tac(@list.List([cfun_sums(), @misc.finite_inter_numseg(), cfun_sum_smul(), cfun_lim_smul()]))
+  let t741 = @simp.simp_tac(@list.List([thm_store.get("cfun_sums"), @misc.thm("FINITE_INTER_NUMSEG"), thm_store.get("CFUN_SUM_SMUL"), thm_store.get("CFUN_LIM_SMUL")]))
   thm_store.set("CFUN_SERIES_SMUL", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ f : (Num, _) -> Cart[Real, 2], ∀ l : (_) -> Cart[Real, 2], ∀ s : (Num) -> Bool, ∀ innerspc : (((_) -> Cart[Real, 2]) -> Bool, ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2]), cfun_sums(innerspc, f, l, s) → cfun_sums(innerspc, (n : Num) => cfun_smul(a, f(n)), cfun_smul(a, l), s)"), t741))
-}
-
-///|
-/// `CFUN_SERIES_SMUL`
-pub fn cfun_series_smul() -> @kernel.Thm {
-  thm_store.get("CFUN_SERIES_SMUL")
 }
 
 ///|
 /// CFUN_SERIES_UNIQUE
 fn step_504() -> Unit raise {
-  let t742 = @meson.meson_tac(@list.List([@metric.trivial_limit_sequentially(), cfun_lim_unique()]))
-  let t743 = @tactics.then_tac(@simp.rewrite_tac(@list.List([cfun_sums()])), t742)
+  let t742 = @meson.meson_tac(@list.List([@metric.thm("TRIVIAL_LIMIT_SEQUENTIALLY"), thm_store.get("CFUN_LIM_UNIQUE")]))
+  let t743 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("cfun_sums")])), t742)
   thm_store.set("CFUN_SERIES_UNIQUE", @tactics.prove(@term_syntax.parse_term("∀ f : (Num, _) -> Cart[Real, 2], ∀ l : (_) -> Cart[Real, 2], ∀ l' : (_) -> Cart[Real, 2], ∀ s : (Num) -> Bool, ∀ s1 : ((_) -> Cart[Real, 2]) -> Bool, ∀ inprod : ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2], cfun_sums((s1, inprod), f, l, s) && cfun_sums((s1, inprod), f, l', s) → equv(l, l', inprod)"), t743))
-}
-
-///|
-/// `CFUN_SERIES_UNIQUE`
-pub fn cfun_series_unique() -> @kernel.Thm {
-  thm_store.get("CFUN_SERIES_UNIQUE")
 }
 
 ///|
 /// CFUN_INFSUM_UNIQUE
 fn step_505() -> Unit raise {
-  let t744 = @meson.meson_tac(@list.List([cfun_series_unique(), cfun_sums_infsum(), cfun_summable()]))
+  let t744 = @meson.meson_tac(@list.List([thm_store.get("CFUN_SERIES_UNIQUE"), thm_store.get("CFUN_SUMS_INFSUM"), thm_store.get("cfun_summable")]))
   thm_store.set("CFUN_INFSUM_UNIQUE", @tactics.prove(@term_syntax.parse_term("∀ f : (Num, _) -> Cart[Real, 2], ∀ l : (_) -> Cart[Real, 2], ∀ s : (Num) -> Bool, ∀ s1 : ((_) -> Cart[Real, 2]) -> Bool, ∀ inprod : ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2], cfun_sums((s1, inprod), f, l, s) → equv(cfun_infsum((s1, inprod), s, f), l, inprod)"), t744))
-}
-
-///|
-/// `CFUN_INFSUM_UNIQUE`
-pub fn cfun_infsum_unique() -> @kernel.Thm {
-  thm_store.get("CFUN_INFSUM_UNIQUE")
 }
 
 ///|
 /// INFSUM_IN_SPC
 fn step_506() -> Unit raise {
-  let t745 = @meson.meson_tac(@list.List([cfun_lim_unique()]))
-  let t746 = @tactics.then_tac(@simp.rewrite_tac(@list.List([cfun_summable(), cfun_lim(), cfun_infsum(), cfun_sums()])), t745)
+  let t745 = @meson.meson_tac(@list.List([thm_store.get("CFUN_LIM_UNIQUE")]))
+  let t746 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("cfun_summable"), thm_store.get("cfun_lim"), thm_store.get("cfun_infsum"), thm_store.get("cfun_sums")])), t745)
   thm_store.set("INFSUM_IN_SPC", @tactics.prove(@term_syntax.parse_term("∀ spc : ((_) -> Cart[Real, 2]) -> Bool, ∀ inprod : ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2], ∀ f : (Num, _) -> Cart[Real, 2], ∀ l : _, ∀ s : (Num) -> Bool, cfun_summable((spc, inprod), s, f) → IN(cfun_infsum((spc, inprod), s, f), spc)"), t746))
-}
-
-///|
-/// `INFSUM_IN_SPC`
-pub fn infsum_in_spc() -> @kernel.Thm {
-  thm_store.get("INFSUM_IN_SPC")
 }
 
 ///|
 /// CFUN_SERIES_0
 fn step_507() -> Unit raise {
-  let t747 = @impconv.imp_rewrite_tac(@list.List([cfun_sums(), cfun_sum_0(), cfun_lim_const(), inner_space_zero()]))
+  let t747 = @impconv.imp_rewrite_tac(@list.List([thm_store.get("cfun_sums"), thm_store.get("CFUN_SUM_0"), thm_store.get("CFUN_LIM_CONST"), thm_store.get("INNER_SPACE_ZERO")]))
   thm_store.set("CFUN_SERIES_0", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ spc : ((_) -> Cart[Real, 2]) -> Bool, ∀ inprod : ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2], is_inner_space((spc, inprod)) → cfun_sums((spc, inprod), (n : Num) => cfun_zero, cfun_zero, s)"), t747))
-}
-
-///|
-/// `CFUN_SERIES_0`
-pub fn cfun_series_0() -> @kernel.Thm {
-  thm_store.get("CFUN_SERIES_0")
 }
 
 ///|
 /// CFUN_SERIES_FINITE
 fn step_508() -> Unit raise {
-  let t763 = @meson.asm_meson_tac(@list.List([@arith.le_trans(), cfun_dist_refl()]))
-  let t762 = @simp.rewrite_tac(@list.List([@sets.extension(), @sets.in_inter(), @iterate.in_numseg(), @arith.le_0()]))
+  let t763 = @meson.asm_meson_tac(@list.List([@arith.thm("LE_TRANS"), thm_store.get("CFUN_DIST_REFL")]))
+  let t762 = @simp.rewrite_tac(@list.List([@sets.thm("EXTENSION"), @sets.thm("IN_INTER"), @iterate.thm("IN_NUMSEG"), @arith.thm("LE_0")]))
   let t761 = @tactics.subgoal_then(@term_syntax.parse_term("INTER((s : (Num) -> Bool), op_dot_dot(0, (m : Num))) == s"), fn(x759 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     let th = x759
     @simp.asm_simp_tac(@list.List([th]))
@@ -6985,10 +4291,10 @@ fn step_508() -> Unit raise {
   let t758 = @tactics.x_gen_tac(@term_syntax.parse_term("(m : Num)"))
   let t757 = @tactics.exists_tac(@term_syntax.parse_term("(n : Num)"))
   let t756 = @tactics.x_gen_tac(@term_syntax.parse_term("(e : Real)"))
-  let t755 = @impconv.imp_rewrite_tac(@list.List([cfun_sum_in_spc(), @misc.finite_inter_numseg(), inner_space_is_subspace()]))
-  let t754 = @simp.asm_rewrite_tac(@list.List([cfun_sums(), cfun_lim_sequentially()]))
+  let t755 = @impconv.imp_rewrite_tac(@list.List([thm_store.get("CFUN_SUM_IN_SPC"), @misc.thm("FINITE_INTER_NUMSEG"), thm_store.get("INNER_SPACE_IS_SUBSPACE")]))
+  let t754 = @simp.asm_rewrite_tac(@list.List([thm_store.get("cfun_sums"), thm_store.get("CFUN_LIM_SEQUENTIALLY")]))
   let t753 = @tactics.x_gen_tac(@term_syntax.parse_term("(n : Num)"))
-  let t752 = @simp.rewrite_tac(@list.List([@sets.num_finite(), @theorems.left_imp_exists_thm()]))
+  let t752 = @simp.rewrite_tac(@list.List([@sets.thm("num_FINITE"), @theorems.thm("LEFT_IMP_EXISTS_THM")]))
   let t751 = @tactics.pop_assum(fn(x748 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let thm = x748
     let t750 = @tactics.assume_tac(thm)
@@ -6999,19 +4305,13 @@ fn step_508() -> Unit raise {
 }
 
 ///|
-/// `CFUN_SERIES_FINITE`
-pub fn cfun_series_finite() -> @kernel.Thm {
-  thm_store.get("CFUN_SERIES_FINITE")
-}
-
-///|
 /// CFUN_SERIES_SLINEAR
 fn step_509() -> Unit raise {
-  let t773 = @meson.asm_meson_tac(@list.List([cfun_sum_in_spc(), ulincop_subspace(), @sets.finite_inter(), @iterate.finite_numseg()]))
-  let t771 = @tactics.match_mp_tac(cfun_lim_ulinear())
-  let t774 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.asm_simp_tac(@list.List([cfun_sums()])), t771), (x772 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @q.exists_tac("s1", x772)), t773)
-  let t770 = @meson.asm_meson_tac(@list.List([ulincop_subspace(), ulincop_add(), ulincop_smul(), is_set_linear_cop()]))
-  let t775 = @list.List([@tactics.then_tac(@impconv.imp_rewrite_tac(@list.List([@sets.finite_inter(), @iterate.finite_numseg(), @equal.gsym(@simp.rewrite_rule(@list.List([@trivia.o_def()]))(slinear_cfun_sum_imp()))])), t770), t774])
+  let t773 = @meson.asm_meson_tac(@list.List([thm_store.get("CFUN_SUM_IN_SPC"), thm_store.get("ULINCOP_SUBSPACE"), @sets.thm("FINITE_INTER"), @iterate.thm("FINITE_NUMSEG")]))
+  let t771 = @tactics.match_mp_tac(thm_store.get("CFUN_LIM_ULINEAR"))
+  let t774 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.asm_simp_tac(@list.List([thm_store.get("cfun_sums")])), t771), (x772 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @q.exists_tac("s1", x772)), t773)
+  let t770 = @meson.asm_meson_tac(@list.List([thm_store.get("ULINCOP_SUBSPACE"), thm_store.get("ULINCOP_ADD"), thm_store.get("ULINCOP_SMUL"), thm_store.get("is_set_linear_cop")]))
+  let t775 = @list.List([@tactics.then_tac(@impconv.imp_rewrite_tac(@list.List([@sets.thm("FINITE_INTER"), @iterate.thm("FINITE_NUMSEG"), @equal.gsym(@simp.rewrite_rule(@list.List([@trivia.thm("o_DEF")]))(thm_store.get("SLINEAR_CFUN_SUM_IMP")))])), t770), t774])
   let t769 = @q.subgoal_then("∀ n : Num, cfun_sum(INTER(s, op_dot_dot(0, n)), (x : _) => h(f(x))) == h(cfun_sum(INTER(s, op_dot_dot(0, n)), f))", fn(x766 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s767 = @tactics.assume_tac(x766)
     fn(x768 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
@@ -7019,94 +4319,64 @@ fn step_509() -> Unit raise {
     }
   })
   let t765 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t776 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([cfun_sums()])), t765), t769), t775)
+  let t776 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("cfun_sums")])), t765), t769), t775)
   thm_store.set("CFUN_SERIES_SLINEAR", @tactics.prove(@term_syntax.parse_term("∀ f : (Num, _) -> Cart[Real, 2], ∀ h : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ l : (_) -> Cart[Real, 2], ∀ s : (Num) -> Bool, ∀ s1 : ((_) -> Cart[Real, 2]) -> Bool, ∀ s2 : ((_) -> Cart[Real, 2]) -> Bool, ∀ inprod : ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2], cfun_sums((s2, inprod), f, l, s) && is_unbounded_linear_cop(s1, h) && is_bounded1((s2, inprod), h) && (∀ x : (_) -> Cart[Real, 2], IN(x, s1) → IN(x, s2) && IN(h(x), s2)) && (∀ n : Num, IN(f(n), s1)) && IN(l, s1) → cfun_sums((s2, inprod), (n : Num) => h(f(n)), h(l), s)"), t776))
-}
-
-///|
-/// `CFUN_SERIES_SLINEAR`
-pub fn cfun_series_slinear() -> @kernel.Thm {
-  thm_store.get("CFUN_SERIES_SLINEAR")
 }
 
 ///|
 /// CFUN_INFSUM_0
 fn step_510() -> Unit raise {
-  let t778 = @simp.asm_simp_tac(@list.List([cfun_series_0()]))
-  let t777 = @tactics.match_mp_tac(cfun_infsum_unique())
+  let t778 = @simp.asm_simp_tac(@list.List([thm_store.get("CFUN_SERIES_0")]))
+  let t777 = @tactics.match_mp_tac(thm_store.get("CFUN_INFSUM_UNIQUE"))
   let t779 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t777), t778)
   thm_store.set("CFUN_INFSUM_0", @tactics.prove(@term_syntax.parse_term("∀ spc : ((_) -> Cart[Real, 2]) -> Bool, ∀ inprod : ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2], ∀ s : (Num) -> Bool, is_inner_space((spc, inprod)) → equv(cfun_infsum((spc, inprod), s, (i : Num) => cfun_zero), cfun_zero, inprod)"), t779))
 }
 
 ///|
-/// `CFUN_INFSUM_0`
-pub fn cfun_infsum_0() -> @kernel.Thm {
-  thm_store.get("CFUN_INFSUM_0")
-}
-
-///|
 /// CFUN_INFSUM_SLINEAR
 fn step_511() -> Unit raise {
-  let t783 = @simp.asm_simp_tac(@list.List([cfun_sums_infsum()]))
-  let t781 = @tactics.match_mp_tac(cfun_series_slinear())
-  let t780 = @tactics.match_mp_tac(cfun_infsum_unique())
+  let t783 = @simp.asm_simp_tac(@list.List([thm_store.get("CFUN_SUMS_INFSUM")]))
+  let t781 = @tactics.match_mp_tac(thm_store.get("CFUN_SERIES_SLINEAR"))
+  let t780 = @tactics.match_mp_tac(thm_store.get("CFUN_INFSUM_UNIQUE"))
   let t784 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t780), t781), (x782 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @q.exists_tac("s1", x782)), t783)
   thm_store.set("CFUN_INFSUM_SLINEAR", @tactics.prove(@term_syntax.parse_term("∀ f : (Num, _) -> Cart[Real, 2], ∀ h : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ l : _, ∀ s : (Num) -> Bool, ∀ s1 : ((_) -> Cart[Real, 2]) -> Bool, ∀ s2 : ((_) -> Cart[Real, 2]) -> Bool, ∀ inprod : ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2], cfun_summable((s2, inprod), s, f) && is_unbounded_linear_cop(s1, h) && is_bounded1((s2, inprod), h) && (∀ x : (_) -> Cart[Real, 2], IN(x, s1) → IN(x, s2) && IN(h(x), s2)) && (∀ n : Num, IN(f(n), s1)) && IN(cfun_infsum((s2, inprod), s, f), s1) → equv(cfun_infsum((s2, inprod), s, (n : Num) => h(f(n))), h(cfun_infsum((s2, inprod), s, f)), inprod)"), t784))
 }
 
 ///|
-/// `CFUN_INFSUM_SLINEAR`
-pub fn cfun_infsum_slinear() -> @kernel.Thm {
-  thm_store.get("CFUN_INFSUM_SLINEAR")
-}
-
-///|
 /// CFUN_INFSUM_SMUL
 fn step_512() -> Unit raise {
-  let t787 = @simp.asm_rewrite_tac(@list.List([cfun_sums_infsum()]))
-  let t786 = @tactics.match_mp_tac(cfun_series_smul())
-  let t785 = @tactics.match_mp_tac(cfun_infsum_unique())
+  let t787 = @simp.asm_rewrite_tac(@list.List([thm_store.get("CFUN_SUMS_INFSUM")]))
+  let t786 = @tactics.match_mp_tac(thm_store.get("CFUN_SERIES_SMUL"))
+  let t785 = @tactics.match_mp_tac(thm_store.get("CFUN_INFSUM_UNIQUE"))
   let t788 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t785), t786), t787)
   thm_store.set("CFUN_INFSUM_SMUL", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ f : (Num, _) -> Cart[Real, 2], ∀ s : (Num) -> Bool, ∀ s1 : ((_) -> Cart[Real, 2]) -> Bool, ∀ inprod : ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2], cfun_summable((s1, inprod), s, f) → equv(cfun_infsum((s1, inprod), s, (n : Num) => cfun_smul(a, f(n))), cfun_smul(a, cfun_infsum((s1, inprod), s, f)), inprod)"), t788))
 }
 
 ///|
-/// `CFUN_INFSUM_SMUL`
-pub fn cfun_infsum_smul() -> @kernel.Thm {
-  thm_store.get("CFUN_INFSUM_SMUL")
-}
-
-///|
 /// CFUN_SERIES_RESTRICT
 fn step_513() -> Unit raise {
-  let t794 = @simp.simp_tac(@list.List([@sets.in_inter()]))
-  let t795 = @tactics.then_tac(@tactics.match_mp_tac(cfun_sum_eq()), t794)
+  let t794 = @simp.simp_tac(@list.List([@sets.thm("IN_INTER")]))
+  let t795 = @tactics.then_tac(@tactics.match_mp_tac(thm_store.get("CFUN_SUM_EQ")), t794)
   let t793 = @sets.set_tac(@list.List([]))
-  let t796 = @list.List([@tactics.then_tac(@tactics.match_mp_tac(cfun_sum_superset()), t793), t795])
+  let t796 = @list.List([@tactics.then_tac(@tactics.match_mp_tac(thm_store.get("CFUN_SUM_SUPERSET")), t793), t795])
   let t792 = @tactics.match_mp_tac(@meson.meson(@list.List([]), @term_syntax.parse_term("cfun_sum((s : (_) -> Bool), (f : (_, _) -> Cart[Real, 2])) == cfun_sum((t : (_) -> Bool), f) && cfun_sum(t, f) == cfun_sum(t, (g : (_, _) -> Cart[Real, 2])) → cfun_sum(s, f) == cfun_sum(t, g)")))
-  let t791 = @simp.rewrite_tac(@list.List([@sets.inter_univ()]))
-  let t790 = @simp.once_rewrite_tac(@list.List([@class.fun_eq_thm()]))
-  let t789 = @simp.rewrite_tac(@list.List([cfun_sums()]))
+  let t791 = @simp.rewrite_tac(@list.List([@sets.thm("INTER_UNIV")]))
+  let t790 = @simp.once_rewrite_tac(@list.List([@class.thm("FUN_EQ_THM")]))
+  let t789 = @simp.rewrite_tac(@list.List([thm_store.get("cfun_sums")]))
   let t797 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t789), @tactics.ap_thm_tac), @tactics.ap_thm_tac), @tactics.ap_term_tac), t790), t791), @tactics.gen_tac), t792), @tactics.conj_tac), t796)
   thm_store.set("CFUN_SERIES_RESTRICT", @tactics.prove(@term_syntax.parse_term("∀ f : (Num, _) -> Cart[Real, 2], ∀ k : (Num) -> Bool, ∀ l : (_) -> Cart[Real, 2], ∀ innerspc : (((_) -> Cart[Real, 2]) -> Bool, ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2]), cfun_sums(innerspc, (n : Num) => if IN(n, k) { f(n) } else { cfun_zero }, l, UNIV) == cfun_sums(innerspc, f, l, k)"), t797))
-}
-
-///|
-/// `CFUN_SERIES_RESTRICT`
-pub fn cfun_series_restrict() -> @kernel.Thm {
-  thm_store.get("CFUN_SERIES_RESTRICT")
 }
 
 ///|
 /// CFUN_SUMS_FINITE_DIFF
 fn step_514() -> Unit raise {
   let lem = @meson.meson(@list.List([]), @term_syntax.parse_term("((P : Bool) && (Q : Bool) && (E : Bool) → (C : Bool)) == (E → P → Q → C)"))
-  let t842 = @simp.asm_rewrite_tac(@list.List([cfun_sub_refl(), cfun_sub_rid()]))
+  let t842 = @simp.asm_rewrite_tac(@list.List([thm_store.get("CFUN_SUB_REFL"), thm_store.get("CFUN_SUB_RID")]))
   let t840 = @term_syntax.parse_term("IN((x : Num), (t : (Num) -> Bool))")
   let t841 = @tactics.map_every(@class.asm_cases_tac, @list.List([@term_syntax.parse_term("IN((x : Num), (s : (Num) -> Bool))"), t840]))
   let t837 = @simp.gen_rewrite_rule(fn(x836 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     x836
-  }, @list.List([@sets.subset()]))
+  }, @list.List([@sets.thm("SUBSET")]))
   let t833 = @term_syntax.parse_term("(x : Num)")
   let t839 = @tactics.first_assum(fn(x838 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     (fn(x835 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
@@ -7118,11 +4388,11 @@ fn step_514() -> Unit raise {
       })(((x834 : @kernel.Thm) => @bool.spec(t833, x834))(x835))
     })(t837(x838))
   })
-  let t829 = @simp.rewrite_tac(@list.List([@sets.in_diff()]))
+  let t829 = @simp.rewrite_tac(@list.List([@sets.thm("IN_DIFF")]))
   let t828 = @tactics.x_gen_tac(@term_syntax.parse_term("(x : Num)"))
-  let t827 = @simp.rewrite_tac(@list.List([@class.fun_eq_thm()]))
-  let t826 = @tactics.match_mp_tac(@theorems.eq_imp())
-  let t823 = @drule.match_mp(cfun_series_sub())
+  let t827 = @simp.rewrite_tac(@list.List([@class.thm("FUN_EQ_THM")]))
+  let t826 = @tactics.match_mp_tac(@theorems.thm("EQ_IMP"))
+  let t823 = @drule.match_mp(thm_store.get("CFUN_SERIES_SUB"))
   let t825 = @tactics.disch_then(fn(x824 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     (fn(x820 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
       let s821 = @tactics.mp_tac(x820)
@@ -7131,8 +4401,8 @@ fn step_514() -> Unit raise {
       }
     })(t823(x824))
   })
-  let t819 = @simp.rewrite_tac(@list.List([@theorems.imp_imp()]))
-  let t818 = @simp.once_rewrite_tac(@list.List([@equal.gsym(cfun_series_restrict())]))
+  let t819 = @simp.rewrite_tac(@list.List([@theorems.thm("IMP_IMP")]))
+  let t818 = @simp.once_rewrite_tac(@list.List([@equal.gsym(thm_store.get("CFUN_SERIES_RESTRICT"))]))
   let t817 = @tactics.pop_assum(fn(x814 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s815 = @tactics.mp_tac(x814)
     fn(x816 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
@@ -7152,8 +4422,8 @@ fn step_514() -> Unit raise {
       @tactics.assume_tac(@drule.match_mp(thm2)(thm1))
     })
   }))
-  let t804 = @tactics.assume_tac(@simp.rewrite_rule(@list.List([lem]))(cfun_series_finite()))
-  let t801 = @drule.match_mp(cfun_sums_inner_space())
+  let t804 = @tactics.assume_tac(@simp.rewrite_rule(@list.List([lem]))(thm_store.get("CFUN_SERIES_FINITE")))
+  let t801 = @drule.match_mp(thm_store.get("CFUN_SUMS_INNER_SPACE"))
   let t803 = @tactics.first_assum(fn(x802 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     (fn(x798 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
       let s799 = @tactics.assume_tac(x798)
@@ -7167,18 +4437,12 @@ fn step_514() -> Unit raise {
 }
 
 ///|
-/// `CFUN_SUMS_FINITE_DIFF`
-pub fn cfun_sums_finite_diff() -> @kernel.Thm {
-  thm_store.get("CFUN_SUMS_FINITE_DIFF")
-}
-
-///|
 /// CFUN_SUMS_OFFSET
 fn step_515() -> Unit raise {
-  let t849 = @simp.simp_tac(@list.List([@sets.subset(), @misc.in_from(), @iterate.in_numseg()]))
-  let t848 = @simp.asm_rewrite_tac(@list.List([@iterate.finite_numseg()]))
-  let t850 = @tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(cfun_sums_finite_diff()), t848), t849)
-  let t851 = @list.List([@tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.extension(), @misc.in_from(), @sets.in_diff(), @iterate.in_numseg()])), @int.asm_arith_tac), t850])
+  let t849 = @simp.simp_tac(@list.List([@sets.thm("SUBSET"), @misc.thm("IN_FROM"), @iterate.thm("IN_NUMSEG")]))
+  let t848 = @simp.asm_rewrite_tac(@list.List([@iterate.thm("FINITE_NUMSEG")]))
+  let t850 = @tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(thm_store.get("CFUN_SUMS_FINITE_DIFF")), t848), t849)
+  let t851 = @list.List([@tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.thm("EXTENSION"), @misc.thm("IN_FROM"), @sets.thm("IN_DIFF"), @iterate.thm("IN_NUMSEG")])), @int.asm_arith_tac), t850])
   let t847 = @tactics.subgoal_then(@term_syntax.parse_term("from((n : Num)) == DIFF(from((m : Num)), op_dot_dot(m, n - 1))"), fn(x844 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s845 = @tactics.subst1_tac(x844)
     fn(x846 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
@@ -7190,29 +4454,17 @@ fn step_515() -> Unit raise {
 }
 
 ///|
-/// `CFUN_SUMS_OFFSET`
-pub fn cfun_sums_offset() -> @kernel.Thm {
-  thm_store.get("CFUN_SUMS_OFFSET")
-}
-
-///|
 /// CFUN_SUMMABLE_OFFSET
 fn step_516() -> Unit raise {
-  let t853 = @meson.meson_tac(@list.List([cfun_summable(), cfun_sums_offset()]))
+  let t853 = @meson.meson_tac(@list.List([thm_store.get("cfun_summable"), thm_store.get("CFUN_SUMS_OFFSET")]))
   thm_store.set("CFUN_SUMMABLE_OFFSET", @tactics.prove(@term_syntax.parse_term("∀ f : (Num, _) -> Cart[Real, 2], ∀ s : ((_) -> Cart[Real, 2]) -> Bool, ∀ inprod : ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2], ∀ n : Num, cfun_summable((s, inprod), from((m : Num)), f) && (∀ x : Num, IN(f(x), s)) && m < n → cfun_summable((s, inprod), from(n), f)"), t853))
-}
-
-///|
-/// `CFUN_SUMMABLE_OFFSET`
-pub fn cfun_summable_offset() -> @kernel.Thm {
-  thm_store.get("CFUN_SUMMABLE_OFFSET")
 }
 
 ///|
 /// CFUN_INFSUM_OFFSET
 fn step_517() -> Unit raise {
-  let t861 = @meson.meson_tac(@list.List([cfun_infsum_unique()]))
-  let t858 = @drule.match_mp(cfun_sums_offset())
+  let t861 = @meson.meson_tac(@list.List([thm_store.get("CFUN_INFSUM_UNIQUE")]))
+  let t858 = @drule.match_mp(thm_store.get("CFUN_SUMS_OFFSET"))
   let t860 = @tactics.disch_then(fn(x859 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     (fn(x855 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
       let s856 = @tactics.mp_tac(x855)
@@ -7221,15 +4473,9 @@ fn step_517() -> Unit raise {
       }
     })(t858(x859))
   })
-  let t854 = @simp.rewrite_tac(@list.List([@equal.gsym(cfun_sums_infsum())]))
+  let t854 = @simp.rewrite_tac(@list.List([@equal.gsym(thm_store.get("CFUN_SUMS_INFSUM"))]))
   let t862 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t854), t860), t861)
   thm_store.set("CFUN_INFSUM_OFFSET", @tactics.prove(@term_syntax.parse_term("∀ f : (Num, _) -> Cart[Real, 2], ∀ s : ((_) -> Cart[Real, 2]) -> Bool, ∀ inprod : ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2], ∀ n : Num, ∀ m : Num, cfun_summable((s, inprod), from(m), f) && (∀ x : Num, IN(f(x), s)) && m < n → equv(cfun_infsum((s, inprod), from(n), f), cfun_infsum((s, inprod), from(m), f) - cfun_sum(op_dot_dot(m, n - 1), f), inprod)"), t862))
-}
-
-///|
-/// `CFUN_INFSUM_OFFSET`
-pub fn cfun_infsum_offset() -> @kernel.Thm {
-  thm_store.get("CFUN_INFSUM_OFFSET")
 }
 
 ///|
@@ -7243,55 +4489,37 @@ fn step_518() -> Unit raise {
       s873(x874)
     }
   })
-  let t876 = @tactics.then_tac(@tactics.then_tac(@impconv.imp_rewrite_tac(@list.List([cfun_sum_triv_numseg(), inner_space_zero()])), t875), @int.arith_tac)
+  let t876 = @tactics.then_tac(@tactics.then_tac(@impconv.imp_rewrite_tac(@list.List([thm_store.get("CFUN_SUM_TRIV_NUMSEG"), thm_store.get("INNER_SPACE_ZERO")])), t875), @int.arith_tac)
   let t877 = @list.List([@tactics.first_assum(fn(x870 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     let th = x870
-    @meson.asm_meson_tac(@list.List([@arith.sub_add(), @q.spec("(x : Num) - k", th)]))
+    @meson.asm_meson_tac(@list.List([@arith.thm("SUB_ADD"), @q.spec("(x : Num) - k", th)]))
   }), t876])
   let t878 = @list.List([@tactics.thenl(@q.asm_cases_tac("k <= x"), t877), @tactics.all_tac, @tactics.all_tac])
   let t869 = @tactics.repeat_tac(@tactics.strip_tac)
   let t868 = @simp.simp_tac(@list.List([]))
-  let t867 = @simp.rewrite_tac(@list.List([cfun_lim_sequentially()]))
-  let t866 = @simp.rewrite_tac(@list.List([@equal.gsym(cfun_sum_offset())]))
+  let t867 = @simp.rewrite_tac(@list.List([thm_store.get("CFUN_LIM_SEQUENTIALLY")]))
+  let t866 = @simp.rewrite_tac(@list.List([@equal.gsym(thm_store.get("CFUN_SUM_OFFSET"))]))
   let t865 = @tactics.repeat_tac(@tactics.gen_tac)
-  let t864 = @simp.rewrite_tac(@list.List([cfun_sums(), @misc.from_inter_numseg()]))
+  let t864 = @simp.rewrite_tac(@list.List([thm_store.get("cfun_sums"), @misc.thm("FROM_INTER_NUMSEG")]))
   let t863 = @tactics.repeat_tac(@tactics.gen_tac)
-  let t881 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([forall_inner_space_thm()])), t863), t864), t865), t866), t867), @tactics.eq_tac), t868), t869), t878), t880)
+  let t881 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("FORALL_INNER_SPACE_THM")])), t863), t864), t865), t866), t867), @tactics.eq_tac), t868), t869), t878), t880)
   thm_store.set("CFUN_SUMS_REINDEX", @tactics.prove(@term_syntax.parse_term("∀ f : (Num, _) -> Cart[Real, 2], ∀ innerspc : (((_) -> Cart[Real, 2]) -> Bool, ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2]), ∀ n : Num, ∀ l : (_) -> Cart[Real, 2], ∀ k : Num, cfun_sums(innerspc, (x : Num) => f(x + k), l, from(n)) == cfun_sums(innerspc, f, l, from(n + k))"), t881))
-}
-
-///|
-/// `CFUN_SUMS_REINDEX`
-pub fn cfun_sums_reindex() -> @kernel.Thm {
-  thm_store.get("CFUN_SUMS_REINDEX")
 }
 
 ///|
 /// CFUN_SUMMABLE_REINDEX
 fn step_519() -> Unit raise {
-  let t882 = @meson.meson_tac(@list.List([cfun_summable(), cfun_sums_reindex()]))
+  let t882 = @meson.meson_tac(@list.List([thm_store.get("cfun_summable"), thm_store.get("CFUN_SUMS_REINDEX")]))
   thm_store.set("CFUN_SUMMABLE_REINDEX", @tactics.prove(@term_syntax.parse_term("∀ f : (Num, _) -> Cart[Real, 2], ∀ innerspc : (((_) -> Cart[Real, 2]) -> Bool, ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2]), ∀ n : Num, ∀ k : Num, cfun_summable(innerspc, from(n), (x : Num) => f(x + k)) == cfun_summable(innerspc, from(n + k), f)"), t882))
-}
-
-///|
-/// `CFUN_SUMMABLE_REINDEX`
-pub fn cfun_summable_reindex() -> @kernel.Thm {
-  thm_store.get("CFUN_SUMMABLE_REINDEX")
 }
 
 ///|
 /// CFUN_INFSUM_REINDEX
 fn step_520() -> Unit raise {
-  let t884 = @simp.asm_simp_tac(@list.List([@equal.gsym(cfun_sums_reindex()), cfun_sums_infsum()]))
-  let t883 = @tactics.match_mp_tac(cfun_infsum_unique())
+  let t884 = @simp.asm_simp_tac(@list.List([@equal.gsym(thm_store.get("CFUN_SUMS_REINDEX")), thm_store.get("CFUN_SUMS_INFSUM")]))
+  let t883 = @tactics.match_mp_tac(thm_store.get("CFUN_INFSUM_UNIQUE"))
   let t885 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t883), t884)
   thm_store.set("CFUN_INFSUM_REINDEX", @tactics.prove(@term_syntax.parse_term("∀ f : (Num, _) -> Cart[Real, 2], ∀ s : ((_) -> Cart[Real, 2]) -> Bool, ∀ inprod : ((_) -> Cart[Real, 2], (_) -> Cart[Real, 2]) -> Cart[Real, 2], ∀ n : Num, ∀ k : Num, cfun_summable((s, inprod), from(n), (x : Num) => f(x + k)) → equv(cfun_infsum((s, inprod), from(n + k), f), cfun_infsum((s, inprod), from(n), (x : Num) => f(x + k)), inprod)"), t885))
-}
-
-///|
-/// `CFUN_INFSUM_REINDEX`
-pub fn cfun_infsum_reindex() -> @kernel.Thm {
-  thm_store.get("CFUN_INFSUM_REINDEX")
 }
 
 ///|
@@ -7301,47 +4529,35 @@ fn step_521() -> Unit raise {
 }
 
 ///|
-/// `cop_sum`
-pub fn cop_sum() -> @kernel.Thm {
-  thm_store.get("cop_sum")
-}
-
-///|
 /// COP_BINOMIAL_THEOREM
 fn step_522() -> Unit raise {
-  let t910 = @simp.simp_tac(@list.List([cop_pow_commute_n(), cop_mul_assoc()]))
-  let t909 = @simp.asm_simp_tac(@list.List([cop_pow_commute_n()]))
-  let t908 = @simp.simp_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("(k : Num) <= (n : Num) → SUC(n) - k == SUC(n - k)")), cop_pow()]))
-  let t907 = @tactics.match_mp_tac(cfun_sum_eq_numseg())
+  let t910 = @simp.simp_tac(@list.List([thm_store.get("COP_POW_COMMUTE_N"), thm_store.get("COP_MUL_ASSOC")]))
+  let t909 = @simp.asm_simp_tac(@list.List([thm_store.get("COP_POW_COMMUTE_N")]))
+  let t908 = @simp.simp_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("(k : Num) <= (n : Num) → SUC(n) - k == SUC(n - k)")), thm_store.get("cop_pow")]))
+  let t907 = @tactics.match_mp_tac(thm_store.get("CFUN_SUM_EQ_NUMSEG"))
   let t906 = @tactics.rule_assum_tac(@equal.gsym)
-  let t904 = @equal.gsym(cop_mul_assoc())
-  let t905 = @simp.asm_simp_tac(@list.List([@equal.gsym(cop_add_v1()), cop_mul_rid(), cop_eq_add_lcancel(), lincop_mul_rmul(), @calc_num.arith(), @class.eta_ax(), t904]))
-  let t903 = @simp.simp_tac(@list.List([cfun_sum_clauses_left(), @arith.le_0(), @binomial.binom_lt(), @arith.lt(), cop_smul_lid(), @arith.sub_0(), cop_pow(), @binomial.binom(), cop_smul_lzero(), cop_zero_v1(), cfun_add_rid(), cop_mul_lid()]))
-  let t902 = @simp.rewrite_tac(@list.List([cfun_sum_clauses_numseg(), @equal.gsym(@arith.add1()), @arith.le_suc(), @arith.le_0()]))
+  let t904 = @equal.gsym(thm_store.get("COP_MUL_ASSOC"))
+  let t905 = @simp.asm_simp_tac(@list.List([@equal.gsym(thm_store.get("COP_ADD")), thm_store.get("COP_MUL_RID"), thm_store.get("COP_EQ_ADD_LCANCEL"), thm_store.get("LINCOP_MUL_RMUL"), @calc_num.thm("ARITH"), @class.thm("ETA_AX"), t904]))
+  let t903 = @simp.simp_tac(@list.List([thm_store.get("CFUN_SUM_CLAUSES_LEFT"), @arith.thm("LE_0"), @binomial.thm("BINOM_LT"), @arith.thm("LT"), thm_store.get("COP_SMUL_LID"), @arith.thm("SUB_0"), thm_store.get("cop_pow"), @binomial.thm("binom"), thm_store.get("COP_SMUL_LZERO"), thm_store.get("COP_ZERO"), thm_store.get("CFUN_ADD_RID"), thm_store.get("COP_MUL_LID")]))
+  let t902 = @simp.rewrite_tac(@list.List([thm_store.get("CFUN_SUM_CLAUSES_NUMSEG"), @equal.gsym(@arith.thm("ADD1")), @arith.thm("LE_SUC"), @arith.thm("LE_0")]))
   let t900 = @term_syntax.parse_term("cfun_sum(op_dot_dot((m : Num) + 1, (n : Num) + 1), (i : Num) => (f : (Num, _) -> Cart[Real, 2])(i))")
-  let t901 = @simp.simp_tac(@list.List([@arith.add1(), @equal.sym(@simp.rewrite_conv(@list.List([cfun_sum_offset()]))(t900))]))
-  let t897 = @equal.gsym(cop_mul_assoc())
-  let t898 = @simp.simp_tac(@list.List([@equal.gsym(cop_pow()), t897]))
-  let t899 = @list.List([@simp.asm_simp_tac(@list.List([@equal.gsym(lincop_mul_rmul()), @arith.sub_suc(), cop_mul_v1()])), t898])
-  let t894 = @equal.gsym(@trivia.i_def())
-  let t895 = @equal.gsym(cop_mul_thm())
-  let t896 = @simp.rewrite_tac(@list.List([@equal.gsym(cop_mul_v1()), t895, t894, cop_mul_rid()]))
-  let t893 = @tactics.match_mp_tac(@meson.meson(@list.List([cop_add_ac()]), @term_syntax.parse_term("(a : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2]) == (e : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2]) && (b : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2]) == (c : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2]) + (d : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2]) → a + b == c + (d + e)")))
-  let t891 = @equal.gsym(cop_add_v1())
-  let t892 = @simp.rewrite_tac(@list.List([@equal.gsym(@realax.real_of_num_add()), @complexes.cx_add(), cop_add_rdistrib(), cun_sum_add_numseg(), @arith.sub_0(), t891, cop_add_thm()]))
-  let t890 = @simp.asm_simp_tac(@list.List([linear_cfun_sum(), add_lincop(), cop_mul_v1(), @iterate.finite_numseg(), @trivia.o_def(), cop_add_mul_rdistrib()]))
-  let t889 = @simp.asm_simp_tac(@list.List([cop_pow(), @binomial.binom(), @equal.gsym(@arith.add1()), cop_mul_lid(), cop_smul_lid(), cop_sum()]))
-  let t888 = @simp.simp_tac(@list.List([cfun_sum_clauses_left(), @arith.add1(), @int.arith_rule(@term_syntax.parse_term("0 <= (n : Num) + 1")), cfun_sum_offset()]))
-  let t887 = @simp.rewrite_tac(@list.List([cfun_sum_sing_numseg(), @binomial.binom(), @arith.sub_refl(), cop_pow(), cop_mul_lid(), @trivia.i_thm(), @equal.gsym(@trivia.i_def()), cop_smul_lid()]))
-  let t886 = @simp.asm_rewrite_tac(@list.List([cop_pow(), cop_sum()]))
+  let t901 = @simp.simp_tac(@list.List([@arith.thm("ADD1"), @equal.sym(@simp.rewrite_conv(@list.List([thm_store.get("CFUN_SUM_OFFSET")]))(t900))]))
+  let t897 = @equal.gsym(thm_store.get("COP_MUL_ASSOC"))
+  let t898 = @simp.simp_tac(@list.List([@equal.gsym(thm_store.get("cop_pow")), t897]))
+  let t899 = @list.List([@simp.asm_simp_tac(@list.List([@equal.gsym(thm_store.get("LINCOP_MUL_RMUL")), @arith.thm("SUB_SUC"), thm_store.get("COP_MUL")])), t898])
+  let t894 = @equal.gsym(@trivia.thm("I_DEF"))
+  let t895 = @equal.gsym(thm_store.get("COP_MUL_THM"))
+  let t896 = @simp.rewrite_tac(@list.List([@equal.gsym(thm_store.get("COP_MUL")), t895, t894, thm_store.get("COP_MUL_RID")]))
+  let t893 = @tactics.match_mp_tac(@meson.meson(@list.List([thm_store.get("COP_ADD_AC")]), @term_syntax.parse_term("(a : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2]) == (e : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2]) && (b : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2]) == (c : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2]) + (d : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2]) → a + b == c + (d + e)")))
+  let t891 = @equal.gsym(thm_store.get("COP_ADD"))
+  let t892 = @simp.rewrite_tac(@list.List([@equal.gsym(@realax.thm("REAL_OF_NUM_ADD")), @complexes.thm("CX_ADD"), thm_store.get("COP_ADD_RDISTRIB"), thm_store.get("CUN_SUM_ADD_NUMSEG"), @arith.thm("SUB_0"), t891, thm_store.get("COP_ADD_THM")]))
+  let t890 = @simp.asm_simp_tac(@list.List([thm_store.get("LINEAR_CFUN_SUM"), thm_store.get("ADD_LINCOP"), thm_store.get("COP_MUL"), @iterate.thm("FINITE_NUMSEG"), @trivia.thm("o_DEF"), thm_store.get("COP_ADD_MUL_RDISTRIB")]))
+  let t889 = @simp.asm_simp_tac(@list.List([thm_store.get("cop_pow"), @binomial.thm("binom"), @equal.gsym(@arith.thm("ADD1")), thm_store.get("COP_MUL_LID"), thm_store.get("COP_SMUL_LID"), thm_store.get("cop_sum")]))
+  let t888 = @simp.simp_tac(@list.List([thm_store.get("CFUN_SUM_CLAUSES_LEFT"), @arith.thm("ADD1"), @int.arith_rule(@term_syntax.parse_term("0 <= (n : Num) + 1")), thm_store.get("CFUN_SUM_OFFSET")]))
+  let t887 = @simp.rewrite_tac(@list.List([thm_store.get("CFUN_SUM_SING_NUMSEG"), @binomial.thm("binom"), @arith.thm("SUB_REFL"), thm_store.get("cop_pow"), thm_store.get("COP_MUL_LID"), @trivia.thm("I_THM"), @equal.gsym(@trivia.thm("I_DEF")), thm_store.get("COP_SMUL_LID")]))
+  let t886 = @simp.asm_rewrite_tac(@list.List([thm_store.get("cop_pow"), thm_store.get("cop_sum")]))
   let t911 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@nums.induct_tac, @tactics.repeat_tac(@tactics.strip_tac)), t886), t887), t888), t889), t890), t892), t893), @tactics.conj_tac), t896), t899), t901), t902), t903), t905), @tactics.abs_tac), t906), t907), t908), t909), t910)
   thm_store.set("COP_BINOMIAL_THEOREM", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ op1 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], ∀ op2 : ((_) -> Cart[Real, 2], _) -> Cart[Real, 2], cop_mul(op1, op2) == cop_mul(op2, op1) && is_linear_cop(op1) && is_linear_cop(op2) → pow(op1 + op2, n) == cop_sum(op_dot_dot(0, n), (k : Num) => cop_smul(Cx(real_of_num(binom((n, k)))), cop_mul(pow(op1, k), pow(op2, n - k))))"), t911))
-}
-
-///|
-/// `COP_BINOMIAL_THEOREM`
-pub fn cop_binomial_theorem() -> @kernel.Thm {
-  thm_store.get("COP_BINOMIAL_THEOREM")
 }
 
 ///|

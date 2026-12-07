@@ -9,12 +9,6 @@ import {
 }
 
 // Values
-pub fn eqf_imp1() -> @hol_light_kernel.Thm
-
-pub fn eqt_imp1() -> @hol_light_kernel.Thm
-
-pub fn eqt_imp2() -> @hol_light_kernel.Thm
-
 pub fn invokesat(@sat_solvers.SatSolver, String?, @hol_light_kernel.Term, Int64?) -> @list.List[@hol_light_kernel.Term]? raise
 
 pub fn load() -> Unit
@@ -34,6 +28,8 @@ pub fn satoracle(@sat_solvers.SatSolver, @hol_light_kernel.Term) -> @hol_light_k
 pub fn satprove(@sat_solvers.SatSolver, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
 pub fn substringcontains(String, String) -> Bool
+
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 pub(all) suberror Sat_check_error {

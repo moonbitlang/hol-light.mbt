@@ -501,7 +501,7 @@ fn step_1() -> Unit {
           let s104 = @equal.redepth_conv(x103)
           fn(x105 : @kernel.Term) -> @kernel.Thm raise { s104(x105) }
         },
-        trths.prepend(@theorems.beta_thm()),
+        trths.prepend(@theorems.thm("BETA_THM")),
       )(tm_2)
       let t106 = @kernel.rand(@kernel.concl(tth))
       let eth_1 = prove_canon_recursive_functions_exist(ax_2)(t106)

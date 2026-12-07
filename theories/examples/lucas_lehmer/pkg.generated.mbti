@@ -9,17 +9,11 @@ import {
 // Values
 pub fn ll_verbose() -> @ref.Ref[Bool]
 
-pub fn llseq() -> @hol_light_kernel.Thm
-
-pub fn llseq_closedform() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
-
-pub fn lucas_lehmer() -> @hol_light_kernel.Thm
 
 pub fn lucas_lehmer_rule(Int64) -> @hol_light_kernel.Thm raise
 
-pub fn real_pow_iter() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

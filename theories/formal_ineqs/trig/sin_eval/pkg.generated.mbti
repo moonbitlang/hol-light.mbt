@@ -6,19 +6,15 @@ import {
 }
 
 // Values
-pub fn cos_pi2_eq_sin() -> @hol_light_kernel.Thm
-
 pub fn float_interval_sin(Int64, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
 pub fn load() -> Unit
 
 pub fn load_alone() -> Unit
 
-pub fn sin_reduce_th() -> @hol_light_kernel.Thm
-
 pub fn th_rule(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
-pub fn translate_interval_const() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 pub fn translate_pi2(Int64) -> ((@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise) raise
 

@@ -6,23 +6,9 @@ import {
 }
 
 // Values
-pub fn abelian_circle_group() -> @hol_light_kernel.Thm
-
-pub fn circle_group() -> @hol_light_kernel.Thm
-
-pub fn circle_group_v1() -> @hol_light_kernel.Thm
-
-pub fn dario() -> @hol_light_kernel.Thm
-
-pub fn dario_lemma1() -> @hol_light_kernel.Thm
-
-pub fn dario_lemma2() -> @hol_light_kernel.Thm
-
-pub fn finite_subgroup_of_circle_group() -> @hol_light_kernel.Thm
-
-pub fn group_pow_circle_group() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
+
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

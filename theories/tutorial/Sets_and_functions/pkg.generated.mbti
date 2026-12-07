@@ -6,21 +6,9 @@ import {
 }
 
 // Values
-pub fn cantor() -> @hol_light_kernel.Thm
-
-pub fn cantor_inj() -> @hol_light_kernel.Thm
-
-pub fn cantor_lemma() -> @hol_light_kernel.Thm
-
-pub fn cantor_lemma_lemma() -> @hol_light_kernel.Thm
-
-pub fn cantor_thm() -> @hol_light_kernel.Thm
-
-pub fn injective_iff_left_inverse() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
-pub fn surjective_iff_right_inverse() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

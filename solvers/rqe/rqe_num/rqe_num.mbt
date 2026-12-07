@@ -4,6 +4,12 @@
 let thm_store : @theory.Store = @theory.store("Rqe/rqe_num")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// neq
 fn step_1() -> Unit raise {
   neq_c.set(@term_syntax.parse_term("(op_eq : (Num, Num) -> Bool)"))
@@ -160,21 +166,9 @@ fn step_11() -> Unit raise {
 }
 
 ///|
-/// `nmax`
-pub fn nmax() -> @kernel.Thm {
-  thm_store.get("nmax")
-}
-
-///|
 /// SUC_1
 fn step_12() -> Unit raise {
   thm_store.set("SUC_1", @tactics.prove(@term_syntax.parse_term("1 + (x : Num) == SUC(x)"), @int.arith_tac))
-}
-
-///|
-/// `SUC_1`
-pub fn suc_1() -> @kernel.Thm {
-  thm_store.get("SUC_1")
 }
 
 ///|

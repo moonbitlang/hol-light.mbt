@@ -22,45 +22,45 @@ test "100/liouville matches 100/liouville.ml" {
   log.show_theory_trace("100/liouville")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("algebraic", () => sthm(@liouville.algebraic()))
-  log.attempt("transcendental", () => sthm(@liouville.transcendental()))
-  log.attempt("REAL_INTEGER_EQ_0", () => sthm(@liouville.real_integer_eq_0()))
-  log.attempt("FACT_LE_REFL", () => sthm(@liouville.fact_le_refl()))
-  log.attempt("EXP_LE_REFL", () => sthm(@liouville.exp_le_refl()))
-  log.attempt("MVT_INEQ", () => sthm(@liouville.mvt_ineq()))
+  log.attempt("algebraic", () => sthm(@liouville.thm("algebraic")))
+  log.attempt("transcendental", () => sthm(@liouville.thm("transcendental")))
+  log.attempt("REAL_INTEGER_EQ_0", () => sthm(@liouville.thm("REAL_INTEGER_EQ_0")))
+  log.attempt("FACT_LE_REFL", () => sthm(@liouville.thm("FACT_LE_REFL")))
+  log.attempt("EXP_LE_REFL", () => sthm(@liouville.thm("EXP_LE_REFL")))
+  log.attempt("MVT_INEQ", () => sthm(@liouville.thm("MVT_INEQ")))
   log.attempt("POLY_MULTIPLE_INTEGER", () => {
-    sthm(@liouville.poly_multiple_integer())
+    sthm(@liouville.thm("POLY_MULTIPLE_INTEGER"))
   })
   log.attempt("SEPARATE_FINITE_SET", () => {
-    sthm(@liouville.separate_finite_set())
+    sthm(@liouville.thm("SEPARATE_FINITE_SET"))
   })
   log.attempt("POLY_ROOT_SEPARATE_LE", () => {
-    sthm(@liouville.poly_root_separate_le())
+    sthm(@liouville.thm("POLY_ROOT_SEPARATE_LE"))
   })
   log.attempt("POLY_ROOT_SEPARATE_LT", () => {
-    sthm(@liouville.poly_root_separate_lt())
+    sthm(@liouville.thm("POLY_ROOT_SEPARATE_LT"))
   })
   log.attempt("POLY_BOUND_INTERVAL", () => {
-    sthm(@liouville.poly_bound_interval())
+    sthm(@liouville.thm("POLY_BOUND_INTERVAL"))
   })
-  log.attempt("LIOUVILLE_INTERVAL", () => sthm(@liouville.liouville_interval()))
-  log.attempt("LIOUVILLE", () => sthm(@liouville.liouville()))
+  log.attempt("LIOUVILLE_INTERVAL", () => sthm(@liouville.thm("LIOUVILLE_INTERVAL")))
+  log.attempt("LIOUVILLE", () => sthm(@liouville.thm("LIOUVILLE")))
   log.attempt("LIOUVILLE_IRRATIONAL", () => {
-    sthm(@liouville.liouville_irrational())
+    sthm(@liouville.thm("LIOUVILLE_IRRATIONAL"))
   })
-  log.attempt("liouville", () => sthm(@liouville.liouville_v1()))
+  log.attempt("liouville", () => sthm(@liouville.thm("liouville")))
   log.attempt("LIOUVILLE_SUM_BOUND", () => {
-    sthm(@liouville.liouville_sum_bound())
+    sthm(@liouville.thm("LIOUVILLE_SUM_BOUND"))
   })
   log.attempt("LIOUVILLE_PSUM_BOUND", () => {
-    sthm(@liouville.liouville_psum_bound())
+    sthm(@liouville.thm("LIOUVILLE_PSUM_BOUND"))
   })
-  log.attempt("LIOUVILLE_SUMS", () => sthm(@liouville.liouville_sums()))
-  log.attempt("LIOUVILLE_PSUM_LE", () => sthm(@liouville.liouville_psum_le()))
-  log.attempt("LIOUVILLE_PSUM_LT", () => sthm(@liouville.liouville_psum_lt()))
-  log.attempt("LIOVILLE_PSUM_DIFF", () => sthm(@liouville.lioville_psum_diff()))
+  log.attempt("LIOUVILLE_SUMS", () => sthm(@liouville.thm("LIOUVILLE_SUMS")))
+  log.attempt("LIOUVILLE_PSUM_LE", () => sthm(@liouville.thm("LIOUVILLE_PSUM_LE")))
+  log.attempt("LIOUVILLE_PSUM_LT", () => sthm(@liouville.thm("LIOUVILLE_PSUM_LT")))
+  log.attempt("LIOVILLE_PSUM_DIFF", () => sthm(@liouville.thm("LIOVILLE_PSUM_DIFF")))
   log.attempt("TRANSCENDENTAL_LIOUVILLE", () => {
-    sthm(@liouville.transcendental_liouville())
+    sthm(@liouville.thm("TRANSCENDENTAL_LIOUVILLE"))
   })
   // END generated theorem list
   let tm = @term_syntax.parse_term

@@ -7,123 +7,13 @@ import {
 }
 
 // Values
-pub fn closed_not_true() -> @hol_light_kernel.Thm
-
-pub fn complete_for() -> @hol_light_kernel.Thm
-
-pub fn complete_sound_sentence() -> @hol_light_kernel.Thm
-
-pub fn consistent() -> @hol_light_kernel.Thm
-
-pub fn consistent_alt() -> @hol_light_kernel.Thm
-
-pub fn definable_by_onevar() -> @hol_light_kernel.Thm
-
-pub fn delta() -> @hol_light_kernel.Thm
-
-pub fn fv_gsentence() -> @hol_light_kernel.Thm
-
-pub fn fv_hsentence() -> @hol_light_kernel.Thm
-
-pub fn g1() -> @hol_light_kernel.Thm
-
-pub fn g1_trad() -> @hol_light_kernel.Thm
-
-pub fn ground() -> @hol_light_kernel.Thm
-
-pub fn gsentence() -> @hol_light_kernel.Thm
-
-pub fn gsentence_fix() -> @hol_light_kernel.Thm
-
-pub fn hsentence() -> @hol_light_kernel.Thm
-
-pub fn hsentence_fix() -> @hol_light_kernel.Thm
-
-pub fn hsentence_fix_strong() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
 pub fn load_alone() -> Unit
 
-pub fn pi() -> @hol_light_kernel.Thm
-
-pub fn sigma() -> @hol_light_kernel.Thm
-
-pub fn sigmapi_axiom() -> @hol_light_kernel.Thm
-
-pub fn sigmapi_cases() -> @hol_light_kernel.Thm
-
-pub fn sigmapi_clauses() -> @hol_light_kernel.Thm
-
-pub fn sigmapi_clauses_code() -> @hol_light_kernel.Thm
-
-pub fn sigmapi_diagonalize() -> @hol_light_kernel.Thm
-
-pub fn sigmapi_divides() -> @hol_light_kernel.Thm
-
-pub fn sigmapi_fixpoint() -> @hol_light_kernel.Thm
-
-pub fn sigmapi_form() -> @hol_light_kernel.Thm
-
-pub fn sigmapi_form1() -> @hol_light_kernel.Thm
-
-pub fn sigmapi_formsubst() -> @hol_light_kernel.Thm
-
-pub fn sigmapi_freeform() -> @hol_light_kernel.Thm
-
-pub fn sigmapi_freeform1() -> @hol_light_kernel.Thm
-
-pub fn sigmapi_freeterm() -> @hol_light_kernel.Thm
-
-pub fn sigmapi_freeterm1() -> @hol_light_kernel.Thm
-
-pub fn sigmapi_gnumeral() -> @hol_light_kernel.Thm
-
-pub fn sigmapi_gnumeral1() -> @hol_light_kernel.Thm
-
-pub fn sigmapi_gsentence() -> @hol_light_kernel.Thm
-
-pub fn sigmapi_hsentence() -> @hol_light_kernel.Thm
-
-pub fn sigmapi_induct() -> @hol_light_kernel.Thm
-
-pub fn sigmapi_mono_lemma() -> @hol_light_kernel.Thm
-
-pub fn sigmapi_prime() -> @hol_light_kernel.Thm
-
-pub fn sigmapi_primepow() -> @hol_light_kernel.Thm
-
-pub fn sigmapi_primrec() -> @hol_light_kernel.Thm
-
-pub fn sigmapi_primrecstep() -> @hol_light_kernel.Thm
-
-pub fn sigmapi_prop() -> @hol_light_kernel.Thm
-
-pub fn sigmapi_prov() -> @hol_light_kernel.Thm
-
-pub fn sigmapi_prov1() -> @hol_light_kernel.Thm
-
-pub fn sigmapi_qdiag() -> @hol_light_kernel.Thm
-
-pub fn sigmapi_qsubst() -> @hol_light_kernel.Thm
-
-pub fn sigmapi_rev_exists() -> @hol_light_kernel.Thm
-
-pub fn sigmapi_rev_forall() -> @hol_light_kernel.Thm
-
-pub fn sigmapi_rtc() -> @hol_light_kernel.Thm
-
-pub fn sigmapi_rtcp() -> @hol_light_kernel.Thm
-
-pub fn sigmapi_rules() -> @hol_light_kernel.Thm
-
 pub fn sigmapi_tac(@list.List[@hol_light_kernel.Thm]) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
 
-pub fn sigmapi_term() -> @hol_light_kernel.Thm
-
-pub fn sigmapi_term1() -> @hol_light_kernel.Thm
-
-pub fn sound_for() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

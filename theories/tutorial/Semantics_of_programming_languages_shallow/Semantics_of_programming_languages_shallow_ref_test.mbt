@@ -23,115 +23,115 @@ test "Tutorial/Semantics_of_programming_languages_shallow matches Tutorial/Seman
   log.capture_stdout()
   // BEGIN generated theorem list
   log.attempt("assign", () => {
-    sthm(@Semantics_of_programming_languages_shallow.assign())
+    sthm(@Semantics_of_programming_languages_shallow.thm("assign"))
   })
   log.attempt("sequence", () => {
-    sthm(@Semantics_of_programming_languages_shallow.sequence())
+    sthm(@Semantics_of_programming_languages_shallow.thm("sequence"))
   })
   log.attempt("if_def", () => {
-    sthm(@Semantics_of_programming_languages_shallow.if_def())
+    sthm(@Semantics_of_programming_languages_shallow.thm("if_def"))
   })
   log.attempt("ite_def", () => {
-    sthm(@Semantics_of_programming_languages_shallow.ite_def())
+    sthm(@Semantics_of_programming_languages_shallow.thm("ite_def"))
   })
   log.attempt("while_RULES", () => {
-    sthm(@Semantics_of_programming_languages_shallow.while_rules())
+    sthm(@Semantics_of_programming_languages_shallow.thm("while_RULES"))
   })
   log.attempt("while_INDUCT", () => {
-    sthm(@Semantics_of_programming_languages_shallow.while_induct())
+    sthm(@Semantics_of_programming_languages_shallow.thm("while_INDUCT"))
   })
   log.attempt("while_CASES", () => {
-    sthm(@Semantics_of_programming_languages_shallow.while_cases())
+    sthm(@Semantics_of_programming_languages_shallow.thm("while_CASES"))
   })
   log.attempt("while_def", () => {
-    sthm(@Semantics_of_programming_languages_shallow.while_def())
+    sthm(@Semantics_of_programming_languages_shallow.thm("while_def"))
   })
   log.attempt("monotonic", () => {
-    sthm(@Semantics_of_programming_languages_shallow.monotonic())
+    sthm(@Semantics_of_programming_languages_shallow.thm("monotonic"))
   })
   log.attempt("MONOTONIC_ASSIGN", () => {
-    sthm(@Semantics_of_programming_languages_shallow.monotonic_assign())
+    sthm(@Semantics_of_programming_languages_shallow.thm("MONOTONIC_ASSIGN"))
   })
   log.attempt("MONOTONIC_IF", () => {
-    sthm(@Semantics_of_programming_languages_shallow.monotonic_if())
+    sthm(@Semantics_of_programming_languages_shallow.thm("MONOTONIC_IF"))
   })
   log.attempt("MONOTONIC_ITE", () => {
-    sthm(@Semantics_of_programming_languages_shallow.monotonic_ite())
+    sthm(@Semantics_of_programming_languages_shallow.thm("MONOTONIC_ITE"))
   })
   log.attempt("MONOTONIC_SEQ", () => {
-    sthm(@Semantics_of_programming_languages_shallow.monotonic_seq())
+    sthm(@Semantics_of_programming_languages_shallow.thm("MONOTONIC_SEQ"))
   })
   log.attempt("MONOTONIC_WHILE", () => {
-    sthm(@Semantics_of_programming_languages_shallow.monotonic_while())
+    sthm(@Semantics_of_programming_languages_shallow.thm("MONOTONIC_WHILE"))
   })
   log.attempt("WHILE_THM", () => {
-    sthm(@Semantics_of_programming_languages_shallow.while_thm())
+    sthm(@Semantics_of_programming_languages_shallow.thm("WHILE_THM"))
   })
   log.attempt("WHILE_FIX", () => {
-    sthm(@Semantics_of_programming_languages_shallow.while_fix())
+    sthm(@Semantics_of_programming_languages_shallow.thm("WHILE_FIX"))
   })
   log.attempt("correct", () => {
-    sthm(@Semantics_of_programming_languages_shallow.correct())
+    sthm(@Semantics_of_programming_languages_shallow.thm("correct"))
   })
   log.attempt("CORRECT_PRESTRENGTH", () => {
-    sthm(@Semantics_of_programming_languages_shallow.correct_prestrength())
+    sthm(@Semantics_of_programming_languages_shallow.thm("CORRECT_PRESTRENGTH"))
   })
   log.attempt("CORRECT_POSTWEAK", () => {
-    sthm(@Semantics_of_programming_languages_shallow.correct_postweak())
+    sthm(@Semantics_of_programming_languages_shallow.thm("CORRECT_POSTWEAK"))
   })
   log.attempt("CORRECT_ASSIGN", () => {
-    sthm(@Semantics_of_programming_languages_shallow.correct_assign())
+    sthm(@Semantics_of_programming_languages_shallow.thm("CORRECT_ASSIGN"))
   })
   log.attempt("CORRECT_SEQ", () => {
-    sthm(@Semantics_of_programming_languages_shallow.correct_seq())
+    sthm(@Semantics_of_programming_languages_shallow.thm("CORRECT_SEQ"))
   })
   log.attempt("CORRECT_ITE", () => {
-    sthm(@Semantics_of_programming_languages_shallow.correct_ite())
+    sthm(@Semantics_of_programming_languages_shallow.thm("CORRECT_ITE"))
   })
   log.attempt("CORRECT_IF", () => {
-    sthm(@Semantics_of_programming_languages_shallow.correct_if())
+    sthm(@Semantics_of_programming_languages_shallow.thm("CORRECT_IF"))
   })
   log.attempt("CORRECT_WHILE", () => {
-    sthm(@Semantics_of_programming_languages_shallow.correct_while())
+    sthm(@Semantics_of_programming_languages_shallow.thm("CORRECT_WHILE"))
   })
   log.attempt("assert_def", () => {
-    sthm(@Semantics_of_programming_languages_shallow.assert_def())
+    sthm(@Semantics_of_programming_languages_shallow.thm("assert_def"))
   })
   log.attempt("variant_def", () => {
-    sthm(@Semantics_of_programming_languages_shallow.variant_def())
+    sthm(@Semantics_of_programming_languages_shallow.thm("variant_def"))
   })
   log.attempt("CORRECT_SEQ_VC", () => {
-    sthm(@Semantics_of_programming_languages_shallow.correct_seq_vc())
+    sthm(@Semantics_of_programming_languages_shallow.thm("CORRECT_SEQ_VC"))
   })
   log.attempt("CORRECT_WHILE_VC", () => {
-    sthm(@Semantics_of_programming_languages_shallow.correct_while_vc())
+    sthm(@Semantics_of_programming_languages_shallow.thm("CORRECT_WHILE_VC"))
   })
   log.attempt("MONOTONIC_ASSERT", () => {
-    sthm(@Semantics_of_programming_languages_shallow.monotonic_assert())
+    sthm(@Semantics_of_programming_languages_shallow.thm("MONOTONIC_ASSERT"))
   })
   log.attempt("MONOTONIC_VARIANT", () => {
-    sthm(@Semantics_of_programming_languages_shallow.monotonic_variant())
+    sthm(@Semantics_of_programming_languages_shallow.thm("MONOTONIC_VARIANT"))
   })
   log.attempt("refines", () => {
-    sthm(@Semantics_of_programming_languages_shallow.refines())
+    sthm(@Semantics_of_programming_languages_shallow.thm("refines"))
   })
   log.attempt("REFINES_REFL", () => {
-    sthm(@Semantics_of_programming_languages_shallow.refines_refl())
+    sthm(@Semantics_of_programming_languages_shallow.thm("REFINES_REFL"))
   })
   log.attempt("REFINES_TRANS", () => {
-    sthm(@Semantics_of_programming_languages_shallow.refines_trans())
+    sthm(@Semantics_of_programming_languages_shallow.thm("REFINES_TRANS"))
   })
   log.attempt("REFINES_CORRECT", () => {
-    sthm(@Semantics_of_programming_languages_shallow.refines_correct())
+    sthm(@Semantics_of_programming_languages_shallow.thm("REFINES_CORRECT"))
   })
   log.attempt("REFINES_WHILE", () => {
-    sthm(@Semantics_of_programming_languages_shallow.refines_while())
+    sthm(@Semantics_of_programming_languages_shallow.thm("REFINES_WHILE"))
   })
   log.attempt("specification", () => {
-    sthm(@Semantics_of_programming_languages_shallow.specification())
+    sthm(@Semantics_of_programming_languages_shallow.thm("specification"))
   })
   log.attempt("REFINES_SPECIFICATION", () => {
-    sthm(@Semantics_of_programming_languages_shallow.refines_specification())
+    sthm(@Semantics_of_programming_languages_shallow.thm("REFINES_SPECIFICATION"))
   })
   // END generated theorem list
   let tm = @term_syntax.parse_term

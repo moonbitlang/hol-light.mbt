@@ -23,10 +23,10 @@ test "Examples/harmonicsum matches Examples/harmonicsum.ml" {
   log.capture_stdout()
   // BEGIN generated theorem list
   log.attempt("NUMSEG_MAXIMAL_INDEX_2", () => {
-    sthm(@harmonicsum.numseg_maximal_index_2())
+    sthm(@harmonicsum.thm("NUMSEG_MAXIMAL_INDEX_2"))
   })
   log.attempt("NONINTEGER_HARMONIC", () => {
-    sthm(@harmonicsum.noninteger_harmonic())
+    sthm(@harmonicsum.thm("NONINTEGER_HARMONIC"))
   })
   // END generated theorem list
   let tm = @term_syntax.parse_term

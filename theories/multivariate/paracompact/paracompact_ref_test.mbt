@@ -24,120 +24,120 @@ test "Multivariate/paracompact matches Multivariate/paracompact.ml" {
   log.capture_stdout()
   // BEGIN generated theorem list
   log.attempt("countably_paracompact_space", () => {
-    sthm(@paracompact.countably_paracompact_space())
+    sthm(@paracompact.thm("countably_paracompact_space"))
   })
   log.attempt("PARACOMPACT_IMP_COUNTABLY_PARACOMPACT_SPACE", () => {
-    sthm(@paracompact.paracompact_imp_countably_paracompact_space())
+    sthm(@paracompact.thm("PARACOMPACT_IMP_COUNTABLY_PARACOMPACT_SPACE"))
   })
   log.attempt("METRIZABLE_IMP_COUNTABLY_PARACOMPACT_SPACE", () => {
-    sthm(@paracompact.metrizable_imp_countably_paracompact_space())
+    sthm(@paracompact.thm("METRIZABLE_IMP_COUNTABLY_PARACOMPACT_SPACE"))
   })
   log.attempt("COUNTABLY_PARACOMPACT_IMP_DOWKER", () => {
-    sthm(@paracompact.countably_paracompact_imp_dowker())
+    sthm(@paracompact.thm("COUNTABLY_PARACOMPACT_IMP_DOWKER"))
   })
-  log.attempt("DOWKER_BACKWARD", () => sthm(@paracompact.dowker_backward()))
+  log.attempt("DOWKER_BACKWARD", () => sthm(@paracompact.thm("DOWKER_BACKWARD")))
   log.attempt("NORMAL_COUNTABLY_PARACOMPACT_CHARACTERIZATION", () => {
-    sthm(@paracompact.normal_countably_paracompact_characterization())
+    sthm(@paracompact.thm("NORMAL_COUNTABLY_PARACOMPACT_CHARACTERIZATION"))
   })
   log.attempt("COUNTABLY_PARACOMPACT_SPACE_CLOSED_SUBSET", () => {
-    sthm(@paracompact.countably_paracompact_space_closed_subset())
+    sthm(@paracompact.thm("COUNTABLY_PARACOMPACT_SPACE_CLOSED_SUBSET"))
   })
   log.attempt("COUNTABLY_PARACOMPACT_SPACE_PRODUCT_COMPACT", () => {
-    sthm(@paracompact.countably_paracompact_space_product_compact())
+    sthm(@paracompact.thm("COUNTABLY_PARACOMPACT_SPACE_PRODUCT_COMPACT"))
   })
   log.attempt("CLOSED_G_DELTA_IN_SIGMA_LOCALLY_FINITE_BASE", () => {
-    sthm(@paracompact.closed_g_delta_in_sigma_locally_finite_base())
+    sthm(@paracompact.thm("CLOSED_G_DELTA_IN_SIGMA_LOCALLY_FINITE_BASE"))
   })
   log.attempt("URYSOHN_FUNCTION_G_DELTA", () => {
-    sthm(@paracompact.urysohn_function_g_delta())
+    sthm(@paracompact.thm("URYSOHN_FUNCTION_G_DELTA"))
   })
   log.attempt("OPEN_SIGMA_LF_CLOSURE_COVER", () => {
-    sthm(@paracompact.open_sigma_lf_closure_cover())
+    sthm(@paracompact.thm("OPEN_SIGMA_LF_CLOSURE_COVER"))
   })
   log.attempt("NORMAL_SPACE_SIGMA_LOCALLY_FINITE_BASE", () => {
-    sthm(@paracompact.normal_space_sigma_locally_finite_base())
+    sthm(@paracompact.thm("NORMAL_SPACE_SIGMA_LOCALLY_FINITE_BASE"))
   })
   log.attempt("CLOSED_GDELTA_IN_SIGMA_LF_BASE", () => {
-    sthm(@paracompact.closed_gdelta_in_sigma_lf_base())
+    sthm(@paracompact.thm("CLOSED_GDELTA_IN_SIGMA_LF_BASE"))
   })
   log.attempt("URYSOHN_FUNCTION_CLOSED_GDELTA", () => {
-    sthm(@paracompact.urysohn_function_closed_gdelta())
+    sthm(@paracompact.thm("URYSOHN_FUNCTION_CLOSED_GDELTA"))
   })
   log.attempt("NAGATA_SMIRNOV_METRIZATION", () => {
-    sthm(@paracompact.nagata_smirnov_metrization())
+    sthm(@paracompact.thm("NAGATA_SMIRNOV_METRIZATION"))
   })
   log.attempt("PARACOMPACT_LOCALLY_METRIZABLE_SIGMA_LF_BASE", () => {
-    sthm(@paracompact.paracompact_locally_metrizable_sigma_lf_base())
+    sthm(@paracompact.thm("PARACOMPACT_LOCALLY_METRIZABLE_SIGMA_LF_BASE"))
   })
   log.attempt("collectionwise_normal_space", () => {
-    sthm(@paracompact.collectionwise_normal_space())
+    sthm(@paracompact.thm("collectionwise_normal_space"))
   })
   log.attempt("PARACOMPACT_HAUSDORFF_IMP_COLLECTIONWISE_NORMAL", () => {
-    sthm(@paracompact.paracompact_hausdorff_imp_collectionwise_normal())
+    sthm(@paracompact.thm("PARACOMPACT_HAUSDORFF_IMP_COLLECTIONWISE_NORMAL"))
   })
   log.attempt("COLLECTIONWISE_NORMAL_IMP_NORMAL", () => {
-    sthm(@paracompact.collectionwise_normal_imp_normal())
+    sthm(@paracompact.thm("COLLECTIONWISE_NORMAL_IMP_NORMAL"))
   })
   log.attempt("METRIZABLE_IMP_COLLECTIONWISE_NORMAL", () => {
-    sthm(@paracompact.metrizable_imp_collectionwise_normal())
+    sthm(@paracompact.thm("METRIZABLE_IMP_COLLECTIONWISE_NORMAL"))
   })
   log.attempt("COLLECTIONWISE_NORMAL_SPACE_CLOSED_SUBSET", () => {
-    sthm(@paracompact.collectionwise_normal_space_closed_subset())
+    sthm(@paracompact.thm("COLLECTIONWISE_NORMAL_SPACE_CLOSED_SUBSET"))
   })
   log.attempt("PARACOMPACT_LOCALLY_METRIZABLE_IMP_METRIZABLE", () => {
-    sthm(@paracompact.paracompact_locally_metrizable_imp_metrizable())
+    sthm(@paracompact.thm("PARACOMPACT_LOCALLY_METRIZABLE_IMP_METRIZABLE"))
   })
-  log.attempt("realcompact_space", () => sthm(@paracompact.realcompact_space()))
+  log.attempt("realcompact_space", () => sthm(@paracompact.thm("realcompact_space")))
   log.attempt("locally_metrizable_space", () => {
-    sthm(@paracompact.locally_metrizable_space())
+    sthm(@paracompact.thm("locally_metrizable_space"))
   })
   log.attempt("SMIRNOV_METRIZATION", () => {
-    sthm(@paracompact.smirnov_metrization())
+    sthm(@paracompact.thm("SMIRNOV_METRIZATION"))
   })
   log.attempt("SMIRNOV_METRIZATION_SECOND_COUNTABLE", () => {
-    sthm(@paracompact.smirnov_metrization_second_countable())
+    sthm(@paracompact.thm("SMIRNOV_METRIZATION_SECOND_COUNTABLE"))
   })
   log.attempt("SHRINK_DISJOINT_LATER", () => {
-    sthm(@paracompact.shrink_disjoint_later())
+    sthm(@paracompact.thm("SHRINK_DISJOINT_LATER"))
   })
   log.attempt("SHRINK_SEQUENCE_LOCALLY_FINITE", () => {
-    sthm(@paracompact.shrink_sequence_locally_finite())
+    sthm(@paracompact.thm("SHRINK_SEQUENCE_LOCALLY_FINITE"))
   })
   log.attempt("SHRINK_SEQUENCE_COVERS", () => {
-    sthm(@paracompact.shrink_sequence_covers())
+    sthm(@paracompact.thm("SHRINK_SEQUENCE_COVERS"))
   })
   log.attempt("LOCALLY_FINITE_LEVEL_UNION_GEN", () => {
-    sthm(@paracompact.locally_finite_level_union_gen())
+    sthm(@paracompact.thm("LOCALLY_FINITE_LEVEL_UNION_GEN"))
   })
   log.attempt("REGULAR_OPEN_COVER_CLOSURE_SHRINK", () => {
-    sthm(@paracompact.regular_open_cover_closure_shrink())
+    sthm(@paracompact.thm("REGULAR_OPEN_COVER_CLOSURE_SHRINK"))
   })
   log.attempt("POINT_FINITE_CP_CLOSED_IMP_LOCALLY_FINITE", () => {
-    sthm(@paracompact.point_finite_cp_closed_imp_locally_finite())
+    sthm(@paracompact.thm("POINT_FINITE_CP_CLOSED_IMP_LOCALLY_FINITE"))
   })
   log.attempt("CLF_OPEN_CLOSURE_IMP_LF_CLOSED", () => {
-    sthm(@paracompact.clf_open_closure_imp_lf_closed())
+    sthm(@paracompact.thm("CLF_OPEN_CLOSURE_IMP_LF_CLOSED"))
   })
   log.attempt("CP_INDEXED_CLOSED_COVER", () => {
-    sthm(@paracompact.cp_indexed_closed_cover())
+    sthm(@paracompact.thm("CP_INDEXED_CLOSED_COVER"))
   })
   log.attempt("CP_IMPLIES_NORMAL_SPACE", () => {
-    sthm(@paracompact.cp_implies_normal_space())
+    sthm(@paracompact.thm("CP_IMPLIES_NORMAL_SPACE"))
   })
   log.attempt("DOWKER_DISCRETE_EXPANSION", () => {
-    sthm(@paracompact.dowker_discrete_expansion())
+    sthm(@paracompact.thm("DOWKER_DISCRETE_EXPANSION"))
   })
   log.attempt("CLOSED_REFINEMENT_IMP_PARACOMPACT", () => {
-    sthm(@paracompact.closed_refinement_imp_paracompact())
+    sthm(@paracompact.thm("CLOSED_REFINEMENT_IMP_PARACOMPACT"))
   })
   log.attempt("MICHAEL_PARACOMPACT", () => {
-    sthm(@paracompact.michael_paracompact())
+    sthm(@paracompact.thm("MICHAEL_PARACOMPACT"))
   })
   log.attempt("MICHAEL_PARACOMPACT_EQ", () => {
-    sthm(@paracompact.michael_paracompact_eq())
+    sthm(@paracompact.thm("MICHAEL_PARACOMPACT_EQ"))
   })
   log.attempt("PARACOMPACT_SPACE_CLOSED_MAP_IMAGE", () => {
-    sthm(@paracompact.paracompact_space_closed_map_image())
+    sthm(@paracompact.thm("PARACOMPACT_SPACE_CLOSED_MAP_IMAGE"))
   })
   // END generated theorem list
   let tm = @term_syntax.parse_term

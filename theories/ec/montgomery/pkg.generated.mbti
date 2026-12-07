@@ -6,53 +6,9 @@ import {
 }
 
 // Values
-pub fn abelian_montgomery_group() -> @hol_light_kernel.Thm
-
-pub fn card_bound_montgomery_curve() -> @hol_light_kernel.Thm
-
-pub fn finite_montgomery_curve() -> @hol_light_kernel.Thm
-
-pub fn group_pow_montgomery_torsion() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
-pub fn montgomery_add() -> @hol_light_kernel.Thm
-
-pub fn montgomery_add_assoc() -> @hol_light_kernel.Thm
-
-pub fn montgomery_add_lneg() -> @hol_light_kernel.Thm
-
-pub fn montgomery_add_sym() -> @hol_light_kernel.Thm
-
-pub fn montgomery_curve() -> @hol_light_kernel.Thm
-
-pub fn montgomery_curve_0() -> @hol_light_kernel.Thm
-
-pub fn montgomery_curve_add() -> @hol_light_kernel.Thm
-
-pub fn montgomery_curve_imp_point() -> @hol_light_kernel.Thm
-
-pub fn montgomery_curve_neg() -> @hol_light_kernel.Thm
-
-pub fn montgomery_group() -> @hol_light_kernel.Thm
-
-pub fn montgomery_group_v1() -> @hol_light_kernel.Thm
-
-pub fn montgomery_neg() -> @hol_light_kernel.Thm
-
-pub fn montgomery_nonsingular() -> @hol_light_kernel.Thm
-
-pub fn montgomery_point() -> @hol_light_kernel.Thm
-
-pub fn montgomery_point_add() -> @hol_light_kernel.Thm
-
-pub fn montgomery_point_neg() -> @hol_light_kernel.Thm
-
-pub fn montgomery_strongly_nonsingular() -> @hol_light_kernel.Thm
-
-pub fn montgomery_strongly_nonsingular_imp_nonsingular() -> @hol_light_kernel.Thm
-
-pub fn montgomery_strongly_nonsingular_v1() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

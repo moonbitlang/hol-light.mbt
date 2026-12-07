@@ -4,6 +4,12 @@
 let thm_store : @theory.Store = @theory.store("Formal_ineqs/arith/more_float")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// Formal_ineqs/arith/more_float.hl:24
 fn step_1() -> Unit raise {
   @realax.prioritize_real(())
@@ -12,7 +18,7 @@ fn step_1() -> Unit raise {
 ///|
 /// RULE
 fn step_2() -> Unit raise {
-  let t2 = @simp.rewrite_rule(@list.List([@float_theory.float_of_num(), @float_theory.min_exp_def(), @equal.gsym(@theorems.imp_imp())]))
+  let t2 = @simp.rewrite_rule(@list.List([@float_theory.thm("FLOAT_OF_NUM"), @float_theory.thm("min_exp_def"), @equal.gsym(@theorems.thm("IMP_IMP"))]))
   rule_c.set(fn(x4 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x3 : @kernel.Thm) -> @kernel.Thm raise {
       (fn(x1 : @kernel.Thm) -> @kernel.Thm raise {
@@ -163,10 +169,10 @@ pub fn float_tm_of_float(x : Int64) -> ((Double) -> @kernel.Term raise) raise {
 ///|
 /// float_eq_th_of_num
 fn step_4() -> Unit raise {
-  let t31 = @simp.rewrite_rule(@list.List([@float_theory.min_exp_def()]))
+  let t31 = @simp.rewrite_rule(@list.List([@float_theory.thm("min_exp_def")]))
   let conv_th = (fn(x32 : @kernel.Thm) -> @kernel.Thm raise {
     @arith_nat.numerals_to_num(t31(x32))
-  })(@bool.spec_all(@float_theory.float_of_num()))
+  })(@bool.spec_all(@float_theory.thm("FLOAT_OF_NUM")))
   float_eq_th_of_num_c.set(fn(x33 : @num.Num) -> (@kernel.Thm, @kernel.Term) raise {
     let n = x33
     let _ = if (Int::to_int64(@num.sign_num(n)) < 0L) {
@@ -195,21 +201,9 @@ fn step_5() -> Unit raise {
 }
 
 ///|
-/// `More_float.float0_eq`
-pub fn float0_eq() -> @kernel.Thm {
-  thm_store.get("float0_eq")
-}
-
-///|
 /// float1_eq
 fn step_6() -> Unit raise {
   thm_store.set("float1_eq", @arith_float.float_to_num_conv(@arith_float.mk_float(1L)(0L)))
-}
-
-///|
-/// `More_float.float1_eq`
-pub fn float1_eq() -> @kernel.Thm {
-  thm_store.get("float1_eq")
 }
 
 ///|
@@ -219,21 +213,9 @@ fn step_7() -> Unit raise {
 }
 
 ///|
-/// `More_float.float2_eq`
-pub fn float2_eq() -> @kernel.Thm {
-  thm_store.get("float2_eq")
-}
-
-///|
 /// float3_eq
 fn step_8() -> Unit raise {
   thm_store.set("float3_eq", @arith_float.float_to_num_conv(@arith_float.mk_float(3L)(0L)))
-}
-
-///|
-/// `More_float.float3_eq`
-pub fn float3_eq() -> @kernel.Thm {
-  thm_store.get("float3_eq")
 }
 
 ///|
@@ -243,33 +225,9 @@ fn step_9() -> Unit raise {
 }
 
 ///|
-/// `More_float.float4_eq`
-pub fn float4_eq() -> @kernel.Thm {
-  thm_store.get("float4_eq")
-}
-
-///|
-/// `More_float.num1_eq`
-pub fn num1_eq() -> @kernel.Thm {
-  thm_store.get("num1_eq")
-}
-
-///|
-/// `More_float.num2_eq`
-pub fn num2_eq() -> @kernel.Thm {
-  thm_store.get("num2_eq")
-}
-
-///|
-/// `More_float.num3_eq`
-pub fn num3_eq() -> @kernel.Thm {
-  thm_store.get("num3_eq")
-}
-
-///|
 /// num1_eq, num2_eq, num3_eq
 fn step_10() -> Unit raise {
-  let t34 = @simp.rewrite_rule(@list.List([@arith_num.num_thm()]))
+  let t34 = @simp.rewrite_rule(@list.List([@arith_num.thm("NUM_THM")]))
   let conv : (@kernel.Term) -> @kernel.Thm raise = fn(x36 : @kernel.Term) -> @kernel.Thm raise {
     (fn(x35 : @kernel.Thm) -> @kernel.Thm raise {
       @equal.sym(t34(x35))
@@ -345,33 +303,15 @@ fn step_14() -> Unit raise {
 }
 
 ///|
-/// `More_float.one_interval`
-pub fn one_interval() -> @kernel.Thm {
-  thm_store.get("one_interval")
-}
-
-///|
 /// two_interval
 fn step_15() -> Unit raise {
   thm_store.set("two_interval", @arith_float.mk_float_interval_small_num(2L))
 }
 
 ///|
-/// `More_float.two_interval`
-pub fn two_interval() -> @kernel.Thm {
-  thm_store.get("two_interval")
-}
-
-///|
 /// neg_two_interval
 fn step_16() -> Unit raise {
-  thm_store.set("neg_two_interval", @arith_float.float_interval_neg_v1(two_interval()))
-}
-
-///|
-/// `More_float.neg_two_interval`
-pub fn neg_two_interval() -> @kernel.Thm {
-  thm_store.get("neg_two_interval")
+  thm_store.set("neg_two_interval", @arith_float.float_interval_neg_v1(thm_store.get("two_interval")))
 }
 
 ///|
@@ -389,14 +329,8 @@ fn step_17() -> Unit raise {
         s44(x45)
       }
     })(x46))
-  }, @list.List([@nums.numeral()]))
-  thm_store.set("FLOAT_EQ_0'", t47(@bool.spec_all(@float_theory.float_eq_0())))
-}
-
-///|
-/// `More_float.FLOAT_EQ_0'`
-pub fn float_eq_0_p() -> @kernel.Thm {
-  thm_store.get("FLOAT_EQ_0'")
+  }, @list.List([@nums.thm("NUMERAL")]))
+  thm_store.set("FLOAT_EQ_0'", t47(@bool.spec_all(@float_theory.thm("FLOAT_EQ_0"))))
 }
 
 ///|
@@ -405,7 +339,7 @@ pub fn float_eq0(x48 : @kernel.Term) -> @kernel.Thm raise {
   let f_tm = x48
   let (lhs, e_tm) = @kernel.dest_comb(f_tm)
   let (lhs2, n_tm) = @kernel.dest_comb(lhs)
-  let th0 = @kernel.inst_rule(@list.List([(@kernel.rand(lhs2), @misc_vars.s_var_bool()), (n_tm, @misc_vars.n_var_num()), (e_tm, @misc_vars.e_var_num())]), float_eq_0_p())
+  let th0 = @kernel.inst_rule(@list.List([(@kernel.rand(lhs2), @misc_vars.s_var_bool()), (n_tm, @misc_vars.n_var_num()), (e_tm, @misc_vars.e_var_num())]), thm_store.get("FLOAT_EQ_0'"))
   let eq_th = @arith_nat.raw_eq0_hash_conv(n_tm)
   @kernel.trans(th0, eq_th)
 }
@@ -423,17 +357,11 @@ pub fn float_interval_scale(x49 : Int64, x50 : @kernel.Term, x51 : @kernel.Thm) 
 ///|
 /// FLOAT_INTERVAL_LT0'
 fn step_18() -> Unit raise {
-  let t53 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@interval_arith.interval_arith()])), @calc_rat.real_arith_tac)
+  let t53 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@interval_arith.thm("interval_arith")])), @calc_rat.real_arith_tac)
   let t54 = (@term_syntax.parse_term("interval_arith((x : Real), ((lo : Real), (hi : Real))) → (hi < real_of_num(0)) == true → x < real_of_num(0)"), t53)
   thm_store.set("FLOAT_INTERVAL_LT0'", @bool.undisch_all((fn(x52 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x52.0, x52.1)
   })(t54)))
-}
-
-///|
-/// `More_float.FLOAT_INTERVAL_LT0'`
-pub fn float_interval_lt0_p() -> @kernel.Thm {
-  thm_store.get("FLOAT_INTERVAL_LT0'")
 }
 
 ///|
@@ -446,20 +374,14 @@ pub fn float_interval_lt0(x55 : @kernel.Thm) -> @kernel.Thm raise {
   let _ = ((@kernel.rand((fn(x56 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x56)
   })(lt0_th)) == @misc_vars.t_const()) || @lib.raise_error(Failure("float_interval_lt0: &0 <= hi")))
-  let th0 = @kernel.inst_rule(@list.List([(x_tm, @misc_vars.x_var_real()), (lo_tm, @misc_vars.lo_var_real()), (hi_tm, @misc_vars.hi_var_real())]), float_interval_lt0_p())
+  let th0 = @kernel.inst_rule(@list.List([(x_tm, @misc_vars.x_var_real()), (lo_tm, @misc_vars.lo_var_real()), (hi_tm, @misc_vars.hi_var_real())]), thm_store.get("FLOAT_INTERVAL_LT0'"))
   ((x57 : @kernel.Thm) => @misc_functions.my_prove_hyp(th, x57))(((x58 : @kernel.Thm) => @misc_functions.my_prove_hyp(lt0_th, x58))(th0))
 }
 
 ///|
 /// FLOAT_F_POS'
 fn step_19() -> Unit raise {
-  thm_store.set("FLOAT_F_POS'", @bool.spec_all(@float_theory.float_f_pos()))
-}
-
-///|
-/// `More_float.FLOAT_F_POS'`
-pub fn float_f_pos_p() -> @kernel.Thm {
-  thm_store.get("FLOAT_F_POS'")
+  thm_store.set("FLOAT_F_POS'", @bool.spec_all(@float_theory.thm("FLOAT_F_POS")))
 }
 
 ///|
@@ -467,31 +389,19 @@ pub fn float_f_pos_p() -> @kernel.Thm {
 pub fn float_pos(x59 : @kernel.Term) -> @kernel.Thm raise {
   let tm = x59
   let (_, n_tm, e_tm) = @arith_float.dest_float(tm)
-  @kernel.inst_rule(@list.List([(n_tm, @misc_vars.n_var_num()), (e_tm, @misc_vars.e_var_num())]), float_f_pos_p())
+  @kernel.inst_rule(@list.List([(n_tm, @misc_vars.n_var_num()), (e_tm, @misc_vars.e_var_num())]), thm_store.get("FLOAT_F_POS'"))
 }
 
 ///|
 /// FLOAT_NEG_F'
 fn step_20() -> Unit raise {
-  thm_store.set("FLOAT_NEG_F'", rule(@float_theory.float_neg_t()))
-}
-
-///|
-/// `More_float.FLOAT_NEG_F'`
-pub fn float_neg_f_p() -> @kernel.Thm {
-  thm_store.get("FLOAT_NEG_F'")
+  thm_store.set("FLOAT_NEG_F'", rule(@float_theory.thm("FLOAT_NEG_T")))
 }
 
 ///|
 /// FLOAT_NEG_T'
 fn step_21() -> Unit raise {
-  thm_store.set("FLOAT_NEG_T'", rule(@float_theory.float_neg_f()))
-}
-
-///|
-/// `More_float.FLOAT_NEG_T'`
-pub fn float_neg_t_p() -> @kernel.Thm {
-  thm_store.get("FLOAT_NEG_T'")
+  thm_store.set("FLOAT_NEG_T'", rule(@float_theory.thm("FLOAT_NEG_F")))
 }
 
 ///|
@@ -500,22 +410,16 @@ pub fn float_neg(x60 : @kernel.Term) -> @kernel.Thm raise {
   let tm = x60
   let (sign, n_tm, e_tm) = @arith_float.dest_float(tm)
   if (sign == "T") {
-    @kernel.inst_rule(@list.List([(n_tm, @misc_vars.n_var_num()), (e_tm, @misc_vars.e_var_num())]), float_neg_t_p())
+    @kernel.inst_rule(@list.List([(n_tm, @misc_vars.n_var_num()), (e_tm, @misc_vars.e_var_num())]), thm_store.get("FLOAT_NEG_T'"))
   } else {
-    @kernel.inst_rule(@list.List([(n_tm, @misc_vars.n_var_num()), (e_tm, @misc_vars.e_var_num())]), float_neg_f_p())
+    @kernel.inst_rule(@list.List([(n_tm, @misc_vars.n_var_num()), (e_tm, @misc_vars.e_var_num())]), thm_store.get("FLOAT_NEG_F'"))
   }
 }
 
 ///|
 /// IABS'
 fn step_22() -> Unit raise {
-  thm_store.set("IABS'", rule(@interval_arith.iabs()))
-}
-
-///|
-/// `More_float.IABS'`
-pub fn iabs_p() -> @kernel.Thm {
-  thm_store.get("IABS'")
+  thm_store.set("IABS'", rule(@interval_arith.thm("iabs")))
 }
 
 ///|
@@ -532,7 +436,7 @@ pub fn float_iabs(x61 : @kernel.Term) -> @kernel.Thm raise {
   let max_th = @equal.sym(@arith_float.float_max_v1(hi_tm)(t64))
   let (lhs, rhs) = @kernel.dest_comb(@kernel.concl(max_th))
   let th0 = @equal.sym(@kernel.eq_mp(@equal.ap_term(lhs, @equal.ap_term(@kernel.rator(rhs), neg_lo_th)), max_th))
-  let th1 = @kernel.inst_rule(@list.List([(lo_tm, @misc_vars.x_lo_var()), (hi_tm, @misc_vars.x_hi_var())]), iabs_p())
+  let th1 = @kernel.inst_rule(@list.List([(lo_tm, @misc_vars.x_lo_var()), (hi_tm, @misc_vars.x_hi_var())]), thm_store.get("IABS'"))
   @kernel.trans(th1, th0)
 }
 
@@ -540,40 +444,28 @@ pub fn float_iabs(x61 : @kernel.Term) -> @kernel.Thm raise {
 /// FLOAT_IABS_FF
 fn step_23() -> Unit raise {
   let t67 = @term_syntax.parse_term("(e2 : Num)")
-  let t68 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(n2 : Num)"), t67]), @float_theory.float_f_pos()))
+  let t68 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(n2 : Num)"), t67]), @float_theory.thm("FLOAT_F_POS")))
   let t65 = @term_syntax.parse_term("(e1 : Num)")
-  let t66 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(n1 : Num)"), t65]), @float_theory.float_f_pos()))
-  let t69 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@interval_arith.iabs()])), t66), t68), @calc_rat.real_arith_tac)
+  let t66 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(n1 : Num)"), t65]), @float_theory.thm("FLOAT_F_POS")))
+  let t69 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@interval_arith.thm("iabs")])), t66), t68), @calc_rat.real_arith_tac)
   thm_store.set("FLOAT_IABS_FF", @tactics.prove(@term_syntax.parse_term("iabs((float_num(false, (n1 : Num), (e1 : Num)), float_num(false, (n2 : Num), (e2 : Num)))) == float_num(false, n2, e2)"), t69))
-}
-
-///|
-/// `More_float.FLOAT_IABS_FF`
-pub fn float_iabs_ff() -> @kernel.Thm {
-  thm_store.get("FLOAT_IABS_FF")
 }
 
 ///|
 /// FLOAT_IABS_TT
 fn step_24() -> Unit raise {
   let t72 = @term_syntax.parse_term("(e2 : Num)")
-  let t73 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(n2 : Num)"), t72]), @float_theory.float_t_neg()))
+  let t73 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(n2 : Num)"), t72]), @float_theory.thm("FLOAT_T_NEG")))
   let t70 = @term_syntax.parse_term("(e1 : Num)")
-  let t71 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(n1 : Num)"), t70]), @float_theory.float_f_pos()))
-  let t74 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@interval_arith.iabs(), @equal.gsym(@float_theory.float_neg_f())])), t71), t73), @calc_rat.real_arith_tac)
+  let t71 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(n1 : Num)"), t70]), @float_theory.thm("FLOAT_F_POS")))
+  let t74 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@interval_arith.thm("iabs"), @equal.gsym(@float_theory.thm("FLOAT_NEG_F"))])), t71), t73), @calc_rat.real_arith_tac)
   thm_store.set("FLOAT_IABS_TT", @tactics.prove(@term_syntax.parse_term("iabs((float_num(true, (n1 : Num), (e1 : Num)), float_num(true, (n2 : Num), (e2 : Num)))) == float_num(false, n1, e1)"), t74))
-}
-
-///|
-/// `More_float.FLOAT_IABS_TT`
-pub fn float_iabs_tt() -> @kernel.Thm {
-  thm_store.get("FLOAT_IABS_TT")
 }
 
 ///|
 /// INTERVAL_NOT_ZERO1'
 fn step_25() -> Unit raise {
-  let t76 = @simp.simp_tac(@list.List([@interval_arith.interval_not_zero()]))
+  let t76 = @simp.simp_tac(@list.List([@interval_arith.thm("interval_not_zero")]))
   let t77 = (@term_syntax.parse_term("(real_of_num(0) < (lo : Real)) == true → interval_not_zero((lo, (hi : Real)))"), t76)
   thm_store.set("INTERVAL_NOT_ZERO1'", @bool.undisch_all((fn(x75 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x75.0, x75.1)
@@ -581,25 +473,13 @@ fn step_25() -> Unit raise {
 }
 
 ///|
-/// `More_float.INTERVAL_NOT_ZERO1'`
-pub fn interval_not_zero1_p() -> @kernel.Thm {
-  thm_store.get("INTERVAL_NOT_ZERO1'")
-}
-
-///|
 /// INTERVAL_NOT_ZERO2'
 fn step_26() -> Unit raise {
-  let t79 = @simp.simp_tac(@list.List([@interval_arith.interval_not_zero()]))
+  let t79 = @simp.simp_tac(@list.List([@interval_arith.thm("interval_not_zero")]))
   let t80 = (@term_syntax.parse_term("((hi : Real) < real_of_num(0)) == true → interval_not_zero(((lo : Real), hi))"), t79)
   thm_store.set("INTERVAL_NOT_ZERO2'", @bool.undisch_all((fn(x78 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x78.0, x78.1)
   })(t80)))
-}
-
-///|
-/// `More_float.INTERVAL_NOT_ZERO2'`
-pub fn interval_not_zero2_p() -> @kernel.Thm {
-  thm_store.get("INTERVAL_NOT_ZERO2'")
 }
 
 ///|
@@ -622,7 +502,7 @@ pub fn check_interval_not_zero(x81 : @kernel.Term) -> @kernel.Thm raise {
     })(gt_th)) != "T") {
       raise Failure("check_interval_not_zero: &0 < lo <=> F")
     } else {
-      ((x87 : @kernel.Thm) => @misc_functions.my_prove_hyp(gt_th, x87))(inst(interval_not_zero1_p()))
+      ((x87 : @kernel.Thm) => @misc_functions.my_prove_hyp(gt_th, x87))(inst(thm_store.get("INTERVAL_NOT_ZERO1'")))
     }
   } else {
     let lt_th = @arith_float.float_lt0_v1(hi)
@@ -637,7 +517,7 @@ pub fn check_interval_not_zero(x81 : @kernel.Term) -> @kernel.Thm raise {
     })(lt_th)) != "T") {
       raise Failure("check_interval_not_zero: hi < &0 <=> F")
     } else {
-      ((x92 : @kernel.Thm) => @misc_functions.my_prove_hyp(lt_th, x92))(inst(interval_not_zero2_p()))
+      ((x92 : @kernel.Thm) => @misc_functions.my_prove_hyp(lt_th, x92))(inst(thm_store.get("INTERVAL_NOT_ZERO2'")))
     }
   }
 }
@@ -645,17 +525,11 @@ pub fn check_interval_not_zero(x81 : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// INTERVAL_POS'
 fn step_27() -> Unit raise {
-  let t94 = @simp.simp_tac(@list.List([@interval_arith.interval_pos()]))
+  let t94 = @simp.simp_tac(@list.List([@interval_arith.thm("interval_pos")]))
   let t95 = (@term_syntax.parse_term("(real_of_num(0) < (lo : Real)) == true → interval_pos((lo, (hi : Real)))"), t94)
   thm_store.set("INTERVAL_POS'", @bool.undisch_all((fn(x93 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x93.0, x93.1)
   })(t95)))
-}
-
-///|
-/// `More_float.INTERVAL_POS'`
-pub fn interval_pos_p() -> @kernel.Thm {
-  thm_store.get("INTERVAL_POS'")
 }
 
 ///|
@@ -675,24 +549,18 @@ pub fn check_interval_pos(x96 : @kernel.Term) -> @kernel.Thm raise {
   })(gt_th)) != "T") {
     raise Failure("check_interval_pos: &0 < lo <=> F")
   } else {
-    ((x101 : @kernel.Thm) => @misc_functions.my_prove_hyp(gt_th, x101))(((x102 : @kernel.Thm) => @kernel.inst_rule(@list.List([(lo, @misc_vars.lo_var_real()), (hi, @misc_vars.hi_var_real())]), x102))(interval_pos_p()))
+    ((x101 : @kernel.Thm) => @misc_functions.my_prove_hyp(gt_th, x101))(((x102 : @kernel.Thm) => @kernel.inst_rule(@list.List([(lo, @misc_vars.lo_var_real()), (hi, @misc_vars.hi_var_real())]), x102))(thm_store.get("INTERVAL_POS'")))
   }
 }
 
 ///|
 /// INTERVAL_NEG'
 fn step_28() -> Unit raise {
-  let t104 = @simp.simp_tac(@list.List([@interval_arith.interval_neg()]))
+  let t104 = @simp.simp_tac(@list.List([@interval_arith.thm("interval_neg")]))
   let t105 = (@term_syntax.parse_term("((hi : Real) < real_of_num(0)) == true → interval_neg(((lo : Real), hi))"), t104)
   thm_store.set("INTERVAL_NEG'", @bool.undisch_all((fn(x103 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x103.0, x103.1)
   })(t105)))
-}
-
-///|
-/// `More_float.INTERVAL_NEG'`
-pub fn interval_neg_p() -> @kernel.Thm {
-  thm_store.get("INTERVAL_NEG'")
 }
 
 ///|
@@ -712,14 +580,14 @@ pub fn check_interval_neg(x106 : @kernel.Term) -> @kernel.Thm raise {
   })(cmp_th)) != "T") {
     raise Failure("check_interval_neg: hi < &0 <=> F")
   } else {
-    ((x111 : @kernel.Thm) => @misc_functions.my_prove_hyp(cmp_th, x111))(((x112 : @kernel.Thm) => @kernel.inst_rule(@list.List([(lo, @misc_vars.lo_var_real()), (hi, @misc_vars.hi_var_real())]), x112))(interval_neg_p()))
+    ((x111 : @kernel.Thm) => @misc_functions.my_prove_hyp(cmp_th, x111))(((x112 : @kernel.Thm) => @kernel.inst_rule(@list.List([(lo, @misc_vars.lo_var_real()), (hi, @misc_vars.hi_var_real())]), x112))(thm_store.get("INTERVAL_NEG'")))
   }
 }
 
 ///|
 /// check_interval_gt
 fn step_29() -> Unit raise {
-  let t114 = @simp.rewrite_tac(@list.List([@interval_arith.interval_gt()]))
+  let t114 = @simp.rewrite_tac(@list.List([@interval_arith.thm("interval_gt")]))
   let t115 = (@term_syntax.parse_term("((y : Real) < (lo : Real)) == true → interval_gt(y, (lo, (hi : Real)))"), t114)
   let gt_th0 = @bool.undisch_all((fn(x113 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x113.0, x113.1)
@@ -782,7 +650,7 @@ pub fn check_interval_iabs(x124 : @kernel.Term, x125 : @kernel.Term) -> @kernel.
 ///|
 /// float_inv_hi
 fn step_30() -> Unit raise {
-  let t131 = @simp.rewrite_tac(@list.List([@realax.real_div(), @realax.real_mul_lid()]))
+  let t131 = @simp.rewrite_tac(@list.List([@realax.thm("real_div"), @realax.thm("REAL_MUL_LID")]))
   let t132 = (@term_syntax.parse_term("real_of_num(1) / (x : Real) <= (hi : Real) → inv(x) <= hi"), t131)
   let div_lemma = rule((fn(x130 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x130.0, x130.1)
@@ -811,7 +679,7 @@ pub fn float_inv_hi(x : Int64) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
 ///|
 /// float_inv_lo
 fn step_31() -> Unit raise {
-  let t136 = @simp.rewrite_tac(@list.List([@realax.real_div(), @realax.real_mul_lid()]))
+  let t136 = @simp.rewrite_tac(@list.List([@realax.thm("real_div"), @realax.thm("REAL_MUL_LID")]))
   let t137 = (@term_syntax.parse_term("(lo : Real) <= real_of_num(1) / (x : Real) → lo <= inv(x)"), t136)
   let div_lemma = rule((fn(x135 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x135.0, x135.1)
@@ -840,7 +708,7 @@ pub fn float_inv_lo(x : Int64) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
 ///|
 /// float_interval_inv
 fn step_32() -> Unit raise {
-  let t140 = @simp.rewrite_tac(@list.List([@realax.real_div(), @realax.real_mul_lid()]))
+  let t140 = @simp.rewrite_tac(@list.List([@realax.thm("real_div"), @realax.thm("REAL_MUL_LID")]))
   let inv_eq_div_lemma = @tactics.prove(@term_syntax.parse_term("real_of_num(1) / (x : Real) == inv(x)"), t140)
   float_interval_inv_c.set(fn(x141 : Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) {
     let pp = x141
@@ -852,7 +720,7 @@ fn step_32() -> Unit raise {
         @kernel.concl(x144)
       })(th))
       let div_th = @kernel.inst_rule(@list.List([(x_tm, @misc_vars.x_var_real())]), inv_eq_div_lemma)
-      let th0 = @arith_float.float_interval_div(pp, one_interval(), th)
+      let th0 = @arith_float.float_interval_div(pp, thm_store.get("one_interval"), th)
       let (lhs, rhs) = @kernel.dest_comb(@kernel.concl(th0))
       let (lhs2, _) = @kernel.dest_comb(lhs)
       @kernel.eq_mp(@equal.ap_thm(@equal.ap_term(lhs2, div_th), rhs), th0)
@@ -874,9 +742,9 @@ pub fn float_interval_inv(x : Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) rai
 fn step_33() -> Unit raise {
   let one_float_eq_one = @arith_float.float_to_num_conv(one_float())
   let t145 = @tactics.conv_tac(@calc_rat.real_field)
-  let t146 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@interval_arith.interval_arith()])), t145)
+  let t146 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@interval_arith.thm("interval_arith")])), t145)
   let inv2_eq_lemma = @tactics.prove(@term_syntax.parse_term("interval_arith(real_of_num(2) * (x : Real), (real_of_num(1), real_of_num(1))) → inv(real_of_num(2)) == x"), t146)
-  let t151 = float_interval_inv(1L)(two_interval())
+  let t151 = float_interval_inv(1L)(thm_store.get("two_interval"))
   let half_tm = (fn(x149 : @kernel.Term) -> @kernel.Term raise {
     (fn(x148 : @kernel.Term) -> @kernel.Term raise {
       (fn(x147 : (@kernel.Term, @kernel.Term)) -> @kernel.Term {
@@ -887,21 +755,15 @@ fn step_33() -> Unit raise {
     @kernel.concl(x150)
   })(t151))
   let half_interval = @interval_arith.mk_const_interval(half_tm)
-  let t152 = @arith_float.float_interval_mul(2L)(two_interval())(half_interval)
+  let t152 = @arith_float.float_interval_mul(2L)(thm_store.get("two_interval"))(half_interval)
   let mul_th = @simp.rewrite_rule(@list.List([one_float_eq_one]))(t152)
   thm_store.set("float_inv2_th", @drule.match_mp(inv2_eq_lemma)(mul_th))
 }
 
 ///|
-/// `More_float.float_inv2_th`
-pub fn float_inv2_th() -> @kernel.Thm {
-  thm_store.get("float_inv2_th")
-}
-
-///|
 /// float_inv2
 fn step_34() -> Unit raise {
-  float_inv2_c.set(@kernel.rand(@kernel.concl(float_inv2_th())))
+  float_inv2_c.set(@kernel.rand(@kernel.concl(thm_store.get("float_inv2_th"))))
 }
 
 ///|
@@ -917,12 +779,6 @@ pub fn float_inv2() -> @kernel.Term {
 /// inv2_interval
 fn step_35() -> Unit raise {
   thm_store.set("inv2_interval", @interval_arith.mk_const_interval(float_inv2()))
-}
-
-///|
-/// `More_float.inv2_interval`
-pub fn inv2_interval() -> @kernel.Thm {
-  thm_store.get("inv2_interval")
 }
 
 ///|
@@ -988,7 +844,7 @@ pub fn norm_lin_approx(x164 : @kernel.Thm, x165 : @kernel.Thm) -> @kernel.Thm ra
 ///|
 /// BOUNDED_ON_INT
 fn step_36() -> Unit raise {
-  let t167 = @simp.rewrite_tac(@list.List([@interval_arith.bounded_on_int(), @interval_arith.interval_arith()]))
+  let t167 = @simp.rewrite_tac(@list.List([@interval_arith.thm("bounded_on_int"), @interval_arith.thm("interval_arith")]))
   let t168 = (@term_syntax.parse_term("(∀ x : Real, interval_arith(x, (int : (Real, Real))) → interval_arith((f : (Real) -> Real)(x), (f_bounds : (Real, Real)))) → bounded_on_int(f, int, f_bounds)"), t167)
   thm_store.set("BOUNDED_ON_INT", @bool.undisch_all((fn(x166 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x166.0, x166.1)
@@ -996,25 +852,13 @@ fn step_36() -> Unit raise {
 }
 
 ///|
-/// `More_float.BOUNDED_ON_INT`
-pub fn bounded_on_int() -> @kernel.Thm {
-  thm_store.get("BOUNDED_ON_INT")
-}
-
-///|
 /// BOUNDED_ON_INT_DEST
 fn step_37() -> Unit raise {
-  let t170 = @simp.rewrite_tac(@list.List([@interval_arith.bounded_on_int(), @interval_arith.interval_arith()]))
+  let t170 = @simp.rewrite_tac(@list.List([@interval_arith.thm("bounded_on_int"), @interval_arith.thm("interval_arith")]))
   let t171 = (@term_syntax.parse_term("bounded_on_int((f : (Real) -> Real), (int : (Real, Real)), (f_bounds : (Real, Real))) → (∀ x : Real, interval_arith(x, int) → interval_arith(f(x), f_bounds))"), t170)
   thm_store.set("BOUNDED_ON_INT_DEST", @bool.undisch_all((fn(x169 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x169.0, x169.1)
   })(t171)))
-}
-
-///|
-/// `More_float.BOUNDED_ON_INT_DEST`
-pub fn bounded_on_int_dest() -> @kernel.Thm {
-  thm_store.get("BOUNDED_ON_INT_DEST")
 }
 
 ///|
@@ -1035,7 +879,7 @@ pub fn mk_bounded_on_int(x172 : @kernel.Thm) -> @kernel.Thm raise {
   let th2 = @kernel.eq_mp(b_th1, th)
   let th3 = @bool.disch_all(th2)
   let th4 = @bool.gen(@misc_vars.x_var_real(), th3)
-  let th_int = @kernel.inst_rule(@list.List([(int_tm, @misc_vars.int_var()), (f_bounds_tm, @misc_vars.f_bounds_var()), (f_tm, @misc_vars.f_var_fun())]), bounded_on_int())
+  let th_int = @kernel.inst_rule(@list.List([(int_tm, @misc_vars.int_var()), (f_bounds_tm, @misc_vars.f_bounds_var()), (f_tm, @misc_vars.f_var_fun())]), thm_store.get("BOUNDED_ON_INT"))
   @misc_functions.my_prove_hyp(th4, th_int)
 }
 
@@ -1046,7 +890,7 @@ pub fn dest_bounded_on_int(x176 : @kernel.Thm) -> @kernel.Thm raise {
   let (lhs, f_bounds) = @kernel.dest_comb(@kernel.concl(th))
   let (lhs2, int_tm) = @kernel.dest_comb(lhs)
   let f_tm = @kernel.rand(lhs2)
-  let th0 = @kernel.inst_rule(@list.List([(f_tm, @misc_vars.f_var_fun()), (int_tm, @misc_vars.int_var()), (f_bounds, @misc_vars.f_bounds_var())]), bounded_on_int_dest())
+  let th0 = @kernel.inst_rule(@list.List([(f_tm, @misc_vars.f_var_fun()), (int_tm, @misc_vars.int_var()), (f_bounds, @misc_vars.f_bounds_var())]), thm_store.get("BOUNDED_ON_INT_DEST"))
   let th1 = @bool.undisch_all(@bool.spec(@misc_vars.x_var_real(), @misc_functions.my_prove_hyp(th, th0)))
   if @kernel.is_abs(f_tm) {
     let f_tm_1 = (fn(x177 : @kernel.Term) -> @kernel.Term raise {
@@ -1068,7 +912,7 @@ pub fn dest_bounded_on_int_raw(x179 : @kernel.Thm) -> @kernel.Thm raise {
   let (lhs, f_bounds) = @kernel.dest_comb(@kernel.concl(th))
   let (lhs2, int_tm) = @kernel.dest_comb(lhs)
   let f_tm = @kernel.rand(lhs2)
-  let th0 = @kernel.inst_rule(@list.List([(f_tm, @misc_vars.f_var_fun()), (int_tm, @misc_vars.int_var()), (f_bounds, @misc_vars.f_bounds_var())]), bounded_on_int_dest())
+  let th0 = @kernel.inst_rule(@list.List([(f_tm, @misc_vars.f_var_fun()), (int_tm, @misc_vars.int_var()), (f_bounds, @misc_vars.f_bounds_var())]), thm_store.get("BOUNDED_ON_INT_DEST"))
   @bool.undisch_all(@bool.spec(@misc_vars.x_var_real(), @misc_functions.my_prove_hyp(th, th0)))
 }
 
@@ -1171,22 +1015,10 @@ fn step_38() -> Unit raise {
 }
 
 ///|
-/// `More_float.ADD_INEQ_HI`
-pub fn add_ineq_hi() -> @kernel.Thm {
-  thm_store.get("ADD_INEQ_HI")
-}
-
-///|
 /// ADD_INEQ_LO
 fn step_39() -> Unit raise {
   let t208 = @term_syntax.parse_term("(x1 : Real) <= (y1 : Real) && (x2 : Real) <= (y2 : Real) && (x : Real) <= x1 + x2 → x <= y1 + y2")
   thm_store.set("ADD_INEQ_LO", rule(@calc_rat.real_arith(t208)))
-}
-
-///|
-/// `More_float.ADD_INEQ_LO`
-pub fn add_ineq_lo() -> @kernel.Thm {
-  thm_store.get("ADD_INEQ_LO")
 }
 
 ///|
@@ -1197,12 +1029,6 @@ fn step_40() -> Unit raise {
 }
 
 ///|
-/// `More_float.SUB_INEQ_HI`
-pub fn sub_ineq_hi() -> @kernel.Thm {
-  thm_store.get("SUB_INEQ_HI")
-}
-
-///|
 /// SUB_INEQ_LO
 fn step_41() -> Unit raise {
   let t210 = @term_syntax.parse_term("(x1 : Real) <= (y1 : Real) && (y2 : Real) <= (x2 : Real) && (x : Real) <= x1 - x2 → x <= y1 - y2")
@@ -1210,21 +1036,15 @@ fn step_41() -> Unit raise {
 }
 
 ///|
-/// `More_float.SUB_INEQ_LO`
-pub fn sub_ineq_lo() -> @kernel.Thm {
-  thm_store.get("SUB_INEQ_LO")
-}
-
-///|
 /// MUL_INEQ_HI
 fn step_42() -> Unit raise {
   let t217 = @simp.asm_rewrite_tac(@list.List([]))
-  let t216 = @tactics.match_mp_tac(@real.real_le_mul2())
+  let t216 = @tactics.match_mp_tac(@real.thm("REAL_LE_MUL2"))
   let t215 = @simp.asm_rewrite_tac(@list.List([]))
   let t214 = @tactics.exists_tac(@term_syntax.parse_term("(y1 : Real) * (y2 : Real)"))
-  let t218 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.disch_tac, @tactics.match_mp_tac(@realax.real_le_trans())), t214), t215), t216), t217)
+  let t218 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.disch_tac, @tactics.match_mp_tac(@realax.thm("REAL_LE_TRANS"))), t214), t215), t216), t217)
   let t219 = (@term_syntax.parse_term("real_of_num(0) <= (x1 : Real) && real_of_num(0) <= (x2 : Real) && x1 <= (y1 : Real) && x2 <= (y2 : Real) && y1 * y2 <= (y : Real) → x1 * x2 <= y"), t218)
-  let t211 = @simp.rewrite_rule(@list.List([@equal.gsym(@theorems.imp_imp())]))
+  let t211 = @simp.rewrite_rule(@list.List([@equal.gsym(@theorems.thm("IMP_IMP"))]))
   thm_store.set("MUL_INEQ_HI", (fn(x212 : @kernel.Thm) -> @kernel.Thm raise {
     @bool.undisch_all(t211(x212))
   })((fn(x213 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
@@ -1233,19 +1053,13 @@ fn step_42() -> Unit raise {
 }
 
 ///|
-/// `More_float.MUL_INEQ_HI`
-pub fn mul_ineq_hi() -> @kernel.Thm {
-  thm_store.get("MUL_INEQ_HI")
-}
-
-///|
 /// MUL_INEQ_POS_CONST_HI
 fn step_43() -> Unit raise {
   let t225 = @simp.asm_rewrite_tac(@list.List([]))
-  let t224 = @tactics.match_mp_tac(@real.real_le_lmul())
+  let t224 = @tactics.match_mp_tac(@real.thm("REAL_LE_LMUL"))
   let t223 = @simp.asm_rewrite_tac(@list.List([]))
   let t222 = @tactics.exists_tac(@term_syntax.parse_term("(x : Real) * (y2 : Real)"))
-  let t221 = @tactics.match_mp_tac(@realax.real_le_trans())
+  let t221 = @tactics.match_mp_tac(@realax.thm("REAL_LE_TRANS"))
   let t226 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t221), t222), t223), t224), t225)
   let t227 = (@term_syntax.parse_term("(real_of_num(0) <= (x : Real)) == true → (y1 : Real) <= (y2 : Real) → x * y2 <= (z : Real) → x * y1 <= z"), t226)
   thm_store.set("MUL_INEQ_POS_CONST_HI", @bool.undisch_all((fn(x220 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
@@ -1254,15 +1068,9 @@ fn step_43() -> Unit raise {
 }
 
 ///|
-/// `More_float.MUL_INEQ_POS_CONST_HI`
-pub fn mul_ineq_pos_const_hi() -> @kernel.Thm {
-  thm_store.get("MUL_INEQ_POS_CONST_HI")
-}
-
-///|
 /// mk_refl_ineq
 fn step_44() -> Unit raise {
-  let real_le_refl_p = rule(@realax.real_le_refl())
+  let real_le_refl_p = rule(@realax.thm("REAL_LE_REFL"))
   mk_refl_ineq_c.set(fn(x228 : @kernel.Term) -> @kernel.Thm raise {
     let tm = x228
     @kernel.inst_rule(@list.List([(tm, @misc_vars.x_var_real())]), real_le_refl_p)
@@ -1302,7 +1110,7 @@ pub fn mul_ineq_pos_const_hi_v1(x230 : Int64, x231 : @kernel.Term, x232 : @kerne
     (fn(x236 : @kernel.Thm) -> @kernel.Thm raise {
       ((x234 : @kernel.Thm) => @misc_functions.my_prove_hyp(ge0_th, x234))(((x235 : @kernel.Thm) => @misc_functions.my_prove_hyp(ineq, x235))(x236))
     })(((x237 : @kernel.Thm) => @misc_functions.my_prove_hyp(mul_hi_th, x237))(x238))
-  })(((x239 : @kernel.Thm) => @kernel.inst_rule(@list.List([(c_tm, @misc_vars.x_var_real()), (y1_tm, @misc_vars.y1_var_real()), (y2_tm, @misc_vars.y2_var_real()), (z_tm, @misc_vars.z_var_real())]), x239))(mul_ineq_pos_const_hi()))
+  })(((x239 : @kernel.Thm) => @kernel.inst_rule(@list.List([(c_tm, @misc_vars.x_var_real()), (y1_tm, @misc_vars.y1_var_real()), (y2_tm, @misc_vars.y2_var_real()), (z_tm, @misc_vars.z_var_real())]), x239))(thm_store.get("MUL_INEQ_POS_CONST_HI")))
 }
 
 ///|
@@ -1319,7 +1127,7 @@ pub fn mul_ineq_hi_v1(x240 : Int64, x241 : @kernel.Thm, x242 : @kernel.Thm) -> @
   let y_tm = @kernel.rand((fn(x244 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x244)
   })(rhs_mul))
-  let th0 = @kernel.inst_rule(@list.List([(x1_tm, @misc_vars.x1_var_real()), (y1_tm, @misc_vars.y1_var_real()), (x2_tm, @misc_vars.x2_var_real()), (y2_tm, @misc_vars.y2_var_real()), (y_tm, @misc_vars.y_var_real())]), mul_ineq_hi())
+  let th0 = @kernel.inst_rule(@list.List([(x1_tm, @misc_vars.x1_var_real()), (y1_tm, @misc_vars.y1_var_real()), (x2_tm, @misc_vars.x2_var_real()), (y2_tm, @misc_vars.y2_var_real()), (y_tm, @misc_vars.y_var_real())]), thm_store.get("MUL_INEQ_HI"))
   (fn(x251 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x249 : @kernel.Thm) -> @kernel.Thm raise {
       (fn(x247 : @kernel.Thm) -> @kernel.Thm raise {
@@ -1341,7 +1149,7 @@ pub fn sub_ineq_hi_v1(x253 : Int64, x254 : @kernel.Thm, x255 : @kernel.Thm) -> @
   let y_tm = @kernel.rand((fn(x256 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x256)
   })(rhs_sub))
-  let th0 = @kernel.inst_rule(@list.List([(x1_tm, @misc_vars.x1_var_real()), (y1_tm, @misc_vars.y1_var_real()), (x2_tm, @misc_vars.x2_var_real()), (y2_tm, @misc_vars.y2_var_real()), (y_tm, @misc_vars.y_var_real())]), sub_ineq_hi())
+  let th0 = @kernel.inst_rule(@list.List([(x1_tm, @misc_vars.x1_var_real()), (y1_tm, @misc_vars.y1_var_real()), (x2_tm, @misc_vars.x2_var_real()), (y2_tm, @misc_vars.y2_var_real()), (y_tm, @misc_vars.y_var_real())]), thm_store.get("SUB_INEQ_HI"))
   @misc_functions.my_prove_hyp(ineq1, @misc_functions.my_prove_hyp(ineq2, @misc_functions.my_prove_hyp(rhs_sub, th0)))
 }
 
@@ -1357,7 +1165,7 @@ pub fn sub_ineq_lo_v1(x257 : Int64, x258 : @kernel.Thm, x259 : @kernel.Thm) -> @
   let x_tm = @equal.lhand((fn(x260 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x260)
   })(lhs_sub))
-  let th0 = @kernel.inst_rule(@list.List([(x1_tm, @misc_vars.x1_var_real()), (y1_tm, @misc_vars.y1_var_real()), (x2_tm, @misc_vars.x2_var_real()), (y2_tm, @misc_vars.y2_var_real()), (x_tm, @misc_vars.x_var_real())]), sub_ineq_lo())
+  let th0 = @kernel.inst_rule(@list.List([(x1_tm, @misc_vars.x1_var_real()), (y1_tm, @misc_vars.y1_var_real()), (x2_tm, @misc_vars.x2_var_real()), (y2_tm, @misc_vars.y2_var_real()), (x_tm, @misc_vars.x_var_real())]), thm_store.get("SUB_INEQ_LO"))
   @misc_functions.my_prove_hyp(ineq1, @misc_functions.my_prove_hyp(ineq2, @misc_functions.my_prove_hyp(lhs_sub, th0)))
 }
 
@@ -1373,7 +1181,7 @@ pub fn add_ineq_hi_v1(x261 : Int64, x262 : @kernel.Thm, x263 : @kernel.Thm) -> @
   let y_tm = @kernel.rand((fn(x264 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x264)
   })(rhs_sum))
-  let th0 = @kernel.inst_rule(@list.List([(x1_tm, @misc_vars.x1_var_real()), (y1_tm, @misc_vars.y1_var_real()), (x2_tm, @misc_vars.x2_var_real()), (y2_tm, @misc_vars.y2_var_real()), (y_tm, @misc_vars.y_var_real())]), add_ineq_hi())
+  let th0 = @kernel.inst_rule(@list.List([(x1_tm, @misc_vars.x1_var_real()), (y1_tm, @misc_vars.y1_var_real()), (x2_tm, @misc_vars.x2_var_real()), (y2_tm, @misc_vars.y2_var_real()), (y_tm, @misc_vars.y_var_real())]), thm_store.get("ADD_INEQ_HI"))
   @misc_functions.my_prove_hyp(ineq1, @misc_functions.my_prove_hyp(ineq2, @misc_functions.my_prove_hyp(rhs_sum, th0)))
 }
 
@@ -1389,7 +1197,7 @@ pub fn add_ineq_lo_v1(x265 : Int64, x266 : @kernel.Thm, x267 : @kernel.Thm) -> @
   let x_tm = @equal.lhand((fn(x268 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x268)
   })(lhs_sum))
-  let th0 = @kernel.inst_rule(@list.List([(x1_tm, @misc_vars.x1_var_real()), (y1_tm, @misc_vars.y1_var_real()), (x2_tm, @misc_vars.x2_var_real()), (y2_tm, @misc_vars.y2_var_real()), (x_tm, @misc_vars.x_var_real())]), add_ineq_lo())
+  let th0 = @kernel.inst_rule(@list.List([(x1_tm, @misc_vars.x1_var_real()), (y1_tm, @misc_vars.y1_var_real()), (x2_tm, @misc_vars.x2_var_real()), (y2_tm, @misc_vars.y2_var_real()), (x_tm, @misc_vars.x_var_real())]), thm_store.get("ADD_INEQ_LO"))
   @misc_functions.my_prove_hyp(ineq1, @misc_functions.my_prove_hyp(ineq2, @misc_functions.my_prove_hyp(lhs_sum, th0)))
 }
 

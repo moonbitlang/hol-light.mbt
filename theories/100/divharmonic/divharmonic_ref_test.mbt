@@ -22,12 +22,12 @@ test "100/divharmonic matches 100/divharmonic.ml" {
   log.show_theory_trace("100/divharmonic")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("HARMONIC_DIVERGES", () => sthm(@divharmonic.harmonic_diverges()))
+  log.attempt("HARMONIC_DIVERGES", () => sthm(@divharmonic.thm("HARMONIC_DIVERGES")))
   log.attempt("HARMONIC_DIVERGES'", () => {
-    sthm(@divharmonic.harmonic_diverges_p())
+    sthm(@divharmonic.thm("HARMONIC_DIVERGES'"))
   })
-  log.attempt("HARMONIC_LEMMA", () => sthm(@divharmonic.harmonic_lemma()))
-  log.attempt("LOG_BOUND", () => sthm(@divharmonic.log_bound()))
+  log.attempt("HARMONIC_LEMMA", () => sthm(@divharmonic.thm("HARMONIC_LEMMA")))
+  log.attempt("LOG_BOUND", () => sthm(@divharmonic.thm("LOG_BOUND")))
   // END generated theorem list
   let tm = @term_syntax.parse_term
   log.attempt("types", () => {

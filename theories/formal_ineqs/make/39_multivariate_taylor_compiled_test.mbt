@@ -17,724 +17,724 @@ test "Formal_ineqs/taylor/theory/multivariate_taylor-compiled matches Formal_ine
   log.capture_stdout()
   // BEGIN generated theorem list
   log.attempt("Multivariate_taylor.IMAGE_DELETE_INJ_COMPAT", () => {
-    sthm(@multivariate_taylor_compiled.image_delete_inj_compat())
+    sthm(@multivariate_taylor_compiled.thm("IMAGE_DELETE_INJ_COMPAT"))
   })
   log.attempt("Multivariate_taylor.partial", () => {
-    sthm(@multivariate_taylor_compiled.partial())
+    sthm(@multivariate_taylor_compiled.thm("partial"))
   })
   log.attempt("Multivariate_taylor.all_n", () => {
-    sthm(@multivariate_taylor_compiled.all_n())
+    sthm(@multivariate_taylor_compiled.thm("all_n"))
   })
   log.attempt("Multivariate_taylor.m_lin_approx", () => {
-    sthm(@multivariate_taylor_compiled.m_lin_approx())
+    sthm(@multivariate_taylor_compiled.thm("m_lin_approx"))
   })
   log.attempt("Multivariate_taylor.f_lift_neg", () => {
-    sthm(@multivariate_taylor_compiled.f_lift_neg_v1())
+    sthm(@multivariate_taylor_compiled.thm("f_lift_neg#v1"))
   })
   log.attempt("Multivariate_taylor.f_lift_scale", () => {
-    sthm(@multivariate_taylor_compiled.f_lift_scale_v1())
+    sthm(@multivariate_taylor_compiled.thm("f_lift_scale#v1"))
   })
   log.attempt("Multivariate_taylor.f_lift_add", () => {
-    sthm(@multivariate_taylor_compiled.f_lift_add_v1())
+    sthm(@multivariate_taylor_compiled.thm("f_lift_add#v1"))
   })
   log.attempt("Multivariate_taylor.f_lift_sub", () => {
-    sthm(@multivariate_taylor_compiled.f_lift_sub_v1())
+    sthm(@multivariate_taylor_compiled.thm("f_lift_sub#v1"))
   })
   log.attempt("Multivariate_taylor.f_binary_drop", () => {
-    sthm(@multivariate_taylor_compiled.f_binary_drop_v1())
+    sthm(@multivariate_taylor_compiled.thm("f_binary_drop#v1"))
   })
   log.attempt("Multivariate_taylor.f_unary_drop", () => {
-    sthm(@multivariate_taylor_compiled.f_unary_drop_v1())
+    sthm(@multivariate_taylor_compiled.thm("f_unary_drop#v1"))
   })
   log.attempt("Multivariate_taylor.frechet_compose", () => {
-    sthm(@multivariate_taylor_compiled.frechet_compose_v2())
+    sthm(@multivariate_taylor_compiled.thm("frechet_compose#v2"))
   })
   log.attempt("Multivariate_taylor.frechet_const", () => {
-    sthm(@multivariate_taylor_compiled.frechet_const_v2())
+    sthm(@multivariate_taylor_compiled.thm("frechet_const#v2"))
   })
   log.attempt("Multivariate_taylor.frechet_id", () => {
-    sthm(@multivariate_taylor_compiled.frechet_id_v2())
+    sthm(@multivariate_taylor_compiled.thm("frechet_id#v2"))
   })
   log.attempt("Multivariate_taylor.frechet_vmul", () => {
-    sthm(@multivariate_taylor_compiled.frechet_vmul_v2())
+    sthm(@multivariate_taylor_compiled.thm("frechet_vmul#v2"))
   })
   log.attempt("Multivariate_taylor.frechet_neg", () => {
-    sthm(@multivariate_taylor_compiled.frechet_neg_v2())
+    sthm(@multivariate_taylor_compiled.thm("frechet_neg#v2"))
   })
   log.attempt("Multivariate_taylor.frechet_scale", () => {
-    sthm(@multivariate_taylor_compiled.frechet_scale_v2())
+    sthm(@multivariate_taylor_compiled.thm("frechet_scale#v2"))
   })
   log.attempt("Multivariate_taylor.frechet_add", () => {
-    sthm(@multivariate_taylor_compiled.frechet_add_v2())
+    sthm(@multivariate_taylor_compiled.thm("frechet_add#v2"))
   })
   log.attempt("Multivariate_taylor.frechet_sub", () => {
-    sthm(@multivariate_taylor_compiled.frechet_sub_v2())
+    sthm(@multivariate_taylor_compiled.thm("frechet_sub#v2"))
   })
   log.attempt("Multivariate_taylor.differentiable_compose_at", () => {
-    sthm(@multivariate_taylor_compiled.differentiable_compose_at_v1())
+    sthm(@multivariate_taylor_compiled.thm("differentiable_compose_at#v1"))
   })
   log.attempt("Multivariate_taylor.jacobian_compose", () => {
-    sthm(@multivariate_taylor_compiled.jacobian_compose_v1())
+    sthm(@multivariate_taylor_compiled.thm("jacobian_compose#v1"))
   })
   log.attempt("Multivariate_taylor.frechet_eq_jacobian", () => {
-    sthm(@multivariate_taylor_compiled.frechet_eq_jacobian_v1())
+    sthm(@multivariate_taylor_compiled.thm("frechet_eq_jacobian#v1"))
   })
   log.attempt("Multivariate_taylor.REAL_LET_MUL2", () => {
-    sthm(@multivariate_taylor_compiled.real_let_mul2_v2())
+    sthm(@multivariate_taylor_compiled.thm("REAL_LET_MUL2#v2"))
   })
   log.attempt("Multivariate_taylor.has_derivative_x12", () => {
-    sthm(@multivariate_taylor_compiled.has_derivative_x12_v2())
+    sthm(@multivariate_taylor_compiled.thm("has_derivative_x12#v2"))
   })
   log.attempt("Multivariate_taylor.lambda_eq_vsum", () => {
-    sthm(@multivariate_taylor_compiled.lambda_eq_vsum_v2())
+    sthm(@multivariate_taylor_compiled.thm("lambda_eq_vsum#v2"))
   })
   log.attempt("Multivariate_taylor.has_derivative_lambda", () => {
-    sthm(@multivariate_taylor_compiled.has_derivative_lambda_v2())
+    sthm(@multivariate_taylor_compiled.thm("has_derivative_lambda#v2"))
   })
   log.attempt("Multivariate_taylor.vector2_eq_lambda", () => {
-    sthm(@multivariate_taylor_compiled.vector2_eq_lambda_v2())
+    sthm(@multivariate_taylor_compiled.thm("vector2_eq_lambda#v2"))
   })
   log.attempt("Multivariate_taylor.has_derivative_vector2", () => {
-    sthm(@multivariate_taylor_compiled.has_derivative_vector2_v2())
+    sthm(@multivariate_taylor_compiled.thm("has_derivative_vector2#v2"))
   })
   log.attempt("Multivariate_taylor.has_derivative_mul", () => {
-    sthm(@multivariate_taylor_compiled.has_derivative_mul_v2())
+    sthm(@multivariate_taylor_compiled.thm("has_derivative_mul#v2"))
   })
   log.attempt("Multivariate_taylor.f_eq_lift_drop", () => {
-    sthm(@multivariate_taylor_compiled.f_eq_lift_drop_v2())
+    sthm(@multivariate_taylor_compiled.thm("f_eq_lift_drop#v2"))
   })
   log.attempt("Multivariate_taylor.differentiable_mul", () => {
-    sthm(@multivariate_taylor_compiled.differentiable_mul_v2())
+    sthm(@multivariate_taylor_compiled.thm("differentiable_mul#v2"))
   })
   log.attempt("Multivariate_taylor.frechet_mul", () => {
-    sthm(@multivariate_taylor_compiled.frechet_mul_v2())
+    sthm(@multivariate_taylor_compiled.thm("frechet_mul#v2"))
   })
   log.attempt("Multivariate_taylor.real_derivative_compose_frechet", () => {
-    sthm(@multivariate_taylor_compiled.real_derivative_compose_frechet_v1())
+    sthm(@multivariate_taylor_compiled.thm("real_derivative_compose_frechet#v1"))
   })
   log.attempt("Multivariate_taylor.real_derivative_compose_jacobian", () => {
-    sthm(@multivariate_taylor_compiled.real_derivative_compose_jacobian_v1())
+    sthm(@multivariate_taylor_compiled.thm("real_derivative_compose_jacobian#v1"))
   })
   log.attempt("Multivariate_taylor.diff_imp_real_diff", () => {
-    sthm(@multivariate_taylor_compiled.diff_imp_real_diff_v1())
+    sthm(@multivariate_taylor_compiled.thm("diff_imp_real_diff#v1"))
   })
   log.attempt("Multivariate_taylor.diff_direction", () => {
-    sthm(@multivariate_taylor_compiled.diff_direction_v1())
+    sthm(@multivariate_taylor_compiled.thm("diff_direction#v1"))
   })
   log.attempt("Multivariate_taylor.frechet_direction", () => {
-    sthm(@multivariate_taylor_compiled.frechet_direction_v1())
+    sthm(@multivariate_taylor_compiled.thm("frechet_direction#v1"))
   })
   log.attempt("Multivariate_taylor.real_dir_derivative_frechet", () => {
-    sthm(@multivariate_taylor_compiled.real_dir_derivative_frechet_v1())
+    sthm(@multivariate_taylor_compiled.thm("real_dir_derivative_frechet#v1"))
   })
   log.attempt("Multivariate_taylor.real_dir_derivative_jacobian", () => {
-    sthm(@multivariate_taylor_compiled.real_dir_derivative_jacobian_v1())
+    sthm(@multivariate_taylor_compiled.thm("real_dir_derivative_jacobian#v1"))
   })
   log.attempt("Multivariate_taylor.partial_eq_frechet", () => {
-    sthm(@multivariate_taylor_compiled.partial_eq_frechet_v1())
+    sthm(@multivariate_taylor_compiled.thm("partial_eq_frechet#v1"))
   })
   log.attempt("Multivariate_taylor.partial_eq_jacobian", () => {
-    sthm(@multivariate_taylor_compiled.partial_eq_jacobian_v1())
+    sthm(@multivariate_taylor_compiled.thm("partial_eq_jacobian#v1"))
   })
   log.attempt("Multivariate_taylor.partial_eq_jacobian_column", () => {
-    sthm(@multivariate_taylor_compiled.partial_eq_jacobian_column_v1())
+    sthm(@multivariate_taylor_compiled.thm("partial_eq_jacobian_column#v1"))
   })
   log.attempt("Multivariate_taylor.partial_eq_jacobian_entry", () => {
-    sthm(@multivariate_taylor_compiled.partial_eq_jacobian_entry_v1())
+    sthm(@multivariate_taylor_compiled.thm("partial_eq_jacobian_entry#v1"))
   })
   log.attempt("Multivariate_taylor.partial_eq0", () => {
-    sthm(@multivariate_taylor_compiled.partial_eq0_v1())
+    sthm(@multivariate_taylor_compiled.thm("partial_eq0#v1"))
   })
   log.attempt("Multivariate_taylor.derivative_compose", () => {
-    sthm(@multivariate_taylor_compiled.derivative_compose_v1())
+    sthm(@multivariate_taylor_compiled.thm("derivative_compose#v1"))
   })
   log.attempt("Multivariate_taylor.projection_has_derivative", () => {
-    sthm(@multivariate_taylor_compiled.projection_has_derivative_v1())
+    sthm(@multivariate_taylor_compiled.thm("projection_has_derivative#v1"))
   })
   log.attempt("Multivariate_taylor.projection_diff", () => {
-    sthm(@multivariate_taylor_compiled.projection_diff_v1())
+    sthm(@multivariate_taylor_compiled.thm("projection_diff#v1"))
   })
   log.attempt("Multivariate_taylor.frechet_projection", () => {
-    sthm(@multivariate_taylor_compiled.frechet_projection_v1())
+    sthm(@multivariate_taylor_compiled.thm("frechet_projection#v1"))
   })
   log.attempt("Multivariate_taylor.has_derivative_vector_frechet", () => {
-    sthm(@multivariate_taylor_compiled.has_derivative_vector_frechet_v1())
+    sthm(@multivariate_taylor_compiled.thm("has_derivative_vector_frechet#v1"))
   })
   log.attempt("Multivariate_taylor.has_derivative_vector_jacobian", () => {
-    sthm(@multivariate_taylor_compiled.has_derivative_vector_jacobian_v1())
+    sthm(@multivariate_taylor_compiled.thm("has_derivative_vector_jacobian#v1"))
   })
   log.attempt("Multivariate_taylor.derivative_vector_jacobian", () => {
-    sthm(@multivariate_taylor_compiled.derivative_vector_jacobian_v1())
+    sthm(@multivariate_taylor_compiled.thm("derivative_vector_jacobian#v1"))
   })
   log.attempt("Multivariate_taylor.real_derivative_compose_partial", () => {
-    sthm(@multivariate_taylor_compiled.real_derivative_compose_partial_v1())
+    sthm(@multivariate_taylor_compiled.thm("real_derivative_compose_partial#v1"))
   })
   log.attempt("Multivariate_taylor.real_dir_derivative_partial", () => {
-    sthm(@multivariate_taylor_compiled.real_dir_derivative_partial_v1())
+    sthm(@multivariate_taylor_compiled.thm("real_dir_derivative_partial#v1"))
   })
   log.attempt("Multivariate_taylor.partial_uni_compose", () => {
-    sthm(@multivariate_taylor_compiled.partial_uni_compose_v1())
+    sthm(@multivariate_taylor_compiled.thm("partial_uni_compose#v1"))
   })
   log.attempt("Multivariate_taylor.partial_neg", () => {
-    sthm(@multivariate_taylor_compiled.partial_neg_v1())
+    sthm(@multivariate_taylor_compiled.thm("partial_neg#v1"))
   })
   log.attempt("Multivariate_taylor.partial_scale", () => {
-    sthm(@multivariate_taylor_compiled.partial_scale_v1())
+    sthm(@multivariate_taylor_compiled.thm("partial_scale#v1"))
   })
   log.attempt("Multivariate_taylor.partial_add", () => {
-    sthm(@multivariate_taylor_compiled.partial_add_v1())
+    sthm(@multivariate_taylor_compiled.thm("partial_add#v1"))
   })
   log.attempt("Multivariate_taylor.partial_sub", () => {
-    sthm(@multivariate_taylor_compiled.partial_sub_v1())
+    sthm(@multivariate_taylor_compiled.thm("partial_sub#v1"))
   })
   log.attempt("Multivariate_taylor.partial_mul", () => {
-    sthm(@multivariate_taylor_compiled.partial_mul_v1())
+    sthm(@multivariate_taylor_compiled.thm("partial_mul#v1"))
   })
   log.attempt("Multivariate_taylor.derivative_translation", () => {
-    sthm(@multivariate_taylor_compiled.derivative_translation_v1())
+    sthm(@multivariate_taylor_compiled.thm("derivative_translation#v1"))
   })
   log.attempt("Multivariate_taylor.partial_increasing_left", () => {
-    sthm(@multivariate_taylor_compiled.partial_increasing_left_v1())
+    sthm(@multivariate_taylor_compiled.thm("partial_increasing_left#v1"))
   })
   log.attempt("Multivariate_taylor.partial_decreasing_left", () => {
-    sthm(@multivariate_taylor_compiled.partial_decreasing_left_v1())
+    sthm(@multivariate_taylor_compiled.thm("partial_decreasing_left#v1"))
   })
   log.attempt("Multivariate_taylor.partial_translation", () => {
-    sthm(@multivariate_taylor_compiled.partial_translation_v1())
+    sthm(@multivariate_taylor_compiled.thm("partial_translation#v1"))
   })
   log.attempt("Multivariate_taylor.partial_rev_translation", () => {
-    sthm(@multivariate_taylor_compiled.partial_rev_translation_v1())
+    sthm(@multivariate_taylor_compiled.thm("partial_rev_translation#v1"))
   })
   log.attempt("Multivariate_taylor.partial_increasing_right", () => {
-    sthm(@multivariate_taylor_compiled.partial_increasing_right_v1())
+    sthm(@multivariate_taylor_compiled.thm("partial_increasing_right#v1"))
   })
   log.attempt("Multivariate_taylor.m_taylor_error", () => {
-    sthm(@multivariate_taylor_compiled.m_taylor_error())
+    sthm(@multivariate_taylor_compiled.thm("m_taylor_error"))
   })
   log.attempt("Multivariate_taylor.m_taylor_partial_error", () => {
-    sthm(@multivariate_taylor_compiled.m_taylor_partial_error())
+    sthm(@multivariate_taylor_compiled.thm("m_taylor_partial_error"))
   })
   log.attempt("Multivariate_taylor.partial2", () => {
-    sthm(@multivariate_taylor_compiled.partial2())
+    sthm(@multivariate_taylor_compiled.thm("partial2"))
   })
   log.attempt("Multivariate_taylor.diff2", () => {
-    sthm(@multivariate_taylor_compiled.diff2())
+    sthm(@multivariate_taylor_compiled.thm("diff2"))
   })
   log.attempt("Multivariate_taylor.diff2c", () => {
-    sthm(@multivariate_taylor_compiled.diff2c())
+    sthm(@multivariate_taylor_compiled.thm("diff2c"))
   })
   log.attempt("Multivariate_taylor.m_cell_domain", () => {
-    sthm(@multivariate_taylor_compiled.m_cell_domain())
+    sthm(@multivariate_taylor_compiled.thm("m_cell_domain"))
   })
   log.attempt("Multivariate_taylor.m_bounded_on_int", () => {
-    sthm(@multivariate_taylor_compiled.m_bounded_on_int())
+    sthm(@multivariate_taylor_compiled.thm("m_bounded_on_int"))
   })
   log.attempt("Multivariate_taylor.diff2_domain", () => {
-    sthm(@multivariate_taylor_compiled.diff2_domain())
+    sthm(@multivariate_taylor_compiled.thm("diff2_domain"))
   })
   log.attempt("Multivariate_taylor.diff2c_domain", () => {
-    sthm(@multivariate_taylor_compiled.diff2c_domain())
+    sthm(@multivariate_taylor_compiled.thm("diff2c_domain"))
   })
   log.attempt("Multivariate_taylor.real_taylor2_bound", () => {
-    sthm(@multivariate_taylor_compiled.real_taylor2_bound_v1())
+    sthm(@multivariate_taylor_compiled.thm("real_taylor2_bound#v1"))
   })
   log.attempt("Multivariate_taylor.real_taylor1_bound", () => {
-    sthm(@multivariate_taylor_compiled.real_taylor1_bound_v1())
+    sthm(@multivariate_taylor_compiled.thm("real_taylor1_bound#v1"))
   })
   log.attempt("Multivariate_taylor.taylor_error_eq_sum_partial_errors", () => {
-    sthm(@multivariate_taylor_compiled.taylor_error_eq_sum_partial_errors_v1())
+    sthm(@multivariate_taylor_compiled.thm("taylor_error_eq_sum_partial_errors#v1"))
   })
   log.attempt("Multivariate_taylor.diff2c_imp_diff2", () => {
-    sthm(@multivariate_taylor_compiled.diff2c_imp_diff2_v1())
+    sthm(@multivariate_taylor_compiled.thm("diff2c_imp_diff2#v1"))
   })
   log.attempt("Multivariate_taylor.diff2_eq_diff2_on_open", () => {
-    sthm(@multivariate_taylor_compiled.diff2_eq_diff2_on_open_v1())
+    sthm(@multivariate_taylor_compiled.thm("diff2_eq_diff2_on_open#v1"))
   })
   log.attempt("Multivariate_taylor.diff2_imp_real_diff", () => {
-    sthm(@multivariate_taylor_compiled.diff2_imp_real_diff_v1())
+    sthm(@multivariate_taylor_compiled.thm("diff2_imp_real_diff#v1"))
   })
   log.attempt("Multivariate_taylor.diff2_dir_derivative", () => {
-    sthm(@multivariate_taylor_compiled.diff2_dir_derivative_v1())
+    sthm(@multivariate_taylor_compiled.thm("diff2_dir_derivative#v1"))
   })
   log.attempt("Multivariate_taylor.diff2_partial_real_diff", () => {
-    sthm(@multivariate_taylor_compiled.diff2_partial_real_diff_v1())
+    sthm(@multivariate_taylor_compiled.thm("diff2_partial_real_diff#v1"))
   })
   log.attempt("Multivariate_taylor.in_trans", () => {
-    sthm(@multivariate_taylor_compiled.in_trans_v1())
+    sthm(@multivariate_taylor_compiled.thm("in_trans#v1"))
   })
   log.attempt("Multivariate_taylor.open_contains_open_interval", () => {
-    sthm(@multivariate_taylor_compiled.open_contains_open_interval_v1())
+    sthm(@multivariate_taylor_compiled.thm("open_contains_open_interval#v1"))
   })
   log.attempt("Multivariate_taylor.diff2_dir", () => {
-    sthm(@multivariate_taylor_compiled.diff2_dir_v1())
+    sthm(@multivariate_taylor_compiled.thm("diff2_dir#v1"))
   })
   log.attempt("Multivariate_taylor.diff2_dir_derivative2", () => {
-    sthm(@multivariate_taylor_compiled.diff2_dir_derivative2_v1())
+    sthm(@multivariate_taylor_compiled.thm("diff2_dir_derivative2#v1"))
   })
   log.attempt("Multivariate_taylor.diff2_has_derivative_partial", () => {
-    sthm(@multivariate_taylor_compiled.diff2_has_derivative_partial_v1())
+    sthm(@multivariate_taylor_compiled.thm("diff2_has_derivative_partial#v1"))
   })
   log.attempt("Multivariate_taylor.diff2_derivative_partial", () => {
-    sthm(@multivariate_taylor_compiled.diff2_derivative_partial_v1())
+    sthm(@multivariate_taylor_compiled.thm("diff2_derivative_partial#v1"))
   })
   log.attempt("Multivariate_taylor.diff2_real_diff_partial", () => {
-    sthm(@multivariate_taylor_compiled.diff2_real_diff_partial_v1())
+    sthm(@multivariate_taylor_compiled.thm("diff2_real_diff_partial#v1"))
   })
   log.attempt("Multivariate_taylor.partial_const", () => {
-    sthm(@multivariate_taylor_compiled.partial_const_v1())
+    sthm(@multivariate_taylor_compiled.thm("partial_const#v1"))
   })
   log.attempt("Multivariate_taylor.partial_eq0_alt", () => {
-    sthm(@multivariate_taylor_compiled.partial_eq0_alt_v1())
+    sthm(@multivariate_taylor_compiled.thm("partial_eq0_alt#v1"))
   })
   log.attempt("Multivariate_taylor.real_mvt0", () => {
-    sthm(@multivariate_taylor_compiled.real_mvt0_v1())
+    sthm(@multivariate_taylor_compiled.thm("real_mvt0#v1"))
   })
   log.attempt("Multivariate_taylor.mixed_second_partials", () => {
-    sthm(@multivariate_taylor_compiled.mixed_second_partials_v1())
+    sthm(@multivariate_taylor_compiled.thm("mixed_second_partials#v1"))
   })
   log.attempt("Multivariate_taylor.diff2c_domain_alt", () => {
-    sthm(@multivariate_taylor_compiled.diff2c_domain_alt_v1())
+    sthm(@multivariate_taylor_compiled.thm("diff2c_domain_alt#v1"))
   })
   log.attempt("Multivariate_taylor.y_in_domain", () => {
-    sthm(@multivariate_taylor_compiled.y_in_domain_v1())
+    sthm(@multivariate_taylor_compiled.thm("y_in_domain#v1"))
   })
   log.attempt("Multivariate_taylor.domain_width", () => {
-    sthm(@multivariate_taylor_compiled.domain_width_v1())
+    sthm(@multivariate_taylor_compiled.thm("domain_width#v1"))
   })
   log.attempt("Multivariate_taylor.sum_swap1", () => {
-    sthm(@multivariate_taylor_compiled.sum_swap1_v1())
+    sthm(@multivariate_taylor_compiled.thm("sum_swap1#v1"))
   })
   log.attempt("Multivariate_taylor.m_taylor_error_eq", () => {
-    sthm(@multivariate_taylor_compiled.m_taylor_error_eq_v1())
+    sthm(@multivariate_taylor_compiled.thm("m_taylor_error_eq#v1"))
   })
   log.attempt("Multivariate_taylor.diff2_derivative2_bound", () => {
-    sthm(@multivariate_taylor_compiled.diff2_derivative2_bound_v1())
+    sthm(@multivariate_taylor_compiled.thm("diff2_derivative2_bound#v1"))
   })
   log.attempt("Multivariate_taylor.m_taylor_error_lemma", () => {
-    sthm(@multivariate_taylor_compiled.m_taylor_error_lemma_v1())
+    sthm(@multivariate_taylor_compiled.thm("m_taylor_error_lemma#v1"))
   })
   log.attempt("Multivariate_taylor.m_taylor_upper_bound", () => {
-    sthm(@multivariate_taylor_compiled.m_taylor_upper_bound_v1())
+    sthm(@multivariate_taylor_compiled.thm("m_taylor_upper_bound#v1"))
   })
   log.attempt("Multivariate_taylor.m_taylor_lower_bound", () => {
-    sthm(@multivariate_taylor_compiled.m_taylor_lower_bound_v1())
+    sthm(@multivariate_taylor_compiled.thm("m_taylor_lower_bound#v1"))
   })
   log.attempt("Multivariate_taylor.m_taylor_bounds", () => {
-    sthm(@multivariate_taylor_compiled.m_taylor_bounds_v1())
+    sthm(@multivariate_taylor_compiled.thm("m_taylor_bounds#v1"))
   })
   log.attempt("Multivariate_taylor.diff2_derivative_partial_bound", () => {
-    sthm(@multivariate_taylor_compiled.diff2_derivative_partial_bound_v1())
+    sthm(@multivariate_taylor_compiled.thm("diff2_derivative_partial_bound#v1"))
   })
   log.attempt("Multivariate_taylor.m_taylor_partial_error_lemma", () => {
-    sthm(@multivariate_taylor_compiled.m_taylor_partial_error_lemma_v1())
+    sthm(@multivariate_taylor_compiled.thm("m_taylor_partial_error_lemma#v1"))
   })
   log.attempt("Multivariate_taylor.m_taylor_upper_partial_bound", () => {
-    sthm(@multivariate_taylor_compiled.m_taylor_upper_partial_bound_v1())
+    sthm(@multivariate_taylor_compiled.thm("m_taylor_upper_partial_bound#v1"))
   })
   log.attempt("Multivariate_taylor.m_taylor_lower_partial_bound", () => {
-    sthm(@multivariate_taylor_compiled.m_taylor_lower_partial_bound_v1())
+    sthm(@multivariate_taylor_compiled.thm("m_taylor_lower_partial_bound#v1"))
   })
   log.attempt("Multivariate_taylor.m_taylor_partial_bounds", () => {
-    sthm(@multivariate_taylor_compiled.m_taylor_partial_bounds_v1())
+    sthm(@multivariate_taylor_compiled.thm("m_taylor_partial_bounds#v1"))
   })
   log.attempt("Multivariate_taylor.differentiable_local_at", () => {
-    sthm(@multivariate_taylor_compiled.differentiable_local_at_v1())
+    sthm(@multivariate_taylor_compiled.thm("differentiable_local_at#v1"))
   })
   log.attempt("Multivariate_taylor.diff2_scale", () => {
-    sthm(@multivariate_taylor_compiled.diff2_scale_v2())
+    sthm(@multivariate_taylor_compiled.thm("diff2_scale#v2"))
   })
   log.attempt("Multivariate_taylor.diff2_neg", () => {
-    sthm(@multivariate_taylor_compiled.diff2_neg_v2())
+    sthm(@multivariate_taylor_compiled.thm("diff2_neg#v2"))
   })
   log.attempt("Multivariate_taylor.has_derivative_uni_compose", () => {
-    sthm(@multivariate_taylor_compiled.has_derivative_uni_compose_v3())
+    sthm(@multivariate_taylor_compiled.thm("has_derivative_uni_compose#v3"))
   })
   log.attempt("Multivariate_taylor.diff_uni_compose", () => {
-    sthm(@multivariate_taylor_compiled.diff_uni_compose_v3())
+    sthm(@multivariate_taylor_compiled.thm("diff_uni_compose#v3"))
   })
   log.attempt("Multivariate_taylor.diff2_uni_compose", () => {
-    sthm(@multivariate_taylor_compiled.diff2_uni_compose_v3())
+    sthm(@multivariate_taylor_compiled.thm("diff2_uni_compose#v3"))
   })
   log.attempt("Multivariate_taylor.diff2_abs_pos_compose", () => {
-    sthm(@multivariate_taylor_compiled.diff2_abs_pos_compose_v3())
+    sthm(@multivariate_taylor_compiled.thm("diff2_abs_pos_compose#v3"))
   })
   log.attempt("Multivariate_taylor.diff2_abs_neg_compose", () => {
-    sthm(@multivariate_taylor_compiled.diff2_abs_neg_compose_v3())
+    sthm(@multivariate_taylor_compiled.thm("diff2_abs_neg_compose#v3"))
   })
   log.attempt("Multivariate_taylor.diff2_pow_compose", () => {
-    sthm(@multivariate_taylor_compiled.diff2_pow_compose_v3())
+    sthm(@multivariate_taylor_compiled.thm("diff2_pow_compose#v3"))
   })
   log.attempt("Multivariate_taylor.diff2_inv_compose", () => {
-    sthm(@multivariate_taylor_compiled.diff2_inv_compose_v3())
+    sthm(@multivariate_taylor_compiled.thm("diff2_inv_compose#v3"))
   })
   log.attempt("Multivariate_taylor.diff2_sqrt_compose", () => {
-    sthm(@multivariate_taylor_compiled.diff2_sqrt_compose_v3())
+    sthm(@multivariate_taylor_compiled.thm("diff2_sqrt_compose#v3"))
   })
   log.attempt("Multivariate_taylor.diff2_atn_compose", () => {
-    sthm(@multivariate_taylor_compiled.diff2_atn_compose_v3())
+    sthm(@multivariate_taylor_compiled.thm("diff2_atn_compose#v3"))
   })
   log.attempt("Multivariate_taylor.diff2_cos_compose", () => {
-    sthm(@multivariate_taylor_compiled.diff2_cos_compose_v3())
+    sthm(@multivariate_taylor_compiled.thm("diff2_cos_compose#v3"))
   })
   log.attempt("Multivariate_taylor.diff2_sin_compose", () => {
-    sthm(@multivariate_taylor_compiled.diff2_sin_compose_v3())
+    sthm(@multivariate_taylor_compiled.thm("diff2_sin_compose#v3"))
   })
   log.attempt("Multivariate_taylor.diff2_exp_compose", () => {
-    sthm(@multivariate_taylor_compiled.diff2_exp_compose_v3())
+    sthm(@multivariate_taylor_compiled.thm("diff2_exp_compose#v3"))
   })
   log.attempt("Multivariate_taylor.diff2_log_compose", () => {
-    sthm(@multivariate_taylor_compiled.diff2_log_compose_v3())
+    sthm(@multivariate_taylor_compiled.thm("diff2_log_compose#v3"))
   })
   log.attempt("Multivariate_taylor.diff2_acs_compose", () => {
-    sthm(@multivariate_taylor_compiled.diff2_acs_compose_v3())
+    sthm(@multivariate_taylor_compiled.thm("diff2_acs_compose#v3"))
   })
   log.attempt("Multivariate_taylor.diff2_asn_compose", () => {
-    sthm(@multivariate_taylor_compiled.diff2_asn_compose_v3())
+    sthm(@multivariate_taylor_compiled.thm("diff2_asn_compose#v3"))
   })
   log.attempt("Multivariate_taylor.diff2_matan_compose", () => {
-    sthm(@multivariate_taylor_compiled.diff2_matan_compose_v3())
+    sthm(@multivariate_taylor_compiled.thm("diff2_matan_compose#v3"))
   })
   log.attempt("Multivariate_taylor.diff2_add", () => {
-    sthm(@multivariate_taylor_compiled.diff2_add_v2())
+    sthm(@multivariate_taylor_compiled.thm("diff2_add#v2"))
   })
   log.attempt("Multivariate_taylor.diff2_sub", () => {
-    sthm(@multivariate_taylor_compiled.diff2_sub_v2())
+    sthm(@multivariate_taylor_compiled.thm("diff2_sub#v2"))
   })
   log.attempt("Multivariate_taylor.diff2_mul", () => {
-    sthm(@multivariate_taylor_compiled.diff2_mul_v2())
+    sthm(@multivariate_taylor_compiled.thm("diff2_mul#v2"))
   })
   log.attempt("Multivariate_taylor.diff2_domain_scale", () => {
-    sthm(@multivariate_taylor_compiled.diff2_domain_scale_v2())
+    sthm(@multivariate_taylor_compiled.thm("diff2_domain_scale#v2"))
   })
   log.attempt("Multivariate_taylor.diff2_domain_neg", () => {
-    sthm(@multivariate_taylor_compiled.diff2_domain_neg_v2())
+    sthm(@multivariate_taylor_compiled.thm("diff2_domain_neg#v2"))
   })
   log.attempt("Multivariate_taylor.diff2_domain_inv_compose", () => {
-    sthm(@multivariate_taylor_compiled.diff2_domain_inv_compose_v2())
+    sthm(@multivariate_taylor_compiled.thm("diff2_domain_inv_compose#v2"))
   })
   log.attempt("Multivariate_taylor.diff2_domain_sqrt_compose", () => {
-    sthm(@multivariate_taylor_compiled.diff2_domain_sqrt_compose_v2())
+    sthm(@multivariate_taylor_compiled.thm("diff2_domain_sqrt_compose#v2"))
   })
   log.attempt("Multivariate_taylor.diff2_domain_abs_pos_compose", () => {
-    sthm(@multivariate_taylor_compiled.diff2_domain_abs_pos_compose_v2())
+    sthm(@multivariate_taylor_compiled.thm("diff2_domain_abs_pos_compose#v2"))
   })
   log.attempt("Multivariate_taylor.diff2_domain_abs_neg_compose", () => {
-    sthm(@multivariate_taylor_compiled.diff2_domain_abs_neg_compose_v2())
+    sthm(@multivariate_taylor_compiled.thm("diff2_domain_abs_neg_compose#v2"))
   })
   log.attempt("Multivariate_taylor.diff2_domain_pow_compose", () => {
-    sthm(@multivariate_taylor_compiled.diff2_domain_pow_compose_v2())
+    sthm(@multivariate_taylor_compiled.thm("diff2_domain_pow_compose#v2"))
   })
   log.attempt("Multivariate_taylor.diff2_domain_atn_compose", () => {
-    sthm(@multivariate_taylor_compiled.diff2_domain_atn_compose_v2())
+    sthm(@multivariate_taylor_compiled.thm("diff2_domain_atn_compose#v2"))
   })
   log.attempt("Multivariate_taylor.diff2_domain_cos_compose", () => {
-    sthm(@multivariate_taylor_compiled.diff2_domain_cos_compose_v2())
+    sthm(@multivariate_taylor_compiled.thm("diff2_domain_cos_compose#v2"))
   })
   log.attempt("Multivariate_taylor.diff2_domain_sin_compose", () => {
-    sthm(@multivariate_taylor_compiled.diff2_domain_sin_compose_v2())
+    sthm(@multivariate_taylor_compiled.thm("diff2_domain_sin_compose#v2"))
   })
   log.attempt("Multivariate_taylor.diff2_domain_exp_compose", () => {
-    sthm(@multivariate_taylor_compiled.diff2_domain_exp_compose_v2())
+    sthm(@multivariate_taylor_compiled.thm("diff2_domain_exp_compose#v2"))
   })
   log.attempt("Multivariate_taylor.diff2_domain_log_compose", () => {
-    sthm(@multivariate_taylor_compiled.diff2_domain_log_compose_v2())
+    sthm(@multivariate_taylor_compiled.thm("diff2_domain_log_compose#v2"))
   })
   log.attempt("Multivariate_taylor.diff2_domain_acs_compose", () => {
-    sthm(@multivariate_taylor_compiled.diff2_domain_acs_compose_v2())
+    sthm(@multivariate_taylor_compiled.thm("diff2_domain_acs_compose#v2"))
   })
   log.attempt("Multivariate_taylor.diff2_domain_asn_compose", () => {
-    sthm(@multivariate_taylor_compiled.diff2_domain_asn_compose_v2())
+    sthm(@multivariate_taylor_compiled.thm("diff2_domain_asn_compose#v2"))
   })
   log.attempt("Multivariate_taylor.diff2_domain_matan_compose", () => {
-    sthm(@multivariate_taylor_compiled.diff2_domain_matan_compose_v2())
+    sthm(@multivariate_taylor_compiled.thm("diff2_domain_matan_compose#v2"))
   })
   log.attempt("Multivariate_taylor.diff2_domain_add", () => {
-    sthm(@multivariate_taylor_compiled.diff2_domain_add_v2())
+    sthm(@multivariate_taylor_compiled.thm("diff2_domain_add#v2"))
   })
   log.attempt("Multivariate_taylor.diff2_domain_sub", () => {
-    sthm(@multivariate_taylor_compiled.diff2_domain_sub_v2())
+    sthm(@multivariate_taylor_compiled.thm("diff2_domain_sub#v2"))
   })
   log.attempt("Multivariate_taylor.diff2_domain_mul", () => {
-    sthm(@multivariate_taylor_compiled.diff2_domain_mul_v2())
+    sthm(@multivariate_taylor_compiled.thm("diff2_domain_mul#v2"))
   })
   log.attempt("Multivariate_taylor.diff2_imp_diff", () => {
-    sthm(@multivariate_taylor_compiled.diff2_imp_diff_v2())
+    sthm(@multivariate_taylor_compiled.thm("diff2_imp_diff#v2"))
   })
   log.attempt("Multivariate_taylor.diff2_imp_partial_diff", () => {
-    sthm(@multivariate_taylor_compiled.diff2_imp_partial_diff_v2())
+    sthm(@multivariate_taylor_compiled.thm("diff2_imp_partial_diff#v2"))
   })
   log.attempt("Multivariate_taylor.partial_local", () => {
-    sthm(@multivariate_taylor_compiled.partial_local_v2())
+    sthm(@multivariate_taylor_compiled.thm("partial_local#v2"))
   })
   log.attempt("Multivariate_taylor.second_partial_scale", () => {
-    sthm(@multivariate_taylor_compiled.second_partial_scale_v2())
+    sthm(@multivariate_taylor_compiled.thm("second_partial_scale#v2"))
   })
   log.attempt("Multivariate_taylor.second_partial_neg", () => {
-    sthm(@multivariate_taylor_compiled.second_partial_neg_v2())
+    sthm(@multivariate_taylor_compiled.thm("second_partial_neg#v2"))
   })
   log.attempt("Multivariate_taylor.second_partial_add", () => {
-    sthm(@multivariate_taylor_compiled.second_partial_add_v2())
+    sthm(@multivariate_taylor_compiled.thm("second_partial_add#v2"))
   })
   log.attempt("Multivariate_taylor.second_partial_sub", () => {
-    sthm(@multivariate_taylor_compiled.second_partial_sub_v2())
+    sthm(@multivariate_taylor_compiled.thm("second_partial_sub#v2"))
   })
   log.attempt("Multivariate_taylor.second_partial_mul", () => {
-    sthm(@multivariate_taylor_compiled.second_partial_mul_v2())
+    sthm(@multivariate_taylor_compiled.thm("second_partial_mul#v2"))
   })
   log.attempt("Multivariate_taylor.second_partial_uni_compose", () => {
-    sthm(@multivariate_taylor_compiled.second_partial_uni_compose_v2())
+    sthm(@multivariate_taylor_compiled.thm("second_partial_uni_compose#v2"))
   })
   log.attempt("Multivariate_taylor.real_cont_at_local", () => {
-    sthm(@multivariate_taylor_compiled.real_cont_at_local_v1())
+    sthm(@multivariate_taylor_compiled.thm("real_cont_at_local#v1"))
   })
   log.attempt("Multivariate_taylor.real_cont_atreal_local", () => {
-    sthm(@multivariate_taylor_compiled.real_cont_atreal_local_v1())
+    sthm(@multivariate_taylor_compiled.thm("real_cont_atreal_local#v1"))
   })
   log.attempt("Multivariate_taylor.diff2c_scale", () => {
-    sthm(@multivariate_taylor_compiled.diff2c_scale_v2())
+    sthm(@multivariate_taylor_compiled.thm("diff2c_scale#v2"))
   })
   log.attempt("Multivariate_taylor.diff2c_neg", () => {
-    sthm(@multivariate_taylor_compiled.diff2c_neg_v2())
+    sthm(@multivariate_taylor_compiled.thm("diff2c_neg#v2"))
   })
   log.attempt("Multivariate_taylor.nth_diff_strong_eq_on_open", () => {
-    sthm(@multivariate_taylor_compiled.nth_diff_strong_eq_on_open_v3())
+    sthm(@multivariate_taylor_compiled.thm("nth_diff_strong_eq_on_open#v3"))
   })
   log.attempt("Multivariate_taylor.diff2_imp_cont", () => {
-    sthm(@multivariate_taylor_compiled.diff2_imp_cont_v3())
+    sthm(@multivariate_taylor_compiled.thm("diff2_imp_cont#v3"))
   })
   log.attempt("Multivariate_taylor.diff2_imp_partial_cont", () => {
-    sthm(@multivariate_taylor_compiled.diff2_imp_partial_cont_v3())
+    sthm(@multivariate_taylor_compiled.thm("diff2_imp_partial_cont#v3"))
   })
   log.attempt("Multivariate_taylor.diff2c_uni_compose", () => {
-    sthm(@multivariate_taylor_compiled.diff2c_uni_compose_v3())
+    sthm(@multivariate_taylor_compiled.thm("diff2c_uni_compose#v3"))
   })
   log.attempt("Multivariate_taylor.real_open_delete", () => {
-    sthm(@multivariate_taylor_compiled.real_open_delete_v3())
+    sthm(@multivariate_taylor_compiled.thm("real_open_delete#v3"))
   })
   log.attempt("Multivariate_taylor.diff2c_inv_compose", () => {
-    sthm(@multivariate_taylor_compiled.diff2c_inv_compose_v3())
+    sthm(@multivariate_taylor_compiled.thm("diff2c_inv_compose#v3"))
   })
   log.attempt("Multivariate_taylor.diff2c_sqrt_compose", () => {
-    sthm(@multivariate_taylor_compiled.diff2c_sqrt_compose_v3())
+    sthm(@multivariate_taylor_compiled.thm("diff2c_sqrt_compose#v3"))
   })
   log.attempt("Multivariate_taylor.diff2c_abs_pos_compose", () => {
-    sthm(@multivariate_taylor_compiled.diff2c_abs_pos_compose_v3())
+    sthm(@multivariate_taylor_compiled.thm("diff2c_abs_pos_compose#v3"))
   })
   log.attempt("Multivariate_taylor.diff2c_abs_neg_compose", () => {
-    sthm(@multivariate_taylor_compiled.diff2c_abs_neg_compose_v3())
+    sthm(@multivariate_taylor_compiled.thm("diff2c_abs_neg_compose#v3"))
   })
   log.attempt("Multivariate_taylor.diff2c_pow_compose", () => {
-    sthm(@multivariate_taylor_compiled.diff2c_pow_compose_v3())
+    sthm(@multivariate_taylor_compiled.thm("diff2c_pow_compose#v3"))
   })
   log.attempt("Multivariate_taylor.diff2c_atn_compose", () => {
-    sthm(@multivariate_taylor_compiled.diff2c_atn_compose_v3())
+    sthm(@multivariate_taylor_compiled.thm("diff2c_atn_compose#v3"))
   })
   log.attempt("Multivariate_taylor.diff2c_cos_compose", () => {
-    sthm(@multivariate_taylor_compiled.diff2c_cos_compose_v3())
+    sthm(@multivariate_taylor_compiled.thm("diff2c_cos_compose#v3"))
   })
   log.attempt("Multivariate_taylor.diff2c_sin_compose", () => {
-    sthm(@multivariate_taylor_compiled.diff2c_sin_compose_v3())
+    sthm(@multivariate_taylor_compiled.thm("diff2c_sin_compose#v3"))
   })
   log.attempt("Multivariate_taylor.diff2c_exp_compose", () => {
-    sthm(@multivariate_taylor_compiled.diff2c_exp_compose_v3())
+    sthm(@multivariate_taylor_compiled.thm("diff2c_exp_compose#v3"))
   })
   log.attempt("Multivariate_taylor.diff2c_log_compose", () => {
-    sthm(@multivariate_taylor_compiled.diff2c_log_compose_v3())
+    sthm(@multivariate_taylor_compiled.thm("diff2c_log_compose#v3"))
   })
   log.attempt("Multivariate_taylor.diff2c_acs_compose", () => {
-    sthm(@multivariate_taylor_compiled.diff2c_acs_compose_v3())
+    sthm(@multivariate_taylor_compiled.thm("diff2c_acs_compose#v3"))
   })
   log.attempt("Multivariate_taylor.diff2c_asn_compose", () => {
-    sthm(@multivariate_taylor_compiled.diff2c_asn_compose_v3())
+    sthm(@multivariate_taylor_compiled.thm("diff2c_asn_compose#v3"))
   })
   log.attempt("Multivariate_taylor.diff2c_matan_compose", () => {
-    sthm(@multivariate_taylor_compiled.diff2c_matan_compose_v3())
+    sthm(@multivariate_taylor_compiled.thm("diff2c_matan_compose#v3"))
   })
   log.attempt("Multivariate_taylor.diff2c_add", () => {
-    sthm(@multivariate_taylor_compiled.diff2c_add_v2())
+    sthm(@multivariate_taylor_compiled.thm("diff2c_add#v2"))
   })
   log.attempt("Multivariate_taylor.diff2c_sub", () => {
-    sthm(@multivariate_taylor_compiled.diff2c_sub_v2())
+    sthm(@multivariate_taylor_compiled.thm("diff2c_sub#v2"))
   })
   log.attempt("Multivariate_taylor.diff2c_mul", () => {
-    sthm(@multivariate_taylor_compiled.diff2c_mul_v2())
+    sthm(@multivariate_taylor_compiled.thm("diff2c_mul#v2"))
   })
   log.attempt("Multivariate_taylor.diff2c_domain_scale", () => {
-    sthm(@multivariate_taylor_compiled.diff2c_domain_scale_v2())
+    sthm(@multivariate_taylor_compiled.thm("diff2c_domain_scale#v2"))
   })
   log.attempt("Multivariate_taylor.diff2c_domain_neg", () => {
-    sthm(@multivariate_taylor_compiled.diff2c_domain_neg_v2())
+    sthm(@multivariate_taylor_compiled.thm("diff2c_domain_neg#v2"))
   })
   log.attempt("Multivariate_taylor.diff2c_domain_inv_compose", () => {
-    sthm(@multivariate_taylor_compiled.diff2c_domain_inv_compose_v2())
+    sthm(@multivariate_taylor_compiled.thm("diff2c_domain_inv_compose#v2"))
   })
   log.attempt("Multivariate_taylor.diff2c_domain_sqrt_compose", () => {
-    sthm(@multivariate_taylor_compiled.diff2c_domain_sqrt_compose_v2())
+    sthm(@multivariate_taylor_compiled.thm("diff2c_domain_sqrt_compose#v2"))
   })
   log.attempt("Multivariate_taylor.diff2c_domain_abs_pos_compose", () => {
-    sthm(@multivariate_taylor_compiled.diff2c_domain_abs_pos_compose_v2())
+    sthm(@multivariate_taylor_compiled.thm("diff2c_domain_abs_pos_compose#v2"))
   })
   log.attempt("Multivariate_taylor.diff2c_domain_abs_neg_compose", () => {
-    sthm(@multivariate_taylor_compiled.diff2c_domain_abs_neg_compose_v2())
+    sthm(@multivariate_taylor_compiled.thm("diff2c_domain_abs_neg_compose#v2"))
   })
   log.attempt("Multivariate_taylor.diff2c_domain_pow_compose", () => {
-    sthm(@multivariate_taylor_compiled.diff2c_domain_pow_compose_v2())
+    sthm(@multivariate_taylor_compiled.thm("diff2c_domain_pow_compose#v2"))
   })
   log.attempt("Multivariate_taylor.diff2c_domain_atn_compose", () => {
-    sthm(@multivariate_taylor_compiled.diff2c_domain_atn_compose_v2())
+    sthm(@multivariate_taylor_compiled.thm("diff2c_domain_atn_compose#v2"))
   })
   log.attempt("Multivariate_taylor.diff2c_domain_cos_compose", () => {
-    sthm(@multivariate_taylor_compiled.diff2c_domain_cos_compose_v2())
+    sthm(@multivariate_taylor_compiled.thm("diff2c_domain_cos_compose#v2"))
   })
   log.attempt("Multivariate_taylor.diff2c_domain_sin_compose", () => {
-    sthm(@multivariate_taylor_compiled.diff2c_domain_sin_compose_v2())
+    sthm(@multivariate_taylor_compiled.thm("diff2c_domain_sin_compose#v2"))
   })
   log.attempt("Multivariate_taylor.diff2c_domain_exp_compose", () => {
-    sthm(@multivariate_taylor_compiled.diff2c_domain_exp_compose_v2())
+    sthm(@multivariate_taylor_compiled.thm("diff2c_domain_exp_compose#v2"))
   })
   log.attempt("Multivariate_taylor.diff2c_domain_log_compose", () => {
-    sthm(@multivariate_taylor_compiled.diff2c_domain_log_compose_v2())
+    sthm(@multivariate_taylor_compiled.thm("diff2c_domain_log_compose#v2"))
   })
   log.attempt("Multivariate_taylor.diff2c_domain_acs_compose", () => {
-    sthm(@multivariate_taylor_compiled.diff2c_domain_acs_compose_v2())
+    sthm(@multivariate_taylor_compiled.thm("diff2c_domain_acs_compose#v2"))
   })
   log.attempt("Multivariate_taylor.diff2c_domain_asn_compose", () => {
-    sthm(@multivariate_taylor_compiled.diff2c_domain_asn_compose_v2())
+    sthm(@multivariate_taylor_compiled.thm("diff2c_domain_asn_compose#v2"))
   })
   log.attempt("Multivariate_taylor.diff2c_domain_matan_compose", () => {
-    sthm(@multivariate_taylor_compiled.diff2c_domain_matan_compose_v2())
+    sthm(@multivariate_taylor_compiled.thm("diff2c_domain_matan_compose#v2"))
   })
   log.attempt("Multivariate_taylor.diff2c_domain_add", () => {
-    sthm(@multivariate_taylor_compiled.diff2c_domain_add_v2())
+    sthm(@multivariate_taylor_compiled.thm("diff2c_domain_add#v2"))
   })
   log.attempt("Multivariate_taylor.diff2c_domain_sub", () => {
-    sthm(@multivariate_taylor_compiled.diff2c_domain_sub_v2())
+    sthm(@multivariate_taylor_compiled.thm("diff2c_domain_sub#v2"))
   })
   log.attempt("Multivariate_taylor.diff2c_domain_mul", () => {
-    sthm(@multivariate_taylor_compiled.diff2c_domain_mul_v2())
+    sthm(@multivariate_taylor_compiled.thm("diff2c_domain_mul#v2"))
   })
   log.attempt("Multivariate_taylor.m_lin_approx_neg", () => {
-    sthm(@multivariate_taylor_compiled.m_lin_approx_neg_v1())
+    sthm(@multivariate_taylor_compiled.thm("m_lin_approx_neg#v1"))
   })
   log.attempt("Multivariate_taylor.m_lin_approx_scale", () => {
-    sthm(@multivariate_taylor_compiled.m_lin_approx_scale_v1())
+    sthm(@multivariate_taylor_compiled.thm("m_lin_approx_scale#v1"))
   })
   log.attempt("Multivariate_taylor.m_lin_approx_add", () => {
-    sthm(@multivariate_taylor_compiled.m_lin_approx_add_v1())
+    sthm(@multivariate_taylor_compiled.thm("m_lin_approx_add#v1"))
   })
   log.attempt("Multivariate_taylor.m_lin_approx_sub", () => {
-    sthm(@multivariate_taylor_compiled.m_lin_approx_sub_v1())
+    sthm(@multivariate_taylor_compiled.thm("m_lin_approx_sub#v1"))
   })
   log.attempt("Multivariate_taylor.m_lin_approx_mul", () => {
-    sthm(@multivariate_taylor_compiled.m_lin_approx_mul_v1())
+    sthm(@multivariate_taylor_compiled.thm("m_lin_approx_mul#v1"))
   })
   log.attempt("Multivariate_taylor.second_bounded", () => {
-    sthm(@multivariate_taylor_compiled.second_bounded())
+    sthm(@multivariate_taylor_compiled.thm("second_bounded"))
   })
   log.attempt("Multivariate_taylor.m_taylor_interval", () => {
-    sthm(@multivariate_taylor_compiled.m_taylor_interval())
+    sthm(@multivariate_taylor_compiled.thm("m_taylor_interval"))
   })
   log.attempt("Multivariate_taylor.m_taylor_inv_compose", () => {
-    sthm(@multivariate_taylor_compiled.m_taylor_inv_compose_v1())
+    sthm(@multivariate_taylor_compiled.thm("m_taylor_inv_compose#v1"))
   })
   log.attempt("Multivariate_taylor.m_taylor_sqrt_compose", () => {
-    sthm(@multivariate_taylor_compiled.m_taylor_sqrt_compose_v1())
+    sthm(@multivariate_taylor_compiled.thm("m_taylor_sqrt_compose#v1"))
   })
   log.attempt("Multivariate_taylor.m_taylor_abs_pos_compose", () => {
-    sthm(@multivariate_taylor_compiled.m_taylor_abs_pos_compose_v1())
+    sthm(@multivariate_taylor_compiled.thm("m_taylor_abs_pos_compose#v1"))
   })
   log.attempt("Multivariate_taylor.m_taylor_abs_neg_compose", () => {
-    sthm(@multivariate_taylor_compiled.m_taylor_abs_neg_compose_v1())
+    sthm(@multivariate_taylor_compiled.thm("m_taylor_abs_neg_compose#v1"))
   })
   log.attempt("Multivariate_taylor.m_taylor_pow_compose", () => {
-    sthm(@multivariate_taylor_compiled.m_taylor_pow_compose_v1())
+    sthm(@multivariate_taylor_compiled.thm("m_taylor_pow_compose#v1"))
   })
   log.attempt("Multivariate_taylor.m_taylor_atn_compose", () => {
-    sthm(@multivariate_taylor_compiled.m_taylor_atn_compose_v1())
+    sthm(@multivariate_taylor_compiled.thm("m_taylor_atn_compose#v1"))
   })
   log.attempt("Multivariate_taylor.m_taylor_cos_compose", () => {
-    sthm(@multivariate_taylor_compiled.m_taylor_cos_compose_v1())
+    sthm(@multivariate_taylor_compiled.thm("m_taylor_cos_compose#v1"))
   })
   log.attempt("Multivariate_taylor.m_taylor_sin_compose", () => {
-    sthm(@multivariate_taylor_compiled.m_taylor_sin_compose_v1())
+    sthm(@multivariate_taylor_compiled.thm("m_taylor_sin_compose#v1"))
   })
   log.attempt("Multivariate_taylor.m_taylor_exp_compose", () => {
-    sthm(@multivariate_taylor_compiled.m_taylor_exp_compose_v1())
+    sthm(@multivariate_taylor_compiled.thm("m_taylor_exp_compose#v1"))
   })
   log.attempt("Multivariate_taylor.m_taylor_log_compose", () => {
-    sthm(@multivariate_taylor_compiled.m_taylor_log_compose_v1())
+    sthm(@multivariate_taylor_compiled.thm("m_taylor_log_compose#v1"))
   })
   log.attempt("Multivariate_taylor.m_taylor_acs_compose", () => {
-    sthm(@multivariate_taylor_compiled.m_taylor_acs_compose_v1())
+    sthm(@multivariate_taylor_compiled.thm("m_taylor_acs_compose#v1"))
   })
   log.attempt("Multivariate_taylor.m_taylor_asn_compose", () => {
-    sthm(@multivariate_taylor_compiled.m_taylor_asn_compose_v1())
+    sthm(@multivariate_taylor_compiled.thm("m_taylor_asn_compose#v1"))
   })
   log.attempt("Multivariate_taylor.m_taylor_matan_compose", () => {
-    sthm(@multivariate_taylor_compiled.m_taylor_matan_compose_v1())
+    sthm(@multivariate_taylor_compiled.thm("m_taylor_matan_compose#v1"))
   })
   log.attempt("Multivariate_taylor.m_taylor_neg", () => {
-    sthm(@multivariate_taylor_compiled.m_taylor_neg_v1())
+    sthm(@multivariate_taylor_compiled.thm("m_taylor_neg#v1"))
   })
   log.attempt("Multivariate_taylor.m_taylor_scale", () => {
-    sthm(@multivariate_taylor_compiled.m_taylor_scale_v1())
+    sthm(@multivariate_taylor_compiled.thm("m_taylor_scale#v1"))
   })
   log.attempt("Multivariate_taylor.m_taylor_add", () => {
-    sthm(@multivariate_taylor_compiled.m_taylor_add_v1())
+    sthm(@multivariate_taylor_compiled.thm("m_taylor_add#v1"))
   })
   log.attempt("Multivariate_taylor.m_taylor_sub", () => {
-    sthm(@multivariate_taylor_compiled.m_taylor_sub_v1())
+    sthm(@multivariate_taylor_compiled.thm("m_taylor_sub#v1"))
   })
   log.attempt("Multivariate_taylor.m_taylor_mul", () => {
-    sthm(@multivariate_taylor_compiled.m_taylor_mul_v1())
+    sthm(@multivariate_taylor_compiled.thm("m_taylor_mul#v1"))
   })
   log.attempt("Multivariate_taylor.REAL_LE_DIV_1", () => {
-    sthm(@multivariate_taylor_compiled.real_le_div_1_v1())
+    sthm(@multivariate_taylor_compiled.thm("REAL_LE_DIV_1#v1"))
   })
   log.attempt("Multivariate_taylor.partial_convex_max", () => {
-    sthm(@multivariate_taylor_compiled.partial_convex_max_v1())
+    sthm(@multivariate_taylor_compiled.thm("partial_convex_max#v1"))
   })
   log.attempt("Multivariate_taylor.f_lift_const", () => {
-    sthm(@multivariate_taylor_compiled.f_lift_const_v1())
+    sthm(@multivariate_taylor_compiled.thm("f_lift_const#v1"))
   })
   log.attempt("Multivariate_taylor.f_lift_unary", () => {
-    sthm(@multivariate_taylor_compiled.f_lift_unary_v1())
+    sthm(@multivariate_taylor_compiled.thm("f_lift_unary#v1"))
   })
   log.attempt("Multivariate_taylor.diff2_const", () => {
-    sthm(@multivariate_taylor_compiled.diff2_const_v1())
+    sthm(@multivariate_taylor_compiled.thm("diff2_const#v1"))
   })
   log.attempt("Multivariate_taylor.diff2_domain_const", () => {
-    sthm(@multivariate_taylor_compiled.diff2_domain_const_v1())
+    sthm(@multivariate_taylor_compiled.thm("diff2_domain_const#v1"))
   })
   log.attempt("Multivariate_taylor.partial2_const", () => {
-    sthm(@multivariate_taylor_compiled.partial2_const_v1())
+    sthm(@multivariate_taylor_compiled.thm("partial2_const#v1"))
   })
   log.attempt("Multivariate_taylor.diff2c_const", () => {
-    sthm(@multivariate_taylor_compiled.diff2c_const_v1())
+    sthm(@multivariate_taylor_compiled.thm("diff2c_const#v1"))
   })
   log.attempt("Multivariate_taylor.diff2c_domain_const", () => {
-    sthm(@multivariate_taylor_compiled.diff2c_domain_const_v1())
+    sthm(@multivariate_taylor_compiled.thm("diff2c_domain_const#v1"))
   })
   log.attempt("Multivariate_taylor.partial_x_lemma", () => {
-    sthm(@multivariate_taylor_compiled.partial_x_lemma_v1())
+    sthm(@multivariate_taylor_compiled.thm("partial_x_lemma#v1"))
   })
   log.attempt("Multivariate_taylor.partial_x", () => {
-    sthm(@multivariate_taylor_compiled.partial_x_v1())
+    sthm(@multivariate_taylor_compiled.thm("partial_x#v1"))
   })
   log.attempt("Multivariate_taylor.partial2_x", () => {
-    sthm(@multivariate_taylor_compiled.partial2_x_v1())
+    sthm(@multivariate_taylor_compiled.thm("partial2_x#v1"))
   })
   log.attempt("Multivariate_taylor.diff2_x", () => {
-    sthm(@multivariate_taylor_compiled.diff2_x_v1())
+    sthm(@multivariate_taylor_compiled.thm("diff2_x#v1"))
   })
   log.attempt("Multivariate_taylor.diff2_domain_x", () => {
-    sthm(@multivariate_taylor_compiled.diff2_domain_x_v1())
+    sthm(@multivariate_taylor_compiled.thm("diff2_domain_x#v1"))
   })
   log.attempt("Multivariate_taylor.diff2c_x", () => {
-    sthm(@multivariate_taylor_compiled.diff2c_x_v1())
+    sthm(@multivariate_taylor_compiled.thm("diff2c_x#v1"))
   })
   log.attempt("Multivariate_taylor.diff2c_domain_x", () => {
-    sthm(@multivariate_taylor_compiled.diff2c_domain_x_v1())
+    sthm(@multivariate_taylor_compiled.thm("diff2c_domain_x#v1"))
   })
   // END generated theorem list
   let _ = @term_syntax.parse_term

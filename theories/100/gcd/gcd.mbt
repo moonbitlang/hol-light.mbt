@@ -4,21 +4,21 @@
 let thm_store : @theory.Store = @theory.store("100/gcd")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// egcd
 fn step_1() -> Unit raise {
   thm_store.set("egcd", @define.define_(@term_syntax.parse_term("(egcd : ((Num, Num)) -> Num)(((m : Num), (n : Num))) == (if m == 0 { n } else { if n == 0 { m } else { if m <= n { egcd((m, n - m)) } else { egcd((m - n, n)) } } })")))
 }
 
 ///|
-/// `egcd`
-pub fn egcd() -> @kernel.Thm {
-  thm_store.get("egcd")
-}
-
-///|
 /// EGCD_INVARIANT
 fn step_2() -> Unit raise {
-  let t18 = @meson.asm_meson_tac(@list.List([@prime.divides_sub(), @prime.divides_add(), @arith.sub_add(), @arith.le_cases()]))
+  let t18 = @meson.asm_meson_tac(@list.List([@prime.thm("DIVIDES_SUB"), @prime.thm("DIVIDES_ADD"), @arith.thm("SUB_ADD"), @arith.thm("LE_CASES")]))
   let t17 = @tactics.thenl(@tactics.then_tac(fn(x16 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
     (fn(x7 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
       let (_, w) = x7
@@ -37,47 +37,29 @@ fn step_2() -> Unit raise {
       })
     })(x16)(x16)
   }, @tactics.ants_tac), @list.List([@int.asm_arith_tac, @tactics.all_tac]))
-  let t6 = @simp.asm_rewrite_tac(@list.List([@prime.divides_0()]))
+  let t6 = @simp.asm_rewrite_tac(@list.List([@prime.thm("DIVIDES_0")]))
   let t5 = @class.asm_cases_tac(@term_syntax.parse_term("(n : Num) == 0"))
-  let t4 = @simp.asm_rewrite_tac(@list.List([@prime.divides_0()]))
+  let t4 = @simp.asm_rewrite_tac(@list.List([@prime.thm("DIVIDES_0")]))
   let t3 = @class.asm_cases_tac(@term_syntax.parse_term("(m : Num) == 0"))
-  let t2 = @simp.once_rewrite_tac(@list.List([egcd()]))
+  let t2 = @simp.once_rewrite_tac(@list.List([thm_store.get("egcd")]))
   let t1 = @wf.wf_induct_tac(@term_syntax.parse_term("(m : Num) + (n : Num)"))
   let t19 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac), t1), @tactics.gen_tac), t2), t3), t4), t5), t6), @class.cond_cases_tac), t17), t18)
   thm_store.set("EGCD_INVARIANT", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ d : Num, divides(d, egcd((m, n))) == (divides(d, m) && divides(d, n))"), t19))
 }
 
 ///|
-/// `EGCD_INVARIANT`
-pub fn egcd_invariant() -> @kernel.Thm {
-  thm_store.get("EGCD_INVARIANT")
-}
-
-///|
 /// EGCD_GCD
 fn step_3() -> Unit raise {
-  let t20 = @meson.meson_tac(@list.List([egcd_invariant(), @prime.divides_refl()]))
-  let t21 = @tactics.then_tac(@simp.once_rewrite_tac(@list.List([@equal.gsym(@prime.gcd_unique())])), t20)
+  let t20 = @meson.meson_tac(@list.List([thm_store.get("EGCD_INVARIANT"), @prime.thm("DIVIDES_REFL")]))
+  let t21 = @tactics.then_tac(@simp.once_rewrite_tac(@list.List([@equal.gsym(@prime.thm("GCD_UNIQUE"))])), t20)
   thm_store.set("EGCD_GCD", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, egcd((m, n)) == gcd((m, n))"), t21))
-}
-
-///|
-/// `EGCD_GCD`
-pub fn egcd_gcd() -> @kernel.Thm {
-  thm_store.get("EGCD_GCD")
 }
 
 ///|
 /// EGCD
 fn step_4() -> Unit raise {
-  let t22 = @simp.rewrite_tac(@list.List([egcd_gcd(), @int.gcd()]))
+  let t22 = @simp.rewrite_tac(@list.List([thm_store.get("EGCD_GCD"), @int.thm("GCD")]))
   thm_store.set("EGCD", @tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ b : Num, (divides(egcd((a, b)), a) && divides(egcd((a, b)), b)) && (∀ e : Num, divides(e, a) && divides(e, b) → divides(e, egcd((a, b))))"), t22))
-}
-
-///|
-/// `EGCD`
-pub fn egcd_v1() -> @kernel.Thm {
-  thm_store.get("EGCD")
 }
 
 ///|

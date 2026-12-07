@@ -28,10 +28,10 @@ test "100/minkowski matches 100/minkowski.ml" {
   log.show_theory_trace("100/minkowski")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("LEMMA", () => sthm(@minkowski.lemma()))
-  log.attempt("BLICHFELDT", () => sthm(@minkowski.blichfeldt()))
-  log.attempt("MINKOWSKI", () => sthm(@minkowski.minkowski()))
-  log.attempt("MINKOWSKI_COMPACT", () => sthm(@minkowski.minkowski_compact()))
+  log.attempt("LEMMA", () => sthm(@minkowski.thm("LEMMA")))
+  log.attempt("BLICHFELDT", () => sthm(@minkowski.thm("BLICHFELDT")))
+  log.attempt("MINKOWSKI", () => sthm(@minkowski.thm("MINKOWSKI")))
+  log.attempt("MINKOWSKI_COMPACT", () => sthm(@minkowski.thm("MINKOWSKI_COMPACT")))
   // END generated theorem list
   let tm = @term_syntax.parse_term
   log.attempt("types", () => {

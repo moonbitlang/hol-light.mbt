@@ -27,1075 +27,1075 @@ test "Multivariate/measure matches Multivariate/measure.ml" {
   log.show_theory_trace("Multivariate/measure")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("has_measure", () => sthm(@measure.has_measure()))
-  log.attempt("measurable", () => sthm(@measure.measurable()))
-  log.attempt("measure", () => sthm(@measure.measure()))
-  log.attempt("HAS_MEASURE_MEASURE", () => sthm(@measure.has_measure_measure()))
-  log.attempt("HAS_MEASURE_UNIQUE", () => sthm(@measure.has_measure_unique()))
-  log.attempt("MEASURE_UNIQUE", () => sthm(@measure.measure_unique()))
+  log.attempt("has_measure", () => sthm(@measure.thm("has_measure")))
+  log.attempt("measurable", () => sthm(@measure.thm("measurable")))
+  log.attempt("measure", () => sthm(@measure.thm("measure")))
+  log.attempt("HAS_MEASURE_MEASURE", () => sthm(@measure.thm("HAS_MEASURE_MEASURE")))
+  log.attempt("HAS_MEASURE_UNIQUE", () => sthm(@measure.thm("HAS_MEASURE_UNIQUE")))
+  log.attempt("MEASURE_UNIQUE", () => sthm(@measure.thm("MEASURE_UNIQUE")))
   log.attempt("HAS_MEASURE_MEASURABLE_MEASURE", () => {
-    sthm(@measure.has_measure_measurable_measure())
+    sthm(@measure.thm("HAS_MEASURE_MEASURABLE_MEASURE"))
   })
   log.attempt("HAS_MEASURE_IMP_MEASURABLE", () => {
-    sthm(@measure.has_measure_imp_measurable())
+    sthm(@measure.thm("HAS_MEASURE_IMP_MEASURABLE"))
   })
-  log.attempt("HAS_MEASURE", () => sthm(@measure.has_measure_v1()))
-  log.attempt("MEASURABLE", () => sthm(@measure.measurable_v1()))
+  log.attempt("HAS_MEASURE", () => sthm(@measure.thm("HAS_MEASURE")))
+  log.attempt("MEASURABLE", () => sthm(@measure.thm("MEASURABLE")))
   log.attempt("MEASURABLE_INTEGRABLE", () => {
-    sthm(@measure.measurable_integrable())
+    sthm(@measure.thm("MEASURABLE_INTEGRABLE"))
   })
-  log.attempt("MEASURE_INTEGRAL", () => sthm(@measure.measure_integral()))
+  log.attempt("MEASURE_INTEGRAL", () => sthm(@measure.thm("MEASURE_INTEGRAL")))
   log.attempt("MEASURE_INTEGRAL_UNIV", () => {
-    sthm(@measure.measure_integral_univ())
+    sthm(@measure.thm("MEASURE_INTEGRAL_UNIV"))
   })
-  log.attempt("INTEGRAL_MEASURE", () => sthm(@measure.integral_measure()))
+  log.attempt("INTEGRAL_MEASURE", () => sthm(@measure.thm("INTEGRAL_MEASURE")))
   log.attempt("INTEGRAL_MEASURE_UNIV", () => {
-    sthm(@measure.integral_measure_univ())
+    sthm(@measure.thm("INTEGRAL_MEASURE_UNIV"))
   })
   log.attempt("INTEGRABLE_ON_INDICATOR", () => {
-    sthm(@measure.integrable_on_indicator())
+    sthm(@measure.thm("INTEGRABLE_ON_INDICATOR"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_ON_INDICATOR", () => {
-    sthm(@measure.absolutely_integrable_on_indicator())
+    sthm(@measure.thm("ABSOLUTELY_INTEGRABLE_ON_INDICATOR"))
   })
-  log.attempt("INTEGRAL_INDICATOR", () => sthm(@measure.integral_indicator()))
+  log.attempt("INTEGRAL_INDICATOR", () => sthm(@measure.thm("INTEGRAL_INDICATOR")))
   log.attempt("HAS_MEASURE_INTERVAL", () => {
-    sthm(@measure.has_measure_interval())
+    sthm(@measure.thm("HAS_MEASURE_INTERVAL"))
   })
-  log.attempt("MEASURABLE_INTERVAL", () => sthm(@measure.measurable_interval()))
-  log.attempt("MEASURE_INTERVAL", () => sthm(@measure.measure_interval()))
-  log.attempt("MEASURE_INTERVAL_1", () => sthm(@measure.measure_interval_1()))
+  log.attempt("MEASURABLE_INTERVAL", () => sthm(@measure.thm("MEASURABLE_INTERVAL")))
+  log.attempt("MEASURE_INTERVAL", () => sthm(@measure.thm("MEASURE_INTERVAL")))
+  log.attempt("MEASURE_INTERVAL_1", () => sthm(@measure.thm("MEASURE_INTERVAL_1")))
   log.attempt("MEASURE_INTERVAL_1_ALT", () => {
-    sthm(@measure.measure_interval_1_alt())
+    sthm(@measure.thm("MEASURE_INTERVAL_1_ALT"))
   })
-  log.attempt("MEASURE_INTERVAL_2", () => sthm(@measure.measure_interval_2()))
+  log.attempt("MEASURE_INTERVAL_2", () => sthm(@measure.thm("MEASURE_INTERVAL_2")))
   log.attempt("MEASURE_INTERVAL_2_ALT", () => {
-    sthm(@measure.measure_interval_2_alt())
+    sthm(@measure.thm("MEASURE_INTERVAL_2_ALT"))
   })
-  log.attempt("MEASURE_INTERVAL_3", () => sthm(@measure.measure_interval_3()))
+  log.attempt("MEASURE_INTERVAL_3", () => sthm(@measure.thm("MEASURE_INTERVAL_3")))
   log.attempt("MEASURE_INTERVAL_3_ALT", () => {
-    sthm(@measure.measure_interval_3_alt())
+    sthm(@measure.thm("MEASURE_INTERVAL_3_ALT"))
   })
-  log.attempt("MEASURE_INTERVAL_4", () => sthm(@measure.measure_interval_4()))
+  log.attempt("MEASURE_INTERVAL_4", () => sthm(@measure.thm("MEASURE_INTERVAL_4")))
   log.attempt("MEASURE_INTERVAL_4_ALT", () => {
-    sthm(@measure.measure_interval_4_alt())
+    sthm(@measure.thm("MEASURE_INTERVAL_4_ALT"))
   })
-  log.attempt("MEASURABLE_INTER", () => sthm(@measure.measurable_inter()))
-  log.attempt("MEASURABLE_UNION", () => sthm(@measure.measurable_union()))
+  log.attempt("MEASURABLE_INTER", () => sthm(@measure.thm("MEASURABLE_INTER")))
+  log.attempt("MEASURABLE_UNION", () => sthm(@measure.thm("MEASURABLE_UNION")))
   log.attempt("HAS_MEASURE_DISJOINT_UNION", () => {
-    sthm(@measure.has_measure_disjoint_union())
+    sthm(@measure.thm("HAS_MEASURE_DISJOINT_UNION"))
   })
   log.attempt("MEASURE_DISJOINT_UNION", () => {
-    sthm(@measure.measure_disjoint_union())
+    sthm(@measure.thm("MEASURE_DISJOINT_UNION"))
   })
   log.attempt("MEASURE_DISJOINT_UNION_EQ", () => {
-    sthm(@measure.measure_disjoint_union_eq())
+    sthm(@measure.thm("MEASURE_DISJOINT_UNION_EQ"))
   })
-  log.attempt("HAS_MEASURE_POS_LE", () => sthm(@measure.has_measure_pos_le()))
-  log.attempt("MEASURE_POS_LE", () => sthm(@measure.measure_pos_le()))
-  log.attempt("HAS_MEASURE_SUBSET", () => sthm(@measure.has_measure_subset()))
-  log.attempt("MEASURE_SUBSET", () => sthm(@measure.measure_subset()))
-  log.attempt("HAS_MEASURE_0", () => sthm(@measure.has_measure_0()))
-  log.attempt("MEASURE_EQ_0", () => sthm(@measure.measure_eq_0()))
+  log.attempt("HAS_MEASURE_POS_LE", () => sthm(@measure.thm("HAS_MEASURE_POS_LE")))
+  log.attempt("MEASURE_POS_LE", () => sthm(@measure.thm("MEASURE_POS_LE")))
+  log.attempt("HAS_MEASURE_SUBSET", () => sthm(@measure.thm("HAS_MEASURE_SUBSET")))
+  log.attempt("MEASURE_SUBSET", () => sthm(@measure.thm("MEASURE_SUBSET")))
+  log.attempt("HAS_MEASURE_0", () => sthm(@measure.thm("HAS_MEASURE_0")))
+  log.attempt("MEASURE_EQ_0", () => sthm(@measure.thm("MEASURE_EQ_0")))
   log.attempt("NEGLIGIBLE_IMP_MEASURABLE", () => {
-    sthm(@measure.negligible_imp_measurable())
+    sthm(@measure.thm("NEGLIGIBLE_IMP_MEASURABLE"))
   })
-  log.attempt("HAS_MEASURE_EMPTY", () => sthm(@measure.has_measure_empty()))
-  log.attempt("MEASURE_EMPTY", () => sthm(@measure.measure_empty()))
-  log.attempt("MEASURABLE_EMPTY", () => sthm(@measure.measurable_empty()))
-  log.attempt("MEASURABLE_SING", () => sthm(@measure.measurable_sing()))
+  log.attempt("HAS_MEASURE_EMPTY", () => sthm(@measure.thm("HAS_MEASURE_EMPTY")))
+  log.attempt("MEASURE_EMPTY", () => sthm(@measure.thm("MEASURE_EMPTY")))
+  log.attempt("MEASURABLE_EMPTY", () => sthm(@measure.thm("MEASURABLE_EMPTY")))
+  log.attempt("MEASURABLE_SING", () => sthm(@measure.thm("MEASURABLE_SING")))
   log.attempt("MEASURABLE_MEASURE_EQ_0", () => {
-    sthm(@measure.measurable_measure_eq_0())
+    sthm(@measure.thm("MEASURABLE_MEASURE_EQ_0"))
   })
   log.attempt("NEGLIGIBLE_EQ_MEASURE_0", () => {
-    sthm(@measure.negligible_eq_measure_0())
+    sthm(@measure.thm("NEGLIGIBLE_EQ_MEASURE_0"))
   })
-  log.attempt("MEASURE_SING", () => sthm(@measure.measure_sing()))
+  log.attempt("MEASURE_SING", () => sthm(@measure.thm("MEASURE_SING")))
   log.attempt("MEASURABLE_MEASURE_POS_LT", () => {
-    sthm(@measure.measurable_measure_pos_lt())
+    sthm(@measure.thm("MEASURABLE_MEASURE_POS_LT"))
   })
-  log.attempt("NEGLIGIBLE_INTERVAL", () => sthm(@measure.negligible_interval()))
-  log.attempt("MEASURABLE_UNIONS", () => sthm(@measure.measurable_unions()))
+  log.attempt("NEGLIGIBLE_INTERVAL", () => sthm(@measure.thm("NEGLIGIBLE_INTERVAL")))
+  log.attempt("MEASURABLE_UNIONS", () => sthm(@measure.thm("MEASURABLE_UNIONS")))
   log.attempt("HAS_MEASURE_DIFF_SUBSET", () => {
-    sthm(@measure.has_measure_diff_subset())
+    sthm(@measure.thm("HAS_MEASURE_DIFF_SUBSET"))
   })
-  log.attempt("MEASURABLE_DIFF", () => sthm(@measure.measurable_diff()))
-  log.attempt("MEASURE_DIFF_SUBSET", () => sthm(@measure.measure_diff_subset()))
+  log.attempt("MEASURABLE_DIFF", () => sthm(@measure.thm("MEASURABLE_DIFF")))
+  log.attempt("MEASURE_DIFF_SUBSET", () => sthm(@measure.thm("MEASURE_DIFF_SUBSET")))
   log.attempt("HAS_MEASURE_UNION_NEGLIGIBLE", () => {
-    sthm(@measure.has_measure_union_negligible())
+    sthm(@measure.thm("HAS_MEASURE_UNION_NEGLIGIBLE"))
   })
   log.attempt("HAS_MEASURE_DIFF_NEGLIGIBLE", () => {
-    sthm(@measure.has_measure_diff_negligible())
+    sthm(@measure.thm("HAS_MEASURE_DIFF_NEGLIGIBLE"))
   })
   log.attempt("HAS_MEASURE_UNION_NEGLIGIBLE_EQ", () => {
-    sthm(@measure.has_measure_union_negligible_eq())
+    sthm(@measure.thm("HAS_MEASURE_UNION_NEGLIGIBLE_EQ"))
   })
   log.attempt("HAS_MEASURE_DIFF_NEGLIGIBLE_EQ", () => {
-    sthm(@measure.has_measure_diff_negligible_eq())
+    sthm(@measure.thm("HAS_MEASURE_DIFF_NEGLIGIBLE_EQ"))
   })
-  log.attempt("HAS_MEASURE_ALMOST", () => sthm(@measure.has_measure_almost()))
+  log.attempt("HAS_MEASURE_ALMOST", () => sthm(@measure.thm("HAS_MEASURE_ALMOST")))
   log.attempt("HAS_MEASURE_ALMOST_EQ", () => {
-    sthm(@measure.has_measure_almost_eq())
+    sthm(@measure.thm("HAS_MEASURE_ALMOST_EQ"))
   })
-  log.attempt("MEASURABLE_ALMOST", () => sthm(@measure.measurable_almost()))
+  log.attempt("MEASURABLE_ALMOST", () => sthm(@measure.thm("MEASURABLE_ALMOST")))
   log.attempt("HAS_MEASURE_NEGLIGIBLE_UNION", () => {
-    sthm(@measure.has_measure_negligible_union())
+    sthm(@measure.thm("HAS_MEASURE_NEGLIGIBLE_UNION"))
   })
   log.attempt("MEASURE_NEGLIGIBLE_UNION", () => {
-    sthm(@measure.measure_negligible_union())
+    sthm(@measure.thm("MEASURE_NEGLIGIBLE_UNION"))
   })
   log.attempt("MEASURE_NEGLIGIBLE_UNION_EQ", () => {
-    sthm(@measure.measure_negligible_union_eq())
+    sthm(@measure.thm("MEASURE_NEGLIGIBLE_UNION_EQ"))
   })
   log.attempt("HAS_MEASURE_NEGLIGIBLE_SYMDIFF", () => {
-    sthm(@measure.has_measure_negligible_symdiff())
+    sthm(@measure.thm("HAS_MEASURE_NEGLIGIBLE_SYMDIFF"))
   })
   log.attempt("MEASURABLE_NEGLIGIBLE_SYMDIFF", () => {
-    sthm(@measure.measurable_negligible_symdiff())
+    sthm(@measure.thm("MEASURABLE_NEGLIGIBLE_SYMDIFF"))
   })
   log.attempt("MEASURABLE_NEGLIGIBLE_SYMDIFF_EQ", () => {
-    sthm(@measure.measurable_negligible_symdiff_eq())
+    sthm(@measure.thm("MEASURABLE_NEGLIGIBLE_SYMDIFF_EQ"))
   })
   log.attempt("MEASURE_NEGLIGIBLE_SYMDIFF", () => {
-    sthm(@measure.measure_negligible_symdiff())
+    sthm(@measure.thm("MEASURE_NEGLIGIBLE_SYMDIFF"))
   })
   log.attempt("NEGLIGIBLE_SYMDIFF_EQ", () => {
-    sthm(@measure.negligible_symdiff_eq())
+    sthm(@measure.thm("NEGLIGIBLE_SYMDIFF_EQ"))
   })
-  log.attempt("NEGLIGIBLE_DELETE", () => sthm(@measure.negligible_delete()))
+  log.attempt("NEGLIGIBLE_DELETE", () => sthm(@measure.thm("NEGLIGIBLE_DELETE")))
   log.attempt("HAS_MEASURE_NEGLIGIBLE_UNIONS", () => {
-    sthm(@measure.has_measure_negligible_unions())
+    sthm(@measure.thm("HAS_MEASURE_NEGLIGIBLE_UNIONS"))
   })
   log.attempt("MEASURE_NEGLIGIBLE_UNIONS", () => {
-    sthm(@measure.measure_negligible_unions())
+    sthm(@measure.thm("MEASURE_NEGLIGIBLE_UNIONS"))
   })
   log.attempt("HAS_MEASURE_DISJOINT_UNIONS", () => {
-    sthm(@measure.has_measure_disjoint_unions())
+    sthm(@measure.thm("HAS_MEASURE_DISJOINT_UNIONS"))
   })
   log.attempt("MEASURE_DISJOINT_UNIONS", () => {
-    sthm(@measure.measure_disjoint_unions())
+    sthm(@measure.thm("MEASURE_DISJOINT_UNIONS"))
   })
   log.attempt("HAS_MEASURE_NEGLIGIBLE_UNIONS_IMAGE", () => {
-    sthm(@measure.has_measure_negligible_unions_image())
+    sthm(@measure.thm("HAS_MEASURE_NEGLIGIBLE_UNIONS_IMAGE"))
   })
   log.attempt("MEASURE_NEGLIGIBLE_UNIONS_IMAGE", () => {
-    sthm(@measure.measure_negligible_unions_image())
+    sthm(@measure.thm("MEASURE_NEGLIGIBLE_UNIONS_IMAGE"))
   })
   log.attempt("HAS_MEASURE_DISJOINT_UNIONS_IMAGE", () => {
-    sthm(@measure.has_measure_disjoint_unions_image())
+    sthm(@measure.thm("HAS_MEASURE_DISJOINT_UNIONS_IMAGE"))
   })
   log.attempt("MEASURE_DISJOINT_UNIONS_IMAGE", () => {
-    sthm(@measure.measure_disjoint_unions_image())
+    sthm(@measure.thm("MEASURE_DISJOINT_UNIONS_IMAGE"))
   })
   log.attempt("HAS_MEASURE_NEGLIGIBLE_UNIONS_IMAGE_STRONG", () => {
-    sthm(@measure.has_measure_negligible_unions_image_strong())
+    sthm(@measure.thm("HAS_MEASURE_NEGLIGIBLE_UNIONS_IMAGE_STRONG"))
   })
   log.attempt("MEASURE_NEGLIGIBLE_UNIONS_IMAGE_STRONG", () => {
-    sthm(@measure.measure_negligible_unions_image_strong())
+    sthm(@measure.thm("MEASURE_NEGLIGIBLE_UNIONS_IMAGE_STRONG"))
   })
   log.attempt("HAS_MEASURE_DISJOINT_UNIONS_IMAGE_STRONG", () => {
-    sthm(@measure.has_measure_disjoint_unions_image_strong())
+    sthm(@measure.thm("HAS_MEASURE_DISJOINT_UNIONS_IMAGE_STRONG"))
   })
   log.attempt("MEASURE_DISJOINT_UNIONS_IMAGE_STRONG", () => {
-    sthm(@measure.measure_disjoint_unions_image_strong())
+    sthm(@measure.thm("MEASURE_DISJOINT_UNIONS_IMAGE_STRONG"))
   })
-  log.attempt("MEASURE_UNION", () => sthm(@measure.measure_union()))
-  log.attempt("MEASURE_UNION_LE", () => sthm(@measure.measure_union_le()))
-  log.attempt("MEASURE_UNIONS_LE", () => sthm(@measure.measure_unions_le()))
-  log.attempt("MEASURABLE_INSERT", () => sthm(@measure.measurable_insert()))
-  log.attempt("MEASURABLE_DELETE", () => sthm(@measure.measurable_delete()))
-  log.attempt("MEASURE_INSERT", () => sthm(@measure.measure_insert()))
-  log.attempt("MEASURE_DELETE", () => sthm(@measure.measure_delete()))
+  log.attempt("MEASURE_UNION", () => sthm(@measure.thm("MEASURE_UNION")))
+  log.attempt("MEASURE_UNION_LE", () => sthm(@measure.thm("MEASURE_UNION_LE")))
+  log.attempt("MEASURE_UNIONS_LE", () => sthm(@measure.thm("MEASURE_UNIONS_LE")))
+  log.attempt("MEASURABLE_INSERT", () => sthm(@measure.thm("MEASURABLE_INSERT")))
+  log.attempt("MEASURABLE_DELETE", () => sthm(@measure.thm("MEASURABLE_DELETE")))
+  log.attempt("MEASURE_INSERT", () => sthm(@measure.thm("MEASURE_INSERT")))
+  log.attempt("MEASURE_DELETE", () => sthm(@measure.thm("MEASURE_DELETE")))
   log.attempt("MEASURE_UNIONS_LE_IMAGE", () => {
-    sthm(@measure.measure_unions_le_image())
+    sthm(@measure.thm("MEASURE_UNIONS_LE_IMAGE"))
   })
   log.attempt("MEASURE_SUB_LE_MEASURE_DIFF", () => {
-    sthm(@measure.measure_sub_le_measure_diff())
+    sthm(@measure.thm("MEASURE_SUB_LE_MEASURE_DIFF"))
   })
   log.attempt("MEASURE_SUB_LE_MEASURE_SYMDIFF", () => {
-    sthm(@measure.measure_sub_le_measure_symdiff())
+    sthm(@measure.thm("MEASURE_SUB_LE_MEASURE_SYMDIFF"))
   })
   log.attempt("MEASURABLE_INNER_OUTER", () => {
-    sthm(@measure.measurable_inner_outer())
+    sthm(@measure.thm("MEASURABLE_INNER_OUTER"))
   })
   log.attempt("HAS_MEASURE_INNER_OUTER", () => {
-    sthm(@measure.has_measure_inner_outer())
+    sthm(@measure.thm("HAS_MEASURE_INNER_OUTER"))
   })
   log.attempt("HAS_MEASURE_INNER_OUTER_LE", () => {
-    sthm(@measure.has_measure_inner_outer_le())
+    sthm(@measure.thm("HAS_MEASURE_INNER_OUTER_LE"))
   })
-  log.attempt("NEGLIGIBLE_OUTER", () => sthm(@measure.negligible_outer()))
-  log.attempt("NEGLIGIBLE_OUTER_LE", () => sthm(@measure.negligible_outer_le()))
-  log.attempt("HAS_MEASURE_LIMIT", () => sthm(@measure.has_measure_limit()))
-  log.attempt("MEASURE_LIMIT", () => sthm(@measure.measure_limit()))
-  log.attempt("INTEGRABLE_ON_CONST", () => sthm(@measure.integrable_on_const()))
+  log.attempt("NEGLIGIBLE_OUTER", () => sthm(@measure.thm("NEGLIGIBLE_OUTER")))
+  log.attempt("NEGLIGIBLE_OUTER_LE", () => sthm(@measure.thm("NEGLIGIBLE_OUTER_LE")))
+  log.attempt("HAS_MEASURE_LIMIT", () => sthm(@measure.thm("HAS_MEASURE_LIMIT")))
+  log.attempt("MEASURE_LIMIT", () => sthm(@measure.thm("MEASURE_LIMIT")))
+  log.attempt("INTEGRABLE_ON_CONST", () => sthm(@measure.thm("INTEGRABLE_ON_CONST")))
   log.attempt("ABSOLUTELY_INTEGRABLE_ON_CONST", () => {
-    sthm(@measure.absolutely_integrable_on_const())
+    sthm(@measure.thm("ABSOLUTELY_INTEGRABLE_ON_CONST"))
   })
   log.attempt("HAS_INTEGRAL_CONST_GEN", () => {
-    sthm(@measure.has_integral_const_gen())
+    sthm(@measure.thm("HAS_INTEGRAL_CONST_GEN"))
   })
-  log.attempt("INTEGRAL_CONST_GEN", () => sthm(@measure.integral_const_gen()))
-  log.attempt("OPEN_NOT_NEGLIGIBLE", () => sthm(@measure.open_not_negligible()))
-  log.attempt("NOT_NEGLIGIBLE_UNIV", () => sthm(@measure.not_negligible_univ()))
+  log.attempt("INTEGRAL_CONST_GEN", () => sthm(@measure.thm("INTEGRAL_CONST_GEN")))
+  log.attempt("OPEN_NOT_NEGLIGIBLE", () => sthm(@measure.thm("OPEN_NOT_NEGLIGIBLE")))
+  log.attempt("NOT_NEGLIGIBLE_UNIV", () => sthm(@measure.thm("NOT_NEGLIGIBLE_UNIV")))
   log.attempt("NEGLIGIBLE_EMPTY_INTERIOR", () => {
-    sthm(@measure.negligible_empty_interior())
+    sthm(@measure.thm("NEGLIGIBLE_EMPTY_INTERIOR"))
   })
   log.attempt("HAS_INTEGRAL_NEGLIGIBLE_EQ_AE", () => {
-    sthm(@measure.has_integral_negligible_eq_ae())
+    sthm(@measure.thm("HAS_INTEGRAL_NEGLIGIBLE_EQ_AE"))
   })
   log.attempt("HAS_MEASURE_AFFINITY", () => {
-    sthm(@measure.has_measure_affinity())
+    sthm(@measure.thm("HAS_MEASURE_AFFINITY"))
   })
-  log.attempt("STRETCH_GALOIS", () => sthm(@measure.stretch_galois()))
-  log.attempt("HAS_MEASURE_STRETCH", () => sthm(@measure.has_measure_stretch()))
+  log.attempt("STRETCH_GALOIS", () => sthm(@measure.thm("STRETCH_GALOIS")))
+  log.attempt("HAS_MEASURE_STRETCH", () => sthm(@measure.thm("HAS_MEASURE_STRETCH")))
   log.attempt("HAS_MEASURE_TRANSLATION", () => {
-    sthm(@measure.has_measure_translation())
+    sthm(@measure.thm("HAS_MEASURE_TRANSLATION"))
   })
   log.attempt("NEGLIGIBLE_TRANSLATION", () => {
-    sthm(@measure.negligible_translation())
+    sthm(@measure.thm("NEGLIGIBLE_TRANSLATION"))
   })
   log.attempt("HAS_MEASURE_TRANSLATION_EQ", () => {
-    sthm(@measure.has_measure_translation_eq())
+    sthm(@measure.thm("HAS_MEASURE_TRANSLATION_EQ"))
   })
-  log.attempt("MEASURE_TRANSLATION", () => sthm(@measure.measure_translation()))
+  log.attempt("MEASURE_TRANSLATION", () => sthm(@measure.thm("MEASURE_TRANSLATION")))
   log.attempt("NEGLIGIBLE_TRANSLATION_REV", () => {
-    sthm(@measure.negligible_translation_rev())
+    sthm(@measure.thm("NEGLIGIBLE_TRANSLATION_REV"))
   })
   log.attempt("NEGLIGIBLE_TRANSLATION_EQ", () => {
-    sthm(@measure.negligible_translation_eq())
+    sthm(@measure.thm("NEGLIGIBLE_TRANSLATION_EQ"))
   })
   log.attempt("MEASURABLE_TRANSLATION_EQ", () => {
-    sthm(@measure.measurable_translation_eq())
+    sthm(@measure.thm("MEASURABLE_TRANSLATION_EQ"))
   })
   log.attempt("MEASURABLE_TRANSLATION", () => {
-    sthm(@measure.measurable_translation())
+    sthm(@measure.thm("MEASURABLE_TRANSLATION"))
   })
-  log.attempt("HAS_MEASURE_SCALING", () => sthm(@measure.has_measure_scaling()))
+  log.attempt("HAS_MEASURE_SCALING", () => sthm(@measure.thm("HAS_MEASURE_SCALING")))
   log.attempt("HAS_MEASURE_SCALING_EQ", () => {
-    sthm(@measure.has_measure_scaling_eq())
+    sthm(@measure.thm("HAS_MEASURE_SCALING_EQ"))
   })
-  log.attempt("MEASURABLE_SCALING", () => sthm(@measure.measurable_scaling()))
+  log.attempt("MEASURABLE_SCALING", () => sthm(@measure.thm("MEASURABLE_SCALING")))
   log.attempt("MEASURABLE_SCALING_EQ", () => {
-    sthm(@measure.measurable_scaling_eq())
+    sthm(@measure.thm("MEASURABLE_SCALING_EQ"))
   })
   log.attempt("MEASURABLE_AFFINITY_EQ", () => {
-    sthm(@measure.measurable_affinity_eq())
+    sthm(@measure.thm("MEASURABLE_AFFINITY_EQ"))
   })
-  log.attempt("MEASURABLE_AFFINITY", () => sthm(@measure.measurable_affinity()))
-  log.attempt("MEASURE_SCALING", () => sthm(@measure.measure_scaling()))
-  log.attempt("MEASURE_AFFINITY", () => sthm(@measure.measure_affinity()))
-  log.attempt("NEGLIGIBLE_SCALING", () => sthm(@measure.negligible_scaling()))
+  log.attempt("MEASURABLE_AFFINITY", () => sthm(@measure.thm("MEASURABLE_AFFINITY")))
+  log.attempt("MEASURE_SCALING", () => sthm(@measure.thm("MEASURE_SCALING")))
+  log.attempt("MEASURE_AFFINITY", () => sthm(@measure.thm("MEASURE_AFFINITY")))
+  log.attempt("NEGLIGIBLE_SCALING", () => sthm(@measure.thm("NEGLIGIBLE_SCALING")))
   log.attempt("NEGLIGIBLE_SCALING_EQ", () => {
-    sthm(@measure.negligible_scaling_eq())
+    sthm(@measure.thm("NEGLIGIBLE_SCALING_EQ"))
   })
   log.attempt("NEGLIGIBLE_AFFINITY_EQ", () => {
-    sthm(@measure.negligible_affinity_eq())
+    sthm(@measure.thm("NEGLIGIBLE_AFFINITY_EQ"))
   })
-  log.attempt("NEGLIGIBLE_AFFINITY", () => sthm(@measure.negligible_affinity()))
-  log.attempt("NOT_MEASURABLE_UNIV", () => sthm(@measure.not_measurable_univ()))
+  log.attempt("NEGLIGIBLE_AFFINITY", () => sthm(@measure.thm("NEGLIGIBLE_AFFINITY")))
+  log.attempt("NOT_MEASURABLE_UNIV", () => sthm(@measure.thm("NOT_MEASURABLE_UNIV")))
   log.attempt("HAS_MEASURE_NESTED_UNIONS", () => {
-    sthm(@measure.has_measure_nested_unions())
+    sthm(@measure.thm("HAS_MEASURE_NESTED_UNIONS"))
   })
   log.attempt("MEASURABLE_NESTED_UNIONS", () => {
-    sthm(@measure.measurable_nested_unions())
+    sthm(@measure.thm("MEASURABLE_NESTED_UNIONS"))
   })
   log.attempt("HAS_MEASURE_COUNTABLE_NEGLIGIBLE_UNIONS", () => {
-    sthm(@measure.has_measure_countable_negligible_unions())
+    sthm(@measure.thm("HAS_MEASURE_COUNTABLE_NEGLIGIBLE_UNIONS"))
   })
   log.attempt("NEGLIGIBLE_COUNTABLE_UNIONS_GEN", () => {
-    sthm(@measure.negligible_countable_unions_gen())
+    sthm(@measure.thm("NEGLIGIBLE_COUNTABLE_UNIONS_GEN"))
   })
   log.attempt("HAS_MEASURE_COUNTABLE_NEGLIGIBLE_UNIONS_BOUNDED", () => {
-    sthm(@measure.has_measure_countable_negligible_unions_bounded())
+    sthm(@measure.thm("HAS_MEASURE_COUNTABLE_NEGLIGIBLE_UNIONS_BOUNDED"))
   })
   log.attempt("MEASURABLE_COUNTABLE_UNIONS_BOUNDED", () => {
-    sthm(@measure.measurable_countable_unions_bounded())
+    sthm(@measure.thm("MEASURABLE_COUNTABLE_UNIONS_BOUNDED"))
   })
   log.attempt("MEASURE_COUNTABLE_UNIONS_LE_STRONG", () => {
-    sthm(@measure.measure_countable_unions_le_strong())
+    sthm(@measure.thm("MEASURE_COUNTABLE_UNIONS_LE_STRONG"))
   })
   log.attempt("MEASURE_COUNTABLE_UNIONS_LE", () => {
-    sthm(@measure.measure_countable_unions_le())
+    sthm(@measure.thm("MEASURE_COUNTABLE_UNIONS_LE"))
   })
   log.attempt("MEASURABLE_COUNTABLE_UNIONS_STRONG", () => {
-    sthm(@measure.measurable_countable_unions_strong())
+    sthm(@measure.thm("MEASURABLE_COUNTABLE_UNIONS_STRONG"))
   })
   log.attempt("MEASURABLE_COUNTABLE_UNIONS", () => {
-    sthm(@measure.measurable_countable_unions())
+    sthm(@measure.thm("MEASURABLE_COUNTABLE_UNIONS"))
   })
   log.attempt("MEASURE_COUNTABLE_UNIONS_LE_STRONG_GEN", () => {
-    sthm(@measure.measure_countable_unions_le_strong_gen())
+    sthm(@measure.thm("MEASURE_COUNTABLE_UNIONS_LE_STRONG_GEN"))
   })
   log.attempt("MEASURE_COUNTABLE_UNIONS_LE_GEN", () => {
-    sthm(@measure.measure_countable_unions_le_gen())
+    sthm(@measure.thm("MEASURE_COUNTABLE_UNIONS_LE_GEN"))
   })
   log.attempt("MEASURABLE_COUNTABLE_INTERS", () => {
-    sthm(@measure.measurable_countable_inters())
+    sthm(@measure.thm("MEASURABLE_COUNTABLE_INTERS"))
   })
   log.attempt("MEASURABLE_COUNTABLE_INTERS_GEN", () => {
-    sthm(@measure.measurable_countable_inters_gen())
+    sthm(@measure.thm("MEASURABLE_COUNTABLE_INTERS_GEN"))
   })
   log.attempt("MEASURE_COUNTABLE_UNIONS_APPROACHABLE", () => {
-    sthm(@measure.measure_countable_unions_approachable())
+    sthm(@measure.thm("MEASURE_COUNTABLE_UNIONS_APPROACHABLE"))
   })
   log.attempt("HAS_MEASURE_NESTED_INTERS", () => {
-    sthm(@measure.has_measure_nested_inters())
+    sthm(@measure.thm("HAS_MEASURE_NESTED_INTERS"))
   })
   log.attempt("INTEGRAL_ZERO_ON_SUBINTERVALS_IMP_ZERO_AE_ALT", () => {
-    sthm(@measure.integral_zero_on_subintervals_imp_zero_ae_alt())
+    sthm(@measure.thm("INTEGRAL_ZERO_ON_SUBINTERVALS_IMP_ZERO_AE_ALT"))
   })
-  log.attempt("MEASURABLE_COMPACT", () => sthm(@measure.measurable_compact()))
-  log.attempt("MEASURABLE_OPEN", () => sthm(@measure.measurable_open()))
-  log.attempt("MEASURE_OPEN_POS_LT", () => sthm(@measure.measure_open_pos_lt()))
+  log.attempt("MEASURABLE_COMPACT", () => sthm(@measure.thm("MEASURABLE_COMPACT")))
+  log.attempt("MEASURABLE_OPEN", () => sthm(@measure.thm("MEASURABLE_OPEN")))
+  log.attempt("MEASURE_OPEN_POS_LT", () => sthm(@measure.thm("MEASURE_OPEN_POS_LT")))
   log.attempt("MEASURE_OPEN_POS_LT_EQ", () => {
-    sthm(@measure.measure_open_pos_lt_eq())
+    sthm(@measure.thm("MEASURE_OPEN_POS_LT_EQ"))
   })
-  log.attempt("MEASURABLE_CLOSURE", () => sthm(@measure.measurable_closure()))
-  log.attempt("MEASURABLE_INTERIOR", () => sthm(@measure.measurable_interior()))
-  log.attempt("MEASURABLE_FRONTIER", () => sthm(@measure.measurable_frontier()))
-  log.attempt("MEASURE_FRONTIER", () => sthm(@measure.measure_frontier()))
-  log.attempt("MEASURE_CLOSURE", () => sthm(@measure.measure_closure()))
-  log.attempt("MEASURE_INTERIOR", () => sthm(@measure.measure_interior()))
-  log.attempt("MEASURABLE_JORDAN", () => sthm(@measure.measurable_jordan()))
+  log.attempt("MEASURABLE_CLOSURE", () => sthm(@measure.thm("MEASURABLE_CLOSURE")))
+  log.attempt("MEASURABLE_INTERIOR", () => sthm(@measure.thm("MEASURABLE_INTERIOR")))
+  log.attempt("MEASURABLE_FRONTIER", () => sthm(@measure.thm("MEASURABLE_FRONTIER")))
+  log.attempt("MEASURE_FRONTIER", () => sthm(@measure.thm("MEASURE_FRONTIER")))
+  log.attempt("MEASURE_CLOSURE", () => sthm(@measure.thm("MEASURE_CLOSURE")))
+  log.attempt("MEASURE_INTERIOR", () => sthm(@measure.thm("MEASURE_INTERIOR")))
+  log.attempt("MEASURABLE_JORDAN", () => sthm(@measure.thm("MEASURABLE_JORDAN")))
   log.attempt("HAS_MEASURE_ELEMENTARY", () => {
-    sthm(@measure.has_measure_elementary())
+    sthm(@measure.thm("HAS_MEASURE_ELEMENTARY"))
   })
   log.attempt("MEASURABLE_ELEMENTARY", () => {
-    sthm(@measure.measurable_elementary())
+    sthm(@measure.thm("MEASURABLE_ELEMENTARY"))
   })
-  log.attempt("MEASURE_ELEMENTARY", () => sthm(@measure.measure_elementary()))
+  log.attempt("MEASURE_ELEMENTARY", () => sthm(@measure.thm("MEASURE_ELEMENTARY")))
   log.attempt("MEASURABLE_INTER_INTERVAL", () => {
-    sthm(@measure.measurable_inter_interval())
+    sthm(@measure.thm("MEASURABLE_INTER_INTERVAL"))
   })
-  log.attempt("MEASURABLE_INSIDE", () => sthm(@measure.measurable_inside()))
-  log.attempt("PART_MEASURES", () => sthm(@measure.part_measures()))
-  log.attempt("HALF_MEASURES", () => sthm(@measure.half_measures()))
-  log.attempt("MULTIPART_MEASURES", () => sthm(@measure.multipart_measures()))
+  log.attempt("MEASURABLE_INSIDE", () => sthm(@measure.thm("MEASURABLE_INSIDE")))
+  log.attempt("PART_MEASURES", () => sthm(@measure.thm("PART_MEASURES")))
+  log.attempt("HALF_MEASURES", () => sthm(@measure.thm("HALF_MEASURES")))
+  log.attempt("MULTIPART_MEASURES", () => sthm(@measure.thm("MULTIPART_MEASURES")))
   log.attempt("STARLIKE_NEGLIGIBLE_BOUNDED_MEASURABLE", () => {
-    sthm(@measure.starlike_negligible_bounded_measurable())
+    sthm(@measure.thm("STARLIKE_NEGLIGIBLE_BOUNDED_MEASURABLE"))
   })
   log.attempt("STARLIKE_NEGLIGIBLE_LEMMA", () => {
-    sthm(@measure.starlike_negligible_lemma())
+    sthm(@measure.thm("STARLIKE_NEGLIGIBLE_LEMMA"))
   })
-  log.attempt("STARLIKE_NEGLIGIBLE", () => sthm(@measure.starlike_negligible()))
+  log.attempt("STARLIKE_NEGLIGIBLE", () => sthm(@measure.thm("STARLIKE_NEGLIGIBLE")))
   log.attempt("STARLIKE_NEGLIGIBLE_STRONG", () => {
-    sthm(@measure.starlike_negligible_strong())
+    sthm(@measure.thm("STARLIKE_NEGLIGIBLE_STRONG"))
   })
   log.attempt("NEGLIGIBLE_HYPERPLANE", () => {
-    sthm(@measure.negligible_hyperplane())
+    sthm(@measure.thm("NEGLIGIBLE_HYPERPLANE"))
   })
-  log.attempt("NEGLIGIBLE_LOWDIM", () => sthm(@measure.negligible_lowdim()))
+  log.attempt("NEGLIGIBLE_LOWDIM", () => sthm(@measure.thm("NEGLIGIBLE_LOWDIM")))
   log.attempt("NEGLIGIBLE_AFFINE_HULL", () => {
-    sthm(@measure.negligible_affine_hull())
+    sthm(@measure.thm("NEGLIGIBLE_AFFINE_HULL"))
   })
   log.attempt("NEGLIGIBLE_AFFINE_HULL_1", () => {
-    sthm(@measure.negligible_affine_hull_1())
+    sthm(@measure.thm("NEGLIGIBLE_AFFINE_HULL_1"))
   })
   log.attempt("NEGLIGIBLE_AFFINE_HULL_2", () => {
-    sthm(@measure.negligible_affine_hull_2())
+    sthm(@measure.thm("NEGLIGIBLE_AFFINE_HULL_2"))
   })
   log.attempt("NEGLIGIBLE_AFFINE_HULL_3", () => {
-    sthm(@measure.negligible_affine_hull_3())
+    sthm(@measure.thm("NEGLIGIBLE_AFFINE_HULL_3"))
   })
   log.attempt("NEGLIGIBLE_CONVEX_HULL", () => {
-    sthm(@measure.negligible_convex_hull())
+    sthm(@measure.thm("NEGLIGIBLE_CONVEX_HULL"))
   })
   log.attempt("NEGLIGIBLE_CONVEX_HULL_1", () => {
-    sthm(@measure.negligible_convex_hull_1())
+    sthm(@measure.thm("NEGLIGIBLE_CONVEX_HULL_1"))
   })
   log.attempt("NEGLIGIBLE_CONVEX_HULL_2", () => {
-    sthm(@measure.negligible_convex_hull_2())
+    sthm(@measure.thm("NEGLIGIBLE_CONVEX_HULL_2"))
   })
   log.attempt("NEGLIGIBLE_CONVEX_HULL_3", () => {
-    sthm(@measure.negligible_convex_hull_3())
+    sthm(@measure.thm("NEGLIGIBLE_CONVEX_HULL_3"))
   })
   log.attempt("NEGLIGIBLE_CONVEX_FRONTIER", () => {
-    sthm(@measure.negligible_convex_frontier())
+    sthm(@measure.thm("NEGLIGIBLE_CONVEX_FRONTIER"))
   })
-  log.attempt("MEASURABLE_CONVEX", () => sthm(@measure.measurable_convex()))
+  log.attempt("MEASURABLE_CONVEX", () => sthm(@measure.thm("MEASURABLE_CONVEX")))
   log.attempt("NEGLIGIBLE_CONVEX_INTERIOR", () => {
-    sthm(@measure.negligible_convex_interior())
+    sthm(@measure.thm("NEGLIGIBLE_CONVEX_INTERIOR"))
   })
-  log.attempt("NEGLIGIBLE_SPHERE", () => sthm(@measure.negligible_sphere()))
-  log.attempt("MEASURABLE_BALL", () => sthm(@measure.measurable_ball()))
-  log.attempt("MEASURABLE_CBALL", () => sthm(@measure.measurable_cball()))
-  log.attempt("MEASURE_BALL_POS", () => sthm(@measure.measure_ball_pos()))
-  log.attempt("MEASURE_CBALL_POS", () => sthm(@measure.measure_cball_pos()))
+  log.attempt("NEGLIGIBLE_SPHERE", () => sthm(@measure.thm("NEGLIGIBLE_SPHERE")))
+  log.attempt("MEASURABLE_BALL", () => sthm(@measure.thm("MEASURABLE_BALL")))
+  log.attempt("MEASURABLE_CBALL", () => sthm(@measure.thm("MEASURABLE_CBALL")))
+  log.attempt("MEASURE_BALL_POS", () => sthm(@measure.thm("MEASURE_BALL_POS")))
+  log.attempt("MEASURE_CBALL_POS", () => sthm(@measure.thm("MEASURE_CBALL_POS")))
   log.attempt("HAS_INTEGRAL_OPEN_INTERVAL", () => {
-    sthm(@measure.has_integral_open_interval())
+    sthm(@measure.thm("HAS_INTEGRAL_OPEN_INTERVAL"))
   })
   log.attempt("INTEGRABLE_ON_OPEN_INTERVAL", () => {
-    sthm(@measure.integrable_on_open_interval())
+    sthm(@measure.thm("INTEGRABLE_ON_OPEN_INTERVAL"))
   })
   log.attempt("INTEGRAL_OPEN_INTERVAL", () => {
-    sthm(@measure.integral_open_interval())
+    sthm(@measure.thm("INTEGRAL_OPEN_INTERVAL"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_ON_OPEN_INTERVAL", () => {
-    sthm(@measure.absolutely_integrable_on_open_interval())
+    sthm(@measure.thm("ABSOLUTELY_INTEGRABLE_ON_OPEN_INTERVAL"))
   })
-  log.attempt("MEASURABLE_SEGMENT", () => sthm(@measure.measurable_segment()))
-  log.attempt("MEASURE_SEGMENT_1", () => sthm(@measure.measure_segment_1()))
-  log.attempt("NEGLIGIBLE_SEGMENT", () => sthm(@measure.negligible_segment()))
+  log.attempt("MEASURABLE_SEGMENT", () => sthm(@measure.thm("MEASURABLE_SEGMENT")))
+  log.attempt("MEASURE_SEGMENT_1", () => sthm(@measure.thm("MEASURE_SEGMENT_1")))
+  log.attempt("NEGLIGIBLE_SEGMENT", () => sthm(@measure.thm("NEGLIGIBLE_SEGMENT")))
   log.attempt("MEASURE_BALL_SCALING", () => {
-    sthm(@measure.measure_ball_scaling())
+    sthm(@measure.thm("MEASURE_BALL_SCALING"))
   })
   log.attempt("MEASURE_CBALL_SCALING", () => {
-    sthm(@measure.measure_cball_scaling())
+    sthm(@measure.thm("MEASURE_CBALL_SCALING"))
   })
-  log.attempt("MEASURE_CBALL_BOUND", () => sthm(@measure.measure_cball_bound()))
-  log.attempt("MEASURE_BALL_BOUND", () => sthm(@measure.measure_ball_bound()))
+  log.attempt("MEASURE_CBALL_BOUND", () => sthm(@measure.thm("MEASURE_CBALL_BOUND")))
+  log.attempt("MEASURE_BALL_BOUND", () => sthm(@measure.thm("MEASURE_BALL_BOUND")))
   log.attempt("NEGLIGIBLE_LINEAR_SINGULAR_IMAGE", () => {
-    sthm(@measure.negligible_linear_singular_image())
+    sthm(@measure.thm("NEGLIGIBLE_LINEAR_SINGULAR_IMAGE"))
   })
-  log.attempt("COVERING_LEMMA", () => sthm(@measure.covering_lemma()))
+  log.attempt("COVERING_LEMMA", () => sthm(@measure.thm("COVERING_LEMMA")))
   log.attempt("COUNTABLE_ELEMENTARY_DIVISION", () => {
-    sthm(@measure.countable_elementary_division())
+    sthm(@measure.thm("COUNTABLE_ELEMENTARY_DIVISION"))
   })
   log.attempt("EXPAND_CLOSED_OPEN_INTERVAL", () => {
-    sthm(@measure.expand_closed_open_interval())
+    sthm(@measure.thm("EXPAND_CLOSED_OPEN_INTERVAL"))
   })
   log.attempt("MEASURABLE_OUTER_INTERVALS_BOUNDED", () => {
-    sthm(@measure.measurable_outer_intervals_bounded())
+    sthm(@measure.thm("MEASURABLE_OUTER_INTERVALS_BOUNDED"))
   })
   log.attempt("MEASURABLE_OUTER_CLOSED_INTERVALS", () => {
-    sthm(@measure.measurable_outer_closed_intervals())
+    sthm(@measure.thm("MEASURABLE_OUTER_CLOSED_INTERVALS"))
   })
   log.attempt("MEASURABLE_OUTER_OPEN_INTERVALS", () => {
-    sthm(@measure.measurable_outer_open_intervals())
+    sthm(@measure.thm("MEASURABLE_OUTER_OPEN_INTERVALS"))
   })
   log.attempt("MEASURABLE_OUTER_OPEN", () => {
-    sthm(@measure.measurable_outer_open())
+    sthm(@measure.thm("MEASURABLE_OUTER_OPEN"))
   })
   log.attempt("MEASURABLE_INNER_COMPACT", () => {
-    sthm(@measure.measurable_inner_compact())
+    sthm(@measure.thm("MEASURABLE_INNER_COMPACT"))
   })
   log.attempt("OPEN_MEASURABLE_INNER_DIVISION", () => {
-    sthm(@measure.open_measurable_inner_division())
+    sthm(@measure.thm("OPEN_MEASURABLE_INNER_DIVISION"))
   })
-  log.attempt("OUTER_MEASURE", () => sthm(@measure.outer_measure()))
+  log.attempt("OUTER_MEASURE", () => sthm(@measure.thm("OUTER_MEASURE")))
   log.attempt("MEASURABLE_LINEAR_IMAGE_INTERVAL", () => {
-    sthm(@measure.measurable_linear_image_interval())
+    sthm(@measure.thm("MEASURABLE_LINEAR_IMAGE_INTERVAL"))
   })
   log.attempt("HAS_MEASURE_LINEAR_SUFFICIENT", () => {
-    sthm(@measure.has_measure_linear_sufficient())
+    sthm(@measure.thm("HAS_MEASURE_LINEAR_SUFFICIENT"))
   })
   log.attempt("INDUCT_MATRIX_ROW_OPERATIONS", () => {
-    sthm(@measure.induct_matrix_row_operations())
+    sthm(@measure.thm("INDUCT_MATRIX_ROW_OPERATIONS"))
   })
   log.attempt("INDUCT_MATRIX_ELEMENTARY", () => {
-    sthm(@measure.induct_matrix_elementary())
+    sthm(@measure.thm("INDUCT_MATRIX_ELEMENTARY"))
   })
   log.attempt("INDUCT_MATRIX_ELEMENTARY_ALT", () => {
-    sthm(@measure.induct_matrix_elementary_alt())
+    sthm(@measure.thm("INDUCT_MATRIX_ELEMENTARY_ALT"))
   })
   log.attempt("INDUCT_LINEAR_ELEMENTARY", () => {
-    sthm(@measure.induct_linear_elementary())
+    sthm(@measure.thm("INDUCT_LINEAR_ELEMENTARY"))
   })
-  log.attempt("LAMBDA_SWAP_GALOIS", () => sthm(@measure.lambda_swap_galois()))
-  log.attempt("LAMBDA_ADD_GALOIS", () => sthm(@measure.lambda_add_galois()))
+  log.attempt("LAMBDA_SWAP_GALOIS", () => sthm(@measure.thm("LAMBDA_SWAP_GALOIS")))
+  log.attempt("LAMBDA_ADD_GALOIS", () => sthm(@measure.thm("LAMBDA_ADD_GALOIS")))
   log.attempt("HAS_MEASURE_SHEAR_INTERVAL", () => {
-    sthm(@measure.has_measure_shear_interval())
+    sthm(@measure.thm("HAS_MEASURE_SHEAR_INTERVAL"))
   })
   log.attempt("HAS_MEASURE_LINEAR_IMAGE", () => {
-    sthm(@measure.has_measure_linear_image())
+    sthm(@measure.thm("HAS_MEASURE_LINEAR_IMAGE"))
   })
   log.attempt("MEASURABLE_LINEAR_IMAGE", () => {
-    sthm(@measure.measurable_linear_image())
+    sthm(@measure.thm("MEASURABLE_LINEAR_IMAGE"))
   })
   log.attempt("MEASURE_LINEAR_IMAGE", () => {
-    sthm(@measure.measure_linear_image())
+    sthm(@measure.thm("MEASURE_LINEAR_IMAGE"))
   })
   log.attempt("HAS_MEASURE_LINEAR_IMAGE_ALT", () => {
-    sthm(@measure.has_measure_linear_image_alt())
+    sthm(@measure.thm("HAS_MEASURE_LINEAR_IMAGE_ALT"))
   })
   log.attempt("HAS_MEASURE_LINEAR_IMAGE_SAME", () => {
-    sthm(@measure.has_measure_linear_image_same())
+    sthm(@measure.thm("HAS_MEASURE_LINEAR_IMAGE_SAME"))
   })
   log.attempt("MEASURE_LINEAR_IMAGE_SAME", () => {
-    sthm(@measure.measure_linear_image_same())
+    sthm(@measure.thm("MEASURE_LINEAR_IMAGE_SAME"))
   })
   log.attempt("MEASURABLE_LINEAR_IMAGE_EQ", () => {
-    sthm(@measure.measurable_linear_image_eq())
+    sthm(@measure.thm("MEASURABLE_LINEAR_IMAGE_EQ"))
   })
   log.attempt("NEGLIGIBLE_LINEAR_IMAGE", () => {
-    sthm(@measure.negligible_linear_image())
+    sthm(@measure.thm("NEGLIGIBLE_LINEAR_IMAGE"))
   })
   log.attempt("NEGLIGIBLE_LINEAR_IMAGE_EQ", () => {
-    sthm(@measure.negligible_linear_image_eq())
+    sthm(@measure.thm("NEGLIGIBLE_LINEAR_IMAGE_EQ"))
   })
   log.attempt("MEASURABLE_NEGATIONS", () => {
-    sthm(@measure.measurable_negations())
+    sthm(@measure.thm("MEASURABLE_NEGATIONS"))
   })
   log.attempt("HAS_MEASURE_ORTHOGONAL_IMAGE", () => {
-    sthm(@measure.has_measure_orthogonal_image())
+    sthm(@measure.thm("HAS_MEASURE_ORTHOGONAL_IMAGE"))
   })
   log.attempt("HAS_MEASURE_ORTHOGONAL_IMAGE_EQ", () => {
-    sthm(@measure.has_measure_orthogonal_image_eq())
+    sthm(@measure.thm("HAS_MEASURE_ORTHOGONAL_IMAGE_EQ"))
   })
   log.attempt("MEASURE_ORTHOGONAL_IMAGE_EQ", () => {
-    sthm(@measure.measure_orthogonal_image_eq())
+    sthm(@measure.thm("MEASURE_ORTHOGONAL_IMAGE_EQ"))
   })
-  log.attempt("MEASURE_NEGATIONS", () => sthm(@measure.measure_negations()))
+  log.attempt("MEASURE_NEGATIONS", () => sthm(@measure.thm("MEASURE_NEGATIONS")))
   log.attempt("HAS_MEASURE_ISOMETRY", () => {
-    sthm(@measure.has_measure_isometry())
+    sthm(@measure.thm("HAS_MEASURE_ISOMETRY"))
   })
   log.attempt("MEASURABLE_LINEAR_IMAGE_EQ_GEN", () => {
-    sthm(@measure.measurable_linear_image_eq_gen())
+    sthm(@measure.thm("MEASURABLE_LINEAR_IMAGE_EQ_GEN"))
   })
-  log.attempt("MEASURE_ISOMETRY", () => sthm(@measure.measure_isometry()))
+  log.attempt("MEASURE_ISOMETRY", () => sthm(@measure.thm("MEASURE_ISOMETRY")))
   log.attempt("MEASURABLE_CONVEX_EQ", () => {
-    sthm(@measure.measurable_convex_eq())
+    sthm(@measure.thm("MEASURABLE_CONVEX_EQ"))
   })
   log.attempt("CONGRUENT_IMAGE_STD_SIMPLEX", () => {
-    sthm(@measure.congruent_image_std_simplex())
+    sthm(@measure.thm("CONGRUENT_IMAGE_STD_SIMPLEX"))
   })
   log.attempt("HAS_MEASURE_IMAGE_STD_SIMPLEX", () => {
-    sthm(@measure.has_measure_image_std_simplex())
+    sthm(@measure.thm("HAS_MEASURE_IMAGE_STD_SIMPLEX"))
   })
   log.attempt("HAS_MEASURE_STD_SIMPLEX", () => {
-    sthm(@measure.has_measure_std_simplex())
+    sthm(@measure.thm("HAS_MEASURE_STD_SIMPLEX"))
   })
   log.attempt("HAS_MEASURE_SIMPLEX_0", () => {
-    sthm(@measure.has_measure_simplex_0())
+    sthm(@measure.thm("HAS_MEASURE_SIMPLEX_0"))
   })
-  log.attempt("HAS_MEASURE_SIMPLEX", () => sthm(@measure.has_measure_simplex()))
+  log.attempt("HAS_MEASURE_SIMPLEX", () => sthm(@measure.thm("HAS_MEASURE_SIMPLEX")))
   log.attempt("MEASURABLE_CONVEX_HULL", () => {
-    sthm(@measure.measurable_convex_hull())
+    sthm(@measure.thm("MEASURABLE_CONVEX_HULL"))
   })
-  log.attempt("MEASURABLE_SIMPLEX", () => sthm(@measure.measurable_simplex()))
-  log.attempt("MEASURE_SIMPLEX", () => sthm(@measure.measure_simplex()))
+  log.attempt("MEASURABLE_SIMPLEX", () => sthm(@measure.thm("MEASURABLE_SIMPLEX")))
+  log.attempt("MEASURE_SIMPLEX", () => sthm(@measure.thm("MEASURE_SIMPLEX")))
   log.attempt("HAS_MEASURE_TRIANGLE", () => {
-    sthm(@measure.has_measure_triangle())
+    sthm(@measure.thm("HAS_MEASURE_TRIANGLE"))
   })
-  log.attempt("MEASURABLE_TRIANGLE", () => sthm(@measure.measurable_triangle()))
-  log.attempt("MEASURE_TRIANGLE", () => sthm(@measure.measure_triangle()))
+  log.attempt("MEASURABLE_TRIANGLE", () => sthm(@measure.thm("MEASURABLE_TRIANGLE")))
+  log.attempt("MEASURE_TRIANGLE", () => sthm(@measure.thm("MEASURE_TRIANGLE")))
   log.attempt("HAS_MEASURE_TETRAHEDRON", () => {
-    sthm(@measure.has_measure_tetrahedron())
+    sthm(@measure.thm("HAS_MEASURE_TETRAHEDRON"))
   })
   log.attempt("MEASURABLE_TETRAHEDRON", () => {
-    sthm(@measure.measurable_tetrahedron())
+    sthm(@measure.thm("MEASURABLE_TETRAHEDRON"))
   })
-  log.attempt("MEASURE_TETRAHEDRON", () => sthm(@measure.measure_tetrahedron()))
+  log.attempt("MEASURE_TETRAHEDRON", () => sthm(@measure.thm("MEASURE_TETRAHEDRON")))
   log.attempt("MEASURE_CONTINUOUS_WITH_HAUSDIST", () => {
-    sthm(@measure.measure_continuous_with_hausdist())
+    sthm(@measure.thm("MEASURE_CONTINUOUS_WITH_HAUSDIST"))
   })
   log.attempt("MEASURE_CONTINUOUS_WITH_HAUSDIST_EXPLICIT", () => {
-    sthm(@measure.measure_continuous_with_hausdist_explicit())
+    sthm(@measure.thm("MEASURE_CONTINUOUS_WITH_HAUSDIST_EXPLICIT"))
   })
   log.attempt("MEASURE_SEMICONTINUOUS_WITH_HAUSDIST_EXPLICIT", () => {
-    sthm(@measure.measure_semicontinuous_with_hausdist_explicit())
+    sthm(@measure.thm("MEASURE_SEMICONTINUOUS_WITH_HAUSDIST_EXPLICIT"))
   })
   log.attempt("MEASURE_SEMICONTINUOUS_WITH_HAUSDIST_BOUND", () => {
-    sthm(@measure.measure_semicontinuous_with_hausdist_bound())
+    sthm(@measure.thm("MEASURE_SEMICONTINUOUS_WITH_HAUSDIST_BOUND"))
   })
-  log.attempt("STEINHAUS", () => sthm(@measure.steinhaus()))
+  log.attempt("STEINHAUS", () => sthm(@measure.thm("STEINHAUS")))
   log.attempt("MEASURABLE_NONNEGLIGIBLE_IMP_LARGE", () => {
-    sthm(@measure.measurable_nonnegligible_imp_large())
+    sthm(@measure.thm("MEASURABLE_NONNEGLIGIBLE_IMP_LARGE"))
   })
   log.attempt("MEASURABLE_SMALL_IMP_NEGLIGIBLE", () => {
-    sthm(@measure.measurable_small_imp_negligible())
+    sthm(@measure.thm("MEASURABLE_SMALL_IMP_NEGLIGIBLE"))
   })
-  log.attempt("AUSTIN_LEMMA", () => sthm(@measure.austin_lemma()))
+  log.attempt("AUSTIN_LEMMA", () => sthm(@measure.thm("AUSTIN_LEMMA")))
   log.attempt("INTEGRABLE_CCONTINUOUS_EXPLICIT", () => {
-    sthm(@measure.integrable_ccontinuous_explicit())
+    sthm(@measure.thm("INTEGRABLE_CCONTINUOUS_EXPLICIT"))
   })
   log.attempt("INTEGRABLE_CCONTINUOUS_EXPLICIT_SYMMETRIC", () => {
-    sthm(@measure.integrable_ccontinuous_explicit_symmetric())
+    sthm(@measure.thm("INTEGRABLE_CCONTINUOUS_EXPLICIT_SYMMETRIC"))
   })
   log.attempt("HAS_VECTOR_DERIVATIVE_INDEFINITE_INTEGRAL", () => {
-    sthm(@measure.has_vector_derivative_indefinite_integral())
+    sthm(@measure.thm("HAS_VECTOR_DERIVATIVE_INDEFINITE_INTEGRAL"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_LEBESGUE_POINTS", () => {
-    sthm(@measure.absolutely_integrable_lebesgue_points())
+    sthm(@measure.thm("ABSOLUTELY_INTEGRABLE_LEBESGUE_POINTS"))
   })
-  log.attempt("measurable_on", () => sthm(@measure.measurable_on()))
-  log.attempt("MEASURABLE_ON_UNIV", () => sthm(@measure.measurable_on_univ()))
-  log.attempt("lebesgue_measurable", () => sthm(@measure.lebesgue_measurable()))
+  log.attempt("measurable_on", () => sthm(@measure.thm("measurable_on")))
+  log.attempt("MEASURABLE_ON_UNIV", () => sthm(@measure.thm("MEASURABLE_ON_UNIV")))
+  log.attempt("lebesgue_measurable", () => sthm(@measure.thm("lebesgue_measurable")))
   log.attempt("MEASURABLE_BOUNDED_BY_INTEGRABLE_IMP_INTEGRABLE", () => {
-    sthm(@measure.measurable_bounded_by_integrable_imp_integrable())
+    sthm(@measure.thm("MEASURABLE_BOUNDED_BY_INTEGRABLE_IMP_INTEGRABLE"))
   })
   log.attempt("MEASURABLE_BOUNDED_AE_BY_INTEGRABLE_IMP_INTEGRABLE", () => {
-    sthm(@measure.measurable_bounded_ae_by_integrable_imp_integrable())
+    sthm(@measure.thm("MEASURABLE_BOUNDED_AE_BY_INTEGRABLE_IMP_INTEGRABLE"))
   })
   log.attempt("MEASURABLE_BOUNDED_BY_INTEGRABLE_IMP_ABSOLUTELY_INTEGRABLE", () => {
-    sthm(@measure.measurable_bounded_by_integrable_imp_absolutely_integrable())
+    sthm(@measure.thm("MEASURABLE_BOUNDED_BY_INTEGRABLE_IMP_ABSOLUTELY_INTEGRABLE"))
   })
   log.attempt("INTEGRAL_DROP_LE_MEASURABLE", () => {
-    sthm(@measure.integral_drop_le_measurable())
+    sthm(@measure.thm("INTEGRAL_DROP_LE_MEASURABLE"))
   })
   log.attempt("INTEGRABLE_SUBINTERVALS_IMP_MEASURABLE", () => {
-    sthm(@measure.integrable_subintervals_imp_measurable())
+    sthm(@measure.thm("INTEGRABLE_SUBINTERVALS_IMP_MEASURABLE"))
   })
   log.attempt("INTEGRABLE_IMP_MEASURABLE", () => {
-    sthm(@measure.integrable_imp_measurable())
+    sthm(@measure.thm("INTEGRABLE_IMP_MEASURABLE"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_MEASURABLE", () => {
-    sthm(@measure.absolutely_integrable_measurable())
+    sthm(@measure.thm("ABSOLUTELY_INTEGRABLE_MEASURABLE"))
   })
   log.attempt("MEASURABLE_ON_COMPOSE_CONTINUOUS", () => {
-    sthm(@measure.measurable_on_compose_continuous())
+    sthm(@measure.thm("MEASURABLE_ON_COMPOSE_CONTINUOUS"))
   })
   log.attempt("MEASURABLE_ON_COMPOSE_CONTINUOUS_0", () => {
-    sthm(@measure.measurable_on_compose_continuous_0())
+    sthm(@measure.thm("MEASURABLE_ON_COMPOSE_CONTINUOUS_0"))
   })
   log.attempt("MEASURABLE_ON_COMPOSE_CONTINUOUS_OPEN_INTERVAL", () => {
-    sthm(@measure.measurable_on_compose_continuous_open_interval())
+    sthm(@measure.thm("MEASURABLE_ON_COMPOSE_CONTINUOUS_OPEN_INTERVAL"))
   })
   log.attempt("MEASURABLE_ON_COMPOSE_CONTINUOUS_CLOSED_SET", () => {
-    sthm(@measure.measurable_on_compose_continuous_closed_set())
+    sthm(@measure.thm("MEASURABLE_ON_COMPOSE_CONTINUOUS_CLOSED_SET"))
   })
   log.attempt("MEASURABLE_ON_COMPOSE_CONTINUOUS_CLOSED_SET_0", () => {
-    sthm(@measure.measurable_on_compose_continuous_closed_set_0())
+    sthm(@measure.thm("MEASURABLE_ON_COMPOSE_CONTINUOUS_CLOSED_SET_0"))
   })
   log.attempt("CONTINUOUS_IMP_MEASURABLE_ON", () => {
-    sthm(@measure.continuous_imp_measurable_on())
+    sthm(@measure.thm("CONTINUOUS_IMP_MEASURABLE_ON"))
   })
-  log.attempt("MEASURABLE_ON_CONST", () => sthm(@measure.measurable_on_const()))
-  log.attempt("MEASURABLE_ON_0", () => sthm(@measure.measurable_on_0()))
-  log.attempt("MEASURABLE_ON_CMUL", () => sthm(@measure.measurable_on_cmul()))
+  log.attempt("MEASURABLE_ON_CONST", () => sthm(@measure.thm("MEASURABLE_ON_CONST")))
+  log.attempt("MEASURABLE_ON_0", () => sthm(@measure.thm("MEASURABLE_ON_0")))
+  log.attempt("MEASURABLE_ON_CMUL", () => sthm(@measure.thm("MEASURABLE_ON_CMUL")))
   log.attempt("MEASURABLE_ON_CMUL_EQ", () => {
-    sthm(@measure.measurable_on_cmul_eq())
+    sthm(@measure.thm("MEASURABLE_ON_CMUL_EQ"))
   })
-  log.attempt("MEASURABLE_ON_NEG", () => sthm(@measure.measurable_on_neg()))
+  log.attempt("MEASURABLE_ON_NEG", () => sthm(@measure.thm("MEASURABLE_ON_NEG")))
   log.attempt("MEASURABLE_ON_NEG_EQ", () => {
-    sthm(@measure.measurable_on_neg_eq())
+    sthm(@measure.thm("MEASURABLE_ON_NEG_EQ"))
   })
-  log.attempt("MEASURABLE_ON_NORM", () => sthm(@measure.measurable_on_norm()))
+  log.attempt("MEASURABLE_ON_NORM", () => sthm(@measure.thm("MEASURABLE_ON_NORM")))
   log.attempt("MEASURABLE_ON_LIFT_ABS", () => {
-    sthm(@measure.measurable_on_lift_abs())
+    sthm(@measure.thm("MEASURABLE_ON_LIFT_ABS"))
   })
   log.attempt("MEASURABLE_ON_PASTECART", () => {
-    sthm(@measure.measurable_on_pastecart())
+    sthm(@measure.thm("MEASURABLE_ON_PASTECART"))
   })
   log.attempt("MEASURABLE_ON_COMBINE", () => {
-    sthm(@measure.measurable_on_combine())
+    sthm(@measure.thm("MEASURABLE_ON_COMBINE"))
   })
-  log.attempt("MEASURABLE_ON_ADD", () => sthm(@measure.measurable_on_add()))
-  log.attempt("MEASURABLE_ON_SUB", () => sthm(@measure.measurable_on_sub()))
-  log.attempt("MEASURABLE_ON_MAX", () => sthm(@measure.measurable_on_max()))
-  log.attempt("MEASURABLE_ON_MIN", () => sthm(@measure.measurable_on_min()))
+  log.attempt("MEASURABLE_ON_ADD", () => sthm(@measure.thm("MEASURABLE_ON_ADD")))
+  log.attempt("MEASURABLE_ON_SUB", () => sthm(@measure.thm("MEASURABLE_ON_SUB")))
+  log.attempt("MEASURABLE_ON_MAX", () => sthm(@measure.thm("MEASURABLE_ON_MAX")))
+  log.attempt("MEASURABLE_ON_MIN", () => sthm(@measure.thm("MEASURABLE_ON_MIN")))
   log.attempt("MEASURABLE_ON_DROP_MUL", () => {
-    sthm(@measure.measurable_on_drop_mul())
+    sthm(@measure.thm("MEASURABLE_ON_DROP_MUL"))
   })
   log.attempt("MEASURABLE_ON_LIFT_MUL", () => {
-    sthm(@measure.measurable_on_lift_mul())
+    sthm(@measure.thm("MEASURABLE_ON_LIFT_MUL"))
   })
-  log.attempt("MEASURABLE_ON_MUL", () => sthm(@measure.measurable_on_mul()))
-  log.attempt("MEASURABLE_ON_VSUM", () => sthm(@measure.measurable_on_vsum()))
+  log.attempt("MEASURABLE_ON_MUL", () => sthm(@measure.thm("MEASURABLE_ON_MUL")))
+  log.attempt("MEASURABLE_ON_VSUM", () => sthm(@measure.thm("MEASURABLE_ON_VSUM")))
   log.attempt("MEASURABLE_ON_COMPONENTWISE", () => {
-    sthm(@measure.measurable_on_componentwise())
+    sthm(@measure.thm("MEASURABLE_ON_COMPONENTWISE"))
   })
   log.attempt("MEASURABLE_ON_CONST_EQ", () => {
-    sthm(@measure.measurable_on_const_eq())
+    sthm(@measure.thm("MEASURABLE_ON_CONST_EQ"))
   })
   log.attempt("MEASURABLE_ON_LIFT_POW", () => {
-    sthm(@measure.measurable_on_lift_pow())
+    sthm(@measure.thm("MEASURABLE_ON_LIFT_POW"))
   })
   log.attempt("MEASURABLE_ON_LIFT_PRODUCT", () => {
-    sthm(@measure.measurable_on_lift_product())
+    sthm(@measure.thm("MEASURABLE_ON_LIFT_PRODUCT"))
   })
-  log.attempt("MEASURABLE_ON_SPIKE", () => sthm(@measure.measurable_on_spike()))
+  log.attempt("MEASURABLE_ON_SPIKE", () => sthm(@measure.thm("MEASURABLE_ON_SPIKE")))
   log.attempt("MEASURABLE_ON_SPIKE_SET", () => {
-    sthm(@measure.measurable_on_spike_set())
+    sthm(@measure.thm("MEASURABLE_ON_SPIKE_SET"))
   })
   log.attempt("MEASURABLE_ON_SPIKE_SET_EQ", () => {
-    sthm(@measure.measurable_on_spike_set_eq())
+    sthm(@measure.thm("MEASURABLE_ON_SPIKE_SET_EQ"))
   })
-  log.attempt("MEASURABLE_ON_EQ", () => sthm(@measure.measurable_on_eq()))
+  log.attempt("MEASURABLE_ON_EQ", () => sthm(@measure.thm("MEASURABLE_ON_EQ")))
   log.attempt("MEASURABLE_ON_RESTRICT", () => {
-    sthm(@measure.measurable_on_restrict())
+    sthm(@measure.thm("MEASURABLE_ON_RESTRICT"))
   })
   log.attempt("MEASURABLE_ON_LEBESGUE_MEASURABLE_SUBSET", () => {
-    sthm(@measure.measurable_on_lebesgue_measurable_subset())
+    sthm(@measure.thm("MEASURABLE_ON_LEBESGUE_MEASURABLE_SUBSET"))
   })
   log.attempt("MEASURABLE_ON_OPEN_INTERVAL", () => {
-    sthm(@measure.measurable_on_open_interval())
+    sthm(@measure.thm("MEASURABLE_ON_OPEN_INTERVAL"))
   })
-  log.attempt("MEASURABLE_ON_CASES", () => sthm(@measure.measurable_on_cases()))
-  log.attempt("MEASURABLE_ON_LIMIT", () => sthm(@measure.measurable_on_limit()))
+  log.attempt("MEASURABLE_ON_CASES", () => sthm(@measure.thm("MEASURABLE_ON_CASES")))
+  log.attempt("MEASURABLE_ON_LIMIT", () => sthm(@measure.thm("MEASURABLE_ON_LIMIT")))
   log.attempt("MEASURABLE_ON_BILINEAR", () => {
-    sthm(@measure.measurable_on_bilinear())
+    sthm(@measure.thm("MEASURABLE_ON_BILINEAR"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_BOUNDED_MEASURABLE_PRODUCT", () => {
-    sthm(@measure.absolutely_integrable_bounded_measurable_product())
+    sthm(@measure.thm("ABSOLUTELY_INTEGRABLE_BOUNDED_MEASURABLE_PRODUCT"))
   })
   log.attempt("MEASURABLE_BOUNDED_BY_INTEGRABLE_IMP_ABSOLUTELY_INTEGRABLE_AE", () => {
     sthm(
-      @measure.measurable_bounded_by_integrable_imp_absolutely_integrable_ae(),
+      @measure.thm("MEASURABLE_BOUNDED_BY_INTEGRABLE_IMP_ABSOLUTELY_INTEGRABLE_AE"),
     )
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_SQUARE_INTEGRABLE_PRODUCT", () => {
-    sthm(@measure.absolutely_integrable_square_integrable_product())
+    sthm(@measure.thm("ABSOLUTELY_INTEGRABLE_SQUARE_INTEGRABLE_PRODUCT"))
   })
   log.attempt("SQUARE_INTEGRAL_SQUARE_INTEGRABLE_PRODUCT_LE", () => {
-    sthm(@measure.square_integral_square_integrable_product_le())
+    sthm(@measure.thm("SQUARE_INTEGRAL_SQUARE_INTEGRABLE_PRODUCT_LE"))
   })
-  log.attempt("MEASURABLE_ON_EMPTY", () => sthm(@measure.measurable_on_empty()))
-  log.attempt("MEASURABLE_ON_INTER", () => sthm(@measure.measurable_on_inter()))
-  log.attempt("MEASURABLE_ON_DIFF", () => sthm(@measure.measurable_on_diff()))
-  log.attempt("MEASURABLE_ON_UNION", () => sthm(@measure.measurable_on_union()))
+  log.attempt("MEASURABLE_ON_EMPTY", () => sthm(@measure.thm("MEASURABLE_ON_EMPTY")))
+  log.attempt("MEASURABLE_ON_INTER", () => sthm(@measure.thm("MEASURABLE_ON_INTER")))
+  log.attempt("MEASURABLE_ON_DIFF", () => sthm(@measure.thm("MEASURABLE_ON_DIFF")))
+  log.attempt("MEASURABLE_ON_UNION", () => sthm(@measure.thm("MEASURABLE_ON_UNION")))
   log.attempt("MEASURABLE_ON_UNIONS", () => {
-    sthm(@measure.measurable_on_unions())
+    sthm(@measure.thm("MEASURABLE_ON_UNIONS"))
   })
   log.attempt("MEASURABLE_ON_COUNTABLE_UNIONS", () => {
-    sthm(@measure.measurable_on_countable_unions())
+    sthm(@measure.thm("MEASURABLE_ON_COUNTABLE_UNIONS"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_IMPROPER_SIMPLE", () => {
-    sthm(@measure.absolutely_integrable_improper_simple())
+    sthm(@measure.thm("ABSOLUTELY_INTEGRABLE_IMPROPER_SIMPLE"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_IMPROPER", () => {
-    sthm(@measure.absolutely_integrable_improper())
+    sthm(@measure.thm("ABSOLUTELY_INTEGRABLE_IMPROPER"))
   })
   log.attempt("NEGLIGIBLE_LOCALLY_LIPSCHITZ_IMAGE", () => {
-    sthm(@measure.negligible_locally_lipschitz_image())
+    sthm(@measure.thm("NEGLIGIBLE_LOCALLY_LIPSCHITZ_IMAGE"))
   })
   log.attempt("NEGLIGIBLE_LOCALLY_LIPSCHITZ_IMAGE_LOWDIM", () => {
-    sthm(@measure.negligible_locally_lipschitz_image_lowdim())
+    sthm(@measure.thm("NEGLIGIBLE_LOCALLY_LIPSCHITZ_IMAGE_LOWDIM"))
   })
   log.attempt("NEGLIGIBLE_LIPSCHITZ_IMAGE_UNIV", () => {
-    sthm(@measure.negligible_lipschitz_image_univ())
+    sthm(@measure.thm("NEGLIGIBLE_LIPSCHITZ_IMAGE_UNIV"))
   })
   log.attempt("NEGLIGIBLE_DIFFERENTIABLE_IMAGE_NEGLIGIBLE", () => {
-    sthm(@measure.negligible_differentiable_image_negligible())
+    sthm(@measure.thm("NEGLIGIBLE_DIFFERENTIABLE_IMAGE_NEGLIGIBLE"))
   })
   log.attempt("NEGLIGIBLE_DIFFERENTIABLE_IMAGE_LOWDIM", () => {
-    sthm(@measure.negligible_differentiable_image_lowdim())
+    sthm(@measure.thm("NEGLIGIBLE_DIFFERENTIABLE_IMAGE_LOWDIM"))
   })
-  log.attempt("BABY_SARD", () => sthm(@measure.baby_sard()))
-  log.attempt("BABY_SARD_ALT", () => sthm(@measure.baby_sard_alt()))
+  log.attempt("BABY_SARD", () => sthm(@measure.thm("BABY_SARD")))
+  log.attempt("BABY_SARD_ALT", () => sthm(@measure.thm("BABY_SARD_ALT")))
   log.attempt("NEGLIGIBLE_INFINITE_PREIMAGES_MOSTLY_DIFFERENTIABLE_GEN", () => {
-    sthm(@measure.negligible_infinite_preimages_mostly_differentiable_gen())
+    sthm(@measure.thm("NEGLIGIBLE_INFINITE_PREIMAGES_MOSTLY_DIFFERENTIABLE_GEN"))
   })
   log.attempt("NEGLIGIBLE_INFINITE_PREIMAGES_MOSTLY_DIFFERENTIABLE", () => {
-    sthm(@measure.negligible_infinite_preimages_mostly_differentiable())
+    sthm(@measure.thm("NEGLIGIBLE_INFINITE_PREIMAGES_MOSTLY_DIFFERENTIABLE"))
   })
   log.attempt("NEGLIGIBLE_INFINITE_PREIMAGES_DIFFERENTIABLE", () => {
-    sthm(@measure.negligible_infinite_preimages_differentiable())
+    sthm(@measure.thm("NEGLIGIBLE_INFINITE_PREIMAGES_DIFFERENTIABLE"))
   })
   log.attempt("NEGLIGIBLE_IMAGE_BOUNDED_VARIATION_INTERVAL", () => {
-    sthm(@measure.negligible_image_bounded_variation_interval())
+    sthm(@measure.thm("NEGLIGIBLE_IMAGE_BOUNDED_VARIATION_INTERVAL"))
   })
   log.attempt("NEGLIGIBLE_ABSOLUTELY_CONTINUOUS_IMAGE_LOWDIM", () => {
-    sthm(@measure.negligible_absolutely_continuous_image_lowdim())
+    sthm(@measure.thm("NEGLIGIBLE_ABSOLUTELY_CONTINUOUS_IMAGE_LOWDIM"))
   })
   log.attempt("NEGLIGIBLE_RECTIFIABLE_PATH_IMAGE", () => {
-    sthm(@measure.negligible_rectifiable_path_image())
+    sthm(@measure.thm("NEGLIGIBLE_RECTIFIABLE_PATH_IMAGE"))
   })
   log.attempt("INTERIOR_RECTIFIABLE_PATH_IMAGE", () => {
-    sthm(@measure.interior_rectifiable_path_image())
+    sthm(@measure.thm("INTERIOR_RECTIFIABLE_PATH_IMAGE"))
   })
   log.attempt("MEASURABLE_ON_INDICATOR", () => {
-    sthm(@measure.measurable_on_indicator())
+    sthm(@measure.thm("MEASURABLE_ON_INDICATOR"))
   })
   log.attempt("MEASURABLE_ON_INDICATOR_SUBSET", () => {
-    sthm(@measure.measurable_on_indicator_subset())
+    sthm(@measure.thm("MEASURABLE_ON_INDICATOR_SUBSET"))
   })
   log.attempt("MEASURABLE_IMP_LEBESGUE_MEASURABLE", () => {
-    sthm(@measure.measurable_imp_lebesgue_measurable())
+    sthm(@measure.thm("MEASURABLE_IMP_LEBESGUE_MEASURABLE"))
   })
   log.attempt("NEGLIGIBLE_IMP_LEBESGUE_MEASURABLE", () => {
-    sthm(@measure.negligible_imp_lebesgue_measurable())
+    sthm(@measure.thm("NEGLIGIBLE_IMP_LEBESGUE_MEASURABLE"))
   })
   log.attempt("LEBESGUE_MEASURABLE_EMPTY", () => {
-    sthm(@measure.lebesgue_measurable_empty())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_EMPTY"))
   })
   log.attempt("LEBESGUE_MEASURABLE_UNIV", () => {
-    sthm(@measure.lebesgue_measurable_univ())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_UNIV"))
   })
   log.attempt("LEBESGUE_MEASURABLE_COMPACT", () => {
-    sthm(@measure.lebesgue_measurable_compact())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_COMPACT"))
   })
   log.attempt("LEBESGUE_MEASURABLE_BALL", () => {
-    sthm(@measure.lebesgue_measurable_ball())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_BALL"))
   })
   log.attempt("LEBESGUE_MEASURABLE_CBALL", () => {
-    sthm(@measure.lebesgue_measurable_cball())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_CBALL"))
   })
   log.attempt("LEBESGUE_MEASURABLE_INTERVAL", () => {
-    sthm(@measure.lebesgue_measurable_interval())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_INTERVAL"))
   })
   log.attempt("LEBESGUE_MEASURABLE_INTER", () => {
-    sthm(@measure.lebesgue_measurable_inter())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_INTER"))
   })
   log.attempt("LEBESGUE_MEASURABLE_UNION", () => {
-    sthm(@measure.lebesgue_measurable_union())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_UNION"))
   })
   log.attempt("LEBESGUE_MEASURABLE_DIFF", () => {
-    sthm(@measure.lebesgue_measurable_diff())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_DIFF"))
   })
   log.attempt("LEBESGUE_MEASURABLE_COMPL", () => {
-    sthm(@measure.lebesgue_measurable_compl())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_COMPL"))
   })
   log.attempt("LEBESGUE_MEASURABLE_ON_SUBINTERVALS", () => {
-    sthm(@measure.lebesgue_measurable_on_subintervals())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_ON_SUBINTERVALS"))
   })
   log.attempt("LEBESGUE_MEASURABLE_CLOSED", () => {
-    sthm(@measure.lebesgue_measurable_closed())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_CLOSED"))
   })
   log.attempt("LEBESGUE_MEASURABLE_OPEN", () => {
-    sthm(@measure.lebesgue_measurable_open())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_OPEN"))
   })
   log.attempt("LEBESGUE_MEASURABLE_OPEN_IN", () => {
-    sthm(@measure.lebesgue_measurable_open_in())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_OPEN_IN"))
   })
   log.attempt("LEBESGUE_MEASURABLE_CLOSED_IN", () => {
-    sthm(@measure.lebesgue_measurable_closed_in())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_CLOSED_IN"))
   })
   log.attempt("LEBESGUE_MEASURABLE_UNIONS", () => {
-    sthm(@measure.lebesgue_measurable_unions())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_UNIONS"))
   })
   log.attempt("LEBESGUE_MEASURABLE_COUNTABLE_UNIONS", () => {
-    sthm(@measure.lebesgue_measurable_countable_unions())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_COUNTABLE_UNIONS"))
   })
   log.attempt("LEBESGUE_MEASURABLE_COUNTABLE_UNIONS_EXPLICIT", () => {
-    sthm(@measure.lebesgue_measurable_countable_unions_explicit())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_COUNTABLE_UNIONS_EXPLICIT"))
   })
   log.attempt("LEBESGUE_MEASURABLE_COUNTABLE_INTERS", () => {
-    sthm(@measure.lebesgue_measurable_countable_inters())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_COUNTABLE_INTERS"))
   })
   log.attempt("LEBESGUE_MEASURABLE_COUNTABLE_INTERS_EXPLICIT", () => {
-    sthm(@measure.lebesgue_measurable_countable_inters_explicit())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_COUNTABLE_INTERS_EXPLICIT"))
   })
   log.attempt("LEBESGUE_MEASURABLE_INTERS", () => {
-    sthm(@measure.lebesgue_measurable_inters())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_INTERS"))
   })
   log.attempt("GDELTA_IMP_LEBESGUE_MEASURABLE", () => {
-    sthm(@measure.gdelta_imp_lebesgue_measurable())
+    sthm(@measure.thm("GDELTA_IMP_LEBESGUE_MEASURABLE"))
   })
   log.attempt("FSIGMA_IMP_LEBESGUE_MEASURABLE", () => {
-    sthm(@measure.fsigma_imp_lebesgue_measurable())
+    sthm(@measure.thm("FSIGMA_IMP_LEBESGUE_MEASURABLE"))
   })
   log.attempt("BOREL_IMP_LEBESGUE_MEASURABLE", () => {
-    sthm(@measure.borel_imp_lebesgue_measurable())
+    sthm(@measure.thm("BOREL_IMP_LEBESGUE_MEASURABLE"))
   })
   log.attempt("LEBESGUE_MEASURABLE_IFF_MEASURABLE", () => {
-    sthm(@measure.lebesgue_measurable_iff_measurable())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_IFF_MEASURABLE"))
   })
   log.attempt("LEBESGUE_MEASURABLE_MEASURABLE_ON_SUBINTERVALS", () => {
-    sthm(@measure.lebesgue_measurable_measurable_on_subintervals())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_MEASURABLE_ON_SUBINTERVALS"))
   })
   log.attempt("LEBESGUE_MEASURABLE_MEASURABLE_ON_COUNTABLE_SUBINTERVALS", () => {
-    sthm(@measure.lebesgue_measurable_measurable_on_countable_subintervals())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_MEASURABLE_ON_COUNTABLE_SUBINTERVALS"))
   })
   log.attempt("MEASURABLE_ON_MEASURABLE_SUBSET", () => {
-    sthm(@measure.measurable_on_measurable_subset())
+    sthm(@measure.thm("MEASURABLE_ON_MEASURABLE_SUBSET"))
   })
   log.attempt("LEBESGUE_MEASURABLE_JORDAN", () => {
-    sthm(@measure.lebesgue_measurable_jordan())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_JORDAN"))
   })
   log.attempt("LEBESGUE_MEASURABLE_CONVEX", () => {
-    sthm(@measure.lebesgue_measurable_convex())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_CONVEX"))
   })
   log.attempt("LEBESGUE_MEASURABLE_NEGLIGIBLE_SYMDIFF", () => {
-    sthm(@measure.lebesgue_measurable_negligible_symdiff())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_NEGLIGIBLE_SYMDIFF"))
   })
   log.attempt("LEBESGUE_MEASURABLE_NEGLIGIBLE_SYMDIFF_EQ", () => {
-    sthm(@measure.lebesgue_measurable_negligible_symdiff_eq())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_NEGLIGIBLE_SYMDIFF_EQ"))
   })
   log.attempt("LEBESGUE_MEASURABLE_INSERT", () => {
-    sthm(@measure.lebesgue_measurable_insert())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_INSERT"))
   })
   log.attempt("LEBESGUE_MEASURABLE_DELETE", () => {
-    sthm(@measure.lebesgue_measurable_delete())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_DELETE"))
   })
   log.attempt("LEBESGUE_MEASURABLE_SING", () => {
-    sthm(@measure.lebesgue_measurable_sing())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_SING"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_ON_LEBESGUE_MEASURABLE_INTER", () => {
-    sthm(@measure.absolutely_integrable_on_lebesgue_measurable_inter())
+    sthm(@measure.thm("ABSOLUTELY_INTEGRABLE_ON_LEBESGUE_MEASURABLE_INTER"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_ON_LEBESGUE_MEASURABLE_SUBSET", () => {
-    sthm(@measure.absolutely_integrable_on_lebesgue_measurable_subset())
+    sthm(@measure.thm("ABSOLUTELY_INTEGRABLE_ON_LEBESGUE_MEASURABLE_SUBSET"))
   })
   log.attempt("MEASURABLE_ON_TRANSLATION", () => {
-    sthm(@measure.measurable_on_translation())
+    sthm(@measure.thm("MEASURABLE_ON_TRANSLATION"))
   })
   log.attempt("MEASURABLE_ON_TRANSLATION_EQ", () => {
-    sthm(@measure.measurable_on_translation_eq())
+    sthm(@measure.thm("MEASURABLE_ON_TRANSLATION_EQ"))
   })
   log.attempt("NEGLIGIBLE_LINEAR_IMAGE_GEN", () => {
-    sthm(@measure.negligible_linear_image_gen())
+    sthm(@measure.thm("NEGLIGIBLE_LINEAR_IMAGE_GEN"))
   })
   log.attempt("MEASURABLE_ON_LINEAR_IMAGE_EQ_GEN", () => {
-    sthm(@measure.measurable_on_linear_image_eq_gen())
+    sthm(@measure.thm("MEASURABLE_ON_LINEAR_IMAGE_EQ_GEN"))
   })
   log.attempt("MEASURABLE_ON_LINEAR_IMAGE_EQ", () => {
-    sthm(@measure.measurable_on_linear_image_eq())
+    sthm(@measure.thm("MEASURABLE_ON_LINEAR_IMAGE_EQ"))
   })
   log.attempt("LEBESGUE_MEASURABLE_TRANSLATION", () => {
-    sthm(@measure.lebesgue_measurable_translation())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_TRANSLATION"))
   })
   log.attempt("LEBESGUE_MEASURABLE_LINEAR_IMAGE_EQ", () => {
-    sthm(@measure.lebesgue_measurable_linear_image_eq())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_LINEAR_IMAGE_EQ"))
   })
   log.attempt("MEASURABLE_ON_REFLECT", () => {
-    sthm(@measure.measurable_on_reflect())
+    sthm(@measure.thm("MEASURABLE_ON_REFLECT"))
   })
   log.attempt("MEASURABLE_ON_PREIMAGE_HALFSPACE_COMPONENT_LT", () => {
-    sthm(@measure.measurable_on_preimage_halfspace_component_lt())
+    sthm(@measure.thm("MEASURABLE_ON_PREIMAGE_HALFSPACE_COMPONENT_LT"))
   })
   log.attempt("MEASURABLE_ON_SIMPLE_FUNCTION_LIMIT", () => {
-    sthm(@measure.measurable_on_simple_function_limit())
+    sthm(@measure.thm("MEASURABLE_ON_SIMPLE_FUNCTION_LIMIT"))
   })
   log.attempt("MEASURABLE_ON_PREIMAGE_HALFSPACE_COMPONENT_GE", () => {
-    sthm(@measure.measurable_on_preimage_halfspace_component_ge())
+    sthm(@measure.thm("MEASURABLE_ON_PREIMAGE_HALFSPACE_COMPONENT_GE"))
   })
   log.attempt("MEASURABLE_ON_PREIMAGE_HALFSPACE_COMPONENT_GT", () => {
-    sthm(@measure.measurable_on_preimage_halfspace_component_gt())
+    sthm(@measure.thm("MEASURABLE_ON_PREIMAGE_HALFSPACE_COMPONENT_GT"))
   })
   log.attempt("MEASURABLE_ON_PREIMAGE_HALFSPACE_COMPONENT_LE", () => {
-    sthm(@measure.measurable_on_preimage_halfspace_component_le())
+    sthm(@measure.thm("MEASURABLE_ON_PREIMAGE_HALFSPACE_COMPONENT_LE"))
   })
   log.attempt("MEASURABLE_ON_PREIMAGE_OPEN_INTERVAL", () => {
-    sthm(@measure.measurable_on_preimage_open_interval())
+    sthm(@measure.thm("MEASURABLE_ON_PREIMAGE_OPEN_INTERVAL"))
   })
   log.attempt("MEASURABLE_ON_PREIMAGE_OPEN", () => {
-    sthm(@measure.measurable_on_preimage_open())
+    sthm(@measure.thm("MEASURABLE_ON_PREIMAGE_OPEN"))
   })
   log.attempt("MEASURABLE_ON_PREIMAGE_CLOSED", () => {
-    sthm(@measure.measurable_on_preimage_closed())
+    sthm(@measure.thm("MEASURABLE_ON_PREIMAGE_CLOSED"))
   })
   log.attempt("MEASURABLE_ON_PREIMAGE_CLOSED_INTERVAL", () => {
-    sthm(@measure.measurable_on_preimage_closed_interval())
+    sthm(@measure.thm("MEASURABLE_ON_PREIMAGE_CLOSED_INTERVAL"))
   })
   log.attempt("MEASURABLE_ON_PREIMAGE_BOREL", () => {
-    sthm(@measure.measurable_on_preimage_borel())
+    sthm(@measure.thm("MEASURABLE_ON_PREIMAGE_BOREL"))
   })
   log.attempt("LEBESGUE_MEASURABLE_PREIMAGE_OPEN", () => {
-    sthm(@measure.lebesgue_measurable_preimage_open())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_PREIMAGE_OPEN"))
   })
   log.attempt("LEBESGUE_MEASURABLE_PREIMAGE_CLOSED", () => {
-    sthm(@measure.lebesgue_measurable_preimage_closed())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_PREIMAGE_CLOSED"))
   })
   log.attempt("LEBESGUE_MEASURABLE_PREIMAGE_BOREL", () => {
-    sthm(@measure.lebesgue_measurable_preimage_borel())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_PREIMAGE_BOREL"))
   })
   log.attempt("MEASURABLE_ON_PREIMAGE_ORTHANT_LE", () => {
-    sthm(@measure.measurable_on_preimage_orthant_le())
+    sthm(@measure.thm("MEASURABLE_ON_PREIMAGE_ORTHANT_LE"))
   })
   log.attempt("MEASURABLE_ON_PREIMAGE_ORTHANT_GE", () => {
-    sthm(@measure.measurable_on_preimage_orthant_ge())
+    sthm(@measure.thm("MEASURABLE_ON_PREIMAGE_ORTHANT_GE"))
   })
   log.attempt("MEASURABLE_ON_PREIMAGE_ORTHANT_LT", () => {
-    sthm(@measure.measurable_on_preimage_orthant_lt())
+    sthm(@measure.thm("MEASURABLE_ON_PREIMAGE_ORTHANT_LT"))
   })
   log.attempt("MEASURABLE_ON_PREIMAGE_ORTHANT_GT", () => {
-    sthm(@measure.measurable_on_preimage_orthant_gt())
+    sthm(@measure.thm("MEASURABLE_ON_PREIMAGE_ORTHANT_GT"))
   })
   log.attempt("MEASURABLE_ON_SIMPLE_FUNCTION_LIMIT_INCREASING", () => {
-    sthm(@measure.measurable_on_simple_function_limit_increasing())
+    sthm(@measure.thm("MEASURABLE_ON_SIMPLE_FUNCTION_LIMIT_INCREASING"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_ON_LEBESGUE_MEASURABLE_SUBSET_EQ", () => {
-    sthm(@measure.absolutely_integrable_on_lebesgue_measurable_subset_eq())
+    sthm(@measure.thm("ABSOLUTELY_INTEGRABLE_ON_LEBESGUE_MEASURABLE_SUBSET_EQ"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_BOUNDED_MEASURABLE_PRODUCT_EQ", () => {
-    sthm(@measure.absolutely_integrable_bounded_measurable_product_eq())
+    sthm(@measure.thm("ABSOLUTELY_INTEGRABLE_BOUNDED_MEASURABLE_PRODUCT_EQ"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_BOUNDED_MEASURABLE_PRODUCT_EQ_ALT", () => {
-    sthm(@measure.absolutely_integrable_bounded_measurable_product_eq_alt())
+    sthm(@measure.thm("ABSOLUTELY_INTEGRABLE_BOUNDED_MEASURABLE_PRODUCT_EQ_ALT"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_ON_LEBESGUE_MEASURABLE_SUBSET_EQ_ALT", () => {
-    sthm(@measure.absolutely_integrable_on_lebesgue_measurable_subset_eq_alt())
+    sthm(@measure.thm("ABSOLUTELY_INTEGRABLE_ON_LEBESGUE_MEASURABLE_SUBSET_EQ_ALT"))
   })
   log.attempt("MEASURABLE_LEBESGUE_MEASURABLE_SUBSET", () => {
-    sthm(@measure.measurable_lebesgue_measurable_subset())
+    sthm(@measure.thm("MEASURABLE_LEBESGUE_MEASURABLE_SUBSET"))
   })
   log.attempt("MEASURABLE_LEBESGUE_MEASURABLE_INTER_MEASURABLE", () => {
-    sthm(@measure.measurable_lebesgue_measurable_inter_measurable())
+    sthm(@measure.thm("MEASURABLE_LEBESGUE_MEASURABLE_INTER_MEASURABLE"))
   })
   log.attempt("MEASURABLE_MEASURABLE_INTER_LEBESGUE_MEASURABLE", () => {
-    sthm(@measure.measurable_measurable_inter_lebesgue_measurable())
+    sthm(@measure.thm("MEASURABLE_MEASURABLE_INTER_LEBESGUE_MEASURABLE"))
   })
   log.attempt("LEBESGUE_MEASURABLE_MEASURABLE_INTER_EQ", () => {
-    sthm(@measure.lebesgue_measurable_measurable_inter_eq())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_MEASURABLE_INTER_EQ"))
   })
   log.attempt("MEASURABLE_INTER_HALFSPACE_LE", () => {
-    sthm(@measure.measurable_inter_halfspace_le())
+    sthm(@measure.thm("MEASURABLE_INTER_HALFSPACE_LE"))
   })
   log.attempt("MEASURABLE_INTER_HALFSPACE_GE", () => {
-    sthm(@measure.measurable_inter_halfspace_ge())
+    sthm(@measure.thm("MEASURABLE_INTER_HALFSPACE_GE"))
   })
   log.attempt("MEASURABLE_MEASURABLE_DIFF_LEBESGUE_MEASURABLE", () => {
-    sthm(@measure.measurable_measurable_diff_lebesgue_measurable())
+    sthm(@measure.thm("MEASURABLE_MEASURABLE_DIFF_LEBESGUE_MEASURABLE"))
   })
-  log.attempt("MEASURABLE_OPEN_IN", () => sthm(@measure.measurable_open_in()))
+  log.attempt("MEASURABLE_OPEN_IN", () => sthm(@measure.thm("MEASURABLE_OPEN_IN")))
   log.attempt("MEASURABLE_CLOSED_IN", () => {
-    sthm(@measure.measurable_closed_in())
+    sthm(@measure.thm("MEASURABLE_CLOSED_IN"))
   })
   log.attempt("MEASURABLE_ON_REAL_SGN", () => {
-    sthm(@measure.measurable_on_real_sgn())
+    sthm(@measure.thm("MEASURABLE_ON_REAL_SGN"))
   })
   log.attempt("LEBESGUE_MEASURABLE_INNER_COMPACT", () => {
-    sthm(@measure.lebesgue_measurable_inner_compact())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_INNER_COMPACT"))
   })
   log.attempt("CHOOSE_LARGE_MEASURABLE_SUBSET", () => {
-    sthm(@measure.choose_large_measurable_subset())
+    sthm(@measure.thm("CHOOSE_LARGE_MEASURABLE_SUBSET"))
   })
   log.attempt("CHOOSE_LARGE_COMPACT_SUBSET", () => {
-    sthm(@measure.choose_large_compact_subset())
+    sthm(@measure.thm("CHOOSE_LARGE_COMPACT_SUBSET"))
   })
   log.attempt("CHOOSE_LARGE_COMPACT_SUBSET_ALT", () => {
-    sthm(@measure.choose_large_compact_subset_alt())
+    sthm(@measure.thm("CHOOSE_LARGE_COMPACT_SUBSET_ALT"))
   })
   log.attempt("OUTER_LEBESGUE_MEASURE", () => {
-    sthm(@measure.outer_lebesgue_measure())
+    sthm(@measure.thm("OUTER_LEBESGUE_MEASURE"))
   })
-  log.attempt("OUTER_MEASURE_GEN", () => sthm(@measure.outer_measure_gen()))
-  log.attempt("OUTER_MEASURE_EQ", () => sthm(@measure.outer_measure_eq()))
+  log.attempt("OUTER_MEASURE_GEN", () => sthm(@measure.thm("OUTER_MEASURE_GEN")))
+  log.attempt("OUTER_MEASURE_EQ", () => sthm(@measure.thm("OUTER_MEASURE_EQ")))
   log.attempt("CONTINUOUS_ON_MEASURE_IN_PORTION", () => {
-    sthm(@measure.continuous_on_measure_in_portion())
+    sthm(@measure.thm("CONTINUOUS_ON_MEASURE_IN_PORTION"))
   })
   log.attempt("CONTINUOUS_ON_MEASURE_IN_HALFSPACE", () => {
-    sthm(@measure.continuous_on_measure_in_halfspace())
+    sthm(@measure.thm("CONTINUOUS_ON_MEASURE_IN_HALFSPACE"))
   })
   log.attempt("NEGLIGIBLE_DISJOINT_TRANSLATES", () => {
-    sthm(@measure.negligible_disjoint_translates())
+    sthm(@measure.thm("NEGLIGIBLE_DISJOINT_TRANSLATES"))
   })
   log.attempt("MEASURABLE_ON_PREIMAGE_HALFSPACE_COMPONENT_LE_DENSE", () => {
-    sthm(@measure.measurable_on_preimage_halfspace_component_le_dense())
+    sthm(@measure.thm("MEASURABLE_ON_PREIMAGE_HALFSPACE_COMPONENT_LE_DENSE"))
   })
   log.attempt("MEASURABLE_ON_PREIMAGE_HALFSPACE_COMPONENT_GE_DENSE", () => {
-    sthm(@measure.measurable_on_preimage_halfspace_component_ge_dense())
+    sthm(@measure.thm("MEASURABLE_ON_PREIMAGE_HALFSPACE_COMPONENT_GE_DENSE"))
   })
   log.attempt("MEASURABLE_ON_PREIMAGE_HALFSPACE_COMPONENT_LT_DENSE", () => {
-    sthm(@measure.measurable_on_preimage_halfspace_component_lt_dense())
+    sthm(@measure.thm("MEASURABLE_ON_PREIMAGE_HALFSPACE_COMPONENT_LT_DENSE"))
   })
   log.attempt("MEASURABLE_ON_PREIMAGE_HALFSPACE_COMPONENT_GT_DENSE", () => {
-    sthm(@measure.measurable_on_preimage_halfspace_component_gt_dense())
+    sthm(@measure.thm("MEASURABLE_ON_PREIMAGE_HALFSPACE_COMPONENT_GT_DENSE"))
   })
   log.attempt("MEASURABLE_ON_PREIMAGE_CLOSED_INTERVAL_DENSE", () => {
-    sthm(@measure.measurable_on_preimage_closed_interval_dense())
+    sthm(@measure.thm("MEASURABLE_ON_PREIMAGE_CLOSED_INTERVAL_DENSE"))
   })
   log.attempt("MEASURABLE_ON_PREIMAGE_OPEN_INTERVAL_DENSE", () => {
-    sthm(@measure.measurable_on_preimage_open_interval_dense())
+    sthm(@measure.thm("MEASURABLE_ON_PREIMAGE_OPEN_INTERVAL_DENSE"))
   })
   log.attempt("MEASURABLE_ON_PREIMAGE_ORTHANT_LE_DENSE", () => {
-    sthm(@measure.measurable_on_preimage_orthant_le_dense())
+    sthm(@measure.thm("MEASURABLE_ON_PREIMAGE_ORTHANT_LE_DENSE"))
   })
   log.attempt("MEASURABLE_ON_PREIMAGE_ORTHANT_GE_DENSE", () => {
-    sthm(@measure.measurable_on_preimage_orthant_ge_dense())
+    sthm(@measure.thm("MEASURABLE_ON_PREIMAGE_ORTHANT_GE_DENSE"))
   })
   log.attempt("MEASURABLE_ON_PREIMAGE_ORTHANT_LT_DENSE", () => {
-    sthm(@measure.measurable_on_preimage_orthant_lt_dense())
+    sthm(@measure.thm("MEASURABLE_ON_PREIMAGE_ORTHANT_LT_DENSE"))
   })
   log.attempt("MEASURABLE_ON_PREIMAGE_ORTHANT_GT_DENSE", () => {
-    sthm(@measure.measurable_on_preimage_orthant_gt_dense())
+    sthm(@measure.thm("MEASURABLE_ON_PREIMAGE_ORTHANT_GT_DENSE"))
   })
   log.attempt("MEASURABLE_ON_LEBESGUE_MEASURABLE_PREIMAGE_CLOSED", () => {
-    sthm(@measure.measurable_on_lebesgue_measurable_preimage_closed())
+    sthm(@measure.thm("MEASURABLE_ON_LEBESGUE_MEASURABLE_PREIMAGE_CLOSED"))
   })
   log.attempt("MEASURABLE_ON_LEBESGUE_MEASURABLE_PREIMAGE_CLOSED_INTERVAL", () => {
-    sthm(@measure.measurable_on_lebesgue_measurable_preimage_closed_interval())
+    sthm(@measure.thm("MEASURABLE_ON_LEBESGUE_MEASURABLE_PREIMAGE_CLOSED_INTERVAL"))
   })
   log.attempt("MEASURABLE_ON_LEBESGUE_MEASURABLE_PREIMAGE_OPEN", () => {
-    sthm(@measure.measurable_on_lebesgue_measurable_preimage_open())
+    sthm(@measure.thm("MEASURABLE_ON_LEBESGUE_MEASURABLE_PREIMAGE_OPEN"))
   })
   log.attempt(
     "MEASURABLE_ON_LEBESGUE_MEASURABLE_PREIMAGE_HALFSPACE_COMPONENT_GE",
     () => {
       sthm(
-        @measure.measurable_on_lebesgue_measurable_preimage_halfspace_component_ge(),
+        @measure.thm("MEASURABLE_ON_LEBESGUE_MEASURABLE_PREIMAGE_HALFSPACE_COMPONENT_GE"),
       )
     },
   )
@@ -1103,7 +1103,7 @@ test "Multivariate/measure matches Multivariate/measure.ml" {
     "MEASURABLE_ON_LEBESGUE_MEASURABLE_PREIMAGE_HALFSPACE_COMPONENT_GT",
     () => {
       sthm(
-        @measure.measurable_on_lebesgue_measurable_preimage_halfspace_component_gt(),
+        @measure.thm("MEASURABLE_ON_LEBESGUE_MEASURABLE_PREIMAGE_HALFSPACE_COMPONENT_GT"),
       )
     },
   )
@@ -1111,7 +1111,7 @@ test "Multivariate/measure matches Multivariate/measure.ml" {
     "MEASURABLE_ON_LEBESGUE_MEASURABLE_PREIMAGE_HALFSPACE_COMPONENT_LE",
     () => {
       sthm(
-        @measure.measurable_on_lebesgue_measurable_preimage_halfspace_component_le(),
+        @measure.thm("MEASURABLE_ON_LEBESGUE_MEASURABLE_PREIMAGE_HALFSPACE_COMPONENT_LE"),
       )
     },
   )
@@ -1119,903 +1119,903 @@ test "Multivariate/measure matches Multivariate/measure.ml" {
     "MEASURABLE_ON_LEBESGUE_MEASURABLE_PREIMAGE_HALFSPACE_COMPONENT_LT",
     () => {
       sthm(
-        @measure.measurable_on_lebesgue_measurable_preimage_halfspace_component_lt(),
+        @measure.thm("MEASURABLE_ON_LEBESGUE_MEASURABLE_PREIMAGE_HALFSPACE_COMPONENT_LT"),
       )
     },
   )
   log.attempt("MEASURABLE_ON_LEBESGUE_MEASURABLE_PREIMAGE_OPEN_INTERVAL", () => {
-    sthm(@measure.measurable_on_lebesgue_measurable_preimage_open_interval())
+    sthm(@measure.thm("MEASURABLE_ON_LEBESGUE_MEASURABLE_PREIMAGE_OPEN_INTERVAL"))
   })
   log.attempt("MEASURABLE_ON_LEBESGUE_MEASURABLE_PREIMAGE_BOREL", () => {
-    sthm(@measure.measurable_on_lebesgue_measurable_preimage_borel())
+    sthm(@measure.thm("MEASURABLE_ON_LEBESGUE_MEASURABLE_PREIMAGE_BOREL"))
   })
   log.attempt("LEBESGUE_MEASURABLE_LEBESGUE_MEASURABLE_PREIMAGE_OPEN", () => {
-    sthm(@measure.lebesgue_measurable_lebesgue_measurable_preimage_open())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_LEBESGUE_MEASURABLE_PREIMAGE_OPEN"))
   })
   log.attempt("LEBESGUE_MEASURABLE_LEBESGUE_MEASURABLE_PREIMAGE_CLOSED", () => {
-    sthm(@measure.lebesgue_measurable_lebesgue_measurable_preimage_closed())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_LEBESGUE_MEASURABLE_PREIMAGE_CLOSED"))
   })
   log.attempt("MEASURABLE_ON_LEBESGUE_MEASURABLE_PREIMAGE_OPEN_EQ", () => {
-    sthm(@measure.measurable_on_lebesgue_measurable_preimage_open_eq())
+    sthm(@measure.thm("MEASURABLE_ON_LEBESGUE_MEASURABLE_PREIMAGE_OPEN_EQ"))
   })
   log.attempt("MEASURABLE_ON_LEBESGUE_MEASURABLE_PREIMAGE_CLOSED_EQ", () => {
-    sthm(@measure.measurable_on_lebesgue_measurable_preimage_closed_eq())
+    sthm(@measure.thm("MEASURABLE_ON_LEBESGUE_MEASURABLE_PREIMAGE_CLOSED_EQ"))
   })
   log.attempt("MEASURABLE_ON_MEASURABLE_PREIMAGE_CLOSED", () => {
-    sthm(@measure.measurable_on_measurable_preimage_closed())
+    sthm(@measure.thm("MEASURABLE_ON_MEASURABLE_PREIMAGE_CLOSED"))
   })
   log.attempt("MEASURABLE_ON_MEASURABLE_PREIMAGE_CLOSED_INTERVAL", () => {
-    sthm(@measure.measurable_on_measurable_preimage_closed_interval())
+    sthm(@measure.thm("MEASURABLE_ON_MEASURABLE_PREIMAGE_CLOSED_INTERVAL"))
   })
   log.attempt("MEASURABLE_ON_MEASURABLE_PREIMAGE_OPEN", () => {
-    sthm(@measure.measurable_on_measurable_preimage_open())
+    sthm(@measure.thm("MEASURABLE_ON_MEASURABLE_PREIMAGE_OPEN"))
   })
   log.attempt("MEASURABLE_ON_MEASURABLE_PREIMAGE_HALFSPACE_COMPONENT_GE", () => {
-    sthm(@measure.measurable_on_measurable_preimage_halfspace_component_ge())
+    sthm(@measure.thm("MEASURABLE_ON_MEASURABLE_PREIMAGE_HALFSPACE_COMPONENT_GE"))
   })
   log.attempt("MEASURABLE_ON_MEASURABLE_PREIMAGE_HALFSPACE_COMPONENT_GT", () => {
-    sthm(@measure.measurable_on_measurable_preimage_halfspace_component_gt())
+    sthm(@measure.thm("MEASURABLE_ON_MEASURABLE_PREIMAGE_HALFSPACE_COMPONENT_GT"))
   })
   log.attempt("MEASURABLE_ON_MEASURABLE_PREIMAGE_HALFSPACE_COMPONENT_LE", () => {
-    sthm(@measure.measurable_on_measurable_preimage_halfspace_component_le())
+    sthm(@measure.thm("MEASURABLE_ON_MEASURABLE_PREIMAGE_HALFSPACE_COMPONENT_LE"))
   })
   log.attempt("MEASURABLE_ON_MEASURABLE_PREIMAGE_HALFSPACE_COMPONENT_LT", () => {
-    sthm(@measure.measurable_on_measurable_preimage_halfspace_component_lt())
+    sthm(@measure.thm("MEASURABLE_ON_MEASURABLE_PREIMAGE_HALFSPACE_COMPONENT_LT"))
   })
   log.attempt("MEASURABLE_ON_MEASURABLE_PREIMAGE_OPEN_INTERVAL", () => {
-    sthm(@measure.measurable_on_measurable_preimage_open_interval())
+    sthm(@measure.thm("MEASURABLE_ON_MEASURABLE_PREIMAGE_OPEN_INTERVAL"))
   })
   log.attempt("MEASURABLE_MEASURABLE_PREIMAGE_OPEN", () => {
-    sthm(@measure.measurable_measurable_preimage_open())
+    sthm(@measure.thm("MEASURABLE_MEASURABLE_PREIMAGE_OPEN"))
   })
   log.attempt("MEASURABLE_MEASURABLE_PREIMAGE_CLOSED", () => {
-    sthm(@measure.measurable_measurable_preimage_closed())
+    sthm(@measure.thm("MEASURABLE_MEASURABLE_PREIMAGE_CLOSED"))
   })
   log.attempt("MEASURABLE_ON_MEASURABLE_PREIMAGE_OPEN_EQ", () => {
-    sthm(@measure.measurable_on_measurable_preimage_open_eq())
+    sthm(@measure.thm("MEASURABLE_ON_MEASURABLE_PREIMAGE_OPEN_EQ"))
   })
   log.attempt("MEASURABLE_ON_MEASURABLE_PREIMAGE_CLOSED_EQ", () => {
-    sthm(@measure.measurable_on_measurable_preimage_closed_eq())
+    sthm(@measure.thm("MEASURABLE_ON_MEASURABLE_PREIMAGE_CLOSED_EQ"))
   })
   log.attempt("LEBESGUE_MEASURABLE_LEBESGUE_MEASURABLE_PREIMAGE_BOREL", () => {
-    sthm(@measure.lebesgue_measurable_lebesgue_measurable_preimage_borel())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_LEBESGUE_MEASURABLE_PREIMAGE_BOREL"))
   })
   log.attempt("MEASURABLE_ON_LEBESGUE_MEASURABLE_PREIMAGE_BOREL_EQ", () => {
-    sthm(@measure.measurable_on_lebesgue_measurable_preimage_borel_eq())
+    sthm(@measure.thm("MEASURABLE_ON_LEBESGUE_MEASURABLE_PREIMAGE_BOREL_EQ"))
   })
   log.attempt("SUSLIN_LEBESGUE_MEASURABLE", () => {
-    sthm(@measure.suslin_lebesgue_measurable())
+    sthm(@measure.thm("SUSLIN_LEBESGUE_MEASURABLE"))
   })
   log.attempt("ANALYTIC_IMP_LEBESGUE_MEASURABLE", () => {
-    sthm(@measure.analytic_imp_lebesgue_measurable())
+    sthm(@measure.thm("ANALYTIC_IMP_LEBESGUE_MEASURABLE"))
   })
   log.attempt("LEBESGUE_MEASURABLE_LEBESGUE_MEASURABLE_PREIMAGE_ANALYTIC", () => {
-    sthm(@measure.lebesgue_measurable_lebesgue_measurable_preimage_analytic())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_LEBESGUE_MEASURABLE_PREIMAGE_ANALYTIC"))
   })
   log.attempt("LEBESGUE_MEASURABLE_PREIMAGE_ANALYTIC", () => {
-    sthm(@measure.lebesgue_measurable_preimage_analytic())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_PREIMAGE_ANALYTIC"))
   })
   log.attempt("MEASURABLE_ON_LEBESGUE_MEASURABLE_PREIMAGE_ANALYTIC_EQ", () => {
-    sthm(@measure.measurable_on_lebesgue_measurable_preimage_analytic_eq())
+    sthm(@measure.thm("MEASURABLE_ON_LEBESGUE_MEASURABLE_PREIMAGE_ANALYTIC_EQ"))
   })
   log.attempt("MEASURABLE_ON_LEBESGUE_MEASURABLE_PREIMAGE_ANALYTIC", () => {
-    sthm(@measure.measurable_on_lebesgue_measurable_preimage_analytic())
+    sthm(@measure.thm("MEASURABLE_ON_LEBESGUE_MEASURABLE_PREIMAGE_ANALYTIC"))
   })
   log.attempt("MEASURABLE_ON_PREIMAGE_ANALYTIC", () => {
-    sthm(@measure.measurable_on_preimage_analytic())
+    sthm(@measure.thm("MEASURABLE_ON_PREIMAGE_ANALYTIC"))
   })
   log.attempt("MEASURABLE_ON_LIFT_INV", () => {
-    sthm(@measure.measurable_on_lift_inv())
+    sthm(@measure.thm("MEASURABLE_ON_LIFT_INV"))
   })
   log.attempt("MEASURABLE_ON_LIFT_DIV", () => {
-    sthm(@measure.measurable_on_lift_div())
+    sthm(@measure.thm("MEASURABLE_ON_LIFT_DIV"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_UNION", () => {
-    sthm(@measure.absolutely_integrable_union())
+    sthm(@measure.thm("ABSOLUTELY_INTEGRABLE_UNION"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_DIFF", () => {
-    sthm(@measure.absolutely_integrable_diff())
+    sthm(@measure.thm("ABSOLUTELY_INTEGRABLE_DIFF"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_INTER", () => {
-    sthm(@measure.absolutely_integrable_inter())
+    sthm(@measure.thm("ABSOLUTELY_INTEGRABLE_INTER"))
   })
   log.attempt("INTEGRAL_COUNTABLE_UNIONS_ALT", () => {
-    sthm(@measure.integral_countable_unions_alt())
+    sthm(@measure.thm("INTEGRAL_COUNTABLE_UNIONS_ALT"))
   })
   log.attempt("LEBESGUE_MEASURABLE_OUTER_OPEN", () => {
-    sthm(@measure.lebesgue_measurable_outer_open())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_OUTER_OPEN"))
   })
   log.attempt("LEBESGUE_MEASURABLE_INNER_CLOSED", () => {
-    sthm(@measure.lebesgue_measurable_inner_closed())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_INNER_CLOSED"))
   })
-  log.attempt("STEINHAUS_LEBESGUE", () => sthm(@measure.steinhaus_lebesgue()))
+  log.attempt("STEINHAUS_LEBESGUE", () => sthm(@measure.thm("STEINHAUS_LEBESGUE")))
   log.attempt("LEBESGUE_MEASURABLE_REGULAR_OUTER", () => {
-    sthm(@measure.lebesgue_measurable_regular_outer())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_REGULAR_OUTER"))
   })
   log.attempt("LEBESGUE_MEASURABLE_REGULAR_INNER", () => {
-    sthm(@measure.lebesgue_measurable_regular_inner())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_REGULAR_INNER"))
   })
   log.attempt("LEBESGUE_MEASURABLE_SMALL_IMP_NEGLIGIBLE", () => {
-    sthm(@measure.lebesgue_measurable_small_imp_negligible())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_SMALL_IMP_NEGLIGIBLE"))
   })
   log.attempt("LEBESGUE_MEASURABLE_ALMOST_FSIGMA", () => {
-    sthm(@measure.lebesgue_measurable_almost_fsigma())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_ALMOST_FSIGMA"))
   })
   log.attempt("LEBESGUE_MEASURABLE_ALMOST_GDELTA", () => {
-    sthm(@measure.lebesgue_measurable_almost_gdelta())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_ALMOST_GDELTA"))
   })
   log.attempt("NEGLIGIBLE_IFF_LEBESGUE_MEASURABLE_SUBSETS", () => {
-    sthm(@measure.negligible_iff_lebesgue_measurable_subsets())
+    sthm(@measure.thm("NEGLIGIBLE_IFF_LEBESGUE_MEASURABLE_SUBSETS"))
   })
   log.attempt("NEGLIGIBLE_IFF_MEASURABLE_SUBSETS", () => {
-    sthm(@measure.negligible_iff_measurable_subsets())
+    sthm(@measure.thm("NEGLIGIBLE_IFF_MEASURABLE_SUBSETS"))
   })
-  log.attempt("NON_MEASURABLE_SET", () => sthm(@measure.non_measurable_set()))
+  log.attempt("NON_MEASURABLE_SET", () => sthm(@measure.thm("NON_MEASURABLE_SET")))
   log.attempt("PRESERVES_LEBESGUE_MEASURABLE_IMP_PRESERVES_NEGLIGIBLE", () => {
-    sthm(@measure.preserves_lebesgue_measurable_imp_preserves_negligible())
+    sthm(@measure.thm("PRESERVES_LEBESGUE_MEASURABLE_IMP_PRESERVES_NEGLIGIBLE"))
   })
   log.attempt("PRESERVES_NEGLIGIBLE_IMAGE", () => {
-    sthm(@measure.preserves_negligible_image())
+    sthm(@measure.thm("PRESERVES_NEGLIGIBLE_IMAGE"))
   })
   log.attempt("PRESERVES_NEGLIGIBLE_IMAGE_UNIV", () => {
-    sthm(@measure.preserves_negligible_image_univ())
+    sthm(@measure.thm("PRESERVES_NEGLIGIBLE_IMAGE_UNIV"))
   })
   log.attempt("LEBESGUE_MEASURABLE_CONTINUOUS_IMAGE", () => {
-    sthm(@measure.lebesgue_measurable_continuous_image())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_CONTINUOUS_IMAGE"))
   })
   log.attempt("PRESERVES_LEBESGUE_MEASURABLE_IFF_PRESERVES_NEGLIGIBLE", () => {
-    sthm(@measure.preserves_lebesgue_measurable_iff_preserves_negligible())
+    sthm(@measure.thm("PRESERVES_LEBESGUE_MEASURABLE_IFF_PRESERVES_NEGLIGIBLE"))
   })
   log.attempt("PRESERVES_LEBESGUE_MEASURABLE_IFF_PRESERVES_NEGLIGIBLE_ALT", () => {
-    sthm(@measure.preserves_lebesgue_measurable_iff_preserves_negligible_alt())
+    sthm(@measure.thm("PRESERVES_LEBESGUE_MEASURABLE_IFF_PRESERVES_NEGLIGIBLE_ALT"))
   })
   log.attempt("LEBESGUE_MEASURABLE_DIFFERENTIABLE_IMAGE", () => {
-    sthm(@measure.lebesgue_measurable_differentiable_image())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_DIFFERENTIABLE_IMAGE"))
   })
   log.attempt("LEBESGUE_MEASURABLE_LINEAR_IMAGE_GEN", () => {
-    sthm(@measure.lebesgue_measurable_linear_image_gen())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_LINEAR_IMAGE_GEN"))
   })
   log.attempt("MEASURABLE_LINEAR_IMAGE_GEN", () => {
-    sthm(@measure.measurable_linear_image_gen())
+    sthm(@measure.thm("MEASURABLE_LINEAR_IMAGE_GEN"))
   })
   log.attempt("LEBESGUE_MEASURABLE_LINEAR_IMAGE_EQ_GEN", () => {
-    sthm(@measure.lebesgue_measurable_linear_image_eq_gen())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_LINEAR_IMAGE_EQ_GEN"))
   })
   log.attempt("DOUBLE_LEBESGUE_MEASURABLE", () => {
-    sthm(@measure.double_lebesgue_measurable())
+    sthm(@measure.thm("DOUBLE_LEBESGUE_MEASURABLE"))
   })
   log.attempt("DOUBLE_LEBESGUE_MEASURABLE_ON", () => {
-    sthm(@measure.double_lebesgue_measurable_on())
+    sthm(@measure.thm("DOUBLE_LEBESGUE_MEASURABLE_ON"))
   })
   log.attempt("CONTINUOUS_IMP_MEASURABLE_ON_LEBESGUE_MEASURABLE_SUBSET", () => {
-    sthm(@measure.continuous_imp_measurable_on_lebesgue_measurable_subset())
+    sthm(@measure.thm("CONTINUOUS_IMP_MEASURABLE_ON_LEBESGUE_MEASURABLE_SUBSET"))
   })
   log.attempt("CONTINUOUS_IMP_MEASURABLE_ON_CLOSED_SUBSET", () => {
-    sthm(@measure.continuous_imp_measurable_on_closed_subset())
+    sthm(@measure.thm("CONTINUOUS_IMP_MEASURABLE_ON_CLOSED_SUBSET"))
   })
   log.attempt("CONTINUOUS_AE_IMP_MEASURABLE_ON_LEBESGUE_MEASURABLE_SUBSET", () => {
-    sthm(@measure.continuous_ae_imp_measurable_on_lebesgue_measurable_subset())
+    sthm(@measure.thm("CONTINUOUS_AE_IMP_MEASURABLE_ON_LEBESGUE_MEASURABLE_SUBSET"))
   })
   log.attempt("MEASURABLE_CONTINUOUS_COMPOSE", () => {
-    sthm(@measure.measurable_continuous_compose())
+    sthm(@measure.thm("MEASURABLE_CONTINUOUS_COMPOSE"))
   })
   log.attempt("MEASURABLE_ON_COMPOSE_REV", () => {
-    sthm(@measure.measurable_on_compose_rev())
+    sthm(@measure.thm("MEASURABLE_ON_COMPOSE_REV"))
   })
   log.attempt("MEASURABLE_ON_CONTINUOUS_COMPOSE_REV", () => {
-    sthm(@measure.measurable_on_continuous_compose_rev())
+    sthm(@measure.thm("MEASURABLE_ON_CONTINUOUS_COMPOSE_REV"))
   })
   log.attempt("MEASURABLE_ON_COMPOSE_GEN", () => {
-    sthm(@measure.measurable_on_compose_gen())
+    sthm(@measure.thm("MEASURABLE_ON_COMPOSE_GEN"))
   })
   log.attempt("MEASURABLE_ON_COMPOSE_ALT", () => {
-    sthm(@measure.measurable_on_compose_alt())
+    sthm(@measure.thm("MEASURABLE_ON_COMPOSE_ALT"))
   })
   log.attempt("MEASURABLE_ON_CONTINUOUS_COMPOSE", () => {
-    sthm(@measure.measurable_on_continuous_compose())
+    sthm(@measure.thm("MEASURABLE_ON_CONTINUOUS_COMPOSE"))
   })
   log.attempt("MEASURABLE_ON_DIFFERENTIABLE_IMAGE", () => {
-    sthm(@measure.measurable_on_differentiable_image())
+    sthm(@measure.thm("MEASURABLE_ON_DIFFERENTIABLE_IMAGE"))
   })
   log.attempt("BOREL_MEASURABLE_IMP_MEASURABLE_ON", () => {
-    sthm(@measure.borel_measurable_imp_measurable_on())
+    sthm(@measure.thm("BOREL_MEASURABLE_IMP_MEASURABLE_ON"))
   })
   log.attempt("BAIRE_IMP_MEASURABLE_ON", () => {
-    sthm(@measure.baire_imp_measurable_on())
+    sthm(@measure.thm("BAIRE_IMP_MEASURABLE_ON"))
   })
   log.attempt("BAIRE_IMP_MEASURABLE_ON_UNIV", () => {
-    sthm(@measure.baire_imp_measurable_on_univ())
+    sthm(@measure.thm("BAIRE_IMP_MEASURABLE_ON_UNIV"))
   })
   log.attempt("MEASURABLE_EQ_ALMOST_BAIRE1", () => {
-    sthm(@measure.measurable_eq_almost_baire1())
+    sthm(@measure.thm("MEASURABLE_EQ_ALMOST_BAIRE1"))
   })
   log.attempt("MEASURABLE_EQ_ALMOST_BAIRE2", () => {
-    sthm(@measure.measurable_eq_almost_baire2())
+    sthm(@measure.thm("MEASURABLE_EQ_ALMOST_BAIRE2"))
   })
   log.attempt("LEBESGUE_DENSITY_THEOREM_INTEGRAL_NORM_CBALL", () => {
-    sthm(@measure.lebesgue_density_theorem_integral_norm_cball())
+    sthm(@measure.thm("LEBESGUE_DENSITY_THEOREM_INTEGRAL_NORM_CBALL"))
   })
   log.attempt("LEBESGUE_DENSITY_THEOREM_INTEGRAL_NORM_BALL", () => {
-    sthm(@measure.lebesgue_density_theorem_integral_norm_ball())
+    sthm(@measure.thm("LEBESGUE_DENSITY_THEOREM_INTEGRAL_NORM_BALL"))
   })
   log.attempt("LEBESGUE_DENSITY_THEOREM_INTEGRAL_CBALL", () => {
-    sthm(@measure.lebesgue_density_theorem_integral_cball())
+    sthm(@measure.thm("LEBESGUE_DENSITY_THEOREM_INTEGRAL_CBALL"))
   })
   log.attempt("LEBESGUE_DENSITY_THEOREM_INTEGRAL_BALL", () => {
-    sthm(@measure.lebesgue_density_theorem_integral_ball())
+    sthm(@measure.thm("LEBESGUE_DENSITY_THEOREM_INTEGRAL_BALL"))
   })
   log.attempt("LEBESGUE_DENSITY_THEOREM_LIFT_CBALL", () => {
-    sthm(@measure.lebesgue_density_theorem_lift_cball())
+    sthm(@measure.thm("LEBESGUE_DENSITY_THEOREM_LIFT_CBALL"))
   })
   log.attempt("LEBESGUE_DENSITY_THEOREM_LIFT_BALL", () => {
-    sthm(@measure.lebesgue_density_theorem_lift_ball())
+    sthm(@measure.thm("LEBESGUE_DENSITY_THEOREM_LIFT_BALL"))
   })
   log.attempt("DIFFERENTIAL_ZERO_MAXMIN_DENSITY", () => {
-    sthm(@measure.differential_zero_maxmin_density())
+    sthm(@measure.thm("DIFFERENTIAL_ZERO_MAXMIN_DENSITY"))
   })
   log.attempt("DIFFERENTIAL_ZERO_LEVELSET_DENSITY", () => {
-    sthm(@measure.differential_zero_levelset_density())
+    sthm(@measure.thm("DIFFERENTIAL_ZERO_LEVELSET_DENSITY"))
   })
   log.attempt("NEGLIGIBLE_POINTS_OF_AMBIGUOUS_DERIVATIVE", () => {
-    sthm(@measure.negligible_points_of_ambiguous_derivative())
+    sthm(@measure.thm("NEGLIGIBLE_POINTS_OF_AMBIGUOUS_DERIVATIVE"))
   })
   log.attempt("PAIRWISE_DISJOINT_LEBESGUE_MEASURABLE_IMP_COUNTABLE", () => {
-    sthm(@measure.pairwise_disjoint_lebesgue_measurable_imp_countable())
+    sthm(@measure.thm("PAIRWISE_DISJOINT_LEBESGUE_MEASURABLE_IMP_COUNTABLE"))
   })
   log.attempt("WIENER_COVERING_LEMMA_BALLS", () => {
-    sthm(@measure.wiener_covering_lemma_balls())
+    sthm(@measure.thm("WIENER_COVERING_LEMMA_BALLS"))
   })
   log.attempt("WIENER_COVERING_LEMMA_CBALLS", () => {
-    sthm(@measure.wiener_covering_lemma_cballs())
+    sthm(@measure.thm("WIENER_COVERING_LEMMA_CBALLS"))
   })
   log.attempt("VITALI_COVERING_LEMMA_CBALLS_BALLS", () => {
-    sthm(@measure.vitali_covering_lemma_cballs_balls())
+    sthm(@measure.thm("VITALI_COVERING_LEMMA_CBALLS_BALLS"))
   })
   log.attempt("VITALI_COVERING_LEMMA_CBALLS", () => {
-    sthm(@measure.vitali_covering_lemma_cballs())
+    sthm(@measure.thm("VITALI_COVERING_LEMMA_CBALLS"))
   })
   log.attempt("VITALI_COVERING_LEMMA_BALLS", () => {
-    sthm(@measure.vitali_covering_lemma_balls())
+    sthm(@measure.thm("VITALI_COVERING_LEMMA_BALLS"))
   })
   log.attempt("VITALI_COVERING_THEOREM_CBALLS", () => {
-    sthm(@measure.vitali_covering_theorem_cballs())
+    sthm(@measure.thm("VITALI_COVERING_THEOREM_CBALLS"))
   })
   log.attempt("VITALI_COVERING_THEOREM_BALLS", () => {
-    sthm(@measure.vitali_covering_theorem_balls())
+    sthm(@measure.thm("VITALI_COVERING_THEOREM_BALLS"))
   })
   log.attempt("LOCALLY_NEGLIGIBLE_ALT", () => {
-    sthm(@measure.locally_negligible_alt())
+    sthm(@measure.thm("LOCALLY_NEGLIGIBLE_ALT"))
   })
-  log.attempt("LOCALLY_NEGLIGIBLE", () => sthm(@measure.locally_negligible()))
+  log.attempt("LOCALLY_NEGLIGIBLE", () => sthm(@measure.thm("LOCALLY_NEGLIGIBLE")))
   log.attempt("LOCALLY_LEBESGUE_MEASURABLE_ALT", () => {
-    sthm(@measure.locally_lebesgue_measurable_alt())
+    sthm(@measure.thm("LOCALLY_LEBESGUE_MEASURABLE_ALT"))
   })
   log.attempt("LOCALLY_LEBESGUE_MEASURABLE", () => {
-    sthm(@measure.locally_lebesgue_measurable())
+    sthm(@measure.thm("LOCALLY_LEBESGUE_MEASURABLE"))
   })
   log.attempt("NEGLIGIBLE_EQ_ZERO_DENSITY_ALT", () => {
-    sthm(@measure.negligible_eq_zero_density_alt())
+    sthm(@measure.thm("NEGLIGIBLE_EQ_ZERO_DENSITY_ALT"))
   })
   log.attempt("NEGLIGIBLE_EQ_ZERO_DENSITY", () => {
-    sthm(@measure.negligible_eq_zero_density())
+    sthm(@measure.thm("NEGLIGIBLE_EQ_ZERO_DENSITY"))
   })
   log.attempt("LEBESGUE_MEASURABLE_POINTS_OF_CONVERGENCE", () => {
-    sthm(@measure.lebesgue_measurable_points_of_convergence())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_POINTS_OF_CONVERGENCE"))
   })
   log.attempt("BOREL_POINTS_OF_DIFFERENTIABILITY", () => {
-    sthm(@measure.borel_points_of_differentiability())
+    sthm(@measure.thm("BOREL_POINTS_OF_DIFFERENTIABILITY"))
   })
   log.attempt("LEBESGUE_MEASURABLE_POINTS_OF_DIFFERENTIABILITY_WITHIN", () => {
-    sthm(@measure.lebesgue_measurable_points_of_differentiability_within())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_POINTS_OF_DIFFERENTIABILITY_WITHIN"))
   })
   log.attempt("LEBESGUE_MEASURABLE_POINTS_OF_DIFFERENTIABILITY_AT", () => {
-    sthm(@measure.lebesgue_measurable_points_of_differentiability_at())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_POINTS_OF_DIFFERENTIABILITY_AT"))
   })
   log.attempt("MEASURABLE_ON_PARTIAL_DERIVATIVES", () => {
-    sthm(@measure.measurable_on_partial_derivatives())
+    sthm(@measure.thm("MEASURABLE_ON_PARTIAL_DERIVATIVES"))
   })
   log.attempt("MEASURABLE_ON_VECTOR_DERIVATIVE_GEN", () => {
-    sthm(@measure.measurable_on_vector_derivative_gen())
+    sthm(@measure.thm("MEASURABLE_ON_VECTOR_DERIVATIVE_GEN"))
   })
   log.attempt("MEASURABLE_ON_VECTOR_DERIVATIVE", () => {
-    sthm(@measure.measurable_on_vector_derivative())
+    sthm(@measure.thm("MEASURABLE_ON_VECTOR_DERIVATIVE"))
   })
   log.attempt("MEASURABLE_ON_DET_JACOBIAN", () => {
-    sthm(@measure.measurable_on_det_jacobian())
+    sthm(@measure.thm("MEASURABLE_ON_DET_JACOBIAN"))
   })
-  log.attempt("LUZIN", () => sthm(@measure.luzin()))
-  log.attempt("LUZIN_EQ", () => sthm(@measure.luzin_eq()))
-  log.attempt("LUZIN_EQ_ALT", () => sthm(@measure.luzin_eq_alt()))
-  log.attempt("LUZIN_SIGMA", () => sthm(@measure.luzin_sigma()))
+  log.attempt("LUZIN", () => sthm(@measure.thm("LUZIN")))
+  log.attempt("LUZIN_EQ", () => sthm(@measure.thm("LUZIN_EQ")))
+  log.attempt("LUZIN_EQ_ALT", () => sthm(@measure.thm("LUZIN_EQ_ALT")))
+  log.attempt("LUZIN_SIGMA", () => sthm(@measure.thm("LUZIN_SIGMA")))
   log.attempt("LUZIN_SIGMA_EXPLICIT", () => {
-    sthm(@measure.luzin_sigma_explicit())
+    sthm(@measure.thm("LUZIN_SIGMA_EXPLICIT"))
   })
-  log.attempt("LUZIN_SIGMA_NESTED", () => sthm(@measure.luzin_sigma_nested()))
+  log.attempt("LUZIN_SIGMA_NESTED", () => sthm(@measure.thm("LUZIN_SIGMA_NESTED")))
   log.attempt("PRESERVES_LEBESGUE_MEASURABLE_IFF_PRESERVES_NEGLIGIBLE_GEN", () => {
-    sthm(@measure.preserves_lebesgue_measurable_iff_preserves_negligible_gen())
+    sthm(@measure.thm("PRESERVES_LEBESGUE_MEASURABLE_IFF_PRESERVES_NEGLIGIBLE_GEN"))
   })
   log.attempt("LEBESGUE_MEASURABLE_PREIMAGE_CARD_LE", () => {
-    sthm(@measure.lebesgue_measurable_preimage_card_le())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_PREIMAGE_CARD_LE"))
   })
   log.attempt("LEBESGUE_MEASURABLE_PREIMAGE_HAS_SIZE", () => {
-    sthm(@measure.lebesgue_measurable_preimage_has_size())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_PREIMAGE_HAS_SIZE"))
   })
   log.attempt("LEBESGUE_MEASURABLE_PREIMAGE_FINITE", () => {
-    sthm(@measure.lebesgue_measurable_preimage_finite())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_PREIMAGE_FINITE"))
   })
   log.attempt("LEBESGUE_MEASURABLE_PREIMAGE_INFINITE", () => {
-    sthm(@measure.lebesgue_measurable_preimage_infinite())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_PREIMAGE_INFINITE"))
   })
   log.attempt("MEASURABLE_ON_BANACH_INDICATRIX", () => {
-    sthm(@measure.measurable_on_banach_indicatrix())
+    sthm(@measure.thm("MEASURABLE_ON_BANACH_INDICATRIX"))
   })
   log.attempt("LEBESGUE_MEASURABLE_DOMAIN_OF_INJECTIVITY", () => {
-    sthm(@measure.lebesgue_measurable_domain_of_injectivity())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_DOMAIN_OF_INJECTIVITY"))
   })
   log.attempt("BOREL_DOMAIN_OF_INJECTIVITY", () => {
-    sthm(@measure.borel_domain_of_injectivity())
+    sthm(@measure.thm("BOREL_DOMAIN_OF_INJECTIVITY"))
   })
   log.attempt("GDELTA_DOMAIN_OF_INJECTIVITY_MEASURABLE", () => {
-    sthm(@measure.gdelta_domain_of_injectivity_measurable())
+    sthm(@measure.thm("GDELTA_DOMAIN_OF_INJECTIVITY_MEASURABLE"))
   })
   log.attempt("LUZIN_NPROPERTY_IMP_COUNTABLE_PREIMAGES", () => {
-    sthm(@measure.luzin_nproperty_imp_countable_preimages())
+    sthm(@measure.thm("LUZIN_NPROPERTY_IMP_COUNTABLE_PREIMAGES"))
   })
   log.attempt("BANACH_SPROPERTY_IMP_LUZIN_NPROPERTY_OUTER", () => {
-    sthm(@measure.banach_sproperty_imp_luzin_nproperty_outer())
+    sthm(@measure.thm("BANACH_SPROPERTY_IMP_LUZIN_NPROPERTY_OUTER"))
   })
   log.attempt("BANACH_SPROPERTY_IMP_LUZIN_NPROPERTY", () => {
-    sthm(@measure.banach_sproperty_imp_luzin_nproperty())
+    sthm(@measure.thm("BANACH_SPROPERTY_IMP_LUZIN_NPROPERTY"))
   })
   log.attempt("BANACH_SPROPERTY_OUTER", () => {
-    sthm(@measure.banach_sproperty_outer())
+    sthm(@measure.thm("BANACH_SPROPERTY_OUTER"))
   })
   log.attempt("BANACH_SPROPERTY_IMP_PRESERVES_MEASURABLE", () => {
-    sthm(@measure.banach_sproperty_imp_preserves_measurable())
+    sthm(@measure.thm("BANACH_SPROPERTY_IMP_PRESERVES_MEASURABLE"))
   })
   log.attempt("BANACH_SPROPERTY_IMP_FINITE_PREIMAGES", () => {
-    sthm(@measure.banach_sproperty_imp_finite_preimages())
+    sthm(@measure.thm("BANACH_SPROPERTY_IMP_FINITE_PREIMAGES"))
   })
   log.attempt("ABSOLUTELY_CONTINUOUS_MEASURE_IMAGE", () => {
-    sthm(@measure.absolutely_continuous_measure_image())
+    sthm(@measure.thm("ABSOLUTELY_CONTINUOUS_MEASURE_IMAGE"))
   })
   log.attempt("ABSOLUTELY_CONTINUOUS_MEASURE_DIFFERENTIABLE_IMAGE_GEN", () => {
-    sthm(@measure.absolutely_continuous_measure_differentiable_image_gen())
+    sthm(@measure.thm("ABSOLUTELY_CONTINUOUS_MEASURE_DIFFERENTIABLE_IMAGE_GEN"))
   })
   log.attempt("ABSOLUTELY_CONTINUOUS_MEASURE_DIFFERENTIABLE_IMAGE", () => {
-    sthm(@measure.absolutely_continuous_measure_differentiable_image())
+    sthm(@measure.thm("ABSOLUTELY_CONTINUOUS_MEASURE_DIFFERENTIABLE_IMAGE"))
   })
   log.attempt("LEBESGUE_MEASURABLE_LOCALLY_LIPSCHITZ_IMAGE", () => {
-    sthm(@measure.lebesgue_measurable_locally_lipschitz_image())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_LOCALLY_LIPSCHITZ_IMAGE"))
   })
   log.attempt("MEASURABLE_LOCALLY_LIPSCHITZ_IMAGE", () => {
-    sthm(@measure.measurable_locally_lipschitz_image())
+    sthm(@measure.thm("MEASURABLE_LOCALLY_LIPSCHITZ_IMAGE"))
   })
   log.attempt("MEASURE_LOCALLY_LIPSCHITZ_IMAGE", () => {
-    sthm(@measure.measure_locally_lipschitz_image())
+    sthm(@measure.thm("MEASURE_LOCALLY_LIPSCHITZ_IMAGE"))
   })
   log.attempt("LEBESGUE_MEASURABLE_LIPSCHITZ_IMAGE", () => {
-    sthm(@measure.lebesgue_measurable_lipschitz_image())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_LIPSCHITZ_IMAGE"))
   })
   log.attempt("MEASURABLE_LIPSCHITZ_IMAGE", () => {
-    sthm(@measure.measurable_lipschitz_image())
+    sthm(@measure.thm("MEASURABLE_LIPSCHITZ_IMAGE"))
   })
   log.attempt("MEASURE_LIPSCHITZ_IMAGE", () => {
-    sthm(@measure.measure_lipschitz_image())
+    sthm(@measure.thm("MEASURE_LIPSCHITZ_IMAGE"))
   })
   log.attempt("MEASURABLE_BOUNDED_DIFFERENTIABLE_IMAGE", () => {
-    sthm(@measure.measurable_bounded_differentiable_image())
+    sthm(@measure.thm("MEASURABLE_BOUNDED_DIFFERENTIABLE_IMAGE"))
   })
   log.attempt("MEASURE_BOUNDED_DIFFERENTIABLE_IMAGE", () => {
-    sthm(@measure.measure_bounded_differentiable_image())
+    sthm(@measure.thm("MEASURE_BOUNDED_DIFFERENTIABLE_IMAGE"))
   })
   log.attempt("MEASURABLE_DIFFERENTIABLE_IMAGE", () => {
-    sthm(@measure.measurable_differentiable_image())
+    sthm(@measure.thm("MEASURABLE_DIFFERENTIABLE_IMAGE"))
   })
   log.attempt("MEASURE_DIFFERENTIABLE_IMAGE", () => {
-    sthm(@measure.measure_differentiable_image())
+    sthm(@measure.thm("MEASURE_DIFFERENTIABLE_IMAGE"))
   })
   log.attempt("NEGLIGIBLE_DIFFERENTIABLE_PREIMAGE", () => {
-    sthm(@measure.negligible_differentiable_preimage())
+    sthm(@measure.thm("NEGLIGIBLE_DIFFERENTIABLE_PREIMAGE"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_ON_IMAGE", () => {
-    sthm(@measure.absolutely_integrable_on_image())
+    sthm(@measure.thm("ABSOLUTELY_INTEGRABLE_ON_IMAGE"))
   })
   log.attempt("INTEGRAL_ON_IMAGE_DROP_UBOUND_LE", () => {
-    sthm(@measure.integral_on_image_drop_ubound_le())
+    sthm(@measure.thm("INTEGRAL_ON_IMAGE_DROP_UBOUND_LE"))
   })
   log.attempt("HAS_ABSOLUTE_INTEGRAL_CHANGE_OF_VARIABLES_INVERTIBLE", () => {
-    sthm(@measure.has_absolute_integral_change_of_variables_invertible())
+    sthm(@measure.thm("HAS_ABSOLUTE_INTEGRAL_CHANGE_OF_VARIABLES_INVERTIBLE"))
   })
   log.attempt("HAS_ABSOLUTE_INTEGRAL_CHANGE_OF_VARIABLES", () => {
-    sthm(@measure.has_absolute_integral_change_of_variables())
+    sthm(@measure.thm("HAS_ABSOLUTE_INTEGRAL_CHANGE_OF_VARIABLES"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_CHANGE_OF_VARIABLES", () => {
-    sthm(@measure.absolutely_integrable_change_of_variables())
+    sthm(@measure.thm("ABSOLUTELY_INTEGRABLE_CHANGE_OF_VARIABLES"))
   })
   log.attempt("INTEGRAL_CHANGE_OF_VARIABLES", () => {
-    sthm(@measure.integral_change_of_variables())
+    sthm(@measure.thm("INTEGRAL_CHANGE_OF_VARIABLES"))
   })
   log.attempt("HAS_ABSOLUTE_INTEGRAL_CHANGE_OF_VARIABLES_1", () => {
-    sthm(@measure.has_absolute_integral_change_of_variables_1())
+    sthm(@measure.thm("HAS_ABSOLUTE_INTEGRAL_CHANGE_OF_VARIABLES_1"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_CHANGE_OF_VARIABLES_1", () => {
-    sthm(@measure.absolutely_integrable_change_of_variables_1())
+    sthm(@measure.thm("ABSOLUTELY_INTEGRABLE_CHANGE_OF_VARIABLES_1"))
   })
   log.attempt("HAS_MEASURE_DIFFERENTIABLE_IMAGE", () => {
-    sthm(@measure.has_measure_differentiable_image())
+    sthm(@measure.thm("HAS_MEASURE_DIFFERENTIABLE_IMAGE"))
   })
   log.attempt("MEASURABLE_DIFFERENTIABLE_IMAGE_EQ", () => {
-    sthm(@measure.measurable_differentiable_image_eq())
+    sthm(@measure.thm("MEASURABLE_DIFFERENTIABLE_IMAGE_EQ"))
   })
   log.attempt("MEASURABLE_DIFFERENTIABLE_IMAGE_ALT", () => {
-    sthm(@measure.measurable_differentiable_image_alt())
+    sthm(@measure.thm("MEASURABLE_DIFFERENTIABLE_IMAGE_ALT"))
   })
   log.attempt("MEASURE_DIFFERENTIABLE_IMAGE_EQ", () => {
-    sthm(@measure.measure_differentiable_image_eq())
+    sthm(@measure.thm("MEASURE_DIFFERENTIABLE_IMAGE_EQ"))
   })
   log.attempt("HAS_ABSOLUTE_INTEGRAL_CHANGE_OF_VARIABLES_LINEAR", () => {
-    sthm(@measure.has_absolute_integral_change_of_variables_linear())
+    sthm(@measure.thm("HAS_ABSOLUTE_INTEGRAL_CHANGE_OF_VARIABLES_LINEAR"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_CHANGE_OF_VARIABLES_LINEAR", () => {
-    sthm(@measure.absolutely_integrable_change_of_variables_linear())
+    sthm(@measure.thm("ABSOLUTELY_INTEGRABLE_CHANGE_OF_VARIABLES_LINEAR"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_ON_LINEAR_IMAGE", () => {
-    sthm(@measure.absolutely_integrable_on_linear_image())
+    sthm(@measure.thm("ABSOLUTELY_INTEGRABLE_ON_LINEAR_IMAGE"))
   })
   log.attempt("INTEGRAL_CHANGE_OF_VARIABLES_LINEAR", () => {
-    sthm(@measure.integral_change_of_variables_linear())
+    sthm(@measure.thm("INTEGRAL_CHANGE_OF_VARIABLES_LINEAR"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_APPROXIMATE_CONTINUOUS", () => {
-    sthm(@measure.absolutely_integrable_approximate_continuous())
+    sthm(@measure.thm("ABSOLUTELY_INTEGRABLE_APPROXIMATE_CONTINUOUS"))
   })
   log.attempt("CONTINUOUS_ON_ABSOLUTELY_INTEGRABLE_TRANSLATION_NORM", () => {
-    sthm(@measure.continuous_on_absolutely_integrable_translation_norm())
+    sthm(@measure.thm("CONTINUOUS_ON_ABSOLUTELY_INTEGRABLE_TRANSLATION_NORM"))
   })
   log.attempt("CONTINUOUS_ON_ABSOLUTELY_INTEGRABLE_TRANSLATION_NORM_GEN", () => {
-    sthm(@measure.continuous_on_absolutely_integrable_translation_norm_gen())
+    sthm(@measure.thm("CONTINUOUS_ON_ABSOLUTELY_INTEGRABLE_TRANSLATION_NORM_GEN"))
   })
   log.attempt("CONTINUOUS_ON_ABSOLUTELY_INTEGRABLE_TRANSLATION_GEN", () => {
-    sthm(@measure.continuous_on_absolutely_integrable_translation_gen())
+    sthm(@measure.thm("CONTINUOUS_ON_ABSOLUTELY_INTEGRABLE_TRANSLATION_GEN"))
   })
   log.attempt("CONTINUOUS_ON_ABSOLUTELY_INTEGRABLE_TRANSLATION", () => {
-    sthm(@measure.continuous_on_absolutely_integrable_translation())
+    sthm(@measure.thm("CONTINUOUS_ON_ABSOLUTELY_INTEGRABLE_TRANSLATION"))
   })
   log.attempt("CONTINUOUS_MEASURE_TRANSLATION_SYMDIFF", () => {
-    sthm(@measure.continuous_measure_translation_symdiff())
+    sthm(@measure.thm("CONTINUOUS_MEASURE_TRANSLATION_SYMDIFF"))
   })
   log.attempt("CONTINUOUS_MEASURE_TRANSLATION_DIFF", () => {
-    sthm(@measure.continuous_measure_translation_diff())
+    sthm(@measure.thm("CONTINUOUS_MEASURE_TRANSLATION_DIFF"))
   })
   log.attempt("CONTINUOUS_MEASURE_DIFFERENTIABLE_IMAGE_TRANSLATION", () => {
-    sthm(@measure.continuous_measure_differentiable_image_translation())
+    sthm(@measure.thm("CONTINUOUS_MEASURE_DIFFERENTIABLE_IMAGE_TRANSLATION"))
   })
   log.attempt("SUBINTERVAL_MEAN_VALUE_THEOREM", () => {
-    sthm(@measure.subinterval_mean_value_theorem())
+    sthm(@measure.thm("SUBINTERVAL_MEAN_VALUE_THEOREM"))
   })
   log.attempt("SUBINTERVAL_MEAN_VALUE_THEOREM_SEQ", () => {
-    sthm(@measure.subinterval_mean_value_theorem_seq())
+    sthm(@measure.thm("SUBINTERVAL_MEAN_VALUE_THEOREM_SEQ"))
   })
   log.attempt("SUBINTERVAL_MEAN_VALUE_THEOREM_ALT", () => {
-    sthm(@measure.subinterval_mean_value_theorem_alt())
+    sthm(@measure.thm("SUBINTERVAL_MEAN_VALUE_THEOREM_ALT"))
   })
   log.attempt("WEAK_LEBESGUE_POINTS_IMP_IVT", () => {
-    sthm(@measure.weak_lebesgue_points_imp_ivt())
+    sthm(@measure.thm("WEAK_LEBESGUE_POINTS_IMP_IVT"))
   })
   log.attempt("MEASURE_DIFFERENTIABLE_IMAGE_APPROX_GEN", () => {
-    sthm(@measure.measure_differentiable_image_approx_gen())
+    sthm(@measure.thm("MEASURE_DIFFERENTIABLE_IMAGE_APPROX_GEN"))
   })
   log.attempt("MEASURE_DIFFERENTIABLE_IMAGE_APPROX", () => {
-    sthm(@measure.measure_differentiable_image_approx())
+    sthm(@measure.thm("MEASURE_DIFFERENTIABLE_IMAGE_APPROX"))
   })
   log.attempt("CONNECTED_JACOBIAN_RANGE", () => {
-    sthm(@measure.connected_jacobian_range())
+    sthm(@measure.thm("CONNECTED_JACOBIAN_RANGE"))
   })
   log.attempt("CONNECTED_JACOBIAN_RANGE_ALT", () => {
-    sthm(@measure.connected_jacobian_range_alt())
+    sthm(@measure.thm("CONNECTED_JACOBIAN_RANGE_ALT"))
   })
   log.attempt("CONNECTED_JACOBIAN_RANGE_SUBSET", () => {
-    sthm(@measure.connected_jacobian_range_subset())
+    sthm(@measure.thm("CONNECTED_JACOBIAN_RANGE_SUBSET"))
   })
   log.attempt("CONNECTED_JACOBIAN_GRAPH", () => {
-    sthm(@measure.connected_jacobian_graph())
+    sthm(@measure.thm("CONNECTED_JACOBIAN_GRAPH"))
   })
   log.attempt("ABSOLUTE_INTEGRATION_BY_PARTS", () => {
-    sthm(@measure.absolute_integration_by_parts())
+    sthm(@measure.thm("ABSOLUTE_INTEGRATION_BY_PARTS"))
   })
   log.attempt("DOUBLE_LEBESGUE_MEASURABLE_INVERSE_FUNCTION_GEN", () => {
-    sthm(@measure.double_lebesgue_measurable_inverse_function_gen())
+    sthm(@measure.thm("DOUBLE_LEBESGUE_MEASURABLE_INVERSE_FUNCTION_GEN"))
   })
   log.attempt("DOUBLE_LEBESGUE_MEASURABLE_INVERSE_FUNCTION", () => {
-    sthm(@measure.double_lebesgue_measurable_inverse_function())
+    sthm(@measure.thm("DOUBLE_LEBESGUE_MEASURABLE_INVERSE_FUNCTION"))
   })
   log.attempt("LEBESGUE_MEASURABLE_MEASURABLE_IMAGE", () => {
-    sthm(@measure.lebesgue_measurable_measurable_image())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_MEASURABLE_IMAGE"))
   })
   log.attempt("MEASURABLE_ON_INVERSE_FUNCTION", () => {
-    sthm(@measure.measurable_on_inverse_function())
+    sthm(@measure.thm("MEASURABLE_ON_INVERSE_FUNCTION"))
   })
   log.attempt("DOUBLE_LEBESGUE_MEASURABLE_LEFT_INVERSE", () => {
-    sthm(@measure.double_lebesgue_measurable_left_inverse())
+    sthm(@measure.thm("DOUBLE_LEBESGUE_MEASURABLE_LEFT_INVERSE"))
   })
   log.attempt("MEASURABLE_ON_LEFT_INVERSE", () => {
-    sthm(@measure.measurable_on_left_inverse())
+    sthm(@measure.thm("MEASURABLE_ON_LEFT_INVERSE"))
   })
   log.attempt("DOUBLE_LEBESGUE_MEASURABLE_RIGHT_INVERSE", () => {
-    sthm(@measure.double_lebesgue_measurable_right_inverse())
+    sthm(@measure.thm("DOUBLE_LEBESGUE_MEASURABLE_RIGHT_INVERSE"))
   })
   log.attempt("MEASURABLE_ON_RIGHT_INVERSE", () => {
-    sthm(@measure.measurable_on_right_inverse())
+    sthm(@measure.thm("MEASURABLE_ON_RIGHT_INVERSE"))
   })
-  log.attempt("EGOROV", () => sthm(@measure.egorov()))
+  log.attempt("EGOROV", () => sthm(@measure.thm("EGOROV")))
   log.attempt("LEBESGUE_DIFFERENTIATION_THEOREM_COMPACT", () => {
-    sthm(@measure.lebesgue_differentiation_theorem_compact())
+    sthm(@measure.thm("LEBESGUE_DIFFERENTIATION_THEOREM_COMPACT"))
   })
   log.attempt("LEBESGUE_DIFFERENTIATION_THEOREM", () => {
-    sthm(@measure.lebesgue_differentiation_theorem())
+    sthm(@measure.thm("LEBESGUE_DIFFERENTIATION_THEOREM"))
   })
   log.attempt("LEBESGUE_DIFFERENTIATION_THEOREM_ALT", () => {
-    sthm(@measure.lebesgue_differentiation_theorem_alt())
+    sthm(@measure.thm("LEBESGUE_DIFFERENTIATION_THEOREM_ALT"))
   })
   log.attempt("LEBESGUE_DIFFERENTIATION_THEOREM_GEN", () => {
-    sthm(@measure.lebesgue_differentiation_theorem_gen())
+    sthm(@measure.thm("LEBESGUE_DIFFERENTIATION_THEOREM_GEN"))
   })
   log.attempt("LEBESGUE_DIFFERENTIATION_THEOREM_INCREASING", () => {
-    sthm(@measure.lebesgue_differentiation_theorem_increasing())
+    sthm(@measure.thm("LEBESGUE_DIFFERENTIATION_THEOREM_INCREASING"))
   })
   log.attempt("LEBESGUE_DIFFERENTIATION_THEOREM_DECREASING", () => {
-    sthm(@measure.lebesgue_differentiation_theorem_decreasing())
+    sthm(@measure.thm("LEBESGUE_DIFFERENTIATION_THEOREM_DECREASING"))
   })
   log.attempt("ABSOLUTELY_CONTINUOUS_INTEGRAL", () => {
-    sthm(@measure.absolutely_continuous_integral())
+    sthm(@measure.thm("ABSOLUTELY_CONTINUOUS_INTEGRAL"))
   })
   log.attempt("ABSOLUTELY_SETCONTINUOUS_INDEFINITE_INTEGRAL", () => {
-    sthm(@measure.absolutely_setcontinuous_indefinite_integral())
+    sthm(@measure.thm("ABSOLUTELY_SETCONTINUOUS_INDEFINITE_INTEGRAL"))
   })
   log.attempt("ABSOLUTELY_CONTINUOUS_INDEFINITE_INTEGRAL_RIGHT", () => {
-    sthm(@measure.absolutely_continuous_indefinite_integral_right())
+    sthm(@measure.thm("ABSOLUTELY_CONTINUOUS_INDEFINITE_INTEGRAL_RIGHT"))
   })
   log.attempt("ABSOLUTELY_CONTINUOUS_INDEFINITE_INTEGRAL_LEFT", () => {
-    sthm(@measure.absolutely_continuous_indefinite_integral_left())
+    sthm(@measure.thm("ABSOLUTELY_CONTINUOUS_INDEFINITE_INTEGRAL_LEFT"))
   })
   log.attempt("FUNDAMENTAL_THEOREM_OF_CALCULUS_ABSOLUTELY_CONTINUOUS", () => {
-    sthm(@measure.fundamental_theorem_of_calculus_absolutely_continuous())
+    sthm(@measure.thm("FUNDAMENTAL_THEOREM_OF_CALCULUS_ABSOLUTELY_CONTINUOUS"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_BOUNDED_VARIATION_EQ", () => {
-    sthm(@measure.absolutely_integrable_bounded_variation_eq())
+    sthm(@measure.thm("ABSOLUTELY_INTEGRABLE_BOUNDED_VARIATION_EQ"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_ABSOLUTELY_CONTINUOUS_DERIVATIVE", () => {
-    sthm(@measure.absolutely_integrable_absolutely_continuous_derivative())
+    sthm(@measure.thm("ABSOLUTELY_INTEGRABLE_ABSOLUTELY_CONTINUOUS_DERIVATIVE"))
   })
   log.attempt("ABSOLUTE_INTEGRAL_ABSOLUTELY_CONTINUOUS_DERIVATIVE_EQ", () => {
-    sthm(@measure.absolute_integral_absolutely_continuous_derivative_eq())
+    sthm(@measure.thm("ABSOLUTE_INTEGRAL_ABSOLUTELY_CONTINUOUS_DERIVATIVE_EQ"))
   })
   log.attempt("ABSOLUTE_INTEGRAL_ABSOLUTELY_CONTINUOUS_DERIVATIVE_EQ_ALT", () => {
-    sthm(@measure.absolute_integral_absolutely_continuous_derivative_eq_alt())
+    sthm(@measure.thm("ABSOLUTE_INTEGRAL_ABSOLUTELY_CONTINUOUS_DERIVATIVE_EQ_ALT"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_ABSOLUTELY_CONTINUOUS_DERIVATIVE_EQ", () => {
-    sthm(@measure.absolutely_integrable_absolutely_continuous_derivative_eq())
+    sthm(@measure.thm("ABSOLUTELY_INTEGRABLE_ABSOLUTELY_CONTINUOUS_DERIVATIVE_EQ"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_ABSOLUTELY_CONTINUOUS_DERIVATIVE_EQ_ALT", () => {
     sthm(
-      @measure.absolutely_integrable_absolutely_continuous_derivative_eq_alt(),
+      @measure.thm("ABSOLUTELY_INTEGRABLE_ABSOLUTELY_CONTINUOUS_DERIVATIVE_EQ_ALT"),
     )
   })
   log.attempt("ABSOLUTE_INTEGRATION_BY_PARTS_SUM", () => {
-    sthm(@measure.absolute_integration_by_parts_sum())
+    sthm(@measure.thm("ABSOLUTE_INTEGRATION_BY_PARTS_SUM"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_INCREASING_DERIVATIVE", () => {
-    sthm(@measure.absolutely_integrable_increasing_derivative())
+    sthm(@measure.thm("ABSOLUTELY_INTEGRABLE_INCREASING_DERIVATIVE"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_INCREASING_DERIVATIVE_ALT", () => {
-    sthm(@measure.absolutely_integrable_increasing_derivative_alt())
+    sthm(@measure.thm("ABSOLUTELY_INTEGRABLE_INCREASING_DERIVATIVE_ALT"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_BOUNDED_VARIATION_DERIVATIVE", () => {
-    sthm(@measure.absolutely_integrable_bounded_variation_derivative())
+    sthm(@measure.thm("ABSOLUTELY_INTEGRABLE_BOUNDED_VARIATION_DERIVATIVE"))
   })
   log.attempt("ABSOLUTELY_CONTINUOUS_INDEFINITE_INTEGRAL_EQ", () => {
-    sthm(@measure.absolutely_continuous_indefinite_integral_eq())
+    sthm(@measure.thm("ABSOLUTELY_CONTINUOUS_INDEFINITE_INTEGRAL_EQ"))
   })
   log.attempt("ABSOLUTE_INTEGRAL_NORM_DERIVATIVE_LE_VARIATION", () => {
-    sthm(@measure.absolute_integral_norm_derivative_le_variation())
+    sthm(@measure.thm("ABSOLUTE_INTEGRAL_NORM_DERIVATIVE_LE_VARIATION"))
   })
   log.attempt("ABSOLUTE_INTEGRAL_NORM_DERIVATIVE_LE_VARIATION_ALT", () => {
-    sthm(@measure.absolute_integral_norm_derivative_le_variation_alt())
+    sthm(@measure.thm("ABSOLUTE_INTEGRAL_NORM_DERIVATIVE_LE_VARIATION_ALT"))
   })
   log.attempt("VECTOR_VARIATION_INTEGRAL_NORM_DERIVATIVE_GEN", () => {
-    sthm(@measure.vector_variation_integral_norm_derivative_gen())
+    sthm(@measure.thm("VECTOR_VARIATION_INTEGRAL_NORM_DERIVATIVE_GEN"))
   })
   log.attempt("ABSOLUTELY_CONTINUOUS_VECTOR_VARIATION", () => {
-    sthm(@measure.absolutely_continuous_vector_variation())
+    sthm(@measure.thm("ABSOLUTELY_CONTINUOUS_VECTOR_VARIATION"))
   })
   log.attempt("INCREASING_FTC_AE_IMP_ABSOLUTELY_CONTINUOUS", () => {
-    sthm(@measure.increasing_ftc_ae_imp_absolutely_continuous())
+    sthm(@measure.thm("INCREASING_FTC_AE_IMP_ABSOLUTELY_CONTINUOUS"))
   })
   log.attempt("VECTOR_VARIATION_INTEGRAL_NORM_DERIVATIVE_REV", () => {
-    sthm(@measure.vector_variation_integral_norm_derivative_rev())
+    sthm(@measure.thm("VECTOR_VARIATION_INTEGRAL_NORM_DERIVATIVE_REV"))
   })
   log.attempt("NEGLIGIBLE_ABSOLUTELY_CONTINUOUS_IMAGE", () => {
-    sthm(@measure.negligible_absolutely_continuous_image())
+    sthm(@measure.thm("NEGLIGIBLE_ABSOLUTELY_CONTINUOUS_IMAGE"))
   })
   log.attempt("LEBESGUE_MEASURABLE_ABSOLUTELY_CONTINUOUS_IMAGE", () => {
-    sthm(@measure.lebesgue_measurable_absolutely_continuous_image())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_ABSOLUTELY_CONTINUOUS_IMAGE"))
   })
   log.attempt("ABSOLUTELY_CONTINUOUS_IMP_BANACH_SPROPERTY", () => {
-    sthm(@measure.absolutely_continuous_imp_banach_sproperty())
+    sthm(@measure.thm("ABSOLUTELY_CONTINUOUS_IMP_BANACH_SPROPERTY"))
   })
   log.attempt("MEASURABLE_ABSOLUTELY_CONTINUOUS_IMAGE", () => {
-    sthm(@measure.measurable_absolutely_continuous_image())
+    sthm(@measure.thm("MEASURABLE_ABSOLUTELY_CONTINUOUS_IMAGE"))
   })
-  log.attempt("BANACH_ZARECKI", () => sthm(@measure.banach_zarecki()))
-  log.attempt("BANACH_ZARECKI_GEN", () => sthm(@measure.banach_zarecki_gen()))
+  log.attempt("BANACH_ZARECKI", () => sthm(@measure.thm("BANACH_ZARECKI")))
+  log.attempt("BANACH_ZARECKI_GEN", () => sthm(@measure.thm("BANACH_ZARECKI_GEN")))
   log.attempt("ABSOLUTELY_CONTINUOUS_DIFFERENTIABLE_BV_GEN", () => {
-    sthm(@measure.absolutely_continuous_differentiable_bv_gen())
+    sthm(@measure.thm("ABSOLUTELY_CONTINUOUS_DIFFERENTIABLE_BV_GEN"))
   })
   log.attempt("ABSOLUTELY_CONTINUOUS_DIFFERENTIABLE_BV", () => {
-    sthm(@measure.absolutely_continuous_differentiable_bv())
+    sthm(@measure.thm("ABSOLUTELY_CONTINUOUS_DIFFERENTIABLE_BV"))
   })
   log.attempt("ABSOLUTELY_CONTINUOUS_ON_COMPOSE", () => {
-    sthm(@measure.absolutely_continuous_on_compose())
+    sthm(@measure.thm("ABSOLUTELY_CONTINUOUS_ON_COMPOSE"))
   })
-  log.attempt("CONVERSE_SARD", () => sthm(@measure.converse_sard()))
-  log.attempt("CONVERSE_SARD_1", () => sthm(@measure.converse_sard_1()))
+  log.attempt("CONVERSE_SARD", () => sthm(@measure.thm("CONVERSE_SARD")))
+  log.attempt("CONVERSE_SARD_1", () => sthm(@measure.thm("CONVERSE_SARD_1")))
   log.attempt("DIFF_CHAIN_WITHIN_EQUAL_AE", () => {
-    sthm(@measure.diff_chain_within_equal_ae())
+    sthm(@measure.thm("DIFF_CHAIN_WITHIN_EQUAL_AE"))
   })
   log.attempt("DIFF_CHAIN_AT_EQUAL_AE", () => {
-    sthm(@measure.diff_chain_at_equal_ae())
+    sthm(@measure.thm("DIFF_CHAIN_AT_EQUAL_AE"))
   })
   log.attempt("DIFF_CHAIN_WITHIN_AE", () => {
-    sthm(@measure.diff_chain_within_ae())
+    sthm(@measure.thm("DIFF_CHAIN_WITHIN_AE"))
   })
   log.attempt("ABSOLUTE_INTEGRAL_SUBSTITUTION", () => {
-    sthm(@measure.absolute_integral_substitution())
+    sthm(@measure.thm("ABSOLUTE_INTEGRAL_SUBSTITUTION"))
   })
   log.attempt("NEGLIGIBLE_IMAGE_INDEFINITE_INTEGRAL", () => {
-    sthm(@measure.negligible_image_indefinite_integral())
+    sthm(@measure.thm("NEGLIGIBLE_IMAGE_INDEFINITE_INTEGRAL"))
   })
   log.attempt("POSITIVE_AE_DERIVATIVE_IMP_NONDECREASING", () => {
-    sthm(@measure.positive_ae_derivative_imp_nondecreasing())
+    sthm(@measure.thm("POSITIVE_AE_DERIVATIVE_IMP_NONDECREASING"))
   })
   log.attempt("POSITIVE_AE_DERIVATIVE_IMP_INCREASING_LT_GEN", () => {
-    sthm(@measure.positive_ae_derivative_imp_increasing_lt_gen())
+    sthm(@measure.thm("POSITIVE_AE_DERIVATIVE_IMP_INCREASING_LT_GEN"))
   })
   log.attempt("POSITIVE_AE_DERIVATIVE_IMP_INCREASING_LT", () => {
-    sthm(@measure.positive_ae_derivative_imp_increasing_lt())
+    sthm(@measure.thm("POSITIVE_AE_DERIVATIVE_IMP_INCREASING_LT"))
   })
   log.attempt("POSITIVE_AE_DERIVATIVE_IMP_INCREASING_LE_GEN", () => {
-    sthm(@measure.positive_ae_derivative_imp_increasing_le_gen())
+    sthm(@measure.thm("POSITIVE_AE_DERIVATIVE_IMP_INCREASING_LE_GEN"))
   })
   log.attempt("POSITIVE_AE_DERIVATIVE_IMP_INCREASING_LE", () => {
-    sthm(@measure.positive_ae_derivative_imp_increasing_le())
+    sthm(@measure.thm("POSITIVE_AE_DERIVATIVE_IMP_INCREASING_LE"))
   })
   log.attempt("ZERO_AE_DERIVATIVE_IMP_CONSTANT_GEN", () => {
-    sthm(@measure.zero_ae_derivative_imp_constant_gen())
+    sthm(@measure.thm("ZERO_AE_DERIVATIVE_IMP_CONSTANT_GEN"))
   })
   log.attempt("ZERO_AE_DERIVATIVE_IMP_CONSTANT", () => {
-    sthm(@measure.zero_ae_derivative_imp_constant())
+    sthm(@measure.thm("ZERO_AE_DERIVATIVE_IMP_CONSTANT"))
   })
   log.attempt("CONVERGENCE_IN_MEASURE", () => {
-    sthm(@measure.convergence_in_measure())
+    sthm(@measure.thm("CONVERGENCE_IN_MEASURE"))
   })
   log.attempt("CONVERGENCE_IN_MEASURE_UNIQUE", () => {
-    sthm(@measure.convergence_in_measure_unique())
+    sthm(@measure.thm("CONVERGENCE_IN_MEASURE_UNIQUE"))
   })
   log.attempt("ABSOLUTELY_CONTINUOUS_IMP_PATH", () => {
-    sthm(@measure.absolutely_continuous_imp_path())
+    sthm(@measure.thm("ABSOLUTELY_CONTINUOUS_IMP_PATH"))
   })
   log.attempt("ABSOLUTELY_CONTINUOUS_IMP_RECTIFIABLE_PATH", () => {
-    sthm(@measure.absolutely_continuous_imp_rectifiable_path())
+    sthm(@measure.thm("ABSOLUTELY_CONTINUOUS_IMP_RECTIFIABLE_PATH"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_VECTOR_DERIVATIVE_ABSOLUTELY_CONTINUOUS", () => {
     sthm(
-      @measure.absolutely_integrable_vector_derivative_absolutely_continuous(),
+      @measure.thm("ABSOLUTELY_INTEGRABLE_VECTOR_DERIVATIVE_ABSOLUTELY_CONTINUOUS"),
     )
   })
   log.attempt("ABSOLUTELY_CONTINUOUS_REVERSEPATH", () => {
-    sthm(@measure.absolutely_continuous_reversepath())
+    sthm(@measure.thm("ABSOLUTELY_CONTINUOUS_REVERSEPATH"))
   })
   log.attempt("ABSOLUTELY_CONTINUOUS_JOINPATHS", () => {
-    sthm(@measure.absolutely_continuous_joinpaths())
+    sthm(@measure.thm("ABSOLUTELY_CONTINUOUS_JOINPATHS"))
   })
-  log.attempt("FUBINI_MEASURE", () => sthm(@measure.fubini_measure()))
-  log.attempt("FUBINI_MEASURE_ALT", () => sthm(@measure.fubini_measure_alt()))
+  log.attempt("FUBINI_MEASURE", () => sthm(@measure.thm("FUBINI_MEASURE")))
+  log.attempt("FUBINI_MEASURE_ALT", () => sthm(@measure.thm("FUBINI_MEASURE_ALT")))
   log.attempt("FUBINI_LEBESGUE_MEASURABLE", () => {
-    sthm(@measure.fubini_lebesgue_measurable())
+    sthm(@measure.thm("FUBINI_LEBESGUE_MEASURABLE"))
   })
   log.attempt("FUBINI_LEBESGUE_MEASURABLE_ALT", () => {
-    sthm(@measure.fubini_lebesgue_measurable_alt())
+    sthm(@measure.thm("FUBINI_LEBESGUE_MEASURABLE_ALT"))
   })
-  log.attempt("FUBINI_NEGLIGIBLE", () => sthm(@measure.fubini_negligible()))
+  log.attempt("FUBINI_NEGLIGIBLE", () => sthm(@measure.thm("FUBINI_NEGLIGIBLE")))
   log.attempt("FUBINI_NEGLIGIBLE_ALT", () => {
-    sthm(@measure.fubini_negligible_alt())
+    sthm(@measure.thm("FUBINI_NEGLIGIBLE_ALT"))
   })
-  log.attempt("NEGLIGIBLE_PCROSS", () => sthm(@measure.negligible_pcross()))
+  log.attempt("NEGLIGIBLE_PCROSS", () => sthm(@measure.thm("NEGLIGIBLE_PCROSS")))
   log.attempt("FUBINI_TONELLI_MEASURE", () => {
-    sthm(@measure.fubini_tonelli_measure())
+    sthm(@measure.thm("FUBINI_TONELLI_MEASURE"))
   })
   log.attempt("FUBINI_TONELLI_MEASURE_ALT", () => {
-    sthm(@measure.fubini_tonelli_measure_alt())
+    sthm(@measure.thm("FUBINI_TONELLI_MEASURE_ALT"))
   })
   log.attempt("FUBINI_TONELLI_NEGLIGIBLE", () => {
-    sthm(@measure.fubini_tonelli_negligible())
+    sthm(@measure.thm("FUBINI_TONELLI_NEGLIGIBLE"))
   })
   log.attempt("FUBINI_TONELLI_NEGLIGIBLE_ALT", () => {
-    sthm(@measure.fubini_tonelli_negligible_alt())
+    sthm(@measure.thm("FUBINI_TONELLI_NEGLIGIBLE_ALT"))
   })
   log.attempt("LEBESGUE_MEASURABLE_PCROSS", () => {
-    sthm(@measure.lebesgue_measurable_pcross())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_PCROSS"))
   })
-  log.attempt("MEASURABLE_PCROSS", () => sthm(@measure.measurable_pcross()))
-  log.attempt("HAS_MEASURE_PCROSS", () => sthm(@measure.has_measure_pcross()))
-  log.attempt("MEASURE_PCROSS", () => sthm(@measure.measure_pcross()))
+  log.attempt("MEASURABLE_PCROSS", () => sthm(@measure.thm("MEASURABLE_PCROSS")))
+  log.attempt("HAS_MEASURE_PCROSS", () => sthm(@measure.thm("HAS_MEASURE_PCROSS")))
+  log.attempt("MEASURE_PCROSS", () => sthm(@measure.thm("MEASURE_PCROSS")))
   log.attempt("LEBESGUE_MEASURABLE_FUNCTION_ORDINATE_SET_LE", () => {
-    sthm(@measure.lebesgue_measurable_function_ordinate_set_le())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_FUNCTION_ORDINATE_SET_LE"))
   })
   log.attempt("LEBESGUE_MEASURABLE_FUNCTION_ORDINATE_SET_LT", () => {
-    sthm(@measure.lebesgue_measurable_function_ordinate_set_lt())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_FUNCTION_ORDINATE_SET_LT"))
   })
   log.attempt("LEBESGUE_MEASURABLE_FUNCTION_ORDINATE_SET_LE_EQ", () => {
-    sthm(@measure.lebesgue_measurable_function_ordinate_set_le_eq())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_FUNCTION_ORDINATE_SET_LE_EQ"))
   })
   log.attempt("LEBESGUE_MEASURABLE_FUNCTION_ORTHANT_SET_LE_EQ", () => {
-    sthm(@measure.lebesgue_measurable_function_orthant_set_le_eq())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_FUNCTION_ORTHANT_SET_LE_EQ"))
   })
   log.attempt("LEBESGUE_MEASURABLE_FUNCTION_ORDINATE_SET_LT_EQ", () => {
-    sthm(@measure.lebesgue_measurable_function_ordinate_set_lt_eq())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_FUNCTION_ORDINATE_SET_LT_EQ"))
   })
   log.attempt("LEBESGUE_MEASURABLE_FUNCTION_ORTHANT_SET_LT_EQ", () => {
-    sthm(@measure.lebesgue_measurable_function_orthant_set_lt_eq())
+    sthm(@measure.thm("LEBESGUE_MEASURABLE_FUNCTION_ORTHANT_SET_LT_EQ"))
   })
   log.attempt("NEGLIGIBLE_MEASURABLE_FUNCTION_GRAPH", () => {
-    sthm(@measure.negligible_measurable_function_graph())
+    sthm(@measure.thm("NEGLIGIBLE_MEASURABLE_FUNCTION_GRAPH"))
   })
   log.attempt("MEASURABLE_IFF_LEBESGUE_MEASURABLE_UNDER_CURVE", () => {
-    sthm(@measure.measurable_iff_lebesgue_measurable_under_curve())
+    sthm(@measure.thm("MEASURABLE_IFF_LEBESGUE_MEASURABLE_UNDER_CURVE"))
   })
   log.attempt("INTEGRABLE_IFF_MEASURABLE_UNDER_CURVE", () => {
-    sthm(@measure.integrable_iff_measurable_under_curve())
+    sthm(@measure.thm("INTEGRABLE_IFF_MEASURABLE_UNDER_CURVE"))
   })
   log.attempt("HAS_INTEGRAL_MEASURE_UNDER_CURVE", () => {
-    sthm(@measure.has_integral_measure_under_curve())
+    sthm(@measure.thm("HAS_INTEGRAL_MEASURE_UNDER_CURVE"))
   })
   log.attempt("MEASURABLE_ON_COMPOSE_FSTCART", () => {
-    sthm(@measure.measurable_on_compose_fstcart())
+    sthm(@measure.thm("MEASURABLE_ON_COMPOSE_FSTCART"))
   })
   log.attempt("MEASURABLE_ON_COMPOSE_SNDCART", () => {
-    sthm(@measure.measurable_on_compose_sndcart())
+    sthm(@measure.thm("MEASURABLE_ON_COMPOSE_SNDCART"))
   })
   log.attempt("MEASURABLE_ON_COMPOSE_SUB", () => {
-    sthm(@measure.measurable_on_compose_sub())
+    sthm(@measure.thm("MEASURABLE_ON_COMPOSE_SUB"))
   })
   log.attempt("FUBINI_ABSOLUTELY_INTEGRABLE", () => {
-    sthm(@measure.fubini_absolutely_integrable())
+    sthm(@measure.thm("FUBINI_ABSOLUTELY_INTEGRABLE"))
   })
   log.attempt("FUBINI_ABSOLUTELY_INTEGRABLE_ALT", () => {
-    sthm(@measure.fubini_absolutely_integrable_alt())
+    sthm(@measure.thm("FUBINI_ABSOLUTELY_INTEGRABLE_ALT"))
   })
-  log.attempt("FUBINI_INTEGRAL", () => sthm(@measure.fubini_integral()))
-  log.attempt("FUBINI_INTEGRAL_ALT", () => sthm(@measure.fubini_integral_alt()))
+  log.attempt("FUBINI_INTEGRAL", () => sthm(@measure.thm("FUBINI_INTEGRAL")))
+  log.attempt("FUBINI_INTEGRAL_ALT", () => sthm(@measure.thm("FUBINI_INTEGRAL_ALT")))
   log.attempt("FUBINI_HAS_ABSOLUTE_INTEGRAL", () => {
-    sthm(@measure.fubini_has_absolute_integral())
+    sthm(@measure.thm("FUBINI_HAS_ABSOLUTE_INTEGRAL"))
   })
   log.attempt("FUBINI_HAS_ABSOLUTE_INTEGRAL_ALT", () => {
-    sthm(@measure.fubini_has_absolute_integral_alt())
+    sthm(@measure.thm("FUBINI_HAS_ABSOLUTE_INTEGRAL_ALT"))
   })
   log.attempt("FUBINI_INTEGRAL_SWAP", () => {
-    sthm(@measure.fubini_integral_swap())
+    sthm(@measure.thm("FUBINI_INTEGRAL_SWAP"))
   })
   log.attempt("FUBINI_HAS_INTEGRAL_SWAP", () => {
-    sthm(@measure.fubini_has_integral_swap())
+    sthm(@measure.thm("FUBINI_HAS_INTEGRAL_SWAP"))
   })
   log.attempt("FUBINI_HAS_INTEGRAL_SWAP_ALT", () => {
-    sthm(@measure.fubini_has_integral_swap_alt())
+    sthm(@measure.thm("FUBINI_HAS_INTEGRAL_SWAP_ALT"))
   })
   log.attempt("FUBINI_INTEGRAL_INTERVAL", () => {
-    sthm(@measure.fubini_integral_interval())
+    sthm(@measure.thm("FUBINI_INTEGRAL_INTERVAL"))
   })
   log.attempt("FUBINI_INTEGRAL_INTERVAL_ALT", () => {
-    sthm(@measure.fubini_integral_interval_alt())
+    sthm(@measure.thm("FUBINI_INTEGRAL_INTERVAL_ALT"))
   })
   log.attempt("INTEGRAL_PASTECART_CONTINUOUS", () => {
-    sthm(@measure.integral_pastecart_continuous())
+    sthm(@measure.thm("INTEGRAL_PASTECART_CONTINUOUS"))
   })
   log.attempt("INTEGRAL_SWAP_CONTINUOUS", () => {
-    sthm(@measure.integral_swap_continuous())
+    sthm(@measure.thm("INTEGRAL_SWAP_CONTINUOUS"))
   })
-  log.attempt("FUBINI_TONELLI", () => sthm(@measure.fubini_tonelli()))
-  log.attempt("FUBINI_TONELLI_ALT", () => sthm(@measure.fubini_tonelli_alt()))
+  log.attempt("FUBINI_TONELLI", () => sthm(@measure.thm("FUBINI_TONELLI")))
+  log.attempt("FUBINI_TONELLI_ALT", () => sthm(@measure.thm("FUBINI_TONELLI_ALT")))
   log.attempt("HAS_DOUBLE_INTEGRAL_PCROSS", () => {
-    sthm(@measure.has_double_integral_pcross())
+    sthm(@measure.thm("HAS_DOUBLE_INTEGRAL_PCROSS"))
   })
   log.attempt("FUBINI_NEGLIGIBLE_REPLACEMENTS", () => {
-    sthm(@measure.fubini_negligible_replacements())
+    sthm(@measure.thm("FUBINI_NEGLIGIBLE_REPLACEMENTS"))
   })
   log.attempt("FUBINI_NEGLIGIBLE_REPLACEMENTS_ALT", () => {
-    sthm(@measure.fubini_negligible_replacements_alt())
+    sthm(@measure.thm("FUBINI_NEGLIGIBLE_REPLACEMENTS_ALT"))
   })
   log.attempt("FUBINI_NEGLIGIBLE_OFFSET", () => {
-    sthm(@measure.fubini_negligible_offset())
+    sthm(@measure.thm("FUBINI_NEGLIGIBLE_OFFSET"))
   })
   log.attempt("HAS_INTEGRAL_CONVOLUTION_SYM", () => {
-    sthm(@measure.has_integral_convolution_sym())
+    sthm(@measure.thm("HAS_INTEGRAL_CONVOLUTION_SYM"))
   })
   log.attempt("INTEGRABLE_CONVOLUTION_SYM", () => {
-    sthm(@measure.integrable_convolution_sym())
+    sthm(@measure.thm("INTEGRABLE_CONVOLUTION_SYM"))
   })
   log.attempt("INTEGRAL_CONVOLUTION_SYM", () => {
-    sthm(@measure.integral_convolution_sym())
+    sthm(@measure.thm("INTEGRAL_CONVOLUTION_SYM"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_CONVOLUTION_SYM", () => {
-    sthm(@measure.absolutely_integrable_convolution_sym())
+    sthm(@measure.thm("ABSOLUTELY_INTEGRABLE_CONVOLUTION_SYM"))
   })
   log.attempt("MEASURABLE_ON_CONVOLUTION", () => {
-    sthm(@measure.measurable_on_convolution())
+    sthm(@measure.thm("MEASURABLE_ON_CONVOLUTION"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_CONVOLUTION_AE", () => {
-    sthm(@measure.absolutely_integrable_convolution_ae())
+    sthm(@measure.thm("ABSOLUTELY_INTEGRABLE_CONVOLUTION_AE"))
   })
   log.attempt("HAS_DOUBLE_INTEGRAL_CONVOLUTION", () => {
-    sthm(@measure.has_double_integral_convolution())
+    sthm(@measure.thm("HAS_DOUBLE_INTEGRAL_CONVOLUTION"))
   })
   log.attempt("DOUBLE_INTEGRABLE_CONVOLUTION", () => {
-    sthm(@measure.double_integrable_convolution())
+    sthm(@measure.thm("DOUBLE_INTEGRABLE_CONVOLUTION"))
   })
   log.attempt("DOUBLE_INTEGRAL_CONVOLUTION", () => {
-    sthm(@measure.double_integral_convolution())
+    sthm(@measure.thm("DOUBLE_INTEGRAL_CONVOLUTION"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_CONVOLUTION_L2", () => {
-    sthm(@measure.absolutely_integrable_convolution_l2())
+    sthm(@measure.thm("ABSOLUTELY_INTEGRABLE_CONVOLUTION_L2"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_CONVOLUTION_L1_LINF", () => {
-    sthm(@measure.absolutely_integrable_convolution_l1_linf())
+    sthm(@measure.thm("ABSOLUTELY_INTEGRABLE_CONVOLUTION_L1_LINF"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_CONVOLUTION_LINF_L1", () => {
-    sthm(@measure.absolutely_integrable_convolution_linf_l1())
+    sthm(@measure.thm("ABSOLUTELY_INTEGRABLE_CONVOLUTION_LINF_L1"))
   })
   log.attempt("CONTINUOUS_ON_CONVOLUTION_L1_LINF", () => {
-    sthm(@measure.continuous_on_convolution_l1_linf())
+    sthm(@measure.thm("CONTINUOUS_ON_CONVOLUTION_L1_LINF"))
   })
   log.attempt("CONTINUOUS_ON_CONVOLUTION_LINF_L1", () => {
-    sthm(@measure.continuous_on_convolution_linf_l1())
+    sthm(@measure.thm("CONTINUOUS_ON_CONVOLUTION_LINF_L1"))
   })
-  log.attempt("STEINHAUS_SUMS", () => sthm(@measure.steinhaus_sums()))
-  log.attempt("STEINHAUS_DIFFS", () => sthm(@measure.steinhaus_diffs()))
+  log.attempt("STEINHAUS_SUMS", () => sthm(@measure.thm("STEINHAUS_SUMS")))
+  log.attempt("STEINHAUS_DIFFS", () => sthm(@measure.thm("STEINHAUS_DIFFS")))
   log.attempt("MIDPOINT_CONVEX_IMP_CONTINUOUS_OSTROWSKI", () => {
-    sthm(@measure.midpoint_convex_imp_continuous_ostrowski())
+    sthm(@measure.thm("MIDPOINT_CONVEX_IMP_CONTINUOUS_OSTROWSKI"))
   })
   log.attempt("MIDPOINT_CONVEX_IMP_CONVEX_OSTROWSKI", () => {
-    sthm(@measure.midpoint_convex_imp_convex_ostrowski())
+    sthm(@measure.thm("MIDPOINT_CONVEX_IMP_CONVEX_OSTROWSKI"))
   })
   log.attempt("MEASURABLE_MIDPOINT_CONVEX_IMP_CONTINUOUS", () => {
-    sthm(@measure.measurable_midpoint_convex_imp_continuous())
+    sthm(@measure.thm("MEASURABLE_MIDPOINT_CONVEX_IMP_CONTINUOUS"))
   })
   log.attempt("MEASURABLE_MIDPOINT_CONVEX_IMP_CONVEX_GEN", () => {
-    sthm(@measure.measurable_midpoint_convex_imp_convex_gen())
+    sthm(@measure.thm("MEASURABLE_MIDPOINT_CONVEX_IMP_CONVEX_GEN"))
   })
   log.attempt("MEASURABLE_MIDPOINT_CONVEX_IMP_CONVEX_OPEN", () => {
-    sthm(@measure.measurable_midpoint_convex_imp_convex_open())
+    sthm(@measure.thm("MEASURABLE_MIDPOINT_CONVEX_IMP_CONVEX_OPEN"))
   })
   log.attempt("MEASURABLE_MIDPOINT_CONVEX_IMP_CONVEX_1D", () => {
-    sthm(@measure.measurable_midpoint_convex_imp_convex_1d())
+    sthm(@measure.thm("MEASURABLE_MIDPOINT_CONVEX_IMP_CONVEX_1D"))
   })
   log.attempt("MEASURABLE_MIDPOINT_CONVEX_IMP_CONVEX_CBALL", () => {
-    sthm(@measure.measurable_midpoint_convex_imp_convex_cball())
+    sthm(@measure.thm("MEASURABLE_MIDPOINT_CONVEX_IMP_CONVEX_CBALL"))
   })
-  log.attempt("OSTROWSKI_THEOREM", () => sthm(@measure.ostrowski_theorem()))
+  log.attempt("OSTROWSKI_THEOREM", () => sthm(@measure.thm("OSTROWSKI_THEOREM")))
   log.attempt("MEASURABLE_ADDITIVE_IMP_LINEAR", () => {
-    sthm(@measure.measurable_additive_imp_linear())
+    sthm(@measure.thm("MEASURABLE_ADDITIVE_IMP_LINEAR"))
   })
   log.attempt("CONTINUOUS_ADDITIVE_IMP_LINEAR", () => {
-    sthm(@measure.continuous_additive_imp_linear())
+    sthm(@measure.thm("CONTINUOUS_ADDITIVE_IMP_LINEAR"))
   })
-  log.attempt("RADEMACHER_UNIV", () => sthm(@measure.rademacher_univ()))
-  log.attempt("RADEMACHER", () => sthm(@measure.rademacher()))
-  log.attempt("RADEMACHER_OPEN", () => sthm(@measure.rademacher_open()))
-  log.attempt("RADEMACHER_GEN", () => sthm(@measure.rademacher_gen()))
-  log.attempt("STEPANOV_GEN", () => sthm(@measure.stepanov_gen()))
-  log.attempt("STEPANOV", () => sthm(@measure.stepanov()))
-  log.attempt("STEPANOV_UNIV", () => sthm(@measure.stepanov_univ()))
+  log.attempt("RADEMACHER_UNIV", () => sthm(@measure.thm("RADEMACHER_UNIV")))
+  log.attempt("RADEMACHER", () => sthm(@measure.thm("RADEMACHER")))
+  log.attempt("RADEMACHER_OPEN", () => sthm(@measure.thm("RADEMACHER_OPEN")))
+  log.attempt("RADEMACHER_GEN", () => sthm(@measure.thm("RADEMACHER_GEN")))
+  log.attempt("STEPANOV_GEN", () => sthm(@measure.thm("STEPANOV_GEN")))
+  log.attempt("STEPANOV", () => sthm(@measure.thm("STEPANOV")))
+  log.attempt("STEPANOV_UNIV", () => sthm(@measure.thm("STEPANOV_UNIV")))
   // END generated theorem list
   let _ = @term_syntax.parse_term
   log.attempt("types", () => {

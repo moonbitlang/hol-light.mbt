@@ -4,17 +4,17 @@
 let thm_store : @theory.Store = @theory.store("Tutorial/Sets_and_functions")
 
 ///|
-/// SURJECTIVE_IFF_RIGHT_INVERSE
-fn step_1() -> Unit raise {
-  let t1 = @meson.meson_tac(@list.List([]))
-  let t2 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@class.fun_eq_thm(), @trivia.o_def(), @trivia.i_def()])), t1)
-  thm_store.set("SURJECTIVE_IFF_RIGHT_INVERSE", @tactics.prove(@term_syntax.parse_term("(∀ y : _, ∃ x : _, (g : (_) -> _)(x) == y) == (∃ f : (_) -> _, o(g, f) == I)"), t2))
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
 }
 
 ///|
-/// `SURJECTIVE_IFF_RIGHT_INVERSE`
-pub fn surjective_iff_right_inverse() -> @kernel.Thm {
-  thm_store.get("SURJECTIVE_IFF_RIGHT_INVERSE")
+/// SURJECTIVE_IFF_RIGHT_INVERSE
+fn step_1() -> Unit raise {
+  let t1 = @meson.meson_tac(@list.List([]))
+  let t2 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@class.thm("FUN_EQ_THM"), @trivia.thm("o_DEF"), @trivia.thm("I_DEF")])), t1)
+  thm_store.set("SURJECTIVE_IFF_RIGHT_INVERSE", @tactics.prove(@term_syntax.parse_term("(∀ y : _, ∃ x : _, (g : (_) -> _)(x) == y) == (∃ f : (_) -> _, o(g, f) == I)"), t2))
 }
 
 ///|
@@ -22,14 +22,8 @@ pub fn surjective_iff_right_inverse() -> @kernel.Thm {
 fn step_2() -> Unit raise {
   let lemma = @meson.meson(@list.List([]), @term_syntax.parse_term("(∀ x : A, ∀ x' : A, (f : (A) -> B)(x) == f(x') → x == x') == (∀ y : B, ∃ u : A, ∀ x : A, f(x) == y → u == x)"))
   let t3 = @meson.meson_tac(@list.List([]))
-  let t4 = @tactics.then_tac(@simp.rewrite_tac(@list.List([lemma, @class.fun_eq_thm(), @trivia.o_def(), @trivia.i_def()])), t3)
+  let t4 = @tactics.then_tac(@simp.rewrite_tac(@list.List([lemma, @class.thm("FUN_EQ_THM"), @trivia.thm("o_DEF"), @trivia.thm("I_DEF")])), t3)
   thm_store.set("INJECTIVE_IFF_LEFT_INVERSE", @tactics.prove(@term_syntax.parse_term("(∀ x : _, ∀ y : _, (f : (_) -> _)(x) == f(y) → x == y) == (∃ g : (_) -> _, o(g, f) == I)"), t4))
-}
-
-///|
-/// `INJECTIVE_IFF_LEFT_INVERSE`
-pub fn injective_iff_left_inverse() -> @kernel.Thm {
-  thm_store.get("INJECTIVE_IFF_LEFT_INVERSE")
 }
 
 ///|
@@ -39,41 +33,23 @@ fn step_3() -> Unit raise {
 }
 
 ///|
-/// `cantor`
-pub fn cantor() -> @kernel.Thm {
-  thm_store.get("cantor")
-}
-
-///|
 /// CANTOR_LEMMA_LEMMA
 fn step_4() -> Unit raise {
-  let t10 = @simp.asm_simp_tac(@list.List([@arith.exp_2(), @arith.le_mult2()]))
+  let t10 = @simp.asm_simp_tac(@list.List([@arith.thm("EXP_2"), @arith.thm("LE_MULT2")]))
   let t9 = @tactics.match_mp_tac(@int.arith_rule(@term_syntax.parse_term("(a : Num) <= (b : Num) && (c : Num) <= (d : Num) → a + c <= b + (d + (e : Num))")))
   let t8 = @tactics.exists_tac(@term_syntax.parse_term("EXP((x : Num) + ((y : Num) + 1), 2) + (x + (y + 1))"))
-  let t7 = @tactics.match_mp_tac(@arith.le_trans())
+  let t7 = @tactics.match_mp_tac(@arith.thm("LE_TRANS"))
   let t6 = @tactics.match_mp_tac(@int.arith_rule(@term_syntax.parse_term("(x : Num) + 2 <= (y : Num) → DIV(x, 2) < DIV(y, 2)")))
-  let t5 = @simp.rewrite_tac(@list.List([cantor(), @int.arith_rule(@term_syntax.parse_term("3 * (x : Num) + (y : Num) == x + y + 2 * x"))]))
+  let t5 = @simp.rewrite_tac(@list.List([thm_store.get("cantor"), @int.arith_rule(@term_syntax.parse_term("3 * (x : Num) + (y : Num) == x + y + 2 * x"))]))
   let t11 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("((x : Num) + (y : Num) < (z : Num)) == (x + (y + 1) <= z)"))])), @tactics.disch_tac), t5), t6), t7), t8), @tactics.conj_tac), @list.List([@int.arith_tac, @tactics.all_tac])), t9), t10)
   thm_store.set("CANTOR_LEMMA_LEMMA", @tactics.prove(@term_syntax.parse_term("(x : Num) + (y : Num) < (x' : Num) + (y' : Num) → cantor((x, y)) < cantor((x', y'))"), t11))
 }
 
 ///|
-/// `CANTOR_LEMMA_LEMMA`
-pub fn cantor_lemma_lemma() -> @kernel.Thm {
-  thm_store.get("CANTOR_LEMMA_LEMMA")
-}
-
-///|
 /// CANTOR_LEMMA
 fn step_5() -> Unit raise {
-  let t12 = @meson.meson_tac(@list.List([@arith.lt_cases(), @arith.lt_refl(), cantor_lemma_lemma()]))
+  let t12 = @meson.meson_tac(@list.List([@arith.thm("LT_CASES"), @arith.thm("LT_REFL"), thm_store.get("CANTOR_LEMMA_LEMMA")]))
   thm_store.set("CANTOR_LEMMA", @tactics.prove(@term_syntax.parse_term("cantor(((x : Num), (y : Num))) == cantor(((x' : Num), (y' : Num))) → x + y == x' + y'"), t12))
-}
-
-///|
-/// `CANTOR_LEMMA`
-pub fn cantor_lemma() -> @kernel.Thm {
-  thm_store.get("CANTOR_LEMMA")
 }
 
 ///|
@@ -86,21 +62,15 @@ fn step_6() -> Unit raise {
     }
   })
   let t19 = @simp.rewrite_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("DIV((a : Num) + ((b : Num) + 2 * (x : Num)), 2) == DIV(a + b, 2) + x"))]))
-  let t18 = @simp.asm_rewrite_tac(@list.List([cantor(), @int.arith_rule(@term_syntax.parse_term("3 * (x : Num) + (y : Num) == x + y + 2 * x"))]))
+  let t18 = @simp.asm_rewrite_tac(@list.List([thm_store.get("cantor"), @int.arith_rule(@term_syntax.parse_term("3 * (x : Num) + (y : Num) == x + y + 2 * x"))]))
   let t17 = @tactics.disch_then(fn(x14 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     let th = x14
-    let t16 = @tactics.assume_tac(@drule.match_mp(cantor_lemma())(th))
+    let t16 = @tactics.assume_tac(@drule.match_mp(thm_store.get("CANTOR_LEMMA"))(th))
     @tactics.then_tac(@tactics.mp_tac(th), t16)
   })
   let t13 = @tactics.repeat_tac(@tactics.gen_tac)
-  let t24 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@pair.forall_pair_thm(), @pair.pair_eq()])), t13), t17), t18), t19), t23), @int.arith_tac)
+  let t24 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@pair.thm("FORALL_PAIR_THM"), @pair.thm("PAIR_EQ")])), t13), t17), t18), t19), t23), @int.arith_tac)
   thm_store.set("CANTOR_INJ", @tactics.prove(@term_syntax.parse_term("∀ w : (Num, Num), ∀ z : (Num, Num), cantor(w) == cantor(z) → w == z"), t24))
-}
-
-///|
-/// `CANTOR_INJ`
-pub fn cantor_inj() -> @kernel.Thm {
-  thm_store.get("CANTOR_INJ")
 }
 
 ///|
@@ -116,14 +86,8 @@ fn step_7() -> Unit raise {
       }
     })(((x29 : @kernel.Thm) => @bool.spec(t28, x29))(x30))
   })
-  let t33 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([injective_iff_left_inverse(), @class.fun_eq_thm(), @trivia.i_def(), @trivia.o_def()])), @tactics.strip_tac), t31), t32)
+  let t33 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("INJECTIVE_IFF_LEFT_INVERSE"), @class.thm("FUN_EQ_THM"), @trivia.thm("I_DEF"), @trivia.thm("o_DEF")])), @tactics.strip_tac), t31), t32)
   thm_store.set("CANTOR_THM", @tactics.prove(@term_syntax.parse_term("!(∃ f : ((A) -> Bool) -> A, ∀ x : (A) -> Bool, ∀ y : (A) -> Bool, f(x) == f(y) → x == y)"), t33))
-}
-
-///|
-/// `CANTOR_THM`
-pub fn cantor_thm() -> @kernel.Thm {
-  thm_store.get("CANTOR_THM")
 }
 
 ///|

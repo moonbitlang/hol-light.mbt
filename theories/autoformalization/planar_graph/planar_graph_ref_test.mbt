@@ -31,1513 +31,1513 @@ test "Autoformalization/planar_graph matches Autoformalization/planar_graph.ml" 
   log.capture_stdout()
   // BEGIN generated theorem list
   log.attempt("finite_simple_graph", () => {
-    sthm(@planar_graph.finite_simple_graph())
+    sthm(@planar_graph.thm("finite_simple_graph"))
   })
   log.attempt("FINITE_SIMPLE_GRAPH_EDGE", () => {
-    sthm(@planar_graph.finite_simple_graph_edge())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_EDGE"))
   })
   log.attempt("FINITE_SIMPLE_GRAPH_UNION", () => {
-    sthm(@planar_graph.finite_simple_graph_union())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_UNION"))
   })
   log.attempt("induced_subgraph_edges", () => {
-    sthm(@planar_graph.induced_subgraph_edges())
+    sthm(@planar_graph.thm("induced_subgraph_edges"))
   })
   log.attempt("IN_INDUCED_SUBGRAPH_EDGES", () => {
-    sthm(@planar_graph.in_induced_subgraph_edges())
+    sthm(@planar_graph.thm("IN_INDUCED_SUBGRAPH_EDGES"))
   })
   log.attempt("FINITE_SIMPLE_GRAPH_INDUCED_SUBGRAPH", () => {
-    sthm(@planar_graph.finite_simple_graph_induced_subgraph())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_INDUCED_SUBGRAPH"))
   })
   log.attempt("FINITE_MAXIMAL_ELEMENT", () => {
-    sthm(@planar_graph.finite_maximal_element())
+    sthm(@planar_graph.thm("FINITE_MAXIMAL_ELEMENT"))
   })
   log.attempt("complete_graph_edges", () => {
-    sthm(@planar_graph.complete_graph_edges())
+    sthm(@planar_graph.thm("complete_graph_edges"))
   })
   log.attempt("IN_COMPLETE_GRAPH_EDGES", () => {
-    sthm(@planar_graph.in_complete_graph_edges())
+    sthm(@planar_graph.thm("IN_COMPLETE_GRAPH_EDGES"))
   })
   log.attempt("FINITE_COMPLETE_GRAPH_EDGES", () => {
-    sthm(@planar_graph.finite_complete_graph_edges())
+    sthm(@planar_graph.thm("FINITE_COMPLETE_GRAPH_EDGES"))
   })
   log.attempt("FINITE_SIMPLE_GRAPH_EQ", () => {
-    sthm(@planar_graph.finite_simple_graph_eq())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_EQ"))
   })
   log.attempt("FINITE_SIMPLE_GRAPH_INSERT_EDGE", () => {
-    sthm(@planar_graph.finite_simple_graph_insert_edge())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_INSERT_EDGE"))
   })
   log.attempt("FINITE_SIMPLE_GRAPH_INSERT_VERTEX_STAR", () => {
-    sthm(@planar_graph.finite_simple_graph_insert_vertex_star())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_INSERT_VERTEX_STAR"))
   })
-  log.attempt("dart_edge", () => sthm(@planar_graph.dart_edge()))
-  log.attempt("graph_darts", () => sthm(@planar_graph.graph_darts()))
-  log.attempt("graph_neighbors", () => sthm(@planar_graph.graph_neighbors()))
-  log.attempt("DART_EDGE_PAIR", () => sthm(@planar_graph.dart_edge_pair()))
-  log.attempt("IN_GRAPH_DARTS", () => sthm(@planar_graph.in_graph_darts()))
+  log.attempt("dart_edge", () => sthm(@planar_graph.thm("dart_edge")))
+  log.attempt("graph_darts", () => sthm(@planar_graph.thm("graph_darts")))
+  log.attempt("graph_neighbors", () => sthm(@planar_graph.thm("graph_neighbors")))
+  log.attempt("DART_EDGE_PAIR", () => sthm(@planar_graph.thm("DART_EDGE_PAIR")))
+  log.attempt("IN_GRAPH_DARTS", () => sthm(@planar_graph.thm("IN_GRAPH_DARTS")))
   log.attempt("FINITE_SIMPLE_GRAPH_DART", () => {
-    sthm(@planar_graph.finite_simple_graph_dart())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_DART"))
   })
   log.attempt("IN_GRAPH_NEIGHBORS", () => {
-    sthm(@planar_graph.in_graph_neighbors())
+    sthm(@planar_graph.thm("IN_GRAPH_NEIGHBORS"))
   })
   log.attempt("FINITE_SIMPLE_GRAPH_NEIGHBOR", () => {
-    sthm(@planar_graph.finite_simple_graph_neighbor())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_NEIGHBOR"))
   })
-  log.attempt("polygonal_arc", () => sthm(@planar_graph.polygonal_arc()))
+  log.attempt("polygonal_arc", () => sthm(@planar_graph.thm("polygonal_arc")))
   log.attempt("polygonal_connection", () => {
-    sthm(@planar_graph.polygonal_connection())
+    sthm(@planar_graph.thm("polygonal_connection"))
   })
   log.attempt("POLYGONAL_ARC_IMP_ARC", () => {
-    sthm(@planar_graph.polygonal_arc_imp_arc())
+    sthm(@planar_graph.thm("POLYGONAL_ARC_IMP_ARC"))
   })
   log.attempt("POLYGONAL_ARC_LINEPATH", () => {
-    sthm(@planar_graph.polygonal_arc_linepath())
+    sthm(@planar_graph.thm("POLYGONAL_ARC_LINEPATH"))
   })
   log.attempt("POLYGONAL_ARC_REVERSEPATH", () => {
-    sthm(@planar_graph.polygonal_arc_reversepath())
+    sthm(@planar_graph.thm("POLYGONAL_ARC_REVERSEPATH"))
   })
   log.attempt("POLYGONAL_ARC_SUBPATH", () => {
-    sthm(@planar_graph.polygonal_arc_subpath())
+    sthm(@planar_graph.thm("POLYGONAL_ARC_SUBPATH"))
   })
   log.attempt("POLYGONAL_ARC_SUBSET_UNION", () => {
-    sthm(@planar_graph.polygonal_arc_subset_union())
+    sthm(@planar_graph.thm("POLYGONAL_ARC_SUBSET_UNION"))
   })
   log.attempt("POLYGONAL_CONNECTION_REFL", () => {
-    sthm(@planar_graph.polygonal_connection_refl())
+    sthm(@planar_graph.thm("POLYGONAL_CONNECTION_REFL"))
   })
   log.attempt("POLYGONAL_CONNECTION_LINEPATH", () => {
-    sthm(@planar_graph.polygonal_connection_linepath())
+    sthm(@planar_graph.thm("POLYGONAL_CONNECTION_LINEPATH"))
   })
   log.attempt("POLYGONAL_CONNECTION_IMP_IN", () => {
-    sthm(@planar_graph.polygonal_connection_imp_in())
+    sthm(@planar_graph.thm("POLYGONAL_CONNECTION_IMP_IN"))
   })
   log.attempt("POLYGONAL_CONNECTION_MONO", () => {
-    sthm(@planar_graph.polygonal_connection_mono())
+    sthm(@planar_graph.thm("POLYGONAL_CONNECTION_MONO"))
   })
   log.attempt("POLYGONAL_CONNECTION_SYM", () => {
-    sthm(@planar_graph.polygonal_connection_sym())
+    sthm(@planar_graph.thm("POLYGONAL_CONNECTION_SYM"))
   })
   log.attempt("POLYGONAL_CONNECTION_TRANS", () => {
-    sthm(@planar_graph.polygonal_connection_trans())
+    sthm(@planar_graph.thm("POLYGONAL_CONNECTION_TRANS"))
   })
   log.attempt("POLYGONAL_CONNECTION_BALL", () => {
-    sthm(@planar_graph.polygonal_connection_ball())
+    sthm(@planar_graph.thm("POLYGONAL_CONNECTION_BALL"))
   })
   log.attempt("OPEN_POLYGONAL_CONNECTION", () => {
-    sthm(@planar_graph.open_polygonal_connection())
+    sthm(@planar_graph.thm("OPEN_POLYGONAL_CONNECTION"))
   })
   log.attempt("OPEN_POLYGONAL_CONNECTION_COMPLEMENT", () => {
-    sthm(@planar_graph.open_polygonal_connection_complement())
+    sthm(@planar_graph.thm("OPEN_POLYGONAL_CONNECTION_COMPLEMENT"))
   })
   log.attempt("OPEN_CONNECTED_POLYGONAL_CONNECTION", () => {
-    sthm(@planar_graph.open_connected_polygonal_connection())
+    sthm(@planar_graph.thm("OPEN_CONNECTED_POLYGONAL_CONNECTION"))
   })
   log.attempt("POLYGONAL_ARC_IN_OPEN_CONNECTED", () => {
-    sthm(@planar_graph.polygonal_arc_in_open_connected())
+    sthm(@planar_graph.thm("POLYGONAL_ARC_IN_OPEN_CONNECTED"))
   })
   log.attempt("plane_graph_embedding", () => {
-    sthm(@planar_graph.plane_graph_embedding())
+    sthm(@planar_graph.thm("plane_graph_embedding"))
   })
-  log.attempt("planar_graph", () => sthm(@planar_graph.planar_graph()))
+  log.attempt("planar_graph", () => sthm(@planar_graph.thm("planar_graph")))
   log.attempt("polygonal_plane_graph_embedding", () => {
-    sthm(@planar_graph.polygonal_plane_graph_embedding())
+    sthm(@planar_graph.thm("polygonal_plane_graph_embedding"))
   })
   log.attempt("polygonally_planar_graph", () => {
-    sthm(@planar_graph.polygonally_planar_graph())
+    sthm(@planar_graph.thm("polygonally_planar_graph"))
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_INSERT_EDGE", () => {
-    sthm(@planar_graph.plane_graph_embedding_insert_edge())
+    sthm(@planar_graph.thm("PLANE_GRAPH_EMBEDDING_INSERT_EDGE"))
   })
   log.attempt("PLANAR_GRAPH_INSERT_EDGE", () => {
-    sthm(@planar_graph.planar_graph_insert_edge())
+    sthm(@planar_graph.thm("PLANAR_GRAPH_INSERT_EDGE"))
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_EDGE_COMPACT", () => {
-    sthm(@planar_graph.plane_graph_embedding_edge_compact())
+    sthm(@planar_graph.thm("PLANE_GRAPH_EMBEDDING_EDGE_COMPACT"))
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_EDGE_CONNECTED", () => {
-    sthm(@planar_graph.plane_graph_embedding_edge_connected())
+    sthm(@planar_graph.thm("PLANE_GRAPH_EMBEDDING_EDGE_CONNECTED"))
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_EDGE_ENDPOINTS", () => {
-    sthm(@planar_graph.plane_graph_embedding_edge_endpoints())
+    sthm(@planar_graph.thm("PLANE_GRAPH_EMBEDDING_EDGE_ENDPOINTS"))
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_DART_PATH", () => {
-    sthm(@planar_graph.plane_graph_embedding_dart_path())
+    sthm(@planar_graph.thm("PLANE_GRAPH_EMBEDDING_DART_PATH"))
   })
   log.attempt("plane_graph_carrier", () => {
-    sthm(@planar_graph.plane_graph_carrier())
+    sthm(@planar_graph.thm("plane_graph_carrier"))
   })
   log.attempt("PLANE_GRAPH_CARRIER_COMPACT", () => {
-    sthm(@planar_graph.plane_graph_carrier_compact())
+    sthm(@planar_graph.thm("PLANE_GRAPH_CARRIER_COMPACT"))
   })
   log.attempt("PLANE_GRAPH_CARRIER_ENR", () => {
-    sthm(@planar_graph.plane_graph_carrier_enr())
+    sthm(@planar_graph.thm("PLANE_GRAPH_CARRIER_ENR"))
   })
   log.attempt("PLANE_GRAPH_CARRIER_CLOSED", () => {
-    sthm(@planar_graph.plane_graph_carrier_closed())
+    sthm(@planar_graph.thm("PLANE_GRAPH_CARRIER_CLOSED"))
   })
   log.attempt("PLANE_GRAPH_CARRIER_ANR", () => {
-    sthm(@planar_graph.plane_graph_carrier_anr())
+    sthm(@planar_graph.thm("PLANE_GRAPH_CARRIER_ANR"))
   })
   log.attempt("FINITE_COMPLEMENT_COMPONENTS_PLANE_GRAPH_CARRIER", () => {
-    sthm(@planar_graph.finite_complement_components_plane_graph_carrier())
+    sthm(@planar_graph.thm("FINITE_COMPLEMENT_COMPONENTS_PLANE_GRAPH_CARRIER"))
   })
   log.attempt("PLANE_GRAPH_CARRIER_VERTEX_SUBSET", () => {
-    sthm(@planar_graph.plane_graph_carrier_vertex_subset())
+    sthm(@planar_graph.thm("PLANE_GRAPH_CARRIER_VERTEX_SUBSET"))
   })
   log.attempt("PLANE_GRAPH_CARRIER_EDGE_SUBSET", () => {
-    sthm(@planar_graph.plane_graph_carrier_edge_subset())
+    sthm(@planar_graph.thm("PLANE_GRAPH_CARRIER_EDGE_SUBSET"))
   })
   log.attempt("IMAGE_INTER_INJ_ON", () => {
-    sthm(@planar_graph.image_inter_inj_on())
+    sthm(@planar_graph.thm("IMAGE_INTER_INJ_ON"))
   })
   log.attempt("INTER_SUBSET_CARRIER_EQ", () => {
-    sthm(@planar_graph.inter_subset_carrier_eq())
+    sthm(@planar_graph.thm("INTER_SUBSET_CARRIER_EQ"))
   })
   log.attempt("INTER_EDGE_OF_CARRIER_EQ", () => {
-    sthm(@planar_graph.inter_edge_of_carrier_eq())
+    sthm(@planar_graph.thm("INTER_EDGE_OF_CARRIER_EQ"))
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_EDGE_EMPTY_INTERIOR", () => {
-    sthm(@planar_graph.plane_graph_embedding_edge_empty_interior())
+    sthm(@planar_graph.thm("PLANE_GRAPH_EMBEDDING_EDGE_EMPTY_INTERIOR"))
   })
   log.attempt("INTERIOR_UNION_EQ_EMPTY_LEFT_CLOSED", () => {
-    sthm(@planar_graph.interior_union_eq_empty_left_closed())
+    sthm(@planar_graph.thm("INTERIOR_UNION_EQ_EMPTY_LEFT_CLOSED"))
   })
   log.attempt("PLANE_GRAPH_CARRIER_EMPTY_INTERIOR", () => {
-    sthm(@planar_graph.plane_graph_carrier_empty_interior())
+    sthm(@planar_graph.thm("PLANE_GRAPH_CARRIER_EMPTY_INTERIOR"))
   })
   log.attempt("FINITE_COMPLEMENT_COMPONENT_FRONTIER_COVER", () => {
-    sthm(@planar_graph.finite_complement_component_frontier_cover())
+    sthm(@planar_graph.thm("FINITE_COMPLEMENT_COMPONENT_FRONTIER_COVER"))
   })
   log.attempt("PLANE_GRAPH_CARRIER_COMPLEMENT_FRONTIER_COVER", () => {
-    sthm(@planar_graph.plane_graph_carrier_complement_frontier_cover())
+    sthm(@planar_graph.thm("PLANE_GRAPH_CARRIER_COMPLEMENT_FRONTIER_COVER"))
   })
   log.attempt("PLANE_GRAPH_CARRIER_POINT_INCIDENT_COMPONENT", () => {
-    sthm(@planar_graph.plane_graph_carrier_point_incident_component())
+    sthm(@planar_graph.thm("PLANE_GRAPH_CARRIER_POINT_INCIDENT_COMPONENT"))
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_VERTEX_INCIDENT_COMPONENT", () => {
-    sthm(@planar_graph.plane_graph_embedding_vertex_incident_component())
+    sthm(@planar_graph.thm("PLANE_GRAPH_EMBEDDING_VERTEX_INCIDENT_COMPONENT"))
   })
   log.attempt("PATH_IMAGE_SUBSET_INTERIOR_UNTIL_FINISH", () => {
-    sthm(@planar_graph.path_image_subset_interior_until_finish())
+    sthm(@planar_graph.thm("PATH_IMAGE_SUBSET_INTERIOR_UNTIL_FINISH"))
   })
   log.attempt("ARC_BETWEEN_COMPLEMENT_COMPONENT_FRONTIER_POINTS", () => {
-    sthm(@planar_graph.arc_between_complement_component_frontier_points())
+    sthm(@planar_graph.thm("ARC_BETWEEN_COMPLEMENT_COMPONENT_FRONTIER_POINTS"))
   })
   log.attempt("ARC_BETWEEN_PLANE_GRAPH_CARRIER_FRONTIER_POINTS", () => {
-    sthm(@planar_graph.arc_between_plane_graph_carrier_frontier_points())
+    sthm(@planar_graph.thm("ARC_BETWEEN_PLANE_GRAPH_CARRIER_FRONTIER_POINTS"))
   })
   log.attempt("PLANAR_GRAPH_INSERT_COFACIAL_EDGE", () => {
-    sthm(@planar_graph.planar_graph_insert_cofacial_edge())
+    sthm(@planar_graph.thm("PLANAR_GRAPH_INSERT_COFACIAL_EDGE"))
   })
   log.attempt("MAXIMAL_PLANAR_GRAPH_COFACIAL_ADJACENT", () => {
-    sthm(@planar_graph.maximal_planar_graph_cofacial_adjacent())
+    sthm(@planar_graph.thm("MAXIMAL_PLANAR_GRAPH_COFACIAL_ADJACENT"))
   })
   log.attempt("plane_graph_face_vertices", () => {
-    sthm(@planar_graph.plane_graph_face_vertices())
+    sthm(@planar_graph.thm("plane_graph_face_vertices"))
   })
   log.attempt("PLANE_GRAPH_FACE_VERTICES_SUBSET", () => {
-    sthm(@planar_graph.plane_graph_face_vertices_subset())
+    sthm(@planar_graph.thm("PLANE_GRAPH_FACE_VERTICES_SUBSET"))
   })
   log.attempt("FINITE_PLANE_GRAPH_FACE_VERTICES", () => {
-    sthm(@planar_graph.finite_plane_graph_face_vertices())
+    sthm(@planar_graph.thm("FINITE_PLANE_GRAPH_FACE_VERTICES"))
   })
   log.attempt("MAXIMAL_PLANAR_GRAPH_FACE_VERTICES_CLIQUE", () => {
-    sthm(@planar_graph.maximal_planar_graph_face_vertices_clique())
+    sthm(@planar_graph.thm("MAXIMAL_PLANAR_GRAPH_FACE_VERTICES_CLIQUE"))
   })
   log.attempt("CONNECTED_SUBSET_OPEN_UNION", () => {
-    sthm(@planar_graph.connected_subset_open_union())
+    sthm(@planar_graph.thm("CONNECTED_SUBSET_OPEN_UNION"))
   })
   log.attempt("FRONTIER_POINT_OF_SUBSET_IN_CLOSURE", () => {
-    sthm(@planar_graph.frontier_point_of_subset_in_closure())
+    sthm(@planar_graph.thm("FRONTIER_POINT_OF_SUBSET_IN_CLOSURE"))
   })
   log.attempt("CONNECTED_SUBSET_INSIDE_OR_OUTSIDE", () => {
-    sthm(@planar_graph.connected_subset_inside_or_outside())
+    sthm(@planar_graph.thm("CONNECTED_SUBSET_INSIDE_OR_OUTSIDE"))
   })
   log.attempt("CONNECTED_FRONTIER_INCIDENT_INSIDE", () => {
-    sthm(@planar_graph.connected_frontier_incident_inside())
+    sthm(@planar_graph.thm("CONNECTED_FRONTIER_INCIDENT_INSIDE"))
   })
   log.attempt("ARC_ENDS_IN_CLOSURE_MIDDLE", () => {
-    sthm(@planar_graph.arc_ends_in_closure_middle())
+    sthm(@planar_graph.thm("ARC_ENDS_IN_CLOSURE_MIDDLE"))
   })
   log.attempt("ARC_ENDS_IN_FRONTIER_MIDDLE", () => {
-    sthm(@planar_graph.arc_ends_in_frontier_middle())
+    sthm(@planar_graph.thm("ARC_ENDS_IN_FRONTIER_MIDDLE"))
   })
   log.attempt("CONNECTED_CROSSCUT_SPLIT", () => {
-    sthm(@planar_graph.connected_crosscut_split())
+    sthm(@planar_graph.thm("CONNECTED_CROSSCUT_SPLIT"))
   })
   log.attempt("CROSSCUT_OTHER_PATH_NOT_IN_CLOSURE", () => {
-    sthm(@planar_graph.crosscut_other_path_not_in_closure())
+    sthm(@planar_graph.thm("CROSSCUT_OTHER_PATH_NOT_IN_CLOSURE"))
   })
   log.attempt("CONNECTED_CROSSCUT_SPLIT_AWAY_FROM_FRONTIER", () => {
-    sthm(@planar_graph.connected_crosscut_split_away_from_frontier())
+    sthm(@planar_graph.thm("CONNECTED_CROSSCUT_SPLIT_AWAY_FROM_FRONTIER"))
   })
   log.attempt("CONNECTED_K4_BRANCHES_NOT_COFACIAL", () => {
-    sthm(@planar_graph.connected_k4_branches_not_cofacial())
+    sthm(@planar_graph.thm("CONNECTED_K4_BRANCHES_NOT_COFACIAL"))
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_EDGE_INTER", () => {
-    sthm(@planar_graph.plane_graph_embedding_edge_inter())
+    sthm(@planar_graph.thm("PLANE_GRAPH_EMBEDDING_EDGE_INTER"))
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_TWO_EDGE_ARC", () => {
-    sthm(@planar_graph.plane_graph_embedding_two_edge_arc())
+    sthm(@planar_graph.thm("PLANE_GRAPH_EMBEDDING_TWO_EDGE_ARC"))
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_EDGES_INTER_SING", () => {
-    sthm(@planar_graph.plane_graph_embedding_edges_inter_sing())
+    sthm(@planar_graph.thm("PLANE_GRAPH_EMBEDDING_EDGES_INTER_SING"))
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_EDGES_INTER_EMPTY", () => {
-    sthm(@planar_graph.plane_graph_embedding_edges_inter_empty())
+    sthm(@planar_graph.thm("PLANE_GRAPH_EMBEDDING_EDGES_INTER_EMPTY"))
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_K4_BRANCH_INTERSECTIONS", () => {
-    sthm(@planar_graph.plane_graph_embedding_k4_branch_intersections())
+    sthm(@planar_graph.thm("PLANE_GRAPH_EMBEDDING_K4_BRANCH_INTERSECTIONS"))
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_K4_HAS_INTERIOR_VERTEX", () => {
-    sthm(@planar_graph.plane_graph_embedding_k4_has_interior_vertex())
+    sthm(@planar_graph.thm("PLANE_GRAPH_EMBEDDING_K4_HAS_INTERIOR_VERTEX"))
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_K4_INTERIOR_VERTEX_NOT_COFACIAL", () => {
-    sthm(@planar_graph.plane_graph_embedding_k4_interior_vertex_not_cofacial())
+    sthm(@planar_graph.thm("PLANE_GRAPH_EMBEDDING_K4_INTERIOR_VERTEX_NOT_COFACIAL"))
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_K4_NOT_COFACIAL", () => {
-    sthm(@planar_graph.plane_graph_embedding_k4_not_cofacial())
+    sthm(@planar_graph.thm("PLANE_GRAPH_EMBEDDING_K4_NOT_COFACIAL"))
   })
   log.attempt("MAXIMAL_PLANAR_GRAPH_FACE_VERTICES_CARD_LE_3", () => {
-    sthm(@planar_graph.maximal_planar_graph_face_vertices_card_le_3())
+    sthm(@planar_graph.thm("MAXIMAL_PLANAR_GRAPH_FACE_VERTICES_CARD_LE_3"))
   })
   log.attempt("embedding_vertex_obstacles", () => {
-    sthm(@planar_graph.embedding_vertex_obstacles())
+    sthm(@planar_graph.thm("embedding_vertex_obstacles"))
   })
   log.attempt("COMPACT_EMBEDDING_VERTEX_OBSTACLES", () => {
-    sthm(@planar_graph.compact_embedding_vertex_obstacles())
+    sthm(@planar_graph.thm("COMPACT_EMBEDDING_VERTEX_OBSTACLES"))
   })
   log.attempt("EMBEDDING_VERTEX_NOT_IN_OBSTACLES", () => {
-    sthm(@planar_graph.embedding_vertex_not_in_obstacles())
+    sthm(@planar_graph.thm("EMBEDDING_VERTEX_NOT_IN_OBSTACLES"))
   })
   log.attempt("EMBEDDING_VERTEX_OBSTACLE_BALL", () => {
-    sthm(@planar_graph.embedding_vertex_obstacle_ball())
+    sthm(@planar_graph.thm("EMBEDDING_VERTEX_OBSTACLE_BALL"))
   })
   log.attempt("EMBEDDING_VERTEX_OBSTACLE_BALLS", () => {
-    sthm(@planar_graph.embedding_vertex_obstacle_balls())
+    sthm(@planar_graph.thm("EMBEDDING_VERTEX_OBSTACLE_BALLS"))
   })
   log.attempt("EMBEDDING_VERTEX_DISJOINT_BALLS", () => {
-    sthm(@planar_graph.embedding_vertex_disjoint_balls())
+    sthm(@planar_graph.thm("EMBEDDING_VERTEX_DISJOINT_BALLS"))
   })
   log.attempt("EMBEDDING_VERTEX_DISJOINT_CLOSED_BALLS", () => {
-    sthm(@planar_graph.embedding_vertex_disjoint_closed_balls())
+    sthm(@planar_graph.thm("EMBEDDING_VERTEX_DISJOINT_CLOSED_BALLS"))
   })
   log.attempt("ARC_SUBPATH_TO_FRONTIER", () => {
-    sthm(@planar_graph.arc_subpath_to_frontier())
+    sthm(@planar_graph.thm("ARC_SUBPATH_TO_FRONTIER"))
   })
   log.attempt("POLYGONAL_ARC_SUBPATH_TO_FRONTIER", () => {
-    sthm(@planar_graph.polygonal_arc_subpath_to_frontier())
+    sthm(@planar_graph.thm("POLYGONAL_ARC_SUBPATH_TO_FRONTIER"))
   })
   log.attempt("ARC_MIDDLE_OUTSIDE_DISJOINT_CBALLS", () => {
-    sthm(@planar_graph.arc_middle_outside_disjoint_cballs())
+    sthm(@planar_graph.thm("ARC_MIDDLE_OUTSIDE_DISJOINT_CBALLS"))
   })
   log.attempt("POLYGONAL_ARC_MIDDLE_OUTSIDE_DISJOINT_CBALLS", () => {
-    sthm(@planar_graph.polygonal_arc_middle_outside_disjoint_cballs())
+    sthm(@planar_graph.thm("POLYGONAL_ARC_MIDDLE_OUTSIDE_DISJOINT_CBALLS"))
   })
   log.attempt("ARC_JOIN_LINEPATH_FROM_SPHERE", () => {
-    sthm(@planar_graph.arc_join_linepath_from_sphere())
+    sthm(@planar_graph.thm("ARC_JOIN_LINEPATH_FROM_SPHERE"))
   })
   log.attempt("ARC_JOIN_LINEPATH_TO_SPHERE", () => {
-    sthm(@planar_graph.arc_join_linepath_to_sphere())
+    sthm(@planar_graph.thm("ARC_JOIN_LINEPATH_TO_SPHERE"))
   })
   log.attempt("ARC_RADIALIZE_BETWEEN_DISJOINT_CBALLS", () => {
-    sthm(@planar_graph.arc_radialize_between_disjoint_cballs())
+    sthm(@planar_graph.thm("ARC_RADIALIZE_BETWEEN_DISJOINT_CBALLS"))
   })
   log.attempt("POLYGONAL_ARC_RADIALIZE_BETWEEN_DISJOINT_CBALLS", () => {
-    sthm(@planar_graph.polygonal_arc_radialize_between_disjoint_cballs())
+    sthm(@planar_graph.thm("POLYGONAL_ARC_RADIALIZE_BETWEEN_DISJOINT_CBALLS"))
   })
   log.attempt("RADIAL_SEGMENTS_INTER", () => {
-    sthm(@planar_graph.radial_segments_inter())
+    sthm(@planar_graph.thm("RADIAL_SEGMENTS_INTER"))
   })
   log.attempt("RADIAL_SEGMENT_SUBSET_CBALL", () => {
-    sthm(@planar_graph.radial_segment_subset_cball())
+    sthm(@planar_graph.thm("RADIAL_SEGMENT_SUBSET_CBALL"))
   })
   log.attempt("RADIAL_SEGMENT_INTER_SPHERE", () => {
-    sthm(@planar_graph.radial_segment_inter_sphere())
+    sthm(@planar_graph.thm("RADIAL_SEGMENT_INTER_SPHERE"))
   })
   log.attempt("PATH_IMAGE_INTER_CBALL_FROM_SPHERE", () => {
-    sthm(@planar_graph.path_image_inter_cball_from_sphere())
+    sthm(@planar_graph.thm("PATH_IMAGE_INTER_CBALL_FROM_SPHERE"))
   })
   log.attempt("PATH_IMAGE_INTER_CBALL_TO_SPHERE", () => {
-    sthm(@planar_graph.path_image_inter_cball_to_sphere())
+    sthm(@planar_graph.thm("PATH_IMAGE_INTER_CBALL_TO_SPHERE"))
   })
   log.attempt("PATH_IMAGE_RADIALIZE", () => {
-    sthm(@planar_graph.path_image_radialize())
+    sthm(@planar_graph.thm("PATH_IMAGE_RADIALIZE"))
   })
   log.attempt("EMBEDDED_DART_MIDDLE_OUTSIDE_DISJOINT_CBALLS", () => {
-    sthm(@planar_graph.embedded_dart_middle_outside_disjoint_cballs())
+    sthm(@planar_graph.thm("EMBEDDED_DART_MIDDLE_OUTSIDE_DISJOINT_CBALLS"))
   })
   log.attempt("EMBEDDED_DART_RADIALIZED_ARC", () => {
-    sthm(@planar_graph.embedded_dart_radialized_arc())
+    sthm(@planar_graph.thm("EMBEDDED_DART_RADIALIZED_ARC"))
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_DISJOINT_RADIALIZED_DARTS", () => {
-    sthm(@planar_graph.plane_graph_embedding_disjoint_radialized_darts())
+    sthm(@planar_graph.thm("PLANE_GRAPH_EMBEDDING_DISJOINT_RADIALIZED_DARTS"))
   })
   log.attempt("PATH_IMAGE_AVOIDS_CENTRE_FROM_SPHERE", () => {
-    sthm(@planar_graph.path_image_avoids_centre_from_sphere())
+    sthm(@planar_graph.thm("PATH_IMAGE_AVOIDS_CENTRE_FROM_SPHERE"))
   })
   log.attempt("PATH_IMAGE_AVOIDS_CENTRE_TO_SPHERE", () => {
-    sthm(@planar_graph.path_image_avoids_centre_to_sphere())
+    sthm(@planar_graph.thm("PATH_IMAGE_AVOIDS_CENTRE_TO_SPHERE"))
   })
   log.attempt("EMBEDDED_DART_MIDDLE_AVOIDS_VERTICES", () => {
-    sthm(@planar_graph.embedded_dart_middle_avoids_vertices())
+    sthm(@planar_graph.thm("EMBEDDED_DART_MIDDLE_AVOIDS_VERTICES"))
   })
   log.attempt("EMBEDDED_MIDDLE_ARCS_DISJOINT", () => {
-    sthm(@planar_graph.embedded_middle_arcs_disjoint())
+    sthm(@planar_graph.thm("EMBEDDED_MIDDLE_ARCS_DISJOINT"))
   })
   log.attempt("edge_polygonal_obstacles", () => {
-    sthm(@planar_graph.edge_polygonal_obstacles())
+    sthm(@planar_graph.thm("edge_polygonal_obstacles"))
   })
   log.attempt("CLOSED_EDGE_POLYGONAL_OBSTACLES", () => {
-    sthm(@planar_graph.closed_edge_polygonal_obstacles())
+    sthm(@planar_graph.thm("CLOSED_EDGE_POLYGONAL_OBSTACLES"))
   })
   log.attempt("EMBEDDING_EDGE_SUBSET_VERTEX_OBSTACLES", () => {
-    sthm(@planar_graph.embedding_edge_subset_vertex_obstacles())
+    sthm(@planar_graph.thm("EMBEDDING_EDGE_SUBSET_VERTEX_OBSTACLES"))
   })
   log.attempt("RADIALIZED_MIDDLE_AVOIDS_EDGE_POLYGONAL_OBSTACLES", () => {
-    sthm(@planar_graph.radialized_middle_avoids_edge_polygonal_obstacles())
+    sthm(@planar_graph.thm("RADIALIZED_MIDDLE_AVOIDS_EDGE_POLYGONAL_OBSTACLES"))
   })
   log.attempt("FINITE_DISJOINT_COMPACT_OPEN_NEIGHBOURHOODS", () => {
-    sthm(@planar_graph.finite_disjoint_compact_open_neighbourhoods())
+    sthm(@planar_graph.thm("FINITE_DISJOINT_COMPACT_OPEN_NEIGHBOURHOODS"))
   })
   log.attempt("FINITE_DISJOINT_ARCS_POLYGONALIZE", () => {
-    sthm(@planar_graph.finite_disjoint_arcs_polygonalize())
+    sthm(@planar_graph.thm("FINITE_DISJOINT_ARCS_POLYGONALIZE"))
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_DISJOINT_RADIALIZED_EDGES", () => {
-    sthm(@planar_graph.plane_graph_embedding_disjoint_radialized_edges())
+    sthm(@planar_graph.thm("PLANE_GRAPH_EMBEDDING_DISJOINT_RADIALIZED_EDGES"))
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_DISJOINT_POLYGONAL_MIDDLES", () => {
-    sthm(@planar_graph.plane_graph_embedding_disjoint_polygonal_middles())
+    sthm(@planar_graph.thm("PLANE_GRAPH_EMBEDDING_DISJOINT_POLYGONAL_MIDDLES"))
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_DISJOINT_TRIMMED_POLYGONAL_MIDDLES", () => {
     sthm(
-      @planar_graph.plane_graph_embedding_disjoint_trimmed_polygonal_middles(),
+      @planar_graph.thm("PLANE_GRAPH_EMBEDDING_DISJOINT_TRIMMED_POLYGONAL_MIDDLES"),
     )
   })
   log.attempt("RADIAL_SEGMENT_DISJOINT_SET_OUTSIDE_CBALL", () => {
-    sthm(@planar_graph.radial_segment_disjoint_set_outside_cball())
+    sthm(@planar_graph.thm("RADIAL_SEGMENT_DISJOINT_SET_OUTSIDE_CBALL"))
   })
   log.attempt("RADIAL_SEGMENT_DISJOINT_SET_AT_OTHER_SPHERE_POINT", () => {
-    sthm(@planar_graph.radial_segment_disjoint_set_at_other_sphere_point())
+    sthm(@planar_graph.thm("RADIAL_SEGMENT_DISJOINT_SET_AT_OTHER_SPHERE_POINT"))
   })
   log.attempt("RADIAL_SEGMENTS_AT_GRAPH_VERTICES_INTER", () => {
-    sthm(@planar_graph.radial_segments_at_graph_vertices_inter())
+    sthm(@planar_graph.thm("RADIAL_SEGMENTS_AT_GRAPH_VERTICES_INTER"))
   })
-  log.attempt("radialized_edge", () => sthm(@planar_graph.radialized_edge()))
+  log.attempt("radialized_edge", () => sthm(@planar_graph.thm("radialized_edge")))
   log.attempt("PATH_IMAGE_RADIALIZED_EDGE", () => {
-    sthm(@planar_graph.path_image_radialized_edge())
+    sthm(@planar_graph.thm("PATH_IMAGE_RADIALIZED_EDGE"))
   })
   log.attempt("EDGE_POLYGONAL_OBSTACLES_CONTAINS_VERTICES", () => {
-    sthm(@planar_graph.edge_polygonal_obstacles_contains_vertices())
+    sthm(@planar_graph.thm("EDGE_POLYGONAL_OBSTACLES_CONTAINS_VERTICES"))
   })
   log.attempt("EDGE_POLYGONAL_OBSTACLES_CONTAINS_CBALL", () => {
-    sthm(@planar_graph.edge_polygonal_obstacles_contains_cball())
+    sthm(@planar_graph.thm("EDGE_POLYGONAL_OBSTACLES_CONTAINS_CBALL"))
   })
   log.attempt("RADIAL_SEGMENT_AT_GRAPH_VERTEX_INTER_VERTICES", () => {
-    sthm(@planar_graph.radial_segment_at_graph_vertex_inter_vertices())
+    sthm(@planar_graph.thm("RADIAL_SEGMENT_AT_GRAPH_VERTEX_INTER_VERTICES"))
   })
   log.attempt("RADIALIZED_EDGE_INTER_VERTICES", () => {
-    sthm(@planar_graph.radialized_edge_inter_vertices())
+    sthm(@planar_graph.thm("RADIALIZED_EDGE_INTER_VERTICES"))
   })
   log.attempt("RADIAL_SEGMENT_DISJOINT_EDGE_MIDDLE", () => {
-    sthm(@planar_graph.radial_segment_disjoint_edge_middle())
+    sthm(@planar_graph.thm("RADIAL_SEGMENT_DISJOINT_EDGE_MIDDLE"))
   })
   log.attempt("UNION3_INTER_UNION3", () => {
-    sthm(@planar_graph.union3_inter_union3())
+    sthm(@planar_graph.thm("UNION3_INTER_UNION3"))
   })
   log.attempt("DISJOINT_SETS_POINTS_DISTINCT", () => {
-    sthm(@planar_graph.disjoint_sets_points_distinct())
+    sthm(@planar_graph.thm("DISJOINT_SETS_POINTS_DISTINCT"))
   })
   log.attempt("RADIALIZED_EDGES_INTER", () => {
-    sthm(@planar_graph.radialized_edges_inter())
+    sthm(@planar_graph.thm("RADIALIZED_EDGES_INTER"))
   })
   log.attempt("RADIALIZED_EDGE_ENDPOINTS", () => {
-    sthm(@planar_graph.radialized_edge_endpoints())
+    sthm(@planar_graph.thm("RADIALIZED_EDGE_ENDPOINTS"))
   })
   log.attempt("POLYGONAL_ARC_RADIALIZED_EDGE", () => {
-    sthm(@planar_graph.polygonal_arc_radialized_edge())
+    sthm(@planar_graph.thm("POLYGONAL_ARC_RADIALIZED_EDGE"))
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_IMP_POLYGONAL_EMBEDDING", () => {
-    sthm(@planar_graph.plane_graph_embedding_imp_polygonal_embedding())
+    sthm(@planar_graph.thm("PLANE_GRAPH_EMBEDDING_IMP_POLYGONAL_EMBEDDING"))
   })
   log.attempt("PLANAR_GRAPH_IMP_POLYGONALLY_PLANAR", () => {
-    sthm(@planar_graph.planar_graph_imp_polygonally_planar())
+    sthm(@planar_graph.thm("PLANAR_GRAPH_IMP_POLYGONALLY_PLANAR"))
   })
   log.attempt("POLYGONALLY_PLANAR_IMP_PLANAR_GRAPH", () => {
-    sthm(@planar_graph.polygonally_planar_imp_planar_graph())
+    sthm(@planar_graph.thm("POLYGONALLY_PLANAR_IMP_PLANAR_GRAPH"))
   })
   log.attempt("PLANAR_GRAPH_EQ_POLYGONALLY_PLANAR_GRAPH", () => {
-    sthm(@planar_graph.planar_graph_eq_polygonally_planar_graph())
+    sthm(@planar_graph.thm("PLANAR_GRAPH_EQ_POLYGONALLY_PLANAR_GRAPH"))
   })
   log.attempt("PLANAR_GRAPH_EQ_POLYGONAL", () => {
-    sthm(@planar_graph.planar_graph_eq_polygonal())
+    sthm(@planar_graph.thm("PLANAR_GRAPH_EQ_POLYGONAL"))
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_INDUCED_SUBGRAPH", () => {
-    sthm(@planar_graph.plane_graph_embedding_induced_subgraph())
+    sthm(@planar_graph.thm("PLANE_GRAPH_EMBEDDING_INDUCED_SUBGRAPH"))
   })
   log.attempt("MAXIMAL_PLANAR_GRAPH_EXTENSION", () => {
-    sthm(@planar_graph.maximal_planar_graph_extension())
+    sthm(@planar_graph.thm("MAXIMAL_PLANAR_GRAPH_EXTENSION"))
   })
-  log.attempt("straight_edge", () => sthm(@planar_graph.straight_edge()))
+  log.attempt("straight_edge", () => sthm(@planar_graph.thm("straight_edge")))
   log.attempt("straight_line_embedding", () => {
-    sthm(@planar_graph.straight_line_embedding())
+    sthm(@planar_graph.thm("straight_line_embedding"))
   })
   log.attempt("straight_line_planar_graph", () => {
-    sthm(@planar_graph.straight_line_planar_graph())
+    sthm(@planar_graph.thm("straight_line_planar_graph"))
   })
   log.attempt("STRAIGHT_EDGE_PAIR", () => {
-    sthm(@planar_graph.straight_edge_pair())
+    sthm(@planar_graph.thm("STRAIGHT_EDGE_PAIR"))
   })
   log.attempt("IMAGE_SUBSET_STRAIGHT_EDGE", () => {
-    sthm(@planar_graph.image_subset_straight_edge())
+    sthm(@planar_graph.thm("IMAGE_SUBSET_STRAIGHT_EDGE"))
   })
   log.attempt("STRAIGHT_LINE_EMBEDDING_SUBSET_EDGES", () => {
-    sthm(@planar_graph.straight_line_embedding_subset_edges())
+    sthm(@planar_graph.thm("STRAIGHT_LINE_EMBEDDING_SUBSET_EDGES"))
   })
   log.attempt("STRAIGHT_LINE_EMBEDDING_EQ_ON_VERTICES", () => {
-    sthm(@planar_graph.straight_line_embedding_eq_on_vertices())
+    sthm(@planar_graph.thm("STRAIGHT_LINE_EMBEDDING_EQ_ON_VERTICES"))
   })
   log.attempt("STRAIGHT_LINE_EMBEDDING_UNION", () => {
-    sthm(@planar_graph.straight_line_embedding_union())
+    sthm(@planar_graph.thm("STRAIGHT_LINE_EMBEDDING_UNION"))
   })
   log.attempt("STRAIGHT_LINE_EMBEDDING_INSERT_VERTEX_STAR", () => {
-    sthm(@planar_graph.straight_line_embedding_insert_vertex_star())
+    sthm(@planar_graph.thm("STRAIGHT_LINE_EMBEDDING_INSERT_VERTEX_STAR"))
   })
   log.attempt("STRAIGHT_LINE_EMBEDDING_IMP_PLANE_GRAPH_EMBEDDING", () => {
-    sthm(@planar_graph.straight_line_embedding_imp_plane_graph_embedding())
+    sthm(@planar_graph.thm("STRAIGHT_LINE_EMBEDDING_IMP_PLANE_GRAPH_EMBEDDING"))
   })
   log.attempt("STRAIGHT_LINE_PLANAR_IMP_PLANAR_GRAPH", () => {
-    sthm(@planar_graph.straight_line_planar_imp_planar_graph())
+    sthm(@planar_graph.thm("STRAIGHT_LINE_PLANAR_IMP_PLANAR_GRAPH"))
   })
   log.attempt("STRAIGHT_LINE_EMBEDDING_IMP_POLYGONAL_PLANE_GRAPH_EMBEDDING", () => {
     sthm(
-      @planar_graph.straight_line_embedding_imp_polygonal_plane_graph_embedding(),
+      @planar_graph.thm("STRAIGHT_LINE_EMBEDDING_IMP_POLYGONAL_PLANE_GRAPH_EMBEDDING"),
     )
   })
   log.attempt("STRAIGHT_LINE_PLANAR_IMP_POLYGONALLY_PLANAR", () => {
-    sthm(@planar_graph.straight_line_planar_imp_polygonally_planar())
+    sthm(@planar_graph.thm("STRAIGHT_LINE_PLANAR_IMP_POLYGONALLY_PLANAR"))
   })
-  log.attempt("cyclic_indices", () => sthm(@planar_graph.cyclic_indices()))
-  log.attempt("cyclic_vertices", () => sthm(@planar_graph.cyclic_vertices()))
-  log.attempt("cyclic_edges", () => sthm(@planar_graph.cyclic_edges()))
+  log.attempt("cyclic_indices", () => sthm(@planar_graph.thm("cyclic_indices")))
+  log.attempt("cyclic_vertices", () => sthm(@planar_graph.thm("cyclic_vertices")))
+  log.attempt("cyclic_edges", () => sthm(@planar_graph.thm("cyclic_edges")))
   log.attempt("simple_graph_cycle", () => {
-    sthm(@planar_graph.simple_graph_cycle())
+    sthm(@planar_graph.thm("simple_graph_cycle"))
   })
-  log.attempt("IN_CYCLIC_INDICES", () => sthm(@planar_graph.in_cyclic_indices()))
+  log.attempt("IN_CYCLIC_INDICES", () => sthm(@planar_graph.thm("IN_CYCLIC_INDICES")))
   log.attempt("FINITE_CYCLIC_INDICES", () => {
-    sthm(@planar_graph.finite_cyclic_indices())
+    sthm(@planar_graph.thm("FINITE_CYCLIC_INDICES"))
   })
   log.attempt("CARD_CYCLIC_INDICES", () => {
-    sthm(@planar_graph.card_cyclic_indices())
+    sthm(@planar_graph.thm("CARD_CYCLIC_INDICES"))
   })
   log.attempt("IN_CYCLIC_VERTICES", () => {
-    sthm(@planar_graph.in_cyclic_vertices())
+    sthm(@planar_graph.thm("IN_CYCLIC_VERTICES"))
   })
-  log.attempt("IN_CYCLIC_EDGES", () => sthm(@planar_graph.in_cyclic_edges()))
+  log.attempt("IN_CYCLIC_EDGES", () => sthm(@planar_graph.thm("IN_CYCLIC_EDGES")))
   log.attempt("FINITE_CYCLIC_VERTICES", () => {
-    sthm(@planar_graph.finite_cyclic_vertices())
+    sthm(@planar_graph.thm("FINITE_CYCLIC_VERTICES"))
   })
   log.attempt("FINITE_CYCLIC_EDGES", () => {
-    sthm(@planar_graph.finite_cyclic_edges())
+    sthm(@planar_graph.thm("FINITE_CYCLIC_EDGES"))
   })
   log.attempt("CYCLIC_SUCCESSOR_NE", () => {
-    sthm(@planar_graph.cyclic_successor_ne())
+    sthm(@planar_graph.thm("CYCLIC_SUCCESSOR_NE"))
   })
   log.attempt("CARD_CYCLIC_VERTICES", () => {
-    sthm(@planar_graph.card_cyclic_vertices())
+    sthm(@planar_graph.thm("CARD_CYCLIC_VERTICES"))
   })
   log.attempt("CYCLIC_EDGE_SUBSET_VERTICES", () => {
-    sthm(@planar_graph.cyclic_edge_subset_vertices())
+    sthm(@planar_graph.thm("CYCLIC_EDGE_SUBSET_VERTICES"))
   })
   log.attempt("CYCLIC_EDGE_HAS_SIZE", () => {
-    sthm(@planar_graph.cyclic_edge_has_size())
+    sthm(@planar_graph.thm("CYCLIC_EDGE_HAS_SIZE"))
   })
   log.attempt("FINITE_SIMPLE_GRAPH_CYCLIC", () => {
-    sthm(@planar_graph.finite_simple_graph_cyclic())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_CYCLIC"))
   })
-  log.attempt("cyclic_split_left", () => sthm(@planar_graph.cyclic_split_left()))
+  log.attempt("cyclic_split_left", () => sthm(@planar_graph.thm("cyclic_split_left")))
   log.attempt("cyclic_split_right", () => {
-    sthm(@planar_graph.cyclic_split_right())
+    sthm(@planar_graph.thm("cyclic_split_right"))
   })
   log.attempt("CYCLIC_SPLIT_LEFT_INJ", () => {
-    sthm(@planar_graph.cyclic_split_left_inj())
+    sthm(@planar_graph.thm("CYCLIC_SPLIT_LEFT_INJ"))
   })
   log.attempt("CYCLIC_SPLIT_RIGHT_INJ", () => {
-    sthm(@planar_graph.cyclic_split_right_inj())
+    sthm(@planar_graph.thm("CYCLIC_SPLIT_RIGHT_INJ"))
   })
   log.attempt("CYCLIC_SPLIT_LEFT_EDGES", () => {
-    sthm(@planar_graph.cyclic_split_left_edges())
+    sthm(@planar_graph.thm("CYCLIC_SPLIT_LEFT_EDGES"))
   })
   log.attempt("CYCLIC_SPLIT_RIGHT_EDGES", () => {
-    sthm(@planar_graph.cyclic_split_right_edges())
+    sthm(@planar_graph.thm("CYCLIC_SPLIT_RIGHT_EDGES"))
   })
   log.attempt("SIMPLE_GRAPH_CYCLE_SPLIT_LEFT", () => {
-    sthm(@planar_graph.simple_graph_cycle_split_left())
+    sthm(@planar_graph.thm("SIMPLE_GRAPH_CYCLE_SPLIT_LEFT"))
   })
   log.attempt("SIMPLE_GRAPH_CYCLE_SPLIT_RIGHT", () => {
-    sthm(@planar_graph.simple_graph_cycle_split_right())
+    sthm(@planar_graph.thm("SIMPLE_GRAPH_CYCLE_SPLIT_RIGHT"))
   })
-  log.attempt("plane_orientation", () => sthm(@planar_graph.plane_orientation()))
+  log.attempt("plane_orientation", () => sthm(@planar_graph.thm("plane_orientation")))
   log.attempt("strictly_convex_cycle", () => {
-    sthm(@planar_graph.strictly_convex_cycle())
+    sthm(@planar_graph.thm("strictly_convex_cycle"))
   })
   log.attempt("PLANE_ORIENTATION_DOT", () => {
-    sthm(@planar_graph.plane_orientation_dot())
+    sthm(@planar_graph.thm("PLANE_ORIENTATION_DOT"))
   })
   log.attempt("PLANE_ORIENTATION_CYCLIC", () => {
-    sthm(@planar_graph.plane_orientation_cyclic())
+    sthm(@planar_graph.thm("PLANE_ORIENTATION_CYCLIC"))
   })
   log.attempt("PLANE_ORIENTATION_SWAP", () => {
-    sthm(@planar_graph.plane_orientation_swap())
+    sthm(@planar_graph.thm("PLANE_ORIENTATION_SWAP"))
   })
   log.attempt("PLANE_ORIENTATION_REFL", () => {
-    sthm(@planar_graph.plane_orientation_refl())
+    sthm(@planar_graph.thm("PLANE_ORIENTATION_REFL"))
   })
   log.attempt("CONVEX_PLANE_ORIENTATION_GE", () => {
-    sthm(@planar_graph.convex_plane_orientation_ge())
+    sthm(@planar_graph.thm("CONVEX_PLANE_ORIENTATION_GE"))
   })
   log.attempt("CONVEX_PLANE_ORIENTATION_LE", () => {
-    sthm(@planar_graph.convex_plane_orientation_le())
+    sthm(@planar_graph.thm("CONVEX_PLANE_ORIENTATION_LE"))
   })
   log.attempt("CONVEX_HULL_SUBSET_PLANE_ORIENTATION_GE", () => {
-    sthm(@planar_graph.convex_hull_subset_plane_orientation_ge())
+    sthm(@planar_graph.thm("CONVEX_HULL_SUBSET_PLANE_ORIENTATION_GE"))
   })
   log.attempt("CONVEX_HULL_SUBSET_PLANE_ORIENTATION_LE", () => {
-    sthm(@planar_graph.convex_hull_subset_plane_orientation_le())
+    sthm(@planar_graph.thm("CONVEX_HULL_SUBSET_PLANE_ORIENTATION_LE"))
   })
   log.attempt("STRICTLY_CONVEX_CYCLE_SPLIT_LEFT", () => {
-    sthm(@planar_graph.strictly_convex_cycle_split_left())
+    sthm(@planar_graph.thm("STRICTLY_CONVEX_CYCLE_SPLIT_LEFT"))
   })
   log.attempt("STRICTLY_CONVEX_CYCLE_SPLIT_RIGHT", () => {
-    sthm(@planar_graph.strictly_convex_cycle_split_right())
+    sthm(@planar_graph.thm("STRICTLY_CONVEX_CYCLE_SPLIT_RIGHT"))
   })
-  log.attempt("DOT_VSUM_AFFINE", () => sthm(@planar_graph.dot_vsum_affine()))
+  log.attempt("DOT_VSUM_AFFINE", () => sthm(@planar_graph.thm("DOT_VSUM_AFFINE")))
   log.attempt("IN_CONVEX_HULL_SUPPORTING_HYPERPLANE_GE", () => {
-    sthm(@planar_graph.in_convex_hull_supporting_hyperplane_ge())
+    sthm(@planar_graph.thm("IN_CONVEX_HULL_SUPPORTING_HYPERPLANE_GE"))
   })
   log.attempt("STRICTLY_CONVEX_CYCLE_SPLIT_LEFT_ORIENTATION", () => {
-    sthm(@planar_graph.strictly_convex_cycle_split_left_orientation())
+    sthm(@planar_graph.thm("STRICTLY_CONVEX_CYCLE_SPLIT_LEFT_ORIENTATION"))
   })
   log.attempt("STRICTLY_CONVEX_CYCLE_SPLIT_RIGHT_ORIENTATION", () => {
-    sthm(@planar_graph.strictly_convex_cycle_split_right_orientation())
+    sthm(@planar_graph.thm("STRICTLY_CONVEX_CYCLE_SPLIT_RIGHT_ORIENTATION"))
   })
   log.attempt("STRICTLY_CONVEX_CYCLE_SPLIT_LEFT_SIDE", () => {
-    sthm(@planar_graph.strictly_convex_cycle_split_left_side())
+    sthm(@planar_graph.thm("STRICTLY_CONVEX_CYCLE_SPLIT_LEFT_SIDE"))
   })
   log.attempt("STRICTLY_CONVEX_CYCLE_SPLIT_RIGHT_SIDE", () => {
-    sthm(@planar_graph.strictly_convex_cycle_split_right_side())
+    sthm(@planar_graph.thm("STRICTLY_CONVEX_CYCLE_SPLIT_RIGHT_SIDE"))
   })
   log.attempt("CYCLIC_SPLIT_LEFT_CHORD_ENDPOINTS", () => {
-    sthm(@planar_graph.cyclic_split_left_chord_endpoints())
+    sthm(@planar_graph.thm("CYCLIC_SPLIT_LEFT_CHORD_ENDPOINTS"))
   })
   log.attempt("CYCLIC_SPLIT_RIGHT_CHORD_ENDPOINTS", () => {
-    sthm(@planar_graph.cyclic_split_right_chord_endpoints())
+    sthm(@planar_graph.thm("CYCLIC_SPLIT_RIGHT_CHORD_ENDPOINTS"))
   })
   log.attempt("STRICTLY_CONVEX_CYCLE_SPLIT_HULLS_INTER", () => {
-    sthm(@planar_graph.strictly_convex_cycle_split_hulls_inter())
+    sthm(@planar_graph.thm("STRICTLY_CONVEX_CYCLE_SPLIT_HULLS_INTER"))
   })
   log.attempt("STRAIGHT_EDGE_SUBSET_CONVEX_HULL", () => {
-    sthm(@planar_graph.straight_edge_subset_convex_hull())
+    sthm(@planar_graph.thm("STRAIGHT_EDGE_SUBSET_CONVEX_HULL"))
   })
   log.attempt("STRAIGHT_LINE_EMBEDDINGS_ALONG_EDGE_CROSS_INJ", () => {
-    sthm(@planar_graph.straight_line_embeddings_along_edge_cross_inj())
+    sthm(@planar_graph.thm("STRAIGHT_LINE_EMBEDDINGS_ALONG_EDGE_CROSS_INJ"))
   })
   log.attempt("INJ_UNION_STRAIGHT_LINE_EMBEDDINGS_ALONG_EDGE", () => {
-    sthm(@planar_graph.inj_union_straight_line_embeddings_along_edge())
+    sthm(@planar_graph.thm("INJ_UNION_STRAIGHT_LINE_EMBEDDINGS_ALONG_EDGE"))
   })
   log.attempt("STRAIGHT_LINE_EMBEDDINGS_ALONG_EDGE_INTER_VERTICES", () => {
-    sthm(@planar_graph.straight_line_embeddings_along_edge_inter_vertices())
+    sthm(@planar_graph.thm("STRAIGHT_LINE_EMBEDDINGS_ALONG_EDGE_INTER_VERTICES"))
   })
   log.attempt("STRAIGHT_LINE_EMBEDDING_EDGE_CHORD_ENDPOINT", () => {
-    sthm(@planar_graph.straight_line_embedding_edge_chord_endpoint())
+    sthm(@planar_graph.thm("STRAIGHT_LINE_EMBEDDING_EDGE_CHORD_ENDPOINT"))
   })
   log.attempt("STRAIGHT_LINE_EMBEDDINGS_ALONG_EDGE_INTER_EDGES", () => {
-    sthm(@planar_graph.straight_line_embeddings_along_edge_inter_edges())
+    sthm(@planar_graph.thm("STRAIGHT_LINE_EMBEDDINGS_ALONG_EDGE_INTER_EDGES"))
   })
   log.attempt("STRAIGHT_LINE_EMBEDDING_UNION_ALONG_EDGE", () => {
-    sthm(@planar_graph.straight_line_embedding_union_along_edge())
+    sthm(@planar_graph.thm("STRAIGHT_LINE_EMBEDDING_UNION_ALONG_EDGE"))
   })
   log.attempt("STRAIGHT_LINE_EMBEDDING_UNION_STRICTLY_CONVEX_CYCLE_SPLIT", () => {
     sthm(
-      @planar_graph.straight_line_embedding_union_strictly_convex_cycle_split(),
+      @planar_graph.thm("STRAIGHT_LINE_EMBEDDING_UNION_STRICTLY_CONVEX_CYCLE_SPLIT"),
     )
   })
-  log.attempt("quadratic_bezier", () => sthm(@planar_graph.quadratic_bezier()))
+  log.attempt("quadratic_bezier", () => sthm(@planar_graph.thm("quadratic_bezier")))
   log.attempt("QUADRATIC_BEZIER_0", () => {
-    sthm(@planar_graph.quadratic_bezier_0())
+    sthm(@planar_graph.thm("QUADRATIC_BEZIER_0"))
   })
   log.attempt("QUADRATIC_BEZIER_1", () => {
-    sthm(@planar_graph.quadratic_bezier_1())
+    sthm(@planar_graph.thm("QUADRATIC_BEZIER_1"))
   })
   log.attempt("PLANE_ORIENTATION_QUADRATIC_BEZIER_RIGHT", () => {
-    sthm(@planar_graph.plane_orientation_quadratic_bezier_right())
+    sthm(@planar_graph.thm("PLANE_ORIENTATION_QUADRATIC_BEZIER_RIGHT"))
   })
   log.attempt("PLANE_ORIENTATION_QUADRATIC_BEZIER_PAIR", () => {
-    sthm(@planar_graph.plane_orientation_quadratic_bezier_pair())
+    sthm(@planar_graph.thm("PLANE_ORIENTATION_QUADRATIC_BEZIER_PAIR"))
   })
   log.attempt("PLANE_ORIENTATION_QUADRATIC_BEZIER_TRIPLE", () => {
-    sthm(@planar_graph.plane_orientation_quadratic_bezier_triple())
+    sthm(@planar_graph.thm("PLANE_ORIENTATION_QUADRATIC_BEZIER_TRIPLE"))
   })
   log.attempt("PLANE_ORIENTATION_QUADRATIC_BEZIER_RIGHT_POS", () => {
-    sthm(@planar_graph.plane_orientation_quadratic_bezier_right_pos())
+    sthm(@planar_graph.thm("PLANE_ORIENTATION_QUADRATIC_BEZIER_RIGHT_POS"))
   })
   log.attempt("PLANE_ORIENTATION_QUADRATIC_BEZIER_PAIR_POS", () => {
-    sthm(@planar_graph.plane_orientation_quadratic_bezier_pair_pos())
+    sthm(@planar_graph.thm("PLANE_ORIENTATION_QUADRATIC_BEZIER_PAIR_POS"))
   })
   log.attempt("PLANE_ORIENTATION_QUADRATIC_BEZIER_TRIPLE_POS", () => {
-    sthm(@planar_graph.plane_orientation_quadratic_bezier_triple_pos())
+    sthm(@planar_graph.thm("PLANE_ORIENTATION_QUADRATIC_BEZIER_TRIPLE_POS"))
   })
   log.attempt("STRICTLY_CONVEX_CYCLE_QUADRATIC_BEZIER_RIGHT", () => {
-    sthm(@planar_graph.strictly_convex_cycle_quadratic_bezier_right())
+    sthm(@planar_graph.thm("STRICTLY_CONVEX_CYCLE_QUADRATIC_BEZIER_RIGHT"))
   })
   log.attempt("PLANE_ORIENTATION_CYCLIC2", () => {
-    sthm(@planar_graph.plane_orientation_cyclic2())
+    sthm(@planar_graph.thm("PLANE_ORIENTATION_CYCLIC2"))
   })
   log.attempt("STRICTLY_CONVEX_CYCLE_QUADRATIC_BEZIER_ORIENTATIONS", () => {
-    sthm(@planar_graph.strictly_convex_cycle_quadratic_bezier_orientations())
+    sthm(@planar_graph.thm("STRICTLY_CONVEX_CYCLE_QUADRATIC_BEZIER_ORIENTATIONS"))
   })
   log.attempt("STRICTLY_CONVEX_CYCLE_QUADRATIC_BEZIER_PAIR", () => {
-    sthm(@planar_graph.strictly_convex_cycle_quadratic_bezier_pair())
+    sthm(@planar_graph.thm("STRICTLY_CONVEX_CYCLE_QUADRATIC_BEZIER_PAIR"))
   })
   log.attempt("STRICTLY_CONVEX_CYCLE_QUADRATIC_BEZIER_TRIPLE", () => {
-    sthm(@planar_graph.strictly_convex_cycle_quadratic_bezier_triple())
+    sthm(@planar_graph.thm("STRICTLY_CONVEX_CYCLE_QUADRATIC_BEZIER_TRIPLE"))
   })
   log.attempt("bezier_refined_cycle", () => {
-    sthm(@planar_graph.bezier_refined_cycle())
+    sthm(@planar_graph.thm("bezier_refined_cycle"))
   })
   log.attempt("STRICTLY_CONVEX_CYCLE_BEZIER_REFINED", () => {
-    sthm(@planar_graph.strictly_convex_cycle_bezier_refined())
+    sthm(@planar_graph.thm("STRICTLY_CONVEX_CYCLE_BEZIER_REFINED"))
   })
-  log.attempt("bezier_parameter", () => sthm(@planar_graph.bezier_parameter()))
+  log.attempt("bezier_parameter", () => sthm(@planar_graph.thm("bezier_parameter")))
   log.attempt("BEZIER_PARAMETER_BOUNDS", () => {
-    sthm(@planar_graph.bezier_parameter_bounds())
+    sthm(@planar_graph.thm("BEZIER_PARAMETER_BOUNDS"))
   })
   log.attempt("BEZIER_PARAMETER_MONO", () => {
-    sthm(@planar_graph.bezier_parameter_mono())
+    sthm(@planar_graph.thm("BEZIER_PARAMETER_MONO"))
   })
   log.attempt("BEZIER_PARAMETER_INJ", () => {
-    sthm(@planar_graph.bezier_parameter_inj())
+    sthm(@planar_graph.thm("BEZIER_PARAMETER_INJ"))
   })
   log.attempt("STRICTLY_CONVEX_CYCLE_BEZIER_REFINED_UNIFORM", () => {
-    sthm(@planar_graph.strictly_convex_cycle_bezier_refined_uniform())
+    sthm(@planar_graph.thm("STRICTLY_CONVEX_CYCLE_BEZIER_REFINED_UNIFORM"))
   })
   log.attempt("STRICTLY_CONVEX_CYCLE_LAST_TRIANGLE", () => {
-    sthm(@planar_graph.strictly_convex_cycle_last_triangle())
+    sthm(@planar_graph.thm("STRICTLY_CONVEX_CYCLE_LAST_TRIANGLE"))
   })
-  log.attempt("bezier_arc_point", () => sthm(@planar_graph.bezier_arc_point()))
+  log.attempt("bezier_arc_point", () => sthm(@planar_graph.thm("bezier_arc_point")))
   log.attempt("BEZIER_REFINED_CYCLE_ARC_POINT", () => {
-    sthm(@planar_graph.bezier_refined_cycle_arc_point())
+    sthm(@planar_graph.thm("BEZIER_REFINED_CYCLE_ARC_POINT"))
   })
   log.attempt("PLANE_ORIENTATION_EQ_0_COLLINEAR", () => {
-    sthm(@planar_graph.plane_orientation_eq_0_collinear())
+    sthm(@planar_graph.thm("PLANE_ORIENTATION_EQ_0_COLLINEAR"))
   })
   log.attempt("IN_CONVEX_HULL_SUPPORTING_PLANE_ORIENTATION", () => {
-    sthm(@planar_graph.in_convex_hull_supporting_plane_orientation())
+    sthm(@planar_graph.thm("IN_CONVEX_HULL_SUPPORTING_PLANE_ORIENTATION"))
   })
   log.attempt("SEGMENT_INTER_CONVEX_HULL_SUPPORTING_PLANE_ORIENTATION", () => {
-    sthm(@planar_graph.segment_inter_convex_hull_supporting_plane_orientation())
+    sthm(@planar_graph.thm("SEGMENT_INTER_CONVEX_HULL_SUPPORTING_PLANE_ORIENTATION"))
   })
   log.attempt("quadratic_bezier_tangent", () => {
-    sthm(@planar_graph.quadratic_bezier_tangent())
+    sthm(@planar_graph.thm("quadratic_bezier_tangent"))
   })
   log.attempt("bezier_arc_tangent", () => {
-    sthm(@planar_graph.bezier_arc_tangent())
+    sthm(@planar_graph.thm("bezier_arc_tangent"))
   })
   log.attempt("PLANE_ORIENTATION_QUADRATIC_BEZIER_TANGENT", () => {
-    sthm(@planar_graph.plane_orientation_quadratic_bezier_tangent())
+    sthm(@planar_graph.thm("PLANE_ORIENTATION_QUADRATIC_BEZIER_TANGENT"))
   })
   log.attempt("PLANE_ORIENTATION_QUADRATIC_BEZIER_TANGENT_CURVE", () => {
-    sthm(@planar_graph.plane_orientation_quadratic_bezier_tangent_curve())
+    sthm(@planar_graph.thm("PLANE_ORIENTATION_QUADRATIC_BEZIER_TANGENT_CURVE"))
   })
   log.attempt("PLANE_ORIENTATION_QUADRATIC_BEZIER_TANGENT_CONTROL", () => {
-    sthm(@planar_graph.plane_orientation_quadratic_bezier_tangent_control())
+    sthm(@planar_graph.thm("PLANE_ORIENTATION_QUADRATIC_BEZIER_TANGENT_CONTROL"))
   })
   log.attempt("PLANE_ORIENTATION_QUADRATIC_BEZIER_TANGENT_POS", () => {
-    sthm(@planar_graph.plane_orientation_quadratic_bezier_tangent_pos())
+    sthm(@planar_graph.thm("PLANE_ORIENTATION_QUADRATIC_BEZIER_TANGENT_POS"))
   })
   log.attempt("STRICTLY_CONVEX_CYCLE_QUADRATIC_BEZIER_TANGENT_AT_OLD_VERTEX", () => {
     sthm(
-      @planar_graph.strictly_convex_cycle_quadratic_bezier_tangent_at_old_vertex(),
+      @planar_graph.thm("STRICTLY_CONVEX_CYCLE_QUADRATIC_BEZIER_TANGENT_AT_OLD_VERTEX"),
     )
   })
   log.attempt("STRICTLY_CONVEX_CYCLE_BEZIER_ARC_TANGENT_AT_OLD_VERTEX", () => {
-    sthm(@planar_graph.strictly_convex_cycle_bezier_arc_tangent_at_old_vertex())
+    sthm(@planar_graph.thm("STRICTLY_CONVEX_CYCLE_BEZIER_ARC_TANGENT_AT_OLD_VERTEX"))
   })
   log.attempt("PLANE_ORIENTATION_BEZIER_ARC_TANGENT_ARC", () => {
-    sthm(@planar_graph.plane_orientation_bezier_arc_tangent_arc())
+    sthm(@planar_graph.thm("PLANE_ORIENTATION_BEZIER_ARC_TANGENT_ARC"))
   })
   log.attempt("STRICTLY_CONVEX_CYCLE_BEZIER_ARC_TANGENT_CONTROL", () => {
-    sthm(@planar_graph.strictly_convex_cycle_bezier_arc_tangent_control())
+    sthm(@planar_graph.thm("STRICTLY_CONVEX_CYCLE_BEZIER_ARC_TANGENT_CONTROL"))
   })
   log.attempt("BEZIER_ARC_POINT_IN_REFINED_CYCLE", () => {
-    sthm(@planar_graph.bezier_arc_point_in_refined_cycle())
+    sthm(@planar_graph.thm("BEZIER_ARC_POINT_IN_REFINED_CYCLE"))
   })
   log.attempt("STRICTLY_CONVEX_CYCLE_BEZIER_REFINED_TANGENT_SIDE", () => {
-    sthm(@planar_graph.strictly_convex_cycle_bezier_refined_tangent_side())
+    sthm(@planar_graph.thm("STRICTLY_CONVEX_CYCLE_BEZIER_REFINED_TANGENT_SIDE"))
   })
   log.attempt("STRICTLY_CONVEX_CYCLE_BEZIER_REFINED_TANGENT_EQ", () => {
-    sthm(@planar_graph.strictly_convex_cycle_bezier_refined_tangent_eq())
+    sthm(@planar_graph.thm("STRICTLY_CONVEX_CYCLE_BEZIER_REFINED_TANGENT_EQ"))
   })
   log.attempt("STRICTLY_CONVEX_CYCLE_BEZIER_REFINED_FAN_HULL", () => {
-    sthm(@planar_graph.strictly_convex_cycle_bezier_refined_fan_hull())
+    sthm(@planar_graph.thm("STRICTLY_CONVEX_CYCLE_BEZIER_REFINED_FAN_HULL"))
   })
   log.attempt("STRAIGHT_LINE_EMBEDDING_RAY_INTER_EDGE", () => {
-    sthm(@planar_graph.straight_line_embedding_ray_inter_edge())
+    sthm(@planar_graph.thm("STRAIGHT_LINE_EMBEDDING_RAY_INTER_EDGE"))
   })
   log.attempt("STRAIGHT_LINE_EMBEDDING_INSERT_VERTEX_STAR_OUTSIDE_HULL", () => {
     sthm(
-      @planar_graph.straight_line_embedding_insert_vertex_star_outside_hull(),
+      @planar_graph.thm("STRAIGHT_LINE_EMBEDDING_INSERT_VERTEX_STAR_OUTSIDE_HULL"),
     )
   })
   log.attempt("SEGMENT_INTER_CONVEX_HULL_SUPPORTING_EDGE_ORIENTATION", () => {
-    sthm(@planar_graph.segment_inter_convex_hull_supporting_edge_orientation())
+    sthm(@planar_graph.thm("SEGMENT_INTER_CONVEX_HULL_SUPPORTING_EDGE_ORIENTATION"))
   })
   log.attempt("SEGMENT_INTER_CONVEX_HULL_SUPPORTING_PLANE_ORIENTATION_LE", () => {
     sthm(
-      @planar_graph.segment_inter_convex_hull_supporting_plane_orientation_le(),
+      @planar_graph.thm("SEGMENT_INTER_CONVEX_HULL_SUPPORTING_PLANE_ORIENTATION_LE"),
     )
   })
   log.attempt("PLANE_ORIENTATION_QUADRATIC_BEZIER_FIRST_EDGE", () => {
-    sthm(@planar_graph.plane_orientation_quadratic_bezier_first_edge())
+    sthm(@planar_graph.thm("PLANE_ORIENTATION_QUADRATIC_BEZIER_FIRST_EDGE"))
   })
   log.attempt("PLANE_ORIENTATION_QUADRATIC_BEZIER_LAST_EDGE", () => {
-    sthm(@planar_graph.plane_orientation_quadratic_bezier_last_edge())
+    sthm(@planar_graph.thm("PLANE_ORIENTATION_QUADRATIC_BEZIER_LAST_EDGE"))
   })
   log.attempt("STRICTLY_CONVEX_CYCLE_BEZIER_REFINED_FIRST_ENDPOINT_SIDE", () => {
     sthm(
-      @planar_graph.strictly_convex_cycle_bezier_refined_first_endpoint_side(),
+      @planar_graph.thm("STRICTLY_CONVEX_CYCLE_BEZIER_REFINED_FIRST_ENDPOINT_SIDE"),
     )
   })
   log.attempt("STRICTLY_CONVEX_CYCLE_BEZIER_REFINED_FIRST_ENDPOINT_EQ", () => {
-    sthm(@planar_graph.strictly_convex_cycle_bezier_refined_first_endpoint_eq())
+    sthm(@planar_graph.thm("STRICTLY_CONVEX_CYCLE_BEZIER_REFINED_FIRST_ENDPOINT_EQ"))
   })
   log.attempt("STRICTLY_CONVEX_CYCLE_BEZIER_REFINED_LAST_ENDPOINT_SIDE", () => {
     sthm(
-      @planar_graph.strictly_convex_cycle_bezier_refined_last_endpoint_side(),
+      @planar_graph.thm("STRICTLY_CONVEX_CYCLE_BEZIER_REFINED_LAST_ENDPOINT_SIDE"),
     )
   })
   log.attempt("STRICTLY_CONVEX_CYCLE_BEZIER_REFINED_LAST_ENDPOINT_EQ", () => {
-    sthm(@planar_graph.strictly_convex_cycle_bezier_refined_last_endpoint_eq())
+    sthm(@planar_graph.thm("STRICTLY_CONVEX_CYCLE_BEZIER_REFINED_LAST_ENDPOINT_EQ"))
   })
   log.attempt("STRICTLY_CONVEX_CYCLE_BEZIER_REFINED_FIRST_ENDPOINT_FAN_HULL", () => {
     sthm(
-      @planar_graph.strictly_convex_cycle_bezier_refined_first_endpoint_fan_hull(),
+      @planar_graph.thm("STRICTLY_CONVEX_CYCLE_BEZIER_REFINED_FIRST_ENDPOINT_FAN_HULL"),
     )
   })
   log.attempt("STRICTLY_CONVEX_CYCLE_BEZIER_REFINED_LAST_ENDPOINT_FAN_HULL", () => {
     sthm(
-      @planar_graph.strictly_convex_cycle_bezier_refined_last_endpoint_fan_hull(),
+      @planar_graph.thm("STRICTLY_CONVEX_CYCLE_BEZIER_REFINED_LAST_ENDPOINT_FAN_HULL"),
     )
   })
   log.attempt("STRICTLY_CONVEX_CYCLE_BEZIER_REFINED_ZERO_CHORD_SIDE", () => {
-    sthm(@planar_graph.strictly_convex_cycle_bezier_refined_zero_chord_side())
+    sthm(@planar_graph.thm("STRICTLY_CONVEX_CYCLE_BEZIER_REFINED_ZERO_CHORD_SIDE"))
   })
   log.attempt("STRICTLY_CONVEX_CYCLE_BEZIER_REFINED_ZERO_CHORD_EQ", () => {
-    sthm(@planar_graph.strictly_convex_cycle_bezier_refined_zero_chord_eq())
+    sthm(@planar_graph.thm("STRICTLY_CONVEX_CYCLE_BEZIER_REFINED_ZERO_CHORD_EQ"))
   })
   log.attempt("STRICTLY_CONVEX_CYCLE_BEZIER_REFINED_ZERO_ENDPOINT_FAN_HULL", () => {
     sthm(
-      @planar_graph.strictly_convex_cycle_bezier_refined_zero_endpoint_fan_hull(),
+      @planar_graph.thm("STRICTLY_CONVEX_CYCLE_BEZIER_REFINED_ZERO_ENDPOINT_FAN_HULL"),
     )
   })
   log.attempt("bezier_chain_parameter", () => {
-    sthm(@planar_graph.bezier_chain_parameter())
+    sthm(@planar_graph.thm("bezier_chain_parameter"))
   })
   log.attempt("BEZIER_CHAIN_PARAMETER_BOUNDS", () => {
-    sthm(@planar_graph.bezier_chain_parameter_bounds())
+    sthm(@planar_graph.thm("BEZIER_CHAIN_PARAMETER_BOUNDS"))
   })
   log.attempt("BEZIER_CHAIN_PARAMETER_MONO", () => {
-    sthm(@planar_graph.bezier_chain_parameter_mono())
+    sthm(@planar_graph.thm("BEZIER_CHAIN_PARAMETER_MONO"))
   })
   log.attempt("bezier_chain_point", () => {
-    sthm(@planar_graph.bezier_chain_point())
+    sthm(@planar_graph.thm("bezier_chain_point"))
   })
   log.attempt("BEZIER_CHAIN_POINT_0", () => {
-    sthm(@planar_graph.bezier_chain_point_0())
+    sthm(@planar_graph.thm("BEZIER_CHAIN_POINT_0"))
   })
   log.attempt("BEZIER_CHAIN_POINT_LAST", () => {
-    sthm(@planar_graph.bezier_chain_point_last())
+    sthm(@planar_graph.thm("BEZIER_CHAIN_POINT_LAST"))
   })
   log.attempt("BEZIER_CHAIN_POINT_INTERIOR", () => {
-    sthm(@planar_graph.bezier_chain_point_interior())
+    sthm(@planar_graph.thm("BEZIER_CHAIN_POINT_INTERIOR"))
   })
   log.attempt("STRICTLY_CONVEX_CYCLE_BEZIER_CHAIN_CONTROL_PAIR", () => {
-    sthm(@planar_graph.strictly_convex_cycle_bezier_chain_control_pair())
+    sthm(@planar_graph.thm("STRICTLY_CONVEX_CYCLE_BEZIER_CHAIN_CONTROL_PAIR"))
   })
   log.attempt("STRICTLY_CONVEX_CYCLE_BEZIER_CHAIN_FAN_INTER", () => {
-    sthm(@planar_graph.strictly_convex_cycle_bezier_chain_fan_inter())
+    sthm(@planar_graph.thm("STRICTLY_CONVEX_CYCLE_BEZIER_CHAIN_FAN_INTER"))
   })
   log.attempt("STRICTLY_CONVEX_CYCLE_BEZIER_CHAIN_FAN_HULL", () => {
-    sthm(@planar_graph.strictly_convex_cycle_bezier_chain_fan_hull())
+    sthm(@planar_graph.thm("STRICTLY_CONVEX_CYCLE_BEZIER_CHAIN_FAN_HULL"))
   })
   log.attempt(
     "STRICTLY_CONVEX_CYCLE_BEZIER_REFINED_CONTROL_OUTSIDE_HULL_GENERAL",
     () => {
       sthm(
-        @planar_graph.strictly_convex_cycle_bezier_refined_control_outside_hull_general(),
+        @planar_graph.thm("STRICTLY_CONVEX_CYCLE_BEZIER_REFINED_CONTROL_OUTSIDE_HULL_GENERAL"),
       )
     },
   )
   log.attempt("STRAIGHT_LINE_EMBEDDING_INSERT_VERTEX_BEZIER_CHAIN", () => {
-    sthm(@planar_graph.straight_line_embedding_insert_vertex_bezier_chain())
+    sthm(@planar_graph.thm("STRAIGHT_LINE_EMBEDDING_INSERT_VERTEX_BEZIER_CHAIN"))
   })
   log.attempt("cyclic_delete_last", () => {
-    sthm(@planar_graph.cyclic_delete_last())
+    sthm(@planar_graph.thm("cyclic_delete_last"))
   })
   log.attempt("CYCLIC_DELETE_LAST_PREFIX", () => {
-    sthm(@planar_graph.cyclic_delete_last_prefix())
+    sthm(@planar_graph.thm("CYCLIC_DELETE_LAST_PREFIX"))
   })
   log.attempt("CYCLIC_DELETE_LAST_CHAIN", () => {
-    sthm(@planar_graph.cyclic_delete_last_chain())
+    sthm(@planar_graph.thm("CYCLIC_DELETE_LAST_CHAIN"))
   })
   log.attempt("CYCLIC_DELETE_LAST_FIRST", () => {
-    sthm(@planar_graph.cyclic_delete_last_first())
+    sthm(@planar_graph.thm("CYCLIC_DELETE_LAST_FIRST"))
   })
   log.attempt("CYCLIC_DELETE_LAST_PENULTIMATE", () => {
-    sthm(@planar_graph.cyclic_delete_last_penultimate())
+    sthm(@planar_graph.thm("CYCLIC_DELETE_LAST_PENULTIMATE"))
   })
   log.attempt("recursive_triangulated_disk_RULES", () => {
-    sthm(@planar_graph.recursive_triangulated_disk_rules())
+    sthm(@planar_graph.thm("recursive_triangulated_disk_RULES"))
   })
   log.attempt("recursive_triangulated_disk_INDUCT", () => {
-    sthm(@planar_graph.recursive_triangulated_disk_induct())
+    sthm(@planar_graph.thm("recursive_triangulated_disk_INDUCT"))
   })
   log.attempt("recursive_triangulated_disk_CASES", () => {
-    sthm(@planar_graph.recursive_triangulated_disk_cases())
+    sthm(@planar_graph.thm("recursive_triangulated_disk_CASES"))
   })
   log.attempt("QUADRATIC_BEZIER_IN_CONVEX_HULL_3", () => {
-    sthm(@planar_graph.quadratic_bezier_in_convex_hull_3())
+    sthm(@planar_graph.thm("QUADRATIC_BEZIER_IN_CONVEX_HULL_3"))
   })
   log.attempt("CYCLIC_VERTICES_BEZIER_REFINED_SUBSET_CONVEX_HULL", () => {
-    sthm(@planar_graph.cyclic_vertices_bezier_refined_subset_convex_hull())
+    sthm(@planar_graph.thm("CYCLIC_VERTICES_BEZIER_REFINED_SUBSET_CONVEX_HULL"))
   })
-  log.attempt("CYCLIC_INDICES_3", () => sthm(@planar_graph.cyclic_indices_3()))
-  log.attempt("CYCLIC_VERTICES_3", () => sthm(@planar_graph.cyclic_vertices_3()))
-  log.attempt("CYCLIC_EDGES_3", () => sthm(@planar_graph.cyclic_edges_3()))
+  log.attempt("CYCLIC_INDICES_3", () => sthm(@planar_graph.thm("CYCLIC_INDICES_3")))
+  log.attempt("CYCLIC_VERTICES_3", () => sthm(@planar_graph.thm("CYCLIC_VERTICES_3")))
+  log.attempt("CYCLIC_EDGES_3", () => sthm(@planar_graph.thm("CYCLIC_EDGES_3")))
   log.attempt("STRAIGHT_LINE_EMBEDDING_TRIANGLE", () => {
-    sthm(@planar_graph.straight_line_embedding_triangle())
+    sthm(@planar_graph.thm("STRAIGHT_LINE_EMBEDDING_TRIANGLE"))
   })
   log.attempt("PRESCRIBED_TRIANGLE_STRAIGHT_LINE_EMBEDDING", () => {
-    sthm(@planar_graph.prescribed_triangle_straight_line_embedding())
+    sthm(@planar_graph.thm("PRESCRIBED_TRIANGLE_STRAIGHT_LINE_EMBEDDING"))
   })
   log.attempt("RECURSIVE_TRIANGULATED_DISK_INVARIANTS", () => {
-    sthm(@planar_graph.recursive_triangulated_disk_invariants())
+    sthm(@planar_graph.thm("RECURSIVE_TRIANGULATED_DISK_INVARIANTS"))
   })
   log.attempt("CYCLIC_VERTICES_SPLIT_UNION", () => {
-    sthm(@planar_graph.cyclic_vertices_split_union())
+    sthm(@planar_graph.thm("CYCLIC_VERTICES_SPLIT_UNION"))
   })
   log.attempt("PASTE_FUNCTIONS_ON_TWO_POINT_INTERSECTION", () => {
-    sthm(@planar_graph.paste_functions_on_two_point_intersection())
+    sthm(@planar_graph.thm("PASTE_FUNCTIONS_ON_TWO_POINT_INTERSECTION"))
   })
   log.attempt("CYCLIC_DELETE_LAST_BEZIER_BOUNDARY", () => {
-    sthm(@planar_graph.cyclic_delete_last_bezier_boundary())
+    sthm(@planar_graph.thm("CYCLIC_DELETE_LAST_BEZIER_BOUNDARY"))
   })
   log.attempt("CONVEX_HULL_UNION_EQ", () => {
-    sthm(@planar_graph.convex_hull_union_eq())
+    sthm(@planar_graph.thm("CONVEX_HULL_UNION_EQ"))
   })
   log.attempt("CONVEX_HULL_INSERT_EQ", () => {
-    sthm(@planar_graph.convex_hull_insert_eq())
+    sthm(@planar_graph.thm("CONVEX_HULL_INSERT_EQ"))
   })
   log.attempt("CONVEX_HULL_INSERT_BEZIER_REFINED_CYCLE", () => {
-    sthm(@planar_graph.convex_hull_insert_bezier_refined_cycle())
+    sthm(@planar_graph.thm("CONVEX_HULL_INSERT_BEZIER_REFINED_CYCLE"))
   })
   log.attempt("FINITE_SIMPLE_GRAPH_EDGE_VERTICES", () => {
-    sthm(@planar_graph.finite_simple_graph_edge_vertices())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_EDGE_VERTICES"))
   })
   log.attempt("RECURSIVE_TRIANGULATED_DISK_EMBEDDING_STRONG", () => {
-    sthm(@planar_graph.recursive_triangulated_disk_embedding_strong())
+    sthm(@planar_graph.thm("RECURSIVE_TRIANGULATED_DISK_EMBEDDING_STRONG"))
   })
   log.attempt("RECURSIVE_TRIANGULATED_DISK_STRAIGHT_LINE_EMBEDDING", () => {
-    sthm(@planar_graph.recursive_triangulated_disk_straight_line_embedding())
+    sthm(@planar_graph.thm("RECURSIVE_TRIANGULATED_DISK_STRAIGHT_LINE_EMBEDDING"))
   })
   log.attempt("STRICTLY_CONVEX_CYCLE_3_EXISTS", () => {
-    sthm(@planar_graph.strictly_convex_cycle_3_exists())
+    sthm(@planar_graph.thm("STRICTLY_CONVEX_CYCLE_3_EXISTS"))
   })
   log.attempt("RECURSIVE_TRIANGULATED_DISK_3_IMP_STRAIGHT_LINE_PLANAR", () => {
-    sthm(@planar_graph.recursive_triangulated_disk_3_imp_straight_line_planar())
+    sthm(@planar_graph.thm("RECURSIVE_TRIANGULATED_DISK_3_IMP_STRAIGHT_LINE_PLANAR"))
   })
   log.attempt("FARY_REDUCTION_TO_RECURSIVE_TRIANGULATIONS", () => {
-    sthm(@planar_graph.fary_reduction_to_recursive_triangulations())
+    sthm(@planar_graph.thm("FARY_REDUCTION_TO_RECURSIVE_TRIANGULATIONS"))
   })
   log.attempt("DISTINCT_STANDARD_PLANE_POINTS", () => {
-    sthm(@planar_graph.distinct_standard_plane_points())
+    sthm(@planar_graph.thm("DISTINCT_STANDARD_PLANE_POINTS"))
   })
   log.attempt("TWO_STANDARD_PLANE_POINTS_HAS_SIZE", () => {
-    sthm(@planar_graph.two_standard_plane_points_has_size())
+    sthm(@planar_graph.thm("TWO_STANDARD_PLANE_POINTS_HAS_SIZE"))
   })
   log.attempt("FINITE_SIMPLE_GRAPH_CARD_LE_2_EMBEDDING", () => {
-    sthm(@planar_graph.finite_simple_graph_card_le_2_embedding())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_CARD_LE_2_EMBEDDING"))
   })
   log.attempt("FINITE_SIMPLE_GRAPH_CARD_LE_2_IMP_STRAIGHT_LINE_PLANAR", () => {
-    sthm(@planar_graph.finite_simple_graph_card_le_2_imp_straight_line_planar())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_CARD_LE_2_IMP_STRAIGHT_LINE_PLANAR"))
   })
-  log.attempt("PAIR_SET_SYM", () => sthm(@planar_graph.pair_set_sym()))
+  log.attempt("PAIR_SET_SYM", () => sthm(@planar_graph.thm("PAIR_SET_SYM")))
   log.attempt("COMPLETE_GRAPH_EDGES_3", () => {
-    sthm(@planar_graph.complete_graph_edges_3())
+    sthm(@planar_graph.thm("COMPLETE_GRAPH_EDGES_3"))
   })
   log.attempt("INJ_CYCLIC_INDICES_3", () => {
-    sthm(@planar_graph.inj_cyclic_indices_3())
+    sthm(@planar_graph.thm("INJ_CYCLIC_INDICES_3"))
   })
   log.attempt("MAXIMAL_PLANAR_GRAPH_CARD_3_RECURSIVE", () => {
-    sthm(@planar_graph.maximal_planar_graph_card_3_recursive())
+    sthm(@planar_graph.thm("MAXIMAL_PLANAR_GRAPH_CARD_3_RECURSIVE"))
   })
   log.attempt("FARY_REDUCTION_TO_LARGE_RECURSIVE_TRIANGULATIONS", () => {
-    sthm(@planar_graph.fary_reduction_to_large_recursive_triangulations())
+    sthm(@planar_graph.thm("FARY_REDUCTION_TO_LARGE_RECURSIVE_TRIANGULATIONS"))
   })
   log.attempt("GRAPH_NEIGHBORS_SUBSET_DELETE", () => {
-    sthm(@planar_graph.graph_neighbors_subset_delete())
+    sthm(@planar_graph.thm("GRAPH_NEIGHBORS_SUBSET_DELETE"))
   })
   log.attempt("FINITE_SIMPLE_GRAPH_EDGE_THROUGH_VERTEX", () => {
-    sthm(@planar_graph.finite_simple_graph_edge_through_vertex())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_EDGE_THROUGH_VERTEX"))
   })
   log.attempt("FINITE_SIMPLE_GRAPH_DELETE_VERTEX_EDGES_SUBSET", () => {
-    sthm(@planar_graph.finite_simple_graph_delete_vertex_edges_subset())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_DELETE_VERTEX_EDGES_SUBSET"))
   })
   log.attempt("DELETE_VERTEX_EDGES_SUBSET", () => {
-    sthm(@planar_graph.delete_vertex_edges_subset())
+    sthm(@planar_graph.thm("DELETE_VERTEX_EDGES_SUBSET"))
   })
   log.attempt("FINITE_SIMPLE_GRAPH_DELETE_VERTEX_EDGES", () => {
-    sthm(@planar_graph.finite_simple_graph_delete_vertex_edges())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_DELETE_VERTEX_EDGES"))
   })
   log.attempt("RECURSIVE_TRIANGULATED_DISK_DELETE_BOUNDARY_VERTEX", () => {
-    sthm(@planar_graph.recursive_triangulated_disk_delete_boundary_vertex())
+    sthm(@planar_graph.thm("RECURSIVE_TRIANGULATED_DISK_DELETE_BOUNDARY_VERTEX"))
   })
   log.attempt("radialized_edge_other_endpoint", () => {
-    sthm(@planar_graph.radialized_edge_other_endpoint())
+    sthm(@planar_graph.thm("radialized_edge_other_endpoint"))
   })
   log.attempt("RADIALIZED_EDGE_INCIDENT_PAIR", () => {
-    sthm(@planar_graph.radialized_edge_incident_pair())
+    sthm(@planar_graph.thm("RADIALIZED_EDGE_INCIDENT_PAIR"))
   })
   log.attempt("GRAPH_NEIGHBORS_AS_INCIDENT_EDGE_IMAGE", () => {
-    sthm(@planar_graph.graph_neighbors_as_incident_edge_image())
+    sthm(@planar_graph.thm("GRAPH_NEIGHBORS_AS_INCIDENT_EDGE_IMAGE"))
   })
   log.attempt("CONNECTED_SUBSET_OF_COMPONENT", () => {
-    sthm(@planar_graph.connected_subset_of_component())
+    sthm(@planar_graph.thm("CONNECTED_SUBSET_OF_COMPONENT"))
   })
   log.attempt("COMPONENT_FRONTIER_OF_CONNECTED_APPROACH", () => {
-    sthm(@planar_graph.component_frontier_of_connected_approach())
+    sthm(@planar_graph.thm("COMPONENT_FRONTIER_OF_CONNECTED_APPROACH"))
   })
   log.attempt("IN_UNIT_HORIZONTAL_SEGMENT", () => {
-    sthm(@planar_graph.in_unit_horizontal_segment())
+    sthm(@planar_graph.thm("IN_UNIT_HORIZONTAL_SEGMENT"))
   })
   log.attempt("IN_OPEN_UNIT_HORIZONTAL_SEGMENT", () => {
-    sthm(@planar_graph.in_open_unit_horizontal_segment())
+    sthm(@planar_graph.thm("IN_OPEN_UNIT_HORIZONTAL_SEGMENT"))
   })
   log.attempt("LOCAL_HALF_BALL_COMPONENT_FRONTIER", () => {
-    sthm(@planar_graph.local_half_ball_component_frontier())
+    sthm(@planar_graph.thm("LOCAL_HALF_BALL_COMPONENT_FRONTIER"))
   })
   log.attempt("UNIT_HORIZONTAL_SEGMENT_FRONTIER_LOCALLY", () => {
-    sthm(@planar_graph.unit_horizontal_segment_frontier_locally())
+    sthm(@planar_graph.thm("UNIT_HORIZONTAL_SEGMENT_FRONTIER_LOCALLY"))
   })
   log.attempt("UNIT_HORIZONTAL_SEGMENT_FRONTIER", () => {
-    sthm(@planar_graph.unit_horizontal_segment_frontier())
+    sthm(@planar_graph.thm("UNIT_HORIZONTAL_SEGMENT_FRONTIER"))
   })
   log.attempt("ARC_COMPONENT_FRONTIER_PROPAGATION", () => {
-    sthm(@planar_graph.arc_component_frontier_propagation())
+    sthm(@planar_graph.thm("ARC_COMPONENT_FRONTIER_PROPAGATION"))
   })
   log.attempt("PLANE_GRAPH_CARRIER_DELETE_EDGE", () => {
-    sthm(@planar_graph.plane_graph_carrier_delete_edge())
+    sthm(@planar_graph.thm("PLANE_GRAPH_CARRIER_DELETE_EDGE"))
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_EDGE_INTER_DELETE_CARRIER", () => {
-    sthm(@planar_graph.plane_graph_embedding_edge_inter_delete_carrier())
+    sthm(@planar_graph.thm("PLANE_GRAPH_EMBEDDING_EDGE_INTER_DELETE_CARRIER"))
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_EDGE_COMPONENT_FRONTIER", () => {
-    sthm(@planar_graph.plane_graph_embedding_edge_component_frontier())
+    sthm(@planar_graph.thm("PLANE_GRAPH_EMBEDDING_EDGE_COMPONENT_FRONTIER"))
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_EDGE_INCIDENT_FACE", () => {
-    sthm(@planar_graph.plane_graph_embedding_edge_incident_face())
+    sthm(@planar_graph.thm("PLANE_GRAPH_EMBEDDING_EDGE_INCIDENT_FACE"))
   })
   log.attempt("FINITE_SIMPLE_GRAPH_EDGE_SUBSET_EQ", () => {
-    sthm(@planar_graph.finite_simple_graph_edge_subset_eq())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_EDGE_SUBSET_EQ"))
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_FACE_FRONTIER_SUBSET_EDGE", () => {
-    sthm(@planar_graph.plane_graph_embedding_face_frontier_subset_edge())
+    sthm(@planar_graph.thm("PLANE_GRAPH_EMBEDDING_FACE_FRONTIER_SUBSET_EDGE"))
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_FACE_FRONTIER_SUBSET_INDUCED_CARRIER", () => {
     sthm(
-      @planar_graph.plane_graph_embedding_face_frontier_subset_induced_carrier(),
+      @planar_graph.thm("PLANE_GRAPH_EMBEDDING_FACE_FRONTIER_SUBSET_INDUCED_CARRIER"),
     )
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_FACE_VERTICES_SUBSET_EDGE", () => {
-    sthm(@planar_graph.plane_graph_embedding_face_vertices_subset_edge())
+    sthm(@planar_graph.thm("PLANE_GRAPH_EMBEDDING_FACE_VERTICES_SUBSET_EDGE"))
   })
   log.attempt("MAXIMAL_PLANAR_GRAPH_EDGES_NONEMPTY", () => {
-    sthm(@planar_graph.maximal_planar_graph_edges_nonempty())
+    sthm(@planar_graph.thm("MAXIMAL_PLANAR_GRAPH_EDGES_NONEMPTY"))
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_FACE_CONTAINS_EDGE_INTERIOR", () => {
-    sthm(@planar_graph.plane_graph_embedding_face_contains_edge_interior())
+    sthm(@planar_graph.thm("PLANE_GRAPH_EMBEDDING_FACE_CONTAINS_EDGE_INTERIOR"))
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_FACE_VERTICES_CARD_GE_2", () => {
-    sthm(@planar_graph.plane_graph_embedding_face_vertices_card_ge_2())
+    sthm(@planar_graph.thm("PLANE_GRAPH_EMBEDDING_FACE_VERTICES_CARD_GE_2"))
   })
   log.attempt("MAXIMAL_PLANAR_GRAPH_FACE_VERTICES_CARD_EQ_3", () => {
-    sthm(@planar_graph.maximal_planar_graph_face_vertices_card_eq_3())
+    sthm(@planar_graph.thm("MAXIMAL_PLANAR_GRAPH_FACE_VERTICES_CARD_EQ_3"))
   })
   log.attempt("MAXIMAL_PLANAR_GRAPH_EVERY_FACE_TRIANGULAR", () => {
-    sthm(@planar_graph.maximal_planar_graph_every_face_triangular())
+    sthm(@planar_graph.thm("MAXIMAL_PLANAR_GRAPH_EVERY_FACE_TRIANGULAR"))
   })
   log.attempt("MAXIMAL_PLANAR_GRAPH_EVERY_FACE_TRIANGULAR_CYCLE", () => {
-    sthm(@planar_graph.maximal_planar_graph_every_face_triangular_cycle())
+    sthm(@planar_graph.thm("MAXIMAL_PLANAR_GRAPH_EVERY_FACE_TRIANGULAR_CYCLE"))
   })
   log.attempt("INCIDENT_EDGES_EQUAL_OF_OTHER_ENDPOINT", () => {
-    sthm(@planar_graph.incident_edges_equal_of_other_endpoint())
+    sthm(@planar_graph.thm("INCIDENT_EDGES_EQUAL_OF_OTHER_ENDPOINT"))
   })
   log.attempt("CYCLIC_VERTICES_OFFSET", () => {
-    sthm(@planar_graph.cyclic_vertices_offset())
+    sthm(@planar_graph.thm("CYCLIC_VERTICES_OFFSET"))
   })
   log.attempt("MOD_ADD_LEFT_REDUCE", () => {
-    sthm(@planar_graph.mod_add_left_reduce())
+    sthm(@planar_graph.thm("MOD_ADD_LEFT_REDUCE"))
   })
   log.attempt("CYCLIC_OFFSET_SUCCESSOR", () => {
-    sthm(@planar_graph.cyclic_offset_successor())
+    sthm(@planar_graph.thm("CYCLIC_OFFSET_SUCCESSOR"))
   })
   log.attempt("CYCLIC_EDGES_OFFSET", () => {
-    sthm(@planar_graph.cyclic_edges_offset())
+    sthm(@planar_graph.thm("CYCLIC_EDGES_OFFSET"))
   })
-  log.attempt("INJ_CYCLIC_OFFSET", () => sthm(@planar_graph.inj_cyclic_offset()))
+  log.attempt("INJ_CYCLIC_OFFSET", () => sthm(@planar_graph.thm("INJ_CYCLIC_OFFSET")))
   log.attempt("SIMPLE_GRAPH_CYCLE_OFFSET", () => {
-    sthm(@planar_graph.simple_graph_cycle_offset())
+    sthm(@planar_graph.thm("SIMPLE_GRAPH_CYCLE_OFFSET"))
   })
   log.attempt("CYCLIC_EDGES_SUBSET_OF_CHAIN_AND_LAST", () => {
-    sthm(@planar_graph.cyclic_edges_subset_of_chain_and_last())
+    sthm(@planar_graph.thm("CYCLIC_EDGES_SUBSET_OF_CHAIN_AND_LAST"))
   })
   log.attempt("plane_triangulated_disk", () => {
-    sthm(@planar_graph.plane_triangulated_disk())
+    sthm(@planar_graph.thm("plane_triangulated_disk"))
   })
   log.attempt("PLANE_TRIANGULATED_DISK_BOUNDARY_SUBSET", () => {
-    sthm(@planar_graph.plane_triangulated_disk_boundary_subset())
+    sthm(@planar_graph.thm("PLANE_TRIANGULATED_DISK_BOUNDARY_SUBSET"))
   })
   log.attempt("PLANE_TRIANGULATED_DISK_OUTER_FRONTIER_SUBSET_INDUCED_CARRIER", () => {
     sthm(
-      @planar_graph.plane_triangulated_disk_outer_frontier_subset_induced_carrier(),
+      @planar_graph.thm("PLANE_TRIANGULATED_DISK_OUTER_FRONTIER_SUBSET_INDUCED_CARRIER"),
     )
   })
   log.attempt("MAXIMAL_PLANAR_GRAPH_PLANE_TRIANGULATED_DISK", () => {
-    sthm(@planar_graph.maximal_planar_graph_plane_triangulated_disk())
+    sthm(@planar_graph.thm("MAXIMAL_PLANAR_GRAPH_PLANE_TRIANGULATED_DISK"))
   })
   log.attempt("PLANE_TRIANGULATED_DISK_INVARIANTS", () => {
-    sthm(@planar_graph.plane_triangulated_disk_invariants())
+    sthm(@planar_graph.thm("PLANE_TRIANGULATED_DISK_INVARIANTS"))
   })
   log.attempt("FINITE_SIMPLE_GRAPH_TRIANGULAR_CYCLE_RECURSIVE", () => {
-    sthm(@planar_graph.finite_simple_graph_triangular_cycle_recursive())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_TRIANGULAR_CYCLE_RECURSIVE"))
   })
   log.attempt("PLANE_TRIANGULATED_DISK_CARD_3_RECURSIVE", () => {
-    sthm(@planar_graph.plane_triangulated_disk_card_3_recursive())
+    sthm(@planar_graph.thm("PLANE_TRIANGULATED_DISK_CARD_3_RECURSIVE"))
   })
   log.attempt("TRIANGULAR_SIMPLE_GRAPH_CYCLE_CLIQUE", () => {
-    sthm(@planar_graph.triangular_simple_graph_cycle_clique())
+    sthm(@planar_graph.thm("TRIANGULAR_SIMPLE_GRAPH_CYCLE_CLIQUE"))
   })
   log.attempt("PLANE_TRIANGULATED_DISK_COMMON_FACE_ADJACENT_OR_BOUNDARY", () => {
     sthm(
-      @planar_graph.plane_triangulated_disk_common_face_adjacent_or_boundary(),
+      @planar_graph.thm("PLANE_TRIANGULATED_DISK_COMMON_FACE_ADJACENT_OR_BOUNDARY"),
     )
   })
   log.attempt("BOUNDARY_NEIGHBOR_OF_LAST_WITHOUT_CHORD", () => {
-    sthm(@planar_graph.boundary_neighbor_of_last_without_chord())
+    sthm(@planar_graph.thm("BOUNDARY_NEIGHBOR_OF_LAST_WITHOUT_CHORD"))
   })
   log.attempt("PLANE_GRAPH_CARRIER_MONO", () => {
-    sthm(@planar_graph.plane_graph_carrier_mono())
+    sthm(@planar_graph.thm("PLANE_GRAPH_CARRIER_MONO"))
   })
   log.attempt("COMPLEMENT_COMPONENT_PERSISTS_WITH_FRONTIER", () => {
-    sthm(@planar_graph.complement_component_persists_with_frontier())
+    sthm(@planar_graph.thm("COMPLEMENT_COMPONENT_PERSISTS_WITH_FRONTIER"))
   })
   log.attempt("PLANE_GRAPH_FACE_COMPONENT_INDUCED_SUBGRAPH", () => {
-    sthm(@planar_graph.plane_graph_face_component_induced_subgraph())
+    sthm(@planar_graph.thm("PLANE_GRAPH_FACE_COMPONENT_INDUCED_SUBGRAPH"))
   })
   log.attempt("PLANE_GRAPH_FACE_VERTICES_RESTRICT", () => {
-    sthm(@planar_graph.plane_graph_face_vertices_restrict())
+    sthm(@planar_graph.thm("PLANE_GRAPH_FACE_VERTICES_RESTRICT"))
   })
   log.attempt("PLANE_TRIANGULATED_DISK_NONINCIDENT_FACE_PERSISTS", () => {
-    sthm(@planar_graph.plane_triangulated_disk_nonincident_face_persists())
+    sthm(@planar_graph.thm("PLANE_TRIANGULATED_DISK_NONINCIDENT_FACE_PERSISTS"))
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_DELETE_VERTEX_POINT_OUTSIDE_CARRIER", () => {
     sthm(
-      @planar_graph.plane_graph_embedding_delete_vertex_point_outside_carrier(),
+      @planar_graph.thm("PLANE_GRAPH_EMBEDDING_DELETE_VERTEX_POINT_OUTSIDE_CARRIER"),
     )
   })
   log.attempt("COMPONENT_SUBSET_OF_SUPERSET_COMPONENT", () => {
-    sthm(@planar_graph.component_subset_of_superset_component())
+    sthm(@planar_graph.thm("COMPONENT_SUBSET_OF_SUPERSET_COMPONENT"))
   })
   log.attempt("PLANE_GRAPH_DELETE_VERTEX_COMPONENT_ADJOINS_POINT", () => {
-    sthm(@planar_graph.plane_graph_delete_vertex_component_adjoins_point())
+    sthm(@planar_graph.thm("PLANE_GRAPH_DELETE_VERTEX_COMPONENT_ADJOINS_POINT"))
   })
   log.attempt("PLANE_TRIANGULATED_DISK_DELETE_VERTEX_OUTER_COMPONENT", () => {
-    sthm(@planar_graph.plane_triangulated_disk_delete_vertex_outer_component())
+    sthm(@planar_graph.thm("PLANE_TRIANGULATED_DISK_DELETE_VERTEX_OUTER_COMPONENT"))
   })
   log.attempt("PLANE_GRAPH_DELETE_VERTEX_INCIDENT_COMPONENTS_MERGE", () => {
-    sthm(@planar_graph.plane_graph_delete_vertex_incident_components_merge())
+    sthm(@planar_graph.thm("PLANE_GRAPH_DELETE_VERTEX_INCIDENT_COMPONENTS_MERGE"))
   })
   log.attempt("PLANE_GRAPH_DELETE_VERTEX_INCIDENT_COMPONENT_SUBSET", () => {
-    sthm(@planar_graph.plane_graph_delete_vertex_incident_component_subset())
+    sthm(@planar_graph.thm("PLANE_GRAPH_DELETE_VERTEX_INCIDENT_COMPONENT_SUBSET"))
   })
   log.attempt("PLANE_GRAPH_DELETE_VERTEX_INCIDENT_FACE_VERTEX", () => {
-    sthm(@planar_graph.plane_graph_delete_vertex_incident_face_vertex())
+    sthm(@planar_graph.thm("PLANE_GRAPH_DELETE_VERTEX_INCIDENT_FACE_VERTEX"))
   })
   log.attempt("PLANE_TRIANGULATED_DISK_DELETE_VERTEX_INCIDENT_FACE_VERTICES", () => {
     sthm(
-      @planar_graph.plane_triangulated_disk_delete_vertex_incident_face_vertices(),
+      @planar_graph.thm("PLANE_TRIANGULATED_DISK_DELETE_VERTEX_INCIDENT_FACE_VERTICES"),
     )
   })
   log.attempt(
     "PLANE_TRIANGULATED_DISK_DELETE_VERTEX_BOUNDARY_NEIGHBORS_SUBSET",
     () => {
       sthm(
-        @planar_graph.plane_triangulated_disk_delete_vertex_boundary_neighbors_subset(),
+        @planar_graph.thm("PLANE_TRIANGULATED_DISK_DELETE_VERTEX_BOUNDARY_NEIGHBORS_SUBSET"),
       )
     },
   )
   log.attempt("CLOSURE_INTER_UNIONS_COMPONENTS", () => {
-    sthm(@planar_graph.closure_inter_unions_components())
+    sthm(@planar_graph.thm("CLOSURE_INTER_UNIONS_COMPONENTS"))
   })
   log.attempt("IN_UNIONS_CLOSURE_INTER", () => {
-    sthm(@planar_graph.in_unions_closure_inter())
+    sthm(@planar_graph.thm("IN_UNIONS_CLOSURE_INTER"))
   })
   log.attempt("COMPONENT_FRONTIER_OF_SUBSET_AWAY_FROM_DIFFERENCE", () => {
-    sthm(@planar_graph.component_frontier_of_subset_away_from_difference())
+    sthm(@planar_graph.thm("COMPONENT_FRONTIER_OF_SUBSET_AWAY_FROM_DIFFERENCE"))
   })
   log.attempt("FINITE_SIMPLE_GRAPH_EDGE_EQ_OF_MEMBERS", () => {
-    sthm(@planar_graph.finite_simple_graph_edge_eq_of_members())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_EDGE_EQ_OF_MEMBERS"))
   })
   log.attempt("PLANE_GRAPH_CARRIER_DELETE_VERTEX_SUBSET_OBSTACLES", () => {
-    sthm(@planar_graph.plane_graph_carrier_delete_vertex_subset_obstacles())
+    sthm(@planar_graph.thm("PLANE_GRAPH_CARRIER_DELETE_VERTEX_SUBSET_OBSTACLES"))
   })
   log.attempt("PLANE_GRAPH_DELETE_VERTEX_POINT_AWAY_FROM_REMOVED_CARRIER", () => {
     sthm(
-      @planar_graph.plane_graph_delete_vertex_point_away_from_removed_carrier(),
+      @planar_graph.thm("PLANE_GRAPH_DELETE_VERTEX_POINT_AWAY_FROM_REMOVED_CARRIER"),
     )
   })
   log.attempt("PLANE_GRAPH_DELETE_VERTEX_NEW_FACE_VERTEX_OLD_FACE", () => {
-    sthm(@planar_graph.plane_graph_delete_vertex_new_face_vertex_old_face())
+    sthm(@planar_graph.thm("PLANE_GRAPH_DELETE_VERTEX_NEW_FACE_VERTEX_OLD_FACE"))
   })
   log.attempt("PLANE_TRIANGULATED_DISK_DELETE_VERTEX_FACE_VERTICES_SUBSET", () => {
     sthm(
-      @planar_graph.plane_triangulated_disk_delete_vertex_face_vertices_subset(),
+      @planar_graph.thm("PLANE_TRIANGULATED_DISK_DELETE_VERTEX_FACE_VERTICES_SUBSET"),
     )
   })
   log.attempt("PLANE_TRIANGULATED_DISK_DELETE_VERTEX_FACE_VERTICES", () => {
-    sthm(@planar_graph.plane_triangulated_disk_delete_vertex_face_vertices())
+    sthm(@planar_graph.thm("PLANE_TRIANGULATED_DISK_DELETE_VERTEX_FACE_VERTICES"))
   })
   log.attempt("FINITE_SIMPLE_GRAPH_EDGE_THROUGH_MEMBER", () => {
-    sthm(@planar_graph.finite_simple_graph_edge_through_member())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_EDGE_THROUGH_MEMBER"))
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_EDGE_INTER_DELETE_VERTEX_CARRIER", () => {
-    sthm(@planar_graph.plane_graph_embedding_edge_inter_delete_vertex_carrier())
+    sthm(@planar_graph.thm("PLANE_GRAPH_EMBEDDING_EDGE_INTER_DELETE_VERTEX_CARRIER"))
   })
   log.attempt("PLANE_GRAPH_DELETE_VERTEX_INCIDENT_EDGE_REMAINDER_CONNECTED", () => {
     sthm(
-      @planar_graph.plane_graph_delete_vertex_incident_edge_remainder_connected(),
+      @planar_graph.thm("PLANE_GRAPH_DELETE_VERTEX_INCIDENT_EDGE_REMAINDER_CONNECTED"),
     )
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_EDGE_MEMBER_POINT", () => {
-    sthm(@planar_graph.plane_graph_embedding_edge_member_point())
+    sthm(@planar_graph.thm("PLANE_GRAPH_EMBEDDING_EDGE_MEMBER_POINT"))
   })
   log.attempt("PLANE_GRAPH_DELETE_VERTEX_REMOVED_CARRIER_SUBSET_COMPONENT", () => {
     sthm(
-      @planar_graph.plane_graph_delete_vertex_removed_carrier_subset_component(),
+      @planar_graph.thm("PLANE_GRAPH_DELETE_VERTEX_REMOVED_CARRIER_SUBSET_COMPONENT"),
     )
   })
   log.attempt("PLANE_GRAPH_DELETE_VERTEX_OTHER_COMPONENT_PERSISTS", () => {
-    sthm(@planar_graph.plane_graph_delete_vertex_other_component_persists())
+    sthm(@planar_graph.thm("PLANE_GRAPH_DELETE_VERTEX_OTHER_COMPONENT_PERSISTS"))
   })
   log.attempt("PLANE_TRIANGULATED_DISK_DELETE_VERTEX_OTHER_FACE_TRIANGULAR", () => {
     sthm(
-      @planar_graph.plane_triangulated_disk_delete_vertex_other_face_triangular(),
+      @planar_graph.thm("PLANE_TRIANGULATED_DISK_DELETE_VERTEX_OTHER_FACE_TRIANGULAR"),
     )
   })
   log.attempt("PLANE_TRIANGULATED_DISK_DELETE_VERTEX", () => {
-    sthm(@planar_graph.plane_triangulated_disk_delete_vertex())
+    sthm(@planar_graph.thm("PLANE_TRIANGULATED_DISK_DELETE_VERTEX"))
   })
   log.attempt("CYCLIC_VERTICES_CYCLIC_DELETE_LAST", () => {
-    sthm(@planar_graph.cyclic_vertices_cyclic_delete_last())
+    sthm(@planar_graph.thm("CYCLIC_VERTICES_CYCLIC_DELETE_LAST"))
   })
   log.attempt("BOUNDARY_NEIGHBORS_OF_LAST_WITHOUT_CHORD", () => {
-    sthm(@planar_graph.boundary_neighbors_of_last_without_chord())
+    sthm(@planar_graph.thm("BOUNDARY_NEIGHBORS_OF_LAST_WITHOUT_CHORD"))
   })
   log.attempt("INJ_CYCLIC_DELETE_LAST", () => {
-    sthm(@planar_graph.inj_cyclic_delete_last())
+    sthm(@planar_graph.thm("INJ_CYCLIC_DELETE_LAST"))
   })
   log.attempt("SIMPLE_GRAPH_CYCLE_CYCLIC_DELETE_LAST", () => {
-    sthm(@planar_graph.simple_graph_cycle_cyclic_delete_last())
+    sthm(@planar_graph.thm("SIMPLE_GRAPH_CYCLE_CYCLIC_DELETE_LAST"))
   })
-  log.attempt("cyclic_reverse", () => sthm(@planar_graph.cyclic_reverse()))
+  log.attempt("cyclic_reverse", () => sthm(@planar_graph.thm("cyclic_reverse")))
   log.attempt("CYCLIC_VERTICES_REVERSE", () => {
-    sthm(@planar_graph.cyclic_vertices_reverse())
+    sthm(@planar_graph.thm("CYCLIC_VERTICES_REVERSE"))
   })
   log.attempt("INJ_CYCLIC_REVERSE", () => {
-    sthm(@planar_graph.inj_cyclic_reverse())
+    sthm(@planar_graph.thm("INJ_CYCLIC_REVERSE"))
   })
   log.attempt("CYCLIC_REVERSE_ENDPOINTS", () => {
-    sthm(@planar_graph.cyclic_reverse_endpoints())
+    sthm(@planar_graph.thm("CYCLIC_REVERSE_ENDPOINTS"))
   })
   log.attempt("CYCLIC_REVERSE_CHAIN", () => {
-    sthm(@planar_graph.cyclic_reverse_chain())
+    sthm(@planar_graph.thm("CYCLIC_REVERSE_CHAIN"))
   })
   log.attempt("NEIGHBOR_PATH_FROM_REVERSED_CYCLIC_CHAIN", () => {
-    sthm(@planar_graph.neighbor_path_from_reversed_cyclic_chain())
+    sthm(@planar_graph.thm("NEIGHBOR_PATH_FROM_REVERSED_CYCLIC_CHAIN"))
   })
   log.attempt("SIMPLE_GRAPH_CYCLE_INDUCED_SUBGRAPH", () => {
-    sthm(@planar_graph.simple_graph_cycle_induced_subgraph())
+    sthm(@planar_graph.thm("SIMPLE_GRAPH_CYCLE_INDUCED_SUBGRAPH"))
   })
   log.attempt("FINITE_SIMPLE_GRAPH_NEIGHBORS_SUBSET_DELETE", () => {
-    sthm(@planar_graph.finite_simple_graph_neighbors_subset_delete())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_NEIGHBORS_SUBSET_DELETE"))
   })
   log.attempt("PLANE_TRIANGULATED_DISK_DELETE_LAST_WITH_NEIGHBOR_PATH", () => {
-    sthm(@planar_graph.plane_triangulated_disk_delete_last_with_neighbor_path())
+    sthm(@planar_graph.thm("PLANE_TRIANGULATED_DISK_DELETE_LAST_WITH_NEIGHBOR_PATH"))
   })
   log.attempt("SIMPLE_GRAPH_CYCLE_CONSECUTIVE_EDGE", () => {
-    sthm(@planar_graph.simple_graph_cycle_consecutive_edge())
+    sthm(@planar_graph.thm("SIMPLE_GRAPH_CYCLE_CONSECUTIVE_EDGE"))
   })
   log.attempt("SIMPLE_GRAPH_CYCLE_CLOSING_EDGE", () => {
-    sthm(@planar_graph.simple_graph_cycle_closing_edge())
+    sthm(@planar_graph.thm("SIMPLE_GRAPH_CYCLE_CLOSING_EDGE"))
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_CYCLE_CHAIN_PATHS", () => {
-    sthm(@planar_graph.plane_graph_embedding_cycle_chain_paths())
+    sthm(@planar_graph.thm("PLANE_GRAPH_EMBEDDING_CYCLE_CHAIN_PATHS"))
   })
   log.attempt("SIMPLE_GRAPH_CYCLE_CHAIN_EDGE_NE_CLOSING", () => {
-    sthm(@planar_graph.simple_graph_cycle_chain_edge_ne_closing())
+    sthm(@planar_graph.thm("SIMPLE_GRAPH_CYCLE_CHAIN_EDGE_NE_CLOSING"))
   })
   log.attempt("SIMPLE_GRAPH_CYCLE_CHAIN_EDGES_DISTINCT", () => {
-    sthm(@planar_graph.simple_graph_cycle_chain_edges_distinct())
+    sthm(@planar_graph.thm("SIMPLE_GRAPH_CYCLE_CHAIN_EDGES_DISTINCT"))
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_EDGE_ENDPOINT_MEMBER", () => {
-    sthm(@planar_graph.plane_graph_embedding_edge_endpoint_member())
+    sthm(@planar_graph.thm("PLANE_GRAPH_EMBEDDING_EDGE_ENDPOINT_MEMBER"))
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_CYCLE_PREFIX_INTER_NEXT", () => {
-    sthm(@planar_graph.plane_graph_embedding_cycle_prefix_inter_next())
+    sthm(@planar_graph.thm("PLANE_GRAPH_EMBEDDING_CYCLE_PREFIX_INTER_NEXT"))
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_CYCLE_PREFIX_ARC", () => {
-    sthm(@planar_graph.plane_graph_embedding_cycle_prefix_arc())
+    sthm(@planar_graph.thm("PLANE_GRAPH_EMBEDDING_CYCLE_PREFIX_ARC"))
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_CYCLE_CHAIN_ENDPOINTS", () => {
-    sthm(@planar_graph.plane_graph_embedding_cycle_chain_endpoints())
+    sthm(@planar_graph.thm("PLANE_GRAPH_EMBEDDING_CYCLE_CHAIN_ENDPOINTS"))
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_CYCLE_CHAIN_INTER_CLOSING_SUBSET", () => {
-    sthm(@planar_graph.plane_graph_embedding_cycle_chain_inter_closing_subset())
+    sthm(@planar_graph.thm("PLANE_GRAPH_EMBEDDING_CYCLE_CHAIN_INTER_CLOSING_SUBSET"))
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_CYCLE_CHAIN_INTER_CLOSING", () => {
-    sthm(@planar_graph.plane_graph_embedding_cycle_chain_inter_closing())
+    sthm(@planar_graph.thm("PLANE_GRAPH_EMBEDDING_CYCLE_CHAIN_INTER_CLOSING"))
   })
   log.attempt("CYCLIC_EDGES_CHAIN_CLOSING", () => {
-    sthm(@planar_graph.cyclic_edges_chain_closing())
+    sthm(@planar_graph.thm("CYCLIC_EDGES_CHAIN_CLOSING"))
   })
   log.attempt("PLANE_GRAPH_CYCLE_CARRIER_DECOMPOSITION", () => {
-    sthm(@planar_graph.plane_graph_cycle_carrier_decomposition())
+    sthm(@planar_graph.thm("PLANE_GRAPH_CYCLE_CARRIER_DECOMPOSITION"))
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_SIMPLE_CYCLE_JORDAN_EXACT", () => {
-    sthm(@planar_graph.plane_graph_embedding_simple_cycle_jordan_exact())
+    sthm(@planar_graph.thm("PLANE_GRAPH_EMBEDDING_SIMPLE_CYCLE_JORDAN_EXACT"))
   })
   log.attempt("EDGE_IMAGE_UNIONS_SUBSET_PLANE_GRAPH_CARRIER", () => {
-    sthm(@planar_graph.edge_image_unions_subset_plane_graph_carrier())
+    sthm(@planar_graph.thm("EDGE_IMAGE_UNIONS_SUBSET_PLANE_GRAPH_CARRIER"))
   })
   log.attempt("PLANE_TRIANGULATED_DISK_OUTER_JORDAN_SIDE", () => {
-    sthm(@planar_graph.plane_triangulated_disk_outer_jordan_side())
+    sthm(@planar_graph.thm("PLANE_TRIANGULATED_DISK_OUTER_JORDAN_SIDE"))
   })
   log.attempt("OPEN_CONNECTED_SUBSET_EQ_OF_FRONTIER_DISJOINT", () => {
-    sthm(@planar_graph.open_connected_subset_eq_of_frontier_disjoint())
+    sthm(@planar_graph.thm("OPEN_CONNECTED_SUBSET_EQ_OF_FRONTIER_DISJOINT"))
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_CYCLE_VERTICES_SUBSET_CARRIER", () => {
-    sthm(@planar_graph.plane_graph_embedding_cycle_vertices_subset_carrier())
+    sthm(@planar_graph.thm("PLANE_GRAPH_EMBEDDING_CYCLE_VERTICES_SUBSET_CARRIER"))
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_CHORDLESS_CYCLE_INDUCED_CARRIER", () => {
-    sthm(@planar_graph.plane_graph_embedding_chordless_cycle_induced_carrier())
+    sthm(@planar_graph.thm("PLANE_GRAPH_EMBEDDING_CHORDLESS_CYCLE_INDUCED_CARRIER"))
   })
   log.attempt("PLANE_TRIANGULATED_DISK_OUTER_EQ_JORDAN_SIDE", () => {
-    sthm(@planar_graph.plane_triangulated_disk_outer_eq_jordan_side())
+    sthm(@planar_graph.thm("PLANE_TRIANGULATED_DISK_OUTER_EQ_JORDAN_SIDE"))
   })
   log.attempt("SIMPLE_GRAPH_CYCLE_NO_CHORDS_EQ_INDUCED_EDGES", () => {
-    sthm(@planar_graph.simple_graph_cycle_no_chords_eq_induced_edges())
+    sthm(@planar_graph.thm("SIMPLE_GRAPH_CYCLE_NO_CHORDS_EQ_INDUCED_EDGES"))
   })
   log.attempt("SIMPLE_GRAPH_CYCLE_3_INDUCED_EDGES", () => {
-    sthm(@planar_graph.simple_graph_cycle_3_induced_edges())
+    sthm(@planar_graph.thm("SIMPLE_GRAPH_CYCLE_3_INDUCED_EDGES"))
   })
   log.attempt("OPEN_JORDAN_COMPLEMENT_COMPONENT_EQ_SIDE", () => {
-    sthm(@planar_graph.open_jordan_complement_component_eq_side())
+    sthm(@planar_graph.thm("OPEN_JORDAN_COMPLEMENT_COMPONENT_EQ_SIDE"))
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_TRIANGULAR_FACE_JORDAN_SIDE", () => {
-    sthm(@planar_graph.plane_graph_embedding_triangular_face_jordan_side())
+    sthm(@planar_graph.thm("PLANE_GRAPH_EMBEDDING_TRIANGULAR_FACE_JORDAN_SIDE"))
   })
   log.attempt("CLOSED_EMPTY_INTERIOR_JORDAN_SIDE_DENSE", () => {
-    sthm(@planar_graph.closed_empty_interior_jordan_side_dense())
+    sthm(@planar_graph.thm("CLOSED_EMPTY_INTERIOR_JORDAN_SIDE_DENSE"))
   })
   log.attempt("CLOSED_EMPTY_INTERIOR_JORDAN_SIDE_INCIDENT_COMPONENT", () => {
-    sthm(@planar_graph.closed_empty_interior_jordan_side_incident_component())
+    sthm(@planar_graph.thm("CLOSED_EMPTY_INTERIOR_JORDAN_SIDE_INCIDENT_COMPONENT"))
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_JORDAN_SIDE_INCIDENT_COMPONENT", () => {
-    sthm(@planar_graph.plane_graph_embedding_jordan_side_incident_component())
+    sthm(@planar_graph.thm("PLANE_GRAPH_EMBEDDING_JORDAN_SIDE_INCIDENT_COMPONENT"))
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_TRIANGULAR_FACE_OPPOSITE_EDGE", () => {
-    sthm(@planar_graph.plane_graph_embedding_triangular_face_opposite_edge())
+    sthm(@planar_graph.thm("PLANE_GRAPH_EMBEDDING_TRIANGULAR_FACE_OPPOSITE_EDGE"))
   })
   log.attempt("PLANE_TRIANGULATED_DISK_TRIANGULAR_FACE_OPPOSITE_EDGE", () => {
-    sthm(@planar_graph.plane_triangulated_disk_triangular_face_opposite_edge())
+    sthm(@planar_graph.thm("PLANE_TRIANGULATED_DISK_TRIANGULAR_FACE_OPPOSITE_EDGE"))
   })
   log.attempt("PAIR_SET_EQ_DISTINCT", () => {
-    sthm(@planar_graph.pair_set_eq_distinct())
+    sthm(@planar_graph.thm("PAIR_SET_EQ_DISTINCT"))
   })
   log.attempt("UNIT_HORIZONTAL_SEGMENT_AT_MOST_TWO_INCIDENT_COMPONENTS", () => {
     sthm(
-      @planar_graph.unit_horizontal_segment_at_most_two_incident_components(),
+      @planar_graph.thm("UNIT_HORIZONTAL_SEGMENT_AT_MOST_TWO_INCIDENT_COMPONENTS"),
     )
   })
   log.attempt("ARC_AT_MOST_TWO_INCIDENT_COMPONENTS", () => {
-    sthm(@planar_graph.arc_at_most_two_incident_components())
+    sthm(@planar_graph.thm("ARC_AT_MOST_TWO_INCIDENT_COMPONENTS"))
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_EDGE_AT_MOST_TWO_INCIDENT_COMPONENTS", () => {
     sthm(
-      @planar_graph.plane_graph_embedding_edge_at_most_two_incident_components(),
+      @planar_graph.thm("PLANE_GRAPH_EMBEDDING_EDGE_AT_MOST_TWO_INCIDENT_COMPONENTS"),
     )
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_EDGE_INTERIOR_NONEMPTY", () => {
-    sthm(@planar_graph.plane_graph_embedding_edge_interior_nonempty())
+    sthm(@planar_graph.thm("PLANE_GRAPH_EMBEDDING_EDGE_INTERIOR_NONEMPTY"))
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_EDGE_AT_MOST_TWO_INCIDENT_FACES", () => {
-    sthm(@planar_graph.plane_graph_embedding_edge_at_most_two_incident_faces())
+    sthm(@planar_graph.thm("PLANE_GRAPH_EMBEDDING_EDGE_AT_MOST_TWO_INCIDENT_FACES"))
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_OTHER_INCIDENT_FACE_UNIQUE", () => {
-    sthm(@planar_graph.plane_graph_embedding_other_incident_face_unique())
+    sthm(@planar_graph.thm("PLANE_GRAPH_EMBEDDING_OTHER_INCIDENT_FACE_UNIQUE"))
   })
   log.attempt("CONNECTED_FINITE_CLOSED_COVER_CROSSING", () => {
-    sthm(@planar_graph.connected_finite_closed_cover_crossing())
+    sthm(@planar_graph.thm("CONNECTED_FINITE_CLOSED_COVER_CROSSING"))
   })
   log.attempt("CONNECTED_COMPLEMENT_COMPONENT_DELETE_2", () => {
-    sthm(@planar_graph.connected_complement_component_delete_2())
+    sthm(@planar_graph.thm("CONNECTED_COMPLEMENT_COMPONENT_DELETE_2"))
   })
   log.attempt("PLANE_GRAPH_CARRIER_DELETE_VERTEX_POINT_ON_INCIDENT_EDGE", () => {
     sthm(
-      @planar_graph.plane_graph_carrier_delete_vertex_point_on_incident_edge(),
+      @planar_graph.thm("PLANE_GRAPH_CARRIER_DELETE_VERTEX_POINT_ON_INCIDENT_EDGE"),
     )
   })
   log.attempt(
     "PLANE_TRIANGULATED_DISK_DELETE_VERTEX_INCIDENT_FACE_CLOSURE_COVER",
     () => {
       sthm(
-        @planar_graph.plane_triangulated_disk_delete_vertex_incident_face_closure_cover(),
+        @planar_graph.thm("PLANE_TRIANGULATED_DISK_DELETE_VERTEX_INCIDENT_FACE_CLOSURE_COVER"),
       )
     },
   )
   log.attempt("DISTINCT_COMPONENT_CLOSURES_INTER_SUBSET_FRONTIERS", () => {
-    sthm(@planar_graph.distinct_component_closures_inter_subset_frontiers())
+    sthm(@planar_graph.thm("DISTINCT_COMPONENT_CLOSURES_INTER_SUBSET_FRONTIERS"))
   })
   log.attempt("PLANE_TRIANGULATED_DISK_INCIDENT_FACE_PATCH_INTERSECTION_EDGE", () => {
     sthm(
-      @planar_graph.plane_triangulated_disk_incident_face_patch_intersection_edge(),
+      @planar_graph.thm("PLANE_TRIANGULATED_DISK_INCIDENT_FACE_PATCH_INTERSECTION_EDGE"),
     )
   })
   log.attempt("PLANE_TRIANGULATED_DISK_DELETE_VERTEX_INCIDENT_FACE_SUBSET", () => {
     sthm(
-      @planar_graph.plane_triangulated_disk_delete_vertex_incident_face_subset(),
+      @planar_graph.thm("PLANE_TRIANGULATED_DISK_DELETE_VERTEX_INCIDENT_FACE_SUBSET"),
     )
   })
   log.attempt("plane_graph_incident_faces", () => {
-    sthm(@planar_graph.plane_graph_incident_faces())
+    sthm(@planar_graph.thm("plane_graph_incident_faces"))
   })
   log.attempt("PLANE_TRIANGULATED_DISK_INCIDENT_FACES_CROSS_PARTITION", () => {
-    sthm(@planar_graph.plane_triangulated_disk_incident_faces_cross_partition())
+    sthm(@planar_graph.thm("PLANE_TRIANGULATED_DISK_INCIDENT_FACES_CROSS_PARTITION"))
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_FRONTIER_EDGE_SUBSET_FACE_VERTICES", () => {
     sthm(
-      @planar_graph.plane_graph_embedding_frontier_edge_subset_face_vertices(),
+      @planar_graph.thm("PLANE_GRAPH_EMBEDDING_FRONTIER_EDGE_SUBSET_FACE_VERTICES"),
     )
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_TRIANGULAR_FACE_FRONTIER_EDGE", () => {
-    sthm(@planar_graph.plane_graph_embedding_triangular_face_frontier_edge())
+    sthm(@planar_graph.thm("PLANE_GRAPH_EMBEDDING_TRIANGULAR_FACE_FRONTIER_EDGE"))
   })
   log.attempt("TRIANGLE_CYCLIC_EDGE_AT_0", () => {
-    sthm(@planar_graph.triangle_cyclic_edge_at_0())
+    sthm(@planar_graph.thm("TRIANGLE_CYCLIC_EDGE_AT_0"))
   })
   log.attempt("TRIANGLE_CYCLIC_EDGE_AT_1", () => {
-    sthm(@planar_graph.triangle_cyclic_edge_at_1())
+    sthm(@planar_graph.thm("TRIANGLE_CYCLIC_EDGE_AT_1"))
   })
   log.attempt("TRIANGLE_CYCLIC_EDGE_AT_2", () => {
-    sthm(@planar_graph.triangle_cyclic_edge_at_2())
+    sthm(@planar_graph.thm("TRIANGLE_CYCLIC_EDGE_AT_2"))
   })
   log.attempt("PLANE_TRIANGULATED_DISK_OUTER_FRONTIER_EDGE_AT_LAST", () => {
-    sthm(@planar_graph.plane_triangulated_disk_outer_frontier_edge_at_last())
+    sthm(@planar_graph.thm("PLANE_TRIANGULATED_DISK_OUTER_FRONTIER_EDGE_AT_LAST"))
   })
   log.attempt("plane_graph_face_adjacent_at", () => {
-    sthm(@planar_graph.plane_graph_face_adjacent_at())
+    sthm(@planar_graph.thm("plane_graph_face_adjacent_at"))
   })
   log.attempt("PLANE_TRIANGULATED_DISK_INCIDENT_FACE_ADJACENCY_DEGREE_2", () => {
     sthm(
-      @planar_graph.plane_triangulated_disk_incident_face_adjacency_degree_2(),
+      @planar_graph.thm("PLANE_TRIANGULATED_DISK_INCIDENT_FACE_ADJACENCY_DEGREE_2"),
     )
   })
   log.attempt("FINITE_PLANE_GRAPH_INCIDENT_FACES", () => {
-    sthm(@planar_graph.finite_plane_graph_incident_faces())
+    sthm(@planar_graph.thm("FINITE_PLANE_GRAPH_INCIDENT_FACES"))
   })
   log.attempt("PLANE_GRAPH_FACE_ADJACENT_AT_SYM", () => {
-    sthm(@planar_graph.plane_graph_face_adjacent_at_sym())
+    sthm(@planar_graph.thm("PLANE_GRAPH_FACE_ADJACENT_AT_SYM"))
   })
   log.attempt("PLANE_GRAPH_FACE_ADJACENT_AT_IRREFL", () => {
-    sthm(@planar_graph.plane_graph_face_adjacent_at_irrefl())
+    sthm(@planar_graph.thm("PLANE_GRAPH_FACE_ADJACENT_AT_IRREFL"))
   })
   log.attempt("PLANE_TRIANGULATED_DISK_OUTER_INCIDENT_FACE", () => {
-    sthm(@planar_graph.plane_triangulated_disk_outer_incident_face())
+    sthm(@planar_graph.thm("PLANE_TRIANGULATED_DISK_OUTER_INCIDENT_FACE"))
   })
   log.attempt("PLANE_TRIANGULATED_DISK_INCIDENT_FACE_ADJACENCY_CONNECTED", () => {
     sthm(
-      @planar_graph.plane_triangulated_disk_incident_face_adjacency_connected(),
+      @planar_graph.thm("PLANE_TRIANGULATED_DISK_INCIDENT_FACE_ADJACENCY_CONNECTED"),
     )
   })
   log.attempt("finite_relation_path", () => {
-    sthm(@planar_graph.finite_relation_path())
+    sthm(@planar_graph.thm("finite_relation_path"))
   })
   log.attempt("FINITE_RELATION_PATH_APPEND", () => {
-    sthm(@planar_graph.finite_relation_path_append())
+    sthm(@planar_graph.thm("FINITE_RELATION_PATH_APPEND"))
   })
   log.attempt("FINITE_RELATION_PATH_PREPEND", () => {
-    sthm(@planar_graph.finite_relation_path_prepend())
+    sthm(@planar_graph.thm("FINITE_RELATION_PATH_PREPEND"))
   })
   log.attempt("FINITE_RELATION_PATH_LENGTH_LE", () => {
-    sthm(@planar_graph.finite_relation_path_length_le())
+    sthm(@planar_graph.thm("FINITE_RELATION_PATH_LENGTH_LE"))
   })
   log.attempt("FINITE_CONNECTED_DEGREE_2_RELATION_SPANNING_PATH", () => {
-    sthm(@planar_graph.finite_connected_degree_2_relation_spanning_path())
+    sthm(@planar_graph.thm("FINITE_CONNECTED_DEGREE_2_RELATION_SPANNING_PATH"))
   })
   log.attempt("PLANE_TRIANGULATED_DISK_INCIDENT_FACE_ADJACENCY_SPANNING_PATH", () => {
     sthm(
-      @planar_graph.plane_triangulated_disk_incident_face_adjacency_spanning_path(),
+      @planar_graph.thm("PLANE_TRIANGULATED_DISK_INCIDENT_FACE_ADJACENCY_SPANNING_PATH"),
     )
   })
   log.attempt(
     "PLANE_TRIANGULATED_DISK_INCIDENT_FACE_ADJACENCY_SPANNING_PATH_OUTER",
     () => {
       sthm(
-        @planar_graph.plane_triangulated_disk_incident_face_adjacency_spanning_path_outer(),
+        @planar_graph.thm("PLANE_TRIANGULATED_DISK_INCIDENT_FACE_ADJACENCY_SPANNING_PATH_OUTER"),
       )
     },
   )
   log.attempt("FINITE_RELATION_PATH_CYCLIC_OFFSET", () => {
-    sthm(@planar_graph.finite_relation_path_cyclic_offset())
+    sthm(@planar_graph.thm("FINITE_RELATION_PATH_CYCLIC_OFFSET"))
   })
   log.attempt("FINITE_RELATION_PATH_ENDPOINTS_RELATED", () => {
-    sthm(@planar_graph.finite_relation_path_endpoints_related())
+    sthm(@planar_graph.thm("FINITE_RELATION_PATH_ENDPOINTS_RELATED"))
   })
   log.attempt("SIMPLE_GRAPH_CYCLE_3_TWO_EDGES_AT_VERTEX", () => {
-    sthm(@planar_graph.simple_graph_cycle_3_two_edges_at_vertex())
+    sthm(@planar_graph.thm("SIMPLE_GRAPH_CYCLE_3_TWO_EDGES_AT_VERTEX"))
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_TRIANGULAR_FACE_EDGE_FRONTIER", () => {
-    sthm(@planar_graph.plane_graph_embedding_triangular_face_edge_frontier())
+    sthm(@planar_graph.thm("PLANE_GRAPH_EMBEDDING_TRIANGULAR_FACE_EDGE_FRONTIER"))
   })
   log.attempt("PLANE_TRIANGULATED_DISK_INTERNAL_FACE_TWO_EDGE_ADJACENCIES", () => {
     sthm(
-      @planar_graph.plane_triangulated_disk_internal_face_two_edge_adjacencies(),
+      @planar_graph.thm("PLANE_TRIANGULATED_DISK_INTERNAL_FACE_TWO_EDGE_ADJACENCIES"),
     )
   })
-  log.attempt("TWO_CHOICES_COVER", () => sthm(@planar_graph.two_choices_cover()))
+  log.attempt("TWO_CHOICES_COVER", () => sthm(@planar_graph.thm("TWO_CHOICES_COVER")))
   log.attempt("TRIANGLE_INCIDENT_EDGE_CHOICE", () => {
-    sthm(@planar_graph.triangle_incident_edge_choice())
+    sthm(@planar_graph.thm("TRIANGLE_INCIDENT_EDGE_CHOICE"))
   })
   log.attempt("PLANE_TRIANGULATED_DISK_INCIDENT_FACE_FRONTIER_EDGE_CHOICE", () => {
     sthm(
-      @planar_graph.plane_triangulated_disk_incident_face_frontier_edge_choice(),
+      @planar_graph.thm("PLANE_TRIANGULATED_DISK_INCIDENT_FACE_FRONTIER_EDGE_CHOICE"),
     )
   })
   log.attempt(
     "PLANE_TRIANGULATED_DISK_INCIDENT_FACE_SHARED_TWO_EDGES_NEIGHBORS",
     () => {
       sthm(
-        @planar_graph.plane_triangulated_disk_incident_face_shared_two_edges_neighbors(),
+        @planar_graph.thm("PLANE_TRIANGULATED_DISK_INCIDENT_FACE_SHARED_TWO_EDGES_NEIGHBORS"),
       )
     },
   )
@@ -1545,98 +1545,98 @@ test "Autoformalization/planar_graph matches Autoformalization/planar_graph.ml" 
     "PLANE_TRIANGULATED_DISK_INCIDENT_FACE_SHARED_TWO_EDGES_EXHAUST",
     () => {
       sthm(
-        @planar_graph.plane_triangulated_disk_incident_face_shared_two_edges_exhaust(),
+        @planar_graph.thm("PLANE_TRIANGULATED_DISK_INCIDENT_FACE_SHARED_TWO_EDGES_EXHAUST"),
       )
     },
   )
   log.attempt("CYCLIC_SECOND_SUCCESSOR_NE", () => {
-    sthm(@planar_graph.cyclic_second_successor_ne())
+    sthm(@planar_graph.thm("CYCLIC_SECOND_SUCCESSOR_NE"))
   })
   log.attempt("CYCLIC_SUCCESSOR_NO_TWO_CYCLE", () => {
-    sthm(@planar_graph.cyclic_successor_no_two_cycle())
+    sthm(@planar_graph.thm("CYCLIC_SUCCESSOR_NO_TWO_CYCLE"))
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_EDGE_INCIDENT_FACE_CHOICE", () => {
-    sthm(@planar_graph.plane_graph_embedding_edge_incident_face_choice())
+    sthm(@planar_graph.thm("PLANE_GRAPH_EMBEDDING_EDGE_INCIDENT_FACE_CHOICE"))
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_EDGE_INCIDENT_COMPONENT_FRONTIER", () => {
-    sthm(@planar_graph.plane_graph_embedding_edge_incident_component_frontier())
+    sthm(@planar_graph.thm("PLANE_GRAPH_EMBEDDING_EDGE_INCIDENT_COMPONENT_FRONTIER"))
   })
   log.attempt("CYCLIC_INDEX_HAS_PREDECESSOR", () => {
-    sthm(@planar_graph.cyclic_index_has_predecessor())
+    sthm(@planar_graph.thm("CYCLIC_INDEX_HAS_PREDECESSOR"))
   })
   log.attempt("PLANE_GRAPH_FACE_ADJACENT_CYCLE_EDGES_INJ", () => {
-    sthm(@planar_graph.plane_graph_face_adjacent_cycle_edges_inj())
+    sthm(@planar_graph.thm("PLANE_GRAPH_FACE_ADJACENT_CYCLE_EDGES_INJ"))
   })
   log.attempt("PLANE_TRIANGULATED_DISK_INCIDENT_FACE_CYCLE_EDGES_ENUMERATE", () => {
     sthm(
-      @planar_graph.plane_triangulated_disk_incident_face_cycle_edges_enumerate(),
+      @planar_graph.thm("PLANE_TRIANGULATED_DISK_INCIDENT_FACE_CYCLE_EDGES_ENUMERATE"),
     )
   })
   log.attempt("PLANE_TRIANGULATED_DISK_OUTER_EDGE_OPPOSITE_FACE_FRONTIER", () => {
     sthm(
-      @planar_graph.plane_triangulated_disk_outer_edge_opposite_face_frontier(),
+      @planar_graph.thm("PLANE_TRIANGULATED_DISK_OUTER_EDGE_OPPOSITE_FACE_FRONTIER"),
     )
   })
   log.attempt(
     "PLANE_TRIANGULATED_DISK_OUTER_FACE_TWO_EDGE_ADJACENCIES_FRONTIER",
     () => {
       sthm(
-        @planar_graph.plane_triangulated_disk_outer_face_two_edge_adjacencies_frontier(),
+        @planar_graph.thm("PLANE_TRIANGULATED_DISK_OUTER_FACE_TWO_EDGE_ADJACENCIES_FRONTIER"),
       )
     },
   )
   log.attempt("CARD_SUBSET_PAIR_LE_2", () => {
-    sthm(@planar_graph.card_subset_pair_le_2())
+    sthm(@planar_graph.thm("CARD_SUBSET_PAIR_LE_2"))
   })
   log.attempt("PLANE_TRIANGULATED_DISK_INCIDENT_FACE_OPPOSITES_DISTINCT", () => {
     sthm(
-      @planar_graph.plane_triangulated_disk_incident_face_opposites_distinct(),
+      @planar_graph.thm("PLANE_TRIANGULATED_DISK_INCIDENT_FACE_OPPOSITES_DISTINCT"),
     )
   })
   log.attempt("PLANE_TRIANGULATED_DISK_INCIDENT_FACE_DEGREE_AT_LEAST_2", () => {
     sthm(
-      @planar_graph.plane_triangulated_disk_incident_face_degree_at_least_2(),
+      @planar_graph.thm("PLANE_TRIANGULATED_DISK_INCIDENT_FACE_DEGREE_AT_LEAST_2"),
     )
   })
   log.attempt("PLANE_TRIANGULATED_DISK_INCIDENT_FACE_PATH_ENDPOINTS_ADJACENT", () => {
     sthm(
-      @planar_graph.plane_triangulated_disk_incident_face_path_endpoints_adjacent(),
+      @planar_graph.thm("PLANE_TRIANGULATED_DISK_INCIDENT_FACE_PATH_ENDPOINTS_ADJACENT"),
     )
   })
   log.attempt("FINITE_RELATION_PATH_COVERAGE_CARD", () => {
-    sthm(@planar_graph.finite_relation_path_coverage_card())
+    sthm(@planar_graph.thm("FINITE_RELATION_PATH_COVERAGE_CARD"))
   })
   log.attempt(
     "PLANE_TRIANGULATED_DISK_INCIDENT_FACE_ADJACENCY_SPANNING_CYCLE_OUTER",
     () => {
       sthm(
-        @planar_graph.plane_triangulated_disk_incident_face_adjacency_spanning_cycle_outer(),
+        @planar_graph.thm("PLANE_TRIANGULATED_DISK_INCIDENT_FACE_ADJACENCY_SPANNING_CYCLE_OUTER"),
       )
     },
   )
   log.attempt("FINITE_RELATION_PATH_CYCLIC_CHAIN", () => {
-    sthm(@planar_graph.finite_relation_path_cyclic_chain())
+    sthm(@planar_graph.thm("FINITE_RELATION_PATH_CYCLIC_CHAIN"))
   })
   log.attempt("PLANE_GRAPH_FACE_ADJACENT_CYCLE_EDGE_SELECTION", () => {
-    sthm(@planar_graph.plane_graph_face_adjacent_cycle_edge_selection())
+    sthm(@planar_graph.thm("PLANE_GRAPH_FACE_ADJACENT_CYCLE_EDGE_SELECTION"))
   })
   log.attempt("PLANE_TRIANGULATED_DISK_INCIDENT_FACE_EDGE_CYCLE_OUTER", () => {
-    sthm(@planar_graph.plane_triangulated_disk_incident_face_edge_cycle_outer())
+    sthm(@planar_graph.thm("PLANE_TRIANGULATED_DISK_INCIDENT_FACE_EDGE_CYCLE_OUTER"))
   })
   log.attempt("FINITE_RELATION_PATH_REVERSE", () => {
-    sthm(@planar_graph.finite_relation_path_reverse())
+    sthm(@planar_graph.thm("FINITE_RELATION_PATH_REVERSE"))
   })
   log.attempt("FINITE_RELATION_PATH_ENDPOINTS_RELATED_AT_FIRST", () => {
-    sthm(@planar_graph.finite_relation_path_endpoints_related_at_first())
+    sthm(@planar_graph.thm("FINITE_RELATION_PATH_ENDPOINTS_RELATED_AT_FIRST"))
   })
   log.attempt("FINITE_RELATION_PATH_ENDPOINTS_RELATED_AT_EITHER", () => {
-    sthm(@planar_graph.finite_relation_path_endpoints_related_at_either())
+    sthm(@planar_graph.thm("FINITE_RELATION_PATH_ENDPOINTS_RELATED_AT_EITHER"))
   })
   log.attempt(
     "PLANE_TRIANGULATED_DISK_INTERNAL_INCIDENT_FACE_DEGREE_AT_LEAST_2",
     () => {
       sthm(
-        @planar_graph.plane_triangulated_disk_internal_incident_face_degree_at_least_2(),
+        @planar_graph.thm("PLANE_TRIANGULATED_DISK_INTERNAL_INCIDENT_FACE_DEGREE_AT_LEAST_2"),
       )
     },
   )
@@ -1644,21 +1644,21 @@ test "Autoformalization/planar_graph matches Autoformalization/planar_graph.ml" 
     "PLANE_TRIANGULATED_DISK_INCIDENT_FACE_PATH_ENDPOINTS_ADJACENT_CHORDLESS",
     () => {
       sthm(
-        @planar_graph.plane_triangulated_disk_incident_face_path_endpoints_adjacent_chordless(),
+        @planar_graph.thm("PLANE_TRIANGULATED_DISK_INCIDENT_FACE_PATH_ENDPOINTS_ADJACENT_CHORDLESS"),
       )
     },
   )
-  log.attempt("CARD_TRIPLE_EQ_3", () => sthm(@planar_graph.card_triple_eq_3()))
+  log.attempt("CARD_TRIPLE_EQ_3", () => sthm(@planar_graph.thm("CARD_TRIPLE_EQ_3")))
   log.attempt("PLANE_TRIANGULATED_DISK_INCIDENT_EDGE_OUTER_FRONTIER_SMALL", () => {
     sthm(
-      @planar_graph.plane_triangulated_disk_incident_edge_outer_frontier_small(),
+      @planar_graph.thm("PLANE_TRIANGULATED_DISK_INCIDENT_EDGE_OUTER_FRONTIER_SMALL"),
     )
   })
   log.attempt(
     "PLANE_TRIANGULATED_DISK_INCIDENT_FACE_SPANNING_CYCLE_OUTER_CHORDLESS",
     () => {
       sthm(
-        @planar_graph.plane_triangulated_disk_incident_face_spanning_cycle_outer_chordless(),
+        @planar_graph.thm("PLANE_TRIANGULATED_DISK_INCIDENT_FACE_SPANNING_CYCLE_OUTER_CHORDLESS"),
       )
     },
   )
@@ -1666,2066 +1666,2066 @@ test "Autoformalization/planar_graph matches Autoformalization/planar_graph.ml" 
     "PLANE_TRIANGULATED_DISK_CHORDLESS_OUTER_FRONTIER_EDGES_AT_LAST",
     () => {
       sthm(
-        @planar_graph.plane_triangulated_disk_chordless_outer_frontier_edges_at_last(),
+        @planar_graph.thm("PLANE_TRIANGULATED_DISK_CHORDLESS_OUTER_FRONTIER_EDGES_AT_LAST"),
       )
     },
   )
   log.attempt("FINITE_SIMPLE_GRAPH_ENDPOINT_FUNCTIONS", () => {
-    sthm(@planar_graph.finite_simple_graph_endpoint_functions())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_ENDPOINT_FUNCTIONS"))
   })
   log.attempt("RADIALIZED_EDGE_OTHER_ENDPOINT_PAIR", () => {
-    sthm(@planar_graph.radialized_edge_other_endpoint_pair())
+    sthm(@planar_graph.thm("RADIALIZED_EDGE_OTHER_ENDPOINT_PAIR"))
   })
   log.attempt("CYCLIC_INCIDENT_EDGES_NEIGHBOR_ENUMERATION", () => {
-    sthm(@planar_graph.cyclic_incident_edges_neighbor_enumeration())
+    sthm(@planar_graph.thm("CYCLIC_INCIDENT_EDGES_NEIGHBOR_ENUMERATION"))
   })
   log.attempt("SIMPLE_GRAPH_CYCLE_3_DISTINCT_VERTICES_EDGE", () => {
-    sthm(@planar_graph.simple_graph_cycle_3_distinct_vertices_edge())
+    sthm(@planar_graph.thm("SIMPLE_GRAPH_CYCLE_3_DISTINCT_VERTICES_EDGE"))
   })
   log.attempt(
     "PLANE_TRIANGULATED_DISK_INTERNAL_FACE_INCIDENT_EDGE_ENDPOINTS_ADJACENT",
     () => {
       sthm(
-        @planar_graph.plane_triangulated_disk_internal_face_incident_edge_endpoints_adjacent(),
+        @planar_graph.thm("PLANE_TRIANGULATED_DISK_INTERNAL_FACE_INCIDENT_EDGE_ENDPOINTS_ADJACENT"),
       )
     },
   )
   log.attempt("CYCLIC_CHAIN_ENDPOINT_PAIR_TO_NEIGHBOR_PATH", () => {
-    sthm(@planar_graph.cyclic_chain_endpoint_pair_to_neighbor_path())
+    sthm(@planar_graph.thm("CYCLIC_CHAIN_ENDPOINT_PAIR_TO_NEIGHBOR_PATH"))
   })
   log.attempt("PLANE_TRIANGULATED_DISK_INCIDENT_FACE_CYCLE_OUTER_EDGE_PAIR", () => {
     sthm(
-      @planar_graph.plane_triangulated_disk_incident_face_cycle_outer_edge_pair(),
+      @planar_graph.thm("PLANE_TRIANGULATED_DISK_INCIDENT_FACE_CYCLE_OUTER_EDGE_PAIR"),
     )
   })
   log.attempt("PLANE_TRIANGULATED_DISK_INCIDENT_FACE_CYCLE_NEIGHBOR_PATH", () => {
     sthm(
-      @planar_graph.plane_triangulated_disk_incident_face_cycle_neighbor_path(),
+      @planar_graph.thm("PLANE_TRIANGULATED_DISK_INCIDENT_FACE_CYCLE_NEIGHBOR_PATH"),
     )
   })
   log.attempt("PLANE_TRIANGULATED_DISK_DELETE_LAST_LARGE_INCIDENT_FACE_CYCLE", () => {
     sthm(
-      @planar_graph.plane_triangulated_disk_delete_last_large_incident_face_cycle(),
+      @planar_graph.thm("PLANE_TRIANGULATED_DISK_DELETE_LAST_LARGE_INCIDENT_FACE_CYCLE"),
     )
   })
-  log.attempt("CYCLIC_INDICES_2", () => sthm(@planar_graph.cyclic_indices_2()))
-  log.attempt("CYCLIC_VERTICES_2", () => sthm(@planar_graph.cyclic_vertices_2()))
+  log.attempt("CYCLIC_INDICES_2", () => sthm(@planar_graph.thm("CYCLIC_INDICES_2")))
+  log.attempt("CYCLIC_VERTICES_2", () => sthm(@planar_graph.thm("CYCLIC_VERTICES_2")))
   log.attempt("PLANE_TRIANGULATED_DISK_TWO_INCIDENT_FACES_DATA", () => {
-    sthm(@planar_graph.plane_triangulated_disk_two_incident_faces_data())
+    sthm(@planar_graph.thm("PLANE_TRIANGULATED_DISK_TWO_INCIDENT_FACES_DATA"))
   })
   log.attempt("FINITE_SIMPLE_GRAPH_TWO_INCIDENT_EDGES_NEIGHBORS", () => {
-    sthm(@planar_graph.finite_simple_graph_two_incident_edges_neighbors())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_TWO_INCIDENT_EDGES_NEIGHBORS"))
   })
   log.attempt("TWO_VERTEX_NEIGHBOR_PATH", () => {
-    sthm(@planar_graph.two_vertex_neighbor_path())
+    sthm(@planar_graph.thm("TWO_VERTEX_NEIGHBOR_PATH"))
   })
   log.attempt("PLANE_TRIANGULATED_DISK_DELETE_LAST_TWO_INCIDENT_FACES", () => {
-    sthm(@planar_graph.plane_triangulated_disk_delete_last_two_incident_faces())
+    sthm(@planar_graph.thm("PLANE_TRIANGULATED_DISK_DELETE_LAST_TWO_INCIDENT_FACES"))
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_VERTEX_ON_EDGE", () => {
-    sthm(@planar_graph.plane_graph_embedding_vertex_on_edge())
+    sthm(@planar_graph.thm("PLANE_GRAPH_EMBEDDING_VERTEX_ON_EDGE"))
   })
   log.attempt(
     "PLANE_TRIANGULATED_DISK_TRIANGULAR_BOUNDARY_TWO_FACES_VERTICES",
     () => {
       sthm(
-        @planar_graph.plane_triangulated_disk_triangular_boundary_two_faces_vertices(),
+        @planar_graph.thm("PLANE_TRIANGULATED_DISK_TRIANGULAR_BOUNDARY_TWO_FACES_VERTICES"),
       )
     },
   )
   log.attempt("PLANE_TRIANGULATED_DISK_TWO_FACES_BOUNDARY_LENGTH", () => {
-    sthm(@planar_graph.plane_triangulated_disk_two_faces_boundary_length())
+    sthm(@planar_graph.thm("PLANE_TRIANGULATED_DISK_TWO_FACES_BOUNDARY_LENGTH"))
   })
   log.attempt("PLANE_TRIANGULATED_DISK_LAST_INCIDENT_FACES_CARD_AT_LEAST_2", () => {
     sthm(
-      @planar_graph.plane_triangulated_disk_last_incident_faces_card_at_least_2(),
+      @planar_graph.thm("PLANE_TRIANGULATED_DISK_LAST_INCIDENT_FACES_CARD_AT_LEAST_2"),
     )
   })
   log.attempt("PLANE_TRIANGULATED_DISK_DELETE_LAST_CHORDLESS", () => {
-    sthm(@planar_graph.plane_triangulated_disk_delete_last_chordless())
+    sthm(@planar_graph.thm("PLANE_TRIANGULATED_DISK_DELETE_LAST_CHORDLESS"))
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_EDGE_INTER_CYCLE_CARRIER", () => {
-    sthm(@planar_graph.plane_graph_embedding_edge_inter_cycle_carrier())
+    sthm(@planar_graph.thm("PLANE_GRAPH_EMBEDDING_EDGE_INTER_CYCLE_CARRIER"))
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_EDGE_UNIONS_INTER", () => {
-    sthm(@planar_graph.plane_graph_embedding_edge_unions_inter())
+    sthm(@planar_graph.thm("PLANE_GRAPH_EMBEDDING_EDGE_UNIONS_INTER"))
   })
   log.attempt("CYCLIC_CHORD_TO_LAST_NOT_EDGE", () => {
-    sthm(@planar_graph.cyclic_chord_to_last_not_edge())
+    sthm(@planar_graph.thm("CYCLIC_CHORD_TO_LAST_NOT_EDGE"))
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_CHORD_INTER_CYCLE_CARRIER", () => {
-    sthm(@planar_graph.plane_graph_embedding_chord_inter_cycle_carrier())
+    sthm(@planar_graph.thm("PLANE_GRAPH_EMBEDDING_CHORD_INTER_CYCLE_CARRIER"))
   })
   log.attempt("cyclic_split_left_oriented", () => {
-    sthm(@planar_graph.cyclic_split_left_oriented())
+    sthm(@planar_graph.thm("cyclic_split_left_oriented"))
   })
   log.attempt("CYCLIC_SPLIT_LEFT_ORIENTED_INJ", () => {
-    sthm(@planar_graph.cyclic_split_left_oriented_inj())
+    sthm(@planar_graph.thm("CYCLIC_SPLIT_LEFT_ORIENTED_INJ"))
   })
   log.attempt("SIMPLE_GRAPH_CYCLE_SPLIT_LEFT_ORIENTED", () => {
-    sthm(@planar_graph.simple_graph_cycle_split_left_oriented())
+    sthm(@planar_graph.thm("SIMPLE_GRAPH_CYCLE_SPLIT_LEFT_ORIENTED"))
   })
   log.attempt("cyclic_split_left_boundary_edges", () => {
-    sthm(@planar_graph.cyclic_split_left_boundary_edges())
+    sthm(@planar_graph.thm("cyclic_split_left_boundary_edges"))
   })
   log.attempt("cyclic_split_right_boundary_edges", () => {
-    sthm(@planar_graph.cyclic_split_right_boundary_edges())
+    sthm(@planar_graph.thm("cyclic_split_right_boundary_edges"))
   })
   log.attempt("IN_CYCLIC_SPLIT_LEFT_BOUNDARY_EDGES", () => {
-    sthm(@planar_graph.in_cyclic_split_left_boundary_edges())
+    sthm(@planar_graph.thm("IN_CYCLIC_SPLIT_LEFT_BOUNDARY_EDGES"))
   })
   log.attempt("IN_CYCLIC_SPLIT_RIGHT_BOUNDARY_EDGES", () => {
-    sthm(@planar_graph.in_cyclic_split_right_boundary_edges())
+    sthm(@planar_graph.thm("IN_CYCLIC_SPLIT_RIGHT_BOUNDARY_EDGES"))
   })
   log.attempt("CYCLIC_SPLIT_BOUNDARY_EDGES_UNION", () => {
-    sthm(@planar_graph.cyclic_split_boundary_edges_union())
+    sthm(@planar_graph.thm("CYCLIC_SPLIT_BOUNDARY_EDGES_UNION"))
   })
   log.attempt("CYCLIC_SPLIT_BOUNDARY_EDGES_DISJOINT", () => {
-    sthm(@planar_graph.cyclic_split_boundary_edges_disjoint())
+    sthm(@planar_graph.thm("CYCLIC_SPLIT_BOUNDARY_EDGES_DISJOINT"))
   })
   log.attempt("UNIONS_CYCLIC_SPLIT_LEFT_BOUNDARY_EDGES", () => {
-    sthm(@planar_graph.unions_cyclic_split_left_boundary_edges())
+    sthm(@planar_graph.thm("UNIONS_CYCLIC_SPLIT_LEFT_BOUNDARY_EDGES"))
   })
   log.attempt("UNIONS_CYCLIC_SPLIT_RIGHT_BOUNDARY_EDGES", () => {
-    sthm(@planar_graph.unions_cyclic_split_right_boundary_edges())
+    sthm(@planar_graph.thm("UNIONS_CYCLIC_SPLIT_RIGHT_BOUNDARY_EDGES"))
   })
   log.attempt("UNIONS_CYCLIC_SPLIT_BOUNDARY_EDGES_INTER", () => {
-    sthm(@planar_graph.unions_cyclic_split_boundary_edges_inter())
+    sthm(@planar_graph.thm("UNIONS_CYCLIC_SPLIT_BOUNDARY_EDGES_INTER"))
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_CHORD_BOUNDARY_ARCS", () => {
-    sthm(@planar_graph.plane_graph_embedding_chord_boundary_arcs())
+    sthm(@planar_graph.thm("PLANE_GRAPH_EMBEDDING_CHORD_BOUNDARY_ARCS"))
   })
   log.attempt("UNBOUNDED_CONNECTED_FRONTIER_AVOIDS_JORDAN_INSIDE", () => {
-    sthm(@planar_graph.unbounded_connected_frontier_avoids_jordan_inside())
+    sthm(@planar_graph.thm("UNBOUNDED_CONNECTED_FRONTIER_AVOIDS_JORDAN_INSIDE"))
   })
   log.attempt("UNBOUNDED_CONNECTED_FRONTIER_AVOIDS_TWO_ARC_INSIDE", () => {
-    sthm(@planar_graph.unbounded_connected_frontier_avoids_two_arc_inside())
+    sthm(@planar_graph.thm("UNBOUNDED_CONNECTED_FRONTIER_AVOIDS_TWO_ARC_INSIDE"))
   })
   log.attempt("PLANE_TRIANGULATED_DISK_CHORD_INTER_INSIDE", () => {
-    sthm(@planar_graph.plane_triangulated_disk_chord_inter_inside())
+    sthm(@planar_graph.thm("PLANE_TRIANGULATED_DISK_CHORD_INTER_INSIDE"))
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_CHORD_EXPLICIT_THETA", () => {
-    sthm(@planar_graph.plane_graph_embedding_chord_explicit_theta())
+    sthm(@planar_graph.thm("PLANE_GRAPH_EMBEDDING_CHORD_EXPLICIT_THETA"))
   })
   log.attempt("PLANE_TRIANGULATED_DISK_CHORD_EXPLICIT_SPLIT", () => {
-    sthm(@planar_graph.plane_triangulated_disk_chord_explicit_split())
+    sthm(@planar_graph.thm("PLANE_TRIANGULATED_DISK_CHORD_EXPLICIT_SPLIT"))
   })
   log.attempt("CYCLIC_EDGES_CHAIN_AND_CLOSING", () => {
-    sthm(@planar_graph.cyclic_edges_chain_and_closing())
+    sthm(@planar_graph.thm("CYCLIC_EDGES_CHAIN_AND_CLOSING"))
   })
   log.attempt("CYCLIC_EDGES_SPLIT_LEFT_ORIENTED", () => {
-    sthm(@planar_graph.cyclic_edges_split_left_oriented())
+    sthm(@planar_graph.thm("CYCLIC_EDGES_SPLIT_LEFT_ORIENTED"))
   })
   log.attempt("CYCLIC_EDGES_SPLIT_RIGHT_EXPLICIT", () => {
-    sthm(@planar_graph.cyclic_edges_split_right_explicit())
+    sthm(@planar_graph.thm("CYCLIC_EDGES_SPLIT_RIGHT_EXPLICIT"))
   })
   log.attempt("CYCLIC_VERTICES_SPLIT_LEFT_ORIENTED", () => {
-    sthm(@planar_graph.cyclic_vertices_split_left_oriented())
+    sthm(@planar_graph.thm("CYCLIC_VERTICES_SPLIT_LEFT_ORIENTED"))
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_CHORD_EXPLICIT_CYCLE_CARRIERS", () => {
-    sthm(@planar_graph.plane_graph_embedding_chord_explicit_cycle_carriers())
+    sthm(@planar_graph.thm("PLANE_GRAPH_EMBEDDING_CHORD_EXPLICIT_CYCLE_CARRIERS"))
   })
   log.attempt("THETA_SPLIT_CLOSED_SIDES", () => {
-    sthm(@planar_graph.theta_split_closed_sides())
+    sthm(@planar_graph.thm("THETA_SPLIT_CLOSED_SIDES"))
   })
   log.attempt("plane_graph_closed_side_vertices", () => {
-    sthm(@planar_graph.plane_graph_closed_side_vertices())
+    sthm(@planar_graph.thm("plane_graph_closed_side_vertices"))
   })
   log.attempt("PLANE_GRAPH_CLOSED_SIDE_VERTICES_INTER", () => {
-    sthm(@planar_graph.plane_graph_closed_side_vertices_inter())
+    sthm(@planar_graph.thm("PLANE_GRAPH_CLOSED_SIDE_VERTICES_INTER"))
   })
   log.attempt("PLANE_GRAPH_CLOSED_SIDE_VERTICES_UNION", () => {
-    sthm(@planar_graph.plane_graph_closed_side_vertices_union())
+    sthm(@planar_graph.thm("PLANE_GRAPH_CLOSED_SIDE_VERTICES_UNION"))
   })
   log.attempt("PLANE_GRAPH_THETA_CLOSED_SIDE_VERTICES", () => {
-    sthm(@planar_graph.plane_graph_theta_closed_side_vertices())
+    sthm(@planar_graph.thm("PLANE_GRAPH_THETA_CLOSED_SIDE_VERTICES"))
   })
   log.attempt("PLANE_TRIANGULATED_DISK_OFFSET", () => {
-    sthm(@planar_graph.plane_triangulated_disk_offset())
+    sthm(@planar_graph.thm("PLANE_TRIANGULATED_DISK_OFFSET"))
   })
   log.attempt("CYCLIC_OFFSET_PAIR_TO_LAST", () => {
-    sthm(@planar_graph.cyclic_offset_pair_to_last())
+    sthm(@planar_graph.thm("CYCLIC_OFFSET_PAIR_TO_LAST"))
   })
   log.attempt("PLANE_TRIANGULATED_DISK_INDEXED_BOUNDARY_CHORD_INTER_INSIDE", () => {
     sthm(
-      @planar_graph.plane_triangulated_disk_indexed_boundary_chord_inter_inside(),
+      @planar_graph.thm("PLANE_TRIANGULATED_DISK_INDEXED_BOUNDARY_CHORD_INTER_INSIDE"),
     )
   })
   log.attempt("PLANE_TRIANGULATED_DISK_BOUNDARY_CHORD_INTER_INSIDE", () => {
-    sthm(@planar_graph.plane_triangulated_disk_boundary_chord_inter_inside())
+    sthm(@planar_graph.thm("PLANE_TRIANGULATED_DISK_BOUNDARY_CHORD_INTER_INSIDE"))
   })
   log.attempt("PLANE_TRIANGULATED_DISK_CARRIER_SUBSET_CLOSED_INSIDE", () => {
-    sthm(@planar_graph.plane_triangulated_disk_carrier_subset_closed_inside())
+    sthm(@planar_graph.thm("PLANE_TRIANGULATED_DISK_CARRIER_SUBSET_CLOSED_INSIDE"))
   })
   log.attempt("CONNECTED_CLOSED_COVER_MEETS_INTER", () => {
-    sthm(@planar_graph.connected_closed_cover_meets_inter())
+    sthm(@planar_graph.thm("CONNECTED_CLOSED_COVER_MEETS_INTER"))
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_CLOSED_SIDE_EDGE", () => {
-    sthm(@planar_graph.plane_graph_embedding_closed_side_edge())
+    sthm(@planar_graph.thm("PLANE_GRAPH_EMBEDDING_CLOSED_SIDE_EDGE"))
   })
   log.attempt("INDUCED_SUBGRAPH_EDGES_UNION", () => {
-    sthm(@planar_graph.induced_subgraph_edges_union())
+    sthm(@planar_graph.thm("INDUCED_SUBGRAPH_EDGES_UNION"))
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_CLOSED_SIDE_EDGE_PARTITION", () => {
-    sthm(@planar_graph.plane_graph_embedding_closed_side_edge_partition())
+    sthm(@planar_graph.thm("PLANE_GRAPH_EMBEDDING_CLOSED_SIDE_EDGE_PARTITION"))
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_CLOSED_SIDE_INDUCED_EDGE_CARRIER", () => {
-    sthm(@planar_graph.plane_graph_embedding_closed_side_induced_edge_carrier())
+    sthm(@planar_graph.thm("PLANE_GRAPH_EMBEDDING_CLOSED_SIDE_INDUCED_EDGE_CARRIER"))
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_CLOSED_SIDE_INDUCED_CARRIER", () => {
-    sthm(@planar_graph.plane_graph_embedding_closed_side_induced_carrier())
+    sthm(@planar_graph.thm("PLANE_GRAPH_EMBEDDING_CLOSED_SIDE_INDUCED_CARRIER"))
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_CLOSED_SIDE_INDUCED_CARRIERS", () => {
-    sthm(@planar_graph.plane_graph_embedding_closed_side_induced_carriers())
+    sthm(@planar_graph.thm("PLANE_GRAPH_EMBEDDING_CLOSED_SIDE_INDUCED_CARRIERS"))
   })
   log.attempt("ARC_PAIR_BOUNDARY_SUBSET_CLOSURE_INSIDE", () => {
-    sthm(@planar_graph.arc_pair_boundary_subset_closure_inside())
+    sthm(@planar_graph.thm("ARC_PAIR_BOUNDARY_SUBSET_CLOSURE_INSIDE"))
   })
   log.attempt("JORDAN_OUTSIDE_COMPONENT_OF_INTERMEDIATE_CARRIER", () => {
-    sthm(@planar_graph.jordan_outside_component_of_intermediate_carrier())
+    sthm(@planar_graph.thm("JORDAN_OUTSIDE_COMPONENT_OF_INTERMEDIATE_CARRIER"))
   })
   log.attempt("ARC_PAIR_OUTSIDE_COMPONENT_OF_INTERMEDIATE_CARRIER", () => {
-    sthm(@planar_graph.arc_pair_outside_component_of_intermediate_carrier())
+    sthm(@planar_graph.thm("ARC_PAIR_OUTSIDE_COMPONENT_OF_INTERMEDIATE_CARRIER"))
   })
   log.attempt("FINITE_SIMPLE_GRAPH_CYCLE_VERTICES_SUBSET", () => {
-    sthm(@planar_graph.finite_simple_graph_cycle_vertices_subset())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_CYCLE_VERTICES_SUBSET"))
   })
   log.attempt("SIMPLE_GRAPH_CYCLE_CARRIER_SUBSET_INDUCED_CARRIER", () => {
-    sthm(@planar_graph.simple_graph_cycle_carrier_subset_induced_carrier())
+    sthm(@planar_graph.thm("SIMPLE_GRAPH_CYCLE_CARRIER_SUBSET_INDUCED_CARRIER"))
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_CYCLE_VERTICES_SUBSET_CLOSED_SIDE", () => {
     sthm(
-      @planar_graph.plane_graph_embedding_cycle_vertices_subset_closed_side(),
+      @planar_graph.thm("PLANE_GRAPH_EMBEDDING_CYCLE_VERTICES_SUBSET_CLOSED_SIDE"),
     )
   })
   log.attempt(
     "PLANE_GRAPH_EMBEDDING_CYCLE_CARRIER_SUBSET_CLOSED_SIDE_INDUCED_CARRIER",
     () => {
       sthm(
-        @planar_graph.plane_graph_embedding_cycle_carrier_subset_closed_side_induced_carrier(),
+        @planar_graph.thm("PLANE_GRAPH_EMBEDDING_CYCLE_CARRIER_SUBSET_CLOSED_SIDE_INDUCED_CARRIER"),
       )
     },
   )
   log.attempt("PLANE_GRAPH_EMBEDDING_CHORD_EXPLICIT_SIDE_BOUNDARIES", () => {
-    sthm(@planar_graph.plane_graph_embedding_chord_explicit_side_boundaries())
+    sthm(@planar_graph.thm("PLANE_GRAPH_EMBEDDING_CHORD_EXPLICIT_SIDE_BOUNDARIES"))
   })
   log.attempt("PLANE_TRIANGULATED_DISK_CHORD_EXPLICIT_SIDE_COMPONENTS", () => {
-    sthm(@planar_graph.plane_triangulated_disk_chord_explicit_side_components())
+    sthm(@planar_graph.thm("PLANE_TRIANGULATED_DISK_CHORD_EXPLICIT_SIDE_COMPONENTS"))
   })
   log.attempt("PLANE_TRIANGULATED_DISK_CHORD_EXPLICIT_SIDE_PARTITIONS", () => {
-    sthm(@planar_graph.plane_triangulated_disk_chord_explicit_side_partitions())
+    sthm(@planar_graph.thm("PLANE_TRIANGULATED_DISK_CHORD_EXPLICIT_SIDE_PARTITIONS"))
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_CYCLE_CARRIER_VERTEX_SET", () => {
-    sthm(@planar_graph.plane_graph_embedding_cycle_carrier_vertex_set())
+    sthm(@planar_graph.thm("PLANE_GRAPH_EMBEDDING_CYCLE_CARRIER_VERTEX_SET"))
   })
   log.attempt("ARC_PAIR_OUTSIDE_FACE_VERTICES_CYCLE", () => {
-    sthm(@planar_graph.arc_pair_outside_face_vertices_cycle())
+    sthm(@planar_graph.thm("ARC_PAIR_OUTSIDE_FACE_VERTICES_CYCLE"))
   })
   log.attempt(
     "PLANE_TRIANGULATED_DISK_CHORD_EXPLICIT_SIDE_OUTER_FACE_VERTICES",
     () => {
       sthm(
-        @planar_graph.plane_triangulated_disk_chord_explicit_side_outer_face_vertices(),
+        @planar_graph.thm("PLANE_TRIANGULATED_DISK_CHORD_EXPLICIT_SIDE_OUTER_FACE_VERTICES"),
       )
     },
   )
   log.attempt("PLANE_GRAPH_CARRIER_UNION", () => {
-    sthm(@planar_graph.plane_graph_carrier_union())
+    sthm(@planar_graph.thm("PLANE_GRAPH_CARRIER_UNION"))
   })
   log.attempt("NONOUTSIDE_COMPONENT_SUBSET_INSIDE", () => {
-    sthm(@planar_graph.nonoutside_component_subset_inside())
+    sthm(@planar_graph.thm("NONOUTSIDE_COMPONENT_SUBSET_INSIDE"))
   })
   log.attempt("COMPONENT_OF_CARRIER_UNION_INSIDE", () => {
-    sthm(@planar_graph.component_of_carrier_union_inside())
+    sthm(@planar_graph.thm("COMPONENT_OF_CARRIER_UNION_INSIDE"))
   })
   log.attempt("PLANE_GRAPH_FACE_VERTICES_SUBSET_CLOSED_SIDE", () => {
-    sthm(@planar_graph.plane_graph_face_vertices_subset_closed_side())
+    sthm(@planar_graph.thm("PLANE_GRAPH_FACE_VERTICES_SUBSET_CLOSED_SIDE"))
   })
   log.attempt("PLANE_TRIANGULATED_DISK_INDUCED_CLOSED_SIDE", () => {
-    sthm(@planar_graph.plane_triangulated_disk_induced_closed_side())
+    sthm(@planar_graph.thm("PLANE_TRIANGULATED_DISK_INDUCED_CLOSED_SIDE"))
   })
   log.attempt("PLANE_TRIANGULATED_DISK_CHORD_EXPLICIT_SIDE_DISKS", () => {
-    sthm(@planar_graph.plane_triangulated_disk_chord_explicit_side_disks())
+    sthm(@planar_graph.thm("PLANE_TRIANGULATED_DISK_CHORD_EXPLICIT_SIDE_DISKS"))
   })
   log.attempt("PLANE_TRIANGULATED_DISK_DELETE_LAST_OUTER_SUBSET", () => {
-    sthm(@planar_graph.plane_triangulated_disk_delete_last_outer_subset())
+    sthm(@planar_graph.thm("PLANE_TRIANGULATED_DISK_DELETE_LAST_OUTER_SUBSET"))
   })
   log.attempt("PLANE_TRIANGULATED_DISK_CHORD_SPLIT_UNBOUNDED_RECURSIVE_STEP", () => {
     sthm(
-      @planar_graph.plane_triangulated_disk_chord_split_unbounded_recursive_step(),
+      @planar_graph.thm("PLANE_TRIANGULATED_DISK_CHORD_SPLIT_UNBOUNDED_RECURSIVE_STEP"),
     )
   })
   log.attempt("PLANE_TRIANGULATED_DISK_CHORD_UNBOUNDED_RECURSIVE_STEP", () => {
-    sthm(@planar_graph.plane_triangulated_disk_chord_unbounded_recursive_step())
+    sthm(@planar_graph.thm("PLANE_TRIANGULATED_DISK_CHORD_UNBOUNDED_RECURSIVE_STEP"))
   })
   log.attempt("PLANE_TRIANGULATED_DISK_CHORDLESS_UNBOUNDED_RECURSIVE_STEP", () => {
     sthm(
-      @planar_graph.plane_triangulated_disk_chordless_unbounded_recursive_step(),
+      @planar_graph.thm("PLANE_TRIANGULATED_DISK_CHORDLESS_UNBOUNDED_RECURSIVE_STEP"),
     )
   })
   log.attempt("PLANE_TRIANGULATED_DISK_UNBOUNDED_RECURSIVE_STEP_GUARDED", () => {
     sthm(
-      @planar_graph.plane_triangulated_disk_unbounded_recursive_step_guarded(),
+      @planar_graph.thm("PLANE_TRIANGULATED_DISK_UNBOUNDED_RECURSIVE_STEP_GUARDED"),
     )
   })
   log.attempt("PLANE_TRIANGULATED_DISK_UNBOUNDED_RECURSIVE", () => {
-    sthm(@planar_graph.plane_triangulated_disk_unbounded_recursive())
+    sthm(@planar_graph.thm("PLANE_TRIANGULATED_DISK_UNBOUNDED_RECURSIVE"))
   })
   log.attempt("MAXIMAL_PLANAR_GRAPH_LARGE_RECURSIVE", () => {
-    sthm(@planar_graph.maximal_planar_graph_large_recursive())
+    sthm(@planar_graph.thm("MAXIMAL_PLANAR_GRAPH_LARGE_RECURSIVE"))
   })
-  log.attempt("FARY", () => sthm(@planar_graph.fary()))
+  log.attempt("FARY", () => sthm(@planar_graph.thm("FARY")))
   log.attempt("PLANAR_GRAPH_EQ_STRAIGHT_LINE_PLANAR_GRAPH", () => {
-    sthm(@planar_graph.planar_graph_eq_straight_line_planar_graph())
+    sthm(@planar_graph.thm("PLANAR_GRAPH_EQ_STRAIGHT_LINE_PLANAR_GRAPH"))
   })
   log.attempt("PLANAR_GRAPH_EQ_STRAIGHT_LINE", () => {
-    sthm(@planar_graph.planar_graph_eq_straight_line())
+    sthm(@planar_graph.thm("PLANAR_GRAPH_EQ_STRAIGHT_LINE"))
   })
   log.attempt("recursive_planar_graph", () => {
-    sthm(@planar_graph.recursive_planar_graph())
+    sthm(@planar_graph.thm("recursive_planar_graph"))
   })
   log.attempt("RECURSIVE_PLANAR_GRAPH_IMP_STRAIGHT_LINE_PLANAR", () => {
-    sthm(@planar_graph.recursive_planar_graph_imp_straight_line_planar())
+    sthm(@planar_graph.thm("RECURSIVE_PLANAR_GRAPH_IMP_STRAIGHT_LINE_PLANAR"))
   })
   log.attempt("PLANAR_GRAPH_IMP_RECURSIVE_PLANAR_GRAPH", () => {
-    sthm(@planar_graph.planar_graph_imp_recursive_planar_graph())
+    sthm(@planar_graph.thm("PLANAR_GRAPH_IMP_RECURSIVE_PLANAR_GRAPH"))
   })
   log.attempt("RECURSIVE_PLANAR_GRAPH_EQ_PLANAR_GRAPH", () => {
-    sthm(@planar_graph.recursive_planar_graph_eq_planar_graph())
+    sthm(@planar_graph.thm("RECURSIVE_PLANAR_GRAPH_EQ_PLANAR_GRAPH"))
   })
   log.attempt("PLANAR_GRAPH_EQ_RECURSIVE_PLANAR_GRAPH", () => {
-    sthm(@planar_graph.planar_graph_eq_recursive_planar_graph())
+    sthm(@planar_graph.thm("PLANAR_GRAPH_EQ_RECURSIVE_PLANAR_GRAPH"))
   })
   log.attempt("PLANAR_GRAPH_EQ_RECURSIVE_TRIANGULATION", () => {
-    sthm(@planar_graph.planar_graph_eq_recursive_triangulation())
+    sthm(@planar_graph.thm("PLANAR_GRAPH_EQ_RECURSIVE_TRIANGULATION"))
   })
   log.attempt("RECURSIVE_PLANAR_GRAPH_EQ_STRAIGHT_LINE_PLANAR", () => {
-    sthm(@planar_graph.recursive_planar_graph_eq_straight_line_planar())
+    sthm(@planar_graph.thm("RECURSIVE_PLANAR_GRAPH_EQ_STRAIGHT_LINE_PLANAR"))
   })
-  log.attempt("reverse_dart", () => sthm(@planar_graph.reverse_dart()))
-  log.attempt("REVERSE_DART_PAIR", () => sthm(@planar_graph.reverse_dart_pair()))
+  log.attempt("reverse_dart", () => sthm(@planar_graph.thm("reverse_dart")))
+  log.attempt("REVERSE_DART_PAIR", () => sthm(@planar_graph.thm("REVERSE_DART_PAIR")))
   log.attempt("REVERSE_DART_INVOLUTION", () => {
-    sthm(@planar_graph.reverse_dart_involution())
+    sthm(@planar_graph.thm("REVERSE_DART_INVOLUTION"))
   })
-  log.attempt("DART_EDGE_REVERSE", () => sthm(@planar_graph.dart_edge_reverse()))
+  log.attempt("DART_EDGE_REVERSE", () => sthm(@planar_graph.thm("DART_EDGE_REVERSE")))
   log.attempt("GRAPH_DARTS_REVERSE", () => {
-    sthm(@planar_graph.graph_darts_reverse())
+    sthm(@planar_graph.thm("GRAPH_DARTS_REVERSE"))
   })
   log.attempt("GRAPH_DARTS_SUBSET_CROSS", () => {
-    sthm(@planar_graph.graph_darts_subset_cross())
+    sthm(@planar_graph.thm("GRAPH_DARTS_SUBSET_CROSS"))
   })
   log.attempt("FINITE_GRAPH_DARTS", () => {
-    sthm(@planar_graph.finite_graph_darts())
+    sthm(@planar_graph.thm("FINITE_GRAPH_DARTS"))
   })
   log.attempt("REVERSE_DART_NO_FIXEDPOINT", () => {
-    sthm(@planar_graph.reverse_dart_no_fixedpoint())
+    sthm(@planar_graph.thm("REVERSE_DART_NO_FIXEDPOINT"))
   })
   log.attempt("GRAPH_NEIGHBORS_SYM", () => {
-    sthm(@planar_graph.graph_neighbors_sym())
+    sthm(@planar_graph.thm("GRAPH_NEIGHBORS_SYM"))
   })
   log.attempt("FINITE_GRAPH_NEIGHBORS", () => {
-    sthm(@planar_graph.finite_graph_neighbors())
+    sthm(@planar_graph.thm("FINITE_GRAPH_NEIGHBORS"))
   })
   log.attempt("graph_reverse_dart", () => {
-    sthm(@planar_graph.graph_reverse_dart())
+    sthm(@planar_graph.thm("graph_reverse_dart"))
   })
-  log.attempt("outgoing_darts", () => sthm(@planar_graph.outgoing_darts()))
-  log.attempt("graph_rotation", () => sthm(@planar_graph.graph_rotation()))
+  log.attempt("outgoing_darts", () => sthm(@planar_graph.thm("outgoing_darts")))
+  log.attempt("graph_rotation", () => sthm(@planar_graph.thm("graph_rotation")))
   log.attempt("graph_face_successor", () => {
-    sthm(@planar_graph.graph_face_successor())
+    sthm(@planar_graph.thm("graph_face_successor"))
   })
-  log.attempt("graph_face", () => sthm(@planar_graph.graph_face()))
-  log.attempt("FST_REVERSE_DART", () => sthm(@planar_graph.fst_reverse_dart()))
-  log.attempt("SND_REVERSE_DART", () => sthm(@planar_graph.snd_reverse_dart()))
+  log.attempt("graph_face", () => sthm(@planar_graph.thm("graph_face")))
+  log.attempt("FST_REVERSE_DART", () => sthm(@planar_graph.thm("FST_REVERSE_DART")))
+  log.attempt("SND_REVERSE_DART", () => sthm(@planar_graph.thm("SND_REVERSE_DART")))
   log.attempt("GRAPH_REVERSE_DART_IN", () => {
-    sthm(@planar_graph.graph_reverse_dart_in())
+    sthm(@planar_graph.thm("GRAPH_REVERSE_DART_IN"))
   })
   log.attempt("GRAPH_REVERSE_DART_OUT", () => {
-    sthm(@planar_graph.graph_reverse_dart_out())
+    sthm(@planar_graph.thm("GRAPH_REVERSE_DART_OUT"))
   })
   log.attempt("GRAPH_REVERSE_DART_INVOLUTION", () => {
-    sthm(@planar_graph.graph_reverse_dart_involution())
+    sthm(@planar_graph.thm("GRAPH_REVERSE_DART_INVOLUTION"))
   })
   log.attempt("GRAPH_REVERSE_DART_PERMUTES", () => {
-    sthm(@planar_graph.graph_reverse_dart_permutes())
+    sthm(@planar_graph.thm("GRAPH_REVERSE_DART_PERMUTES"))
   })
   log.attempt("GRAPH_REVERSE_DART_NO_FIXEDPOINT", () => {
-    sthm(@planar_graph.graph_reverse_dart_no_fixedpoint())
+    sthm(@planar_graph.thm("GRAPH_REVERSE_DART_NO_FIXEDPOINT"))
   })
-  log.attempt("IN_OUTGOING_DARTS", () => sthm(@planar_graph.in_outgoing_darts()))
+  log.attempt("IN_OUTGOING_DARTS", () => sthm(@planar_graph.thm("IN_OUTGOING_DARTS")))
   log.attempt("IN_OUTGOING_DARTS_PAIR", () => {
-    sthm(@planar_graph.in_outgoing_darts_pair())
+    sthm(@planar_graph.thm("IN_OUTGOING_DARTS_PAIR"))
   })
   log.attempt("OUTGOING_DARTS_SUBSET", () => {
-    sthm(@planar_graph.outgoing_darts_subset())
+    sthm(@planar_graph.thm("OUTGOING_DARTS_SUBSET"))
   })
   log.attempt("FINITE_OUTGOING_DARTS", () => {
-    sthm(@planar_graph.finite_outgoing_darts())
+    sthm(@planar_graph.thm("FINITE_OUTGOING_DARTS"))
   })
   log.attempt("GRAPH_ROTATION_PERMUTES", () => {
-    sthm(@planar_graph.graph_rotation_permutes())
+    sthm(@planar_graph.thm("GRAPH_ROTATION_PERMUTES"))
   })
-  log.attempt("GRAPH_ROTATION_IN", () => sthm(@planar_graph.graph_rotation_in()))
+  log.attempt("GRAPH_ROTATION_IN", () => sthm(@planar_graph.thm("GRAPH_ROTATION_IN")))
   log.attempt("GRAPH_ROTATION_TAIL", () => {
-    sthm(@planar_graph.graph_rotation_tail())
+    sthm(@planar_graph.thm("GRAPH_ROTATION_TAIL"))
   })
   log.attempt("GRAPH_ROTATION_ITER", () => {
-    sthm(@planar_graph.graph_rotation_iter())
+    sthm(@planar_graph.thm("GRAPH_ROTATION_ITER"))
   })
   log.attempt("GRAPH_ROTATION_ORBIT", () => {
-    sthm(@planar_graph.graph_rotation_orbit())
+    sthm(@planar_graph.thm("GRAPH_ROTATION_ORBIT"))
   })
   log.attempt("GRAPH_FACE_SUCCESSOR_IN", () => {
-    sthm(@planar_graph.graph_face_successor_in())
+    sthm(@planar_graph.thm("GRAPH_FACE_SUCCESSOR_IN"))
   })
   log.attempt("GRAPH_FACE_SUCCESSOR_PERMUTES", () => {
-    sthm(@planar_graph.graph_face_successor_permutes())
+    sthm(@planar_graph.thm("GRAPH_FACE_SUCCESSOR_PERMUTES"))
   })
   log.attempt("GRAPH_FACE_SUCCESSOR_DART", () => {
-    sthm(@planar_graph.graph_face_successor_dart())
+    sthm(@planar_graph.thm("GRAPH_FACE_SUCCESSOR_DART"))
   })
   log.attempt("GRAPH_FACE_SUCCESSOR_TAIL", () => {
-    sthm(@planar_graph.graph_face_successor_tail())
+    sthm(@planar_graph.thm("GRAPH_FACE_SUCCESSOR_TAIL"))
   })
-  log.attempt("IN_GRAPH_FACE", () => sthm(@planar_graph.in_graph_face()))
-  log.attempt("GRAPH_FACE_REFL", () => sthm(@planar_graph.graph_face_refl()))
+  log.attempt("IN_GRAPH_FACE", () => sthm(@planar_graph.thm("IN_GRAPH_FACE")))
+  log.attempt("GRAPH_FACE_REFL", () => sthm(@planar_graph.thm("GRAPH_FACE_REFL")))
   log.attempt("GRAPH_FACE_SUCCESSOR_IN_FACE", () => {
-    sthm(@planar_graph.graph_face_successor_in_face())
+    sthm(@planar_graph.thm("GRAPH_FACE_SUCCESSOR_IN_FACE"))
   })
   log.attempt("GRAPH_FACE_SUBSET_DARTS", () => {
-    sthm(@planar_graph.graph_face_subset_darts())
+    sthm(@planar_graph.thm("GRAPH_FACE_SUBSET_DARTS"))
   })
-  log.attempt("FINITE_GRAPH_FACE", () => sthm(@planar_graph.finite_graph_face()))
-  log.attempt("PERMUTES_ITER", () => sthm(@planar_graph.permutes_iter()))
+  log.attempt("FINITE_GRAPH_FACE", () => sthm(@planar_graph.thm("FINITE_GRAPH_FACE")))
+  log.attempt("PERMUTES_ITER", () => sthm(@planar_graph.thm("PERMUTES_ITER")))
   log.attempt("FINITE_PERMUTES_PERIODIC", () => {
-    sthm(@planar_graph.finite_permutes_periodic())
+    sthm(@planar_graph.thm("FINITE_PERMUTES_PERIODIC"))
   })
-  log.attempt("permutation_orbit", () => sthm(@planar_graph.permutation_orbit()))
+  log.attempt("permutation_orbit", () => sthm(@planar_graph.thm("permutation_orbit")))
   log.attempt("permutation_orbits", () => {
-    sthm(@planar_graph.permutation_orbits())
+    sthm(@planar_graph.thm("permutation_orbits"))
   })
   log.attempt("IN_PERMUTATION_ORBIT", () => {
-    sthm(@planar_graph.in_permutation_orbit())
+    sthm(@planar_graph.thm("IN_PERMUTATION_ORBIT"))
   })
   log.attempt("PERMUTATION_ORBIT_REFL", () => {
-    sthm(@planar_graph.permutation_orbit_refl())
+    sthm(@planar_graph.thm("PERMUTATION_ORBIT_REFL"))
   })
   log.attempt("PERMUTATION_ORBIT_TRANS", () => {
-    sthm(@planar_graph.permutation_orbit_trans())
+    sthm(@planar_graph.thm("PERMUTATION_ORBIT_TRANS"))
   })
   log.attempt("PERMUTATION_ORBIT_SUBSET", () => {
-    sthm(@planar_graph.permutation_orbit_subset())
+    sthm(@planar_graph.thm("PERMUTATION_ORBIT_SUBSET"))
   })
   log.attempt("FINITE_PERMUTATION_ORBIT", () => {
-    sthm(@planar_graph.finite_permutation_orbit())
+    sthm(@planar_graph.thm("FINITE_PERMUTATION_ORBIT"))
   })
   log.attempt("PERMUTATION_ORBIT_SYM", () => {
-    sthm(@planar_graph.permutation_orbit_sym())
+    sthm(@planar_graph.thm("PERMUTATION_ORBIT_SYM"))
   })
   log.attempt("PERMUTATION_ORBIT_IMAGE", () => {
-    sthm(@planar_graph.permutation_orbit_image())
+    sthm(@planar_graph.thm("PERMUTATION_ORBIT_IMAGE"))
   })
   log.attempt("PERMUTATION_ORBIT_EQ", () => {
-    sthm(@planar_graph.permutation_orbit_eq())
+    sthm(@planar_graph.thm("PERMUTATION_ORBIT_EQ"))
   })
   log.attempt("IN_PERMUTATION_ORBITS", () => {
-    sthm(@planar_graph.in_permutation_orbits())
+    sthm(@planar_graph.thm("IN_PERMUTATION_ORBITS"))
   })
   log.attempt("FINITE_PERMUTATION_ORBITS", () => {
-    sthm(@planar_graph.finite_permutation_orbits())
+    sthm(@planar_graph.thm("FINITE_PERMUTATION_ORBITS"))
   })
   log.attempt("GRAPH_FACE_AS_PERMUTATION_ORBIT", () => {
-    sthm(@planar_graph.graph_face_as_permutation_orbit())
+    sthm(@planar_graph.thm("GRAPH_FACE_AS_PERMUTATION_ORBIT"))
   })
-  log.attempt("GRAPH_FACE_SYM", () => sthm(@planar_graph.graph_face_sym()))
-  log.attempt("GRAPH_FACE_TRANS", () => sthm(@planar_graph.graph_face_trans()))
-  log.attempt("GRAPH_FACE_EQ", () => sthm(@planar_graph.graph_face_eq()))
+  log.attempt("GRAPH_FACE_SYM", () => sthm(@planar_graph.thm("GRAPH_FACE_SYM")))
+  log.attempt("GRAPH_FACE_TRANS", () => sthm(@planar_graph.thm("GRAPH_FACE_TRANS")))
+  log.attempt("GRAPH_FACE_EQ", () => sthm(@planar_graph.thm("GRAPH_FACE_EQ")))
   log.attempt("DISTINCT_GRAPH_FACES_DISJOINT", () => {
-    sthm(@planar_graph.distinct_graph_faces_disjoint())
+    sthm(@planar_graph.thm("DISTINCT_GRAPH_FACES_DISJOINT"))
   })
-  log.attempt("graph_faces", () => sthm(@planar_graph.graph_faces()))
-  log.attempt("IN_GRAPH_FACES", () => sthm(@planar_graph.in_graph_faces()))
+  log.attempt("graph_faces", () => sthm(@planar_graph.thm("graph_faces")))
+  log.attempt("IN_GRAPH_FACES", () => sthm(@planar_graph.thm("IN_GRAPH_FACES")))
   log.attempt("GRAPH_FACES_AS_PERMUTATION_ORBITS", () => {
-    sthm(@planar_graph.graph_faces_as_permutation_orbits())
+    sthm(@planar_graph.thm("GRAPH_FACES_AS_PERMUTATION_ORBITS"))
   })
   log.attempt("FINITE_GRAPH_FACES", () => {
-    sthm(@planar_graph.finite_graph_faces())
+    sthm(@planar_graph.thm("FINITE_GRAPH_FACES"))
   })
   log.attempt("UNIONS_GRAPH_FACES", () => {
-    sthm(@planar_graph.unions_graph_faces())
+    sthm(@planar_graph.thm("UNIONS_GRAPH_FACES"))
   })
   log.attempt("PAIRWISE_DISJOINT_GRAPH_FACES", () => {
-    sthm(@planar_graph.pairwise_disjoint_graph_faces())
+    sthm(@planar_graph.thm("PAIRWISE_DISJOINT_GRAPH_FACES"))
   })
-  log.attempt("graph_reachable", () => sthm(@planar_graph.graph_reachable()))
-  log.attempt("connected_graph", () => sthm(@planar_graph.connected_graph()))
-  log.attempt("graph_component", () => sthm(@planar_graph.graph_component()))
+  log.attempt("graph_reachable", () => sthm(@planar_graph.thm("graph_reachable")))
+  log.attempt("connected_graph", () => sthm(@planar_graph.thm("connected_graph")))
+  log.attempt("graph_component", () => sthm(@planar_graph.thm("graph_component")))
   log.attempt("GRAPH_REACHABLE_REFL", () => {
-    sthm(@planar_graph.graph_reachable_refl())
+    sthm(@planar_graph.thm("GRAPH_REACHABLE_REFL"))
   })
   log.attempt("GRAPH_EDGE_IMP_REACHABLE", () => {
-    sthm(@planar_graph.graph_edge_imp_reachable())
+    sthm(@planar_graph.thm("GRAPH_EDGE_IMP_REACHABLE"))
   })
   log.attempt("GRAPH_REACHABLE_TRANS", () => {
-    sthm(@planar_graph.graph_reachable_trans())
+    sthm(@planar_graph.thm("GRAPH_REACHABLE_TRANS"))
   })
   log.attempt("GRAPH_REACHABLE_SYM", () => {
-    sthm(@planar_graph.graph_reachable_sym())
+    sthm(@planar_graph.thm("GRAPH_REACHABLE_SYM"))
   })
   log.attempt("GRAPH_REACHABLE_VERTEX", () => {
-    sthm(@planar_graph.graph_reachable_vertex())
+    sthm(@planar_graph.thm("GRAPH_REACHABLE_VERTEX"))
   })
   log.attempt("GRAPH_REACHABLE_VERTICES", () => {
-    sthm(@planar_graph.graph_reachable_vertices())
+    sthm(@planar_graph.thm("GRAPH_REACHABLE_VERTICES"))
   })
   log.attempt("GRAPH_REACHABLE_NONTRIVIAL_VERTICES", () => {
-    sthm(@planar_graph.graph_reachable_nontrivial_vertices())
+    sthm(@planar_graph.thm("GRAPH_REACHABLE_NONTRIVIAL_VERTICES"))
   })
   log.attempt("IN_GRAPH_COMPONENT", () => {
-    sthm(@planar_graph.in_graph_component())
+    sthm(@planar_graph.thm("IN_GRAPH_COMPONENT"))
   })
   log.attempt("GRAPH_COMPONENT_REFL", () => {
-    sthm(@planar_graph.graph_component_refl())
+    sthm(@planar_graph.thm("GRAPH_COMPONENT_REFL"))
   })
   log.attempt("GRAPH_COMPONENT_CLOSED", () => {
-    sthm(@planar_graph.graph_component_closed())
+    sthm(@planar_graph.thm("GRAPH_COMPONENT_CLOSED"))
   })
   log.attempt("GRAPH_COMPONENT_EQ", () => {
-    sthm(@planar_graph.graph_component_eq())
+    sthm(@planar_graph.thm("GRAPH_COMPONENT_EQ"))
   })
   log.attempt("GRAPH_COMPONENT_SUBSET", () => {
-    sthm(@planar_graph.graph_component_subset())
+    sthm(@planar_graph.thm("GRAPH_COMPONENT_SUBSET"))
   })
   log.attempt("FINITE_GRAPH_COMPONENT", () => {
-    sthm(@planar_graph.finite_graph_component())
+    sthm(@planar_graph.thm("FINITE_GRAPH_COMPONENT"))
   })
   log.attempt("CONNECTED_GRAPH_COMPONENT", () => {
-    sthm(@planar_graph.connected_graph_component())
+    sthm(@planar_graph.thm("CONNECTED_GRAPH_COMPONENT"))
   })
-  log.attempt("edge_darts", () => sthm(@planar_graph.edge_darts()))
-  log.attempt("EDGE_DARTS_PAIR", () => sthm(@planar_graph.edge_darts_pair()))
+  log.attempt("edge_darts", () => sthm(@planar_graph.thm("edge_darts")))
+  log.attempt("EDGE_DARTS_PAIR", () => sthm(@planar_graph.thm("EDGE_DARTS_PAIR")))
   log.attempt("EDGE_DARTS_HAS_SIZE_2", () => {
-    sthm(@planar_graph.edge_darts_has_size_2())
+    sthm(@planar_graph.thm("EDGE_DARTS_HAS_SIZE_2"))
   })
   log.attempt("GRAPH_DARTS_UNIONS_EDGE_DARTS", () => {
-    sthm(@planar_graph.graph_darts_unions_edge_darts())
+    sthm(@planar_graph.thm("GRAPH_DARTS_UNIONS_EDGE_DARTS"))
   })
   log.attempt("DISTINCT_EDGE_DARTS_DISJOINT", () => {
-    sthm(@planar_graph.distinct_edge_darts_disjoint())
+    sthm(@planar_graph.thm("DISTINCT_EDGE_DARTS_DISJOINT"))
   })
-  log.attempt("CARD_GRAPH_DARTS", () => sthm(@planar_graph.card_graph_darts()))
+  log.attempt("CARD_GRAPH_DARTS", () => sthm(@planar_graph.thm("CARD_GRAPH_DARTS")))
   log.attempt("CARD_GRAPH_DARTS_AS_FACE_SUM", () => {
-    sthm(@planar_graph.card_graph_darts_as_face_sum())
+    sthm(@planar_graph.thm("CARD_GRAPH_DARTS_AS_FACE_SUM"))
   })
   log.attempt("FACE_SUM_EQ_TWICE_EDGES", () => {
-    sthm(@planar_graph.face_sum_eq_twice_edges())
+    sthm(@planar_graph.thm("FACE_SUM_EQ_TWICE_EDGES"))
   })
-  log.attempt("graph_map_faces", () => sthm(@planar_graph.graph_map_faces()))
+  log.attempt("graph_map_faces", () => sthm(@planar_graph.thm("graph_map_faces")))
   log.attempt("graph_euler_formula", () => {
-    sthm(@planar_graph.graph_euler_formula())
+    sthm(@planar_graph.thm("graph_euler_formula"))
   })
   log.attempt("graph_component_edges", () => {
-    sthm(@planar_graph.graph_component_edges())
+    sthm(@planar_graph.thm("graph_component_edges"))
   })
   log.attempt("IN_GRAPH_COMPONENT_EDGES", () => {
-    sthm(@planar_graph.in_graph_component_edges())
+    sthm(@planar_graph.thm("IN_GRAPH_COMPONENT_EDGES"))
   })
   log.attempt("GRAPH_COMPONENT_EDGES_SUBSET", () => {
-    sthm(@planar_graph.graph_component_edges_subset())
+    sthm(@planar_graph.thm("GRAPH_COMPONENT_EDGES_SUBSET"))
   })
   log.attempt("FINITE_SIMPLE_GRAPH_COMPONENT", () => {
-    sthm(@planar_graph.finite_simple_graph_component())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_COMPONENT"))
   })
   log.attempt("GRAPH_COMPONENT_EDGES_CONNECTED", () => {
-    sthm(@planar_graph.graph_component_edges_connected())
+    sthm(@planar_graph.thm("GRAPH_COMPONENT_EDGES_CONNECTED"))
   })
   log.attempt("CONNECTED_GRAPH_COMPONENT_EDGES", () => {
-    sthm(@planar_graph.connected_graph_component_edges())
+    sthm(@planar_graph.thm("CONNECTED_GRAPH_COMPONENT_EDGES"))
   })
   log.attempt("euler_planar_rotation", () => {
-    sthm(@planar_graph.euler_planar_rotation())
+    sthm(@planar_graph.thm("euler_planar_rotation"))
   })
   log.attempt("euler_planar_graph", () => {
-    sthm(@planar_graph.euler_planar_graph())
+    sthm(@planar_graph.thm("euler_planar_graph"))
   })
   log.attempt("EULER_PLANAR_ROTATION_CONNECTED", () => {
-    sthm(@planar_graph.euler_planar_rotation_connected())
+    sthm(@planar_graph.thm("EULER_PLANAR_ROTATION_CONNECTED"))
   })
   log.attempt("EULER_PLANAR_GRAPH_FINITE_SIMPLE", () => {
-    sthm(@planar_graph.euler_planar_graph_finite_simple())
+    sthm(@planar_graph.thm("EULER_PLANAR_GRAPH_FINITE_SIMPLE"))
   })
   log.attempt("EULER_PLANAR_GRAPH_CONNECTED", () => {
-    sthm(@planar_graph.euler_planar_graph_connected())
+    sthm(@planar_graph.thm("EULER_PLANAR_GRAPH_CONNECTED"))
   })
   log.attempt("CARD_UNION_ADD_INTER_FINITE", () => {
-    sthm(@planar_graph.card_union_add_inter_finite())
+    sthm(@planar_graph.thm("CARD_UNION_ADD_INTER_FINITE"))
   })
   log.attempt("RECURSIVE_TRIANGULATED_DISK_EDGE_BOUND", () => {
-    sthm(@planar_graph.recursive_triangulated_disk_edge_bound())
+    sthm(@planar_graph.thm("RECURSIVE_TRIANGULATED_DISK_EDGE_BOUND"))
   })
   log.attempt("RECURSIVE_TRIANGULATED_DISK_3_EDGE_BOUND", () => {
-    sthm(@planar_graph.recursive_triangulated_disk_3_edge_bound())
+    sthm(@planar_graph.thm("RECURSIVE_TRIANGULATED_DISK_3_EDGE_BOUND"))
   })
   log.attempt("RECURSIVE_PLANAR_GRAPH_EDGE_BOUND", () => {
-    sthm(@planar_graph.recursive_planar_graph_edge_bound())
+    sthm(@planar_graph.thm("RECURSIVE_PLANAR_GRAPH_EDGE_BOUND"))
   })
   log.attempt("PLANAR_GRAPH_EDGE_BOUND", () => {
-    sthm(@planar_graph.planar_graph_edge_bound())
+    sthm(@planar_graph.thm("PLANAR_GRAPH_EDGE_BOUND"))
   })
   log.attempt("STRAIGHT_LINE_PLANAR_GRAPH_EDGE_BOUND", () => {
-    sthm(@planar_graph.straight_line_planar_graph_edge_bound())
+    sthm(@planar_graph.thm("STRAIGHT_LINE_PLANAR_GRAPH_EDGE_BOUND"))
   })
   log.attempt("disjoint_permutation_union", () => {
-    sthm(@planar_graph.disjoint_permutation_union())
+    sthm(@planar_graph.thm("disjoint_permutation_union"))
   })
   log.attempt("DISJOINT_PERMUTATION_UNION_PERMUTES", () => {
-    sthm(@planar_graph.disjoint_permutation_union_permutes())
+    sthm(@planar_graph.thm("DISJOINT_PERMUTATION_UNION_PERMUTES"))
   })
   log.attempt("DISJOINT_PERMUTATION_UNION_PRESERVES_KEY", () => {
-    sthm(@planar_graph.disjoint_permutation_union_preserves_key())
+    sthm(@planar_graph.thm("DISJOINT_PERMUTATION_UNION_PRESERVES_KEY"))
   })
   log.attempt("DISJOINT_PERMUTATION_UNION_ITER_LEFT", () => {
-    sthm(@planar_graph.disjoint_permutation_union_iter_left())
+    sthm(@planar_graph.thm("DISJOINT_PERMUTATION_UNION_ITER_LEFT"))
   })
   log.attempt("DISJOINT_PERMUTATION_UNION_ITER_RIGHT", () => {
-    sthm(@planar_graph.disjoint_permutation_union_iter_right())
+    sthm(@planar_graph.thm("DISJOINT_PERMUTATION_UNION_ITER_RIGHT"))
   })
   log.attempt("DISJOINT_PERMUTATION_UNION_ORBIT_LEFT", () => {
-    sthm(@planar_graph.disjoint_permutation_union_orbit_left())
+    sthm(@planar_graph.thm("DISJOINT_PERMUTATION_UNION_ORBIT_LEFT"))
   })
   log.attempt("DISJOINT_PERMUTATION_UNION_ORBIT_RIGHT", () => {
-    sthm(@planar_graph.disjoint_permutation_union_orbit_right())
+    sthm(@planar_graph.thm("DISJOINT_PERMUTATION_UNION_ORBIT_RIGHT"))
   })
   log.attempt("PERMUTATION_ORBITS_DISJOINT_UNION_TRANSITIVE", () => {
-    sthm(@planar_graph.permutation_orbits_disjoint_union_transitive())
+    sthm(@planar_graph.thm("PERMUTATION_ORBITS_DISJOINT_UNION_TRANSITIVE"))
   })
   log.attempt("restricted_permutation", () => {
-    sthm(@planar_graph.restricted_permutation())
+    sthm(@planar_graph.thm("restricted_permutation"))
   })
   log.attempt("RESTRICTED_PERMUTATION_PERMUTES", () => {
-    sthm(@planar_graph.restricted_permutation_permutes())
+    sthm(@planar_graph.thm("RESTRICTED_PERMUTATION_PERMUTES"))
   })
   log.attempt("RESTRICTED_PERMUTATION_ITER", () => {
-    sthm(@planar_graph.restricted_permutation_iter())
+    sthm(@planar_graph.thm("RESTRICTED_PERMUTATION_ITER"))
   })
   log.attempt("RESTRICTED_PERMUTATION_TRANSITIVE", () => {
-    sthm(@planar_graph.restricted_permutation_transitive())
+    sthm(@planar_graph.thm("RESTRICTED_PERMUTATION_TRANSITIVE"))
   })
   log.attempt("PERMUTATION_ORBIT_EQ_IF_AGREE", () => {
-    sthm(@planar_graph.permutation_orbit_eq_if_agree())
+    sthm(@planar_graph.thm("PERMUTATION_ORBIT_EQ_IF_AGREE"))
   })
   log.attempt("PERMUTATION_ORBITS_TWO_POINT_SURGERY_LE", () => {
-    sthm(@planar_graph.permutation_orbits_two_point_surgery_le())
+    sthm(@planar_graph.thm("PERMUTATION_ORBITS_TWO_POINT_SURGERY_LE"))
   })
   log.attempt("PERMUTATION_SWAP_PERMUTES", () => {
-    sthm(@planar_graph.permutation_swap_permutes())
+    sthm(@planar_graph.thm("PERMUTATION_SWAP_PERMUTES"))
   })
   log.attempt("FINITE_PERMUTES_LEAST_PERIOD", () => {
-    sthm(@planar_graph.finite_permutes_least_period())
+    sthm(@planar_graph.thm("FINITE_PERMUTES_LEAST_PERIOD"))
   })
   log.attempt("PERMUTATION_SWAP_MERGES_DISTINCT_ORBITS", () => {
-    sthm(@planar_graph.permutation_swap_merges_distinct_orbits())
+    sthm(@planar_graph.thm("PERMUTATION_SWAP_MERGES_DISTINCT_ORBITS"))
   })
   log.attempt("PERMUTATION_ORBIT_SUCCESSOR", () => {
-    sthm(@planar_graph.permutation_orbit_successor())
+    sthm(@planar_graph.thm("PERMUTATION_ORBIT_SUCCESSOR"))
   })
   log.attempt("PERMUTATION_SWAP_AFFECTED_ORBIT_HITS", () => {
-    sthm(@planar_graph.permutation_swap_affected_orbit_hits())
+    sthm(@planar_graph.thm("PERMUTATION_SWAP_AFFECTED_ORBIT_HITS"))
   })
   log.attempt("PERMUTATION_SWAP_UNAFFECTED_ORBIT", () => {
-    sthm(@planar_graph.permutation_swap_unaffected_orbit())
+    sthm(@planar_graph.thm("PERMUTATION_SWAP_UNAFFECTED_ORBIT"))
   })
   log.attempt("PERMUTATION_ORBITS_SWAP_SUBSET", () => {
-    sthm(@planar_graph.permutation_orbits_swap_subset())
+    sthm(@planar_graph.thm("PERMUTATION_ORBITS_SWAP_SUBSET"))
   })
   log.attempt("FINITE_CARD_INSERT_LE_ONE", () => {
-    sthm(@planar_graph.finite_card_insert_le_one())
+    sthm(@planar_graph.thm("FINITE_CARD_INSERT_LE_ONE"))
   })
   log.attempt("PERMUTATION_ORBITS_SWAP_LE", () => {
-    sthm(@planar_graph.permutation_orbits_swap_le())
+    sthm(@planar_graph.thm("PERMUTATION_ORBITS_SWAP_LE"))
   })
   log.attempt("PERMUTATION_SWAP_MERGED_ORBITS", () => {
-    sthm(@planar_graph.permutation_swap_merged_orbits())
+    sthm(@planar_graph.thm("PERMUTATION_SWAP_MERGED_ORBITS"))
   })
   log.attempt("PERMUTATION_ORBITS_SWAP_DISTINCT", () => {
-    sthm(@planar_graph.permutation_orbits_swap_distinct())
+    sthm(@planar_graph.thm("PERMUTATION_ORBITS_SWAP_DISTINCT"))
   })
   log.attempt("PERMUTATION_SWAP_SPLITS_SAME_ORBIT", () => {
-    sthm(@planar_graph.permutation_swap_splits_same_orbit())
+    sthm(@planar_graph.thm("PERMUTATION_SWAP_SPLITS_SAME_ORBIT"))
   })
   log.attempt("PERMUTATION_ORBITS_SWAP_SAME", () => {
-    sthm(@planar_graph.permutation_orbits_swap_same())
+    sthm(@planar_graph.thm("PERMUTATION_ORBITS_SWAP_SAME"))
   })
-  log.attempt("ITER_AGREES_ON", () => sthm(@planar_graph.iter_agrees_on()))
+  log.attempt("ITER_AGREES_ON", () => sthm(@planar_graph.thm("ITER_AGREES_ON")))
   log.attempt("PERMUTATION_ORBIT_FIXED", () => {
-    sthm(@planar_graph.permutation_orbit_fixed())
+    sthm(@planar_graph.thm("PERMUTATION_ORBIT_FIXED"))
   })
   log.attempt("PERMUTATION_ORBITS_INSERT_FIXED", () => {
-    sthm(@planar_graph.permutation_orbits_insert_fixed())
+    sthm(@planar_graph.thm("PERMUTATION_ORBITS_INSERT_FIXED"))
   })
   log.attempt("CARD_PERMUTATION_ORBITS_INSERT_FIXED", () => {
-    sthm(@planar_graph.card_permutation_orbits_insert_fixed())
+    sthm(@planar_graph.thm("CARD_PERMUTATION_ORBITS_INSERT_FIXED"))
   })
   log.attempt("permutation_insert", () => {
-    sthm(@planar_graph.permutation_insert())
+    sthm(@planar_graph.thm("permutation_insert"))
   })
   log.attempt("PERMUTATION_INSERT_PERMUTES", () => {
-    sthm(@planar_graph.permutation_insert_permutes())
+    sthm(@planar_graph.thm("PERMUTATION_INSERT_PERMUTES"))
   })
   log.attempt("PERMUTATION_INSERT_ORBIT_COUNT", () => {
-    sthm(@planar_graph.permutation_insert_orbit_count())
+    sthm(@planar_graph.thm("PERMUTATION_INSERT_ORBIT_COUNT"))
   })
   log.attempt("FINITE_PERMUTATION_ONE_ORBIT_TRANSITIVE", () => {
-    sthm(@planar_graph.finite_permutation_one_orbit_transitive())
+    sthm(@planar_graph.thm("FINITE_PERMUTATION_ONE_ORBIT_TRANSITIVE"))
   })
   log.attempt("PERMUTATION_INSERT_TRANSITIVE", () => {
-    sthm(@planar_graph.permutation_insert_transitive())
+    sthm(@planar_graph.thm("PERMUTATION_INSERT_TRANSITIVE"))
   })
   log.attempt("PERMUTATION_INSERT_TRANSITIVE_RESTRICTED", () => {
-    sthm(@planar_graph.permutation_insert_transitive_restricted())
+    sthm(@planar_graph.thm("PERMUTATION_INSERT_TRANSITIVE_RESTRICTED"))
   })
   log.attempt("PERMUTATION_INSERT_ORBIT_TRANSITIVE", () => {
-    sthm(@planar_graph.permutation_insert_orbit_transitive())
+    sthm(@planar_graph.thm("PERMUTATION_INSERT_ORBIT_TRANSITIVE"))
   })
   log.attempt("PERMUTATION_INSERT_PRESERVES_KEY", () => {
-    sthm(@planar_graph.permutation_insert_preserves_key())
+    sthm(@planar_graph.thm("PERMUTATION_INSERT_PRESERVES_KEY"))
   })
   log.attempt("PERMUTATION_INSERT_PRESERVES_KEY_TRANSITIVE", () => {
-    sthm(@planar_graph.permutation_insert_preserves_key_transitive())
+    sthm(@planar_graph.thm("PERMUTATION_INSERT_PRESERVES_KEY_TRANSITIVE"))
   })
   log.attempt("PERMUTES_COMMUTES_SWAP_OUTSIDE", () => {
-    sthm(@planar_graph.permutes_commutes_swap_outside())
+    sthm(@planar_graph.thm("PERMUTES_COMMUTES_SWAP_OUTSIDE"))
   })
   log.attempt("PERMUTATION_INSERT_TWO_ORBIT_COUNT", () => {
-    sthm(@planar_graph.permutation_insert_two_orbit_count())
+    sthm(@planar_graph.thm("PERMUTATION_INSERT_TWO_ORBIT_COUNT"))
   })
   log.attempt("FINITE_CYCLIC_PERMUTATION", () => {
-    sthm(@planar_graph.finite_cyclic_permutation())
+    sthm(@planar_graph.thm("FINITE_CYCLIC_PERMUTATION"))
   })
   log.attempt("FINITE_SIMPLE_GRAPH_HAS_ROTATION", () => {
-    sthm(@planar_graph.finite_simple_graph_has_rotation())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_HAS_ROTATION"))
   })
   log.attempt("rooted_edge_vertices", () => {
-    sthm(@planar_graph.rooted_edge_vertices())
+    sthm(@planar_graph.thm("rooted_edge_vertices"))
   })
-  log.attempt("rooted_edge_list", () => sthm(@planar_graph.rooted_edge_list()))
-  log.attempt("rooted_edge_set", () => sthm(@planar_graph.rooted_edge_set()))
+  log.attempt("rooted_edge_list", () => sthm(@planar_graph.thm("rooted_edge_list")))
+  log.attempt("rooted_edge_set", () => sthm(@planar_graph.thm("rooted_edge_set")))
   log.attempt("ROOT_IN_ROOTED_EDGE_VERTICES", () => {
-    sthm(@planar_graph.root_in_rooted_edge_vertices())
+    sthm(@planar_graph.thm("ROOT_IN_ROOTED_EDGE_VERTICES"))
   })
   log.attempt("FINITE_ROOTED_EDGE_VERTICES", () => {
-    sthm(@planar_graph.finite_rooted_edge_vertices())
+    sthm(@planar_graph.thm("FINITE_ROOTED_EDGE_VERTICES"))
   })
   log.attempt("FINITE_ROOTED_EDGE_SET", () => {
-    sthm(@planar_graph.finite_rooted_edge_set())
+    sthm(@planar_graph.thm("FINITE_ROOTED_EDGE_SET"))
   })
   log.attempt("ROOTED_EDGE_LIST_TAIL", () => {
-    sthm(@planar_graph.rooted_edge_list_tail())
+    sthm(@planar_graph.thm("ROOTED_EDGE_LIST_TAIL"))
   })
   log.attempt("ROOTED_EDGE_LIST_VERTICES_SUBSET", () => {
-    sthm(@planar_graph.rooted_edge_list_vertices_subset())
+    sthm(@planar_graph.thm("ROOTED_EDGE_LIST_VERTICES_SUBSET"))
   })
   log.attempt("ROOTED_EDGE_LIST_CARD_VERTICES", () => {
-    sthm(@planar_graph.rooted_edge_list_card_vertices())
+    sthm(@planar_graph.thm("ROOTED_EDGE_LIST_CARD_VERTICES"))
   })
   log.attempt("ROOTED_EDGE_SET_SUBSET", () => {
-    sthm(@planar_graph.rooted_edge_set_subset())
+    sthm(@planar_graph.thm("ROOTED_EDGE_SET_SUBSET"))
   })
   log.attempt("ROOTED_EDGE_SET_ENDPOINTS", () => {
-    sthm(@planar_graph.rooted_edge_set_endpoints())
+    sthm(@planar_graph.thm("ROOTED_EDGE_SET_ENDPOINTS"))
   })
   log.attempt("ROOTED_EDGE_LIST_NEW_EDGE", () => {
-    sthm(@planar_graph.rooted_edge_list_new_edge())
+    sthm(@planar_graph.thm("ROOTED_EDGE_LIST_NEW_EDGE"))
   })
   log.attempt("ROOTED_EDGE_LIST_CARD_EDGES", () => {
-    sthm(@planar_graph.rooted_edge_list_card_edges())
+    sthm(@planar_graph.thm("ROOTED_EDGE_LIST_CARD_EDGES"))
   })
   log.attempt("GRAPH_REACHABLE_CLOSED", () => {
-    sthm(@planar_graph.graph_reachable_closed())
+    sthm(@planar_graph.thm("GRAPH_REACHABLE_CLOSED"))
   })
   log.attempt("CONNECTED_GRAPH_CROSSING_EDGE", () => {
-    sthm(@planar_graph.connected_graph_crossing_edge())
+    sthm(@planar_graph.thm("CONNECTED_GRAPH_CROSSING_EDGE"))
   })
   log.attempt("CONNECTED_GRAPH_ROOTED_EDGE_LIST", () => {
-    sthm(@planar_graph.connected_graph_rooted_edge_list())
+    sthm(@planar_graph.thm("CONNECTED_GRAPH_ROOTED_EDGE_LIST"))
   })
   log.attempt("GRAPH_REVERSE_DART_SUBSET_PERMUTES", () => {
-    sthm(@planar_graph.graph_reverse_dart_subset_permutes())
+    sthm(@planar_graph.thm("GRAPH_REVERSE_DART_SUBSET_PERMUTES"))
   })
   log.attempt("GRAPH_REVERSE_DART_INSERT_EDGE", () => {
-    sthm(@planar_graph.graph_reverse_dart_insert_edge())
+    sthm(@planar_graph.thm("GRAPH_REVERSE_DART_INSERT_EDGE"))
   })
   log.attempt("rooted_edge_reversal", () => {
-    sthm(@planar_graph.rooted_edge_reversal())
+    sthm(@planar_graph.thm("rooted_edge_reversal"))
   })
   log.attempt("ROOTED_EDGE_REVERSAL_EQ_GRAPH_REVERSE_DART", () => {
-    sthm(@planar_graph.rooted_edge_reversal_eq_graph_reverse_dart())
+    sthm(@planar_graph.thm("ROOTED_EDGE_REVERSAL_EQ_GRAPH_REVERSE_DART"))
   })
   log.attempt("GRAPH_REVERSE_DART_PRESERVES_VERTEX_SET", () => {
-    sthm(@planar_graph.graph_reverse_dart_preserves_vertex_set())
+    sthm(@planar_graph.thm("GRAPH_REVERSE_DART_PRESERVES_VERTEX_SET"))
   })
   log.attempt("ROOTED_EDGE_REVERSAL_PRESERVES_VERTICES", () => {
-    sthm(@planar_graph.rooted_edge_reversal_preserves_vertices())
+    sthm(@planar_graph.thm("ROOTED_EDGE_REVERSAL_PRESERVES_VERTICES"))
   })
   log.attempt("ROOTED_EDGE_ROTATION_PRESERVES_VERTICES", () => {
-    sthm(@planar_graph.rooted_edge_rotation_preserves_vertices())
+    sthm(@planar_graph.thm("ROOTED_EDGE_ROTATION_PRESERVES_VERTICES"))
   })
   log.attempt("PERMUTATION_ORBITS_DISTINCT_BY_INVARIANT", () => {
-    sthm(@planar_graph.permutation_orbits_distinct_by_invariant())
+    sthm(@planar_graph.thm("PERMUTATION_ORBITS_DISTINCT_BY_INVARIANT"))
   })
   log.attempt("ROOTED_EDGE_REVERSAL_ROTATION_PERMUTES", () => {
-    sthm(@planar_graph.rooted_edge_reversal_rotation_permutes())
+    sthm(@planar_graph.thm("ROOTED_EDGE_REVERSAL_ROTATION_PERMUTES"))
   })
   log.attempt("ROOTED_EDGE_NEXT_DART_ORBITS_DISTINCT", () => {
-    sthm(@planar_graph.rooted_edge_next_dart_orbits_distinct())
+    sthm(@planar_graph.thm("ROOTED_EDGE_NEXT_DART_ORBITS_DISTINCT"))
   })
   log.attempt("ROOTED_EDGE_REVERSAL_ORBIT_COUNT", () => {
-    sthm(@planar_graph.rooted_edge_reversal_orbit_count())
+    sthm(@planar_graph.thm("ROOTED_EDGE_REVERSAL_ORBIT_COUNT"))
   })
   log.attempt("GRAPH_REVERSE_ROTATION_PERMUTES", () => {
-    sthm(@planar_graph.graph_reverse_rotation_permutes())
+    sthm(@planar_graph.thm("GRAPH_REVERSE_ROTATION_PERMUTES"))
   })
   log.attempt("GRAPH_REVERSE_DART_UNION_ORBIT_BOUND", () => {
-    sthm(@planar_graph.graph_reverse_dart_union_orbit_bound())
+    sthm(@planar_graph.thm("GRAPH_REVERSE_DART_UNION_ORBIT_BOUND"))
   })
   log.attempt("GRAPH_REVERSE_DART_EXTENSION_ORBIT_BOUND", () => {
-    sthm(@planar_graph.graph_reverse_dart_extension_orbit_bound())
+    sthm(@planar_graph.thm("GRAPH_REVERSE_DART_EXTENSION_ORBIT_BOUND"))
   })
   log.attempt("FINITE_SIMPLE_GRAPH_DART_FST", () => {
-    sthm(@planar_graph.finite_simple_graph_dart_fst())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_DART_FST"))
   })
   log.attempt("CONNECTED_GRAPH_VERTEX_HAS_OUTGOING_DART", () => {
-    sthm(@planar_graph.connected_graph_vertex_has_outgoing_dart())
+    sthm(@planar_graph.thm("CONNECTED_GRAPH_VERTEX_HAS_OUTGOING_DART"))
   })
   log.attempt("GRAPH_ROTATION_ORBIT_OUTGOING_DARTS", () => {
-    sthm(@planar_graph.graph_rotation_orbit_outgoing_darts())
+    sthm(@planar_graph.thm("GRAPH_ROTATION_ORBIT_OUTGOING_DARTS"))
   })
   log.attempt("GRAPH_ROTATION_ORBITS_AS_OUTGOING_DARTS", () => {
-    sthm(@planar_graph.graph_rotation_orbits_as_outgoing_darts())
+    sthm(@planar_graph.thm("GRAPH_ROTATION_ORBITS_AS_OUTGOING_DARTS"))
   })
   log.attempt("CONNECTED_GRAPH_OUTGOING_DARTS_INJECTIVE", () => {
-    sthm(@planar_graph.connected_graph_outgoing_darts_injective())
+    sthm(@planar_graph.thm("CONNECTED_GRAPH_OUTGOING_DARTS_INJECTIVE"))
   })
   log.attempt("GRAPH_ROTATION_ORBIT_COUNT", () => {
-    sthm(@planar_graph.graph_rotation_orbit_count())
+    sthm(@planar_graph.thm("GRAPH_ROTATION_ORBIT_COUNT"))
   })
   log.attempt("FINITE_SIMPLE_GRAPH_NONEMPTY_EDGE_HAS_VERTEX", () => {
-    sthm(@planar_graph.finite_simple_graph_nonempty_edge_has_vertex())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_NONEMPTY_EDGE_HAS_VERTEX"))
   })
   log.attempt("CONNECTED_GRAPH_REVERSE_ROTATION_EULER_BOUND", () => {
-    sthm(@planar_graph.connected_graph_reverse_rotation_euler_bound())
+    sthm(@planar_graph.thm("CONNECTED_GRAPH_REVERSE_ROTATION_EULER_BOUND"))
   })
   log.attempt("INVOLUTION_ITER_SWAP_COMPOSITION", () => {
-    sthm(@planar_graph.involution_iter_swap_composition())
+    sthm(@planar_graph.thm("INVOLUTION_ITER_SWAP_COMPOSITION"))
   })
   log.attempt("INVOLUTION_IMAGE_PERMUTATION_ORBIT", () => {
-    sthm(@planar_graph.involution_image_permutation_orbit())
+    sthm(@planar_graph.thm("INVOLUTION_IMAGE_PERMUTATION_ORBIT"))
   })
   log.attempt("INVOLUTION_IMAGE_PERMUTATION_ORBITS", () => {
-    sthm(@planar_graph.involution_image_permutation_orbits())
+    sthm(@planar_graph.thm("INVOLUTION_IMAGE_PERMUTATION_ORBITS"))
   })
   log.attempt("INVOLUTION_IMAGE_INJECTIVE", () => {
-    sthm(@planar_graph.involution_image_injective())
+    sthm(@planar_graph.thm("INVOLUTION_IMAGE_INJECTIVE"))
   })
   log.attempt("CARD_PERMUTATION_ORBITS_SWAP_COMPOSITION", () => {
-    sthm(@planar_graph.card_permutation_orbits_swap_composition())
+    sthm(@planar_graph.thm("CARD_PERMUTATION_ORBITS_SWAP_COMPOSITION"))
   })
   log.attempt("GRAPH_FACE_REVERSE_ROTATION_ORBIT_COUNT", () => {
-    sthm(@planar_graph.graph_face_reverse_rotation_orbit_count())
+    sthm(@planar_graph.thm("GRAPH_FACE_REVERSE_ROTATION_ORBIT_COUNT"))
   })
   log.attempt("GRAPH_REACHABLE_EMPTY", () => {
-    sthm(@planar_graph.graph_reachable_empty())
+    sthm(@planar_graph.thm("GRAPH_REACHABLE_EMPTY"))
   })
   log.attempt("CONNECTED_GRAPH_MAP_FACES_EULER_BOUND", () => {
-    sthm(@planar_graph.connected_graph_map_faces_euler_bound())
+    sthm(@planar_graph.thm("CONNECTED_GRAPH_MAP_FACES_EULER_BOUND"))
   })
   log.attempt("GRAPH_EULER_FORMULA_EQ_SATURATES_BOUND", () => {
-    sthm(@planar_graph.graph_euler_formula_eq_saturates_bound())
+    sthm(@planar_graph.thm("GRAPH_EULER_FORMULA_EQ_SATURATES_BOUND"))
   })
   log.attempt("EULER_PLANAR_ROTATION_MAXIMIZES_FACES", () => {
-    sthm(@planar_graph.euler_planar_rotation_maximizes_faces())
+    sthm(@planar_graph.thm("EULER_PLANAR_ROTATION_MAXIMIZES_FACES"))
   })
   log.attempt("GRAPH_DARTS_INSERT_EDGE", () => {
-    sthm(@planar_graph.graph_darts_insert_edge())
+    sthm(@planar_graph.thm("GRAPH_DARTS_INSERT_EDGE"))
   })
   log.attempt("OUTGOING_DARTS_INSERT_EDGE_LEFT", () => {
-    sthm(@planar_graph.outgoing_darts_insert_edge_left())
+    sthm(@planar_graph.thm("OUTGOING_DARTS_INSERT_EDGE_LEFT"))
   })
   log.attempt("OUTGOING_DARTS_INSERT_EDGE_RIGHT", () => {
-    sthm(@planar_graph.outgoing_darts_insert_edge_right())
+    sthm(@planar_graph.thm("OUTGOING_DARTS_INSERT_EDGE_RIGHT"))
   })
   log.attempt("OUTGOING_DARTS_FRESH_VERTEX", () => {
-    sthm(@planar_graph.outgoing_darts_fresh_vertex())
+    sthm(@planar_graph.thm("OUTGOING_DARTS_FRESH_VERTEX"))
   })
   log.attempt("FINITE_SIMPLE_GRAPH_INSERT_PENDANT", () => {
-    sthm(@planar_graph.finite_simple_graph_insert_pendant())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_INSERT_PENDANT"))
   })
   log.attempt("GRAPH_ROTATION_IMAGE_OUTGOING_DARTS", () => {
-    sthm(@planar_graph.graph_rotation_image_outgoing_darts())
+    sthm(@planar_graph.thm("GRAPH_ROTATION_IMAGE_OUTGOING_DARTS"))
   })
   log.attempt("GRAPH_ROTATION_INSERT_EDGE", () => {
-    sthm(@planar_graph.graph_rotation_insert_edge())
+    sthm(@planar_graph.thm("GRAPH_ROTATION_INSERT_EDGE"))
   })
   log.attempt("GRAPH_FACE_SUCCESSOR_INSERT_EDGE", () => {
-    sthm(@planar_graph.graph_face_successor_insert_edge())
+    sthm(@planar_graph.thm("GRAPH_FACE_SUCCESSOR_INSERT_EDGE"))
   })
   log.attempt("CARD_GRAPH_FACES_INSERT_EDGE", () => {
-    sthm(@planar_graph.card_graph_faces_insert_edge())
+    sthm(@planar_graph.thm("CARD_GRAPH_FACES_INSERT_EDGE"))
   })
   log.attempt("GRAPH_EULER_FORMULA_INSERT_EDGE", () => {
-    sthm(@planar_graph.graph_euler_formula_insert_edge())
+    sthm(@planar_graph.thm("GRAPH_EULER_FORMULA_INSERT_EDGE"))
   })
   log.attempt("EULER_PLANAR_ROTATION_INSERT_EDGE", () => {
-    sthm(@planar_graph.euler_planar_rotation_insert_edge())
+    sthm(@planar_graph.thm("EULER_PLANAR_ROTATION_INSERT_EDGE"))
   })
   log.attempt("GRAPH_ROTATION_INSERT_PENDANT", () => {
-    sthm(@planar_graph.graph_rotation_insert_pendant())
+    sthm(@planar_graph.thm("GRAPH_ROTATION_INSERT_PENDANT"))
   })
   log.attempt("GRAPH_FACE_SUCCESSOR_INSERT_PENDANT", () => {
-    sthm(@planar_graph.graph_face_successor_insert_pendant())
+    sthm(@planar_graph.thm("GRAPH_FACE_SUCCESSOR_INSERT_PENDANT"))
   })
   log.attempt("CARD_GRAPH_FACES_INSERT_PENDANT", () => {
-    sthm(@planar_graph.card_graph_faces_insert_pendant())
+    sthm(@planar_graph.thm("CARD_GRAPH_FACES_INSERT_PENDANT"))
   })
   log.attempt("GRAPH_EULER_FORMULA_INSERT_PENDANT", () => {
-    sthm(@planar_graph.graph_euler_formula_insert_pendant())
+    sthm(@planar_graph.thm("GRAPH_EULER_FORMULA_INSERT_PENDANT"))
   })
   log.attempt("EULER_PLANAR_ROTATION_INSERT_PENDANT", () => {
-    sthm(@planar_graph.euler_planar_rotation_insert_pendant())
+    sthm(@planar_graph.thm("EULER_PLANAR_ROTATION_INSERT_PENDANT"))
   })
   log.attempt("GRAPH_DARTS_SINGLE_EDGE", () => {
-    sthm(@planar_graph.graph_darts_single_edge())
+    sthm(@planar_graph.thm("GRAPH_DARTS_SINGLE_EDGE"))
   })
   log.attempt("FINITE_SIMPLE_GRAPH_SINGLE_EDGE", () => {
-    sthm(@planar_graph.finite_simple_graph_single_edge())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_SINGLE_EDGE"))
   })
   log.attempt("GRAPH_ROTATION_SINGLE_EDGE", () => {
-    sthm(@planar_graph.graph_rotation_single_edge())
+    sthm(@planar_graph.thm("GRAPH_ROTATION_SINGLE_EDGE"))
   })
   log.attempt("GRAPH_FACE_SUCCESSOR_SINGLE_EDGE", () => {
-    sthm(@planar_graph.graph_face_successor_single_edge())
+    sthm(@planar_graph.thm("GRAPH_FACE_SUCCESSOR_SINGLE_EDGE"))
   })
   log.attempt("GRAPH_FACE_SINGLE_EDGE", () => {
-    sthm(@planar_graph.graph_face_single_edge())
+    sthm(@planar_graph.thm("GRAPH_FACE_SINGLE_EDGE"))
   })
   log.attempt("GRAPH_FACES_SINGLE_EDGE", () => {
-    sthm(@planar_graph.graph_faces_single_edge())
+    sthm(@planar_graph.thm("GRAPH_FACES_SINGLE_EDGE"))
   })
   log.attempt("GRAPH_EULER_FORMULA_SINGLE_EDGE", () => {
-    sthm(@planar_graph.graph_euler_formula_single_edge())
+    sthm(@planar_graph.thm("GRAPH_EULER_FORMULA_SINGLE_EDGE"))
   })
   log.attempt("EULER_PLANAR_ROTATION_SINGLE_EDGE", () => {
-    sthm(@planar_graph.euler_planar_rotation_single_edge())
+    sthm(@planar_graph.thm("EULER_PLANAR_ROTATION_SINGLE_EDGE"))
   })
   log.attempt("GRAPH_ROTATION_CARD_FACES_ONE_COFACIAL", () => {
-    sthm(@planar_graph.graph_rotation_card_faces_one_cofacial())
+    sthm(@planar_graph.thm("GRAPH_ROTATION_CARD_FACES_ONE_COFACIAL"))
   })
-  log.attempt("triangle_rotation", () => sthm(@planar_graph.triangle_rotation()))
+  log.attempt("triangle_rotation", () => sthm(@planar_graph.thm("triangle_rotation")))
   log.attempt("EULER_PLANAR_TRIANGLE_ROTATION", () => {
-    sthm(@planar_graph.euler_planar_triangle_rotation())
+    sthm(@planar_graph.thm("EULER_PLANAR_TRIANGLE_ROTATION"))
   })
   log.attempt("EULER_PLANAR_TRIANGLE_ROTATION_EXISTS", () => {
-    sthm(@planar_graph.euler_planar_triangle_rotation_exists())
+    sthm(@planar_graph.thm("EULER_PLANAR_TRIANGLE_ROTATION_EXISTS"))
   })
-  log.attempt("cyclic_darts", () => sthm(@planar_graph.cyclic_darts()))
-  log.attempt("IN_CYCLIC_DARTS", () => sthm(@planar_graph.in_cyclic_darts()))
+  log.attempt("cyclic_darts", () => sthm(@planar_graph.thm("cyclic_darts")))
+  log.attempt("IN_CYCLIC_DARTS", () => sthm(@planar_graph.thm("IN_CYCLIC_DARTS")))
   log.attempt("FINITE_CYCLIC_DARTS", () => {
-    sthm(@planar_graph.finite_cyclic_darts())
+    sthm(@planar_graph.thm("FINITE_CYCLIC_DARTS"))
   })
   log.attempt("CYCLIC_DARTS_SUBSET_GRAPH_DARTS", () => {
-    sthm(@planar_graph.cyclic_darts_subset_graph_darts())
+    sthm(@planar_graph.thm("CYCLIC_DARTS_SUBSET_GRAPH_DARTS"))
   })
-  log.attempt("CYCLIC_DARTS_3", () => sthm(@planar_graph.cyclic_darts_3()))
+  log.attempt("CYCLIC_DARTS_3", () => sthm(@planar_graph.thm("CYCLIC_DARTS_3")))
   log.attempt("TRIANGLE_ROTATION_VALUES", () => {
-    sthm(@planar_graph.triangle_rotation_values())
+    sthm(@planar_graph.thm("TRIANGLE_ROTATION_VALUES"))
   })
   log.attempt("GRAPH_FACE_SUCCESSOR_TRIANGLE_OUTER", () => {
-    sthm(@planar_graph.graph_face_successor_triangle_outer())
+    sthm(@planar_graph.thm("GRAPH_FACE_SUCCESSOR_TRIANGLE_OUTER"))
   })
   log.attempt("GRAPH_FACE_TRIANGLE_OUTER", () => {
-    sthm(@planar_graph.graph_face_triangle_outer())
+    sthm(@planar_graph.thm("GRAPH_FACE_TRIANGLE_OUTER"))
   })
   log.attempt("boundary_euler_rotation", () => {
-    sthm(@planar_graph.boundary_euler_rotation())
+    sthm(@planar_graph.thm("boundary_euler_rotation"))
   })
   log.attempt("BOUNDARY_EULER_TRIANGLE_ROTATION", () => {
-    sthm(@planar_graph.boundary_euler_triangle_rotation())
+    sthm(@planar_graph.thm("BOUNDARY_EULER_TRIANGLE_ROTATION"))
   })
   log.attempt("BOUNDARY_EULER_TRIANGLE_ROTATION_EXISTS", () => {
-    sthm(@planar_graph.boundary_euler_triangle_rotation_exists())
+    sthm(@planar_graph.thm("BOUNDARY_EULER_TRIANGLE_ROTATION_EXISTS"))
   })
-  log.attempt("cyclic_dart", () => sthm(@planar_graph.cyclic_dart()))
+  log.attempt("cyclic_dart", () => sthm(@planar_graph.thm("cyclic_dart")))
   log.attempt("cyclic_face_successors", () => {
-    sthm(@planar_graph.cyclic_face_successors())
+    sthm(@planar_graph.thm("cyclic_face_successors"))
   })
   log.attempt("IN_CYCLIC_DARTS_CYCLIC_DART", () => {
-    sthm(@planar_graph.in_cyclic_darts_cyclic_dart())
+    sthm(@planar_graph.thm("IN_CYCLIC_DARTS_CYCLIC_DART"))
   })
   log.attempt("CYCLIC_DART_DISTINCT", () => {
-    sthm(@planar_graph.cyclic_dart_distinct())
+    sthm(@planar_graph.thm("CYCLIC_DART_DISTINCT"))
   })
   log.attempt("SIMPLE_GRAPH_CYCLE_CYCLIC_DART", () => {
-    sthm(@planar_graph.simple_graph_cycle_cyclic_dart())
+    sthm(@planar_graph.thm("SIMPLE_GRAPH_CYCLE_CYCLIC_DART"))
   })
   log.attempt("CYCLIC_FACE_SUCCESSORS_ITER", () => {
-    sthm(@planar_graph.cyclic_face_successors_iter())
+    sthm(@planar_graph.thm("CYCLIC_FACE_SUCCESSORS_ITER"))
   })
   log.attempt("CYCLIC_FACE_SUCCESSORS_IMP_GRAPH_FACE", () => {
-    sthm(@planar_graph.cyclic_face_successors_imp_graph_face())
+    sthm(@planar_graph.thm("CYCLIC_FACE_SUCCESSORS_IMP_GRAPH_FACE"))
   })
   log.attempt("GRAPH_FACE_IMP_CYCLIC_FACE_SUCCESSORS", () => {
-    sthm(@planar_graph.graph_face_imp_cyclic_face_successors())
+    sthm(@planar_graph.thm("GRAPH_FACE_IMP_CYCLIC_FACE_SUCCESSORS"))
   })
   log.attempt("BOUNDARY_EULER_ROTATION_IMP_CYCLIC_FACE_SUCCESSORS", () => {
-    sthm(@planar_graph.boundary_euler_rotation_imp_cyclic_face_successors())
+    sthm(@planar_graph.thm("BOUNDARY_EULER_ROTATION_IMP_CYCLIC_FACE_SUCCESSORS"))
   })
   log.attempt("BOUNDARY_EULER_ROTATION_OF_CYCLIC_FACE_SUCCESSORS", () => {
-    sthm(@planar_graph.boundary_euler_rotation_of_cyclic_face_successors())
+    sthm(@planar_graph.thm("BOUNDARY_EULER_ROTATION_OF_CYCLIC_FACE_SUCCESSORS"))
   })
   log.attempt("GRAPH_FACE_SUCCESSOR_INSERT_EDGE_VALUES", () => {
-    sthm(@planar_graph.graph_face_successor_insert_edge_values())
+    sthm(@planar_graph.thm("GRAPH_FACE_SUCCESSOR_INSERT_EDGE_VALUES"))
   })
   log.attempt("GRAPH_FACE_SUCCESSOR_INSERT_PENDANT_VALUES", () => {
-    sthm(@planar_graph.graph_face_successor_insert_pendant_values())
+    sthm(@planar_graph.thm("GRAPH_FACE_SUCCESSOR_INSERT_PENDANT_VALUES"))
   })
   log.attempt("GRAPH_FACE_SUCCESSOR_INSERT_EDGE_UNCHANGED", () => {
-    sthm(@planar_graph.graph_face_successor_insert_edge_unchanged())
+    sthm(@planar_graph.thm("GRAPH_FACE_SUCCESSOR_INSERT_EDGE_UNCHANGED"))
   })
   log.attempt("GRAPH_FACE_SUCCESSOR_INSERT_PENDANT_UNCHANGED", () => {
-    sthm(@planar_graph.graph_face_successor_insert_pendant_unchanged())
+    sthm(@planar_graph.thm("GRAPH_FACE_SUCCESSOR_INSERT_PENDANT_UNCHANGED"))
   })
-  log.attempt("fan_edges", () => sthm(@planar_graph.fan_edges()))
-  log.attempt("fan_rotation", () => sthm(@planar_graph.fan_rotation()))
-  log.attempt("FAN_EDGE_IN", () => sthm(@planar_graph.fan_edge_in()))
+  log.attempt("fan_edges", () => sthm(@planar_graph.thm("fan_edges")))
+  log.attempt("fan_rotation", () => sthm(@planar_graph.thm("fan_rotation")))
+  log.attempt("FAN_EDGE_IN", () => sthm(@planar_graph.thm("FAN_EDGE_IN")))
   log.attempt("FAN_EDGES_EXPLICIT", () => {
-    sthm(@planar_graph.fan_edges_explicit())
+    sthm(@planar_graph.thm("FAN_EDGES_EXPLICIT"))
   })
-  log.attempt("FAN_EDGES_MONO", () => sthm(@planar_graph.fan_edges_mono()))
+  log.attempt("FAN_EDGES_MONO", () => sthm(@planar_graph.thm("FAN_EDGES_MONO")))
   log.attempt("FAN_EDGES_CYCLIC_VERTICES", () => {
-    sthm(@planar_graph.fan_edges_cyclic_vertices())
+    sthm(@planar_graph.thm("FAN_EDGES_CYCLIC_VERTICES"))
   })
-  log.attempt("FAN_EDGE_FRESH", () => sthm(@planar_graph.fan_edge_fresh()))
+  log.attempt("FAN_EDGE_FRESH", () => sthm(@planar_graph.thm("FAN_EDGE_FRESH")))
   log.attempt("GRAPH_DART_NE_FRESH_VERTEX", () => {
-    sthm(@planar_graph.graph_dart_ne_fresh_vertex())
+    sthm(@planar_graph.thm("GRAPH_DART_NE_FRESH_VERTEX"))
   })
   log.attempt("FAN_PATH_DART_DISTINCT", () => {
-    sthm(@planar_graph.fan_path_dart_distinct())
+    sthm(@planar_graph.thm("FAN_PATH_DART_DISTINCT"))
   })
-  log.attempt("fan_source_dart", () => sthm(@planar_graph.fan_source_dart()))
+  log.attempt("fan_source_dart", () => sthm(@planar_graph.thm("fan_source_dart")))
   log.attempt("FAN_GRAPH_DARTS_MONO", () => {
-    sthm(@planar_graph.fan_graph_darts_mono())
+    sthm(@planar_graph.thm("FAN_GRAPH_DARTS_MONO"))
   })
   log.attempt("fan_rotation_invariant", () => {
-    sthm(@planar_graph.fan_rotation_invariant())
+    sthm(@planar_graph.thm("fan_rotation_invariant"))
   })
   log.attempt("fan_rotation_induction_statement", () => {
-    sthm(@planar_graph.fan_rotation_induction_statement())
+    sthm(@planar_graph.thm("fan_rotation_induction_statement"))
   })
   log.attempt("EULER_PLANAR_ROTATION_FAN_BASE", () => {
-    sthm(@planar_graph.euler_planar_rotation_fan_base())
+    sthm(@planar_graph.thm("EULER_PLANAR_ROTATION_FAN_BASE"))
   })
   log.attempt("EULER_PLANAR_ROTATION_FAN_STEP", () => {
-    sthm(@planar_graph.euler_planar_rotation_fan_step())
+    sthm(@planar_graph.thm("EULER_PLANAR_ROTATION_FAN_STEP"))
   })
   log.attempt("EULER_PLANAR_ROTATION_FAN_INDEX", () => {
-    sthm(@planar_graph.euler_planar_rotation_fan_index())
+    sthm(@planar_graph.thm("EULER_PLANAR_ROTATION_FAN_INDEX"))
   })
   log.attempt("EULER_PLANAR_ROTATION_FAN", () => {
-    sthm(@planar_graph.euler_planar_rotation_fan())
+    sthm(@planar_graph.thm("EULER_PLANAR_ROTATION_FAN"))
   })
   log.attempt("CYCLIC_DELETE_LAST_FAN_PATH", () => {
-    sthm(@planar_graph.cyclic_delete_last_fan_path())
+    sthm(@planar_graph.thm("CYCLIC_DELETE_LAST_FAN_PATH"))
   })
   log.attempt("CYCLIC_DELETE_LAST_FAN_LAST", () => {
-    sthm(@planar_graph.cyclic_delete_last_fan_last())
+    sthm(@planar_graph.thm("CYCLIC_DELETE_LAST_FAN_LAST"))
   })
   log.attempt("CYCLIC_DELETE_LAST_FAN_PREFIX_DART", () => {
-    sthm(@planar_graph.cyclic_delete_last_fan_prefix_dart())
+    sthm(@planar_graph.thm("CYCLIC_DELETE_LAST_FAN_PREFIX_DART"))
   })
   log.attempt("CYCLIC_DELETE_LAST_FAN_PATH_DART", () => {
-    sthm(@planar_graph.cyclic_delete_last_fan_path_dart())
+    sthm(@planar_graph.thm("CYCLIC_DELETE_LAST_FAN_PATH_DART"))
   })
   log.attempt("CYCLIC_DELETE_LAST_FAN_P_DART", () => {
-    sthm(@planar_graph.cyclic_delete_last_fan_p_dart())
+    sthm(@planar_graph.thm("CYCLIC_DELETE_LAST_FAN_P_DART"))
   })
   log.attempt("CYCLIC_DELETE_LAST_FAN_AFTER_LAST", () => {
-    sthm(@planar_graph.cyclic_delete_last_fan_after_last())
+    sthm(@planar_graph.thm("CYCLIC_DELETE_LAST_FAN_AFTER_LAST"))
   })
   log.attempt("CYCLIC_DELETE_LAST_FAN_CHAIN_ZERO", () => {
-    sthm(@planar_graph.cyclic_delete_last_fan_chain_zero())
+    sthm(@planar_graph.thm("CYCLIC_DELETE_LAST_FAN_CHAIN_ZERO"))
   })
   log.attempt("CYCLIC_DELETE_LAST_FAN_CHAIN_SUC", () => {
-    sthm(@planar_graph.cyclic_delete_last_fan_chain_suc())
+    sthm(@planar_graph.thm("CYCLIC_DELETE_LAST_FAN_CHAIN_SUC"))
   })
   log.attempt("CYCLIC_DELETE_LAST_FAN_CHAIN", () => {
-    sthm(@planar_graph.cyclic_delete_last_fan_chain())
+    sthm(@planar_graph.thm("CYCLIC_DELETE_LAST_FAN_CHAIN"))
   })
   log.attempt("CYCLIC_DART_NOWRAP", () => {
-    sthm(@planar_graph.cyclic_dart_nowrap())
+    sthm(@planar_graph.thm("CYCLIC_DART_NOWRAP"))
   })
-  log.attempt("CYCLIC_DART_LAST", () => sthm(@planar_graph.cyclic_dart_last()))
+  log.attempt("CYCLIC_DART_LAST", () => sthm(@planar_graph.thm("CYCLIC_DART_LAST")))
   log.attempt("FAN_SOURCE_DART_LAST", () => {
-    sthm(@planar_graph.fan_source_dart_last())
+    sthm(@planar_graph.thm("FAN_SOURCE_DART_LAST"))
   })
   log.attempt("CYCLIC_DELETE_LAST_FAN_PREFIX_SUCCESSOR", () => {
-    sthm(@planar_graph.cyclic_delete_last_fan_prefix_successor())
+    sthm(@planar_graph.thm("CYCLIC_DELETE_LAST_FAN_PREFIX_SUCCESSOR"))
   })
   log.attempt("BOUNDARY_EULER_ROTATION_CYCLIC_FAN_INVARIANT", () => {
-    sthm(@planar_graph.boundary_euler_rotation_cyclic_fan_invariant())
+    sthm(@planar_graph.thm("BOUNDARY_EULER_ROTATION_CYCLIC_FAN_INVARIANT"))
   })
   log.attempt("FAN_ROTATION_CYCLIC_PREFIX_SUCCESSOR", () => {
-    sthm(@planar_graph.fan_rotation_cyclic_prefix_successor())
+    sthm(@planar_graph.thm("FAN_ROTATION_CYCLIC_PREFIX_SUCCESSOR"))
   })
   log.attempt("FAN_ROTATION_CYCLIC_PREDECESSOR_SUCCESSOR", () => {
-    sthm(@planar_graph.fan_rotation_cyclic_predecessor_successor())
+    sthm(@planar_graph.thm("FAN_ROTATION_CYCLIC_PREDECESSOR_SUCCESSOR"))
   })
   log.attempt("FAN_ROTATION_CYCLIC_PENULTIMATE_SUCCESSOR", () => {
-    sthm(@planar_graph.fan_rotation_cyclic_penultimate_successor())
+    sthm(@planar_graph.thm("FAN_ROTATION_CYCLIC_PENULTIMATE_SUCCESSOR"))
   })
   log.attempt("FAN_ROTATION_CYCLIC_LAST_SUCCESSOR", () => {
-    sthm(@planar_graph.fan_rotation_cyclic_last_successor())
+    sthm(@planar_graph.thm("FAN_ROTATION_CYCLIC_LAST_SUCCESSOR"))
   })
   log.attempt("CYCLIC_DART_THIRD_LAST", () => {
-    sthm(@planar_graph.cyclic_dart_third_last())
+    sthm(@planar_graph.thm("CYCLIC_DART_THIRD_LAST"))
   })
   log.attempt("CYCLIC_DART_PENULTIMATE", () => {
-    sthm(@planar_graph.cyclic_dart_penultimate())
+    sthm(@planar_graph.thm("CYCLIC_DART_PENULTIMATE"))
   })
-  log.attempt("CYCLIC_DART_ZERO", () => sthm(@planar_graph.cyclic_dart_zero()))
+  log.attempt("CYCLIC_DART_ZERO", () => sthm(@planar_graph.thm("CYCLIC_DART_ZERO")))
   log.attempt("CYCLIC_FACE_SUCCESSORS_OF_PREFIX_AND_LAST", () => {
-    sthm(@planar_graph.cyclic_face_successors_of_prefix_and_last())
+    sthm(@planar_graph.thm("CYCLIC_FACE_SUCCESSORS_OF_PREFIX_AND_LAST"))
   })
   log.attempt("FAN_ROTATION_CYCLIC_FACE_SUCCESSORS", () => {
-    sthm(@planar_graph.fan_rotation_cyclic_face_successors())
+    sthm(@planar_graph.thm("FAN_ROTATION_CYCLIC_FACE_SUCCESSORS"))
   })
   log.attempt("BOUNDARY_EULER_ROTATION_OF_CYCLIC_FAN_INVARIANT", () => {
-    sthm(@planar_graph.boundary_euler_rotation_of_cyclic_fan_invariant())
+    sthm(@planar_graph.thm("BOUNDARY_EULER_ROTATION_OF_CYCLIC_FAN_INVARIANT"))
   })
   log.attempt("BOUNDARY_EULER_ROTATION_CYCLIC_FAN", () => {
-    sthm(@planar_graph.boundary_euler_rotation_cyclic_fan())
+    sthm(@planar_graph.thm("BOUNDARY_EULER_ROTATION_CYCLIC_FAN"))
   })
   log.attempt("permutation_delete", () => {
-    sthm(@planar_graph.permutation_delete())
+    sthm(@planar_graph.thm("permutation_delete"))
   })
   log.attempt("PERMUTATION_DELETE_APPLY", () => {
-    sthm(@planar_graph.permutation_delete_apply())
+    sthm(@planar_graph.thm("PERMUTATION_DELETE_APPLY"))
   })
   log.attempt("PERMUTATION_DELETE_FIX", () => {
-    sthm(@planar_graph.permutation_delete_fix())
+    sthm(@planar_graph.thm("PERMUTATION_DELETE_FIX"))
   })
   log.attempt("PERMUTATION_DELETE_PERMUTES", () => {
-    sthm(@planar_graph.permutation_delete_permutes())
+    sthm(@planar_graph.thm("PERMUTATION_DELETE_PERMUTES"))
   })
   log.attempt("PERMUTATION_DELETE_APPLY_IN", () => {
-    sthm(@planar_graph.permutation_delete_apply_in())
+    sthm(@planar_graph.thm("PERMUTATION_DELETE_APPLY_IN"))
   })
   log.attempt("PERMUTATION_DELETE_PRESERVES_KEY", () => {
-    sthm(@planar_graph.permutation_delete_preserves_key())
+    sthm(@planar_graph.thm("PERMUTATION_DELETE_PRESERVES_KEY"))
   })
   log.attempt("permutation_delete_two", () => {
-    sthm(@planar_graph.permutation_delete_two())
+    sthm(@planar_graph.thm("permutation_delete_two"))
   })
   log.attempt("PERMUTATION_DELETE_TWO_PERMUTES", () => {
-    sthm(@planar_graph.permutation_delete_two_permutes())
+    sthm(@planar_graph.thm("PERMUTATION_DELETE_TWO_PERMUTES"))
   })
   log.attempt("PERMUTATION_DELETE_TWO_PRESERVES_KEY", () => {
-    sthm(@planar_graph.permutation_delete_two_preserves_key())
+    sthm(@planar_graph.thm("PERMUTATION_DELETE_TWO_PRESERVES_KEY"))
   })
   log.attempt("PERMUTATION_ITER_PRESERVES_KEY", () => {
-    sthm(@planar_graph.permutation_iter_preserves_key())
+    sthm(@planar_graph.thm("PERMUTATION_ITER_PRESERVES_KEY"))
   })
   log.attempt("PERMUTATION_DELETE_ITER_OFF_KEY", () => {
-    sthm(@planar_graph.permutation_delete_iter_off_key())
+    sthm(@planar_graph.thm("PERMUTATION_DELETE_ITER_OFF_KEY"))
   })
   log.attempt("PERMUTATION_DELETE_TRANSITIVE_KEY", () => {
-    sthm(@planar_graph.permutation_delete_transitive_key())
+    sthm(@planar_graph.thm("PERMUTATION_DELETE_TRANSITIVE_KEY"))
   })
   log.attempt("PERMUTATION_DELETE_TWO_TRANSITIVE_KEY", () => {
-    sthm(@planar_graph.permutation_delete_two_transitive_key())
+    sthm(@planar_graph.thm("PERMUTATION_DELETE_TWO_TRANSITIVE_KEY"))
   })
   log.attempt("GRAPH_DARTS_DELETE_EDGE", () => {
-    sthm(@planar_graph.graph_darts_delete_edge())
+    sthm(@planar_graph.thm("GRAPH_DARTS_DELETE_EDGE"))
   })
   log.attempt("graph_delete_rotation", () => {
-    sthm(@planar_graph.graph_delete_rotation())
+    sthm(@planar_graph.thm("graph_delete_rotation"))
   })
   log.attempt("GRAPH_DELETE_ROTATION_PERMUTES", () => {
-    sthm(@planar_graph.graph_delete_rotation_permutes())
+    sthm(@planar_graph.thm("GRAPH_DELETE_ROTATION_PERMUTES"))
   })
   log.attempt("GRAPH_DELETE_ROTATION_TAIL", () => {
-    sthm(@planar_graph.graph_delete_rotation_tail())
+    sthm(@planar_graph.thm("GRAPH_DELETE_ROTATION_TAIL"))
   })
   log.attempt("GRAPH_DELETE_ROTATION", () => {
-    sthm(@planar_graph.graph_delete_rotation_v1())
+    sthm(@planar_graph.thm("GRAPH_DELETE_ROTATION"))
   })
   log.attempt("permutation_cycle_splice", () => {
-    sthm(@planar_graph.permutation_cycle_splice())
+    sthm(@planar_graph.thm("permutation_cycle_splice"))
   })
   log.attempt("PERMUTATION_CYCLE_SPLICE_PERMUTES", () => {
-    sthm(@planar_graph.permutation_cycle_splice_permutes())
+    sthm(@planar_graph.thm("PERMUTATION_CYCLE_SPLICE_PERMUTES"))
   })
   log.attempt("PERMUTATION_DELETE_TRANSITIVE", () => {
-    sthm(@planar_graph.permutation_delete_transitive())
+    sthm(@planar_graph.thm("PERMUTATION_DELETE_TRANSITIVE"))
   })
   log.attempt("PERMUTATION_CYCLE_SPLICE_TRANSITIVE", () => {
-    sthm(@planar_graph.permutation_cycle_splice_transitive())
+    sthm(@planar_graph.thm("PERMUTATION_CYCLE_SPLICE_TRANSITIVE"))
   })
   log.attempt("SWAP_PRESERVES_KEY", () => {
-    sthm(@planar_graph.swap_preserves_key())
+    sthm(@planar_graph.thm("SWAP_PRESERVES_KEY"))
   })
   log.attempt("PERMUTATION_CYCLE_SPLICE_PRESERVES_KEY", () => {
-    sthm(@planar_graph.permutation_cycle_splice_preserves_key())
+    sthm(@planar_graph.thm("PERMUTATION_CYCLE_SPLICE_PRESERVES_KEY"))
   })
   log.attempt("PERMUTATION_DELETE_ORBIT_COUNT", () => {
-    sthm(@planar_graph.permutation_delete_orbit_count())
+    sthm(@planar_graph.thm("PERMUTATION_DELETE_ORBIT_COUNT"))
   })
   log.attempt("PERMUTATION_DELETE_TWO_ORBIT_COUNT", () => {
-    sthm(@planar_graph.permutation_delete_two_orbit_count())
+    sthm(@planar_graph.thm("PERMUTATION_DELETE_TWO_ORBIT_COUNT"))
   })
   log.attempt("PERMUTATION_ORBITS_EQ_ON", () => {
-    sthm(@planar_graph.permutation_orbits_eq_on())
+    sthm(@planar_graph.thm("PERMUTATION_ORBITS_EQ_ON"))
   })
   log.attempt("PERMUTATION_ORBIT_DISJOINT_UNION_LEFT", () => {
-    sthm(@planar_graph.permutation_orbit_disjoint_union_left())
+    sthm(@planar_graph.thm("PERMUTATION_ORBIT_DISJOINT_UNION_LEFT"))
   })
   log.attempt("PERMUTATION_ORBIT_DISJOINT_UNION_RIGHT", () => {
-    sthm(@planar_graph.permutation_orbit_disjoint_union_right())
+    sthm(@planar_graph.thm("PERMUTATION_ORBIT_DISJOINT_UNION_RIGHT"))
   })
   log.attempt("PERMUTATION_ORBITS_DISJOINT_UNION", () => {
-    sthm(@planar_graph.permutation_orbits_disjoint_union())
+    sthm(@planar_graph.thm("PERMUTATION_ORBITS_DISJOINT_UNION"))
   })
   log.attempt("DISJOINT_PERMUTATION_ORBITS", () => {
-    sthm(@planar_graph.disjoint_permutation_orbits())
+    sthm(@planar_graph.thm("DISJOINT_PERMUTATION_ORBITS"))
   })
   log.attempt("PERMUTATION_ORBIT_DISJOINT_UNION_DISTINCT", () => {
-    sthm(@planar_graph.permutation_orbit_disjoint_union_distinct())
+    sthm(@planar_graph.thm("PERMUTATION_ORBIT_DISJOINT_UNION_DISTINCT"))
   })
   log.attempt("CARD_PERMUTATION_ORBITS_DISJOINT_UNION", () => {
-    sthm(@planar_graph.card_permutation_orbits_disjoint_union())
+    sthm(@planar_graph.thm("CARD_PERMUTATION_ORBITS_DISJOINT_UNION"))
   })
-  log.attempt("GRAPH_DARTS_UNION", () => sthm(@planar_graph.graph_darts_union()))
-  log.attempt("GRAPH_DARTS_INTER", () => sthm(@planar_graph.graph_darts_inter()))
+  log.attempt("GRAPH_DARTS_UNION", () => sthm(@planar_graph.thm("GRAPH_DARTS_UNION")))
+  log.attempt("GRAPH_DARTS_INTER", () => sthm(@planar_graph.thm("GRAPH_DARTS_INTER")))
   log.attempt("OUTGOING_DARTS_UNION", () => {
-    sthm(@planar_graph.outgoing_darts_union())
+    sthm(@planar_graph.thm("OUTGOING_DARTS_UNION"))
   })
   log.attempt("OUTGOING_DARTS_EMPTY_OUTSIDE_VERTICES", () => {
-    sthm(@planar_graph.outgoing_darts_empty_outside_vertices())
+    sthm(@planar_graph.thm("OUTGOING_DARTS_EMPTY_OUTSIDE_VERTICES"))
   })
   log.attempt("OUTGOING_DARTS_TAIL_UNIQUE", () => {
-    sthm(@planar_graph.outgoing_darts_tail_unique())
+    sthm(@planar_graph.thm("OUTGOING_DARTS_TAIL_UNIQUE"))
   })
   log.attempt("RESTRICTED_PERMUTATION_IMAGE", () => {
-    sthm(@planar_graph.restricted_permutation_image())
+    sthm(@planar_graph.thm("RESTRICTED_PERMUTATION_IMAGE"))
   })
   log.attempt("GRAPH_ROTATION_RESTRICTED_OUTGOING_PERMUTES", () => {
-    sthm(@planar_graph.graph_rotation_restricted_outgoing_permutes())
+    sthm(@planar_graph.thm("GRAPH_ROTATION_RESTRICTED_OUTGOING_PERMUTES"))
   })
   log.attempt("GRAPH_ROTATION_RESTRICTED_OUTGOING_TRANSITIVE", () => {
-    sthm(@planar_graph.graph_rotation_restricted_outgoing_transitive())
+    sthm(@planar_graph.thm("GRAPH_ROTATION_RESTRICTED_OUTGOING_TRANSITIVE"))
   })
   log.attempt("RESTRICTED_PERMUTATION_OUTGOING_IMAGE", () => {
-    sthm(@planar_graph.restricted_permutation_outgoing_image())
+    sthm(@planar_graph.thm("RESTRICTED_PERMUTATION_OUTGOING_IMAGE"))
   })
   log.attempt("GRAPH_ROTATION_OF_RESTRICTED_OUTGOING", () => {
-    sthm(@planar_graph.graph_rotation_of_restricted_outgoing())
+    sthm(@planar_graph.thm("GRAPH_ROTATION_OF_RESTRICTED_OUTGOING"))
   })
   log.attempt("FINITE_SIMPLE_GRAPH_SHARED_EDGE_INTERSECTION", () => {
-    sthm(@planar_graph.finite_simple_graph_shared_edge_intersection())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_SHARED_EDGE_INTERSECTION"))
   })
   log.attempt("FINITE_SIMPLE_GRAPH_SHARED_DARTS", () => {
-    sthm(@planar_graph.finite_simple_graph_shared_darts())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_SHARED_DARTS"))
   })
   log.attempt("FINITE_SIMPLE_GRAPH_SHARED_OUTGOING_LEFT", () => {
-    sthm(@planar_graph.finite_simple_graph_shared_outgoing_left())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_SHARED_OUTGOING_LEFT"))
   })
   log.attempt("FINITE_SIMPLE_GRAPH_SHARED_OUTGOING_RIGHT", () => {
-    sthm(@planar_graph.finite_simple_graph_shared_outgoing_right())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_SHARED_OUTGOING_RIGHT"))
   })
   log.attempt("FINITE_SIMPLE_GRAPH_SHARED_EDGE_DISTINCT", () => {
-    sthm(@planar_graph.finite_simple_graph_shared_edge_distinct())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_SHARED_EDGE_DISTINCT"))
   })
   log.attempt("graph_split_local_rotation", () => {
-    sthm(@planar_graph.graph_split_local_rotation())
+    sthm(@planar_graph.thm("graph_split_local_rotation"))
   })
   log.attempt("graph_split_rotation", () => {
-    sthm(@planar_graph.graph_split_rotation())
+    sthm(@planar_graph.thm("graph_split_rotation"))
   })
   log.attempt("GRAPH_SPLIT_LOCAL_ROTATION_PERMUTES", () => {
-    sthm(@planar_graph.graph_split_local_rotation_permutes())
+    sthm(@planar_graph.thm("GRAPH_SPLIT_LOCAL_ROTATION_PERMUTES"))
   })
   log.attempt("GRAPH_SPLIT_LOCAL_ROTATION_TRANSITIVE", () => {
-    sthm(@planar_graph.graph_split_local_rotation_transitive())
+    sthm(@planar_graph.thm("GRAPH_SPLIT_LOCAL_ROTATION_TRANSITIVE"))
   })
   log.attempt("RESTRICTED_GRAPH_SPLIT_ROTATION", () => {
-    sthm(@planar_graph.restricted_graph_split_rotation())
+    sthm(@planar_graph.thm("RESTRICTED_GRAPH_SPLIT_ROTATION"))
   })
   log.attempt("GRAPH_SPLIT_ROTATION", () => {
-    sthm(@planar_graph.graph_split_rotation_v1())
+    sthm(@planar_graph.thm("GRAPH_SPLIT_ROTATION"))
   })
   log.attempt("CYCLIC_FACE_SUCCESSOR_NOT_REVERSE", () => {
-    sthm(@planar_graph.cyclic_face_successor_not_reverse())
+    sthm(@planar_graph.thm("CYCLIC_FACE_SUCCESSOR_NOT_REVERSE"))
   })
   log.attempt("BOUNDARY_EULER_ROTATION_REVERSE_DART_NONFIXED", () => {
-    sthm(@planar_graph.boundary_euler_rotation_reverse_dart_nonfixed())
+    sthm(@planar_graph.thm("BOUNDARY_EULER_ROTATION_REVERSE_DART_NONFIXED"))
   })
   log.attempt("graph_split_face_permutation", () => {
-    sthm(@planar_graph.graph_split_face_permutation())
+    sthm(@planar_graph.thm("graph_split_face_permutation"))
   })
   log.attempt("GRAPH_SPLIT_DART_PARTITION", () => {
-    sthm(@planar_graph.graph_split_dart_partition())
+    sthm(@planar_graph.thm("GRAPH_SPLIT_DART_PARTITION"))
   })
   log.attempt("GRAPH_FACE_SUCCESSOR_NO_FIXEDPOINT", () => {
-    sthm(@planar_graph.graph_face_successor_no_fixedpoint())
+    sthm(@planar_graph.thm("GRAPH_FACE_SUCCESSOR_NO_FIXEDPOINT"))
   })
   log.attempt("GRAPH_SPLIT_FACE_PERMUTATION_PERMUTES", () => {
-    sthm(@planar_graph.graph_split_face_permutation_permutes())
+    sthm(@planar_graph.thm("GRAPH_SPLIT_FACE_PERMUTATION_PERMUTES"))
   })
   log.attempt("CARD_GRAPH_SPLIT_FACE_PERMUTATION", () => {
-    sthm(@planar_graph.card_graph_split_face_permutation())
+    sthm(@planar_graph.thm("CARD_GRAPH_SPLIT_FACE_PERMUTATION"))
   })
   log.attempt("SWAP_PERMUTATION_DELETE_CANCEL", () => {
-    sthm(@planar_graph.swap_permutation_delete_cancel())
+    sthm(@planar_graph.thm("SWAP_PERMUTATION_DELETE_CANCEL"))
   })
   log.attempt("SWAP_PERMUTATION_DELETE_SPLICE", () => {
-    sthm(@planar_graph.swap_permutation_delete_splice())
+    sthm(@planar_graph.thm("SWAP_PERMUTATION_DELETE_SPLICE"))
   })
   log.attempt("GRAPH_SPLIT_LOCAL_ROTATION_LEFT_AT_LEFT", () => {
-    sthm(@planar_graph.graph_split_local_rotation_left_at_left())
+    sthm(@planar_graph.thm("GRAPH_SPLIT_LOCAL_ROTATION_LEFT_AT_LEFT"))
   })
   log.attempt("GRAPH_SPLIT_LOCAL_ROTATION_RIGHT_AT_RIGHT", () => {
-    sthm(@planar_graph.graph_split_local_rotation_right_at_right())
+    sthm(@planar_graph.thm("GRAPH_SPLIT_LOCAL_ROTATION_RIGHT_AT_RIGHT"))
   })
   log.attempt("GRAPH_SPLIT_LOCAL_ROTATION_LEFT_AT_RIGHT", () => {
-    sthm(@planar_graph.graph_split_local_rotation_left_at_right())
+    sthm(@planar_graph.thm("GRAPH_SPLIT_LOCAL_ROTATION_LEFT_AT_RIGHT"))
   })
   log.attempt("GRAPH_SPLIT_LOCAL_ROTATION_RIGHT_AT_LEFT", () => {
-    sthm(@planar_graph.graph_split_local_rotation_right_at_left())
+    sthm(@planar_graph.thm("GRAPH_SPLIT_LOCAL_ROTATION_RIGHT_AT_LEFT"))
   })
   log.attempt("GRAPH_SPLIT_LOCAL_ROTATION_LEFT_AWAY", () => {
-    sthm(@planar_graph.graph_split_local_rotation_left_away())
+    sthm(@planar_graph.thm("GRAPH_SPLIT_LOCAL_ROTATION_LEFT_AWAY"))
   })
   log.attempt("GRAPH_SPLIT_LOCAL_ROTATION_RIGHT_AWAY", () => {
-    sthm(@planar_graph.graph_split_local_rotation_right_away())
+    sthm(@planar_graph.thm("GRAPH_SPLIT_LOCAL_ROTATION_RIGHT_AWAY"))
   })
   log.attempt("GRAPH_SPLIT_FACE_PERMUTATION_LEFT", () => {
-    sthm(@planar_graph.graph_split_face_permutation_left())
+    sthm(@planar_graph.thm("GRAPH_SPLIT_FACE_PERMUTATION_LEFT"))
   })
   log.attempt("GRAPH_SPLIT_FACE_PERMUTATION_SWAP_RIGHT", () => {
-    sthm(@planar_graph.graph_split_face_permutation_swap_right())
+    sthm(@planar_graph.thm("GRAPH_SPLIT_FACE_PERMUTATION_SWAP_RIGHT"))
   })
   log.attempt("GRAPH_SPLIT_FACE_PERMUTATION_RIGHT", () => {
-    sthm(@planar_graph.graph_split_face_permutation_right())
+    sthm(@planar_graph.thm("GRAPH_SPLIT_FACE_PERMUTATION_RIGHT"))
   })
   log.attempt("GRAPH_SPLIT_REVERSE_LEFT_NOT_RIGHT", () => {
-    sthm(@planar_graph.graph_split_reverse_left_not_right())
+    sthm(@planar_graph.thm("GRAPH_SPLIT_REVERSE_LEFT_NOT_RIGHT"))
   })
   log.attempt("GRAPH_SPLIT_REVERSE_RIGHT_NOT_LEFT", () => {
-    sthm(@planar_graph.graph_split_reverse_right_not_left())
+    sthm(@planar_graph.thm("GRAPH_SPLIT_REVERSE_RIGHT_NOT_LEFT"))
   })
   log.attempt("GRAPH_FACE_SUCCESSOR_SPLIT_LEFT", () => {
-    sthm(@planar_graph.graph_face_successor_split_left())
+    sthm(@planar_graph.thm("GRAPH_FACE_SUCCESSOR_SPLIT_LEFT"))
   })
   log.attempt("GRAPH_FACE_SUCCESSOR_SPLIT_RIGHT", () => {
-    sthm(@planar_graph.graph_face_successor_split_right())
+    sthm(@planar_graph.thm("GRAPH_FACE_SUCCESSOR_SPLIT_RIGHT"))
   })
   log.attempt("GRAPH_FACE_SUCCESSOR_SPLIT", () => {
-    sthm(@planar_graph.graph_face_successor_split())
+    sthm(@planar_graph.thm("GRAPH_FACE_SUCCESSOR_SPLIT"))
   })
   log.attempt("CARD_GRAPH_FACES_SPLIT", () => {
-    sthm(@planar_graph.card_graph_faces_split())
+    sthm(@planar_graph.thm("CARD_GRAPH_FACES_SPLIT"))
   })
   log.attempt("EULER_PLANAR_ROTATION_SPLIT", () => {
-    sthm(@planar_graph.euler_planar_rotation_split())
+    sthm(@planar_graph.thm("EULER_PLANAR_ROTATION_SPLIT"))
   })
   log.attempt("CYCLIC_INDEX_IMAGES_EQ", () => {
-    sthm(@planar_graph.cyclic_index_images_eq())
+    sthm(@planar_graph.thm("CYCLIC_INDEX_IMAGES_EQ"))
   })
   log.attempt("CYCLIC_DART_SPLIT_LEFT_PREFIX", () => {
-    sthm(@planar_graph.cyclic_dart_split_left_prefix())
+    sthm(@planar_graph.thm("CYCLIC_DART_SPLIT_LEFT_PREFIX"))
   })
   log.attempt("CYCLIC_DART_SPLIT_LEFT_CHORD", () => {
-    sthm(@planar_graph.cyclic_dart_split_left_chord())
+    sthm(@planar_graph.thm("CYCLIC_DART_SPLIT_LEFT_CHORD"))
   })
   log.attempt("CYCLIC_DART_SPLIT_LEFT_LAST", () => {
-    sthm(@planar_graph.cyclic_dart_split_left_last())
+    sthm(@planar_graph.thm("CYCLIC_DART_SPLIT_LEFT_LAST"))
   })
   log.attempt("CYCLIC_DART_SPLIT_RIGHT_PREFIX", () => {
-    sthm(@planar_graph.cyclic_dart_split_right_prefix())
+    sthm(@planar_graph.thm("CYCLIC_DART_SPLIT_RIGHT_PREFIX"))
   })
   log.attempt("CYCLIC_DART_SPLIT_RIGHT_CHORD", () => {
-    sthm(@planar_graph.cyclic_dart_split_right_chord())
+    sthm(@planar_graph.thm("CYCLIC_DART_SPLIT_RIGHT_CHORD"))
   })
   log.attempt("CYCLIC_DART_SPLIT_RIGHT_FIRST", () => {
-    sthm(@planar_graph.cyclic_dart_split_right_first())
+    sthm(@planar_graph.thm("CYCLIC_DART_SPLIT_RIGHT_FIRST"))
   })
   log.attempt("CYCLIC_SPLIT_LEFT_AFTER_CHORD", () => {
-    sthm(@planar_graph.cyclic_split_left_after_chord())
+    sthm(@planar_graph.thm("CYCLIC_SPLIT_LEFT_AFTER_CHORD"))
   })
   log.attempt("CYCLIC_SPLIT_RIGHT_AFTER_CHORD", () => {
-    sthm(@planar_graph.cyclic_split_right_after_chord())
+    sthm(@planar_graph.thm("CYCLIC_SPLIT_RIGHT_AFTER_CHORD"))
   })
   log.attempt("GRAPH_FACE_SUCCESSOR_SPLIT_LEFT_BOUNDARY", () => {
-    sthm(@planar_graph.graph_face_successor_split_left_boundary())
+    sthm(@planar_graph.thm("GRAPH_FACE_SUCCESSOR_SPLIT_LEFT_BOUNDARY"))
   })
   log.attempt("GRAPH_FACE_SUCCESSOR_SPLIT_RIGHT_BOUNDARY", () => {
-    sthm(@planar_graph.graph_face_successor_split_right_boundary())
+    sthm(@planar_graph.thm("GRAPH_FACE_SUCCESSOR_SPLIT_RIGHT_BOUNDARY"))
   })
   log.attempt("GRAPH_FACE_SUCCESSOR_SPLIT_LAST_BOUNDARY", () => {
-    sthm(@planar_graph.graph_face_successor_split_last_boundary())
+    sthm(@planar_graph.thm("GRAPH_FACE_SUCCESSOR_SPLIT_LAST_BOUNDARY"))
   })
   log.attempt("CYCLIC_SPLIT_LEFT_WHOLE_NEXT", () => {
-    sthm(@planar_graph.cyclic_split_left_whole_next())
+    sthm(@planar_graph.thm("CYCLIC_SPLIT_LEFT_WHOLE_NEXT"))
   })
   log.attempt("CYCLIC_SPLIT_RIGHT_WHOLE_NEXT", () => {
-    sthm(@planar_graph.cyclic_split_right_whole_next())
+    sthm(@planar_graph.thm("CYCLIC_SPLIT_RIGHT_WHOLE_NEXT"))
   })
   log.attempt("CYCLIC_INDEX_LAST_CASE", () => {
-    sthm(@planar_graph.cyclic_index_last_case())
+    sthm(@planar_graph.thm("CYCLIC_INDEX_LAST_CASE"))
   })
   log.attempt("CYCLIC_FACE_SUCCESSORS_SPLIT", () => {
-    sthm(@planar_graph.cyclic_face_successors_split())
+    sthm(@planar_graph.thm("CYCLIC_FACE_SUCCESSORS_SPLIT"))
   })
   log.attempt("BOUNDARY_EULER_ROTATION_SPLIT", () => {
-    sthm(@planar_graph.boundary_euler_rotation_split())
+    sthm(@planar_graph.thm("BOUNDARY_EULER_ROTATION_SPLIT"))
   })
   log.attempt("cyclic_delete_last_chain_index", () => {
-    sthm(@planar_graph.cyclic_delete_last_chain_index())
+    sthm(@planar_graph.thm("cyclic_delete_last_chain_index"))
   })
   log.attempt("CYCLIC_DELETE_LAST_CHAIN_INDEX_BOUND", () => {
-    sthm(@planar_graph.cyclic_delete_last_chain_index_bound())
+    sthm(@planar_graph.thm("CYCLIC_DELETE_LAST_CHAIN_INDEX_BOUND"))
   })
   log.attempt("CYCLIC_DELETE_LAST_CHAIN_INDEX_VALUE", () => {
-    sthm(@planar_graph.cyclic_delete_last_chain_index_value())
+    sthm(@planar_graph.thm("CYCLIC_DELETE_LAST_CHAIN_INDEX_VALUE"))
   })
   log.attempt("CYCLIC_DELETE_LAST_CHAIN_INDEX_INJ", () => {
-    sthm(@planar_graph.cyclic_delete_last_chain_index_inj())
+    sthm(@planar_graph.thm("CYCLIC_DELETE_LAST_CHAIN_INDEX_INJ"))
   })
   log.attempt("INJ_CYCLIC_DELETE_LAST_IMP_INJ_CHAIN", () => {
-    sthm(@planar_graph.inj_cyclic_delete_last_imp_inj_chain())
+    sthm(@planar_graph.thm("INJ_CYCLIC_DELETE_LAST_IMP_INJ_CHAIN"))
   })
   log.attempt("SIMPLE_GRAPH_CYCLE_INSERT_LAST_VERTEX", () => {
-    sthm(@planar_graph.simple_graph_cycle_insert_last_vertex())
+    sthm(@planar_graph.thm("SIMPLE_GRAPH_CYCLE_INSERT_LAST_VERTEX"))
   })
   log.attempt("SIMPLE_GRAPH_CYCLE_UNION_SPLIT", () => {
-    sthm(@planar_graph.simple_graph_cycle_union_split())
+    sthm(@planar_graph.thm("SIMPLE_GRAPH_CYCLE_UNION_SPLIT"))
   })
   log.attempt("RECURSIVE_TRIANGULATED_DISK_BOUNDARY_EULER_ROTATION", () => {
-    sthm(@planar_graph.recursive_triangulated_disk_boundary_euler_rotation())
+    sthm(@planar_graph.thm("RECURSIVE_TRIANGULATED_DISK_BOUNDARY_EULER_ROTATION"))
   })
   log.attempt("RECURSIVE_TRIANGULATED_DISK_BOUNDARY_EULER_ROTATION_EXISTS", () => {
     sthm(
-      @planar_graph.recursive_triangulated_disk_boundary_euler_rotation_exists(),
+      @planar_graph.thm("RECURSIVE_TRIANGULATED_DISK_BOUNDARY_EULER_ROTATION_EXISTS"),
     )
   })
   log.attempt("FINITE_SIMPLE_GRAPH_INSERT_STAR_CARD", () => {
-    sthm(@planar_graph.finite_simple_graph_insert_star_card())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_INSERT_STAR_CARD"))
   })
   log.attempt("FINITE_SIMPLE_GRAPH_SPLIT_CARD", () => {
-    sthm(@planar_graph.finite_simple_graph_split_card())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_SPLIT_CARD"))
   })
   log.attempt("RECURSIVE_TRIANGULATED_DISK_EDGE_COUNT", () => {
-    sthm(@planar_graph.recursive_triangulated_disk_edge_count())
+    sthm(@planar_graph.thm("RECURSIVE_TRIANGULATED_DISK_EDGE_COUNT"))
   })
   log.attempt("CYCLIC_VERTICES_CONG", () => {
-    sthm(@planar_graph.cyclic_vertices_cong())
+    sthm(@planar_graph.thm("CYCLIC_VERTICES_CONG"))
   })
-  log.attempt("CYCLIC_EDGES_CONG", () => sthm(@planar_graph.cyclic_edges_cong()))
+  log.attempt("CYCLIC_EDGES_CONG", () => sthm(@planar_graph.thm("CYCLIC_EDGES_CONG")))
   log.attempt("INJ_CYCLIC_INDICES_CONG", () => {
-    sthm(@planar_graph.inj_cyclic_indices_cong())
+    sthm(@planar_graph.thm("INJ_CYCLIC_INDICES_CONG"))
   })
   log.attempt("RECURSIVE_TRIANGULATED_DISK_CONG", () => {
-    sthm(@planar_graph.recursive_triangulated_disk_cong())
+    sthm(@planar_graph.thm("RECURSIVE_TRIANGULATED_DISK_CONG"))
   })
   log.attempt("RECURSIVE_TRIANGULATED_DISK_CAP", () => {
-    sthm(@planar_graph.recursive_triangulated_disk_cap())
+    sthm(@planar_graph.thm("RECURSIVE_TRIANGULATED_DISK_CAP"))
   })
   log.attempt("CYCLIC_VERTICES_IMAGE", () => {
-    sthm(@planar_graph.cyclic_vertices_image())
+    sthm(@planar_graph.thm("CYCLIC_VERTICES_IMAGE"))
   })
   log.attempt("CYCLIC_EDGES_IMAGE", () => {
-    sthm(@planar_graph.cyclic_edges_image())
+    sthm(@planar_graph.thm("CYCLIC_EDGES_IMAGE"))
   })
   log.attempt("CYCLIC_DELETE_LAST_IMAGE", () => {
-    sthm(@planar_graph.cyclic_delete_last_image())
+    sthm(@planar_graph.thm("CYCLIC_DELETE_LAST_IMAGE"))
   })
   log.attempt("CYCLIC_SPLIT_LEFT_IMAGE", () => {
-    sthm(@planar_graph.cyclic_split_left_image())
+    sthm(@planar_graph.thm("CYCLIC_SPLIT_LEFT_IMAGE"))
   })
   log.attempt("CYCLIC_SPLIT_RIGHT_IMAGE", () => {
-    sthm(@planar_graph.cyclic_split_right_image())
+    sthm(@planar_graph.thm("CYCLIC_SPLIT_RIGHT_IMAGE"))
   })
   log.attempt("RECURSIVE_TRIANGULATED_DISK_DELETE_LAST_IMAGE", () => {
-    sthm(@planar_graph.recursive_triangulated_disk_delete_last_image())
+    sthm(@planar_graph.thm("RECURSIVE_TRIANGULATED_DISK_DELETE_LAST_IMAGE"))
   })
   log.attempt("CYCLIC_VERTICES_IMAGE_SUBSET", () => {
-    sthm(@planar_graph.cyclic_vertices_image_subset())
+    sthm(@planar_graph.thm("CYCLIC_VERTICES_IMAGE_SUBSET"))
   })
-  log.attempt("IMAGE_STAR_IMAGE", () => sthm(@planar_graph.image_star_image()))
+  log.attempt("IMAGE_STAR_IMAGE", () => sthm(@planar_graph.thm("IMAGE_STAR_IMAGE")))
   log.attempt("PAIR_EDGE_IMAGE_IN", () => {
-    sthm(@planar_graph.pair_edge_image_in())
+    sthm(@planar_graph.thm("PAIR_EDGE_IMAGE_IN"))
   })
-  log.attempt("INJ_ON_SUBSET", () => sthm(@planar_graph.inj_on_subset()))
-  log.attempt("INJ_ON_COMPOSE", () => sthm(@planar_graph.inj_on_compose()))
+  log.attempt("INJ_ON_SUBSET", () => sthm(@planar_graph.thm("INJ_ON_SUBSET")))
+  log.attempt("INJ_ON_COMPOSE", () => sthm(@planar_graph.thm("INJ_ON_COMPOSE")))
   log.attempt("RECURSIVE_TRIANGULATED_DISK_INSERT_BOUNDARY_SUBSET", () => {
-    sthm(@planar_graph.recursive_triangulated_disk_insert_boundary_subset())
+    sthm(@planar_graph.thm("RECURSIVE_TRIANGULATED_DISK_INSERT_BOUNDARY_SUBSET"))
   })
   log.attempt("RECURSIVE_TRIANGULATED_DISK_INSERT_IMAGE_INJ", () => {
-    sthm(@planar_graph.recursive_triangulated_disk_insert_image_inj())
+    sthm(@planar_graph.thm("RECURSIVE_TRIANGULATED_DISK_INSERT_IMAGE_INJ"))
   })
   log.attempt("COMPOSE_IMAGE_FRESH_INJ_ON", () => {
-    sthm(@planar_graph.compose_image_fresh_inj_on())
+    sthm(@planar_graph.thm("COMPOSE_IMAGE_FRESH_INJ_ON"))
   })
-  log.attempt("COMPOSE_APPLY_EQ", () => sthm(@planar_graph.compose_apply_eq()))
+  log.attempt("COMPOSE_APPLY_EQ", () => sthm(@planar_graph.thm("COMPOSE_APPLY_EQ")))
   log.attempt("RECURSIVE_TRIANGULATED_DISK_IMAGE_INSERT", () => {
-    sthm(@planar_graph.recursive_triangulated_disk_image_insert())
+    sthm(@planar_graph.thm("RECURSIVE_TRIANGULATED_DISK_IMAGE_INSERT"))
   })
   log.attempt("RECURSIVE_TRIANGULATED_DISK_IMAGE_INSERT_RULE", () => {
-    sthm(@planar_graph.recursive_triangulated_disk_image_insert_rule())
+    sthm(@planar_graph.thm("RECURSIVE_TRIANGULATED_DISK_IMAGE_INSERT_RULE"))
   })
   log.attempt("RECURSIVE_TRIANGULATED_DISK_IMAGE_UNION", () => {
-    sthm(@planar_graph.recursive_triangulated_disk_image_union())
+    sthm(@planar_graph.thm("RECURSIVE_TRIANGULATED_DISK_IMAGE_UNION"))
   })
   log.attempt("RECURSIVE_TRIANGULATED_DISK_IMAGE_SPLIT_RULE", () => {
-    sthm(@planar_graph.recursive_triangulated_disk_image_split_rule())
+    sthm(@planar_graph.thm("RECURSIVE_TRIANGULATED_DISK_IMAGE_SPLIT_RULE"))
   })
   log.attempt("RECURSIVE_TRIANGULATED_DISK_IMAGE", () => {
-    sthm(@planar_graph.recursive_triangulated_disk_image())
+    sthm(@planar_graph.thm("RECURSIVE_TRIANGULATED_DISK_IMAGE"))
   })
   log.attempt("STRAIGHT_LINE_GRAPH_CARRIER_SUBSET_CONVEX_HULL", () => {
-    sthm(@planar_graph.straight_line_graph_carrier_subset_convex_hull())
+    sthm(@planar_graph.thm("STRAIGHT_LINE_GRAPH_CARRIER_SUBSET_CONVEX_HULL"))
   })
   log.attempt("STRAIGHT_LINE_EMBEDDING_SUPPORTING_UNBOUNDED_FACE", () => {
-    sthm(@planar_graph.straight_line_embedding_supporting_unbounded_face())
+    sthm(@planar_graph.thm("STRAIGHT_LINE_EMBEDDING_SUPPORTING_UNBOUNDED_FACE"))
   })
   log.attempt("FINITE_SIMPLE_GRAPH_INSERT_STAR_NEIGHBORS", () => {
-    sthm(@planar_graph.finite_simple_graph_insert_star_neighbors())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_INSERT_STAR_NEIGHBORS"))
   })
   log.attempt("FINITE_SIMPLE_GRAPH_INSERT_STAR_DELETE", () => {
-    sthm(@planar_graph.finite_simple_graph_insert_star_delete())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_INSERT_STAR_DELETE"))
   })
   log.attempt("TRIANGULAR_CYCLE_DELETE_VERTEX_NEIGHBORS", () => {
-    sthm(@planar_graph.triangular_cycle_delete_vertex_neighbors())
+    sthm(@planar_graph.thm("TRIANGULAR_CYCLE_DELETE_VERTEX_NEIGHBORS"))
   })
   log.attempt("RECURSIVE_TRIANGULATED_DISK_3_MAXIMAL_PLANAR_GRAPH", () => {
-    sthm(@planar_graph.recursive_triangulated_disk_3_maximal_planar_graph())
+    sthm(@planar_graph.thm("RECURSIVE_TRIANGULATED_DISK_3_MAXIMAL_PLANAR_GRAPH"))
   })
   log.attempt("STANDARD_TRIANGLE_STRICTLY_CONVEX", () => {
-    sthm(@planar_graph.standard_triangle_strictly_convex())
+    sthm(@planar_graph.thm("STANDARD_TRIANGLE_STRICTLY_CONVEX"))
   })
   log.attempt("STANDARD_TRIANGLE_SUPPORT", () => {
-    sthm(@planar_graph.standard_triangle_support())
+    sthm(@planar_graph.thm("STANDARD_TRIANGLE_SUPPORT"))
   })
   log.attempt("RECURSIVE_TRIANGULATED_DISK_3_EXPOSED_PLANE_DISK", () => {
-    sthm(@planar_graph.recursive_triangulated_disk_3_exposed_plane_disk())
+    sthm(@planar_graph.thm("RECURSIVE_TRIANGULATED_DISK_3_EXPOSED_PLANE_DISK"))
   })
   log.attempt("RECURSIVE_TRIANGULATED_DISK_BOUNDARY_EDGES", () => {
-    sthm(@planar_graph.recursive_triangulated_disk_boundary_edges())
+    sthm(@planar_graph.thm("RECURSIVE_TRIANGULATED_DISK_BOUNDARY_EDGES"))
   })
   log.attempt("RECURSIVE_TRIANGULATED_DISK_BOUNDARY_CYCLE", () => {
-    sthm(@planar_graph.recursive_triangulated_disk_boundary_cycle())
+    sthm(@planar_graph.thm("RECURSIVE_TRIANGULATED_DISK_BOUNDARY_CYCLE"))
   })
-  log.attempt("PAIR_FALSE_INJ", () => sthm(@planar_graph.pair_false_inj()))
+  log.attempt("PAIR_FALSE_INJ", () => sthm(@planar_graph.thm("PAIR_FALSE_INJ")))
   log.attempt("PAIR_TRUE_NOT_IN_FALSE_IMAGE", () => {
-    sthm(@planar_graph.pair_true_not_in_false_image())
+    sthm(@planar_graph.thm("PAIR_TRUE_NOT_IN_FALSE_IMAGE"))
   })
   log.attempt("IMAGE_FST_PAIR_FALSE", () => {
-    sthm(@planar_graph.image_fst_pair_false())
+    sthm(@planar_graph.thm("IMAGE_FST_PAIR_FALSE"))
   })
   log.attempt("IMAGE_IMAGE_FST_PAIR_FALSE", () => {
-    sthm(@planar_graph.image_image_fst_pair_false())
+    sthm(@planar_graph.thm("IMAGE_IMAGE_FST_PAIR_FALSE"))
   })
   log.attempt("FST_INJ_ON_PAIR_FALSE_IMAGE", () => {
-    sthm(@planar_graph.fst_inj_on_pair_false_image())
+    sthm(@planar_graph.thm("FST_INJ_ON_PAIR_FALSE_IMAGE"))
   })
   log.attempt("RECURSIVE_TRIANGULATED_DISK_OFFSET_FRESH", () => {
-    sthm(@planar_graph.recursive_triangulated_disk_offset_fresh())
+    sthm(@planar_graph.thm("RECURSIVE_TRIANGULATED_DISK_OFFSET_FRESH"))
   })
   log.attempt("RECURSIVE_TRIANGULATED_DISK_OFFSET", () => {
-    sthm(@planar_graph.recursive_triangulated_disk_offset())
+    sthm(@planar_graph.thm("RECURSIVE_TRIANGULATED_DISK_OFFSET"))
   })
   log.attempt("PERMUTATION_DELETE_TWO_APPLY_IN_DIFFERENT_KEYS", () => {
-    sthm(@planar_graph.permutation_delete_two_apply_in_different_keys())
+    sthm(@planar_graph.thm("PERMUTATION_DELETE_TWO_APPLY_IN_DIFFERENT_KEYS"))
   })
   log.attempt("FINITE_SIMPLE_GRAPH_EDGE_DARTS", () => {
-    sthm(@planar_graph.finite_simple_graph_edge_darts())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_EDGE_DARTS"))
   })
   log.attempt("GRAPH_FACE_SUCCESSOR_DELETE_EDGE", () => {
-    sthm(@planar_graph.graph_face_successor_delete_edge())
+    sthm(@planar_graph.thm("GRAPH_FACE_SUCCESSOR_DELETE_EDGE"))
   })
   log.attempt("GRAPH_FACE_SUCCESSOR_DELETE_EDGE_UNCHANGED", () => {
-    sthm(@planar_graph.graph_face_successor_delete_edge_unchanged())
+    sthm(@planar_graph.thm("GRAPH_FACE_SUCCESSOR_DELETE_EDGE_UNCHANGED"))
   })
   log.attempt("GRAPH_FACE_SUCCESSOR_DELETE_EDGE_FORWARD_SPLICE", () => {
-    sthm(@planar_graph.graph_face_successor_delete_edge_forward_splice())
+    sthm(@planar_graph.thm("GRAPH_FACE_SUCCESSOR_DELETE_EDGE_FORWARD_SPLICE"))
   })
   log.attempt("GRAPH_FACE_SUCCESSOR_DELETE_EDGE_REVERSE_SPLICE", () => {
-    sthm(@planar_graph.graph_face_successor_delete_edge_reverse_splice())
+    sthm(@planar_graph.thm("GRAPH_FACE_SUCCESSOR_DELETE_EDGE_REVERSE_SPLICE"))
   })
   log.attempt("CARD_GRAPH_FACES_DELETE_EDGE_BOUND", () => {
-    sthm(@planar_graph.card_graph_faces_delete_edge_bound())
+    sthm(@planar_graph.thm("CARD_GRAPH_FACES_DELETE_EDGE_BOUND"))
   })
   log.attempt("CARD_GRAPH_FACES_DELETE_CONSECUTIVE_EDGE", () => {
-    sthm(@planar_graph.card_graph_faces_delete_consecutive_edge())
+    sthm(@planar_graph.thm("CARD_GRAPH_FACES_DELETE_CONSECUTIVE_EDGE"))
   })
   log.attempt("FINITE_SIMPLE_GRAPH_DELETE_EDGE", () => {
-    sthm(@planar_graph.finite_simple_graph_delete_edge())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_DELETE_EDGE"))
   })
   log.attempt("GRAPH_REACHABLE_MONO", () => {
-    sthm(@planar_graph.graph_reachable_mono())
+    sthm(@planar_graph.thm("GRAPH_REACHABLE_MONO"))
   })
   log.attempt("CONNECTED_GRAPH_MONO", () => {
-    sthm(@planar_graph.connected_graph_mono())
+    sthm(@planar_graph.thm("CONNECTED_GRAPH_MONO"))
   })
   log.attempt("EULER_PLANAR_ROTATION_DELETE_EDGE_CONNECTED", () => {
-    sthm(@planar_graph.euler_planar_rotation_delete_edge_connected())
+    sthm(@planar_graph.thm("EULER_PLANAR_ROTATION_DELETE_EDGE_CONNECTED"))
   })
   log.attempt("EULER_PLANAR_ROTATION_SUBSET_CONNECTED", () => {
-    sthm(@planar_graph.euler_planar_rotation_subset_connected())
+    sthm(@planar_graph.thm("EULER_PLANAR_ROTATION_SUBSET_CONNECTED"))
   })
   log.attempt("DELETE_SINGLETON_UNION", () => {
-    sthm(@planar_graph.delete_singleton_union())
+    sthm(@planar_graph.thm("DELETE_SINGLETON_UNION"))
   })
   log.attempt("FINITE_SIMPLE_GRAPH_EDGE_DELETE_NONEMPTY_PAIR_PROPER", () => {
-    sthm(@planar_graph.finite_simple_graph_edge_delete_nonempty_pair_proper())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_EDGE_DELETE_NONEMPTY_PAIR_PROPER"))
   })
   log.attempt("OUTGOING_DARTS_EQ_SINGLETON_NEIGHBOR", () => {
-    sthm(@planar_graph.outgoing_darts_eq_singleton_neighbor())
+    sthm(@planar_graph.thm("OUTGOING_DARTS_EQ_SINGLETON_NEIGHBOR"))
   })
   log.attempt("CONNECTED_GRAPH_PENDANT_OTHER_DART", () => {
-    sthm(@planar_graph.connected_graph_pendant_other_dart())
+    sthm(@planar_graph.thm("CONNECTED_GRAPH_PENDANT_OTHER_DART"))
   })
   log.attempt("GRAPH_FACE_SUCCESSOR_PAIR", () => {
-    sthm(@planar_graph.graph_face_successor_pair())
+    sthm(@planar_graph.thm("GRAPH_FACE_SUCCESSOR_PAIR"))
   })
   log.attempt("GRAPH_FACE_SUCCESSOR_PENDANT", () => {
-    sthm(@planar_graph.graph_face_successor_pendant())
+    sthm(@planar_graph.thm("GRAPH_FACE_SUCCESSOR_PENDANT"))
   })
   log.attempt("FINITE_SIMPLE_GRAPH_PENDANT_DELETE_EDGE", () => {
-    sthm(@planar_graph.finite_simple_graph_pendant_delete_edge())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_PENDANT_DELETE_EDGE"))
   })
   log.attempt("FINITE_SIMPLE_GRAPH_PENDANT_REMAINDER", () => {
-    sthm(@planar_graph.finite_simple_graph_pendant_remainder())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_PENDANT_REMAINDER"))
   })
   log.attempt("GRAPH_EULER_FORMULA_DELETE_PENDANT_COUNTS", () => {
-    sthm(@planar_graph.graph_euler_formula_delete_pendant_counts())
+    sthm(@planar_graph.thm("GRAPH_EULER_FORMULA_DELETE_PENDANT_COUNTS"))
   })
   log.attempt("EULER_PLANAR_ROTATION_DELETE_PENDANT", () => {
-    sthm(@planar_graph.euler_planar_rotation_delete_pendant())
+    sthm(@planar_graph.thm("EULER_PLANAR_ROTATION_DELETE_PENDANT"))
   })
   log.attempt("EULER_PLANAR_ROTATION_DELETE_PENDANT_INDUCED", () => {
-    sthm(@planar_graph.euler_planar_rotation_delete_pendant_induced())
+    sthm(@planar_graph.thm("EULER_PLANAR_ROTATION_DELETE_PENDANT_INDUCED"))
   })
   log.attempt("relative_rooted_edge_vertices", () => {
-    sthm(@planar_graph.relative_rooted_edge_vertices())
+    sthm(@planar_graph.thm("relative_rooted_edge_vertices"))
   })
   log.attempt("relative_rooted_edge_list", () => {
-    sthm(@planar_graph.relative_rooted_edge_list())
+    sthm(@planar_graph.thm("relative_rooted_edge_list"))
   })
   log.attempt("BASE_SUBSET_RELATIVE_ROOTED_EDGE_VERTICES", () => {
-    sthm(@planar_graph.base_subset_relative_rooted_edge_vertices())
+    sthm(@planar_graph.thm("BASE_SUBSET_RELATIVE_ROOTED_EDGE_VERTICES"))
   })
   log.attempt("FINITE_RELATIVE_ROOTED_EDGE_VERTICES", () => {
-    sthm(@planar_graph.finite_relative_rooted_edge_vertices())
+    sthm(@planar_graph.thm("FINITE_RELATIVE_ROOTED_EDGE_VERTICES"))
   })
   log.attempt("RELATIVE_ROOTED_EDGE_LIST_TAIL", () => {
-    sthm(@planar_graph.relative_rooted_edge_list_tail())
+    sthm(@planar_graph.thm("RELATIVE_ROOTED_EDGE_LIST_TAIL"))
   })
   log.attempt("RELATIVE_ROOTED_EDGE_LIST_VERTICES_SUBSET", () => {
-    sthm(@planar_graph.relative_rooted_edge_list_vertices_subset())
+    sthm(@planar_graph.thm("RELATIVE_ROOTED_EDGE_LIST_VERTICES_SUBSET"))
   })
   log.attempt("RELATIVE_ROOTED_EDGE_SET_SUBSET", () => {
-    sthm(@planar_graph.relative_rooted_edge_set_subset())
+    sthm(@planar_graph.thm("RELATIVE_ROOTED_EDGE_SET_SUBSET"))
   })
   log.attempt("RELATIVE_ROOTED_EDGE_SET_ENDPOINTS", () => {
-    sthm(@planar_graph.relative_rooted_edge_set_endpoints())
+    sthm(@planar_graph.thm("RELATIVE_ROOTED_EDGE_SET_ENDPOINTS"))
   })
   log.attempt("RELATIVE_ROOTED_EDGE_LIST_NEW_EDGE", () => {
-    sthm(@planar_graph.relative_rooted_edge_list_new_edge())
+    sthm(@planar_graph.thm("RELATIVE_ROOTED_EDGE_LIST_NEW_EDGE"))
   })
   log.attempt("CONNECTED_GRAPH_RELATIVE_ROOTED_EDGE_LIST", () => {
-    sthm(@planar_graph.connected_graph_relative_rooted_edge_list())
+    sthm(@planar_graph.thm("CONNECTED_GRAPH_RELATIVE_ROOTED_EDGE_LIST"))
   })
   log.attempt("CONNECTED_GRAPH_INSERT_EDGE_VERTEX", () => {
-    sthm(@planar_graph.connected_graph_insert_edge_vertex())
+    sthm(@planar_graph.thm("CONNECTED_GRAPH_INSERT_EDGE_VERTEX"))
   })
   log.attempt("CONNECTED_GRAPH_RELATIVE_ROOTED_EDGE_SET", () => {
-    sthm(@planar_graph.connected_graph_relative_rooted_edge_set())
+    sthm(@planar_graph.thm("CONNECTED_GRAPH_RELATIVE_ROOTED_EDGE_SET"))
   })
   log.attempt("RELATIVE_ROOTED_EDGE_SET_WITH_BASE_SUBSET", () => {
-    sthm(@planar_graph.relative_rooted_edge_set_with_base_subset())
+    sthm(@planar_graph.thm("RELATIVE_ROOTED_EDGE_SET_WITH_BASE_SUBSET"))
   })
   log.attempt("FINITE_SIMPLE_GRAPH_EDGE_SUBSET", () => {
-    sthm(@planar_graph.finite_simple_graph_edge_subset())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_EDGE_SUBSET"))
   })
   log.attempt("RELATIVE_ROOTED_EDGE_LIST_NEW_EDGE_NOT_IN_BASE", () => {
-    sthm(@planar_graph.relative_rooted_edge_list_new_edge_not_in_base())
+    sthm(@planar_graph.thm("RELATIVE_ROOTED_EDGE_LIST_NEW_EDGE_NOT_IN_BASE"))
   })
   log.attempt("RELATIVE_ROOTED_EDGE_LIST_HEAD_REMAINDER", () => {
-    sthm(@planar_graph.relative_rooted_edge_list_head_remainder())
+    sthm(@planar_graph.thm("RELATIVE_ROOTED_EDGE_LIST_HEAD_REMAINDER"))
   })
   log.attempt("RELATIVE_ROOTED_EDGE_LIST_HEAD_NEIGHBORS", () => {
-    sthm(@planar_graph.relative_rooted_edge_list_head_neighbors())
+    sthm(@planar_graph.thm("RELATIVE_ROOTED_EDGE_LIST_HEAD_NEIGHBORS"))
   })
   log.attempt("EULER_PLANAR_ROTATION_SINGLETON_I", () => {
-    sthm(@planar_graph.euler_planar_rotation_singleton_i())
+    sthm(@planar_graph.thm("EULER_PLANAR_ROTATION_SINGLETON_I"))
   })
   log.attempt("CONNECTED_GRAPH_EMPTY_EDGES_SINGLETON", () => {
-    sthm(@planar_graph.connected_graph_empty_edges_singleton())
+    sthm(@planar_graph.thm("CONNECTED_GRAPH_EMPTY_EDGES_SINGLETON"))
   })
   log.attempt("EULER_PLANAR_ROTATION_CONNECTED_EMPTY", () => {
-    sthm(@planar_graph.euler_planar_rotation_connected_empty())
+    sthm(@planar_graph.thm("EULER_PLANAR_ROTATION_CONNECTED_EMPTY"))
   })
   log.attempt("EULER_PLANAR_ROTATION_RELATIVE_ROOTED_RESTRICT", () => {
-    sthm(@planar_graph.euler_planar_rotation_relative_rooted_restrict())
+    sthm(@planar_graph.thm("EULER_PLANAR_ROTATION_RELATIVE_ROOTED_RESTRICT"))
   })
   log.attempt("EULER_PLANAR_ROTATION_CONNECTED_SUBGRAPH", () => {
-    sthm(@planar_graph.euler_planar_rotation_connected_subgraph())
+    sthm(@planar_graph.thm("EULER_PLANAR_ROTATION_CONNECTED_SUBGRAPH"))
   })
   log.attempt("INDUCED_SUBGRAPH_EDGES_SUBSET", () => {
-    sthm(@planar_graph.induced_subgraph_edges_subset())
+    sthm(@planar_graph.thm("INDUCED_SUBGRAPH_EDGES_SUBSET"))
   })
   log.attempt("GRAPH_COMPONENT_MONO", () => {
-    sthm(@planar_graph.graph_component_mono())
+    sthm(@planar_graph.thm("GRAPH_COMPONENT_MONO"))
   })
   log.attempt("GRAPH_COMPONENT_EDGES_MONO_INDUCED", () => {
-    sthm(@planar_graph.graph_component_edges_mono_induced())
+    sthm(@planar_graph.thm("GRAPH_COMPONENT_EDGES_MONO_INDUCED"))
   })
   log.attempt("EULER_PLANAR_GRAPH_SUBGRAPH", () => {
-    sthm(@planar_graph.euler_planar_graph_subgraph())
+    sthm(@planar_graph.thm("EULER_PLANAR_GRAPH_SUBGRAPH"))
   })
   log.attempt("EULER_PLANAR_GRAPH_INDUCED_SUBGRAPH", () => {
-    sthm(@planar_graph.euler_planar_graph_induced_subgraph())
+    sthm(@planar_graph.thm("EULER_PLANAR_GRAPH_INDUCED_SUBGRAPH"))
   })
   log.attempt("FINITE_SIMPLE_GRAPH_INDUCED_SUBGRAPH_SELF", () => {
-    sthm(@planar_graph.finite_simple_graph_induced_subgraph_self())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_INDUCED_SUBGRAPH_SELF"))
   })
   log.attempt("EULER_PLANAR_GRAPH_SUBSET_EDGES", () => {
-    sthm(@planar_graph.euler_planar_graph_subset_edges())
+    sthm(@planar_graph.thm("EULER_PLANAR_GRAPH_SUBSET_EDGES"))
   })
   log.attempt("MAXIMAL_EULER_PLANAR_ROTATION_EXTENSION", () => {
-    sthm(@planar_graph.maximal_euler_planar_rotation_extension())
+    sthm(@planar_graph.thm("MAXIMAL_EULER_PLANAR_ROTATION_EXTENSION"))
   })
   log.attempt("MAXIMAL_EULER_PLANAR_ROTATION_COFACIAL_DART_HEADS_ADJACENT", () => {
     sthm(
-      @planar_graph.maximal_euler_planar_rotation_cofacial_dart_heads_adjacent(),
+      @planar_graph.thm("MAXIMAL_EULER_PLANAR_ROTATION_COFACIAL_DART_HEADS_ADJACENT"),
     )
   })
   log.attempt("MAXIMAL_EULER_PLANAR_ROTATION_EXTENSION_CONNECTED", () => {
-    sthm(@planar_graph.maximal_euler_planar_rotation_extension_connected())
+    sthm(@planar_graph.thm("MAXIMAL_EULER_PLANAR_ROTATION_EXTENSION_CONNECTED"))
   })
   log.attempt("graph_rotation_face_vertices", () => {
-    sthm(@planar_graph.graph_rotation_face_vertices())
+    sthm(@planar_graph.thm("graph_rotation_face_vertices"))
   })
   log.attempt("FINITE_GRAPH_ROTATION_FACE_VERTICES", () => {
-    sthm(@planar_graph.finite_graph_rotation_face_vertices())
+    sthm(@planar_graph.thm("FINITE_GRAPH_ROTATION_FACE_VERTICES"))
   })
   log.attempt("GRAPH_ROTATION_FACE_VERTICES_SUBSET", () => {
-    sthm(@planar_graph.graph_rotation_face_vertices_subset())
+    sthm(@planar_graph.thm("GRAPH_ROTATION_FACE_VERTICES_SUBSET"))
   })
   log.attempt("MAXIMAL_EULER_PLANAR_ROTATION_FACE_VERTICES_CLIQUE", () => {
-    sthm(@planar_graph.maximal_euler_planar_rotation_face_vertices_clique())
+    sthm(@planar_graph.thm("MAXIMAL_EULER_PLANAR_ROTATION_FACE_VERTICES_CLIQUE"))
   })
   log.attempt("FINITE_SIMPLE_GRAPH_SINGLETON_EDGES_EMPTY", () => {
-    sthm(@planar_graph.finite_simple_graph_singleton_edges_empty())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_SINGLETON_EDGES_EMPTY"))
   })
   log.attempt("CONNECTED_FINITE_SIMPLE_GRAPH_PAIR_EDGE", () => {
-    sthm(@planar_graph.connected_finite_simple_graph_pair_edge())
+    sthm(@planar_graph.thm("CONNECTED_FINITE_SIMPLE_GRAPH_PAIR_EDGE"))
   })
   log.attempt("CONNECTED_SMALL_EULER_ROTATION", () => {
-    sthm(@planar_graph.connected_small_euler_rotation())
+    sthm(@planar_graph.thm("CONNECTED_SMALL_EULER_ROTATION"))
   })
   log.attempt("FINITE_SIMPLE_GRAPH_SUBSET_EDGES", () => {
-    sthm(@planar_graph.finite_simple_graph_subset_edges())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_SUBSET_EDGES"))
   })
   log.attempt("PLANE_GRAPH_EMBEDDING_SUBSET_EDGES", () => {
-    sthm(@planar_graph.plane_graph_embedding_subset_edges())
+    sthm(@planar_graph.thm("PLANE_GRAPH_EMBEDDING_SUBSET_EDGES"))
   })
   log.attempt("PLANAR_GRAPH_SUBSET_EDGES", () => {
-    sthm(@planar_graph.planar_graph_subset_edges())
+    sthm(@planar_graph.thm("PLANAR_GRAPH_SUBSET_EDGES"))
   })
   log.attempt("PLANAR_GRAPH_INDUCED_SUBGRAPH", () => {
-    sthm(@planar_graph.planar_graph_induced_subgraph())
+    sthm(@planar_graph.thm("PLANAR_GRAPH_INDUCED_SUBGRAPH"))
   })
   log.attempt("PLANAR_GRAPH_SUBGRAPH", () => {
-    sthm(@planar_graph.planar_graph_subgraph())
+    sthm(@planar_graph.thm("PLANAR_GRAPH_SUBGRAPH"))
   })
   log.attempt("PLANAR_GRAPH_IMP_EULER_PLANAR_GRAPH", () => {
-    sthm(@planar_graph.planar_graph_imp_euler_planar_graph())
+    sthm(@planar_graph.thm("PLANAR_GRAPH_IMP_EULER_PLANAR_GRAPH"))
   })
-  log.attempt("PAIR_HAS_SIZE_2", () => sthm(@planar_graph.pair_has_size_2()))
+  log.attempt("PAIR_HAS_SIZE_2", () => sthm(@planar_graph.thm("PAIR_HAS_SIZE_2")))
   log.attempt("graph_edge_subdivision", () => {
-    sthm(@planar_graph.graph_edge_subdivision())
+    sthm(@planar_graph.thm("graph_edge_subdivision"))
   })
   log.attempt("FINITE_SIMPLE_GRAPH_EDGE_SUBDIVISION", () => {
-    sthm(@planar_graph.finite_simple_graph_edge_subdivision())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_EDGE_SUBDIVISION"))
   })
   log.attempt("EDGE_SUBDIVISION_INDUCED_SUBGRAPH", () => {
-    sthm(@planar_graph.edge_subdivision_induced_subgraph())
+    sthm(@planar_graph.thm("EDGE_SUBDIVISION_INDUCED_SUBGRAPH"))
   })
   log.attempt("PLANAR_GRAPH_EDGE_SUBDIVISION_IMP", () => {
-    sthm(@planar_graph.planar_graph_edge_subdivision_imp())
+    sthm(@planar_graph.thm("PLANAR_GRAPH_EDGE_SUBDIVISION_IMP"))
   })
   log.attempt("graph_subdivision_RULES", () => {
-    sthm(@planar_graph.graph_subdivision_rules())
+    sthm(@planar_graph.thm("graph_subdivision_RULES"))
   })
   log.attempt("graph_subdivision_INDUCT", () => {
-    sthm(@planar_graph.graph_subdivision_induct())
+    sthm(@planar_graph.thm("graph_subdivision_INDUCT"))
   })
   log.attempt("graph_subdivision_CASES", () => {
-    sthm(@planar_graph.graph_subdivision_cases())
+    sthm(@planar_graph.thm("graph_subdivision_CASES"))
   })
   log.attempt("GRAPH_SUBDIVISION_FINITE_SIMPLE", () => {
-    sthm(@planar_graph.graph_subdivision_finite_simple())
+    sthm(@planar_graph.thm("GRAPH_SUBDIVISION_FINITE_SIMPLE"))
   })
   log.attempt("PLANAR_GRAPH_SUBDIVISION_IMP", () => {
-    sthm(@planar_graph.planar_graph_subdivision_imp())
+    sthm(@planar_graph.thm("PLANAR_GRAPH_SUBDIVISION_IMP"))
   })
   log.attempt("graph_topological_subgraph", () => {
-    sthm(@planar_graph.graph_topological_subgraph())
+    sthm(@planar_graph.thm("graph_topological_subgraph"))
   })
   log.attempt("PLANAR_GRAPH_TOPOLOGICAL_SUBGRAPH", () => {
-    sthm(@planar_graph.planar_graph_topological_subgraph())
+    sthm(@planar_graph.thm("PLANAR_GRAPH_TOPOLOGICAL_SUBGRAPH"))
   })
   log.attempt("CARD_COMPLETE_GRAPH_EDGES", () => {
-    sthm(@planar_graph.card_complete_graph_edges())
+    sthm(@planar_graph.thm("CARD_COMPLETE_GRAPH_EDGES"))
   })
   log.attempt("complete_bipartite_edges", () => {
-    sthm(@planar_graph.complete_bipartite_edges())
+    sthm(@planar_graph.thm("complete_bipartite_edges"))
   })
   log.attempt("IN_COMPLETE_BIPARTITE_EDGES", () => {
-    sthm(@planar_graph.in_complete_bipartite_edges())
+    sthm(@planar_graph.thm("IN_COMPLETE_BIPARTITE_EDGES"))
   })
   log.attempt("FINITE_SIMPLE_COMPLETE_BIPARTITE_GRAPH", () => {
-    sthm(@planar_graph.finite_simple_complete_bipartite_graph())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_COMPLETE_BIPARTITE_GRAPH"))
   })
   log.attempt("CARD_COMPLETE_BIPARTITE_EDGES", () => {
-    sthm(@planar_graph.card_complete_bipartite_edges())
+    sthm(@planar_graph.thm("CARD_COMPLETE_BIPARTITE_EDGES"))
   })
   log.attempt("COMPLETE_BIPARTITE_GRAPH_CONNECTED", () => {
-    sthm(@planar_graph.complete_bipartite_graph_connected())
+    sthm(@planar_graph.thm("COMPLETE_BIPARTITE_GRAPH_CONNECTED"))
   })
-  log.attempt("HAS_SIZE_3_OTHER", () => sthm(@planar_graph.has_size_3_other()))
+  log.attempt("HAS_SIZE_3_OTHER", () => sthm(@planar_graph.thm("HAS_SIZE_3_OTHER")))
   log.attempt("COMPLETE_BIPARTITE_DART", () => {
-    sthm(@planar_graph.complete_bipartite_dart())
+    sthm(@planar_graph.thm("COMPLETE_BIPARTITE_DART"))
   })
   log.attempt("GRAPH_FACE_SUCCESSOR_SQUARE_FIXED", () => {
-    sthm(@planar_graph.graph_face_successor_square_fixed())
+    sthm(@planar_graph.thm("GRAPH_FACE_SUCCESSOR_SQUARE_FIXED"))
   })
   log.attempt("COMPLETE_BIPARTITE_FACE_SUCCESSOR_NO_FIXEDPOINT", () => {
-    sthm(@planar_graph.complete_bipartite_face_successor_no_fixedpoint())
+    sthm(@planar_graph.thm("COMPLETE_BIPARTITE_FACE_SUCCESSOR_NO_FIXEDPOINT"))
   })
   log.attempt("COMPLETE_BIPARTITE_FACE_SUCCESSOR_SQUARE_NO_FIXEDPOINT", () => {
-    sthm(@planar_graph.complete_bipartite_face_successor_square_no_fixedpoint())
+    sthm(@planar_graph.thm("COMPLETE_BIPARTITE_FACE_SUCCESSOR_SQUARE_NO_FIXEDPOINT"))
   })
   log.attempt("COMPLETE_BIPARTITE_FACE_SUCCESSOR_NO_FIXEDPOINT_DART", () => {
-    sthm(@planar_graph.complete_bipartite_face_successor_no_fixedpoint_dart())
+    sthm(@planar_graph.thm("COMPLETE_BIPARTITE_FACE_SUCCESSOR_NO_FIXEDPOINT_DART"))
   })
   log.attempt("COMPLETE_BIPARTITE_FACE_SUCCESSOR_SQUARE_NO_FIXEDPOINT_DART", () => {
     sthm(
-      @planar_graph.complete_bipartite_face_successor_square_no_fixedpoint_dart(),
+      @planar_graph.thm("COMPLETE_BIPARTITE_FACE_SUCCESSOR_SQUARE_NO_FIXEDPOINT_DART"),
     )
   })
   log.attempt("COMPLETE_BIPARTITE_FACE_SUCCESSOR_SWITCHES_PARTS", () => {
-    sthm(@planar_graph.complete_bipartite_face_successor_switches_parts())
+    sthm(@planar_graph.thm("COMPLETE_BIPARTITE_FACE_SUCCESSOR_SWITCHES_PARTS"))
   })
   log.attempt("COMPLETE_BIPARTITE_FACE_SUCCESSOR_CUBE_NO_FIXEDPOINT", () => {
-    sthm(@planar_graph.complete_bipartite_face_successor_cube_no_fixedpoint())
+    sthm(@planar_graph.thm("COMPLETE_BIPARTITE_FACE_SUCCESSOR_CUBE_NO_FIXEDPOINT"))
   })
   log.attempt("COMPLETE_BIPARTITE_GRAPH_FACE_CARD_AT_LEAST_4", () => {
-    sthm(@planar_graph.complete_bipartite_graph_face_card_at_least_4())
+    sthm(@planar_graph.thm("COMPLETE_BIPARTITE_GRAPH_FACE_CARD_AT_LEAST_4"))
   })
   log.attempt("COMPLETE_BIPARTITE_GRAPH_FACE_COUNT_LE_4", () => {
-    sthm(@planar_graph.complete_bipartite_graph_face_count_le_4())
+    sthm(@planar_graph.thm("COMPLETE_BIPARTITE_GRAPH_FACE_COUNT_LE_4"))
   })
   log.attempt("COMPLETE_BIPARTITE_3_3_NOT_EULER_PLANAR_ROTATION", () => {
-    sthm(@planar_graph.complete_bipartite_3_3_not_euler_planar_rotation())
+    sthm(@planar_graph.thm("COMPLETE_BIPARTITE_3_3_NOT_EULER_PLANAR_ROTATION"))
   })
   log.attempt("COMPLETE_BIPARTITE_3_3_NOT_EULER_PLANAR", () => {
-    sthm(@planar_graph.complete_bipartite_3_3_not_euler_planar())
+    sthm(@planar_graph.thm("COMPLETE_BIPARTITE_3_3_NOT_EULER_PLANAR"))
   })
   log.attempt("COMPLETE_GRAPH_5_NOT_PLANAR", () => {
-    sthm(@planar_graph.complete_graph_5_not_planar())
+    sthm(@planar_graph.thm("COMPLETE_GRAPH_5_NOT_PLANAR"))
   })
   log.attempt("COMPLETE_GRAPH_5_NOT_STRAIGHT_LINE_PLANAR", () => {
-    sthm(@planar_graph.complete_graph_5_not_straight_line_planar())
+    sthm(@planar_graph.thm("COMPLETE_GRAPH_5_NOT_STRAIGHT_LINE_PLANAR"))
   })
   log.attempt("COMPLETE_GRAPH_5_NOT_RECURSIVE_PLANAR", () => {
-    sthm(@planar_graph.complete_graph_5_not_recursive_planar())
+    sthm(@planar_graph.thm("COMPLETE_GRAPH_5_NOT_RECURSIVE_PLANAR"))
   })
   log.attempt("FINITE_SIMPLE_COMPLETE_GRAPH", () => {
-    sthm(@planar_graph.finite_simple_complete_graph())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_COMPLETE_GRAPH"))
   })
   log.attempt("COMPLETE_GRAPH_CONNECTED", () => {
-    sthm(@planar_graph.complete_graph_connected())
+    sthm(@planar_graph.thm("COMPLETE_GRAPH_CONNECTED"))
   })
   log.attempt("COMPLETE_GRAPH_DART", () => {
-    sthm(@planar_graph.complete_graph_dart())
+    sthm(@planar_graph.thm("COMPLETE_GRAPH_DART"))
   })
   log.attempt("HAS_SIZE_5_OTHER_TWO", () => {
-    sthm(@planar_graph.has_size_5_other_two())
+    sthm(@planar_graph.thm("HAS_SIZE_5_OTHER_TWO"))
   })
   log.attempt("COMPLETE_GRAPH_FACE_SUCCESSOR_SQUARE_NO_FIXEDPOINT", () => {
-    sthm(@planar_graph.complete_graph_face_successor_square_no_fixedpoint())
+    sthm(@planar_graph.thm("COMPLETE_GRAPH_FACE_SUCCESSOR_SQUARE_NO_FIXEDPOINT"))
   })
   log.attempt("COMPLETE_GRAPH_FACE_SUCCESSOR_SQUARE_NO_FIXEDPOINT_DART", () => {
     sthm(
-      @planar_graph.complete_graph_face_successor_square_no_fixedpoint_dart(),
+      @planar_graph.thm("COMPLETE_GRAPH_FACE_SUCCESSOR_SQUARE_NO_FIXEDPOINT_DART"),
     )
   })
   log.attempt("COMPLETE_GRAPH_FACE_CARD_AT_LEAST_3", () => {
-    sthm(@planar_graph.complete_graph_face_card_at_least_3())
+    sthm(@planar_graph.thm("COMPLETE_GRAPH_FACE_CARD_AT_LEAST_3"))
   })
   log.attempt("COMPLETE_GRAPH_5_FACE_COUNT_LE_6", () => {
-    sthm(@planar_graph.complete_graph_5_face_count_le_6())
+    sthm(@planar_graph.thm("COMPLETE_GRAPH_5_FACE_COUNT_LE_6"))
   })
   log.attempt("COMPLETE_GRAPH_5_NOT_EULER_PLANAR_ROTATION", () => {
-    sthm(@planar_graph.complete_graph_5_not_euler_planar_rotation())
+    sthm(@planar_graph.thm("COMPLETE_GRAPH_5_NOT_EULER_PLANAR_ROTATION"))
   })
   log.attempt("COMPLETE_GRAPH_5_NOT_EULER_PLANAR", () => {
-    sthm(@planar_graph.complete_graph_5_not_euler_planar())
+    sthm(@planar_graph.thm("COMPLETE_GRAPH_5_NOT_EULER_PLANAR"))
   })
   log.attempt("RTC_STAYS_IN_SINGLE_EDGE_ENDPOINTS", () => {
-    sthm(@planar_graph.rtc_stays_in_single_edge_endpoints())
+    sthm(@planar_graph.thm("RTC_STAYS_IN_SINGLE_EDGE_ENDPOINTS"))
   })
   log.attempt("GRAPH_FACE_SUCCESSOR_SQUARE_NO_FIXEDPOINT_CONNECTED", () => {
-    sthm(@planar_graph.graph_face_successor_square_no_fixedpoint_connected())
+    sthm(@planar_graph.thm("GRAPH_FACE_SUCCESSOR_SQUARE_NO_FIXEDPOINT_CONNECTED"))
   })
   log.attempt("GRAPH_FACE_SUCCESSOR_SQUARE_NO_FIXEDPOINT_CONNECTED_DART", () => {
     sthm(
-      @planar_graph.graph_face_successor_square_no_fixedpoint_connected_dart(),
+      @planar_graph.thm("GRAPH_FACE_SUCCESSOR_SQUARE_NO_FIXEDPOINT_CONNECTED_DART"),
     )
   })
   log.attempt("CONNECTED_SIMPLE_GRAPH_FACE_CARD_AT_LEAST_3", () => {
-    sthm(@planar_graph.connected_simple_graph_face_card_at_least_3())
+    sthm(@planar_graph.thm("CONNECTED_SIMPLE_GRAPH_FACE_CARD_AT_LEAST_3"))
   })
   log.attempt("CONNECTED_SIMPLE_GRAPH_FACE_SUM_LOWER_BOUND", () => {
-    sthm(@planar_graph.connected_simple_graph_face_sum_lower_bound())
+    sthm(@planar_graph.thm("CONNECTED_SIMPLE_GRAPH_FACE_SUM_LOWER_BOUND"))
   })
   log.attempt("EULER_PLANAR_ROTATION_CONNECTED_EDGE_BOUND", () => {
-    sthm(@planar_graph.euler_planar_rotation_connected_edge_bound())
+    sthm(@planar_graph.thm("EULER_PLANAR_ROTATION_CONNECTED_EDGE_BOUND"))
   })
   log.attempt("EULER_PLANAR_GRAPH_CONNECTED_EDGE_BOUND", () => {
-    sthm(@planar_graph.euler_planar_graph_connected_edge_bound())
+    sthm(@planar_graph.thm("EULER_PLANAR_GRAPH_CONNECTED_EDGE_BOUND"))
   })
   log.attempt("PAIRWISE_ADJACENT_COMPLETE_GRAPH_EDGES_SUBSET", () => {
-    sthm(@planar_graph.pairwise_adjacent_complete_graph_edges_subset())
+    sthm(@planar_graph.thm("PAIRWISE_ADJACENT_COMPLETE_GRAPH_EDGES_SUBSET"))
   })
   log.attempt("COMPLETE_GRAPH_EDGES_SUBSET_INDUCED", () => {
-    sthm(@planar_graph.complete_graph_edges_subset_induced())
+    sthm(@planar_graph.thm("COMPLETE_GRAPH_EDGES_SUBSET_INDUCED"))
   })
   log.attempt("GRAPH_FACE_SUCCESSOR_IMAGE", () => {
-    sthm(@planar_graph.graph_face_successor_image())
+    sthm(@planar_graph.thm("GRAPH_FACE_SUCCESSOR_IMAGE"))
   })
   log.attempt("GRAPH_ROTATION_FACE_TAILS_EQ_VERTICES", () => {
-    sthm(@planar_graph.graph_rotation_face_tails_eq_vertices())
+    sthm(@planar_graph.thm("GRAPH_ROTATION_FACE_TAILS_EQ_VERTICES"))
   })
   log.attempt("MAXIMAL_EULER_PLANAR_ROTATION_FACE_VERTICES_CARD_LE_4", () => {
-    sthm(@planar_graph.maximal_euler_planar_rotation_face_vertices_card_le_4())
+    sthm(@planar_graph.thm("MAXIMAL_EULER_PLANAR_ROTATION_FACE_VERTICES_CARD_LE_4"))
   })
   log.attempt("GRAPH_FACE_SUBSET_COMPLETE_FACE_DARTS", () => {
-    sthm(@planar_graph.graph_face_subset_complete_face_darts())
+    sthm(@planar_graph.thm("GRAPH_FACE_SUBSET_COMPLETE_FACE_DARTS"))
   })
   log.attempt("CARD_COMPLETE_GRAPH_DARTS_LE_2", () => {
-    sthm(@planar_graph.card_complete_graph_darts_le_2())
+    sthm(@planar_graph.thm("CARD_COMPLETE_GRAPH_DARTS_LE_2"))
   })
   log.attempt("CONNECTED_SIMPLE_GRAPH_FACE_VERTICES_CARD_AT_LEAST_3", () => {
-    sthm(@planar_graph.connected_simple_graph_face_vertices_card_at_least_3())
+    sthm(@planar_graph.thm("CONNECTED_SIMPLE_GRAPH_FACE_VERTICES_CARD_AT_LEAST_3"))
   })
   log.attempt("PERMUTATION_DELETE_TWO_PRESERVES_OLD_ORBIT", () => {
-    sthm(@planar_graph.permutation_delete_two_preserves_old_orbit())
+    sthm(@planar_graph.thm("PERMUTATION_DELETE_TWO_PRESERVES_OLD_ORBIT"))
   })
   log.attempt("PERMUTATION_SWAP_COALESCES_DISTINCT_ORBITS", () => {
-    sthm(@planar_graph.permutation_swap_coalesces_distinct_orbits())
+    sthm(@planar_graph.thm("PERMUTATION_SWAP_COALESCES_DISTINCT_ORBITS"))
   })
   log.attempt("PERMUTATION_DELETE_TWO_AFTER_SWAP", () => {
-    sthm(@planar_graph.permutation_delete_two_after_swap())
+    sthm(@planar_graph.thm("PERMUTATION_DELETE_TWO_AFTER_SWAP"))
   })
   log.attempt("GRAPH_FACE_SUCCESSOR_DELETE_EDGE_AS_CROSS_DELETE", () => {
-    sthm(@planar_graph.graph_face_successor_delete_edge_as_cross_delete())
+    sthm(@planar_graph.thm("GRAPH_FACE_SUCCESSOR_DELETE_EDGE_AS_CROSS_DELETE"))
   })
   log.attempt("GRAPH_FACE_DELETE_EDGE_MERGES_DISTINCT_FACES", () => {
-    sthm(@planar_graph.graph_face_delete_edge_merges_distinct_faces())
+    sthm(@planar_graph.thm("GRAPH_FACE_DELETE_EDGE_MERGES_DISTINCT_FACES"))
   })
   log.attempt("PERMUTATION_DELETE_FIXED_ORBIT_COUNT", () => {
-    sthm(@planar_graph.permutation_delete_fixed_orbit_count())
+    sthm(@planar_graph.thm("PERMUTATION_DELETE_FIXED_ORBIT_COUNT"))
   })
   log.attempt("EULER_PLANAR_ROTATION_DELETE_EDGE_FACE_COUNT", () => {
-    sthm(@planar_graph.euler_planar_rotation_delete_edge_face_count())
+    sthm(@planar_graph.thm("EULER_PLANAR_ROTATION_DELETE_EDGE_FACE_COUNT"))
   })
   log.attempt("PERMUTATION_ORBIT_TWO_CYCLE_SUBSET", () => {
-    sthm(@planar_graph.permutation_orbit_two_cycle_subset())
+    sthm(@planar_graph.thm("PERMUTATION_ORBIT_TWO_CYCLE_SUBSET"))
   })
   log.attempt("EULER_PLANAR_ROTATION_NONSEPARATING_EDGE_DISTINCT_FACES", () => {
     sthm(
-      @planar_graph.euler_planar_rotation_nonseparating_edge_distinct_faces(),
+      @planar_graph.thm("EULER_PLANAR_ROTATION_NONSEPARATING_EDGE_DISTINCT_FACES"),
     )
   })
   log.attempt("GRAPH_FACE_DELETE_EDGE_PRESERVES_COFACIAL", () => {
-    sthm(@planar_graph.graph_face_delete_edge_preserves_cofacial())
+    sthm(@planar_graph.thm("GRAPH_FACE_DELETE_EDGE_PRESERVES_COFACIAL"))
   })
   log.attempt("EULER_PLANAR_ROTATION_NONSEPARATING_EDGE_PRESERVES_COFACIAL", () => {
     sthm(
-      @planar_graph.euler_planar_rotation_nonseparating_edge_preserves_cofacial(),
+      @planar_graph.thm("EULER_PLANAR_ROTATION_NONSEPARATING_EDGE_PRESERVES_COFACIAL"),
     )
   })
   log.attempt("PERMUTATION_DELETE_TWO_AFTER_CONSECUTIVE_SWAP", () => {
-    sthm(@planar_graph.permutation_delete_two_after_consecutive_swap())
+    sthm(@planar_graph.thm("PERMUTATION_DELETE_TWO_AFTER_CONSECUTIVE_SWAP"))
   })
   log.attempt("GRAPH_FACE_SUCCESSOR_DELETE_CONSECUTIVE_EDGE_AS_DELETE_TWO", () => {
     sthm(
-      @planar_graph.graph_face_successor_delete_consecutive_edge_as_delete_two(),
+      @planar_graph.thm("GRAPH_FACE_SUCCESSOR_DELETE_CONSECUTIVE_EDGE_AS_DELETE_TWO"),
     )
   })
   log.attempt("GRAPH_FACE_DELETE_CONSECUTIVE_EDGE_PRESERVES_COFACIAL", () => {
-    sthm(@planar_graph.graph_face_delete_consecutive_edge_preserves_cofacial())
+    sthm(@planar_graph.thm("GRAPH_FACE_DELETE_CONSECUTIVE_EDGE_PRESERVES_COFACIAL"))
   })
   log.attempt("EULER_PLANAR_ROTATION_DELETE_PENDANT_PRESERVES_COFACIAL", () => {
     sthm(
-      @planar_graph.euler_planar_rotation_delete_pendant_preserves_cofacial(),
+      @planar_graph.thm("EULER_PLANAR_ROTATION_DELETE_PENDANT_PRESERVES_COFACIAL"),
     )
   })
-  log.attempt("GRAPH_DARTS_MONO", () => sthm(@planar_graph.graph_darts_mono()))
+  log.attempt("GRAPH_DARTS_MONO", () => sthm(@planar_graph.thm("GRAPH_DARTS_MONO")))
   log.attempt("EULER_PLANAR_ROTATION_SUBSET_CONNECTED_PRESERVES_COFACIAL", () => {
     sthm(
-      @planar_graph.euler_planar_rotation_subset_connected_preserves_cofacial(),
+      @planar_graph.thm("EULER_PLANAR_ROTATION_SUBSET_CONNECTED_PRESERVES_COFACIAL"),
     )
   })
   log.attempt(
     "EULER_PLANAR_ROTATION_RELATIVE_ROOTED_RESTRICT_PRESERVES_COFACIAL",
     () => {
       sthm(
-        @planar_graph.euler_planar_rotation_relative_rooted_restrict_preserves_cofacial(),
+        @planar_graph.thm("EULER_PLANAR_ROTATION_RELATIVE_ROOTED_RESTRICT_PRESERVES_COFACIAL"),
       )
     },
   )
   log.attempt("EULER_PLANAR_ROTATION_CONNECTED_SUBGRAPH_PRESERVES_COFACIAL", () => {
     sthm(
-      @planar_graph.euler_planar_rotation_connected_subgraph_preserves_cofacial(),
+      @planar_graph.thm("EULER_PLANAR_ROTATION_CONNECTED_SUBGRAPH_PRESERVES_COFACIAL"),
     )
   })
   log.attempt(
     "EULER_PLANAR_ROTATION_NONSEPARATING_EDGE_PRESERVES_COFACIAL_SET",
     () => {
       sthm(
-        @planar_graph.euler_planar_rotation_nonseparating_edge_preserves_cofacial_set(),
+        @planar_graph.thm("EULER_PLANAR_ROTATION_NONSEPARATING_EDGE_PRESERVES_COFACIAL_SET"),
       )
     },
   )
   log.attempt("EULER_PLANAR_ROTATION_DELETE_PENDANT_PRESERVES_COFACIAL_SET", () => {
     sthm(
-      @planar_graph.euler_planar_rotation_delete_pendant_preserves_cofacial_set(),
+      @planar_graph.thm("EULER_PLANAR_ROTATION_DELETE_PENDANT_PRESERVES_COFACIAL_SET"),
     )
   })
   log.attempt("EULER_PLANAR_ROTATION_SUBSET_CONNECTED_PRESERVES_COFACIAL_SET", () => {
     sthm(
-      @planar_graph.euler_planar_rotation_subset_connected_preserves_cofacial_set(),
+      @planar_graph.thm("EULER_PLANAR_ROTATION_SUBSET_CONNECTED_PRESERVES_COFACIAL_SET"),
     )
   })
   log.attempt(
     "EULER_PLANAR_ROTATION_RELATIVE_ROOTED_RESTRICT_PRESERVES_COFACIAL_SET",
     () => {
       sthm(
-        @planar_graph.euler_planar_rotation_relative_rooted_restrict_preserves_cofacial_set(),
+        @planar_graph.thm("EULER_PLANAR_ROTATION_RELATIVE_ROOTED_RESTRICT_PRESERVES_COFACIAL_SET"),
       )
     },
   )
@@ -3733,302 +3733,302 @@ test "Autoformalization/planar_graph matches Autoformalization/planar_graph.ml" 
     "EULER_PLANAR_ROTATION_CONNECTED_SUBGRAPH_PRESERVES_COFACIAL_SET",
     () => {
       sthm(
-        @planar_graph.euler_planar_rotation_connected_subgraph_preserves_cofacial_set(),
+        @planar_graph.thm("EULER_PLANAR_ROTATION_CONNECTED_SUBGRAPH_PRESERVES_COFACIAL_SET"),
       )
     },
   )
   log.attempt("EULER_PLANAR_COMPLETE_GRAPH_4_FACE_COUNT", () => {
-    sthm(@planar_graph.euler_planar_complete_graph_4_face_count())
+    sthm(@planar_graph.thm("EULER_PLANAR_COMPLETE_GRAPH_4_FACE_COUNT"))
   })
   log.attempt("COMPLETE_GRAPH_4_FACE_SUM", () => {
-    sthm(@planar_graph.complete_graph_4_face_sum())
+    sthm(@planar_graph.thm("COMPLETE_GRAPH_4_FACE_SUM"))
   })
   log.attempt("NSUM_CARD_4_MINIMUM_3_EQ", () => {
-    sthm(@planar_graph.nsum_card_4_minimum_3_eq())
+    sthm(@planar_graph.thm("NSUM_CARD_4_MINIMUM_3_EQ"))
   })
   log.attempt("COMPLETE_GRAPH_4_ALL_FACES_CARD_AT_LEAST_3", () => {
-    sthm(@planar_graph.complete_graph_4_all_faces_card_at_least_3())
+    sthm(@planar_graph.thm("COMPLETE_GRAPH_4_ALL_FACES_CARD_AT_LEAST_3"))
   })
   log.attempt("EULER_PLANAR_COMPLETE_GRAPH_4_FACE_CARD_EQ_3", () => {
-    sthm(@planar_graph.euler_planar_complete_graph_4_face_card_eq_3())
+    sthm(@planar_graph.thm("EULER_PLANAR_COMPLETE_GRAPH_4_FACE_CARD_EQ_3"))
   })
   log.attempt("EULER_PLANAR_COMPLETE_GRAPH_4_FACE_VERTICES_CARD_LE_3", () => {
-    sthm(@planar_graph.euler_planar_complete_graph_4_face_vertices_card_le_3())
+    sthm(@planar_graph.thm("EULER_PLANAR_COMPLETE_GRAPH_4_FACE_VERTICES_CARD_LE_3"))
   })
   log.attempt("MAXIMAL_EULER_PLANAR_ROTATION_FACE_VERTICES_CARD_LE_3", () => {
-    sthm(@planar_graph.maximal_euler_planar_rotation_face_vertices_card_le_3())
+    sthm(@planar_graph.thm("MAXIMAL_EULER_PLANAR_ROTATION_FACE_VERTICES_CARD_LE_3"))
   })
   log.attempt("PERMUTES_ITER_EQUAL_IMP_PERIOD", () => {
-    sthm(@planar_graph.permutes_iter_equal_imp_period())
+    sthm(@planar_graph.thm("PERMUTES_ITER_EQUAL_IMP_PERIOD"))
   })
   log.attempt("ITER_MOD_PERIODIC_POINT", () => {
-    sthm(@planar_graph.iter_mod_periodic_point())
+    sthm(@planar_graph.thm("ITER_MOD_PERIODIC_POINT"))
   })
   log.attempt("FINITE_TRANSITIVE_PERMUTATION_CYCLE", () => {
-    sthm(@planar_graph.finite_transitive_permutation_cycle())
+    sthm(@planar_graph.thm("FINITE_TRANSITIVE_PERMUTATION_CYCLE"))
   })
   log.attempt("OUTGOING_DART_HEADS", () => {
-    sthm(@planar_graph.outgoing_dart_heads())
+    sthm(@planar_graph.thm("OUTGOING_DART_HEADS"))
   })
   log.attempt("CARD_OUTGOING_DARTS", () => {
-    sthm(@planar_graph.card_outgoing_darts())
+    sthm(@planar_graph.thm("CARD_OUTGOING_DARTS"))
   })
   log.attempt("GRAPH_OUTGOING_DART_NEIGHBOR_CARD_POS", () => {
-    sthm(@planar_graph.graph_outgoing_dart_neighbor_card_pos())
+    sthm(@planar_graph.thm("GRAPH_OUTGOING_DART_NEIGHBOR_CARD_POS"))
   })
   log.attempt("GRAPH_ROTATION_NEIGHBOR_ENUMERATION", () => {
-    sthm(@planar_graph.graph_rotation_neighbor_enumeration())
+    sthm(@planar_graph.thm("GRAPH_ROTATION_NEIGHBOR_ENUMERATION"))
   })
   log.attempt("GRAPH_ROTATION_NEIGHBOR_ENUMERATION_PHASED", () => {
-    sthm(@planar_graph.graph_rotation_neighbor_enumeration_phased())
+    sthm(@planar_graph.thm("GRAPH_ROTATION_NEIGHBOR_ENUMERATION_PHASED"))
   })
   log.attempt("GRAPH_ROTATION_SUCCESSIVE_HEADS_COFACIAL", () => {
-    sthm(@planar_graph.graph_rotation_successive_heads_cofacial())
+    sthm(@planar_graph.thm("GRAPH_ROTATION_SUCCESSIVE_HEADS_COFACIAL"))
   })
   log.attempt("MAXIMAL_EULER_PLANAR_ROTATION_NEIGHBOR_CYCLE", () => {
-    sthm(@planar_graph.maximal_euler_planar_rotation_neighbor_cycle())
+    sthm(@planar_graph.thm("MAXIMAL_EULER_PLANAR_ROTATION_NEIGHBOR_CYCLE"))
   })
   log.attempt("MAXIMAL_EULER_PLANAR_ROTATION_NONEMPTY_NEIGHBOR_CYCLE", () => {
-    sthm(@planar_graph.maximal_euler_planar_rotation_nonempty_neighbor_cycle())
+    sthm(@planar_graph.thm("MAXIMAL_EULER_PLANAR_ROTATION_NONEMPTY_NEIGHBOR_CYCLE"))
   })
   log.attempt("BOUNDARY_EULER_ROTATION_LAST_ROTATION_STEP", () => {
-    sthm(@planar_graph.boundary_euler_rotation_last_rotation_step())
+    sthm(@planar_graph.thm("BOUNDARY_EULER_ROTATION_LAST_ROTATION_STEP"))
   })
   log.attempt("SIMPLE_GRAPH_CYCLE_LAST_BOUNDARY_DATA", () => {
-    sthm(@planar_graph.simple_graph_cycle_last_boundary_data())
+    sthm(@planar_graph.thm("SIMPLE_GRAPH_CYCLE_LAST_BOUNDARY_DATA"))
   })
   log.attempt("FINITE_GRAPH_TWO_DISTINCT_NEIGHBORS_CARD", () => {
-    sthm(@planar_graph.finite_graph_two_distinct_neighbors_card())
+    sthm(@planar_graph.thm("FINITE_GRAPH_TWO_DISTINCT_NEIGHBORS_CARD"))
   })
   log.attempt("MAXIMAL_BOUNDARY_EULER_ROTATION_LAST_NEIGHBOR_CYCLE", () => {
-    sthm(@planar_graph.maximal_boundary_euler_rotation_last_neighbor_cycle())
+    sthm(@planar_graph.thm("MAXIMAL_BOUNDARY_EULER_ROTATION_LAST_NEIGHBOR_CYCLE"))
   })
   log.attempt("CYCLIC_GRAPH_CONNECTED", () => {
-    sthm(@planar_graph.cyclic_graph_connected())
+    sthm(@planar_graph.thm("CYCLIC_GRAPH_CONNECTED"))
   })
   log.attempt("CONNECTED_GRAPH_DELETE_VERTEX_OF_CONNECTED_NEIGHBORS", () => {
-    sthm(@planar_graph.connected_graph_delete_vertex_of_connected_neighbors())
+    sthm(@planar_graph.thm("CONNECTED_GRAPH_DELETE_VERTEX_OF_CONNECTED_NEIGHBORS"))
   })
   log.attempt("CONNECTED_GRAPH_DELETE_VERTEX_OF_CYCLIC_NEIGHBORS", () => {
-    sthm(@planar_graph.connected_graph_delete_vertex_of_cyclic_neighbors())
+    sthm(@planar_graph.thm("CONNECTED_GRAPH_DELETE_VERTEX_OF_CYCLIC_NEIGHBORS"))
   })
   log.attempt("MAXIMAL_BOUNDARY_EULER_ROTATION_DELETE_LAST", () => {
-    sthm(@planar_graph.maximal_boundary_euler_rotation_delete_last())
+    sthm(@planar_graph.thm("MAXIMAL_BOUNDARY_EULER_ROTATION_DELETE_LAST"))
   })
   log.attempt("SIMPLE_GRAPH_CYCLE_DELETE_LAST_INDUCED", () => {
-    sthm(@planar_graph.simple_graph_cycle_delete_last_induced())
+    sthm(@planar_graph.thm("SIMPLE_GRAPH_CYCLE_DELETE_LAST_INDUCED"))
   })
   log.attempt("MAXIMAL_EULER_PLANAR_ROTATION_FACE_VERTICES_CARD_EQ_3", () => {
-    sthm(@planar_graph.maximal_euler_planar_rotation_face_vertices_card_eq_3())
+    sthm(@planar_graph.thm("MAXIMAL_EULER_PLANAR_ROTATION_FACE_VERTICES_CARD_EQ_3"))
   })
   log.attempt("GRAPH_ROTATION_FIXED_DART_AT_TAIL", () => {
-    sthm(@planar_graph.graph_rotation_fixed_dart_at_tail())
+    sthm(@planar_graph.thm("GRAPH_ROTATION_FIXED_DART_AT_TAIL"))
   })
   log.attempt("MAXIMAL_EULER_PLANAR_ROTATION_SUCCESSIVE_NEIGHBOR_FACE", () => {
-    sthm(@planar_graph.maximal_euler_planar_rotation_successive_neighbor_face())
+    sthm(@planar_graph.thm("MAXIMAL_EULER_PLANAR_ROTATION_SUCCESSIVE_NEIGHBOR_FACE"))
   })
   log.attempt("GRAPH_ROTATION_NEIGHBOR_ENUMERATION_STEPS", () => {
-    sthm(@planar_graph.graph_rotation_neighbor_enumeration_steps())
+    sthm(@planar_graph.thm("GRAPH_ROTATION_NEIGHBOR_ENUMERATION_STEPS"))
   })
   log.attempt("MAXIMAL_EULER_PLANAR_ROTATION_SUCCESSIVE_NEIGHBORS_EDGE", () => {
     sthm(
-      @planar_graph.maximal_euler_planar_rotation_successive_neighbors_edge(),
+      @planar_graph.thm("MAXIMAL_EULER_PLANAR_ROTATION_SUCCESSIVE_NEIGHBORS_EDGE"),
     )
   })
   log.attempt("MAXIMAL_EULER_PLANAR_ROTATION_ORIENTED_NEIGHBOR_CYCLE", () => {
-    sthm(@planar_graph.maximal_euler_planar_rotation_oriented_neighbor_cycle())
+    sthm(@planar_graph.thm("MAXIMAL_EULER_PLANAR_ROTATION_ORIENTED_NEIGHBOR_CYCLE"))
   })
   log.attempt("CYCLIC_EDGES_REVERSE_SUBSET", () => {
-    sthm(@planar_graph.cyclic_edges_reverse_subset())
+    sthm(@planar_graph.thm("CYCLIC_EDGES_REVERSE_SUBSET"))
   })
   log.attempt("CYCLIC_REVERSE_OFFSET_ROTATION_STEPS", () => {
-    sthm(@planar_graph.cyclic_reverse_offset_rotation_steps())
+    sthm(@planar_graph.thm("CYCLIC_REVERSE_OFFSET_ROTATION_STEPS"))
   })
   log.attempt("MAXIMAL_BOUNDARY_EULER_ROTATION_LAST_ORIENTED_NEIGHBOR_PATH", () => {
     sthm(
-      @planar_graph.maximal_boundary_euler_rotation_last_oriented_neighbor_path(),
+      @planar_graph.thm("MAXIMAL_BOUNDARY_EULER_ROTATION_LAST_ORIENTED_NEIGHBOR_PATH"),
     )
   })
   log.attempt("MAXIMAL_EULER_PLANAR_ROTATION_SUCCESSIVE_NEIGHBOR_FACE_NEXT", () => {
     sthm(
-      @planar_graph.maximal_euler_planar_rotation_successive_neighbor_face_next(),
+      @planar_graph.thm("MAXIMAL_EULER_PLANAR_ROTATION_SUCCESSIVE_NEIGHBOR_FACE_NEXT"),
     )
   })
   log.attempt("MAXIMAL_BOUNDARY_EULER_ROTATION_LAST_NEIGHBOR_FACES", () => {
-    sthm(@planar_graph.maximal_boundary_euler_rotation_last_neighbor_faces())
+    sthm(@planar_graph.thm("MAXIMAL_BOUNDARY_EULER_ROTATION_LAST_NEIGHBOR_FACES"))
   })
   log.attempt("GRAPH_REACHABLE_DELETE_EDGE", () => {
-    sthm(@planar_graph.graph_reachable_delete_edge())
+    sthm(@planar_graph.thm("GRAPH_REACHABLE_DELETE_EDGE"))
   })
   log.attempt("CONNECTED_GRAPH_DELETE_EDGE_OF_ALTERNATE_PATH", () => {
-    sthm(@planar_graph.connected_graph_delete_edge_of_alternate_path())
+    sthm(@planar_graph.thm("CONNECTED_GRAPH_DELETE_EDGE_OF_ALTERNATE_PATH"))
   })
   log.attempt("CONNECTED_GRAPH_DELETE_TRIANGLE_EDGE", () => {
-    sthm(@planar_graph.connected_graph_delete_triangle_edge())
+    sthm(@planar_graph.thm("CONNECTED_GRAPH_DELETE_TRIANGLE_EDGE"))
   })
-  log.attempt("fan_delete_edges", () => sthm(@planar_graph.fan_delete_edges()))
+  log.attempt("fan_delete_edges", () => sthm(@planar_graph.thm("fan_delete_edges")))
   log.attempt("fan_delete_rotation", () => {
-    sthm(@planar_graph.fan_delete_rotation())
+    sthm(@planar_graph.thm("fan_delete_rotation"))
   })
   log.attempt("FAN_DELETE_EDGES_SUBSET", () => {
-    sthm(@planar_graph.fan_delete_edges_subset())
+    sthm(@planar_graph.thm("FAN_DELETE_EDGES_SUBSET"))
   })
   log.attempt("FAN_DELETE_EDGE_REMOVED", () => {
-    sthm(@planar_graph.fan_delete_edge_removed())
+    sthm(@planar_graph.thm("FAN_DELETE_EDGE_REMOVED"))
   })
   log.attempt("FAN_DELETE_EDGE_REMAINS", () => {
-    sthm(@planar_graph.fan_delete_edge_remains())
+    sthm(@planar_graph.thm("FAN_DELETE_EDGE_REMAINS"))
   })
   log.attempt("FAN_DELETE_NONINCIDENT_EDGE_REMAINS", () => {
-    sthm(@planar_graph.fan_delete_nonincident_edge_remains())
+    sthm(@planar_graph.thm("FAN_DELETE_NONINCIDENT_EDGE_REMAINS"))
   })
   log.attempt("EULER_PLANAR_ROTATION_FAN_DELETE_PREFIX", () => {
-    sthm(@planar_graph.euler_planar_rotation_fan_delete_prefix())
+    sthm(@planar_graph.thm("EULER_PLANAR_ROTATION_FAN_DELETE_PREFIX"))
   })
   log.attempt("FAN_DELETE_SPOKE_DARTS_REMAIN", () => {
-    sthm(@planar_graph.fan_delete_spoke_darts_remain())
+    sthm(@planar_graph.thm("FAN_DELETE_SPOKE_DARTS_REMAIN"))
   })
   log.attempt("FAN_DELETE_NONINCIDENT_DART_REMAINS", () => {
-    sthm(@planar_graph.fan_delete_nonincident_dart_remains())
+    sthm(@planar_graph.thm("FAN_DELETE_NONINCIDENT_DART_REMAINS"))
   })
   log.attempt("EULER_PLANAR_ROTATION_FAN_DELETE_PREFIX_GRAPH_DATA", () => {
-    sthm(@planar_graph.euler_planar_rotation_fan_delete_prefix_graph_data())
+    sthm(@planar_graph.thm("EULER_PLANAR_ROTATION_FAN_DELETE_PREFIX_GRAPH_DATA"))
   })
   log.attempt("FAN_DELETE_FACE_SUCCESSOR_NONINCIDENT", () => {
-    sthm(@planar_graph.fan_delete_face_successor_nonincident())
+    sthm(@planar_graph.thm("FAN_DELETE_FACE_SUCCESSOR_NONINCIDENT"))
   })
   log.attempt("GRAPH_FACE_SUCCESSOR_DELETE_EDGE_UNCHANGED_VALUE", () => {
-    sthm(@planar_graph.graph_face_successor_delete_edge_unchanged_value())
+    sthm(@planar_graph.thm("GRAPH_FACE_SUCCESSOR_DELETE_EDGE_UNCHANGED_VALUE"))
   })
   log.attempt("GRAPH_FACE_SUCCESSOR_DELETE_EDGE_FORWARD_SPLICE_VALUE", () => {
-    sthm(@planar_graph.graph_face_successor_delete_edge_forward_splice_value())
+    sthm(@planar_graph.thm("GRAPH_FACE_SUCCESSOR_DELETE_EDGE_FORWARD_SPLICE_VALUE"))
   })
   log.attempt("GRAPH_FACE_SUCCESSOR_DELETE_EDGE_REVERSE_SPLICE_VALUE", () => {
-    sthm(@planar_graph.graph_face_successor_delete_edge_reverse_splice_value())
+    sthm(@planar_graph.thm("GRAPH_FACE_SUCCESSOR_DELETE_EDGE_REVERSE_SPLICE_VALUE"))
   })
   log.attempt("INJ_CYCLIC_INDICES_NE", () => {
-    sthm(@planar_graph.inj_cyclic_indices_ne())
+    sthm(@planar_graph.thm("INJ_CYCLIC_INDICES_NE"))
   })
   log.attempt("FAN_DELETE_CHAIN_DART_REMAINS", () => {
-    sthm(@planar_graph.fan_delete_chain_dart_remains())
+    sthm(@planar_graph.thm("FAN_DELETE_CHAIN_DART_REMAINS"))
   })
   log.attempt("FAN_DELETE_UNDELETED_TRIANGLE", () => {
-    sthm(@planar_graph.fan_delete_undeleted_triangle())
+    sthm(@planar_graph.thm("FAN_DELETE_UNDELETED_TRIANGLE"))
   })
   log.attempt("FAN_DELETE_FACE_SUCCESSOR_NONINCIDENT_FROM", () => {
-    sthm(@planar_graph.fan_delete_face_successor_nonincident_from())
+    sthm(@planar_graph.thm("FAN_DELETE_FACE_SUCCESSOR_NONINCIDENT_FROM"))
   })
   log.attempt("FAN_DELETE_TAIL_SUCCESSOR", () => {
-    sthm(@planar_graph.fan_delete_tail_successor())
+    sthm(@planar_graph.thm("FAN_DELETE_TAIL_SUCCESSOR"))
   })
   log.attempt("FAN_DELETE_CHAIN_SUCCESSOR_AT_SPLICE", () => {
-    sthm(@planar_graph.fan_delete_chain_successor_at_splice())
+    sthm(@planar_graph.thm("FAN_DELETE_CHAIN_SUCCESSOR_AT_SPLICE"))
   })
   log.attempt("FAN_DELETE_CHAIN_SUCCESSOR", () => {
-    sthm(@planar_graph.fan_delete_chain_successor())
+    sthm(@planar_graph.thm("FAN_DELETE_CHAIN_SUCCESSOR"))
   })
   log.attempt("FAN_DELETE_PREDECESSOR_SUCCESSOR_AT_FIRST", () => {
-    sthm(@planar_graph.fan_delete_predecessor_successor_at_first())
+    sthm(@planar_graph.thm("FAN_DELETE_PREDECESSOR_SUCCESSOR_AT_FIRST"))
   })
   log.attempt("FAN_DELETE_PREDECESSOR_SUCCESSOR", () => {
-    sthm(@planar_graph.fan_delete_predecessor_successor())
+    sthm(@planar_graph.thm("FAN_DELETE_PREDECESSOR_SUCCESSOR"))
   })
   log.attempt("FAN_DELETE_SPOKE_SUCCESSOR_REMAINS", () => {
-    sthm(@planar_graph.fan_delete_spoke_successor_remains())
+    sthm(@planar_graph.thm("FAN_DELETE_SPOKE_SUCCESSOR_REMAINS"))
   })
   log.attempt("FAN_DELETE_GRAPH_NEIGHBORS_LAST", () => {
-    sthm(@planar_graph.fan_delete_graph_neighbors_last())
+    sthm(@planar_graph.thm("FAN_DELETE_GRAPH_NEIGHBORS_LAST"))
   })
   log.attempt("FAN_DELETE_PENDANT_REMAINDER_NONEMPTY", () => {
-    sthm(@planar_graph.fan_delete_pendant_remainder_nonempty())
+    sthm(@planar_graph.thm("FAN_DELETE_PENDANT_REMAINDER_NONEMPTY"))
   })
   log.attempt("EULER_PLANAR_ROTATION_FAN_DELETE_LAST", () => {
-    sthm(@planar_graph.euler_planar_rotation_fan_delete_last())
+    sthm(@planar_graph.thm("EULER_PLANAR_ROTATION_FAN_DELETE_LAST"))
   })
   log.attempt("FAN_DELETE_LAST_NONINCIDENT_SUCCESSOR", () => {
-    sthm(@planar_graph.fan_delete_last_nonincident_successor())
+    sthm(@planar_graph.thm("FAN_DELETE_LAST_NONINCIDENT_SUCCESSOR"))
   })
   log.attempt("FAN_DELETE_PENDANT_TAIL_SUCCESSOR", () => {
-    sthm(@planar_graph.fan_delete_pendant_tail_successor())
+    sthm(@planar_graph.thm("FAN_DELETE_PENDANT_TAIL_SUCCESSOR"))
   })
   log.attempt("CYCLIC_DELETE_LAST_FACE_SUCCESSORS_OF_LOCAL", () => {
-    sthm(@planar_graph.cyclic_delete_last_face_successors_of_local())
+    sthm(@planar_graph.thm("CYCLIC_DELETE_LAST_FACE_SUCCESSORS_OF_LOCAL"))
   })
   log.attempt("CYCLIC_FACE_SUCCESSORS_PREFIX", () => {
-    sthm(@planar_graph.cyclic_face_successors_prefix())
+    sthm(@planar_graph.thm("CYCLIC_FACE_SUCCESSORS_PREFIX"))
   })
   log.attempt("FAN_DELETE_PENDANT_NONINCIDENT_SUCCESSOR", () => {
-    sthm(@planar_graph.fan_delete_pendant_nonincident_successor())
+    sthm(@planar_graph.thm("FAN_DELETE_PENDANT_NONINCIDENT_SUCCESSOR"))
   })
   log.attempt("FAN_DELETE_PENDANT_PREDECESSOR_SUCCESSOR", () => {
-    sthm(@planar_graph.fan_delete_pendant_predecessor_successor())
+    sthm(@planar_graph.thm("FAN_DELETE_PENDANT_PREDECESSOR_SUCCESSOR"))
   })
   log.attempt("FAN_DELETE_PENDANT_CHAIN_SUCCESSOR", () => {
-    sthm(@planar_graph.fan_delete_pendant_chain_successor())
+    sthm(@planar_graph.thm("FAN_DELETE_PENDANT_CHAIN_SUCCESSOR"))
   })
   log.attempt("CYCLIC_FACE_SUCCESSORS_THIRD_LAST", () => {
-    sthm(@planar_graph.cyclic_face_successors_third_last())
+    sthm(@planar_graph.thm("CYCLIC_FACE_SUCCESSORS_THIRD_LAST"))
   })
   log.attempt("CYCLIC_FACE_SUCCESSORS_LAST", () => {
-    sthm(@planar_graph.cyclic_face_successors_last())
+    sthm(@planar_graph.thm("CYCLIC_FACE_SUCCESSORS_LAST"))
   })
   log.attempt("FAN_DELETE_LAST_CYCLIC_FACE_SUCCESSORS", () => {
-    sthm(@planar_graph.fan_delete_last_cyclic_face_successors())
+    sthm(@planar_graph.thm("FAN_DELETE_LAST_CYCLIC_FACE_SUCCESSORS"))
   })
   log.attempt("FAN_DELETE_INDUCED_SUBGRAPH_EDGES", () => {
-    sthm(@planar_graph.fan_delete_induced_subgraph_edges())
+    sthm(@planar_graph.thm("FAN_DELETE_INDUCED_SUBGRAPH_EDGES"))
   })
   log.attempt("FAN_DELETE_LAST_EDGES", () => {
-    sthm(@planar_graph.fan_delete_last_edges())
+    sthm(@planar_graph.thm("FAN_DELETE_LAST_EDGES"))
   })
   log.attempt("BOUNDARY_EULER_ROTATION_FAN_DELETE_LAST", () => {
-    sthm(@planar_graph.boundary_euler_rotation_fan_delete_last())
+    sthm(@planar_graph.thm("BOUNDARY_EULER_ROTATION_FAN_DELETE_LAST"))
   })
   log.attempt("MAXIMAL_BOUNDARY_EULER_ROTATION_DELETE_LAST_BOUNDARY", () => {
-    sthm(@planar_graph.maximal_boundary_euler_rotation_delete_last_boundary())
+    sthm(@planar_graph.thm("MAXIMAL_BOUNDARY_EULER_ROTATION_DELETE_LAST_BOUNDARY"))
   })
   log.attempt("maximal_boundary_euler_rotation", () => {
-    sthm(@planar_graph.maximal_boundary_euler_rotation())
+    sthm(@planar_graph.thm("maximal_boundary_euler_rotation"))
   })
   log.attempt("MAXIMAL_EULER_PLANAR_BOUNDARY_ROTATION", () => {
-    sthm(@planar_graph.maximal_euler_planar_boundary_rotation())
+    sthm(@planar_graph.thm("MAXIMAL_EULER_PLANAR_BOUNDARY_ROTATION"))
   })
   log.attempt("MAXIMAL_BOUNDARY_EULER_ROTATION_IMP_BOUNDARY", () => {
-    sthm(@planar_graph.maximal_boundary_euler_rotation_imp_boundary())
+    sthm(@planar_graph.thm("MAXIMAL_BOUNDARY_EULER_ROTATION_IMP_BOUNDARY"))
   })
   log.attempt("BOUNDARY_EULER_ROTATION_MAXIMAL_EXTENSION", () => {
-    sthm(@planar_graph.boundary_euler_rotation_maximal_extension())
+    sthm(@planar_graph.thm("BOUNDARY_EULER_ROTATION_MAXIMAL_EXTENSION"))
   })
   log.attempt("SIMPLE_GRAPH_CYCLE_MONO", () => {
-    sthm(@planar_graph.simple_graph_cycle_mono())
+    sthm(@planar_graph.thm("SIMPLE_GRAPH_CYCLE_MONO"))
   })
   log.attempt("MAXIMAL_BOUNDARY_EULER_ROTATION_FAN_REMAINDER", () => {
-    sthm(@planar_graph.maximal_boundary_euler_rotation_fan_remainder())
+    sthm(@planar_graph.thm("MAXIMAL_BOUNDARY_EULER_ROTATION_FAN_REMAINDER"))
   })
   log.attempt("MAXIMAL_BOUNDARY_EULER_ROTATION_DELETE_LAST_CHORDLESS", () => {
-    sthm(@planar_graph.maximal_boundary_euler_rotation_delete_last_chordless())
+    sthm(@planar_graph.thm("MAXIMAL_BOUNDARY_EULER_ROTATION_DELETE_LAST_CHORDLESS"))
   })
   log.attempt("BOUNDARY_EULER_ROTATION_INSERT_EDGE_AWAY_FROM_BOUNDARY", () => {
-    sthm(@planar_graph.boundary_euler_rotation_insert_edge_away_from_boundary())
+    sthm(@planar_graph.thm("BOUNDARY_EULER_ROTATION_INSERT_EDGE_AWAY_FROM_BOUNDARY"))
   })
   log.attempt(
     "MAXIMAL_BOUNDARY_EULER_ROTATION_INTERNAL_COFACIAL_HEADS_ADJACENT",
     () => {
       sthm(
-        @planar_graph.maximal_boundary_euler_rotation_internal_cofacial_heads_adjacent(),
+        @planar_graph.thm("MAXIMAL_BOUNDARY_EULER_ROTATION_INTERNAL_COFACIAL_HEADS_ADJACENT"),
       )
     },
   )
   log.attempt("MAXIMAL_BOUNDARY_EULER_ROTATION_INTERNAL_FACE_VERTICES_CLIQUE", () => {
     sthm(
-      @planar_graph.maximal_boundary_euler_rotation_internal_face_vertices_clique(),
+      @planar_graph.thm("MAXIMAL_BOUNDARY_EULER_ROTATION_INTERNAL_FACE_VERTICES_CLIQUE"),
     )
   })
   log.attempt(
     "MAXIMAL_BOUNDARY_EULER_ROTATION_INTERNAL_FACE_VERTICES_CARD_LE_4",
     () => {
       sthm(
-        @planar_graph.maximal_boundary_euler_rotation_internal_face_vertices_card_le_4(),
+        @planar_graph.thm("MAXIMAL_BOUNDARY_EULER_ROTATION_INTERNAL_FACE_VERTICES_CARD_LE_4"),
       )
     },
   )
@@ -4036,7 +4036,7 @@ test "Autoformalization/planar_graph matches Autoformalization/planar_graph.ml" 
     "MAXIMAL_BOUNDARY_EULER_ROTATION_INTERNAL_FACE_VERTICES_CARD_LE_3",
     () => {
       sthm(
-        @planar_graph.maximal_boundary_euler_rotation_internal_face_vertices_card_le_3(),
+        @planar_graph.thm("MAXIMAL_BOUNDARY_EULER_ROTATION_INTERNAL_FACE_VERTICES_CARD_LE_3"),
       )
     },
   )
@@ -4044,577 +4044,577 @@ test "Autoformalization/planar_graph matches Autoformalization/planar_graph.ml" 
     "MAXIMAL_BOUNDARY_EULER_ROTATION_INTERNAL_FACE_VERTICES_CARD_EQ_3",
     () => {
       sthm(
-        @planar_graph.maximal_boundary_euler_rotation_internal_face_vertices_card_eq_3(),
+        @planar_graph.thm("MAXIMAL_BOUNDARY_EULER_ROTATION_INTERNAL_FACE_VERTICES_CARD_EQ_3"),
       )
     },
   )
   log.attempt("CYCLIC_DART_ENTERING_LAST", () => {
-    sthm(@planar_graph.cyclic_dart_entering_last())
+    sthm(@planar_graph.thm("CYCLIC_DART_ENTERING_LAST"))
   })
   log.attempt("BOUNDARY_EULER_ROTATION_NONBOUNDARY_FACE_DISJOINT", () => {
-    sthm(@planar_graph.boundary_euler_rotation_nonboundary_face_disjoint())
+    sthm(@planar_graph.thm("BOUNDARY_EULER_ROTATION_NONBOUNDARY_FACE_DISJOINT"))
   })
   log.attempt("BOUNDARY_EULER_ROTATION_LAST_ORIENTED_NEIGHBOR_ENUMERATION", () => {
     sthm(
-      @planar_graph.boundary_euler_rotation_last_oriented_neighbor_enumeration(),
+      @planar_graph.thm("BOUNDARY_EULER_ROTATION_LAST_ORIENTED_NEIGHBOR_ENUMERATION"),
     )
   })
   log.attempt("MAXIMAL_BOUNDARY_EULER_ROTATION_LAST_NEIGHBOR_CHAIN", () => {
-    sthm(@planar_graph.maximal_boundary_euler_rotation_last_neighbor_chain())
+    sthm(@planar_graph.thm("MAXIMAL_BOUNDARY_EULER_ROTATION_LAST_NEIGHBOR_CHAIN"))
   })
   log.attempt("GRAPH_ROTATION_SUCCESSIVE_NEIGHBOR_FACE_OF_TRIANGULAR_FACE", () => {
     sthm(
-      @planar_graph.graph_rotation_successive_neighbor_face_of_triangular_face(),
+      @planar_graph.thm("GRAPH_ROTATION_SUCCESSIVE_NEIGHBOR_FACE_OF_TRIANGULAR_FACE"),
     )
   })
   log.attempt("GRAPH_ROTATION_SUCCESSIVE_NEIGHBOR_TRIANGULAR_FACE", () => {
-    sthm(@planar_graph.graph_rotation_successive_neighbor_triangular_face())
+    sthm(@planar_graph.thm("GRAPH_ROTATION_SUCCESSIVE_NEIGHBOR_TRIANGULAR_FACE"))
   })
   log.attempt("MAXIMAL_BOUNDARY_EULER_ROTATION_LAST_INTERNAL_NEIGHBOR_FACES", () => {
     sthm(
-      @planar_graph.maximal_boundary_euler_rotation_last_internal_neighbor_faces(),
+      @planar_graph.thm("MAXIMAL_BOUNDARY_EULER_ROTATION_LAST_INTERNAL_NEIGHBOR_FACES"),
     )
   })
   log.attempt("GRAPH_REACHABLE_CHAIN_FROM_FIRST", () => {
-    sthm(@planar_graph.graph_reachable_chain_from_first())
+    sthm(@planar_graph.thm("GRAPH_REACHABLE_CHAIN_FROM_FIRST"))
   })
   log.attempt("CONNECTED_GRAPH_DELETE_VERTEX_OF_NEIGHBOR_CHAIN", () => {
-    sthm(@planar_graph.connected_graph_delete_vertex_of_neighbor_chain())
+    sthm(@planar_graph.thm("CONNECTED_GRAPH_DELETE_VERTEX_OF_NEIGHBOR_CHAIN"))
   })
   log.attempt("SIMPLE_GRAPH_CYCLE_DELETE_LAST_INDUCED_OF_CHAIN", () => {
-    sthm(@planar_graph.simple_graph_cycle_delete_last_induced_of_chain())
+    sthm(@planar_graph.thm("SIMPLE_GRAPH_CYCLE_DELETE_LAST_INDUCED_OF_CHAIN"))
   })
   log.attempt("MAXIMAL_BOUNDARY_EULER_ROTATION_DELETE_LAST_BOUNDARY_INTERNAL", () => {
     sthm(
-      @planar_graph.maximal_boundary_euler_rotation_delete_last_boundary_internal(),
+      @planar_graph.thm("MAXIMAL_BOUNDARY_EULER_ROTATION_DELETE_LAST_BOUNDARY_INTERNAL"),
     )
   })
   log.attempt(
     "MAXIMAL_BOUNDARY_EULER_ROTATION_DELETE_LAST_CHORDLESS_INTERNAL",
     () => {
       sthm(
-        @planar_graph.maximal_boundary_euler_rotation_delete_last_chordless_internal(),
+        @planar_graph.thm("MAXIMAL_BOUNDARY_EULER_ROTATION_DELETE_LAST_CHORDLESS_INTERNAL"),
       )
     },
   )
   log.attempt("indexed_path_vertices", () => {
-    sthm(@planar_graph.indexed_path_vertices())
+    sthm(@planar_graph.thm("indexed_path_vertices"))
   })
   log.attempt("indexed_path_edges", () => {
-    sthm(@planar_graph.indexed_path_edges())
+    sthm(@planar_graph.thm("indexed_path_edges"))
   })
   log.attempt("INDEXED_PATH_VERTICES_0", () => {
-    sthm(@planar_graph.indexed_path_vertices_0())
+    sthm(@planar_graph.thm("INDEXED_PATH_VERTICES_0"))
   })
   log.attempt("INDEXED_PATH_VERTICES_SUC", () => {
-    sthm(@planar_graph.indexed_path_vertices_suc())
+    sthm(@planar_graph.thm("INDEXED_PATH_VERTICES_SUC"))
   })
   log.attempt("INDEXED_PATH_EDGES_0", () => {
-    sthm(@planar_graph.indexed_path_edges_0())
+    sthm(@planar_graph.thm("INDEXED_PATH_EDGES_0"))
   })
   log.attempt("INDEXED_PATH_EDGES_SUC", () => {
-    sthm(@planar_graph.indexed_path_edges_suc())
+    sthm(@planar_graph.thm("INDEXED_PATH_EDGES_SUC"))
   })
   log.attempt("IN_INDEXED_PATH_VERTICES", () => {
-    sthm(@planar_graph.in_indexed_path_vertices())
+    sthm(@planar_graph.thm("IN_INDEXED_PATH_VERTICES"))
   })
   log.attempt("IN_INDEXED_PATH_EDGES", () => {
-    sthm(@planar_graph.in_indexed_path_edges())
+    sthm(@planar_graph.thm("IN_INDEXED_PATH_EDGES"))
   })
   log.attempt("GRAPH_SUBDIVISION_TRANS", () => {
-    sthm(@planar_graph.graph_subdivision_trans())
+    sthm(@planar_graph.thm("GRAPH_SUBDIVISION_TRANS"))
   })
   log.attempt("GRAPH_SUBDIVISION_REPLACE_EDGE_BY_INDEXED_PATH", () => {
-    sthm(@planar_graph.graph_subdivision_replace_edge_by_indexed_path())
+    sthm(@planar_graph.thm("GRAPH_SUBDIVISION_REPLACE_EDGE_BY_INDEXED_PATH"))
   })
   log.attempt("GRAPH_SUBDIVISION_EXTEND_EDGE_BY_INDEXED_PATH", () => {
-    sthm(@planar_graph.graph_subdivision_extend_edge_by_indexed_path())
+    sthm(@planar_graph.thm("GRAPH_SUBDIVISION_EXTEND_EDGE_BY_INDEXED_PATH"))
   })
   log.attempt("GRAPH_SUBDIVISION_REPLACE_EDGE_BY_INDEXED_PATH_LENGTH", () => {
-    sthm(@planar_graph.graph_subdivision_replace_edge_by_indexed_path_length())
+    sthm(@planar_graph.thm("GRAPH_SUBDIVISION_REPLACE_EDGE_BY_INDEXED_PATH_LENGTH"))
   })
   log.attempt("GRAPH_SUBDIVISION_EXTEND_EDGE_BY_INDEXED_PATH_LENGTH", () => {
-    sthm(@planar_graph.graph_subdivision_extend_edge_by_indexed_path_length())
+    sthm(@planar_graph.thm("GRAPH_SUBDIVISION_EXTEND_EDGE_BY_INDEXED_PATH_LENGTH"))
   })
   log.attempt("four_path_vertices", () => {
-    sthm(@planar_graph.four_path_vertices())
+    sthm(@planar_graph.thm("four_path_vertices"))
   })
-  log.attempt("four_path_edges", () => sthm(@planar_graph.four_path_edges()))
+  log.attempt("four_path_edges", () => sthm(@planar_graph.thm("four_path_edges")))
   log.attempt("FOUR_DISTINCT_GRAPH_FACTS", () => {
-    sthm(@planar_graph.four_distinct_graph_facts())
+    sthm(@planar_graph.thm("FOUR_DISTINCT_GRAPH_FACTS"))
   })
   log.attempt("GRAPH_SUBDIVISION_K4_FROM_FOUR_PATHS", () => {
-    sthm(@planar_graph.graph_subdivision_k4_from_four_paths())
+    sthm(@planar_graph.thm("GRAPH_SUBDIVISION_K4_FROM_FOUR_PATHS"))
   })
   log.attempt("INDEXED_PATH_EDGE_ON_BRANCH_VERTICES", () => {
-    sthm(@planar_graph.indexed_path_edge_on_branch_vertices())
+    sthm(@planar_graph.thm("INDEXED_PATH_EDGE_ON_BRANCH_VERTICES"))
   })
   log.attempt("INDEXED_PATH_AVOIDS_OTHER_BRANCH_EDGE", () => {
-    sthm(@planar_graph.indexed_path_avoids_other_branch_edge())
+    sthm(@planar_graph.thm("INDEXED_PATH_AVOIDS_OTHER_BRANCH_EDGE"))
   })
   log.attempt("SET_SUBSET_DELETE_UNION", () => {
-    sthm(@planar_graph.set_subset_delete_union())
+    sthm(@planar_graph.thm("SET_SUBSET_DELETE_UNION"))
   })
   log.attempt("FOUR_PATH_EDGES_CONTAIN_PATHS", () => {
-    sthm(@planar_graph.four_path_edges_contain_paths())
+    sthm(@planar_graph.thm("FOUR_PATH_EDGES_CONTAIN_PATHS"))
   })
   log.attempt("cyclic_offset_path", () => {
-    sthm(@planar_graph.cyclic_offset_path())
+    sthm(@planar_graph.thm("cyclic_offset_path"))
   })
   log.attempt("cyclic_closing_path", () => {
-    sthm(@planar_graph.cyclic_closing_path())
+    sthm(@planar_graph.thm("cyclic_closing_path"))
   })
   log.attempt("cyclic_k4_vertices", () => {
-    sthm(@planar_graph.cyclic_k4_vertices())
+    sthm(@planar_graph.thm("cyclic_k4_vertices"))
   })
-  log.attempt("cyclic_k4_edges", () => sthm(@planar_graph.cyclic_k4_edges()))
+  log.attempt("cyclic_k4_edges", () => sthm(@planar_graph.thm("cyclic_k4_edges")))
   log.attempt("CYCLIC_INJECTIVE_INDEX_EQ", () => {
-    sthm(@planar_graph.cyclic_injective_index_eq())
+    sthm(@planar_graph.thm("CYCLIC_INJECTIVE_INDEX_EQ"))
   })
   log.attempt("CYCLIC_INJECTIVE_INDEX", () => {
-    sthm(@planar_graph.cyclic_injective_index())
+    sthm(@planar_graph.thm("CYCLIC_INJECTIVE_INDEX"))
   })
   log.attempt("CYCLIC_INJECTIVE_NE", () => {
-    sthm(@planar_graph.cyclic_injective_ne())
+    sthm(@planar_graph.thm("CYCLIC_INJECTIVE_NE"))
   })
-  log.attempt("NUM_OFFSET_BOUND", () => sthm(@planar_graph.num_offset_bound()))
+  log.attempt("NUM_OFFSET_BOUND", () => sthm(@planar_graph.thm("NUM_OFFSET_BOUND")))
   log.attempt("CYCLIC_OFFSET_PATH_INJ", () => {
-    sthm(@planar_graph.cyclic_offset_path_inj())
+    sthm(@planar_graph.thm("CYCLIC_OFFSET_PATH_INJ"))
   })
   log.attempt("CYCLIC_CLOSING_PATH_VALUES", () => {
-    sthm(@planar_graph.cyclic_closing_path_values())
+    sthm(@planar_graph.thm("CYCLIC_CLOSING_PATH_VALUES"))
   })
   log.attempt("NUM_CLOSING_INTERIOR_BOUND", () => {
-    sthm(@planar_graph.num_closing_interior_bound())
+    sthm(@planar_graph.thm("NUM_CLOSING_INTERIOR_BOUND"))
   })
   log.attempt("CYCLIC_CLOSING_PATH_INJ", () => {
-    sthm(@planar_graph.cyclic_closing_path_inj())
+    sthm(@planar_graph.thm("CYCLIC_CLOSING_PATH_INJ"))
   })
   log.attempt("CYCLIC_PREFIX_PATH_INJ", () => {
-    sthm(@planar_graph.cyclic_prefix_path_inj())
+    sthm(@planar_graph.thm("CYCLIC_PREFIX_PATH_INJ"))
   })
   log.attempt("CYCLIC_VERTEX_NOT_IN_FOUR", () => {
-    sthm(@planar_graph.cyclic_vertex_not_in_four())
+    sthm(@planar_graph.thm("CYCLIC_VERTEX_NOT_IN_FOUR"))
   })
   log.attempt("CYCLIC_VERTEX_NOT_IN_PREFIX_PATH", () => {
-    sthm(@planar_graph.cyclic_vertex_not_in_prefix_path())
+    sthm(@planar_graph.thm("CYCLIC_VERTEX_NOT_IN_PREFIX_PATH"))
   })
   log.attempt("CYCLIC_VERTEX_NOT_IN_OFFSET_PATH", () => {
-    sthm(@planar_graph.cyclic_vertex_not_in_offset_path())
+    sthm(@planar_graph.thm("CYCLIC_VERTEX_NOT_IN_OFFSET_PATH"))
   })
-  log.attempt("NUM_ADD_SUB_RIGHT", () => sthm(@planar_graph.num_add_sub_right()))
+  log.attempt("NUM_ADD_SUB_RIGHT", () => sthm(@planar_graph.thm("NUM_ADD_SUB_RIGHT")))
   log.attempt("CYCLIC_FOUR_PATH_DATA", () => {
-    sthm(@planar_graph.cyclic_four_path_data())
+    sthm(@planar_graph.thm("CYCLIC_FOUR_PATH_DATA"))
   })
   log.attempt("CYCLIC_K4_SUBDIVISION_RAW", () => {
-    sthm(@planar_graph.cyclic_k4_subdivision_raw())
+    sthm(@planar_graph.thm("CYCLIC_K4_SUBDIVISION_RAW"))
   })
   log.attempt("INDEXED_PREFIX_VERTICES_SUBSET_CYCLIC", () => {
-    sthm(@planar_graph.indexed_prefix_vertices_subset_cyclic())
+    sthm(@planar_graph.thm("INDEXED_PREFIX_VERTICES_SUBSET_CYCLIC"))
   })
   log.attempt("INDEXED_OFFSET_VERTICES_SUBSET_CYCLIC", () => {
-    sthm(@planar_graph.indexed_offset_vertices_subset_cyclic())
+    sthm(@planar_graph.thm("INDEXED_OFFSET_VERTICES_SUBSET_CYCLIC"))
   })
   log.attempt("INDEXED_CLOSING_VERTICES_SUBSET_CYCLIC", () => {
-    sthm(@planar_graph.indexed_closing_vertices_subset_cyclic())
+    sthm(@planar_graph.thm("INDEXED_CLOSING_VERTICES_SUBSET_CYCLIC"))
   })
   log.attempt("CYCLIC_K4_VERTICES_EQ", () => {
-    sthm(@planar_graph.cyclic_k4_vertices_eq())
+    sthm(@planar_graph.thm("CYCLIC_K4_VERTICES_EQ"))
   })
   log.attempt("CYCLIC_EDGES_SUBSET_FOUR_INDEXED_PATHS", () => {
-    sthm(@planar_graph.cyclic_edges_subset_four_indexed_paths())
+    sthm(@planar_graph.thm("CYCLIC_EDGES_SUBSET_FOUR_INDEXED_PATHS"))
   })
   log.attempt("FOUR_INDEXED_PATHS_SUBSET_CYCLIC_K4_EDGES", () => {
-    sthm(@planar_graph.four_indexed_paths_subset_cyclic_k4_edges())
+    sthm(@planar_graph.thm("FOUR_INDEXED_PATHS_SUBSET_CYCLIC_K4_EDGES"))
   })
   log.attempt("CYCLIC_EDGES_SUBSET_CYCLIC_K4_EDGES", () => {
-    sthm(@planar_graph.cyclic_edges_subset_cyclic_k4_edges())
+    sthm(@planar_graph.thm("CYCLIC_EDGES_SUBSET_CYCLIC_K4_EDGES"))
   })
   log.attempt("CYCLIC_K4_SUBDIVISION", () => {
-    sthm(@planar_graph.cyclic_k4_subdivision())
+    sthm(@planar_graph.thm("CYCLIC_K4_SUBDIVISION"))
   })
   log.attempt("INDEXED_PREFIX_EDGES_SUBSET_CYCLIC", () => {
-    sthm(@planar_graph.indexed_prefix_edges_subset_cyclic())
+    sthm(@planar_graph.thm("INDEXED_PREFIX_EDGES_SUBSET_CYCLIC"))
   })
   log.attempt("INDEXED_OFFSET_EDGES_SUBSET_CYCLIC", () => {
-    sthm(@planar_graph.indexed_offset_edges_subset_cyclic())
+    sthm(@planar_graph.thm("INDEXED_OFFSET_EDGES_SUBSET_CYCLIC"))
   })
   log.attempt("INDEXED_CLOSING_EDGES_SUBSET_CYCLIC", () => {
-    sthm(@planar_graph.indexed_closing_edges_subset_cyclic())
+    sthm(@planar_graph.thm("INDEXED_CLOSING_EDGES_SUBSET_CYCLIC"))
   })
   log.attempt("COMPLETE_GRAPH_EDGES_FOUR_SUBSET", () => {
-    sthm(@planar_graph.complete_graph_edges_four_subset())
+    sthm(@planar_graph.thm("COMPLETE_GRAPH_EDGES_FOUR_SUBSET"))
   })
   log.attempt("CYCLIC_K4_EDGES_SUBSET_CHORDS_UNION_CYCLIC", () => {
-    sthm(@planar_graph.cyclic_k4_edges_subset_chords_union_cyclic())
+    sthm(@planar_graph.thm("CYCLIC_K4_EDGES_SUBSET_CHORDS_UNION_CYCLIC"))
   })
   log.attempt("IMAGE_FST_CYCLIC_DARTS", () => {
-    sthm(@planar_graph.image_fst_cyclic_darts())
+    sthm(@planar_graph.thm("IMAGE_FST_CYCLIC_DARTS"))
   })
   log.attempt("subdivision_tail_swap", () => {
-    sthm(@planar_graph.subdivision_tail_swap())
+    sthm(@planar_graph.thm("subdivision_tail_swap"))
   })
   log.attempt("SUBDIVISION_VERTICES_DISTINCT", () => {
-    sthm(@planar_graph.subdivision_vertices_distinct())
+    sthm(@planar_graph.thm("SUBDIVISION_VERTICES_DISTINCT"))
   })
   log.attempt("SUBDIVISION_DARTS_DISTINCT", () => {
-    sthm(@planar_graph.subdivision_darts_distinct())
+    sthm(@planar_graph.thm("SUBDIVISION_DARTS_DISTINCT"))
   })
   log.attempt("SUBDIVISION_TAIL_SWAP_INVOLUTION", () => {
-    sthm(@planar_graph.subdivision_tail_swap_involution())
+    sthm(@planar_graph.thm("SUBDIVISION_TAIL_SWAP_INVOLUTION"))
   })
   log.attempt("SUBDIVISION_TAIL_SWAP_INVOLUTION_APPLY", () => {
-    sthm(@planar_graph.subdivision_tail_swap_involution_apply())
+    sthm(@planar_graph.thm("SUBDIVISION_TAIL_SWAP_INVOLUTION_APPLY"))
   })
   log.attempt("SUBDIVISION_TAIL_SWAP_VALUES", () => {
-    sthm(@planar_graph.subdivision_tail_swap_values())
+    sthm(@planar_graph.thm("SUBDIVISION_TAIL_SWAP_VALUES"))
   })
   log.attempt("SUBDIVISION_TAIL_SWAP_OTHER", () => {
-    sthm(@planar_graph.subdivision_tail_swap_other())
+    sthm(@planar_graph.thm("SUBDIVISION_TAIL_SWAP_OTHER"))
   })
   log.attempt("IN_IMAGE_INVOLUTION", () => {
-    sthm(@planar_graph.in_image_involution())
+    sthm(@planar_graph.thm("IN_IMAGE_INVOLUTION"))
   })
   log.attempt("FINITE_SIMPLE_GRAPH_FRESH_NO_EDGE", () => {
-    sthm(@planar_graph.finite_simple_graph_fresh_no_edge())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_FRESH_NO_EDGE"))
   })
   log.attempt("SUBDIVISION_PAIR_SET_EQ", () => {
-    sthm(@planar_graph.subdivision_pair_set_eq())
+    sthm(@planar_graph.thm("SUBDIVISION_PAIR_SET_EQ"))
   })
   log.attempt("IMAGE_SWAP_REPLACE", () => {
-    sthm(@planar_graph.image_swap_replace())
+    sthm(@planar_graph.thm("IMAGE_SWAP_REPLACE"))
   })
   log.attempt("SUBDIVISION_TAIL_SWAP_IMAGE", () => {
-    sthm(@planar_graph.subdivision_tail_swap_image())
+    sthm(@planar_graph.thm("SUBDIVISION_TAIL_SWAP_IMAGE"))
   })
   log.attempt("DOUBLE_DELETE_INSERTS", () => {
-    sthm(@planar_graph.double_delete_inserts())
+    sthm(@planar_graph.thm("DOUBLE_DELETE_INSERTS"))
   })
   log.attempt("DOUBLE_DELETE_SUBSET", () => {
-    sthm(@planar_graph.double_delete_subset())
+    sthm(@planar_graph.thm("DOUBLE_DELETE_SUBSET"))
   })
   log.attempt("GRAPH_DARTS_SUBDIVISION_TAIL_SWAP", () => {
-    sthm(@planar_graph.graph_darts_subdivision_tail_swap())
+    sthm(@planar_graph.thm("GRAPH_DARTS_SUBDIVISION_TAIL_SWAP"))
   })
   log.attempt("OUTGOING_DARTS_SUBDIVISION_VERTEX", () => {
-    sthm(@planar_graph.outgoing_darts_subdivision_vertex())
+    sthm(@planar_graph.thm("OUTGOING_DARTS_SUBDIVISION_VERTEX"))
   })
   log.attempt("GRAPH_ROTATION_SUBDIVISION_RETAINED_DARTS_INVARIANT", () => {
-    sthm(@planar_graph.graph_rotation_subdivision_retained_darts_invariant())
+    sthm(@planar_graph.thm("GRAPH_ROTATION_SUBDIVISION_RETAINED_DARTS_INVARIANT"))
   })
-  log.attempt("FST_SWAP_SAME", () => sthm(@planar_graph.fst_swap_same()))
+  log.attempt("FST_SWAP_SAME", () => sthm(@planar_graph.thm("FST_SWAP_SAME")))
   log.attempt("SUBDIVISION_TAIL_SWAP_FST", () => {
-    sthm(@planar_graph.subdivision_tail_swap_fst())
+    sthm(@planar_graph.thm("SUBDIVISION_TAIL_SWAP_FST"))
   })
   log.attempt("ITER_CONJUGATE_INVOLUTION", () => {
-    sthm(@planar_graph.iter_conjugate_involution())
+    sthm(@planar_graph.thm("ITER_CONJUGATE_INVOLUTION"))
   })
   log.attempt("INVOLUTION_CONJUGATE_REACHABLE", () => {
-    sthm(@planar_graph.involution_conjugate_reachable())
+    sthm(@planar_graph.thm("INVOLUTION_CONJUGATE_REACHABLE"))
   })
   log.attempt("RESTRICTED_PERMUTATION_TRANSITIVE_ON", () => {
-    sthm(@planar_graph.restricted_permutation_transitive_on())
+    sthm(@planar_graph.thm("RESTRICTED_PERMUTATION_TRANSITIVE_ON"))
   })
   log.attempt("GRAPH_ROTATION_RESTRICTED_TRANSITIVE", () => {
-    sthm(@planar_graph.graph_rotation_restricted_transitive())
+    sthm(@planar_graph.thm("GRAPH_ROTATION_RESTRICTED_TRANSITIVE"))
   })
   log.attempt("GRAPH_ROTATION_RESTRICTED_TAIL", () => {
-    sthm(@planar_graph.graph_rotation_restricted_tail())
+    sthm(@planar_graph.thm("GRAPH_ROTATION_RESTRICTED_TAIL"))
   })
   log.attempt("CONJUGATE_FST_PRESERVES", () => {
-    sthm(@planar_graph.conjugate_fst_preserves())
+    sthm(@planar_graph.thm("CONJUGATE_FST_PRESERVES"))
   })
   log.attempt("INVOLUTION_CONJUGATE_FST_TRANSITIVE", () => {
-    sthm(@planar_graph.involution_conjugate_fst_transitive())
+    sthm(@planar_graph.thm("INVOLUTION_CONJUGATE_FST_TRANSITIVE"))
   })
   log.attempt("graph_suppress_subdivision_rotation", () => {
-    sthm(@planar_graph.graph_suppress_subdivision_rotation())
+    sthm(@planar_graph.thm("graph_suppress_subdivision_rotation"))
   })
   log.attempt("GRAPH_ROTATION_SUPPRESS_SUBDIVISION", () => {
-    sthm(@planar_graph.graph_rotation_suppress_subdivision())
+    sthm(@planar_graph.thm("GRAPH_ROTATION_SUPPRESS_SUBDIVISION"))
   })
   log.attempt("INVOLUTION_IMAGE_CONJUGATE_PERMUTATION_ORBIT", () => {
-    sthm(@planar_graph.involution_image_conjugate_permutation_orbit())
+    sthm(@planar_graph.thm("INVOLUTION_IMAGE_CONJUGATE_PERMUTATION_ORBIT"))
   })
   log.attempt("INVOLUTION_IMAGE_CONJUGATE_PERMUTATION_ORBITS", () => {
-    sthm(@planar_graph.involution_image_conjugate_permutation_orbits())
+    sthm(@planar_graph.thm("INVOLUTION_IMAGE_CONJUGATE_PERMUTATION_ORBITS"))
   })
   log.attempt("CARD_INVOLUTION_CONJUGATE_PERMUTATION_ORBITS", () => {
-    sthm(@planar_graph.card_involution_conjugate_permutation_orbits())
+    sthm(@planar_graph.thm("CARD_INVOLUTION_CONJUGATE_PERMUTATION_ORBITS"))
   })
   log.attempt("TWO_POINT_TRANSITIVE_VALUES", () => {
-    sthm(@planar_graph.two_point_transitive_values())
+    sthm(@planar_graph.thm("TWO_POINT_TRANSITIVE_VALUES"))
   })
   log.attempt("GRAPH_ROTATION_SUBDIVISION_VERTEX_VALUES", () => {
-    sthm(@planar_graph.graph_rotation_subdivision_vertex_values())
+    sthm(@planar_graph.thm("GRAPH_ROTATION_SUBDIVISION_VERTEX_VALUES"))
   })
   log.attempt("GRAPH_FACE_SUCCESSOR_SUBDIVISION_VALUES", () => {
-    sthm(@planar_graph.graph_face_successor_subdivision_values())
+    sthm(@planar_graph.thm("GRAPH_FACE_SUCCESSOR_SUBDIVISION_VALUES"))
   })
   log.attempt("PERMUTATION_DELETE_TWO_KNOWN_PREDECESSORS", () => {
-    sthm(@planar_graph.permutation_delete_two_known_predecessors())
+    sthm(@planar_graph.thm("PERMUTATION_DELETE_TWO_KNOWN_PREDECESSORS"))
   })
   log.attempt("GRAPH_FACE_SUCCESSOR_SUPPRESS_CONJUGATE_FORMULA", () => {
-    sthm(@planar_graph.graph_face_successor_suppress_conjugate_formula())
+    sthm(@planar_graph.thm("GRAPH_FACE_SUCCESSOR_SUPPRESS_CONJUGATE_FORMULA"))
   })
   log.attempt("GRAPH_DARTS_SUBDIVISION_NO_OLD_EDGE", () => {
-    sthm(@planar_graph.graph_darts_subdivision_no_old_edge())
+    sthm(@planar_graph.thm("GRAPH_DARTS_SUBDIVISION_NO_OLD_EDGE"))
   })
   log.attempt("GRAPH_DARTS_SUBDIVISION_RETAINED_ENDPOINTS", () => {
-    sthm(@planar_graph.graph_darts_subdivision_retained_endpoints())
+    sthm(@planar_graph.thm("GRAPH_DARTS_SUBDIVISION_RETAINED_ENDPOINTS"))
   })
   log.attempt("REVERSE_DART_AVOIDS_SUBDIVISION_PAIRS", () => {
-    sthm(@planar_graph.reverse_dart_avoids_subdivision_pairs())
+    sthm(@planar_graph.thm("REVERSE_DART_AVOIDS_SUBDIVISION_PAIRS"))
   })
   log.attempt("SUBDIVISION_TAIL_SWAP_REVERSE_RETAINED", () => {
-    sthm(@planar_graph.subdivision_tail_swap_reverse_retained())
+    sthm(@planar_graph.thm("SUBDIVISION_TAIL_SWAP_REVERSE_RETAINED"))
   })
   log.attempt("GRAPH_FACE_SUCCESSOR_SUPPRESS_CONJUGATE", () => {
-    sthm(@planar_graph.graph_face_successor_suppress_conjugate())
+    sthm(@planar_graph.thm("GRAPH_FACE_SUCCESSOR_SUPPRESS_CONJUGATE"))
   })
   log.attempt("GRAPH_FACE_SUCCESSOR_SUPPRESS_DELETE_TWO", () => {
-    sthm(@planar_graph.graph_face_successor_suppress_delete_two())
+    sthm(@planar_graph.thm("GRAPH_FACE_SUCCESSOR_SUPPRESS_DELETE_TWO"))
   })
   log.attempt("FINITE_SIMPLE_GRAPH_SUBDIVIDED_EDGE", () => {
-    sthm(@planar_graph.finite_simple_graph_subdivided_edge())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_SUBDIVIDED_EDGE"))
   })
   log.attempt("CARD_SUBDIVISION_TAIL_SWAP_PERMUTATION_ORBITS", () => {
-    sthm(@planar_graph.card_subdivision_tail_swap_permutation_orbits())
+    sthm(@planar_graph.thm("CARD_SUBDIVISION_TAIL_SWAP_PERMUTATION_ORBITS"))
   })
   log.attempt("CARD_GRAPH_FACES_SUPPRESS_SUBDIVISION", () => {
-    sthm(@planar_graph.card_graph_faces_suppress_subdivision())
+    sthm(@planar_graph.thm("CARD_GRAPH_FACES_SUPPRESS_SUBDIVISION"))
   })
   log.attempt("SUBDIVISION_NEW_EDGES_DISJOINT", () => {
-    sthm(@planar_graph.subdivision_new_edges_disjoint())
+    sthm(@planar_graph.thm("SUBDIVISION_NEW_EDGES_DISJOINT"))
   })
   log.attempt("CARD_SUBDIVIDED_EDGE_SET", () => {
-    sthm(@planar_graph.card_subdivided_edge_set())
+    sthm(@planar_graph.thm("CARD_SUBDIVIDED_EDGE_SET"))
   })
   log.attempt("EULER_PLANAR_ROTATION_SUPPRESS_SUBDIVISION", () => {
-    sthm(@planar_graph.euler_planar_rotation_suppress_subdivision())
+    sthm(@planar_graph.thm("EULER_PLANAR_ROTATION_SUPPRESS_SUBDIVISION"))
   })
   log.attempt("EULER_PLANAR_ROTATION_SUBDIVISION_IMP", () => {
-    sthm(@planar_graph.euler_planar_rotation_subdivision_imp())
+    sthm(@planar_graph.thm("EULER_PLANAR_ROTATION_SUBDIVISION_IMP"))
   })
   log.attempt("GRAPH_SUPPRESS_SUBDIVISION_PRESERVES_COFACIAL_DARTS", () => {
-    sthm(@planar_graph.graph_suppress_subdivision_preserves_cofacial_darts())
+    sthm(@planar_graph.thm("GRAPH_SUPPRESS_SUBDIVISION_PRESERVES_COFACIAL_DARTS"))
   })
   log.attempt("GRAPH_SUPPRESS_SUBDIVISION_PRESERVES_COFACIAL_SET", () => {
-    sthm(@planar_graph.graph_suppress_subdivision_preserves_cofacial_set())
+    sthm(@planar_graph.thm("GRAPH_SUPPRESS_SUBDIVISION_PRESERVES_COFACIAL_SET"))
   })
   log.attempt(
     "EULER_PLANAR_ROTATION_SUPPRESS_SUBDIVISION_PRESERVES_COFACIAL_SET",
     () => {
       sthm(
-        @planar_graph.euler_planar_rotation_suppress_subdivision_preserves_cofacial_set(),
+        @planar_graph.thm("EULER_PLANAR_ROTATION_SUPPRESS_SUBDIVISION_PRESERVES_COFACIAL_SET"),
       )
     },
   )
   log.attempt("GRAPH_FACE_TAILS_EQ_VERTICES", () => {
-    sthm(@planar_graph.graph_face_tails_eq_vertices())
+    sthm(@planar_graph.thm("GRAPH_FACE_TAILS_EQ_VERTICES"))
   })
   log.attempt(
     "EULER_PLANAR_ROTATION_SUPPRESS_SUBDIVISION_PRESERVES_FACE_VERTICES",
     () => {
       sthm(
-        @planar_graph.euler_planar_rotation_suppress_subdivision_preserves_face_vertices(),
+        @planar_graph.thm("EULER_PLANAR_ROTATION_SUPPRESS_SUBDIVISION_PRESERVES_FACE_VERTICES"),
       )
     },
   )
   log.attempt("EULER_PLANAR_ROTATION_SUBDIVISION_PRESERVES_FACE_VERTICES", () => {
     sthm(
-      @planar_graph.euler_planar_rotation_subdivision_preserves_face_vertices(),
+      @planar_graph.thm("EULER_PLANAR_ROTATION_SUBDIVISION_PRESERVES_FACE_VERTICES"),
     )
   })
   log.attempt("EULER_PLANAR_ROTATION_K4_SUBDIVISION_NOT_COFACIAL", () => {
-    sthm(@planar_graph.euler_planar_rotation_k4_subdivision_not_cofacial())
+    sthm(@planar_graph.thm("EULER_PLANAR_ROTATION_K4_SUBDIVISION_NOT_COFACIAL"))
   })
   log.attempt("BOUNDARY_EULER_ROTATION_NO_ALTERNATING_CHORDS", () => {
-    sthm(@planar_graph.boundary_euler_rotation_no_alternating_chords())
+    sthm(@planar_graph.thm("BOUNDARY_EULER_ROTATION_NO_ALTERNATING_CHORDS"))
   })
   log.attempt("CYCLIC_DARTS_OFFSET", () => {
-    sthm(@planar_graph.cyclic_darts_offset())
+    sthm(@planar_graph.thm("CYCLIC_DARTS_OFFSET"))
   })
   log.attempt("BOUNDARY_EULER_ROTATION_OFFSET", () => {
-    sthm(@planar_graph.boundary_euler_rotation_offset())
+    sthm(@planar_graph.thm("BOUNDARY_EULER_ROTATION_OFFSET"))
   })
   log.attempt("BOUNDARY_EULER_ROTATION_CHORDLESS_LAST_OFFSET", () => {
-    sthm(@planar_graph.boundary_euler_rotation_chordless_last_offset())
+    sthm(@planar_graph.thm("BOUNDARY_EULER_ROTATION_CHORDLESS_LAST_OFFSET"))
   })
   log.attempt("BOUNDARY_EULER_ROTATION_CYCLIC_DARTS_EQ", () => {
-    sthm(@planar_graph.boundary_euler_rotation_cyclic_darts_eq())
+    sthm(@planar_graph.thm("BOUNDARY_EULER_ROTATION_CYCLIC_DARTS_EQ"))
   })
   log.attempt("MAXIMAL_BOUNDARY_EULER_ROTATION_OFFSET", () => {
-    sthm(@planar_graph.maximal_boundary_euler_rotation_offset())
+    sthm(@planar_graph.thm("MAXIMAL_BOUNDARY_EULER_ROTATION_OFFSET"))
   })
   log.attempt("MAXIMAL_BOUNDARY_EULER_ROTATION_CYCLIC_DARTS_EQ", () => {
-    sthm(@planar_graph.maximal_boundary_euler_rotation_cyclic_darts_eq())
+    sthm(@planar_graph.thm("MAXIMAL_BOUNDARY_EULER_ROTATION_CYCLIC_DARTS_EQ"))
   })
   log.attempt("CONNECTED_GRAPH_CYCLE_EXTERNAL_NEIGHBOR", () => {
-    sthm(@planar_graph.connected_graph_cycle_external_neighbor())
+    sthm(@planar_graph.thm("CONNECTED_GRAPH_CYCLE_EXTERNAL_NEIGHBOR"))
   })
   log.attempt("CONNECTED_GRAPH_TRIANGLE_HIGH_DEGREE_VERTEX", () => {
-    sthm(@planar_graph.connected_graph_triangle_high_degree_vertex())
+    sthm(@planar_graph.thm("CONNECTED_GRAPH_TRIANGLE_HIGH_DEGREE_VERTEX"))
   })
   log.attempt("TRIANGLE_OFFSET_LAST", () => {
-    sthm(@planar_graph.triangle_offset_last())
+    sthm(@planar_graph.thm("TRIANGLE_OFFSET_LAST"))
   })
   log.attempt("MAXIMAL_BOUNDARY_EULER_ROTATION_TRIANGLE_HIGH_DEGREE_LAST", () => {
     sthm(
-      @planar_graph.maximal_boundary_euler_rotation_triangle_high_degree_last(),
+      @planar_graph.thm("MAXIMAL_BOUNDARY_EULER_ROTATION_TRIANGLE_HIGH_DEGREE_LAST"),
     )
   })
   log.attempt("MAXIMAL_BOUNDARY_EULER_ROTATION_DELETE_EAR", () => {
-    sthm(@planar_graph.maximal_boundary_euler_rotation_delete_ear())
+    sthm(@planar_graph.thm("MAXIMAL_BOUNDARY_EULER_ROTATION_DELETE_EAR"))
   })
   log.attempt("SIMPLE_GRAPH_CYCLE_CYCLIC_DARTS_EQ_OFFSET", () => {
-    sthm(@planar_graph.simple_graph_cycle_cyclic_darts_eq_offset())
+    sthm(@planar_graph.thm("SIMPLE_GRAPH_CYCLE_CYCLIC_DARTS_EQ_OFFSET"))
   })
   log.attempt("MAXIMAL_BOUNDARY_EULER_ROTATION_RECURSIVE_TRIANGULATED_DISK", () => {
     sthm(
-      @planar_graph.maximal_boundary_euler_rotation_recursive_triangulated_disk(),
+      @planar_graph.thm("MAXIMAL_BOUNDARY_EULER_ROTATION_RECURSIVE_TRIANGULATED_DISK"),
     )
   })
   log.attempt("CONNECTED_GRAPH_TWO_DISTINCT_NEIGHBORS", () => {
-    sthm(@planar_graph.connected_graph_two_distinct_neighbors())
+    sthm(@planar_graph.thm("CONNECTED_GRAPH_TWO_DISTINCT_NEIGHBORS"))
   })
   log.attempt("MAXIMAL_EULER_PLANAR_ROTATION_TRIANGULAR_BOUNDARY", () => {
-    sthm(@planar_graph.maximal_euler_planar_rotation_triangular_boundary())
+    sthm(@planar_graph.thm("MAXIMAL_EULER_PLANAR_ROTATION_TRIANGULAR_BOUNDARY"))
   })
   log.attempt("CONNECTED_MAXIMAL_EULER_PLANAR_ROTATION_RECURSIVE_DISK", () => {
-    sthm(@planar_graph.connected_maximal_euler_planar_rotation_recursive_disk())
+    sthm(@planar_graph.thm("CONNECTED_MAXIMAL_EULER_PLANAR_ROTATION_RECURSIVE_DISK"))
   })
   log.attempt("CONNECTED_EULER_PLANAR_GRAPH_IMP_RECURSIVE_PLANAR_GRAPH", () => {
     sthm(
-      @planar_graph.connected_euler_planar_graph_imp_recursive_planar_graph(),
+      @planar_graph.thm("CONNECTED_EULER_PLANAR_GRAPH_IMP_RECURSIVE_PLANAR_GRAPH"),
     )
   })
   log.attempt("FINITE_SIMPLE_GRAPH_DISJOINT_DARTS", () => {
-    sthm(@planar_graph.finite_simple_graph_disjoint_darts())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_DISJOINT_DARTS"))
   })
   log.attempt("GRAPH_ROTATION_DISJOINT_UNION", () => {
-    sthm(@planar_graph.graph_rotation_disjoint_union())
+    sthm(@planar_graph.thm("GRAPH_ROTATION_DISJOINT_UNION"))
   })
   log.attempt("GRAPH_FACE_SUCCESSOR_DISJOINT_UNION", () => {
-    sthm(@planar_graph.graph_face_successor_disjoint_union())
+    sthm(@planar_graph.thm("GRAPH_FACE_SUCCESSOR_DISJOINT_UNION"))
   })
   log.attempt("CARD_GRAPH_FACES_DISJOINT_UNION", () => {
-    sthm(@planar_graph.card_graph_faces_disjoint_union())
+    sthm(@planar_graph.thm("CARD_GRAPH_FACES_DISJOINT_UNION"))
   })
   log.attempt("PERMUTATION_ORBIT_MEMBERSHIP_INVARIANT", () => {
-    sthm(@planar_graph.permutation_orbit_membership_invariant())
+    sthm(@planar_graph.thm("PERMUTATION_ORBIT_MEMBERSHIP_INVARIANT"))
   })
   log.attempt("CARD_GRAPH_FACES_INSERT_EDGE_DISTINCT", () => {
-    sthm(@planar_graph.card_graph_faces_insert_edge_distinct())
+    sthm(@planar_graph.thm("CARD_GRAPH_FACES_INSERT_EDGE_DISTINCT"))
   })
   log.attempt("FINITE_SIMPLE_GRAPH_DISJOINT_EDGES", () => {
-    sthm(@planar_graph.finite_simple_graph_disjoint_edges())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_DISJOINT_EDGES"))
   })
   log.attempt("EULER_PLANAR_ROTATION_BRIDGE_DISJOINT", () => {
-    sthm(@planar_graph.euler_planar_rotation_bridge_disjoint())
+    sthm(@planar_graph.thm("EULER_PLANAR_ROTATION_BRIDGE_DISJOINT"))
   })
   log.attempt("EULER_PLANAR_ROTATION_BRIDGE_CONNECTED", () => {
-    sthm(@planar_graph.euler_planar_rotation_bridge_connected())
+    sthm(@planar_graph.thm("EULER_PLANAR_ROTATION_BRIDGE_CONNECTED"))
   })
   log.attempt("GRAPH_REACHABLE_CLOSED_SET", () => {
-    sthm(@planar_graph.graph_reachable_closed_set())
+    sthm(@planar_graph.thm("GRAPH_REACHABLE_CLOSED_SET"))
   })
   log.attempt("GRAPH_COMPONENTS_DISJOINT", () => {
-    sthm(@planar_graph.graph_components_disjoint())
+    sthm(@planar_graph.thm("GRAPH_COMPONENTS_DISJOINT"))
   })
   log.attempt("GRAPH_COMPONENT_INSERT_BRIDGE", () => {
-    sthm(@planar_graph.graph_component_insert_bridge())
+    sthm(@planar_graph.thm("GRAPH_COMPONENT_INSERT_BRIDGE"))
   })
   log.attempt("GRAPH_COMPONENT_INSERT_BRIDGE_MERGED", () => {
-    sthm(@planar_graph.graph_component_insert_bridge_merged())
+    sthm(@planar_graph.thm("GRAPH_COMPONENT_INSERT_BRIDGE_MERGED"))
   })
   log.attempt("GRAPH_COMPONENT_INSERT_BRIDGE_OUTSIDE_CLOSED", () => {
-    sthm(@planar_graph.graph_component_insert_bridge_outside_closed())
+    sthm(@planar_graph.thm("GRAPH_COMPONENT_INSERT_BRIDGE_OUTSIDE_CLOSED"))
   })
   log.attempt("GRAPH_COMPONENT_INSERT_BRIDGE_OUTSIDE", () => {
-    sthm(@planar_graph.graph_component_insert_bridge_outside())
+    sthm(@planar_graph.thm("GRAPH_COMPONENT_INSERT_BRIDGE_OUTSIDE"))
   })
   log.attempt("FINITE_SIMPLE_GRAPH_EDGE_COMPONENT", () => {
-    sthm(@planar_graph.finite_simple_graph_edge_component())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_EDGE_COMPONENT"))
   })
   log.attempt("FINITE_SIMPLE_GRAPH_EDGE_SUBSET_COMPONENT_UNION", () => {
-    sthm(@planar_graph.finite_simple_graph_edge_subset_component_union())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_EDGE_SUBSET_COMPONENT_UNION"))
   })
   log.attempt("GRAPH_COMPONENT_EDGES_EQ", () => {
-    sthm(@planar_graph.graph_component_edges_eq())
+    sthm(@planar_graph.thm("GRAPH_COMPONENT_EDGES_EQ"))
   })
   log.attempt("GRAPH_COMPONENT_EDGES_INSERT_BRIDGE_MERGED", () => {
-    sthm(@planar_graph.graph_component_edges_insert_bridge_merged())
+    sthm(@planar_graph.thm("GRAPH_COMPONENT_EDGES_INSERT_BRIDGE_MERGED"))
   })
   log.attempt("GRAPH_COMPONENT_EDGES_INSERT_BRIDGE_OUTSIDE", () => {
-    sthm(@planar_graph.graph_component_edges_insert_bridge_outside())
+    sthm(@planar_graph.thm("GRAPH_COMPONENT_EDGES_INSERT_BRIDGE_OUTSIDE"))
   })
   log.attempt("EULER_PLANAR_GRAPH_BRIDGE_COMPONENTS", () => {
-    sthm(@planar_graph.euler_planar_graph_bridge_components())
+    sthm(@planar_graph.thm("EULER_PLANAR_GRAPH_BRIDGE_COMPONENTS"))
   })
   log.attempt("MAXIMAL_EULER_PLANAR_GRAPH_EXTENSION", () => {
-    sthm(@planar_graph.maximal_euler_planar_graph_extension())
+    sthm(@planar_graph.thm("MAXIMAL_EULER_PLANAR_GRAPH_EXTENSION"))
   })
   log.attempt("MAXIMAL_EULER_PLANAR_GRAPH_EXTENSION_CONNECTED", () => {
-    sthm(@planar_graph.maximal_euler_planar_graph_extension_connected())
+    sthm(@planar_graph.thm("MAXIMAL_EULER_PLANAR_GRAPH_EXTENSION_CONNECTED"))
   })
   log.attempt("RECURSIVE_PLANAR_GRAPH_SUBSET_EDGES", () => {
-    sthm(@planar_graph.recursive_planar_graph_subset_edges())
+    sthm(@planar_graph.thm("RECURSIVE_PLANAR_GRAPH_SUBSET_EDGES"))
   })
   log.attempt("EULER_PLANAR_GRAPH_IMP_RECURSIVE_PLANAR_GRAPH", () => {
-    sthm(@planar_graph.euler_planar_graph_imp_recursive_planar_graph())
+    sthm(@planar_graph.thm("EULER_PLANAR_GRAPH_IMP_RECURSIVE_PLANAR_GRAPH"))
   })
   log.attempt("EULER_PLANAR_GRAPH_EQ_RECURSIVE_PLANAR_GRAPH", () => {
-    sthm(@planar_graph.euler_planar_graph_eq_recursive_planar_graph())
+    sthm(@planar_graph.thm("EULER_PLANAR_GRAPH_EQ_RECURSIVE_PLANAR_GRAPH"))
   })
   log.attempt("EULER_PLANAR_GRAPH_EQ_PLANAR_GRAPH", () => {
-    sthm(@planar_graph.euler_planar_graph_eq_planar_graph())
+    sthm(@planar_graph.thm("EULER_PLANAR_GRAPH_EQ_PLANAR_GRAPH"))
   })
   log.attempt("PLANAR_GRAPH_EQ_EULER_PLANAR_GRAPH", () => {
-    sthm(@planar_graph.planar_graph_eq_euler_planar_graph())
+    sthm(@planar_graph.thm("PLANAR_GRAPH_EQ_EULER_PLANAR_GRAPH"))
   })
   log.attempt("PLANAR_GRAPH_EQ_EULER_ROTATIONS", () => {
-    sthm(@planar_graph.planar_graph_eq_euler_rotations())
+    sthm(@planar_graph.thm("PLANAR_GRAPH_EQ_EULER_ROTATIONS"))
   })
   log.attempt("EULER_PLANAR_GRAPH_EQ_STRAIGHT_LINE_PLANAR", () => {
-    sthm(@planar_graph.euler_planar_graph_eq_straight_line_planar())
+    sthm(@planar_graph.thm("EULER_PLANAR_GRAPH_EQ_STRAIGHT_LINE_PLANAR"))
   })
   log.attempt("NON_EULER_PLANAR_IMP_NON_PLANAR_GRAPH", () => {
-    sthm(@planar_graph.non_euler_planar_imp_non_planar_graph())
+    sthm(@planar_graph.thm("NON_EULER_PLANAR_IMP_NON_PLANAR_GRAPH"))
   })
   log.attempt("COMPLETE_BIPARTITE_3_3_NOT_PLANAR", () => {
-    sthm(@planar_graph.complete_bipartite_3_3_not_planar())
+    sthm(@planar_graph.thm("COMPLETE_BIPARTITE_3_3_NOT_PLANAR"))
   })
   log.attempt("COMPLETE_GRAPH_5_SUBGRAPH_OBSTRUCTS_PLANARITY", () => {
-    sthm(@planar_graph.complete_graph_5_subgraph_obstructs_planarity())
+    sthm(@planar_graph.thm("COMPLETE_GRAPH_5_SUBGRAPH_OBSTRUCTS_PLANARITY"))
   })
   log.attempt("COMPLETE_BIPARTITE_3_3_SUBGRAPH_OBSTRUCTS_PLANARITY", () => {
-    sthm(@planar_graph.complete_bipartite_3_3_subgraph_obstructs_planarity())
+    sthm(@planar_graph.thm("COMPLETE_BIPARTITE_3_3_SUBGRAPH_OBSTRUCTS_PLANARITY"))
   })
   log.attempt("GRAPH_SUBGRAPH_IMP_TOPOLOGICAL_SUBGRAPH", () => {
-    sthm(@planar_graph.graph_subgraph_imp_topological_subgraph())
+    sthm(@planar_graph.thm("GRAPH_SUBGRAPH_IMP_TOPOLOGICAL_SUBGRAPH"))
   })
   log.attempt("COMPLETE_GRAPH_5_TOPOLOGICAL_SUBGRAPH_OBSTRUCTS_PLANARITY", () => {
     sthm(
-      @planar_graph.complete_graph_5_topological_subgraph_obstructs_planarity(),
+      @planar_graph.thm("COMPLETE_GRAPH_5_TOPOLOGICAL_SUBGRAPH_OBSTRUCTS_PLANARITY"),
     )
   })
   log.attempt(
     "COMPLETE_BIPARTITE_3_3_TOPOLOGICAL_SUBGRAPH_OBSTRUCTS_PLANARITY",
     () => {
       sthm(
-        @planar_graph.complete_bipartite_3_3_topological_subgraph_obstructs_planarity(),
+        @planar_graph.thm("COMPLETE_BIPARTITE_3_3_TOPOLOGICAL_SUBGRAPH_OBSTRUCTS_PLANARITY"),
       )
     },
   )
   log.attempt("EULER_PLANAR_GRAPH_EDGE_BOUND", () => {
-    sthm(@planar_graph.euler_planar_graph_edge_bound())
+    sthm(@planar_graph.thm("EULER_PLANAR_GRAPH_EDGE_BOUND"))
   })
   log.attempt(
     "COMPLETE_GRAPH_5_TOPOLOGICAL_SUBGRAPH_OBSTRUCTS_EULER_PLANARITY",
     () => {
       sthm(
-        @planar_graph.complete_graph_5_topological_subgraph_obstructs_euler_planarity(),
+        @planar_graph.thm("COMPLETE_GRAPH_5_TOPOLOGICAL_SUBGRAPH_OBSTRUCTS_EULER_PLANARITY"),
       )
     },
   )
@@ -4622,1321 +4622,1321 @@ test "Autoformalization/planar_graph matches Autoformalization/planar_graph.ml" 
     "COMPLETE_BIPARTITE_3_3_TOPOLOGICAL_SUBGRAPH_OBSTRUCTS_EULER_PLANARITY",
     () => {
       sthm(
-        @planar_graph.complete_bipartite_3_3_topological_subgraph_obstructs_euler_planarity(),
+        @planar_graph.thm("COMPLETE_BIPARTITE_3_3_TOPOLOGICAL_SUBGRAPH_OBSTRUCTS_EULER_PLANARITY"),
       )
     },
   )
   log.attempt("vertex_k_connected_graph", () => {
-    sthm(@planar_graph.vertex_k_connected_graph())
+    sthm(@planar_graph.thm("vertex_k_connected_graph"))
   })
   log.attempt("graph_vertex_separator", () => {
-    sthm(@planar_graph.graph_vertex_separator())
+    sthm(@planar_graph.thm("graph_vertex_separator"))
   })
   log.attempt("VERTEX_K_CONNECTED_GRAPH_FINITE_SIMPLE", () => {
-    sthm(@planar_graph.vertex_k_connected_graph_finite_simple())
+    sthm(@planar_graph.thm("VERTEX_K_CONNECTED_GRAPH_FINITE_SIMPLE"))
   })
   log.attempt("VERTEX_K_CONNECTED_GRAPH_CARD", () => {
-    sthm(@planar_graph.vertex_k_connected_graph_card())
+    sthm(@planar_graph.thm("VERTEX_K_CONNECTED_GRAPH_CARD"))
   })
   log.attempt("VERTEX_K_CONNECTED_GRAPH_DELETE_LT", () => {
-    sthm(@planar_graph.vertex_k_connected_graph_delete_lt())
+    sthm(@planar_graph.thm("VERTEX_K_CONNECTED_GRAPH_DELETE_LT"))
   })
   log.attempt("VERTEX_K_CONNECTED_GRAPH_EQ_NO_SMALL_SEPARATOR", () => {
-    sthm(@planar_graph.vertex_k_connected_graph_eq_no_small_separator())
+    sthm(@planar_graph.thm("VERTEX_K_CONNECTED_GRAPH_EQ_NO_SMALL_SEPARATOR"))
   })
   log.attempt("VERTEX_K_CONNECTED_GRAPH_MONO", () => {
-    sthm(@planar_graph.vertex_k_connected_graph_mono())
+    sthm(@planar_graph.thm("VERTEX_K_CONNECTED_GRAPH_MONO"))
   })
   log.attempt("VERTEX_K_CONNECTED_GRAPH_CONNECTED", () => {
-    sthm(@planar_graph.vertex_k_connected_graph_connected())
+    sthm(@planar_graph.thm("VERTEX_K_CONNECTED_GRAPH_CONNECTED"))
   })
   log.attempt("VERTEX_2_CONNECTED_GRAPH_DELETE_VERTEX", () => {
-    sthm(@planar_graph.vertex_2_connected_graph_delete_vertex())
+    sthm(@planar_graph.thm("VERTEX_2_CONNECTED_GRAPH_DELETE_VERTEX"))
   })
   log.attempt("VERTEX_3_CONNECTED_GRAPH_DELETE_PAIR", () => {
-    sthm(@planar_graph.vertex_3_connected_graph_delete_pair())
+    sthm(@planar_graph.thm("VERTEX_3_CONNECTED_GRAPH_DELETE_PAIR"))
   })
   log.attempt("graph_contract_vertex", () => {
-    sthm(@planar_graph.graph_contract_vertex())
+    sthm(@planar_graph.thm("graph_contract_vertex"))
   })
   log.attempt("graph_contract_edges", () => {
-    sthm(@planar_graph.graph_contract_edges())
+    sthm(@planar_graph.thm("graph_contract_edges"))
   })
   log.attempt("GRAPH_CONTRACT_VERTEX_LEFT", () => {
-    sthm(@planar_graph.graph_contract_vertex_left())
+    sthm(@planar_graph.thm("GRAPH_CONTRACT_VERTEX_LEFT"))
   })
   log.attempt("GRAPH_CONTRACT_VERTEX_AWAY", () => {
-    sthm(@planar_graph.graph_contract_vertex_away())
+    sthm(@planar_graph.thm("GRAPH_CONTRACT_VERTEX_AWAY"))
   })
   log.attempt("IMAGE_GRAPH_CONTRACT_VERTEX", () => {
-    sthm(@planar_graph.image_graph_contract_vertex())
+    sthm(@planar_graph.thm("IMAGE_GRAPH_CONTRACT_VERTEX"))
   })
   log.attempt("IN_GRAPH_CONTRACT_EDGES", () => {
-    sthm(@planar_graph.in_graph_contract_edges())
+    sthm(@planar_graph.thm("IN_GRAPH_CONTRACT_EDGES"))
   })
   log.attempt("GRAPH_CONTRACT_EDGES_OLD_SUBSET", () => {
-    sthm(@planar_graph.graph_contract_edges_old_subset())
+    sthm(@planar_graph.thm("GRAPH_CONTRACT_EDGES_OLD_SUBSET"))
   })
   log.attempt("FINITE_SIMPLE_GRAPH_CONTRACT", () => {
-    sthm(@planar_graph.finite_simple_graph_contract())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_CONTRACT"))
   })
   log.attempt("GRAPH_CONTRACT_EDGE_HOMOMORPHISM", () => {
-    sthm(@planar_graph.graph_contract_edge_homomorphism())
+    sthm(@planar_graph.thm("GRAPH_CONTRACT_EDGE_HOMOMORPHISM"))
   })
   log.attempt("GRAPH_REACHABLE_HOMOMORPHISM", () => {
-    sthm(@planar_graph.graph_reachable_homomorphism())
+    sthm(@planar_graph.thm("GRAPH_REACHABLE_HOMOMORPHISM"))
   })
   log.attempt("CONNECTED_GRAPH_CONTRACT", () => {
-    sthm(@planar_graph.connected_graph_contract())
+    sthm(@planar_graph.thm("CONNECTED_GRAPH_CONTRACT"))
   })
   log.attempt("INDUCED_GRAPH_CONTRACT_EDGES_DELETE_MERGED", () => {
-    sthm(@planar_graph.induced_graph_contract_edges_delete_merged())
+    sthm(@planar_graph.thm("INDUCED_GRAPH_CONTRACT_EDGES_DELETE_MERGED"))
   })
   log.attempt("INDUCED_GRAPH_CONTRACT_EDGES_AWAY", () => {
-    sthm(@planar_graph.induced_graph_contract_edges_away())
+    sthm(@planar_graph.thm("INDUCED_GRAPH_CONTRACT_EDGES_AWAY"))
   })
   log.attempt("VERTEX_K_CONNECTED_GRAPH_CONTRACT", () => {
-    sthm(@planar_graph.vertex_k_connected_graph_contract())
+    sthm(@planar_graph.thm("VERTEX_K_CONNECTED_GRAPH_CONTRACT"))
   })
   log.attempt("VERTEX_3_CONNECTED_GRAPH_CONTRACT_2_CONNECTED", () => {
-    sthm(@planar_graph.vertex_3_connected_graph_contract_2_connected())
+    sthm(@planar_graph.thm("VERTEX_3_CONNECTED_GRAPH_CONTRACT_2_CONNECTED"))
   })
   log.attempt("VERTEX_3_CONNECTED_GRAPH_CONTRACT_SMALL_SEPARATOR", () => {
-    sthm(@planar_graph.vertex_3_connected_graph_contract_small_separator())
+    sthm(@planar_graph.thm("VERTEX_3_CONNECTED_GRAPH_CONTRACT_SMALL_SEPARATOR"))
   })
   log.attempt("graph_adjacent_separator_component", () => {
-    sthm(@planar_graph.graph_adjacent_separator_component())
+    sthm(@planar_graph.thm("graph_adjacent_separator_component"))
   })
   log.attempt("VERTEX_3_CONNECTED_GRAPH_FAILED_CONTRACTION_SEPARATOR", () => {
-    sthm(@planar_graph.vertex_3_connected_graph_failed_contraction_separator())
+    sthm(@planar_graph.thm("VERTEX_3_CONNECTED_GRAPH_FAILED_CONTRACTION_SEPARATOR"))
   })
   log.attempt("GRAPH_VERTEX_SEPARATOR_COMPONENT_WITNESSES", () => {
-    sthm(@planar_graph.graph_vertex_separator_component_witnesses())
+    sthm(@planar_graph.thm("GRAPH_VERTEX_SEPARATOR_COMPONENT_WITNESSES"))
   })
   log.attempt("GRAPH_DELETED_COMPONENT_SUBSET", () => {
-    sthm(@planar_graph.graph_deleted_component_subset())
+    sthm(@planar_graph.thm("GRAPH_DELETED_COMPONENT_SUBSET"))
   })
   log.attempt("FINITE_GRAPH_DELETED_COMPONENT", () => {
-    sthm(@planar_graph.finite_graph_deleted_component())
+    sthm(@planar_graph.thm("FINITE_GRAPH_DELETED_COMPONENT"))
   })
   log.attempt("VERTEX_3_CONNECTED_GRAPH_SEPARATOR_COMPONENT_NEIGHBOR", () => {
-    sthm(@planar_graph.vertex_3_connected_graph_separator_component_neighbor())
+    sthm(@planar_graph.thm("VERTEX_3_CONNECTED_GRAPH_SEPARATOR_COMPONENT_NEIGHBOR"))
   })
   log.attempt("GRAPH_VERTEX_SEPARATOR_COMPONENT_PROPER", () => {
-    sthm(@planar_graph.graph_vertex_separator_component_proper())
+    sthm(@planar_graph.thm("GRAPH_VERTEX_SEPARATOR_COMPONENT_PROPER"))
   })
   log.attempt("GRAPH_ADJACENT_SEPARATOR_COMPONENT_DATA", () => {
-    sthm(@planar_graph.graph_adjacent_separator_component_data())
+    sthm(@planar_graph.thm("GRAPH_ADJACENT_SEPARATOR_COMPONENT_DATA"))
   })
   log.attempt("FINITE_SIMPLE_GRAPH_ADJACENT_SEPARATOR_COMPONENT", () => {
-    sthm(@planar_graph.finite_simple_graph_adjacent_separator_component())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_ADJACENT_SEPARATOR_COMPONENT"))
   })
   log.attempt("VERTEX_K_CONNECTED_GRAPH_HAS_EDGE", () => {
-    sthm(@planar_graph.vertex_k_connected_graph_has_edge())
+    sthm(@planar_graph.thm("VERTEX_K_CONNECTED_GRAPH_HAS_EDGE"))
   })
   log.attempt("VERTEX_3_CONNECTED_GRAPH_HAS_ADJACENT_SEPARATOR_COMPONENT", () => {
     sthm(
-      @planar_graph.vertex_3_connected_graph_has_adjacent_separator_component(),
+      @planar_graph.thm("VERTEX_3_CONNECTED_GRAPH_HAS_ADJACENT_SEPARATOR_COMPONENT"),
     )
   })
   log.attempt("FINITE_SIMPLE_GRAPH_MAXIMAL_ADJACENT_SEPARATOR_COMPONENT", () => {
     sthm(
-      @planar_graph.finite_simple_graph_maximal_adjacent_separator_component(),
+      @planar_graph.thm("FINITE_SIMPLE_GRAPH_MAXIMAL_ADJACENT_SEPARATOR_COMPONENT"),
     )
   })
   log.attempt("GRAPH_COMPONENT_ADD_ADJACENT_PAIR_CONNECTED", () => {
-    sthm(@planar_graph.graph_component_add_adjacent_pair_connected())
+    sthm(@planar_graph.thm("GRAPH_COMPONENT_ADD_ADJACENT_PAIR_CONNECTED"))
   })
   log.attempt("CARD_COMPONENT_ADD_PAIR_DELETE_GT", () => {
-    sthm(@planar_graph.card_component_add_pair_delete_gt())
+    sthm(@planar_graph.thm("CARD_COMPONENT_ADD_PAIR_DELETE_GT"))
   })
   log.attempt("CARD_COMPONENT_ADD_PAIR_DELETE_GT_GEN", () => {
-    sthm(@planar_graph.card_component_add_pair_delete_gt_gen())
+    sthm(@planar_graph.thm("CARD_COMPONENT_ADD_PAIR_DELETE_GT_GEN"))
   })
   log.attempt("CONNECTED_SUBSET_GRAPH_COMPONENT", () => {
-    sthm(@planar_graph.connected_subset_graph_component())
+    sthm(@planar_graph.thm("CONNECTED_SUBSET_GRAPH_COMPONENT"))
   })
   log.attempt("VERTEX_3_CONNECTED_GRAPH_COMPONENT_ADD_PAIR_DELETE_CONNECTED", () => {
     sthm(
-      @planar_graph.vertex_3_connected_graph_component_add_pair_delete_connected(),
+      @planar_graph.thm("VERTEX_3_CONNECTED_GRAPH_COMPONENT_ADD_PAIR_DELETE_CONNECTED"),
     )
   })
   log.attempt("VERTEX_3_CONNECTED_GRAPH_CONTRACTIBLE_EDGE", () => {
-    sthm(@planar_graph.vertex_3_connected_graph_contractible_edge())
+    sthm(@planar_graph.thm("VERTEX_3_CONNECTED_GRAPH_CONTRACTIBLE_EDGE"))
   })
-  log.attempt("PAIR_SET_EQ_LEFT", () => sthm(@planar_graph.pair_set_eq_left()))
-  log.attempt("PAIR_SET_EQ_CROSS", () => sthm(@planar_graph.pair_set_eq_cross()))
-  log.attempt("PAIR_SET_EQ", () => sthm(@planar_graph.pair_set_eq()))
-  log.attempt("CARD_INSERT_NOTIN", () => sthm(@planar_graph.card_insert_notin()))
-  log.attempt("CARD_DELETE_IN", () => sthm(@planar_graph.card_delete_in()))
+  log.attempt("PAIR_SET_EQ_LEFT", () => sthm(@planar_graph.thm("PAIR_SET_EQ_LEFT")))
+  log.attempt("PAIR_SET_EQ_CROSS", () => sthm(@planar_graph.thm("PAIR_SET_EQ_CROSS")))
+  log.attempt("PAIR_SET_EQ", () => sthm(@planar_graph.thm("PAIR_SET_EQ")))
+  log.attempt("CARD_INSERT_NOTIN", () => sthm(@planar_graph.thm("CARD_INSERT_NOTIN")))
+  log.attempt("CARD_DELETE_IN", () => sthm(@planar_graph.thm("CARD_DELETE_IN")))
   log.attempt("GRAPH_EDGE_SUBDIVISION_SOURCE_SUBSET", () => {
-    sthm(@planar_graph.graph_edge_subdivision_source_subset())
+    sthm(@planar_graph.thm("GRAPH_EDGE_SUBDIVISION_SOURCE_SUBSET"))
   })
   log.attempt("GRAPH_EDGE_SUBDIVISION_NEW_VERTEX_NEIGHBORS", () => {
-    sthm(@planar_graph.graph_edge_subdivision_new_vertex_neighbors())
+    sthm(@planar_graph.thm("GRAPH_EDGE_SUBDIVISION_NEW_VERTEX_NEIGHBORS"))
   })
   log.attempt("GRAPH_EDGE_SUBDIVISION_OLD_VERTEX_NEIGHBORS", () => {
-    sthm(@planar_graph.graph_edge_subdivision_old_vertex_neighbors())
+    sthm(@planar_graph.thm("GRAPH_EDGE_SUBDIVISION_OLD_VERTEX_NEIGHBORS"))
   })
   log.attempt("GRAPH_EDGE_SUBDIVISION_OLD_VERTEX_DEGREE", () => {
-    sthm(@planar_graph.graph_edge_subdivision_old_vertex_degree())
+    sthm(@planar_graph.thm("GRAPH_EDGE_SUBDIVISION_OLD_VERTEX_DEGREE"))
   })
   log.attempt("GRAPH_EDGE_SUBDIVISION_NEW_VERTEX_DEGREE", () => {
-    sthm(@planar_graph.graph_edge_subdivision_new_vertex_degree())
+    sthm(@planar_graph.thm("GRAPH_EDGE_SUBDIVISION_NEW_VERTEX_DEGREE"))
   })
   log.attempt("GRAPH_SUBDIVISION_VERTEX_STRUCTURE", () => {
-    sthm(@planar_graph.graph_subdivision_vertex_structure())
+    sthm(@planar_graph.thm("GRAPH_SUBDIVISION_VERTEX_STRUCTURE"))
   })
   log.attempt("GRAPH_SUBDIVISION_VERTEX_DEGREES", () => {
-    sthm(@planar_graph.graph_subdivision_vertex_degrees())
+    sthm(@planar_graph.thm("GRAPH_SUBDIVISION_VERTEX_DEGREES"))
   })
   log.attempt("GRAPH_SUBDIVISION_SOURCE_SUBSET", () => {
-    sthm(@planar_graph.graph_subdivision_source_subset())
+    sthm(@planar_graph.thm("GRAPH_SUBDIVISION_SOURCE_SUBSET"))
   })
   log.attempt("GRAPH_SUBDIVISION_SOURCE_VERTEX_DEGREE", () => {
-    sthm(@planar_graph.graph_subdivision_source_vertex_degree())
+    sthm(@planar_graph.thm("GRAPH_SUBDIVISION_SOURCE_VERTEX_DEGREE"))
   })
   log.attempt("GRAPH_SUBDIVISION_INTERNAL_VERTEX_DEGREE", () => {
-    sthm(@planar_graph.graph_subdivision_internal_vertex_degree())
+    sthm(@planar_graph.thm("GRAPH_SUBDIVISION_INTERNAL_VERTEX_DEGREE"))
   })
   log.attempt("GRAPH_SUBDIVISION_NONSOURCE_VERTEX_DEGREE_LE_2", () => {
-    sthm(@planar_graph.graph_subdivision_nonsource_vertex_degree_le_2())
+    sthm(@planar_graph.thm("GRAPH_SUBDIVISION_NONSOURCE_VERTEX_DEGREE_LE_2"))
   })
   log.attempt("GRAPH_NEIGHBORS_COMPLETE_GRAPH", () => {
-    sthm(@planar_graph.graph_neighbors_complete_graph())
+    sthm(@planar_graph.thm("GRAPH_NEIGHBORS_COMPLETE_GRAPH"))
   })
   log.attempt("COMPLETE_GRAPH_VERTEX_DEGREE", () => {
-    sthm(@planar_graph.complete_graph_vertex_degree())
+    sthm(@planar_graph.thm("COMPLETE_GRAPH_VERTEX_DEGREE"))
   })
   log.attempt("COMPLETE_GRAPH_5_SUBDIVISION_SOURCE_VERTEX_DEGREE", () => {
-    sthm(@planar_graph.complete_graph_5_subdivision_source_vertex_degree())
+    sthm(@planar_graph.thm("COMPLETE_GRAPH_5_SUBDIVISION_SOURCE_VERTEX_DEGREE"))
   })
   log.attempt("GRAPH_NEIGHBORS_COMPLETE_BIPARTITE", () => {
-    sthm(@planar_graph.graph_neighbors_complete_bipartite())
+    sthm(@planar_graph.thm("GRAPH_NEIGHBORS_COMPLETE_BIPARTITE"))
   })
   log.attempt("COMPLETE_BIPARTITE_3_3_SUBDIVISION_VERTEX_DEGREE_LE_3", () => {
-    sthm(@planar_graph.complete_bipartite_3_3_subdivision_vertex_degree_le_3())
+    sthm(@planar_graph.thm("COMPLETE_BIPARTITE_3_3_SUBDIVISION_VERTEX_DEGREE_LE_3"))
   })
   log.attempt("GRAPH_SUBDIVISION_STEP", () => {
-    sthm(@planar_graph.graph_subdivision_step())
+    sthm(@planar_graph.thm("GRAPH_SUBDIVISION_STEP"))
   })
   log.attempt("GRAPH_SUBDIVISION_SUBGRAPH", () => {
-    sthm(@planar_graph.graph_subdivision_subgraph())
+    sthm(@planar_graph.thm("GRAPH_SUBDIVISION_SUBGRAPH"))
   })
   log.attempt("IMAGE_SET_INJECTIVE", () => {
-    sthm(@planar_graph.image_set_injective())
+    sthm(@planar_graph.thm("IMAGE_SET_INJECTIVE"))
   })
   log.attempt("FINITE_SIMPLE_GRAPH_IMAGE", () => {
-    sthm(@planar_graph.finite_simple_graph_image())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_IMAGE"))
   })
   log.attempt("GRAPH_EDGE_SUBDIVISION_IMAGE", () => {
-    sthm(@planar_graph.graph_edge_subdivision_image())
+    sthm(@planar_graph.thm("GRAPH_EDGE_SUBDIVISION_IMAGE"))
   })
   log.attempt("GRAPH_SUBDIVISION_IMAGE", () => {
-    sthm(@planar_graph.graph_subdivision_image())
+    sthm(@planar_graph.thm("GRAPH_SUBDIVISION_IMAGE"))
   })
-  log.attempt("SWAP_INJECTIVE", () => sthm(@planar_graph.swap_injective()))
+  log.attempt("SWAP_INJECTIVE", () => sthm(@planar_graph.thm("SWAP_INJECTIVE")))
   log.attempt("IMAGE_SWAP_FIX_SET", () => {
-    sthm(@planar_graph.image_swap_fix_set())
+    sthm(@planar_graph.thm("IMAGE_SWAP_FIX_SET"))
   })
   log.attempt("IMAGE_SWAP_REPLACE_FRESH", () => {
-    sthm(@planar_graph.image_swap_replace_fresh())
+    sthm(@planar_graph.thm("IMAGE_SWAP_REPLACE_FRESH"))
   })
   log.attempt("SWAP_INVOLUTION_APPLY", () => {
-    sthm(@planar_graph.swap_involution_apply())
+    sthm(@planar_graph.thm("SWAP_INVOLUTION_APPLY"))
   })
   log.attempt("GRAPH_NEIGHBORS_IMAGE_SWAP", () => {
-    sthm(@planar_graph.graph_neighbors_image_swap())
+    sthm(@planar_graph.thm("GRAPH_NEIGHBORS_IMAGE_SWAP"))
   })
   log.attempt("GRAPH_NEIGHBORS_SWAP_FRESH", () => {
-    sthm(@planar_graph.graph_neighbors_swap_fresh())
+    sthm(@planar_graph.thm("GRAPH_NEIGHBORS_SWAP_FRESH"))
   })
   log.attempt("IMAGE_COMPLETE_GRAPH_EDGES_INJECTIVE", () => {
-    sthm(@planar_graph.image_complete_graph_edges_injective())
+    sthm(@planar_graph.thm("IMAGE_COMPLETE_GRAPH_EDGES_INJECTIVE"))
   })
   log.attempt("IMAGE_COMPLETE_BIPARTITE_EDGES", () => {
-    sthm(@planar_graph.image_complete_bipartite_edges())
+    sthm(@planar_graph.thm("IMAGE_COMPLETE_BIPARTITE_EDGES"))
   })
   log.attempt("GRAPH_SUBDIVISION_SWAP", () => {
-    sthm(@planar_graph.graph_subdivision_swap())
+    sthm(@planar_graph.thm("GRAPH_SUBDIVISION_SWAP"))
   })
   log.attempt("contract_split_side", () => {
-    sthm(@planar_graph.contract_split_side())
+    sthm(@planar_graph.thm("contract_split_side"))
   })
   log.attempt("IN_CONTRACT_SPLIT_SIDE", () => {
-    sthm(@planar_graph.in_contract_split_side())
+    sthm(@planar_graph.thm("IN_CONTRACT_SPLIT_SIDE"))
   })
   log.attempt("GRAPH_CONTRACT_SUBGRAPH_EDGE_AWAY", () => {
-    sthm(@planar_graph.graph_contract_subgraph_edge_away())
+    sthm(@planar_graph.thm("GRAPH_CONTRACT_SUBGRAPH_EDGE_AWAY"))
   })
   log.attempt("GRAPH_CONTRACT_SUBGRAPH_MISSING_EDGE", () => {
-    sthm(@planar_graph.graph_contract_subgraph_missing_edge())
+    sthm(@planar_graph.thm("GRAPH_CONTRACT_SUBGRAPH_MISSING_EDGE"))
   })
   log.attempt("GRAPH_CONTRACT_SUBGRAPH_SPLIT_DATA", () => {
-    sthm(@planar_graph.graph_contract_subgraph_split_data())
+    sthm(@planar_graph.thm("GRAPH_CONTRACT_SUBGRAPH_SPLIT_DATA"))
   })
   log.attempt("CONTRACT_SPLIT_SIDE_SUBSET_NEIGHBORS", () => {
-    sthm(@planar_graph.contract_split_side_subset_neighbors())
+    sthm(@planar_graph.thm("CONTRACT_SPLIT_SIDE_SUBSET_NEIGHBORS"))
   })
   log.attempt("FINITE_CONTRACT_SPLIT_SIDE", () => {
-    sthm(@planar_graph.finite_contract_split_side())
+    sthm(@planar_graph.thm("FINITE_CONTRACT_SPLIT_SIDE"))
   })
   log.attempt("FINITE_SIMPLE_GRAPH_INCIDENT_EDGE", () => {
-    sthm(@planar_graph.finite_simple_graph_incident_edge())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_INCIDENT_EDGE"))
   })
   log.attempt("GRAPH_CONTRACT_SUBGRAPH_LIFT_ONE_EDGES", () => {
-    sthm(@planar_graph.graph_contract_subgraph_lift_one_edges())
+    sthm(@planar_graph.thm("GRAPH_CONTRACT_SUBGRAPH_LIFT_ONE_EDGES"))
   })
   log.attempt("GRAPH_CONTRACT_SUBDIVISION_LIFT_ONE", () => {
-    sthm(@planar_graph.graph_contract_subdivision_lift_one())
+    sthm(@planar_graph.thm("GRAPH_CONTRACT_SUBDIVISION_LIFT_ONE"))
   })
   log.attempt("GRAPH_CONTRACT_SUBGRAPH_LIFT_EMPTY_EDGES", () => {
-    sthm(@planar_graph.graph_contract_subgraph_lift_empty_edges())
+    sthm(@planar_graph.thm("GRAPH_CONTRACT_SUBGRAPH_LIFT_EMPTY_EDGES"))
   })
   log.attempt("GRAPH_CONTRACT_SUBDIVISION_LIFT_EMPTY", () => {
-    sthm(@planar_graph.graph_contract_subdivision_lift_empty())
+    sthm(@planar_graph.thm("GRAPH_CONTRACT_SUBDIVISION_LIFT_EMPTY"))
   })
   log.attempt("GRAPH_CONTRACT_SUBGRAPH_LIFT_FULL_SWAP_EDGES", () => {
-    sthm(@planar_graph.graph_contract_subgraph_lift_full_swap_edges())
+    sthm(@planar_graph.thm("GRAPH_CONTRACT_SUBGRAPH_LIFT_FULL_SWAP_EDGES"))
   })
   log.attempt("GRAPH_CONTRACT_SUBDIVISION_LIFT_FULL_SWAP", () => {
-    sthm(@planar_graph.graph_contract_subdivision_lift_full_swap())
+    sthm(@planar_graph.thm("GRAPH_CONTRACT_SUBDIVISION_LIFT_FULL_SWAP"))
   })
   log.attempt("GRAPH_CONTRACT_SUBGRAPH_SWAP_EDGES", () => {
-    sthm(@planar_graph.graph_contract_subgraph_swap_edges())
+    sthm(@planar_graph.thm("GRAPH_CONTRACT_SUBGRAPH_SWAP_EDGES"))
   })
   log.attempt("CONTRACT_SPLIT_SIDE_SWAP_SUBSET_COMPLEMENT", () => {
-    sthm(@planar_graph.contract_split_side_swap_subset_complement())
+    sthm(@planar_graph.thm("CONTRACT_SPLIT_SIDE_SWAP_SUBSET_COMPLEMENT"))
   })
   log.attempt("GRAPH_CONTRACT_SUBDIVISION_LIFT_COMPLEMENT_ONE_SWAP", () => {
-    sthm(@planar_graph.graph_contract_subdivision_lift_complement_one_swap())
+    sthm(@planar_graph.thm("GRAPH_CONTRACT_SUBDIVISION_LIFT_COMPLEMENT_ONE_SWAP"))
   })
   log.attempt("FINITE_CARD_ONE_SINGLETON", () => {
-    sthm(@planar_graph.finite_card_one_singleton())
+    sthm(@planar_graph.thm("FINITE_CARD_ONE_SINGLETON"))
   })
   log.attempt("FINITE_SMALL_SUBSET_SPLIT", () => {
-    sthm(@planar_graph.finite_small_subset_split())
+    sthm(@planar_graph.thm("FINITE_SMALL_SUBSET_SPLIT"))
   })
   log.attempt("FINITE_CARD_FOUR_SUBSET_SPLIT", () => {
-    sthm(@planar_graph.finite_card_four_subset_split())
+    sthm(@planar_graph.thm("FINITE_CARD_FOUR_SUBSET_SPLIT"))
   })
   log.attempt("GRAPH_CONTRACT_SUBDIVISION_LIFT_SMALL_DEGREE", () => {
-    sthm(@planar_graph.graph_contract_subdivision_lift_small_degree())
+    sthm(@planar_graph.thm("GRAPH_CONTRACT_SUBDIVISION_LIFT_SMALL_DEGREE"))
   })
   log.attempt("graph_branch_split_edges", () => {
-    sthm(@planar_graph.graph_branch_split_edges())
+    sthm(@planar_graph.thm("graph_branch_split_edges"))
   })
   log.attempt("IN_GRAPH_BRANCH_SPLIT_EDGES", () => {
-    sthm(@planar_graph.in_graph_branch_split_edges())
+    sthm(@planar_graph.thm("IN_GRAPH_BRANCH_SPLIT_EDGES"))
   })
   log.attempt("FINITE_SIMPLE_GRAPH_BRANCH_SPLIT", () => {
-    sthm(@planar_graph.finite_simple_graph_branch_split())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_BRANCH_SPLIT"))
   })
   log.attempt("PAIR_NOT_IN_EDGE_STAR_IMAGE", () => {
-    sthm(@planar_graph.pair_not_in_edge_star_image())
+    sthm(@planar_graph.thm("PAIR_NOT_IN_EDGE_STAR_IMAGE"))
   })
   log.attempt("EDGE_STAR_IMAGE_MEM", () => {
-    sthm(@planar_graph.edge_star_image_mem())
+    sthm(@planar_graph.thm("EDGE_STAR_IMAGE_MEM"))
   })
   log.attempt("IMAGE_EDGE_STAR_DELETE", () => {
-    sthm(@planar_graph.image_edge_star_delete())
+    sthm(@planar_graph.thm("IMAGE_EDGE_STAR_DELETE"))
   })
   log.attempt("TWO_ELEMENT_SET_DISJOINT", () => {
-    sthm(@planar_graph.two_element_set_disjoint())
+    sthm(@planar_graph.thm("TWO_ELEMENT_SET_DISJOINT"))
   })
-  log.attempt("PAIR_EDGE_NE", () => sthm(@planar_graph.pair_edge_ne()))
+  log.attempt("PAIR_EDGE_NE", () => sthm(@planar_graph.thm("PAIR_EDGE_NE")))
   log.attempt("TWO_EDGE_PATH_REVERSE", () => {
-    sthm(@planar_graph.two_edge_path_reverse())
+    sthm(@planar_graph.thm("TWO_EDGE_PATH_REVERSE"))
   })
   log.attempt("BRANCH_SPLIT_SUBDIVIDE_SET", () => {
-    sthm(@planar_graph.branch_split_subdivide_set())
+    sthm(@planar_graph.thm("BRANCH_SPLIT_SUBDIVIDE_SET"))
   })
   log.attempt("GRAPH_BRANCH_SPLIT_EDGES_SUBDIVIDE_AWAY", () => {
-    sthm(@planar_graph.graph_branch_split_edges_subdivide_away())
+    sthm(@planar_graph.thm("GRAPH_BRANCH_SPLIT_EDGES_SUBDIVIDE_AWAY"))
   })
   log.attempt("FOUR_VERTEX_SPLIT_EDGES_DISTINCT", () => {
-    sthm(@planar_graph.four_vertex_split_edges_distinct())
+    sthm(@planar_graph.thm("FOUR_VERTEX_SPLIT_EDGES_DISTINCT"))
   })
   log.attempt("BRANCH_SPLIT_SUBDIVIDE_SELECTED_SET", () => {
-    sthm(@planar_graph.branch_split_subdivide_selected_set())
+    sthm(@planar_graph.thm("BRANCH_SPLIT_SUBDIVIDE_SELECTED_SET"))
   })
   log.attempt("GRAPH_BRANCH_SPLIT_EDGES_SUBDIVIDE_INCIDENT_SELECTED", () => {
-    sthm(@planar_graph.graph_branch_split_edges_subdivide_incident_selected())
+    sthm(@planar_graph.thm("GRAPH_BRANCH_SPLIT_EDGES_SUBDIVIDE_INCIDENT_SELECTED"))
   })
   log.attempt("GRAPH_BRANCH_SPLIT_EDGES_SUBDIVIDE_INCIDENT_UNSELECTED", () => {
-    sthm(@planar_graph.graph_branch_split_edges_subdivide_incident_unselected())
+    sthm(@planar_graph.thm("GRAPH_BRANCH_SPLIT_EDGES_SUBDIVIDE_INCIDENT_UNSELECTED"))
   })
-  log.attempt("CARD_REPLACE_ONE", () => sthm(@planar_graph.card_replace_one()))
+  log.attempt("CARD_REPLACE_ONE", () => sthm(@planar_graph.thm("CARD_REPLACE_ONE")))
   log.attempt("FINITE_SIMPLE_GRAPH_FRESH_EDGE", () => {
-    sthm(@planar_graph.finite_simple_graph_fresh_edge())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_FRESH_EDGE"))
   })
   log.attempt("GRAPH_EDGE_SUBDIVISION_BRANCH_SPLIT_INCIDENT", () => {
-    sthm(@planar_graph.graph_edge_subdivision_branch_split_incident())
+    sthm(@planar_graph.thm("GRAPH_EDGE_SUBDIVISION_BRANCH_SPLIT_INCIDENT"))
   })
   log.attempt("GRAPH_EDGE_SUBDIVISION_BRANCH_SPLIT", () => {
-    sthm(@planar_graph.graph_edge_subdivision_branch_split())
+    sthm(@planar_graph.thm("GRAPH_EDGE_SUBDIVISION_BRANCH_SPLIT"))
   })
   log.attempt("GRAPH_SUBDIVISION_BRANCH_SPLIT", () => {
-    sthm(@planar_graph.graph_subdivision_branch_split())
+    sthm(@planar_graph.thm("GRAPH_SUBDIVISION_BRANCH_SPLIT"))
   })
   log.attempt("COMPLETE_GRAPH_BRANCH_SPLIT_BIPARTITE_EDGES", () => {
-    sthm(@planar_graph.complete_graph_branch_split_bipartite_edges())
+    sthm(@planar_graph.thm("COMPLETE_GRAPH_BRANCH_SPLIT_BIPARTITE_EDGES"))
   })
   log.attempt("COMPLETE_GRAPH_5_BRANCH_SPLIT_K33", () => {
-    sthm(@planar_graph.complete_graph_5_branch_split_k33())
+    sthm(@planar_graph.thm("COMPLETE_GRAPH_5_BRANCH_SPLIT_K33"))
   })
   log.attempt("GRAPH_CONTRACT_SUBGRAPH_BRANCH_SPLIT_EDGES", () => {
-    sthm(@planar_graph.graph_contract_subgraph_branch_split_edges())
+    sthm(@planar_graph.thm("GRAPH_CONTRACT_SUBGRAPH_BRANCH_SPLIT_EDGES"))
   })
   log.attempt("GRAPH_CONTRACT_COMPLETE_GRAPH_5_SUBDIVISION_LIFT_K33", () => {
-    sthm(@planar_graph.graph_contract_complete_graph_5_subdivision_lift_k33())
+    sthm(@planar_graph.thm("GRAPH_CONTRACT_COMPLETE_GRAPH_5_SUBDIVISION_LIFT_K33"))
   })
   log.attempt("graph_kuratowski_obstruction", () => {
-    sthm(@planar_graph.graph_kuratowski_obstruction())
+    sthm(@planar_graph.thm("graph_kuratowski_obstruction"))
   })
   log.attempt("GRAPH_KURATOWSKI_OBSTRUCTION_K5", () => {
-    sthm(@planar_graph.graph_kuratowski_obstruction_k5())
+    sthm(@planar_graph.thm("GRAPH_KURATOWSKI_OBSTRUCTION_K5"))
   })
   log.attempt("GRAPH_KURATOWSKI_OBSTRUCTION_K33", () => {
-    sthm(@planar_graph.graph_kuratowski_obstruction_k33())
+    sthm(@planar_graph.thm("GRAPH_KURATOWSKI_OBSTRUCTION_K33"))
   })
   log.attempt("GRAPH_SUBDIVISION_EDGES_SUBSET_INDUCED", () => {
-    sthm(@planar_graph.graph_subdivision_edges_subset_induced())
+    sthm(@planar_graph.thm("GRAPH_SUBDIVISION_EDGES_SUBSET_INDUCED"))
   })
   log.attempt("GRAPH_KURATOWSKI_OBSTRUCTION_K5_SUBGRAPH", () => {
-    sthm(@planar_graph.graph_kuratowski_obstruction_k5_subgraph())
+    sthm(@planar_graph.thm("GRAPH_KURATOWSKI_OBSTRUCTION_K5_SUBGRAPH"))
   })
   log.attempt("GRAPH_KURATOWSKI_OBSTRUCTION_K33_SUBGRAPH", () => {
-    sthm(@planar_graph.graph_kuratowski_obstruction_k33_subgraph())
+    sthm(@planar_graph.thm("GRAPH_KURATOWSKI_OBSTRUCTION_K33_SUBGRAPH"))
   })
   log.attempt("DISJOINT_IMAGE_INJECTIVE", () => {
-    sthm(@planar_graph.disjoint_image_injective())
+    sthm(@planar_graph.thm("DISJOINT_IMAGE_INJECTIVE"))
   })
   log.attempt("GRAPH_KURATOWSKI_OBSTRUCTION_K5_SWAP", () => {
-    sthm(@planar_graph.graph_kuratowski_obstruction_k5_swap())
+    sthm(@planar_graph.thm("GRAPH_KURATOWSKI_OBSTRUCTION_K5_SWAP"))
   })
   log.attempt("GRAPH_KURATOWSKI_OBSTRUCTION_K33_SWAP", () => {
-    sthm(@planar_graph.graph_kuratowski_obstruction_k33_swap())
+    sthm(@planar_graph.thm("GRAPH_KURATOWSKI_OBSTRUCTION_K33_SWAP"))
   })
   log.attempt("GRAPH_KURATOWSKI_OBSTRUCTION_CONTRACT_IMP", () => {
-    sthm(@planar_graph.graph_kuratowski_obstruction_contract_imp())
+    sthm(@planar_graph.thm("GRAPH_KURATOWSKI_OBSTRUCTION_CONTRACT_IMP"))
   })
   log.attempt("four_path_extension_vertices", () => {
-    sthm(@planar_graph.four_path_extension_vertices())
+    sthm(@planar_graph.thm("four_path_extension_vertices"))
   })
   log.attempt("four_path_extension_edges", () => {
-    sthm(@planar_graph.four_path_extension_edges())
+    sthm(@planar_graph.thm("four_path_extension_edges"))
   })
   log.attempt("GRAPH_SUBDIVISION_EXTEND_FOUR_CYCLE_EDGES_BY_PATHS", () => {
-    sthm(@planar_graph.graph_subdivision_extend_four_cycle_edges_by_paths())
+    sthm(@planar_graph.thm("GRAPH_SUBDIVISION_EXTEND_FOUR_CYCLE_EDGES_BY_PATHS"))
   })
   log.attempt("FOUR_PATH_EXTENSION_EDGES_SUBSET", () => {
-    sthm(@planar_graph.four_path_extension_edges_subset())
+    sthm(@planar_graph.thm("FOUR_PATH_EXTENSION_EDGES_SUBSET"))
   })
   log.attempt("three_path_extension_vertices", () => {
-    sthm(@planar_graph.three_path_extension_vertices())
+    sthm(@planar_graph.thm("three_path_extension_vertices"))
   })
   log.attempt("three_path_extension_edges", () => {
-    sthm(@planar_graph.three_path_extension_edges())
+    sthm(@planar_graph.thm("three_path_extension_edges"))
   })
   log.attempt("GRAPH_SUBDIVISION_EXTEND_THREE_CYCLE_EDGES_BY_PATHS", () => {
-    sthm(@planar_graph.graph_subdivision_extend_three_cycle_edges_by_paths())
+    sthm(@planar_graph.thm("GRAPH_SUBDIVISION_EXTEND_THREE_CYCLE_EDGES_BY_PATHS"))
   })
   log.attempt("THREE_PATH_EXTENSION_EDGES_SUBSET", () => {
-    sthm(@planar_graph.three_path_extension_edges_subset())
+    sthm(@planar_graph.thm("THREE_PATH_EXTENSION_EDGES_SUBSET"))
   })
   log.attempt("COMPLETE_BIPARTITE_ALTERNATING_SIX_SUBSET", () => {
-    sthm(@planar_graph.complete_bipartite_alternating_six_subset())
+    sthm(@planar_graph.thm("COMPLETE_BIPARTITE_ALTERNATING_SIX_SUBSET"))
   })
   log.attempt("COMPLETE_BIPARTITE_ALTERNATING_CYCLE_EDGES", () => {
-    sthm(@planar_graph.complete_bipartite_alternating_cycle_edges())
+    sthm(@planar_graph.thm("COMPLETE_BIPARTITE_ALTERNATING_CYCLE_EDGES"))
   })
   log.attempt("COMPLETE_BIPARTITE_ALTERNATING_REMAINDER_SUBSET", () => {
-    sthm(@planar_graph.complete_bipartite_alternating_remainder_subset())
+    sthm(@planar_graph.thm("COMPLETE_BIPARTITE_ALTERNATING_REMAINDER_SUBSET"))
   })
   log.attempt("CYCLIC_FOUR_PATH_FRESH_WITH_TWO_OUTSIDE", () => {
-    sthm(@planar_graph.cyclic_four_path_fresh_with_two_outside())
+    sthm(@planar_graph.thm("CYCLIC_FOUR_PATH_FRESH_WITH_TWO_OUTSIDE"))
   })
   log.attempt("kuratowski_alternating_vertices", () => {
-    sthm(@planar_graph.kuratowski_alternating_vertices())
+    sthm(@planar_graph.thm("kuratowski_alternating_vertices"))
   })
   log.attempt("kuratowski_alternating_edges", () => {
-    sthm(@planar_graph.kuratowski_alternating_edges())
+    sthm(@planar_graph.thm("kuratowski_alternating_edges"))
   })
   log.attempt("GRAPH_KURATOWSKI_OBSTRUCTION_ALTERNATING_SPOKES", () => {
-    sthm(@planar_graph.graph_kuratowski_obstruction_alternating_spokes())
+    sthm(@planar_graph.thm("GRAPH_KURATOWSKI_OBSTRUCTION_ALTERNATING_SPOKES"))
   })
   log.attempt("CYCLIC_VERTEX_NOT_IN_THREE", () => {
-    sthm(@planar_graph.cyclic_vertex_not_in_three())
+    sthm(@planar_graph.thm("CYCLIC_VERTEX_NOT_IN_THREE"))
   })
   log.attempt("CYCLIC_THREE_PATH_DATA", () => {
-    sthm(@planar_graph.cyclic_three_path_data())
+    sthm(@planar_graph.thm("CYCLIC_THREE_PATH_DATA"))
   })
   log.attempt("FIVE_DISTINCT_GRAPH_FACTS", () => {
-    sthm(@planar_graph.five_distinct_graph_facts())
+    sthm(@planar_graph.thm("FIVE_DISTINCT_GRAPH_FACTS"))
   })
   log.attempt("COMPLETE_GRAPH_FIVE_SPOKES_SUBSET", () => {
-    sthm(@planar_graph.complete_graph_five_spokes_subset())
+    sthm(@planar_graph.thm("COMPLETE_GRAPH_FIVE_SPOKES_SUBSET"))
   })
   log.attempt("COMPLETE_GRAPH_FIVE_SPOKES_REMAINDER_SUBSET", () => {
-    sthm(@planar_graph.complete_graph_five_spokes_remainder_subset())
+    sthm(@planar_graph.thm("COMPLETE_GRAPH_FIVE_SPOKES_REMAINDER_SUBSET"))
   })
   log.attempt("CYCLIC_THREE_PATH_FRESH_WITH_TWO_OUTSIDE", () => {
-    sthm(@planar_graph.cyclic_three_path_fresh_with_two_outside())
+    sthm(@planar_graph.thm("CYCLIC_THREE_PATH_FRESH_WITH_TWO_OUTSIDE"))
   })
   log.attempt("kuratowski_common_vertices", () => {
-    sthm(@planar_graph.kuratowski_common_vertices())
+    sthm(@planar_graph.thm("kuratowski_common_vertices"))
   })
   log.attempt("kuratowski_common_edges", () => {
-    sthm(@planar_graph.kuratowski_common_edges())
+    sthm(@planar_graph.thm("kuratowski_common_edges"))
   })
   log.attempt("GRAPH_KURATOWSKI_OBSTRUCTION_COMMON_SPOKES", () => {
-    sthm(@planar_graph.graph_kuratowski_obstruction_common_spokes())
+    sthm(@planar_graph.thm("GRAPH_KURATOWSKI_OBSTRUCTION_COMMON_SPOKES"))
   })
   log.attempt("CYCLIC_OFFSET_ZERO", () => {
-    sthm(@planar_graph.cyclic_offset_zero())
+    sthm(@planar_graph.thm("CYCLIC_OFFSET_ZERO"))
   })
-  log.attempt("CYCLIC_OFFSET_SUB", () => sthm(@planar_graph.cyclic_offset_sub()))
+  log.attempt("CYCLIC_OFFSET_SUB", () => sthm(@planar_graph.thm("CYCLIC_OFFSET_SUB")))
   log.attempt("GRAPH_KURATOWSKI_OBSTRUCTION_THREE_COMMON_SPOKES", () => {
-    sthm(@planar_graph.graph_kuratowski_obstruction_three_common_spokes())
+    sthm(@planar_graph.thm("GRAPH_KURATOWSKI_OBSTRUCTION_THREE_COMMON_SPOKES"))
   })
   log.attempt("GRAPH_KURATOWSKI_OBSTRUCTION_FOUR_ALTERNATING_SPOKES", () => {
-    sthm(@planar_graph.graph_kuratowski_obstruction_four_alternating_spokes())
+    sthm(@planar_graph.thm("GRAPH_KURATOWSKI_OBSTRUCTION_FOUR_ALTERNATING_SPOKES"))
   })
   log.attempt("GRAPH_KURATOWSKI_FREE_SPOKE_PATTERNS", () => {
-    sthm(@planar_graph.graph_kuratowski_free_spoke_patterns())
+    sthm(@planar_graph.thm("GRAPH_KURATOWSKI_FREE_SPOKE_PATTERNS"))
   })
   log.attempt("LINEAR_SPOKE_INTERVAL", () => {
-    sthm(@planar_graph.linear_spoke_interval())
+    sthm(@planar_graph.thm("LINEAR_SPOKE_INTERVAL"))
   })
   log.attempt("CYCLIC_OFFSET_PREDICATE_NONEMPTY", () => {
-    sthm(@planar_graph.cyclic_offset_predicate_nonempty())
+    sthm(@planar_graph.thm("CYCLIC_OFFSET_PREDICATE_NONEMPTY"))
   })
   log.attempt("SPARSE_SPOKE_EXCLUSIVE_POINT", () => {
-    sthm(@planar_graph.sparse_spoke_exclusive_point())
+    sthm(@planar_graph.thm("SPARSE_SPOKE_EXCLUSIVE_POINT"))
   })
   log.attempt("SPOKE_EXCLUSIVE_POINT", () => {
-    sthm(@planar_graph.spoke_exclusive_point())
+    sthm(@planar_graph.thm("SPOKE_EXCLUSIVE_POINT"))
   })
   log.attempt("CYCLIC_SPOKE_INTERVAL", () => {
-    sthm(@planar_graph.cyclic_spoke_interval())
+    sthm(@planar_graph.thm("CYCLIC_SPOKE_INTERVAL"))
   })
   log.attempt("GRAPH_KURATOWSKI_FREE_ROTATED_SPOKE_PATTERNS", () => {
-    sthm(@planar_graph.graph_kuratowski_free_rotated_spoke_patterns())
+    sthm(@planar_graph.thm("GRAPH_KURATOWSKI_FREE_ROTATED_SPOKE_PATTERNS"))
   })
   log.attempt("GRAPH_KURATOWSKI_FREE_SPOKE_INTERVAL", () => {
-    sthm(@planar_graph.graph_kuratowski_free_spoke_interval())
+    sthm(@planar_graph.thm("GRAPH_KURATOWSKI_FREE_SPOKE_INTERVAL"))
   })
   log.attempt("GRAPH_FACE_CYCLIC_WALK", () => {
-    sthm(@planar_graph.graph_face_cyclic_walk())
+    sthm(@planar_graph.thm("GRAPH_FACE_CYCLIC_WALK"))
   })
   log.attempt("CONNECTED_GRAPH_FACE_CYCLIC_WALK", () => {
-    sthm(@planar_graph.connected_graph_face_cyclic_walk())
+    sthm(@planar_graph.thm("CONNECTED_GRAPH_FACE_CYCLIC_WALK"))
   })
   log.attempt("restricted_permutation_transport", () => {
-    sthm(@planar_graph.restricted_permutation_transport())
+    sthm(@planar_graph.thm("restricted_permutation_transport"))
   })
   log.attempt("RESTRICTED_PERMUTATION_TRANSPORT_IMAGE", () => {
-    sthm(@planar_graph.restricted_permutation_transport_image())
+    sthm(@planar_graph.thm("RESTRICTED_PERMUTATION_TRANSPORT_IMAGE"))
   })
   log.attempt("RESTRICTED_PERMUTATION_TRANSPORT_OUTSIDE", () => {
-    sthm(@planar_graph.restricted_permutation_transport_outside())
+    sthm(@planar_graph.thm("RESTRICTED_PERMUTATION_TRANSPORT_OUTSIDE"))
   })
   log.attempt("RESTRICTED_PERMUTATION_TRANSPORT_PERMUTES", () => {
-    sthm(@planar_graph.restricted_permutation_transport_permutes())
+    sthm(@planar_graph.thm("RESTRICTED_PERMUTATION_TRANSPORT_PERMUTES"))
   })
   log.attempt("RESTRICTED_PERMUTATION_TRANSPORT_ITER", () => {
-    sthm(@planar_graph.restricted_permutation_transport_iter())
+    sthm(@planar_graph.thm("RESTRICTED_PERMUTATION_TRANSPORT_ITER"))
   })
   log.attempt("IMAGE_RESTRICTED_INJECTIVE_EQ", () => {
-    sthm(@planar_graph.image_restricted_injective_eq())
+    sthm(@planar_graph.thm("IMAGE_RESTRICTED_INJECTIVE_EQ"))
   })
   log.attempt("RESTRICTED_PERMUTATION_TRANSPORT_ORBIT", () => {
-    sthm(@planar_graph.restricted_permutation_transport_orbit())
+    sthm(@planar_graph.thm("RESTRICTED_PERMUTATION_TRANSPORT_ORBIT"))
   })
   log.attempt("RESTRICTED_PERMUTATION_TRANSPORT_ORBITS", () => {
-    sthm(@planar_graph.restricted_permutation_transport_orbits())
+    sthm(@planar_graph.thm("RESTRICTED_PERMUTATION_TRANSPORT_ORBITS"))
   })
   log.attempt("CARD_RESTRICTED_PERMUTATION_TRANSPORT_ORBITS", () => {
-    sthm(@planar_graph.card_restricted_permutation_transport_orbits())
+    sthm(@planar_graph.thm("CARD_RESTRICTED_PERMUTATION_TRANSPORT_ORBITS"))
   })
   log.attempt("rotation_split_vertex", () => {
-    sthm(@planar_graph.rotation_split_vertex())
+    sthm(@planar_graph.thm("rotation_split_vertex"))
   })
   log.attempt("rotation_split_dart", () => {
-    sthm(@planar_graph.rotation_split_dart())
+    sthm(@planar_graph.thm("rotation_split_dart"))
   })
   log.attempt("rotation_split_vertices", () => {
-    sthm(@planar_graph.rotation_split_vertices())
+    sthm(@planar_graph.thm("rotation_split_vertices"))
   })
   log.attempt("rotation_split_edges", () => {
-    sthm(@planar_graph.rotation_split_edges())
+    sthm(@planar_graph.thm("rotation_split_edges"))
   })
   log.attempt("rotation_split_rotation", () => {
-    sthm(@planar_graph.rotation_split_rotation())
+    sthm(@planar_graph.thm("rotation_split_rotation"))
   })
   log.attempt("FST_ROTATION_SPLIT_VERTEX", () => {
-    sthm(@planar_graph.fst_rotation_split_vertex())
+    sthm(@planar_graph.thm("FST_ROTATION_SPLIT_VERTEX"))
   })
   log.attempt("FST_ROTATION_SPLIT_DART", () => {
-    sthm(@planar_graph.fst_rotation_split_dart())
+    sthm(@planar_graph.thm("FST_ROTATION_SPLIT_DART"))
   })
   log.attempt("SND_ROTATION_SPLIT_DART", () => {
-    sthm(@planar_graph.snd_rotation_split_dart())
+    sthm(@planar_graph.thm("SND_ROTATION_SPLIT_DART"))
   })
   log.attempt("ROTATION_SPLIT_DART_INJECTIVE", () => {
-    sthm(@planar_graph.rotation_split_dart_injective())
+    sthm(@planar_graph.thm("ROTATION_SPLIT_DART_INJECTIVE"))
   })
   log.attempt("ROTATION_SPLIT_DART_REVERSE", () => {
-    sthm(@planar_graph.rotation_split_dart_reverse())
+    sthm(@planar_graph.thm("ROTATION_SPLIT_DART_REVERSE"))
   })
   log.attempt("DART_EDGE_EQ_DISTINCT", () => {
-    sthm(@planar_graph.dart_edge_eq_distinct())
+    sthm(@planar_graph.thm("DART_EDGE_EQ_DISTINCT"))
   })
   log.attempt("ROTATION_SPLIT_DART_ENDPOINTS_DISTINCT", () => {
-    sthm(@planar_graph.rotation_split_dart_endpoints_distinct())
+    sthm(@planar_graph.thm("ROTATION_SPLIT_DART_ENDPOINTS_DISTINCT"))
   })
   log.attempt("FINITE_ROTATION_SPLIT_VERTICES", () => {
-    sthm(@planar_graph.finite_rotation_split_vertices())
+    sthm(@planar_graph.thm("FINITE_ROTATION_SPLIT_VERTICES"))
   })
   log.attempt("FINITE_ROTATION_SPLIT_EDGES", () => {
-    sthm(@planar_graph.finite_rotation_split_edges())
+    sthm(@planar_graph.thm("FINITE_ROTATION_SPLIT_EDGES"))
   })
   log.attempt("FINITE_SIMPLE_GRAPH_ROTATION_SPLIT", () => {
-    sthm(@planar_graph.finite_simple_graph_rotation_split())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_ROTATION_SPLIT"))
   })
   log.attempt("GRAPH_DARTS_ROTATION_SPLIT_EDGES", () => {
-    sthm(@planar_graph.graph_darts_rotation_split_edges())
+    sthm(@planar_graph.thm("GRAPH_DARTS_ROTATION_SPLIT_EDGES"))
   })
   log.attempt("CARD_GRAPH_DARTS_ROTATION_SPLIT", () => {
-    sthm(@planar_graph.card_graph_darts_rotation_split())
+    sthm(@planar_graph.thm("CARD_GRAPH_DARTS_ROTATION_SPLIT"))
   })
   log.attempt("CARD_ROTATION_SPLIT_EDGES", () => {
-    sthm(@planar_graph.card_rotation_split_edges())
+    sthm(@planar_graph.thm("CARD_ROTATION_SPLIT_EDGES"))
   })
   log.attempt("rotation_split_permutation", () => {
-    sthm(@planar_graph.rotation_split_permutation())
+    sthm(@planar_graph.thm("rotation_split_permutation"))
   })
   log.attempt("ROTATION_SPLIT_PERMUTATION_PERMUTES", () => {
-    sthm(@planar_graph.rotation_split_permutation_permutes())
+    sthm(@planar_graph.thm("ROTATION_SPLIT_PERMUTATION_PERMUTES"))
   })
   log.attempt("ROTATION_SPLIT_PERMUTATION_TAIL", () => {
-    sthm(@planar_graph.rotation_split_permutation_tail())
+    sthm(@planar_graph.thm("ROTATION_SPLIT_PERMUTATION_TAIL"))
   })
   log.attempt("GRAPH_ROTATION_SAME_TAIL_ORBIT", () => {
-    sthm(@planar_graph.graph_rotation_same_tail_orbit())
+    sthm(@planar_graph.thm("GRAPH_ROTATION_SAME_TAIL_ORBIT"))
   })
   log.attempt("ROTATION_SPLIT_PERMUTATION_ORBITS_DISTINCT", () => {
-    sthm(@planar_graph.rotation_split_permutation_orbits_distinct())
+    sthm(@planar_graph.thm("ROTATION_SPLIT_PERMUTATION_ORBITS_DISTINCT"))
   })
   log.attempt("ROTATION_SPLIT_PERMUTATION_COVERS_VERTEX", () => {
-    sthm(@planar_graph.rotation_split_permutation_covers_vertex())
+    sthm(@planar_graph.thm("ROTATION_SPLIT_PERMUTATION_COVERS_VERTEX"))
   })
   log.attempt("FINITE_PERMUTATION_ORBIT_SUCCESSOR_EQ", () => {
-    sthm(@planar_graph.finite_permutation_orbit_successor_eq())
+    sthm(@planar_graph.thm("FINITE_PERMUTATION_ORBIT_SUCCESSOR_EQ"))
   })
   log.attempt("ROTATION_SPLIT_VERTEX_INVARIANT", () => {
-    sthm(@planar_graph.rotation_split_vertex_invariant())
+    sthm(@planar_graph.thm("ROTATION_SPLIT_VERTEX_INVARIANT"))
   })
   log.attempt("ROTATION_SPLIT_VERTEX_FIBER_TRANSITIVE", () => {
-    sthm(@planar_graph.rotation_split_vertex_fiber_transitive())
+    sthm(@planar_graph.thm("ROTATION_SPLIT_VERTEX_FIBER_TRANSITIVE"))
   })
   log.attempt("GRAPH_ROTATION_ROTATION_SPLIT", () => {
-    sthm(@planar_graph.graph_rotation_rotation_split())
+    sthm(@planar_graph.thm("GRAPH_ROTATION_ROTATION_SPLIT"))
   })
   log.attempt("GRAPH_FACE_SUCCESSOR_ROTATION_SPLIT", () => {
-    sthm(@planar_graph.graph_face_successor_rotation_split())
+    sthm(@planar_graph.thm("GRAPH_FACE_SUCCESSOR_ROTATION_SPLIT"))
   })
   log.attempt("CARD_GRAPH_FACES_ROTATION_SPLIT", () => {
-    sthm(@planar_graph.card_graph_faces_rotation_split())
+    sthm(@planar_graph.thm("CARD_GRAPH_FACES_ROTATION_SPLIT"))
   })
   log.attempt("CARD_GRAPH_FACES_ROTATION_SPLIT_SAME_FACE", () => {
-    sthm(@planar_graph.card_graph_faces_rotation_split_same_face())
+    sthm(@planar_graph.thm("CARD_GRAPH_FACES_ROTATION_SPLIT_SAME_FACE"))
   })
   log.attempt("CARD_GRAPH_FACES_ROTATION_SPLIT_DISTINCT_FACES", () => {
-    sthm(@planar_graph.card_graph_faces_rotation_split_distinct_faces())
+    sthm(@planar_graph.thm("CARD_GRAPH_FACES_ROTATION_SPLIT_DISTINCT_FACES"))
   })
   log.attempt("ROTATION_SPLIT_VERTICES_EQ", () => {
-    sthm(@planar_graph.rotation_split_vertices_eq())
+    sthm(@planar_graph.thm("ROTATION_SPLIT_VERTICES_EQ"))
   })
   log.attempt("CARD_ROTATION_SPLIT_VERTICES", () => {
-    sthm(@planar_graph.card_rotation_split_vertices())
+    sthm(@planar_graph.thm("CARD_ROTATION_SPLIT_VERTICES"))
   })
   log.attempt("ROTATION_SPLIT_EDGE", () => {
-    sthm(@planar_graph.rotation_split_edge())
+    sthm(@planar_graph.thm("ROTATION_SPLIT_EDGE"))
   })
   log.attempt("ROTATION_SPLIT_VERTEX_REACHES_BASE", () => {
-    sthm(@planar_graph.rotation_split_vertex_reaches_base())
+    sthm(@planar_graph.thm("ROTATION_SPLIT_VERTEX_REACHES_BASE"))
   })
   log.attempt("ROTATION_SPLIT_BASE_REACHABLE", () => {
-    sthm(@planar_graph.rotation_split_base_reachable())
+    sthm(@planar_graph.thm("ROTATION_SPLIT_BASE_REACHABLE"))
   })
   log.attempt("CONNECTED_GRAPH_ROTATION_SPLIT", () => {
-    sthm(@planar_graph.connected_graph_rotation_split())
+    sthm(@planar_graph.thm("CONNECTED_GRAPH_ROTATION_SPLIT"))
   })
   log.attempt("EULER_PLANAR_ROTATION_VERTEX_SPLIT_DISTINCT_FACES", () => {
-    sthm(@planar_graph.euler_planar_rotation_vertex_split_distinct_faces())
+    sthm(@planar_graph.thm("EULER_PLANAR_ROTATION_VERTEX_SPLIT_DISTINCT_FACES"))
   })
   log.attempt("VERTEX_2_CONNECTED_EULER_PLANAR_ROTATION_FACE_TAIL_INJECTIVE", () => {
     sthm(
-      @planar_graph.vertex_2_connected_euler_planar_rotation_face_tail_injective(),
+      @planar_graph.thm("VERTEX_2_CONNECTED_EULER_PLANAR_ROTATION_FACE_TAIL_INJECTIVE"),
     )
   })
   log.attempt("VERTEX_2_CONNECTED_EULER_PLANAR_FACE_CYCLIC_WALK", () => {
-    sthm(@planar_graph.vertex_2_connected_euler_planar_face_cyclic_walk())
+    sthm(@planar_graph.thm("VERTEX_2_CONNECTED_EULER_PLANAR_FACE_CYCLIC_WALK"))
   })
   log.attempt("CONNECTED_GRAPH_FAN_DELETE_PREFIX_OF_DELETE_VERTEX", () => {
-    sthm(@planar_graph.connected_graph_fan_delete_prefix_of_delete_vertex())
+    sthm(@planar_graph.thm("CONNECTED_GRAPH_FAN_DELETE_PREFIX_OF_DELETE_VERTEX"))
   })
   log.attempt("FAN_DELETE_NEXT_EDGE_REMAINS", () => {
-    sthm(@planar_graph.fan_delete_next_edge_remains())
+    sthm(@planar_graph.thm("FAN_DELETE_NEXT_EDGE_REMAINS"))
   })
   log.attempt("CONNECTED_GRAPH_FAN_DELETE_PREFIX_OF_DELETE_VERTEX_DATA", () => {
     sthm(
-      @planar_graph.connected_graph_fan_delete_prefix_of_delete_vertex_data(),
+      @planar_graph.thm("CONNECTED_GRAPH_FAN_DELETE_PREFIX_OF_DELETE_VERTEX_DATA"),
     )
   })
   log.attempt("EULER_PLANAR_ROTATION_FAN_DELETE_PREFIX_OF_DELETE_VERTEX", () => {
     sthm(
-      @planar_graph.euler_planar_rotation_fan_delete_prefix_of_delete_vertex(),
+      @planar_graph.thm("EULER_PLANAR_ROTATION_FAN_DELETE_PREFIX_OF_DELETE_VERTEX"),
     )
   })
   log.attempt(
     "EULER_PLANAR_ROTATION_FAN_DELETE_PREFIX_OF_DELETE_VERTEX_GRAPH_DATA",
     () => {
       sthm(
-        @planar_graph.euler_planar_rotation_fan_delete_prefix_of_delete_vertex_graph_data(),
+        @planar_graph.thm("EULER_PLANAR_ROTATION_FAN_DELETE_PREFIX_OF_DELETE_VERTEX_GRAPH_DATA"),
       )
     },
   )
   log.attempt("FAN_DELETE_REVERSE_SPOKE_SUCCESSOR_OF_DELETE_VERTEX", () => {
-    sthm(@planar_graph.fan_delete_reverse_spoke_successor_of_delete_vertex())
+    sthm(@planar_graph.thm("FAN_DELETE_REVERSE_SPOKE_SUCCESSOR_OF_DELETE_VERTEX"))
   })
   log.attempt("FAN_DELETE_FORWARD_SPOKE_SUCCESSOR_OF_DELETE_VERTEX", () => {
-    sthm(@planar_graph.fan_delete_forward_spoke_successor_of_delete_vertex())
+    sthm(@planar_graph.thm("FAN_DELETE_FORWARD_SPOKE_SUCCESSOR_OF_DELETE_VERTEX"))
   })
   log.attempt("VERTEX_2_CONNECTED_DELETE_ROTATION_EXIT_DART", () => {
-    sthm(@planar_graph.vertex_2_connected_delete_rotation_exit_dart())
+    sthm(@planar_graph.thm("VERTEX_2_CONNECTED_DELETE_ROTATION_EXIT_DART"))
   })
   log.attempt("FAN_DELETE_DELETE_VERTEX_DART_REMAINS", () => {
-    sthm(@planar_graph.fan_delete_delete_vertex_dart_remains())
+    sthm(@planar_graph.thm("FAN_DELETE_DELETE_VERTEX_DART_REMAINS"))
   })
   log.attempt("FAN_DELETE_EARLIER_EXITS_COFACIAL", () => {
-    sthm(@planar_graph.fan_delete_earlier_exits_cofacial())
+    sthm(@planar_graph.thm("FAN_DELETE_EARLIER_EXITS_COFACIAL"))
   })
   log.attempt("VERTEX_2_CONNECTED_GRAPH_EDGES_NONEMPTY", () => {
-    sthm(@planar_graph.vertex_2_connected_graph_edges_nonempty())
+    sthm(@planar_graph.thm("VERTEX_2_CONNECTED_GRAPH_EDGES_NONEMPTY"))
   })
   log.attempt("VERTEX_2_CONNECTED_DELETE_VERTEX_EXITS_COFACIAL", () => {
-    sthm(@planar_graph.vertex_2_connected_delete_vertex_exits_cofacial())
+    sthm(@planar_graph.thm("VERTEX_2_CONNECTED_DELETE_VERTEX_EXITS_COFACIAL"))
   })
   log.attempt("VERTEX_2_CONNECTED_DELETE_VERTEX_NEIGHBORS_ON_FACE_CYCLE", () => {
     sthm(
-      @planar_graph.vertex_2_connected_delete_vertex_neighbors_on_face_cycle(),
+      @planar_graph.thm("VERTEX_2_CONNECTED_DELETE_VERTEX_NEIGHBORS_ON_FACE_CYCLE"),
     )
   })
   log.attempt("VERTEX_3_CONNECTED_GRAPH_DELETE_VERTEX_2_CONNECTED", () => {
-    sthm(@planar_graph.vertex_3_connected_graph_delete_vertex_2_connected())
+    sthm(@planar_graph.thm("VERTEX_3_CONNECTED_GRAPH_DELETE_VERTEX_2_CONNECTED"))
   })
   log.attempt("VERTEX_3_CONNECTED_EULER_PLANAR_DELETE_VERTEX_FACE_CYCLE", () => {
     sthm(
-      @planar_graph.vertex_3_connected_euler_planar_delete_vertex_face_cycle(),
+      @planar_graph.thm("VERTEX_3_CONNECTED_EULER_PLANAR_DELETE_VERTEX_FACE_CYCLE"),
     )
   })
-  log.attempt("CYCLIC_DART_CONG", () => sthm(@planar_graph.cyclic_dart_cong()))
+  log.attempt("CYCLIC_DART_CONG", () => sthm(@planar_graph.thm("CYCLIC_DART_CONG")))
   log.attempt("CYCLIC_FACE_SUCCESSORS_CONG", () => {
-    sthm(@planar_graph.cyclic_face_successors_cong())
+    sthm(@planar_graph.thm("CYCLIC_FACE_SUCCESSORS_CONG"))
   })
   log.attempt("SIMPLE_GRAPH_CYCLE_CONG", () => {
-    sthm(@planar_graph.simple_graph_cycle_cong())
+    sthm(@planar_graph.thm("SIMPLE_GRAPH_CYCLE_CONG"))
   })
   log.attempt("CYCLIC_DART_OFFSET", () => {
-    sthm(@planar_graph.cyclic_dart_offset())
+    sthm(@planar_graph.thm("CYCLIC_DART_OFFSET"))
   })
   log.attempt("CYCLIC_FACE_SUCCESSORS_OFFSET", () => {
-    sthm(@planar_graph.cyclic_face_successors_offset())
+    sthm(@planar_graph.thm("CYCLIC_FACE_SUCCESSORS_OFFSET"))
   })
   log.attempt("CONNECTED_EULER_PLANAR_ROTATION_IMP_EULER_PLANAR_GRAPH", () => {
-    sthm(@planar_graph.connected_euler_planar_rotation_imp_euler_planar_graph())
+    sthm(@planar_graph.thm("CONNECTED_EULER_PLANAR_ROTATION_IMP_EULER_PLANAR_GRAPH"))
   })
   log.attempt("BOUNDARY_EULER_ROTATION_FULL_FAN", () => {
-    sthm(@planar_graph.boundary_euler_rotation_full_fan())
+    sthm(@planar_graph.thm("BOUNDARY_EULER_ROTATION_FULL_FAN"))
   })
   log.attempt("split_fan_boundary", () => {
-    sthm(@planar_graph.split_fan_boundary())
+    sthm(@planar_graph.thm("split_fan_boundary"))
   })
   log.attempt("SPLIT_FAN_BOUNDARY_PREFIX", () => {
-    sthm(@planar_graph.split_fan_boundary_prefix())
+    sthm(@planar_graph.thm("SPLIT_FAN_BOUNDARY_PREFIX"))
   })
   log.attempt("SPLIT_FAN_BOUNDARY_LAST", () => {
-    sthm(@planar_graph.split_fan_boundary_last())
+    sthm(@planar_graph.thm("SPLIT_FAN_BOUNDARY_LAST"))
   })
   log.attempt("SPLIT_FAN_BOUNDARY_INJECTIVE", () => {
-    sthm(@planar_graph.split_fan_boundary_injective())
+    sthm(@planar_graph.thm("SPLIT_FAN_BOUNDARY_INJECTIVE"))
   })
-  log.attempt("MOD_ADD_WRAP_SUB", () => sthm(@planar_graph.mod_add_wrap_sub()))
+  log.attempt("MOD_ADD_WRAP_SUB", () => sthm(@planar_graph.thm("MOD_ADD_WRAP_SUB")))
   log.attempt("SPLIT_FAN_BOUNDARY_DELETE_LAST", () => {
-    sthm(@planar_graph.split_fan_boundary_delete_last())
+    sthm(@planar_graph.thm("SPLIT_FAN_BOUNDARY_DELETE_LAST"))
   })
   log.attempt("BOUNDARY_EULER_ROTATION_CONG", () => {
-    sthm(@planar_graph.boundary_euler_rotation_cong())
+    sthm(@planar_graph.thm("BOUNDARY_EULER_ROTATION_CONG"))
   })
   log.attempt("INJ_CYCLIC_INDICES_MONO", () => {
-    sthm(@planar_graph.inj_cyclic_indices_mono())
+    sthm(@planar_graph.thm("INJ_CYCLIC_INDICES_MONO"))
   })
   log.attempt("CYCLIC_VERTICES_MONO", () => {
-    sthm(@planar_graph.cyclic_vertices_mono())
+    sthm(@planar_graph.thm("CYCLIC_VERTICES_MONO"))
   })
   log.attempt("SPLIT_FAN_BOUNDARY_ZERO", () => {
-    sthm(@planar_graph.split_fan_boundary_zero())
+    sthm(@planar_graph.thm("SPLIT_FAN_BOUNDARY_ZERO"))
   })
   log.attempt("SPLIT_FAN_BOUNDARY_PENULTIMATE", () => {
-    sthm(@planar_graph.split_fan_boundary_penultimate())
+    sthm(@planar_graph.thm("SPLIT_FAN_BOUNDARY_PENULTIMATE"))
   })
   log.attempt("SPLIT_FAN_BOUNDARY_VERTICES_SUBSET", () => {
-    sthm(@planar_graph.split_fan_boundary_vertices_subset())
+    sthm(@planar_graph.thm("SPLIT_FAN_BOUNDARY_VERTICES_SUBSET"))
   })
   log.attempt("BOUNDARY_EULER_ROTATION_TWO_FANS_STRICT", () => {
-    sthm(@planar_graph.boundary_euler_rotation_two_fans_strict())
+    sthm(@planar_graph.thm("BOUNDARY_EULER_ROTATION_TWO_FANS_STRICT"))
   })
   log.attempt("SPLIT_FAN_BOUNDARY_ONE_VERTICES_SUPERSET", () => {
-    sthm(@planar_graph.split_fan_boundary_one_vertices_superset())
+    sthm(@planar_graph.thm("SPLIT_FAN_BOUNDARY_ONE_VERTICES_SUPERSET"))
   })
   log.attempt("BOUNDARY_EULER_ROTATION_TWO_FANS_SINGLETON", () => {
-    sthm(@planar_graph.boundary_euler_rotation_two_fans_singleton())
+    sthm(@planar_graph.thm("BOUNDARY_EULER_ROTATION_TWO_FANS_SINGLETON"))
   })
   log.attempt("SPLIT_FAN_BOUNDARY_ZERO_VERTICES_SUBSET", () => {
-    sthm(@planar_graph.split_fan_boundary_zero_vertices_subset())
+    sthm(@planar_graph.thm("SPLIT_FAN_BOUNDARY_ZERO_VERTICES_SUBSET"))
   })
   log.attempt("BOUNDARY_EULER_ROTATION_TWO_FANS", () => {
-    sthm(@planar_graph.boundary_euler_rotation_two_fans())
+    sthm(@planar_graph.thm("BOUNDARY_EULER_ROTATION_TWO_FANS"))
   })
   log.attempt("SPLIT_FAN_BOUNDARY_APEX", () => {
-    sthm(@planar_graph.split_fan_boundary_apex())
+    sthm(@planar_graph.thm("SPLIT_FAN_BOUNDARY_APEX"))
   })
   log.attempt("SPLIT_FAN_BOUNDARY_OUTSIDE_VERTEX", () => {
-    sthm(@planar_graph.split_fan_boundary_outside_vertex())
+    sthm(@planar_graph.thm("SPLIT_FAN_BOUNDARY_OUTSIDE_VERTEX"))
   })
   log.attempt("BOUNDARY_EULER_ROTATION_SPOKE_INTERVAL", () => {
-    sthm(@planar_graph.boundary_euler_rotation_spoke_interval())
+    sthm(@planar_graph.thm("BOUNDARY_EULER_ROTATION_SPOKE_INTERVAL"))
   })
   log.attempt("LINEAR_SPARSE_SPOKE_INTERVAL", () => {
-    sthm(@planar_graph.linear_sparse_spoke_interval())
+    sthm(@planar_graph.thm("LINEAR_SPARSE_SPOKE_INTERVAL"))
   })
   log.attempt("CYCLIC_SPARSE_SPOKE_INTERVAL", () => {
-    sthm(@planar_graph.cyclic_sparse_spoke_interval())
+    sthm(@planar_graph.thm("CYCLIC_SPARSE_SPOKE_INTERVAL"))
   })
   log.attempt("GRAPH_KURATOWSKI_FREE_SPARSE_SPOKE_INTERVAL", () => {
-    sthm(@planar_graph.graph_kuratowski_free_sparse_spoke_interval())
+    sthm(@planar_graph.thm("GRAPH_KURATOWSKI_FREE_SPARSE_SPOKE_INTERVAL"))
   })
   log.attempt("THREE_ORDERED_INDICES", () => {
-    sthm(@planar_graph.three_ordered_indices())
+    sthm(@planar_graph.thm("THREE_ORDERED_INDICES"))
   })
   log.attempt("CYCLIC_SUBSET_INDEX_CARD", () => {
-    sthm(@planar_graph.cyclic_subset_index_card())
+    sthm(@planar_graph.thm("CYCLIC_SUBSET_INDEX_CARD"))
   })
   log.attempt("GRAPH_CONTRACT_EDGE_INCIDENT_SPOKE", () => {
-    sthm(@planar_graph.graph_contract_edge_incident_spoke())
+    sthm(@planar_graph.thm("GRAPH_CONTRACT_EDGE_INCIDENT_SPOKE"))
   })
   log.attempt("VERTEX_3_CONNECTED_GRAPH_MINIMUM_DEGREE", () => {
-    sthm(@planar_graph.vertex_3_connected_graph_minimum_degree())
+    sthm(@planar_graph.thm("VERTEX_3_CONNECTED_GRAPH_MINIMUM_DEGREE"))
   })
   log.attempt("VERTEX_3_CONNECTED_GRAPH_NEIGHBOR_AWAY", () => {
-    sthm(@planar_graph.vertex_3_connected_graph_neighbor_away())
+    sthm(@planar_graph.thm("VERTEX_3_CONNECTED_GRAPH_NEIGHBOR_AWAY"))
   })
   log.attempt("FINITE_SIMPLE_GRAPH_EDGE_DELETE_PAIR_CASES", () => {
-    sthm(@planar_graph.finite_simple_graph_edge_delete_pair_cases())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_EDGE_DELETE_PAIR_CASES"))
   })
   log.attempt("GRAPH_CONTRACT_EDGE_SPOKE_FORWARD", () => {
-    sthm(@planar_graph.graph_contract_edge_spoke_forward())
+    sthm(@planar_graph.thm("GRAPH_CONTRACT_EDGE_SPOKE_FORWARD"))
   })
   log.attempt("GRAPH_CONTRACT_EDGE_SPOKE_BOUNDARY_INDEX", () => {
-    sthm(@planar_graph.graph_contract_edge_spoke_boundary_index())
+    sthm(@planar_graph.thm("GRAPH_CONTRACT_EDGE_SPOKE_BOUNDARY_INDEX"))
   })
   log.attempt("CYCLIC_INTERVAL_ROTATE_BOUNDARY", () => {
-    sthm(@planar_graph.cyclic_interval_rotate_boundary())
+    sthm(@planar_graph.thm("CYCLIC_INTERVAL_ROTATE_BOUNDARY"))
   })
   log.attempt("FINITE_SIMPLE_GRAPH_CARD_4_EULER_PLANAR", () => {
-    sthm(@planar_graph.finite_simple_graph_card_4_euler_planar())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_CARD_4_EULER_PLANAR"))
   })
   log.attempt("BOUNDARY_EULER_ROTATION_OFFSET_SPOKE_INTERVAL", () => {
-    sthm(@planar_graph.boundary_euler_rotation_offset_spoke_interval())
+    sthm(@planar_graph.thm("BOUNDARY_EULER_ROTATION_OFFSET_SPOKE_INTERVAL"))
   })
   log.attempt("CONNECTED_EULER_PLANAR_GRAPH_ROTATION", () => {
-    sthm(@planar_graph.connected_euler_planar_graph_rotation())
+    sthm(@planar_graph.thm("CONNECTED_EULER_PLANAR_GRAPH_ROTATION"))
   })
   log.attempt("VERTEX_3_CONNECTED_GRAPH_CONTRACT_EULER_PLANAR", () => {
-    sthm(@planar_graph.vertex_3_connected_graph_contract_euler_planar())
+    sthm(@planar_graph.thm("VERTEX_3_CONNECTED_GRAPH_CONTRACT_EULER_PLANAR"))
   })
   log.attempt("VERTEX_3_CONNECTED_KURATOWSKI_FREE_EULER_PLANAR", () => {
-    sthm(@planar_graph.vertex_3_connected_kuratowski_free_euler_planar())
+    sthm(@planar_graph.thm("VERTEX_3_CONNECTED_KURATOWSKI_FREE_EULER_PLANAR"))
   })
   log.attempt("INDUCED_SUBGRAPH_EDGES_MONO", () => {
-    sthm(@planar_graph.induced_subgraph_edges_mono())
+    sthm(@planar_graph.thm("INDUCED_SUBGRAPH_EDGES_MONO"))
   })
   log.attempt("GRAPH_KURATOWSKI_OBSTRUCTION_MONO", () => {
-    sthm(@planar_graph.graph_kuratowski_obstruction_mono())
+    sthm(@planar_graph.thm("GRAPH_KURATOWSKI_OBSTRUCTION_MONO"))
   })
   log.attempt("GRAPH_KURATOWSKI_OBSTRUCTION_CARD_AT_LEAST_5", () => {
-    sthm(@planar_graph.graph_kuratowski_obstruction_card_at_least_5())
+    sthm(@planar_graph.thm("GRAPH_KURATOWSKI_OBSTRUCTION_CARD_AT_LEAST_5"))
   })
   log.attempt("MAXIMAL_KURATOWSKI_FREE_GRAPH_EXTENSION", () => {
-    sthm(@planar_graph.maximal_kuratowski_free_graph_extension())
+    sthm(@planar_graph.thm("MAXIMAL_KURATOWSKI_FREE_GRAPH_EXTENSION"))
   })
   log.attempt("RELPOW_IMP_SIMPLE_INDEXED_PATH", () => {
-    sthm(@planar_graph.relpow_imp_simple_indexed_path())
+    sthm(@planar_graph.thm("RELPOW_IMP_SIMPLE_INDEXED_PATH"))
   })
   log.attempt("GRAPH_REACHABLE_IMP_SIMPLE_INDEXED_PATH", () => {
-    sthm(@planar_graph.graph_reachable_imp_simple_indexed_path())
+    sthm(@planar_graph.thm("GRAPH_REACHABLE_IMP_SIMPLE_INDEXED_PATH"))
   })
   log.attempt("GRAPH_REACHABLE_IMP_SIMPLE_INDEXED_PATH_IN", () => {
-    sthm(@planar_graph.graph_reachable_imp_simple_indexed_path_in())
+    sthm(@planar_graph.thm("GRAPH_REACHABLE_IMP_SIMPLE_INDEXED_PATH_IN"))
   })
   log.attempt("GRAPH_SUBDIVISION_TRANSFER_ACROSS_INSERTED_EDGE", () => {
-    sthm(@planar_graph.graph_subdivision_transfer_across_inserted_edge())
+    sthm(@planar_graph.thm("GRAPH_SUBDIVISION_TRANSFER_ACROSS_INSERTED_EDGE"))
   })
   log.attempt("GRAPH_KURATOWSKI_OBSTRUCTION_TRANSFER_ACROSS_INSERTED_EDGE", () => {
     sthm(
-      @planar_graph.graph_kuratowski_obstruction_transfer_across_inserted_edge(),
+      @planar_graph.thm("GRAPH_KURATOWSKI_OBSTRUCTION_TRANSFER_ACROSS_INSERTED_EDGE"),
     )
   })
   log.attempt("VERTEX_2_CONNECTED_GRAPH_COMPONENT_NEIGHBOR", () => {
-    sthm(@planar_graph.vertex_2_connected_graph_component_neighbor())
+    sthm(@planar_graph.thm("VERTEX_2_CONNECTED_GRAPH_COMPONENT_NEIGHBOR"))
   })
   log.attempt("VERTEX_2_CONNECTED_GRAPH_COMPONENT_PATH", () => {
-    sthm(@planar_graph.vertex_2_connected_graph_component_path())
+    sthm(@planar_graph.thm("VERTEX_2_CONNECTED_GRAPH_COMPONENT_PATH"))
   })
   log.attempt("CONNECTED_GRAPH_UNION_SHARED_VERTEX", () => {
-    sthm(@planar_graph.connected_graph_union_shared_vertex())
+    sthm(@planar_graph.thm("CONNECTED_GRAPH_UNION_SHARED_VERTEX"))
   })
   log.attempt("CONNECTED_EULER_PLANAR_ROTATION_IMP_GRAPH", () => {
-    sthm(@planar_graph.connected_euler_planar_rotation_imp_graph())
+    sthm(@planar_graph.thm("CONNECTED_EULER_PLANAR_ROTATION_IMP_GRAPH"))
   })
   log.attempt("GRAPH_ROTATION_RESTRICTED_OUTGOING_NONFIXED", () => {
-    sthm(@planar_graph.graph_rotation_restricted_outgoing_nonfixed())
+    sthm(@planar_graph.thm("GRAPH_ROTATION_RESTRICTED_OUTGOING_NONFIXED"))
   })
   log.attempt("EULER_PLANAR_GRAPH_EDGE_AMALGAMATION", () => {
-    sthm(@planar_graph.euler_planar_graph_edge_amalgamation())
+    sthm(@planar_graph.thm("EULER_PLANAR_GRAPH_EDGE_AMALGAMATION"))
   })
   log.attempt("FINITE_SIMPLE_GRAPH_SINGLETON_INTER_DARTS_DISJOINT", () => {
-    sthm(@planar_graph.finite_simple_graph_singleton_inter_darts_disjoint())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_SINGLETON_INTER_DARTS_DISJOINT"))
   })
   log.attempt("FINITE_SIMPLE_GRAPH_SINGLETON_INTER_EDGES_DISJOINT", () => {
-    sthm(@planar_graph.finite_simple_graph_singleton_inter_edges_disjoint())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_SINGLETON_INTER_EDGES_DISJOINT"))
   })
   log.attempt("GRAPH_FACE_SUCCESSOR_DART_DISJOINT_UNION", () => {
-    sthm(@planar_graph.graph_face_successor_dart_disjoint_union())
+    sthm(@planar_graph.thm("GRAPH_FACE_SUCCESSOR_DART_DISJOINT_UNION"))
   })
   log.attempt("CARD_GRAPH_FACES_DART_DISJOINT_UNION", () => {
-    sthm(@planar_graph.card_graph_faces_dart_disjoint_union())
+    sthm(@planar_graph.thm("CARD_GRAPH_FACES_DART_DISJOINT_UNION"))
   })
   log.attempt("PERMUTATION_SWAP_MERGED_AFFECTED_ORBIT", () => {
-    sthm(@planar_graph.permutation_swap_merged_affected_orbit())
+    sthm(@planar_graph.thm("PERMUTATION_SWAP_MERGED_AFFECTED_ORBIT"))
   })
   log.attempt("PERMUTATION_SWAP_PRESERVES_OR_MERGES_ORBIT", () => {
-    sthm(@planar_graph.permutation_swap_preserves_or_merges_orbit())
+    sthm(@planar_graph.thm("PERMUTATION_SWAP_PRESERVES_OR_MERGES_ORBIT"))
   })
   log.attempt("GRAPH_ROTATION_TAIL_ALL", () => {
-    sthm(@planar_graph.graph_rotation_tail_all())
+    sthm(@planar_graph.thm("GRAPH_ROTATION_TAIL_ALL"))
   })
   log.attempt("DISJOINT_GRAPH_ROTATION_TAIL", () => {
-    sthm(@planar_graph.disjoint_graph_rotation_tail())
+    sthm(@planar_graph.thm("DISJOINT_GRAPH_ROTATION_TAIL"))
   })
   log.attempt("DISJOINT_UNION_GRAPH_ROTATION_ORBIT_LEFT", () => {
-    sthm(@planar_graph.disjoint_union_graph_rotation_orbit_left())
+    sthm(@planar_graph.thm("DISJOINT_UNION_GRAPH_ROTATION_ORBIT_LEFT"))
   })
   log.attempt("DISJOINT_UNION_GRAPH_ROTATION_ORBIT_RIGHT", () => {
-    sthm(@planar_graph.disjoint_union_graph_rotation_orbit_right())
+    sthm(@planar_graph.thm("DISJOINT_UNION_GRAPH_ROTATION_ORBIT_RIGHT"))
   })
   log.attempt("FINITE_SIMPLE_GRAPH_SINGLETON_INTER_DARTS_SHARED_TAIL", () => {
-    sthm(@planar_graph.finite_simple_graph_singleton_inter_darts_shared_tail())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_SINGLETON_INTER_DARTS_SHARED_TAIL"))
   })
   log.attempt("PERMUTATION_ORBIT_EQ_ON_PERMUTED_SET", () => {
-    sthm(@planar_graph.permutation_orbit_eq_on_permuted_set())
+    sthm(@planar_graph.thm("PERMUTATION_ORBIT_EQ_ON_PERMUTED_SET"))
   })
   log.attempt("GRAPH_ROTATION_SINGLETON_AMALGAMATION", () => {
-    sthm(@planar_graph.graph_rotation_singleton_amalgamation())
+    sthm(@planar_graph.thm("GRAPH_ROTATION_SINGLETON_AMALGAMATION"))
   })
   log.attempt("CARD_GRAPH_FACES_SINGLETON_AMALGAMATION", () => {
-    sthm(@planar_graph.card_graph_faces_singleton_amalgamation())
+    sthm(@planar_graph.thm("CARD_GRAPH_FACES_SINGLETON_AMALGAMATION"))
   })
   log.attempt("EULER_PLANAR_ROTATION_SINGLETON_AMALGAMATION", () => {
-    sthm(@planar_graph.euler_planar_rotation_singleton_amalgamation())
+    sthm(@planar_graph.thm("EULER_PLANAR_ROTATION_SINGLETON_AMALGAMATION"))
   })
   log.attempt("CONNECTED_GRAPH_NONEMPTY_EDGE_OUTGOING_DART", () => {
-    sthm(@planar_graph.connected_graph_nonempty_edge_outgoing_dart())
+    sthm(@planar_graph.thm("CONNECTED_GRAPH_NONEMPTY_EDGE_OUTGOING_DART"))
   })
   log.attempt("EULER_PLANAR_GRAPH_SINGLETON_AMALGAMATION", () => {
-    sthm(@planar_graph.euler_planar_graph_singleton_amalgamation())
+    sthm(@planar_graph.thm("EULER_PLANAR_GRAPH_SINGLETON_AMALGAMATION"))
   })
   log.attempt("FINITE_SIMPLE_GRAPH_CARD_LE_3_EULER_PLANAR", () => {
-    sthm(@planar_graph.finite_simple_graph_card_le_3_euler_planar())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_CARD_LE_3_EULER_PLANAR"))
   })
   log.attempt("GRAPH_EDGE_CONNECTED_PAIR", () => {
-    sthm(@planar_graph.graph_edge_connected_pair())
+    sthm(@planar_graph.thm("GRAPH_EDGE_CONNECTED_PAIR"))
   })
   log.attempt("GRAPH_SEPARATOR_COMPONENT_EDGE_DECOMPOSITION", () => {
-    sthm(@planar_graph.graph_separator_component_edge_decomposition())
+    sthm(@planar_graph.thm("GRAPH_SEPARATOR_COMPONENT_EDGE_DECOMPOSITION"))
   })
   log.attempt("GRAPH_COMPONENT_ADD_VERTEX_CONNECTED", () => {
-    sthm(@planar_graph.graph_component_add_vertex_connected())
+    sthm(@planar_graph.thm("GRAPH_COMPONENT_ADD_VERTEX_CONNECTED"))
   })
   log.attempt("CONNECTED_GRAPH_DELETE_COMPONENT_NEIGHBOR", () => {
-    sthm(@planar_graph.connected_graph_delete_component_neighbor())
+    sthm(@planar_graph.thm("CONNECTED_GRAPH_DELETE_COMPONENT_NEIGHBOR"))
   })
   log.attempt("CONNECTED_GRAPH_CUT_COMPONENT_SIDE", () => {
-    sthm(@planar_graph.connected_graph_cut_component_side())
+    sthm(@planar_graph.thm("CONNECTED_GRAPH_CUT_COMPONENT_SIDE"))
   })
   log.attempt("INDUCED_SUBGRAPH_EDGES_MONO_VERTICES", () => {
-    sthm(@planar_graph.induced_subgraph_edges_mono_vertices())
+    sthm(@planar_graph.thm("INDUCED_SUBGRAPH_EDGES_MONO_VERTICES"))
   })
   log.attempt("GRAPH_SEPARATOR_COMPONENT_COMPLEMENT_CONNECTED", () => {
-    sthm(@planar_graph.graph_separator_component_complement_connected())
+    sthm(@planar_graph.thm("GRAPH_SEPARATOR_COMPONENT_COMPLEMENT_CONNECTED"))
   })
   log.attempt("CONNECTED_GRAPH_CUT_COMPONENT_COMPLEMENT", () => {
-    sthm(@planar_graph.connected_graph_cut_component_complement())
+    sthm(@planar_graph.thm("CONNECTED_GRAPH_CUT_COMPONENT_COMPLEMENT"))
   })
   log.attempt("INDUCED_SUBGRAPH_EDGES_INSERT_DELETED_PAIR", () => {
-    sthm(@planar_graph.induced_subgraph_edges_insert_deleted_pair())
+    sthm(@planar_graph.thm("INDUCED_SUBGRAPH_EDGES_INSERT_DELETED_PAIR"))
   })
   log.attempt("VERTEX_2_CONNECTED_GRAPH_SEPARATOR_COMPONENT_SIDE", () => {
-    sthm(@planar_graph.vertex_2_connected_graph_separator_component_side())
+    sthm(@planar_graph.thm("VERTEX_2_CONNECTED_GRAPH_SEPARATOR_COMPONENT_SIDE"))
   })
   log.attempt("VERTEX_2_CONNECTED_GRAPH_SEPARATOR_COMPONENT_COMPLEMENT", () => {
     sthm(
-      @planar_graph.vertex_2_connected_graph_separator_component_complement(),
+      @planar_graph.thm("VERTEX_2_CONNECTED_GRAPH_SEPARATOR_COMPONENT_COMPLEMENT"),
     )
   })
   log.attempt("CONNECTED_FINITE_SIMPLE_GRAPH_NOT_2_CONNECTED_CUT_VERTEX", () => {
     sthm(
-      @planar_graph.connected_finite_simple_graph_not_2_connected_cut_vertex(),
+      @planar_graph.thm("CONNECTED_FINITE_SIMPLE_GRAPH_NOT_2_CONNECTED_CUT_VERTEX"),
     )
   })
   log.attempt("VERTEX_2_CONNECTED_GRAPH_NOT_3_CONNECTED_SEPARATOR_PAIR", () => {
     sthm(
-      @planar_graph.vertex_2_connected_graph_not_3_connected_separator_pair(),
+      @planar_graph.thm("VERTEX_2_CONNECTED_GRAPH_NOT_3_CONNECTED_SEPARATOR_PAIR"),
     )
   })
   log.attempt("EULER_PLANAR_GRAPH_COMPONENTWISE", () => {
-    sthm(@planar_graph.euler_planar_graph_componentwise())
+    sthm(@planar_graph.thm("EULER_PLANAR_GRAPH_COMPONENTWISE"))
   })
   log.attempt("INDUCED_SUBGRAPH_EDGES_INSERT_INCLUDED", () => {
-    sthm(@planar_graph.induced_subgraph_edges_insert_included())
+    sthm(@planar_graph.thm("INDUCED_SUBGRAPH_EDGES_INSERT_INCLUDED"))
   })
   log.attempt("VERTEX_2_CONNECTED_GRAPH_COMPONENT_PATH_IN", () => {
-    sthm(@planar_graph.vertex_2_connected_graph_component_path_in())
+    sthm(@planar_graph.thm("VERTEX_2_CONNECTED_GRAPH_COMPONENT_PATH_IN"))
   })
   log.attempt("FINITE_SIMPLE_GRAPH_KURATOWSKI_FREE_EULER_PLANAR", () => {
-    sthm(@planar_graph.finite_simple_graph_kuratowski_free_euler_planar())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_KURATOWSKI_FREE_EULER_PLANAR"))
   })
   log.attempt("EULER_PLANAR_GRAPH_IMP_KURATOWSKI_FREE", () => {
-    sthm(@planar_graph.euler_planar_graph_imp_kuratowski_free())
+    sthm(@planar_graph.thm("EULER_PLANAR_GRAPH_IMP_KURATOWSKI_FREE"))
   })
   log.attempt("VERTEX_3_CONNECTED_EULER_PLANAR_GRAPH_EQ_KURATOWSKI_FREE", () => {
     sthm(
-      @planar_graph.vertex_3_connected_euler_planar_graph_eq_kuratowski_free(),
+      @planar_graph.thm("VERTEX_3_CONNECTED_EULER_PLANAR_GRAPH_EQ_KURATOWSKI_FREE"),
     )
   })
-  log.attempt("KURATOWSKI_EULER", () => sthm(@planar_graph.kuratowski_euler()))
-  log.attempt("KURATOWSKI", () => sthm(@planar_graph.kuratowski()))
+  log.attempt("KURATOWSKI_EULER", () => sthm(@planar_graph.thm("KURATOWSKI_EULER")))
+  log.attempt("KURATOWSKI", () => sthm(@planar_graph.thm("KURATOWSKI")))
   log.attempt("KURATOWSKI_STRAIGHT_LINE", () => {
-    sthm(@planar_graph.kuratowski_straight_line())
+    sthm(@planar_graph.thm("KURATOWSKI_STRAIGHT_LINE"))
   })
-  log.attempt("graph_minor_RULES", () => sthm(@planar_graph.graph_minor_rules()))
+  log.attempt("graph_minor_RULES", () => sthm(@planar_graph.thm("graph_minor_RULES")))
   log.attempt("graph_minor_INDUCT", () => {
-    sthm(@planar_graph.graph_minor_induct())
+    sthm(@planar_graph.thm("graph_minor_INDUCT"))
   })
-  log.attempt("graph_minor_CASES", () => sthm(@planar_graph.graph_minor_cases()))
-  log.attempt("GRAPH_MINOR_REFL", () => sthm(@planar_graph.graph_minor_refl()))
+  log.attempt("graph_minor_CASES", () => sthm(@planar_graph.thm("graph_minor_CASES")))
+  log.attempt("GRAPH_MINOR_REFL", () => sthm(@planar_graph.thm("GRAPH_MINOR_REFL")))
   log.attempt("GRAPH_MINOR_SUBGRAPH", () => {
-    sthm(@planar_graph.graph_minor_subgraph())
+    sthm(@planar_graph.thm("GRAPH_MINOR_SUBGRAPH"))
   })
   log.attempt("GRAPH_MINOR_CONTRACT", () => {
-    sthm(@planar_graph.graph_minor_contract())
+    sthm(@planar_graph.thm("GRAPH_MINOR_CONTRACT"))
   })
-  log.attempt("GRAPH_MINOR_DATA", () => sthm(@planar_graph.graph_minor_data()))
+  log.attempt("GRAPH_MINOR_DATA", () => sthm(@planar_graph.thm("GRAPH_MINOR_DATA")))
   log.attempt("GRAPH_MINOR_FINITE_SIMPLE", () => {
-    sthm(@planar_graph.graph_minor_finite_simple())
+    sthm(@planar_graph.thm("GRAPH_MINOR_FINITE_SIMPLE"))
   })
   log.attempt("GRAPH_MINOR_KURATOWSKI_OBSTRUCTION", () => {
-    sthm(@planar_graph.graph_minor_kuratowski_obstruction())
+    sthm(@planar_graph.thm("GRAPH_MINOR_KURATOWSKI_OBSTRUCTION"))
   })
-  log.attempt("GRAPH_MINOR_TRANS", () => sthm(@planar_graph.graph_minor_trans()))
+  log.attempt("GRAPH_MINOR_TRANS", () => sthm(@planar_graph.thm("GRAPH_MINOR_TRANS")))
   log.attempt("GRAPH_EDGE_SUBDIVISION_CONTRACT", () => {
-    sthm(@planar_graph.graph_edge_subdivision_contract())
+    sthm(@planar_graph.thm("GRAPH_EDGE_SUBDIVISION_CONTRACT"))
   })
   log.attempt("GRAPH_EDGE_SUBDIVISION_IMP_MINOR", () => {
-    sthm(@planar_graph.graph_edge_subdivision_imp_minor())
+    sthm(@planar_graph.thm("GRAPH_EDGE_SUBDIVISION_IMP_MINOR"))
   })
   log.attempt("GRAPH_SUBDIVISION_IMP_MINOR", () => {
-    sthm(@planar_graph.graph_subdivision_imp_minor())
+    sthm(@planar_graph.thm("GRAPH_SUBDIVISION_IMP_MINOR"))
   })
   log.attempt("GRAPH_TOPOLOGICAL_SUBGRAPH_IMP_MINOR", () => {
-    sthm(@planar_graph.graph_topological_subgraph_imp_minor())
+    sthm(@planar_graph.thm("GRAPH_TOPOLOGICAL_SUBGRAPH_IMP_MINOR"))
   })
   log.attempt("graph_wagner_obstruction", () => {
-    sthm(@planar_graph.graph_wagner_obstruction())
+    sthm(@planar_graph.thm("graph_wagner_obstruction"))
   })
   log.attempt("GRAPH_KURATOWSKI_OBSTRUCTION_IMP_WAGNER", () => {
-    sthm(@planar_graph.graph_kuratowski_obstruction_imp_wagner())
+    sthm(@planar_graph.thm("GRAPH_KURATOWSKI_OBSTRUCTION_IMP_WAGNER"))
   })
   log.attempt("COMPLETE_GRAPH_KURATOWSKI_OBSTRUCTION", () => {
-    sthm(@planar_graph.complete_graph_kuratowski_obstruction())
+    sthm(@planar_graph.thm("COMPLETE_GRAPH_KURATOWSKI_OBSTRUCTION"))
   })
   log.attempt("COMPLETE_BIPARTITE_KURATOWSKI_OBSTRUCTION", () => {
-    sthm(@planar_graph.complete_bipartite_kuratowski_obstruction())
+    sthm(@planar_graph.thm("COMPLETE_BIPARTITE_KURATOWSKI_OBSTRUCTION"))
   })
   log.attempt("GRAPH_WAGNER_OBSTRUCTION_IMP_KURATOWSKI", () => {
-    sthm(@planar_graph.graph_wagner_obstruction_imp_kuratowski())
+    sthm(@planar_graph.thm("GRAPH_WAGNER_OBSTRUCTION_IMP_KURATOWSKI"))
   })
   log.attempt("GRAPH_WAGNER_OBSTRUCTION_EQ_KURATOWSKI", () => {
-    sthm(@planar_graph.graph_wagner_obstruction_eq_kuratowski())
+    sthm(@planar_graph.thm("GRAPH_WAGNER_OBSTRUCTION_EQ_KURATOWSKI"))
   })
   log.attempt("PLANAR_GRAPH_MINOR", () => {
-    sthm(@planar_graph.planar_graph_minor())
+    sthm(@planar_graph.thm("PLANAR_GRAPH_MINOR"))
   })
-  log.attempt("WAGNER_EULER", () => sthm(@planar_graph.wagner_euler()))
-  log.attempt("WAGNER", () => sthm(@planar_graph.wagner()))
+  log.attempt("WAGNER_EULER", () => sthm(@planar_graph.thm("WAGNER_EULER")))
+  log.attempt("WAGNER", () => sthm(@planar_graph.thm("WAGNER")))
   log.attempt("WAGNER_STRAIGHT_LINE", () => {
-    sthm(@planar_graph.wagner_straight_line())
+    sthm(@planar_graph.thm("WAGNER_STRAIGHT_LINE"))
   })
   log.attempt("graph_branch_model", () => {
-    sthm(@planar_graph.graph_branch_model())
+    sthm(@planar_graph.thm("graph_branch_model"))
   })
   log.attempt("CONNECTED_GRAPH_SINGLETON", () => {
-    sthm(@planar_graph.connected_graph_singleton())
+    sthm(@planar_graph.thm("CONNECTED_GRAPH_SINGLETON"))
   })
   log.attempt("INDUCED_SUBGRAPH_EDGES_VERTEX_MONO", () => {
-    sthm(@planar_graph.induced_subgraph_edges_vertex_mono())
+    sthm(@planar_graph.thm("INDUCED_SUBGRAPH_EDGES_VERTEX_MONO"))
   })
   log.attempt("CONNECTED_GRAPH_INDUCED_UNION_EDGE", () => {
-    sthm(@planar_graph.connected_graph_induced_union_edge())
+    sthm(@planar_graph.thm("CONNECTED_GRAPH_INDUCED_UNION_EDGE"))
   })
   log.attempt("GRAPH_BRANCH_MODEL_REFL", () => {
-    sthm(@planar_graph.graph_branch_model_refl())
+    sthm(@planar_graph.thm("GRAPH_BRANCH_MODEL_REFL"))
   })
   log.attempt("GRAPH_BRANCH_MODEL_SUBGRAPH", () => {
-    sthm(@planar_graph.graph_branch_model_subgraph())
+    sthm(@planar_graph.thm("GRAPH_BRANCH_MODEL_SUBGRAPH"))
   })
   log.attempt("graph_contract_branch_sets", () => {
-    sthm(@planar_graph.graph_contract_branch_sets())
+    sthm(@planar_graph.thm("graph_contract_branch_sets"))
   })
   log.attempt("GRAPH_BRANCH_MODEL_CONTRACT", () => {
-    sthm(@planar_graph.graph_branch_model_contract())
+    sthm(@planar_graph.thm("GRAPH_BRANCH_MODEL_CONTRACT"))
   })
   log.attempt("GRAPH_MINOR_BRANCH_MODEL_DATA", () => {
-    sthm(@planar_graph.graph_minor_branch_model_data())
+    sthm(@planar_graph.thm("GRAPH_MINOR_BRANCH_MODEL_DATA"))
   })
   log.attempt("GRAPH_MINOR_IMP_BRANCH_MODEL", () => {
-    sthm(@planar_graph.graph_minor_imp_branch_model())
+    sthm(@planar_graph.thm("GRAPH_MINOR_IMP_BRANCH_MODEL"))
   })
   log.attempt("GRAPH_CONTRACT_EDGES_INDUCED_SUBSET", () => {
-    sthm(@planar_graph.graph_contract_edges_induced_subset())
+    sthm(@planar_graph.thm("GRAPH_CONTRACT_EDGES_INDUCED_SUBSET"))
   })
   log.attempt("INDUCED_SUBGRAPH_EDGES_CONTRACT_AWAY_SUBSET", () => {
-    sthm(@planar_graph.induced_subgraph_edges_contract_away_subset())
+    sthm(@planar_graph.thm("INDUCED_SUBGRAPH_EDGES_CONTRACT_AWAY_SUBSET"))
   })
   log.attempt("CONNECTED_GRAPH_INDUCED_CONTRACT", () => {
-    sthm(@planar_graph.connected_graph_induced_contract())
+    sthm(@planar_graph.thm("CONNECTED_GRAPH_INDUCED_CONTRACT"))
   })
   log.attempt("CONNECTED_GRAPH_INDUCED_CONTRACT_AWAY", () => {
-    sthm(@planar_graph.connected_graph_induced_contract_away())
+    sthm(@planar_graph.thm("CONNECTED_GRAPH_INDUCED_CONTRACT_AWAY"))
   })
   log.attempt("GRAPH_CONTRACT_VERTEX_BRANCH_MEMBER", () => {
-    sthm(@planar_graph.graph_contract_vertex_branch_member())
+    sthm(@planar_graph.thm("GRAPH_CONTRACT_VERTEX_BRANCH_MEMBER"))
   })
   log.attempt("GRAPH_BRANCH_MODEL_CONTRACT_SOURCE", () => {
-    sthm(@planar_graph.graph_branch_model_contract_source())
+    sthm(@planar_graph.thm("GRAPH_BRANCH_MODEL_CONTRACT_SOURCE"))
   })
   log.attempt("CONNECTED_GRAPH_INDUCED_VERTEX_EDGE", () => {
-    sthm(@planar_graph.connected_graph_induced_vertex_edge())
+    sthm(@planar_graph.thm("CONNECTED_GRAPH_INDUCED_VERTEX_EDGE"))
   })
   log.attempt("GRAPH_BRANCH_MODEL_IMP_MINOR", () => {
-    sthm(@planar_graph.graph_branch_model_imp_minor())
+    sthm(@planar_graph.thm("GRAPH_BRANCH_MODEL_IMP_MINOR"))
   })
   log.attempt("GRAPH_MINOR_BRANCH_MODEL", () => {
-    sthm(@planar_graph.graph_minor_branch_model())
+    sthm(@planar_graph.thm("GRAPH_MINOR_BRANCH_MODEL"))
   })
   log.attempt("GRAPH_BRANCH_MODEL_CONG", () => {
-    sthm(@planar_graph.graph_branch_model_cong())
+    sthm(@planar_graph.thm("GRAPH_BRANCH_MODEL_CONG"))
   })
   log.attempt("GRAPH_BRANCH_MODEL_RESTRICT", () => {
-    sthm(@planar_graph.graph_branch_model_restrict())
+    sthm(@planar_graph.thm("GRAPH_BRANCH_MODEL_RESTRICT"))
   })
   log.attempt("GRAPH_BRANCH_MODEL_COMPOSE", () => {
-    sthm(@planar_graph.graph_branch_model_compose())
+    sthm(@planar_graph.thm("GRAPH_BRANCH_MODEL_COMPOSE"))
   })
   log.attempt("IMAGE_IMAGE_LEFT_INVERSE", () => {
-    sthm(@planar_graph.image_image_left_inverse())
+    sthm(@planar_graph.thm("IMAGE_IMAGE_LEFT_INVERSE"))
   })
   log.attempt("CONNECTED_GRAPH_INDUCED_IMAGE", () => {
-    sthm(@planar_graph.connected_graph_induced_image())
+    sthm(@planar_graph.thm("CONNECTED_GRAPH_INDUCED_IMAGE"))
   })
   log.attempt("graph_branch_model_image", () => {
-    sthm(@planar_graph.graph_branch_model_image())
+    sthm(@planar_graph.thm("graph_branch_model_image"))
   })
   log.attempt("GRAPH_BRANCH_MODEL_IMAGE", () => {
-    sthm(@planar_graph.graph_branch_model_image_v1())
+    sthm(@planar_graph.thm("GRAPH_BRANCH_MODEL_IMAGE"))
   })
   log.attempt("GRAPH_BRANCH_MODEL_IMAGE_EQ", () => {
-    sthm(@planar_graph.graph_branch_model_image_eq())
+    sthm(@planar_graph.thm("GRAPH_BRANCH_MODEL_IMAGE_EQ"))
   })
-  log.attempt("GRAPH_MINOR_IMAGE", () => sthm(@planar_graph.graph_minor_image()))
+  log.attempt("GRAPH_MINOR_IMAGE", () => sthm(@planar_graph.thm("GRAPH_MINOR_IMAGE")))
   log.attempt("GRAPH_MINOR_IMAGE_EQ", () => {
-    sthm(@planar_graph.graph_minor_image_eq())
+    sthm(@planar_graph.thm("GRAPH_MINOR_IMAGE_EQ"))
   })
   log.attempt("graph_wagner_branch_obstruction", () => {
-    sthm(@planar_graph.graph_wagner_branch_obstruction())
+    sthm(@planar_graph.thm("graph_wagner_branch_obstruction"))
   })
   log.attempt("GRAPH_WAGNER_BRANCH_OBSTRUCTION_IMP_WAGNER", () => {
-    sthm(@planar_graph.graph_wagner_branch_obstruction_imp_wagner())
+    sthm(@planar_graph.thm("GRAPH_WAGNER_BRANCH_OBSTRUCTION_IMP_WAGNER"))
   })
   log.attempt("GRAPH_WAGNER_OBSTRUCTION_IMP_BRANCH_OBSTRUCTION", () => {
-    sthm(@planar_graph.graph_wagner_obstruction_imp_branch_obstruction())
+    sthm(@planar_graph.thm("GRAPH_WAGNER_OBSTRUCTION_IMP_BRANCH_OBSTRUCTION"))
   })
   log.attempt("GRAPH_WAGNER_BRANCH_OBSTRUCTION_EQ", () => {
-    sthm(@planar_graph.graph_wagner_branch_obstruction_eq())
+    sthm(@planar_graph.thm("GRAPH_WAGNER_BRANCH_OBSTRUCTION_EQ"))
   })
-  log.attempt("WAGNER_BRANCH", () => sthm(@planar_graph.wagner_branch()))
+  log.attempt("WAGNER_BRANCH", () => sthm(@planar_graph.thm("WAGNER_BRANCH")))
   log.attempt("WAGNER_BRANCH_EULER", () => {
-    sthm(@planar_graph.wagner_branch_euler())
+    sthm(@planar_graph.thm("WAGNER_BRANCH_EULER"))
   })
   log.attempt("WAGNER_BRANCH_STRAIGHT_LINE", () => {
-    sthm(@planar_graph.wagner_branch_straight_line())
+    sthm(@planar_graph.thm("WAGNER_BRANCH_STRAIGHT_LINE"))
   })
   log.attempt("K5_BRANCH_MODEL_OBSTRUCTS_PLANARITY", () => {
-    sthm(@planar_graph.k5_branch_model_obstructs_planarity())
+    sthm(@planar_graph.thm("K5_BRANCH_MODEL_OBSTRUCTS_PLANARITY"))
   })
   log.attempt("K33_BRANCH_MODEL_OBSTRUCTS_PLANARITY", () => {
-    sthm(@planar_graph.k33_branch_model_obstructs_planarity())
+    sthm(@planar_graph.thm("K33_BRANCH_MODEL_OBSTRUCTS_PLANARITY"))
   })
-  log.attempt("graph_degree", () => sthm(@planar_graph.graph_degree()))
+  log.attempt("graph_degree", () => sthm(@planar_graph.thm("graph_degree")))
   log.attempt("GRAPH_DEGREE_OUTGOING_DARTS", () => {
-    sthm(@planar_graph.graph_degree_outgoing_darts())
+    sthm(@planar_graph.thm("GRAPH_DEGREE_OUTGOING_DARTS"))
   })
   log.attempt("GRAPH_NEIGHBORS_INDUCED_SUBGRAPH", () => {
-    sthm(@planar_graph.graph_neighbors_induced_subgraph())
+    sthm(@planar_graph.thm("GRAPH_NEIGHBORS_INDUCED_SUBGRAPH"))
   })
   log.attempt("GRAPH_DEGREE_INDUCED_SUBGRAPH", () => {
-    sthm(@planar_graph.graph_degree_induced_subgraph())
+    sthm(@planar_graph.thm("GRAPH_DEGREE_INDUCED_SUBGRAPH"))
   })
   log.attempt("GRAPH_DEGREE_OUTSIDE", () => {
-    sthm(@planar_graph.graph_degree_outside())
+    sthm(@planar_graph.thm("GRAPH_DEGREE_OUTSIDE"))
   })
   log.attempt("GRAPH_DEGREE_LE_CARD_DELETE", () => {
-    sthm(@planar_graph.graph_degree_le_card_delete())
+    sthm(@planar_graph.thm("GRAPH_DEGREE_LE_CARD_DELETE"))
   })
   log.attempt("GRAPH_DEGREE_LE_CARD", () => {
-    sthm(@planar_graph.graph_degree_le_card())
+    sthm(@planar_graph.thm("GRAPH_DEGREE_LE_CARD"))
   })
   log.attempt("GRAPH_DARTS_UNIONS_OUTGOING_DARTS", () => {
-    sthm(@planar_graph.graph_darts_unions_outgoing_darts())
+    sthm(@planar_graph.thm("GRAPH_DARTS_UNIONS_OUTGOING_DARTS"))
   })
   log.attempt("CARD_GRAPH_DARTS_AS_DEGREE_SUM", () => {
-    sthm(@planar_graph.card_graph_darts_as_degree_sum())
+    sthm(@planar_graph.thm("CARD_GRAPH_DARTS_AS_DEGREE_SUM"))
   })
   log.attempt("FINITE_SIMPLE_GRAPH_HANDSHAKING", () => {
-    sthm(@planar_graph.finite_simple_graph_handshaking())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_HANDSHAKING"))
   })
   log.attempt("PLANAR_GRAPH_LOW_DEGREE", () => {
-    sthm(@planar_graph.planar_graph_low_degree())
+    sthm(@planar_graph.thm("PLANAR_GRAPH_LOW_DEGREE"))
   })
   log.attempt("EULER_PLANAR_GRAPH_LOW_DEGREE", () => {
-    sthm(@planar_graph.euler_planar_graph_low_degree())
+    sthm(@planar_graph.thm("EULER_PLANAR_GRAPH_LOW_DEGREE"))
   })
   log.attempt("STRAIGHT_LINE_PLANAR_GRAPH_LOW_DEGREE", () => {
-    sthm(@planar_graph.straight_line_planar_graph_low_degree())
+    sthm(@planar_graph.thm("STRAIGHT_LINE_PLANAR_GRAPH_LOW_DEGREE"))
   })
-  log.attempt("graph_degenerate", () => sthm(@planar_graph.graph_degenerate()))
+  log.attempt("graph_degenerate", () => sthm(@planar_graph.thm("graph_degenerate")))
   log.attempt("GRAPH_DEGENERATE_MONO", () => {
-    sthm(@planar_graph.graph_degenerate_mono())
+    sthm(@planar_graph.thm("GRAPH_DEGENERATE_MONO"))
   })
   log.attempt("PLANAR_GRAPH_5_DEGENERATE", () => {
-    sthm(@planar_graph.planar_graph_5_degenerate())
+    sthm(@planar_graph.thm("PLANAR_GRAPH_5_DEGENERATE"))
   })
   log.attempt("EULER_PLANAR_GRAPH_5_DEGENERATE", () => {
-    sthm(@planar_graph.euler_planar_graph_5_degenerate())
+    sthm(@planar_graph.thm("EULER_PLANAR_GRAPH_5_DEGENERATE"))
   })
   log.attempt("STRAIGHT_LINE_PLANAR_GRAPH_5_DEGENERATE", () => {
-    sthm(@planar_graph.straight_line_planar_graph_5_degenerate())
+    sthm(@planar_graph.thm("STRAIGHT_LINE_PLANAR_GRAPH_5_DEGENERATE"))
   })
   log.attempt("FINITE_SIMPLE_GRAPH_IMAGE_INJ", () => {
-    sthm(@planar_graph.finite_simple_graph_image_inj())
+    sthm(@planar_graph.thm("FINITE_SIMPLE_GRAPH_IMAGE_INJ"))
   })
   log.attempt("RECURSIVE_PLANAR_GRAPH_IMAGE", () => {
-    sthm(@planar_graph.recursive_planar_graph_image())
+    sthm(@planar_graph.thm("RECURSIVE_PLANAR_GRAPH_IMAGE"))
   })
   log.attempt("PLANAR_GRAPH_IMAGE", () => {
-    sthm(@planar_graph.planar_graph_image())
+    sthm(@planar_graph.thm("PLANAR_GRAPH_IMAGE"))
   })
   log.attempt("STRAIGHT_LINE_PLANAR_GRAPH_IMAGE", () => {
-    sthm(@planar_graph.straight_line_planar_graph_image())
+    sthm(@planar_graph.thm("STRAIGHT_LINE_PLANAR_GRAPH_IMAGE"))
   })
   log.attempt("EULER_PLANAR_GRAPH_IMAGE", () => {
-    sthm(@planar_graph.euler_planar_graph_image())
+    sthm(@planar_graph.thm("EULER_PLANAR_GRAPH_IMAGE"))
   })
   log.attempt("RECURSIVE_PLANAR_GRAPH_IMAGE_EQ", () => {
-    sthm(@planar_graph.recursive_planar_graph_image_eq())
+    sthm(@planar_graph.thm("RECURSIVE_PLANAR_GRAPH_IMAGE_EQ"))
   })
   log.attempt("PLANAR_GRAPH_IMAGE_EQ", () => {
-    sthm(@planar_graph.planar_graph_image_eq())
+    sthm(@planar_graph.thm("PLANAR_GRAPH_IMAGE_EQ"))
   })
   log.attempt("STRAIGHT_LINE_PLANAR_GRAPH_IMAGE_EQ", () => {
-    sthm(@planar_graph.straight_line_planar_graph_image_eq())
+    sthm(@planar_graph.thm("STRAIGHT_LINE_PLANAR_GRAPH_IMAGE_EQ"))
   })
   log.attempt("EULER_PLANAR_GRAPH_IMAGE_EQ", () => {
-    sthm(@planar_graph.euler_planar_graph_image_eq())
+    sthm(@planar_graph.thm("EULER_PLANAR_GRAPH_IMAGE_EQ"))
   })
   log.attempt("STRAIGHT_LINE_PLANAR_GRAPH_INDUCED_SUBGRAPH", () => {
-    sthm(@planar_graph.straight_line_planar_graph_induced_subgraph())
+    sthm(@planar_graph.thm("STRAIGHT_LINE_PLANAR_GRAPH_INDUCED_SUBGRAPH"))
   })
   log.attempt("STRAIGHT_LINE_PLANAR_GRAPH_SUBGRAPH", () => {
-    sthm(@planar_graph.straight_line_planar_graph_subgraph())
+    sthm(@planar_graph.thm("STRAIGHT_LINE_PLANAR_GRAPH_SUBGRAPH"))
   })
   log.attempt("EULER_PLANAR_GRAPH_MINOR", () => {
-    sthm(@planar_graph.euler_planar_graph_minor())
+    sthm(@planar_graph.thm("EULER_PLANAR_GRAPH_MINOR"))
   })
   log.attempt("STRAIGHT_LINE_PLANAR_GRAPH_MINOR", () => {
-    sthm(@planar_graph.straight_line_planar_graph_minor())
+    sthm(@planar_graph.thm("STRAIGHT_LINE_PLANAR_GRAPH_MINOR"))
   })
   log.attempt("PLANAR_GRAPH_DELETE_EDGE", () => {
-    sthm(@planar_graph.planar_graph_delete_edge())
+    sthm(@planar_graph.thm("PLANAR_GRAPH_DELETE_EDGE"))
   })
   log.attempt("EULER_PLANAR_GRAPH_DELETE_EDGE", () => {
-    sthm(@planar_graph.euler_planar_graph_delete_edge())
+    sthm(@planar_graph.thm("EULER_PLANAR_GRAPH_DELETE_EDGE"))
   })
   log.attempt("STRAIGHT_LINE_PLANAR_GRAPH_DELETE_EDGE", () => {
-    sthm(@planar_graph.straight_line_planar_graph_delete_edge())
+    sthm(@planar_graph.thm("STRAIGHT_LINE_PLANAR_GRAPH_DELETE_EDGE"))
   })
   log.attempt("PLANAR_GRAPH_CONTRACT_EDGE", () => {
-    sthm(@planar_graph.planar_graph_contract_edge())
+    sthm(@planar_graph.thm("PLANAR_GRAPH_CONTRACT_EDGE"))
   })
   log.attempt("EULER_PLANAR_GRAPH_CONTRACT_EDGE", () => {
-    sthm(@planar_graph.euler_planar_graph_contract_edge())
+    sthm(@planar_graph.thm("EULER_PLANAR_GRAPH_CONTRACT_EDGE"))
   })
   log.attempt("STRAIGHT_LINE_PLANAR_GRAPH_CONTRACT_EDGE", () => {
-    sthm(@planar_graph.straight_line_planar_graph_contract_edge())
+    sthm(@planar_graph.thm("STRAIGHT_LINE_PLANAR_GRAPH_CONTRACT_EDGE"))
   })
   log.attempt("EULER_PLANAR_GRAPH_COMPONENTWISE_EQ", () => {
-    sthm(@planar_graph.euler_planar_graph_componentwise_eq())
+    sthm(@planar_graph.thm("EULER_PLANAR_GRAPH_COMPONENTWISE_EQ"))
   })
   log.attempt("PLANAR_GRAPH_COMPONENTWISE_EQ", () => {
-    sthm(@planar_graph.planar_graph_componentwise_eq())
+    sthm(@planar_graph.thm("PLANAR_GRAPH_COMPONENTWISE_EQ"))
   })
   log.attempt("STRAIGHT_LINE_PLANAR_GRAPH_COMPONENTWISE_EQ", () => {
-    sthm(@planar_graph.straight_line_planar_graph_componentwise_eq())
+    sthm(@planar_graph.thm("STRAIGHT_LINE_PLANAR_GRAPH_COMPONENTWISE_EQ"))
   })
   log.attempt("PLANAR_GRAPH_SINGLETON_AMALGAMATION", () => {
-    sthm(@planar_graph.planar_graph_singleton_amalgamation())
+    sthm(@planar_graph.thm("PLANAR_GRAPH_SINGLETON_AMALGAMATION"))
   })
   log.attempt("STRAIGHT_LINE_PLANAR_GRAPH_SINGLETON_AMALGAMATION", () => {
-    sthm(@planar_graph.straight_line_planar_graph_singleton_amalgamation())
+    sthm(@planar_graph.thm("STRAIGHT_LINE_PLANAR_GRAPH_SINGLETON_AMALGAMATION"))
   })
   log.attempt("PLANAR_GRAPH_EDGE_AMALGAMATION", () => {
-    sthm(@planar_graph.planar_graph_edge_amalgamation())
+    sthm(@planar_graph.thm("PLANAR_GRAPH_EDGE_AMALGAMATION"))
   })
   log.attempt("STRAIGHT_LINE_PLANAR_GRAPH_EDGE_AMALGAMATION", () => {
-    sthm(@planar_graph.straight_line_planar_graph_edge_amalgamation())
+    sthm(@planar_graph.thm("STRAIGHT_LINE_PLANAR_GRAPH_EDGE_AMALGAMATION"))
   })
   // END generated theorem list
   let tm = @term_syntax.parse_term

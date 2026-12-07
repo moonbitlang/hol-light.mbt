@@ -544,7 +544,7 @@ pub fn num_odd_hash_conv(x : @kernel.Term) -> @kernel.Thm raise {
 /// NUMERALS_TO_NUM
 fn step_33() -> Unit raise {
   let t5 = @equal.depth_conv(numeral_to_num_conv)
-  let t7 = @simp.pure_rewrite_rule(@list.List([@arith_num.num_thm()]))
+  let t7 = @simp.pure_rewrite_rule(@list.List([@arith_num.thm("NUM_THM")]))
   numerals_to_num_c.set(fn(x8 : @kernel.Thm) -> @kernel.Thm raise {
     t7(((x6 : @kernel.Thm) => @equal.conv_rule(t5, x6))(x8))
   })

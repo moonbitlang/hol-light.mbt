@@ -31,33 +31,33 @@ test "100/isoperimetric matches 100/isoperimetric.ml" {
   log.show_theory_trace("100/isoperimetric")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("lemma1", () => sthm(@isoperimetric.lemma1()))
-  log.attempt("lemma2", () => sthm(@isoperimetric.lemma2()))
-  log.attempt("lemma3", () => sthm(@isoperimetric.lemma3()))
+  log.attempt("lemma1", () => sthm(@isoperimetric.thm("lemma1")))
+  log.attempt("lemma2", () => sthm(@isoperimetric.thm("lemma2")))
+  log.attempt("lemma3", () => sthm(@isoperimetric.thm("lemma3")))
   log.attempt("REAL_HOELDER_BOUND_2", () => {
-    sthm(@isoperimetric.real_hoelder_bound_2())
+    sthm(@isoperimetric.thm("REAL_HOELDER_BOUND_2"))
   })
   log.attempt("WIRTINGER_INEQUALITY", () => {
-    sthm(@isoperimetric.wirtinger_inequality())
+    sthm(@isoperimetric.thm("WIRTINGER_INEQUALITY"))
   })
   log.attempt("SCALED_WIRTINGER_INEQUALITY", () => {
-    sthm(@isoperimetric.scaled_wirtinger_inequality())
+    sthm(@isoperimetric.thm("SCALED_WIRTINGER_INEQUALITY"))
   })
   log.attempt("GREEN_AREA_THEOREM", () => {
-    sthm(@isoperimetric.green_area_theorem())
+    sthm(@isoperimetric.thm("GREEN_AREA_THEOREM"))
   })
   log.attempt("ISOPERIMETRIC_THEOREM_CONVEX", () => {
-    sthm(@isoperimetric.isoperimetric_theorem_convex())
+    sthm(@isoperimetric.thm("ISOPERIMETRIC_THEOREM_CONVEX"))
   })
-  log.attempt("STEP_LEMMA", () => sthm(@isoperimetric.step_lemma()))
+  log.attempt("STEP_LEMMA", () => sthm(@isoperimetric.thm("STEP_LEMMA")))
   log.attempt("ISOPERIMETRIC_CONVEXIFICATION", () => {
-    sthm(@isoperimetric.isoperimetric_convexification())
+    sthm(@isoperimetric.thm("ISOPERIMETRIC_CONVEXIFICATION"))
   })
   log.attempt("ISOPERIMETRIC_CONVEXIFICATION_1", () => {
-    sthm(@isoperimetric.isoperimetric_convexification_1())
+    sthm(@isoperimetric.thm("ISOPERIMETRIC_CONVEXIFICATION_1"))
   })
   log.attempt("ISOPERIMETRIC_THEOREM", () => {
-    sthm(@isoperimetric.isoperimetric_theorem())
+    sthm(@isoperimetric.thm("ISOPERIMETRIC_THEOREM"))
   })
   // END generated theorem list
   let tm = @term_syntax.parse_term

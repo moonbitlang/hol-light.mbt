@@ -23,66 +23,66 @@ test "Tutorial/Semantics_of_programming_languages_deep matches Tutorial/Semantic
   log.capture_stdout()
   // BEGIN generated theorem list
   log.attempt("string_INDUCT", () => {
-    sthm(@Semantics_of_programming_languages_deep.string_induct())
+    sthm(@Semantics_of_programming_languages_deep.thm("string_INDUCT"))
   })
   log.attempt("string_RECURSION", () => {
-    sthm(@Semantics_of_programming_languages_deep.string_recursion())
+    sthm(@Semantics_of_programming_languages_deep.thm("string_RECURSION"))
   })
   log.attempt("expression_INDUCT", () => {
-    sthm(@Semantics_of_programming_languages_deep.expression_induct())
+    sthm(@Semantics_of_programming_languages_deep.thm("expression_INDUCT"))
   })
   log.attempt("expression_RECURSION", () => {
-    sthm(@Semantics_of_programming_languages_deep.expression_recursion())
+    sthm(@Semantics_of_programming_languages_deep.thm("expression_RECURSION"))
   })
   log.attempt("command_INDUCT", () => {
-    sthm(@Semantics_of_programming_languages_deep.command_induct())
+    sthm(@Semantics_of_programming_languages_deep.thm("command_INDUCT"))
   })
   log.attempt("command_RECURSION", () => {
-    sthm(@Semantics_of_programming_languages_deep.command_recursion())
+    sthm(@Semantics_of_programming_languages_deep.thm("command_RECURSION"))
   })
   log.attempt("value", () => {
-    sthm(@Semantics_of_programming_languages_deep.value())
+    sthm(@Semantics_of_programming_languages_deep.thm("value"))
   })
   log.attempt("sem_RULES", () => {
-    sthm(@Semantics_of_programming_languages_deep.sem_rules())
+    sthm(@Semantics_of_programming_languages_deep.thm("sem_RULES"))
   })
   log.attempt("sem_INDUCT", () => {
-    sthm(@Semantics_of_programming_languages_deep.sem_induct())
+    sthm(@Semantics_of_programming_languages_deep.thm("sem_INDUCT"))
   })
   log.attempt("sem_CASES", () => {
-    sthm(@Semantics_of_programming_languages_deep.sem_cases())
+    sthm(@Semantics_of_programming_languages_deep.thm("sem_CASES"))
   })
   log.attempt("DETERMINISM", () => {
-    sthm(@Semantics_of_programming_languages_deep.determinism())
+    sthm(@Semantics_of_programming_languages_deep.thm("DETERMINISM"))
   })
-  log.attempt("wlp", () => sthm(@Semantics_of_programming_languages_deep.wlp()))
+  log.attempt("wlp", () => sthm(@Semantics_of_programming_languages_deep.thm("wlp")))
   log.attempt("terminates", () => {
-    sthm(@Semantics_of_programming_languages_deep.terminates())
+    sthm(@Semantics_of_programming_languages_deep.thm("terminates"))
   })
-  log.attempt("wp", () => sthm(@Semantics_of_programming_languages_deep.wp()))
+  log.attempt("wp", () => sthm(@Semantics_of_programming_languages_deep.thm("wp")))
   log.attempt("WP_TOTAL", () => {
-    sthm(@Semantics_of_programming_languages_deep.wp_total())
+    sthm(@Semantics_of_programming_languages_deep.thm("WP_TOTAL"))
   })
   log.attempt("WP_MONOTONIC", () => {
-    sthm(@Semantics_of_programming_languages_deep.wp_monotonic())
+    sthm(@Semantics_of_programming_languages_deep.thm("WP_MONOTONIC"))
   })
   log.attempt("WP_DISJUNCTIVE", () => {
-    sthm(@Semantics_of_programming_languages_deep.wp_disjunctive())
+    sthm(@Semantics_of_programming_languages_deep.thm("WP_DISJUNCTIVE"))
   })
   log.attempt("WP_SEQ", () => {
-    sthm(@Semantics_of_programming_languages_deep.wp_seq())
+    sthm(@Semantics_of_programming_languages_deep.thm("WP_SEQ"))
   })
   log.attempt("correct", () => {
-    sthm(@Semantics_of_programming_languages_deep.correct())
+    sthm(@Semantics_of_programming_languages_deep.thm("correct"))
   })
   log.attempt("CORRECT_PRESTRENGTH", () => {
-    sthm(@Semantics_of_programming_languages_deep.correct_prestrength())
+    sthm(@Semantics_of_programming_languages_deep.thm("CORRECT_PRESTRENGTH"))
   })
   log.attempt("CORRECT_POSTWEAK", () => {
-    sthm(@Semantics_of_programming_languages_deep.correct_postweak())
+    sthm(@Semantics_of_programming_languages_deep.thm("CORRECT_POSTWEAK"))
   })
   log.attempt("CORRECT_SEQ", () => {
-    sthm(@Semantics_of_programming_languages_deep.correct_seq())
+    sthm(@Semantics_of_programming_languages_deep.thm("CORRECT_SEQ"))
   })
   // END generated theorem list
   let tm = @term_syntax.parse_term

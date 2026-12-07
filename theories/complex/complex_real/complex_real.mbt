@@ -8,7 +8,7 @@ fn step_1() -> Unit raise {
     fn(x3 : @kernel.Term) -> @kernel.Thm raise {
       s2(x3)
     }
-  }, @list.List([@equal.gsym(@complexnumbers.cx_inj()), @complexnumbers.cx_pow(), @complexnumbers.cx_mul(), @complexnumbers.cx_add(), @complexnumbers.cx_neg(), @complexnumbers.cx_sub()]))
+  }, @list.List([@equal.gsym(@complexnumbers.thm("CX_INJ")), @complexnumbers.thm("CX_POW"), @complexnumbers.thm("CX_MUL"), @complexnumbers.thm("CX_ADD"), @complexnumbers.thm("CX_NEG"), @complexnumbers.thm("CX_SUB")]))
   grobner_real_arith_c.set(fn(x4 : @kernel.Term) -> @kernel.Thm raise {
     let tm = x4
     let th = trans_conv(tm)

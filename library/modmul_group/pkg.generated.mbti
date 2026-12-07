@@ -6,35 +6,9 @@ import {
 }
 
 // Values
-pub fn abelian_modmul_group() -> @hol_light_kernel.Thm
-
-pub fn cyclic_modmul_group() -> @hol_light_kernel.Thm
-
-pub fn finite_modmul_group() -> @hol_light_kernel.Thm
-
-pub fn group_element_order_modmul_group() -> @hol_light_kernel.Thm
-
-pub fn group_homomorphism_prod_modmul_group() -> @hol_light_kernel.Thm
-
-pub fn group_isomorphism_prod_modmul_group() -> @hol_light_kernel.Thm
-
-pub fn group_pow_modmul_group() -> @hol_light_kernel.Thm
-
-pub fn has_size_modmul_group() -> @hol_light_kernel.Thm
-
-pub fn isomorphic_group_modmul_group() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
-pub fn modmul_group() -> @hol_light_kernel.Thm
-
-pub fn modmul_group_v1() -> @hol_light_kernel.Thm
-
-pub fn mult_eq_2() -> @hol_light_kernel.Thm
-
-pub fn order_modmul_group() -> @hol_light_kernel.Thm
-
-pub fn trivial_modmul_group() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

@@ -15,8 +15,6 @@ pub fn dest_uneg(@hol_light_kernel.Term) -> @hol_light_kernel.Term raise
 
 pub fn factor_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn fct1_weak() -> @hol_light_kernel.Thm
-
 pub fn hol_of_string(String) -> @hol_light_kernel.Term raise
 
 pub fn integral_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
@@ -51,9 +49,9 @@ pub fn[TA, TB : Compare, TC] parse_ginfix(TB, ((TC) -> TA raise) -> ((TC) -> ((T
 
 pub fn parse_neg(@list.List[String]) -> (@hol_light_kernel.Term, @list.List[String]) raise
 
-pub fn sin_n_clauses() -> @hol_light_kernel.Thm
-
 pub fn string_of_hol(@hol_light_kernel.Term) -> String raise
+
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 pub fn trig_ident_tac(@hol_light_kernel.Term) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
 

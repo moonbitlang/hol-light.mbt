@@ -17,65 +17,9 @@ pub fn real_arith(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
 pub fn real_arith_v1(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn real_entire() -> @hol_light_kernel.Thm
-
-pub fn real_le_add() -> @hol_light_kernel.Thm
-
-pub fn real_le_lt() -> @hol_light_kernel.Thm
-
-pub fn real_le_negtotal() -> @hol_light_kernel.Thm
-
-pub fn real_le_square() -> @hol_light_kernel.Thm
-
-pub fn real_let_add() -> @hol_light_kernel.Thm
-
-pub fn real_let_total() -> @hol_light_kernel.Thm
-
-pub fn real_let_trans() -> @hol_light_kernel.Thm
-
 pub fn real_linear_prover(((@list.List[@hol_light_kernel.Thm], @list.List[@hol_light_kernel.Thm], @list.List[@hol_light_kernel.Thm])) -> ((Positivstellensatz) -> @hol_light_kernel.Thm raise) raise) -> (((@list.List[@hol_light_kernel.Thm], @list.List[@hol_light_kernel.Thm], @list.List[@hol_light_kernel.Thm])) -> @hol_light_kernel.Thm raise) raise
 
-pub fn real_lt_add() -> @hol_light_kernel.Thm
-
-pub fn real_lt_imp_le() -> @hol_light_kernel.Thm
-
-pub fn real_lt_le() -> @hol_light_kernel.Thm
-
-pub fn real_lt_nz() -> @hol_light_kernel.Thm
-
-pub fn real_lt_refl() -> @hol_light_kernel.Thm
-
-pub fn real_lt_trans() -> @hol_light_kernel.Thm
-
-pub fn real_lte_add() -> @hol_light_kernel.Thm
-
-pub fn real_lte_antisym() -> @hol_light_kernel.Thm
-
-pub fn real_lte_total() -> @hol_light_kernel.Thm
-
-pub fn real_lte_trans() -> @hol_light_kernel.Thm
-
-pub fn real_mul_rid() -> @hol_light_kernel.Thm
-
-pub fn real_neg_sub() -> @hol_light_kernel.Thm
-
-pub fn real_not_lt() -> @hol_light_kernel.Thm
-
-pub fn real_poly_clauses() -> @hol_light_kernel.Thm
-
-pub fn real_poly_neg_clauses() -> @hol_light_kernel.Thm
-
-pub fn real_pos() -> @hol_light_kernel.Thm
-
-pub fn real_pos_lt() -> @hol_light_kernel.Thm
-
-pub fn real_pow_2() -> @hol_light_kernel.Thm
-
-pub fn real_sub_0() -> @hol_light_kernel.Thm
-
-pub fn real_sub_le() -> @hol_light_kernel.Thm
-
-pub fn real_sub_lt() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

@@ -6,81 +6,11 @@ import {
 }
 
 // Values
-pub fn canon() -> @hol_light_kernel.Thm
-
-pub fn canon_of_prop() -> @hol_light_kernel.Thm
-
-pub fn canonical() -> @hol_light_kernel.Thm
-
-pub fn canonical_canon_of_prop() -> @hol_light_kernel.Thm
-
-pub fn compact_canon_qfree() -> @hol_light_kernel.Thm
-
-pub fn compact_ls() -> @hol_light_kernel.Thm
-
-pub fn finite_subset_instance() -> @hol_light_kernel.Thm
-
-pub fn finite_subset_skolem() -> @hol_light_kernel.Thm
-
-pub fn fol_valid_imp_prop_valid() -> @hol_light_kernel.Thm
-
-pub fn holds_canon_of_prop() -> @hol_light_kernel.Thm
-
-pub fn holds_canon_of_prop_general() -> @hol_light_kernel.Thm
-
-pub fn holds_itlist_exists() -> @hol_light_kernel.Thm
-
-pub fn interpretation_canon_of_prop() -> @hol_light_kernel.Thm
-
-pub fn interpretation_extendlanguage() -> @hol_light_kernel.Thm
-
-pub fn interpretation_restrictlanguage() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
 pub fn load_alone() -> Unit
 
-pub fn lowmod() -> @hol_light_kernel.Thm
-
-pub fn lowmod_dom_empty() -> @hol_light_kernel.Thm
-
-pub fn lowmod_holds() -> @hol_light_kernel.Thm
-
-pub fn lowmod_interpretation() -> @hol_light_kernel.Thm
-
-pub fn lowmod_termval() -> @hol_light_kernel.Thm
-
-pub fn ls() -> @hol_light_kernel.Thm
-
-pub fn pholds_prop_of_model() -> @hol_light_kernel.Thm
-
-pub fn prop_of_canon_of_prop() -> @hol_light_kernel.Thm
-
-pub fn prop_of_model() -> @hol_light_kernel.Thm
-
-pub fn prop_valid_imp_fol_valid() -> @hol_light_kernel.Thm
-
-pub fn psatisfies_instances() -> @hol_light_kernel.Thm
-
-pub fn satisfies_instances() -> @hol_light_kernel.Thm
-
-pub fn satisfies_psatisfies() -> @hol_light_kernel.Thm
-
-pub fn stupid_canondom_lemma() -> @hol_light_kernel.Thm
-
-pub fn term_of_num() -> @hol_light_kernel.Thm
-
-pub fn term_of_num_v1() -> @hol_light_kernel.Thm
-
-pub fn terms_cases() -> @hol_light_kernel.Thm
-
-pub fn terms_induct() -> @hol_light_kernel.Thm
-
-pub fn terms_rules() -> @hol_light_kernel.Thm
-
-pub fn uniformity() -> @hol_light_kernel.Thm
-
-pub fn valuation_exists() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

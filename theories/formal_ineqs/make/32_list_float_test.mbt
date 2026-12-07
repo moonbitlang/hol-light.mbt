@@ -14,10 +14,10 @@ test "Formal_ineqs/list/list_float matches Formal_ineqs/list/list_float.ml" {
   log.show_theory_trace("Formal_ineqs/list/list_float")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("List_float.list_sum", () => sthm(@list_float.list_sum()))
-  log.attempt("List_float.list_sum2", () => sthm(@list_float.list_sum2()))
-  log.attempt("List_float.error_mul_f2", () => sthm(@list_float.error_mul_f2()))
-  log.attempt("List_float.error_mul_f1", () => sthm(@list_float.error_mul_f1()))
+  log.attempt("List_float.list_sum", () => sthm(@list_float.thm("list_sum")))
+  log.attempt("List_float.list_sum2", () => sthm(@list_float.thm("list_sum2")))
+  log.attempt("List_float.error_mul_f2", () => sthm(@list_float.thm("error_mul_f2")))
+  log.attempt("List_float.error_mul_f1", () => sthm(@list_float.thm("error_mul_f1")))
   // END generated theorem list
   let _ = @term_syntax.parse_term
   log.attempt("types", () => {

@@ -31,1184 +31,1184 @@ test "Probability/characteristic_functions matches Probability/characteristic_fu
   log.show_theory_trace("Probability/characteristic_functions")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("simple_cdf", () => sthm(@characteristic_functions.simple_cdf()))
+  log.attempt("simple_cdf", () => sthm(@characteristic_functions.thm("simple_cdf")))
   log.attempt("simple_char_fn_re", () => {
-    sthm(@characteristic_functions.simple_char_fn_re())
+    sthm(@characteristic_functions.thm("simple_char_fn_re"))
   })
   log.attempt("simple_char_fn_im", () => {
-    sthm(@characteristic_functions.simple_char_fn_im())
+    sthm(@characteristic_functions.thm("simple_char_fn_im"))
   })
   log.attempt("SIMPLE_CHAR_FN_ZERO", () => {
-    sthm(@characteristic_functions.simple_char_fn_zero())
+    sthm(@characteristic_functions.thm("SIMPLE_CHAR_FN_ZERO"))
   })
   log.attempt("SIMPLE_CDF_BOUNDS", () => {
-    sthm(@characteristic_functions.simple_cdf_bounds())
+    sthm(@characteristic_functions.thm("SIMPLE_CDF_BOUNDS"))
   })
   log.attempt("SIMPLE_RV_REAL_COMPOSE", () => {
-    sthm(@characteristic_functions.simple_rv_real_compose())
+    sthm(@characteristic_functions.thm("SIMPLE_RV_REAL_COMPOSE"))
   })
   log.attempt("SIMPLE_EXPECTATION_UPPER_BOUND", () => {
-    sthm(@characteristic_functions.simple_expectation_upper_bound())
+    sthm(@characteristic_functions.thm("SIMPLE_EXPECTATION_UPPER_BOUND"))
   })
   log.attempt("SIMPLE_EXPECTATION_LOWER_BOUND", () => {
-    sthm(@characteristic_functions.simple_expectation_lower_bound())
+    sthm(@characteristic_functions.thm("SIMPLE_EXPECTATION_LOWER_BOUND"))
   })
   log.attempt("SIMPLE_CHAR_FN_RE_BOUND", () => {
-    sthm(@characteristic_functions.simple_char_fn_re_bound())
+    sthm(@characteristic_functions.thm("SIMPLE_CHAR_FN_RE_BOUND"))
   })
   log.attempt("SIMPLE_CHAR_FN_IM_BOUND", () => {
-    sthm(@characteristic_functions.simple_char_fn_im_bound())
+    sthm(@characteristic_functions.thm("SIMPLE_CHAR_FN_IM_BOUND"))
   })
-  log.attempt("SIN_POW2_LE", () => sthm(@characteristic_functions.sin_pow2_le()))
+  log.attempt("SIN_POW2_LE", () => sthm(@characteristic_functions.thm("SIN_POW2_LE")))
   log.attempt("ONE_MINUS_COS_LE", () => {
-    sthm(@characteristic_functions.one_minus_cos_le())
+    sthm(@characteristic_functions.thm("ONE_MINUS_COS_LE"))
   })
   log.attempt("SIMPLE_RV_COMPOSE_SUM_INDICATOR", () => {
-    sthm(@characteristic_functions.simple_rv_compose_sum_indicator())
+    sthm(@characteristic_functions.thm("SIMPLE_RV_COMPOSE_SUM_INDICATOR"))
   })
   log.attempt("SIMPLE_EXPECTATION_COMPOSE_SUM", () => {
-    sthm(@characteristic_functions.simple_expectation_compose_sum())
+    sthm(@characteristic_functions.thm("SIMPLE_EXPECTATION_COMPOSE_SUM"))
   })
   log.attempt("SIMPLE_PROB_SUM_ONE", () => {
-    sthm(@characteristic_functions.simple_prob_sum_one())
+    sthm(@characteristic_functions.thm("SIMPLE_PROB_SUM_ONE"))
   })
   log.attempt("SIMPLE_JENSEN", () => {
-    sthm(@characteristic_functions.simple_jensen())
+    sthm(@characteristic_functions.thm("SIMPLE_JENSEN"))
   })
   log.attempt("SIMPLE_EXPECTATION_PRODUCT_COMPOSE_INDEP", () => {
-    sthm(@characteristic_functions.simple_expectation_product_compose_indep())
+    sthm(@characteristic_functions.thm("SIMPLE_EXPECTATION_PRODUCT_COMPOSE_INDEP"))
   })
   log.attempt("SIMPLE_CHAR_FN_ADD_INDEP_RE", () => {
-    sthm(@characteristic_functions.simple_char_fn_add_indep_re())
+    sthm(@characteristic_functions.thm("SIMPLE_CHAR_FN_ADD_INDEP_RE"))
   })
   log.attempt("SIMPLE_CHAR_FN_ADD_INDEP_IM", () => {
-    sthm(@characteristic_functions.simple_char_fn_add_indep_im())
+    sthm(@characteristic_functions.thm("SIMPLE_CHAR_FN_ADD_INDEP_IM"))
   })
   log.attempt("SIMPLE_EXPECTATION_SQ_LE", () => {
-    sthm(@characteristic_functions.simple_expectation_sq_le())
+    sthm(@characteristic_functions.thm("SIMPLE_EXPECTATION_SQ_LE"))
   })
   log.attempt("SIMPLE_CHAR_FN_MODULUS_LE", () => {
-    sthm(@characteristic_functions.simple_char_fn_modulus_le())
+    sthm(@characteristic_functions.thm("SIMPLE_CHAR_FN_MODULUS_LE"))
   })
   log.attempt("COMPLEX_PRODUCT_MODULUS_SQ", () => {
-    sthm(@characteristic_functions.complex_product_modulus_sq())
+    sthm(@characteristic_functions.thm("COMPLEX_PRODUCT_MODULUS_SQ"))
   })
   log.attempt("SIMPLE_CHAR_FN_SUM_IID_MODULUS", () => {
-    sthm(@characteristic_functions.simple_char_fn_sum_iid_modulus())
+    sthm(@characteristic_functions.thm("SIMPLE_CHAR_FN_SUM_IID_MODULUS"))
   })
   log.attempt("COS_APPROX_BOUND", () => {
-    sthm(@characteristic_functions.cos_approx_bound())
+    sthm(@characteristic_functions.thm("COS_APPROX_BOUND"))
   })
   log.attempt("SIMPLE_CHAR_FN_RE_APPROX", () => {
-    sthm(@characteristic_functions.simple_char_fn_re_approx())
+    sthm(@characteristic_functions.thm("SIMPLE_CHAR_FN_RE_APPROX"))
   })
   log.attempt("LOG_LOWER_BOUND", () => {
-    sthm(@characteristic_functions.log_lower_bound())
+    sthm(@characteristic_functions.thm("LOG_LOWER_BOUND"))
   })
   log.attempt("POW_LE_EXP_NEG", () => {
-    sthm(@characteristic_functions.pow_le_exp_neg())
+    sthm(@characteristic_functions.thm("POW_LE_EXP_NEG"))
   })
   log.attempt("EXP_NEG_LE_POW", () => {
-    sthm(@characteristic_functions.exp_neg_le_pow())
+    sthm(@characteristic_functions.thm("EXP_NEG_LE_POW"))
   })
   log.attempt("ONE_MINUS_EXP_NEG_LE", () => {
-    sthm(@characteristic_functions.one_minus_exp_neg_le())
+    sthm(@characteristic_functions.thm("ONE_MINUS_EXP_NEG_LE"))
   })
-  log.attempt("EXP_DIFF_LE", () => sthm(@characteristic_functions.exp_diff_le()))
+  log.attempt("EXP_DIFF_LE", () => sthm(@characteristic_functions.thm("EXP_DIFF_LE")))
   log.attempt("POW_EXP_NEG_DIFF", () => {
-    sthm(@characteristic_functions.pow_exp_neg_diff())
+    sthm(@characteristic_functions.thm("POW_EXP_NEG_DIFF"))
   })
   log.attempt("REALLIM_POW_EXP_NEG", () => {
-    sthm(@characteristic_functions.reallim_pow_exp_neg())
+    sthm(@characteristic_functions.thm("REALLIM_POW_EXP_NEG"))
   })
   log.attempt("POW_DIFF_BOUND_UNIT", () => {
-    sthm(@characteristic_functions.pow_diff_bound_unit())
+    sthm(@characteristic_functions.thm("POW_DIFF_BOUND_UNIT"))
   })
   log.attempt("REALLIM_POW_EXP_NEG_PERTURB", () => {
-    sthm(@characteristic_functions.reallim_pow_exp_neg_perturb())
+    sthm(@characteristic_functions.thm("REALLIM_POW_EXP_NEG_PERTURB"))
   })
   log.attempt("SIMPLE_CHAR_FN_RE_POW_CONV_EXP", () => {
-    sthm(@characteristic_functions.simple_char_fn_re_pow_conv_exp())
+    sthm(@characteristic_functions.thm("SIMPLE_CHAR_FN_RE_POW_CONV_EXP"))
   })
   log.attempt("REAL_MUL_SUB_REARRANGE", () => {
-    sthm(@characteristic_functions.real_mul_sub_rearrange())
+    sthm(@characteristic_functions.thm("REAL_MUL_SUB_REARRANGE"))
   })
   log.attempt("SIMPLE_CHAR_FN_SUM_IID_TRIANGLE", () => {
-    sthm(@characteristic_functions.simple_char_fn_sum_iid_triangle())
+    sthm(@characteristic_functions.thm("SIMPLE_CHAR_FN_SUM_IID_TRIANGLE"))
   })
   log.attempt("SIMPLE_CHAR_FN_SUM_IID_RE_BOUND", () => {
-    sthm(@characteristic_functions.simple_char_fn_sum_iid_re_bound())
+    sthm(@characteristic_functions.thm("SIMPLE_CHAR_FN_SUM_IID_RE_BOUND"))
   })
   log.attempt("SIN_APPROX_BOUND", () => {
-    sthm(@characteristic_functions.sin_approx_bound())
+    sthm(@characteristic_functions.thm("SIN_APPROX_BOUND"))
   })
   log.attempt("SIMPLE_CHAR_FN_IM_MEAN_ZERO_BOUND", () => {
-    sthm(@characteristic_functions.simple_char_fn_im_mean_zero_bound())
+    sthm(@characteristic_functions.thm("SIMPLE_CHAR_FN_IM_MEAN_ZERO_BOUND"))
   })
   log.attempt("REALLIM_INV_SQRT_SUC", () => {
-    sthm(@characteristic_functions.reallim_inv_sqrt_suc())
+    sthm(@characteristic_functions.thm("REALLIM_INV_SQRT_SUC"))
   })
   log.attempt("SIMPLE_CLT_IM_ERROR_VANISHES", () => {
-    sthm(@characteristic_functions.simple_clt_im_error_vanishes())
+    sthm(@characteristic_functions.thm("SIMPLE_CLT_IM_ERROR_VANISHES"))
   })
   log.attempt("SIMPLE_CLT_CHAR_FN_CONVERGENCE", () => {
-    sthm(@characteristic_functions.simple_clt_char_fn_convergence())
+    sthm(@characteristic_functions.thm("SIMPLE_CLT_CHAR_FN_CONVERGENCE"))
   })
   log.attempt("REAL_MUL_SUB_DECOMP", () => {
-    sthm(@characteristic_functions.real_mul_sub_decomp())
+    sthm(@characteristic_functions.thm("REAL_MUL_SUB_DECOMP"))
   })
   log.attempt("REAL_POW_DIFF_BOUND", () => {
-    sthm(@characteristic_functions.real_pow_diff_bound())
+    sthm(@characteristic_functions.thm("REAL_POW_DIFF_BOUND"))
   })
   log.attempt("REALLIM_NULL_SQABS", () => {
-    sthm(@characteristic_functions.reallim_null_sqabs())
+    sthm(@characteristic_functions.thm("REALLIM_NULL_SQABS"))
   })
   log.attempt("REAL_SQ_DIFF_FACTOR", () => {
-    sthm(@characteristic_functions.real_sq_diff_factor())
+    sthm(@characteristic_functions.thm("REAL_SQ_DIFF_FACTOR"))
   })
   log.attempt("REAL_DIFF_SQ_BOUND", () => {
-    sthm(@characteristic_functions.real_diff_sq_bound())
+    sthm(@characteristic_functions.thm("REAL_DIFF_SQ_BOUND"))
   })
   log.attempt("REAL_SQ_LE_ABS", () => {
-    sthm(@characteristic_functions.real_sq_le_abs())
+    sthm(@characteristic_functions.thm("REAL_SQ_LE_ABS"))
   })
   log.attempt("REAL_POW_POW_SWAP", () => {
-    sthm(@characteristic_functions.real_pow_pow_swap())
+    sthm(@characteristic_functions.thm("REAL_POW_POW_SWAP"))
   })
   log.attempt("S_SQ_DECOMP_BOUND", () => {
-    sthm(@characteristic_functions.s_sq_decomp_bound())
+    sthm(@characteristic_functions.thm("S_SQ_DECOMP_BOUND"))
   })
   log.attempt("SIMPLE_CHAR_FN_SUM_IID_IM_SQ_BOUND", () => {
-    sthm(@characteristic_functions.simple_char_fn_sum_iid_im_sq_bound())
+    sthm(@characteristic_functions.thm("SIMPLE_CHAR_FN_SUM_IID_IM_SQ_BOUND"))
   })
   log.attempt("SIMPLE_CLT_CHAR_FN_IM_CONVERGENCE", () => {
-    sthm(@characteristic_functions.simple_clt_char_fn_im_convergence())
+    sthm(@characteristic_functions.thm("SIMPLE_CLT_CHAR_FN_IM_CONVERGENCE"))
   })
   log.attempt("CLT_CHAR_FN_CONVERGENCE_FULL", () => {
-    sthm(@characteristic_functions.clt_char_fn_convergence_full())
+    sthm(@characteristic_functions.thm("CLT_CHAR_FN_CONVERGENCE_FULL"))
   })
   log.attempt("CLT_STANDARDIZED", () => {
-    sthm(@characteristic_functions.clt_standardized())
+    sthm(@characteristic_functions.thm("CLT_STANDARDIZED"))
   })
   log.attempt("SIMPLE_VARIANCE_MEAN_ZERO", () => {
-    sthm(@characteristic_functions.simple_variance_mean_zero())
+    sthm(@characteristic_functions.thm("SIMPLE_VARIANCE_MEAN_ZERO"))
   })
   log.attempt("CLT_VARIANCE_FORM", () => {
-    sthm(@characteristic_functions.clt_variance_form())
+    sthm(@characteristic_functions.thm("CLT_VARIANCE_FORM"))
   })
-  log.attempt("simple_mgf", () => sthm(@characteristic_functions.simple_mgf()))
+  log.attempt("simple_mgf", () => sthm(@characteristic_functions.thm("simple_mgf")))
   log.attempt("SIMPLE_RV_EXP", () => {
-    sthm(@characteristic_functions.simple_rv_exp())
+    sthm(@characteristic_functions.thm("SIMPLE_RV_EXP"))
   })
   log.attempt("SIMPLE_MGF_NONNEG", () => {
-    sthm(@characteristic_functions.simple_mgf_nonneg())
+    sthm(@characteristic_functions.thm("SIMPLE_MGF_NONNEG"))
   })
   log.attempt("CHERNOFF_BOUND", () => {
-    sthm(@characteristic_functions.chernoff_bound())
+    sthm(@characteristic_functions.thm("CHERNOFF_BOUND"))
   })
   log.attempt("CONVEX_BOUND_EXP", () => {
-    sthm(@characteristic_functions.convex_bound_exp())
+    sthm(@characteristic_functions.thm("CONVEX_BOUND_EXP"))
   })
   log.attempt("FOUR_AB_LE_APB_SQ", () => {
-    sthm(@characteristic_functions.four_ab_le_apb_sq())
+    sthm(@characteristic_functions.thm("FOUR_AB_LE_APB_SQ"))
   })
   log.attempt("AM_GM_FRAC_BOUND", () => {
-    sthm(@characteristic_functions.am_gm_frac_bound())
+    sthm(@characteristic_functions.thm("AM_GM_FRAC_BOUND"))
   })
   log.attempt("HOEFFDING_DENOM_POS", () => {
-    sthm(@characteristic_functions.hoeffding_denom_pos())
+    sthm(@characteristic_functions.thm("HOEFFDING_DENOM_POS"))
   })
   log.attempt("HOEFFDING_SECOND_DERIV_BOUND", () => {
-    sthm(@characteristic_functions.hoeffding_second_deriv_bound())
+    sthm(@characteristic_functions.thm("HOEFFDING_SECOND_DERIV_BOUND"))
   })
   log.attempt("HOEFFDING_L_HAS_DERIV", () => {
-    sthm(@characteristic_functions.hoeffding_l_has_deriv())
+    sthm(@characteristic_functions.thm("HOEFFDING_L_HAS_DERIV"))
   })
   log.attempt("HOEFFDING_LPRIME_HAS_DERIV", () => {
-    sthm(@characteristic_functions.hoeffding_lprime_has_deriv())
+    sthm(@characteristic_functions.thm("HOEFFDING_LPRIME_HAS_DERIV"))
   })
   log.attempt("HOEFFDING_L_AT_ZERO", () => {
-    sthm(@characteristic_functions.hoeffding_l_at_zero())
+    sthm(@characteristic_functions.thm("HOEFFDING_L_AT_ZERO"))
   })
   log.attempt("HOEFFDING_LPRIME_AT_ZERO", () => {
-    sthm(@characteristic_functions.hoeffding_lprime_at_zero())
+    sthm(@characteristic_functions.thm("HOEFFDING_LPRIME_AT_ZERO"))
   })
   log.attempt("HOEFFDING_SECOND_DERIV_ABS_BOUND", () => {
-    sthm(@characteristic_functions.hoeffding_second_deriv_abs_bound())
+    sthm(@characteristic_functions.thm("HOEFFDING_SECOND_DERIV_ABS_BOUND"))
   })
   log.attempt("HOEFFDING_L_TAYLOR_BOUND", () => {
-    sthm(@characteristic_functions.hoeffding_l_taylor_bound())
+    sthm(@characteristic_functions.thm("HOEFFDING_L_TAYLOR_BOUND"))
   })
   log.attempt("HOEFFDING_EXP_L_EQ", () => {
-    sthm(@characteristic_functions.hoeffding_exp_l_eq())
+    sthm(@characteristic_functions.thm("HOEFFDING_EXP_L_EQ"))
   })
   log.attempt("HOEFFDING_ANALYTIC_LEMMA", () => {
-    sthm(@characteristic_functions.hoeffding_analytic_lemma())
+    sthm(@characteristic_functions.thm("HOEFFDING_ANALYTIC_LEMMA"))
   })
   log.attempt("SIMPLE_MGF_CONVEX_BOUND", () => {
-    sthm(@characteristic_functions.simple_mgf_convex_bound())
+    sthm(@characteristic_functions.thm("SIMPLE_MGF_CONVEX_BOUND"))
   })
   log.attempt("HOEFFDING_LEMMA", () => {
-    sthm(@characteristic_functions.hoeffding_lemma())
+    sthm(@characteristic_functions.thm("HOEFFDING_LEMMA"))
   })
   log.attempt("HOEFFDING_SINGLE", () => {
-    sthm(@characteristic_functions.hoeffding_single())
+    sthm(@characteristic_functions.thm("HOEFFDING_SINGLE"))
   })
   log.attempt("SIMPLE_MGF_ADD_INDEP", () => {
-    sthm(@characteristic_functions.simple_mgf_add_indep())
+    sthm(@characteristic_functions.thm("SIMPLE_MGF_ADD_INDEP"))
   })
   log.attempt("HOEFFDING_MGF_SUM_BOUND", () => {
-    sthm(@characteristic_functions.hoeffding_mgf_sum_bound())
+    sthm(@characteristic_functions.thm("HOEFFDING_MGF_SUM_BOUND"))
   })
   log.attempt("HOEFFDING_SUM", () => {
-    sthm(@characteristic_functions.hoeffding_sum())
+    sthm(@characteristic_functions.thm("HOEFFDING_SUM"))
   })
   log.attempt("INDEP_RV_ADD_CONST", () => {
-    sthm(@characteristic_functions.indep_rv_add_const())
+    sthm(@characteristic_functions.thm("INDEP_RV_ADD_CONST"))
   })
   log.attempt("HOEFFDING_SUM_GENERAL", () => {
-    sthm(@characteristic_functions.hoeffding_sum_general())
+    sthm(@characteristic_functions.thm("HOEFFDING_SUM_GENERAL"))
   })
   log.attempt("SIMPLE_MARTINGALE_DIFF_INDICATOR_ZERO", () => {
-    sthm(@characteristic_functions.simple_martingale_diff_indicator_zero())
+    sthm(@characteristic_functions.thm("SIMPLE_MARTINGALE_DIFF_INDICATOR_ZERO"))
   })
   log.attempt("MEASURABLE_WRT_COMPOSE", () => {
-    sthm(@characteristic_functions.measurable_wrt_compose())
+    sthm(@characteristic_functions.thm("MEASURABLE_WRT_COMPOSE"))
   })
   log.attempt("SIMPLE_MARTINGALE_DIFF_CONVEX_INDICATOR", () => {
-    sthm(@characteristic_functions.simple_martingale_diff_convex_indicator())
+    sthm(@characteristic_functions.thm("SIMPLE_MARTINGALE_DIFF_CONVEX_INDICATOR"))
   })
   log.attempt("SIMPLE_MARTINGALE_DIFF_EXP_INDICATOR_BOUND", () => {
-    sthm(@characteristic_functions.simple_martingale_diff_exp_indicator_bound())
+    sthm(@characteristic_functions.thm("SIMPLE_MARTINGALE_DIFF_EXP_INDICATOR_BOUND"))
   })
   log.attempt("SIMPLE_MARTINGALE_DIFF_EXP_ADAPTED_BOUND", () => {
-    sthm(@characteristic_functions.simple_martingale_diff_exp_adapted_bound())
+    sthm(@characteristic_functions.thm("SIMPLE_MARTINGALE_DIFF_EXP_ADAPTED_BOUND"))
   })
   log.attempt("AZUMA_MGF_BOUND", () => {
-    sthm(@characteristic_functions.azuma_mgf_bound())
+    sthm(@characteristic_functions.thm("AZUMA_MGF_BOUND"))
   })
   log.attempt("SIMPLE_AZUMA_HOEFFDING", () => {
-    sthm(@characteristic_functions.simple_azuma_hoeffding())
+    sthm(@characteristic_functions.thm("SIMPLE_AZUMA_HOEFFDING"))
   })
   log.attempt("MEASURABLE_WRT_FINITE_SIMPLE_RV", () => {
-    sthm(@characteristic_functions.measurable_wrt_finite_simple_rv())
+    sthm(@characteristic_functions.thm("MEASURABLE_WRT_FINITE_SIMPLE_RV"))
   })
   log.attempt("MARTINGALE_IMP_MARTINGALE", () => {
-    sthm(@characteristic_functions.martingale_imp_martingale())
+    sthm(@characteristic_functions.thm("MARTINGALE_IMP_MARTINGALE"))
   })
   log.attempt("AZUMA_HOEFFDING", () => {
-    sthm(@characteristic_functions.azuma_hoeffding())
+    sthm(@characteristic_functions.thm("AZUMA_HOEFFDING"))
   })
   log.attempt("SIMPLE_EXPECTATION_INDICATOR_MEASURABLE", () => {
-    sthm(@characteristic_functions.simple_expectation_indicator_measurable())
+    sthm(@characteristic_functions.thm("SIMPLE_EXPECTATION_INDICATOR_MEASURABLE"))
   })
   log.attempt("SIMPLE_SUBMARTINGALE_COND_EXP_GE", () => {
-    sthm(@characteristic_functions.simple_submartingale_cond_exp_ge())
+    sthm(@characteristic_functions.thm("SIMPLE_SUBMARTINGALE_COND_EXP_GE"))
   })
   log.attempt("SIMPLE_RV_SUM_NUMSEG_1", () => {
-    sthm(@characteristic_functions.simple_rv_sum_numseg_1())
+    sthm(@characteristic_functions.thm("SIMPLE_RV_SUM_NUMSEG_1"))
   })
   log.attempt("MEASURABLE_WRT_SUM_FILTRATION_1", () => {
-    sthm(@characteristic_functions.measurable_wrt_sum_filtration_1())
+    sthm(@characteristic_functions.thm("MEASURABLE_WRT_SUM_FILTRATION_1"))
   })
   log.attempt("COND_EXP_INDICATOR_DIFF_ZERO", () => {
-    sthm(@characteristic_functions.cond_exp_indicator_diff_zero())
+    sthm(@characteristic_functions.thm("COND_EXP_INDICATOR_DIFF_ZERO"))
   })
   log.attempt("SIMPLE_DOOB_DECOMPOSITION", () => {
-    sthm(@characteristic_functions.simple_doob_decomposition())
+    sthm(@characteristic_functions.thm("SIMPLE_DOOB_DECOMPOSITION"))
   })
   log.attempt("doob_compensator", () => {
-    sthm(@characteristic_functions.doob_compensator())
+    sthm(@characteristic_functions.thm("doob_compensator"))
   })
   log.attempt("SUBMARTINGALE_IMP_SUBMARTINGALE", () => {
-    sthm(@characteristic_functions.submartingale_imp_submartingale())
+    sthm(@characteristic_functions.thm("SUBMARTINGALE_IMP_SUBMARTINGALE"))
   })
   log.attempt("DOOB_COMPENSATOR_SIMPLE_RV", () => {
-    sthm(@characteristic_functions.doob_compensator_simple_rv())
+    sthm(@characteristic_functions.thm("DOOB_COMPENSATOR_SIMPLE_RV"))
   })
   log.attempt("DOOB_COMPENSATOR_MEASURABLE", () => {
-    sthm(@characteristic_functions.doob_compensator_measurable())
+    sthm(@characteristic_functions.thm("DOOB_COMPENSATOR_MEASURABLE"))
   })
   log.attempt("DOOB_COMPENSATOR_PREDICTABLE", () => {
-    sthm(@characteristic_functions.doob_compensator_predictable())
+    sthm(@characteristic_functions.thm("DOOB_COMPENSATOR_PREDICTABLE"))
   })
   log.attempt("DOOB_COMPENSATOR_INCREASING", () => {
-    sthm(@characteristic_functions.doob_compensator_increasing())
+    sthm(@characteristic_functions.thm("DOOB_COMPENSATOR_INCREASING"))
   })
   log.attempt("DOOB_COMPENSATOR_MARTINGALE", () => {
-    sthm(@characteristic_functions.doob_compensator_martingale())
+    sthm(@characteristic_functions.thm("DOOB_COMPENSATOR_MARTINGALE"))
   })
   log.attempt("DOOB_DECOMPOSITION", () => {
-    sthm(@characteristic_functions.doob_decomposition())
+    sthm(@characteristic_functions.thm("DOOB_DECOMPOSITION"))
   })
   log.attempt("SE_MEASURABLE_INDICATOR_ATOM", () => {
-    sthm(@characteristic_functions.se_measurable_indicator_atom())
+    sthm(@characteristic_functions.thm("SE_MEASURABLE_INDICATOR_ATOM"))
   })
   log.attempt("PREDICTABLE_MARTINGALE_ZERO", () => {
-    sthm(@characteristic_functions.predictable_martingale_zero())
+    sthm(@characteristic_functions.thm("PREDICTABLE_MARTINGALE_ZERO"))
   })
   log.attempt("SIMPLE_RV_WRT_SUB", () => {
-    sthm(@characteristic_functions.simple_rv_wrt_sub())
+    sthm(@characteristic_functions.thm("SIMPLE_RV_WRT_SUB"))
   })
   log.attempt("SIMPLE_MARTINGALE_SUB", () => {
-    sthm(@characteristic_functions.simple_martingale_sub())
+    sthm(@characteristic_functions.thm("SIMPLE_MARTINGALE_SUB"))
   })
   log.attempt("PREDICTABLE_SUB", () => {
-    sthm(@characteristic_functions.predictable_sub())
+    sthm(@characteristic_functions.thm("PREDICTABLE_SUB"))
   })
   log.attempt("SIMPLE_DOOB_DECOMPOSITION_UNIQUE", () => {
-    sthm(@characteristic_functions.simple_doob_decomposition_unique())
+    sthm(@characteristic_functions.thm("SIMPLE_DOOB_DECOMPOSITION_UNIQUE"))
   })
   log.attempt("SIMPLE_RV_WRT_NEG", () => {
-    sthm(@characteristic_functions.simple_rv_wrt_neg())
+    sthm(@characteristic_functions.thm("SIMPLE_RV_WRT_NEG"))
   })
   log.attempt("PREDICTABLE_NEG", () => {
-    sthm(@characteristic_functions.predictable_neg())
+    sthm(@characteristic_functions.thm("PREDICTABLE_NEG"))
   })
   log.attempt("AZUMA_HOEFFDING_TWO_SIDED", () => {
-    sthm(@characteristic_functions.azuma_hoeffding_two_sided())
+    sthm(@characteristic_functions.thm("AZUMA_HOEFFDING_TWO_SIDED"))
   })
   log.attempt("DOOB_CONCENTRATION", () => {
-    sthm(@characteristic_functions.doob_concentration())
+    sthm(@characteristic_functions.thm("DOOB_CONCENTRATION"))
   })
   log.attempt("DOOB_CONCENTRATION_TWO_SIDED", () => {
-    sthm(@characteristic_functions.doob_concentration_two_sided())
+    sthm(@characteristic_functions.thm("DOOB_CONCENTRATION_TWO_SIDED"))
   })
-  log.attempt("rv_sigma", () => sthm(@characteristic_functions.rv_sigma()))
+  log.attempt("rv_sigma", () => sthm(@characteristic_functions.thm("rv_sigma")))
   log.attempt("SIGMA_ALGEBRA_RV_SIGMA", () => {
-    sthm(@characteristic_functions.sigma_algebra_rv_sigma())
+    sthm(@characteristic_functions.thm("SIGMA_ALGEBRA_RV_SIGMA"))
   })
   log.attempt("RV_SIGMA_TRIVIAL", () => {
-    sthm(@characteristic_functions.rv_sigma_trivial())
+    sthm(@characteristic_functions.thm("RV_SIGMA_TRIVIAL"))
   })
   log.attempt("RV_SIGMA_MONO", () => {
-    sthm(@characteristic_functions.rv_sigma_mono())
+    sthm(@characteristic_functions.thm("RV_SIGMA_MONO"))
   })
   log.attempt("MEASURABLE_WRT_RV_SIGMA", () => {
-    sthm(@characteristic_functions.measurable_wrt_rv_sigma())
+    sthm(@characteristic_functions.thm("MEASURABLE_WRT_RV_SIGMA"))
   })
   log.attempt("UNIONS_RV_SIGMA", () => {
-    sthm(@characteristic_functions.unions_rv_sigma())
+    sthm(@characteristic_functions.thm("UNIONS_RV_SIGMA"))
   })
   log.attempt("rv_sigma_atom", () => {
-    sthm(@characteristic_functions.rv_sigma_atom())
+    sthm(@characteristic_functions.thm("rv_sigma_atom"))
   })
   log.attempt("RV_SIGMA_ATOM_EQ", () => {
-    sthm(@characteristic_functions.rv_sigma_atom_eq())
+    sthm(@characteristic_functions.thm("RV_SIGMA_ATOM_EQ"))
   })
   log.attempt("RV_SIGMA_ATOM_IN_SIGMA", () => {
-    sthm(@characteristic_functions.rv_sigma_atom_in_sigma())
+    sthm(@characteristic_functions.thm("RV_SIGMA_ATOM_IN_SIGMA"))
   })
   log.attempt("RV_SIGMA_UNION_OF_ATOMS", () => {
-    sthm(@characteristic_functions.rv_sigma_union_of_atoms())
+    sthm(@characteristic_functions.thm("RV_SIGMA_UNION_OF_ATOMS"))
   })
   log.attempt("RV_SIGMA_ATOM_IN_EVENTS", () => {
-    sthm(@characteristic_functions.rv_sigma_atom_in_events())
+    sthm(@characteristic_functions.thm("RV_SIGMA_ATOM_IN_EVENTS"))
   })
   log.attempt("FINITE_RV_SIGMA_ATOMS", () => {
-    sthm(@characteristic_functions.finite_rv_sigma_atoms())
+    sthm(@characteristic_functions.thm("FINITE_RV_SIGMA_ATOMS"))
   })
   log.attempt("RV_SIGMA_IN_EVENTS", () => {
-    sthm(@characteristic_functions.rv_sigma_in_events())
+    sthm(@characteristic_functions.thm("RV_SIGMA_IN_EVENTS"))
   })
   log.attempt("SUB_SIGMA_ALGEBRA_RV_SIGMA", () => {
-    sthm(@characteristic_functions.sub_sigma_algebra_rv_sigma())
+    sthm(@characteristic_functions.thm("SUB_SIGMA_ALGEBRA_RV_SIGMA"))
   })
   log.attempt("FINITE_RV_SIGMA", () => {
-    sthm(@characteristic_functions.finite_rv_sigma())
+    sthm(@characteristic_functions.thm("FINITE_RV_SIGMA"))
   })
   log.attempt("FILTRATION_RV_SIGMA", () => {
-    sthm(@characteristic_functions.filtration_rv_sigma())
+    sthm(@characteristic_functions.thm("FILTRATION_RV_SIGMA"))
   })
   log.attempt("COND_EXP_RV_SIGMA_TRIVIAL", () => {
-    sthm(@characteristic_functions.cond_exp_rv_sigma_trivial())
+    sthm(@characteristic_functions.thm("COND_EXP_RV_SIGMA_TRIVIAL"))
   })
   log.attempt("COND_EXP_SELF", () => {
-    sthm(@characteristic_functions.cond_exp_self())
+    sthm(@characteristic_functions.thm("COND_EXP_SELF"))
   })
   log.attempt("mutually_indep_rv", () => {
-    sthm(@characteristic_functions.mutually_indep_rv())
+    sthm(@characteristic_functions.thm("mutually_indep_rv"))
   })
   log.attempt("bounded_differences", () => {
-    sthm(@characteristic_functions.bounded_differences())
+    sthm(@characteristic_functions.thm("bounded_differences"))
   })
   log.attempt("POSITIVE_PROB_RV_SIGMA_ATOM", () => {
-    sthm(@characteristic_functions.positive_prob_rv_sigma_atom())
+    sthm(@characteristic_functions.thm("POSITIVE_PROB_RV_SIGMA_ATOM"))
   })
   log.attempt("COND_EXP_RV_SIGMA_N", () => {
-    sthm(@characteristic_functions.cond_exp_rv_sigma_n())
+    sthm(@characteristic_functions.thm("COND_EXP_RV_SIGMA_N"))
   })
   log.attempt("SIGMA_ATOM_RV_SIGMA_0", () => {
-    sthm(@characteristic_functions.sigma_atom_rv_sigma_0())
+    sthm(@characteristic_functions.thm("SIGMA_ATOM_RV_SIGMA_0"))
   })
   log.attempt("BOUND_FROM_PRODUCT", () => {
-    sthm(@characteristic_functions.bound_from_product())
+    sthm(@characteristic_functions.thm("BOUND_FROM_PRODUCT"))
   })
   log.attempt("COND_EXP_ITERATED", () => {
-    sthm(@characteristic_functions.cond_exp_iterated())
+    sthm(@characteristic_functions.thm("COND_EXP_ITERATED"))
   })
   log.attempt("MUTUALLY_INDEP_RV_MONO", () => {
-    sthm(@characteristic_functions.mutually_indep_rv_mono())
+    sthm(@characteristic_functions.thm("MUTUALLY_INDEP_RV_MONO"))
   })
   log.attempt("INTEGRABLE_SUM_FINITE", () => {
-    sthm(@characteristic_functions.integrable_sum_finite())
+    sthm(@characteristic_functions.thm("INTEGRABLE_SUM_FINITE"))
   })
   log.attempt("EXPECTATION_SUM_FINITE", () => {
-    sthm(@characteristic_functions.expectation_sum_finite())
+    sthm(@characteristic_functions.thm("EXPECTATION_SUM_FINITE"))
   })
   log.attempt("WITNESS_EXISTS_RV", () => {
-    sthm(@characteristic_functions.witness_exists_rv())
+    sthm(@characteristic_functions.thm("WITNESS_EXISTS_RV"))
   })
   log.attempt("FIBER_BOUNDED_DIFF", () => {
-    sthm(@characteristic_functions.fiber_bounded_diff())
+    sthm(@characteristic_functions.thm("FIBER_BOUNDED_DIFF"))
   })
   log.attempt("COND_EXP_SUM_REPR", () => {
-    sthm(@characteristic_functions.cond_exp_sum_repr())
+    sthm(@characteristic_functions.thm("COND_EXP_SUM_REPR"))
   })
   log.attempt("COND_EXP_PRESERVES_BD", () => {
-    sthm(@characteristic_functions.cond_exp_preserves_bd())
+    sthm(@characteristic_functions.thm("COND_EXP_PRESERVES_BD"))
   })
   log.attempt("COND_EXP_BOUNDED_VARIATION", () => {
-    sthm(@characteristic_functions.cond_exp_bounded_variation())
+    sthm(@characteristic_functions.thm("COND_EXP_BOUNDED_VARIATION"))
   })
   log.attempt("BOUNDED_DIFFERENCES_DOOB_INCREMENT", () => {
-    sthm(@characteristic_functions.bounded_differences_doob_increment())
+    sthm(@characteristic_functions.thm("BOUNDED_DIFFERENCES_DOOB_INCREMENT"))
   })
   log.attempt("MCDIARMID_INEQUALITY", () => {
-    sthm(@characteristic_functions.mcdiarmid_inequality())
+    sthm(@characteristic_functions.thm("MCDIARMID_INEQUALITY"))
   })
   log.attempt("MCDIARMID_INEQUALITY_TWO_SIDED", () => {
-    sthm(@characteristic_functions.mcdiarmid_inequality_two_sided())
+    sthm(@characteristic_functions.thm("MCDIARMID_INEQUALITY_TWO_SIDED"))
   })
   log.attempt("DOOB_DECOMPOSITION_SUPER", () => {
-    sthm(@characteristic_functions.doob_decomposition_super())
+    sthm(@characteristic_functions.thm("DOOB_DECOMPOSITION_SUPER"))
   })
   log.attempt("HAS_REAL_INTEGRAL_STRETCH_UNIV", () => {
-    sthm(@characteristic_functions.has_real_integral_stretch_univ())
+    sthm(@characteristic_functions.thm("HAS_REAL_INTEGRAL_STRETCH_UNIV"))
   })
   log.attempt("FTC_SQUARE_DERIV", () => {
-    sthm(@characteristic_functions.ftc_square_deriv())
+    sthm(@characteristic_functions.thm("FTC_SQUARE_DERIV"))
   })
-  log.attempt("FTC_SQUARE", () => sthm(@characteristic_functions.ftc_square()))
+  log.attempt("FTC_SQUARE", () => sthm(@characteristic_functions.thm("FTC_SQUARE")))
   log.attempt("ARCTAN_INTEGRAL", () => {
-    sthm(@characteristic_functions.arctan_integral())
+    sthm(@characteristic_functions.thm("ARCTAN_INTEGRAL"))
   })
   log.attempt("EXP_QUAD_ANTIDERIV", () => {
-    sthm(@characteristic_functions.exp_quad_antideriv())
+    sthm(@characteristic_functions.thm("EXP_QUAD_ANTIDERIV"))
   })
   log.attempt("EXP_NEG_X2_INTEGRABLE", () => {
-    sthm(@characteristic_functions.exp_neg_x2_integrable())
+    sthm(@characteristic_functions.thm("EXP_NEG_X2_INTEGRABLE"))
   })
   log.attempt("EXP_NEG_X2_CONTINUOUS", () => {
-    sthm(@characteristic_functions.exp_neg_x2_continuous())
+    sthm(@characteristic_functions.thm("EXP_NEG_X2_CONTINUOUS"))
   })
   log.attempt("REALLIM_EXP_NEG", () => {
-    sthm(@characteristic_functions.reallim_exp_neg())
+    sthm(@characteristic_functions.thm("REALLIM_EXP_NEG"))
   })
   log.attempt("REALLIM_EXP_NEG_SQ", () => {
-    sthm(@characteristic_functions.reallim_exp_neg_sq())
+    sthm(@characteristic_functions.thm("REALLIM_EXP_NEG_SQ"))
   })
   log.attempt("INTEGRAND_BOUND", () => {
-    sthm(@characteristic_functions.integrand_bound())
+    sthm(@characteristic_functions.thm("INTEGRAND_BOUND"))
   })
   log.attempt("H_LIMIT_ZERO", () => {
-    sthm(@characteristic_functions.h_limit_zero())
+    sthm(@characteristic_functions.thm("H_LIMIT_ZERO"))
   })
   log.attempt("GAUSS_SUBSTITUTION", () => {
-    sthm(@characteristic_functions.gauss_substitution())
+    sthm(@characteristic_functions.thm("GAUSS_SUBSTITUTION"))
   })
   log.attempt("INNER_X_INTEGRAL", () => {
-    sthm(@characteristic_functions.inner_x_integral())
+    sthm(@characteristic_functions.thm("INNER_X_INTEGRAL"))
   })
-  log.attempt("LIFT_ZERO", () => sthm(@characteristic_functions.lift_zero()))
+  log.attempt("LIFT_ZERO", () => sthm(@characteristic_functions.thm("LIFT_ZERO")))
   log.attempt("REAL_INTEGRAL_REFL", () => {
-    sthm(@characteristic_functions.real_integral_refl())
+    sthm(@characteristic_functions.thm("REAL_INTEGRAL_REFL"))
   })
-  log.attempt("EXP_NEG_ADD", () => sthm(@characteristic_functions.exp_neg_add()))
+  log.attempt("EXP_NEG_ADD", () => sthm(@characteristic_functions.thm("EXP_NEG_ADD")))
   log.attempt("IMAGE_LIFT_REAL_INTERVAL", () => {
-    sthm(@characteristic_functions.image_lift_real_interval())
+    sthm(@characteristic_functions.thm("IMAGE_LIFT_REAL_INTERVAL"))
   })
   log.attempt("LIFT_DROP_FSTCART", () => {
-    sthm(@characteristic_functions.lift_drop_fstcart())
+    sthm(@characteristic_functions.thm("LIFT_DROP_FSTCART"))
   })
   log.attempt("LIFT_DROP_SNDCART", () => {
-    sthm(@characteristic_functions.lift_drop_sndcart())
+    sthm(@characteristic_functions.thm("LIFT_DROP_SNDCART"))
   })
   log.attempt("LIFT_EXP_DROP_CONTINUOUS", () => {
-    sthm(@characteristic_functions.lift_exp_drop_continuous())
+    sthm(@characteristic_functions.thm("LIFT_EXP_DROP_CONTINUOUS"))
   })
   log.attempt("EXP_NEG_SQ_REAL_CONTINUOUS", () => {
-    sthm(@characteristic_functions.exp_neg_sq_real_continuous())
+    sthm(@characteristic_functions.thm("EXP_NEG_SQ_REAL_CONTINUOUS"))
   })
   log.attempt("INNER_INTEGRAND_INTEGRABLE", () => {
-    sthm(@characteristic_functions.inner_integrand_integrable())
+    sthm(@characteristic_functions.thm("INNER_INTEGRAND_INTEGRABLE"))
   })
   log.attempt("OUTER_INTEGRAND_INTEGRABLE", () => {
-    sthm(@characteristic_functions.outer_integrand_integrable())
+    sthm(@characteristic_functions.thm("OUTER_INTEGRAND_INTEGRABLE"))
   })
   log.attempt("GAUSS_INTEGRAL_DERIV", () => {
-    sthm(@characteristic_functions.gauss_integral_deriv())
+    sthm(@characteristic_functions.thm("GAUSS_INTEGRAL_DERIV"))
   })
   log.attempt("GAUSS_SQ_FTC", () => {
-    sthm(@characteristic_functions.gauss_sq_ftc())
+    sthm(@characteristic_functions.thm("GAUSS_SQ_FTC"))
   })
   log.attempt("GAUSS_INNER_REWRITE", () => {
-    sthm(@characteristic_functions.gauss_inner_rewrite())
+    sthm(@characteristic_functions.thm("GAUSS_INNER_REWRITE"))
   })
   log.attempt("INNER_VEC_CONV", () => {
-    sthm(@characteristic_functions.inner_vec_conv())
+    sthm(@characteristic_functions.thm("INNER_VEC_CONV"))
   })
   log.attempt("OUTER_VEC_CONV", () => {
-    sthm(@characteristic_functions.outer_vec_conv())
+    sthm(@characteristic_functions.thm("OUTER_VEC_CONV"))
   })
   log.attempt("GAUSS_2D_CONTINUOUS", () => {
-    sthm(@characteristic_functions.gauss_2d_continuous())
+    sthm(@characteristic_functions.thm("GAUSS_2D_CONTINUOUS"))
   })
   log.attempt("INTEGRAND_SUM_EQ_INV", () => {
-    sthm(@characteristic_functions.integrand_sum_eq_inv())
+    sthm(@characteristic_functions.thm("INTEGRAND_SUM_EQ_INV"))
   })
   log.attempt("H_INTEGRAND_INTEGRABLE", () => {
-    sthm(@characteristic_functions.h_integrand_integrable())
+    sthm(@characteristic_functions.thm("H_INTEGRAND_INTEGRABLE"))
   })
   log.attempt("J_OUTER_INTEGRAND_INTEGRABLE", () => {
-    sthm(@characteristic_functions.j_outer_integrand_integrable())
+    sthm(@characteristic_functions.thm("J_OUTER_INTEGRAND_INTEGRABLE"))
   })
   log.attempt("J_EQUALS_OUTER", () => {
-    sthm(@characteristic_functions.j_equals_outer())
+    sthm(@characteristic_functions.thm("J_EQUALS_OUTER"))
   })
-  log.attempt("H_PLUS_J", () => sthm(@characteristic_functions.h_plus_j()))
-  log.attempt("IB_NONNEG", () => sthm(@characteristic_functions.ib_nonneg()))
-  log.attempt("IB_SQ_EQ", () => sthm(@characteristic_functions.ib_sq_eq()))
-  log.attempt("HB_NONNEG", () => sthm(@characteristic_functions.hb_nonneg()))
+  log.attempt("H_PLUS_J", () => sthm(@characteristic_functions.thm("H_PLUS_J")))
+  log.attempt("IB_NONNEG", () => sthm(@characteristic_functions.thm("IB_NONNEG")))
+  log.attempt("IB_SQ_EQ", () => sthm(@characteristic_functions.thm("IB_SQ_EQ")))
+  log.attempt("HB_NONNEG", () => sthm(@characteristic_functions.thm("HB_NONNEG")))
   log.attempt("SQRT_PI_HALF_SQ", () => {
-    sthm(@characteristic_functions.sqrt_pi_half_sq())
+    sthm(@characteristic_functions.thm("SQRT_PI_HALF_SQ"))
   })
   log.attempt("HALF_GAUSSIAN_CONVERGES", () => {
-    sthm(@characteristic_functions.half_gaussian_converges())
+    sthm(@characteristic_functions.thm("HALF_GAUSSIAN_CONVERGES"))
   })
   log.attempt("GAUSSIAN_INTEGRAL", () => {
-    sthm(@characteristic_functions.gaussian_integral())
+    sthm(@characteristic_functions.thm("GAUSSIAN_INTEGRAL"))
   })
   log.attempt("GAUSSIAN_INTEGRAL_SCALED", () => {
-    sthm(@characteristic_functions.gaussian_integral_scaled())
+    sthm(@characteristic_functions.thm("GAUSSIAN_INTEGRAL_SCALED"))
   })
   log.attempt("GAUSSIAN_COS_INTEGRABLE", () => {
-    sthm(@characteristic_functions.gaussian_cos_integrable())
+    sthm(@characteristic_functions.thm("GAUSSIAN_COS_INTEGRABLE"))
   })
   log.attempt("REAL_EXP_DECAY_BOUND", () => {
-    sthm(@characteristic_functions.real_exp_decay_bound())
+    sthm(@characteristic_functions.thm("REAL_EXP_DECAY_BOUND"))
   })
   log.attempt("GAUSSIAN_T2_POINTWISE_BOUND", () => {
-    sthm(@characteristic_functions.gaussian_t2_pointwise_bound())
+    sthm(@characteristic_functions.thm("GAUSSIAN_T2_POINTWISE_BOUND"))
   })
   log.attempt("GAUSSIAN_T2_INTEGRABLE", () => {
-    sthm(@characteristic_functions.gaussian_t2_integrable())
+    sthm(@characteristic_functions.thm("GAUSSIAN_T2_INTEGRABLE"))
   })
   log.attempt("ABS_LE_1_PLUS_POW2", () => {
-    sthm(@characteristic_functions.abs_le_1_plus_pow2())
+    sthm(@characteristic_functions.thm("ABS_LE_1_PLUS_POW2"))
   })
   log.attempt("GAUSSIAN_T_SIN_INTEGRABLE", () => {
-    sthm(@characteristic_functions.gaussian_t_sin_integrable())
+    sthm(@characteristic_functions.thm("GAUSSIAN_T_SIN_INTEGRABLE"))
   })
   log.attempt("COS_TAYLOR2_BOUND", () => {
-    sthm(@characteristic_functions.cos_taylor2_bound())
+    sthm(@characteristic_functions.thm("COS_TAYLOR2_BOUND"))
   })
   log.attempt("SIN_TAYLOR2_BOUND", () => {
-    sthm(@characteristic_functions.sin_taylor2_bound())
+    sthm(@characteristic_functions.thm("SIN_TAYLOR2_BOUND"))
   })
   log.attempt("GAUSSIAN_ANTIDERIV_BOUND", () => {
-    sthm(@characteristic_functions.gaussian_antideriv_bound())
+    sthm(@characteristic_functions.thm("GAUSSIAN_ANTIDERIV_BOUND"))
   })
   log.attempt("GAUSSIAN_FT_ANTIDERIV_DERIV", () => {
-    sthm(@characteristic_functions.gaussian_ft_antideriv_deriv())
+    sthm(@characteristic_functions.thm("GAUSSIAN_FT_ANTIDERIV_DERIV"))
   })
   log.attempt("REAL_EXP_NEG_LT_INV", () => {
-    sthm(@characteristic_functions.real_exp_neg_lt_inv())
+    sthm(@characteristic_functions.thm("REAL_EXP_NEG_LT_INV"))
   })
   log.attempt("GAUSSIAN_EXP_DECAY", () => {
-    sthm(@characteristic_functions.gaussian_exp_decay())
+    sthm(@characteristic_functions.thm("GAUSSIAN_EXP_DECAY"))
   })
   log.attempt("GAUSSIAN_FT_IBP", () => {
-    sthm(@characteristic_functions.gaussian_ft_ibp())
+    sthm(@characteristic_functions.thm("GAUSSIAN_FT_IBP"))
   })
   log.attempt("GAUSSIAN_COS_INTEGRAL_HAS_DERIV", () => {
-    sthm(@characteristic_functions.gaussian_cos_integral_has_deriv())
+    sthm(@characteristic_functions.thm("GAUSSIAN_COS_INTEGRAL_HAS_DERIV"))
   })
   log.attempt("REAL_EQ_RDIV_CANCEL", () => {
-    sthm(@characteristic_functions.real_eq_rdiv_cancel())
+    sthm(@characteristic_functions.thm("REAL_EQ_RDIV_CANCEL"))
   })
   log.attempt("HAS_REAL_DERIVATIVE_ZERO_CONSTANT", () => {
-    sthm(@characteristic_functions.has_real_derivative_zero_constant())
+    sthm(@characteristic_functions.thm("HAS_REAL_DERIVATIVE_ZERO_CONSTANT"))
   })
-  log.attempt("GAUSSIAN_FT", () => sthm(@characteristic_functions.gaussian_ft()))
+  log.attempt("GAUSSIAN_FT", () => sthm(@characteristic_functions.thm("GAUSSIAN_FT")))
   log.attempt("GAUSSIAN_FT_SIN", () => {
-    sthm(@characteristic_functions.gaussian_ft_sin())
+    sthm(@characteristic_functions.thm("GAUSSIAN_FT_SIN"))
   })
   log.attempt("GAUSSIAN_FT_HALFLINE", () => {
-    sthm(@characteristic_functions.gaussian_ft_halfline())
+    sthm(@characteristic_functions.thm("GAUSSIAN_FT_HALFLINE"))
   })
   log.attempt("std_normal_density", () => {
-    sthm(@characteristic_functions.std_normal_density())
+    sthm(@characteristic_functions.thm("std_normal_density"))
   })
   log.attempt("std_normal_cdf", () => {
-    sthm(@characteristic_functions.std_normal_cdf())
+    sthm(@characteristic_functions.thm("std_normal_cdf"))
   })
   log.attempt("STD_NORMAL_DENSITY_POS", () => {
-    sthm(@characteristic_functions.std_normal_density_pos())
+    sthm(@characteristic_functions.thm("STD_NORMAL_DENSITY_POS"))
   })
   log.attempt("STD_NORMAL_DENSITY_NONNEG", () => {
-    sthm(@characteristic_functions.std_normal_density_nonneg())
+    sthm(@characteristic_functions.thm("STD_NORMAL_DENSITY_NONNEG"))
   })
   log.attempt("STD_NORMAL_DENSITY_INTEGRAL", () => {
-    sthm(@characteristic_functions.std_normal_density_integral())
+    sthm(@characteristic_functions.thm("STD_NORMAL_DENSITY_INTEGRAL"))
   })
   log.attempt("STD_NORMAL_DENSITY_INTEGRABLE", () => {
-    sthm(@characteristic_functions.std_normal_density_integrable())
+    sthm(@characteristic_functions.thm("STD_NORMAL_DENSITY_INTEGRABLE"))
   })
   log.attempt("STD_NORMAL_DENSITY_INTEGRABLE_HALFLINE", () => {
-    sthm(@characteristic_functions.std_normal_density_integrable_halfline())
+    sthm(@characteristic_functions.thm("STD_NORMAL_DENSITY_INTEGRABLE_HALFLINE"))
   })
   log.attempt("STD_NORMAL_CDF_MONO", () => {
-    sthm(@characteristic_functions.std_normal_cdf_mono())
+    sthm(@characteristic_functions.thm("STD_NORMAL_CDF_MONO"))
   })
   log.attempt("STD_NORMAL_CDF_BOUNDS", () => {
-    sthm(@characteristic_functions.std_normal_cdf_bounds())
+    sthm(@characteristic_functions.thm("STD_NORMAL_CDF_BOUNDS"))
   })
   log.attempt("STD_NORMAL_DENSITY_BOUND", () => {
-    sthm(@characteristic_functions.std_normal_density_bound())
+    sthm(@characteristic_functions.thm("STD_NORMAL_DENSITY_BOUND"))
   })
   log.attempt("STD_NORMAL_CDF_INTERVAL", () => {
-    sthm(@characteristic_functions.std_normal_cdf_interval())
+    sthm(@characteristic_functions.thm("STD_NORMAL_CDF_INTERVAL"))
   })
   log.attempt("STD_NORMAL_CDF_CONTINUOUS", () => {
-    sthm(@characteristic_functions.std_normal_cdf_continuous())
+    sthm(@characteristic_functions.thm("STD_NORMAL_CDF_CONTINUOUS"))
   })
   log.attempt("STD_NORMAL_DENSITY_SYM", () => {
-    sthm(@characteristic_functions.std_normal_density_sym())
+    sthm(@characteristic_functions.thm("STD_NORMAL_DENSITY_SYM"))
   })
   log.attempt("STD_NORMAL_DENSITY_INTEGRABLE_UPPER_HALFLINE", () => {
     sthm(
-      @characteristic_functions.std_normal_density_integrable_upper_halfline(),
+      @characteristic_functions.thm("STD_NORMAL_DENSITY_INTEGRABLE_UPPER_HALFLINE"),
     )
   })
   log.attempt("STD_NORMAL_CDF_ZERO", () => {
-    sthm(@characteristic_functions.std_normal_cdf_zero())
+    sthm(@characteristic_functions.thm("STD_NORMAL_CDF_ZERO"))
   })
   log.attempt("SQRT_2PI_INV", () => {
-    sthm(@characteristic_functions.sqrt_2pi_inv())
+    sthm(@characteristic_functions.thm("SQRT_2PI_INV"))
   })
   log.attempt("SQRT_2PI_CANCEL", () => {
-    sthm(@characteristic_functions.sqrt_2pi_cancel())
+    sthm(@characteristic_functions.thm("SQRT_2PI_CANCEL"))
   })
   log.attempt("STD_NORMAL_CHAR_FN_RE", () => {
-    sthm(@characteristic_functions.std_normal_char_fn_re())
+    sthm(@characteristic_functions.thm("STD_NORMAL_CHAR_FN_RE"))
   })
   log.attempt("STD_NORMAL_CHAR_FN_IM", () => {
-    sthm(@characteristic_functions.std_normal_char_fn_im())
+    sthm(@characteristic_functions.thm("STD_NORMAL_CHAR_FN_IM"))
   })
   log.attempt("ABS_LE_EXP_QUARTER", () => {
-    sthm(@characteristic_functions.abs_le_exp_quarter())
+    sthm(@characteristic_functions.thm("ABS_LE_EXP_QUARTER"))
   })
   log.attempt("ABS_X_GAUSSIAN_BOUND", () => {
-    sthm(@characteristic_functions.abs_x_gaussian_bound())
+    sthm(@characteristic_functions.thm("ABS_X_GAUSSIAN_BOUND"))
   })
   log.attempt("GAUSSIAN_QUARTER_INTEGRABLE", () => {
-    sthm(@characteristic_functions.gaussian_quarter_integrable())
+    sthm(@characteristic_functions.thm("GAUSSIAN_QUARTER_INTEGRABLE"))
   })
   log.attempt("X_GAUSSIAN_INTEGRABLE", () => {
-    sthm(@characteristic_functions.x_gaussian_integrable())
+    sthm(@characteristic_functions.thm("X_GAUSSIAN_INTEGRABLE"))
   })
   log.attempt("IMAGE_NEG_UNIV_REAL", () => {
-    sthm(@characteristic_functions.image_neg_univ_real())
+    sthm(@characteristic_functions.thm("IMAGE_NEG_UNIV_REAL"))
   })
   log.attempt("STD_NORMAL_MEAN_ZERO", () => {
-    sthm(@characteristic_functions.std_normal_mean_zero())
+    sthm(@characteristic_functions.thm("STD_NORMAL_MEAN_ZERO"))
   })
   log.attempt("STD_NORMAL_MEAN_ZERO_INTEGRAL", () => {
-    sthm(@characteristic_functions.std_normal_mean_zero_integral())
+    sthm(@characteristic_functions.thm("STD_NORMAL_MEAN_ZERO_INTEGRAL"))
   })
   log.attempt("DERIV_NEG_X_GAUSSIAN", () => {
-    sthm(@characteristic_functions.deriv_neg_x_gaussian())
+    sthm(@characteristic_functions.thm("DERIV_NEG_X_GAUSSIAN"))
   })
   log.attempt("X2_MINUS_1_GAUSSIAN_HAS_INTEGRAL_0", () => {
-    sthm(@characteristic_functions.x2_minus_1_gaussian_has_integral_0())
+    sthm(@characteristic_functions.thm("X2_MINUS_1_GAUSSIAN_HAS_INTEGRAL_0"))
   })
   log.attempt("X2_GAUSSIAN_HAS_INTEGRAL", () => {
-    sthm(@characteristic_functions.x2_gaussian_has_integral())
+    sthm(@characteristic_functions.thm("X2_GAUSSIAN_HAS_INTEGRAL"))
   })
   log.attempt("STD_NORMAL_SECOND_MOMENT", () => {
-    sthm(@characteristic_functions.std_normal_second_moment())
+    sthm(@characteristic_functions.thm("STD_NORMAL_SECOND_MOMENT"))
   })
   log.attempt("STD_NORMAL_SECOND_MOMENT_INTEGRAL", () => {
-    sthm(@characteristic_functions.std_normal_second_moment_integral())
+    sthm(@characteristic_functions.thm("STD_NORMAL_SECOND_MOMENT_INTEGRAL"))
   })
   log.attempt("ABS_GE_IFF_POW2_GE", () => {
-    sthm(@characteristic_functions.abs_ge_iff_pow2_ge())
+    sthm(@characteristic_functions.thm("ABS_GE_IFF_POW2_GE"))
   })
   log.attempt("MARKOV_SECOND_MOMENT", () => {
-    sthm(@characteristic_functions.markov_second_moment())
+    sthm(@characteristic_functions.thm("MARKOV_SECOND_MOMENT"))
   })
   log.attempt("SIMPLE_TIGHTNESS_FROM_SECOND_MOMENTS", () => {
-    sthm(@characteristic_functions.simple_tightness_from_second_moments())
+    sthm(@characteristic_functions.thm("SIMPLE_TIGHTNESS_FROM_SECOND_MOMENTS"))
   })
   log.attempt("CONVERGENCE_SET_IN_EVENTS", () => {
-    sthm(@characteristic_functions.convergence_set_in_events())
+    sthm(@characteristic_functions.thm("CONVERGENCE_SET_IN_EVENTS"))
   })
   log.attempt("CONVERGES_AS_FROM_RATE", () => {
-    sthm(@characteristic_functions.converges_as_from_rate())
+    sthm(@characteristic_functions.thm("CONVERGES_AS_FROM_RATE"))
   })
   log.attempt("CONVERGES_IN_PROB_AE_SUBSEQUENCE", () => {
-    sthm(@characteristic_functions.converges_in_prob_ae_subsequence())
+    sthm(@characteristic_functions.thm("CONVERGES_IN_PROB_AE_SUBSEQUENCE"))
   })
   log.attempt("INTERS_TAIL_UNIONS_SUBSET_COMPL", () => {
-    sthm(@characteristic_functions.inters_tail_unions_subset_compl())
+    sthm(@characteristic_functions.thm("INTERS_TAIL_UNIONS_SUBSET_COMPL"))
   })
   log.attempt("BOUNDED_REAL_SEQ_HAS_CONVERGENT_SUBSEQ", () => {
-    sthm(@characteristic_functions.bounded_real_seq_has_convergent_subseq())
+    sthm(@characteristic_functions.thm("BOUNDED_REAL_SEQ_HAS_CONVERGENT_SUBSEQ"))
   })
   log.attempt("INFINITE_EXTRACT_SUBSEQ", () => {
-    sthm(@characteristic_functions.infinite_extract_subseq())
+    sthm(@characteristic_functions.thm("INFINITE_EXTRACT_SUBSEQ"))
   })
   log.attempt("REALLIM_SUBSEQ_SAME_LIMIT", () => {
-    sthm(@characteristic_functions.reallim_subseq_same_limit())
+    sthm(@characteristic_functions.thm("REALLIM_SUBSEQ_SAME_LIMIT"))
   })
   log.attempt("CONTINUOUS_LIMIT_SANDWICH", () => {
-    sthm(@characteristic_functions.continuous_limit_sandwich())
+    sthm(@characteristic_functions.thm("CONTINUOUS_LIMIT_SANDWICH"))
   })
   log.attempt("STRICTLY_INCREASING_GE", () => {
-    sthm(@characteristic_functions.strictly_increasing_ge())
+    sthm(@characteristic_functions.thm("STRICTLY_INCREASING_GE"))
   })
   log.attempt("REALLIM_SUBSEQUENCE", () => {
-    sthm(@characteristic_functions.reallim_subsequence())
+    sthm(@characteristic_functions.thm("REALLIM_SUBSEQUENCE"))
   })
   log.attempt("CONVERGES_IN_PROB_SUBSEQUENCE", () => {
-    sthm(@characteristic_functions.converges_in_prob_subsequence())
+    sthm(@characteristic_functions.thm("CONVERGES_IN_PROB_SUBSEQUENCE"))
   })
   log.attempt("CONVERGES_IN_PROB_SUBSEQUENCE_PRINCIPLE", () => {
-    sthm(@characteristic_functions.converges_in_prob_subsequence_principle())
+    sthm(@characteristic_functions.thm("CONVERGES_IN_PROB_SUBSEQUENCE_PRINCIPLE"))
   })
   log.attempt("SIMPLE_CDF_AS_EXPECTATION", () => {
-    sthm(@characteristic_functions.simple_cdf_as_expectation())
+    sthm(@characteristic_functions.thm("SIMPLE_CDF_AS_EXPECTATION"))
   })
   log.attempt("SIMPLE_EXPECTATION_LE_CDF", () => {
-    sthm(@characteristic_functions.simple_expectation_le_cdf())
+    sthm(@characteristic_functions.thm("SIMPLE_EXPECTATION_LE_CDF"))
   })
   log.attempt("SIMPLE_CDF_LE_EXPECTATION", () => {
-    sthm(@characteristic_functions.simple_cdf_le_expectation())
+    sthm(@characteristic_functions.thm("SIMPLE_CDF_LE_EXPECTATION"))
   })
   log.attempt("STD_NORMAL_DENSITY_CONTINUOUS", () => {
-    sthm(@characteristic_functions.std_normal_density_continuous())
+    sthm(@characteristic_functions.thm("STD_NORMAL_DENSITY_CONTINUOUS"))
   })
   log.attempt("BOUNDED_CONT_TIMES_DENSITY_INTEGRABLE", () => {
-    sthm(@characteristic_functions.bounded_cont_times_density_integrable())
+    sthm(@characteristic_functions.thm("BOUNDED_CONT_TIMES_DENSITY_INTEGRABLE"))
   })
   log.attempt("STD_NORMAL_DENSITY_EVEN", () => {
-    sthm(@characteristic_functions.std_normal_density_even())
+    sthm(@characteristic_functions.thm("STD_NORMAL_DENSITY_EVEN"))
   })
   log.attempt("IMAGE_NEG_UNIV", () => {
-    sthm(@characteristic_functions.image_neg_univ())
+    sthm(@characteristic_functions.thm("IMAGE_NEG_UNIV"))
   })
   log.attempt("SIN_DENSITY_INTEGRABLE", () => {
-    sthm(@characteristic_functions.sin_density_integrable())
+    sthm(@characteristic_functions.thm("SIN_DENSITY_INTEGRABLE"))
   })
   log.attempt("SIN_PERIODIC_N", () => {
-    sthm(@characteristic_functions.sin_periodic_n())
+    sthm(@characteristic_functions.thm("SIN_PERIODIC_N"))
   })
   log.attempt("COS_PERIODIC_N", () => {
-    sthm(@characteristic_functions.cos_periodic_n())
+    sthm(@characteristic_functions.thm("COS_PERIODIC_N"))
   })
   log.attempt("PERIODIC_REAL_BOUND", () => {
-    sthm(@characteristic_functions.periodic_real_bound())
+    sthm(@characteristic_functions.thm("PERIODIC_REAL_BOUND"))
   })
   log.attempt("SCALED_APPROX_BOUND", () => {
-    sthm(@characteristic_functions.scaled_approx_bound())
+    sthm(@characteristic_functions.thm("SCALED_APPROX_BOUND"))
   })
   log.attempt("BOUNDED_CONTINUOUS_TRIG_APPROX", () => {
-    sthm(@characteristic_functions.bounded_continuous_trig_approx())
+    sthm(@characteristic_functions.thm("BOUNDED_CONTINUOUS_TRIG_APPROX"))
   })
   log.attempt("SIMPLE_EXPECTATION_TRIG_TERM", () => {
-    sthm(@characteristic_functions.simple_expectation_trig_term())
+    sthm(@characteristic_functions.thm("SIMPLE_EXPECTATION_TRIG_TERM"))
   })
   log.attempt("SIMPLE_TRIG_POLY_WEAK_CONVERGENCE", () => {
-    sthm(@characteristic_functions.simple_trig_poly_weak_convergence())
+    sthm(@characteristic_functions.thm("SIMPLE_TRIG_POLY_WEAK_CONVERGENCE"))
   })
   log.attempt("HAS_INTEGRAL_TRIG_TERM", () => {
-    sthm(@characteristic_functions.has_integral_trig_term())
+    sthm(@characteristic_functions.thm("HAS_INTEGRAL_TRIG_TERM"))
   })
   log.attempt("GAUSSIAN_INTEGRAL_TRIG_POLY", () => {
-    sthm(@characteristic_functions.gaussian_integral_trig_poly())
+    sthm(@characteristic_functions.thm("GAUSSIAN_INTEGRAL_TRIG_POLY"))
   })
   log.attempt("SIMPLE_STEP_C_BOUND", () => {
-    sthm(@characteristic_functions.simple_step_c_bound())
+    sthm(@characteristic_functions.thm("SIMPLE_STEP_C_BOUND"))
   })
   log.attempt("STEP_D_BOUND", () => {
-    sthm(@characteristic_functions.step_d_bound())
+    sthm(@characteristic_functions.thm("STEP_D_BOUND"))
   })
   log.attempt("SIMPLE_WEAK_CONVERGENCE_FROM_CHAR_FN", () => {
-    sthm(@characteristic_functions.simple_weak_convergence_from_char_fn())
+    sthm(@characteristic_functions.thm("SIMPLE_WEAK_CONVERGENCE_FROM_CHAR_FN"))
   })
   log.attempt("INTEGRAL_BOUNDED_LE_CDF", () => {
-    sthm(@characteristic_functions.integral_bounded_le_cdf())
+    sthm(@characteristic_functions.thm("INTEGRAL_BOUNDED_LE_CDF"))
   })
   log.attempt("CDF_LE_INTEGRAL_BOUNDED", () => {
-    sthm(@characteristic_functions.cdf_le_integral_bounded())
+    sthm(@characteristic_functions.thm("CDF_LE_INTEGRAL_BOUNDED"))
   })
   log.attempt("SIMPLE_CHAR_FN_DETERMINES_NORMAL_CDF_LIMIT", () => {
-    sthm(@characteristic_functions.simple_char_fn_determines_normal_cdf_limit())
+    sthm(@characteristic_functions.thm("SIMPLE_CHAR_FN_DETERMINES_NORMAL_CDF_LIMIT"))
   })
   log.attempt("SIMPLE_LEVY_CONTINUITY_CLT", () => {
-    sthm(@characteristic_functions.simple_levy_continuity_clt())
+    sthm(@characteristic_functions.thm("SIMPLE_LEVY_CONTINUITY_CLT"))
   })
   log.attempt("SIMPLE_CHAR_FN_RE_DIV", () => {
-    sthm(@characteristic_functions.simple_char_fn_re_div())
+    sthm(@characteristic_functions.thm("SIMPLE_CHAR_FN_RE_DIV"))
   })
   log.attempt("SIMPLE_CHAR_FN_IM_DIV", () => {
-    sthm(@characteristic_functions.simple_char_fn_im_div())
+    sthm(@characteristic_functions.thm("SIMPLE_CHAR_FN_IM_DIV"))
   })
   log.attempt("SIMPLE_RV_DIV", () => {
-    sthm(@characteristic_functions.simple_rv_div())
+    sthm(@characteristic_functions.thm("SIMPLE_RV_DIV"))
   })
   log.attempt("SIMPLE_RV_SUM_DIV", () => {
-    sthm(@characteristic_functions.simple_rv_sum_div())
+    sthm(@characteristic_functions.thm("SIMPLE_RV_SUM_DIV"))
   })
   log.attempt("CLT_CONVERGENCE_IN_DISTRIBUTION", () => {
-    sthm(@characteristic_functions.clt_convergence_in_distribution())
+    sthm(@characteristic_functions.thm("CLT_CONVERGENCE_IN_DISTRIBUTION"))
   })
   log.attempt("CDF_SIMPLE_AGREE", () => {
-    sthm(@characteristic_functions.cdf_simple_agree())
+    sthm(@characteristic_functions.thm("CDF_SIMPLE_AGREE"))
   })
   log.attempt("CHAR_FN_RE_SIMPLE", () => {
-    sthm(@characteristic_functions.char_fn_re_simple())
+    sthm(@characteristic_functions.thm("CHAR_FN_RE_SIMPLE"))
   })
   log.attempt("CHAR_FN_IM_SIMPLE", () => {
-    sthm(@characteristic_functions.char_fn_im_simple())
+    sthm(@characteristic_functions.thm("CHAR_FN_IM_SIMPLE"))
   })
-  log.attempt("GENERAL_CLT", () => sthm(@characteristic_functions.general_clt()))
+  log.attempt("GENERAL_CLT", () => sthm(@characteristic_functions.thm("GENERAL_CLT")))
   log.attempt("SIMPLE_RV_CDF_DECOMPOSE", () => {
-    sthm(@characteristic_functions.simple_rv_cdf_decompose())
+    sthm(@characteristic_functions.thm("SIMPLE_RV_CDF_DECOMPOSE"))
   })
   log.attempt("SIMPLE_RV_CDF_AS_SUM", () => {
-    sthm(@characteristic_functions.simple_rv_cdf_as_sum())
+    sthm(@characteristic_functions.thm("SIMPLE_RV_CDF_AS_SUM"))
   })
   log.attempt("SIMPLE_RV_JOINT_CDF_AS_DOUBLE_SUM", () => {
-    sthm(@characteristic_functions.simple_rv_joint_cdf_as_double_sum())
+    sthm(@characteristic_functions.thm("SIMPLE_RV_JOINT_CDF_AS_DOUBLE_SUM"))
   })
   log.attempt("MUTUALLY_INDEP_RV_IMP_INDEP_RV", () => {
-    sthm(@characteristic_functions.mutually_indep_rv_imp_indep_rv())
+    sthm(@characteristic_functions.thm("MUTUALLY_INDEP_RV_IMP_INDEP_RV"))
   })
   log.attempt("RV_SIGMA_ATOM_INDEP_POINT_MASS", () => {
-    sthm(@characteristic_functions.rv_sigma_atom_indep_point_mass())
+    sthm(@characteristic_functions.thm("RV_SIGMA_ATOM_INDEP_POINT_MASS"))
   })
   log.attempt("RV_SIGMA_ATOM_INDEP_CDF", () => {
-    sthm(@characteristic_functions.rv_sigma_atom_indep_cdf())
+    sthm(@characteristic_functions.thm("RV_SIGMA_ATOM_INDEP_CDF"))
   })
   log.attempt("MUTUALLY_INDEP_RV_SUM_INDEP_RV", () => {
-    sthm(@characteristic_functions.mutually_indep_rv_sum_indep_rv())
+    sthm(@characteristic_functions.thm("MUTUALLY_INDEP_RV_SUM_INDEP_RV"))
   })
   log.attempt("GENERAL_CLT_MUTUAL", () => {
-    sthm(@characteristic_functions.general_clt_mutual())
+    sthm(@characteristic_functions.thm("GENERAL_CLT_MUTUAL"))
   })
   log.attempt("RV_SIGMA_ATOM_INDEP_POINT_MASS_GEN", () => {
-    sthm(@characteristic_functions.rv_sigma_atom_indep_point_mass_gen())
+    sthm(@characteristic_functions.thm("RV_SIGMA_ATOM_INDEP_POINT_MASS_GEN"))
   })
   log.attempt("INDEP_RV_SIGMA_EVENT_POINT_MASS", () => {
-    sthm(@characteristic_functions.indep_rv_sigma_event_point_mass())
+    sthm(@characteristic_functions.thm("INDEP_RV_SIGMA_EVENT_POINT_MASS"))
   })
   log.attempt("INDEP_RV_SIGMA_EVENT_CDF", () => {
-    sthm(@characteristic_functions.indep_rv_sigma_event_cdf())
+    sthm(@characteristic_functions.thm("INDEP_RV_SIGMA_EVENT_CDF"))
   })
   log.attempt("INDEP_RV_RV_SIGMA_SIMPLE", () => {
-    sthm(@characteristic_functions.indep_rv_rv_sigma_simple())
+    sthm(@characteristic_functions.thm("INDEP_RV_RV_SIGMA_SIMPLE"))
   })
   log.attempt("KOLMOGOROV_CROSS_TERM_VANISH", () => {
-    sthm(@characteristic_functions.kolmogorov_cross_term_vanish())
+    sthm(@characteristic_functions.thm("KOLMOGOROV_CROSS_TERM_VANISH"))
   })
   log.attempt("KOLMOGOROV_MAXIMAL_INEQ_INDEP", () => {
-    sthm(@characteristic_functions.kolmogorov_maximal_ineq_indep())
+    sthm(@characteristic_functions.thm("KOLMOGOROV_MAXIMAL_INEQ_INDEP"))
   })
   log.attempt("STRICTLY_INCREASING_COMPOSE", () => {
-    sthm(@characteristic_functions.strictly_increasing_compose())
+    sthm(@characteristic_functions.thm("STRICTLY_INCREASING_COMPOSE"))
   })
   log.attempt("DIAGONAL_BOUNDED_CONVERGENCE", () => {
-    sthm(@characteristic_functions.diagonal_bounded_convergence())
+    sthm(@characteristic_functions.thm("DIAGONAL_BOUNDED_CONVERGENCE"))
   })
-  log.attempt("dist_fn_seq", () => sthm(@characteristic_functions.dist_fn_seq()))
+  log.attempt("dist_fn_seq", () => sthm(@characteristic_functions.thm("dist_fn_seq")))
   log.attempt("HELLY_RATIONAL_CONVERGENCE", () => {
-    sthm(@characteristic_functions.helly_rational_convergence())
+    sthm(@characteristic_functions.thm("HELLY_RATIONAL_CONVERGENCE"))
   })
-  log.attempt("helly_limit", () => sthm(@characteristic_functions.helly_limit()))
+  log.attempt("helly_limit", () => sthm(@characteristic_functions.thm("helly_limit")))
   log.attempt("HELLY_LIMIT_SET_PROPS", () => {
-    sthm(@characteristic_functions.helly_limit_set_props())
+    sthm(@characteristic_functions.thm("HELLY_LIMIT_SET_PROPS"))
   })
   log.attempt("HELLY_LIMIT_BOUNDS", () => {
-    sthm(@characteristic_functions.helly_limit_bounds())
+    sthm(@characteristic_functions.thm("HELLY_LIMIT_BOUNDS"))
   })
   log.attempt("HELLY_LIMIT_MONO", () => {
-    sthm(@characteristic_functions.helly_limit_mono())
+    sthm(@characteristic_functions.thm("HELLY_LIMIT_MONO"))
   })
   log.attempt("HELLY_LIMIT_APPROACH", () => {
-    sthm(@characteristic_functions.helly_limit_approach())
+    sthm(@characteristic_functions.thm("HELLY_LIMIT_APPROACH"))
   })
   log.attempt("HELLY_LIMIT_LE_RATIONAL", () => {
-    sthm(@characteristic_functions.helly_limit_le_rational())
+    sthm(@characteristic_functions.thm("HELLY_LIMIT_LE_RATIONAL"))
   })
   log.attempt("HELLY_SELECTION_THEOREM", () => {
-    sthm(@characteristic_functions.helly_selection_theorem())
+    sthm(@characteristic_functions.thm("HELLY_SELECTION_THEOREM"))
   })
   log.attempt("tight_sequence", () => {
-    sthm(@characteristic_functions.tight_sequence())
+    sthm(@characteristic_functions.thm("tight_sequence"))
   })
   log.attempt("TIGHT_HELLY_LIMIT_PROPER", () => {
-    sthm(@characteristic_functions.tight_helly_limit_proper())
+    sthm(@characteristic_functions.thm("TIGHT_HELLY_LIMIT_PROPER"))
   })
   log.attempt("CDF_BOUNDS_FROM_TIGHTNESS", () => {
-    sthm(@characteristic_functions.cdf_bounds_from_tightness())
+    sthm(@characteristic_functions.thm("CDF_BOUNDS_FROM_TIGHTNESS"))
   })
   log.attempt("ABS_GE_IN_EVENTS", () => {
-    sthm(@characteristic_functions.abs_ge_in_events())
+    sthm(@characteristic_functions.thm("ABS_GE_IN_EVENTS"))
   })
   log.attempt("PROHOROV_FORWARD_SIMPLE", () => {
-    sthm(@characteristic_functions.prohorov_forward_simple())
+    sthm(@characteristic_functions.thm("PROHOROV_FORWARD_SIMPLE"))
   })
   log.attempt("SUM_TELESCOPE_ALT", () => {
-    sthm(@characteristic_functions.sum_telescope_alt())
+    sthm(@characteristic_functions.thm("SUM_TELESCOPE_ALT"))
   })
   log.attempt("MONOTONE_SMALL_OSC_SUBINTERVAL", () => {
-    sthm(@characteristic_functions.monotone_small_osc_subinterval())
+    sthm(@characteristic_functions.thm("MONOTONE_SMALL_OSC_SUBINTERVAL"))
   })
   log.attempt("MONOTONE_CONTINUITY_DENSE", () => {
-    sthm(@characteristic_functions.monotone_continuity_dense())
+    sthm(@characteristic_functions.thm("MONOTONE_CONTINUITY_DENSE"))
   })
   log.attempt("converges_in_distribution", () => {
-    sthm(@characteristic_functions.converges_in_distribution())
+    sthm(@characteristic_functions.thm("converges_in_distribution"))
   })
   log.attempt("SINC_CONTINUOUS", () => {
-    sthm(@characteristic_functions.sinc_continuous())
+    sthm(@characteristic_functions.thm("SINC_CONTINUOUS"))
   })
-  log.attempt("SINC_BOUND", () => sthm(@characteristic_functions.sinc_bound()))
+  log.attempt("SINC_BOUND", () => sthm(@characteristic_functions.thm("SINC_BOUND")))
   log.attempt("SINC_INTEGRABLE", () => {
-    sthm(@characteristic_functions.sinc_integrable())
+    sthm(@characteristic_functions.thm("SINC_INTEGRABLE"))
   })
   log.attempt("INTEGRAL_INV_1_T", () => {
-    sthm(@characteristic_functions.integral_inv_1_t())
+    sthm(@characteristic_functions.thm("INTEGRAL_INV_1_T"))
   })
   log.attempt("SINC_ABS_INTEGRAL_BOUND_LOG", () => {
-    sthm(@characteristic_functions.sinc_abs_integral_bound_log())
+    sthm(@characteristic_functions.thm("SINC_ABS_INTEGRAL_BOUND_LOG"))
   })
   log.attempt("TRIG_POLY_EXPECTATION_DIFF", () => {
-    sthm(@characteristic_functions.trig_poly_expectation_diff())
+    sthm(@characteristic_functions.thm("TRIG_POLY_EXPECTATION_DIFF"))
   })
   log.attempt("TRIG_POLY_EXPECTATION_DIFF_BOUND", () => {
-    sthm(@characteristic_functions.trig_poly_expectation_diff_bound())
+    sthm(@characteristic_functions.thm("TRIG_POLY_EXPECTATION_DIFF_BOUND"))
   })
   log.attempt("CLAMP_LIPSCHITZ", () => {
-    sthm(@characteristic_functions.clamp_lipschitz())
+    sthm(@characteristic_functions.thm("CLAMP_LIPSCHITZ"))
   })
   log.attempt("TRAPEZOIDAL_CONTINUOUS", () => {
-    sthm(@characteristic_functions.trapezoidal_continuous())
+    sthm(@characteristic_functions.thm("TRAPEZOIDAL_CONTINUOUS"))
   })
   log.attempt("SIMPLE_CDF_UPPER_TRAPEZOIDAL", () => {
-    sthm(@characteristic_functions.simple_cdf_upper_trapezoidal())
+    sthm(@characteristic_functions.thm("SIMPLE_CDF_UPPER_TRAPEZOIDAL"))
   })
   log.attempt("GAUSSIAN_TRAPEZOIDAL_BOUND", () => {
-    sthm(@characteristic_functions.gaussian_trapezoidal_bound())
+    sthm(@characteristic_functions.thm("GAUSSIAN_TRAPEZOIDAL_BOUND"))
   })
   log.attempt("STD_NORMAL_CDF_LIPSCHITZ", () => {
-    sthm(@characteristic_functions.std_normal_cdf_lipschitz())
+    sthm(@characteristic_functions.thm("STD_NORMAL_CDF_LIPSCHITZ"))
   })
   log.attempt("QUANTITATIVE_CDF_UPPER", () => {
-    sthm(@characteristic_functions.quantitative_cdf_upper())
+    sthm(@characteristic_functions.thm("QUANTITATIVE_CDF_UPPER"))
   })
   log.attempt("TRAPEZOIDAL_LOWER_CONTINUOUS", () => {
-    sthm(@characteristic_functions.trapezoidal_lower_continuous())
+    sthm(@characteristic_functions.thm("TRAPEZOIDAL_LOWER_CONTINUOUS"))
   })
   log.attempt("SIMPLE_CDF_LOWER_TRAPEZOIDAL", () => {
-    sthm(@characteristic_functions.simple_cdf_lower_trapezoidal())
+    sthm(@characteristic_functions.thm("SIMPLE_CDF_LOWER_TRAPEZOIDAL"))
   })
   log.attempt("GAUSSIAN_TRAPEZOIDAL_LOWER_BOUND", () => {
-    sthm(@characteristic_functions.gaussian_trapezoidal_lower_bound())
+    sthm(@characteristic_functions.thm("GAUSSIAN_TRAPEZOIDAL_LOWER_BOUND"))
   })
   log.attempt("QUANTITATIVE_CDF_LOWER", () => {
-    sthm(@characteristic_functions.quantitative_cdf_lower())
+    sthm(@characteristic_functions.thm("QUANTITATIVE_CDF_LOWER"))
   })
-  log.attempt("LAPLACE_SIN", () => sthm(@characteristic_functions.laplace_sin()))
+  log.attempt("LAPLACE_SIN", () => sthm(@characteristic_functions.thm("LAPLACE_SIN")))
   log.attempt("EXP_INTEGRAL_REP", () => {
-    sthm(@characteristic_functions.exp_integral_rep())
+    sthm(@characteristic_functions.thm("EXP_INTEGRAL_REP"))
   })
   log.attempt("INTEGRAL_INV_ONE_PLUS_SQ", () => {
-    sthm(@characteristic_functions.integral_inv_one_plus_sq())
+    sthm(@characteristic_functions.thm("INTEGRAL_INV_ONE_PLUS_SQ"))
   })
   log.attempt("SIN_EXP_2D_CONTINUOUS", () => {
-    sthm(@characteristic_functions.sin_exp_2d_continuous())
+    sthm(@characteristic_functions.thm("SIN_EXP_2D_CONTINUOUS"))
   })
   log.attempt("SIN_EXP_FUBINI", () => {
-    sthm(@characteristic_functions.sin_exp_fubini())
+    sthm(@characteristic_functions.thm("SIN_EXP_FUBINI"))
   })
   log.attempt("LIFT_INTEGRAL_BRIDGE", () => {
-    sthm(@characteristic_functions.lift_integral_bridge())
+    sthm(@characteristic_functions.thm("LIFT_INTEGRAL_BRIDGE"))
   })
   log.attempt("INNER_INTEGRAL_U", () => {
-    sthm(@characteristic_functions.inner_integral_u())
+    sthm(@characteristic_functions.thm("INNER_INTEGRAL_U"))
   })
   log.attempt("INNER_INTEGRAL_T", () => {
-    sthm(@characteristic_functions.inner_integral_t())
+    sthm(@characteristic_functions.thm("INNER_INTEGRAL_T"))
   })
-  log.attempt("SINC_EXP_EQ", () => sthm(@characteristic_functions.sinc_exp_eq()))
+  log.attempt("SINC_EXP_EQ", () => sthm(@characteristic_functions.thm("SINC_EXP_EQ")))
   log.attempt("LHS_INTEGRABLE", () => {
-    sthm(@characteristic_functions.lhs_integrable())
+    sthm(@characteristic_functions.thm("LHS_INTEGRABLE"))
   })
   log.attempt("RHS_INTEGRABLE", () => {
-    sthm(@characteristic_functions.rhs_integrable())
+    sthm(@characteristic_functions.thm("RHS_INTEGRABLE"))
   })
   log.attempt("SINC_INTEGRAL_IDENTITY", () => {
-    sthm(@characteristic_functions.sinc_integral_identity())
+    sthm(@characteristic_functions.thm("SINC_INTEGRAL_IDENTITY"))
   })
   log.attempt("SINC_INTEGRAL_SPLIT", () => {
-    sthm(@characteristic_functions.sinc_integral_split())
+    sthm(@characteristic_functions.thm("SINC_INTEGRAL_SPLIT"))
   })
   log.attempt("SINC_INV_INTEGRABLE", () => {
-    sthm(@characteristic_functions.sinc_inv_integrable())
+    sthm(@characteristic_functions.thm("SINC_INV_INTEGRABLE"))
   })
   log.attempt("SINC_EXP_DECAY_INTEGRABLE", () => {
-    sthm(@characteristic_functions.sinc_exp_decay_integrable())
+    sthm(@characteristic_functions.thm("SINC_EXP_DECAY_INTEGRABLE"))
   })
   log.attempt("SINC_DECOMPOSITION", () => {
-    sthm(@characteristic_functions.sinc_decomposition())
+    sthm(@characteristic_functions.thm("SINC_DECOMPOSITION"))
   })
   log.attempt("EXP_DECAY_INTEGRAL", () => {
-    sthm(@characteristic_functions.exp_decay_integral())
+    sthm(@characteristic_functions.thm("EXP_DECAY_INTEGRAL"))
   })
   log.attempt("SINC_EXP_DECAY_BOUND", () => {
-    sthm(@characteristic_functions.sinc_exp_decay_bound())
+    sthm(@characteristic_functions.thm("SINC_EXP_DECAY_BOUND"))
   })
   log.attempt("ATN_PI2_BOUND", () => {
-    sthm(@characteristic_functions.atn_pi2_bound())
+    sthm(@characteristic_functions.thm("ATN_PI2_BOUND"))
   })
   log.attempt("ERROR_INTEGRAL_BOUND", () => {
-    sthm(@characteristic_functions.error_integral_bound())
+    sthm(@characteristic_functions.thm("ERROR_INTEGRAL_BOUND"))
   })
   log.attempt("SINC_INTEGRAL_BOUND", () => {
-    sthm(@characteristic_functions.sinc_integral_bound())
+    sthm(@characteristic_functions.thm("SINC_INTEGRAL_BOUND"))
   })
   log.attempt("DIRICHLET_INTEGRAL", () => {
-    sthm(@characteristic_functions.dirichlet_integral())
+    sthm(@characteristic_functions.thm("DIRICHLET_INTEGRAL"))
   })
   log.attempt("DIRICHLET_TAIL_BOUND", () => {
-    sthm(@characteristic_functions.dirichlet_tail_bound())
+    sthm(@characteristic_functions.thm("DIRICHLET_TAIL_BOUND"))
   })
   log.attempt("SIN_SQUARED_IBP", () => {
-    sthm(@characteristic_functions.sin_squared_ibp())
+    sthm(@characteristic_functions.thm("SIN_SQUARED_IBP"))
   })
   log.attempt("SIN2X_INV_X_SUBSTITUTION", () => {
-    sthm(@characteristic_functions.sin2x_inv_x_substitution())
+    sthm(@characteristic_functions.thm("SIN2X_INV_X_SUBSTITUTION"))
   })
   log.attempt("SINC_SQUARED_CONTINUOUS", () => {
-    sthm(@characteristic_functions.sinc_squared_continuous())
+    sthm(@characteristic_functions.thm("SINC_SQUARED_CONTINUOUS"))
   })
   log.attempt("SINC_SQUARED_LE_ONE", () => {
-    sthm(@characteristic_functions.sinc_squared_le_one())
+    sthm(@characteristic_functions.thm("SINC_SQUARED_LE_ONE"))
   })
-  log.attempt("SINC_LE_ONE", () => sthm(@characteristic_functions.sinc_le_one()))
+  log.attempt("SINC_LE_ONE", () => sthm(@characteristic_functions.thm("SINC_LE_ONE")))
   log.attempt("SIN_SQUARED_INV_LE", () => {
-    sthm(@characteristic_functions.sin_squared_inv_le())
+    sthm(@characteristic_functions.thm("SIN_SQUARED_INV_LE"))
   })
   log.attempt("SINC_MUL_INTEGRABLE", () => {
-    sthm(@characteristic_functions.sinc_mul_integrable())
+    sthm(@characteristic_functions.thm("SINC_MUL_INTEGRABLE"))
   })
   log.attempt("SINC_SQUARED_INTEGRABLE", () => {
-    sthm(@characteristic_functions.sinc_squared_integrable())
+    sthm(@characteristic_functions.thm("SINC_SQUARED_INTEGRABLE"))
   })
   log.attempt("SINC_SQUARED_IDENTITY", () => {
-    sthm(@characteristic_functions.sinc_squared_identity())
+    sthm(@characteristic_functions.thm("SINC_SQUARED_IDENTITY"))
   })
   log.attempt("SINC_SQUARED_INTEGRAL_BOUND", () => {
-    sthm(@characteristic_functions.sinc_squared_integral_bound())
+    sthm(@characteristic_functions.thm("SINC_SQUARED_INTEGRAL_BOUND"))
   })
   log.attempt("SINC_SQUARED_INTEGRAL", () => {
-    sthm(@characteristic_functions.sinc_squared_integral())
+    sthm(@characteristic_functions.thm("SINC_SQUARED_INTEGRAL"))
   })
   log.attempt("fejer_kernel_real", () => {
-    sthm(@characteristic_functions.fejer_kernel_real())
+    sthm(@characteristic_functions.thm("fejer_kernel_real"))
   })
   log.attempt("FEJER_KERNEL_REAL_POS", () => {
-    sthm(@characteristic_functions.fejer_kernel_real_pos())
+    sthm(@characteristic_functions.thm("FEJER_KERNEL_REAL_POS"))
   })
   log.attempt("FEJER_KERNEL_REAL_TAIL_BOUND", () => {
-    sthm(@characteristic_functions.fejer_kernel_real_tail_bound())
+    sthm(@characteristic_functions.thm("FEJER_KERNEL_REAL_TAIL_BOUND"))
   })
   log.attempt("SINC_SQUARED_HAS_REAL_INTEGRAL_UNIV", () => {
-    sthm(@characteristic_functions.sinc_squared_has_real_integral_univ())
+    sthm(@characteristic_functions.thm("SINC_SQUARED_HAS_REAL_INTEGRAL_UNIV"))
   })
   log.attempt("SINC_SQUARED_HAS_REAL_INTEGRAL_HALFLINE", () => {
-    sthm(@characteristic_functions.sinc_squared_has_real_integral_halfline())
+    sthm(@characteristic_functions.thm("SINC_SQUARED_HAS_REAL_INTEGRAL_HALFLINE"))
   })
   log.attempt("ONE_MINUS_COS_HAS_REAL_INTEGRAL_UNIV", () => {
-    sthm(@characteristic_functions.one_minus_cos_has_real_integral_univ())
+    sthm(@characteristic_functions.thm("ONE_MINUS_COS_HAS_REAL_INTEGRAL_UNIV"))
   })
   log.attempt("ONE_MINUS_COS_HAS_REAL_INTEGRAL_HALFLINE", () => {
-    sthm(@characteristic_functions.one_minus_cos_has_real_integral_halfline())
+    sthm(@characteristic_functions.thm("ONE_MINUS_COS_HAS_REAL_INTEGRAL_HALFLINE"))
   })
   log.attempt("ONE_MINUS_COS_SCALED_HAS_REAL_INTEGRAL_HALFLINE", () => {
     sthm(
-      @characteristic_functions.one_minus_cos_scaled_has_real_integral_halfline(),
+      @characteristic_functions.thm("ONE_MINUS_COS_SCALED_HAS_REAL_INTEGRAL_HALFLINE"),
     )
   })
   log.attempt("COS_DIFF_HAS_REAL_INTEGRAL_HALFLINE", () => {
-    sthm(@characteristic_functions.cos_diff_has_real_integral_halfline())
+    sthm(@characteristic_functions.thm("COS_DIFF_HAS_REAL_INTEGRAL_HALFLINE"))
   })
   log.attempt("COS_DIFF_HAS_REAL_INTEGRAL_HALFLINE_GEN", () => {
-    sthm(@characteristic_functions.cos_diff_has_real_integral_halfline_gen())
+    sthm(@characteristic_functions.thm("COS_DIFF_HAS_REAL_INTEGRAL_HALFLINE_GEN"))
   })
   log.attempt("COS_DIFF_HAS_REAL_INTEGRAL_HALFLINE_FULL", () => {
-    sthm(@characteristic_functions.cos_diff_has_real_integral_halfline_full())
+    sthm(@characteristic_functions.thm("COS_DIFF_HAS_REAL_INTEGRAL_HALFLINE_FULL"))
   })
   log.attempt("TRAPEZOIDAL_ALG_IDENTITY", () => {
-    sthm(@characteristic_functions.trapezoidal_alg_identity())
+    sthm(@characteristic_functions.thm("TRAPEZOIDAL_ALG_IDENTITY"))
   })
   log.attempt("TRAPEZOIDAL_FOURIER_IDENTITY", () => {
-    sthm(@characteristic_functions.trapezoidal_fourier_identity())
+    sthm(@characteristic_functions.thm("TRAPEZOIDAL_FOURIER_IDENTITY"))
   })
   log.attempt("TRIG_COS_DIFF_EXPAND", () => {
-    sthm(@characteristic_functions.trig_cos_diff_expand())
+    sthm(@characteristic_functions.thm("TRIG_COS_DIFF_EXPAND"))
   })
   log.attempt("SUM_TRIG_FACTOR", () => {
-    sthm(@characteristic_functions.sum_trig_factor())
+    sthm(@characteristic_functions.thm("SUM_TRIG_FACTOR"))
   })
   log.attempt("SIMPLE_EXPECTATION_TRAPEZOIDAL_FOURIER", () => {
-    sthm(@characteristic_functions.simple_expectation_trapezoidal_fourier())
+    sthm(@characteristic_functions.thm("SIMPLE_EXPECTATION_TRAPEZOIDAL_FOURIER"))
   })
   log.attempt("FEJER_KERNEL_REAL_EQ_SINC_SQUARED", () => {
-    sthm(@characteristic_functions.fejer_kernel_real_eq_sinc_squared())
+    sthm(@characteristic_functions.thm("FEJER_KERNEL_REAL_EQ_SINC_SQUARED"))
   })
   log.attempt("FEJER_KERNEL_REAL_INTEGRAL", () => {
-    sthm(@characteristic_functions.fejer_kernel_real_integral())
+    sthm(@characteristic_functions.thm("FEJER_KERNEL_REAL_INTEGRAL"))
   })
   log.attempt("COS_HAS_REAL_INTEGRAL", () => {
-    sthm(@characteristic_functions.cos_has_real_integral())
+    sthm(@characteristic_functions.thm("COS_HAS_REAL_INTEGRAL"))
   })
   log.attempt("T_COS_HAS_REAL_INTEGRAL", () => {
-    sthm(@characteristic_functions.t_cos_has_real_integral())
+    sthm(@characteristic_functions.thm("T_COS_HAS_REAL_INTEGRAL"))
   })
   log.attempt("FEJER_KERNEL_REAL_COSINE", () => {
-    sthm(@characteristic_functions.fejer_kernel_real_cosine())
+    sthm(@characteristic_functions.thm("FEJER_KERNEL_REAL_COSINE"))
   })
   log.attempt("SIMPLE_CHAR_FN_RE_CONTINUOUS", () => {
-    sthm(@characteristic_functions.simple_char_fn_re_continuous())
+    sthm(@characteristic_functions.thm("SIMPLE_CHAR_FN_RE_CONTINUOUS"))
   })
   log.attempt("SIMPLE_CHAR_FN_IM_CONTINUOUS", () => {
-    sthm(@characteristic_functions.simple_char_fn_im_continuous())
+    sthm(@characteristic_functions.thm("SIMPLE_CHAR_FN_IM_CONTINUOUS"))
   })
   log.attempt("SMOOTHING_INTEGRAND_MEASURABLE", () => {
-    sthm(@characteristic_functions.smoothing_integrand_measurable())
+    sthm(@characteristic_functions.thm("SMOOTHING_INTEGRAND_MEASURABLE"))
   })
   log.attempt("SMOOTHING_INTEGRAND_INTEGRABLE", () => {
-    sthm(@characteristic_functions.smoothing_integrand_integrable())
+    sthm(@characteristic_functions.thm("SMOOTHING_INTEGRAND_INTEGRABLE"))
   })
   log.attempt("COS_LIPSCHITZ", () => {
-    sthm(@characteristic_functions.cos_lipschitz())
+    sthm(@characteristic_functions.thm("COS_LIPSCHITZ"))
   })
   log.attempt("SIN_LIPSCHITZ", () => {
-    sthm(@characteristic_functions.sin_lipschitz())
+    sthm(@characteristic_functions.thm("SIN_LIPSCHITZ"))
   })
   // END generated theorem list
   let _ = @term_syntax.parse_term

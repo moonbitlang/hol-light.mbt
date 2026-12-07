@@ -4,15 +4,9 @@
 let thm_store : @theory.Store = @theory.store("Rqe/defs")
 
 ///|
-/// `sign_INDUCT`
-pub fn sign_induct() -> @kernel.Thm {
-  thm_store.get("sign_INDUCT")
-}
-
-///|
-/// `sign_RECURSION`
-pub fn sign_recursion() -> @kernel.Thm {
-  thm_store.get("sign_RECURSION")
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
 }
 
 ///|
@@ -27,14 +21,8 @@ fn step_1() -> Unit raise {
 /// SIGN_CASES
 fn step_2() -> Unit raise {
   let t1 = @simp.rewrite_tac(@list.List([]))
-  let t2 = @list.List([@tactics.match_mp_tac(sign_induct()), t1])
+  let t2 = @list.List([@tactics.match_mp_tac(thm_store.get("sign_INDUCT")), t1])
   thm_store.set("SIGN_CASES", @rqe_tactics_ext.prove_by_refinement(@term_syntax.parse_term("∀ s : Sign, s == Pos || s == Neg || s == Zero || s == Nonzero || s == Unknown"), t2))
-}
-
-///|
-/// `SIGN_CASES`
-pub fn sign_cases() -> @kernel.Thm {
-  thm_store.get("SIGN_CASES")
 }
 
 ///|
@@ -101,13 +89,7 @@ fn step_3() -> Unit raise {
 /// interpsign
 fn step_4() -> Unit raise {
   let t7 = @term_syntax.parse_term("(interpsign : ((Real) -> Bool, (Real) -> Real, Sign) -> Bool)((set : (Real) -> Bool), (ply : (Real) -> Real), Zero) == (∀ x : Real, set(x) → ply(x) == real_of_num(0)) && interpsign(set, ply, Pos) == (∀ x : Real, set(x) → ply(x) > real_of_num(0)) && interpsign(set, ply, Neg) == (∀ x : Real, set(x) → ply(x) < real_of_num(0)) && interpsign(set, ply, Nonzero) == (∀ x : Real, set(x) → op_lt_gt(ply(x), real_of_num(0))) && interpsign(set, ply, Unknown) == (∀ x : Real, set(x) → ply(x) == ply(x))")
-  thm_store.set("interpsign", @recursion.new_recursive_definition(sign_recursion())(t7))
-}
-
-///|
-/// `interpsign`
-pub fn interpsign() -> @kernel.Thm {
-  thm_store.get("interpsign")
+  thm_store.set("interpsign", @recursion.new_recursive_definition(thm_store.get("sign_RECURSION"))(t7))
 }
 
 ///|
@@ -149,28 +131,16 @@ fn step_6() -> Unit raise {
 }
 
 ///|
-/// `interpsigns`
-pub fn interpsigns() -> @kernel.Thm {
-  thm_store.get("interpsigns")
-}
-
-///|
 /// t0
 fn step_7() -> Unit raise {
   thm_store.set("t0", @class.taut(@term_syntax.parse_term("((a : Bool) && true) == a")))
 }
 
 ///|
-/// `t0`
-pub fn t0() -> @kernel.Thm {
-  thm_store.get("t0")
-}
-
-///|
 /// `interpsigns_thms`
 pub fn interpsigns_thms(x10 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
   let interpthm = x10
-  let ret = @lib.map(@equal.beta_rule, @bool.conjuncts_rule(@simp.pure_rewrite_rule(@list.List([interpsign(), interpsigns(), @lists.all2(), t0()]))(interpthm)))
+  let ret = @lib.map(@equal.beta_rule, @bool.conjuncts_rule(@simp.pure_rewrite_rule(@list.List([thm_store.get("interpsign"), thm_store.get("interpsigns"), @lists.thm("ALL2"), thm_store.get("t0")]))(interpthm)))
   ret
 }
 
@@ -178,7 +148,7 @@ pub fn interpsigns_thms(x10 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
 /// `interpsigns_thms2`
 pub fn interpsigns_thms2(x11 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
   let interpthm = x11
-  @bool.conjuncts_rule(@simp.pure_rewrite_rule(@list.List([interpsigns(), @lists.all2(), t0()]))(interpthm))
+  @bool.conjuncts_rule(@simp.pure_rewrite_rule(@list.List([thm_store.get("interpsigns"), @lists.thm("ALL2"), thm_store.get("t0")]))(interpthm))
 }
 
 ///|
@@ -216,38 +186,26 @@ pub fn dest_interpsigns(x12 : @kernel.Thm) -> ((@kernel.Term, @kernel.Term, @ker
 ///|
 /// interp_sing
 fn step_9() -> Unit raise {
-  let t14 = @simp.rewrite_tac(@list.List([interpsigns(), @lists.all2()]))
+  let t14 = @simp.rewrite_tac(@list.List([thm_store.get("interpsigns"), @lists.thm("ALL2")]))
   thm_store.set("interp_sing", @tactics.prove(@term_syntax.parse_term("interpsign((set : (Real) -> Bool), (p : (Real) -> Real), (s : Sign)) == interpsigns([p], set, [s])"), t14))
-}
-
-///|
-/// `interp_sing`
-pub fn interp_sing() -> @kernel.Thm {
-  thm_store.get("interp_sing")
 }
 
 ///|
 /// interp_doub
 fn step_10() -> Unit raise {
-  let t15 = @meson.asm_meson_tac(@list.List([interpsigns(), @lists.all2()]))
+  let t15 = @meson.asm_meson_tac(@list.List([thm_store.get("interpsigns"), @lists.thm("ALL2")]))
   thm_store.set("interp_doub", @tactics.prove(@term_syntax.parse_term("interpsigns([(p1 : (Real) -> Real)], (set : (Real) -> Bool), [(s1 : Sign)]) → interpsigns((pl : List[(Real) -> Real]), set, (sl : List[Sign])) → interpsigns(CONS(p1, pl), set, CONS(s1, sl))"), t15))
-}
-
-///|
-/// `interp_doub`
-pub fn interp_doub() -> @kernel.Thm {
-  thm_store.get("interp_doub")
 }
 
 ///|
 /// `mk_interpsigns`
 pub fn mk_interpsigns(x16 : @list.List[@kernel.Thm]) -> @kernel.Thm raise {
   let thms = x16
-  let thms_p = @lib.map(@simp.pure_rewrite_rule(@list.List([interp_sing()])), thms)
+  let thms_p = @lib.map(@simp.pure_rewrite_rule(@list.List([thm_store.get("interp_sing")])), thms)
   @lib.end_itlist(fn(x17 : @kernel.Thm, x18 : @kernel.Thm) -> @kernel.Thm raise {
     let t1 = x17
     let t2 = x18
-    @rqe_tactics_ext.match_mpl(@list.List([interp_doub(), t1, t2]))
+    @rqe_tactics_ext.match_mpl(@list.List([thm_store.get("interp_doub"), t1, t2]))
   }, thms_p)
 }
 
@@ -255,13 +213,7 @@ pub fn mk_interpsigns(x16 : @list.List[@kernel.Thm]) -> @kernel.Thm raise {
 /// partition_line
 fn step_11() -> Unit raise {
   let t19 = @term_syntax.parse_term("(partition_line : (List[Real]) -> List[(Real) -> Bool])(NIL) == [(x : Real) => true] && partition_line(CONS((h : Real), (t : List[Real]))) == (if t == NIL { [(x : Real) => x < h, (x : Real) => x == h, (x : Real) => h < x] } else { APPEND([(x : Real) => x < h, (x : Real) => x == h, (x : Real) => h < x && x < HD(t)], TL(partition_line(t))) })")
-  thm_store.set("partition_line", @recursion.new_recursive_definition(@ind_types.list_recursion())(t19))
-}
-
-///|
-/// `partition_line`
-pub fn partition_line() -> @kernel.Thm {
-  thm_store.get("partition_line")
+  thm_store.set("partition_line", @recursion.new_recursive_definition(@ind_types.thm("list_RECURSION"))(t19))
 }
 
 ///|
@@ -337,19 +289,13 @@ pub fn partition_line_conv(x24 : @kernel.Term) -> @kernel.Thm raise {
   let ptm = @kernel.mk_comb(part_line_tm(), pts)
   let ltm = @lists.mk_list(make_partition_list(@basics.dest_list(pts)), real_bool_ty())
   let tm = @basics.mk_eq(ptm, ltm)
-  @tactics.prove(tm, @simp.rewrite_tac(@list.List([partition_line(), @lists.append(), @class.cond_clauses(), @lists.not_cons_nil(), @lists.tl(), @lists.hd()])))
+  @tactics.prove(tm, @simp.rewrite_tac(@list.List([thm_store.get("partition_line"), @lists.thm("APPEND"), @class.thm("COND_CLAUSES"), @lists.thm("NOT_CONS_NIL"), @lists.thm("TL"), @lists.thm("HD")])))
 }
 
 ///|
 /// interpmat
 fn step_15() -> Unit raise {
   thm_store.set("interpmat", @pair.new_definition(@term_syntax.parse_term("(interpmat : (List[Real], List[(Real) -> Real], List[List[Sign]]) -> Bool)((ptl : List[Real]), (polyl : List[(Real) -> Real]), (signll : List[List[Sign]])) == (real_ordered_list(ptl) && ALL2(interpsigns(polyl), partition_line(ptl), signll))")))
-}
-
-///|
-/// `interpmat`
-pub fn interpmat() -> @kernel.Thm {
-  thm_store.get("interpmat")
 }
 
 ///|
@@ -398,7 +344,7 @@ pub fn dest_interpmat(x : @kernel.Term) -> ((@kernel.Term, @kernel.Term, @kernel
 /// `interpmat_thms`
 pub fn interpmat_thms(x26 : @kernel.Thm) -> ((@kernel.Thm, @kernel.Thm)) raise {
   let thm = x26
-  match @bool.conjuncts_rule(@simp.pure_rewrite_rule(@list.List([interpmat()]))(thm)) {
+  match @bool.conjuncts_rule(@simp.pure_rewrite_rule(@list.List([thm_store.get("interpmat")]))(thm)) {
     More(rol_thm, tail=More(interpsigns_thm, tail=Empty)) => (rol_thm, interpsigns_thm)
     _ => raise @lib.MatchFailure("tscript.ml:201")
   }
@@ -410,7 +356,7 @@ pub fn mk_interpmat_thm(x27 : @kernel.Thm, x28 : @kernel.Thm) -> @kernel.Thm rai
   let rol_thm = x27
   let all_thm = x28
   let t29 = @bool.conj(rol_thm, all_thm)
-  let ret = @simp.rewrite_rule(@list.List([@equal.gsym(interpmat())]))(t29)
+  let ret = @simp.rewrite_rule(@list.List([@equal.gsym(thm_store.get("interpmat"))]))(t29)
   let (l, _) = @basics.strip_comb(@kernel.concl(ret))
   if !((l == interpmat_tm())) {
     raise Failure("mk_interpmat")
@@ -422,26 +368,14 @@ pub fn mk_interpmat_thm(x27 : @kernel.Thm, x28 : @kernel.Thm) -> @kernel.Thm rai
 ///|
 /// all2_thm0
 fn step_18() -> Unit raise {
-  thm_store.set("all2_thm0", @bool.gen_all(@bool.eqt_elim(@lib.hd(@bool.conjuncts_rule(@lists.all2())))))
-}
-
-///|
-/// `all2_thm0`
-pub fn all2_thm0() -> @kernel.Thm {
-  thm_store.get("all2_thm0")
+  thm_store.set("all2_thm0", @bool.gen_all(@bool.eqt_elim(@lib.hd(@bool.conjuncts_rule(@lists.thm("ALL2"))))))
 }
 
 ///|
 /// all2_thm
 fn step_19() -> Unit raise {
-  let t30 = @bool.eq_imp_rule(@equal.gsym(@lib.last(@bool.conjuncts_rule(@lists.all2())))).0
-  thm_store.set("all2_thm", @bool.gen_all(@simp.rewrite_rule(@list.List([@basic.and_imp_thm()]))(t30)))
-}
-
-///|
-/// `all2_thm`
-pub fn all2_thm() -> @kernel.Thm {
-  thm_store.get("all2_thm")
+  let t30 = @bool.eq_imp_rule(@equal.gsym(@lib.last(@bool.conjuncts_rule(@lists.thm("ALL2"))))).0
+  thm_store.set("all2_thm", @bool.gen_all(@simp.rewrite_rule(@list.List([@basic.thm("AND_IMP_THM")]))(t30)))
 }
 
 ///|
@@ -450,11 +384,11 @@ pub fn mk_all2_interpsigns(x31 : @kernel.Thm, x32 : @list.List[@kernel.Thm]) -> 
   let part_thm = x31
   let is_thms = x32
   let is_tm = @kernel.dest_comb(@kernel.dest_comb(@kernel.concl(@lib.hd(is_thms))).0).0
-  let all2_thm0_p = @bool.ispec(is_tm, all2_thm0())
+  let all2_thm0_p = @bool.ispec(is_tm, thm_store.get("all2_thm0"))
   let ret = @lib.itlist(fn(x33 : @kernel.Thm, x34 : @kernel.Thm) -> @kernel.Thm raise {
     let x = x33
     let y = x34
-    @rqe_tactics_ext.match_mpl(@list.List([all2_thm(), x, y]))
+    @rqe_tactics_ext.match_mpl(@list.List([thm_store.get("all2_thm"), x, y]))
   }, is_thms, all2_thm0_p)
   @simp.rewrite_rule(@list.List([@equal.gsym(part_thm)]))(ret)
 }

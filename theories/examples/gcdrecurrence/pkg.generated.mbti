@@ -6,43 +6,9 @@ import {
 }
 
 // Values
-pub fn divides_fib() -> @hol_light_kernel.Thm
-
-pub fn divides_mersenne() -> @hol_light_kernel.Thm
-
-pub fn divisors_recurrence() -> @hol_light_kernel.Thm
-
-pub fn fib() -> @hol_light_kernel.Thm
-
-pub fn fib_eq_0() -> @hol_light_kernel.Thm
-
-pub fn fib_eq_1() -> @hol_light_kernel.Thm
-
-pub fn fib_increases_le() -> @hol_light_kernel.Thm
-
-pub fn fib_increases_lt() -> @hol_light_kernel.Thm
-
-pub fn gcd_fib() -> @hol_light_kernel.Thm
-
-pub fn gcd_mersenne() -> @hol_light_kernel.Thm
-
-pub fn gcd_pelly() -> @hol_light_kernel.Thm
-
-pub fn gcd_recurrence() -> @hol_light_kernel.Thm
-
-pub fn induct_special() -> @hol_light_kernel.Thm
-
-pub fn int_divisors_recurrence() -> @hol_light_kernel.Thm
-
-pub fn int_gcd_recurrence() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
-pub fn pellx() -> @hol_light_kernel.Thm
-
-pub fn pelly() -> @hol_light_kernel.Thm
-
-pub fn pelly_increases() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

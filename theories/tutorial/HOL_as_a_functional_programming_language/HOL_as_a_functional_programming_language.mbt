@@ -4,6 +4,12 @@
 let thm_store : @theory.Store = @theory.store("Tutorial/HOL_as_a_functional_programming_language")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// `ite`
 #derive(Eq, Compare, Hash, Debug)
 pub(all) enum Ite {
@@ -34,18 +40,6 @@ pub fn norm_v1(x1 : Ite) -> Ite raise {
 }
 
 ///|
-/// `ite_INDUCT`
-pub fn ite_induct() -> @kernel.Thm {
-  thm_store.get("ite_INDUCT")
-}
-
-///|
-/// `ite_RECURSION`
-pub fn ite_recursion() -> @kernel.Thm {
-  thm_store.get("ite_RECURSION")
-}
-
-///|
 /// ite_INDUCT, ite_RECURSION
 fn step_1() -> Unit raise {
   let (ite_induct, ite_recursion) = @ind_types.define_type("enum Ite { False; True; Atomic(Num); Ite(Ite, Ite, Ite) }")
@@ -60,87 +54,51 @@ fn step_2() -> Unit raise {
 }
 
 ///|
-/// `eth`
-pub fn eth() -> @kernel.Thm {
-  thm_store.get("eth")
-}
-
-///|
 /// sizeof
 fn step_3() -> Unit raise {
   thm_store.set("sizeof", @define.define_(@term_syntax.parse_term("(sizeof : (Ite) -> Num)(False) == 1 && sizeof(True) == 1 && sizeof(Atomic((i : Num))) == 1 && sizeof(Ite((x : Ite), (y : Ite), (z : Ite))) == sizeof(x) * (1 + (sizeof(y) + sizeof(z)))")))
 }
 
 ///|
-/// `sizeof`
-pub fn sizeof_() -> @kernel.Thm {
-  thm_store.get("sizeof")
-}
-
-///|
 /// eth'
 fn step_4() -> Unit raise {
-  let t5 = @simp.rewrite_tac(@list.List([@wf.wf_measure(), @wf.measure_le(), @wf.measure(), sizeof_()]))
+  let t5 = @simp.rewrite_tac(@list.List([@wf.thm("WF_MEASURE"), @wf.thm("MEASURE_LE"), @wf.thm("MEASURE"), thm_store.get("sizeof")]))
   let t6 = @tactics.then_tac(@tactics.then_tac(@tactics.exists_tac(@term_syntax.parse_term("MEASURE(sizeof)")), t5), @int.arith_tac)
-  let th = @tactics.prove(@lib.hd(@kernel.hyp(eth())), t6)
-  thm_store.set("eth'", @bool.prove_hyp(th, eth()))
-}
-
-///|
-/// `eth'`
-pub fn eth_p() -> @kernel.Thm {
-  thm_store.get("eth'")
+  let th = @tactics.prove(@lib.hd(@kernel.hyp(thm_store.get("eth"))), t6)
+  thm_store.set("eth'", @bool.prove_hyp(th, thm_store.get("eth")))
 }
 
 ///|
 /// norm
 fn step_5() -> Unit raise {
-  thm_store.set("norm", @nums.new_specification(@list.List(["norm"]))(eth_p()))
-}
-
-///|
-/// `norm`
-pub fn norm() -> @kernel.Thm {
-  thm_store.get("norm")
+  thm_store.set("norm", @nums.new_specification(@list.List(["norm"]))(thm_store.get("eth'")))
 }
 
 ///|
 /// SIZEOF_INDUCT
 fn step_6() -> Unit raise {
-  let t7 = @bool.ispec(@term_syntax.parse_term("sizeof"), @wf.wf_measure())
-  thm_store.set("SIZEOF_INDUCT", @simp.rewrite_rule(@list.List([@wf.wf_ind(), @wf.measure()]))(t7))
-}
-
-///|
-/// `SIZEOF_INDUCT`
-pub fn sizeof_induct() -> @kernel.Thm {
-  thm_store.get("SIZEOF_INDUCT")
+  let t7 = @bool.ispec(@term_syntax.parse_term("sizeof"), @wf.thm("WF_MEASURE"))
+  thm_store.set("SIZEOF_INDUCT", @simp.rewrite_rule(@list.List([@wf.thm("WF_IND"), @wf.thm("MEASURE")]))(t7))
 }
 
 ///|
 /// SIZEOF_NZ
 fn step_7() -> Unit raise {
-  let t8 = @simp.simp_tac(@list.List([sizeof_(), @arith.add_eq_0(), @arith.mult_eq_0(), @calc_num.arith()]))
-  let t9 = @tactics.then_tac(@tactics.match_mp_tac(ite_induct()), t8)
+  let t8 = @simp.simp_tac(@list.List([thm_store.get("sizeof"), @arith.thm("ADD_EQ_0"), @arith.thm("MULT_EQ_0"), @calc_num.thm("ARITH")]))
+  let t9 = @tactics.then_tac(@tactics.match_mp_tac(thm_store.get("ite_INDUCT")), t8)
   thm_store.set("SIZEOF_NZ", @tactics.prove(@term_syntax.parse_term("∀ e : Ite, !(sizeof(e) == 0)"), t9))
-}
-
-///|
-/// `SIZEOF_NZ`
-pub fn sizeof_nz() -> @kernel.Thm {
-  thm_store.get("SIZEOF_NZ")
 }
 
 ///|
 /// ITE_INDUCT
 fn step_8() -> Unit raise {
-  let t28 = @simp.rewrite_tac(@list.List([@arith.mult_eq_0(), sizeof_nz()]))
+  let t28 = @simp.rewrite_tac(@list.List([@arith.thm("MULT_EQ_0"), thm_store.get("SIZEOF_NZ")]))
   let t27 = @tactics.match_mp_tac(@int.arith_rule(@term_syntax.parse_term("!((b : Num) == 0) && !((c : Num) == 0) → (a : Num) < b + a + c")))
-  let t26 = @simp.rewrite_tac(@list.List([@arith.add_assoc(), @arith.lt_add_rcancel()]))
-  let t25 = @simp.rewrite_tac(@list.List([@arith.mult_ac(), @arith.add_ac(), @arith.lt_add_lcancel()]))
-  let t24 = @simp.rewrite_tac(@list.List([@arith.left_add_distrib(), @arith.right_add_distrib(), @arith.mult_clauses()]))
+  let t26 = @simp.rewrite_tac(@list.List([@arith.thm("ADD_ASSOC"), @arith.thm("LT_ADD_RCANCEL")]))
+  let t25 = @simp.rewrite_tac(@list.List([@arith.thm("MULT_AC"), @arith.thm("ADD_AC"), @arith.thm("LT_ADD_LCANCEL")]))
+  let t24 = @simp.rewrite_tac(@list.List([@arith.thm("LEFT_ADD_DISTRIB"), @arith.thm("RIGHT_ADD_DISTRIB"), @arith.thm("MULT_CLAUSES")]))
   let t23 = @tactics.try_tac(@int.arith_tac)
-  let t22 = @simp.rewrite_tac(@list.List([sizeof_()]))
+  let t22 = @simp.rewrite_tac(@list.List([thm_store.get("sizeof")]))
   let t21 = @tactics.pop_assum_list(fn(_ : @list.List[@kernel.Thm]) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     @tactics.all_tac
   })
@@ -151,18 +109,12 @@ fn step_8() -> Unit raise {
     let t16 = @tactics.first(@lib.mapfilter(@tactics.match_mp_tac, ths))
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t16)
   })
-  let t13 = @tactics.match_mp_tac(ite_induct())
+  let t13 = @tactics.match_mp_tac(thm_store.get("ite_INDUCT"))
   let t12 = @simp.asm_rewrite_tac(@list.List([]))
-  let t11 = @tactics.match_mp_tac(ite_induct())
-  let t10 = @tactics.match_mp_tac(sizeof_induct())
+  let t11 = @tactics.match_mp_tac(thm_store.get("ite_INDUCT"))
+  let t10 = @tactics.match_mp_tac(thm_store.get("SIZEOF_INDUCT"))
   let t29 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.strip_tac), t10), t11), t12), t13), t17), t18), t19), t21), t22), t23), t24), t25), t26), t27), t28)
   thm_store.set("ITE_INDUCT", @tactics.prove(@term_syntax.parse_term("∀ P : (Ite) -> Bool, P(False) && P(True) && (∀ i : Num, P(Atomic(i))) && (∀ y : Ite, ∀ z : Ite, P(z) → P(Ite(False, y, z))) && (∀ y : Ite, ∀ z : Ite, P(y) → P(Ite(True, y, z))) && (∀ i : Num, ∀ y : Ite, ∀ z : Ite, P(y) && P(z) → P(Ite(Atomic(i), y, z))) && (∀ u : Ite, ∀ v : Ite, ∀ w : Ite, ∀ x : _, ∀ y : Ite, ∀ z : Ite, P(Ite(u, Ite(v, y, z), Ite(w, y, z))) → P(Ite(Ite(u, v, w), y, z))) → (∀ e : Ite, P(e))"), t29))
-}
-
-///|
-/// `ITE_INDUCT`
-pub fn ite_induct_v1() -> @kernel.Thm {
-  thm_store.get("ITE_INDUCT")
 }
 
 ///|
@@ -172,39 +124,21 @@ fn step_9() -> Unit raise {
 }
 
 ///|
-/// `normalized`
-pub fn normalized() -> @kernel.Thm {
-  thm_store.get("normalized")
-}
-
-///|
 /// NORMALIZED_NORM
 fn step_10() -> Unit raise {
-  let t30 = @simp.rewrite_tac(@list.List([norm(), normalized()]))
-  let t31 = @tactics.then_tac(@tactics.match_mp_tac(ite_induct_v1()), t30)
+  let t30 = @simp.rewrite_tac(@list.List([thm_store.get("norm"), thm_store.get("normalized")]))
+  let t31 = @tactics.then_tac(@tactics.match_mp_tac(thm_store.get("ITE_INDUCT")), t30)
   thm_store.set("NORMALIZED_NORM", @tactics.prove(@term_syntax.parse_term("∀ e : Ite, normalized(norm(e))"), t31))
-}
-
-///|
-/// `NORMALIZED_NORM`
-pub fn normalized_norm() -> @kernel.Thm {
-  thm_store.get("NORMALIZED_NORM")
 }
 
 ///|
 /// NORMALIZED_INDUCT
 fn step_11() -> Unit raise {
-  let t34 = @meson.asm_meson_tac(@list.List([normalized()]))
-  let t33 = @tactics.match_mp_tac(ite_induct())
-  let t32 = @simp.asm_rewrite_tac(@list.List([normalized()]))
-  let t35 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.strip_tac, @tactics.match_mp_tac(ite_induct())), t32), t33), t34)
+  let t34 = @meson.asm_meson_tac(@list.List([thm_store.get("normalized")]))
+  let t33 = @tactics.match_mp_tac(thm_store.get("ite_INDUCT"))
+  let t32 = @simp.asm_rewrite_tac(@list.List([thm_store.get("normalized")]))
+  let t35 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.strip_tac, @tactics.match_mp_tac(thm_store.get("ite_INDUCT"))), t32), t33), t34)
   thm_store.set("NORMALIZED_INDUCT", @tactics.prove(@term_syntax.parse_term("(P : (Ite) -> Bool)(False) && P(True) && (∀ i : Num, P(Atomic(i))) && (∀ i : Num, ∀ x : Ite, ∀ y : Ite, P(x) && P(y) → P(Ite(Atomic(i), x, y))) → (∀ e : Ite, normalized(e) → P(e))"), t35))
-}
-
-///|
-/// `NORMALIZED_INDUCT`
-pub fn normalized_induct() -> @kernel.Thm {
-  thm_store.get("NORMALIZED_INDUCT")
 }
 
 ///|
@@ -214,25 +148,13 @@ fn step_12() -> Unit raise {
 }
 
 ///|
-/// `holds`
-pub fn holds() -> @kernel.Thm {
-  thm_store.get("holds")
-}
-
-///|
 /// HOLDS_NORM
 fn step_13() -> Unit raise {
   let t38 = @tactics.conv_tac(@class.taut)
   let t37 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t36 = @simp.simp_tac(@list.List([holds(), norm()]))
-  let t39 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(ite_induct_v1()), t36), t37), t38)
+  let t36 = @simp.simp_tac(@list.List([thm_store.get("holds"), thm_store.get("norm")]))
+  let t39 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(thm_store.get("ITE_INDUCT")), t36), t37), t38)
   thm_store.set("HOLDS_NORM", @tactics.prove(@term_syntax.parse_term("∀ e : Ite, ∀ v : (Num) -> Bool, holds(v, norm(e)) == holds(v, e)"), t39))
-}
-
-///|
-/// `HOLDS_NORM`
-pub fn holds_norm() -> @kernel.Thm {
-  thm_store.get("HOLDS_NORM")
 }
 
 ///|
@@ -242,30 +164,18 @@ fn step_14() -> Unit raise {
 }
 
 ///|
-/// `taut`
-pub fn taut() -> @kernel.Thm {
-  thm_store.get("taut")
-}
-
-///|
 /// tautology
 fn step_15() -> Unit raise {
   thm_store.set("tautology", @define.define_(@term_syntax.parse_term("(tautology : (Ite) -> Bool)((e : Ite)) == taut((NIL, NIL), norm(e))")))
 }
 
 ///|
-/// `tautology`
-pub fn tautology() -> @kernel.Thm {
-  thm_store.get("tautology")
-}
-
-///|
 /// NORMALIZED_TAUT
 fn step_16() -> Unit raise {
   let t54 = @meson.meson_tac(@list.List([]))
-  let t53 = @simp.asm_rewrite_tac(@list.List([@theorems.and_forall_thm()]))
+  let t53 = @simp.asm_rewrite_tac(@list.List([@theorems.thm("AND_FORALL_THM")]))
   let t51 = @meson.meson(@list.List([]), @term_syntax.parse_term("(∀ a : _, !(a == (i : _) && MEM(a, (f : List[_])))) == !MEM(i, f)"))
-  let t52 = @simp.asm_simp_tac(@list.List([@lists.mem(), @theorems.right_or_distrib(), @theorems.left_or_distrib(), @meson.meson(@list.List([]), @term_syntax.parse_term("(∀ a : _, !(MEM(a, (t : List[_])) && a == (i : _))) == !MEM(i, t)")), t51]))
+  let t52 = @simp.asm_simp_tac(@list.List([@lists.thm("MEM"), @theorems.thm("RIGHT_OR_DISTRIB"), @theorems.thm("LEFT_OR_DISTRIB"), @meson.meson(@list.List([]), @term_syntax.parse_term("(∀ a : _, !(MEM(a, (t : List[_])) && a == (i : _))) == !MEM(i, t)")), t51]))
   let t47 = @tactics.repeat_tac(@tactics.then_tac(@class.cond_cases_tac, @simp.asm_simp_tac(@list.List([]))))
   let t48 = @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t47)
   let t46 = @meson.asm_meson_tac(@list.List([]))
@@ -275,43 +185,25 @@ fn step_16() -> Unit raise {
   let t43 = @tactics.exists_tac(@term_syntax.parse_term("(a : Num) => MEM(a, (t : List[Num]))"))
   let t50 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t43), t44), t49, t48])
   let t42 = @tactics.repeat_tac(@tactics.conj_tac)
-  let t41 = @simp.rewrite_tac(@list.List([@class.not_forall_thm()]))
-  let t40 = @simp.rewrite_tac(@list.List([holds(), taut()]))
-  let t55 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(normalized_induct()), t40), t41), t42), t50), t52), t53), @tactics.ap_term_tac), @tactics.abs_tac), t54)
+  let t41 = @simp.rewrite_tac(@list.List([@class.thm("NOT_FORALL_THM")]))
+  let t40 = @simp.rewrite_tac(@list.List([thm_store.get("holds"), thm_store.get("taut")]))
+  let t55 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(thm_store.get("NORMALIZED_INDUCT")), t40), t41), t42), t50), t52), t53), @tactics.ap_term_tac), @tactics.abs_tac), t54)
   thm_store.set("NORMALIZED_TAUT", @tactics.prove(@term_syntax.parse_term("∀ e : Ite, normalized(e) → (∀ f : List[Num], ∀ t : List[Num], (∀ a : Num, !(MEM(a, t) && MEM(a, f))) → taut((t, f), e) == (∀ v : (Num) -> Bool, (∀ a : Num, MEM(a, t) → v(a)) && (∀ a : Num, MEM(a, f) → !v(a)) → holds(v, e)))"), t55))
-}
-
-///|
-/// `NORMALIZED_TAUT`
-pub fn normalized_taut() -> @kernel.Thm {
-  thm_store.get("NORMALIZED_TAUT")
 }
 
 ///|
 /// TAUTOLOGY
 fn step_17() -> Unit raise {
-  let t56 = @meson.meson_tac(@list.List([tautology(), holds_norm(), normalized_taut(), @lists.mem(), normalized_norm()]))
+  let t56 = @meson.meson_tac(@list.List([thm_store.get("tautology"), thm_store.get("HOLDS_NORM"), thm_store.get("NORMALIZED_TAUT"), @lists.thm("MEM"), thm_store.get("NORMALIZED_NORM")]))
   thm_store.set("TAUTOLOGY", @tactics.prove(@term_syntax.parse_term("∀ e : Ite, tautology(e) == (∀ v : (Num) -> Bool, holds(v, e))"), t56))
-}
-
-///|
-/// `TAUTOLOGY`
-pub fn tautology_v1() -> @kernel.Thm {
-  thm_store.get("TAUTOLOGY")
 }
 
 ///|
 /// HOLDS_BACK
 fn step_18() -> Unit raise {
   let t57 = @tactics.conv_tac(@class.taut)
-  let t58 = @tactics.then_tac(@simp.rewrite_tac(@list.List([holds()])), t57)
+  let t58 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("holds")])), t57)
   thm_store.set("HOLDS_BACK", @tactics.prove(@term_syntax.parse_term("∀ v : (Num) -> Bool, false == holds(v, False) && true == holds(v, True) && (∀ i : Num, v(i) == holds(v, Atomic(i))) && (∀ p : Ite, !holds(v, p) == holds(v, Ite(p, False, True))) && (∀ p : Ite, ∀ q : Ite, (holds(v, p) && holds(v, q)) == holds(v, Ite(p, q, False))) && (∀ p : Ite, ∀ q : Ite, (holds(v, p) || holds(v, q)) == holds(v, Ite(p, True, q))) && (∀ p : Ite, ∀ q : Ite, (holds(v, p) == holds(v, q)) == holds(v, Ite(p, q, Ite(q, False, True)))) && (∀ p : Ite, ∀ q : Ite, (holds(v, p) → holds(v, q)) == holds(v, Ite(p, q, True)))"), t58))
-}
-
-///|
-/// `HOLDS_BACK`
-pub fn holds_back() -> @kernel.Thm {
-  thm_store.get("HOLDS_BACK")
 }
 
 ///|
@@ -319,7 +211,7 @@ pub fn holds_back() -> @kernel.Thm {
 fn step_19() -> Unit raise {
   cond_conv_c.set(@simp.gen_rewrite_conv(fn(x59 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     x59
-  }, @list.List([@class.cond_clauses()])))
+  }, @list.List([@class.thm("COND_CLAUSES")])))
 }
 
 ///|
@@ -395,15 +287,15 @@ fn step_22() -> Unit raise {
 ///|
 /// Tutorial/HOL_as_a_functional_programming_language.ml:171
 fn step_23() -> Unit raise {
-  let t79 = @simp.rewrite_tac(@list.List([@equal.gsym(tautology_v1()), tautology()]))
+  let t79 = @simp.rewrite_tac(@list.List([@equal.gsym(thm_store.get("TAUTOLOGY")), thm_store.get("tautology")]))
   let t77 = @term_syntax.parse_term("(v : (Num) -> Bool)")
   let t78 = @tactics.spec_tac(@term_syntax.parse_term("(v : (Num) -> Bool)"), t77)
   let t76 = @tactics.disch_then(fn(x74 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     let th = x74
     @simp.rewrite_tac(@list.List([th]))
   })
-  let t73 = @tactics.match_mp_tac(@theorems.mono_forall())
-  ignore(@tactics.e(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.mp_tac(holds_back()), t73), @tactics.gen_tac), t76), t78), t79)))
+  let t73 = @tactics.match_mp_tac(@theorems.thm("MONO_FORALL"))
+  ignore(@tactics.e(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.mp_tac(thm_store.get("HOLDS_BACK")), t73), @tactics.gen_tac), t76), t78), t79)))
 }
 
 ///|
@@ -413,14 +305,14 @@ fn step_24() -> Unit raise {
     fn(x81 : @kernel.Term) -> @kernel.Thm raise {
       compute_depth_conv(x80, x81)
     }
-  }, @list.List([norm(), taut(), @lists.mem(), @calc_num.arith_eq()]))))
+  }, @list.List([thm_store.get("norm"), thm_store.get("taut"), @lists.thm("MEM"), @calc_num.thm("ARITH_EQ")]))))
 }
 
 ///|
 /// Tutorial/HOL_as_a_functional_programming_language.ml:178
 fn step_25() -> Unit raise {
   ignore(@tactics.b())
-  ignore(@lib.time(@tactics.e, @simp.rewrite_tac(@list.List([norm(), taut(), @lists.mem(), @calc_num.arith_eq()]))))
+  ignore(@lib.time(@tactics.e, @simp.rewrite_tac(@list.List([thm_store.get("norm"), thm_store.get("taut"), @lists.thm("MEM"), @calc_num.thm("ARITH_EQ")]))))
 }
 
 ///|

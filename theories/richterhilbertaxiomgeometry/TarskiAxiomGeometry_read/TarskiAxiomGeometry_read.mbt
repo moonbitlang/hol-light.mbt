@@ -4,6 +4,12 @@
 let thm_store : @theory.Store = @theory.store("RichterHilbertAxiomGeometry/TarskiAxiomGeometry_read")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// RichterHilbertAxiomGeometry/TarskiAxiomGeometry_read.ml:19
 fn step_1() -> Unit raise {
   @kernel.new_type("TarskiPlane", 0L)
@@ -52,21 +58,9 @@ fn step_8() -> Unit raise {
 }
 
 ///|
-/// `cong_DEF`
-pub fn cong_def() -> @kernel.Thm {
-  thm_store.get("cong_DEF")
-}
-
-///|
 /// is_ordered_DEF
 fn step_9() -> Unit raise {
   thm_store.set("is_ordered_DEF", @readable.newdefinition("(is_ordered : ((TarskiPlane, TarskiPlane, TarskiPlane, TarskiPlane)) -> Bool)(((a : TarskiPlane), (b : TarskiPlane), (c : TarskiPlane), (d : TarskiPlane))) == (TarskiBetween(a, b, c) && TarskiBetween(a, b, d) && TarskiBetween(a, c, d) && TarskiBetween(b, c, d))"))
-}
-
-///|
-/// `is_ordered_DEF`
-pub fn is_ordered_def() -> @kernel.Thm {
-  thm_store.get("is_ordered_DEF")
 }
 
 ///|
@@ -76,21 +70,9 @@ fn step_10() -> Unit raise {
 }
 
 ///|
-/// `Line_DEF`
-pub fn line_def() -> @kernel.Thm {
-  thm_store.get("Line_DEF")
-}
-
-///|
 /// LineEq_DEF
 fn step_11() -> Unit raise {
   thm_store.set("LineEq_DEF", @readable.newdefinition("(equal_line : ((TarskiPlane, TarskiPlane), (TarskiPlane, TarskiPlane)) -> Bool)(((a : TarskiPlane), (b : TarskiPlane)), ((x : TarskiPlane), (y : TarskiPlane))) == (!(a == b) && !(x == y) && (∀ c : TarskiPlane, on_line(c, (a, b)) == on_line(c, (x, y))))"))
-}
-
-///|
-/// `LineEq_DEF`
-pub fn lineeq_def() -> @kernel.Thm {
-  thm_store.get("LineEq_DEF")
 }
 
 ///|
@@ -100,21 +82,9 @@ fn step_12() -> Unit raise {
 }
 
 ///|
-/// `A1`
-pub fn a1() -> @kernel.Thm {
-  thm_store.get("A1")
-}
-
-///|
 /// A2
 fn step_13() -> Unit raise {
   thm_store.set("A2", @readable.newaxiom("∀ a : TarskiPlane, ∀ b : TarskiPlane, ∀ p : TarskiPlane, ∀ q : TarskiPlane, ∀ r : TarskiPlane, ∀ s : TarskiPlane, TarskiCong((a, b), (p, q)) && TarskiCong((a, b), (r, s)) → TarskiCong((p, q), (r, s))"))
-}
-
-///|
-/// `A2`
-pub fn a2() -> @kernel.Thm {
-  thm_store.get("A2")
 }
 
 ///|
@@ -124,21 +94,9 @@ fn step_14() -> Unit raise {
 }
 
 ///|
-/// `A3`
-pub fn a3() -> @kernel.Thm {
-  thm_store.get("A3")
-}
-
-///|
 /// A4
 fn step_15() -> Unit raise {
   thm_store.set("A4", @readable.newaxiom("∀ a : TarskiPlane, ∀ q : TarskiPlane, ∀ b : TarskiPlane, ∀ c : TarskiPlane, ∃ x : TarskiPlane, TarskiBetween(q, a, x) && TarskiCong((a, x), (b, c))"))
-}
-
-///|
-/// `A4`
-pub fn a4() -> @kernel.Thm {
-  thm_store.get("A4")
 }
 
 ///|
@@ -148,21 +106,9 @@ fn step_16() -> Unit raise {
 }
 
 ///|
-/// `A5`
-pub fn a5() -> @kernel.Thm {
-  thm_store.get("A5")
-}
-
-///|
 /// A6
 fn step_17() -> Unit raise {
   thm_store.set("A6", @readable.newaxiom("∀ a : TarskiPlane, ∀ b : TarskiPlane, TarskiBetween(a, b, a) → a == b"))
-}
-
-///|
-/// `A6`
-pub fn a6() -> @kernel.Thm {
-  thm_store.get("A6")
 }
 
 ///|
@@ -172,27 +118,15 @@ fn step_18() -> Unit raise {
 }
 
 ///|
-/// `A7`
-pub fn a7() -> @kernel.Thm {
-  thm_store.get("A7")
-}
-
-///|
 /// EquivReflexive
 fn step_19() -> Unit raise {
   thm_store.set("EquivReflexive", @readable.prove(
     "∀ a : TarskiPlane, ∀ b : TarskiPlane, TarskiCong((a, b), (a, b))",
     @readable.by(
       @readable.fol,
-      [@readable.Thm("A1", () => a1()), @readable.Thm("A2", () => a2())],
+      [@readable.Thm("A1", () => thm_store.get("A1")), @readable.Thm("A2", () => thm_store.get("A2"))],
     ),
   ))
-}
-
-///|
-/// `EquivReflexive`
-pub fn equivreflexive() -> @kernel.Thm {
-  thm_store.get("EquivReflexive")
 }
 
 ///|
@@ -203,17 +137,11 @@ fn step_23() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("EquivReflexive", () => equivreflexive()),
-        @readable.Thm("A2", () => a2()),
+        @readable.Thm("EquivReflexive", () => thm_store.get("EquivReflexive")),
+        @readable.Thm("A2", () => thm_store.get("A2")),
       ],
     ),
   ))
-}
-
-///|
-/// `EquivSymmetric`
-pub fn equivsymmetric() -> @kernel.Thm {
-  thm_store.get("EquivSymmetric")
 }
 
 ///|
@@ -224,17 +152,11 @@ fn step_25() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("EquivSymmetric", () => equivsymmetric()),
-        @readable.Thm("A2", () => a2()),
+        @readable.Thm("EquivSymmetric", () => thm_store.get("EquivSymmetric")),
+        @readable.Thm("A2", () => thm_store.get("A2")),
       ],
     ),
   ))
-}
-
-///|
-/// `EquivTransitive`
-pub fn equivtransitive() -> @kernel.Thm {
-  thm_store.get("EquivTransitive")
 }
 
 ///|
@@ -244,15 +166,9 @@ fn step_27() -> Unit raise {
     "∀ a : TarskiPlane, ∀ b : TarskiPlane, TarskiBetween(a, a, a) && TarskiCong((a, a), (b, b))",
     @readable.by(
       @readable.fol,
-      [@readable.Thm("A4", () => a4()), @readable.Thm("A3", () => a3())],
+      [@readable.Thm("A4", () => thm_store.get("A4")), @readable.Thm("A3", () => thm_store.get("A3"))],
     ),
   ))
-}
-
-///|
-/// `Baaa_THM`
-pub fn baaa_thm() -> @kernel.Thm {
-  thm_store.get("Baaa_THM")
 }
 
 ///|
@@ -262,15 +178,9 @@ fn step_30() -> Unit raise {
     "∀ a : TarskiPlane, ∀ q : TarskiPlane, TarskiBetween(q, a, a)",
     @readable.by(
       @readable.fol,
-      [@readable.Thm("A4", () => a4()), @readable.Thm("A3", () => a3())],
+      [@readable.Thm("A4", () => thm_store.get("A4")), @readable.Thm("A3", () => thm_store.get("A3"))],
     ),
   ))
-}
-
-///|
-/// `Bqaa_THM`
-pub fn bqaa_thm() -> @kernel.Thm {
-  thm_store.get("Bqaa_THM")
 }
 
 ///|
@@ -287,8 +197,8 @@ fn step_31() -> Unit raise {
           @readable.by(
             @readable.fol,
             [
-              @readable.Thm("EquivReflexive", () => equivreflexive()),
-              @readable.Thm("cong_DEF", () => cong_def()),
+              @readable.Thm("EquivReflexive", () => thm_store.get("EquivReflexive")),
+              @readable.Thm("cong_DEF", () => thm_store.get("cong_DEF")),
             ],
           ),
         ),
@@ -303,20 +213,14 @@ fn step_31() -> Unit raise {
               @readable.Label("H2"),
               @readable.Label("H3"),
               @readable.Label("H4"),
-              @readable.Thm("A5", () => a5()),
+              @readable.Thm("A5", () => thm_store.get("A5")),
             ],
           ),
         ),
-        @readable.by(@readable.fol, [@readable.Prev, @readable.Thm("A3", () => a3())]),
+        @readable.by(@readable.fol, [@readable.Prev, @readable.Thm("A3", () => thm_store.get("A3"))]),
       ],
     ),
   ))
-}
-
-///|
-/// `C1_THM`
-pub fn c1_thm() -> @kernel.Thm {
-  thm_store.get("C1_THM")
 }
 
 ///|
@@ -330,7 +234,7 @@ fn step_34() -> Unit raise {
         @readable.have(
           "TarskiBetween(p, z, z)",
           "",
-          @readable.by(@readable.fol, [@readable.Thm("Bqaa_THM", () => bqaa_thm())]),
+          @readable.by(@readable.fol, [@readable.Thm("Bqaa_THM", () => thm_store.get("Bqaa_THM"))]),
         ),
         @readable.consider(
           "x",
@@ -338,19 +242,13 @@ fn step_34() -> Unit raise {
           "xExists",
           @readable.by(
             @readable.fol,
-            [@readable.Prev, @readable.Label("H1"), @readable.Thm("A7", () => a7())],
+            [@readable.Prev, @readable.Label("H1"), @readable.Thm("A7", () => thm_store.get("A7"))],
           ),
         ),
-        @readable.by(@readable.fol, [@readable.Prev, @readable.Thm("A6", () => a6())]),
+        @readable.by(@readable.fol, [@readable.Prev, @readable.Thm("A6", () => thm_store.get("A6"))]),
       ],
     ),
   ))
-}
-
-///|
-/// `Bsymmetry_THM`
-pub fn bsymmetry_thm() -> @kernel.Thm {
-  thm_store.get("Bsymmetry_THM")
 }
 
 ///|
@@ -361,17 +259,11 @@ fn step_38() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("Bqaa_THM", () => bqaa_thm()),
-        @readable.Thm("Bsymmetry_THM", () => bsymmetry_thm()),
+        @readable.Thm("Bqaa_THM", () => thm_store.get("Bqaa_THM")),
+        @readable.Thm("Bsymmetry_THM", () => thm_store.get("Bsymmetry_THM")),
       ],
     ),
   ))
-}
-
-///|
-/// `Baaq_THM`
-pub fn baaq_thm() -> @kernel.Thm {
-  thm_store.get("Baaq_THM")
 }
 
 ///|
@@ -391,20 +283,14 @@ fn step_40() -> Unit raise {
             [
               @readable.Label("H2"),
               @readable.Label("H1"),
-              @readable.Thm("A7", () => a7()),
+              @readable.Thm("A7", () => thm_store.get("A7")),
             ],
           ),
         ),
-        @readable.by(@readable.fol, [@readable.Prev, @readable.Thm("A6", () => a6())]),
+        @readable.by(@readable.fol, [@readable.Prev, @readable.Thm("A6", () => thm_store.get("A6"))]),
       ],
     ),
   ))
-}
-
-///|
-/// `BEquality_THM`
-pub fn bequality_thm() -> @kernel.Thm {
-  thm_store.get("BEquality_THM")
 }
 
 ///|
@@ -424,7 +310,7 @@ fn step_41() -> Unit raise {
             [
               @readable.Label("H1"),
               @readable.Label("H2"),
-              @readable.Thm("A7", () => a7()),
+              @readable.Thm("A7", () => thm_store.get("A7")),
             ],
           ),
         ),
@@ -432,19 +318,13 @@ fn step_41() -> Unit raise {
           @readable.fol,
           [
             @readable.Prev,
-            @readable.Thm("A6", () => a6()),
-            @readable.Thm("Bsymmetry_THM", () => bsymmetry_thm()),
+            @readable.Thm("A6", () => thm_store.get("A6")),
+            @readable.Thm("Bsymmetry_THM", () => thm_store.get("Bsymmetry_THM")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `B124and234then123_THM`
-pub fn b124and234then123_thm() -> @kernel.Thm {
-  thm_store.get("B124and234then123_THM")
 }
 
 ///|
@@ -459,7 +339,7 @@ fn step_42() -> Unit raise {
           "x",
           "∃ x : TarskiPlane, TarskiBetween(a, c, x) && TarskiCong((c, x), (c, d))",
           "X1",
-          @readable.by(@readable.fol, [@readable.Thm("A4", () => a4())]),
+          @readable.by(@readable.fol, [@readable.Thm("A4", () => thm_store.get("A4"))]),
         ),
         @readable.have(
           "TarskiBetween(x, c, b)",
@@ -468,9 +348,9 @@ fn step_42() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H2"),
-              @readable.Thm("Bsymmetry_THM", () => bsymmetry_thm()),
+              @readable.Thm("Bsymmetry_THM", () => thm_store.get("Bsymmetry_THM")),
               @readable.Prev,
-              @readable.Thm("B124and234then123_THM", () => b124and234then123_thm()),
+              @readable.Thm("B124and234then123_THM", () => thm_store.get("B124and234then123_THM")),
             ],
           ),
         ),
@@ -481,11 +361,11 @@ fn step_42() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("Bsymmetry_THM", () => bsymmetry_thm()),
+              @readable.Thm("Bsymmetry_THM", () => thm_store.get("Bsymmetry_THM")),
               @readable.Label("H1"),
               @readable.Label("H3"),
               @readable.Label("X1"),
-              @readable.Thm("C1_THM", () => c1_thm()),
+              @readable.Thm("C1_THM", () => thm_store.get("C1_THM")),
             ],
           ),
         ),
@@ -493,12 +373,6 @@ fn step_42() -> Unit raise {
       ],
     ),
   ))
-}
-
-///|
-/// `BTransitivity_THM`
-pub fn btransitivity_thm() -> @kernel.Thm {
-  thm_store.get("BTransitivity_THM")
 }
 
 ///|
@@ -518,7 +392,7 @@ fn step_45() -> Unit raise {
               @readable.Label("H1"),
               @readable.Label("H2"),
               @readable.Label("H3"),
-              @readable.Thm("BTransitivity_THM", () => btransitivity_thm()),
+              @readable.Thm("BTransitivity_THM", () => thm_store.get("BTransitivity_THM")),
             ],
           ),
         ),
@@ -529,10 +403,10 @@ fn step_45() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H2"),
-              @readable.Thm("Bsymmetry_THM", () => bsymmetry_thm()),
+              @readable.Thm("Bsymmetry_THM", () => thm_store.get("Bsymmetry_THM")),
               @readable.Label("H1"),
               @readable.Label("H3"),
-              @readable.Thm("BTransitivity_THM", () => btransitivity_thm()),
+              @readable.Thm("BTransitivity_THM", () => thm_store.get("BTransitivity_THM")),
             ],
           ),
         ),
@@ -541,21 +415,15 @@ fn step_45() -> Unit raise {
           [
             @readable.Label("H2"),
             @readable.Prev,
-            @readable.Thm("Bsymmetry_THM", () => bsymmetry_thm()),
+            @readable.Thm("Bsymmetry_THM", () => thm_store.get("Bsymmetry_THM")),
             @readable.Label("X1"),
             @readable.Label("H3"),
-            @readable.Thm("is_ordered_DEF", () => is_ordered_def()),
+            @readable.Thm("is_ordered_DEF", () => thm_store.get("is_ordered_DEF")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `BTransitivityOrdered_THM`
-pub fn btransitivityordered_thm() -> @kernel.Thm {
-  thm_store.get("BTransitivityOrdered_THM")
 }
 
 ///|
@@ -574,7 +442,7 @@ fn step_48() -> Unit raise {
             [
               @readable.Label("H1"),
               @readable.Label("H2"),
-              @readable.Thm("B124and234then123_THM", () => b124and234then123_thm()),
+              @readable.Thm("B124and234then123_THM", () => thm_store.get("B124and234then123_THM")),
             ],
           ),
         ),
@@ -585,10 +453,10 @@ fn step_48() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("Bqaa_THM", () => bqaa_thm()),
+              @readable.Thm("Bqaa_THM", () => thm_store.get("Bqaa_THM")),
               @readable.Label("H1"),
               @readable.Label("H2"),
-              @readable.Thm("is_ordered_DEF", () => is_ordered_def()),
+              @readable.Thm("is_ordered_DEF", () => thm_store.get("is_ordered_DEF")),
             ],
           ),
         ),
@@ -598,18 +466,12 @@ fn step_48() -> Unit raise {
             @readable.Label("Babc"),
             @readable.Prev,
             @readable.Label("H2"),
-            @readable.Thm("BTransitivityOrdered_THM", () => btransitivityordered_thm()),
+            @readable.Thm("BTransitivityOrdered_THM", () => thm_store.get("BTransitivityOrdered_THM")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `B124and234Ordered_THM`
-pub fn b124and234ordered_thm() -> @kernel.Thm {
-  thm_store.get("B124and234Ordered_THM")
 }
 
 ///|
@@ -627,8 +489,8 @@ fn step_50() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H3"),
-              @readable.Thm("EquivSymmetric", () => equivsymmetric()),
-              @readable.Thm("A3", () => a3()),
+              @readable.Thm("EquivSymmetric", () => thm_store.get("EquivSymmetric")),
+              @readable.Thm("A3", () => thm_store.get("A3")),
               @readable.Label("H4"),
             ],
           ),
@@ -639,11 +501,11 @@ fn step_50() -> Unit raise {
           @readable.by(
             @readable.fol,
             [
-              @readable.Thm("Baaa_THM", () => baaa_thm()),
+              @readable.Thm("Baaa_THM", () => thm_store.get("Baaa_THM")),
               @readable.Label("H3"),
-              @readable.Thm("A1", () => a1()),
-              @readable.Thm("EquivTransitive", () => equivtransitive()),
-              @readable.Thm("cong_DEF", () => cong_def()),
+              @readable.Thm("A1", () => thm_store.get("A1")),
+              @readable.Thm("EquivTransitive", () => thm_store.get("EquivTransitive")),
+              @readable.Thm("cong_DEF", () => thm_store.get("cong_DEF")),
             ],
           ),
         ),
@@ -655,18 +517,12 @@ fn step_50() -> Unit raise {
             @readable.Label("H1"),
             @readable.Label("H2"),
             @readable.Label("H4"),
-            @readable.Thm("A5", () => a5()),
+            @readable.Thm("A5", () => thm_store.get("A5")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `SegmentAddition_THM`
-pub fn segmentaddition_thm() -> @kernel.Thm {
-  thm_store.get("SegmentAddition_THM")
 }
 
 ///|
@@ -677,17 +533,11 @@ fn step_53() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("A1", () => a1()),
-        @readable.Thm("EquivTransitive", () => equivtransitive()),
+        @readable.Thm("A1", () => thm_store.get("A1")),
+        @readable.Thm("EquivTransitive", () => thm_store.get("EquivTransitive")),
       ],
     ),
   ))
-}
-
-///|
-/// `CongruenceDoubleSymmetry_THM`
-pub fn congruencedoublesymmetry_thm() -> @kernel.Thm {
-  thm_store.get("CongruenceDoubleSymmetry_THM")
 }
 
 ///|
@@ -702,7 +552,7 @@ fn step_54() -> Unit raise {
           "m",
           "∃ m : TarskiPlane, TarskiBetween(b, a, m) && TarskiCong((a, m), (a, b))",
           "X1",
-          @readable.by(@readable.fol, [@readable.Thm("A4", () => a4())]),
+          @readable.by(@readable.fol, [@readable.Thm("A4", () => thm_store.get("A4"))]),
         ),
         @readable.have(
           "TarskiBetween(m, a, b)",
@@ -711,7 +561,7 @@ fn step_54() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("X1"),
-              @readable.Thm("Bsymmetry_THM", () => bsymmetry_thm()),
+              @readable.Thm("Bsymmetry_THM", () => thm_store.get("Bsymmetry_THM")),
             ],
           ),
         ),
@@ -722,8 +572,8 @@ fn step_54() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("X1"),
-              @readable.Thm("EquivSymmetric", () => equivsymmetric()),
-              @readable.Thm("A3", () => a3()),
+              @readable.Thm("EquivSymmetric", () => thm_store.get("EquivSymmetric")),
+              @readable.Thm("A3", () => thm_store.get("A3")),
               @readable.Label("H1"),
             ],
           ),
@@ -739,7 +589,7 @@ fn step_54() -> Unit raise {
               @readable.Label("H2"),
               @readable.Thm(
                 "BTransitivityOrdered_THM",
-                () => btransitivityordered_thm(),
+                () => thm_store.get("BTransitivityOrdered_THM"),
               ),
             ],
           ),
@@ -749,7 +599,7 @@ fn step_54() -> Unit raise {
           "X4",
           @readable.by(
             @readable.fol,
-            [@readable.Prev, @readable.Thm("is_ordered_DEF", () => is_ordered_def())],
+            [@readable.Prev, @readable.Thm("is_ordered_DEF", () => thm_store.get("is_ordered_DEF"))],
           ),
         ),
         @readable.have(
@@ -763,7 +613,7 @@ fn step_54() -> Unit raise {
               @readable.Label("H3"),
               @readable.Thm(
                 "BTransitivityOrdered_THM",
-                () => btransitivityordered_thm(),
+                () => thm_store.get("BTransitivityOrdered_THM"),
               ),
             ],
           ),
@@ -773,7 +623,7 @@ fn step_54() -> Unit raise {
           "",
           @readable.by(
             @readable.fol,
-            [@readable.Prev, @readable.Thm("is_ordered_DEF", () => is_ordered_def())],
+            [@readable.Prev, @readable.Thm("is_ordered_DEF", () => thm_store.get("is_ordered_DEF"))],
           ),
         ),
         @readable.by(
@@ -783,18 +633,12 @@ fn step_54() -> Unit raise {
             @readable.Label("X3"),
             @readable.Label("X4"),
             @readable.Label("H4"),
-            @readable.Thm("C1_THM", () => c1_thm()),
+            @readable.Thm("C1_THM", () => thm_store.get("C1_THM")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `C1prime_THM`
-pub fn c1prime_thm() -> @kernel.Thm {
-  thm_store.get("C1prime_THM")
 }
 
 ///|
@@ -813,8 +657,8 @@ fn step_55() -> Unit raise {
             [
               @readable.Prev,
               @readable.Label("H3"),
-              @readable.Thm("EquivSymmetric", () => equivsymmetric()),
-              @readable.Thm("A3", () => a3()),
+              @readable.Thm("EquivSymmetric", () => thm_store.get("EquivSymmetric")),
+              @readable.Thm("A3", () => thm_store.get("A3")),
               @readable.Label("H4"),
             ],
           ),
@@ -823,7 +667,7 @@ fn step_55() -> Unit raise {
           "x",
           "∃ x : TarskiPlane, TarskiBetween(a, b, x) && TarskiCong((b, x), (b', c'))",
           "Z2",
-          @readable.by(@readable.fol, [@readable.Thm("A4", () => a4())]),
+          @readable.by(@readable.fol, [@readable.Thm("A4", () => thm_store.get("A4"))]),
         ),
         @readable.have(
           "TarskiCong((a, x), (a', c'))",
@@ -834,7 +678,7 @@ fn step_55() -> Unit raise {
               @readable.Prev,
               @readable.Label("H2"),
               @readable.Label("H3"),
-              @readable.Thm("SegmentAddition_THM", () => segmentaddition_thm()),
+              @readable.Thm("SegmentAddition_THM", () => thm_store.get("SegmentAddition_THM")),
             ],
           ),
         ),
@@ -845,9 +689,9 @@ fn step_55() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H4"),
-              @readable.Thm("EquivSymmetric", () => equivsymmetric()),
+              @readable.Thm("EquivSymmetric", () => thm_store.get("EquivSymmetric")),
               @readable.Prev,
-              @readable.Thm("EquivTransitive", () => equivtransitive()),
+              @readable.Thm("EquivTransitive", () => thm_store.get("EquivTransitive")),
             ],
           ),
         ),
@@ -861,7 +705,7 @@ fn step_55() -> Unit raise {
               @readable.Label("Z1"),
               @readable.Label("Z2"),
               @readable.Label("H1"),
-              @readable.Thm("C1prime_THM", () => c1prime_thm()),
+              @readable.Thm("C1prime_THM", () => thm_store.get("C1prime_THM")),
             ],
           ),
         ),
@@ -869,12 +713,6 @@ fn step_55() -> Unit raise {
       ],
     ),
   ))
-}
-
-///|
-/// `SegmentSubtraction_THM`
-pub fn segmentsubtraction_thm() -> @kernel.Thm {
-  thm_store.get("SegmentSubtraction_THM")
 }
 
 ///|
@@ -889,7 +727,7 @@ fn step_58() -> Unit raise {
           "x y",
           "∃ x : TarskiPlane, ∃ y : TarskiPlane, TarskiBetween(b, O, x) && TarskiCong((O, x), (O, a)) && TarskiBetween(a, O, y) && TarskiCong((O, y), (O, b))",
           "X2",
-          @readable.by(@readable.fol, [@readable.Thm("A4", () => a4())]),
+          @readable.by(@readable.fol, [@readable.Thm("A4", () => thm_store.get("A4"))]),
         ),
         @readable.have(
           "TarskiCong((x, O), (a, O))",
@@ -900,7 +738,7 @@ fn step_58() -> Unit raise {
               @readable.Prev,
               @readable.Thm(
                 "CongruenceDoubleSymmetry_THM",
-                () => congruencedoublesymmetry_thm(),
+                () => thm_store.get("CongruenceDoubleSymmetry_THM"),
               ),
             ],
           ),
@@ -912,10 +750,10 @@ fn step_58() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("EquivSymmetric", () => equivsymmetric()),
-              @readable.Thm("A1", () => a1()),
+              @readable.Thm("EquivSymmetric", () => thm_store.get("EquivSymmetric")),
+              @readable.Thm("A1", () => thm_store.get("A1")),
               @readable.Label("X2"),
-              @readable.Thm("cong_DEF", () => cong_def()),
+              @readable.Thm("cong_DEF", () => thm_store.get("cong_DEF")),
             ],
           ),
         ),
@@ -928,8 +766,8 @@ fn step_58() -> Unit raise {
               @readable.Label("H1"),
               @readable.Label("X5"),
               @readable.Label("X2"),
-              @readable.Thm("Bsymmetry_THM", () => bsymmetry_thm()),
-              @readable.Thm("A5", () => a5()),
+              @readable.Thm("Bsymmetry_THM", () => thm_store.get("Bsymmetry_THM")),
+              @readable.Thm("A5", () => thm_store.get("A5")),
             ],
           ),
         ),
@@ -944,9 +782,9 @@ fn step_58() -> Unit raise {
               @readable.Label("X2"),
               @readable.Thm(
                 "CongruenceDoubleSymmetry_THM",
-                () => congruencedoublesymmetry_thm(),
+                () => thm_store.get("CongruenceDoubleSymmetry_THM"),
               ),
-              @readable.Thm("cong_DEF", () => cong_def()),
+              @readable.Thm("cong_DEF", () => thm_store.get("cong_DEF")),
             ],
           ),
         ),
@@ -954,12 +792,6 @@ fn step_58() -> Unit raise {
       ],
     ),
   ))
-}
-
-///|
-/// `EasyAngleTransport_THM`
-pub fn easyangletransport_thm() -> @kernel.Thm {
-  thm_store.get("EasyAngleTransport_THM")
 }
 
 ///|
@@ -978,8 +810,8 @@ fn step_60() -> Unit raise {
             [
               @readable.Label("H2"),
               @readable.Label("H1"),
-              @readable.Thm("Bsymmetry_THM", () => bsymmetry_thm()),
-              @readable.Thm("B124and234Ordered_THM", () => b124and234ordered_thm()),
+              @readable.Thm("Bsymmetry_THM", () => thm_store.get("Bsymmetry_THM")),
+              @readable.Thm("B124and234Ordered_THM", () => thm_store.get("B124and234Ordered_THM")),
             ],
           ),
         ),
@@ -988,28 +820,22 @@ fn step_60() -> Unit raise {
           "",
           @readable.by(
             @readable.fol,
-            [@readable.Prev, @readable.Thm("is_ordered_DEF", () => is_ordered_def())],
+            [@readable.Prev, @readable.Thm("is_ordered_DEF", () => thm_store.get("is_ordered_DEF"))],
           ),
         ),
         @readable.by(
           @readable.fol,
           [
             @readable.Prev,
-            @readable.Thm("Bsymmetry_THM", () => bsymmetry_thm()),
+            @readable.Thm("Bsymmetry_THM", () => thm_store.get("Bsymmetry_THM")),
             @readable.Label("H1"),
             @readable.Label("H2"),
-            @readable.Thm("is_ordered_DEF", () => is_ordered_def()),
+            @readable.Thm("is_ordered_DEF", () => thm_store.get("is_ordered_DEF")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `B123and134Ordered_THM`
-pub fn b123and134ordered_thm() -> @kernel.Thm {
-  thm_store.get("B123and134Ordered_THM")
 }
 
 ///|
@@ -1024,7 +850,7 @@ fn step_62() -> Unit raise {
           "u",
           "∃ u : TarskiPlane, TarskiBetween(a, c, u) && TarskiCong((c, u), (b, d))",
           "X1",
-          @readable.by(@readable.fol, [@readable.Thm("A4", () => a4())]),
+          @readable.by(@readable.fol, [@readable.Thm("A4", () => thm_store.get("A4"))]),
         ),
         @readable.have(
           "is_ordered((a, b, c, u))",
@@ -1034,7 +860,7 @@ fn step_62() -> Unit raise {
             [
               @readable.Label("H2"),
               @readable.Label("X1"),
-              @readable.Thm("B123and134Ordered_THM", () => b123and134ordered_thm()),
+              @readable.Thm("B123and134Ordered_THM", () => thm_store.get("B123and134Ordered_THM")),
             ],
           ),
         ),
@@ -1045,8 +871,8 @@ fn step_62() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("X2"),
-              @readable.Thm("is_ordered_DEF", () => is_ordered_def()),
-              @readable.Thm("Bsymmetry_THM", () => bsymmetry_thm()),
+              @readable.Thm("is_ordered_DEF", () => thm_store.get("is_ordered_DEF")),
+              @readable.Thm("Bsymmetry_THM", () => thm_store.get("Bsymmetry_THM")),
             ],
           ),
         ),
@@ -1056,9 +882,9 @@ fn step_62() -> Unit raise {
           @readable.by(
             @readable.fol,
             [
-              @readable.Thm("A1", () => a1()),
+              @readable.Thm("A1", () => thm_store.get("A1")),
               @readable.Label("X1"),
-              @readable.Thm("EquivTransitive", () => equivtransitive()),
+              @readable.Thm("EquivTransitive", () => thm_store.get("EquivTransitive")),
             ],
           ),
         ),
@@ -1069,7 +895,7 @@ fn step_62() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("X2"),
-              @readable.Thm("is_ordered_DEF", () => is_ordered_def()),
+              @readable.Thm("is_ordered_DEF", () => thm_store.get("is_ordered_DEF")),
             ],
           ),
         ),
@@ -1077,7 +903,7 @@ fn step_62() -> Unit raise {
           "x",
           "∃ x : TarskiPlane, TarskiBetween(a, d, x) && TarskiCong((d, x), (b, c))",
           "Y1",
-          @readable.by(@readable.fol, [@readable.Thm("A4", () => a4())]),
+          @readable.by(@readable.fol, [@readable.Thm("A4", () => thm_store.get("A4"))]),
         ),
         @readable.have(
           "is_ordered((a, b, d, x))",
@@ -1087,7 +913,7 @@ fn step_62() -> Unit raise {
             [
               @readable.Label("H3"),
               @readable.Label("Y1"),
-              @readable.Thm("B123and134Ordered_THM", () => b123and134ordered_thm()),
+              @readable.Thm("B123and134Ordered_THM", () => thm_store.get("B123and134Ordered_THM")),
             ],
           ),
         ),
@@ -1097,10 +923,10 @@ fn step_62() -> Unit raise {
           @readable.by(
             @readable.fol,
             [
-              @readable.Thm("A1", () => a1()),
+              @readable.Thm("A1", () => thm_store.get("A1")),
               @readable.Label("Y1"),
-              @readable.Thm("EquivSymmetric", () => equivsymmetric()),
-              @readable.Thm("EquivTransitive", () => equivtransitive()),
+              @readable.Thm("EquivSymmetric", () => thm_store.get("EquivSymmetric")),
+              @readable.Thm("EquivTransitive", () => thm_store.get("EquivTransitive")),
             ],
           ),
         ),
@@ -1111,7 +937,7 @@ fn step_62() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("Y2"),
-              @readable.Thm("is_ordered_DEF", () => is_ordered_def()),
+              @readable.Thm("is_ordered_DEF", () => thm_store.get("is_ordered_DEF")),
             ],
           ),
         ),
@@ -1123,10 +949,10 @@ fn step_62() -> Unit raise {
             [
               @readable.Label("X3"),
               @readable.Label("Y2"),
-              @readable.Thm("is_ordered_DEF", () => is_ordered_def()),
+              @readable.Thm("is_ordered_DEF", () => thm_store.get("is_ordered_DEF")),
               @readable.Label("X4"),
               @readable.Label("Y5"),
-              @readable.Thm("SegmentAddition_THM", () => segmentaddition_thm()),
+              @readable.Thm("SegmentAddition_THM", () => thm_store.get("SegmentAddition_THM")),
             ],
           ),
         ),
@@ -1136,13 +962,13 @@ fn step_62() -> Unit raise {
           @readable.by(
             @readable.fol,
             [
-              @readable.Thm("A1", () => a1()),
+              @readable.Thm("A1", () => thm_store.get("A1")),
               @readable.Prev,
-              @readable.Thm("EquivTransitive", () => equivtransitive()),
+              @readable.Thm("EquivTransitive", () => thm_store.get("EquivTransitive")),
               @readable.Label("H1"),
               @readable.Label("X5"),
               @readable.Label("Y6"),
-              @readable.Thm("C1_THM", () => c1_thm()),
+              @readable.Thm("C1_THM", () => thm_store.get("C1_THM")),
             ],
           ),
         ),
@@ -1153,12 +979,6 @@ fn step_62() -> Unit raise {
       ],
     ),
   ))
-}
-
-///|
-/// `BextendToLine_THM`
-pub fn bextendtoline_thm() -> @kernel.Thm {
-  thm_store.get("BextendToLine_THM")
 }
 
 ///|
@@ -1180,7 +1000,7 @@ fn step_64() -> Unit raise {
               @readable.Label("H1"),
               @readable.Label("H2"),
               @readable.Label("H3"),
-              @readable.Thm("BextendToLine_THM", () => bextendtoline_thm()),
+              @readable.Thm("BextendToLine_THM", () => thm_store.get("BextendToLine_THM")),
             ],
           ),
         ),
@@ -1191,7 +1011,7 @@ fn step_64() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("X1"),
-              @readable.Thm("is_ordered_DEF", () => is_ordered_def()),
+              @readable.Thm("is_ordered_DEF", () => thm_store.get("is_ordered_DEF")),
             ],
           ),
         ),
@@ -1206,7 +1026,7 @@ fn step_64() -> Unit raise {
               @readable.Label("H6"),
               @readable.Thm(
                 "BTransitivityOrdered_THM",
-                () => btransitivityordered_thm(),
+                () => thm_store.get("BTransitivityOrdered_THM"),
               ),
             ],
           ),
@@ -1219,7 +1039,7 @@ fn step_64() -> Unit raise {
             [
               @readable.Prev,
               @readable.Label("X1"),
-              @readable.Thm("is_ordered_DEF", () => is_ordered_def()),
+              @readable.Thm("is_ordered_DEF", () => thm_store.get("is_ordered_DEF")),
             ],
           ),
         ),
@@ -1227,19 +1047,13 @@ fn step_64() -> Unit raise {
           @readable.fol,
           [
             @readable.Prev,
-            @readable.Thm("BEquality_THM", () => bequality_thm()),
+            @readable.Thm("BEquality_THM", () => thm_store.get("BEquality_THM")),
             @readable.Label("H4"),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `GuptaEasy_THM`
-pub fn guptaeasy_thm() -> @kernel.Thm {
-  thm_store.get("GuptaEasy_THM")
 }
 
 ///|
@@ -1255,7 +1069,7 @@ fn step_67() -> Unit raise {
           "X1",
           @readable.by(
             @readable.fol,
-            [@readable.Label("H1"), @readable.Thm("cong_DEF", () => cong_def())],
+            [@readable.Label("H1"), @readable.Thm("cong_DEF", () => thm_store.get("cong_DEF"))],
           ),
         ),
         @readable.assuming(
@@ -1265,9 +1079,9 @@ fn step_67() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H4"),
-              @readable.Thm("EquivSymmetric", () => equivsymmetric()),
+              @readable.Thm("EquivSymmetric", () => thm_store.get("EquivSymmetric")),
               @readable.Prev,
-              @readable.Thm("A3", () => a3()),
+              @readable.Thm("A3", () => thm_store.get("A3")),
               @readable.Label("X1"),
             ],
           ),
@@ -1277,20 +1091,20 @@ fn step_67() -> Unit raise {
           "X2",
           @readable.by(
             @readable.fol,
-            [@readable.Label("H2"), @readable.Thm("A6", () => a6()), @readable.Prev],
+            [@readable.Label("H2"), @readable.Thm("A6", () => thm_store.get("A6")), @readable.Prev],
           ),
         ),
         @readable.consider(
           "y",
           "∃ y : TarskiPlane, TarskiBetween(a, c, y) && TarskiCong((c, y), (a, c))",
           "X3",
-          @readable.by(@readable.fol, [@readable.Thm("A4", () => a4())]),
+          @readable.by(@readable.fol, [@readable.Thm("A4", () => thm_store.get("A4"))]),
         ),
         @readable.consider(
           "y'",
           "∃ y' : TarskiPlane, TarskiBetween(a', c', y') && TarskiCong((c', y'), (a, c))",
           "X4",
-          @readable.by(@readable.fol, [@readable.Thm("A4", () => a4())]),
+          @readable.by(@readable.fol, [@readable.Thm("A4", () => thm_store.get("A4"))]),
         ),
         @readable.have(
           "TarskiCong((c, y), (c', y'))",
@@ -1300,8 +1114,8 @@ fn step_67() -> Unit raise {
             [
               @readable.Prev,
               @readable.Label("X3"),
-              @readable.Thm("EquivSymmetric", () => equivsymmetric()),
-              @readable.Thm("EquivTransitive", () => equivtransitive()),
+              @readable.Thm("EquivSymmetric", () => thm_store.get("EquivSymmetric")),
+              @readable.Thm("EquivTransitive", () => thm_store.get("EquivTransitive")),
             ],
           ),
         ),
@@ -1314,7 +1128,7 @@ fn step_67() -> Unit raise {
               @readable.Label("X1"),
               @readable.Thm(
                 "CongruenceDoubleSymmetry_THM",
-                () => congruencedoublesymmetry_thm(),
+                () => thm_store.get("CongruenceDoubleSymmetry_THM"),
               ),
             ],
           ),
@@ -1325,7 +1139,7 @@ fn step_67() -> Unit raise {
           @readable.by(
             @readable.fol,
             [
-              @readable.Thm("cong_DEF", () => cong_def()),
+              @readable.Thm("cong_DEF", () => thm_store.get("cong_DEF")),
               @readable.Label("X1"),
               @readable.Prev,
             ],
@@ -1342,7 +1156,7 @@ fn step_67() -> Unit raise {
               @readable.Label("X3"),
               @readable.Label("X4"),
               @readable.Label("X5"),
-              @readable.Thm("A5", () => a5()),
+              @readable.Thm("A5", () => thm_store.get("A5")),
             ],
           ),
         ),
@@ -1353,8 +1167,8 @@ fn step_67() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("X3"),
-              @readable.Thm("EquivSymmetric", () => equivsymmetric()),
-              @readable.Thm("A3", () => a3()),
+              @readable.Thm("EquivSymmetric", () => thm_store.get("EquivSymmetric")),
+              @readable.Thm("A3", () => thm_store.get("A3")),
               @readable.Label("X2"),
             ],
           ),
@@ -1367,8 +1181,8 @@ fn step_67() -> Unit raise {
             [
               @readable.Label("X3"),
               @readable.Label("H2"),
-              @readable.Thm("Bsymmetry_THM", () => bsymmetry_thm()),
-              @readable.Thm("B124and234then123_THM", () => b124and234then123_thm()),
+              @readable.Thm("Bsymmetry_THM", () => thm_store.get("Bsymmetry_THM")),
+              @readable.Thm("B124and234then123_THM", () => thm_store.get("B124and234then123_THM")),
             ],
           ),
         ),
@@ -1381,7 +1195,7 @@ fn step_67() -> Unit raise {
               @readable.Prev,
               @readable.Label("X4"),
               @readable.Label("H3"),
-              @readable.Thm("Bsymmetry_THM", () => bsymmetry_thm()),
+              @readable.Thm("Bsymmetry_THM", () => thm_store.get("Bsymmetry_THM")),
             ],
           ),
         ),
@@ -1392,7 +1206,7 @@ fn step_67() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("B124and234then123_THM", () => b124and234then123_thm()),
+              @readable.Thm("B124and234then123_THM", () => thm_store.get("B124and234then123_THM")),
             ],
           ),
         ),
@@ -1406,9 +1220,9 @@ fn step_67() -> Unit raise {
               @readable.Label("X7"),
               @readable.Thm(
                 "CongruenceDoubleSymmetry_THM",
-                () => congruencedoublesymmetry_thm(),
+                () => thm_store.get("CongruenceDoubleSymmetry_THM"),
               ),
-              @readable.Thm("cong_DEF", () => cong_def()),
+              @readable.Thm("cong_DEF", () => thm_store.get("cong_DEF")),
               @readable.Label("X6"),
             ],
           ),
@@ -1421,18 +1235,12 @@ fn step_67() -> Unit raise {
             @readable.Label("X9"),
             @readable.Label("X10"),
             @readable.Label("H4"),
-            @readable.Thm("A5", () => a5()),
+            @readable.Thm("A5", () => thm_store.get("A5")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `Inner5Segments_THM`
-pub fn inner5segments_thm() -> @kernel.Thm {
-  thm_store.get("Inner5Segments_THM")
 }
 
 ///|
@@ -1451,7 +1259,7 @@ fn step_68() -> Unit raise {
             [
               @readable.Label("H1"),
               @readable.Label("H2"),
-              @readable.Thm("Bsymmetry_THM", () => bsymmetry_thm()),
+              @readable.Thm("Bsymmetry_THM", () => thm_store.get("Bsymmetry_THM")),
             ],
           ),
         ),
@@ -1461,7 +1269,7 @@ fn step_68() -> Unit raise {
           "X2",
           @readable.by(
             @readable.fol,
-            [@readable.Label("X1"), @readable.Thm("A7", () => a7())],
+            [@readable.Label("X1"), @readable.Thm("A7", () => thm_store.get("A7"))],
           ),
         ),
         @readable.have(
@@ -1471,7 +1279,7 @@ fn step_68() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H3"),
-              @readable.Thm("EquivSymmetric", () => equivsymmetric()),
+              @readable.Thm("EquivSymmetric", () => thm_store.get("EquivSymmetric")),
             ],
           ),
         ),
@@ -1480,7 +1288,7 @@ fn step_68() -> Unit raise {
           "X4",
           @readable.by(
             @readable.fol,
-            [@readable.Thm("EquivReflexive", () => equivreflexive())],
+            [@readable.Thm("EquivReflexive", () => thm_store.get("EquivReflexive"))],
           ),
         ),
         @readable.have(
@@ -1490,12 +1298,12 @@ fn step_68() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H5"),
-              @readable.Thm("EquivSymmetric", () => equivsymmetric()),
+              @readable.Thm("EquivSymmetric", () => thm_store.get("EquivSymmetric")),
               @readable.Label("H4"),
-              @readable.Thm("EquivTransitive", () => equivtransitive()),
+              @readable.Thm("EquivTransitive", () => thm_store.get("EquivTransitive")),
               @readable.Label("X3"),
               @readable.Label("X4"),
-              @readable.Thm("cong_DEF", () => cong_def()),
+              @readable.Thm("cong_DEF", () => thm_store.get("cong_DEF")),
             ],
           ),
         ),
@@ -1507,8 +1315,8 @@ fn step_68() -> Unit raise {
             [
               @readable.Prev,
               @readable.Label("X2"),
-              @readable.Thm("EquivReflexive", () => equivreflexive()),
-              @readable.Thm("Inner5Segments_THM", () => inner5segments_thm()),
+              @readable.Thm("EquivReflexive", () => thm_store.get("EquivReflexive")),
+              @readable.Thm("Inner5Segments_THM", () => thm_store.get("Inner5Segments_THM")),
             ],
           ),
         ),
@@ -1519,9 +1327,9 @@ fn step_68() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H4"),
-              @readable.Thm("EquivSymmetric", () => equivsymmetric()),
-              @readable.Thm("A1", () => a1()),
-              @readable.Thm("EquivTransitive", () => equivtransitive()),
+              @readable.Thm("EquivSymmetric", () => thm_store.get("EquivSymmetric")),
+              @readable.Thm("A1", () => thm_store.get("A1")),
+              @readable.Thm("EquivTransitive", () => thm_store.get("EquivTransitive")),
             ],
           ),
         ),
@@ -1530,7 +1338,7 @@ fn step_68() -> Unit raise {
           "X8",
           @readable.by(
             @readable.fol,
-            [@readable.Thm("EquivReflexive", () => equivreflexive())],
+            [@readable.Thm("EquivReflexive", () => thm_store.get("EquivReflexive"))],
           ),
         ),
         @readable.have(
@@ -1539,11 +1347,11 @@ fn step_68() -> Unit raise {
           @readable.by(
             @readable.fol,
             [
-              @readable.Thm("A1", () => a1()),
+              @readable.Thm("A1", () => thm_store.get("A1")),
               @readable.Label("H5"),
-              @readable.Thm("EquivSymmetric", () => equivsymmetric()),
+              @readable.Thm("EquivSymmetric", () => thm_store.get("EquivSymmetric")),
               @readable.Label("H3"),
-              @readable.Thm("EquivTransitive", () => equivtransitive()),
+              @readable.Thm("EquivTransitive", () => thm_store.get("EquivTransitive")),
             ],
           ),
         ),
@@ -1553,11 +1361,11 @@ fn step_68() -> Unit raise {
           @readable.by(
             @readable.fol,
             [
-              @readable.Thm("EquivReflexive", () => equivreflexive()),
+              @readable.Thm("EquivReflexive", () => thm_store.get("EquivReflexive")),
               @readable.Label("X7"),
               @readable.Label("X8"),
               @readable.Prev,
-              @readable.Thm("cong_DEF", () => cong_def()),
+              @readable.Thm("cong_DEF", () => thm_store.get("cong_DEF")),
             ],
           ),
         ),
@@ -1569,8 +1377,8 @@ fn step_68() -> Unit raise {
             [
               @readable.Prev,
               @readable.Label("X2"),
-              @readable.Thm("EquivReflexive", () => equivreflexive()),
-              @readable.Thm("Inner5Segments_THM", () => inner5segments_thm()),
+              @readable.Thm("EquivReflexive", () => thm_store.get("EquivReflexive")),
+              @readable.Thm("Inner5Segments_THM", () => thm_store.get("Inner5Segments_THM")),
             ],
           ),
         ),
@@ -1581,12 +1389,6 @@ fn step_68() -> Unit raise {
       ],
     ),
   ))
-}
-
-///|
-/// `RhombusDiagBisect_THM`
-pub fn rhombusdiagbisect_thm() -> @kernel.Thm {
-  thm_store.get("RhombusDiagBisect_THM")
 }
 
 ///|
@@ -1605,8 +1407,8 @@ fn step_70() -> Unit raise {
             [
               @readable.Label("H4"),
               @readable.Label("H2"),
-              @readable.Thm("EquivSymmetric", () => equivsymmetric()),
-              @readable.Thm("A3", () => a3()),
+              @readable.Thm("EquivSymmetric", () => thm_store.get("EquivSymmetric")),
+              @readable.Thm("A3", () => thm_store.get("A3")),
             ],
           ),
         ),
@@ -1618,7 +1420,7 @@ fn step_70() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("EasyAngleTransport_THM", () => easyangletransport_thm()),
+              @readable.Thm("EasyAngleTransport_THM", () => thm_store.get("EasyAngleTransport_THM")),
             ],
           ),
         ),
@@ -1630,7 +1432,7 @@ fn step_70() -> Unit raise {
             [
               @readable.Prev,
               @readable.Label("X1"),
-              @readable.Thm("cong_DEF", () => cong_def()),
+              @readable.Thm("cong_DEF", () => thm_store.get("cong_DEF")),
             ],
           ),
         ),
@@ -1641,9 +1443,9 @@ fn step_70() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H3"),
-              @readable.Thm("EquivSymmetric", () => equivsymmetric()),
+              @readable.Thm("EquivSymmetric", () => thm_store.get("EquivSymmetric")),
               @readable.Label("X2"),
-              @readable.Thm("EquivTransitive", () => equivtransitive()),
+              @readable.Thm("EquivTransitive", () => thm_store.get("EquivTransitive")),
             ],
           ),
         ),
@@ -1654,9 +1456,9 @@ fn step_70() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("EquivSymmetric", () => equivsymmetric()),
+              @readable.Thm("EquivSymmetric", () => thm_store.get("EquivSymmetric")),
               @readable.Label("H5"),
-              @readable.Thm("A3", () => a3()),
+              @readable.Thm("A3", () => thm_store.get("A3")),
             ],
           ),
         ),
@@ -1664,7 +1466,7 @@ fn step_70() -> Unit raise {
           "q",
           "∃ q : TarskiPlane, TarskiBetween(p, r, q) && TarskiCong((r, q), (e, d))",
           "X5",
-          @readable.by(@readable.fol, [@readable.Thm("A4", () => a4())]),
+          @readable.by(@readable.fol, [@readable.Thm("A4", () => thm_store.get("A4"))]),
         ),
         @readable.have(
           "TarskiCong((c, p), (c, d))",
@@ -1676,10 +1478,10 @@ fn step_70() -> Unit raise {
               @readable.Label("X2"),
               @readable.Thm(
                 "CongruenceDoubleSymmetry_THM",
-                () => congruencedoublesymmetry_thm(),
+                () => thm_store.get("CongruenceDoubleSymmetry_THM"),
               ),
               @readable.Label("H2"),
-              @readable.Thm("EquivTransitive", () => equivtransitive()),
+              @readable.Thm("EquivTransitive", () => thm_store.get("EquivTransitive")),
             ],
           ),
         ),
@@ -1693,8 +1495,8 @@ fn step_70() -> Unit raise {
               @readable.Label("X1"),
               @readable.Label("X5"),
               @readable.Label("H1"),
-              @readable.Thm("Bsymmetry_THM", () => bsymmetry_thm()),
-              @readable.Thm("A5", () => a5()),
+              @readable.Thm("Bsymmetry_THM", () => thm_store.get("Bsymmetry_THM")),
+              @readable.Thm("A5", () => thm_store.get("A5")),
             ],
           ),
         ),
@@ -1705,17 +1507,17 @@ fn step_70() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("EquivSymmetric", () => equivsymmetric()),
+              @readable.Thm("EquivSymmetric", () => thm_store.get("EquivSymmetric")),
               @readable.Label("X7"),
-              @readable.Thm("EquivTransitive", () => equivtransitive()),
+              @readable.Thm("EquivTransitive", () => thm_store.get("EquivTransitive")),
               @readable.Label("X5"),
               @readable.Label("X3"),
               @readable.Thm(
                 "CongruenceDoubleSymmetry_THM",
-                () => congruencedoublesymmetry_thm(),
+                () => thm_store.get("CongruenceDoubleSymmetry_THM"),
               ),
-              @readable.Thm("EquivReflexive", () => equivreflexive()),
-              @readable.Thm("cong_DEF", () => cong_def()),
+              @readable.Thm("EquivReflexive", () => thm_store.get("EquivReflexive")),
+              @readable.Thm("cong_DEF", () => thm_store.get("cong_DEF")),
             ],
           ),
         ),
@@ -1723,7 +1525,7 @@ fn step_70() -> Unit raise {
           @readable.fol,
           [
             @readable.Label("X1"),
-            @readable.Thm("Bsymmetry_THM", () => bsymmetry_thm()),
+            @readable.Thm("Bsymmetry_THM", () => thm_store.get("Bsymmetry_THM")),
             @readable.Label("X5"),
             @readable.Prev,
             @readable.Label("X2"),
@@ -1734,12 +1536,6 @@ fn step_70() -> Unit raise {
       ],
     ),
   ))
-}
-
-///|
-/// `FlatNormal_THM`
-pub fn flatnormal_thm() -> @kernel.Thm {
-  thm_store.get("FlatNormal_THM")
 }
 
 ///|
@@ -1756,10 +1552,10 @@ fn step_72() -> Unit raise {
           @readable.by(
             @readable.fol,
             [
-              @readable.Thm("EquivReflexive", () => equivreflexive()),
+              @readable.Thm("EquivReflexive", () => thm_store.get("EquivReflexive")),
               @readable.Label("H3"),
               @readable.Label("H4"),
-              @readable.Thm("cong_DEF", () => cong_def()),
+              @readable.Thm("cong_DEF", () => thm_store.get("cong_DEF")),
             ],
           ),
         ),
@@ -1772,8 +1568,8 @@ fn step_72() -> Unit raise {
               @readable.Label("H1"),
               @readable.Prev,
               @readable.Label("H2"),
-              @readable.Thm("EquivReflexive", () => equivreflexive()),
-              @readable.Thm("A5", () => a5()),
+              @readable.Thm("EquivReflexive", () => thm_store.get("EquivReflexive")),
+              @readable.Thm("A5", () => thm_store.get("A5")),
             ],
           ),
         ),
@@ -1783,19 +1579,13 @@ fn step_72() -> Unit raise {
             @readable.Prev,
             @readable.Thm(
               "CongruenceDoubleSymmetry_THM",
-              () => congruencedoublesymmetry_thm(),
+              () => thm_store.get("CongruenceDoubleSymmetry_THM"),
             ),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `EqDist2PointsBetween_THM`
-pub fn eqdist2pointsbetween_thm() -> @kernel.Thm {
-  thm_store.get("EqDist2PointsBetween_THM")
 }
 
 ///|
@@ -1816,10 +1606,10 @@ fn step_73() -> Unit raise {
               @readable.Label("H3"),
               @readable.Thm(
                 "CongruenceDoubleSymmetry_THM",
-                () => congruencedoublesymmetry_thm(),
+                () => thm_store.get("CongruenceDoubleSymmetry_THM"),
               ),
-              @readable.Thm("EquivReflexive", () => equivreflexive()),
-              @readable.Thm("cong_DEF", () => cong_def()),
+              @readable.Thm("EquivReflexive", () => thm_store.get("EquivReflexive")),
+              @readable.Thm("cong_DEF", () => thm_store.get("cong_DEF")),
             ],
           ),
         ),
@@ -1831,8 +1621,8 @@ fn step_73() -> Unit raise {
             [
               @readable.Prev,
               @readable.Label("H1"),
-              @readable.Thm("EquivReflexive", () => equivreflexive()),
-              @readable.Thm("Inner5Segments_THM", () => inner5segments_thm()),
+              @readable.Thm("EquivReflexive", () => thm_store.get("EquivReflexive")),
+              @readable.Thm("Inner5Segments_THM", () => thm_store.get("Inner5Segments_THM")),
             ],
           ),
         ),
@@ -1842,19 +1632,13 @@ fn step_73() -> Unit raise {
             @readable.Prev,
             @readable.Thm(
               "CongruenceDoubleSymmetry_THM",
-              () => congruencedoublesymmetry_thm(),
+              () => thm_store.get("CongruenceDoubleSymmetry_THM"),
             ),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `EqDist2PointsInnerBetween_THM`
-pub fn eqdist2pointsinnerbetween_thm() -> @kernel.Thm {
-  thm_store.get("EqDist2PointsInnerBetween_THM")
 }
 
 ///|
@@ -1872,8 +1656,8 @@ fn step_74() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("Baaq_THM", () => baaq_thm()),
-              @readable.Thm("Bqaa_THM", () => bqaa_thm()),
+              @readable.Thm("Baaq_THM", () => thm_store.get("Baaq_THM")),
+              @readable.Thm("Bqaa_THM", () => thm_store.get("Bqaa_THM")),
             ],
           ),
         ),
@@ -1886,13 +1670,13 @@ fn step_74() -> Unit raise {
           "d'",
           "∃ d' : TarskiPlane, TarskiBetween(a, c, d') && TarskiCong((c, d'), (c, d))",
           "X1",
-          @readable.by(@readable.fol, [@readable.Thm("A4", () => a4())]),
+          @readable.by(@readable.fol, [@readable.Thm("A4", () => thm_store.get("A4"))]),
         ),
         @readable.consider(
           "c'",
           "∃ c' : TarskiPlane, TarskiBetween(a, d, c') && TarskiCong((d, c'), (c, d))",
           "X2",
-          @readable.by(@readable.fol, [@readable.Thm("A4", () => a4())]),
+          @readable.by(@readable.fol, [@readable.Thm("A4", () => thm_store.get("A4"))]),
         ),
         @readable.have(
           "is_ordered((a, b, c, d'))",
@@ -1902,7 +1686,7 @@ fn step_74() -> Unit raise {
             [
               @readable.Label("H2"),
               @readable.Label("X1"),
-              @readable.Thm("B123and134Ordered_THM", () => b123and134ordered_thm()),
+              @readable.Thm("B123and134Ordered_THM", () => thm_store.get("B123and134Ordered_THM")),
             ],
           ),
         ),
@@ -1911,7 +1695,7 @@ fn step_74() -> Unit raise {
           "X3",
           @readable.by(
             @readable.fol,
-            [@readable.Prev, @readable.Thm("is_ordered_DEF", () => is_ordered_def())],
+            [@readable.Prev, @readable.Thm("is_ordered_DEF", () => thm_store.get("is_ordered_DEF"))],
           ),
         ),
         @readable.have(
@@ -1922,7 +1706,7 @@ fn step_74() -> Unit raise {
             [
               @readable.Label("H3"),
               @readable.Label("X2"),
-              @readable.Thm("B123and134Ordered_THM", () => b123and134ordered_thm()),
+              @readable.Thm("B123and134Ordered_THM", () => thm_store.get("B123and134Ordered_THM")),
             ],
           ),
         ),
@@ -1931,7 +1715,7 @@ fn step_74() -> Unit raise {
           "X4",
           @readable.by(
             @readable.fol,
-            [@readable.Prev, @readable.Thm("is_ordered_DEF", () => is_ordered_def())],
+            [@readable.Prev, @readable.Thm("is_ordered_DEF", () => thm_store.get("is_ordered_DEF"))],
           ),
         ),
         @readable.have(
@@ -1942,8 +1726,8 @@ fn step_74() -> Unit raise {
             [
               @readable.Label("X1"),
               @readable.Label("H4"),
-              @readable.Thm("A3", () => a3()),
-              @readable.Thm("EquivSymmetric", () => equivsymmetric()),
+              @readable.Thm("A3", () => thm_store.get("A3")),
+              @readable.Thm("EquivSymmetric", () => thm_store.get("EquivSymmetric")),
             ],
           ),
         ),
@@ -1955,8 +1739,8 @@ fn step_74() -> Unit raise {
             [
               @readable.Label("X2"),
               @readable.Label("H4"),
-              @readable.Thm("A3", () => a3()),
-              @readable.Thm("EquivSymmetric", () => equivsymmetric()),
+              @readable.Thm("A3", () => thm_store.get("A3")),
+              @readable.Thm("EquivSymmetric", () => thm_store.get("EquivSymmetric")),
             ],
           ),
         ),
@@ -1968,7 +1752,7 @@ fn step_74() -> Unit raise {
             [
               @readable.Label("X3"),
               @readable.Label("H4"),
-              @readable.Thm("A6", () => a6()),
+              @readable.Thm("A6", () => thm_store.get("A6")),
             ],
           ),
         ),
@@ -1980,7 +1764,7 @@ fn step_74() -> Unit raise {
             [
               @readable.Label("X4"),
               @readable.Label("H4"),
-              @readable.Thm("A6", () => a6()),
+              @readable.Thm("A6", () => thm_store.get("A6")),
             ],
           ),
         ),
@@ -1988,7 +1772,7 @@ fn step_74() -> Unit raise {
           "u",
           "∃ u : TarskiPlane, TarskiBetween(c, d', u) && TarskiCong((d', u), (b, d))",
           "Y1",
-          @readable.by(@readable.fol, [@readable.Thm("A4", () => a4())]),
+          @readable.by(@readable.fol, [@readable.Thm("A4", () => thm_store.get("A4"))]),
         ),
         @readable.have(
           "is_ordered((b, c, d', u))",
@@ -2001,7 +1785,7 @@ fn step_74() -> Unit raise {
               @readable.Label("Y1"),
               @readable.Thm(
                 "BTransitivityOrdered_THM",
-                () => btransitivityordered_thm(),
+                () => thm_store.get("BTransitivityOrdered_THM"),
               ),
             ],
           ),
@@ -2011,14 +1795,14 @@ fn step_74() -> Unit raise {
           "Y2",
           @readable.by(
             @readable.fol,
-            [@readable.Prev, @readable.Thm("is_ordered_DEF", () => is_ordered_def())],
+            [@readable.Prev, @readable.Thm("is_ordered_DEF", () => thm_store.get("is_ordered_DEF"))],
           ),
         ),
         @readable.consider(
           "b'",
           "∃ b' : TarskiPlane, TarskiBetween(d, c', b') && TarskiCong((c', b'), (b, c))",
           "Y3",
-          @readable.by(@readable.fol, [@readable.Thm("A4", () => a4())]),
+          @readable.by(@readable.fol, [@readable.Thm("A4", () => thm_store.get("A4"))]),
         ),
         @readable.have(
           "is_ordered((b, d, c', b'))",
@@ -2031,7 +1815,7 @@ fn step_74() -> Unit raise {
               @readable.Label("Y3"),
               @readable.Thm(
                 "BTransitivityOrdered_THM",
-                () => btransitivityordered_thm(),
+                () => thm_store.get("BTransitivityOrdered_THM"),
               ),
             ],
           ),
@@ -2041,7 +1825,7 @@ fn step_74() -> Unit raise {
           "Y4",
           @readable.by(
             @readable.fol,
-            [@readable.Prev, @readable.Thm("is_ordered_DEF", () => is_ordered_def())],
+            [@readable.Prev, @readable.Thm("is_ordered_DEF", () => thm_store.get("is_ordered_DEF"))],
           ),
         ),
         @readable.have(
@@ -2051,10 +1835,10 @@ fn step_74() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("X2"),
-              @readable.Thm("EquivSymmetric", () => equivsymmetric()),
+              @readable.Thm("EquivSymmetric", () => thm_store.get("EquivSymmetric")),
               @readable.Label("X1"),
-              @readable.Thm("A1", () => a1()),
-              @readable.Thm("EquivTransitive", () => equivtransitive()),
+              @readable.Thm("A1", () => thm_store.get("A1")),
+              @readable.Thm("EquivTransitive", () => thm_store.get("EquivTransitive")),
             ],
           ),
         ),
@@ -2065,12 +1849,12 @@ fn step_74() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("Y1"),
-              @readable.Thm("A1", () => a1()),
-              @readable.Thm("EquivTransitive", () => equivtransitive()),
+              @readable.Thm("A1", () => thm_store.get("A1")),
+              @readable.Thm("EquivTransitive", () => thm_store.get("EquivTransitive")),
               @readable.Label("X4"),
-              @readable.Thm("Bsymmetry_THM", () => bsymmetry_thm()),
+              @readable.Thm("Bsymmetry_THM", () => thm_store.get("Bsymmetry_THM")),
               @readable.Label("Y7"),
-              @readable.Thm("SegmentAddition_THM", () => segmentaddition_thm()),
+              @readable.Thm("SegmentAddition_THM", () => thm_store.get("SegmentAddition_THM")),
             ],
           ),
         ),
@@ -2081,9 +1865,9 @@ fn step_74() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("Y3"),
-              @readable.Thm("EquivSymmetric", () => equivsymmetric()),
-              @readable.Thm("A1", () => a1()),
-              @readable.Thm("EquivTransitive", () => equivtransitive()),
+              @readable.Thm("EquivSymmetric", () => thm_store.get("EquivSymmetric")),
+              @readable.Thm("A1", () => thm_store.get("A1")),
+              @readable.Thm("EquivTransitive", () => thm_store.get("EquivTransitive")),
             ],
           ),
         ),
@@ -2094,13 +1878,13 @@ fn step_74() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("Y4"),
-              @readable.Thm("Bsymmetry_THM", () => bsymmetry_thm()),
+              @readable.Thm("Bsymmetry_THM", () => thm_store.get("Bsymmetry_THM")),
               @readable.Label("Y2"),
               @readable.Label("Y10"),
               @readable.Label("Y8"),
-              @readable.Thm("SegmentAddition_THM", () => segmentaddition_thm()),
-              @readable.Thm("A1", () => a1()),
-              @readable.Thm("EquivTransitive", () => equivtransitive()),
+              @readable.Thm("SegmentAddition_THM", () => thm_store.get("SegmentAddition_THM")),
+              @readable.Thm("A1", () => thm_store.get("A1")),
+              @readable.Thm("EquivTransitive", () => thm_store.get("EquivTransitive")),
             ],
           ),
         ),
@@ -2115,7 +1899,7 @@ fn step_74() -> Unit raise {
               @readable.Label("Y2"),
               @readable.Thm(
                 "BTransitivityOrdered_THM",
-                () => btransitivityordered_thm(),
+                () => thm_store.get("BTransitivityOrdered_THM"),
               ),
             ],
           ),
@@ -2131,7 +1915,7 @@ fn step_74() -> Unit raise {
               @readable.Label("Y4"),
               @readable.Thm(
                 "BTransitivityOrdered_THM",
-                () => btransitivityordered_thm(),
+                () => thm_store.get("BTransitivityOrdered_THM"),
               ),
             ],
           ),
@@ -2144,7 +1928,7 @@ fn step_74() -> Unit raise {
             [
               @readable.Prev,
               @readable.Label("Y12"),
-              @readable.Thm("is_ordered_DEF", () => is_ordered_def()),
+              @readable.Thm("is_ordered_DEF", () => thm_store.get("is_ordered_DEF")),
             ],
           ),
         ),
@@ -2157,7 +1941,7 @@ fn step_74() -> Unit raise {
               @readable.Prev,
               @readable.Label("H1"),
               @readable.Label("Y11"),
-              @readable.Thm("C1_THM", () => c1_thm()),
+              @readable.Thm("C1_THM", () => thm_store.get("C1_THM")),
             ],
           ),
         ),
@@ -2167,16 +1951,16 @@ fn step_74() -> Unit raise {
           @readable.by(
             @readable.fol,
             [
-              @readable.Thm("A1", () => a1()),
+              @readable.Thm("A1", () => thm_store.get("A1")),
               @readable.Label("Y10"),
               @readable.Label("Y13"),
               @readable.Label("Y8"),
-              @readable.Thm("EquivSymmetric", () => equivsymmetric()),
+              @readable.Thm("EquivSymmetric", () => thm_store.get("EquivSymmetric")),
               @readable.Thm(
                 "CongruenceDoubleSymmetry_THM",
-                () => congruencedoublesymmetry_thm(),
+                () => thm_store.get("CongruenceDoubleSymmetry_THM"),
               ),
-              @readable.Thm("cong_DEF", () => cong_def()),
+              @readable.Thm("cong_DEF", () => thm_store.get("cong_DEF")),
             ],
           ),
         ),
@@ -2187,14 +1971,14 @@ fn step_74() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("Y3"),
-              @readable.Thm("Bsymmetry_THM", () => bsymmetry_thm()),
+              @readable.Thm("Bsymmetry_THM", () => thm_store.get("Bsymmetry_THM")),
               @readable.Label("H4"),
               @readable.Label("Z2"),
               @readable.Label("X3"),
               @readable.Label("Y7"),
-              @readable.Thm("A5", () => a5()),
-              @readable.Thm("A1", () => a1()),
-              @readable.Thm("EquivTransitive", () => equivtransitive()),
+              @readable.Thm("A5", () => thm_store.get("A5")),
+              @readable.Thm("A1", () => thm_store.get("A1")),
+              @readable.Thm("EquivTransitive", () => thm_store.get("EquivTransitive")),
             ],
           ),
         ),
@@ -2210,7 +1994,7 @@ fn step_74() -> Unit raise {
               @readable.Label("X4"),
               @readable.Label("X1"),
               @readable.Label("X2"),
-              @readable.Thm("RhombusDiagBisect_THM", () => rhombusdiagbisect_thm()),
+              @readable.Thm("RhombusDiagBisect_THM", () => thm_store.get("RhombusDiagBisect_THM")),
             ],
           ),
         ),
@@ -2228,8 +2012,8 @@ fn step_74() -> Unit raise {
                   [
                     @readable.Label("U2"),
                     @readable.Label("Z4"),
-                    @readable.Thm("EquivSymmetric", () => equivsymmetric()),
-                    @readable.Thm("A3", () => a3()),
+                    @readable.Thm("EquivSymmetric", () => thm_store.get("EquivSymmetric")),
+                    @readable.Thm("A3", () => thm_store.get("A3")),
                   ],
                 ),
               ),
@@ -2262,7 +2046,7 @@ fn step_74() -> Unit raise {
                       @readable.TermsRule(
                         tms => th => @bool.ispecl(tms, th),
                         ["a", "b", "c", "d", "d'", "e"],
-                        @readable.Thm("FlatNormal_THM", () => flatnormal_thm()),
+                        @readable.Thm("FlatNormal_THM", () => thm_store.get("FlatNormal_THM")),
                       ),
                     ),
                     @readable.by(
@@ -2282,7 +2066,7 @@ fn step_74() -> Unit raise {
                 "W2",
                 @readable.by(
                   @readable.fol,
-                  [@readable.Label("W1"), @readable.Thm("cong_DEF", () => cong_def())],
+                  [@readable.Label("W1"), @readable.Thm("cong_DEF", () => thm_store.get("cong_DEF"))],
                 ),
               ),
               @readable.have(
@@ -2293,8 +2077,8 @@ fn step_74() -> Unit raise {
                   [
                     @readable.Label("W1"),
                     @readable.Label("U1"),
-                    @readable.Thm("EquivSymmetric", () => equivsymmetric()),
-                    @readable.Thm("A3", () => a3()),
+                    @readable.Thm("EquivSymmetric", () => thm_store.get("EquivSymmetric")),
+                    @readable.Thm("A3", () => thm_store.get("A3")),
                   ],
                 ),
               ),
@@ -2309,7 +2093,7 @@ fn step_74() -> Unit raise {
                     @readable.Label("W2"),
                     @readable.Thm(
                       "EqDist2PointsBetween_THM",
-                      () => eqdist2pointsbetween_thm(),
+                      () => thm_store.get("EqDist2PointsBetween_THM"),
                     ),
                   ],
                 ),
@@ -2327,7 +2111,7 @@ fn step_74() -> Unit raise {
                     @readable.Label("W3"),
                     @readable.Thm(
                       "EqDist2PointsBetween_THM",
-                      () => eqdist2pointsbetween_thm(),
+                      () => thm_store.get("EqDist2PointsBetween_THM"),
                     ),
                   ],
                 ),
@@ -2339,13 +2123,13 @@ fn step_74() -> Unit raise {
                   @readable.fol,
                   [
                     @readable.Label("X3"),
-                    @readable.Thm("Bsymmetry_THM", () => bsymmetry_thm()),
+                    @readable.Thm("Bsymmetry_THM", () => thm_store.get("Bsymmetry_THM")),
                     @readable.Label("X5"),
                     @readable.Label("W3"),
                     @readable.Label("W2"),
                     @readable.Thm(
                       "EqDist2PointsBetween_THM",
-                      () => eqdist2pointsbetween_thm(),
+                      () => thm_store.get("EqDist2PointsBetween_THM"),
                     ),
                   ],
                 ),
@@ -2361,7 +2145,7 @@ fn step_74() -> Unit raise {
                     @readable.Prev,
                     @readable.Thm(
                       "EqDist2PointsInnerBetween_THM",
-                      () => eqdist2pointsinnerbetween_thm(),
+                      () => thm_store.get("EqDist2PointsInnerBetween_THM"),
                     ),
                   ],
                 ),
@@ -2373,12 +2157,12 @@ fn step_74() -> Unit raise {
                   @readable.fol,
                   [
                     @readable.Label("Z4"),
-                    @readable.Thm("Bsymmetry_THM", () => bsymmetry_thm()),
+                    @readable.Thm("Bsymmetry_THM", () => thm_store.get("Bsymmetry_THM")),
                     @readable.Label("U1"),
                     @readable.Label("W1"),
                     @readable.Thm(
                       "BTransitivityOrdered_THM",
-                      () => btransitivityordered_thm(),
+                      () => thm_store.get("BTransitivityOrdered_THM"),
                     ),
                   ],
                 ),
@@ -2390,7 +2174,7 @@ fn step_74() -> Unit raise {
                   @readable.fol,
                   [
                     @readable.Prev,
-                    @readable.Thm("is_ordered_DEF", () => is_ordered_def()),
+                    @readable.Thm("is_ordered_DEF", () => thm_store.get("is_ordered_DEF")),
                   ],
                 ),
               ),
@@ -2402,7 +2186,7 @@ fn step_74() -> Unit raise {
                   [
                     @readable.Label("Z4"),
                     @readable.Label("U1"),
-                    @readable.Thm("A6", () => a6()),
+                    @readable.Thm("A6", () => thm_store.get("A6")),
                   ],
                 ),
               ),
@@ -2418,7 +2202,7 @@ fn step_74() -> Unit raise {
                     @readable.Label("W2"),
                     @readable.Thm(
                       "EqDist2PointsBetween_THM",
-                      () => eqdist2pointsbetween_thm(),
+                      () => thm_store.get("EqDist2PointsBetween_THM"),
                     ),
                   ],
                 ),
@@ -2428,9 +2212,9 @@ fn step_74() -> Unit raise {
                 [
                   @readable.Prev,
                   @readable.Label("W1"),
-                  @readable.Thm("A6", () => a6()),
-                  @readable.Thm("EquivSymmetric", () => equivsymmetric()),
-                  @readable.Thm("A3", () => a3()),
+                  @readable.Thm("A6", () => thm_store.get("A6")),
+                  @readable.Thm("EquivSymmetric", () => thm_store.get("EquivSymmetric")),
+                  @readable.Thm("A3", () => thm_store.get("A3")),
                   @readable.Label("V2"),
                 ],
               ),
@@ -2442,20 +2226,14 @@ fn step_74() -> Unit raise {
           [
             @readable.Label("V1"),
             @readable.Label("Z4"),
-            @readable.Thm("EquivSymmetric", () => equivsymmetric()),
-            @readable.Thm("A3", () => a3()),
+            @readable.Thm("EquivSymmetric", () => thm_store.get("EquivSymmetric")),
+            @readable.Thm("A3", () => thm_store.get("A3")),
             @readable.Label("X3"),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `Gupta_THM`
-pub fn gupta_thm() -> @kernel.Thm {
-  thm_store.get("Gupta_THM")
 }
 
 ///|
@@ -2471,7 +2249,7 @@ fn step_82() -> Unit raise {
           "X1",
           @readable.by(
             @readable.fol,
-            [@readable.Label("H3"), @readable.Thm("Line_DEF", () => line_def())],
+            [@readable.Label("H3"), @readable.Thm("Line_DEF", () => thm_store.get("Line_DEF"))],
           ),
         ),
         @readable.have(
@@ -2479,7 +2257,7 @@ fn step_82() -> Unit raise {
           "X2",
           @readable.by(
             @readable.fol,
-            [@readable.Label("H4"), @readable.Thm("Line_DEF", () => line_def())],
+            [@readable.Label("H4"), @readable.Thm("Line_DEF", () => thm_store.get("Line_DEF"))],
           ),
         ),
         @readable.assuming(
@@ -2491,9 +2269,9 @@ fn step_82() -> Unit raise {
               @readable.Prev,
               @readable.Label("H4"),
               @readable.Label("X1"),
-              @readable.Thm("Bsymmetry_THM", () => bsymmetry_thm()),
+              @readable.Thm("Bsymmetry_THM", () => thm_store.get("Bsymmetry_THM")),
               @readable.Label("H2"),
-              @readable.Thm("Line_DEF", () => line_def()),
+              @readable.Thm("Line_DEF", () => thm_store.get("Line_DEF")),
             ],
           ),
         ),
@@ -2523,7 +2301,7 @@ fn step_82() -> Unit raise {
                                 @readable.Prev,
                                 @readable.Label("Y1"),
                                 @readable.Label("H1"),
-                                @readable.Thm("Gupta_THM", () => gupta_thm()),
+                                @readable.Thm("Gupta_THM", () => thm_store.get("Gupta_THM")),
                               ],
                             ),
                           ),
@@ -2539,7 +2317,7 @@ fn step_82() -> Unit raise {
                                 @readable.Prev,
                                 @readable.Thm(
                                   "BTransitivityOrdered_THM",
-                                  () => btransitivityordered_thm(),
+                                  () => thm_store.get("BTransitivityOrdered_THM"),
                                 ),
                               ],
                             ),
@@ -2548,7 +2326,7 @@ fn step_82() -> Unit raise {
                             @readable.fol,
                             [
                               @readable.Prev,
-                              @readable.Thm("is_ordered_DEF", () => is_ordered_def()),
+                              @readable.Thm("is_ordered_DEF", () => thm_store.get("is_ordered_DEF")),
                             ],
                           ),
                         ],
@@ -2565,7 +2343,7 @@ fn step_82() -> Unit raise {
                                 @readable.Label("Y1"),
                                 @readable.Thm(
                                   "B123and134Ordered_THM",
-                                  () => b123and134ordered_thm(),
+                                  () => thm_store.get("B123and134Ordered_THM"),
                                 ),
                               ],
                             ),
@@ -2574,7 +2352,7 @@ fn step_82() -> Unit raise {
                             @readable.fol,
                             [
                               @readable.Prev,
-                              @readable.Thm("is_ordered_DEF", () => is_ordered_def()),
+                              @readable.Thm("is_ordered_DEF", () => thm_store.get("is_ordered_DEF")),
                             ],
                           ),
                         ],
@@ -2592,7 +2370,7 @@ fn step_82() -> Unit raise {
                                 @readable.Label("Y1"),
                                 @readable.Thm(
                                   "BTransitivityOrdered_THM",
-                                  () => btransitivityordered_thm(),
+                                  () => thm_store.get("BTransitivityOrdered_THM"),
                                 ),
                               ],
                             ),
@@ -2601,8 +2379,8 @@ fn step_82() -> Unit raise {
                             @readable.fol,
                             [
                               @readable.Prev,
-                              @readable.Thm("is_ordered_DEF", () => is_ordered_def()),
-                              @readable.Thm("Bsymmetry_THM", () => bsymmetry_thm()),
+                              @readable.Thm("is_ordered_DEF", () => thm_store.get("is_ordered_DEF")),
+                              @readable.Thm("Bsymmetry_THM", () => thm_store.get("Bsymmetry_THM")),
                             ],
                           ),
                         ],
@@ -2628,7 +2406,7 @@ fn step_82() -> Unit raise {
                                 @readable.Label("Y2"),
                                 @readable.Thm(
                                   "B123and134Ordered_THM",
-                                  () => b123and134ordered_thm(),
+                                  () => thm_store.get("B123and134Ordered_THM"),
                                 ),
                               ],
                             ),
@@ -2637,7 +2415,7 @@ fn step_82() -> Unit raise {
                             @readable.fol,
                             [
                               @readable.Prev,
-                              @readable.Thm("is_ordered_DEF", () => is_ordered_def()),
+                              @readable.Thm("is_ordered_DEF", () => thm_store.get("is_ordered_DEF")),
                             ],
                           ),
                         ],
@@ -2650,7 +2428,7 @@ fn step_82() -> Unit raise {
                             "X5",
                             @readable.by(
                               @readable.fol,
-                              [@readable.Prev, @readable.Thm("A4", () => a4())],
+                              [@readable.Prev, @readable.Thm("A4", () => thm_store.get("A4"))],
                             ),
                           ),
                           @readable.have(
@@ -2661,8 +2439,8 @@ fn step_82() -> Unit raise {
                               [
                                 @readable.Label("H1"),
                                 @readable.Label("X5"),
-                                @readable.Thm("EquivSymmetric", () => equivsymmetric()),
-                                @readable.Thm("A3", () => a3()),
+                                @readable.Thm("EquivSymmetric", () => thm_store.get("EquivSymmetric")),
+                                @readable.Thm("A3", () => thm_store.get("A3")),
                               ],
                             ),
                           ),
@@ -2673,7 +2451,7 @@ fn step_82() -> Unit raise {
                               @readable.fol,
                               [
                                 @readable.Label("X5"),
-                                @readable.Thm("Bsymmetry_THM", () => bsymmetry_thm()),
+                                @readable.Thm("Bsymmetry_THM", () => thm_store.get("Bsymmetry_THM")),
                               ],
                             ),
                           ),
@@ -2688,7 +2466,7 @@ fn step_82() -> Unit raise {
                                 @readable.Label("Y2"),
                                 @readable.Thm(
                                   "B124and234then123_THM",
-                                  () => b124and234then123_thm(),
+                                  () => thm_store.get("B124and234then123_THM"),
                                 ),
                               ],
                             ),
@@ -2698,7 +2476,7 @@ fn step_82() -> Unit raise {
                             [
                               @readable.Prev,
                               @readable.Label("X6"),
-                              @readable.Thm("Gupta_THM", () => gupta_thm()),
+                              @readable.Thm("Gupta_THM", () => thm_store.get("Gupta_THM")),
                             ],
                           ),
                         ],
@@ -2715,7 +2493,7 @@ fn step_82() -> Unit raise {
                                 @readable.Label("Y2"),
                                 @readable.Thm(
                                   "B124and234then123_THM",
-                                  () => b124and234then123_thm(),
+                                  () => thm_store.get("B124and234then123_THM"),
                                 ),
                               ],
                             ),
@@ -2724,7 +2502,7 @@ fn step_82() -> Unit raise {
                             @readable.fol,
                             [
                               @readable.Prev,
-                              @readable.Thm("Bsymmetry_THM", () => bsymmetry_thm()),
+                              @readable.Thm("Bsymmetry_THM", () => thm_store.get("Bsymmetry_THM")),
                             ],
                           ),
                         ],
@@ -2751,7 +2529,7 @@ fn step_82() -> Unit raise {
                                 @readable.Label("Y3"),
                                 @readable.Thm(
                                   "BTransitivityOrdered_THM",
-                                  () => btransitivityordered_thm(),
+                                  () => thm_store.get("BTransitivityOrdered_THM"),
                                 ),
                               ],
                             ),
@@ -2760,7 +2538,7 @@ fn step_82() -> Unit raise {
                             @readable.fol,
                             [
                               @readable.Prev,
-                              @readable.Thm("is_ordered_DEF", () => is_ordered_def()),
+                              @readable.Thm("is_ordered_DEF", () => thm_store.get("is_ordered_DEF")),
                             ],
                           ),
                         ],
@@ -2774,7 +2552,7 @@ fn step_82() -> Unit raise {
                               @readable.Prev,
                               @readable.Thm(
                                 "B124and234then123_THM",
-                                () => b124and234then123_thm(),
+                                () => thm_store.get("B124and234then123_THM"),
                               ),
                             ],
                           ),
@@ -2790,7 +2568,7 @@ fn step_82() -> Unit raise {
                               [
                                 @readable.Label("Y3"),
                                 @readable.Prev,
-                                @readable.Thm("Bsymmetry_THM", () => bsymmetry_thm()),
+                                @readable.Thm("Bsymmetry_THM", () => thm_store.get("Bsymmetry_THM")),
                               ],
                             ),
                           ),
@@ -2799,7 +2577,7 @@ fn step_82() -> Unit raise {
                             [
                               @readable.Prev,
                               @readable.Label("H1"),
-                              @readable.Thm("Gupta_THM", () => gupta_thm()),
+                              @readable.Thm("Gupta_THM", () => thm_store.get("Gupta_THM")),
                             ],
                           ),
                         ],
@@ -2815,20 +2593,14 @@ fn step_82() -> Unit raise {
           @readable.fol,
           [
             @readable.Prev,
-            @readable.Thm("Bsymmetry_THM", () => bsymmetry_thm()),
+            @readable.Thm("Bsymmetry_THM", () => thm_store.get("Bsymmetry_THM")),
             @readable.Label("H2"),
-            @readable.Thm("Line_DEF", () => line_def()),
+            @readable.Thm("Line_DEF", () => thm_store.get("Line_DEF")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `I1part1_THM`
-pub fn i1part1_thm() -> @kernel.Thm {
-  thm_store.get("I1part1_THM")
 }
 
 ///|
@@ -2853,7 +2625,7 @@ fn step_85() -> Unit raise {
                     @readable.Label("H1"),
                     @readable.Label("H2"),
                     @readable.Label("H3"),
-                    @readable.Thm("I1part1_THM", () => i1part1_thm()),
+                    @readable.Thm("I1part1_THM", () => thm_store.get("I1part1_THM")),
                   ],
                 ),
               ),
@@ -2864,10 +2636,10 @@ fn step_85() -> Unit raise {
                   @readable.fol,
                   [
                     @readable.Label("H3"),
-                    @readable.Thm("Line_DEF", () => line_def()),
-                    @readable.Thm("Bsymmetry_THM", () => bsymmetry_thm()),
+                    @readable.Thm("Line_DEF", () => thm_store.get("Line_DEF")),
+                    @readable.Thm("Bsymmetry_THM", () => thm_store.get("Bsymmetry_THM")),
                     @readable.Label("H2"),
-                    @readable.Thm("Line_DEF", () => line_def()),
+                    @readable.Thm("Line_DEF", () => thm_store.get("Line_DEF")),
                   ],
                 ),
               ),
@@ -2877,7 +2649,7 @@ fn step_85() -> Unit raise {
                   @readable.Prev,
                   @readable.Label("H1"),
                   @readable.Label("H2"),
-                  @readable.Thm("I1part1_THM", () => i1part1_thm()),
+                  @readable.Thm("I1part1_THM", () => thm_store.get("I1part1_THM")),
                 ],
               ),
             ],
@@ -2889,7 +2661,7 @@ fn step_85() -> Unit raise {
             @readable.Label("H1"),
             @readable.Label("H2"),
             @readable.Prev,
-            @readable.Thm("LineEq_DEF", () => lineeq_def()),
+            @readable.Thm("LineEq_DEF", () => thm_store.get("LineEq_DEF")),
           ],
         ),
       ],
@@ -2898,24 +2670,12 @@ fn step_85() -> Unit raise {
 }
 
 ///|
-/// `I1part2_THM`
-pub fn i1part2_thm() -> @kernel.Thm {
-  thm_store.get("I1part2_THM")
-}
-
-///|
 /// LineEqRefl_THM
 fn step_88() -> Unit raise {
   thm_store.set("LineEqRefl_THM", @readable.prove(
     "∀ a : TarskiPlane, ∀ b : TarskiPlane, !(a == b) → equal_line((a, b), (a, b))",
-    @readable.by(@readable.fol, [@readable.Thm("LineEq_DEF", () => lineeq_def())]),
+    @readable.by(@readable.fol, [@readable.Thm("LineEq_DEF", () => thm_store.get("LineEq_DEF"))]),
   ))
-}
-
-///|
-/// `LineEqRefl_THM`
-pub fn lineeqrefl_thm() -> @kernel.Thm {
-  thm_store.get("LineEqRefl_THM")
 }
 
 ///|
@@ -2932,8 +2692,8 @@ fn step_89() -> Unit raise {
           @readable.by(
             @readable.fol,
             [
-              @readable.Thm("Line_DEF", () => line_def()),
-              @readable.Thm("Bsymmetry_THM", () => bsymmetry_thm()),
+              @readable.Thm("Line_DEF", () => thm_store.get("Line_DEF")),
+              @readable.Thm("Bsymmetry_THM", () => thm_store.get("Bsymmetry_THM")),
               @readable.Label("H1"),
             ],
           ),
@@ -2943,7 +2703,7 @@ fn step_89() -> Unit raise {
           [
             @readable.Label("H1"),
             @readable.Prev,
-            @readable.Thm("LineEq_DEF", () => lineeq_def()),
+            @readable.Thm("LineEq_DEF", () => thm_store.get("LineEq_DEF")),
           ],
         ),
       ],
@@ -2952,24 +2712,12 @@ fn step_89() -> Unit raise {
 }
 
 ///|
-/// `LineEqA1_THM`
-pub fn lineeqa1_thm() -> @kernel.Thm {
-  thm_store.get("LineEqA1_THM")
-}
-
-///|
 /// LineEqSymmetric_THM
 fn step_90() -> Unit raise {
   thm_store.set("LineEqSymmetric_THM", @readable.prove(
     "∀ a : TarskiPlane, ∀ b : TarskiPlane, ∀ c : TarskiPlane, ∀ d : TarskiPlane, !(a == b) && !(c == d) → equal_line((a, b), (c, d)) → equal_line((c, d), (a, b))",
-    @readable.by(@readable.fol, [@readable.Thm("LineEq_DEF", () => lineeq_def())]),
+    @readable.by(@readable.fol, [@readable.Thm("LineEq_DEF", () => thm_store.get("LineEq_DEF"))]),
   ))
-}
-
-///|
-/// `LineEqSymmetric_THM`
-pub fn lineeqsymmetric_thm() -> @kernel.Thm {
-  thm_store.get("LineEqSymmetric_THM")
 }
 
 ///|
@@ -2988,7 +2736,7 @@ fn step_91() -> Unit raise {
             [
               @readable.Label("H2"),
               @readable.Label("H3"),
-              @readable.Thm("LineEq_DEF", () => lineeq_def()),
+              @readable.Thm("LineEq_DEF", () => thm_store.get("LineEq_DEF")),
             ],
           ),
         ),
@@ -2997,7 +2745,7 @@ fn step_91() -> Unit raise {
           [
             @readable.Prev,
             @readable.Label("H1"),
-            @readable.Thm("LineEq_DEF", () => lineeq_def()),
+            @readable.Thm("LineEq_DEF", () => thm_store.get("LineEq_DEF")),
           ],
         ),
       ],
@@ -3006,24 +2754,12 @@ fn step_91() -> Unit raise {
 }
 
 ///|
-/// `LineEqTrans_THM`
-pub fn lineeqtrans_thm() -> @kernel.Thm {
-  thm_store.get("LineEqTrans_THM")
-}
-
-///|
 /// onlineEq_THM
 fn step_92() -> Unit raise {
   thm_store.set("onlineEq_THM", @readable.prove(
     "∀ a : TarskiPlane, ∀ b : TarskiPlane, ∀ c : TarskiPlane, ∀ d : TarskiPlane, ∀ x : TarskiPlane, on_line(x, (a, b)) → equal_line((a, b), (c, d)) → on_line(x, (c, d))",
-    @readable.by(@readable.fol, [@readable.Thm("LineEq_DEF", () => lineeq_def())]),
+    @readable.by(@readable.fol, [@readable.Thm("LineEq_DEF", () => thm_store.get("LineEq_DEF"))]),
   ))
-}
-
-///|
-/// `onlineEq_THM`
-pub fn onlineeq_thm() -> @kernel.Thm {
-  thm_store.get("onlineEq_THM")
 }
 
 ///|
@@ -3039,7 +2775,7 @@ fn step_93() -> Unit raise {
           "Y1",
           @readable.by(
             @readable.fol,
-            [@readable.Label("H1"), @readable.Thm("LineEqA1_THM", () => lineeqa1_thm())],
+            [@readable.Label("H1"), @readable.Thm("LineEqA1_THM", () => thm_store.get("LineEqA1_THM"))],
           ),
         ),
         @readable.have(
@@ -3050,7 +2786,7 @@ fn step_93() -> Unit raise {
             [
               @readable.Label("H3"),
               @readable.Label("Y1"),
-              @readable.Thm("onlineEq_THM", () => onlineeq_thm()),
+              @readable.Thm("onlineEq_THM", () => thm_store.get("onlineEq_THM")),
             ],
           ),
         ),
@@ -3063,8 +2799,8 @@ fn step_93() -> Unit raise {
               @readable.Prev,
               @readable.Label("H1"),
               @readable.Label("Y1"),
-              @readable.Thm("I1part2_THM", () => i1part2_thm()),
-              @readable.Thm("LineEqTrans_THM", () => lineeqtrans_thm()),
+              @readable.Thm("I1part2_THM", () => thm_store.get("I1part2_THM")),
+              @readable.Thm("LineEqTrans_THM", () => thm_store.get("LineEqTrans_THM")),
             ],
           ),
         ),
@@ -3074,18 +2810,12 @@ fn step_93() -> Unit raise {
             @readable.Prev,
             @readable.Label("H1"),
             @readable.Label("Y1"),
-            @readable.Thm("LineEqTrans_THM", () => lineeqtrans_thm()),
+            @readable.Thm("LineEqTrans_THM", () => thm_store.get("LineEqTrans_THM")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `I1part2Reverse_THM`
-pub fn i1part2reverse_thm() -> @kernel.Thm {
-  thm_store.get("I1part2Reverse_THM")
 }
 
 ///|
@@ -3110,10 +2840,10 @@ fn step_98() -> Unit raise {
                     @readable.fol,
                     [
                       @readable.Label("H1"),
-                      @readable.Thm("LineEqA1_THM", () => lineeqa1_thm()),
+                      @readable.Thm("LineEqA1_THM", () => thm_store.get("LineEqA1_THM")),
                       @readable.Label("H2"),
                       @readable.Label("H5"),
-                      @readable.Thm("LineEqRefl_THM", () => lineeqrefl_thm()),
+                      @readable.Thm("LineEqRefl_THM", () => thm_store.get("LineEqRefl_THM")),
                     ],
                   ),
                 ),
@@ -3123,11 +2853,11 @@ fn step_98() -> Unit raise {
                     @readable.Label("H3"),
                     @readable.Label("H5"),
                     @readable.Label("H2"),
-                    @readable.Thm("I1part2_THM", () => i1part2_thm()),
+                    @readable.Thm("I1part2_THM", () => thm_store.get("I1part2_THM")),
                     @readable.Label("H1"),
                     @readable.Label("H2"),
                     @readable.Prev,
-                    @readable.Thm("LineEqTrans_THM", () => lineeqtrans_thm()),
+                    @readable.Thm("LineEqTrans_THM", () => thm_store.get("LineEqTrans_THM")),
                   ],
                 ),
               ],
@@ -3144,7 +2874,7 @@ fn step_98() -> Unit raise {
                       @readable.Label("H2"),
                       @readable.Label("H6"),
                       @readable.Label("H4"),
-                      @readable.Thm("I1part2_THM", () => i1part2_thm()),
+                      @readable.Thm("I1part2_THM", () => thm_store.get("I1part2_THM")),
                     ],
                   ),
                 ),
@@ -3158,7 +2888,7 @@ fn step_98() -> Unit raise {
                       @readable.Label("H2"),
                       @readable.Label("H6"),
                       @readable.Label("H3"),
-                      @readable.Thm("onlineEq_THM", () => onlineeq_thm()),
+                      @readable.Thm("onlineEq_THM", () => thm_store.get("onlineEq_THM")),
                     ],
                   ),
                 ),
@@ -3171,7 +2901,7 @@ fn step_98() -> Unit raise {
                       @readable.Prev,
                       @readable.Label("H6"),
                       @readable.Label("H1"),
-                      @readable.Thm("I1part2Reverse_THM", () => i1part2reverse_thm()),
+                      @readable.Thm("I1part2Reverse_THM", () => thm_store.get("I1part2Reverse_THM")),
                     ],
                   ),
                 ),
@@ -3183,7 +2913,7 @@ fn step_98() -> Unit raise {
                     @readable.Label("H6"),
                     @readable.Label("P4"),
                     @readable.Prev,
-                    @readable.Thm("LineEqTrans_THM", () => lineeqtrans_thm()),
+                    @readable.Thm("LineEqTrans_THM", () => thm_store.get("LineEqTrans_THM")),
                   ],
                 ),
               ],
@@ -3193,12 +2923,6 @@ fn step_98() -> Unit raise {
       ),
     ),
   ))
-}
-
-///|
-/// `I1_THM`
-pub fn i1_thm() -> @kernel.Thm {
-  thm_store.get("I1_THM")
 }
 
 ///|

@@ -22,7 +22,7 @@ test "Examples/dickson matches Examples/dickson.ml" {
   log.show_theory_trace("Examples/dickson")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("DICKSON", () => sthm(@dickson.dickson()))
+  log.attempt("DICKSON", () => sthm(@dickson.thm("DICKSON")))
   // END generated theorem list
   let tm = @term_syntax.parse_term
   log.attempt("types", () => {

@@ -23,17 +23,17 @@ test "Jordan/num_ext_gcd matches Jordan/num_ext_gcd.ml" {
   log.show_theory_trace("Jordan/num_ext_gcd")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("DIVIDE", () => sthm(@num_ext_gcd.divide()))
-  log.attempt("DIVIDE_DIVIDE", () => sthm(@num_ext_gcd.divide_divide()))
-  log.attempt("DIVIDE_EQ", () => sthm(@num_ext_gcd.divide_eq()))
-  log.attempt("DIVIDE_SUM", () => sthm(@num_ext_gcd.divide_sum()))
-  log.attempt("DIVIDE_SUMMAND", () => sthm(@num_ext_gcd.divide_summand()))
-  log.attempt("DIVIDE_PROD", () => sthm(@num_ext_gcd.divide_prod()))
-  log.attempt("DIVIDE_PROD2", () => sthm(@num_ext_gcd.divide_prod2()))
-  log.attempt("GCD", () => sthm(@num_ext_gcd.gcd()))
-  log.attempt("gcd_certificate", () => sthm(@num_ext_gcd.gcd_certificate()))
-  log.attempt("divide", () => sthm(@num_ext_gcd.divide_v1()))
-  log.attempt("gcd", () => sthm(@num_ext_gcd.gcd_v1()))
+  log.attempt("DIVIDE", () => sthm(@num_ext_gcd.thm("DIVIDE")))
+  log.attempt("DIVIDE_DIVIDE", () => sthm(@num_ext_gcd.thm("DIVIDE_DIVIDE")))
+  log.attempt("DIVIDE_EQ", () => sthm(@num_ext_gcd.thm("DIVIDE_EQ")))
+  log.attempt("DIVIDE_SUM", () => sthm(@num_ext_gcd.thm("DIVIDE_SUM")))
+  log.attempt("DIVIDE_SUMMAND", () => sthm(@num_ext_gcd.thm("DIVIDE_SUMMAND")))
+  log.attempt("DIVIDE_PROD", () => sthm(@num_ext_gcd.thm("DIVIDE_PROD")))
+  log.attempt("DIVIDE_PROD2", () => sthm(@num_ext_gcd.thm("DIVIDE_PROD2")))
+  log.attempt("GCD", () => sthm(@num_ext_gcd.thm("GCD")))
+  log.attempt("gcd_certificate", () => sthm(@num_ext_gcd.thm("gcd_certificate")))
+  log.attempt("divide", () => sthm(@num_ext_gcd.thm("divide")))
+  log.attempt("gcd", () => sthm(@num_ext_gcd.thm("gcd")))
   // END generated theorem list
   let _ = @term_syntax.parse_term
   log.attempt("types", () => {

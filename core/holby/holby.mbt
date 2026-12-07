@@ -4,6 +4,12 @@
 let thm_store : @theory.Store = @theory.store("Examples/holby")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// `matching_enter`
 pub fn[TA] matching_enter(x1 : @kernel.Term, x2 : TA, x3 : @nets.Net[((@kernel.Term) -> Bool raise, TA)]) -> @nets.Net[((@kernel.Term) -> Bool raise, TA)] {
   let tm = x1
@@ -325,8 +331,8 @@ fn[TN, TO] action_fol_l(x101 : @kernel.Term) -> ((@kernel.Term, (@kernel.Thm) ->
 fn step_3() -> Unit raise {
   let t138 = @meson.meson_tac(@list.List([]))
   let t139 = @tactics.prove(@term_syntax.parse_term("(∃ x : _, (P : (_) -> Bool)(x)) == !(∀ x : _, !P(x))"), t138)
-  let t140 = @equal.gsym(@theorems.disj_assoc())
-  let t141 = @equal.gsym(@theorems.conj_assoc())
+  let t140 = @equal.gsym(@theorems.thm("DISJ_ASSOC"))
+  let t141 = @equal.gsym(@theorems.thm("CONJ_ASSOC"))
   let t142 = @class.taut(@term_syntax.parse_term("((p : Bool) || false) == p"))
   let t143 = @class.taut(@term_syntax.parse_term("(false || (p : Bool)) == p"))
   let t144 = @class.taut(@term_syntax.parse_term("((p : Bool) || true) == true"))
@@ -339,7 +345,7 @@ fn step_3() -> Unit raise {
   let t151 = @class.taut(@term_syntax.parse_term("!true == false"))
   let t152 = @class.taut(@term_syntax.parse_term("!!(a : Bool) == a"))
   let t153 = @class.taut(@term_syntax.parse_term("((a : Bool) → (b : Bool)) == (!a || b)"))
-  correlate_rule_c.set(@simp.pure_rewrite_rule(@list.List([@class.taut(@term_syntax.parse_term("((a : Bool) == (b : Bool)) == ((a → b) && (b → a))")), t153, @class.de_morgan_thm(), t152, t151, t150, t149, t148, t147, t146, t145, t144, t143, t142, t141, t140, t139])))
+  correlate_rule_c.set(@simp.pure_rewrite_rule(@list.List([@class.taut(@term_syntax.parse_term("((a : Bool) == (b : Bool)) == ((a → b) && (b → a))")), t153, @class.thm("DE_MORGAN_THM"), t152, t151, t150, t149, t148, t147, t146, t145, t144, t143, t142, t141, t140, t139])))
 }
 
 ///|
@@ -425,7 +431,7 @@ pub(all) enum Lazyeq {
 /// `cache`
 pub fn cache(x171 : (Unit) -> @kernel.Thm raise) -> ((Unit) -> @kernel.Thm raise) {
   let f = x171
-  let store = Ref::{ val: @bool.truth() }
+  let store = Ref::{ val: @bool.thm("TRUTH") }
   fn(x173 : Unit) -> @kernel.Thm raise {
     let _ = x173
     let th = store.val
@@ -1313,7 +1319,7 @@ pub fn disequalities(x350 : @list.List[@kernel.Thm]) -> @list.List[@kernel.Thm] 
           let t359 = @bool.disch_all(th1)
           let th2 = @bool.mp(@simp.gen_rewrite_rule(fn(x358 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
             x358
-          }, @list.List([@equal.gsym(@class.contrapos_thm())]))(t359), th)
+          }, @list.List([@equal.gsym(@class.thm("CONTRAPOS_THM"))]))(t359), th)
           let t360 = disequalities(oths.prepend(th2))
           (t360.prepend(@equal.gsym(th))).prepend(th)
         }
@@ -1514,7 +1520,7 @@ pub fn mizar_rule(x405 : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// HOL_BY
 fn step_8() -> Unit raise {
-  let t406 = @simp.rewrite_conv(@list.List([@sets.in_elim_thm()]))
+  let t406 = @simp.rewrite_conv(@list.List([@sets.thm("IN_ELIM_THM")]))
   let betaset_conv : (@kernel.Term) -> @kernel.Thm raise = @equal.thenc(@equal.top_depth_conv(@pair.gen_beta_conv), t406)
   let builtin_conv : (@kernel.Term) -> @kernel.Thm raise = fn(x407 : @kernel.Term) -> @kernel.Thm raise {
     let tm = x407
@@ -1658,21 +1664,9 @@ fn step_9() -> Unit raise {
 }
 
 ///|
-/// `prop_1`
-pub fn prop_1() -> @kernel.Thm {
-  thm_store.get("prop_1")
-}
-
-///|
 /// prop_2
 fn step_10() -> Unit raise {
   thm_store.set("prop_2", @lib.time(hol_rule, @term_syntax.parse_term("!!(p : Bool) == p")))
-}
-
-///|
-/// `prop_2`
-pub fn prop_2() -> @kernel.Thm {
-  thm_store.get("prop_2")
 }
 
 ///|
@@ -1682,21 +1676,9 @@ fn step_11() -> Unit raise {
 }
 
 ///|
-/// `prop_3`
-pub fn prop_3() -> @kernel.Thm {
-  thm_store.get("prop_3")
-}
-
-///|
 /// prop_4
 fn step_12() -> Unit raise {
   thm_store.set("prop_4", @lib.time(hol_rule, @term_syntax.parse_term("(!(p : Bool) → (q : Bool)) == (!q → p)")))
-}
-
-///|
-/// `prop_4`
-pub fn prop_4() -> @kernel.Thm {
-  thm_store.get("prop_4")
 }
 
 ///|
@@ -1706,21 +1688,9 @@ fn step_13() -> Unit raise {
 }
 
 ///|
-/// `prop_5`
-pub fn prop_5() -> @kernel.Thm {
-  thm_store.get("prop_5")
-}
-
-///|
 /// prop_6
 fn step_14() -> Unit raise {
   thm_store.set("prop_6", @lib.time(hol_rule, @term_syntax.parse_term("(p : Bool) || !p")))
-}
-
-///|
-/// `prop_6`
-pub fn prop_6() -> @kernel.Thm {
-  thm_store.get("prop_6")
 }
 
 ///|
@@ -1730,21 +1700,9 @@ fn step_15() -> Unit raise {
 }
 
 ///|
-/// `prop_7`
-pub fn prop_7() -> @kernel.Thm {
-  thm_store.get("prop_7")
-}
-
-///|
 /// prop_8
 fn step_16() -> Unit raise {
   thm_store.set("prop_8", @lib.time(hol_rule, @term_syntax.parse_term("(((p : Bool) → (q : Bool)) → p) → p")))
-}
-
-///|
-/// `prop_8`
-pub fn prop_8() -> @kernel.Thm {
-  thm_store.get("prop_8")
 }
 
 ///|
@@ -1754,21 +1712,9 @@ fn step_17() -> Unit raise {
 }
 
 ///|
-/// `prop_9`
-pub fn prop_9() -> @kernel.Thm {
-  thm_store.get("prop_9")
-}
-
-///|
 /// prop_10
 fn step_18() -> Unit raise {
   thm_store.set("prop_10", @lib.time(hol_rule, @term_syntax.parse_term("((q : Bool) → (r : Bool)) && (r → (p : Bool) && q) && (p → q && r) → p == q")))
-}
-
-///|
-/// `prop_10`
-pub fn prop_10() -> @kernel.Thm {
-  thm_store.get("prop_10")
 }
 
 ///|
@@ -1778,21 +1724,9 @@ fn step_19() -> Unit raise {
 }
 
 ///|
-/// `prop_11`
-pub fn prop_11() -> @kernel.Thm {
-  thm_store.get("prop_11")
-}
-
-///|
 /// prop_12
 fn step_20() -> Unit raise {
   thm_store.set("prop_12", @lib.time(hol_rule, @term_syntax.parse_term("(((p : Bool) == (q : Bool)) == (r : Bool)) == (p == (q == r))")))
-}
-
-///|
-/// `prop_12`
-pub fn prop_12() -> @kernel.Thm {
-  thm_store.get("prop_12")
 }
 
 ///|
@@ -1802,21 +1736,9 @@ fn step_21() -> Unit raise {
 }
 
 ///|
-/// `prop_13`
-pub fn prop_13() -> @kernel.Thm {
-  thm_store.get("prop_13")
-}
-
-///|
 /// prop_14
 fn step_22() -> Unit raise {
   thm_store.set("prop_14", @lib.time(hol_rule, @term_syntax.parse_term("((p : Bool) == (q : Bool)) == ((q || !p) && (!q || p))")))
-}
-
-///|
-/// `prop_14`
-pub fn prop_14() -> @kernel.Thm {
-  thm_store.get("prop_14")
 }
 
 ///|
@@ -1826,33 +1748,15 @@ fn step_23() -> Unit raise {
 }
 
 ///|
-/// `prop_15`
-pub fn prop_15() -> @kernel.Thm {
-  thm_store.get("prop_15")
-}
-
-///|
 /// prop_16
 fn step_24() -> Unit raise {
   thm_store.set("prop_16", @lib.time(hol_rule, @term_syntax.parse_term("((p : Bool) → (q : Bool)) || (q → p)")))
 }
 
 ///|
-/// `prop_16`
-pub fn prop_16() -> @kernel.Thm {
-  thm_store.get("prop_16")
-}
-
-///|
 /// prop_17
 fn step_25() -> Unit raise {
   thm_store.set("prop_17", @lib.time(hol_rule, @term_syntax.parse_term("((p : Bool) && ((q : Bool) → (r : Bool)) → (s : Bool)) == ((!p || q || s) && (!p || !r || s))")))
-}
-
-///|
-/// `prop_17`
-pub fn prop_17() -> @kernel.Thm {
-  thm_store.get("prop_17")
 }
 
 ///|
@@ -2031,7 +1935,7 @@ fn step_53() -> Unit raise {
 /// Examples/holby.ml:874
 fn step_54() -> Unit raise {
   let t425 = @term_syntax.parse_term("IN((1, 2), {((x : Num), (y : Num)) | x < y}) == (1 < 2)")
-  ignore(@lib.time(hol_by, @list.List([@pair.pair_eq()]))(t425))
+  ignore(@lib.time(hol_by, @list.List([@pair.thm("PAIR_EQ")]))(t425))
 }
 
 ///|

@@ -17,7 +17,7 @@ fn check_program_terms() -> Unit raise {
   assert_eq(built, quoted)
   let rule = @bool.ispecl(
     @list.List([predicate, predicate]),
-    @prog.correct_skip(),
+    @prog.thm("CORRECT_SKIP"),
   )
   let implication = @basics.list_mk_icomb(
     "IMPLIES",
@@ -38,5 +38,5 @@ fn check_program_terms() -> Unit raise {
     @term_syntax.parse_term(@term_syntax.print_term(sequence)),
     sequence,
   )
-  assert_true(@kernel.hyp(@prog.example_factorial()).is_empty())
+  assert_true(@kernel.hyp(@prog.thm("EXAMPLE_FACTORIAL")).is_empty())
 }

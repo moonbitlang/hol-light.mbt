@@ -6,117 +6,11 @@ import {
 }
 
 // Values
-pub fn divstep_congruence() -> @hol_light_kernel.Thm
-
-pub fn divstep_congruence_neg() -> @hol_light_kernel.Thm
-
-pub fn divstep_d() -> @hol_light_kernel.Thm
-
-pub fn divstep_d_bound() -> @hol_light_kernel.Thm
-
-pub fn divstep_d_congruence() -> @hol_light_kernel.Thm
-
-pub fn divstep_d_congruence_gen() -> @hol_light_kernel.Thm
-
-pub fn divstep_d_mod() -> @hol_light_kernel.Thm
-
-pub fn divstep_d_neg() -> @hol_light_kernel.Thm
-
-pub fn divstep_d_parity() -> @hol_light_kernel.Thm
-
-pub fn divstep_d_v1() -> @hol_light_kernel.Thm
-
-pub fn divstep_dfg() -> @hol_light_kernel.Thm
-
-pub fn divstep_dfg_add() -> @hol_light_kernel.Thm
-
-pub fn divstep_f() -> @hol_light_kernel.Thm
-
-pub fn divstep_f_bounds() -> @hol_light_kernel.Thm
-
-pub fn divstep_f_bounds_lt() -> @hol_light_kernel.Thm
-
-pub fn divstep_f_neg() -> @hol_light_kernel.Thm
-
-pub fn divstep_f_odd() -> @hol_light_kernel.Thm
-
-pub fn divstep_f_v1() -> @hol_light_kernel.Thm
-
-pub fn divstep_fg_gcd() -> @hol_light_kernel.Thm
-
-pub fn divstep_g() -> @hol_light_kernel.Thm
-
-pub fn divstep_g_bounds() -> @hol_light_kernel.Thm
-
-pub fn divstep_g_bounds_lt() -> @hol_light_kernel.Thm
-
-pub fn divstep_g_neg() -> @hol_light_kernel.Thm
-
-pub fn divstep_g_v1() -> @hol_light_kernel.Thm
-
-pub fn divstep_g_zero() -> @hol_light_kernel.Thm
-
-pub fn divstep_mat() -> @hol_light_kernel.Thm
-
-pub fn divstep_mat_abs_bounds() -> @hol_light_kernel.Thm
-
-pub fn divstep_mat_add() -> @hol_light_kernel.Thm
-
-pub fn divstep_mat_bounds() -> @hol_light_kernel.Thm
-
-pub fn divstep_mat_congruence() -> @hol_light_kernel.Thm
-
-pub fn divstep_mat_congruence_gen() -> @hol_light_kernel.Thm
-
-pub fn divstep_mat_diagonal() -> @hol_light_kernel.Thm
-
-pub fn divstep_mat_diagonal_1() -> @hol_light_kernel.Thm
-
-pub fn divstep_mat_diagonal_2() -> @hol_light_kernel.Thm
-
-pub fn divstep_mat_mod() -> @hol_light_kernel.Thm
-
-pub fn divstep_mat_neg() -> @hol_light_kernel.Thm
-
-pub fn divstep_mat_v1() -> @hol_light_kernel.Thm
-
-pub fn forall_2() -> @hol_light_kernel.Thm
-
-pub fn hdivstep() -> @hol_light_kernel.Thm
-
-pub fn hdivstep_divstep() -> @hol_light_kernel.Thm
-
-pub fn hdivstep_idivstep() -> @hol_light_kernel.Thm
-
-pub fn idivstep() -> @hol_light_kernel.Thm
-
-pub fn idivstep_stays_odd() -> @hol_light_kernel.Thm
-
-pub fn idivstep_stays_zero() -> @hol_light_kernel.Thm
-
-pub fn imat_i() -> @hol_light_kernel.Thm
-
-pub fn imat_i_v1() -> @hol_light_kernel.Thm
-
-pub fn imat_mul() -> @hol_light_kernel.Thm
-
-pub fn imat_mul_assoc() -> @hol_light_kernel.Thm
-
-pub fn imat_mul_lid() -> @hol_light_kernel.Thm
-
-pub fn imat_mul_v1() -> @hol_light_kernel.Thm
-
-pub fn imat_vmul() -> @hol_light_kernel.Thm
-
-pub fn isum_2() -> @hol_light_kernel.Thm
-
-pub fn iter_divstep_integer() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
 pub fn load_alone() -> Unit
 
-pub fn vector_2() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

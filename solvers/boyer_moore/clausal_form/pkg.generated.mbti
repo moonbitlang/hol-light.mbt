@@ -10,11 +10,7 @@ pub fn and_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
 pub fn clausal_form_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn cond_expand() -> @hol_light_kernel.Thm
-
 pub fn cond_expand_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn conj_assoc_norm() -> @hol_light_kernel.Thm
 
 pub fn conj_assoc_norm_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
@@ -22,11 +18,7 @@ pub fn conj_linear_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
 pub fn conj_norm_form_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn disj_assoc_norm() -> @hol_light_kernel.Thm
-
 pub fn disj_assoc_norm_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn eq_expand() -> @hol_light_kernel.Thm
 
 pub fn eq_expand_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
@@ -34,17 +26,9 @@ pub fn eq_imp_cond_elim_conv((@hol_light_kernel.Term) -> Bool raise, @hol_light_
 
 pub fn has_boolean_args_and_result(@hol_light_kernel.Term) -> Bool raise
 
-pub fn imp_disj_thm() -> @hol_light_kernel.Thm
-
-pub fn imp_expand() -> @hol_light_kernel.Thm
-
 pub fn imp_expand_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn left_dist_norm() -> @hol_light_kernel.Thm
-
 pub fn left_dist_norm_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn left_or_over_and() -> @hol_light_kernel.Thm
 
 pub fn load() -> Unit
 
@@ -52,27 +36,19 @@ pub fn load_alone() -> Unit
 
 pub fn move_not_down_conv((@hol_light_kernel.Term) -> Bool raise, (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn not_conj_norm() -> @hol_light_kernel.Thm
-
 pub fn not_conj_norm_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
 pub fn not_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn not_disj_norm() -> @hol_light_kernel.Thm
-
 pub fn not_disj_norm_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn not_not_norm() -> @hol_light_kernel.Thm
 
 pub fn not_not_norm_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
 pub fn or_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn right_dist_norm() -> @hol_light_kernel.Thm
-
 pub fn right_dist_norm_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn right_or_over_and() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

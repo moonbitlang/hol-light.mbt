@@ -25,7 +25,7 @@ test "100/pythagoras matches 100/pythagoras.ml" {
   log.show_theory_trace("100/pythagoras")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("PYTHAGORAS", () => sthm(@pythagoras.pythagoras()))
+  log.attempt("PYTHAGORAS", () => sthm(@pythagoras.thm("PYTHAGORAS")))
   // END generated theorem list
   let tm = @term_syntax.parse_term
   log.attempt("types", () => {

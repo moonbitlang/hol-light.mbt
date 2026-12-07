@@ -24,9 +24,9 @@ test "Jordan/real_ext_geom_series matches Jordan/real_ext_geom_series.ml" {
   log.capture_stdout()
   // BEGIN generated theorem list
   log.attempt("REAL_MUL_RTIMES", () => {
-    sthm(@real_ext_geom_series.real_mul_rtimes())
+    sthm(@real_ext_geom_series.thm("REAL_MUL_RTIMES"))
   })
-  log.attempt("GEOMETRIC_SUM", () => sthm(@real_ext_geom_series.geometric_sum()))
+  log.attempt("GEOMETRIC_SUM", () => sthm(@real_ext_geom_series.thm("GEOMETRIC_SUM")))
   // END generated theorem list
   let _ = @term_syntax.parse_term
   log.attempt("types", () => {

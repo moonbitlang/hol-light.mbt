@@ -230,7 +230,7 @@ pub fn disj_disch(x32 : @kernel.Term, x33 : @kernel.Thm) -> @kernel.Thm raise {
   let th = x33
   try {
     let t34 = imp_elim(@bool.disch(@bool.mk_neg(tm), th))
-    @equal.conv_rule(@equal.rator_conv(@equal.rand_conv(@simp.rewr_conv(@clausal_form.not_not_norm()))), t34)
+    @equal.conv_rule(@equal.rator_conv(@equal.rand_conv(@simp.rewr_conv(@clausal_form.thm("NOT_NOT_NORM")))), t34)
   } catch {
     Failure(_) => raise Failure("DISJ_DISCH")
     e => raise e

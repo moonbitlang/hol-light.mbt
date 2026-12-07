@@ -6,35 +6,11 @@ import {
 }
 
 // Values
-pub fn divstep() -> @hol_light_kernel.Thm
-
-pub fn divstep1() -> @hol_light_kernel.Thm
-
-pub fn divstep1_divstep2() -> @hol_light_kernel.Thm
-
-pub fn divstep2() -> @hol_light_kernel.Thm
-
-pub fn divstep_maintains_gcd() -> @hol_light_kernel.Thm
-
-pub fn divstep_range_2scomplement() -> @hol_light_kernel.Thm
-
-pub fn divstep_range_signmagnitude() -> @hol_light_kernel.Thm
-
-pub fn divstep_stays_odd() -> @hol_light_kernel.Thm
-
-pub fn divstep_stays_zero() -> @hol_light_kernel.Thm
-
-pub fn iter_divstep_bound_alt() -> @hol_light_kernel.Thm
-
-pub fn iter_divstep_gcd() -> @hol_light_kernel.Thm
-
-pub fn iter_divstep_odd() -> @hol_light_kernel.Thm
-
-pub fn iter_divstep_zero() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
 pub fn load_alone() -> Unit
+
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

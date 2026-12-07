@@ -22,7 +22,7 @@ test "Examples/bondy matches Examples/bondy.ml" {
   log.show_theory_trace("Examples/bondy")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("BONDY", () => sthm(@bondy.bondy()))
+  log.attempt("BONDY", () => sthm(@bondy.thm("BONDY")))
   // END generated theorem list
   let tm = @term_syntax.parse_term
   log.attempt("types", () => {

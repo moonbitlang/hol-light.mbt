@@ -4,9 +4,15 @@
 let thm_store : @theory.Store = @theory.store("Formal_ineqs/list/list_float")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// MY_RULE_FLOAT
 fn step_1() -> Unit raise {
-  let t2 = @simp.pure_rewrite_rule(@list.List([@float_theory.float_of_num(), @float_theory.min_exp_def(), @equal.gsym(@theorems.imp_imp())]))
+  let t2 = @simp.pure_rewrite_rule(@list.List([@float_theory.thm("FLOAT_OF_NUM"), @float_theory.thm("min_exp_def"), @equal.gsym(@theorems.thm("IMP_IMP"))]))
   my_rule_float_c.set(fn(x4 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x3 : @kernel.Thm) -> @kernel.Thm raise {
       (fn(x1 : @kernel.Thm) -> @kernel.Thm raise {
@@ -32,21 +38,9 @@ fn step_2() -> Unit raise {
 }
 
 ///|
-/// `List_float.list_sum`
-pub fn list_sum() -> @kernel.Thm {
-  thm_store.get("list_sum")
-}
-
-///|
 /// list_sum2
 fn step_3() -> Unit raise {
   thm_store.set("list_sum2", @pair.new_definition(@term_syntax.parse_term("(list_sum2 : ((_, _) -> Real, List[_], List[_]) -> Real)((f : (_, _) -> Real), (l1 : List[_]), (l2 : List[_])) == ITLIST2((a : _) => (b : _) => (c : Real) => f(a, b) + c, l1, l2, real_of_num(0))")))
-}
-
-///|
-/// `List_float.list_sum2`
-pub fn list_sum2() -> @kernel.Thm {
-  thm_store.get("list_sum2")
 }
 
 ///|
@@ -56,60 +50,30 @@ fn step_4() -> Unit raise {
 }
 
 ///|
-/// `List_float.error_mul_f2`
-pub fn error_mul_f2() -> @kernel.Thm {
-  thm_store.get("error_mul_f2")
-}
-
-///|
 /// error_mul_f1
 fn step_5() -> Unit raise {
   thm_store.set("error_mul_f1", @pair.new_definition(@term_syntax.parse_term("(error_mul_f1 : (List[Real], Real, List[(Real, Real)]) -> Real)((w : List[Real]), (x : Real), (list : List[(Real, Real)])) == x * list_sum2(error_mul_f2, w, list)")))
 }
 
 ///|
-/// `List_float.error_mul_f1`
-pub fn error_mul_f1() -> @kernel.Thm {
-  thm_store.get("error_mul_f1")
-}
-
-///|
 /// LIST_SUM_A_EMPTY
 fn step_6() -> Unit raise {
-  let t5 = @simp.rewrite_tac(@list.List([list_sum(), @lists.itlist()]))
+  let t5 = @simp.rewrite_tac(@list.List([thm_store.get("list_sum"), @lists.thm("ITLIST")]))
   thm_store.set("LIST_SUM_A_EMPTY", @tactics.prove(@term_syntax.parse_term("list_sum(NIL, (f : (A) -> Real)) == real_of_num(0)"), t5))
-}
-
-///|
-/// `LIST_SUM_A_EMPTY` (not in the signature of its module)
-pub fn list_sum_a_empty() -> @kernel.Thm {
-  thm_store.get("LIST_SUM_A_EMPTY")
 }
 
 ///|
 /// LIST_SUM_A_H
 fn step_7() -> Unit raise {
-  let t6 = @simp.rewrite_tac(@list.List([list_sum(), @lists.itlist(), @calc_int.real_add_rid()]))
+  let t6 = @simp.rewrite_tac(@list.List([thm_store.get("list_sum"), @lists.thm("ITLIST"), @calc_int.thm("REAL_ADD_RID")]))
   thm_store.set("LIST_SUM_A_H", @tactics.prove(@term_syntax.parse_term("list_sum([(h : A)], (f : (A) -> Real)) == f(h)"), t6))
-}
-
-///|
-/// `LIST_SUM_A_H` (not in the signature of its module)
-pub fn list_sum_a_h() -> @kernel.Thm {
-  thm_store.get("LIST_SUM_A_H")
 }
 
 ///|
 /// LIST_SUM_A_CONS
 fn step_8() -> Unit raise {
-  let t7 = @simp.rewrite_tac(@list.List([list_sum(), @lists.itlist()]))
+  let t7 = @simp.rewrite_tac(@list.List([thm_store.get("list_sum"), @lists.thm("ITLIST")]))
   thm_store.set("LIST_SUM_A_CONS", @tactics.prove(@term_syntax.parse_term("list_sum(CONS((h : A), (t : List[A])), (f : (A) -> Real)) == f(h) + list_sum(t, f)"), t7))
-}
-
-///|
-/// `LIST_SUM_A_CONS` (not in the signature of its module)
-pub fn list_sum_a_cons() -> @kernel.Thm {
-  thm_store.get("LIST_SUM_A_CONS")
 }
 
 ///|
@@ -134,8 +98,8 @@ pub fn list_sum_conv(x8 : (@kernel.Term) -> @kernel.Thm raise, x9 : @kernel.Term
       ((x13 : @kernel.Thm) => @kernel.inst_type(@list.List([(ty, @kernel.aty)]), x13))(x14)
     })(x15))
   }
-  let list_sum_h = inst_t(list_sum_a_h())
-  let list_sum_cons = inst_t(list_sum_a_cons())
+  let list_sum_h = inst_t(thm_store.get("LIST_SUM_A_H"))
+  let list_sum_cons = inst_t(thm_store.get("LIST_SUM_A_CONS"))
   fn list_sum_conv_raw(x16 : @kernel.Term, x17 : @kernel.Term) -> @kernel.Thm raise {
     let h_tm = x16
     let t_tm = x17
@@ -158,14 +122,14 @@ pub fn list_sum_conv(x8 : (@kernel.Term) -> @kernel.Thm raise, x9 : @kernel.Term
     let (h_tm_1, t_tm_1) = @kernel.dest_comb(list_tm)
     list_sum_conv_raw(@kernel.rand(h_tm_1), t_tm_1)
   } else {
-    inst_t(list_sum_a_empty())
+    inst_t(thm_store.get("LIST_SUM_A_EMPTY"))
   }
 }
 
 ///|
 /// LIST_SUM2_0_LE'
 fn step_9() -> Unit raise {
-  let t19 = @simp.rewrite_tac(@list.List([list_sum2(), @lists.itlist2(), @realax.real_le_refl()]))
+  let t19 = @simp.rewrite_tac(@list.List([thm_store.get("list_sum2"), @lists.thm("ITLIST2"), @realax.thm("REAL_LE_REFL")]))
   let t20 = (@term_syntax.parse_term("list_sum2((f : (A, B) -> Real), NIL, NIL) <= real_of_num(0)"), t19)
   thm_store.set("LIST_SUM2_0_LE'", my_rule_float((fn(x18 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x18.0, x18.1)
@@ -173,15 +137,9 @@ fn step_9() -> Unit raise {
 }
 
 ///|
-/// `LIST_SUM2_0_LE'` (not in the signature of its module)
-pub fn list_sum2_0_le_p() -> @kernel.Thm {
-  thm_store.get("LIST_SUM2_0_LE'")
-}
-
-///|
 /// LIST_SUM2_1_LE'
 fn step_10() -> Unit raise {
-  let t22 = @simp.rewrite_tac(@list.List([list_sum2(), @lists.itlist2(), @calc_int.real_add_rid()]))
+  let t22 = @simp.rewrite_tac(@list.List([thm_store.get("list_sum2"), @lists.thm("ITLIST2"), @calc_int.thm("REAL_ADD_RID")]))
   let t23 = (@term_syntax.parse_term("(f : (A, B) -> Real)((h1 : A), (h2 : B)) <= (x : Real) → list_sum2(f, [h1], [h2]) <= x"), t22)
   thm_store.set("LIST_SUM2_1_LE'", my_rule_float((fn(x21 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x21.0, x21.1)
@@ -189,28 +147,16 @@ fn step_10() -> Unit raise {
 }
 
 ///|
-/// `LIST_SUM2_1_LE'` (not in the signature of its module)
-pub fn list_sum2_1_le_p() -> @kernel.Thm {
-  thm_store.get("LIST_SUM2_1_LE'")
-}
-
-///|
 /// LIST_SUM2_LE'
 fn step_11() -> Unit raise {
-  let t27 = @simp.asm_simp_tac(@list.List([@real.real_le_add2()]))
+  let t27 = @simp.asm_simp_tac(@list.List([@real.thm("REAL_LE_ADD2")]))
   let t26 = @tactics.exists_tac(@term_syntax.parse_term("(x : Real) + (y : Real)"))
-  let t25 = @tactics.match_mp_tac(@realax.real_le_trans())
-  let t28 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([list_sum2(), @lists.itlist2()])), @tactics.strip_tac), t25), t26), t27)
+  let t25 = @tactics.match_mp_tac(@realax.thm("REAL_LE_TRANS"))
+  let t28 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("list_sum2"), @lists.thm("ITLIST2")])), @tactics.strip_tac), t25), t26), t27)
   let t29 = (@term_syntax.parse_term("(f : (A, B) -> Real)((h1 : A), (h2 : B)) <= (x : Real) && list_sum2(f, (t1 : List[A]), (t2 : List[B])) <= (y : Real) && x + y <= (z : Real) → list_sum2(f, CONS(h1, t1), CONS(h2, t2)) <= z"), t28)
   thm_store.set("LIST_SUM2_LE'", my_rule_float((fn(x24 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x24.0, x24.1)
   })(t29)))
-}
-
-///|
-/// `LIST_SUM2_LE'` (not in the signature of its module)
-pub fn list_sum2_le_p() -> @kernel.Thm {
-  thm_store.get("LIST_SUM2_LE'")
 }
 
 ///|
@@ -245,9 +191,9 @@ pub fn list_sum2_le_conv(x30 : Int64, x31 : (Int64) -> ((@kernel.Term) -> ((@ker
       ((x40 : @kernel.Thm) => @kernel.inst_type(@list.List([(ty1, @kernel.aty), (ty2, @basics.bty)]), x40))(x41)
     })(x42))
   }
-  let t43 = inst_t(list_sum2_le_p())
-  let t44 = inst_t(list_sum2_1_le_p())
-  let (list2_0, list2_1, list2_le) = (inst_t(list_sum2_0_le_p()), t44, t43)
+  let t43 = inst_t(thm_store.get("LIST_SUM2_LE'"))
+  let t44 = inst_t(thm_store.get("LIST_SUM2_1_LE'"))
+  let (list2_0, list2_1, list2_le) = (inst_t(thm_store.get("LIST_SUM2_0_LE'")), t44, t43)
   fn rec_conv(x45 : @kernel.Term, x46 : @kernel.Term) -> @kernel.Thm raise {
     let list1_tm_1 = x45
     let list2_tm_1 = x46
@@ -296,13 +242,7 @@ pub fn list_sum2_le_conv(x30 : Int64, x31 : (Int64) -> ((@kernel.Term) -> ((@ker
 ///|
 /// ERROR_MUL_F2'
 fn step_12() -> Unit raise {
-  thm_store.set("ERROR_MUL_F2'", @equal.sym(my_rule_float(error_mul_f2())))
-}
-
-///|
-/// `ERROR_MUL_F2'` (not in the signature of its module)
-pub fn error_mul_f2_p() -> @kernel.Thm {
-  thm_store.get("ERROR_MUL_F2'")
+  thm_store.set("ERROR_MUL_F2'", @equal.sym(my_rule_float(thm_store.get("error_mul_f2"))))
 }
 
 ///|
@@ -321,7 +261,7 @@ pub fn error_mul_f2_le_conv(x61 : Int64, x62 : @kernel.Term, x63 : @kernel.Term)
   let pp = x61
   let tm1 = x62
   let tm2 = x63
-  let eq_th = @kernel.inst_rule(@list.List([(tm1, @misc_vars.a_var_real()), (tm2, @misc_vars.int_var())]), error_mul_f2_p())
+  let eq_th = @kernel.inst_rule(@list.List([(tm1, @misc_vars.a_var_real()), (tm2, @misc_vars.int_var())]), thm_store.get("ERROR_MUL_F2'"))
   let iabs_th = @more_float.float_iabs(tm2)
   let iabs_tm = @kernel.rand((fn(x64 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x64)
@@ -338,17 +278,11 @@ pub fn error_mul_f2_le_conv(x61 : Int64, x62 : @kernel.Term, x63 : @kernel.Term)
 /// ERROR_MUL_F2_LEMMA'
 fn step_13() -> Unit raise {
   let t67 = @simp.asm_rewrite_tac(@list.List([]))
-  let t68 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([error_mul_f2()])), @tactics.strip_tac), t67)
+  let t68 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("error_mul_f2")])), @tactics.strip_tac), t67)
   let t69 = (@term_syntax.parse_term("iabs((int : (Real, Real))) == (x : Real) && (a : Real) * x <= (y : Real) → error_mul_f2(a, int) <= y"), t68)
   thm_store.set("ERROR_MUL_F2_LEMMA'", my_rule_float((fn(x66 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x66.0, x66.1)
   })(t69)))
-}
-
-///|
-/// `ERROR_MUL_F2_LEMMA'` (not in the signature of its module)
-pub fn error_mul_f2_lemma_p() -> @kernel.Thm {
-  thm_store.get("ERROR_MUL_F2_LEMMA'")
 }
 
 ///|
@@ -367,23 +301,17 @@ pub fn error_mul_f2_le_conv2(x70 : Int64, x71 : @kernel.Term, x72 : @kernel.Term
   })(mul_th))
   (fn(x77 : @kernel.Thm) -> @kernel.Thm raise {
     ((x75 : @kernel.Thm) => @misc_functions.my_prove_hyp(iabs_th, x75))(((x76 : @kernel.Thm) => @misc_functions.my_prove_hyp(mul_th, x76))(x77))
-  })(((x78 : @kernel.Thm) => @kernel.inst_rule(@list.List([(tm2, @misc_vars.int_var()), (tm1, @misc_vars.a_var_real()), (x_tm, @misc_vars.x_var_real()), (y_tm, @misc_vars.y_var_real())]), x78))(error_mul_f2_lemma_p()))
+  })(((x78 : @kernel.Thm) => @kernel.inst_rule(@list.List([(tm2, @misc_vars.int_var()), (tm1, @misc_vars.a_var_real()), (x_tm, @misc_vars.x_var_real()), (y_tm, @misc_vars.y_var_real())]), x78))(thm_store.get("ERROR_MUL_F2_LEMMA'")))
 }
 
 ///|
 /// ERROR_MUL_F1_LEMMA'
 fn step_14() -> Unit raise {
-  let t80 = @simp.rewrite_tac(@list.List([error_mul_f1()]))
+  let t80 = @simp.rewrite_tac(@list.List([thm_store.get("error_mul_f1")]))
   let t81 = (@term_syntax.parse_term("(x : Real) * list_sum2(error_mul_f2, (w : List[Real]), (list : List[(Real, Real)])) <= (z : Real) → error_mul_f1(w, x, list) <= z"), t80)
   thm_store.set("ERROR_MUL_F1_LEMMA'", my_rule_float((fn(x79 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x79.0, x79.1)
   })(t81)))
-}
-
-///|
-/// `ERROR_MUL_F1_LEMMA'` (not in the signature of its module)
-pub fn error_mul_f1_lemma_p() -> @kernel.Thm {
-  thm_store.get("ERROR_MUL_F1_LEMMA'")
 }
 
 ///|
@@ -450,7 +378,7 @@ pub fn error_mul_f1_le_conv(x82 : @kernel.Term, x83 : Int64, x84 : @kernel.Term,
   let z_tm = @kernel.rand((fn(x89 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x89)
   })(ineq_th))
-  ((x90 : @kernel.Thm) => @misc_functions.my_prove_hyp(ineq_th, x90))(((x91 : @kernel.Thm) => @kernel.inst_rule(@list.List([(x_tm, @misc_vars.x_var_real()), (z_tm, @misc_vars.z_var_real()), (w_tm, w_var_list()), (list_tm, list_var())]), x91))(error_mul_f1_lemma_p()))
+  ((x90 : @kernel.Thm) => @misc_functions.my_prove_hyp(ineq_th, x90))(((x91 : @kernel.Thm) => @kernel.inst_rule(@list.List([(x_tm, @misc_vars.x_var_real()), (z_tm, @misc_vars.z_var_real()), (w_tm, w_var_list()), (list_tm, list_var())]), x91))(thm_store.get("ERROR_MUL_F1_LEMMA'")))
 }
 
 ///|

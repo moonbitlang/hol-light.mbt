@@ -13,10 +13,6 @@ pub fn complex_field(String) -> @hol_light_kernel.Thm raise
 
 pub fn conjs(@list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise
 
-pub fn eq_not() -> @hol_light_kernel.Thm
-
-pub fn eq_to_imp() -> @hol_light_kernel.Thm
-
 pub fn[TA : Compare] fixpoint((TA) -> TA raise, TA) -> TA raise
 
 pub fn gconv_tac((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
@@ -34,8 +30,6 @@ pub fn gimp_imp_v1(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 pub fn hint_exists_tac((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
 
 pub fn horns_of_term(@hol_light_kernel.Term) -> @list.List[(@list.List[@hol_light_kernel.Term], @list.List[@hol_light_kernel.Term])] raise
-
-pub fn let_defs() -> @hol_light_kernel.Thm
 
 pub fn let_rule(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
@@ -64,6 +58,8 @@ pub fn simple_complex_arith(String) -> @hol_light_kernel.Thm raise
 pub fn spec_v((String, String), @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
 pub fn term_of_horns(@list.List[(@list.List[@hol_light_kernel.Term], @list.List[@hol_light_kernel.Term])]) -> @hol_light_kernel.Term raise
+
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 pub fn[TA, TB] wrap((@list.List[TB]) -> TA raise, TB) -> TA raise
 

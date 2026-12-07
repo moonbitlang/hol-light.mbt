@@ -23,30 +23,30 @@ test "Library/word_automata matches Library/word_automata.ml" {
   log.capture_stdout()
   // BEGIN generated theorem list
   log.attempt("OVERAPPROXIMATE_REACHABLE", () => {
-    sthm(@word_automata.overapproximate_reachable())
+    sthm(@word_automata.thm("OVERAPPROXIMATE_REACHABLE"))
   })
-  log.attempt("word_shladd", () => sthm(@word_automata.word_shladd()))
-  log.attempt("WORD_SHLADD", () => sthm(@word_automata.word_shladd_v1()))
-  log.attempt("BIT_WORD_SHLADD", () => sthm(@word_automata.bit_word_shladd()))
-  log.attempt("WORD_SHLADD_0", () => sthm(@word_automata.word_shladd_0()))
+  log.attempt("word_shladd", () => sthm(@word_automata.thm("word_shladd")))
+  log.attempt("WORD_SHLADD", () => sthm(@word_automata.thm("WORD_SHLADD")))
+  log.attempt("BIT_WORD_SHLADD", () => sthm(@word_automata.thm("BIT_WORD_SHLADD")))
+  log.attempt("WORD_SHLADD_0", () => sthm(@word_automata.thm("WORD_SHLADD_0")))
   log.attempt("WORD_NUMERAL_SHLADD", () => {
-    sthm(@word_automata.word_numeral_shladd())
+    sthm(@word_automata.thm("WORD_NUMERAL_SHLADD"))
   })
-  log.attempt("WORD_USHR_SHLADD", () => sthm(@word_automata.word_ushr_shladd()))
-  log.attempt("WORD_ISHR_SHLADD", () => sthm(@word_automata.word_ishr_shladd()))
+  log.attempt("WORD_USHR_SHLADD", () => sthm(@word_automata.thm("WORD_USHR_SHLADD")))
+  log.attempt("WORD_ISHR_SHLADD", () => sthm(@word_automata.thm("WORD_ISHR_SHLADD")))
   log.attempt("DEFINE_WORD_INT_MIN", () => {
-    sthm(@word_automata.define_word_int_min())
+    sthm(@word_automata.thm("DEFINE_WORD_INT_MIN"))
   })
-  log.attempt("VAL_LT_ELIM_THM", () => sthm(@word_automata.val_lt_elim_thm()))
-  log.attempt("IVAL_LT_ELIM_THM", () => sthm(@word_automata.ival_lt_elim_thm()))
+  log.attempt("VAL_LT_ELIM_THM", () => sthm(@word_automata.thm("VAL_LT_ELIM_THM")))
+  log.attempt("IVAL_LT_ELIM_THM", () => sthm(@word_automata.thm("IVAL_LT_ELIM_THM")))
   log.attempt("IVAL_LT_0_ELIM_THM", () => {
-    sthm(@word_automata.ival_lt_0_elim_thm())
+    sthm(@word_automata.thm("IVAL_LT_0_ELIM_THM"))
   })
-  log.attempt("CONJ_WORD_EQ_0", () => sthm(@word_automata.conj_word_eq_0()))
-  log.attempt("DISJ_WORD_EQ_0", () => sthm(@word_automata.disj_word_eq_0()))
-  log.attempt("LSB_CARRYING", () => sthm(@word_automata.lsb_carrying()))
-  log.attempt("XSB_CARRYING", () => sthm(@word_automata.xsb_carrying()))
-  log.attempt("WORD_MUL_SHLADD", () => sthm(@word_automata.word_mul_shladd()))
+  log.attempt("CONJ_WORD_EQ_0", () => sthm(@word_automata.thm("CONJ_WORD_EQ_0")))
+  log.attempt("DISJ_WORD_EQ_0", () => sthm(@word_automata.thm("DISJ_WORD_EQ_0")))
+  log.attempt("LSB_CARRYING", () => sthm(@word_automata.thm("LSB_CARRYING")))
+  log.attempt("XSB_CARRYING", () => sthm(@word_automata.thm("XSB_CARRYING")))
+  log.attempt("WORD_MUL_SHLADD", () => sthm(@word_automata.thm("WORD_MUL_SHLADD")))
   // END generated theorem list
   let tm = @term_syntax.parse_term
   log.attempt("types", () => {

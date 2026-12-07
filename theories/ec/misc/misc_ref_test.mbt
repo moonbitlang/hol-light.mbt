@@ -26,21 +26,21 @@ test "EC/misc matches EC/misc.ml" {
   log.capture_stdout()
   // BEGIN generated theorem list
   log.attempt("FINITE_QUADRATIC_CURVE", () => {
-    sthm(@misc.finite_quadratic_curve())
+    sthm(@misc.thm("FINITE_QUADRATIC_CURVE"))
   })
-  log.attempt("FIELD_CHAR_NOT2", () => sthm(@misc.field_char_not2()))
-  log.attempt("FIELD_CHAR_NOT3", () => sthm(@misc.field_char_not3()))
-  log.attempt("FIELD_CHAR_NOT23", () => sthm(@misc.field_char_not23()))
+  log.attempt("FIELD_CHAR_NOT2", () => sthm(@misc.thm("FIELD_CHAR_NOT2")))
+  log.attempt("FIELD_CHAR_NOT3", () => sthm(@misc.thm("FIELD_CHAR_NOT3")))
+  log.attempt("FIELD_CHAR_NOT23", () => sthm(@misc.thm("FIELD_CHAR_NOT23")))
   log.attempt("CAUCHY_GROUP_THEOREM_2", () => {
-    sthm(@misc.cauchy_group_theorem_2())
+    sthm(@misc.thm("CAUCHY_GROUP_THEOREM_2"))
   })
   log.attempt("GROUP_ADHOC_ORDER_UNIQUE_LEMMA", () => {
-    sthm(@misc.group_adhoc_order_unique_lemma())
+    sthm(@misc.thm("GROUP_ADHOC_ORDER_UNIQUE_LEMMA"))
   })
-  log.attempt("SYMMETRY_LEMMA", () => sthm(@misc.symmetry_lemma()))
-  log.attempt("ASSOCIATIVITY_LEMMA", () => sthm(@misc.associativity_lemma()))
+  log.attempt("SYMMETRY_LEMMA", () => sthm(@misc.thm("SYMMETRY_LEMMA")))
+  log.attempt("ASSOCIATIVITY_LEMMA", () => sthm(@misc.thm("ASSOCIATIVITY_LEMMA")))
   log.attempt("INTEGER_MOD_RING_ROOT_EXISTS", () => {
-    sthm(@misc.integer_mod_ring_root_exists())
+    sthm(@misc.thm("INTEGER_MOD_RING_ROOT_EXISTS"))
   })
   // END generated theorem list
   let tm = @term_syntax.parse_term

@@ -7,77 +7,13 @@ import {
 }
 
 // Values
-pub fn buffon_general() -> @hol_light_kernel.Thm
-
-pub fn buffon_general_bridge() -> @hol_light_kernel.Thm
-
-pub fn buffon_general_core_bound() -> @hol_light_kernel.Thm
-
-pub fn buffon_long() -> @hol_light_kernel.Thm
-
-pub fn buffon_short() -> @hol_light_kernel.Thm
-
-pub fn cos_pi_sub() -> @hol_light_kernel.Thm
-
-pub fn has_real_integral_cmul_sin() -> @hol_light_kernel.Thm
-
-pub fn has_real_integral_cmul_sin_0_pi() -> @hol_light_kernel.Thm
-
-pub fn has_real_integral_sin() -> @hol_light_kernel.Thm
-
-pub fn has_real_integral_sin_0_pi() -> @hol_light_kernel.Thm
-
-pub fn indep_joint_cdf() -> @hol_light_kernel.Thm
-
-pub fn indep_rect_prob() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
-
-pub fn min_abs_lipschitz() -> @hol_light_kernel.Thm
-
-pub fn min_contraction() -> @hol_light_kernel.Thm
-
-pub fn min_sin_integral_long() -> @hol_light_kernel.Thm
-
-pub fn min_sin_integral_short() -> @hol_light_kernel.Thm
-
-pub fn min_sin_oscillation() -> @hol_light_kernel.Thm
-
-pub fn prob_finite_additive() -> @hol_light_kernel.Thm
-
-pub fn prob_subset_diff() -> @hol_light_kernel.Thm
 
 pub fn prob_zero_tac(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
 
-pub fn real_eq_epsilon() -> @hol_light_kernel.Thm
-
-pub fn sandwich_abs_bound() -> @hol_light_kernel.Thm
-
-pub fn sin_lipschitz() -> @hol_light_kernel.Thm
-
-pub fn sin_pi_sub() -> @hol_light_kernel.Thm
-
-pub fn skolem_pair() -> @hol_light_kernel.Thm
-
 pub fn subadditive_tac(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
 
-pub fn uniform_rect_prob() -> @hol_light_kernel.Thm
-
-pub fn uniform_rv() -> @hol_light_kernel.Thm
-
-pub fn uniform_rv_bounds() -> @hol_light_kernel.Thm
-
-pub fn uniform_rv_cdf_high() -> @hol_light_kernel.Thm
-
-pub fn uniform_rv_cdf_low() -> @hol_light_kernel.Thm
-
-pub fn uniform_rv_cdf_mid() -> @hol_light_kernel.Thm
-
-pub fn uniform_rv_cdf_zero() -> @hol_light_kernel.Thm
-
-pub fn uniform_rv_imp_rv() -> @hol_light_kernel.Thm
-
-pub fn uniform_zero_cdf_range() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

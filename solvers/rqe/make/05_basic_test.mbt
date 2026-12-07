@@ -22,9 +22,9 @@ test "Rqe/basic matches Rqe/basic.ml" {
   log.show_theory_trace("Rqe/basic")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("NEQ", () => sthm(@basic.neq()))
-  log.attempt("IMP_AND_THM", () => sthm(@basic.imp_and_thm()))
-  log.attempt("AND_IMP_THM", () => sthm(@basic.and_imp_thm()))
+  log.attempt("NEQ", () => sthm(@basic.thm("NEQ")))
+  log.attempt("IMP_AND_THM", () => sthm(@basic.thm("IMP_AND_THM")))
+  log.attempt("AND_IMP_THM", () => sthm(@basic.thm("AND_IMP_THM")))
   // END generated theorem list
   let _ = @term_syntax.parse_term
   log.attempt("types", () => {

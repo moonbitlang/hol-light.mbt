@@ -4,24 +4,24 @@
 let thm_store : @theory.Store = @theory.store("define")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// CASEWISE_DEF
 fn step_1() -> Unit raise {
   let t1 = @term_syntax.parse_term("(CASEWISE : (List[((_) -> _, (_, _) -> _)], _, _) -> _)(NIL, (f : _), (x : _)) == select((y : _) => true) && CASEWISE(CONS((h : ((_) -> _, (_, _) -> _)), (t : List[((_) -> _, (_, _) -> _)])), f, x) == (if (∃ y : _, FST(h, y) == x) { SND(h, f, select((y : _) => FST(h, y) == x)) } else { CASEWISE(t, f, x) })")
   thm_store.set("CASEWISE_DEF",
-    @recursion.new_recursive_definition(@ind_types.list_recursion())(t1),
+    @recursion.new_recursive_definition(@ind_types.thm("list_RECURSION"))(t1),
   )
-}
-
-///|
-/// `CASEWISE_DEF`
-pub fn casewise_def() -> @kernel.Thm {
-  thm_store.get("CASEWISE_DEF")
 }
 
 ///|
 /// CASEWISE
 fn step_2() -> Unit raise {
-  let t2 = @simp.rewrite_tac(@list.List([casewise_def()]))
+  let t2 = @simp.rewrite_tac(@list.List([thm_store.get("CASEWISE_DEF")]))
   thm_store.set("CASEWISE",
     @tactics.prove(
       @term_syntax.parse_term("(CASEWISE : (List[((_) -> _, (_, _) -> _)], _, _) -> _)((NIL : List[((_) -> _, (_, _) -> _)]), (f : _), (x : _)) == select((y : _) => true) && CASEWISE(CONS(((s : (_) -> _), (t : (_, _) -> _)), (clauses : List[((_) -> _, (_, _) -> _)])), f, x) == (if (∃ y : _, s(y) == x) { t(f, select((y : _) => s(y) == x)) } else { CASEWISE(clauses, f, x) })"),
@@ -31,28 +31,22 @@ fn step_2() -> Unit raise {
 }
 
 ///|
-/// `CASEWISE`
-pub fn casewise() -> @kernel.Thm {
-  thm_store.get("CASEWISE")
-}
-
-///|
 /// CASEWISE_CASES
 fn step_3() -> Unit raise {
   let t5 = @meson.asm_meson_tac(@list.List([]))
   let t4 = @tactics.repeat_tac(@tactics.strip_tac)
   let t3 = @simp.rewrite_tac(
     @list.List([
-      @lists.mem(),
-      casewise(),
-      @pair.forall_pair_thm(),
-      @pair.pair_eq(),
+      @lists.thm("MEM"),
+      thm_store.get("CASEWISE"),
+      @pair.thm("FORALL_PAIR_THM"),
+      @pair.thm("PAIR_EQ"),
     ]),
   )
   let t6 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
-        @tactics.then_tac(@tactics.match_mp_tac(@ind_types.list_induct()), t3),
+        @tactics.then_tac(@tactics.match_mp_tac(@ind_types.thm("list_INDUCT")), t3),
         t4,
       ),
       @class.cond_cases_tac,
@@ -68,18 +62,12 @@ fn step_3() -> Unit raise {
 }
 
 ///|
-/// `CASEWISE_CASES`
-pub fn casewise_cases() -> @kernel.Thm {
-  thm_store.get("CASEWISE_CASES")
-}
-
-///|
 /// CASEWISE_WORKS
 fn step_4() -> Unit raise {
-  let t7 = @meson.meson_tac(@list.List([casewise_cases()]))
+  let t7 = @meson.meson_tac(@list.List([thm_store.get("CASEWISE_CASES")]))
   let t8 = @tactics.then_tac(
     @simp.rewrite_tac(
-      @list.List([@equal.gsym(@lists.all_mem()), @pair.forall_pair_thm()]),
+      @list.List([@equal.gsym(@lists.thm("ALL_MEM")), @pair.thm("FORALL_PAIR_THM")]),
     ),
     t7,
   )
@@ -89,12 +77,6 @@ fn step_4() -> Unit raise {
       t8,
     ),
   )
-}
-
-///|
-/// `CASEWISE_WORKS`
-pub fn casewise_works() -> @kernel.Thm {
-  thm_store.get("CASEWISE_WORKS")
 }
 
 ///|
@@ -108,12 +90,6 @@ fn step_5() -> Unit raise {
 }
 
 ///|
-/// `admissible`
-pub fn admissible() -> @kernel.Thm {
-  thm_store.get("admissible")
-}
-
-///|
 /// tailadmissible
 fn step_6() -> Unit raise {
   thm_store.set("tailadmissible",
@@ -121,12 +97,6 @@ fn step_6() -> Unit raise {
       @term_syntax.parse_term("(tailadmissible : ((A, A) -> Bool, ((A) -> B, P) -> Bool, (P) -> A, ((A) -> B, P) -> B) -> Bool)((op_lt_lt : (A, A) -> Bool), (p : ((A) -> B, P) -> Bool), (s : (P) -> A), (t : ((A) -> B, P) -> B)) == (∃ P : ((A) -> B, P) -> Bool, ∃ G : ((A) -> B, P) -> A, ∃ H : ((A) -> B, P) -> B, (∀ f : (A) -> B, ∀ a : P, ∀ y : A, P(f, a) && op_lt_lt(y, G(f, a)) → op_lt_lt(y, s(a))) && (∀ f : (A) -> B, ∀ g : (A) -> B, ∀ a : P, (∀ z : A, op_lt_lt(z, s(a)) → f(z) == g(z)) → P(f, a) == P(g, a) && G(f, a) == G(g, a) && H(f, a) == H(g, a)) && (∀ f : (A) -> B, ∀ a : P, p(f, a) → t(f, a) == (if P(f, a) { f(G(f, a)) } else { H(f, a) })))"),
     ),
   )
-}
-
-///|
-/// `tailadmissible`
-pub fn tailadmissible() -> @kernel.Thm {
-  thm_store.get("tailadmissible")
 }
 
 ///|
@@ -140,17 +110,11 @@ fn step_7() -> Unit raise {
 }
 
 ///|
-/// `superadmissible`
-pub fn superadmissible() -> @kernel.Thm {
-  thm_store.get("superadmissible")
-}
-
-///|
 /// MATCH_SEQPATTERN
 fn step_8() -> Unit raise {
   let t9 = @meson.meson_tac(@list.List([]))
   let t10 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([@pair._match(), @pair._seqpattern()])),
+    @simp.rewrite_tac(@list.List([@pair.thm("_MATCH"), @pair.thm("_SEQPATTERN")])),
     t9,
   )
   thm_store.set("MATCH_SEQPATTERN",
@@ -162,15 +126,9 @@ fn step_8() -> Unit raise {
 }
 
 ///|
-/// `MATCH_SEQPATTERN`
-pub fn match_seqpattern() -> @kernel.Thm {
-  thm_store.get("MATCH_SEQPATTERN")
-}
-
-///|
 /// ADMISSIBLE_CONST
 fn step_9() -> Unit raise {
-  let t11 = @simp.rewrite_tac(@list.List([admissible()]))
+  let t11 = @simp.rewrite_tac(@list.List([thm_store.get("admissible")]))
   thm_store.set("ADMISSIBLE_CONST",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : ((_) -> _, _) -> Bool, ∀ s : (_) -> _, ∀ c : (_) -> _, admissible((op_lt_lt : (_, _) -> Bool), p, s, (f : (_) -> _) => c)"),
@@ -180,17 +138,11 @@ fn step_9() -> Unit raise {
 }
 
 ///|
-/// `ADMISSIBLE_CONST`
-pub fn admissible_const() -> @kernel.Thm {
-  thm_store.get("ADMISSIBLE_CONST")
-}
-
-///|
 /// ADMISSIBLE_BASE
 fn step_10() -> Unit raise {
   let t12 = @meson.meson_tac(@list.List([]))
   let t13 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([admissible()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("admissible")])),
     t12,
   )
   thm_store.set("ADMISSIBLE_BASE",
@@ -202,16 +154,10 @@ fn step_10() -> Unit raise {
 }
 
 ///|
-/// `ADMISSIBLE_BASE`
-pub fn admissible_base() -> @kernel.Thm {
-  thm_store.get("ADMISSIBLE_BASE")
-}
-
-///|
 /// ADMISSIBLE_COMB
 fn step_11() -> Unit raise {
   let t14 = @meson.meson_tac(@list.List([]))
-  let t15 = @tactics.then_tac(@simp.simp_tac(@list.List([admissible()])), t14)
+  let t15 = @tactics.then_tac(@simp.simp_tac(@list.List([thm_store.get("admissible")])), t14)
   thm_store.set("ADMISSIBLE_COMB",
     @tactics.prove(
       @term_syntax.parse_term("∀ `<<` : (A, A) -> Bool, ∀ p : ((A) -> B, P) -> Bool, ∀ s : (P) -> A, ∀ g : ((A) -> B, P, C) -> D, ∀ y : ((A) -> B, P) -> C, admissible(`<<`, p, s, g) && admissible(`<<`, p, s, y) → admissible(`<<`, p, s, (f : (A) -> B) => (x : P) => g(f, x, y(f, x)))"),
@@ -221,16 +167,10 @@ fn step_11() -> Unit raise {
 }
 
 ///|
-/// `ADMISSIBLE_COMB`
-pub fn admissible_comb() -> @kernel.Thm {
-  thm_store.get("ADMISSIBLE_COMB")
-}
-
-///|
 /// ADMISSIBLE_RAND
 fn step_12() -> Unit raise {
   let t16 = @meson.meson_tac(@list.List([]))
-  let t17 = @tactics.then_tac(@simp.simp_tac(@list.List([admissible()])), t16)
+  let t17 = @tactics.then_tac(@simp.simp_tac(@list.List([thm_store.get("admissible")])), t16)
   thm_store.set("ADMISSIBLE_RAND",
     @tactics.prove(
       @term_syntax.parse_term("∀ `<<` : (A, A) -> Bool, ∀ p : ((A) -> B, P) -> Bool, ∀ s : (P) -> A, ∀ g : (P, C) -> D, ∀ y : ((A) -> B, P) -> C, admissible(`<<`, p, s, y) → admissible(`<<`, p, s, (f : (A) -> B) => (x : P) => g(x, y(f, x)))"),
@@ -240,18 +180,12 @@ fn step_12() -> Unit raise {
 }
 
 ///|
-/// `ADMISSIBLE_RAND`
-pub fn admissible_rand() -> @kernel.Thm {
-  thm_store.get("ADMISSIBLE_RAND")
-}
-
-///|
 /// ADMISSIBLE_LAMBDA
 fn step_13() -> Unit raise {
   let t18 = @meson.meson_tac(@list.List([]))
   let t19 = @tactics.then_tac(
     @simp.rewrite_tac(
-      @list.List([admissible(), @class.fun_eq_thm(), @pair.forall_pair_thm()]),
+      @list.List([thm_store.get("admissible"), @class.thm("FUN_EQ_THM"), @pair.thm("FORALL_PAIR_THM")]),
     ),
     t18,
   )
@@ -264,17 +198,11 @@ fn step_13() -> Unit raise {
 }
 
 ///|
-/// `ADMISSIBLE_LAMBDA`
-pub fn admissible_lambda() -> @kernel.Thm {
-  thm_store.get("ADMISSIBLE_LAMBDA")
-}
-
-///|
 /// ADMISSIBLE_NEST
 fn step_14() -> Unit raise {
   let t20 = @meson.meson_tac(@list.List([]))
   let t21 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([admissible()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("admissible")])),
     t20,
   )
   thm_store.set("ADMISSIBLE_NEST",
@@ -283,12 +211,6 @@ fn step_14() -> Unit raise {
       t21,
     ),
   )
-}
-
-///|
-/// `ADMISSIBLE_NEST`
-pub fn admissible_nest() -> @kernel.Thm {
-  thm_store.get("ADMISSIBLE_NEST")
 }
 
 ///|
@@ -322,12 +244,12 @@ fn step_15() -> Unit raise {
   })
   let t23 = @tactics.repeat_tac(
     @tactics.then_tac(
-      @tactics.match_mp_tac(@theorems.mono_forall()),
+      @tactics.match_mp_tac(@theorems.thm("MONO_FORALL")),
       @tactics.gen_tac,
     ),
   )
   let t22 = @simp.rewrite_tac(
-    @list.List([admissible(), @theorems.and_forall_thm()]),
+    @list.List([thm_store.get("admissible"), @theorems.thm("AND_FORALL_THM")]),
   )
   let t29 = @tactics.then_tac(
     @tactics.then_tac(
@@ -351,12 +273,6 @@ fn step_15() -> Unit raise {
 }
 
 ///|
-/// `ADMISSIBLE_COND`
-pub fn admissible_cond() -> @kernel.Thm {
-  thm_store.get("ADMISSIBLE_COND")
-}
-
-///|
 /// ADMISSIBLE_MATCH
 fn step_16() -> Unit raise {
   let t32 = @meson.asm_meson_tac(@list.List([]))
@@ -365,7 +281,7 @@ fn step_16() -> Unit raise {
   let t33 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
-        @simp.rewrite_tac(@list.List([admissible(), @pair._match()])),
+        @simp.rewrite_tac(@list.List([thm_store.get("admissible"), @pair.thm("_MATCH")])),
         t30,
       ),
       t31,
@@ -381,17 +297,11 @@ fn step_16() -> Unit raise {
 }
 
 ///|
-/// `ADMISSIBLE_MATCH`
-pub fn admissible_match() -> @kernel.Thm {
-  thm_store.get("ADMISSIBLE_MATCH")
-}
-
-///|
 /// ADMISSIBLE_SEQPATTERN
 fn step_17() -> Unit raise {
   let t34 = @meson.meson_tac(@list.List([]))
   let t35 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([@pair._seqpattern(), admissible()])),
+    @simp.rewrite_tac(@list.List([@pair.thm("_SEQPATTERN"), thm_store.get("admissible")])),
     t34,
   )
   thm_store.set("ADMISSIBLE_SEQPATTERN",
@@ -400,12 +310,6 @@ fn step_17() -> Unit raise {
       t35,
     ),
   )
-}
-
-///|
-/// `ADMISSIBLE_SEQPATTERN`
-pub fn admissible_seqpattern() -> @kernel.Thm {
-  thm_store.get("ADMISSIBLE_SEQPATTERN")
 }
 
 ///|
@@ -418,12 +322,12 @@ fn step_18() -> Unit raise {
     ),
   )
   let t38 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t37 = @simp.rewrite_tac(@list.List([@pair.geq_def()]))
+  let t37 = @simp.rewrite_tac(@list.List([@pair.thm("GEQ_DEF")]))
   let t36 = @simp.rewrite_tac(
     @list.List([
-      admissible(),
-      @pair.forall_pair_thm(),
-      @pair._unguarded_pattern(),
+      thm_store.get("admissible"),
+      @pair.thm("FORALL_PAIR_THM"),
+      @pair.thm("_UNGUARDED_PATTERN"),
     ]),
   )
   let t41 = @tactics.then_tac(
@@ -445,12 +349,6 @@ fn step_18() -> Unit raise {
       t41,
     ),
   )
-}
-
-///|
-/// `ADMISSIBLE_UNGUARDED_PATTERN`
-pub fn admissible_unguarded_pattern() -> @kernel.Thm {
-  thm_store.get("ADMISSIBLE_UNGUARDED_PATTERN")
 }
 
 ///|
@@ -477,9 +375,9 @@ fn step_19() -> Unit raise {
     ),
   )
   let t44 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t43 = @simp.rewrite_tac(@list.List([@pair.geq_def()]))
+  let t43 = @simp.rewrite_tac(@list.List([@pair.thm("GEQ_DEF")]))
   let t42 = @simp.rewrite_tac(
-    @list.List([admissible(), @pair.forall_pair_thm(), @pair._guarded_pattern()]),
+    @list.List([thm_store.get("admissible"), @pair.thm("FORALL_PAIR_THM"), @pair.thm("_GUARDED_PATTERN")]),
   )
   let t49 = @tactics.then_tac(
     @tactics.then_tac(
@@ -506,21 +404,15 @@ fn step_19() -> Unit raise {
 }
 
 ///|
-/// `ADMISSIBLE_GUARDED_PATTERN`
-pub fn admissible_guarded_pattern() -> @kernel.Thm {
-  thm_store.get("ADMISSIBLE_GUARDED_PATTERN")
-}
-
-///|
 /// ADMISSIBLE_NSUM
 fn step_20() -> Unit raise {
   let t52 = @meson.asm_meson_tac(@list.List([]))
-  let t51 = @tactics.match_mp_tac(@iterate.nsum_eq_numseg())
+  let t51 = @tactics.match_mp_tac(@iterate.thm("NSUM_EQ_NUMSEG"))
   let t50 = @tactics.repeat_tac(@tactics.strip_tac)
   let t53 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
-        @simp.rewrite_tac(@list.List([admissible(), @pair.forall_pair_thm()])),
+        @simp.rewrite_tac(@list.List([thm_store.get("admissible"), @pair.thm("FORALL_PAIR_THM")])),
         t50,
       ),
       t51,
@@ -536,21 +428,15 @@ fn step_20() -> Unit raise {
 }
 
 ///|
-/// `ADMISSIBLE_NSUM`
-pub fn admissible_nsum() -> @kernel.Thm {
-  thm_store.get("ADMISSIBLE_NSUM")
-}
-
-///|
 /// ADMISSIBLE_SUM
 fn step_21() -> Unit raise {
   let t56 = @meson.asm_meson_tac(@list.List([]))
-  let t55 = @tactics.match_mp_tac(@iterate.sum_eq_numseg())
+  let t55 = @tactics.match_mp_tac(@iterate.thm("SUM_EQ_NUMSEG"))
   let t54 = @tactics.repeat_tac(@tactics.strip_tac)
   let t57 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
-        @simp.rewrite_tac(@list.List([admissible(), @pair.forall_pair_thm()])),
+        @simp.rewrite_tac(@list.List([thm_store.get("admissible"), @pair.thm("FORALL_PAIR_THM")])),
         t54,
       ),
       t55,
@@ -566,20 +452,14 @@ fn step_21() -> Unit raise {
 }
 
 ///|
-/// `ADMISSIBLE_SUM`
-pub fn admissible_sum() -> @kernel.Thm {
-  thm_store.get("ADMISSIBLE_SUM")
-}
-
-///|
 /// ADMISSIBLE_MAP
 fn step_22() -> Unit raise {
   let t66 = @meson.asm_meson_tac(@list.List([]))
-  let t65 = @simp.asm_rewrite_tac(@list.List([@pair.forall_pair_thm()]))
+  let t65 = @simp.asm_rewrite_tac(@list.List([@pair.thm("FORALL_PAIR_THM")]))
   let t64 = @tactics.first_x_assum(@tactics.match_mp_tac)
   let t63 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t62 = @simp.rewrite_tac(@list.List([@equal.gsym(@lists.all_mem())]))
-  let t61 = @tactics.match_mp_tac(@lists.map_eq())
+  let t62 = @simp.rewrite_tac(@list.List([@equal.gsym(@lists.thm("ALL_MEM"))]))
+  let t61 = @tactics.match_mp_tac(@lists.thm("MAP_EQ"))
   let t60 = @list.List([@meson.asm_meson_tac(@list.List([])), @tactics.all_tac])
   let t59 = @tactics.match_mp_tac(
     @meson.meson(
@@ -599,7 +479,7 @@ fn step_22() -> Unit raise {
                   @tactics.then_tac(
                     @tactics.then_tac(
                       @simp.rewrite_tac(
-                        @list.List([admissible(), @pair.forall_pair_thm()]),
+                        @list.List([thm_store.get("admissible"), @pair.thm("FORALL_PAIR_THM")]),
                       ),
                       t58,
                     ),
@@ -630,16 +510,10 @@ fn step_22() -> Unit raise {
 }
 
 ///|
-/// `ADMISSIBLE_MAP`
-pub fn admissible_map() -> @kernel.Thm {
-  thm_store.get("ADMISSIBLE_MAP")
-}
-
-///|
 /// ADMISSIBLE_MATCH_SEQPATTERN
 fn step_23() -> Unit raise {
   let t68 = @simp.rewrite_tac(
-    @list.List([match_seqpattern(), admissible_cond()]),
+    @list.List([thm_store.get("MATCH_SEQPATTERN"), thm_store.get("ADMISSIBLE_COND")]),
   )
   thm_store.set("ADMISSIBLE_MATCH_SEQPATTERN",
     @tactics.prove(
@@ -647,12 +521,6 @@ fn step_23() -> Unit raise {
       t68,
     ),
   )
-}
-
-///|
-/// `ADMISSIBLE_MATCH_SEQPATTERN`
-pub fn admissible_match_seqpattern() -> @kernel.Thm {
-  thm_store.get("ADMISSIBLE_MATCH_SEQPATTERN")
 }
 
 ///|
@@ -717,7 +585,7 @@ fn step_24() -> Unit raise {
       @tactics.then_tac(
         @tactics.then_tac(
           @simp.rewrite_tac(
-            @list.List([admissible(), superadmissible(), tailadmissible()]),
+            @list.List([thm_store.get("admissible"), thm_store.get("superadmissible"), thm_store.get("tailadmissible")]),
           ),
           t69,
         ),
@@ -736,16 +604,10 @@ fn step_24() -> Unit raise {
 }
 
 ///|
-/// `ADMISSIBLE_IMP_SUPERADMISSIBLE`
-pub fn admissible_imp_superadmissible() -> @kernel.Thm {
-  thm_store.get("ADMISSIBLE_IMP_SUPERADMISSIBLE")
-}
-
-///|
 /// SUPERADMISSIBLE_CONST
 fn step_25() -> Unit raise {
-  let t80 = @simp.rewrite_tac(@list.List([admissible_const()]))
-  let t79 = @tactics.match_mp_tac(admissible_imp_superadmissible())
+  let t80 = @simp.rewrite_tac(@list.List([thm_store.get("ADMISSIBLE_CONST")]))
+  let t79 = @tactics.match_mp_tac(thm_store.get("ADMISSIBLE_IMP_SUPERADMISSIBLE"))
   let t81 = @tactics.then_tac(
     @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t79),
     t80,
@@ -756,12 +618,6 @@ fn step_25() -> Unit raise {
       t81,
     ),
   )
-}
-
-///|
-/// `SUPERADMISSIBLE_CONST`
-pub fn superadmissible_const() -> @kernel.Thm {
-  thm_store.get("SUPERADMISSIBLE_CONST")
 }
 
 ///|
@@ -826,7 +682,7 @@ fn step_26() -> Unit raise {
       @tactics.then_tac(
         @tactics.then_tac(
           @simp.rewrite_tac(
-            @list.List([admissible(), superadmissible(), tailadmissible()]),
+            @list.List([thm_store.get("admissible"), thm_store.get("superadmissible"), thm_store.get("tailadmissible")]),
           ),
           t82,
         ),
@@ -842,12 +698,6 @@ fn step_26() -> Unit raise {
       t91,
     ),
   )
-}
-
-///|
-/// `SUPERADMISSIBLE_TAIL`
-pub fn superadmissible_tail() -> @kernel.Thm {
-  thm_store.get("SUPERADMISSIBLE_TAIL")
 }
 
 ///|
@@ -881,12 +731,12 @@ fn step_27() -> Unit raise {
   })
   let t139 = @tactics.repeat_tac(
     @tactics.then_tac(
-      @tactics.match_mp_tac(@theorems.mono_forall()),
+      @tactics.match_mp_tac(@theorems.thm("MONO_FORALL")),
       @tactics.gen_tac,
     ),
   )
   let t138 = @simp.rewrite_tac(
-    @list.List([@theorems.imp_imp(), @theorems.and_forall_thm()]),
+    @list.List([@theorems.thm("IMP_IMP"), @theorems.thm("AND_FORALL_THM")]),
   )
   let t136 = @tactics.pop_assum_list(fn(
     x135 : @list.List[@kernel.Thm],
@@ -967,7 +817,7 @@ fn step_27() -> Unit raise {
   ])
   let t130 = @tactics.repeat_tac(
     @tactics.then_tac(
-      @tactics.match_mp_tac(@theorems.mono_and()),
+      @tactics.match_mp_tac(@theorems.thm("MONO_AND")),
       @tactics.conj_tac,
     ),
   )
@@ -1079,11 +929,11 @@ fn step_27() -> Unit raise {
   )
   let t112 = @simp.rewrite_tac(
     @list.List([
-      @theorems.left_imp_exists_thm(),
-      @theorems.right_imp_forall_thm(),
+      @theorems.thm("LEFT_IMP_EXISTS_THM"),
+      @theorems.thm("RIGHT_IMP_FORALL_THM"),
     ]),
   )
-  let t111 = @simp.rewrite_tac(@list.List([tailadmissible()]))
+  let t111 = @simp.rewrite_tac(@list.List([thm_store.get("tailadmissible")]))
   let t110 = @tactics.disch_then(fn(
     x107 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -1303,8 +1153,8 @@ fn step_27() -> Unit raise {
                                       @tactics.then_tac(
                                         @simp.rewrite_tac(
                                           @list.List([
-                                            superadmissible(),
-                                            admissible(),
+                                            thm_store.get("superadmissible"),
+                                            thm_store.get("admissible"),
                                           ]),
                                         ),
                                         t92,
@@ -1354,16 +1204,10 @@ fn step_27() -> Unit raise {
 }
 
 ///|
-/// `SUPERADMISSIBLE_COND`
-pub fn superadmissible_cond() -> @kernel.Thm {
-  thm_store.get("SUPERADMISSIBLE_COND")
-}
-
-///|
 /// SUPERADMISSIBLE_MATCH_SEQPATTERN
 fn step_28() -> Unit raise {
   let t146 = @simp.rewrite_tac(
-    @list.List([match_seqpattern(), superadmissible_cond()]),
+    @list.List([thm_store.get("MATCH_SEQPATTERN"), thm_store.get("SUPERADMISSIBLE_COND")]),
   )
   thm_store.set("SUPERADMISSIBLE_MATCH_SEQPATTERN",
     @tactics.prove(
@@ -1374,18 +1218,12 @@ fn step_28() -> Unit raise {
 }
 
 ///|
-/// `SUPERADMISSIBLE_MATCH_SEQPATTERN`
-pub fn superadmissible_match_seqpattern() -> @kernel.Thm {
-  thm_store.get("SUPERADMISSIBLE_MATCH_SEQPATTERN")
-}
-
-///|
 /// SUPERADMISSIBLE_MATCH_UNGUARDED_PATTERN
 fn step_29() -> Unit raise {
   let t162 = @meson.asm_meson_tac(@list.List([]))
   let t161 = @simp.simp_tac(@list.List([]))
   let t160 = @tactics.rule_assum_tac(
-    @simp.rewrite_rule(@list.List([admissible()])),
+    @simp.rewrite_rule(@list.List([thm_store.get("admissible")])),
   )
   let t157 = @term_syntax.parse_term("(f : (A) -> B) => (x : P) => select((z : B) => false)")
   let t158 = @term_syntax.parse_term("(f : (A) -> B) => (x : P) => (arg : (P, Q) -> A)(x, select((t : Q) => (pat : (Q) -> D)(t) == (e : (P) -> D)(x)))")
@@ -1470,11 +1308,11 @@ fn step_29() -> Unit raise {
       @simp.simp_tac(@list.List([th]))
     },
   )
-  let t149 = @simp.rewrite_tac(@list.List([tailadmissible()]))
+  let t149 = @simp.rewrite_tac(@list.List([thm_store.get("tailadmissible")]))
   let t148 = @simp.rewrite_tac(
-    @list.List([@pair._unguarded_pattern(), @pair.geq_def(), @pair._match()]),
+    @list.List([@pair.thm("_UNGUARDED_PATTERN"), @pair.thm("GEQ_DEF"), @pair.thm("_MATCH")]),
   )
-  let t147 = @simp.rewrite_tac(@list.List([superadmissible()]))
+  let t147 = @simp.rewrite_tac(@list.List([thm_store.get("superadmissible")]))
   let t163 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -1520,18 +1358,12 @@ fn step_29() -> Unit raise {
 }
 
 ///|
-/// `SUPERADMISSIBLE_MATCH_UNGUARDED_PATTERN`
-pub fn superadmissible_match_unguarded_pattern() -> @kernel.Thm {
-  thm_store.get("SUPERADMISSIBLE_MATCH_UNGUARDED_PATTERN")
-}
-
-///|
 /// SUPERADMISSIBLE_MATCH_GUARDED_PATTERN
 fn step_30() -> Unit raise {
   let t179 = @meson.asm_meson_tac(@list.List([]))
   let t178 = @simp.simp_tac(@list.List([]))
   let t177 = @tactics.rule_assum_tac(
-    @simp.rewrite_rule(@list.List([admissible()])),
+    @simp.rewrite_rule(@list.List([thm_store.get("admissible")])),
   )
   let t174 = @term_syntax.parse_term("(f : (A) -> B) => (x : P) => select((z : B) => false)")
   let t175 = @term_syntax.parse_term("(f : (A) -> B) => (x : P) => (arg : (P, Q) -> A)(x, select((t : Q) => (pat : (Q) -> D)(t) == (e : (P) -> D)(x) && (q : (P, Q) -> Bool)(x, t)))")
@@ -1616,11 +1448,11 @@ fn step_30() -> Unit raise {
       @simp.simp_tac(@list.List([th]))
     },
   )
-  let t166 = @simp.rewrite_tac(@list.List([tailadmissible()]))
+  let t166 = @simp.rewrite_tac(@list.List([thm_store.get("tailadmissible")]))
   let t165 = @simp.rewrite_tac(
-    @list.List([@pair._guarded_pattern(), @pair.geq_def(), @pair._match()]),
+    @list.List([@pair.thm("_GUARDED_PATTERN"), @pair.thm("GEQ_DEF"), @pair.thm("_MATCH")]),
   )
-  let t164 = @simp.rewrite_tac(@list.List([superadmissible()]))
+  let t164 = @simp.rewrite_tac(@list.List([thm_store.get("superadmissible")]))
   let t180 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -1666,16 +1498,10 @@ fn step_30() -> Unit raise {
 }
 
 ///|
-/// `SUPERADMISSIBLE_MATCH_GUARDED_PATTERN`
-pub fn superadmissible_match_guarded_pattern() -> @kernel.Thm {
-  thm_store.get("SUPERADMISSIBLE_MATCH_GUARDED_PATTERN")
-}
-
-///|
 /// WF_REC_TAIL_GENERAL'
 fn step_31() -> Unit raise {
   let t183 = @meson.asm_meson_tac(@list.List([]))
-  let t182 = @tactics.match_mp_tac(@wf.wf_rec_tail_general())
+  let t182 = @tactics.match_mp_tac(@wf.thm("WF_REC_TAIL_GENERAL"))
   let t181 = @simp.asm_rewrite_tac(@list.List([]))
   let t184 = @tactics.then_tac(
     @tactics.then_tac(
@@ -1690,12 +1516,6 @@ fn step_31() -> Unit raise {
       t184,
     ),
   )
-}
-
-///|
-/// `WF_REC_TAIL_GENERAL'`
-pub fn wf_rec_tail_general_p() -> @kernel.Thm {
-  thm_store.get("WF_REC_TAIL_GENERAL'")
 }
 
 ///|
@@ -1729,8 +1549,8 @@ fn step_32() -> Unit raise {
       t228,
     ]),
   )
-  let t227 = @simp.rewrite_tac(@list.List([@theorems.right_imp_forall_thm()]))
-  let t226 = @simp.rewrite_tac(@list.List([@theorems.left_imp_exists_thm()]))
+  let t227 = @simp.rewrite_tac(@list.List([@theorems.thm("RIGHT_IMP_FORALL_THM")]))
+  let t226 = @simp.rewrite_tac(@list.List([@theorems.thm("LEFT_IMP_EXISTS_THM")]))
   let t225 = @tactics.pop_assum_list(fn(
     _ : @list.List[@kernel.Thm],
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -1943,9 +1763,9 @@ fn step_32() -> Unit raise {
     @tactics.all_tac,
   ])
   let t202 = @simp.rewrite_tac(
-    @list.List([@lists.all(), casewise(), @pair.forall_pair_thm()]),
+    @list.List([@lists.thm("ALL"), thm_store.get("CASEWISE"), @pair.thm("FORALL_PAIR_THM")]),
   )
-  let t201 = @tactics.match_mp_tac(@ind_types.list_induct())
+  let t201 = @tactics.match_mp_tac(@ind_types.thm("list_INDUCT"))
   let t200 = @tactics.pop_assum(fn(
     _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -2058,7 +1878,7 @@ fn step_32() -> Unit raise {
       })(x194),
     )
   })
-  let t185 = @tactics.match_mp_tac(wf_rec_tail_general_p())
+  let t185 = @tactics.match_mp_tac(thm_store.get("WF_REC_TAIL_GENERAL'"))
   let t240 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -2137,15 +1957,9 @@ fn step_32() -> Unit raise {
 }
 
 ///|
-/// `WF_REC_CASES`
-pub fn wf_rec_cases() -> @kernel.Thm {
-  thm_store.get("WF_REC_CASES")
-}
-
-///|
 /// WF_REC_CASES'
 fn step_33() -> Unit raise {
-  let t241 = @simp.rewrite_tac(@list.List([wf_rec_cases(), tailadmissible()]))
+  let t241 = @simp.rewrite_tac(@list.List([thm_store.get("WF_REC_CASES"), thm_store.get("tailadmissible")]))
   thm_store.set("WF_REC_CASES'",
     @tactics.prove(
       @term_syntax.parse_term("∀ `<<` : (A, A) -> Bool, ∀ clauses : List[((_) -> A, ((A) -> B, _) -> B)], WF(`<<`) && ALL(fn { (s, t) => tailadmissible(`<<`, (f : (A) -> B) => (a : _) => true, s, t) }, clauses) → (∃ f : (A) -> B, ∀ x : A, f(x) == CASEWISE(clauses, f, x))"),
@@ -2155,19 +1969,13 @@ fn step_33() -> Unit raise {
 }
 
 ///|
-/// `WF_REC_CASES'`
-pub fn wf_rec_cases_p() -> @kernel.Thm {
-  thm_store.get("WF_REC_CASES'")
-}
-
-///|
 /// RECURSION_CASEWISE
 fn step_34() -> Unit raise {
-  let t259 = @meson.asm_meson_tac(@list.List([casewise_works()]))
+  let t259 = @meson.asm_meson_tac(@list.List([thm_store.get("CASEWISE_WORKS")]))
   let t258 = @simp.asm_rewrite_tac(@list.List([]))
   let t257 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t256 = @tactics.match_mp_tac(@theorems.mono_exists())
-  let t253 = @drule.match_mp(wf_rec_cases_p())
+  let t256 = @tactics.match_mp_tac(@theorems.thm("MONO_EXISTS"))
+  let t253 = @drule.match_mp(thm_store.get("WF_REC_CASES'"))
   let t255 = @tactics.disch_then(
     @tactics.choose_then(fn(
       x254 : @kernel.Thm,
@@ -2335,7 +2143,7 @@ fn step_34() -> Unit raise {
     ),
   )
   let t242 = @simp.rewrite_tac(
-    @list.List([@theorems.imp_imp(), @theorems.conj_assoc()]),
+    @list.List([@theorems.thm("IMP_IMP"), @theorems.thm("CONJ_ASSOC")]),
   )
   let t260 = @tactics.then_tac(
     @tactics.then_tac(
@@ -2365,17 +2173,11 @@ fn step_34() -> Unit raise {
 }
 
 ///|
-/// `RECURSION_CASEWISE`
-pub fn recursion_casewise() -> @kernel.Thm {
-  thm_store.get("RECURSION_CASEWISE")
-}
-
-///|
 /// RECURSION_CASEWISE_PAIRWISE
 fn step_35() -> Unit raise {
   let t263 = @meson.asm_meson_tac(@list.List([]))
   let t262 = @simp.rewrite_tac(
-    @list.List([@lists.pairwise(), @lists.mem(), @equal.gsym(@lists.all_mem())]),
+    @list.List([@lists.thm("PAIRWISE"), @lists.thm("MEM"), @equal.gsym(@lists.thm("ALL_MEM"))]),
   )
   let t261 = @tactics.repeat_tac(@tactics.gen_tac)
   let t264 = @tactics.then_tac(
@@ -2385,9 +2187,9 @@ fn step_35() -> Unit raise {
           @tactics.then_tac(
             @simp.rewrite_tac(
               @list.List([
-                @theorems.imp_conj(),
-                @theorems.right_forall_imp_thm(),
-                @equal.gsym(@lists.all_mem()),
+                @theorems.thm("IMP_CONJ"),
+                @theorems.thm("RIGHT_FORALL_IMP_THM"),
+                @equal.gsym(@lists.thm("ALL_MEM")),
               ]),
             ),
             t261,
@@ -2405,7 +2207,7 @@ fn step_35() -> Unit raise {
     t264,
   )
   let t265 = @simp.rewrite_tac(
-    @list.List([@class.fun_eq_thm(), @pair.forall_pair_thm()]),
+    @list.List([@class.thm("FUN_EQ_THM"), @pair.thm("FORALL_PAIR_THM")]),
   )
   let paired_lambda = @tactics.prove(
     @term_syntax.parse_term("((x : (_, _)) => (P : ((_, _)) -> _)(x)) == GABS((f : ((_, _)) -> _) => ∀ a : _, ∀ b : _, GEQ(f((a, b)), P((a, b))))"),
@@ -2416,16 +2218,16 @@ fn step_35() -> Unit raise {
     lemma,
   )
   let pth = @simp.rewrite_rule(
-    @list.List([@pair.forall_pair_thm(), paired_lambda]),
+    @list.List([@pair.thm("FORALL_PAIR_THM"), paired_lambda]),
   )(t266)
   let t267 = @meson.meson_tac(@list.List([]))
   let cth = @tactics.prove(@equal.lhand(@kernel.concl(pth)), t267)
-  let t268 = @simp.rewrite_tac(@list.List([recursion_casewise()]))
+  let t268 = @simp.rewrite_tac(@list.List([thm_store.get("RECURSION_CASEWISE")]))
   let t269 = @tactics.then_tac(
     @simp.rewrite_tac(
       @list.List([
         @equal.gsym(@drule.match_mp(pth)(cth)),
-        @theorems.right_imp_forall_thm(),
+        @theorems.thm("RIGHT_IMP_FORALL_THM"),
       ]),
     ),
     t268,
@@ -2439,15 +2241,9 @@ fn step_35() -> Unit raise {
 }
 
 ///|
-/// `RECURSION_CASEWISE_PAIRWISE`
-pub fn recursion_casewise_pairwise() -> @kernel.Thm {
-  thm_store.get("RECURSION_CASEWISE_PAIRWISE")
-}
-
-///|
 /// SUPERADMISSIBLE_T
 fn step_36() -> Unit raise {
-  let t270 = @simp.rewrite_tac(@list.List([superadmissible(), admissible()]))
+  let t270 = @simp.rewrite_tac(@list.List([thm_store.get("superadmissible"), thm_store.get("admissible")]))
   thm_store.set("SUPERADMISSIBLE_T",
     @tactics.prove(
       @term_syntax.parse_term("superadmissible((op_lt_lt : (_, _) -> Bool), (f : (_) -> _) => (x : _) => true, (s : (_) -> _), (t : ((_) -> _, _) -> _)) == tailadmissible(op_lt_lt, (f : (_) -> _) => (x : _) => true, s, t)"),
@@ -2457,25 +2253,13 @@ fn step_36() -> Unit raise {
 }
 
 ///|
-/// `SUPERADMISSIBLE_T`
-pub fn superadmissible_t() -> @kernel.Thm {
-  thm_store.get("SUPERADMISSIBLE_T")
-}
-
-///|
 /// RECURSION_SUPERADMISSIBLE
 fn step_37() -> Unit raise {
   thm_store.set("RECURSION_SUPERADMISSIBLE",
-    @simp.rewrite_rule(@list.List([@equal.gsym(superadmissible_t())]))(
-      recursion_casewise_pairwise(),
+    @simp.rewrite_rule(@list.List([@equal.gsym(thm_store.get("SUPERADMISSIBLE_T"))]))(
+      thm_store.get("RECURSION_CASEWISE_PAIRWISE"),
     ),
   )
-}
-
-///|
-/// `RECURSION_SUPERADMISSIBLE`
-pub fn recursion_superadmissible() -> @kernel.Thm {
-  thm_store.get("RECURSION_SUPERADMISSIBLE")
 }
 
 ///|
@@ -2530,10 +2314,10 @@ fn step_38() -> Unit raise {
   }
   let t283 = @simp.rewrite_tac(
     @list.List([
-      @arith.even_mult(),
-      @arith.even_add(),
-      @calc_num.arith(),
-      @arith.even(),
+      @arith.thm("EVEN_MULT"),
+      @arith.thm("EVEN_ADD"),
+      @calc_num.thm("ARITH"),
+      @arith.thm("EVEN"),
     ]),
   )
   let t279 = @term_syntax.parse_term("EVEN")
@@ -2623,35 +2407,35 @@ fn step_38() -> Unit raise {
   let t288 = @int.arith_rule(
     @term_syntax.parse_term("((m : Num) + (n : Num) == 1) == (m == 1 && n == 0 || m == 0 && n == 1)"),
   )
-  let t289 = lsym(@arith.mult_eq_1())
-  let t290 = lsym(@arith.mult_eq_0())
-  let t291 = lsym(@arith.add_eq_0())
-  let t292 = @bool.eqt_intro(@bool.spec_all(@theorems.eq_refl()))
-  let t293 = lsym(@arith.eq_add_lcancel_0())
+  let t289 = lsym(@arith.thm("MULT_EQ_1"))
+  let t290 = lsym(@arith.thm("MULT_EQ_0"))
+  let t291 = lsym(@arith.thm("ADD_EQ_0"))
+  let t292 = @bool.eqt_intro(@bool.spec_all(@theorems.thm("EQ_REFL")))
+  let t293 = lsym(@arith.thm("EQ_ADD_LCANCEL_0"))
   let allsimps = @lib.itlist(
     (x285 : @kernel.Thm, x286 : @list.List[@kernel.Thm]) => {
       @simp.mk_rewrites(false, x285, x286)
     },
     @list.List([
-      @arith.eq_add_rcancel(),
-      @arith.eq_add_lcancel(),
-      @arith.eq_add_rcancel_0(),
-      @arith.eq_add_lcancel_0(),
-      lsym(@arith.eq_add_rcancel_0()),
+      @arith.thm("EQ_ADD_RCANCEL"),
+      @arith.thm("EQ_ADD_LCANCEL"),
+      @arith.thm("EQ_ADD_RCANCEL_0"),
+      @arith.thm("EQ_ADD_LCANCEL_0"),
+      lsym(@arith.thm("EQ_ADD_RCANCEL_0")),
       t293,
-      @arith.eq_mult_rcancel(),
-      @arith.eq_mult_lcancel(),
+      @arith.thm("EQ_MULT_RCANCEL"),
+      @arith.thm("EQ_MULT_LCANCEL"),
       t292,
-      @arith.add_eq_0(),
+      @arith.thm("ADD_EQ_0"),
       t291,
-      @arith.mult_eq_0(),
+      @arith.thm("MULT_EQ_0"),
       t290,
-      @arith.mult_eq_1(),
+      @arith.thm("MULT_EQ_1"),
       t289,
       t288,
       t287,
       evensimps,
-      @calc_num.arith_eq(),
+      @calc_num.thm("ARITH_EQ"),
     ]),
     @list.List([]),
   )
@@ -2667,7 +2451,7 @@ fn step_38() -> Unit raise {
     More(simp1, tail=More(simp2, tail=More(simp3, tail=Empty))) => {
       let false_tm = @term_syntax.parse_term("false")
       let and_tm = @term_syntax.parse_term("op_slash_bslash")
-      let eq_refl = @bool.eqt_intro(@bool.spec_all(@theorems.eq_refl()))
+      let eq_refl = @bool.eqt_intro(@bool.spec_all(@theorems.thm("EQ_REFL")))
       fn(x294 : @kernel.Term) -> @kernel.Thm raise {
         let tm = x294
         let net = @lib.itlist(
@@ -2685,7 +2469,7 @@ fn step_38() -> Unit raise {
             let s298 = @equal.depth_conv(x297)
             fn(x299 : @kernel.Term) -> @kernel.Thm raise { s298(x299) }
           },
-          @list.List([@theorems.and_clauses(), @theorems.or_clauses()]),
+          @list.List([@theorems.thm("AND_CLAUSES"), @theorems.thm("OR_CLAUSES")]),
         )
         let rectype_arith_eq_conv : (@kernel.Term) -> @kernel.Thm raise = @equal.thenc(
           @equal.top_sweep_conv(@simp.rewrites_conv(net)),
@@ -2729,7 +2513,7 @@ fn step_38() -> Unit raise {
             let s303 = @equal.depth_conv(x302)
             fn(x304 : @kernel.Term) -> @kernel.Thm raise { s303(x304) }
           },
-          @list.List([@theorems.forall_simp(), @theorems.and_clauses()]),
+          @list.List([@theorems.thm("FORALL_SIMP"), @theorems.thm("AND_CLAUSES")]),
         )
         @equal.thenc(
           @equal.depth_binop_conv(and_tm, simplify_case_distinctness_clause),
@@ -2743,9 +2527,9 @@ fn step_38() -> Unit raise {
   let t307 = @tactics.then_tac(
     @simp.rewrite_tac(
       @list.List([
-        @pair._unguarded_pattern(),
-        @pair._guarded_pattern(),
-        @pair.geq_def(),
+        @pair.thm("_UNGUARDED_PATTERN"),
+        @pair.thm("_GUARDED_PATTERN"),
+        @pair.thm("GEQ_DEF"),
       ]),
     ),
     t306,
@@ -2768,7 +2552,7 @@ fn step_38() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x309
     },
-    @list.List([@theorems.swap_exists_thm()]),
+    @list.List([@theorems.thm("SWAP_EXISTS_THM")]),
   )
   fn exists_pat_conv(x310 : @kernel.Term) -> @kernel.Thm raise {
     let tm_2 = x310
@@ -2788,16 +2572,16 @@ fn step_38() -> Unit raise {
     }
   }
   let t312 = @simp.rewrite_tac(
-    @list.List([@class.fun_eq_thm(), @pair.forall_pair_thm()]),
+    @list.List([@class.thm("FUN_EQ_THM"), @pair.thm("FORALL_PAIR_THM")]),
   )
   let elemma0 = @tactics.prove(
     @term_syntax.parse_term("(∀ z : (_, _), GEQ((f : ((_, _)) -> _)(z), (g : ((_, _)) -> _)(z))) == (∀ x : _, ∀ y : _, GEQ(f((x, y)), g((x, y)))) && ((p : (_, _)) => (P : ((_, _)) -> _)(p)) == fn { (x, y) => P((x, y)) }"),
     t312,
   )
   let t337 = @simp.rewrite_tac(
-    @list.List([@class.fun_eq_thm(), @pair.forall_pair_thm()]),
+    @list.List([@class.thm("FUN_EQ_THM"), @pair.thm("FORALL_PAIR_THM")]),
   )
-  let t336 = @tactics.match_mp_tac(@theorems.eq_imp())
+  let t336 = @tactics.match_mp_tac(@theorems.thm("EQ_IMP"))
   let t330 = @term_syntax.parse_term("(d : D) => (c : C) => (t : ((C, D)) -> E)((c, d))")
   let t333 = @tactics.first_x_assum(fn(
     x332 : @kernel.Thm,
@@ -3095,7 +2879,7 @@ fn step_38() -> Unit raise {
           @list.List([(ty, @term_syntax.parse_type("P"))]),
           th,
         )
-        let th2 = @simp.rewrite_rule(@list.List([@pair.forall_pair_thm()]))(th1)
+        let th2 = @simp.rewrite_rule(@list.List([@pair.thm("FORALL_PAIR_THM")]))(th1)
         let th3 = @simp.rewrite_rule(@list.List([elemma0, elemma1]))(th2)
         @equal.conv_rule(@equal.redepth_conv(convs), th3)
       }
@@ -3159,11 +2943,11 @@ fn step_38() -> Unit raise {
           @list.List([(ty_1, @term_syntax.parse_type("Q"))]),
           th_1,
         )
-        let th2_1 = @simp.rewrite_rule(@list.List([@pair.exists_pair_thm()]))(
+        let th2_1 = @simp.rewrite_rule(@list.List([@pair.thm("EXISTS_PAIR_THM")]))(
           th1_1,
         )
         let th3_1 = @simp.rewrite_rule(@list.List([elemma1]))(th2_1)
-        let th4 = @simp.rewrite_rule(@list.List([@pair.forall_pair_thm()]))(
+        let th4 = @simp.rewrite_rule(@list.List([@pair.thm("FORALL_PAIR_THM")]))(
           th3_1,
         )
         @equal.conv_rule(@equal.redepth_conv(convs_1), th4)
@@ -3275,11 +3059,11 @@ fn step_38() -> Unit raise {
   )
   let t367 = @simp.pure_rewrite_tac(
     @list.List([
-      @theorems.and_clauses(),
-      @theorems.imp_clauses(),
-      @theorems.or_clauses(),
-      @theorems.eq_clauses(),
-      @class.not_clauses(),
+      @theorems.thm("AND_CLAUSES"),
+      @theorems.thm("IMP_CLAUSES"),
+      @theorems.thm("OR_CLAUSES"),
+      @theorems.thm("EQ_CLAUSES"),
+      @class.thm("NOT_CLAUSES"),
     ]),
   )
   let t366 = @tactics.conv_tac(@equal.rand_conv(simplify_welldefinedness_conv))
@@ -3372,7 +3156,7 @@ fn step_38() -> Unit raise {
       let t371 = @printer.name_of(had)
       match (t371, @printer.name_of(hop)) {
         ("superadmissible", "COND") =>
-          apply_proforma_tac(superadmissible_cond())(gl_1)
+          apply_proforma_tac(thm_store.get("SUPERADMISSIBLE_COND"))(gl_1)
         ("superadmissible", "_MATCH") if @printer.name_of(
             @lib.repeat(@kernel.rator, @lib.last(args_2)),
           ) ==
@@ -3381,7 +3165,7 @@ fn step_38() -> Unit raise {
             @equal.once_depth_conv(exists_pat_conv_1),
           )
           @tactics.then_tac(
-            apply_proforma_tac(superadmissible_match_seqpattern()),
+            apply_proforma_tac(thm_store.get("SUPERADMISSIBLE_MATCH_SEQPATTERN")),
             t372,
           )(gl_1)
         }
@@ -3397,7 +3181,7 @@ fn step_38() -> Unit raise {
             ),
           )
           let th_3 = eack_proforma_1(n_4)(
-            superadmissible_match_unguarded_pattern(),
+            thm_store.get("SUPERADMISSIBLE_MATCH_UNGUARDED_PATTERN"),
           )
           @tactics.thenl(
             @tactics.then_tac(apply_proforma_tac(th_3), @tactics.conj_tac),
@@ -3416,7 +3200,7 @@ fn step_38() -> Unit raise {
             ),
           )
           let th_4 = eack_proforma_1(n_5)(
-            superadmissible_match_guarded_pattern(),
+            thm_store.get("SUPERADMISSIBLE_MATCH_GUARDED_PATTERN"),
           )
           @tactics.thenl(
             @tactics.then_tac(apply_proforma_tac(th_4), @tactics.conj_tac),
@@ -3425,10 +3209,10 @@ fn step_38() -> Unit raise {
         }
         ("superadmissible", _) if @kernel.is_comb(bod_1) &&
           @kernel.rator(bod_1) == f_2 =>
-          apply_proforma_tac(superadmissible_tail())(gl_1)
-        ("admissible", "sum") => apply_proforma_tac(admissible_sum())(gl_1)
-        ("admissible", "nsum") => apply_proforma_tac(admissible_nsum())(gl_1)
-        ("admissible", "MAP") => apply_proforma_tac(admissible_map())(gl_1)
+          apply_proforma_tac(thm_store.get("SUPERADMISSIBLE_TAIL"))(gl_1)
+        ("admissible", "sum") => apply_proforma_tac(thm_store.get("ADMISSIBLE_SUM"))(gl_1)
+        ("admissible", "nsum") => apply_proforma_tac(thm_store.get("ADMISSIBLE_NSUM"))(gl_1)
+        ("admissible", "MAP") => apply_proforma_tac(thm_store.get("ADMISSIBLE_MAP"))(gl_1)
         ("admissible", "_MATCH") if @printer.name_of(
             @lib.repeat(@kernel.rator, @lib.last(args_2)),
           ) ==
@@ -3437,32 +3221,32 @@ fn step_38() -> Unit raise {
             @equal.once_depth_conv(exists_pat_conv_1),
           )
           @tactics.then_tac(
-            apply_proforma_tac(admissible_match_seqpattern()),
+            apply_proforma_tac(thm_store.get("ADMISSIBLE_MATCH_SEQPATTERN")),
             t375,
           )(gl_1)
         }
-        ("admissible", "_MATCH") => apply_proforma_tac(admissible_match())(gl_1)
+        ("admissible", "_MATCH") => apply_proforma_tac(thm_store.get("ADMISSIBLE_MATCH"))(gl_1)
         ("admissible", "_UNGUARDED_PATTERN") =>
-          apply_proforma_tac(admissible_unguarded_pattern())(gl_1)
+          apply_proforma_tac(thm_store.get("ADMISSIBLE_UNGUARDED_PATTERN"))(gl_1)
         ("admissible", "_GUARDED_PATTERN") =>
-          apply_proforma_tac(admissible_guarded_pattern())(gl_1)
+          apply_proforma_tac(thm_store.get("ADMISSIBLE_GUARDED_PATTERN"))(gl_1)
         ("admissible", _) if @kernel.is_abs(bod_1) =>
-          apply_proforma_tac(admissible_lambda())(gl_1)
+          apply_proforma_tac(thm_store.get("ADMISSIBLE_LAMBDA"))(gl_1)
         ("admissible", _) if @kernel.is_comb(bod_1) &&
           @kernel.rator(bod_1) == f_2 =>
           if @basics.free_in(f_2, @kernel.rand(bod_1)) {
-            apply_proforma_tac(admissible_nest())(gl_1)
+            apply_proforma_tac(thm_store.get("ADMISSIBLE_NEST"))(gl_1)
           } else {
-            apply_proforma_tac(admissible_base())(gl_1)
+            apply_proforma_tac(thm_store.get("ADMISSIBLE_BASE"))(gl_1)
           }
         ("admissible", _) if @kernel.is_comb(bod_1) && headonly(f_2, bod_1) =>
-          apply_proforma_tac(admissible_comb())(gl_1)
+          apply_proforma_tac(thm_store.get("ADMISSIBLE_COMB"))(gl_1)
         _ => raise Failure("MAIN_ADMISS_TAC")
       }
     }
   }
-  let t377 = @tactics.match_mp_tac(admissible_imp_superadmissible())
-  let t376 = @tactics.match_accept_tac(superadmissible_const())
+  let t377 = @tactics.match_mp_tac(thm_store.get("ADMISSIBLE_IMP_SUPERADMISSIBLE"))
+  let t376 = @tactics.match_accept_tac(thm_store.get("SUPERADMISSIBLE_CONST"))
   let admiss_tac : ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -3486,7 +3270,7 @@ fn step_38() -> Unit raise {
       @tactics.orelse_tac(
         @tactics.orelse_tac(
           @tactics.conj_tac,
-          @tactics.match_accept_tac(admissible_const()),
+          @tactics.match_accept_tac(thm_store.get("ADMISSIBLE_CONST")),
         ),
         t376,
       ),
@@ -3494,7 +3278,7 @@ fn step_38() -> Unit raise {
     ),
     t377,
   )
-  let t379 = @simp.rewrite_tac(@list.List([@lists.all()]))
+  let t379 = @simp.rewrite_tac(@list.List([@lists.thm("ALL")]))
   let t380 = (
     @term_syntax.parse_term("ALL(fn { (s, t) => (P : (_, _) -> Bool)(s, t) }, [((a : _), (b : _))]) == P(a, b) && ALL(fn { (s, t) => P(s, t) }, CONS((a, b), (l : List[(_, _)]))) == (P(a, b) && ALL(fn { (s, t) => P(s, t) }, l))"),
     t379,
@@ -3558,7 +3342,7 @@ fn step_38() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x385
     },
-    @list.List([@equal.gsym(@pair.forall_pair_thm())]),
+    @list.List([@equal.gsym(@pair.thm("FORALL_PAIR_THM"))]),
   )
   let rewr2 : (@kernel.Term) -> @kernel.Thm raise = @simp.gen_rewrite_conv(
     fn(
@@ -3566,7 +3350,7 @@ fn step_38() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x386
     },
-    @list.List([@class.fun_eq_thm()]),
+    @list.List([@class.thm("FUN_EQ_THM")]),
   )
   let lambda_pair_conv : (@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise = fn(
     x387 : @list.List[@kernel.Term],
@@ -3608,7 +3392,7 @@ fn step_38() -> Unit raise {
       let s395 = @equal.rand_conv(x394)
       fn(x396 : @kernel.Term) -> @kernel.Thm raise { s395(x396) }
     },
-    @list.List([@equal.gsym(@pair.forall_pair_thm())]),
+    @list.List([@equal.gsym(@pair.thm("FORALL_PAIR_THM"))]),
   )
   let forall_pair_conv : (@kernel.Term) -> ((@list.List[@kernel.Term]) -> @kernel.Thm raise) raise = fn(
     x400 : @kernel.Term,
@@ -3631,10 +3415,10 @@ fn step_38() -> Unit raise {
   let elim_listops_conv : (@kernel.Term) -> @kernel.Thm raise = @equal.thenc(
     @simp.pure_rewrite_conv(
       @list.List([
-        @lists.pairwise(),
-        @lists.all(),
-        @equal.gsym(@theorems.conj_assoc()),
-        @theorems.and_clauses(),
+        @lists.thm("PAIRWISE"),
+        @lists.thm("ALL"),
+        @equal.gsym(@theorems.thm("CONJ_ASSOC")),
+        @theorems.thm("AND_CLAUSES"),
       ]),
     ),
     t402,
@@ -3769,7 +3553,7 @@ fn step_38() -> Unit raise {
     let def_1 = x429
     @drule.part_match(
       fn(x430 : @kernel.Term) -> @kernel.Term { x430 },
-      @theorems.exists_refl(),
+      @theorems.thm("EXISTS_REFL"),
     )(def_1) catch {
       Failure(_) => {
         let (f_4, bod_3) = @basics.dest_exists(def_1)
@@ -3850,7 +3634,7 @@ fn step_38() -> Unit raise {
             ts,
           ),
         )
-        let pth_1 = @bool.ispec(clauses, recursion_superadmissible())
+        let pth_1 = @bool.ispec(clauses, thm_store.get("RECURSION_SUPERADMISSIBLE"))
         let fiddle_conv : ((@kernel.Term) -> @kernel.Thm raise) -> ((
           @kernel.Term,
         ) -> @kernel.Thm raise) = fn(
@@ -4067,7 +3851,7 @@ fn step_38() -> Unit raise {
           @bool.undisch(@bool.eq_imp_rule(th10).1),
           th9,
         )
-        @bool.prove_hyp(@bool.truth(), th11)
+        @bool.prove_hyp(@bool.thm("TRUTH"), th11)
       }
       e => raise e
     }
@@ -4135,7 +3919,7 @@ fn step_38() -> Unit raise {
         @kernel.hyp(th1_5),
       )
       let (ord, bod_5) = @basics.dest_exists(wfasm_1)
-      let t522 = @simp.pure_rewrite_tac(@list.List([@theorems.forall_simp()]))
+      let t522 = @simp.pure_rewrite_tac(@list.List([@theorems.thm("FORALL_SIMP")]))
       let t521 = @tactics.try_tac(fn(
         x520 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
       ) -> (
@@ -4242,7 +4026,7 @@ fn step_38() -> Unit raise {
                     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
                       x513
                     },
-                    @list.List([@pair.forall_pair_thm()]),
+                    @list.List([@pair.thm("FORALL_PAIR_THM")]),
                   ),
                 ),
                 t514,
@@ -4284,7 +4068,7 @@ fn step_38() -> Unit raise {
             @tactics.then_tac(
               @tactics.then_tac(
                 @simp.rewrite_tac(
-                  @list.List([@pair.let_def(), @pair.let_end_def()]),
+                  @list.List([@pair.thm("LET_DEF"), @pair.thm("LET_END_DEF")]),
                 ),
                 t508,
               ),
@@ -4635,7 +4419,7 @@ fn step_38() -> Unit raise {
         let th_10 = x548
         @simp.rewrite_tac(@list.List([th_10]))
       })
-      let t547 = @tactics.match_mp_tac(@theorems.mono_exists())
+      let t547 = @tactics.match_mp_tac(@theorems.thm("MONO_EXISTS"))
       @tactics.then_tac(
         @tactics.then_tac(
           @tactics.then_tac(
@@ -4848,7 +4632,7 @@ fn step_38() -> Unit raise {
       t556,
     )
   }
-  let t558 = @simp.asm_simp_tac(@list.List([@wf.wf_lex()]))
+  let t558 = @simp.asm_simp_tac(@list.List([@wf.thm("WF_LEX")]))
   let t557 = @tactics.exists_tac(
     @term_syntax.parse_term("fn { (x1, y1) => fn { (x2, y2) => (r : (A, A) -> Bool)(x1, x2) || x1 == x2 && (s : (B, B) -> Bool)(y1, y2) } }"),
   )
@@ -4861,7 +4645,7 @@ fn step_38() -> Unit raise {
     t559,
   )
   let t567 = @simp.rewrite_tac(
-    @list.List([@class.fun_eq_thm(), @pair.forall_pair_thm()]),
+    @list.List([@class.thm("FUN_EQ_THM"), @pair.thm("FORALL_PAIR_THM")]),
   )
   let t566 = @tactics.first_x_assum(fn(
     x563 : @kernel.Thm,
@@ -4885,7 +4669,7 @@ fn step_38() -> Unit raise {
     ) -> @kernel.Thm raise,
   ) raise) raise {
     let th_11 = x563
-    let t565 = @tactics.match_mp_tac(@theorems.eq_imp())
+    let t565 = @tactics.match_mp_tac(@theorems.thm("EQ_IMP"))
     @tactics.then_tac(
       @tactics.then_tac(@tactics.mp_tac(th_11), t565),
       @tactics.ap_term_tac,
@@ -4894,11 +4678,11 @@ fn step_38() -> Unit raise {
   let t561 = @term_syntax.parse_term("GABS((f : ((B, A)) -> (A, B)) => ∀ b : B, ∀ a : A, GEQ(f((b, a)), (a, b)))")
   let t562 = @simp.asm_simp_tac(
     @list.List([
-      @wf.wf_lex(),
-      @class.eta_ax(),
+      @wf.thm("WF_LEX"),
+      @class.thm("ETA_AX"),
       @bool.ispecl(
         @list.List([@term_syntax.parse_term("(R : ((A, B), (A, B)) -> Bool)"), t561]),
-        @wf.wf_measure_gen(),
+        @wf.thm("WF_MEASURE_GEN"),
       ),
     ]),
   )
@@ -4919,7 +4703,7 @@ fn step_38() -> Unit raise {
     @term_syntax.parse_term("(∃ r : (B, B) -> Bool, WF(r) && (∃ s : (A, A) -> Bool, WF(s) && (P : (((A, B), (A, B)) -> Bool) -> Bool)(fn { (x1, y1) => fn { (x2, y2) => r(y1, y2) || y1 == y2 && s(x1, x2) } }))) → (∃ t : ((A, B), (A, B)) -> Bool, WF(t) && P(t))"),
     t568,
   )
-  let t569 = @meson.meson_tac(@list.List([@wf.wf_measure()]))
+  let t569 = @meson.meson_tac(@list.List([@wf.thm("WF_MEASURE")]))
   let pth_measure = @tactics.prove(
     @term_syntax.parse_term("(∃ m : (A) -> Num, (P : ((A, A) -> Bool) -> Bool)(MEASURE(m))) → (∃ r : (A, A) -> Bool, WF(r) && P(r))"),
     t569,
@@ -4949,8 +4733,8 @@ fn step_38() -> Unit raise {
     let tac_3 = x570
     let (asl_7, w_7) = x571
     let t579 = guess_measure_then(tac_3)
-    let t578 = @simp.rewrite_tac(@list.List([@pair.forall_pair_thm()]))
-    let t577 = @simp.rewrite_tac(@list.List([@wf.measure(), @wf.measure_le()]))
+    let t578 = @simp.rewrite_tac(@list.List([@pair.thm("FORALL_PAIR_THM")]))
+    let t577 = @simp.rewrite_tac(@list.List([@wf.thm("MEASURE"), @wf.thm("MEASURE_LE")]))
     let t580 = @tactics.then_tac(
       @tactics.then_tac(
         @tactics.then_tac(@tactics.match_mp_tac(pth_measure), t577),
@@ -5012,7 +4796,7 @@ fn step_38() -> Unit raise {
   )
   let false_tm_1 = @term_syntax.parse_term("(x : A) => (y : A) => false")
   let t587 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([@pair.forall_pair_thm()])),
+    @simp.rewrite_tac(@list.List([@pair.thm("FORALL_PAIR_THM")])),
     @int.arith_tac,
   )
   let guess_ordering_tac : ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -5080,7 +4864,7 @@ fn step_38() -> Unit raise {
         let ty_5 = @basics.dest_fun_ty(
             @kernel.type_of(@basics.dest_exists(w_8).0),
           ).0
-        let t585 = @simp.rewrite_tac(@list.List([@wf.wf_false()]))
+        let t585 = @simp.rewrite_tac(@list.List([@wf.thm("WF_FALSE")]))
         @tactics.then_tac(
           @tactics.then_tac(
             @tactics.exists_tac(

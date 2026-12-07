@@ -28,7 +28,7 @@ test "Quaternions/qcalc matches Quaternions/qcalc.ml" {
   log.show_theory_trace("Quaternions/qcalc")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("CNJ_QUAT", () => sthm(@qcalc.cnj_quat()))
+  log.attempt("CNJ_QUAT", () => sthm(@qcalc.thm("CNJ_QUAT")))
   // END generated theorem list
   let _ = @term_syntax.parse_term
   log.attempt("types", () => {

@@ -42,7 +42,7 @@ pub fn gen_taylor_arith_thm(x13 : @kernel.Thm, x14 : (@kernel.Thm) -> @kernel.Th
   let final_rule = x14
   let n = x15
   let t18 = @term_syntax.parse_term("1")
-  let t16 = @simp.rewrite_rule(@list.List([@arith_num.num_thm()]))
+  let t16 = @simp.rewrite_rule(@list.List([@arith_num.thm("NUM_THM")]))
   let num1_th = (fn(x17 : @kernel.Thm) -> @kernel.Thm raise {
     @equal.sym(t16(x17))
   })(@arith_nat.numeral_to_num_conv(t18))
@@ -69,10 +69,10 @@ pub fn gen_taylor_arith_thm(x13 : @kernel.Thm, x14 : (@kernel.Thm) -> @kernel.Th
   let d_bounds_list = @lists.mk_list(dfs, pty)
   let dd_bounds_list = @lists.mk_list(ddfs, @kernel.type_of(@lib.hd(ddfs)))
   let th1 = @kernel.inst_rule(@list.List([(d_bounds_list, @misc_vars.d_bounds_list_var()), (dd_bounds_list, @misc_vars.dd_bounds_list_var())]), th0)
-  let t28 = @simp.rewrite_rule(@list.List([@multivariate_taylor_compiled.all_n()]))
+  let t28 = @simp.rewrite_rule(@list.List([@multivariate_taylor_compiled.thm("all_n")]))
   let th2 = ((x27 : @kernel.Thm) => @equal.conv_rule(@calc_num.num_reduce_conv, x27))(t28(th1))
-  let t33 = @simp.pure_rewrite_rule(@list.List([@float_theory.float_of_num(), @float_theory.min_exp_def()]))
-  let t30 = @simp.rewrite_rule(@list.List([@equal.gsym(@theorems.conj_assoc())]))
+  let t33 = @simp.pure_rewrite_rule(@list.List([@float_theory.thm("FLOAT_OF_NUM"), @float_theory.thm("min_exp_def")]))
+  let t30 = @simp.rewrite_rule(@list.List([@equal.gsym(@theorems.thm("CONJ_ASSOC"))]))
   (fn(x32 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x31 : @kernel.Thm) -> @kernel.Thm raise {
       (fn(x29 : @kernel.Thm) -> @kernel.Thm raise {
@@ -85,7 +85,7 @@ pub fn gen_taylor_arith_thm(x13 : @kernel.Thm, x14 : (@kernel.Thm) -> @kernel.Th
 ///|
 /// gen_add_thm
 fn step_1() -> Unit {
-  gen_add_thm_c.set((x35 : Int64) => gen_taylor_arith_thm(@m_taylor_arith.mk_m_taylor_add_p(), (x34 : @kernel.Thm) => @equal.conv_rule(@equal.all_conv, x34), x35))
+  gen_add_thm_c.set((x35 : Int64) => gen_taylor_arith_thm(@m_taylor_arith.thm("MK_M_TAYLOR_ADD'"), (x34 : @kernel.Thm) => @equal.conv_rule(@equal.all_conv, x34), x35))
 }
 
 ///|
@@ -100,7 +100,7 @@ pub fn gen_add_thm(x : Int64) -> @kernel.Thm raise {
 ///|
 /// gen_sub_thm
 fn step_2() -> Unit {
-  gen_sub_thm_c.set((x37 : Int64) => gen_taylor_arith_thm(@m_taylor_arith.mk_m_taylor_sub_p(), (x36 : @kernel.Thm) => @equal.conv_rule(@equal.all_conv, x36), x37))
+  gen_sub_thm_c.set((x37 : Int64) => gen_taylor_arith_thm(@m_taylor_arith.thm("MK_M_TAYLOR_SUB'"), (x36 : @kernel.Thm) => @equal.conv_rule(@equal.all_conv, x36), x37))
 }
 
 ///|
@@ -115,7 +115,7 @@ pub fn gen_sub_thm(x : Int64) -> @kernel.Thm raise {
 ///|
 /// gen_mul_thm
 fn step_3() -> Unit {
-  gen_mul_thm_c.set((x39 : Int64) => gen_taylor_arith_thm(@m_taylor_arith.mk_m_taylor_mul_p(), (x38 : @kernel.Thm) => @equal.conv_rule(@equal.all_conv, x38), x39))
+  gen_mul_thm_c.set((x39 : Int64) => gen_taylor_arith_thm(@m_taylor_arith.thm("MK_M_TAYLOR_MUL'"), (x38 : @kernel.Thm) => @equal.conv_rule(@equal.all_conv, x38), x39))
 }
 
 ///|
@@ -130,7 +130,7 @@ pub fn gen_mul_thm(x : Int64) -> @kernel.Thm raise {
 ///|
 /// gen_neg_thm
 fn step_4() -> Unit {
-  gen_neg_thm_c.set((x41 : Int64) => gen_taylor_arith_thm(@m_taylor_arith.mk_m_taylor_neg_p(), (x40 : @kernel.Thm) => @equal.conv_rule(@equal.all_conv, x40), x41))
+  gen_neg_thm_c.set((x41 : Int64) => gen_taylor_arith_thm(@m_taylor_arith.thm("MK_M_TAYLOR_NEG'"), (x40 : @kernel.Thm) => @equal.conv_rule(@equal.all_conv, x40), x41))
 }
 
 ///|
@@ -145,8 +145,8 @@ pub fn gen_neg_thm(x : Int64) -> @kernel.Thm raise {
 ///|
 /// gen_inv_thm
 fn step_5() -> Unit raise {
-  let t42 = @simp.rewrite_rule(@list.List([@more_float.float2_eq()]))
-  gen_inv_thm_c.set((x43 : Int64) => gen_taylor_arith_thm(@m_taylor_arith.mk_m_taylor_inv_p(), t42, x43))
+  let t42 = @simp.rewrite_rule(@list.List([@more_float.thm("float2_eq")]))
+  gen_inv_thm_c.set((x43 : Int64) => gen_taylor_arith_thm(@m_taylor_arith.thm("MK_M_TAYLOR_INV'"), t42, x43))
 }
 
 ///|
@@ -161,8 +161,8 @@ pub fn gen_inv_thm(x : Int64) -> @kernel.Thm raise {
 ///|
 /// gen_sqrt_thm
 fn step_6() -> Unit raise {
-  let t44 = @simp.rewrite_rule(@list.List([@more_float.float2_eq()]))
-  gen_sqrt_thm_c.set((x45 : Int64) => gen_taylor_arith_thm(@m_taylor_arith.mk_m_taylor_sqrt_p(), t44, x45))
+  let t44 = @simp.rewrite_rule(@list.List([@more_float.thm("float2_eq")]))
+  gen_sqrt_thm_c.set((x45 : Int64) => gen_taylor_arith_thm(@m_taylor_arith.thm("MK_M_TAYLOR_SQRT'"), t44, x45))
 }
 
 ///|
@@ -177,7 +177,7 @@ pub fn gen_sqrt_thm(x : Int64) -> @kernel.Thm raise {
 ///|
 /// gen_exp_thm
 fn step_7() -> Unit {
-  gen_exp_thm_c.set((x47 : Int64) => gen_taylor_arith_thm(@m_taylor_arith.mk_m_taylor_exp_p(), (x46 : @kernel.Thm) => @equal.conv_rule(@equal.all_conv, x46), x47))
+  gen_exp_thm_c.set((x47 : Int64) => gen_taylor_arith_thm(@m_taylor_arith.thm("MK_M_TAYLOR_EXP'"), (x46 : @kernel.Thm) => @equal.conv_rule(@equal.all_conv, x46), x47))
 }
 
 ///|
@@ -193,10 +193,10 @@ pub fn gen_exp_thm(x : Int64) -> @kernel.Thm raise {
 /// gen_log_thm
 fn step_8() -> Unit raise {
   let t48 = @term_syntax.parse_term("pow((x : Real), 2)")
-  let t49 = @simp.rewrite_conv(@list.List([@equal.sym(@more_float.num2_eq())]))
+  let t49 = @simp.rewrite_conv(@list.List([@equal.sym(@more_float.thm("num2_eq"))]))
   let pow2_th = @equal.sym(t49(t48))
   let t50 = @simp.rewrite_rule(@list.List([pow2_th]))
-  gen_log_thm_c.set((x51 : Int64) => gen_taylor_arith_thm(@m_taylor_arith.mk_m_taylor_log_p(), t50, x51))
+  gen_log_thm_c.set((x51 : Int64) => gen_taylor_arith_thm(@m_taylor_arith.thm("MK_M_TAYLOR_LOG'"), t50, x51))
 }
 
 ///|
@@ -212,10 +212,10 @@ pub fn gen_log_thm(x : Int64) -> @kernel.Thm raise {
 /// gen_atn_thm
 fn step_9() -> Unit raise {
   let t52 = @term_syntax.parse_term("pow((x : Real), 2)")
-  let t53 = @simp.rewrite_conv(@list.List([@equal.sym(@more_float.num2_eq())]))
+  let t53 = @simp.rewrite_conv(@list.List([@equal.sym(@more_float.thm("num2_eq"))]))
   let pow2_th = @equal.sym(t53(t52))
-  let t54 = @simp.rewrite_rule(@list.List([@more_float.float2_eq(), @more_float.float1_eq(), pow2_th]))
-  gen_atn_thm_c.set((x55 : Int64) => gen_taylor_arith_thm(@m_taylor_arith.mk_m_taylor_atn_p(), t54, x55))
+  let t54 = @simp.rewrite_rule(@list.List([@more_float.thm("float2_eq"), @more_float.thm("float1_eq"), pow2_th]))
+  gen_atn_thm_c.set((x55 : Int64) => gen_taylor_arith_thm(@m_taylor_arith.thm("MK_M_TAYLOR_ATN'"), t54, x55))
 }
 
 ///|
@@ -230,7 +230,7 @@ pub fn gen_atn_thm(x : Int64) -> @kernel.Thm raise {
 ///|
 /// gen_cos_thm
 fn step_10() -> Unit {
-  gen_cos_thm_c.set((x57 : Int64) => gen_taylor_arith_thm(@m_taylor_arith.mk_m_taylor_cos_p(), (x56 : @kernel.Thm) => @equal.conv_rule(@equal.all_conv, x56), x57))
+  gen_cos_thm_c.set((x57 : Int64) => gen_taylor_arith_thm(@m_taylor_arith.thm("MK_M_TAYLOR_COS'"), (x56 : @kernel.Thm) => @equal.conv_rule(@equal.all_conv, x56), x57))
 }
 
 ///|
@@ -245,7 +245,7 @@ pub fn gen_cos_thm(x : Int64) -> @kernel.Thm raise {
 ///|
 /// gen_sin_thm
 fn step_11() -> Unit {
-  gen_sin_thm_c.set((x59 : Int64) => gen_taylor_arith_thm(@m_taylor_arith.mk_m_taylor_sin_p(), (x58 : @kernel.Thm) => @equal.conv_rule(@equal.all_conv, x58), x59))
+  gen_sin_thm_c.set((x59 : Int64) => gen_taylor_arith_thm(@m_taylor_arith.thm("MK_M_TAYLOR_SIN'"), (x58 : @kernel.Thm) => @equal.conv_rule(@equal.all_conv, x58), x59))
 }
 
 ///|
@@ -261,13 +261,13 @@ pub fn gen_sin_thm(x : Int64) -> @kernel.Thm raise {
 /// gen_acs_thm
 fn step_12() -> Unit raise {
   let t60 = @term_syntax.parse_term("iabs((f_bounds : (Real, Real))) < real_of_num(1)")
-  let iabs_lemma = @simp.rewrite_conv(@list.List([@equal.sym(@more_float.float1_eq())]))(t60)
+  let iabs_lemma = @simp.rewrite_conv(@list.List([@equal.sym(@more_float.thm("float1_eq"))]))(t60)
   let t61 = @term_syntax.parse_term("pow((x : Real), 3)")
-  let t62 = @simp.rewrite_conv(@list.List([@equal.sym(@more_float.num3_eq())]))
+  let t62 = @simp.rewrite_conv(@list.List([@equal.sym(@more_float.thm("num3_eq"))]))
   let pow3_lemma = @equal.sym(t62(t61))
-  let t63 = @simp.rewrite_rule(@list.List([@more_float.float1_eq(), pow3_lemma]))
+  let t63 = @simp.rewrite_rule(@list.List([@more_float.thm("float1_eq"), pow3_lemma]))
   let t64 = @simp.rewrite_rule(@list.List([iabs_lemma]))
-  gen_acs_thm_c.set((x66 : Int64) => gen_taylor_arith_thm(@m_taylor_arith.mk_m_taylor_acs_p(), fn(x65 : @kernel.Thm) -> @kernel.Thm raise {
+  gen_acs_thm_c.set((x66 : Int64) => gen_taylor_arith_thm(@m_taylor_arith.thm("MK_M_TAYLOR_ACS'"), fn(x65 : @kernel.Thm) -> @kernel.Thm raise {
     t64(t63(x65))
   }, x66))
 }
@@ -285,13 +285,13 @@ pub fn gen_acs_thm(x : Int64) -> @kernel.Thm raise {
 /// gen_asn_thm
 fn step_13() -> Unit raise {
   let t67 = @term_syntax.parse_term("iabs((f_bounds : (Real, Real))) < real_of_num(1)")
-  let iabs_lemma = @simp.rewrite_conv(@list.List([@equal.sym(@more_float.float1_eq())]))(t67)
+  let iabs_lemma = @simp.rewrite_conv(@list.List([@equal.sym(@more_float.thm("float1_eq"))]))(t67)
   let t68 = @term_syntax.parse_term("pow((x : Real), 3)")
-  let t69 = @simp.rewrite_conv(@list.List([@equal.sym(@more_float.num3_eq())]))
+  let t69 = @simp.rewrite_conv(@list.List([@equal.sym(@more_float.thm("num3_eq"))]))
   let pow3_lemma = @equal.sym(t69(t68))
-  let t70 = @simp.rewrite_rule(@list.List([@more_float.float1_eq(), pow3_lemma]))
+  let t70 = @simp.rewrite_rule(@list.List([@more_float.thm("float1_eq"), pow3_lemma]))
   let t71 = @simp.rewrite_rule(@list.List([iabs_lemma]))
-  gen_asn_thm_c.set((x73 : Int64) => gen_taylor_arith_thm(@m_taylor_arith.mk_m_taylor_asn_p(), fn(x72 : @kernel.Thm) -> @kernel.Thm raise {
+  gen_asn_thm_c.set((x73 : Int64) => gen_taylor_arith_thm(@m_taylor_arith.thm("MK_M_TAYLOR_ASN'"), fn(x72 : @kernel.Thm) -> @kernel.Thm raise {
     t71(t70(x72))
   }, x73))
 }
@@ -308,7 +308,7 @@ pub fn gen_asn_thm(x : Int64) -> @kernel.Thm raise {
 ///|
 /// gen_matan_thm
 fn step_14() -> Unit {
-  gen_matan_thm_c.set((x75 : Int64) => gen_taylor_arith_thm(@m_taylor_arith.mk_m_taylor_matan_p(), (x74 : @kernel.Thm) => @equal.conv_rule(@equal.all_conv, x74), x75))
+  gen_matan_thm_c.set((x75 : Int64) => gen_taylor_arith_thm(@m_taylor_arith.thm("MK_M_TAYLOR_MATAN'"), (x74 : @kernel.Thm) => @equal.conv_rule(@equal.all_conv, x74), x75))
 }
 
 ///|
@@ -454,7 +454,7 @@ fn step_15() -> Unit raise {
     @lib.array_init((@m_taylor.max_dim() + 1L), fn(x77 : Int64) -> @kernel.Thm raise {
       let i = x77
       if (i == 0L) {
-        @bool.truth()
+        @bool.thm("TRUTH")
       } else {
         f(i)
       }
@@ -946,7 +946,7 @@ pub fn eval_m_taylor_abs2(x308 : Int64, x309 : Int64, x310 : @kernel.Thm) -> @ke
   })(f1_bound0))
   let (cond_th_2, taylor_th, th0, (f1_tm_1, domain_tm_1, y_tm_1, w_tm_1, bounds_tm_1, d_tm_1, dd_tm_1)) = try {
     let cond_th = @more_float.check_interval_pos(f_bounds_tm)
-    (cond_th, taylor1_th, @m_taylor_arith.mk_m_taylor_abs_pos_p(), @m_taylor.dest_m_taylor(@kernel.concl(taylor1_th)))
+    (cond_th, taylor1_th, @m_taylor_arith.thm("MK_M_TAYLOR_ABS_POS'"), @m_taylor.dest_m_taylor(@kernel.concl(taylor1_th)))
   } catch {
     Failure(_) => {
       let cond_th_1 = @more_float.check_interval_neg(f_bounds_tm)
@@ -959,7 +959,7 @@ pub fn eval_m_taylor_abs2(x308 : Int64, x309 : Int64, x310 : @kernel.Thm) -> @ke
           x317.1
         })(x318))
       })(@kernel.dest_abs(neg_f1_tm))
-      (cond_th_1, neg_taylor, @m_taylor_arith.mk_m_taylor_abs_neg_p(), (f1_tm, domain_tm, y_tm, w_tm, bounds_tm, d_tm, dd_tm))
+      (cond_th_1, neg_taylor, @m_taylor_arith.thm("MK_M_TAYLOR_ABS_NEG'"), (f1_tm, domain_tm, y_tm, w_tm, bounds_tm, d_tm, dd_tm))
     }
     e => raise e
   }
@@ -1044,7 +1044,7 @@ pub fn eval_m_taylor_inv2(x329 : Int64, x330 : Int64, x331 : Int64, x332 : @kern
   let (inv_1, op_star_2) = (@more_float.float_interval_inv(p_second), t347)
   let ff = op_star_2(f1_bound)(f1_bound)
   let t348 = inv_1(op_star_2(f1_bound)(ff))
-  let t349 = op_star_2(@more_float.two_interval())(t348)
+  let t349 = op_star_2(@more_float.thm("two_interval"))(t348)
   let (d1_th0, d2_th0) = (inv_1(ff), t349)
   let (op_star_3, op_minus) = (@arith_float.float_interval_mul(p_second), fn(x352 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
     fn(x353 : @kernel.Thm) -> @kernel.Thm raise {
@@ -1143,7 +1143,7 @@ pub fn eval_m_taylor_sqrt2(x388 : Int64, x389 : Int64, x390 : Int64, x391 : @ker
   })(bounds_th))
   let t397 = @arith_float.float_interval_mul(p_lin)
   let (inv, op_star) = (@more_float.float_interval_inv(p_lin), t397)
-  let u_bounds = inv(op_star(@more_float.two_interval())(bounds_th))
+  let u_bounds = inv(op_star(@more_float.thm("two_interval"))(bounds_th))
   let df1_ths_p = all_n_components2(n, df1_th)
   let df1_ths = @lib.map(@misc_functions.my_beta_rule, df1_ths_p)
   let op_star_1 : (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = @arith_float.float_interval_mul(p_lin)
@@ -1169,8 +1169,8 @@ pub fn eval_m_taylor_sqrt2(x388 : Int64, x389 : Int64, x390 : Int64, x391 : @ker
   let t407 = @arith_float.float_interval_mul(p_second)
   let (neg, sqrt, inv_1, op_star_2) = (@arith_float.float_interval_neg_v1, (x406 : @kernel.Thm) => @arith_float.float_interval_sqrt_v1(p_second, x406), @more_float.float_interval_inv(p_second), t407)
   let t408 = sqrt(f1_bound)
-  let two_sqrt_f = op_star_2(@more_float.two_interval())(t408)
-  let t409 = op_star_2(@more_float.two_interval())(f1_bound)
+  let two_sqrt_f = op_star_2(@more_float.thm("two_interval"))(t408)
+  let t409 = op_star_2(@more_float.thm("two_interval"))(f1_bound)
   let t410 = neg(inv_1(op_star_2(two_sqrt_f)(t409)))
   let (d1_th0, d2_th0) = (inv_1(two_sqrt_f), t410)
   let (op_star_3, op_plus) = (@arith_float.float_interval_mul(p_second), fn(x413 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
@@ -1515,7 +1515,7 @@ pub fn eval_m_taylor_atn2(x560 : Int64, x561 : Int64, x562 : Int64, x563 : @kern
     }
   }, t573)
   let t574 = op_star(bounds1_th)(bounds1_th)
-  let u_bounds = inv(op_plus(@more_float.one_interval())(t574))
+  let u_bounds = inv(op_plus(@more_float.thm("one_interval"))(t574))
   let df1_ths_p = all_n_components2(n, df1_th)
   let df1_ths = @lib.map(@misc_functions.my_beta_rule, df1_ths_p)
   let op_star_1 : (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = @arith_float.float_interval_mul(p_lin)
@@ -1545,9 +1545,9 @@ pub fn eval_m_taylor_atn2(x560 : Int64, x561 : Int64, x562 : Int64, x563 : @kern
     }
   }, t588, (x587 : @kernel.Thm) => @float_pow.float_interval_pow(p_second, 2L, x587))
   let t589 = op_star_2(f1_bound)(f1_bound)
-  let inv_one_ff = inv_1(op_plus_1(@more_float.one_interval())(t589))
+  let inv_one_ff = inv_1(op_plus_1(@more_float.thm("one_interval"))(t589))
   let t590 = pow2(inv_one_ff)
-  let (d1_th0, d2_th0) = (inv_one_ff, op_star_2(op_star_2(@more_float.neg_two_interval())(f1_bound))(t590))
+  let (d1_th0, d2_th0) = (inv_one_ff, op_star_2(op_star_2(@more_float.thm("neg_two_interval"))(f1_bound))(t590))
   let (op_star_3, op_plus_2) = (@arith_float.float_interval_mul(p_second), fn(x593 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
     fn(x594 : @kernel.Thm) -> @kernel.Thm raise {
       ((x591 : @kernel.Thm, x592 : @kernel.Thm) => @arith_float.float_interval_add(p_second, x591, x592))(x593, x594)
@@ -1888,7 +1888,7 @@ pub fn eval_m_taylor_asn2(x741 : Int64, x742 : Int64, x743 : Int64, x744 : @kern
     }
   })
   let t755 = op_star(bounds1_th)(bounds1_th)
-  let u_bounds = inv(sqrt(op_minus(@more_float.one_interval())(t755)))
+  let u_bounds = inv(sqrt(op_minus(@more_float.thm("one_interval"))(t755)))
   let df1_ths_p = all_n_components2(n, df1_th)
   let df1_ths = @lib.map(@misc_functions.my_beta_rule, df1_ths_p)
   let op_star_1 : (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = @arith_float.float_interval_mul(p_lin)
@@ -1922,7 +1922,7 @@ pub fn eval_m_taylor_asn2(x741 : Int64, x742 : Int64, x743 : Int64, x744 : @kern
     }
   }, (x773 : @kernel.Thm) => @float_pow.float_interval_pow(p_second, 3L, x773))
   let t774 = op_star_2(f1_bound)(f1_bound)
-  let ff_1 = op_minus_1(@more_float.one_interval())(t774)
+  let ff_1 = op_minus_1(@more_float.thm("one_interval"))(t774)
   let t775 = sqrt_1(pow3(ff_1))
   let t776 = op_slash(f1_bound)(t775)
   let (d1_th0, d2_th0) = (inv_1(sqrt_1(ff_1)), t776)
@@ -2028,7 +2028,7 @@ pub fn eval_m_taylor_acs2(x815 : Int64, x816 : Int64, x817 : Int64, x818 : @kern
     }
   })
   let t829 = op_star(bounds1_th)(bounds1_th)
-  let u_bounds = neg(inv(sqrt(op_minus(@more_float.one_interval())(t829))))
+  let u_bounds = neg(inv(sqrt(op_minus(@more_float.thm("one_interval"))(t829))))
   let df1_ths_p = all_n_components2(n, df1_th)
   let df1_ths = @lib.map(@misc_functions.my_beta_rule, df1_ths_p)
   let op_star_1 : (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = @arith_float.float_interval_mul(p_lin)
@@ -2062,7 +2062,7 @@ pub fn eval_m_taylor_acs2(x815 : Int64, x816 : Int64, x817 : Int64, x818 : @kern
     }
   }, (x847 : @kernel.Thm) => @float_pow.float_interval_pow(p_second, 3L, x847))
   let t848 = op_star_2(f1_bound)(f1_bound)
-  let ff_1 = op_minus_1(@more_float.one_interval())(t848)
+  let ff_1 = op_minus_1(@more_float.thm("one_interval"))(t848)
   let t849 = sqrt_1(pow3(ff_1))
   let t850 = neg_1(op_slash(f1_bound)(t849))
   let (d1_th0, d2_th0) = (inv_1(sqrt_1(ff_1)), t850)

@@ -11,55 +11,15 @@ pub fn add_tm() -> @hol_light_kernel.Term
 
 pub fn apply_fbpow_conv((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn approachable_within_augmented_magical_set() -> @hol_light_kernel.Thm
-
-pub fn countable_ratpoly() -> @hol_light_kernel.Thm
-
-pub fn countable_ratpolyfun() -> @hol_light_kernel.Thm
-
-pub fn dense_magical_set() -> @hol_light_kernel.Thm
-
 pub fn finite_support(@hol_light_kernel.Term) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Term raise) raise
 
-pub fn finite_support_add() -> @hol_light_kernel.Thm
-
-pub fn finite_support_binom() -> @hol_light_kernel.Thm
-
-pub fn finite_support_mul() -> @hol_light_kernel.Thm
-
-pub fn finite_support_real_add() -> @hol_light_kernel.Thm
-
-pub fn finite_support_real_div() -> @hol_light_kernel.Thm
-
-pub fn finite_support_real_inv() -> @hol_light_kernel.Thm
-
-pub fn finite_support_real_mul() -> @hol_light_kernel.Thm
-
-pub fn finite_support_real_of_num() -> @hol_light_kernel.Thm
-
-pub fn finite_support_real_pow() -> @hol_light_kernel.Thm
-
-pub fn finite_support_real_sub() -> @hol_light_kernel.Thm
-
-pub fn finite_support_spow() -> @hol_light_kernel.Thm
-
 pub fn finite_support_tac((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
-
-pub fn in_magical_set_imp_not_ratty() -> @hol_light_kernel.Thm
-
-pub fn lim_inv_rfact() -> @hol_light_kernel.Thm
-
-pub fn lim_rbinom() -> @hol_light_kernel.Thm
-
-pub fn lim_rfact() -> @hol_light_kernel.Thm
 
 pub fn limit_variant(@hol_light_kernel.Term, @hol_light_kernel.Term, @hol_light_kernel.Term) -> @hol_light_kernel.Term raise
 
 pub fn load() -> Unit
 
 pub fn load_alone() -> Unit
-
-pub fn magical_set() -> @hol_light_kernel.Thm
 
 pub fn nonzero_adhoc_tac((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
 
@@ -79,95 +39,13 @@ pub fn pat_spow() -> @hol_light_kernel.Term
 
 pub fn pats() -> @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)]
 
-pub fn poly_eval() -> @hol_light_kernel.Thm
-
-pub fn poly_eval_ratpoly() -> @hol_light_kernel.Thm
-
-pub fn pth() -> @hol_light_kernel.Thm
-
-pub fn pth_add() -> @hol_light_kernel.Thm
-
-pub fn pth_both_down() -> @hol_light_kernel.Thm
-
-pub fn pth_both_up() -> @hol_light_kernel.Thm
-
-pub fn pth_bottom_down() -> @hol_light_kernel.Thm
-
-pub fn pth_bottom_up() -> @hol_light_kernel.Thm
-
-pub fn pth_down() -> @hol_light_kernel.Thm
-
-pub fn pth_main() -> @hol_light_kernel.Thm
-
-pub fn pth_mult() -> @hol_light_kernel.Thm
-
-pub fn pth_rbinom() -> @hol_light_kernel.Thm
-
-pub fn pth_rfact() -> @hol_light_kernel.Thm
-
-pub fn pth_spow() -> @hol_light_kernel.Thm
-
-pub fn pth_top_down() -> @hol_light_kernel.Thm
-
-pub fn pth_top_up() -> @hol_light_kernel.Thm
-
-pub fn pth_up() -> @hol_light_kernel.Thm
-
-pub fn pth_zero() -> @hol_light_kernel.Thm
-
-pub fn ratpoly() -> @hol_light_kernel.Thm
-
-pub fn ratpolyfun() -> @hol_light_kernel.Thm
-
-pub fn ratpolyfun_add() -> @hol_light_kernel.Thm
-
-pub fn ratpolyfun_const() -> @hol_light_kernel.Thm
-
-pub fn ratpolyfun_mul() -> @hol_light_kernel.Thm
-
-pub fn ratpolyfun_neg() -> @hol_light_kernel.Thm
-
-pub fn ratpolyfun_parameter() -> @hol_light_kernel.Thm
-
-pub fn ratpolyfun_pow() -> @hol_light_kernel.Thm
-
-pub fn ratpolyfun_sub() -> @hol_light_kernel.Thm
-
 pub fn ratpolyfun_tac((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
 
-pub fn ratpolyfun_var() -> @hol_light_kernel.Thm
-
-pub fn ratty() -> @hol_light_kernel.Thm
-
-pub fn rbinom() -> @hol_light_kernel.Thm
-
-pub fn rbinom_bottom_step() -> @hol_light_kernel.Thm
-
-pub fn rbinom_bottom_step_down() -> @hol_light_kernel.Thm
-
-pub fn rbinom_step_both_down() -> @hol_light_kernel.Thm
-
-pub fn rbinom_step_both_up() -> @hol_light_kernel.Thm
-
 pub fn rbinom_step_conv(@hol_light_kernel.Thm) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
-
-pub fn rbinom_top_step() -> @hol_light_kernel.Thm
-
-pub fn rbinom_top_step_down() -> @hol_light_kernel.Thm
 
 pub fn real_add_tm() -> @hol_light_kernel.Term
 
 pub fn real_continuous_adhoc_tac((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
-
-pub fn real_continuous_at_inv_rfact() -> @hol_light_kernel.Thm
-
-pub fn real_continuous_at_rfact() -> @hol_light_kernel.Thm
-
-pub fn real_continuous_inv_rfact_compose_within() -> @hol_light_kernel.Thm
-
-pub fn real_continuous_rbinom_compose_within() -> @hol_light_kernel.Thm
-
-pub fn real_continuous_rfact_compose_within() -> @hol_light_kernel.Thm
 
 pub fn real_finite_support_tac((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
 
@@ -181,21 +59,9 @@ pub fn reallim_ineq_tac((@list.List[(String, @hol_light_kernel.Thm)], @hol_light
 
 pub fn reallim_nonzero_tac((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
 
-pub fn reallim_spow() -> @hol_light_kernel.Thm
-
-pub fn reallim_spow_compose() -> @hol_light_kernel.Thm
-
 pub fn repper(@hol_light_kernel.Term) -> @hol_light_kernel.Term raise
 
-pub fn rfact() -> @hol_light_kernel.Thm
-
-pub fn rfact_eq_0() -> @hol_light_kernel.Thm
-
 pub fn rfact_step_conv(@hol_light_kernel.Thm) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
-
-pub fn rfact_step_down() -> @hol_light_kernel.Thm
-
-pub fn rfact_step_up() -> @hol_light_kernel.Thm
 
 pub fn ron_tm() -> @hol_light_kernel.Term
 
@@ -205,21 +71,9 @@ pub fn sidecond_tac((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_ker
 
 pub fn special_real_field_tac((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
 
-pub fn spow() -> @hol_light_kernel.Thm
-
-pub fn spow_eq_0() -> @hol_light_kernel.Thm
-
 pub fn spow_step_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn spow_step_down() -> @hol_light_kernel.Thm
-
-pub fn spow_step_up() -> @hol_light_kernel.Thm
-
 pub fn support_containment(@hol_light_kernel.Term) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Term raise) raise
-
-pub fn support_containment_imp_finite() -> @hol_light_kernel.Thm
-
-pub fn support_containment_imp_universalize() -> @hol_light_kernel.Thm
 
 pub fn support_containment_tac((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
 
@@ -229,13 +83,11 @@ pub fn tactic_1((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.
 
 pub fn tactic_4(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
 
+pub fn thm(String) -> @hol_light_kernel.Thm
+
 pub fn wz_initial_reductions(@hol_light_kernel.Term, @hol_light_kernel.Term, @hol_light_kernel.Term, @list.List[@hol_light_kernel.Term], @list.List[@hol_light_kernel.Term]) -> (@list.List[@hol_light_kernel.Term], @hol_light_kernel.Thm) raise
 
 pub fn wz_prove(@hol_light_kernel.Term, @hol_light_kernel.Term, @hol_light_kernel.Term, @list.List[@hol_light_kernel.Term], @list.List[@hol_light_kernel.Term]) -> @hol_light_kernel.Thm raise
-
-pub fn zeilberger() -> @hol_light_kernel.Thm
-
-pub fn zeilberger_gen() -> @hol_light_kernel.Thm
 
 // Errors
 

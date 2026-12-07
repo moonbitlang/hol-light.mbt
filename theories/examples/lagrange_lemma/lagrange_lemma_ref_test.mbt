@@ -22,8 +22,8 @@ test "Examples/lagrange_lemma matches Examples/lagrange_lemma.ml" {
   log.show_theory_trace("Examples/lagrange_lemma")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("LAGRANGE_4", () => sthm(@lagrange_lemma.lagrange_4()))
-  log.attempt("LAGRANGE_8", () => sthm(@lagrange_lemma.lagrange_8()))
+  log.attempt("LAGRANGE_4", () => sthm(@lagrange_lemma.thm("LAGRANGE_4")))
+  log.attempt("LAGRANGE_8", () => sthm(@lagrange_lemma.thm("LAGRANGE_8")))
   // END generated theorem list
   let tm = @term_syntax.parse_term
   log.attempt("types", () => {

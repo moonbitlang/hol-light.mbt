@@ -22,415 +22,415 @@ test "Library/matroids matches Library/matroids.ml" {
   log.show_theory_trace("Library/matroids")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("matroid_tybij", () => sthm(@matroids.matroid_tybij()))
-  log.attempt("matroid_set", () => sthm(@matroids.matroid_set()))
-  log.attempt("matroid_span", () => sthm(@matroids.matroid_span()))
-  log.attempt("MATROID_SPAN_SUBSET", () => sthm(@matroids.matroid_span_subset()))
+  log.attempt("matroid_tybij", () => sthm(@matroids.thm("matroid_tybij")))
+  log.attempt("matroid_set", () => sthm(@matroids.thm("matroid_set")))
+  log.attempt("matroid_span", () => sthm(@matroids.thm("matroid_span")))
+  log.attempt("MATROID_SPAN_SUBSET", () => sthm(@matroids.thm("MATROID_SPAN_SUBSET")))
   log.attempt("MATROID_SPAN_SUPERSET", () => {
-    sthm(@matroids.matroid_span_superset())
+    sthm(@matroids.thm("MATROID_SPAN_SUPERSET"))
   })
-  log.attempt("MATROID_SPAN_MONO", () => sthm(@matroids.matroid_span_mono()))
-  log.attempt("MATROID_SPAN_SPAN", () => sthm(@matroids.matroid_span_span()))
+  log.attempt("MATROID_SPAN_MONO", () => sthm(@matroids.thm("MATROID_SPAN_MONO")))
+  log.attempt("MATROID_SPAN_SPAN", () => sthm(@matroids.thm("MATROID_SPAN_SPAN")))
   log.attempt("MATROID_SPAN_FINITARY", () => {
-    sthm(@matroids.matroid_span_finitary())
+    sthm(@matroids.thm("MATROID_SPAN_FINITARY"))
   })
   log.attempt("MATROID_SPAN_EXCHANGE", () => {
-    sthm(@matroids.matroid_span_exchange())
+    sthm(@matroids.thm("MATROID_SPAN_EXCHANGE"))
   })
-  log.attempt("MATROID_SPAN_INC", () => sthm(@matroids.matroid_span_inc()))
-  log.attempt("SUBSET_MATROID_SPAN", () => sthm(@matroids.subset_matroid_span()))
+  log.attempt("MATROID_SPAN_INC", () => sthm(@matroids.thm("MATROID_SPAN_INC")))
+  log.attempt("SUBSET_MATROID_SPAN", () => sthm(@matroids.thm("SUBSET_MATROID_SPAN")))
   log.attempt("MATROID_SPAN_MINIMAL", () => {
-    sthm(@matroids.matroid_span_minimal())
+    sthm(@matroids.thm("MATROID_SPAN_MINIMAL"))
   })
-  log.attempt("MATROID_SPAN_SET", () => sthm(@matroids.matroid_span_set()))
-  log.attempt("MATROID_SPAN_EQ", () => sthm(@matroids.matroid_span_eq()))
-  log.attempt("MATROID_SPAN_EQ_SET", () => sthm(@matroids.matroid_span_eq_set()))
+  log.attempt("MATROID_SPAN_SET", () => sthm(@matroids.thm("MATROID_SPAN_SET")))
+  log.attempt("MATROID_SPAN_EQ", () => sthm(@matroids.thm("MATROID_SPAN_EQ")))
+  log.attempt("MATROID_SPAN_EQ_SET", () => sthm(@matroids.thm("MATROID_SPAN_EQ_SET")))
   log.attempt("MATROID_SPAN_SUBSET_EQ", () => {
-    sthm(@matroids.matroid_span_subset_eq())
+    sthm(@matroids.thm("MATROID_SPAN_SUBSET_EQ"))
   })
   log.attempt("MATROID_SPAN_INTER_SUBSET", () => {
-    sthm(@matroids.matroid_span_inter_subset())
+    sthm(@matroids.thm("MATROID_SPAN_INTER_SUBSET"))
   })
-  log.attempt("MATROID_SPAN_UNION", () => sthm(@matroids.matroid_span_union()))
+  log.attempt("MATROID_SPAN_UNION", () => sthm(@matroids.thm("MATROID_SPAN_UNION")))
   log.attempt("MATROID_SPAN_UNION_LEFT", () => {
-    sthm(@matroids.matroid_span_union_left())
+    sthm(@matroids.thm("MATROID_SPAN_UNION_LEFT"))
   })
   log.attempt("MATROID_SPAN_UNION_RIGHT", () => {
-    sthm(@matroids.matroid_span_union_right())
+    sthm(@matroids.thm("MATROID_SPAN_UNION_RIGHT"))
   })
   log.attempt("MATROID_SPAN_UNION_SUBSET", () => {
-    sthm(@matroids.matroid_span_union_subset())
+    sthm(@matroids.thm("MATROID_SPAN_UNION_SUBSET"))
   })
   log.attempt("MATROID_SPAN_EXCHANGE_DELETE", () => {
-    sthm(@matroids.matroid_span_exchange_delete())
+    sthm(@matroids.thm("MATROID_SPAN_EXCHANGE_DELETE"))
   })
   log.attempt("MATROID_SPAN_UNION_EQ", () => {
-    sthm(@matroids.matroid_span_union_eq())
+    sthm(@matroids.thm("MATROID_SPAN_UNION_EQ"))
   })
   log.attempt("MATROID_SPAN_INSERT_EQ", () => {
-    sthm(@matroids.matroid_span_insert_eq())
+    sthm(@matroids.thm("MATROID_SPAN_INSERT_EQ"))
   })
   log.attempt("MATROID_SPAN_DELETE_EQ", () => {
-    sthm(@matroids.matroid_span_delete_eq())
+    sthm(@matroids.thm("MATROID_SPAN_DELETE_EQ"))
   })
-  log.attempt("MATROID_SPAN_TRANS", () => sthm(@matroids.matroid_span_trans()))
+  log.attempt("MATROID_SPAN_TRANS", () => sthm(@matroids.thm("MATROID_SPAN_TRANS")))
   log.attempt("MATROID_SPAN_FINITARY_GEN", () => {
-    sthm(@matroids.matroid_span_finitary_gen())
+    sthm(@matroids.thm("MATROID_SPAN_FINITARY_GEN"))
   })
   log.attempt("MATROID_SPAN_FINITARY_MINIMAL", () => {
-    sthm(@matroids.matroid_span_finitary_minimal())
+    sthm(@matroids.thm("MATROID_SPAN_FINITARY_MINIMAL"))
   })
-  log.attempt("matroid_spanning", () => sthm(@matroids.matroid_spanning()))
-  log.attempt("matroid_independent", () => sthm(@matroids.matroid_independent()))
-  log.attempt("matroid_basis", () => sthm(@matroids.matroid_basis()))
-  log.attempt("matroid_dependent", () => sthm(@matroids.matroid_dependent()))
+  log.attempt("matroid_spanning", () => sthm(@matroids.thm("matroid_spanning")))
+  log.attempt("matroid_independent", () => sthm(@matroids.thm("matroid_independent")))
+  log.attempt("matroid_basis", () => sthm(@matroids.thm("matroid_basis")))
+  log.attempt("matroid_dependent", () => sthm(@matroids.thm("matroid_dependent")))
   log.attempt("MATROID_SPANNING_IMP_SUBSET", () => {
-    sthm(@matroids.matroid_spanning_imp_subset())
+    sthm(@matroids.thm("MATROID_SPANNING_IMP_SUBSET"))
   })
   log.attempt("MATROID_INDEPENDENT_IMP_SUBSET", () => {
-    sthm(@matroids.matroid_independent_imp_subset())
+    sthm(@matroids.thm("MATROID_INDEPENDENT_IMP_SUBSET"))
   })
   log.attempt("MATROID_DEPENDENT_IMP_SUBSET", () => {
-    sthm(@matroids.matroid_dependent_imp_subset())
+    sthm(@matroids.thm("MATROID_DEPENDENT_IMP_SUBSET"))
   })
   log.attempt("MATROID_BASIS_IMP_SUBSET", () => {
-    sthm(@matroids.matroid_basis_imp_subset())
+    sthm(@matroids.thm("MATROID_BASIS_IMP_SUBSET"))
   })
   log.attempt("MATROID_SPANNING_ALT", () => {
-    sthm(@matroids.matroid_spanning_alt())
+    sthm(@matroids.thm("MATROID_SPANNING_ALT"))
   })
   log.attempt("MATROID_SPANNING_SET", () => {
-    sthm(@matroids.matroid_spanning_set())
+    sthm(@matroids.thm("MATROID_SPANNING_SET"))
   })
   log.attempt("MATROID_INDEPENDENT", () => {
-    sthm(@matroids.matroid_independent_v1())
+    sthm(@matroids.thm("MATROID_INDEPENDENT"))
   })
-  log.attempt("MATROID_DEPENDENT", () => sthm(@matroids.matroid_dependent_v1()))
+  log.attempt("MATROID_DEPENDENT", () => sthm(@matroids.thm("MATROID_DEPENDENT")))
   log.attempt("MATROID_INDEPENDENT_EMPTY", () => {
-    sthm(@matroids.matroid_independent_empty())
+    sthm(@matroids.thm("MATROID_INDEPENDENT_EMPTY"))
   })
   log.attempt("MATROID_INDEPENDENT_MONO", () => {
-    sthm(@matroids.matroid_independent_mono())
+    sthm(@matroids.thm("MATROID_INDEPENDENT_MONO"))
   })
   log.attempt("MATROID_INDEPENDENT_FINITARY", () => {
-    sthm(@matroids.matroid_independent_finitary())
+    sthm(@matroids.thm("MATROID_INDEPENDENT_FINITARY"))
   })
   log.attempt("MATROID_DEPENDENT_FINITARY", () => {
-    sthm(@matroids.matroid_dependent_finitary())
+    sthm(@matroids.thm("MATROID_DEPENDENT_FINITARY"))
   })
   log.attempt("MATROID_INDEPENDENT_INSERT", () => {
-    sthm(@matroids.matroid_independent_insert())
+    sthm(@matroids.thm("MATROID_INDEPENDENT_INSERT"))
   })
   log.attempt("MATROID_SPAN_PSUBSET_INDEPENDENT", () => {
-    sthm(@matroids.matroid_span_psubset_independent())
+    sthm(@matroids.thm("MATROID_SPAN_PSUBSET_INDEPENDENT"))
   })
   log.attempt("MATROID_SPAN_PSUBSET_EXPLICIT", () => {
-    sthm(@matroids.matroid_span_psubset_explicit())
+    sthm(@matroids.thm("MATROID_SPAN_PSUBSET_EXPLICIT"))
   })
   log.attempt("MATROID_SPANNING_SUBSET_INDEPENDENT", () => {
-    sthm(@matroids.matroid_spanning_subset_independent())
+    sthm(@matroids.thm("MATROID_SPANNING_SUBSET_INDEPENDENT"))
   })
   log.attempt("MATROID_SPANNING_PSUBSET_INDEPENDENT", () => {
-    sthm(@matroids.matroid_spanning_psubset_independent())
+    sthm(@matroids.thm("MATROID_SPANNING_PSUBSET_INDEPENDENT"))
   })
   log.attempt("MATROID_MAXIMAL_INDEPENDENT_SUBSET_SPAN", () => {
-    sthm(@matroids.matroid_maximal_independent_subset_span())
+    sthm(@matroids.thm("MATROID_MAXIMAL_INDEPENDENT_SUBSET_SPAN"))
   })
   log.attempt("MATROID_BASIS_EQ_MAXIMAL_INDEPENDENT", () => {
-    sthm(@matroids.matroid_basis_eq_maximal_independent())
+    sthm(@matroids.thm("MATROID_BASIS_EQ_MAXIMAL_INDEPENDENT"))
   })
   log.attempt("MATROID_BASIS_EQ_MINIMAL_SPANNING", () => {
-    sthm(@matroids.matroid_basis_eq_minimal_spanning())
+    sthm(@matroids.thm("MATROID_BASIS_EQ_MINIMAL_SPANNING"))
   })
   log.attempt("MATROID_INDEPENDENT_CHAIN", () => {
-    sthm(@matroids.matroid_independent_chain())
+    sthm(@matroids.thm("MATROID_INDEPENDENT_CHAIN"))
   })
-  log.attempt("MATROID_SPAN_CHAIN", () => sthm(@matroids.matroid_span_chain()))
+  log.attempt("MATROID_SPAN_CHAIN", () => sthm(@matroids.thm("MATROID_SPAN_CHAIN")))
   log.attempt("MATROID_INTERMEDIATE_SPAN", () => {
-    sthm(@matroids.matroid_intermediate_span())
+    sthm(@matroids.thm("MATROID_INTERMEDIATE_SPAN"))
   })
   log.attempt("MATROID_INTERMEDIATE_BASIS", () => {
-    sthm(@matroids.matroid_intermediate_basis())
+    sthm(@matroids.thm("MATROID_INTERMEDIATE_BASIS"))
   })
   log.attempt("MATROID_INDEPENDENT_EXTENDS_TO_BASIS", () => {
-    sthm(@matroids.matroid_independent_extends_to_basis())
+    sthm(@matroids.thm("MATROID_INDEPENDENT_EXTENDS_TO_BASIS"))
   })
   log.attempt("MATROID_BASIS_EXISTS", () => {
-    sthm(@matroids.matroid_basis_exists())
+    sthm(@matroids.thm("MATROID_BASIS_EXISTS"))
   })
   log.attempt("MATROID_SPANNING_CONTAINS_BASIS", () => {
-    sthm(@matroids.matroid_spanning_contains_basis())
+    sthm(@matroids.thm("MATROID_SPANNING_CONTAINS_BASIS"))
   })
   log.attempt("MATROID_SPAN_DEPENDENCE", () => {
-    sthm(@matroids.matroid_span_dependence())
+    sthm(@matroids.thm("MATROID_SPAN_DEPENDENCE"))
   })
   log.attempt("MATROID_STEINITZ_EXCHANGE", () => {
-    sthm(@matroids.matroid_steinitz_exchange())
+    sthm(@matroids.thm("MATROID_STEINITZ_EXCHANGE"))
   })
   log.attempt("MATROID_INDEPENDENT_CARD_LE_SPAN_FINITE", () => {
-    sthm(@matroids.matroid_independent_card_le_span_finite())
+    sthm(@matroids.thm("MATROID_INDEPENDENT_CARD_LE_SPAN_FINITE"))
   })
   log.attempt("MATROID_EQ_SPANS_FINITE", () => {
-    sthm(@matroids.matroid_eq_spans_finite())
+    sthm(@matroids.thm("MATROID_EQ_SPANS_FINITE"))
   })
   log.attempt("MATROID_EQ_SPANS_SIZE", () => {
-    sthm(@matroids.matroid_eq_spans_size())
+    sthm(@matroids.thm("MATROID_EQ_SPANS_SIZE"))
   })
   log.attempt("MATROID_BASES_FINITE", () => {
-    sthm(@matroids.matroid_bases_finite())
+    sthm(@matroids.thm("MATROID_BASES_FINITE"))
   })
-  log.attempt("MATROID_BASES_SIZE", () => sthm(@matroids.matroid_bases_size()))
+  log.attempt("MATROID_BASES_SIZE", () => sthm(@matroids.thm("MATROID_BASES_SIZE")))
   log.attempt("MATROID_INDEPENDENT_CARD_LE_SPAN", () => {
-    sthm(@matroids.matroid_independent_card_le_span())
+    sthm(@matroids.thm("MATROID_INDEPENDENT_CARD_LE_SPAN"))
   })
   log.attempt("MATROID_INDEPENDENT_CARD_LE_SPANNING", () => {
-    sthm(@matroids.matroid_independent_card_le_spanning())
+    sthm(@matroids.thm("MATROID_INDEPENDENT_CARD_LE_SPANNING"))
   })
   log.attempt("MATROID_EQ_SPANS_CARD_EQ", () => {
-    sthm(@matroids.matroid_eq_spans_card_eq())
+    sthm(@matroids.thm("MATROID_EQ_SPANS_CARD_EQ"))
   })
   log.attempt("MATROID_BASES_CARD_EQ", () => {
-    sthm(@matroids.matroid_bases_card_eq())
+    sthm(@matroids.thm("MATROID_BASES_CARD_EQ"))
   })
   log.attempt("MATROID_INDEPENDENT_SPANNING_FINITE", () => {
-    sthm(@matroids.matroid_independent_spanning_finite())
+    sthm(@matroids.thm("MATROID_INDEPENDENT_SPANNING_FINITE"))
   })
   log.attempt("MATROID_DEPENDENT_FINITARY_MINIMAL", () => {
-    sthm(@matroids.matroid_dependent_finitary_minimal())
+    sthm(@matroids.thm("MATROID_DEPENDENT_FINITARY_MINIMAL"))
   })
   log.attempt("MATROID_MINIMALLY_DEPENDENT", () => {
-    sthm(@matroids.matroid_minimally_dependent())
+    sthm(@matroids.thm("MATROID_MINIMALLY_DEPENDENT"))
   })
   log.attempt("MATROID_MINIMALLY_DEPENDENT_SUBSET", () => {
-    sthm(@matroids.matroid_minimally_dependent_subset())
+    sthm(@matroids.thm("MATROID_MINIMALLY_DEPENDENT_SUBSET"))
   })
-  log.attempt("matroid_subspace", () => sthm(@matroids.matroid_subspace()))
+  log.attempt("matroid_subspace", () => sthm(@matroids.thm("matroid_subspace")))
   log.attempt("MATROID_SUBSPACE_IMP_SUBSET", () => {
-    sthm(@matroids.matroid_subspace_imp_subset())
+    sthm(@matroids.thm("MATROID_SUBSPACE_IMP_SUBSET"))
   })
   log.attempt("MATROID_SUBSPACE_SET", () => {
-    sthm(@matroids.matroid_subspace_set())
+    sthm(@matroids.thm("MATROID_SUBSPACE_SET"))
   })
   log.attempt("MATROID_SUBSPACE_SPAN", () => {
-    sthm(@matroids.matroid_subspace_span())
+    sthm(@matroids.thm("MATROID_SUBSPACE_SPAN"))
   })
-  log.attempt("MATROID_SUBSPACE", () => sthm(@matroids.matroid_subspace_v1()))
+  log.attempt("MATROID_SUBSPACE", () => sthm(@matroids.thm("MATROID_SUBSPACE")))
   log.attempt("MATROID_SUBSPACE_INTERS", () => {
-    sthm(@matroids.matroid_subspace_inters())
+    sthm(@matroids.thm("MATROID_SUBSPACE_INTERS"))
   })
   log.attempt("MATROID_SUBSPACE_INTER", () => {
-    sthm(@matroids.matroid_subspace_inter())
+    sthm(@matroids.thm("MATROID_SUBSPACE_INTER"))
   })
   log.attempt("MATROID_SPAN_INTER_SPANS", () => {
-    sthm(@matroids.matroid_span_inter_spans())
+    sthm(@matroids.thm("MATROID_SPAN_INTER_SPANS"))
   })
   log.attempt("MATROID_SUBSPACE_CHAIN", () => {
-    sthm(@matroids.matroid_subspace_chain())
+    sthm(@matroids.thm("MATROID_SUBSPACE_CHAIN"))
   })
   log.attempt("MATROID_SPAN_SUBSPACE", () => {
-    sthm(@matroids.matroid_span_subspace())
+    sthm(@matroids.thm("MATROID_SPAN_SUBSPACE"))
   })
   log.attempt("MATROID_SPAN_EQ_SELF", () => {
-    sthm(@matroids.matroid_span_eq_self())
+    sthm(@matroids.thm("MATROID_SPAN_EQ_SELF"))
   })
   log.attempt("MATROID_SPAN_OF_SUBSPACE", () => {
-    sthm(@matroids.matroid_span_of_subspace())
+    sthm(@matroids.thm("MATROID_SPAN_OF_SUBSPACE"))
   })
   log.attempt("MATROID_SPAN_SUBSET_SUBSPACE", () => {
-    sthm(@matroids.matroid_span_subset_subspace())
+    sthm(@matroids.thm("MATROID_SPAN_SUBSET_SUBSPACE"))
   })
-  log.attempt("submatroid", () => sthm(@matroids.submatroid()))
-  log.attempt("SUBMATROID_GEN", () => sthm(@matroids.submatroid_gen()))
-  log.attempt("SUBMATROID", () => sthm(@matroids.submatroid_v1()))
-  log.attempt("SUBMATROID_SPAN", () => sthm(@matroids.submatroid_span()))
-  log.attempt("SUBMATROID_SUBSET", () => sthm(@matroids.submatroid_subset()))
-  log.attempt("SUBMATROID_SET", () => sthm(@matroids.submatroid_set()))
+  log.attempt("submatroid", () => sthm(@matroids.thm("submatroid")))
+  log.attempt("SUBMATROID_GEN", () => sthm(@matroids.thm("SUBMATROID_GEN")))
+  log.attempt("SUBMATROID", () => sthm(@matroids.thm("SUBMATROID")))
+  log.attempt("SUBMATROID_SPAN", () => sthm(@matroids.thm("SUBMATROID_SPAN")))
+  log.attempt("SUBMATROID_SUBSET", () => sthm(@matroids.thm("SUBMATROID_SUBSET")))
+  log.attempt("SUBMATROID_SET", () => sthm(@matroids.thm("SUBMATROID_SET")))
   log.attempt("MATROID_INDEPENDENT_SUBMATROID", () => {
-    sthm(@matroids.matroid_independent_submatroid())
+    sthm(@matroids.thm("MATROID_INDEPENDENT_SUBMATROID"))
   })
   log.attempt("MATROID_SPANNING_SUBMATROID", () => {
-    sthm(@matroids.matroid_spanning_submatroid())
+    sthm(@matroids.thm("MATROID_SPANNING_SUBMATROID"))
   })
   log.attempt("MATROID_SPANNING_SUBMATROID_SELF", () => {
-    sthm(@matroids.matroid_spanning_submatroid_self())
+    sthm(@matroids.thm("MATROID_SPANNING_SUBMATROID_SELF"))
   })
   log.attempt("MATROID_BASIS_SUBMATROID", () => {
-    sthm(@matroids.matroid_basis_submatroid())
+    sthm(@matroids.thm("MATROID_BASIS_SUBMATROID"))
   })
   log.attempt("MATROID_SUBSET_CONTAINS_BASIS", () => {
-    sthm(@matroids.matroid_subset_contains_basis())
+    sthm(@matroids.thm("MATROID_SUBSET_CONTAINS_BASIS"))
   })
   log.attempt("MATROID_STEINITZ_EXCHANGE_FINITE", () => {
-    sthm(@matroids.matroid_steinitz_exchange_finite())
+    sthm(@matroids.thm("MATROID_STEINITZ_EXCHANGE_FINITE"))
   })
   log.attempt("MATROID_STEINITZ_EXCHANGE_ALT", () => {
-    sthm(@matroids.matroid_steinitz_exchange_alt())
+    sthm(@matroids.thm("MATROID_STEINITZ_EXCHANGE_ALT"))
   })
   log.attempt("matroid_finite_dimensional", () => {
-    sthm(@matroids.matroid_finite_dimensional())
+    sthm(@matroids.thm("matroid_finite_dimensional"))
   })
-  log.attempt("matroid_dimension", () => sthm(@matroids.matroid_dimension()))
-  log.attempt("matroid_finite_dim", () => sthm(@matroids.matroid_finite_dim()))
-  log.attempt("matroid_dim", () => sthm(@matroids.matroid_dim()))
+  log.attempt("matroid_dimension", () => sthm(@matroids.thm("matroid_dimension")))
+  log.attempt("matroid_finite_dim", () => sthm(@matroids.thm("matroid_finite_dim")))
+  log.attempt("matroid_dim", () => sthm(@matroids.thm("matroid_dim")))
   log.attempt("MATROID_FINITE_DIM_IMP_SUBSET", () => {
-    sthm(@matroids.matroid_finite_dim_imp_subset())
+    sthm(@matroids.thm("MATROID_FINITE_DIM_IMP_SUBSET"))
   })
   log.attempt("MATROID_FINITE_DIM_SET", () => {
-    sthm(@matroids.matroid_finite_dim_set())
+    sthm(@matroids.thm("MATROID_FINITE_DIM_SET"))
   })
-  log.attempt("MATROID_DIM_SET", () => sthm(@matroids.matroid_dim_set()))
+  log.attempt("MATROID_DIM_SET", () => sthm(@matroids.thm("MATROID_DIM_SET")))
   log.attempt("MATROID_FINITE_DIM_SPAN_EQ", () => {
-    sthm(@matroids.matroid_finite_dim_span_eq())
+    sthm(@matroids.thm("MATROID_FINITE_DIM_SPAN_EQ"))
   })
   log.attempt("MATROID_FINITE_DIM_SPAN", () => {
-    sthm(@matroids.matroid_finite_dim_span())
+    sthm(@matroids.thm("MATROID_FINITE_DIM_SPAN"))
   })
-  log.attempt("MATROID_DIM_SPAN", () => sthm(@matroids.matroid_dim_span()))
+  log.attempt("MATROID_DIM_SPAN", () => sthm(@matroids.thm("MATROID_DIM_SPAN")))
   log.attempt("MATROID_FINITE_DIMENSIONAL", () => {
-    sthm(@matroids.matroid_finite_dimensional_v1())
+    sthm(@matroids.thm("MATROID_FINITE_DIMENSIONAL"))
   })
   log.attempt("MATROID_FINITE_DIMENSIONAL_BASIS", () => {
-    sthm(@matroids.matroid_finite_dimensional_basis())
+    sthm(@matroids.thm("MATROID_FINITE_DIMENSIONAL_BASIS"))
   })
   log.attempt("MATROID_FINITE_DIMENSIONAL_CONTAINS_BASIS", () => {
-    sthm(@matroids.matroid_finite_dimensional_contains_basis())
+    sthm(@matroids.thm("MATROID_FINITE_DIMENSIONAL_CONTAINS_BASIS"))
   })
   log.attempt("MATROID_FINITE_DIMENSIONAL_ANY", () => {
-    sthm(@matroids.matroid_finite_dimensional_any())
+    sthm(@matroids.thm("MATROID_FINITE_DIMENSIONAL_ANY"))
   })
   log.attempt("MATROID_FINITE_DIM", () => {
-    sthm(@matroids.matroid_finite_dim_v1())
+    sthm(@matroids.thm("MATROID_FINITE_DIM"))
   })
   log.attempt("MATROID_FINITE_DIM_SUBSET", () => {
-    sthm(@matroids.matroid_finite_dim_subset())
+    sthm(@matroids.thm("MATROID_FINITE_DIM_SUBSET"))
   })
   log.attempt("MATROID_FINITE_DIM_BASIS", () => {
-    sthm(@matroids.matroid_finite_dim_basis())
+    sthm(@matroids.thm("MATROID_FINITE_DIM_BASIS"))
   })
   log.attempt("MATROID_FINITE_DIMENSIONAL_DIM", () => {
-    sthm(@matroids.matroid_finite_dimensional_dim())
+    sthm(@matroids.thm("MATROID_FINITE_DIMENSIONAL_DIM"))
   })
   log.attempt("FINITE_IMP_MATROID_FINITE_DIM", () => {
-    sthm(@matroids.finite_imp_matroid_finite_dim())
+    sthm(@matroids.thm("FINITE_IMP_MATROID_FINITE_DIM"))
   })
   log.attempt("MATROID_FINITE_DIM_FINITE", () => {
-    sthm(@matroids.matroid_finite_dim_finite())
+    sthm(@matroids.thm("MATROID_FINITE_DIM_FINITE"))
   })
   log.attempt("MATROID_FINITE_DIM_EMPTY", () => {
-    sthm(@matroids.matroid_finite_dim_empty())
+    sthm(@matroids.thm("MATROID_FINITE_DIM_EMPTY"))
   })
   log.attempt("MATROID_FINITE_DIM_MONO", () => {
-    sthm(@matroids.matroid_finite_dim_mono())
+    sthm(@matroids.thm("MATROID_FINITE_DIM_MONO"))
   })
   log.attempt("MATROID_FINITE_DIM_UNION", () => {
-    sthm(@matroids.matroid_finite_dim_union())
+    sthm(@matroids.thm("MATROID_FINITE_DIM_UNION"))
   })
   log.attempt("MATROID_FINITE_DIM_INSERT", () => {
-    sthm(@matroids.matroid_finite_dim_insert())
+    sthm(@matroids.thm("MATROID_FINITE_DIM_INSERT"))
   })
   log.attempt("MATROID_DIMENSION_ALT", () => {
-    sthm(@matroids.matroid_dimension_alt())
+    sthm(@matroids.thm("MATROID_DIMENSION_ALT"))
   })
-  log.attempt("MATROID_DIM_BASIS", () => sthm(@matroids.matroid_dim_basis()))
-  log.attempt("MATROID_DIM_ALT", () => sthm(@matroids.matroid_dim_alt()))
+  log.attempt("MATROID_DIM_BASIS", () => sthm(@matroids.thm("MATROID_DIM_BASIS")))
+  log.attempt("MATROID_DIM_ALT", () => sthm(@matroids.thm("MATROID_DIM_ALT")))
   log.attempt("MATROID_DIMENSION_UNIQUE", () => {
-    sthm(@matroids.matroid_dimension_unique())
+    sthm(@matroids.thm("MATROID_DIMENSION_UNIQUE"))
   })
   log.attempt("MATROID_DIMENSION_EQ_CARD", () => {
-    sthm(@matroids.matroid_dimension_eq_card())
+    sthm(@matroids.thm("MATROID_DIMENSION_EQ_CARD"))
   })
   log.attempt("MATROID_DIM_UNIQUE_ALT", () => {
-    sthm(@matroids.matroid_dim_unique_alt())
+    sthm(@matroids.thm("MATROID_DIM_UNIQUE_ALT"))
   })
-  log.attempt("MATROID_DIM_UNIQUE", () => sthm(@matroids.matroid_dim_unique()))
-  log.attempt("MATROID_SPAN_DIM_EQ", () => sthm(@matroids.matroid_span_dim_eq()))
+  log.attempt("MATROID_DIM_UNIQUE", () => sthm(@matroids.thm("MATROID_DIM_UNIQUE")))
+  log.attempt("MATROID_SPAN_DIM_EQ", () => sthm(@matroids.thm("MATROID_SPAN_DIM_EQ")))
   log.attempt("MATROID_SPAN_INSERT_REFL", () => {
-    sthm(@matroids.matroid_span_insert_refl())
+    sthm(@matroids.thm("MATROID_SPAN_INSERT_REFL"))
   })
   log.attempt("MATROID_BASIS_EXISTS_DIMENSION", () => {
-    sthm(@matroids.matroid_basis_exists_dimension())
+    sthm(@matroids.thm("MATROID_BASIS_EXISTS_DIMENSION"))
   })
   log.attempt("MATROID_BASIS_EXISTS_DIM", () => {
-    sthm(@matroids.matroid_basis_exists_dim())
+    sthm(@matroids.thm("MATROID_BASIS_EXISTS_DIM"))
   })
   log.attempt("MATROID_CONTAINS_BASIS_DIM", () => {
-    sthm(@matroids.matroid_contains_basis_dim())
+    sthm(@matroids.thm("MATROID_CONTAINS_BASIS_DIM"))
   })
   log.attempt("MATROID_DIM_EQ_CARD_GEN", () => {
-    sthm(@matroids.matroid_dim_eq_card_gen())
+    sthm(@matroids.thm("MATROID_DIM_EQ_CARD_GEN"))
   })
-  log.attempt("MATROID_DIM_EQ_CARD", () => sthm(@matroids.matroid_dim_eq_card()))
+  log.attempt("MATROID_DIM_EQ_CARD", () => sthm(@matroids.thm("MATROID_DIM_EQ_CARD")))
   log.attempt("MATROID_DIMENSION_LE", () => {
-    sthm(@matroids.matroid_dimension_le())
+    sthm(@matroids.thm("MATROID_DIMENSION_LE"))
   })
   log.attempt("MATROID_DIMENSION_FINITE_LE", () => {
-    sthm(@matroids.matroid_dimension_finite_le())
+    sthm(@matroids.thm("MATROID_DIMENSION_FINITE_LE"))
   })
-  log.attempt("MATROID_DIM_LE", () => sthm(@matroids.matroid_dim_le()))
+  log.attempt("MATROID_DIM_LE", () => sthm(@matroids.thm("MATROID_DIM_LE")))
   log.attempt("MATROID_DIM_FINITE_LE", () => {
-    sthm(@matroids.matroid_dim_finite_le())
+    sthm(@matroids.thm("MATROID_DIM_FINITE_LE"))
   })
   log.attempt("MATROID_DIM_LE_CARD_GEN", () => {
-    sthm(@matroids.matroid_dim_le_card_gen())
+    sthm(@matroids.thm("MATROID_DIM_LE_CARD_GEN"))
   })
-  log.attempt("MATROID_DIM_LE_CARD", () => sthm(@matroids.matroid_dim_le_card()))
+  log.attempt("MATROID_DIM_LE_CARD", () => sthm(@matroids.thm("MATROID_DIM_LE_CARD")))
   log.attempt("MATROID_DIMENSION_GE_FINITE_CARD", () => {
-    sthm(@matroids.matroid_dimension_ge_finite_card())
+    sthm(@matroids.thm("MATROID_DIMENSION_GE_FINITE_CARD"))
   })
   log.attempt("MATROID_DIMENSION_GE", () => {
-    sthm(@matroids.matroid_dimension_ge())
+    sthm(@matroids.thm("MATROID_DIMENSION_GE"))
   })
   log.attempt("MATROID_DIMENSION_GE_CARD", () => {
-    sthm(@matroids.matroid_dimension_ge_card())
+    sthm(@matroids.thm("MATROID_DIMENSION_GE_CARD"))
   })
   log.attempt("MATROID_DIM_GE_FINITE_CARD", () => {
-    sthm(@matroids.matroid_dim_ge_finite_card())
+    sthm(@matroids.thm("MATROID_DIM_GE_FINITE_CARD"))
   })
-  log.attempt("MATROID_DIM_GE", () => sthm(@matroids.matroid_dim_ge()))
+  log.attempt("MATROID_DIM_GE", () => sthm(@matroids.thm("MATROID_DIM_GE")))
   log.attempt("MATROID_DIM_GE_CARD_GEN", () => {
-    sthm(@matroids.matroid_dim_ge_card_gen())
+    sthm(@matroids.thm("MATROID_DIM_GE_CARD_GEN"))
   })
-  log.attempt("MATROID_DIM_GE_CARD", () => sthm(@matroids.matroid_dim_ge_card()))
+  log.attempt("MATROID_DIM_GE_CARD", () => sthm(@matroids.thm("MATROID_DIM_GE_CARD")))
   log.attempt("FINITE_IMP_MATROID_FINITE_DIM_SPAN", () => {
-    sthm(@matroids.finite_imp_matroid_finite_dim_span())
+    sthm(@matroids.thm("FINITE_IMP_MATROID_FINITE_DIM_SPAN"))
   })
   log.attempt("MATROID_INDEPENDENT_IMP_FINITE", () => {
-    sthm(@matroids.matroid_independent_imp_finite())
+    sthm(@matroids.thm("MATROID_INDEPENDENT_IMP_FINITE"))
   })
   log.attempt("MATROID_DIM_EQ_FINITE_CARD_EQ", () => {
-    sthm(@matroids.matroid_dim_eq_finite_card_eq())
+    sthm(@matroids.thm("MATROID_DIM_EQ_FINITE_CARD_EQ"))
   })
   log.attempt("MATROID_DIM_GE_FINITE_CARD_EQ", () => {
-    sthm(@matroids.matroid_dim_ge_finite_card_eq())
+    sthm(@matroids.thm("MATROID_DIM_GE_FINITE_CARD_EQ"))
   })
-  log.attempt("MATROID_DIM_EMPTY", () => sthm(@matroids.matroid_dim_empty()))
-  log.attempt("MATROID_DIM_INSERT", () => sthm(@matroids.matroid_dim_insert()))
-  log.attempt("MATROID_DIM_SUBSET", () => sthm(@matroids.matroid_dim_subset()))
+  log.attempt("MATROID_DIM_EMPTY", () => sthm(@matroids.thm("MATROID_DIM_EMPTY")))
+  log.attempt("MATROID_DIM_INSERT", () => sthm(@matroids.thm("MATROID_DIM_INSERT")))
+  log.attempt("MATROID_DIM_SUBSET", () => sthm(@matroids.thm("MATROID_DIM_SUBSET")))
   log.attempt("MATROID_DIM_SUBSET_ALT", () => {
-    sthm(@matroids.matroid_dim_subset_alt())
+    sthm(@matroids.thm("MATROID_DIM_SUBSET_ALT"))
   })
   log.attempt("MATROID_DIM_SPAN_SUBSET", () => {
-    sthm(@matroids.matroid_dim_span_subset())
+    sthm(@matroids.thm("MATROID_DIM_SPAN_SUBSET"))
   })
   log.attempt("MATROID_DIM_SPAN_PSUBSET", () => {
-    sthm(@matroids.matroid_dim_span_psubset())
+    sthm(@matroids.thm("MATROID_DIM_SPAN_PSUBSET"))
   })
   log.attempt("MATROID_DIM_SPAN_EQ_GEN", () => {
-    sthm(@matroids.matroid_dim_span_eq_gen())
+    sthm(@matroids.thm("MATROID_DIM_SPAN_EQ_GEN"))
   })
-  log.attempt("MATROID_DIM_SPAN_EQ", () => sthm(@matroids.matroid_dim_span_eq()))
-  log.attempt("MATROID_DIM_EQ_SPAN", () => sthm(@matroids.matroid_dim_eq_span()))
+  log.attempt("MATROID_DIM_SPAN_EQ", () => sthm(@matroids.thm("MATROID_DIM_SPAN_EQ")))
+  log.attempt("MATROID_DIM_EQ_SPAN", () => sthm(@matroids.thm("MATROID_DIM_EQ_SPAN")))
   log.attempt("MATROID_CHOOSE_SUBSET", () => {
-    sthm(@matroids.matroid_choose_subset())
+    sthm(@matroids.thm("MATROID_CHOOSE_SUBSET"))
   })
   log.attempt("MATROID_CHOOSE_SUBSPACE", () => {
-    sthm(@matroids.matroid_choose_subspace())
+    sthm(@matroids.thm("MATROID_CHOOSE_SUBSPACE"))
   })
   log.attempt("MATROID_LOWDIM_EXPAND_BASIS", () => {
-    sthm(@matroids.matroid_lowdim_expand_basis())
+    sthm(@matroids.thm("MATROID_LOWDIM_EXPAND_BASIS"))
   })
   log.attempt("MATROID_LOWDIM_EXPAND_DIMENSION", () => {
-    sthm(@matroids.matroid_lowdim_expand_dimension())
+    sthm(@matroids.thm("MATROID_LOWDIM_EXPAND_DIMENSION"))
   })
   // END generated theorem list
   let tm = @term_syntax.parse_term

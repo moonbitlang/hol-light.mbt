@@ -22,17 +22,17 @@ test "100/ratcountable matches 100/ratcountable.ml" {
   log.show_theory_trace("100/ratcountable")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("rational", () => sthm(@ratcountable.rational()))
-  log.attempt("countable", () => sthm(@ratcountable.countable()))
+  log.attempt("rational", () => sthm(@ratcountable.thm("rational")))
+  log.attempt("countable", () => sthm(@ratcountable.thm("countable")))
   log.attempt("COUNTABLE_RATIONALS", () => {
-    sthm(@ratcountable.countable_rationals())
+    sthm(@ratcountable.thm("COUNTABLE_RATIONALS"))
   })
-  log.attempt("denumerable", () => sthm(@ratcountable.denumerable()))
+  log.attempt("denumerable", () => sthm(@ratcountable.thm("denumerable")))
   log.attempt("DENUMERABLE_RATIONALS", () => {
-    sthm(@ratcountable.denumerable_rationals())
+    sthm(@ratcountable.thm("DENUMERABLE_RATIONALS"))
   })
   log.attempt("DENUMERABLE_RATIONALS_EXPAND", () => {
-    sthm(@ratcountable.denumerable_rationals_expand())
+    sthm(@ratcountable.thm("DENUMERABLE_RATIONALS_EXPAND"))
   })
   // END generated theorem list
   let tm = @term_syntax.parse_term

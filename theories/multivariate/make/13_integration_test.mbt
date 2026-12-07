@@ -28,2459 +28,2459 @@ test "Multivariate/integration matches Multivariate/integration.ml" {
   log.capture_stdout()
   // BEGIN generated theorem list
   log.attempt("INTERIOR_SUBSET_UNION_INTERVALS", () => {
-    sthm(@integration.interior_subset_union_intervals())
+    sthm(@integration.thm("INTERIOR_SUBSET_UNION_INTERVALS"))
   })
   log.attempt("INTER_INTERIOR_UNIONS_INTERVALS", () => {
-    sthm(@integration.inter_interior_unions_intervals())
+    sthm(@integration.thm("INTER_INTERIOR_UNIONS_INTERVALS"))
   })
   log.attempt("ITERATE_NONZERO_IMAGE_LEMMA", () => {
-    sthm(@integration.iterate_nonzero_image_lemma())
+    sthm(@integration.thm("ITERATE_NONZERO_IMAGE_LEMMA"))
   })
   log.attempt("interval_upperbound", () => {
-    sthm(@integration.interval_upperbound())
+    sthm(@integration.thm("interval_upperbound"))
   })
   log.attempt("interval_lowerbound", () => {
-    sthm(@integration.interval_lowerbound())
+    sthm(@integration.thm("interval_lowerbound"))
   })
   log.attempt("INTERVAL_UPPERBOUND", () => {
-    sthm(@integration.interval_upperbound_v1())
+    sthm(@integration.thm("INTERVAL_UPPERBOUND"))
   })
   log.attempt("INTERVAL_LOWERBOUND", () => {
-    sthm(@integration.interval_lowerbound_v1())
+    sthm(@integration.thm("INTERVAL_LOWERBOUND"))
   })
   log.attempt("INTERVAL_UPPERBOUND_1", () => {
-    sthm(@integration.interval_upperbound_1())
+    sthm(@integration.thm("INTERVAL_UPPERBOUND_1"))
   })
   log.attempt("INTERVAL_LOWERBOUND_1", () => {
-    sthm(@integration.interval_lowerbound_1())
+    sthm(@integration.thm("INTERVAL_LOWERBOUND_1"))
   })
   log.attempt("INTERVAL_LOWERBOUND_NONEMPTY", () => {
-    sthm(@integration.interval_lowerbound_nonempty())
+    sthm(@integration.thm("INTERVAL_LOWERBOUND_NONEMPTY"))
   })
   log.attempt("INTERVAL_UPPERBOUND_NONEMPTY", () => {
-    sthm(@integration.interval_upperbound_nonempty())
+    sthm(@integration.thm("INTERVAL_UPPERBOUND_NONEMPTY"))
   })
-  log.attempt("content", () => sthm(@integration.content()))
+  log.attempt("content", () => sthm(@integration.thm("content")))
   log.attempt("CONTENT_CLOSED_INTERVAL", () => {
-    sthm(@integration.content_closed_interval())
+    sthm(@integration.thm("CONTENT_CLOSED_INTERVAL"))
   })
-  log.attempt("CONTENT_1", () => sthm(@integration.content_1()))
-  log.attempt("CONTENT_UNIT", () => sthm(@integration.content_unit()))
-  log.attempt("CONTENT_UNIT_1", () => sthm(@integration.content_unit_1()))
-  log.attempt("CONTENT_POS_LE", () => sthm(@integration.content_pos_le()))
-  log.attempt("CONTENT_POS_LT", () => sthm(@integration.content_pos_lt()))
-  log.attempt("CONTENT_POS_LT_1", () => sthm(@integration.content_pos_lt_1()))
-  log.attempt("CONTENT_EQ_0_GEN", () => sthm(@integration.content_eq_0_gen()))
-  log.attempt("CONTENT_EQ_0", () => sthm(@integration.content_eq_0()))
+  log.attempt("CONTENT_1", () => sthm(@integration.thm("CONTENT_1")))
+  log.attempt("CONTENT_UNIT", () => sthm(@integration.thm("CONTENT_UNIT")))
+  log.attempt("CONTENT_UNIT_1", () => sthm(@integration.thm("CONTENT_UNIT_1")))
+  log.attempt("CONTENT_POS_LE", () => sthm(@integration.thm("CONTENT_POS_LE")))
+  log.attempt("CONTENT_POS_LT", () => sthm(@integration.thm("CONTENT_POS_LT")))
+  log.attempt("CONTENT_POS_LT_1", () => sthm(@integration.thm("CONTENT_POS_LT_1")))
+  log.attempt("CONTENT_EQ_0_GEN", () => sthm(@integration.thm("CONTENT_EQ_0_GEN")))
+  log.attempt("CONTENT_EQ_0", () => sthm(@integration.thm("CONTENT_EQ_0")))
   log.attempt("CONTENT_0_SUBSET_GEN", () => {
-    sthm(@integration.content_0_subset_gen())
+    sthm(@integration.thm("CONTENT_0_SUBSET_GEN"))
   })
-  log.attempt("CONTENT_0_SUBSET", () => sthm(@integration.content_0_subset()))
+  log.attempt("CONTENT_0_SUBSET", () => sthm(@integration.thm("CONTENT_0_SUBSET")))
   log.attempt("CONTENT_CLOSED_INTERVAL_CASES", () => {
-    sthm(@integration.content_closed_interval_cases())
+    sthm(@integration.thm("CONTENT_CLOSED_INTERVAL_CASES"))
   })
   log.attempt("CONTENT_EQ_0_INTERIOR", () => {
-    sthm(@integration.content_eq_0_interior())
+    sthm(@integration.thm("CONTENT_EQ_0_INTERIOR"))
   })
-  log.attempt("CONTENT_EQ_0_1", () => sthm(@integration.content_eq_0_1()))
-  log.attempt("CONTENT_POS_LT_EQ", () => sthm(@integration.content_pos_lt_eq()))
-  log.attempt("CONTENT_EMPTY", () => sthm(@integration.content_empty()))
-  log.attempt("CONTENT_SUBSET", () => sthm(@integration.content_subset()))
-  log.attempt("CONTENT_LT_NZ", () => sthm(@integration.content_lt_nz()))
+  log.attempt("CONTENT_EQ_0_1", () => sthm(@integration.thm("CONTENT_EQ_0_1")))
+  log.attempt("CONTENT_POS_LT_EQ", () => sthm(@integration.thm("CONTENT_POS_LT_EQ")))
+  log.attempt("CONTENT_EMPTY", () => sthm(@integration.thm("CONTENT_EMPTY")))
+  log.attempt("CONTENT_SUBSET", () => sthm(@integration.thm("CONTENT_SUBSET")))
+  log.attempt("CONTENT_LT_NZ", () => sthm(@integration.thm("CONTENT_LT_NZ")))
   log.attempt("INTERVAL_BOUNDS_NULL_1", () => {
-    sthm(@integration.interval_bounds_null_1())
+    sthm(@integration.thm("INTERVAL_BOUNDS_NULL_1"))
   })
   log.attempt("INTERVAL_BOUNDS_EMPTY_1", () => {
-    sthm(@integration.interval_bounds_empty_1())
+    sthm(@integration.thm("INTERVAL_BOUNDS_EMPTY_1"))
   })
-  log.attempt("CONTENT_PASTECART", () => sthm(@integration.content_pastecart()))
-  log.attempt("gauge", () => sthm(@integration.gauge()))
+  log.attempt("CONTENT_PASTECART", () => sthm(@integration.thm("CONTENT_PASTECART")))
+  log.attempt("gauge", () => sthm(@integration.thm("gauge")))
   log.attempt("GAUGE_BALL_DEPENDENT", () => {
-    sthm(@integration.gauge_ball_dependent())
+    sthm(@integration.thm("GAUGE_BALL_DEPENDENT"))
   })
-  log.attempt("GAUGE_BALL", () => sthm(@integration.gauge_ball()))
-  log.attempt("GAUGE_TRIVIAL", () => sthm(@integration.gauge_trivial()))
-  log.attempt("GAUGE_INTER", () => sthm(@integration.gauge_inter()))
-  log.attempt("GAUGE_INTERS", () => sthm(@integration.gauge_inters()))
+  log.attempt("GAUGE_BALL", () => sthm(@integration.thm("GAUGE_BALL")))
+  log.attempt("GAUGE_TRIVIAL", () => sthm(@integration.thm("GAUGE_TRIVIAL")))
+  log.attempt("GAUGE_INTER", () => sthm(@integration.thm("GAUGE_INTER")))
+  log.attempt("GAUGE_INTERS", () => sthm(@integration.thm("GAUGE_INTERS")))
   log.attempt("GAUGE_EXISTENCE_LEMMA", () => {
-    sthm(@integration.gauge_existence_lemma())
+    sthm(@integration.thm("GAUGE_EXISTENCE_LEMMA"))
   })
-  log.attempt("division_of", () => sthm(@integration.division_of()))
-  log.attempt("DIVISION_OF", () => sthm(@integration.division_of_v1()))
+  log.attempt("division_of", () => sthm(@integration.thm("division_of")))
+  log.attempt("DIVISION_OF", () => sthm(@integration.thm("DIVISION_OF")))
   log.attempt("DIVISION_OF_FINITE", () => {
-    sthm(@integration.division_of_finite())
+    sthm(@integration.thm("DIVISION_OF_FINITE"))
   })
-  log.attempt("DIVISION_OF_SELF", () => sthm(@integration.division_of_self()))
+  log.attempt("DIVISION_OF_SELF", () => sthm(@integration.thm("DIVISION_OF_SELF")))
   log.attempt("DIVISION_OF_TRIVIAL", () => {
-    sthm(@integration.division_of_trivial())
+    sthm(@integration.thm("DIVISION_OF_TRIVIAL"))
   })
-  log.attempt("EMPTY_DIVISION_OF", () => sthm(@integration.empty_division_of()))
-  log.attempt("DIVISION_OF_SING", () => sthm(@integration.division_of_sing()))
-  log.attempt("ELEMENTARY_EMPTY", () => sthm(@integration.elementary_empty()))
+  log.attempt("EMPTY_DIVISION_OF", () => sthm(@integration.thm("EMPTY_DIVISION_OF")))
+  log.attempt("DIVISION_OF_SING", () => sthm(@integration.thm("DIVISION_OF_SING")))
+  log.attempt("ELEMENTARY_EMPTY", () => sthm(@integration.thm("ELEMENTARY_EMPTY")))
   log.attempt("ELEMENTARY_INTERVAL", () => {
-    sthm(@integration.elementary_interval())
+    sthm(@integration.thm("ELEMENTARY_INTERVAL"))
   })
-  log.attempt("DIVISION_CONTAINS", () => sthm(@integration.division_contains()))
+  log.attempt("DIVISION_CONTAINS", () => sthm(@integration.thm("DIVISION_CONTAINS")))
   log.attempt("FORALL_IN_DIVISION", () => {
-    sthm(@integration.forall_in_division())
+    sthm(@integration.thm("FORALL_IN_DIVISION"))
   })
   log.attempt("FORALL_IN_DIVISION_NONEMPTY", () => {
-    sthm(@integration.forall_in_division_nonempty())
+    sthm(@integration.thm("FORALL_IN_DIVISION_NONEMPTY"))
   })
   log.attempt("DIVISION_OF_SUBSET", () => {
-    sthm(@integration.division_of_subset())
+    sthm(@integration.thm("DIVISION_OF_SUBSET"))
   })
   log.attempt("DIVISION_OF_UNION_SELF", () => {
-    sthm(@integration.division_of_union_self())
+    sthm(@integration.thm("DIVISION_OF_UNION_SELF"))
   })
   log.attempt("DIVISION_OF_CONTENT_0", () => {
-    sthm(@integration.division_of_content_0())
+    sthm(@integration.thm("DIVISION_OF_CONTENT_0"))
   })
-  log.attempt("DIVISION_INTER", () => sthm(@integration.division_inter()))
-  log.attempt("DIVISION_INTER_1", () => sthm(@integration.division_inter_1()))
-  log.attempt("ELEMENTARY_INTER", () => sthm(@integration.elementary_inter()))
-  log.attempt("ELEMENTARY_INTERS", () => sthm(@integration.elementary_inters()))
+  log.attempt("DIVISION_INTER", () => sthm(@integration.thm("DIVISION_INTER")))
+  log.attempt("DIVISION_INTER_1", () => sthm(@integration.thm("DIVISION_INTER_1")))
+  log.attempt("ELEMENTARY_INTER", () => sthm(@integration.thm("ELEMENTARY_INTER")))
+  log.attempt("ELEMENTARY_INTERS", () => sthm(@integration.thm("ELEMENTARY_INTERS")))
   log.attempt("DIVISION_DISJOINT_UNION", () => {
-    sthm(@integration.division_disjoint_union())
+    sthm(@integration.thm("DIVISION_DISJOINT_UNION"))
   })
   log.attempt("PARTIAL_DIVISION_EXTEND_1", () => {
-    sthm(@integration.partial_division_extend_1())
+    sthm(@integration.thm("PARTIAL_DIVISION_EXTEND_1"))
   })
   log.attempt("PARTIAL_DIVISION_EXTEND_INTERVAL", () => {
-    sthm(@integration.partial_division_extend_interval())
+    sthm(@integration.thm("PARTIAL_DIVISION_EXTEND_INTERVAL"))
   })
   log.attempt("ELEMENTARY_BOUNDED", () => {
-    sthm(@integration.elementary_bounded())
+    sthm(@integration.thm("ELEMENTARY_BOUNDED"))
   })
   log.attempt("ELEMENTARY_SUBSET_INTERVAL", () => {
-    sthm(@integration.elementary_subset_interval())
+    sthm(@integration.thm("ELEMENTARY_SUBSET_INTERVAL"))
   })
   log.attempt("DIVISION_UNION_INTERVALS_EXISTS", () => {
-    sthm(@integration.division_union_intervals_exists())
+    sthm(@integration.thm("DIVISION_UNION_INTERVALS_EXISTS"))
   })
   log.attempt("DIVISION_OF_UNIONS", () => {
-    sthm(@integration.division_of_unions())
+    sthm(@integration.thm("DIVISION_OF_UNIONS"))
   })
   log.attempt("ELEMENTARY_UNION_INTERVAL_STRONG", () => {
-    sthm(@integration.elementary_union_interval_strong())
+    sthm(@integration.thm("ELEMENTARY_UNION_INTERVAL_STRONG"))
   })
   log.attempt("ELEMENTARY_UNION_INTERVAL", () => {
-    sthm(@integration.elementary_union_interval())
+    sthm(@integration.thm("ELEMENTARY_UNION_INTERVAL"))
   })
   log.attempt("ELEMENTARY_UNIONS_INTERVALS", () => {
-    sthm(@integration.elementary_unions_intervals())
+    sthm(@integration.thm("ELEMENTARY_UNIONS_INTERVALS"))
   })
-  log.attempt("ELEMENTARY_UNION", () => sthm(@integration.elementary_union()))
+  log.attempt("ELEMENTARY_UNION", () => sthm(@integration.thm("ELEMENTARY_UNION")))
   log.attempt("PARTIAL_DIVISION_EXTEND", () => {
-    sthm(@integration.partial_division_extend())
+    sthm(@integration.thm("PARTIAL_DIVISION_EXTEND"))
   })
   log.attempt("INTERVAL_SUBDIVISION", () => {
-    sthm(@integration.interval_subdivision())
+    sthm(@integration.thm("INTERVAL_SUBDIVISION"))
   })
   log.attempt("DIVISION_OF_NONTRIVIAL", () => {
-    sthm(@integration.division_of_nontrivial())
+    sthm(@integration.thm("DIVISION_OF_NONTRIVIAL"))
   })
   log.attempt("DIVISION_OF_AFFINITY", () => {
-    sthm(@integration.division_of_affinity())
+    sthm(@integration.thm("DIVISION_OF_AFFINITY"))
   })
   log.attempt("DIVISION_OF_TRANSLATION", () => {
-    sthm(@integration.division_of_translation())
+    sthm(@integration.thm("DIVISION_OF_TRANSLATION"))
   })
   log.attempt("DIVISION_OF_REFLECT", () => {
-    sthm(@integration.division_of_reflect())
+    sthm(@integration.thm("DIVISION_OF_REFLECT"))
   })
   log.attempt("ELEMENTARY_COMPACT", () => {
-    sthm(@integration.elementary_compact())
+    sthm(@integration.thm("ELEMENTARY_COMPACT"))
   })
   log.attempt("OPEN_COUNTABLE_LIMIT_ELEMENTARY", () => {
-    sthm(@integration.open_countable_limit_elementary())
+    sthm(@integration.thm("OPEN_COUNTABLE_LIMIT_ELEMENTARY"))
   })
-  log.attempt("DIVISION_1_SORT", () => sthm(@integration.division_1_sort()))
+  log.attempt("DIVISION_1_SORT", () => sthm(@integration.thm("DIVISION_1_SORT")))
   log.attempt("tagged_partial_division_of", () => {
-    sthm(@integration.tagged_partial_division_of())
+    sthm(@integration.thm("tagged_partial_division_of"))
   })
   log.attempt("tagged_division_of", () => {
-    sthm(@integration.tagged_division_of())
+    sthm(@integration.thm("tagged_division_of"))
   })
   log.attempt("TAGGED_DIVISION_OF_FINITE", () => {
-    sthm(@integration.tagged_division_of_finite())
+    sthm(@integration.thm("TAGGED_DIVISION_OF_FINITE"))
   })
   log.attempt("TAGGED_DIVISION_OF", () => {
-    sthm(@integration.tagged_division_of_v1())
+    sthm(@integration.thm("TAGGED_DIVISION_OF"))
   })
   log.attempt("DIVISION_OF_TAGGED_DIVISION", () => {
-    sthm(@integration.division_of_tagged_division())
+    sthm(@integration.thm("DIVISION_OF_TAGGED_DIVISION"))
   })
   log.attempt("PARTIAL_DIVISION_OF_TAGGED_DIVISION", () => {
-    sthm(@integration.partial_division_of_tagged_division())
+    sthm(@integration.thm("PARTIAL_DIVISION_OF_TAGGED_DIVISION"))
   })
   log.attempt("TAGGED_PARTIAL_DIVISION_SUBSET", () => {
-    sthm(@integration.tagged_partial_division_subset())
+    sthm(@integration.thm("TAGGED_PARTIAL_DIVISION_SUBSET"))
   })
   log.attempt("VSUM_OVER_TAGGED_PARTIAL_DIVISION_LEMMA", () => {
-    sthm(@integration.vsum_over_tagged_partial_division_lemma())
+    sthm(@integration.thm("VSUM_OVER_TAGGED_PARTIAL_DIVISION_LEMMA"))
   })
   log.attempt("VSUM_OVER_TAGGED_DIVISION_LEMMA", () => {
-    sthm(@integration.vsum_over_tagged_division_lemma())
+    sthm(@integration.thm("VSUM_OVER_TAGGED_DIVISION_LEMMA"))
   })
   log.attempt("SUM_OVER_TAGGED_PARTIAL_DIVISION_LEMMA", () => {
-    sthm(@integration.sum_over_tagged_partial_division_lemma())
+    sthm(@integration.thm("SUM_OVER_TAGGED_PARTIAL_DIVISION_LEMMA"))
   })
   log.attempt("SUM_OVER_TAGGED_DIVISION_LEMMA", () => {
-    sthm(@integration.sum_over_tagged_division_lemma())
+    sthm(@integration.thm("SUM_OVER_TAGGED_DIVISION_LEMMA"))
   })
-  log.attempt("TAG_IN_INTERVAL", () => sthm(@integration.tag_in_interval()))
+  log.attempt("TAG_IN_INTERVAL", () => sthm(@integration.thm("TAG_IN_INTERVAL")))
   log.attempt("TAGGED_DIVISION_OF_EMPTY", () => {
-    sthm(@integration.tagged_division_of_empty())
+    sthm(@integration.thm("TAGGED_DIVISION_OF_EMPTY"))
   })
   log.attempt("TAGGED_PARTIAL_DIVISION_OF_TRIVIAL", () => {
-    sthm(@integration.tagged_partial_division_of_trivial())
+    sthm(@integration.thm("TAGGED_PARTIAL_DIVISION_OF_TRIVIAL"))
   })
   log.attempt("TAGGED_DIVISION_OF_TRIVIAL", () => {
-    sthm(@integration.tagged_division_of_trivial())
+    sthm(@integration.thm("TAGGED_DIVISION_OF_TRIVIAL"))
   })
   log.attempt("TAGGED_DIVISION_OF_SELF", () => {
-    sthm(@integration.tagged_division_of_self())
+    sthm(@integration.thm("TAGGED_DIVISION_OF_SELF"))
   })
   log.attempt("TAGGED_DIVISION_UNION", () => {
-    sthm(@integration.tagged_division_union())
+    sthm(@integration.thm("TAGGED_DIVISION_UNION"))
   })
   log.attempt("TAGGED_DIVISION_UNIONS", () => {
-    sthm(@integration.tagged_division_unions())
+    sthm(@integration.thm("TAGGED_DIVISION_UNIONS"))
   })
   log.attempt("TAGGED_PARTIAL_DIVISION_OF_UNION_SELF", () => {
-    sthm(@integration.tagged_partial_division_of_union_self())
+    sthm(@integration.thm("TAGGED_PARTIAL_DIVISION_OF_UNION_SELF"))
   })
   log.attempt("TAGGED_DIVISION_OF_UNION_SELF", () => {
-    sthm(@integration.tagged_division_of_union_self())
+    sthm(@integration.thm("TAGGED_DIVISION_OF_UNION_SELF"))
   })
   log.attempt("TAGGED_DIVISION_UNION_IMAGE_SND", () => {
-    sthm(@integration.tagged_division_union_image_snd())
+    sthm(@integration.thm("TAGGED_DIVISION_UNION_IMAGE_SND"))
   })
   log.attempt("TAGGED_DIVISION_OF_ALT", () => {
-    sthm(@integration.tagged_division_of_alt())
+    sthm(@integration.thm("TAGGED_DIVISION_OF_ALT"))
   })
   log.attempt("TAGGED_DIVISION_OF_ANOTHER", () => {
-    sthm(@integration.tagged_division_of_another())
+    sthm(@integration.thm("TAGGED_DIVISION_OF_ANOTHER"))
   })
   log.attempt("TAGGED_PARTIAL_DIVISION_OF_SUBSET", () => {
-    sthm(@integration.tagged_partial_division_of_subset())
+    sthm(@integration.thm("TAGGED_PARTIAL_DIVISION_OF_SUBSET"))
   })
   log.attempt("TAGGED_DIVISION_OF_NONTRIVIAL", () => {
-    sthm(@integration.tagged_division_of_nontrivial())
+    sthm(@integration.thm("TAGGED_DIVISION_OF_NONTRIVIAL"))
   })
-  log.attempt("fine", () => sthm(@integration.fine()))
-  log.attempt("FINE_INTER", () => sthm(@integration.fine_inter()))
-  log.attempt("FINE_INTERS", () => sthm(@integration.fine_inters()))
-  log.attempt("FINE_UNION", () => sthm(@integration.fine_union()))
-  log.attempt("FINE_UNIONS", () => sthm(@integration.fine_unions()))
-  log.attempt("FINE_SUBSET", () => sthm(@integration.fine_subset()))
+  log.attempt("fine", () => sthm(@integration.thm("fine")))
+  log.attempt("FINE_INTER", () => sthm(@integration.thm("FINE_INTER")))
+  log.attempt("FINE_INTERS", () => sthm(@integration.thm("FINE_INTERS")))
+  log.attempt("FINE_UNION", () => sthm(@integration.thm("FINE_UNION")))
+  log.attempt("FINE_UNIONS", () => sthm(@integration.thm("FINE_UNIONS")))
+  log.attempt("FINE_SUBSET", () => sthm(@integration.thm("FINE_SUBSET")))
   log.attempt("has_integral_compact_interval", () => {
-    sthm(@integration.has_integral_compact_interval())
+    sthm(@integration.thm("has_integral_compact_interval"))
   })
-  log.attempt("has_integral_def", () => sthm(@integration.has_integral_def()))
-  log.attempt("has_integral", () => sthm(@integration.has_integral()))
-  log.attempt("has_integral_alt", () => sthm(@integration.has_integral_alt()))
-  log.attempt("integrable_on", () => sthm(@integration.integrable_on()))
-  log.attempt("integral", () => sthm(@integration.integral()))
+  log.attempt("has_integral_def", () => sthm(@integration.thm("has_integral_def")))
+  log.attempt("has_integral", () => sthm(@integration.thm("has_integral")))
+  log.attempt("has_integral_alt", () => sthm(@integration.thm("has_integral_alt")))
+  log.attempt("integrable_on", () => sthm(@integration.thm("integrable_on")))
+  log.attempt("integral", () => sthm(@integration.thm("integral")))
   log.attempt("INTEGRABLE_INTEGRAL", () => {
-    sthm(@integration.integrable_integral())
+    sthm(@integration.thm("INTEGRABLE_INTEGRAL"))
   })
   log.attempt("HAS_INTEGRAL_INTEGRABLE", () => {
-    sthm(@integration.has_integral_integrable())
+    sthm(@integration.thm("HAS_INTEGRAL_INTEGRABLE"))
   })
   log.attempt("HAS_INTEGRAL_INTEGRAL", () => {
-    sthm(@integration.has_integral_integral())
+    sthm(@integration.thm("HAS_INTEGRAL_INTEGRAL"))
   })
-  log.attempt("VSUM_CONTENT_NULL", () => sthm(@integration.vsum_content_null()))
+  log.attempt("VSUM_CONTENT_NULL", () => sthm(@integration.thm("VSUM_CONTENT_NULL")))
   log.attempt("TAGGED_DIVISION_UNIONS_EXISTS", () => {
-    sthm(@integration.tagged_division_unions_exists())
+    sthm(@integration.thm("TAGGED_DIVISION_UNIONS_EXISTS"))
   })
   log.attempt("DIVISION_OF_CLOSED", () => {
-    sthm(@integration.division_of_closed())
+    sthm(@integration.thm("DIVISION_OF_CLOSED"))
   })
   log.attempt("INTERVAL_BISECTION_STEP", () => {
-    sthm(@integration.interval_bisection_step())
+    sthm(@integration.thm("INTERVAL_BISECTION_STEP"))
   })
   log.attempt("INTERVAL_BISECTION", () => {
-    sthm(@integration.interval_bisection())
+    sthm(@integration.thm("INTERVAL_BISECTION"))
   })
   log.attempt("FINE_DIVISION_EXISTS", () => {
-    sthm(@integration.fine_division_exists())
+    sthm(@integration.thm("FINE_DIVISION_EXISTS"))
   })
   log.attempt("HAS_INTEGRAL_UNIQUE", () => {
-    sthm(@integration.has_integral_unique())
+    sthm(@integration.thm("HAS_INTEGRAL_UNIQUE"))
   })
-  log.attempt("INTEGRAL_UNIQUE", () => sthm(@integration.integral_unique()))
+  log.attempt("INTEGRAL_UNIQUE", () => sthm(@integration.thm("INTEGRAL_UNIQUE")))
   log.attempt("HAS_INTEGRAL_INTEGRABLE_INTEGRAL", () => {
-    sthm(@integration.has_integral_integrable_integral())
+    sthm(@integration.thm("HAS_INTEGRAL_INTEGRABLE_INTEGRAL"))
   })
   log.attempt("INTEGRAL_EQ_HAS_INTEGRAL", () => {
-    sthm(@integration.integral_eq_has_integral())
+    sthm(@integration.thm("INTEGRAL_EQ_HAS_INTEGRAL"))
   })
-  log.attempt("HAS_INTEGRAL_IS_0", () => sthm(@integration.has_integral_is_0()))
-  log.attempt("HAS_INTEGRAL_0", () => sthm(@integration.has_integral_0()))
-  log.attempt("HAS_INTEGRAL_0_EQ", () => sthm(@integration.has_integral_0_eq()))
+  log.attempt("HAS_INTEGRAL_IS_0", () => sthm(@integration.thm("HAS_INTEGRAL_IS_0")))
+  log.attempt("HAS_INTEGRAL_0", () => sthm(@integration.thm("HAS_INTEGRAL_0")))
+  log.attempt("HAS_INTEGRAL_0_EQ", () => sthm(@integration.thm("HAS_INTEGRAL_0_EQ")))
   log.attempt("HAS_INTEGRAL_LINEAR", () => {
-    sthm(@integration.has_integral_linear())
+    sthm(@integration.thm("HAS_INTEGRAL_LINEAR"))
   })
-  log.attempt("HAS_INTEGRAL_CMUL", () => sthm(@integration.has_integral_cmul()))
-  log.attempt("HAS_INTEGRAL_NEG", () => sthm(@integration.has_integral_neg()))
-  log.attempt("HAS_INTEGRAL_ADD", () => sthm(@integration.has_integral_add()))
-  log.attempt("HAS_INTEGRAL_SUB", () => sthm(@integration.has_integral_sub()))
-  log.attempt("INTEGRAL_0", () => sthm(@integration.integral_0()))
-  log.attempt("INTEGRAL_ADD", () => sthm(@integration.integral_add()))
-  log.attempt("INTEGRAL_CMUL", () => sthm(@integration.integral_cmul()))
-  log.attempt("INTEGRAL_NEG", () => sthm(@integration.integral_neg()))
-  log.attempt("INTEGRAL_SUB", () => sthm(@integration.integral_sub()))
-  log.attempt("INTEGRABLE_0", () => sthm(@integration.integrable_0()))
-  log.attempt("INTEGRABLE_ADD", () => sthm(@integration.integrable_add()))
-  log.attempt("INTEGRABLE_CMUL", () => sthm(@integration.integrable_cmul()))
+  log.attempt("HAS_INTEGRAL_CMUL", () => sthm(@integration.thm("HAS_INTEGRAL_CMUL")))
+  log.attempt("HAS_INTEGRAL_NEG", () => sthm(@integration.thm("HAS_INTEGRAL_NEG")))
+  log.attempt("HAS_INTEGRAL_ADD", () => sthm(@integration.thm("HAS_INTEGRAL_ADD")))
+  log.attempt("HAS_INTEGRAL_SUB", () => sthm(@integration.thm("HAS_INTEGRAL_SUB")))
+  log.attempt("INTEGRAL_0", () => sthm(@integration.thm("INTEGRAL_0")))
+  log.attempt("INTEGRAL_ADD", () => sthm(@integration.thm("INTEGRAL_ADD")))
+  log.attempt("INTEGRAL_CMUL", () => sthm(@integration.thm("INTEGRAL_CMUL")))
+  log.attempt("INTEGRAL_NEG", () => sthm(@integration.thm("INTEGRAL_NEG")))
+  log.attempt("INTEGRAL_SUB", () => sthm(@integration.thm("INTEGRAL_SUB")))
+  log.attempt("INTEGRABLE_0", () => sthm(@integration.thm("INTEGRABLE_0")))
+  log.attempt("INTEGRABLE_ADD", () => sthm(@integration.thm("INTEGRABLE_ADD")))
+  log.attempt("INTEGRABLE_CMUL", () => sthm(@integration.thm("INTEGRABLE_CMUL")))
   log.attempt("INTEGRABLE_CMUL_EQ", () => {
-    sthm(@integration.integrable_cmul_eq())
+    sthm(@integration.thm("INTEGRABLE_CMUL_EQ"))
   })
-  log.attempt("INTEGRABLE_NEG", () => sthm(@integration.integrable_neg()))
-  log.attempt("INTEGRABLE_NEG_EQ", () => sthm(@integration.integrable_neg_eq()))
-  log.attempt("INTEGRABLE_SUB", () => sthm(@integration.integrable_sub()))
-  log.attempt("INTEGRABLE_LINEAR", () => sthm(@integration.integrable_linear()))
-  log.attempt("INTEGRAL_LINEAR", () => sthm(@integration.integral_linear()))
-  log.attempt("HAS_INTEGRAL_VSUM", () => sthm(@integration.has_integral_vsum()))
-  log.attempt("INTEGRAL_VSUM", () => sthm(@integration.integral_vsum()))
-  log.attempt("INTEGRABLE_VSUM", () => sthm(@integration.integrable_vsum()))
-  log.attempt("HAS_INTEGRAL_EQ", () => sthm(@integration.has_integral_eq()))
-  log.attempt("INTEGRABLE_EQ", () => sthm(@integration.integrable_eq()))
+  log.attempt("INTEGRABLE_NEG", () => sthm(@integration.thm("INTEGRABLE_NEG")))
+  log.attempt("INTEGRABLE_NEG_EQ", () => sthm(@integration.thm("INTEGRABLE_NEG_EQ")))
+  log.attempt("INTEGRABLE_SUB", () => sthm(@integration.thm("INTEGRABLE_SUB")))
+  log.attempt("INTEGRABLE_LINEAR", () => sthm(@integration.thm("INTEGRABLE_LINEAR")))
+  log.attempt("INTEGRAL_LINEAR", () => sthm(@integration.thm("INTEGRAL_LINEAR")))
+  log.attempt("HAS_INTEGRAL_VSUM", () => sthm(@integration.thm("HAS_INTEGRAL_VSUM")))
+  log.attempt("INTEGRAL_VSUM", () => sthm(@integration.thm("INTEGRAL_VSUM")))
+  log.attempt("INTEGRABLE_VSUM", () => sthm(@integration.thm("INTEGRABLE_VSUM")))
+  log.attempt("HAS_INTEGRAL_EQ", () => sthm(@integration.thm("HAS_INTEGRAL_EQ")))
+  log.attempt("INTEGRABLE_EQ", () => sthm(@integration.thm("INTEGRABLE_EQ")))
   log.attempt("HAS_INTEGRAL_EQ_EQ", () => {
-    sthm(@integration.has_integral_eq_eq())
+    sthm(@integration.thm("HAS_INTEGRAL_EQ_EQ"))
   })
-  log.attempt("HAS_INTEGRAL_NULL", () => sthm(@integration.has_integral_null()))
+  log.attempt("HAS_INTEGRAL_NULL", () => sthm(@integration.thm("HAS_INTEGRAL_NULL")))
   log.attempt("HAS_INTEGRAL_NULL_EQ", () => {
-    sthm(@integration.has_integral_null_eq())
+    sthm(@integration.thm("HAS_INTEGRAL_NULL_EQ"))
   })
-  log.attempt("INTEGRAL_NULL", () => sthm(@integration.integral_null()))
+  log.attempt("INTEGRAL_NULL", () => sthm(@integration.thm("INTEGRAL_NULL")))
   log.attempt("INTEGRABLE_ON_NULL", () => {
-    sthm(@integration.integrable_on_null())
+    sthm(@integration.thm("INTEGRABLE_ON_NULL"))
   })
   log.attempt("HAS_INTEGRAL_EMPTY", () => {
-    sthm(@integration.has_integral_empty())
+    sthm(@integration.thm("HAS_INTEGRAL_EMPTY"))
   })
   log.attempt("HAS_INTEGRAL_EMPTY_EQ", () => {
-    sthm(@integration.has_integral_empty_eq())
+    sthm(@integration.thm("HAS_INTEGRAL_EMPTY_EQ"))
   })
   log.attempt("INTEGRABLE_ON_EMPTY", () => {
-    sthm(@integration.integrable_on_empty())
+    sthm(@integration.thm("INTEGRABLE_ON_EMPTY"))
   })
-  log.attempt("INTEGRAL_EMPTY", () => sthm(@integration.integral_empty()))
-  log.attempt("HAS_INTEGRAL_REFL", () => sthm(@integration.has_integral_refl()))
+  log.attempt("INTEGRAL_EMPTY", () => sthm(@integration.thm("INTEGRAL_EMPTY")))
+  log.attempt("HAS_INTEGRAL_REFL", () => sthm(@integration.thm("HAS_INTEGRAL_REFL")))
   log.attempt("INTEGRABLE_ON_REFL", () => {
-    sthm(@integration.integrable_on_refl())
+    sthm(@integration.thm("INTEGRABLE_ON_REFL"))
   })
-  log.attempt("INTEGRAL_REFL", () => sthm(@integration.integral_refl()))
-  log.attempt("INTEGRABLE_CAUCHY", () => sthm(@integration.integrable_cauchy()))
-  log.attempt("INTERVAL_SPLIT", () => sthm(@integration.interval_split()))
-  log.attempt("CONTENT_SPLIT", () => sthm(@integration.content_split()))
+  log.attempt("INTEGRAL_REFL", () => sthm(@integration.thm("INTEGRAL_REFL")))
+  log.attempt("INTEGRABLE_CAUCHY", () => sthm(@integration.thm("INTEGRABLE_CAUCHY")))
+  log.attempt("INTERVAL_SPLIT", () => sthm(@integration.thm("INTERVAL_SPLIT")))
+  log.attempt("CONTENT_SPLIT", () => sthm(@integration.thm("CONTENT_SPLIT")))
   log.attempt("DIVISION_SPLIT_LEFT_INJ", () => {
-    sthm(@integration.division_split_left_inj())
+    sthm(@integration.thm("DIVISION_SPLIT_LEFT_INJ"))
   })
   log.attempt("DIVISION_SPLIT_RIGHT_INJ", () => {
-    sthm(@integration.division_split_right_inj())
+    sthm(@integration.thm("DIVISION_SPLIT_RIGHT_INJ"))
   })
   log.attempt("TAGGED_DIVISION_SPLIT_LEFT_INJ", () => {
-    sthm(@integration.tagged_division_split_left_inj())
+    sthm(@integration.thm("TAGGED_DIVISION_SPLIT_LEFT_INJ"))
   })
   log.attempt("TAGGED_DIVISION_SPLIT_RIGHT_INJ", () => {
-    sthm(@integration.tagged_division_split_right_inj())
+    sthm(@integration.thm("TAGGED_DIVISION_SPLIT_RIGHT_INJ"))
   })
-  log.attempt("DIVISION_SPLIT", () => sthm(@integration.division_split()))
+  log.attempt("DIVISION_SPLIT", () => sthm(@integration.thm("DIVISION_SPLIT")))
   log.attempt("HAS_INTEGRAL_SPLIT", () => {
-    sthm(@integration.has_integral_split())
+    sthm(@integration.thm("HAS_INTEGRAL_SPLIT"))
   })
   log.attempt("TAGGED_DIVISION_UNION_INTERVAL", () => {
-    sthm(@integration.tagged_division_union_interval())
+    sthm(@integration.thm("TAGGED_DIVISION_UNION_INTERVAL"))
   })
   log.attempt("HAS_INTEGRAL_SEPARATE_SIDES", () => {
-    sthm(@integration.has_integral_separate_sides())
+    sthm(@integration.thm("HAS_INTEGRAL_SEPARATE_SIDES"))
   })
-  log.attempt("INTEGRABLE_SPLIT", () => sthm(@integration.integrable_split()))
-  log.attempt("operative", () => sthm(@integration.operative()))
-  log.attempt("OPERATIVE_TRIVIAL", () => sthm(@integration.operative_trivial()))
+  log.attempt("INTEGRABLE_SPLIT", () => sthm(@integration.thm("INTEGRABLE_SPLIT")))
+  log.attempt("operative", () => sthm(@integration.thm("operative")))
+  log.attempt("OPERATIVE_TRIVIAL", () => sthm(@integration.thm("OPERATIVE_TRIVIAL")))
   log.attempt("PROPERTY_EMPTY_INTERVAL", () => {
-    sthm(@integration.property_empty_interval())
+    sthm(@integration.thm("PROPERTY_EMPTY_INTERVAL"))
   })
-  log.attempt("OPERATIVE_EMPTY", () => sthm(@integration.operative_empty()))
-  log.attempt("FORALL_OPTION", () => sthm(@integration.forall_option()))
-  log.attempt("EXISTS_OPTION", () => sthm(@integration.exists_option()))
-  log.attempt("lifted", () => sthm(@integration.lifted()))
-  log.attempt("NEUTRAL_LIFTED", () => sthm(@integration.neutral_lifted()))
-  log.attempt("MONOIDAL_LIFTED", () => sthm(@integration.monoidal_lifted()))
-  log.attempt("ITERATE_SOME", () => sthm(@integration.iterate_some()))
-  log.attempt("OPERATIVE_CONTENT", () => sthm(@integration.operative_content()))
+  log.attempt("OPERATIVE_EMPTY", () => sthm(@integration.thm("OPERATIVE_EMPTY")))
+  log.attempt("FORALL_OPTION", () => sthm(@integration.thm("FORALL_OPTION")))
+  log.attempt("EXISTS_OPTION", () => sthm(@integration.thm("EXISTS_OPTION")))
+  log.attempt("lifted", () => sthm(@integration.thm("lifted")))
+  log.attempt("NEUTRAL_LIFTED", () => sthm(@integration.thm("NEUTRAL_LIFTED")))
+  log.attempt("MONOIDAL_LIFTED", () => sthm(@integration.thm("MONOIDAL_LIFTED")))
+  log.attempt("ITERATE_SOME", () => sthm(@integration.thm("ITERATE_SOME")))
+  log.attempt("OPERATIVE_CONTENT", () => sthm(@integration.thm("OPERATIVE_CONTENT")))
   log.attempt("OPERATIVE_INTEGRAL", () => {
-    sthm(@integration.operative_integral())
+    sthm(@integration.thm("OPERATIVE_INTEGRAL"))
   })
-  log.attempt("division_points", () => sthm(@integration.division_points()))
+  log.attempt("division_points", () => sthm(@integration.thm("division_points")))
   log.attempt("DIVISION_POINTS_FINITE", () => {
-    sthm(@integration.division_points_finite())
+    sthm(@integration.thm("DIVISION_POINTS_FINITE"))
   })
   log.attempt("DIVISION_POINTS_SUBSET", () => {
-    sthm(@integration.division_points_subset())
+    sthm(@integration.thm("DIVISION_POINTS_SUBSET"))
   })
   log.attempt("DIVISION_POINTS_PSUBSET", () => {
-    sthm(@integration.division_points_psubset())
+    sthm(@integration.thm("DIVISION_POINTS_PSUBSET"))
   })
   log.attempt("OPERATIVE_DIVISION", () => {
-    sthm(@integration.operative_division())
+    sthm(@integration.thm("OPERATIVE_DIVISION"))
   })
   log.attempt("OPERATIVE_TAGGED_DIVISION", () => {
-    sthm(@integration.operative_tagged_division())
+    sthm(@integration.thm("OPERATIVE_TAGGED_DIVISION"))
   })
   log.attempt("ADDITIVE_CONTENT_DIVISION", () => {
-    sthm(@integration.additive_content_division())
+    sthm(@integration.thm("ADDITIVE_CONTENT_DIVISION"))
   })
   log.attempt("ADDITIVE_CONTENT_TAGGED_DIVISION", () => {
-    sthm(@integration.additive_content_tagged_division())
+    sthm(@integration.thm("ADDITIVE_CONTENT_TAGGED_DIVISION"))
   })
   log.attempt("SUBADDITIVE_CONTENT_DIVISION", () => {
-    sthm(@integration.subadditive_content_division())
+    sthm(@integration.thm("SUBADDITIVE_CONTENT_DIVISION"))
   })
   log.attempt("HAS_INTEGRAL_CONST", () => {
-    sthm(@integration.has_integral_const())
+    sthm(@integration.thm("HAS_INTEGRAL_CONST"))
   })
-  log.attempt("INTEGRABLE_CONST", () => sthm(@integration.integrable_const()))
-  log.attempt("INTEGRAL_CONST", () => sthm(@integration.integral_const()))
+  log.attempt("INTEGRABLE_CONST", () => sthm(@integration.thm("INTEGRABLE_CONST")))
+  log.attempt("INTEGRAL_CONST", () => sthm(@integration.thm("INTEGRAL_CONST")))
   log.attempt("INTEGRAL_PASTECART_CONST", () => {
-    sthm(@integration.integral_pastecart_const())
+    sthm(@integration.thm("INTEGRAL_PASTECART_CONST"))
   })
-  log.attempt("DSUM_BOUND", () => sthm(@integration.dsum_bound()))
-  log.attempt("RSUM_BOUND", () => sthm(@integration.rsum_bound()))
-  log.attempt("RSUM_DIFF_BOUND", () => sthm(@integration.rsum_diff_bound()))
+  log.attempt("DSUM_BOUND", () => sthm(@integration.thm("DSUM_BOUND")))
+  log.attempt("RSUM_BOUND", () => sthm(@integration.thm("RSUM_BOUND")))
+  log.attempt("RSUM_DIFF_BOUND", () => sthm(@integration.thm("RSUM_DIFF_BOUND")))
   log.attempt("HAS_INTEGRAL_BOUND", () => {
-    sthm(@integration.has_integral_bound())
+    sthm(@integration.thm("HAS_INTEGRAL_BOUND"))
   })
-  log.attempt("RSUM_COMPONENT_LE", () => sthm(@integration.rsum_component_le()))
+  log.attempt("RSUM_COMPONENT_LE", () => sthm(@integration.thm("RSUM_COMPONENT_LE")))
   log.attempt("HAS_INTEGRAL_COMPONENT_LE", () => {
-    sthm(@integration.has_integral_component_le())
+    sthm(@integration.thm("HAS_INTEGRAL_COMPONENT_LE"))
   })
   log.attempt("INTEGRAL_COMPONENT_LE", () => {
-    sthm(@integration.integral_component_le())
+    sthm(@integration.thm("INTEGRAL_COMPONENT_LE"))
   })
   log.attempt("HAS_INTEGRAL_DROP_LE", () => {
-    sthm(@integration.has_integral_drop_le())
+    sthm(@integration.thm("HAS_INTEGRAL_DROP_LE"))
   })
-  log.attempt("INTEGRAL_DROP_LE", () => sthm(@integration.integral_drop_le()))
+  log.attempt("INTEGRAL_DROP_LE", () => sthm(@integration.thm("INTEGRAL_DROP_LE")))
   log.attempt("HAS_INTEGRAL_COMPONENT_POS", () => {
-    sthm(@integration.has_integral_component_pos())
+    sthm(@integration.thm("HAS_INTEGRAL_COMPONENT_POS"))
   })
   log.attempt("INTEGRAL_COMPONENT_POS", () => {
-    sthm(@integration.integral_component_pos())
+    sthm(@integration.thm("INTEGRAL_COMPONENT_POS"))
   })
   log.attempt("HAS_INTEGRAL_DROP_POS", () => {
-    sthm(@integration.has_integral_drop_pos())
+    sthm(@integration.thm("HAS_INTEGRAL_DROP_POS"))
   })
-  log.attempt("INTEGRAL_DROP_POS", () => sthm(@integration.integral_drop_pos()))
+  log.attempt("INTEGRAL_DROP_POS", () => sthm(@integration.thm("INTEGRAL_DROP_POS")))
   log.attempt("HAS_INTEGRAL_COMPONENT_NEG", () => {
-    sthm(@integration.has_integral_component_neg())
+    sthm(@integration.thm("HAS_INTEGRAL_COMPONENT_NEG"))
   })
   log.attempt("HAS_INTEGRAL_DROP_NEG", () => {
-    sthm(@integration.has_integral_drop_neg())
+    sthm(@integration.thm("HAS_INTEGRAL_DROP_NEG"))
   })
   log.attempt("HAS_INTEGRAL_COMPONENT_LBOUND", () => {
-    sthm(@integration.has_integral_component_lbound())
+    sthm(@integration.thm("HAS_INTEGRAL_COMPONENT_LBOUND"))
   })
   log.attempt("HAS_INTEGRAL_COMPONENT_UBOUND", () => {
-    sthm(@integration.has_integral_component_ubound())
+    sthm(@integration.thm("HAS_INTEGRAL_COMPONENT_UBOUND"))
   })
   log.attempt("INTEGRAL_COMPONENT_LBOUND", () => {
-    sthm(@integration.integral_component_lbound())
+    sthm(@integration.thm("INTEGRAL_COMPONENT_LBOUND"))
   })
   log.attempt("INTEGRAL_COMPONENT_UBOUND", () => {
-    sthm(@integration.integral_component_ubound())
+    sthm(@integration.thm("INTEGRAL_COMPONENT_UBOUND"))
   })
   log.attempt("INTEGRABLE_UNIFORM_LIMIT", () => {
-    sthm(@integration.integrable_uniform_limit())
+    sthm(@integration.thm("INTEGRABLE_UNIFORM_LIMIT"))
   })
-  log.attempt("negligible", () => sthm(@integration.negligible()))
+  log.attempt("negligible", () => sthm(@integration.thm("negligible")))
   log.attempt("VSUM_NONZERO_IMAGE_LEMMA", () => {
-    sthm(@integration.vsum_nonzero_image_lemma())
+    sthm(@integration.thm("VSUM_NONZERO_IMAGE_LEMMA"))
   })
   log.attempt("INTERVAL_DOUBLESPLIT", () => {
-    sthm(@integration.interval_doublesplit())
+    sthm(@integration.thm("INTERVAL_DOUBLESPLIT"))
   })
   log.attempt("DIVISION_DOUBLESPLIT", () => {
-    sthm(@integration.division_doublesplit())
+    sthm(@integration.thm("DIVISION_DOUBLESPLIT"))
   })
   log.attempt("CONTENT_DOUBLESPLIT", () => {
-    sthm(@integration.content_doublesplit())
+    sthm(@integration.thm("CONTENT_DOUBLESPLIT"))
   })
   log.attempt("NEGLIGIBLE_STANDARD_HYPERPLANE", () => {
-    sthm(@integration.negligible_standard_hyperplane())
+    sthm(@integration.thm("NEGLIGIBLE_STANDARD_HYPERPLANE"))
   })
   log.attempt("TAGGED_DIVISION_FINER", () => {
-    sthm(@integration.tagged_division_finer())
+    sthm(@integration.thm("TAGGED_DIVISION_FINER"))
   })
   log.attempt("HAS_INTEGRAL_NEGLIGIBLE", () => {
-    sthm(@integration.has_integral_negligible())
+    sthm(@integration.thm("HAS_INTEGRAL_NEGLIGIBLE"))
   })
   log.attempt("HAS_INTEGRAL_ON_NEGLIGIBLE", () => {
-    sthm(@integration.has_integral_on_negligible())
+    sthm(@integration.thm("HAS_INTEGRAL_ON_NEGLIGIBLE"))
   })
   log.attempt("INTEGRABLE_ON_NEGLIGIBLE", () => {
-    sthm(@integration.integrable_on_negligible())
+    sthm(@integration.thm("INTEGRABLE_ON_NEGLIGIBLE"))
   })
   log.attempt("INTEGRAL_ON_NEGLIGIBLE", () => {
-    sthm(@integration.integral_on_negligible())
+    sthm(@integration.thm("INTEGRAL_ON_NEGLIGIBLE"))
   })
   log.attempt("HAS_INTEGRAL_SPIKE", () => {
-    sthm(@integration.has_integral_spike())
+    sthm(@integration.thm("HAS_INTEGRAL_SPIKE"))
   })
   log.attempt("HAS_INTEGRAL_SPIKE_EQ", () => {
-    sthm(@integration.has_integral_spike_eq())
+    sthm(@integration.thm("HAS_INTEGRAL_SPIKE_EQ"))
   })
-  log.attempt("INTEGRABLE_SPIKE", () => sthm(@integration.integrable_spike()))
+  log.attempt("INTEGRABLE_SPIKE", () => sthm(@integration.thm("INTEGRABLE_SPIKE")))
   log.attempt("INTEGRABLE_SPIKE_EQ", () => {
-    sthm(@integration.integrable_spike_eq())
+    sthm(@integration.thm("INTEGRABLE_SPIKE_EQ"))
   })
-  log.attempt("INTEGRAL_SPIKE", () => sthm(@integration.integral_spike()))
-  log.attempt("NEGLIGIBLE_SUBSET", () => sthm(@integration.negligible_subset()))
-  log.attempt("NEGLIGIBLE_DIFF", () => sthm(@integration.negligible_diff()))
-  log.attempt("NEGLIGIBLE_INTER", () => sthm(@integration.negligible_inter()))
-  log.attempt("NEGLIGIBLE_UNION", () => sthm(@integration.negligible_union()))
+  log.attempt("INTEGRAL_SPIKE", () => sthm(@integration.thm("INTEGRAL_SPIKE")))
+  log.attempt("NEGLIGIBLE_SUBSET", () => sthm(@integration.thm("NEGLIGIBLE_SUBSET")))
+  log.attempt("NEGLIGIBLE_DIFF", () => sthm(@integration.thm("NEGLIGIBLE_DIFF")))
+  log.attempt("NEGLIGIBLE_INTER", () => sthm(@integration.thm("NEGLIGIBLE_INTER")))
+  log.attempt("NEGLIGIBLE_UNION", () => sthm(@integration.thm("NEGLIGIBLE_UNION")))
   log.attempt("NEGLIGIBLE_UNION_EQ", () => {
-    sthm(@integration.negligible_union_eq())
+    sthm(@integration.thm("NEGLIGIBLE_UNION_EQ"))
   })
-  log.attempt("NEGLIGIBLE_SING", () => sthm(@integration.negligible_sing()))
-  log.attempt("NEGLIGIBLE_INSERT", () => sthm(@integration.negligible_insert()))
-  log.attempt("NEGLIGIBLE_EMPTY", () => sthm(@integration.negligible_empty()))
-  log.attempt("NEGLIGIBLE_FINITE", () => sthm(@integration.negligible_finite()))
-  log.attempt("NEGLIGIBLE_UNIONS", () => sthm(@integration.negligible_unions()))
-  log.attempt("NEGLIGIBLE", () => sthm(@integration.negligible_v1()))
+  log.attempt("NEGLIGIBLE_SING", () => sthm(@integration.thm("NEGLIGIBLE_SING")))
+  log.attempt("NEGLIGIBLE_INSERT", () => sthm(@integration.thm("NEGLIGIBLE_INSERT")))
+  log.attempt("NEGLIGIBLE_EMPTY", () => sthm(@integration.thm("NEGLIGIBLE_EMPTY")))
+  log.attempt("NEGLIGIBLE_FINITE", () => sthm(@integration.thm("NEGLIGIBLE_FINITE")))
+  log.attempt("NEGLIGIBLE_UNIONS", () => sthm(@integration.thm("NEGLIGIBLE_UNIONS")))
+  log.attempt("NEGLIGIBLE", () => sthm(@integration.thm("NEGLIGIBLE")))
   log.attempt("HAS_INTEGRAL_SPIKE_FINITE", () => {
-    sthm(@integration.has_integral_spike_finite())
+    sthm(@integration.thm("HAS_INTEGRAL_SPIKE_FINITE"))
   })
   log.attempt("HAS_INTEGRAL_SPIKE_FINITE_EQ", () => {
-    sthm(@integration.has_integral_spike_finite_eq())
+    sthm(@integration.thm("HAS_INTEGRAL_SPIKE_FINITE_EQ"))
   })
   log.attempt("INTEGRABLE_SPIKE_FINITE", () => {
-    sthm(@integration.integrable_spike_finite())
+    sthm(@integration.thm("INTEGRABLE_SPIKE_FINITE"))
   })
-  log.attempt("INTEGRAL_EQ", () => sthm(@integration.integral_eq()))
-  log.attempt("INTEGRAL_EQ_0", () => sthm(@integration.integral_eq_0()))
+  log.attempt("INTEGRAL_EQ", () => sthm(@integration.thm("INTEGRAL_EQ")))
+  log.attempt("INTEGRAL_EQ_0", () => sthm(@integration.thm("INTEGRAL_EQ_0")))
   log.attempt("NEGLIGIBLE_FRONTIER_INTERVAL", () => {
-    sthm(@integration.negligible_frontier_interval())
+    sthm(@integration.thm("NEGLIGIBLE_FRONTIER_INTERVAL"))
   })
   log.attempt("HAS_INTEGRAL_SPIKE_INTERIOR", () => {
-    sthm(@integration.has_integral_spike_interior())
+    sthm(@integration.thm("HAS_INTEGRAL_SPIKE_INTERIOR"))
   })
   log.attempt("HAS_INTEGRAL_SPIKE_INTERIOR_EQ", () => {
-    sthm(@integration.has_integral_spike_interior_eq())
+    sthm(@integration.thm("HAS_INTEGRAL_SPIKE_INTERIOR_EQ"))
   })
   log.attempt("INTEGRABLE_SPIKE_INTERIOR", () => {
-    sthm(@integration.integrable_spike_interior())
+    sthm(@integration.thm("INTEGRABLE_SPIKE_INTERIOR"))
   })
-  log.attempt("NEUTRAL_AND", () => sthm(@integration.neutral_and()))
-  log.attempt("MONOIDAL_AND", () => sthm(@integration.monoidal_and()))
-  log.attempt("ITERATE_AND", () => sthm(@integration.iterate_and()))
+  log.attempt("NEUTRAL_AND", () => sthm(@integration.thm("NEUTRAL_AND")))
+  log.attempt("MONOIDAL_AND", () => sthm(@integration.thm("MONOIDAL_AND")))
+  log.attempt("ITERATE_AND", () => sthm(@integration.thm("ITERATE_AND")))
   log.attempt("OPERATIVE_DIVISION_AND", () => {
-    sthm(@integration.operative_division_and())
+    sthm(@integration.thm("OPERATIVE_DIVISION_AND"))
   })
   log.attempt("OPERATIVE_APPROXIMABLE", () => {
-    sthm(@integration.operative_approximable())
+    sthm(@integration.thm("OPERATIVE_APPROXIMABLE"))
   })
   log.attempt("APPROXIMABLE_ON_DIVISION", () => {
-    sthm(@integration.approximable_on_division())
+    sthm(@integration.thm("APPROXIMABLE_ON_DIVISION"))
   })
   log.attempt("INTEGRABLE_CONTINUOUS", () => {
-    sthm(@integration.integrable_continuous())
+    sthm(@integration.thm("INTEGRABLE_CONTINUOUS"))
   })
-  log.attempt("OPERATIVE_1_LT", () => sthm(@integration.operative_1_lt()))
-  log.attempt("OPERATIVE_1_LE", () => sthm(@integration.operative_1_le()))
+  log.attempt("OPERATIVE_1_LT", () => sthm(@integration.thm("OPERATIVE_1_LT")))
+  log.attempt("OPERATIVE_1_LE", () => sthm(@integration.thm("OPERATIVE_1_LE")))
   log.attempt("ADDITIVE_DIVISION_1", () => {
-    sthm(@integration.additive_division_1())
+    sthm(@integration.thm("ADDITIVE_DIVISION_1"))
   })
   log.attempt("ADDITIVE_TAGGED_DIVISION_1", () => {
-    sthm(@integration.additive_tagged_division_1())
+    sthm(@integration.thm("ADDITIVE_TAGGED_DIVISION_1"))
   })
   log.attempt("HAS_INTEGRAL_FACTOR_CONTENT", () => {
-    sthm(@integration.has_integral_factor_content())
+    sthm(@integration.thm("HAS_INTEGRAL_FACTOR_CONTENT"))
   })
-  log.attempt("GAUGE_MODIFY", () => sthm(@integration.gauge_modify()))
+  log.attempt("GAUGE_MODIFY", () => sthm(@integration.thm("GAUGE_MODIFY")))
   log.attempt("OPERATIVE_INTEGRABLE", () => {
-    sthm(@integration.operative_integrable())
+    sthm(@integration.thm("OPERATIVE_INTEGRABLE"))
   })
   log.attempt("INTEGRABLE_SUBINTERVAL", () => {
-    sthm(@integration.integrable_subinterval())
+    sthm(@integration.thm("INTEGRABLE_SUBINTERVAL"))
   })
   log.attempt("HAS_INTEGRAL_COMBINE", () => {
-    sthm(@integration.has_integral_combine())
+    sthm(@integration.thm("HAS_INTEGRAL_COMBINE"))
   })
-  log.attempt("INTEGRAL_COMBINE", () => sthm(@integration.integral_combine()))
+  log.attempt("INTEGRAL_COMBINE", () => sthm(@integration.thm("INTEGRAL_COMBINE")))
   log.attempt("INTEGRABLE_COMBINE", () => {
-    sthm(@integration.integrable_combine())
+    sthm(@integration.thm("INTEGRABLE_COMBINE"))
   })
   log.attempt("INTEGRABLE_ON_LITTLE_SUBINTERVALS", () => {
-    sthm(@integration.integrable_on_little_subintervals())
+    sthm(@integration.thm("INTEGRABLE_ON_LITTLE_SUBINTERVALS"))
   })
   log.attempt("INTEGRAL_HAS_VECTOR_DERIVATIVE_POINTWISE", () => {
-    sthm(@integration.integral_has_vector_derivative_pointwise())
+    sthm(@integration.thm("INTEGRAL_HAS_VECTOR_DERIVATIVE_POINTWISE"))
   })
   log.attempt("INTEGRAL_HAS_VECTOR_DERIVATIVE", () => {
-    sthm(@integration.integral_has_vector_derivative())
+    sthm(@integration.thm("INTEGRAL_HAS_VECTOR_DERIVATIVE"))
   })
   log.attempt("ANTIDERIVATIVE_CONTINUOUS", () => {
-    sthm(@integration.antiderivative_continuous())
+    sthm(@integration.thm("ANTIDERIVATIVE_CONTINUOUS"))
   })
   log.attempt("HAS_INTEGRAL_RESTRICT_OPEN_SUBINTERVAL", () => {
-    sthm(@integration.has_integral_restrict_open_subinterval())
+    sthm(@integration.thm("HAS_INTEGRAL_RESTRICT_OPEN_SUBINTERVAL"))
   })
   log.attempt("HAS_INTEGRAL_RESTRICT_CLOSED_SUBINTERVAL", () => {
-    sthm(@integration.has_integral_restrict_closed_subinterval())
+    sthm(@integration.thm("HAS_INTEGRAL_RESTRICT_CLOSED_SUBINTERVAL"))
   })
   log.attempt("HAS_INTEGRAL_RESTRICT_CLOSED_SUBINTERVALS_EQ", () => {
-    sthm(@integration.has_integral_restrict_closed_subintervals_eq())
+    sthm(@integration.thm("HAS_INTEGRAL_RESTRICT_CLOSED_SUBINTERVALS_EQ"))
   })
-  log.attempt("HAS_INTEGRAL", () => sthm(@integration.has_integral_v1()))
+  log.attempt("HAS_INTEGRAL", () => sthm(@integration.thm("HAS_INTEGRAL")))
   log.attempt("HAS_INTEGRAL_RESTRICT", () => {
-    sthm(@integration.has_integral_restrict())
+    sthm(@integration.thm("HAS_INTEGRAL_RESTRICT"))
   })
-  log.attempt("INTEGRAL_RESTRICT", () => sthm(@integration.integral_restrict()))
+  log.attempt("INTEGRAL_RESTRICT", () => sthm(@integration.thm("INTEGRAL_RESTRICT")))
   log.attempt("INTEGRABLE_RESTRICT", () => {
-    sthm(@integration.integrable_restrict())
+    sthm(@integration.thm("INTEGRABLE_RESTRICT"))
   })
   log.attempt("HAS_INTEGRAL_RESTRICT_UNIV", () => {
-    sthm(@integration.has_integral_restrict_univ())
+    sthm(@integration.thm("HAS_INTEGRAL_RESTRICT_UNIV"))
   })
   log.attempt("INTEGRAL_RESTRICT_UNIV", () => {
-    sthm(@integration.integral_restrict_univ())
+    sthm(@integration.thm("INTEGRAL_RESTRICT_UNIV"))
   })
   log.attempt("INTEGRABLE_RESTRICT_UNIV", () => {
-    sthm(@integration.integrable_restrict_univ())
+    sthm(@integration.thm("INTEGRABLE_RESTRICT_UNIV"))
   })
   log.attempt("HAS_INTEGRAL_RESTRICT_INTER", () => {
-    sthm(@integration.has_integral_restrict_inter())
+    sthm(@integration.thm("HAS_INTEGRAL_RESTRICT_INTER"))
   })
   log.attempt("INTEGRAL_RESTRICT_INTER", () => {
-    sthm(@integration.integral_restrict_inter())
+    sthm(@integration.thm("INTEGRAL_RESTRICT_INTER"))
   })
   log.attempt("INTEGRABLE_RESTRICT_INTER", () => {
-    sthm(@integration.integrable_restrict_inter())
+    sthm(@integration.thm("INTEGRABLE_RESTRICT_INTER"))
   })
   log.attempt("HAS_INTEGRAL_ON_SUPERSET", () => {
-    sthm(@integration.has_integral_on_superset())
+    sthm(@integration.thm("HAS_INTEGRAL_ON_SUPERSET"))
   })
   log.attempt("INTEGRABLE_ON_SUPERSET", () => {
-    sthm(@integration.integrable_on_superset())
+    sthm(@integration.thm("INTEGRABLE_ON_SUPERSET"))
   })
   log.attempt("NEGLIGIBLE_ON_INTERVALS", () => {
-    sthm(@integration.negligible_on_intervals())
+    sthm(@integration.thm("NEGLIGIBLE_ON_INTERVALS"))
   })
   log.attempt("NEGLIGIBLE_BOUNDED_SUBSETS", () => {
-    sthm(@integration.negligible_bounded_subsets())
+    sthm(@integration.thm("NEGLIGIBLE_BOUNDED_SUBSETS"))
   })
   log.attempt("NEGLIGIBLE_ON_COUNTABLE_INTERVALS", () => {
-    sthm(@integration.negligible_on_countable_intervals())
+    sthm(@integration.thm("NEGLIGIBLE_ON_COUNTABLE_INTERVALS"))
   })
   log.attempt("HAS_INTEGRAL_SPIKE_SET_EQ", () => {
-    sthm(@integration.has_integral_spike_set_eq())
+    sthm(@integration.thm("HAS_INTEGRAL_SPIKE_SET_EQ"))
   })
   log.attempt("HAS_INTEGRAL_SPIKE_SET", () => {
-    sthm(@integration.has_integral_spike_set())
+    sthm(@integration.thm("HAS_INTEGRAL_SPIKE_SET"))
   })
   log.attempt("INTEGRABLE_SPIKE_SET", () => {
-    sthm(@integration.integrable_spike_set())
+    sthm(@integration.thm("INTEGRABLE_SPIKE_SET"))
   })
   log.attempt("INTEGRABLE_SPIKE_SET_EQ", () => {
-    sthm(@integration.integrable_spike_set_eq())
+    sthm(@integration.thm("INTEGRABLE_SPIKE_SET_EQ"))
   })
   log.attempt("INTEGRAL_SPIKE_SET", () => {
-    sthm(@integration.integral_spike_set())
+    sthm(@integration.thm("INTEGRAL_SPIKE_SET"))
   })
   log.attempt("HAS_INTEGRAL_INTERIOR", () => {
-    sthm(@integration.has_integral_interior())
+    sthm(@integration.thm("HAS_INTEGRAL_INTERIOR"))
   })
   log.attempt("HAS_INTEGRAL_CLOSURE", () => {
-    sthm(@integration.has_integral_closure())
+    sthm(@integration.thm("HAS_INTEGRAL_CLOSURE"))
   })
-  log.attempt("INTEGRABLE_CASES", () => sthm(@integration.integrable_cases()))
+  log.attempt("INTEGRABLE_CASES", () => sthm(@integration.thm("INTEGRABLE_CASES")))
   log.attempt("HAS_INTEGRAL_TWIDDLE", () => {
-    sthm(@integration.has_integral_twiddle())
+    sthm(@integration.thm("HAS_INTEGRAL_TWIDDLE"))
   })
   log.attempt("HAS_INTEGRAL_TWIDDLE_GEN", () => {
-    sthm(@integration.has_integral_twiddle_gen())
+    sthm(@integration.thm("HAS_INTEGRAL_TWIDDLE_GEN"))
   })
   log.attempt("HAS_INTEGRAL_TWIZZLE_INTERVAL", () => {
-    sthm(@integration.has_integral_twizzle_interval())
+    sthm(@integration.thm("HAS_INTEGRAL_TWIZZLE_INTERVAL"))
   })
   log.attempt("HAS_INTEGRAL_TWIZZLE", () => {
-    sthm(@integration.has_integral_twizzle())
+    sthm(@integration.thm("HAS_INTEGRAL_TWIZZLE"))
   })
   log.attempt("HAS_INTEGRAL_TWIZZLE_EQ", () => {
-    sthm(@integration.has_integral_twizzle_eq())
+    sthm(@integration.thm("HAS_INTEGRAL_TWIZZLE_EQ"))
   })
   log.attempt("INTEGRABLE_TWIZZLE_EQ", () => {
-    sthm(@integration.integrable_twizzle_eq())
+    sthm(@integration.thm("INTEGRABLE_TWIZZLE_EQ"))
   })
   log.attempt("INTEGRAL_TWIZZLE_EQ", () => {
-    sthm(@integration.integral_twizzle_eq())
+    sthm(@integration.thm("INTEGRAL_TWIZZLE_EQ"))
   })
   log.attempt("HAS_INTEGRAL_PASTECART_SYM_ALT", () => {
-    sthm(@integration.has_integral_pastecart_sym_alt())
+    sthm(@integration.thm("HAS_INTEGRAL_PASTECART_SYM_ALT"))
   })
   log.attempt("HAS_INTEGRAL_PASTECART_SYM", () => {
-    sthm(@integration.has_integral_pastecart_sym())
+    sthm(@integration.thm("HAS_INTEGRAL_PASTECART_SYM"))
   })
   log.attempt("INTEGRAL_PASTECART_SYM", () => {
-    sthm(@integration.integral_pastecart_sym())
+    sthm(@integration.thm("INTEGRAL_PASTECART_SYM"))
   })
   log.attempt("INTEGRABLE_PASTECART_SYM", () => {
-    sthm(@integration.integrable_pastecart_sym())
+    sthm(@integration.thm("INTEGRABLE_PASTECART_SYM"))
   })
   log.attempt("INTERVAL_IMAGE_AFFINITY_INTERVAL", () => {
-    sthm(@integration.interval_image_affinity_interval())
+    sthm(@integration.thm("INTERVAL_IMAGE_AFFINITY_INTERVAL"))
   })
   log.attempt("CONTENT_IMAGE_AFFINITY_INTERVAL", () => {
-    sthm(@integration.content_image_affinity_interval())
+    sthm(@integration.thm("CONTENT_IMAGE_AFFINITY_INTERVAL"))
   })
   log.attempt("HAS_INTEGRAL_AFFINITY", () => {
-    sthm(@integration.has_integral_affinity())
+    sthm(@integration.thm("HAS_INTEGRAL_AFFINITY"))
   })
   log.attempt("INTEGRABLE_AFFINITY", () => {
-    sthm(@integration.integrable_affinity())
+    sthm(@integration.thm("INTEGRABLE_AFFINITY"))
   })
   log.attempt("CONTENT_IMAGE_STRETCH_INTERVAL", () => {
-    sthm(@integration.content_image_stretch_interval())
+    sthm(@integration.thm("CONTENT_IMAGE_STRETCH_INTERVAL"))
   })
   log.attempt("HAS_INTEGRAL_STRETCH", () => {
-    sthm(@integration.has_integral_stretch())
+    sthm(@integration.thm("HAS_INTEGRAL_STRETCH"))
   })
   log.attempt("INTEGRABLE_STRETCH", () => {
-    sthm(@integration.integrable_stretch())
+    sthm(@integration.thm("INTEGRABLE_STRETCH"))
   })
   log.attempt("HAS_INTEGRAL_REFLECT_LEMMA", () => {
-    sthm(@integration.has_integral_reflect_lemma())
+    sthm(@integration.thm("HAS_INTEGRAL_REFLECT_LEMMA"))
   })
   log.attempt("HAS_INTEGRAL_REFLECT", () => {
-    sthm(@integration.has_integral_reflect())
+    sthm(@integration.thm("HAS_INTEGRAL_REFLECT"))
   })
   log.attempt("INTEGRABLE_REFLECT", () => {
-    sthm(@integration.integrable_reflect())
+    sthm(@integration.thm("INTEGRABLE_REFLECT"))
   })
-  log.attempt("INTEGRAL_REFLECT", () => sthm(@integration.integral_reflect()))
+  log.attempt("INTEGRAL_REFLECT", () => sthm(@integration.thm("INTEGRAL_REFLECT")))
   log.attempt("HAS_INTEGRAL_TRANSLATION", () => {
-    sthm(@integration.has_integral_translation())
+    sthm(@integration.thm("HAS_INTEGRAL_TRANSLATION"))
   })
   log.attempt("INTEGRAL_TRANSLATION", () => {
-    sthm(@integration.integral_translation())
+    sthm(@integration.thm("INTEGRAL_TRANSLATION"))
   })
   log.attempt("INTEGRABLE_TRANSLATION", () => {
-    sthm(@integration.integrable_translation())
+    sthm(@integration.thm("INTEGRABLE_TRANSLATION"))
   })
   log.attempt("DIVISION_COMMON_POINT_BOUND", () => {
-    sthm(@integration.division_common_point_bound())
+    sthm(@integration.thm("DIVISION_COMMON_POINT_BOUND"))
   })
   log.attempt("TAGGED_PARTIAL_DIVISION_COMMON_POINT_BOUND", () => {
-    sthm(@integration.tagged_partial_division_common_point_bound())
+    sthm(@integration.thm("TAGGED_PARTIAL_DIVISION_COMMON_POINT_BOUND"))
   })
   log.attempt("TAGGED_PARTIAL_DIVISION_COMMON_TAGS", () => {
-    sthm(@integration.tagged_partial_division_common_tags())
+    sthm(@integration.thm("TAGGED_PARTIAL_DIVISION_COMMON_TAGS"))
   })
   log.attempt("HAS_INTEGRAL_DROP_POS_AE", () => {
-    sthm(@integration.has_integral_drop_pos_ae())
+    sthm(@integration.thm("HAS_INTEGRAL_DROP_POS_AE"))
   })
   log.attempt("INTEGRAL_DROP_POS_AE", () => {
-    sthm(@integration.integral_drop_pos_ae())
+    sthm(@integration.thm("INTEGRAL_DROP_POS_AE"))
   })
   log.attempt("HAS_INTEGRAL_SUBSET_COMPONENT_LE", () => {
-    sthm(@integration.has_integral_subset_component_le())
+    sthm(@integration.thm("HAS_INTEGRAL_SUBSET_COMPONENT_LE"))
   })
   log.attempt("INTEGRAL_SUBSET_COMPONENT_LE", () => {
-    sthm(@integration.integral_subset_component_le())
+    sthm(@integration.thm("INTEGRAL_SUBSET_COMPONENT_LE"))
   })
   log.attempt("HAS_INTEGRAL_SUBSET_DROP_LE", () => {
-    sthm(@integration.has_integral_subset_drop_le())
+    sthm(@integration.thm("HAS_INTEGRAL_SUBSET_DROP_LE"))
   })
   log.attempt("INTEGRAL_SUBSET_DROP_LE", () => {
-    sthm(@integration.integral_subset_drop_le())
+    sthm(@integration.thm("INTEGRAL_SUBSET_DROP_LE"))
   })
   log.attempt("INTEGRAL_SUBSET_DROP_LE_AE", () => {
-    sthm(@integration.integral_subset_drop_le_ae())
+    sthm(@integration.thm("INTEGRAL_SUBSET_DROP_LE_AE"))
   })
-  log.attempt("HAS_INTEGRAL_ALT", () => sthm(@integration.has_integral_alt_v1()))
-  log.attempt("INTEGRABLE_ALT", () => sthm(@integration.integrable_alt()))
+  log.attempt("HAS_INTEGRAL_ALT", () => sthm(@integration.thm("HAS_INTEGRAL_ALT")))
+  log.attempt("INTEGRABLE_ALT", () => sthm(@integration.thm("INTEGRABLE_ALT")))
   log.attempt("INTEGRABLE_ALT_SUBSET", () => {
-    sthm(@integration.integrable_alt_subset())
+    sthm(@integration.thm("INTEGRABLE_ALT_SUBSET"))
   })
   log.attempt("INTEGRABLE_ON_SUBINTERVAL", () => {
-    sthm(@integration.integrable_on_subinterval())
+    sthm(@integration.thm("INTEGRABLE_ON_SUBINTERVAL"))
   })
-  log.attempt("INTEGRAL_SPLIT", () => sthm(@integration.integral_split()))
+  log.attempt("INTEGRAL_SPLIT", () => sthm(@integration.thm("INTEGRAL_SPLIT")))
   log.attempt("INTEGRAL_SPLIT_SIGNED", () => {
-    sthm(@integration.integral_split_signed())
+    sthm(@integration.thm("INTEGRAL_SPLIT_SIGNED"))
   })
   log.attempt("INTEGRAL_INTERVALS_INCLUSION_EXCLUSION", () => {
-    sthm(@integration.integral_intervals_inclusion_exclusion())
+    sthm(@integration.thm("INTEGRAL_INTERVALS_INCLUSION_EXCLUSION"))
   })
   log.attempt("INTEGRAL_INTERVALS_DIFF_INCLUSION_EXCLUSION", () => {
-    sthm(@integration.integral_intervals_diff_inclusion_exclusion())
+    sthm(@integration.thm("INTEGRAL_INTERVALS_DIFF_INCLUSION_EXCLUSION"))
   })
   log.attempt("INTEGRAL_INTERVALS_INCLUSION_EXCLUSION_RIGHT", () => {
-    sthm(@integration.integral_intervals_inclusion_exclusion_right())
+    sthm(@integration.thm("INTEGRAL_INTERVALS_INCLUSION_EXCLUSION_RIGHT"))
   })
   log.attempt("INTEGRAL_INTERVALS_INCLUSION_EXCLUSION_LEFT", () => {
-    sthm(@integration.integral_intervals_inclusion_exclusion_left())
+    sthm(@integration.thm("INTEGRAL_INTERVALS_INCLUSION_EXCLUSION_LEFT"))
   })
   log.attempt("HAS_INTEGRAL_REFLECT_GEN", () => {
-    sthm(@integration.has_integral_reflect_gen())
+    sthm(@integration.thm("HAS_INTEGRAL_REFLECT_GEN"))
   })
   log.attempt("INTEGRABLE_REFLECT_GEN", () => {
-    sthm(@integration.integrable_reflect_gen())
+    sthm(@integration.thm("INTEGRABLE_REFLECT_GEN"))
   })
   log.attempt("INTEGRAL_REFLECT_GEN", () => {
-    sthm(@integration.integral_reflect_gen())
+    sthm(@integration.thm("INTEGRAL_REFLECT_GEN"))
   })
   log.attempt("INTEGRABLE_STRADDLE_INTERVAL", () => {
-    sthm(@integration.integrable_straddle_interval())
+    sthm(@integration.thm("INTEGRABLE_STRADDLE_INTERVAL"))
   })
   log.attempt("INTEGRABLE_STRADDLE", () => {
-    sthm(@integration.integrable_straddle())
+    sthm(@integration.thm("INTEGRABLE_STRADDLE"))
   })
   log.attempt("HAS_INTEGRAL_STRADDLE_NULL", () => {
-    sthm(@integration.has_integral_straddle_null())
+    sthm(@integration.thm("HAS_INTEGRAL_STRADDLE_NULL"))
   })
   log.attempt("HAS_INTEGRAL_UNION", () => {
-    sthm(@integration.has_integral_union())
+    sthm(@integration.thm("HAS_INTEGRAL_UNION"))
   })
-  log.attempt("INTEGRAL_UNION", () => sthm(@integration.integral_union()))
-  log.attempt("INTEGRABLE_UNION", () => sthm(@integration.integrable_union()))
+  log.attempt("INTEGRAL_UNION", () => sthm(@integration.thm("INTEGRAL_UNION")))
+  log.attempt("INTEGRABLE_UNION", () => sthm(@integration.thm("INTEGRABLE_UNION")))
   log.attempt("INTEGRABLE_UNION_EQ", () => {
-    sthm(@integration.integrable_union_eq())
+    sthm(@integration.thm("INTEGRABLE_UNION_EQ"))
   })
   log.attempt("HAS_INTEGRAL_UNIONS_IMAGE", () => {
-    sthm(@integration.has_integral_unions_image())
+    sthm(@integration.thm("HAS_INTEGRAL_UNIONS_IMAGE"))
   })
   log.attempt("HAS_INTEGRAL_UNIONS", () => {
-    sthm(@integration.has_integral_unions())
+    sthm(@integration.thm("HAS_INTEGRAL_UNIONS"))
   })
   log.attempt("INTEGRABLE_UNIONS_IMAGE", () => {
-    sthm(@integration.integrable_unions_image())
+    sthm(@integration.thm("INTEGRABLE_UNIONS_IMAGE"))
   })
-  log.attempt("INTEGRABLE_UNIONS", () => sthm(@integration.integrable_unions()))
-  log.attempt("HAS_INTEGRAL_DIFF", () => sthm(@integration.has_integral_diff()))
-  log.attempt("INTEGRAL_DIFF", () => sthm(@integration.integral_diff()))
-  log.attempt("INTEGRABLE_DIFF", () => sthm(@integration.integrable_diff()))
+  log.attempt("INTEGRABLE_UNIONS", () => sthm(@integration.thm("INTEGRABLE_UNIONS")))
+  log.attempt("HAS_INTEGRAL_DIFF", () => sthm(@integration.thm("HAS_INTEGRAL_DIFF")))
+  log.attempt("INTEGRAL_DIFF", () => sthm(@integration.thm("INTEGRAL_DIFF")))
+  log.attempt("INTEGRABLE_DIFF", () => sthm(@integration.thm("INTEGRABLE_DIFF")))
   log.attempt("INTEGRABLE_ON_SUBINTERVAL_GEN", () => {
-    sthm(@integration.integrable_on_subinterval_gen())
+    sthm(@integration.thm("INTEGRABLE_ON_SUBINTERVAL_GEN"))
   })
   log.attempt("INTEGRABLE_ON_SUBSET", () => {
-    sthm(@integration.integrable_on_subset())
+    sthm(@integration.thm("INTEGRABLE_ON_SUBSET"))
   })
   log.attempt("HAS_INTEGRAL_COMBINE_DIVISION", () => {
-    sthm(@integration.has_integral_combine_division())
+    sthm(@integration.thm("HAS_INTEGRAL_COMBINE_DIVISION"))
   })
   log.attempt("INTEGRAL_COMBINE_DIVISION_BOTTOMUP", () => {
-    sthm(@integration.integral_combine_division_bottomup())
+    sthm(@integration.thm("INTEGRAL_COMBINE_DIVISION_BOTTOMUP"))
   })
   log.attempt("HAS_INTEGRAL_COMBINE_DIVISION_TOPDOWN", () => {
-    sthm(@integration.has_integral_combine_division_topdown())
+    sthm(@integration.thm("HAS_INTEGRAL_COMBINE_DIVISION_TOPDOWN"))
   })
   log.attempt("INTEGRAL_COMBINE_DIVISION_TOPDOWN", () => {
-    sthm(@integration.integral_combine_division_topdown())
+    sthm(@integration.thm("INTEGRAL_COMBINE_DIVISION_TOPDOWN"))
   })
   log.attempt("INTEGRABLE_COMBINE_DIVISION", () => {
-    sthm(@integration.integrable_combine_division())
+    sthm(@integration.thm("INTEGRABLE_COMBINE_DIVISION"))
   })
   log.attempt("INTEGRABLE_ON_SUBDIVISION", () => {
-    sthm(@integration.integrable_on_subdivision())
+    sthm(@integration.thm("INTEGRABLE_ON_SUBDIVISION"))
   })
   log.attempt("HAS_INTEGRAL_COMBINE_TAGGED_DIVISION", () => {
-    sthm(@integration.has_integral_combine_tagged_division())
+    sthm(@integration.thm("HAS_INTEGRAL_COMBINE_TAGGED_DIVISION"))
   })
   log.attempt("INTEGRAL_COMBINE_TAGGED_DIVISION_BOTTOMUP", () => {
-    sthm(@integration.integral_combine_tagged_division_bottomup())
+    sthm(@integration.thm("INTEGRAL_COMBINE_TAGGED_DIVISION_BOTTOMUP"))
   })
   log.attempt("HAS_INTEGRAL_COMBINE_TAGGED_DIVISION_TOPDOWN", () => {
-    sthm(@integration.has_integral_combine_tagged_division_topdown())
+    sthm(@integration.thm("HAS_INTEGRAL_COMBINE_TAGGED_DIVISION_TOPDOWN"))
   })
   log.attempt("INTEGRAL_COMBINE_TAGGED_DIVISION_TOPDOWN", () => {
-    sthm(@integration.integral_combine_tagged_division_topdown())
+    sthm(@integration.thm("INTEGRAL_COMBINE_TAGGED_DIVISION_TOPDOWN"))
   })
   log.attempt("HENSTOCK_LEMMA_PART1", () => {
-    sthm(@integration.henstock_lemma_part1())
+    sthm(@integration.thm("HENSTOCK_LEMMA_PART1"))
   })
   log.attempt("HENSTOCK_LEMMA_PART2", () => {
-    sthm(@integration.henstock_lemma_part2())
+    sthm(@integration.thm("HENSTOCK_LEMMA_PART2"))
   })
-  log.attempt("HENSTOCK_LEMMA", () => sthm(@integration.henstock_lemma()))
+  log.attempt("HENSTOCK_LEMMA", () => sthm(@integration.thm("HENSTOCK_LEMMA")))
   log.attempt("MONOTONE_CONVERGENCE_INTERVAL", () => {
-    sthm(@integration.monotone_convergence_interval())
+    sthm(@integration.thm("MONOTONE_CONVERGENCE_INTERVAL"))
   })
   log.attempt("MONOTONE_CONVERGENCE_INCREASING", () => {
-    sthm(@integration.monotone_convergence_increasing())
+    sthm(@integration.thm("MONOTONE_CONVERGENCE_INCREASING"))
   })
   log.attempt("MONOTONE_CONVERGENCE_DECREASING", () => {
-    sthm(@integration.monotone_convergence_decreasing())
+    sthm(@integration.thm("MONOTONE_CONVERGENCE_DECREASING"))
   })
   log.attempt("MONOTONE_CONVERGENCE_INCREASING_AE", () => {
-    sthm(@integration.monotone_convergence_increasing_ae())
+    sthm(@integration.thm("MONOTONE_CONVERGENCE_INCREASING_AE"))
   })
   log.attempt("MONOTONE_CONVERGENCE_DECREASING_AE", () => {
-    sthm(@integration.monotone_convergence_decreasing_ae())
+    sthm(@integration.thm("MONOTONE_CONVERGENCE_DECREASING_AE"))
   })
   log.attempt("INTEGRAL_NORM_BOUND_INTEGRAL", () => {
-    sthm(@integration.integral_norm_bound_integral())
+    sthm(@integration.thm("INTEGRAL_NORM_BOUND_INTEGRAL"))
   })
   log.attempt("INTEGRAL_NORM_BOUND_INTEGRAL_COMPONENT", () => {
-    sthm(@integration.integral_norm_bound_integral_component())
+    sthm(@integration.thm("INTEGRAL_NORM_BOUND_INTEGRAL_COMPONENT"))
   })
   log.attempt("HAS_INTEGRAL_NORM_BOUND_INTEGRAL_COMPONENT", () => {
-    sthm(@integration.has_integral_norm_bound_integral_component())
+    sthm(@integration.thm("HAS_INTEGRAL_NORM_BOUND_INTEGRAL_COMPONENT"))
   })
   log.attempt("INTEGRABLE_ON_ALL_INTERVALS_INTEGRABLE_BOUND", () => {
-    sthm(@integration.integrable_on_all_intervals_integrable_bound())
+    sthm(@integration.thm("INTEGRABLE_ON_ALL_INTERVALS_INTEGRABLE_BOUND"))
   })
   log.attempt("HAS_INTEGRAL_LIM_AT_POSINFINITY", () => {
-    sthm(@integration.has_integral_lim_at_posinfinity())
+    sthm(@integration.thm("HAS_INTEGRAL_LIM_AT_POSINFINITY"))
   })
   log.attempt("HAS_INTEGRAL_LIM_AT_POSINFINITY_GEN", () => {
-    sthm(@integration.has_integral_lim_at_posinfinity_gen())
+    sthm(@integration.thm("HAS_INTEGRAL_LIM_AT_POSINFINITY_GEN"))
   })
   log.attempt("HAS_INTEGRAL_LIM_SEQUENTIALLY", () => {
-    sthm(@integration.has_integral_lim_sequentially())
+    sthm(@integration.thm("HAS_INTEGRAL_LIM_SEQUENTIALLY"))
   })
-  log.attempt("set_variation", () => sthm(@integration.set_variation()))
+  log.attempt("set_variation", () => sthm(@integration.thm("set_variation")))
   log.attempt("has_bounded_setvariation_on", () => {
-    sthm(@integration.has_bounded_setvariation_on())
+    sthm(@integration.thm("has_bounded_setvariation_on"))
   })
   log.attempt("SET_VARIATION_DEGENERATES", () => {
-    sthm(@integration.set_variation_degenerates())
+    sthm(@integration.thm("SET_VARIATION_DEGENERATES"))
   })
   log.attempt("HAS_BOUNDED_SETVARIATION_ON", () => {
-    sthm(@integration.has_bounded_setvariation_on_v1())
+    sthm(@integration.thm("HAS_BOUNDED_SETVARIATION_ON"))
   })
   log.attempt("HAS_BOUNDED_SET_VARIATION", () => {
-    sthm(@integration.has_bounded_set_variation())
+    sthm(@integration.thm("HAS_BOUNDED_SET_VARIATION"))
   })
   log.attempt("HAS_BOUNDED_SETVARIATION_COMPARISON", () => {
-    sthm(@integration.has_bounded_setvariation_comparison())
+    sthm(@integration.thm("HAS_BOUNDED_SETVARIATION_COMPARISON"))
   })
   log.attempt("HAS_BOUNDED_SETVARIATION_ON_EQ", () => {
-    sthm(@integration.has_bounded_setvariation_on_eq())
+    sthm(@integration.thm("HAS_BOUNDED_SETVARIATION_ON_EQ"))
   })
-  log.attempt("SET_VARIATION_EQ", () => sthm(@integration.set_variation_eq()))
+  log.attempt("SET_VARIATION_EQ", () => sthm(@integration.thm("SET_VARIATION_EQ")))
   log.attempt("HAS_BOUNDED_SETVARIATION_ON_COMPONENTWISE", () => {
-    sthm(@integration.has_bounded_setvariation_on_componentwise())
+    sthm(@integration.thm("HAS_BOUNDED_SETVARIATION_ON_COMPONENTWISE"))
   })
   log.attempt("HAS_BOUNDED_SETVARIATION_ON_LIFT_ABS", () => {
-    sthm(@integration.has_bounded_setvariation_on_lift_abs())
+    sthm(@integration.thm("HAS_BOUNDED_SETVARIATION_ON_LIFT_ABS"))
   })
   log.attempt("SETVARIATION_EQUAL_LEMMA", () => {
-    sthm(@integration.setvariation_equal_lemma())
+    sthm(@integration.thm("SETVARIATION_EQUAL_LEMMA"))
   })
   log.attempt("HAS_BOUNDED_SETVARIATION_ON_ELEMENTARY", () => {
-    sthm(@integration.has_bounded_setvariation_on_elementary())
+    sthm(@integration.thm("HAS_BOUNDED_SETVARIATION_ON_ELEMENTARY"))
   })
   log.attempt("HAS_BOUNDED_SETVARIATION_ON_INTERVAL", () => {
-    sthm(@integration.has_bounded_setvariation_on_interval())
+    sthm(@integration.thm("HAS_BOUNDED_SETVARIATION_ON_INTERVAL"))
   })
   log.attempt("HAS_BOUNDED_SETVARIATION_ON_UNIV", () => {
-    sthm(@integration.has_bounded_setvariation_on_univ())
+    sthm(@integration.thm("HAS_BOUNDED_SETVARIATION_ON_UNIV"))
   })
   log.attempt("HAS_BOUNDED_SETVARIATION_ON_SUBSET", () => {
-    sthm(@integration.has_bounded_setvariation_on_subset())
+    sthm(@integration.thm("HAS_BOUNDED_SETVARIATION_ON_SUBSET"))
   })
   log.attempt("HAS_BOUNDED_SETVARIATION_ON_IMP_BOUNDED_ON_SUBINTERVALS", () => {
-    sthm(@integration.has_bounded_setvariation_on_imp_bounded_on_subintervals())
+    sthm(@integration.thm("HAS_BOUNDED_SETVARIATION_ON_IMP_BOUNDED_ON_SUBINTERVALS"))
   })
   log.attempt("HAS_BOUNDED_SETVARIATION_ON_NORM", () => {
-    sthm(@integration.has_bounded_setvariation_on_norm())
+    sthm(@integration.thm("HAS_BOUNDED_SETVARIATION_ON_NORM"))
   })
   log.attempt("HAS_BOUNDED_SETVARIATION_ON_COMPOSE_LINEAR", () => {
-    sthm(@integration.has_bounded_setvariation_on_compose_linear())
+    sthm(@integration.thm("HAS_BOUNDED_SETVARIATION_ON_COMPOSE_LINEAR"))
   })
   log.attempt("HAS_BOUNDED_SETVARIATION_ON_0", () => {
-    sthm(@integration.has_bounded_setvariation_on_0())
+    sthm(@integration.thm("HAS_BOUNDED_SETVARIATION_ON_0"))
   })
-  log.attempt("SET_VARIATION_0", () => sthm(@integration.set_variation_0()))
+  log.attempt("SET_VARIATION_0", () => sthm(@integration.thm("SET_VARIATION_0")))
   log.attempt("HAS_BOUNDED_SETVARIATION_ON_CMUL", () => {
-    sthm(@integration.has_bounded_setvariation_on_cmul())
+    sthm(@integration.thm("HAS_BOUNDED_SETVARIATION_ON_CMUL"))
   })
   log.attempt("HAS_BOUNDED_SETVARIATION_ON_NEG", () => {
-    sthm(@integration.has_bounded_setvariation_on_neg())
+    sthm(@integration.thm("HAS_BOUNDED_SETVARIATION_ON_NEG"))
   })
   log.attempt("HAS_BOUNDED_SETVARIATION_ON_ADD", () => {
-    sthm(@integration.has_bounded_setvariation_on_add())
+    sthm(@integration.thm("HAS_BOUNDED_SETVARIATION_ON_ADD"))
   })
   log.attempt("HAS_BOUNDED_SETVARIATION_ON_SUB", () => {
-    sthm(@integration.has_bounded_setvariation_on_sub())
+    sthm(@integration.thm("HAS_BOUNDED_SETVARIATION_ON_SUB"))
   })
   log.attempt("HAS_BOUNDED_SETVARIATION_ON_MUL", () => {
-    sthm(@integration.has_bounded_setvariation_on_mul())
+    sthm(@integration.thm("HAS_BOUNDED_SETVARIATION_ON_MUL"))
   })
   log.attempt("HAS_BOUNDED_SETVARIATION_ON_NULL", () => {
-    sthm(@integration.has_bounded_setvariation_on_null())
+    sthm(@integration.thm("HAS_BOUNDED_SETVARIATION_ON_NULL"))
   })
   log.attempt("SET_VARIATION_ON_EMPTY", () => {
-    sthm(@integration.set_variation_on_empty())
+    sthm(@integration.thm("SET_VARIATION_ON_EMPTY"))
   })
   log.attempt("SET_VARIATION_ELEMENTARY_LEMMA", () => {
-    sthm(@integration.set_variation_elementary_lemma())
+    sthm(@integration.thm("SET_VARIATION_ELEMENTARY_LEMMA"))
   })
   log.attempt("SET_VARIATION_ON_ELEMENTARY", () => {
-    sthm(@integration.set_variation_on_elementary())
+    sthm(@integration.thm("SET_VARIATION_ON_ELEMENTARY"))
   })
   log.attempt("SET_VARIATION_ON_INTERVAL", () => {
-    sthm(@integration.set_variation_on_interval())
+    sthm(@integration.thm("SET_VARIATION_ON_INTERVAL"))
   })
   log.attempt("SET_VARIATION_INTERVAL_LEMMA", () => {
-    sthm(@integration.set_variation_interval_lemma())
+    sthm(@integration.thm("SET_VARIATION_INTERVAL_LEMMA"))
   })
   log.attempt("HAS_BOUNDED_SETVARIATION_WORKS", () => {
-    sthm(@integration.has_bounded_setvariation_works())
+    sthm(@integration.thm("HAS_BOUNDED_SETVARIATION_WORKS"))
   })
   log.attempt("HAS_BOUNDED_SETVARIATION_WORKS_ON_ELEMENTARY", () => {
-    sthm(@integration.has_bounded_setvariation_works_on_elementary())
+    sthm(@integration.thm("HAS_BOUNDED_SETVARIATION_WORKS_ON_ELEMENTARY"))
   })
   log.attempt("HAS_BOUNDED_SETVARIATION_WORKS_ON_INTERVAL", () => {
-    sthm(@integration.has_bounded_setvariation_works_on_interval())
+    sthm(@integration.thm("HAS_BOUNDED_SETVARIATION_WORKS_ON_INTERVAL"))
   })
   log.attempt("SET_VARIATION_UBOUND", () => {
-    sthm(@integration.set_variation_ubound())
+    sthm(@integration.thm("SET_VARIATION_UBOUND"))
   })
   log.attempt("SET_VARIATION_UBOUND_ON_INTERVAL", () => {
-    sthm(@integration.set_variation_ubound_on_interval())
+    sthm(@integration.thm("SET_VARIATION_UBOUND_ON_INTERVAL"))
   })
   log.attempt("SET_VARIATION_LBOUND", () => {
-    sthm(@integration.set_variation_lbound())
+    sthm(@integration.thm("SET_VARIATION_LBOUND"))
   })
   log.attempt("SET_VARIATION_LBOUND_ON_INTERVAL", () => {
-    sthm(@integration.set_variation_lbound_on_interval())
+    sthm(@integration.thm("SET_VARIATION_LBOUND_ON_INTERVAL"))
   })
-  log.attempt("SET_VARIATION", () => sthm(@integration.set_variation_v1()))
+  log.attempt("SET_VARIATION", () => sthm(@integration.thm("SET_VARIATION")))
   log.attempt("SET_VARIATION_WORKS_ON_INTERVAL", () => {
-    sthm(@integration.set_variation_works_on_interval())
+    sthm(@integration.thm("SET_VARIATION_WORKS_ON_INTERVAL"))
   })
   log.attempt("SET_VARIATION_POS_LE", () => {
-    sthm(@integration.set_variation_pos_le())
+    sthm(@integration.thm("SET_VARIATION_POS_LE"))
   })
   log.attempt("SET_VARIATION_CMUL", () => {
-    sthm(@integration.set_variation_cmul())
+    sthm(@integration.thm("SET_VARIATION_CMUL"))
   })
   log.attempt("SET_VARIATION_COMPARISON", () => {
-    sthm(@integration.set_variation_comparison())
+    sthm(@integration.thm("SET_VARIATION_COMPARISON"))
   })
   log.attempt("SET_VARIATION_GE_FUNCTION", () => {
-    sthm(@integration.set_variation_ge_function())
+    sthm(@integration.thm("SET_VARIATION_GE_FUNCTION"))
   })
   log.attempt("SET_VARIATION_ON_NULL", () => {
-    sthm(@integration.set_variation_on_null())
+    sthm(@integration.thm("SET_VARIATION_ON_NULL"))
   })
   log.attempt("SET_VARIATION_TRIANGLE", () => {
-    sthm(@integration.set_variation_triangle())
+    sthm(@integration.thm("SET_VARIATION_TRIANGLE"))
   })
   log.attempt("HAS_BOUNDED_SETVARIATION_ON_VSUM", () => {
-    sthm(@integration.has_bounded_setvariation_on_vsum())
+    sthm(@integration.thm("HAS_BOUNDED_SETVARIATION_ON_VSUM"))
   })
   log.attempt("SET_VARIATION_SUM_LE", () => {
-    sthm(@integration.set_variation_sum_le())
+    sthm(@integration.thm("SET_VARIATION_SUM_LE"))
   })
   log.attempt("BOUNDED_SET_VARIATION_ON_PASTECART", () => {
-    sthm(@integration.bounded_set_variation_on_pastecart())
+    sthm(@integration.thm("BOUNDED_SET_VARIATION_ON_PASTECART"))
   })
   log.attempt("BOUNDED_SET_VARIATION_FROM_PASTECART", () => {
-    sthm(@integration.bounded_set_variation_from_pastecart())
+    sthm(@integration.thm("BOUNDED_SET_VARIATION_FROM_PASTECART"))
   })
   log.attempt("HAS_BOUNDED_SETVARIATION_ON_PASTECART", () => {
-    sthm(@integration.has_bounded_setvariation_on_pastecart())
+    sthm(@integration.thm("HAS_BOUNDED_SETVARIATION_ON_PASTECART"))
   })
   log.attempt("OPERATIVE_LIFTED_SETVARIATION", () => {
-    sthm(@integration.operative_lifted_setvariation())
+    sthm(@integration.thm("OPERATIVE_LIFTED_SETVARIATION"))
   })
   log.attempt("OPERATIVE_HAS_BOUNDED_SETVARIATION_ON", () => {
-    sthm(@integration.operative_has_bounded_setvariation_on())
+    sthm(@integration.thm("OPERATIVE_HAS_BOUNDED_SETVARIATION_ON"))
   })
   log.attempt("HAS_BOUNDED_SETVARIATION_ON_DIVISION", () => {
-    sthm(@integration.has_bounded_setvariation_on_division())
+    sthm(@integration.thm("HAS_BOUNDED_SETVARIATION_ON_DIVISION"))
   })
   log.attempt("SET_VARIATION_ON_DIVISION", () => {
-    sthm(@integration.set_variation_on_division())
+    sthm(@integration.thm("SET_VARIATION_ON_DIVISION"))
   })
   log.attempt("SET_VARIATION_MONOTONE", () => {
-    sthm(@integration.set_variation_monotone())
+    sthm(@integration.thm("SET_VARIATION_MONOTONE"))
   })
   log.attempt("HAS_BOUNDED_SETVARIATION_REFLECT2_EQ", () => {
-    sthm(@integration.has_bounded_setvariation_reflect2_eq())
+    sthm(@integration.thm("HAS_BOUNDED_SETVARIATION_REFLECT2_EQ"))
   })
   log.attempt("SET_VARIATION_REFLECT2", () => {
-    sthm(@integration.set_variation_reflect2())
+    sthm(@integration.thm("SET_VARIATION_REFLECT2"))
   })
   log.attempt("HAS_BOUNDED_SETVARIATION_TRANSLATION2_EQ", () => {
-    sthm(@integration.has_bounded_setvariation_translation2_eq())
+    sthm(@integration.thm("HAS_BOUNDED_SETVARIATION_TRANSLATION2_EQ"))
   })
   log.attempt("SET_VARIATION_TRANSLATION2", () => {
-    sthm(@integration.set_variation_translation2())
+    sthm(@integration.thm("SET_VARIATION_TRANSLATION2"))
   })
   log.attempt("HAS_BOUNDED_SETVARIATION_TRANSLATION", () => {
-    sthm(@integration.has_bounded_setvariation_translation())
+    sthm(@integration.thm("HAS_BOUNDED_SETVARIATION_TRANSLATION"))
   })
   log.attempt("absolutely_integrable_on", () => {
-    sthm(@integration.absolutely_integrable_on())
+    sthm(@integration.thm("absolutely_integrable_on"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_IMP_INTEGRABLE", () => {
-    sthm(@integration.absolutely_integrable_imp_integrable())
+    sthm(@integration.thm("ABSOLUTELY_INTEGRABLE_IMP_INTEGRABLE"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_IMP_LIFT_NORM_INTEGRABLE", () => {
-    sthm(@integration.absolutely_integrable_imp_lift_norm_integrable())
+    sthm(@integration.thm("ABSOLUTELY_INTEGRABLE_IMP_LIFT_NORM_INTEGRABLE"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_RESTRICT_UNIV", () => {
-    sthm(@integration.absolutely_integrable_restrict_univ())
+    sthm(@integration.thm("ABSOLUTELY_INTEGRABLE_RESTRICT_UNIV"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_RESTRICT_INTER", () => {
-    sthm(@integration.absolutely_integrable_restrict_inter())
+    sthm(@integration.thm("ABSOLUTELY_INTEGRABLE_RESTRICT_INTER"))
   })
   log.attempt("HAS_ABSOLUTE_INTEGRAL", () => {
-    sthm(@integration.has_absolute_integral())
+    sthm(@integration.thm("HAS_ABSOLUTE_INTEGRAL"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_LE", () => {
-    sthm(@integration.absolutely_integrable_le())
+    sthm(@integration.thm("ABSOLUTELY_INTEGRABLE_LE"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_ON_NULL", () => {
-    sthm(@integration.absolutely_integrable_on_null())
+    sthm(@integration.thm("ABSOLUTELY_INTEGRABLE_ON_NULL"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_ON_EMPTY", () => {
-    sthm(@integration.absolutely_integrable_on_empty())
+    sthm(@integration.thm("ABSOLUTELY_INTEGRABLE_ON_EMPTY"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_0", () => {
-    sthm(@integration.absolutely_integrable_0())
+    sthm(@integration.thm("ABSOLUTELY_INTEGRABLE_0"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_CMUL", () => {
-    sthm(@integration.absolutely_integrable_cmul())
+    sthm(@integration.thm("ABSOLUTELY_INTEGRABLE_CMUL"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_CMUL_EQ", () => {
-    sthm(@integration.absolutely_integrable_cmul_eq())
+    sthm(@integration.thm("ABSOLUTELY_INTEGRABLE_CMUL_EQ"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_NEG", () => {
-    sthm(@integration.absolutely_integrable_neg())
+    sthm(@integration.thm("ABSOLUTELY_INTEGRABLE_NEG"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_NEG_EQ", () => {
-    sthm(@integration.absolutely_integrable_neg_eq())
+    sthm(@integration.thm("ABSOLUTELY_INTEGRABLE_NEG_EQ"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_NORM", () => {
-    sthm(@integration.absolutely_integrable_norm())
+    sthm(@integration.thm("ABSOLUTELY_INTEGRABLE_NORM"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_ABS_1", () => {
-    sthm(@integration.absolutely_integrable_abs_1())
+    sthm(@integration.thm("ABSOLUTELY_INTEGRABLE_ABS_1"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_ON_SUBINTERVAL", () => {
-    sthm(@integration.absolutely_integrable_on_subinterval())
+    sthm(@integration.thm("ABSOLUTELY_INTEGRABLE_ON_SUBINTERVAL"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_COMBINE", () => {
-    sthm(@integration.absolutely_integrable_combine())
+    sthm(@integration.thm("ABSOLUTELY_INTEGRABLE_COMBINE"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_ON_NEGLIGIBLE", () => {
-    sthm(@integration.absolutely_integrable_on_negligible())
+    sthm(@integration.thm("ABSOLUTELY_INTEGRABLE_ON_NEGLIGIBLE"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_SPIKE", () => {
-    sthm(@integration.absolutely_integrable_spike())
+    sthm(@integration.thm("ABSOLUTELY_INTEGRABLE_SPIKE"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_SPIKE_EQ", () => {
-    sthm(@integration.absolutely_integrable_spike_eq())
+    sthm(@integration.thm("ABSOLUTELY_INTEGRABLE_SPIKE_EQ"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_SPIKE_SET_EQ", () => {
-    sthm(@integration.absolutely_integrable_spike_set_eq())
+    sthm(@integration.thm("ABSOLUTELY_INTEGRABLE_SPIKE_SET_EQ"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_SPIKE_SET", () => {
-    sthm(@integration.absolutely_integrable_spike_set())
+    sthm(@integration.thm("ABSOLUTELY_INTEGRABLE_SPIKE_SET"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_EQ", () => {
-    sthm(@integration.absolutely_integrable_eq())
+    sthm(@integration.thm("ABSOLUTELY_INTEGRABLE_EQ"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_TWIZZLE_EQ", () => {
-    sthm(@integration.absolutely_integrable_twizzle_eq())
+    sthm(@integration.thm("ABSOLUTELY_INTEGRABLE_TWIZZLE_EQ"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_AFFINITY", () => {
-    sthm(@integration.absolutely_integrable_affinity())
+    sthm(@integration.thm("ABSOLUTELY_INTEGRABLE_AFFINITY"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_TRANSLATION", () => {
-    sthm(@integration.absolutely_integrable_translation())
+    sthm(@integration.thm("ABSOLUTELY_INTEGRABLE_TRANSLATION"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_REFLECT_GEN", () => {
-    sthm(@integration.absolutely_integrable_reflect_gen())
+    sthm(@integration.thm("ABSOLUTELY_INTEGRABLE_REFLECT_GEN"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_REFLECT", () => {
-    sthm(@integration.absolutely_integrable_reflect())
+    sthm(@integration.thm("ABSOLUTELY_INTEGRABLE_REFLECT"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_BOUNDED_SETVARIATION", () => {
-    sthm(@integration.absolutely_integrable_bounded_setvariation())
+    sthm(@integration.thm("ABSOLUTELY_INTEGRABLE_BOUNDED_SETVARIATION"))
   })
-  log.attempt("lemma", () => sthm(@integration.lemma()))
+  log.attempt("lemma", () => sthm(@integration.thm("lemma")))
   log.attempt("BOUNDED_SETVARIATION_ABSOLUTELY_INTEGRABLE_INTERVAL", () => {
-    sthm(@integration.bounded_setvariation_absolutely_integrable_interval())
+    sthm(@integration.thm("BOUNDED_SETVARIATION_ABSOLUTELY_INTEGRABLE_INTERVAL"))
   })
   log.attempt("BOUNDED_SETVARIATION_ABSOLUTELY_INTEGRABLE", () => {
-    sthm(@integration.bounded_setvariation_absolutely_integrable())
+    sthm(@integration.thm("BOUNDED_SETVARIATION_ABSOLUTELY_INTEGRABLE"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_BOUNDED_SETVARIATION_UNIV_EQ", () => {
-    sthm(@integration.absolutely_integrable_bounded_setvariation_univ_eq())
+    sthm(@integration.thm("ABSOLUTELY_INTEGRABLE_BOUNDED_SETVARIATION_UNIV_EQ"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_BOUNDED_SETVARIATION_EQ", () => {
-    sthm(@integration.absolutely_integrable_bounded_setvariation_eq())
+    sthm(@integration.thm("ABSOLUTELY_INTEGRABLE_BOUNDED_SETVARIATION_EQ"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_SET_VARIATION", () => {
-    sthm(@integration.absolutely_integrable_set_variation())
+    sthm(@integration.thm("ABSOLUTELY_INTEGRABLE_SET_VARIATION"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_CONST", () => {
-    sthm(@integration.absolutely_integrable_const())
+    sthm(@integration.thm("ABSOLUTELY_INTEGRABLE_CONST"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_ADD", () => {
-    sthm(@integration.absolutely_integrable_add())
+    sthm(@integration.thm("ABSOLUTELY_INTEGRABLE_ADD"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_SUB", () => {
-    sthm(@integration.absolutely_integrable_sub())
+    sthm(@integration.thm("ABSOLUTELY_INTEGRABLE_SUB"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_LINEAR", () => {
-    sthm(@integration.absolutely_integrable_linear())
+    sthm(@integration.thm("ABSOLUTELY_INTEGRABLE_LINEAR"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_VSUM", () => {
-    sthm(@integration.absolutely_integrable_vsum())
+    sthm(@integration.thm("ABSOLUTELY_INTEGRABLE_VSUM"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_ABS", () => {
-    sthm(@integration.absolutely_integrable_abs())
+    sthm(@integration.thm("ABSOLUTELY_INTEGRABLE_ABS"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_MAX", () => {
-    sthm(@integration.absolutely_integrable_max())
+    sthm(@integration.thm("ABSOLUTELY_INTEGRABLE_MAX"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_MAX_1", () => {
-    sthm(@integration.absolutely_integrable_max_1())
+    sthm(@integration.thm("ABSOLUTELY_INTEGRABLE_MAX_1"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_MIN", () => {
-    sthm(@integration.absolutely_integrable_min())
+    sthm(@integration.thm("ABSOLUTELY_INTEGRABLE_MIN"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_MIN_1", () => {
-    sthm(@integration.absolutely_integrable_min_1())
+    sthm(@integration.thm("ABSOLUTELY_INTEGRABLE_MIN_1"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_ABS_EQ", () => {
-    sthm(@integration.absolutely_integrable_abs_eq())
+    sthm(@integration.thm("ABSOLUTELY_INTEGRABLE_ABS_EQ"))
   })
   log.attempt("NONNEGATIVE_ABSOLUTELY_INTEGRABLE", () => {
-    sthm(@integration.nonnegative_absolutely_integrable())
+    sthm(@integration.thm("NONNEGATIVE_ABSOLUTELY_INTEGRABLE"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_INTEGRABLE_BOUND", () => {
-    sthm(@integration.absolutely_integrable_integrable_bound())
+    sthm(@integration.thm("ABSOLUTELY_INTEGRABLE_INTEGRABLE_BOUND"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_ABSOLUTELY_INTEGRABLE_BOUND", () => {
-    sthm(@integration.absolutely_integrable_absolutely_integrable_bound())
+    sthm(@integration.thm("ABSOLUTELY_INTEGRABLE_ABSOLUTELY_INTEGRABLE_BOUND"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_INF_1", () => {
-    sthm(@integration.absolutely_integrable_inf_1())
+    sthm(@integration.thm("ABSOLUTELY_INTEGRABLE_INF_1"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_SUP_1", () => {
-    sthm(@integration.absolutely_integrable_sup_1())
+    sthm(@integration.thm("ABSOLUTELY_INTEGRABLE_SUP_1"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_CONTINUOUS", () => {
-    sthm(@integration.absolutely_integrable_continuous())
+    sthm(@integration.thm("ABSOLUTELY_INTEGRABLE_CONTINUOUS"))
   })
   log.attempt("INTEGRABLE_MIN_CONST_1", () => {
-    sthm(@integration.integrable_min_const_1())
+    sthm(@integration.thm("INTEGRABLE_MIN_CONST_1"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_ABSOLUTELY_INTEGRABLE_COMPONENT_UBOUND", () => {
     sthm(
-      @integration.absolutely_integrable_absolutely_integrable_component_ubound(),
+      @integration.thm("ABSOLUTELY_INTEGRABLE_ABSOLUTELY_INTEGRABLE_COMPONENT_UBOUND"),
     )
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_ABSOLUTELY_INTEGRABLE_COMPONENT_LBOUND", () => {
     sthm(
-      @integration.absolutely_integrable_absolutely_integrable_component_lbound(),
+      @integration.thm("ABSOLUTELY_INTEGRABLE_ABSOLUTELY_INTEGRABLE_COMPONENT_LBOUND"),
     )
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_ABSOLUTELY_INTEGRABLE_DROP_UBOUND", () => {
-    sthm(@integration.absolutely_integrable_absolutely_integrable_drop_ubound())
+    sthm(@integration.thm("ABSOLUTELY_INTEGRABLE_ABSOLUTELY_INTEGRABLE_DROP_UBOUND"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_ABSOLUTELY_INTEGRABLE_DROP_LBOUND", () => {
-    sthm(@integration.absolutely_integrable_absolutely_integrable_drop_lbound())
+    sthm(@integration.thm("ABSOLUTELY_INTEGRABLE_ABSOLUTELY_INTEGRABLE_DROP_LBOUND"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_EQ_INTEGRABLE_POS", () => {
-    sthm(@integration.absolutely_integrable_eq_integrable_pos())
+    sthm(@integration.thm("ABSOLUTELY_INTEGRABLE_EQ_INTEGRABLE_POS"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_PASTECART_SYM", () => {
-    sthm(@integration.absolutely_integrable_pastecart_sym())
+    sthm(@integration.thm("ABSOLUTELY_INTEGRABLE_PASTECART_SYM"))
   })
   log.attempt("HAS_INTEGRAL_PASTECART_SYM_UNIV", () => {
-    sthm(@integration.has_integral_pastecart_sym_univ())
+    sthm(@integration.thm("HAS_INTEGRAL_PASTECART_SYM_UNIV"))
   })
   log.attempt("INTEGRAL_PASTECART_SYM_UNIV", () => {
-    sthm(@integration.integral_pastecart_sym_univ())
+    sthm(@integration.thm("INTEGRAL_PASTECART_SYM_UNIV"))
   })
   log.attempt("INTEGRABLE_PASTECART_SYM_UNIV", () => {
-    sthm(@integration.integrable_pastecart_sym_univ())
+    sthm(@integration.thm("INTEGRABLE_PASTECART_SYM_UNIV"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_PASTECART_SYM_UNIV", () => {
-    sthm(@integration.absolutely_integrable_pastecart_sym_univ())
+    sthm(@integration.thm("ABSOLUTELY_INTEGRABLE_PASTECART_SYM_UNIV"))
   })
   log.attempt("HAS_INTEGRAL_COMPONENTWISE", () => {
-    sthm(@integration.has_integral_componentwise())
+    sthm(@integration.thm("HAS_INTEGRAL_COMPONENTWISE"))
   })
   log.attempt("INTEGRABLE_COMPONENTWISE", () => {
-    sthm(@integration.integrable_componentwise())
+    sthm(@integration.thm("INTEGRABLE_COMPONENTWISE"))
   })
   log.attempt("INTEGRABLE_LIFT_COMPONENT", () => {
-    sthm(@integration.integrable_lift_component())
+    sthm(@integration.thm("INTEGRABLE_LIFT_COMPONENT"))
   })
   log.attempt("LIFT_INTEGRAL_COMPONENT", () => {
-    sthm(@integration.lift_integral_component())
+    sthm(@integration.thm("LIFT_INTEGRAL_COMPONENT"))
   })
   log.attempt("INTEGRAL_COMPONENT", () => {
-    sthm(@integration.integral_component())
+    sthm(@integration.thm("INTEGRAL_COMPONENT"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_COMPONENTWISE", () => {
-    sthm(@integration.absolutely_integrable_componentwise())
+    sthm(@integration.thm("ABSOLUTELY_INTEGRABLE_COMPONENTWISE"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_LIFT_COMPONENT", () => {
-    sthm(@integration.absolutely_integrable_lift_component())
+    sthm(@integration.thm("ABSOLUTELY_INTEGRABLE_LIFT_COMPONENT"))
   })
   log.attempt("DOMINATED_CONVERGENCE", () => {
-    sthm(@integration.dominated_convergence())
+    sthm(@integration.thm("DOMINATED_CONVERGENCE"))
   })
   log.attempt("DOMINATED_CONVERGENCE_INTEGRABLE", () => {
-    sthm(@integration.dominated_convergence_integrable())
+    sthm(@integration.thm("DOMINATED_CONVERGENCE_INTEGRABLE"))
   })
   log.attempt("DOMINATED_CONVERGENCE_ABSOLUTELY_INTEGRABLE", () => {
-    sthm(@integration.dominated_convergence_absolutely_integrable())
+    sthm(@integration.thm("DOMINATED_CONVERGENCE_ABSOLUTELY_INTEGRABLE"))
   })
   log.attempt("DOMINATED_CONVERGENCE_AE", () => {
-    sthm(@integration.dominated_convergence_ae())
+    sthm(@integration.thm("DOMINATED_CONVERGENCE_AE"))
   })
   log.attempt("INTEGRAL_COUNTABLE_UNIONS", () => {
-    sthm(@integration.integral_countable_unions())
+    sthm(@integration.thm("INTEGRAL_COUNTABLE_UNIONS"))
   })
   log.attempt("NEGLIGIBLE_ON_UNIV", () => {
-    sthm(@integration.negligible_on_univ())
+    sthm(@integration.thm("NEGLIGIBLE_ON_UNIV"))
   })
   log.attempt("NEGLIGIBLE_COUNTABLE_UNIONS", () => {
-    sthm(@integration.negligible_countable_unions())
+    sthm(@integration.thm("NEGLIGIBLE_COUNTABLE_UNIONS"))
   })
   log.attempt("HAS_INTEGRAL_NEGLIGIBLE_EQ", () => {
-    sthm(@integration.has_integral_negligible_eq())
+    sthm(@integration.thm("HAS_INTEGRAL_NEGLIGIBLE_EQ"))
   })
   log.attempt("INTEGRAL_ZERO_ON_SUBINTERVALS_IMP_ZERO_AE", () => {
-    sthm(@integration.integral_zero_on_subintervals_imp_zero_ae())
+    sthm(@integration.thm("INTEGRAL_ZERO_ON_SUBINTERVALS_IMP_ZERO_AE"))
   })
   log.attempt("NEGLIGIBLE_COUNTABLE", () => {
-    sthm(@integration.negligible_countable())
+    sthm(@integration.thm("NEGLIGIBLE_COUNTABLE"))
   })
   log.attempt("HAS_INTEGRAL_COMPONENT_LE_AE", () => {
-    sthm(@integration.has_integral_component_le_ae())
+    sthm(@integration.thm("HAS_INTEGRAL_COMPONENT_LE_AE"))
   })
   log.attempt("INTEGRAL_COMPONENT_LE_AE", () => {
-    sthm(@integration.integral_component_le_ae())
+    sthm(@integration.thm("INTEGRAL_COMPONENT_LE_AE"))
   })
   log.attempt("HAS_INTEGRAL_DROP_LE_AE", () => {
-    sthm(@integration.has_integral_drop_le_ae())
+    sthm(@integration.thm("HAS_INTEGRAL_DROP_LE_AE"))
   })
   log.attempt("INTEGRAL_DROP_LE_AE", () => {
-    sthm(@integration.integral_drop_le_ae())
+    sthm(@integration.thm("INTEGRAL_DROP_LE_AE"))
   })
   log.attempt("NONNEGATIVE_ABSOLUTELY_INTEGRABLE_AE", () => {
-    sthm(@integration.nonnegative_absolutely_integrable_ae())
+    sthm(@integration.thm("NONNEGATIVE_ABSOLUTELY_INTEGRABLE_AE"))
   })
   log.attempt("INTEGRAL_NORM_BOUND_INTEGRAL_AE", () => {
-    sthm(@integration.integral_norm_bound_integral_ae())
+    sthm(@integration.thm("INTEGRAL_NORM_BOUND_INTEGRAL_AE"))
   })
   log.attempt("BEPPO_LEVI_INCREASING", () => {
-    sthm(@integration.beppo_levi_increasing())
+    sthm(@integration.thm("BEPPO_LEVI_INCREASING"))
   })
   log.attempt("BEPPO_LEVI_DECREASING", () => {
-    sthm(@integration.beppo_levi_decreasing())
+    sthm(@integration.thm("BEPPO_LEVI_DECREASING"))
   })
   log.attempt("BEPPO_LEVI_MONOTONE_CONVERGENCE_INCREASING", () => {
-    sthm(@integration.beppo_levi_monotone_convergence_increasing())
+    sthm(@integration.thm("BEPPO_LEVI_MONOTONE_CONVERGENCE_INCREASING"))
   })
   log.attempt("BEPPO_LEVI_MONOTONE_CONVERGENCE_DECREASING", () => {
-    sthm(@integration.beppo_levi_monotone_convergence_decreasing())
+    sthm(@integration.thm("BEPPO_LEVI_MONOTONE_CONVERGENCE_DECREASING"))
   })
   log.attempt("BEPPO_LEVI_MONOTONE_CONVERGENCE_INCREASING_AE", () => {
-    sthm(@integration.beppo_levi_monotone_convergence_increasing_ae())
+    sthm(@integration.thm("BEPPO_LEVI_MONOTONE_CONVERGENCE_INCREASING_AE"))
   })
   log.attempt("BEPPO_LEVI_MONOTONE_CONVERGENCE_DECREASING_AE", () => {
-    sthm(@integration.beppo_levi_monotone_convergence_decreasing_ae())
+    sthm(@integration.thm("BEPPO_LEVI_MONOTONE_CONVERGENCE_DECREASING_AE"))
   })
-  log.attempt("FATOU", () => sthm(@integration.fatou()))
-  log.attempt("LIEB", () => sthm(@integration.lieb()))
-  log.attempt("FATOU_STRONG", () => sthm(@integration.fatou_strong()))
+  log.attempt("FATOU", () => sthm(@integration.thm("FATOU")))
+  log.attempt("LIEB", () => sthm(@integration.thm("LIEB")))
+  log.attempt("FATOU_STRONG", () => sthm(@integration.thm("FATOU_STRONG")))
   log.attempt("FUNDAMENTAL_THEOREM_OF_CALCULUS_BARTLE", () => {
-    sthm(@integration.fundamental_theorem_of_calculus_bartle())
+    sthm(@integration.thm("FUNDAMENTAL_THEOREM_OF_CALCULUS_BARTLE"))
   })
   log.attempt("FUNDAMENTAL_THEOREM_OF_CALCULUS_STRONG", () => {
-    sthm(@integration.fundamental_theorem_of_calculus_strong())
+    sthm(@integration.thm("FUNDAMENTAL_THEOREM_OF_CALCULUS_STRONG"))
   })
   log.attempt("FUNDAMENTAL_THEOREM_OF_CALCULUS_INTERIOR_STRONG", () => {
-    sthm(@integration.fundamental_theorem_of_calculus_interior_strong())
+    sthm(@integration.thm("FUNDAMENTAL_THEOREM_OF_CALCULUS_INTERIOR_STRONG"))
   })
   log.attempt("FUNDAMENTAL_THEOREM_OF_CALCULUS", () => {
-    sthm(@integration.fundamental_theorem_of_calculus())
+    sthm(@integration.thm("FUNDAMENTAL_THEOREM_OF_CALCULUS"))
   })
   log.attempt("FUNDAMENTAL_THEOREM_OF_CALCULUS_INTERIOR", () => {
-    sthm(@integration.fundamental_theorem_of_calculus_interior())
+    sthm(@integration.thm("FUNDAMENTAL_THEOREM_OF_CALCULUS_INTERIOR"))
   })
   log.attempt("ANTIDERIVATIVE_INTEGRAL_CONTINUOUS", () => {
-    sthm(@integration.antiderivative_integral_continuous())
+    sthm(@integration.thm("ANTIDERIVATIVE_INTEGRAL_CONTINUOUS"))
   })
   log.attempt("HAS_DERIVATIVE_ZERO_UNIQUE_STRONG_INTERVAL", () => {
-    sthm(@integration.has_derivative_zero_unique_strong_interval())
+    sthm(@integration.thm("HAS_DERIVATIVE_ZERO_UNIQUE_STRONG_INTERVAL"))
   })
   log.attempt("HAS_DERIVATIVE_ZERO_UNIQUE_STRONG_CONVEX", () => {
-    sthm(@integration.has_derivative_zero_unique_strong_convex())
+    sthm(@integration.thm("HAS_DERIVATIVE_ZERO_UNIQUE_STRONG_CONVEX"))
   })
   log.attempt("HAS_DERIVATIVE_ZERO_UNIQUE_STRONG_CONNECTED", () => {
-    sthm(@integration.has_derivative_zero_unique_strong_connected())
+    sthm(@integration.thm("HAS_DERIVATIVE_ZERO_UNIQUE_STRONG_CONNECTED"))
   })
   log.attempt("INTEGRATION_BY_PARTS", () => {
-    sthm(@integration.integration_by_parts())
+    sthm(@integration.thm("INTEGRATION_BY_PARTS"))
   })
   log.attempt("INTEGRATION_BY_PARTS_SIMPLE", () => {
-    sthm(@integration.integration_by_parts_simple())
+    sthm(@integration.thm("INTEGRATION_BY_PARTS_SIMPLE"))
   })
   log.attempt("INTEGRABLE_BY_PARTS", () => {
-    sthm(@integration.integrable_by_parts())
+    sthm(@integration.thm("INTEGRABLE_BY_PARTS"))
   })
   log.attempt("INTEGRABLE_BY_PARTS_EQ", () => {
-    sthm(@integration.integrable_by_parts_eq())
+    sthm(@integration.thm("INTEGRABLE_BY_PARTS_EQ"))
   })
-  log.attempt("equiintegrable_on", () => sthm(@integration.equiintegrable_on()))
+  log.attempt("equiintegrable_on", () => sthm(@integration.thm("equiintegrable_on")))
   log.attempt("EQUIINTEGRABLE_ON_SING", () => {
-    sthm(@integration.equiintegrable_on_sing())
+    sthm(@integration.thm("EQUIINTEGRABLE_ON_SING"))
   })
   log.attempt("EQUIINTEGRABLE_ON_NULL", () => {
-    sthm(@integration.equiintegrable_on_null())
+    sthm(@integration.thm("EQUIINTEGRABLE_ON_NULL"))
   })
   log.attempt("EQUIINTEGRABLE_ON_SPLIT", () => {
-    sthm(@integration.equiintegrable_on_split())
+    sthm(@integration.thm("EQUIINTEGRABLE_ON_SPLIT"))
   })
   log.attempt("EQUIINTEGRABLE_DIVISION", () => {
-    sthm(@integration.equiintegrable_division())
+    sthm(@integration.thm("EQUIINTEGRABLE_DIVISION"))
   })
   log.attempt("EQUIINTEGRABLE_LIMIT", () => {
-    sthm(@integration.equiintegrable_limit())
+    sthm(@integration.thm("EQUIINTEGRABLE_LIMIT"))
   })
   log.attempt("EQUIINTEGRABLE_SUBSET", () => {
-    sthm(@integration.equiintegrable_subset())
+    sthm(@integration.thm("EQUIINTEGRABLE_SUBSET"))
   })
   log.attempt("EQUIINTEGRABLE_UNION", () => {
-    sthm(@integration.equiintegrable_union())
+    sthm(@integration.thm("EQUIINTEGRABLE_UNION"))
   })
-  log.attempt("EQUIINTEGRABLE_EQ", () => sthm(@integration.equiintegrable_eq()))
+  log.attempt("EQUIINTEGRABLE_EQ", () => sthm(@integration.thm("EQUIINTEGRABLE_EQ")))
   log.attempt("EQUIINTEGRABLE_CMUL", () => {
-    sthm(@integration.equiintegrable_cmul())
+    sthm(@integration.thm("EQUIINTEGRABLE_CMUL"))
   })
   log.attempt("EQUIINTEGRABLE_ADD", () => {
-    sthm(@integration.equiintegrable_add())
+    sthm(@integration.thm("EQUIINTEGRABLE_ADD"))
   })
   log.attempt("EQUIINTEGRABLE_NEG", () => {
-    sthm(@integration.equiintegrable_neg())
+    sthm(@integration.thm("EQUIINTEGRABLE_NEG"))
   })
   log.attempt("EQUIINTEGRABLE_SUB", () => {
-    sthm(@integration.equiintegrable_sub())
+    sthm(@integration.thm("EQUIINTEGRABLE_SUB"))
   })
   log.attempt("EQUIINTEGRABLE_SUM", () => {
-    sthm(@integration.equiintegrable_sum())
+    sthm(@integration.thm("EQUIINTEGRABLE_SUM"))
   })
   log.attempt("EQUIINTEGRABLE_UNIFORM_LIMIT", () => {
-    sthm(@integration.equiintegrable_uniform_limit())
+    sthm(@integration.thm("EQUIINTEGRABLE_UNIFORM_LIMIT"))
   })
   log.attempt("EQUIINTEGRABLE_REFLECT", () => {
-    sthm(@integration.equiintegrable_reflect())
+    sthm(@integration.thm("EQUIINTEGRABLE_REFLECT"))
   })
   log.attempt("SUM_CONTENT_AREA_OVER_THIN_DIVISION", () => {
-    sthm(@integration.sum_content_area_over_thin_division())
+    sthm(@integration.thm("SUM_CONTENT_AREA_OVER_THIN_DIVISION"))
   })
   log.attempt("BOUNDED_EQUIINTEGRAL_OVER_THIN_TAGGED_PARTIAL_DIVISION", () => {
-    sthm(@integration.bounded_equiintegral_over_thin_tagged_partial_division())
+    sthm(@integration.thm("BOUNDED_EQUIINTEGRAL_OVER_THIN_TAGGED_PARTIAL_DIVISION"))
   })
   log.attempt("EQUIINTEGRABLE_HALFSPACE_RESTRICTIONS_LE", () => {
-    sthm(@integration.equiintegrable_halfspace_restrictions_le())
+    sthm(@integration.thm("EQUIINTEGRABLE_HALFSPACE_RESTRICTIONS_LE"))
   })
   log.attempt("EQUIINTEGRABLE_HALFSPACE_RESTRICTIONS_GE", () => {
-    sthm(@integration.equiintegrable_halfspace_restrictions_ge())
+    sthm(@integration.thm("EQUIINTEGRABLE_HALFSPACE_RESTRICTIONS_GE"))
   })
   log.attempt("EQUIINTEGRABLE_HALFSPACE_RESTRICTIONS_LT", () => {
-    sthm(@integration.equiintegrable_halfspace_restrictions_lt())
+    sthm(@integration.thm("EQUIINTEGRABLE_HALFSPACE_RESTRICTIONS_LT"))
   })
   log.attempt("EQUIINTEGRABLE_HALFSPACE_RESTRICTIONS_GT", () => {
-    sthm(@integration.equiintegrable_halfspace_restrictions_gt())
+    sthm(@integration.thm("EQUIINTEGRABLE_HALFSPACE_RESTRICTIONS_GT"))
   })
   log.attempt("EQUIINTEGRABLE_OPEN_INTERVAL_RESTRICTIONS", () => {
-    sthm(@integration.equiintegrable_open_interval_restrictions())
+    sthm(@integration.thm("EQUIINTEGRABLE_OPEN_INTERVAL_RESTRICTIONS"))
   })
   log.attempt("EQUIINTEGRABLE_CLOSED_INTERVAL_RESTRICTIONS", () => {
-    sthm(@integration.equiintegrable_closed_interval_restrictions())
+    sthm(@integration.thm("EQUIINTEGRABLE_CLOSED_INTERVAL_RESTRICTIONS"))
   })
   log.attempt("INDEFINITE_INTEGRAL_CONTINUOUS", () => {
-    sthm(@integration.indefinite_integral_continuous())
+    sthm(@integration.thm("INDEFINITE_INTEGRAL_CONTINUOUS"))
   })
   log.attempt("INDEFINITE_INTEGRAL_CONTINUOUS_RIGHT", () => {
-    sthm(@integration.indefinite_integral_continuous_right())
+    sthm(@integration.thm("INDEFINITE_INTEGRAL_CONTINUOUS_RIGHT"))
   })
   log.attempt("INDEFINITE_INTEGRAL_CONTINUOUS_LEFT", () => {
-    sthm(@integration.indefinite_integral_continuous_left())
+    sthm(@integration.thm("INDEFINITE_INTEGRAL_CONTINUOUS_LEFT"))
   })
   log.attempt("INDEFINITE_INTEGRAL_UNIFORMLY_CONTINUOUS", () => {
-    sthm(@integration.indefinite_integral_uniformly_continuous())
+    sthm(@integration.thm("INDEFINITE_INTEGRAL_UNIFORMLY_CONTINUOUS"))
   })
   log.attempt("INDEFINITE_INTEGRAL_UNIFORMLY_CONTINUOUS_EXPLICIT", () => {
-    sthm(@integration.indefinite_integral_uniformly_continuous_explicit())
+    sthm(@integration.thm("INDEFINITE_INTEGRAL_UNIFORMLY_CONTINUOUS_EXPLICIT"))
   })
   log.attempt("BOUNDED_INTEGRALS_OVER_SUBINTERVALS", () => {
-    sthm(@integration.bounded_integrals_over_subintervals())
+    sthm(@integration.thm("BOUNDED_INTEGRALS_OVER_SUBINTERVALS"))
   })
   log.attempt("HAS_INTEGRAL_SUBSTITUTION_STRONG", () => {
-    sthm(@integration.has_integral_substitution_strong())
+    sthm(@integration.thm("HAS_INTEGRAL_SUBSTITUTION_STRONG"))
   })
   log.attempt("SECOND_MEAN_VALUE_THEOREM_FULL", () => {
-    sthm(@integration.second_mean_value_theorem_full())
+    sthm(@integration.thm("SECOND_MEAN_VALUE_THEOREM_FULL"))
   })
   log.attempt("SECOND_MEAN_VALUE_THEOREM", () => {
-    sthm(@integration.second_mean_value_theorem())
+    sthm(@integration.thm("SECOND_MEAN_VALUE_THEOREM"))
   })
   log.attempt("SECOND_MEAN_VALUE_THEOREM_GEN_FULL", () => {
-    sthm(@integration.second_mean_value_theorem_gen_full())
+    sthm(@integration.thm("SECOND_MEAN_VALUE_THEOREM_GEN_FULL"))
   })
   log.attempt("SECOND_MEAN_VALUE_THEOREM_GEN", () => {
-    sthm(@integration.second_mean_value_theorem_gen())
+    sthm(@integration.thm("SECOND_MEAN_VALUE_THEOREM_GEN"))
   })
   log.attempt("SECOND_MEAN_VALUE_THEOREM_BONNET_FULL", () => {
-    sthm(@integration.second_mean_value_theorem_bonnet_full())
+    sthm(@integration.thm("SECOND_MEAN_VALUE_THEOREM_BONNET_FULL"))
   })
   log.attempt("SECOND_MEAN_VALUE_THEOREM_BONNET", () => {
-    sthm(@integration.second_mean_value_theorem_bonnet())
+    sthm(@integration.thm("SECOND_MEAN_VALUE_THEOREM_BONNET"))
   })
   log.attempt("INTEGRABLE_INCREASING_PRODUCT", () => {
-    sthm(@integration.integrable_increasing_product())
+    sthm(@integration.thm("INTEGRABLE_INCREASING_PRODUCT"))
   })
   log.attempt("INTEGRABLE_INCREASING_PRODUCT_UNIV", () => {
-    sthm(@integration.integrable_increasing_product_univ())
+    sthm(@integration.thm("INTEGRABLE_INCREASING_PRODUCT_UNIV"))
   })
   log.attempt("INTEGRABLE_INCREASING", () => {
-    sthm(@integration.integrable_increasing())
+    sthm(@integration.thm("INTEGRABLE_INCREASING"))
   })
   log.attempt("INTEGRABLE_INCREASING_1", () => {
-    sthm(@integration.integrable_increasing_1())
+    sthm(@integration.thm("INTEGRABLE_INCREASING_1"))
   })
   log.attempt("INTEGRABLE_DECREASING_PRODUCT", () => {
-    sthm(@integration.integrable_decreasing_product())
+    sthm(@integration.thm("INTEGRABLE_DECREASING_PRODUCT"))
   })
   log.attempt("INTEGRABLE_DECREASING_PRODUCT_UNIV", () => {
-    sthm(@integration.integrable_decreasing_product_univ())
+    sthm(@integration.thm("INTEGRABLE_DECREASING_PRODUCT_UNIV"))
   })
   log.attempt("INTEGRABLE_DECREASING", () => {
-    sthm(@integration.integrable_decreasing())
+    sthm(@integration.thm("INTEGRABLE_DECREASING"))
   })
   log.attempt("INTEGRABLE_DECREASING_1", () => {
-    sthm(@integration.integrable_decreasing_1())
+    sthm(@integration.thm("INTEGRABLE_DECREASING_1"))
   })
   log.attempt("has_bounded_variation_on", () => {
-    sthm(@integration.has_bounded_variation_on())
+    sthm(@integration.thm("has_bounded_variation_on"))
   })
-  log.attempt("vector_variation", () => sthm(@integration.vector_variation()))
+  log.attempt("vector_variation", () => sthm(@integration.thm("vector_variation")))
   log.attempt("VECTOR_VARIATION_DEGENERATES", () => {
-    sthm(@integration.vector_variation_degenerates())
+    sthm(@integration.thm("VECTOR_VARIATION_DEGENERATES"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_ON_INTERVAL", () => {
-    sthm(@integration.has_bounded_variation_on_interval())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_ON_INTERVAL"))
   })
   log.attempt("VECTOR_VARIATION_ON_INTERVAL", () => {
-    sthm(@integration.vector_variation_on_interval())
+    sthm(@integration.thm("VECTOR_VARIATION_ON_INTERVAL"))
   })
   log.attempt("HAS_BOUNDED_VECTOR_VARIATION_ON_INTERVAL", () => {
-    sthm(@integration.has_bounded_vector_variation_on_interval())
+    sthm(@integration.thm("HAS_BOUNDED_VECTOR_VARIATION_ON_INTERVAL"))
   })
   log.attempt("HAS_BOUNDED_VECTOR_VARIATION", () => {
-    sthm(@integration.has_bounded_vector_variation())
+    sthm(@integration.thm("HAS_BOUNDED_VECTOR_VARIATION"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_WORKS", () => {
-    sthm(@integration.has_bounded_variation_works())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_WORKS"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_WORKS_ON_ELEMENTARY", () => {
-    sthm(@integration.has_bounded_variation_works_on_elementary())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_WORKS_ON_ELEMENTARY"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_WORKS_ON_INTERVAL", () => {
-    sthm(@integration.has_bounded_variation_works_on_interval())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_WORKS_ON_INTERVAL"))
   })
   log.attempt("HAS_BOUNDED_VECTOR_VARIATION_ON_INTERVAL_GEN", () => {
-    sthm(@integration.has_bounded_vector_variation_on_interval_gen())
+    sthm(@integration.thm("HAS_BOUNDED_VECTOR_VARIATION_ON_INTERVAL_GEN"))
   })
   log.attempt("HAS_BOUNDED_VECTOR_VARIATION_ON_SUBINTERVALS", () => {
-    sthm(@integration.has_bounded_vector_variation_on_subintervals())
+    sthm(@integration.thm("HAS_BOUNDED_VECTOR_VARIATION_ON_SUBINTERVALS"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_ON_EQ", () => {
-    sthm(@integration.has_bounded_variation_on_eq())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_ON_EQ"))
   })
   log.attempt("VECTOR_VARIATION_EQ", () => {
-    sthm(@integration.vector_variation_eq())
+    sthm(@integration.thm("VECTOR_VARIATION_EQ"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_ISOMETRIC", () => {
-    sthm(@integration.has_bounded_variation_isometric())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_ISOMETRIC"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_ISOMETRIC_COMPOSE", () => {
-    sthm(@integration.has_bounded_variation_isometric_compose())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_ISOMETRIC_COMPOSE"))
   })
   log.attempt("VECTOR_VARIATION_ISOMETRIC", () => {
-    sthm(@integration.vector_variation_isometric())
+    sthm(@integration.thm("VECTOR_VARIATION_ISOMETRIC"))
   })
   log.attempt("VECTOR_VARIATION_ISOMETRIC_COMPOSE", () => {
-    sthm(@integration.vector_variation_isometric_compose())
+    sthm(@integration.thm("VECTOR_VARIATION_ISOMETRIC_COMPOSE"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_ON_TRANSLATION", () => {
-    sthm(@integration.has_bounded_variation_on_translation())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_ON_TRANSLATION"))
   })
   log.attempt("VECTOR_VARIATION_TRANSLATION", () => {
-    sthm(@integration.vector_variation_translation())
+    sthm(@integration.thm("VECTOR_VARIATION_TRANSLATION"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_ON_COMPONENTWISE", () => {
-    sthm(@integration.has_bounded_variation_on_componentwise())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_ON_COMPONENTWISE"))
   })
   log.attempt("VARIATION_EQUAL_LEMMA", () => {
-    sthm(@integration.variation_equal_lemma())
+    sthm(@integration.thm("VARIATION_EQUAL_LEMMA"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_COMPARISON", () => {
-    sthm(@integration.has_bounded_variation_comparison())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_COMPARISON"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_ON_LIFT_ABS", () => {
-    sthm(@integration.has_bounded_variation_on_lift_abs())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_ON_LIFT_ABS"))
   })
   log.attempt("VECTOR_VARIATION_COMPARISON", () => {
-    sthm(@integration.vector_variation_comparison())
+    sthm(@integration.thm("VECTOR_VARIATION_COMPARISON"))
   })
   log.attempt("VECTOR_VARIATION_COMPONENT_LE", () => {
-    sthm(@integration.vector_variation_component_le())
+    sthm(@integration.thm("VECTOR_VARIATION_COMPONENT_LE"))
   })
   log.attempt("VECTOR_VARIATION_LIFT_ABS", () => {
-    sthm(@integration.vector_variation_lift_abs())
+    sthm(@integration.thm("VECTOR_VARIATION_LIFT_ABS"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_ON_SUBSET", () => {
-    sthm(@integration.has_bounded_variation_on_subset())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_ON_SUBSET"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_ON_CONST", () => {
-    sthm(@integration.has_bounded_variation_on_const())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_ON_CONST"))
   })
   log.attempt("VECTOR_VARIATION_CONST", () => {
-    sthm(@integration.vector_variation_const())
+    sthm(@integration.thm("VECTOR_VARIATION_CONST"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_ON_CMUL", () => {
-    sthm(@integration.has_bounded_variation_on_cmul())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_ON_CMUL"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_ON_CMUL_EQ", () => {
-    sthm(@integration.has_bounded_variation_on_cmul_eq())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_ON_CMUL_EQ"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_ON_VMUL_EQ", () => {
-    sthm(@integration.has_bounded_variation_on_vmul_eq())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_ON_VMUL_EQ"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_ON_VMUL", () => {
-    sthm(@integration.has_bounded_variation_on_vmul())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_ON_VMUL"))
   })
   log.attempt("VECTOR_VARIATION_CMUL", () => {
-    sthm(@integration.vector_variation_cmul())
+    sthm(@integration.thm("VECTOR_VARIATION_CMUL"))
   })
   log.attempt("VECTOR_VARIATION_VMUL", () => {
-    sthm(@integration.vector_variation_vmul())
+    sthm(@integration.thm("VECTOR_VARIATION_VMUL"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_ON_NEG", () => {
-    sthm(@integration.has_bounded_variation_on_neg())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_ON_NEG"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_ON_ADD", () => {
-    sthm(@integration.has_bounded_variation_on_add())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_ON_ADD"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_ON_SUB", () => {
-    sthm(@integration.has_bounded_variation_on_sub())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_ON_SUB"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_ON_COMPOSE_LINEAR", () => {
-    sthm(@integration.has_bounded_variation_on_compose_linear())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_ON_COMPOSE_LINEAR"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_ON_NULL", () => {
-    sthm(@integration.has_bounded_variation_on_null())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_ON_NULL"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_ON_EMPTY", () => {
-    sthm(@integration.has_bounded_variation_on_empty())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_ON_EMPTY"))
   })
   log.attempt("VECTOR_VARIATION_ON_NULL", () => {
-    sthm(@integration.vector_variation_on_null())
+    sthm(@integration.thm("VECTOR_VARIATION_ON_NULL"))
   })
   log.attempt("VECTOR_VARIATION_ON_EMPTY", () => {
-    sthm(@integration.vector_variation_on_empty())
+    sthm(@integration.thm("VECTOR_VARIATION_ON_EMPTY"))
   })
   log.attempt("VECTOR_VARIATION_SING", () => {
-    sthm(@integration.vector_variation_sing())
+    sthm(@integration.thm("VECTOR_VARIATION_SING"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_ON_NORM", () => {
-    sthm(@integration.has_bounded_variation_on_norm())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_ON_NORM"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_ON_MAX", () => {
-    sthm(@integration.has_bounded_variation_on_max())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_ON_MAX"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_ON_MIN", () => {
-    sthm(@integration.has_bounded_variation_on_min())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_ON_MIN"))
   })
   log.attempt("BOUNDED_VECTOR_VARIATION_ON_PASTECART", () => {
-    sthm(@integration.bounded_vector_variation_on_pastecart())
+    sthm(@integration.thm("BOUNDED_VECTOR_VARIATION_ON_PASTECART"))
   })
   log.attempt("BOUNDED_VARIATION_FROM_PASTECART", () => {
-    sthm(@integration.bounded_variation_from_pastecart())
+    sthm(@integration.thm("BOUNDED_VARIATION_FROM_PASTECART"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_ON_PASTECART", () => {
-    sthm(@integration.has_bounded_variation_on_pastecart())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_ON_PASTECART"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_ON_IMP_BOUNDED_ON_SUBINTERVALS", () => {
-    sthm(@integration.has_bounded_variation_on_imp_bounded_on_subintervals())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_ON_IMP_BOUNDED_ON_SUBINTERVALS"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_ON_IMP_BOUNDED", () => {
-    sthm(@integration.has_bounded_variation_on_imp_bounded())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_ON_IMP_BOUNDED"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_ON_IMP_BOUNDED_ON_INTERVAL", () => {
-    sthm(@integration.has_bounded_variation_on_imp_bounded_on_interval())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_ON_IMP_BOUNDED_ON_INTERVAL"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_ON_BILINEAR", () => {
-    sthm(@integration.has_bounded_variation_on_bilinear())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_ON_BILINEAR"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_ON_MUL", () => {
-    sthm(@integration.has_bounded_variation_on_mul())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_ON_MUL"))
   })
   log.attempt("VECTOR_VARIATION_POS_LE", () => {
-    sthm(@integration.vector_variation_pos_le())
+    sthm(@integration.thm("VECTOR_VARIATION_POS_LE"))
   })
   log.attempt("VECTOR_VARIATION_GE_NORM_FUNCTION", () => {
-    sthm(@integration.vector_variation_ge_norm_function())
+    sthm(@integration.thm("VECTOR_VARIATION_GE_NORM_FUNCTION"))
   })
   log.attempt("VECTOR_VARIATION_GE_DROP_FUNCTION", () => {
-    sthm(@integration.vector_variation_ge_drop_function())
+    sthm(@integration.thm("VECTOR_VARIATION_GE_DROP_FUNCTION"))
   })
   log.attempt("VECTOR_VARIATION_CONST_EQ", () => {
-    sthm(@integration.vector_variation_const_eq())
+    sthm(@integration.thm("VECTOR_VARIATION_CONST_EQ"))
   })
   log.attempt("VECTOR_VARIATION_MONOTONE", () => {
-    sthm(@integration.vector_variation_monotone())
+    sthm(@integration.thm("VECTOR_VARIATION_MONOTONE"))
   })
   log.attempt("VECTOR_VARIATION_NEG", () => {
-    sthm(@integration.vector_variation_neg())
+    sthm(@integration.thm("VECTOR_VARIATION_NEG"))
   })
   log.attempt("VECTOR_VARIATION_TRIANGLE", () => {
-    sthm(@integration.vector_variation_triangle())
+    sthm(@integration.thm("VECTOR_VARIATION_TRIANGLE"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_ON_VSUM", () => {
-    sthm(@integration.has_bounded_variation_on_vsum())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_ON_VSUM"))
   })
   log.attempt("VECTOR_VARIATION_SUM_LE", () => {
-    sthm(@integration.vector_variation_sum_le())
+    sthm(@integration.thm("VECTOR_VARIATION_SUM_LE"))
   })
   log.attempt("OPERATIVE_FUNCTION_ENDPOINT_DIFF", () => {
-    sthm(@integration.operative_function_endpoint_diff())
+    sthm(@integration.thm("OPERATIVE_FUNCTION_ENDPOINT_DIFF"))
   })
   log.attempt("OPERATIVE_REAL_FUNCTION_ENDPOINT_DIFF", () => {
-    sthm(@integration.operative_real_function_endpoint_diff())
+    sthm(@integration.thm("OPERATIVE_REAL_FUNCTION_ENDPOINT_DIFF"))
   })
   log.attempt("OPERATIVE_HAS_BOUNDED_VARIATION_ON", () => {
-    sthm(@integration.operative_has_bounded_variation_on())
+    sthm(@integration.thm("OPERATIVE_HAS_BOUNDED_VARIATION_ON"))
   })
   log.attempt("OPERATIVE_LIFTED_VECTOR_VARIATION", () => {
-    sthm(@integration.operative_lifted_vector_variation())
+    sthm(@integration.thm("OPERATIVE_LIFTED_VECTOR_VARIATION"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_ON_DIVISION", () => {
-    sthm(@integration.has_bounded_variation_on_division())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_ON_DIVISION"))
   })
   log.attempt("VECTOR_VARIATION_ON_DIVISION", () => {
-    sthm(@integration.vector_variation_on_division())
+    sthm(@integration.thm("VECTOR_VARIATION_ON_DIVISION"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_ON_CLOSURE", () => {
-    sthm(@integration.has_bounded_variation_on_closure())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_ON_CLOSURE"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_ON_CLOSURE_EQ", () => {
-    sthm(@integration.has_bounded_variation_on_closure_eq())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_ON_CLOSURE_EQ"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_ON_SING", () => {
-    sthm(@integration.has_bounded_variation_on_sing())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_ON_SING"))
   })
   log.attempt("VECTOR_VARIATION_LE_UNION", () => {
-    sthm(@integration.vector_variation_le_union())
+    sthm(@integration.thm("VECTOR_VARIATION_LE_UNION"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_ON_UNION", () => {
-    sthm(@integration.has_bounded_variation_on_union())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_ON_UNION"))
   })
   log.attempt("VECTOR_VARIATION_UNION_LE", () => {
-    sthm(@integration.vector_variation_union_le())
+    sthm(@integration.thm("VECTOR_VARIATION_UNION_LE"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_ON_SPLIT", () => {
-    sthm(@integration.has_bounded_variation_on_split())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_ON_SPLIT"))
   })
   log.attempt("VECTOR_VARIATION_SPLIT", () => {
-    sthm(@integration.vector_variation_split())
+    sthm(@integration.thm("VECTOR_VARIATION_SPLIT"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_ON_COMBINE", () => {
-    sthm(@integration.has_bounded_variation_on_combine())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_ON_COMBINE"))
   })
   log.attempt("VECTOR_VARIATION_COMBINE", () => {
-    sthm(@integration.vector_variation_combine())
+    sthm(@integration.thm("VECTOR_VARIATION_COMBINE"))
   })
   log.attempt("VECTOR_VARIATION_MINUS_FUNCTION_MONOTONE_LEFT", () => {
-    sthm(@integration.vector_variation_minus_function_monotone_left())
+    sthm(@integration.thm("VECTOR_VARIATION_MINUS_FUNCTION_MONOTONE_LEFT"))
   })
   log.attempt("VECTOR_VARIATION_MINUS_FUNCTION_MONOTONE_RIGHT", () => {
-    sthm(@integration.vector_variation_minus_function_monotone_right())
+    sthm(@integration.thm("VECTOR_VARIATION_MINUS_FUNCTION_MONOTONE_RIGHT"))
   })
   log.attempt("VECTOR_VARIATION_SEGMENT_TRIANGLE", () => {
-    sthm(@integration.vector_variation_segment_triangle())
+    sthm(@integration.thm("VECTOR_VARIATION_SEGMENT_TRIANGLE"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_ON_VECTOR_VARIATION", () => {
-    sthm(@integration.has_bounded_variation_on_vector_variation())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_ON_VECTOR_VARIATION"))
   })
   log.attempt("VECTOR_VARIATION_VECTOR_VARIATION", () => {
-    sthm(@integration.vector_variation_vector_variation())
+    sthm(@integration.thm("VECTOR_VARIATION_VECTOR_VARIATION"))
   })
   log.attempt("VECTOR_VARIATION_MINUS_FUNCTION_MONOTONE", () => {
-    sthm(@integration.vector_variation_minus_function_monotone())
+    sthm(@integration.thm("VECTOR_VARIATION_MINUS_FUNCTION_MONOTONE"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_NONTRIVIAL", () => {
-    sthm(@integration.has_bounded_variation_nontrivial())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_NONTRIVIAL"))
   })
   log.attempt("INCREASING_BOUNDED_VARIATION_GEN", () => {
-    sthm(@integration.increasing_bounded_variation_gen())
+    sthm(@integration.thm("INCREASING_BOUNDED_VARIATION_GEN"))
   })
   log.attempt("DECREASING_BOUNDED_VARIATION_GEN", () => {
-    sthm(@integration.decreasing_bounded_variation_gen())
+    sthm(@integration.thm("DECREASING_BOUNDED_VARIATION_GEN"))
   })
   log.attempt("INCREASING_BOUNDED_VARIATION", () => {
-    sthm(@integration.increasing_bounded_variation())
+    sthm(@integration.thm("INCREASING_BOUNDED_VARIATION"))
   })
   log.attempt("DECREASING_BOUNDED_VARIATION", () => {
-    sthm(@integration.decreasing_bounded_variation())
+    sthm(@integration.thm("DECREASING_BOUNDED_VARIATION"))
   })
   log.attempt("INCREASING_VECTOR_VARIATION", () => {
-    sthm(@integration.increasing_vector_variation())
+    sthm(@integration.thm("INCREASING_VECTOR_VARIATION"))
   })
   log.attempt("DECREASING_VECTOR_VARIATION", () => {
-    sthm(@integration.decreasing_vector_variation())
+    sthm(@integration.thm("DECREASING_VECTOR_VARIATION"))
   })
   log.attempt("VECTOR_VARIATION_ID", () => {
-    sthm(@integration.vector_variation_id())
+    sthm(@integration.thm("VECTOR_VARIATION_ID"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_TRANSLATION2_EQ", () => {
-    sthm(@integration.has_bounded_variation_translation2_eq())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_TRANSLATION2_EQ"))
   })
   log.attempt("VECTOR_VARIATION_TRANSLATION2", () => {
-    sthm(@integration.vector_variation_translation2())
+    sthm(@integration.thm("VECTOR_VARIATION_TRANSLATION2"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_AFFINITY2_EQ", () => {
-    sthm(@integration.has_bounded_variation_affinity2_eq())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_AFFINITY2_EQ"))
   })
   log.attempt("VECTOR_VARIATION_AFFINITY2", () => {
-    sthm(@integration.vector_variation_affinity2())
+    sthm(@integration.thm("VECTOR_VARIATION_AFFINITY2"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_AFFINITY_EQ", () => {
-    sthm(@integration.has_bounded_variation_affinity_eq())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_AFFINITY_EQ"))
   })
   log.attempt("VECTOR_VARIATION_AFFINITY", () => {
-    sthm(@integration.vector_variation_affinity())
+    sthm(@integration.thm("VECTOR_VARIATION_AFFINITY"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_TRANSLATION_EQ", () => {
-    sthm(@integration.has_bounded_variation_translation_eq())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_TRANSLATION_EQ"))
   })
   log.attempt("VECTOR_VARIATION_TRANSLATION_ALT", () => {
-    sthm(@integration.vector_variation_translation_alt())
+    sthm(@integration.thm("VECTOR_VARIATION_TRANSLATION_ALT"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_TRANSLATION_EQ_INTERVAL", () => {
-    sthm(@integration.has_bounded_variation_translation_eq_interval())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_TRANSLATION_EQ_INTERVAL"))
   })
   log.attempt("VECTOR_VARIATION_TRANSLATION_INTERVAL", () => {
-    sthm(@integration.vector_variation_translation_interval())
+    sthm(@integration.thm("VECTOR_VARIATION_TRANSLATION_INTERVAL"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_TRANSLATION", () => {
-    sthm(@integration.has_bounded_variation_translation())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_TRANSLATION"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_REFLECT2_EQ", () => {
-    sthm(@integration.has_bounded_variation_reflect2_eq())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_REFLECT2_EQ"))
   })
   log.attempt("VECTOR_VARIATION_REFLECT2", () => {
-    sthm(@integration.vector_variation_reflect2())
+    sthm(@integration.thm("VECTOR_VARIATION_REFLECT2"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_REFLECT_EQ", () => {
-    sthm(@integration.has_bounded_variation_reflect_eq())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_REFLECT_EQ"))
   })
   log.attempt("VECTOR_VARIATION_REFLECT", () => {
-    sthm(@integration.vector_variation_reflect())
+    sthm(@integration.thm("VECTOR_VARIATION_REFLECT"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_REFLECT_EQ_INTERVAL", () => {
-    sthm(@integration.has_bounded_variation_reflect_eq_interval())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_REFLECT_EQ_INTERVAL"))
   })
   log.attempt("VECTOR_VARIATION_REFLECT_INTERVAL", () => {
-    sthm(@integration.vector_variation_reflect_interval())
+    sthm(@integration.thm("VECTOR_VARIATION_REFLECT_INTERVAL"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_DARBOUX_GEN", () => {
-    sthm(@integration.has_bounded_variation_darboux_gen())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_DARBOUX_GEN"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_DARBOUX", () => {
-    sthm(@integration.has_bounded_variation_darboux())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_DARBOUX"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_DARBOUX_STRICT", () => {
-    sthm(@integration.has_bounded_variation_darboux_strict())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_DARBOUX_STRICT"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_ON_REFLECT", () => {
-    sthm(@integration.has_bounded_variation_on_reflect())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_ON_REFLECT"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_ON_REFLECT_INTERVAL", () => {
-    sthm(@integration.has_bounded_variation_on_reflect_interval())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_ON_REFLECT_INTERVAL"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_COMPOSE_INCREASING", () => {
-    sthm(@integration.has_bounded_variation_compose_increasing())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_COMPOSE_INCREASING"))
   })
   log.attempt("VECTOR_VARIATION_COMPOSE_INCREASING", () => {
-    sthm(@integration.vector_variation_compose_increasing())
+    sthm(@integration.thm("VECTOR_VARIATION_COMPOSE_INCREASING"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_COMPOSE_DECREASING", () => {
-    sthm(@integration.has_bounded_variation_compose_decreasing())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_COMPOSE_DECREASING"))
   })
   log.attempt("VECTOR_VARIATION_COMPOSE_DECREASING", () => {
-    sthm(@integration.vector_variation_compose_decreasing())
+    sthm(@integration.thm("VECTOR_VARIATION_COMPOSE_DECREASING"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_COMPOSE_INCREASING_GEN", () => {
-    sthm(@integration.has_bounded_variation_compose_increasing_gen())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_COMPOSE_INCREASING_GEN"))
   })
   log.attempt("VECTOR_VARIATION_COMPOSE_INCREASING_GEN", () => {
-    sthm(@integration.vector_variation_compose_increasing_gen())
+    sthm(@integration.thm("VECTOR_VARIATION_COMPOSE_INCREASING_GEN"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_COMPOSE_HOMEOMORPHISM", () => {
-    sthm(@integration.has_bounded_variation_compose_homeomorphism())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_COMPOSE_HOMEOMORPHISM"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_COMPOSE_INJECTIVE", () => {
-    sthm(@integration.has_bounded_variation_compose_injective())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_COMPOSE_INJECTIVE"))
   })
   log.attempt("VECTOR_VARIATION_COMPOSE_HOMEOMORPHISM", () => {
-    sthm(@integration.vector_variation_compose_homeomorphism())
+    sthm(@integration.thm("VECTOR_VARIATION_COMPOSE_HOMEOMORPHISM"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_ON_ID", () => {
-    sthm(@integration.has_bounded_variation_on_id())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_ON_ID"))
   })
   log.attempt("LINEAR_IMP_HAS_BOUNDED_VARIATION", () => {
-    sthm(@integration.linear_imp_has_bounded_variation())
+    sthm(@integration.thm("LINEAR_IMP_HAS_BOUNDED_VARIATION"))
   })
   log.attempt("VECTOR_VARIATION_LINEAR", () => {
-    sthm(@integration.vector_variation_linear())
+    sthm(@integration.thm("VECTOR_VARIATION_LINEAR"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_LIPSCHITZ_COMPOSE", () => {
-    sthm(@integration.has_bounded_variation_lipschitz_compose())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_LIPSCHITZ_COMPOSE"))
   })
   log.attempt("LIPSCHITZ_IMP_HAS_BOUNDED_VARIATION", () => {
-    sthm(@integration.lipschitz_imp_has_bounded_variation())
+    sthm(@integration.thm("LIPSCHITZ_IMP_HAS_BOUNDED_VARIATION"))
   })
   log.attempt("VECTOR_VARIATION_LIPSCHITZ", () => {
-    sthm(@integration.vector_variation_lipschitz())
+    sthm(@integration.thm("VECTOR_VARIATION_LIPSCHITZ"))
   })
   log.attempt("LIPSCHITZ_VECTOR_VARIATION", () => {
-    sthm(@integration.lipschitz_vector_variation())
+    sthm(@integration.thm("LIPSCHITZ_VECTOR_VARIATION"))
   })
   log.attempt("HAS_BOUNDED_VECTOR_DERIVATIVE_IMP_HAS_BOUNDED_VARIATION_ON", () => {
     sthm(
-      @integration.has_bounded_vector_derivative_imp_has_bounded_variation_on(),
+      @integration.thm("HAS_BOUNDED_VECTOR_DERIVATIVE_IMP_HAS_BOUNDED_VARIATION_ON"),
     )
   })
   log.attempt("HAS_BOUNDED_VARIATION_ON_LINEAR_IMAGE", () => {
-    sthm(@integration.has_bounded_variation_on_linear_image())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_ON_LINEAR_IMAGE"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_ON_COMBINE_GEN", () => {
-    sthm(@integration.has_bounded_variation_on_combine_gen())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_ON_COMBINE_GEN"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_ON_INTERIOR", () => {
-    sthm(@integration.has_bounded_variation_on_interior())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_ON_INTERIOR"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_ON_INTERIOR_EQ", () => {
-    sthm(@integration.has_bounded_variation_on_interior_eq())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_ON_INTERIOR_EQ"))
   })
   log.attempt("CONVEX_HAS_BOUNDED_VARIATION_EQ", () => {
-    sthm(@integration.convex_has_bounded_variation_eq())
+    sthm(@integration.thm("CONVEX_HAS_BOUNDED_VARIATION_EQ"))
   })
   log.attempt("CONVEX_HAS_BOUNDED_VARIATION", () => {
-    sthm(@integration.convex_has_bounded_variation())
+    sthm(@integration.thm("CONVEX_HAS_BOUNDED_VARIATION"))
   })
   log.attempt("HAS_BOUNDED_VECTOR_VARIATION_UNIFORM_LIM", () => {
-    sthm(@integration.has_bounded_vector_variation_uniform_lim())
+    sthm(@integration.thm("HAS_BOUNDED_VECTOR_VARIATION_UNIFORM_LIM"))
   })
   log.attempt("INCREASING_LEFT_LIMIT_1", () => {
-    sthm(@integration.increasing_left_limit_1())
+    sthm(@integration.thm("INCREASING_LEFT_LIMIT_1"))
   })
   log.attempt("DECREASING_LEFT_LIMIT_1", () => {
-    sthm(@integration.decreasing_left_limit_1())
+    sthm(@integration.thm("DECREASING_LEFT_LIMIT_1"))
   })
   log.attempt("INCREASING_RIGHT_LIMIT_1", () => {
-    sthm(@integration.increasing_right_limit_1())
+    sthm(@integration.thm("INCREASING_RIGHT_LIMIT_1"))
   })
   log.attempt("DECREASING_RIGHT_LIMIT_1", () => {
-    sthm(@integration.decreasing_right_limit_1())
+    sthm(@integration.thm("DECREASING_RIGHT_LIMIT_1"))
   })
   log.attempt("HAS_BOUNDED_VECTOR_VARIATION_LEFT_LIMIT", () => {
-    sthm(@integration.has_bounded_vector_variation_left_limit())
+    sthm(@integration.thm("HAS_BOUNDED_VECTOR_VARIATION_LEFT_LIMIT"))
   })
   log.attempt("HAS_BOUNDED_VECTOR_VARIATION_RIGHT_LIMIT", () => {
-    sthm(@integration.has_bounded_vector_variation_right_limit())
+    sthm(@integration.thm("HAS_BOUNDED_VECTOR_VARIATION_RIGHT_LIMIT"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_RIGHT_LIMIT_GEN", () => {
-    sthm(@integration.has_bounded_variation_right_limit_gen())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_RIGHT_LIMIT_GEN"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_LEFT_LIMIT_GEN", () => {
-    sthm(@integration.has_bounded_variation_left_limit_gen())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_LEFT_LIMIT_GEN"))
   })
   log.attempt("INCREASING_LEFT_LIMIT_1_GEN", () => {
-    sthm(@integration.increasing_left_limit_1_gen())
+    sthm(@integration.thm("INCREASING_LEFT_LIMIT_1_GEN"))
   })
   log.attempt("DECREASING_LEFT_LIMIT_1_GEN", () => {
-    sthm(@integration.decreasing_left_limit_1_gen())
+    sthm(@integration.thm("DECREASING_LEFT_LIMIT_1_GEN"))
   })
   log.attempt("INCREASING_RIGHT_LIMIT_1_GEN", () => {
-    sthm(@integration.increasing_right_limit_1_gen())
+    sthm(@integration.thm("INCREASING_RIGHT_LIMIT_1_GEN"))
   })
   log.attempt("DECREASING_RIGHT_LIMIT_1_GEN", () => {
-    sthm(@integration.decreasing_right_limit_1_gen())
+    sthm(@integration.thm("DECREASING_RIGHT_LIMIT_1_GEN"))
   })
   log.attempt("VECTOR_VARIATION_CONTINUOUS_LEFT", () => {
-    sthm(@integration.vector_variation_continuous_left())
+    sthm(@integration.thm("VECTOR_VARIATION_CONTINUOUS_LEFT"))
   })
   log.attempt("VECTOR_VARIATION_CONTINUOUS_RIGHT", () => {
-    sthm(@integration.vector_variation_continuous_right())
+    sthm(@integration.thm("VECTOR_VARIATION_CONTINUOUS_RIGHT"))
   })
   log.attempt("VECTOR_VARIATION_CONTINUOUS", () => {
-    sthm(@integration.vector_variation_continuous())
+    sthm(@integration.thm("VECTOR_VARIATION_CONTINUOUS"))
   })
   log.attempt("CONTINUOUS_ON_VECTOR_VARIATION", () => {
-    sthm(@integration.continuous_on_vector_variation())
+    sthm(@integration.thm("CONTINUOUS_ON_VECTOR_VARIATION"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_DARBOUX_STRONG", () => {
-    sthm(@integration.has_bounded_variation_darboux_strong())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_DARBOUX_STRONG"))
   })
   log.attempt("INCREASING_COUNTABLE_DISCONTINUITIES", () => {
-    sthm(@integration.increasing_countable_discontinuities())
+    sthm(@integration.thm("INCREASING_COUNTABLE_DISCONTINUITIES"))
   })
   log.attempt("DECREASING_COUNTABLE_DISCONTINUITIES", () => {
-    sthm(@integration.decreasing_countable_discontinuities())
+    sthm(@integration.thm("DECREASING_COUNTABLE_DISCONTINUITIES"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_COUNTABLE_DISCONTINUITIES", () => {
-    sthm(@integration.has_bounded_variation_countable_discontinuities())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_COUNTABLE_DISCONTINUITIES"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_ABSOLUTELY_INTEGRABLE_DERIVATIVE", () => {
-    sthm(@integration.has_bounded_variation_absolutely_integrable_derivative())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_ABSOLUTELY_INTEGRABLE_DERIVATIVE"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_INTEGRABLE_NORM_DERIVATIVE", () => {
-    sthm(@integration.has_bounded_variation_integrable_norm_derivative())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_INTEGRABLE_NORM_DERIVATIVE"))
   })
   log.attempt("VECTOR_VARIATION_INTEGRAL_NORM_DERIVATIVE", () => {
-    sthm(@integration.vector_variation_integral_norm_derivative())
+    sthm(@integration.thm("VECTOR_VARIATION_INTEGRAL_NORM_DERIVATIVE"))
   })
   log.attempt("INTEGRABLE_BOUNDED_VARIATION_PRODUCT", () => {
-    sthm(@integration.integrable_bounded_variation_product())
+    sthm(@integration.thm("INTEGRABLE_BOUNDED_VARIATION_PRODUCT"))
   })
   log.attempt("INTEGRABLE_BOUNDED_VARIATION_PRODUCT_ALT", () => {
-    sthm(@integration.integrable_bounded_variation_product_alt())
+    sthm(@integration.thm("INTEGRABLE_BOUNDED_VARIATION_PRODUCT_ALT"))
   })
   log.attempt("INTEGRABLE_BOUNDED_VARIATION_BILINEAR_LMUL", () => {
-    sthm(@integration.integrable_bounded_variation_bilinear_lmul())
+    sthm(@integration.thm("INTEGRABLE_BOUNDED_VARIATION_BILINEAR_LMUL"))
   })
   log.attempt("INTEGRABLE_BOUNDED_VARIATION_BILINEAR_RMUL", () => {
-    sthm(@integration.integrable_bounded_variation_bilinear_rmul())
+    sthm(@integration.thm("INTEGRABLE_BOUNDED_VARIATION_BILINEAR_RMUL"))
   })
   log.attempt("INTEGRABLE_BOUNDED_VARIATION", () => {
-    sthm(@integration.integrable_bounded_variation())
+    sthm(@integration.thm("INTEGRABLE_BOUNDED_VARIATION"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_ON_INDEFINITE_INTEGRAL_RIGHT", () => {
-    sthm(@integration.has_bounded_variation_on_indefinite_integral_right())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_ON_INDEFINITE_INTEGRAL_RIGHT"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_ON_INDEFINITE_INTEGRAL_LEFT", () => {
-    sthm(@integration.has_bounded_variation_on_indefinite_integral_left())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_ON_INDEFINITE_INTEGRAL_LEFT"))
   })
   log.attempt("CONTINUOUS_BV_IMP_UNIFORMLY_CONTINUOUS", () => {
-    sthm(@integration.continuous_bv_imp_uniformly_continuous())
+    sthm(@integration.thm("CONTINUOUS_BV_IMP_UNIFORMLY_CONTINUOUS"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_ON_DARBOUX_IMP_CONTINUOUS", () => {
-    sthm(@integration.has_bounded_variation_on_darboux_imp_continuous())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_ON_DARBOUX_IMP_CONTINUOUS"))
   })
   log.attempt("VECTOR_VARIATION_ON_INTERIOR", () => {
-    sthm(@integration.vector_variation_on_interior())
+    sthm(@integration.thm("VECTOR_VARIATION_ON_INTERIOR"))
   })
   log.attempt("VECTOR_VARIATION_ON_CLOSURE", () => {
-    sthm(@integration.vector_variation_on_closure())
+    sthm(@integration.thm("VECTOR_VARIATION_ON_CLOSURE"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_IMP_BAIRE1", () => {
-    sthm(@integration.has_bounded_variation_imp_baire1())
+    sthm(@integration.thm("HAS_BOUNDED_VARIATION_IMP_BAIRE1"))
   })
   log.attempt("INCREASING_IMP_BAIRE1", () => {
-    sthm(@integration.increasing_imp_baire1())
+    sthm(@integration.thm("INCREASING_IMP_BAIRE1"))
   })
   log.attempt("DECREASING_IMP_BAIRE1", () => {
-    sthm(@integration.decreasing_imp_baire1())
+    sthm(@integration.thm("DECREASING_IMP_BAIRE1"))
   })
   log.attempt("FACTOR_THROUGH_VARIATION", () => {
-    sthm(@integration.factor_through_variation())
+    sthm(@integration.thm("FACTOR_THROUGH_VARIATION"))
   })
   log.attempt("FACTOR_CONTINUOUS_THROUGH_VARIATION", () => {
-    sthm(@integration.factor_continuous_through_variation())
+    sthm(@integration.thm("FACTOR_CONTINUOUS_THROUGH_VARIATION"))
   })
   log.attempt("HELLY_SELECTION_INCREASING", () => {
-    sthm(@integration.helly_selection_increasing())
+    sthm(@integration.thm("HELLY_SELECTION_INCREASING"))
   })
   log.attempt("HELLY_SELECTION_THEOREM", () => {
-    sthm(@integration.helly_selection_theorem())
+    sthm(@integration.thm("HELLY_SELECTION_THEOREM"))
   })
   log.attempt("CONVEX_ON_RIGHT_DIFFERENTIABLE", () => {
-    sthm(@integration.convex_on_right_differentiable())
+    sthm(@integration.thm("CONVEX_ON_RIGHT_DIFFERENTIABLE"))
   })
   log.attempt("CONVEX_ON_LEFT_DIFFERENTIABLE", () => {
-    sthm(@integration.convex_on_left_differentiable())
+    sthm(@integration.thm("CONVEX_ON_LEFT_DIFFERENTIABLE"))
   })
   log.attempt("CONVEX_ON_DIRECTIONAL_DERIVATIVES", () => {
-    sthm(@integration.convex_on_directional_derivatives())
+    sthm(@integration.thm("CONVEX_ON_DIRECTIONAL_DERIVATIVES"))
   })
   log.attempt("CONVEX_ON_DIRECTIONAL_DERIVATIVE_FUNCTIONS", () => {
-    sthm(@integration.convex_on_directional_derivative_functions())
+    sthm(@integration.thm("CONVEX_ON_DIRECTIONAL_DERIVATIVE_FUNCTIONS"))
   })
   log.attempt("CONVEX_ON_COUNTABLE_NONDIFFERENTIABLE", () => {
-    sthm(@integration.convex_on_countable_nondifferentiable())
+    sthm(@integration.thm("CONVEX_ON_COUNTABLE_NONDIFFERENTIABLE"))
   })
   log.attempt("CONVEX_ON_INDEFINITE_INTEGRAL_INCREASING", () => {
-    sthm(@integration.convex_on_indefinite_integral_increasing())
+    sthm(@integration.thm("CONVEX_ON_INDEFINITE_INTEGRAL_INCREASING"))
   })
   log.attempt("CONVEX_ON_IS_INDEFINITE_INTEGRAL", () => {
-    sthm(@integration.convex_on_is_indefinite_integral())
+    sthm(@integration.thm("CONVEX_ON_IS_INDEFINITE_INTEGRAL"))
   })
   log.attempt("absolutely_setcontinuous_on", () => {
-    sthm(@integration.absolutely_setcontinuous_on())
+    sthm(@integration.thm("absolutely_setcontinuous_on"))
   })
   log.attempt("ABSOLUTELY_SETCONTINUOUS_COMPARISON", () => {
-    sthm(@integration.absolutely_setcontinuous_comparison())
+    sthm(@integration.thm("ABSOLUTELY_SETCONTINUOUS_COMPARISON"))
   })
   log.attempt("ABSOLUTELY_SETCONTINUOUS_ON_EQ", () => {
-    sthm(@integration.absolutely_setcontinuous_on_eq())
+    sthm(@integration.thm("ABSOLUTELY_SETCONTINUOUS_ON_EQ"))
   })
   log.attempt("ABSOLUTELY_SETCONTINUOUS_ON_COMPONENTWISE", () => {
-    sthm(@integration.absolutely_setcontinuous_on_componentwise())
+    sthm(@integration.thm("ABSOLUTELY_SETCONTINUOUS_ON_COMPONENTWISE"))
   })
   log.attempt("ABSOLUTELY_SETCONTINUOUS_ON_ALT", () => {
-    sthm(@integration.absolutely_setcontinuous_on_alt())
+    sthm(@integration.thm("ABSOLUTELY_SETCONTINUOUS_ON_ALT"))
   })
   log.attempt("ABSOLUTELY_SETCONTINUOUS_ON_LIFT_ABS", () => {
-    sthm(@integration.absolutely_setcontinuous_on_lift_abs())
+    sthm(@integration.thm("ABSOLUTELY_SETCONTINUOUS_ON_LIFT_ABS"))
   })
   log.attempt("ABSOLUTELY_SETCONTINUOUS_ON_SUBSET", () => {
-    sthm(@integration.absolutely_setcontinuous_on_subset())
+    sthm(@integration.thm("ABSOLUTELY_SETCONTINUOUS_ON_SUBSET"))
   })
   log.attempt("ABSOLUTELY_SETCONTINUOUS_ON_NORM", () => {
-    sthm(@integration.absolutely_setcontinuous_on_norm())
+    sthm(@integration.thm("ABSOLUTELY_SETCONTINUOUS_ON_NORM"))
   })
   log.attempt("ABSOLUTELY_SETCONTINUOUS_ON_COMPOSE_LINEAR", () => {
-    sthm(@integration.absolutely_setcontinuous_on_compose_linear())
+    sthm(@integration.thm("ABSOLUTELY_SETCONTINUOUS_ON_COMPOSE_LINEAR"))
   })
   log.attempt("ABSOLUTELY_SETCONTINUOUS_ON_0", () => {
-    sthm(@integration.absolutely_setcontinuous_on_0())
+    sthm(@integration.thm("ABSOLUTELY_SETCONTINUOUS_ON_0"))
   })
   log.attempt("ABSOLUTELY_SETCONTINUOUS_ON_CMUL", () => {
-    sthm(@integration.absolutely_setcontinuous_on_cmul())
+    sthm(@integration.thm("ABSOLUTELY_SETCONTINUOUS_ON_CMUL"))
   })
   log.attempt("ABSOLUTELY_SETCONTINUOUS_ON_NEG", () => {
-    sthm(@integration.absolutely_setcontinuous_on_neg())
+    sthm(@integration.thm("ABSOLUTELY_SETCONTINUOUS_ON_NEG"))
   })
   log.attempt("ABSOLUTELY_SETCONTINUOUS_ON_ADD", () => {
-    sthm(@integration.absolutely_setcontinuous_on_add())
+    sthm(@integration.thm("ABSOLUTELY_SETCONTINUOUS_ON_ADD"))
   })
   log.attempt("ABSOLUTELY_SETCONTINUOUS_ON_SUB", () => {
-    sthm(@integration.absolutely_setcontinuous_on_sub())
+    sthm(@integration.thm("ABSOLUTELY_SETCONTINUOUS_ON_SUB"))
   })
   log.attempt("ABSOLUTELY_SETCONTINUOUS_ON_NULL", () => {
-    sthm(@integration.absolutely_setcontinuous_on_null())
+    sthm(@integration.thm("ABSOLUTELY_SETCONTINUOUS_ON_NULL"))
   })
   log.attempt("ABSOLUTELY_SETCONTINUOUS_ON_VSUM", () => {
-    sthm(@integration.absolutely_setcontinuous_on_vsum())
+    sthm(@integration.thm("ABSOLUTELY_SETCONTINUOUS_ON_VSUM"))
   })
   log.attempt("ABSOLUTELY_SETCONTINUOUS_ON_MUL", () => {
-    sthm(@integration.absolutely_setcontinuous_on_mul())
+    sthm(@integration.thm("ABSOLUTELY_SETCONTINUOUS_ON_MUL"))
   })
   log.attempt("OPERATIVE_ABSOLUTELY_SETCONTINUOUS_ON", () => {
-    sthm(@integration.operative_absolutely_setcontinuous_on())
+    sthm(@integration.thm("OPERATIVE_ABSOLUTELY_SETCONTINUOUS_ON"))
   })
   log.attempt("ABSOLUTELY_SETCONTINUOUS_ON_DIVISION", () => {
-    sthm(@integration.absolutely_setcontinuous_on_division())
+    sthm(@integration.thm("ABSOLUTELY_SETCONTINUOUS_ON_DIVISION"))
   })
   log.attempt("ABSOLUTELY_SETCONTINUOUS_ON_IMP_HAS_BOUNDED_SETVARIATION_ON", () => {
     sthm(
-      @integration.absolutely_setcontinuous_on_imp_has_bounded_setvariation_on(),
+      @integration.thm("ABSOLUTELY_SETCONTINUOUS_ON_IMP_HAS_BOUNDED_SETVARIATION_ON"),
     )
   })
   log.attempt("absolutely_continuous_on", () => {
-    sthm(@integration.absolutely_continuous_on())
+    sthm(@integration.thm("absolutely_continuous_on"))
   })
   log.attempt("ABSOLUTELY_CONTINUOUS_ON_EQ", () => {
-    sthm(@integration.absolutely_continuous_on_eq())
+    sthm(@integration.thm("ABSOLUTELY_CONTINUOUS_ON_EQ"))
   })
   log.attempt("ABSOLUTELY_CONTINUOUS_ISOMETRIC", () => {
-    sthm(@integration.absolutely_continuous_isometric())
+    sthm(@integration.thm("ABSOLUTELY_CONTINUOUS_ISOMETRIC"))
   })
   log.attempt("ABSOLUTELY_CONTINUOUS_ISOMETRIC_COMPOSE", () => {
-    sthm(@integration.absolutely_continuous_isometric_compose())
+    sthm(@integration.thm("ABSOLUTELY_CONTINUOUS_ISOMETRIC_COMPOSE"))
   })
   log.attempt("ABSOLUTELY_CONTINUOUS_ON_TRANSLATION", () => {
-    sthm(@integration.absolutely_continuous_on_translation())
+    sthm(@integration.thm("ABSOLUTELY_CONTINUOUS_ON_TRANSLATION"))
   })
   log.attempt("ABSOLUTELY_CONTINUOUS_ON_COMPONENTWISE", () => {
-    sthm(@integration.absolutely_continuous_on_componentwise())
+    sthm(@integration.thm("ABSOLUTELY_CONTINUOUS_ON_COMPONENTWISE"))
   })
   log.attempt("ABSOLUTELY_CONTINUOUS_ON_LIFT_COMPONENT", () => {
-    sthm(@integration.absolutely_continuous_on_lift_component())
+    sthm(@integration.thm("ABSOLUTELY_CONTINUOUS_ON_LIFT_COMPONENT"))
   })
   log.attempt("ABSOLUTELY_CONTINUOUS_COMPARISON", () => {
-    sthm(@integration.absolutely_continuous_comparison())
+    sthm(@integration.thm("ABSOLUTELY_CONTINUOUS_COMPARISON"))
   })
   log.attempt("ABSOLUTELY_CONTINUOUS_ON_LIFT_ABS", () => {
-    sthm(@integration.absolutely_continuous_on_lift_abs())
+    sthm(@integration.thm("ABSOLUTELY_CONTINUOUS_ON_LIFT_ABS"))
   })
   log.attempt("ABSOLUTELY_CONTINUOUS_ON_SUBSET", () => {
-    sthm(@integration.absolutely_continuous_on_subset())
+    sthm(@integration.thm("ABSOLUTELY_CONTINUOUS_ON_SUBSET"))
   })
   log.attempt("ABSOLUTELY_CONTINUOUS_ON_CONST", () => {
-    sthm(@integration.absolutely_continuous_on_const())
+    sthm(@integration.thm("ABSOLUTELY_CONTINUOUS_ON_CONST"))
   })
   log.attempt("ABSOLUTELY_CONTINUOUS_ON_CMUL", () => {
-    sthm(@integration.absolutely_continuous_on_cmul())
+    sthm(@integration.thm("ABSOLUTELY_CONTINUOUS_ON_CMUL"))
   })
   log.attempt("ABSOLUTELY_CONTINUOUS_ON_CMUL_EQ", () => {
-    sthm(@integration.absolutely_continuous_on_cmul_eq())
+    sthm(@integration.thm("ABSOLUTELY_CONTINUOUS_ON_CMUL_EQ"))
   })
   log.attempt("ABSOLUTELY_CONTINUOUS_ON_VMUL_EQ", () => {
-    sthm(@integration.absolutely_continuous_on_vmul_eq())
+    sthm(@integration.thm("ABSOLUTELY_CONTINUOUS_ON_VMUL_EQ"))
   })
   log.attempt("ABSOLUTELY_CONTINUOUS_ON_VMUL", () => {
-    sthm(@integration.absolutely_continuous_on_vmul())
+    sthm(@integration.thm("ABSOLUTELY_CONTINUOUS_ON_VMUL"))
   })
   log.attempt("ABSOLUTELY_CONTINUOUS_ON_NEG", () => {
-    sthm(@integration.absolutely_continuous_on_neg())
+    sthm(@integration.thm("ABSOLUTELY_CONTINUOUS_ON_NEG"))
   })
   log.attempt("ABSOLUTELY_CONTINUOUS_ON_ADD", () => {
-    sthm(@integration.absolutely_continuous_on_add())
+    sthm(@integration.thm("ABSOLUTELY_CONTINUOUS_ON_ADD"))
   })
   log.attempt("ABSOLUTELY_CONTINUOUS_ON_SUB", () => {
-    sthm(@integration.absolutely_continuous_on_sub())
+    sthm(@integration.thm("ABSOLUTELY_CONTINUOUS_ON_SUB"))
   })
   log.attempt("ABSOLUTELY_CONTINUOUS_ON_COMPOSE_LINEAR", () => {
-    sthm(@integration.absolutely_continuous_on_compose_linear())
+    sthm(@integration.thm("ABSOLUTELY_CONTINUOUS_ON_COMPOSE_LINEAR"))
   })
   log.attempt("ABSOLUTELY_CONTINUOUS_ON_NULL", () => {
-    sthm(@integration.absolutely_continuous_on_null())
+    sthm(@integration.thm("ABSOLUTELY_CONTINUOUS_ON_NULL"))
   })
   log.attempt("ABSOLUTELY_CONTINUOUS_ON_EMPTY", () => {
-    sthm(@integration.absolutely_continuous_on_empty())
+    sthm(@integration.thm("ABSOLUTELY_CONTINUOUS_ON_EMPTY"))
   })
   log.attempt("ABSOLUTELY_CONTINUOUS_ON_NORM", () => {
-    sthm(@integration.absolutely_continuous_on_norm())
+    sthm(@integration.thm("ABSOLUTELY_CONTINUOUS_ON_NORM"))
   })
   log.attempt("ABSOLUTELY_CONTINUOUS_ON_MAX", () => {
-    sthm(@integration.absolutely_continuous_on_max())
+    sthm(@integration.thm("ABSOLUTELY_CONTINUOUS_ON_MAX"))
   })
   log.attempt("ABSOLUTELY_CONTINUOUS_ON_MIN", () => {
-    sthm(@integration.absolutely_continuous_on_min())
+    sthm(@integration.thm("ABSOLUTELY_CONTINUOUS_ON_MIN"))
   })
   log.attempt("ABSOLUTELY_CONTINUOUS_LIPSCHITZ_COMPOSE", () => {
-    sthm(@integration.absolutely_continuous_lipschitz_compose())
+    sthm(@integration.thm("ABSOLUTELY_CONTINUOUS_LIPSCHITZ_COMPOSE"))
   })
   log.attempt("ABSOLUTELY_CONTINUOUS_ON_ID", () => {
-    sthm(@integration.absolutely_continuous_on_id())
+    sthm(@integration.thm("ABSOLUTELY_CONTINUOUS_ON_ID"))
   })
   log.attempt("LIPSCHITZ_IMP_ABSOLUTELY_CONTINUOUS", () => {
-    sthm(@integration.lipschitz_imp_absolutely_continuous())
+    sthm(@integration.thm("LIPSCHITZ_IMP_ABSOLUTELY_CONTINUOUS"))
   })
   log.attempt("ABSOLUTELY_CONTINUOUS_ON_IMP_UNIFORMLY_CONTINUOUS", () => {
-    sthm(@integration.absolutely_continuous_on_imp_uniformly_continuous())
+    sthm(@integration.thm("ABSOLUTELY_CONTINUOUS_ON_IMP_UNIFORMLY_CONTINUOUS"))
   })
   log.attempt("ABSOLUTELY_CONTINUOUS_ON_IMP_CONTINUOUS", () => {
-    sthm(@integration.absolutely_continuous_on_imp_continuous())
+    sthm(@integration.thm("ABSOLUTELY_CONTINUOUS_ON_IMP_CONTINUOUS"))
   })
   log.attempt("ABSOLUTELY_CONTINUOUS_ON_IMP_HAS_BOUNDED_VARIATION_ON", () => {
-    sthm(@integration.absolutely_continuous_on_imp_has_bounded_variation_on())
+    sthm(@integration.thm("ABSOLUTELY_CONTINUOUS_ON_IMP_HAS_BOUNDED_VARIATION_ON"))
   })
   log.attempt("ABSOLUTELY_CONTINUOUS_ON_BILINEAR", () => {
-    sthm(@integration.absolutely_continuous_on_bilinear())
+    sthm(@integration.thm("ABSOLUTELY_CONTINUOUS_ON_BILINEAR"))
   })
   log.attempt("ABSOLUTELY_CONTINUOUS_ON_MUL", () => {
-    sthm(@integration.absolutely_continuous_on_mul())
+    sthm(@integration.thm("ABSOLUTELY_CONTINUOUS_ON_MUL"))
   })
   log.attempt("ABSOLUTELY_CONTINUOUS_ON_VSUM", () => {
-    sthm(@integration.absolutely_continuous_on_vsum())
+    sthm(@integration.thm("ABSOLUTELY_CONTINUOUS_ON_VSUM"))
   })
   log.attempt("OPERATIVE_ABSOLUTELY_CONTINUOUS_ON", () => {
-    sthm(@integration.operative_absolutely_continuous_on())
+    sthm(@integration.thm("OPERATIVE_ABSOLUTELY_CONTINUOUS_ON"))
   })
   log.attempt("ABSOLUTELY_CONTINUOUS_ON_DIVISION", () => {
-    sthm(@integration.absolutely_continuous_on_division())
+    sthm(@integration.thm("ABSOLUTELY_CONTINUOUS_ON_DIVISION"))
   })
   log.attempt("ABSOLUTELY_CONTINUOUS_ON_COMBINE", () => {
-    sthm(@integration.absolutely_continuous_on_combine())
+    sthm(@integration.thm("ABSOLUTELY_CONTINUOUS_ON_COMBINE"))
   })
   log.attempt("ABSOLUTELY_CONTINUOUS_ON_SING", () => {
-    sthm(@integration.absolutely_continuous_on_sing())
+    sthm(@integration.thm("ABSOLUTELY_CONTINUOUS_ON_SING"))
   })
   log.attempt("ABSOLUTELY_CONTINUOUS_ON_INTERIOR", () => {
-    sthm(@integration.absolutely_continuous_on_interior())
+    sthm(@integration.thm("ABSOLUTELY_CONTINUOUS_ON_INTERIOR"))
   })
   log.attempt("ABSOLUTELY_CONTINUOUS_ON_INTERIOR_EQ", () => {
-    sthm(@integration.absolutely_continuous_on_interior_eq())
+    sthm(@integration.thm("ABSOLUTELY_CONTINUOUS_ON_INTERIOR_EQ"))
   })
   log.attempt("ABSOLUTELY_CONTINUOUS_ON_CLOSURE", () => {
-    sthm(@integration.absolutely_continuous_on_closure())
+    sthm(@integration.thm("ABSOLUTELY_CONTINUOUS_ON_CLOSURE"))
   })
   log.attempt("ABSOLUTELY_CONTINUOUS_ON_CLOSURE_EQ", () => {
-    sthm(@integration.absolutely_continuous_on_closure_eq())
+    sthm(@integration.thm("ABSOLUTELY_CONTINUOUS_ON_CLOSURE_EQ"))
   })
   log.attempt("ABSOLUTELY_CONTINUOUS_EXTENDS_TO_CLOSURE", () => {
-    sthm(@integration.absolutely_continuous_extends_to_closure())
+    sthm(@integration.thm("ABSOLUTELY_CONTINUOUS_EXTENDS_TO_CLOSURE"))
   })
-  log.attempt("rectifiable_path", () => sthm(@integration.rectifiable_path()))
-  log.attempt("path_length", () => sthm(@integration.path_length()))
+  log.attempt("rectifiable_path", () => sthm(@integration.thm("rectifiable_path")))
+  log.attempt("path_length", () => sthm(@integration.thm("path_length")))
   log.attempt("RECTIFIABLE_PATH_LIPSCHITZ_IMAGE", () => {
-    sthm(@integration.rectifiable_path_lipschitz_image())
+    sthm(@integration.thm("RECTIFIABLE_PATH_LIPSCHITZ_IMAGE"))
   })
   log.attempt("RECTIFIABLE_PATH_TRANSLATION_EQ", () => {
-    sthm(@integration.rectifiable_path_translation_eq())
+    sthm(@integration.thm("RECTIFIABLE_PATH_TRANSLATION_EQ"))
   })
   log.attempt("RECTIFIABLE_PATH_LINEAR_IMAGE_EQ", () => {
-    sthm(@integration.rectifiable_path_linear_image_eq())
+    sthm(@integration.thm("RECTIFIABLE_PATH_LINEAR_IMAGE_EQ"))
   })
   log.attempt("PATH_LENGTH_TRANSLATION", () => {
-    sthm(@integration.path_length_translation())
+    sthm(@integration.thm("PATH_LENGTH_TRANSLATION"))
   })
   log.attempt("PATH_LENGTH_ISOMETRIC_IMAGE", () => {
-    sthm(@integration.path_length_isometric_image())
+    sthm(@integration.thm("PATH_LENGTH_ISOMETRIC_IMAGE"))
   })
   log.attempt("PATH_LENGTH_LINEAR_IMAGE", () => {
-    sthm(@integration.path_length_linear_image())
+    sthm(@integration.thm("PATH_LENGTH_LINEAR_IMAGE"))
   })
   log.attempt("RECTIFIABLE_PATH_EQ", () => {
-    sthm(@integration.rectifiable_path_eq())
+    sthm(@integration.thm("RECTIFIABLE_PATH_EQ"))
   })
-  log.attempt("PATH_LENGTH_EQ", () => sthm(@integration.path_length_eq()))
+  log.attempt("PATH_LENGTH_EQ", () => sthm(@integration.thm("PATH_LENGTH_EQ")))
   log.attempt("PATH_LENGTH_SCALING", () => {
-    sthm(@integration.path_length_scaling())
+    sthm(@integration.thm("PATH_LENGTH_SCALING"))
   })
   log.attempt("BOUNDED_RECTIFIABLE_PATH_IMAGE", () => {
-    sthm(@integration.bounded_rectifiable_path_image())
+    sthm(@integration.thm("BOUNDED_RECTIFIABLE_PATH_IMAGE"))
   })
   log.attempt("RECTIFIABLE_PATH_IMP_PATH", () => {
-    sthm(@integration.rectifiable_path_imp_path())
+    sthm(@integration.thm("RECTIFIABLE_PATH_IMP_PATH"))
   })
   log.attempt("RECTIFIABLE_PATH_LINEPATH", () => {
-    sthm(@integration.rectifiable_path_linepath())
+    sthm(@integration.thm("RECTIFIABLE_PATH_LINEPATH"))
   })
   log.attempt("RECTIFIABLE_PATH_REVERSEPATH", () => {
-    sthm(@integration.rectifiable_path_reversepath())
+    sthm(@integration.thm("RECTIFIABLE_PATH_REVERSEPATH"))
   })
   log.attempt("PATH_LENGTH_REVERSEPATH", () => {
-    sthm(@integration.path_length_reversepath())
+    sthm(@integration.thm("PATH_LENGTH_REVERSEPATH"))
   })
   log.attempt("RECTIFIABLE_PATH_SUBPATH_EQ", () => {
-    sthm(@integration.rectifiable_path_subpath_eq())
+    sthm(@integration.thm("RECTIFIABLE_PATH_SUBPATH_EQ"))
   })
   log.attempt("PATH_LENGTH_SUBPATH", () => {
-    sthm(@integration.path_length_subpath())
+    sthm(@integration.thm("PATH_LENGTH_SUBPATH"))
   })
   log.attempt("RECTIFIABLE_PATH_SUBPATH", () => {
-    sthm(@integration.rectifiable_path_subpath())
+    sthm(@integration.thm("RECTIFIABLE_PATH_SUBPATH"))
   })
   log.attempt("RECTIFIABLE_PATH_JOIN", () => {
-    sthm(@integration.rectifiable_path_join())
+    sthm(@integration.thm("RECTIFIABLE_PATH_JOIN"))
   })
   log.attempt("RECTIFIABLE_PATH_JOIN_IMP", () => {
-    sthm(@integration.rectifiable_path_join_imp())
+    sthm(@integration.thm("RECTIFIABLE_PATH_JOIN_IMP"))
   })
   log.attempt("RECTIFIABLE_PATH_JOIN_EQ", () => {
-    sthm(@integration.rectifiable_path_join_eq())
+    sthm(@integration.thm("RECTIFIABLE_PATH_JOIN_EQ"))
   })
   log.attempt("RECTIFIABLE_PATH_SYM", () => {
-    sthm(@integration.rectifiable_path_sym())
+    sthm(@integration.thm("RECTIFIABLE_PATH_SYM"))
   })
   log.attempt("RECTIFIABLE_PATH_SHIFTPATH", () => {
-    sthm(@integration.rectifiable_path_shiftpath())
+    sthm(@integration.thm("RECTIFIABLE_PATH_SHIFTPATH"))
   })
   log.attempt("PATH_LENGTH_SHIFTPATH", () => {
-    sthm(@integration.path_length_shiftpath())
+    sthm(@integration.thm("PATH_LENGTH_SHIFTPATH"))
   })
   log.attempt("PATH_LENGTH_POS_LE", () => {
-    sthm(@integration.path_length_pos_le())
+    sthm(@integration.thm("PATH_LENGTH_POS_LE"))
   })
-  log.attempt("PATH_LENGTH_EQ_0", () => sthm(@integration.path_length_eq_0()))
+  log.attempt("PATH_LENGTH_EQ_0", () => sthm(@integration.thm("PATH_LENGTH_EQ_0")))
   log.attempt("SIMPLE_PATH_LENGTH_POS_LT", () => {
-    sthm(@integration.simple_path_length_pos_lt())
+    sthm(@integration.thm("SIMPLE_PATH_LENGTH_POS_LT"))
   })
-  log.attempt("PATH_LENGTH_JOIN", () => sthm(@integration.path_length_join()))
+  log.attempt("PATH_LENGTH_JOIN", () => sthm(@integration.thm("PATH_LENGTH_JOIN")))
   log.attempt("PATH_LENGTH_COMBINE", () => {
-    sthm(@integration.path_length_combine())
+    sthm(@integration.thm("PATH_LENGTH_COMBINE"))
   })
   log.attempt("RECTIFIABLE_PATH_COMBINE", () => {
-    sthm(@integration.rectifiable_path_combine())
+    sthm(@integration.thm("RECTIFIABLE_PATH_COMBINE"))
   })
   log.attempt("LIPSCHITZ_IMP_RECTIFIABLE_PATH", () => {
-    sthm(@integration.lipschitz_imp_rectifiable_path())
+    sthm(@integration.thm("LIPSCHITZ_IMP_RECTIFIABLE_PATH"))
   })
   log.attempt("PATH_LENGTH_LIPSCHITZ", () => {
-    sthm(@integration.path_length_lipschitz())
+    sthm(@integration.thm("PATH_LENGTH_LIPSCHITZ"))
   })
   log.attempt("DIST_POINTS_LE_PATH_LENGTH", () => {
-    sthm(@integration.dist_points_le_path_length())
+    sthm(@integration.thm("DIST_POINTS_LE_PATH_LENGTH"))
   })
   log.attempt("DIST_ENDPOINTS_LE_PATH_LENGTH", () => {
-    sthm(@integration.dist_endpoints_le_path_length())
+    sthm(@integration.thm("DIST_ENDPOINTS_LE_PATH_LENGTH"))
   })
   log.attempt("PATH_LENGTH_EQ_LINE_SEGMENT", () => {
-    sthm(@integration.path_length_eq_line_segment())
+    sthm(@integration.thm("PATH_LENGTH_EQ_LINE_SEGMENT"))
   })
   log.attempt("PATH_LENGTH_SUBPATH_LE", () => {
-    sthm(@integration.path_length_subpath_le())
+    sthm(@integration.thm("PATH_LENGTH_SUBPATH_LE"))
   })
   log.attempt("RECTIFIABLE_PATH_IMAGE_SUBSET_CBALL", () => {
-    sthm(@integration.rectifiable_path_image_subset_cball())
+    sthm(@integration.thm("RECTIFIABLE_PATH_IMAGE_SUBSET_CBALL"))
   })
   log.attempt("PATH_LENGTH_LINEPATH", () => {
-    sthm(@integration.path_length_linepath())
+    sthm(@integration.thm("PATH_LENGTH_LINEPATH"))
   })
   log.attempt("RECTIFIABLE_PATH_REPARAMETRIZATION", () => {
-    sthm(@integration.rectifiable_path_reparametrization())
+    sthm(@integration.thm("RECTIFIABLE_PATH_REPARAMETRIZATION"))
   })
   log.attempt("PATH_LENGTH_REPARAMETRIZATION", () => {
-    sthm(@integration.path_length_reparametrization())
+    sthm(@integration.thm("PATH_LENGTH_REPARAMETRIZATION"))
   })
-  log.attempt("ARC_LENGTH_UNIQUE", () => sthm(@integration.arc_length_unique()))
+  log.attempt("ARC_LENGTH_UNIQUE", () => sthm(@integration.thm("ARC_LENGTH_UNIQUE")))
   log.attempt("CONTINUOUS_ON_PATH_LENGTH_SUBPATH_RIGHT", () => {
-    sthm(@integration.continuous_on_path_length_subpath_right())
+    sthm(@integration.thm("CONTINUOUS_ON_PATH_LENGTH_SUBPATH_RIGHT"))
   })
   log.attempt("CONTINUOUS_ON_PATH_LENGTH_SUBPATH_LEFT", () => {
-    sthm(@integration.continuous_on_path_length_subpath_left())
+    sthm(@integration.thm("CONTINUOUS_ON_PATH_LENGTH_SUBPATH_LEFT"))
   })
   log.attempt("ARC_LENGTH_REPARAMETRIZATION", () => {
-    sthm(@integration.arc_length_reparametrization())
+    sthm(@integration.thm("ARC_LENGTH_REPARAMETRIZATION"))
   })
   log.attempt("SHORTEST_PATH_EXISTS_GEN", () => {
-    sthm(@integration.shortest_path_exists_gen())
+    sthm(@integration.thm("SHORTEST_PATH_EXISTS_GEN"))
   })
   log.attempt("SHORTEST_PATH_EXISTS_STRADDLE", () => {
-    sthm(@integration.shortest_path_exists_straddle())
+    sthm(@integration.thm("SHORTEST_PATH_EXISTS_STRADDLE"))
   })
   log.attempt("SHORTEST_PATH_EXISTS", () => {
-    sthm(@integration.shortest_path_exists())
+    sthm(@integration.thm("SHORTEST_PATH_EXISTS"))
   })
   log.attempt("SHORTEST_ARC_EXISTS", () => {
-    sthm(@integration.shortest_arc_exists())
+    sthm(@integration.thm("SHORTEST_ARC_EXISTS"))
   })
   log.attempt("ARC_LENGTH_MINIMAL", () => {
-    sthm(@integration.arc_length_minimal())
+    sthm(@integration.thm("ARC_LENGTH_MINIMAL"))
   })
   log.attempt("SIMPLE_PATH_LENGTH_MINIMAL", () => {
-    sthm(@integration.simple_path_length_minimal())
+    sthm(@integration.thm("SIMPLE_PATH_LENGTH_MINIMAL"))
   })
   log.attempt("SIMPLE_PATH_LENGTH_UNIQUE", () => {
-    sthm(@integration.simple_path_length_unique())
+    sthm(@integration.thm("SIMPLE_PATH_LENGTH_UNIQUE"))
   })
   log.attempt("RECTIFIABLE_PATH_DIFFERENTIABLE", () => {
-    sthm(@integration.rectifiable_path_differentiable())
+    sthm(@integration.thm("RECTIFIABLE_PATH_DIFFERENTIABLE"))
   })
   log.attempt("PATH_LENGTH_DIFFERENTIABLE", () => {
-    sthm(@integration.path_length_differentiable())
+    sthm(@integration.thm("PATH_LENGTH_DIFFERENTIABLE"))
   })
   log.attempt("PICARD_LINDELOF_RIGHT", () => {
-    sthm(@integration.picard_lindelof_right())
+    sthm(@integration.thm("PICARD_LINDELOF_RIGHT"))
   })
   // END generated theorem list
   let _ = @term_syntax.parse_term

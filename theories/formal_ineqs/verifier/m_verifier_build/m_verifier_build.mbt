@@ -46,7 +46,7 @@ pub fn mk_verification_functions_poly(x1 : Int64, x2 : @kernel.Term) -> ((Verifi
         @kernel.concl(x8)
       })(partial_i))
       let t9 = @kernel.trans(@equal.ap_term(pi, eq_th), partial_i)
-      @simp.rewrite_rule(@list.List([@equal.gsym(@multivariate_taylor_compiled.partial2())]))(t9)
+      @simp.rewrite_rule(@list.List([@equal.gsym(@multivariate_taylor_compiled.thm("partial2"))]))(t9)
     }
   }
   let partials2 = @lib.map(fn(x10 : Int64) -> @list.List[@kernel.Thm] raise {
@@ -78,7 +78,7 @@ pub fn mk_verification_functions_poly(x1 : Int64, x2 : @kernel.Term) -> ((Verifi
     fn(x13 : @kernel.Thm) -> @kernel.Thm raise {
       let th_1 = x13
       let t14 = @nums.mk_small_numeral(i_3)
-      let t15 = @simp.rewrite_rule(@list.List([@arith_num.num_thm()]))
+      let t15 = @simp.rewrite_rule(@list.List([@arith_num.thm("NUM_THM")]))
       let num_eq = t15(@arith_nat.numeral_to_num_conv(t14))
       @simp.gen_rewrite_rule(fn(x26 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
         (fn(x22 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {

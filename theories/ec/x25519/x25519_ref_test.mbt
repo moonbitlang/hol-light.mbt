@@ -26,76 +26,76 @@ test "EC/x25519 matches EC/x25519.ml" {
   log.show_theory_trace("EC/x25519")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("curve25519x", () => sthm(@x25519.curve25519x()))
+  log.attempt("curve25519x", () => sthm(@x25519.thm("curve25519x")))
   log.attempt("curve25519x_curve25519", () => {
-    sthm(@x25519.curve25519x_curve25519())
+    sthm(@x25519.thm("curve25519x_curve25519"))
   })
   log.attempt("MONTGOMERY_NONSINGULAR_CURVE25519X_GEN", () => {
-    sthm(@x25519.montgomery_nonsingular_curve25519x_gen())
+    sthm(@x25519.thm("MONTGOMERY_NONSINGULAR_CURVE25519X_GEN"))
   })
   log.attempt("MONTGOMERY_NONSINGULAR_CURVE25519X", () => {
-    sthm(@x25519.montgomery_nonsingular_curve25519x())
+    sthm(@x25519.thm("MONTGOMERY_NONSINGULAR_CURVE25519X"))
   })
   log.attempt("SPECIALLY_NONSINGULAR_CURVE25519X", () => {
-    sthm(@x25519.specially_nonsingular_curve25519x())
+    sthm(@x25519.thm("SPECIALLY_NONSINGULAR_CURVE25519X"))
   })
-  log.attempt("curve25519x_group", () => sthm(@x25519.curve25519x_group()))
+  log.attempt("curve25519x_group", () => sthm(@x25519.thm("curve25519x_group")))
   log.attempt("CURVE25519X_CURVE25519_GROUP", () => {
-    sthm(@x25519.curve25519x_curve25519_group())
+    sthm(@x25519.thm("CURVE25519X_CURVE25519_GROUP"))
   })
   log.attempt("CURVE25519X_GROUP_GEN", () => {
-    sthm(@x25519.curve25519x_group_gen())
+    sthm(@x25519.thm("CURVE25519X_GROUP_GEN"))
   })
-  log.attempt("CURVE25519X_GROUP", () => sthm(@x25519.curve25519x_group_v1()))
+  log.attempt("CURVE25519X_GROUP", () => sthm(@x25519.thm("CURVE25519X_GROUP")))
   log.attempt("GROUP_POW_CURVE25519X_TORSION", () => {
-    sthm(@x25519.group_pow_curve25519x_torsion())
+    sthm(@x25519.thm("GROUP_POW_CURVE25519X_TORSION"))
   })
-  log.attempt("quadratic_extension", () => sthm(@x25519.quadratic_extension()))
+  log.attempt("quadratic_extension", () => sthm(@x25519.thm("quadratic_extension")))
   log.attempt("QUADRATIC_EXTENSION", () => {
-    sthm(@x25519.quadratic_extension_v1())
+    sthm(@x25519.thm("QUADRATIC_EXTENSION"))
   })
   log.attempt("RING_HOMOMORPHISM_INTO_QUADRATIC_EXTENSION", () => {
-    sthm(@x25519.ring_homomorphism_into_quadratic_extension())
+    sthm(@x25519.thm("RING_HOMOMORPHISM_INTO_QUADRATIC_EXTENSION"))
   })
   log.attempt("RING_MONOMORPHISM_INTO_QUADRATIC_EXTENSION", () => {
-    sthm(@x25519.ring_monomorphism_into_quadratic_extension())
+    sthm(@x25519.thm("RING_MONOMORPHISM_INTO_QUADRATIC_EXTENSION"))
   })
   log.attempt("RING_OF_NUM_QUADRATIC_EXTENSION", () => {
-    sthm(@x25519.ring_of_num_quadratic_extension())
+    sthm(@x25519.thm("RING_OF_NUM_QUADRATIC_EXTENSION"))
   })
   log.attempt("RING_OF_INT_QUADRATIC_EXTENSION", () => {
-    sthm(@x25519.ring_of_int_quadratic_extension())
+    sthm(@x25519.thm("RING_OF_INT_QUADRATIC_EXTENSION"))
   })
   log.attempt("RING_CHAR_QUADRATIC_EXTENSION", () => {
-    sthm(@x25519.ring_char_quadratic_extension())
+    sthm(@x25519.thm("RING_CHAR_QUADRATIC_EXTENSION"))
   })
   log.attempt("FIELD_QUADRATIC_EXTENSION", () => {
-    sthm(@x25519.field_quadratic_extension())
+    sthm(@x25519.thm("FIELD_QUADRATIC_EXTENSION"))
   })
-  log.attempt("sqintmod_field", () => sthm(@x25519.sqintmod_field()))
-  log.attempt("FIELD_SQINTMOD_FIELD", () => sthm(@x25519.field_sqintmod_field()))
+  log.attempt("sqintmod_field", () => sthm(@x25519.thm("sqintmod_field")))
+  log.attempt("FIELD_SQINTMOD_FIELD", () => sthm(@x25519.thm("FIELD_SQINTMOD_FIELD")))
   log.attempt("RING_CHAR_SQINTMOD_FIELD", () => {
-    sthm(@x25519.ring_char_sqintmod_field())
+    sthm(@x25519.thm("RING_CHAR_SQINTMOD_FIELD"))
   })
   log.attempt("SQUARE_ROOTS_SQINTMOD_FIELD", () => {
-    sthm(@x25519.square_roots_sqintmod_field())
+    sthm(@x25519.thm("SQUARE_ROOTS_SQINTMOD_FIELD"))
   })
-  log.attempt("x25519_ladderstep", () => sthm(@x25519.x25519_ladderstep()))
-  log.attempt("x25519_ladder", () => sthm(@x25519.x25519_ladder()))
-  log.attempt("purex25519_def", () => sthm(@x25519.purex25519_def()))
-  log.attempt("PUREX25519_LADDER", () => sthm(@x25519.purex25519_ladder()))
-  log.attempt("PUREX25519_BOUND", () => sthm(@x25519.purex25519_bound()))
-  log.attempt("PUREX25519", () => sthm(@x25519.purex25519()))
-  log.attempt("PUREX25519_UNIQUE", () => sthm(@x25519.purex25519_unique()))
-  log.attempt("purex25519", () => sthm(@x25519.purex25519_v1()))
-  log.attempt("PUREX25519_MOD", () => sthm(@x25519.purex25519_mod()))
+  log.attempt("x25519_ladderstep", () => sthm(@x25519.thm("x25519_ladderstep")))
+  log.attempt("x25519_ladder", () => sthm(@x25519.thm("x25519_ladder")))
+  log.attempt("purex25519_def", () => sthm(@x25519.thm("purex25519_def")))
+  log.attempt("PUREX25519_LADDER", () => sthm(@x25519.thm("PUREX25519_LADDER")))
+  log.attempt("PUREX25519_BOUND", () => sthm(@x25519.thm("PUREX25519_BOUND")))
+  log.attempt("PUREX25519", () => sthm(@x25519.thm("PUREX25519")))
+  log.attempt("PUREX25519_UNIQUE", () => sthm(@x25519.thm("PUREX25519_UNIQUE")))
+  log.attempt("purex25519", () => sthm(@x25519.thm("purex25519")))
+  log.attempt("PUREX25519_MOD", () => sthm(@x25519.thm("PUREX25519_MOD")))
   log.attempt("PUREX25519_UNIQUE_IMP", () => {
-    sthm(@x25519.purex25519_unique_imp())
+    sthm(@x25519.thm("PUREX25519_UNIQUE_IMP"))
   })
-  log.attempt("rfcx25519", () => sthm(@x25519.rfcx25519()))
-  log.attempt("RFCX25519_PUREX25519", () => sthm(@x25519.rfcx25519_purex25519()))
+  log.attempt("rfcx25519", () => sthm(@x25519.thm("rfcx25519")))
+  log.attempt("RFCX25519_PUREX25519", () => sthm(@x25519.thm("RFCX25519_PUREX25519")))
   log.attempt("RFCX25519_BASE_NONZERO", () => {
-    sthm(@x25519.rfcx25519_base_nonzero())
+    sthm(@x25519.thm("RFCX25519_BASE_NONZERO"))
   })
   // END generated theorem list
   let tm = @term_syntax.parse_term

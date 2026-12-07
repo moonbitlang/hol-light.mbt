@@ -25,7 +25,7 @@ pub fn pdivides_v1(x1 : @list.List[@kernel.Term], x2 : @list.List[@kernel.Thm], 
     } else {
       if (@rqe_lib.odd(k_p) && (op == @rqe_real.rlt())) {
         let par_thm = @rqe_num.parity_conv(k)
-        let mp_thm = @rqe_tactics_ext.match_mpl(@list.List([@pdivides_thms.neg_odd_lem(), div_thm, par_thm]))
+        let mp_thm = @rqe_tactics_ext.match_mpl(@list.List([@pdivides_thms.thm("neg_odd_lem"), div_thm, par_thm]))
         let mp_thm1 = @equal.conv_rule(@equal.land_conv(@equal.land_conv(@equal.land_conv(@poly_ext.poly_neg_conv))), mp_thm)
         let mp_thm2 = @equal.conv_rule(@equal.rand_conv(@equal.land_conv(@equal.land_conv(@poly_ext.poly_neg_conv))), mp_thm1)
         let mp_thm3 = @equal.conv_rule(@equal.rand_conv(@equal.rand_conv(@poly_ext.poly_neg_conv)), mp_thm2)
@@ -42,7 +42,7 @@ pub fn pdivides_v1(x1 : @list.List[@kernel.Term], x2 : @list.List[@kernel.Thm], 
       } else {
         if (@rqe_lib.odd(k_p) && (op == @rqe_real.rneq())) {
           let par_thm_1 = @rqe_num.parity_conv(k)
-          let mp_thm_1 = @rqe_tactics_ext.match_mpl(@list.List([@pdivides_thms.mul_odd_lem(), div_thm, par_thm_1]))
+          let mp_thm_1 = @rqe_tactics_ext.match_mpl(@list.List([@pdivides_thms.thm("mul_odd_lem"), div_thm, par_thm_1]))
           let mp_thm1_1 = @equal.conv_rule(@equal.land_conv(@equal.land_conv(@equal.land_conv(@poly_ext.polynate_conv(vars)))), mp_thm_1)
           let mp_thm2_1 = @equal.conv_rule(@equal.rand_conv(@equal.land_conv(@poly_ext.polynate_conv(vars))), mp_thm1_1)
           let mp_thm3_1 = @equal.conv_rule(@equal.rand_conv(@equal.rand_conv(@poly_ext.poly_mul_conv(vars))), mp_thm2_1)

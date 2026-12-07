@@ -6,37 +6,9 @@ import {
 }
 
 // Values
-pub fn group_isomorphisms_montgomery_weierstrass_group() -> @hol_light_kernel.Thm
-
-pub fn group_isomorphisms_weierstrass_montgomery_group() -> @hol_light_kernel.Thm
-
-pub fn isomorphic_montgomery_weierstrass_group() -> @hol_light_kernel.Thm
-
-pub fn isomorphic_weierstrass_montgomery_group() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
-pub fn montgomery_of_weierstrass() -> @hol_light_kernel.Thm
-
-pub fn montgomery_of_weierstrass_of_montgomery() -> @hol_light_kernel.Thm
-
-pub fn montgomery_of_weierstrass_v1() -> @hol_light_kernel.Thm
-
-pub fn wcurve_of_mcurve() -> @hol_light_kernel.Thm
-
-pub fn wcurve_of_mcurve_nonsingular() -> @hol_light_kernel.Thm
-
-pub fn wcurve_of_mcurve_nonsingular_eq() -> @hol_light_kernel.Thm
-
-pub fn weierstrass_of_montgomery() -> @hol_light_kernel.Thm
-
-pub fn weierstrass_of_montgomery_add() -> @hol_light_kernel.Thm
-
-pub fn weierstrass_of_montgomery_neg() -> @hol_light_kernel.Thm
-
-pub fn weierstrass_of_montgomery_of_weierstrass() -> @hol_light_kernel.Thm
-
-pub fn weierstrass_of_montgomery_v1() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

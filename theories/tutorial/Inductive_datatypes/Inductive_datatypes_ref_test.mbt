@@ -22,24 +22,24 @@ test "Tutorial/Inductive_datatypes matches Tutorial/Inductive_datatypes.ml" {
   log.show_theory_trace("Tutorial/Inductive_datatypes")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("line_INDUCT", () => sthm(@Inductive_datatypes.line_induct()))
+  log.attempt("line_INDUCT", () => sthm(@Inductive_datatypes.thm("line_INDUCT")))
   log.attempt("line_RECURSION", () => {
-    sthm(@Inductive_datatypes.line_recursion())
+    sthm(@Inductive_datatypes.thm("line_RECURSION"))
   })
-  log.attempt("point_INDUCT", () => sthm(@Inductive_datatypes.point_induct()))
+  log.attempt("point_INDUCT", () => sthm(@Inductive_datatypes.thm("point_INDUCT")))
   log.attempt("point_RECURSION", () => {
-    sthm(@Inductive_datatypes.point_recursion())
+    sthm(@Inductive_datatypes.thm("point_RECURSION"))
   })
-  log.attempt("ON", () => sthm(@Inductive_datatypes.on()))
-  log.attempt("ON_CLAUSES", () => sthm(@Inductive_datatypes.on_clauses()))
-  log.attempt("FORALL_POINT", () => sthm(@Inductive_datatypes.forall_point()))
-  log.attempt("FORALL_LINE", () => sthm(@Inductive_datatypes.forall_line()))
-  log.attempt("EXISTS_POINT", () => sthm(@Inductive_datatypes.exists_point()))
-  log.attempt("EXISTS_LINE", () => sthm(@Inductive_datatypes.exists_line()))
-  log.attempt("AXIOM_1", () => sthm(@Inductive_datatypes.axiom_1()))
-  log.attempt("AXIOM_2", () => sthm(@Inductive_datatypes.axiom_2()))
-  log.attempt("AXIOM_3", () => sthm(@Inductive_datatypes.axiom_3()))
-  log.attempt("AXIOM_4", () => sthm(@Inductive_datatypes.axiom_4()))
+  log.attempt("ON", () => sthm(@Inductive_datatypes.thm("ON")))
+  log.attempt("ON_CLAUSES", () => sthm(@Inductive_datatypes.thm("ON_CLAUSES")))
+  log.attempt("FORALL_POINT", () => sthm(@Inductive_datatypes.thm("FORALL_POINT")))
+  log.attempt("FORALL_LINE", () => sthm(@Inductive_datatypes.thm("FORALL_LINE")))
+  log.attempt("EXISTS_POINT", () => sthm(@Inductive_datatypes.thm("EXISTS_POINT")))
+  log.attempt("EXISTS_LINE", () => sthm(@Inductive_datatypes.thm("EXISTS_LINE")))
+  log.attempt("AXIOM_1", () => sthm(@Inductive_datatypes.thm("AXIOM_1")))
+  log.attempt("AXIOM_2", () => sthm(@Inductive_datatypes.thm("AXIOM_2")))
+  log.attempt("AXIOM_3", () => sthm(@Inductive_datatypes.thm("AXIOM_3")))
+  log.attempt("AXIOM_4", () => sthm(@Inductive_datatypes.thm("AXIOM_4")))
   // END generated theorem list
   let tm = @term_syntax.parse_term
   log.attempt("types", () => {

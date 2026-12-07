@@ -22,10 +22,10 @@ test "100/gcd matches 100/gcd.ml" {
   log.show_theory_trace("100/gcd")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("egcd", () => sthm(@gcd.egcd()))
-  log.attempt("EGCD_INVARIANT", () => sthm(@gcd.egcd_invariant()))
-  log.attempt("EGCD_GCD", () => sthm(@gcd.egcd_gcd()))
-  log.attempt("EGCD", () => sthm(@gcd.egcd_v1()))
+  log.attempt("egcd", () => sthm(@gcd.thm("egcd")))
+  log.attempt("EGCD_INVARIANT", () => sthm(@gcd.thm("EGCD_INVARIANT")))
+  log.attempt("EGCD_GCD", () => sthm(@gcd.thm("EGCD_GCD")))
+  log.attempt("EGCD", () => sthm(@gcd.thm("EGCD")))
   // END generated theorem list
   let tm = @term_syntax.parse_term
   log.attempt("types", () => {

@@ -6,67 +6,11 @@ import {
 }
 
 // Values
-pub fn alt_sum_eq_poly_f() -> @hol_light_kernel.Thm
-
-pub fn alt_sum_eq_poly_f_even() -> @hol_light_kernel.Thm
-
-pub fn alt_sum_eq_poly_f_odd() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
 pub fn load_alone() -> Unit
 
-pub fn poly_f() -> @hol_light_kernel.Thm
-
-pub fn poly_f_append() -> @hol_light_kernel.Thm
-
-pub fn poly_f_cons() -> @hol_light_kernel.Thm
-
-pub fn poly_f_cons_high_pos_pos() -> @hol_light_kernel.Thm
-
-pub fn poly_f_cons_low_pos_pos() -> @hol_light_kernel.Thm
-
-pub fn poly_f_empty() -> @hol_light_kernel.Thm
-
-pub fn poly_f_empty_high_pos() -> @hol_light_kernel.Thm
-
-pub fn poly_f_empty_interval() -> @hol_light_kernel.Thm
-
-pub fn poly_f_empty_low_pos() -> @hol_light_kernel.Thm
-
-pub fn poly_f_even() -> @hol_light_kernel.Thm
-
-pub fn poly_f_even_append() -> @hol_light_kernel.Thm
-
-pub fn poly_f_even_cons() -> @hol_light_kernel.Thm
-
-pub fn poly_f_even_empty() -> @hol_light_kernel.Thm
-
-pub fn poly_f_even_sing() -> @hol_light_kernel.Thm
-
-pub fn poly_f_odd() -> @hol_light_kernel.Thm
-
-pub fn poly_f_odd_append() -> @hol_light_kernel.Thm
-
-pub fn poly_f_odd_empty() -> @hol_light_kernel.Thm
-
-pub fn poly_f_odd_sing() -> @hol_light_kernel.Thm
-
-pub fn poly_f_sing() -> @hol_light_kernel.Thm
-
-pub fn poly_f_sing_high_pos() -> @hol_light_kernel.Thm
-
-pub fn poly_f_sing_low_pos() -> @hol_light_kernel.Thm
-
-pub fn real_zero() -> @hol_light_kernel.Thm
-
-pub fn sum_eq_poly_f() -> @hol_light_kernel.Thm
-
-pub fn sum_eq_poly_f_even() -> @hol_light_kernel.Thm
-
-pub fn sum_eq_poly_f_odd() -> @hol_light_kernel.Thm
-
-pub fn two_induct() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

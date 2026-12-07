@@ -3,7 +3,7 @@
 ///|
 /// SEMIRING_NORMALIZERS_CONV
 fn step_1() -> Unit raise {
-  let t29 = @simp.asm_rewrite_tac(@list.List([@arith.mult_clauses()]))
+  let t29 = @simp.asm_rewrite_tac(@list.List([@arith.thm("MULT_CLAUSES")]))
   let t28 = @tactics.subgoal_then(
     @term_syntax.parse_term("∀ x : A, ∀ m : Num, ∀ n : Num, (pwr : (A, Num) -> A)(pwr(x, m), n) == pwr(x, m * n)"),
     fn(
@@ -91,7 +91,7 @@ fn step_1() -> Unit raise {
       }
     },
   )
-  let t18 = @simp.asm_rewrite_tac(@list.List([@arith.add_clauses()]))
+  let t18 = @simp.asm_rewrite_tac(@list.List([@arith.thm("ADD_CLAUSES")]))
   let t19 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(@tactics.gen_tac, @nums.induct_tac),
@@ -321,7 +321,7 @@ fn step_1() -> Unit raise {
     @term_syntax.parse_term("(∀ x : A, ∀ y : A, ∀ z : A, (add : (A, A) -> A)(x, add(y, z)) == add(add(x, y), z)) && (∀ x : A, ∀ y : A, add(x, y) == add(y, x)) && (∀ x : A, add((r0 : A), x) == x) && (∀ x : A, ∀ y : A, ∀ z : A, (mul : (A, A) -> A)(x, mul(y, z)) == mul(mul(x, y), z)) && (∀ x : A, ∀ y : A, mul(x, y) == mul(y, x)) && (∀ x : A, mul((r1 : A), x) == x) && (∀ x : A, mul(r0, x) == r0) && (∀ x : A, ∀ y : A, ∀ z : A, mul(x, add(y, z)) == add(mul(x, y), mul(x, z))) && (∀ x : A, (pwr : (A, Num) -> A)(x, 0) == r1) && (∀ x : A, ∀ n : Num, pwr(x, SUC(n)) == mul(x, pwr(x, n))) → mul(r1, (x : A)) == x && add(mul((a : A), (m : A)), mul((b : A), m)) == mul(add(a, b), m) && add(mul(a, m), m) == mul(add(a, r1), m) && add(m, mul(a, m)) == mul(add(a, r1), m) && add(m, m) == mul(add(r1, r1), m) && mul(r0, m) == r0 && add(r0, a) == a && add(a, r0) == a && mul(a, b) == mul(b, a) && mul(add(a, b), (c : A)) == add(mul(a, c), mul(b, c)) && mul(r0, a) == r0 && mul(a, r0) == r0 && mul(r1, a) == a && mul(a, r1) == a && mul(mul((lx : A), (ly : A)), mul((rx : A), (ry : A))) == mul(mul(lx, rx), mul(ly, ry)) && mul(mul(lx, ly), mul(rx, ry)) == mul(lx, mul(ly, mul(rx, ry))) && mul(mul(lx, ly), mul(rx, ry)) == mul(rx, mul(mul(lx, ly), ry)) && mul(mul(lx, ly), rx) == mul(mul(lx, rx), ly) && mul(mul(lx, ly), rx) == mul(lx, mul(ly, rx)) && mul(lx, rx) == mul(rx, lx) && mul(lx, mul(rx, ry)) == mul(mul(lx, rx), ry) && mul(lx, mul(rx, ry)) == mul(rx, mul(lx, ry)) && add(add(a, b), add(c, (d : A))) == add(add(a, c), add(b, d)) && add(add(a, b), c) == add(a, add(b, c)) && add(a, add(c, d)) == add(c, add(a, d)) && add(add(a, b), c) == add(add(a, c), b) && add(a, c) == add(c, a) && add(a, add(c, d)) == add(add(a, c), d) && mul(pwr(x, (p : Num)), pwr(x, (q : Num))) == pwr(x, p + q) && mul(x, pwr(x, q)) == pwr(x, SUC(q)) && mul(pwr(x, q), x) == pwr(x, SUC(q)) && mul(x, x) == pwr(x, 2) && pwr(mul(x, (y : A)), q) == mul(pwr(x, q), pwr(y, q)) && pwr(pwr(x, p), q) == pwr(x, p * q) && pwr(x, 0) == r1 && pwr(x, 1) == x && mul(x, add(y, (z : A))) == add(mul(x, y), mul(x, z)) && pwr(x, SUC(q)) == mul(x, pwr(x, q))"),
     t30,
   )
-  let true_tm = @kernel.concl(@bool.truth())
+  let true_tm = @kernel.concl(@bool.thm("TRUTH"))
   semiring_normalizers_conv_c.set(fn(
     x31 : @kernel.Thm,
   ) -> ((@kernel.Thm) -> ((
@@ -1585,14 +1585,14 @@ pub fn semiring_normalizers_conv(
 ///|
 /// NUM_NORMALIZE_CONV
 fn step_2() -> Unit raise {
-  let t92 = @simp.rewrite_tac(@list.List([@arith.add_ac(), @arith.mult_ac()]))
+  let t92 = @simp.rewrite_tac(@list.List([@arith.thm("ADD_AC"), @arith.thm("MULT_AC")]))
   let t93 = @tactics.then_tac(
     @simp.rewrite_tac(
       @list.List([
-        @arith.exp(),
-        @arith.mult_clauses(),
-        @arith.add_clauses(),
-        @arith.left_add_distrib(),
+        @arith.thm("EXP"),
+        @arith.thm("MULT_CLAUSES"),
+        @arith.thm("ADD_CLAUSES"),
+        @arith.thm("LEFT_ADD_DISTRIB"),
       ]),
     ),
     t92,
@@ -1601,7 +1601,7 @@ fn step_2() -> Unit raise {
     @term_syntax.parse_term("(∀ x : Num, ∀ y : Num, ∀ z : Num, x + (y + z) == x + y + z) && (∀ x : Num, ∀ y : Num, x + y == y + x) && (∀ x : Num, 0 + x == x) && (∀ x : Num, ∀ y : Num, ∀ z : Num, x * (y * z) == x * y * z) && (∀ x : Num, ∀ y : Num, x * y == y * x) && (∀ x : Num, 1 * x == x) && (∀ x : Num, 0 * x == 0) && (∀ x : Num, ∀ y : Num, ∀ z : Num, x * (y + z) == x * y + x * z) && (∀ x : Num, EXP(x, 0) == 1) && (∀ x : Num, ∀ n : Num, EXP(x, SUC(n)) == x * EXP(x, n))"),
     t93,
   )
-  let rth = @bool.truth()
+  let rth = @bool.thm("TRUTH")
   let is_semiring_constant : (@kernel.Term) -> Bool raise = @nums.is_numeral
   let semiring_add_conv : (@kernel.Term) -> @kernel.Thm raise = @calc_num.num_add_conv
   let semiring_mul_conv : (@kernel.Term) -> @kernel.Thm raise = @calc_num.num_mult_conv

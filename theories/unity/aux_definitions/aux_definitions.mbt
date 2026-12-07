@@ -4,6 +4,12 @@
 let thm_store : @theory.Store = @theory.store("Unity/aux_definitions")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// `prove_thm`
 pub fn prove_thm(x1 : String, x2 : @kernel.Term, x3 : ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) -> @kernel.Thm raise {
   let (_, thm_term, thm_tactic) = (x1, x2, x3)
@@ -85,13 +91,7 @@ pub fn undisch_one_tac(x : @tactics.Goal) -> @tactics.Goalstate raise {
 ///|
 /// LIST_INDUCT
 fn step_3() -> Unit {
-  thm_store.set("LIST_INDUCT", @ind_types.list_induct())
-}
-
-///|
-/// `LIST_INDUCT`
-pub fn list_induct() -> @kernel.Thm {
-  thm_store.get("LIST_INDUCT")
+  thm_store.set("LIST_INDUCT", @ind_types.thm("list_INDUCT"))
 }
 
 ///|

@@ -30,53 +30,53 @@ test "100/descartes matches 100/descartes.ml" {
   log.show_theory_trace("100/descartes")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("OPPOSITE_SIGNS", () => sthm(@descartes.opposite_signs()))
+  log.attempt("OPPOSITE_SIGNS", () => sthm(@descartes.thm("OPPOSITE_SIGNS")))
   log.attempt("VARIATION_SET_FINITE", () => {
-    sthm(@descartes.variation_set_finite())
+    sthm(@descartes.thm("VARIATION_SET_FINITE"))
   })
-  log.attempt("variation", () => sthm(@descartes.variation()))
-  log.attempt("VARIATION_EQ", () => sthm(@descartes.variation_eq()))
-  log.attempt("VARIATION_SUBSET", () => sthm(@descartes.variation_subset()))
-  log.attempt("VARIATION_SPLIT", () => sthm(@descartes.variation_split()))
+  log.attempt("variation", () => sthm(@descartes.thm("variation")))
+  log.attempt("VARIATION_EQ", () => sthm(@descartes.thm("VARIATION_EQ")))
+  log.attempt("VARIATION_SUBSET", () => sthm(@descartes.thm("VARIATION_SUBSET")))
+  log.attempt("VARIATION_SPLIT", () => sthm(@descartes.thm("VARIATION_SPLIT")))
   log.attempt("VARIATION_SPLIT_NUMSEG", () => {
-    sthm(@descartes.variation_split_numseg())
+    sthm(@descartes.thm("VARIATION_SPLIT_NUMSEG"))
   })
-  log.attempt("VARIATION_1", () => sthm(@descartes.variation_1()))
-  log.attempt("VARIATION_2", () => sthm(@descartes.variation_2()))
-  log.attempt("VARIATION_3", () => sthm(@descartes.variation_3()))
-  log.attempt("VARIATION_OFFSET", () => sthm(@descartes.variation_offset()))
-  log.attempt("ARTHAN_LEMMA", () => sthm(@descartes.arthan_lemma()))
+  log.attempt("VARIATION_1", () => sthm(@descartes.thm("VARIATION_1")))
+  log.attempt("VARIATION_2", () => sthm(@descartes.thm("VARIATION_2")))
+  log.attempt("VARIATION_3", () => sthm(@descartes.thm("VARIATION_3")))
+  log.attempt("VARIATION_OFFSET", () => sthm(@descartes.thm("VARIATION_OFFSET")))
+  log.attempt("ARTHAN_LEMMA", () => sthm(@descartes.thm("ARTHAN_LEMMA")))
   log.attempt("VARIATION_OPPOSITE_ENDS", () => {
-    sthm(@descartes.variation_opposite_ends())
+    sthm(@descartes.thm("VARIATION_OPPOSITE_ENDS"))
   })
   log.attempt("REAL_POLYFUN_SGN_AT_INFINITY", () => {
-    sthm(@descartes.real_polyfun_sgn_at_infinity())
+    sthm(@descartes.thm("REAL_POLYFUN_SGN_AT_INFINITY"))
   })
   log.attempt("REAL_POLYFUN_HAS_POSITIVE_ROOT", () => {
-    sthm(@descartes.real_polyfun_has_positive_root())
+    sthm(@descartes.thm("REAL_POLYFUN_HAS_POSITIVE_ROOT"))
   })
   log.attempt("ODD_VARIATION_POSITIVE_ROOT", () => {
-    sthm(@descartes.odd_variation_positive_root())
+    sthm(@descartes.thm("ODD_VARIATION_POSITIVE_ROOT"))
   })
-  log.attempt("multiplicity", () => sthm(@descartes.multiplicity()))
+  log.attempt("multiplicity", () => sthm(@descartes.thm("multiplicity")))
   log.attempt("MULTIPLICITY_UNIQUE", () => {
-    sthm(@descartes.multiplicity_unique())
+    sthm(@descartes.thm("MULTIPLICITY_UNIQUE"))
   })
-  log.attempt("MULTIPLICITY_WORKS", () => sthm(@descartes.multiplicity_works()))
+  log.attempt("MULTIPLICITY_WORKS", () => sthm(@descartes.thm("MULTIPLICITY_WORKS")))
   log.attempt("MULTIPLICITY_OTHER_ROOT", () => {
-    sthm(@descartes.multiplicity_other_root())
+    sthm(@descartes.thm("MULTIPLICITY_OTHER_ROOT"))
   })
   log.attempt("VARIATION_POSITIVE_ROOT_FACTOR", () => {
-    sthm(@descartes.variation_positive_root_factor())
+    sthm(@descartes.thm("VARIATION_POSITIVE_ROOT_FACTOR"))
   })
   log.attempt("VARIATION_POSITIVE_ROOT_MULTIPLE_FACTOR", () => {
-    sthm(@descartes.variation_positive_root_multiple_factor())
+    sthm(@descartes.thm("VARIATION_POSITIVE_ROOT_MULTIPLE_FACTOR"))
   })
   log.attempt("VARIATION_POSITIVE_ROOT_MULTIPLICITY_FACTOR", () => {
-    sthm(@descartes.variation_positive_root_multiplicity_factor())
+    sthm(@descartes.thm("VARIATION_POSITIVE_ROOT_MULTIPLICITY_FACTOR"))
   })
   log.attempt("DESCARTES_RULE_OF_SIGNS", () => {
-    sthm(@descartes.descartes_rule_of_signs())
+    sthm(@descartes.thm("DESCARTES_RULE_OF_SIGNS"))
   })
   // END generated theorem list
   let tm = @term_syntax.parse_term

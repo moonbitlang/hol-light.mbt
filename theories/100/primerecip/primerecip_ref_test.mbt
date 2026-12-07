@@ -24,19 +24,19 @@ test "100/primerecip matches 100/primerecip.ml" {
   log.show_theory_trace("100/primerecip")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("INDUCTION_FROM_1", () => sthm(@primerecip.induction_from_1()))
+  log.attempt("INDUCTION_FROM_1", () => sthm(@primerecip.thm("INDUCTION_FROM_1")))
   log.attempt("PRIMERECIP_HARMONIC_LBOUND", () => {
-    sthm(@primerecip.primerecip_harmonic_lbound())
+    sthm(@primerecip.thm("PRIMERECIP_HARMONIC_LBOUND"))
   })
-  log.attempt("PRIMERECIP_LBOUND", () => sthm(@primerecip.primerecip_lbound()))
+  log.attempt("PRIMERECIP_LBOUND", () => sthm(@primerecip.thm("PRIMERECIP_LBOUND")))
   log.attempt("UNBOUNDED_DIVERGENT", () => {
-    sthm(@primerecip.unbounded_divergent())
+    sthm(@primerecip.thm("UNBOUNDED_DIVERGENT"))
   })
   log.attempt("PRIMERECIP_DIVERGES_NUMSEG", () => {
-    sthm(@primerecip.primerecip_diverges_numseg())
+    sthm(@primerecip.thm("PRIMERECIP_DIVERGES_NUMSEG"))
   })
   log.attempt("PRIMERECIP_DIVERGES", () => {
-    sthm(@primerecip.primerecip_diverges())
+    sthm(@primerecip.thm("PRIMERECIP_DIVERGES"))
   })
   // END generated theorem list
   let tm = @term_syntax.parse_term

@@ -6,17 +6,11 @@ import {
 }
 
 // Values
-pub fn divstep_endtoend_bits_simple() -> @hol_light_kernel.Thm
-
-pub fn idivstep_endtoend_bits_simple() -> @hol_light_kernel.Thm
-
-pub fn integer_divstep_delta() -> @hol_light_kernel.Thm
-
-pub fn iter_divstep_odd_alt() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
 pub fn load_alone() -> Unit
+
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

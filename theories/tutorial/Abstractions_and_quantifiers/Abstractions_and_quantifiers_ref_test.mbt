@@ -22,7 +22,7 @@ test "Tutorial/Abstractions_and_quantifiers matches Tutorial/Abstractions_and_qu
   log.show_theory_trace("Tutorial/Abstractions_and_quantifiers")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("ewd1062", () => sthm(@Abstractions_and_quantifiers.ewd1062()))
+  log.attempt("ewd1062", () => sthm(@Abstractions_and_quantifiers.thm("ewd1062")))
   // END generated theorem list
   let tm = @term_syntax.parse_term
   log.attempt("types", () => {

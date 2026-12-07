@@ -21,36 +21,36 @@ test "Permutation/permutation matches Permutation/permutation.ml" {
   log.show_theory_trace("Permutation/permutation")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("REVPERM", () => sthm(@permutation.revperm()))
-  log.attempt("MEM_REVPERM", () => sthm(@permutation.mem_revperm()))
-  log.attempt("LIST_UNIQ_REVPERM", () => sthm(@permutation.list_uniq_revperm()))
-  log.attempt("DELETE1_REVPERM", () => sthm(@permutation.delete1_revperm()))
-  log.attempt("COUNT_REVPERM", () => sthm(@permutation.count_revperm()))
+  log.attempt("REVPERM", () => sthm(@permutation.thm("REVPERM")))
+  log.attempt("MEM_REVPERM", () => sthm(@permutation.thm("MEM_REVPERM")))
+  log.attempt("LIST_UNIQ_REVPERM", () => sthm(@permutation.thm("LIST_UNIQ_REVPERM")))
+  log.attempt("DELETE1_REVPERM", () => sthm(@permutation.thm("DELETE1_REVPERM")))
+  log.attempt("COUNT_REVPERM", () => sthm(@permutation.thm("COUNT_REVPERM")))
   log.attempt("SET_OF_LIST_REVPERM", () => {
-    sthm(@permutation.set_of_list_revperm())
+    sthm(@permutation.thm("SET_OF_LIST_REVPERM"))
   })
-  log.attempt("PERMUTATION", () => sthm(@permutation.permutation()))
-  log.attempt("PERMUTATION_NIL", () => sthm(@permutation.permutation_nil()))
+  log.attempt("PERMUTATION", () => sthm(@permutation.thm("PERMUTATION")))
+  log.attempt("PERMUTATION_NIL", () => sthm(@permutation.thm("PERMUTATION_NIL")))
   log.attempt("PERMUTATION_LIST_UNIQ", () => {
-    sthm(@permutation.permutation_list_uniq())
+    sthm(@permutation.thm("PERMUTATION_LIST_UNIQ"))
   })
-  log.attempt("PERMUTATION_MEM", () => sthm(@permutation.permutation_mem()))
-  log.attempt("PERMUTATION_COUNT", () => sthm(@permutation.permutation_count()))
+  log.attempt("PERMUTATION_MEM", () => sthm(@permutation.thm("PERMUTATION_MEM")))
+  log.attempt("PERMUTATION_COUNT", () => sthm(@permutation.thm("PERMUTATION_COUNT")))
   log.attempt("LIST_UNIQ_PERMUTED_SET_OF_LIST", () => {
-    sthm(@permutation.list_uniq_permuted_set_of_list())
+    sthm(@permutation.thm("LIST_UNIQ_PERMUTED_SET_OF_LIST"))
   })
   log.attempt("PERMUTED_LENGTH_MEM", () => {
-    sthm(@permutation.permuted_length_mem())
+    sthm(@permutation.thm("PERMUTED_LENGTH_MEM"))
   })
   log.attempt("PERMUTATION_SET_OF_LIST", () => {
-    sthm(@permutation.permutation_set_of_list())
+    sthm(@permutation.thm("PERMUTATION_SET_OF_LIST"))
   })
-  log.attempt("MEM_PERMUTATION", () => sthm(@permutation.mem_permutation()))
+  log.attempt("MEM_PERMUTATION", () => sthm(@permutation.thm("MEM_PERMUTATION")))
   log.attempt("LIST_UNIQ_MEM_PERMUTATION", () => {
-    sthm(@permutation.list_uniq_mem_permutation())
+    sthm(@permutation.thm("LIST_UNIQ_MEM_PERMUTATION"))
   })
   log.attempt("PERMUTATION_UNIQ_LT", () => {
-    sthm(@permutation.permutation_uniq_lt())
+    sthm(@permutation.thm("PERMUTATION_UNIQ_LT"))
   })
   // END generated theorem list
   let _ = @term_syntax.parse_term

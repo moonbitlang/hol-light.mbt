@@ -6,17 +6,9 @@ import {
 }
 
 // Values
-pub fn liveness() -> @hol_light_kernel.Thm
-
-pub fn liveness_v1() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
-pub fn safety() -> @hol_light_kernel.Thm
-
-pub fn safety_liveness_decomposition() -> @hol_light_kernel.Thm
-
-pub fn safety_v1() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

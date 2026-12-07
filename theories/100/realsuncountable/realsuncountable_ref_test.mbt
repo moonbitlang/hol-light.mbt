@@ -22,44 +22,44 @@ test "100/realsuncountable matches 100/realsuncountable.ml" {
   log.show_theory_trace("100/realsuncountable")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("countable", () => sthm(@realsuncountable.countable()))
-  log.attempt("repeating", () => sthm(@realsuncountable.repeating()))
-  log.attempt("BINARY_BOUND", () => sthm(@realsuncountable.binary_bound()))
-  log.attempt("BINARY_DIV_POW2", () => sthm(@realsuncountable.binary_div_pow2()))
-  log.attempt("PLUS_MOD_REFL", () => sthm(@realsuncountable.plus_mod_refl()))
+  log.attempt("countable", () => sthm(@realsuncountable.thm("countable")))
+  log.attempt("repeating", () => sthm(@realsuncountable.thm("repeating")))
+  log.attempt("BINARY_BOUND", () => sthm(@realsuncountable.thm("BINARY_BOUND")))
+  log.attempt("BINARY_DIV_POW2", () => sthm(@realsuncountable.thm("BINARY_DIV_POW2")))
+  log.attempt("PLUS_MOD_REFL", () => sthm(@realsuncountable.thm("PLUS_MOD_REFL")))
   log.attempt("BINARY_PLUS_DIV_POW2", () => {
-    sthm(@realsuncountable.binary_plus_div_pow2())
+    sthm(@realsuncountable.thm("BINARY_PLUS_DIV_POW2"))
   })
   log.attempt("BINARY_UNIQUE_LEMMA", () => {
-    sthm(@realsuncountable.binary_unique_lemma())
+    sthm(@realsuncountable.thm("BINARY_UNIQUE_LEMMA"))
   })
   log.attempt("COUNTABLE_REPEATING", () => {
-    sthm(@realsuncountable.countable_repeating())
+    sthm(@realsuncountable.thm("COUNTABLE_REPEATING"))
   })
-  log.attempt("canonical", () => sthm(@realsuncountable.canonical()))
+  log.attempt("canonical", () => sthm(@realsuncountable.thm("canonical")))
   log.attempt("UNCOUNTABLE_CANONICAL", () => {
-    sthm(@realsuncountable.uncountable_canonical())
+    sthm(@realsuncountable.thm("UNCOUNTABLE_CANONICAL"))
   })
   log.attempt("SUM_BINSEQUENCE_LBOUND", () => {
-    sthm(@realsuncountable.sum_binsequence_lbound())
+    sthm(@realsuncountable.thm("SUM_BINSEQUENCE_LBOUND"))
   })
   log.attempt("SUM_BINSEQUENCE_UBOUND_SHARP", () => {
-    sthm(@realsuncountable.sum_binsequence_ubound_sharp())
+    sthm(@realsuncountable.thm("SUM_BINSEQUENCE_UBOUND_SHARP"))
   })
   log.attempt("SUMMABLE_BINSEQUENCE", () => {
-    sthm(@realsuncountable.summable_binsequence())
+    sthm(@realsuncountable.thm("SUMMABLE_BINSEQUENCE"))
   })
   log.attempt("SUMS_BINSEQUENCE", () => {
-    sthm(@realsuncountable.sums_binsequence())
+    sthm(@realsuncountable.thm("SUMS_BINSEQUENCE"))
   })
   log.attempt("SUM_BINSEQUENCE_UBOUND_LE", () => {
-    sthm(@realsuncountable.sum_binsequence_ubound_le())
+    sthm(@realsuncountable.thm("SUM_BINSEQUENCE_UBOUND_LE"))
   })
   log.attempt("SUMINF_INJ_LEMMA", () => {
-    sthm(@realsuncountable.suminf_inj_lemma())
+    sthm(@realsuncountable.thm("SUMINF_INJ_LEMMA"))
   })
   log.attempt("UNCOUNTABLE_REALS", () => {
-    sthm(@realsuncountable.uncountable_reals())
+    sthm(@realsuncountable.thm("UNCOUNTABLE_REALS"))
   })
   // END generated theorem list
   let tm = @term_syntax.parse_term

@@ -23,932 +23,932 @@ test "Multivariate/homology matches Multivariate/homology.ml" {
   log.show_theory_trace("Multivariate/homology")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("standard_simplex", () => sthm(@homology.standard_simplex()))
+  log.attempt("standard_simplex", () => sthm(@homology.thm("standard_simplex")))
   log.attempt("TOPSPACE_STANDARD_SIMPLEX", () => {
-    sthm(@homology.topspace_standard_simplex())
+    sthm(@homology.thm("TOPSPACE_STANDARD_SIMPLEX"))
   })
   log.attempt("BASIS_IN_STANDARD_SIMPLEX", () => {
-    sthm(@homology.basis_in_standard_simplex())
+    sthm(@homology.thm("BASIS_IN_STANDARD_SIMPLEX"))
   })
   log.attempt("NONEMPTY_STANDARD_SIMPLEX", () => {
-    sthm(@homology.nonempty_standard_simplex())
+    sthm(@homology.thm("NONEMPTY_STANDARD_SIMPLEX"))
   })
-  log.attempt("STANDARD_SIMPLEX_0", () => sthm(@homology.standard_simplex_0()))
+  log.attempt("STANDARD_SIMPLEX_0", () => sthm(@homology.thm("STANDARD_SIMPLEX_0")))
   log.attempt("STANDARD_SIMPLEX_MONO", () => {
-    sthm(@homology.standard_simplex_mono())
+    sthm(@homology.thm("STANDARD_SIMPLEX_MONO"))
   })
   log.attempt("CLOSED_IN_STANDARD_SIMPLEX", () => {
-    sthm(@homology.closed_in_standard_simplex())
+    sthm(@homology.thm("CLOSED_IN_STANDARD_SIMPLEX"))
   })
   log.attempt("COMPACT_IN_STANDARD_SIMPLEX", () => {
-    sthm(@homology.compact_in_standard_simplex())
+    sthm(@homology.thm("COMPACT_IN_STANDARD_SIMPLEX"))
   })
   log.attempt("CONVEX_STANDARD_SIMPLEX", () => {
-    sthm(@homology.convex_standard_simplex())
+    sthm(@homology.thm("CONVEX_STANDARD_SIMPLEX"))
   })
   log.attempt("PATH_CONNECTED_IN_STANDARD_SIMPLEX", () => {
-    sthm(@homology.path_connected_in_standard_simplex())
+    sthm(@homology.thm("PATH_CONNECTED_IN_STANDARD_SIMPLEX"))
   })
   log.attempt("CONNECTED_IN_STANDARD_SIMPLEX", () => {
-    sthm(@homology.connected_in_standard_simplex())
+    sthm(@homology.thm("CONNECTED_IN_STANDARD_SIMPLEX"))
   })
-  log.attempt("simplicial_face", () => sthm(@homology.simplicial_face()))
+  log.attempt("simplicial_face", () => sthm(@homology.thm("simplicial_face")))
   log.attempt("SIMPLICIAL_FACE_IN_STANDARD_SIMPLEX", () => {
-    sthm(@homology.simplicial_face_in_standard_simplex())
+    sthm(@homology.thm("SIMPLICIAL_FACE_IN_STANDARD_SIMPLEX"))
   })
-  log.attempt("singular_simplex", () => sthm(@homology.singular_simplex()))
+  log.attempt("singular_simplex", () => sthm(@homology.thm("singular_simplex")))
   log.attempt("SINGULAR_SIMPLEX_EMPTY", () => {
-    sthm(@homology.singular_simplex_empty())
+    sthm(@homology.thm("SINGULAR_SIMPLEX_EMPTY"))
   })
   log.attempt("SINGULAR_SIMPLEX_MONO", () => {
-    sthm(@homology.singular_simplex_mono())
+    sthm(@homology.thm("SINGULAR_SIMPLEX_MONO"))
   })
   log.attempt("SINGULAR_SIMPLEX_SUBTOPOLOGY", () => {
-    sthm(@homology.singular_simplex_subtopology())
+    sthm(@homology.thm("SINGULAR_SIMPLEX_SUBTOPOLOGY"))
   })
-  log.attempt("singular_face", () => sthm(@homology.singular_face()))
+  log.attempt("singular_face", () => sthm(@homology.thm("singular_face")))
   log.attempt("SINGULAR_SIMPLEX_SINGULAR_FACE", () => {
-    sthm(@homology.singular_simplex_singular_face())
+    sthm(@homology.thm("SINGULAR_SIMPLEX_SINGULAR_FACE"))
   })
-  log.attempt("singular_chain", () => sthm(@homology.singular_chain()))
+  log.attempt("singular_chain", () => sthm(@homology.thm("singular_chain")))
   log.attempt("SINGULAR_CHAIN_EMPTY", () => {
-    sthm(@homology.singular_chain_empty())
+    sthm(@homology.thm("SINGULAR_CHAIN_EMPTY"))
   })
-  log.attempt("SINGULAR_CHAIN_MONO", () => sthm(@homology.singular_chain_mono()))
+  log.attempt("SINGULAR_CHAIN_MONO", () => sthm(@homology.thm("SINGULAR_CHAIN_MONO")))
   log.attempt("SINGULAR_CHAIN_SUBTOPOLOGY", () => {
-    sthm(@homology.singular_chain_subtopology())
+    sthm(@homology.thm("SINGULAR_CHAIN_SUBTOPOLOGY"))
   })
-  log.attempt("SINGULAR_CHAIN_0", () => sthm(@homology.singular_chain_0()))
-  log.attempt("SINGULAR_CHAIN_OF", () => sthm(@homology.singular_chain_of()))
-  log.attempt("SINGULAR_CHAIN_CMUL", () => sthm(@homology.singular_chain_cmul()))
-  log.attempt("SINGULAR_CHAIN_NEG", () => sthm(@homology.singular_chain_neg()))
-  log.attempt("SINGULAR_CHAIN_ADD", () => sthm(@homology.singular_chain_add()))
-  log.attempt("SINGULAR_CHAIN_SUB", () => sthm(@homology.singular_chain_sub()))
-  log.attempt("SINGULAR_CHAIN_SUM", () => sthm(@homology.singular_chain_sum()))
+  log.attempt("SINGULAR_CHAIN_0", () => sthm(@homology.thm("SINGULAR_CHAIN_0")))
+  log.attempt("SINGULAR_CHAIN_OF", () => sthm(@homology.thm("SINGULAR_CHAIN_OF")))
+  log.attempt("SINGULAR_CHAIN_CMUL", () => sthm(@homology.thm("SINGULAR_CHAIN_CMUL")))
+  log.attempt("SINGULAR_CHAIN_NEG", () => sthm(@homology.thm("SINGULAR_CHAIN_NEG")))
+  log.attempt("SINGULAR_CHAIN_ADD", () => sthm(@homology.thm("SINGULAR_CHAIN_ADD")))
+  log.attempt("SINGULAR_CHAIN_SUB", () => sthm(@homology.thm("SINGULAR_CHAIN_SUB")))
+  log.attempt("SINGULAR_CHAIN_SUM", () => sthm(@homology.thm("SINGULAR_CHAIN_SUM")))
   log.attempt("SINGULAR_CHAIN_EXTEND", () => {
-    sthm(@homology.singular_chain_extend())
+    sthm(@homology.thm("SINGULAR_CHAIN_EXTEND"))
   })
-  log.attempt("chain_boundary", () => sthm(@homology.chain_boundary()))
+  log.attempt("chain_boundary", () => sthm(@homology.thm("chain_boundary")))
   log.attempt("SINGULAR_CHAIN_BOUNDARY", () => {
-    sthm(@homology.singular_chain_boundary())
+    sthm(@homology.thm("SINGULAR_CHAIN_BOUNDARY"))
   })
   log.attempt("SINGULAR_CHAIN_BOUNDARY_ALT", () => {
-    sthm(@homology.singular_chain_boundary_alt())
+    sthm(@homology.thm("SINGULAR_CHAIN_BOUNDARY_ALT"))
   })
-  log.attempt("CHAIN_BOUNDARY_0", () => sthm(@homology.chain_boundary_0()))
-  log.attempt("CHAIN_BOUNDARY_CMUL", () => sthm(@homology.chain_boundary_cmul()))
-  log.attempt("CHAIN_BOUNDARY_NEG", () => sthm(@homology.chain_boundary_neg()))
-  log.attempt("CHAIN_BOUNDARY_ADD", () => sthm(@homology.chain_boundary_add()))
-  log.attempt("CHAIN_BOUNDARY_SUB", () => sthm(@homology.chain_boundary_sub()))
-  log.attempt("CHAIN_BOUNDARY_SUM", () => sthm(@homology.chain_boundary_sum()))
-  log.attempt("CHAIN_BOUNDARY_OF", () => sthm(@homology.chain_boundary_of()))
-  log.attempt("mod_subset", () => sthm(@homology.mod_subset()))
-  log.attempt("MOD_SUBSET_EMPTY", () => sthm(@homology.mod_subset_empty()))
-  log.attempt("MOD_SUBSET_REFL", () => sthm(@homology.mod_subset_refl()))
-  log.attempt("MOD_SUBSET_CMUL", () => sthm(@homology.mod_subset_cmul()))
-  log.attempt("MOD_SUBSET_ADD", () => sthm(@homology.mod_subset_add()))
-  log.attempt("singular_relcycle", () => sthm(@homology.singular_relcycle()))
+  log.attempt("CHAIN_BOUNDARY_0", () => sthm(@homology.thm("CHAIN_BOUNDARY_0")))
+  log.attempt("CHAIN_BOUNDARY_CMUL", () => sthm(@homology.thm("CHAIN_BOUNDARY_CMUL")))
+  log.attempt("CHAIN_BOUNDARY_NEG", () => sthm(@homology.thm("CHAIN_BOUNDARY_NEG")))
+  log.attempt("CHAIN_BOUNDARY_ADD", () => sthm(@homology.thm("CHAIN_BOUNDARY_ADD")))
+  log.attempt("CHAIN_BOUNDARY_SUB", () => sthm(@homology.thm("CHAIN_BOUNDARY_SUB")))
+  log.attempt("CHAIN_BOUNDARY_SUM", () => sthm(@homology.thm("CHAIN_BOUNDARY_SUM")))
+  log.attempt("CHAIN_BOUNDARY_OF", () => sthm(@homology.thm("CHAIN_BOUNDARY_OF")))
+  log.attempt("mod_subset", () => sthm(@homology.thm("mod_subset")))
+  log.attempt("MOD_SUBSET_EMPTY", () => sthm(@homology.thm("MOD_SUBSET_EMPTY")))
+  log.attempt("MOD_SUBSET_REFL", () => sthm(@homology.thm("MOD_SUBSET_REFL")))
+  log.attempt("MOD_SUBSET_CMUL", () => sthm(@homology.thm("MOD_SUBSET_CMUL")))
+  log.attempt("MOD_SUBSET_ADD", () => sthm(@homology.thm("MOD_SUBSET_ADD")))
+  log.attempt("singular_relcycle", () => sthm(@homology.thm("singular_relcycle")))
   log.attempt("SINGULAR_RELCYCLE_RESTRICT", () => {
-    sthm(@homology.singular_relcycle_restrict())
+    sthm(@homology.thm("SINGULAR_RELCYCLE_RESTRICT"))
   })
-  log.attempt("SINGULAR_RELCYCLE", () => sthm(@homology.singular_relcycle_v1()))
-  log.attempt("SINGULAR_RELCYCLE_0", () => sthm(@homology.singular_relcycle_0()))
+  log.attempt("SINGULAR_RELCYCLE", () => sthm(@homology.thm("SINGULAR_RELCYCLE")))
+  log.attempt("SINGULAR_RELCYCLE_0", () => sthm(@homology.thm("SINGULAR_RELCYCLE_0")))
   log.attempt("SINGULAR_RELCYCLE_CMUL", () => {
-    sthm(@homology.singular_relcycle_cmul())
+    sthm(@homology.thm("SINGULAR_RELCYCLE_CMUL"))
   })
   log.attempt("SINGULAR_RELCYCLE_NEG", () => {
-    sthm(@homology.singular_relcycle_neg())
+    sthm(@homology.thm("SINGULAR_RELCYCLE_NEG"))
   })
   log.attempt("SINGULAR_RELCYCLE_ADD", () => {
-    sthm(@homology.singular_relcycle_add())
+    sthm(@homology.thm("SINGULAR_RELCYCLE_ADD"))
   })
   log.attempt("SINGULAR_RELCYCLE_SUM", () => {
-    sthm(@homology.singular_relcycle_sum())
+    sthm(@homology.thm("SINGULAR_RELCYCLE_SUM"))
   })
   log.attempt("SINGULAR_RELCYCLE_SUB", () => {
-    sthm(@homology.singular_relcycle_sub())
+    sthm(@homology.thm("SINGULAR_RELCYCLE_SUB"))
   })
-  log.attempt("SINGULAR_CYCLE", () => sthm(@homology.singular_cycle()))
-  log.attempt("SINGULAR_CYCLE_MONO", () => sthm(@homology.singular_cycle_mono()))
+  log.attempt("SINGULAR_CYCLE", () => sthm(@homology.thm("SINGULAR_CYCLE")))
+  log.attempt("SINGULAR_CYCLE_MONO", () => sthm(@homology.thm("SINGULAR_CYCLE_MONO")))
   log.attempt("singular_relboundary", () => {
-    sthm(@homology.singular_relboundary())
+    sthm(@homology.thm("singular_relboundary"))
   })
   log.attempt("SINGULAR_RELBOUNDARY_RESTRICT", () => {
-    sthm(@homology.singular_relboundary_restrict())
+    sthm(@homology.thm("SINGULAR_RELBOUNDARY_RESTRICT"))
   })
   log.attempt("SINGULAR_RELBOUNDARY_ALT", () => {
-    sthm(@homology.singular_relboundary_alt())
+    sthm(@homology.thm("SINGULAR_RELBOUNDARY_ALT"))
   })
   log.attempt("SINGULAR_RELBOUNDARY", () => {
-    sthm(@homology.singular_relboundary_v1())
+    sthm(@homology.thm("SINGULAR_RELBOUNDARY"))
   })
-  log.attempt("SINGULAR_BOUNDARY", () => sthm(@homology.singular_boundary()))
+  log.attempt("SINGULAR_BOUNDARY", () => sthm(@homology.thm("SINGULAR_BOUNDARY")))
   log.attempt("SINGULAR_BOUNDARY_IMP_CHAIN", () => {
-    sthm(@homology.singular_boundary_imp_chain())
+    sthm(@homology.thm("SINGULAR_BOUNDARY_IMP_CHAIN"))
   })
   log.attempt("SINGULAR_BOUNDARY_MONO", () => {
-    sthm(@homology.singular_boundary_mono())
+    sthm(@homology.thm("SINGULAR_BOUNDARY_MONO"))
   })
   log.attempt("SINGULAR_RELBOUNDARY_IMP_CHAIN", () => {
-    sthm(@homology.singular_relboundary_imp_chain())
+    sthm(@homology.thm("SINGULAR_RELBOUNDARY_IMP_CHAIN"))
   })
   log.attempt("SINGULAR_CHAIN_IMP_RELBOUNDARY", () => {
-    sthm(@homology.singular_chain_imp_relboundary())
+    sthm(@homology.thm("SINGULAR_CHAIN_IMP_RELBOUNDARY"))
   })
   log.attempt("SINGULAR_RELBOUNDARY_0", () => {
-    sthm(@homology.singular_relboundary_0())
+    sthm(@homology.thm("SINGULAR_RELBOUNDARY_0"))
   })
   log.attempt("SINGULAR_RELBOUNDARY_CMUL", () => {
-    sthm(@homology.singular_relboundary_cmul())
+    sthm(@homology.thm("SINGULAR_RELBOUNDARY_CMUL"))
   })
   log.attempt("SINGULAR_RELBOUNDARY_NEG", () => {
-    sthm(@homology.singular_relboundary_neg())
+    sthm(@homology.thm("SINGULAR_RELBOUNDARY_NEG"))
   })
   log.attempt("SINGULAR_RELBOUNDARY_ADD", () => {
-    sthm(@homology.singular_relboundary_add())
+    sthm(@homology.thm("SINGULAR_RELBOUNDARY_ADD"))
   })
   log.attempt("SINGULAR_RELBOUNDARY_SUB", () => {
-    sthm(@homology.singular_relboundary_sub())
+    sthm(@homology.thm("SINGULAR_RELBOUNDARY_SUB"))
   })
-  log.attempt("homologous_rel", () => sthm(@homology.homologous_rel()))
+  log.attempt("homologous_rel", () => sthm(@homology.thm("homologous_rel")))
   log.attempt("HOMOLOGOUS_REL_RESTRICT", () => {
-    sthm(@homology.homologous_rel_restrict())
+    sthm(@homology.thm("HOMOLOGOUS_REL_RESTRICT"))
   })
-  log.attempt("HOMOLOGOUS_REL_REFL", () => sthm(@homology.homologous_rel_refl()))
-  log.attempt("HOMOLOGOUS_REL_SYM", () => sthm(@homology.homologous_rel_sym()))
+  log.attempt("HOMOLOGOUS_REL_REFL", () => sthm(@homology.thm("HOMOLOGOUS_REL_REFL")))
+  log.attempt("HOMOLOGOUS_REL_SYM", () => sthm(@homology.thm("HOMOLOGOUS_REL_SYM")))
   log.attempt("HOMOLOGOUS_REL_TRANS", () => {
-    sthm(@homology.homologous_rel_trans())
+    sthm(@homology.thm("HOMOLOGOUS_REL_TRANS"))
   })
-  log.attempt("HOMOLOGOUS_REL_EQ", () => sthm(@homology.homologous_rel_eq()))
+  log.attempt("HOMOLOGOUS_REL_EQ", () => sthm(@homology.thm("HOMOLOGOUS_REL_EQ")))
   log.attempt("HOMOLOGOUS_REL_SINGULAR_CHAIN", () => {
-    sthm(@homology.homologous_rel_singular_chain())
+    sthm(@homology.thm("HOMOLOGOUS_REL_SINGULAR_CHAIN"))
   })
-  log.attempt("HOMOLOGOUS_REL_ADD", () => sthm(@homology.homologous_rel_add()))
-  log.attempt("HOMOLOGOUS_REL_SUB", () => sthm(@homology.homologous_rel_sub()))
-  log.attempt("HOMOLOGOUS_REL_SUM", () => sthm(@homology.homologous_rel_sum()))
+  log.attempt("HOMOLOGOUS_REL_ADD", () => sthm(@homology.thm("HOMOLOGOUS_REL_ADD")))
+  log.attempt("HOMOLOGOUS_REL_SUB", () => sthm(@homology.thm("HOMOLOGOUS_REL_SUB")))
+  log.attempt("HOMOLOGOUS_REL_SUM", () => sthm(@homology.thm("HOMOLOGOUS_REL_SUM")))
   log.attempt("CHAIN_HOMOTOPIC_IMP_HOMOLOGOUS_REL", () => {
-    sthm(@homology.chain_homotopic_imp_homologous_rel())
+    sthm(@homology.thm("CHAIN_HOMOTOPIC_IMP_HOMOLOGOUS_REL"))
   })
   log.attempt("CHAIN_BOUNDARY_BOUNDARY", () => {
-    sthm(@homology.chain_boundary_boundary())
+    sthm(@homology.thm("CHAIN_BOUNDARY_BOUNDARY"))
   })
   log.attempt("CHAIN_BOUNDARY_BOUNDARY_ALT", () => {
-    sthm(@homology.chain_boundary_boundary_alt())
+    sthm(@homology.thm("CHAIN_BOUNDARY_BOUNDARY_ALT"))
   })
   log.attempt("SINGULAR_RELBOUNDARY_IMP_RELCYCLE", () => {
-    sthm(@homology.singular_relboundary_imp_relcycle())
+    sthm(@homology.thm("SINGULAR_RELBOUNDARY_IMP_RELCYCLE"))
   })
   log.attempt("HOMOLOGOUS_REL_SINGULAR_RELCYCLE", () => {
-    sthm(@homology.homologous_rel_singular_relcycle())
+    sthm(@homology.thm("HOMOLOGOUS_REL_SINGULAR_RELCYCLE"))
   })
-  log.attempt("simplex_map", () => sthm(@homology.simplex_map()))
+  log.attempt("simplex_map", () => sthm(@homology.thm("simplex_map")))
   log.attempt("SINGULAR_SIMPLEX_SIMPLEX_MAP", () => {
-    sthm(@homology.singular_simplex_simplex_map())
+    sthm(@homology.thm("SINGULAR_SIMPLEX_SIMPLEX_MAP"))
   })
-  log.attempt("SIMPLEX_MAP_EQ", () => sthm(@homology.simplex_map_eq()))
-  log.attempt("SIMPLEX_MAP_ID_GEN", () => sthm(@homology.simplex_map_id_gen()))
-  log.attempt("SIMPLEX_MAP_I", () => sthm(@homology.simplex_map_i()))
-  log.attempt("SIMPLEX_MAP_COMPOSE", () => sthm(@homology.simplex_map_compose()))
+  log.attempt("SIMPLEX_MAP_EQ", () => sthm(@homology.thm("SIMPLEX_MAP_EQ")))
+  log.attempt("SIMPLEX_MAP_ID_GEN", () => sthm(@homology.thm("SIMPLEX_MAP_ID_GEN")))
+  log.attempt("SIMPLEX_MAP_I", () => sthm(@homology.thm("SIMPLEX_MAP_I")))
+  log.attempt("SIMPLEX_MAP_COMPOSE", () => sthm(@homology.thm("SIMPLEX_MAP_COMPOSE")))
   log.attempt("SINGULAR_FACE_SIMPLEX_MAP", () => {
-    sthm(@homology.singular_face_simplex_map())
+    sthm(@homology.thm("SINGULAR_FACE_SIMPLEX_MAP"))
   })
-  log.attempt("chain_map", () => sthm(@homology.chain_map()))
+  log.attempt("chain_map", () => sthm(@homology.thm("chain_map")))
   log.attempt("SINGULAR_CHAIN_CHAIN_MAP", () => {
-    sthm(@homology.singular_chain_chain_map())
+    sthm(@homology.thm("SINGULAR_CHAIN_CHAIN_MAP"))
   })
-  log.attempt("CHAIN_MAP_0", () => sthm(@homology.chain_map_0()))
-  log.attempt("CHAIN_MAP_OF", () => sthm(@homology.chain_map_of()))
-  log.attempt("CHAIN_MAP_CMUL", () => sthm(@homology.chain_map_cmul()))
-  log.attempt("CHAIN_MAP_NEG", () => sthm(@homology.chain_map_neg()))
-  log.attempt("CHAIN_MAP_ADD", () => sthm(@homology.chain_map_add()))
-  log.attempt("CHAIN_MAP_SUB", () => sthm(@homology.chain_map_sub()))
-  log.attempt("CHAIN_MAP_SUM", () => sthm(@homology.chain_map_sum()))
-  log.attempt("CHAIN_MAP_EQ", () => sthm(@homology.chain_map_eq()))
-  log.attempt("CHAIN_MAP_ID_GEN", () => sthm(@homology.chain_map_id_gen()))
-  log.attempt("CHAIN_MAP_ID", () => sthm(@homology.chain_map_id()))
-  log.attempt("CHAIN_MAP_I", () => sthm(@homology.chain_map_i()))
-  log.attempt("CHAIN_MAP_COMPOSE", () => sthm(@homology.chain_map_compose()))
+  log.attempt("CHAIN_MAP_0", () => sthm(@homology.thm("CHAIN_MAP_0")))
+  log.attempt("CHAIN_MAP_OF", () => sthm(@homology.thm("CHAIN_MAP_OF")))
+  log.attempt("CHAIN_MAP_CMUL", () => sthm(@homology.thm("CHAIN_MAP_CMUL")))
+  log.attempt("CHAIN_MAP_NEG", () => sthm(@homology.thm("CHAIN_MAP_NEG")))
+  log.attempt("CHAIN_MAP_ADD", () => sthm(@homology.thm("CHAIN_MAP_ADD")))
+  log.attempt("CHAIN_MAP_SUB", () => sthm(@homology.thm("CHAIN_MAP_SUB")))
+  log.attempt("CHAIN_MAP_SUM", () => sthm(@homology.thm("CHAIN_MAP_SUM")))
+  log.attempt("CHAIN_MAP_EQ", () => sthm(@homology.thm("CHAIN_MAP_EQ")))
+  log.attempt("CHAIN_MAP_ID_GEN", () => sthm(@homology.thm("CHAIN_MAP_ID_GEN")))
+  log.attempt("CHAIN_MAP_ID", () => sthm(@homology.thm("CHAIN_MAP_ID")))
+  log.attempt("CHAIN_MAP_I", () => sthm(@homology.thm("CHAIN_MAP_I")))
+  log.attempt("CHAIN_MAP_COMPOSE", () => sthm(@homology.thm("CHAIN_MAP_COMPOSE")))
   log.attempt("SINGULAR_SIMPLEX_CHAIN_MAP_I", () => {
-    sthm(@homology.singular_simplex_chain_map_i())
+    sthm(@homology.thm("SINGULAR_SIMPLEX_CHAIN_MAP_I"))
   })
   log.attempt("CHAIN_BOUNDARY_CHAIN_MAP", () => {
-    sthm(@homology.chain_boundary_chain_map())
+    sthm(@homology.thm("CHAIN_BOUNDARY_CHAIN_MAP"))
   })
   log.attempt("SINGULAR_RELCYCLE_CHAIN_MAP", () => {
-    sthm(@homology.singular_relcycle_chain_map())
+    sthm(@homology.thm("SINGULAR_RELCYCLE_CHAIN_MAP"))
   })
   log.attempt("SINGULAR_RELBOUNDARY_CHAIN_MAP", () => {
-    sthm(@homology.singular_relboundary_chain_map())
+    sthm(@homology.thm("SINGULAR_RELBOUNDARY_CHAIN_MAP"))
   })
   log.attempt("SINGULAR_SIMPLEX_SING", () => {
-    sthm(@homology.singular_simplex_sing())
+    sthm(@homology.thm("SINGULAR_SIMPLEX_SING"))
   })
-  log.attempt("SINGULAR_CHAIN_SING", () => sthm(@homology.singular_chain_sing()))
+  log.attempt("SINGULAR_CHAIN_SING", () => sthm(@homology.thm("SINGULAR_CHAIN_SING")))
   log.attempt("CHAIN_BOUNDARY_OF_SING", () => {
-    sthm(@homology.chain_boundary_of_sing())
+    sthm(@homology.thm("CHAIN_BOUNDARY_OF_SING"))
   })
-  log.attempt("SINGULAR_CYCLE_SING", () => sthm(@homology.singular_cycle_sing()))
+  log.attempt("SINGULAR_CYCLE_SING", () => sthm(@homology.thm("SINGULAR_CYCLE_SING")))
   log.attempt("SINGULAR_BOUNDARY_SING", () => {
-    sthm(@homology.singular_boundary_sing())
+    sthm(@homology.thm("SINGULAR_BOUNDARY_SING"))
   })
   log.attempt("SINGULAR_BOUNDARY_EQ_CYCLE_SING", () => {
-    sthm(@homology.singular_boundary_eq_cycle_sing())
+    sthm(@homology.thm("SINGULAR_BOUNDARY_EQ_CYCLE_SING"))
   })
-  log.attempt("oriented_simplex", () => sthm(@homology.oriented_simplex()))
-  log.attempt("simplicial_simplex", () => sthm(@homology.simplicial_simplex()))
+  log.attempt("oriented_simplex", () => sthm(@homology.thm("oriented_simplex")))
+  log.attempt("simplicial_simplex", () => sthm(@homology.thm("simplicial_simplex")))
   log.attempt("SIMPLICIAL_SIMPLEX", () => {
-    sthm(@homology.simplicial_simplex_v1())
+    sthm(@homology.thm("SIMPLICIAL_SIMPLEX"))
   })
   log.attempt("SIMPLICIAL_SIMPLEX_EMPTY", () => {
-    sthm(@homology.simplicial_simplex_empty())
+    sthm(@homology.thm("SIMPLICIAL_SIMPLEX_EMPTY"))
   })
-  log.attempt("simplicial_chain", () => sthm(@homology.simplicial_chain()))
-  log.attempt("SIMPLICIAL_CHAIN_0", () => sthm(@homology.simplicial_chain_0()))
-  log.attempt("SIMPLICIAL_CHAIN_OF", () => sthm(@homology.simplicial_chain_of()))
+  log.attempt("simplicial_chain", () => sthm(@homology.thm("simplicial_chain")))
+  log.attempt("SIMPLICIAL_CHAIN_0", () => sthm(@homology.thm("SIMPLICIAL_CHAIN_0")))
+  log.attempt("SIMPLICIAL_CHAIN_OF", () => sthm(@homology.thm("SIMPLICIAL_CHAIN_OF")))
   log.attempt("SIMPLICIAL_CHAIN_CMUL", () => {
-    sthm(@homology.simplicial_chain_cmul())
+    sthm(@homology.thm("SIMPLICIAL_CHAIN_CMUL"))
   })
   log.attempt("SIMPLICIAL_CHAIN_SUB", () => {
-    sthm(@homology.simplicial_chain_sub())
+    sthm(@homology.thm("SIMPLICIAL_CHAIN_SUB"))
   })
   log.attempt("SIMPLICIAL_CHAIN_SUM", () => {
-    sthm(@homology.simplicial_chain_sum())
+    sthm(@homology.thm("SIMPLICIAL_CHAIN_SUM"))
   })
   log.attempt("SIMPLICIAL_SIMPLEX_ORIENTED_SIMPLEX", () => {
-    sthm(@homology.simplicial_simplex_oriented_simplex())
+    sthm(@homology.thm("SIMPLICIAL_SIMPLEX_ORIENTED_SIMPLEX"))
   })
   log.attempt("SIMPLICIAL_IMP_SINGULAR_SIMPLEX", () => {
-    sthm(@homology.simplicial_imp_singular_simplex())
+    sthm(@homology.thm("SIMPLICIAL_IMP_SINGULAR_SIMPLEX"))
   })
   log.attempt("SIMPLICIAL_IMP_SINGULAR_CHAIN", () => {
-    sthm(@homology.simplicial_imp_singular_chain())
+    sthm(@homology.thm("SIMPLICIAL_IMP_SINGULAR_CHAIN"))
   })
-  log.attempt("ORIENTED_SIMPLEX_EQ", () => sthm(@homology.oriented_simplex_eq()))
+  log.attempt("ORIENTED_SIMPLEX_EQ", () => sthm(@homology.thm("ORIENTED_SIMPLEX_EQ")))
   log.attempt("SINGULAR_FACE_ORIENTED_SIMPLEX", () => {
-    sthm(@homology.singular_face_oriented_simplex())
+    sthm(@homology.thm("SINGULAR_FACE_ORIENTED_SIMPLEX"))
   })
   log.attempt("SIMPLICIAL_SIMPLEX_SINGULAR_FACE", () => {
-    sthm(@homology.simplicial_simplex_singular_face())
+    sthm(@homology.thm("SIMPLICIAL_SIMPLEX_SINGULAR_FACE"))
   })
   log.attempt("SIMPLICIAL_CHAIN_BOUNDARY", () => {
-    sthm(@homology.simplicial_chain_boundary())
+    sthm(@homology.thm("SIMPLICIAL_CHAIN_BOUNDARY"))
   })
-  log.attempt("simplex_cone", () => sthm(@homology.simplex_cone()))
+  log.attempt("simplex_cone", () => sthm(@homology.thm("simplex_cone")))
   log.attempt("SIMPLICIAL_SIMPLEX_SIMPLEX_CONE", () => {
-    sthm(@homology.simplicial_simplex_simplex_cone())
+    sthm(@homology.thm("SIMPLICIAL_SIMPLEX_SIMPLEX_CONE"))
   })
-  log.attempt("simplicial_cone", () => sthm(@homology.simplicial_cone()))
+  log.attempt("simplicial_cone", () => sthm(@homology.thm("simplicial_cone")))
   log.attempt("SIMPLICIAL_CHAIN_SIMPLICIAL_CONE", () => {
-    sthm(@homology.simplicial_chain_simplicial_cone())
+    sthm(@homology.thm("SIMPLICIAL_CHAIN_SIMPLICIAL_CONE"))
   })
   log.attempt("CHAIN_BOUNDARY_SIMPLICIAL_CONE_OF", () => {
-    sthm(@homology.chain_boundary_simplicial_cone_of())
+    sthm(@homology.thm("CHAIN_BOUNDARY_SIMPLICIAL_CONE_OF"))
   })
   log.attempt("CHAIN_BOUNDARY_SIMPLICIAL_CONE", () => {
-    sthm(@homology.chain_boundary_simplicial_cone())
+    sthm(@homology.thm("CHAIN_BOUNDARY_SIMPLICIAL_CONE"))
   })
   log.attempt("SIMPLEX_MAP_ORIENTED_SIMPLEX", () => {
-    sthm(@homology.simplex_map_oriented_simplex())
+    sthm(@homology.thm("SIMPLEX_MAP_ORIENTED_SIMPLEX"))
   })
   log.attempt("CHAIN_MAP_SIMPLICIAL_CONE", () => {
-    sthm(@homology.chain_map_simplicial_cone())
+    sthm(@homology.thm("CHAIN_MAP_SIMPLICIAL_CONE"))
   })
-  log.attempt("simplicial_vertex", () => sthm(@homology.simplicial_vertex()))
+  log.attempt("simplicial_vertex", () => sthm(@homology.thm("simplicial_vertex")))
   log.attempt("SIMPLICIAL_VERTEX_ORIENTED_SIMPLEX", () => {
-    sthm(@homology.simplicial_vertex_oriented_simplex())
+    sthm(@homology.thm("SIMPLICIAL_VERTEX_ORIENTED_SIMPLEX"))
   })
   log.attempt("simplicial_subdivision", () => {
-    sthm(@homology.simplicial_subdivision())
+    sthm(@homology.thm("simplicial_subdivision"))
   })
   log.attempt("SIMPLICIAL_SUBDIVISION_0", () => {
-    sthm(@homology.simplicial_subdivision_0())
+    sthm(@homology.thm("SIMPLICIAL_SUBDIVISION_0"))
   })
   log.attempt("SIMPLICIAL_SUBDIVISION_SUB", () => {
-    sthm(@homology.simplicial_subdivision_sub())
+    sthm(@homology.thm("SIMPLICIAL_SUBDIVISION_SUB"))
   })
   log.attempt("SIMPLICIAL_SUBDIVISION_OF", () => {
-    sthm(@homology.simplicial_subdivision_of())
+    sthm(@homology.thm("SIMPLICIAL_SUBDIVISION_OF"))
   })
   log.attempt("SIMPLICIAL_CHAIN_SIMPLICIAL_SUBDIVISION", () => {
-    sthm(@homology.simplicial_chain_simplicial_subdivision())
+    sthm(@homology.thm("SIMPLICIAL_CHAIN_SIMPLICIAL_SUBDIVISION"))
   })
   log.attempt("CHAIN_BOUNDARY_SIMPLICIAL_SUBDIVISION", () => {
-    sthm(@homology.chain_boundary_simplicial_subdivision())
+    sthm(@homology.thm("CHAIN_BOUNDARY_SIMPLICIAL_SUBDIVISION"))
   })
   log.attempt("SIMPLICIAL_SUBDIVISION_SHRINKS", () => {
-    sthm(@homology.simplicial_subdivision_shrinks())
+    sthm(@homology.thm("SIMPLICIAL_SUBDIVISION_SHRINKS"))
   })
   log.attempt("singular_subdivision", () => {
-    sthm(@homology.singular_subdivision())
+    sthm(@homology.thm("singular_subdivision"))
   })
   log.attempt("SINGULAR_SUBDIVISION_0", () => {
-    sthm(@homology.singular_subdivision_0())
+    sthm(@homology.thm("SINGULAR_SUBDIVISION_0"))
   })
   log.attempt("SINGULAR_SUBDIVISION_SUB", () => {
-    sthm(@homology.singular_subdivision_sub())
+    sthm(@homology.thm("SINGULAR_SUBDIVISION_SUB"))
   })
   log.attempt("SINGULAR_SUBDIVISION_ADD", () => {
-    sthm(@homology.singular_subdivision_add())
+    sthm(@homology.thm("SINGULAR_SUBDIVISION_ADD"))
   })
   log.attempt("SIMPLICIAL_SIMPLEX_I", () => {
-    sthm(@homology.simplicial_simplex_i())
+    sthm(@homology.thm("SIMPLICIAL_SIMPLEX_I"))
   })
   log.attempt("SINGULAR_CHAIN_SINGULAR_SUBDIVISION", () => {
-    sthm(@homology.singular_chain_singular_subdivision())
+    sthm(@homology.thm("SINGULAR_CHAIN_SINGULAR_SUBDIVISION"))
   })
   log.attempt("NATURALITY_SINGULAR_SUBDIVISION", () => {
-    sthm(@homology.naturality_singular_subdivision())
+    sthm(@homology.thm("NATURALITY_SINGULAR_SUBDIVISION"))
   })
   log.attempt("SIMPLICIAL_CHAIN_CHAIN_MAP", () => {
-    sthm(@homology.simplicial_chain_chain_map())
+    sthm(@homology.thm("SIMPLICIAL_CHAIN_CHAIN_MAP"))
   })
   log.attempt("SINGULAR_SUBDIVISION_SIMPLICIAL_SIMPLEX", () => {
-    sthm(@homology.singular_subdivision_simplicial_simplex())
+    sthm(@homology.thm("SINGULAR_SUBDIVISION_SIMPLICIAL_SIMPLEX"))
   })
   log.attempt("NATURALITY_SIMPLICIAL_SUBDIVISION", () => {
-    sthm(@homology.naturality_simplicial_subdivision())
+    sthm(@homology.thm("NATURALITY_SIMPLICIAL_SUBDIVISION"))
   })
   log.attempt("CHAIN_BOUNDARY_SINGULAR_SUBDIVISION", () => {
-    sthm(@homology.chain_boundary_singular_subdivision())
+    sthm(@homology.thm("CHAIN_BOUNDARY_SINGULAR_SUBDIVISION"))
   })
   log.attempt("SINGULAR_SUBDIVISION_ZERO", () => {
-    sthm(@homology.singular_subdivision_zero())
+    sthm(@homology.thm("SINGULAR_SUBDIVISION_ZERO"))
   })
   log.attempt("CHAIN_HOMOTOPIC_SIMPLICIAL_SUBDIVISION", () => {
-    sthm(@homology.chain_homotopic_simplicial_subdivision())
+    sthm(@homology.thm("CHAIN_HOMOTOPIC_SIMPLICIAL_SUBDIVISION"))
   })
   log.attempt("CHAIN_HOMOTOPIC_SINGULAR_SUBDIVISION", () => {
-    sthm(@homology.chain_homotopic_singular_subdivision())
+    sthm(@homology.thm("CHAIN_HOMOTOPIC_SINGULAR_SUBDIVISION"))
   })
   log.attempt("HOMOLOGOUS_REL_SINGULAR_SUBDIVISION", () => {
-    sthm(@homology.homologous_rel_singular_subdivision())
+    sthm(@homology.thm("HOMOLOGOUS_REL_SINGULAR_SUBDIVISION"))
   })
   log.attempt("ITERATED_SINGULAR_SUBDIVISION", () => {
-    sthm(@homology.iterated_singular_subdivision())
+    sthm(@homology.thm("ITERATED_SINGULAR_SUBDIVISION"))
   })
   log.attempt("CHAIN_HOMOTOPIC_ITERATED_SINGULAR_SUBDIVISION", () => {
-    sthm(@homology.chain_homotopic_iterated_singular_subdivision())
+    sthm(@homology.thm("CHAIN_HOMOTOPIC_ITERATED_SINGULAR_SUBDIVISION"))
   })
   log.attempt("SUFFICIENT_ITERATED_SINGULAR_SUBDIVISION_EXISTS", () => {
-    sthm(@homology.sufficient_iterated_singular_subdivision_exists())
+    sthm(@homology.thm("SUFFICIENT_ITERATED_SINGULAR_SUBDIVISION_EXISTS"))
   })
   log.attempt("SMALL_HOMOLOGOUS_REL_RELCYCLE_EXISTS", () => {
-    sthm(@homology.small_homologous_rel_relcycle_exists())
+    sthm(@homology.thm("SMALL_HOMOLOGOUS_REL_RELCYCLE_EXISTS"))
   })
   log.attempt("EXCISED_CHAIN_EXISTS", () => {
-    sthm(@homology.excised_chain_exists())
+    sthm(@homology.thm("EXCISED_CHAIN_EXISTS"))
   })
   log.attempt("EXCISED_RELCYCLE_EXISTS", () => {
-    sthm(@homology.excised_relcycle_exists())
+    sthm(@homology.thm("EXCISED_RELCYCLE_EXISTS"))
   })
   log.attempt("HOMOTOPIC_IMP_HOMOLOGOUS_REL_CHAIN_MAPS", () => {
-    sthm(@homology.homotopic_imp_homologous_rel_chain_maps())
+    sthm(@homology.thm("HOMOTOPIC_IMP_HOMOLOGOUS_REL_CHAIN_MAPS"))
   })
-  log.attempt("chain_group", () => sthm(@homology.chain_group()))
-  log.attempt("CHAIN_GROUP", () => sthm(@homology.chain_group_v1()))
-  log.attempt("ABELIAN_CHAIN_GROUP", () => sthm(@homology.abelian_chain_group()))
+  log.attempt("chain_group", () => sthm(@homology.thm("chain_group")))
+  log.attempt("CHAIN_GROUP", () => sthm(@homology.thm("CHAIN_GROUP")))
+  log.attempt("ABELIAN_CHAIN_GROUP", () => sthm(@homology.thm("ABELIAN_CHAIN_GROUP")))
   log.attempt("SUBGROUP_SINGULAR_RELCYCLE", () => {
-    sthm(@homology.subgroup_singular_relcycle())
+    sthm(@homology.thm("SUBGROUP_SINGULAR_RELCYCLE"))
   })
-  log.attempt("relcycle_group", () => sthm(@homology.relcycle_group()))
-  log.attempt("RELCYCLE_GROUP", () => sthm(@homology.relcycle_group_v1()))
+  log.attempt("relcycle_group", () => sthm(@homology.thm("relcycle_group")))
+  log.attempt("RELCYCLE_GROUP", () => sthm(@homology.thm("RELCYCLE_GROUP")))
   log.attempt("ABELIAN_RELCYCLE_GROUP", () => {
-    sthm(@homology.abelian_relcycle_group())
+    sthm(@homology.thm("ABELIAN_RELCYCLE_GROUP"))
   })
   log.attempt("RELCYCLE_GROUP_RESTRICT", () => {
-    sthm(@homology.relcycle_group_restrict())
+    sthm(@homology.thm("RELCYCLE_GROUP_RESTRICT"))
   })
   log.attempt("relative_homology_group", () => {
-    sthm(@homology.relative_homology_group())
+    sthm(@homology.thm("relative_homology_group"))
   })
-  log.attempt("homology_group", () => sthm(@homology.homology_group()))
+  log.attempt("homology_group", () => sthm(@homology.thm("homology_group")))
   log.attempt("RELATIVE_HOMOLOGY_GROUP_RESTRICT", () => {
-    sthm(@homology.relative_homology_group_restrict())
+    sthm(@homology.thm("RELATIVE_HOMOLOGY_GROUP_RESTRICT"))
   })
   log.attempt("NONTRIVIAL_RELATIVE_HOMOLOGY_GROUP", () => {
-    sthm(@homology.nontrivial_relative_homology_group())
+    sthm(@homology.thm("NONTRIVIAL_RELATIVE_HOMOLOGY_GROUP"))
   })
   log.attempt("TRIVIAL_RELATIVE_HOMOLOGY_GROUP", () => {
-    sthm(@homology.trivial_relative_homology_group())
+    sthm(@homology.thm("TRIVIAL_RELATIVE_HOMOLOGY_GROUP"))
   })
   log.attempt("SUBGROUP_SINGULAR_RELBOUNDARY", () => {
-    sthm(@homology.subgroup_singular_relboundary())
+    sthm(@homology.thm("SUBGROUP_SINGULAR_RELBOUNDARY"))
   })
   log.attempt("SUBGROUP_SINGULAR_RELBOUNDARY_RELCYCLE", () => {
-    sthm(@homology.subgroup_singular_relboundary_relcycle())
+    sthm(@homology.thm("SUBGROUP_SINGULAR_RELBOUNDARY_RELCYCLE"))
   })
   log.attempt("NORMAL_SUBGROUP_SINGULAR_RELBOUNDARY_RELCYCLE", () => {
-    sthm(@homology.normal_subgroup_singular_relboundary_relcycle())
+    sthm(@homology.thm("NORMAL_SUBGROUP_SINGULAR_RELBOUNDARY_RELCYCLE"))
   })
   log.attempt("RIGHT_COSET_SINGULAR_RELBOUNDARY", () => {
-    sthm(@homology.right_coset_singular_relboundary())
+    sthm(@homology.thm("RIGHT_COSET_SINGULAR_RELBOUNDARY"))
   })
   log.attempt("RELATIVE_HOMOLOGY_GROUP", () => {
-    sthm(@homology.relative_homology_group_v1())
+    sthm(@homology.thm("RELATIVE_HOMOLOGY_GROUP"))
   })
   log.attempt("HOMOLOGOUS_REL_EQ_RELBOUNDARY", () => {
-    sthm(@homology.homologous_rel_eq_relboundary())
+    sthm(@homology.thm("HOMOLOGOUS_REL_EQ_RELBOUNDARY"))
   })
   log.attempt("GROUP_HOMOMORPHISM_CHAIN_BOUNDARY", () => {
-    sthm(@homology.group_homomorphism_chain_boundary())
+    sthm(@homology.thm("GROUP_HOMOMORPHISM_CHAIN_BOUNDARY"))
   })
   log.attempt("HOM_BOUNDARY_DEFAULT", () => {
-    sthm(@homology.hom_boundary_default())
+    sthm(@homology.thm("HOM_BOUNDARY_DEFAULT"))
   })
   log.attempt("GROUP_HOMOMORPHISM_HOM_BOUNDARY", () => {
-    sthm(@homology.group_homomorphism_hom_boundary())
+    sthm(@homology.thm("GROUP_HOMOMORPHISM_HOM_BOUNDARY"))
   })
   log.attempt("HOM_BOUNDARY_CHAIN_BOUNDARY", () => {
-    sthm(@homology.hom_boundary_chain_boundary())
+    sthm(@homology.thm("HOM_BOUNDARY_CHAIN_BOUNDARY"))
   })
   log.attempt("HOM_BOUNDARY_RESTRICT", () => {
-    sthm(@homology.hom_boundary_restrict())
+    sthm(@homology.thm("HOM_BOUNDARY_RESTRICT"))
   })
-  log.attempt("HOM_BOUNDARY", () => sthm(@homology.hom_boundary()))
+  log.attempt("HOM_BOUNDARY", () => sthm(@homology.thm("HOM_BOUNDARY")))
   log.attempt("HOM_BOUNDARY_TRIVIAL", () => {
-    sthm(@homology.hom_boundary_trivial())
+    sthm(@homology.thm("HOM_BOUNDARY_TRIVIAL"))
   })
   log.attempt("GROUP_HOMOMORPHISM_CHAIN_MAP", () => {
-    sthm(@homology.group_homomorphism_chain_map())
+    sthm(@homology.thm("GROUP_HOMOMORPHISM_CHAIN_MAP"))
   })
-  log.attempt("HOM_INDUCED_DEFAULT", () => sthm(@homology.hom_induced_default()))
+  log.attempt("HOM_INDUCED_DEFAULT", () => sthm(@homology.thm("HOM_INDUCED_DEFAULT")))
   log.attempt("GROUP_HOMOMORPHISM_HOM_INDUCED", () => {
-    sthm(@homology.group_homomorphism_hom_induced())
+    sthm(@homology.thm("GROUP_HOMOMORPHISM_HOM_INDUCED"))
   })
   log.attempt("HOM_INDUCED_CHAIN_MAP_GEN", () => {
-    sthm(@homology.hom_induced_chain_map_gen())
+    sthm(@homology.thm("HOM_INDUCED_CHAIN_MAP_GEN"))
   })
   log.attempt("HOM_INDUCED_RESTRICT", () => {
-    sthm(@homology.hom_induced_restrict())
+    sthm(@homology.thm("HOM_INDUCED_RESTRICT"))
   })
-  log.attempt("HOM_INDUCED", () => sthm(@homology.hom_induced()))
-  log.attempt("HOM_INDUCED_TRIVIAL", () => sthm(@homology.hom_induced_trivial()))
+  log.attempt("HOM_INDUCED", () => sthm(@homology.thm("HOM_INDUCED")))
+  log.attempt("HOM_INDUCED_TRIVIAL", () => sthm(@homology.thm("HOM_INDUCED_TRIVIAL")))
   log.attempt("HOM_INDUCED_CHAIN_MAP", () => {
-    sthm(@homology.hom_induced_chain_map())
+    sthm(@homology.thm("HOM_INDUCED_CHAIN_MAP"))
   })
-  log.attempt("HOM_INDUCED_EQ", () => sthm(@homology.hom_induced_eq()))
+  log.attempt("HOM_INDUCED_EQ", () => sthm(@homology.thm("HOM_INDUCED_EQ")))
   log.attempt("ABELIAN_RELATIVE_HOMOLOGY_GROUP", () => {
-    sthm(@homology.abelian_relative_homology_group())
+    sthm(@homology.thm("ABELIAN_RELATIVE_HOMOLOGY_GROUP"))
   })
-  log.attempt("HOM_INDUCED_ID_GEN", () => sthm(@homology.hom_induced_id_gen()))
-  log.attempt("HOM_INDUCED_ID", () => sthm(@homology.hom_induced_id()))
-  log.attempt("HOM_INDUCED_COMPOSE", () => sthm(@homology.hom_induced_compose()))
+  log.attempt("HOM_INDUCED_ID_GEN", () => sthm(@homology.thm("HOM_INDUCED_ID_GEN")))
+  log.attempt("HOM_INDUCED_ID", () => sthm(@homology.thm("HOM_INDUCED_ID")))
+  log.attempt("HOM_INDUCED_COMPOSE", () => sthm(@homology.thm("HOM_INDUCED_COMPOSE")))
   log.attempt("NATURALITY_HOM_INDUCED", () => {
-    sthm(@homology.naturality_hom_induced())
+    sthm(@homology.thm("NATURALITY_HOM_INDUCED"))
   })
   log.attempt("HOMOLOGY_EXACTNESS_AXIOM_1", () => {
-    sthm(@homology.homology_exactness_axiom_1())
+    sthm(@homology.thm("HOMOLOGY_EXACTNESS_AXIOM_1"))
   })
   log.attempt("HOMOLOGY_EXACTNESS_AXIOM_2", () => {
-    sthm(@homology.homology_exactness_axiom_2())
+    sthm(@homology.thm("HOMOLOGY_EXACTNESS_AXIOM_2"))
   })
   log.attempt("HOMOLOGY_EXACTNESS_AXIOM_3", () => {
-    sthm(@homology.homology_exactness_axiom_3())
+    sthm(@homology.thm("HOMOLOGY_EXACTNESS_AXIOM_3"))
   })
   log.attempt("HOMOLOGY_DIMENSION_AXIOM", () => {
-    sthm(@homology.homology_dimension_axiom())
+    sthm(@homology.thm("HOMOLOGY_DIMENSION_AXIOM"))
   })
   log.attempt("HOMOLOGY_HOMOTOPY_AXIOM", () => {
-    sthm(@homology.homology_homotopy_axiom())
+    sthm(@homology.thm("HOMOLOGY_HOMOTOPY_AXIOM"))
   })
   log.attempt("HOMOLOGY_EXCISION_AXIOM", () => {
-    sthm(@homology.homology_excision_axiom())
+    sthm(@homology.thm("HOMOLOGY_EXCISION_AXIOM"))
   })
   log.attempt("GROUP_ISOMORPHISM_CHAIN_GROUP_SUM", () => {
-    sthm(@homology.group_isomorphism_chain_group_sum())
+    sthm(@homology.thm("GROUP_ISOMORPHISM_CHAIN_GROUP_SUM"))
   })
   log.attempt("GROUP_ISOMORPHISM_CYCLE_GROUP_SUM", () => {
-    sthm(@homology.group_isomorphism_cycle_group_sum())
+    sthm(@homology.thm("GROUP_ISOMORPHISM_CYCLE_GROUP_SUM"))
   })
   log.attempt("HOMOLOGY_ADDITIVITY_AXIOM_GEN", () => {
-    sthm(@homology.homology_additivity_axiom_gen())
+    sthm(@homology.thm("HOMOLOGY_ADDITIVITY_AXIOM_GEN"))
   })
   log.attempt("HOMOLOGY_ADDITIVITY_AXIOM", () => {
-    sthm(@homology.homology_additivity_axiom())
+    sthm(@homology.thm("HOMOLOGY_ADDITIVITY_AXIOM"))
   })
   log.attempt("GROUP_ISOMORPHISM_INTEGER_ZEROTH_HOMOLOGY_GROUP", () => {
-    sthm(@homology.group_isomorphism_integer_zeroth_homology_group())
+    sthm(@homology.thm("GROUP_ISOMORPHISM_INTEGER_ZEROTH_HOMOLOGY_GROUP"))
   })
   log.attempt("ISOMORPHIC_GROUP_INTEGER_ZEROTH_HOMOLOGY_GROUP", () => {
-    sthm(@homology.isomorphic_group_integer_zeroth_homology_group())
+    sthm(@homology.thm("ISOMORPHIC_GROUP_INTEGER_ZEROTH_HOMOLOGY_GROUP"))
   })
   log.attempt("HOMOLOGY_COEFFICIENTS", () => {
-    sthm(@homology.homology_coefficients())
+    sthm(@homology.thm("HOMOLOGY_COEFFICIENTS"))
   })
   log.attempt("ZEROTH_HOMOLOGY_GROUP", () => {
-    sthm(@homology.zeroth_homology_group())
+    sthm(@homology.thm("ZEROTH_HOMOLOGY_GROUP"))
   })
   log.attempt("ISOMORPHIC_HOMOLOGY_IMP_PATH_COMPONENTS", () => {
-    sthm(@homology.isomorphic_homology_imp_path_components())
+    sthm(@homology.thm("ISOMORPHIC_HOMOLOGY_IMP_PATH_COMPONENTS"))
   })
   log.attempt("ISOMORPHIC_HOMOLOGY_IMP_PATH_CONNECTEDNESS", () => {
-    sthm(@homology.isomorphic_homology_imp_path_connectedness())
+    sthm(@homology.thm("ISOMORPHIC_HOMOLOGY_IMP_PATH_CONNECTEDNESS"))
   })
   log.attempt("TRIVIAL_HOMOLOGY_GROUP", () => {
-    sthm(@homology.trivial_homology_group())
+    sthm(@homology.thm("TRIVIAL_HOMOLOGY_GROUP"))
   })
   log.attempt("ABELIAN_HOMOLOGY_GROUP", () => {
-    sthm(@homology.abelian_homology_group())
+    sthm(@homology.thm("ABELIAN_HOMOLOGY_GROUP"))
   })
   log.attempt("GROUP_HOMOMORPHISM_HOM_INDUCED_EMPTY", () => {
-    sthm(@homology.group_homomorphism_hom_induced_empty())
+    sthm(@homology.thm("GROUP_HOMOMORPHISM_HOM_INDUCED_EMPTY"))
   })
   log.attempt("HOM_INDUCED_COMPOSE_EMPTY", () => {
-    sthm(@homology.hom_induced_compose_empty())
+    sthm(@homology.thm("HOM_INDUCED_COMPOSE_EMPTY"))
   })
   log.attempt("HOMOLOGY_HOMOTOPY_EMPTY", () => {
-    sthm(@homology.homology_homotopy_empty())
+    sthm(@homology.thm("HOMOLOGY_HOMOTOPY_EMPTY"))
   })
   log.attempt("HOMOTOPY_EQUIVALENCE_RELATIVE_HOMOLOGY_GROUP_ISOMORPHISMS", () => {
-    sthm(@homology.homotopy_equivalence_relative_homology_group_isomorphisms())
+    sthm(@homology.thm("HOMOTOPY_EQUIVALENCE_RELATIVE_HOMOLOGY_GROUP_ISOMORPHISMS"))
   })
   log.attempt("HOMOTOPY_EQUIVALENCE_RELATIVE_HOMOLOGY_GROUP_ISOMORPHISM", () => {
-    sthm(@homology.homotopy_equivalence_relative_homology_group_isomorphism())
+    sthm(@homology.thm("HOMOTOPY_EQUIVALENCE_RELATIVE_HOMOLOGY_GROUP_ISOMORPHISM"))
   })
   log.attempt("HOMOTOPY_EQUIVALENCE_HOMOLOGY_GROUP_ISOMORPHISM", () => {
-    sthm(@homology.homotopy_equivalence_homology_group_isomorphism())
+    sthm(@homology.thm("HOMOTOPY_EQUIVALENCE_HOMOLOGY_GROUP_ISOMORPHISM"))
   })
   log.attempt(
     "HOMOTOPY_EQUIVALENT_SPACE_IMP_ISOMORPHIC_RELATIVE_HOMOLOGY_GROUPS",
     () => {
       sthm(
-        @homology.homotopy_equivalent_space_imp_isomorphic_relative_homology_groups(),
+        @homology.thm("HOMOTOPY_EQUIVALENT_SPACE_IMP_ISOMORPHIC_RELATIVE_HOMOLOGY_GROUPS"),
       )
     },
   )
   log.attempt("HOMOTOPY_EQUIVALENT_SPACE_IMP_ISOMORPHIC_HOMOLOGY_GROUPS", () => {
-    sthm(@homology.homotopy_equivalent_space_imp_isomorphic_homology_groups())
+    sthm(@homology.thm("HOMOTOPY_EQUIVALENT_SPACE_IMP_ISOMORPHIC_HOMOLOGY_GROUPS"))
   })
   log.attempt("HOMEOMORPHIC_SPACE_IMP_ISOMORPHIC_HOMOLOGY_GROUPS", () => {
-    sthm(@homology.homeomorphic_space_imp_isomorphic_homology_groups())
+    sthm(@homology.thm("HOMEOMORPHIC_SPACE_IMP_ISOMORPHIC_HOMOLOGY_GROUPS"))
   })
   log.attempt("TRIVIAL_RELATIVE_HOMOLOGY_GROUP_GEN", () => {
-    sthm(@homology.trivial_relative_homology_group_gen())
+    sthm(@homology.thm("TRIVIAL_RELATIVE_HOMOLOGY_GROUP_GEN"))
   })
   log.attempt("TRIVIAL_RELATIVE_HOMOLOGY_GROUP_TOPSPACE", () => {
-    sthm(@homology.trivial_relative_homology_group_topspace())
+    sthm(@homology.thm("TRIVIAL_RELATIVE_HOMOLOGY_GROUP_TOPSPACE"))
   })
   log.attempt("TRIVIAL_RELATIVE_HOMOLOGY_GROUP_EMPTY", () => {
-    sthm(@homology.trivial_relative_homology_group_empty())
+    sthm(@homology.thm("TRIVIAL_RELATIVE_HOMOLOGY_GROUP_EMPTY"))
   })
   log.attempt("TRIVIAL_HOMOLOGY_GROUP_EMPTY", () => {
-    sthm(@homology.trivial_homology_group_empty())
+    sthm(@homology.thm("TRIVIAL_HOMOLOGY_GROUP_EMPTY"))
   })
   log.attempt("TRIVIAL_HOMOLOGY_GROUP_CONTRACTIBLE_SPACE", () => {
-    sthm(@homology.trivial_homology_group_contractible_space())
+    sthm(@homology.thm("TRIVIAL_HOMOLOGY_GROUP_CONTRACTIBLE_SPACE"))
   })
   log.attempt("HOMEOMORPHIC_MAPS_RELATIVE_HOMOLOGY_GROUP_ISOMORPHISMS", () => {
-    sthm(@homology.homeomorphic_maps_relative_homology_group_isomorphisms())
+    sthm(@homology.thm("HOMEOMORPHIC_MAPS_RELATIVE_HOMOLOGY_GROUP_ISOMORPHISMS"))
   })
   log.attempt("HOMEOMORPHIC_MAP_RELATIVE_HOMOLOGY_GROUP_ISOMORPHISM", () => {
-    sthm(@homology.homeomorphic_map_relative_homology_group_isomorphism())
+    sthm(@homology.thm("HOMEOMORPHIC_MAP_RELATIVE_HOMOLOGY_GROUP_ISOMORPHISM"))
   })
   log.attempt("GROUP_MONOMORPHISM_HOM_INDUCED_SECTION_MAP", () => {
-    sthm(@homology.group_monomorphism_hom_induced_section_map())
+    sthm(@homology.thm("GROUP_MONOMORPHISM_HOM_INDUCED_SECTION_MAP"))
   })
   log.attempt("GROUP_EPIMORPHISM_HOM_INDUCED_RETRACTION_MAP", () => {
-    sthm(@homology.group_epimorphism_hom_induced_retraction_map())
+    sthm(@homology.thm("GROUP_EPIMORPHISM_HOM_INDUCED_RETRACTION_MAP"))
   })
   log.attempt("HOMEOMORPHIC_MAP_HOMOLOGY_GROUP_ISOMORPHISM", () => {
-    sthm(@homology.homeomorphic_map_homology_group_isomorphism())
+    sthm(@homology.thm("HOMEOMORPHIC_MAP_HOMOLOGY_GROUP_ISOMORPHISM"))
   })
   log.attempt("GROUP_MONOMORPHISM_HOM_INDUCED_INCLUSION", () => {
-    sthm(@homology.group_monomorphism_hom_induced_inclusion())
+    sthm(@homology.thm("GROUP_MONOMORPHISM_HOM_INDUCED_INCLUSION"))
   })
   log.attempt("TRIVIAL_HOMOMORPHISM_HOM_BOUNDARY_INCLUSION", () => {
-    sthm(@homology.trivial_homomorphism_hom_boundary_inclusion())
+    sthm(@homology.thm("TRIVIAL_HOMOMORPHISM_HOM_BOUNDARY_INCLUSION"))
   })
   log.attempt("GROUP_EPIMORPHISM_HOM_INDUCED_RELATIVIZATION", () => {
-    sthm(@homology.group_epimorphism_hom_induced_relativization())
+    sthm(@homology.thm("GROUP_EPIMORPHISM_HOM_INDUCED_RELATIVIZATION"))
   })
   log.attempt("SHORT_EXACT_SEQUENCE_HOM_INDUCED_INCLUSION", () => {
-    sthm(@homology.short_exact_sequence_hom_induced_inclusion())
+    sthm(@homology.thm("SHORT_EXACT_SEQUENCE_HOM_INDUCED_INCLUSION"))
   })
   log.attempt("GROUP_ISOMORPHISMS_HOMOLOGY_GROUP_PROD_RETRACT", () => {
-    sthm(@homology.group_isomorphisms_homology_group_prod_retract())
+    sthm(@homology.thm("GROUP_ISOMORPHISMS_HOMOLOGY_GROUP_PROD_RETRACT"))
   })
   log.attempt("ISOMORPHIC_GROUP_HOMOLOGY_GROUP_PROD_RETRACT", () => {
-    sthm(@homology.isomorphic_group_homology_group_prod_retract())
+    sthm(@homology.thm("ISOMORPHIC_GROUP_HOMOLOGY_GROUP_PROD_RETRACT"))
   })
   log.attempt("HOMOLOGY_ADDITIVITY_EXPLICIT", () => {
-    sthm(@homology.homology_additivity_explicit())
+    sthm(@homology.thm("HOMOLOGY_ADDITIVITY_EXPLICIT"))
   })
-  log.attempt("hom_relboundary", () => sthm(@homology.hom_relboundary()))
+  log.attempt("hom_relboundary", () => sthm(@homology.thm("hom_relboundary")))
   log.attempt("GROUP_HOMOMORPHISM_HOM_RELBOUNDARY", () => {
-    sthm(@homology.group_homomorphism_hom_relboundary())
+    sthm(@homology.thm("GROUP_HOMOMORPHISM_HOM_RELBOUNDARY"))
   })
-  log.attempt("HOM_RELBOUNDARY", () => sthm(@homology.hom_relboundary_v1()))
+  log.attempt("HOM_RELBOUNDARY", () => sthm(@homology.thm("HOM_RELBOUNDARY")))
   log.attempt("HOM_RELBOUNDARY_EMPTY", () => {
-    sthm(@homology.hom_relboundary_empty())
+    sthm(@homology.thm("HOM_RELBOUNDARY_EMPTY"))
   })
   log.attempt("NATURALITY_HOM_INDUCED_RELBOUNDARY", () => {
-    sthm(@homology.naturality_hom_induced_relboundary())
+    sthm(@homology.thm("NATURALITY_HOM_INDUCED_RELBOUNDARY"))
   })
   log.attempt("HOMOLOGY_EXACTNESS_TRIPLE_1", () => {
-    sthm(@homology.homology_exactness_triple_1())
+    sthm(@homology.thm("HOMOLOGY_EXACTNESS_TRIPLE_1"))
   })
   log.attempt("HOMOLOGY_EXACTNESS_TRIPLE_2", () => {
-    sthm(@homology.homology_exactness_triple_2())
+    sthm(@homology.thm("HOMOLOGY_EXACTNESS_TRIPLE_2"))
   })
   log.attempt("HOMOLOGY_EXACTNESS_TRIPLE_3", () => {
-    sthm(@homology.homology_exactness_triple_3())
+    sthm(@homology.thm("HOMOLOGY_EXACTNESS_TRIPLE_3"))
   })
   log.attempt("reduced_homology_group", () => {
-    sthm(@homology.reduced_homology_group())
+    sthm(@homology.thm("reduced_homology_group"))
   })
   log.attempt("GROUP_CARRIER_REDUCED_HOMOLOGY_GROUP", () => {
-    sthm(@homology.group_carrier_reduced_homology_group())
+    sthm(@homology.thm("GROUP_CARRIER_REDUCED_HOMOLOGY_GROUP"))
   })
   log.attempt("GROUP_CARRIER_REDUCED_HOMOLOGY_GROUP_SUBSET", () => {
-    sthm(@homology.group_carrier_reduced_homology_group_subset())
+    sthm(@homology.thm("GROUP_CARRIER_REDUCED_HOMOLOGY_GROUP_SUBSET"))
   })
   log.attempt("UN_REDUCED_HOMOLOGY_GROUP", () => {
-    sthm(@homology.un_reduced_homology_group())
+    sthm(@homology.thm("UN_REDUCED_HOMOLOGY_GROUP"))
   })
   log.attempt("TRIVIAL_REDUCED_HOMOLOGY_GROUP", () => {
-    sthm(@homology.trivial_reduced_homology_group())
+    sthm(@homology.thm("TRIVIAL_REDUCED_HOMOLOGY_GROUP"))
   })
   log.attempt("GROUP_HOMOMORPHISM_HOM_INDUCED_REDUCED", () => {
-    sthm(@homology.group_homomorphism_hom_induced_reduced())
+    sthm(@homology.thm("GROUP_HOMOMORPHISM_HOM_INDUCED_REDUCED"))
   })
-  log.attempt("HOM_INDUCED_REDUCED", () => sthm(@homology.hom_induced_reduced()))
+  log.attempt("HOM_INDUCED_REDUCED", () => sthm(@homology.thm("HOM_INDUCED_REDUCED")))
   log.attempt("GROUP_HOMOMORPHISM_HOM_BOUNDARY_REDUCED", () => {
-    sthm(@homology.group_homomorphism_hom_boundary_reduced())
+    sthm(@homology.thm("GROUP_HOMOMORPHISM_HOM_BOUNDARY_REDUCED"))
   })
   log.attempt("HOMOTOPY_EQUIVALENCE_REDUCED_HOMOLOGY_GROUP_ISOMORPHISMS", () => {
-    sthm(@homology.homotopy_equivalence_reduced_homology_group_isomorphisms())
+    sthm(@homology.thm("HOMOTOPY_EQUIVALENCE_REDUCED_HOMOLOGY_GROUP_ISOMORPHISMS"))
   })
   log.attempt("HOMOTOPY_EQUIVALENCE_REDUCED_HOMOLOGY_GROUP_ISOMORPHISM", () => {
-    sthm(@homology.homotopy_equivalence_reduced_homology_group_isomorphism())
+    sthm(@homology.thm("HOMOTOPY_EQUIVALENCE_REDUCED_HOMOLOGY_GROUP_ISOMORPHISM"))
   })
   log.attempt(
     "HOMOTOPY_EQUIVALENT_SPACE_IMP_ISOMORPHIC_REDUCED_HOMOLOGY_GROUPS",
     () => {
       sthm(
-        @homology.homotopy_equivalent_space_imp_isomorphic_reduced_homology_groups(),
+        @homology.thm("HOMOTOPY_EQUIVALENT_SPACE_IMP_ISOMORPHIC_REDUCED_HOMOLOGY_GROUPS"),
       )
     },
   )
   log.attempt("HOMEOMORPHIC_SPACE_IMP_ISOMORPHIC_REDUCED_HOMOLOGY_GROUPS", () => {
-    sthm(@homology.homeomorphic_space_imp_isomorphic_reduced_homology_groups())
+    sthm(@homology.thm("HOMEOMORPHIC_SPACE_IMP_ISOMORPHIC_REDUCED_HOMOLOGY_GROUPS"))
   })
   log.attempt("TRIVIAL_REDUCED_HOMOLOGY_GROUP_EMPTY", () => {
-    sthm(@homology.trivial_reduced_homology_group_empty())
+    sthm(@homology.thm("TRIVIAL_REDUCED_HOMOLOGY_GROUP_EMPTY"))
   })
   log.attempt("HOMOLOGY_DIMENSION_REDUCED", () => {
-    sthm(@homology.homology_dimension_reduced())
+    sthm(@homology.thm("HOMOLOGY_DIMENSION_REDUCED"))
   })
   log.attempt("TRIVIAL_REDUCED_HOMOLOGY_GROUP_CONTRACTIBLE_SPACE", () => {
-    sthm(@homology.trivial_reduced_homology_group_contractible_space())
+    sthm(@homology.thm("TRIVIAL_REDUCED_HOMOLOGY_GROUP_CONTRACTIBLE_SPACE"))
   })
   log.attempt("GROUP_IMAGE_REDUCED_HOMOLOGY_GROUP", () => {
-    sthm(@homology.group_image_reduced_homology_group())
+    sthm(@homology.thm("GROUP_IMAGE_REDUCED_HOMOLOGY_GROUP"))
   })
   log.attempt("HOMOLOGY_EXACTNESS_REDUCED_1", () => {
-    sthm(@homology.homology_exactness_reduced_1())
+    sthm(@homology.thm("HOMOLOGY_EXACTNESS_REDUCED_1"))
   })
   log.attempt("HOMOLOGY_EXACTNESS_REDUCED_2", () => {
-    sthm(@homology.homology_exactness_reduced_2())
+    sthm(@homology.thm("HOMOLOGY_EXACTNESS_REDUCED_2"))
   })
   log.attempt("HOMOLOGY_EXACTNESS_REDUCED_3", () => {
-    sthm(@homology.homology_exactness_reduced_3())
+    sthm(@homology.thm("HOMOLOGY_EXACTNESS_REDUCED_3"))
   })
   log.attempt("GROUP_ISOMORPHISM_RELATIVE_HOMOLOGY_OF_CONTRACTIBLE", () => {
-    sthm(@homology.group_isomorphism_relative_homology_of_contractible())
+    sthm(@homology.thm("GROUP_ISOMORPHISM_RELATIVE_HOMOLOGY_OF_CONTRACTIBLE"))
   })
   log.attempt("ISOMORPHIC_GROUP_RELATIVE_HOMOLOGY_OF_CONTRACTIBLE", () => {
-    sthm(@homology.isomorphic_group_relative_homology_of_contractible())
+    sthm(@homology.thm("ISOMORPHIC_GROUP_RELATIVE_HOMOLOGY_OF_CONTRACTIBLE"))
   })
   log.attempt("ISOMORPHIC_GROUP_REDUCED_HOMOLOGY_OF_CONTRACTIBLE", () => {
-    sthm(@homology.isomorphic_group_reduced_homology_of_contractible())
+    sthm(@homology.thm("ISOMORPHIC_GROUP_REDUCED_HOMOLOGY_OF_CONTRACTIBLE"))
   })
   log.attempt("GROUP_ISOMORPHISM_REDUCED_HOMOLOGY_BY_CONTRACTIBLE", () => {
-    sthm(@homology.group_isomorphism_reduced_homology_by_contractible())
+    sthm(@homology.thm("GROUP_ISOMORPHISM_REDUCED_HOMOLOGY_BY_CONTRACTIBLE"))
   })
   log.attempt("ISOMORPHIC_GROUP_REDUCED_HOMOLOGY_BY_CONTRACTIBLE", () => {
-    sthm(@homology.isomorphic_group_reduced_homology_by_contractible())
+    sthm(@homology.thm("ISOMORPHIC_GROUP_REDUCED_HOMOLOGY_BY_CONTRACTIBLE"))
   })
   log.attempt("ISOMORPHIC_GROUP_RELATIVE_HOMOLOGY_BY_CONTRACTIBLE", () => {
-    sthm(@homology.isomorphic_group_relative_homology_by_contractible())
+    sthm(@homology.thm("ISOMORPHIC_GROUP_RELATIVE_HOMOLOGY_BY_CONTRACTIBLE"))
   })
   log.attempt("ISOMORPHIC_GROUP_REDUCED_HOMOLOGY_BY_SING", () => {
-    sthm(@homology.isomorphic_group_reduced_homology_by_sing())
+    sthm(@homology.thm("ISOMORPHIC_GROUP_REDUCED_HOMOLOGY_BY_SING"))
   })
   log.attempt("ISOMORPHIC_GROUP_RELATIVE_HOMOLOGY_BY_SING", () => {
-    sthm(@homology.isomorphic_group_relative_homology_by_sing())
+    sthm(@homology.thm("ISOMORPHIC_GROUP_RELATIVE_HOMOLOGY_BY_SING"))
   })
   log.attempt("REDUCED_HOMOLOGY_GROUP_PAIR", () => {
-    sthm(@homology.reduced_homology_group_pair())
+    sthm(@homology.thm("REDUCED_HOMOLOGY_GROUP_PAIR"))
   })
   log.attempt("DEFORMATION_RETRACTION_RELATIVE_HOMOLOGY_GROUP_ISOMORPHISMS", () => {
     sthm(
-      @homology.deformation_retraction_relative_homology_group_isomorphisms(),
+      @homology.thm("DEFORMATION_RETRACTION_RELATIVE_HOMOLOGY_GROUP_ISOMORPHISMS"),
     )
   })
   log.attempt("DEFORMATION_RETRACT_RELATIVE_HOMOLOGY_GROUP_ISOMORPHISMS", () => {
-    sthm(@homology.deformation_retract_relative_homology_group_isomorphisms())
+    sthm(@homology.thm("DEFORMATION_RETRACT_RELATIVE_HOMOLOGY_GROUP_ISOMORPHISMS"))
   })
   log.attempt("DEFORMATION_RETRACT_RELATIVE_HOMOLOGY_GROUP_ISOMORPHISM", () => {
-    sthm(@homology.deformation_retract_relative_homology_group_isomorphism())
+    sthm(@homology.thm("DEFORMATION_RETRACT_RELATIVE_HOMOLOGY_GROUP_ISOMORPHISM"))
   })
   log.attempt("DEFORMATION_RETRACT_RELATIVE_HOMOLOGY_GROUP_ISOMORPHISM_ID", () => {
-    sthm(@homology.deformation_retract_relative_homology_group_isomorphism_id())
+    sthm(@homology.thm("DEFORMATION_RETRACT_RELATIVE_HOMOLOGY_GROUP_ISOMORPHISM_ID"))
   })
   log.attempt(
     "DEFORMATION_RETRACTION_IMP_ISOMORPHIC_RELATIVE_HOMOLOGY_GROUPS",
     () => {
       sthm(
-        @homology.deformation_retraction_imp_isomorphic_relative_homology_groups(),
+        @homology.thm("DEFORMATION_RETRACTION_IMP_ISOMORPHIC_RELATIVE_HOMOLOGY_GROUPS"),
       )
     },
   )
   log.attempt("DEFORMATION_RETRACTION_IMP_ISOMORPHIC_HOMOLOGY_GROUPS", () => {
-    sthm(@homology.deformation_retraction_imp_isomorphic_homology_groups())
+    sthm(@homology.thm("DEFORMATION_RETRACTION_IMP_ISOMORPHIC_HOMOLOGY_GROUPS"))
   })
   log.attempt("DEFORMATION_RETRACT_IMP_ISOMORPHIC_RELATIVE_HOMOLOGY_GROUPS", () => {
     sthm(
-      @homology.deformation_retract_imp_isomorphic_relative_homology_groups(),
+      @homology.thm("DEFORMATION_RETRACT_IMP_ISOMORPHIC_RELATIVE_HOMOLOGY_GROUPS"),
     )
   })
   log.attempt("DEFORMATION_RETRACT_IMP_ISOMORPHIC_HOMOLOGY_GROUPS", () => {
-    sthm(@homology.deformation_retract_imp_isomorphic_homology_groups())
+    sthm(@homology.thm("DEFORMATION_RETRACT_IMP_ISOMORPHIC_HOMOLOGY_GROUPS"))
   })
   log.attempt("ISOMORPHIC_GROUP_HOMOLOGY_BY_SING", () => {
-    sthm(@homology.isomorphic_group_homology_by_sing())
+    sthm(@homology.thm("ISOMORPHIC_GROUP_HOMOLOGY_BY_SING"))
   })
   log.attempt("GROUP_EPIMORPHISM_HOM_INDUCED_INCLUSION", () => {
-    sthm(@homology.group_epimorphism_hom_induced_inclusion())
+    sthm(@homology.thm("GROUP_EPIMORPHISM_HOM_INDUCED_INCLUSION"))
   })
   log.attempt("TRIVIAL_HOMOMORPHISM_HOM_INDUCED_RELATIVIZATION", () => {
-    sthm(@homology.trivial_homomorphism_hom_induced_relativization())
+    sthm(@homology.thm("TRIVIAL_HOMOMORPHISM_HOM_INDUCED_RELATIVIZATION"))
   })
   log.attempt("GROUP_MONOMORPHISM_HOM_BOUNDARY_INCLUSION", () => {
-    sthm(@homology.group_monomorphism_hom_boundary_inclusion())
+    sthm(@homology.thm("GROUP_MONOMORPHISM_HOM_BOUNDARY_INCLUSION"))
   })
   log.attempt("SHORT_EXACT_SEQUENCE_HOM_INDUCED_RELATIVIZATION", () => {
-    sthm(@homology.short_exact_sequence_hom_induced_relativization())
+    sthm(@homology.thm("SHORT_EXACT_SEQUENCE_HOM_INDUCED_RELATIVIZATION"))
   })
   log.attempt("GROUP_ISOMORPHISMS_HOMOLOGY_GROUP_PROD_DEFORMATION", () => {
-    sthm(@homology.group_isomorphisms_homology_group_prod_deformation())
+    sthm(@homology.thm("GROUP_ISOMORPHISMS_HOMOLOGY_GROUP_PROD_DEFORMATION"))
   })
   log.attempt("ISOMORPHIC_GROUP_HOMOLOGY_GROUP_PROD_DEFORMATION", () => {
-    sthm(@homology.isomorphic_group_homology_group_prod_deformation())
+    sthm(@homology.thm("ISOMORPHIC_GROUP_HOMOLOGY_GROUP_PROD_DEFORMATION"))
   })
   log.attempt("ISOMORPHIC_GROUP_HOMOLOGY_CONTRACTIBLE_SPACE_SUBTOPOLOGY", () => {
-    sthm(@homology.isomorphic_group_homology_contractible_space_subtopology())
+    sthm(@homology.thm("ISOMORPHIC_GROUP_HOMOLOGY_CONTRACTIBLE_SPACE_SUBTOPOLOGY"))
   })
   log.attempt("TRIVIAL_RELATIVE_HOMOLOGY_GROUP_CONTRACTIBLE_SPACES", () => {
-    sthm(@homology.trivial_relative_homology_group_contractible_spaces())
+    sthm(@homology.thm("TRIVIAL_RELATIVE_HOMOLOGY_GROUP_CONTRACTIBLE_SPACES"))
   })
   log.attempt("TRIVIAL_RELATIVE_HOMOLOGY_GROUP_ALT", () => {
-    sthm(@homology.trivial_relative_homology_group_alt())
+    sthm(@homology.thm("TRIVIAL_RELATIVE_HOMOLOGY_GROUP_ALT"))
   })
   log.attempt("GROUP_ISOMORPHISM_HOM_INDUCED_RELATIVIZATION_CONTRACTIBLE", () => {
-    sthm(@homology.group_isomorphism_hom_induced_relativization_contractible())
+    sthm(@homology.thm("GROUP_ISOMORPHISM_HOM_INDUCED_RELATIVIZATION_CONTRACTIBLE"))
   })
   log.attempt(
     "ISOMORPHIC_RELATIVE_HOMOLOGY_GROUPS_RELATIVIZATION_CONTRACTIBLE",
     () => {
       sthm(
-        @homology.isomorphic_relative_homology_groups_relativization_contractible(),
+        @homology.thm("ISOMORPHIC_RELATIVE_HOMOLOGY_GROUPS_RELATIVIZATION_CONTRACTIBLE"),
       )
     },
   )
   log.attempt("GROUP_ISOMORPHISM_HOM_INDUCED_INCLUSION_CONTRACTIBLE", () => {
-    sthm(@homology.group_isomorphism_hom_induced_inclusion_contractible())
+    sthm(@homology.thm("GROUP_ISOMORPHISM_HOM_INDUCED_INCLUSION_CONTRACTIBLE"))
   })
   log.attempt("ISOMORPHIC_RELATIVE_HOMOLOGY_GROUPS_INCLUSION_CONTRACTIBLE", () => {
-    sthm(@homology.isomorphic_relative_homology_groups_inclusion_contractible())
+    sthm(@homology.thm("ISOMORPHIC_RELATIVE_HOMOLOGY_GROUPS_INCLUSION_CONTRACTIBLE"))
   })
   log.attempt("GROUP_ISOMORPHISM_HOM_RELBOUNDARY_CONTRACTIBLE", () => {
-    sthm(@homology.group_isomorphism_hom_relboundary_contractible())
+    sthm(@homology.thm("GROUP_ISOMORPHISM_HOM_RELBOUNDARY_CONTRACTIBLE"))
   })
   log.attempt("ISOMORPHIC_RELATIVE_HOMOLOGY_GROUPS_RELBOUNDARY_CONTRACTIBLE", () => {
     sthm(
-      @homology.isomorphic_relative_homology_groups_relboundary_contractible(),
+      @homology.thm("ISOMORPHIC_RELATIVE_HOMOLOGY_GROUPS_RELBOUNDARY_CONTRACTIBLE"),
     )
   })
   log.attempt("ISOMORPHIC_RELATIVE_CONTRACTIBLE_SPACE_IMP_HOMOLOGY_GROUPS", () => {
-    sthm(@homology.isomorphic_relative_contractible_space_imp_homology_groups())
+    sthm(@homology.thm("ISOMORPHIC_RELATIVE_CONTRACTIBLE_SPACE_IMP_HOMOLOGY_GROUPS"))
   })
   log.attempt("GROUP_ISOMORPHISM_REDUCED_HOMOLOGY_GROUP_LOWER_HEMISPHERE", () => {
-    sthm(@homology.group_isomorphism_reduced_homology_group_lower_hemisphere())
+    sthm(@homology.thm("GROUP_ISOMORPHISM_REDUCED_HOMOLOGY_GROUP_LOWER_HEMISPHERE"))
   })
   log.attempt("GROUP_ISOMORPHISM_RELATIVE_HOMOLOGY_GROUP_UPPER_HEMISPHERE", () => {
-    sthm(@homology.group_isomorphism_relative_homology_group_upper_hemisphere())
+    sthm(@homology.thm("GROUP_ISOMORPHISM_RELATIVE_HOMOLOGY_GROUP_UPPER_HEMISPHERE"))
   })
   log.attempt("GROUP_ISOMORPHISM_UPPER_HEMISPHERE_REDUCED_HOMOLOGY_GROUP", () => {
-    sthm(@homology.group_isomorphism_upper_hemisphere_reduced_homology_group())
+    sthm(@homology.thm("GROUP_ISOMORPHISM_UPPER_HEMISPHERE_REDUCED_HOMOLOGY_GROUP"))
   })
   log.attempt("GROUP_ISOMORPHISM_REDUCED_HOMOLOGY_GROUP_UPPER_HEMISPHERE", () => {
-    sthm(@homology.group_isomorphism_reduced_homology_group_upper_hemisphere())
+    sthm(@homology.thm("GROUP_ISOMORPHISM_REDUCED_HOMOLOGY_GROUP_UPPER_HEMISPHERE"))
   })
   log.attempt("GROUP_ISOMORPHISM_RELATIVE_HOMOLOGY_GROUP_LOWER_HEMISPHERE", () => {
-    sthm(@homology.group_isomorphism_relative_homology_group_lower_hemisphere())
+    sthm(@homology.thm("GROUP_ISOMORPHISM_RELATIVE_HOMOLOGY_GROUP_LOWER_HEMISPHERE"))
   })
   log.attempt("GROUP_ISOMORPHISM_LOWER_HEMISPHERE_REDUCED_HOMOLOGY_GROUP", () => {
-    sthm(@homology.group_isomorphism_lower_hemisphere_reduced_homology_group())
+    sthm(@homology.thm("GROUP_ISOMORPHISM_LOWER_HEMISPHERE_REDUCED_HOMOLOGY_GROUP"))
   })
   log.attempt("REDUCED_HOMOLOGY_GROUP_NSPHERE_STEP", () => {
-    sthm(@homology.reduced_homology_group_nsphere_step())
+    sthm(@homology.thm("REDUCED_HOMOLOGY_GROUP_NSPHERE_STEP"))
   })
   log.attempt("REDUCED_HOMOLOGY_GROUP_NSPHERE", () => {
-    sthm(@homology.reduced_homology_group_nsphere())
+    sthm(@homology.thm("REDUCED_HOMOLOGY_GROUP_NSPHERE"))
   })
   log.attempt("CYCLIC_REDUCED_HOMOLOGY_GROUP_NSPHERE", () => {
-    sthm(@homology.cyclic_reduced_homology_group_nsphere())
+    sthm(@homology.thm("CYCLIC_REDUCED_HOMOLOGY_GROUP_NSPHERE"))
   })
   log.attempt("TRIVIAL_REDUCED_HOMOLOGY_GROUP_NSPHERE", () => {
-    sthm(@homology.trivial_reduced_homology_group_nsphere())
+    sthm(@homology.thm("TRIVIAL_REDUCED_HOMOLOGY_GROUP_NSPHERE"))
   })
   log.attempt("NON_CONTRACTIBLE_SPACE_NSPHERE", () => {
-    sthm(@homology.non_contractible_space_nsphere())
+    sthm(@homology.thm("NON_CONTRACTIBLE_SPACE_NSPHERE"))
   })
-  log.attempt("brouwer_degree2", () => sthm(@homology.brouwer_degree2()))
-  log.attempt("BROUWER_DEGREE2_EQ", () => sthm(@homology.brouwer_degree2_eq()))
-  log.attempt("BROUWER_DEGREE2", () => sthm(@homology.brouwer_degree2_v1()))
-  log.attempt("BROUWER_DEGREE2_IFF", () => sthm(@homology.brouwer_degree2_iff()))
+  log.attempt("brouwer_degree2", () => sthm(@homology.thm("brouwer_degree2")))
+  log.attempt("BROUWER_DEGREE2_EQ", () => sthm(@homology.thm("BROUWER_DEGREE2_EQ")))
+  log.attempt("BROUWER_DEGREE2", () => sthm(@homology.thm("BROUWER_DEGREE2")))
+  log.attempt("BROUWER_DEGREE2_IFF", () => sthm(@homology.thm("BROUWER_DEGREE2_IFF")))
   log.attempt("BROUWER_DEGREE2_UNIQUE", () => {
-    sthm(@homology.brouwer_degree2_unique())
+    sthm(@homology.thm("BROUWER_DEGREE2_UNIQUE"))
   })
   log.attempt("BROUWER_DEGREE2_UNIQUE_GENERATOR", () => {
-    sthm(@homology.brouwer_degree2_unique_generator())
+    sthm(@homology.thm("BROUWER_DEGREE2_UNIQUE_GENERATOR"))
   })
   log.attempt("BROUWER_DEGREE2_HOMOTOPIC", () => {
-    sthm(@homology.brouwer_degree2_homotopic())
+    sthm(@homology.thm("BROUWER_DEGREE2_HOMOTOPIC"))
   })
-  log.attempt("BROUWER_DEGREE2_ID", () => sthm(@homology.brouwer_degree2_id()))
+  log.attempt("BROUWER_DEGREE2_ID", () => sthm(@homology.thm("BROUWER_DEGREE2_ID")))
   log.attempt("BROUWER_DEGREE2_COMPOSE", () => {
-    sthm(@homology.brouwer_degree2_compose())
+    sthm(@homology.thm("BROUWER_DEGREE2_COMPOSE"))
   })
   log.attempt("BROUWER_DEGREE2_HOMOTOPY_EQUIVALENCE", () => {
-    sthm(@homology.brouwer_degree2_homotopy_equivalence())
+    sthm(@homology.thm("BROUWER_DEGREE2_HOMOTOPY_EQUIVALENCE"))
   })
   log.attempt("BROUWER_DEGREE2_HOMEOMORPHIC_MAPS", () => {
-    sthm(@homology.brouwer_degree2_homeomorphic_maps())
+    sthm(@homology.thm("BROUWER_DEGREE2_HOMEOMORPHIC_MAPS"))
   })
   log.attempt("BROUWER_DEGREE2_RETRACTION_MAP", () => {
-    sthm(@homology.brouwer_degree2_retraction_map())
+    sthm(@homology.thm("BROUWER_DEGREE2_RETRACTION_MAP"))
   })
   log.attempt("BROUWER_DEGREE2_SECTION_MAP", () => {
-    sthm(@homology.brouwer_degree2_section_map())
+    sthm(@homology.thm("BROUWER_DEGREE2_SECTION_MAP"))
   })
   log.attempt("BROUWER_DEGREE2_HOMEOMORPHIC_MAP", () => {
-    sthm(@homology.brouwer_degree2_homeomorphic_map())
+    sthm(@homology.thm("BROUWER_DEGREE2_HOMEOMORPHIC_MAP"))
   })
   log.attempt("BROUWER_DEGREE2_NULLHOMOTOPIC", () => {
-    sthm(@homology.brouwer_degree2_nullhomotopic())
+    sthm(@homology.thm("BROUWER_DEGREE2_NULLHOMOTOPIC"))
   })
   log.attempt("BROUWER_DEGREE2_CONST", () => {
-    sthm(@homology.brouwer_degree2_const())
+    sthm(@homology.thm("BROUWER_DEGREE2_CONST"))
   })
   log.attempt("BROUWER_DEGREE2_NONSURJECTIVE", () => {
-    sthm(@homology.brouwer_degree2_nonsurjective())
+    sthm(@homology.thm("BROUWER_DEGREE2_NONSURJECTIVE"))
   })
   log.attempt("BROUWER_DEGREE2_REFLECTION", () => {
-    sthm(@homology.brouwer_degree2_reflection())
+    sthm(@homology.thm("BROUWER_DEGREE2_REFLECTION"))
   })
   log.attempt("BORSUK_ODD_MAPPING_DEGREE_STEP", () => {
-    sthm(@homology.borsuk_odd_mapping_degree_step())
+    sthm(@homology.thm("BORSUK_ODD_MAPPING_DEGREE_STEP"))
   })
   log.attempt("RELATIVE_HOMOLOGY_GROUP_EUCLIDEAN_COMPLEMENT_STEP", () => {
-    sthm(@homology.relative_homology_group_euclidean_complement_step())
+    sthm(@homology.thm("RELATIVE_HOMOLOGY_GROUP_EUCLIDEAN_COMPLEMENT_STEP"))
   })
   log.attempt("ISOMORPHIC_RELATIVE_HOMOLOGY_GROUPS_EUCLIDEAN_COMPLEMENTS", () => {
-    sthm(@homology.isomorphic_relative_homology_groups_euclidean_complements())
+    sthm(@homology.thm("ISOMORPHIC_RELATIVE_HOMOLOGY_GROUPS_EUCLIDEAN_COMPLEMENTS"))
   })
   log.attempt("INVARIANCE_OF_DIMENSION_CLOSED_IN_EUCLIDEAN_SPACE", () => {
-    sthm(@homology.invariance_of_dimension_closed_in_euclidean_space())
+    sthm(@homology.thm("INVARIANCE_OF_DIMENSION_CLOSED_IN_EUCLIDEAN_SPACE"))
   })
   log.attempt("ISOMORPHIC_HOMOLOGY_GROUPS_EUCLIDEAN_COMPLEMENTS", () => {
-    sthm(@homology.isomorphic_homology_groups_euclidean_complements())
+    sthm(@homology.thm("ISOMORPHIC_HOMOLOGY_GROUPS_EUCLIDEAN_COMPLEMENTS"))
   })
   log.attempt("CARD_EQ_PATH_COMPONENTS_EUCLIDEAN_COMPLEMENTS", () => {
-    sthm(@homology.card_eq_path_components_euclidean_complements())
+    sthm(@homology.thm("CARD_EQ_PATH_COMPONENTS_EUCLIDEAN_COMPLEMENTS"))
   })
   log.attempt("PATH_CONNECTED_IN_EUCLIDEAN_COMPLEMENTS", () => {
-    sthm(@homology.path_connected_in_euclidean_complements())
+    sthm(@homology.thm("PATH_CONNECTED_IN_EUCLIDEAN_COMPLEMENTS"))
   })
   log.attempt("CARD_EQ_CONNECTED_COMPONENTS_EUCLIDEAN_COMPLEMENTS", () => {
-    sthm(@homology.card_eq_connected_components_euclidean_complements())
+    sthm(@homology.thm("CARD_EQ_CONNECTED_COMPONENTS_EUCLIDEAN_COMPLEMENTS"))
   })
   log.attempt("CONNECTED_IN_EUCLIDEAN_COMPLEMENTS", () => {
-    sthm(@homology.connected_in_euclidean_complements())
+    sthm(@homology.thm("CONNECTED_IN_EUCLIDEAN_COMPLEMENTS"))
   })
   log.attempt("INVARIANCE_OF_DIMENSION_EUCLIDEAN_SPACE", () => {
-    sthm(@homology.invariance_of_dimension_euclidean_space())
+    sthm(@homology.thm("INVARIANCE_OF_DIMENSION_EUCLIDEAN_SPACE"))
   })
   log.attempt("INVARIANCE_OF_DOMAIN_EUCLIDEAN_SPACE", () => {
-    sthm(@homology.invariance_of_domain_euclidean_space())
+    sthm(@homology.thm("INVARIANCE_OF_DOMAIN_EUCLIDEAN_SPACE"))
   })
   log.attempt("INVARIANCE_OF_DOMAIN_EUCLIDEAN_SPACE_EMBEDDING_MAP", () => {
-    sthm(@homology.invariance_of_domain_euclidean_space_embedding_map())
+    sthm(@homology.thm("INVARIANCE_OF_DOMAIN_EUCLIDEAN_SPACE_EMBEDDING_MAP"))
   })
   log.attempt("INVARIANCE_OF_DOMAIN_EUCLIDEAN_SPACE_GEN", () => {
-    sthm(@homology.invariance_of_domain_euclidean_space_gen())
+    sthm(@homology.thm("INVARIANCE_OF_DOMAIN_EUCLIDEAN_SPACE_GEN"))
   })
   log.attempt("INVARIANCE_OF_DOMAIN_EUCLIDEAN_SPACE_EMBEDDING_MAP_GEN", () => {
-    sthm(@homology.invariance_of_domain_euclidean_space_embedding_map_gen())
+    sthm(@homology.thm("INVARIANCE_OF_DOMAIN_EUCLIDEAN_SPACE_EMBEDDING_MAP_GEN"))
   })
   // END generated theorem list
   let _ = @term_syntax.parse_term

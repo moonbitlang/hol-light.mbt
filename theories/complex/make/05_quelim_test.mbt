@@ -23,14 +23,14 @@ test "Complex/quelim matches Complex/quelim.ml" {
   log.capture_stdout()
   // BEGIN generated theorem list
   log.attempt("NULLSTELLENSATZ_LEMMA", () => {
-    sthm(@quelim.nullstellensatz_lemma())
+    sthm(@quelim.thm("NULLSTELLENSATZ_LEMMA"))
   })
   log.attempt("NULLSTELLENSATZ_UNIVARIATE", () => {
-    sthm(@quelim.nullstellensatz_univariate())
+    sthm(@quelim.thm("NULLSTELLENSATZ_UNIVARIATE"))
   })
-  log.attempt("CONSTANT_DEGREE", () => sthm(@quelim.constant_degree()))
-  log.attempt("DIVIDES_DEGREE_LEMMA", () => sthm(@quelim.divides_degree_lemma()))
-  log.attempt("DIVIDES_DEGREE", () => sthm(@quelim.divides_degree()))
+  log.attempt("CONSTANT_DEGREE", () => sthm(@quelim.thm("CONSTANT_DEGREE")))
+  log.attempt("DIVIDES_DEGREE_LEMMA", () => sthm(@quelim.thm("DIVIDES_DEGREE_LEMMA")))
+  log.attempt("DIVIDES_DEGREE", () => sthm(@quelim.thm("DIVIDES_DEGREE")))
   // END generated theorem list
   let _ = @term_syntax.parse_term
   log.attempt("types", () => {

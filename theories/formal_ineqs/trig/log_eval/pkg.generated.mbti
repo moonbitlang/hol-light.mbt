@@ -16,19 +16,9 @@ pub fn load() -> Unit
 
 pub fn load_alone() -> Unit
 
-pub fn log_interval() -> @hol_light_kernel.Thm
-
-pub fn log_reduce() -> @hol_light_kernel.Thm
-
-pub fn log_reduce_exp_high() -> @hol_light_kernel.Thm
-
-pub fn log_reduce_exp_low() -> @hol_light_kernel.Thm
-
-pub fn log_reduce_simple_high() -> @hol_light_kernel.Thm
-
-pub fn log_reduce_simple_low() -> @hol_light_kernel.Thm
-
 pub fn th_rule(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

@@ -30,1236 +30,1236 @@ test "Multivariate/cauchy matches Multivariate/cauchy.ml" {
   log.capture_stdout()
   // BEGIN generated theorem list
   log.attempt("piecewise_differentiable_on", () => {
-    sthm(@cauchy.piecewise_differentiable_on())
+    sthm(@cauchy.thm("piecewise_differentiable_on"))
   })
   log.attempt("PIECEWISE_DIFFERENTIABLE_ON_IMP_CONTINUOUS_ON", () => {
-    sthm(@cauchy.piecewise_differentiable_on_imp_continuous_on())
+    sthm(@cauchy.thm("PIECEWISE_DIFFERENTIABLE_ON_IMP_CONTINUOUS_ON"))
   })
   log.attempt("PIECEWISE_DIFFERENTIABLE_ON_SUBSET", () => {
-    sthm(@cauchy.piecewise_differentiable_on_subset())
+    sthm(@cauchy.thm("PIECEWISE_DIFFERENTIABLE_ON_SUBSET"))
   })
   log.attempt("DIFFERENTIABLE_ON_IMP_PIECEWISE_DIFFERENTIABLE", () => {
-    sthm(@cauchy.differentiable_on_imp_piecewise_differentiable())
+    sthm(@cauchy.thm("DIFFERENTIABLE_ON_IMP_PIECEWISE_DIFFERENTIABLE"))
   })
   log.attempt("DIFFERENTIABLE_IMP_PIECEWISE_DIFFERENTIABLE", () => {
-    sthm(@cauchy.differentiable_imp_piecewise_differentiable())
+    sthm(@cauchy.thm("DIFFERENTIABLE_IMP_PIECEWISE_DIFFERENTIABLE"))
   })
   log.attempt("PIECEWISE_DIFFERENTIABLE_COMPOSE", () => {
-    sthm(@cauchy.piecewise_differentiable_compose())
+    sthm(@cauchy.thm("PIECEWISE_DIFFERENTIABLE_COMPOSE"))
   })
   log.attempt("DIFFERENTIABLE_PIECEWISE_DIFFERENTIABLE_COMPOSE", () => {
-    sthm(@cauchy.differentiable_piecewise_differentiable_compose())
+    sthm(@cauchy.thm("DIFFERENTIABLE_PIECEWISE_DIFFERENTIABLE_COMPOSE"))
   })
   log.attempt("PIECEWISE_DIFFERENTIABLE_AFFINE", () => {
-    sthm(@cauchy.piecewise_differentiable_affine())
+    sthm(@cauchy.thm("PIECEWISE_DIFFERENTIABLE_AFFINE"))
   })
   log.attempt("PIECEWISE_DIFFERENTIABLE_CASES", () => {
-    sthm(@cauchy.piecewise_differentiable_cases())
+    sthm(@cauchy.thm("PIECEWISE_DIFFERENTIABLE_CASES"))
   })
   log.attempt("PIECEWISE_DIFFERENTIABLE_NEG", () => {
-    sthm(@cauchy.piecewise_differentiable_neg())
+    sthm(@cauchy.thm("PIECEWISE_DIFFERENTIABLE_NEG"))
   })
   log.attempt("PIECEWISE_DIFFERENTIABLE_ADD", () => {
-    sthm(@cauchy.piecewise_differentiable_add())
+    sthm(@cauchy.thm("PIECEWISE_DIFFERENTIABLE_ADD"))
   })
   log.attempt("PIECEWISE_DIFFERENTIABLE_SUB", () => {
-    sthm(@cauchy.piecewise_differentiable_sub())
+    sthm(@cauchy.thm("PIECEWISE_DIFFERENTIABLE_SUB"))
   })
-  log.attempt("valid_path", () => sthm(@cauchy.valid_path()))
-  log.attempt("closed_path", () => sthm(@cauchy.closed_path()))
-  log.attempt("VALID_PATH_EQ", () => sthm(@cauchy.valid_path_eq()))
-  log.attempt("VALID_PATH_COMPOSE", () => sthm(@cauchy.valid_path_compose()))
+  log.attempt("valid_path", () => sthm(@cauchy.thm("valid_path")))
+  log.attempt("closed_path", () => sthm(@cauchy.thm("closed_path")))
+  log.attempt("VALID_PATH_EQ", () => sthm(@cauchy.thm("VALID_PATH_EQ")))
+  log.attempt("VALID_PATH_COMPOSE", () => sthm(@cauchy.thm("VALID_PATH_COMPOSE")))
   log.attempt("VALID_PATH_TRANSLATION_EQ", () => {
-    sthm(@cauchy.valid_path_translation_eq())
+    sthm(@cauchy.thm("VALID_PATH_TRANSLATION_EQ"))
   })
   log.attempt("VALID_PATH_LINEAR_IMAGE_EQ", () => {
-    sthm(@cauchy.valid_path_linear_image_eq())
+    sthm(@cauchy.thm("VALID_PATH_LINEAR_IMAGE_EQ"))
   })
-  log.attempt("VALID_PATH_IMP_PATH", () => sthm(@cauchy.valid_path_imp_path()))
+  log.attempt("VALID_PATH_IMP_PATH", () => sthm(@cauchy.thm("VALID_PATH_IMP_PATH")))
   log.attempt("CONNECTED_VALID_PATH_IMAGE", () => {
-    sthm(@cauchy.connected_valid_path_image())
+    sthm(@cauchy.thm("CONNECTED_VALID_PATH_IMAGE"))
   })
   log.attempt("COMPACT_VALID_PATH_IMAGE", () => {
-    sthm(@cauchy.compact_valid_path_image())
+    sthm(@cauchy.thm("COMPACT_VALID_PATH_IMAGE"))
   })
   log.attempt("BOUNDED_VALID_PATH_IMAGE", () => {
-    sthm(@cauchy.bounded_valid_path_image())
+    sthm(@cauchy.thm("BOUNDED_VALID_PATH_IMAGE"))
   })
   log.attempt("CLOSED_VALID_PATH_IMAGE", () => {
-    sthm(@cauchy.closed_valid_path_image())
+    sthm(@cauchy.thm("CLOSED_VALID_PATH_IMAGE"))
   })
   log.attempt("RECTIFIABLE_VALID_PATH", () => {
-    sthm(@cauchy.rectifiable_valid_path())
+    sthm(@cauchy.thm("RECTIFIABLE_VALID_PATH"))
   })
   log.attempt("PATH_LENGTH_VALID_PATH", () => {
-    sthm(@cauchy.path_length_valid_path())
+    sthm(@cauchy.thm("PATH_LENGTH_VALID_PATH"))
   })
   log.attempt("ABSOLUTELY_CONTINUOUS_RECTIFIABLE_VALID_PATH", () => {
-    sthm(@cauchy.absolutely_continuous_rectifiable_valid_path())
+    sthm(@cauchy.thm("ABSOLUTELY_CONTINUOUS_RECTIFIABLE_VALID_PATH"))
   })
   log.attempt("NEGLIGIBLE_VALID_PATH_IMAGE", () => {
-    sthm(@cauchy.negligible_valid_path_image())
+    sthm(@cauchy.thm("NEGLIGIBLE_VALID_PATH_IMAGE"))
   })
-  log.attempt("has_path_integral", () => sthm(@cauchy.has_path_integral()))
-  log.attempt("path_integral", () => sthm(@cauchy.path_integral()))
-  log.attempt("path_integrable_on", () => sthm(@cauchy.path_integrable_on()))
-  log.attempt("PATH_INTEGRAL_UNIQUE", () => sthm(@cauchy.path_integral_unique()))
+  log.attempt("has_path_integral", () => sthm(@cauchy.thm("has_path_integral")))
+  log.attempt("path_integral", () => sthm(@cauchy.thm("path_integral")))
+  log.attempt("path_integrable_on", () => sthm(@cauchy.thm("path_integrable_on")))
+  log.attempt("PATH_INTEGRAL_UNIQUE", () => sthm(@cauchy.thm("PATH_INTEGRAL_UNIQUE")))
   log.attempt("HAS_PATH_INTEGRAL_INTEGRAL", () => {
-    sthm(@cauchy.has_path_integral_integral())
+    sthm(@cauchy.thm("HAS_PATH_INTEGRAL_INTEGRAL"))
   })
   log.attempt("HAS_PATH_INTEGRAL_UNIQUE", () => {
-    sthm(@cauchy.has_path_integral_unique())
+    sthm(@cauchy.thm("HAS_PATH_INTEGRAL_UNIQUE"))
   })
   log.attempt("HAS_PATH_INTEGRAL_INTEGRABLE", () => {
-    sthm(@cauchy.has_path_integral_integrable())
+    sthm(@cauchy.thm("HAS_PATH_INTEGRAL_INTEGRABLE"))
   })
   log.attempt("HAS_PATH_INTEGRAL_INTEGRABLE_INTEGRAL", () => {
-    sthm(@cauchy.has_path_integral_integrable_integral())
+    sthm(@cauchy.thm("HAS_PATH_INTEGRAL_INTEGRABLE_INTEGRAL"))
   })
   log.attempt("VECTOR_DERIVATIVE_WITHIN_INTERIOR", () => {
-    sthm(@cauchy.vector_derivative_within_interior())
+    sthm(@cauchy.thm("VECTOR_DERIVATIVE_WITHIN_INTERIOR"))
   })
   log.attempt("HAS_INTEGRAL_LOCALIZED_VECTOR_DERIVATIVE", () => {
-    sthm(@cauchy.has_integral_localized_vector_derivative())
+    sthm(@cauchy.thm("HAS_INTEGRAL_LOCALIZED_VECTOR_DERIVATIVE"))
   })
-  log.attempt("HAS_PATH_INTEGRAL", () => sthm(@cauchy.has_path_integral_v1()))
-  log.attempt("PATH_INTEGRABLE_ON", () => sthm(@cauchy.path_integrable_on_v1()))
+  log.attempt("HAS_PATH_INTEGRAL", () => sthm(@cauchy.thm("HAS_PATH_INTEGRAL")))
+  log.attempt("PATH_INTEGRABLE_ON", () => sthm(@cauchy.thm("PATH_INTEGRABLE_ON")))
   log.attempt("VALID_PATH_REVERSEPATH", () => {
-    sthm(@cauchy.valid_path_reversepath())
+    sthm(@cauchy.thm("VALID_PATH_REVERSEPATH"))
   })
   log.attempt("HAS_PATH_INTEGRAL_REVERSEPATH", () => {
-    sthm(@cauchy.has_path_integral_reversepath())
+    sthm(@cauchy.thm("HAS_PATH_INTEGRAL_REVERSEPATH"))
   })
   log.attempt("PATH_INTEGRABLE_REVERSEPATH", () => {
-    sthm(@cauchy.path_integrable_reversepath())
+    sthm(@cauchy.thm("PATH_INTEGRABLE_REVERSEPATH"))
   })
   log.attempt("PATH_INTEGRABLE_REVERSEPATH_EQ", () => {
-    sthm(@cauchy.path_integrable_reversepath_eq())
+    sthm(@cauchy.thm("PATH_INTEGRABLE_REVERSEPATH_EQ"))
   })
   log.attempt("PATH_INTEGRAL_REVERSEPATH", () => {
-    sthm(@cauchy.path_integral_reversepath())
+    sthm(@cauchy.thm("PATH_INTEGRAL_REVERSEPATH"))
   })
-  log.attempt("VALID_PATH_JOIN_EQ", () => sthm(@cauchy.valid_path_join_eq()))
-  log.attempt("VALID_PATH_JOIN", () => sthm(@cauchy.valid_path_join()))
-  log.attempt("VALID_PATH_SYM", () => sthm(@cauchy.valid_path_sym()))
+  log.attempt("VALID_PATH_JOIN_EQ", () => sthm(@cauchy.thm("VALID_PATH_JOIN_EQ")))
+  log.attempt("VALID_PATH_JOIN", () => sthm(@cauchy.thm("VALID_PATH_JOIN")))
+  log.attempt("VALID_PATH_SYM", () => sthm(@cauchy.thm("VALID_PATH_SYM")))
   log.attempt("HAS_PATH_INTEGRAL_JOIN", () => {
-    sthm(@cauchy.has_path_integral_join())
+    sthm(@cauchy.thm("HAS_PATH_INTEGRAL_JOIN"))
   })
-  log.attempt("PATH_INTEGRABLE_JOIN", () => sthm(@cauchy.path_integrable_join()))
-  log.attempt("PATH_INTEGRAL_JOIN", () => sthm(@cauchy.path_integral_join()))
-  log.attempt("VALID_PATH_SHIFTPATH", () => sthm(@cauchy.valid_path_shiftpath()))
+  log.attempt("PATH_INTEGRABLE_JOIN", () => sthm(@cauchy.thm("PATH_INTEGRABLE_JOIN")))
+  log.attempt("PATH_INTEGRAL_JOIN", () => sthm(@cauchy.thm("PATH_INTEGRAL_JOIN")))
+  log.attempt("VALID_PATH_SHIFTPATH", () => sthm(@cauchy.thm("VALID_PATH_SHIFTPATH")))
   log.attempt("HAS_PATH_INTEGRAL_SHIFTPATH", () => {
-    sthm(@cauchy.has_path_integral_shiftpath())
+    sthm(@cauchy.thm("HAS_PATH_INTEGRAL_SHIFTPATH"))
   })
   log.attempt("HAS_PATH_INTEGRAL_SHIFTPATH_EQ", () => {
-    sthm(@cauchy.has_path_integral_shiftpath_eq())
+    sthm(@cauchy.thm("HAS_PATH_INTEGRAL_SHIFTPATH_EQ"))
   })
   log.attempt("PATH_INTEGRAL_SHIFTPATH", () => {
-    sthm(@cauchy.path_integral_shiftpath())
+    sthm(@cauchy.thm("PATH_INTEGRAL_SHIFTPATH"))
   })
   log.attempt("HAS_VECTOR_DERIVATIVE_LINEPATH_WITHIN", () => {
-    sthm(@cauchy.has_vector_derivative_linepath_within())
+    sthm(@cauchy.thm("HAS_VECTOR_DERIVATIVE_LINEPATH_WITHIN"))
   })
   log.attempt("HAS_VECTOR_DERIVATIVE_LINEPATH_AT", () => {
-    sthm(@cauchy.has_vector_derivative_linepath_at())
+    sthm(@cauchy.thm("HAS_VECTOR_DERIVATIVE_LINEPATH_AT"))
   })
-  log.attempt("VALID_PATH_LINEPATH", () => sthm(@cauchy.valid_path_linepath()))
+  log.attempt("VALID_PATH_LINEPATH", () => sthm(@cauchy.thm("VALID_PATH_LINEPATH")))
   log.attempt("VECTOR_DERIVATIVE_LINEPATH_WITHIN", () => {
-    sthm(@cauchy.vector_derivative_linepath_within())
+    sthm(@cauchy.thm("VECTOR_DERIVATIVE_LINEPATH_WITHIN"))
   })
   log.attempt("VECTOR_DERIVATIVE_LINEPATH_AT", () => {
-    sthm(@cauchy.vector_derivative_linepath_at())
+    sthm(@cauchy.thm("VECTOR_DERIVATIVE_LINEPATH_AT"))
   })
   log.attempt("HAS_PATH_INTEGRAL_LINEPATH", () => {
-    sthm(@cauchy.has_path_integral_linepath())
+    sthm(@cauchy.thm("HAS_PATH_INTEGRAL_LINEPATH"))
   })
-  log.attempt("LINEPATH_IN_PATH", () => sthm(@cauchy.linepath_in_path()))
-  log.attempt("RE_LINEPATH_CX", () => sthm(@cauchy.re_linepath_cx()))
-  log.attempt("IM_LINEPATH_CX", () => sthm(@cauchy.im_linepath_cx()))
-  log.attempt("LINEPATH_CX", () => sthm(@cauchy.linepath_cx()))
+  log.attempt("LINEPATH_IN_PATH", () => sthm(@cauchy.thm("LINEPATH_IN_PATH")))
+  log.attempt("RE_LINEPATH_CX", () => sthm(@cauchy.thm("RE_LINEPATH_CX")))
+  log.attempt("IM_LINEPATH_CX", () => sthm(@cauchy.thm("IM_LINEPATH_CX")))
+  log.attempt("LINEPATH_CX", () => sthm(@cauchy.thm("LINEPATH_CX")))
   log.attempt("HAS_PATH_INTEGRAL_TRIVIAL", () => {
-    sthm(@cauchy.has_path_integral_trivial())
+    sthm(@cauchy.thm("HAS_PATH_INTEGRAL_TRIVIAL"))
   })
   log.attempt("PATH_INTEGRAL_TRIVIAL", () => {
-    sthm(@cauchy.path_integral_trivial())
+    sthm(@cauchy.thm("PATH_INTEGRAL_TRIVIAL"))
   })
-  log.attempt("VALID_PATH_SUBPATH", () => sthm(@cauchy.valid_path_subpath()))
+  log.attempt("VALID_PATH_SUBPATH", () => sthm(@cauchy.thm("VALID_PATH_SUBPATH")))
   log.attempt("HAS_PATH_INTEGRAL_SUBPATH_REFL", () => {
-    sthm(@cauchy.has_path_integral_subpath_refl())
+    sthm(@cauchy.thm("HAS_PATH_INTEGRAL_SUBPATH_REFL"))
   })
   log.attempt("PATH_INTEGRABLE_SUBPATH_REFL", () => {
-    sthm(@cauchy.path_integrable_subpath_refl())
+    sthm(@cauchy.thm("PATH_INTEGRABLE_SUBPATH_REFL"))
   })
   log.attempt("PATH_INTEGRAL_SUBPATH_REFL", () => {
-    sthm(@cauchy.path_integral_subpath_refl())
+    sthm(@cauchy.thm("PATH_INTEGRAL_SUBPATH_REFL"))
   })
   log.attempt("HAS_PATH_INTEGRAL_SUBPATH", () => {
-    sthm(@cauchy.has_path_integral_subpath())
+    sthm(@cauchy.thm("HAS_PATH_INTEGRAL_SUBPATH"))
   })
   log.attempt("PATH_INTEGRABLE_SUBPATH", () => {
-    sthm(@cauchy.path_integrable_subpath())
+    sthm(@cauchy.thm("PATH_INTEGRABLE_SUBPATH"))
   })
   log.attempt("HAS_INTEGRAL_PATH_INTEGRAL_SUBPATH", () => {
-    sthm(@cauchy.has_integral_path_integral_subpath())
+    sthm(@cauchy.thm("HAS_INTEGRAL_PATH_INTEGRAL_SUBPATH"))
   })
   log.attempt("PATH_INTEGRAL_SUBPATH_INTEGRAL", () => {
-    sthm(@cauchy.path_integral_subpath_integral())
+    sthm(@cauchy.thm("PATH_INTEGRAL_SUBPATH_INTEGRAL"))
   })
   log.attempt("PATH_INTEGRAL_SUBPATH_COMBINE", () => {
-    sthm(@cauchy.path_integral_subpath_combine())
+    sthm(@cauchy.thm("PATH_INTEGRAL_SUBPATH_COMBINE"))
   })
   log.attempt("PATH_INTEGRAL_INTEGRAL", () => {
-    sthm(@cauchy.path_integral_integral())
+    sthm(@cauchy.thm("PATH_INTEGRAL_INTEGRAL"))
   })
   log.attempt("SEGMENTS_SUBSET_CONVEX_HULL", () => {
-    sthm(@cauchy.segments_subset_convex_hull())
+    sthm(@cauchy.thm("SEGMENTS_SUBSET_CONVEX_HULL"))
   })
   log.attempt("POINTS_IN_CONVEX_HULL", () => {
-    sthm(@cauchy.points_in_convex_hull())
+    sthm(@cauchy.thm("POINTS_IN_CONVEX_HULL"))
   })
-  log.attempt("CONVEX_HULL_SUBSET", () => sthm(@cauchy.convex_hull_subset()))
+  log.attempt("CONVEX_HULL_SUBSET", () => sthm(@cauchy.thm("CONVEX_HULL_SUBSET")))
   log.attempt("NOT_IN_INTERIOR_CONVEX_HULL_3", () => {
-    sthm(@cauchy.not_in_interior_convex_hull_3())
+    sthm(@cauchy.thm("NOT_IN_INTERIOR_CONVEX_HULL_3"))
   })
   log.attempt("PATH_INTEGRAL_PRIMITIVE_LEMMA", () => {
-    sthm(@cauchy.path_integral_primitive_lemma())
+    sthm(@cauchy.thm("PATH_INTEGRAL_PRIMITIVE_LEMMA"))
   })
   log.attempt("PATH_INTEGRAL_PRIMITIVE", () => {
-    sthm(@cauchy.path_integral_primitive())
+    sthm(@cauchy.thm("PATH_INTEGRAL_PRIMITIVE"))
   })
   log.attempt("CAUCHY_THEOREM_PRIMITIVE", () => {
-    sthm(@cauchy.cauchy_theorem_primitive())
+    sthm(@cauchy.thm("CAUCHY_THEOREM_PRIMITIVE"))
   })
   log.attempt("PATH_INTEGRABLE_CONTINUOUS_LINEPATH", () => {
-    sthm(@cauchy.path_integrable_continuous_linepath())
+    sthm(@cauchy.thm("PATH_INTEGRABLE_CONTINUOUS_LINEPATH"))
   })
   log.attempt("HAS_PATH_INTEGRAL_CONST_LINEPATH", () => {
-    sthm(@cauchy.has_path_integral_const_linepath())
+    sthm(@cauchy.thm("HAS_PATH_INTEGRAL_CONST_LINEPATH"))
   })
   log.attempt("HAS_PATH_INTEGRAL_NEG", () => {
-    sthm(@cauchy.has_path_integral_neg())
+    sthm(@cauchy.thm("HAS_PATH_INTEGRAL_NEG"))
   })
   log.attempt("HAS_PATH_INTEGRAL_ADD", () => {
-    sthm(@cauchy.has_path_integral_add())
+    sthm(@cauchy.thm("HAS_PATH_INTEGRAL_ADD"))
   })
   log.attempt("HAS_PATH_INTEGRAL_SUB", () => {
-    sthm(@cauchy.has_path_integral_sub())
+    sthm(@cauchy.thm("HAS_PATH_INTEGRAL_SUB"))
   })
   log.attempt("HAS_PATH_INTEGRAL_COMPLEX_LMUL", () => {
-    sthm(@cauchy.has_path_integral_complex_lmul())
+    sthm(@cauchy.thm("HAS_PATH_INTEGRAL_COMPLEX_LMUL"))
   })
   log.attempt("HAS_PATH_INTEGRAL_COMPLEX_RMUL", () => {
-    sthm(@cauchy.has_path_integral_complex_rmul())
+    sthm(@cauchy.thm("HAS_PATH_INTEGRAL_COMPLEX_RMUL"))
   })
   log.attempt("HAS_PATH_INTEGRAL_COMPLEX_DIV", () => {
-    sthm(@cauchy.has_path_integral_complex_div())
+    sthm(@cauchy.thm("HAS_PATH_INTEGRAL_COMPLEX_DIV"))
   })
-  log.attempt("HAS_PATH_INTEGRAL_EQ", () => sthm(@cauchy.has_path_integral_eq()))
+  log.attempt("HAS_PATH_INTEGRAL_EQ", () => sthm(@cauchy.thm("HAS_PATH_INTEGRAL_EQ")))
   log.attempt("HAS_PATH_INTEGRAL_BOUND_LINEPATH", () => {
-    sthm(@cauchy.has_path_integral_bound_linepath())
+    sthm(@cauchy.thm("HAS_PATH_INTEGRAL_BOUND_LINEPATH"))
   })
   log.attempt("HAS_PATH_INTEGRAL_BOUND_LINEPATH_STRONG", () => {
-    sthm(@cauchy.has_path_integral_bound_linepath_strong())
+    sthm(@cauchy.thm("HAS_PATH_INTEGRAL_BOUND_LINEPATH_STRONG"))
   })
-  log.attempt("HAS_PATH_INTEGRAL_0", () => sthm(@cauchy.has_path_integral_0()))
+  log.attempt("HAS_PATH_INTEGRAL_0", () => sthm(@cauchy.thm("HAS_PATH_INTEGRAL_0")))
   log.attempt("HAS_PATH_INTEGRAL_IS_0", () => {
-    sthm(@cauchy.has_path_integral_is_0())
+    sthm(@cauchy.thm("HAS_PATH_INTEGRAL_IS_0"))
   })
   log.attempt("HAS_PATH_INTEGRAL_VSUM", () => {
-    sthm(@cauchy.has_path_integral_vsum())
+    sthm(@cauchy.thm("HAS_PATH_INTEGRAL_VSUM"))
   })
   log.attempt("PATH_INTEGRAL_CONST_LINEPATH", () => {
-    sthm(@cauchy.path_integral_const_linepath())
+    sthm(@cauchy.thm("PATH_INTEGRAL_CONST_LINEPATH"))
   })
-  log.attempt("PATH_INTEGRAL_NEG", () => sthm(@cauchy.path_integral_neg()))
-  log.attempt("PATH_INTEGRAL_ADD", () => sthm(@cauchy.path_integral_add()))
-  log.attempt("PATH_INTEGRAL_SUB", () => sthm(@cauchy.path_integral_sub()))
+  log.attempt("PATH_INTEGRAL_NEG", () => sthm(@cauchy.thm("PATH_INTEGRAL_NEG")))
+  log.attempt("PATH_INTEGRAL_ADD", () => sthm(@cauchy.thm("PATH_INTEGRAL_ADD")))
+  log.attempt("PATH_INTEGRAL_SUB", () => sthm(@cauchy.thm("PATH_INTEGRAL_SUB")))
   log.attempt("PATH_INTEGRAL_COMPLEX_LMUL", () => {
-    sthm(@cauchy.path_integral_complex_lmul())
+    sthm(@cauchy.thm("PATH_INTEGRAL_COMPLEX_LMUL"))
   })
   log.attempt("PATH_INTEGRAL_COMPLEX_RMUL", () => {
-    sthm(@cauchy.path_integral_complex_rmul())
+    sthm(@cauchy.thm("PATH_INTEGRAL_COMPLEX_RMUL"))
   })
   log.attempt("PATH_INTEGRAL_COMPLEX_DIV", () => {
-    sthm(@cauchy.path_integral_complex_div())
+    sthm(@cauchy.thm("PATH_INTEGRAL_COMPLEX_DIV"))
   })
-  log.attempt("PATH_INTEGRAL_EQ", () => sthm(@cauchy.path_integral_eq()))
-  log.attempt("PATH_INTEGRAL_EQ_0", () => sthm(@cauchy.path_integral_eq_0()))
+  log.attempt("PATH_INTEGRAL_EQ", () => sthm(@cauchy.thm("PATH_INTEGRAL_EQ")))
+  log.attempt("PATH_INTEGRAL_EQ_0", () => sthm(@cauchy.thm("PATH_INTEGRAL_EQ_0")))
   log.attempt("PATH_INTEGRAL_BOUND_LINEPATH", () => {
-    sthm(@cauchy.path_integral_bound_linepath())
+    sthm(@cauchy.thm("PATH_INTEGRAL_BOUND_LINEPATH"))
   })
-  log.attempt("PATH_INTEGRAL_0", () => sthm(@cauchy.path_integral_0()))
-  log.attempt("PATH_INTEGRAL_VSUM", () => sthm(@cauchy.path_integral_vsum()))
-  log.attempt("PATH_INTEGRABLE_EQ", () => sthm(@cauchy.path_integrable_eq()))
-  log.attempt("PATH_INTEGRABLE_NEG", () => sthm(@cauchy.path_integrable_neg()))
-  log.attempt("PATH_INTEGRABLE_ADD", () => sthm(@cauchy.path_integrable_add()))
-  log.attempt("PATH_INTEGRABLE_SUB", () => sthm(@cauchy.path_integrable_sub()))
+  log.attempt("PATH_INTEGRAL_0", () => sthm(@cauchy.thm("PATH_INTEGRAL_0")))
+  log.attempt("PATH_INTEGRAL_VSUM", () => sthm(@cauchy.thm("PATH_INTEGRAL_VSUM")))
+  log.attempt("PATH_INTEGRABLE_EQ", () => sthm(@cauchy.thm("PATH_INTEGRABLE_EQ")))
+  log.attempt("PATH_INTEGRABLE_NEG", () => sthm(@cauchy.thm("PATH_INTEGRABLE_NEG")))
+  log.attempt("PATH_INTEGRABLE_ADD", () => sthm(@cauchy.thm("PATH_INTEGRABLE_ADD")))
+  log.attempt("PATH_INTEGRABLE_SUB", () => sthm(@cauchy.thm("PATH_INTEGRABLE_SUB")))
   log.attempt("PATH_INTEGRABLE_COMPLEX_LMUL", () => {
-    sthm(@cauchy.path_integrable_complex_lmul())
+    sthm(@cauchy.thm("PATH_INTEGRABLE_COMPLEX_LMUL"))
   })
   log.attempt("PATH_INTEGRABLE_COMPLEX_RMUL", () => {
-    sthm(@cauchy.path_integrable_complex_rmul())
+    sthm(@cauchy.thm("PATH_INTEGRABLE_COMPLEX_RMUL"))
   })
   log.attempt("PATH_INTEGRABLE_COMPLEX_DIV", () => {
-    sthm(@cauchy.path_integrable_complex_div())
+    sthm(@cauchy.thm("PATH_INTEGRABLE_COMPLEX_DIV"))
   })
-  log.attempt("PATH_INTEGRABLE_VSUM", () => sthm(@cauchy.path_integrable_vsum()))
+  log.attempt("PATH_INTEGRABLE_VSUM", () => sthm(@cauchy.thm("PATH_INTEGRABLE_VSUM")))
   log.attempt("HAS_PATH_INTEGRAL_REVERSE_LINEPATH", () => {
-    sthm(@cauchy.has_path_integral_reverse_linepath())
+    sthm(@cauchy.thm("HAS_PATH_INTEGRAL_REVERSE_LINEPATH"))
   })
   log.attempt("PATH_INTEGRAL_REVERSE_LINEPATH", () => {
-    sthm(@cauchy.path_integral_reverse_linepath())
+    sthm(@cauchy.thm("PATH_INTEGRAL_REVERSE_LINEPATH"))
   })
   log.attempt("HAS_PATH_INTEGRAL_SPLIT", () => {
-    sthm(@cauchy.has_path_integral_split())
+    sthm(@cauchy.thm("HAS_PATH_INTEGRAL_SPLIT"))
   })
-  log.attempt("PATH_INTEGRAL_SPLIT", () => sthm(@cauchy.path_integral_split()))
+  log.attempt("PATH_INTEGRAL_SPLIT", () => sthm(@cauchy.thm("PATH_INTEGRAL_SPLIT")))
   log.attempt("PATH_INTEGRAL_SPLIT_LINEPATH", () => {
-    sthm(@cauchy.path_integral_split_linepath())
+    sthm(@cauchy.thm("PATH_INTEGRAL_SPLIT_LINEPATH"))
   })
   log.attempt("HAS_PATH_INTEGRAL_MIDPOINT", () => {
-    sthm(@cauchy.has_path_integral_midpoint())
+    sthm(@cauchy.thm("HAS_PATH_INTEGRAL_MIDPOINT"))
   })
   log.attempt("PATH_INTEGRAL_MIDPOINT", () => {
-    sthm(@cauchy.path_integral_midpoint())
+    sthm(@cauchy.thm("PATH_INTEGRAL_MIDPOINT"))
   })
   log.attempt("TRIANGLE_LINEAR_HAS_CHAIN_INTEGRAL", () => {
-    sthm(@cauchy.triangle_linear_has_chain_integral())
+    sthm(@cauchy.thm("TRIANGLE_LINEAR_HAS_CHAIN_INTEGRAL"))
   })
   log.attempt("HAS_CHAIN_INTEGRAL_CHAIN_INTEGRAL", () => {
-    sthm(@cauchy.has_chain_integral_chain_integral())
+    sthm(@cauchy.thm("HAS_CHAIN_INTEGRAL_CHAIN_INTEGRAL"))
   })
-  log.attempt("PATH_INTEGRAL_SWAP", () => sthm(@cauchy.path_integral_swap()))
-  log.attempt("NORM_SUM_LEMMA", () => sthm(@cauchy.norm_sum_lemma()))
+  log.attempt("PATH_INTEGRAL_SWAP", () => sthm(@cauchy.thm("PATH_INTEGRAL_SWAP")))
+  log.attempt("NORM_SUM_LEMMA", () => sthm(@cauchy.thm("NORM_SUM_LEMMA")))
   log.attempt("CAUCHY_THEOREM_QUADRISECTION", () => {
-    sthm(@cauchy.cauchy_theorem_quadrisection())
+    sthm(@cauchy.thm("CAUCHY_THEOREM_QUADRISECTION"))
   })
   log.attempt("TRIANGLE_POINTS_CLOSER", () => {
-    sthm(@cauchy.triangle_points_closer())
+    sthm(@cauchy.thm("TRIANGLE_POINTS_CLOSER"))
   })
   log.attempt("HOLOMORPHIC_POINT_SMALL_TRIANGLE", () => {
-    sthm(@cauchy.holomorphic_point_small_triangle())
+    sthm(@cauchy.thm("HOLOMORPHIC_POINT_SMALL_TRIANGLE"))
   })
   log.attempt("CAUCHY_THEOREM_TRIANGLE", () => {
-    sthm(@cauchy.cauchy_theorem_triangle())
+    sthm(@cauchy.thm("CAUCHY_THEOREM_TRIANGLE"))
   })
   log.attempt("CAUCHY_THEOREM_FLAT_LEMMA", () => {
-    sthm(@cauchy.cauchy_theorem_flat_lemma())
+    sthm(@cauchy.thm("CAUCHY_THEOREM_FLAT_LEMMA"))
   })
-  log.attempt("CAUCHY_THEOREM_FLAT", () => sthm(@cauchy.cauchy_theorem_flat()))
+  log.attempt("CAUCHY_THEOREM_FLAT", () => sthm(@cauchy.thm("CAUCHY_THEOREM_FLAT")))
   log.attempt("CAUCHY_THEOREM_TRIANGLE_INTERIOR", () => {
-    sthm(@cauchy.cauchy_theorem_triangle_interior())
+    sthm(@cauchy.thm("CAUCHY_THEOREM_TRIANGLE_INTERIOR"))
   })
   log.attempt("CAUCHY_THEOREM_TRIANGLE_COFINITE", () => {
-    sthm(@cauchy.cauchy_theorem_triangle_cofinite())
+    sthm(@cauchy.thm("CAUCHY_THEOREM_TRIANGLE_COFINITE"))
   })
   log.attempt("STARLIKE_CONVEX_SUBSET", () => {
-    sthm(@cauchy.starlike_convex_subset())
+    sthm(@cauchy.thm("STARLIKE_CONVEX_SUBSET"))
   })
   log.attempt("TRIANGLE_PATH_INTEGRALS_STARLIKE_PRIMITIVE", () => {
-    sthm(@cauchy.triangle_path_integrals_starlike_primitive())
+    sthm(@cauchy.thm("TRIANGLE_PATH_INTEGRALS_STARLIKE_PRIMITIVE"))
   })
   log.attempt("HOLOMORPHIC_STARLIKE_PRIMITIVE", () => {
-    sthm(@cauchy.holomorphic_starlike_primitive())
+    sthm(@cauchy.thm("HOLOMORPHIC_STARLIKE_PRIMITIVE"))
   })
   log.attempt("CAUCHY_THEOREM_STARLIKE", () => {
-    sthm(@cauchy.cauchy_theorem_starlike())
+    sthm(@cauchy.thm("CAUCHY_THEOREM_STARLIKE"))
   })
   log.attempt("CAUCHY_THEOREM_STARLIKE_SIMPLE", () => {
-    sthm(@cauchy.cauchy_theorem_starlike_simple())
+    sthm(@cauchy.thm("CAUCHY_THEOREM_STARLIKE_SIMPLE"))
   })
   log.attempt("TRIANGLE_PATH_INTEGRALS_CONVEX_PRIMITIVE", () => {
-    sthm(@cauchy.triangle_path_integrals_convex_primitive())
+    sthm(@cauchy.thm("TRIANGLE_PATH_INTEGRALS_CONVEX_PRIMITIVE"))
   })
   log.attempt("PATHINTEGRAL_CONVEX_PRIMITIVE", () => {
-    sthm(@cauchy.pathintegral_convex_primitive())
+    sthm(@cauchy.thm("PATHINTEGRAL_CONVEX_PRIMITIVE"))
   })
   log.attempt("HOLOMORPHIC_CONVEX_PRIMITIVE", () => {
-    sthm(@cauchy.holomorphic_convex_primitive())
+    sthm(@cauchy.thm("HOLOMORPHIC_CONVEX_PRIMITIVE"))
   })
   log.attempt("CAUCHY_THEOREM_CONVEX", () => {
-    sthm(@cauchy.cauchy_theorem_convex())
+    sthm(@cauchy.thm("CAUCHY_THEOREM_CONVEX"))
   })
   log.attempt("CAUCHY_THEOREM_CONVEX_SIMPLE", () => {
-    sthm(@cauchy.cauchy_theorem_convex_simple())
+    sthm(@cauchy.thm("CAUCHY_THEOREM_CONVEX_SIMPLE"))
   })
-  log.attempt("CAUCHY_THEOREM_DISC", () => sthm(@cauchy.cauchy_theorem_disc()))
+  log.attempt("CAUCHY_THEOREM_DISC", () => sthm(@cauchy.thm("CAUCHY_THEOREM_DISC")))
   log.attempt("CAUCHY_THEOREM_DISC_SIMPLE", () => {
-    sthm(@cauchy.cauchy_theorem_disc_simple())
+    sthm(@cauchy.thm("CAUCHY_THEOREM_DISC_SIMPLE"))
   })
   log.attempt("PATH_INTEGRAL_LOCAL_PRIMITIVE_LEMMA", () => {
-    sthm(@cauchy.path_integral_local_primitive_lemma())
+    sthm(@cauchy.thm("PATH_INTEGRAL_LOCAL_PRIMITIVE_LEMMA"))
   })
   log.attempt("PATH_INTEGRAL_LOCAL_PRIMITIVE_ANY", () => {
-    sthm(@cauchy.path_integral_local_primitive_any())
+    sthm(@cauchy.thm("PATH_INTEGRAL_LOCAL_PRIMITIVE_ANY"))
   })
   log.attempt("PATH_INTEGRAL_LOCAL_PRIMITIVE", () => {
-    sthm(@cauchy.path_integral_local_primitive())
+    sthm(@cauchy.thm("PATH_INTEGRAL_LOCAL_PRIMITIVE"))
   })
   log.attempt("PATH_INTEGRABLE_HOLOMORPHIC", () => {
-    sthm(@cauchy.path_integrable_holomorphic())
+    sthm(@cauchy.thm("PATH_INTEGRABLE_HOLOMORPHIC"))
   })
   log.attempt("PATH_INTEGRABLE_HOLOMORPHIC_SIMPLE", () => {
-    sthm(@cauchy.path_integrable_holomorphic_simple())
+    sthm(@cauchy.thm("PATH_INTEGRABLE_HOLOMORPHIC_SIMPLE"))
   })
   log.attempt("PATH_INTEGRAL_NEARBY_ENDS", () => {
-    sthm(@cauchy.path_integral_nearby_ends())
+    sthm(@cauchy.thm("PATH_INTEGRAL_NEARBY_ENDS"))
   })
   log.attempt("PATH_INTEGRAL_NEARBY_LOOP", () => {
-    sthm(@cauchy.path_integral_nearby_loop())
+    sthm(@cauchy.thm("PATH_INTEGRAL_NEARBY_LOOP"))
   })
   log.attempt("VALID_PATH_VECTOR_POLYNOMIAL_FUNCTION", () => {
-    sthm(@cauchy.valid_path_vector_polynomial_function())
+    sthm(@cauchy.thm("VALID_PATH_VECTOR_POLYNOMIAL_FUNCTION"))
   })
   log.attempt("PATH_INTEGRAL_BOUND_EXISTS", () => {
-    sthm(@cauchy.path_integral_bound_exists())
+    sthm(@cauchy.thm("PATH_INTEGRAL_BOUND_EXISTS"))
   })
-  log.attempt("winding_number", () => sthm(@cauchy.winding_number()))
-  log.attempt("CX_2PII_NZ", () => sthm(@cauchy.cx_2pii_nz()))
+  log.attempt("winding_number", () => sthm(@cauchy.thm("winding_number")))
+  log.attempt("CX_2PII_NZ", () => sthm(@cauchy.thm("CX_2PII_NZ")))
   log.attempt("PATH_INTEGRABLE_INVERSEDIFF", () => {
-    sthm(@cauchy.path_integrable_inversediff())
+    sthm(@cauchy.thm("PATH_INTEGRABLE_INVERSEDIFF"))
   })
-  log.attempt("WINDING_NUMBER", () => sthm(@cauchy.winding_number_v1()))
+  log.attempt("WINDING_NUMBER", () => sthm(@cauchy.thm("WINDING_NUMBER")))
   log.attempt("WINDING_NUMBER_UNIQUE", () => {
-    sthm(@cauchy.winding_number_unique())
+    sthm(@cauchy.thm("WINDING_NUMBER_UNIQUE"))
   })
   log.attempt("WINDING_NUMBER_UNIQUE_LOOP", () => {
-    sthm(@cauchy.winding_number_unique_loop())
+    sthm(@cauchy.thm("WINDING_NUMBER_UNIQUE_LOOP"))
   })
   log.attempt("WINDING_NUMBER_VALID_PATH", () => {
-    sthm(@cauchy.winding_number_valid_path())
+    sthm(@cauchy.thm("WINDING_NUMBER_VALID_PATH"))
   })
   log.attempt("HAS_PATH_INTEGRAL_WINDING_NUMBER", () => {
-    sthm(@cauchy.has_path_integral_winding_number())
+    sthm(@cauchy.thm("HAS_PATH_INTEGRAL_WINDING_NUMBER"))
   })
   log.attempt("WINDING_NUMBER_TRIVIAL", () => {
-    sthm(@cauchy.winding_number_trivial())
+    sthm(@cauchy.thm("WINDING_NUMBER_TRIVIAL"))
   })
-  log.attempt("WINDING_NUMBER_JOIN", () => sthm(@cauchy.winding_number_join()))
+  log.attempt("WINDING_NUMBER_JOIN", () => sthm(@cauchy.thm("WINDING_NUMBER_JOIN")))
   log.attempt("WINDING_NUMBER_REVERSEPATH", () => {
-    sthm(@cauchy.winding_number_reversepath())
+    sthm(@cauchy.thm("WINDING_NUMBER_REVERSEPATH"))
   })
   log.attempt("WINDING_NUMBER_SHIFTPATH", () => {
-    sthm(@cauchy.winding_number_shiftpath())
+    sthm(@cauchy.thm("WINDING_NUMBER_SHIFTPATH"))
   })
   log.attempt("WINDING_NUMBER_SPLIT_LINEPATH", () => {
-    sthm(@cauchy.winding_number_split_linepath())
+    sthm(@cauchy.thm("WINDING_NUMBER_SPLIT_LINEPATH"))
   })
-  log.attempt("WINDING_NUMBER_EQUAL", () => sthm(@cauchy.winding_number_equal()))
+  log.attempt("WINDING_NUMBER_EQUAL", () => sthm(@cauchy.thm("WINDING_NUMBER_EQUAL")))
   log.attempt("WINDING_NUMBER_OFFSET", () => {
-    sthm(@cauchy.winding_number_offset())
+    sthm(@cauchy.thm("WINDING_NUMBER_OFFSET"))
   })
   log.attempt("WINDING_NUMBER_JOIN_POS_COMBINED", () => {
-    sthm(@cauchy.winding_number_join_pos_combined())
+    sthm(@cauchy.thm("WINDING_NUMBER_JOIN_POS_COMBINED"))
   })
-  log.attempt("RE_WINDING_NUMBER", () => sthm(@cauchy.re_winding_number()))
+  log.attempt("RE_WINDING_NUMBER", () => sthm(@cauchy.thm("RE_WINDING_NUMBER")))
   log.attempt("WINDING_NUMBER_POS_LE", () => {
-    sthm(@cauchy.winding_number_pos_le())
+    sthm(@cauchy.thm("WINDING_NUMBER_POS_LE"))
   })
   log.attempt("WINDING_NUMBER_POS_LT_LEMMA", () => {
-    sthm(@cauchy.winding_number_pos_lt_lemma())
+    sthm(@cauchy.thm("WINDING_NUMBER_POS_LT_LEMMA"))
   })
   log.attempt("WINDING_NUMBER_POS_LT", () => {
-    sthm(@cauchy.winding_number_pos_lt())
+    sthm(@cauchy.thm("WINDING_NUMBER_POS_LT"))
   })
   log.attempt("WINDING_NUMBER_AHLFORS_LEMMA", () => {
-    sthm(@cauchy.winding_number_ahlfors_lemma())
+    sthm(@cauchy.thm("WINDING_NUMBER_AHLFORS_LEMMA"))
   })
   log.attempt("WINDING_NUMBER_AHLFORS", () => {
-    sthm(@cauchy.winding_number_ahlfors())
+    sthm(@cauchy.thm("WINDING_NUMBER_AHLFORS"))
   })
   log.attempt("WINDING_NUMBER_AHLFORS_FULL", () => {
-    sthm(@cauchy.winding_number_ahlfors_full())
+    sthm(@cauchy.thm("WINDING_NUMBER_AHLFORS_FULL"))
   })
-  log.attempt("complex_integer", () => sthm(@cauchy.complex_integer()))
-  log.attempt("COMPLEX_INTEGER", () => sthm(@cauchy.complex_integer_v1()))
+  log.attempt("complex_integer", () => sthm(@cauchy.thm("complex_integer")))
+  log.attempt("COMPLEX_INTEGER", () => sthm(@cauchy.thm("COMPLEX_INTEGER")))
   log.attempt("INTEGER_WINDING_NUMBER_EQ", () => {
-    sthm(@cauchy.integer_winding_number_eq())
+    sthm(@cauchy.thm("INTEGER_WINDING_NUMBER_EQ"))
   })
   log.attempt("INTEGER_WINDING_NUMBER", () => {
-    sthm(@cauchy.integer_winding_number())
+    sthm(@cauchy.thm("INTEGER_WINDING_NUMBER"))
   })
   log.attempt("WINDING_NUMBER_POS_MEETS", () => {
-    sthm(@cauchy.winding_number_pos_meets())
+    sthm(@cauchy.thm("WINDING_NUMBER_POS_MEETS"))
   })
   log.attempt("WINDING_NUMBER_BIG_MEETS", () => {
-    sthm(@cauchy.winding_number_big_meets())
+    sthm(@cauchy.thm("WINDING_NUMBER_BIG_MEETS"))
   })
-  log.attempt("WINDING_NUMBER_LT_1", () => sthm(@cauchy.winding_number_lt_1()))
-  log.attempt("WINDING_NUMBER_EQ_1", () => sthm(@cauchy.winding_number_eq_1()))
+  log.attempt("WINDING_NUMBER_LT_1", () => sthm(@cauchy.thm("WINDING_NUMBER_LT_1")))
+  log.attempt("WINDING_NUMBER_EQ_1", () => sthm(@cauchy.thm("WINDING_NUMBER_EQ_1")))
   log.attempt("CONTINUOUS_AT_WINDING_NUMBER", () => {
-    sthm(@cauchy.continuous_at_winding_number())
+    sthm(@cauchy.thm("CONTINUOUS_AT_WINDING_NUMBER"))
   })
   log.attempt("CONTINUOUS_ON_WINDING_NUMBER", () => {
-    sthm(@cauchy.continuous_on_winding_number())
+    sthm(@cauchy.thm("CONTINUOUS_ON_WINDING_NUMBER"))
   })
   log.attempt("WINDING_NUMBER_CONSTANT", () => {
-    sthm(@cauchy.winding_number_constant())
+    sthm(@cauchy.thm("WINDING_NUMBER_CONSTANT"))
   })
-  log.attempt("WINDING_NUMBER_EQ", () => sthm(@cauchy.winding_number_eq()))
+  log.attempt("WINDING_NUMBER_EQ", () => sthm(@cauchy.thm("WINDING_NUMBER_EQ")))
   log.attempt("OPEN_WINDING_NUMBER_LEVELSETS", () => {
-    sthm(@cauchy.open_winding_number_levelsets())
+    sthm(@cauchy.thm("OPEN_WINDING_NUMBER_LEVELSETS"))
   })
   log.attempt("WINDING_NUMBER_ZERO_IN_OUTSIDE", () => {
-    sthm(@cauchy.winding_number_zero_in_outside())
+    sthm(@cauchy.thm("WINDING_NUMBER_ZERO_IN_OUTSIDE"))
   })
   log.attempt("WINDING_NUMBER_ZERO_OUTSIDE", () => {
-    sthm(@cauchy.winding_number_zero_outside())
+    sthm(@cauchy.thm("WINDING_NUMBER_ZERO_OUTSIDE"))
   })
   log.attempt("WINDING_NUMBER_ZERO_ATINFINITY", () => {
-    sthm(@cauchy.winding_number_zero_atinfinity())
+    sthm(@cauchy.thm("WINDING_NUMBER_ZERO_ATINFINITY"))
   })
   log.attempt("WINDING_NUMBER_ZERO_POINT", () => {
-    sthm(@cauchy.winding_number_zero_point())
+    sthm(@cauchy.thm("WINDING_NUMBER_ZERO_POINT"))
   })
   log.attempt("WINDING_NUMBER_AROUND_INSIDE", () => {
-    sthm(@cauchy.winding_number_around_inside())
+    sthm(@cauchy.thm("WINDING_NUMBER_AROUND_INSIDE"))
   })
   log.attempt("WINDING_NUMBER_SUBPATH_CONTINUOUS", () => {
-    sthm(@cauchy.winding_number_subpath_continuous())
+    sthm(@cauchy.thm("WINDING_NUMBER_SUBPATH_CONTINUOUS"))
   })
   log.attempt("WINDING_NUMBER_IVT_POS", () => {
-    sthm(@cauchy.winding_number_ivt_pos())
+    sthm(@cauchy.thm("WINDING_NUMBER_IVT_POS"))
   })
   log.attempt("WINDING_NUMBER_IVT_NEG", () => {
-    sthm(@cauchy.winding_number_ivt_neg())
+    sthm(@cauchy.thm("WINDING_NUMBER_IVT_NEG"))
   })
   log.attempt("WINDING_NUMBER_IVT_ABS", () => {
-    sthm(@cauchy.winding_number_ivt_abs())
+    sthm(@cauchy.thm("WINDING_NUMBER_IVT_ABS"))
   })
   log.attempt("WINDING_NUMBER_LT_HALF", () => {
-    sthm(@cauchy.winding_number_lt_half())
+    sthm(@cauchy.thm("WINDING_NUMBER_LT_HALF"))
   })
   log.attempt("WINDING_NUMBER_LE_HALF", () => {
-    sthm(@cauchy.winding_number_le_half())
+    sthm(@cauchy.thm("WINDING_NUMBER_LE_HALF"))
   })
   log.attempt("WINDING_NUMBER_LT_HALF_LINEPATH", () => {
-    sthm(@cauchy.winding_number_lt_half_linepath())
+    sthm(@cauchy.thm("WINDING_NUMBER_LT_HALF_LINEPATH"))
   })
   log.attempt("WINDING_NUMBER_LINEPATH_POS_LT", () => {
-    sthm(@cauchy.winding_number_linepath_pos_lt())
+    sthm(@cauchy.thm("WINDING_NUMBER_LINEPATH_POS_LT"))
   })
   log.attempt("WINDING_NUMBER_TRIANGLE", () => {
-    sthm(@cauchy.winding_number_triangle())
+    sthm(@cauchy.thm("WINDING_NUMBER_TRIANGLE"))
   })
   log.attempt("CAUCHY_INTEGRAL_FORMULA_WEAK", () => {
-    sthm(@cauchy.cauchy_integral_formula_weak())
+    sthm(@cauchy.thm("CAUCHY_INTEGRAL_FORMULA_WEAK"))
   })
   log.attempt("CAUCHY_INTEGRAL_FORMULA_CONVEX_SIMPLE", () => {
-    sthm(@cauchy.cauchy_integral_formula_convex_simple())
+    sthm(@cauchy.thm("CAUCHY_INTEGRAL_FORMULA_CONVEX_SIMPLE"))
   })
   log.attempt("CAUCHY_THEOREM_HOMOTOPIC_PATHS", () => {
-    sthm(@cauchy.cauchy_theorem_homotopic_paths())
+    sthm(@cauchy.thm("CAUCHY_THEOREM_HOMOTOPIC_PATHS"))
   })
   log.attempt("CAUCHY_THEOREM_HOMOTOPIC_LOOPS", () => {
-    sthm(@cauchy.cauchy_theorem_homotopic_loops())
+    sthm(@cauchy.thm("CAUCHY_THEOREM_HOMOTOPIC_LOOPS"))
   })
   log.attempt("CAUCHY_THEOREM_NULL_HOMOTOPIC", () => {
-    sthm(@cauchy.cauchy_theorem_null_homotopic())
+    sthm(@cauchy.thm("CAUCHY_THEOREM_NULL_HOMOTOPIC"))
   })
   log.attempt("CAUCHY_THEOREM_SIMPLY_CONNECTED", () => {
-    sthm(@cauchy.cauchy_theorem_simply_connected())
+    sthm(@cauchy.thm("CAUCHY_THEOREM_SIMPLY_CONNECTED"))
   })
   log.attempt("WINDING_NUMBER_HOMOTOPIC_PATHS", () => {
-    sthm(@cauchy.winding_number_homotopic_paths())
+    sthm(@cauchy.thm("WINDING_NUMBER_HOMOTOPIC_PATHS"))
   })
   log.attempt("WINDING_NUMBER_HOMOTOPIC_LOOPS", () => {
-    sthm(@cauchy.winding_number_homotopic_loops())
+    sthm(@cauchy.thm("WINDING_NUMBER_HOMOTOPIC_LOOPS"))
   })
   log.attempt("WINDING_NUMBER_PATHS_LINEAR_EQ", () => {
-    sthm(@cauchy.winding_number_paths_linear_eq())
+    sthm(@cauchy.thm("WINDING_NUMBER_PATHS_LINEAR_EQ"))
   })
   log.attempt("WINDING_NUMBER_LOOPS_LINEAR_EQ", () => {
-    sthm(@cauchy.winding_number_loops_linear_eq())
+    sthm(@cauchy.thm("WINDING_NUMBER_LOOPS_LINEAR_EQ"))
   })
   log.attempt("WINDING_NUMBER_NEARBY_PATHS_EQ", () => {
-    sthm(@cauchy.winding_number_nearby_paths_eq())
+    sthm(@cauchy.thm("WINDING_NUMBER_NEARBY_PATHS_EQ"))
   })
   log.attempt("WINDING_NUMBER_NEARBY_LOOPS_EQ", () => {
-    sthm(@cauchy.winding_number_nearby_loops_eq())
+    sthm(@cauchy.thm("WINDING_NUMBER_NEARBY_LOOPS_EQ"))
   })
   log.attempt("WINDING_NUMBER_SUBPATH_COMBINE", () => {
-    sthm(@cauchy.winding_number_subpath_combine())
+    sthm(@cauchy.thm("WINDING_NUMBER_SUBPATH_COMBINE"))
   })
   log.attempt("WINDING_NUMBER_STRONG", () => {
-    sthm(@cauchy.winding_number_strong())
+    sthm(@cauchy.thm("WINDING_NUMBER_STRONG"))
   })
   log.attempt("WINDING_NUMBER_FROM_INNERPATH", () => {
-    sthm(@cauchy.winding_number_from_innerpath())
+    sthm(@cauchy.thm("WINDING_NUMBER_FROM_INNERPATH"))
   })
   log.attempt("SIMPLE_CLOSED_PATH_WINDING_NUMBER_INSIDE", () => {
-    sthm(@cauchy.simple_closed_path_winding_number_inside())
+    sthm(@cauchy.thm("SIMPLE_CLOSED_PATH_WINDING_NUMBER_INSIDE"))
   })
   log.attempt("SIMPLE_CLOSED_PATH_ABS_WINDING_NUMBER_INSIDE", () => {
-    sthm(@cauchy.simple_closed_path_abs_winding_number_inside())
+    sthm(@cauchy.thm("SIMPLE_CLOSED_PATH_ABS_WINDING_NUMBER_INSIDE"))
   })
   log.attempt("SIMPLE_CLOSED_PATH_NORM_WINDING_NUMBER_INSIDE", () => {
-    sthm(@cauchy.simple_closed_path_norm_winding_number_inside())
+    sthm(@cauchy.thm("SIMPLE_CLOSED_PATH_NORM_WINDING_NUMBER_INSIDE"))
   })
   log.attempt("SIMPLE_CLOSED_PATH_WINDING_NUMBER_CASES", () => {
-    sthm(@cauchy.simple_closed_path_winding_number_cases())
+    sthm(@cauchy.thm("SIMPLE_CLOSED_PATH_WINDING_NUMBER_CASES"))
   })
   log.attempt("SIMPLE_CLOSED_PATH_WINDING_NUMBER_POS", () => {
-    sthm(@cauchy.simple_closed_path_winding_number_pos())
+    sthm(@cauchy.thm("SIMPLE_CLOSED_PATH_WINDING_NUMBER_POS"))
   })
   log.attempt("SIMPLY_CONNECTED_IMP_WINDING_NUMBER_ZERO", () => {
-    sthm(@cauchy.simply_connected_imp_winding_number_zero())
+    sthm(@cauchy.thm("SIMPLY_CONNECTED_IMP_WINDING_NUMBER_ZERO"))
   })
   log.attempt("NO_BOUNDED_CONNECTED_COMPONENT_IMP_WINDING_NUMBER_ZERO", () => {
-    sthm(@cauchy.no_bounded_connected_component_imp_winding_number_zero())
+    sthm(@cauchy.thm("NO_BOUNDED_CONNECTED_COMPONENT_IMP_WINDING_NUMBER_ZERO"))
   })
   log.attempt("NO_BOUNDED_PATH_COMPONENT_IMP_WINDING_NUMBER_ZERO", () => {
-    sthm(@cauchy.no_bounded_path_component_imp_winding_number_zero())
+    sthm(@cauchy.thm("NO_BOUNDED_PATH_COMPONENT_IMP_WINDING_NUMBER_ZERO"))
   })
-  log.attempt("partcirclepath", () => sthm(@cauchy.partcirclepath()))
+  log.attempt("partcirclepath", () => sthm(@cauchy.thm("partcirclepath")))
   log.attempt("PATHSTART_PARTCIRCLEPATH", () => {
-    sthm(@cauchy.pathstart_partcirclepath())
+    sthm(@cauchy.thm("PATHSTART_PARTCIRCLEPATH"))
   })
   log.attempt("PATHFINISH_PARTCIRCLEPATH", () => {
-    sthm(@cauchy.pathfinish_partcirclepath())
+    sthm(@cauchy.thm("PATHFINISH_PARTCIRCLEPATH"))
   })
   log.attempt("HAS_VECTOR_DERIVATIVE_PARTCIRCLEPATH", () => {
-    sthm(@cauchy.has_vector_derivative_partcirclepath())
+    sthm(@cauchy.thm("HAS_VECTOR_DERIVATIVE_PARTCIRCLEPATH"))
   })
   log.attempt("VECTOR_DERIVATIVE_PARTCIRCLEPATH", () => {
-    sthm(@cauchy.vector_derivative_partcirclepath())
+    sthm(@cauchy.thm("VECTOR_DERIVATIVE_PARTCIRCLEPATH"))
   })
   log.attempt("VALID_PATH_PARTCIRCLEPATH", () => {
-    sthm(@cauchy.valid_path_partcirclepath())
+    sthm(@cauchy.thm("VALID_PATH_PARTCIRCLEPATH"))
   })
-  log.attempt("PATH_PARTCIRCLEPATH", () => sthm(@cauchy.path_partcirclepath()))
+  log.attempt("PATH_PARTCIRCLEPATH", () => sthm(@cauchy.thm("PATH_PARTCIRCLEPATH")))
   log.attempt("PATH_IMAGE_PARTCIRCLEPATH", () => {
-    sthm(@cauchy.path_image_partcirclepath())
+    sthm(@cauchy.thm("PATH_IMAGE_PARTCIRCLEPATH"))
   })
   log.attempt("PATH_IMAGE_PARTCIRCLEPATH_SUBSET_ABS", () => {
-    sthm(@cauchy.path_image_partcirclepath_subset_abs())
+    sthm(@cauchy.thm("PATH_IMAGE_PARTCIRCLEPATH_SUBSET_ABS"))
   })
   log.attempt("PATH_IMAGE_PARTCIRCLEPATH_SUBSET", () => {
-    sthm(@cauchy.path_image_partcirclepath_subset())
+    sthm(@cauchy.thm("PATH_IMAGE_PARTCIRCLEPATH_SUBSET"))
   })
   log.attempt("IN_PATH_IMAGE_PARTCIRCLEPATH", () => {
-    sthm(@cauchy.in_path_image_partcirclepath())
+    sthm(@cauchy.thm("IN_PATH_IMAGE_PARTCIRCLEPATH"))
   })
   log.attempt("RECTIFIABLE_PATH_PARTCIRCLEPATH", () => {
-    sthm(@cauchy.rectifiable_path_partcirclepath())
+    sthm(@cauchy.thm("RECTIFIABLE_PATH_PARTCIRCLEPATH"))
   })
   log.attempt("PATH_LENGTH_PARTCIRCLEPATH", () => {
-    sthm(@cauchy.path_length_partcirclepath())
+    sthm(@cauchy.thm("PATH_LENGTH_PARTCIRCLEPATH"))
   })
   log.attempt("HAS_PATH_INTEGRAL_BOUND_PARTCIRCLEPATH_STRONG", () => {
-    sthm(@cauchy.has_path_integral_bound_partcirclepath_strong())
+    sthm(@cauchy.thm("HAS_PATH_INTEGRAL_BOUND_PARTCIRCLEPATH_STRONG"))
   })
   log.attempt("HAS_PATH_INTEGRAL_BOUND_PARTCIRCLEPATH", () => {
-    sthm(@cauchy.has_path_integral_bound_partcirclepath())
+    sthm(@cauchy.thm("HAS_PATH_INTEGRAL_BOUND_PARTCIRCLEPATH"))
   })
   log.attempt("PATH_INTEGRABLE_CONTINUOUS_PARTCIRCLEPATH", () => {
-    sthm(@cauchy.path_integrable_continuous_partcirclepath())
+    sthm(@cauchy.thm("PATH_INTEGRABLE_CONTINUOUS_PARTCIRCLEPATH"))
   })
   log.attempt("WINDING_NUMBER_PARTCIRCLEPATH_POS_LT", () => {
-    sthm(@cauchy.winding_number_partcirclepath_pos_lt())
+    sthm(@cauchy.thm("WINDING_NUMBER_PARTCIRCLEPATH_POS_LT"))
   })
   log.attempt("SIMPLE_PATH_PARTCIRCLEPATH", () => {
-    sthm(@cauchy.simple_path_partcirclepath())
+    sthm(@cauchy.thm("SIMPLE_PATH_PARTCIRCLEPATH"))
   })
-  log.attempt("ARC_PARTCIRCLEPATH", () => sthm(@cauchy.arc_partcirclepath()))
+  log.attempt("ARC_PARTCIRCLEPATH", () => sthm(@cauchy.thm("ARC_PARTCIRCLEPATH")))
   log.attempt("WINDING_NUMBER_PARTCIRCLEPATH", () => {
-    sthm(@cauchy.winding_number_partcirclepath())
+    sthm(@cauchy.thm("WINDING_NUMBER_PARTCIRCLEPATH"))
   })
-  log.attempt("circlepath", () => sthm(@cauchy.circlepath()))
-  log.attempt("CIRCLEPATH", () => sthm(@cauchy.circlepath_v1()))
-  log.attempt("PATH_CIRCLEPATH", () => sthm(@cauchy.path_circlepath()))
-  log.attempt("PATHSTART_CIRCLEPATH", () => sthm(@cauchy.pathstart_circlepath()))
+  log.attempt("circlepath", () => sthm(@cauchy.thm("circlepath")))
+  log.attempt("CIRCLEPATH", () => sthm(@cauchy.thm("CIRCLEPATH")))
+  log.attempt("PATH_CIRCLEPATH", () => sthm(@cauchy.thm("PATH_CIRCLEPATH")))
+  log.attempt("PATHSTART_CIRCLEPATH", () => sthm(@cauchy.thm("PATHSTART_CIRCLEPATH")))
   log.attempt("PATHFINISH_CIRCLEPATH", () => {
-    sthm(@cauchy.pathfinish_circlepath())
+    sthm(@cauchy.thm("PATHFINISH_CIRCLEPATH"))
   })
   log.attempt("HAS_VECTOR_DERIVATIVE_CIRCLEPATH", () => {
-    sthm(@cauchy.has_vector_derivative_circlepath())
+    sthm(@cauchy.thm("HAS_VECTOR_DERIVATIVE_CIRCLEPATH"))
   })
   log.attempt("VECTOR_DERIVATIVE_CIRCLEPATH", () => {
-    sthm(@cauchy.vector_derivative_circlepath())
+    sthm(@cauchy.thm("VECTOR_DERIVATIVE_CIRCLEPATH"))
   })
   log.attempt("VALID_PATH_CIRCLEPATH", () => {
-    sthm(@cauchy.valid_path_circlepath())
+    sthm(@cauchy.thm("VALID_PATH_CIRCLEPATH"))
   })
   log.attempt("RECTIFIABLE_PATH_CIRCLEPATH", () => {
-    sthm(@cauchy.rectifiable_path_circlepath())
+    sthm(@cauchy.thm("RECTIFIABLE_PATH_CIRCLEPATH"))
   })
   log.attempt("PATH_LENGTH_CIRCLEPATH", () => {
-    sthm(@cauchy.path_length_circlepath())
+    sthm(@cauchy.thm("PATH_LENGTH_CIRCLEPATH"))
   })
-  log.attempt("SHIFTPATH_CIRCLEPATH", () => sthm(@cauchy.shiftpath_circlepath()))
+  log.attempt("SHIFTPATH_CIRCLEPATH", () => sthm(@cauchy.thm("SHIFTPATH_CIRCLEPATH")))
   log.attempt("PATH_IMAGE_CIRCLEPATH", () => {
-    sthm(@cauchy.path_image_circlepath())
+    sthm(@cauchy.thm("PATH_IMAGE_CIRCLEPATH"))
   })
   log.attempt("HAS_PATH_INTEGRAL_BOUND_CIRCLEPATH_STRONG", () => {
-    sthm(@cauchy.has_path_integral_bound_circlepath_strong())
+    sthm(@cauchy.thm("HAS_PATH_INTEGRAL_BOUND_CIRCLEPATH_STRONG"))
   })
   log.attempt("HAS_PATH_INTEGRAL_BOUND_CIRCLEPATH", () => {
-    sthm(@cauchy.has_path_integral_bound_circlepath())
+    sthm(@cauchy.thm("HAS_PATH_INTEGRAL_BOUND_CIRCLEPATH"))
   })
   log.attempt("PATH_INTEGRABLE_CONTINUOUS_CIRCLEPATH", () => {
-    sthm(@cauchy.path_integrable_continuous_circlepath())
+    sthm(@cauchy.thm("PATH_INTEGRABLE_CONTINUOUS_CIRCLEPATH"))
   })
   log.attempt("SIMPLE_PATH_CIRCLEPATH", () => {
-    sthm(@cauchy.simple_path_circlepath())
+    sthm(@cauchy.thm("SIMPLE_PATH_CIRCLEPATH"))
   })
   log.attempt("WINDING_NUMBER_CIRCLEPATH", () => {
-    sthm(@cauchy.winding_number_circlepath())
+    sthm(@cauchy.thm("WINDING_NUMBER_CIRCLEPATH"))
   })
   log.attempt("RECTIFIABLE_LOOP_RELATIVE_FRONTIER_CONVEX", () => {
-    sthm(@cauchy.rectifiable_loop_relative_frontier_convex())
+    sthm(@cauchy.thm("RECTIFIABLE_LOOP_RELATIVE_FRONTIER_CONVEX"))
   })
   log.attempt("RECTIFIABLE_LOOP_FRONTIER_CONVEX", () => {
-    sthm(@cauchy.rectifiable_loop_frontier_convex())
+    sthm(@cauchy.thm("RECTIFIABLE_LOOP_FRONTIER_CONVEX"))
   })
   log.attempt("RECTIFIABLE_PATH_FRONTIER_CONVEX", () => {
-    sthm(@cauchy.rectifiable_path_frontier_convex())
+    sthm(@cauchy.thm("RECTIFIABLE_PATH_FRONTIER_CONVEX"))
   })
   log.attempt("CAUCHY_INTEGRAL_CIRCLEPATH", () => {
-    sthm(@cauchy.cauchy_integral_circlepath())
+    sthm(@cauchy.thm("CAUCHY_INTEGRAL_CIRCLEPATH"))
   })
   log.attempt("CAUCHY_INTEGRAL_CIRCLEPATH_SIMPLE", () => {
-    sthm(@cauchy.cauchy_integral_circlepath_simple())
+    sthm(@cauchy.thm("CAUCHY_INTEGRAL_CIRCLEPATH_SIMPLE"))
   })
   log.attempt("PATH_INTEGRAL_UNIFORM_LIMIT", () => {
-    sthm(@cauchy.path_integral_uniform_limit())
+    sthm(@cauchy.thm("PATH_INTEGRAL_UNIFORM_LIMIT"))
   })
   log.attempt("PATH_INTEGRAL_UNIFORM_LIMIT_CIRCLEPATH", () => {
-    sthm(@cauchy.path_integral_uniform_limit_circlepath())
+    sthm(@cauchy.thm("PATH_INTEGRAL_UNIFORM_LIMIT_CIRCLEPATH"))
   })
   log.attempt("CAUCHY_NEXT_DERIVATIVE", () => {
-    sthm(@cauchy.cauchy_next_derivative())
+    sthm(@cauchy.thm("CAUCHY_NEXT_DERIVATIVE"))
   })
   log.attempt("CAUCHY_NEXT_DERIVATIVE_CIRCLEPATH", () => {
-    sthm(@cauchy.cauchy_next_derivative_circlepath())
+    sthm(@cauchy.thm("CAUCHY_NEXT_DERIVATIVE_CIRCLEPATH"))
   })
   log.attempt("CAUCHY_DERIVATIVE_INTEGRAL_CIRCLEPATH", () => {
-    sthm(@cauchy.cauchy_derivative_integral_circlepath())
+    sthm(@cauchy.thm("CAUCHY_DERIVATIVE_INTEGRAL_CIRCLEPATH"))
   })
   log.attempt("HOLOMORPHIC_DERIVATIVE", () => {
-    sthm(@cauchy.holomorphic_derivative())
+    sthm(@cauchy.thm("HOLOMORPHIC_DERIVATIVE"))
   })
   log.attempt("HOLOMORPHIC_COMPLEX_DERIVATIVE", () => {
-    sthm(@cauchy.holomorphic_complex_derivative())
+    sthm(@cauchy.thm("HOLOMORPHIC_COMPLEX_DERIVATIVE"))
   })
   log.attempt("ANALYTIC_COMPLEX_DERIVATIVE", () => {
-    sthm(@cauchy.analytic_complex_derivative())
+    sthm(@cauchy.thm("ANALYTIC_COMPLEX_DERIVATIVE"))
   })
   log.attempt("HOLOMORPHIC_HIGHER_COMPLEX_DERIVATIVE", () => {
-    sthm(@cauchy.holomorphic_higher_complex_derivative())
+    sthm(@cauchy.thm("HOLOMORPHIC_HIGHER_COMPLEX_DERIVATIVE"))
   })
   log.attempt("ANALYTIC_HIGHER_COMPLEX_DERIVATIVE", () => {
-    sthm(@cauchy.analytic_higher_complex_derivative())
+    sthm(@cauchy.thm("ANALYTIC_HIGHER_COMPLEX_DERIVATIVE"))
   })
   log.attempt("HAS_COMPLEX_DERIVATIVE_HIGHER_COMPLEX_DERIVATIVE", () => {
-    sthm(@cauchy.has_complex_derivative_higher_complex_derivative())
+    sthm(@cauchy.thm("HAS_COMPLEX_DERIVATIVE_HIGHER_COMPLEX_DERIVATIVE"))
   })
   log.attempt("MORERA_LOCAL_TRIANGLE_GEN", () => {
-    sthm(@cauchy.morera_local_triangle_gen())
+    sthm(@cauchy.thm("MORERA_LOCAL_TRIANGLE_GEN"))
   })
   log.attempt("MORERA_LOCAL_TRIANGLE", () => {
-    sthm(@cauchy.morera_local_triangle())
+    sthm(@cauchy.thm("MORERA_LOCAL_TRIANGLE"))
   })
-  log.attempt("MORERA_TRIANGLE", () => sthm(@cauchy.morera_triangle()))
+  log.attempt("MORERA_TRIANGLE", () => sthm(@cauchy.thm("MORERA_TRIANGLE")))
   log.attempt("HIGHER_COMPLEX_DERIVATIVE_EQ_ITER", () => {
-    sthm(@cauchy.higher_complex_derivative_eq_iter())
+    sthm(@cauchy.thm("HIGHER_COMPLEX_DERIVATIVE_EQ_ITER"))
   })
   log.attempt("HIGHER_COMPLEX_DERIVATIVE_HIGHER_COMPLEX_DERIVATIVE", () => {
-    sthm(@cauchy.higher_complex_derivative_higher_complex_derivative())
+    sthm(@cauchy.thm("HIGHER_COMPLEX_DERIVATIVE_HIGHER_COMPLEX_DERIVATIVE"))
   })
   log.attempt("higher_complex_derivative_alt", () => {
-    sthm(@cauchy.higher_complex_derivative_alt())
+    sthm(@cauchy.thm("higher_complex_derivative_alt"))
   })
   log.attempt("HIGHER_COMPLEX_DERIVATIVE_LINEAR", () => {
-    sthm(@cauchy.higher_complex_derivative_linear())
+    sthm(@cauchy.thm("HIGHER_COMPLEX_DERIVATIVE_LINEAR"))
   })
   log.attempt("HIGHER_COMPLEX_DERIVATIVE_CONST", () => {
-    sthm(@cauchy.higher_complex_derivative_const())
+    sthm(@cauchy.thm("HIGHER_COMPLEX_DERIVATIVE_CONST"))
   })
   log.attempt("HIGHER_COMPLEX_DERIVATIVE_ID", () => {
-    sthm(@cauchy.higher_complex_derivative_id())
+    sthm(@cauchy.thm("HIGHER_COMPLEX_DERIVATIVE_ID"))
   })
   log.attempt("HAS_COMPLEX_DERIVATIVE_ITER_1", () => {
-    sthm(@cauchy.has_complex_derivative_iter_1())
+    sthm(@cauchy.thm("HAS_COMPLEX_DERIVATIVE_ITER_1"))
   })
   log.attempt("HIGHER_COMPLEX_DERIVATIVE_NEG", () => {
-    sthm(@cauchy.higher_complex_derivative_neg())
+    sthm(@cauchy.thm("HIGHER_COMPLEX_DERIVATIVE_NEG"))
   })
   log.attempt("HIGHER_COMPLEX_DERIVATIVE_ADD", () => {
-    sthm(@cauchy.higher_complex_derivative_add())
+    sthm(@cauchy.thm("HIGHER_COMPLEX_DERIVATIVE_ADD"))
   })
   log.attempt("HIGHER_COMPLEX_DERIVATIVE_SUB", () => {
-    sthm(@cauchy.higher_complex_derivative_sub())
+    sthm(@cauchy.thm("HIGHER_COMPLEX_DERIVATIVE_SUB"))
   })
   log.attempt("HIGHER_COMPLEX_DERIVATIVE_MUL", () => {
-    sthm(@cauchy.higher_complex_derivative_mul())
+    sthm(@cauchy.thm("HIGHER_COMPLEX_DERIVATIVE_MUL"))
   })
   log.attempt("HIGHER_COMPLEX_DERIVATIVE_TRANSFORM_WITHIN_OPEN", () => {
-    sthm(@cauchy.higher_complex_derivative_transform_within_open())
+    sthm(@cauchy.thm("HIGHER_COMPLEX_DERIVATIVE_TRANSFORM_WITHIN_OPEN"))
   })
   log.attempt("HIGHER_COMPLEX_DERIVATIVE_COMPOSE_LINEAR", () => {
-    sthm(@cauchy.higher_complex_derivative_compose_linear())
+    sthm(@cauchy.thm("HIGHER_COMPLEX_DERIVATIVE_COMPOSE_LINEAR"))
   })
   log.attempt("HIGHER_COMPLEX_DERIVATIVE_ADD_AT", () => {
-    sthm(@cauchy.higher_complex_derivative_add_at())
+    sthm(@cauchy.thm("HIGHER_COMPLEX_DERIVATIVE_ADD_AT"))
   })
   log.attempt("HIGHER_COMPLEX_DERIVATIVE_SUB_AT", () => {
-    sthm(@cauchy.higher_complex_derivative_sub_at())
+    sthm(@cauchy.thm("HIGHER_COMPLEX_DERIVATIVE_SUB_AT"))
   })
   log.attempt("HIGHER_COMPLEX_DERIVATIVE_NEG_AT", () => {
-    sthm(@cauchy.higher_complex_derivative_neg_at())
+    sthm(@cauchy.thm("HIGHER_COMPLEX_DERIVATIVE_NEG_AT"))
   })
   log.attempt("HIGHER_COMPLEX_DERIVATIVE_MUL_AT", () => {
-    sthm(@cauchy.higher_complex_derivative_mul_at())
+    sthm(@cauchy.thm("HIGHER_COMPLEX_DERIVATIVE_MUL_AT"))
   })
   log.attempt("NO_ISOLATED_SINGULARITY", () => {
-    sthm(@cauchy.no_isolated_singularity())
+    sthm(@cauchy.thm("NO_ISOLATED_SINGULARITY"))
   })
   log.attempt("CAUCHY_INTEGRAL_FORMULA_CONVEX", () => {
-    sthm(@cauchy.cauchy_integral_formula_convex())
+    sthm(@cauchy.thm("CAUCHY_INTEGRAL_FORMULA_CONVEX"))
   })
   log.attempt("CAUCHY_HAS_PATH_INTEGRAL_HIGHER_DERIVATIVE_CIRCLEPATH", () => {
-    sthm(@cauchy.cauchy_has_path_integral_higher_derivative_circlepath())
+    sthm(@cauchy.thm("CAUCHY_HAS_PATH_INTEGRAL_HIGHER_DERIVATIVE_CIRCLEPATH"))
   })
   log.attempt("CAUCHY_HIGHER_DERIVATIVE_INTEGRAL_CIRCLEPATH", () => {
-    sthm(@cauchy.cauchy_higher_derivative_integral_circlepath())
+    sthm(@cauchy.thm("CAUCHY_HIGHER_DERIVATIVE_INTEGRAL_CIRCLEPATH"))
   })
   log.attempt("HOLOMORPHIC_POWER_SERIES", () => {
-    sthm(@cauchy.holomorphic_power_series())
+    sthm(@cauchy.thm("HOLOMORPHIC_POWER_SERIES"))
   })
-  log.attempt("LIOUVILLE_WEAK", () => sthm(@cauchy.liouville_weak()))
+  log.attempt("LIOUVILLE_WEAK", () => sthm(@cauchy.thm("LIOUVILLE_WEAK")))
   log.attempt("LIOUVILLE_WEAK_INVERSE", () => {
-    sthm(@cauchy.liouville_weak_inverse())
+    sthm(@cauchy.thm("LIOUVILLE_WEAK_INVERSE"))
   })
-  log.attempt("FTA", () => sthm(@cauchy.fta()))
+  log.attempt("FTA", () => sthm(@cauchy.thm("FTA")))
   log.attempt("HOLOMORPHIC_UNIFORM_LIMIT", () => {
-    sthm(@cauchy.holomorphic_uniform_limit())
+    sthm(@cauchy.thm("HOLOMORPHIC_UNIFORM_LIMIT"))
   })
   log.attempt("HAS_COMPLEX_DERIVATIVE_UNIFORM_LIMIT", () => {
-    sthm(@cauchy.has_complex_derivative_uniform_limit())
+    sthm(@cauchy.thm("HAS_COMPLEX_DERIVATIVE_UNIFORM_LIMIT"))
   })
   log.attempt("HOLOMORPHIC_UNIFORM_SEQUENCE", () => {
-    sthm(@cauchy.holomorphic_uniform_sequence())
+    sthm(@cauchy.thm("HOLOMORPHIC_UNIFORM_SEQUENCE"))
   })
   log.attempt("HAS_COMPLEX_DERIVATIVE_UNIFORM_SEQUENCE", () => {
-    sthm(@cauchy.has_complex_derivative_uniform_sequence())
+    sthm(@cauchy.thm("HAS_COMPLEX_DERIVATIVE_UNIFORM_SEQUENCE"))
   })
   log.attempt("SERIES_AND_DERIVATIVE_COMPARISON", () => {
-    sthm(@cauchy.series_and_derivative_comparison())
+    sthm(@cauchy.thm("SERIES_AND_DERIVATIVE_COMPARISON"))
   })
   log.attempt("SERIES_AND_DERIVATIVE_COMPARISON_LOCAL", () => {
-    sthm(@cauchy.series_and_derivative_comparison_local())
+    sthm(@cauchy.thm("SERIES_AND_DERIVATIVE_COMPARISON_LOCAL"))
   })
   log.attempt("SERIES_AND_DERIVATIVE_COMPARISON_COMPLEX", () => {
-    sthm(@cauchy.series_and_derivative_comparison_complex())
+    sthm(@cauchy.thm("SERIES_AND_DERIVATIVE_COMPARISON_COMPLEX"))
   })
   log.attempt("SERIES_DIFFERENTIABLE_COMPARISON_COMPLEX", () => {
-    sthm(@cauchy.series_differentiable_comparison_complex())
+    sthm(@cauchy.thm("SERIES_DIFFERENTIABLE_COMPARISON_COMPLEX"))
   })
   log.attempt("POWER_SERIES_AND_DERIVATIVE_0", () => {
-    sthm(@cauchy.power_series_and_derivative_0())
+    sthm(@cauchy.thm("POWER_SERIES_AND_DERIVATIVE_0"))
   })
   log.attempt("POWER_SERIES_AND_DERIVATIVE", () => {
-    sthm(@cauchy.power_series_and_derivative())
+    sthm(@cauchy.thm("POWER_SERIES_AND_DERIVATIVE"))
   })
   log.attempt("POWER_SERIES_HOLOMORPHIC", () => {
-    sthm(@cauchy.power_series_holomorphic())
+    sthm(@cauchy.thm("POWER_SERIES_HOLOMORPHIC"))
   })
   log.attempt("HOLOMORPHIC_IFF_POWER_SERIES", () => {
-    sthm(@cauchy.holomorphic_iff_power_series())
+    sthm(@cauchy.thm("HOLOMORPHIC_IFF_POWER_SERIES"))
   })
   log.attempt("POWER_SERIES_ANALYTIC", () => {
-    sthm(@cauchy.power_series_analytic())
+    sthm(@cauchy.thm("POWER_SERIES_ANALYTIC"))
   })
   log.attempt("ANALYTIC_IFF_POWER_SERIES", () => {
-    sthm(@cauchy.analytic_iff_power_series())
+    sthm(@cauchy.thm("ANALYTIC_IFF_POWER_SERIES"))
   })
   log.attempt("HIGHER_COMPLEX_DERIVATIVE_POWER_SERIES", () => {
-    sthm(@cauchy.higher_complex_derivative_power_series())
+    sthm(@cauchy.thm("HIGHER_COMPLEX_DERIVATIVE_POWER_SERIES"))
   })
-  log.attempt("CLOG_CONVERGES", () => sthm(@cauchy.clog_converges()))
+  log.attempt("CLOG_CONVERGES", () => sthm(@cauchy.thm("CLOG_CONVERGES")))
   log.attempt("CLOG_CONVERGES_STRONG", () => {
-    sthm(@cauchy.clog_converges_strong())
+    sthm(@cauchy.thm("CLOG_CONVERGES_STRONG"))
   })
-  log.attempt("TAYLOR_CLOG", () => sthm(@cauchy.taylor_clog()))
-  log.attempt("TAYLOR_CLOG_NEG", () => sthm(@cauchy.taylor_clog_neg()))
-  log.attempt("LOG2_APPROX_32", () => sthm(@cauchy.log2_approx_32()))
+  log.attempt("TAYLOR_CLOG", () => sthm(@cauchy.thm("TAYLOR_CLOG")))
+  log.attempt("TAYLOR_CLOG_NEG", () => sthm(@cauchy.thm("TAYLOR_CLOG_NEG")))
+  log.attempt("LOG2_APPROX_32", () => sthm(@cauchy.thm("LOG2_APPROX_32")))
   log.attempt("CATN_CONVERGES_STRONG", () => {
-    sthm(@cauchy.catn_converges_strong())
+    sthm(@cauchy.thm("CATN_CONVERGES_STRONG"))
   })
-  log.attempt("CATN_CONVERGES", () => sthm(@cauchy.catn_converges()))
-  log.attempt("TAYLOR_CATN", () => sthm(@cauchy.taylor_catn()))
-  log.attempt("CEXP_LIMIT", () => sthm(@cauchy.cexp_limit()))
-  log.attempt("EXP_LIMIT", () => sthm(@cauchy.exp_limit()))
-  log.attempt("LIM_LOGPLUS1_OVER_X", () => sthm(@cauchy.lim_logplus1_over_x()))
-  log.attempt("LIM_N_MUL_SUB_CLOG", () => sthm(@cauchy.lim_n_mul_sub_clog()))
-  log.attempt("LIM_SUB_CLOG", () => sthm(@cauchy.lim_sub_clog()))
+  log.attempt("CATN_CONVERGES", () => sthm(@cauchy.thm("CATN_CONVERGES")))
+  log.attempt("TAYLOR_CATN", () => sthm(@cauchy.thm("TAYLOR_CATN")))
+  log.attempt("CEXP_LIMIT", () => sthm(@cauchy.thm("CEXP_LIMIT")))
+  log.attempt("EXP_LIMIT", () => sthm(@cauchy.thm("EXP_LIMIT")))
+  log.attempt("LIM_LOGPLUS1_OVER_X", () => sthm(@cauchy.thm("LIM_LOGPLUS1_OVER_X")))
+  log.attempt("LIM_N_MUL_SUB_CLOG", () => sthm(@cauchy.thm("LIM_N_MUL_SUB_CLOG")))
+  log.attempt("LIM_SUB_CLOG", () => sthm(@cauchy.thm("LIM_SUB_CLOG")))
   log.attempt("HOLOMORPHIC_FUN_EQ_ON_BALL", () => {
-    sthm(@cauchy.holomorphic_fun_eq_on_ball())
+    sthm(@cauchy.thm("HOLOMORPHIC_FUN_EQ_ON_BALL"))
   })
   log.attempt("HOLOMORPHIC_FUN_EQ_0_ON_BALL", () => {
-    sthm(@cauchy.holomorphic_fun_eq_0_on_ball())
+    sthm(@cauchy.thm("HOLOMORPHIC_FUN_EQ_0_ON_BALL"))
   })
   log.attempt("HOLOMORPHIC_FUN_EQ_0_ON_CONNECTED", () => {
-    sthm(@cauchy.holomorphic_fun_eq_0_on_connected())
+    sthm(@cauchy.thm("HOLOMORPHIC_FUN_EQ_0_ON_CONNECTED"))
   })
   log.attempt("HOLOMORPHIC_FUN_EQ_ON_CONNECTED", () => {
-    sthm(@cauchy.holomorphic_fun_eq_on_connected())
+    sthm(@cauchy.thm("HOLOMORPHIC_FUN_EQ_ON_CONNECTED"))
   })
   log.attempt("HOLOMORPHIC_FUN_EQ_CONST_ON_CONNECTED", () => {
-    sthm(@cauchy.holomorphic_fun_eq_const_on_connected())
+    sthm(@cauchy.thm("HOLOMORPHIC_FUN_EQ_CONST_ON_CONNECTED"))
   })
-  log.attempt("POLE_LEMMA", () => sthm(@cauchy.pole_lemma()))
-  log.attempt("POLE_LEMMA_OPEN", () => sthm(@cauchy.pole_lemma_open()))
-  log.attempt("POLE_THEOREM", () => sthm(@cauchy.pole_theorem()))
-  log.attempt("POLE_THEOREM_OPEN", () => sthm(@cauchy.pole_theorem_open()))
-  log.attempt("POLE_THEOREM_0", () => sthm(@cauchy.pole_theorem_0()))
-  log.attempt("POLE_THEOREM_OPEN_0", () => sthm(@cauchy.pole_theorem_open_0()))
+  log.attempt("POLE_LEMMA", () => sthm(@cauchy.thm("POLE_LEMMA")))
+  log.attempt("POLE_LEMMA_OPEN", () => sthm(@cauchy.thm("POLE_LEMMA_OPEN")))
+  log.attempt("POLE_THEOREM", () => sthm(@cauchy.thm("POLE_THEOREM")))
+  log.attempt("POLE_THEOREM_OPEN", () => sthm(@cauchy.thm("POLE_THEOREM_OPEN")))
+  log.attempt("POLE_THEOREM_0", () => sthm(@cauchy.thm("POLE_THEOREM_0")))
+  log.attempt("POLE_THEOREM_OPEN_0", () => sthm(@cauchy.thm("POLE_THEOREM_OPEN_0")))
   log.attempt("POLE_THEOREM_ANALYTIC", () => {
-    sthm(@cauchy.pole_theorem_analytic())
+    sthm(@cauchy.thm("POLE_THEOREM_ANALYTIC"))
   })
   log.attempt("POLE_THEOREM_ANALYTIC_0", () => {
-    sthm(@cauchy.pole_theorem_analytic_0())
+    sthm(@cauchy.thm("POLE_THEOREM_ANALYTIC_0"))
   })
   log.attempt("POLE_THEOREM_ANALYTIC_OPEN_SUPERSET", () => {
-    sthm(@cauchy.pole_theorem_analytic_open_superset())
+    sthm(@cauchy.thm("POLE_THEOREM_ANALYTIC_OPEN_SUPERSET"))
   })
   log.attempt("POLE_THEOREM_ANALYTIC_OPEN_SUPERSET_0", () => {
-    sthm(@cauchy.pole_theorem_analytic_open_superset_0())
+    sthm(@cauchy.thm("POLE_THEOREM_ANALYTIC_OPEN_SUPERSET_0"))
   })
   log.attempt("HOLOMORPHIC_ON_EXTEND_LIM", () => {
-    sthm(@cauchy.holomorphic_on_extend_lim())
+    sthm(@cauchy.thm("HOLOMORPHIC_ON_EXTEND_LIM"))
   })
   log.attempt("HOLOMORPHIC_ON_EXTEND_BOUNDED", () => {
-    sthm(@cauchy.holomorphic_on_extend_bounded())
+    sthm(@cauchy.thm("HOLOMORPHIC_ON_EXTEND_BOUNDED"))
   })
-  log.attempt("ZBYEXPM1_CONVERGES", () => sthm(@cauchy.zbyexpm1_converges()))
+  log.attempt("ZBYEXPM1_CONVERGES", () => sthm(@cauchy.thm("ZBYEXPM1_CONVERGES")))
   log.attempt("ZBYEXPM1_CONVERGES_ALT", () => {
-    sthm(@cauchy.zbyexpm1_converges_alt())
+    sthm(@cauchy.thm("ZBYEXPM1_CONVERGES_ALT"))
   })
-  log.attempt("CCOT_CONVERGES", () => sthm(@cauchy.ccot_converges()))
-  log.attempt("CTAN_CONVERGES", () => sthm(@cauchy.ctan_converges()))
+  log.attempt("CCOT_CONVERGES", () => sthm(@cauchy.thm("CCOT_CONVERGES")))
+  log.attempt("CTAN_CONVERGES", () => sthm(@cauchy.thm("CTAN_CONVERGES")))
   log.attempt("CAUCHY_INTEGRAL_FORMULA_GLOBAL", () => {
-    sthm(@cauchy.cauchy_integral_formula_global())
+    sthm(@cauchy.thm("CAUCHY_INTEGRAL_FORMULA_GLOBAL"))
   })
   log.attempt("CAUCHY_THEOREM_GLOBAL", () => {
-    sthm(@cauchy.cauchy_theorem_global())
+    sthm(@cauchy.thm("CAUCHY_THEOREM_GLOBAL"))
   })
   log.attempt("CAUCHY_THEOREM_GLOBAL_OUTSIDE", () => {
-    sthm(@cauchy.cauchy_theorem_global_outside())
+    sthm(@cauchy.thm("CAUCHY_THEOREM_GLOBAL_OUTSIDE"))
   })
-  log.attempt("HAS_RESIDUE_INTEGRAL", () => sthm(@cauchy.has_residue_integral()))
+  log.attempt("HAS_RESIDUE_INTEGRAL", () => sthm(@cauchy.thm("HAS_RESIDUE_INTEGRAL")))
   log.attempt("HAS_RESIDUE_INTEGRAL_INTEGER", () => {
-    sthm(@cauchy.has_residue_integral_integer())
+    sthm(@cauchy.thm("HAS_RESIDUE_INTEGRAL_INTEGER"))
   })
   log.attempt("HIGHER_COMPLEX_DERIVATIVE_COMP_LEMMA", () => {
-    sthm(@cauchy.higher_complex_derivative_comp_lemma())
+    sthm(@cauchy.thm("HIGHER_COMPLEX_DERIVATIVE_COMP_LEMMA"))
   })
   log.attempt("HIGHER_COMPLEX_DERIVATIVE_COMP_ITER_LEMMA", () => {
-    sthm(@cauchy.higher_complex_derivative_comp_iter_lemma())
+    sthm(@cauchy.thm("HIGHER_COMPLEX_DERIVATIVE_COMP_ITER_LEMMA"))
   })
   log.attempt("HIGHER_COMPLEX_DERIVATIVE_ITER_TOP_LEMMA", () => {
-    sthm(@cauchy.higher_complex_derivative_iter_top_lemma())
+    sthm(@cauchy.thm("HIGHER_COMPLEX_DERIVATIVE_ITER_TOP_LEMMA"))
   })
   log.attempt("CAUCHY_HIGHER_COMPLEX_DERIVATIVE_BOUND", () => {
-    sthm(@cauchy.cauchy_higher_complex_derivative_bound())
+    sthm(@cauchy.thm("CAUCHY_HIGHER_COMPLEX_DERIVATIVE_BOUND"))
   })
   log.attempt("FIRST_CARTAN_THM_DIM_1", () => {
-    sthm(@cauchy.first_cartan_thm_dim_1())
+    sthm(@cauchy.thm("FIRST_CARTAN_THM_DIM_1"))
   })
   log.attempt("SECOND_CARTAN_THM_DIM_1", () => {
-    sthm(@cauchy.second_cartan_thm_dim_1())
+    sthm(@cauchy.thm("SECOND_CARTAN_THM_DIM_1"))
   })
-  log.attempt("CAUCHY_INEQUALITY", () => sthm(@cauchy.cauchy_inequality()))
-  log.attempt("LIOUVILLE_POLYNOMIAL", () => sthm(@cauchy.liouville_polynomial()))
-  log.attempt("LIOUVILLE_THEOREM", () => sthm(@cauchy.liouville_theorem()))
-  log.attempt("ISOLATED_ZEROS", () => sthm(@cauchy.isolated_zeros()))
+  log.attempt("CAUCHY_INEQUALITY", () => sthm(@cauchy.thm("CAUCHY_INEQUALITY")))
+  log.attempt("LIOUVILLE_POLYNOMIAL", () => sthm(@cauchy.thm("LIOUVILLE_POLYNOMIAL")))
+  log.attempt("LIOUVILLE_THEOREM", () => sthm(@cauchy.thm("LIOUVILLE_THEOREM")))
+  log.attempt("ISOLATED_ZEROS", () => sthm(@cauchy.thm("ISOLATED_ZEROS")))
   log.attempt("ANALYTIC_CONTINUATION", () => {
-    sthm(@cauchy.analytic_continuation())
+    sthm(@cauchy.thm("ANALYTIC_CONTINUATION"))
   })
   log.attempt("HOLOMORPHIC_FUNCTION_ENTIRE", () => {
-    sthm(@cauchy.holomorphic_function_entire())
+    sthm(@cauchy.thm("HOLOMORPHIC_FUNCTION_ENTIRE"))
   })
   log.attempt("HOLOMORPHIC_FUNCTION_ENTIRE_PRODUCT", () => {
-    sthm(@cauchy.holomorphic_function_entire_product())
+    sthm(@cauchy.thm("HOLOMORPHIC_FUNCTION_ENTIRE_PRODUCT"))
   })
-  log.attempt("OPEN_MAPPING_THM", () => sthm(@cauchy.open_mapping_thm()))
+  log.attempt("OPEN_MAPPING_THM", () => sthm(@cauchy.thm("OPEN_MAPPING_THM")))
   log.attempt("MAXIMUM_MODULUS_PRINCIPLE", () => {
-    sthm(@cauchy.maximum_modulus_principle())
+    sthm(@cauchy.thm("MAXIMUM_MODULUS_PRINCIPLE"))
   })
   log.attempt("MAXIMUM_MODULUS_FRONTIER", () => {
-    sthm(@cauchy.maximum_modulus_frontier())
+    sthm(@cauchy.thm("MAXIMUM_MODULUS_FRONTIER"))
   })
   log.attempt("MAXIMUM_REAL_FRONTIER", () => {
-    sthm(@cauchy.maximum_real_frontier())
+    sthm(@cauchy.thm("MAXIMUM_REAL_FRONTIER"))
   })
   log.attempt("HOLOMORPHIC_CONSTANT_ON_FRONTIER", () => {
-    sthm(@cauchy.holomorphic_constant_on_frontier())
+    sthm(@cauchy.thm("HOLOMORPHIC_CONSTANT_ON_FRONTIER"))
   })
   log.attempt("HOLOMORPHIC_CONSTANT_NORM", () => {
-    sthm(@cauchy.holomorphic_constant_norm())
+    sthm(@cauchy.thm("HOLOMORPHIC_CONSTANT_NORM"))
   })
   log.attempt("HOLOMORPHIC_NONZERO_CONSTANT_NORM_ON_FRONTIER", () => {
-    sthm(@cauchy.holomorphic_nonzero_constant_norm_on_frontier())
+    sthm(@cauchy.thm("HOLOMORPHIC_NONZERO_CONSTANT_NORM_ON_FRONTIER"))
   })
   log.attempt("MAXIMUM_MODULUS_LIMIT_ATINFINITY", () => {
-    sthm(@cauchy.maximum_modulus_limit_atinfinity())
+    sthm(@cauchy.thm("MAXIMUM_MODULUS_LIMIT_ATINFINITY"))
   })
   log.attempt("MAXIMUM_MODULUS_BOUNDED_FUNCTION", () => {
-    sthm(@cauchy.maximum_modulus_bounded_function())
+    sthm(@cauchy.thm("MAXIMUM_MODULUS_BOUNDED_FUNCTION"))
   })
   log.attempt("HOLOMORPHIC_CONSTANT_ON_SPHERE_SEGMENT", () => {
-    sthm(@cauchy.holomorphic_constant_on_sphere_segment())
+    sthm(@cauchy.thm("HOLOMORPHIC_CONSTANT_ON_SPHERE_SEGMENT"))
   })
   log.attempt("FRONTIER_PROPER_HOLOMORPHIC_IMAGE", () => {
-    sthm(@cauchy.frontier_proper_holomorphic_image())
+    sthm(@cauchy.thm("FRONTIER_PROPER_HOLOMORPHIC_IMAGE"))
   })
   log.attempt("HADAMARD_THREE_LINE_EXPLICIT_RE", () => {
-    sthm(@cauchy.hadamard_three_line_explicit_re())
+    sthm(@cauchy.thm("HADAMARD_THREE_LINE_EXPLICIT_RE"))
   })
   log.attempt("HADAMARD_THREE_LINE_EXPLICIT_IM", () => {
-    sthm(@cauchy.hadamard_three_line_explicit_im())
+    sthm(@cauchy.thm("HADAMARD_THREE_LINE_EXPLICIT_IM"))
   })
   log.attempt("HADAMARD_THREE_LINE_RE", () => {
-    sthm(@cauchy.hadamard_three_line_re())
+    sthm(@cauchy.thm("HADAMARD_THREE_LINE_RE"))
   })
   log.attempt("HADAMARD_THREE_LINE_IM", () => {
-    sthm(@cauchy.hadamard_three_line_im())
+    sthm(@cauchy.thm("HADAMARD_THREE_LINE_IM"))
   })
   log.attempt("HADAMARD_THREE_CIRCLE_EXPLICIT", () => {
-    sthm(@cauchy.hadamard_three_circle_explicit())
+    sthm(@cauchy.thm("HADAMARD_THREE_CIRCLE_EXPLICIT"))
   })
   log.attempt("HADAMARD_THREE_CIRCLE", () => {
-    sthm(@cauchy.hadamard_three_circle())
+    sthm(@cauchy.thm("HADAMARD_THREE_CIRCLE"))
   })
   log.attempt("HOLOMORPHIC_FACTOR_ORDER_OF_ZERO", () => {
-    sthm(@cauchy.holomorphic_factor_order_of_zero())
+    sthm(@cauchy.thm("HOLOMORPHIC_FACTOR_ORDER_OF_ZERO"))
   })
   log.attempt("HOLOMORPHIC_FACTOR_ORDER_OF_ZERO_STRONG", () => {
-    sthm(@cauchy.holomorphic_factor_order_of_zero_strong())
+    sthm(@cauchy.thm("HOLOMORPHIC_FACTOR_ORDER_OF_ZERO_STRONG"))
   })
   log.attempt("HOLOMORPHIC_FACTOR_ZERO_NONCONSTANT", () => {
-    sthm(@cauchy.holomorphic_factor_zero_nonconstant())
+    sthm(@cauchy.thm("HOLOMORPHIC_FACTOR_ZERO_NONCONSTANT"))
   })
   log.attempt("HOLOMORPHIC_LOWER_BOUND_DIFFERENCE", () => {
-    sthm(@cauchy.holomorphic_lower_bound_difference())
+    sthm(@cauchy.thm("HOLOMORPHIC_LOWER_BOUND_DIFFERENCE"))
   })
-  log.attempt("POLE_AT_INFINITY", () => sthm(@cauchy.pole_at_infinity()))
+  log.attempt("POLE_AT_INFINITY", () => sthm(@cauchy.thm("POLE_AT_INFINITY")))
   log.attempt("PROPER_MAP_COMPLEX_POLYFUN", () => {
-    sthm(@cauchy.proper_map_complex_polyfun())
+    sthm(@cauchy.thm("PROPER_MAP_COMPLEX_POLYFUN"))
   })
   log.attempt("PROPER_MAP_COMPLEX_POLYFUN_UNIV", () => {
-    sthm(@cauchy.proper_map_complex_polyfun_univ())
+    sthm(@cauchy.thm("PROPER_MAP_COMPLEX_POLYFUN_UNIV"))
   })
   log.attempt("PROPER_MAP_COMPLEX_POLYFUN_EQ", () => {
-    sthm(@cauchy.proper_map_complex_polyfun_eq())
+    sthm(@cauchy.thm("PROPER_MAP_COMPLEX_POLYFUN_EQ"))
   })
   log.attempt("COVERING_SPACE_POW_PUNCTURED_PLANE", () => {
-    sthm(@cauchy.covering_space_pow_punctured_plane())
+    sthm(@cauchy.thm("COVERING_SPACE_POW_PUNCTURED_PLANE"))
   })
   log.attempt("COVERING_SPACE_SQUARE_PUNCTURED_PLANE", () => {
-    sthm(@cauchy.covering_space_square_punctured_plane())
+    sthm(@cauchy.thm("COVERING_SPACE_SQUARE_PUNCTURED_PLANE"))
   })
   log.attempt("HAS_COMPLEX_DERIVATIVE_LOCALLY_INJECTIVE", () => {
-    sthm(@cauchy.has_complex_derivative_locally_injective())
+    sthm(@cauchy.thm("HAS_COMPLEX_DERIVATIVE_LOCALLY_INJECTIVE"))
   })
   log.attempt("HAS_COMPLEX_DERIVATIVE_LOCALLY_INVERTIBLE", () => {
-    sthm(@cauchy.has_complex_derivative_locally_invertible())
+    sthm(@cauchy.thm("HAS_COMPLEX_DERIVATIVE_LOCALLY_INVERTIBLE"))
   })
   log.attempt("HOLOMORPHIC_INJECTIVE_IMP_REGULAR", () => {
-    sthm(@cauchy.holomorphic_injective_imp_regular())
+    sthm(@cauchy.thm("HOLOMORPHIC_INJECTIVE_IMP_REGULAR"))
   })
   log.attempt("HOLOMORPHIC_ON_INVERSE", () => {
-    sthm(@cauchy.holomorphic_on_inverse())
+    sthm(@cauchy.thm("HOLOMORPHIC_ON_INVERSE"))
   })
   log.attempt("COVERING_SPACE_LIFT_IS_HOLOMORPHIC", () => {
-    sthm(@cauchy.covering_space_lift_is_holomorphic())
+    sthm(@cauchy.thm("COVERING_SPACE_LIFT_IS_HOLOMORPHIC"))
   })
   log.attempt("COVERING_SPACE_LIFT_HOLOMORPHIC", () => {
-    sthm(@cauchy.covering_space_lift_holomorphic())
+    sthm(@cauchy.thm("COVERING_SPACE_LIFT_HOLOMORPHIC"))
   })
-  log.attempt("SCHWARZ_LEMMA", () => sthm(@cauchy.schwarz_lemma()))
+  log.attempt("SCHWARZ_LEMMA", () => sthm(@cauchy.thm("SCHWARZ_LEMMA")))
   log.attempt("HOLOMORPHIC_SUBORDINATION", () => {
-    sthm(@cauchy.holomorphic_subordination())
+    sthm(@cauchy.thm("HOLOMORPHIC_SUBORDINATION"))
   })
   log.attempt("HOLOMORPHIC_ON_PASTE_ACROSS_LINE", () => {
-    sthm(@cauchy.holomorphic_on_paste_across_line())
+    sthm(@cauchy.thm("HOLOMORPHIC_ON_PASTE_ACROSS_LINE"))
   })
-  log.attempt("SCHWARZ_REFLECTION", () => sthm(@cauchy.schwarz_reflection()))
+  log.attempt("SCHWARZ_REFLECTION", () => sthm(@cauchy.thm("SCHWARZ_REFLECTION")))
   log.attempt("SCHWARZ_REFLECTION_UNIQUE", () => {
-    sthm(@cauchy.schwarz_reflection_unique())
+    sthm(@cauchy.thm("SCHWARZ_REFLECTION_UNIQUE"))
   })
-  log.attempt("BLOCH_LEMMA", () => sthm(@cauchy.bloch_lemma()))
-  log.attempt("BLOCH_UNIT", () => sthm(@cauchy.bloch_unit()))
-  log.attempt("BLOCH", () => sthm(@cauchy.bloch()))
-  log.attempt("BLOCH_COROLLARY", () => sthm(@cauchy.bloch_corollary()))
-  log.attempt("SCHOTTKY", () => sthm(@cauchy.schottky()))
-  log.attempt("LANDAU_PICARD", () => sthm(@cauchy.landau_picard()))
-  log.attempt("LITTLE_PICARD", () => sthm(@cauchy.little_picard()))
+  log.attempt("BLOCH_LEMMA", () => sthm(@cauchy.thm("BLOCH_LEMMA")))
+  log.attempt("BLOCH_UNIT", () => sthm(@cauchy.thm("BLOCH_UNIT")))
+  log.attempt("BLOCH", () => sthm(@cauchy.thm("BLOCH")))
+  log.attempt("BLOCH_COROLLARY", () => sthm(@cauchy.thm("BLOCH_COROLLARY")))
+  log.attempt("SCHOTTKY", () => sthm(@cauchy.thm("SCHOTTKY")))
+  log.attempt("LANDAU_PICARD", () => sthm(@cauchy.thm("LANDAU_PICARD")))
+  log.attempt("LITTLE_PICARD", () => sthm(@cauchy.thm("LITTLE_PICARD")))
   log.attempt("HOLOMORPHIC_PERIODIC_FIXPOINT", () => {
-    sthm(@cauchy.holomorphic_periodic_fixpoint())
+    sthm(@cauchy.thm("HOLOMORPHIC_PERIODIC_FIXPOINT"))
   })
   log.attempt("HOLOMORPHIC_INVOLUTION_POINT", () => {
-    sthm(@cauchy.holomorphic_involution_point())
+    sthm(@cauchy.thm("HOLOMORPHIC_INVOLUTION_POINT"))
   })
-  log.attempt("MONTEL", () => sthm(@cauchy.montel()))
-  log.attempt("moebius_function", () => sthm(@cauchy.moebius_function()))
+  log.attempt("MONTEL", () => sthm(@cauchy.thm("MONTEL")))
+  log.attempt("moebius_function", () => sthm(@cauchy.thm("moebius_function")))
   log.attempt("MOEBIUS_FUNCTION_SIMPLE", () => {
-    sthm(@cauchy.moebius_function_simple())
+    sthm(@cauchy.thm("MOEBIUS_FUNCTION_SIMPLE"))
   })
   log.attempt("MOEBIUS_FUNCTION_EQ_ZERO", () => {
-    sthm(@cauchy.moebius_function_eq_zero())
+    sthm(@cauchy.thm("MOEBIUS_FUNCTION_EQ_ZERO"))
   })
   log.attempt("MOEBIUS_FUNCTION_OF_ZERO", () => {
-    sthm(@cauchy.moebius_function_of_zero())
+    sthm(@cauchy.thm("MOEBIUS_FUNCTION_OF_ZERO"))
   })
   log.attempt("MOEBIUS_FUNCTION_NORM_LT_1", () => {
-    sthm(@cauchy.moebius_function_norm_lt_1())
+    sthm(@cauchy.thm("MOEBIUS_FUNCTION_NORM_LT_1"))
   })
   log.attempt("MOEBIUS_FUNCTION_HOLOMORPHIC", () => {
-    sthm(@cauchy.moebius_function_holomorphic())
+    sthm(@cauchy.thm("MOEBIUS_FUNCTION_HOLOMORPHIC"))
   })
   log.attempt("MOEBIUS_FUNCTION_COMPOSE", () => {
-    sthm(@cauchy.moebius_function_compose())
+    sthm(@cauchy.thm("MOEBIUS_FUNCTION_COMPOSE"))
   })
   log.attempt("BALL_BIHOLOMORPHISM_EXISTS", () => {
-    sthm(@cauchy.ball_biholomorphism_exists())
+    sthm(@cauchy.thm("BALL_BIHOLOMORPHISM_EXISTS"))
   })
   log.attempt("BALL_BIHOLOMORPHISM_MOEBIUS_FUNCTION", () => {
-    sthm(@cauchy.ball_biholomorphism_moebius_function())
+    sthm(@cauchy.thm("BALL_BIHOLOMORPHISM_MOEBIUS_FUNCTION"))
   })
-  log.attempt("HURWITZ_NO_ZEROS", () => sthm(@cauchy.hurwitz_no_zeros()))
-  log.attempt("HURWITZ_INJECTIVE", () => sthm(@cauchy.hurwitz_injective()))
-  log.attempt("GREAT_PICARD", () => sthm(@cauchy.great_picard()))
-  log.attempt("MONTEL_OMITTING", () => sthm(@cauchy.montel_omitting()))
-  log.attempt("GREAT_PICARD_ALT", () => sthm(@cauchy.great_picard_alt()))
+  log.attempt("HURWITZ_NO_ZEROS", () => sthm(@cauchy.thm("HURWITZ_NO_ZEROS")))
+  log.attempt("HURWITZ_INJECTIVE", () => sthm(@cauchy.thm("HURWITZ_INJECTIVE")))
+  log.attempt("GREAT_PICARD", () => sthm(@cauchy.thm("GREAT_PICARD")))
+  log.attempt("MONTEL_OMITTING", () => sthm(@cauchy.thm("MONTEL_OMITTING")))
+  log.attempt("GREAT_PICARD_ALT", () => sthm(@cauchy.thm("GREAT_PICARD_ALT")))
   log.attempt("GREAT_PICARD_INFINITE", () => {
-    sthm(@cauchy.great_picard_infinite())
+    sthm(@cauchy.thm("GREAT_PICARD_INFINITE"))
   })
-  log.attempt("CASORATI_WEIERSTRASS", () => sthm(@cauchy.casorati_weierstrass()))
+  log.attempt("CASORATI_WEIERSTRASS", () => sthm(@cauchy.thm("CASORATI_WEIERSTRASS")))
   log.attempt("SIMPLY_CONNECTED_EQ_WINDING_NUMBER_ZERO", () => {
-    sthm(@cauchy.simply_connected_eq_winding_number_zero())
+    sthm(@cauchy.thm("SIMPLY_CONNECTED_EQ_WINDING_NUMBER_ZERO"))
   })
   log.attempt("SIMPLY_CONNECTED_EQ_PATH_INTEGRAL_ZERO", () => {
-    sthm(@cauchy.simply_connected_eq_path_integral_zero())
+    sthm(@cauchy.thm("SIMPLY_CONNECTED_EQ_PATH_INTEGRAL_ZERO"))
   })
   log.attempt("SIMPLY_CONNECTED_EQ_GLOBAL_PRIMITIVE", () => {
-    sthm(@cauchy.simply_connected_eq_global_primitive())
+    sthm(@cauchy.thm("SIMPLY_CONNECTED_EQ_GLOBAL_PRIMITIVE"))
   })
   log.attempt("SIMPLY_CONNECTED_EQ_HOLOMORPHIC_LOG", () => {
-    sthm(@cauchy.simply_connected_eq_holomorphic_log())
+    sthm(@cauchy.thm("SIMPLY_CONNECTED_EQ_HOLOMORPHIC_LOG"))
   })
   log.attempt("SIMPLY_CONNECTED_EQ_HOLOMORPHIC_SQRT", () => {
-    sthm(@cauchy.simply_connected_eq_holomorphic_sqrt())
+    sthm(@cauchy.thm("SIMPLY_CONNECTED_EQ_HOLOMORPHIC_SQRT"))
   })
   log.attempt("SIMPLY_CONNECTED_EQ_INJECTIVE_HOLOMORPHIC_SQRT", () => {
-    sthm(@cauchy.simply_connected_eq_injective_holomorphic_sqrt())
+    sthm(@cauchy.thm("SIMPLY_CONNECTED_EQ_INJECTIVE_HOLOMORPHIC_SQRT"))
   })
   log.attempt("SIMPLY_CONNECTED_EQ_BIHOLOMORPHIC_TO_DISC", () => {
-    sthm(@cauchy.simply_connected_eq_biholomorphic_to_disc())
+    sthm(@cauchy.thm("SIMPLY_CONNECTED_EQ_BIHOLOMORPHIC_TO_DISC"))
   })
   log.attempt("SIMPLY_CONNECTED_EQ_HOMEOMORPHIC_TO_DISC", () => {
-    sthm(@cauchy.simply_connected_eq_homeomorphic_to_disc())
+    sthm(@cauchy.thm("SIMPLY_CONNECTED_EQ_HOMEOMORPHIC_TO_DISC"))
   })
   log.attempt("CONTRACTIBLE_EQ_SIMPLY_CONNECTED_2D", () => {
-    sthm(@cauchy.contractible_eq_simply_connected_2d())
+    sthm(@cauchy.thm("CONTRACTIBLE_EQ_SIMPLY_CONNECTED_2D"))
   })
   log.attempt("SIMPLY_CONNECTED_EQ_FRONTIER_PROPERTIES", () => {
-    sthm(@cauchy.simply_connected_eq_frontier_properties())
+    sthm(@cauchy.thm("SIMPLY_CONNECTED_EQ_FRONTIER_PROPERTIES"))
   })
   log.attempt("SIMPLY_CONNECTED_EQ_UNBOUNDED_COMPLEMENT_COMPONENTS", () => {
-    sthm(@cauchy.simply_connected_eq_unbounded_complement_components())
+    sthm(@cauchy.thm("SIMPLY_CONNECTED_EQ_UNBOUNDED_COMPLEMENT_COMPONENTS"))
   })
   log.attempt("SIMPLY_CONNECTED_EQ_EMPTY_INSIDE", () => {
-    sthm(@cauchy.simply_connected_eq_empty_inside())
+    sthm(@cauchy.thm("SIMPLY_CONNECTED_EQ_EMPTY_INSIDE"))
   })
   log.attempt("SIMPLY_CONNECTED_IFF_SIMPLE", () => {
-    sthm(@cauchy.simply_connected_iff_simple())
+    sthm(@cauchy.thm("SIMPLY_CONNECTED_IFF_SIMPLE"))
   })
   log.attempt("CONNECTED_COMPLEMENT_IFF_SIMPLY_CONNECTED_COMPONENTS", () => {
-    sthm(@cauchy.connected_complement_iff_simply_connected_components())
+    sthm(@cauchy.thm("CONNECTED_COMPLEMENT_IFF_SIMPLY_CONNECTED_COMPONENTS"))
   })
   log.attempt("SIMPLY_CONNECTED_COMPONENT_PATH_COMPLEMENT", () => {
-    sthm(@cauchy.simply_connected_component_path_complement())
+    sthm(@cauchy.thm("SIMPLY_CONNECTED_COMPONENT_PATH_COMPLEMENT"))
   })
   log.attempt("SIMPLY_CONNECTED_EQ_CONTINUOUS_LOG", () => {
-    sthm(@cauchy.simply_connected_eq_continuous_log())
+    sthm(@cauchy.thm("SIMPLY_CONNECTED_EQ_CONTINUOUS_LOG"))
   })
   log.attempt("SIMPLY_CONNECTED_EQ_CONTINUOUS_SQRT", () => {
-    sthm(@cauchy.simply_connected_eq_continuous_sqrt())
+    sthm(@cauchy.thm("SIMPLY_CONNECTED_EQ_CONTINUOUS_SQRT"))
   })
   log.attempt("SIMPLY_CONNECTED_EQ_BORSUKIAN", () => {
-    sthm(@cauchy.simply_connected_eq_borsukian())
+    sthm(@cauchy.thm("SIMPLY_CONNECTED_EQ_BORSUKIAN"))
   })
   log.attempt("BORSUKIAN_EQ_SIMPLY_CONNECTED", () => {
-    sthm(@cauchy.borsukian_eq_simply_connected())
+    sthm(@cauchy.thm("BORSUKIAN_EQ_SIMPLY_CONNECTED"))
   })
   log.attempt("BORSUKIAN_SEPARATION_OPEN_CLOSED", () => {
-    sthm(@cauchy.borsukian_separation_open_closed())
+    sthm(@cauchy.thm("BORSUKIAN_SEPARATION_OPEN_CLOSED"))
   })
   log.attempt("WINDING_NUMBER_COMPOSE_CEXP", () => {
-    sthm(@cauchy.winding_number_compose_cexp())
+    sthm(@cauchy.thm("WINDING_NUMBER_COMPOSE_CEXP"))
   })
   log.attempt("MONODROMY_CONTINUOUS_LOG", () => {
-    sthm(@cauchy.monodromy_continuous_log())
+    sthm(@cauchy.thm("MONODROMY_CONTINUOUS_LOG"))
   })
   log.attempt("WINDING_NUMBER_AS_CONTINUOUS_LOGARITHM", () => {
-    sthm(@cauchy.winding_number_as_continuous_logarithm())
+    sthm(@cauchy.thm("WINDING_NUMBER_AS_CONTINUOUS_LOGARITHM"))
   })
   log.attempt("HAS_PATH_INTEGRAL_WINDING_NUMBER_AC", () => {
-    sthm(@cauchy.has_path_integral_winding_number_ac())
+    sthm(@cauchy.thm("HAS_PATH_INTEGRAL_WINDING_NUMBER_AC"))
   })
   log.attempt("WINDING_NUMBER_HOMOTOPIC_LOOPS_NULL_EQ", () => {
-    sthm(@cauchy.winding_number_homotopic_loops_null_eq())
+    sthm(@cauchy.thm("WINDING_NUMBER_HOMOTOPIC_LOOPS_NULL_EQ"))
   })
   log.attempt("WINDING_NUMBER_HOMOTOPIC_PATHS_NULL_EXPLICIT_EQ", () => {
-    sthm(@cauchy.winding_number_homotopic_paths_null_explicit_eq())
+    sthm(@cauchy.thm("WINDING_NUMBER_HOMOTOPIC_PATHS_NULL_EXPLICIT_EQ"))
   })
   log.attempt("WINDING_NUMBER_HOMOTOPIC_PATHS_NULL_EQ", () => {
-    sthm(@cauchy.winding_number_homotopic_paths_null_eq())
+    sthm(@cauchy.thm("WINDING_NUMBER_HOMOTOPIC_PATHS_NULL_EQ"))
   })
   log.attempt("WINDING_NUMBER_HOMOTOPIC_PATHS_EQ", () => {
-    sthm(@cauchy.winding_number_homotopic_paths_eq())
+    sthm(@cauchy.thm("WINDING_NUMBER_HOMOTOPIC_PATHS_EQ"))
   })
   log.attempt("WINDING_NUMBER_HOMOTOPIC_LOOPS_EQ", () => {
-    sthm(@cauchy.winding_number_homotopic_loops_eq())
+    sthm(@cauchy.thm("WINDING_NUMBER_HOMOTOPIC_LOOPS_EQ"))
   })
   log.attempt("HOMOTOPIC_LOOPS_PARTCIRCLEPATH", () => {
-    sthm(@cauchy.homotopic_loops_partcirclepath())
+    sthm(@cauchy.thm("HOMOTOPIC_LOOPS_PARTCIRCLEPATH"))
   })
   log.attempt("SIMPLY_CONNECTED_INSIDE_SIMPLE_PATH", () => {
-    sthm(@cauchy.simply_connected_inside_simple_path())
+    sthm(@cauchy.thm("SIMPLY_CONNECTED_INSIDE_SIMPLE_PATH"))
   })
   log.attempt("HOMEOMORPHIC_INSIDE_SIMPLE_PATH_BALL", () => {
-    sthm(@cauchy.homeomorphic_inside_simple_path_ball())
+    sthm(@cauchy.thm("HOMEOMORPHIC_INSIDE_SIMPLE_PATH_BALL"))
   })
   log.attempt("SIMPLY_CONNECTED_INTER", () => {
-    sthm(@cauchy.simply_connected_inter())
+    sthm(@cauchy.thm("SIMPLY_CONNECTED_INTER"))
   })
   log.attempt("FINITE_ORDER_FUNDAMENTAL_GROUP_IMP_BORSUKIAN", () => {
-    sthm(@cauchy.finite_order_fundamental_group_imp_borsukian())
+    sthm(@cauchy.thm("FINITE_ORDER_FUNDAMENTAL_GROUP_IMP_BORSUKIAN"))
   })
   log.attempt("FINITE_FUNDAMENTAL_GROUP_IMP_BORSUKIAN", () => {
-    sthm(@cauchy.finite_fundamental_group_imp_borsukian())
+    sthm(@cauchy.thm("FINITE_FUNDAMENTAL_GROUP_IMP_BORSUKIAN"))
   })
   log.attempt("RIEMANN_MAPPING_THEOREM", () => {
-    sthm(@cauchy.riemann_mapping_theorem())
+    sthm(@cauchy.thm("RIEMANN_MAPPING_THEOREM"))
   })
   log.attempt("TORHORST_CONFORMAL_EXTENSION_THEOREM", () => {
-    sthm(@cauchy.torhorst_conformal_extension_theorem())
+    sthm(@cauchy.thm("TORHORST_CONFORMAL_EXTENSION_THEOREM"))
   })
   log.attempt("CARATHEODORY_CONFORMAL_EXTENSION_LEMMA", () => {
-    sthm(@cauchy.caratheodory_conformal_extension_lemma())
+    sthm(@cauchy.thm("CARATHEODORY_CONFORMAL_EXTENSION_LEMMA"))
   })
   log.attempt("CARATHEODORY_CONFORMAL_EXTENSION_THEOREM", () => {
-    sthm(@cauchy.caratheodory_conformal_extension_theorem())
+    sthm(@cauchy.thm("CARATHEODORY_CONFORMAL_EXTENSION_THEOREM"))
   })
   log.attempt("JORDAN_SCHOENFLIES_CIRCLE", () => {
-    sthm(@cauchy.jordan_schoenflies_circle())
+    sthm(@cauchy.thm("JORDAN_SCHOENFLIES_CIRCLE"))
   })
-  log.attempt("JORDAN_SCHOENFLIES", () => sthm(@cauchy.jordan_schoenflies()))
+  log.attempt("JORDAN_SCHOENFLIES", () => sthm(@cauchy.thm("JORDAN_SCHOENFLIES")))
   log.attempt("JORDAN_SCHOENFLIES_S2", () => {
-    sthm(@cauchy.jordan_schoenflies_s2())
+    sthm(@cauchy.thm("JORDAN_SCHOENFLIES_S2"))
   })
   // END generated theorem list
   let _ = @term_syntax.parse_term

@@ -7,127 +7,13 @@ import {
 }
 
 // Values
-pub fn add_0() -> @hol_light_kernel.Thm
-
-pub fn add_0_p() -> @hol_light_kernel.Thm
-
-pub fn add_0_right() -> @hol_light_kernel.Thm
-
-pub fn add_suc() -> @hol_light_kernel.Thm
-
-pub fn add_suc_p() -> @hol_light_kernel.Thm
-
-pub fn atom_eq_false() -> @hol_light_kernel.Thm
-
-pub fn atom_eq_true() -> @hol_light_kernel.Thm
-
-pub fn atom_le_false() -> @hol_light_kernel.Thm
-
-pub fn atom_le_true() -> @hol_light_kernel.Thm
-
-pub fn atom_lt_false() -> @hol_light_kernel.Thm
-
-pub fn atom_lt_true() -> @hol_light_kernel.Thm
-
-pub fn canonize_clauses() -> @hol_light_kernel.Thm
-
 pub fn canonize_tac((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
-
-pub fn closed_closure() -> @hol_light_kernel.Thm
-
-pub fn closed_true_or_false() -> @hol_light_kernel.Thm
-
-pub fn closure() -> @hol_light_kernel.Thm
-
-pub fn complete() -> @hol_light_kernel.Thm
-
-pub fn definable_definable_by() -> @hol_light_kernel.Thm
-
-pub fn definable_onevar() -> @hol_light_kernel.Thm
-
-pub fn false_imp() -> @hol_light_kernel.Thm
-
-pub fn formsubst_formsubst_same_none() -> @hol_light_kernel.Thm
-
-pub fn fv_generalize() -> @hol_light_kernel.Thm
-
-pub fn g1_robinson() -> @hol_light_kernel.Thm
-
-pub fn generalize() -> @hol_light_kernel.Thm
-
-pub fn le_def() -> @hol_light_kernel.Thm
-
-pub fn le_iff_lt() -> @hol_light_kernel.Thm
 
 pub fn load() -> Unit
 
 pub fn load_alone() -> Unit
 
-pub fn lt_def() -> @hol_light_kernel.Thm
-
-pub fn lt_def_p() -> @hol_light_kernel.Thm
-
-pub fn mul_0() -> @hol_light_kernel.Thm
-
-pub fn mul_0_p() -> @hol_light_kernel.Thm
-
-pub fn mul_suc() -> @hol_light_kernel.Thm
-
-pub fn mul_suc_p() -> @hol_light_kernel.Thm
-
-pub fn not_lt_0() -> @hol_light_kernel.Thm
-
-pub fn not_suc_eq_0() -> @hol_light_kernel.Thm
-
-pub fn not_suc_le_0() -> @hol_light_kernel.Thm
-
-pub fn num_cases() -> @hol_light_kernel.Thm
-
-pub fn num_cases_p() -> @hol_light_kernel.Thm
-
-pub fn num_cases_rule() -> @hol_light_kernel.Thm
-
-pub fn provable_closure() -> @hol_light_kernel.Thm
-
-pub fn provable_generalize() -> @hol_light_kernel.Thm
-
-pub fn robinson() -> @hol_light_kernel.Thm
-
-pub fn semcomplete() -> @hol_light_kernel.Thm
-
-pub fn semcomplete_imp_complete() -> @hol_light_kernel.Thm
-
-pub fn semcomplete_sound_eq_consistent() -> @hol_light_kernel.Thm
-
-pub fn sigma1_complete_add() -> @hol_light_kernel.Thm
-
-pub fn sigma1_complete_mul() -> @hol_light_kernel.Thm
-
-pub fn sigma1_complete_term() -> @hol_light_kernel.Thm
-
-pub fn sigmapi1_complete() -> @hol_light_kernel.Thm
-
-pub fn sound() -> @hol_light_kernel.Thm
-
-pub fn sound_closed() -> @hol_light_kernel.Thm
-
-pub fn sound_imp_consistent() -> @hol_light_kernel.Thm
-
-pub fn suc_inj() -> @hol_light_kernel.Thm
-
-pub fn suc_inj_eq() -> @hol_light_kernel.Thm
-
-pub fn suc_inj_p() -> @hol_light_kernel.Thm
-
-pub fn suc_le_eq() -> @hol_light_kernel.Thm
-
-pub fn suc_lt_eq() -> @hol_light_kernel.Thm
-
-pub fn true_closure() -> @hol_light_kernel.Thm
-
-pub fn true_generalize() -> @hol_light_kernel.Thm
-
-pub fn true_imp() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

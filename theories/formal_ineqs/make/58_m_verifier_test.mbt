@@ -15,121 +15,121 @@ test "Formal_ineqs/verifier/m_verifier matches Formal_ineqs/verifier/m_verifier.
   log.capture_stdout()
   // BEGIN generated theorem list
   log.attempt("M_verifier.BOUNDED_INTERVAL_ARITH_IMP_HI'", () => {
-    sthm(@m_verifier.bounded_interval_arith_imp_hi_p())
+    sthm(@m_verifier.thm("BOUNDED_INTERVAL_ARITH_IMP_HI'"))
   })
   log.attempt("M_verifier.BOUNDED_INTERVAL_ARITH_IMP_LO'", () => {
-    sthm(@m_verifier.bounded_interval_arith_imp_lo_p())
+    sthm(@m_verifier.thm("BOUNDED_INTERVAL_ARITH_IMP_LO'"))
   })
   log.attempt("M_verifier.SUBSET_INTERVAL_IMP", () => {
-    sthm(@m_verifier.subset_interval_imp())
+    sthm(@m_verifier.thm("SUBSET_INTERVAL_IMP"))
   })
   log.attempt("M_verifier.M_RESTRICT_RIGHT_LEMMA", () => {
-    sthm(@m_verifier.m_restrict_right_lemma())
+    sthm(@m_verifier.thm("M_RESTRICT_RIGHT_LEMMA"))
   })
   log.attempt("M_verifier.M_RESTRICT_LEFT_LEMMA", () => {
-    sthm(@m_verifier.m_restrict_left_lemma())
+    sthm(@m_verifier.thm("M_RESTRICT_LEFT_LEMMA"))
   })
-  log.attempt("M_verifier.m_cell_pass", () => sthm(@m_verifier.m_cell_pass()))
+  log.attempt("M_verifier.m_cell_pass", () => sthm(@m_verifier.thm("m_cell_pass")))
   log.attempt("M_verifier.m_cell_list_pass", () => {
-    sthm(@m_verifier.m_cell_list_pass())
+    sthm(@m_verifier.thm("m_cell_list_pass"))
   })
   log.attempt("M_verifier.M_CELL_PASS_EQ_LIST_PASS1", () => {
-    sthm(@m_verifier.m_cell_pass_eq_list_pass1())
+    sthm(@m_verifier.thm("M_CELL_PASS_EQ_LIST_PASS1"))
   })
   log.attempt("M_verifier.M_CELL_PASS_IMP_LIST_PASS1", () => {
-    sthm(@m_verifier.m_cell_pass_imp_list_pass1())
+    sthm(@m_verifier.thm("M_CELL_PASS_IMP_LIST_PASS1"))
   })
   log.attempt("M_verifier.M_CELL_PASS_LEMMA", () => {
-    sthm(@m_verifier.m_cell_pass_lemma())
+    sthm(@m_verifier.thm("M_CELL_PASS_LEMMA"))
   })
   log.attempt("M_verifier.M_CELL_LIST_PASS1_LEMMA", () => {
-    sthm(@m_verifier.m_cell_list_pass1_lemma())
+    sthm(@m_verifier.thm("M_CELL_LIST_PASS1_LEMMA"))
   })
   log.attempt("M_verifier.M_CELL_PASS_LEMMA'", () => {
-    sthm(@m_verifier.m_cell_pass_lemma_p())
+    sthm(@m_verifier.thm("M_CELL_PASS_LEMMA'"))
   })
   log.attempt("M_verifier.M_CELL_LIST_PASS1_LEMMA'", () => {
-    sthm(@m_verifier.m_cell_list_pass1_lemma_p())
+    sthm(@m_verifier.thm("M_CELL_LIST_PASS1_LEMMA'"))
   })
   log.attempt("M_verifier.M_CELL_PASS_INTERVAL_LEMMA'", () => {
-    sthm(@m_verifier.m_cell_pass_interval_lemma_p())
+    sthm(@m_verifier.thm("M_CELL_PASS_INTERVAL_LEMMA'"))
   })
   log.attempt("M_verifier.M_CELL_LIST_PASS1_INTERVAL_LEMMA'", () => {
-    sthm(@m_verifier.m_cell_list_pass1_interval_lemma_p())
+    sthm(@m_verifier.thm("M_CELL_LIST_PASS1_INTERVAL_LEMMA'"))
   })
   log.attempt("M_verifier.M_CELL_PASS_SUBDOMAIN'", () => {
-    sthm(@m_verifier.m_cell_pass_subdomain_p())
+    sthm(@m_verifier.thm("M_CELL_PASS_SUBDOMAIN'"))
   })
   log.attempt("M_verifier.M_CELL_LIST_PASS_SUBDOMAIN'", () => {
-    sthm(@m_verifier.m_cell_list_pass_subdomain_p())
+    sthm(@m_verifier.thm("M_CELL_LIST_PASS_SUBDOMAIN'"))
   })
-  log.attempt("M_verifier.GLUE_LEMMA", () => sthm(@m_verifier.glue_lemma()))
+  log.attempt("M_verifier.GLUE_LEMMA", () => sthm(@m_verifier.thm("GLUE_LEMMA")))
   log.attempt("M_verifier.M_CELL_PASS_GLUE_LEMMA", () => {
-    sthm(@m_verifier.m_cell_pass_glue_lemma())
+    sthm(@m_verifier.thm("M_CELL_PASS_GLUE_LEMMA"))
   })
   log.attempt("M_verifier.ITLIST_DISJ_APPEND", () => {
-    sthm(@m_verifier.itlist_disj_append())
+    sthm(@m_verifier.thm("ITLIST_DISJ_APPEND"))
   })
   log.attempt("M_verifier.M_CELL_LIST_PASS_GLUE_LEMMA", () => {
-    sthm(@m_verifier.m_cell_list_pass_glue_lemma())
+    sthm(@m_verifier.thm("M_CELL_LIST_PASS_GLUE_LEMMA"))
   })
   log.attempt("M_verifier.CELL_LIST_PASS_ACC_INTRO", () => {
-    sthm(@m_verifier.cell_list_pass_acc_intro())
+    sthm(@m_verifier.thm("CELL_LIST_PASS_ACC_INTRO"))
   })
   log.attempt("M_verifier.CELL_LIST_PASS_ACC_ELIM", () => {
-    sthm(@m_verifier.cell_list_pass_acc_elim())
+    sthm(@m_verifier.thm("CELL_LIST_PASS_ACC_ELIM"))
   })
   log.attempt("M_verifier.CELL_LIST_PASS_ACC_REV", () => {
-    sthm(@m_verifier.cell_list_pass_acc_rev())
+    sthm(@m_verifier.thm("CELL_LIST_PASS_ACC_REV"))
   })
   log.attempt("M_verifier.CELL_LIST_PASS_NIL1", () => {
-    sthm(@m_verifier.cell_list_pass_nil1())
+    sthm(@m_verifier.thm("CELL_LIST_PASS_NIL1"))
   })
   log.attempt("M_verifier.CELL_LIST_PASS_NIL2", () => {
-    sthm(@m_verifier.cell_list_pass_nil2())
+    sthm(@m_verifier.thm("CELL_LIST_PASS_NIL2"))
   })
   log.attempt("M_verifier.CELL_LIST_PASS_SAME_HD", () => {
-    sthm(@m_verifier.cell_list_pass_same_hd())
+    sthm(@m_verifier.thm("CELL_LIST_PASS_SAME_HD"))
   })
   log.attempt("M_verifier.CELL_LIST_PASS_MOVE1", () => {
-    sthm(@m_verifier.cell_list_pass_move1())
+    sthm(@m_verifier.thm("CELL_LIST_PASS_MOVE1"))
   })
   log.attempt("M_verifier.CELL_LIST_PASS_MOVE2", () => {
-    sthm(@m_verifier.cell_list_pass_move2())
+    sthm(@m_verifier.thm("CELL_LIST_PASS_MOVE2"))
   })
-  log.attempt("M_verifier.M_CELL_SUP", () => sthm(@m_verifier.m_cell_sup()))
+  log.attempt("M_verifier.M_CELL_SUP", () => sthm(@m_verifier.thm("M_CELL_SUP")))
   log.attempt("M_verifier.DIFF2_DOMAIN_IMP_CONTINUOUS_ON", () => {
-    sthm(@m_verifier.diff2_domain_imp_continuous_on())
+    sthm(@m_verifier.thm("DIFF2_DOMAIN_IMP_CONTINUOUS_ON"))
   })
   log.attempt("M_verifier.M_CELL_INCREASING_PASS_LEMMA", () => {
-    sthm(@m_verifier.m_cell_increasing_pass_lemma())
+    sthm(@m_verifier.thm("M_CELL_INCREASING_PASS_LEMMA"))
   })
   log.attempt("M_verifier.M_CELL_DECREASING_PASS_LEMMA", () => {
-    sthm(@m_verifier.m_cell_decreasing_pass_lemma())
+    sthm(@m_verifier.thm("M_CELL_DECREASING_PASS_LEMMA"))
   })
   log.attempt("M_verifier.M_CELL_CONVEX_PASS_LEMMA", () => {
-    sthm(@m_verifier.m_cell_convex_pass_lemma())
+    sthm(@m_verifier.thm("M_CELL_CONVEX_PASS_LEMMA"))
   })
   log.attempt("M_verifier.ITLIST_DISJ_EXISTS", () => {
-    sthm(@m_verifier.itlist_disj_exists())
+    sthm(@m_verifier.thm("ITLIST_DISJ_EXISTS"))
   })
   log.attempt("M_verifier.M_CELL_LIST_PASS_ALT", () => {
-    sthm(@m_verifier.m_cell_list_pass_alt())
+    sthm(@m_verifier.thm("M_CELL_LIST_PASS_ALT"))
   })
   log.attempt("M_verifier.M_CELL_LIST_PASS_APPEND", () => {
-    sthm(@m_verifier.m_cell_list_pass_append())
+    sthm(@m_verifier.thm("M_CELL_LIST_PASS_APPEND"))
   })
   log.attempt("M_verifier.ONE_POINT_INTERVAL", () => {
-    sthm(@m_verifier.one_point_interval())
+    sthm(@m_verifier.thm("ONE_POINT_INTERVAL"))
   })
   log.attempt("M_verifier.M_CELL_LIST_INCREASING_PASS_LEMMA", () => {
-    sthm(@m_verifier.m_cell_list_increasing_pass_lemma())
+    sthm(@m_verifier.thm("M_CELL_LIST_INCREASING_PASS_LEMMA"))
   })
   log.attempt("M_verifier.M_CELL_LIST_DECREASING_PASS_LEMMA", () => {
-    sthm(@m_verifier.m_cell_list_decreasing_pass_lemma())
+    sthm(@m_verifier.thm("M_CELL_LIST_DECREASING_PASS_LEMMA"))
   })
   log.attempt("M_verifier.ZERO_EQ_ZERO_CONST", () => {
-    sthm(@m_verifier.zero_eq_zero_const())
+    sthm(@m_verifier.thm("ZERO_EQ_ZERO_CONST"))
   })
   // END generated theorem list
   let _ = @term_syntax.parse_term

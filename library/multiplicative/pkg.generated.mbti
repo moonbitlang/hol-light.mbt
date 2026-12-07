@@ -6,83 +6,9 @@ import {
 }
 
 // Values
-pub fn divisorsum_mobius() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
-pub fn mobius() -> @hol_light_kernel.Thm
-
-pub fn mobius_0() -> @hol_light_kernel.Thm
-
-pub fn mobius_1() -> @hol_light_kernel.Thm
-
-pub fn mobius_alt() -> @hol_light_kernel.Thm
-
-pub fn mobius_inversion() -> @hol_light_kernel.Thm
-
-pub fn mobius_mult() -> @hol_light_kernel.Thm
-
-pub fn mobius_prime() -> @hol_light_kernel.Thm
-
-pub fn mobius_primepow() -> @hol_light_kernel.Thm
-
-pub fn multiplicative() -> @hol_light_kernel.Thm
-
-pub fn multiplicative_1() -> @hol_light_kernel.Thm
-
-pub fn multiplicative_const() -> @hol_light_kernel.Thm
-
-pub fn multiplicative_convolution() -> @hol_light_kernel.Thm
-
-pub fn multiplicative_delta() -> @hol_light_kernel.Thm
-
-pub fn multiplicative_divisorsum() -> @hol_light_kernel.Thm
-
-pub fn multiplicative_expand() -> @hol_light_kernel.Thm
-
-pub fn multiplicative_gcd() -> @hol_light_kernel.Thm
-
-pub fn multiplicative_id() -> @hol_light_kernel.Thm
-
-pub fn multiplicative_ignorezero() -> @hol_light_kernel.Thm
-
-pub fn multiplicative_phi() -> @hol_light_kernel.Thm
-
-pub fn multiplicative_powersum() -> @hol_light_kernel.Thm
-
-pub fn multiplicative_sigma() -> @hol_light_kernel.Thm
-
-pub fn multiplicative_tau() -> @hol_light_kernel.Thm
-
-pub fn multiplicative_unique() -> @hol_light_kernel.Thm
-
-pub fn multiplicative_v1() -> @hol_light_kernel.Thm
-
-pub fn phi_divisorsum() -> @hol_light_kernel.Thm
-
-pub fn phi_expand() -> @hol_light_kernel.Thm
-
-pub fn real_abs_mobius() -> @hol_light_kernel.Thm
-
-pub fn real_multiplicative() -> @hol_light_kernel.Thm
-
-pub fn real_multiplicative_const() -> @hol_light_kernel.Thm
-
-pub fn real_multiplicative_convolution() -> @hol_light_kernel.Thm
-
-pub fn real_multiplicative_delta() -> @hol_light_kernel.Thm
-
-pub fn real_multiplicative_divisorsum() -> @hol_light_kernel.Thm
-
-pub fn real_multiplicative_ignorezero() -> @hol_light_kernel.Thm
-
-pub fn real_multiplicative_mobius() -> @hol_light_kernel.Thm
-
-pub fn real_multiplicative_v1() -> @hol_light_kernel.Thm
-
-pub fn sigma() -> @hol_light_kernel.Thm
-
-pub fn tau() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

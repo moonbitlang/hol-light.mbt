@@ -21,7 +21,7 @@ pub fn[TA : Compare] triple_index(x1 : @list.List[TA]) -> Int64 raise {
 ///|
 /// tmp
 fn step_1() -> Unit {
-  tmp_c.set(Ref::{ val: @bool.truth() })
+  tmp_c.set(Ref::{ val: @bool.thm("TRUTH") })
 }
 
 ///|
@@ -69,29 +69,29 @@ fn step_2() -> Unit raise {
       } else {
         if (i == 0L) {
           if (Int::to_int64(@lib.length(ptl)) == 1L) {
-            @drule.match_mp(@work_thms.interpmat_sing())(mat_thm)
+            @drule.match_mp(@work_thms.thm("INTERPMAT_SING"))(mat_thm)
           } else {
-            condense_rec(@drule.match_mp(@work_thms.interpmat_trio())(mat_thm))
+            condense_rec(@drule.match_mp(@work_thms.thm("INTERPMAT_TRIO"))(mat_thm))
           }
         } else {
           let (l, r) = @lib.chop_list(@lib.int64_to_int((i - 2L)), sgnl)
           let t3 = @lists.mk_list(r, sl_ty)
           let (sgn1, sgn2) = (@lists.mk_list(l, sl_ty), t3)
           let sgns_p = @kernel.mk_comb(@kernel.mk_comb(sign_app, sgn1), sgn2)
-          let t4 = @simp.rewrite_tac(@list.List([@lists.append()]))
+          let t4 = @simp.rewrite_tac(@list.List([@lists.thm("APPEND")]))
           let sgn_thm = @tactics.prove(@basics.mk_eq(sgns, sgns_p), t4)
           let (l_p, r_p) = @lib.chop_list(@lib.int64_to_int((@lib.div_int64(i, 2L) - 1L)), ptl)
           let t5 = @lists.mk_list(r_p, real_ty)
           let (pt1, pt2) = (@lists.mk_list(l_p, real_ty), t5)
           let pts_p = @kernel.mk_comb(@kernel.mk_comb(real_app, pt1), pt2)
-          let t6 = @simp.rewrite_tac(@list.List([@lists.append()]))
+          let t6 = @simp.rewrite_tac(@list.List([@lists.thm("APPEND")]))
           let pt_thm = @tactics.prove(@basics.mk_eq(pts, pts_p), t6)
           let mat_thm_p = @simp.once_rewrite_rule(@list.List([sgn_thm, pt_thm]))(mat_thm)
-          let t8 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@lists.length()])), @int.arith_tac)
+          let t8 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@lists.thm("LENGTH")])), @int.arith_tac)
           let t7 = @basics.mk_binop(num_mul, two, @kernel.mk_comb(real_len, pt1))
           let len_thm = @tactics.prove(@basics.mk_eq(@kernel.mk_comb(sign_len, sgn1), t7), t8)
-          let t9 = @drule.match_mp(@drule.match_mp(@work_thms.interpmat_trio_inner())(mat_thm_p))(len_thm)
-          condense_rec(@simp.rewrite_rule(@list.List([@lists.append()]))(t9))
+          let t9 = @drule.match_mp(@drule.match_mp(@work_thms.thm("INTERPMAT_TRIO_INNER"))(mat_thm_p))(len_thm)
+          condense_rec(@simp.rewrite_rule(@list.List([@lists.thm("APPEND")]))(t9))
         }
       }
     } catch {

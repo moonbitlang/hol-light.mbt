@@ -24,12 +24,12 @@ test "Rqe/condense_thms matches Rqe/condense_thms.ml" {
   log.show_theory_trace("Rqe/condense_thms")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("real_cases", () => sthm(@condense_thms.real_cases()))
-  log.attempt("gt_aux", () => sthm(@condense_thms.gt_aux()))
-  log.attempt("gen_thm", () => sthm(@condense_thms.gen_thm()))
-  log.attempt("gen_thm_noleft", () => sthm(@condense_thms.gen_thm_noleft()))
-  log.attempt("gen_thm_noright", () => sthm(@condense_thms.gen_thm_noright()))
-  log.attempt("gen_thm_noboth", () => sthm(@condense_thms.gen_thm_noboth()))
+  log.attempt("real_cases", () => sthm(@condense_thms.thm("real_cases")))
+  log.attempt("gt_aux", () => sthm(@condense_thms.thm("gt_aux")))
+  log.attempt("gen_thm", () => sthm(@condense_thms.thm("gen_thm")))
+  log.attempt("gen_thm_noleft", () => sthm(@condense_thms.thm("gen_thm_noleft")))
+  log.attempt("gen_thm_noright", () => sthm(@condense_thms.thm("gen_thm_noright")))
+  log.attempt("gen_thm_noboth", () => sthm(@condense_thms.thm("gen_thm_noboth")))
   // END generated theorem list
   let _ = @term_syntax.parse_term
   log.attempt("types", () => {

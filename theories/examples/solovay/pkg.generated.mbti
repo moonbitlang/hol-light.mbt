@@ -7,31 +7,7 @@ import {
 }
 
 // Values
-pub fn component() -> @hol_light_kernel.Thm
-
-pub fn component_orthogonal() -> @hol_light_kernel.Thm
-
-pub fn example_1() -> @hol_light_kernel.Thm
-
-pub fn example_10() -> @hol_light_kernel.Thm
-
-pub fn example_2() -> @hol_light_kernel.Thm
-
-pub fn example_4() -> @hol_light_kernel.Thm
-
-pub fn example_5() -> @hol_light_kernel.Thm
-
-pub fn example_7() -> @hol_light_kernel.Thm
-
-pub fn example_9() -> @hol_light_kernel.Thm
-
-pub fn forall_length_clauses() -> @hol_light_kernel.Thm
-
-pub fn gram_schmidt_lemma() -> @hol_light_kernel.Thm
-
 pub fn is_vector_ty(@hol_light_kernel.HolType) -> Bool
-
-pub fn itlist2_0_lemma() -> @hol_light_kernel.Thm
 
 pub fn load() -> Unit
 
@@ -41,20 +17,6 @@ pub fn norm_elim_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
 pub fn norm_elim_tac((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
 
-pub fn norm_elim_thm() -> @hol_light_kernel.Thm
-
-pub fn orthogonal_simp_clauses() -> @hol_light_kernel.Thm
-
-pub fn orthogonal_sum_lemma() -> @hol_light_kernel.Thm
-
-pub fn pythagoras() -> @hol_light_kernel.Thm
-
-pub fn solovay_lemma() -> @hol_light_kernel.Thm
-
-pub fn solovay_proforma() -> @hol_light_kernel.Thm
-
-pub fn solovay_proforma_eq() -> @hol_light_kernel.Thm
-
 pub fn solovay_reduce_tac(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
 
 pub fn solovay_rule(Int64) -> @hol_light_kernel.Thm raise
@@ -63,7 +25,7 @@ pub fn solovay_tac((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kern
 
 pub fn solovay_vector_tac((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
 
-pub fn vector_sub_elim_thm() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

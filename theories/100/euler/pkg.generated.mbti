@@ -6,61 +6,9 @@ import {
 }
 
 // Values
-pub fn card_eq_lemma() -> @hol_light_kernel.Thm
-
-pub fn distinct_distinct_of_odd() -> @hol_light_kernel.Thm
-
-pub fn distinct_of_odd() -> @hol_light_kernel.Thm
-
-pub fn distinct_of_odd_of_distinct() -> @hol_light_kernel.Thm
-
-pub fn distinct_of_odd_v1() -> @hol_light_kernel.Thm
-
-pub fn euler_partition_theorem() -> @hol_light_kernel.Thm
-
-pub fn finite_partitions() -> @hol_light_kernel.Thm
-
-pub fn finite_partitions_lemma() -> @hol_light_kernel.Thm
-
-pub fn finite_subset_partitions() -> @hol_light_kernel.Thm
-
-pub fn index() -> @hol_light_kernel.Thm
-
-pub fn index_oddpart() -> @hol_light_kernel.Thm
-
-pub fn index_oddpart_decomposition() -> @hol_light_kernel.Thm
-
-pub fn index_oddpart_unique() -> @hol_light_kernel.Thm
-
-pub fn index_oddpart_work() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
-pub fn nsum_bound_lemma() -> @hol_light_kernel.Thm
-
-pub fn nsum_distinct_of_odd() -> @hol_light_kernel.Thm
-
-pub fn odd_odd_of_distinct() -> @hol_light_kernel.Thm
-
-pub fn odd_oddpart() -> @hol_light_kernel.Thm
-
-pub fn odd_of_distinct() -> @hol_light_kernel.Thm
-
-pub fn odd_of_distinct_of_odd() -> @hol_light_kernel.Thm
-
-pub fn odd_of_distinct_v1() -> @hol_light_kernel.Thm
-
-pub fn oddpart() -> @hol_light_kernel.Thm
-
-pub fn oddpart_le() -> @hol_light_kernel.Thm
-
-pub fn partitions() -> @hol_light_kernel.Thm
-
-pub fn partitions_bound() -> @hol_light_kernel.Thm
-
-pub fn support_distinct_of_odd() -> @hol_light_kernel.Thm
-
-pub fn support_odd_of_distinct() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

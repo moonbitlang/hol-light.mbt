@@ -6,27 +6,11 @@ import {
 }
 
 // Values
-pub fn int_is_int() -> @hol_light_kernel.Thm
-
-pub fn int_num() -> @hol_light_kernel.Thm
-
-pub fn int_num_real() -> @hol_light_kernel.Thm
-
-pub fn int_of_num_dest() -> @hol_light_kernel.Thm
-
-pub fn int_rep() -> @hol_light_kernel.Thm
-
-pub fn int_rep2() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
 pub fn load_alone() -> Unit
 
-pub fn nabs() -> @hol_light_kernel.Thm
-
-pub fn nabs_neg() -> @hol_light_kernel.Thm
-
-pub fn nabs_pos() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

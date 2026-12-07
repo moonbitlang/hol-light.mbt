@@ -4,15 +4,15 @@
 let thm_store : @theory.Store = @theory.store("Boyer_Moore/clausal_form")
 
 ///|
-/// IMP_DISJ_THM
-fn step_1() -> Unit raise {
-  thm_store.set("IMP_DISJ_THM", @class.taut(@term_syntax.parse_term("∀ t1 : Bool, ∀ t2 : Bool, (t1 → t2) == (!t1 || t2)")))
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
 }
 
 ///|
-/// `IMP_DISJ_THM`
-pub fn imp_disj_thm() -> @kernel.Thm {
-  thm_store.get("IMP_DISJ_THM")
+/// IMP_DISJ_THM
+fn step_1() -> Unit raise {
+  thm_store.set("IMP_DISJ_THM", @class.taut(@term_syntax.parse_term("∀ t1 : Bool, ∀ t2 : Bool, (t1 → t2) == (!t1 || t2)")))
 }
 
 ///|
@@ -22,21 +22,9 @@ fn step_2() -> Unit raise {
 }
 
 ///|
-/// `RIGHT_OR_OVER_AND`
-pub fn right_or_over_and() -> @kernel.Thm {
-  thm_store.get("RIGHT_OR_OVER_AND")
-}
-
-///|
 /// LEFT_OR_OVER_AND
 fn step_3() -> Unit raise {
   thm_store.set("LEFT_OR_OVER_AND", @class.taut(@term_syntax.parse_term("∀ t1 : Bool, ∀ t2 : Bool, ∀ t3 : Bool, (t1 || t2 && t3) == ((t1 || t2) && (t1 || t3))")))
-}
-
-///|
-/// `LEFT_OR_OVER_AND`
-pub fn left_or_over_and() -> @kernel.Thm {
-  thm_store.get("LEFT_OR_OVER_AND")
 }
 
 ///|
@@ -49,22 +37,10 @@ fn step_4() -> Unit raise {
 }
 
 ///|
-/// `EQ_EXPAND`
-pub fn eq_expand() -> @kernel.Thm {
-  thm_store.get("EQ_EXPAND")
-}
-
-///|
 /// IMP_EXPAND
 fn step_5() -> Unit raise {
-  let t4 = @bool.spec(@term_syntax.parse_term("(x : Bool)"), imp_disj_thm())
+  let t4 = @bool.spec(@term_syntax.parse_term("(x : Bool)"), thm_store.get("IMP_DISJ_THM"))
   thm_store.set("IMP_EXPAND", @bool.spec(@term_syntax.parse_term("(y : Bool)"), t4))
-}
-
-///|
-/// `IMP_EXPAND`
-pub fn imp_expand() -> @kernel.Thm {
-  thm_store.get("IMP_EXPAND")
 }
 
 ///|
@@ -78,110 +54,62 @@ fn step_6() -> Unit raise {
 }
 
 ///|
-/// `COND_EXPAND`
-pub fn cond_expand() -> @kernel.Thm {
-  thm_store.get("COND_EXPAND")
-}
-
-///|
 /// NOT_NOT_NORM
 fn step_7() -> Unit raise {
-  let t9 = @bool.conjunct1(@class.not_clauses())
+  let t9 = @bool.conjunct1(@class.thm("NOT_CLAUSES"))
   thm_store.set("NOT_NOT_NORM", @bool.spec(@term_syntax.parse_term("(x : Bool)"), t9))
-}
-
-///|
-/// `NOT_NOT_NORM`
-pub fn not_not_norm() -> @kernel.Thm {
-  thm_store.get("NOT_NOT_NORM")
 }
 
 ///|
 /// NOT_CONJ_NORM
 fn step_8() -> Unit raise {
-  let t10 = @bool.spec(@term_syntax.parse_term("(x : Bool)"), @class.de_morgan_thm())
+  let t10 = @bool.spec(@term_syntax.parse_term("(x : Bool)"), @class.thm("DE_MORGAN_THM"))
   thm_store.set("NOT_CONJ_NORM", @bool.conjunct1(@bool.spec(@term_syntax.parse_term("(y : Bool)"), t10)))
-}
-
-///|
-/// `NOT_CONJ_NORM`
-pub fn not_conj_norm() -> @kernel.Thm {
-  thm_store.get("NOT_CONJ_NORM")
 }
 
 ///|
 /// NOT_DISJ_NORM
 fn step_9() -> Unit raise {
-  let t11 = @bool.spec(@term_syntax.parse_term("(x : Bool)"), @class.de_morgan_thm())
+  let t11 = @bool.spec(@term_syntax.parse_term("(x : Bool)"), @class.thm("DE_MORGAN_THM"))
   thm_store.set("NOT_DISJ_NORM", @bool.conjunct2(@bool.spec(@term_syntax.parse_term("(y : Bool)"), t11)))
-}
-
-///|
-/// `NOT_DISJ_NORM`
-pub fn not_disj_norm() -> @kernel.Thm {
-  thm_store.get("NOT_DISJ_NORM")
 }
 
 ///|
 /// LEFT_DIST_NORM
 fn step_10() -> Unit raise {
-  let t12 = @bool.spec(@term_syntax.parse_term("(x : Bool)"), left_or_over_and())
+  let t12 = @bool.spec(@term_syntax.parse_term("(x : Bool)"), thm_store.get("LEFT_OR_OVER_AND"))
   let t13 = @bool.spec(@term_syntax.parse_term("(y : Bool)"), t12)
   thm_store.set("LEFT_DIST_NORM", @bool.spec(@term_syntax.parse_term("(z : Bool)"), t13))
 }
 
 ///|
-/// `LEFT_DIST_NORM`
-pub fn left_dist_norm() -> @kernel.Thm {
-  thm_store.get("LEFT_DIST_NORM")
-}
-
-///|
 /// RIGHT_DIST_NORM
 fn step_11() -> Unit raise {
-  let t14 = @bool.spec(@term_syntax.parse_term("(z : Bool)"), right_or_over_and())
+  let t14 = @bool.spec(@term_syntax.parse_term("(z : Bool)"), thm_store.get("RIGHT_OR_OVER_AND"))
   let t15 = @bool.spec(@term_syntax.parse_term("(x : Bool)"), t14)
   thm_store.set("RIGHT_DIST_NORM", @bool.spec(@term_syntax.parse_term("(y : Bool)"), t15))
 }
 
 ///|
-/// `RIGHT_DIST_NORM`
-pub fn right_dist_norm() -> @kernel.Thm {
-  thm_store.get("RIGHT_DIST_NORM")
-}
-
-///|
 /// CONJ_ASSOC_NORM
 fn step_12() -> Unit raise {
-  let t16 = @bool.spec(@term_syntax.parse_term("(x : Bool)"), @theorems.conj_assoc())
+  let t16 = @bool.spec(@term_syntax.parse_term("(x : Bool)"), @theorems.thm("CONJ_ASSOC"))
   let t17 = @bool.spec(@term_syntax.parse_term("(y : Bool)"), t16)
   thm_store.set("CONJ_ASSOC_NORM", @equal.sym(@bool.spec(@term_syntax.parse_term("(z : Bool)"), t17)))
 }
 
 ///|
-/// `CONJ_ASSOC_NORM`
-pub fn conj_assoc_norm() -> @kernel.Thm {
-  thm_store.get("CONJ_ASSOC_NORM")
-}
-
-///|
 /// DISJ_ASSOC_NORM
 fn step_13() -> Unit raise {
-  let t18 = @bool.spec(@term_syntax.parse_term("(x : Bool)"), @theorems.disj_assoc())
+  let t18 = @bool.spec(@term_syntax.parse_term("(x : Bool)"), @theorems.thm("DISJ_ASSOC"))
   let t19 = @bool.spec(@term_syntax.parse_term("(y : Bool)"), t18)
   thm_store.set("DISJ_ASSOC_NORM", @equal.sym(@bool.spec(@term_syntax.parse_term("(z : Bool)"), t19)))
 }
 
 ///|
-/// `DISJ_ASSOC_NORM`
-pub fn disj_assoc_norm() -> @kernel.Thm {
-  thm_store.get("DISJ_ASSOC_NORM")
-}
-
-///|
 /// COND_EXPAND_CONV
 fn step_14() -> Unit raise {
-  cond_expand_conv_c.set(@simp.rewr_conv(cond_expand()))
+  cond_expand_conv_c.set(@simp.rewr_conv(thm_store.get("COND_EXPAND")))
 }
 
 ///|
@@ -196,7 +124,7 @@ pub fn cond_expand_conv(x : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// CONJ_ASSOC_NORM_CONV
 fn step_15() -> Unit raise {
-  conj_assoc_norm_conv_c.set(@simp.rewr_conv(conj_assoc_norm()))
+  conj_assoc_norm_conv_c.set(@simp.rewr_conv(thm_store.get("CONJ_ASSOC_NORM")))
 }
 
 ///|
@@ -211,7 +139,7 @@ pub fn conj_assoc_norm_conv(x : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// DISJ_ASSOC_NORM_CONV
 fn step_16() -> Unit raise {
-  disj_assoc_norm_conv_c.set(@simp.rewr_conv(disj_assoc_norm()))
+  disj_assoc_norm_conv_c.set(@simp.rewr_conv(thm_store.get("DISJ_ASSOC_NORM")))
 }
 
 ///|
@@ -226,7 +154,7 @@ pub fn disj_assoc_norm_conv(x : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// EQ_EXPAND_CONV
 fn step_17() -> Unit raise {
-  eq_expand_conv_c.set(@simp.rewr_conv(eq_expand()))
+  eq_expand_conv_c.set(@simp.rewr_conv(thm_store.get("EQ_EXPAND")))
 }
 
 ///|
@@ -241,7 +169,7 @@ pub fn eq_expand_conv(x : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// IMP_EXPAND_CONV
 fn step_18() -> Unit raise {
-  imp_expand_conv_c.set(@simp.rewr_conv(imp_expand()))
+  imp_expand_conv_c.set(@simp.rewr_conv(thm_store.get("IMP_EXPAND")))
 }
 
 ///|
@@ -256,7 +184,7 @@ pub fn imp_expand_conv(x : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// LEFT_DIST_NORM_CONV
 fn step_19() -> Unit raise {
-  left_dist_norm_conv_c.set(@simp.rewr_conv(left_dist_norm()))
+  left_dist_norm_conv_c.set(@simp.rewr_conv(thm_store.get("LEFT_DIST_NORM")))
 }
 
 ///|
@@ -271,7 +199,7 @@ pub fn left_dist_norm_conv(x : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// NOT_CONJ_NORM_CONV
 fn step_20() -> Unit raise {
-  not_conj_norm_conv_c.set(@simp.rewr_conv(not_conj_norm()))
+  not_conj_norm_conv_c.set(@simp.rewr_conv(thm_store.get("NOT_CONJ_NORM")))
 }
 
 ///|
@@ -286,7 +214,7 @@ pub fn not_conj_norm_conv(x : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// NOT_DISJ_NORM_CONV
 fn step_21() -> Unit raise {
-  not_disj_norm_conv_c.set(@simp.rewr_conv(not_disj_norm()))
+  not_disj_norm_conv_c.set(@simp.rewr_conv(thm_store.get("NOT_DISJ_NORM")))
 }
 
 ///|
@@ -301,7 +229,7 @@ pub fn not_disj_norm_conv(x : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// NOT_NOT_NORM_CONV
 fn step_22() -> Unit raise {
-  not_not_norm_conv_c.set(@simp.rewr_conv(not_not_norm()))
+  not_not_norm_conv_c.set(@simp.rewr_conv(thm_store.get("NOT_NOT_NORM")))
 }
 
 ///|
@@ -316,7 +244,7 @@ pub fn not_not_norm_conv(x : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// RIGHT_DIST_NORM_CONV
 fn step_23() -> Unit raise {
-  right_dist_norm_conv_c.set(@simp.rewr_conv(right_dist_norm()))
+  right_dist_norm_conv_c.set(@simp.rewr_conv(thm_store.get("RIGHT_DIST_NORM")))
 }
 
 ///|
@@ -332,7 +260,7 @@ pub fn right_dist_norm_conv(x : @kernel.Term) -> @kernel.Thm raise {
 /// NOT_CONV
 fn step_24() -> Unit raise {
   not_conv_c.set(try {
-    match @bool.conjuncts_rule(@class.not_clauses()) {
+    match @bool.conjuncts_rule(@class.thm("NOT_CLAUSES")) {
       More(th1, tail=More(th2, tail=More(th3, tail=Empty))) => fn(x20 : @kernel.Term) -> @kernel.Thm raise {
         let tm = x20
         let arg = @basics.dest_neg(tm)
@@ -367,7 +295,7 @@ pub fn not_conv(x : @kernel.Term) -> @kernel.Thm raise {
 /// AND_CONV
 fn step_25() -> Unit raise {
   and_conv_c.set(try {
-    match @lib.map(@bool.gen_all, @bool.conjuncts_rule(@bool.spec_all(@theorems.and_clauses()))) {
+    match @lib.map(@bool.gen_all, @bool.conjuncts_rule(@bool.spec_all(@theorems.thm("AND_CLAUSES")))) {
       More(th1, tail=More(th2, tail=More(th3, tail=More(th4, tail=More(th5, tail=Empty))))) => fn(x21 : @kernel.Term) -> @kernel.Thm raise {
         let tm = x21
         let (arg1, arg2) = @basics.dest_conj(tm)
@@ -414,7 +342,7 @@ pub fn and_conv(x : @kernel.Term) -> @kernel.Thm raise {
 /// OR_CONV
 fn step_26() -> Unit raise {
   or_conv_c.set(try {
-    match @lib.map(@bool.gen_all, @bool.conjuncts_rule(@bool.spec_all(@theorems.or_clauses()))) {
+    match @lib.map(@bool.gen_all, @bool.conjuncts_rule(@bool.spec_all(@theorems.thm("OR_CLAUSES")))) {
       More(th1, tail=More(th2, tail=More(th3, tail=More(th4, tail=More(th5, tail=Empty))))) => fn(x22 : @kernel.Term) -> @kernel.Thm raise {
         let tm = x22
         let (arg1, arg2) = @basics.dest_disj(tm)

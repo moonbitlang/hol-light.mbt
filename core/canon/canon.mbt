@@ -12,19 +12,19 @@ fn step_1() -> Unit raise {
         fn(x3 : @kernel.Term) -> @kernel.Thm raise { s2(x3) }
       },
       @list.List([
-        @class.not_clauses(),
-        @theorems.and_clauses(),
-        @theorems.or_clauses(),
-        @theorems.imp_clauses(),
-        @theorems.eq_clauses(),
-        @theorems.forall_simp(),
-        @theorems.exists_simp(),
-        @theorems.exists_or_thm(),
-        @theorems.forall_and_thm(),
-        @theorems.left_exists_and_thm(),
-        @theorems.right_exists_and_thm(),
-        @class.left_forall_or_thm(),
-        @class.right_forall_or_thm(),
+        @class.thm("NOT_CLAUSES"),
+        @theorems.thm("AND_CLAUSES"),
+        @theorems.thm("OR_CLAUSES"),
+        @theorems.thm("IMP_CLAUSES"),
+        @theorems.thm("EQ_CLAUSES"),
+        @theorems.thm("FORALL_SIMP"),
+        @theorems.thm("EXISTS_SIMP"),
+        @theorems.thm("EXISTS_OR_THM"),
+        @theorems.thm("FORALL_AND_THM"),
+        @theorems.thm("LEFT_EXISTS_AND_THM"),
+        @theorems.thm("RIGHT_EXISTS_AND_THM"),
+        @class.thm("LEFT_FORALL_OR_THM"),
+        @class.thm("RIGHT_FORALL_OR_THM"),
       ]),
     ),
   )
@@ -275,15 +275,15 @@ fn step_4() -> Unit raise {
     @term_syntax.parse_term("!((p : Bool) == (q : Bool)) == ((p || q) && (!p || !q))"),
   )
   let t36 = @simp.rewrite_tac(
-    @list.List([@theorems.conj_assoc(), @theorems.eq_sym_eq()]),
+    @list.List([@theorems.thm("CONJ_ASSOC"), @theorems.thm("EQ_SYM_EQ")]),
   )
   let t35 = @simp.rewrite_tac(
     @list.List([
-      @class.not_exists_thm(),
-      @class.not_forall_thm(),
-      @bool.exists_unique_def(),
-      @class.de_morgan_thm(),
-      @class.not_imp(),
+      @class.thm("NOT_EXISTS_THM"),
+      @class.thm("NOT_FORALL_THM"),
+      @bool.thm("EXISTS_UNIQUE_DEF"),
+      @class.thm("DE_MORGAN_THM"),
+      @class.thm("NOT_IMP"),
     ]),
   )
   let t34 = @simp.gen_rewrite_tac(
@@ -310,7 +310,7 @@ fn step_4() -> Unit raise {
         })(x33),
       )
     },
-    @list.List([@equal.gsym(@class.eta_ax())]),
+    @list.List([@equal.gsym(@class.thm("ETA_AX"))]),
   )
   let t37 = @tactics.then_tac(
     @tactics.then_tac(
@@ -357,10 +357,10 @@ fn step_4() -> Unit raise {
         pth_not_forall,
         tail=More(pth_not_exists, tail=More(pth_not_exu, tail=Empty))
       ) => {
-        let t47 = @simp.rewrite_tac(@list.List([@theorems.eq_sym_eq()]))
+        let t47 = @simp.rewrite_tac(@list.List([@theorems.thm("EQ_SYM_EQ")]))
         let t46 = @simp.rewrite_tac(
           @list.List([
-            @bool.exists_unique_def(),
+            @bool.thm("EXISTS_UNIQUE_DEF"),
             @class.taut(@term_syntax.parse_term("((a : Bool) && (b : Bool) → (c : Bool)) == (!a || !b || c)")),
           ]),
         )
@@ -384,7 +384,7 @@ fn step_4() -> Unit raise {
                   })(x45),
                 )
               },
-              @list.List([@equal.gsym(@class.eta_ax())]),
+              @list.List([@equal.gsym(@class.thm("ETA_AX"))]),
             ),
             t46,
           ),
@@ -1414,12 +1414,12 @@ fn step_7() -> Unit raise {
       fn(x119 : @kernel.Term) -> @kernel.Thm raise { s118(x119) }
     },
     @list.List([
-      @theorems.right_and_exists_thm(),
-      @theorems.left_and_exists_thm(),
-      @theorems.or_exists_thm(),
-      @theorems.right_or_exists_thm(),
-      @theorems.left_or_exists_thm(),
-      @class.skolem_thm(),
+      @theorems.thm("RIGHT_AND_EXISTS_THM"),
+      @theorems.thm("LEFT_AND_EXISTS_THM"),
+      @theorems.thm("OR_EXISTS_THM"),
+      @theorems.thm("RIGHT_OR_EXISTS_THM"),
+      @theorems.thm("LEFT_OR_EXISTS_THM"),
+      @class.thm("SKOLEM_THM"),
     ]),
   )
   skolem_conv_c.set(
@@ -1432,14 +1432,14 @@ fn step_7() -> Unit raise {
           fn(x116 : @kernel.Term) -> @kernel.Thm raise { s115(x116) }
         },
         @list.List([
-          @theorems.exists_or_thm(),
-          @theorems.left_exists_and_thm(),
-          @theorems.right_exists_and_thm(),
-          @theorems.forall_and_thm(),
-          @class.left_forall_or_thm(),
-          @class.right_forall_or_thm(),
-          @theorems.forall_simp(),
-          @theorems.exists_simp(),
+          @theorems.thm("EXISTS_OR_THM"),
+          @theorems.thm("LEFT_EXISTS_AND_THM"),
+          @theorems.thm("RIGHT_EXISTS_AND_THM"),
+          @theorems.thm("FORALL_AND_THM"),
+          @class.thm("LEFT_FORALL_OR_THM"),
+          @class.thm("RIGHT_FORALL_OR_THM"),
+          @theorems.thm("FORALL_SIMP"),
+          @theorems.thm("EXISTS_SIMP"),
         ]),
       ),
       t120,
@@ -1468,16 +1468,16 @@ fn step_8() -> Unit raise {
         fn(x123 : @kernel.Term) -> @kernel.Thm raise { s122(x123) }
       },
       @list.List([
-        @theorems.and_forall_thm(),
-        @theorems.left_and_forall_thm(),
-        @theorems.right_and_forall_thm(),
-        @class.left_or_forall_thm(),
-        @class.right_or_forall_thm(),
-        @theorems.or_exists_thm(),
-        @theorems.left_or_exists_thm(),
-        @theorems.right_or_exists_thm(),
-        @theorems.left_and_exists_thm(),
-        @theorems.right_and_exists_thm(),
+        @theorems.thm("AND_FORALL_THM"),
+        @theorems.thm("LEFT_AND_FORALL_THM"),
+        @theorems.thm("RIGHT_AND_FORALL_THM"),
+        @class.thm("LEFT_OR_FORALL_THM"),
+        @class.thm("RIGHT_OR_FORALL_THM"),
+        @theorems.thm("OR_EXISTS_THM"),
+        @theorems.thm("LEFT_OR_EXISTS_THM"),
+        @theorems.thm("RIGHT_OR_EXISTS_THM"),
+        @theorems.thm("LEFT_AND_EXISTS_THM"),
+        @theorems.thm("RIGHT_AND_EXISTS_THM"),
       ]),
     ),
   )
@@ -1855,7 +1855,7 @@ pub fn assoc_conv(
 fn step_11() -> Unit raise {
   let t144 = @tactics.then_tac(
     @tactics.then_tac(
-      @simp.rewrite_tac(@list.List([@class.exists_thm()])),
+      @simp.rewrite_tac(@list.List([@class.thm("EXISTS_THM")])),
       @tactics.beta_tac,
     ),
     @tactics.refl_tac,
@@ -1889,7 +1889,7 @@ fn step_11() -> Unit raise {
       @lib.map(select_elim_thm, @basics.find_terms(@class.is_select, tm_1)),
     )(tm_1)
   }
-  let pth_1 = @bool.ispec(@term_syntax.parse_term("(P : (A) -> Bool)"), @class.select_ax())
+  let pth_1 = @bool.ispec(@term_syntax.parse_term("(P : (A) -> Bool)"), @class.thm("SELECT_AX"))
   let ptm_1 = @term_syntax.parse_term("(P : (A) -> Bool)")
   let select_ax_thm : (@kernel.Term) -> @kernel.Thm raise = fn(
     x148 : @kernel.Term,
@@ -2058,7 +2058,7 @@ pub fn select_elim_tac(x : @tactics.Goal) -> @tactics.Goalstate raise {
 ///|
 /// LAMBDA_ELIM_CONV
 fn step_12() -> Unit raise {
-  let t164 = @simp.rewrite_tac(@list.List([@class.fun_eq_thm()]))
+  let t164 = @simp.rewrite_tac(@list.List([@class.thm("FUN_EQ_THM")]))
   let pth = @tactics.prove(
     @term_syntax.parse_term("((s : (_) -> _) == ((x : _) => (t : (_) -> _)(x))) == (∀ x : _, s(x) == t(x))"),
     t164,
@@ -2119,7 +2119,7 @@ fn step_12() -> Unit raise {
     }
   }
   let t179 = @simp.simp_tac(
-    @list.List([@theorems.left_forall_imp_thm(), @theorems.exists_refl()]),
+    @list.List([@theorems.thm("LEFT_FORALL_IMP_THM"), @theorems.thm("EXISTS_REFL")]),
   )
   let pth_1 = @tactics.prove(
     @term_syntax.parse_term("(∀ a : _, a == (c : _) → (P : Bool) == (Q : (_) -> Bool)(a)) → P == (∀ a : _, a == c → Q(a))"),
@@ -2447,7 +2447,7 @@ fn step_14() -> Unit raise {
       get_heads(@kernel.freesl(@kernel.hyp(th)), t208, sofar_1)
     }
   }
-  let t209 = @simp.rewrite_tac(@list.List([@trivia.i_thm()]))
+  let t209 = @simp.rewrite_tac(@list.List([@trivia.thm("I_THM")]))
   let th_1 = @tactics.prove(
     @term_syntax.parse_term("∀ f : (A) -> B, ∀ x : A, f(x) == I(f, x)"),
     t209,

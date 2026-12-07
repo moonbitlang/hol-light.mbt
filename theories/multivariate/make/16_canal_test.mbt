@@ -29,800 +29,800 @@ test "Multivariate/canal matches Multivariate/canal.ml" {
   log.capture_stdout()
   // BEGIN generated theorem list
   log.attempt("CLOSED_HALFSPACE_RE_GE", () => {
-    sthm(@canal.closed_halfspace_re_ge())
+    sthm(@canal.thm("CLOSED_HALFSPACE_RE_GE"))
   })
   log.attempt("CLOSED_HALFSPACE_RE_LE", () => {
-    sthm(@canal.closed_halfspace_re_le())
+    sthm(@canal.thm("CLOSED_HALFSPACE_RE_LE"))
   })
   log.attempt("CLOSED_HALFSPACE_RE_EQ", () => {
-    sthm(@canal.closed_halfspace_re_eq())
+    sthm(@canal.thm("CLOSED_HALFSPACE_RE_EQ"))
   })
-  log.attempt("OPEN_HALFSPACE_RE_GT", () => sthm(@canal.open_halfspace_re_gt()))
-  log.attempt("OPEN_HALFSPACE_RE_LT", () => sthm(@canal.open_halfspace_re_lt()))
+  log.attempt("OPEN_HALFSPACE_RE_GT", () => sthm(@canal.thm("OPEN_HALFSPACE_RE_GT")))
+  log.attempt("OPEN_HALFSPACE_RE_LT", () => sthm(@canal.thm("OPEN_HALFSPACE_RE_LT")))
   log.attempt("CLOSED_HALFSPACE_IM_GE", () => {
-    sthm(@canal.closed_halfspace_im_ge())
+    sthm(@canal.thm("CLOSED_HALFSPACE_IM_GE"))
   })
   log.attempt("CLOSED_HALFSPACE_IM_LE", () => {
-    sthm(@canal.closed_halfspace_im_le())
+    sthm(@canal.thm("CLOSED_HALFSPACE_IM_LE"))
   })
   log.attempt("CLOSED_HALFSPACE_IM_EQ", () => {
-    sthm(@canal.closed_halfspace_im_eq())
+    sthm(@canal.thm("CLOSED_HALFSPACE_IM_EQ"))
   })
-  log.attempt("OPEN_HALFSPACE_IM_GT", () => sthm(@canal.open_halfspace_im_gt()))
-  log.attempt("OPEN_HALFSPACE_IM_LT", () => sthm(@canal.open_halfspace_im_lt()))
+  log.attempt("OPEN_HALFSPACE_IM_GT", () => sthm(@canal.thm("OPEN_HALFSPACE_IM_GT")))
+  log.attempt("OPEN_HALFSPACE_IM_LT", () => sthm(@canal.thm("OPEN_HALFSPACE_IM_LT")))
   log.attempt("CONVEX_HALFSPACE_RE_GE", () => {
-    sthm(@canal.convex_halfspace_re_ge())
+    sthm(@canal.thm("CONVEX_HALFSPACE_RE_GE"))
   })
   log.attempt("CONVEX_HALFSPACE_RE_GT", () => {
-    sthm(@canal.convex_halfspace_re_gt())
+    sthm(@canal.thm("CONVEX_HALFSPACE_RE_GT"))
   })
   log.attempt("CONVEX_HALFSPACE_RE_LE", () => {
-    sthm(@canal.convex_halfspace_re_le())
+    sthm(@canal.thm("CONVEX_HALFSPACE_RE_LE"))
   })
   log.attempt("CONVEX_HALFSPACE_RE_LT", () => {
-    sthm(@canal.convex_halfspace_re_lt())
+    sthm(@canal.thm("CONVEX_HALFSPACE_RE_LT"))
   })
   log.attempt("CONVEX_HALFSPACE_IM_GE", () => {
-    sthm(@canal.convex_halfspace_im_ge())
+    sthm(@canal.thm("CONVEX_HALFSPACE_IM_GE"))
   })
   log.attempt("CONVEX_HALFSPACE_IM_GT", () => {
-    sthm(@canal.convex_halfspace_im_gt())
+    sthm(@canal.thm("CONVEX_HALFSPACE_IM_GT"))
   })
   log.attempt("CONVEX_HALFSPACE_IM_LE", () => {
-    sthm(@canal.convex_halfspace_im_le())
+    sthm(@canal.thm("CONVEX_HALFSPACE_IM_LE"))
   })
   log.attempt("CONVEX_HALFSPACE_IM_LT", () => {
-    sthm(@canal.convex_halfspace_im_lt())
+    sthm(@canal.thm("CONVEX_HALFSPACE_IM_LT"))
   })
   log.attempt("CONVEX_HALFSPACE_RE_SGN", () => {
-    sthm(@canal.convex_halfspace_re_sgn())
+    sthm(@canal.thm("CONVEX_HALFSPACE_RE_SGN"))
   })
   log.attempt("CONVEX_HALFSPACE_IM_SGN", () => {
-    sthm(@canal.convex_halfspace_im_sgn())
+    sthm(@canal.thm("CONVEX_HALFSPACE_IM_SGN"))
   })
-  log.attempt("COMPLEX_IN_BALL_0", () => sthm(@canal.complex_in_ball_0()))
-  log.attempt("COMPLEX_IN_CBALL_0", () => sthm(@canal.complex_in_cball_0()))
-  log.attempt("COMPLEX_IN_SPHERE_0", () => sthm(@canal.complex_in_sphere_0()))
-  log.attempt("IN_BALL_RE", () => sthm(@canal.in_ball_re()))
-  log.attempt("IN_BALL_IM", () => sthm(@canal.in_ball_im()))
-  log.attempt("IN_CBALL_RE", () => sthm(@canal.in_cball_re()))
-  log.attempt("IN_CBALL_IM", () => sthm(@canal.in_cball_im()))
-  log.attempt("CLOSED_REAL_SET", () => sthm(@canal.closed_real_set()))
-  log.attempt("CLOSED_REAL", () => sthm(@canal.closed_real()))
-  log.attempt("UNBOUNDED_REAL", () => sthm(@canal.unbounded_real()))
-  log.attempt("CONNECTED_REAL", () => sthm(@canal.connected_real()))
-  log.attempt("PATH_CONNECTED_REAL", () => sthm(@canal.path_connected_real()))
+  log.attempt("COMPLEX_IN_BALL_0", () => sthm(@canal.thm("COMPLEX_IN_BALL_0")))
+  log.attempt("COMPLEX_IN_CBALL_0", () => sthm(@canal.thm("COMPLEX_IN_CBALL_0")))
+  log.attempt("COMPLEX_IN_SPHERE_0", () => sthm(@canal.thm("COMPLEX_IN_SPHERE_0")))
+  log.attempt("IN_BALL_RE", () => sthm(@canal.thm("IN_BALL_RE")))
+  log.attempt("IN_BALL_IM", () => sthm(@canal.thm("IN_BALL_IM")))
+  log.attempt("IN_CBALL_RE", () => sthm(@canal.thm("IN_CBALL_RE")))
+  log.attempt("IN_CBALL_IM", () => sthm(@canal.thm("IN_CBALL_IM")))
+  log.attempt("CLOSED_REAL_SET", () => sthm(@canal.thm("CLOSED_REAL_SET")))
+  log.attempt("CLOSED_REAL", () => sthm(@canal.thm("CLOSED_REAL")))
+  log.attempt("UNBOUNDED_REAL", () => sthm(@canal.thm("UNBOUNDED_REAL")))
+  log.attempt("CONNECTED_REAL", () => sthm(@canal.thm("CONNECTED_REAL")))
+  log.attempt("PATH_CONNECTED_REAL", () => sthm(@canal.thm("PATH_CONNECTED_REAL")))
   log.attempt("TRIVIAL_LIMIT_WITHIN_REAL", () => {
-    sthm(@canal.trivial_limit_within_real())
+    sthm(@canal.thm("TRIVIAL_LIMIT_WITHIN_REAL"))
   })
   log.attempt("UNIFORM_LIM_COMPLEX_MUL", () => {
-    sthm(@canal.uniform_lim_complex_mul())
+    sthm(@canal.thm("UNIFORM_LIM_COMPLEX_MUL"))
   })
   log.attempt("UNIFORM_LIM_COMPLEX_INV", () => {
-    sthm(@canal.uniform_lim_complex_inv())
+    sthm(@canal.thm("UNIFORM_LIM_COMPLEX_INV"))
   })
   log.attempt("UNIFORM_LIM_COMPLEX_DIV", () => {
-    sthm(@canal.uniform_lim_complex_div())
+    sthm(@canal.thm("UNIFORM_LIM_COMPLEX_DIV"))
   })
-  log.attempt("LIM_COMPLEX_MUL", () => sthm(@canal.lim_complex_mul()))
-  log.attempt("LIM_COMPLEX_INV", () => sthm(@canal.lim_complex_inv()))
-  log.attempt("LIM_COMPLEX_DIV", () => sthm(@canal.lim_complex_div()))
-  log.attempt("LIM_COMPLEX_POW", () => sthm(@canal.lim_complex_pow()))
-  log.attempt("LIM_COMPLEX_LMUL", () => sthm(@canal.lim_complex_lmul()))
-  log.attempt("LIM_COMPLEX_RMUL", () => sthm(@canal.lim_complex_rmul()))
-  log.attempt("LIM_CX_LIFT", () => sthm(@canal.lim_cx_lift()))
-  log.attempt("SERIES_CX_LIFT", () => sthm(@canal.series_cx_lift()))
+  log.attempt("LIM_COMPLEX_MUL", () => sthm(@canal.thm("LIM_COMPLEX_MUL")))
+  log.attempt("LIM_COMPLEX_INV", () => sthm(@canal.thm("LIM_COMPLEX_INV")))
+  log.attempt("LIM_COMPLEX_DIV", () => sthm(@canal.thm("LIM_COMPLEX_DIV")))
+  log.attempt("LIM_COMPLEX_POW", () => sthm(@canal.thm("LIM_COMPLEX_POW")))
+  log.attempt("LIM_COMPLEX_LMUL", () => sthm(@canal.thm("LIM_COMPLEX_LMUL")))
+  log.attempt("LIM_COMPLEX_RMUL", () => sthm(@canal.thm("LIM_COMPLEX_RMUL")))
+  log.attempt("LIM_CX_LIFT", () => sthm(@canal.thm("LIM_CX_LIFT")))
+  log.attempt("SERIES_CX_LIFT", () => sthm(@canal.thm("SERIES_CX_LIFT")))
   log.attempt("LIM_INFINITY_POSINFINITY_CX", () => {
-    sthm(@canal.lim_infinity_posinfinity_cx())
+    sthm(@canal.thm("LIM_INFINITY_POSINFINITY_CX"))
   })
-  log.attempt("LIM_NULL_COMPLEX", () => sthm(@canal.lim_null_complex()))
+  log.attempt("LIM_NULL_COMPLEX", () => sthm(@canal.thm("LIM_NULL_COMPLEX")))
   log.attempt("LIM_NULL_COMPLEX_NORM", () => {
-    sthm(@canal.lim_null_complex_norm())
+    sthm(@canal.thm("LIM_NULL_COMPLEX_NORM"))
   })
-  log.attempt("LIM_NULL_COMPLEX_NEG", () => sthm(@canal.lim_null_complex_neg()))
-  log.attempt("LIM_NULL_COMPLEX_ADD", () => sthm(@canal.lim_null_complex_add()))
-  log.attempt("LIM_NULL_COMPLEX_SUB", () => sthm(@canal.lim_null_complex_sub()))
-  log.attempt("LIM_NULL_COMPLEX_MUL", () => sthm(@canal.lim_null_complex_mul()))
+  log.attempt("LIM_NULL_COMPLEX_NEG", () => sthm(@canal.thm("LIM_NULL_COMPLEX_NEG")))
+  log.attempt("LIM_NULL_COMPLEX_ADD", () => sthm(@canal.thm("LIM_NULL_COMPLEX_ADD")))
+  log.attempt("LIM_NULL_COMPLEX_SUB", () => sthm(@canal.thm("LIM_NULL_COMPLEX_SUB")))
+  log.attempt("LIM_NULL_COMPLEX_MUL", () => sthm(@canal.thm("LIM_NULL_COMPLEX_MUL")))
   log.attempt("LIM_NULL_COMPLEX_LMUL", () => {
-    sthm(@canal.lim_null_complex_lmul())
+    sthm(@canal.thm("LIM_NULL_COMPLEX_LMUL"))
   })
   log.attempt("LIM_NULL_COMPLEX_RMUL", () => {
-    sthm(@canal.lim_null_complex_rmul())
+    sthm(@canal.thm("LIM_NULL_COMPLEX_RMUL"))
   })
-  log.attempt("LIM_NULL_COMPLEX_POW", () => sthm(@canal.lim_null_complex_pow()))
-  log.attempt("SUMS_COMPLEX_0", () => sthm(@canal.sums_complex_0()))
+  log.attempt("LIM_NULL_COMPLEX_POW", () => sthm(@canal.thm("LIM_NULL_COMPLEX_POW")))
+  log.attempt("SUMS_COMPLEX_0", () => sthm(@canal.thm("SUMS_COMPLEX_0")))
   log.attempt("LIM_NULL_COMPLEX_RMUL_BOUNDED", () => {
-    sthm(@canal.lim_null_complex_rmul_bounded())
+    sthm(@canal.thm("LIM_NULL_COMPLEX_RMUL_BOUNDED"))
   })
   log.attempt("LIM_NULL_COMPLEX_LMUL_BOUNDED", () => {
-    sthm(@canal.lim_null_complex_lmul_bounded())
+    sthm(@canal.thm("LIM_NULL_COMPLEX_LMUL_BOUNDED"))
   })
-  log.attempt("LIM_RE_UBOUND", () => sthm(@canal.lim_re_ubound()))
-  log.attempt("LIM_RE_LBOUND", () => sthm(@canal.lim_re_lbound()))
-  log.attempt("LIM_IM_UBOUND", () => sthm(@canal.lim_im_ubound()))
-  log.attempt("LIM_IM_LBOUND", () => sthm(@canal.lim_im_lbound()))
+  log.attempt("LIM_RE_UBOUND", () => sthm(@canal.thm("LIM_RE_UBOUND")))
+  log.attempt("LIM_RE_LBOUND", () => sthm(@canal.thm("LIM_RE_LBOUND")))
+  log.attempt("LIM_IM_UBOUND", () => sthm(@canal.thm("LIM_IM_UBOUND")))
+  log.attempt("LIM_IM_LBOUND", () => sthm(@canal.thm("LIM_IM_LBOUND")))
   log.attempt("LIM_COMPLEX_INV_NONDEGENERATE", () => {
-    sthm(@canal.lim_complex_inv_nondegenerate())
+    sthm(@canal.thm("LIM_COMPLEX_INV_NONDEGENERATE"))
   })
-  log.attempt("SERIES_COMPLEX_LMUL", () => sthm(@canal.series_complex_lmul()))
-  log.attempt("SERIES_COMPLEX_RMUL", () => sthm(@canal.series_complex_rmul()))
-  log.attempt("SERIES_COMPLEX_DIV", () => sthm(@canal.series_complex_div()))
+  log.attempt("SERIES_COMPLEX_LMUL", () => sthm(@canal.thm("SERIES_COMPLEX_LMUL")))
+  log.attempt("SERIES_COMPLEX_RMUL", () => sthm(@canal.thm("SERIES_COMPLEX_RMUL")))
+  log.attempt("SERIES_COMPLEX_DIV", () => sthm(@canal.thm("SERIES_COMPLEX_DIV")))
   log.attempt("SUMMABLE_COMPLEX_LMUL", () => {
-    sthm(@canal.summable_complex_lmul())
+    sthm(@canal.thm("SUMMABLE_COMPLEX_LMUL"))
   })
   log.attempt("SUMMABLE_COMPLEX_RMUL", () => {
-    sthm(@canal.summable_complex_rmul())
+    sthm(@canal.thm("SUMMABLE_COMPLEX_RMUL"))
   })
-  log.attempt("SUMMABLE_COMPLEX_DIV", () => sthm(@canal.summable_complex_div()))
-  log.attempt("SERIES_COMPLEX_MUL", () => sthm(@canal.series_complex_mul()))
+  log.attempt("SUMMABLE_COMPLEX_DIV", () => sthm(@canal.thm("SUMMABLE_COMPLEX_DIV")))
+  log.attempt("SERIES_COMPLEX_MUL", () => sthm(@canal.thm("SERIES_COMPLEX_MUL")))
   log.attempt("SERIES_COMPLEX_MUL_UNIQUE", () => {
-    sthm(@canal.series_complex_mul_unique())
+    sthm(@canal.thm("SERIES_COMPLEX_MUL_UNIQUE"))
   })
   log.attempt("SUMMABLE_COMPLEX_MUL_LEFT", () => {
-    sthm(@canal.summable_complex_mul_left())
+    sthm(@canal.thm("SUMMABLE_COMPLEX_MUL_LEFT"))
   })
   log.attempt("SUMMABLE_COMPLEX_MUL_RIGHT", () => {
-    sthm(@canal.summable_complex_mul_right())
+    sthm(@canal.thm("SUMMABLE_COMPLEX_MUL_RIGHT"))
   })
   log.attempt("CONTINUOUS_COMPLEX_MUL", () => {
-    sthm(@canal.continuous_complex_mul())
+    sthm(@canal.thm("CONTINUOUS_COMPLEX_MUL"))
   })
   log.attempt("CONTINUOUS_COMPLEX_LMUL", () => {
-    sthm(@canal.continuous_complex_lmul())
+    sthm(@canal.thm("CONTINUOUS_COMPLEX_LMUL"))
   })
   log.attempt("CONTINUOUS_COMPLEX_RMUL", () => {
-    sthm(@canal.continuous_complex_rmul())
+    sthm(@canal.thm("CONTINUOUS_COMPLEX_RMUL"))
   })
   log.attempt("CONTINUOUS_COMPLEX_INV", () => {
-    sthm(@canal.continuous_complex_inv())
+    sthm(@canal.thm("CONTINUOUS_COMPLEX_INV"))
   })
   log.attempt("CONTINUOUS_COMPLEX_DIV", () => {
-    sthm(@canal.continuous_complex_div())
+    sthm(@canal.thm("CONTINUOUS_COMPLEX_DIV"))
   })
   log.attempt("CONTINUOUS_COMPLEX_POW", () => {
-    sthm(@canal.continuous_complex_pow())
+    sthm(@canal.thm("CONTINUOUS_COMPLEX_POW"))
   })
-  log.attempt("CONTINUOUS_CPRODUCT", () => sthm(@canal.continuous_cproduct()))
+  log.attempt("CONTINUOUS_CPRODUCT", () => sthm(@canal.thm("CONTINUOUS_CPRODUCT")))
   log.attempt("CONTINUOUS_COMPLEX_INV_WITHIN", () => {
-    sthm(@canal.continuous_complex_inv_within())
+    sthm(@canal.thm("CONTINUOUS_COMPLEX_INV_WITHIN"))
   })
   log.attempt("CONTINUOUS_COMPLEX_INV_AT", () => {
-    sthm(@canal.continuous_complex_inv_at())
+    sthm(@canal.thm("CONTINUOUS_COMPLEX_INV_AT"))
   })
   log.attempt("CONTINUOUS_COMPLEX_DIV_WITHIN", () => {
-    sthm(@canal.continuous_complex_div_within())
+    sthm(@canal.thm("CONTINUOUS_COMPLEX_DIV_WITHIN"))
   })
   log.attempt("CONTINUOUS_COMPLEX_DIV_AT", () => {
-    sthm(@canal.continuous_complex_div_at())
+    sthm(@canal.thm("CONTINUOUS_COMPLEX_DIV_AT"))
   })
   log.attempt("CONTINUOUS_ON_COMPLEX_MUL", () => {
-    sthm(@canal.continuous_on_complex_mul())
+    sthm(@canal.thm("CONTINUOUS_ON_COMPLEX_MUL"))
   })
   log.attempt("CONTINUOUS_ON_COMPLEX_LMUL", () => {
-    sthm(@canal.continuous_on_complex_lmul())
+    sthm(@canal.thm("CONTINUOUS_ON_COMPLEX_LMUL"))
   })
   log.attempt("CONTINUOUS_ON_COMPLEX_RMUL", () => {
-    sthm(@canal.continuous_on_complex_rmul())
+    sthm(@canal.thm("CONTINUOUS_ON_COMPLEX_RMUL"))
   })
   log.attempt("CONTINUOUS_ON_COMPLEX_INV", () => {
-    sthm(@canal.continuous_on_complex_inv())
+    sthm(@canal.thm("CONTINUOUS_ON_COMPLEX_INV"))
   })
   log.attempt("CONTINUOUS_ON_COMPLEX_DIV", () => {
-    sthm(@canal.continuous_on_complex_div())
+    sthm(@canal.thm("CONTINUOUS_ON_COMPLEX_DIV"))
   })
   log.attempt("CONTINUOUS_ON_COMPLEX_POW", () => {
-    sthm(@canal.continuous_on_complex_pow())
+    sthm(@canal.thm("CONTINUOUS_ON_COMPLEX_POW"))
   })
   log.attempt("CONTINUOUS_ON_CPRODUCT", () => {
-    sthm(@canal.continuous_on_cproduct())
+    sthm(@canal.thm("CONTINUOUS_ON_CPRODUCT"))
   })
   log.attempt("UNIFORMLY_CONTINUOUS_ON_COMPLEX_MUL", () => {
-    sthm(@canal.uniformly_continuous_on_complex_mul())
+    sthm(@canal.thm("UNIFORMLY_CONTINUOUS_ON_COMPLEX_MUL"))
   })
   log.attempt("UNIFORMLY_CONTINUOUS_ON_COMPLEX_LMUL", () => {
-    sthm(@canal.uniformly_continuous_on_complex_lmul())
+    sthm(@canal.thm("UNIFORMLY_CONTINUOUS_ON_COMPLEX_LMUL"))
   })
   log.attempt("UNIFORMLY_CONTINUOUS_ON_COMPLEX_RMUL", () => {
-    sthm(@canal.uniformly_continuous_on_complex_rmul())
+    sthm(@canal.thm("UNIFORMLY_CONTINUOUS_ON_COMPLEX_RMUL"))
   })
   log.attempt("CONTINUOUS_AT_CX_NORM", () => {
-    sthm(@canal.continuous_at_cx_norm())
+    sthm(@canal.thm("CONTINUOUS_AT_CX_NORM"))
   })
   log.attempt("CONTINUOUS_WITHIN_CX_NORM", () => {
-    sthm(@canal.continuous_within_cx_norm())
+    sthm(@canal.thm("CONTINUOUS_WITHIN_CX_NORM"))
   })
   log.attempt("CONTINUOUS_ON_CX_NORM", () => {
-    sthm(@canal.continuous_on_cx_norm())
+    sthm(@canal.thm("CONTINUOUS_ON_CX_NORM"))
   })
-  log.attempt("CONTINUOUS_AT_CX_DOT", () => sthm(@canal.continuous_at_cx_dot()))
+  log.attempt("CONTINUOUS_AT_CX_DOT", () => sthm(@canal.thm("CONTINUOUS_AT_CX_DOT")))
   log.attempt("CONTINUOUS_WITHIN_CX_DOT", () => {
-    sthm(@canal.continuous_within_cx_dot())
+    sthm(@canal.thm("CONTINUOUS_WITHIN_CX_DOT"))
   })
-  log.attempt("CONTINUOUS_ON_CX_DOT", () => sthm(@canal.continuous_on_cx_dot()))
-  log.attempt("CONTINUOUS_CX_DROP", () => sthm(@canal.continuous_cx_drop()))
+  log.attempt("CONTINUOUS_ON_CX_DOT", () => sthm(@canal.thm("CONTINUOUS_ON_CX_DOT")))
+  log.attempt("CONTINUOUS_CX_DROP", () => sthm(@canal.thm("CONTINUOUS_CX_DROP")))
   log.attempt("CONTINUOUS_ON_CX_DROP", () => {
-    sthm(@canal.continuous_on_cx_drop())
+    sthm(@canal.thm("CONTINUOUS_ON_CX_DROP"))
   })
-  log.attempt("CONTINUOUS_CX_LIFT", () => sthm(@canal.continuous_cx_lift()))
+  log.attempt("CONTINUOUS_CX_LIFT", () => sthm(@canal.thm("CONTINUOUS_CX_LIFT")))
   log.attempt("CONTINUOUS_ON_CX_LIFT", () => {
-    sthm(@canal.continuous_on_cx_lift())
+    sthm(@canal.thm("CONTINUOUS_ON_CX_LIFT"))
   })
-  log.attempt("LINEAR_CX_RE", () => sthm(@canal.linear_cx_re()))
-  log.attempt("CONTINUOUS_AT_CX_RE", () => sthm(@canal.continuous_at_cx_re()))
-  log.attempt("CONTINUOUS_ON_CX_RE", () => sthm(@canal.continuous_on_cx_re()))
-  log.attempt("LINEAR_CX_IM", () => sthm(@canal.linear_cx_im()))
-  log.attempt("CONTINUOUS_AT_CX_IM", () => sthm(@canal.continuous_at_cx_im()))
-  log.attempt("CONTINUOUS_ON_CX_IM", () => sthm(@canal.continuous_on_cx_im()))
+  log.attempt("LINEAR_CX_RE", () => sthm(@canal.thm("LINEAR_CX_RE")))
+  log.attempt("CONTINUOUS_AT_CX_RE", () => sthm(@canal.thm("CONTINUOUS_AT_CX_RE")))
+  log.attempt("CONTINUOUS_ON_CX_RE", () => sthm(@canal.thm("CONTINUOUS_ON_CX_RE")))
+  log.attempt("LINEAR_CX_IM", () => sthm(@canal.thm("LINEAR_CX_IM")))
+  log.attempt("CONTINUOUS_AT_CX_IM", () => sthm(@canal.thm("CONTINUOUS_AT_CX_IM")))
+  log.attempt("CONTINUOUS_ON_CX_IM", () => sthm(@canal.thm("CONTINUOUS_ON_CX_IM")))
   log.attempt("has_complex_derivative", () => {
-    sthm(@canal.has_complex_derivative())
+    sthm(@canal.thm("has_complex_derivative"))
   })
   log.attempt("complex_differentiable", () => {
-    sthm(@canal.complex_differentiable())
+    sthm(@canal.thm("complex_differentiable"))
   })
-  log.attempt("complex_derivative", () => sthm(@canal.complex_derivative()))
+  log.attempt("complex_derivative", () => sthm(@canal.thm("complex_derivative")))
   log.attempt("higher_complex_derivative", () => {
-    sthm(@canal.higher_complex_derivative())
+    sthm(@canal.thm("higher_complex_derivative"))
   })
-  log.attempt("holomorphic_on", () => sthm(@canal.holomorphic_on()))
-  log.attempt("HOLOMORPHIC_ON_EMPTY", () => sthm(@canal.holomorphic_on_empty()))
+  log.attempt("holomorphic_on", () => sthm(@canal.thm("holomorphic_on")))
+  log.attempt("HOLOMORPHIC_ON_EMPTY", () => sthm(@canal.thm("HOLOMORPHIC_ON_EMPTY")))
   log.attempt("HOLOMORPHIC_ON_DIFFERENTIABLE", () => {
-    sthm(@canal.holomorphic_on_differentiable())
+    sthm(@canal.thm("HOLOMORPHIC_ON_DIFFERENTIABLE"))
   })
-  log.attempt("HOLOMORPHIC_ON_OPEN", () => sthm(@canal.holomorphic_on_open()))
+  log.attempt("HOLOMORPHIC_ON_OPEN", () => sthm(@canal.thm("HOLOMORPHIC_ON_OPEN")))
   log.attempt("HOLOMORPHIC_ON_IMP_DIFFERENTIABLE_WITHIN", () => {
-    sthm(@canal.holomorphic_on_imp_differentiable_within())
+    sthm(@canal.thm("HOLOMORPHIC_ON_IMP_DIFFERENTIABLE_WITHIN"))
   })
   log.attempt("HOLOMORPHIC_ON_IMP_DIFFERENTIABLE_AT", () => {
-    sthm(@canal.holomorphic_on_imp_differentiable_at())
+    sthm(@canal.thm("HOLOMORPHIC_ON_IMP_DIFFERENTIABLE_AT"))
   })
   log.attempt("HAS_COMPLEX_DERIVATIVE_IMP_CONTINUOUS_AT", () => {
-    sthm(@canal.has_complex_derivative_imp_continuous_at())
+    sthm(@canal.thm("HAS_COMPLEX_DERIVATIVE_IMP_CONTINUOUS_AT"))
   })
   log.attempt("HAS_COMPLEX_DERIVATIVE_IMP_CONTINUOUS_WITHIN", () => {
-    sthm(@canal.has_complex_derivative_imp_continuous_within())
+    sthm(@canal.thm("HAS_COMPLEX_DERIVATIVE_IMP_CONTINUOUS_WITHIN"))
   })
   log.attempt("COMPLEX_DIFFERENTIABLE_IMP_DIFFERENTIABLE", () => {
-    sthm(@canal.complex_differentiable_imp_differentiable())
+    sthm(@canal.thm("COMPLEX_DIFFERENTIABLE_IMP_DIFFERENTIABLE"))
   })
   log.attempt("COMPLEX_DIFFERENTIABLE_IMP_CONTINUOUS_AT", () => {
-    sthm(@canal.complex_differentiable_imp_continuous_at())
+    sthm(@canal.thm("COMPLEX_DIFFERENTIABLE_IMP_CONTINUOUS_AT"))
   })
   log.attempt("COMPLEX_DIFFERENTIABLE_IMP_CONTINUOUS_WITHIN", () => {
-    sthm(@canal.complex_differentiable_imp_continuous_within())
+    sthm(@canal.thm("COMPLEX_DIFFERENTIABLE_IMP_CONTINUOUS_WITHIN"))
   })
   log.attempt("HOLOMORPHIC_ON_IMP_CONTINUOUS_ON", () => {
-    sthm(@canal.holomorphic_on_imp_continuous_on())
+    sthm(@canal.thm("HOLOMORPHIC_ON_IMP_CONTINUOUS_ON"))
   })
   log.attempt("HOLOMORPHIC_ON_SUBSET", () => {
-    sthm(@canal.holomorphic_on_subset())
+    sthm(@canal.thm("HOLOMORPHIC_ON_SUBSET"))
   })
   log.attempt("HAS_COMPLEX_DERIVATIVE_WITHIN_SUBSET", () => {
-    sthm(@canal.has_complex_derivative_within_subset())
+    sthm(@canal.thm("HAS_COMPLEX_DERIVATIVE_WITHIN_SUBSET"))
   })
   log.attempt("COMPLEX_DIFFERENTIABLE_WITHIN_SUBSET", () => {
-    sthm(@canal.complex_differentiable_within_subset())
+    sthm(@canal.thm("COMPLEX_DIFFERENTIABLE_WITHIN_SUBSET"))
   })
   log.attempt("HAS_COMPLEX_DERIVATIVE_AT_WITHIN", () => {
-    sthm(@canal.has_complex_derivative_at_within())
+    sthm(@canal.thm("HAS_COMPLEX_DERIVATIVE_AT_WITHIN"))
   })
   log.attempt("HAS_COMPLEX_DERIVATIVE_WITHIN_OPEN", () => {
-    sthm(@canal.has_complex_derivative_within_open())
+    sthm(@canal.thm("HAS_COMPLEX_DERIVATIVE_WITHIN_OPEN"))
   })
   log.attempt("COMPLEX_DIFFERENTIABLE_AT_WITHIN", () => {
-    sthm(@canal.complex_differentiable_at_within())
+    sthm(@canal.thm("COMPLEX_DIFFERENTIABLE_AT_WITHIN"))
   })
   log.attempt("HAS_COMPLEX_DERIVATIVE_TRANSFORM_WITHIN", () => {
-    sthm(@canal.has_complex_derivative_transform_within())
+    sthm(@canal.thm("HAS_COMPLEX_DERIVATIVE_TRANSFORM_WITHIN"))
   })
   log.attempt("HAS_COMPLEX_DERIVATIVE_TRANSFORM_WITHIN_OPEN", () => {
-    sthm(@canal.has_complex_derivative_transform_within_open())
+    sthm(@canal.thm("HAS_COMPLEX_DERIVATIVE_TRANSFORM_WITHIN_OPEN"))
   })
   log.attempt("HAS_COMPLEX_DERIVATIVE_TRANSFORM_AT", () => {
-    sthm(@canal.has_complex_derivative_transform_at())
+    sthm(@canal.thm("HAS_COMPLEX_DERIVATIVE_TRANSFORM_AT"))
   })
   log.attempt("HAS_COMPLEX_DERIVATIVE_ZERO_CONSTANT", () => {
-    sthm(@canal.has_complex_derivative_zero_constant())
+    sthm(@canal.thm("HAS_COMPLEX_DERIVATIVE_ZERO_CONSTANT"))
   })
   log.attempt("HAS_COMPLEX_DERIVATIVE_ZERO_UNIQUE", () => {
-    sthm(@canal.has_complex_derivative_zero_unique())
+    sthm(@canal.thm("HAS_COMPLEX_DERIVATIVE_ZERO_UNIQUE"))
   })
   log.attempt("HAS_COMPLEX_DERIVATIVE_ZERO_CONNECTED_CONSTANT", () => {
-    sthm(@canal.has_complex_derivative_zero_connected_constant())
+    sthm(@canal.thm("HAS_COMPLEX_DERIVATIVE_ZERO_CONNECTED_CONSTANT"))
   })
   log.attempt("HAS_COMPLEX_DERIVATIVE_ZERO_CONNECTED_UNIQUE", () => {
-    sthm(@canal.has_complex_derivative_zero_connected_unique())
+    sthm(@canal.thm("HAS_COMPLEX_DERIVATIVE_ZERO_CONNECTED_UNIQUE"))
   })
   log.attempt("COMPLEX_DIFF_CHAIN_WITHIN", () => {
-    sthm(@canal.complex_diff_chain_within())
+    sthm(@canal.thm("COMPLEX_DIFF_CHAIN_WITHIN"))
   })
   log.attempt("COMPLEX_DIFF_CHAIN_AT", () => {
-    sthm(@canal.complex_diff_chain_at())
+    sthm(@canal.thm("COMPLEX_DIFF_CHAIN_AT"))
   })
   log.attempt("HAS_COMPLEX_DERIVATIVE_CHAIN", () => {
-    sthm(@canal.has_complex_derivative_chain())
+    sthm(@canal.thm("HAS_COMPLEX_DERIVATIVE_CHAIN"))
   })
   log.attempt("HAS_COMPLEX_DERIVATIVE_CHAIN_UNIV", () => {
-    sthm(@canal.has_complex_derivative_chain_univ())
+    sthm(@canal.thm("HAS_COMPLEX_DERIVATIVE_CHAIN_UNIV"))
   })
   log.attempt("COMPLEX_DERIVATIVE_UNIQUE_AT", () => {
-    sthm(@canal.complex_derivative_unique_at())
+    sthm(@canal.thm("COMPLEX_DERIVATIVE_UNIQUE_AT"))
   })
   log.attempt("HIGHER_COMPLEX_DERIVATIVE_1", () => {
-    sthm(@canal.higher_complex_derivative_1())
+    sthm(@canal.thm("HIGHER_COMPLEX_DERIVATIVE_1"))
   })
   log.attempt("HAS_COMPLEX_DERIVATIVE_WITHIN", () => {
-    sthm(@canal.has_complex_derivative_within())
+    sthm(@canal.thm("HAS_COMPLEX_DERIVATIVE_WITHIN"))
   })
   log.attempt("HAS_COMPLEX_DERIVATIVE_AT", () => {
-    sthm(@canal.has_complex_derivative_at())
+    sthm(@canal.thm("HAS_COMPLEX_DERIVATIVE_AT"))
   })
   log.attempt("HAS_DERIVATIVE_COMPLEX_CMUL", () => {
-    sthm(@canal.has_derivative_complex_cmul())
+    sthm(@canal.thm("HAS_DERIVATIVE_COMPLEX_CMUL"))
   })
   log.attempt("HAS_COMPLEX_DERIVATIVE_LINEAR", () => {
-    sthm(@canal.has_complex_derivative_linear())
+    sthm(@canal.thm("HAS_COMPLEX_DERIVATIVE_LINEAR"))
   })
   log.attempt("HAS_COMPLEX_DERIVATIVE_LMUL_WITHIN", () => {
-    sthm(@canal.has_complex_derivative_lmul_within())
+    sthm(@canal.thm("HAS_COMPLEX_DERIVATIVE_LMUL_WITHIN"))
   })
   log.attempt("HAS_COMPLEX_DERIVATIVE_LMUL_AT", () => {
-    sthm(@canal.has_complex_derivative_lmul_at())
+    sthm(@canal.thm("HAS_COMPLEX_DERIVATIVE_LMUL_AT"))
   })
   log.attempt("HAS_COMPLEX_DERIVATIVE_RMUL_WITHIN", () => {
-    sthm(@canal.has_complex_derivative_rmul_within())
+    sthm(@canal.thm("HAS_COMPLEX_DERIVATIVE_RMUL_WITHIN"))
   })
   log.attempt("HAS_COMPLEX_DERIVATIVE_RMUL_AT", () => {
-    sthm(@canal.has_complex_derivative_rmul_at())
+    sthm(@canal.thm("HAS_COMPLEX_DERIVATIVE_RMUL_AT"))
   })
   log.attempt("HAS_COMPLEX_DERIVATIVE_CDIV_WITHIN", () => {
-    sthm(@canal.has_complex_derivative_cdiv_within())
+    sthm(@canal.thm("HAS_COMPLEX_DERIVATIVE_CDIV_WITHIN"))
   })
   log.attempt("HAS_COMPLEX_DERIVATIVE_CDIV_AT", () => {
-    sthm(@canal.has_complex_derivative_cdiv_at())
+    sthm(@canal.thm("HAS_COMPLEX_DERIVATIVE_CDIV_AT"))
   })
   log.attempt("HAS_COMPLEX_DERIVATIVE_ID", () => {
-    sthm(@canal.has_complex_derivative_id())
+    sthm(@canal.thm("HAS_COMPLEX_DERIVATIVE_ID"))
   })
   log.attempt("HAS_COMPLEX_DERIVATIVE_CONST", () => {
-    sthm(@canal.has_complex_derivative_const())
+    sthm(@canal.thm("HAS_COMPLEX_DERIVATIVE_CONST"))
   })
   log.attempt("HAS_COMPLEX_DERIVATIVE_NEG", () => {
-    sthm(@canal.has_complex_derivative_neg())
+    sthm(@canal.thm("HAS_COMPLEX_DERIVATIVE_NEG"))
   })
   log.attempt("HAS_COMPLEX_DERIVATIVE_ADD", () => {
-    sthm(@canal.has_complex_derivative_add())
+    sthm(@canal.thm("HAS_COMPLEX_DERIVATIVE_ADD"))
   })
   log.attempt("HAS_COMPLEX_DERIVATIVE_SUB", () => {
-    sthm(@canal.has_complex_derivative_sub())
+    sthm(@canal.thm("HAS_COMPLEX_DERIVATIVE_SUB"))
   })
   log.attempt("HAS_COMPLEX_DERIVATIVE_MUL_WITHIN", () => {
-    sthm(@canal.has_complex_derivative_mul_within())
+    sthm(@canal.thm("HAS_COMPLEX_DERIVATIVE_MUL_WITHIN"))
   })
   log.attempt("HAS_COMPLEX_DERIVATIVE_MUL_AT", () => {
-    sthm(@canal.has_complex_derivative_mul_at())
+    sthm(@canal.thm("HAS_COMPLEX_DERIVATIVE_MUL_AT"))
   })
   log.attempt("HAS_COMPLEX_DERIVATIVE_POW_WITHIN", () => {
-    sthm(@canal.has_complex_derivative_pow_within())
+    sthm(@canal.thm("HAS_COMPLEX_DERIVATIVE_POW_WITHIN"))
   })
   log.attempt("HAS_COMPLEX_DERIVATIVE_POW_AT", () => {
-    sthm(@canal.has_complex_derivative_pow_at())
+    sthm(@canal.thm("HAS_COMPLEX_DERIVATIVE_POW_AT"))
   })
   log.attempt("HAS_COMPLEX_DERIVATIVE_INV_BASIC", () => {
-    sthm(@canal.has_complex_derivative_inv_basic())
+    sthm(@canal.thm("HAS_COMPLEX_DERIVATIVE_INV_BASIC"))
   })
   log.attempt("HAS_COMPLEX_DERIVATIVE_INV_WITHIN", () => {
-    sthm(@canal.has_complex_derivative_inv_within())
+    sthm(@canal.thm("HAS_COMPLEX_DERIVATIVE_INV_WITHIN"))
   })
   log.attempt("HAS_COMPLEX_DERIVATIVE_INV_AT", () => {
-    sthm(@canal.has_complex_derivative_inv_at())
+    sthm(@canal.thm("HAS_COMPLEX_DERIVATIVE_INV_AT"))
   })
   log.attempt("HAS_COMPLEX_DERIVATIVE_DIV_WITHIN", () => {
-    sthm(@canal.has_complex_derivative_div_within())
+    sthm(@canal.thm("HAS_COMPLEX_DERIVATIVE_DIV_WITHIN"))
   })
   log.attempt("HAS_COMPLEX_DERIVATIVE_DIV_AT", () => {
-    sthm(@canal.has_complex_derivative_div_at())
+    sthm(@canal.thm("HAS_COMPLEX_DERIVATIVE_DIV_AT"))
   })
   log.attempt("HAS_COMPLEX_DERIVATIVE_VSUM", () => {
-    sthm(@canal.has_complex_derivative_vsum())
+    sthm(@canal.thm("HAS_COMPLEX_DERIVATIVE_VSUM"))
   })
   log.attempt("COMPLEX_DIFFERENTIABLE_LINEAR", () => {
-    sthm(@canal.complex_differentiable_linear())
+    sthm(@canal.thm("COMPLEX_DIFFERENTIABLE_LINEAR"))
   })
   log.attempt("COMPLEX_DIFFERENTIABLE_CONST", () => {
-    sthm(@canal.complex_differentiable_const())
+    sthm(@canal.thm("COMPLEX_DIFFERENTIABLE_CONST"))
   })
   log.attempt("COMPLEX_DIFFERENTIABLE_ID", () => {
-    sthm(@canal.complex_differentiable_id())
+    sthm(@canal.thm("COMPLEX_DIFFERENTIABLE_ID"))
   })
   log.attempt("COMPLEX_DIFFERENTIABLE_NEG", () => {
-    sthm(@canal.complex_differentiable_neg())
+    sthm(@canal.thm("COMPLEX_DIFFERENTIABLE_NEG"))
   })
   log.attempt("COMPLEX_DIFFERENTIABLE_ADD", () => {
-    sthm(@canal.complex_differentiable_add())
+    sthm(@canal.thm("COMPLEX_DIFFERENTIABLE_ADD"))
   })
   log.attempt("COMPLEX_DIFFERENTIABLE_SUB", () => {
-    sthm(@canal.complex_differentiable_sub())
+    sthm(@canal.thm("COMPLEX_DIFFERENTIABLE_SUB"))
   })
   log.attempt("COMPLEX_DIFFERENTIABLE_INV_WITHIN", () => {
-    sthm(@canal.complex_differentiable_inv_within())
+    sthm(@canal.thm("COMPLEX_DIFFERENTIABLE_INV_WITHIN"))
   })
   log.attempt("COMPLEX_DIFFERENTIABLE_MUL_WITHIN", () => {
-    sthm(@canal.complex_differentiable_mul_within())
+    sthm(@canal.thm("COMPLEX_DIFFERENTIABLE_MUL_WITHIN"))
   })
   log.attempt("COMPLEX_DIFFERENTIABLE_DIV_WITHIN", () => {
-    sthm(@canal.complex_differentiable_div_within())
+    sthm(@canal.thm("COMPLEX_DIFFERENTIABLE_DIV_WITHIN"))
   })
   log.attempt("COMPLEX_DIFFERENTIABLE_POW_WITHIN", () => {
-    sthm(@canal.complex_differentiable_pow_within())
+    sthm(@canal.thm("COMPLEX_DIFFERENTIABLE_POW_WITHIN"))
   })
   log.attempt("COMPLEX_DIFFERENTIABLE_CPRODUCT_WITHIN", () => {
-    sthm(@canal.complex_differentiable_cproduct_within())
+    sthm(@canal.thm("COMPLEX_DIFFERENTIABLE_CPRODUCT_WITHIN"))
   })
   log.attempt("COMPLEX_DIFFERENTIABLE_TRANSFORM_WITHIN", () => {
-    sthm(@canal.complex_differentiable_transform_within())
+    sthm(@canal.thm("COMPLEX_DIFFERENTIABLE_TRANSFORM_WITHIN"))
   })
   log.attempt("HOLOMORPHIC_TRANSFORM", () => {
-    sthm(@canal.holomorphic_transform())
+    sthm(@canal.thm("HOLOMORPHIC_TRANSFORM"))
   })
-  log.attempt("HOLOMORPHIC_EQ", () => sthm(@canal.holomorphic_eq()))
+  log.attempt("HOLOMORPHIC_EQ", () => sthm(@canal.thm("HOLOMORPHIC_EQ")))
   log.attempt("COMPLEX_DIFFERENTIABLE_INV_AT", () => {
-    sthm(@canal.complex_differentiable_inv_at())
+    sthm(@canal.thm("COMPLEX_DIFFERENTIABLE_INV_AT"))
   })
   log.attempt("COMPLEX_DIFFERENTIABLE_MUL_AT", () => {
-    sthm(@canal.complex_differentiable_mul_at())
+    sthm(@canal.thm("COMPLEX_DIFFERENTIABLE_MUL_AT"))
   })
   log.attempt("COMPLEX_DIFFERENTIABLE_DIV_AT", () => {
-    sthm(@canal.complex_differentiable_div_at())
+    sthm(@canal.thm("COMPLEX_DIFFERENTIABLE_DIV_AT"))
   })
   log.attempt("COMPLEX_DIFFERENTIABLE_POW_AT", () => {
-    sthm(@canal.complex_differentiable_pow_at())
+    sthm(@canal.thm("COMPLEX_DIFFERENTIABLE_POW_AT"))
   })
   log.attempt("COMPLEX_DIFFERENTIABLE_CPRODUCT_AT", () => {
-    sthm(@canal.complex_differentiable_cproduct_at())
+    sthm(@canal.thm("COMPLEX_DIFFERENTIABLE_CPRODUCT_AT"))
   })
   log.attempt("COMPLEX_DIFFERENTIABLE_TRANSFORM_AT", () => {
-    sthm(@canal.complex_differentiable_transform_at())
+    sthm(@canal.thm("COMPLEX_DIFFERENTIABLE_TRANSFORM_AT"))
   })
   log.attempt("COMPLEX_DIFFERENTIABLE_COMPOSE_WITHIN", () => {
-    sthm(@canal.complex_differentiable_compose_within())
+    sthm(@canal.thm("COMPLEX_DIFFERENTIABLE_COMPOSE_WITHIN"))
   })
   log.attempt("COMPLEX_DIFFERENTIABLE_COMPOSE_AT", () => {
-    sthm(@canal.complex_differentiable_compose_at())
+    sthm(@canal.thm("COMPLEX_DIFFERENTIABLE_COMPOSE_AT"))
   })
   log.attempt("COMPLEX_DIFFERENTIABLE_WITHIN_OPEN", () => {
-    sthm(@canal.complex_differentiable_within_open())
+    sthm(@canal.thm("COMPLEX_DIFFERENTIABLE_WITHIN_OPEN"))
   })
   log.attempt("HOLOMORPHIC_ON_LINEAR", () => {
-    sthm(@canal.holomorphic_on_linear())
+    sthm(@canal.thm("HOLOMORPHIC_ON_LINEAR"))
   })
-  log.attempt("HOLOMORPHIC_ON_CONST", () => sthm(@canal.holomorphic_on_const()))
-  log.attempt("HOLOMORPHIC_ON_ID", () => sthm(@canal.holomorphic_on_id()))
+  log.attempt("HOLOMORPHIC_ON_CONST", () => sthm(@canal.thm("HOLOMORPHIC_ON_CONST")))
+  log.attempt("HOLOMORPHIC_ON_ID", () => sthm(@canal.thm("HOLOMORPHIC_ON_ID")))
   log.attempt("HOLOMORPHIC_ON_COMPOSE", () => {
-    sthm(@canal.holomorphic_on_compose())
+    sthm(@canal.thm("HOLOMORPHIC_ON_COMPOSE"))
   })
-  log.attempt("HOLOMORPHIC_ON_NEG", () => sthm(@canal.holomorphic_on_neg()))
-  log.attempt("HOLOMORPHIC_ON_ADD", () => sthm(@canal.holomorphic_on_add()))
-  log.attempt("HOLOMORPHIC_ON_SUB", () => sthm(@canal.holomorphic_on_sub()))
-  log.attempt("HOLOMORPHIC_ON_MUL", () => sthm(@canal.holomorphic_on_mul()))
-  log.attempt("HOLOMORPHIC_ON_LMUL", () => sthm(@canal.holomorphic_on_lmul()))
-  log.attempt("HOLOMORPHIC_ON_RMUL", () => sthm(@canal.holomorphic_on_rmul()))
-  log.attempt("HOLOMORPHIC_ON_INV", () => sthm(@canal.holomorphic_on_inv()))
-  log.attempt("HOLOMORPHIC_ON_DIV", () => sthm(@canal.holomorphic_on_div()))
-  log.attempt("HOLOMORPHIC_ON_POW", () => sthm(@canal.holomorphic_on_pow()))
-  log.attempt("HOLOMORPHIC_ON_VSUM", () => sthm(@canal.holomorphic_on_vsum()))
+  log.attempt("HOLOMORPHIC_ON_NEG", () => sthm(@canal.thm("HOLOMORPHIC_ON_NEG")))
+  log.attempt("HOLOMORPHIC_ON_ADD", () => sthm(@canal.thm("HOLOMORPHIC_ON_ADD")))
+  log.attempt("HOLOMORPHIC_ON_SUB", () => sthm(@canal.thm("HOLOMORPHIC_ON_SUB")))
+  log.attempt("HOLOMORPHIC_ON_MUL", () => sthm(@canal.thm("HOLOMORPHIC_ON_MUL")))
+  log.attempt("HOLOMORPHIC_ON_LMUL", () => sthm(@canal.thm("HOLOMORPHIC_ON_LMUL")))
+  log.attempt("HOLOMORPHIC_ON_RMUL", () => sthm(@canal.thm("HOLOMORPHIC_ON_RMUL")))
+  log.attempt("HOLOMORPHIC_ON_INV", () => sthm(@canal.thm("HOLOMORPHIC_ON_INV")))
+  log.attempt("HOLOMORPHIC_ON_DIV", () => sthm(@canal.thm("HOLOMORPHIC_ON_DIV")))
+  log.attempt("HOLOMORPHIC_ON_POW", () => sthm(@canal.thm("HOLOMORPHIC_ON_POW")))
+  log.attempt("HOLOMORPHIC_ON_VSUM", () => sthm(@canal.thm("HOLOMORPHIC_ON_VSUM")))
   log.attempt("HOLOMORPHIC_ON_CPRODUCT", () => {
-    sthm(@canal.holomorphic_on_cproduct())
+    sthm(@canal.thm("HOLOMORPHIC_ON_CPRODUCT"))
   })
   log.attempt("HOLOMORPHIC_ON_COMPOSE_GEN", () => {
-    sthm(@canal.holomorphic_on_compose_gen())
+    sthm(@canal.thm("HOLOMORPHIC_ON_COMPOSE_GEN"))
   })
   log.attempt("HAS_COMPLEX_DERIVATIVE_DERIVATIVE", () => {
-    sthm(@canal.has_complex_derivative_derivative())
+    sthm(@canal.thm("HAS_COMPLEX_DERIVATIVE_DERIVATIVE"))
   })
   log.attempt("HAS_COMPLEX_DERIVATIVE_DIFFERENTIABLE", () => {
-    sthm(@canal.has_complex_derivative_differentiable())
+    sthm(@canal.thm("HAS_COMPLEX_DERIVATIVE_DIFFERENTIABLE"))
   })
   log.attempt("COMPLEX_DERIVATIVE_CHAIN", () => {
-    sthm(@canal.complex_derivative_chain())
+    sthm(@canal.thm("COMPLEX_DERIVATIVE_CHAIN"))
   })
   log.attempt("COMPLEX_DERIVATIVE_LINEAR", () => {
-    sthm(@canal.complex_derivative_linear())
+    sthm(@canal.thm("COMPLEX_DERIVATIVE_LINEAR"))
   })
   log.attempt("COMPLEX_DERIVATIVE_ID", () => {
-    sthm(@canal.complex_derivative_id())
+    sthm(@canal.thm("COMPLEX_DERIVATIVE_ID"))
   })
   log.attempt("COMPLEX_DERIVATIVE_CONST", () => {
-    sthm(@canal.complex_derivative_const())
+    sthm(@canal.thm("COMPLEX_DERIVATIVE_CONST"))
   })
   log.attempt("COMPLEX_DERIVATIVE_ADD", () => {
-    sthm(@canal.complex_derivative_add())
+    sthm(@canal.thm("COMPLEX_DERIVATIVE_ADD"))
   })
   log.attempt("COMPLEX_DERIVATIVE_SUB", () => {
-    sthm(@canal.complex_derivative_sub())
+    sthm(@canal.thm("COMPLEX_DERIVATIVE_SUB"))
   })
   log.attempt("COMPLEX_DERIVATIVE_MUL", () => {
-    sthm(@canal.complex_derivative_mul())
+    sthm(@canal.thm("COMPLEX_DERIVATIVE_MUL"))
   })
   log.attempt("COMPLEX_DERIVATIVE_LMUL", () => {
-    sthm(@canal.complex_derivative_lmul())
+    sthm(@canal.thm("COMPLEX_DERIVATIVE_LMUL"))
   })
   log.attempt("COMPLEX_DERIVATIVE_RMUL", () => {
-    sthm(@canal.complex_derivative_rmul())
+    sthm(@canal.thm("COMPLEX_DERIVATIVE_RMUL"))
   })
   log.attempt("COMPLEX_DERIVATIVE_TRANSFORM_WITHIN_OPEN", () => {
-    sthm(@canal.complex_derivative_transform_within_open())
+    sthm(@canal.thm("COMPLEX_DERIVATIVE_TRANSFORM_WITHIN_OPEN"))
   })
   log.attempt("COMPLEX_DERIVATIVE_COMPOSE_LINEAR", () => {
-    sthm(@canal.complex_derivative_compose_linear())
+    sthm(@canal.thm("COMPLEX_DERIVATIVE_COMPOSE_LINEAR"))
   })
   log.attempt("HAS_COMPLEX_DERIVATIVE_CARATHEODORY_AT", () => {
-    sthm(@canal.has_complex_derivative_caratheodory_at())
+    sthm(@canal.thm("HAS_COMPLEX_DERIVATIVE_CARATHEODORY_AT"))
   })
   log.attempt("HAS_COMPLEX_DERIVATIVE_CARATHEODORY_WITHIN", () => {
-    sthm(@canal.has_complex_derivative_caratheodory_within())
+    sthm(@canal.thm("HAS_COMPLEX_DERIVATIVE_CARATHEODORY_WITHIN"))
   })
   log.attempt("COMPLEX_DIFFERENTIABLE_CARATHEODORY_AT", () => {
-    sthm(@canal.complex_differentiable_caratheodory_at())
+    sthm(@canal.thm("COMPLEX_DIFFERENTIABLE_CARATHEODORY_AT"))
   })
   log.attempt("COMPLEX_DIFFERENTIABLE_CARATHEODORY_WITHIN", () => {
-    sthm(@canal.complex_differentiable_caratheodory_within())
+    sthm(@canal.thm("COMPLEX_DIFFERENTIABLE_CARATHEODORY_WITHIN"))
   })
-  log.attempt("analytic_on", () => sthm(@canal.analytic_on()))
+  log.attempt("analytic_on", () => sthm(@canal.thm("analytic_on")))
   log.attempt("ANALYTIC_IMP_HOLOMORPHIC", () => {
-    sthm(@canal.analytic_imp_holomorphic())
+    sthm(@canal.thm("ANALYTIC_IMP_HOLOMORPHIC"))
   })
-  log.attempt("ANALYTIC_ON_OPEN", () => sthm(@canal.analytic_on_open()))
+  log.attempt("ANALYTIC_ON_OPEN", () => sthm(@canal.thm("ANALYTIC_ON_OPEN")))
   log.attempt("ANALYTIC_ON_IMP_DIFFERENTIABLE_AT", () => {
-    sthm(@canal.analytic_on_imp_differentiable_at())
+    sthm(@canal.thm("ANALYTIC_ON_IMP_DIFFERENTIABLE_AT"))
   })
-  log.attempt("ANALYTIC_ON_SUBSET", () => sthm(@canal.analytic_on_subset()))
-  log.attempt("ANALYTIC_ON_UNION", () => sthm(@canal.analytic_on_union()))
-  log.attempt("ANALYTIC_ON_UNIONS", () => sthm(@canal.analytic_on_unions()))
+  log.attempt("ANALYTIC_ON_SUBSET", () => sthm(@canal.thm("ANALYTIC_ON_SUBSET")))
+  log.attempt("ANALYTIC_ON_UNION", () => sthm(@canal.thm("ANALYTIC_ON_UNION")))
+  log.attempt("ANALYTIC_ON_UNIONS", () => sthm(@canal.thm("ANALYTIC_ON_UNIONS")))
   log.attempt("ANALYTIC_ON_HOLOMORPHIC", () => {
-    sthm(@canal.analytic_on_holomorphic())
+    sthm(@canal.thm("ANALYTIC_ON_HOLOMORPHIC"))
   })
-  log.attempt("ANALYTIC_ON_LINEAR", () => sthm(@canal.analytic_on_linear()))
-  log.attempt("ANALYTIC_ON_CONST", () => sthm(@canal.analytic_on_const()))
-  log.attempt("ANALYTIC_ON_ID", () => sthm(@canal.analytic_on_id()))
-  log.attempt("ANALYTIC_ON_COMPOSE", () => sthm(@canal.analytic_on_compose()))
+  log.attempt("ANALYTIC_ON_LINEAR", () => sthm(@canal.thm("ANALYTIC_ON_LINEAR")))
+  log.attempt("ANALYTIC_ON_CONST", () => sthm(@canal.thm("ANALYTIC_ON_CONST")))
+  log.attempt("ANALYTIC_ON_ID", () => sthm(@canal.thm("ANALYTIC_ON_ID")))
+  log.attempt("ANALYTIC_ON_COMPOSE", () => sthm(@canal.thm("ANALYTIC_ON_COMPOSE")))
   log.attempt("ANALYTIC_ON_COMPOSE_GEN", () => {
-    sthm(@canal.analytic_on_compose_gen())
+    sthm(@canal.thm("ANALYTIC_ON_COMPOSE_GEN"))
   })
-  log.attempt("ANALYTIC_ON_NEG", () => sthm(@canal.analytic_on_neg()))
-  log.attempt("ANALYTIC_ON_ADD", () => sthm(@canal.analytic_on_add()))
-  log.attempt("ANALYTIC_ON_SUB", () => sthm(@canal.analytic_on_sub()))
-  log.attempt("ANALYTIC_ON_MUL", () => sthm(@canal.analytic_on_mul()))
-  log.attempt("ANALYTIC_ON_INV", () => sthm(@canal.analytic_on_inv()))
-  log.attempt("ANALYTIC_ON_DIV", () => sthm(@canal.analytic_on_div()))
-  log.attempt("ANALYTIC_ON_POW", () => sthm(@canal.analytic_on_pow()))
-  log.attempt("ANALYTIC_ON_VSUM", () => sthm(@canal.analytic_on_vsum()))
-  log.attempt("ANALYTIC_AT_BALL", () => sthm(@canal.analytic_at_ball()))
-  log.attempt("ANALYTIC_AT", () => sthm(@canal.analytic_at()))
+  log.attempt("ANALYTIC_ON_NEG", () => sthm(@canal.thm("ANALYTIC_ON_NEG")))
+  log.attempt("ANALYTIC_ON_ADD", () => sthm(@canal.thm("ANALYTIC_ON_ADD")))
+  log.attempt("ANALYTIC_ON_SUB", () => sthm(@canal.thm("ANALYTIC_ON_SUB")))
+  log.attempt("ANALYTIC_ON_MUL", () => sthm(@canal.thm("ANALYTIC_ON_MUL")))
+  log.attempt("ANALYTIC_ON_INV", () => sthm(@canal.thm("ANALYTIC_ON_INV")))
+  log.attempt("ANALYTIC_ON_DIV", () => sthm(@canal.thm("ANALYTIC_ON_DIV")))
+  log.attempt("ANALYTIC_ON_POW", () => sthm(@canal.thm("ANALYTIC_ON_POW")))
+  log.attempt("ANALYTIC_ON_VSUM", () => sthm(@canal.thm("ANALYTIC_ON_VSUM")))
+  log.attempt("ANALYTIC_AT_BALL", () => sthm(@canal.thm("ANALYTIC_AT_BALL")))
+  log.attempt("ANALYTIC_AT", () => sthm(@canal.thm("ANALYTIC_AT")))
   log.attempt("ANALYTIC_ON_ANALYTIC_AT", () => {
-    sthm(@canal.analytic_on_analytic_at())
+    sthm(@canal.thm("ANALYTIC_ON_ANALYTIC_AT"))
   })
-  log.attempt("ANALYTIC_AT_TWO", () => sthm(@canal.analytic_at_two()))
-  log.attempt("ANALYTIC_AT_ADD", () => sthm(@canal.analytic_at_add()))
-  log.attempt("ANALYTIC_AT_SUB", () => sthm(@canal.analytic_at_sub()))
-  log.attempt("ANALYTIC_AT_MUL", () => sthm(@canal.analytic_at_mul()))
-  log.attempt("ANALYTIC_AT_POW", () => sthm(@canal.analytic_at_pow()))
+  log.attempt("ANALYTIC_AT_TWO", () => sthm(@canal.thm("ANALYTIC_AT_TWO")))
+  log.attempt("ANALYTIC_AT_ADD", () => sthm(@canal.thm("ANALYTIC_AT_ADD")))
+  log.attempt("ANALYTIC_AT_SUB", () => sthm(@canal.thm("ANALYTIC_AT_SUB")))
+  log.attempt("ANALYTIC_AT_MUL", () => sthm(@canal.thm("ANALYTIC_AT_MUL")))
+  log.attempt("ANALYTIC_AT_POW", () => sthm(@canal.thm("ANALYTIC_AT_POW")))
   log.attempt("COMPLEX_DERIVATIVE_ADD_AT", () => {
-    sthm(@canal.complex_derivative_add_at())
+    sthm(@canal.thm("COMPLEX_DERIVATIVE_ADD_AT"))
   })
   log.attempt("COMPLEX_DERIVATIVE_SUB_AT", () => {
-    sthm(@canal.complex_derivative_sub_at())
+    sthm(@canal.thm("COMPLEX_DERIVATIVE_SUB_AT"))
   })
   log.attempt("COMPLEX_DERIVATIVE_MUL_AT", () => {
-    sthm(@canal.complex_derivative_mul_at())
+    sthm(@canal.thm("COMPLEX_DERIVATIVE_MUL_AT"))
   })
   log.attempt("COMPLEX_DERIVATIVE_LMUL_AT", () => {
-    sthm(@canal.complex_derivative_lmul_at())
+    sthm(@canal.thm("COMPLEX_DERIVATIVE_LMUL_AT"))
   })
   log.attempt("COMPLEX_DERIVATIVE_RMUL_AT", () => {
-    sthm(@canal.complex_derivative_rmul_at())
+    sthm(@canal.thm("COMPLEX_DERIVATIVE_RMUL_AT"))
   })
   log.attempt("HAS_VECTOR_DERIVATIVE_REAL_COMPLEX", () => {
-    sthm(@canal.has_vector_derivative_real_complex())
+    sthm(@canal.thm("HAS_VECTOR_DERIVATIVE_REAL_COMPLEX"))
   })
   log.attempt("DIFFERENTIABLE_REAL_COMPLEX", () => {
-    sthm(@canal.differentiable_real_complex())
+    sthm(@canal.thm("DIFFERENTIABLE_REAL_COMPLEX"))
   })
   log.attempt("HAS_COMPLEX_DERIVATIVE_SEQUENCE", () => {
-    sthm(@canal.has_complex_derivative_sequence())
+    sthm(@canal.thm("HAS_COMPLEX_DERIVATIVE_SEQUENCE"))
   })
   log.attempt("HAS_COMPLEX_DERIVATIVE_SERIES", () => {
-    sthm(@canal.has_complex_derivative_series())
+    sthm(@canal.thm("HAS_COMPLEX_DERIVATIVE_SERIES"))
   })
   log.attempt("COMPLEX_DIFFERENTIABLE_BOUND", () => {
-    sthm(@canal.complex_differentiable_bound())
+    sthm(@canal.thm("COMPLEX_DIFFERENTIABLE_BOUND"))
   })
   log.attempt("HAS_COMPLEX_DERIVATIVE_INVERSE_BASIC", () => {
-    sthm(@canal.has_complex_derivative_inverse_basic())
+    sthm(@canal.thm("HAS_COMPLEX_DERIVATIVE_INVERSE_BASIC"))
   })
   log.attempt("HAS_COMPLEX_DERIVATIVE_INVERSE_STRONG", () => {
-    sthm(@canal.has_complex_derivative_inverse_strong())
+    sthm(@canal.thm("HAS_COMPLEX_DERIVATIVE_INVERSE_STRONG"))
   })
   log.attempt("HAS_COMPLEX_DERIVATIVE_INVERSE_STRONG_X", () => {
-    sthm(@canal.has_complex_derivative_inverse_strong_x())
+    sthm(@canal.thm("HAS_COMPLEX_DERIVATIVE_INVERSE_STRONG_X"))
   })
-  log.attempt("CAUCHY_RIEMANN", () => sthm(@canal.cauchy_riemann()))
+  log.attempt("CAUCHY_RIEMANN", () => sthm(@canal.thm("CAUCHY_RIEMANN")))
   log.attempt("COMPLEX_DERIVATIVE_JACOBIAN", () => {
-    sthm(@canal.complex_derivative_jacobian())
+    sthm(@canal.thm("COMPLEX_DERIVATIVE_JACOBIAN"))
   })
   log.attempt("JACOBIAN_COMPLEX_DERIVATIVE", () => {
-    sthm(@canal.jacobian_complex_derivative())
+    sthm(@canal.thm("JACOBIAN_COMPLEX_DERIVATIVE"))
   })
   log.attempt("COMPLEX_DIFFERENTIABLE_EQ_CONFORMAL", () => {
-    sthm(@canal.complex_differentiable_eq_conformal())
+    sthm(@canal.thm("COMPLEX_DIFFERENTIABLE_EQ_CONFORMAL"))
   })
   log.attempt("HOLOMORPHIC_CONSTANT_RE", () => {
-    sthm(@canal.holomorphic_constant_re())
+    sthm(@canal.thm("HOLOMORPHIC_CONSTANT_RE"))
   })
   log.attempt("HOLOMORPHIC_CONSTANT_IM", () => {
-    sthm(@canal.holomorphic_constant_im())
+    sthm(@canal.thm("HOLOMORPHIC_CONSTANT_IM"))
   })
-  log.attempt("COMPLEX_TAYLOR", () => sthm(@canal.complex_taylor()))
-  log.attempt("COMPLEX_MVT", () => sthm(@canal.complex_mvt()))
-  log.attempt("COMPLEX_MVT_LINE", () => sthm(@canal.complex_mvt_line()))
-  log.attempt("COMPLEX_TAYLOR_MVT", () => sthm(@canal.complex_taylor_mvt()))
-  log.attempt("LIM_CNJ", () => sthm(@canal.lim_cnj()))
-  log.attempt("SUMS_CNJ", () => sthm(@canal.sums_cnj()))
+  log.attempt("COMPLEX_TAYLOR", () => sthm(@canal.thm("COMPLEX_TAYLOR")))
+  log.attempt("COMPLEX_MVT", () => sthm(@canal.thm("COMPLEX_MVT")))
+  log.attempt("COMPLEX_MVT_LINE", () => sthm(@canal.thm("COMPLEX_MVT_LINE")))
+  log.attempt("COMPLEX_TAYLOR_MVT", () => sthm(@canal.thm("COMPLEX_TAYLOR_MVT")))
+  log.attempt("LIM_CNJ", () => sthm(@canal.thm("LIM_CNJ")))
+  log.attempt("SUMS_CNJ", () => sthm(@canal.thm("SUMS_CNJ")))
   log.attempt("CONTINUOUS_WITHIN_CNJ", () => {
-    sthm(@canal.continuous_within_cnj())
+    sthm(@canal.thm("CONTINUOUS_WITHIN_CNJ"))
   })
-  log.attempt("CONTINUOUS_AT_CNJ", () => sthm(@canal.continuous_at_cnj()))
-  log.attempt("CONTINUOUS_ON_CNJ", () => sthm(@canal.continuous_on_cnj()))
-  log.attempt("REAL_LIM", () => sthm(@canal.real_lim()))
+  log.attempt("CONTINUOUS_AT_CNJ", () => sthm(@canal.thm("CONTINUOUS_AT_CNJ")))
+  log.attempt("CONTINUOUS_ON_CNJ", () => sthm(@canal.thm("CONTINUOUS_ON_CNJ")))
+  log.attempt("REAL_LIM", () => sthm(@canal.thm("REAL_LIM")))
   log.attempt("REAL_LIM_SEQUENTIALLY", () => {
-    sthm(@canal.real_lim_sequentially())
+    sthm(@canal.thm("REAL_LIM_SEQUENTIALLY"))
   })
-  log.attempt("REAL_SERIES", () => sthm(@canal.real_series()))
+  log.attempt("REAL_SERIES", () => sthm(@canal.thm("REAL_SERIES")))
   log.attempt("LIM_NULL_COMPARISON_COMPLEX", () => {
-    sthm(@canal.lim_null_comparison_complex())
+    sthm(@canal.thm("LIM_NULL_COMPARISON_COMPLEX"))
   })
   log.attempt("LIM_NULL_COMPARISON_COMPLEX_RE", () => {
-    sthm(@canal.lim_null_comparison_complex_re())
+    sthm(@canal.thm("LIM_NULL_COMPARISON_COMPLEX_RE"))
   })
   log.attempt("SERIES_COMPARISON_COMPLEX", () => {
-    sthm(@canal.series_comparison_complex())
+    sthm(@canal.thm("SERIES_COMPARISON_COMPLEX"))
   })
   log.attempt("SERIES_COMPARISON_UNIFORM_COMPLEX", () => {
-    sthm(@canal.series_comparison_uniform_complex())
+    sthm(@canal.thm("SERIES_COMPARISON_UNIFORM_COMPLEX"))
   })
   log.attempt("SUMMABLE_SUBSET_COMPLEX", () => {
-    sthm(@canal.summable_subset_complex())
+    sthm(@canal.thm("SUMMABLE_SUBSET_COMPLEX"))
   })
   log.attempt("SERIES_ABSCONV_IMP_CONV", () => {
-    sthm(@canal.series_absconv_imp_conv())
+    sthm(@canal.thm("SERIES_ABSCONV_IMP_CONV"))
   })
-  log.attempt("SUMS_GP", () => sthm(@canal.sums_gp()))
-  log.attempt("SUMMABLE_GP", () => sthm(@canal.summable_gp()))
+  log.attempt("SUMS_GP", () => sthm(@canal.thm("SUMS_GP")))
+  log.attempt("SUMMABLE_GP", () => sthm(@canal.thm("SUMMABLE_GP")))
   log.attempt("SERIES_DIRICHLET_COMPLEX_GEN", () => {
-    sthm(@canal.series_dirichlet_complex_gen())
+    sthm(@canal.thm("SERIES_DIRICHLET_COMPLEX_GEN"))
   })
   log.attempt("SERIES_DIRICHLET_COMPLEX", () => {
-    sthm(@canal.series_dirichlet_complex())
+    sthm(@canal.thm("SERIES_DIRICHLET_COMPLEX"))
   })
   log.attempt("SERIES_DIRICHLET_COMPLEX_VERY_EXPLICIT", () => {
-    sthm(@canal.series_dirichlet_complex_very_explicit())
+    sthm(@canal.thm("SERIES_DIRICHLET_COMPLEX_VERY_EXPLICIT"))
   })
   log.attempt("SERIES_DIRICHLET_COMPLEX_EXPLICIT", () => {
-    sthm(@canal.series_dirichlet_complex_explicit())
+    sthm(@canal.thm("SERIES_DIRICHLET_COMPLEX_EXPLICIT"))
   })
   log.attempt("HAS_INTEGRAL_COMPLEX_LMUL", () => {
-    sthm(@canal.has_integral_complex_lmul())
+    sthm(@canal.thm("HAS_INTEGRAL_COMPLEX_LMUL"))
   })
   log.attempt("HAS_INTEGRAL_COMPLEX_RMUL", () => {
-    sthm(@canal.has_integral_complex_rmul())
+    sthm(@canal.thm("HAS_INTEGRAL_COMPLEX_RMUL"))
   })
   log.attempt("HAS_INTEGRAL_COMPLEX_0", () => {
-    sthm(@canal.has_integral_complex_0())
+    sthm(@canal.thm("HAS_INTEGRAL_COMPLEX_0"))
   })
   log.attempt("INTEGRABLE_COMPLEX_LMUL", () => {
-    sthm(@canal.integrable_complex_lmul())
+    sthm(@canal.thm("INTEGRABLE_COMPLEX_LMUL"))
   })
   log.attempt("INTEGRABLE_COMPLEX_RMUL", () => {
-    sthm(@canal.integrable_complex_rmul())
+    sthm(@canal.thm("INTEGRABLE_COMPLEX_RMUL"))
   })
-  log.attempt("INTEGRABLE_COMPLEX_0", () => sthm(@canal.integrable_complex_0()))
+  log.attempt("INTEGRABLE_COMPLEX_0", () => sthm(@canal.thm("INTEGRABLE_COMPLEX_0")))
   log.attempt("INTEGRABLE_COMPLEX_LMUL_EQ", () => {
-    sthm(@canal.integrable_complex_lmul_eq())
+    sthm(@canal.thm("INTEGRABLE_COMPLEX_LMUL_EQ"))
   })
   log.attempt("INTEGRABLE_COMPLEX_RMUL_EQ", () => {
-    sthm(@canal.integrable_complex_rmul_eq())
+    sthm(@canal.thm("INTEGRABLE_COMPLEX_RMUL_EQ"))
   })
   log.attempt("INTEGRAL_COMPLEX_LMUL", () => {
-    sthm(@canal.integral_complex_lmul())
+    sthm(@canal.thm("INTEGRAL_COMPLEX_LMUL"))
   })
   log.attempt("INTEGRAL_COMPLEX_RMUL", () => {
-    sthm(@canal.integral_complex_rmul())
+    sthm(@canal.thm("INTEGRAL_COMPLEX_RMUL"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_COMPLEX_LMUL", () => {
-    sthm(@canal.absolutely_integrable_complex_lmul())
+    sthm(@canal.thm("ABSOLUTELY_INTEGRABLE_COMPLEX_LMUL"))
   })
   log.attempt("ABSOLUTELY_INTEGRABLE_COMPLEX_RMUL", () => {
-    sthm(@canal.absolutely_integrable_complex_rmul())
+    sthm(@canal.thm("ABSOLUTELY_INTEGRABLE_COMPLEX_RMUL"))
   })
   log.attempt("REAL_COMPLEX_INTEGRAL", () => {
-    sthm(@canal.real_complex_integral())
+    sthm(@canal.thm("REAL_COMPLEX_INTEGRAL"))
   })
   log.attempt("INTEGRABLE_BOUNDED_VARIATION_COMPLEX_LMUL", () => {
-    sthm(@canal.integrable_bounded_variation_complex_lmul())
+    sthm(@canal.thm("INTEGRABLE_BOUNDED_VARIATION_COMPLEX_LMUL"))
   })
   log.attempt("INTEGRABLE_BOUNDED_VARIATION_COMPLEX_RMUL", () => {
-    sthm(@canal.integrable_bounded_variation_complex_rmul())
+    sthm(@canal.thm("INTEGRABLE_BOUNDED_VARIATION_COMPLEX_RMUL"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_ON_COMPLEX_MUL", () => {
-    sthm(@canal.has_bounded_variation_on_complex_mul())
+    sthm(@canal.thm("HAS_BOUNDED_VARIATION_ON_COMPLEX_MUL"))
   })
   log.attempt("HAS_BOUNDED_VARIATION_ON_COMPLEX_INV", () => {
-    sthm(@canal.has_bounded_variation_on_complex_inv())
+    sthm(@canal.thm("HAS_BOUNDED_VARIATION_ON_COMPLEX_INV"))
   })
-  log.attempt("ABEL_LEMMA", () => sthm(@canal.abel_lemma()))
+  log.attempt("ABEL_LEMMA", () => sthm(@canal.thm("ABEL_LEMMA")))
   log.attempt("POWER_SERIES_CONV_IMP_ABSCONV", () => {
-    sthm(@canal.power_series_conv_imp_absconv())
+    sthm(@canal.thm("POWER_SERIES_CONV_IMP_ABSCONV"))
   })
   log.attempt("POWER_SERIES_CONV_IMP_ABSCONV_WEAK", () => {
-    sthm(@canal.power_series_conv_imp_absconv_weak())
+    sthm(@canal.thm("POWER_SERIES_CONV_IMP_ABSCONV_WEAK"))
   })
   log.attempt("POWER_SERIES_RADIUS_OF_CONVERGENCE", () => {
-    sthm(@canal.power_series_radius_of_convergence())
+    sthm(@canal.thm("POWER_SERIES_RADIUS_OF_CONVERGENCE"))
   })
   log.attempt("SUM_INTEGRAL_UBOUND_INCREASING", () => {
-    sthm(@canal.sum_integral_ubound_increasing())
+    sthm(@canal.thm("SUM_INTEGRAL_UBOUND_INCREASING"))
   })
   log.attempt("SUM_INTEGRAL_UBOUND_DECREASING", () => {
-    sthm(@canal.sum_integral_ubound_decreasing())
+    sthm(@canal.thm("SUM_INTEGRAL_UBOUND_DECREASING"))
   })
   log.attempt("SUM_INTEGRAL_LBOUND_INCREASING", () => {
-    sthm(@canal.sum_integral_lbound_increasing())
+    sthm(@canal.thm("SUM_INTEGRAL_LBOUND_INCREASING"))
   })
   log.attempt("SUM_INTEGRAL_LBOUND_DECREASING", () => {
-    sthm(@canal.sum_integral_lbound_decreasing())
+    sthm(@canal.thm("SUM_INTEGRAL_LBOUND_DECREASING"))
   })
   log.attempt("SUM_INTEGRAL_BOUNDS_INCREASING", () => {
-    sthm(@canal.sum_integral_bounds_increasing())
+    sthm(@canal.thm("SUM_INTEGRAL_BOUNDS_INCREASING"))
   })
   log.attempt("SUM_INTEGRAL_BOUNDS_DECREASING", () => {
-    sthm(@canal.sum_integral_bounds_decreasing())
+    sthm(@canal.thm("SUM_INTEGRAL_BOUNDS_DECREASING"))
   })
   log.attempt("LIM_INFINITY_SEQUENTIALLY_COMPLEX", () => {
-    sthm(@canal.lim_infinity_sequentially_complex())
+    sthm(@canal.thm("LIM_INFINITY_SEQUENTIALLY_COMPLEX"))
   })
   log.attempt("LIM_AT_INFINITY_COMPLEX_0", () => {
-    sthm(@canal.lim_at_infinity_complex_0())
+    sthm(@canal.thm("LIM_AT_INFINITY_COMPLEX_0"))
   })
   log.attempt("LIM_ZERO_INFINITY_COMPLEX", () => {
-    sthm(@canal.lim_zero_infinity_complex())
+    sthm(@canal.thm("LIM_ZERO_INFINITY_COMPLEX"))
   })
-  log.attempt("LIM_COMPLEX_REAL", () => sthm(@canal.lim_complex_real()))
-  log.attempt("LIM_COMPLEX_REAL_0", () => sthm(@canal.lim_complex_real_0()))
+  log.attempt("LIM_COMPLEX_REAL", () => sthm(@canal.thm("LIM_COMPLEX_REAL")))
+  log.attempt("LIM_COMPLEX_REAL_0", () => sthm(@canal.thm("LIM_COMPLEX_REAL_0")))
   log.attempt("POWER_SERIES_UNIFORM_CONVERGENCE_STOLZ_1", () => {
-    sthm(@canal.power_series_uniform_convergence_stolz_1())
+    sthm(@canal.thm("POWER_SERIES_UNIFORM_CONVERGENCE_STOLZ_1"))
   })
   log.attempt("POWER_SERIES_UNIFORM_CONVERGENCE_STOLZ", () => {
-    sthm(@canal.power_series_uniform_convergence_stolz())
+    sthm(@canal.thm("POWER_SERIES_UNIFORM_CONVERGENCE_STOLZ"))
   })
   log.attempt("ABEL_POWER_SERIES_CONTINUOUS", () => {
-    sthm(@canal.abel_power_series_continuous())
+    sthm(@canal.thm("ABEL_POWER_SERIES_CONTINUOUS"))
   })
   log.attempt("ABEL_POWER_SERIES_CONTINUOUS_1", () => {
-    sthm(@canal.abel_power_series_continuous_1())
+    sthm(@canal.thm("ABEL_POWER_SERIES_CONTINUOUS_1"))
   })
-  log.attempt("ABEL_LIMIT_THEOREM", () => sthm(@canal.abel_limit_theorem()))
-  log.attempt("ABEL_LIMIT_THEOREM_1", () => sthm(@canal.abel_limit_theorem_1()))
+  log.attempt("ABEL_LIMIT_THEOREM", () => sthm(@canal.thm("ABEL_LIMIT_THEOREM")))
+  log.attempt("ABEL_LIMIT_THEOREM_1", () => sthm(@canal.thm("ABEL_LIMIT_THEOREM_1")))
   log.attempt("POWER_SERIES_CONTINUOUS", () => {
-    sthm(@canal.power_series_continuous())
+    sthm(@canal.thm("POWER_SERIES_CONTINUOUS"))
   })
   log.attempt("POWER_SERIES_LIMIT_POINT_OF_ZEROS", () => {
-    sthm(@canal.power_series_limit_point_of_zeros())
+    sthm(@canal.thm("POWER_SERIES_LIMIT_POINT_OF_ZEROS"))
   })
-  log.attempt("POWER_SERIES_UNIQUE", () => sthm(@canal.power_series_unique()))
+  log.attempt("POWER_SERIES_UNIQUE", () => sthm(@canal.thm("POWER_SERIES_UNIQUE")))
   log.attempt("MEASURABLE_COMPLEX_ENDOMORPHISM", () => {
-    sthm(@canal.measurable_complex_endomorphism())
+    sthm(@canal.thm("MEASURABLE_COMPLEX_ENDOMORPHISM"))
   })
   log.attempt("REAL_COMPLEX_ENDOMORPHISM", () => {
-    sthm(@canal.real_complex_endomorphism())
+    sthm(@canal.thm("REAL_COMPLEX_ENDOMORPHISM"))
   })
   // END generated theorem list
   let _ = @term_syntax.parse_term

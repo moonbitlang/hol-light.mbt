@@ -4,15 +4,15 @@
 let thm_store : @theory.Store = @theory.store("Formal_ineqs/lib/ssreflect/ssreflect")
 
 ///|
-/// ssreflect_eq_def
-fn step_1() -> Unit raise {
-  thm_store.set("ssreflect_eq_def", @pair.new_definition(@term_syntax.parse_term("∀ v : A, ∀ P : Bool, (ssreflect_eq : (A, Bool) -> Bool)(v, P) == P")))
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
 }
 
 ///|
-/// `Ssreflect.ssreflect_eq_def`
-pub fn ssreflect_eq_def() -> @kernel.Thm {
-  thm_store.get("ssreflect_eq_def")
+/// ssreflect_eq_def
+fn step_1() -> Unit raise {
+  thm_store.set("ssreflect_eq_def", @pair.new_definition(@term_syntax.parse_term("∀ v : A, ∀ P : Bool, (ssreflect_eq : (A, Bool) -> Bool)(v, P) == P")))
 }
 
 ///|
@@ -379,7 +379,7 @@ pub fn move_(x109 : @list.List[String]) -> ((@tactics.Goal) -> @tactics.Goalstat
             x116.0
           })(@kernel.dest_var(x117))
         })(@kernel.rand(eq_tm))
-        let t122 = @simp.pure_once_rewrite_rule(@list.List([ssreflect_eq_def()]))
+        let t122 = @simp.pure_once_rewrite_rule(@list.List([thm_store.get("ssreflect_eq_def")]))
         @tactics.disch_then(fn(x123 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
           (fn(x119 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
             let s120 = ((x118 : @kernel.Thm) => @tactics.label_tac(label, x118))(x119)
@@ -605,7 +605,7 @@ pub fn match_subterm_in_context(x169 : @kernel.Term, x170 : @kernel.Term, x171 :
 /// `break_conjuncts`
 pub fn break_conjuncts(x176 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
   let th = x176
-  let th0 = @simp.pure_rewrite_rule(@list.List([@equal.gsym(@theorems.right_forall_imp_thm()), @theorems.imp_imp()]))(th)
+  let th0 = @simp.pure_rewrite_rule(@list.List([@equal.gsym(@theorems.thm("RIGHT_FORALL_IMP_THM")), @theorems.thm("IMP_IMP")]))(th)
   let th1 = @bool.spec_all(th0)
   let th_list = @bool.conjuncts_rule(th1)
   if (Int::to_int64(@lib.length(th_list)) > 1L) {
@@ -791,7 +791,7 @@ pub fn new_rewrite(x190 : @list.List[Int64], x191 : @list.List[@kernel.Term], x1
           }
         }
         let th2 = gen_vars(vars, matched_th)
-        let t210 = @simp.pure_rewrite_tac(@list.List([@class.left_imp_forall_thm()]))
+        let t210 = @simp.pure_rewrite_tac(@list.List([@class.thm("LEFT_IMP_FORALL_THM")]))
         @tactics.then_tac(@tactics.mp_tac(th2), t210)
       }
     }
@@ -846,7 +846,7 @@ pub fn rewrite(x212 : @list.List[Int64], x213 : @list.List[@kernel.Term], x214 :
     }
   }
   let goal_tm = g.1
-  let th0 = @simp.pure_rewrite_rule(@list.List([@theorems.imp_imp()]))(th)
+  let th0 = @simp.pure_rewrite_rule(@list.List([@theorems.thm("IMP_IMP")]))(th)
   let concl_th = @kernel.concl(@bool.spec_all(th0))
   let cond_flag = @basics.is_imp(concl_th)
   let eq_tm = if cond_flag {
@@ -929,7 +929,7 @@ pub fn rewrite(x212 : @list.List[Int64], x213 : @list.List[@kernel.Term], x214 :
         }
       }
       let th2 = gen_vars(vars, matched_th)
-      let t239 = @simp.rewrite_tac(@list.List([@class.left_imp_forall_thm()]))
+      let t239 = @simp.rewrite_tac(@list.List([@class.thm("LEFT_IMP_FORALL_THM")]))
       @tactics.then_tac(@tactics.mp_tac(th2), t239)(g)
     }
   }
@@ -1414,7 +1414,7 @@ pub fn combine_args(x334 : ArgType, x335 : ArgType) -> ArgType raise {
 ///|
 /// use_arg_then_result
 fn step_9() -> Unit {
-  use_arg_then_result_c.set(Ref::{ val: @bool.truth() })
+  use_arg_then_result_c.set(Ref::{ val: @bool.thm("TRUTH") })
 }
 
 ///|
@@ -1576,7 +1576,7 @@ pub fn apply_tac(x368 : @kernel.Thm, x369 : (@list.List[(String, @kernel.Thm)], 
       @tactics.match_mp_tac(th_1)(g)
     } catch {
       Failure(_) => {
-        let th0 = @simp.pure_once_rewrite_rule(@list.List([@theorems.imp_imp()]))(th_1)
+        let th0 = @simp.pure_once_rewrite_rule(@list.List([@theorems.thm("IMP_IMP")]))(th_1)
         if (th_1 == th0) {
           raise Failure("apply_tac: no match")
         } else {
@@ -1674,13 +1674,7 @@ pub fn spec_mp(x385 : @list.List[String], x386 : @kernel.Thm, x387 : (@list.List
 ///|
 /// bool_cases
 fn step_11() -> Unit raise {
-  thm_store.set("bool_cases", @simp.once_rewrite_rule(@list.List([@theorems.conj_aci()]))(@class.bool_induct()))
-}
-
-///|
-/// `Ssreflect.bool_cases`
-pub fn bool_cases() -> @kernel.Thm {
-  thm_store.get("bool_cases")
+  thm_store.set("bool_cases", @simp.once_rewrite_rule(@list.List([@theorems.thm("CONJ_ACI")]))(@class.thm("bool_INDUCT")))
 }
 
 ///|
@@ -1704,27 +1698,15 @@ fn step_12() -> Unit raise {
   }))
   let t390 = @simp.asm_rewrite_tac(@list.List([]))
   let t389 = @tactics.disch_then(@tactics.disj_cases_tac)
-  let t388 = @tactics.mp_tac(@bool.spec(@term_syntax.parse_term("(l : List[A])"), @lists.list_cases()))
+  let t388 = @tactics.mp_tac(@bool.spec(@term_syntax.parse_term("(l : List[A])"), @lists.thm("list_CASES")))
   let t402 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t388), t389), t390), t394), t398), t401)
   thm_store.set("list_cases", @tactics.prove(@term_syntax.parse_term("∀ P : (List[A]) -> Bool, P(NIL) && (∀ h : A, ∀ t : List[A], P(CONS(h, t))) → (∀ l : List[A], P(l))"), t402))
 }
 
 ///|
-/// `Ssreflect.list_cases`
-pub fn list_cases() -> @kernel.Thm {
-  thm_store.get("list_cases")
-}
-
-///|
 /// pair_cases
 fn step_13() -> Unit {
-  thm_store.set("pair_cases", @pair.pair_induct())
-}
-
-///|
-/// `Ssreflect.pair_cases`
-pub fn pair_cases() -> @kernel.Thm {
-  thm_store.get("pair_cases")
+  thm_store.set("pair_cases", @pair.thm("pair_INDUCT"))
 }
 
 ///|
@@ -1736,27 +1718,15 @@ fn step_14() -> Unit raise {
   }))
   let t405 = @simp.asm_rewrite_tac(@list.List([]))
   let t404 = @tactics.disch_then(@tactics.disj_cases_tac)
-  let t403 = @tactics.mp_tac(@bool.spec(@term_syntax.parse_term("(m : Num)"), @nums.num_cases()))
+  let t403 = @tactics.mp_tac(@bool.spec(@term_syntax.parse_term("(m : Num)"), @nums.thm("num_CASES")))
   let t409 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t403), t404), t405), t408)
   thm_store.set("num_cases", @tactics.prove(@term_syntax.parse_term("∀ P : (Num) -> Bool, P(0) && (∀ n : Num, P(SUC(n))) → (∀ m : Num, P(m))"), t409))
 }
 
 ///|
-/// `Ssreflect.num_cases`
-pub fn num_cases() -> @kernel.Thm {
-  thm_store.get("num_cases")
-}
-
-///|
 /// option_cases
 fn step_15() -> Unit {
-  thm_store.set("option_cases", @ind_types.option_induct())
-}
-
-///|
-/// `Ssreflect.option_cases`
-pub fn option_cases() -> @kernel.Thm {
-  thm_store.get("option_cases")
+  thm_store.set("option_cases", @ind_types.thm("option_INDUCT"))
 }
 
 ///|
@@ -1777,91 +1747,61 @@ pub fn cases_table() -> Map[String, @kernel.Thm] {
 ///|
 /// Formal_ineqs/lib/ssreflect/ssreflect.hl:893
 fn step_17() -> Unit {
-  cases_table().set("bool", bool_cases())
+  cases_table().set("bool", thm_store.get("bool_cases"))
 }
 
 ///|
 /// Formal_ineqs/lib/ssreflect/ssreflect.hl:894
 fn step_18() -> Unit {
-  cases_table().set("list", list_cases())
+  cases_table().set("list", thm_store.get("list_cases"))
 }
 
 ///|
 /// Formal_ineqs/lib/ssreflect/ssreflect.hl:895
 fn step_19() -> Unit {
-  cases_table().set("prod", pair_cases())
+  cases_table().set("prod", thm_store.get("pair_cases"))
 }
 
 ///|
 /// Formal_ineqs/lib/ssreflect/ssreflect.hl:896
 fn step_20() -> Unit {
-  cases_table().set("num", num_cases())
+  cases_table().set("num", thm_store.get("num_cases"))
 }
 
 ///|
 /// Formal_ineqs/lib/ssreflect/ssreflect.hl:897
 fn step_21() -> Unit {
-  cases_table().set("option", option_cases())
+  cases_table().set("option", thm_store.get("option_cases"))
 }
 
 ///|
 /// bool_elim
 fn step_22() -> Unit {
-  thm_store.set("bool_elim", bool_cases())
-}
-
-///|
-/// `Ssreflect.bool_elim`
-pub fn bool_elim() -> @kernel.Thm {
-  thm_store.get("bool_elim")
+  thm_store.set("bool_elim", thm_store.get("bool_cases"))
 }
 
 ///|
 /// list_elim
 fn step_23() -> Unit {
-  thm_store.set("list_elim", @ind_types.list_induct())
-}
-
-///|
-/// `Ssreflect.list_elim`
-pub fn list_elim() -> @kernel.Thm {
-  thm_store.get("list_elim")
+  thm_store.set("list_elim", @ind_types.thm("list_INDUCT"))
 }
 
 ///|
 /// pair_elim
 fn step_24() -> Unit {
-  thm_store.set("pair_elim", @pair.pair_induct())
-}
-
-///|
-/// `Ssreflect.pair_elim`
-pub fn pair_elim() -> @kernel.Thm {
-  thm_store.get("pair_elim")
+  thm_store.set("pair_elim", @pair.thm("pair_INDUCT"))
 }
 
 ///|
 /// num_elim
 fn step_25() -> Unit {
-  thm_store.set("num_elim", @nums.num_induction())
-}
-
-///|
-/// `Ssreflect.num_elim`
-pub fn num_elim() -> @kernel.Thm {
-  thm_store.get("num_elim")
+  thm_store.set("num_elim", @nums.thm("num_INDUCTION"))
 }
 
 ///|
 /// option_elim
 fn step_26() -> Unit {
-  thm_store.set("option_elim", @ind_types.option_induct())
-}
-
-///|
-/// `Ssreflect.option_elim`
-pub fn option_elim() -> @kernel.Thm {
-  thm_store.get("option_elim")
+  thm_store.set("option_elim", @ind_types.thm("option_INDUCT"))
 }
 
 ///|
@@ -1882,31 +1822,31 @@ pub fn elim_table() -> Map[String, @kernel.Thm] {
 ///|
 /// Formal_ineqs/lib/ssreflect/ssreflect.hl:908
 fn step_28() -> Unit {
-  elim_table().set("bool", bool_elim())
+  elim_table().set("bool", thm_store.get("bool_elim"))
 }
 
 ///|
 /// Formal_ineqs/lib/ssreflect/ssreflect.hl:909
 fn step_29() -> Unit {
-  elim_table().set("list", list_elim())
+  elim_table().set("list", thm_store.get("list_elim"))
 }
 
 ///|
 /// Formal_ineqs/lib/ssreflect/ssreflect.hl:910
 fn step_30() -> Unit {
-  elim_table().set("prod", pair_elim())
+  elim_table().set("prod", thm_store.get("pair_elim"))
 }
 
 ///|
 /// Formal_ineqs/lib/ssreflect/ssreflect.hl:911
 fn step_31() -> Unit {
-  elim_table().set("num", num_elim())
+  elim_table().set("num", thm_store.get("num_elim"))
 }
 
 ///|
 /// Formal_ineqs/lib/ssreflect/ssreflect.hl:912
 fn step_32() -> Unit {
-  elim_table().set("option", option_elim())
+  elim_table().set("option", thm_store.get("option_elim"))
 }
 
 ///|
@@ -1962,7 +1902,7 @@ pub fn case(x410 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> @tactic
         @tactics.then_tac(@tactics.disch_then(@tactics.disj_cases_tac), t428)(g)
       } else {
         if @basics.is_exists(tm) {
-          @simp.once_rewrite_tac(@list.List([@equal.gsym(@theorems.left_forall_imp_thm())]))(g)
+          @simp.once_rewrite_tac(@list.List([@equal.gsym(@theorems.thm("LEFT_FORALL_IMP_THM"))]))(g)
         } else {
           raise Failure("case: not implemented")
         }
@@ -2151,7 +2091,7 @@ pub fn process_fst_eq_tac(x465 : (@list.List[(String, @kernel.Thm)], @kernel.Ter
       })(@kernel.dest_const(x471))
     })(@kernel.rator(eq_tm)) == "ssreflect_eq") {
       if (Int::to_int64(@lib.length(vars)) == 0L) {
-        let t476 = @simp.pure_once_rewrite_rule(@list.List([ssreflect_eq_def()]))
+        let t476 = @simp.pure_once_rewrite_rule(@list.List([thm_store.get("ssreflect_eq_def")]))
         @tactics.disch_then(fn(x477 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
           (fn(x473 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
             let s474 = ((x472 : @kernel.Thm) => @tactics.label_tac(label, x472))(x473)
@@ -2191,7 +2131,7 @@ pub fn disch_tm_eq_tac(x478 : String, x479 : @list.List[Int64], x480 : @kernel.T
   let new_tm = @kernel.mk_var(name, @kernel.type_of(tm0))
   let abbrev_tm = @basics.mk_eq(new_tm, tm0)
   let t496 = @tactics.spec_tac(new_tm, new_tm)
-  let t493 = @simp.pure_once_rewrite_rule(@list.List([@equal.gsym(@bool.spec(eq_var, ssreflect_eq_def()))]))
+  let t493 = @simp.pure_once_rewrite_rule(@list.List([@equal.gsym(@bool.spec(eq_var, thm_store.get("ssreflect_eq_def")))]))
   let t495 = @tactics.pop_assum(fn(x494 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     (fn(x490 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
       let s491 = @tactics.mp_tac(x490)

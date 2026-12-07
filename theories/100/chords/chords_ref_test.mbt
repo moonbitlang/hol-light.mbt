@@ -26,11 +26,11 @@ test "100/chords matches 100/chords.ml" {
   log.show_theory_trace("100/chords")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("BETWEEN_THM", () => sthm(@chords.between_thm()))
-  log.attempt("length", () => sthm(@chords.length()))
-  log.attempt("lemma", () => sthm(@chords.lemma()))
-  log.attempt("NORM_CROSS", () => sthm(@chords.norm_cross()))
-  log.attempt("SEGMENT_CHORDS", () => sthm(@chords.segment_chords()))
+  log.attempt("BETWEEN_THM", () => sthm(@chords.thm("BETWEEN_THM")))
+  log.attempt("length", () => sthm(@chords.thm("length")))
+  log.attempt("lemma", () => sthm(@chords.thm("lemma")))
+  log.attempt("NORM_CROSS", () => sthm(@chords.thm("NORM_CROSS")))
+  log.attempt("SEGMENT_CHORDS", () => sthm(@chords.thm("SEGMENT_CHORDS")))
   // END generated theorem list
   let tm = @term_syntax.parse_term
   log.attempt("types", () => {

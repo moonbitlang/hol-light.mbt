@@ -1100,7 +1100,7 @@ fn step_11() -> Unit raise {
       Empty => cjs
       More(p, tail=ps) => {
         if @list.List::is_empty(p) {
-          holify_lincombs(vars, cjs.concat(@list.List([@bool.truth()])), ps)
+          holify_lincombs(vars, cjs.concat(@list.List([@bool.thm("TRUTH")])), ps)
         } else {
           let holis = @lib.map(fn(x248 : (Int64, @list.List[(@num.Num, @list.List[Int64])])) -> (Int64, @kernel.Term) raise {
             let (n, q) = x248
@@ -1179,7 +1179,7 @@ fn step_12() -> Unit raise {
     fn(x270 : @kernel.Term) -> @kernel.Thm raise {
       s269(x270)
     }
-  }, @list.List([@theorems.and_forall_thm(), @theorems.left_and_forall_thm(), @theorems.right_and_forall_thm(), @class.left_or_forall_thm(), @class.right_or_forall_thm(), @theorems.or_exists_thm(), @theorems.left_or_exists_thm(), @theorems.right_or_exists_thm(), @theorems.left_and_exists_thm(), @theorems.right_and_exists_thm()]))
+  }, @list.List([@theorems.thm("AND_FORALL_THM"), @theorems.thm("LEFT_AND_FORALL_THM"), @theorems.thm("RIGHT_AND_FORALL_THM"), @class.thm("LEFT_OR_FORALL_THM"), @class.thm("RIGHT_OR_FORALL_THM"), @theorems.thm("OR_EXISTS_THM"), @theorems.thm("LEFT_OR_EXISTS_THM"), @theorems.thm("RIGHT_OR_EXISTS_THM"), @theorems.thm("LEFT_AND_EXISTS_THM"), @theorems.thm("RIGHT_AND_EXISTS_THM")]))
   let t283 = @term_syntax.parse_term("Cx(real_of_num(0))")
   let t287 = @simp.gen_rewrite_conv(fn(x282 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     x282

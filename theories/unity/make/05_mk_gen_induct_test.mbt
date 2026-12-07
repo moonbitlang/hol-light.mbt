@@ -22,7 +22,7 @@ test "Unity/mk_gen_induct matches Unity/mk_gen_induct.ml" {
   log.show_theory_trace("Unity/mk_gen_induct")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("GEN_INDUCT_thm", () => sthm(@mk_gen_induct.gen_induct_thm()))
+  log.attempt("GEN_INDUCT_thm", () => sthm(@mk_gen_induct.thm("GEN_INDUCT_thm")))
   // END generated theorem list
   let _ = @term_syntax.parse_term
   log.attempt("types", () => {

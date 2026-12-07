@@ -6,41 +6,9 @@ import {
 }
 
 // Values
-pub fn binary_bound() -> @hol_light_kernel.Thm
-
-pub fn binary_div_pow2() -> @hol_light_kernel.Thm
-
-pub fn binary_plus_div_pow2() -> @hol_light_kernel.Thm
-
-pub fn binary_unique_lemma() -> @hol_light_kernel.Thm
-
-pub fn canonical() -> @hol_light_kernel.Thm
-
-pub fn countable() -> @hol_light_kernel.Thm
-
-pub fn countable_repeating() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
-pub fn plus_mod_refl() -> @hol_light_kernel.Thm
-
-pub fn repeating() -> @hol_light_kernel.Thm
-
-pub fn sum_binsequence_lbound() -> @hol_light_kernel.Thm
-
-pub fn sum_binsequence_ubound_le() -> @hol_light_kernel.Thm
-
-pub fn sum_binsequence_ubound_sharp() -> @hol_light_kernel.Thm
-
-pub fn suminf_inj_lemma() -> @hol_light_kernel.Thm
-
-pub fn summable_binsequence() -> @hol_light_kernel.Thm
-
-pub fn sums_binsequence() -> @hol_light_kernel.Thm
-
-pub fn uncountable_canonical() -> @hol_light_kernel.Thm
-
-pub fn uncountable_reals() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

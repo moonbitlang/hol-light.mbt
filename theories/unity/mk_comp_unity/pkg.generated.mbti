@@ -6,65 +6,11 @@ import {
 }
 
 // Values
-pub fn comp_ensures_cor0() -> @hol_light_kernel.Thm
-
-pub fn comp_ensures_cor1() -> @hol_light_kernel.Thm
-
-pub fn comp_ensures_thm1() -> @hol_light_kernel.Thm
-
-pub fn comp_ensures_thm1_lemma_1() -> @hol_light_kernel.Thm
-
-pub fn comp_ensures_thm1_lemma_2() -> @hol_light_kernel.Thm
-
-pub fn comp_unity_cor0() -> @hol_light_kernel.Thm
-
-pub fn comp_unity_cor1() -> @hol_light_kernel.Thm
-
-pub fn comp_unity_cor10() -> @hol_light_kernel.Thm
-
-pub fn comp_unity_cor11() -> @hol_light_kernel.Thm
-
-pub fn comp_unity_cor12() -> @hol_light_kernel.Thm
-
-pub fn comp_unity_cor12_lemma00() -> @hol_light_kernel.Thm
-
-pub fn comp_unity_cor12_lemma01() -> @hol_light_kernel.Thm
-
-pub fn comp_unity_cor12_lemma02() -> @hol_light_kernel.Thm
-
-pub fn comp_unity_cor12_lemma03() -> @hol_light_kernel.Thm
-
-pub fn comp_unity_cor12_lemma04() -> @hol_light_kernel.Thm
-
-pub fn comp_unity_cor13() -> @hol_light_kernel.Thm
-
-pub fn comp_unity_cor14() -> @hol_light_kernel.Thm
-
-pub fn comp_unity_cor2() -> @hol_light_kernel.Thm
-
-pub fn comp_unity_cor3() -> @hol_light_kernel.Thm
-
-pub fn comp_unity_cor4() -> @hol_light_kernel.Thm
-
-pub fn comp_unity_cor5() -> @hol_light_kernel.Thm
-
-pub fn comp_unity_cor6() -> @hol_light_kernel.Thm
-
-pub fn comp_unity_cor7() -> @hol_light_kernel.Thm
-
-pub fn comp_unity_cor8() -> @hol_light_kernel.Thm
-
-pub fn comp_unity_cor9() -> @hol_light_kernel.Thm
-
-pub fn comp_unless_thm1() -> @hol_light_kernel.Thm
-
-pub fn comp_unless_thm1_lemma_1() -> @hol_light_kernel.Thm
-
-pub fn comp_unless_thm1_lemma_2() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
 pub fn load_alone() -> Unit
+
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

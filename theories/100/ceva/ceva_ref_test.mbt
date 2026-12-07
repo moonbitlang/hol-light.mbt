@@ -26,13 +26,13 @@ test "100/ceva matches 100/ceva.ml" {
   log.show_theory_trace("100/ceva")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("BETWEEN_THM", () => sthm(@ceva.between_thm()))
-  log.attempt("NORM_CROSS", () => sthm(@ceva.norm_cross()))
-  log.attempt("COLLINEAR", () => sthm(@ceva.collinear()))
-  log.attempt("CEVA_WEAK", () => sthm(@ceva.ceva_weak()))
-  log.attempt("CEVA", () => sthm(@ceva.ceva()))
-  log.attempt("BETWEEN_SYM", () => sthm(@ceva.between_sym()))
-  log.attempt("BETWEEN_METRICAL", () => sthm(@ceva.between_metrical()))
+  log.attempt("BETWEEN_THM", () => sthm(@ceva.thm("BETWEEN_THM")))
+  log.attempt("NORM_CROSS", () => sthm(@ceva.thm("NORM_CROSS")))
+  log.attempt("COLLINEAR", () => sthm(@ceva.thm("COLLINEAR")))
+  log.attempt("CEVA_WEAK", () => sthm(@ceva.thm("CEVA_WEAK")))
+  log.attempt("CEVA", () => sthm(@ceva.thm("CEVA")))
+  log.attempt("BETWEEN_SYM", () => sthm(@ceva.thm("BETWEEN_SYM")))
+  log.attempt("BETWEEN_METRICAL", () => sthm(@ceva.thm("BETWEEN_METRICAL")))
   // END generated theorem list
   let tm = @term_syntax.parse_term
   log.attempt("types", () => {

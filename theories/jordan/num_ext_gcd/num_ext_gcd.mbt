@@ -4,6 +4,12 @@
 let thm_store : @theory.Store = @theory.store("Jordan/num_ext_gcd")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// Jordan/num_ext_gcd.ml:13
 fn step_1() -> Unit raise {
   @parse_ext_override_interface.prioritize_num(())
@@ -13,12 +19,6 @@ fn step_1() -> Unit raise {
 /// DIVIDE
 fn step_2() -> Unit raise {
   thm_store.set("DIVIDE", @pair.new_definition(@term_syntax.parse_term("(DIVIDE : (Num, Num) -> Bool)((a : Num), (b : Num)) == (∃ m : Num, b == m * a)")))
-}
-
-///|
-/// `DIVIDE`
-pub fn divide() -> @kernel.Thm {
-  thm_store.get("DIVIDE")
 }
 
 ///|
@@ -39,21 +39,15 @@ pub fn div_tac(x1 : @kernel.Term) -> @tactics.Tactic raise {
   let t = x1
   let t3 = @tactics.try_tac(@tactics.exists_tac(t))
   let t4 = @tactics.repeat_tac(@tactics.first_x_assum(@tactics.choose_tac))
-  @tactics.every(@list.List([@tactics_ext.rep_gen_tac, @simp.rewrite_tac(@list.List([divide()])), @tactics_ext.disch_all_tac, t4, t3]))
+  @tactics.every(@list.List([@tactics_ext.rep_gen_tac, @simp.rewrite_tac(@list.List([thm_store.get("DIVIDE")])), @tactics_ext.disch_all_tac, t4, t3]))
 }
 
 ///|
 /// DIVIDE_DIVIDE
 fn step_5() -> Unit raise {
-  let t5 = @simp.asm_rewrite_tac(@list.List([@arith.mult_assoc()]))
+  let t5 = @simp.asm_rewrite_tac(@list.List([@arith.thm("MULT_ASSOC")]))
   let t6 = @list.List([div_tac(@term_syntax.parse_term("(m' : Num) * (m : Num)")), t5])
   thm_store.set("DIVIDE_DIVIDE", @tactics_refine.prove_by_refinement(@term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∀ c : Num, DIVIDE(a, b) && DIVIDE(b, c) → DIVIDE(a, c)"), t6))
-}
-
-///|
-/// `DIVIDE_DIVIDE`
-pub fn divide_divide() -> @kernel.Thm {
-  thm_store.get("DIVIDE_DIVIDE")
 }
 
 ///|
@@ -66,9 +60,9 @@ fn step_6() -> Unit raise {
   let t19 = @tactics.disch_then(fn(x13 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     let th_1 = x13
     let t15 = @equal.gsym(th_1)
-    @tactics.mp_tac(@simp.rewrite_rule(@list.List([@arith.mult_eq_1()]))(t15))
+    @tactics.mp_tac(@simp.rewrite_rule(@list.List([@arith.thm("MULT_EQ_1")]))(t15))
   })
-  let t20 = @simp.asm_rewrite_tac(@list.List([@arith.mult_assoc(), @arith.eq_mult_rcancel()]))
+  let t20 = @simp.asm_rewrite_tac(@list.List([@arith.thm("MULT_ASSOC"), @arith.thm("EQ_MULT_RCANCEL")]))
   let t21 = @simp.rewrite_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("((b : Num) == (m : Num) * ((m' : Num) * b)) == (1 * b == m * (m' * b))"))]))
   let t22 = @simp.asm_rewrite_tac(@list.List([]))
   let t23 = @class.asm_cases_tac(@term_syntax.parse_term("(b : Num) == 0"))
@@ -87,23 +81,11 @@ fn step_6() -> Unit raise {
 }
 
 ///|
-/// `DIVIDE_EQ`
-pub fn divide_eq() -> @kernel.Thm {
-  thm_store.get("DIVIDE_EQ")
-}
-
-///|
 /// DIVIDE_SUM
 fn step_7() -> Unit raise {
-  let t26 = @simp.asm_rewrite_tac(@list.List([@calc_num.arith(), @arith.right_add_distrib()]))
+  let t26 = @simp.asm_rewrite_tac(@list.List([@calc_num.thm("ARITH"), @arith.thm("RIGHT_ADD_DISTRIB")]))
   let t27 = @list.List([div_tac(@term_syntax.parse_term("(m : Num) + (m' : Num)")), t26])
   thm_store.set("DIVIDE_SUM", @tactics_refine.prove_by_refinement(@term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∀ h : Num, DIVIDE(h, a) && DIVIDE(h, b) → DIVIDE(h, a + b)"), t27))
-}
-
-///|
-/// `DIVIDE_SUM`
-pub fn divide_sum() -> @kernel.Thm {
-  thm_store.get("DIVIDE_SUM")
 }
 
 ///|
@@ -113,43 +95,25 @@ fn step_8() -> Unit raise {
     let th = x28
     @simp.rewrite_tac(@list.List([@equal.gsym(th)]))
   }))
-  let t31 = @simp.rewrite_tac(@list.List([@arith.right_sub_distrib()]))
+  let t31 = @simp.rewrite_tac(@list.List([@arith.thm("RIGHT_SUB_DISTRIB")]))
   let t32 = @list.List([div_tac(@term_syntax.parse_term("(m' : Num) - (m : Num)")), t31, t30, @int.arith_tac])
   thm_store.set("DIVIDE_SUMMAND", @tactics_refine.prove_by_refinement(@term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∀ h : Num, DIVIDE(h, b) && DIVIDE(h, a + b) → DIVIDE(h, a)"), t32))
 }
 
 ///|
-/// `DIVIDE_SUMMAND`
-pub fn divide_summand() -> @kernel.Thm {
-  thm_store.get("DIVIDE_SUMMAND")
-}
-
-///|
 /// DIVIDE_PROD
 fn step_9() -> Unit raise {
-  let t33 = @simp.asm_rewrite_tac(@list.List([@arith.mult_assoc()]))
+  let t33 = @simp.asm_rewrite_tac(@list.List([@arith.thm("MULT_ASSOC")]))
   let t34 = @list.List([div_tac(@term_syntax.parse_term("(b : Num) * (m : Num)")), t33])
   thm_store.set("DIVIDE_PROD", @tactics_refine.prove_by_refinement(@term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∀ h : Num, DIVIDE(h, a) → DIVIDE(h, b * a)"), t34))
 }
 
 ///|
-/// `DIVIDE_PROD`
-pub fn divide_prod() -> @kernel.Thm {
-  thm_store.get("DIVIDE_PROD")
-}
-
-///|
 /// DIVIDE_PROD2
 fn step_10() -> Unit raise {
-  let t35 = @simp.asm_rewrite_tac(@list.List([@arith.mult_ac()]))
+  let t35 = @simp.asm_rewrite_tac(@list.List([@arith.thm("MULT_AC")]))
   let t36 = @list.List([div_tac(@term_syntax.parse_term("(b : Num) * (m : Num)")), t35])
   thm_store.set("DIVIDE_PROD2", @tactics_refine.prove_by_refinement(@term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∀ h : Num, DIVIDE(h, a) → DIVIDE(h, a * b)"), t36))
-}
-
-///|
-/// `DIVIDE_PROD2`
-pub fn divide_prod2() -> @kernel.Thm {
-  thm_store.get("DIVIDE_PROD2")
 }
 
 ///|
@@ -159,32 +123,26 @@ fn step_11() -> Unit raise {
 }
 
 ///|
-/// `GCD`
-pub fn gcd() -> @kernel.Thm {
-  thm_store.get("GCD")
-}
-
-///|
 /// gcd_certificate
 fn step_12() -> Unit raise {
-  let t39 = @tactics.match_mp_tac(@class.select_unique())
-  let t38 = @simp.rewrite_tac(@list.List([gcd()]))
+  let t39 = @tactics.match_mp_tac(@class.thm("SELECT_UNIQUE"))
+  let t38 = @simp.rewrite_tac(@list.List([thm_store.get("GCD")]))
   let t37 = @tactics.repeat_tac(@tactics.pop_assum(@tactics.choose_tac))
   let tac1 : ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.disch_tac), t37), t38), t39), @tactics.beta_tac), @tactics.gen_tac), @tactics.eq_tac)
-  let ygbranch : ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise = @tactics.then_tac(@tactics.then_tac(@tactics.disch_tac, @tactics.match_mp_tac(divide_eq())), @tactics.conj_tac)
-  let t40 = @tactics.asm_tac(@meson.meson_tac)(@list.List([divide_summand()]))
-  let t41 = @list.List([@tactics.asm_tac(@meson.meson_tac)(@list.List([divide_sum(), divide_prod()])), t40])
+  let ygbranch : ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise = @tactics.then_tac(@tactics.then_tac(@tactics.disch_tac, @tactics.match_mp_tac(thm_store.get("DIVIDE_EQ"))), @tactics.conj_tac)
+  let t40 = @tactics.asm_tac(@meson.meson_tac)(@list.List([thm_store.get("DIVIDE_SUMMAND")]))
+  let t41 = @list.List([@tactics.asm_tac(@meson.meson_tac)(@list.List([thm_store.get("DIVIDE_SUM"), thm_store.get("DIVIDE_PROD")])), t40])
   let ydivg_branch : ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise = @tactics.thenl(@tactics_ext.subgoal_tac(@term_syntax.parse_term("DIVIDE((y : Num), (r : Num) * (a : Num) + (s : Num) * (b : Num)) && DIVIDE(y, (r' : Num) * a + (s' : Num) * b)")), t41)
   let t45 = @tactics.asm_tac(@meson.meson_tac)(@list.List([]))
-  let t44 = @simp.rewrite_tac(@list.List([divide()]))
+  let t44 = @simp.rewrite_tac(@list.List([thm_store.get("DIVIDE")]))
   let t43 = @tactics.pop_assum(@tactics.match_mp_tac)
   let t42 = @tactics_ext.taut_tac(@term_syntax.parse_term("((A : Bool) → (B : Bool)) → (C : Bool) && (D : Bool) && A → B"))
   let gdivy_branch : ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("DIVIDE((y : Num), (a : Num)) && DIVIDE(y, (b : Num)) && (∀ h : Num, DIVIDE(h, a) && DIVIDE(h, b) → DIVIDE(h, y))")), t42), @tactics.disch_tac), t43), t44), @tactics.conj_tac), t45)
-  let t51 = @tactics.asm_tac(@meson.meson_tac)(@list.List([divide_summand()]))
-  let t52 = @list.List([@tactics.asm_tac(@meson.meson_tac)(@list.List([divide_sum(), divide_prod()])), t51])
+  let t51 = @tactics.asm_tac(@meson.meson_tac)(@list.List([thm_store.get("DIVIDE_SUMMAND")]))
+  let t52 = @list.List([@tactics.asm_tac(@meson.meson_tac)(@list.List([thm_store.get("DIVIDE_SUM"), thm_store.get("DIVIDE_PROD")])), t51])
   let t50 = @tactics_ext.subgoal_tac(@term_syntax.parse_term("DIVIDE((h : Num), (r : Num) * (a : Num) + (s : Num) * (b : Num)) && DIVIDE(h, (r' : Num) * a + (s' : Num) * b)"))
-  let t49 = @list.List([@tactics.asm_tac(@meson.meson_tac)(@list.List([divide()])), @tactics.all_tac])
-  let t48 = @list.List([@tactics.asm_tac(@meson.meson_tac)(@list.List([divide()])), @tactics.all_tac])
+  let t49 = @list.List([@tactics.asm_tac(@meson.meson_tac)(@list.List([thm_store.get("DIVIDE")])), @tactics.all_tac])
+  let t48 = @list.List([@tactics.asm_tac(@meson.meson_tac)(@list.List([thm_store.get("DIVIDE")])), @tactics.all_tac])
   let x : (@kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise = fn(x46 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     let t = x46
     @simp.rewrite_tac(@list.List([t]))
@@ -192,12 +150,6 @@ fn step_12() -> Unit raise {
   let yghyp_branch : ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.disch_tac, @tactics.pop_assum(x)), @tactics.conj_tac), t48), @tactics.conj_tac), t49), @tactics.gen_tac), @tactics.disch_tac), t50), t52)
   let t53 = @tactics.thenl(tac1, @list.List([@tactics.thenl(ygbranch, @list.List([ydivg_branch, gdivy_branch])), yghyp_branch]))
   thm_store.set("gcd_certificate", @tactics_refine.prove(@term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∀ g : Num, (∃ r : Num, ∃ s : Num, ∃ r' : Num, ∃ s' : Num, ∃ a' : Num, ∃ b' : Num, a == a' * g && b == b' * g && g + (r' * a + s' * b) == r * a + s * b) → GCD(a, b) == g"), t53))
-}
-
-///|
-/// `gcd_certificate`
-pub fn gcd_certificate() -> @kernel.Thm {
-  thm_store.get("gcd_certificate")
 }
 
 ///|
@@ -338,7 +290,7 @@ pub fn gcd_conv(x91 : @kernel.Term, x92 : @kernel.Term) -> @kernel.Thm raise {
   let t97 = @tactics.exists_tac(@nums.mk_numeral(r1_p))
   let t96 = @tactics.exists_tac(@nums.mk_numeral(s1))
   let t95 = @tactics.exists_tac(@nums.mk_numeral(r1))
-  let t101 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(gcd_certificate()), t95), t96), t97), t98), t99), t100), @int.arith_tac)
+  let t101 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(thm_store.get("gcd_certificate")), t95), t96), t97), t98), t99), t100), @int.arith_tac)
   let t94 = ", " + @num.string_of_num(b_1) + ") == " + @num.string_of_num(g)
   @tactics_refine.prove(@term_syntax.parse_term("GCD(" + @num.string_of_num(a_1) + t94), t101)
 }
@@ -413,25 +365,13 @@ pub fn test_suite_num_ext_gcd() -> Unit {
 ///|
 /// divide
 fn step_16() -> Unit {
-  thm_store.set("divide", divide())
-}
-
-///|
-/// `divide`
-pub fn divide_v1() -> @kernel.Thm {
-  thm_store.get("divide")
+  thm_store.set("divide", thm_store.get("DIVIDE"))
 }
 
 ///|
 /// gcd
 fn step_17() -> Unit {
-  thm_store.set("gcd", gcd())
-}
-
-///|
-/// `gcd`
-pub fn gcd_v1() -> @kernel.Thm {
-  thm_store.get("gcd")
+  thm_store.set("gcd", thm_store.get("GCD"))
 }
 
 ///|

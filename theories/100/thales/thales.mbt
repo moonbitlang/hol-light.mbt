@@ -4,6 +4,12 @@
 let thm_store : @theory.Store = @theory.store("100/thales")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// 100/thales.ml:7
 fn step_1() -> Unit raise {
   @realax.prioritize_real(())
@@ -12,17 +18,11 @@ fn step_1() -> Unit raise {
 ///|
 /// BETWEEN_THM
 fn step_2() -> Unit raise {
-  let t3 = @simp.rewrite_tac(@list.List([@theorems.conj_assoc()]))
-  let t2 = @simp.rewrite_tac(@list.List([@convex.convex_hull_2_alt(), @sets.in_elim_thm()]))
+  let t3 = @simp.rewrite_tac(@list.List([@theorems.thm("CONJ_ASSOC")]))
+  let t2 = @simp.rewrite_tac(@list.List([@convex.thm("CONVEX_HULL_2_ALT"), @sets.thm("IN_ELIM_THM")]))
   let t1 = @simp.once_rewrite_tac(@list.List([@sets.set_rule(@term_syntax.parse_term("INSERT((a : _), INSERT((b : _), EMPTY)) == INSERT(b, INSERT(a, EMPTY))"))]))
-  let t4 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@convex.between_in_convex_hull()])), t1), t2), @tactics.ap_term_tac), @tactics.abs_tac), t3), @tactics.ap_term_tac), @vectors.vector_arith_tac)
+  let t4 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@convex.thm("BETWEEN_IN_CONVEX_HULL")])), t1), t2), @tactics.ap_term_tac), @tactics.abs_tac), t3), @tactics.ap_term_tac), @vectors.vector_arith_tac)
   thm_store.set("BETWEEN_THM", @tactics.prove(@term_syntax.parse_term("between((x : Cart[Real, _]), ((a : Cart[Real, _]), (b : Cart[Real, _]))) == (∃ u : Real, real_of_num(0) <= u && u <= real_of_num(1) && x == op_pct(u, a) + op_pct(real_of_num(1) - u, b))"), t4))
-}
-
-///|
-/// `BETWEEN_THM`
-pub fn between_thm() -> @kernel.Thm {
-  thm_store.get("BETWEEN_THM")
 }
 
 ///|
@@ -32,28 +32,16 @@ fn step_3() -> Unit raise {
 }
 
 ///|
-/// `length_def`
-pub fn length_def() -> @kernel.Thm {
-  thm_store.get("length_def")
-}
-
-///|
 /// is_midpoint
 fn step_4() -> Unit raise {
   thm_store.set("is_midpoint", @pair.new_definition(@term_syntax.parse_term("(is_midpoint : (Cart[Real, 2], (Cart[Real, 2], Cart[Real, 2])) -> Bool)((m : Cart[Real, 2]), ((a : Cart[Real, 2]), (b : Cart[Real, 2]))) == (m == op_pct(real_of_num(1) / real_of_num(2), a + b))")))
 }
 
 ///|
-/// `is_midpoint`
-pub fn is_midpoint() -> @kernel.Thm {
-  thm_store.get("is_midpoint")
-}
-
-///|
 /// THALES
 fn step_5() -> Unit raise {
   let t23 = @tactics.conv_tac(@calc_rat.real_ring)
-  let t22 = @simp.simp_tac(@list.List([@vectors.dot(), @vectors.sum_2(), @vectors.vector_sub_component(), @cart.dimindex_2(), @vectors.vector_add_component(), @vectors.orthogonal(), @cart.cart_eq(), @vectors.forall_2(), @vectors.vector_mul_component(), @calc_num.arith()]))
+  let t22 = @simp.simp_tac(@list.List([@vectors.thm("dot"), @vectors.thm("SUM_2"), @vectors.thm("VECTOR_SUB_COMPONENT"), @cart.thm("DIMINDEX_2"), @vectors.thm("VECTOR_ADD_COMPONENT"), @vectors.thm("orthogonal"), @cart.thm("CART_EQ"), @vectors.thm("FORALL_2"), @vectors.thm("VECTOR_MUL_COMPONENT"), @calc_num.thm("ARITH")]))
   let t21 = @tactics.pop_assum_list(fn(_ : @list.List[@kernel.Thm]) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     @tactics.all_tac
   })
@@ -66,7 +54,7 @@ fn step_5() -> Unit raise {
       }
     })(@equal.sym(x17))
   })
-  let t13 = @simp.rewrite_tac(@list.List([@vectors.norm_pow_2()]))
+  let t13 = @simp.rewrite_tac(@list.List([@vectors.thm("NORM_POW_2")]))
   let t9 = @term_syntax.parse_term("(x : Real) => pow(x, 2)")
   let t12 = @tactics.repeat_tac(@tactics.first_x_assum(fn(x11 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     (fn(x6 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
@@ -76,15 +64,9 @@ fn step_5() -> Unit raise {
       }
     })(((x10 : @kernel.Thm) => @equal.ap_term(t9, x10))(x11))
   }))
-  let t5 = @simp.rewrite_tac(@list.List([length_def(), between_thm(), is_midpoint()]))
+  let t5 = @simp.rewrite_tac(@list.List([thm_store.get("length_def"), thm_store.get("BETWEEN_THM"), thm_store.get("is_midpoint")]))
   let t24 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t5), @tactics.strip_tac), t12), t13), t18), t19), t21), t22), t23)
   thm_store.set("THALES#v1", @tactics.prove(@term_syntax.parse_term("∀ centre : Cart[Real, 2], ∀ radius : Real, ∀ a : Cart[Real, 2], ∀ b : Cart[Real, 2], ∀ c : Cart[Real, 2], length((a, centre)) == radius && length((b, centre)) == radius && length((c, centre)) == radius && is_midpoint(centre, (a, b)) → orthogonal(c - a, c - b)"), t24))
-}
-
-///|
-/// `THALES`
-pub fn thales_v1() -> @kernel.Thm {
-  thm_store.get("THALES#v1")
 }
 
 ///|
@@ -109,28 +91,22 @@ fn step_6() -> Unit raise {
       s28(x29)
     }
   }))
-  let t26 = @simp.simp_tac(@list.List([@vectors.dot(), @vectors.sum_2(), @vectors.vector_sub_component(), @cart.dimindex_2(), @vectors.vector_add_component(), @vectors.orthogonal(), @cart.cart_eq(), @vectors.forall_2(), @vectors.vector_mul_component(), @calc_num.arith()]))
-  let t25 = @simp.rewrite_tac(@list.List([length_def(), between_thm(), is_midpoint(), @vectors.norm_eq()]))
+  let t26 = @simp.simp_tac(@list.List([@vectors.thm("dot"), @vectors.thm("SUM_2"), @vectors.thm("VECTOR_SUB_COMPONENT"), @cart.thm("DIMINDEX_2"), @vectors.thm("VECTOR_ADD_COMPONENT"), @vectors.thm("orthogonal"), @cart.thm("CART_EQ"), @vectors.thm("FORALL_2"), @vectors.thm("VECTOR_MUL_COMPONENT"), @calc_num.thm("ARITH")]))
+  let t25 = @simp.rewrite_tac(@list.List([thm_store.get("length_def"), thm_store.get("BETWEEN_THM"), thm_store.get("is_midpoint"), @vectors.thm("NORM_EQ")]))
   let t40 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t25), t26), t30), t34), t38), t39)
   thm_store.set("MIDPOINT", @tactics.prove(@term_syntax.parse_term("∀ m : Cart[Real, 2], ∀ a : Cart[Real, 2], ∀ b : Cart[Real, 2], between(m, (a, b)) && length((a, m)) == length((b, m)) → is_midpoint(m, (a, b))"), t40))
-}
-
-///|
-/// `MIDPOINT`
-pub fn midpoint() -> @kernel.Thm {
-  thm_store.get("MIDPOINT")
 }
 
 ///|
 /// THALES
 fn step_7() -> Unit raise {
   let t61 = @tactics.conv_tac(@calc_rat.real_ring)
-  let t60 = @simp.simp_tac(@list.List([@vectors.dot(), @vectors.sum_2(), @vectors.vector_sub_component(), @cart.dimindex_2(), @vectors.vector_add_component(), @vectors.orthogonal(), @cart.cart_eq(), @vectors.forall_2(), @vectors.vector_mul_component(), @calc_num.arith()]))
+  let t60 = @simp.simp_tac(@list.List([@vectors.thm("dot"), @vectors.thm("SUM_2"), @vectors.thm("VECTOR_SUB_COMPONENT"), @cart.thm("DIMINDEX_2"), @vectors.thm("VECTOR_ADD_COMPONENT"), @vectors.thm("orthogonal"), @cart.thm("CART_EQ"), @vectors.thm("FORALL_2"), @vectors.thm("VECTOR_MUL_COMPONENT"), @calc_num.thm("ARITH")]))
   let t59 = @tactics.pop_assum_list(fn(_ : @list.List[@kernel.Thm]) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     @tactics.all_tac
   })
   let t57 = @simp.abbrev_tac(@term_syntax.parse_term("(rad : Real) == pow((radius : Real), 2)"))
-  let t56 = @simp.rewrite_tac(@list.List([length_def(), is_midpoint(), @vectors.orthogonal(), @vectors.norm_pow_2()]))
+  let t56 = @simp.rewrite_tac(@list.List([thm_store.get("length_def"), thm_store.get("is_midpoint"), @vectors.thm("orthogonal"), @vectors.thm("NORM_POW_2")]))
   let t52 = @term_syntax.parse_term("(x : Real) => pow(x, 2)")
   let t55 = @tactics.repeat_tac(@tactics.first_x_assum(fn(x54 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     (fn(x49 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
@@ -144,7 +120,7 @@ fn step_7() -> Unit raise {
     @tactics.all_tac
   })
   let t45 = @simp.asm_rewrite_tac(@list.List([]))
-  let t46 = @list.List([@tactics.then_tac(@tactics.match_mp_tac(midpoint()), t45), @tactics.all_tac])
+  let t46 = @list.List([@tactics.then_tac(@tactics.match_mp_tac(thm_store.get("MIDPOINT")), t45), @tactics.all_tac])
   let t44 = @tactics.subgoal_then(@term_syntax.parse_term("is_midpoint((centre : Cart[Real, 2]), ((a : Cart[Real, 2]), (b : Cart[Real, 2])))"), fn(x41 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s42 = @tactics.mp_tac(x41)
     fn(x43 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
@@ -153,12 +129,6 @@ fn step_7() -> Unit raise {
   })
   let t62 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t44), t46), t48), t55), t56), t57), t59), t60), t61)
   thm_store.set("THALES", @tactics.prove(@term_syntax.parse_term("∀ centre : Cart[Real, 2], ∀ radius : Real, ∀ a : Cart[Real, 2], ∀ b : Cart[Real, 2], ∀ c : Cart[Real, 2], length((a, centre)) == radius && length((b, centre)) == radius && length((c, centre)) == radius && between(centre, (a, b)) → orthogonal(c - a, c - b)"), t62))
-}
-
-///|
-/// `THALES`
-pub fn thales() -> @kernel.Thm {
-  thm_store.get("THALES")
 }
 
 ///|

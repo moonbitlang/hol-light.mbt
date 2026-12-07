@@ -8,61 +8,15 @@ import {
 // Values
 pub fn base_const() -> @hol_light_kernel.Term
 
-pub fn exp_inv_lemma() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
 pub fn load_alone() -> Unit
 
 pub fn mul_op_num() -> @hol_light_kernel.Term
 
-pub fn num_exp() -> @hol_light_kernel.Thm
-
-pub fn num_exp_0() -> @hol_light_kernel.Thm
-
-pub fn num_exp_add() -> @hol_light_kernel.Thm
-
-pub fn num_exp_div1() -> @hol_light_kernel.Thm
-
-pub fn num_exp_div2() -> @hol_light_kernel.Thm
-
-pub fn num_exp_eq_0() -> @hol_light_kernel.Thm
-
-pub fn num_exp_exp() -> @hol_light_kernel.Thm
-
-pub fn num_exp_le() -> @hol_light_kernel.Thm
-
-pub fn num_exp_le1() -> @hol_light_kernel.Thm
-
-pub fn num_exp_le1_eq() -> @hol_light_kernel.Thm
-
-pub fn num_exp_le2() -> @hol_light_kernel.Thm
-
-pub fn num_exp_le2_eq() -> @hol_light_kernel.Thm
-
-pub fn num_exp_lt() -> @hol_light_kernel.Thm
-
-pub fn num_exp_lt1() -> @hol_light_kernel.Thm
-
-pub fn num_exp_lt1_eq() -> @hol_light_kernel.Thm
-
-pub fn num_exp_lt2() -> @hol_light_kernel.Thm
-
-pub fn num_exp_lt2_eq() -> @hol_light_kernel.Thm
-
-pub fn num_exp_mul() -> @hol_light_kernel.Thm
-
-pub fn num_exp_sub1() -> @hol_light_kernel.Thm
-
-pub fn num_exp_sub2() -> @hol_light_kernel.Thm
-
-pub fn num_exp_sub_lemma() -> @hol_light_kernel.Thm
-
-pub fn num_exp_sum() -> @hol_light_kernel.Thm
-
-pub fn num_exp_sum1() -> @hol_light_kernel.Thm
-
 pub fn num_exp_tm() -> @hol_light_kernel.Term
+
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

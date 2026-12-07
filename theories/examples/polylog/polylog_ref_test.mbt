@@ -22,11 +22,11 @@ test "Examples/polylog matches Examples/polylog.ml" {
   log.show_theory_trace("Examples/polylog")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("FACTOR_1X4_LEMMA", () => sthm(@polylog.factor_1x4_lemma()))
-  log.attempt("MAGIC_DERIVATIVE", () => sthm(@polylog.magic_derivative()))
-  log.attempt("POLYLOG_CONVERGES", () => sthm(@polylog.polylog_converges()))
-  log.attempt("POLYLOG_DERIVATIVE", () => sthm(@polylog.polylog_derivative()))
-  log.attempt("POLYLOG_THM", () => sthm(@polylog.polylog_thm()))
+  log.attempt("FACTOR_1X4_LEMMA", () => sthm(@polylog.thm("FACTOR_1X4_LEMMA")))
+  log.attempt("MAGIC_DERIVATIVE", () => sthm(@polylog.thm("MAGIC_DERIVATIVE")))
+  log.attempt("POLYLOG_CONVERGES", () => sthm(@polylog.thm("POLYLOG_CONVERGES")))
+  log.attempt("POLYLOG_DERIVATIVE", () => sthm(@polylog.thm("POLYLOG_DERIVATIVE")))
+  log.attempt("POLYLOG_THM", () => sthm(@polylog.thm("POLYLOG_THM")))
   // END generated theorem list
   let tm = @term_syntax.parse_term
   log.attempt("types", () => {

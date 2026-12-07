@@ -23,7 +23,7 @@ test "Complex/quelim_examples matches Complex/quelim_examples.ml" {
   log.show_theory_trace("Complex/quelim_examples")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("th", () => sthm(@quelim_examples.th()))
+  log.attempt("th", () => sthm(@quelim_examples.thm("th")))
   // END generated theorem list
   let _ = @term_syntax.parse_term
   log.attempt("types", () => {

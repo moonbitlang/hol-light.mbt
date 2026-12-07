@@ -4,10 +4,16 @@
 let thm_store : @theory.Store = @theory.store("Library/frag")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// frag_tybij
 fn step_1() -> Unit raise {
   let t1 = @simp.rewrite_tac(
-    @list.List([@sets.empty_gspec(), @sets.finite_empty()]),
+    @list.List([@sets.thm("EMPTY_GSPEC"), @sets.thm("FINITE_EMPTY")]),
   )
   let t2 = @tactics.then_tac(
     @tactics.exists_tac(@term_syntax.parse_term("(x : A) => int_of_num(0)")),
@@ -23,12 +29,6 @@ fn step_1() -> Unit raise {
 }
 
 ///|
-/// `frag_tybij`
-pub fn frag_tybij() -> @kernel.Thm {
-  thm_store.get("frag_tybij")
-}
-
-///|
 /// frag_support
 fn step_2() -> Unit raise {
   thm_store.set("frag_support",
@@ -36,12 +36,6 @@ fn step_2() -> Unit raise {
       @term_syntax.parse_term("(frag_support : (Frag[A], A) -> Bool)((x : Frag[A])) == {(a : A) | !(dest_frag(x, a) == int_of_num(0))}"),
     ),
   )
-}
-
-///|
-/// `frag_support`
-pub fn frag_support() -> @kernel.Thm {
-  thm_store.get("frag_support")
 }
 
 ///|
@@ -55,12 +49,6 @@ fn step_3() -> Unit raise {
 }
 
 ///|
-/// `frag_0`
-pub fn frag_0() -> @kernel.Thm {
-  thm_store.get("frag_0")
-}
-
-///|
 /// frag_of
 fn step_4() -> Unit raise {
   thm_store.set("frag_of",
@@ -68,12 +56,6 @@ fn step_4() -> Unit raise {
       @term_syntax.parse_term("(frag_of : (A) -> Frag[A])((c : A)) == mk_frag((a : A) => if a == c { int_of_num(1) } else { int_of_num(0) })"),
     ),
   )
-}
-
-///|
-/// `frag_of`
-pub fn frag_of() -> @kernel.Thm {
-  thm_store.get("frag_of")
 }
 
 ///|
@@ -87,12 +69,6 @@ fn step_5() -> Unit raise {
 }
 
 ///|
-/// `frag_neg`
-pub fn frag_neg() -> @kernel.Thm {
-  thm_store.get("frag_neg")
-}
-
-///|
 /// frag_cmul
 fn step_6() -> Unit raise {
   thm_store.set("frag_cmul",
@@ -100,12 +76,6 @@ fn step_6() -> Unit raise {
       @term_syntax.parse_term("(frag_cmul : (Int, Frag[A]) -> Frag[A])((c : Int), (x : Frag[A])) == mk_frag((a : A) => c * dest_frag(x, a))"),
     ),
   )
-}
-
-///|
-/// `frag_cmul`
-pub fn frag_cmul() -> @kernel.Thm {
-  thm_store.get("frag_cmul")
 }
 
 ///|
@@ -119,12 +89,6 @@ fn step_7() -> Unit raise {
 }
 
 ///|
-/// `frag_add`
-pub fn frag_add() -> @kernel.Thm {
-  thm_store.get("frag_add")
-}
-
-///|
 /// frag_sub
 fn step_8() -> Unit raise {
   thm_store.set("frag_sub",
@@ -135,15 +99,9 @@ fn step_8() -> Unit raise {
 }
 
 ///|
-/// `frag_sub`
-pub fn frag_sub() -> @kernel.Thm {
-  thm_store.get("frag_sub")
-}
-
-///|
 /// FRAG_EQ
 fn step_9() -> Unit raise {
-  let t3 = @meson.meson_tac(@list.List([frag_tybij()]))
+  let t3 = @meson.meson_tac(@list.List([thm_store.get("frag_tybij")]))
   thm_store.set("FRAG_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ c1 : Frag[A], ∀ c2 : Frag[A], (c1 == c2) == (dest_frag(c1) == dest_frag(c2))"),
@@ -153,20 +111,14 @@ fn step_9() -> Unit raise {
 }
 
 ///|
-/// `FRAG_EQ`
-pub fn frag_eq() -> @kernel.Thm {
-  thm_store.get("FRAG_EQ")
-}
-
-///|
 /// DEST_FRAG_0
 fn step_10() -> Unit raise {
   let t4 = @simp.rewrite_tac(
-    @list.List([@sets.empty_gspec(), @sets.finite_empty()]),
+    @list.List([@sets.thm("EMPTY_GSPEC"), @sets.thm("FINITE_EMPTY")]),
   )
   let t5 = @tactics.then_tac(
     @simp.rewrite_tac(
-      @list.List([frag_0(), @equal.gsym(@bool.conjunct2(frag_tybij()))]),
+      @list.List([thm_store.get("frag_0"), @equal.gsym(@bool.conjunct2(thm_store.get("frag_tybij")))]),
     ),
     t4,
   )
@@ -176,16 +128,10 @@ fn step_10() -> Unit raise {
 }
 
 ///|
-/// `DEST_FRAG_0`
-pub fn dest_frag_0() -> @kernel.Thm {
-  thm_store.get("DEST_FRAG_0")
-}
-
-///|
 /// DEST_FRAG_OF
 fn step_11() -> Unit raise {
   let t10 = @simp.rewrite_tac(
-    @list.List([@sets.sing_gspec(), @sets.finite_sing()]),
+    @list.List([@sets.thm("SING_GSPEC"), @sets.thm("FINITE_SING")]),
   )
   let t9 = @simp.rewrite_tac(
     @list.List([
@@ -196,15 +142,15 @@ fn step_11() -> Unit raise {
     ]),
   )
   let t8 = @tactics.conv_tac(@int.int_reduce_conv)
-  let t7 = @simp.once_rewrite_tac(@list.List([@class.cond_rator()]))
-  let t6 = @simp.once_rewrite_tac(@list.List([@class.cond_rand()]))
+  let t7 = @simp.once_rewrite_tac(@list.List([@class.thm("COND_RATOR")]))
+  let t6 = @simp.once_rewrite_tac(@list.List([@class.thm("COND_RAND")]))
   let t11 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.then_tac(
           @tactics.then_tac(
             @simp.rewrite_tac(
-              @list.List([frag_of(), @equal.gsym(@bool.conjunct2(frag_tybij()))]),
+              @list.List([thm_store.get("frag_of"), @equal.gsym(@bool.conjunct2(thm_store.get("frag_tybij")))]),
             ),
             t6,
           ),
@@ -225,20 +171,14 @@ fn step_11() -> Unit raise {
 }
 
 ///|
-/// `DEST_FRAG_OF`
-pub fn dest_frag_of() -> @kernel.Thm {
-  thm_store.get("DEST_FRAG_OF")
-}
-
-///|
 /// DEST_FRAG_NEG
 fn step_12() -> Unit raise {
-  let t13 = @simp.rewrite_tac(@list.List([frag_tybij(), @class.eta_ax()]))
-  let t12 = @simp.rewrite_tac(@list.List([@int.int_neg_eq_0()]))
+  let t13 = @simp.rewrite_tac(@list.List([thm_store.get("frag_tybij"), @class.thm("ETA_AX")]))
+  let t12 = @simp.rewrite_tac(@list.List([@int.thm("INT_NEG_EQ_0")]))
   let t14 = @tactics.then_tac(
     @tactics.then_tac(
       @simp.rewrite_tac(
-        @list.List([frag_neg(), @equal.gsym(@bool.conjunct2(frag_tybij()))]),
+        @list.List([thm_store.get("frag_neg"), @equal.gsym(@bool.conjunct2(thm_store.get("frag_tybij")))]),
       ),
       t12,
     ),
@@ -253,29 +193,23 @@ fn step_12() -> Unit raise {
 }
 
 ///|
-/// `DEST_FRAG_NEG`
-pub fn dest_frag_neg() -> @kernel.Thm {
-  thm_store.get("DEST_FRAG_NEG")
-}
-
-///|
 /// DEST_FRAG_CMUL
 fn step_13() -> Unit raise {
-  let t19 = @simp.rewrite_tac(@list.List([frag_tybij(), @class.eta_ax()]))
+  let t19 = @simp.rewrite_tac(@list.List([thm_store.get("frag_tybij"), @class.thm("ETA_AX")]))
   let t18 = @simp.simp_tac(
     @list.List([
-      @sets.subset(),
-      @sets.in_elim_thm(),
-      @class.contrapos_thm(),
-      @int.int_mul_rzero(),
+      @sets.thm("SUBSET"),
+      @sets.thm("IN_ELIM_THM"),
+      @class.thm("CONTRAPOS_THM"),
+      @int.thm("INT_MUL_RZERO"),
     ]),
   )
   let t17 = @tactics.exists_tac(
     @term_syntax.parse_term("{(a : A) | !(dest_frag((x : Frag[A]), a) == int_of_num(0))}"),
   )
-  let t16 = @tactics.match_mp_tac(@sets.finite_subset())
+  let t16 = @tactics.match_mp_tac(@sets.thm("FINITE_SUBSET"))
   let t15 = @simp.rewrite_tac(
-    @list.List([frag_cmul(), @equal.gsym(@bool.conjunct2(frag_tybij()))]),
+    @list.List([thm_store.get("frag_cmul"), @equal.gsym(@bool.conjunct2(thm_store.get("frag_tybij")))]),
   )
   let t20 = @tactics.then_tac(
     @tactics.then_tac(
@@ -299,33 +233,27 @@ fn step_13() -> Unit raise {
 }
 
 ///|
-/// `DEST_FRAG_CMUL`
-pub fn dest_frag_cmul() -> @kernel.Thm {
-  thm_store.get("DEST_FRAG_CMUL")
-}
-
-///|
 /// DEST_FRAG_ADD
 fn step_14() -> Unit raise {
   let t26 = @simp.rewrite_tac(
-    @list.List([@sets.finite_union(), frag_tybij(), @class.eta_ax()]),
+    @list.List([@sets.thm("FINITE_UNION"), thm_store.get("frag_tybij"), @class.thm("ETA_AX")]),
   )
   let t25 = @simp.simp_tac(
     @list.List([
-      @equal.gsym(@class.de_morgan_thm()),
-      @class.contrapos_thm(),
-      @int.int_add_lid(),
+      @equal.gsym(@class.thm("DE_MORGAN_THM")),
+      @class.thm("CONTRAPOS_THM"),
+      @int.thm("INT_ADD_LID"),
     ]),
   )
   let t24 = @simp.simp_tac(
-    @list.List([@sets.subset(), @sets.in_elim_thm(), @sets.in_union()]),
+    @list.List([@sets.thm("SUBSET"), @sets.thm("IN_ELIM_THM"), @sets.thm("IN_UNION")]),
   )
   let t23 = @tactics.exists_tac(
     @term_syntax.parse_term("UNION({(a : A) | !(dest_frag((x : Frag[A]), a) == int_of_num(0))}, {(a : A) | !(dest_frag((y : Frag[A]), a) == int_of_num(0))})"),
   )
-  let t22 = @tactics.match_mp_tac(@sets.finite_subset())
+  let t22 = @tactics.match_mp_tac(@sets.thm("FINITE_SUBSET"))
   let t21 = @simp.rewrite_tac(
-    @list.List([frag_add(), @equal.gsym(@bool.conjunct2(frag_tybij()))]),
+    @list.List([thm_store.get("frag_add"), @equal.gsym(@bool.conjunct2(thm_store.get("frag_tybij")))]),
   )
   let t27 = @tactics.then_tac(
     @tactics.then_tac(
@@ -352,33 +280,27 @@ fn step_14() -> Unit raise {
 }
 
 ///|
-/// `DEST_FRAG_ADD`
-pub fn dest_frag_add() -> @kernel.Thm {
-  thm_store.get("DEST_FRAG_ADD")
-}
-
-///|
 /// DEST_FRAG_SUB
 fn step_15() -> Unit raise {
   let t33 = @simp.rewrite_tac(
-    @list.List([@sets.finite_union(), frag_tybij(), @class.eta_ax()]),
+    @list.List([@sets.thm("FINITE_UNION"), thm_store.get("frag_tybij"), @class.thm("ETA_AX")]),
   )
   let t32 = @simp.simp_tac(
     @list.List([
-      @equal.gsym(@class.de_morgan_thm()),
-      @class.contrapos_thm(),
-      @int.int_sub_rzero(),
+      @equal.gsym(@class.thm("DE_MORGAN_THM")),
+      @class.thm("CONTRAPOS_THM"),
+      @int.thm("INT_SUB_RZERO"),
     ]),
   )
   let t31 = @simp.simp_tac(
-    @list.List([@sets.subset(), @sets.in_elim_thm(), @sets.in_union()]),
+    @list.List([@sets.thm("SUBSET"), @sets.thm("IN_ELIM_THM"), @sets.thm("IN_UNION")]),
   )
   let t30 = @tactics.exists_tac(
     @term_syntax.parse_term("UNION({(a : A) | !(dest_frag((x : Frag[A]), a) == int_of_num(0))}, {(a : A) | !(dest_frag((y : Frag[A]), a) == int_of_num(0))})"),
   )
-  let t29 = @tactics.match_mp_tac(@sets.finite_subset())
+  let t29 = @tactics.match_mp_tac(@sets.thm("FINITE_SUBSET"))
   let t28 = @simp.rewrite_tac(
-    @list.List([frag_sub(), @equal.gsym(@bool.conjunct2(frag_tybij()))]),
+    @list.List([thm_store.get("frag_sub"), @equal.gsym(@bool.conjunct2(thm_store.get("frag_tybij")))]),
   )
   let t34 = @tactics.then_tac(
     @tactics.then_tac(
@@ -405,16 +327,10 @@ fn step_15() -> Unit raise {
 }
 
 ///|
-/// `DEST_FRAG_SUB`
-pub fn dest_frag_sub() -> @kernel.Thm {
-  thm_store.get("DEST_FRAG_SUB")
-}
-
-///|
 /// FRAG_OF_NONZERO
 fn step_16() -> Unit raise {
   let t44 = @tactics.conv_tac(@int.int_reduce_conv)
-  let t43 = @simp.rewrite_tac(@list.List([dest_frag_of(), dest_frag_0()]))
+  let t43 = @simp.rewrite_tac(@list.List([thm_store.get("DEST_FRAG_OF"), thm_store.get("DEST_FRAG_0")]))
   let t41 = @drule.match_mp(
     @meson.meson(
       @list.List([]),
@@ -527,12 +443,6 @@ fn step_16() -> Unit raise {
 }
 
 ///|
-/// `FRAG_OF_NONZERO`
-pub fn frag_of_nonzero() -> @kernel.Thm {
-  thm_store.get("FRAG_OF_NONZERO")
-}
-
-///|
 /// FRAG_MODULE
 fn step_17() -> Unit raise {
   let t61 = @tactics.conv_tac(@int.int_ring)
@@ -541,7 +451,7 @@ fn step_17() -> Unit raise {
   )
   let t60 = @tactics.orelse_tac(
     @tactics.then_tac(
-      @tactics.match_mp_tac(@theorems.mono_forall()),
+      @tactics.match_mp_tac(@theorems.thm("MONO_FORALL")),
       @tactics.gen_tac,
     ),
     t59,
@@ -554,9 +464,9 @@ fn step_17() -> Unit raise {
       fn(x57 : @kernel.Term) -> @kernel.Thm raise { s56(x57) }
     },
     @list.List([
-      @theorems.and_forall_thm(),
-      @class.left_or_forall_thm(),
-      @class.right_or_forall_thm(),
+      @theorems.thm("AND_FORALL_THM"),
+      @class.thm("LEFT_OR_FORALL_THM"),
+      @class.thm("RIGHT_OR_FORALL_THM"),
     ]),
   )
   let t54 = @simp.gen_rewrite_tac(
@@ -567,12 +477,12 @@ fn step_17() -> Unit raise {
       fn(x53 : @kernel.Term) -> @kernel.Thm raise { s52(x53) }
     },
     @list.List([
-      dest_frag_0(),
-      dest_frag_neg(),
-      dest_frag_cmul(),
-      dest_frag_add(),
-      dest_frag_sub(),
-      @theorems.beta_thm(),
+      thm_store.get("DEST_FRAG_0"),
+      thm_store.get("DEST_FRAG_NEG"),
+      thm_store.get("DEST_FRAG_CMUL"),
+      thm_store.get("DEST_FRAG_ADD"),
+      thm_store.get("DEST_FRAG_SUB"),
+      @theorems.thm("BETA_THM"),
     ]),
   )
   let t49 = @term_syntax.parse_term("∀ x : Frag[A], ∀ y : Frag[A], (x == y) == (∀ a : A, dest_frag(x, a) == dest_frag(y, a))")
@@ -585,7 +495,7 @@ fn step_17() -> Unit raise {
     },
     @list.List([
       @meson.meson(
-        @list.List([@bool.conjunct1(frag_tybij()), @class.fun_eq_thm()]),
+        @list.List([@bool.conjunct1(thm_store.get("frag_tybij")), @class.thm("FUN_EQ_THM")]),
         t49,
       ),
     ]),
@@ -647,7 +557,7 @@ pub fn frag_module(x : @kernel.Term) -> @kernel.Thm raise {
 /// FINITE_FRAG_SUPPORT
 fn step_18() -> Unit raise {
   let t63 = @simp.rewrite_tac(
-    @list.List([frag_support(), frag_tybij(), @class.eta_ax()]),
+    @list.List([thm_store.get("frag_support"), thm_store.get("frag_tybij"), @class.thm("ETA_AX")]),
   )
   thm_store.set("FINITE_FRAG_SUPPORT",
     @tactics.prove(
@@ -658,16 +568,10 @@ fn step_18() -> Unit raise {
 }
 
 ///|
-/// `FINITE_FRAG_SUPPORT`
-pub fn finite_frag_support() -> @kernel.Thm {
-  thm_store.get("FINITE_FRAG_SUPPORT")
-}
-
-///|
 /// FRAG_SUPPORT_0
 fn step_19() -> Unit raise {
   let t64 = @simp.rewrite_tac(
-    @list.List([frag_support(), dest_frag_0(), @sets.empty_gspec()]),
+    @list.List([thm_store.get("frag_support"), thm_store.get("DEST_FRAG_0"), @sets.thm("EMPTY_GSPEC")]),
   )
   thm_store.set("FRAG_SUPPORT_0",
     @tactics.prove(@term_syntax.parse_term("(frag_support : (Frag[_], _) -> Bool)((frag_0 : Frag[_])) == ({} : (_) -> Bool)"), t64),
@@ -675,15 +579,9 @@ fn step_19() -> Unit raise {
 }
 
 ///|
-/// `FRAG_SUPPORT_0`
-pub fn frag_support_0() -> @kernel.Thm {
-  thm_store.get("FRAG_SUPPORT_0")
-}
-
-///|
 /// FRAG_SUPPORT_OF
 fn step_20() -> Unit raise {
-  let t69 = @simp.rewrite_tac(@list.List([@sets.sing_gspec()]))
+  let t69 = @simp.rewrite_tac(@list.List([@sets.thm("SING_GSPEC")]))
   let t68 = @simp.rewrite_tac(
     @list.List([
       @meson.meson(
@@ -693,14 +591,14 @@ fn step_20() -> Unit raise {
     ]),
   )
   let t67 = @tactics.conv_tac(@int.int_reduce_conv)
-  let t66 = @simp.once_rewrite_tac(@list.List([@class.cond_rator()]))
-  let t65 = @simp.once_rewrite_tac(@list.List([@class.cond_rand()]))
+  let t66 = @simp.once_rewrite_tac(@list.List([@class.thm("COND_RATOR")]))
+  let t65 = @simp.once_rewrite_tac(@list.List([@class.thm("COND_RAND")]))
   let t70 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.then_tac(
           @tactics.then_tac(
-            @simp.rewrite_tac(@list.List([frag_support(), dest_frag_of()])),
+            @simp.rewrite_tac(@list.List([thm_store.get("frag_support"), thm_store.get("DEST_FRAG_OF")])),
             t65,
           ),
           t66,
@@ -720,16 +618,10 @@ fn step_20() -> Unit raise {
 }
 
 ///|
-/// `FRAG_SUPPORT_OF`
-pub fn frag_support_of() -> @kernel.Thm {
-  thm_store.get("FRAG_SUPPORT_OF")
-}
-
-///|
 /// FRAG_SUPPORT_NEG
 fn step_21() -> Unit raise {
   let t71 = @simp.rewrite_tac(
-    @list.List([frag_support(), dest_frag_neg(), @int.int_neg_eq_0()]),
+    @list.List([thm_store.get("frag_support"), thm_store.get("DEST_FRAG_NEG"), @int.thm("INT_NEG_EQ_0")]),
   )
   thm_store.set("FRAG_SUPPORT_NEG",
     @tactics.prove(
@@ -740,26 +632,20 @@ fn step_21() -> Unit raise {
 }
 
 ///|
-/// `FRAG_SUPPORT_NEG`
-pub fn frag_support_neg() -> @kernel.Thm {
-  thm_store.get("FRAG_SUPPORT_NEG")
-}
-
-///|
 /// FRAG_SUPPORT_CMUL
 fn step_22() -> Unit raise {
-  let t73 = @simp.rewrite_tac(@list.List([frag_tybij(), @class.eta_ax()]))
+  let t73 = @simp.rewrite_tac(@list.List([thm_store.get("frag_tybij"), @class.thm("ETA_AX")]))
   let t72 = @simp.simp_tac(
     @list.List([
-      @sets.subset(),
-      @sets.in_elim_thm(),
-      @class.contrapos_thm(),
-      @int.int_mul_rzero(),
+      @sets.thm("SUBSET"),
+      @sets.thm("IN_ELIM_THM"),
+      @class.thm("CONTRAPOS_THM"),
+      @int.thm("INT_MUL_RZERO"),
     ]),
   )
   let t74 = @tactics.then_tac(
     @tactics.then_tac(
-      @simp.rewrite_tac(@list.List([frag_support(), dest_frag_cmul()])),
+      @simp.rewrite_tac(@list.List([thm_store.get("frag_support"), thm_store.get("DEST_FRAG_CMUL")])),
       t72,
     ),
     t73,
@@ -773,27 +659,21 @@ fn step_22() -> Unit raise {
 }
 
 ///|
-/// `FRAG_SUPPORT_CMUL`
-pub fn frag_support_cmul() -> @kernel.Thm {
-  thm_store.get("FRAG_SUPPORT_CMUL")
-}
-
-///|
 /// FRAG_SUPPORT_ADD
 fn step_23() -> Unit raise {
   let t76 = @simp.simp_tac(
     @list.List([
-      @equal.gsym(@class.de_morgan_thm()),
-      @class.contrapos_thm(),
-      @int.int_add_lid(),
+      @equal.gsym(@class.thm("DE_MORGAN_THM")),
+      @class.thm("CONTRAPOS_THM"),
+      @int.thm("INT_ADD_LID"),
     ]),
   )
   let t75 = @simp.simp_tac(
-    @list.List([@sets.subset(), @sets.in_elim_thm(), @sets.in_union()]),
+    @list.List([@sets.thm("SUBSET"), @sets.thm("IN_ELIM_THM"), @sets.thm("IN_UNION")]),
   )
   let t77 = @tactics.then_tac(
     @tactics.then_tac(
-      @simp.rewrite_tac(@list.List([frag_support(), dest_frag_add()])),
+      @simp.rewrite_tac(@list.List([thm_store.get("frag_support"), thm_store.get("DEST_FRAG_ADD")])),
       t75,
     ),
     t76,
@@ -807,27 +687,21 @@ fn step_23() -> Unit raise {
 }
 
 ///|
-/// `FRAG_SUPPORT_ADD`
-pub fn frag_support_add() -> @kernel.Thm {
-  thm_store.get("FRAG_SUPPORT_ADD")
-}
-
-///|
 /// FRAG_SUPPORT_SUB
 fn step_24() -> Unit raise {
   let t79 = @simp.simp_tac(
     @list.List([
-      @equal.gsym(@class.de_morgan_thm()),
-      @class.contrapos_thm(),
-      @int.int_sub_rzero(),
+      @equal.gsym(@class.thm("DE_MORGAN_THM")),
+      @class.thm("CONTRAPOS_THM"),
+      @int.thm("INT_SUB_RZERO"),
     ]),
   )
   let t78 = @simp.simp_tac(
-    @list.List([@sets.subset(), @sets.in_elim_thm(), @sets.in_union()]),
+    @list.List([@sets.thm("SUBSET"), @sets.thm("IN_ELIM_THM"), @sets.thm("IN_UNION")]),
   )
   let t80 = @tactics.then_tac(
     @tactics.then_tac(
-      @simp.rewrite_tac(@list.List([frag_support(), dest_frag_sub()])),
+      @simp.rewrite_tac(@list.List([thm_store.get("frag_support"), thm_store.get("DEST_FRAG_SUB")])),
       t78,
     ),
     t79,
@@ -841,33 +715,27 @@ fn step_24() -> Unit raise {
 }
 
 ///|
-/// `FRAG_SUPPORT_SUB`
-pub fn frag_support_sub() -> @kernel.Thm {
-  thm_store.get("FRAG_SUPPORT_SUB")
-}
-
-///|
 /// FRAG_SUPPORT_EQ_EMPTY
 fn step_25() -> Unit raise {
   let t82 = @simp.rewrite_tac(
     @list.List([
-      dest_frag_0(),
-      @class.fun_eq_thm(),
-      frag_support(),
-      @sets.in_elim_thm(),
+      thm_store.get("DEST_FRAG_0"),
+      @class.thm("FUN_EQ_THM"),
+      thm_store.get("frag_support"),
+      @sets.thm("IN_ELIM_THM"),
     ]),
   )
   let t81 = @simp.rewrite_tac(
     @list.List([
       @meson.meson(
-        @list.List([frag_tybij()]),
+        @list.List([thm_store.get("frag_tybij")]),
         @term_syntax.parse_term("((c : Frag[_]) == (d : Frag[_])) == (dest_frag(c) == dest_frag(d))"),
       ),
     ]),
   )
   let t83 = @tactics.then_tac(
     @tactics.then_tac(
-      @simp.rewrite_tac(@list.List([@sets.extension(), @sets.not_in_empty()])),
+      @simp.rewrite_tac(@list.List([@sets.thm("EXTENSION"), @sets.thm("NOT_IN_EMPTY")])),
       t81,
     ),
     t82,
@@ -881,17 +749,11 @@ fn step_25() -> Unit raise {
 }
 
 ///|
-/// `FRAG_SUPPORT_EQ_EMPTY`
-pub fn frag_support_eq_empty() -> @kernel.Thm {
-  thm_store.get("FRAG_SUPPORT_EQ_EMPTY")
-}
-
-///|
 /// FRAG_OF_EQ
 fn step_26() -> Unit raise {
   let t84 = @meson.meson_tac(
     @list.List([
-      frag_support_of(),
+      thm_store.get("FRAG_SUPPORT_OF"),
       @sets.set_rule(@term_syntax.parse_term("({(x : _)} == {(y : _)}) == (x == y)")),
     ]),
   )
@@ -904,12 +766,6 @@ fn step_26() -> Unit raise {
 }
 
 ///|
-/// `FRAG_OF_EQ`
-pub fn frag_of_eq() -> @kernel.Thm {
-  thm_store.get("FRAG_OF_EQ")
-}
-
-///|
 /// FRAG_ADD_EQ_0
 fn step_27() -> Unit raise {
   let t96 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
@@ -918,13 +774,13 @@ fn step_27() -> Unit raise {
       @term_syntax.parse_term("!(!((x : Int) == int_of_num(0)) && !((y : Int) == int_of_num(0))) → x + y == int_of_num(0) → x == int_of_num(0) && y == int_of_num(0)"),
     ),
   )
-  let t94 = @tactics.match_mp_tac(@theorems.mono_forall())
+  let t94 = @tactics.match_mp_tac(@theorems.thm("MONO_FORALL"))
   let t93 = @simp.rewrite_tac(
     @list.List([
-      dest_frag_add(),
-      dest_frag_0(),
-      @class.fun_eq_thm(),
-      @theorems.and_forall_thm(),
+      thm_store.get("DEST_FRAG_ADD"),
+      thm_store.get("DEST_FRAG_0"),
+      @class.thm("FUN_EQ_THM"),
+      @theorems.thm("AND_FORALL_THM"),
     ]),
   )
   let t92 = @tactics.disch_then(
@@ -1023,7 +879,7 @@ fn step_27() -> Unit raise {
       },
     ),
   )
-  let t85 = @simp.rewrite_tac(@list.List([frag_support(), frag_eq()]))
+  let t85 = @simp.rewrite_tac(@list.List([thm_store.get("frag_support"), thm_store.get("FRAG_EQ")]))
   let t97 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -1052,17 +908,11 @@ fn step_27() -> Unit raise {
 }
 
 ///|
-/// `FRAG_ADD_EQ_0`
-pub fn frag_add_eq_0() -> @kernel.Thm {
-  thm_store.get("FRAG_ADD_EQ_0")
-}
-
-///|
 /// NEUTRAL_FRAG_ADD
 fn step_28() -> Unit raise {
   let t98 = @simp.rewrite_tac(
     @list.List([
-      @iterate.neutral(),
+      @iterate.thm("neutral"),
       frag_module(
         @term_syntax.parse_term("(frag_add((x : Frag[_]), (y : Frag[_])) == y) == (x == frag_0) && (frag_add(y, x) == y) == (x == frag_0)"),
       ),
@@ -1074,28 +924,16 @@ fn step_28() -> Unit raise {
 }
 
 ///|
-/// `NEUTRAL_FRAG_ADD`
-pub fn neutral_frag_add() -> @kernel.Thm {
-  thm_store.get("NEUTRAL_FRAG_ADD")
-}
-
-///|
 /// MONOIDAL_FRAG_ADD
 fn step_29() -> Unit raise {
   let t99 = @tactics.conv_tac(frag_module)
   let t100 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([@iterate.monoidal(), neutral_frag_add()])),
+    @simp.rewrite_tac(@list.List([@iterate.thm("monoidal"), thm_store.get("NEUTRAL_FRAG_ADD")])),
     t99,
   )
   thm_store.set("MONOIDAL_FRAG_ADD",
     @tactics.prove(@term_syntax.parse_term("(monoidal : ((Frag[_], Frag[_]) -> Frag[_]) -> Bool)((frag_add : (Frag[_], Frag[_]) -> Frag[_]))"), t100),
   )
-}
-
-///|
-/// `MONOIDAL_FRAG_ADD`
-pub fn monoidal_frag_add() -> @kernel.Thm {
-  thm_store.get("MONOIDAL_FRAG_ADD")
 }
 
 ///|
@@ -1110,16 +948,16 @@ fn step_30() -> Unit raise {
   )
   let t113 = @simp.rewrite_tac(
     @list.List([
-      neutral_frag_add(),
+      thm_store.get("NEUTRAL_FRAG_ADD"),
       frag_module(@term_syntax.parse_term("(frag_cmul : (Int, Frag[_]) -> Frag[_])((a : Int), (frag_0 : Frag[_])) == (frag_0 : Frag[_])")),
     ]),
   )
   let t112 = @simp.simp_tac(
     @list.List([
-      @drule.match_mp(@iterate.iterate_clauses())(monoidal_frag_add()),
+      @drule.match_mp(@iterate.thm("ITERATE_CLAUSES"))(thm_store.get("MONOIDAL_FRAG_ADD")),
     ]),
   )
-  let t111 = @tactics.match_mp_tac(@sets.finite_induct_strong())
+  let t111 = @tactics.match_mp_tac(@sets.thm("FINITE_INDUCT_STRONG"))
   let t109 = @term_syntax.parse_term("(k : (B) -> Bool)")
   let t110 = @tactics.spec_tac(
     @term_syntax.parse_term("{(x : B) | IN(x, (k : (B) -> Bool)) && !((f : (B) -> Frag[A])(x) == frag_0)}"),
@@ -1133,21 +971,21 @@ fn step_30() -> Unit raise {
   )
   let t106 = @simp.asm_rewrite_tac(
     @list.List([
-      @iterate.support(),
-      neutral_frag_add(),
+      @iterate.thm("support"),
+      thm_store.get("NEUTRAL_FRAG_ADD"),
       frag_module(
         @term_syntax.parse_term("(frag_cmul((a : Int), (c : Frag[_])) == frag_0) == (a == int_of_num(0) || c == frag_0)"),
       ),
     ]),
   )
   let t105 = @simp.once_rewrite_tac(
-    @list.List([@iterate.iterate_expand_cases()]),
+    @list.List([@iterate.thm("ITERATE_EXPAND_CASES")]),
   )
-  let t102 = @drule.match_mp(@iterate.iterate_eq_neutral())(monoidal_frag_add())
-  let t103 = @simp.rewrite_rule(@list.List([neutral_frag_add()]))(t102)
+  let t102 = @drule.match_mp(@iterate.thm("ITERATE_EQ_NEUTRAL"))(thm_store.get("MONOIDAL_FRAG_ADD"))
+  let t103 = @simp.rewrite_rule(@list.List([thm_store.get("NEUTRAL_FRAG_ADD")]))(t102)
   let t104 = @simp.asm_simp_tac(
     @list.List([
-      @int.int_mul_lzero(),
+      @int.thm("INT_MUL_LZERO"),
       frag_module(@term_syntax.parse_term("frag_cmul(int_of_num(0), (x : Frag[_])) == frag_0")),
       t103,
     ]),
@@ -1199,40 +1037,34 @@ fn step_30() -> Unit raise {
 }
 
 ///|
-/// `FRAG_CMUL_SUM`
-pub fn frag_cmul_sum() -> @kernel.Thm {
-  thm_store.get("FRAG_CMUL_SUM")
-}
-
-///|
 /// FRAG_SUPPORT_SUM
 fn step_31() -> Unit raise {
   let t142 = @simp.simp_tac(
-    @list.List([@iterate.support_subset(), @sets.image_subset()]),
+    @list.List([@iterate.thm("SUPPORT_SUBSET"), @sets.thm("IMAGE_SUBSET")]),
   )
-  let t141 = @tactics.match_mp_tac(@sets.subset_unions())
+  let t141 = @tactics.match_mp_tac(@sets.thm("SUBSET_UNIONS"))
   let t143 = @tactics.then_tac(
     @tactics.then_tac(
-      @simp.rewrite_tac(@list.List([@sets.simple_image()])),
+      @simp.rewrite_tac(@list.List([@sets.thm("SIMPLE_IMAGE")])),
       t141,
     ),
     t142,
   )
   let t140 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
-  let t134 = @drule.part_match(@equal.lhand, frag_support_add())
+  let t134 = @drule.part_match(@equal.lhand, thm_store.get("FRAG_SUPPORT_ADD"))
   let t130 = @tactics.repeat_tac(@tactics.strip_tac)
   let t129 = @simp.rewrite_tac(
-    @list.List([frag_support_0(), @sets.empty_subset()]),
+    @list.List([thm_store.get("FRAG_SUPPORT_0"), @sets.thm("EMPTY_SUBSET")]),
   )
   let t128 = @simp.rewrite_tac(
-    @list.List([@sets.simple_image(), @sets.image_clauses(), neutral_frag_add()]),
+    @list.List([@sets.thm("SIMPLE_IMAGE"), @sets.thm("IMAGE_CLAUSES"), thm_store.get("NEUTRAL_FRAG_ADD")]),
   )
   let t127 = @simp.simp_tac(
     @list.List([
-      @drule.match_mp(@iterate.iterate_clauses())(monoidal_frag_add()),
+      @drule.match_mp(@iterate.thm("ITERATE_CLAUSES"))(thm_store.get("MONOIDAL_FRAG_ADD")),
     ]),
   )
-  let t126 = @tactics.match_mp_tac(@sets.finite_induct_strong())
+  let t126 = @tactics.match_mp_tac(@sets.thm("FINITE_INDUCT_STRONG"))
   let t124 = @term_syntax.parse_term("(k : (B) -> Bool)")
   let t125 = @tactics.spec_tac(
     @term_syntax.parse_term("support(frag_add, (f : (B) -> Frag[A]), (k : (B) -> Bool))"),
@@ -1457,13 +1289,13 @@ fn step_31() -> Unit raise {
     t143,
   ])
   let t119 = @term_syntax.parse_term("UNIONS({frag_support((f : (B) -> Frag[A])(i)) | i : B | IN(i, support(frag_add, f, (k : (B) -> Bool)))})")
-  let t120 = @tactics.trans_tac(@sets.subset_trans())(t119)
+  let t120 = @tactics.trans_tac(@sets.thm("SUBSET_TRANS"))(t119)
   let t118 = @simp.rewrite_tac(
-    @list.List([frag_support_0(), @sets.empty_subset()]),
+    @list.List([thm_store.get("FRAG_SUPPORT_0"), @sets.thm("EMPTY_SUBSET")]),
   )
-  let t117 = @simp.rewrite_tac(@list.List([neutral_frag_add()]))
+  let t117 = @simp.rewrite_tac(@list.List([thm_store.get("NEUTRAL_FRAG_ADD")]))
   let t116 = @simp.once_rewrite_tac(
-    @list.List([@iterate.iterate_expand_cases()]),
+    @list.List([@iterate.thm("ITERATE_EXPAND_CASES")]),
   )
   let t145 = @tactics.thenl(
     @tactics.then_tac(
@@ -1493,12 +1325,6 @@ fn step_31() -> Unit raise {
 }
 
 ///|
-/// `FRAG_SUPPORT_SUM`
-pub fn frag_support_sum() -> @kernel.Thm {
-  thm_store.get("FRAG_SUPPORT_SUM")
-}
-
-///|
 /// frag_extend
 fn step_32() -> Unit raise {
   thm_store.set("frag_extend",
@@ -1509,31 +1335,25 @@ fn step_32() -> Unit raise {
 }
 
 ///|
-/// `frag_extend`
-pub fn frag_extend() -> @kernel.Thm {
-  thm_store.get("frag_extend")
-}
-
-///|
 /// FRAG_EXTEND
 fn step_33() -> Unit raise {
   let t151 = @tactics.conv_tac(frag_module)
   let t150 = @tactics.repeat_tac(@tactics.strip_tac)
   let t149 = @simp.simp_tac(
-    @list.List([@sets.subset(), @sets.in_elim_thm(), @class.contrapos_thm()]),
+    @list.List([@sets.thm("SUBSET"), @sets.thm("IN_ELIM_THM"), @class.thm("CONTRAPOS_THM")]),
   )
   let t148 = @simp.rewrite_tac(
     @list.List([
-      @iterate.support(),
-      neutral_frag_add(),
-      frag_support(),
-      @sets.in_univ(),
+      @iterate.thm("support"),
+      thm_store.get("NEUTRAL_FRAG_ADD"),
+      thm_store.get("frag_support"),
+      @sets.thm("IN_UNIV"),
     ]),
   )
   let t147 = @tactics.match_mp_tac(
-    @drule.match_mp(@iterate.iterate_univ())(monoidal_frag_add()),
+    @drule.match_mp(@iterate.thm("ITERATE_UNIV"))(thm_store.get("MONOIDAL_FRAG_ADD")),
   )
-  let t146 = @simp.rewrite_tac(@list.List([frag_extend()]))
+  let t146 = @simp.rewrite_tac(@list.List([thm_store.get("frag_extend")]))
   let t152 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -1559,23 +1379,17 @@ fn step_33() -> Unit raise {
 }
 
 ///|
-/// `FRAG_EXTEND`
-pub fn frag_extend_v1() -> @kernel.Thm {
-  thm_store.get("FRAG_EXTEND")
-}
-
-///|
 /// FRAG_EXTEND_0
 fn step_34() -> Unit raise {
-  let t154 = @simp.rewrite_tac(@list.List([neutral_frag_add()]))
+  let t154 = @simp.rewrite_tac(@list.List([thm_store.get("NEUTRAL_FRAG_ADD")]))
   let t153 = @simp.rewrite_tac(
     @list.List([
-      @drule.match_mp(@iterate.iterate_clauses())(monoidal_frag_add()),
+      @drule.match_mp(@iterate.thm("ITERATE_CLAUSES"))(thm_store.get("MONOIDAL_FRAG_ADD")),
     ]),
   )
   let t155 = @tactics.then_tac(
     @tactics.then_tac(
-      @simp.rewrite_tac(@list.List([frag_extend(), frag_support_0()])),
+      @simp.rewrite_tac(@list.List([thm_store.get("frag_extend"), thm_store.get("FRAG_SUPPORT_0")])),
       t153,
     ),
     t154,
@@ -1589,28 +1403,22 @@ fn step_34() -> Unit raise {
 }
 
 ///|
-/// `FRAG_EXTEND_0`
-pub fn frag_extend_0() -> @kernel.Thm {
-  thm_store.get("FRAG_EXTEND_0")
-}
-
-///|
 /// FRAG_EXTEND_OF
 fn step_35() -> Unit raise {
   let t158 = @tactics.conv_tac(frag_module)
   let t157 = @simp.rewrite_tac(
-    @list.List([@sets.not_in_empty(), neutral_frag_add(), dest_frag_of()]),
+    @list.List([@sets.thm("NOT_IN_EMPTY"), thm_store.get("NEUTRAL_FRAG_ADD"), thm_store.get("DEST_FRAG_OF")]),
   )
   let t156 = @simp.simp_tac(
     @list.List([
-      @drule.match_mp(@iterate.iterate_clauses())(monoidal_frag_add()),
-      @sets.finite_empty(),
+      @drule.match_mp(@iterate.thm("ITERATE_CLAUSES"))(thm_store.get("MONOIDAL_FRAG_ADD")),
+      @sets.thm("FINITE_EMPTY"),
     ]),
   )
   let t159 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
-        @simp.rewrite_tac(@list.List([frag_extend(), frag_support_of()])),
+        @simp.rewrite_tac(@list.List([thm_store.get("frag_extend"), thm_store.get("FRAG_SUPPORT_OF")])),
         t156,
       ),
       t157,
@@ -1626,30 +1434,24 @@ fn step_35() -> Unit raise {
 }
 
 ///|
-/// `FRAG_EXTEND_OF`
-pub fn frag_extend_of() -> @kernel.Thm {
-  thm_store.get("FRAG_EXTEND_OF")
-}
-
-///|
 /// FRAG_EXTEND_CMUL
 fn step_36() -> Unit raise {
   let t163 = @simp.asm_rewrite_tac(
     @list.List([
-      @int.int_entire(),
-      frag_cmul_sum(),
+      @int.thm("INT_ENTIRE"),
+      thm_store.get("FRAG_CMUL_SUM"),
       frag_module(
         @term_syntax.parse_term("frag_cmul((a : Int) * (b : Int), (c : Frag[_])) == frag_cmul(a, frag_cmul(b, c))"),
       ),
     ]),
   )
   let t162 = @simp.rewrite_tac(
-    @list.List([frag_extend(), frag_support(), dest_frag_cmul()]),
+    @list.List([thm_store.get("frag_extend"), thm_store.get("frag_support"), thm_store.get("DEST_FRAG_CMUL")]),
   )
   let t161 = @simp.asm_rewrite_tac(
     @list.List([
       frag_module(@term_syntax.parse_term("frag_cmul(int_of_num(0), (x : Frag[_])) == frag_0")),
-      frag_extend_0(),
+      thm_store.get("FRAG_EXTEND_0"),
     ]),
   )
   let t160 = @class.asm_cases_tac(@term_syntax.parse_term("(c : Int) == int_of_num(0)"))
@@ -1672,15 +1474,9 @@ fn step_36() -> Unit raise {
 }
 
 ///|
-/// `FRAG_EXTEND_CMUL`
-pub fn frag_extend_cmul() -> @kernel.Thm {
-  thm_store.get("FRAG_EXTEND_CMUL")
-}
-
-///|
 /// FRAG_EXTEND_NEG
 fn step_37() -> Unit raise {
-  let t165 = @simp.rewrite_tac(@list.List([frag_extend_cmul()]))
+  let t165 = @simp.rewrite_tac(@list.List([thm_store.get("FRAG_EXTEND_CMUL")]))
   let t166 = @tactics.then_tac(
     @simp.rewrite_tac(
       @list.List([
@@ -1698,18 +1494,12 @@ fn step_37() -> Unit raise {
 }
 
 ///|
-/// `FRAG_EXTEND_NEG`
-pub fn frag_extend_neg() -> @kernel.Thm {
-  thm_store.get("FRAG_EXTEND_NEG")
-}
-
-///|
 /// FRAG_EXTEND_ADD
 fn step_38() -> Unit raise {
   let t192 = @tactics.conv_tac(frag_module)
-  let t191 = @simp.rewrite_tac(@list.List([@sets.in_univ()]))
+  let t191 = @simp.rewrite_tac(@list.List([@sets.thm("IN_UNIV")]))
   let t190 = @tactics.match_mp_tac(
-    @drule.match_mp(@iterate.iterate_eq())(monoidal_frag_add()),
+    @drule.match_mp(@iterate.thm("ITERATE_EQ"))(thm_store.get("MONOIDAL_FRAG_ADD")),
   )
   let t193 = @tactics.then_tac(
     @tactics.then_tac(
@@ -1792,19 +1582,19 @@ fn step_38() -> Unit raise {
   let t184 = @tactics.repeat_tac(@tactics.strip_tac)
   let t183 = @simp.simp_tac(
     @list.List([
-      @sets.subset(),
-      @sets.in_elim_thm(),
-      @class.contrapos_thm(),
-      frag_support(),
+      @sets.thm("SUBSET"),
+      @sets.thm("IN_ELIM_THM"),
+      @class.thm("CONTRAPOS_THM"),
+      thm_store.get("frag_support"),
     ]),
   )
-  let t182 = @simp.rewrite_tac(@list.List([finite_frag_support()]))
+  let t182 = @simp.rewrite_tac(@list.List([thm_store.get("FINITE_FRAG_SUPPORT")]))
   let t180 = @tactics.exists_tac(@term_syntax.parse_term("frag_support((y : Frag[A]))"))
   let t181 = @list.List([
     @tactics.exists_tac(@term_syntax.parse_term("frag_support((x : Frag[A]))")),
     t180,
   ])
-  let t179 = @tactics.match_mp_tac(@sets.finite_subset())
+  let t179 = @tactics.match_mp_tac(@sets.thm("FINITE_SUBSET"))
   let t194 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(
@@ -1815,9 +1605,9 @@ fn step_38() -> Unit raise {
                 @tactics.then_tac(
                   @simp.rewrite_tac(
                     @list.List([
-                      @iterate.support(),
-                      neutral_frag_add(),
-                      @sets.in_univ(),
+                      @iterate.thm("support"),
+                      thm_store.get("NEUTRAL_FRAG_ADD"),
+                      @sets.thm("IN_UNIV"),
                     ]),
                   ),
                   @tactics.conj_tac,
@@ -1841,9 +1631,9 @@ fn step_38() -> Unit raise {
     fn(x171 : @kernel.Term) -> @kernel.Term raise {
       @kernel.rand(@kernel.rand(x171))
     },
-    @drule.match_mp(@iterate.iterate_op_gen())(monoidal_frag_add()),
+    @drule.match_mp(@iterate.thm("ITERATE_OP_GEN"))(thm_store.get("MONOIDAL_FRAG_ADD")),
   )
-  let t167 = @simp.rewrite_tac(@list.List([frag_extend_v1()]))
+  let t167 = @simp.rewrite_tac(@list.List([thm_store.get("FRAG_EXTEND")]))
   let t195 = @tactics.thenl(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -2009,16 +1799,10 @@ fn step_38() -> Unit raise {
 }
 
 ///|
-/// `FRAG_EXTEND_ADD`
-pub fn frag_extend_add() -> @kernel.Thm {
-  thm_store.get("FRAG_EXTEND_ADD")
-}
-
-///|
 /// FRAG_EXTEND_SUB
 fn step_39() -> Unit raise {
   let t196 = @simp.rewrite_tac(
-    @list.List([frag_extend_cmul(), frag_extend_add()]),
+    @list.List([thm_store.get("FRAG_EXTEND_CMUL"), thm_store.get("FRAG_EXTEND_ADD")]),
   )
   let t197 = @tactics.then_tac(
     @simp.rewrite_tac(
@@ -2039,29 +1823,23 @@ fn step_39() -> Unit raise {
 }
 
 ///|
-/// `FRAG_EXTEND_SUB`
-pub fn frag_extend_sub() -> @kernel.Thm {
-  thm_store.get("FRAG_EXTEND_SUB")
-}
-
-///|
 /// FRAG_EXTEND_SUM
 fn step_40() -> Unit raise {
   let t201 = @simp.simp_tac(
     @list.List([
-      neutral_frag_add(),
-      frag_extend_0(),
-      frag_extend_add(),
-      @trivia.o_thm(),
+      thm_store.get("NEUTRAL_FRAG_ADD"),
+      thm_store.get("FRAG_EXTEND_0"),
+      thm_store.get("FRAG_EXTEND_ADD"),
+      @trivia.thm("o_THM"),
     ]),
   )
   let t200 = @simp.simp_tac(
     @list.List([
-      @drule.match_mp(@iterate.iterate_clauses())(monoidal_frag_add()),
+      @drule.match_mp(@iterate.thm("ITERATE_CLAUSES"))(thm_store.get("MONOIDAL_FRAG_ADD")),
     ]),
   )
-  let t199 = @tactics.match_mp_tac(@sets.finite_induct_strong())
-  let t198 = @simp.rewrite_tac(@list.List([@theorems.imp_conj()]))
+  let t199 = @tactics.match_mp_tac(@sets.thm("FINITE_INDUCT_STRONG"))
+  let t198 = @simp.rewrite_tac(@list.List([@theorems.thm("IMP_CONJ")]))
   let t202 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -2084,19 +1862,13 @@ fn step_40() -> Unit raise {
 }
 
 ///|
-/// `FRAG_EXTEND_SUM`
-pub fn frag_extend_sum() -> @kernel.Thm {
-  thm_store.get("FRAG_EXTEND_SUM")
-}
-
-///|
 /// FRAG_EXTEND_EQ
 fn step_41() -> Unit raise {
   let t205 = @simp.asm_simp_tac(@list.List([]))
   let t204 = @tactics.match_mp_tac(
-    @drule.match_mp(@iterate.iterate_eq())(monoidal_frag_add()),
+    @drule.match_mp(@iterate.thm("ITERATE_EQ"))(thm_store.get("MONOIDAL_FRAG_ADD")),
   )
-  let t203 = @simp.rewrite_tac(@list.List([frag_extend()]))
+  let t203 = @simp.rewrite_tac(@list.List([thm_store.get("frag_extend")]))
   let t206 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t203),
@@ -2113,22 +1885,16 @@ fn step_41() -> Unit raise {
 }
 
 ///|
-/// `FRAG_EXTEND_EQ`
-pub fn frag_extend_eq() -> @kernel.Thm {
-  thm_store.get("FRAG_EXTEND_EQ")
-}
-
-///|
 /// FRAG_EXTEND_EQ_0
 fn step_42() -> Unit raise {
   let t212 = @tactics.conv_tac(frag_module)
   let t211 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t210 = @simp.asm_simp_tac(@list.List([neutral_frag_add()]))
+  let t210 = @simp.asm_simp_tac(@list.List([thm_store.get("NEUTRAL_FRAG_ADD")]))
   let t209 = @tactics.match_mp_tac(
-    @drule.match_mp(@iterate.iterate_eq_neutral())(monoidal_frag_add()),
+    @drule.match_mp(@iterate.thm("ITERATE_EQ_NEUTRAL"))(thm_store.get("MONOIDAL_FRAG_ADD")),
   )
-  let t208 = @simp.rewrite_tac(@list.List([@equal.gsym(neutral_frag_add())]))
-  let t207 = @simp.rewrite_tac(@list.List([frag_extend()]))
+  let t208 = @simp.rewrite_tac(@list.List([@equal.gsym(thm_store.get("NEUTRAL_FRAG_ADD"))]))
+  let t207 = @simp.rewrite_tac(@list.List([thm_store.get("frag_extend")]))
   let t213 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -2154,24 +1920,18 @@ fn step_42() -> Unit raise {
 }
 
 ///|
-/// `FRAG_EXTEND_EQ_0`
-pub fn frag_extend_eq_0() -> @kernel.Thm {
-  thm_store.get("FRAG_EXTEND_EQ_0")
-}
-
-///|
 /// FRAG_SUPPORT_FRAG_EXTEND
 fn step_43() -> Unit raise {
-  let t227 = @simp.rewrite_tac(@list.List([frag_support_cmul()]))
-  let t226 = @tactics.match_mp_tac(@sets.unions_mono_image())
-  let t225 = @simp.rewrite_tac(@list.List([@sets.simple_image()]))
+  let t227 = @simp.rewrite_tac(@list.List([thm_store.get("FRAG_SUPPORT_CMUL")]))
+  let t226 = @tactics.match_mp_tac(@sets.thm("UNIONS_MONO_IMAGE"))
+  let t225 = @simp.rewrite_tac(@list.List([@sets.thm("SIMPLE_IMAGE")]))
   let t224 = @tactics.match_mp_tac(
-    @simp.rewrite_rule(@list.List([@theorems.imp_conj_alt()]))(
-      @sets.subset_trans(),
+    @simp.rewrite_rule(@list.List([@theorems.thm("IMP_CONJ_ALT")]))(
+      @sets.thm("SUBSET_TRANS"),
     ),
   )
-  let t218 = @drule.part_match(@equal.lhand, frag_support_sum())
-  let t214 = @simp.rewrite_tac(@list.List([frag_extend()]))
+  let t218 = @drule.part_match(@equal.lhand, thm_store.get("FRAG_SUPPORT_SUM"))
+  let t214 = @simp.rewrite_tac(@list.List([thm_store.get("frag_extend")]))
   let t228 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -2342,20 +2102,14 @@ fn step_43() -> Unit raise {
 }
 
 ///|
-/// `FRAG_SUPPORT_FRAG_EXTEND`
-pub fn frag_support_frag_extend() -> @kernel.Thm {
-  thm_store.get("FRAG_SUPPORT_FRAG_EXTEND")
-}
-
-///|
 /// FRAG_EXPANSION
 fn step_44() -> Unit raise {
   let t242 = @meson.meson_tac(@list.List([]))
   let t243 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([frag_support(), @sets.in_elim_thm()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("frag_support"), @sets.thm("IN_ELIM_THM")])),
     t242,
   )
-  let t241 = @simp.asm_simp_tac(@list.List([@sets.in_insert()]))
+  let t241 = @simp.asm_simp_tac(@list.List([@sets.thm("IN_INSERT")]))
   let t240 = @class.asm_cases_tac(@term_syntax.parse_term("(b : A) == (a : A)"))
   let t238 = @term_syntax.parse_term("(k : (A) -> Bool)")
   let t239 = @tactics.map_every(
@@ -2363,14 +2117,14 @@ fn step_44() -> Unit raise {
     @list.List([@term_syntax.parse_term("(a : A)"), t238]),
   )
   let t237 = @simp.simp_tac(
-    @list.List([dest_frag_add(), dest_frag_cmul(), dest_frag_of()]),
+    @list.List([thm_store.get("DEST_FRAG_ADD"), thm_store.get("DEST_FRAG_CMUL"), thm_store.get("DEST_FRAG_OF")]),
   )
   let t236 = @simp.rewrite_tac(
-    @list.List([@sets.not_in_empty(), neutral_frag_add(), dest_frag_0()]),
+    @list.List([@sets.thm("NOT_IN_EMPTY"), thm_store.get("NEUTRAL_FRAG_ADD"), thm_store.get("DEST_FRAG_0")]),
   )
   let t235 = @simp.simp_tac(
     @list.List([
-      @drule.match_mp(@iterate.iterate_clauses())(monoidal_frag_add()),
+      @drule.match_mp(@iterate.thm("ITERATE_CLAUSES"))(thm_store.get("MONOIDAL_FRAG_ADD")),
     ]),
   )
   let t244 = @list.List([
@@ -2381,7 +2135,7 @@ fn step_44() -> Unit raise {
             @tactics.then_tac(
               @tactics.then_tac(
                 @tactics.then_tac(
-                  @tactics.match_mp_tac(@sets.finite_induct_strong()),
+                  @tactics.match_mp_tac(@sets.thm("FINITE_INDUCT_STRONG")),
                   t235,
                 ),
                 t236,
@@ -2422,16 +2176,16 @@ fn step_44() -> Unit raise {
       ) -> @kernel.Thm raise,
     ) raise) raise {
       let th = x232
-      @simp.simp_tac(@list.List([th, finite_frag_support()]))
+      @simp.simp_tac(@list.List([th, thm_store.get("FINITE_FRAG_SUPPORT")]))
     },
   )
   let t231 = @tactics.x_gen_tac(@term_syntax.parse_term("(b : A)"))
   let t230 = @simp.rewrite_tac(
-    @list.List([@trivia.o_thm(), @class.fun_eq_thm(), @trivia.i_thm()]),
+    @list.List([@trivia.thm("o_THM"), @class.thm("FUN_EQ_THM"), @trivia.thm("I_THM")]),
   )
   let t229 = @tactics.match_mp_tac(
     @meson.meson(
-      @list.List([frag_tybij()]),
+      @list.List([thm_store.get("frag_tybij")]),
       @term_syntax.parse_term("dest_frag((x : Frag[_])) == dest_frag((y : Frag[_])) → x == y"),
     ),
   )
@@ -2442,7 +2196,7 @@ fn step_44() -> Unit raise {
           @tactics.then_tac(
             @tactics.then_tac(
               @tactics.gen_tac,
-              @simp.rewrite_tac(@list.List([frag_extend()])),
+              @simp.rewrite_tac(@list.List([thm_store.get("frag_extend")])),
             ),
             t229,
           ),
@@ -2463,24 +2217,18 @@ fn step_44() -> Unit raise {
 }
 
 ///|
-/// `FRAG_EXPANSION`
-pub fn frag_expansion() -> @kernel.Thm {
-  thm_store.get("FRAG_EXPANSION")
-}
-
-///|
 /// FRAG_CLOSURE_SUB_CMUL
 fn step_45() -> Unit raise {
   let t265 = @simp.asm_simp_tac(
-    @list.List([@equal.gsym(@int.int_forall_pos())]),
+    @list.List([@equal.gsym(@int.thm("INT_FORALL_POS"))]),
   )
   let t261 = @term_syntax.parse_term("(a : Int)")
   let t262 = @tactics.spec_tac(@term_syntax.parse_term("-(a : Int)"), t261)
   let t260 = @tactics.undisch_tac(@term_syntax.parse_term("int_of_num(0) <= -(a : Int)"))
   let t259 = @simp.asm_simp_tac(
     @list.List([
-      dest_frag_cmul(),
-      dest_frag_0(),
+      thm_store.get("DEST_FRAG_CMUL"),
+      thm_store.get("DEST_FRAG_0"),
       frag_module(@term_syntax.parse_term("(frag_sub((x : Frag[_]), (y : Frag[_])) == frag_sub(x, (z : Frag[_]))) == (y == z)")),
     ]),
   )
@@ -2515,7 +2263,7 @@ fn step_45() -> Unit raise {
   let t255 = @tactics.x_gen_tac(@term_syntax.parse_term("(a : Int)"))
   let t253 = @simp.asm_simp_tac(
     @list.List([
-      dest_frag_0(),
+      thm_store.get("DEST_FRAG_0"),
       frag_module(@term_syntax.parse_term("frag_cmul(int_of_num(0), (x : Frag[_])) == frag_0")),
     ]),
   )
@@ -2527,7 +2275,7 @@ fn step_45() -> Unit raise {
       @tactics.then_tac(
         @nums.induct_tac,
         @simp.rewrite_tac(
-          @list.List([@equal.gsym(@int.int_of_num_suc()), t252]),
+          @list.List([@equal.gsym(@int.thm("INT_OF_NUM_SUC")), t252]),
         ),
       ),
       t253,
@@ -2583,8 +2331,8 @@ fn step_45() -> Unit raise {
       }
     },
   )
-  let t247 = @simp.rewrite_tac(@list.List([@theorems.right_forall_imp_thm()]))
-  let t246 = @simp.once_rewrite_tac(@list.List([@theorems.swap_forall_thm()]))
+  let t247 = @simp.rewrite_tac(@list.List([@theorems.thm("RIGHT_FORALL_IMP_THM")]))
+  let t246 = @simp.once_rewrite_tac(@list.List([@theorems.thm("SWAP_FORALL_THM")]))
   let t266 = @tactics.then_tac(
     @tactics.thenl(
       @tactics.then_tac(
@@ -2625,12 +2373,6 @@ fn step_45() -> Unit raise {
 }
 
 ///|
-/// `FRAG_CLOSURE_SUB_CMUL`
-pub fn frag_closure_sub_cmul() -> @kernel.Thm {
-  thm_store.get("FRAG_CLOSURE_SUB_CMUL")
-}
-
-///|
 /// FRAG_INDUCTION
 fn step_46() -> Unit raise {
   let t294 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
@@ -2651,24 +2393,24 @@ fn step_46() -> Unit raise {
   )
   let t289 = @tactics.repeat_tac(@tactics.strip_tac)
   let t288 = @simp.asm_rewrite_tac(
-    @list.List([neutral_frag_add(), @sets.insert_subset()]),
+    @list.List([thm_store.get("NEUTRAL_FRAG_ADD"), @sets.thm("INSERT_SUBSET")]),
   )
   let t287 = @simp.simp_tac(
     @list.List([
-      @drule.match_mp(@iterate.iterate_clauses())(monoidal_frag_add()),
+      @drule.match_mp(@iterate.thm("ITERATE_CLAUSES"))(thm_store.get("MONOIDAL_FRAG_ADD")),
     ]),
   )
-  let t286 = @tactics.match_mp_tac(@sets.finite_induct_strong())
+  let t286 = @tactics.match_mp_tac(@sets.thm("FINITE_INDUCT_STRONG"))
   let t284 = @term_syntax.parse_term("(k : (A) -> Bool)")
   let t285 = @tactics.spec_tac(
     @term_syntax.parse_term("frag_support((c : Frag[A]))"),
     t284,
   )
   let t283 = @tactics.mp_tac(
-    @bool.ispec(@term_syntax.parse_term("(c : Frag[A])"), finite_frag_support()),
+    @bool.ispec(@term_syntax.parse_term("(c : Frag[A])"), thm_store.get("FINITE_FRAG_SUPPORT")),
   )
   let t282 = @tactics.x_gen_tac(@term_syntax.parse_term("(c : Frag[A])"))
-  let t281 = @simp.rewrite_tac(@list.List([frag_extend(), @trivia.o_thm()]))
+  let t281 = @simp.rewrite_tac(@list.List([thm_store.get("frag_extend"), @trivia.thm("o_THM")]))
   let t280 = @simp.gen_rewrite_tac(
     fn(
       x279 : (@kernel.Term) -> @kernel.Thm raise,
@@ -2698,11 +2440,11 @@ fn step_46() -> Unit raise {
         })(x279),
       )
     },
-    @list.List([frag_expansion()]),
+    @list.List([thm_store.get("FRAG_EXPANSION")]),
   )
   let t268 = @simp.asm_rewrite_tac(@list.List([]))
   let t267 = @tactics.mp_tac(
-    @bool.ispec(@term_syntax.parse_term("(P : (Frag[A]) -> Bool)"), frag_closure_sub_cmul()),
+    @bool.ispec(@term_syntax.parse_term("(P : (Frag[A]) -> Bool)"), thm_store.get("FRAG_CLOSURE_SUB_CMUL")),
   )
   let t295 = @tactics.then_tac(
     @tactics.then_tac(
@@ -2768,26 +2510,20 @@ fn step_46() -> Unit raise {
 }
 
 ///|
-/// `FRAG_INDUCTION`
-pub fn frag_induction() -> @kernel.Thm {
-  thm_store.get("FRAG_INDUCTION")
-}
-
-///|
 /// FRAG_EXTEND_COMPOSE
 fn step_47() -> Unit raise {
   let t298 = @simp.simp_tac(
     @list.List([
-      frag_extend_0(),
-      frag_extend_sub(),
-      frag_extend_of(),
-      @trivia.o_thm(),
+      thm_store.get("FRAG_EXTEND_0"),
+      thm_store.get("FRAG_EXTEND_SUB"),
+      thm_store.get("FRAG_EXTEND_OF"),
+      @trivia.thm("o_THM"),
     ]),
   )
-  let t297 = @tactics.match_mp_tac(frag_induction())
+  let t297 = @tactics.match_mp_tac(thm_store.get("FRAG_INDUCTION"))
   let t296 = @tactics.match_mp_tac(
     @meson.meson(
-      @list.List([@sets.subset_univ()]),
+      @list.List([@sets.thm("SUBSET_UNIV")]),
       @term_syntax.parse_term("(∀ c : Frag[_], SUBSET(frag_support(c), UNIV) → (P : (Frag[_]) -> Bool)(c)) → (∀ c : Frag[_], P(c))"),
     ),
   )
@@ -2810,12 +2546,6 @@ fn step_47() -> Unit raise {
 }
 
 ///|
-/// `FRAG_EXTEND_COMPOSE`
-pub fn frag_extend_compose() -> @kernel.Thm {
-  thm_store.get("FRAG_EXTEND_COMPOSE")
-}
-
-///|
 /// FRAG_SPLIT
 fn step_48() -> Unit raise {
   let t331 = @tactics.conv_tac(frag_module)
@@ -2824,9 +2554,9 @@ fn step_48() -> Unit raise {
   let t328 = @list.List([@tactics.all_tac, @tactics.conv_tac(frag_module)])
   let t327 = @list.List([@tactics.conv_tac(frag_module), @tactics.all_tac])
   let t326 = @simp.rewrite_tac(
-    @list.List([frag_extend_0(), frag_extend_sub(), frag_extend_of()]),
+    @list.List([thm_store.get("FRAG_EXTEND_0"), thm_store.get("FRAG_EXTEND_SUB"), thm_store.get("FRAG_EXTEND_OF")]),
   )
-  let t325 = @tactics.match_mp_tac(frag_induction())
+  let t325 = @tactics.match_mp_tac(thm_store.get("FRAG_INDUCTION"))
   let t323 = @term_syntax.parse_term("(c : Frag[A])")
   let t324 = @tactics.spec_tac(@term_syntax.parse_term("(c : Frag[A])"), t323)
   let t332 = @tactics.then_tac(
@@ -2919,18 +2649,18 @@ fn step_48() -> Unit raise {
   )
   let t319 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
   let t318 = @simp.asm_rewrite_tac(
-    @list.List([frag_support_0(), @sets.empty_subset(), frag_support_of()]),
+    @list.List([thm_store.get("FRAG_SUPPORT_0"), @sets.thm("EMPTY_SUBSET"), thm_store.get("FRAG_SUPPORT_OF")]),
   )
   let t317 = @tactics.repeat_tac(@tactics.strip_tac)
   let t316 = @simp.rewrite_tac(
-    @list.List([@sets.unions_subset(), @sets.forall_in_gspec()]),
+    @list.List([@sets.thm("UNIONS_SUBSET"), @sets.thm("FORALL_IN_GSPEC")]),
   )
   let t315 = @tactics.match_mp_tac(
-    @simp.rewrite_rule(@list.List([@theorems.imp_conj_alt()]))(
-      @sets.subset_trans(),
+    @simp.rewrite_rule(@list.List([@theorems.thm("IMP_CONJ_ALT")]))(
+      @sets.thm("SUBSET_TRANS"),
     ),
   )
-  let t309 = @drule.part_match(@equal.lhand, frag_support_frag_extend())
+  let t309 = @drule.part_match(@equal.lhand, thm_store.get("FRAG_SUPPORT_FRAG_EXTEND"))
   let t333 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(
@@ -3107,7 +2837,7 @@ fn step_48() -> Unit raise {
     ),
     t332,
   ])
-  let t305 = @simp.rewrite_tac(@list.List([@theorems.conj_assoc()]))
+  let t305 = @simp.rewrite_tac(@list.List([@theorems.thm("CONJ_ASSOC")]))
   let t303 = @term_syntax.parse_term("frag_extend((f : A) => if IN(f, (s : (A) -> Bool)) { frag_0 } else { frag_of(f) }, (c : Frag[A]))")
   let t304 = @tactics.map_every(
     fn(
@@ -3177,12 +2907,6 @@ fn step_48() -> Unit raise {
       t334,
     ),
   )
-}
-
-///|
-/// `FRAG_SPLIT`
-pub fn frag_split() -> @kernel.Thm {
-  thm_store.get("FRAG_SPLIT")
 }
 
 ///|

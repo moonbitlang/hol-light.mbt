@@ -106,7 +106,7 @@ fn conjuncts_then1(ttac : ThmTactic) -> ThmTactic {
 
 ///|
 fn implicate(t : Term) -> Thm raise {
-  let th1 = @equal.ap_thm(@bool.not_def(), @basics.dest_neg(t))
+  let th1 = @equal.ap_thm(@bool.thm("NOT_DEF"), @basics.dest_neg(t))
   @equal.conv_rule(@equal.rand_conv(@equal.beta_conv), th1)
 }
 
@@ -176,7 +176,7 @@ fn itaut_tac_n(mvs : List[Term], n : Int32) -> Tactic {
     // `t1 ORELSE t2 ORELSE ...` groups to the left.
     let first : Tactic = @tactics.first_assum(th => unify_accept_tac(mvs, th))
     let rest : List[Tactic] = @list.List([
-      @tactics.accept_tac(@bool.truth()),
+      @tactics.accept_tac(@bool.thm("TRUTH")),
       @tactics.first_assum(th => @tactics.contr_tac(th)),
       then_(right_reversible_tac, @tactics.try_tac(itaut_tac_n(mvs, n))),
       then_(

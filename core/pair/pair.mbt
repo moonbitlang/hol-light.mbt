@@ -4,17 +4,17 @@
 let thm_store : @theory.Store = @theory.store("pair")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// LET_DEF
 fn step_1() -> Unit raise {
   thm_store.set("LET_DEF",
     @drule.new_definition(@term_syntax.parse_term("(LET : ((A) -> B, A) -> B)((f : (A) -> B), (x : A)) == f(x)")),
   )
-}
-
-///|
-/// `LET_DEF`
-pub fn let_def() -> @kernel.Thm {
-  thm_store.get("LET_DEF")
 }
 
 ///|
@@ -26,12 +26,6 @@ fn step_2() -> Unit raise {
 }
 
 ///|
-/// `LET_END_DEF`
-pub fn let_end_def() -> @kernel.Thm {
-  thm_store.get("LET_END_DEF")
-}
-
-///|
 /// GABS_DEF
 fn step_3() -> Unit raise {
   thm_store.set("GABS_DEF",
@@ -40,23 +34,11 @@ fn step_3() -> Unit raise {
 }
 
 ///|
-/// `GABS_DEF`
-pub fn gabs_def() -> @kernel.Thm {
-  thm_store.get("GABS_DEF")
-}
-
-///|
 /// GEQ_DEF
 fn step_4() -> Unit raise {
   thm_store.set("GEQ_DEF",
     @drule.new_definition(@term_syntax.parse_term("(GEQ : (A, A) -> Bool)((a : A), (b : A)) == (a == b)")),
   )
-}
-
-///|
-/// `GEQ_DEF`
-pub fn geq_def() -> @kernel.Thm {
-  thm_store.get("GEQ_DEF")
 }
 
 ///|
@@ -70,12 +52,6 @@ fn step_5() -> Unit raise {
 }
 
 ///|
-/// `_SEQPATTERN`
-pub fn _seqpattern() -> @kernel.Thm {
-  thm_store.get("_SEQPATTERN")
-}
-
-///|
 /// _UNGUARDED_PATTERN
 fn step_6() -> Unit raise {
   thm_store.set("_UNGUARDED_PATTERN",
@@ -83,12 +59,6 @@ fn step_6() -> Unit raise {
       @term_syntax.parse_term("(_UNGUARDED_PATTERN : (Bool, Bool) -> Bool) == ((p : Bool) => (r : Bool) => p && r)"),
     ),
   )
-}
-
-///|
-/// `_UNGUARDED_PATTERN`
-pub fn _unguarded_pattern() -> @kernel.Thm {
-  thm_store.get("_UNGUARDED_PATTERN")
 }
 
 ///|
@@ -102,12 +72,6 @@ fn step_7() -> Unit raise {
 }
 
 ///|
-/// `_GUARDED_PATTERN`
-pub fn _guarded_pattern() -> @kernel.Thm {
-  thm_store.get("_GUARDED_PATTERN")
-}
-
-///|
 /// _MATCH
 fn step_8() -> Unit raise {
   thm_store.set("_MATCH",
@@ -115,12 +79,6 @@ fn step_8() -> Unit raise {
       @term_syntax.parse_term("(_MATCH : (A, (A, B) -> Bool) -> B) == ((e : A) => (r : (A, B) -> Bool) => if existsunique(r(e)) { select(r(e)) } else { select((z : B) => false) })"),
     ),
   )
-}
-
-///|
-/// `_MATCH`
-pub fn _match() -> @kernel.Thm {
-  thm_store.get("_MATCH")
 }
 
 ///|
@@ -134,12 +92,6 @@ fn step_9() -> Unit raise {
 }
 
 ///|
-/// `_FUNCTION`
-pub fn _function() -> @kernel.Thm {
-  thm_store.get("_FUNCTION")
-}
-
-///|
 /// mk_pair_def
 fn step_10() -> Unit raise {
   thm_store.set("mk_pair_def",
@@ -147,12 +99,6 @@ fn step_10() -> Unit raise {
       @term_syntax.parse_term("(mk_pair : (A, B, A, B) -> Bool)((x : A), (y : B)) == ((a : A) => (b : B) => a == x && b == y)"),
     ),
   )
-}
-
-///|
-/// `mk_pair_def`
-pub fn mk_pair_def() -> @kernel.Thm {
-  thm_store.get("mk_pair_def")
 }
 
 ///|
@@ -165,45 +111,27 @@ fn step_11() -> Unit raise {
 }
 
 ///|
-/// `PAIR_EXISTS_THM`
-pub fn pair_exists_thm() -> @kernel.Thm {
-  thm_store.get("PAIR_EXISTS_THM")
-}
-
-///|
 /// prod_tybij
 fn step_12() -> Unit raise {
   thm_store.set("prod_tybij",
     @class.new_type_definition(
       "prod",
       ("ABS_prod", "REP_prod"),
-      pair_exists_thm(),
+      thm_store.get("PAIR_EXISTS_THM"),
     ),
   )
 }
 
 ///|
-/// `prod_tybij`
-pub fn prod_tybij() -> @kernel.Thm {
-  thm_store.get("prod_tybij")
-}
-
-///|
 /// REP_ABS_PAIR
 fn step_13() -> Unit raise {
-  let t2 = @meson.meson_tac(@list.List([prod_tybij()]))
+  let t2 = @meson.meson_tac(@list.List([thm_store.get("prod_tybij")]))
   thm_store.set("REP_ABS_PAIR",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : A, ∀ y : B, REP_prod(ABS_prod(mk_pair(x, y))) == mk_pair(x, y)"),
       t2,
     ),
   )
-}
-
-///|
-/// `REP_ABS_PAIR`
-pub fn rep_abs_pair() -> @kernel.Thm {
-  thm_store.get("REP_ABS_PAIR")
 }
 
 ///|
@@ -223,23 +151,11 @@ fn step_15() -> Unit raise {
 }
 
 ///|
-/// `COMMA_DEF`
-pub fn comma_def() -> @kernel.Thm {
-  thm_store.get("COMMA_DEF")
-}
-
-///|
 /// FST_DEF
 fn step_16() -> Unit raise {
   thm_store.set("FST_DEF",
     @drule.new_definition(@term_syntax.parse_term("(FST : ((A, B)) -> A)((p : (A, B))) == select((x : A) => ∃ y : B, p == (x, y))")),
   )
-}
-
-///|
-/// `FST_DEF`
-pub fn fst_def() -> @kernel.Thm {
-  thm_store.get("FST_DEF")
 }
 
 ///|
@@ -251,17 +167,11 @@ fn step_17() -> Unit raise {
 }
 
 ///|
-/// `SND_DEF`
-pub fn snd_def() -> @kernel.Thm {
-  thm_store.get("SND_DEF")
-}
-
-///|
 /// PAIR_EQ
 fn step_18() -> Unit raise {
   let t13 = @meson.meson_tac(@list.List([]))
-  let t11 = @simp.rewrite_tac(@list.List([mk_pair_def(), @class.fun_eq_thm()]))
-  let t10 = @simp.rewrite_tac(@list.List([rep_abs_pair()]))
+  let t11 = @simp.rewrite_tac(@list.List([thm_store.get("mk_pair_def"), @class.thm("FUN_EQ_THM")]))
+  let t10 = @simp.rewrite_tac(@list.List([thm_store.get("REP_ABS_PAIR")]))
   let t6 = @term_syntax.parse_term("(REP_prod : ((A, B), A, B) -> Bool)")
   let t9 = @tactics.disch_then(fn(
     x8 : @kernel.Thm,
@@ -334,7 +244,7 @@ fn step_18() -> Unit raise {
   let t12 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(
-        @tactics.then_tac(@simp.rewrite_tac(@list.List([comma_def()])), t9),
+        @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("COMMA_DEF")])), t9),
         t10,
       ),
       t11,
@@ -354,12 +264,6 @@ fn step_18() -> Unit raise {
       t14,
     ),
   )
-}
-
-///|
-/// `PAIR_EQ`
-pub fn pair_eq() -> @kernel.Thm {
-  thm_store.get("PAIR_EQ")
 }
 
 ///|
@@ -461,7 +365,7 @@ fn step_19() -> Unit raise {
       s32(x33)
     }
   })
-  let t30 = @simp.rewrite_tac(@list.List([@bool.conjunct1(prod_tybij())]))
+  let t30 = @simp.rewrite_tac(@list.List([@bool.conjunct1(thm_store.get("prod_tybij"))]))
   let t26 = @term_syntax.parse_term("(ABS_prod : ((A, B) -> Bool) -> (A, B))")
   let t29 = @tactics.disch_then(fn(
     x28 : @kernel.Thm,
@@ -580,8 +484,8 @@ fn step_19() -> Unit raise {
   let t22 = @tactics.disch_then(
     @tactics.x_choose_then(@term_syntax.parse_term("(a : A)"))(t21),
   )
-  let t17 = @simp.rewrite_tac(@list.List([@bool.conjunct1(prod_tybij())]))
-  let t15 = @bool.conjunct2(prod_tybij())
+  let t17 = @simp.rewrite_tac(@list.List([@bool.conjunct1(thm_store.get("prod_tybij"))]))
+  let t15 = @bool.conjunct2(thm_store.get("prod_tybij"))
   let t16 = @tactics.mp_tac(
     @bool.spec(@term_syntax.parse_term("REP_prod((p : (A, B)))"), t15),
   )
@@ -595,7 +499,7 @@ fn step_19() -> Unit raise {
                 @tactics.then_tac(
                   @tactics.then_tac(
                     @tactics.gen_tac,
-                    @simp.rewrite_tac(@list.List([comma_def()])),
+                    @simp.rewrite_tac(@list.List([thm_store.get("COMMA_DEF")])),
                   ),
                   t16,
                 ),
@@ -619,20 +523,14 @@ fn step_19() -> Unit raise {
 }
 
 ///|
-/// `PAIR_SURJECTIVE`
-pub fn pair_surjective() -> @kernel.Thm {
-  thm_store.get("PAIR_SURJECTIVE")
-}
-
-///|
 /// FST
 fn step_20() -> Unit raise {
   let t46 = @simp.asm_rewrite_tac(@list.List([]))
   let t45 = @tactics.exists_tac(@term_syntax.parse_term("(y : B)"))
   let t44 = @simp.asm_rewrite_tac(@list.List([]))
-  let t43 = @simp.rewrite_tac(@list.List([pair_eq()]))
-  let t42 = @tactics.match_mp_tac(@class.select_unique())
-  let t41 = @simp.rewrite_tac(@list.List([fst_def()]))
+  let t43 = @simp.rewrite_tac(@list.List([thm_store.get("PAIR_EQ")]))
+  let t42 = @tactics.match_mp_tac(@class.thm("SELECT_UNIQUE"))
+  let t41 = @simp.rewrite_tac(@list.List([thm_store.get("FST_DEF")]))
   let t47 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -670,20 +568,14 @@ fn step_20() -> Unit raise {
 }
 
 ///|
-/// `FST`
-pub fn fst() -> @kernel.Thm {
-  thm_store.get("FST")
-}
-
-///|
 /// SND
 fn step_21() -> Unit raise {
   let t53 = @simp.asm_rewrite_tac(@list.List([]))
   let t52 = @tactics.exists_tac(@term_syntax.parse_term("(x : A)"))
   let t51 = @simp.asm_rewrite_tac(@list.List([]))
-  let t50 = @simp.rewrite_tac(@list.List([pair_eq()]))
-  let t49 = @tactics.match_mp_tac(@class.select_unique())
-  let t48 = @simp.rewrite_tac(@list.List([snd_def()]))
+  let t50 = @simp.rewrite_tac(@list.List([thm_store.get("PAIR_EQ")]))
+  let t49 = @tactics.match_mp_tac(@class.thm("SELECT_UNIQUE"))
+  let t48 = @simp.rewrite_tac(@list.List([thm_store.get("SND_DEF")]))
   let t54 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -721,16 +613,10 @@ fn step_21() -> Unit raise {
 }
 
 ///|
-/// `SND`
-pub fn snd() -> @kernel.Thm {
-  thm_store.get("SND")
-}
-
-///|
 /// PAIR
 fn step_22() -> Unit raise {
-  let t60 = @simp.rewrite_tac(@list.List([fst(), snd()]))
-  let t58 = @bool.spec(@term_syntax.parse_term("(x : (A, B))"), pair_surjective())
+  let t60 = @simp.rewrite_tac(@list.List([thm_store.get("FST"), thm_store.get("SND")]))
+  let t58 = @bool.spec(@term_syntax.parse_term("(x : (A, B))"), thm_store.get("PAIR_SURJECTIVE"))
   let t59 = @tactics.x_choose_then(@term_syntax.parse_term("(b : B)"))(fn(
     x55 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -785,12 +671,6 @@ fn step_22() -> Unit raise {
     t60,
   )
   thm_store.set("PAIR", @tactics.prove(@term_syntax.parse_term("∀ x : (A, B), (FST(x), SND(x)) == x"), t61))
-}
-
-///|
-/// `PAIR`
-pub fn pair() -> @kernel.Thm {
-  thm_store.get("PAIR")
 }
 
 ///|
@@ -849,7 +729,7 @@ fn step_23() -> Unit raise {
       let s63 = @equal.rand_conv(x62)
       fn(x64 : @kernel.Term) -> @kernel.Thm raise { s63(x64) }
     },
-    @list.List([@equal.gsym(pair())]),
+    @list.List([@equal.gsym(thm_store.get("PAIR"))]),
   )
   let t70 = @tactics.then_tac(
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t65),
@@ -864,15 +744,9 @@ fn step_23() -> Unit raise {
 }
 
 ///|
-/// `pair_INDUCT`
-pub fn pair_induct() -> @kernel.Thm {
-  thm_store.get("pair_INDUCT")
-}
-
-///|
 /// pair_RECURSION
 fn step_24() -> Unit raise {
-  let t71 = @simp.rewrite_tac(@list.List([fst(), snd()]))
+  let t71 = @simp.rewrite_tac(@list.List([thm_store.get("FST"), thm_store.get("SND")]))
   let t72 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.gen_tac,
@@ -888,12 +762,6 @@ fn step_24() -> Unit raise {
       t72,
     ),
   )
-}
-
-///|
-/// `pair_RECURSION`
-pub fn pair_recursion() -> @kernel.Thm {
-  thm_store.get("pair_RECURSION")
 }
 
 ///|
@@ -963,7 +831,7 @@ pub fn mk_pair(x : (@kernel.Term, @kernel.Term)) -> @kernel.Term raise {
 ///|
 /// pair.ml:142
 fn step_28() -> Unit raise {
-  @simp.extend_basic_rewrites(@list.List([fst(), snd(), pair()]))
+  @simp.extend_basic_rewrites(@list.List([thm_store.get("FST"), thm_store.get("SND"), thm_store.get("PAIR")]))
 }
 
 ///|
@@ -971,28 +839,28 @@ fn step_28() -> Unit raise {
 fn step_29() -> Unit {
   the_definitions_c.set(Ref::{
     val: @list.List([
-      snd_def(),
-      fst_def(),
-      comma_def(),
-      mk_pair_def(),
-      geq_def(),
-      gabs_def(),
-      let_end_def(),
-      let_def(),
-      @trivia.one_def(),
-      @trivia.i_def(),
-      @trivia.o_def(),
-      @class.cond_def(),
-      @tactics.falsity(),
-      @bool.exists_unique_def(),
-      @bool.not_def(),
-      @bool.f_def(),
-      @bool.or_def(),
-      @bool.exists_def(),
-      @bool.forall_def(),
-      @bool.imp_def(),
-      @bool.and_def(),
-      @bool.t_def(),
+      thm_store.get("SND_DEF"),
+      thm_store.get("FST_DEF"),
+      thm_store.get("COMMA_DEF"),
+      thm_store.get("mk_pair_def"),
+      thm_store.get("GEQ_DEF"),
+      thm_store.get("GABS_DEF"),
+      thm_store.get("LET_END_DEF"),
+      thm_store.get("LET_DEF"),
+      @trivia.thm("one_DEF"),
+      @trivia.thm("I_DEF"),
+      @trivia.thm("o_DEF"),
+      @class.thm("COND_DEF"),
+      @tactics.thm("_FALSITY_"),
+      @bool.thm("EXISTS_UNIQUE_DEF"),
+      @bool.thm("NOT_DEF"),
+      @bool.thm("F_DEF"),
+      @bool.thm("OR_DEF"),
+      @bool.thm("EXISTS_DEF"),
+      @bool.thm("FORALL_DEF"),
+      @bool.thm("IMP_DEF"),
+      @bool.thm("AND_DEF"),
+      @bool.thm("T_DEF"),
     ]),
   })
 }
@@ -1095,7 +963,7 @@ fn step_30() -> Unit {
           },
           reps,
         )
-        let t94 = @simp.pure_rewrite_conv(@list.List([fst(), snd()]))
+        let t94 = @simp.pure_rewrite_conv(@list.List([thm_store.get("FST"), thm_store.get("SND")]))
         let threps = @lib.map(
           fn(x95 : @kernel.Term) -> @kernel.Thm raise { @equal.sym(t94(x95)) },
           xreps,
@@ -1133,12 +1001,6 @@ fn step_31() -> Unit raise {
 }
 
 ///|
-/// `CURRY_DEF`
-pub fn curry_def() -> @kernel.Thm {
-  thm_store.get("CURRY_DEF")
-}
-
-///|
 /// UNCURRY_DEF
 fn step_32() -> Unit raise {
   thm_store.set("UNCURRY_DEF",
@@ -1149,12 +1011,6 @@ fn step_32() -> Unit raise {
 }
 
 ///|
-/// `UNCURRY_DEF`
-pub fn uncurry_def() -> @kernel.Thm {
-  thm_store.get("UNCURRY_DEF")
-}
-
-///|
 /// PASSOC_DEF
 fn step_33() -> Unit raise {
   thm_store.set("PASSOC_DEF",
@@ -1162,12 +1018,6 @@ fn step_33() -> Unit raise {
       @term_syntax.parse_term("∀ f : (((A, B), C)) -> D, ∀ x : A, ∀ y : B, ∀ z : C, (PASSOC : ((((A, B), C)) -> D, (A, B, C)) -> D)(f, (x, y, z)) == f(((x, y), z))"),
     ),
   )
-}
-
-///|
-/// `PASSOC_DEF`
-pub fn passoc_def() -> @kernel.Thm {
-  thm_store.get("PASSOC_DEF")
 }
 
 ///|
@@ -1379,14 +1229,14 @@ fn step_34() -> Unit raise {
     }
   }
   let geq_conv : (@kernel.Term) -> @kernel.Thm raise = @simp.rewr_conv(
-    @equal.gsym(geq_def()),
+    @equal.gsym(thm_store.get("GEQ_DEF")),
   )
-  let t129 = @simp.rewr_conv(geq_def())
+  let t129 = @simp.rewr_conv(thm_store.get("GEQ_DEF"))
   let degeq_rule : (@kernel.Thm) -> @kernel.Thm raise = (x130 : @kernel.Thm) => {
     @equal.conv_rule(t129, x130)
   }
   let t131 = @simp.simp_tac(
-    @list.List([gabs_def(), @class.select_ax(), @class.eta_ax()]),
+    @list.List([thm_store.get("GABS_DEF"), @class.thm("SELECT_AX"), @class.thm("ETA_AX")]),
   )
   let pth = @tactics.prove(@term_syntax.parse_term("op_q((P : (_) -> Bool)) → P(GABS(P))"), t131)
   let gabs_rule : (@kernel.Thm) -> @kernel.Thm raise = @drule.match_mp(pth)
@@ -1508,7 +1358,7 @@ fn step_35() -> Unit raise {
 /// pair.ml:288
 fn step_36() -> Unit {
   @class.inductive_type_store().val = @class.inductive_type_store().val.prepend(
-    ("prod", (1L, pair_induct(), pair_recursion())),
+    ("prod", (1L, thm_store.get("pair_INDUCT"), thm_store.get("pair_RECURSION"))),
   )
   ()
 }
@@ -1516,7 +1366,7 @@ fn step_36() -> Unit {
 ///|
 /// FORALL_PAIR_THM
 fn step_37() -> Unit raise {
-  let t144 = @meson.meson_tac(@list.List([pair()]))
+  let t144 = @meson.meson_tac(@list.List([thm_store.get("PAIR")]))
   thm_store.set("FORALL_PAIR_THM",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : ((A, B)) -> Bool, (∀ p : (A, B), P(p)) == (∀ p1 : A, ∀ p2 : B, P((p1, p2)))"),
@@ -1526,15 +1376,9 @@ fn step_37() -> Unit raise {
 }
 
 ///|
-/// `FORALL_PAIR_THM`
-pub fn forall_pair_thm() -> @kernel.Thm {
-  thm_store.get("FORALL_PAIR_THM")
-}
-
-///|
 /// EXISTS_PAIR_THM
 fn step_38() -> Unit raise {
-  let t145 = @meson.meson_tac(@list.List([pair()]))
+  let t145 = @meson.meson_tac(@list.List([thm_store.get("PAIR")]))
   thm_store.set("EXISTS_PAIR_THM",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : ((A, B)) -> Bool, (∃ p : (A, B), P(p)) == (∃ p1 : A, ∃ p2 : B, P((p1, p2)))"),
@@ -1544,16 +1388,10 @@ fn step_38() -> Unit raise {
 }
 
 ///|
-/// `EXISTS_PAIR_THM`
-pub fn exists_pair_thm() -> @kernel.Thm {
-  thm_store.get("EXISTS_PAIR_THM")
-}
-
-///|
 /// LAMBDA_PAIR_THM
 fn step_39() -> Unit raise {
   let t146 = @simp.rewrite_tac(
-    @list.List([forall_pair_thm(), @class.fun_eq_thm()]),
+    @list.List([thm_store.get("FORALL_PAIR_THM"), @class.thm("FUN_EQ_THM")]),
   )
   thm_store.set("LAMBDA_PAIR_THM",
     @tactics.prove(
@@ -1564,15 +1402,9 @@ fn step_39() -> Unit raise {
 }
 
 ///|
-/// `LAMBDA_PAIR_THM`
-pub fn lambda_pair_thm() -> @kernel.Thm {
-  thm_store.get("LAMBDA_PAIR_THM")
-}
-
-///|
 /// LAMBDA_PAIR
 fn step_40() -> Unit raise {
-  let t147 = @simp.rewrite_tac(@list.List([lambda_pair_thm()]))
+  let t147 = @simp.rewrite_tac(@list.List([thm_store.get("LAMBDA_PAIR_THM")]))
   thm_store.set("LAMBDA_PAIR",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A, B) -> C, fn { (x, y) => f(x, y) } == ((p : (A, B)) => f(FST(p), SND(p)))"),
@@ -1582,16 +1414,10 @@ fn step_40() -> Unit raise {
 }
 
 ///|
-/// `LAMBDA_PAIR`
-pub fn lambda_pair() -> @kernel.Thm {
-  thm_store.get("LAMBDA_PAIR")
-}
-
-///|
 /// LAMBDA_TRIPLE_THM
 fn step_41() -> Unit raise {
   let t148 = @simp.rewrite_tac(
-    @list.List([forall_pair_thm(), @class.fun_eq_thm()]),
+    @list.List([thm_store.get("FORALL_PAIR_THM"), @class.thm("FUN_EQ_THM")]),
   )
   thm_store.set("LAMBDA_TRIPLE_THM",
     @tactics.prove(
@@ -1602,15 +1428,9 @@ fn step_41() -> Unit raise {
 }
 
 ///|
-/// `LAMBDA_TRIPLE_THM`
-pub fn lambda_triple_thm() -> @kernel.Thm {
-  thm_store.get("LAMBDA_TRIPLE_THM")
-}
-
-///|
 /// LAMBDA_TRIPLE
 fn step_42() -> Unit raise {
-  let t149 = @simp.rewrite_tac(@list.List([lambda_triple_thm()]))
+  let t149 = @simp.rewrite_tac(@list.List([thm_store.get("LAMBDA_TRIPLE_THM")]))
   thm_store.set("LAMBDA_TRIPLE",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A, B, C) -> D, fn { (x, y, z) => f(x, y, z) } == ((t : (A, B, C)) => f(FST(t), FST(SND(t)), SND(SND(t))))"),
@@ -1620,16 +1440,10 @@ fn step_42() -> Unit raise {
 }
 
 ///|
-/// `LAMBDA_TRIPLE`
-pub fn lambda_triple() -> @kernel.Thm {
-  thm_store.get("LAMBDA_TRIPLE")
-}
-
-///|
 /// PAIRED_ETA_THM
 fn step_43() -> Unit raise {
   let t150 = @simp.rewrite_tac(
-    @list.List([@class.fun_eq_thm(), forall_pair_thm()]),
+    @list.List([@class.thm("FUN_EQ_THM"), thm_store.get("FORALL_PAIR_THM")]),
   )
   let t151 = @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t150)
   thm_store.set("PAIRED_ETA_THM",
@@ -1641,15 +1455,9 @@ fn step_43() -> Unit raise {
 }
 
 ///|
-/// `PAIRED_ETA_THM`
-pub fn paired_eta_thm() -> @kernel.Thm {
-  thm_store.get("PAIRED_ETA_THM")
-}
-
-///|
 /// FORALL_UNCURRY
 fn step_44() -> Unit raise {
-  let t161 = @simp.simp_tac(@list.List([@class.eta_ax()]))
+  let t161 = @simp.simp_tac(@list.List([@class.thm("ETA_AX")]))
   let t157 = @term_syntax.parse_term("fn { (a, b) => (f : (A, B) -> C)(a, b) }")
   let t160 = @tactics.first_assum(fn(
     x159 : @kernel.Thm,
@@ -1746,15 +1554,9 @@ fn step_44() -> Unit raise {
 }
 
 ///|
-/// `FORALL_UNCURRY`
-pub fn forall_uncurry() -> @kernel.Thm {
-  thm_store.get("FORALL_UNCURRY")
-}
-
-///|
 /// EXISTS_UNCURRY
 fn step_45() -> Unit raise {
-  let t163 = @simp.rewrite_tac(@list.List([forall_uncurry()]))
+  let t163 = @simp.rewrite_tac(@list.List([thm_store.get("FORALL_UNCURRY")]))
   let t164 = @tactics.then_tac(
     @simp.once_rewrite_tac(
       @list.List([
@@ -1775,15 +1577,9 @@ fn step_45() -> Unit raise {
 }
 
 ///|
-/// `EXISTS_UNCURRY`
-pub fn exists_uncurry() -> @kernel.Thm {
-  thm_store.get("EXISTS_UNCURRY")
-}
-
-///|
 /// EXISTS_CURRY
 fn step_46() -> Unit raise {
-  let t165 = @simp.rewrite_tac(@list.List([exists_uncurry(), paired_eta_thm()]))
+  let t165 = @simp.rewrite_tac(@list.List([thm_store.get("EXISTS_UNCURRY"), thm_store.get("PAIRED_ETA_THM")]))
   thm_store.set("EXISTS_CURRY",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (((A, B)) -> C) -> Bool, (∃ f : ((A, B)) -> C, P(f)) == (∃ f : (A, B) -> C, P(fn { (a, b) => f(a, b) }))"),
@@ -1793,15 +1589,9 @@ fn step_46() -> Unit raise {
 }
 
 ///|
-/// `EXISTS_CURRY`
-pub fn exists_curry() -> @kernel.Thm {
-  thm_store.get("EXISTS_CURRY")
-}
-
-///|
 /// FORALL_CURRY
 fn step_47() -> Unit raise {
-  let t166 = @simp.rewrite_tac(@list.List([forall_uncurry(), paired_eta_thm()]))
+  let t166 = @simp.rewrite_tac(@list.List([thm_store.get("FORALL_UNCURRY"), thm_store.get("PAIRED_ETA_THM")]))
   thm_store.set("FORALL_CURRY",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (((A, B)) -> C) -> Bool, (∀ f : ((A, B)) -> C, P(f)) == (∀ f : (A, B) -> C, P(fn { (a, b) => f(a, b) }))"),
@@ -1811,17 +1601,11 @@ fn step_47() -> Unit raise {
 }
 
 ///|
-/// `FORALL_CURRY`
-pub fn forall_curry() -> @kernel.Thm {
-  thm_store.get("FORALL_CURRY")
-}
-
-///|
 /// FORALL_UNPAIR_THM
 fn step_48() -> Unit raise {
   let t167 = @meson.meson_tac(@list.List([]))
   let t168 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([forall_pair_thm(), fst(), snd()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("FORALL_PAIR_THM"), thm_store.get("FST"), thm_store.get("SND")])),
     t167,
   )
   thm_store.set("FORALL_UNPAIR_THM",
@@ -1833,17 +1617,11 @@ fn step_48() -> Unit raise {
 }
 
 ///|
-/// `FORALL_UNPAIR_THM`
-pub fn forall_unpair_thm() -> @kernel.Thm {
-  thm_store.get("FORALL_UNPAIR_THM")
-}
-
-///|
 /// EXISTS_UNPAIR_THM
 fn step_49() -> Unit raise {
   let t169 = @meson.meson_tac(@list.List([]))
   let t170 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([exists_pair_thm(), fst(), snd()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("EXISTS_PAIR_THM"), thm_store.get("FST"), thm_store.get("SND")])),
     t169,
   )
   thm_store.set("EXISTS_UNPAIR_THM",
@@ -1852,12 +1630,6 @@ fn step_49() -> Unit raise {
       t170,
     ),
   )
-}
-
-///|
-/// `EXISTS_UNPAIR_THM`
-pub fn exists_unpair_thm() -> @kernel.Thm {
-  thm_store.get("EXISTS_UNPAIR_THM")
 }
 
 ///|
@@ -1871,7 +1643,7 @@ fn step_50() -> Unit raise {
       let s177 = @equal.binder_conv(x176)
       fn(x178 : @kernel.Term) -> @kernel.Thm raise { s177(x178) }
     },
-    @list.List([@equal.gsym(pair())]),
+    @list.List([@equal.gsym(thm_store.get("PAIR"))]),
   )
   let t175 = @simp.gen_rewrite_tac(
     fn(
@@ -1880,7 +1652,7 @@ fn step_50() -> Unit raise {
       let s173 = @equal.rand_conv(x172)
       fn(x174 : @kernel.Term) -> @kernel.Thm raise { s173(x174) }
     },
-    @list.List([@equal.gsym(@class.eta_ax())]),
+    @list.List([@equal.gsym(@class.thm("ETA_AX"))]),
   )
   let t171 = @simp.asm_rewrite_tac(@list.List([]))
   let t181 = @tactics.then_tac(
@@ -1911,15 +1683,9 @@ fn step_50() -> Unit raise {
 }
 
 ///|
-/// `FORALL_PAIR_FUN_THM`
-pub fn forall_pair_fun_thm() -> @kernel.Thm {
-  thm_store.get("FORALL_PAIR_FUN_THM")
-}
-
-///|
 /// EXISTS_PAIR_FUN_THM
 fn step_51() -> Unit raise {
-  let t182 = @simp.rewrite_tac(@list.List([forall_pair_fun_thm()]))
+  let t182 = @simp.rewrite_tac(@list.List([thm_store.get("FORALL_PAIR_FUN_THM")]))
   let t183 = @tactics.then_tac(
     @simp.rewrite_tac(
       @list.List([
@@ -1940,16 +1706,10 @@ fn step_51() -> Unit raise {
 }
 
 ///|
-/// `EXISTS_PAIR_FUN_THM`
-pub fn exists_pair_fun_thm() -> @kernel.Thm {
-  thm_store.get("EXISTS_PAIR_FUN_THM")
-}
-
-///|
 /// FORALL_UNPAIR_FUN_THM
 fn step_52() -> Unit raise {
   let t184 = @simp.rewrite_tac(
-    @list.List([forall_pair_fun_thm(), @trivia.o_def(), @class.eta_ax()]),
+    @list.List([thm_store.get("FORALL_PAIR_FUN_THM"), @trivia.thm("o_DEF"), @class.thm("ETA_AX")]),
   )
   thm_store.set("FORALL_UNPAIR_FUN_THM",
     @tactics.prove(
@@ -1960,16 +1720,10 @@ fn step_52() -> Unit raise {
 }
 
 ///|
-/// `FORALL_UNPAIR_FUN_THM`
-pub fn forall_unpair_fun_thm() -> @kernel.Thm {
-  thm_store.get("FORALL_UNPAIR_FUN_THM")
-}
-
-///|
 /// EXISTS_UNPAIR_FUN_THM
 fn step_53() -> Unit raise {
   let t185 = @simp.rewrite_tac(
-    @list.List([exists_pair_fun_thm(), @trivia.o_def(), @class.eta_ax()]),
+    @list.List([thm_store.get("EXISTS_PAIR_FUN_THM"), @trivia.thm("o_DEF"), @class.thm("ETA_AX")]),
   )
   thm_store.set("EXISTS_UNPAIR_FUN_THM",
     @tactics.prove(
@@ -1980,15 +1734,9 @@ fn step_53() -> Unit raise {
 }
 
 ///|
-/// `EXISTS_UNPAIR_FUN_THM`
-pub fn exists_unpair_fun_thm() -> @kernel.Thm {
-  thm_store.get("EXISTS_UNPAIR_FUN_THM")
-}
-
-///|
 /// EXISTS_SWAP_FUN_THM
 fn step_54() -> Unit raise {
-  let t194 = @simp.asm_rewrite_tac(@list.List([@class.eta_ax()]))
+  let t194 = @simp.asm_rewrite_tac(@list.List([@class.thm("ETA_AX")]))
   let t191 = @tactics.exists_tac(@term_syntax.parse_term("(b : A) => (a : B) => (f : (B, A) -> C)(a, b)"))
   let t189 = @term_syntax.parse_term("(f : (B, A) -> C)")
   let t192 = @tactics.then_tac(
@@ -2024,16 +1772,10 @@ fn step_54() -> Unit raise {
 }
 
 ///|
-/// `EXISTS_SWAP_FUN_THM`
-pub fn exists_swap_fun_thm() -> @kernel.Thm {
-  thm_store.get("EXISTS_SWAP_FUN_THM")
-}
-
-///|
 /// FORALL_PAIRED_THM
 fn step_55() -> Unit raise {
   let t203 = @simp.rewrite_tac(
-    @list.List([@class.fun_eq_thm(), forall_pair_thm()]),
+    @list.List([@class.thm("FUN_EQ_THM"), thm_store.get("FORALL_PAIR_THM")]),
   )
   let t204 = @tactics.then_tac(
     @tactics.then_tac(
@@ -2056,7 +1798,7 @@ fn step_55() -> Unit raise {
             })(x202),
           )
         },
-        @list.List([@bool.forall_def()]),
+        @list.List([@bool.thm("FORALL_DEF")]),
       ),
     ),
     t203,
@@ -2070,18 +1812,12 @@ fn step_55() -> Unit raise {
 }
 
 ///|
-/// `FORALL_PAIRED_THM`
-pub fn forall_paired_thm() -> @kernel.Thm {
-  thm_store.get("FORALL_PAIRED_THM")
-}
-
-///|
 /// EXISTS_PAIRED_THM
 fn step_56() -> Unit raise {
   let t205 = @simp.rewrite_tac(
     @list.List([
-      @simp.rewrite_rule(@list.List([@class.eta_ax()]))(@class.not_exists_thm()),
-      forall_pair_thm(),
+      @simp.rewrite_rule(@list.List([@class.thm("ETA_AX")]))(@class.thm("NOT_EXISTS_THM")),
+      thm_store.get("FORALL_PAIR_THM"),
     ]),
   )
   let t206 = @tactics.then_tac(
@@ -2102,16 +1838,10 @@ fn step_56() -> Unit raise {
 }
 
 ///|
-/// `EXISTS_PAIRED_THM`
-pub fn exists_paired_thm() -> @kernel.Thm {
-  thm_store.get("EXISTS_PAIRED_THM")
-}
-
-///|
 /// FORALL_TRIPLED_THM
 fn step_57() -> Unit raise {
   let t214 = @simp.rewrite_tac(
-    @list.List([@class.fun_eq_thm(), forall_pair_thm()]),
+    @list.List([@class.thm("FUN_EQ_THM"), thm_store.get("FORALL_PAIR_THM")]),
   )
   let t215 = @tactics.then_tac(
     @tactics.then_tac(
@@ -2134,7 +1864,7 @@ fn step_57() -> Unit raise {
             })(x213),
           )
         },
-        @list.List([@bool.forall_def()]),
+        @list.List([@bool.thm("FORALL_DEF")]),
       ),
     ),
     t214,
@@ -2148,18 +1878,12 @@ fn step_57() -> Unit raise {
 }
 
 ///|
-/// `FORALL_TRIPLED_THM`
-pub fn forall_tripled_thm() -> @kernel.Thm {
-  thm_store.get("FORALL_TRIPLED_THM")
-}
-
-///|
 /// EXISTS_TRIPLED_THM
 fn step_58() -> Unit raise {
   let t216 = @simp.rewrite_tac(
     @list.List([
-      @simp.rewrite_rule(@list.List([@class.eta_ax()]))(@class.not_exists_thm()),
-      forall_pair_thm(),
+      @simp.rewrite_rule(@list.List([@class.thm("ETA_AX")]))(@class.thm("NOT_EXISTS_THM")),
+      thm_store.get("FORALL_PAIR_THM"),
     ]),
   )
   let t217 = @tactics.then_tac(
@@ -2180,15 +1904,9 @@ fn step_58() -> Unit raise {
 }
 
 ///|
-/// `EXISTS_TRIPLED_THM`
-pub fn exists_tripled_thm() -> @kernel.Thm {
-  thm_store.get("EXISTS_TRIPLED_THM")
-}
-
-///|
 /// CHOICE_UNPAIR_THM
 fn step_59() -> Unit raise {
-  let t218 = @simp.rewrite_tac(@list.List([lambda_pair()]))
+  let t218 = @simp.rewrite_tac(@list.List([thm_store.get("LAMBDA_PAIR")]))
   thm_store.set("CHOICE_UNPAIR_THM",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (A, B) -> Bool, select(GABS((f : ((A, B)) -> Bool) => ∀ x : A, ∀ y : B, GEQ(f((x, y)), P(x, y)))) == select((p : (A, B)) => P(FST(p), SND(p)))"),
@@ -2198,22 +1916,16 @@ fn step_59() -> Unit raise {
 }
 
 ///|
-/// `CHOICE_UNPAIR_THM`
-pub fn choice_unpair_thm() -> @kernel.Thm {
-  thm_store.get("CHOICE_UNPAIR_THM")
-}
-
-///|
 /// CHOICE_PAIRED_THM
 fn step_60() -> Unit raise {
   let t229 = @meson.asm_meson_tac(@list.List([]))
-  let t228 = @simp.rewrite_tac(@list.List([exists_pair_thm()]))
+  let t228 = @simp.rewrite_tac(@list.List([thm_store.get("EXISTS_PAIR_THM")]))
   let t227 = @tactics.remove_then("c", @tactics.match_mp_tac)
   let t226 = @tactics.remove_then("PQ", @tactics.match_mp_tac)
-  let t225 = @simp.once_rewrite_tac(@list.List([@equal.gsym(pair())]))
+  let t225 = @simp.once_rewrite_tac(@list.List([@equal.gsym(thm_store.get("PAIR"))]))
   let t224 = @theorems.intro_tac("forall[c]; c")
   let t223 = @list.List([
-    @simp.rewrite_tac(@list.List([lambda_pair_thm()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("LAMBDA_PAIR_THM")])),
     @canon.select_elim_tac,
   ])
   let t222 = @tactics.subgoal_then(
@@ -2299,20 +2011,14 @@ fn step_60() -> Unit raise {
 }
 
 ///|
-/// `CHOICE_PAIRED_THM`
-pub fn choice_paired_thm() -> @kernel.Thm {
-  thm_store.get("CHOICE_PAIRED_THM")
-}
-
-///|
 /// let_CONV
 fn step_61() -> Unit raise {
   let let1_conv : (@kernel.Term) -> @kernel.Thm raise = @equal.thenc(
-    @simp.rewr_conv(let_def()),
+    @simp.rewr_conv(thm_store.get("LET_DEF")),
     gen_beta_conv,
   )
   let lete_conv : (@kernel.Term) -> @kernel.Thm raise = @simp.rewr_conv(
-    let_end_def(),
+    thm_store.get("LET_END_DEF"),
   )
   fn expand_betas_conv(x231 : @kernel.Term) -> @kernel.Thm raise {
     let tm = x231
@@ -2387,7 +2093,7 @@ fn step_62() -> Unit raise {
       e => raise e
     }
   }
-  let t241 = @meson.meson_tac(@list.List([pair(), pair_eq()]))
+  let t241 = @meson.meson_tac(@list.List([thm_store.get("PAIR"), thm_store.get("PAIR_EQ")]))
   let pth = @tactics.prove(
     @term_syntax.parse_term("(((x : _), (y : _)) == (a : (_, _))) == (x == FST(a) && y == SND(a))"),
     t241,
@@ -2444,7 +2150,7 @@ fn step_62() -> Unit raise {
       ),
       th3,
     )
-    @bool.mp(rewr2_rule(th4), @bool.truth())
+    @bool.mp(rewr2_rule(th4), @bool.thm("TRUTH"))
   }
   let_tac_c.set(fn(
     x257 : (@list.List[(String, @kernel.Thm)], @kernel.Term),

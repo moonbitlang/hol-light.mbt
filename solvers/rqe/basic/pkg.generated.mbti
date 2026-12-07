@@ -7,15 +7,11 @@ import {
 }
 
 // Values
-pub fn and_imp_thm() -> @hol_light_kernel.Thm
-
 pub fn conj_list(@list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise
 
 pub fn dest_beq(@hol_light_kernel.Term) -> (@hol_light_kernel.Term, @hol_light_kernel.Term) raise
 
 pub fn f_tm() -> @hol_light_kernel.Term
-
-pub fn imp_and_thm() -> @hol_light_kernel.Thm
 
 pub fn is_pos(@hol_light_kernel.Term) -> Bool
 
@@ -25,11 +21,11 @@ pub fn load_alone() -> Unit
 
 pub fn mk_neq(@hol_light_kernel.Term, @hol_light_kernel.Term) -> @hol_light_kernel.Term raise
 
-pub fn neq() -> @hol_light_kernel.Thm
-
 pub fn nqt() -> @hol_light_kernel.Term
 
 pub fn t_tm() -> @hol_light_kernel.Term
+
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

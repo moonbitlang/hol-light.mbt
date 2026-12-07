@@ -6,15 +6,9 @@ import {
 }
 
 // Values
-pub fn cases_lemma() -> @hol_light_kernel.Thm
-
-pub fn cases_quick() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
-pub fn sylvester_gallai() -> @hol_light_kernel.Thm
-
-pub fn sylvester_gallai_lemma() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

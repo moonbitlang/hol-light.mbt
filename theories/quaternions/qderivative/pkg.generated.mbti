@@ -10,17 +10,7 @@ pub fn load() -> Unit
 
 pub fn load_alone() -> Unit
 
-pub fn quat_has_derivative_const() -> @hol_light_kernel.Thm
-
-pub fn quat_has_derivative_mul_at() -> @hol_light_kernel.Thm
-
-pub fn quat_has_derivative_mul_within() -> @hol_light_kernel.Thm
-
-pub fn quat_has_derivative_pow() -> @hol_light_kernel.Thm
-
-pub fn quat_has_derivative_rmul() -> @hol_light_kernel.Thm
-
-pub fn quat_has_derivative_square() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

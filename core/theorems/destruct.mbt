@@ -42,12 +42,12 @@ let right_imp_forall_conv_c : @lib.Cell[@equal.Conv] = @lib.Cell::new(
 ///|
 /// The block's load-time work, in upstream order (`let ... and ...`).
 fn destruct_setup() -> Unit raise {
-  swap_forall_conv_c.set(@simp.rewr_conv(swap_forall_thm()))
+  swap_forall_conv_c.set(@simp.rewr_conv(thm_store.get("SWAP_FORALL_THM")))
   and_forall_conv_c.set(
-    @simp.gen_rewrite_conv(c => c, @list.singleton(and_forall_thm())),
+    @simp.gen_rewrite_conv(c => c, @list.singleton(thm_store.get("AND_FORALL_THM"))),
   )
   right_imp_forall_conv_c.set(
-    @simp.gen_rewrite_conv(c => c, @list.singleton(right_imp_forall_thm())),
+    @simp.gen_rewrite_conv(c => c, @list.singleton(thm_store.get("RIGHT_IMP_FORALL_THM"))),
   )
 }
 

@@ -22,9 +22,9 @@ test "100/lhopital matches 100/lhopital.ml" {
   log.show_theory_trace("100/lhopital")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("MVT2", () => sthm(@lhopital.mvt2()))
-  log.attempt("LHOPITAL_WEAK", () => sthm(@lhopital.lhopital_weak()))
-  log.attempt("LHOPITAL", () => sthm(@lhopital.lhopital()))
+  log.attempt("MVT2", () => sthm(@lhopital.thm("MVT2")))
+  log.attempt("LHOPITAL_WEAK", () => sthm(@lhopital.thm("LHOPITAL_WEAK")))
+  log.attempt("LHOPITAL", () => sthm(@lhopital.thm("LHOPITAL")))
   // END generated theorem list
   let tm = @term_syntax.parse_term
   log.attempt("types", () => {

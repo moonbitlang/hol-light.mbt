@@ -21,204 +21,204 @@ test "IEEE/float_thms matches IEEE/float_thms.ml" {
   log.show_theory_trace("IEEE/float_thms")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("FLFORMAT_SPLIT", () => sthm(@float_thms.flformat_split()))
+  log.attempt("FLFORMAT_SPLIT", () => sthm(@float_thms.thm("FLFORMAT_SPLIT")))
   log.attempt("FLFORMAT_VALID_IMP_RADIX_LT_1", () => {
-    sthm(@float_thms.flformat_valid_imp_radix_lt_1())
+    sthm(@float_thms.thm("FLFORMAT_VALID_IMP_RADIX_LT_1"))
   })
   log.attempt("FLFORMAT_VALID_IMP_RADIX_EVEN", () => {
-    sthm(@float_thms.flformat_valid_imp_radix_even())
+    sthm(@float_thms.thm("FLFORMAT_VALID_IMP_RADIX_EVEN"))
   })
   log.attempt("FLFORMAT_VALID_IMP_PREC_LT_1", () => {
-    sthm(@float_thms.flformat_valid_imp_prec_lt_1())
+    sthm(@float_thms.thm("FLFORMAT_VALID_IMP_PREC_LT_1"))
   })
-  log.attempt("FLFORMAT_VALID", () => sthm(@float_thms.flformat_valid()))
+  log.attempt("FLFORMAT_VALID", () => sthm(@float_thms.thm("FLFORMAT_VALID")))
   log.attempt("FLFORMAT_RADIX_LT_1", () => {
-    sthm(@float_thms.flformat_radix_lt_1())
+    sthm(@float_thms.thm("FLFORMAT_RADIX_LT_1"))
   })
   log.attempt("FLFORMAT_RADIX_LT_0", () => {
-    sthm(@float_thms.flformat_radix_lt_0())
+    sthm(@float_thms.thm("FLFORMAT_RADIX_LT_0"))
   })
   log.attempt("FLFORMAT_RADIX_NE_0", () => {
-    sthm(@float_thms.flformat_radix_ne_0())
+    sthm(@float_thms.thm("FLFORMAT_RADIX_NE_0"))
   })
   log.attempt("FLFORMAT_RADIX_EVEN", () => {
-    sthm(@float_thms.flformat_radix_even())
+    sthm(@float_thms.thm("FLFORMAT_RADIX_EVEN"))
   })
   log.attempt("FLFORMAT_RADIX_LE_2", () => {
-    sthm(@float_thms.flformat_radix_le_2())
+    sthm(@float_thms.thm("FLFORMAT_RADIX_LE_2"))
   })
-  log.attempt("FLFORMAT_PREC_LT_1", () => sthm(@float_thms.flformat_prec_lt_1()))
-  log.attempt("FLFORMAT_PREC_LT_0", () => sthm(@float_thms.flformat_prec_lt_0()))
+  log.attempt("FLFORMAT_PREC_LT_1", () => sthm(@float_thms.thm("FLFORMAT_PREC_LT_1")))
+  log.attempt("FLFORMAT_PREC_LT_0", () => sthm(@float_thms.thm("FLFORMAT_PREC_LT_0")))
   log.attempt("FLFORMAT_PREC_MINUS_1", () => {
-    sthm(@float_thms.flformat_prec_minus_1())
+    sthm(@float_thms.thm("FLFORMAT_PREC_MINUS_1"))
   })
   log.attempt("FLFORMAT_PREC_IPOW_EQ_EXP", () => {
-    sthm(@float_thms.flformat_prec_ipow_eq_exp())
+    sthm(@float_thms.thm("FLFORMAT_PREC_IPOW_EQ_EXP"))
   })
   log.attempt("FLFORMAT_PREC_EXP_EQ_IPOW", () => {
-    sthm(@float_thms.flformat_prec_exp_eq_ipow())
+    sthm(@float_thms.thm("FLFORMAT_PREC_EXP_EQ_IPOW"))
   })
   log.attempt("FLFORMAT_RADIX_IPOW_LE_0", () => {
-    sthm(@float_thms.flformat_radix_ipow_le_0())
+    sthm(@float_thms.thm("FLFORMAT_RADIX_IPOW_LE_0"))
   })
   log.attempt("FLFORMAT_RADIX_IPOW_LT_0", () => {
-    sthm(@float_thms.flformat_radix_ipow_lt_0())
+    sthm(@float_thms.thm("FLFORMAT_RADIX_IPOW_LT_0"))
   })
   log.attempt("FLFORMAT_RADIX_IPOW_NEQ_0", () => {
-    sthm(@float_thms.flformat_radix_ipow_neq_0())
+    sthm(@float_thms.thm("FLFORMAT_RADIX_IPOW_NEQ_0"))
   })
   log.attempt("FLFORMAT_RADIX_IPOW_ADD_EXP", () => {
-    sthm(@float_thms.flformat_radix_ipow_add_exp())
+    sthm(@float_thms.thm("FLFORMAT_RADIX_IPOW_ADD_EXP"))
   })
   log.attempt("FLFORMAT_TO_FFORMAT", () => {
-    sthm(@float_thms.flformat_to_fformat())
+    sthm(@float_thms.thm("FLFORMAT_TO_FFORMAT"))
   })
   log.attempt("FLFORMAT_TO_FFORMAT_2", () => {
-    sthm(@float_thms.flformat_to_fformat_2())
+    sthm(@float_thms.thm("FLFORMAT_TO_FFORMAT_2"))
   })
-  log.attempt("FLOAT_IPOW_LE_REAL", () => sthm(@float_thms.float_ipow_le_real()))
+  log.attempt("FLOAT_IPOW_LE_REAL", () => sthm(@float_thms.thm("FLOAT_IPOW_LE_REAL")))
   log.attempt("FLOAT_IPOW_LE_REAL_2", () => {
-    sthm(@float_thms.float_ipow_le_real_2())
+    sthm(@float_thms.thm("FLOAT_IPOW_LE_REAL_2"))
   })
-  log.attempt("FLOAT_NEG", () => sthm(@float_thms.float_neg()))
-  log.attempt("FLOAT_NOT_ZERO", () => sthm(@float_thms.float_not_zero()))
-  log.attempt("is_greatest_e", () => sthm(@float_thms.is_greatest_e()))
+  log.attempt("FLOAT_NEG", () => sthm(@float_thms.thm("FLOAT_NEG")))
+  log.attempt("FLOAT_NOT_ZERO", () => sthm(@float_thms.thm("FLOAT_NOT_ZERO")))
+  log.attempt("is_greatest_e", () => sthm(@float_thms.thm("is_greatest_e")))
   log.attempt("FLOAT_GREATEST_E_EXISTS", () => {
-    sthm(@float_thms.float_greatest_e_exists())
+    sthm(@float_thms.thm("FLOAT_GREATEST_E_EXISTS"))
   })
   log.attempt("FLOAT_GREATEST_E_UNIQUE", () => {
-    sthm(@float_thms.float_greatest_e_unique())
+    sthm(@float_thms.thm("FLOAT_GREATEST_E_UNIQUE"))
   })
   log.attempt("FLOAT_GREATEST_E_NEG", () => {
-    sthm(@float_thms.float_greatest_e_neg())
+    sthm(@float_thms.thm("FLOAT_GREATEST_E_NEG"))
   })
-  log.attempt("is_greatest_m", () => sthm(@float_thms.is_greatest_m()))
+  log.attempt("is_greatest_m", () => sthm(@float_thms.thm("is_greatest_m")))
   log.attempt("FLOAT_GREATEST_M_EXISTS", () => {
-    sthm(@float_thms.float_greatest_m_exists())
+    sthm(@float_thms.thm("FLOAT_GREATEST_M_EXISTS"))
   })
   log.attempt("FLOAT_GREATEST_M_UNIQUE", () => {
-    sthm(@float_thms.float_greatest_m_unique())
+    sthm(@float_thms.thm("FLOAT_GREATEST_M_UNIQUE"))
   })
   log.attempt("FLOAT_GREATEST_M_NEG", () => {
-    sthm(@float_thms.float_greatest_m_neg())
+    sthm(@float_thms.thm("FLOAT_GREATEST_M_NEG"))
   })
   log.attempt("FLOAT_GREATEST_R_EXISTS", () => {
-    sthm(@float_thms.float_greatest_r_exists())
+    sthm(@float_thms.thm("FLOAT_GREATEST_R_EXISTS"))
   })
   log.attempt("FLOAT_GREATEST_R_NEG", () => {
-    sthm(@float_thms.float_greatest_r_neg())
+    sthm(@float_thms.thm("FLOAT_GREATEST_R_NEG"))
   })
   log.attempt("FLOAT_GREATEST_R_LE_0", () => {
-    sthm(@float_thms.float_greatest_r_le_0())
+    sthm(@float_thms.thm("FLOAT_GREATEST_R_LE_0"))
   })
   log.attempt("FLOAT_GREATEST_R_LE_0_2", () => {
-    sthm(@float_thms.float_greatest_r_le_0_2())
+    sthm(@float_thms.thm("FLOAT_GREATEST_R_LE_0_2"))
   })
   log.attempt("FLOAT_NORMALIZE_REAL", () => {
-    sthm(@float_thms.float_normalize_real())
+    sthm(@float_thms.thm("FLOAT_NORMALIZE_REAL"))
   })
-  log.attempt("FLOAT_NORM_FRAC", () => sthm(@float_thms.float_norm_frac()))
-  log.attempt("FLOAT_NORM_M", () => sthm(@float_thms.float_norm_m()))
+  log.attempt("FLOAT_NORM_FRAC", () => sthm(@float_thms.thm("FLOAT_NORM_FRAC")))
+  log.attempt("FLOAT_NORM_M", () => sthm(@float_thms.thm("FLOAT_NORM_M")))
   log.attempt("FLOAT_NORM_GREATEST", () => {
-    sthm(@float_thms.float_norm_greatest())
+    sthm(@float_thms.thm("FLOAT_NORM_GREATEST"))
   })
   log.attempt("FLOAT_NORMALIZE_FLOAT", () => {
-    sthm(@float_thms.float_normalize_float())
+    sthm(@float_thms.thm("FLOAT_NORMALIZE_FLOAT"))
   })
-  log.attempt("FLOAT_EQ_IPOW", () => sthm(@float_thms.float_eq_ipow()))
-  log.attempt("FLOAT_EQ_IPOW_R_0", () => sthm(@float_thms.float_eq_ipow_r_0()))
-  log.attempt("FLOAT_BETWEEN", () => sthm(@float_thms.float_between()))
-  log.attempt("FLOAT_RD_IS_FLOAT", () => sthm(@float_thms.float_rd_is_float()))
-  log.attempt("CLOSER_BETWEEN_3", () => sthm(@float_thms.closer_between_3()))
-  log.attempt("CLOSER_BETWEEN_4", () => sthm(@float_thms.closer_between_4()))
-  log.attempt("CLOSER_BETWEEN_5", () => sthm(@float_thms.closer_between_5()))
-  log.attempt("fl_is_closest", () => sthm(@float_thms.fl_is_closest()))
+  log.attempt("FLOAT_EQ_IPOW", () => sthm(@float_thms.thm("FLOAT_EQ_IPOW")))
+  log.attempt("FLOAT_EQ_IPOW_R_0", () => sthm(@float_thms.thm("FLOAT_EQ_IPOW_R_0")))
+  log.attempt("FLOAT_BETWEEN", () => sthm(@float_thms.thm("FLOAT_BETWEEN")))
+  log.attempt("FLOAT_RD_IS_FLOAT", () => sthm(@float_thms.thm("FLOAT_RD_IS_FLOAT")))
+  log.attempt("CLOSER_BETWEEN_3", () => sthm(@float_thms.thm("CLOSER_BETWEEN_3")))
+  log.attempt("CLOSER_BETWEEN_4", () => sthm(@float_thms.thm("CLOSER_BETWEEN_4")))
+  log.attempt("CLOSER_BETWEEN_5", () => sthm(@float_thms.thm("CLOSER_BETWEEN_5")))
+  log.attempt("fl_is_closest", () => sthm(@float_thms.thm("fl_is_closest")))
   log.attempt("FLOAT_RD_NEAREST_CLOSEST", () => {
-    sthm(@float_thms.float_rd_nearest_closest())
+    sthm(@float_thms.thm("FLOAT_RD_NEAREST_CLOSEST"))
   })
   log.attempt("FLOAT_M_POW_E_IS_FLOAT", () => {
-    sthm(@float_thms.float_m_pow_e_is_float())
+    sthm(@float_thms.thm("FLOAT_M_POW_E_IS_FLOAT"))
   })
-  log.attempt("FLOAT_NEG_IS_FLOAT", () => sthm(@float_thms.float_neg_is_float()))
+  log.attempt("FLOAT_NEG_IS_FLOAT", () => sthm(@float_thms.thm("FLOAT_NEG_IS_FLOAT")))
   log.attempt("FLOAT_PLUS_FIXED_IS_FLOAT", () => {
-    sthm(@float_thms.float_plus_fixed_is_float())
+    sthm(@float_thms.thm("FLOAT_PLUS_FIXED_IS_FLOAT"))
   })
   log.attempt("FLOAT_PLUS_FIXED_IS_FLOAT_2", () => {
-    sthm(@float_thms.float_plus_fixed_is_float_2())
+    sthm(@float_thms.thm("FLOAT_PLUS_FIXED_IS_FLOAT_2"))
   })
   log.attempt("FLOAT_REVERSE_NORMALIZE_FLOAT", () => {
-    sthm(@float_thms.float_reverse_normalize_float())
+    sthm(@float_thms.thm("FLOAT_REVERSE_NORMALIZE_FLOAT"))
   })
   log.attempt("FLOAT_REVERSE_NORMALIZE_LE", () => {
-    sthm(@float_thms.float_reverse_normalize_le())
+    sthm(@float_thms.thm("FLOAT_REVERSE_NORMALIZE_LE"))
   })
   log.attempt("FLOAT_REVERSE_NORMALIZE_LE_2", () => {
-    sthm(@float_thms.float_reverse_normalize_le_2())
+    sthm(@float_thms.thm("FLOAT_REVERSE_NORMALIZE_LE_2"))
   })
-  log.attempt("CLOSEST_LEMMA_1", () => sthm(@float_thms.closest_lemma_1()))
-  log.attempt("CLOSEST_LEMMA_2", () => sthm(@float_thms.closest_lemma_2()))
+  log.attempt("CLOSEST_LEMMA_1", () => sthm(@float_thms.thm("CLOSEST_LEMMA_1")))
+  log.attempt("CLOSEST_LEMMA_2", () => sthm(@float_thms.thm("CLOSEST_LEMMA_2")))
   log.attempt("FLOAT_IS_CLOSEST_FIXED", () => {
-    sthm(@float_thms.float_is_closest_fixed())
+    sthm(@float_thms.thm("FLOAT_IS_CLOSEST_FIXED"))
   })
-  log.attempt("fl_norm_frac", () => sthm(@float_thms.fl_norm_frac()))
-  log.attempt("fl_to_even", () => sthm(@float_thms.fl_to_even()))
+  log.attempt("fl_norm_frac", () => sthm(@float_thms.thm("fl_norm_frac")))
+  log.attempt("fl_to_even", () => sthm(@float_thms.thm("fl_to_even")))
   log.attempt("FLOAT_RD_NEAREST_EVEN", () => {
-    sthm(@float_thms.float_rd_nearest_even())
+    sthm(@float_thms.thm("FLOAT_RD_NEAREST_EVEN"))
   })
-  log.attempt("fl_to_zero", () => sthm(@float_thms.fl_to_zero()))
+  log.attempt("fl_to_zero", () => sthm(@float_thms.thm("fl_to_zero")))
   log.attempt("FLOAT_RD_ZERO_EXISTS", () => {
-    sthm(@float_thms.float_rd_zero_exists())
+    sthm(@float_thms.thm("FLOAT_RD_ZERO_EXISTS"))
   })
-  log.attempt("fl_to_pinf", () => sthm(@float_thms.fl_to_pinf()))
+  log.attempt("fl_to_pinf", () => sthm(@float_thms.thm("fl_to_pinf")))
   log.attempt("FLOAT_RD_PINF_EXISTS", () => {
-    sthm(@float_thms.float_rd_pinf_exists())
+    sthm(@float_thms.thm("FLOAT_RD_PINF_EXISTS"))
   })
-  log.attempt("fl_to_ninf", () => sthm(@float_thms.fl_to_ninf()))
+  log.attempt("fl_to_ninf", () => sthm(@float_thms.thm("fl_to_ninf")))
   log.attempt("FLOAT_RD_NINF_EXISTS", () => {
-    sthm(@float_thms.float_rd_ninf_exists())
+    sthm(@float_thms.thm("FLOAT_RD_NINF_EXISTS"))
   })
   log.attempt("FLOAT_RD_NEAR_ABS_ERR", () => {
-    sthm(@float_thms.float_rd_near_abs_err())
+    sthm(@float_thms.thm("FLOAT_RD_NEAR_ABS_ERR"))
   })
   log.attempt("FLOAT_RD_ZERO_ABS_ERR", () => {
-    sthm(@float_thms.float_rd_zero_abs_err())
+    sthm(@float_thms.thm("FLOAT_RD_ZERO_ABS_ERR"))
   })
   log.attempt("FLOAT_RD_PINF_ABS_ERR", () => {
-    sthm(@float_thms.float_rd_pinf_abs_err())
+    sthm(@float_thms.thm("FLOAT_RD_PINF_ABS_ERR"))
   })
   log.attempt("FLOAT_RD_NINF_ABS_ERR", () => {
-    sthm(@float_thms.float_rd_ninf_abs_err())
+    sthm(@float_thms.thm("FLOAT_RD_NINF_ABS_ERR"))
   })
   log.attempt("FLOAT_RD_NEAR_REL_ERROR", () => {
-    sthm(@float_thms.float_rd_near_rel_error())
+    sthm(@float_thms.thm("FLOAT_RD_NEAR_REL_ERROR"))
   })
   log.attempt("FLOAT_RD_ZERO_REL_ERROR", () => {
-    sthm(@float_thms.float_rd_zero_rel_error())
+    sthm(@float_thms.thm("FLOAT_RD_ZERO_REL_ERROR"))
   })
   log.attempt("FLOAT_RD_PINF_REL_ERROR", () => {
-    sthm(@float_thms.float_rd_pinf_rel_error())
+    sthm(@float_thms.thm("FLOAT_RD_PINF_REL_ERROR"))
   })
   log.attempt("FLOAT_RD_NINF_REL_ERROR", () => {
-    sthm(@float_thms.float_rd_ninf_rel_error())
+    sthm(@float_thms.thm("FLOAT_RD_NINF_REL_ERROR"))
   })
   log.attempt("FLOAT_RD_NEAR_REL_DELTA", () => {
-    sthm(@float_thms.float_rd_near_rel_delta())
+    sthm(@float_thms.thm("FLOAT_RD_NEAR_REL_DELTA"))
   })
   log.attempt("FLOAT_RD_ZERO_REL_DELTA", () => {
-    sthm(@float_thms.float_rd_zero_rel_delta())
+    sthm(@float_thms.thm("FLOAT_RD_ZERO_REL_DELTA"))
   })
   log.attempt("FLOAT_RD_PINF_REL_DELTA", () => {
-    sthm(@float_thms.float_rd_pinf_rel_delta())
+    sthm(@float_thms.thm("FLOAT_RD_PINF_REL_DELTA"))
   })
   log.attempt("FLOAT_RD_NINF_REL_DELTA", () => {
-    sthm(@float_thms.float_rd_ninf_rel_delta())
+    sthm(@float_thms.thm("FLOAT_RD_NINF_REL_DELTA"))
   })
   log.attempt("FLOAT_GREATEST_E_OF", () => {
-    sthm(@float_thms.float_greatest_e_of())
+    sthm(@float_thms.thm("FLOAT_GREATEST_E_OF"))
   })
-  log.attempt("FLOAT_RD_LE_0", () => sthm(@float_thms.float_rd_le_0()))
-  log.attempt("FLOAT_RD_LE_0_2", () => sthm(@float_thms.float_rd_le_0_2()))
-  log.attempt("FLOAT_RD_MONO", () => sthm(@float_thms.float_rd_mono()))
+  log.attempt("FLOAT_RD_LE_0", () => sthm(@float_thms.thm("FLOAT_RD_LE_0")))
+  log.attempt("FLOAT_RD_LE_0_2", () => sthm(@float_thms.thm("FLOAT_RD_LE_0_2")))
+  log.attempt("FLOAT_RD_MONO", () => sthm(@float_thms.thm("FLOAT_RD_MONO")))
   // END generated theorem list
   let _ = @term_syntax.parse_term
   log.attempt("types", () => {

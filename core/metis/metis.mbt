@@ -17284,7 +17284,7 @@ fn hol_of_thm(
     }
     Inference1::Refl(term) => @kernel.refl(hol_of_term(env)(term))
     Inference1::Assume(atom_2) =>
-      @bool.spec(hol_of_atom(env)(atom_2), @class.excluded_middle())
+      @bool.spec(hol_of_atom(env)(atom_2), @class.thm("EXCLUDED_MIDDLE"))
     Inference1::Equality(flit, fpath, ft) => {
       let hlit = hol_of_literal(env)(flit)
       let (_, hpath) = hol_of_literal_path(flit, fpath)
@@ -17525,7 +17525,7 @@ fn fol_prepare_tac(
   x5191 : @list.List[@kernel.Thm],
 ) -> @tactics.Tactic raise {
   let ths = x5191
-  let t5236 = @canon.assoc_conv(@theorems.disj_assoc())
+  let t5236 = @canon.assoc_conv(@theorems.thm("DISJ_ASSOC"))
   let t5238 = @tactics.rule_assum_tac((x5237 : @kernel.Thm) => {
     @equal.conv_rule(t5236, x5237)
   })

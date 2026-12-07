@@ -22,7 +22,7 @@ test "Rqe/list_rewrites matches Rqe/list_rewrites.ml" {
   log.show_theory_trace("Rqe/list_rewrites")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("NOT_NIL", () => sthm(@list_rewrites.not_nil()))
+  log.attempt("NOT_NIL", () => sthm(@list_rewrites.thm("NOT_NIL")))
   // END generated theorem list
   let _ = @term_syntax.parse_term
   log.attempt("types", () => {

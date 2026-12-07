@@ -28,14 +28,14 @@ test "Quaternions/misc matches Quaternions/misc.ml" {
   log.show_theory_trace("Quaternions/misc")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("VECTOR_EQ_1", () => sthm(@quaternions_misc.vector_eq_1()))
-  log.attempt("VECTOR_EQ_2", () => sthm(@quaternions_misc.vector_eq_2()))
-  log.attempt("VECTOR_EQ_3", () => sthm(@quaternions_misc.vector_eq_3()))
-  log.attempt("VECTOR_EQ_4", () => sthm(@quaternions_misc.vector_eq_4()))
-  log.attempt("DOT_LBASIS", () => sthm(@quaternions_misc.dot_lbasis()))
-  log.attempt("DOT_RBASIS", () => sthm(@quaternions_misc.dot_rbasis()))
+  log.attempt("VECTOR_EQ_1", () => sthm(@quaternions_misc.thm("VECTOR_EQ_1")))
+  log.attempt("VECTOR_EQ_2", () => sthm(@quaternions_misc.thm("VECTOR_EQ_2")))
+  log.attempt("VECTOR_EQ_3", () => sthm(@quaternions_misc.thm("VECTOR_EQ_3")))
+  log.attempt("VECTOR_EQ_4", () => sthm(@quaternions_misc.thm("VECTOR_EQ_4")))
+  log.attempt("DOT_LBASIS", () => sthm(@quaternions_misc.thm("DOT_LBASIS")))
+  log.attempt("DOT_RBASIS", () => sthm(@quaternions_misc.thm("DOT_RBASIS")))
   log.attempt("VECTOR_NORM_SQNORM_UNIT", () => {
-    sthm(@quaternions_misc.vector_norm_sqnorm_unit())
+    sthm(@quaternions_misc.thm("VECTOR_NORM_SQNORM_UNIT"))
   })
   // END generated theorem list
   let _ = @term_syntax.parse_term

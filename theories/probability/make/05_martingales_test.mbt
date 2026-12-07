@@ -30,271 +30,271 @@ test "Probability/martingales matches Probability/martingales.ml" {
   log.show_theory_trace("Probability/martingales")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("sub_sigma_algebra", () => sthm(@martingales.sub_sigma_algebra()))
+  log.attempt("sub_sigma_algebra", () => sthm(@martingales.thm("sub_sigma_algebra")))
   log.attempt("SUB_SIGMA_ALGEBRA_CARRIER_IN", () => {
-    sthm(@martingales.sub_sigma_algebra_carrier_in())
+    sthm(@martingales.thm("SUB_SIGMA_ALGEBRA_CARRIER_IN"))
   })
   log.attempt("SUB_SIGMA_ALGEBRA_IN_EVENTS", () => {
-    sthm(@martingales.sub_sigma_algebra_in_events())
+    sthm(@martingales.thm("SUB_SIGMA_ALGEBRA_IN_EVENTS"))
   })
-  log.attempt("measurable_wrt", () => sthm(@martingales.measurable_wrt()))
+  log.attempt("measurable_wrt", () => sthm(@martingales.thm("measurable_wrt")))
   log.attempt("MEASURABLE_WRT_IMP_RV", () => {
-    sthm(@martingales.measurable_wrt_imp_rv())
+    sthm(@martingales.thm("MEASURABLE_WRT_IMP_RV"))
   })
   log.attempt("MEASURABLE_WRT_EVENTS", () => {
-    sthm(@martingales.measurable_wrt_events())
+    sthm(@martingales.thm("MEASURABLE_WRT_EVENTS"))
   })
   log.attempt("MEASURABLE_WRT_CONST", () => {
-    sthm(@martingales.measurable_wrt_const())
+    sthm(@martingales.thm("MEASURABLE_WRT_CONST"))
   })
-  log.attempt("simple_rv_wrt", () => sthm(@martingales.simple_rv_wrt()))
+  log.attempt("simple_rv_wrt", () => sthm(@martingales.thm("simple_rv_wrt")))
   log.attempt("SIMPLE_RV_WRT_IMP_SIMPLE_RV", () => {
-    sthm(@martingales.simple_rv_wrt_imp_simple_rv())
+    sthm(@martingales.thm("SIMPLE_RV_WRT_IMP_SIMPLE_RV"))
   })
   log.attempt("SUB_SIGMA_ALGEBRA_INTER", () => {
-    sthm(@martingales.sub_sigma_algebra_inter())
+    sthm(@martingales.thm("SUB_SIGMA_ALGEBRA_INTER"))
   })
   log.attempt("SUB_SIGMA_ALGEBRA_UNION", () => {
-    sthm(@martingales.sub_sigma_algebra_union())
+    sthm(@martingales.thm("SUB_SIGMA_ALGEBRA_UNION"))
   })
   log.attempt("SUB_SIGMA_ALGEBRA_DIFF", () => {
-    sthm(@martingales.sub_sigma_algebra_diff())
+    sthm(@martingales.thm("SUB_SIGMA_ALGEBRA_DIFF"))
   })
   log.attempt("SUB_SIGMA_ALGEBRA_COMPL", () => {
-    sthm(@martingales.sub_sigma_algebra_compl())
+    sthm(@martingales.thm("SUB_SIGMA_ALGEBRA_COMPL"))
   })
-  log.attempt("filtration", () => sthm(@martingales.filtration()))
-  log.attempt("adapted", () => sthm(@martingales.adapted()))
-  log.attempt("simple_adapted", () => sthm(@martingales.simple_adapted()))
+  log.attempt("filtration", () => sthm(@martingales.thm("filtration")))
+  log.attempt("adapted", () => sthm(@martingales.thm("adapted")))
+  log.attempt("simple_adapted", () => sthm(@martingales.thm("simple_adapted")))
   log.attempt("natural_filtration", () => {
-    sthm(@martingales.natural_filtration())
+    sthm(@martingales.thm("natural_filtration"))
   })
-  log.attempt("simple_martingale", () => sthm(@martingales.simple_martingale()))
+  log.attempt("simple_martingale", () => sthm(@martingales.thm("simple_martingale")))
   log.attempt("simple_submartingale", () => {
-    sthm(@martingales.simple_submartingale())
+    sthm(@martingales.thm("simple_submartingale"))
   })
   log.attempt("simple_supermartingale", () => {
-    sthm(@martingales.simple_supermartingale())
+    sthm(@martingales.thm("simple_supermartingale"))
   })
   log.attempt("SIMPLE_MARTINGALE_IMP_SUBMARTINGALE", () => {
-    sthm(@martingales.simple_martingale_imp_submartingale())
+    sthm(@martingales.thm("SIMPLE_MARTINGALE_IMP_SUBMARTINGALE"))
   })
   log.attempt("SIMPLE_MARTINGALE_IMP_SUPERMARTINGALE", () => {
-    sthm(@martingales.simple_martingale_imp_supermartingale())
+    sthm(@martingales.thm("SIMPLE_MARTINGALE_IMP_SUPERMARTINGALE"))
   })
   log.attempt("SIMPLE_MARTINGALE_SUB_SUPER", () => {
-    sthm(@martingales.simple_martingale_sub_super())
+    sthm(@martingales.thm("SIMPLE_MARTINGALE_SUB_SUPER"))
   })
-  log.attempt("FILTRATION_MONO", () => sthm(@martingales.filtration_mono()))
+  log.attempt("FILTRATION_MONO", () => sthm(@martingales.thm("FILTRATION_MONO")))
   log.attempt("SIMPLE_MARTINGALE_CONST", () => {
-    sthm(@martingales.simple_martingale_const())
+    sthm(@martingales.thm("SIMPLE_MARTINGALE_CONST"))
   })
-  log.attempt("stopping_time", () => sthm(@martingales.stopping_time()))
+  log.attempt("stopping_time", () => sthm(@martingales.thm("stopping_time")))
   log.attempt("bounded_stopping_time", () => {
-    sthm(@martingales.bounded_stopping_time())
+    sthm(@martingales.thm("bounded_stopping_time"))
   })
   log.attempt("SIMPLE_MARTINGALE_EXPECTATION_CONST", () => {
-    sthm(@martingales.simple_martingale_expectation_const())
+    sthm(@martingales.thm("SIMPLE_MARTINGALE_EXPECTATION_CONST"))
   })
   log.attempt("SIMPLE_SUBMARTINGALE_EXPECTATION_MONO", () => {
-    sthm(@martingales.simple_submartingale_expectation_mono())
+    sthm(@martingales.thm("SIMPLE_SUBMARTINGALE_EXPECTATION_MONO"))
   })
   log.attempt("SIMPLE_SUPERMARTINGALE_EXPECTATION_MONO", () => {
-    sthm(@martingales.simple_supermartingale_expectation_mono())
+    sthm(@martingales.thm("SIMPLE_SUPERMARTINGALE_EXPECTATION_MONO"))
   })
   log.attempt("SIMPLE_SUBMARTINGALE_EXPECTATION_INCREASING", () => {
-    sthm(@martingales.simple_submartingale_expectation_increasing())
+    sthm(@martingales.thm("SIMPLE_SUBMARTINGALE_EXPECTATION_INCREASING"))
   })
   log.attempt("SIMPLE_SUPERMARTINGALE_EXPECTATION_DECREASING", () => {
-    sthm(@martingales.simple_supermartingale_expectation_decreasing())
+    sthm(@martingales.thm("SIMPLE_SUPERMARTINGALE_EXPECTATION_DECREASING"))
   })
   log.attempt("SIMPLE_MARTINGALE_COND_EXP", () => {
-    sthm(@martingales.simple_martingale_cond_exp())
+    sthm(@martingales.thm("SIMPLE_MARTINGALE_COND_EXP"))
   })
   log.attempt("martingale_transform", () => {
-    sthm(@martingales.martingale_transform())
+    sthm(@martingales.thm("martingale_transform"))
   })
-  log.attempt("predictable", () => sthm(@martingales.predictable()))
-  log.attempt("stopped_process", () => sthm(@martingales.stopped_process()))
+  log.attempt("predictable", () => sthm(@martingales.thm("predictable")))
+  log.attempt("stopped_process", () => sthm(@martingales.thm("stopped_process")))
   log.attempt("STOPPING_TIME_INDICATOR_PREDICTABLE", () => {
-    sthm(@martingales.stopping_time_indicator_predictable())
+    sthm(@martingales.thm("STOPPING_TIME_INDICATOR_PREDICTABLE"))
   })
   log.attempt("STOPPED_PROCESS_ZERO", () => {
-    sthm(@martingales.stopped_process_zero())
+    sthm(@martingales.thm("STOPPED_PROCESS_ZERO"))
   })
   log.attempt("STOPPED_PROCESS_INCREMENT", () => {
-    sthm(@martingales.stopped_process_increment())
+    sthm(@martingales.thm("STOPPED_PROCESS_INCREMENT"))
   })
   log.attempt("SIMPLE_RV_STOPPING_TIME_INDICATOR", () => {
-    sthm(@martingales.simple_rv_stopping_time_indicator())
+    sthm(@martingales.thm("SIMPLE_RV_STOPPING_TIME_INDICATOR"))
   })
-  log.attempt("SIMPLE_RV_EXT", () => sthm(@martingales.simple_rv_ext()))
+  log.attempt("SIMPLE_RV_EXT", () => sthm(@martingales.thm("SIMPLE_RV_EXT")))
   log.attempt("SIMPLE_RV_STOPPED_PROCESS", () => {
-    sthm(@martingales.simple_rv_stopped_process())
+    sthm(@martingales.thm("SIMPLE_RV_STOPPED_PROCESS"))
   })
   log.attempt("SIMPLE_DOOB_OPTIONAL_STOPPING_BOUNDED", () => {
-    sthm(@martingales.simple_doob_optional_stopping_bounded())
+    sthm(@martingales.thm("SIMPLE_DOOB_OPTIONAL_STOPPING_BOUNDED"))
   })
   log.attempt("SIMPLE_SUBMARTINGALE_OPTIONAL_STOPPING_GE", () => {
-    sthm(@martingales.simple_submartingale_optional_stopping_ge())
+    sthm(@martingales.thm("SIMPLE_SUBMARTINGALE_OPTIONAL_STOPPING_GE"))
   })
   log.attempt("SIMPLE_SUPERMARTINGALE_OPTIONAL_STOPPING_LE", () => {
-    sthm(@martingales.simple_supermartingale_optional_stopping_le())
+    sthm(@martingales.thm("SIMPLE_SUPERMARTINGALE_OPTIONAL_STOPPING_LE"))
   })
   log.attempt("MEASURABLE_WRT_MONO", () => {
-    sthm(@martingales.measurable_wrt_mono())
+    sthm(@martingales.thm("MEASURABLE_WRT_MONO"))
   })
-  log.attempt("MEASURABLE_WRT_IF", () => sthm(@martingales.measurable_wrt_if()))
+  log.attempt("MEASURABLE_WRT_IF", () => sthm(@martingales.thm("MEASURABLE_WRT_IF")))
   log.attempt("INDICATOR_FN_INTER", () => {
-    sthm(@martingales.indicator_fn_inter())
+    sthm(@martingales.thm("INDICATOR_FN_INTER"))
   })
   log.attempt("MEASURABLE_WRT_EQ_ON_CARRIER", () => {
-    sthm(@martingales.measurable_wrt_eq_on_carrier())
+    sthm(@martingales.thm("MEASURABLE_WRT_EQ_ON_CARRIER"))
   })
   log.attempt("STOPPED_PROCESS_MEASURABLE_WRT", () => {
-    sthm(@martingales.stopped_process_measurable_wrt())
+    sthm(@martingales.thm("STOPPED_PROCESS_MEASURABLE_WRT"))
   })
   log.attempt("SIMPLE_ADAPTED_STOPPED_PROCESS", () => {
-    sthm(@martingales.simple_adapted_stopped_process())
+    sthm(@martingales.thm("SIMPLE_ADAPTED_STOPPED_PROCESS"))
   })
   log.attempt("SIMPLE_SUBMARTINGALE_STOPPED_PROCESS", () => {
-    sthm(@martingales.simple_submartingale_stopped_process())
+    sthm(@martingales.thm("SIMPLE_SUBMARTINGALE_STOPPED_PROCESS"))
   })
   log.attempt("SIMPLE_SUPERMARTINGALE_STOPPED_PROCESS", () => {
-    sthm(@martingales.simple_supermartingale_stopped_process())
+    sthm(@martingales.thm("SIMPLE_SUPERMARTINGALE_STOPPED_PROCESS"))
   })
   log.attempt("SIMPLE_MARTINGALE_STOPPED_PROCESS", () => {
-    sthm(@martingales.simple_martingale_stopped_process())
+    sthm(@martingales.thm("SIMPLE_MARTINGALE_STOPPED_PROCESS"))
   })
   log.attempt("SIMPLE_SUBMARTINGALE_LOCALIZED_INCREASING", () => {
-    sthm(@martingales.simple_submartingale_localized_increasing())
+    sthm(@martingales.thm("SIMPLE_SUBMARTINGALE_LOCALIZED_INCREASING"))
   })
-  log.attempt("running_max", () => sthm(@martingales.running_max()))
-  log.attempt("REAL_MAX_GE", () => sthm(@martingales.real_max_ge()))
-  log.attempt("MEASURABLE_WRT_GE", () => sthm(@martingales.measurable_wrt_ge()))
+  log.attempt("running_max", () => sthm(@martingales.thm("running_max")))
+  log.attempt("REAL_MAX_GE", () => sthm(@martingales.thm("REAL_MAX_GE")))
+  log.attempt("MEASURABLE_WRT_GE", () => sthm(@martingales.thm("MEASURABLE_WRT_GE")))
   log.attempt("RUNNING_MAX_EXCEEDS_IN_FILTRATION", () => {
-    sthm(@martingales.running_max_exceeds_in_filtration())
+    sthm(@martingales.thm("RUNNING_MAX_EXCEEDS_IN_FILTRATION"))
   })
   log.attempt("INDICATOR_FN_DISJOINT_UNION", () => {
-    sthm(@martingales.indicator_fn_disjoint_union())
+    sthm(@martingales.thm("INDICATOR_FN_DISJOINT_UNION"))
   })
   log.attempt("SIMPLE_DOOB_MAXIMAL_INEQUALITY_STRONG", () => {
-    sthm(@martingales.simple_doob_maximal_inequality_strong())
+    sthm(@martingales.thm("SIMPLE_DOOB_MAXIMAL_INEQUALITY_STRONG"))
   })
   log.attempt("DOOB_MAXIMAL_INEQUALITY", () => {
-    sthm(@martingales.doob_maximal_inequality())
+    sthm(@martingales.thm("DOOB_MAXIMAL_INEQUALITY"))
   })
   log.attempt("SIMPLE_DOOB_OPTIONAL_STOPPING", () => {
-    sthm(@martingales.simple_doob_optional_stopping())
+    sthm(@martingales.thm("SIMPLE_DOOB_OPTIONAL_STOPPING"))
   })
   log.attempt("DOOB_MAXIMAL_INEQUALITY_GENERAL", () => {
-    sthm(@martingales.doob_maximal_inequality_general())
+    sthm(@martingales.thm("DOOB_MAXIMAL_INEQUALITY_GENERAL"))
   })
   log.attempt("STOPPING_TIME_GT_IN_FF", () => {
-    sthm(@martingales.stopping_time_gt_in_ff())
+    sthm(@martingales.thm("STOPPING_TIME_GT_IN_FF"))
   })
   log.attempt("SIMPLE_RV_EQ_ON_CARRIER", () => {
-    sthm(@martingales.simple_rv_eq_on_carrier())
+    sthm(@martingales.thm("SIMPLE_RV_EQ_ON_CARRIER"))
   })
-  log.attempt("SUM_RANDOM_INDEX", () => sthm(@martingales.sum_random_index()))
+  log.attempt("SUM_RANDOM_INDEX", () => sthm(@martingales.thm("SUM_RANDOM_INDEX")))
   log.attempt("STOPPING_TIME_GE_EVENT", () => {
-    sthm(@martingales.stopping_time_ge_event())
+    sthm(@martingales.thm("STOPPING_TIME_GE_EVENT"))
   })
   log.attempt("STOPPING_TIME_SUC_GE_IN_FF", () => {
-    sthm(@martingales.stopping_time_suc_ge_in_ff())
+    sthm(@martingales.thm("STOPPING_TIME_SUC_GE_IN_FF"))
   })
   log.attempt("WALD_TERM_EXPECTATION", () => {
-    sthm(@martingales.wald_term_expectation())
+    sthm(@martingales.thm("WALD_TERM_EXPECTATION"))
   })
   log.attempt("INDICATOR_SUM_STOPPING_TIME", () => {
-    sthm(@martingales.indicator_sum_stopping_time())
+    sthm(@martingales.thm("INDICATOR_SUM_STOPPING_TIME"))
   })
-  log.attempt("WALD_EQUATION", () => sthm(@martingales.wald_equation()))
+  log.attempt("WALD_EQUATION", () => sthm(@martingales.thm("WALD_EQUATION")))
   log.attempt("decreasing_filtration", () => {
-    sthm(@martingales.decreasing_filtration())
+    sthm(@martingales.thm("decreasing_filtration"))
   })
   log.attempt("simple_backward_martingale", () => {
-    sthm(@martingales.simple_backward_martingale())
+    sthm(@martingales.thm("simple_backward_martingale"))
   })
-  log.attempt("martingale", () => sthm(@martingales.martingale()))
-  log.attempt("submartingale", () => sthm(@martingales.submartingale()))
-  log.attempt("supermartingale", () => sthm(@martingales.supermartingale()))
+  log.attempt("martingale", () => sthm(@martingales.thm("martingale")))
+  log.attempt("submartingale", () => sthm(@martingales.thm("submartingale")))
+  log.attempt("supermartingale", () => sthm(@martingales.thm("supermartingale")))
   log.attempt("backward_martingale", () => {
-    sthm(@martingales.backward_martingale())
+    sthm(@martingales.thm("backward_martingale"))
   })
   log.attempt("EXPECTATION_CARRIER_INDICATOR", () => {
-    sthm(@martingales.expectation_carrier_indicator())
+    sthm(@martingales.thm("EXPECTATION_CARRIER_INDICATOR"))
   })
   log.attempt("SIMPLE_IMP_MARTINGALE", () => {
-    sthm(@martingales.simple_imp_martingale())
+    sthm(@martingales.thm("SIMPLE_IMP_MARTINGALE"))
   })
   log.attempt("SIMPLE_IMP_SUBMARTINGALE", () => {
-    sthm(@martingales.simple_imp_submartingale())
+    sthm(@martingales.thm("SIMPLE_IMP_SUBMARTINGALE"))
   })
   log.attempt("SIMPLE_IMP_SUPERMARTINGALE", () => {
-    sthm(@martingales.simple_imp_supermartingale())
+    sthm(@martingales.thm("SIMPLE_IMP_SUPERMARTINGALE"))
   })
   log.attempt("SIMPLE_IMP_BACKWARD_MARTINGALE", () => {
-    sthm(@martingales.simple_imp_backward_martingale())
+    sthm(@martingales.thm("SIMPLE_IMP_BACKWARD_MARTINGALE"))
   })
   log.attempt("MARTINGALE_IMP_SUBMARTINGALE", () => {
-    sthm(@martingales.martingale_imp_submartingale())
+    sthm(@martingales.thm("MARTINGALE_IMP_SUBMARTINGALE"))
   })
   log.attempt("MARTINGALE_IMP_SUPERMARTINGALE", () => {
-    sthm(@martingales.martingale_imp_supermartingale())
+    sthm(@martingales.thm("MARTINGALE_IMP_SUPERMARTINGALE"))
   })
   log.attempt("MARTINGALE_SUB_SUPER", () => {
-    sthm(@martingales.martingale_sub_super())
+    sthm(@martingales.thm("MARTINGALE_SUB_SUPER"))
   })
   log.attempt("SUBMARTINGALE_EXPECTATION_MONO", () => {
-    sthm(@martingales.submartingale_expectation_mono())
+    sthm(@martingales.thm("SUBMARTINGALE_EXPECTATION_MONO"))
   })
   log.attempt("SUBMARTINGALE_EXPECTATION_INCREASING", () => {
-    sthm(@martingales.submartingale_expectation_increasing())
+    sthm(@martingales.thm("SUBMARTINGALE_EXPECTATION_INCREASING"))
   })
   log.attempt("SUPERMARTINGALE_EXPECTATION_MONO", () => {
-    sthm(@martingales.supermartingale_expectation_mono())
+    sthm(@martingales.thm("SUPERMARTINGALE_EXPECTATION_MONO"))
   })
   log.attempt("SUPERMARTINGALE_EXPECTATION_DECREASING", () => {
-    sthm(@martingales.supermartingale_expectation_decreasing())
+    sthm(@martingales.thm("SUPERMARTINGALE_EXPECTATION_DECREASING"))
   })
   log.attempt("MARTINGALE_EXPECTATION_CONST", () => {
-    sthm(@martingales.martingale_expectation_const())
+    sthm(@martingales.thm("MARTINGALE_EXPECTATION_CONST"))
   })
-  log.attempt("MARTINGALE_CONST", () => sthm(@martingales.martingale_const()))
+  log.attempt("MARTINGALE_CONST", () => sthm(@martingales.thm("MARTINGALE_CONST")))
   log.attempt("RANDOM_VARIABLE_STOPPED_PROCESS", () => {
-    sthm(@martingales.random_variable_stopped_process())
+    sthm(@martingales.thm("RANDOM_VARIABLE_STOPPED_PROCESS"))
   })
   log.attempt("INTEGRABLE_STOPPED_PROCESS", () => {
-    sthm(@martingales.integrable_stopped_process())
+    sthm(@martingales.thm("INTEGRABLE_STOPPED_PROCESS"))
   })
   log.attempt("DOOB_OPTIONAL_STOPPING", () => {
-    sthm(@martingales.doob_optional_stopping())
+    sthm(@martingales.thm("DOOB_OPTIONAL_STOPPING"))
   })
   log.attempt("SUBMARTINGALE_OPTIONAL_STOPPING_GE", () => {
-    sthm(@martingales.submartingale_optional_stopping_ge())
+    sthm(@martingales.thm("SUBMARTINGALE_OPTIONAL_STOPPING_GE"))
   })
   log.attempt("SUPERMARTINGALE_OPTIONAL_STOPPING_LE", () => {
-    sthm(@martingales.supermartingale_optional_stopping_le())
+    sthm(@martingales.thm("SUPERMARTINGALE_OPTIONAL_STOPPING_LE"))
   })
   log.attempt("SIMPLE_SUBMARTINGALE_OPTIONAL_STOPPING_GE_GENERAL", () => {
-    sthm(@martingales.simple_submartingale_optional_stopping_ge_general())
+    sthm(@martingales.thm("SIMPLE_SUBMARTINGALE_OPTIONAL_STOPPING_GE_GENERAL"))
   })
   log.attempt("SIMPLE_SUPERMARTINGALE_OPTIONAL_STOPPING_LE_GENERAL", () => {
-    sthm(@martingales.simple_supermartingale_optional_stopping_le_general())
+    sthm(@martingales.thm("SIMPLE_SUPERMARTINGALE_OPTIONAL_STOPPING_LE_GENERAL"))
   })
-  log.attempt("MARTINGALE_TOWER", () => sthm(@martingales.martingale_tower()))
+  log.attempt("MARTINGALE_TOWER", () => sthm(@martingales.thm("MARTINGALE_TOWER")))
   log.attempt("SUBMARTINGALE_TOWER", () => {
-    sthm(@martingales.submartingale_tower())
+    sthm(@martingales.thm("SUBMARTINGALE_TOWER"))
   })
   log.attempt("SUPERMARTINGALE_TOWER", () => {
-    sthm(@martingales.supermartingale_tower())
+    sthm(@martingales.thm("SUPERMARTINGALE_TOWER"))
   })
   log.attempt("MARTINGALE_TOWER_EQ", () => {
-    sthm(@martingales.martingale_tower_eq())
+    sthm(@martingales.thm("MARTINGALE_TOWER_EQ"))
   })
   log.attempt("MARTINGALE_CHARACTERIZATION", () => {
-    sthm(@martingales.martingale_characterization())
+    sthm(@martingales.thm("MARTINGALE_CHARACTERIZATION"))
   })
   // END generated theorem list
   let _ = @term_syntax.parse_term

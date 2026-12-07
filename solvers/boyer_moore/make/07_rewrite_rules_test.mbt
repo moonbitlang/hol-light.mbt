@@ -24,27 +24,27 @@ test "Boyer_Moore/rewrite_rules matches Boyer_Moore/rewrite_rules.ml" {
   log.capture_stdout()
   // BEGIN generated theorem list
   log.attempt("NOT_IMP_EQ_EQ_EQ_OR", () => {
-    sthm(@rewrite_rules.not_imp_eq_eq_eq_or())
+    sthm(@rewrite_rules.thm("NOT_IMP_EQ_EQ_EQ_OR"))
   })
   log.attempt("IMP_EQ_EQ_EQ_OR_NOT", () => {
-    sthm(@rewrite_rules.imp_eq_eq_eq_or_not())
+    sthm(@rewrite_rules.thm("IMP_EQ_EQ_EQ_OR_NOT"))
   })
   log.attempt("NOT_IMP_EQ_OR_EQ_EQ_OR_OR", () => {
-    sthm(@rewrite_rules.not_imp_eq_or_eq_eq_or_or())
+    sthm(@rewrite_rules.thm("NOT_IMP_EQ_OR_EQ_EQ_OR_OR"))
   })
   log.attempt("IMP_EQ_OR_EQ_EQ_OR_NOT_OR", () => {
-    sthm(@rewrite_rules.imp_eq_or_eq_eq_or_not_or())
+    sthm(@rewrite_rules.thm("IMP_EQ_OR_EQ_EQ_OR_NOT_OR"))
   })
   log.attempt("IMP_EQ_EQ_EQ_NOT_OR", () => {
-    sthm(@rewrite_rules.imp_eq_eq_eq_not_or())
+    sthm(@rewrite_rules.thm("IMP_EQ_EQ_EQ_NOT_OR"))
   })
   log.attempt("IMP_NOT_EQ_EQ_EQ_OR", () => {
-    sthm(@rewrite_rules.imp_not_eq_eq_eq_or())
+    sthm(@rewrite_rules.thm("IMP_NOT_EQ_EQ_EQ_OR"))
   })
-  log.attempt("T_OR", () => sthm(@rewrite_rules.t_or()))
-  log.attempt("OR_T", () => sthm(@rewrite_rules.or_t()))
-  log.attempt("F_OR", () => sthm(@rewrite_rules.f_or()))
-  log.attempt("OR_F", () => sthm(@rewrite_rules.or_f()))
+  log.attempt("T_OR", () => sthm(@rewrite_rules.thm("T_OR")))
+  log.attempt("OR_T", () => sthm(@rewrite_rules.thm("OR_T")))
+  log.attempt("F_OR", () => sthm(@rewrite_rules.thm("F_OR")))
+  log.attempt("OR_F", () => sthm(@rewrite_rules.thm("OR_F")))
   // END generated theorem list
   let _ = @term_syntax.parse_term
   log.attempt("types", () => {

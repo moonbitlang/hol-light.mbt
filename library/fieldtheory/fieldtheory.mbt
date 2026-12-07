@@ -4,6 +4,12 @@
 let thm_store : @theory.Store = @theory.store("Library/fieldtheory")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// Library/fieldtheory.ml:13
 fn step_1() -> Unit {
   @printer.parse_as_infix("subfield_of", (12L, "right"))
@@ -20,15 +26,9 @@ fn step_2() -> Unit raise {
 }
 
 ///|
-/// `subfield_of`
-pub fn subfield_of() -> @kernel.Thm {
-  thm_store.get("subfield_of")
-}
-
-///|
 /// SUBFIELD_IMP_SUBRING_OF
 fn step_3() -> Unit raise {
-  let t1 = @simp.simp_tac(@list.List([subfield_of()]))
+  let t1 = @simp.simp_tac(@list.List([thm_store.get("subfield_of")]))
   thm_store.set("SUBFIELD_IMP_SUBRING_OF",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, subfield_of(s, r) → subring_of(s, r)"),
@@ -38,15 +38,9 @@ fn step_3() -> Unit raise {
 }
 
 ///|
-/// `SUBFIELD_IMP_SUBRING_OF`
-pub fn subfield_imp_subring_of() -> @kernel.Thm {
-  thm_store.get("SUBFIELD_IMP_SUBRING_OF")
-}
-
-///|
 /// SUBFIELD_OF_IMP_SUBSET
 fn step_4() -> Unit raise {
-  let t2 = @simp.simp_tac(@list.List([@ringtheory.subring_of(), subfield_of()]))
+  let t2 = @simp.simp_tac(@list.List([@ringtheory.thm("subring_of"), thm_store.get("subfield_of")]))
   thm_store.set("SUBFIELD_OF_IMP_SUBSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, subfield_of(s, r) → SUBSET(s, ring_carrier(r))"),
@@ -56,19 +50,13 @@ fn step_4() -> Unit raise {
 }
 
 ///|
-/// `SUBFIELD_OF_IMP_SUBSET`
-pub fn subfield_of_imp_subset() -> @kernel.Thm {
-  thm_store.get("SUBFIELD_OF_IMP_SUBSET")
-}
-
-///|
 /// SUBFIELD_OF_IMP_10
 fn step_5() -> Unit raise {
   let t3 = @simp.simp_tac(
     @list.List([
-      subfield_of(),
-      @ringtheory.field(),
-      @ringtheory.subring_generated_v1(),
+      thm_store.get("subfield_of"),
+      @ringtheory.thm("field"),
+      @ringtheory.thm("SUBRING_GENERATED"),
     ]),
   )
   thm_store.set("SUBFIELD_OF_IMP_10",
@@ -80,16 +68,10 @@ fn step_5() -> Unit raise {
 }
 
 ///|
-/// `SUBFIELD_OF_IMP_10`
-pub fn subfield_of_imp_10() -> @kernel.Thm {
-  thm_store.get("SUBFIELD_OF_IMP_10")
-}
-
-///|
 /// SUBFIELD_OF_IMP_NONTRIVIAL
 fn step_6() -> Unit raise {
   let t4 = @simp.rewrite_tac(
-    @list.List([@ringtheory.trivial_ring_10(), subfield_of_imp_10()]),
+    @list.List([@ringtheory.thm("TRIVIAL_RING_10"), thm_store.get("SUBFIELD_OF_IMP_10")]),
   )
   thm_store.set("SUBFIELD_OF_IMP_NONTRIVIAL",
     @tactics.prove(
@@ -100,26 +82,20 @@ fn step_6() -> Unit raise {
 }
 
 ///|
-/// `SUBFIELD_OF_IMP_NONTRIVIAL`
-pub fn subfield_of_imp_nontrivial() -> @kernel.Thm {
-  thm_store.get("SUBFIELD_OF_IMP_NONTRIVIAL")
-}
-
-///|
 /// IN_SUBFIELD_LINV
 fn step_7() -> Unit raise {
   let t15 = @metis.asm_metis_tac(
     @list.List([
-      @ringtheory.ring_rinv_unique(),
-      @ringtheory.subring_of_imp_subset(),
-      @sets.subset(),
+      @ringtheory.thm("RING_RINV_UNIQUE"),
+      @ringtheory.thm("SUBRING_OF_IMP_SUBSET"),
+      @sets.thm("SUBSET"),
     ]),
   )
   let t14 = @simp.rewrite_tac(
-    @list.List([@bool.conjunct2(@ringtheory.subring_generated_v1())]),
+    @list.List([@bool.conjunct2(@ringtheory.thm("SUBRING_GENERATED"))]),
   )
   let t13 = @simp.asm_simp_tac(
-    @list.List([@ringtheory.carrier_subring_generated_subring()]),
+    @list.List([@ringtheory.thm("CARRIER_SUBRING_GENERATED_SUBRING")]),
   )
   let t12 = @tactics.disch_then(
     @tactics.conjuncts_then2(
@@ -219,9 +195,9 @@ fn step_7() -> Unit raise {
   )
   let t5 = @simp.rewrite_tac(
     @list.List([
-      subfield_of(),
-      @ringtheory.field(),
-      @equal.gsym(@theorems.conj_assoc()),
+      thm_store.get("subfield_of"),
+      @ringtheory.thm("field"),
+      @equal.gsym(@theorems.thm("CONJ_ASSOC")),
     ]),
   )
   let t16 = @tactics.then_tac(
@@ -249,20 +225,14 @@ fn step_7() -> Unit raise {
 }
 
 ///|
-/// `IN_SUBFIELD_LINV`
-pub fn in_subfield_linv() -> @kernel.Thm {
-  thm_store.get("IN_SUBFIELD_LINV")
-}
-
-///|
 /// IN_SUBFIELD_RINV
 fn step_8() -> Unit raise {
   let t17 = @meson.meson_tac(
     @list.List([
-      in_subfield_linv(),
-      @ringtheory.ring_mul_sym(),
-      subfield_of_imp_subset(),
-      @sets.subset(),
+      thm_store.get("IN_SUBFIELD_LINV"),
+      @ringtheory.thm("RING_MUL_SYM"),
+      thm_store.get("SUBFIELD_OF_IMP_SUBSET"),
+      @sets.thm("SUBSET"),
     ]),
   )
   thm_store.set("IN_SUBFIELD_RINV",
@@ -274,20 +244,14 @@ fn step_8() -> Unit raise {
 }
 
 ///|
-/// `IN_SUBFIELD_RINV`
-pub fn in_subfield_rinv() -> @kernel.Thm {
-  thm_store.get("IN_SUBFIELD_RINV")
-}
-
-///|
 /// IN_SUBFIELD_INV
 fn step_9() -> Unit raise {
   let t18 = @meson.asm_meson_tac(
     @list.List([
-      in_subfield_linv(),
-      @ringtheory.ring_inv_0(),
-      @ringtheory.in_subring_0(),
-      subfield_of(),
+      thm_store.get("IN_SUBFIELD_LINV"),
+      @ringtheory.thm("RING_INV_0"),
+      @ringtheory.thm("IN_SUBRING_0"),
+      thm_store.get("subfield_of"),
     ]),
   )
   let t19 = @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t18)
@@ -300,23 +264,17 @@ fn step_9() -> Unit raise {
 }
 
 ///|
-/// `IN_SUBFIELD_INV`
-pub fn in_subfield_inv() -> @kernel.Thm {
-  thm_store.get("IN_SUBFIELD_INV")
-}
-
-///|
 /// RING_INV_SUBRING_GENERATED
 fn step_10() -> Unit raise {
-  let t22 = @meson.asm_meson_tac(@list.List([in_subfield_rinv()]))
+  let t22 = @meson.asm_meson_tac(@list.List([thm_store.get("IN_SUBFIELD_RINV")]))
   let t21 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.carrier_subring_generated_subring(),
-      subfield_imp_subring_of(),
-      @bool.conjunct2(@ringtheory.subring_generated_v1()),
+      @ringtheory.thm("CARRIER_SUBRING_GENERATED_SUBRING"),
+      thm_store.get("SUBFIELD_IMP_SUBRING_OF"),
+      @bool.conjunct2(@ringtheory.thm("SUBRING_GENERATED")),
     ]),
   )
-  let t20 = @tactics.match_mp_tac(@ringtheory.ring_linv_unique())
+  let t20 = @tactics.match_mp_tac(@ringtheory.thm("RING_LINV_UNIQUE"))
   let t23 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t20),
@@ -333,31 +291,25 @@ fn step_10() -> Unit raise {
 }
 
 ///|
-/// `RING_INV_SUBRING_GENERATED`
-pub fn ring_inv_subring_generated() -> @kernel.Thm {
-  thm_store.get("RING_INV_SUBRING_GENERATED")
-}
-
-///|
 /// SUBFIELD_OF_FIELD_INV
 fn step_11() -> Unit raise {
   let t31 = @meson.asm_meson_tac(
-    @list.List([@ringtheory.subring_of(), @sets.subset()]),
+    @list.List([@ringtheory.thm("subring_of"), @sets.thm("SUBSET")]),
   )
-  let t30 = @simp.asm_simp_tac(@list.List([@ringtheory.field_unit()]))
-  let t29 = @tactics.match_mp_tac(@ringtheory.ring_mul_rinv())
+  let t30 = @simp.asm_simp_tac(@list.List([@ringtheory.thm("FIELD_UNIT")]))
+  let t29 = @tactics.match_mp_tac(@ringtheory.thm("RING_MUL_RINV"))
   let t28 = @simp.asm_simp_tac(@list.List([]))
   let t27 = @tactics.exists_tac(@term_syntax.parse_term("ring_inv((k : Ring[A]), (x : A))"))
   let t26 = @tactics.x_gen_tac(@term_syntax.parse_term("(x : A)"))
   let t25 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.field(),
-      @bool.conjunct2(@ringtheory.subring_generated_v1()),
-      @ringtheory.field_nontrivial(),
-      @ringtheory.carrier_subring_generated_subring(),
+      @ringtheory.thm("field"),
+      @bool.conjunct2(@ringtheory.thm("SUBRING_GENERATED")),
+      @ringtheory.thm("FIELD_NONTRIVIAL"),
+      @ringtheory.thm("CARRIER_SUBRING_GENERATED_SUBRING"),
     ]),
   )
-  let t24 = @simp.asm_rewrite_tac(@list.List([subfield_of()]))
+  let t24 = @simp.asm_rewrite_tac(@list.List([thm_store.get("subfield_of")]))
   let t32 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -395,18 +347,12 @@ fn step_11() -> Unit raise {
 }
 
 ///|
-/// `SUBFIELD_OF_FIELD_INV`
-pub fn subfield_of_field_inv() -> @kernel.Thm {
-  thm_store.get("SUBFIELD_OF_FIELD_INV")
-}
-
-///|
 /// SUBFIELD_OF_INTERS
 fn step_12() -> Unit raise {
   let t88 = @tactics.asm_tac(@sets.set_tac)(
     @list.List([
-      @ringtheory.ring_rinv_unique(),
-      @ringtheory.subring_of_imp_subset(),
+      @ringtheory.thm("RING_RINV_UNIQUE"),
+      @ringtheory.thm("SUBRING_OF_IMP_SUBSET"),
     ]),
   )
   let t84 = @term_syntax.parse_term("(x : A)")
@@ -480,8 +426,8 @@ fn step_12() -> Unit raise {
   })
   let t80 = @simp.asm_simp_tac(
     @list.List([
-      @theorems.imp_conj(),
-      @ringtheory.carrier_subring_generated_subring(),
+      @theorems.thm("IMP_CONJ"),
+      @ringtheory.thm("CARRIER_SUBRING_GENERATED_SUBRING"),
     ]),
   )
   let t76 = @term_syntax.parse_term("(h : (A) -> Bool)")
@@ -554,9 +500,9 @@ fn step_12() -> Unit raise {
     })(((x77 : @kernel.Thm) => @bool.spec(t76, x77))(x78))
   })
   let t72 = @tactics.x_gen_tac(@term_syntax.parse_term("(h : (A) -> Bool)"))
-  let t71 = @simp.asm_rewrite_tac(@list.List([@sets.in_inters()]))
+  let t71 = @simp.asm_rewrite_tac(@list.List([@sets.thm("IN_INTERS")]))
   let t70 = @tactics.x_gen_tac(@term_syntax.parse_term("(y : A)"))
-  let t69 = @tactics.match_mp_tac(@theorems.mono_exists())
+  let t69 = @tactics.match_mp_tac(@theorems.thm("MONO_EXISTS"))
   let t68 = @list.List([
     @tactics.asm_tac(@sets.set_tac)(@list.List([])),
     @tactics.all_tac,
@@ -632,9 +578,9 @@ fn step_12() -> Unit raise {
     })(((x64 : @kernel.Thm) => @bool.spec(t63, x64))(x65))
   })
   let t59 = @simp.simp_tac(
-    @list.List([@ringtheory.carrier_subring_generated_subring()]),
+    @list.List([@ringtheory.thm("CARRIER_SUBRING_GENERATED_SUBRING")]),
   )
-  let t57 = @simp.rewrite_tac(@list.List([@theorems.imp_conj()]))
+  let t57 = @simp.rewrite_tac(@list.List([@theorems.thm("IMP_CONJ")]))
   let t58 = @list.List([
     @tactics.first_assum(fn(
       x54 : @kernel.Thm,
@@ -763,7 +709,7 @@ fn step_12() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x40
     },
-    @list.List([@equal.gsym(@sets.member_not_empty())]),
+    @list.List([@equal.gsym(@sets.thm("MEMBER_NOT_EMPTY"))]),
   )
   let t43 = @tactics.first_x_assum(fn(
     x42 : @kernel.Thm,
@@ -840,13 +786,13 @@ fn step_12() -> Unit raise {
   ])
   let t34 = @simp.simp_tac(
     @list.List([
-      @ringtheory.subring_of_inters(),
-      @ringtheory.field(),
-      @ringtheory.carrier_subring_generated_subring(),
-      @bool.conjunct2(@ringtheory.subring_generated_v1()),
+      @ringtheory.thm("SUBRING_OF_INTERS"),
+      @ringtheory.thm("field"),
+      @ringtheory.thm("CARRIER_SUBRING_GENERATED_SUBRING"),
+      @bool.conjunct2(@ringtheory.thm("SUBRING_GENERATED")),
     ]),
   )
-  let t33 = @simp.rewrite_tac(@list.List([subfield_of()]))
+  let t33 = @simp.rewrite_tac(@list.List([thm_store.get("subfield_of")]))
   let t89 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -949,23 +895,17 @@ fn step_12() -> Unit raise {
 }
 
 ///|
-/// `SUBFIELD_OF_INTERS`
-pub fn subfield_of_inters() -> @kernel.Thm {
-  thm_store.get("SUBFIELD_OF_INTERS")
-}
-
-///|
 /// SUBFIELD_OF_INTER
 fn step_13() -> Unit raise {
   let t92 = @simp.asm_rewrite_tac(
     @list.List([
-      @sets.forall_in_insert(),
-      @sets.not_in_empty(),
-      @sets.not_insert_empty(),
+      @sets.thm("FORALL_IN_INSERT"),
+      @sets.thm("NOT_IN_EMPTY"),
+      @sets.thm("NOT_INSERT_EMPTY"),
     ]),
   )
-  let t91 = @tactics.match_mp_tac(subfield_of_inters())
-  let t90 = @simp.rewrite_tac(@list.List([@equal.gsym(@sets.inters_2())]))
+  let t91 = @tactics.match_mp_tac(thm_store.get("SUBFIELD_OF_INTERS"))
+  let t90 = @simp.rewrite_tac(@list.List([@equal.gsym(@sets.thm("INTERS_2"))]))
   let t93 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t90),
@@ -982,20 +922,14 @@ fn step_13() -> Unit raise {
 }
 
 ///|
-/// `SUBFIELD_OF_INTER`
-pub fn subfield_of_inter() -> @kernel.Thm {
-  thm_store.get("SUBFIELD_OF_INTER")
-}
-
-///|
 /// CARRIER_SUBFIELD_OF
 fn step_14() -> Unit raise {
   let t94 = @simp.rewrite_tac(
-    @list.List([@ringtheory.subring_generated_ring_carrier()]),
+    @list.List([@ringtheory.thm("SUBRING_GENERATED_RING_CARRIER")]),
   )
   let t95 = @tactics.then_tac(
     @simp.rewrite_tac(
-      @list.List([subfield_of(), @ringtheory.carrier_subring_of()]),
+      @list.List([thm_store.get("subfield_of"), @ringtheory.thm("CARRIER_SUBRING_OF")]),
     ),
     t94,
   )
@@ -1008,16 +942,10 @@ fn step_14() -> Unit raise {
 }
 
 ///|
-/// `CARRIER_SUBFIELD_OF`
-pub fn carrier_subfield_of() -> @kernel.Thm {
-  thm_store.get("CARRIER_SUBFIELD_OF")
-}
-
-///|
 /// IN_SUBFIELD_0
 fn step_15() -> Unit raise {
   let t96 = @simp.simp_tac(
-    @list.List([subfield_of(), @ringtheory.in_subring_0()]),
+    @list.List([thm_store.get("subfield_of"), @ringtheory.thm("IN_SUBRING_0")]),
   )
   thm_store.set("IN_SUBFIELD_0",
     @tactics.prove(
@@ -1028,16 +956,10 @@ fn step_15() -> Unit raise {
 }
 
 ///|
-/// `IN_SUBFIELD_0`
-pub fn in_subfield_0() -> @kernel.Thm {
-  thm_store.get("IN_SUBFIELD_0")
-}
-
-///|
 /// IN_SUBFIELD_1
 fn step_16() -> Unit raise {
   let t97 = @simp.simp_tac(
-    @list.List([subfield_of(), @ringtheory.in_subring_1()]),
+    @list.List([thm_store.get("subfield_of"), @ringtheory.thm("IN_SUBRING_1")]),
   )
   thm_store.set("IN_SUBFIELD_1",
     @tactics.prove(
@@ -1048,16 +970,10 @@ fn step_16() -> Unit raise {
 }
 
 ///|
-/// `IN_SUBFIELD_1`
-pub fn in_subfield_1() -> @kernel.Thm {
-  thm_store.get("IN_SUBFIELD_1")
-}
-
-///|
 /// IN_SUBFIELD_NEG
 fn step_17() -> Unit raise {
   let t98 = @simp.simp_tac(
-    @list.List([subfield_of(), @ringtheory.in_subring_neg()]),
+    @list.List([thm_store.get("subfield_of"), @ringtheory.thm("IN_SUBRING_NEG")]),
   )
   thm_store.set("IN_SUBFIELD_NEG",
     @tactics.prove(
@@ -1068,16 +984,10 @@ fn step_17() -> Unit raise {
 }
 
 ///|
-/// `IN_SUBFIELD_NEG`
-pub fn in_subfield_neg() -> @kernel.Thm {
-  thm_store.get("IN_SUBFIELD_NEG")
-}
-
-///|
 /// IN_SUBFIELD_ADD
 fn step_18() -> Unit raise {
   let t99 = @simp.simp_tac(
-    @list.List([subfield_of(), @ringtheory.in_subring_add()]),
+    @list.List([thm_store.get("subfield_of"), @ringtheory.thm("IN_SUBRING_ADD")]),
   )
   thm_store.set("IN_SUBFIELD_ADD",
     @tactics.prove(
@@ -1088,16 +998,10 @@ fn step_18() -> Unit raise {
 }
 
 ///|
-/// `IN_SUBFIELD_ADD`
-pub fn in_subfield_add() -> @kernel.Thm {
-  thm_store.get("IN_SUBFIELD_ADD")
-}
-
-///|
 /// IN_SUBFIELD_MUL
 fn step_19() -> Unit raise {
   let t100 = @simp.simp_tac(
-    @list.List([subfield_of(), @ringtheory.in_subring_mul()]),
+    @list.List([thm_store.get("subfield_of"), @ringtheory.thm("IN_SUBRING_MUL")]),
   )
   thm_store.set("IN_SUBFIELD_MUL",
     @tactics.prove(
@@ -1108,16 +1012,10 @@ fn step_19() -> Unit raise {
 }
 
 ///|
-/// `IN_SUBFIELD_MUL`
-pub fn in_subfield_mul() -> @kernel.Thm {
-  thm_store.get("IN_SUBFIELD_MUL")
-}
-
-///|
 /// IN_SUBFIELD_SUB
 fn step_20() -> Unit raise {
   let t101 = @simp.simp_tac(
-    @list.List([subfield_of(), @ringtheory.in_subring_sub()]),
+    @list.List([thm_store.get("subfield_of"), @ringtheory.thm("IN_SUBRING_SUB")]),
   )
   thm_store.set("IN_SUBFIELD_SUB",
     @tactics.prove(
@@ -1128,16 +1026,10 @@ fn step_20() -> Unit raise {
 }
 
 ///|
-/// `IN_SUBFIELD_SUB`
-pub fn in_subfield_sub() -> @kernel.Thm {
-  thm_store.get("IN_SUBFIELD_SUB")
-}
-
-///|
 /// IN_SUBFIELD_POW
 fn step_21() -> Unit raise {
   let t102 = @simp.simp_tac(
-    @list.List([subfield_of(), @ringtheory.in_subring_pow()]),
+    @list.List([thm_store.get("subfield_of"), @ringtheory.thm("IN_SUBRING_POW")]),
   )
   thm_store.set("IN_SUBFIELD_POW",
     @tactics.prove(
@@ -1148,16 +1040,10 @@ fn step_21() -> Unit raise {
 }
 
 ///|
-/// `IN_SUBFIELD_POW`
-pub fn in_subfield_pow() -> @kernel.Thm {
-  thm_store.get("IN_SUBFIELD_POW")
-}
-
-///|
 /// IN_SUBFIELD_SUM
 fn step_22() -> Unit raise {
   let t103 = @simp.simp_tac(
-    @list.List([subfield_of(), @ringtheory.in_subring_sum()]),
+    @list.List([thm_store.get("subfield_of"), @ringtheory.thm("IN_SUBRING_SUM")]),
   )
   thm_store.set("IN_SUBFIELD_SUM",
     @tactics.prove(
@@ -1168,16 +1054,10 @@ fn step_22() -> Unit raise {
 }
 
 ///|
-/// `IN_SUBFIELD_SUM`
-pub fn in_subfield_sum() -> @kernel.Thm {
-  thm_store.get("IN_SUBFIELD_SUM")
-}
-
-///|
 /// IN_SUBFIELD_PRODUCT
 fn step_23() -> Unit raise {
   let t104 = @simp.simp_tac(
-    @list.List([subfield_of(), @ringtheory.in_subring_product()]),
+    @list.List([thm_store.get("subfield_of"), @ringtheory.thm("IN_SUBRING_PRODUCT")]),
   )
   thm_store.set("IN_SUBFIELD_PRODUCT",
     @tactics.prove(
@@ -1188,23 +1068,17 @@ fn step_23() -> Unit raise {
 }
 
 ///|
-/// `IN_SUBFIELD_PRODUCT`
-pub fn in_subfield_product() -> @kernel.Thm {
-  thm_store.get("IN_SUBFIELD_PRODUCT")
-}
-
-///|
 /// SUBFIELD_OF_HOMOMORPHIC_EQUALITIES
 fn step_24() -> Unit raise {
   let t107 = @tactics.asm_tac(@sets.set_tac)(
     @list.List([
-      @ringtheory.field_homomorphism_inv(),
-      @ringtheory.subring_of_homomorphic_equalities(),
-      @ringtheory.ring_inv_v1(),
+      @ringtheory.thm("FIELD_HOMOMORPHISM_INV"),
+      @ringtheory.thm("SUBRING_OF_HOMOMORPHIC_EQUALITIES"),
+      @ringtheory.thm("RING_INV"),
     ]),
   )
-  let t106 = @simp.asm_rewrite_tac(@list.List([@sets.in_elim_thm()]))
-  let t105 = @tactics.match_mp_tac(subfield_of_field_inv())
+  let t106 = @simp.asm_rewrite_tac(@list.List([@sets.thm("IN_ELIM_THM")]))
+  let t105 = @tactics.match_mp_tac(thm_store.get("SUBFIELD_OF_FIELD_INV"))
   let t108 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t105),
@@ -1221,21 +1095,15 @@ fn step_24() -> Unit raise {
 }
 
 ///|
-/// `SUBFIELD_OF_HOMOMORPHIC_EQUALITIES`
-pub fn subfield_of_homomorphic_equalities() -> @kernel.Thm {
-  thm_store.get("SUBFIELD_OF_HOMOMORPHIC_EQUALITIES")
-}
-
-///|
 /// SUBFIELD_OF_FIXPOINTS
 fn step_25() -> Unit raise {
   let t110 = @meson.asm_meson_tac(
     @list.List([
-      @ringtheory.ring_homomorphism_id(),
-      @ringtheory.ring_endomorphism(),
+      @ringtheory.thm("RING_HOMOMORPHISM_ID"),
+      @ringtheory.thm("ring_endomorphism"),
     ]),
   )
-  let t109 = @tactics.match_mp_tac(subfield_of_homomorphic_equalities())
+  let t109 = @tactics.match_mp_tac(thm_store.get("SUBFIELD_OF_HOMOMORPHIC_EQUALITIES"))
   let t111 = @tactics.then_tac(
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t109),
     t110,
@@ -1249,15 +1117,9 @@ fn step_25() -> Unit raise {
 }
 
 ///|
-/// `SUBFIELD_OF_FIXPOINTS`
-pub fn subfield_of_fixpoints() -> @kernel.Thm {
-  thm_store.get("SUBFIELD_OF_FIXPOINTS")
-}
-
-///|
 /// SUBFIELD_OF_SUBRING_QUOTIENTS
 fn step_26() -> Unit raise {
-  let t197 = @simp.asm_simp_tac(@list.List([@ringtheory.ring_inv_v1()]))
+  let t197 = @simp.asm_simp_tac(@list.List([@ringtheory.thm("RING_INV")]))
   let t196 = @simp.asm_rewrite_tac(@list.List([]))
   let t195 = @tactics.remove_then("*", fn(
     x192 : @kernel.Thm,
@@ -1289,7 +1151,7 @@ fn step_26() -> Unit raise {
   })
   let t191 = @list.List([
     @meson.asm_meson_tac(
-      @list.List([@ringtheory.ring_inv_v1(), @ringtheory.ring_mul_lzero()]),
+      @list.List([@ringtheory.thm("RING_INV"), @ringtheory.thm("RING_MUL_LZERO")]),
     ),
     @tactics.disch_tac,
   ])
@@ -1347,7 +1209,7 @@ fn step_26() -> Unit raise {
     },
     @list.List([@term_syntax.parse_term("(b : A)"), t187]),
   )
-  let t183 = @simp.rewrite_tac(@list.List([@ringtheory.ring_div()]))
+  let t183 = @simp.rewrite_tac(@list.List([@ringtheory.thm("ring_div")]))
   let t182 = @term_syntax.parse_term("(b : A)")
   let t198 = @tactics.then_tac(
     @tactics.then_tac(
@@ -1395,7 +1257,7 @@ fn step_26() -> Unit raise {
     ),
     t197,
   )
-  let t181 = @simp.asm_simp_tac(@list.List([@ringtheory.ring_inv_v1()]))
+  let t181 = @simp.asm_simp_tac(@list.List([@ringtheory.thm("RING_INV")]))
   let t180 = @tactics.undisch_tac(
     @term_syntax.parse_term("!(ring_1((r : Ring[A])) == ring_0(r))"),
   )
@@ -1429,7 +1291,7 @@ fn step_26() -> Unit raise {
     )
   })
   let t174 = @simp.asm_simp_tac(
-    @list.List([@ringtheory.ring_div(), @ringtheory.ring_inv_mul()]),
+    @list.List([@ringtheory.thm("ring_div"), @ringtheory.thm("RING_INV_MUL")]),
   )
   let t172 = @term_syntax.parse_term("ring_mul((r : Ring[A]), (b : A), (d : A))")
   let t173 = @tactics.map_every(
@@ -1527,7 +1389,7 @@ fn step_26() -> Unit raise {
     ),
     t181,
   )
-  let t165 = @simp.asm_simp_tac(@list.List([@ringtheory.ring_inv_v1()]))
+  let t165 = @simp.asm_simp_tac(@list.List([@ringtheory.thm("RING_INV")]))
   let t164 = @tactics.undisch_tac(
     @term_syntax.parse_term("!(ring_1((r : Ring[A])) == ring_0(r))"),
   )
@@ -1561,7 +1423,7 @@ fn step_26() -> Unit raise {
     )
   })
   let t158 = @simp.asm_simp_tac(
-    @list.List([@ringtheory.ring_div(), @ringtheory.ring_inv_mul()]),
+    @list.List([@ringtheory.thm("ring_div"), @ringtheory.thm("RING_INV_MUL")]),
   )
   let t156 = @term_syntax.parse_term("ring_mul((r : Ring[A]), (b : A), (d : A))")
   let t157 = @tactics.map_every(
@@ -1663,9 +1525,9 @@ fn step_26() -> Unit raise {
     t165,
   )
   let t149 = @tactics.asm_tac(@sets.set_tac)(
-    @list.List([@ringtheory.ring_inv_v1()]),
+    @list.List([@ringtheory.thm("RING_INV")]),
   )
-  let t148 = @simp.asm_simp_tac(@list.List([@ringtheory.ring_div()]))
+  let t148 = @simp.asm_simp_tac(@list.List([@ringtheory.thm("ring_div")]))
   let t146 = @term_syntax.parse_term("(b : A)")
   let t147 = @tactics.map_every(
     fn(
@@ -1737,7 +1599,7 @@ fn step_26() -> Unit raise {
     t149,
   )
   let t141 = @simp.asm_simp_tac(
-    @list.List([@ringtheory.ring_div_1(), @ringtheory.ring_1_v1()]),
+    @list.List([@ringtheory.thm("RING_DIV_1"), @ringtheory.thm("RING_1")]),
   )
   let t140 = @term_syntax.parse_term("ring_1((r : Ring[A]))")
   let t202 = @tactics.then_tac(
@@ -1793,7 +1655,7 @@ fn step_26() -> Unit raise {
     t141,
   )
   let t136 = @simp.asm_simp_tac(
-    @list.List([@ringtheory.ring_div_1(), @ringtheory.ring_0_v1()]),
+    @list.List([@ringtheory.thm("RING_DIV_1"), @ringtheory.thm("RING_0")]),
   )
   let t135 = @term_syntax.parse_term("ring_1((r : Ring[A]))")
   let t203 = @tactics.then_tac(
@@ -1849,7 +1711,7 @@ fn step_26() -> Unit raise {
     t136,
   )
   let t204 = @list.List([
-    @tactics.asm_tac(@sets.set_tac)(@list.List([@ringtheory.ring_div_v1()])),
+    @tactics.asm_tac(@sets.set_tac)(@list.List([@ringtheory.thm("RING_DIV")])),
     t203,
     t202,
     t201,
@@ -1858,9 +1720,9 @@ fn step_26() -> Unit raise {
     t198,
   ])
   let t131 = @tactics.repeat_tac(@tactics.conj_tac)
-  let t130 = @simp.asm_rewrite_tac(@list.List([@sets.in_elim_thm()]))
+  let t130 = @simp.asm_rewrite_tac(@list.List([@sets.thm("IN_ELIM_THM")]))
   let t129 = @list.List([
-    @meson.asm_meson_tac(@list.List([@ringtheory.ring_mul_rinv()])),
+    @meson.asm_meson_tac(@list.List([@ringtheory.thm("RING_MUL_RINV")])),
     @tactics.all_tac,
   ])
   let t128 = @tactics.subgoal_then(
@@ -1914,7 +1776,7 @@ fn step_26() -> Unit raise {
   )
   let t123 = @tactics.rule_assum_tac(
     @simp.rewrite_rule(
-      @list.List([@sets.subset(), @ringtheory.trivial_ring_10()]),
+      @list.List([@sets.thm("SUBSET"), @ringtheory.thm("TRIVIAL_RING_10")]),
     ),
   )
   let t120 = @simp.gen_rewrite_rule(
@@ -1923,7 +1785,7 @@ fn step_26() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x119
     },
-    @list.List([@ringtheory.subring_of()]),
+    @list.List([@ringtheory.thm("subring_of")]),
   )
   let t122 = @tactics.first_assum(fn(
     x121 : @kernel.Thm,
@@ -1949,29 +1811,29 @@ fn step_26() -> Unit raise {
     @tactics.strip_assume_tac(t120(x121))
   })
   let t118 = @simp.rewrite_tac(
-    @list.List([@sets.forall_in_gspec(), @sets.exists_in_gspec()]),
+    @list.List([@sets.thm("FORALL_IN_GSPEC"), @sets.thm("EXISTS_IN_GSPEC")]),
   )
   let t117 = @simp.rewrite_tac(
     @list.List([
-      @theorems.imp_conj(),
-      @theorems.right_forall_imp_thm(),
-      @sets.subset(),
+      @theorems.thm("IMP_CONJ"),
+      @theorems.thm("RIGHT_FORALL_IMP_THM"),
+      @sets.thm("SUBSET"),
     ]),
   )
-  let t116 = @simp.rewrite_tac(@list.List([@ringtheory.subring_of()]))
+  let t116 = @simp.rewrite_tac(@list.List([@ringtheory.thm("subring_of")]))
   let t115 = @simp.rewrite_tac(
-    @list.List([@class.not_imp(), @ringtheory.subring_generated_v1()]),
+    @list.List([@class.thm("NOT_IMP"), @ringtheory.thm("SUBRING_GENERATED")]),
   )
   let t114 = @simp.simp_tac(
     @list.List([
-      @ringtheory.field(),
-      @ringtheory.carrier_subring_generated_subring(),
+      @ringtheory.thm("field"),
+      @ringtheory.thm("CARRIER_SUBRING_GENERATED_SUBRING"),
     ]),
   )
   let t113 = @simp.once_rewrite_tac(
     @list.List([@class.taut(@term_syntax.parse_term("((p : Bool) && (q : Bool)) == !(p → !q)"))]),
   )
-  let t112 = @simp.rewrite_tac(@list.List([subfield_of()]))
+  let t112 = @simp.rewrite_tac(@list.List([thm_store.get("subfield_of")]))
   let t205 = @tactics.thenl(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -2024,12 +1886,6 @@ fn step_26() -> Unit raise {
 }
 
 ///|
-/// `SUBFIELD_OF_SUBRING_QUOTIENTS`
-pub fn subfield_of_subring_quotients() -> @kernel.Thm {
-  thm_store.get("SUBFIELD_OF_SUBRING_QUOTIENTS")
-}
-
-///|
 /// subfield_generated
 fn step_27() -> Unit raise {
   thm_store.set("subfield_generated",
@@ -2040,30 +1896,24 @@ fn step_27() -> Unit raise {
 }
 
 ///|
-/// `subfield_generated`
-pub fn subfield_generated() -> @kernel.Thm {
-  thm_store.get("subfield_generated")
-}
-
-///|
 /// SUBFIELD_GENERATED
 fn step_28() -> Unit raise {
   let t235 = @meson.asm_meson_tac(
     @list.List([
-      @ringtheory.ring_add_sym(),
-      @ringtheory.ring_add_assoc(),
-      @ringtheory.ring_add_lzero(),
-      @ringtheory.ring_add_lneg(),
-      @ringtheory.ring_mul_sym(),
-      @ringtheory.ring_mul_assoc(),
-      @ringtheory.ring_mul_lid(),
-      @ringtheory.ring_add_ldistrib(),
+      @ringtheory.thm("RING_ADD_SYM"),
+      @ringtheory.thm("RING_ADD_ASSOC"),
+      @ringtheory.thm("RING_ADD_LZERO"),
+      @ringtheory.thm("RING_ADD_LNEG"),
+      @ringtheory.thm("RING_MUL_SYM"),
+      @ringtheory.thm("RING_MUL_ASSOC"),
+      @ringtheory.thm("RING_MUL_LID"),
+      @ringtheory.thm("RING_ADD_LDISTRIB"),
     ]),
   )
   let t233 = @tactics.rule_assum_tac(
-    @simp.rewrite_rule(@list.List([@sets.subset()])),
+    @simp.rewrite_rule(@list.List([@sets.thm("SUBSET")])),
   )
-  let t230 = @drule.match_mp(subfield_of_imp_subset())
+  let t230 = @drule.match_mp(thm_store.get("SUBFIELD_OF_IMP_SUBSET"))
   let t232 = @tactics.first_x_assum(fn(
     x231 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -2220,7 +2070,7 @@ fn step_28() -> Unit raise {
               @tactics.then_tac(
                 @tactics.then_tac(
                   @simp.rewrite_tac(
-                    @list.List([@sets.inters_gspec(), @sets.in_elim_thm()]),
+                    @list.List([@sets.thm("INTERS_GSPEC"), @sets.thm("IN_ELIM_THM")]),
                   ),
                   t216,
                 ),
@@ -2239,10 +2089,10 @@ fn step_28() -> Unit raise {
     @tactics.all_tac,
   ])
   let t214 = @meson.meson_tac(
-    @list.List([subfield_of(), @ringtheory.subring_of()]),
+    @list.List([thm_store.get("subfield_of"), @ringtheory.thm("subring_of")]),
   )
   let t213 = @simp.rewrite_tac(
-    @list.List([@sets.inters_gspec(), @sets.in_elim_thm()]),
+    @list.List([@sets.thm("INTERS_GSPEC"), @sets.thm("IN_ELIM_THM")]),
   )
   let t215 = @list.List([
     @tactics.then_tac(
@@ -2251,11 +2101,11 @@ fn step_28() -> Unit raise {
           @class.cond_cases_tac,
           @simp.simp_tac(
             @list.List([
-              @ringtheory.ring_0_v1(),
-              @ringtheory.ring_1_v1(),
-              @ringtheory.ring_neg_v1(),
-              @ringtheory.ring_add_v1(),
-              @ringtheory.ring_mul_v1(),
+              @ringtheory.thm("RING_0"),
+              @ringtheory.thm("RING_1"),
+              @ringtheory.thm("RING_NEG"),
+              @ringtheory.thm("RING_ADD"),
+              @ringtheory.thm("RING_MUL"),
             ]),
           ),
         ),
@@ -2273,7 +2123,7 @@ fn step_28() -> Unit raise {
       ) -> ((@kernel.Term) -> @kernel.Thm raise) {
         x211
       },
-      @list.List([@theorems.conj_assoc()]),
+      @list.List([@theorems.thm("CONJ_ASSOC")]),
     ),
   )
   let t210 = @list.List([
@@ -2282,24 +2132,24 @@ fn step_28() -> Unit raise {
       @tactics.disch_tac,
       @simp.asm_rewrite_tac(
         @list.List([
-          @ringtheory.ring_carrier(),
-          @ringtheory.ring_0(),
-          @ringtheory.ring_1(),
-          @ringtheory.ring_neg(),
-          @ringtheory.ring_add(),
-          @ringtheory.ring_mul(),
+          @ringtheory.thm("ring_carrier"),
+          @ringtheory.thm("ring_0"),
+          @ringtheory.thm("ring_1"),
+          @ringtheory.thm("ring_neg"),
+          @ringtheory.thm("ring_add"),
+          @ringtheory.thm("ring_mul"),
         ]),
       ),
     ),
   ])
-  let t209 = @simp.rewrite_tac(@list.List([@equal.gsym(subfield_generated())]))
-  let t207 = @bool.conjunct2(@ringtheory.ring_tybij())
+  let t209 = @simp.rewrite_tac(@list.List([@equal.gsym(thm_store.get("subfield_generated"))]))
+  let t207 = @bool.conjunct2(@ringtheory.thm("ring_tybij"))
   let t208 = @tactics.mp_tac(
     @bool.eq_imp_rule(
       @bool.ispec(
         @kernel.rand(
           @kernel.rand(
-            @basics.strip_forall(@kernel.concl(subfield_generated())).1,
+            @basics.strip_forall(@kernel.concl(thm_store.get("subfield_generated"))).1,
           ),
         ),
         t207,
@@ -2319,7 +2169,7 @@ fn step_28() -> Unit raise {
                     @tactics.then_tac(
                       @tactics.then_tac(
                         @simp.rewrite_tac(
-                          @list.List([@theorems.and_forall_thm()]),
+                          @list.List([@theorems.thm("AND_FORALL_THM")]),
                         ),
                         t206,
                       ),
@@ -2352,23 +2202,17 @@ fn step_28() -> Unit raise {
 }
 
 ///|
-/// `SUBFIELD_GENERATED`
-pub fn subfield_generated_v1() -> @kernel.Thm {
-  thm_store.get("SUBFIELD_GENERATED")
-}
-
-///|
 /// CARRIER_SUBFIELD_GENERATED_FIELD
 fn step_29() -> Unit raise {
   let t250 = @sets.set_tac(@list.List([]))
-  let t249 = @simp.asm_rewrite_tac(@list.List([carrier_subfield_of()]))
+  let t249 = @simp.asm_rewrite_tac(@list.List([thm_store.get("CARRIER_SUBFIELD_OF")]))
   let t246 = @simp.gen_rewrite_rule(
     fn(
       x245 : (@kernel.Term) -> @kernel.Thm raise,
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x245
     },
-    @list.List([@class.not_exists_thm()]),
+    @list.List([@class.thm("NOT_EXISTS_THM")]),
   )
   let t242 = @term_syntax.parse_term("ring_carrier((r : Ring[A]))")
   let t248 = @tactics.first_x_assum(fn(
@@ -2462,7 +2306,7 @@ fn step_29() -> Unit raise {
     })(t246(x247))
   })
   let t238 = @simp.asm_rewrite_tac(@list.List([]))
-  let t237 = @simp.rewrite_tac(@list.List([subfield_generated_v1()]))
+  let t237 = @simp.rewrite_tac(@list.List([thm_store.get("SUBFIELD_GENERATED")]))
   let t251 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -2488,18 +2332,12 @@ fn step_29() -> Unit raise {
 }
 
 ///|
-/// `CARRIER_SUBFIELD_GENERATED_FIELD`
-pub fn carrier_subfield_generated_field() -> @kernel.Thm {
-  thm_store.get("CARRIER_SUBFIELD_GENERATED_FIELD")
-}
-
-///|
 /// CARRIER_SUBFIELD_GENERATED_SUBFIELD
 fn step_30() -> Unit raise {
   let t253 = @tactics.asm_tac(@sets.set_tac)(
-    @list.List([subfield_of_imp_subset()]),
+    @list.List([thm_store.get("SUBFIELD_OF_IMP_SUBSET")]),
   )
-  let t252 = @simp.rewrite_tac(@list.List([subfield_generated_v1()]))
+  let t252 = @simp.rewrite_tac(@list.List([thm_store.get("SUBFIELD_GENERATED")]))
   let t254 = @tactics.then_tac(
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t252),
     t253,
@@ -2513,19 +2351,13 @@ fn step_30() -> Unit raise {
 }
 
 ///|
-/// `CARRIER_SUBFIELD_GENERATED_SUBFIELD`
-pub fn carrier_subfield_generated_subfield() -> @kernel.Thm {
-  thm_store.get("CARRIER_SUBFIELD_GENERATED_SUBFIELD")
-}
-
-///|
 /// RING_CARRIER_SUBFIELD_GENERATED_SUBSET
 fn step_31() -> Unit raise {
   let t257 = @tactics.asm_tac(@sets.set_tac)(
-    @list.List([subfield_of_imp_subset()]),
+    @list.List([thm_store.get("SUBFIELD_OF_IMP_SUBSET")]),
   )
-  let t256 = @simp.asm_rewrite_tac(@list.List([@sets.subset_refl()]))
-  let t255 = @simp.rewrite_tac(@list.List([subfield_generated_v1()]))
+  let t256 = @simp.asm_rewrite_tac(@list.List([@sets.thm("SUBSET_REFL")]))
+  let t255 = @simp.rewrite_tac(@list.List([thm_store.get("SUBFIELD_GENERATED")]))
   let t258 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -2545,17 +2377,11 @@ fn step_31() -> Unit raise {
 }
 
 ///|
-/// `RING_CARRIER_SUBFIELD_GENERATED_SUBSET`
-pub fn ring_carrier_subfield_generated_subset() -> @kernel.Thm {
-  thm_store.get("RING_CARRIER_SUBFIELD_GENERATED_SUBSET")
-}
-
-///|
 /// SUBFIELD_GENERATED_RESTRICT
 fn step_32() -> Unit raise {
   let t259 = @simp.rewrite_tac(
     @list.List([
-      subfield_generated(),
+      thm_store.get("subfield_generated"),
       @sets.set_rule(@term_syntax.parse_term("INTER((g : (_) -> Bool), INTER(g, (s : (_) -> Bool))) == INTER(g, s)")),
     ]),
   )
@@ -2568,25 +2394,19 @@ fn step_32() -> Unit raise {
 }
 
 ///|
-/// `SUBFIELD_GENERATED_RESTRICT`
-pub fn subfield_generated_restrict() -> @kernel.Thm {
-  thm_store.get("SUBFIELD_GENERATED_RESTRICT")
-}
-
-///|
 /// SUBFIELD_GENERATED_MONO
 fn step_33() -> Unit raise {
   let t263 = @tactics.asm_tac(@sets.set_tac)(
-    @list.List([subfield_of_imp_subset()]),
+    @list.List([thm_store.get("SUBFIELD_OF_IMP_SUBSET")]),
   )
-  let t262 = @tactics.try_tac(@tactics.match_mp_tac(@sets.inters_antimono()))
+  let t262 = @tactics.try_tac(@tactics.match_mp_tac(@sets.thm("INTERS_ANTIMONO")))
   let t261 = @tactics.repeat_tac(
     @tactics.then_tac(
       @class.cond_cases_tac,
       @simp.asm_rewrite_tac(@list.List([])),
     ),
   )
-  let t260 = @simp.rewrite_tac(@list.List([subfield_generated_v1()]))
+  let t260 = @simp.rewrite_tac(@list.List([thm_store.get("SUBFIELD_GENERATED")]))
   let t264 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -2606,18 +2426,12 @@ fn step_33() -> Unit raise {
 }
 
 ///|
-/// `SUBFIELD_GENERATED_MONO`
-pub fn subfield_generated_mono() -> @kernel.Thm {
-  thm_store.get("SUBFIELD_GENERATED_MONO")
-}
-
-///|
 /// SUBFIELD_GENERATED_MINIMAL
 fn step_34() -> Unit raise {
   let t266 = @tactics.asm_tac(@sets.set_tac)(
-    @list.List([subfield_of_imp_subset()]),
+    @list.List([thm_store.get("SUBFIELD_OF_IMP_SUBSET")]),
   )
-  let t265 = @simp.asm_rewrite_tac(@list.List([subfield_generated_v1()]))
+  let t265 = @simp.asm_rewrite_tac(@list.List([thm_store.get("SUBFIELD_GENERATED")]))
   let t267 = @tactics.then_tac(
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t265),
     t266,
@@ -2631,22 +2445,16 @@ fn step_34() -> Unit raise {
 }
 
 ///|
-/// `SUBFIELD_GENERATED_MINIMAL`
-pub fn subfield_generated_minimal() -> @kernel.Thm {
-  thm_store.get("SUBFIELD_GENERATED_MINIMAL")
-}
-
-///|
 /// SUBRING_SUBSET_SUBFIELD_GENERATED
 fn step_35() -> Unit raise {
   let t273 = @sets.set_tac(@list.List([]))
-  let t272 = @simp.rewrite_tac(@list.List([subfield_of()]))
-  let t271 = @tactics.match_mp_tac(@sets.inters_antimono())
-  let t270 = @simp.rewrite_tac(@list.List([@ringtheory.subring_generated_v1()]))
+  let t272 = @simp.rewrite_tac(@list.List([thm_store.get("subfield_of")]))
+  let t271 = @tactics.match_mp_tac(@sets.thm("INTERS_ANTIMONO"))
+  let t270 = @simp.rewrite_tac(@list.List([@ringtheory.thm("SUBRING_GENERATED")]))
   let t269 = @simp.asm_rewrite_tac(
-    @list.List([@ringtheory.ring_carrier_subring_generated_subset()]),
+    @list.List([@ringtheory.thm("RING_CARRIER_SUBRING_GENERATED_SUBSET")]),
   )
-  let t268 = @simp.rewrite_tac(@list.List([subfield_generated_v1()]))
+  let t268 = @simp.rewrite_tac(@list.List([thm_store.get("SUBFIELD_GENERATED")]))
   let t274 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -2675,23 +2483,17 @@ fn step_35() -> Unit raise {
 }
 
 ///|
-/// `SUBRING_SUBSET_SUBFIELD_GENERATED`
-pub fn subring_subset_subfield_generated() -> @kernel.Thm {
-  thm_store.get("SUBRING_SUBSET_SUBFIELD_GENERATED")
-}
-
-///|
 /// SUBRING_SUBFIELD_GENERATED
 fn step_36() -> Unit raise {
-  let t279 = @simp.simp_tac(@list.List([subfield_of()]))
+  let t279 = @simp.simp_tac(@list.List([thm_store.get("subfield_of")]))
   let t278 = @simp.asm_rewrite_tac(
-    @list.List([@equal.gsym(@sets.member_not_empty()), @sets.in_elim_thm()]),
+    @list.List([@equal.gsym(@sets.thm("MEMBER_NOT_EMPTY")), @sets.thm("IN_ELIM_THM")]),
   )
-  let t277 = @tactics.match_mp_tac(@ringtheory.subring_of_inters())
+  let t277 = @tactics.match_mp_tac(@ringtheory.thm("SUBRING_OF_INTERS"))
   let t276 = @simp.asm_rewrite_tac(
-    @list.List([@ringtheory.carrier_subring_of()]),
+    @list.List([@ringtheory.thm("CARRIER_SUBRING_OF")]),
   )
-  let t275 = @simp.rewrite_tac(@list.List([subfield_generated_v1()]))
+  let t275 = @simp.rewrite_tac(@list.List([thm_store.get("SUBFIELD_GENERATED")]))
   let t280 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -2717,16 +2519,10 @@ fn step_36() -> Unit raise {
 }
 
 ///|
-/// `SUBRING_SUBFIELD_GENERATED`
-pub fn subring_subfield_generated() -> @kernel.Thm {
-  thm_store.get("SUBRING_SUBFIELD_GENERATED")
-}
-
-///|
 /// SUBFIELD_GENERATED_TRIVIAL
 fn step_37() -> Unit raise {
   let t281 = @simp.asm_simp_tac(
-    @list.List([@ringtheory.rings_eq(), subfield_generated_v1()]),
+    @list.List([@ringtheory.thm("RINGS_EQ"), thm_store.get("SUBFIELD_GENERATED")]),
   )
   let t282 = @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t281)
   thm_store.set("SUBFIELD_GENERATED_TRIVIAL",
@@ -2738,34 +2534,28 @@ fn step_37() -> Unit raise {
 }
 
 ///|
-/// `SUBFIELD_GENERATED_TRIVIAL`
-pub fn subfield_generated_trivial() -> @kernel.Thm {
-  thm_store.get("SUBFIELD_GENERATED_TRIVIAL")
-}
-
-///|
 /// SUBRING_EQ_SUBFIELD_GENERATED
 fn step_38() -> Unit raise {
   let t292 = @simp.rewrite_tac(
-    @list.List([@ringtheory.subring_subring_generated()]),
+    @list.List([@ringtheory.thm("SUBRING_SUBRING_GENERATED")]),
   )
   let t291 = @simp.asm_rewrite_tac(
-    @list.List([@ringtheory.subring_generated_by_subring_generated()]),
+    @list.List([@ringtheory.thm("SUBRING_GENERATED_BY_SUBRING_GENERATED")]),
   )
   let t290 = @simp.asm_rewrite_tac(
-    @list.List([@ringtheory.subring_generated_subset_carrier(), subfield_of()]),
+    @list.List([@ringtheory.thm("SUBRING_GENERATED_SUBSET_CARRIER"), thm_store.get("subfield_of")]),
   )
-  let t289 = @tactics.match_mp_tac(subfield_generated_minimal())
-  let t288 = @simp.once_rewrite_tac(@list.List([subfield_generated_restrict()]))
+  let t289 = @tactics.match_mp_tac(thm_store.get("SUBFIELD_GENERATED_MINIMAL"))
+  let t288 = @simp.once_rewrite_tac(@list.List([thm_store.get("SUBFIELD_GENERATED_RESTRICT")]))
   let t287 = @simp.rewrite_tac(
-    @list.List([subring_subset_subfield_generated()]),
+    @list.List([thm_store.get("SUBRING_SUBSET_SUBFIELD_GENERATED")]),
   )
-  let t286 = @tactics.match_mp_tac(@sets.subset_antisym())
-  let t284 = @bool.conjunct2(subfield_generated_v1())
+  let t286 = @tactics.match_mp_tac(@sets.thm("SUBSET_ANTISYM"))
+  let t284 = @bool.conjunct2(thm_store.get("SUBFIELD_GENERATED"))
   let t285 = @simp.rewrite_tac(
-    @list.List([@bool.conjunct2(@ringtheory.subring_generated_v1()), t284]),
+    @list.List([@bool.conjunct2(@ringtheory.thm("SUBRING_GENERATED")), t284]),
   )
-  let t283 = @simp.rewrite_tac(@list.List([@ringtheory.rings_eq()]))
+  let t283 = @simp.rewrite_tac(@list.List([@ringtheory.thm("RINGS_EQ")]))
   let t293 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -2803,37 +2593,31 @@ fn step_38() -> Unit raise {
 }
 
 ///|
-/// `SUBRING_EQ_SUBFIELD_GENERATED`
-pub fn subring_eq_subfield_generated() -> @kernel.Thm {
-  thm_store.get("SUBRING_EQ_SUBFIELD_GENERATED")
-}
-
-///|
 /// SUBRING_GENERATED_BY_SUBFIELD_GENERATED
 fn step_39() -> Unit raise {
   let t299 = @simp.rewrite_tac(
-    @list.List([ring_carrier_subfield_generated_subset()]),
+    @list.List([thm_store.get("RING_CARRIER_SUBFIELD_GENERATED_SUBSET")]),
   )
   let t300 = @tactics.then_tac(
-    @tactics.match_mp_tac(@ringtheory.subring_generated_subset_carrier_subset()),
+    @tactics.match_mp_tac(@ringtheory.thm("SUBRING_GENERATED_SUBSET_CARRIER_SUBSET")),
     t299,
   )
   let t298 = @simp.rewrite_tac(
-    @list.List([subring_subfield_generated(), @sets.subset_refl()]),
+    @list.List([thm_store.get("SUBRING_SUBFIELD_GENERATED"), @sets.thm("SUBSET_REFL")]),
   )
   let t301 = @list.List([
     @tactics.then_tac(
-      @tactics.match_mp_tac(@ringtheory.subring_generated_minimal()),
+      @tactics.match_mp_tac(@ringtheory.thm("SUBRING_GENERATED_MINIMAL")),
       t298,
     ),
     t300,
   ])
-  let t297 = @tactics.match_mp_tac(@sets.subset_antisym())
-  let t295 = @bool.conjunct2(subfield_generated_v1())
+  let t297 = @tactics.match_mp_tac(@sets.thm("SUBSET_ANTISYM"))
+  let t295 = @bool.conjunct2(thm_store.get("SUBFIELD_GENERATED"))
   let t296 = @simp.rewrite_tac(
-    @list.List([@bool.conjunct2(@ringtheory.subring_generated_v1()), t295]),
+    @list.List([@bool.conjunct2(@ringtheory.thm("SUBRING_GENERATED")), t295]),
   )
-  let t294 = @simp.rewrite_tac(@list.List([@ringtheory.rings_eq()]))
+  let t294 = @simp.rewrite_tac(@list.List([@ringtheory.thm("RINGS_EQ")]))
   let t302 = @tactics.thenl(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -2856,17 +2640,11 @@ fn step_39() -> Unit raise {
 }
 
 ///|
-/// `SUBRING_GENERATED_BY_SUBFIELD_GENERATED`
-pub fn subring_generated_by_subfield_generated() -> @kernel.Thm {
-  thm_store.get("SUBRING_GENERATED_BY_SUBFIELD_GENERATED")
-}
-
-///|
 /// SUBFIELD_GENERATED_SUBSET_CARRIER
 fn step_40() -> Unit raise {
   let t305 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
-  let t304 = @simp.asm_rewrite_tac(@list.List([@sets.inter_subset()]))
-  let t303 = @simp.rewrite_tac(@list.List([subfield_generated_v1()]))
+  let t304 = @simp.asm_rewrite_tac(@list.List([@sets.thm("INTER_SUBSET")]))
+  let t303 = @simp.rewrite_tac(@list.List([thm_store.get("SUBFIELD_GENERATED")]))
   let t306 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -2886,21 +2664,15 @@ fn step_40() -> Unit raise {
 }
 
 ///|
-/// `SUBFIELD_GENERATED_SUBSET_CARRIER`
-pub fn subfield_generated_subset_carrier() -> @kernel.Thm {
-  thm_store.get("SUBFIELD_GENERATED_SUBSET_CARRIER")
-}
-
-///|
 /// SUBFIELD_SUBFIELD_GENERATED_ALT
 fn step_41() -> Unit raise {
   let t310 = @simp.asm_simp_tac(
-    @list.List([@equal.gsym(@sets.member_not_empty()), @sets.in_elim_thm()]),
+    @list.List([@equal.gsym(@sets.thm("MEMBER_NOT_EMPTY")), @sets.thm("IN_ELIM_THM")]),
   )
-  let t309 = @tactics.match_mp_tac(subfield_of_inters())
-  let t308 = @simp.asm_rewrite_tac(@list.List([subfield_generated_v1()]))
+  let t309 = @tactics.match_mp_tac(thm_store.get("SUBFIELD_OF_INTERS"))
+  let t308 = @simp.asm_rewrite_tac(@list.List([thm_store.get("SUBFIELD_GENERATED")]))
   let t307 = @list.List([
-    @meson.meson_tac(@list.List([subfield_generated_subset_carrier()])),
+    @meson.meson_tac(@list.List([thm_store.get("SUBFIELD_GENERATED_SUBSET_CARRIER")])),
     @tactics.disch_tac,
   ])
   let t311 = @tactics.then_tac(
@@ -2928,19 +2700,13 @@ fn step_41() -> Unit raise {
 }
 
 ///|
-/// `SUBFIELD_SUBFIELD_GENERATED_ALT`
-pub fn subfield_subfield_generated_alt() -> @kernel.Thm {
-  thm_store.get("SUBFIELD_SUBFIELD_GENERATED_ALT")
-}
-
-///|
 /// SUBFIELD_SUBFIELD_GENERATED
 fn step_42() -> Unit raise {
   let t314 = @simp.asm_rewrite_tac(
-    @list.List([carrier_subfield_of(), @sets.inter_subset()]),
+    @list.List([thm_store.get("CARRIER_SUBFIELD_OF"), @sets.thm("INTER_SUBSET")]),
   )
   let t313 = @tactics.exists_tac(@term_syntax.parse_term("ring_carrier((r : Ring[A]))"))
-  let t312 = @simp.rewrite_tac(@list.List([subfield_subfield_generated_alt()]))
+  let t312 = @simp.rewrite_tac(@list.List([thm_store.get("SUBFIELD_SUBFIELD_GENERATED_ALT")]))
   let t315 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t312),
@@ -2957,22 +2723,16 @@ fn step_42() -> Unit raise {
 }
 
 ///|
-/// `SUBFIELD_SUBFIELD_GENERATED`
-pub fn subfield_subfield_generated() -> @kernel.Thm {
-  thm_store.get("SUBFIELD_SUBFIELD_GENERATED")
-}
-
-///|
 /// FIELD_SUBFIELD_GENERATED_ALT
 fn step_43() -> Unit raise {
-  let t317 = @simp.rewrite_tac(@list.List([subring_subfield_generated()]))
+  let t317 = @simp.rewrite_tac(@list.List([thm_store.get("SUBRING_SUBFIELD_GENERATED")]))
   let t316 = @simp.rewrite_tac(
-    @list.List([subfield_of(), subring_generated_by_subfield_generated()]),
+    @list.List([thm_store.get("subfield_of"), thm_store.get("SUBRING_GENERATED_BY_SUBFIELD_GENERATED")]),
   )
   let t318 = @tactics.then_tac(
     @tactics.then_tac(
       @simp.rewrite_tac(
-        @list.List([@equal.gsym(subfield_subfield_generated_alt())]),
+        @list.List([@equal.gsym(thm_store.get("SUBFIELD_SUBFIELD_GENERATED_ALT"))]),
       ),
       t316,
     ),
@@ -2987,18 +2747,12 @@ fn step_43() -> Unit raise {
 }
 
 ///|
-/// `FIELD_SUBFIELD_GENERATED_ALT`
-pub fn field_subfield_generated_alt() -> @kernel.Thm {
-  thm_store.get("FIELD_SUBFIELD_GENERATED_ALT")
-}
-
-///|
 /// FIELD_SUBFIELD_GENERATED_EQ
 fn step_44() -> Unit raise {
   let t319 = @simp.rewrite_tac(
     @list.List([
-      subfield_subfield_generated_alt(),
-      field_subfield_generated_alt(),
+      thm_store.get("SUBFIELD_SUBFIELD_GENERATED_ALT"),
+      thm_store.get("FIELD_SUBFIELD_GENERATED_ALT"),
     ]),
   )
   thm_store.set("FIELD_SUBFIELD_GENERATED_EQ",
@@ -3010,15 +2764,9 @@ fn step_44() -> Unit raise {
 }
 
 ///|
-/// `FIELD_SUBFIELD_GENERATED_EQ`
-pub fn field_subfield_generated_eq() -> @kernel.Thm {
-  thm_store.get("FIELD_SUBFIELD_GENERATED_EQ")
-}
-
-///|
 /// SUBFIELD_SUBFIELD_GENERATED_EQ
 fn step_45() -> Unit raise {
-  let t320 = @simp.rewrite_tac(@list.List([field_subfield_generated_eq()]))
+  let t320 = @simp.rewrite_tac(@list.List([thm_store.get("FIELD_SUBFIELD_GENERATED_EQ")]))
   thm_store.set("SUBFIELD_SUBFIELD_GENERATED_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, subfield_of(ring_carrier(subfield_generated(r, s)), r) == field(subfield_generated(r, s))"),
@@ -3028,19 +2776,13 @@ fn step_45() -> Unit raise {
 }
 
 ///|
-/// `SUBFIELD_SUBFIELD_GENERATED_EQ`
-pub fn subfield_subfield_generated_eq() -> @kernel.Thm {
-  thm_store.get("SUBFIELD_SUBFIELD_GENERATED_EQ")
-}
-
-///|
 /// FIELD_SUBFIELD_GENERATED
 fn step_46() -> Unit raise {
   let t321 = @meson.meson_tac(
     @list.List([
-      subfield_subfield_generated(),
-      subfield_of(),
-      subring_generated_by_subfield_generated(),
+      thm_store.get("SUBFIELD_SUBFIELD_GENERATED"),
+      thm_store.get("subfield_of"),
+      thm_store.get("SUBRING_GENERATED_BY_SUBFIELD_GENERATED"),
     ]),
   )
   thm_store.set("FIELD_SUBFIELD_GENERATED",
@@ -3052,17 +2794,11 @@ fn step_46() -> Unit raise {
 }
 
 ///|
-/// `FIELD_SUBFIELD_GENERATED`
-pub fn field_subfield_generated() -> @kernel.Thm {
-  thm_store.get("FIELD_SUBFIELD_GENERATED")
-}
-
-///|
 /// FIELD_SUBFIELD_GENERATED_MONO
 fn step_47() -> Unit raise {
   let t322 = @sets.set_tac(@list.List([]))
   let t323 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([field_subfield_generated_alt()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("FIELD_SUBFIELD_GENERATED_ALT")])),
     t322,
   )
   thm_store.set("FIELD_SUBFIELD_GENERATED_MONO",
@@ -3074,16 +2810,10 @@ fn step_47() -> Unit raise {
 }
 
 ///|
-/// `FIELD_SUBFIELD_GENERATED_MONO`
-pub fn field_subfield_generated_mono() -> @kernel.Thm {
-  thm_store.get("FIELD_SUBFIELD_GENERATED_MONO")
-}
-
-///|
 /// SUBFIELD_GENERATED_EQ
 fn step_48() -> Unit raise {
   let t328 = @simp.rewrite_tac(
-    @list.List([@bool.conjunct2(subfield_generated_v1())]),
+    @list.List([@bool.conjunct2(thm_store.get("SUBFIELD_GENERATED"))]),
   )
   let t327 = @simp.gen_rewrite_tac(
     fn(
@@ -3092,7 +2822,7 @@ fn step_48() -> Unit raise {
       let s325 = @equal.land_conv(x324)
       fn(x326 : @kernel.Term) -> @kernel.Thm raise { s325(x326) }
     },
-    @list.List([@ringtheory.rings_eq()]),
+    @list.List([@ringtheory.thm("RINGS_EQ")]),
   )
   let t329 = @tactics.then_tac(
     @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t327),
@@ -3107,15 +2837,9 @@ fn step_48() -> Unit raise {
 }
 
 ///|
-/// `SUBFIELD_GENERATED_EQ`
-pub fn subfield_generated_eq() -> @kernel.Thm {
-  thm_store.get("SUBFIELD_GENERATED_EQ")
-}
-
-///|
 /// SUBFIELDS_GENERATED_EQ
 fn step_49() -> Unit raise {
-  let t330 = @simp.simp_tac(@list.List([subfield_generated()]))
+  let t330 = @simp.simp_tac(@list.List([thm_store.get("subfield_generated")]))
   let t331 = @tactics.then_tac(
     @simp.rewrite_tac(
       @list.List([
@@ -3135,22 +2859,16 @@ fn step_49() -> Unit raise {
 }
 
 ///|
-/// `SUBFIELDS_GENERATED_EQ`
-pub fn subfields_generated_eq() -> @kernel.Thm {
-  thm_store.get("SUBFIELDS_GENERATED_EQ")
-}
-
-///|
 /// SUBFIELD_GENERATED_SUPERSET
 fn step_50() -> Unit raise {
   let t332 = @simp.rewrite_tac(
-    @list.List([ring_carrier_subfield_generated_subset()]),
+    @list.List([thm_store.get("RING_CARRIER_SUBFIELD_GENERATED_SUBSET")]),
   )
   let t333 = @tactics.then_tac(
     @simp.rewrite_tac(
       @list.List([
-        subfield_generated_eq(),
-        @equal.gsym(@sets.subset_antisym_eq()),
+        thm_store.get("SUBFIELD_GENERATED_EQ"),
+        @equal.gsym(@sets.thm("SUBSET_ANTISYM_EQ")),
       ]),
     ),
     t332,
@@ -3164,16 +2882,10 @@ fn step_50() -> Unit raise {
 }
 
 ///|
-/// `SUBFIELD_GENERATED_SUPERSET`
-pub fn subfield_generated_superset() -> @kernel.Thm {
-  thm_store.get("SUBFIELD_GENERATED_SUPERSET")
-}
-
-///|
 /// FINITE_SUBFIELD_GENERATED
 fn step_51() -> Unit raise {
   let t334 = @meson.meson_tac(
-    @list.List([@sets.finite_subset(), ring_carrier_subfield_generated_subset()]),
+    @list.List([@sets.thm("FINITE_SUBSET"), thm_store.get("RING_CARRIER_SUBFIELD_GENERATED_SUBSET")]),
   )
   thm_store.set("FINITE_SUBFIELD_GENERATED",
     @tactics.prove(
@@ -3184,19 +2896,13 @@ fn step_51() -> Unit raise {
 }
 
 ///|
-/// `FINITE_SUBFIELD_GENERATED`
-pub fn finite_subfield_generated() -> @kernel.Thm {
-  thm_store.get("FINITE_SUBFIELD_GENERATED")
-}
-
-///|
 /// SUBSET_CARRIER_SUBFIELD_GENERATED
 fn step_52() -> Unit raise {
   let t335 = @meson.meson_tac(
     @list.List([
-      @sets.subset_trans(),
-      @sets.subset_inter(),
-      subfield_generated_subset_carrier(),
+      @sets.thm("SUBSET_TRANS"),
+      @sets.thm("SUBSET_INTER"),
+      thm_store.get("SUBFIELD_GENERATED_SUBSET_CARRIER"),
     ]),
   )
   thm_store.set("SUBSET_CARRIER_SUBFIELD_GENERATED",
@@ -3208,27 +2914,21 @@ fn step_52() -> Unit raise {
 }
 
 ///|
-/// `SUBSET_CARRIER_SUBFIELD_GENERATED`
-pub fn subset_carrier_subfield_generated() -> @kernel.Thm {
-  thm_store.get("SUBSET_CARRIER_SUBFIELD_GENERATED")
-}
-
-///|
 /// SUBFIELD_GENERATED_MINIMAL_EQ
 fn step_53() -> Unit raise {
-  let t337 = @simp.asm_simp_tac(@list.List([subfield_generated_minimal()]))
+  let t337 = @simp.asm_simp_tac(@list.List([thm_store.get("SUBFIELD_GENERATED_MINIMAL")]))
   let t338 = @tactics.then_tac(
-    @simp.once_rewrite_tac(@list.List([subfield_generated_restrict()])),
+    @simp.once_rewrite_tac(@list.List([thm_store.get("SUBFIELD_GENERATED_RESTRICT")])),
     t337,
   )
   let t336 = @simp.rewrite_tac(
-    @list.List([subfield_generated_subset_carrier()]),
+    @list.List([thm_store.get("SUBFIELD_GENERATED_SUBSET_CARRIER")]),
   )
   let t339 = @list.List([
     @tactics.then_tac(
       @tactics.match_mp_tac(
-        @simp.rewrite_rule(@list.List([@theorems.imp_conj()]))(
-          @sets.subset_trans(),
+        @simp.rewrite_rule(@list.List([@theorems.thm("IMP_CONJ")]))(
+          @sets.thm("SUBSET_TRANS"),
         ),
       ),
       t336,
@@ -3248,25 +2948,19 @@ fn step_53() -> Unit raise {
 }
 
 ///|
-/// `SUBFIELD_GENERATED_MINIMAL_EQ`
-pub fn subfield_generated_minimal_eq() -> @kernel.Thm {
-  thm_store.get("SUBFIELD_GENERATED_MINIMAL_EQ")
-}
-
-///|
 /// SUBFIELD_GENERATED_RING_CARRIER
 fn step_54() -> Unit raise {
   let t341 = @meson.meson_tac(
     @list.List([
-      subring_subset_subfield_generated(),
-      @ringtheory.subring_generated_ring_carrier(),
-      @sets.subset_trans(),
+      thm_store.get("SUBRING_SUBSET_SUBFIELD_GENERATED"),
+      @ringtheory.thm("SUBRING_GENERATED_RING_CARRIER"),
+      @sets.thm("SUBSET_TRANS"),
     ]),
   )
   let t342 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.gen_tac,
-      @simp.rewrite_tac(@list.List([subfield_generated_superset()])),
+      @simp.rewrite_tac(@list.List([thm_store.get("SUBFIELD_GENERATED_SUPERSET")])),
     ),
     t341,
   )
@@ -3279,17 +2973,11 @@ fn step_54() -> Unit raise {
 }
 
 ///|
-/// `SUBFIELD_GENERATED_RING_CARRIER`
-pub fn subfield_generated_ring_carrier() -> @kernel.Thm {
-  thm_store.get("SUBFIELD_GENERATED_RING_CARRIER")
-}
-
-///|
 /// SUBFIELD_GENERATED_SUBSET_CARRIER_SUBSET
 fn step_55() -> Unit raise {
   let t343 = @meson.meson_tac(
     @list.List([
-      subfield_generated_subset_carrier(),
+      thm_store.get("SUBFIELD_GENERATED_SUBSET_CARRIER"),
       @sets.set_rule(@term_syntax.parse_term("SUBSET((s : (_) -> Bool), (t : (_) -> Bool)) == (INTER(t, s) == s)")),
     ]),
   )
@@ -3302,30 +2990,24 @@ fn step_55() -> Unit raise {
 }
 
 ///|
-/// `SUBFIELD_GENERATED_SUBSET_CARRIER_SUBSET`
-pub fn subfield_generated_subset_carrier_subset() -> @kernel.Thm {
-  thm_store.get("SUBFIELD_GENERATED_SUBSET_CARRIER_SUBSET")
-}
-
-///|
 /// SUBFIELD_GENERATED_BY_SUBFIELD_GENERATED
 fn step_56() -> Unit raise {
   let t348 = @simp.asm_simp_tac(
-    @list.List([subfield_generated_trivial(), subfield_generated_ring_carrier()]),
+    @list.List([thm_store.get("SUBFIELD_GENERATED_TRIVIAL"), thm_store.get("SUBFIELD_GENERATED_RING_CARRIER")]),
   )
   let t347 = @tactics.rule_assum_tac(
-    @simp.rewrite_rule(@list.List([subfield_subfield_generated_alt()])),
+    @simp.rewrite_rule(@list.List([thm_store.get("SUBFIELD_SUBFIELD_GENERATED_ALT")])),
   )
   let t346 = @simp.asm_simp_tac(
-    @list.List([carrier_subfield_generated_subfield()]),
+    @list.List([thm_store.get("CARRIER_SUBFIELD_GENERATED_SUBFIELD")]),
   )
   let t345 = @class.asm_cases_tac(
     @term_syntax.parse_term("subfield_of(ring_carrier(subfield_generated((r : Ring[A]), (s : (A) -> Bool))), r)"),
   )
   let t344 = @simp.rewrite_tac(
     @list.List([
-      @ringtheory.rings_eq(),
-      @bool.conjunct2(subfield_generated_v1()),
+      @ringtheory.thm("RINGS_EQ"),
+      @bool.conjunct2(thm_store.get("SUBFIELD_GENERATED")),
     ]),
   )
   let t349 = @tactics.then_tac(
@@ -3350,21 +3032,15 @@ fn step_56() -> Unit raise {
 }
 
 ///|
-/// `SUBFIELD_GENERATED_BY_SUBFIELD_GENERATED`
-pub fn subfield_generated_by_subfield_generated() -> @kernel.Thm {
-  thm_store.get("SUBFIELD_GENERATED_BY_SUBFIELD_GENERATED")
-}
-
-///|
 /// SUBFIELD_GENERATED_REFL
 fn step_57() -> Unit raise {
-  let t352 = @simp.rewrite_tac(@list.List([subfield_generated_ring_carrier()]))
+  let t352 = @simp.rewrite_tac(@list.List([thm_store.get("SUBFIELD_GENERATED_RING_CARRIER")]))
   let t351 = @simp.asm_simp_tac(
     @list.List([
       @sets.set_rule(@term_syntax.parse_term("SUBSET((u : (_) -> Bool), (s : (_) -> Bool)) → INTER(u, s) == u")),
     ]),
   )
-  let t350 = @simp.once_rewrite_tac(@list.List([subfield_generated_restrict()]))
+  let t350 = @simp.once_rewrite_tac(@list.List([thm_store.get("SUBFIELD_GENERATED_RESTRICT")]))
   let t353 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t350),
@@ -3381,23 +3057,17 @@ fn step_57() -> Unit raise {
 }
 
 ///|
-/// `SUBFIELD_GENERATED_REFL`
-pub fn subfield_generated_refl() -> @kernel.Thm {
-  thm_store.get("SUBFIELD_GENERATED_REFL")
-}
-
-///|
 /// SUBFIELD_GENERATED_INC
 fn step_58() -> Unit raise {
   let t354 = @simp.rewrite_tac(
-    @list.List([subfield_generated_subset_carrier_subset()]),
+    @list.List([thm_store.get("SUBFIELD_GENERATED_SUBSET_CARRIER_SUBSET")]),
   )
   let t355 = @tactics.then_tac(
     @simp.rewrite_tac(
       @list.List([
-        @theorems.imp_conj(),
-        @theorems.right_forall_imp_thm(),
-        @equal.gsym(@sets.subset()),
+        @theorems.thm("IMP_CONJ"),
+        @theorems.thm("RIGHT_FORALL_IMP_THM"),
+        @equal.gsym(@sets.thm("SUBSET")),
       ]),
     ),
     t354,
@@ -3411,19 +3081,13 @@ fn step_58() -> Unit raise {
 }
 
 ///|
-/// `SUBFIELD_GENERATED_INC`
-pub fn subfield_generated_inc() -> @kernel.Thm {
-  thm_store.get("SUBFIELD_GENERATED_INC")
-}
-
-///|
 /// SUBFIELD_GENERATED_INC_GEN
 fn step_59() -> Unit raise {
   let t356 = @meson.meson_tac(
     @list.List([
-      subfield_generated_subset_carrier(),
-      @sets.in_inter(),
-      @sets.subset(),
+      thm_store.get("SUBFIELD_GENERATED_SUBSET_CARRIER"),
+      @sets.thm("IN_INTER"),
+      @sets.thm("SUBSET"),
     ]),
   )
   thm_store.set("SUBFIELD_GENERATED_INC_GEN",
@@ -3435,25 +3099,19 @@ fn step_59() -> Unit raise {
 }
 
 ///|
-/// `SUBFIELD_GENERATED_INC_GEN`
-pub fn subfield_generated_inc_gen() -> @kernel.Thm {
-  thm_store.get("SUBFIELD_GENERATED_INC_GEN")
-}
-
-///|
 /// SUBRING_OF_SUBFIELD_GENERATED_EQ
 fn step_60() -> Unit raise {
   let t360 = @tactics.asm_tac(@sets.set_tac)(
-    @list.List([ring_carrier_subfield_generated_subset()]),
+    @list.List([thm_store.get("RING_CARRIER_SUBFIELD_GENERATED_SUBSET")]),
   )
   let t359 = @simp.asm_rewrite_tac(
     @list.List([
-      @ringtheory.subring_of(),
-      @bool.conjunct2(subfield_generated_v1()),
+      @ringtheory.thm("subring_of"),
+      @bool.conjunct2(thm_store.get("SUBFIELD_GENERATED")),
     ]),
   )
   let t358 = @simp.rewrite_tac(
-    @list.List([@ringtheory.subring_of_imp_subset()]),
+    @list.List([@ringtheory.thm("SUBRING_OF_IMP_SUBSET")]),
   )
   let t357 = @tactics.match_mp_tac(
     @class.taut(
@@ -3482,30 +3140,24 @@ fn step_60() -> Unit raise {
 }
 
 ///|
-/// `SUBRING_OF_SUBFIELD_GENERATED_EQ`
-pub fn subring_of_subfield_generated_eq() -> @kernel.Thm {
-  thm_store.get("SUBRING_OF_SUBFIELD_GENERATED_EQ")
-}
-
-///|
 /// SUBFIELD_OF_SUBFIELD_GENERATED_EQ
 fn step_61() -> Unit raise {
   let t369 = @simp.asm_simp_tac(
-    @list.List([@ringtheory.carrier_subring_generated_subring()]),
+    @list.List([@ringtheory.thm("CARRIER_SUBRING_GENERATED_SUBRING")]),
   )
-  let t368 = @bool.conjunct2(@ringtheory.subring_generated_v1())
+  let t368 = @bool.conjunct2(@ringtheory.thm("SUBRING_GENERATED"))
   let t370 = @tactics.then_tac(
     @simp.asm_simp_tac(
       @list.List([
-        @ringtheory.field(),
-        @bool.conjunct2(subfield_generated_v1()),
+        @ringtheory.thm("field"),
+        @bool.conjunct2(thm_store.get("SUBFIELD_GENERATED")),
         t368,
       ]),
     ),
     t369,
   )
   let t371 = @list.List([
-    @simp.asm_rewrite_tac(@list.List([subring_of_subfield_generated_eq()])),
+    @simp.asm_rewrite_tac(@list.List([thm_store.get("SUBRING_OF_SUBFIELD_GENERATED_EQ")])),
     t370,
   ])
   let t367 = @tactics.subgoal_then(
@@ -3565,7 +3217,7 @@ fn step_61() -> Unit raise {
     ]),
   )
   let t362 = @simp.rewrite_tac(
-    @list.List([subfield_of(), subring_of_subfield_generated_eq()]),
+    @list.List([thm_store.get("subfield_of"), thm_store.get("SUBRING_OF_SUBFIELD_GENERATED_EQ")]),
   )
   let t372 = @tactics.thenl(
     @tactics.then_tac(
@@ -3589,17 +3241,11 @@ fn step_61() -> Unit raise {
 }
 
 ///|
-/// `SUBFIELD_OF_SUBFIELD_GENERATED_EQ`
-pub fn subfield_of_subfield_generated_eq() -> @kernel.Thm {
-  thm_store.get("SUBFIELD_OF_SUBFIELD_GENERATED_EQ")
-}
-
-///|
 /// SUBFIELD_OF_SUBFIELD_GENERATED_SUBFIELD_EQ
 fn step_62() -> Unit raise {
-  let t373 = @simp.simp_tac(@list.List([carrier_subfield_generated_subfield()]))
+  let t373 = @simp.simp_tac(@list.List([thm_store.get("CARRIER_SUBFIELD_GENERATED_SUBFIELD")]))
   let t374 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([subfield_of_subfield_generated_eq()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("SUBFIELD_OF_SUBFIELD_GENERATED_EQ")])),
     t373,
   )
   thm_store.set("SUBFIELD_OF_SUBFIELD_GENERATED_SUBFIELD_EQ",
@@ -3611,19 +3257,13 @@ fn step_62() -> Unit raise {
 }
 
 ///|
-/// `SUBFIELD_OF_SUBFIELD_GENERATED_SUBFIELD_EQ`
-pub fn subfield_of_subfield_generated_subfield_eq() -> @kernel.Thm {
-  thm_store.get("SUBFIELD_OF_SUBFIELD_GENERATED_SUBFIELD_EQ")
-}
-
-///|
 /// SUBFIELD_OF_SUBFIELD_GENERATED
 fn step_63() -> Unit raise {
   let t375 = @sets.set_tac(
-    @list.List([subfield_of_imp_subset(), subfield_generated_subset_carrier()]),
+    @list.List([thm_store.get("SUBFIELD_OF_IMP_SUBSET"), thm_store.get("SUBFIELD_GENERATED_SUBSET_CARRIER")]),
   )
   let t376 = @tactics.then_tac(
-    @simp.simp_tac(@list.List([subfield_of_subfield_generated_eq()])),
+    @simp.simp_tac(@list.List([thm_store.get("SUBFIELD_OF_SUBFIELD_GENERATED_EQ")])),
     t375,
   )
   thm_store.set("SUBFIELD_OF_SUBFIELD_GENERATED",
@@ -3635,15 +3275,9 @@ fn step_63() -> Unit raise {
 }
 
 ///|
-/// `SUBFIELD_OF_SUBFIELD_GENERATED`
-pub fn subfield_of_subfield_generated() -> @kernel.Thm {
-  thm_store.get("SUBFIELD_OF_SUBFIELD_GENERATED")
-}
-
-///|
 /// SUBFIELD_OF_SUBFIELD_GENERATED_REV
 fn step_64() -> Unit raise {
-  let t377 = @simp.simp_tac(@list.List([subfield_of_subfield_generated_eq()]))
+  let t377 = @simp.simp_tac(@list.List([thm_store.get("SUBFIELD_OF_SUBFIELD_GENERATED_EQ")]))
   thm_store.set("SUBFIELD_OF_SUBFIELD_GENERATED_REV",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ g : (A) -> Bool, ∀ h : (A) -> Bool, subfield_of(g, subfield_generated(r, h)) → subfield_of(g, r)"),
@@ -3653,20 +3287,14 @@ fn step_64() -> Unit raise {
 }
 
 ///|
-/// `SUBFIELD_OF_SUBFIELD_GENERATED_REV`
-pub fn subfield_of_subfield_generated_rev() -> @kernel.Thm {
-  thm_store.get("SUBFIELD_OF_SUBFIELD_GENERATED_REV")
-}
-
-///|
 /// SUBFIELD_GENERATED_IDEMPOT
 fn step_65() -> Unit raise {
   let t411 = @tactics.asm_tac(@sets.set_tac)(
-    @list.List([subfield_generated_subset_carrier()]),
+    @list.List([thm_store.get("SUBFIELD_GENERATED_SUBSET_CARRIER")]),
   )
-  let t410 = @simp.asm_rewrite_tac(@list.List([@sets.subset_refl()]))
+  let t410 = @simp.asm_rewrite_tac(@list.List([@sets.thm("SUBSET_REFL")]))
   let t409 = @tactics.rule_assum_tac(
-    @simp.rewrite_rule(@list.List([subfield_of_subfield_generated_eq()])),
+    @simp.rewrite_rule(@list.List([thm_store.get("SUBFIELD_OF_SUBFIELD_GENERATED_EQ")])),
   )
   let t412 = @tactics.then_tac(
     @tactics.then_tac(
@@ -3679,12 +3307,12 @@ fn step_65() -> Unit raise {
     t411,
   )
   let t408 = @tactics.asm_tac(@sets.set_tac)(
-    @list.List([ring_carrier_subfield_generated_subset()]),
+    @list.List([thm_store.get("RING_CARRIER_SUBFIELD_GENERATED_SUBSET")]),
   )
-  let t407 = @simp.asm_simp_tac(@list.List([subfield_of_inter()]))
+  let t407 = @simp.asm_simp_tac(@list.List([thm_store.get("SUBFIELD_OF_INTER")]))
   let t406 = @tactics.exists_tac(@term_syntax.parse_term("INTER((h : (A) -> Bool), (j : (A) -> Bool))"))
   let t405 = @simp.rewrite_tac(
-    @list.List([subfield_of_subfield_generated_eq()]),
+    @list.List([thm_store.get("SUBFIELD_OF_SUBFIELD_GENERATED_EQ")]),
   )
   let t413 = @list.List([
     @tactics.then_tac(
@@ -3754,22 +3382,22 @@ fn step_65() -> Unit raise {
     ),
     t412,
   ])
-  let t401 = @simp.rewrite_tac(@list.List([@sets.in_elim_thm()]))
+  let t401 = @simp.rewrite_tac(@list.List([@sets.thm("IN_ELIM_THM")]))
   let t400 = @tactics.x_gen_tac(@term_syntax.parse_term("(h : (A) -> Bool)"))
-  let t399 = @tactics.match_mp_tac(@sets.inters_antimono_gen())
-  let t398 = @tactics.match_mp_tac(@sets.subset_antisym())
+  let t399 = @tactics.match_mp_tac(@sets.thm("INTERS_ANTIMONO_GEN"))
+  let t398 = @tactics.match_mp_tac(@sets.thm("SUBSET_ANTISYM"))
   let t397 = @simp.asm_rewrite_tac(@list.List([]))
-  let t396 = @simp.once_rewrite_tac(@list.List([subfield_generated_v1()]))
+  let t396 = @simp.once_rewrite_tac(@list.List([thm_store.get("SUBFIELD_GENERATED")]))
   let t395 = @simp.rewrite_tac(
     @list.List([
-      @ringtheory.rings_eq(),
-      @bool.conjunct2(subfield_generated_v1()),
+      @ringtheory.thm("RINGS_EQ"),
+      @bool.conjunct2(thm_store.get("SUBFIELD_GENERATED")),
     ]),
   )
   let t394 = @simp.rewrite_tac(@list.List([]))
   let t391 = @drule.match_mp(
-    @simp.once_rewrite_rule(@list.List([@equal.gsym(@class.contrapos_thm())]))(
-      subfield_generated_trivial(),
+    @simp.once_rewrite_rule(@list.List([@equal.gsym(@class.thm("CONTRAPOS_THM"))]))(
+      thm_store.get("SUBFIELD_GENERATED_TRIVIAL"),
     ),
   )
   let t393 = @tactics.disch_then(fn(
@@ -3845,8 +3473,8 @@ fn step_65() -> Unit raise {
   )
   let t386 = @simp.rewrite_tac(@list.List([]))
   let t383 = @drule.match_mp(
-    @simp.once_rewrite_rule(@list.List([@equal.gsym(@class.contrapos_thm())]))(
-      subfield_generated_trivial(),
+    @simp.once_rewrite_rule(@list.List([@equal.gsym(@class.thm("CONTRAPOS_THM"))]))(
+      thm_store.get("SUBFIELD_GENERATED_TRIVIAL"),
     ),
   )
   let t385 = @tactics.first_x_assum(fn(
@@ -3988,23 +3616,17 @@ fn step_65() -> Unit raise {
 }
 
 ///|
-/// `SUBFIELD_GENERATED_IDEMPOT`
-pub fn subfield_generated_idempot() -> @kernel.Thm {
-  thm_store.get("SUBFIELD_GENERATED_IDEMPOT")
-}
-
-///|
 /// SUBFIELD_GENERATED_SUBFIELD_GENERATED
 fn step_66() -> Unit raise {
   let t427 = @simp.asm_simp_tac(
-    @list.List([@sets.inter_subset(), subfield_of_inter()]),
+    @list.List([@sets.thm("INTER_SUBSET"), thm_store.get("SUBFIELD_OF_INTER")]),
   )
   let t426 = @simp.asm_simp_tac(
-    @list.List([subfield_of_subfield_generated_subfield_eq()]),
+    @list.List([thm_store.get("SUBFIELD_OF_SUBFIELD_GENERATED_SUBFIELD_EQ")]),
   )
-  let t425 = @tactics.match_mp_tac(carrier_subfield_generated_subfield())
+  let t425 = @tactics.match_mp_tac(thm_store.get("CARRIER_SUBFIELD_GENERATED_SUBFIELD"))
   let t424 = @simp.asm_simp_tac(
-    @list.List([carrier_subfield_generated_subfield(), subfield_of_inter()]),
+    @list.List([thm_store.get("CARRIER_SUBFIELD_GENERATED_SUBFIELD"), thm_store.get("SUBFIELD_OF_INTER")]),
   )
   let t423 = @simp.gen_rewrite_tac(
     fn(
@@ -4024,12 +3646,12 @@ fn step_66() -> Unit raise {
         })(x422),
       )
     },
-    @list.List([subfield_generated_restrict()]),
+    @list.List([thm_store.get("SUBFIELD_GENERATED_RESTRICT")]),
   )
   let t415 = @simp.rewrite_tac(
     @list.List([
-      @ringtheory.rings_eq(),
-      @bool.conjunct2(subfield_generated_v1()),
+      @ringtheory.thm("RINGS_EQ"),
+      @bool.conjunct2(thm_store.get("SUBFIELD_GENERATED")),
     ]),
   )
   let t428 = @tactics.then_tac(
@@ -4057,34 +3679,28 @@ fn step_66() -> Unit raise {
 }
 
 ///|
-/// `SUBFIELD_GENERATED_SUBFIELD_GENERATED`
-pub fn subfield_generated_subfield_generated() -> @kernel.Thm {
-  thm_store.get("SUBFIELD_GENERATED_SUBFIELD_GENERATED")
-}
-
-///|
 /// SUBRING_GENERATED_SUBFIELD_GENERATED
 fn step_67() -> Unit raise {
   let t440 = @tactics.asm_tac(@sets.set_tac)(
-    @list.List([subfield_generated_subset_carrier()]),
+    @list.List([thm_store.get("SUBFIELD_GENERATED_SUBSET_CARRIER")]),
   )
   let t441 = @tactics.then_tac(
     @tactics.exists_tac(@term_syntax.parse_term("(h : (A) -> Bool)")),
     t440,
   )
   let t438 = @tactics.asm_tac(@sets.set_tac)(
-    @list.List([ring_carrier_subfield_generated_subset()]),
+    @list.List([thm_store.get("RING_CARRIER_SUBFIELD_GENERATED_SUBSET")]),
   )
-  let t437 = @simp.asm_rewrite_tac(@list.List([subring_subfield_generated()]))
+  let t437 = @simp.asm_rewrite_tac(@list.List([thm_store.get("SUBRING_SUBFIELD_GENERATED")]))
   let t439 = @list.List([
     @tactics.then_tac(
-      @tactics.match_mp_tac(@ringtheory.subring_of_inter()),
+      @tactics.match_mp_tac(@ringtheory.thm("SUBRING_OF_INTER")),
       t437,
     ),
     t438,
   ])
   let t436 = @simp.rewrite_tac(
-    @list.List([@equal.gsym(@theorems.conj_assoc())]),
+    @list.List([@equal.gsym(@theorems.thm("CONJ_ASSOC"))]),
   )
   let t442 = @list.List([
     @tactics.thenl(
@@ -4101,21 +3717,21 @@ fn step_67() -> Unit raise {
     ),
     t441,
   ])
-  let t435 = @simp.rewrite_tac(@list.List([@sets.in_elim_thm()]))
+  let t435 = @simp.rewrite_tac(@list.List([@sets.thm("IN_ELIM_THM")]))
   let t434 = @tactics.x_gen_tac(@term_syntax.parse_term("(h : (A) -> Bool)"))
-  let t433 = @tactics.match_mp_tac(@sets.inters_antimono_gen())
-  let t432 = @tactics.match_mp_tac(@sets.subset_antisym())
+  let t433 = @tactics.match_mp_tac(@sets.thm("INTERS_ANTIMONO_GEN"))
+  let t432 = @tactics.match_mp_tac(@sets.thm("SUBSET_ANTISYM"))
   let t431 = @simp.rewrite_tac(
     @list.List([
-      @ringtheory.subring_generated_v1(),
-      subring_of_subfield_generated_eq(),
+      @ringtheory.thm("SUBRING_GENERATED"),
+      thm_store.get("SUBRING_OF_SUBFIELD_GENERATED_EQ"),
     ]),
   )
-  let t429 = @bool.conjunct2(subfield_generated_v1())
+  let t429 = @bool.conjunct2(thm_store.get("SUBFIELD_GENERATED"))
   let t430 = @simp.rewrite_tac(
     @list.List([
-      @ringtheory.rings_eq(),
-      @bool.conjunct2(@ringtheory.subring_generated_v1()),
+      @ringtheory.thm("RINGS_EQ"),
+      @bool.conjunct2(@ringtheory.thm("SUBRING_GENERATED")),
       t429,
     ]),
   )
@@ -4156,18 +3772,12 @@ fn step_67() -> Unit raise {
 }
 
 ///|
-/// `SUBRING_GENERATED_SUBFIELD_GENERATED`
-pub fn subring_generated_subfield_generated() -> @kernel.Thm {
-  thm_store.get("SUBRING_GENERATED_SUBFIELD_GENERATED")
-}
-
-///|
 /// TRIVIAL_RING_SUBFIELD_GENERATED
 fn step_68() -> Unit raise {
   let t444 = @simp.rewrite_tac(
     @list.List([
-      @ringtheory.trivial_ring_10(),
-      @bool.conjunct2(subfield_generated_v1()),
+      @ringtheory.thm("TRIVIAL_RING_10"),
+      @bool.conjunct2(thm_store.get("SUBFIELD_GENERATED")),
     ]),
   )
   thm_store.set("TRIVIAL_RING_SUBFIELD_GENERATED",
@@ -4179,25 +3789,19 @@ fn step_68() -> Unit raise {
 }
 
 ///|
-/// `TRIVIAL_RING_SUBFIELD_GENERATED`
-pub fn trivial_ring_subfield_generated() -> @kernel.Thm {
-  thm_store.get("TRIVIAL_RING_SUBFIELD_GENERATED")
-}
-
-///|
 /// SUBFIELD_GENERATED_UNION_LEFT
 fn step_69() -> Unit raise {
   let t449 = @simp.rewrite_tac(
-    @list.List([subfield_generated_by_subfield_generated()]),
+    @list.List([thm_store.get("SUBFIELD_GENERATED_BY_SUBFIELD_GENERATED")]),
   )
   let t448 = @simp.asm_simp_tac(
-    @list.List([@equal.gsym(subfield_generated_minimal_eq())]),
+    @list.List([@equal.gsym(thm_store.get("SUBFIELD_GENERATED_MINIMAL_EQ"))]),
   )
   let t447 = @simp.asm_rewrite_tac(
-    @list.List([@sets.union_over_inter(), @sets.union_subset()]),
+    @list.List([@sets.thm("UNION_OVER_INTER"), @sets.thm("UNION_SUBSET")]),
   )
   let t446 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t445 = @tactics.match_mp_tac(subfields_generated_eq())
+  let t445 = @tactics.match_mp_tac(thm_store.get("SUBFIELDS_GENERATED_EQ"))
   let t450 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -4220,17 +3824,11 @@ fn step_69() -> Unit raise {
 }
 
 ///|
-/// `SUBFIELD_GENERATED_UNION_LEFT`
-pub fn subfield_generated_union_left() -> @kernel.Thm {
-  thm_store.get("SUBFIELD_GENERATED_UNION_LEFT")
-}
-
-///|
 /// SUBFIELD_GENERATED_UNION_RIGHT
 fn step_70() -> Unit raise {
-  let t451 = @simp.rewrite_tac(@list.List([subfield_generated_union_left()]))
+  let t451 = @simp.rewrite_tac(@list.List([thm_store.get("SUBFIELD_GENERATED_UNION_LEFT")]))
   let t452 = @tactics.then_tac(
-    @simp.once_rewrite_tac(@list.List([@sets.union_comm()])),
+    @simp.once_rewrite_tac(@list.List([@sets.thm("UNION_COMM")])),
     t451,
   )
   thm_store.set("SUBFIELD_GENERATED_UNION_RIGHT",
@@ -4242,18 +3840,12 @@ fn step_70() -> Unit raise {
 }
 
 ///|
-/// `SUBFIELD_GENERATED_UNION_RIGHT`
-pub fn subfield_generated_union_right() -> @kernel.Thm {
-  thm_store.get("SUBFIELD_GENERATED_UNION_RIGHT")
-}
-
-///|
 /// SUBFIELD_GENERATED_UNION
 fn step_71() -> Unit raise {
   let t453 = @simp.rewrite_tac(
     @list.List([
-      subfield_generated_union_left(),
-      subfield_generated_union_right(),
+      thm_store.get("SUBFIELD_GENERATED_UNION_LEFT"),
+      thm_store.get("SUBFIELD_GENERATED_UNION_RIGHT"),
     ]),
   )
   thm_store.set("SUBFIELD_GENERATED_UNION",
@@ -4265,24 +3857,18 @@ fn step_71() -> Unit raise {
 }
 
 ///|
-/// `SUBFIELD_GENERATED_UNION`
-pub fn subfield_generated_union() -> @kernel.Thm {
-  thm_store.get("SUBFIELD_GENERATED_UNION")
-}
-
-///|
 /// SUBFIELD_OF_MONOMORPHIC_IMAGE
 fn step_72() -> Unit raise {
   let t475 = @meson.asm_meson_tac(
     @list.List([
-      @ringtheory.subring_generated_by_homomorphic_image(),
-      @ringtheory.ring_monomorphism_imp_homomorphism(),
-      @ringtheory.subring_of(),
-      @ringtheory.carrier_subring_generated_subring(),
+      @ringtheory.thm("SUBRING_GENERATED_BY_HOMOMORPHIC_IMAGE"),
+      @ringtheory.thm("RING_MONOMORPHISM_IMP_HOMOMORPHISM"),
+      @ringtheory.thm("subring_of"),
+      @ringtheory.thm("CARRIER_SUBRING_GENERATED_SUBRING"),
     ]),
   )
-  let t474 = @simp.asm_rewrite_tac(@list.List([@ringtheory.ring_image()]))
-  let t471 = @drule.match_mp(@ringtheory.isomorphic_ring_fieldness())
+  let t474 = @simp.asm_rewrite_tac(@list.List([@ringtheory.thm("ring_image")]))
+  let t471 = @drule.match_mp(@ringtheory.thm("ISOMORPHIC_RING_FIELDNESS"))
   let t473 = @tactics.disch_then(fn(
     x472 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -4351,7 +3937,7 @@ fn step_72() -> Unit raise {
       }
     })(t471(x472))
   })
-  let t465 = @drule.match_mp(@ringtheory.ring_isomorphism_imp_isomorphic())
+  let t465 = @drule.match_mp(@ringtheory.thm("RING_ISOMORPHISM_IMP_ISOMORPHIC"))
   let t467 = @tactics.disch_then(fn(
     x466 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -4421,11 +4007,11 @@ fn step_72() -> Unit raise {
     })(t465(x466))
   })
   let t460 = @simp.rewrite_tac(
-    @list.List([@equal.gsym(@ringtheory.ring_isomorphism_onto_image())]),
+    @list.List([@equal.gsym(@ringtheory.thm("RING_ISOMORPHISM_ONTO_IMAGE"))]),
   )
   let t461 = @list.List([
     @simp.asm_simp_tac(
-      @list.List([@ringtheory.ring_monomorphism_from_subring_generated()]),
+      @list.List([@ringtheory.thm("RING_MONOMORPHISM_FROM_SUBRING_GENERATED")]),
     ),
     t460,
   ])
@@ -4481,8 +4067,8 @@ fn step_72() -> Unit raise {
   let t455 = @list.List([
     @meson.asm_meson_tac(
       @list.List([
-        @ringtheory.ring_monomorphism_imp_homomorphism(),
-        @ringtheory.subring_of_homomorphic_image(),
+        @ringtheory.thm("RING_MONOMORPHISM_IMP_HOMOMORPHISM"),
+        @ringtheory.thm("SUBRING_OF_HOMOMORPHIC_IMAGE"),
       ]),
     ),
     @tactics.all_tac,
@@ -4496,7 +4082,7 @@ fn step_72() -> Unit raise {
             @tactics.then_tac(
               @tactics.thenl(
                 @tactics.then_tac(
-                  @simp.rewrite_tac(@list.List([subfield_of()])),
+                  @simp.rewrite_tac(@list.List([thm_store.get("subfield_of")])),
                   t454,
                 ),
                 t455,
@@ -4522,27 +4108,21 @@ fn step_72() -> Unit raise {
 }
 
 ///|
-/// `SUBFIELD_OF_MONOMORPHIC_IMAGE`
-pub fn subfield_of_monomorphic_image() -> @kernel.Thm {
-  thm_store.get("SUBFIELD_OF_MONOMORPHIC_IMAGE")
-}
-
-///|
 /// SUBFIELD_OF_MONOMORPHIC_PREIMAGE
 fn step_73() -> Unit raise {
   let t518 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.ring_monomorphism_imp_homomorphism(),
-      @ringtheory.ring_image(),
+      @ringtheory.thm("RING_MONOMORPHISM_IMP_HOMOMORPHISM"),
+      @ringtheory.thm("ring_image"),
     ]),
   )
   let t517 = @tactics.exists_tac(@term_syntax.parse_term("(r' : Ring[B])"))
   let t516 = @tactics.match_mp_tac(
-    @ringtheory.ring_homomorphism_image_preimage_eq(),
+    @ringtheory.thm("RING_HOMOMORPHISM_IMAGE_PREIMAGE_EQ"),
   )
   let t515 = @tactics.conv_tac(@equal.sym_conv)
   let t514 = @simp.rewrite_tac(
-    @list.List([@ringtheory.subring_generated_by_subring_generated()]),
+    @list.List([@ringtheory.thm("SUBRING_GENERATED_BY_SUBRING_GENERATED")]),
   )
   let t513 = @tactics.disch_then(fn(
     x512 : @kernel.Thm,
@@ -4614,8 +4194,8 @@ fn step_73() -> Unit raise {
   })
   let t508 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.ring_monomorphism_imp_homomorphism(),
-      @sets.subset_restrict(),
+      @ringtheory.thm("RING_MONOMORPHISM_IMP_HOMOMORPHISM"),
+      @sets.thm("SUBSET_RESTRICT"),
     ]),
   )
   let t504 = @term_syntax.parse_term("{(x : A) | IN(x, ring_carrier((r : Ring[A]))) && IN((f : (A) -> B)(x), (h : (B) -> Bool))}")
@@ -4624,10 +4204,10 @@ fn step_73() -> Unit raise {
   let t507 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(r : Ring[A])"), t506, t505, t504]),
-      @ringtheory.subring_generated_by_homomorphic_image(),
+      @ringtheory.thm("SUBRING_GENERATED_BY_HOMOMORPHIC_IMAGE"),
     ),
   )
-  let t503 = @tactics.match_mp_tac(@theorems.eq_imp())
+  let t503 = @tactics.match_mp_tac(@theorems.thm("EQ_IMP"))
   let t502 = @tactics.undisch_tac(
     @term_syntax.parse_term("field(subring_generated((r' : Ring[B]), (h : (B) -> Bool)))"),
   )
@@ -4677,8 +4257,8 @@ fn step_73() -> Unit raise {
       s499(x500)
     }
   })
-  let t497 = @simp.asm_rewrite_tac(@list.List([@ringtheory.ring_image()]))
-  let t494 = @drule.match_mp(@ringtheory.isomorphic_ring_fieldness())
+  let t497 = @simp.asm_rewrite_tac(@list.List([@ringtheory.thm("ring_image")]))
+  let t494 = @drule.match_mp(@ringtheory.thm("ISOMORPHIC_RING_FIELDNESS"))
   let t496 = @tactics.disch_then(fn(
     x495 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -4747,7 +4327,7 @@ fn step_73() -> Unit raise {
       }
     })(t494(x495))
   })
-  let t488 = @drule.match_mp(@ringtheory.ring_isomorphism_imp_isomorphic())
+  let t488 = @drule.match_mp(@ringtheory.thm("RING_ISOMORPHISM_IMP_ISOMORPHIC"))
   let t490 = @tactics.disch_then(fn(
     x489 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -4817,11 +4397,11 @@ fn step_73() -> Unit raise {
     })(t488(x489))
   })
   let t483 = @simp.rewrite_tac(
-    @list.List([@equal.gsym(@ringtheory.ring_isomorphism_onto_image())]),
+    @list.List([@equal.gsym(@ringtheory.thm("RING_ISOMORPHISM_ONTO_IMAGE"))]),
   )
   let t484 = @list.List([
     @simp.asm_simp_tac(
-      @list.List([@ringtheory.ring_monomorphism_from_subring_generated()]),
+      @list.List([@ringtheory.thm("RING_MONOMORPHISM_FROM_SUBRING_GENERATED")]),
     ),
     t483,
   ])
@@ -4877,8 +4457,8 @@ fn step_73() -> Unit raise {
   let t478 = @list.List([
     @meson.asm_meson_tac(
       @list.List([
-        @ringtheory.ring_monomorphism_imp_homomorphism(),
-        @ringtheory.subring_of_homomorphic_preimage(),
+        @ringtheory.thm("RING_MONOMORPHISM_IMP_HOMOMORPHISM"),
+        @ringtheory.thm("SUBRING_OF_HOMOMORPHIC_PREIMAGE"),
       ]),
     ),
     @tactics.all_tac,
@@ -4905,7 +4485,7 @@ fn step_73() -> Unit raise {
                                       @tactics.thenl(
                                         @tactics.then_tac(
                                           @simp.rewrite_tac(
-                                            @list.List([subfield_of()]),
+                                            @list.List([thm_store.get("subfield_of")]),
                                           ),
                                           t477,
                                         ),
@@ -4956,21 +4536,15 @@ fn step_73() -> Unit raise {
 }
 
 ///|
-/// `SUBFIELD_OF_MONOMORPHIC_PREIMAGE`
-pub fn subfield_of_monomorphic_preimage() -> @kernel.Thm {
-  thm_store.get("SUBFIELD_OF_MONOMORPHIC_PREIMAGE")
-}
-
-///|
 /// SUBFIELD_GENERATED_BY_MONOMORPHIC_IMAGE
 fn step_74() -> Unit raise {
   let t553 = @meson.asm_meson_tac(
-    @list.List([subfield_subfield_generated_eq()]),
+    @list.List([thm_store.get("SUBFIELD_SUBFIELD_GENERATED_EQ")]),
   )
-  let t552 = @tactics.match_mp_tac(subfield_of_monomorphic_image())
-  let t549 = @simp.asm_simp_tac(@list.List([@sets.image_subset()]))
+  let t552 = @tactics.match_mp_tac(thm_store.get("SUBFIELD_OF_MONOMORPHIC_IMAGE"))
+  let t549 = @simp.asm_simp_tac(@list.List([@sets.thm("IMAGE_SUBSET")]))
   let t550 = @tactics.then_tac(
-    @tactics.match_mp_tac(subfield_generated_minimal()),
+    @tactics.match_mp_tac(thm_store.get("SUBFIELD_GENERATED_MINIMAL")),
     t549,
   )
   let t548 = @list.List([
@@ -4984,7 +4558,7 @@ fn step_74() -> Unit raise {
     @tactics.thenl(
       @tactics.then_tac(
         @tactics.then_tac(
-          @simp.rewrite_tac(@list.List([subfield_subfield_generated_alt()])),
+          @simp.rewrite_tac(@list.List([thm_store.get("SUBFIELD_SUBFIELD_GENERATED_ALT")])),
           t547,
         ),
         @tactics.conj_tac,
@@ -4994,18 +4568,18 @@ fn step_74() -> Unit raise {
     t550,
   ])
   let t546 = @simp.rewrite_tac(
-    @list.List([subring_generated_by_subfield_generated()]),
+    @list.List([thm_store.get("SUBRING_GENERATED_BY_SUBFIELD_GENERATED")]),
   )
   let t545 = @simp.asm_simp_tac(
-    @list.List([@ringtheory.ring_monomorphism_from_subring_generated()]),
+    @list.List([@ringtheory.thm("RING_MONOMORPHISM_FROM_SUBRING_GENERATED")]),
   )
   let t544 = @simp.once_rewrite_tac(
-    @list.List([@equal.gsym(subring_generated_by_subfield_generated())]),
+    @list.List([@equal.gsym(thm_store.get("SUBRING_GENERATED_BY_SUBFIELD_GENERATED"))]),
   )
   let t543 = @tactics.exists_tac(@term_syntax.parse_term("(r' : Ring[B])"))
-  let t542 = @tactics.match_mp_tac(subfield_of_monomorphic_preimage())
+  let t542 = @tactics.match_mp_tac(thm_store.get("SUBFIELD_OF_MONOMORPHIC_PREIMAGE"))
   let t541 = @tactics.exists_tac(@term_syntax.parse_term("(s : (A) -> Bool)"))
-  let t540 = @tactics.match_mp_tac(subfield_of_subfield_generated_rev())
+  let t540 = @tactics.match_mp_tac(thm_store.get("SUBFIELD_OF_SUBFIELD_GENERATED_REV"))
   let t536 = @drule.match_mp(
     @sets.set_rule(
       @term_syntax.parse_term("SUBSET((s : (_) -> Bool), {(x : _) | IN(x, (t : (_) -> Bool)) && (P : (_) -> Bool)(x)}) → SUBSET(s, t)"),
@@ -5083,12 +4657,12 @@ fn step_74() -> Unit raise {
   let t531 = @tactics.rule_assum_tac(
     @simp.rewrite_rule(
       @list.List([
-        @ringtheory.ring_monomorphism(),
-        @ringtheory.ring_homomorphism(),
+        @ringtheory.thm("ring_monomorphism"),
+        @ringtheory.thm("ring_homomorphism"),
       ]),
     ),
   )
-  let t530 = @tactics.match_mp_tac(subfield_generated_inc_gen())
+  let t530 = @tactics.match_mp_tac(thm_store.get("SUBFIELD_GENERATED_INC_GEN"))
   let t529 = @tactics.repeat_tac(@tactics.strip_tac)
   let t528 = @tactics.x_gen_tac(@term_syntax.parse_term("(x : A)"))
   let t539 = @list.List([
@@ -5098,7 +4672,7 @@ fn step_74() -> Unit raise {
           @tactics.then_tac(
             @tactics.then_tac(
               @simp.rewrite_tac(
-                @list.List([@sets.subset(), @sets.in_elim_thm()]),
+                @list.List([@sets.thm("SUBSET"), @sets.thm("IN_ELIM_THM")]),
               ),
               t528,
             ),
@@ -5116,18 +4690,18 @@ fn step_74() -> Unit raise {
     @class.taut(@term_syntax.parse_term("(p : Bool) && (p → (q : Bool)) → p && q")),
   )
   let t525 = @simp.asm_rewrite_tac(
-    @list.List([subfield_subfield_generated_eq()]),
+    @list.List([thm_store.get("SUBFIELD_SUBFIELD_GENERATED_EQ")]),
   )
   let t524 = @tactics.exists_tac(@term_syntax.parse_term("(r : Ring[A])"))
-  let t523 = @tactics.match_mp_tac(subfield_of_monomorphic_image())
+  let t523 = @tactics.match_mp_tac(thm_store.get("SUBFIELD_OF_MONOMORPHIC_IMAGE"))
   let t526 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.then_tac(
           @simp.asm_simp_tac(
             @list.List([
-              subfield_generated_subset_carrier_subset(),
-              @sets.image_subset(),
+              thm_store.get("SUBFIELD_GENERATED_SUBSET_CARRIER_SUBSET"),
+              @sets.thm("IMAGE_SUBSET"),
             ]),
           ),
           t523,
@@ -5138,7 +4712,7 @@ fn step_74() -> Unit raise {
     ),
     @tactics.all_tac,
   ])
-  let t522 = @tactics.match_mp_tac(subfield_generated_minimal())
+  let t522 = @tactics.match_mp_tac(thm_store.get("SUBFIELD_GENERATED_MINIMAL"))
   let t521 = @simp.rewrite_tac(
     @list.List([
       @sets.set_rule(
@@ -5146,7 +4720,7 @@ fn step_74() -> Unit raise {
       ),
     ]),
   )
-  let t520 = @tactics.match_mp_tac(@sets.subset_antisym())
+  let t520 = @tactics.match_mp_tac(@sets.thm("SUBSET_ANTISYM"))
   let t554 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.thenl(
@@ -5214,19 +4788,13 @@ fn step_74() -> Unit raise {
 }
 
 ///|
-/// `SUBFIELD_GENERATED_BY_MONOMORPHIC_IMAGE`
-pub fn subfield_generated_by_monomorphic_image() -> @kernel.Thm {
-  thm_store.get("SUBFIELD_GENERATED_BY_MONOMORPHIC_IMAGE")
-}
-
-///|
 /// RING_SUB_SUBFIELD_GENERATED
 fn step_75() -> Unit raise {
   let t555 = @simp.rewrite_tac(
     @list.List([
-      @class.fun_eq_thm(),
-      @ringtheory.ring_sub(),
-      subfield_generated_v1(),
+      @class.thm("FUN_EQ_THM"),
+      @ringtheory.thm("ring_sub"),
+      thm_store.get("SUBFIELD_GENERATED"),
     ]),
   )
   thm_store.set("RING_SUB_SUBFIELD_GENERATED",
@@ -5238,18 +4806,12 @@ fn step_75() -> Unit raise {
 }
 
 ///|
-/// `RING_SUB_SUBFIELD_GENERATED`
-pub fn ring_sub_subfield_generated() -> @kernel.Thm {
-  thm_store.get("RING_SUB_SUBFIELD_GENERATED")
-}
-
-///|
 /// RING_POW_SUBFIELD_GENERATED
 fn step_76() -> Unit raise {
   let t557 = @simp.asm_rewrite_tac(
-    @list.List([@ringtheory.ring_pow(), subfield_generated_v1()]),
+    @list.List([@ringtheory.thm("ring_pow"), thm_store.get("SUBFIELD_GENERATED")]),
   )
-  let t556 = @simp.rewrite_tac(@list.List([@class.fun_eq_thm()]))
+  let t556 = @simp.rewrite_tac(@list.List([@class.thm("FUN_EQ_THM")]))
   let t558 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -5269,16 +4831,10 @@ fn step_76() -> Unit raise {
 }
 
 ///|
-/// `RING_POW_SUBFIELD_GENERATED`
-pub fn ring_pow_subfield_generated() -> @kernel.Thm {
-  thm_store.get("RING_POW_SUBFIELD_GENERATED")
-}
-
-///|
 /// RING_OF_NUM_SUBFIELD_GENERATED
 fn step_77() -> Unit raise {
   let t561 = @simp.asm_rewrite_tac(
-    @list.List([@ringtheory.ring_of_num(), subfield_generated_v1()]),
+    @list.List([@ringtheory.thm("ring_of_num"), thm_store.get("SUBFIELD_GENERATED")]),
   )
   let t560 = @simp.gen_rewrite_tac(
     fn(
@@ -5286,7 +4842,7 @@ fn step_77() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x559
     },
-    @list.List([@class.fun_eq_thm()]),
+    @list.List([@class.thm("FUN_EQ_THM")]),
   )
   let t562 = @tactics.then_tac(
     @tactics.then_tac(
@@ -5304,17 +4860,11 @@ fn step_77() -> Unit raise {
 }
 
 ///|
-/// `RING_OF_NUM_SUBFIELD_GENERATED`
-pub fn ring_of_num_subfield_generated() -> @kernel.Thm {
-  thm_store.get("RING_OF_NUM_SUBFIELD_GENERATED")
-}
-
-///|
 /// RING_OF_INT_SUBFIELD_GENERATED
 fn step_78() -> Unit raise {
-  let t566 = @simp.rewrite_tac(@list.List([subfield_generated_v1()]))
+  let t566 = @simp.rewrite_tac(@list.List([thm_store.get("SUBFIELD_GENERATED")]))
   let t565 = @simp.rewrite_tac(
-    @list.List([@ringtheory.ring_of_int(), ring_of_num_subfield_generated()]),
+    @list.List([@ringtheory.thm("ring_of_int"), thm_store.get("RING_OF_NUM_SUBFIELD_GENERATED")]),
   )
   let t564 = @simp.gen_rewrite_tac(
     fn(
@@ -5322,7 +4872,7 @@ fn step_78() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x563
     },
-    @list.List([@class.fun_eq_thm()]),
+    @list.List([@class.thm("FUN_EQ_THM")]),
   )
   let t567 = @tactics.then_tac(
     @tactics.then_tac(
@@ -5340,21 +4890,15 @@ fn step_78() -> Unit raise {
 }
 
 ///|
-/// `RING_OF_INT_SUBFIELD_GENERATED`
-pub fn ring_of_int_subfield_generated() -> @kernel.Thm {
-  thm_store.get("RING_OF_INT_SUBFIELD_GENERATED")
-}
-
-///|
 /// RING_CHAR_SUBFIELD_GENERATED
 fn step_79() -> Unit raise {
-  let t569 = @simp.rewrite_tac(@list.List([@ringtheory.ring_of_num_eq_0()]))
+  let t569 = @simp.rewrite_tac(@list.List([@ringtheory.thm("RING_OF_NUM_EQ_0")]))
   let t568 = @simp.rewrite_tac(
-    @list.List([subfield_generated_v1(), ring_of_num_subfield_generated()]),
+    @list.List([thm_store.get("SUBFIELD_GENERATED"), thm_store.get("RING_OF_NUM_SUBFIELD_GENERATED")]),
   )
   let t570 = @tactics.then_tac(
     @tactics.then_tac(
-      @simp.rewrite_tac(@list.List([@ringtheory.ring_char_unique()])),
+      @simp.rewrite_tac(@list.List([@ringtheory.thm("RING_CHAR_UNIQUE")])),
       t568,
     ),
     t569,
@@ -5368,16 +4912,10 @@ fn step_79() -> Unit raise {
 }
 
 ///|
-/// `RING_CHAR_SUBFIELD_GENERATED`
-pub fn ring_char_subfield_generated() -> @kernel.Thm {
-  thm_store.get("RING_CHAR_SUBFIELD_GENERATED")
-}
-
-///|
 /// RING_0_IN_SUBFIELD_GENERATED
 fn step_80() -> Unit raise {
   let t571 = @meson.meson_tac(
-    @list.List([@ringtheory.ring_0_v1(), subfield_generated_v1()]),
+    @list.List([@ringtheory.thm("RING_0"), thm_store.get("SUBFIELD_GENERATED")]),
   )
   thm_store.set("RING_0_IN_SUBFIELD_GENERATED",
     @tactics.prove(
@@ -5388,16 +4926,10 @@ fn step_80() -> Unit raise {
 }
 
 ///|
-/// `RING_0_IN_SUBFIELD_GENERATED`
-pub fn ring_0_in_subfield_generated() -> @kernel.Thm {
-  thm_store.get("RING_0_IN_SUBFIELD_GENERATED")
-}
-
-///|
 /// RING_1_IN_SUBFIELD_GENERATED
 fn step_81() -> Unit raise {
   let t572 = @meson.meson_tac(
-    @list.List([@ringtheory.ring_1_v1(), subfield_generated_v1()]),
+    @list.List([@ringtheory.thm("RING_1"), thm_store.get("SUBFIELD_GENERATED")]),
   )
   thm_store.set("RING_1_IN_SUBFIELD_GENERATED",
     @tactics.prove(
@@ -5408,16 +4940,10 @@ fn step_81() -> Unit raise {
 }
 
 ///|
-/// `RING_1_IN_SUBFIELD_GENERATED`
-pub fn ring_1_in_subfield_generated() -> @kernel.Thm {
-  thm_store.get("RING_1_IN_SUBFIELD_GENERATED")
-}
-
-///|
 /// RING_NEG_IN_SUBFIELD_GENERATED
 fn step_82() -> Unit raise {
   let t573 = @meson.meson_tac(
-    @list.List([@ringtheory.ring_neg_v1(), subfield_generated_v1()]),
+    @list.List([@ringtheory.thm("RING_NEG"), thm_store.get("SUBFIELD_GENERATED")]),
   )
   thm_store.set("RING_NEG_IN_SUBFIELD_GENERATED",
     @tactics.prove(
@@ -5428,16 +4954,10 @@ fn step_82() -> Unit raise {
 }
 
 ///|
-/// `RING_NEG_IN_SUBFIELD_GENERATED`
-pub fn ring_neg_in_subfield_generated() -> @kernel.Thm {
-  thm_store.get("RING_NEG_IN_SUBFIELD_GENERATED")
-}
-
-///|
 /// RING_ADD_IN_SUBFIELD_GENERATED
 fn step_83() -> Unit raise {
   let t574 = @meson.meson_tac(
-    @list.List([@ringtheory.ring_add_v1(), subfield_generated_v1()]),
+    @list.List([@ringtheory.thm("RING_ADD"), thm_store.get("SUBFIELD_GENERATED")]),
   )
   thm_store.set("RING_ADD_IN_SUBFIELD_GENERATED",
     @tactics.prove(
@@ -5448,16 +4968,10 @@ fn step_83() -> Unit raise {
 }
 
 ///|
-/// `RING_ADD_IN_SUBFIELD_GENERATED`
-pub fn ring_add_in_subfield_generated() -> @kernel.Thm {
-  thm_store.get("RING_ADD_IN_SUBFIELD_GENERATED")
-}
-
-///|
 /// RING_MUL_IN_SUBFIELD_GENERATED
 fn step_84() -> Unit raise {
   let t575 = @meson.meson_tac(
-    @list.List([@ringtheory.ring_mul_v1(), subfield_generated_v1()]),
+    @list.List([@ringtheory.thm("RING_MUL"), thm_store.get("SUBFIELD_GENERATED")]),
   )
   thm_store.set("RING_MUL_IN_SUBFIELD_GENERATED",
     @tactics.prove(
@@ -5468,16 +4982,10 @@ fn step_84() -> Unit raise {
 }
 
 ///|
-/// `RING_MUL_IN_SUBFIELD_GENERATED`
-pub fn ring_mul_in_subfield_generated() -> @kernel.Thm {
-  thm_store.get("RING_MUL_IN_SUBFIELD_GENERATED")
-}
-
-///|
 /// RING_POW_IN_SUBFIELD_GENERATED
 fn step_85() -> Unit raise {
   let t576 = @meson.meson_tac(
-    @list.List([@ringtheory.ring_pow_v1(), ring_pow_subfield_generated()]),
+    @list.List([@ringtheory.thm("RING_POW"), thm_store.get("RING_POW_SUBFIELD_GENERATED")]),
   )
   thm_store.set("RING_POW_IN_SUBFIELD_GENERATED",
     @tactics.prove(
@@ -5488,20 +4996,14 @@ fn step_85() -> Unit raise {
 }
 
 ///|
-/// `RING_POW_IN_SUBFIELD_GENERATED`
-pub fn ring_pow_in_subfield_generated() -> @kernel.Thm {
-  thm_store.get("RING_POW_IN_SUBFIELD_GENERATED")
-}
-
-///|
 /// RING_INV_SUBFIELD_GENERATED
 fn step_86() -> Unit raise {
   let t579 = @simp.asm_rewrite_tac(
-    @list.List([subfield_subfield_generated_eq()]),
+    @list.List([thm_store.get("SUBFIELD_SUBFIELD_GENERATED_EQ")]),
   )
-  let t578 = @tactics.match_mp_tac(ring_inv_subring_generated())
+  let t578 = @tactics.match_mp_tac(thm_store.get("RING_INV_SUBRING_GENERATED"))
   let t577 = @simp.once_rewrite_tac(
-    @list.List([@equal.gsym(subring_generated_by_subfield_generated())]),
+    @list.List([@equal.gsym(thm_store.get("SUBRING_GENERATED_BY_SUBFIELD_GENERATED"))]),
   )
   let t580 = @tactics.then_tac(
     @tactics.then_tac(
@@ -5519,20 +5021,14 @@ fn step_86() -> Unit raise {
 }
 
 ///|
-/// `RING_INV_SUBFIELD_GENERATED`
-pub fn ring_inv_subfield_generated() -> @kernel.Thm {
-  thm_store.get("RING_INV_SUBFIELD_GENERATED")
-}
-
-///|
 /// RING_INV_IN_SUBFIELD_GENERATED
 fn step_87() -> Unit raise {
   let t581 = @meson.meson_tac(
     @list.List([
-      @ringtheory.ring_inv_0(),
-      ring_0_in_subfield_generated(),
-      @ringtheory.ring_inv_v1(),
-      ring_inv_subfield_generated(),
+      @ringtheory.thm("RING_INV_0"),
+      thm_store.get("RING_0_IN_SUBFIELD_GENERATED"),
+      @ringtheory.thm("RING_INV"),
+      thm_store.get("RING_INV_SUBFIELD_GENERATED"),
     ]),
   )
   thm_store.set("RING_INV_IN_SUBFIELD_GENERATED",
@@ -5544,19 +5040,13 @@ fn step_87() -> Unit raise {
 }
 
 ///|
-/// `RING_INV_IN_SUBFIELD_GENERATED`
-pub fn ring_inv_in_subfield_generated() -> @kernel.Thm {
-  thm_store.get("RING_INV_IN_SUBFIELD_GENERATED")
-}
-
-///|
 /// RING_DIV_IN_SUBFIELD_GENERATED
 fn step_88() -> Unit raise {
   let t582 = @simp.simp_tac(
     @list.List([
-      @ringtheory.ring_div(),
-      ring_mul_in_subfield_generated(),
-      ring_inv_in_subfield_generated(),
+      @ringtheory.thm("ring_div"),
+      thm_store.get("RING_MUL_IN_SUBFIELD_GENERATED"),
+      thm_store.get("RING_INV_IN_SUBFIELD_GENERATED"),
     ]),
   )
   thm_store.set("RING_DIV_IN_SUBFIELD_GENERATED",
@@ -5568,23 +5058,17 @@ fn step_88() -> Unit raise {
 }
 
 ///|
-/// `RING_DIV_IN_SUBFIELD_GENERATED`
-pub fn ring_div_in_subfield_generated() -> @kernel.Thm {
-  thm_store.get("RING_DIV_IN_SUBFIELD_GENERATED")
-}
-
-///|
 /// SUBFIELD_GENERATED_INDUCT
 fn step_89() -> Unit raise {
   let t618 = @meson.asm_meson_tac(
-    @list.List([ring_carrier_subfield_generated_subset(), @sets.subset()]),
+    @list.List([thm_store.get("RING_CARRIER_SUBFIELD_GENERATED_SUBSET"), @sets.thm("SUBSET")]),
   )
-  let t617 = @simp.asm_simp_tac(@list.List([ring_inv_subfield_generated()]))
+  let t617 = @simp.asm_simp_tac(@list.List([thm_store.get("RING_INV_SUBFIELD_GENERATED")]))
   let t616 = @tactics.disch_then(@tactics.match_mp_tac)
   let t615 = @simp.asm_rewrite_tac(
-    @list.List([@bool.conjunct2(subfield_generated_v1())]),
+    @list.List([@bool.conjunct2(thm_store.get("SUBFIELD_GENERATED"))]),
   )
-  let t614 = @simp.rewrite_tac(@list.List([subfield_generated_idempot()]))
+  let t614 = @simp.rewrite_tac(@list.List([thm_store.get("SUBFIELD_GENERATED_IDEMPOT")]))
   let t609 = @term_syntax.parse_term("(s : (A) -> Bool)")
   let t610 = @list.List([@term_syntax.parse_term("(P : (A) -> Bool)"), t609])
   let t613 = @tactics.disch_then(fn(
@@ -5730,28 +5214,28 @@ fn step_89() -> Unit raise {
     @tactics.strip_tac,
   )
   let t595 = @tactics.asm_tac(@sets.set_tac)(
-    @list.List([@ringtheory.ring_inv_0()]),
+    @list.List([@ringtheory.thm("RING_INV_0")]),
   )
   let t594 = @simp.simp_tac(
     @list.List([
-      @ringtheory.ring_neg_v1(),
-      @ringtheory.ring_add_v1(),
-      @ringtheory.ring_mul_v1(),
-      @ringtheory.ring_inv_v1(),
+      @ringtheory.thm("RING_NEG"),
+      @ringtheory.thm("RING_ADD"),
+      @ringtheory.thm("RING_MUL"),
+      @ringtheory.thm("RING_INV"),
     ]),
   )
   let t593 = @simp.asm_rewrite_tac(
     @list.List([
-      @ringtheory.subring_of(),
-      @sets.in_elim_thm(),
-      @ringtheory.ring_0_v1(),
-      @ringtheory.ring_1_v1(),
+      @ringtheory.thm("subring_of"),
+      @sets.thm("IN_ELIM_THM"),
+      @ringtheory.thm("RING_0"),
+      @ringtheory.thm("RING_1"),
     ]),
   )
-  let t591 = @tactics.match_mp_tac(subfield_of_field_inv())
+  let t591 = @tactics.match_mp_tac(thm_store.get("SUBFIELD_OF_FIELD_INV"))
   let t592 = @list.List([@tactics.asm_tac(@sets.set_tac)(@list.List([])), t591])
-  let t590 = @tactics.match_mp_tac(subfield_generated_minimal())
-  let t589 = @simp.once_rewrite_tac(@list.List([subfield_generated_restrict()]))
+  let t590 = @tactics.match_mp_tac(thm_store.get("SUBFIELD_GENERATED_MINIMAL"))
+  let t589 = @simp.once_rewrite_tac(@list.List([thm_store.get("SUBFIELD_GENERATED_RESTRICT")]))
   let t588 = @list.List([@tactics.all_tac, @sets.set_tac(@list.List([]))])
   let t587 = @tactics.subgoal_then(
     @term_syntax.parse_term("SUBSET(ring_carrier(subfield_generated((k : Ring[A]), (s : (A) -> Bool))), {(x : A) | IN(x, ring_carrier(k)) && (P : (A) -> Bool)(x)})"),
@@ -5887,19 +5371,13 @@ fn step_89() -> Unit raise {
 }
 
 ///|
-/// `SUBFIELD_GENERATED_INDUCT`
-pub fn subfield_generated_induct() -> @kernel.Thm {
-  thm_store.get("SUBFIELD_GENERATED_INDUCT")
-}
-
-///|
 /// POLY_CONST_SUBFIELD_GENERATED
 fn step_90() -> Unit raise {
   let t620 = @simp.rewrite_tac(
     @list.List([
-      @class.fun_eq_thm(),
-      @ringtheory.poly_const(),
-      @bool.conjunct2(subfield_generated_v1()),
+      @class.thm("FUN_EQ_THM"),
+      @ringtheory.thm("poly_const"),
+      @bool.conjunct2(thm_store.get("SUBFIELD_GENERATED")),
     ]),
   )
   thm_store.set("POLY_CONST_SUBFIELD_GENERATED",
@@ -5911,20 +5389,14 @@ fn step_90() -> Unit raise {
 }
 
 ///|
-/// `POLY_CONST_SUBFIELD_GENERATED`
-pub fn poly_const_subfield_generated() -> @kernel.Thm {
-  thm_store.get("POLY_CONST_SUBFIELD_GENERATED")
-}
-
-///|
 /// POLY_SUBFIELD_GENERATED_CLAUSES
 fn step_91() -> Unit raise {
   let t621 = @simp.rewrite_tac(
-    @list.List([@ringtheory.poly_subring_generated_clauses()]),
+    @list.List([@ringtheory.thm("POLY_SUBRING_GENERATED_CLAUSES")]),
   )
   let t622 = @tactics.then_tac(
     @simp.once_rewrite_tac(
-      @list.List([@equal.gsym(subring_generated_by_subfield_generated())]),
+      @list.List([@equal.gsym(thm_store.get("SUBRING_GENERATED_BY_SUBFIELD_GENERATED"))]),
     ),
     t621,
   )
@@ -5937,12 +5409,6 @@ fn step_91() -> Unit raise {
 }
 
 ///|
-/// `POLY_SUBFIELD_GENERATED_CLAUSES`
-pub fn poly_subfield_generated_clauses() -> @kernel.Thm {
-  thm_store.get("POLY_SUBFIELD_GENERATED_CLAUSES")
-}
-
-///|
 /// FIELD_SUBFIELD_GENERATED_UNITS
 fn step_92() -> Unit raise {
   let t657 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
@@ -5950,16 +5416,16 @@ fn step_92() -> Unit raise {
   let t656 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(r : Ring[A])"), t655]),
-      @ringtheory.subring_generated_subset_carrier(),
+      @ringtheory.thm("SUBRING_GENERATED_SUBSET_CARRIER"),
     ),
   )
   let t654 = @simp.rewrite_tac(
-    @list.List([@ringtheory.ring_1_in_subring_generated()]),
+    @list.List([@ringtheory.thm("RING_1_IN_SUBRING_GENERATED")]),
   )
   let t653 = @simp.asm_simp_tac(
     @list.List([
-      @equal.gsym(@ringtheory.trivial_ring_10()),
-      @ringtheory.ring_div_1(),
+      @equal.gsym(@ringtheory.thm("TRIVIAL_RING_10")),
+      @ringtheory.thm("RING_DIV_1"),
     ]),
   )
   let t651 = @term_syntax.parse_term("ring_1((r : Ring[A]))")
@@ -6014,12 +5480,12 @@ fn step_92() -> Unit raise {
   )
   let t647 = @tactics.x_gen_tac(@term_syntax.parse_term("(a : A)"))
   let t646 = @simp.rewrite_tac(
-    @list.List([@sets.subset(), @sets.in_inter(), @sets.in_elim_thm()]),
+    @list.List([@sets.thm("SUBSET"), @sets.thm("IN_INTER"), @sets.thm("IN_ELIM_THM")]),
   )
   let t645 = @simp.asm_simp_tac(
     @list.List([
-      subfield_of_subring_quotients(),
-      @ringtheory.subring_subring_generated(),
+      thm_store.get("SUBFIELD_OF_SUBRING_QUOTIENTS"),
+      @ringtheory.thm("SUBRING_SUBRING_GENERATED"),
     ]),
   )
   let t644 = @tactics.exists_tac(
@@ -6038,7 +5504,7 @@ fn step_92() -> Unit raise {
                       @tactics.then_tac(
                         @tactics.strip_tac,
                         @simp.rewrite_tac(
-                          @list.List([field_subfield_generated_alt()]),
+                          @list.List([thm_store.get("FIELD_SUBFIELD_GENERATED_ALT")]),
                         ),
                       ),
                       t644,
@@ -6066,27 +5532,27 @@ fn step_92() -> Unit raise {
   let t642 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(r : Ring[A])"), t641]),
-      ring_carrier_subfield_generated_subset(),
+      thm_store.get("RING_CARRIER_SUBFIELD_GENERATED_SUBSET"),
     ),
   )
   let t639 = @term_syntax.parse_term("(s : (A) -> Bool)")
   let t640 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(r : Ring[A])"), t639]),
-      subring_subset_subfield_generated(),
+      thm_store.get("SUBRING_SUBSET_SUBFIELD_GENERATED"),
     ),
   )
   let t638 = @simp.rewrite_tac(
-    @list.List([subring_generated_by_subfield_generated()]),
+    @list.List([thm_store.get("SUBRING_GENERATED_BY_SUBFIELD_GENERATED")]),
   )
   let t637 = @simp.rewrite_tac(
     @list.List([
-      @ringtheory.ring_unit(),
-      @bool.conjunct2(@ringtheory.subring_generated_v1()),
+      @ringtheory.thm("ring_unit"),
+      @bool.conjunct2(@ringtheory.thm("SUBRING_GENERATED")),
     ]),
   )
   let t636 = @simp.once_rewrite_tac(
-    @list.List([@equal.gsym(subring_generated_by_subfield_generated())]),
+    @list.List([@equal.gsym(thm_store.get("SUBRING_GENERATED_BY_SUBFIELD_GENERATED"))]),
   )
   let t633 = @simp.gen_rewrite_rule(
     fn(
@@ -6094,7 +5560,7 @@ fn step_92() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x632
     },
-    @list.List([@ringtheory.field_eq_all_units()]),
+    @list.List([@ringtheory.thm("FIELD_EQ_ALL_UNITS")]),
   )
   let t635 = @tactics.first_assum(fn(
     x634 : @kernel.Thm,
@@ -6164,8 +5630,8 @@ fn step_92() -> Unit raise {
       }
     })(t633(x634))
   })
-  let t628 = @simp.simp_tac(@list.List([trivial_ring_subfield_generated()]))
-  let t626 = @drule.match_mp(@ringtheory.field_imp_nontrivial_ring())
+  let t628 = @simp.simp_tac(@list.List([thm_store.get("TRIVIAL_RING_SUBFIELD_GENERATED")]))
+  let t626 = @drule.match_mp(@ringtheory.thm("FIELD_IMP_NONTRIVIAL_RING"))
   let t659 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(
@@ -6296,23 +5762,17 @@ fn step_92() -> Unit raise {
 }
 
 ///|
-/// `FIELD_SUBFIELD_GENERATED_UNITS`
-pub fn field_subfield_generated_units() -> @kernel.Thm {
-  thm_store.get("FIELD_SUBFIELD_GENERATED_UNITS")
-}
-
-///|
 /// SUBFIELD_GENERATED_SUBRING_QUOTIENTS
 fn step_93() -> Unit raise {
   let t707 = @tactics.asm_tac(@sets.set_tac)(
-    @list.List([subring_subset_subfield_generated()]),
+    @list.List([thm_store.get("SUBRING_SUBSET_SUBFIELD_GENERATED")]),
   )
-  let t706 = @tactics.match_mp_tac(ring_div_in_subfield_generated())
+  let t706 = @tactics.match_mp_tac(thm_store.get("RING_DIV_IN_SUBFIELD_GENERATED"))
   let t705 = @tactics.repeat_tac(@tactics.strip_tac)
   let t708 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
-        @simp.rewrite_tac(@list.List([@sets.subset(), @sets.forall_in_gspec()])),
+        @simp.rewrite_tac(@list.List([@sets.thm("SUBSET"), @sets.thm("FORALL_IN_GSPEC")])),
         t705,
       ),
       t706,
@@ -6321,18 +5781,18 @@ fn step_93() -> Unit raise {
   )
   let t704 = @simp.asm_simp_tac(
     @list.List([
-      @equal.gsym(@ringtheory.trivial_ring_10()),
-      @ringtheory.subring_generated_inc_gen(),
+      @equal.gsym(@ringtheory.thm("TRIVIAL_RING_10")),
+      @ringtheory.thm("SUBRING_GENERATED_INC_GEN"),
     ]),
   )
   let t703 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.ring_1_in_subring_generated(),
-      @ringtheory.ring_div_1(),
+      @ringtheory.thm("RING_1_IN_SUBRING_GENERATED"),
+      @ringtheory.thm("RING_DIV_1"),
     ]),
   )
   let t702 = @tactics.rule_assum_tac(
-    @simp.rewrite_rule(@list.List([@sets.subset()])),
+    @simp.rewrite_rule(@list.List([@sets.thm("SUBSET")])),
   )
   let t700 = @term_syntax.parse_term("ring_1((r : Ring[A]))")
   let t701 = @tactics.map_every(
@@ -6386,7 +5846,7 @@ fn step_93() -> Unit raise {
   )
   let t696 = @tactics.x_gen_tac(@term_syntax.parse_term("(a : A)"))
   let t695 = @simp.rewrite_tac(
-    @list.List([@sets.subset(), @sets.in_elim_thm()]),
+    @list.List([@sets.thm("SUBSET"), @sets.thm("IN_ELIM_THM")]),
   )
   let t694 = @simp.asm_rewrite_tac(@list.List([]))
   let t709 = @list.List([
@@ -6398,7 +5858,7 @@ fn step_93() -> Unit raise {
               @tactics.then_tac(
                 @tactics.then_tac(
                   @tactics.then_tac(
-                    @tactics.match_mp_tac(subfield_generated_minimal()),
+                    @tactics.match_mp_tac(thm_store.get("SUBFIELD_GENERATED_MINIMAL")),
                     t694,
                   ),
                   t695,
@@ -6417,34 +5877,34 @@ fn step_93() -> Unit raise {
     ),
     t708,
   ])
-  let t693 = @tactics.match_mp_tac(@sets.subset_antisym())
+  let t693 = @tactics.match_mp_tac(@sets.thm("SUBSET_ANTISYM"))
   let t692 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.carrier_subring_generated_subring(),
-      subfield_imp_subring_of(),
+      @ringtheory.thm("CARRIER_SUBRING_GENERATED_SUBRING"),
+      thm_store.get("SUBFIELD_IMP_SUBRING_OF"),
     ]),
   )
-  let t690 = @bool.conjunct2(subfield_generated_v1())
+  let t690 = @bool.conjunct2(thm_store.get("SUBFIELD_GENERATED"))
   let t691 = @simp.rewrite_tac(
-    @list.List([@bool.conjunct2(@ringtheory.subring_generated_v1()), t690]),
+    @list.List([@bool.conjunct2(@ringtheory.thm("SUBRING_GENERATED")), t690]),
   )
-  let t689 = @simp.rewrite_tac(@list.List([@ringtheory.rings_eq()]))
+  let t689 = @simp.rewrite_tac(@list.List([@ringtheory.thm("RINGS_EQ")]))
   let t688 = @simp.asm_rewrite_tac(@list.List([]))
   let t686 = @term_syntax.parse_term("(s : (A) -> Bool)")
   let t687 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(r : Ring[A])"), t686]),
-      field_subfield_generated_units(),
+      thm_store.get("FIELD_SUBFIELD_GENERATED_UNITS"),
     ),
   )
   let t685 = @simp.asm_rewrite_tac(
-    @list.List([@ringtheory.subring_subring_generated()]),
+    @list.List([@ringtheory.thm("SUBRING_SUBRING_GENERATED")]),
   )
   let t683 = @term_syntax.parse_term("ring_carrier(subring_generated((r : Ring[A]), (s : (A) -> Bool)))")
   let t684 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(r : Ring[A])"), t683]),
-      subfield_of_subring_quotients(),
+      thm_store.get("SUBFIELD_OF_SUBRING_QUOTIENTS"),
     ),
   )
   let t682 = @tactics.repeat_tac(@tactics.strip_tac)
@@ -6482,7 +5942,7 @@ fn step_93() -> Unit raise {
         })(x677),
       )
     },
-    @list.List([@ringtheory.subring_generated_restrict()]),
+    @list.List([@ringtheory.thm("SUBRING_GENERATED_RESTRICT")]),
   )
   let t669 = @simp.gen_rewrite_tac(
     fn(
@@ -6502,9 +5962,9 @@ fn step_93() -> Unit raise {
         })(x668),
       )
     },
-    @list.List([@ringtheory.subring_generated_restrict()]),
+    @list.List([@ringtheory.thm("SUBRING_GENERATED_RESTRICT")]),
   )
-  let t661 = @simp.once_rewrite_tac(@list.List([subfield_generated_restrict()]))
+  let t661 = @simp.once_rewrite_tac(@list.List([thm_store.get("SUBFIELD_GENERATED_RESTRICT")]))
   let t710 = @tactics.thenl(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -6569,23 +6029,17 @@ fn step_93() -> Unit raise {
 }
 
 ///|
-/// `SUBFIELD_GENERATED_SUBRING_QUOTIENTS`
-pub fn subfield_generated_subring_quotients() -> @kernel.Thm {
-  thm_store.get("SUBFIELD_GENERATED_SUBRING_QUOTIENTS")
-}
-
-///|
 /// RING_CARRIER_SUBFIELD_GENERATED_SUBRING_QUOTIENTS
 fn step_94() -> Unit raise {
   let t714 = @simp.asm_simp_tac(
     @list.List([
-      subfield_of_subring_quotients(),
-      @ringtheory.subring_subring_generated(),
+      thm_store.get("SUBFIELD_OF_SUBRING_QUOTIENTS"),
+      @ringtheory.thm("SUBRING_SUBRING_GENERATED"),
     ]),
   )
-  let t713 = @tactics.match_mp_tac(subfield_imp_subring_of())
+  let t713 = @tactics.match_mp_tac(thm_store.get("SUBFIELD_IMP_SUBRING_OF"))
   let t712 = @tactics.match_mp_tac(
-    @ringtheory.carrier_subring_generated_subring(),
+    @ringtheory.thm("CARRIER_SUBRING_GENERATED_SUBRING"),
   )
   let t711 = @tactics.repeat_tac(@tactics.strip_tac)
   let t715 = @tactics.then_tac(
@@ -6593,7 +6047,7 @@ fn step_94() -> Unit raise {
       @tactics.then_tac(
         @tactics.then_tac(
           @simp.asm_simp_tac(
-            @list.List([subfield_generated_subring_quotients()]),
+            @list.List([thm_store.get("SUBFIELD_GENERATED_SUBRING_QUOTIENTS")]),
           ),
           t711,
         ),
@@ -6612,17 +6066,11 @@ fn step_94() -> Unit raise {
 }
 
 ///|
-/// `RING_CARRIER_SUBFIELD_GENERATED_SUBRING_QUOTIENTS`
-pub fn ring_carrier_subfield_generated_subring_quotients() -> @kernel.Thm {
-  thm_store.get("RING_CARRIER_SUBFIELD_GENERATED_SUBRING_QUOTIENTS")
-}
-
-///|
 /// SUBFIELD_GENERATED_QUOTIENTS
 fn step_95() -> Unit raise {
   let t728 = @sets.set_tac(@list.List([]))
   let t727 = @simp.asm_simp_tac(
-    @list.List([ring_carrier_subfield_generated_subring_quotients()]),
+    @list.List([thm_store.get("RING_CARRIER_SUBFIELD_GENERATED_SUBRING_QUOTIENTS")]),
   )
   let t724 = @simp.gen_rewrite_rule(
     fn(
@@ -6630,7 +6078,7 @@ fn step_95() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x723
     },
-    @list.List([field_subfield_generated_units()]),
+    @list.List([thm_store.get("FIELD_SUBFIELD_GENERATED_UNITS")]),
   )
   let t726 = @tactics.first_assum(fn(
     x725 : @kernel.Thm,
@@ -6770,21 +6218,15 @@ fn step_95() -> Unit raise {
 }
 
 ///|
-/// `SUBFIELD_GENERATED_QUOTIENTS`
-pub fn subfield_generated_quotients() -> @kernel.Thm {
-  thm_store.get("SUBFIELD_GENERATED_QUOTIENTS")
-}
-
-///|
 /// FINITE_SUBSET_SUBFIELD_GENERATED_DENOMINATOR
 fn step_96() -> Unit raise {
   let t787 = @meson.asm_meson_tac(
     @list.List([
-      @sets.subset(),
-      @ringtheory.ring_carrier_subring_generated_subset(),
-      ring_carrier_subfield_generated_subset(),
-      @ringtheory.ring_mul_in_subring_generated(),
-      @ringtheory.ring_div_v1(),
+      @sets.thm("SUBSET"),
+      @ringtheory.thm("RING_CARRIER_SUBRING_GENERATED_SUBSET"),
+      thm_store.get("RING_CARRIER_SUBFIELD_GENERATED_SUBSET"),
+      @ringtheory.thm("RING_MUL_IN_SUBRING_GENERATED"),
+      @ringtheory.thm("RING_DIV"),
     ]),
   )
   let t786 = @tactics.subgoal_then(
@@ -6874,8 +6316,8 @@ fn step_96() -> Unit raise {
   })
   let t780 = @tactics.undisch_tac(@term_syntax.parse_term("field((r : Ring[A]))"))
   let t777 = @drule.match_mp(
-    @simp.rewrite_rule(@list.List([@sets.subset()]))(
-      @ringtheory.ring_carrier_subring_generated_subset(),
+    @simp.rewrite_rule(@list.List([@sets.thm("SUBSET")]))(
+      @ringtheory.thm("RING_CARRIER_SUBRING_GENERATED_SUBSET"),
     ),
   )
   let t779 = @tactics.repeat_tac(
@@ -6953,7 +6395,7 @@ fn step_96() -> Unit raise {
   let t771 = @list.List([
     @tactics.all_tac,
     @simp.asm_simp_tac(
-      @list.List([@ringtheory.ring_mul_in_subring_generated()]),
+      @list.List([@ringtheory.thm("RING_MUL_IN_SUBRING_GENERATED")]),
     ),
   ])
   let t789 = @tactics.then_tac(
@@ -7032,15 +6474,15 @@ fn step_96() -> Unit raise {
   )
   let t790 = @meson.asm_meson_tac(
     @list.List([
-      @simp.rewrite_rule(@list.List([@sets.subset()]))(
-        @ringtheory.ring_carrier_subring_generated_subset(),
+      @simp.rewrite_rule(@list.List([@sets.thm("SUBSET")]))(
+        @ringtheory.thm("RING_CARRIER_SUBRING_GENERATED_SUBSET"),
       ),
-      @ringtheory.field_mul_eq_0(),
+      @ringtheory.thm("FIELD_MUL_EQ_0"),
     ]),
   )
   let t791 = @list.List([
     @simp.asm_simp_tac(
-      @list.List([@ringtheory.ring_mul_in_subring_generated()]),
+      @list.List([@ringtheory.thm("RING_MUL_IN_SUBRING_GENERATED")]),
     ),
     t790,
     t789,
@@ -7054,14 +6496,14 @@ fn step_96() -> Unit raise {
     @list.List([@term_syntax.parse_term("(a : A)"), t764]),
   )
   let t763 = @simp.asm_simp_tac(
-    @list.List([@theorems.left_imp_exists_thm(), field_subfield_generated()]),
+    @list.List([@theorems.thm("LEFT_IMP_EXISTS_THM"), thm_store.get("FIELD_SUBFIELD_GENERATED")]),
   )
   let t760 = @term_syntax.parse_term("(y : A)")
   let t761 = @term_syntax.parse_term("(s : (A) -> Bool)")
   let t762 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(r : Ring[A])"), t761, t760]),
-      subfield_generated_quotients(),
+      thm_store.get("SUBFIELD_GENERATED_QUOTIENTS"),
     ),
   )
   let t759 = @tactics.disch_then(
@@ -7102,11 +6544,11 @@ fn step_96() -> Unit raise {
     @tactics.x_gen_tac,
     @list.List([@term_syntax.parse_term("(y : A)"), t753]),
   )
-  let t751 = @simp.rewrite_tac(@list.List([@sets.forall_in_insert()]))
+  let t751 = @simp.rewrite_tac(@list.List([@sets.thm("FORALL_IN_INSERT")]))
   let t750 = @meson.asm_meson_tac(
-    @list.List([@ringtheory.ring_1_in_subring_generated(), @ringtheory.field()]),
+    @list.List([@ringtheory.thm("RING_1_IN_SUBRING_GENERATED"), @ringtheory.thm("field")]),
   )
-  let t749 = @simp.asm_rewrite_tac(@list.List([@sets.not_in_empty()]))
+  let t749 = @simp.asm_rewrite_tac(@list.List([@sets.thm("NOT_IN_EMPTY")]))
   let t752 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(
@@ -7118,18 +6560,18 @@ fn step_96() -> Unit raise {
     t751,
   ])
   let t748 = @simp.rewrite_tac(
-    @list.List([@sets.empty_subset(), @sets.insert_subset()]),
+    @list.List([@sets.thm("EMPTY_SUBSET"), @sets.thm("INSERT_SUBSET")]),
   )
-  let t747 = @tactics.match_mp_tac(@sets.finite_induct_strong())
+  let t747 = @tactics.match_mp_tac(@sets.thm("FINITE_INDUCT_STRONG"))
   let t746 = @simp.rewrite_tac(
-    @list.List([@theorems.imp_conj(), @theorems.right_forall_imp_thm()]),
+    @list.List([@theorems.thm("IMP_CONJ"), @theorems.thm("RIGHT_FORALL_IMP_THM")]),
   )
   let t744 = @simp.rewrite_tac(
-    @list.List([@bool.conjunct2(subfield_generated_v1())]),
+    @list.List([@bool.conjunct2(thm_store.get("SUBFIELD_GENERATED"))]),
   )
-  let t743 = @simp.asm_rewrite_tac(@list.List([subfield_generated_idempot()]))
+  let t743 = @simp.asm_rewrite_tac(@list.List([thm_store.get("SUBFIELD_GENERATED_IDEMPOT")]))
   let t742 = @simp.asm_rewrite_tac(
-    @list.List([subring_generated_subfield_generated()]),
+    @list.List([thm_store.get("SUBRING_GENERATED_SUBFIELD_GENERATED")]),
   )
   let t736 = @term_syntax.parse_term("(d : (A) -> Bool)")
   let t737 = @term_syntax.parse_term("(s : (A) -> Bool)")
@@ -7411,24 +6853,18 @@ fn step_96() -> Unit raise {
 }
 
 ///|
-/// `FINITE_SUBSET_SUBFIELD_GENERATED_DENOMINATOR`
-pub fn finite_subset_subfield_generated_denominator() -> @kernel.Thm {
-  thm_store.get("FINITE_SUBSET_SUBFIELD_GENERATED_DENOMINATOR")
-}
-
-///|
 /// POLY_OVER_SUBFIELD_GENERATED_DENOMINATOR
 fn step_97() -> Unit raise {
   let t849 = @tactics.asm_tac(@sets.set_tac)(
-    @list.List([subring_subset_subfield_generated()]),
+    @list.List([thm_store.get("SUBRING_SUBSET_SUBFIELD_GENERATED")]),
   )
   let t848 = @tactics.disch_then(@tactics.match_mp_tac)
   let t847 = @simp.asm_rewrite_tac(
-    @list.List([@bool.conjunct2(subfield_generated_v1()), @theorems.imp_imp()]),
+    @list.List([@bool.conjunct2(thm_store.get("SUBFIELD_GENERATED")), @theorems.thm("IMP_IMP")]),
   )
   let t844 = @drule.match_mp(
-    @simp.rewrite_rule(@list.List([@theorems.imp_conj()]))(
-      @ringtheory.field_mul_eq_0(),
+    @simp.rewrite_rule(@list.List([@theorems.thm("IMP_CONJ")]))(
+      @ringtheory.thm("FIELD_MUL_EQ_0"),
     ),
   )
   let t841 = @term_syntax.parse_term("(d : A)")
@@ -7551,7 +6987,7 @@ fn step_97() -> Unit raise {
     },
   )
   let t833 = @simp.asm_rewrite_tac(
-    @list.List([@bool.conjunct2(subfield_generated_v1())]),
+    @list.List([@bool.conjunct2(thm_store.get("SUBFIELD_GENERATED"))]),
   )
   let t830 = @tactics.disch_then(fn(
     x827 : @kernel.Thm,
@@ -7650,24 +7086,24 @@ fn step_97() -> Unit raise {
   )
   let t823 = @tactics.asm_tac(@sets.set_tac)(
     @list.List([
-      ring_0_in_subfield_generated(),
-      subring_subset_subfield_generated(),
+      thm_store.get("RING_0_IN_SUBFIELD_GENERATED"),
+      thm_store.get("SUBRING_SUBSET_SUBFIELD_GENERATED"),
     ]),
   )
   let t832 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.gen_tac,
-        @simp.rewrite_tac(@list.List([@ringtheory.poly_const()])),
+        @simp.rewrite_tac(@list.List([@ringtheory.thm("poly_const")])),
       ),
       t823,
     ),
     t831,
   ])
   let t820 = @simp.asm_rewrite_tac(
-    @list.List([@ringtheory.poly_ring_v1(), poly_const_subfield_generated()]),
+    @list.List([@ringtheory.thm("POLY_RING"), thm_store.get("POLY_CONST_SUBFIELD_GENERATED")]),
   )
-  let t819 = @lib.el(4, @bool.conjuncts_rule(poly_subfield_generated_clauses()))
+  let t819 = @lib.el(4, @bool.conjuncts_rule(thm_store.get("POLY_SUBFIELD_GENERATED_CLAUSES")))
   let t815 = @term_syntax.parse_term("(p : ((V) -> Num) -> A)")
   let t816 = @term_syntax.parse_term("(poly_const : (Ring[A], A, (V) -> Num) -> A)((r : Ring[A]), (d : A))")
   let t817 = @term_syntax.parse_term("(UNIV : (V) -> Bool)")
@@ -7682,15 +7118,15 @@ fn step_97() -> Unit raise {
     t820,
   )
   let t814 = @tactics.asm_tac(@sets.set_tac)(
-    @list.List([subring_subset_subfield_generated()]),
+    @list.List([thm_store.get("SUBRING_SUBSET_SUBFIELD_GENERATED")]),
   )
   let t822 = @list.List([
     @tactics.then_tac(
       @simp.asm_rewrite_tac(
         @list.List([
-          @ringtheory.ring_polynomial(),
-          @ringtheory.ring_powerseries(),
-          @bool.conjunct2(subfield_generated_v1()),
+          @ringtheory.thm("ring_polynomial"),
+          @ringtheory.thm("ring_powerseries"),
+          @bool.conjunct2(thm_store.get("SUBFIELD_GENERATED")),
         ]),
       ),
       t814,
@@ -7706,18 +7142,18 @@ fn step_97() -> Unit raise {
         t812,
         t811,
       ]),
-      @ringtheory.poly_mul_const(),
+      @ringtheory.thm("POLY_MUL_CONST"),
     ),
   )
   let t810 = @simp.asm_rewrite_tac(
-    @list.List([@bool.conjunct2(@ringtheory.subring_generated_v1())]),
+    @list.List([@bool.conjunct2(@ringtheory.thm("SUBRING_GENERATED"))]),
   )
   let t809 = @tactics.x_gen_tac(@term_syntax.parse_term("(d : A)"))
-  let t808 = @simp.rewrite_tac(@list.List([@sets.in_univ()]))
-  let t806 = @tactics.match_mp_tac(@theorems.mono_exists())
+  let t808 = @simp.rewrite_tac(@list.List([@sets.thm("IN_UNIV")]))
+  let t806 = @tactics.match_mp_tac(@theorems.thm("MONO_EXISTS"))
   let t805 = @sets.set_tac(@list.List([]))
   let t804 = @simp.asm_simp_tac(
-    @list.List([@sets.finite_image(), @sets.finite_insert()]),
+    @list.List([@sets.thm("FINITE_IMAGE"), @sets.thm("FINITE_INSERT")]),
   )
   let t803 = @tactics.exists_tac(
     @term_syntax.parse_term("INSERT(ring_0((r : Ring[A])), IMAGE((p : ((V) -> Num) -> A), {(m : (V) -> Num) | !(p(m) == ring_0(r))}))"),
@@ -7725,7 +7161,7 @@ fn step_97() -> Unit raise {
   let t807 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(
-        @tactics.then_tac(@tactics.match_mp_tac(@sets.finite_subset()), t803),
+        @tactics.then_tac(@tactics.match_mp_tac(@sets.thm("FINITE_SUBSET")), t803),
         t804,
       ),
       t805,
@@ -7733,34 +7169,34 @@ fn step_97() -> Unit raise {
     t806,
   ])
   let t802 = @simp.asm_rewrite_tac(
-    @list.List([@sets.subset(), @sets.forall_in_image()]),
+    @list.List([@sets.thm("SUBSET"), @sets.thm("FORALL_IN_IMAGE")]),
   )
   let t799 = @term_syntax.parse_term("IMAGE((p : ((V) -> Num) -> A), UNIV)")
   let t800 = @term_syntax.parse_term("(s : (A) -> Bool)")
   let t801 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(r : Ring[A])"), t800, t799]),
-      finite_subset_subfield_generated_denominator(),
+      thm_store.get("FINITE_SUBSET_SUBFIELD_GENERATED_DENOMINATOR"),
     ),
   )
   let t798 = @tactics.repeat_tac(@tactics.strip_tac)
   let t797 = @simp.rewrite_tac(
-    @list.List([@bool.conjunct2(subfield_generated_v1())]),
+    @list.List([@bool.conjunct2(thm_store.get("SUBFIELD_GENERATED"))]),
   )
   let t796 = @simp.rewrite_tac(
-    @list.List([subring_generated_by_subfield_generated()]),
+    @list.List([thm_store.get("SUBRING_GENERATED_BY_SUBFIELD_GENERATED")]),
   )
-  let t795 = @simp.rewrite_tac(@list.List([@ringtheory.poly_vars()]))
+  let t795 = @simp.rewrite_tac(@list.List([@ringtheory.thm("poly_vars")]))
   let t794 = @simp.rewrite_tac(
     @list.List([
-      @ringtheory.poly_ring_v1(),
-      @ringtheory.ring_polynomial(),
-      @sets.in_elim_thm(),
-      @ringtheory.ring_powerseries(),
+      @ringtheory.thm("POLY_RING"),
+      @ringtheory.thm("ring_polynomial"),
+      @sets.thm("IN_ELIM_THM"),
+      @ringtheory.thm("ring_powerseries"),
     ]),
   )
   let t793 = @simp.rewrite_tac(
-    @list.List([@ringtheory.poly_subring_generated_clauses()]),
+    @list.List([@ringtheory.thm("POLY_SUBRING_GENERATED_CLAUSES")]),
   )
   let t850 = @tactics.then_tac(
     @tactics.then_tac(
@@ -7791,7 +7227,7 @@ fn step_97() -> Unit raise {
                                                       @simp.once_rewrite_tac(
                                                         @list.List([
                                                           @equal.gsym(
-                                                            subring_generated_by_subfield_generated(),
+                                                            thm_store.get("SUBRING_GENERATED_BY_SUBFIELD_GENERATED"),
                                                           ),
                                                         ]),
                                                       ),
@@ -7856,24 +7292,18 @@ fn step_97() -> Unit raise {
 }
 
 ///|
-/// `POLY_OVER_SUBFIELD_GENERATED_DENOMINATOR`
-pub fn poly_over_subfield_generated_denominator() -> @kernel.Thm {
-  thm_store.get("POLY_OVER_SUBFIELD_GENERATED_DENOMINATOR")
-}
-
-///|
 /// IN_SUBFIELD_GENERATED_FINITARY
 fn step_98() -> Unit raise {
   let t925 = @meson.asm_meson_tac(@list.List([]))
-  let t924 = @simp.rewrite_tac(@list.List([field_subfield_generated_units()]))
+  let t924 = @simp.rewrite_tac(@list.List([thm_store.get("FIELD_SUBFIELD_GENERATED_UNITS")]))
   let t923 = @simp.rewrite_tac(
-    @list.List([@equal.gsym(field_subfield_generated_alt())]),
+    @list.List([@equal.gsym(thm_store.get("FIELD_SUBFIELD_GENERATED_ALT"))]),
   )
-  let t922 = @tactics.match_mp_tac(subfield_generated_trivial())
+  let t922 = @tactics.match_mp_tac(thm_store.get("SUBFIELD_GENERATED_TRIVIAL"))
   let t921 = @list.List([
     @tactics.all_tac,
     @tactics.asm_tac(@sets.set_tac)(
-      @list.List([ring_carrier_subfield_generated_subset()]),
+      @list.List([thm_store.get("RING_CARRIER_SUBFIELD_GENERATED_SUBSET")]),
     ),
   ])
   let t920 = @tactics.subgoal_then(
@@ -7927,8 +7357,8 @@ fn step_98() -> Unit raise {
   )
   let t916 = @simp.asm_rewrite_tac(@list.List([]))
   let t915 = @tactics.x_gen_tac(@term_syntax.parse_term("(t : (A) -> Bool)"))
-  let t914 = @tactics.match_mp_tac(@theorems.mono_exists())
-  let t911 = @drule.match_mp(@ringtheory.in_subring_generated_finitary())
+  let t914 = @tactics.match_mp_tac(@theorems.thm("MONO_EXISTS"))
+  let t911 = @drule.match_mp(@ringtheory.thm("IN_SUBRING_GENERATED_FINITARY"))
   let t913 = @tactics.first_assum(fn(
     x912 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -8000,14 +7430,14 @@ fn step_98() -> Unit raise {
   let t907 = @tactics.disch_then(
     @tactics.x_choose_then(@term_syntax.parse_term("(u : A)"))(@tactics.strip_assume_tac),
   )
-  let t906 = @simp.rewrite_tac(@list.List([@class.not_imp()]))
+  let t906 = @simp.rewrite_tac(@list.List([@class.thm("NOT_IMP")]))
   let t904 = @simp.gen_rewrite_rule(
     fn(
       x903 : (@kernel.Term) -> @kernel.Thm raise,
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x903
     },
-    @list.List([@class.not_forall_thm()]),
+    @list.List([@class.thm("NOT_FORALL_THM")]),
   )
   let t926 = @tactics.then_tac(
     @tactics.then_tac(
@@ -8150,11 +7580,11 @@ fn step_98() -> Unit raise {
     t925,
   )
   let t897 = @simp.rewrite_tac(
-    @list.List([@ringtheory.ring_0_in_subring_generated()]),
+    @list.List([@ringtheory.thm("RING_0_IN_SUBRING_GENERATED")]),
   )
   let t898 = @tactics.then_tac(
     @simp.once_rewrite_tac(
-      @list.List([@equal.gsym(subring_generated_by_subfield_generated())]),
+      @list.List([@equal.gsym(thm_store.get("SUBRING_GENERATED_BY_SUBFIELD_GENERATED"))]),
     ),
     t897,
   )
@@ -8163,14 +7593,14 @@ fn step_98() -> Unit raise {
   let t895 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(r : Ring[A])"), t894]),
-      ring_carrier_subfield_generated_subset(),
+      thm_store.get("RING_CARRIER_SUBFIELD_GENERATED_SUBSET"),
     ),
   )
   let t899 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.rule_assum_tac(
-          @simp.rewrite_rule(@list.List([@ringtheory.trivial_ring()])),
+          @simp.rewrite_rule(@list.List([@ringtheory.thm("trivial_ring")])),
         ),
         t895,
       ),
@@ -8225,7 +7655,7 @@ fn step_98() -> Unit raise {
     }
   })
   let t889 = @simp.asm_rewrite_tac(
-    @list.List([@sets.finite_empty(), @sets.empty_subset()]),
+    @list.List([@sets.thm("FINITE_EMPTY"), @sets.thm("EMPTY_SUBSET")]),
   )
   let t927 = @list.List([
     @tactics.thenl(
@@ -8240,7 +7670,7 @@ fn step_98() -> Unit raise {
     ),
     t926,
   ])
-  let t888 = @simp.rewrite_tac(@list.List([@class.de_morgan_thm()]))
+  let t888 = @simp.rewrite_tac(@list.List([@class.thm("DE_MORGAN_THM")]))
   let t886 = @simp.gen_rewrite_rule(
     fn(
       x883 : (@kernel.Term) -> @kernel.Thm raise,
@@ -8248,7 +7678,7 @@ fn step_98() -> Unit raise {
       let s884 = @equal.rand_conv(x883)
       fn(x885 : @kernel.Term) -> @kernel.Thm raise { s884(x885) }
     },
-    @list.List([field_subfield_generated_units()]),
+    @list.List([thm_store.get("FIELD_SUBFIELD_GENERATED_UNITS")]),
   )
   let t928 = @tactics.thenl(
     @tactics.then_tac(
@@ -8329,32 +7759,32 @@ fn step_98() -> Unit raise {
   )
   let t879 = @meson.asm_meson_tac(
     @list.List([
-      @ringtheory.subring_generated_mono(),
-      @sets.subset(),
-      @sets.subset_union(),
+      @ringtheory.thm("SUBRING_GENERATED_MONO"),
+      @sets.thm("SUBSET"),
+      @sets.thm("SUBSET_UNION"),
     ]),
   )
   let t878 = @tactics.match_mp_tac(
-    @simp.rewrite_rule(@list.List([@sets.subset()]))(
-      subring_subset_subfield_generated(),
+    @simp.rewrite_rule(@list.List([@sets.thm("SUBSET")]))(
+      thm_store.get("SUBRING_SUBSET_SUBFIELD_GENERATED"),
     ),
   )
   let t877 = @list.List([
     @meson.asm_meson_tac(
-      @list.List([field_subfield_generated_mono(), @sets.union_subset()]),
+      @list.List([thm_store.get("FIELD_SUBFIELD_GENERATED_MONO"), @sets.thm("UNION_SUBSET")]),
     ),
     @tactics.all_tac,
   ])
-  let t876 = @tactics.match_mp_tac(ring_div_in_subfield_generated())
+  let t876 = @tactics.match_mp_tac(thm_store.get("RING_DIV_IN_SUBFIELD_GENERATED"))
   let t875 = @simp.expand_tac("x")
   let t874 = @simp.asm_rewrite_tac(
-    @list.List([@sets.finite_union(), @sets.union_subset()]),
+    @list.List([@sets.thm("FINITE_UNION"), @sets.thm("UNION_SUBSET")]),
   )
   let t873 = @tactics.exists_tac(@term_syntax.parse_term("UNION((t : (A) -> Bool), (u : (A) -> Bool))"))
   let t872 = @tactics.x_gen_tac(@term_syntax.parse_term("(u : (A) -> Bool)"))
   let t871 = @tactics.x_gen_tac(@term_syntax.parse_term("(t : (A) -> Bool)"))
   let t870 = @simp.asm_rewrite_tac(
-    @list.List([@theorems.left_imp_exists_thm()]),
+    @list.List([@theorems.thm("LEFT_IMP_EXISTS_THM")]),
   )
   let t866 = @term_syntax.parse_term("(y : A)")
   let t867 = @term_syntax.parse_term("(s : (A) -> Bool)")
@@ -8436,7 +7866,7 @@ fn step_98() -> Unit raise {
             fn(x861 : @kernel.Thm) -> @kernel.Thm raise {
               @bool.ispecl(x860, x861)
             }
-          })(x862)(@ringtheory.in_subring_generated_finitary())
+          })(x862)(@ringtheory.thm("IN_SUBRING_GENERATED_FINITARY"))
         })(x863),
       )
     },
@@ -8448,7 +7878,7 @@ fn step_98() -> Unit raise {
     @list.List([@term_syntax.parse_term("(y : A)"), t855]),
   )
   let t854 = @simp.asm_rewrite_tac(
-    @list.List([@theorems.left_imp_exists_thm()]),
+    @list.List([@theorems.thm("LEFT_IMP_EXISTS_THM")]),
   )
   let t852 = @term_syntax.parse_term("(x : A)")
   let t853 = @term_syntax.parse_term("(s : (A) -> Bool)")
@@ -8478,7 +7908,7 @@ fn step_98() -> Unit raise {
                                               t853,
                                               t852,
                                             ]),
-                                            subfield_generated_quotients(),
+                                            thm_store.get("SUBFIELD_GENERATED_QUOTIENTS"),
                                           ),
                                         ),
                                         t854,
@@ -8535,18 +7965,12 @@ fn step_98() -> Unit raise {
 }
 
 ///|
-/// `IN_SUBFIELD_GENERATED_FINITARY`
-pub fn in_subfield_generated_finitary() -> @kernel.Thm {
-  thm_store.get("IN_SUBFIELD_GENERATED_FINITARY")
-}
-
-///|
 /// PRIME_SUBFIELD_MINIMAL
 fn step_99() -> Unit raise {
   let t932 = @meson.asm_meson_tac(
-    @list.List([in_subfield_0(), @sets.sing_subset()]),
+    @list.List([thm_store.get("IN_SUBFIELD_0"), @sets.thm("SING_SUBSET")]),
   )
-  let t931 = @tactics.match_mp_tac(subfield_generated_minimal())
+  let t931 = @tactics.match_mp_tac(thm_store.get("SUBFIELD_GENERATED_MINIMAL"))
   let t933 = @tactics.then_tac(
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t931),
     t932,
@@ -8560,22 +7984,16 @@ fn step_99() -> Unit raise {
 }
 
 ///|
-/// `PRIME_SUBFIELD_MINIMAL`
-pub fn prime_subfield_minimal() -> @kernel.Thm {
-  thm_store.get("PRIME_SUBFIELD_MINIMAL")
-}
-
-///|
 /// PRIME_SUBFIELD_EQ_SUBRING
 fn step_100() -> Unit raise {
-  let t935 = @meson.meson_tac(@list.List([subring_eq_subfield_generated()]))
-  let t934 = @equal.gsym(@ringtheory.field_prime_subring())
+  let t935 = @meson.meson_tac(@list.List([thm_store.get("SUBRING_EQ_SUBFIELD_GENERATED")]))
+  let t934 = @equal.gsym(@ringtheory.thm("FIELD_PRIME_SUBRING"))
   let t936 = @tactics.then_tac(
     @simp.rewrite_tac(
       @list.List([
-        @equal.gsym(@ringtheory.ring_carrier_subring_generated_0()),
+        @equal.gsym(@ringtheory.thm("RING_CARRIER_SUBRING_GENERATED_0")),
         t934,
-        @ringtheory.subring_generated_by_subring_generated(),
+        @ringtheory.thm("SUBRING_GENERATED_BY_SUBRING_GENERATED"),
       ]),
     ),
     t935,
@@ -8589,19 +8007,13 @@ fn step_100() -> Unit raise {
 }
 
 ///|
-/// `PRIME_SUBFIELD_EQ_SUBRING`
-pub fn prime_subfield_eq_subring() -> @kernel.Thm {
-  thm_store.get("PRIME_SUBFIELD_EQ_SUBRING")
-}
-
-///|
 /// FROBENIUS_FIXED_FIELD
 fn step_101() -> Unit raise {
   let t937 = @simp.simp_tac(
     @list.List([
-      prime_subfield_eq_subring(),
-      @ringtheory.frobenius_fixed(),
-      @ringtheory.field_imp_integral_domain(),
+      thm_store.get("PRIME_SUBFIELD_EQ_SUBRING"),
+      @ringtheory.thm("FROBENIUS_FIXED"),
+      @ringtheory.thm("FIELD_IMP_INTEGRAL_DOMAIN"),
     ]),
   )
   thm_store.set("FROBENIUS_FIXED_FIELD",
@@ -8610,12 +8022,6 @@ fn step_101() -> Unit raise {
       t937,
     ),
   )
-}
-
-///|
-/// `FROBENIUS_FIXED_FIELD`
-pub fn frobenius_fixed_field() -> @kernel.Thm {
-  thm_store.get("FROBENIUS_FIXED_FIELD")
 }
 
 ///|
@@ -8629,15 +8035,9 @@ fn step_102() -> Unit raise {
 }
 
 ///|
-/// `field_extension`
-pub fn field_extension() -> @kernel.Thm {
-  thm_store.get("field_extension")
-}
-
-///|
 /// FIELD_EXTENSION_IMP_MONOMORPHISM
 fn step_103() -> Unit raise {
-  let t938 = @simp.simp_tac(@list.List([field_extension()]))
+  let t938 = @simp.simp_tac(@list.List([thm_store.get("field_extension")]))
   thm_store.set("FIELD_EXTENSION_IMP_MONOMORPHISM",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], field_extension((k, l), h) → ring_monomorphism((k, l), h)"),
@@ -8647,16 +8047,10 @@ fn step_103() -> Unit raise {
 }
 
 ///|
-/// `FIELD_EXTENSION_IMP_MONOMORPHISM`
-pub fn field_extension_imp_monomorphism() -> @kernel.Thm {
-  thm_store.get("FIELD_EXTENSION_IMP_MONOMORPHISM")
-}
-
-///|
 /// FIELD_EXTENSION_IMP_HOMOMORPHISM
 fn step_104() -> Unit raise {
   let t939 = @simp.simp_tac(
-    @list.List([field_extension(), @ringtheory.ring_monomorphism()]),
+    @list.List([thm_store.get("field_extension"), @ringtheory.thm("ring_monomorphism")]),
   )
   thm_store.set("FIELD_EXTENSION_IMP_HOMOMORPHISM",
     @tactics.prove(
@@ -8667,18 +8061,12 @@ fn step_104() -> Unit raise {
 }
 
 ///|
-/// `FIELD_EXTENSION_IMP_HOMOMORPHISM`
-pub fn field_extension_imp_homomorphism() -> @kernel.Thm {
-  thm_store.get("FIELD_EXTENSION_IMP_HOMOMORPHISM")
-}
-
-///|
 /// FIELD_EXTENSION_IMP_SUBSET
 fn step_105() -> Unit raise {
   let t940 = @meson.meson_tac(
     @list.List([
-      field_extension_imp_homomorphism(),
-      @ringtheory.ring_homomorphism(),
+      thm_store.get("FIELD_EXTENSION_IMP_HOMOMORPHISM"),
+      @ringtheory.thm("ring_homomorphism"),
     ]),
   )
   thm_store.set("FIELD_EXTENSION_IMP_SUBSET",
@@ -8690,21 +8078,15 @@ fn step_105() -> Unit raise {
 }
 
 ///|
-/// `FIELD_EXTENSION_IMP_SUBSET`
-pub fn field_extension_imp_subset() -> @kernel.Thm {
-  thm_store.get("FIELD_EXTENSION_IMP_SUBSET")
-}
-
-///|
 /// FIELD_EXTENSION_CARRIER
 fn step_106() -> Unit raise {
   let t941 = @sets.set_tac(@list.List([]))
   let t942 = @tactics.then_tac(
     @simp.rewrite_tac(
       @list.List([
-        field_extension(),
-        @ringtheory.ring_monomorphism(),
-        @ringtheory.ring_homomorphism(),
+        thm_store.get("field_extension"),
+        @ringtheory.thm("ring_monomorphism"),
+        @ringtheory.thm("ring_homomorphism"),
       ]),
     ),
     t941,
@@ -8718,18 +8100,12 @@ fn step_106() -> Unit raise {
 }
 
 ///|
-/// `FIELD_EXTENSION_CARRIER`
-pub fn field_extension_carrier() -> @kernel.Thm {
-  thm_store.get("FIELD_EXTENSION_CARRIER")
-}
-
-///|
 /// FIELD_EXTENSION_FROM_SUBRING_GENERATED
 fn step_107() -> Unit raise {
   let t943 = @simp.simp_tac(
     @list.List([
-      field_extension(),
-      @ringtheory.ring_monomorphism_from_subring_generated(),
+      thm_store.get("field_extension"),
+      @ringtheory.thm("RING_MONOMORPHISM_FROM_SUBRING_GENERATED"),
     ]),
   )
   thm_store.set("FIELD_EXTENSION_FROM_SUBRING_GENERATED",
@@ -8741,17 +8117,11 @@ fn step_107() -> Unit raise {
 }
 
 ///|
-/// `FIELD_EXTENSION_FROM_SUBRING_GENERATED`
-pub fn field_extension_from_subring_generated() -> @kernel.Thm {
-  thm_store.get("FIELD_EXTENSION_FROM_SUBRING_GENERATED")
-}
-
-///|
 /// FIELD_EXTENSION_EQ
 fn step_108() -> Unit raise {
-  let t944 = @meson.meson_tac(@list.List([@ringtheory.ring_monomorphism_eq()]))
+  let t944 = @meson.meson_tac(@list.List([@ringtheory.thm("RING_MONOMORPHISM_EQ")]))
   let t945 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([field_extension()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("field_extension")])),
     t944,
   )
   thm_store.set("FIELD_EXTENSION_EQ",
@@ -8763,16 +8133,10 @@ fn step_108() -> Unit raise {
 }
 
 ///|
-/// `FIELD_EXTENSION_EQ`
-pub fn field_extension_eq() -> @kernel.Thm {
-  thm_store.get("FIELD_EXTENSION_EQ")
-}
-
-///|
 /// FIELD_EXTENSION_REFL
 fn step_109() -> Unit raise {
   let t946 = @simp.rewrite_tac(
-    @list.List([field_extension(), @ringtheory.ring_monomorphism_i()]),
+    @list.List([thm_store.get("field_extension"), @ringtheory.thm("RING_MONOMORPHISM_I")]),
   )
   thm_store.set("FIELD_EXTENSION_REFL",
     @tactics.prove(
@@ -8783,19 +8147,13 @@ fn step_109() -> Unit raise {
 }
 
 ///|
-/// `FIELD_EXTENSION_REFL`
-pub fn field_extension_refl() -> @kernel.Thm {
-  thm_store.get("FIELD_EXTENSION_REFL")
-}
-
-///|
 /// FIELD_EXTENSION_TRANS
 fn step_110() -> Unit raise {
   let t947 = @meson.meson_tac(
-    @list.List([@ringtheory.ring_monomorphism_compose()]),
+    @list.List([@ringtheory.thm("RING_MONOMORPHISM_COMPOSE")]),
   )
   let t948 = @tactics.then_tac(
-    @simp.simp_tac(@list.List([field_extension()])),
+    @simp.simp_tac(@list.List([thm_store.get("field_extension")])),
     t947,
   )
   thm_store.set("FIELD_EXTENSION_TRANS",
@@ -8807,16 +8165,10 @@ fn step_110() -> Unit raise {
 }
 
 ///|
-/// `FIELD_EXTENSION_TRANS`
-pub fn field_extension_trans() -> @kernel.Thm {
-  thm_store.get("FIELD_EXTENSION_TRANS")
-}
-
-///|
 /// FIELD_EXTENSION_TRANS_I
 fn step_111() -> Unit raise {
-  let t955 = @simp.rewrite_tac(@list.List([@trivia.i_o_id()]))
-  let t952 = @drule.match_mp(field_extension_trans())
+  let t955 = @simp.rewrite_tac(@list.List([@trivia.thm("I_O_ID")]))
+  let t952 = @drule.match_mp(thm_store.get("FIELD_EXTENSION_TRANS"))
   let t954 = @tactics.disch_then(fn(
     x953 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -8898,23 +8250,17 @@ fn step_111() -> Unit raise {
 }
 
 ///|
-/// `FIELD_EXTENSION_TRANS_I`
-pub fn field_extension_trans_i() -> @kernel.Thm {
-  thm_store.get("FIELD_EXTENSION_TRANS_I")
-}
-
-///|
 /// FIELD_EXTENSION_ISOMORPHISM
 fn step_112() -> Unit raise {
   let t957 = @meson.meson_tac(
     @list.List([
-      @ringtheory.isomorphic_ring_fieldness(),
-      @ringtheory.isomorphic_ring(),
-      @ringtheory.ring_isomorphism_imp_monomorphism(),
+      @ringtheory.thm("ISOMORPHIC_RING_FIELDNESS"),
+      @ringtheory.thm("isomorphic_ring"),
+      @ringtheory.thm("RING_ISOMORPHISM_IMP_MONOMORPHISM"),
     ]),
   )
   let t958 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([field_extension()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("field_extension")])),
     t957,
   )
   thm_store.set("FIELD_EXTENSION_ISOMORPHISM",
@@ -8926,33 +8272,27 @@ fn step_112() -> Unit raise {
 }
 
 ///|
-/// `FIELD_EXTENSION_ISOMORPHISM`
-pub fn field_extension_isomorphism() -> @kernel.Thm {
-  thm_store.get("FIELD_EXTENSION_ISOMORPHISM")
-}
-
-///|
 /// FIELD_EXTENSION_SUBRING_GENERATED
 fn step_113() -> Unit raise {
-  let t962 = @simp.rewrite_tac(@list.List([@theorems.conj_aci()]))
+  let t962 = @simp.rewrite_tac(@list.List([@theorems.thm("CONJ_ACI")]))
   let t961 = @simp.rewrite_tac(
-    @list.List([@ringtheory.subring_generated_by_subring_generated()]),
+    @list.List([@ringtheory.thm("SUBRING_GENERATED_BY_SUBRING_GENERATED")]),
   )
   let t960 = @simp.rewrite_tac(
     @list.List([
-      @simp.rewrite_rule(@list.List([@equal.gsym(@trivia.i_def())]))(
-        @ringtheory.ring_monomorphism_inclusion(),
+      @simp.rewrite_rule(@list.List([@equal.gsym(@trivia.thm("I_DEF"))]))(
+        @ringtheory.thm("RING_MONOMORPHISM_INCLUSION"),
       ),
     ]),
   )
   let t959 = @simp.rewrite_tac(
-    @list.List([@ringtheory.subring_subring_generated()]),
+    @list.List([@ringtheory.thm("SUBRING_SUBRING_GENERATED")]),
   )
   let t963 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.then_tac(
-          @simp.rewrite_tac(@list.List([field_extension(), subfield_of()])),
+          @simp.rewrite_tac(@list.List([thm_store.get("field_extension"), thm_store.get("subfield_of")])),
           t959,
         ),
         t960,
@@ -8970,19 +8310,13 @@ fn step_113() -> Unit raise {
 }
 
 ///|
-/// `FIELD_EXTENSION_SUBRING_GENERATED`
-pub fn field_extension_subring_generated() -> @kernel.Thm {
-  thm_store.get("FIELD_EXTENSION_SUBRING_GENERATED")
-}
-
-///|
 /// FIELD_EXTENSION_INTO_SUBRING_GENERATED
 fn step_114() -> Unit raise {
   let t964 = @simp.simp_tac(
-    @list.List([@ringtheory.ring_monomorphism_into_subring()]),
+    @list.List([@ringtheory.thm("RING_MONOMORPHISM_INTO_SUBRING")]),
   )
   let t965 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([field_extension(), subfield_of()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("field_extension"), thm_store.get("subfield_of")])),
     t964,
   )
   thm_store.set("FIELD_EXTENSION_INTO_SUBRING_GENERATED",
@@ -8994,19 +8328,13 @@ fn step_114() -> Unit raise {
 }
 
 ///|
-/// `FIELD_EXTENSION_INTO_SUBRING_GENERATED`
-pub fn field_extension_into_subring_generated() -> @kernel.Thm {
-  thm_store.get("FIELD_EXTENSION_INTO_SUBRING_GENERATED")
-}
-
-///|
 /// FIELD_EXTENSION_INTO_SUBFIELD_GENERATED
 fn step_115() -> Unit raise {
   let t966 = @meson.meson_tac(
     @list.List([
-      subring_eq_subfield_generated(),
-      subfield_of(),
-      field_extension_into_subring_generated(),
+      thm_store.get("SUBRING_EQ_SUBFIELD_GENERATED"),
+      thm_store.get("subfield_of"),
+      thm_store.get("FIELD_EXTENSION_INTO_SUBRING_GENERATED"),
     ]),
   )
   thm_store.set("FIELD_EXTENSION_INTO_SUBFIELD_GENERATED",
@@ -9018,18 +8346,12 @@ fn step_115() -> Unit raise {
 }
 
 ///|
-/// `FIELD_EXTENSION_INTO_SUBFIELD_GENERATED`
-pub fn field_extension_into_subfield_generated() -> @kernel.Thm {
-  thm_store.get("FIELD_EXTENSION_INTO_SUBFIELD_GENERATED")
-}
-
-///|
 /// KRONECKER_FIELD_EXTENSION
 fn step_116() -> Unit raise {
   let t997 = @meson.asm_meson_tac(
     @list.List([
-      @ringtheory.ring_unit_not_in_prime_ideal(),
-      @ringtheory.maximal_imp_prime_ideal(),
+      @ringtheory.thm("RING_UNIT_NOT_IN_PRIME_IDEAL"),
+      @ringtheory.thm("MAXIMAL_IMP_PRIME_IDEAL"),
     ]),
   )
   let t994 = @term_syntax.parse_term("(x : A)")
@@ -9037,7 +8359,7 @@ fn step_116() -> Unit raise {
   let t996 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(k : Ring[A])"), t995, t994]),
-      @ringtheory.ring_unit_poly_const(),
+      @ringtheory.thm("RING_UNIT_POLY_CONST"),
     ),
   )
   let t993 = @tactics.repeat_tac(@tactics.disch_tac)
@@ -9047,15 +8369,15 @@ fn step_116() -> Unit raise {
   let t990 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(k : Ring[A])"), t989]),
-      @ringtheory.field_unit(),
+      @ringtheory.thm("FIELD_UNIT"),
     ),
   )
   let t988 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.quotient_ring_0(),
-      @trivia.o_thm(),
-      @ringtheory.ring_coset_eq_ideal(),
-      @ringtheory.poly_const_v1(),
+      @ringtheory.thm("QUOTIENT_RING_0"),
+      @trivia.thm("o_THM"),
+      @ringtheory.thm("RING_COSET_EQ_IDEAL"),
+      @ringtheory.thm("POLY_CONST"),
     ]),
   )
   let t987 = @tactics.disch_then(
@@ -9156,10 +8478,10 @@ fn step_116() -> Unit raise {
   )
   let t980 = @tactics.x_gen_tac(@term_syntax.parse_term("(x : A)"))
   let t978 = @simp.asm_simp_tac(
-    @list.List([@ringtheory.ring_homomorphism_ring_coset()]),
+    @list.List([@ringtheory.thm("RING_HOMOMORPHISM_RING_COSET")]),
   )
   let t977 = @simp.rewrite_tac(
-    @list.List([@ringtheory.ring_homomorphism_poly_const()]),
+    @list.List([@ringtheory.thm("RING_HOMOMORPHISM_POLY_CONST")]),
   )
   let t976 = @tactics.exists_tac(
     @term_syntax.parse_term("(poly_ring : (Ring[A], (Unit) -> Bool) -> Ring[((Unit) -> Num) -> A])((k : Ring[A]), (UNIV : (Unit) -> Bool))"),
@@ -9168,7 +8490,7 @@ fn step_116() -> Unit raise {
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.then_tac(
-          @tactics.match_mp_tac(@ringtheory.ring_homomorphism_compose()),
+          @tactics.match_mp_tac(@ringtheory.thm("RING_HOMOMORPHISM_COMPOSE")),
           t976,
         ),
         t977,
@@ -9178,10 +8500,10 @@ fn step_116() -> Unit raise {
     @tactics.all_tac,
   ])
   let t975 = @simp.rewrite_tac(
-    @list.List([@ringtheory.ring_monomorphism_alt()]),
+    @list.List([@ringtheory.thm("RING_MONOMORPHISM_ALT")]),
   )
-  let t974 = @simp.asm_simp_tac(@list.List([@ringtheory.field_quotient_ring()]))
-  let t971 = @drule.match_mp(@ringtheory.maximal_imp_ring_ideal())
+  let t974 = @simp.asm_simp_tac(@list.List([@ringtheory.thm("FIELD_QUOTIENT_RING")]))
+  let t971 = @drule.match_mp(@ringtheory.thm("MAXIMAL_IMP_RING_IDEAL"))
   let t973 = @tactics.first_assum(fn(
     x972 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -9250,7 +8572,7 @@ fn step_116() -> Unit raise {
       }
     })(t971(x972))
   })
-  let t967 = @simp.asm_rewrite_tac(@list.List([field_extension()]))
+  let t967 = @simp.asm_rewrite_tac(@list.List([thm_store.get("field_extension")]))
   let t998 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -9306,55 +8628,49 @@ fn step_116() -> Unit raise {
 }
 
 ///|
-/// `KRONECKER_FIELD_EXTENSION`
-pub fn kronecker_field_extension() -> @kernel.Thm {
-  thm_store.get("KRONECKER_FIELD_EXTENSION")
-}
-
-///|
 /// KRONECKER_SIMPLE_FIELD_EXTENSION
 fn step_117() -> Unit raise {
   let t1145 = @simp.asm_simp_tac(
-    @list.List([@ringtheory.in_ideal_generated_sing()]),
+    @list.List([@ringtheory.thm("IN_IDEAL_GENERATED_SING")]),
   )
   let t1144 = @simp.expand_tac("j")
   let t1143 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.poly_const_0(),
-      @ringtheory.poly_clauses(),
-      @ringtheory.ring_sub_rzero(),
+      @ringtheory.thm("POLY_CONST_0"),
+      @ringtheory.thm("POLY_CLAUSES"),
+      @ringtheory.thm("RING_SUB_RZERO"),
     ]),
   )
   let t1142 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.ring_coset_eq(),
-      @ringtheory.poly_const_v1(),
-      @ringtheory.ring_0_v1(),
-      @ringtheory.maximal_imp_ring_ideal(),
+      @ringtheory.thm("RING_COSET_EQ"),
+      @ringtheory.thm("POLY_CONST"),
+      @ringtheory.thm("RING_0"),
+      @ringtheory.thm("MAXIMAL_IMP_RING_IDEAL"),
     ]),
   )
   let t1141 = @simp.asm_simp_tac(
     @list.List([
-      @trivia.eta_one(),
-      @ringtheory.poly_extend_id(),
-      @class.eta_ax(),
+      @trivia.thm("ETA_ONE"),
+      @ringtheory.thm("POLY_EXTEND_ID"),
+      @class.thm("ETA_AX"),
     ]),
   )
   let t1138 = @term_syntax.parse_term("(UNIV : (Unit) -> Bool)")
   let t1139 = @bool.ispecl(
     @list.List([@term_syntax.parse_term("(k : Ring[A])"), t1138]),
-    @ringtheory.ring_homomorphism_poly_const(),
+    @ringtheory.thm("RING_HOMOMORPHISM_POLY_CONST"),
   )
   let t1140 = @simp.rewrite_tac(
     @list.List([
-      @equal.gsym(@drule.match_mp(@ringtheory.poly_extend_evaluate())(t1139)),
+      @equal.gsym(@drule.match_mp(@ringtheory.thm("POLY_EXTEND_EVALUATE"))(t1139)),
     ]),
   )
-  let t1137 = @simp.rewrite_tac(@list.List([@ringtheory.poly_eval()]))
-  let t1136 = @simp.rewrite_tac(@list.List([@trivia.o_thm()]))
+  let t1137 = @simp.rewrite_tac(@list.List([@ringtheory.thm("poly_eval")]))
+  let t1136 = @simp.rewrite_tac(@list.List([@trivia.thm("o_THM")]))
   let t1135 = @simp.expand_tac("h")
-  let t1132 = @drule.match_mp(@ringtheory.ring_monomorphism_imp_homomorphism())
-  let t1130 = @drule.match_mp(@ringtheory.ring_homomorphism_0())
+  let t1132 = @drule.match_mp(@ringtheory.thm("RING_MONOMORPHISM_IMP_HOMOMORPHISM"))
+  let t1130 = @drule.match_mp(@ringtheory.thm("RING_HOMOMORPHISM_0"))
   let t1134 = @tactics.first_assum(fn(
     x1133 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -9536,17 +8852,17 @@ fn step_117() -> Unit raise {
     })(@equal.sym(x1123))
   })
   let t1119 = @simp.asm_rewrite_tac(
-    @list.List([@ringtheory.ring_homomorphism_poly_const()]),
+    @list.List([@ringtheory.thm("RING_HOMOMORPHISM_POLY_CONST")]),
   )
   let t1118 = @tactics.exists_tac(@term_syntax.parse_term("(k : Ring[A])"))
   let t1117 = @tactics.match_mp_tac(
-    @ringtheory.in_ring_polynomial_carrier_compose(),
+    @ringtheory.thm("IN_RING_POLYNOMIAL_CARRIER_COMPOSE"),
   )
   let t1125 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.then_tac(
-          @simp.rewrite_tac(@list.List([@ringtheory.poly_var_univ()])),
+          @simp.rewrite_tac(@list.List([@ringtheory.thm("POLY_VAR_UNIV")])),
           t1117,
         ),
         t1118,
@@ -9725,7 +9041,7 @@ fn step_117() -> Unit raise {
     }
   })
   let t1103 = @simp.rewrite_tac(
-    @list.List([@equal.gsym(@trivia.o_assoc()), @trivia.o_thm()]),
+    @list.List([@equal.gsym(@trivia.thm("o_ASSOC")), @trivia.thm("o_THM")]),
   )
   let t1102 = @tactics.map_every(
     fn(
@@ -9776,10 +9092,10 @@ fn step_117() -> Unit raise {
     },
     @list.List(["h", "z"]),
   )
-  let t1098 = @simp.asm_rewrite_tac(@list.List([@theorems.imp_imp()]))
+  let t1098 = @simp.asm_rewrite_tac(@list.List([@theorems.thm("IMP_IMP")]))
   let t1095 = @drule.match_mp(
-    @simp.rewrite_rule(@list.List([@theorems.imp_conj()]))(
-      @ringtheory.poly_eval_homomorphic_image(),
+    @simp.rewrite_rule(@list.List([@theorems.thm("IMP_CONJ")]))(
+      @ringtheory.thm("POLY_EVAL_HOMOMORPHIC_IMAGE"),
     ),
   )
   let t1097 = @tactics.disch_then(fn(
@@ -9850,8 +9166,8 @@ fn step_117() -> Unit raise {
       }
     })(t1095(x1096))
   })
-  let t1089 = @drule.match_mp(@ringtheory.maximal_imp_ring_ideal())
-  let t1087 = @drule.match_mp(@ringtheory.ring_homomorphism_ring_coset())
+  let t1089 = @drule.match_mp(@ringtheory.thm("MAXIMAL_IMP_RING_IDEAL"))
+  let t1087 = @drule.match_mp(@ringtheory.thm("RING_HOMOMORPHISM_RING_COSET"))
   let t1091 = @tactics.first_assum(fn(
     x1090 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -9943,25 +9259,25 @@ fn step_117() -> Unit raise {
     })(t1089(x1090))
   })
   let t1082 = @simp.simp_tac(
-    @list.List([@ringtheory.poly_var_univ(), @ringtheory.poly_const_v1()]),
+    @list.List([@ringtheory.thm("POLY_VAR_UNIV"), @ringtheory.thm("POLY_CONST")]),
   )
   let t1081 = @simp.rewrite_tac(
     @list.List([
-      @sets.subset(),
-      @sets.forall_in_insert(),
-      @sets.forall_in_image(),
+      @sets.thm("SUBSET"),
+      @sets.thm("FORALL_IN_INSERT"),
+      @sets.thm("FORALL_IN_IMAGE"),
     ]),
   )
   let t1080 = @tactics.disch_then(@tactics.match_mp_tac)
   let t1079 = @simp.asm_rewrite_tac(
     @list.List([
-      @ringtheory.poly_subring_generated_1(),
-      @ringtheory.subring_generated_ring_carrier(),
+      @ringtheory.thm("POLY_SUBRING_GENERATED_1"),
+      @ringtheory.thm("SUBRING_GENERATED_RING_CARRIER"),
     ]),
   )
   let t1076 = @drule.match_mp(
-    @simp.rewrite_rule(@list.List([@theorems.imp_conj()]))(
-      @ringtheory.subring_generated_by_homomorphic_image(),
+    @simp.rewrite_rule(@list.List([@theorems.thm("IMP_CONJ")]))(
+      @ringtheory.thm("SUBRING_GENERATED_BY_HOMOMORPHIC_IMAGE"),
     ),
   )
   let t1073 = @term_syntax.parse_term("INSERT(poly_var((k : Ring[A]), one), IMAGE(poly_const(k), ring_carrier(k)))")
@@ -10152,10 +9468,10 @@ fn step_117() -> Unit raise {
     ),
   )
   let t1062 = @simp.asm_rewrite_tac(
-    @list.List([@ringtheory.ring_epimorphism()]),
+    @list.List([@ringtheory.thm("ring_epimorphism")]),
   )
-  let t1059 = @drule.match_mp(@ringtheory.maximal_imp_ring_ideal())
-  let t1057 = @drule.match_mp(@ringtheory.ring_epimorphism_ring_coset())
+  let t1059 = @drule.match_mp(@ringtheory.thm("MAXIMAL_IMP_RING_IDEAL"))
+  let t1057 = @drule.match_mp(@ringtheory.thm("RING_EPIMORPHISM_RING_COSET"))
   let t1061 = @tactics.first_assum(fn(
     x1060 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -10248,8 +9564,8 @@ fn step_117() -> Unit raise {
   })
   let t1053 = @simp.rewrite_tac(
     @list.List([
-      @sets.image_o(),
-      @equal.gsym(@bool.conjunct2(@sets.image_clauses())),
+      @sets.thm("IMAGE_o"),
+      @equal.gsym(@bool.conjunct2(@sets.thm("IMAGE_CLAUSES"))),
     ]),
   )
   let t1052 = @tactics.map_every(
@@ -10313,7 +9629,7 @@ fn step_117() -> Unit raise {
                     @tactics.then_tac(
                       @tactics.then_tac(
                         @simp.rewrite_tac(
-                          @list.List([@ringtheory.subring_generated_eq()]),
+                          @list.List([@ringtheory.thm("SUBRING_GENERATED_EQ")]),
                         ),
                         t1052,
                       ),
@@ -10339,38 +9655,38 @@ fn step_117() -> Unit raise {
   ])
   let t1047 = @meson.asm_meson_tac(
     @list.List([
-      @ringtheory.ring_monomorphism_alt(),
-      @ringtheory.poly_eval_v1(),
-      @ringtheory.poly_eval_homomorphic_image(),
+      @ringtheory.thm("RING_MONOMORPHISM_ALT"),
+      @ringtheory.thm("POLY_EVAL"),
+      @ringtheory.thm("POLY_EVAL_HOMOMORPHIC_IMAGE"),
     ]),
   )
   let t1048 = @list.List([
-    @tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.in_image()])), t1047),
+    @tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.thm("IN_IMAGE")])), t1047),
     @tactics.all_tac,
   ])
   let t1046 = @tactics.match_mp_tac(
     @class.taut(@term_syntax.parse_term("((p : Bool) → !(r : Bool)) && (q : Bool) && r → !p && q && r")),
   )
   let t1045 = @simp.asm_rewrite_tac(@list.List([]))
-  let t1044 = @simp.asm_rewrite_tac(@list.List([field_extension()]))
+  let t1044 = @simp.asm_rewrite_tac(@list.List([thm_store.get("field_extension")]))
   let t1042 = @term_syntax.parse_term("(j : (((Unit) -> Num) -> A) -> Bool)")
   let t1043 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(k : Ring[A])"), t1042]),
-      kronecker_field_extension(),
+      thm_store.get("KRONECKER_FIELD_EXTENSION"),
     ),
   )
   let t1040 = @simp.asm_rewrite_tac(@list.List([]))
-  let t1039 = @simp.rewrite_tac(@list.List([@ringtheory.poly_var_univ()]))
-  let t1038 = @tactics.match_mp_tac(@sets.fun_in_image())
+  let t1039 = @simp.rewrite_tac(@list.List([@ringtheory.thm("POLY_VAR_UNIV")]))
+  let t1038 = @tactics.match_mp_tac(@sets.thm("FUN_IN_IMAGE"))
   let t1037 = @simp.rewrite_tac(
-    @list.List([@sets.simple_image(), @class.eta_ax()]),
+    @list.List([@sets.thm("SIMPLE_IMAGE"), @class.thm("ETA_AX")]),
   )
   let t1036 = @simp.expand_tac("z")
   let t1035 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.quotient_ring_v1(),
-      @ringtheory.maximal_imp_ring_ideal(),
+      @ringtheory.thm("QUOTIENT_RING"),
+      @ringtheory.thm("MAXIMAL_IMP_RING_IDEAL"),
     ]),
   )
   let t1041 = @list.List([
@@ -10493,13 +9809,13 @@ fn step_117() -> Unit raise {
   )
   let t1026 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.integral_domain_prime_imp_irreducible(),
-      @ringtheory.integral_domain_poly_ring(),
-      @ringtheory.field_imp_integral_domain(),
+      @ringtheory.thm("INTEGRAL_DOMAIN_PRIME_IMP_IRREDUCIBLE"),
+      @ringtheory.thm("INTEGRAL_DOMAIN_POLY_RING"),
+      @ringtheory.thm("FIELD_IMP_INTEGRAL_DOMAIN"),
     ]),
   )
   let t1025 = @simp.asm_simp_tac(
-    @list.List([@ringtheory.maximal_ideal_sing(), @ringtheory.pid_poly_ring()]),
+    @list.List([@ringtheory.thm("MAXIMAL_IDEAL_SING"), @ringtheory.thm("PID_POLY_RING")]),
   )
   let t1027 = @list.List([
     @tactics.then_tac(@tactics.then_tac(@simp.expand_tac("j"), t1025), t1026),
@@ -10618,14 +9934,14 @@ fn step_117() -> Unit raise {
     ]),
   )
   let t1010 = @list.List([
-    @meson.asm_meson_tac(@list.List([@ringtheory.ring_prime()])),
+    @meson.asm_meson_tac(@list.List([@ringtheory.thm("ring_prime")])),
     @tactics.all_tac,
   ])
   let t1009 = @class.asm_cases_tac(
     @term_syntax.parse_term("(q : ((Unit) -> Num) -> A) == ring_0(poly_ring((k : Ring[A]), UNIV))"),
   )
   let t1008 = @list.List([
-    @meson.asm_meson_tac(@list.List([@ringtheory.ring_prime()])),
+    @meson.asm_meson_tac(@list.List([@ringtheory.thm("ring_prime")])),
     @tactics.all_tac,
   ])
   let t1007 = @tactics.subgoal_then(
@@ -10684,20 +10000,20 @@ fn step_117() -> Unit raise {
   )
   let t1001 = @meson.asm_meson_tac(
     @list.List([
-      @ringtheory.poly_deg_0(),
-      @ringtheory.poly_deg_const(),
-      @ringtheory.poly_ring_v1(),
+      @ringtheory.thm("POLY_DEG_0"),
+      @ringtheory.thm("POLY_DEG_CONST"),
+      @ringtheory.thm("POLY_RING"),
     ]),
   )
   let t1003 = @list.List([
     @tactics.then_tac(
       @simp.asm_simp_tac(
         @list.List([
-          @ringtheory.pid_imp_ufd(),
-          @ringtheory.pid_poly_ring(),
-          @ringtheory.ring_unit_poly_domain(),
-          @ringtheory.integral_domain_poly_ring(),
-          @ringtheory.field_imp_integral_domain(),
+          @ringtheory.thm("PID_IMP_UFD"),
+          @ringtheory.thm("PID_POLY_RING"),
+          @ringtheory.thm("RING_UNIT_POLY_DOMAIN"),
+          @ringtheory.thm("INTEGRAL_DOMAIN_POLY_RING"),
+          @ringtheory.thm("FIELD_IMP_INTEGRAL_DOMAIN"),
         ]),
       ),
       t1001,
@@ -10708,7 +10024,7 @@ fn step_117() -> Unit raise {
   let t1000 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(poly_ring : (Ring[A], (Unit) -> Bool) -> Ring[((Unit) -> Num) -> A])((k : Ring[A]), (UNIV : (Unit) -> Bool))"), t999]),
-      @ringtheory.ufd_prime_factor_exists(),
+      @ringtheory.thm("UFD_PRIME_FACTOR_EXISTS"),
     ),
   )
   let t1146 = @tactics.then_tac(
@@ -10843,32 +10159,26 @@ fn step_117() -> Unit raise {
 }
 
 ///|
-/// `KRONECKER_SIMPLE_FIELD_EXTENSION`
-pub fn kronecker_simple_field_extension() -> @kernel.Thm {
-  thm_store.get("KRONECKER_SIMPLE_FIELD_EXTENSION")
-}
-
-///|
 /// COPRIME_POLY_NO_COMMON_ROOT
 fn step_118() -> Unit raise {
   let t1157 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.ring_homomorphism_poly_rings(),
-      @ringtheory.ring_homomorphism_poly_eval(),
-      @ringtheory.ring_monomorphism_imp_homomorphism(),
+      @ringtheory.thm("RING_HOMOMORPHISM_POLY_RINGS"),
+      @ringtheory.thm("RING_HOMOMORPHISM_POLY_EVAL"),
+      @ringtheory.thm("RING_MONOMORPHISM_IMP_HOMOMORPHISM"),
     ]),
   )
   let t1156 = @tactics.exists_tac(
     @term_syntax.parse_term("(poly_ring : (Ring[B], (Unit) -> Bool) -> Ring[((Unit) -> Num) -> B])((l : Ring[B]), (UNIV : (Unit) -> Bool))"),
   )
-  let t1155 = @tactics.match_mp_tac(@ringtheory.ring_homomorphism_compose())
+  let t1155 = @tactics.match_mp_tac(@ringtheory.thm("RING_HOMOMORPHISM_COMPOSE"))
   let t1154 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.ring_coprime_00(),
-      @ringtheory.field_imp_nontrivial_ring(),
-      @ringtheory.pid_poly_ring(),
-      @ringtheory.pid_imp_bezout_ring(),
-      @trivia.o_thm(),
+      @ringtheory.thm("RING_COPRIME_00"),
+      @ringtheory.thm("FIELD_IMP_NONTRIVIAL_RING"),
+      @ringtheory.thm("PID_POLY_RING"),
+      @ringtheory.thm("PID_IMP_BEZOUT_RING"),
+      @trivia.thm("o_THM"),
     ]),
   )
   let t1149 = @term_syntax.parse_term("(q : ((Unit) -> Num) -> A)")
@@ -10884,7 +10194,7 @@ fn step_118() -> Unit raise {
         t1150,
         t1149,
       ]),
-      @ringtheory.ring_coprime_homomorphic_image(),
+      @ringtheory.thm("RING_COPRIME_HOMOMORPHIC_IMAGE"),
     ),
   )
   let t1148 = @tactics.disch_then(
@@ -10899,7 +10209,7 @@ fn step_118() -> Unit raise {
             @tactics.then_tac(
               @tactics.then_tac(
                 @tactics.then_tac(
-                  @simp.rewrite_tac(@list.List([field_extension()])),
+                  @simp.rewrite_tac(@list.List([thm_store.get("field_extension")])),
                   t1147,
                 ),
                 @tactics.strip_tac,
@@ -10925,17 +10235,11 @@ fn step_118() -> Unit raise {
 }
 
 ///|
-/// `COPRIME_POLY_NO_COMMON_ROOT`
-pub fn coprime_poly_no_common_root() -> @kernel.Thm {
-  thm_store.get("COPRIME_POLY_NO_COMMON_ROOT")
-}
-
-///|
 /// COPRIME_POLY_NO_COMMON_ROOT_I
 fn step_119() -> Unit raise {
   let t1166 = @simp.asm_rewrite_tac(@list.List([]))
   let t1165 = @tactics.exists_tac(@term_syntax.parse_term("(x : A)"))
-  let t1164 = @simp.asm_rewrite_tac(@list.List([@trivia.i_o_id()]))
+  let t1164 = @simp.asm_rewrite_tac(@list.List([@trivia.thm("I_O_ID")]))
   let t1159 = @term_syntax.parse_term("(q : ((Unit) -> Num) -> A)")
   let t1160 = @term_syntax.parse_term("(p : ((Unit) -> Num) -> A)")
   let t1161 = @term_syntax.parse_term("(I : (A) -> A)")
@@ -10943,7 +10247,7 @@ fn step_119() -> Unit raise {
   let t1163 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(k : Ring[A])"), t1162, t1161, t1160, t1159]),
-      coprime_poly_no_common_root(),
+      thm_store.get("COPRIME_POLY_NO_COMMON_ROOT"),
     ),
   )
   let t1167 = @tactics.then_tac(
@@ -10962,30 +10266,6 @@ fn step_119() -> Unit raise {
       t1167,
     ),
   )
-}
-
-///|
-/// `COPRIME_POLY_NO_COMMON_ROOT_I`
-pub fn coprime_poly_no_common_root_i() -> @kernel.Thm {
-  thm_store.get("COPRIME_POLY_NO_COMMON_ROOT_I")
-}
-
-///|
-/// `ring_span_RULES`
-pub fn ring_span_rules() -> @kernel.Thm {
-  thm_store.get("ring_span_RULES")
-}
-
-///|
-/// `ring_span_INDUCT`
-pub fn ring_span_induct() -> @kernel.Thm {
-  thm_store.get("ring_span_INDUCT")
-}
-
-///|
-/// `ring_span_CASES`
-pub fn ring_span_cases() -> @kernel.Thm {
-  thm_store.get("ring_span_CASES")
 }
 
 ///|
@@ -11023,36 +10303,12 @@ fn step_120() -> Unit raise {
 }
 
 ///|
-/// `RING_SPAN_0`
-pub fn ring_span_0() -> @kernel.Thm {
-  thm_store.get("RING_SPAN_0")
-}
-
-///|
-/// `RING_SPAN_INC`
-pub fn ring_span_inc() -> @kernel.Thm {
-  thm_store.get("RING_SPAN_INC")
-}
-
-///|
-/// `RING_SPAN_ADD`
-pub fn ring_span_add() -> @kernel.Thm {
-  thm_store.get("RING_SPAN_ADD")
-}
-
-///|
-/// `RING_SPAN_MUL`
-pub fn ring_span_mul() -> @kernel.Thm {
-  thm_store.get("RING_SPAN_MUL")
-}
-
-///|
 /// RING_SPAN_0, RING_SPAN_INC, RING_SPAN_ADD, RING_SPAN_MUL
 fn step_121() -> Unit raise {
   match
     @bool.conjuncts_rule(
-      @simp.rewrite_rule(@list.List([@theorems.forall_and_thm()]))(
-        ring_span_rules(),
+      @simp.rewrite_rule(@list.List([@theorems.thm("FORALL_AND_THM")]))(
+        thm_store.get("ring_span_RULES"),
       ),
     ) {
     More(
@@ -11077,13 +10333,13 @@ fn step_121() -> Unit raise {
 fn step_122() -> Unit raise {
   let t1180 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.ring_0_v1(),
-      @ringtheory.ring_add_v1(),
-      @ringtheory.ring_mul_v1(),
+      @ringtheory.thm("RING_0"),
+      @ringtheory.thm("RING_ADD"),
+      @ringtheory.thm("RING_MUL"),
     ]),
   )
-  let t1179 = @tactics.match_mp_tac(ring_span_induct())
-  let t1178 = @simp.rewrite_tac(@list.List([@sets.subset()]))
+  let t1179 = @tactics.match_mp_tac(thm_store.get("ring_span_INDUCT"))
+  let t1178 = @simp.rewrite_tac(@list.List([@sets.thm("SUBSET")]))
   let t1181 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1178),
@@ -11100,15 +10356,9 @@ fn step_122() -> Unit raise {
 }
 
 ///|
-/// `RING_SPAN_SUBSET`
-pub fn ring_span_subset() -> @kernel.Thm {
-  thm_store.get("RING_SPAN_SUBSET")
-}
-
-///|
 /// RING_SPAN_SUPERSET_GEN
 fn step_123() -> Unit raise {
-  let t1182 = @sets.set_tac(@list.List([ring_span_inc()]))
+  let t1182 = @sets.set_tac(@list.List([thm_store.get("RING_SPAN_INC")]))
   thm_store.set("RING_SPAN_SUPERSET_GEN",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, SUBSET(INTER(ring_carrier(l), s), ring_span((k, l), h, s))"),
@@ -11118,15 +10368,9 @@ fn step_123() -> Unit raise {
 }
 
 ///|
-/// `RING_SPAN_SUPERSET_GEN`
-pub fn ring_span_superset_gen() -> @kernel.Thm {
-  thm_store.get("RING_SPAN_SUPERSET_GEN")
-}
-
-///|
 /// RING_SPAN_SUPERSET
 fn step_124() -> Unit raise {
-  let t1183 = @sets.set_tac(@list.List([ring_span_superset_gen()]))
+  let t1183 = @sets.set_tac(@list.List([thm_store.get("RING_SPAN_SUPERSET_GEN")]))
   thm_store.set("RING_SPAN_SUPERSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, SUBSET(s, ring_carrier(l)) → SUBSET(s, ring_span((k, l), h, s))"),
@@ -11136,15 +10380,9 @@ fn step_124() -> Unit raise {
 }
 
 ///|
-/// `RING_SPAN_SUPERSET`
-pub fn ring_span_superset() -> @kernel.Thm {
-  thm_store.get("RING_SPAN_SUPERSET")
-}
-
-///|
 /// RING_SPAN_SUPERSET_EQ
 fn step_125() -> Unit raise {
-  let t1184 = @sets.set_tac(@list.List([ring_span_inc(), ring_span_subset()]))
+  let t1184 = @sets.set_tac(@list.List([thm_store.get("RING_SPAN_INC"), thm_store.get("RING_SPAN_SUBSET")]))
   thm_store.set("RING_SPAN_SUPERSET_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, SUBSET(s, ring_span((k, l), h, s)) == SUBSET(s, ring_carrier(l))"),
@@ -11154,20 +10392,14 @@ fn step_125() -> Unit raise {
 }
 
 ///|
-/// `RING_SPAN_SUPERSET_EQ`
-pub fn ring_span_superset_eq() -> @kernel.Thm {
-  thm_store.get("RING_SPAN_SUPERSET_EQ")
-}
-
-///|
 /// RING_SPAN_MONO
 fn step_126() -> Unit raise {
-  let t1188 = @tactics.asm_tac(@sets.set_tac)(@list.List([ring_span_inc()]))
+  let t1188 = @tactics.asm_tac(@sets.set_tac)(@list.List([thm_store.get("RING_SPAN_INC")]))
   let t1187 = @simp.asm_rewrite_tac(
-    @list.List([ring_span_0(), ring_span_add(), ring_span_mul()]),
+    @list.List([thm_store.get("RING_SPAN_0"), thm_store.get("RING_SPAN_ADD"), thm_store.get("RING_SPAN_MUL")]),
   )
-  let t1186 = @tactics.match_mp_tac(ring_span_induct())
-  let t1185 = @simp.rewrite_tac(@list.List([@sets.subset()]))
+  let t1186 = @tactics.match_mp_tac(thm_store.get("ring_span_INDUCT"))
+  let t1185 = @simp.rewrite_tac(@list.List([@sets.thm("SUBSET")]))
   let t1189 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -11187,23 +10419,17 @@ fn step_126() -> Unit raise {
 }
 
 ///|
-/// `RING_SPAN_MONO`
-pub fn ring_span_mono() -> @kernel.Thm {
-  thm_store.get("RING_SPAN_MONO")
-}
-
-///|
 /// SUBSET_RING_SPAN
 fn step_127() -> Unit raise {
-  let t1193 = @tactics.asm_tac(@sets.set_tac)(@list.List([ring_span_rules()]))
-  let t1192 = @tactics.match_mp_tac(ring_span_induct())
+  let t1193 = @tactics.asm_tac(@sets.set_tac)(@list.List([thm_store.get("ring_span_RULES")]))
+  let t1192 = @tactics.match_mp_tac(thm_store.get("ring_span_INDUCT"))
   let t1190 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([@sets.subset()])),
+    @simp.rewrite_tac(@list.List([@sets.thm("SUBSET")])),
     @tactics.strip_tac,
   )
   let t1191 = @list.List([
     @meson.meson_tac(
-      @list.List([ring_span_superset_gen(), @sets.subset_trans()]),
+      @list.List([thm_store.get("RING_SPAN_SUPERSET_GEN"), @sets.thm("SUBSET_TRANS")]),
     ),
     t1190,
   ])
@@ -11229,30 +10455,24 @@ fn step_127() -> Unit raise {
 }
 
 ///|
-/// `SUBSET_RING_SPAN`
-pub fn subset_ring_span() -> @kernel.Thm {
-  thm_store.get("SUBSET_RING_SPAN")
-}
-
-///|
 /// RING_SPAN_RESTRICT
 fn step_128() -> Unit raise {
   let t1198 = @meson.asm_meson_tac(
     @list.List([
-      ring_span_0(),
-      ring_span_add(),
-      ring_span_mul(),
-      ring_span_inc(),
-      @sets.in_inter(),
+      thm_store.get("RING_SPAN_0"),
+      thm_store.get("RING_SPAN_ADD"),
+      thm_store.get("RING_SPAN_MUL"),
+      thm_store.get("RING_SPAN_INC"),
+      @sets.thm("IN_INTER"),
     ]),
   )
-  let t1197 = @tactics.match_mp_tac(ring_span_induct())
-  let t1196 = @simp.rewrite_tac(@list.List([@sets.subset()]))
+  let t1197 = @tactics.match_mp_tac(thm_store.get("ring_span_INDUCT"))
+  let t1196 = @simp.rewrite_tac(@list.List([@sets.thm("SUBSET")]))
   let t1195 = @simp.simp_tac(
     @list.List([
-      @equal.gsym(@sets.subset_antisym_eq()),
-      @sets.inter_subset(),
-      ring_span_mono(),
+      @equal.gsym(@sets.thm("SUBSET_ANTISYM_EQ")),
+      @sets.thm("INTER_SUBSET"),
+      thm_store.get("RING_SPAN_MONO"),
     ]),
   )
   let t1199 = @tactics.then_tac(
@@ -11274,25 +10494,19 @@ fn step_128() -> Unit raise {
 }
 
 ///|
-/// `RING_SPAN_RESTRICT`
-pub fn ring_span_restrict() -> @kernel.Thm {
-  thm_store.get("RING_SPAN_RESTRICT")
-}
-
-///|
 /// RING_SPAN_SPAN
 fn step_129() -> Unit raise {
   let t1201 = @meson.meson_tac(
     @list.List([
-      subset_ring_span(),
-      ring_span_superset_gen(),
-      @sets.subset(),
-      @sets.in_inter(),
-      ring_span_restrict(),
+      thm_store.get("SUBSET_RING_SPAN"),
+      thm_store.get("RING_SPAN_SUPERSET_GEN"),
+      @sets.thm("SUBSET"),
+      @sets.thm("IN_INTER"),
+      thm_store.get("RING_SPAN_RESTRICT"),
     ]),
   )
   let t1200 = @simp.rewrite_tac(
-    @list.List([@equal.gsym(@sets.subset_antisym_eq())]),
+    @list.List([@equal.gsym(@sets.thm("SUBSET_ANTISYM_EQ"))]),
   )
   let t1202 = @tactics.then_tac(
     @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1200),
@@ -11307,21 +10521,15 @@ fn step_129() -> Unit raise {
 }
 
 ///|
-/// `RING_SPAN_SPAN`
-pub fn ring_span_span() -> @kernel.Thm {
-  thm_store.get("RING_SPAN_SPAN")
-}
-
-///|
 /// RING_SPAN_FINITARY
 fn step_130() -> Unit raise {
-  let t1219 = @meson.meson_tac(@list.List([ring_span_mul()]))
+  let t1219 = @meson.meson_tac(@list.List([thm_store.get("RING_SPAN_MUL")]))
   let t1218 = @meson.asm_meson_tac(
-    @list.List([ring_span_mono(), @sets.subset(), @sets.in_union()]),
+    @list.List([thm_store.get("RING_SPAN_MONO"), @sets.thm("SUBSET"), @sets.thm("IN_UNION")]),
   )
-  let t1217 = @tactics.match_mp_tac(ring_span_add())
+  let t1217 = @tactics.match_mp_tac(thm_store.get("RING_SPAN_ADD"))
   let t1216 = @simp.asm_rewrite_tac(
-    @list.List([@sets.finite_union(), @sets.union_subset(), @sets.subset_refl()]),
+    @list.List([@sets.thm("FINITE_UNION"), @sets.thm("UNION_SUBSET"), @sets.thm("SUBSET_REFL")]),
   )
   let t1215 = @tactics.exists_tac(@term_syntax.parse_term("UNION((t : (B) -> Bool), (u : (B) -> Bool))"))
   let t1212 = @term_syntax.parse_term("(u : (B) -> Bool)")
@@ -11354,10 +10562,10 @@ fn step_130() -> Unit raise {
   )
   let t1208 = @simp.asm_simp_tac(
     @list.List([
-      @sets.finite_sing(),
-      @sets.sing_subset(),
-      ring_span_inc(),
-      @sets.in_sing(),
+      @sets.thm("FINITE_SING"),
+      @sets.thm("SING_SUBSET"),
+      thm_store.get("RING_SPAN_INC"),
+      @sets.thm("IN_SING"),
     ]),
   )
   let t1207 = @tactics.exists_tac(@term_syntax.parse_term("{(x : B)}"))
@@ -11372,7 +10580,7 @@ fn step_130() -> Unit raise {
     t1208,
   )
   let t1206 = @simp.asm_rewrite_tac(
-    @list.List([@sets.finite_empty(), @sets.empty_subset()]),
+    @list.List([@sets.thm("FINITE_EMPTY"), @sets.thm("EMPTY_SUBSET")]),
   )
   let t1222 = @list.List([
     @tactics.then_tac(
@@ -11384,8 +10592,8 @@ fn step_130() -> Unit raise {
     t1219,
   ])
   let t1205 = @tactics.repeat_tac(@tactics.conj_tac)
-  let t1204 = @simp.rewrite_tac(@list.List([ring_span_0()]))
-  let t1203 = @tactics.match_mp_tac(ring_span_induct())
+  let t1204 = @simp.rewrite_tac(@list.List([thm_store.get("RING_SPAN_0")]))
+  let t1203 = @tactics.match_mp_tac(thm_store.get("ring_span_INDUCT"))
   let t1223 = @tactics.thenl(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -11405,16 +10613,10 @@ fn step_130() -> Unit raise {
 }
 
 ///|
-/// `RING_SPAN_FINITARY`
-pub fn ring_span_finitary() -> @kernel.Thm {
-  thm_store.get("RING_SPAN_FINITARY")
-}
-
-///|
 /// RING_SPAN_NONEMPTY
 fn step_131() -> Unit raise {
   let t1224 = @meson.meson_tac(
-    @list.List([@sets.member_not_empty(), ring_span_0()]),
+    @list.List([@sets.thm("MEMBER_NOT_EMPTY"), thm_store.get("RING_SPAN_0")]),
   )
   thm_store.set("RING_SPAN_NONEMPTY",
     @tactics.prove(
@@ -11425,20 +10627,14 @@ fn step_131() -> Unit raise {
 }
 
 ///|
-/// `RING_SPAN_NONEMPTY`
-pub fn ring_span_nonempty() -> @kernel.Thm {
-  thm_store.get("RING_SPAN_NONEMPTY")
-}
-
-///|
 /// RING_SPAN_SELF
 fn step_132() -> Unit raise {
   let t1225 = @meson.meson_tac(
     @list.List([
-      ring_span_superset(),
-      ring_span_subset(),
-      @sets.subset_antisym(),
-      @sets.subset_refl(),
+      thm_store.get("RING_SPAN_SUPERSET"),
+      thm_store.get("RING_SPAN_SUBSET"),
+      @sets.thm("SUBSET_ANTISYM"),
+      @sets.thm("SUBSET_REFL"),
     ]),
   )
   thm_store.set("RING_SPAN_SELF",
@@ -11450,31 +10646,25 @@ fn step_132() -> Unit raise {
 }
 
 ///|
-/// `RING_SPAN_SELF`
-pub fn ring_span_self() -> @kernel.Thm {
-  thm_store.get("RING_SPAN_SELF")
-}
-
-///|
 /// RING_SPAN_EMPTY
 fn step_133() -> Unit raise {
   let t1231 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.ring_mul_rzero(),
-      @ringtheory.ring_0_v1(),
-      @ringtheory.ring_add_rzero(),
+      @ringtheory.thm("RING_MUL_RZERO"),
+      @ringtheory.thm("RING_0"),
+      @ringtheory.thm("RING_ADD_RZERO"),
     ]),
   )
   let t1230 = @simp.rewrite_tac(
-    @list.List([@sets.in_sing(), @sets.not_in_empty()]),
+    @list.List([@sets.thm("IN_SING"), @sets.thm("NOT_IN_EMPTY")]),
   )
-  let t1229 = @tactics.match_mp_tac(ring_span_induct())
-  let t1228 = @simp.rewrite_tac(@list.List([@sets.subset()]))
+  let t1229 = @tactics.match_mp_tac(thm_store.get("ring_span_INDUCT"))
+  let t1228 = @simp.rewrite_tac(@list.List([@sets.thm("SUBSET")]))
   let t1227 = @simp.rewrite_tac(
     @list.List([
-      @equal.gsym(@sets.subset_antisym_eq()),
-      @sets.sing_subset(),
-      ring_span_0(),
+      @equal.gsym(@sets.thm("SUBSET_ANTISYM_EQ")),
+      @sets.thm("SING_SUBSET"),
+      thm_store.get("RING_SPAN_0"),
     ]),
   )
   let t1226 = @tactics.repeat_tac(@tactics.strip_tac)
@@ -11486,9 +10676,9 @@ fn step_133() -> Unit raise {
             @tactics.then_tac(
               @simp.rewrite_tac(
                 @list.List([
-                  @ringtheory.ring_homomorphism(),
-                  @sets.subset(),
-                  @sets.forall_in_image(),
+                  @ringtheory.thm("ring_homomorphism"),
+                  @sets.thm("SUBSET"),
+                  @sets.thm("FORALL_IN_IMAGE"),
                 ]),
               ),
               t1226,
@@ -11512,25 +10702,19 @@ fn step_133() -> Unit raise {
 }
 
 ///|
-/// `RING_SPAN_EMPTY`
-pub fn ring_span_empty() -> @kernel.Thm {
-  thm_store.get("RING_SPAN_EMPTY")
-}
-
-///|
 /// RING_SPAN_NEG
 fn step_134() -> Unit raise {
   let t1242 = @meson.asm_meson_tac(
     @list.List([
-      ring_span_subset(),
-      @sets.subset(),
-      @ringtheory.ring_0_v1(),
-      @ringtheory.ring_1_v1(),
+      thm_store.get("RING_SPAN_SUBSET"),
+      @sets.thm("SUBSET"),
+      @ringtheory.thm("RING_0"),
+      @ringtheory.thm("RING_1"),
     ]),
   )
-  let t1241 = @tactics.match_mp_tac(@theorems.eq_imp())
+  let t1241 = @tactics.match_mp_tac(@theorems.thm("EQ_IMP"))
   let t1240 = @simp.asm_simp_tac(
-    @list.List([@ringtheory.ring_neg_v1(), @ringtheory.ring_1_v1()]),
+    @list.List([@ringtheory.thm("RING_NEG"), @ringtheory.thm("RING_1")]),
   )
   let t1234 = @term_syntax.parse_term("(x : B)")
   let t1235 = @term_syntax.parse_term("ring_neg((k : Ring[A]), ring_1(k))")
@@ -11547,15 +10731,15 @@ fn step_134() -> Unit raise {
         t1235,
         t1234,
       ]),
-      ring_span_mul(),
+      thm_store.get("RING_SPAN_MUL"),
     ),
   )
   let t1233 = @tactics.rule_assum_tac(
     @simp.rewrite_rule(
       @list.List([
-        @ringtheory.ring_homomorphism(),
-        @sets.subset(),
-        @sets.forall_in_image(),
+        @ringtheory.thm("ring_homomorphism"),
+        @sets.thm("SUBSET"),
+        @sets.thm("FORALL_IN_IMAGE"),
       ]),
     ),
   )
@@ -11593,16 +10777,10 @@ fn step_134() -> Unit raise {
 }
 
 ///|
-/// `RING_SPAN_NEG`
-pub fn ring_span_neg() -> @kernel.Thm {
-  thm_store.get("RING_SPAN_NEG")
-}
-
-///|
 /// RING_SPAN_SUB
 fn step_135() -> Unit raise {
   let t1244 = @meson.meson_tac(
-    @list.List([@ringtheory.ring_sub(), ring_span_neg(), ring_span_add()]),
+    @list.List([@ringtheory.thm("ring_sub"), thm_store.get("RING_SPAN_NEG"), thm_store.get("RING_SPAN_ADD")]),
   )
   thm_store.set("RING_SPAN_SUB",
     @tactics.prove(
@@ -11613,15 +10791,9 @@ fn step_135() -> Unit raise {
 }
 
 ///|
-/// `RING_SPAN_SUB`
-pub fn ring_span_sub() -> @kernel.Thm {
-  thm_store.get("RING_SPAN_SUB")
-}
-
-///|
 /// RING_SPAN_SUM
 fn step_136() -> Unit raise {
-  let t1250 = @simp.asm_simp_tac(@list.List([ring_span_add(), ring_span_0()]))
+  let t1250 = @simp.asm_simp_tac(@list.List([thm_store.get("RING_SPAN_ADD"), thm_store.get("RING_SPAN_0")]))
   let t1249 = @tactics.disch_then(@tactics.match_mp_tac)
   let t1248 = @simp.rewrite_tac(@list.List([]))
   let t1245 = @term_syntax.parse_term("(f : (K) -> B)")
@@ -11629,7 +10801,7 @@ fn step_136() -> Unit raise {
   let t1247 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(l : Ring[B])"), t1246, t1245]),
-      @ringtheory.ring_sum_closed(),
+      @ringtheory.thm("RING_SUM_CLOSED"),
     ),
   )
   let t1251 = @tactics.then_tac(
@@ -11651,28 +10823,22 @@ fn step_136() -> Unit raise {
 }
 
 ///|
-/// `RING_SPAN_SUM`
-pub fn ring_span_sum() -> @kernel.Thm {
-  thm_store.get("RING_SPAN_SUM")
-}
-
-///|
 /// RING_SPAN_UNION
 fn step_137() -> Unit raise {
   let t1304 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
   let t1303 = @tactics.rule_assum_tac(
-    @simp.rewrite_rule(@list.List([@ringtheory.ring_homomorphism()])),
+    @simp.rewrite_rule(@list.List([@ringtheory.thm("ring_homomorphism")])),
   )
-  let t1302 = @simp.asm_rewrite_tac(@list.List([@sets.subset()]))
+  let t1302 = @simp.asm_rewrite_tac(@list.List([@sets.thm("SUBSET")]))
   let t1299 = @term_syntax.parse_term("(l : Ring[B])")
   let t1300 = @term_syntax.parse_term("(k : Ring[A])")
   let t1301 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(h : (A) -> B)"), t1300, t1299]),
-      ring_span_subset(),
+      thm_store.get("RING_SPAN_SUBSET"),
     ),
   )
-  let t1298 = @simp.asm_simp_tac(@list.List([ring_span_mul()]))
+  let t1298 = @simp.asm_simp_tac(@list.List([thm_store.get("RING_SPAN_MUL")]))
   let t1296 = @term_syntax.parse_term("ring_mul((l : Ring[B]), (h : (A) -> B)((c : A)), (y : B))")
   let t1297 = @tactics.map_every(
     fn(
@@ -11740,7 +10906,7 @@ fn step_137() -> Unit raise {
                 @tactics.then_tac(
                   @tactics.then_tac(
                     @simp.rewrite_tac(
-                      @list.List([@theorems.right_imp_forall_thm()]),
+                      @list.List([@theorems.thm("RIGHT_IMP_FORALL_THM")]),
                     ),
                     t1291,
                   ),
@@ -11761,9 +10927,9 @@ fn step_137() -> Unit raise {
     t1304,
   )
   let t1288 = @meson.asm_meson_tac(
-    @list.List([ring_span_subset(), @sets.subset()]),
+    @list.List([thm_store.get("RING_SPAN_SUBSET"), @sets.thm("SUBSET")]),
   )
-  let t1287 = @simp.asm_simp_tac(@list.List([ring_span_add()]))
+  let t1287 = @simp.asm_simp_tac(@list.List([thm_store.get("RING_SPAN_ADD")]))
   let t1285 = @term_syntax.parse_term("ring_add((l : Ring[B]), (y1 : B), (y2 : B))")
   let t1286 = @tactics.map_every(
     fn(
@@ -11828,7 +10994,7 @@ fn step_137() -> Unit raise {
         @tactics.then_tac(
           @tactics.then_tac(
             @tactics.then_tac(
-              @simp.rewrite_tac(@list.List([@theorems.right_imp_forall_thm()])),
+              @simp.rewrite_tac(@list.List([@theorems.thm("RIGHT_IMP_FORALL_THM")])),
               t1280,
             ),
             t1281,
@@ -11842,7 +11008,7 @@ fn step_137() -> Unit raise {
     t1288,
   )
   let t1276 = @simp.asm_simp_tac(
-    @list.List([ring_span_0(), ring_span_inc(), @ringtheory.ring_add_lzero()]),
+    @list.List([thm_store.get("RING_SPAN_0"), thm_store.get("RING_SPAN_INC"), @ringtheory.thm("RING_ADD_LZERO")]),
   )
   let t1274 = @term_syntax.parse_term("(x : B)")
   let t1275 = @tactics.map_every(
@@ -11903,7 +11069,7 @@ fn step_137() -> Unit raise {
     t1276,
   )
   let t1269 = @simp.asm_simp_tac(
-    @list.List([ring_span_0(), ring_span_inc(), @ringtheory.ring_add_rzero()]),
+    @list.List([thm_store.get("RING_SPAN_0"), thm_store.get("RING_SPAN_INC"), @ringtheory.thm("RING_ADD_RZERO")]),
   )
   let t1267 = @term_syntax.parse_term("ring_0((l : Ring[B]))")
   let t1268 = @tactics.map_every(
@@ -11965,9 +11131,9 @@ fn step_137() -> Unit raise {
   )
   let t1262 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.ring_add_lzero(),
-      @ringtheory.ring_0_v1(),
-      ring_span_0(),
+      @ringtheory.thm("RING_ADD_LZERO"),
+      @ringtheory.thm("RING_0"),
+      thm_store.get("RING_SPAN_0"),
     ]),
   )
   let t1309 = @list.List([
@@ -11982,36 +11148,36 @@ fn step_137() -> Unit raise {
   ])
   let t1261 = @tactics.repeat_tac(@tactics.conj_tac)
   let t1260 = @tactics.rule_assum_tac(
-    @simp.rewrite_rule(@list.List([@sets.subset()])),
+    @simp.rewrite_rule(@list.List([@sets.thm("SUBSET")])),
   )
   let t1259 = @simp.rewrite_tac(
     @list.List([
-      @sets.union_subset(),
-      @sets.forall_in_union(),
-      @sets.in_elim_thm(),
+      @sets.thm("UNION_SUBSET"),
+      @sets.thm("FORALL_IN_UNION"),
+      @sets.thm("IN_ELIM_THM"),
     ]),
   )
   let t1258 = @simp.rewrite_tac(
     @list.List([
-      @theorems.imp_conj(),
-      @theorems.right_forall_imp_thm(),
-      @sets.forall_in_gspec(),
+      @theorems.thm("IMP_CONJ"),
+      @theorems.thm("RIGHT_FORALL_IMP_THM"),
+      @sets.thm("FORALL_IN_GSPEC"),
     ]),
   )
   let t1255 = @meson.asm_meson_tac(
-    @list.List([ring_span_mono(), @sets.subset(), @sets.in_union()]),
+    @list.List([thm_store.get("RING_SPAN_MONO"), @sets.thm("SUBSET"), @sets.thm("IN_UNION")]),
   )
-  let t1254 = @tactics.match_mp_tac(ring_span_add())
+  let t1254 = @tactics.match_mp_tac(thm_store.get("RING_SPAN_ADD"))
   let t1256 = @tactics.then_tac(
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1254),
     t1255,
   )
-  let t1257 = @list.List([@tactics.match_mp_tac(ring_span_induct()), t1256])
+  let t1257 = @list.List([@tactics.match_mp_tac(thm_store.get("ring_span_INDUCT")), t1256])
   let t1253 = @simp.rewrite_tac(
-    @list.List([@sets.subset(), @sets.forall_in_gspec()]),
+    @list.List([@sets.thm("SUBSET"), @sets.thm("FORALL_IN_GSPEC")]),
   )
   let t1252 = @simp.rewrite_tac(
-    @list.List([@equal.gsym(@sets.subset_antisym_eq())]),
+    @list.List([@equal.gsym(@sets.thm("SUBSET_ANTISYM_EQ"))]),
   )
   let t1310 = @tactics.thenl(
     @tactics.then_tac(
@@ -12050,17 +11216,11 @@ fn step_137() -> Unit raise {
 }
 
 ///|
-/// `RING_SPAN_UNION`
-pub fn ring_span_union() -> @kernel.Thm {
-  thm_store.get("RING_SPAN_UNION")
-}
-
-///|
 /// RING_SPAN_SING
 fn step_138() -> Unit raise {
   let t1336 = @simp.asm_simp_tac(@list.List([]))
   let t1335 = @simp.asm_simp_tac(
-    @list.List([@ringtheory.ring_add_v1(), @ringtheory.ring_mul_v1()]),
+    @list.List([@ringtheory.thm("RING_ADD"), @ringtheory.thm("RING_MUL")]),
   )
   let t1330 = @tactics.exists_tac(@term_syntax.parse_term("ring_mul((k : Ring[A]), (c : A), (d : A))"))
   let t1329 = @tactics.repeat_tac(@tactics.disch_tac)
@@ -12072,7 +11232,7 @@ fn step_138() -> Unit raise {
   let t1331 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
-        @simp.rewrite_tac(@list.List([@theorems.right_imp_forall_thm()])),
+        @simp.rewrite_tac(@list.List([@theorems.thm("RIGHT_IMP_FORALL_THM")])),
         t1328,
       ),
       t1329,
@@ -12089,7 +11249,7 @@ fn step_138() -> Unit raise {
   let t1332 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
-        @simp.rewrite_tac(@list.List([@theorems.right_imp_forall_thm()])),
+        @simp.rewrite_tac(@list.List([@theorems.thm("RIGHT_IMP_FORALL_THM")])),
         t1324,
       ),
       t1325,
@@ -12097,14 +11257,14 @@ fn step_138() -> Unit raise {
     t1326,
   )
   let t1322 = @simp.asm_simp_tac(
-    @list.List([@ringtheory.ring_mul_lid(), @ringtheory.ring_1_v1()]),
+    @list.List([@ringtheory.thm("RING_MUL_LID"), @ringtheory.thm("RING_1")]),
   )
   let t1321 = @tactics.exists_tac(@term_syntax.parse_term("ring_1((k : Ring[A]))"))
   let t1333 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
         @simp.rewrite_tac(
-          @list.List([@sets.in_sing(), @theorems.forall_unwind_thm2()]),
+          @list.List([@sets.thm("IN_SING"), @theorems.thm("FORALL_UNWIND_THM2")]),
         ),
         @tactics.disch_tac,
       ),
@@ -12113,7 +11273,7 @@ fn step_138() -> Unit raise {
     t1322,
   )
   let t1320 = @simp.asm_simp_tac(
-    @list.List([@ringtheory.ring_mul_lzero(), @ringtheory.ring_0_v1()]),
+    @list.List([@ringtheory.thm("RING_MUL_LZERO"), @ringtheory.thm("RING_0")]),
   )
   let t1334 = @list.List([
     @tactics.then_tac(
@@ -12126,34 +11286,34 @@ fn step_138() -> Unit raise {
   ])
   let t1319 = @tactics.repeat_tac(@tactics.conj_tac)
   let t1318 = @tactics.rule_assum_tac(
-    @simp.rewrite_rule(@list.List([@sets.subset()])),
+    @simp.rewrite_rule(@list.List([@sets.thm("SUBSET")])),
   )
-  let t1317 = @simp.rewrite_tac(@list.List([@sets.in_elim_thm()]))
+  let t1317 = @simp.rewrite_tac(@list.List([@sets.thm("IN_ELIM_THM")]))
   let t1316 = @simp.rewrite_tac(
     @list.List([
-      @theorems.imp_conj(),
-      @theorems.right_forall_imp_thm(),
-      @sets.forall_in_gspec(),
+      @theorems.thm("IMP_CONJ"),
+      @theorems.thm("RIGHT_FORALL_IMP_THM"),
+      @sets.thm("FORALL_IN_GSPEC"),
     ]),
   )
-  let t1315 = @tactics.match_mp_tac(ring_span_induct())
+  let t1315 = @tactics.match_mp_tac(thm_store.get("ring_span_INDUCT"))
   let t1314 = @simp.asm_simp_tac(
-    @list.List([ring_span_mul(), ring_span_inc(), @sets.in_sing()]),
+    @list.List([thm_store.get("RING_SPAN_MUL"), thm_store.get("RING_SPAN_INC"), @sets.thm("IN_SING")]),
   )
   let t1313 = @tactics.rule_assum_tac(
     @simp.rewrite_rule(
       @list.List([
-        @ringtheory.ring_homomorphism(),
-        @sets.subset(),
-        @sets.forall_in_image(),
+        @ringtheory.thm("ring_homomorphism"),
+        @sets.thm("SUBSET"),
+        @sets.thm("FORALL_IN_IMAGE"),
       ]),
     ),
   )
   let t1312 = @simp.rewrite_tac(
-    @list.List([@sets.subset(), @sets.forall_in_gspec()]),
+    @list.List([@sets.thm("SUBSET"), @sets.thm("FORALL_IN_GSPEC")]),
   )
   let t1311 = @simp.rewrite_tac(
-    @list.List([@equal.gsym(@sets.subset_antisym_eq())]),
+    @list.List([@equal.gsym(@sets.thm("SUBSET_ANTISYM_EQ"))]),
   )
   let t1337 = @tactics.then_tac(
     @tactics.then_tac(
@@ -12204,33 +11364,27 @@ fn step_138() -> Unit raise {
 }
 
 ///|
-/// `RING_SPAN_SING`
-pub fn ring_span_sing() -> @kernel.Thm {
-  thm_store.get("RING_SPAN_SING")
-}
-
-///|
 /// RING_SPAN_EXCHANGE
 fn step_139() -> Unit raise {
   let t1392 = @meson.asm_meson_tac(
     @list.List([
-      @ringtheory.field_mul_linv(),
-      @ringtheory.ring_inv_v1(),
-      @ringtheory.ring_mul_v1(),
+      @ringtheory.thm("FIELD_MUL_LINV"),
+      @ringtheory.thm("RING_INV"),
+      @ringtheory.thm("RING_MUL"),
     ]),
   )
   let t1390 = @ringtheory.ring_rule(
     @term_syntax.parse_term("ring_mul((r : Ring[_]), (c' : _), (c : _)) == ring_1(r) → (b : _) == ring_add(r, ring_add(r, ring_mul(r, c', ring_mul(r, c, b)), (x : _)), ring_neg(r, x))"),
   )
   let t1391 = @tactics.match_mp_tac(
-    @simp.rewrite_rule(@list.List([@theorems.imp_imp()]))(t1390),
+    @simp.rewrite_rule(@list.List([@theorems.thm("IMP_IMP")]))(t1390),
   )
   let t1389 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.ring_add_ldistrib(),
-      @ringtheory.ring_add_v1(),
-      @ringtheory.ring_mul_v1(),
-      @ringtheory.ring_inv_v1(),
+      @ringtheory.thm("RING_ADD_LDISTRIB"),
+      @ringtheory.thm("RING_ADD"),
+      @ringtheory.thm("RING_MUL"),
+      @ringtheory.thm("RING_INV"),
     ]),
   )
   let t1385 = @simp.basic_ss(@list.List([]))
@@ -12305,9 +11459,9 @@ fn step_139() -> Unit raise {
         @simp.gen_simplify_conv(@simp.top_depth_sqconv, t1385, 5, x1386)
       })(x1387),
     )
-  })(@list.List([ring_span_neg(), ring_span_mul(), @ringtheory.ring_inv_v1()]))
+  })(@list.List([thm_store.get("RING_SPAN_NEG"), thm_store.get("RING_SPAN_MUL"), @ringtheory.thm("RING_INV")]))
   let t1381 = @tactics.rule_assum_tac(
-    @simp.rewrite_rule(@list.List([@sets.subset(), @sets.forall_in_image()])),
+    @simp.rewrite_rule(@list.List([@sets.thm("SUBSET"), @sets.thm("FORALL_IN_IMAGE")])),
   )
   let t1378 = @simp.gen_rewrite_rule(
     fn(
@@ -12315,7 +11469,7 @@ fn step_139() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x1377
     },
-    @list.List([@ringtheory.ring_homomorphism()]),
+    @list.List([@ringtheory.thm("ring_homomorphism")]),
   )
   let t1380 = @tactics.first_assum(fn(
     x1379 : @kernel.Thm,
@@ -12395,7 +11549,7 @@ fn step_139() -> Unit raise {
   )
   let t1371 = @list.List([
     @meson.asm_meson_tac(
-      @list.List([@ringtheory.ring_add_lzero(), @ringtheory.ring_mul_lzero()]),
+      @list.List([@ringtheory.thm("RING_ADD_LZERO"), @ringtheory.thm("RING_MUL_LZERO")]),
     ),
     @tactics.strip_tac,
   ])
@@ -12406,10 +11560,10 @@ fn step_139() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x1366
     },
-    @list.List([@ringtheory.ring_homomorphism()]),
+    @list.List([@ringtheory.thm("ring_homomorphism")]),
   )
   let t1364 = @simp.rewrite_rule(
-    @list.List([@sets.subset(), @sets.forall_in_image()]),
+    @list.List([@sets.thm("SUBSET"), @sets.thm("FORALL_IN_IMAGE")]),
   )
   let t1369 = @tactics.first_assum(fn(
     x1368 : @kernel.Thm,
@@ -12458,7 +11612,7 @@ fn step_139() -> Unit raise {
   })
   let t1363 = @list.List([
     @tactics.all_tac,
-    @meson.asm_meson_tac(@list.List([ring_span_subset(), @sets.subset()])),
+    @meson.asm_meson_tac(@list.List([thm_store.get("RING_SPAN_SUBSET"), @sets.thm("SUBSET")])),
   ])
   let t1362 = @class.asm_cases_tac(@term_syntax.parse_term("IN((x' : B), ring_carrier((l : Ring[B])))"))
   let t1360 = @term_syntax.parse_term("(c : A)")
@@ -12467,7 +11621,7 @@ fn step_139() -> Unit raise {
     @list.List([@term_syntax.parse_term("(x' : B)"), t1360]),
   )
   let t1359 = @simp.rewrite_tac(
-    @list.List([@sets.in_elim_thm(), @theorems.left_imp_exists_thm()]),
+    @list.List([@sets.thm("IN_ELIM_THM"), @theorems.thm("LEFT_IMP_EXISTS_THM")]),
   )
   let t1358 = @simp.rewrite_tac(
     @list.List([
@@ -12477,10 +11631,10 @@ fn step_139() -> Unit raise {
     ]),
   )
   let t1357 = @simp.asm_simp_tac(
-    @list.List([ring_span_union(), @sets.sing_subset(), ring_span_sing()]),
+    @list.List([thm_store.get("RING_SPAN_UNION"), @sets.thm("SING_SUBSET"), thm_store.get("RING_SPAN_SING")]),
   )
   let t1355 = @meson.asm_meson_tac(
-    @list.List([ring_span_subset(), @sets.subset(), @sets.insert_subset()]),
+    @list.List([thm_store.get("RING_SPAN_SUBSET"), @sets.thm("SUBSET"), @sets.thm("INSERT_SUBSET")]),
   )
   let t1356 = @list.List([
     @simp.once_rewrite_tac(
@@ -12692,7 +11846,7 @@ fn step_139() -> Unit raise {
     @tactics.all_tac,
     @metis.asm_metis_tac(
       @list.List([
-        ring_span_restrict(),
+        thm_store.get("RING_SPAN_RESTRICT"),
         @sets.set_rule(
           @term_syntax.parse_term("!IN((b : _), (l : (_) -> Bool)) → INTER(l, INSERT(b, (s : (_) -> Bool))) == INTER(l, s)"),
         ),
@@ -12780,16 +11934,10 @@ fn step_139() -> Unit raise {
 }
 
 ///|
-/// `RING_SPAN_EXCHANGE`
-pub fn ring_span_exchange() -> @kernel.Thm {
-  thm_store.get("RING_SPAN_EXCHANGE")
-}
-
-///|
 /// RING_SPAN_FINITE
 fn step_140() -> Unit raise {
   let t1436 = @simp.asm_simp_tac(
-    @list.List([@ringtheory.ring_sum_clauses(), @ringtheory.ring_mul_v1()]),
+    @list.List([@ringtheory.thm("RING_SUM_CLAUSES"), @ringtheory.thm("RING_MUL")]),
   )
   let t1434 = @term_syntax.parse_term("(c : (B) -> A)")
   let t1435 = @tactics.map_every(
@@ -12852,9 +12000,9 @@ fn step_140() -> Unit raise {
     t1436,
   )
   let t1430 = @meson.asm_meson_tac(@list.List([]))
-  let t1429 = @tactics.match_mp_tac(@ringtheory.ring_sum_eq())
+  let t1429 = @tactics.match_mp_tac(@ringtheory.thm("RING_SUM_EQ"))
   let t1428 = @simp.asm_simp_tac(
-    @list.List([@ringtheory.ring_sum_clauses(), @ringtheory.ring_mul_v1()]),
+    @list.List([@ringtheory.thm("RING_SUM_CLAUSES"), @ringtheory.thm("RING_MUL")]),
   )
   let t1427 = @list.List([
     @tactics.asm_tac(@sets.set_tac)(@list.List([])),
@@ -12905,10 +12053,10 @@ fn step_140() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x1420
     },
-    @list.List([@ringtheory.ring_homomorphism()]),
+    @list.List([@ringtheory.thm("ring_homomorphism")]),
   )
   let t1418 = @simp.rewrite_rule(
-    @list.List([@sets.subset(), @sets.forall_in_image()]),
+    @list.List([@sets.thm("SUBSET"), @sets.thm("FORALL_IN_IMAGE")]),
   )
   let t1423 = @tactics.first_assum(fn(
     x1422 : @kernel.Thm,
@@ -12956,16 +12104,16 @@ fn step_140() -> Unit raise {
     })(t1421(x1422))
   })
   let t1417 = @tactics.rule_assum_tac(
-    @simp.rewrite_rule(@list.List([@sets.subset()])),
+    @simp.rewrite_rule(@list.List([@sets.thm("SUBSET")])),
   )
   let t1416 = @simp.rewrite_tac(
-    @list.List([@sets.in_elim_thm(), @sets.forall_in_insert()]),
+    @list.List([@sets.thm("IN_ELIM_THM"), @sets.thm("FORALL_IN_INSERT")]),
   )
   let t1415 = @simp.rewrite_tac(
     @list.List([
-      @equal.gsym(@sets.subset_antisym_eq()),
-      @sets.subset(),
-      @sets.forall_in_gspec(),
+      @equal.gsym(@sets.thm("SUBSET_ANTISYM_EQ")),
+      @sets.thm("SUBSET"),
+      @sets.thm("FORALL_IN_GSPEC"),
     ]),
   )
   let t1414 = @simp.rewrite_tac(
@@ -12973,7 +12121,7 @@ fn step_140() -> Unit raise {
   )
   let t1413 = @simp.asm_simp_tac(
     @list.List([
-      ring_span_sing(),
+      thm_store.get("RING_SPAN_SING"),
       @sets.set_rule(
         @term_syntax.parse_term("{(f : (_, _) -> _)((x : _), (y : _)) | IN(x, {(g : (_) -> _)((w : _)) | (P : (_) -> Bool)(w)}) && IN(y, {(h : (_) -> _)((z : _)) | (Q : (_) -> Bool)(z)})} == {f(g((w : _)), h((z : _))) | P(w) && Q(z)}"),
       ),
@@ -13026,7 +12174,7 @@ fn step_140() -> Unit raise {
     }
   })
   let t1408 = @simp.asm_simp_tac(
-    @list.List([ring_span_union(), @sets.sing_subset()]),
+    @list.List([thm_store.get("RING_SPAN_UNION"), @sets.thm("SING_SUBSET")]),
   )
   let t1407 = @simp.once_rewrite_tac(
     @list.List([@sets.set_rule(@term_syntax.parse_term("INSERT((x : _), (s : (_) -> Bool)) == UNION({x}, s)"))]),
@@ -13083,26 +12231,26 @@ fn step_140() -> Unit raise {
     ),
   )
   let t1402 = @simp.rewrite_tac(
-    @list.List([@theorems.imp_imp(), @equal.gsym(@theorems.conj_assoc())]),
+    @list.List([@theorems.thm("IMP_IMP"), @equal.gsym(@theorems.thm("CONJ_ASSOC"))]),
   )
   let t1400 = @term_syntax.parse_term("(s : (B) -> Bool)")
   let t1401 = @tactics.map_every(
     @tactics.x_gen_tac,
     @list.List([@term_syntax.parse_term("(x : B)"), t1400]),
   )
-  let t1398 = @simp.rewrite_tac(@list.List([@sets.insert_subset()]))
+  let t1398 = @simp.rewrite_tac(@list.List([@sets.thm("INSERT_SUBSET")]))
   let t1399 = @list.List([@sets.set_tac(@list.List([])), t1398])
   let t1397 = @simp.asm_simp_tac(
     @list.List([
-      @bool.conjunct1(@ringtheory.ring_sum_clauses()),
-      ring_span_empty(),
-      @sets.not_in_empty(),
+      @bool.conjunct1(@ringtheory.thm("RING_SUM_CLAUSES")),
+      thm_store.get("RING_SPAN_EMPTY"),
+      @sets.thm("NOT_IN_EMPTY"),
     ]),
   )
-  let t1396 = @tactics.match_mp_tac(@sets.finite_induct_strong())
+  let t1396 = @tactics.match_mp_tac(@sets.thm("FINITE_INDUCT_STRONG"))
   let t1395 = @tactics.repeat_tac(@tactics.disch_tac)
   let t1394 = @simp.rewrite_tac(
-    @list.List([@theorems.imp_conj(), @theorems.right_forall_imp_thm()]),
+    @list.List([@theorems.thm("IMP_CONJ"), @theorems.thm("RIGHT_FORALL_IMP_THM")]),
   )
   let t1439 = @tactics.thenl(
     @tactics.then_tac(
@@ -13176,42 +12324,36 @@ fn step_140() -> Unit raise {
 }
 
 ///|
-/// `RING_SPAN_FINITE`
-pub fn ring_span_finite() -> @kernel.Thm {
-  thm_store.get("RING_SPAN_FINITE")
-}
-
-///|
 /// RING_SPAN_HOMOMORPHIC_IMAGE
 fn step_141() -> Unit raise {
   let t1455 = @meson.asm_meson_tac(
     @list.List([
-      @sets.fun_in_image(),
-      ring_span_0(),
-      ring_span_add(),
-      ring_span_mul(),
-      ring_span_inc(),
+      @sets.thm("FUN_IN_IMAGE"),
+      thm_store.get("RING_SPAN_0"),
+      thm_store.get("RING_SPAN_ADD"),
+      thm_store.get("RING_SPAN_MUL"),
+      thm_store.get("RING_SPAN_INC"),
     ]),
   )
-  let t1454 = @simp.asm_simp_tac(@list.List([@trivia.o_thm()]))
+  let t1454 = @simp.asm_simp_tac(@list.List([@trivia.thm("o_THM")]))
   let t1453 = @tactics.rule_assum_tac(
     @simp.rewrite_rule(
       @list.List([
-        @ringtheory.ring_homomorphism(),
-        @sets.subset(),
-        @sets.forall_in_image(),
+        @ringtheory.thm("ring_homomorphism"),
+        @sets.thm("SUBSET"),
+        @sets.thm("FORALL_IN_IMAGE"),
       ]),
     ),
   )
   let t1452 = @simp.rewrite_tac(
     @list.List([
-      @theorems.imp_conj(),
-      @theorems.right_forall_imp_thm(),
-      @sets.forall_in_image(),
+      @theorems.thm("IMP_CONJ"),
+      @theorems.thm("RIGHT_FORALL_IMP_THM"),
+      @sets.thm("FORALL_IN_IMAGE"),
     ]),
   )
-  let t1451 = @tactics.match_mp_tac(ring_span_induct())
-  let t1450 = @simp.rewrite_tac(@list.List([@sets.subset()]))
+  let t1451 = @tactics.match_mp_tac(thm_store.get("ring_span_INDUCT"))
+  let t1450 = @simp.rewrite_tac(@list.List([@sets.thm("SUBSET")]))
   let t1449 = @simp.asm_rewrite_tac(@list.List([]))
   let t1446 = @term_syntax.parse_term("(s : (B) -> Bool)")
   let t1447 = @term_syntax.parse_term("(l : Ring[B])")
@@ -13232,7 +12374,7 @@ fn step_141() -> Unit raise {
                         t1447,
                         t1446,
                       ]),
-                      ring_span_subset(),
+                      thm_store.get("RING_SPAN_SUBSET"),
                     ),
                   ),
                   t1449,
@@ -13252,29 +12394,29 @@ fn step_141() -> Unit raise {
     t1455,
   )
   let t1445 = @meson.asm_meson_tac(
-    @list.List([ring_span_mul(), @trivia.o_thm()]),
+    @list.List([thm_store.get("RING_SPAN_MUL"), @trivia.thm("o_THM")]),
   )
   let t1444 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.ring_0_v1(),
-      @ringtheory.ring_add_v1(),
-      @ringtheory.ring_mul_v1(),
-      ring_span_0(),
-      ring_span_add(),
-      ring_span_inc(),
-      @sets.fun_in_image(),
+      @ringtheory.thm("RING_0"),
+      @ringtheory.thm("RING_ADD"),
+      @ringtheory.thm("RING_MUL"),
+      thm_store.get("RING_SPAN_0"),
+      thm_store.get("RING_SPAN_ADD"),
+      thm_store.get("RING_SPAN_INC"),
+      @sets.thm("FUN_IN_IMAGE"),
     ]),
   )
   let t1443 = @tactics.rule_assum_tac(
     @simp.rewrite_rule(
       @list.List([
-        @ringtheory.ring_homomorphism(),
-        @sets.subset(),
-        @sets.forall_in_image(),
+        @ringtheory.thm("ring_homomorphism"),
+        @sets.thm("SUBSET"),
+        @sets.thm("FORALL_IN_IMAGE"),
       ]),
     ),
   )
-  let t1442 = @tactics.match_mp_tac(ring_span_induct())
+  let t1442 = @tactics.match_mp_tac(thm_store.get("ring_span_INDUCT"))
   let t1441 = @tactics.exists_tac(@term_syntax.parse_term("ring_carrier((l : Ring[B]))"))
   let t1457 = @list.List([
     @tactics.then_tac(
@@ -13300,7 +12442,7 @@ fn step_141() -> Unit raise {
     t1456,
   ])
   let t1440 = @simp.rewrite_tac(
-    @list.List([@equal.gsym(@sets.subset_antisym_eq())]),
+    @list.List([@equal.gsym(@sets.thm("SUBSET_ANTISYM_EQ"))]),
   )
   let t1458 = @tactics.thenl(
     @tactics.then_tac(
@@ -13318,12 +12460,6 @@ fn step_141() -> Unit raise {
 }
 
 ///|
-/// `RING_SPAN_HOMOMORPHIC_IMAGE`
-pub fn ring_span_homomorphic_image() -> @kernel.Thm {
-  thm_store.get("RING_SPAN_HOMOMORPHIC_IMAGE")
-}
-
-///|
 /// ring_matroid
 fn step_142() -> Unit raise {
   thm_store.set("ring_matroid",
@@ -13334,32 +12470,26 @@ fn step_142() -> Unit raise {
 }
 
 ///|
-/// `ring_matroid`
-pub fn ring_matroid() -> @kernel.Thm {
-  thm_store.get("ring_matroid")
-}
-
-///|
 /// RING_MATROID
 fn step_143() -> Unit raise {
   let t1462 = @simp.asm_simp_tac(
     @list.List([
-      ring_span_subset(),
-      ring_span_superset(),
-      ring_span_mono(),
-      ring_span_span(),
-      ring_span_finitary(),
-      ring_span_exchange(),
+      thm_store.get("RING_SPAN_SUBSET"),
+      thm_store.get("RING_SPAN_SUPERSET"),
+      thm_store.get("RING_SPAN_MONO"),
+      thm_store.get("RING_SPAN_SPAN"),
+      thm_store.get("RING_SPAN_FINITARY"),
+      thm_store.get("RING_SPAN_EXCHANGE"),
     ]),
   )
   let t1461 = @simp.rewrite_tac(
-    @list.List([@equal.gsym(@bool.conjunct2(@matroids.matroid_tybij()))]),
+    @list.List([@equal.gsym(@bool.conjunct2(@matroids.thm("matroid_tybij")))]),
   )
   let t1460 = @simp.rewrite_tac(
-    @list.List([@equal.gsym(@pair.pair_eq()), ring_matroid()]),
+    @list.List([@equal.gsym(@pair.thm("PAIR_EQ")), thm_store.get("ring_matroid")]),
   )
   let t1459 = @simp.once_rewrite_tac(
-    @list.List([@matroids.matroid_set(), @matroids.matroid_span()]),
+    @list.List([@matroids.thm("matroid_set"), @matroids.thm("matroid_span")]),
   )
   let t1463 = @tactics.then_tac(
     @tactics.then_tac(
@@ -13386,12 +12516,6 @@ fn step_143() -> Unit raise {
 }
 
 ///|
-/// `RING_MATROID`
-pub fn ring_matroid_v1() -> @kernel.Thm {
-  thm_store.get("RING_MATROID")
-}
-
-///|
 /// ring_dependent
 fn step_144() -> Unit raise {
   thm_store.set("ring_dependent",
@@ -13399,12 +12523,6 @@ fn step_144() -> Unit raise {
       @term_syntax.parse_term("(ring_dependent : ((Ring[A], Ring[B]), (A) -> B, (B) -> Bool) -> Bool)(((k : Ring[A]), (l : Ring[B])), (h : (A) -> B), (s : (B) -> Bool)) == (SUBSET(s, ring_carrier(l)) && (∃ a : B, IN(a, s) && IN(a, ring_span((k, l), h, DELETE(s, a)))))"),
     ),
   )
-}
-
-///|
-/// `ring_dependent`
-pub fn ring_dependent() -> @kernel.Thm {
-  thm_store.get("ring_dependent")
 }
 
 ///|
@@ -13418,12 +12536,6 @@ fn step_145() -> Unit raise {
 }
 
 ///|
-/// `ring_independent`
-pub fn ring_independent() -> @kernel.Thm {
-  thm_store.get("ring_independent")
-}
-
-///|
 /// ring_spanning
 fn step_146() -> Unit raise {
   thm_store.set("ring_spanning",
@@ -13431,12 +12543,6 @@ fn step_146() -> Unit raise {
       @term_syntax.parse_term("(ring_spanning : ((Ring[A], Ring[B]), (A) -> B, (B) -> Bool) -> Bool)(((k : Ring[A]), (l : Ring[B])), (h : (A) -> B), (s : (B) -> Bool)) == (SUBSET(s, ring_carrier(l)) && ring_span((k, l), h, s) == ring_carrier(l))"),
     ),
   )
-}
-
-///|
-/// `ring_spanning`
-pub fn ring_spanning() -> @kernel.Thm {
-  thm_store.get("ring_spanning")
 }
 
 ///|
@@ -13450,15 +12556,9 @@ fn step_147() -> Unit raise {
 }
 
 ///|
-/// `ring_basis`
-pub fn ring_basis() -> @kernel.Thm {
-  thm_store.get("ring_basis")
-}
-
-///|
 /// RING_DEPENDENT_IMP_SUBSET
 fn step_148() -> Unit raise {
-  let t1464 = @simp.simp_tac(@list.List([ring_dependent()]))
+  let t1464 = @simp.simp_tac(@list.List([thm_store.get("ring_dependent")]))
   thm_store.set("RING_DEPENDENT_IMP_SUBSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, ring_dependent((k, l), h, s) → SUBSET(s, ring_carrier(l))"),
@@ -13468,15 +12568,9 @@ fn step_148() -> Unit raise {
 }
 
 ///|
-/// `RING_DEPENDENT_IMP_SUBSET`
-pub fn ring_dependent_imp_subset() -> @kernel.Thm {
-  thm_store.get("RING_DEPENDENT_IMP_SUBSET")
-}
-
-///|
 /// RING_INDEPENDENT_IMP_SUBSET
 fn step_149() -> Unit raise {
-  let t1465 = @simp.simp_tac(@list.List([ring_independent()]))
+  let t1465 = @simp.simp_tac(@list.List([thm_store.get("ring_independent")]))
   thm_store.set("RING_INDEPENDENT_IMP_SUBSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, ring_independent((k, l), h, s) → SUBSET(s, ring_carrier(l))"),
@@ -13486,15 +12580,9 @@ fn step_149() -> Unit raise {
 }
 
 ///|
-/// `RING_INDEPENDENT_IMP_SUBSET`
-pub fn ring_independent_imp_subset() -> @kernel.Thm {
-  thm_store.get("RING_INDEPENDENT_IMP_SUBSET")
-}
-
-///|
 /// RING_SPANNING_IMP_SUBSET
 fn step_150() -> Unit raise {
-  let t1466 = @simp.simp_tac(@list.List([ring_spanning()]))
+  let t1466 = @simp.simp_tac(@list.List([thm_store.get("ring_spanning")]))
   thm_store.set("RING_SPANNING_IMP_SUBSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, ring_spanning((k, l), h, s) → SUBSET(s, ring_carrier(l))"),
@@ -13504,15 +12592,9 @@ fn step_150() -> Unit raise {
 }
 
 ///|
-/// `RING_SPANNING_IMP_SUBSET`
-pub fn ring_spanning_imp_subset() -> @kernel.Thm {
-  thm_store.get("RING_SPANNING_IMP_SUBSET")
-}
-
-///|
 /// RING_BASIS_IMP_SUBSET
 fn step_151() -> Unit raise {
-  let t1467 = @simp.simp_tac(@list.List([ring_independent(), ring_basis()]))
+  let t1467 = @simp.simp_tac(@list.List([thm_store.get("ring_independent"), thm_store.get("ring_basis")]))
   thm_store.set("RING_BASIS_IMP_SUBSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, ring_basis((k, l), h, s) → SUBSET(s, ring_carrier(l))"),
@@ -13522,25 +12604,19 @@ fn step_151() -> Unit raise {
 }
 
 ///|
-/// `RING_BASIS_IMP_SUBSET`
-pub fn ring_basis_imp_subset() -> @kernel.Thm {
-  thm_store.get("RING_BASIS_IMP_SUBSET")
-}
-
-///|
 /// RING_MATROID_INDEPENDENT
 fn step_152() -> Unit raise {
   let t1469 = @meson.meson_tac(@list.List([]))
   let t1468 = @simp.rewrite_tac(
-    @list.List([ring_independent(), ring_dependent()]),
+    @list.List([thm_store.get("ring_independent"), thm_store.get("ring_dependent")]),
   )
   let t1470 = @tactics.then_tac(
     @tactics.then_tac(
       @simp.simp_tac(
         @list.List([
-          @class.fun_eq_thm(),
-          @matroids.matroid_independent(),
-          ring_matroid_v1(),
+          @class.thm("FUN_EQ_THM"),
+          @matroids.thm("matroid_independent"),
+          thm_store.get("RING_MATROID"),
         ]),
       ),
       t1468,
@@ -13556,20 +12632,14 @@ fn step_152() -> Unit raise {
 }
 
 ///|
-/// `RING_MATROID_INDEPENDENT`
-pub fn ring_matroid_independent() -> @kernel.Thm {
-  thm_store.get("RING_MATROID_INDEPENDENT")
-}
-
-///|
 /// RING_MATROID_SPANNING
 fn step_153() -> Unit raise {
   let t1471 = @simp.simp_tac(
     @list.List([
-      @class.fun_eq_thm(),
-      @matroids.matroid_spanning(),
-      ring_spanning(),
-      ring_matroid_v1(),
+      @class.thm("FUN_EQ_THM"),
+      @matroids.thm("matroid_spanning"),
+      thm_store.get("ring_spanning"),
+      thm_store.get("RING_MATROID"),
     ]),
   )
   thm_store.set("RING_MATROID_SPANNING",
@@ -13581,25 +12651,19 @@ fn step_153() -> Unit raise {
 }
 
 ///|
-/// `RING_MATROID_SPANNING`
-pub fn ring_matroid_spanning() -> @kernel.Thm {
-  thm_store.get("RING_MATROID_SPANNING")
-}
-
-///|
 /// RING_MATROID_BASIS
 fn step_154() -> Unit raise {
-  let t1474 = @meson.meson_tac(@list.List([ring_independent_imp_subset()]))
+  let t1474 = @meson.meson_tac(@list.List([thm_store.get("RING_INDEPENDENT_IMP_SUBSET")]))
   let t1473 = @simp.asm_simp_tac(
     @list.List([
-      @matroids.matroid_basis(),
-      ring_basis(),
-      ring_matroid_independent(),
-      ring_spanning(),
-      ring_matroid_spanning(),
+      @matroids.thm("matroid_basis"),
+      thm_store.get("ring_basis"),
+      thm_store.get("RING_MATROID_INDEPENDENT"),
+      thm_store.get("ring_spanning"),
+      thm_store.get("RING_MATROID_SPANNING"),
     ]),
   )
-  let t1472 = @simp.once_rewrite_tac(@list.List([@class.fun_eq_thm()]))
+  let t1472 = @simp.once_rewrite_tac(@list.List([@class.thm("FUN_EQ_THM")]))
   let t1475 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1472),
@@ -13616,18 +12680,12 @@ fn step_154() -> Unit raise {
 }
 
 ///|
-/// `RING_MATROID_BASIS`
-pub fn ring_matroid_basis() -> @kernel.Thm {
-  thm_store.get("RING_MATROID_BASIS")
-}
-
-///|
 /// RING_BASIS_EXISTS
 fn step_155() -> Unit raise {
   let t1476 = @simp.simp_tac(
     @list.List([
-      @equal.gsym(ring_matroid_basis()),
-      @matroids.matroid_basis_exists(),
+      @equal.gsym(thm_store.get("RING_MATROID_BASIS")),
+      @matroids.thm("MATROID_BASIS_EXISTS"),
     ]),
   )
   thm_store.set("RING_BASIS_EXISTS",
@@ -13639,19 +12697,13 @@ fn step_155() -> Unit raise {
 }
 
 ///|
-/// `RING_BASIS_EXISTS`
-pub fn ring_basis_exists() -> @kernel.Thm {
-  thm_store.get("RING_BASIS_EXISTS")
-}
-
-///|
 /// RING_SPANNING_CONTAINS_BASIS
 fn step_156() -> Unit raise {
   let t1477 = @meson.meson_tac(
     @list.List([
-      @matroids.matroid_spanning_contains_basis(),
-      ring_matroid_spanning(),
-      ring_matroid_basis(),
+      @matroids.thm("MATROID_SPANNING_CONTAINS_BASIS"),
+      thm_store.get("RING_MATROID_SPANNING"),
+      thm_store.get("RING_MATROID_BASIS"),
     ]),
   )
   thm_store.set("RING_SPANNING_CONTAINS_BASIS",
@@ -13663,16 +12715,10 @@ fn step_156() -> Unit raise {
 }
 
 ///|
-/// `RING_SPANNING_CONTAINS_BASIS`
-pub fn ring_spanning_contains_basis() -> @kernel.Thm {
-  thm_store.get("RING_SPANNING_CONTAINS_BASIS")
-}
-
-///|
 /// RING_BASES_CARD_EQ
 fn step_157() -> Unit raise {
   let t1478 = @meson.meson_tac(
-    @list.List([ring_matroid_basis(), @matroids.matroid_bases_card_eq()]),
+    @list.List([thm_store.get("RING_MATROID_BASIS"), @matroids.thm("MATROID_BASES_CARD_EQ")]),
   )
   thm_store.set("RING_BASES_CARD_EQ",
     @tactics.prove(
@@ -13683,19 +12729,13 @@ fn step_157() -> Unit raise {
 }
 
 ///|
-/// `RING_BASES_CARD_EQ`
-pub fn ring_bases_card_eq() -> @kernel.Thm {
-  thm_store.get("RING_BASES_CARD_EQ")
-}
-
-///|
 /// RING_SPANNING_ALT
 fn step_158() -> Unit raise {
   let t1479 = @simp.rewrite_tac(
     @list.List([
-      ring_spanning(),
-      @equal.gsym(@sets.subset_antisym_eq()),
-      ring_span_subset(),
+      thm_store.get("ring_spanning"),
+      @equal.gsym(@sets.thm("SUBSET_ANTISYM_EQ")),
+      thm_store.get("RING_SPAN_SUBSET"),
     ]),
   )
   thm_store.set("RING_SPANNING_ALT",
@@ -13707,24 +12747,18 @@ fn step_158() -> Unit raise {
 }
 
 ///|
-/// `RING_SPANNING_ALT`
-pub fn ring_spanning_alt() -> @kernel.Thm {
-  thm_store.get("RING_SPANNING_ALT")
-}
-
-///|
 /// RING_SPANNING_IMP_NONEMPTY
 fn step_159() -> Unit raise {
   let t1482 = @meson.meson_tac(
     @list.List([
-      ring_span_empty(),
-      @ringtheory.ring_monomorphism(),
-      @ringtheory.trivial_ring(),
-      @ringtheory.field_imp_nontrivial_ring(),
+      thm_store.get("RING_SPAN_EMPTY"),
+      @ringtheory.thm("ring_monomorphism"),
+      @ringtheory.thm("trivial_ring"),
+      @ringtheory.thm("FIELD_IMP_NONTRIVIAL_RING"),
     ]),
   )
   let t1481 = @simp.asm_rewrite_tac(
-    @list.List([field_extension(), ring_spanning()]),
+    @list.List([thm_store.get("field_extension"), thm_store.get("ring_spanning")]),
   )
   let t1480 = @class.asm_cases_tac(@term_syntax.parse_term("(b : (B) -> Bool) == {}"))
   let t1483 = @tactics.then_tac(
@@ -13743,20 +12777,14 @@ fn step_159() -> Unit raise {
 }
 
 ///|
-/// `RING_SPANNING_IMP_NONEMPTY`
-pub fn ring_spanning_imp_nonempty() -> @kernel.Thm {
-  thm_store.get("RING_SPANNING_IMP_NONEMPTY")
-}
-
-///|
 /// RING_INDEPENDENT_EMPTY
 fn step_160() -> Unit raise {
   let t1484 = @simp.rewrite_tac(
     @list.List([
-      ring_dependent(),
-      ring_independent(),
-      @sets.empty_subset(),
-      @sets.not_in_empty(),
+      thm_store.get("ring_dependent"),
+      thm_store.get("ring_independent"),
+      @sets.thm("EMPTY_SUBSET"),
+      @sets.thm("NOT_IN_EMPTY"),
     ]),
   )
   thm_store.set("RING_INDEPENDENT_EMPTY",
@@ -13768,18 +12796,12 @@ fn step_160() -> Unit raise {
 }
 
 ///|
-/// `RING_INDEPENDENT_EMPTY`
-pub fn ring_independent_empty() -> @kernel.Thm {
-  thm_store.get("RING_INDEPENDENT_EMPTY")
-}
-
-///|
 /// RING_INDEPENDENT_NONZERO
 fn step_161() -> Unit raise {
-  let t1485 = @meson.meson_tac(@list.List([ring_span_0()]))
+  let t1485 = @meson.meson_tac(@list.List([thm_store.get("RING_SPAN_0")]))
   let t1486 = @tactics.then_tac(
     @simp.rewrite_tac(
-      @list.List([ring_independent(), @class.contrapos_thm(), ring_dependent()]),
+      @list.List([thm_store.get("ring_independent"), @class.thm("CONTRAPOS_THM"), thm_store.get("ring_dependent")]),
     ),
     t1485,
   )
@@ -13792,19 +12814,13 @@ fn step_161() -> Unit raise {
 }
 
 ///|
-/// `RING_INDEPENDENT_NONZERO`
-pub fn ring_independent_nonzero() -> @kernel.Thm {
-  thm_store.get("RING_INDEPENDENT_NONZERO")
-}
-
-///|
 /// RING_DEPENDENT_MONO
 fn step_162() -> Unit raise {
   let t1487 = @meson.asm_meson_tac(
-    @list.List([ring_span_mono(), @sets.subset(), @sets.in_delete()]),
+    @list.List([thm_store.get("RING_SPAN_MONO"), @sets.thm("SUBSET"), @sets.thm("IN_DELETE")]),
   )
   let t1488 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([ring_dependent()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("ring_dependent")])),
     t1487,
   )
   thm_store.set("RING_DEPENDENT_MONO",
@@ -13816,19 +12832,13 @@ fn step_162() -> Unit raise {
 }
 
 ///|
-/// `RING_DEPENDENT_MONO`
-pub fn ring_dependent_mono() -> @kernel.Thm {
-  thm_store.get("RING_DEPENDENT_MONO")
-}
-
-///|
 /// RING_INDEPENDENT_MONO
 fn step_163() -> Unit raise {
   let t1489 = @meson.asm_meson_tac(
-    @list.List([ring_span_mono(), @sets.subset(), @sets.in_delete()]),
+    @list.List([thm_store.get("RING_SPAN_MONO"), @sets.thm("SUBSET"), @sets.thm("IN_DELETE")]),
   )
   let t1490 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([ring_independent(), ring_dependent()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("ring_independent"), thm_store.get("ring_dependent")])),
     t1489,
   )
   thm_store.set("RING_INDEPENDENT_MONO",
@@ -13837,12 +12847,6 @@ fn step_163() -> Unit raise {
       t1490,
     ),
   )
-}
-
-///|
-/// `RING_INDEPENDENT_MONO`
-pub fn ring_independent_mono() -> @kernel.Thm {
-  thm_store.get("RING_INDEPENDENT_MONO")
 }
 
 ///|
@@ -13899,7 +12903,7 @@ fn step_164() -> Unit raise {
     },
   )
   let t1506 = @simp.asm_rewrite_tac(
-    @list.List([@sets.finite_insert(), @sets.exists_in_insert()]),
+    @list.List([@sets.thm("FINITE_INSERT"), @sets.thm("EXISTS_IN_INSERT")]),
   )
   let t1505 = @tactics.exists_tac(@term_syntax.parse_term("INSERT((a : B), (t : (B) -> Bool))"))
   let t1504 = @tactics.disch_then(
@@ -13907,7 +12911,7 @@ fn step_164() -> Unit raise {
       @tactics.strip_assume_tac,
     ),
   )
-  let t1501 = @drule.match_mp(ring_span_finitary())
+  let t1501 = @drule.match_mp(thm_store.get("RING_SPAN_FINITARY"))
   let t1503 = @tactics.first_x_assum(fn(
     x1502 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -14031,10 +13035,10 @@ fn step_164() -> Unit raise {
     ),
   )
   let t1491 = @meson.meson_tac(
-    @list.List([ring_dependent_mono(), ring_dependent_imp_subset()]),
+    @list.List([thm_store.get("RING_DEPENDENT_MONO"), thm_store.get("RING_DEPENDENT_IMP_SUBSET")]),
   )
   let t1492 = @list.List([
-    @simp.once_rewrite_tac(@list.List([ring_dependent()])),
+    @simp.once_rewrite_tac(@list.List([thm_store.get("ring_dependent")])),
     t1491,
   ])
   let t1512 = @tactics.then_tac(
@@ -14077,12 +13081,6 @@ fn step_164() -> Unit raise {
 }
 
 ///|
-/// `RING_DEPENDENT_FINITARY`
-pub fn ring_dependent_finitary() -> @kernel.Thm {
-  thm_store.get("RING_DEPENDENT_FINITARY")
-}
-
-///|
 /// RING_INDEPENDENT_FINITARY
 fn step_165() -> Unit raise {
   let t1522 = @sets.set_tac(@list.List([]))
@@ -14104,9 +13102,9 @@ fn step_165() -> Unit raise {
         })(x1520),
       )
     },
-    @list.List([ring_dependent_finitary()]),
+    @list.List([thm_store.get("RING_DEPENDENT_FINITARY")]),
   )
-  let t1513 = @simp.rewrite_tac(@list.List([ring_independent()]))
+  let t1513 = @simp.rewrite_tac(@list.List([thm_store.get("ring_independent")]))
   let t1523 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1513),
@@ -14123,22 +13121,16 @@ fn step_165() -> Unit raise {
 }
 
 ///|
-/// `RING_INDEPENDENT_FINITARY`
-pub fn ring_independent_finitary() -> @kernel.Thm {
-  thm_store.get("RING_INDEPENDENT_FINITARY")
-}
-
-///|
 /// RING_INDEPENDENT_LE_SPAN
 fn step_166() -> Unit raise {
   let t1526 = @simp.asm_simp_tac(
-    @list.List([ring_matroid_v1(), ring_matroid_independent()]),
+    @list.List([thm_store.get("RING_MATROID"), thm_store.get("RING_MATROID_INDEPENDENT")]),
   )
   let t1525 = @tactics.exists_tac(
     @term_syntax.parse_term("ring_matroid(((k : Ring[A]), (l : Ring[B])), (h : (A) -> B))"),
   )
   let t1524 = @tactics.match_mp_tac(
-    @matroids.matroid_independent_card_le_span_finite(),
+    @matroids.thm("MATROID_INDEPENDENT_CARD_LE_SPAN_FINITE"),
   )
   let t1527 = @tactics.then_tac(
     @tactics.then_tac(
@@ -14162,31 +13154,25 @@ fn step_166() -> Unit raise {
 }
 
 ///|
-/// `RING_INDEPENDENT_LE_SPAN`
-pub fn ring_independent_le_span() -> @kernel.Thm {
-  thm_store.get("RING_INDEPENDENT_LE_SPAN")
-}
-
-///|
 /// RING_DEPENDENT_FINITE
 fn step_167() -> Unit raise {
   let t1639 = @meson.asm_meson_tac(
     @list.List([
-      @ringtheory.ring_mul_v1(),
-      @ringtheory.ring_neg_v1(),
-      @ringtheory.ring_inv_v1(),
+      @ringtheory.thm("RING_MUL"),
+      @ringtheory.thm("RING_NEG"),
+      @ringtheory.thm("RING_INV"),
     ]),
   )
   let t1638 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.ring_mul_v1(),
-      @ringtheory.ring_neg_v1(),
-      @ringtheory.ring_inv_v1(),
-      @sets.in_delete(),
-      @ringtheory.ring_mul_assoc(),
+      @ringtheory.thm("RING_MUL"),
+      @ringtheory.thm("RING_NEG"),
+      @ringtheory.thm("RING_INV"),
+      @sets.thm("IN_DELETE"),
+      @ringtheory.thm("RING_MUL_ASSOC"),
     ]),
   )
-  let t1637 = @tactics.match_mp_tac(@ringtheory.ring_sum_eq())
+  let t1637 = @tactics.match_mp_tac(@ringtheory.thm("RING_SUM_EQ"))
   let t1636 = @tactics.first_x_assum(fn(
     x1631 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -14222,9 +13208,9 @@ fn step_167() -> Unit raise {
   let t1630 = @list.List([
     @meson.asm_meson_tac(
       @list.List([
-        @ringtheory.ring_mul_v1(),
-        @ringtheory.ring_neg_v1(),
-        @ringtheory.ring_inv_v1(),
+        @ringtheory.thm("RING_MUL"),
+        @ringtheory.thm("RING_NEG"),
+        @ringtheory.thm("RING_INV"),
       ]),
     ),
     @tactics.all_tac,
@@ -14235,7 +13221,7 @@ fn step_167() -> Unit raise {
   let t1627 = @tactics.then_tac(
     @simp.asm_simp_tac(
       @list.List([
-        @ringtheory.ring_sum_v1(),
+        @ringtheory.thm("RING_SUM"),
         @ringtheory.ring_rule(
           @term_syntax.parse_term("(ring_add((r : Ring[_]), ring_neg(r, (x : _)), (b : _)) == ring_mul(r, (y : _), ring_0(r))) == (b == x)"),
         ),
@@ -14244,13 +13230,13 @@ fn step_167() -> Unit raise {
     @tactics.disch_tac,
   )
   let t1626 = @meson.asm_meson_tac(
-    @list.List([@ringtheory.ring_inv_v1(), @ringtheory.ring_neg_v1()]),
+    @list.List([@ringtheory.thm("RING_INV"), @ringtheory.thm("RING_NEG")]),
   )
   let t1625 = @simp.expand_tac("y")
   let t1624 = @simp.asm_simp_tac(
     @list.List([
-      @equal.gsym(@ringtheory.ring_mul_lneg()),
-      @ringtheory.ring_inv_v1(),
+      @equal.gsym(@ringtheory.thm("RING_MUL_LNEG")),
+      @ringtheory.thm("RING_INV"),
     ]),
   )
   let t1623 = @tactics.disch_then(fn(
@@ -14322,7 +13308,7 @@ fn step_167() -> Unit raise {
     })(@equal.sym(x1622))
   })
   let t1618 = @simp.asm_simp_tac(
-    @list.List([@trivia.o_thm(), @ringtheory.ring_1_v1()]),
+    @list.List([@trivia.thm("o_THM"), @ringtheory.thm("RING_1")]),
   )
   let t1614 = @term_syntax.parse_term("o((h : (A) -> B), ring_neg((k : Ring[A])))")
   let t1617 = @tactics.disch_then(fn(
@@ -14398,7 +13384,7 @@ fn step_167() -> Unit raise {
   let t1609 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(k : Ring[A])"), t1608]),
-      @ringtheory.field_mul_linv(),
+      @ringtheory.thm("FIELD_MUL_LINV"),
     ),
   )
   let t1607 = @simp.expand_tac("y")
@@ -14420,7 +13406,7 @@ fn step_167() -> Unit raise {
                         @tactics.then_tac(
                           @tactics.match_mp_tac(
                             @simp.rewrite_rule(
-                              @list.List([@theorems.imp_imp()]),
+                              @list.List([@theorems.thm("IMP_IMP")]),
                             )(t1605),
                           ),
                           t1606,
@@ -14497,15 +13483,15 @@ fn step_167() -> Unit raise {
     },
   )
   let t1600 = @list.List([
-    @meson.asm_meson_tac(@list.List([@ringtheory.ring_mul_v1()])),
+    @meson.asm_meson_tac(@list.List([@ringtheory.thm("RING_MUL")])),
     @tactics.all_tac,
   ])
   let t1599 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.ring_sum_clauses(),
-      @sets.finite_delete(),
-      @ringtheory.ring_mul_v1(),
-      @sets.in_delete(),
+      @ringtheory.thm("RING_SUM_CLAUSES"),
+      @sets.thm("FINITE_DELETE"),
+      @ringtheory.thm("RING_MUL"),
+      @sets.thm("IN_DELETE"),
     ]),
   )
   let t1598 = @tactics.disch_then(fn(
@@ -14646,13 +13632,13 @@ fn step_167() -> Unit raise {
     }
   })
   let t1582 = @simp.asm_simp_tac(
-    @list.List([@ringtheory.ring_mul_v1(), @ringtheory.ring_mul_assoc()]),
+    @list.List([@ringtheory.thm("RING_MUL"), @ringtheory.thm("RING_MUL_ASSOC")]),
   )
   let t1575 = @drule.part_match(
     fn(x1574 : @kernel.Term) -> @kernel.Term raise {
       @equal.lhand(@kernel.rand(x1574))
     },
-    @equal.gsym(@ringtheory.ring_sum_lmul()),
+    @equal.gsym(@ringtheory.thm("RING_SUM_LMUL")),
   )
   let t1567 = @term_syntax.parse_term("ring_mul((l : Ring[B]), (y : B))")
   let t1570 = @tactics.disch_then(fn(
@@ -14725,7 +13711,7 @@ fn step_167() -> Unit raise {
   })
   let t1563 = @list.List([
     @meson.asm_meson_tac(
-      @list.List([@ringtheory.ring_neg_v1(), @ringtheory.ring_inv_v1()]),
+      @list.List([@ringtheory.thm("RING_NEG"), @ringtheory.thm("RING_INV")]),
     ),
     @tactics.all_tac,
   ])
@@ -15370,24 +14356,24 @@ fn step_167() -> Unit raise {
   )
   let t1554 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.ring_sum_v1(),
-      @ringtheory.ring_0_v1(),
-      @ringtheory.ring_1_v1(),
+      @ringtheory.thm("RING_SUM"),
+      @ringtheory.thm("RING_0"),
+      @ringtheory.thm("RING_1"),
     ]),
   )
   let t1553 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.ring_neg_eq_0(),
-      @ringtheory.ring_1_v1(),
-      @ringtheory.field_nontrivial(),
+      @ringtheory.thm("RING_NEG_EQ_0"),
+      @ringtheory.thm("RING_1"),
+      @ringtheory.thm("FIELD_NONTRIVIAL"),
     ]),
   )
   let t1552 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.in_subring_1(),
-      @ringtheory.in_subring_neg(),
-      @sets.in_delete(),
-      @class.cond_id(),
+      @ringtheory.thm("IN_SUBRING_1"),
+      @ringtheory.thm("IN_SUBRING_NEG"),
+      @sets.thm("IN_DELETE"),
+      @class.thm("COND_ID"),
     ]),
   )
   let t1550 = @sets.set_rule(
@@ -15395,19 +14381,19 @@ fn step_167() -> Unit raise {
   )
   let t1551 = @simp.asm_simp_tac(
     @list.List([
-      @equal.gsym(@sets.delete()),
-      @ringtheory.ring_sum_sing(),
-      @ringtheory.ring_neg_v1(),
-      @ringtheory.ring_1_v1(),
-      @ringtheory.ring_mul_v1(),
+      @equal.gsym(@sets.thm("DELETE")),
+      @ringtheory.thm("RING_SUM_SING"),
+      @ringtheory.thm("RING_NEG"),
+      @ringtheory.thm("RING_1"),
+      @ringtheory.thm("RING_MUL"),
       t1550,
     ]),
   )
   let t1549 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.ring_sum_cases(),
-      @class.cond_rand(),
-      @class.cond_rator(),
+      @ringtheory.thm("RING_SUM_CASES"),
+      @class.thm("COND_RAND"),
+      @class.thm("COND_RATOR"),
     ]),
   )
   let t1548 = @tactics.exists_tac(
@@ -15463,8 +14449,8 @@ fn step_167() -> Unit raise {
     t1640,
   ])
   let t1546 = @tactics.x_gen_tac(@term_syntax.parse_term("(c : (B) -> A)"))
-  let t1545 = @simp.rewrite_tac(@list.List([@theorems.left_imp_exists_thm()]))
-  let t1544 = @simp.asm_rewrite_tac(@list.List([@sets.in_elim_thm()]))
+  let t1545 = @simp.rewrite_tac(@list.List([@theorems.thm("LEFT_IMP_EXISTS_THM")]))
+  let t1544 = @simp.asm_rewrite_tac(@list.List([@sets.thm("IN_ELIM_THM")]))
   let t1543 = @class.asm_cases_tac(@term_syntax.parse_term("IN((a : B), (s : (B) -> Bool))"))
   let t1542 = @tactics.x_gen_tac(@term_syntax.parse_term("(a : B)"))
   let t1539 = @simp.gen_rewrite_rule(
@@ -15473,10 +14459,10 @@ fn step_167() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x1538
     },
-    @list.List([@ringtheory.ring_homomorphism()]),
+    @list.List([@ringtheory.thm("ring_homomorphism")]),
   )
   let t1536 = @simp.rewrite_rule(
-    @list.List([@sets.subset(), @sets.forall_in_image()]),
+    @list.List([@sets.thm("SUBSET"), @sets.thm("FORALL_IN_IMAGE")]),
   )
   let t1541 = @tactics.first_assum(fn(
     x1540 : @kernel.Thm,
@@ -15529,24 +14515,24 @@ fn step_167() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x1534
     },
-    @list.List([@class.fun_eq_thm()]),
+    @list.List([@class.thm("FUN_EQ_THM")]),
   )
   let t1533 = @tactics.rule_assum_tac(
-    @simp.rewrite_rule(@list.List([@sets.subset()])),
+    @simp.rewrite_rule(@list.List([@sets.thm("SUBSET")])),
   )
-  let t1532 = @simp.once_rewrite_tac(@list.List([@theorems.swap_exists_thm()]))
-  let t1531 = @simp.rewrite_tac(@list.List([@theorems.right_and_exists_thm()]))
+  let t1532 = @simp.once_rewrite_tac(@list.List([@theorems.thm("SWAP_EXISTS_THM")]))
+  let t1531 = @simp.rewrite_tac(@list.List([@theorems.thm("RIGHT_AND_EXISTS_THM")]))
   let t1530 = @simp.asm_simp_tac(
     @list.List([
-      ring_span_finite(),
-      @sets.finite_delete(),
+      thm_store.get("RING_SPAN_FINITE"),
+      @sets.thm("FINITE_DELETE"),
       @sets.set_rule(@term_syntax.parse_term("SUBSET((s : (_) -> Bool), (t : (_) -> Bool)) → SUBSET(DELETE(s, (a : _)), t)")),
     ]),
   )
   let t1529 = @class.asm_cases_tac(
     @term_syntax.parse_term("SUBSET((s : (B) -> Bool), ring_carrier((l : Ring[B])))"),
   )
-  let t1528 = @simp.rewrite_tac(@list.List([ring_dependent()]))
+  let t1528 = @simp.rewrite_tac(@list.List([thm_store.get("ring_dependent")]))
   let t1642 = @tactics.thenl(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -15605,17 +14591,11 @@ fn step_167() -> Unit raise {
 }
 
 ///|
-/// `RING_DEPENDENT_FINITE`
-pub fn ring_dependent_finite() -> @kernel.Thm {
-  thm_store.get("RING_DEPENDENT_FINITE")
-}
-
-///|
 /// RING_INDEPENDENT_FINITE
 fn step_168() -> Unit raise {
   let t1643 = @meson.meson_tac(@list.List([]))
   let t1644 = @tactics.then_tac(
-    @simp.simp_tac(@list.List([ring_independent(), ring_dependent_finite()])),
+    @simp.simp_tac(@list.List([thm_store.get("ring_independent"), thm_store.get("RING_DEPENDENT_FINITE")])),
     t1643,
   )
   thm_store.set("RING_INDEPENDENT_FINITE",
@@ -15627,30 +14607,24 @@ fn step_168() -> Unit raise {
 }
 
 ///|
-/// `RING_INDEPENDENT_FINITE`
-pub fn ring_independent_finite() -> @kernel.Thm {
-  thm_store.get("RING_INDEPENDENT_FINITE")
-}
-
-///|
 /// RING_INDEPENDENT_FINITE_EQ
 fn step_169() -> Unit raise {
   let t1711 = @simp.asm_simp_tac(
-    @list.List([@ringtheory.ring_mul_v1(), @ringtheory.ring_mul_lzero()]),
+    @list.List([@ringtheory.thm("RING_MUL"), @ringtheory.thm("RING_MUL_LZERO")]),
   )
   let t1710 = @tactics.rule_assum_tac(
     @simp.rewrite_rule(
       @list.List([
-        @ringtheory.ring_homomorphism(),
-        @sets.subset(),
-        @sets.forall_in_image(),
+        @ringtheory.thm("ring_homomorphism"),
+        @sets.thm("SUBSET"),
+        @sets.thm("FORALL_IN_IMAGE"),
       ]),
     ),
   )
-  let t1709 = @tactics.match_mp_tac(@ringtheory.ring_sum_eq_0())
+  let t1709 = @tactics.match_mp_tac(@ringtheory.thm("RING_SUM_EQ_0"))
   let t1708 = @tactics.conv_tac(@equal.sym_conv)
   let t1707 = @tactics.disch_then(@tactics.match_mp_tac)
-  let t1706 = @simp.asm_rewrite_tac(@list.List([@ringtheory.ring_0_v1()]))
+  let t1706 = @simp.asm_rewrite_tac(@list.List([@ringtheory.thm("RING_0")]))
   let t1705 = @tactics.disch_then(fn(
     x1703 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -15754,7 +14728,7 @@ fn step_169() -> Unit raise {
               @tactics.then_tac(
                 @tactics.then_tac(
                   @tactics.then_tac(
-                    @tactics.match_mp_tac(@theorems.mono_forall()),
+                    @tactics.match_mp_tac(@theorems.thm("MONO_FORALL")),
                     t1695,
                   ),
                   t1702,
@@ -15773,17 +14747,17 @@ fn step_169() -> Unit raise {
     ),
     t1711,
   )
-  let t1694 = @simp.asm_simp_tac(@list.List([@ringtheory.ring_sub_rdistrib()]))
+  let t1694 = @simp.asm_simp_tac(@list.List([@ringtheory.thm("RING_SUB_RDISTRIB")]))
   let t1693 = @tactics.rule_assum_tac(
     @simp.rewrite_rule(
       @list.List([
-        @ringtheory.ring_homomorphism(),
-        @sets.subset(),
-        @sets.forall_in_image(),
+        @ringtheory.thm("ring_homomorphism"),
+        @sets.thm("SUBSET"),
+        @sets.thm("FORALL_IN_IMAGE"),
       ]),
     ),
   )
-  let t1690 = @drule.match_mp(@ringtheory.ring_homomorphism_sub())
+  let t1690 = @drule.match_mp(@ringtheory.thm("RING_HOMOMORPHISM_SUB"))
   let t1692 = @tactics.first_assum(fn(
     x1691 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -15852,7 +14826,7 @@ fn step_169() -> Unit raise {
       }
     })(t1690(x1691))
   })
-  let t1686 = @tactics.match_mp_tac(@ringtheory.ring_sum_eq())
+  let t1686 = @tactics.match_mp_tac(@ringtheory.thm("RING_SUM_EQ"))
   let t1684 = @tactics.disch_then(fn(
     x1683 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -15924,10 +14898,10 @@ fn step_169() -> Unit raise {
   let t1685 = @list.List([
     @meson.asm_meson_tac(
       @list.List([
-        @ringtheory.ring_homomorphism(),
-        @ringtheory.ring_mul_v1(),
-        @sets.subset(),
-        @sets.in_image(),
+        @ringtheory.thm("ring_homomorphism"),
+        @ringtheory.thm("RING_MUL"),
+        @sets.thm("SUBSET"),
+        @sets.thm("IN_IMAGE"),
       ]),
     ),
     t1684,
@@ -15937,7 +14911,7 @@ fn step_169() -> Unit raise {
     fn(x1672 : @kernel.Term) -> @kernel.Term raise {
       @kernel.rand(@kernel.rand(x1672))
     },
-    @ringtheory.ring_sum_sub(),
+    @ringtheory.thm("RING_SUM_SUB"),
   )
   let t1668 = @tactics.disch_then(fn(
     x1667 : @kernel.Thm,
@@ -16009,7 +14983,7 @@ fn step_169() -> Unit raise {
   })
   let t1661 = @drule.match_mp(
     @meson.meson(
-      @list.List([@ringtheory.ring_sub_eq_0(), @ringtheory.ring_sum_v1()]),
+      @list.List([@ringtheory.thm("RING_SUB_EQ_0"), @ringtheory.thm("RING_SUM")]),
       @term_syntax.parse_term("ring_sum((r : Ring[_]), (s : (_) -> Bool), (x : (_) -> _)) == ring_sum(r, s, (y : (_) -> _)) → ring_sub(r, ring_sum(r, s, y), ring_sum(r, s, x)) == ring_0(r)"),
     ),
   )
@@ -16081,11 +15055,11 @@ fn step_169() -> Unit raise {
       }
     })(t1661(x1662))
   })
-  let t1657 = @simp.asm_simp_tac(@list.List([@ringtheory.ring_sub_v1()]))
+  let t1657 = @simp.asm_simp_tac(@list.List([@ringtheory.thm("RING_SUB")]))
   let t1656 = @list.List([
     @tactics.all_tac,
     @meson.asm_meson_tac(
-      @list.List([@ringtheory.ring_sub_eq_0(), @sets.subset()]),
+      @list.List([@ringtheory.thm("RING_SUB_EQ_0"), @sets.thm("SUBSET")]),
     ),
   ])
   let t1652 = @term_syntax.parse_term("(x : B) => ring_sub((k : Ring[A]), (d : (B) -> A)(x), (c : (B) -> A)(x))")
@@ -16396,7 +15370,7 @@ fn step_169() -> Unit raise {
   let t1646 = @class.asm_cases_tac(
     @term_syntax.parse_term("SUBSET((s : (B) -> Bool), ring_carrier((l : Ring[B])))"),
   )
-  let t1645 = @simp.asm_simp_tac(@list.List([ring_independent_finite()]))
+  let t1645 = @simp.asm_simp_tac(@list.List([thm_store.get("RING_INDEPENDENT_FINITE")]))
   let t1714 = @tactics.thenl(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -16419,61 +15393,55 @@ fn step_169() -> Unit raise {
 }
 
 ///|
-/// `RING_INDEPENDENT_FINITE_EQ`
-pub fn ring_independent_finite_eq() -> @kernel.Thm {
-  thm_store.get("RING_INDEPENDENT_FINITE_EQ")
-}
-
-///|
 /// RING_DEPENDENT_SPAN_IMAGE
 fn step_170() -> Unit raise {
   let t1789 = @simp.asm_simp_tac(
-    @list.List([@sets.in_elim_thm(), @ringtheory.ring_mul_lzero()]),
+    @list.List([@sets.thm("IN_ELIM_THM"), @ringtheory.thm("RING_MUL_LZERO")]),
   )
-  let t1788 = @tactics.match_mp_tac(@ringtheory.ring_sum_eq_0())
+  let t1788 = @tactics.match_mp_tac(@ringtheory.thm("RING_SUM_EQ_0"))
   let t1787 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.ring_sum_v1(),
-      @ringtheory.ring_1_v1(),
-      @ringtheory.ring_mul_v1(),
-      @ringtheory.ring_neg_v1(),
-      @ringtheory.ring_mul_lneg(),
-      @ringtheory.ring_mul_lid(),
-      @ringtheory.ring_add_assoc(),
-      @ringtheory.ring_sum_v1(),
-      @ringtheory.ring_add_rneg(),
-      @ringtheory.ring_add_lzero(),
+      @ringtheory.thm("RING_SUM"),
+      @ringtheory.thm("RING_1"),
+      @ringtheory.thm("RING_MUL"),
+      @ringtheory.thm("RING_NEG"),
+      @ringtheory.thm("RING_MUL_LNEG"),
+      @ringtheory.thm("RING_MUL_LID"),
+      @ringtheory.thm("RING_ADD_ASSOC"),
+      @ringtheory.thm("RING_SUM"),
+      @ringtheory.thm("RING_ADD_RNEG"),
+      @ringtheory.thm("RING_ADD_LZERO"),
     ]),
   )
   let t1786 = @tactics.rule_assum_tac(
     @simp.rewrite_rule(
       @list.List([
-        @ringtheory.ring_homomorphism(),
-        @sets.subset(),
-        @sets.forall_in_image(),
+        @ringtheory.thm("ring_homomorphism"),
+        @sets.thm("SUBSET"),
+        @sets.thm("FORALL_IN_IMAGE"),
       ]),
     ),
   )
   let t1785 = @simp.asm_simp_tac(
     @list.List([
-      @sets.in_elim_thm(),
-      @ringtheory.ring_sum_sing(),
-      @ringtheory.ring_mul_v1(),
-      @ringtheory.ring_1_v1(),
-      @ringtheory.ring_neg_v1(),
+      @sets.thm("IN_ELIM_THM"),
+      @ringtheory.thm("RING_SUM_SING"),
+      @ringtheory.thm("RING_MUL"),
+      @ringtheory.thm("RING_1"),
+      @ringtheory.thm("RING_NEG"),
       @sets.set_rule(
         @term_syntax.parse_term("IN((a : _), (s : (_) -> Bool)) → {(x : _) | IN(x, s) && x == a} == {a}"),
       ),
     ]),
   )
   let t1783 = @meson.asm_meson_tac(
-    @list.List([ring_span_subset(), subfield_of_imp_subset(), @sets.subset()]),
+    @list.List([thm_store.get("RING_SPAN_SUBSET"), thm_store.get("SUBFIELD_OF_IMP_SUBSET"), @sets.thm("SUBSET")]),
   )
   let t1784 = @list.List([
     @tactics.then_tac(
       @tactics.rule_assum_tac(
         @simp.rewrite_rule(
-          @list.List([@sets.subset(), @sets.forall_in_image()]),
+          @list.List([@sets.thm("SUBSET"), @sets.thm("FORALL_IN_IMAGE")]),
         ),
       ),
       t1783,
@@ -16529,30 +15497,30 @@ fn step_170() -> Unit raise {
       }
     },
   )
-  let t1775 = @meson.asm_meson_tac(@list.List([@ringtheory.field_nontrivial()]))
+  let t1775 = @meson.asm_meson_tac(@list.List([@ringtheory.thm("FIELD_NONTRIVIAL")]))
   let t1776 = @tactics.then_tac(
     @tactics.exists_tac(@term_syntax.parse_term("(m : K)")),
     t1775,
   )
   let t1777 = @meson.meson_tac(
     @list.List([
-      @ringtheory.ring_0_v1(),
-      @ringtheory.ring_1_v1(),
-      @ringtheory.ring_neg_v1(),
+      @ringtheory.thm("RING_0"),
+      @ringtheory.thm("RING_1"),
+      @ringtheory.thm("RING_NEG"),
     ]),
   )
   let t1774 = @simp.asm_simp_tac(
-    @list.List([@ringtheory.ring_sum_cases(), @sets.finite_restrict()]),
+    @list.List([@ringtheory.thm("RING_SUM_CASES"), @sets.thm("FINITE_RESTRICT")]),
   )
-  let t1773 = @simp.once_rewrite_tac(@list.List([@class.cond_rator()]))
-  let t1772 = @simp.once_rewrite_tac(@list.List([@class.cond_rand()]))
+  let t1773 = @simp.once_rewrite_tac(@list.List([@class.thm("COND_RATOR")]))
+  let t1772 = @simp.once_rewrite_tac(@list.List([@class.thm("COND_RAND")]))
   let t1778 = @list.List([
     @tactics.replicate_tac(
       2,
       @tactics.then_tac(
         @tactics.then_tac(
           @tactics.then_tac(
-            @simp.once_rewrite_tac(@list.List([@class.cond_rand()])),
+            @simp.once_rewrite_tac(@list.List([@class.thm("COND_RAND")])),
             t1772,
           ),
           t1773,
@@ -16575,9 +15543,9 @@ fn step_170() -> Unit raise {
   )
   let t1766 = @simp.rewrite_tac(
     @list.List([
-      @class.not_forall_thm(),
-      @theorems.left_imp_exists_thm(),
-      @class.not_imp(),
+      @class.thm("NOT_FORALL_THM"),
+      @theorems.thm("LEFT_IMP_EXISTS_THM"),
+      @class.thm("NOT_IMP"),
     ]),
   )
   let t1764 = @simp.gen_rewrite_rule(
@@ -16587,7 +15555,7 @@ fn step_170() -> Unit raise {
       let s1762 = @equal.rand_conv(x1761)
       fn(x1763 : @kernel.Term) -> @kernel.Thm raise { s1762(x1763) }
     },
-    @list.List([@equal.gsym(@sets.injective_on_alt())]),
+    @list.List([@equal.gsym(@sets.thm("INJECTIVE_ON_ALT"))]),
   )
   let t1790 = @tactics.then_tac(
     @tactics.then_tac(
@@ -16740,22 +15708,22 @@ fn step_170() -> Unit raise {
     t1789,
   )
   let t1757 = @meson.asm_meson_tac(@list.List([]))
-  let t1756 = @simp.asm_simp_tac(@list.List([@trivia.o_def()]))
+  let t1756 = @simp.asm_simp_tac(@list.List([@trivia.thm("o_DEF")]))
   let t1755 = @tactics.exists_tac(@term_syntax.parse_term("o((c : (B) -> A), (f : (K) -> B))"))
   let t1754 = @tactics.repeat_tac(@tactics.strip_tac)
   let t1753 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.ring_sum_image(),
-      @theorems.imp_conj(),
-      @trivia.o_def(),
+      @ringtheory.thm("RING_SUM_IMAGE"),
+      @theorems.thm("IMP_CONJ"),
+      @trivia.thm("o_DEF"),
     ]),
   )
   let t1752 = @tactics.x_gen_tac(@term_syntax.parse_term("(c : (B) -> A)"))
   let t1751 = @simp.rewrite_tac(
     @list.List([
-      @theorems.left_imp_exists_thm(),
-      @sets.forall_in_image(),
-      @sets.exists_in_image(),
+      @theorems.thm("LEFT_IMP_EXISTS_THM"),
+      @sets.thm("FORALL_IN_IMAGE"),
+      @sets.thm("EXISTS_IN_IMAGE"),
     ]),
   )
   let t1750 = @tactics.disch_then(fn(
@@ -16804,12 +15772,12 @@ fn step_170() -> Unit raise {
       s1748(x1749)
     }
   })
-  let t1746 = @simp.asm_simp_tac(@list.List([@sets.finite_image()]))
+  let t1746 = @simp.asm_simp_tac(@list.List([@sets.thm("FINITE_IMAGE")]))
   let t1740 = @drule.part_match(
     fn(x1739 : @kernel.Term) -> @kernel.Term raise {
       @equal.lhand(@kernel.rand(x1739))
     },
-    ring_dependent_finite(),
+    thm_store.get("RING_DEPENDENT_FINITE"),
   )
   let t1734 = @tactics.disch_then(
     @tactics.conjuncts_then2(
@@ -16908,7 +15876,7 @@ fn step_170() -> Unit raise {
     ),
   )
   let t1735 = @list.List([
-    @tactics.asm_tac(@sets.set_tac)(@list.List([ring_span_subset()])),
+    @tactics.asm_tac(@sets.set_tac)(@list.List([thm_store.get("RING_SPAN_SUBSET")])),
     t1734,
   ])
   let t1727 = @simp.rewrite_tac(
@@ -16917,10 +15885,10 @@ fn step_170() -> Unit raise {
     ]),
   )
   let t1726 = @list.List([
-    @meson.asm_meson_tac(@list.List([@sets.card_image_inj()])),
+    @meson.asm_meson_tac(@list.List([@sets.thm("CARD_IMAGE_INJ")])),
     @tactics.all_tac,
   ])
-  let t1725 = @simp.simp_tac(@list.List([@arith.not_le()]))
+  let t1725 = @simp.simp_tac(@list.List([@arith.thm("NOT_LE")]))
   let t1724 = @simp.gen_rewrite_tac(
     fn(
       x1721 : (@kernel.Term) -> @kernel.Thm raise,
@@ -16928,13 +15896,13 @@ fn step_170() -> Unit raise {
       let s1722 = @equal.land_conv(x1721)
       fn(x1723 : @kernel.Term) -> @kernel.Thm raise { s1722(x1723) }
     },
-    @list.List([@equal.gsym(@class.contrapos_thm())]),
+    @list.List([@equal.gsym(@class.thm("CONTRAPOS_THM"))]),
   )
   let t1720 = @simp.asm_simp_tac(
     @list.List([
-      ring_independent(),
-      @sets.card_image_inj(),
-      @sets.finite_image(),
+      thm_store.get("ring_independent"),
+      @sets.thm("CARD_IMAGE_INJ"),
+      @sets.thm("FINITE_IMAGE"),
     ]),
   )
   let t1716 = @term_syntax.parse_term("(t : (B) -> Bool)")
@@ -16969,7 +15937,7 @@ fn step_170() -> Unit raise {
                                               t1717,
                                               t1716,
                                             ]),
-                                            ring_independent_le_span(),
+                                            thm_store.get("RING_INDEPENDENT_LE_SPAN"),
                                           ),
                                         ),
                                         t1720,
@@ -17227,36 +16195,30 @@ fn step_170() -> Unit raise {
 }
 
 ///|
-/// `RING_DEPENDENT_SPAN_IMAGE`
-pub fn ring_dependent_span_image() -> @kernel.Thm {
-  thm_store.get("RING_DEPENDENT_SPAN_IMAGE")
-}
-
-///|
 /// RING_SPAN_SUBSET_SUBRING_GENERATED
 fn step_171() -> Unit raise {
   let t1801 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
   let t1800 = @tactics.rule_assum_tac(
-    @simp.rewrite_rule(@list.List([@ringtheory.ring_homomorphism()])),
+    @simp.rewrite_rule(@list.List([@ringtheory.thm("ring_homomorphism")])),
   )
-  let t1799 = @tactics.match_mp_tac(@ringtheory.subring_generated_inc_gen())
+  let t1799 = @tactics.match_mp_tac(@ringtheory.thm("SUBRING_GENERATED_INC_GEN"))
   let t1798 = @simp.asm_rewrite_tac(@list.List([]))
   let t1797 = @list.List([
     @tactics.all_tac,
     @tactics.then_tac(
-      @tactics.match_mp_tac(@ringtheory.ring_mul_in_subring_generated()),
+      @tactics.match_mp_tac(@ringtheory.thm("RING_MUL_IN_SUBRING_GENERATED")),
       @tactics.conj_tac,
     ),
   ])
   let t1796 = @tactics.repeat_tac(@tactics.strip_tac)
   let t1795 = @simp.simp_tac(
     @list.List([
-      @ringtheory.ring_0_in_subring_generated(),
-      @ringtheory.ring_add_in_subring_generated(),
+      @ringtheory.thm("RING_0_IN_SUBRING_GENERATED"),
+      @ringtheory.thm("RING_ADD_IN_SUBRING_GENERATED"),
     ]),
   )
-  let t1794 = @tactics.match_mp_tac(ring_span_induct())
-  let t1793 = @simp.rewrite_tac(@list.List([@sets.subset()]))
+  let t1794 = @tactics.match_mp_tac(thm_store.get("ring_span_INDUCT"))
+  let t1793 = @simp.rewrite_tac(@list.List([@sets.thm("SUBSET")]))
   let t1802 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -17294,19 +16256,13 @@ fn step_171() -> Unit raise {
 }
 
 ///|
-/// `RING_SPAN_SUBSET_SUBRING_GENERATED`
-pub fn ring_span_subset_subring_generated() -> @kernel.Thm {
-  thm_store.get("RING_SPAN_SUBSET_SUBRING_GENERATED")
-}
-
-///|
 /// RING_SPAN_SUBSET_SUBFIELD_GENERATED
 fn step_172() -> Unit raise {
   let t1803 = @meson.meson_tac(
     @list.List([
-      ring_span_subset_subring_generated(),
-      @sets.subset_trans(),
-      subring_subset_subfield_generated(),
+      thm_store.get("RING_SPAN_SUBSET_SUBRING_GENERATED"),
+      @sets.thm("SUBSET_TRANS"),
+      thm_store.get("SUBRING_SUBSET_SUBFIELD_GENERATED"),
     ]),
   )
   thm_store.set("RING_SPAN_SUBSET_SUBFIELD_GENERATED",
@@ -17318,19 +16274,13 @@ fn step_172() -> Unit raise {
 }
 
 ///|
-/// `RING_SPAN_SUBSET_SUBFIELD_GENERATED`
-pub fn ring_span_subset_subfield_generated() -> @kernel.Thm {
-  thm_store.get("RING_SPAN_SUBSET_SUBFIELD_GENERATED")
-}
-
-///|
 /// RING_INDEPENDENT_INSERT
 fn step_173() -> Unit raise {
   let t1807 = @simp.asm_simp_tac(
     @list.List([
-      ring_matroid_v1(),
-      @sets.insert_subset(),
-      ring_matroid_independent(),
+      thm_store.get("RING_MATROID"),
+      @sets.thm("INSERT_SUBSET"),
+      thm_store.get("RING_MATROID_INDEPENDENT"),
     ]),
   )
   let t1804 = @term_syntax.parse_term("(a : B)")
@@ -17342,7 +16292,7 @@ fn step_173() -> Unit raise {
         t1805,
         t1804,
       ]),
-      @matroids.matroid_independent_insert(),
+      @matroids.thm("MATROID_INDEPENDENT_INSERT"),
     ),
   )
   let t1808 = @tactics.then_tac(
@@ -17358,24 +16308,18 @@ fn step_173() -> Unit raise {
 }
 
 ///|
-/// `RING_INDEPENDENT_INSERT`
-pub fn ring_independent_insert() -> @kernel.Thm {
-  thm_store.get("RING_INDEPENDENT_INSERT")
-}
-
-///|
 /// RING_INDEPENDENT_CARD_LE_SPANNING
 fn step_174() -> Unit raise {
   let t1811 = @meson.meson_tac(
-    @list.List([@matroids.matroid_independent_card_le_spanning()]),
+    @list.List([@matroids.thm("MATROID_INDEPENDENT_CARD_LE_SPANNING")]),
   )
-  let t1809 = @equal.gsym(ring_matroid_spanning())
+  let t1809 = @equal.gsym(thm_store.get("RING_MATROID_SPANNING"))
   let t1810 = @simp.simp_tac(
-    @list.List([@equal.gsym(ring_matroid_independent()), t1809]),
+    @list.List([@equal.gsym(thm_store.get("RING_MATROID_INDEPENDENT")), t1809]),
   )
   let t1812 = @tactics.then_tac(
     @tactics.then_tac(
-      @simp.rewrite_tac(@list.List([@theorems.imp_conj()])),
+      @simp.rewrite_tac(@list.List([@theorems.thm("IMP_CONJ")])),
       t1810,
     ),
     t1811,
@@ -17389,17 +16333,11 @@ fn step_174() -> Unit raise {
 }
 
 ///|
-/// `RING_INDEPENDENT_CARD_LE_SPANNING`
-pub fn ring_independent_card_le_spanning() -> @kernel.Thm {
-  thm_store.get("RING_INDEPENDENT_CARD_LE_SPANNING")
-}
-
-///|
 /// RING_SPANNING_TRANS
 fn step_175() -> Unit raise {
   let t1966 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
-  let t1965 = @simp.asm_simp_tac(@list.List([@ringtheory.ring_mul_v1()]))
-  let t1964 = @tactics.match_mp_tac(ring_span_inc())
+  let t1965 = @simp.asm_simp_tac(@list.List([@ringtheory.thm("RING_MUL")]))
+  let t1964 = @tactics.match_mp_tac(thm_store.get("RING_SPAN_INC"))
   let t1963 = @tactics.repeat_tac(
     @tactics.thenl(
       @tactics.conj_tac,
@@ -17410,9 +16348,9 @@ fn step_175() -> Unit raise {
     ),
   )
   let t1962 = @tactics.rule_assum_tac(
-    @simp.rewrite_rule(@list.List([@sets.subset(), @sets.forall_in_image()])),
+    @simp.rewrite_rule(@list.List([@sets.thm("SUBSET"), @sets.thm("FORALL_IN_IMAGE")])),
   )
-  let t1959 = @drule.match_mp(field_extension_imp_subset())
+  let t1959 = @drule.match_mp(thm_store.get("FIELD_EXTENSION_IMP_SUBSET"))
   let t1961 = @tactics.repeat_tac(
     @tactics.first_x_assum(fn(
       x1960 : @kernel.Thm,
@@ -17484,13 +16422,13 @@ fn step_175() -> Unit raise {
     }),
   )
   let t1955 = @tactics.disch_then(@tactics.match_mp_tac)
-  let t1954 = @simp.rewrite_tac(@list.List([@trivia.o_def()]))
+  let t1954 = @simp.rewrite_tac(@list.List([@trivia.thm("o_DEF")]))
   let t1951 = @term_syntax.parse_term("(m : Ring[C])")
   let t1952 = @term_syntax.parse_term("(k : Ring[A])")
   let t1953 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("o((g : (B) -> C), (f : (A) -> B))"), t1952, t1951]),
-      ring_span_mul(),
+      thm_store.get("RING_SPAN_MUL"),
     ),
   )
   let t1949 = @tactics.disch_then(fn(
@@ -17564,9 +16502,9 @@ fn step_175() -> Unit raise {
   let t1950 = @list.List([
     @meson.asm_meson_tac(
       @list.List([
-        field_extension_carrier(),
-        @sets.subset(),
-        @ringtheory.ring_mul_v1(),
+        thm_store.get("FIELD_EXTENSION_CARRIER"),
+        @sets.thm("SUBSET"),
+        @ringtheory.thm("RING_MUL"),
       ]),
     ),
     t1949,
@@ -17575,7 +16513,7 @@ fn step_175() -> Unit raise {
     fn(x1938 : @kernel.Term) -> @kernel.Term raise {
       @kernel.rand(@kernel.rand(x1938))
     },
-    @ringtheory.ring_mul_assoc(),
+    @ringtheory.thm("RING_MUL_ASSOC"),
   )
   let t1933 = @tactics.disch_then(fn(
     x1930 : @kernel.Thm,
@@ -17626,9 +16564,9 @@ fn step_175() -> Unit raise {
   let t1934 = @list.List([
     @meson.asm_meson_tac(
       @list.List([
-        field_extension_carrier(),
-        @sets.subset(),
-        @ringtheory.ring_mul_v1(),
+        thm_store.get("FIELD_EXTENSION_CARRIER"),
+        @sets.thm("SUBSET"),
+        @ringtheory.thm("RING_MUL"),
       ]),
     ),
     t1933,
@@ -17825,19 +16763,19 @@ fn step_175() -> Unit raise {
     }
   })
   let t1915 = @simp.asm_simp_tac(
-    @list.List([field_extension_imp_homomorphism()]),
+    @list.List([thm_store.get("FIELD_EXTENSION_IMP_HOMOMORPHISM")]),
   )
   let t1912 = @term_syntax.parse_term("(g : (B) -> C)")
   let t1913 = @term_syntax.parse_term("(m : Ring[C])")
   let t1914 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(l : Ring[B])"), t1913, t1912]),
-      @ringtheory.ring_homomorphism_mul(),
+      @ringtheory.thm("RING_HOMOMORPHISM_MUL"),
     ),
   )
   let t1911 = @simp.rewrite_tac(@list.List([]))
   let t1910 = @tactics.x_gen_tac(@term_syntax.parse_term("(y : B)"))
-  let t1909 = @tactics.match_mp_tac(ring_span_sum())
+  let t1909 = @tactics.match_mp_tac(thm_store.get("RING_SPAN_SUM"))
   let t1907 = @tactics.disch_then(fn(
     x1906 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -17909,19 +16847,19 @@ fn step_175() -> Unit raise {
   let t1908 = @list.List([
     @meson.asm_meson_tac(
       @list.List([
-        field_extension_carrier(),
-        @sets.subset(),
-        @ringtheory.ring_mul_v1(),
+        thm_store.get("FIELD_EXTENSION_CARRIER"),
+        @sets.thm("SUBSET"),
+        @ringtheory.thm("RING_MUL"),
       ]),
     ),
     t1907,
   ])
-  let t1902 = @simp.rewrite_tac(@list.List([@trivia.o_def()]))
+  let t1902 = @simp.rewrite_tac(@list.List([@trivia.thm("o_DEF")]))
   let t1896 = @drule.part_match(
     fn(x1895 : @kernel.Term) -> @kernel.Term raise {
       @kernel.rand(@kernel.rand(x1895))
     },
-    @ringtheory.ring_sum_rmul(),
+    @ringtheory.thm("RING_SUM_RMUL"),
   )
   let t1890 = @tactics.disch_then(fn(
     x1887 : @kernel.Thm,
@@ -17972,9 +16910,9 @@ fn step_175() -> Unit raise {
   let t1891 = @list.List([
     @meson.asm_meson_tac(
       @list.List([
-        field_extension_carrier(),
-        @sets.subset(),
-        @ringtheory.ring_mul_v1(),
+        thm_store.get("FIELD_EXTENSION_CARRIER"),
+        @sets.thm("SUBSET"),
+        @ringtheory.thm("RING_MUL"),
       ]),
     ),
     t1890,
@@ -18171,10 +17109,10 @@ fn step_175() -> Unit raise {
     }
   })
   let t1872 = @simp.asm_simp_tac(
-    @list.List([field_extension_imp_homomorphism()]),
+    @list.List([thm_store.get("FIELD_EXTENSION_IMP_HOMOMORPHISM")]),
   )
-  let t1869 = @simp.rewrite_rule(@list.List([@theorems.right_imp_forall_thm()]))(
-    @ringtheory.ring_homomorphism_sum(),
+  let t1869 = @simp.rewrite_rule(@list.List([@theorems.thm("RIGHT_IMP_FORALL_THM")]))(
+    @ringtheory.thm("RING_HOMOMORPHISM_SUM"),
   )
   let t1865 = @term_syntax.parse_term("(b' : (B) -> Bool)")
   let t1866 = @term_syntax.parse_term("(i : (B) -> B)")
@@ -18186,11 +17124,11 @@ fn step_175() -> Unit raise {
   )
   let t1871 = @tactics.mp_tac(@bool.gen(@term_syntax.parse_term("(i : (B) -> B)"), t1870))
   let t1864 = @tactics.x_gen_tac(@term_syntax.parse_term("(e : (B) -> A)"))
-  let t1863 = @simp.rewrite_tac(@list.List([@sets.forall_in_gspec()]))
+  let t1863 = @simp.rewrite_tac(@list.List([@sets.thm("FORALL_IN_GSPEC")]))
   let t1861 = @term_syntax.parse_term("(y : B)")
   let t1862 = @tactics.spec_tac(@term_syntax.parse_term("(d : (C) -> B)((z : C))"), t1861)
   let t1860 = @simp.asm_simp_tac(
-    @list.List([ring_span_finite(), field_extension_imp_homomorphism()]),
+    @list.List([thm_store.get("RING_SPAN_FINITE"), thm_store.get("FIELD_EXTENSION_IMP_HOMOMORPHISM")]),
   )
   let t1859 = @list.List([
     @tactics.asm_tac(@sets.set_tac)(@list.List([])),
@@ -18247,9 +17185,9 @@ fn step_175() -> Unit raise {
   )
   let t1854 = @tactics.x_gen_tac(@term_syntax.parse_term("(b' : (B) -> Bool)"))
   let t1853 = @simp.rewrite_tac(
-    @list.List([@theorems.left_imp_exists_thm(), @theorems.imp_conj()]),
+    @list.List([@theorems.thm("LEFT_IMP_EXISTS_THM"), @theorems.thm("IMP_CONJ")]),
   )
-  let t1849 = @drule.match_mp(ring_span_finitary())
+  let t1849 = @drule.match_mp(thm_store.get("RING_SPAN_FINITARY"))
   let t1851 = @tactics.disch_then(fn(
     x1850 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -18370,15 +17308,15 @@ fn step_175() -> Unit raise {
   )
   let t1841 = @simp.rewrite_tac(@list.List([]))
   let t1840 = @tactics.x_gen_tac(@term_syntax.parse_term("(z : C)"))
-  let t1839 = @tactics.match_mp_tac(ring_span_sum())
+  let t1839 = @tactics.match_mp_tac(thm_store.get("RING_SPAN_SUM"))
   let t1838 = @tactics.x_gen_tac(@term_syntax.parse_term("(d : (C) -> B)"))
   let t1837 = @simp.rewrite_tac(
-    @list.List([@sets.subset(), @sets.forall_in_gspec()]),
+    @list.List([@sets.thm("SUBSET"), @sets.thm("FORALL_IN_GSPEC")]),
   )
   let t1835 = @term_syntax.parse_term("(w : C)")
   let t1836 = @tactics.spec_tac(@term_syntax.parse_term("(w : C)"), t1835)
   let t1834 = @simp.asm_simp_tac(
-    @list.List([ring_span_finite(), field_extension_imp_homomorphism()]),
+    @list.List([thm_store.get("RING_SPAN_FINITE"), thm_store.get("FIELD_EXTENSION_IMP_HOMOMORPHISM")]),
   )
   let t1833 = @list.List([
     @tactics.asm_tac(@sets.set_tac)(@list.List([])),
@@ -18435,9 +17373,9 @@ fn step_175() -> Unit raise {
   )
   let t1828 = @tactics.x_gen_tac(@term_syntax.parse_term("(c' : (C) -> Bool)"))
   let t1827 = @simp.rewrite_tac(
-    @list.List([@theorems.left_imp_exists_thm(), @theorems.imp_conj()]),
+    @list.List([@theorems.thm("LEFT_IMP_EXISTS_THM"), @theorems.thm("IMP_CONJ")]),
   )
-  let t1824 = @drule.match_mp(ring_span_finitary())
+  let t1824 = @drule.match_mp(thm_store.get("RING_SPAN_FINITARY"))
   let t1826 = @tactics.first_x_assum(fn(
     x1825 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -18507,9 +17445,9 @@ fn step_175() -> Unit raise {
     })(t1824(x1825))
   })
   let t1820 = @tactics.x_gen_tac(@term_syntax.parse_term("(w : C)"))
-  let t1819 = @simp.rewrite_tac(@list.List([@sets.subset()]))
+  let t1819 = @simp.rewrite_tac(@list.List([@sets.thm("SUBSET")]))
   let t1815 = @drule.match_mp(
-    @simp.rewrite_rule(@list.List([@theorems.imp_conj()]))(@sets.subset_trans()),
+    @simp.rewrite_rule(@list.List([@theorems.thm("IMP_CONJ")]))(@sets.thm("SUBSET_TRANS")),
   )
   let t1817 = @tactics.first_x_assum(fn(
     x1816 : @kernel.Thm,
@@ -18536,14 +17474,14 @@ fn step_175() -> Unit raise {
   })
   let t1814 = @meson.asm_meson_tac(
     @list.List([
-      field_extension_carrier(),
-      @ringtheory.ring_mul_v1(),
-      @sets.subset(),
+      thm_store.get("FIELD_EXTENSION_CARRIER"),
+      @ringtheory.thm("RING_MUL"),
+      @sets.thm("SUBSET"),
     ]),
   )
   let t1818 = @list.List([
     @tactics.then_tac(
-      @simp.rewrite_tac(@list.List([@sets.subset(), @sets.forall_in_gspec()])),
+      @simp.rewrite_tac(@list.List([@sets.thm("SUBSET"), @sets.thm("FORALL_IN_GSPEC")])),
       t1814,
     ),
     t1817,
@@ -18615,7 +17553,7 @@ fn step_175() -> Unit raise {
                                                                                                                                 @tactics.then_tac(
                                                                                                                                   @simp.rewrite_tac(
                                                                                                                                     @list.List([
-                                                                                                                                        ring_spanning_alt(),
+                                                                                                                                        thm_store.get("RING_SPANNING_ALT"),
                                                                                                                                       ],
                                                                                                                                     ),
                                                                                                                                   ),
@@ -19443,44 +18381,26 @@ fn step_175() -> Unit raise {
 }
 
 ///|
-/// `RING_SPANNING_TRANS`
-pub fn ring_spanning_trans() -> @kernel.Thm {
-  thm_store.get("RING_SPANNING_TRANS")
-}
-
-///|
-/// `RING_INDEPENDENT_PRODUCTS`
-pub fn ring_independent_products() -> @kernel.Thm {
-  thm_store.get("RING_INDEPENDENT_PRODUCTS")
-}
-
-///|
-/// `RING_INDEPENDENT_TRANS`
-pub fn ring_independent_trans() -> @kernel.Thm {
-  thm_store.get("RING_INDEPENDENT_TRANS")
-}
-
-///|
 /// RING_INDEPENDENT_PRODUCTS, RING_INDEPENDENT_TRANS
 fn step_176() -> Unit raise {
   let t1970 = @sets.set_tac(@list.List([]))
   let t1969 = @simp.rewrite_tac(
     @list.List([
-      @sets.in_image(),
-      @sets.in_elim_thm(),
-      @pair.exists_pair_thm(),
-      @sets.in_cross(),
+      @sets.thm("IN_IMAGE"),
+      @sets.thm("IN_ELIM_THM"),
+      @pair.thm("EXISTS_PAIR_THM"),
+      @sets.thm("IN_CROSS"),
     ]),
   )
   let t1971 = @tactics.then_tac(
     @tactics.then_tac(
       @simp.rewrite_tac(
         @list.List([
-          @equal.gsym(@sets.subset_antisym_eq()),
-          @sets.forall_in_image(),
-          @sets.forall_in_cross(),
-          @sets.forall_in_gspec(),
-          @sets.subset(),
+          @equal.gsym(@sets.thm("SUBSET_ANTISYM_EQ")),
+          @sets.thm("FORALL_IN_IMAGE"),
+          @sets.thm("FORALL_IN_CROSS"),
+          @sets.thm("FORALL_IN_GSPEC"),
+          @sets.thm("SUBSET"),
         ]),
       ),
       t1969,
@@ -19494,27 +18414,27 @@ fn step_176() -> Unit raise {
   let t2259 = @meson.meson_tac(@list.List([]))
   let t2258 = @simp.rewrite_tac(
     @list.List([
-      @sets.subset(),
-      @pair.forall_pair_thm(),
-      @sets.in_cross(),
-      @sets.in_image(),
-      @pair.exists_pair_thm(),
+      @sets.thm("SUBSET"),
+      @pair.thm("FORALL_PAIR_THM"),
+      @sets.thm("IN_CROSS"),
+      @sets.thm("IN_IMAGE"),
+      @pair.thm("EXISTS_PAIR_THM"),
     ]),
   )
-  let t2257 = @tactics.match_mp_tac(@sets.image_subset())
+  let t2257 = @tactics.match_mp_tac(@sets.thm("IMAGE_SUBSET"))
   let t2256 = @simp.rewrite_tac(@list.List([lemma]))
   let t2254 = @tactics.match_mp_tac(
-    @simp.rewrite_rule(@list.List([@theorems.imp_conj_alt()]))(
-      ring_independent_mono(),
+    @simp.rewrite_rule(@list.List([@theorems.thm("IMP_CONJ_ALT")]))(
+      thm_store.get("RING_INDEPENDENT_MONO"),
     ),
   )
   let t2253 = @meson.meson_tac(@list.List([]))
   let t2252 = @simp.simp_tac(
     @list.List([
-      @pair.forall_pair_thm(),
-      @sets.subset(),
-      @sets.forall_in_image(),
-      @sets.in_cross(),
+      @pair.thm("FORALL_PAIR_THM"),
+      @sets.thm("SUBSET"),
+      @sets.thm("FORALL_IN_IMAGE"),
+      @sets.thm("IN_CROSS"),
     ]),
   )
   let t2250 = @simp.gen_rewrite_rule(
@@ -19523,7 +18443,7 @@ fn step_176() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x2249
     },
-    @list.List([@sets.subset()]),
+    @list.List([@sets.thm("SUBSET")]),
   )
   let t2255 = @list.List([
     @tactics.then_tac(
@@ -19602,7 +18522,7 @@ fn step_176() -> Unit raise {
     ),
     t2254,
   ])
-  let t2245 = @simp.asm_simp_tac(@list.List([@sets.finite_image()]))
+  let t2245 = @simp.asm_simp_tac(@list.List([@sets.thm("FINITE_IMAGE")]))
   let t2240 = @term_syntax.parse_term("IMAGE(FST, (t : ((C, B)) -> Bool))")
   let t2241 = @list.List([@term_syntax.parse_term("IMAGE(SND, (t : ((C, B)) -> Bool))"), t2240])
   let t2244 = @tactics.first_x_assum(fn(
@@ -19675,14 +18595,14 @@ fn step_176() -> Unit raise {
   })
   let t2236 = @tactics.x_gen_tac(@term_syntax.parse_term("(t : ((C, B)) -> Bool)"))
   let t2235 = @simp.rewrite_tac(
-    @list.List([lemma, @sets.forall_finite_subset_image()]),
+    @list.List([lemma, @sets.thm("FORALL_FINITE_SUBSET_IMAGE")]),
   )
   let t2234 = @list.List([
     @simp.asm_simp_tac(
       @list.List([
-        @sets.subset(),
-        @sets.forall_in_gspec(),
-        @ringtheory.ring_mul_v1(),
+        @sets.thm("SUBSET"),
+        @sets.thm("FORALL_IN_GSPEC"),
+        @ringtheory.thm("RING_MUL"),
       ]),
     ),
     @tactics.all_tac,
@@ -19703,7 +18623,7 @@ fn step_176() -> Unit raise {
                             @tactics.then_tac(
                               @tactics.disch_tac,
                               @simp.once_rewrite_tac(
-                                @list.List([ring_independent_finitary()]),
+                                @list.List([thm_store.get("RING_INDEPENDENT_FINITARY")]),
                               ),
                             ),
                             @tactics.conj_tac,
@@ -19732,7 +18652,7 @@ fn step_176() -> Unit raise {
     ),
     t2259,
   )
-  let t2233 = @simp.asm_simp_tac(@list.List([@ringtheory.ring_mul_v1()]))
+  let t2233 = @simp.asm_simp_tac(@list.List([@ringtheory.thm("RING_MUL")]))
   let t2229 = @term_syntax.parse_term("(x : B) => (c : (C) -> A)(ring_mul((m : Ring[C]), (g : (B) -> C)(x), (y : C)))")
   let t2232 = @tactics.disch_then(fn(
     x2231 : @kernel.Thm,
@@ -19921,7 +18841,7 @@ fn step_176() -> Unit raise {
   )
   let t2225 = @list.List([
     @meson.asm_meson_tac(
-      @list.List([field_extension(), @ringtheory.ring_monomorphism()]),
+      @list.List([thm_store.get("field_extension"), @ringtheory.thm("ring_monomorphism")]),
     ),
     t2224,
   ])
@@ -19929,10 +18849,10 @@ fn step_176() -> Unit raise {
     fn(x2209 : @kernel.Term) -> @kernel.Term raise {
       @equal.lhand(@kernel.rand(x2209))
     },
-    ring_independent_finite(),
+    thm_store.get("RING_INDEPENDENT_FINITE"),
   )
   let t2205 = @list.List([
-    @meson.asm_meson_tac(@list.List([ring_independent_mono(), @sets.subset()])),
+    @meson.asm_meson_tac(@list.List([thm_store.get("RING_INDEPENDENT_MONO"), @sets.thm("SUBSET")])),
     @tactics.all_tac,
   ])
   let t2204 = @tactics.subgoal_then(
@@ -19987,7 +18907,7 @@ fn step_176() -> Unit raise {
   let t2200 = @simp.asm_rewrite_tac(@list.List([]))
   let t2199 = @class.asm_cases_tac(@term_syntax.parse_term("IN((y : C), (c' : (C) -> Bool))"))
   let t2198 = @tactics.x_gen_tac(@term_syntax.parse_term("(y : C)"))
-  let t2195 = @tactics.match_mp_tac(@theorems.mono_forall())
+  let t2195 = @tactics.match_mp_tac(@theorems.thm("MONO_FORALL"))
   let t2196 = @tactics.then_tac(
     @simp.gen_rewrite_tac(
       fn(
@@ -19996,14 +18916,14 @@ fn step_176() -> Unit raise {
         let s2193 = @equal.rand_conv(x2192)
         fn(x2194 : @kernel.Term) -> @kernel.Thm raise { s2193(x2194) }
       },
-      @list.List([@theorems.swap_forall_thm()]),
+      @list.List([@theorems.thm("SWAP_FORALL_THM")]),
     ),
     t2195,
   )
   let t2191 = @meson.asm_meson_tac(
     @list.List([
-      field_extension_imp_homomorphism(),
-      @ringtheory.ring_homomorphism_mul(),
+      thm_store.get("FIELD_EXTENSION_IMP_HOMOMORPHISM"),
+      @ringtheory.thm("RING_HOMOMORPHISM_MUL"),
     ]),
   )
   let t2189 = @tactics.disch_then(fn(
@@ -20053,18 +18973,18 @@ fn step_176() -> Unit raise {
     }
   })
   let t2190 = @list.List([
-    @meson.asm_meson_tac(@list.List([@ringtheory.ring_mul_v1()])),
+    @meson.asm_meson_tac(@list.List([@ringtheory.thm("RING_MUL")])),
     t2189,
   ])
   let t2180 = @drule.part_match(
     fn(x2179 : @kernel.Term) -> @kernel.Term raise {
       @equal.lhand(@kernel.rand(x2179))
     },
-    @ringtheory.ring_mul_assoc(),
+    @ringtheory.thm("RING_MUL_ASSOC"),
   )
   let t2175 = @simp.rewrite_tac(@list.List([]))
   let t2174 = @tactics.x_gen_tac(@term_syntax.parse_term("(x : B)"))
-  let t2173 = @tactics.match_mp_tac(@ringtheory.ring_sum_eq())
+  let t2173 = @tactics.match_mp_tac(@ringtheory.thm("RING_SUM_EQ"))
   let t2171 = @tactics.disch_then(fn(
     x2170 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -20134,15 +19054,15 @@ fn step_176() -> Unit raise {
     })(@equal.sym(x2170))
   })
   let t2172 = @list.List([
-    @meson.asm_meson_tac(@list.List([@ringtheory.ring_mul_v1()])),
+    @meson.asm_meson_tac(@list.List([@ringtheory.thm("RING_MUL")])),
     t2171,
   ])
-  let t2166 = @simp.asm_simp_tac(@list.List([@trivia.o_thm()]))
+  let t2166 = @simp.asm_simp_tac(@list.List([@trivia.thm("o_THM")]))
   let t2160 = @drule.part_match(
     fn(x2159 : @kernel.Term) -> @kernel.Term raise {
       @kernel.rand(@kernel.rand(x2159))
     },
-    @ringtheory.ring_sum_rmul(),
+    @ringtheory.thm("RING_SUM_RMUL"),
   )
   let t2155 = @tactics.disch_then(fn(
     x2152 : @kernel.Thm,
@@ -20190,12 +19110,12 @@ fn step_176() -> Unit raise {
       s2153(x2154)
     }
   })
-  let t2151 = @simp.asm_simp_tac(@list.List([@ringtheory.ring_mul_v1()]))
+  let t2151 = @simp.asm_simp_tac(@list.List([@ringtheory.thm("RING_MUL")]))
   let t2150 = @simp.asm_simp_tac(
-    @list.List([field_extension_imp_homomorphism()]),
+    @list.List([thm_store.get("FIELD_EXTENSION_IMP_HOMOMORPHISM")]),
   )
-  let t2148 = @simp.rewrite_rule(@list.List([@theorems.right_imp_forall_thm()]))(
-    @ringtheory.ring_homomorphism_sum(),
+  let t2148 = @simp.rewrite_rule(@list.List([@theorems.thm("RIGHT_IMP_FORALL_THM")]))(
+    @ringtheory.thm("RING_HOMOMORPHISM_SUM"),
   )
   let t2144 = @term_syntax.parse_term("(b' : (B) -> Bool)")
   let t2145 = @term_syntax.parse_term("(x : B) => ring_mul((l : Ring[B]), (f : (A) -> B)((c : (C) -> A)(ring_mul((m : Ring[C]), (g : (B) -> C)(x), (y : C)))), x)")
@@ -20232,7 +19152,7 @@ fn step_176() -> Unit raise {
                                           @tactics.then_tac(
                                             @tactics.then_tac(
                                               @tactics.match_mp_tac(
-                                                @ringtheory.ring_sum_eq(),
+                                                @ringtheory.thm("RING_SUM_EQ"),
                                               ),
                                               t2142,
                                             ),
@@ -20694,7 +19614,7 @@ fn step_176() -> Unit raise {
     ),
     t2196,
   ])
-  let t2141 = @simp.rewrite_tac(@list.List([@ringtheory.ring_sum_v1()]))
+  let t2141 = @simp.rewrite_tac(@list.List([@ringtheory.thm("RING_SUM")]))
   let t2140 = @tactics.match_mp_tac(
     @meson.meson(
       @list.List([]),
@@ -20890,7 +19810,7 @@ fn step_176() -> Unit raise {
   )
   let t2131 = @list.List([
     @meson.asm_meson_tac(
-      @list.List([field_extension(), @ringtheory.ring_monomorphism()]),
+      @list.List([thm_store.get("field_extension"), @ringtheory.thm("ring_monomorphism")]),
     ),
     t2130,
   ])
@@ -20898,10 +19818,10 @@ fn step_176() -> Unit raise {
     fn(x2115 : @kernel.Term) -> @kernel.Term raise {
       @equal.lhand(@kernel.rand(x2115))
     },
-    ring_independent_finite(),
+    thm_store.get("RING_INDEPENDENT_FINITE"),
   )
   let t2111 = @list.List([
-    @meson.asm_meson_tac(@list.List([ring_independent_mono(), @sets.subset()])),
+    @meson.asm_meson_tac(@list.List([thm_store.get("RING_INDEPENDENT_MONO"), @sets.thm("SUBSET")])),
     @tactics.all_tac,
   ])
   let t2110 = @tactics.subgoal_then(
@@ -21022,7 +19942,7 @@ fn step_176() -> Unit raise {
     })(@equal.sym(x2104))
   })
   let t2106 = @list.List([
-    @meson.asm_meson_tac(@list.List([@ringtheory.ring_mul_v1()])),
+    @meson.asm_meson_tac(@list.List([@ringtheory.thm("RING_MUL")])),
     t2105,
   ])
   let t2100 = @simp.asm_rewrite_tac(@list.List([]))
@@ -21030,12 +19950,12 @@ fn step_176() -> Unit raise {
     fn(x2092 : @kernel.Term) -> @kernel.Term raise {
       @kernel.rand(@kernel.rand(x2092))
     },
-    @ringtheory.ring_sum_sum_product(),
+    @ringtheory.thm("RING_SUM_SUM_PRODUCT"),
   )
-  let t2088 = @simp.rewrite_tac(@list.List([@sets.cross()]))
+  let t2088 = @simp.rewrite_tac(@list.List([@sets.thm("CROSS")]))
   let t2087 = @simp.rewrite_tac(@list.List([]))
-  let t2086 = @simp.once_rewrite_tac(@list.List([@pair.lambda_pair_thm()]))
-  let t2085 = @simp.rewrite_tac(@list.List([@trivia.o_def()]))
+  let t2086 = @simp.once_rewrite_tac(@list.List([@pair.thm("LAMBDA_PAIR_THM")]))
+  let t2085 = @simp.rewrite_tac(@list.List([@trivia.thm("o_DEF")]))
   let t2083 = @tactics.disch_then(fn(
     x2080 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -21084,13 +20004,13 @@ fn step_176() -> Unit raise {
   })
   let t2084 = @list.List([@meson.asm_meson_tac(@list.List([])), t2083])
   let t2079 = @simp.rewrite_tac(
-    @list.List([@pair.forall_pair_thm(), @sets.in_cross()]),
+    @list.List([@pair.thm("FORALL_PAIR_THM"), @sets.thm("IN_CROSS")]),
   )
   let t2072 = @drule.part_match(
     fn(x2071 : @kernel.Term) -> @kernel.Term raise {
       @equal.lhand(@kernel.rand(x2071))
     },
-    @ringtheory.ring_sum_image(),
+    @ringtheory.thm("RING_SUM_IMAGE"),
   )
   let t2067 = @simp.rewrite_tac(@list.List([lemma]))
   let t2066 = @tactics.disch_then(
@@ -21190,11 +20110,11 @@ fn step_176() -> Unit raise {
     ),
   )
   let t2059 = @tactics.x_gen_tac(@term_syntax.parse_term("(c : (C) -> A)"))
-  let t2058 = @simp.rewrite_tac(@list.List([@sets.forall_in_gspec()]))
-  let t2056 = @meson.asm_meson_tac(@list.List([@ringtheory.ring_mul_v1()]))
+  let t2058 = @simp.rewrite_tac(@list.List([@sets.thm("FORALL_IN_GSPEC")]))
+  let t2056 = @meson.asm_meson_tac(@list.List([@ringtheory.thm("RING_MUL")]))
   let t2057 = @list.List([
     @tactics.then_tac(
-      @simp.rewrite_tac(@list.List([@sets.subset(), @sets.forall_in_gspec()])),
+      @simp.rewrite_tac(@list.List([@sets.thm("SUBSET"), @sets.thm("FORALL_IN_GSPEC")])),
       t2056,
     ),
     @tactics.disch_tac,
@@ -21250,14 +20170,14 @@ fn step_176() -> Unit raise {
   })
   let t2049 = @meson.asm_meson_tac(
     @list.List([
-      field_extension(),
-      @ringtheory.ring_monomorphism(),
-      @ringtheory.ring_homomorphism_compose(),
+      thm_store.get("field_extension"),
+      @ringtheory.thm("ring_monomorphism"),
+      @ringtheory.thm("RING_HOMOMORPHISM_COMPOSE"),
     ]),
   )
   let t2054 = @list.List([
     @tactics.then_tac(
-      @simp.asm_simp_tac(@list.List([@sets.finite_product_dependent()])),
+      @simp.asm_simp_tac(@list.List([@sets.thm("FINITE_PRODUCT_DEPENDENT")])),
       t2049,
     ),
     t2053,
@@ -21266,7 +20186,7 @@ fn step_176() -> Unit raise {
     fn(x2043 : @kernel.Term) -> @kernel.Term raise {
       @equal.lhand(@kernel.rand(x2043))
     },
-    ring_independent_finite(),
+    thm_store.get("RING_INDEPENDENT_FINITE"),
   )
   let t2039 = @tactics.repeat_tac(@tactics.strip_tac)
   let t2261 = @list.List([
@@ -21316,7 +20236,7 @@ fn step_176() -> Unit raise {
                                                                                           @tactics.then_tac(
                                                                                             @simp.rewrite_tac(
                                                                                               @list.List([
-                                                                                                  @sets.subset(),
+                                                                                                  @sets.thm("SUBSET"),
                                                                                                 ],
                                                                                               ),
                                                                                             ),
@@ -23553,9 +22473,9 @@ fn step_176() -> Unit raise {
   let t2033 = @list.List([
     @meson.asm_meson_tac(
       @list.List([
-        field_extension(),
-        @ringtheory.ring_monomorphism_alt(),
-        ring_independent_nonzero(),
+        thm_store.get("field_extension"),
+        @ringtheory.thm("RING_MONOMORPHISM_ALT"),
+        thm_store.get("RING_INDEPENDENT_NONZERO"),
       ]),
     ),
     t2032,
@@ -23638,7 +22558,7 @@ fn step_176() -> Unit raise {
   let t2024 = @tactics.then_tac(@simp.asm_simp_tac(@list.List([])), t2023)
   let t2025 = @list.List([
     @meson.asm_meson_tac(
-      @list.List([field_extension(), @ringtheory.ring_monomorphism()]),
+      @list.List([thm_store.get("field_extension"), @ringtheory.thm("ring_monomorphism")]),
     ),
     t2024,
   ])
@@ -23647,18 +22567,18 @@ fn step_176() -> Unit raise {
   let t2021 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(l : Ring[B])"), t2020, t2019]),
-      @ringtheory.field_homomorphism_div(),
+      @ringtheory.thm("FIELD_HOMOMORPHISM_DIV"),
     ),
   )
-  let t2018 = @simp.asm_simp_tac(@list.List([@ringtheory.ring_div_v1()]))
+  let t2018 = @simp.asm_simp_tac(@list.List([@ringtheory.thm("RING_DIV")]))
   let t2017 = @tactics.exists_tac(@term_syntax.parse_term("ring_div((l : Ring[B]), (x' : B), (x : B))"))
-  let t2016 = @simp.rewrite_tac(@list.List([@sets.in_elim_thm()]))
+  let t2016 = @simp.rewrite_tac(@list.List([@sets.thm("IN_ELIM_THM")]))
   let t2014 = @simp.asm_simp_tac(
-    @list.List([ring_span_sing(), field_extension_imp_homomorphism()]),
+    @list.List([thm_store.get("RING_SPAN_SING"), thm_store.get("FIELD_EXTENSION_IMP_HOMOMORPHISM")]),
   )
   let t2013 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
   let t2015 = @list.List([
-    @tactics.then_tac(@tactics.match_mp_tac(ring_span_mono()), t2013),
+    @tactics.then_tac(@tactics.match_mp_tac(thm_store.get("RING_SPAN_MONO")), t2013),
     t2014,
   ])
   let t2012 = @tactics.exists_tac(
@@ -23767,20 +22687,20 @@ fn step_176() -> Unit raise {
     ),
   )
   let t2000 = @simp.rewrite_tac(
-    @list.List([ring_independent(), ring_dependent()]),
+    @list.List([thm_store.get("ring_independent"), thm_store.get("ring_dependent")]),
   )
   let t1999 = @tactics.undisch_tac(
     @term_syntax.parse_term("ring_independent(((l : Ring[B]), (m : Ring[C])), (g : (B) -> C), (c : (C) -> Bool))"),
   )
   let t1997 = @meson.asm_meson_tac(
     @list.List([
-      ring_independent_nonzero(),
-      @ringtheory.field_imp_integral_domain(),
+      thm_store.get("RING_INDEPENDENT_NONZERO"),
+      @ringtheory.thm("FIELD_IMP_INTEGRAL_DOMAIN"),
     ]),
   )
   let t1996 = @tactics.rule_assum_tac(
     @simp.rewrite_rule(
-      @list.List([field_extension(), @ringtheory.ring_monomorphism()]),
+      @list.List([thm_store.get("field_extension"), @ringtheory.thm("ring_monomorphism")]),
     ),
   )
   let t1990 = @drule.part_match(
@@ -23789,7 +22709,7 @@ fn step_176() -> Unit raise {
         @equal.lhand(x1989),
       )
     },
-    @ringtheory.integral_domain_mul_rcancel(),
+    @ringtheory.thm("INTEGRAL_DOMAIN_MUL_RCANCEL"),
   )
   let t1998 = @list.List([
     @tactics.then_tac(
@@ -23946,23 +22866,23 @@ fn step_176() -> Unit raise {
   let t1983 = @class.asm_cases_tac(@term_syntax.parse_term("(y : C) == (y' : C)"))
   let t1981 = @meson.asm_meson_tac(
     @list.List([
-      ring_independent_nonzero(),
-      @ringtheory.field_imp_integral_domain(),
+      thm_store.get("RING_INDEPENDENT_NONZERO"),
+      @ringtheory.thm("FIELD_IMP_INTEGRAL_DOMAIN"),
     ]),
   )
   let t1980 = @tactics.rule_assum_tac(
     @simp.rewrite_rule(
-      @list.List([field_extension(), @ringtheory.ring_monomorphism_alt()]),
+      @list.List([thm_store.get("field_extension"), @ringtheory.thm("RING_MONOMORPHISM_ALT")]),
     ),
   )
-  let t1979 = @simp.rewrite_rule(@list.List([@theorems.conj_assoc()]))(
-    @ringtheory.integral_domain_mul_lcancel(),
+  let t1979 = @simp.rewrite_rule(@list.List([@theorems.thm("CONJ_ASSOC")]))(
+    @ringtheory.thm("INTEGRAL_DOMAIN_MUL_LCANCEL"),
   )
   let t1982 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.match_mp_tac(
-          @simp.once_rewrite_rule(@list.List([@theorems.imp_conj()]))(t1979),
+          @simp.once_rewrite_rule(@list.List([@theorems.thm("IMP_CONJ")]))(t1979),
         ),
         t1980,
       ),
@@ -24066,10 +22986,10 @@ fn step_176() -> Unit raise {
       @tactics.rule_assum_tac(
         @simp.rewrite_rule(
           @list.List([
-            ring_independent(),
-            field_extension(),
-            @ringtheory.ring_monomorphism(),
-            @ringtheory.ring_homomorphism(),
+            thm_store.get("ring_independent"),
+            thm_store.get("field_extension"),
+            @ringtheory.thm("ring_monomorphism"),
+            @ringtheory.thm("ring_homomorphism"),
           ]),
         ),
       ),
@@ -24092,7 +23012,7 @@ fn step_176() -> Unit raise {
                 @tactics.then_tac(
                   @simp.rewrite_tac(
                     @list.List([
-                      @theorems.and_forall_thm(),
+                      @theorems.thm("AND_FORALL_THM"),
                       @class.taut(
                         @term_syntax.parse_term("(((p : Bool) → (q : Bool)) && (p → (r : Bool))) == (p → q && (q → r))"),
                       ),
@@ -24154,10 +23074,10 @@ fn step_176() -> Unit raise {
 /// RING_BASIS_TRANS
 fn step_177() -> Unit raise {
   let t2264 = @meson.meson_tac(
-    @list.List([ring_independent_trans(), ring_spanning_trans()]),
+    @list.List([thm_store.get("RING_INDEPENDENT_TRANS"), thm_store.get("RING_SPANNING_TRANS")]),
   )
   let t2265 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([ring_basis()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("ring_basis")])),
     t2264,
   )
   thm_store.set("RING_BASIS_TRANS",
@@ -24169,25 +23089,19 @@ fn step_177() -> Unit raise {
 }
 
 ///|
-/// `RING_BASIS_TRANS`
-pub fn ring_basis_trans() -> @kernel.Thm {
-  thm_store.get("RING_BASIS_TRANS")
-}
-
-///|
 /// FIELD_EXTENSION_TOWER_LAW
 fn step_178() -> Unit raise {
   let t2288 = @meson.asm_meson_tac(@list.List([]))
-  let t2287 = @tactics.match_mp_tac(ring_basis_trans())
+  let t2287 = @tactics.match_mp_tac(thm_store.get("RING_BASIS_TRANS"))
   let t2286 = @tactics.repeat_tac(
     @tactics.thenl(
       @tactics.conj_tac,
       @list.List([
         @meson.asm_meson_tac(
           @list.List([
-            field_extension(),
-            @ringtheory.ring_monomorphism(),
-            @ringtheory.ring_homomorphism_compose(),
+            thm_store.get("field_extension"),
+            @ringtheory.thm("ring_monomorphism"),
+            @ringtheory.thm("RING_HOMOMORPHISM_COMPOSE"),
           ]),
         ),
         @tactics.all_tac,
@@ -24250,7 +23164,7 @@ fn step_178() -> Unit raise {
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.then_tac(
-          @tactics.then_tac(@tactics.match_mp_tac(ring_bases_card_eq()), t2284),
+          @tactics.then_tac(@tactics.match_mp_tac(thm_store.get("RING_BASES_CARD_EQ")), t2284),
           t2285,
         ),
         t2286,
@@ -24262,54 +23176,54 @@ fn step_178() -> Unit raise {
   let t2276 = @sets.set_tac(@list.List([]))
   let t2275 = @simp.rewrite_tac(
     @list.List([
-      @sets.in_image(),
-      @sets.in_elim_thm(),
-      @pair.exists_pair_thm(),
-      @sets.in_cross(),
+      @sets.thm("IN_IMAGE"),
+      @sets.thm("IN_ELIM_THM"),
+      @pair.thm("EXISTS_PAIR_THM"),
+      @sets.thm("IN_CROSS"),
     ]),
   )
   let t2274 = @simp.rewrite_tac(
     @list.List([
-      @equal.gsym(@sets.subset_antisym_eq()),
-      @sets.forall_in_image(),
-      @sets.forall_in_cross(),
-      @sets.forall_in_gspec(),
-      @sets.subset(),
+      @equal.gsym(@sets.thm("SUBSET_ANTISYM_EQ")),
+      @sets.thm("FORALL_IN_IMAGE"),
+      @sets.thm("FORALL_IN_CROSS"),
+      @sets.thm("FORALL_IN_GSPEC"),
+      @sets.thm("SUBSET"),
     ]),
   )
   let t2277 = @tactics.then_tac(
     @tactics.then_tac(
-      @tactics.then_tac(@tactics.match_mp_tac(@card.card_eq_refl_imp()), t2274),
+      @tactics.then_tac(@tactics.match_mp_tac(@card.thm("CARD_EQ_REFL_IMP")), t2274),
       t2275,
     ),
     t2276,
   )
   let t2273 = @meson.asm_meson_tac(
-    @list.List([ring_independent_products(), ring_basis()]),
+    @list.List([thm_store.get("RING_INDEPENDENT_PRODUCTS"), thm_store.get("ring_basis")]),
   )
   let t2272 = @simp.rewrite_tac(
     @list.List([
-      @theorems.imp_imp(),
-      @theorems.right_imp_forall_thm(),
-      @pair.pair_eq(),
+      @theorems.thm("IMP_IMP"),
+      @theorems.thm("RIGHT_IMP_FORALL_THM"),
+      @pair.thm("PAIR_EQ"),
     ]),
   )
   let t2271 = @simp.rewrite_tac(
     @list.List([
-      @theorems.imp_conj(),
-      @theorems.right_forall_imp_thm(),
-      @sets.forall_in_gspec(),
+      @theorems.thm("IMP_CONJ"),
+      @theorems.thm("RIGHT_FORALL_IMP_THM"),
+      @sets.thm("FORALL_IN_GSPEC"),
     ]),
   )
-  let t2270 = @tactics.match_mp_tac(@card.card_eq_image())
-  let t2269 = @simp.rewrite_tac(@list.List([@sets.cross(), @card.mul_c()]))
+  let t2270 = @tactics.match_mp_tac(@card.thm("CARD_EQ_IMAGE"))
+  let t2269 = @simp.rewrite_tac(@list.List([@sets.thm("CROSS"), @card.thm("mul_c")]))
   let t2278 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.then_tac(
           @tactics.then_tac(
             @tactics.then_tac(
-              @simp.once_rewrite_tac(@list.List([@card.card_eq_sym()])),
+              @simp.once_rewrite_tac(@list.List([@card.thm("CARD_EQ_SYM")])),
               t2269,
             ),
             t2270,
@@ -24326,7 +23240,7 @@ fn step_178() -> Unit raise {
   let t2290 = @list.List([
     @tactics.thenl(
       @tactics.then_tac(
-        @tactics.trans_tac(@card.card_eq_trans())(t2268),
+        @tactics.trans_tac(@card.thm("CARD_EQ_TRANS"))(t2268),
         @tactics.conj_tac,
       ),
       t2278,
@@ -24334,7 +23248,7 @@ fn step_178() -> Unit raise {
     t2289,
   ])
   let t2266 = @term_syntax.parse_term("{ring_mul((m : Ring[C]), (g : (B) -> C)((x : B)), (y : C)) | IN(x, (b : (B) -> Bool)) && IN(y, (c : (C) -> Bool))}")
-  let t2267 = @tactics.trans_tac(@card.card_eq_trans())(t2266)
+  let t2267 = @tactics.trans_tac(@card.thm("CARD_EQ_TRANS"))(t2266)
   let t2291 = @tactics.thenl(
     @tactics.then_tac(
       @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t2267),
@@ -24351,12 +23265,6 @@ fn step_178() -> Unit raise {
 }
 
 ///|
-/// `FIELD_EXTENSION_TOWER_LAW`
-pub fn field_extension_tower_law() -> @kernel.Thm {
-  thm_store.get("FIELD_EXTENSION_TOWER_LAW")
-}
-
-///|
 /// finite_extension
 fn step_179() -> Unit raise {
   thm_store.set("finite_extension",
@@ -24367,29 +23275,23 @@ fn step_179() -> Unit raise {
 }
 
 ///|
-/// `finite_extension`
-pub fn finite_extension() -> @kernel.Thm {
-  thm_store.get("finite_extension")
-}
-
-///|
 /// RING_MATROID_FINITE_DIMENSIONAL
 fn step_180() -> Unit raise {
-  let t2293 = @simp.rewrite_tac(@list.List([ring_spanning()]))
+  let t2293 = @simp.rewrite_tac(@list.List([thm_store.get("ring_spanning")]))
   let t2292 = @simp.simp_tac(
     @list.List([
-      ring_matroid_v1(),
-      ring_matroid_spanning(),
-      @ringtheory.ring_monomorphism(),
+      thm_store.get("RING_MATROID"),
+      thm_store.get("RING_MATROID_SPANNING"),
+      @ringtheory.thm("ring_monomorphism"),
     ]),
   )
   let t2294 = @tactics.then_tac(
     @tactics.then_tac(
       @simp.simp_tac(
         @list.List([
-          @matroids.matroid_finite_dimensional(),
-          field_extension(),
-          finite_extension(),
+          @matroids.thm("matroid_finite_dimensional"),
+          thm_store.get("field_extension"),
+          thm_store.get("finite_extension"),
         ]),
       ),
       t2292,
@@ -24405,15 +23307,9 @@ fn step_180() -> Unit raise {
 }
 
 ///|
-/// `RING_MATROID_FINITE_DIMENSIONAL`
-pub fn ring_matroid_finite_dimensional() -> @kernel.Thm {
-  thm_store.get("RING_MATROID_FINITE_DIMENSIONAL")
-}
-
-///|
 /// FINITE_IMP_FIELD_EXTENSION
 fn step_181() -> Unit raise {
-  let t2295 = @simp.simp_tac(@list.List([finite_extension()]))
+  let t2295 = @simp.simp_tac(@list.List([thm_store.get("finite_extension")]))
   thm_store.set("FINITE_IMP_FIELD_EXTENSION",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], finite_extension((k, l), h) → field_extension((k, l), h)"),
@@ -24423,16 +23319,10 @@ fn step_181() -> Unit raise {
 }
 
 ///|
-/// `FINITE_IMP_FIELD_EXTENSION`
-pub fn finite_imp_field_extension() -> @kernel.Thm {
-  thm_store.get("FINITE_IMP_FIELD_EXTENSION")
-}
-
-///|
 /// FINITE_EXTENSION_RING_MATROID
 fn step_182() -> Unit raise {
   let t2296 = @meson.meson_tac(
-    @list.List([finite_imp_field_extension(), ring_matroid_finite_dimensional()]),
+    @list.List([thm_store.get("FINITE_IMP_FIELD_EXTENSION"), thm_store.get("RING_MATROID_FINITE_DIMENSIONAL")]),
   )
   thm_store.set("FINITE_EXTENSION_RING_MATROID",
     @tactics.prove(
@@ -24443,26 +23333,20 @@ fn step_182() -> Unit raise {
 }
 
 ///|
-/// `FINITE_EXTENSION_RING_MATROID`
-pub fn finite_extension_ring_matroid() -> @kernel.Thm {
-  thm_store.get("FINITE_EXTENSION_RING_MATROID")
-}
-
-///|
 /// FINITE_EXTENSION
 fn step_183() -> Unit raise {
   let t2297 = @meson.meson_tac(
     @list.List([
-      ring_span_subset(),
-      @ringtheory.ring_monomorphism_imp_homomorphism(),
+      thm_store.get("RING_SPAN_SUBSET"),
+      @ringtheory.thm("RING_MONOMORPHISM_IMP_HOMOMORPHISM"),
     ]),
   )
   let t2298 = @tactics.then_tac(
     @simp.rewrite_tac(
       @list.List([
-        finite_extension(),
-        @equal.gsym(@sets.subset_antisym_eq()),
-        field_extension(),
+        thm_store.get("finite_extension"),
+        @equal.gsym(@sets.thm("SUBSET_ANTISYM_EQ")),
+        thm_store.get("field_extension"),
       ]),
     ),
     t2297,
@@ -24476,16 +23360,10 @@ fn step_183() -> Unit raise {
 }
 
 ///|
-/// `FINITE_EXTENSION`
-pub fn finite_extension_v1() -> @kernel.Thm {
-  thm_store.get("FINITE_EXTENSION")
-}
-
-///|
 /// FINITE_EXTENSION_SPANNING
 fn step_184() -> Unit raise {
   let t2299 = @simp.rewrite_tac(
-    @list.List([finite_extension(), ring_spanning()]),
+    @list.List([thm_store.get("finite_extension"), thm_store.get("ring_spanning")]),
   )
   thm_store.set("FINITE_EXTENSION_SPANNING",
     @tactics.prove(
@@ -24496,25 +23374,19 @@ fn step_184() -> Unit raise {
 }
 
 ///|
-/// `FINITE_EXTENSION_SPANNING`
-pub fn finite_extension_spanning() -> @kernel.Thm {
-  thm_store.get("FINITE_EXTENSION_SPANNING")
-}
-
-///|
 /// FINITE_EXTENSION_BASIS
 fn step_185() -> Unit raise {
   let t2300 = @meson.meson_tac(
     @list.List([
-      ring_basis(),
-      field_extension(),
-      @ringtheory.ring_monomorphism(),
-      ring_spanning_contains_basis(),
-      @sets.finite_subset(),
+      thm_store.get("ring_basis"),
+      thm_store.get("field_extension"),
+      @ringtheory.thm("ring_monomorphism"),
+      thm_store.get("RING_SPANNING_CONTAINS_BASIS"),
+      @sets.thm("FINITE_SUBSET"),
     ]),
   )
   let t2301 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([finite_extension_spanning()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("FINITE_EXTENSION_SPANNING")])),
     t2300,
   )
   thm_store.set("FINITE_EXTENSION_BASIS",
@@ -24526,22 +23398,16 @@ fn step_185() -> Unit raise {
 }
 
 ///|
-/// `FINITE_EXTENSION_BASIS`
-pub fn finite_extension_basis() -> @kernel.Thm {
-  thm_store.get("FINITE_EXTENSION_BASIS")
-}
-
-///|
 /// FINITE_EXTENSION_ANY
 fn step_186() -> Unit raise {
   let t2302 = @meson.meson_tac(
     @list.List([
-      ring_matroid_finite_dimensional(),
-      finite_extension(),
-      ring_matroid_basis(),
-      field_extension(),
-      @ringtheory.ring_monomorphism(),
-      @matroids.matroid_finite_dimensional_any(),
+      thm_store.get("RING_MATROID_FINITE_DIMENSIONAL"),
+      thm_store.get("finite_extension"),
+      thm_store.get("RING_MATROID_BASIS"),
+      thm_store.get("field_extension"),
+      @ringtheory.thm("ring_monomorphism"),
+      @matroids.thm("MATROID_FINITE_DIMENSIONAL_ANY"),
     ]),
   )
   thm_store.set("FINITE_EXTENSION_ANY",
@@ -24553,17 +23419,11 @@ fn step_186() -> Unit raise {
 }
 
 ///|
-/// `FINITE_EXTENSION_ANY`
-pub fn finite_extension_any() -> @kernel.Thm {
-  thm_store.get("FINITE_EXTENSION_ANY")
-}
-
-///|
 /// FINITE_EXTENSION_ISOMORPHISM
 fn step_187() -> Unit raise {
   let t2331 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
-  let t2330 = @simp.rewrite_tac(@list.List([@ringtheory.ring_epimorphism()]))
-  let t2327 = @drule.match_mp(@ringtheory.ring_isomorphism_imp_epimorphism())
+  let t2330 = @simp.rewrite_tac(@list.List([@ringtheory.thm("ring_epimorphism")]))
+  let t2327 = @drule.match_mp(@ringtheory.thm("RING_ISOMORPHISM_IMP_EPIMORPHISM"))
   let t2329 = @tactics.first_assum(fn(
     x2328 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -24632,21 +23492,21 @@ fn step_187() -> Unit raise {
       }
     })(t2327(x2328))
   })
-  let t2323 = @simp.asm_simp_tac(@list.List([@ringtheory.ring_mul_rid()]))
+  let t2323 = @simp.asm_simp_tac(@list.List([@ringtheory.thm("RING_MUL_RID")]))
   let t2322 = @simp.once_rewrite_tac(
     @list.List([@class.taut(@term_syntax.parse_term("((p : Bool) && (q : Bool)) == !(p → !q)"))]),
   )
-  let t2321 = @simp.rewrite_tac(@list.List([@sets.in_elim_thm()]))
+  let t2321 = @simp.rewrite_tac(@list.List([@sets.thm("IN_ELIM_THM")]))
   let t2320 = @tactics.x_gen_tac(@term_syntax.parse_term("(y : B)"))
-  let t2319 = @simp.asm_simp_tac(@list.List([@ringtheory.ring_mul_rid()]))
+  let t2319 = @simp.asm_simp_tac(@list.List([@ringtheory.thm("RING_MUL_RID")]))
   let t2318 = @simp.rewrite_tac(
     @list.List([
-      @ringtheory.ring_homomorphism(),
-      @sets.subset(),
-      @sets.forall_in_image(),
+      @ringtheory.thm("ring_homomorphism"),
+      @sets.thm("SUBSET"),
+      @sets.thm("FORALL_IN_IMAGE"),
     ]),
   )
-  let t2315 = @drule.match_mp(@ringtheory.ring_isomorphism_imp_homomorphism())
+  let t2315 = @drule.match_mp(@ringtheory.thm("RING_ISOMORPHISM_IMP_HOMOMORPHISM"))
   let t2317 = @tactics.first_assum(fn(
     x2316 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -24717,24 +23577,24 @@ fn step_187() -> Unit raise {
   })
   let t2311 = @simp.rewrite_tac(
     @list.List([
-      @equal.gsym(@sets.subset_antisym_eq()),
-      @sets.subset(),
-      @sets.forall_in_gspec(),
+      @equal.gsym(@sets.thm("SUBSET_ANTISYM_EQ")),
+      @sets.thm("SUBSET"),
+      @sets.thm("FORALL_IN_GSPEC"),
     ]),
   )
   let t2310 = @simp.asm_simp_tac(
     @list.List([
-      ring_span_sing(),
-      @ringtheory.ring_1_v1(),
-      @ringtheory.ring_isomorphism_imp_homomorphism(),
+      thm_store.get("RING_SPAN_SING"),
+      @ringtheory.thm("RING_1"),
+      @ringtheory.thm("RING_ISOMORPHISM_IMP_HOMOMORPHISM"),
     ]),
   )
   let t2309 = @simp.rewrite_tac(
-    @list.List([@sets.finite_sing(), @sets.sing_subset()]),
+    @list.List([@sets.thm("FINITE_SING"), @sets.thm("SING_SUBSET")]),
   )
   let t2308 = @tactics.exists_tac(@term_syntax.parse_term("{ring_1((l : Ring[B]))}"))
   let t2307 = @simp.asm_simp_tac(
-    @list.List([finite_extension(), field_extension_isomorphism()]),
+    @list.List([thm_store.get("finite_extension"), thm_store.get("FIELD_EXTENSION_ISOMORPHISM")]),
   )
   let t2306 = @tactics.disch_then(
     @tactics.repeat_tcl(@tactics.conjuncts_then)(fn(
@@ -24848,16 +23708,10 @@ fn step_187() -> Unit raise {
 }
 
 ///|
-/// `FINITE_EXTENSION_ISOMORPHISM`
-pub fn finite_extension_isomorphism() -> @kernel.Thm {
-  thm_store.get("FINITE_EXTENSION_ISOMORPHISM")
-}
-
-///|
 /// FINITE_EXTENSION_TRANS
 fn step_188() -> Unit raise {
   let t2355 = @meson.asm_meson_tac(
-    @list.List([@card.card_mul_finite(), @card.card_finite_cong()]),
+    @list.List([@card.thm("CARD_MUL_FINITE"), @card.thm("CARD_FINITE_CONG")]),
   )
   let t2347 = @term_syntax.parse_term("(d : (C) -> Bool)")
   let t2348 = @term_syntax.parse_term("(c : (C) -> Bool)")
@@ -24878,18 +23732,18 @@ fn step_188() -> Unit raise {
         t2348,
         t2347,
       ]),
-      field_extension_tower_law(),
+      thm_store.get("FIELD_EXTENSION_TOWER_LAW"),
     ),
   )
   let t2346 = @simp.asm_rewrite_tac(@list.List([]))
   let t2345 = @tactics.x_gen_tac(@term_syntax.parse_term("(d : (C) -> Bool)"))
-  let t2343 = @tactics.match_mp_tac(@theorems.mono_exists())
+  let t2343 = @tactics.match_mp_tac(@theorems.thm("MONO_EXISTS"))
   let t2344 = @list.List([
     @meson.asm_meson_tac(
       @list.List([
-        field_extension_trans(),
-        field_extension(),
-        @ringtheory.ring_monomorphism(),
+        thm_store.get("FIELD_EXTENSION_TRANS"),
+        thm_store.get("field_extension"),
+        @ringtheory.thm("ring_monomorphism"),
       ]),
     ),
     t2343,
@@ -24899,11 +23753,11 @@ fn step_188() -> Unit raise {
   let t2342 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("o((g : (B) -> C), (f : (A) -> B))"), t2341, t2340]),
-      ring_basis_exists(),
+      thm_store.get("RING_BASIS_EXISTS"),
     ),
   )
   let t2339 = @list.List([
-    @meson.asm_meson_tac(@list.List([field_extension_trans()])),
+    @meson.asm_meson_tac(@list.List([thm_store.get("FIELD_EXTENSION_TRANS")])),
     @tactics.all_tac,
   ])
   let t2338 = @tactics.repeat_tac(@tactics.disch_tac)
@@ -24911,9 +23765,9 @@ fn step_188() -> Unit raise {
   let t2336 = @tactics.repeat_tac(@tactics.disch_tac)
   let t2335 = @tactics.x_gen_tac(@term_syntax.parse_term("(b : (B) -> Bool)"))
   let t2334 = @simp.rewrite_tac(
-    @list.List([@theorems.imp_conj(), @theorems.left_imp_exists_thm()]),
+    @list.List([@theorems.thm("IMP_CONJ"), @theorems.thm("LEFT_IMP_EXISTS_THM")]),
   )
-  let t2333 = @simp.rewrite_tac(@list.List([finite_extension_basis()]))
+  let t2333 = @simp.rewrite_tac(@list.List([thm_store.get("FINITE_EXTENSION_BASIS")]))
   let t2356 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -24975,19 +23829,13 @@ fn step_188() -> Unit raise {
 }
 
 ///|
-/// `FINITE_EXTENSION_TRANS`
-pub fn finite_extension_trans() -> @kernel.Thm {
-  thm_store.get("FINITE_EXTENSION_TRANS")
-}
-
-///|
 /// FINITE_EXTENSION_TRANS_EQ
 fn step_189() -> Unit raise {
   let t2412 = @meson.asm_meson_tac(
-    @list.List([ring_spanning_imp_nonempty(), ring_basis()]),
+    @list.List([thm_store.get("RING_SPANNING_IMP_NONEMPTY"), thm_store.get("ring_basis")]),
   )
-  let t2411 = @simp.rewrite_tac(@list.List([@card.card_mul_finite_eq()]))
-  let t2408 = @drule.match_mp(@card.card_finite_cong())
+  let t2411 = @simp.rewrite_tac(@list.List([@card.thm("CARD_MUL_FINITE_EQ")]))
+  let t2408 = @drule.match_mp(@card.thm("CARD_FINITE_CONG"))
   let t2410 = @tactics.disch_then(fn(
     x2409 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -25111,7 +23959,7 @@ fn step_189() -> Unit raise {
   let t2399 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(f : (A) -> B)"), t2398, t2397, t2396]),
-      finite_extension_any(),
+      thm_store.get("FINITE_EXTENSION_ANY"),
     ),
   )
   let t2392 = @term_syntax.parse_term("(c : (C) -> Bool)")
@@ -25120,7 +23968,7 @@ fn step_189() -> Unit raise {
   let t2395 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(g : (B) -> C)"), t2394, t2393, t2392]),
-      finite_extension_any(),
+      thm_store.get("FINITE_EXTENSION_ANY"),
     ),
   )
   let t2388 = @term_syntax.parse_term("(d : (C) -> Bool)")
@@ -25134,7 +23982,7 @@ fn step_189() -> Unit raise {
         t2389,
         t2388,
       ]),
-      finite_extension_any(),
+      thm_store.get("FINITE_EXTENSION_ANY"),
     ),
   )
   let t2387 = @simp.asm_rewrite_tac(@list.List([]))
@@ -25157,7 +24005,7 @@ fn step_189() -> Unit raise {
         t2380,
         t2379,
       ]),
-      field_extension_tower_law(),
+      thm_store.get("FIELD_EXTENSION_TOWER_LAW"),
     ),
   )
   let t2376 = @term_syntax.parse_term("(d : (C) -> Bool)")
@@ -25193,9 +24041,9 @@ fn step_189() -> Unit raise {
         @list.List([
           @meson.asm_meson_tac(
             @list.List([
-              field_extension_trans(),
-              field_extension(),
-              @ringtheory.ring_monomorphism(),
+              thm_store.get("FIELD_EXTENSION_TRANS"),
+              thm_store.get("field_extension"),
+              @ringtheory.thm("ring_monomorphism"),
             ]),
           ),
           t2375,
@@ -25209,7 +24057,7 @@ fn step_189() -> Unit raise {
   let t2371 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(f : (A) -> B)"), t2370, t2369]),
-      ring_basis_exists(),
+      thm_store.get("RING_BASIS_EXISTS"),
     ),
   )
   let t2366 = @term_syntax.parse_term("(m : Ring[C])")
@@ -25217,7 +24065,7 @@ fn step_189() -> Unit raise {
   let t2368 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(g : (B) -> C)"), t2367, t2366]),
-      ring_basis_exists(),
+      thm_store.get("RING_BASIS_EXISTS"),
     ),
   )
   let t2363 = @term_syntax.parse_term("(m : Ring[C])")
@@ -25225,7 +24073,7 @@ fn step_189() -> Unit raise {
   let t2365 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("o((g : (B) -> C), (f : (A) -> B))"), t2364, t2363]),
-      ring_basis_exists(),
+      thm_store.get("RING_BASIS_EXISTS"),
     ),
   )
   let t2362 = @simp.asm_rewrite_tac(@list.List([]))
@@ -25236,7 +24084,7 @@ fn step_189() -> Unit raise {
   let t2361 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(f : (A) -> B)"), t2360, t2359, t2358, t2357]),
-      field_extension_trans(),
+      thm_store.get("FIELD_EXTENSION_TRANS"),
     ),
   )
   let t2413 = @tactics.then_tac(
@@ -25300,12 +24148,6 @@ fn step_189() -> Unit raise {
 }
 
 ///|
-/// `FINITE_EXTENSION_TRANS_EQ`
-pub fn finite_extension_trans_eq() -> @kernel.Thm {
-  thm_store.get("FINITE_EXTENSION_TRANS_EQ")
-}
-
-///|
 /// finitely_generated_extension
 fn step_190() -> Unit raise {
   thm_store.set("finitely_generated_extension",
@@ -25316,15 +24158,9 @@ fn step_190() -> Unit raise {
 }
 
 ///|
-/// `finitely_generated_extension`
-pub fn finitely_generated_extension() -> @kernel.Thm {
-  thm_store.get("finitely_generated_extension")
-}
-
-///|
 /// FINITELY_GENERATED_IMP_FIELD_EXTENSION
 fn step_191() -> Unit raise {
-  let t2414 = @simp.simp_tac(@list.List([finitely_generated_extension()]))
+  let t2414 = @simp.simp_tac(@list.List([thm_store.get("finitely_generated_extension")]))
   thm_store.set("FINITELY_GENERATED_IMP_FIELD_EXTENSION",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], finitely_generated_extension((k, l), h) → field_extension((k, l), h)"),
@@ -25334,30 +24170,24 @@ fn step_191() -> Unit raise {
 }
 
 ///|
-/// `FINITELY_GENERATED_IMP_FIELD_EXTENSION`
-pub fn finitely_generated_imp_field_extension() -> @kernel.Thm {
-  thm_store.get("FINITELY_GENERATED_IMP_FIELD_EXTENSION")
-}
-
-///|
 /// FINITE_IMP_FINITELY_GENERATED_EXTENSION
 fn step_192() -> Unit raise {
   let t2429 = @meson.asm_meson_tac(
     @list.List([
-      ring_span_subset_subfield_generated(),
-      field_extension(),
-      @ringtheory.ring_monomorphism_imp_homomorphism(),
+      thm_store.get("RING_SPAN_SUBSET_SUBFIELD_GENERATED"),
+      thm_store.get("field_extension"),
+      @ringtheory.thm("RING_MONOMORPHISM_IMP_HOMOMORPHISM"),
     ]),
   )
   let t2428 = @simp.rewrite_tac(
     @list.List([
-      @equal.gsym(@sets.subset_antisym_eq()),
-      ring_carrier_subfield_generated_subset(),
+      @equal.gsym(@sets.thm("SUBSET_ANTISYM_EQ")),
+      thm_store.get("RING_CARRIER_SUBFIELD_GENERATED_SUBSET"),
     ]),
   )
   let t2427 = @simp.asm_rewrite_tac(@list.List([]))
   let t2426 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t2425 = @tactics.match_mp_tac(@theorems.mono_exists())
+  let t2425 = @tactics.match_mp_tac(@theorems.thm("MONO_EXISTS"))
   let t2424 = @simp.asm_rewrite_tac(@list.List([]))
   let t2423 = @tactics.repeat_tac(
     @tactics.disch_then(
@@ -25457,9 +24287,9 @@ fn step_192() -> Unit raise {
       ),
     ),
   )
-  let t2416 = @simp.rewrite_tac(@list.List([subfield_generated_eq()]))
+  let t2416 = @simp.rewrite_tac(@list.List([thm_store.get("SUBFIELD_GENERATED_EQ")]))
   let t2415 = @simp.rewrite_tac(
-    @list.List([finite_extension(), finitely_generated_extension()]),
+    @list.List([thm_store.get("finite_extension"), thm_store.get("finitely_generated_extension")]),
   )
   let t2430 = @tactics.then_tac(
     @tactics.then_tac(
@@ -25498,23 +24328,17 @@ fn step_192() -> Unit raise {
 }
 
 ///|
-/// `FINITE_IMP_FINITELY_GENERATED_EXTENSION`
-pub fn finite_imp_finitely_generated_extension() -> @kernel.Thm {
-  thm_store.get("FINITE_IMP_FINITELY_GENERATED_EXTENSION")
-}
-
-///|
 /// FINITELY_GENERATED_EXTENSION
 fn step_193() -> Unit raise {
   let t2431 = @simp.rewrite_tac(
-    @list.List([ring_carrier_subfield_generated_subset()]),
+    @list.List([thm_store.get("RING_CARRIER_SUBFIELD_GENERATED_SUBSET")]),
   )
   let t2432 = @tactics.then_tac(
     @simp.rewrite_tac(
       @list.List([
-        finitely_generated_extension(),
-        subfield_generated_eq(),
-        @equal.gsym(@sets.subset_antisym_eq()),
+        thm_store.get("finitely_generated_extension"),
+        thm_store.get("SUBFIELD_GENERATED_EQ"),
+        @equal.gsym(@sets.thm("SUBSET_ANTISYM_EQ")),
       ]),
     ),
     t2431,
@@ -25528,33 +24352,27 @@ fn step_193() -> Unit raise {
 }
 
 ///|
-/// `FINITELY_GENERATED_EXTENSION`
-pub fn finitely_generated_extension_v1() -> @kernel.Thm {
-  thm_store.get("FINITELY_GENERATED_EXTENSION")
-}
-
-///|
 /// FINITELY_GENERATED_EXTENSION_TRANS
 fn step_194() -> Unit raise {
   let t2484 = @meson.asm_meson_tac(
-    @list.List([@sets.subset(), field_extension_carrier()]),
+    @list.List([@sets.thm("SUBSET"), thm_store.get("FIELD_EXTENSION_CARRIER")]),
   )
   let t2483 = @simp.rewrite_tac(
     @list.List([
-      @sets.subset(),
-      @sets.forall_in_image(),
-      @sets.forall_in_union(),
+      @sets.thm("SUBSET"),
+      @sets.thm("FORALL_IN_IMAGE"),
+      @sets.thm("FORALL_IN_UNION"),
     ]),
   )
-  let t2482 = @simp.asm_rewrite_tac(@list.List([@sets.in_union()]))
-  let t2481 = @tactics.match_mp_tac(subfield_generated_inc())
+  let t2482 = @simp.asm_rewrite_tac(@list.List([@sets.thm("IN_UNION")]))
+  let t2481 = @tactics.match_mp_tac(thm_store.get("SUBFIELD_GENERATED_INC"))
   let t2480 = @tactics.repeat_tac(@tactics.strip_tac)
   let t2485 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.then_tac(
           @tactics.then_tac(
-            @simp.rewrite_tac(@list.List([@sets.subset()])),
+            @simp.rewrite_tac(@list.List([@sets.thm("SUBSET")])),
             t2480,
           ),
           t2481,
@@ -25566,7 +24384,7 @@ fn step_194() -> Unit raise {
     t2484,
   )
   let t2479 = @sets.set_tac(@list.List([]))
-  let t2478 = @tactics.match_mp_tac(subfield_generated_mono())
+  let t2478 = @tactics.match_mp_tac(thm_store.get("SUBFIELD_GENERATED_MONO"))
   let t2476 = @tactics.disch_then(fn(
     x2475 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -25635,13 +24453,13 @@ fn step_194() -> Unit raise {
       }
     })(@equal.sym(x2475))
   })
-  let t2471 = @simp.asm_simp_tac(@list.List([field_subfield_generated()]))
+  let t2471 = @simp.asm_simp_tac(@list.List([thm_store.get("FIELD_SUBFIELD_GENERATED")]))
   let t2470 = @tactics.rule_assum_tac(
     @simp.rewrite_rule(
       @list.List([
-        field_extension(),
-        @ringtheory.ring_monomorphism(),
-        @ringtheory.ring_homomorphism(),
+        thm_store.get("field_extension"),
+        @ringtheory.thm("ring_monomorphism"),
+        @ringtheory.thm("ring_homomorphism"),
       ]),
     ),
   )
@@ -25649,7 +24467,7 @@ fn step_194() -> Unit raise {
     @tactics.then_tac(
       @tactics.then_tac(
         @simp.asm_simp_tac(
-          @list.List([field_extension_imp_monomorphism(), @sets.union_subset()]),
+          @list.List([thm_store.get("FIELD_EXTENSION_IMP_MONOMORPHISM"), @sets.thm("UNION_SUBSET")]),
         ),
         t2470,
       ),
@@ -25831,7 +24649,7 @@ fn step_194() -> Unit raise {
   let t2456 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(l : Ring[B])"), t2455, t2454]),
-      subfield_generated_by_monomorphic_image(),
+      thm_store.get("SUBFIELD_GENERATED_BY_MONOMORPHIC_IMAGE"),
     ),
   )
   let t2452 = @drule.match_mp(
@@ -25884,15 +24702,15 @@ fn step_194() -> Unit raise {
     t2485,
   ])
   let t2450 = @meson.asm_meson_tac(
-    @list.List([subfield_subfield_generated(), field_extension()]),
+    @list.List([thm_store.get("SUBFIELD_SUBFIELD_GENERATED"), thm_store.get("field_extension")]),
   )
   let t2451 = @list.List([
-    @simp.rewrite_tac(@list.List([@sets.union_subset()])),
+    @simp.rewrite_tac(@list.List([@sets.thm("UNION_SUBSET")])),
     t2450,
   ])
-  let t2449 = @tactics.match_mp_tac(subfield_generated_minimal())
+  let t2449 = @tactics.match_mp_tac(thm_store.get("SUBFIELD_GENERATED_MINIMAL"))
   let t2446 = @drule.match_mp(
-    @simp.rewrite_rule(@list.List([@theorems.imp_conj()]))(@sets.subset_trans()),
+    @simp.rewrite_rule(@list.List([@theorems.thm("IMP_CONJ")]))(@sets.thm("SUBSET_TRANS")),
   )
   let t2448 = @tactics.first_x_assum(fn(
     x2447 : @kernel.Thm,
@@ -25917,32 +24735,32 @@ fn step_194() -> Unit raise {
   ) raise) raise {
     @tactics.match_mp_tac(t2446(x2447))
   })
-  let t2443 = @equal.gsym(@sets.image_union())
+  let t2443 = @equal.gsym(@sets.thm("IMAGE_UNION"))
   let t2444 = @simp.rewrite_tac(
-    @list.List([@sets.image_o(), @equal.gsym(@sets.union_assoc()), t2443]),
+    @list.List([@sets.thm("IMAGE_o"), @equal.gsym(@sets.thm("UNION_ASSOC")), t2443]),
   )
   let t2442 = @meson.asm_meson_tac(
-    @list.List([@sets.subset(), field_extension_carrier()]),
+    @list.List([@sets.thm("SUBSET"), thm_store.get("FIELD_EXTENSION_CARRIER")]),
   )
   let t2445 = @list.List([
     @tactics.then_tac(
-      @simp.rewrite_tac(@list.List([@sets.subset(), @sets.forall_in_image()])),
+      @simp.rewrite_tac(@list.List([@sets.thm("SUBSET"), @sets.thm("FORALL_IN_IMAGE")])),
       t2442,
     ),
     t2444,
   ])
   let t2441 = @simp.asm_simp_tac(
     @list.List([
-      @sets.finite_image(),
-      @sets.finite_union(),
-      @sets.union_subset(),
+      @sets.thm("FINITE_IMAGE"),
+      @sets.thm("FINITE_UNION"),
+      @sets.thm("UNION_SUBSET"),
     ]),
   )
   let t2440 = @tactics.exists_tac(
     @term_syntax.parse_term("UNION(IMAGE((g : (B) -> C), (b : (B) -> Bool)), (c : (C) -> Bool))"),
   )
   let t2439 = @list.List([
-    @meson.asm_meson_tac(@list.List([field_extension_trans()])),
+    @meson.asm_meson_tac(@list.List([thm_store.get("FIELD_EXTENSION_TRANS")])),
     @tactics.all_tac,
   ])
   let t2438 = @tactics.repeat_tac(@tactics.disch_tac)
@@ -25950,9 +24768,9 @@ fn step_194() -> Unit raise {
   let t2436 = @tactics.repeat_tac(@tactics.disch_tac)
   let t2435 = @tactics.x_gen_tac(@term_syntax.parse_term("(b : (B) -> Bool)"))
   let t2434 = @simp.rewrite_tac(
-    @list.List([@theorems.imp_conj(), @theorems.left_imp_exists_thm()]),
+    @list.List([@theorems.thm("IMP_CONJ"), @theorems.thm("LEFT_IMP_EXISTS_THM")]),
   )
-  let t2433 = @simp.rewrite_tac(@list.List([finitely_generated_extension_v1()]))
+  let t2433 = @simp.rewrite_tac(@list.List([thm_store.get("FINITELY_GENERATED_EXTENSION")]))
   let t2487 = @tactics.thenl(
     @tactics.then_tac(
       @tactics.thenl(
@@ -26020,12 +24838,6 @@ fn step_194() -> Unit raise {
 }
 
 ///|
-/// `FINITELY_GENERATED_EXTENSION_TRANS`
-pub fn finitely_generated_extension_trans() -> @kernel.Thm {
-  thm_store.get("FINITELY_GENERATED_EXTENSION_TRANS")
-}
-
-///|
 /// algebraic_over
 fn step_195() -> Unit raise {
   thm_store.set("algebraic_over",
@@ -26033,12 +24845,6 @@ fn step_195() -> Unit raise {
       @term_syntax.parse_term("(algebraic_over : ((Ring[A], Ring[B]), (A) -> B, B) -> Bool)(((k : Ring[A]), (l : Ring[B])), (h : (A) -> B), (x : B)) == (IN(x, ring_carrier(l)) && (∃ p : ((Unit) -> Num) -> A, IN(p, ring_carrier(poly_ring(k, UNIV))) && !(p == ring_0(poly_ring(k, UNIV))) && poly_extend((k, l), h, (v : Unit) => x, p) == ring_0(l)))"),
     ),
   )
-}
-
-///|
-/// `algebraic_over`
-pub fn algebraic_over() -> @kernel.Thm {
-  thm_store.get("algebraic_over")
 }
 
 ///|
@@ -26052,12 +24858,6 @@ fn step_196() -> Unit raise {
 }
 
 ///|
-/// `transcendental_over`
-pub fn transcendental_over() -> @kernel.Thm {
-  thm_store.get("transcendental_over")
-}
-
-///|
 /// algebraic_extension
 fn step_197() -> Unit raise {
   thm_store.set("algebraic_extension",
@@ -26068,20 +24868,14 @@ fn step_197() -> Unit raise {
 }
 
 ///|
-/// `algebraic_extension`
-pub fn algebraic_extension() -> @kernel.Thm {
-  thm_store.get("algebraic_extension")
-}
-
-///|
 /// ALGEBRAIC_OVER
 fn step_198() -> Unit raise {
   let t2567 = @meson.asm_meson_tac(
-    @list.List([@ringtheory.in_poly_ring_carrier()]),
+    @list.List([@ringtheory.thm("IN_POLY_RING_CARRIER")]),
   )
   let t2566 = @simp.asm_rewrite_tac(
     @list.List([
-      @trivia.o_def(),
+      @trivia.thm("o_DEF"),
       @sets.set_rule(@term_syntax.parse_term("BIJ((x : _) => (b : _), {(a : _)}, {b})")),
     ]),
   )
@@ -26104,7 +24898,7 @@ fn step_198() -> Unit raise {
         t2557,
         t2556,
       ]),
-      @ringtheory.poly_extend_reindex(),
+      @ringtheory.thm("POLY_EXTEND_REINDEX"),
     ),
   )
   let t2564 = @tactics.then_tac(@simp.expand_tac("f"), t2563)
@@ -26127,7 +24921,7 @@ fn step_198() -> Unit raise {
         t2549,
         t2548,
       ]),
-      @ringtheory.poly_extend_reindex(),
+      @ringtheory.thm("POLY_EXTEND_REINDEX"),
     ),
   )
   let t2565 = @list.List([
@@ -26159,8 +24953,8 @@ fn step_198() -> Unit raise {
   })
   let t2545 = @simp.asm_simp_tac(@list.List([]))
   let t2542 = @drule.match_mp(
-    @simp.rewrite_rule(@list.List([@theorems.imp_conj()]))(
-      @ringtheory.ring_monomorphism_eq_0(),
+    @simp.rewrite_rule(@list.List([@theorems.thm("IMP_CONJ")]))(
+      @ringtheory.thm("RING_MONOMORPHISM_EQ_0"),
     ),
   )
   let t2544 = @tactics.first_assum(fn(
@@ -26234,13 +25028,13 @@ fn step_198() -> Unit raise {
   let t2538 = @tactics.rule_assum_tac(
     @simp.rewrite_rule(
       @list.List([
-        @ringtheory.ring_homomorphism(),
-        @sets.subset(),
-        @sets.forall_in_image(),
+        @ringtheory.thm("ring_homomorphism"),
+        @sets.thm("SUBSET"),
+        @sets.thm("FORALL_IN_IMAGE"),
       ]),
     ),
   )
-  let t2535 = @drule.match_mp(@ringtheory.ring_monomorphism_imp_homomorphism())
+  let t2535 = @drule.match_mp(@ringtheory.thm("RING_MONOMORPHISM_IMP_HOMOMORPHISM"))
   let t2537 = @tactics.first_assum(fn(
     x2536 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -26309,7 +25103,7 @@ fn step_198() -> Unit raise {
       }
     })(t2535(x2536))
   })
-  let t2529 = @drule.match_mp(@ringtheory.ring_isomorphism_imp_monomorphism())
+  let t2529 = @drule.match_mp(@ringtheory.thm("RING_ISOMORPHISM_IMP_MONOMORPHISM"))
   let t2531 = @tactics.first_x_assum(fn(
     x2530 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -26384,7 +25178,7 @@ fn step_198() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x2520
     },
-    @list.List([@ringtheory.ring_isomorphisms_isomorphism()]),
+    @list.List([@ringtheory.thm("RING_ISOMORPHISMS_ISOMORPHISM")]),
   )
   let t2523 = @tactics.first_x_assum(fn(
     x2522 : @kernel.Thm,
@@ -26518,7 +25312,7 @@ fn step_198() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x2509
     },
-    @list.List([@ringtheory.ring_isomorphisms_isomorphism()]),
+    @list.List([@ringtheory.thm("RING_ISOMORPHISMS_ISOMORPHISM")]),
   )
   let t2512 = @tactics.first_x_assum(fn(
     x2511 : @kernel.Thm,
@@ -26649,9 +25443,9 @@ fn step_198() -> Unit raise {
     ),
     t2524,
   ])
-  let t2497 = @simp.rewrite_tac(@list.List([@sets.in_sing()]))
+  let t2497 = @simp.rewrite_tac(@list.List([@sets.thm("IN_SING")]))
   let t2496 = @simp.rewrite_tac(
-    @list.List([@sets.univ_1(), @sets.forall_in_insert(), @sets.not_in_empty()]),
+    @list.List([@sets.thm("UNIV_1"), @sets.thm("FORALL_IN_INSERT"), @sets.thm("NOT_IN_EMPTY")]),
   )
   let t2491 = @term_syntax.parse_term("(u : Unit) => (v : V)")
   let t2492 = @term_syntax.parse_term("(x : V) => one")
@@ -26660,14 +25454,14 @@ fn step_198() -> Unit raise {
   let t2495 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(k : Ring[A])"), t2494, t2493, t2492, t2491]),
-      @ringtheory.ring_isomorphisms_poly_reindex(),
+      @ringtheory.thm("RING_ISOMORPHISMS_POLY_REINDEX"),
     ),
   )
   let t2490 = @simp.asm_rewrite_tac(@list.List([]))
   let t2489 = @class.asm_cases_tac(
     @term_syntax.parse_term("IN((x : B), ring_carrier((l : Ring[B])))"),
   )
-  let t2488 = @simp.rewrite_tac(@list.List([algebraic_over()]))
+  let t2488 = @simp.rewrite_tac(@list.List([thm_store.get("algebraic_over")]))
   let t2568 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.thenl(
@@ -26822,15 +25616,9 @@ fn step_198() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAIC_OVER`
-pub fn algebraic_over_v1() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_OVER")
-}
-
-///|
 /// ALGEBRAIC_IMP_FIELD_EXTENSION
 fn step_199() -> Unit raise {
-  let t2569 = @simp.simp_tac(@list.List([algebraic_extension()]))
+  let t2569 = @simp.simp_tac(@list.List([thm_store.get("algebraic_extension")]))
   thm_store.set("ALGEBRAIC_IMP_FIELD_EXTENSION",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], algebraic_extension((k, l), h) → field_extension((k, l), h)"),
@@ -26840,44 +25628,38 @@ fn step_199() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAIC_IMP_FIELD_EXTENSION`
-pub fn algebraic_imp_field_extension() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_IMP_FIELD_EXTENSION")
-}
-
-///|
 /// ALGEBRAIC_OVER_ALT
 fn step_200() -> Unit raise {
   let t2603 = @meson.asm_meson_tac(
-    @list.List([@ringtheory.ring_monomorphism_eq_0()]),
+    @list.List([@ringtheory.thm("RING_MONOMORPHISM_EQ_0")]),
   )
   let t2602 = @simp.rewrite_tac(
     @list.List([
-      @ringtheory.poly_ring_v1(),
-      @ringtheory.poly_0(),
-      @ringtheory.poly_const_eq(),
+      @ringtheory.thm("POLY_RING"),
+      @ringtheory.thm("poly_0"),
+      @ringtheory.thm("POLY_CONST_EQ"),
     ]),
   )
   let t2601 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.poly_extend_const(),
-      @ringtheory.ring_monomorphism_imp_homomorphism(),
+      @ringtheory.thm("POLY_EXTEND_CONST"),
+      @ringtheory.thm("RING_MONOMORPHISM_IMP_HOMOMORPHISM"),
     ]),
   )
   let t2600 = @simp.asm_rewrite_tac(@list.List([]))
   let t2599 = @tactics.x_gen_tac(@term_syntax.parse_term("(c : A)"))
-  let t2598 = @simp.rewrite_tac(@list.List([@theorems.left_imp_exists_thm()]))
+  let t2598 = @simp.rewrite_tac(@list.List([@theorems.thm("LEFT_IMP_EXISTS_THM")]))
   let t2597 = @tactics.match_mp_tac(
     @class.taut(@term_syntax.parse_term("((r : Bool) → !(q : Bool)) → (p : Bool) → q → !r")),
   )
-  let t2596 = @simp.asm_simp_tac(@list.List([@ringtheory.poly_deg_eq_0()]))
+  let t2596 = @simp.asm_simp_tac(@list.List([@ringtheory.thm("POLY_DEG_EQ_0")]))
   let t2593 = @simp.gen_rewrite_rule(
     fn(
       x2592 : (@kernel.Term) -> @kernel.Thm raise,
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x2592
     },
-    @list.List([@ringtheory.in_poly_ring_carrier()]),
+    @list.List([@ringtheory.thm("IN_POLY_RING_CARRIER")]),
   )
   let t2595 = @tactics.first_assum(fn(
     x2594 : @kernel.Thm,
@@ -27044,7 +25826,7 @@ fn step_200() -> Unit raise {
     ),
   )
   let t2581 = @tactics.x_gen_tac(@term_syntax.parse_term("(p : ((Unit) -> Num) -> A)"))
-  let t2580 = @tactics.match_mp_tac(@theorems.mono_exists())
+  let t2580 = @tactics.match_mp_tac(@theorems.thm("MONO_EXISTS"))
   let t2579 = @simp.asm_rewrite_tac(@list.List([]))
   let t2578 = @tactics.disch_then(
     @tactics.conjuncts_then2(
@@ -27145,10 +25927,10 @@ fn step_200() -> Unit raise {
   let t2571 = @list.List([
     @tactics.all_tac,
     @meson.meson_tac(
-      @list.List([@ringtheory.poly_deg_0(), @ringtheory.poly_ring_v1()]),
+      @list.List([@ringtheory.thm("POLY_DEG_0"), @ringtheory.thm("POLY_RING")]),
     ),
   ])
-  let t2570 = @simp.rewrite_tac(@list.List([algebraic_over()]))
+  let t2570 = @simp.rewrite_tac(@list.List([thm_store.get("algebraic_over")]))
   let t2604 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -27213,15 +25995,9 @@ fn step_200() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAIC_OVER_ALT`
-pub fn algebraic_over_alt() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_OVER_ALT")
-}
-
-///|
 /// ALGEBRAIC_OVER_IN_CARRIER
 fn step_201() -> Unit raise {
-  let t2605 = @simp.simp_tac(@list.List([algebraic_over()]))
+  let t2605 = @simp.simp_tac(@list.List([thm_store.get("algebraic_over")]))
   thm_store.set("ALGEBRAIC_OVER_IN_CARRIER",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ a : B, algebraic_over((k, l), h, a) → IN(a, ring_carrier(l))"),
@@ -27231,15 +26007,9 @@ fn step_201() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAIC_OVER_IN_CARRIER`
-pub fn algebraic_over_in_carrier() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_OVER_IN_CARRIER")
-}
-
-///|
 /// TRANSCENDENTAL_OVER_IN_CARRIER
 fn step_202() -> Unit raise {
-  let t2606 = @simp.simp_tac(@list.List([transcendental_over()]))
+  let t2606 = @simp.simp_tac(@list.List([thm_store.get("transcendental_over")]))
   thm_store.set("TRANSCENDENTAL_OVER_IN_CARRIER",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ a : B, transcendental_over((k, l), h, a) → IN(a, ring_carrier(l))"),
@@ -27249,34 +26019,28 @@ fn step_202() -> Unit raise {
 }
 
 ///|
-/// `TRANSCENDENTAL_OVER_IN_CARRIER`
-pub fn transcendental_over_in_carrier() -> @kernel.Thm {
-  thm_store.get("TRANSCENDENTAL_OVER_IN_CARRIER")
-}
-
-///|
 /// ALGEBRAIC_OVER_IMAGE_GEN
 fn step_203() -> Unit raise {
   let t2636 = @meson.asm_meson_tac(
-    @list.List([@ringtheory.ring_homomorphism()]),
+    @list.List([@ringtheory.thm("ring_homomorphism")]),
   )
   let t2635 = @simp.asm_rewrite_tac(
-    @list.List([@ringtheory.poly_var_eq_const()]),
+    @list.List([@ringtheory.thm("POLY_VAR_EQ_CONST")]),
   )
   let t2634 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.poly_extend_sub(),
-      @ringtheory.ring_polynomial_var(),
-      @ringtheory.ring_polynomial_const(),
-      @ringtheory.poly_extend_var(),
-      @ringtheory.poly_extend_const(),
-      @sets.in_univ(),
-      @ringtheory.ring_sub_refl(),
-      @equal.gsym(@ringtheory.ring_polynomial_v1()),
-      @ringtheory.ring_polynomial_var(),
-      @ringtheory.ring_sub_eq_0(),
-      @ringtheory.ring_polynomial_const(),
-      @ringtheory.ring_polynomial_sub(),
+      @ringtheory.thm("POLY_EXTEND_SUB"),
+      @ringtheory.thm("RING_POLYNOMIAL_VAR"),
+      @ringtheory.thm("RING_POLYNOMIAL_CONST"),
+      @ringtheory.thm("POLY_EXTEND_VAR"),
+      @ringtheory.thm("POLY_EXTEND_CONST"),
+      @sets.thm("IN_UNIV"),
+      @ringtheory.thm("RING_SUB_REFL"),
+      @equal.gsym(@ringtheory.thm("RING_POLYNOMIAL")),
+      @ringtheory.thm("RING_POLYNOMIAL_VAR"),
+      @ringtheory.thm("RING_SUB_EQ_0"),
+      @ringtheory.thm("RING_POLYNOMIAL_CONST"),
+      @ringtheory.thm("RING_POLYNOMIAL_SUB"),
     ]),
   )
   let t2633 = @simp.gen_rewrite_tac(
@@ -27319,13 +26083,13 @@ fn step_203() -> Unit raise {
         })(x2632),
       )
     },
-    @list.List([@ringtheory.poly_clauses()]),
+    @list.List([@ringtheory.thm("POLY_CLAUSES")]),
   )
   let t2617 = @tactics.exists_tac(
     @term_syntax.parse_term("poly_sub((k : Ring[A]), poly_var(k, one), poly_const(k, (x : A)))"),
   )
   let t2616 = @simp.asm_simp_tac(
-    @list.List([@sets.subset(), @sets.forall_in_image()]),
+    @list.List([@sets.thm("SUBSET"), @sets.thm("FORALL_IN_IMAGE")]),
   )
   let t2613 = @simp.gen_rewrite_rule(
     fn(
@@ -27333,7 +26097,7 @@ fn step_203() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x2612
     },
-    @list.List([@ringtheory.ring_homomorphism()]),
+    @list.List([@ringtheory.thm("ring_homomorphism")]),
   )
   let t2615 = @tactics.first_assum(fn(
     x2614 : @kernel.Thm,
@@ -27425,7 +26189,7 @@ fn step_203() -> Unit raise {
       })(@bool.conjunct1(x2611))
     })(t2613(x2614))
   })
-  let t2607 = @simp.rewrite_tac(@list.List([algebraic_over()]))
+  let t2607 = @simp.rewrite_tac(@list.List([thm_store.get("algebraic_over")]))
   let t2637 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -27463,20 +26227,14 @@ fn step_203() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAIC_OVER_IMAGE_GEN`
-pub fn algebraic_over_image_gen() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_OVER_IMAGE_GEN")
-}
-
-///|
 /// ALGEBRAIC_OVER_IMAGE
 fn step_204() -> Unit raise {
   let t2638 = @meson.meson_tac(
     @list.List([
-      algebraic_over_image_gen(),
-      field_extension(),
-      @ringtheory.ring_monomorphism(),
-      @ringtheory.field_imp_nontrivial_ring(),
+      thm_store.get("ALGEBRAIC_OVER_IMAGE_GEN"),
+      thm_store.get("field_extension"),
+      @ringtheory.thm("ring_monomorphism"),
+      @ringtheory.thm("FIELD_IMP_NONTRIVIAL_RING"),
     ]),
   )
   thm_store.set("ALGEBRAIC_OVER_IMAGE",
@@ -27488,18 +26246,12 @@ fn step_204() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAIC_OVER_IMAGE`
-pub fn algebraic_over_image() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_OVER_IMAGE")
-}
-
-///|
 /// ALGEBRAIC_OVER_IMAGE_SUBSET
 fn step_205() -> Unit raise {
-  let t2639 = @simp.simp_tac(@list.List([algebraic_over_image()]))
+  let t2639 = @simp.simp_tac(@list.List([thm_store.get("ALGEBRAIC_OVER_IMAGE")]))
   let t2640 = @tactics.then_tac(
     @simp.rewrite_tac(
-      @list.List([@sets.subset(), @sets.forall_in_image(), @sets.in_elim_thm()]),
+      @list.List([@sets.thm("SUBSET"), @sets.thm("FORALL_IN_IMAGE"), @sets.thm("IN_ELIM_THM")]),
     ),
     t2639,
   )
@@ -27512,20 +26264,14 @@ fn step_205() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAIC_OVER_IMAGE_SUBSET`
-pub fn algebraic_over_image_subset() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_OVER_IMAGE_SUBSET")
-}
-
-///|
 /// ALGEBRAIC_OVER_REFL
 fn step_206() -> Unit raise {
   let t2641 = @meson.meson_tac(
     @list.List([
-      algebraic_over_in_carrier(),
-      algebraic_over_image(),
-      field_extension_refl(),
-      @trivia.i_thm(),
+      thm_store.get("ALGEBRAIC_OVER_IN_CARRIER"),
+      thm_store.get("ALGEBRAIC_OVER_IMAGE"),
+      thm_store.get("FIELD_EXTENSION_REFL"),
+      @trivia.thm("I_THM"),
     ]),
   )
   thm_store.set("ALGEBRAIC_OVER_REFL",
@@ -27537,26 +26283,20 @@ fn step_206() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAIC_OVER_REFL`
-pub fn algebraic_over_refl() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_OVER_REFL")
-}
-
-///|
 /// ALGEBRAIC_OVER_SUBRING_GENERATED
 fn step_207() -> Unit raise {
   let t2669 = @meson.asm_meson_tac(
-    @list.List([field_extension_imp_homomorphism()]),
+    @list.List([thm_store.get("FIELD_EXTENSION_IMP_HOMOMORPHISM")]),
   )
   let t2668 = @tactics.match_mp_tac(
-    @ringtheory.ring_homomorphism_into_subring(),
+    @ringtheory.thm("RING_HOMOMORPHISM_INTO_SUBRING"),
   )
   let t2667 = @simp.asm_simp_tac(
-    @list.List([@ringtheory.subring_generated_inc_gen()]),
+    @list.List([@ringtheory.thm("SUBRING_GENERATED_INC_GEN")]),
   )
   let t2666 = @tactics.exists_tac(@term_syntax.parse_term("(UNIV : (Unit) -> Bool)"))
   let t2665 = @tactics.match_mp_tac(
-    @ringtheory.poly_extend_into_subring_generated(),
+    @ringtheory.thm("POLY_EXTEND_INTO_SUBRING_GENERATED"),
   )
   let t2664 = @tactics.first_x_assum(fn(
     x2663 : @kernel.Thm,
@@ -27627,12 +26367,12 @@ fn step_207() -> Unit raise {
     })(@equal.sym(x2663))
   })
   let t2659 = @simp.asm_rewrite_tac(
-    @list.List([@bool.conjunct2(@ringtheory.subring_generated_v1())]),
+    @list.List([@bool.conjunct2(@ringtheory.thm("SUBRING_GENERATED"))]),
   )
   let t2658 = @tactics.x_gen_tac(@term_syntax.parse_term("(p : ((Unit) -> Num) -> A)"))
-  let t2657 = @tactics.match_mp_tac(@theorems.mono_exists())
+  let t2657 = @tactics.match_mp_tac(@theorems.thm("MONO_EXISTS"))
   let t2656 = @simp.asm_simp_tac(
-    @list.List([algebraic_over(), @ringtheory.subring_generated_inc_gen()]),
+    @list.List([thm_store.get("algebraic_over"), @ringtheory.thm("SUBRING_GENERATED_INC_GEN")]),
   )
   let t2655 = @tactics.disch_then(
     @tactics.conjuncts_then2(
@@ -27736,7 +26476,7 @@ fn step_207() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x2645
     },
-    @list.List([algebraic_over()]),
+    @list.List([thm_store.get("algebraic_over")]),
   )
   let t2648 = @tactics.first_x_assum(fn(
     x2647 : @kernel.Thm,
@@ -27855,22 +26595,16 @@ fn step_207() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAIC_OVER_SUBRING_GENERATED`
-pub fn algebraic_over_subring_generated() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_OVER_SUBRING_GENERATED")
-}
-
-///|
 /// ALGEBRAIC_OVER_SUBFIELD_GENERATED
 fn step_208() -> Unit raise {
-  let t2683 = @meson.asm_meson_tac(@list.List([field_extension_imp_subset()]))
+  let t2683 = @meson.asm_meson_tac(@list.List([thm_store.get("FIELD_EXTENSION_IMP_SUBSET")]))
   let t2682 = @simp.asm_rewrite_tac(
-    @list.List([subfield_generated_subset_carrier(), @sets.subset_inter()]),
+    @list.List([thm_store.get("SUBFIELD_GENERATED_SUBSET_CARRIER"), @sets.thm("SUBSET_INTER")]),
   )
   let t2680 = @term_syntax.parse_term("INTER(ring_carrier((l : Ring[B])), (s : (B) -> Bool))")
-  let t2681 = @tactics.trans_tac(@sets.subset_trans())(t2680)
-  let t2679 = @simp.asm_simp_tac(@list.List([subfield_generated_inc_gen()]))
-  let t2676 = @drule.match_mp(algebraic_over_in_carrier())
+  let t2681 = @tactics.trans_tac(@sets.thm("SUBSET_TRANS"))(t2680)
+  let t2679 = @simp.asm_simp_tac(@list.List([thm_store.get("SUBFIELD_GENERATED_INC_GEN")]))
+  let t2676 = @drule.match_mp(thm_store.get("ALGEBRAIC_OVER_IN_CARRIER"))
   let t2678 = @tactics.first_assum(fn(
     x2677 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -27939,9 +26673,9 @@ fn step_208() -> Unit raise {
       }
     })(t2676(x2677))
   })
-  let t2672 = @tactics.match_mp_tac(algebraic_over_subring_generated())
+  let t2672 = @tactics.match_mp_tac(thm_store.get("ALGEBRAIC_OVER_SUBRING_GENERATED"))
   let t2671 = @simp.once_rewrite_tac(
-    @list.List([@equal.gsym(subring_generated_by_subfield_generated())]),
+    @list.List([@equal.gsym(thm_store.get("SUBRING_GENERATED_BY_SUBFIELD_GENERATED"))]),
   )
   let t2684 = @tactics.then_tac(
     @tactics.then_tac(
@@ -27971,29 +26705,23 @@ fn step_208() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAIC_OVER_SUBFIELD_GENERATED`
-pub fn algebraic_over_subfield_generated() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_OVER_SUBFIELD_GENERATED")
-}
-
-///|
 /// ALGEBRAIC_OVER_SUBRING_GENERATED_MONO
 fn step_209() -> Unit raise {
   let t2686 = @meson.meson_tac(
     @list.List([
-      @ringtheory.ring_carrier_poly_subring_generated_mono(),
-      @sets.subset(),
+      @ringtheory.thm("RING_CARRIER_POLY_SUBRING_GENERATED_MONO"),
+      @sets.thm("SUBSET"),
     ]),
   )
   let t2685 = @simp.rewrite_tac(
-    @list.List([@ringtheory.poly_subring_generated_clauses()]),
+    @list.List([@ringtheory.thm("POLY_SUBRING_GENERATED_CLAUSES")]),
   )
   let t2687 = @tactics.then_tac(
     @tactics.then_tac(
       @simp.rewrite_tac(
         @list.List([
-          algebraic_over(),
-          @ringtheory.poly_extend_from_subring_generated(),
+          thm_store.get("algebraic_over"),
+          @ringtheory.thm("POLY_EXTEND_FROM_SUBRING_GENERATED"),
         ]),
       ),
       t2685,
@@ -28009,32 +26737,26 @@ fn step_209() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAIC_OVER_SUBRING_GENERATED_MONO`
-pub fn algebraic_over_subring_generated_mono() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_OVER_SUBRING_GENERATED_MONO")
-}
-
-///|
 /// ALGEBRAIC_OVER_SUBFIELD_SUBRING_GENERATED
 fn step_210() -> Unit raise {
   let t2760 = @tactics.asm_tac(@sets.set_tac)(
     @list.List([
-      ring_carrier_subfield_generated_subset(),
-      @ringtheory.ring_carrier_subring_generated_subset(),
+      thm_store.get("RING_CARRIER_SUBFIELD_GENERATED_SUBSET"),
+      @ringtheory.thm("RING_CARRIER_SUBRING_GENERATED_SUBSET"),
     ]),
   )
   let t2759 = @simp.asm_rewrite_tac(
-    @list.List([@ringtheory.ring_polynomial(), @ringtheory.ring_powerseries()]),
+    @list.List([@ringtheory.thm("ring_polynomial"), @ringtheory.thm("ring_powerseries")]),
   )
   let t2758 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.ring_polynomial_const(),
-      field_extension_imp_homomorphism(),
+      @ringtheory.thm("RING_POLYNOMIAL_CONST"),
+      thm_store.get("FIELD_EXTENSION_IMP_HOMOMORPHISM"),
     ]),
   )
   let t2757 = @tactics.disch_then(@tactics.match_mp_tac)
   let t2756 = @simp.asm_simp_tac(
-    @list.List([@ringtheory.ring_mul_rzero(), @ringtheory.poly_extend_v1()]),
+    @list.List([@ringtheory.thm("RING_MUL_RZERO"), @ringtheory.thm("POLY_EXTEND")]),
   )
   let t2751 = @term_syntax.parse_term("(p : ((Unit) -> Num) -> A)")
   let t2752 = @term_syntax.parse_term("(poly_const : (Ring[A], A, (Unit) -> Num) -> A)((k : Ring[A]), (d : A))")
@@ -28056,7 +26778,7 @@ fn step_210() -> Unit raise {
                   t2752,
                   t2751,
                 ]),
-                @ringtheory.poly_extend_mul(),
+                @ringtheory.thm("POLY_EXTEND_MUL"),
               ),
             ),
             t2756,
@@ -28071,35 +26793,35 @@ fn step_210() -> Unit raise {
   )
   let t2746 = @meson.asm_meson_tac(
     @list.List([
-      @ringtheory.poly_const_0(),
-      @ringtheory.poly_const_eq(),
-      @ringtheory.poly_ring_v1(),
+      @ringtheory.thm("POLY_CONST_0"),
+      @ringtheory.thm("POLY_CONST_EQ"),
+      @ringtheory.thm("POLY_RING"),
     ]),
   )
   let t2747 = @tactics.then_tac(
-    @simp.asm_rewrite_tac(@list.List([poly_subfield_generated_clauses()])),
+    @simp.asm_rewrite_tac(@list.List([thm_store.get("POLY_SUBFIELD_GENERATED_CLAUSES")])),
     t2746,
   )
-  let t2745 = @simp.asm_simp_tac(@list.List([@ringtheory.poly_ring_v1()]))
+  let t2745 = @simp.asm_simp_tac(@list.List([@ringtheory.thm("POLY_RING")]))
   let t2748 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([poly_subfield_generated_clauses()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("POLY_SUBFIELD_GENERATED_CLAUSES")])),
     t2745,
   )
   let t2749 = @meson.asm_meson_tac(
     @list.List([
-      poly_const_subfield_generated(),
-      @ringtheory.poly_const_v1(),
-      subring_subset_subfield_generated(),
-      @sets.subset(),
+      thm_store.get("POLY_CONST_SUBFIELD_GENERATED"),
+      @ringtheory.thm("POLY_CONST"),
+      thm_store.get("SUBRING_SUBSET_SUBFIELD_GENERATED"),
+      @sets.thm("SUBSET"),
     ]),
   )
   let t2750 = @list.List([
     @simp.simp_tac(
       @list.List([
-        @ringtheory.poly_ring_v1(),
-        @ringtheory.ring_polynomial(),
-        @ringtheory.ring_powerseries(),
-        @sets.in_elim_thm(),
+        @ringtheory.thm("POLY_RING"),
+        @ringtheory.thm("ring_polynomial"),
+        @ringtheory.thm("ring_powerseries"),
+        @sets.thm("IN_ELIM_THM"),
       ]),
     ),
     t2749,
@@ -28115,7 +26837,7 @@ fn step_210() -> Unit raise {
   let t2742 = @simp.asm_rewrite_tac(@list.List([]))
   let t2740 = @lib.el(
     4,
-    @bool.conjuncts_rule(poly_subfield_generated_clauses()),
+    @bool.conjuncts_rule(thm_store.get("POLY_SUBFIELD_GENERATED_CLAUSES")),
   )
   let t2736 = @term_syntax.parse_term("(p : ((Unit) -> Num) -> A)")
   let t2737 = @term_syntax.parse_term("(poly_const : (Ring[A], A, (Unit) -> Num) -> A)((k : Ring[A]), (d : A))")
@@ -28222,13 +26944,13 @@ fn step_210() -> Unit raise {
       })(((x2732 : @kernel.Thm) => @bool.specl(t2731, x2732))(x2733))
     })(@bool.conjunct2(x2734))
   })
-  let t2725 = @simp.rewrite_tac(@list.List([@ringtheory.integral_domain()]))
+  let t2725 = @simp.rewrite_tac(@list.List([@ringtheory.thm("integral_domain")]))
   let t2726 = @list.List([
     @meson.asm_meson_tac(
       @list.List([
-        field_subfield_generated(),
-        @ringtheory.field_imp_integral_domain(),
-        field_extension(),
+        thm_store.get("FIELD_SUBFIELD_GENERATED"),
+        @ringtheory.thm("FIELD_IMP_INTEGRAL_DOMAIN"),
+        thm_store.get("field_extension"),
       ]),
     ),
     t2725,
@@ -28250,7 +26972,7 @@ fn step_210() -> Unit raise {
                             @term_syntax.parse_term("subfield_generated((k : Ring[A]), (s : (A) -> Bool))"),
                             t2724,
                           ]),
-                          @ringtheory.integral_domain_poly_ring(),
+                          @ringtheory.thm("INTEGRAL_DOMAIN_POLY_RING"),
                         ),
                       ).1,
                     ),
@@ -28281,7 +27003,7 @@ fn step_210() -> Unit raise {
   )
   let t2721 = @list.List([
     @meson.asm_meson_tac(
-      @list.List([field_extension(), field_subfield_generated()]),
+      @list.List([thm_store.get("field_extension"), thm_store.get("FIELD_SUBFIELD_GENERATED")]),
     ),
     t2720,
   ])
@@ -28292,17 +27014,17 @@ fn step_210() -> Unit raise {
   let t2718 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(k : Ring[A])"), t2717, t2716, t2715]),
-      poly_over_subfield_generated_denominator(),
+      thm_store.get("POLY_OVER_SUBFIELD_GENERATED_DENOMINATOR"),
     ),
   )
   let t2714 = @simp.rewrite_tac(
-    @list.List([@bool.conjunct2(subfield_generated_v1())]),
+    @list.List([@bool.conjunct2(thm_store.get("SUBFIELD_GENERATED"))]),
   )
   let t2713 = @simp.rewrite_tac(
     @list.List([
-      @ringtheory.ring_polynomial(),
-      @sets.in_elim_thm(),
-      @ringtheory.ring_powerseries(),
+      @ringtheory.thm("ring_polynomial"),
+      @sets.thm("IN_ELIM_THM"),
+      @ringtheory.thm("ring_powerseries"),
     ]),
   )
   let t2710 = @simp.gen_rewrite_rule(
@@ -28312,7 +27034,7 @@ fn step_210() -> Unit raise {
       let s2708 = @equal.rand_conv(x2707)
       fn(x2709 : @kernel.Term) -> @kernel.Thm raise { s2708(x2709) }
     },
-    @list.List([@bool.conjunct1(@ringtheory.poly_ring_v1())]),
+    @list.List([@bool.conjunct1(@ringtheory.thm("POLY_RING"))]),
   )
   let t2712 = @tactics.first_assum(fn(
     x2711 : @kernel.Thm,
@@ -28486,39 +27208,39 @@ fn step_210() -> Unit raise {
   )
   let t2692 = @meson.meson_tac(
     @list.List([
-      subfield_generated_subset_carrier(),
-      algebraic_over_subring_generated_mono(),
+      thm_store.get("SUBFIELD_GENERATED_SUBSET_CARRIER"),
+      thm_store.get("ALGEBRAIC_OVER_SUBRING_GENERATED_MONO"),
     ]),
   )
   let t2691 = @simp.once_rewrite_tac(
-    @list.List([@equal.gsym(subring_generated_by_subfield_generated())]),
+    @list.List([@equal.gsym(thm_store.get("SUBRING_GENERATED_BY_SUBFIELD_GENERATED"))]),
   )
   let t2693 = @tactics.then_tac(
     @tactics.then_tac(
       @simp.once_rewrite_tac(
-        @list.List([@ringtheory.subring_generated_restrict()]),
+        @list.List([@ringtheory.thm("SUBRING_GENERATED_RESTRICT")]),
       ),
       t2691,
     ),
     t2692,
   )
   let t2690 = @simp.rewrite_tac(
-    @list.List([subring_generated_by_subfield_generated()]),
+    @list.List([thm_store.get("SUBRING_GENERATED_BY_SUBFIELD_GENERATED")]),
   )
   let t2689 = @simp.rewrite_tac(
     @list.List([
-      @ringtheory.poly_extend_from_subring_generated(),
-      @ringtheory.poly_subring_generated_clauses(),
+      @ringtheory.thm("POLY_EXTEND_FROM_SUBRING_GENERATED"),
+      @ringtheory.thm("POLY_SUBRING_GENERATED_CLAUSES"),
     ]),
   )
   let t2688 = @simp.once_rewrite_tac(
-    @list.List([@equal.gsym(subring_generated_by_subfield_generated())]),
+    @list.List([@equal.gsym(thm_store.get("SUBRING_GENERATED_BY_SUBFIELD_GENERATED"))]),
   )
   let t2694 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.then_tac(
-          @simp.rewrite_tac(@list.List([algebraic_over()])),
+          @simp.rewrite_tac(@list.List([thm_store.get("algebraic_over")])),
           t2688,
         ),
         t2689,
@@ -28588,20 +27310,14 @@ fn step_210() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAIC_OVER_SUBFIELD_SUBRING_GENERATED`
-pub fn algebraic_over_subfield_subring_generated() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_OVER_SUBFIELD_SUBRING_GENERATED")
-}
-
-///|
 /// ALGEBRAIC_OVER_NONMONOMORPHISM
 fn step_211() -> Unit raise {
-  let t2764 = @meson.meson_tac(@list.List([algebraic_over()]))
+  let t2764 = @meson.meson_tac(@list.List([thm_store.get("algebraic_over")]))
   let t2765 = @tactics.then_tac(
     @simp.simp_tac(
       @list.List([
-        @ringtheory.ring_monomorphism_alt(),
-        @ringtheory.ring_homomorphism_poly_extend(),
+        @ringtheory.thm("RING_MONOMORPHISM_ALT"),
+        @ringtheory.thm("RING_HOMOMORPHISM_POLY_EXTEND"),
       ]),
     ),
     t2764,
@@ -28615,16 +27331,10 @@ fn step_211() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAIC_OVER_NONMONOMORPHISM`
-pub fn algebraic_over_nonmonomorphism() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_OVER_NONMONOMORPHISM")
-}
-
-///|
 /// ALGEBRAIC_EXTENSION
 fn step_212() -> Unit raise {
   let t2766 = @simp.simp_tac(
-    @list.List([algebraic_extension(), algebraic_over()]),
+    @list.List([thm_store.get("algebraic_extension"), thm_store.get("algebraic_over")]),
   )
   thm_store.set("ALGEBRAIC_EXTENSION",
     @tactics.prove(
@@ -28635,21 +27345,15 @@ fn step_212() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAIC_EXTENSION`
-pub fn algebraic_extension_v1() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_EXTENSION")
-}
-
-///|
 /// ALGEBRAIC_EXTENSION_ALT
 fn step_213() -> Unit raise {
-  let t2769 = @meson.meson_tac(@list.List([@ringtheory.poly_extend_evaluate()]))
-  let t2768 = @simp.rewrite_tac(@list.List([@ringtheory.poly_eval()]))
+  let t2769 = @meson.meson_tac(@list.List([@ringtheory.thm("POLY_EXTEND_EVALUATE")]))
+  let t2768 = @simp.rewrite_tac(@list.List([@ringtheory.thm("poly_eval")]))
   let t2767 = @simp.rewrite_tac(
     @list.List([
-      field_extension(),
-      algebraic_extension_v1(),
-      @ringtheory.ring_monomorphism(),
+      thm_store.get("field_extension"),
+      thm_store.get("ALGEBRAIC_EXTENSION"),
+      @ringtheory.thm("ring_monomorphism"),
     ]),
   )
   let t2770 = @tactics.then_tac(
@@ -28668,17 +27372,11 @@ fn step_213() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAIC_EXTENSION_ALT`
-pub fn algebraic_extension_alt() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_EXTENSION_ALT")
-}
-
-///|
 /// ALGEBRAIC_OVER_EQ
 fn step_214() -> Unit raise {
   let t2791 = @simp.asm_rewrite_tac(@list.List([]))
   let t2790 = @tactics.exists_tac(@term_syntax.parse_term("(UNIV : (Unit) -> Bool)"))
-  let t2789 = @tactics.match_mp_tac(@ringtheory.poly_extend_eq())
+  let t2789 = @tactics.match_mp_tac(@ringtheory.thm("POLY_EXTEND_EQ"))
   let t2788 = @tactics.first_x_assum(fn(
     x2783 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -28713,7 +27411,7 @@ fn step_214() -> Unit raise {
   })
   let t2782 = @simp.asm_rewrite_tac(@list.List([]))
   let t2781 = @tactics.x_gen_tac(@term_syntax.parse_term("(p : ((Unit) -> Num) -> A)"))
-  let t2780 = @tactics.match_mp_tac(@theorems.mono_exists())
+  let t2780 = @tactics.match_mp_tac(@theorems.thm("MONO_EXISTS"))
   let t2779 = @simp.asm_rewrite_tac(@list.List([]))
   let t2778 = @tactics.repeat_tac(
     @tactics.disch_then(
@@ -28813,7 +27511,7 @@ fn step_214() -> Unit raise {
       ),
     ),
   )
-  let t2771 = @simp.rewrite_tac(@list.List([algebraic_over()]))
+  let t2771 = @simp.rewrite_tac(@list.List([thm_store.get("algebraic_over")]))
   let t2792 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -28857,16 +27555,10 @@ fn step_214() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAIC_OVER_EQ`
-pub fn algebraic_over_eq() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_OVER_EQ")
-}
-
-///|
 /// ALGEBRAIC_OVER_EQ_EQ
 fn step_215() -> Unit raise {
   let t2793 = @meson.meson_tac(
-    @list.List([algebraic_over_eq(), @ringtheory.ring_homomorphism_eq()]),
+    @list.List([thm_store.get("ALGEBRAIC_OVER_EQ"), @ringtheory.thm("RING_HOMOMORPHISM_EQ")]),
   )
   thm_store.set("ALGEBRAIC_OVER_EQ_EQ",
     @tactics.prove(
@@ -28877,24 +27569,18 @@ fn step_215() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAIC_OVER_EQ_EQ`
-pub fn algebraic_over_eq_eq() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_OVER_EQ_EQ")
-}
-
-///|
 /// ALGEBRAIC_EXTENSION_EQ
 fn step_216() -> Unit raise {
   let t2794 = @meson.meson_tac(
     @list.List([
-      algebraic_over_eq(),
-      field_extension_eq(),
-      field_extension(),
-      @ringtheory.ring_monomorphism_imp_homomorphism(),
+      thm_store.get("ALGEBRAIC_OVER_EQ"),
+      thm_store.get("FIELD_EXTENSION_EQ"),
+      thm_store.get("field_extension"),
+      @ringtheory.thm("RING_MONOMORPHISM_IMP_HOMOMORPHISM"),
     ]),
   )
   let t2795 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([algebraic_extension()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("algebraic_extension")])),
     t2794,
   )
   thm_store.set("ALGEBRAIC_EXTENSION_EQ",
@@ -28906,16 +27592,10 @@ fn step_216() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAIC_EXTENSION_EQ`
-pub fn algebraic_extension_eq() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_EXTENSION_EQ")
-}
-
-///|
 /// FINITE_IMP_ALGEBRAIC_EXTENSION_EXPLICIT
 fn step_217() -> Unit raise {
   let t2874 = @simp.asm_simp_tac(
-    @list.List([@ringtheory.ring_mul_lzero(), @ringtheory.ring_pow_v1()]),
+    @list.List([@ringtheory.thm("RING_MUL_LZERO"), @ringtheory.thm("RING_POW")]),
   )
   let t2873 = @simp.rewrite_tac(
     @list.List([@kernel.assume_rule(@term_syntax.parse_term("(i : Num) <= (n : Num)"))]),
@@ -28926,8 +27606,8 @@ fn step_217() -> Unit raise {
   )
   let t2870 = @simp.asm_rewrite_tac(
     @list.List([
-      @ringtheory.ring_polynomial_v1(),
-      @ringtheory.monomial_deg_univariate(),
+      @ringtheory.thm("RING_POLYNOMIAL"),
+      @ringtheory.thm("MONOMIAL_DEG_UNIVARIATE"),
     ]),
   )
   let t2867 = @term_syntax.parse_term("(x : Unit) => (i : Num)")
@@ -28935,7 +27615,7 @@ fn step_217() -> Unit raise {
   let t2869 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(k : Ring[A])"), t2868, t2867]),
-      @ringtheory.monomial_deg_le_poly_deg(),
+      @ringtheory.thm("MONOMIAL_DEG_LE_POLY_DEG"),
     ),
   )
   let t2866 = @simp.asm_rewrite_tac(@list.List([]))
@@ -29038,13 +27718,13 @@ fn step_217() -> Unit raise {
   let t2858 = @tactics.x_gen_tac(@term_syntax.parse_term("(i : Num)"))
   let t2857 = @simp.simp_tac(
     @list.List([
-      @sets.subset(),
-      @sets.in_elim_thm(),
-      @iterate.in_numseg(),
-      @arith.le_0(),
+      @sets.thm("SUBSET"),
+      @sets.thm("IN_ELIM_THM"),
+      @iterate.thm("IN_NUMSEG"),
+      @arith.thm("LE_0"),
     ]),
   )
-  let t2856 = @tactics.match_mp_tac(@ringtheory.ring_sum_superset())
+  let t2856 = @tactics.match_mp_tac(@ringtheory.thm("RING_SUM_SUPERSET"))
   let t2855 = @tactics.conv_tac(@equal.sym_conv)
   let t2854 = @tactics.first_x_assum(fn(
     x2849 : @kernel.Thm,
@@ -29079,38 +27759,38 @@ fn step_217() -> Unit raise {
     )
   })
   let t2848 = @simp.rewrite_tac(
-    @list.List([@equal.gsym(@ringtheory.ring_sum_restrict_set())]),
+    @list.List([@equal.gsym(@ringtheory.thm("RING_SUM_RESTRICT_SET"))]),
   )
   let t2847 = @simp.asm_simp_tac(
     @list.List([
-      @class.cond_rand(),
-      @class.cond_rator(),
-      @ringtheory.ring_mul_lzero(),
-      @ringtheory.ring_pow_v1(),
+      @class.thm("COND_RAND"),
+      @class.thm("COND_RATOR"),
+      @ringtheory.thm("RING_MUL_LZERO"),
+      @ringtheory.thm("RING_POW"),
     ]),
   )
   let t2846 = @tactics.rule_assum_tac(
     @simp.rewrite_rule(
       @list.List([
-        @ringtheory.ring_homomorphism(),
-        @sets.subset(),
-        @sets.forall_in_image(),
+        @ringtheory.thm("ring_homomorphism"),
+        @sets.thm("SUBSET"),
+        @sets.thm("FORALL_IN_IMAGE"),
       ]),
     ),
   )
   let t2845 = @simp.asm_rewrite_tac(@list.List([]))
-  let t2844 = @simp.rewrite_tac(@list.List([@ringtheory.coeff()]))
+  let t2844 = @simp.rewrite_tac(@list.List([@ringtheory.thm("coeff")]))
   let t2843 = @simp.expand_tac("p")
   let t2842 = @simp.asm_simp_tac(
-    @list.List([@ringtheory.poly_extend_univariate()]),
+    @list.List([@ringtheory.thm("POLY_EXTEND_UNIVARIATE")]),
   )
   let t2840 = @meson.asm_meson_tac(
-    @list.List([@iterate.in_numseg(), @arith.le_0()]),
+    @list.List([@iterate.thm("IN_NUMSEG"), @arith.thm("LE_0")]),
   )
   let t2839 = @simp.rewrite_tac(
     @list.List([
-      @ringtheory.forall_fun_from_1(),
-      @ringtheory.monomial_deg_univariate(),
+      @ringtheory.thm("FORALL_FUN_FROM_1"),
+      @ringtheory.thm("MONOMIAL_DEG_UNIVARIATE"),
     ]),
   )
   let t2838 = @simp.expand_tac("p")
@@ -29120,8 +27800,8 @@ fn step_217() -> Unit raise {
         @tactics.then_tac(
           @simp.asm_simp_tac(
             @list.List([
-              @ringtheory.poly_deg_le_eq(),
-              @ringtheory.ring_polynomial_v1(),
+              @ringtheory.thm("POLY_DEG_LE_EQ"),
+              @ringtheory.thm("RING_POLYNOMIAL"),
             ]),
           ),
           t2838,
@@ -29136,32 +27816,32 @@ fn step_217() -> Unit raise {
     @class.taut(@term_syntax.parse_term("(p : Bool) && (p → (q : Bool)) → p && q")),
   )
   let t2835 = @meson.asm_meson_tac(
-    @list.List([@iterate.in_numseg(), @arith.le_0()]),
+    @list.List([@iterate.thm("IN_NUMSEG"), @arith.thm("LE_0")]),
   )
   let t2834 = @simp.rewrite_tac(
     @list.List([
-      @class.fun_eq_thm(),
-      @ringtheory.forall_fun_from_1(),
-      @ringtheory.poly_ring_v1(),
-      @ringtheory.poly_0_v1(),
+      @class.thm("FUN_EQ_THM"),
+      @ringtheory.thm("FORALL_FUN_FROM_1"),
+      @ringtheory.thm("POLY_RING"),
+      @ringtheory.thm("POLY_0"),
     ]),
   )
   let t2836 = @list.List([
     @tactics.then_tac(@tactics.then_tac(@simp.expand_tac("p"), t2834), t2835),
     @tactics.all_tac,
   ])
-  let t2832 = @meson.meson_tac(@list.List([@trivia.one()]))
-  let t2831 = @simp.rewrite_tac(@list.List([@class.fun_eq_thm()]))
+  let t2832 = @meson.meson_tac(@list.List([@trivia.thm("one")]))
+  let t2831 = @simp.rewrite_tac(@list.List([@class.thm("FUN_EQ_THM")]))
   let t2830 = @simp.rewrite_tac(
     @list.List([
-      @sets.finite_sing(),
-      @sets.subset(),
-      @sets.forall_in_gspec(),
-      @sets.in_sing(),
+      @sets.thm("FINITE_SING"),
+      @sets.thm("SUBSET"),
+      @sets.thm("FORALL_IN_GSPEC"),
+      @sets.thm("IN_SING"),
     ]),
   )
   let t2829 = @tactics.exists_tac(@term_syntax.parse_term("{(v : Unit) => (i : Num)}"))
-  let t2828 = @tactics.match_mp_tac(@sets.finite_subset())
+  let t2828 = @tactics.match_mp_tac(@sets.thm("FINITE_SUBSET"))
   let t2827 = @tactics.disch_then(fn(
     _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -29187,27 +27867,27 @@ fn step_217() -> Unit raise {
   })
   let t2825 = @tactics.x_gen_tac(@term_syntax.parse_term("(i : Num)"))
   let t2824 = @simp.simp_tac(
-    @list.List([@sets.finite_image(), @sets.finite_numseg_le()]),
+    @list.List([@sets.thm("FINITE_IMAGE"), @sets.thm("FINITE_NUMSEG_LE")]),
   )
   let t2823 = @simp.rewrite_tac(
     @list.List([
-      @sets.finite_unions(),
-      @sets.simple_image(),
-      @sets.forall_in_image(),
+      @sets.thm("FINITE_UNIONS"),
+      @sets.thm("SIMPLE_IMAGE"),
+      @sets.thm("FORALL_IN_IMAGE"),
     ]),
   )
   let t2822 = @list.List([@tactics.all_tac, @sets.set_tac(@list.List([]))])
   let t2821 = @tactics.exists_tac(
     @term_syntax.parse_term("UNIONS({{(m : (Unit) -> Num) | m(one) == (i : Num)} | IN(i, {(i : Num) | i <= (n : Num)})})"),
   )
-  let t2820 = @tactics.match_mp_tac(@sets.finite_subset())
+  let t2820 = @tactics.match_mp_tac(@sets.thm("FINITE_SUBSET"))
   let t2819 = @list.List([
     @tactics.asm_tac(@sets.set_tac)(
       @list.List([
-        @ringtheory.ring_pow_v1(),
-        @ringtheory.ring_0_v1(),
-        @iterate.in_numseg(),
-        @arith.le_0(),
+        @ringtheory.thm("RING_POW"),
+        @ringtheory.thm("RING_0"),
+        @iterate.thm("IN_NUMSEG"),
+        @arith.thm("LE_0"),
       ]),
     ),
     @tactics.all_tac,
@@ -29233,13 +27913,13 @@ fn step_217() -> Unit raise {
                                     @simp.rewrite_tac(
                                       @list.List([
                                         @equal.gsym(
-                                          @ringtheory.ring_polynomial_v1(),
+                                          @ringtheory.thm("RING_POLYNOMIAL"),
                                         ),
-                                        @ringtheory.ring_polynomial(),
-                                        @ringtheory.ring_powerseries(),
-                                        @ringtheory.monomial_vars_univariate(),
-                                        @sets.infinite(),
-                                        @ringtheory.finite_monomial_vars_1(),
+                                        @ringtheory.thm("ring_polynomial"),
+                                        @ringtheory.thm("ring_powerseries"),
+                                        @ringtheory.thm("MONOMIAL_VARS_UNIVARIATE"),
+                                        @sets.thm("INFINITE"),
+                                        @ringtheory.thm("FINITE_MONOMIAL_VARS_1"),
                                       ]),
                                     ),
                                     t2818,
@@ -29334,21 +28014,21 @@ fn step_217() -> Unit raise {
   let t2810 = @tactics.x_gen_tac(@term_syntax.parse_term("(c : (Num) -> A)"))
   let t2808 = @simp.rewrite_tac(
     @list.List([
-      @iterate.in_numseg(),
-      @arith.le_0(),
-      @theorems.left_imp_exists_thm(),
+      @iterate.thm("IN_NUMSEG"),
+      @arith.thm("LE_0"),
+      @theorems.thm("LEFT_IMP_EXISTS_THM"),
     ]),
   )
   let t2807 = @simp.asm_simp_tac(
     @list.List([
-      @sets.subset(),
-      @sets.forall_in_image(),
-      @ringtheory.ring_pow_v1(),
+      @sets.thm("SUBSET"),
+      @sets.thm("FORALL_IN_IMAGE"),
+      @ringtheory.thm("RING_POW"),
     ]),
   )
   let t2804 = @drule.match_mp(
-    @simp.rewrite_rule(@list.List([@theorems.imp_conj_alt()]))(
-      @sets.subset_trans(),
+    @simp.rewrite_rule(@list.List([@theorems.thm("IMP_CONJ_ALT")]))(
+      @sets.thm("SUBSET_TRANS"),
     ),
   )
   let t2806 = @tactics.first_x_assum(fn(
@@ -29388,7 +28068,7 @@ fn step_217() -> Unit raise {
     t2808,
   ])
   let t2803 = @simp.asm_rewrite_tac(
-    @list.List([@iterate.finite_numseg(), @iterate.card_numseg()]),
+    @list.List([@iterate.thm("FINITE_NUMSEG"), @iterate.thm("CARD_NUMSEG")]),
   )
   let t2797 = @term_syntax.parse_term("(b : (B) -> Bool)")
   let t2798 = @term_syntax.parse_term("op_dot_dot(0, (n : Num))")
@@ -29405,7 +28085,7 @@ fn step_217() -> Unit raise {
         t2798,
         t2797,
       ]),
-      ring_dependent_span_image(),
+      thm_store.get("RING_DEPENDENT_SPAN_IMAGE"),
     ),
   )
   let t2796 = @tactics.repeat_tac(@tactics.strip_tac)
@@ -29448,7 +28128,7 @@ fn step_217() -> Unit raise {
                                                                           @tactics.then_tac(
                                                                             @simp.rewrite_tac(
                                                                               @list.List([
-                                                                                  @sets.has_size(),
+                                                                                  @sets.thm("HAS_SIZE"),
                                                                                 ],
                                                                               ),
                                                                             ),
@@ -29535,22 +28215,16 @@ fn step_217() -> Unit raise {
 }
 
 ///|
-/// `FINITE_IMP_ALGEBRAIC_EXTENSION_EXPLICIT`
-pub fn finite_imp_algebraic_extension_explicit() -> @kernel.Thm {
-  thm_store.get("FINITE_IMP_ALGEBRAIC_EXTENSION_EXPLICIT")
-}
-
-///|
 /// FINITE_IMP_ALGEBRAIC_EXTENSION
 fn step_218() -> Unit raise {
   let t2891 = @meson.asm_meson_tac(
     @list.List([
-      field_extension(),
-      @ringtheory.ring_monomorphism_imp_homomorphism(),
+      thm_store.get("field_extension"),
+      @ringtheory.thm("RING_MONOMORPHISM_IMP_HOMOMORPHISM"),
     ]),
   )
   let t2890 = @simp.asm_rewrite_tac(
-    @list.List([@sets.has_size(), @sets.subset_refl()]),
+    @list.List([@sets.thm("HAS_SIZE"), @sets.thm("SUBSET_REFL")]),
   )
   let t2884 = @term_syntax.parse_term("CARD((b : (B) -> Bool))")
   let t2885 = @term_syntax.parse_term("(b : (B) -> Bool)")
@@ -29567,10 +28241,10 @@ fn step_218() -> Unit raise {
         t2885,
         t2884,
       ]),
-      finite_imp_algebraic_extension_explicit(),
+      thm_store.get("FINITE_IMP_ALGEBRAIC_EXTENSION_EXPLICIT"),
     ),
   )
-  let t2883 = @simp.rewrite_tac(@list.List([algebraic_over()]))
+  let t2883 = @simp.rewrite_tac(@list.List([thm_store.get("algebraic_over")]))
   let t2882 = @tactics.x_gen_tac(@term_syntax.parse_term("(a : B)"))
   let t2881 = @simp.asm_rewrite_tac(@list.List([]))
   let t2880 = @tactics.disch_then(
@@ -29627,7 +28301,7 @@ fn step_218() -> Unit raise {
     ),
   )
   let t2876 = @simp.rewrite_tac(
-    @list.List([finite_extension(), algebraic_extension()]),
+    @list.List([thm_store.get("finite_extension"), thm_store.get("algebraic_extension")]),
   )
   let t2892 = @tactics.then_tac(
     @tactics.then_tac(
@@ -29666,17 +28340,11 @@ fn step_218() -> Unit raise {
 }
 
 ///|
-/// `FINITE_IMP_ALGEBRAIC_EXTENSION`
-pub fn finite_imp_algebraic_extension() -> @kernel.Thm {
-  thm_store.get("FINITE_IMP_ALGEBRAIC_EXTENSION")
-}
-
-///|
 /// RING_SIMPLE_EXTENSION_SPAN
 fn step_219() -> Unit raise {
   let t2934 = @sets.set_tac(@list.List([]))
-  let t2933 = @simp.asm_simp_tac(@list.List([@ringtheory.ring_pow_v1()]))
-  let t2932 = @tactics.match_mp_tac(ring_span_inc())
+  let t2933 = @simp.asm_simp_tac(@list.List([@ringtheory.thm("RING_POW")]))
+  let t2932 = @tactics.match_mp_tac(thm_store.get("RING_SPAN_INC"))
   let t2931 = @tactics.repeat_tac(
     @tactics.thenl(
       @tactics.conj_tac,
@@ -29687,9 +28355,9 @@ fn step_219() -> Unit raise {
     ),
   )
   let t2930 = @tactics.rule_assum_tac(
-    @simp.rewrite_rule(@list.List([@ringtheory.ring_homomorphism()])),
+    @simp.rewrite_rule(@list.List([@ringtheory.thm("ring_homomorphism")])),
   )
-  let t2927 = @drule.match_mp(@ringtheory.poly_monomial_in_carrier())
+  let t2927 = @drule.match_mp(@ringtheory.thm("POLY_MONOMIAL_IN_CARRIER"))
   let t2929 = @tactics.first_assum(fn(
     x2928 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -29759,47 +28427,47 @@ fn step_219() -> Unit raise {
     })(t2927(x2928))
   })
   let t2923 = @simp.asm_rewrite_tac(@list.List([]))
-  let t2922 = @tactics.match_mp_tac(ring_span_mul())
+  let t2922 = @tactics.match_mp_tac(thm_store.get("RING_SPAN_MUL"))
   let t2921 = @simp.rewrite_tac(@list.List([]))
   let t2920 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t2919 = @tactics.match_mp_tac(ring_span_sum())
-  let t2918 = @simp.rewrite_tac(@list.List([@ringtheory.coeff()]))
+  let t2919 = @tactics.match_mp_tac(thm_store.get("RING_SPAN_SUM"))
+  let t2918 = @simp.rewrite_tac(@list.List([@ringtheory.thm("coeff")]))
   let t2917 = @simp.asm_simp_tac(
-    @list.List([@ringtheory.poly_extend_univariate()]),
+    @list.List([@ringtheory.thm("POLY_EXTEND_UNIVARIATE")]),
   )
   let t2916 = @tactics.x_gen_tac(@term_syntax.parse_term("(p : ((Unit) -> Num) -> A)"))
   let t2915 = @simp.rewrite_tac(
-    @list.List([@sets.subset(), @sets.forall_in_image()]),
+    @list.List([@sets.thm("SUBSET"), @sets.thm("FORALL_IN_IMAGE")]),
   )
-  let t2912 = @simp.asm_rewrite_tac(@list.List([@sets.insert_subset()]))
+  let t2912 = @simp.asm_rewrite_tac(@list.List([@sets.thm("INSERT_SUBSET")]))
   let t2911 = @tactics.rule_assum_tac(
-    @simp.rewrite_rule(@list.List([@ringtheory.ring_homomorphism()])),
+    @simp.rewrite_rule(@list.List([@ringtheory.thm("ring_homomorphism")])),
   )
-  let t2910 = @simp.asm_rewrite_tac(@list.List([@sets.in_insert()]))
-  let t2909 = @tactics.match_mp_tac(@ringtheory.subring_generated_inc())
+  let t2910 = @simp.asm_rewrite_tac(@list.List([@sets.thm("IN_INSERT")]))
+  let t2909 = @tactics.match_mp_tac(@ringtheory.thm("SUBRING_GENERATED_INC"))
   let t2908 = @tactics.try_tac(
-    @tactics.match_mp_tac(@ringtheory.ring_pow_in_subring_generated()),
+    @tactics.match_mp_tac(@ringtheory.thm("RING_POW_IN_SUBRING_GENERATED")),
   )
   let t2907 = @tactics.repeat_tac(@tactics.strip_tac)
   let t2906 = @simp.rewrite_tac(
     @list.List([
-      @sets.subset(),
-      @sets.forall_in_union(),
-      @sets.forall_in_gspec(),
+      @sets.thm("SUBSET"),
+      @sets.thm("FORALL_IN_UNION"),
+      @sets.thm("FORALL_IN_GSPEC"),
     ]),
   )
   let t2905 = @simp.rewrite_tac(
-    @list.List([@ringtheory.subring_subring_generated()]),
+    @list.List([@ringtheory.thm("SUBRING_SUBRING_GENERATED")]),
   )
-  let t2904 = @tactics.match_mp_tac(@ringtheory.subring_generated_minimal())
+  let t2904 = @tactics.match_mp_tac(@ringtheory.thm("SUBRING_GENERATED_MINIMAL"))
   let t2903 = @tactics.match_mp_tac(
-    @simp.rewrite_rule(@list.List([@theorems.imp_conj_alt()]))(
-      @sets.subset_trans(),
+    @simp.rewrite_rule(@list.List([@theorems.thm("IMP_CONJ_ALT")]))(
+      @sets.thm("SUBSET_TRANS"),
     ),
   )
   let t2897 = @drule.part_match(
     @equal.lhand,
-    ring_span_subset_subring_generated(),
+    thm_store.get("RING_SPAN_SUBSET_SUBRING_GENERATED"),
   )
   let t2913 = @tactics.then_tac(
     @tactics.then_tac(
@@ -30025,11 +28693,11 @@ fn step_219() -> Unit raise {
   )
   let t2914 = @list.List([
     @simp.asm_simp_tac(
-      @list.List([@equal.gsym(@ringtheory.image_poly_extend_1())]),
+      @list.List([@equal.gsym(@ringtheory.thm("IMAGE_POLY_EXTEND_1"))]),
     ),
     t2913,
   ])
-  let t2893 = @tactics.match_mp_tac(@sets.subset_antisym())
+  let t2893 = @tactics.match_mp_tac(@sets.thm("SUBSET_ANTISYM"))
   let t2935 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -30097,16 +28765,10 @@ fn step_219() -> Unit raise {
 }
 
 ///|
-/// `RING_SIMPLE_EXTENSION_SPAN`
-pub fn ring_simple_extension_span() -> @kernel.Thm {
-  thm_store.get("RING_SIMPLE_EXTENSION_SPAN")
-}
-
-///|
 /// RING_SIMPLE_ALGEBRAIC_EXTENSION_SPAN
 fn step_220() -> Unit raise {
   let t2990 = @simp.rewrite_tac(
-    @list.List([@ringtheory.poly_ring_v1(), @ringtheory.poly_0_v1()]),
+    @list.List([@ringtheory.thm("POLY_RING"), @ringtheory.thm("POLY_0")]),
   )
   let t2989 = @tactics.first_x_assum(
     @tactics.disj_cases_then2(
@@ -30255,16 +28917,16 @@ fn step_220() -> Unit raise {
       @term_syntax.parse_term("(P : (Num) -> Bool)((i : Num)) → IN(ring_pow((l : Ring[_]), (a : _), i), {ring_pow(l, a, (n : Num)) | P(n)})"),
     ),
   )
-  let t2977 = @simp.asm_simp_tac(@list.List([@ringtheory.ring_pow_v1()]))
-  let t2976 = @tactics.match_mp_tac(ring_span_inc())
+  let t2977 = @simp.asm_simp_tac(@list.List([@ringtheory.thm("RING_POW")]))
+  let t2976 = @tactics.match_mp_tac(thm_store.get("RING_SPAN_INC"))
   let t2975 = @tactics.repeat_tac(
     @tactics.thenl(
       @tactics.conj_tac,
       @list.List([
         @meson.asm_meson_tac(
           @list.List([
-            @ringtheory.poly_monomial_in_carrier(),
-            @ringtheory.ring_polynomial_v1(),
+            @ringtheory.thm("POLY_MONOMIAL_IN_CARRIER"),
+            @ringtheory.thm("RING_POLYNOMIAL"),
           ]),
         ),
         @tactics.all_tac,
@@ -30272,12 +28934,12 @@ fn step_220() -> Unit raise {
     ),
   )
   let t2974 = @simp.asm_rewrite_tac(@list.List([]))
-  let t2973 = @tactics.match_mp_tac(ring_span_mul())
+  let t2973 = @tactics.match_mp_tac(thm_store.get("RING_SPAN_MUL"))
   let t2972 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.ring_mul_lzero(),
-      ring_span_0(),
-      @ringtheory.ring_pow_v1(),
+      @ringtheory.thm("RING_MUL_LZERO"),
+      thm_store.get("RING_SPAN_0"),
+      @ringtheory.thm("RING_POW"),
     ]),
   )
   let t2971 = @class.asm_cases_tac(
@@ -30286,42 +28948,42 @@ fn step_220() -> Unit raise {
   let t2970 = @tactics.rule_assum_tac(
     @simp.rewrite_rule(
       @list.List([
-        @ringtheory.ring_homomorphism(),
-        @sets.subset(),
-        @sets.forall_in_image(),
+        @ringtheory.thm("ring_homomorphism"),
+        @sets.thm("SUBSET"),
+        @sets.thm("FORALL_IN_IMAGE"),
       ]),
     ),
   )
   let t2969 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t2968 = @simp.rewrite_tac(@list.List([@iterate.in_numseg()]))
-  let t2967 = @tactics.match_mp_tac(ring_span_sum())
-  let t2966 = @simp.rewrite_tac(@list.List([@ringtheory.coeff()]))
+  let t2968 = @simp.rewrite_tac(@list.List([@iterate.thm("IN_NUMSEG")]))
+  let t2967 = @tactics.match_mp_tac(thm_store.get("RING_SPAN_SUM"))
+  let t2966 = @simp.rewrite_tac(@list.List([@ringtheory.thm("coeff")]))
   let t2965 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.poly_extend_univariate(),
-      @equal.gsym(@ringtheory.ring_polynomial_v1()),
+      @ringtheory.thm("POLY_EXTEND_UNIVARIATE"),
+      @equal.gsym(@ringtheory.thm("RING_POLYNOMIAL")),
     ]),
   )
   let t2964 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.poly_extend_v1(),
-      @ringtheory.ring_mul_rzero(),
-      @ringtheory.ring_add_lzero(),
+      @ringtheory.thm("POLY_EXTEND"),
+      @ringtheory.thm("RING_MUL_RZERO"),
+      @ringtheory.thm("RING_ADD_LZERO"),
     ]),
   )
   let t2963 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.poly_extend_add(),
-      @ringtheory.poly_extend_mul(),
-      @ringtheory.ring_polynomial_mul(),
+      @ringtheory.thm("POLY_EXTEND_ADD"),
+      @ringtheory.thm("POLY_EXTEND_MUL"),
+      @ringtheory.thm("RING_POLYNOMIAL_MUL"),
     ]),
   )
   let t2962 = @tactics.rule_assum_tac(
     @simp.rewrite_rule(
-      @list.List([@equal.gsym(@ringtheory.ring_polynomial_v1())]),
+      @list.List([@equal.gsym(@ringtheory.thm("RING_POLYNOMIAL"))]),
     ),
   )
-  let t2961 = @simp.rewrite_tac(@list.List([@ringtheory.poly_ring_v1()]))
+  let t2961 = @simp.rewrite_tac(@list.List([@ringtheory.thm("POLY_RING")]))
   let t2960 = @tactics.disch_then(fn(
     x2959 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -30494,36 +29156,36 @@ fn step_220() -> Unit raise {
     @list.List([@term_syntax.parse_term("(q : ((Unit) -> Num) -> A)"), t2947]),
   )
   let t2946 = @simp.asm_rewrite_tac(
-    @list.List([@theorems.left_imp_exists_thm()]),
+    @list.List([@theorems.thm("LEFT_IMP_EXISTS_THM")]),
   )
   let t2943 = @term_syntax.parse_term("(p : ((Unit) -> Num) -> A)")
   let t2944 = @term_syntax.parse_term("(f : ((Unit) -> Num) -> A)")
   let t2945 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(k : Ring[A])"), t2944, t2943]),
-      @ringtheory.poly_division(),
+      @ringtheory.thm("POLY_DIVISION"),
     ),
   )
   let t2942 = @tactics.x_gen_tac(@term_syntax.parse_term("(f : ((Unit) -> Num) -> A)"))
   let t2941 = @simp.rewrite_tac(
-    @list.List([@sets.subset(), @sets.forall_in_image()]),
+    @list.List([@sets.thm("SUBSET"), @sets.thm("FORALL_IN_IMAGE")]),
   )
   let t2938 = @sets.set_tac(@list.List([]))
-  let t2937 = @tactics.match_mp_tac(ring_span_mono())
+  let t2937 = @tactics.match_mp_tac(thm_store.get("RING_SPAN_MONO"))
   let t2939 = @tactics.then_tac(
     @tactics.then_tac(
-      @simp.asm_simp_tac(@list.List([ring_simple_extension_span()])),
+      @simp.asm_simp_tac(@list.List([thm_store.get("RING_SIMPLE_EXTENSION_SPAN")])),
       t2937,
     ),
     t2938,
   )
   let t2940 = @list.List([
     @simp.asm_simp_tac(
-      @list.List([@equal.gsym(@ringtheory.image_poly_extend_1())]),
+      @list.List([@equal.gsym(@ringtheory.thm("IMAGE_POLY_EXTEND_1"))]),
     ),
     t2939,
   ])
-  let t2936 = @tactics.match_mp_tac(@sets.subset_antisym())
+  let t2936 = @tactics.match_mp_tac(@sets.thm("SUBSET_ANTISYM"))
   let t2991 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -30635,29 +29297,23 @@ fn step_220() -> Unit raise {
 }
 
 ///|
-/// `RING_SIMPLE_ALGEBRAIC_EXTENSION_SPAN`
-pub fn ring_simple_algebraic_extension_span() -> @kernel.Thm {
-  thm_store.get("RING_SIMPLE_ALGEBRAIC_EXTENSION_SPAN")
-}
-
-///|
 /// FIELD_SIMPLE_ALGEBRAIC_EXTENSION_GEN
 fn step_221() -> Unit raise {
   let t3035 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.poly_extend_mul(),
-      @ringtheory.ring_homomorphism_poly_extend(),
-      @sets.in_univ(),
-      @theorems.imp_conj(),
-      @ringtheory.integral_domain_mul_eq_0(),
-      @ringtheory.poly_extend_v1(),
+      @ringtheory.thm("POLY_EXTEND_MUL"),
+      @ringtheory.thm("RING_HOMOMORPHISM_POLY_EXTEND"),
+      @sets.thm("IN_UNIV"),
+      @theorems.thm("IMP_CONJ"),
+      @ringtheory.thm("INTEGRAL_DOMAIN_MUL_EQ_0"),
+      @ringtheory.thm("POLY_EXTEND"),
     ]),
   )
   let t3034 = @simp.rewrite_tac(
     @list.List([
-      @ringtheory.poly_ring_v1(),
-      @sets.in_elim_thm(),
-      @sets.subset_univ(),
+      @ringtheory.thm("POLY_RING"),
+      @sets.thm("IN_ELIM_THM"),
+      @sets.thm("SUBSET_UNIV"),
     ]),
   )
   let t3033 = @term_syntax.parse_term("(q : ((Unit) -> Num) -> A)")
@@ -30673,15 +29329,15 @@ fn step_221() -> Unit raise {
   )
   let t3032 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.integral_domain_nontrivial(),
-      @equal.gsym(@ringtheory.ring_polynomial_v1()),
-      @ringtheory.ring_polynomial_1(),
+      @ringtheory.thm("INTEGRAL_DOMAIN_NONTRIVIAL"),
+      @equal.gsym(@ringtheory.thm("RING_POLYNOMIAL")),
+      @ringtheory.thm("RING_POLYNOMIAL_1"),
     ]),
   )
   let t3031 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.poly_extend_1(),
-      @ringtheory.ring_homomorphism_poly_extend(),
+      @ringtheory.thm("POLY_EXTEND_1"),
+      @ringtheory.thm("RING_HOMOMORPHISM_POLY_EXTEND"),
     ]),
   )
   let t3037 = @list.List([
@@ -30696,12 +29352,12 @@ fn step_221() -> Unit raise {
   ])
   let t3030 = @simp.simp_tac(
     @list.List([
-      @sets.psubset_alt(),
-      @sets.subset_restrict(),
-      @sets.in_elim_thm(),
+      @sets.thm("PSUBSET_ALT"),
+      @sets.thm("SUBSET_RESTRICT"),
+      @sets.thm("IN_ELIM_THM"),
     ]),
   )
-  let t3027 = @simp.rewrite_tac(@list.List([@sets.in_elim_thm()]))
+  let t3027 = @simp.rewrite_tac(@list.List([@sets.thm("IN_ELIM_THM")]))
   let t3028 = @tactics.then_tac(
     @tactics.disch_then(fn(
       x3024 : @kernel.Thm,
@@ -30755,36 +29411,36 @@ fn step_221() -> Unit raise {
   let t3029 = @list.List([
     @tactics.then_tac(
       @tactics.rule_assum_tac(
-        @simp.rewrite_rule(@list.List([algebraic_over()])),
+        @simp.rewrite_rule(@list.List([thm_store.get("algebraic_over")])),
       ),
       t3023,
     ),
     t3028,
   ])
-  let t3022 = @simp.rewrite_tac(@list.List([@ringtheory.ring_kernel()]))
+  let t3022 = @simp.rewrite_tac(@list.List([@ringtheory.thm("ring_kernel")]))
   let t3021 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.pid_poly_ring(),
-      @ringtheory.prime_ideal(),
-      @ringtheory.proper_ideal(),
-      @ringtheory.ring_ideal_ring_kernel(),
-      @ringtheory.ring_homomorphism_poly_extend(),
+      @ringtheory.thm("PID_POLY_RING"),
+      @ringtheory.thm("prime_ideal"),
+      @ringtheory.thm("proper_ideal"),
+      @ringtheory.thm("RING_IDEAL_RING_KERNEL"),
+      @ringtheory.thm("RING_HOMOMORPHISM_POLY_EXTEND"),
     ]),
   )
   let t3016 = @drule.part_match(
     fn(x3015 : @kernel.Term) -> @kernel.Term raise {
       @equal.lhand(@kernel.rand(x3015))
     },
-    @ringtheory.pid_maximal_eq_prime_ideal(),
+    @ringtheory.thm("PID_MAXIMAL_EQ_PRIME_IDEAL"),
   )
   let t3011 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.field_quotient_ring(),
-      @ringtheory.ring_ideal_ring_kernel(),
-      @ringtheory.ring_homomorphism_poly_extend(),
+      @ringtheory.thm("FIELD_QUOTIENT_RING"),
+      @ringtheory.thm("RING_IDEAL_RING_KERNEL"),
+      @ringtheory.thm("RING_HOMOMORPHISM_POLY_EXTEND"),
     ]),
   )
-  let t3008 = @drule.match_mp(@ringtheory.isomorphic_ring_fieldness())
+  let t3008 = @drule.match_mp(@ringtheory.thm("ISOMORPHIC_RING_FIELDNESS"))
   let t3010 = @tactics.disch_then(fn(
     x3009 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -30876,24 +29532,24 @@ fn step_221() -> Unit raise {
     })(t3008(x3009))
   })
   let t3003 = @simp.rewrite_tac(
-    @list.List([@ringtheory.subring_generated_by_subring_generated()]),
+    @list.List([@ringtheory.thm("SUBRING_GENERATED_BY_SUBRING_GENERATED")]),
   )
   let t3002 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.image_poly_extend_1(),
-      @ringtheory.ring_homomorphism_poly_extend(),
+      @ringtheory.thm("IMAGE_POLY_EXTEND_1"),
+      @ringtheory.thm("RING_HOMOMORPHISM_POLY_EXTEND"),
     ]),
   )
-  let t3001 = @simp.rewrite_tac(@list.List([@ringtheory.ring_image()]))
+  let t3001 = @simp.rewrite_tac(@list.List([@ringtheory.thm("ring_image")]))
   let t2998 = @term_syntax.parse_term("poly_extend(((k : Ring[A]), (l : Ring[B])), (h : (A) -> B), (x : Unit) => (a : B))")
   let t2999 = @term_syntax.parse_term("(l : Ring[B])")
   let t3000 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(poly_ring : (Ring[A], (Unit) -> Bool) -> Ring[((Unit) -> Num) -> A])((k : Ring[A]), (UNIV : (Unit) -> Bool))"), t2999, t2998]),
-      @ringtheory.first_ring_isomorphism_theorem(),
+      @ringtheory.thm("FIRST_RING_ISOMORPHISM_THEOREM"),
     ),
   )
-  let t2995 = @drule.match_mp(algebraic_over_in_carrier())
+  let t2995 = @drule.match_mp(thm_store.get("ALGEBRAIC_OVER_IN_CARRIER"))
   let t2997 = @tactics.first_assum(fn(
     x2996 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -31152,16 +29808,10 @@ fn step_221() -> Unit raise {
 }
 
 ///|
-/// `FIELD_SIMPLE_ALGEBRAIC_EXTENSION_GEN`
-pub fn field_simple_algebraic_extension_gen() -> @kernel.Thm {
-  thm_store.get("FIELD_SIMPLE_ALGEBRAIC_EXTENSION_GEN")
-}
-
-///|
 /// FIELD_SIMPLE_ALGEBRAIC_EXTENSION_EQ
 fn step_222() -> Unit raise {
-  let t3064 = @simp.rewrite_tac(@list.List([@sets.univ_not_empty()]))
-  let t3063 = @simp.rewrite_tac(@list.List([@ringtheory.field_poly_ring()]))
+  let t3064 = @simp.rewrite_tac(@list.List([@sets.thm("UNIV_NOT_EMPTY")]))
+  let t3063 = @simp.rewrite_tac(@list.List([@ringtheory.thm("FIELD_POLY_RING")]))
   let t3062 = @tactics.disch_then(fn(
     x3061 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -31230,7 +29880,7 @@ fn step_222() -> Unit raise {
       }
     })(@equal.sym(x3061))
   })
-  let t3055 = @drule.match_mp(@ringtheory.isomorphic_ring_fieldness())
+  let t3055 = @drule.match_mp(@ringtheory.thm("ISOMORPHIC_RING_FIELDNESS"))
   let t3057 = @tactics.disch_then(fn(
     x3056 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -31299,7 +29949,7 @@ fn step_222() -> Unit raise {
       }
     })(t3055(x3056))
   })
-  let t3049 = @drule.match_mp(@ringtheory.ring_isomorphism_imp_isomorphic())
+  let t3049 = @drule.match_mp(@ringtheory.thm("RING_ISOMORPHISM_IMP_ISOMORPHIC"))
   let t3051 = @tactics.disch_then(fn(
     x3050 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -31369,28 +30019,28 @@ fn step_222() -> Unit raise {
     })(t3049(x3050))
   })
   let t3045 = @simp.rewrite_tac(
-    @list.List([@ringtheory.subring_generated_by_subring_generated()]),
+    @list.List([@ringtheory.thm("SUBRING_GENERATED_BY_SUBRING_GENERATED")]),
   )
   let t3044 = @simp.asm_simp_tac(
-    @list.List([@ringtheory.image_poly_extend_1()]),
+    @list.List([@ringtheory.thm("IMAGE_POLY_EXTEND_1")]),
   )
   let t3043 = @simp.rewrite_tac(
     @list.List([
-      @equal.gsym(@ringtheory.ring_isomorphism_onto_image()),
-      @ringtheory.ring_image(),
+      @equal.gsym(@ringtheory.thm("RING_ISOMORPHISM_ONTO_IMAGE")),
+      @ringtheory.thm("ring_image"),
     ]),
   )
-  let t3042 = @simp.asm_simp_tac(@list.List([algebraic_over_nonmonomorphism()]))
+  let t3042 = @simp.asm_simp_tac(@list.List([thm_store.get("ALGEBRAIC_OVER_NONMONOMORPHISM")]))
   let t3041 = @simp.gen_rewrite_tac(
     fn(
       x3040 : (@kernel.Term) -> @kernel.Thm raise,
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x3040
     },
-    @list.List([@equal.gsym(@class.contrapos_thm())]),
+    @list.List([@equal.gsym(@class.thm("CONTRAPOS_THM"))]),
   )
   let t3039 = @simp.asm_simp_tac(
-    @list.List([field_simple_algebraic_extension_gen()]),
+    @list.List([thm_store.get("FIELD_SIMPLE_ALGEBRAIC_EXTENSION_GEN")]),
   )
   let t3065 = @tactics.then_tac(
     @tactics.then_tac(
@@ -31438,26 +30088,20 @@ fn step_222() -> Unit raise {
 }
 
 ///|
-/// `FIELD_SIMPLE_ALGEBRAIC_EXTENSION_EQ`
-pub fn field_simple_algebraic_extension_eq() -> @kernel.Thm {
-  thm_store.get("FIELD_SIMPLE_ALGEBRAIC_EXTENSION_EQ")
-}
-
-///|
 /// FIELD_SIMPLE_ALGEBRAIC_EXTENSION
 fn step_223() -> Unit raise {
   let t3068 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.ring_monomorphism_imp_homomorphism(),
-      @ringtheory.field_imp_integral_domain(),
+      @ringtheory.thm("RING_MONOMORPHISM_IMP_HOMOMORPHISM"),
+      @ringtheory.thm("FIELD_IMP_INTEGRAL_DOMAIN"),
     ]),
   )
-  let t3067 = @tactics.match_mp_tac(field_simple_algebraic_extension_gen())
+  let t3067 = @tactics.match_mp_tac(thm_store.get("FIELD_SIMPLE_ALGEBRAIC_EXTENSION_GEN"))
   let t3066 = @tactics.repeat_tac(@tactics.strip_tac)
   let t3069 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
-        @simp.rewrite_tac(@list.List([field_extension()])),
+        @simp.rewrite_tac(@list.List([thm_store.get("field_extension")])),
         t3066,
       ),
       t3067,
@@ -31473,29 +30117,23 @@ fn step_223() -> Unit raise {
 }
 
 ///|
-/// `FIELD_SIMPLE_ALGEBRAIC_EXTENSION`
-pub fn field_simple_algebraic_extension() -> @kernel.Thm {
-  thm_store.get("FIELD_SIMPLE_ALGEBRAIC_EXTENSION")
-}
-
-///|
 /// FINITE_SIMPLE_ALGEBRAIC_EXTENSION
 fn step_224() -> Unit raise {
   let t3138 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
   let t3137 = @tactics.rule_assum_tac(
-    @simp.rewrite_rule(@list.List([@ringtheory.ring_homomorphism()])),
+    @simp.rewrite_rule(@list.List([@ringtheory.thm("ring_homomorphism")])),
   )
   let t3136 = @simp.asm_rewrite_tac(
-    @list.List([@sets.in_insert(), @sets.insert_subset()]),
+    @list.List([@sets.thm("IN_INSERT"), @sets.thm("INSERT_SUBSET")]),
   )
-  let t3135 = @tactics.match_mp_tac(@ringtheory.subring_generated_inc())
+  let t3135 = @tactics.match_mp_tac(@ringtheory.thm("SUBRING_GENERATED_INC"))
   let t3134 = @tactics.repeat_tac(@tactics.strip_tac)
   let t3133 = @simp.asm_simp_tac(
-    @list.List([@ringtheory.ring_monomorphism_imp_homomorphism()]),
+    @list.List([@ringtheory.thm("RING_MONOMORPHISM_IMP_HOMOMORPHISM")]),
   )
   let t3132 = @tactics.exists_tac(@term_syntax.parse_term("(UNIV : (Unit) -> Bool)"))
   let t3131 = @tactics.match_mp_tac(
-    @ringtheory.poly_extend_into_subring_generated(),
+    @ringtheory.thm("POLY_EXTEND_INTO_SUBRING_GENERATED"),
   )
   let t3130 = @tactics.first_assum(fn(
     x3125 : @kernel.Thm,
@@ -31530,20 +30168,20 @@ fn step_224() -> Unit raise {
     )
   })
   let t3123 = @simp.rewrite_tac(
-    @list.List([@ringtheory.subring_generated_v1()]),
+    @list.List([@ringtheory.thm("SUBRING_GENERATED")]),
   )
   let t3122 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
   let t3121 = @tactics.rule_assum_tac(
-    @simp.rewrite_rule(@list.List([@ringtheory.ring_homomorphism()])),
+    @simp.rewrite_rule(@list.List([@ringtheory.thm("ring_homomorphism")])),
   )
   let t3120 = @simp.asm_rewrite_tac(
-    @list.List([@sets.in_insert(), @sets.insert_subset()]),
+    @list.List([@sets.thm("IN_INSERT"), @sets.thm("INSERT_SUBSET")]),
   )
   let t3124 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.then_tac(
-          @tactics.match_mp_tac(@ringtheory.subring_generated_inc()),
+          @tactics.match_mp_tac(@ringtheory.thm("SUBRING_GENERATED_INC")),
           t3120,
         ),
         t3121,
@@ -31553,7 +30191,7 @@ fn step_224() -> Unit raise {
     t3123,
   ])
   let t3119 = @simp.asm_simp_tac(
-    @list.List([@ringtheory.ring_monomorphism_imp_homomorphism()]),
+    @list.List([@ringtheory.thm("RING_MONOMORPHISM_IMP_HOMOMORPHISM")]),
   )
   let t3118 = @tactics.disch_then(@tactics.match_mp_tac)
   let t3117 = @simp.gen_rewrite_tac(
@@ -31563,13 +30201,13 @@ fn step_224() -> Unit raise {
       let s3115 = @equal.rand_conv(x3114)
       fn(x3116 : @kernel.Term) -> @kernel.Thm raise { s3115(x3116) }
     },
-    @list.List([@theorems.eq_sym_eq()]),
+    @list.List([@theorems.thm("EQ_SYM_EQ")]),
   )
   let t3113 = @simp.rewrite_tac(
-    @list.List([@ringtheory.ring_pow_subring_generated()]),
+    @list.List([@ringtheory.thm("RING_POW_SUBRING_GENERATED")]),
   )
   let t3112 = @simp.simp_tac(
-    @list.List([@ringtheory.subring_generated_idempot(), @sets.subset_refl()]),
+    @list.List([@ringtheory.thm("SUBRING_GENERATED_IDEMPOT"), @sets.thm("SUBSET_REFL")]),
   )
   let t3107 = @term_syntax.parse_term("(a : B)")
   let t3108 = @term_syntax.parse_term("(p : ((Unit) -> Num) -> A)")
@@ -31578,18 +30216,18 @@ fn step_224() -> Unit raise {
   let t3111 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(h : (A) -> B)"), t3110, t3109, t3108, t3107]),
-      ring_simple_algebraic_extension_span(),
+      thm_store.get("RING_SIMPLE_ALGEBRAIC_EXTENSION_SPAN"),
     ),
   )
   let t3104 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
   let t3103 = @tactics.rule_assum_tac(
-    @simp.rewrite_rule(@list.List([@ringtheory.ring_homomorphism()])),
+    @simp.rewrite_rule(@list.List([@ringtheory.thm("ring_homomorphism")])),
   )
   let t3102 = @simp.asm_rewrite_tac(
-    @list.List([@sets.in_insert(), @sets.insert_subset()]),
+    @list.List([@sets.thm("IN_INSERT"), @sets.thm("INSERT_SUBSET")]),
   )
-  let t3101 = @tactics.match_mp_tac(@ringtheory.subring_generated_inc())
-  let t3100 = @tactics.match_mp_tac(@ringtheory.ring_pow_in_subring_generated())
+  let t3101 = @tactics.match_mp_tac(@ringtheory.thm("SUBRING_GENERATED_INC"))
+  let t3100 = @tactics.match_mp_tac(@ringtheory.thm("RING_POW_IN_SUBRING_GENERATED"))
   let t3099 = @tactics.repeat_tac(@tactics.strip_tac)
   let t3105 = @tactics.then_tac(
     @tactics.then_tac(
@@ -31598,7 +30236,7 @@ fn step_224() -> Unit raise {
           @tactics.then_tac(
             @tactics.then_tac(
               @simp.rewrite_tac(
-                @list.List([@sets.subset(), @sets.forall_in_gspec()]),
+                @list.List([@sets.thm("SUBSET"), @sets.thm("FORALL_IN_GSPEC")]),
               ),
               t3099,
             ),
@@ -31613,11 +30251,11 @@ fn step_224() -> Unit raise {
     t3104,
   )
   let t3098 = @simp.simp_tac(
-    @list.List([@sets.finite_image(), @sets.finite_numseg_lt()]),
+    @list.List([@sets.thm("FINITE_IMAGE"), @sets.thm("FINITE_NUMSEG_LT")]),
   )
   let t3106 = @list.List([
     @tactics.then_tac(
-      @simp.once_rewrite_tac(@list.List([@sets.simple_image_gen()])),
+      @simp.once_rewrite_tac(@list.List([@sets.thm("SIMPLE_IMAGE_GEN")])),
       t3098,
     ),
     t3105,
@@ -31630,7 +30268,7 @@ fn step_224() -> Unit raise {
   let t3094 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
   let t3095 = @list.List([
     @tactics.then_tac(
-      @tactics.match_mp_tac(@ringtheory.ring_monomorphism_into_subring()),
+      @tactics.match_mp_tac(@ringtheory.thm("RING_MONOMORPHISM_INTO_SUBRING")),
       t3094,
     ),
     @tactics.disch_tac,
@@ -31644,7 +30282,7 @@ fn step_224() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x3089
     },
-    @list.List([algebraic_over()]),
+    @list.List([thm_store.get("algebraic_over")]),
   )
   let t3087 = @tactics.x_choose_then(@term_syntax.parse_term("(p : ((Unit) -> Num) -> A)"))(
     @tactics.strip_assume_tac,
@@ -31696,12 +30334,12 @@ fn step_224() -> Unit raise {
   })
   let t3086 = @simp.asm_simp_tac(
     @list.List([
-      finite_extension(),
-      field_extension(),
-      field_simple_algebraic_extension(),
+      thm_store.get("finite_extension"),
+      thm_store.get("field_extension"),
+      thm_store.get("FIELD_SIMPLE_ALGEBRAIC_EXTENSION"),
     ]),
   )
-  let t3083 = @drule.match_mp(@ringtheory.ring_monomorphism_imp_homomorphism())
+  let t3083 = @drule.match_mp(@ringtheory.thm("RING_MONOMORPHISM_IMP_HOMOMORPHISM"))
   let t3085 = @tactics.first_assum(fn(
     x3084 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -31776,7 +30414,7 @@ fn step_224() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x3076
     },
-    @list.List([field_extension()]),
+    @list.List([thm_store.get("field_extension")]),
   )
   let t3079 = @tactics.first_assum(fn(
     x3078 : @kernel.Thm,
@@ -31801,7 +30439,7 @@ fn step_224() -> Unit raise {
   ) raise) raise {
     @tactics.strip_assume_tac(t3077(x3078))
   })
-  let t3073 = @drule.match_mp(algebraic_over_in_carrier())
+  let t3073 = @drule.match_mp(thm_store.get("ALGEBRAIC_OVER_IN_CARRIER"))
   let t3075 = @tactics.first_assum(fn(
     x3074 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -31966,16 +30604,10 @@ fn step_224() -> Unit raise {
 }
 
 ///|
-/// `FINITE_SIMPLE_ALGEBRAIC_EXTENSION`
-pub fn finite_simple_algebraic_extension() -> @kernel.Thm {
-  thm_store.get("FINITE_SIMPLE_ALGEBRAIC_EXTENSION")
-}
-
-///|
 /// ALGEBRAIC_OVER_FROM_MONOMORPHIC_IMAGE
 fn step_225() -> Unit raise {
   let t3178 = @simp.asm_simp_tac(
-    @list.List([@ringtheory.poly_extend_evaluate(), @trivia.o_assoc()]),
+    @list.List([@ringtheory.thm("POLY_EXTEND_EVALUATE"), @trivia.thm("o_ASSOC")]),
   )
   let t3177 = @tactics.undisch_tac(
     @term_syntax.parse_term("poly_extend(((k : Ring[A]), (m : Ring[C])), o((g : (B) -> C), (f : (A) -> B)), (v : Unit) => (z : C), (p : ((Unit) -> Num) -> A)) == ring_0(m)"),
@@ -31998,7 +30630,7 @@ fn step_225() -> Unit raise {
                 t3173,
                 t3172,
               ]),
-              @ringtheory.ring_homomorphism_compose(),
+              @ringtheory.thm("RING_HOMOMORPHISM_COMPOSE"),
             ),
           ),
           t3176,
@@ -32010,11 +30642,11 @@ fn step_225() -> Unit raise {
     t3178,
   )
   let t3171 = @meson.asm_meson_tac(
-    @list.List([@ringtheory.poly_ring_v1(), @ringtheory.ring_polynomial_v1()]),
+    @list.List([@ringtheory.thm("POLY_RING"), @ringtheory.thm("RING_POLYNOMIAL")]),
   )
   let t3169 = @drule.match_mp(
-    @simp.rewrite_rule(@list.List([@theorems.imp_conj()]))(
-      @ringtheory.poly_eq_0_monomorphic_image(),
+    @simp.rewrite_rule(@list.List([@theorems.thm("IMP_CONJ")]))(
+      @ringtheory.thm("POLY_EQ_0_MONOMORPHIC_IMAGE"),
     ),
   )
   let t3166 = @term_syntax.parse_term("(p : ((Unit) -> Num) -> A)")
@@ -32116,7 +30748,7 @@ fn step_225() -> Unit raise {
   let t3181 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(
-        @tactics.match_mp_tac(@ringtheory.in_ring_polynomial_carrier_compose()),
+        @tactics.match_mp_tac(@ringtheory.thm("IN_RING_POLYNOMIAL_CARRIER_COMPOSE")),
         t3161,
       ),
       t3162,
@@ -32182,8 +30814,8 @@ fn step_225() -> Unit raise {
       ),
     ),
   )
-  let t3153 = @simp.rewrite_tac(@list.List([algebraic_over()]))
-  let t3150 = @drule.match_mp(@ringtheory.ring_monomorphism_imp_homomorphism())
+  let t3153 = @simp.rewrite_tac(@list.List([thm_store.get("algebraic_over")]))
+  let t3150 = @drule.match_mp(@ringtheory.thm("RING_MONOMORPHISM_IMP_HOMOMORPHISM"))
   let t3152 = @tactics.first_assum(fn(
     x3151 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -32381,30 +31013,24 @@ fn step_225() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAIC_OVER_FROM_MONOMORPHIC_IMAGE`
-pub fn algebraic_over_from_monomorphic_image() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_OVER_FROM_MONOMORPHIC_IMAGE")
-}
-
-///|
 /// ALGEBRAIC_OVER_ISOMORPHIC_IMAGE
 fn step_226() -> Unit raise {
   let t3203 = @meson.asm_meson_tac(
     @list.List([
-      @trivia.o_thm(),
-      algebraic_over_eq(),
-      @ringtheory.ring_isomorphisms_isomorphism(),
-      @ringtheory.ring_isomorphism_imp_monomorphism(),
-      @ringtheory.ring_homomorphism_compose(),
-      @ringtheory.ring_isomorphism_imp_homomorphism(),
+      @trivia.thm("o_THM"),
+      thm_store.get("ALGEBRAIC_OVER_EQ"),
+      @ringtheory.thm("RING_ISOMORPHISMS_ISOMORPHISM"),
+      @ringtheory.thm("RING_ISOMORPHISM_IMP_MONOMORPHISM"),
+      @ringtheory.thm("RING_HOMOMORPHISM_COMPOSE"),
+      @ringtheory.thm("RING_ISOMORPHISM_IMP_HOMOMORPHISM"),
     ]),
   )
   let t3201 = @tactics.exists_tac(@term_syntax.parse_term("(g : (B) -> C)"))
   let t3202 = @list.List([
     @tactics.all_tac,
-    @tactics.then_tac(@tactics.match_mp_tac(algebraic_over_eq()), t3201),
+    @tactics.then_tac(@tactics.match_mp_tac(thm_store.get("ALGEBRAIC_OVER_EQ")), t3201),
   ])
-  let t3200 = @simp.rewrite_tac(@list.List([@theorems.conj_assoc()]))
+  let t3200 = @simp.rewrite_tac(@list.List([@theorems.thm("CONJ_ASSOC")]))
   let t3198 = @term_syntax.parse_term("(l : Ring[B])")
   let t3199 = @tactics.map_every(
     fn(
@@ -32463,7 +31089,7 @@ fn step_226() -> Unit raise {
   let t3194 = @tactics.match_mp_tac(
     @kernel.inst_type(
       @list.List([(@term_syntax.parse_type("B"), t3189), t3193, t3192]),
-      algebraic_over_from_monomorphic_image(),
+      thm_store.get("ALGEBRAIC_OVER_FROM_MONOMORPHIC_IMAGE"),
     ),
   )
   let t3185 = @simp.gen_rewrite_rule(
@@ -32472,7 +31098,7 @@ fn step_226() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x3184
     },
-    @list.List([@ringtheory.ring_isomorphism()]),
+    @list.List([@ringtheory.thm("ring_isomorphism")]),
   )
   let t3186 = @tactics.x_choose_then(@term_syntax.parse_term("(f' : (B) -> A)"))(
     @tactics.strip_assume_tac,
@@ -32503,8 +31129,8 @@ fn step_226() -> Unit raise {
   let t3183 = @list.List([
     @meson.asm_meson_tac(
       @list.List([
-        algebraic_over_from_monomorphic_image(),
-        @ringtheory.ring_isomorphism_imp_monomorphism(),
+        thm_store.get("ALGEBRAIC_OVER_FROM_MONOMORPHIC_IMAGE"),
+        @ringtheory.thm("RING_ISOMORPHISM_IMP_MONOMORPHISM"),
       ]),
     ),
     @tactics.disch_tac,
@@ -32546,23 +31172,17 @@ fn step_226() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAIC_OVER_ISOMORPHIC_IMAGE`
-pub fn algebraic_over_isomorphic_image() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_OVER_ISOMORPHIC_IMAGE")
-}
-
-///|
 /// ALGEBRAIC_OVER_RANGE
 fn step_227() -> Unit raise {
   let t3230 = @meson.asm_meson_tac(@list.List([]))
   let t3229 = @simp.rewrite_tac(
     @list.List([
-      @trivia.o_def(),
-      @trivia.i_def(),
-      @ringtheory.ring_homomorphism_inclusion(),
+      @trivia.thm("o_DEF"),
+      @trivia.thm("I_DEF"),
+      @ringtheory.thm("RING_HOMOMORPHISM_INCLUSION"),
     ]),
   )
-  let t3228 = @tactics.match_mp_tac(algebraic_over_eq_eq())
+  let t3228 = @tactics.match_mp_tac(thm_store.get("ALGEBRAIC_OVER_EQ_EQ"))
   let t3227 = @tactics.conv_tac(@equal.sym_conv)
   let t3225 = @tactics.disch_then(fn(
     x3224 : @kernel.Thm,
@@ -32634,7 +31254,7 @@ fn step_227() -> Unit raise {
   })
   let t3226 = @list.List([
     @meson.asm_meson_tac(
-      @list.List([@ringtheory.ring_monomorphism_imp_homomorphism()]),
+      @list.List([@ringtheory.thm("RING_MONOMORPHISM_IMP_HOMOMORPHISM")]),
     ),
     t3225,
   ])
@@ -32653,7 +31273,7 @@ fn step_227() -> Unit raise {
         t3216,
         t3215,
       ]),
-      algebraic_over_isomorphic_image(),
+      thm_store.get("ALGEBRAIC_OVER_ISOMORPHIC_IMAGE"),
     ),
   )
   let t3214 = @tactics.disch_then(
@@ -32662,10 +31282,10 @@ fn step_227() -> Unit raise {
     ),
   )
   let t3213 = @simp.rewrite_tac(
-    @list.List([@ringtheory.ring_isomorphisms_isomorphism()]),
+    @list.List([@ringtheory.thm("RING_ISOMORPHISMS_ISOMORPHISM")]),
   )
   let t3212 = @simp.asm_rewrite_tac(
-    @list.List([@ringtheory.ring_image(), @ringtheory.ring_isomorphism()]),
+    @list.List([@ringtheory.thm("ring_image"), @ringtheory.thm("ring_isomorphism")]),
   )
   let t3209 = @simp.gen_rewrite_rule(
     fn(
@@ -32673,7 +31293,7 @@ fn step_227() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x3208
     },
-    @list.List([@equal.gsym(@ringtheory.ring_isomorphism_onto_image())]),
+    @list.List([@equal.gsym(@ringtheory.thm("RING_ISOMORPHISM_ONTO_IMAGE"))]),
   )
   let t3211 = @tactics.first_assum(fn(
     x3210 : @kernel.Thm,
@@ -32786,22 +31406,16 @@ fn step_227() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAIC_OVER_RANGE`
-pub fn algebraic_over_range() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_OVER_RANGE")
-}
-
-///|
 /// ALGEBRAIC_OVER_FIELD_EXTENSION
 fn step_228() -> Unit raise {
   let t3232 = @meson.meson_tac(
     @list.List([
-      algebraic_over_from_monomorphic_image(),
-      @ringtheory.ring_monomorphism_imp_homomorphism(),
+      thm_store.get("ALGEBRAIC_OVER_FROM_MONOMORPHIC_IMAGE"),
+      @ringtheory.thm("RING_MONOMORPHISM_IMP_HOMOMORPHISM"),
     ]),
   )
   let t3233 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([field_extension()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("field_extension")])),
     t3232,
   )
   thm_store.set("ALGEBRAIC_OVER_FIELD_EXTENSION",
@@ -32813,24 +31427,18 @@ fn step_228() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAIC_OVER_FIELD_EXTENSION`
-pub fn algebraic_over_field_extension() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_OVER_FIELD_EXTENSION")
-}
-
-///|
 /// FINITE_FINITELY_GENERATED_ALGEBRAIC_EXTENSION
 fn step_229() -> Unit raise {
   let t3268 = @sets.set_tac(@list.List([]))
   let t3267 = @simp.rewrite_tac(
-    @list.List([@ringtheory.subring_generated_union_right()]),
+    @list.List([@ringtheory.thm("SUBRING_GENERATED_UNION_RIGHT")]),
   )
   let t3266 = @simp.once_rewrite_tac(
     @list.List([@sets.set_rule(@term_syntax.parse_term("INSERT((x : _), (s : (_) -> Bool)) == UNION({x}, s)"))]),
   )
-  let t3265 = @tactics.match_mp_tac(@theorems.eq_imp())
-  let t3264 = @simp.rewrite_tac(@list.List([@trivia.i_o_id(), @sets.image_i()]))
-  let t3261 = @drule.match_mp(finite_extension_trans())
+  let t3265 = @tactics.match_mp_tac(@theorems.thm("EQ_IMP"))
+  let t3264 = @simp.rewrite_tac(@list.List([@trivia.thm("I_O_ID"), @sets.thm("IMAGE_I")]))
+  let t3261 = @drule.match_mp(thm_store.get("FINITE_EXTENSION_TRANS"))
   let t3263 = @tactics.disch_then(fn(
     x3262 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -32899,7 +31507,7 @@ fn step_229() -> Unit raise {
       }
     })(t3261(x3262))
   })
-  let t3257 = @simp.rewrite_tac(@list.List([@theorems.imp_imp()]))
+  let t3257 = @simp.rewrite_tac(@list.List([@theorems.thm("IMP_IMP")]))
   let t3269 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -32937,7 +31545,7 @@ fn step_229() -> Unit raise {
     t3268,
   )
   let t3254 = @meson.asm_meson_tac(
-    @list.List([@trivia.i_o_id(), finite_extension()]),
+    @list.List([@trivia.thm("I_O_ID"), thm_store.get("finite_extension")]),
   )
   let t3255 = @tactics.then_tac(
     @tactics.match_mp_tac(
@@ -32947,22 +31555,22 @@ fn step_229() -> Unit raise {
             @term_syntax.parse_term("((p : Bool) && (q : Bool) && (r : Bool) → (s : Bool)) == (p && r → q → s)"),
           ),
         ]),
-      )(algebraic_over_field_extension()),
+      )(thm_store.get("ALGEBRAIC_OVER_FIELD_EXTENSION")),
     ),
     t3254,
   )
-  let t3253 = @simp.rewrite_tac(@list.List([@ringtheory.ring_monomorphism_i()]))
+  let t3253 = @simp.rewrite_tac(@list.List([@ringtheory.thm("RING_MONOMORPHISM_I")]))
   let t3252 = @tactics.match_mp_tac(
-    @ringtheory.ring_monomorphism_from_subring_generated(),
+    @ringtheory.thm("RING_MONOMORPHISM_FROM_SUBRING_GENERATED"),
   )
-  let t3251 = @simp.asm_rewrite_tac(@list.List([field_extension()]))
+  let t3251 = @simp.asm_rewrite_tac(@list.List([thm_store.get("field_extension")]))
   let t3256 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.then_tac(
           @tactics.rule_assum_tac(
             @simp.rewrite_rule(
-              @list.List([finite_extension(), field_extension()]),
+              @list.List([thm_store.get("finite_extension"), thm_store.get("field_extension")]),
             ),
           ),
           t3251,
@@ -32992,7 +31600,7 @@ fn step_229() -> Unit raise {
   let t3249 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(I : (B) -> B)"), t3248, t3247, t3246]),
-      finite_simple_algebraic_extension(),
+      thm_store.get("FINITE_SIMPLE_ALGEBRAIC_EXTENSION"),
     ),
   )
   let t3245 = @tactics.disch_then(fn(
@@ -33028,30 +31636,30 @@ fn step_229() -> Unit raise {
     @tactics.x_gen_tac,
     @list.List([@term_syntax.parse_term("(y : B)"), t3240]),
   )
-  let t3238 = @simp.rewrite_tac(@list.List([@sets.forall_in_insert()]))
+  let t3238 = @simp.rewrite_tac(@list.List([@sets.thm("FORALL_IN_INSERT")]))
   let t3237 = @meson.asm_meson_tac(
     @list.List([
-      field_extension(),
-      @ringtheory.ring_isomorphism_onto_image(),
-      @ringtheory.ring_image(),
+      thm_store.get("field_extension"),
+      @ringtheory.thm("RING_ISOMORPHISM_ONTO_IMAGE"),
+      @ringtheory.thm("ring_image"),
     ]),
   )
   let t3239 = @list.List([
     @tactics.then_tac(
-      @tactics.match_mp_tac(finite_extension_isomorphism()),
+      @tactics.match_mp_tac(thm_store.get("FINITE_EXTENSION_ISOMORPHISM")),
       t3237,
     ),
     t3238,
   ])
   let t3236 = @simp.rewrite_tac(
     @list.List([
-      @sets.empty_subset(),
-      @sets.insert_subset(),
-      @sets.union_empty(),
-      @sets.not_in_empty(),
+      @sets.thm("EMPTY_SUBSET"),
+      @sets.thm("INSERT_SUBSET"),
+      @sets.thm("UNION_EMPTY"),
+      @sets.thm("NOT_IN_EMPTY"),
     ]),
   )
-  let t3235 = @tactics.match_mp_tac(@sets.finite_induct_strong())
+  let t3235 = @tactics.match_mp_tac(@sets.thm("FINITE_INDUCT_STRONG"))
   let t3234 = @tactics.repeat_tac(@tactics.gen_tac)
   let t3271 = @tactics.thenl(
     @tactics.then_tac(
@@ -33068,8 +31676,8 @@ fn step_229() -> Unit raise {
                           @tactics.then_tac(
                             @simp.rewrite_tac(
                               @list.List([
-                                @theorems.imp_conj(),
-                                @theorems.right_forall_imp_thm(),
+                                @theorems.thm("IMP_CONJ"),
+                                @theorems.thm("RIGHT_FORALL_IMP_THM"),
                               ]),
                             ),
                             t3234,
@@ -33107,24 +31715,18 @@ fn step_229() -> Unit raise {
 }
 
 ///|
-/// `FINITE_FINITELY_GENERATED_ALGEBRAIC_EXTENSION`
-pub fn finite_finitely_generated_algebraic_extension() -> @kernel.Thm {
-  thm_store.get("FINITE_FINITELY_GENERATED_ALGEBRAIC_EXTENSION")
-}
-
-///|
 /// FINITE_EQ_FINITELY_GENERATED_ALGEBRAIC_EXTENSION
 fn step_230() -> Unit raise {
   let t3279 = @meson.asm_meson_tac(
     @list.List([
-      finite_finitely_generated_algebraic_extension(),
-      @sets.subset(),
-      subring_eq_subfield_generated(),
-      finite_extension(),
-      field_extension(),
+      thm_store.get("FINITE_FINITELY_GENERATED_ALGEBRAIC_EXTENSION"),
+      @sets.thm("SUBSET"),
+      thm_store.get("SUBRING_EQ_SUBFIELD_GENERATED"),
+      thm_store.get("finite_extension"),
+      thm_store.get("field_extension"),
     ]),
   )
-  let t3278 = @simp.rewrite_tac(@list.List([finitely_generated_extension()]))
+  let t3278 = @simp.rewrite_tac(@list.List([thm_store.get("finitely_generated_extension")]))
   let t3277 = @tactics.disch_then(
     @tactics.conjuncts_then2(
       fn(
@@ -33176,11 +31778,11 @@ fn step_230() -> Unit raise {
       @tactics.strip_assume_tac,
     ),
   )
-  let t3273 = @simp.rewrite_tac(@list.List([algebraic_extension()]))
+  let t3273 = @simp.rewrite_tac(@list.List([thm_store.get("algebraic_extension")]))
   let t3272 = @simp.simp_tac(
     @list.List([
-      finite_imp_algebraic_extension(),
-      finite_imp_finitely_generated_extension(),
+      thm_store.get("FINITE_IMP_ALGEBRAIC_EXTENSION"),
+      thm_store.get("FINITE_IMP_FINITELY_GENERATED_EXTENSION"),
     ]),
   )
   let t3280 = @tactics.then_tac(
@@ -33211,19 +31813,13 @@ fn step_230() -> Unit raise {
 }
 
 ///|
-/// `FINITE_EQ_FINITELY_GENERATED_ALGEBRAIC_EXTENSION`
-pub fn finite_eq_finitely_generated_algebraic_extension() -> @kernel.Thm {
-  thm_store.get("FINITE_EQ_FINITELY_GENERATED_ALGEBRAIC_EXTENSION")
-}
-
-///|
 /// ALGEBRAIC_FROM_SUBRING_GENERATED
 fn step_231() -> Unit raise {
   let t3308 = @meson.asm_meson_tac(
-    @list.List([field_extension_imp_homomorphism()]),
+    @list.List([thm_store.get("FIELD_EXTENSION_IMP_HOMOMORPHISM")]),
   )
   let t3307 = @tactics.match_mp_tac(
-    @ringtheory.poly_extend_into_subring_generated(),
+    @ringtheory.thm("POLY_EXTEND_INTO_SUBRING_GENERATED"),
   )
   let t3306 = @tactics.conv_tac(@equal.sym_conv)
   let t3305 = @tactics.first_x_assum(fn(
@@ -33260,14 +31856,14 @@ fn step_231() -> Unit raise {
   })
   let t3299 = @simp.asm_rewrite_tac(@list.List([]))
   let t3298 = @simp.rewrite_tac(
-    @list.List([@ringtheory.subring_generated_v1()]),
+    @list.List([@ringtheory.thm("SUBRING_GENERATED")]),
   )
   let t3297 = @tactics.x_gen_tac(@term_syntax.parse_term("(p : ((Unit) -> Num) -> A)"))
-  let t3296 = @tactics.match_mp_tac(@theorems.mono_exists())
+  let t3296 = @tactics.match_mp_tac(@theorems.thm("MONO_EXISTS"))
   let t3295 = @simp.asm_rewrite_tac(@list.List([]))
   let t3292 = @drule.match_mp(
-    @simp.rewrite_rule(@list.List([@sets.subset()]))(
-      @ringtheory.ring_carrier_subring_generated_subset(),
+    @simp.rewrite_rule(@list.List([@sets.thm("SUBSET")]))(
+      @ringtheory.thm("RING_CARRIER_SUBRING_GENERATED_SUBSET"),
     ),
   )
   let t3294 = @tactics.first_assum(fn(
@@ -33436,7 +32032,7 @@ fn step_231() -> Unit raise {
       ),
     ),
   )
-  let t3281 = @simp.rewrite_tac(@list.List([algebraic_over()]))
+  let t3281 = @simp.rewrite_tac(@list.List([thm_store.get("algebraic_over")]))
   let t3309 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -33486,18 +32082,12 @@ fn step_231() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAIC_FROM_SUBRING_GENERATED`
-pub fn algebraic_from_subring_generated() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_FROM_SUBRING_GENERATED")
-}
-
-///|
 /// ALGEBRAIC_EXTENSION_ISOMORPHISM
 fn step_232() -> Unit raise {
   let t3310 = @meson.meson_tac(
     @list.List([
-      finite_extension_isomorphism(),
-      finite_imp_algebraic_extension(),
+      thm_store.get("FINITE_EXTENSION_ISOMORPHISM"),
+      thm_store.get("FINITE_IMP_ALGEBRAIC_EXTENSION"),
     ]),
   )
   thm_store.set("ALGEBRAIC_EXTENSION_ISOMORPHISM",
@@ -33509,20 +32099,14 @@ fn step_232() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAIC_EXTENSION_ISOMORPHISM`
-pub fn algebraic_extension_isomorphism() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_EXTENSION_ISOMORPHISM")
-}
-
-///|
 /// ALGEBRAIC_EXTENSION_REFL
 fn step_233() -> Unit raise {
   let t3311 = @meson.meson_tac(
     @list.List([
-      algebraic_extension_v1(),
-      field_extension(),
-      algebraic_extension_isomorphism(),
-      @ringtheory.ring_isomorphism_i(),
+      thm_store.get("ALGEBRAIC_EXTENSION"),
+      thm_store.get("field_extension"),
+      thm_store.get("ALGEBRAIC_EXTENSION_ISOMORPHISM"),
+      @ringtheory.thm("RING_ISOMORPHISM_I"),
     ]),
   )
   thm_store.set("ALGEBRAIC_EXTENSION_REFL",
@@ -33534,30 +32118,24 @@ fn step_233() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAIC_EXTENSION_REFL`
-pub fn algebraic_extension_refl() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_EXTENSION_REFL")
-}
-
-///|
 /// ALGEBRAIC_EXTENSION_TRANS
 fn step_234() -> Unit raise {
   let t3385 = @simp.simp_tac(
     @list.List([
-      @ringtheory.monomial_deg_univariate(),
-      @arith.le_refl(),
-      @ringtheory.ring_0_in_subring_generated(),
+      @ringtheory.thm("MONOMIAL_DEG_UNIVARIATE"),
+      @arith.thm("LE_REFL"),
+      @ringtheory.thm("RING_0_IN_SUBRING_GENERATED"),
     ]),
   )
   let t3384 = @simp.simp_tac(
     @list.List([
-      @class.de_morgan_thm(),
-      @class.not_exists_thm(),
+      @class.thm("DE_MORGAN_THM"),
+      @class.thm("NOT_EXISTS_THM"),
       @class.taut(@term_syntax.parse_term("((p : Bool) || !(q : Bool)) == (q → p)")),
     ]),
   )
   let t3383 = @simp.asm_simp_tac(
-    @list.List([@ringtheory.poly_deg_ge_eq(), @ringtheory.ring_polynomial_v1()]),
+    @list.List([@ringtheory.thm("POLY_DEG_GE_EQ"), @ringtheory.thm("RING_POLYNOMIAL")]),
   )
   let t3386 = @tactics.then_tac(
     @tactics.then_tac(
@@ -33618,26 +32196,26 @@ fn step_234() -> Unit raise {
   let t3378 = @tactics.rule_assum_tac(
     @simp.rewrite_rule(
       @list.List([
-        field_extension(),
-        @ringtheory.ring_monomorphism(),
-        @ringtheory.ring_homomorphism(),
+        thm_store.get("field_extension"),
+        @ringtheory.thm("ring_monomorphism"),
+        @ringtheory.thm("ring_homomorphism"),
       ]),
     ),
   )
   let t3377 = @list.List([
     @tactics.all_tac,
-    @meson.asm_meson_tac(@list.List([@ringtheory.poly_monomial_in_carrier()])),
+    @meson.asm_meson_tac(@list.List([@ringtheory.thm("POLY_MONOMIAL_IN_CARRIER")])),
   ])
   let t3376 = @simp.rewrite_tac(
     @list.List([
-      @sets.subset(),
-      @sets.forall_in_gspec(),
-      @sets.forall_in_image(),
+      @sets.thm("SUBSET"),
+      @sets.thm("FORALL_IN_GSPEC"),
+      @sets.thm("FORALL_IN_IMAGE"),
     ]),
   )
   let t3374 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
   let t3375 = @list.List([
-    @simp.rewrite_tac(@list.List([@sets.union_subset()])),
+    @simp.rewrite_tac(@list.List([@sets.thm("UNION_SUBSET")])),
     t3374,
   ])
   let t3387 = @list.List([
@@ -33648,7 +32226,7 @@ fn step_234() -> Unit raise {
             @tactics.then_tac(
               @tactics.thenl(
                 @tactics.then_tac(
-                  @tactics.match_mp_tac(@ringtheory.subring_generated_inc()),
+                  @tactics.match_mp_tac(@ringtheory.thm("SUBRING_GENERATED_INC")),
                   @tactics.conj_tac,
                 ),
                 t3375,
@@ -33669,49 +32247,49 @@ fn step_234() -> Unit raise {
     @term_syntax.parse_term("(m : Num) <= poly_deg((l : Ring[B]), (p : ((Unit) -> Num) -> B))"),
   )
   let t3372 = @tactics.x_gen_tac(@term_syntax.parse_term("(m : Num)"))
-  let t3371 = @simp.rewrite_tac(@list.List([@ringtheory.forall_fun_from_1()]))
+  let t3371 = @simp.rewrite_tac(@list.List([@ringtheory.thm("FORALL_FUN_FROM_1")]))
   let t3370 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.ring_carrier_poly_subring_generated(),
-      @sets.in_elim_thm(),
-      @ringtheory.subring_subring_generated(),
-      @sets.in_inter(),
+      @ringtheory.thm("RING_CARRIER_POLY_SUBRING_GENERATED"),
+      @sets.thm("IN_ELIM_THM"),
+      @ringtheory.thm("SUBRING_SUBRING_GENERATED"),
+      @sets.thm("IN_INTER"),
     ]),
   )
   let t3369 = @simp.once_rewrite_tac(
     @list.List([
-      @equal.gsym(@ringtheory.subring_generated_by_subring_generated()),
+      @equal.gsym(@ringtheory.thm("SUBRING_GENERATED_BY_SUBRING_GENERATED")),
     ]),
   )
   let t3368 = @simp.asm_rewrite_tac(
-    @list.List([@ringtheory.poly_subring_generated_clauses()]),
+    @list.List([@ringtheory.thm("POLY_SUBRING_GENERATED_CLAUSES")]),
   )
   let t3367 = @simp.asm_rewrite_tac(
-    @list.List([@ringtheory.poly_extend_from_subring_generated()]),
+    @list.List([@ringtheory.thm("POLY_EXTEND_FROM_SUBRING_GENERATED")]),
   )
   let t3366 = @tactics.exists_tac(@term_syntax.parse_term("(p : ((Unit) -> Num) -> B)"))
-  let t3364 = @simp.asm_rewrite_tac(@list.List([algebraic_over()]))
+  let t3364 = @simp.asm_rewrite_tac(@list.List([thm_store.get("algebraic_over")]))
   let t3365 = @list.List([
     @meson.asm_meson_tac(
       @list.List([
-        field_extension_from_subring_generated(),
-        finite_extension(),
-        field_extension(),
+        thm_store.get("FIELD_EXTENSION_FROM_SUBRING_GENERATED"),
+        thm_store.get("finite_extension"),
+        thm_store.get("field_extension"),
       ]),
     ),
     t3364,
   ])
-  let t3363 = @tactics.match_mp_tac(finite_simple_algebraic_extension())
+  let t3363 = @tactics.match_mp_tac(thm_store.get("FINITE_SIMPLE_ALGEBRAIC_EXTENSION"))
   let t3361 = @meson.asm_meson_tac(
-    @list.List([@ringtheory.poly_monomial_in_carrier()]),
+    @list.List([@ringtheory.thm("POLY_MONOMIAL_IN_CARRIER")]),
   )
   let t3360 = @tactics.first_x_assum(@tactics.match_mp_tac)
   let t3359 = @tactics.repeat_tac(@tactics.strip_tac)
   let t3358 = @simp.simp_tac(
-    @list.List([@sets.finite_image(), @sets.finite_numseg_le()]),
+    @list.List([@sets.thm("FINITE_IMAGE"), @sets.thm("FINITE_NUMSEG_LE")]),
   )
-  let t3357 = @simp.once_rewrite_tac(@list.List([@sets.simple_image_gen()]))
-  let t3356 = @simp.asm_rewrite_tac(@list.List([@sets.forall_in_gspec()]))
+  let t3357 = @simp.once_rewrite_tac(@list.List([@sets.thm("SIMPLE_IMAGE_GEN")]))
+  let t3356 = @simp.asm_rewrite_tac(@list.List([@sets.thm("FORALL_IN_GSPEC")]))
   let t3362 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(
@@ -33720,7 +32298,7 @@ fn step_234() -> Unit raise {
             @tactics.then_tac(
               @tactics.then_tac(
                 @tactics.match_mp_tac(
-                  finite_finitely_generated_algebraic_extension(),
+                  thm_store.get("FINITE_FINITELY_GENERATED_ALGEBRAIC_EXTENSION"),
                 ),
                 t3356,
               ),
@@ -33743,26 +32321,26 @@ fn step_234() -> Unit raise {
   let t3352 = @tactics.rule_assum_tac(
     @simp.rewrite_rule(
       @list.List([
-        field_extension(),
-        @ringtheory.ring_monomorphism(),
-        @ringtheory.ring_homomorphism(),
+        thm_store.get("field_extension"),
+        @ringtheory.thm("ring_monomorphism"),
+        @ringtheory.thm("ring_homomorphism"),
       ]),
     ),
   )
   let t3351 = @simp.simp_tac(
     @list.List([
-      @sets.image_subset(),
-      @ringtheory.ring_carrier_subring_generated_subset(),
+      @sets.thm("IMAGE_SUBSET"),
+      @ringtheory.thm("RING_CARRIER_SUBRING_GENERATED_SUBSET"),
     ]),
   )
   let t3349 = @term_syntax.parse_term("IMAGE((g : (B) -> C), ring_carrier((l : Ring[B])))")
-  let t3350 = @tactics.trans_tac(@sets.subset_trans())(t3349)
+  let t3350 = @tactics.trans_tac(@sets.thm("SUBSET_TRANS"))(t3349)
   let t3348 = @simp.asm_rewrite_tac(
-    @list.List([@sets.insert_subset(), @sets.in_insert()]),
+    @list.List([@sets.thm("INSERT_SUBSET"), @sets.thm("IN_INSERT")]),
   )
-  let t3347 = @tactics.match_mp_tac(@ringtheory.subring_generated_inc())
+  let t3347 = @tactics.match_mp_tac(@ringtheory.thm("SUBRING_GENERATED_INC"))
   let t3346 = @simp.rewrite_tac(
-    @list.List([algebraic_from_subring_generated()]),
+    @list.List([thm_store.get("ALGEBRAIC_FROM_SUBRING_GENERATED")]),
   )
   let t3345 = @tactics.match_mp_tac(
     @class.taut(
@@ -33839,9 +32417,9 @@ fn step_234() -> Unit raise {
     })(((x3342 : @kernel.Thm) => @bool.spec(t3341, x3342))(x3343))
   })
   let t3337 = @simp.rewrite_tac(
-    @list.List([algebraic_extension(), @theorems.right_and_forall_thm()]),
+    @list.List([thm_store.get("algebraic_extension"), @theorems.thm("RIGHT_AND_FORALL_THM")]),
   )
-  let t3335 = @drule.match_mp(finite_imp_algebraic_extension())
+  let t3335 = @drule.match_mp(thm_store.get("FINITE_IMP_ALGEBRAIC_EXTENSION"))
   let t3354 = @list.List([
     @tactics.all_tac,
     @tactics.then_tac(
@@ -33966,15 +32544,15 @@ fn step_234() -> Unit raise {
   let t3331 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(f : (A) -> B)"), t3330, t3329, t3328, t3327]),
-      finite_extension_trans(),
+      thm_store.get("FINITE_EXTENSION_TRANS"),
     ),
   )
   let t3326 = @tactics.x_gen_tac(@term_syntax.parse_term("(p : ((Unit) -> Num) -> B)"))
   let t3325 = @simp.asm_rewrite_tac(
-    @list.List([@theorems.left_imp_exists_thm()]),
+    @list.List([@theorems.thm("LEFT_IMP_EXISTS_THM")]),
   )
   let t3321 = @term_syntax.parse_term("(z : C)")
-  let t3319 = @simp.rewrite_rule(@list.List([algebraic_over()]))
+  let t3319 = @simp.rewrite_rule(@list.List([thm_store.get("algebraic_over")]))
   let t3324 = @tactics.first_x_assum(fn(
     x3323 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -34067,13 +32645,13 @@ fn step_234() -> Unit raise {
   })
   let t3315 = @tactics.x_gen_tac(@term_syntax.parse_term("(z : C)"))
   let t3314 = @list.List([
-    @meson.asm_meson_tac(@list.List([field_extension_trans()])),
+    @meson.asm_meson_tac(@list.List([thm_store.get("FIELD_EXTENSION_TRANS")])),
     @tactics.disch_tac,
   ])
   let t3313 = @tactics.match_mp_tac(
     @class.taut(@term_syntax.parse_term("(p : Bool) && (p → (q : Bool)) → p && q")),
   )
-  let t3312 = @simp.rewrite_tac(@list.List([algebraic_extension()]))
+  let t3312 = @simp.rewrite_tac(@list.List([thm_store.get("algebraic_extension")]))
   let t3388 = @tactics.thenl(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -34173,19 +32751,13 @@ fn step_234() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAIC_EXTENSION_TRANS`
-pub fn algebraic_extension_trans() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_EXTENSION_TRANS")
-}
-
-///|
 /// ALGEBRAIC_EXTENSION_TRANS_EQ
 fn step_235() -> Unit raise {
-  let t3457 = @simp.rewrite_tac(@list.List([@trivia.o_assoc()]))
+  let t3457 = @simp.rewrite_tac(@list.List([@trivia.thm("o_ASSOC")]))
   let t3456 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.poly_extend_evaluate(),
-      field_extension_imp_homomorphism(),
+      @ringtheory.thm("POLY_EXTEND_EVALUATE"),
+      thm_store.get("FIELD_EXTENSION_IMP_HOMOMORPHISM"),
     ]),
   )
   let t3458 = @tactics.then_tac(
@@ -34228,17 +32800,17 @@ fn step_235() -> Unit raise {
   )
   let t3459 = @meson.asm_meson_tac(
     @list.List([
-      @ringtheory.poly_eq_0_monomorphic_image(),
-      @ringtheory.ring_polynomial_v1(),
-      @ringtheory.poly_clauses(),
-      field_extension_imp_monomorphism(),
+      @ringtheory.thm("POLY_EQ_0_MONOMORPHIC_IMAGE"),
+      @ringtheory.thm("RING_POLYNOMIAL"),
+      @ringtheory.thm("POLY_CLAUSES"),
+      thm_store.get("FIELD_EXTENSION_IMP_MONOMORPHISM"),
     ]),
   )
   let t3460 = @list.List([
     @meson.asm_meson_tac(
       @list.List([
-        @ringtheory.in_ring_polynomial_carrier_compose(),
-        field_extension_imp_homomorphism(),
+        @ringtheory.thm("IN_RING_POLYNOMIAL_CARRIER_COMPOSE"),
+        thm_store.get("FIELD_EXTENSION_IMP_HOMOMORPHISM"),
       ]),
     ),
     t3459,
@@ -34350,9 +32922,9 @@ fn step_235() -> Unit raise {
   )
   let t3437 = @meson.asm_meson_tac(
     @list.List([
-      @ringtheory.poly_eval_v1(),
-      @ringtheory.ring_monomorphism_alt(),
-      field_extension_imp_monomorphism(),
+      @ringtheory.thm("POLY_EVAL"),
+      @ringtheory.thm("RING_MONOMORPHISM_ALT"),
+      thm_store.get("FIELD_EXTENSION_IMP_MONOMORPHISM"),
     ]),
   )
   let t3438 = @tactics.then_tac(
@@ -34429,14 +33001,14 @@ fn step_235() -> Unit raise {
   let t3439 = @list.List([
     @meson.asm_meson_tac(
       @list.List([
-        @ringtheory.in_ring_polynomial_carrier_compose(),
-        field_extension_imp_homomorphism(),
+        @ringtheory.thm("IN_RING_POLYNOMIAL_CARRIER_COMPOSE"),
+        thm_store.get("FIELD_EXTENSION_IMP_HOMOMORPHISM"),
       ]),
     ),
     t3438,
   ])
   let t3432 = @simp.asm_simp_tac(
-    @list.List([field_extension_imp_homomorphism()]),
+    @list.List([thm_store.get("FIELD_EXTENSION_IMP_HOMOMORPHISM")]),
   )
   let t3427 = @term_syntax.parse_term("o((f : (A) -> B), (p : ((Unit) -> Num) -> A))")
   let t3428 = @term_syntax.parse_term("(g : (B) -> C)")
@@ -34445,12 +33017,12 @@ fn step_235() -> Unit raise {
   let t3431 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(l : Ring[B])"), t3430, t3429, t3428, t3427]),
-      @ringtheory.poly_eval_homomorphic_image(),
+      @ringtheory.thm("POLY_EVAL_HOMOMORPHIC_IMAGE"),
     ),
   )
-  let t3425 = @equal.gsym(@ringtheory.poly_eval())
+  let t3425 = @equal.gsym(@ringtheory.thm("poly_eval"))
   let t3426 = @simp.rewrite_tac(
-    @list.List([@equal.gsym(@trivia.o_assoc()), t3425]),
+    @list.List([@equal.gsym(@trivia.thm("o_ASSOC")), t3425]),
   )
   let t3424 = @tactics.repeat_tac(
     @tactics.disch_then(
@@ -34552,14 +33124,14 @@ fn step_235() -> Unit raise {
   )
   let t3417 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.poly_extend_evaluate(),
-      field_extension_imp_homomorphism(),
+      @ringtheory.thm("POLY_EXTEND_EVALUATE"),
+      thm_store.get("FIELD_EXTENSION_IMP_HOMOMORPHISM"),
     ]),
   )
   let t3416 = @tactics.x_gen_tac(@term_syntax.parse_term("(p : ((Unit) -> Num) -> A)"))
-  let t3414 = @tactics.match_mp_tac(@theorems.mono_exists())
+  let t3414 = @tactics.match_mp_tac(@theorems.thm("MONO_EXISTS"))
   let t3413 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
-  let t3411 = @drule.match_mp(field_extension_imp_subset())
+  let t3411 = @drule.match_mp(thm_store.get("FIELD_EXTENSION_IMP_SUBSET"))
   let t3415 = @list.List([
     @tactics.then_tac(
       @tactics.repeat_tac(
@@ -34868,8 +33440,8 @@ fn step_235() -> Unit raise {
       },
     ),
   )
-  let t3390 = @simp.asm_rewrite_tac(@list.List([algebraic_extension_v1()]))
-  let t3389 = @simp.rewrite_tac(@list.List([algebraic_extension_trans()]))
+  let t3390 = @simp.asm_rewrite_tac(@list.List([thm_store.get("ALGEBRAIC_EXTENSION")]))
+  let t3389 = @simp.rewrite_tac(@list.List([thm_store.get("ALGEBRAIC_EXTENSION_TRANS")]))
   let t3463 = @tactics.thenl(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -34898,32 +33470,26 @@ fn step_235() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAIC_EXTENSION_TRANS_EQ`
-pub fn algebraic_extension_trans_eq() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_EXTENSION_TRANS_EQ")
-}
-
-///|
 /// CARD_LE_ALGEBRAIC_EXTENSION
 fn step_236() -> Unit raise {
   let t3524 = @meson.asm_meson_tac(
-    @list.List([@ringtheory.ring_monomorphism_eq_0()]),
+    @list.List([@ringtheory.thm("RING_MONOMORPHISM_EQ_0")]),
   )
   let t3523 = @tactics.rule_assum_tac(
     @simp.rewrite_rule(
       @list.List([
-        @ringtheory.poly_ring_v1(),
-        @ringtheory.ring_polynomial(),
-        @ringtheory.ring_powerseries(),
-        @sets.in_elim_thm(),
+        @ringtheory.thm("POLY_RING"),
+        @ringtheory.thm("ring_polynomial"),
+        @ringtheory.thm("ring_powerseries"),
+        @sets.thm("IN_ELIM_THM"),
       ]),
     ),
   )
   let t3522 = @simp.rewrite_tac(
-    @list.List([@ringtheory.poly_ring_v1(), @ringtheory.poly_0_v1()]),
+    @list.List([@ringtheory.thm("POLY_RING"), @ringtheory.thm("POLY_0")]),
   )
   let t3521 = @simp.rewrite_tac(
-    @list.List([@class.contrapos_thm(), @class.fun_eq_thm(), @trivia.o_thm()]),
+    @list.List([@class.thm("CONTRAPOS_THM"), @class.thm("FUN_EQ_THM"), @trivia.thm("o_THM")]),
   )
   let t3519 = @tactics.first_x_assum(fn(
     x3518 : @kernel.Thm,
@@ -35009,25 +33575,25 @@ fn step_236() -> Unit raise {
   let t3520 = @list.List([
     @meson.asm_meson_tac(
       @list.List([
-        @ringtheory.in_ring_polynomial_carrier_compose(),
-        @ringtheory.ring_monomorphism(),
+        @ringtheory.thm("IN_RING_POLYNOMIAL_CARRIER_COMPOSE"),
+        @ringtheory.thm("ring_monomorphism"),
       ]),
     ),
     t3519,
   ])
   let t3509 = @simp.simp_tac(@list.List([]))
   let t3510 = @list.List([
-    @simp.asm_simp_tac(@list.List([@ringtheory.field_imp_integral_domain()])),
+    @simp.asm_simp_tac(@list.List([@ringtheory.thm("FIELD_IMP_INTEGRAL_DOMAIN")])),
     t3509,
   ])
   let t3504 = @drule.part_match(
     fn(x3503 : @kernel.Term) -> @kernel.Term raise {
       @equal.lhand(@kernel.rand(x3503))
     },
-    @ringtheory.poly_root_bound(),
+    @ringtheory.thm("POLY_ROOT_BOUND"),
   )
   let t3499 = @simp.asm_rewrite_tac(@list.List([]))
-  let t3498 = @tactics.match_mp_tac(@card.card_le_finite_infinite())
+  let t3498 = @tactics.match_mp_tac(@card.thm("CARD_LE_FINITE_INFINITE"))
   let t3525 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -35206,32 +33772,32 @@ fn step_236() -> Unit raise {
     t3524,
   )
   let t3497 = @meson.asm_meson_tac(
-    @list.List([@ringtheory.field_imp_nontrivial_ring()]),
+    @list.List([@ringtheory.thm("FIELD_IMP_NONTRIVIAL_RING")]),
   )
   let t3496 = @simp.asm_rewrite_tac(
-    @list.List([@cart.finite_1(), @sets.univ_not_empty()]),
+    @list.List([@cart.thm("FINITE_1"), @sets.thm("UNIV_NOT_EMPTY")]),
   )
-  let t3495 = @tactics.match_mp_tac(@ringtheory.card_eq_poly_ring_finite())
-  let t3494 = @tactics.match_mp_tac(@card.card_eq_imp_le())
+  let t3495 = @tactics.match_mp_tac(@ringtheory.thm("CARD_EQ_POLY_RING_FINITE"))
+  let t3494 = @tactics.match_mp_tac(@card.thm("CARD_EQ_IMP_LE"))
   let t3493 = @simp.asm_simp_tac(
     @list.List([
-      @card.card_mul2_absorb_le(),
-      @equal.gsym(@card.infinite_card_le()),
+      @card.thm("CARD_MUL2_ABSORB_LE"),
+      @equal.gsym(@card.thm("INFINITE_CARD_LE")),
     ]),
   )
   let t3491 = @term_syntax.parse_term("(op_star_us_c : ((A) -> Bool, (Num) -> Bool, (A, Num)) -> Bool)((ring_carrier : (Ring[A], A) -> Bool)((k : Ring[A])), (UNIV : (Num) -> Bool))")
-  let t3492 = @tactics.trans_tac(@card.card_le_trans())(t3491)
+  let t3492 = @tactics.trans_tac(@card.thm("CARD_LE_TRANS"))(t3491)
   let t3490 = @simp.simp_tac(
-    @list.List([@card.card_le_subset(), @sets.subset_restrict()]),
+    @list.List([@card.thm("CARD_LE_SUBSET"), @sets.thm("SUBSET_RESTRICT")]),
   )
   let t3488 = @term_syntax.parse_term("(ring_carrier : (Ring[((Unit) -> Num) -> A], ((Unit) -> Num) -> A) -> Bool)((poly_ring : (Ring[A], (Unit) -> Bool) -> Ring[((Unit) -> Num) -> A])((k : Ring[A]), (UNIV : (Unit) -> Bool)))")
-  let t3489 = @tactics.trans_tac(@card.card_le_trans())(t3488)
+  let t3489 = @tactics.trans_tac(@card.thm("CARD_LE_TRANS"))(t3488)
   let t3487 = @tactics.match_mp_tac(
-    @simp.rewrite_rule(@list.List([@theorems.imp_conj_alt()]))(
-      @card.card_le_trans(),
+    @simp.rewrite_rule(@list.List([@theorems.thm("IMP_CONJ_ALT")]))(
+      @card.thm("CARD_LE_TRANS"),
     ),
   )
-  let t3481 = @drule.part_match(@equal.lhand, @card.card_le_image())
+  let t3481 = @drule.part_match(@equal.lhand, @card.thm("CARD_LE_IMAGE"))
   let t3526 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(
@@ -35244,7 +33810,7 @@ fn step_236() -> Unit raise {
                     @tactics.then_tac(
                       @tactics.then_tac(
                         @simp.once_rewrite_tac(
-                          @list.List([@sets.simple_image_gen()]),
+                          @list.List([@sets.thm("SIMPLE_IMAGE_GEN")]),
                         ),
                         fn(
                           x3486 : (
@@ -35469,15 +34035,15 @@ fn step_236() -> Unit raise {
     ),
     t3525,
   ])
-  let t3477 = @simp.asm_rewrite_tac(@list.List([@sets.forall_in_gspec()]))
+  let t3477 = @simp.asm_rewrite_tac(@list.List([@sets.thm("FORALL_IN_GSPEC")]))
   let t3476 = @tactics.rule_assum_tac(
     @simp.rewrite_rule(
-      @list.List([algebraic_extension_v1(), field_extension()]),
+      @list.List([thm_store.get("ALGEBRAIC_EXTENSION"), thm_store.get("field_extension")]),
     ),
   )
-  let t3474 = @tactics.match_mp_tac(@card.card_le_unions())
+  let t3474 = @tactics.match_mp_tac(@card.thm("CARD_LE_UNIONS"))
   let t3473 = @sets.set_tac(@list.List([]))
-  let t3470 = @simp.rewrite_rule(@list.List([algebraic_extension_alt()]))
+  let t3470 = @simp.rewrite_rule(@list.List([thm_store.get("ALGEBRAIC_EXTENSION_ALT")]))
   let t3472 = @tactics.first_assum(fn(
     x3471 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -35570,13 +34136,13 @@ fn step_236() -> Unit raise {
   })
   let t3475 = @list.List([
     @tactics.then_tac(
-      @tactics.then_tac(@tactics.match_mp_tac(@card.card_le_subset()), t3472),
+      @tactics.then_tac(@tactics.match_mp_tac(@card.thm("CARD_LE_SUBSET")), t3472),
       t3473,
     ),
     t3474,
   ])
   let t3464 = @term_syntax.parse_term("UNIONS({{(x : B) | IN(x, ring_carrier((l : Ring[B]))) && poly_eval(l, o((f : (A) -> B), (p : ((Unit) -> Num) -> A)), x) == ring_0(l)} | IN(p, ring_carrier(poly_ring((k : Ring[A]), UNIV))) && !(p == ring_0(poly_ring(k, UNIV)))})")
-  let t3465 = @tactics.trans_tac(@card.card_le_trans())(t3464)
+  let t3465 = @tactics.trans_tac(@card.thm("CARD_LE_TRANS"))(t3464)
   let t3527 = @tactics.thenl(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -35605,26 +34171,20 @@ fn step_236() -> Unit raise {
 }
 
 ///|
-/// `CARD_LE_ALGEBRAIC_EXTENSION`
-pub fn card_le_algebraic_extension() -> @kernel.Thm {
-  thm_store.get("CARD_LE_ALGEBRAIC_EXTENSION")
-}
-
-///|
 /// CARD_EQ_ALGEBRAIC_EXTENSION
 fn step_237() -> Unit raise {
   let t3547 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
   let t3546 = @tactics.rule_assum_tac(
     @simp.rewrite_rule(
       @list.List([
-        @ringtheory.ring_monomorphism(),
-        @ringtheory.ring_homomorphism(),
+        @ringtheory.thm("ring_monomorphism"),
+        @ringtheory.thm("ring_homomorphism"),
       ]),
     ),
   )
   let t3545 = @tactics.exists_tac(@term_syntax.parse_term("(h : (A) -> B)"))
-  let t3544 = @simp.rewrite_tac(@list.List([@sets.le_c()]))
-  let t3541 = @drule.match_mp(field_extension_imp_monomorphism())
+  let t3544 = @simp.rewrite_tac(@list.List([@sets.thm("le_c")]))
+  let t3541 = @drule.match_mp(thm_store.get("FIELD_EXTENSION_IMP_MONOMORPHISM"))
   let t3543 = @tactics.first_x_assum(fn(
     x3542 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -35693,7 +34253,7 @@ fn step_237() -> Unit raise {
       }
     })(t3541(x3542))
   })
-  let t3536 = @drule.match_mp(algebraic_imp_field_extension())
+  let t3536 = @drule.match_mp(thm_store.get("ALGEBRAIC_IMP_FIELD_EXTENSION"))
   let t3548 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -35777,7 +34337,7 @@ fn step_237() -> Unit raise {
     ),
     t3547,
   )
-  let t3532 = @simp.asm_rewrite_tac(@list.List([@card.card_le_refl()]))
+  let t3532 = @simp.asm_rewrite_tac(@list.List([@card.thm("CARD_LE_REFL")]))
   let t3529 = @term_syntax.parse_term("ring_carrier((k : Ring[A]))")
   let t3530 = @term_syntax.parse_term("(l : Ring[B])")
   let t3531 = @term_syntax.parse_term("(k : Ring[A])")
@@ -35786,7 +34346,7 @@ fn step_237() -> Unit raise {
       @tactics.mp_tac(
         @bool.ispecl(
           @list.List([@term_syntax.parse_term("(h : (A) -> B)"), t3531, t3530, t3529]),
-          card_le_algebraic_extension(),
+          thm_store.get("CARD_LE_ALGEBRAIC_EXTENSION"),
         ),
       ),
       t3532,
@@ -35796,7 +34356,7 @@ fn step_237() -> Unit raise {
   let t3528 = @tactics.repeat_tac(@tactics.strip_tac)
   let t3550 = @tactics.thenl(
     @tactics.then_tac(
-      @simp.rewrite_tac(@list.List([@equal.gsym(@card.card_le_antisym())])),
+      @simp.rewrite_tac(@list.List([@equal.gsym(@card.thm("CARD_LE_ANTISYM"))])),
       t3528,
     ),
     t3549,
@@ -35810,12 +34370,6 @@ fn step_237() -> Unit raise {
 }
 
 ///|
-/// `CARD_EQ_ALGEBRAIC_EXTENSION`
-pub fn card_eq_algebraic_extension() -> @kernel.Thm {
-  thm_store.get("CARD_EQ_ALGEBRAIC_EXTENSION")
-}
-
-///|
 /// RING_AUTOMORPHISM_OF_ALGEBRAIC_EXTENSION
 fn step_238() -> Unit raise {
   let t3619 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
@@ -35823,8 +34377,8 @@ fn step_238() -> Unit raise {
     @tactics.rule_assum_tac(
       @simp.rewrite_rule(
         @list.List([
-          @ringtheory.ring_monomorphism(),
-          @ringtheory.ring_homomorphism(),
+          @ringtheory.thm("ring_monomorphism"),
+          @ringtheory.thm("ring_homomorphism"),
         ]),
       ),
     ),
@@ -35833,7 +34387,7 @@ fn step_238() -> Unit raise {
   let t3617 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
   let t3616 = @simp.asm_simp_tac(@list.List([]))
   let t3615 = @tactics.exists_tac(@term_syntax.parse_term("(UNIV : (Unit) -> Bool)"))
-  let t3613 = @tactics.match_mp_tac(@ringtheory.poly_extend_eq())
+  let t3613 = @tactics.match_mp_tac(@ringtheory.thm("POLY_EXTEND_EQ"))
   let t3614 = @list.List([@tactics.asm_tac(@sets.set_tac)(@list.List([])), t3613])
   let t3612 = @tactics.disch_then(fn(
     x3609 : @kernel.Thm,
@@ -35885,18 +34439,18 @@ fn step_238() -> Unit raise {
   let t3607 = @tactics.rule_assum_tac(
     @simp.rewrite_rule(
       @list.List([
-        @ringtheory.ring_monomorphism(),
-        @ringtheory.ring_homomorphism(),
+        @ringtheory.thm("ring_monomorphism"),
+        @ringtheory.thm("ring_homomorphism"),
       ]),
     ),
   )
   let t3606 = @simp.asm_rewrite_tac(
-    @list.List([@sets.subset(), @sets.forall_in_image()]),
+    @list.List([@sets.thm("SUBSET"), @sets.thm("FORALL_IN_IMAGE")]),
   )
   let t3605 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.ring_monomorphism_imp_homomorphism(),
-      @trivia.o_def(),
+      @ringtheory.thm("RING_MONOMORPHISM_IMP_HOMOMORPHISM"),
+      @trivia.thm("o_DEF"),
     ]),
   )
   let t3597 = @term_syntax.parse_term("(p : ((Unit) -> Num) -> A)")
@@ -35918,13 +34472,13 @@ fn step_238() -> Unit raise {
         t3598,
         t3597,
       ]),
-      @ringtheory.poly_extend_homomorphic_image(),
+      @ringtheory.thm("POLY_EXTEND_HOMOMORPHIC_IMAGE"),
     ),
   )
-  let t3596 = @simp.rewrite_tac(@list.List([@sets.in_elim_thm()]))
+  let t3596 = @simp.rewrite_tac(@list.List([@sets.thm("IN_ELIM_THM")]))
   let t3595 = @tactics.x_gen_tac(@term_syntax.parse_term("(y : B)"))
   let t3594 = @simp.rewrite_tac(
-    @list.List([@sets.subset(), @sets.forall_in_image()]),
+    @list.List([@sets.thm("SUBSET"), @sets.thm("FORALL_IN_IMAGE")]),
   )
   let t3618 = @tactics.then_tac(
     @tactics.then_tac(
@@ -35972,12 +34526,12 @@ fn step_238() -> Unit raise {
   let t3593 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
   let t3592 = @simp.rewrite_tac(
     @list.List([
-      @ringtheory.ring_monomorphism_alt_eq(),
-      @ringtheory.ring_homomorphism(),
+      @ringtheory.thm("RING_MONOMORPHISM_ALT_EQ"),
+      @ringtheory.thm("ring_homomorphism"),
     ]),
   )
   let t3591 = @simp.asm_simp_tac(
-    @list.List([@ringtheory.field_imp_integral_domain()]),
+    @list.List([@ringtheory.thm("FIELD_IMP_INTEGRAL_DOMAIN")]),
   )
   let t3587 = @term_syntax.parse_term("(UNIV : (Unit) -> Bool)")
   let t3588 = @term_syntax.parse_term("(h : (A) -> B)")
@@ -35985,7 +34539,7 @@ fn step_238() -> Unit raise {
   let t3590 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(k : Ring[A])"), t3589, t3588, t3587]),
-      @ringtheory.ring_monomorphism_poly_rings(),
+      @ringtheory.thm("RING_MONOMORPHISM_POLY_RINGS"),
     ),
   )
   let t3586 = @list.List([@tactics.all_tac, @meson.meson_tac(@list.List([]))])
@@ -35993,13 +34547,13 @@ fn step_238() -> Unit raise {
     fn(x3580 : @kernel.Term) -> @kernel.Term raise {
       @equal.lhand(@kernel.rand(x3580))
     },
-    @ringtheory.poly_root_bound(),
+    @ringtheory.thm("POLY_ROOT_BOUND"),
   )
   let t3576 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.poly_extend_evaluate(),
-      @ringtheory.ring_monomorphism_imp_homomorphism(),
-      @equal.gsym(@ringtheory.poly_eval()),
+      @ringtheory.thm("POLY_EXTEND_EVALUATE"),
+      @ringtheory.thm("RING_MONOMORPHISM_IMP_HOMOMORPHISM"),
+      @equal.gsym(@ringtheory.thm("poly_eval")),
     ]),
   )
   let t3621 = @list.List([
@@ -36232,7 +34786,7 @@ fn step_238() -> Unit raise {
   let t3570 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(s : (B) -> Bool)"), t3569]),
-      @sets.surjective_iff_injective(),
+      @sets.thm("SURJECTIVE_IFF_INJECTIVE"),
     ),
   )
   let t3568 = @simp.abbrev_tac(
@@ -36244,7 +34798,7 @@ fn step_238() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x3564
     },
-    @list.List([field_extension()]),
+    @list.List([thm_store.get("field_extension")]),
   )
   let t3567 = @tactics.first_x_assum(fn(
     x3566 : @kernel.Thm,
@@ -36274,7 +34828,7 @@ fn step_238() -> Unit raise {
       @tactics.strip_assume_tac,
     ),
   )
-  let t3562 = @simp.asm_rewrite_tac(@list.List([algebraic_over()]))
+  let t3562 = @simp.asm_rewrite_tac(@list.List([thm_store.get("algebraic_over")]))
   let t3558 = @term_syntax.parse_term("(x : B)")
   let t3561 = @tactics.first_x_assum(fn(
     x3560 : @kernel.Thm,
@@ -36345,11 +34899,11 @@ fn step_238() -> Unit raise {
     })(((x3559 : @kernel.Thm) => @bool.spec(t3558, x3559))(x3560))
   })
   let t3554 = @tactics.x_gen_tac(@term_syntax.parse_term("(x : B)"))
-  let t3553 = @simp.rewrite_tac(@list.List([@sets.subset()]))
+  let t3553 = @simp.rewrite_tac(@list.List([@sets.thm("SUBSET")]))
   let t3552 = @simp.asm_rewrite_tac(
     @list.List([
-      @ringtheory.ring_isomorphism_monomorphism_alt(),
-      @ringtheory.ring_automorphism(),
+      @ringtheory.thm("RING_ISOMORPHISM_MONOMORPHISM_ALT"),
+      @ringtheory.thm("ring_automorphism"),
     ]),
   )
   let t3551 = @tactics.repeat_tac(@tactics.strip_tac)
@@ -36367,7 +34921,7 @@ fn step_238() -> Unit raise {
                         @tactics.then_tac(
                           @tactics.then_tac(
                             @simp.rewrite_tac(
-                              @list.List([algebraic_extension()]),
+                              @list.List([thm_store.get("algebraic_extension")]),
                             ),
                             t3551,
                           ),
@@ -36404,27 +34958,21 @@ fn step_238() -> Unit raise {
 }
 
 ///|
-/// `RING_AUTOMORPHISM_OF_ALGEBRAIC_EXTENSION`
-pub fn ring_automorphism_of_algebraic_extension() -> @kernel.Thm {
-  thm_store.get("RING_AUTOMORPHISM_OF_ALGEBRAIC_EXTENSION")
-}
-
-///|
 /// RING_AUTOMORPHISM_FROBENIUS_GEN
 fn step_239() -> Unit raise {
   let t3635 = @simp.asm_simp_tac(
-    @list.List([@equal.gsym(frobenius_fixed_field()), @sets.in_elim_thm()]),
+    @list.List([@equal.gsym(thm_store.get("FROBENIUS_FIXED_FIELD")), @sets.thm("IN_ELIM_THM")]),
   )
   let t3634 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.ring_monomorphism_frobenius(),
-      @ringtheory.field_imp_integral_domain(),
+      @ringtheory.thm("RING_MONOMORPHISM_FROBENIUS"),
+      @ringtheory.thm("FIELD_IMP_INTEGRAL_DOMAIN"),
     ]),
   )
   let t3633 = @simp.rewrite_tac(
-    @list.List([field_extension(), @trivia.i_thm()]),
+    @list.List([thm_store.get("field_extension"), @trivia.thm("I_THM")]),
   )
-  let t3630 = @simp.rewrite_rule(@list.List([algebraic_extension()]))
+  let t3630 = @simp.rewrite_rule(@list.List([thm_store.get("algebraic_extension")]))
   let t3632 = @tactics.first_x_assum(fn(
     x3631 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -36516,8 +35064,8 @@ fn step_239() -> Unit raise {
     })(t3630(x3631))
   })
   let t3623 = @drule.match_mp(
-    @simp.once_rewrite_rule(@list.List([@theorems.imp_conj()]))(
-      ring_automorphism_of_algebraic_extension(),
+    @simp.once_rewrite_rule(@list.List([@theorems.thm("IMP_CONJ")]))(
+      thm_store.get("RING_AUTOMORPHISM_OF_ALGEBRAIC_EXTENSION"),
     ),
   )
   let t3625 = @tactics.first_assum(fn(
@@ -36568,21 +35116,15 @@ fn step_239() -> Unit raise {
 }
 
 ///|
-/// `RING_AUTOMORPHISM_FROBENIUS_GEN`
-pub fn ring_automorphism_frobenius_gen() -> @kernel.Thm {
-  thm_store.get("RING_AUTOMORPHISM_FROBENIUS_GEN")
-}
-
-///|
 /// ALGEBRAIC_OVER_0
 fn step_240() -> Unit raise {
   let t3637 = @meson.meson_tac(
     @list.List([
-      algebraic_over_image(),
-      field_extension(),
-      @ringtheory.ring_monomorphism(),
-      @ringtheory.ring_homomorphism_0(),
-      @ringtheory.ring_0_v1(),
+      thm_store.get("ALGEBRAIC_OVER_IMAGE"),
+      thm_store.get("field_extension"),
+      @ringtheory.thm("ring_monomorphism"),
+      @ringtheory.thm("RING_HOMOMORPHISM_0"),
+      @ringtheory.thm("RING_0"),
     ]),
   )
   thm_store.set("ALGEBRAIC_OVER_0",
@@ -36594,21 +35136,15 @@ fn step_240() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAIC_OVER_0`
-pub fn algebraic_over_0() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_OVER_0")
-}
-
-///|
 /// ALGEBRAIC_OVER_1
 fn step_241() -> Unit raise {
   let t3638 = @meson.meson_tac(
     @list.List([
-      algebraic_over_image(),
-      field_extension(),
-      @ringtheory.ring_monomorphism(),
-      @ringtheory.ring_homomorphism_1(),
-      @ringtheory.ring_1_v1(),
+      thm_store.get("ALGEBRAIC_OVER_IMAGE"),
+      thm_store.get("field_extension"),
+      @ringtheory.thm("ring_monomorphism"),
+      @ringtheory.thm("RING_HOMOMORPHISM_1"),
+      @ringtheory.thm("RING_1"),
     ]),
   )
   thm_store.set("ALGEBRAIC_OVER_1",
@@ -36620,59 +35156,41 @@ fn step_241() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAIC_OVER_1`
-pub fn algebraic_over_1() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_OVER_1")
-}
-
-///|
-/// `ALGEBRAIC_OVER_NEG`
-pub fn algebraic_over_neg() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_OVER_NEG")
-}
-
-///|
-/// `ALGEBRAIC_OVER_INV`
-pub fn algebraic_over_inv() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_OVER_INV")
-}
-
-///|
 /// ALGEBRAIC_OVER_NEG, ALGEBRAIC_OVER_INV
 fn step_242() -> Unit raise {
   let t3664 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
   let t3663 = @tactics.rule_assum_tac(
     @simp.rewrite_rule(
       @list.List([
-        algebraic_over(),
-        field_extension(),
-        @ringtheory.ring_monomorphism(),
-        @ringtheory.ring_homomorphism(),
+        thm_store.get("algebraic_over"),
+        thm_store.get("field_extension"),
+        @ringtheory.thm("ring_monomorphism"),
+        @ringtheory.thm("ring_homomorphism"),
       ]),
     ),
   )
   let t3662 = @simp.asm_rewrite_tac(
     @list.List([
-      @sets.union_subset(),
-      @sets.insert_subset(),
-      @sets.empty_subset(),
-      @sets.in_union(),
-      @sets.in_insert(),
-      @sets.not_in_empty(),
+      @sets.thm("UNION_SUBSET"),
+      @sets.thm("INSERT_SUBSET"),
+      @sets.thm("EMPTY_SUBSET"),
+      @sets.thm("IN_UNION"),
+      @sets.thm("IN_INSERT"),
+      @sets.thm("NOT_IN_EMPTY"),
     ]),
   )
-  let t3661 = @tactics.match_mp_tac(@ringtheory.subring_generated_inc())
+  let t3661 = @tactics.match_mp_tac(@ringtheory.thm("SUBRING_GENERATED_INC"))
   let t3658 = @simp.asm_simp_tac(
     @list.List([
-      subfield_of(),
-      field_simple_algebraic_extension(),
-      @ringtheory.subring_subring_generated(),
-      @ringtheory.subring_generated_by_subring_generated(),
+      thm_store.get("subfield_of"),
+      thm_store.get("FIELD_SIMPLE_ALGEBRAIC_EXTENSION"),
+      @ringtheory.thm("SUBRING_SUBRING_GENERATED"),
+      @ringtheory.thm("SUBRING_GENERATED_BY_SUBRING_GENERATED"),
     ]),
   )
-  let t3659 = @tactics.then_tac(@tactics.match_mp_tac(in_subfield_inv()), t3658)
+  let t3659 = @tactics.then_tac(@tactics.match_mp_tac(thm_store.get("IN_SUBFIELD_INV")), t3658)
   let t3660 = @list.List([
-    @tactics.match_mp_tac(@ringtheory.ring_neg_in_subring_generated()),
+    @tactics.match_mp_tac(@ringtheory.thm("RING_NEG_IN_SUBRING_GENERATED")),
     t3659,
   ])
   let t3657 = @tactics.first_x_assum(@tactics.match_mp_tac)
@@ -36680,10 +35198,10 @@ fn step_242() -> Unit raise {
   let t3655 = @tactics.exists_tac(
     @term_syntax.parse_term("INSERT((a : B), IMAGE((h : (A) -> B), ring_carrier((k : Ring[A]))))"),
   )
-  let t3654 = @tactics.match_mp_tac(algebraic_from_subring_generated())
+  let t3654 = @tactics.match_mp_tac(thm_store.get("ALGEBRAIC_FROM_SUBRING_GENERATED"))
   let t3653 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t3652 = @simp.rewrite_tac(@list.List([algebraic_extension()]))
-  let t3649 = @drule.match_mp(finite_imp_algebraic_extension())
+  let t3652 = @simp.rewrite_tac(@list.List([thm_store.get("algebraic_extension")]))
+  let t3649 = @drule.match_mp(thm_store.get("FINITE_IMP_ALGEBRAIC_EXTENSION"))
   let t3651 = @tactics.disch_then(fn(
     x3650 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -36759,7 +35277,7 @@ fn step_242() -> Unit raise {
   let t3644 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(h : (A) -> B)"), t3643, t3642, t3641]),
-      finite_simple_algebraic_extension(),
+      thm_store.get("FINITE_SIMPLE_ALGEBRAIC_EXTENSION"),
     ),
   )
   let t3640 = @tactics.repeat_tac(@tactics.gen_tac)
@@ -36781,7 +35299,7 @@ fn step_242() -> Unit raise {
                                 @tactics.then_tac(
                                   @simp.rewrite_tac(
                                     @list.List([
-                                      @theorems.and_forall_thm(),
+                                      @theorems.thm("AND_FORALL_THM"),
                                       @class.taut(
                                         @term_syntax.parse_term("(((p : Bool) → (q : Bool)) && (p → (r : Bool))) == (p → q && r)"),
                                       ),
@@ -36856,45 +35374,33 @@ fn step_242() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAIC_OVER_ADD`
-pub fn algebraic_over_add() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_OVER_ADD")
-}
-
-///|
-/// `ALGEBRAIC_OVER_MUL`
-pub fn algebraic_over_mul() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_OVER_MUL")
-}
-
-///|
 /// ALGEBRAIC_OVER_ADD, ALGEBRAIC_OVER_MUL
 fn step_243() -> Unit raise {
   let t3692 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
   let t3691 = @tactics.rule_assum_tac(
     @simp.rewrite_rule(
       @list.List([
-        algebraic_over(),
-        field_extension(),
-        @ringtheory.ring_monomorphism(),
-        @ringtheory.ring_homomorphism(),
+        thm_store.get("algebraic_over"),
+        thm_store.get("field_extension"),
+        @ringtheory.thm("ring_monomorphism"),
+        @ringtheory.thm("ring_homomorphism"),
       ]),
     ),
   )
   let t3690 = @simp.asm_rewrite_tac(
     @list.List([
-      @sets.union_subset(),
-      @sets.insert_subset(),
-      @sets.empty_subset(),
-      @sets.in_union(),
-      @sets.in_insert(),
-      @sets.not_in_empty(),
+      @sets.thm("UNION_SUBSET"),
+      @sets.thm("INSERT_SUBSET"),
+      @sets.thm("EMPTY_SUBSET"),
+      @sets.thm("IN_UNION"),
+      @sets.thm("IN_INSERT"),
+      @sets.thm("NOT_IN_EMPTY"),
     ]),
   )
-  let t3689 = @tactics.match_mp_tac(@ringtheory.subring_generated_inc())
-  let t3687 = @tactics.match_mp_tac(@ringtheory.ring_mul_in_subring_generated())
+  let t3689 = @tactics.match_mp_tac(@ringtheory.thm("SUBRING_GENERATED_INC"))
+  let t3687 = @tactics.match_mp_tac(@ringtheory.thm("RING_MUL_IN_SUBRING_GENERATED"))
   let t3688 = @list.List([
-    @tactics.match_mp_tac(@ringtheory.ring_add_in_subring_generated()),
+    @tactics.match_mp_tac(@ringtheory.thm("RING_ADD_IN_SUBRING_GENERATED")),
     t3687,
   ])
   let t3686 = @tactics.first_x_assum(@tactics.match_mp_tac)
@@ -36902,10 +35408,10 @@ fn step_243() -> Unit raise {
   let t3684 = @tactics.exists_tac(
     @term_syntax.parse_term("UNION(IMAGE((h : (A) -> B), ring_carrier((k : Ring[A]))), {(a : B), (b : B)})"),
   )
-  let t3683 = @tactics.match_mp_tac(algebraic_from_subring_generated())
+  let t3683 = @tactics.match_mp_tac(thm_store.get("ALGEBRAIC_FROM_SUBRING_GENERATED"))
   let t3682 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t3681 = @simp.rewrite_tac(@list.List([algebraic_extension()]))
-  let t3678 = @drule.match_mp(finite_imp_algebraic_extension())
+  let t3681 = @simp.rewrite_tac(@list.List([thm_store.get("algebraic_extension")]))
+  let t3678 = @drule.match_mp(thm_store.get("FINITE_IMP_ALGEBRAIC_EXTENSION"))
   let t3680 = @tactics.disch_then(fn(
     x3679 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -36975,10 +35481,10 @@ fn step_243() -> Unit raise {
     })(t3678(x3679))
   })
   let t3674 = @simp.asm_rewrite_tac(
-    @list.List([@sets.forall_in_insert(), @sets.not_in_empty()]),
+    @list.List([@sets.thm("FORALL_IN_INSERT"), @sets.thm("NOT_IN_EMPTY")]),
   )
   let t3673 = @simp.asm_rewrite_tac(
-    @list.List([@sets.finite_insert(), @sets.finite_empty()]),
+    @list.List([@sets.thm("FINITE_INSERT"), @sets.thm("FINITE_EMPTY")]),
   )
   let t3669 = @term_syntax.parse_term("{(a : B), (b : B)}")
   let t3670 = @term_syntax.parse_term("(l : Ring[B])")
@@ -36986,7 +35492,7 @@ fn step_243() -> Unit raise {
   let t3672 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(h : (A) -> B)"), t3671, t3670, t3669]),
-      finite_finitely_generated_algebraic_extension(),
+      thm_store.get("FINITE_FINITELY_GENERATED_ALGEBRAIC_EXTENSION"),
     ),
   )
   let t3668 = @tactics.repeat_tac(@tactics.gen_tac)
@@ -37010,7 +35516,7 @@ fn step_243() -> Unit raise {
                                     @tactics.then_tac(
                                       @simp.rewrite_tac(
                                         @list.List([
-                                          @theorems.and_forall_thm(),
+                                          @theorems.thm("AND_FORALL_THM"),
                                           @class.taut(
                                             @term_syntax.parse_term("(((p : Bool) → (q : Bool)) && (p → (r : Bool))) == (p → q && r)"),
                                           ),
@@ -37093,9 +35599,9 @@ fn step_243() -> Unit raise {
 fn step_244() -> Unit raise {
   let t3695 = @simp.simp_tac(
     @list.List([
-      @ringtheory.ring_sub(),
-      algebraic_over_neg(),
-      algebraic_over_add(),
+      @ringtheory.thm("ring_sub"),
+      thm_store.get("ALGEBRAIC_OVER_NEG"),
+      thm_store.get("ALGEBRAIC_OVER_ADD"),
     ]),
   )
   thm_store.set("ALGEBRAIC_OVER_SUB",
@@ -37107,19 +35613,13 @@ fn step_244() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAIC_OVER_SUB`
-pub fn algebraic_over_sub() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_OVER_SUB")
-}
-
-///|
 /// ALGEBRAIC_OVER_DIV
 fn step_245() -> Unit raise {
   let t3696 = @simp.simp_tac(
     @list.List([
-      @ringtheory.ring_div(),
-      algebraic_over_inv(),
-      algebraic_over_mul(),
+      @ringtheory.thm("ring_div"),
+      thm_store.get("ALGEBRAIC_OVER_INV"),
+      thm_store.get("ALGEBRAIC_OVER_MUL"),
     ]),
   )
   thm_store.set("ALGEBRAIC_OVER_DIV",
@@ -37131,25 +35631,19 @@ fn step_245() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAIC_OVER_DIV`
-pub fn algebraic_over_div() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_OVER_DIV")
-}
-
-///|
 /// ALGEBRAIC_OVER_POW
 fn step_246() -> Unit raise {
   let t3699 = @meson.asm_meson_tac(
-    @list.List([algebraic_over_1(), algebraic_over_mul()]),
+    @list.List([thm_store.get("ALGEBRAIC_OVER_1"), thm_store.get("ALGEBRAIC_OVER_MUL")]),
   )
-  let t3698 = @simp.asm_rewrite_tac(@list.List([@ringtheory.ring_pow()]))
+  let t3698 = @simp.asm_rewrite_tac(@list.List([@ringtheory.thm("ring_pow")]))
   let t3697 = @tactics.repeat_tac(@tactics.gen_tac)
   let t3700 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.then_tac(
           @tactics.then_tac(
-            @simp.rewrite_tac(@list.List([@theorems.right_forall_imp_thm()])),
+            @simp.rewrite_tac(@list.List([@theorems.thm("RIGHT_FORALL_IMP_THM")])),
             t3697,
           ),
           @tactics.strip_tac,
@@ -37169,32 +35663,26 @@ fn step_246() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAIC_OVER_POW`
-pub fn algebraic_over_pow() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_OVER_POW")
-}
-
-///|
 /// SUBRING_OF_ALGEBRAIC_OVER
 fn step_247() -> Unit raise {
   let t3701 = @meson.meson_tac(
     @list.List([
-      algebraic_over_0(),
-      algebraic_over_1(),
-      algebraic_over_neg(),
-      algebraic_over_add(),
-      algebraic_over_mul(),
-      algebraic_over_in_carrier(),
-      @ringtheory.ring_0_v1(),
-      @ringtheory.ring_1_v1(),
-      @ringtheory.ring_neg_v1(),
-      @ringtheory.ring_add_v1(),
-      @ringtheory.ring_mul_v1(),
+      thm_store.get("ALGEBRAIC_OVER_0"),
+      thm_store.get("ALGEBRAIC_OVER_1"),
+      thm_store.get("ALGEBRAIC_OVER_NEG"),
+      thm_store.get("ALGEBRAIC_OVER_ADD"),
+      thm_store.get("ALGEBRAIC_OVER_MUL"),
+      thm_store.get("ALGEBRAIC_OVER_IN_CARRIER"),
+      @ringtheory.thm("RING_0"),
+      @ringtheory.thm("RING_1"),
+      @ringtheory.thm("RING_NEG"),
+      @ringtheory.thm("RING_ADD"),
+      @ringtheory.thm("RING_MUL"),
     ]),
   )
   let t3702 = @tactics.then_tac(
     @simp.rewrite_tac(
-      @list.List([@ringtheory.subring_of(), @sets.subset(), @sets.in_elim_thm()]),
+      @list.List([@ringtheory.thm("subring_of"), @sets.thm("SUBSET"), @sets.thm("IN_ELIM_THM")]),
     ),
     t3701,
   )
@@ -37207,17 +35695,11 @@ fn step_247() -> Unit raise {
 }
 
 ///|
-/// `SUBRING_OF_ALGEBRAIC_OVER`
-pub fn subring_of_algebraic_over() -> @kernel.Thm {
-  thm_store.get("SUBRING_OF_ALGEBRAIC_OVER")
-}
-
-///|
 /// SUBFIELD_OF_ALGEBRAIC_OVER
 fn step_248() -> Unit raise {
-  let t3710 = @meson.asm_meson_tac(@list.List([algebraic_over_inv()]))
+  let t3710 = @meson.asm_meson_tac(@list.List([thm_store.get("ALGEBRAIC_OVER_INV")]))
   let t3709 = @simp.asm_simp_tac(
-    @list.List([@sets.in_elim_thm(), @ringtheory.ring_inv_v1()]),
+    @list.List([@sets.thm("IN_ELIM_THM"), @ringtheory.thm("RING_INV")]),
   )
   let t3706 = @simp.gen_rewrite_rule(
     fn(
@@ -37225,7 +35707,7 @@ fn step_248() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x3705
     },
-    @list.List([field_extension()]),
+    @list.List([thm_store.get("field_extension")]),
   )
   let t3708 = @tactics.first_assum(fn(
     x3707 : @kernel.Thm,
@@ -37250,8 +35732,8 @@ fn step_248() -> Unit raise {
   ) raise) raise {
     @tactics.strip_assume_tac(t3706(x3707))
   })
-  let t3704 = @simp.asm_simp_tac(@list.List([subring_of_algebraic_over()]))
-  let t3703 = @tactics.match_mp_tac(subfield_of_field_inv())
+  let t3704 = @simp.asm_simp_tac(@list.List([thm_store.get("SUBRING_OF_ALGEBRAIC_OVER")]))
+  let t3703 = @tactics.match_mp_tac(thm_store.get("SUBFIELD_OF_FIELD_INV"))
   let t3711 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -37274,25 +35756,19 @@ fn step_248() -> Unit raise {
 }
 
 ///|
-/// `SUBFIELD_OF_ALGEBRAIC_OVER`
-pub fn subfield_of_algebraic_over() -> @kernel.Thm {
-  thm_store.get("SUBFIELD_OF_ALGEBRAIC_OVER")
-}
-
-///|
 /// ALGEBRAIC_OVER_SUBFIELD_GENERATED_ALGEBRAIC
 fn step_249() -> Unit raise {
-  let t3716 = @meson.asm_meson_tac(@list.List([algebraic_over_image()]))
+  let t3716 = @meson.asm_meson_tac(@list.List([thm_store.get("ALGEBRAIC_OVER_IMAGE")]))
   let t3715 = @simp.asm_rewrite_tac(
     @list.List([
-      @sets.subset(),
-      @sets.forall_in_image(),
-      @sets.forall_in_union(),
-      @sets.in_elim_thm(),
+      @sets.thm("SUBSET"),
+      @sets.thm("FORALL_IN_IMAGE"),
+      @sets.thm("FORALL_IN_UNION"),
+      @sets.thm("IN_ELIM_THM"),
     ]),
   )
-  let t3714 = @simp.asm_simp_tac(@list.List([subfield_of_algebraic_over()]))
-  let t3713 = @tactics.match_mp_tac(subfield_generated_minimal())
+  let t3714 = @simp.asm_simp_tac(@list.List([thm_store.get("SUBFIELD_OF_ALGEBRAIC_OVER")]))
+  let t3713 = @tactics.match_mp_tac(thm_store.get("SUBFIELD_GENERATED_MINIMAL"))
   let t3712 = @simp.rewrite_tac(
     @list.List([
       @sets.set_rule(
@@ -37328,16 +35804,10 @@ fn step_249() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAIC_OVER_SUBFIELD_GENERATED_ALGEBRAIC`
-pub fn algebraic_over_subfield_generated_algebraic() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_OVER_SUBFIELD_GENERATED_ALGEBRAIC")
-}
-
-///|
 /// FIELD_ALGEBRAIC_EXTENSION
 fn step_250() -> Unit raise {
   let t3766 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
-  let t3763 = @drule.match_mp(field_extension_imp_subset())
+  let t3763 = @drule.match_mp(thm_store.get("FIELD_EXTENSION_IMP_SUBSET"))
   let t3765 = @tactics.first_assum(fn(
     x3764 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -37406,20 +35876,20 @@ fn step_250() -> Unit raise {
       }
     })(t3763(x3764))
   })
-  let t3759 = @tactics.match_mp_tac(@ringtheory.subring_generated_inc_gen())
+  let t3759 = @tactics.match_mp_tac(@ringtheory.thm("SUBRING_GENERATED_INC_GEN"))
   let t3758 = @tactics.repeat_tac(@tactics.strip_tac)
   let t3757 = @simp.rewrite_tac(
-    @list.List([@sets.subset(), @sets.forall_in_image()]),
+    @list.List([@sets.thm("SUBSET"), @sets.thm("FORALL_IN_IMAGE")]),
   )
   let t3756 = @simp.asm_rewrite_tac(
-    @list.List([@sets.insert_subset(), @ringtheory.subring_subring_generated()]),
+    @list.List([@sets.thm("INSERT_SUBSET"), @ringtheory.thm("SUBRING_SUBRING_GENERATED")]),
   )
-  let t3755 = @tactics.match_mp_tac(@ringtheory.subring_generated_minimal())
-  let t3754 = @simp.rewrite_tac(@list.List([@equal.gsym(@sets.subset())]))
+  let t3755 = @tactics.match_mp_tac(@ringtheory.thm("SUBRING_GENERATED_MINIMAL"))
+  let t3754 = @simp.rewrite_tac(@list.List([@equal.gsym(@sets.thm("SUBSET"))]))
   let t3752 = @term_syntax.parse_term("(y : B)")
   let t3753 = @tactics.spec_tac(@term_syntax.parse_term("(y : B)"), t3752)
   let t3751 = @simp.rewrite_tac(@list.List([]))
-  let t3750 = @tactics.match_mp_tac(@theorems.mono_and())
+  let t3750 = @tactics.match_mp_tac(@theorems.thm("MONO_AND"))
   let t3749 = @tactics.x_gen_tac(@term_syntax.parse_term("(y : B)"))
   let t3767 = @tactics.then_tac(
     @tactics.then_tac(
@@ -37433,7 +35903,7 @@ fn step_250() -> Unit raise {
                     @tactics.then_tac(
                       @tactics.then_tac(
                         @tactics.then_tac(
-                          @tactics.match_mp_tac(@theorems.mono_exists()),
+                          @tactics.match_mp_tac(@theorems.thm("MONO_EXISTS")),
                           t3749,
                         ),
                         t3750,
@@ -37461,10 +35931,10 @@ fn step_250() -> Unit raise {
   let t3768 = @list.List([
     @meson.asm_meson_tac(
       @list.List([
-        @sets.subset(),
-        @ringtheory.ring_carrier_subring_generated_subset(),
-        @ringtheory.subring_generated_inc_gen(),
-        @sets.in_insert(),
+        @sets.thm("SUBSET"),
+        @ringtheory.thm("RING_CARRIER_SUBRING_GENERATED_SUBSET"),
+        @ringtheory.thm("SUBRING_GENERATED_INC_GEN"),
+        @sets.thm("IN_INSERT"),
       ]),
     ),
     t3767,
@@ -37563,8 +36033,8 @@ fn step_250() -> Unit raise {
   })
   let t3739 = @simp.asm_rewrite_tac(
     @list.List([
-      @ringtheory.field(),
-      @bool.conjunct2(@ringtheory.subring_generated_v1()),
+      @ringtheory.thm("field"),
+      @bool.conjunct2(@ringtheory.thm("SUBRING_GENERATED")),
     ]),
   )
   let t3735 = @term_syntax.parse_term("(a : B)")
@@ -37573,12 +36043,12 @@ fn step_250() -> Unit raise {
   let t3738 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(h : (A) -> B)"), t3737, t3736, t3735]),
-      field_simple_algebraic_extension(),
+      thm_store.get("FIELD_SIMPLE_ALGEBRAIC_EXTENSION"),
     ),
   )
   let t3734 = @list.List([
     @meson.asm_meson_tac(
-      @list.List([@sets.subset(), subring_subset_subfield_generated()]),
+      @list.List([@sets.thm("SUBSET"), thm_store.get("SUBRING_SUBSET_SUBFIELD_GENERATED")]),
     ),
     @tactics.disch_tac,
   ])
@@ -37658,24 +36128,24 @@ fn step_250() -> Unit raise {
   let t3725 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(h : (A) -> B)"), t3724, t3723, t3722]),
-      algebraic_over_subfield_generated_algebraic(),
+      thm_store.get("ALGEBRAIC_OVER_SUBFIELD_GENERATED_ALGEBRAIC"),
     ),
   )
   let t3721 = @tactics.x_gen_tac(@term_syntax.parse_term("(a : B)"))
   let t3719 = @simp.rewrite_tac(
-    @list.List([@bool.conjunct2(@ringtheory.subring_generated_v1())]),
+    @list.List([@bool.conjunct2(@ringtheory.thm("SUBRING_GENERATED"))]),
   )
   let t3720 = @list.List([
     @meson.asm_meson_tac(
-      @list.List([@ringtheory.field_imp_nontrivial_ring(), field_extension()]),
+      @list.List([@ringtheory.thm("FIELD_IMP_NONTRIVIAL_RING"), thm_store.get("field_extension")]),
     ),
     t3719,
   ])
   let t3718 = @simp.rewrite_tac(
     @list.List([
-      @ringtheory.field(),
-      @equal.gsym(@ringtheory.trivial_ring_10()),
-      @ringtheory.trivial_ring_subring_generated(),
+      @ringtheory.thm("field"),
+      @equal.gsym(@ringtheory.thm("TRIVIAL_RING_10")),
+      @ringtheory.thm("TRIVIAL_RING_SUBRING_GENERATED"),
     ]),
   )
   let t3769 = @tactics.thenl(
@@ -37736,20 +36206,14 @@ fn step_250() -> Unit raise {
 }
 
 ///|
-/// `FIELD_ALGEBRAIC_EXTENSION`
-pub fn field_algebraic_extension() -> @kernel.Thm {
-  thm_store.get("FIELD_ALGEBRAIC_EXTENSION")
-}
-
-///|
 /// SUBFIELD_OF_ALGEBRAIC_EXTENSION
 fn step_251() -> Unit raise {
-  let t3772 = @simp.asm_simp_tac(@list.List([field_algebraic_extension()]))
+  let t3772 = @simp.asm_simp_tac(@list.List([thm_store.get("FIELD_ALGEBRAIC_EXTENSION")]))
   let t3771 = @simp.rewrite_tac(
-    @list.List([@ringtheory.subring_generated_by_subring_generated()]),
+    @list.List([@ringtheory.thm("SUBRING_GENERATED_BY_SUBRING_GENERATED")]),
   )
   let t3770 = @simp.rewrite_tac(
-    @list.List([subfield_of(), @ringtheory.subring_subring_generated()]),
+    @list.List([thm_store.get("subfield_of"), @ringtheory.thm("SUBRING_SUBRING_GENERATED")]),
   )
   let t3773 = @tactics.then_tac(
     @tactics.then_tac(
@@ -37767,16 +36231,10 @@ fn step_251() -> Unit raise {
 }
 
 ///|
-/// `SUBFIELD_OF_ALGEBRAIC_EXTENSION`
-pub fn subfield_of_algebraic_extension() -> @kernel.Thm {
-  thm_store.get("SUBFIELD_OF_ALGEBRAIC_EXTENSION")
-}
-
-///|
 /// FIELD_ALGEBRAIC_OVER
 fn step_252() -> Unit raise {
   let t3774 = @meson.meson_tac(
-    @list.List([subfield_of(), subfield_of_algebraic_over()]),
+    @list.List([thm_store.get("subfield_of"), thm_store.get("SUBFIELD_OF_ALGEBRAIC_OVER")]),
   )
   thm_store.set("FIELD_ALGEBRAIC_OVER",
     @tactics.prove(
@@ -37787,16 +36245,10 @@ fn step_252() -> Unit raise {
 }
 
 ///|
-/// `FIELD_ALGEBRAIC_OVER`
-pub fn field_algebraic_over() -> @kernel.Thm {
-  thm_store.get("FIELD_ALGEBRAIC_OVER")
-}
-
-///|
 /// SUBRING_SUBFIELD_ALGEBRAIC_OVER
 fn step_253() -> Unit raise {
   let t3775 = @simp.simp_tac(
-    @list.List([subring_eq_subfield_generated(), field_algebraic_over()]),
+    @list.List([thm_store.get("SUBRING_EQ_SUBFIELD_GENERATED"), thm_store.get("FIELD_ALGEBRAIC_OVER")]),
   )
   thm_store.set("SUBRING_SUBFIELD_ALGEBRAIC_OVER",
     @tactics.prove(
@@ -37807,29 +36259,23 @@ fn step_253() -> Unit raise {
 }
 
 ///|
-/// `SUBRING_SUBFIELD_ALGEBRAIC_OVER`
-pub fn subring_subfield_algebraic_over() -> @kernel.Thm {
-  thm_store.get("SUBRING_SUBFIELD_ALGEBRAIC_OVER")
-}
-
-///|
 /// ALGEBRAIC_OVER_TRANS
 fn step_254() -> Unit raise {
   let t3784 = @meson.asm_meson_tac(
-    @list.List([algebraic_from_subring_generated()]),
+    @list.List([thm_store.get("ALGEBRAIC_FROM_SUBRING_GENERATED")]),
   )
   let t3783 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.carrier_subring_generated_subring(),
-      algebraic_over_image_subset(),
-      subring_of_algebraic_over(),
-      subfield_of_algebraic_over(),
-      field_extension_into_subring_generated(),
-      algebraic_over_subring_generated(),
-      @sets.in_elim_thm(),
+      @ringtheory.thm("CARRIER_SUBRING_GENERATED_SUBRING"),
+      thm_store.get("ALGEBRAIC_OVER_IMAGE_SUBSET"),
+      thm_store.get("SUBRING_OF_ALGEBRAIC_OVER"),
+      thm_store.get("SUBFIELD_OF_ALGEBRAIC_OVER"),
+      thm_store.get("FIELD_EXTENSION_INTO_SUBRING_GENERATED"),
+      thm_store.get("ALGEBRAIC_OVER_SUBRING_GENERATED"),
+      @sets.thm("IN_ELIM_THM"),
     ]),
   )
-  let t3782 = @simp.rewrite_tac(@list.List([algebraic_extension()]))
+  let t3782 = @simp.rewrite_tac(@list.List([thm_store.get("algebraic_extension")]))
   let t3781 = @simp.asm_rewrite_tac(@list.List([]))
   let t3776 = @term_syntax.parse_term("subring_generated((m : Ring[C]), {(x : C) | algebraic_over(((l : Ring[B]), m), (g : (B) -> C), x)})")
   let t3777 = @term_syntax.parse_term("(l : Ring[B])")
@@ -37838,7 +36284,7 @@ fn step_254() -> Unit raise {
   let t3780 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(f : (A) -> B)"), t3779, t3778, t3777, t3776]),
-      algebraic_extension_trans(),
+      thm_store.get("ALGEBRAIC_EXTENSION_TRANS"),
     ),
   )
   let t3785 = @tactics.then_tac(
@@ -37863,21 +36309,15 @@ fn step_254() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAIC_OVER_TRANS`
-pub fn algebraic_over_trans() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_OVER_TRANS")
-}
-
-///|
 /// ALGEBRAIC_OVER_ALGEBRAIC_EXTENSION
 fn step_255() -> Unit raise {
   let t3786 = @meson.asm_meson_tac(
     @list.List([
-      algebraic_over_from_monomorphic_image(),
-      algebraic_over_trans(),
-      algebraic_extension(),
-      field_extension(),
-      @ringtheory.ring_monomorphism(),
+      thm_store.get("ALGEBRAIC_OVER_FROM_MONOMORPHIC_IMAGE"),
+      thm_store.get("ALGEBRAIC_OVER_TRANS"),
+      thm_store.get("algebraic_extension"),
+      thm_store.get("field_extension"),
+      @ringtheory.thm("ring_monomorphism"),
     ]),
   )
   thm_store.set("ALGEBRAIC_OVER_ALGEBRAIC_EXTENSION",
@@ -37889,19 +36329,13 @@ fn step_255() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAIC_OVER_ALGEBRAIC_EXTENSION`
-pub fn algebraic_over_algebraic_extension() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_OVER_ALGEBRAIC_EXTENSION")
-}
-
-///|
 /// FINITE_EQ_FIELD_EXTENSION
 fn step_256() -> Unit raise {
   let t3789 = @meson.asm_meson_tac(
-    @list.List([ring_span_self(), @sets.subset_refl()]),
+    @list.List([thm_store.get("RING_SPAN_SELF"), @sets.thm("SUBSET_REFL")]),
   )
-  let t3788 = @simp.rewrite_tac(@list.List([finite_extension()]))
-  let t3787 = @simp.rewrite_tac(@list.List([finite_imp_field_extension()]))
+  let t3788 = @simp.rewrite_tac(@list.List([thm_store.get("finite_extension")]))
+  let t3787 = @simp.rewrite_tac(@list.List([thm_store.get("FINITE_IMP_FIELD_EXTENSION")]))
   let t3790 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -37924,12 +36358,6 @@ fn step_256() -> Unit raise {
 }
 
 ///|
-/// `FINITE_EQ_FIELD_EXTENSION`
-pub fn finite_eq_field_extension() -> @kernel.Thm {
-  thm_store.get("FINITE_EQ_FIELD_EXTENSION")
-}
-
-///|
 /// HAS_SIZE_FINITE_EXTENSION
 fn step_257() -> Unit raise {
   let t3822 = @meson.asm_meson_tac(@list.List([]))
@@ -37939,18 +36367,18 @@ fn step_257() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x3820
     },
-    @list.List([@class.fun_eq_thm()]),
+    @list.List([@class.thm("FUN_EQ_THM")]),
   )
   let t3819 = @tactics.repeat_tac(@tactics.strip_tac)
   let t3818 = @tactics.repeat_tac(
     @tactics.then_tac(
-      @tactics.match_mp_tac(@theorems.mono_forall()),
+      @tactics.match_mp_tac(@theorems.thm("MONO_FORALL")),
       @tactics.gen_tac,
     ),
   )
   let t3817 = @list.List([
     @meson.asm_meson_tac(
-      @list.List([field_extension(), @ringtheory.ring_monomorphism()]),
+      @list.List([thm_store.get("field_extension"), @ringtheory.thm("ring_monomorphism")]),
     ),
     @tactics.all_tac,
   ])
@@ -37961,13 +36389,13 @@ fn step_257() -> Unit raise {
   let t3815 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(h : (A) -> B)"), t3814, t3813, t3812]),
-      ring_independent_finite_eq(),
+      thm_store.get("RING_INDEPENDENT_FINITE_EQ"),
     ),
   )
   let t3811 = @simp.asm_simp_tac(
-    @list.List([@equal.gsym(@sets.finite_has_size()), @sets.has_size_funspace()]),
+    @list.List([@equal.gsym(@sets.thm("FINITE_HAS_SIZE")), @sets.thm("HAS_SIZE_FUNSPACE")]),
   )
-  let t3810 = @simp.rewrite_tac(@list.List([@sets.in_elim_thm()]))
+  let t3810 = @simp.rewrite_tac(@list.List([@sets.thm("IN_ELIM_THM")]))
   let t3823 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -37978,7 +36406,7 @@ fn step_257() -> Unit raise {
                 @tactics.then_tac(
                   @tactics.then_tac(
                     @tactics.then_tac(
-                      @tactics.match_mp_tac(@sets.has_size_image_inj()),
+                      @tactics.match_mp_tac(@sets.thm("HAS_SIZE_IMAGE_INJ")),
                       t3810,
                     ),
                     t3811,
@@ -38000,8 +36428,8 @@ fn step_257() -> Unit raise {
     t3822,
   )
   let t3809 = @simp.simp_tac(@list.List([]))
-  let t3808 = @tactics.match_mp_tac(@ringtheory.ring_sum_eq())
-  let t3807 = @simp.simp_tac(@list.List([@sets.restriction()]))
+  let t3808 = @tactics.match_mp_tac(@ringtheory.thm("RING_SUM_EQ"))
+  let t3807 = @simp.simp_tac(@list.List([@sets.thm("RESTRICTION")]))
   let t3806 = @tactics.exists_tac(
     @term_syntax.parse_term("(c : (B) -> A) => RESTRICTION((b : (B) -> Bool), c)"),
   )
@@ -38017,7 +36445,7 @@ fn step_257() -> Unit raise {
       let s3802 = @equal.land_conv(x3801)
       fn(x3803 : @kernel.Term) -> @kernel.Thm raise { s3802(x3803) }
     },
-    @list.List([@sets.simple_image_gen()]),
+    @list.List([@sets.thm("SIMPLE_IMAGE_GEN")]),
   )
   let t3824 = @list.List([
     @tactics.then_tac(
@@ -38029,8 +36457,8 @@ fn step_257() -> Unit raise {
                 @tactics.then_tac(
                   @simp.asm_simp_tac(
                     @list.List([
-                      ring_span_finite(),
-                      field_extension_imp_homomorphism(),
+                      thm_store.get("RING_SPAN_FINITE"),
+                      thm_store.get("FIELD_EXTENSION_IMP_HOMOMORPHISM"),
                     ]),
                   ),
                   t3804,
@@ -38171,7 +36599,7 @@ fn step_257() -> Unit raise {
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.then_tac(
-          @simp.rewrite_tac(@list.List([ring_basis(), ring_spanning()])),
+          @simp.rewrite_tac(@list.List([thm_store.get("ring_basis"), thm_store.get("ring_spanning")])),
           t3791,
         ),
         t3796,
@@ -38189,21 +36617,15 @@ fn step_257() -> Unit raise {
 }
 
 ///|
-/// `HAS_SIZE_FINITE_EXTENSION`
-pub fn has_size_finite_extension() -> @kernel.Thm {
-  thm_store.get("HAS_SIZE_FINITE_EXTENSION")
-}
-
-///|
 /// FINITE_FINITE_FIELD_EXTENSION
 fn step_258() -> Unit raise {
   let t3826 = @meson.meson_tac(
     @list.List([
-      finite_eq_field_extension(),
-      finite_extension_basis(),
-      @sets.has_size(),
-      has_size_finite_extension(),
-      ring_basis(),
+      thm_store.get("FINITE_EQ_FIELD_EXTENSION"),
+      thm_store.get("FINITE_EXTENSION_BASIS"),
+      @sets.thm("HAS_SIZE"),
+      thm_store.get("HAS_SIZE_FINITE_EXTENSION"),
+      thm_store.get("ring_basis"),
     ]),
   )
   thm_store.set("FINITE_FINITE_FIELD_EXTENSION",
@@ -38215,16 +36637,10 @@ fn step_258() -> Unit raise {
 }
 
 ///|
-/// `FINITE_FINITE_FIELD_EXTENSION`
-pub fn finite_finite_field_extension() -> @kernel.Thm {
-  thm_store.get("FINITE_FINITE_FIELD_EXTENSION")
-}
-
-///|
 /// CARD_FINITE_EXTENSION
 fn step_259() -> Unit raise {
   let t3827 = @meson.meson_tac(
-    @list.List([@sets.has_size(), has_size_finite_extension()]),
+    @list.List([@sets.thm("HAS_SIZE"), thm_store.get("HAS_SIZE_FINITE_EXTENSION")]),
   )
   thm_store.set("CARD_FINITE_EXTENSION",
     @tactics.prove(
@@ -38235,23 +36651,17 @@ fn step_259() -> Unit raise {
 }
 
 ///|
-/// `CARD_FINITE_EXTENSION`
-pub fn card_finite_extension() -> @kernel.Thm {
-  thm_store.get("CARD_FINITE_EXTENSION")
-}
-
-///|
 /// FIELD_EXTENSION_FROM_PRIME_SUBRING
 fn step_260() -> Unit raise {
   let t3828 = @simp.rewrite_tac(
-    @list.List([@ringtheory.ring_monomorphism_inclusion(), @theorems.conj_aci()]),
+    @list.List([@ringtheory.thm("RING_MONOMORPHISM_INCLUSION"), @theorems.thm("CONJ_ACI")]),
   )
   let t3829 = @tactics.then_tac(
     @simp.rewrite_tac(
       @list.List([
-        field_extension(),
-        @ringtheory.field_prime_subring(),
-        @trivia.i_def(),
+        thm_store.get("field_extension"),
+        @ringtheory.thm("FIELD_PRIME_SUBRING"),
+        @trivia.thm("I_DEF"),
       ]),
     ),
     t3828,
@@ -38265,40 +36675,34 @@ fn step_260() -> Unit raise {
 }
 
 ///|
-/// `FIELD_EXTENSION_FROM_PRIME_SUBRING`
-pub fn field_extension_from_prime_subring() -> @kernel.Thm {
-  thm_store.get("FIELD_EXTENSION_FROM_PRIME_SUBRING")
-}
-
-///|
 /// FINITE_INTEGRAL_DOMAIN_SIZE
 fn step_261() -> Unit raise {
   let t3857 = @meson.asm_meson_tac(
     @list.List([
-      @arith.exp(),
-      @ringtheory.trivial_ring_has_size_1(),
-      @sets.has_size(),
-      @ringtheory.field_imp_nontrivial_ring(),
+      @arith.thm("EXP"),
+      @ringtheory.thm("TRIVIAL_RING_HAS_SIZE_1"),
+      @sets.thm("HAS_SIZE"),
+      @ringtheory.thm("FIELD_IMP_NONTRIVIAL_RING"),
     ]),
   )
   let t3856 = @simp.asm_rewrite_tac(@list.List([]))
   let t3855 = @tactics.exists_tac(@term_syntax.parse_term("CARD((b : (A) -> Bool))"))
   let t3854 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.finite_prime_subring(),
-      @ringtheory.card_prime_subring(),
-      @ringtheory.ring_char_finite(),
+      @ringtheory.thm("FINITE_PRIME_SUBRING"),
+      @ringtheory.thm("CARD_PRIME_SUBRING"),
+      @ringtheory.thm("RING_CHAR_FINITE"),
     ]),
   )
   let t3853 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.carrier_subring_generated_subring(),
-      @ringtheory.prime_subring(),
+      @ringtheory.thm("CARRIER_SUBRING_GENERATED_SUBRING"),
+      @ringtheory.thm("PRIME_SUBRING"),
     ]),
   )
   let t3850 = @drule.match_mp(
-    @simp.rewrite_rule(@list.List([@theorems.imp_conj()]))(
-      card_finite_extension(),
+    @simp.rewrite_rule(@list.List([@theorems.thm("IMP_CONJ")]))(
+      thm_store.get("CARD_FINITE_EXTENSION"),
     ),
   )
   let t3847 = @term_syntax.parse_term("(b : (A) -> Bool)")
@@ -38445,12 +36849,12 @@ fn step_261() -> Unit raise {
       ),
     ),
   )
-  let t3838 = @simp.rewrite_tac(@list.List([finite_extension_basis()]))
+  let t3838 = @simp.rewrite_tac(@list.List([thm_store.get("FINITE_EXTENSION_BASIS")]))
   let t3839 = @list.List([
     @simp.asm_simp_tac(
       @list.List([
-        finite_eq_field_extension(),
-        field_extension_from_prime_subring(),
+        thm_store.get("FINITE_EQ_FIELD_EXTENSION"),
+        thm_store.get("FIELD_EXTENSION_FROM_PRIME_SUBRING"),
       ]),
     ),
     t3838,
@@ -38506,14 +36910,14 @@ fn step_261() -> Unit raise {
   )
   let t3833 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.field_imp_integral_domain(),
-      @ringtheory.ring_char_finite(),
+      @ringtheory.thm("FIELD_IMP_INTEGRAL_DOMAIN"),
+      @ringtheory.thm("RING_CHAR_FINITE"),
     ]),
   )
   let t3832 = @tactics.mp_tac(
     @bool.ispec(
       @term_syntax.parse_term("(k : Ring[A])"),
-      @ringtheory.integral_domain_char(),
+      @ringtheory.thm("INTEGRAL_DOMAIN_CHAR"),
     ),
   )
   let t3831 = @tactics.exists_tac(@term_syntax.parse_term("ring_char((k : Ring[A]))"))
@@ -38535,8 +36939,8 @@ fn step_261() -> Unit raise {
                               @tactics.then_tac(
                                 @simp.simp_tac(
                                   @list.List([
-                                    @theorems.imp_conj_alt(),
-                                    @ringtheory.finite_integral_domain_eq_field(),
+                                    @theorems.thm("IMP_CONJ_ALT"),
+                                    @ringtheory.thm("FINITE_INTEGRAL_DOMAIN_EQ_FIELD"),
                                   ]),
                                 ),
                                 t3830,
@@ -38578,12 +36982,6 @@ fn step_261() -> Unit raise {
 }
 
 ///|
-/// `FINITE_INTEGRAL_DOMAIN_SIZE`
-pub fn finite_integral_domain_size() -> @kernel.Thm {
-  thm_store.get("FINITE_INTEGRAL_DOMAIN_SIZE")
-}
-
-///|
 /// algebraically_dependent
 fn step_262() -> Unit raise {
   thm_store.set("algebraically_dependent",
@@ -38591,12 +36989,6 @@ fn step_262() -> Unit raise {
       @term_syntax.parse_term("(algebraically_dependent : ((Ring[A], Ring[B]), (A) -> B, (B) -> Bool) -> Bool)(((k : Ring[A]), (l : Ring[B])), (h : (A) -> B), (s : (B) -> Bool)) == (SUBSET(s, ring_carrier(l)) && (∃ p : ((B) -> Num) -> A, IN(p, ring_carrier(poly_ring(k, s))) && !(p == ring_0(poly_ring(k, s))) && poly_extend((k, l), h, (x : B) => x, p) == ring_0(l)))"),
     ),
   )
-}
-
-///|
-/// `algebraically_dependent`
-pub fn algebraically_dependent() -> @kernel.Thm {
-  thm_store.get("algebraically_dependent")
 }
 
 ///|
@@ -38610,12 +37002,6 @@ fn step_263() -> Unit raise {
 }
 
 ///|
-/// `algebraically_independent`
-pub fn algebraically_independent() -> @kernel.Thm {
-  thm_store.get("algebraically_independent")
-}
-
-///|
 /// algebraic_span
 fn step_264() -> Unit raise {
   thm_store.set("algebraic_span",
@@ -38623,12 +37009,6 @@ fn step_264() -> Unit raise {
       @term_syntax.parse_term("(algebraic_span : ((Ring[A], Ring[B]), (A) -> B, (B) -> Bool, B) -> Bool)(((k : Ring[A]), (l : Ring[B])), (h : (A) -> B), (s : (B) -> Bool)) == INSERT(ring_0(l), {(x : B) | algebraic_over((subring_generated(l, UNION(IMAGE(h, ring_carrier(k)), s)), l), I, x)})"),
     ),
   )
-}
-
-///|
-/// `algebraic_span`
-pub fn algebraic_span() -> @kernel.Thm {
-  thm_store.get("algebraic_span")
 }
 
 ///|
@@ -38642,12 +37022,6 @@ fn step_265() -> Unit raise {
 }
 
 ///|
-/// `algebraically_spanning`
-pub fn algebraically_spanning() -> @kernel.Thm {
-  thm_store.get("algebraically_spanning")
-}
-
-///|
 /// transcendence_basis
 fn step_266() -> Unit raise {
   thm_store.set("transcendence_basis",
@@ -38658,15 +37032,9 @@ fn step_266() -> Unit raise {
 }
 
 ///|
-/// `transcendence_basis`
-pub fn transcendence_basis() -> @kernel.Thm {
-  thm_store.get("transcendence_basis")
-}
-
-///|
 /// ALGEBRAICALLY_DEPENDENT_IMP_SUBSET
 fn step_267() -> Unit raise {
-  let t3859 = @simp.simp_tac(@list.List([algebraically_dependent()]))
+  let t3859 = @simp.simp_tac(@list.List([thm_store.get("algebraically_dependent")]))
   thm_store.set("ALGEBRAICALLY_DEPENDENT_IMP_SUBSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, algebraically_dependent((k, l), h, s) → SUBSET(s, ring_carrier(l))"),
@@ -38676,15 +37044,9 @@ fn step_267() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAICALLY_DEPENDENT_IMP_SUBSET`
-pub fn algebraically_dependent_imp_subset() -> @kernel.Thm {
-  thm_store.get("ALGEBRAICALLY_DEPENDENT_IMP_SUBSET")
-}
-
-///|
 /// ALGEBRAICALLY_INDEPENDENT_IMP_SUBSET
 fn step_268() -> Unit raise {
-  let t3860 = @simp.simp_tac(@list.List([algebraically_independent()]))
+  let t3860 = @simp.simp_tac(@list.List([thm_store.get("algebraically_independent")]))
   thm_store.set("ALGEBRAICALLY_INDEPENDENT_IMP_SUBSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, algebraically_independent((k, l), h, s) → SUBSET(s, ring_carrier(l))"),
@@ -38694,16 +37056,10 @@ fn step_268() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAICALLY_INDEPENDENT_IMP_SUBSET`
-pub fn algebraically_independent_imp_subset() -> @kernel.Thm {
-  thm_store.get("ALGEBRAICALLY_INDEPENDENT_IMP_SUBSET")
-}
-
-///|
 /// TRANSCENDENCE_BASIS_IMP_SUBSET
 fn step_269() -> Unit raise {
   let t3861 = @simp.simp_tac(
-    @list.List([transcendence_basis(), algebraically_independent()]),
+    @list.List([thm_store.get("transcendence_basis"), thm_store.get("algebraically_independent")]),
   )
   thm_store.set("TRANSCENDENCE_BASIS_IMP_SUBSET",
     @tactics.prove(
@@ -38714,43 +37070,37 @@ fn step_269() -> Unit raise {
 }
 
 ///|
-/// `TRANSCENDENCE_BASIS_IMP_SUBSET`
-pub fn transcendence_basis_imp_subset() -> @kernel.Thm {
-  thm_store.get("TRANSCENDENCE_BASIS_IMP_SUBSET")
-}
-
-///|
 /// ALGEBRAICALLY_DEPENDENT_ALT
 fn step_270() -> Unit raise {
   let t3894 = @meson.asm_meson_tac(
-    @list.List([@ringtheory.ring_monomorphism_eq_0()]),
+    @list.List([@ringtheory.thm("RING_MONOMORPHISM_EQ_0")]),
   )
   let t3893 = @simp.rewrite_tac(
     @list.List([
-      @ringtheory.poly_ring_v1(),
-      @ringtheory.poly_0(),
-      @ringtheory.poly_const_eq(),
+      @ringtheory.thm("POLY_RING"),
+      @ringtheory.thm("poly_0"),
+      @ringtheory.thm("POLY_CONST_EQ"),
     ]),
   )
   let t3892 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.poly_extend_const(),
-      @ringtheory.ring_monomorphism_imp_homomorphism(),
+      @ringtheory.thm("POLY_EXTEND_CONST"),
+      @ringtheory.thm("RING_MONOMORPHISM_IMP_HOMOMORPHISM"),
     ]),
   )
   let t3891 = @simp.asm_rewrite_tac(@list.List([]))
-  let t3890 = @simp.rewrite_tac(@list.List([@theorems.left_imp_exists_thm()]))
+  let t3890 = @simp.rewrite_tac(@list.List([@theorems.thm("LEFT_IMP_EXISTS_THM")]))
   let t3889 = @tactics.match_mp_tac(
     @class.taut(@term_syntax.parse_term("((r : Bool) → !(q : Bool)) → (p : Bool) → q → !r")),
   )
-  let t3888 = @simp.asm_simp_tac(@list.List([@ringtheory.poly_deg_eq_0()]))
+  let t3888 = @simp.asm_simp_tac(@list.List([@ringtheory.thm("POLY_DEG_EQ_0")]))
   let t3885 = @simp.gen_rewrite_rule(
     fn(
       x3884 : (@kernel.Term) -> @kernel.Thm raise,
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x3884
     },
-    @list.List([@ringtheory.in_poly_ring_carrier()]),
+    @list.List([@ringtheory.thm("IN_POLY_RING_CARRIER")]),
   )
   let t3887 = @tactics.first_assum(fn(
     x3886 : @kernel.Thm,
@@ -38917,7 +37267,7 @@ fn step_270() -> Unit raise {
     ),
   )
   let t3873 = @tactics.x_gen_tac(@term_syntax.parse_term("(p : ((B) -> Num) -> A)"))
-  let t3872 = @tactics.match_mp_tac(@theorems.mono_exists())
+  let t3872 = @tactics.match_mp_tac(@theorems.thm("MONO_EXISTS"))
   let t3871 = @simp.asm_rewrite_tac(@list.List([]))
   let t3870 = @tactics.disch_then(
     @tactics.conjuncts_then2(
@@ -39018,10 +37368,10 @@ fn step_270() -> Unit raise {
   let t3863 = @list.List([
     @tactics.all_tac,
     @meson.meson_tac(
-      @list.List([@ringtheory.poly_deg_0(), @ringtheory.poly_ring_v1()]),
+      @list.List([@ringtheory.thm("POLY_DEG_0"), @ringtheory.thm("POLY_RING")]),
     ),
   ])
-  let t3862 = @simp.rewrite_tac(@list.List([algebraically_dependent()]))
+  let t3862 = @simp.rewrite_tac(@list.List([thm_store.get("algebraically_dependent")]))
   let t3895 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -39086,24 +37436,18 @@ fn step_270() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAICALLY_DEPENDENT_ALT`
-pub fn algebraically_dependent_alt() -> @kernel.Thm {
-  thm_store.get("ALGEBRAICALLY_DEPENDENT_ALT")
-}
-
-///|
 /// ALGEBRAIC_SPAN
 fn step_271() -> Unit raise {
   let t3903 = @simp.asm_rewrite_tac(
     @list.List([
-      @ringtheory.trivial_ring_subring_generated(),
-      @bool.conjunct2(@ringtheory.subring_generated_v1()),
-      @ringtheory.ring_0_in_subring_generated(),
-      @ringtheory.ring_homomorphism_inclusion(),
-      @trivia.i_def(),
+      @ringtheory.thm("TRIVIAL_RING_SUBRING_GENERATED"),
+      @bool.conjunct2(@ringtheory.thm("SUBRING_GENERATED")),
+      @ringtheory.thm("RING_0_IN_SUBRING_GENERATED"),
+      @ringtheory.thm("RING_HOMOMORPHISM_INCLUSION"),
+      @trivia.thm("I_DEF"),
     ]),
   )
-  let t3902 = @tactics.match_mp_tac(algebraic_over_image_gen())
+  let t3902 = @tactics.match_mp_tac(thm_store.get("ALGEBRAIC_OVER_IMAGE_GEN"))
   let t3901 = @simp.gen_rewrite_tac(
     fn(
       x3898 : (@kernel.Term) -> @kernel.Thm raise,
@@ -39111,15 +37455,15 @@ fn step_271() -> Unit raise {
       let s3899 = @equal.rand_conv(x3898)
       fn(x3900 : @kernel.Term) -> @kernel.Thm raise { s3899(x3900) }
     },
-    @list.List([@equal.gsym(@trivia.i_thm())]),
+    @list.List([@equal.gsym(@trivia.thm("I_THM"))]),
   )
   let t3897 = @simp.rewrite_tac(
     @list.List([
       @sets.set_rule(@term_syntax.parse_term("(INSERT((a : _), (s : (_) -> Bool)) == s) == IN(a, s)")),
-      @sets.in_elim_thm(),
+      @sets.thm("IN_ELIM_THM"),
     ]),
   )
-  let t3896 = @simp.rewrite_tac(@list.List([algebraic_span()]))
+  let t3896 = @simp.rewrite_tac(@list.List([thm_store.get("algebraic_span")]))
   let t3904 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -39142,23 +37486,17 @@ fn step_271() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAIC_SPAN`
-pub fn algebraic_span_v1() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_SPAN")
-}
-
-///|
 /// ALGEBRAIC_SPAN_FIELD
 fn step_272() -> Unit raise {
-  let t3910 = @simp.asm_rewrite_tac(@list.List([field_extension_refl()]))
-  let t3909 = @tactics.match_mp_tac(algebraic_over_subfield_subring_generated())
+  let t3910 = @simp.asm_rewrite_tac(@list.List([thm_store.get("FIELD_EXTENSION_REFL")]))
+  let t3909 = @tactics.match_mp_tac(thm_store.get("ALGEBRAIC_OVER_SUBFIELD_SUBRING_GENERATED"))
   let t3908 = @tactics.conv_tac(@equal.sym_conv)
   let t3907 = @tactics.x_gen_tac(@term_syntax.parse_term("(y : B)"))
   let t3906 = @simp.rewrite_tac(
-    @list.List([@sets.extension(), @sets.in_elim_thm()]),
+    @list.List([@sets.thm("EXTENSION"), @sets.thm("IN_ELIM_THM")]),
   )
   let t3905 = @simp.asm_simp_tac(
-    @list.List([algebraic_span_v1(), @ringtheory.field_imp_nontrivial_ring()]),
+    @list.List([thm_store.get("ALGEBRAIC_SPAN"), @ringtheory.thm("FIELD_IMP_NONTRIVIAL_RING")]),
   )
   let t3911 = @tactics.then_tac(
     @tactics.then_tac(
@@ -39185,19 +37523,13 @@ fn step_272() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAIC_SPAN_FIELD`
-pub fn algebraic_span_field() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_SPAN_FIELD")
-}
-
-///|
 /// ALGEBRAIC_SPAN_RANGE
 fn step_273() -> Unit raise {
   let t3912 = @simp.rewrite_tac(
-    @list.List([@sets.image_i(), @ringtheory.subring_generated_union_left()]),
+    @list.List([@sets.thm("IMAGE_I"), @ringtheory.thm("SUBRING_GENERATED_UNION_LEFT")]),
   )
   let t3913 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([algebraic_span()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("algebraic_span")])),
     t3912,
   )
   thm_store.set("ALGEBRAIC_SPAN_RANGE",
@@ -39206,12 +37538,6 @@ fn step_273() -> Unit raise {
       t3913,
     ),
   )
-}
-
-///|
-/// `ALGEBRAIC_SPAN_RANGE`
-pub fn algebraic_span_range() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_SPAN_RANGE")
 }
 
 ///|
@@ -39225,9 +37551,9 @@ fn step_274() -> Unit raise {
     ]),
   )
   let t3915 = @simp.once_rewrite_tac(
-    @list.List([@ringtheory.subring_generated_restrict()]),
+    @list.List([@ringtheory.thm("SUBRING_GENERATED_RESTRICT")]),
   )
-  let t3914 = @simp.rewrite_tac(@list.List([algebraic_span()]))
+  let t3914 = @simp.rewrite_tac(@list.List([thm_store.get("algebraic_span")]))
   let t3917 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t3914),
@@ -39244,25 +37570,19 @@ fn step_274() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAIC_SPAN_RESTRICT`
-pub fn algebraic_span_restrict() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_SPAN_RESTRICT")
-}
-
-///|
 /// ALGEBRAIC_SPAN_SUBSET
 fn step_275() -> Unit raise {
-  let t3919 = @meson.meson_tac(@list.List([algebraic_over_in_carrier()]))
+  let t3919 = @meson.meson_tac(@list.List([thm_store.get("ALGEBRAIC_OVER_IN_CARRIER")]))
   let t3918 = @simp.rewrite_tac(
-    @list.List([@sets.subset(), @sets.in_elim_thm()]),
+    @list.List([@sets.thm("SUBSET"), @sets.thm("IN_ELIM_THM")]),
   )
   let t3920 = @tactics.then_tac(
     @tactics.then_tac(
       @simp.rewrite_tac(
         @list.List([
-          algebraic_span(),
-          @sets.insert_subset(),
-          @ringtheory.ring_0_v1(),
+          thm_store.get("algebraic_span"),
+          @sets.thm("INSERT_SUBSET"),
+          @ringtheory.thm("RING_0"),
         ]),
       ),
       t3918,
@@ -39278,21 +37598,15 @@ fn step_275() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAIC_SPAN_SUBSET`
-pub fn algebraic_span_subset() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_SPAN_SUBSET")
-}
-
-///|
 /// RING_SPAN_SUBSET_ALGEBRAIC_SPAN
 fn step_276() -> Unit raise {
   let t3942 = @simp.rewrite_tac(
-    @list.List([@trivia.i_def(), @ringtheory.ring_homomorphism_inclusion()]),
+    @list.List([@trivia.thm("I_DEF"), @ringtheory.thm("RING_HOMOMORPHISM_INCLUSION")]),
   )
   let t3941 = @simp.asm_rewrite_tac(
-    @list.List([@ringtheory.subring_generated_v1()]),
+    @list.List([@ringtheory.thm("SUBRING_GENERATED")]),
   )
-  let t3940 = @tactics.match_mp_tac(algebraic_over_image_gen())
+  let t3940 = @tactics.match_mp_tac(thm_store.get("ALGEBRAIC_OVER_IMAGE_GEN"))
   let t3939 = @simp.gen_rewrite_tac(
     fn(
       x3936 : (@kernel.Term) -> @kernel.Thm raise,
@@ -39300,21 +37614,21 @@ fn step_276() -> Unit raise {
       let s3937 = @equal.rand_conv(x3936)
       fn(x3938 : @kernel.Term) -> @kernel.Thm raise { s3937(x3938) }
     },
-    @list.List([@equal.gsym(@trivia.i_thm())]),
+    @list.List([@equal.gsym(@trivia.thm("I_THM"))]),
   )
-  let t3935 = @simp.asm_rewrite_tac(@list.List([@sets.in_elim_thm()]))
+  let t3935 = @simp.asm_rewrite_tac(@list.List([@sets.thm("IN_ELIM_THM")]))
   let t3934 = @class.asm_cases_tac(@term_syntax.parse_term("(x : B) == ring_0((l : Ring[B]))"))
   let t3933 = @tactics.x_gen_tac(@term_syntax.parse_term("(x : B)"))
-  let t3932 = @simp.rewrite_tac(@list.List([@sets.subset(), @sets.in_insert()]))
-  let t3931 = @simp.rewrite_tac(@list.List([algebraic_span()]))
+  let t3932 = @simp.rewrite_tac(@list.List([@sets.thm("SUBSET"), @sets.thm("IN_INSERT")]))
+  let t3931 = @simp.rewrite_tac(@list.List([thm_store.get("algebraic_span")]))
   let t3930 = @tactics.match_mp_tac(
-    @simp.rewrite_rule(@list.List([@theorems.imp_conj_alt()]))(
-      @sets.subset_trans(),
+    @simp.rewrite_rule(@list.List([@theorems.thm("IMP_CONJ_ALT")]))(
+      @sets.thm("SUBSET_TRANS"),
     ),
   )
   let t3924 = @drule.part_match(
     @equal.lhand,
-    ring_span_subset_subring_generated(),
+    thm_store.get("RING_SPAN_SUBSET_SUBRING_GENERATED"),
   )
   let t3943 = @tactics.then_tac(
     @tactics.then_tac(
@@ -39577,19 +37891,13 @@ fn step_276() -> Unit raise {
 }
 
 ///|
-/// `RING_SPAN_SUBSET_ALGEBRAIC_SPAN`
-pub fn ring_span_subset_algebraic_span() -> @kernel.Thm {
-  thm_store.get("RING_SPAN_SUBSET_ALGEBRAIC_SPAN")
-}
-
-///|
 /// ALGEBRAIC_SPAN_SUPERSET
 fn step_277() -> Unit raise {
   let t3944 = @meson.meson_tac(
     @list.List([
-      ring_span_superset(),
-      ring_span_subset_algebraic_span(),
-      @sets.subset_trans(),
+      thm_store.get("RING_SPAN_SUPERSET"),
+      thm_store.get("RING_SPAN_SUBSET_ALGEBRAIC_SPAN"),
+      @sets.thm("SUBSET_TRANS"),
     ]),
   )
   thm_store.set("ALGEBRAIC_SPAN_SUPERSET",
@@ -39601,25 +37909,19 @@ fn step_277() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAIC_SPAN_SUPERSET`
-pub fn algebraic_span_superset() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_SPAN_SUPERSET")
-}
-
-///|
 /// ALGEBRAIC_SPAN_MONO
 fn step_278() -> Unit raise {
   let t3963 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
   let t3962 = @tactics.match_mp_tac(
-    @ringtheory.ring_carrier_poly_subring_generated_mono(),
+    @ringtheory.thm("RING_CARRIER_POLY_SUBRING_GENERATED_MONO"),
   )
   let t3961 = @tactics.match_mp_tac(
     @sets.set_rule(@term_syntax.parse_term("SUBSET((s : (_) -> Bool), (t : (_) -> Bool)) → IN((x : _), s) → IN(x, t)")),
   )
   let t3960 = @simp.rewrite_tac(@list.List([]))
-  let t3959 = @tactics.match_mp_tac(@theorems.mono_and())
+  let t3959 = @tactics.match_mp_tac(@theorems.thm("MONO_AND"))
   let t3958 = @tactics.x_gen_tac(@term_syntax.parse_term("(p : ((Unit) -> Num) -> B)"))
-  let t3957 = @tactics.match_mp_tac(@theorems.mono_exists())
+  let t3957 = @tactics.match_mp_tac(@theorems.thm("MONO_EXISTS"))
   let t3956 = @simp.asm_rewrite_tac(@list.List([]))
   let t3955 = @tactics.disch_then(
     @tactics.conjuncts_then2(
@@ -39720,11 +38022,11 @@ fn step_278() -> Unit raise {
   let t3948 = @tactics.x_gen_tac(@term_syntax.parse_term("(y : B)"))
   let t3947 = @simp.rewrite_tac(
     @list.List([
-      @sets.subset(),
-      @sets.in_elim_thm(),
-      algebraic_over(),
-      @ringtheory.poly_subring_generated_clauses(),
-      @ringtheory.poly_extend_from_subring_generated(),
+      @sets.thm("SUBSET"),
+      @sets.thm("IN_ELIM_THM"),
+      thm_store.get("algebraic_over"),
+      @ringtheory.thm("POLY_SUBRING_GENERATED_CLAUSES"),
+      @ringtheory.thm("POLY_EXTEND_FROM_SUBRING_GENERATED"),
     ]),
   )
   let t3946 = @tactics.match_mp_tac(
@@ -39732,7 +38034,7 @@ fn step_278() -> Unit raise {
       @term_syntax.parse_term("SUBSET((s : (_) -> Bool), (t : (_) -> Bool)) → SUBSET(INSERT((a : _), s), INSERT(a, t))"),
     ),
   )
-  let t3945 = @simp.rewrite_tac(@list.List([algebraic_span()]))
+  let t3945 = @simp.rewrite_tac(@list.List([thm_store.get("algebraic_span")]))
   let t3964 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -39782,24 +38084,18 @@ fn step_278() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAIC_SPAN_MONO`
-pub fn algebraic_span_mono() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_SPAN_MONO")
-}
-
-///|
 /// ALGEBRAIC_EXTENSION_SUBFIELD_GENERATED_ALGEBRAIC
 fn step_279() -> Unit raise {
   let t3970 = @simp.asm_simp_tac(
-    @list.List([algebraic_over_image_subset(), @sets.in_elim_thm()]),
+    @list.List([thm_store.get("ALGEBRAIC_OVER_IMAGE_SUBSET"), @sets.thm("IN_ELIM_THM")]),
   )
-  let t3969 = @tactics.match_mp_tac(algebraic_over_subfield_generated())
+  let t3969 = @tactics.match_mp_tac(thm_store.get("ALGEBRAIC_OVER_SUBFIELD_GENERATED"))
   let t3968 = @tactics.x_gen_tac(@term_syntax.parse_term("(x : B)"))
   let t3971 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.then_tac(
-          @simp.rewrite_tac(@list.List([@sets.forall_in_gspec()])),
+          @simp.rewrite_tac(@list.List([@sets.thm("FORALL_IN_GSPEC")])),
           t3968,
         ),
         @tactics.disch_tac,
@@ -39809,22 +38105,22 @@ fn step_279() -> Unit raise {
     t3970,
   )
   let t3967 = @simp.asm_simp_tac(
-    @list.List([subfield_of_algebraic_over(), algebraic_over_image_subset()]),
+    @list.List([thm_store.get("SUBFIELD_OF_ALGEBRAIC_OVER"), thm_store.get("ALGEBRAIC_OVER_IMAGE_SUBSET")]),
   )
   let t3972 = @list.List([
     @tactics.then_tac(
-      @tactics.match_mp_tac(field_extension_into_subfield_generated()),
+      @tactics.match_mp_tac(thm_store.get("FIELD_EXTENSION_INTO_SUBFIELD_GENERATED")),
       t3967,
     ),
     t3971,
   ])
   let t3966 = @simp.asm_simp_tac(
     @list.List([
-      carrier_subfield_generated_subfield(),
-      subfield_of_algebraic_over(),
+      thm_store.get("CARRIER_SUBFIELD_GENERATED_SUBFIELD"),
+      thm_store.get("SUBFIELD_OF_ALGEBRAIC_OVER"),
     ]),
   )
-  let t3965 = @simp.asm_rewrite_tac(@list.List([algebraic_extension()]))
+  let t3965 = @simp.asm_rewrite_tac(@list.List([thm_store.get("algebraic_extension")]))
   let t3973 = @tactics.thenl(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -39844,18 +38140,12 @@ fn step_279() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAIC_EXTENSION_SUBFIELD_GENERATED_ALGEBRAIC`
-pub fn algebraic_extension_subfield_generated_algebraic() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_EXTENSION_SUBFIELD_GENERATED_ALGEBRAIC")
-}
-
-///|
 /// ALGEBRAIC_EXTENSION_SUBRING_GENERATED_ALGEBRAIC
 fn step_280() -> Unit raise {
   let t3974 = @meson.meson_tac(
     @list.List([
-      subring_subfield_algebraic_over(),
-      algebraic_extension_subfield_generated_algebraic(),
+      thm_store.get("SUBRING_SUBFIELD_ALGEBRAIC_OVER"),
+      thm_store.get("ALGEBRAIC_EXTENSION_SUBFIELD_GENERATED_ALGEBRAIC"),
     ]),
   )
   thm_store.set("ALGEBRAIC_EXTENSION_SUBRING_GENERATED_ALGEBRAIC",
@@ -39867,29 +38157,23 @@ fn step_280() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAIC_EXTENSION_SUBRING_GENERATED_ALGEBRAIC`
-pub fn algebraic_extension_subring_generated_algebraic() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_EXTENSION_SUBRING_GENERATED_ALGEBRAIC")
-}
-
-///|
 /// ALGEBRAIC_SPAN_SPAN
 fn step_281() -> Unit raise {
-  let t4034 = @simp.asm_simp_tac(@list.List([field_subfield_generated()]))
-  let t4033 = @simp.rewrite_tac(@list.List([field_extension_refl()]))
+  let t4034 = @simp.asm_simp_tac(@list.List([thm_store.get("FIELD_SUBFIELD_GENERATED")]))
+  let t4033 = @simp.rewrite_tac(@list.List([thm_store.get("FIELD_EXTENSION_REFL")]))
   let t4032 = @simp.rewrite_tac(
-    @list.List([subring_generated_by_subfield_generated()]),
+    @list.List([thm_store.get("SUBRING_GENERATED_BY_SUBFIELD_GENERATED")]),
   )
-  let t4031 = @tactics.match_mp_tac(field_extension_from_subring_generated())
+  let t4031 = @tactics.match_mp_tac(thm_store.get("FIELD_EXTENSION_FROM_SUBRING_GENERATED"))
   let t4030 = @simp.once_rewrite_tac(
-    @list.List([@equal.gsym(subring_generated_by_subfield_generated())]),
+    @list.List([@equal.gsym(thm_store.get("SUBRING_GENERATED_BY_SUBFIELD_GENERATED"))]),
   )
   let t4026 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
   let t4025 = @tactics.rule_assum_tac(
     @simp.rewrite_rule(
       @list.List([
-        @ringtheory.ring_monomorphism(),
-        @ringtheory.ring_homomorphism(),
+        @ringtheory.thm("ring_monomorphism"),
+        @ringtheory.thm("ring_homomorphism"),
       ]),
     ),
   )
@@ -39897,10 +38181,10 @@ fn step_281() -> Unit raise {
     fn(x4018 : @kernel.Term) -> @kernel.Term raise {
       @kernel.rand(@kernel.rand(x4018))
     },
-    subfield_generated_subset_carrier_subset(),
+    thm_store.get("SUBFIELD_GENERATED_SUBSET_CARRIER_SUBSET"),
   )
   let t4014 = @tactics.match_mp_tac(
-    @simp.rewrite_rule(@list.List([@theorems.imp_conj()]))(@sets.subset_trans()),
+    @simp.rewrite_rule(@list.List([@theorems.thm("IMP_CONJ")]))(@sets.thm("SUBSET_TRANS")),
   )
   let t4027 = @list.List([
     @tactics.all_tac,
@@ -39908,7 +38192,7 @@ fn step_281() -> Unit raise {
       @tactics.then_tac(
         @tactics.then_tac(
           @tactics.then_tac(
-            @simp.rewrite_tac(@list.List([@sets.image_i()])),
+            @simp.rewrite_tac(@list.List([@sets.thm("IMAGE_I")])),
             t4014,
           ),
           fn(
@@ -40066,7 +38350,7 @@ fn step_281() -> Unit raise {
   let t4013 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(I : (B) -> B)"), t4012, t4011]),
-      algebraic_over_image_subset(),
+      thm_store.get("ALGEBRAIC_OVER_IMAGE_SUBSET"),
     ),
   )
   let t4010 = @simp.rewrite_tac(
@@ -40084,7 +38368,7 @@ fn step_281() -> Unit raise {
               @tactics.then_tac(
                 @tactics.then_tac(
                   @tactics.then_tac(
-                    @tactics.match_mp_tac(@theorems.eq_imp()),
+                    @tactics.match_mp_tac(@theorems.thm("EQ_IMP")),
                     @tactics.ap_thm_tac,
                   ),
                   @tactics.ap_term_tac,
@@ -40110,7 +38394,7 @@ fn step_281() -> Unit raise {
         @tactics.mp_tac(
           @bool.ispecl(
             @list.List([@term_syntax.parse_term("(I : (B) -> B)"), t4009, t4008]),
-            algebraic_extension_subfield_generated_algebraic(),
+            thm_store.get("ALGEBRAIC_EXTENSION_SUBFIELD_GENERATED_ALGEBRAIC"),
           ),
         ),
         @tactics.ants_tac,
@@ -40120,7 +38404,7 @@ fn step_281() -> Unit raise {
     @tactics.all_tac,
   ])
   let t4007 = @tactics.disch_then(@tactics.match_mp_tac)
-  let t4006 = @simp.asm_rewrite_tac(@list.List([@trivia.i_o_id()]))
+  let t4006 = @simp.asm_rewrite_tac(@list.List([@trivia.thm("I_O_ID")]))
   let t4000 = @term_syntax.parse_term("(x : B)")
   let t4001 = @term_syntax.parse_term("(l : Ring[B])")
   let t4002 = @term_syntax.parse_term("subfield_generated((l : Ring[B]), UNION(IMAGE((h : (A) -> B), ring_carrier((k : Ring[A]))), {(x : B) | algebraic_over((subfield_generated(l, UNION(IMAGE(h, ring_carrier(k)), (s : (B) -> Bool))), l), I, x)}))")
@@ -40136,14 +38420,14 @@ fn step_281() -> Unit raise {
         t4001,
         t4000,
       ]),
-      algebraic_over_trans(),
+      thm_store.get("ALGEBRAIC_OVER_TRANS"),
     ),
   )
   let t3999 = @tactics.x_gen_tac(@term_syntax.parse_term("(x : B)"))
   let t3998 = @simp.rewrite_tac(
-    @list.List([@sets.subset(), @sets.in_elim_thm()]),
+    @list.List([@sets.thm("SUBSET"), @sets.thm("IN_ELIM_THM")]),
   )
-  let t3997 = @simp.asm_simp_tac(@list.List([algebraic_span_field()]))
+  let t3997 = @simp.asm_simp_tac(@list.List([thm_store.get("ALGEBRAIC_SPAN_FIELD")]))
   let t3996 = @tactics.repeat_tac(@tactics.strip_tac)
   let t3993 = @simp.gen_rewrite_rule(
     fn(
@@ -40151,7 +38435,7 @@ fn step_281() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x3992
     },
-    @list.List([field_extension()]),
+    @list.List([thm_store.get("field_extension")]),
   )
   let t3995 = @tactics.first_x_assum(fn(
     x3994 : @kernel.Thm,
@@ -40188,12 +38472,12 @@ fn step_281() -> Unit raise {
   )
   let t3988 = @simp.asm_simp_tac(
     @list.List([
-      algebraic_span_mono(),
-      algebraic_span_superset(),
-      @sets.inter_subset(),
+      thm_store.get("ALGEBRAIC_SPAN_MONO"),
+      thm_store.get("ALGEBRAIC_SPAN_SUPERSET"),
+      @sets.thm("INTER_SUBSET"),
     ]),
   )
-  let t3987 = @tactics.match_mp_tac(@sets.subset_antisym())
+  let t3987 = @tactics.match_mp_tac(@sets.thm("SUBSET_ANTISYM"))
   let t3986 = @simp.gen_rewrite_tac(
     fn(
       x3985 : (@kernel.Term) -> @kernel.Thm raise,
@@ -40212,7 +38496,7 @@ fn step_281() -> Unit raise {
         })(x3985),
       )
     },
-    @list.List([algebraic_span_restrict()]),
+    @list.List([thm_store.get("ALGEBRAIC_SPAN_RESTRICT")]),
   )
   let t3978 = @simp.gen_rewrite_tac(
     fn(
@@ -40221,7 +38505,7 @@ fn step_281() -> Unit raise {
       let s3976 = @equal.rand_conv(x3975)
       fn(x3977 : @kernel.Term) -> @kernel.Thm raise { s3976(x3977) }
     },
-    @list.List([algebraic_span_restrict()]),
+    @list.List([thm_store.get("ALGEBRAIC_SPAN_RESTRICT")]),
   )
   let t4035 = @tactics.then_tac(
     @tactics.then_tac(
@@ -40301,17 +38585,11 @@ fn step_281() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAIC_SPAN_SPAN`
-pub fn algebraic_span_span() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_SPAN_SPAN")
-}
-
-///|
 /// ALGEBRAIC_SPAN_FINITARY
 fn step_282() -> Unit raise {
   let t4070 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
   let t4069 = @tactics.match_mp_tac(
-    @ringtheory.ring_carrier_poly_subring_generated_mono(),
+    @ringtheory.thm("RING_CARRIER_POLY_SUBRING_GENERATED_MONO"),
   )
   let t4066 = @drule.match_mp(
     @sets.set_rule(@term_syntax.parse_term("IN((x : _), (s : (_) -> Bool)) → SUBSET(s, (t : (_) -> Bool)) → IN(x, t)")),
@@ -40340,7 +38618,7 @@ fn step_282() -> Unit raise {
     @tactics.match_mp_tac(t4066(x4067))
   })
   let t4065 = @simp.asm_simp_tac(
-    @list.List([@sets.finite_inter(), @sets.inter_subset()]),
+    @list.List([@sets.thm("FINITE_INTER"), @sets.thm("INTER_SUBSET")]),
   )
   let t4064 = @tactics.exists_tac(@term_syntax.parse_term("INTER((s : (B) -> Bool), (t : (B) -> Bool))"))
   let t4063 = @tactics.disch_then(
@@ -40349,7 +38627,7 @@ fn step_282() -> Unit raise {
     ),
   )
   let t4060 = @drule.match_mp(
-    @ringtheory.in_poly_ring_subring_generated_finitary(),
+    @ringtheory.thm("IN_POLY_RING_SUBRING_GENERATED_FINITARY"),
   )
   let t4062 = @tactics.first_x_assum(fn(
     x4061 : @kernel.Thm,
@@ -40421,7 +38699,7 @@ fn step_282() -> Unit raise {
   })
   let t4056 = @simp.asm_rewrite_tac(@list.List([]))
   let t4055 = @tactics.x_gen_tac(@term_syntax.parse_term("(p : ((Unit) -> Num) -> B)"))
-  let t4054 = @tactics.match_mp_tac(@theorems.mono_exists())
+  let t4054 = @tactics.match_mp_tac(@theorems.thm("MONO_EXISTS"))
   let t4053 = @simp.gen_rewrite_tac(
     fn(
       x4050 : (@kernel.Term) -> @kernel.Thm raise,
@@ -40429,9 +38707,9 @@ fn step_282() -> Unit raise {
       let s4051 = @equal.rand_conv(x4050)
       fn(x4052 : @kernel.Term) -> @kernel.Thm raise { s4051(x4052) }
     },
-    @list.List([@theorems.swap_exists_thm()]),
+    @list.List([@theorems.thm("SWAP_EXISTS_THM")]),
   )
-  let t4049 = @simp.rewrite_tac(@list.List([@theorems.right_and_exists_thm()]))
+  let t4049 = @simp.rewrite_tac(@list.List([@theorems.thm("RIGHT_AND_EXISTS_THM")]))
   let t4048 = @tactics.disch_then(
     @tactics.conjuncts_then2(
       fn(
@@ -40529,25 +38807,25 @@ fn step_282() -> Unit raise {
     ),
   )
   let t4041 = @simp.rewrite_tac(
-    @list.List([@ringtheory.poly_extend_from_subring_generated()]),
+    @list.List([@ringtheory.thm("POLY_EXTEND_FROM_SUBRING_GENERATED")]),
   )
   let t4040 = @simp.rewrite_tac(
     @list.List([
-      algebraic_over(),
-      @sets.in_elim_thm(),
-      @ringtheory.poly_subring_generated_clauses(),
+      thm_store.get("algebraic_over"),
+      @sets.thm("IN_ELIM_THM"),
+      @ringtheory.thm("POLY_SUBRING_GENERATED_CLAUSES"),
     ]),
   )
   let t4039 = @list.List([
     @meson.asm_meson_tac(
-      @list.List([@sets.finite_empty(), @sets.empty_subset()]),
+      @list.List([@sets.thm("FINITE_EMPTY"), @sets.thm("EMPTY_SUBSET")]),
     ),
     @tactics.all_tac,
   ])
   let t4038 = @simp.asm_rewrite_tac(@list.List([]))
   let t4037 = @class.asm_cases_tac(@term_syntax.parse_term("(a : B) == ring_0((l : Ring[B]))"))
   let t4036 = @simp.rewrite_tac(
-    @list.List([algebraic_span(), @sets.in_insert()]),
+    @list.List([thm_store.get("algebraic_span"), @sets.thm("IN_INSERT")]),
   )
   let t4071 = @tactics.then_tac(
     @tactics.then_tac(
@@ -40619,19 +38897,13 @@ fn step_282() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAIC_SPAN_FINITARY`
-pub fn algebraic_span_finitary() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_SPAN_FINITARY")
-}
-
-///|
 /// ALGEBRAIC_SPAN_EMPTY
 fn step_283() -> Unit raise {
   let t4073 = @simp.asm_simp_tac(
-    @list.List([@equal.gsym(algebraic_over_range())]),
+    @list.List([@equal.gsym(thm_store.get("ALGEBRAIC_OVER_RANGE"))]),
   )
   let t4072 = @simp.asm_simp_tac(
-    @list.List([algebraic_span_v1(), @sets.union_empty()]),
+    @list.List([thm_store.get("ALGEBRAIC_SPAN"), @sets.thm("UNION_EMPTY")]),
   )
   let t4074 = @tactics.then_tac(
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t4072),
@@ -40646,28 +38918,22 @@ fn step_283() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAIC_SPAN_EMPTY`
-pub fn algebraic_span_empty() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_SPAN_EMPTY")
-}
-
-///|
 /// ALGEBRAICALLY_INDEPENDENT_EMPTY
 fn step_284() -> Unit raise {
   let t4100 = @meson.asm_meson_tac(
-    @list.List([@ringtheory.ring_monomorphism_eq_0()]),
+    @list.List([@ringtheory.thm("RING_MONOMORPHISM_EQ_0")]),
   )
   let t4099 = @simp.rewrite_tac(
     @list.List([
-      @ringtheory.poly_ring_v1(),
-      @ringtheory.poly_0(),
-      @ringtheory.poly_const_eq(),
+      @ringtheory.thm("POLY_RING"),
+      @ringtheory.thm("poly_0"),
+      @ringtheory.thm("POLY_CONST_EQ"),
     ]),
   )
   let t4098 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.poly_extend_const(),
-      @ringtheory.ring_monomorphism_imp_homomorphism(),
+      @ringtheory.thm("POLY_EXTEND_CONST"),
+      @ringtheory.thm("RING_MONOMORPHISM_IMP_HOMOMORPHISM"),
     ]),
   )
   let t4097 = @tactics.disch_then(
@@ -40769,7 +39035,7 @@ fn step_284() -> Unit raise {
     ),
   )
   let t4090 = @simp.rewrite_tac(
-    @list.List([@sets.empty_subset(), @sets.exists_in_image()]),
+    @list.List([@sets.thm("EMPTY_SUBSET"), @sets.thm("EXISTS_IN_IMAGE")]),
   )
   let t4089 = @tactics.disch_then(
     @tactics.conjuncts_then2(
@@ -40889,12 +39155,12 @@ fn step_284() -> Unit raise {
       },
     ),
   )
-  let t4080 = @simp.rewrite_tac(@list.List([@ringtheory.ring_epimorphism()]))
+  let t4080 = @simp.rewrite_tac(@list.List([@ringtheory.thm("ring_epimorphism")]))
   let t4081 = @list.List([
     @meson.meson_tac(
       @list.List([
-        @ringtheory.ring_isomorphism_poly_ring_trivial(),
-        @ringtheory.ring_isomorphism_imp_epimorphism(),
+        @ringtheory.thm("RING_ISOMORPHISM_POLY_RING_TRIVIAL"),
+        @ringtheory.thm("RING_ISOMORPHISM_IMP_EPIMORPHISM"),
       ]),
     ),
     t4080,
@@ -40950,9 +39216,9 @@ fn step_284() -> Unit raise {
   )
   let t4075 = @simp.rewrite_tac(
     @list.List([
-      algebraically_independent(),
-      algebraically_dependent(),
-      @sets.empty_subset(),
+      thm_store.get("algebraically_independent"),
+      thm_store.get("algebraically_dependent"),
+      @sets.thm("EMPTY_SUBSET"),
     ]),
   )
   let t4101 = @tactics.then_tac(
@@ -40995,18 +39261,12 @@ fn step_284() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAICALLY_INDEPENDENT_EMPTY`
-pub fn algebraically_independent_empty() -> @kernel.Thm {
-  thm_store.get("ALGEBRAICALLY_INDEPENDENT_EMPTY")
-}
-
-///|
 /// ALGEBRAICALLY_DEPENDENT_SING
 fn step_285() -> Unit raise {
-  let t4133 = @simp.asm_simp_tac(@list.List([@sets.in_sing()]))
+  let t4133 = @simp.asm_simp_tac(@list.List([@sets.thm("IN_SING")]))
   let t4132 = @tactics.exists_tac(@term_syntax.parse_term("{(x : B)}"))
-  let t4131 = @tactics.match_mp_tac(@ringtheory.poly_extend_eq())
-  let t4130 = @tactics.match_mp_tac(@theorems.eq_imp())
+  let t4131 = @tactics.match_mp_tac(@ringtheory.thm("POLY_EXTEND_EQ"))
+  let t4130 = @tactics.match_mp_tac(@theorems.thm("EQ_IMP"))
   let t4129 = @simp.asm_rewrite_tac(@list.List([]))
   let t4128 = @tactics.repeat_tac(
     @tactics.disch_then(
@@ -41107,7 +39367,7 @@ fn step_285() -> Unit raise {
     ),
   )
   let t4121 = @tactics.x_gen_tac(@term_syntax.parse_term("(p : ((B) -> Num) -> A)"))
-  let t4120 = @tactics.match_mp_tac(@theorems.mono_exists())
+  let t4120 = @tactics.match_mp_tac(@theorems.thm("MONO_EXISTS"))
   let t4119 = @simp.asm_rewrite_tac(@list.List([]))
   let t4118 = @tactics.disch_then(
     @tactics.conjuncts_then2(
@@ -41206,7 +39466,7 @@ fn step_285() -> Unit raise {
     ),
   )
   let t4111 = @simp.rewrite_tac(
-    @list.List([algebraically_dependent(), @sets.sing_subset()]),
+    @list.List([thm_store.get("algebraically_dependent"), @sets.thm("SING_SUBSET")]),
   )
   let t4110 = @tactics.disch_then(fn(
     x4107 : @kernel.Thm,
@@ -41261,7 +39521,7 @@ fn step_285() -> Unit raise {
   let t4106 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(h : (A) -> B)"), t4105, t4104, t4103, t4102]),
-      algebraic_over_v1(),
+      thm_store.get("ALGEBRAIC_OVER"),
     ),
   )
   let t4134 = @tactics.then_tac(
@@ -41322,20 +39582,14 @@ fn step_285() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAICALLY_DEPENDENT_SING`
-pub fn algebraically_dependent_sing() -> @kernel.Thm {
-  thm_store.get("ALGEBRAICALLY_DEPENDENT_SING")
-}
-
-///|
 /// ALGEBRAICALLY_INDEPENDENT_SING
 fn step_286() -> Unit raise {
   let t4135 = @simp.rewrite_tac(
     @list.List([
-      algebraically_independent(),
-      transcendental_over(),
-      algebraically_dependent_sing(),
-      @sets.sing_subset(),
+      thm_store.get("algebraically_independent"),
+      thm_store.get("transcendental_over"),
+      thm_store.get("ALGEBRAICALLY_DEPENDENT_SING"),
+      @sets.thm("SING_SUBSET"),
     ]),
   )
   let t4136 = @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t4135)
@@ -41348,20 +39602,14 @@ fn step_286() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAICALLY_INDEPENDENT_SING`
-pub fn algebraically_independent_sing() -> @kernel.Thm {
-  thm_store.get("ALGEBRAICALLY_INDEPENDENT_SING")
-}
-
-///|
 /// ALGEBRAICALLY_DEPENDENT_MONO
 fn step_287() -> Unit raise {
-  let t4153 = @meson.asm_meson_tac(@list.List([@ringtheory.poly_ring_mono()]))
+  let t4153 = @meson.asm_meson_tac(@list.List([@ringtheory.thm("POLY_RING_MONO")]))
   let t4152 = @simp.rewrite_tac(
-    @list.List([@bool.conjunct2(@ringtheory.poly_ring_v1())]),
+    @list.List([@bool.conjunct2(@ringtheory.thm("POLY_RING"))]),
   )
-  let t4151 = @tactics.match_mp_tac(@theorems.mono_and())
-  let t4150 = @tactics.match_mp_tac(@theorems.mono_exists())
+  let t4151 = @tactics.match_mp_tac(@theorems.thm("MONO_AND"))
+  let t4150 = @tactics.match_mp_tac(@theorems.thm("MONO_EXISTS"))
   let t4149 = @simp.asm_rewrite_tac(@list.List([]))
   let t4148 = @tactics.disch_then(
     @tactics.conjuncts_then2(
@@ -41520,7 +39768,7 @@ fn step_287() -> Unit raise {
               @tactics.then_tac(
                 @tactics.then_tac(
                   @tactics.then_tac(
-                    @simp.rewrite_tac(@list.List([algebraically_dependent()])),
+                    @simp.rewrite_tac(@list.List([thm_store.get("algebraically_dependent")])),
                     t4137,
                   ),
                   t4141,
@@ -41548,29 +39796,23 @@ fn step_287() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAICALLY_DEPENDENT_MONO`
-pub fn algebraically_dependent_mono() -> @kernel.Thm {
-  thm_store.get("ALGEBRAICALLY_DEPENDENT_MONO")
-}
-
-///|
 /// ALGEBRAICALLY_DEPENDENT_OVER_SUBRING_GENERATED_MONO
 fn step_288() -> Unit raise {
   let t4156 = @meson.meson_tac(
     @list.List([
-      @ringtheory.ring_carrier_poly_subring_generated_mono(),
-      @sets.subset(),
+      @ringtheory.thm("RING_CARRIER_POLY_SUBRING_GENERATED_MONO"),
+      @sets.thm("SUBSET"),
     ]),
   )
   let t4155 = @simp.rewrite_tac(
-    @list.List([@ringtheory.poly_subring_generated_clauses()]),
+    @list.List([@ringtheory.thm("POLY_SUBRING_GENERATED_CLAUSES")]),
   )
   let t4157 = @tactics.then_tac(
     @tactics.then_tac(
       @simp.rewrite_tac(
         @list.List([
-          algebraically_dependent(),
-          @ringtheory.poly_extend_from_subring_generated(),
+          thm_store.get("algebraically_dependent"),
+          @ringtheory.thm("POLY_EXTEND_FROM_SUBRING_GENERATED"),
         ]),
       ),
       t4155,
@@ -41586,19 +39828,13 @@ fn step_288() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAICALLY_DEPENDENT_OVER_SUBRING_GENERATED_MONO`
-pub fn algebraically_dependent_over_subring_generated_mono() -> @kernel.Thm {
-  thm_store.get("ALGEBRAICALLY_DEPENDENT_OVER_SUBRING_GENERATED_MONO")
-}
-
-///|
 /// ALGEBRAICALLY_INDEPENDENT_MONO
 fn step_289() -> Unit raise {
   let t4158 = @meson.asm_meson_tac(
-    @list.List([algebraically_dependent_mono(), @sets.subset_trans()]),
+    @list.List([thm_store.get("ALGEBRAICALLY_DEPENDENT_MONO"), @sets.thm("SUBSET_TRANS")]),
   )
   let t4159 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([algebraically_independent()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("algebraically_independent")])),
     t4158,
   )
   thm_store.set("ALGEBRAICALLY_INDEPENDENT_MONO",
@@ -41610,19 +39846,13 @@ fn step_289() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAICALLY_INDEPENDENT_MONO`
-pub fn algebraically_independent_mono() -> @kernel.Thm {
-  thm_store.get("ALGEBRAICALLY_INDEPENDENT_MONO")
-}
-
-///|
 /// ALGEBRAICALLY_INDEPENDENT_OVER_SUBRING_GENERATED_MONO
 fn step_290() -> Unit raise {
   let t4160 = @meson.meson_tac(
-    @list.List([algebraically_dependent_over_subring_generated_mono()]),
+    @list.List([thm_store.get("ALGEBRAICALLY_DEPENDENT_OVER_SUBRING_GENERATED_MONO")]),
   )
   let t4161 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([algebraically_independent()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("algebraically_independent")])),
     t4160,
   )
   thm_store.set("ALGEBRAICALLY_INDEPENDENT_OVER_SUBRING_GENERATED_MONO",
@@ -41634,18 +39864,12 @@ fn step_290() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAICALLY_INDEPENDENT_OVER_SUBRING_GENERATED_MONO`
-pub fn algebraically_independent_over_subring_generated_mono() -> @kernel.Thm {
-  thm_store.get("ALGEBRAICALLY_INDEPENDENT_OVER_SUBRING_GENERATED_MONO")
-}
-
-///|
 /// ALGEBRAICALLY_INDEPENDENT_IMP_TRANSCENDENTAL
 fn step_291() -> Unit raise {
-  let t4164 = @meson.asm_meson_tac(@list.List([@sets.sing_subset()]))
-  let t4163 = @tactics.match_mp_tac(algebraically_independent_mono())
+  let t4164 = @meson.asm_meson_tac(@list.List([@sets.thm("SING_SUBSET")]))
+  let t4163 = @tactics.match_mp_tac(thm_store.get("ALGEBRAICALLY_INDEPENDENT_MONO"))
   let t4162 = @simp.rewrite_tac(
-    @list.List([@equal.gsym(algebraically_independent_sing())]),
+    @list.List([@equal.gsym(thm_store.get("ALGEBRAICALLY_INDEPENDENT_SING"))]),
   )
   let t4165 = @tactics.then_tac(
     @tactics.then_tac(
@@ -41663,19 +39887,13 @@ fn step_291() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAICALLY_INDEPENDENT_IMP_TRANSCENDENTAL`
-pub fn algebraically_independent_imp_transcendental() -> @kernel.Thm {
-  thm_store.get("ALGEBRAICALLY_INDEPENDENT_IMP_TRANSCENDENTAL")
-}
-
-///|
 /// ALGEBRAICALLY_INDEPENDENT_IMP_DISJOINT
 fn step_292() -> Unit raise {
   let t4167 = @meson.asm_meson_tac(
     @list.List([
-      algebraic_over_image(),
-      transcendental_over(),
-      algebraically_independent_imp_transcendental(),
+      thm_store.get("ALGEBRAIC_OVER_IMAGE"),
+      thm_store.get("transcendental_over"),
+      thm_store.get("ALGEBRAICALLY_INDEPENDENT_IMP_TRANSCENDENTAL"),
     ]),
   )
   let t4166 = @simp.rewrite_tac(
@@ -41698,23 +39916,17 @@ fn step_292() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAICALLY_INDEPENDENT_IMP_DISJOINT`
-pub fn algebraically_independent_imp_disjoint() -> @kernel.Thm {
-  thm_store.get("ALGEBRAICALLY_INDEPENDENT_IMP_DISJOINT")
-}
-
-///|
 /// ALGEBRAICALLY_DEPENDENT_FINITARY
 fn step_293() -> Unit raise {
   let t4187 = @meson.asm_meson_tac(
-    @list.List([@bool.conjunct2(@ringtheory.poly_ring_v1())]),
+    @list.List([@bool.conjunct2(@ringtheory.thm("POLY_RING"))]),
   )
   let t4185 = @tactics.exists_tac(@term_syntax.parse_term("(p : ((B) -> Num) -> A)"))
   let t4186 = @list.List([@tactics.asm_tac(@sets.set_tac)(@list.List([])), t4185])
   let t4184 = @simp.asm_rewrite_tac(@list.List([]))
   let t4183 = @tactics.x_gen_tac(@term_syntax.parse_term("(t : (B) -> Bool)"))
-  let t4182 = @tactics.match_mp_tac(@theorems.mono_exists())
-  let t4179 = @drule.match_mp(@ringtheory.poly_ring_in_finite_variables())
+  let t4182 = @tactics.match_mp_tac(@theorems.thm("MONO_EXISTS"))
+  let t4179 = @drule.match_mp(@ringtheory.thm("POLY_RING_IN_FINITE_VARIABLES"))
   let t4181 = @tactics.first_x_assum(fn(
     x4180 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -41838,10 +40050,10 @@ fn step_293() -> Unit raise {
     ),
   )
   let t4169 = @meson.meson_tac(
-    @list.List([algebraically_dependent_mono(), algebraically_dependent()]),
+    @list.List([thm_store.get("ALGEBRAICALLY_DEPENDENT_MONO"), thm_store.get("algebraically_dependent")]),
   )
   let t4170 = @list.List([
-    @simp.once_rewrite_tac(@list.List([algebraically_dependent()])),
+    @simp.once_rewrite_tac(@list.List([thm_store.get("algebraically_dependent")])),
     t4169,
   ])
   let t4188 = @tactics.then_tac(
@@ -41890,24 +40102,18 @@ fn step_293() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAICALLY_DEPENDENT_FINITARY`
-pub fn algebraically_dependent_finitary() -> @kernel.Thm {
-  thm_store.get("ALGEBRAICALLY_DEPENDENT_FINITARY")
-}
-
-///|
 /// RING_MONOMORPHISM_POLY_EXTEND
 fn step_294() -> Unit raise {
   let t4194 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
-  let t4193 = @tactics.match_mp_tac(@ringtheory.ring_homomorphism_poly_extend())
+  let t4193 = @tactics.match_mp_tac(@ringtheory.thm("RING_HOMOMORPHISM_POLY_EXTEND"))
   let t4192 = @list.List([@tactics.all_tac, @meson.meson_tac(@list.List([]))])
   let t4191 = @tactics.match_mp_tac(
     @class.taut(@term_syntax.parse_term("(p : Bool) && (q : Bool) == (q' : Bool) → (p && q) == q'")),
   )
   let t4190 = @simp.asm_rewrite_tac(
-    @list.List([@ringtheory.ring_monomorphism_alt(), algebraically_dependent()]),
+    @list.List([@ringtheory.thm("RING_MONOMORPHISM_ALT"), thm_store.get("algebraically_dependent")]),
   )
-  let t4189 = @simp.asm_simp_tac(@list.List([algebraically_independent()]))
+  let t4189 = @simp.asm_simp_tac(@list.List([thm_store.get("algebraically_independent")]))
   let t4195 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.thenl(
@@ -41936,25 +40142,19 @@ fn step_294() -> Unit raise {
 }
 
 ///|
-/// `RING_MONOMORPHISM_POLY_EXTEND`
-pub fn ring_monomorphism_poly_extend() -> @kernel.Thm {
-  thm_store.get("RING_MONOMORPHISM_POLY_EXTEND")
-}
-
-///|
 /// ALGEBRAICALLY_DEPENDENT_FROM_INSERT
 fn step_295() -> Unit raise {
   let t4354 = @simp.asm_rewrite_tac(@list.List([]))
-  let t4353 = @tactics.match_mp_tac(algebraic_over_range())
-  let t4351 = @equal.gsym(@ringtheory.poly_eval())
+  let t4353 = @tactics.match_mp_tac(thm_store.get("ALGEBRAIC_OVER_RANGE"))
+  let t4351 = @equal.gsym(@ringtheory.thm("poly_eval"))
   let t4352 = @simp.rewrite_tac(
-    @list.List([@equal.gsym(@ringtheory.poly_evaluate()), t4351]),
+    @list.List([@equal.gsym(@ringtheory.thm("poly_evaluate")), t4351]),
   )
   let t4350 = @simp.rewrite_tac(
-    @list.List([@ringtheory.poly_subring_generated_clauses()]),
+    @list.List([@ringtheory.thm("POLY_SUBRING_GENERATED_CLAUSES")]),
   )
   let t4349 = @simp.rewrite_tac(
-    @list.List([@ringtheory.poly_extend_from_subring_generated()]),
+    @list.List([@ringtheory.thm("POLY_EXTEND_FROM_SUBRING_GENERATED")]),
   )
   let t4348 = @tactics.disch_then(fn(
     x4347 : @kernel.Thm,
@@ -42025,7 +40225,7 @@ fn step_295() -> Unit raise {
     })(@equal.sym(x4347))
   })
   let t4343 = @simp.rewrite_tac(
-    @list.List([@ringtheory.subring_generated_by_subring_generated()]),
+    @list.List([@ringtheory.thm("SUBRING_GENERATED_BY_SUBRING_GENERATED")]),
   )
   let t4339 = @term_syntax.parse_term("subring_generated((l : Ring[B]))")
   let t4342 = @tactics.disch_then(fn(
@@ -42112,7 +40312,7 @@ fn step_295() -> Unit raise {
   let t4333 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(h : (A) -> B)"), t4332, t4331, t4330, t4329]),
-      @ringtheory.image_poly_extend(),
+      @ringtheory.thm("IMAGE_POLY_EXTEND"),
     ),
   )
   let t4355 = @tactics.then_tac(
@@ -42129,9 +40329,9 @@ fn step_295() -> Unit raise {
                         @tactics.then_tac(
                           @simp.asm_simp_tac(
                             @list.List([
-                              algebraic_span_v1(),
-                              @ringtheory.field_imp_nontrivial_ring(),
-                              @sets.in_elim_thm(),
+                              thm_store.get("ALGEBRAIC_SPAN"),
+                              @ringtheory.thm("FIELD_IMP_NONTRIVIAL_RING"),
+                              @sets.thm("IN_ELIM_THM"),
                             ]),
                           ),
                           t4333,
@@ -42158,9 +40358,9 @@ fn step_295() -> Unit raise {
     ),
     t4354,
   )
-  let t4328 = @simp.asm_simp_tac(@list.List([@sets.in_sing()]))
+  let t4328 = @simp.asm_simp_tac(@list.List([@sets.thm("IN_SING")]))
   let t4327 = @tactics.exists_tac(@term_syntax.parse_term("{(a : B)}"))
-  let t4326 = @tactics.match_mp_tac(@ringtheory.poly_extend_eq())
+  let t4326 = @tactics.match_mp_tac(@ringtheory.thm("POLY_EXTEND_EQ"))
   let t4325 = @tactics.first_x_assum(fn(
     x4320 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -42265,9 +40465,9 @@ fn step_295() -> Unit raise {
   let t4311 = @simp.asm_simp_tac(@list.List([]))
   let t4310 = @simp.rewrite_tac(
     @list.List([
-      @ringtheory.ring_homomorphism(),
-      @sets.subset(),
-      @sets.forall_in_image(),
+      @ringtheory.thm("ring_homomorphism"),
+      @sets.thm("SUBSET"),
+      @sets.thm("FORALL_IN_IMAGE"),
     ]),
   )
   let t4307 = @simp.gen_rewrite_rule(
@@ -42276,7 +40476,7 @@ fn step_295() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x4306
     },
-    @list.List([@ringtheory.ring_isomorphisms()]),
+    @list.List([@ringtheory.thm("ring_isomorphisms")]),
   )
   let t4309 = @tactics.first_assum(fn(
     x4308 : @kernel.Thm,
@@ -42435,8 +40635,8 @@ fn step_295() -> Unit raise {
   })
   let t4296 = @simp.asm_simp_tac(@list.List([]))
   let t4293 = @drule.match_mp(
-    @simp.rewrite_rule(@list.List([@theorems.imp_conj()]))(
-      @ringtheory.ring_monomorphism_eq_0(),
+    @simp.rewrite_rule(@list.List([@theorems.thm("IMP_CONJ")]))(
+      @ringtheory.thm("RING_MONOMORPHISM_EQ_0"),
     ),
   )
   let t4295 = @tactics.disch_then(fn(
@@ -42507,7 +40707,7 @@ fn step_295() -> Unit raise {
       }
     })(t4293(x4294))
   })
-  let t4287 = @drule.match_mp(@ringtheory.ring_isomorphism_imp_monomorphism())
+  let t4287 = @drule.match_mp(@ringtheory.thm("RING_ISOMORPHISM_IMP_MONOMORPHISM"))
   let t4289 = @tactics.first_assum(fn(
     x4288 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -42647,12 +40847,12 @@ fn step_295() -> Unit raise {
   })
   let t4277 = @simp.rewrite_tac(
     @list.List([
-      @ringtheory.ring_homomorphism(),
-      @sets.subset(),
-      @sets.forall_in_image(),
+      @ringtheory.thm("ring_homomorphism"),
+      @sets.thm("SUBSET"),
+      @sets.thm("FORALL_IN_IMAGE"),
     ]),
   )
-  let t4274 = @drule.match_mp(@ringtheory.ring_isomorphism_imp_homomorphism())
+  let t4274 = @drule.match_mp(@ringtheory.thm("RING_ISOMORPHISM_IMP_HOMOMORPHISM"))
   let t4276 = @tactics.first_assum(fn(
     x4275 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -42727,7 +40927,7 @@ fn step_295() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x4267
     },
-    @list.List([@ringtheory.ring_isomorphisms_isomorphism()]),
+    @list.List([@ringtheory.thm("RING_ISOMORPHISMS_ISOMORPHISM")]),
   )
   let t4270 = @tactics.first_x_assum(fn(
     x4269 : @kernel.Thm,
@@ -42966,7 +41166,7 @@ fn step_295() -> Unit raise {
     t4318,
   ])
   let t4250 = @simp.asm_rewrite_tac(
-    @list.List([algebraically_dependent(), @sets.insert_subset()]),
+    @list.List([thm_store.get("algebraically_dependent"), @sets.thm("INSERT_SUBSET")]),
   )
   let t4249 = @tactics.disch_then(fn(
     x4247 : @kernel.Thm,
@@ -42999,7 +41199,7 @@ fn step_295() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x4242
     },
-    @list.List([@class.fun_eq_thm()]),
+    @list.List([@class.thm("FUN_EQ_THM")]),
   )
   let t4245 = @tactics.first_assum(fn(
     x4244 : @kernel.Thm,
@@ -43082,7 +41282,7 @@ fn step_295() -> Unit raise {
   let t4232 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(k : Ring[A])"), t4231, t4230]),
-      @ringtheory.ring_isomorphisms_poly_poly_ring(),
+      @ringtheory.thm("RING_ISOMORPHISMS_POLY_POLY_RING"),
     ),
   )
   let t4225 = @term_syntax.parse_term("(x : B) => x")
@@ -43117,7 +41317,7 @@ fn step_295() -> Unit raise {
                                           t4226,
                                           t4225,
                                         ]),
-                                        @ringtheory.poly_extend_extend(),
+                                        @ringtheory.thm("POLY_EXTEND_EXTEND"),
                                       ),
                                     ),
                                     t4232,
@@ -43263,17 +41463,17 @@ fn step_295() -> Unit raise {
         t4220,
         t4219,
       ]),
-      algebraic_over_v1(),
+      thm_store.get("ALGEBRAIC_OVER"),
     ),
   )
-  let t4218 = @simp.asm_rewrite_tac(@list.List([algebraically_independent()]))
+  let t4218 = @simp.asm_rewrite_tac(@list.List([thm_store.get("algebraically_independent")]))
   let t4214 = @term_syntax.parse_term("(h : (A) -> B)")
   let t4215 = @term_syntax.parse_term("(s : (B) -> Bool)")
   let t4216 = @term_syntax.parse_term("(l : Ring[B])")
   let t4217 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(k : Ring[A])"), t4216, t4215, t4214]),
-      ring_monomorphism_poly_extend(),
+      thm_store.get("RING_MONOMORPHISM_POLY_EXTEND"),
     ),
   )
   let t4213 = @simp.asm_simp_tac(
@@ -43281,13 +41481,13 @@ fn step_295() -> Unit raise {
   )
   let t4212 = @class.asm_cases_tac(@term_syntax.parse_term("IN((a : B), (s : (B) -> Bool))"))
   let t4210 = @tactics.asm_tac(@sets.set_tac)(
-    @list.List([algebraic_span_subset()]),
+    @list.List([thm_store.get("ALGEBRAIC_SPAN_SUBSET")]),
   )
   let t4211 = @list.List([
     @tactics.all_tac,
     @tactics.then_tac(
       @simp.asm_rewrite_tac(
-        @list.List([algebraically_dependent(), @sets.insert_subset()]),
+        @list.List([thm_store.get("algebraically_dependent"), @sets.thm("INSERT_SUBSET")]),
       ),
       t4210,
     ),
@@ -43298,14 +41498,14 @@ fn step_295() -> Unit raise {
   let t4208 = @list.List([
     @tactics.all_tac,
     @meson.asm_meson_tac(
-      @list.List([algebraically_dependent(), @sets.insert_subset()]),
+      @list.List([thm_store.get("algebraically_dependent"), @sets.thm("INSERT_SUBSET")]),
     ),
   ])
   let t4207 = @simp.asm_rewrite_tac(@list.List([]))
   let t4206 = @class.asm_cases_tac(
     @term_syntax.parse_term("SUBSET((s : (B) -> Bool), ring_carrier((l : Ring[B])))"),
   )
-  let t4203 = @drule.match_mp(@ringtheory.ring_monomorphism_imp_homomorphism())
+  let t4203 = @drule.match_mp(@ringtheory.thm("RING_MONOMORPHISM_IMP_HOMOMORPHISM"))
   let t4205 = @tactics.first_assum(fn(
     x4204 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -43380,7 +41580,7 @@ fn step_295() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x4196
     },
-    @list.List([field_extension()]),
+    @list.List([thm_store.get("field_extension")]),
   )
   let t4199 = @tactics.first_x_assum(fn(
     x4198 : @kernel.Thm,
@@ -43463,16 +41663,10 @@ fn step_295() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAICALLY_DEPENDENT_FROM_INSERT`
-pub fn algebraically_dependent_from_insert() -> @kernel.Thm {
-  thm_store.get("ALGEBRAICALLY_DEPENDENT_FROM_INSERT")
-}
-
-///|
 /// ALGEBRAICALLY_DEPENDENT_INSERT
 fn step_296() -> Unit raise {
   let t4371 = @tactics.asm_tac(@sets.set_tac)(
-    @list.List([algebraic_span_subset()]),
+    @list.List([thm_store.get("ALGEBRAIC_SPAN_SUBSET")]),
   )
   let t4370 = @list.List([
     @tactics.asm_tac(@sets.set_tac)(@list.List([])),
@@ -43483,7 +41677,7 @@ fn step_296() -> Unit raise {
     @tactics.thenl(
       @tactics.then_tac(
         @simp.asm_rewrite_tac(
-          @list.List([algebraically_dependent(), @sets.insert_subset()]),
+          @list.List([thm_store.get("algebraically_dependent"), @sets.thm("INSERT_SUBSET")]),
         ),
         t4369,
       ),
@@ -43494,7 +41688,7 @@ fn step_296() -> Unit raise {
   let t4368 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
   let t4373 = @list.List([
     @tactics.then_tac(
-      @tactics.match_mp_tac(algebraically_dependent_mono()),
+      @tactics.match_mp_tac(thm_store.get("ALGEBRAICALLY_DEPENDENT_MONO")),
       t4368,
     ),
     t4372,
@@ -43503,7 +41697,7 @@ fn step_296() -> Unit raise {
   let t4366 = @class.asm_cases_tac(
     @term_syntax.parse_term("IN((a : B), ring_carrier((l : Ring[B])))"),
   )
-  let t4363 = @drule.match_mp(algebraically_dependent_imp_subset())
+  let t4363 = @drule.match_mp(thm_store.get("ALGEBRAICALLY_DEPENDENT_IMP_SUBSET"))
   let t4365 = @tactics.first_assum(fn(
     x4364 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -43573,7 +41767,7 @@ fn step_296() -> Unit raise {
     })(t4363(x4364))
   })
   let t4359 = @simp.asm_simp_tac(
-    @list.List([algebraically_dependent_from_insert()]),
+    @list.List([thm_store.get("ALGEBRAICALLY_DEPENDENT_FROM_INSERT")]),
   )
   let t4358 = @class.asm_cases_tac(
     @term_syntax.parse_term("algebraically_dependent(((k : Ring[A]), (l : Ring[B])), (h : (A) -> B), (s : (B) -> Bool))"),
@@ -43603,19 +41797,13 @@ fn step_296() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAICALLY_DEPENDENT_INSERT`
-pub fn algebraically_dependent_insert() -> @kernel.Thm {
-  thm_store.get("ALGEBRAICALLY_DEPENDENT_INSERT")
-}
-
-///|
 /// ALGEBRAICALLY_INDEPENDENT_INSERT
 fn step_297() -> Unit raise {
   let t4376 = @tactics.asm_tac(@sets.set_tac)(
-    @list.List([algebraically_dependent_imp_subset(), algebraic_span_subset()]),
+    @list.List([thm_store.get("ALGEBRAICALLY_DEPENDENT_IMP_SUBSET"), thm_store.get("ALGEBRAIC_SPAN_SUBSET")]),
   )
   let t4375 = @simp.asm_simp_tac(
-    @list.List([algebraically_independent(), algebraically_dependent_insert()]),
+    @list.List([thm_store.get("algebraically_independent"), thm_store.get("ALGEBRAICALLY_DEPENDENT_INSERT")]),
   )
   let t4377 = @tactics.then_tac(
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t4375),
@@ -43630,19 +41818,13 @@ fn step_297() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAICALLY_INDEPENDENT_INSERT`
-pub fn algebraically_independent_insert() -> @kernel.Thm {
-  thm_store.get("ALGEBRAICALLY_INDEPENDENT_INSERT")
-}
-
-///|
 /// ALGEBRAICALLY_DEPENDENT_SPAN
 fn step_298() -> Unit raise {
   let t4535 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
   let t4534 = @simp.asm_simp_tac(
     @list.List([
       @sets.set_rule(@term_syntax.parse_term("IN((a : _), (s : (_) -> Bool)) → PSUBSET(DELETE(s, a), s)")),
-      @sets.in_delete(),
+      @sets.thm("IN_DELETE"),
     ]),
   )
   let t4533 = @simp.asm_simp_tac(
@@ -43656,7 +41838,7 @@ fn step_298() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x4529
     },
-    @list.List([@class.not_exists_thm()]),
+    @list.List([@class.thm("NOT_EXISTS_THM")]),
   )
   let t4526 = @term_syntax.parse_term("DELETE((s : (B) -> Bool), (a : B))")
   let t4532 = @tactics.first_x_assum(fn(
@@ -43756,21 +41938,21 @@ fn step_298() -> Unit raise {
   let t4522 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(h : (A) -> B)"), t4521, t4520, t4519, t4518]),
-      algebraically_dependent_from_insert(),
+      thm_store.get("ALGEBRAICALLY_DEPENDENT_FROM_INSERT"),
     ),
   )
   let t4516 = @tactics.disch_then(
     @tactics.x_choose_then(@term_syntax.parse_term("(a : B)"))(@tactics.strip_assume_tac),
   )
   let t4515 = @tactics.x_gen_tac(@term_syntax.parse_term("(a : B)"))
-  let t4514 = @tactics.match_mp_tac(@theorems.mono_exists())
+  let t4514 = @tactics.match_mp_tac(@theorems.thm("MONO_EXISTS"))
   let t4511 = @simp.gen_rewrite_rule(
     fn(
       x4510 : (@kernel.Term) -> @kernel.Thm raise,
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x4510
     },
-    @list.List([@equal.gsym(@sets.member_not_empty())]),
+    @list.List([@equal.gsym(@sets.thm("MEMBER_NOT_EMPTY"))]),
   )
   let t4513 = @tactics.first_x_assum(fn(
     x4512 : @kernel.Thm,
@@ -43843,8 +42025,8 @@ fn step_298() -> Unit raise {
   let t4506 = @simp.asm_simp_tac(
     @list.List([
       @simp.rewrite_rule(
-        @list.List([algebraically_independent(), @sets.empty_subset()]),
-      )(algebraically_independent_empty()),
+        @list.List([thm_store.get("algebraically_independent"), @sets.thm("EMPTY_SUBSET")]),
+      )(thm_store.get("ALGEBRAICALLY_INDEPENDENT_EMPTY")),
     ]),
   )
   let t4517 = @list.List([
@@ -43917,14 +42099,14 @@ fn step_298() -> Unit raise {
   })
   let t4499 = @meson.asm_meson_tac(
     @list.List([
-      algebraic_span_mono(),
-      @sets.psubset(),
-      @sets.subset(),
-      @sets.in_delete(),
+      thm_store.get("ALGEBRAIC_SPAN_MONO"),
+      @sets.thm("PSUBSET"),
+      @sets.thm("SUBSET"),
+      @sets.thm("IN_DELETE"),
     ]),
   )
   let t4498 = @tactics.x_gen_tac(@term_syntax.parse_term("(a : B)"))
-  let t4497 = @tactics.match_mp_tac(@theorems.mono_exists())
+  let t4497 = @tactics.match_mp_tac(@theorems.thm("MONO_EXISTS"))
   let t4496 = @tactics.disch_then(
     @tactics.conjuncts_then2(
       fn(
@@ -44024,7 +42206,7 @@ fn step_298() -> Unit raise {
   let t4488 = @simp.asm_rewrite_tac(@list.List([]))
   let t4489 = @list.List([
     @meson.asm_meson_tac(
-      @list.List([@sets.has_size(), @sets.psubset(), @sets.finite_subset()]),
+      @list.List([@sets.thm("HAS_SIZE"), @sets.thm("PSUBSET"), @sets.thm("FINITE_SUBSET")]),
     ),
     t4488,
   ])
@@ -44097,7 +42279,7 @@ fn step_298() -> Unit raise {
       }
     })(((x4485 : @kernel.Thm) => @bool.spec(t4484, x4485))(x4486))
   })
-  let t4480 = @simp.asm_simp_tac(@list.List([@sets.card_psubset()]))
+  let t4480 = @simp.asm_simp_tac(@list.List([@sets.thm("CARD_PSUBSET")]))
   let t4476 = @term_syntax.parse_term("CARD((t : (B) -> Bool))")
   let t4479 = @tactics.first_x_assum(fn(
     x4478 : @kernel.Thm,
@@ -44169,7 +42351,7 @@ fn step_298() -> Unit raise {
   })
   let t4472 = @list.List([
     @tactics.asm_tac(@sets.set_tac)(
-      @list.List([algebraically_dependent_mono()]),
+      @list.List([thm_store.get("ALGEBRAICALLY_DEPENDENT_MONO")]),
     ),
     @tactics.all_tac,
   ])
@@ -44225,13 +42407,13 @@ fn step_298() -> Unit raise {
   )
   let t4469 = @list.List([
     @tactics.all_tac,
-    @simp.asm_rewrite_tac(@list.List([algebraically_dependent()])),
+    @simp.asm_rewrite_tac(@list.List([thm_store.get("algebraically_dependent")])),
   ])
   let t4468 = @simp.asm_rewrite_tac(@list.List([]))
   let t4467 = @class.asm_cases_tac(
     @term_syntax.parse_term("SUBSET((s : (B) -> Bool), ring_carrier((l : Ring[B])))"),
   )
-  let t4464 = @drule.match_mp(@ringtheory.ring_monomorphism_imp_homomorphism())
+  let t4464 = @drule.match_mp(@ringtheory.thm("RING_MONOMORPHISM_IMP_HOMOMORPHISM"))
   let t4466 = @tactics.first_assum(fn(
     x4465 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -44306,7 +42488,7 @@ fn step_298() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x4457
     },
-    @list.List([field_extension()]),
+    @list.List([thm_store.get("field_extension")]),
   )
   let t4460 = @tactics.first_assum(fn(
     x4459 : @kernel.Thm,
@@ -44449,11 +42631,11 @@ fn step_298() -> Unit raise {
       },
     ),
   )
-  let t4448 = @simp.rewrite_tac(@list.List([@sets.has_size()]))
+  let t4448 = @simp.rewrite_tac(@list.List([@sets.thm("HAS_SIZE")]))
   let t4447 = @tactics.x_gen_tac(@term_syntax.parse_term("(s : (B) -> Bool)"))
   let t4446 = @tactics.x_gen_tac(@term_syntax.parse_term("(n : Num)"))
-  let t4444 = @tactics.match_mp_tac(@arith.num_wf())
-  let t4441 = @simp.asm_rewrite_tac(@list.List([@sets.in_insert()]))
+  let t4444 = @tactics.match_mp_tac(@arith.thm("num_WF"))
+  let t4441 = @simp.asm_rewrite_tac(@list.List([@sets.thm("IN_INSERT")]))
   let t4438 = @drule.match_mp(
     @sets.set_rule(
       @term_syntax.parse_term("SUBSET((t : (_) -> Bool), DELETE((s : (_) -> Bool), (a : _))) → DELETE(INSERT(a, t), a) == t"),
@@ -44575,7 +42757,7 @@ fn step_298() -> Unit raise {
       s4430(x4431)
     }
   })
-  let t4428 = @simp.asm_rewrite_tac(@list.List([@sets.finite_insert()]))
+  let t4428 = @simp.asm_rewrite_tac(@list.List([@sets.thm("FINITE_INSERT")]))
   let t4424 = @term_syntax.parse_term("INSERT((a : B), (t : (B) -> Bool))")
   let t4427 = @tactics.first_x_assum(fn(
     x4426 : @kernel.Thm,
@@ -44650,13 +42832,13 @@ fn step_298() -> Unit raise {
     @tactics.asm_tac(@sets.set_tac)(@list.List([])),
   ])
   let t4419 = @tactics.exists_tac(@term_syntax.parse_term("INSERT((a : B), (t : (B) -> Bool))"))
-  let t4418 = @tactics.match_mp_tac(algebraically_dependent_mono())
+  let t4418 = @tactics.match_mp_tac(thm_store.get("ALGEBRAICALLY_DEPENDENT_MONO"))
   let t4417 = @tactics.disch_then(
     @tactics.x_choose_then(@term_syntax.parse_term("(t : (B) -> Bool)"))(
       @tactics.strip_assume_tac,
     ),
   )
-  let t4415 = @drule.match_mp(algebraic_span_finitary())
+  let t4415 = @drule.match_mp(thm_store.get("ALGEBRAIC_SPAN_FINITARY"))
   let t4442 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.thenl(
@@ -44785,10 +42967,10 @@ fn step_298() -> Unit raise {
     t4441,
   )
   let t4411 = @meson.asm_meson_tac(
-    @list.List([algebraic_span_mono(), @sets.subset(), @sets.in_delete()]),
+    @list.List([thm_store.get("ALGEBRAIC_SPAN_MONO"), @sets.thm("SUBSET"), @sets.thm("IN_DELETE")]),
   )
   let t4410 = @tactics.x_gen_tac(@term_syntax.parse_term("(a : B)"))
-  let t4409 = @tactics.match_mp_tac(@theorems.mono_exists())
+  let t4409 = @tactics.match_mp_tac(@theorems.thm("MONO_EXISTS"))
   let t4408 = @tactics.disch_then(
     @tactics.conjuncts_then2(
       fn(
@@ -45062,7 +43244,7 @@ fn step_298() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x4383
     },
-    @list.List([algebraically_dependent_finitary()]),
+    @list.List([thm_store.get("ALGEBRAICALLY_DEPENDENT_FINITARY")]),
   )
   let t4443 = @list.List([
     @tactics.then_tac(
@@ -45183,7 +43365,7 @@ fn step_298() -> Unit raise {
   ])
   let t4379 = @tactics.match_mp_tac(
     @meson.meson(
-      @list.List([@sets.has_size()]),
+      @list.List([@sets.thm("HAS_SIZE")]),
       @term_syntax.parse_term("((∀ s : (_) -> Bool, FINITE(s) → (P : ((_) -> Bool) -> Bool)(s)) → (∀ s : (_) -> Bool, P(s))) && (∀ n : Num, ∀ s : (_) -> Bool, HAS_SIZE(s, n) → P(s)) → (∀ s : (_) -> Bool, P(s))"),
     ),
   )
@@ -45214,7 +43396,7 @@ fn step_298() -> Unit raise {
                                                 @tactics.then_tac(
                                                   @simp.rewrite_tac(
                                                     @list.List([
-                                                      @theorems.right_forall_imp_thm(),
+                                                      @theorems.thm("RIGHT_FORALL_IMP_THM"),
                                                     ]),
                                                   ),
                                                   t4378,
@@ -45274,18 +43456,12 @@ fn step_298() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAICALLY_DEPENDENT_SPAN`
-pub fn algebraically_dependent_span() -> @kernel.Thm {
-  thm_store.get("ALGEBRAICALLY_DEPENDENT_SPAN")
-}
-
-///|
 /// ALGEBRAICALLY_INDEPENDENT_SPAN
 fn step_299() -> Unit raise {
   let t4537 = @sets.set_tac(@list.List([]))
   let t4538 = @tactics.then_tac(
     @simp.simp_tac(
-      @list.List([algebraically_independent(), algebraically_dependent_span()]),
+      @list.List([thm_store.get("algebraically_independent"), thm_store.get("ALGEBRAICALLY_DEPENDENT_SPAN")]),
     ),
     t4537,
   )
@@ -45295,12 +43471,6 @@ fn step_299() -> Unit raise {
       t4538,
     ),
   )
-}
-
-///|
-/// `ALGEBRAICALLY_INDEPENDENT_SPAN`
-pub fn algebraically_independent_span() -> @kernel.Thm {
-  thm_store.get("ALGEBRAICALLY_INDEPENDENT_SPAN")
 }
 
 ///|
@@ -45314,13 +43484,13 @@ fn step_300() -> Unit raise {
   let t4688 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(h : (A) -> B)"), t4687, t4686, t4685, t4684]),
-      algebraic_span_mono(),
+      thm_store.get("ALGEBRAIC_SPAN_MONO"),
     ),
   )
-  let t4683 = @simp.asm_rewrite_tac(@list.List([@sets.in_insert()]))
+  let t4683 = @simp.asm_rewrite_tac(@list.List([@sets.thm("IN_INSERT")]))
   let t4682 = @tactics.exists_tac(@term_syntax.parse_term("(a : B)"))
   let t4681 = @simp.asm_simp_tac(
-    @list.List([algebraically_dependent_span(), @sets.insert_subset()]),
+    @list.List([thm_store.get("ALGEBRAICALLY_DEPENDENT_SPAN"), @sets.thm("INSERT_SUBSET")]),
   )
   let t4680 = @tactics.disch_then(fn(
     x4679 : @kernel.Thm,
@@ -45430,7 +43600,7 @@ fn step_300() -> Unit raise {
       @tactics.mp_tac(
         @bool.ispecl(
           @list.List([@term_syntax.parse_term("(h : (A) -> B)"), t4670, t4669, t4668, t4667]),
-          algebraic_span_mono(),
+          thm_store.get("ALGEBRAIC_SPAN_MONO"),
         ),
       ),
       t4671,
@@ -45516,7 +43686,7 @@ fn step_300() -> Unit raise {
   let t4659 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(h : (A) -> B)"), t4658, t4657, t4656, t4655]),
-      algebraically_dependent_from_insert(),
+      thm_store.get("ALGEBRAICALLY_DEPENDENT_FROM_INSERT"),
     ),
   )
   let t4650 = @term_syntax.parse_term("(b : B)")
@@ -45526,12 +43696,12 @@ fn step_300() -> Unit raise {
   let t4654 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(h : (A) -> B)"), t4653, t4652, t4651, t4650]),
-      algebraically_dependent_from_insert(),
+      thm_store.get("ALGEBRAICALLY_DEPENDENT_FROM_INSERT"),
     ),
   )
   let t4648 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
   let t4649 = @list.List([
-    @tactics.then_tac(@tactics.match_mp_tac(algebraic_span_mono()), t4648),
+    @tactics.then_tac(@tactics.match_mp_tac(thm_store.get("ALGEBRAIC_SPAN_MONO")), t4648),
     @tactics.all_tac,
   ])
   let t4647 = @tactics.exists_tac(
@@ -45600,11 +43770,11 @@ fn step_300() -> Unit raise {
   })
   let t4635 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
   let t4636 = @tactics.then_tac(
-    @tactics.match_mp_tac(algebraic_span_superset()),
+    @tactics.match_mp_tac(thm_store.get("ALGEBRAIC_SPAN_SUPERSET")),
     t4635,
   )
   let t4634 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
-  let t4633 = @tactics.match_mp_tac(algebraic_span_mono())
+  let t4633 = @tactics.match_mp_tac(thm_store.get("ALGEBRAIC_SPAN_MONO"))
   let t4632 = @tactics.match_mp_tac(
     @sets.set_rule(@term_syntax.parse_term("SUBSET((s : (_) -> Bool), (t : (_) -> Bool)) → IN((x : _), s) → IN(x, t)")),
   )
@@ -45623,12 +43793,12 @@ fn step_300() -> Unit raise {
     ),
     t4636,
   ])
-  let t4630 = @simp.once_rewrite_tac(@list.List([@sets.insert_subset()]))
+  let t4630 = @simp.once_rewrite_tac(@list.List([@sets.thm("INSERT_SUBSET")]))
   let t4631 = @list.List([@tactics.asm_tac(@sets.set_tac)(@list.List([])), t4630])
   let t4628 = @term_syntax.parse_term("INSERT((c : B), INSERT((b : B), DELETE((t : (B) -> Bool), c)))")
-  let t4629 = @tactics.trans_tac(@sets.subset_trans())(t4628)
-  let t4627 = @tactics.match_mp_tac(algebraic_span_mono())
-  let t4626 = @simp.rewrite_tac(@list.List([@equal.gsym(@sets.subset())]))
+  let t4629 = @tactics.trans_tac(@sets.thm("SUBSET_TRANS"))(t4628)
+  let t4627 = @tactics.match_mp_tac(thm_store.get("ALGEBRAIC_SPAN_MONO"))
+  let t4626 = @simp.rewrite_tac(@list.List([@equal.gsym(@sets.thm("SUBSET"))]))
   let t4624 = @term_syntax.parse_term("(a : B)")
   let t4625 = @tactics.spec_tac(@term_syntax.parse_term("(a : B)"), t4624)
   let t4623 = @tactics.undisch_tac(
@@ -45657,7 +43827,7 @@ fn step_300() -> Unit raise {
   ) raise) raise {
     let th = x4620
     @simp.once_rewrite_tac(
-      @list.List([@equal.gsym(@drule.match_mp(algebraic_span_span())(th))]),
+      @list.List([@equal.gsym(@drule.match_mp(thm_store.get("ALGEBRAIC_SPAN_SPAN"))(th))]),
     )
   })
   let t4619 = @list.List([
@@ -45666,9 +43836,9 @@ fn step_300() -> Unit raise {
   ])
   let t4618 = @simp.asm_simp_tac(
     @list.List([
-      @sets.card_psubset(),
-      @sets.finite_delete(),
-      @class.not_imp(),
+      @sets.thm("CARD_PSUBSET"),
+      @sets.thm("FINITE_DELETE"),
+      @class.thm("NOT_IMP"),
       @sets.set_rule(@term_syntax.parse_term("PSUBSET(DELETE((s : (_) -> Bool), (a : _)), s) == IN(a, s)")),
     ]),
   )
@@ -45761,7 +43931,7 @@ fn step_300() -> Unit raise {
                               @tactics.then_tac(
                                 @tactics.then_tac(
                                   @simp.asm_simp_tac(
-                                    @list.List([algebraically_dependent_span()]),
+                                    @list.List([thm_store.get("ALGEBRAICALLY_DEPENDENT_SPAN")]),
                                   ),
                                   t4610,
                                 ),
@@ -45898,9 +44068,9 @@ fn step_300() -> Unit raise {
     },
   )
   let t4600 = @simp.rewrite_tac(
-    @list.List([@theorems.imp_imp(), @equal.gsym(@theorems.conj_assoc())]),
+    @list.List([@theorems.thm("IMP_IMP"), @equal.gsym(@theorems.thm("CONJ_ASSOC"))]),
   )
-  let t4599 = @simp.rewrite_tac(@list.List([@theorems.forall_unwind_thm1()]))
+  let t4599 = @simp.rewrite_tac(@list.List([@theorems.thm("FORALL_UNWIND_THM1")]))
   let t4598 = @simp.gen_rewrite_tac(
     fn(
       x4595 : (@kernel.Term) -> @kernel.Thm raise,
@@ -45908,18 +44078,18 @@ fn step_300() -> Unit raise {
       let s4596 = @equal.land_conv(x4595)
       fn(x4597 : @kernel.Term) -> @kernel.Thm raise { s4596(x4597) }
     },
-    @list.List([@theorems.swap_forall_thm()]),
+    @list.List([@theorems.thm("SWAP_FORALL_THM")]),
   )
   let t4594 = @simp.rewrite_tac(
     @list.List([
       @class.taut(@term_syntax.parse_term("((p : Bool) → !((q : Bool) && (r : Bool))) == (q → p → !r)")),
     ]),
   )
-  let t4593 = @simp.rewrite_tac(@list.List([@theorems.right_imp_forall_thm()]))
+  let t4593 = @simp.rewrite_tac(@list.List([@theorems.thm("RIGHT_IMP_FORALL_THM")]))
   let t4592 = @tactics.replicate_tac(3, @tactics.disch_tac)
   let t4591 = @tactics.x_gen_tac(@term_syntax.parse_term("(t : (B) -> Bool)"))
   let t4590 = @simp.rewrite_tac(
-    @list.List([@theorems.imp_conj(), @theorems.forall_unwind_thm1()]),
+    @list.List([@theorems.thm("IMP_CONJ"), @theorems.thm("FORALL_UNWIND_THM1")]),
   )
   let t4589 = @simp.gen_rewrite_tac(
     fn(
@@ -45927,22 +44097,22 @@ fn step_300() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x4588
     },
-    @list.List([@theorems.swap_forall_thm()]),
+    @list.List([@theorems.thm("SWAP_FORALL_THM")]),
   )
-  let t4586 = @equal.gsym(@theorems.conj_assoc())
+  let t4586 = @equal.gsym(@theorems.thm("CONJ_ASSOC"))
   let t4587 = @simp.rewrite_tac(
     @list.List([
-      @simp.once_rewrite_rule(@list.List([@theorems.conj_sym()]))(
-        @sets.has_size(),
+      @simp.once_rewrite_rule(@list.List([@theorems.thm("CONJ_SYM")]))(
+        @sets.thm("HAS_SIZE"),
       ),
       t4586,
     ]),
   )
   let t4585 = @simp.rewrite_tac(
     @list.List([
-      @theorems.left_and_exists_thm(),
-      @class.not_exists_thm(),
-      @theorems.left_imp_exists_thm(),
+      @theorems.thm("LEFT_AND_EXISTS_THM"),
+      @class.thm("NOT_EXISTS_THM"),
+      @theorems.thm("LEFT_IMP_EXISTS_THM"),
     ]),
   )
   let t4583 = @simp.gen_rewrite_tac(
@@ -45952,7 +44122,7 @@ fn step_300() -> Unit raise {
       let s4581 = @equal.land_conv(x4580)
       fn(x4582 : @kernel.Term) -> @kernel.Thm raise { s4581(x4582) }
     },
-    @list.List([@arith.num_wop()]),
+    @list.List([@arith.thm("num_WOP")]),
   )
   let t4579 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
   let t4574 = @term_syntax.parse_term("INSERT((b : B), DELETE((t : (B) -> Bool), b))")
@@ -45962,11 +44132,11 @@ fn step_300() -> Unit raise {
   let t4578 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(h : (A) -> B)"), t4577, t4576, t4575, t4574]),
-      algebraic_span_mono(),
+      thm_store.get("ALGEBRAIC_SPAN_MONO"),
     ),
   )
   let t4573 = @simp.asm_rewrite_tac(
-    @list.List([@equal.gsym(@sets.finite_has_size()), @sets.finite_delete()]),
+    @list.List([@equal.gsym(@sets.thm("FINITE_HAS_SIZE")), @sets.thm("FINITE_DELETE")]),
   )
   let t4571 = @term_syntax.parse_term("DELETE((t : (B) -> Bool), (b : B))")
   let t4572 = @tactics.map_every(
@@ -46023,7 +44193,7 @@ fn step_300() -> Unit raise {
       @tactics.strip_assume_tac,
     ),
   )
-  let t4565 = @drule.match_mp(algebraic_span_finitary())
+  let t4565 = @drule.match_mp(thm_store.get("ALGEBRAIC_SPAN_FINITARY"))
   let t4584 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(
@@ -46171,7 +44341,7 @@ fn step_300() -> Unit raise {
       @tactics.mp_tac(
         @bool.ispecl(
           @list.List([@term_syntax.parse_term("(h : (A) -> B)"), t4554, t4553, t4552]),
-          algebraic_span_superset(),
+          thm_store.get("ALGEBRAIC_SPAN_SUPERSET"),
         ),
       ),
       t4555,
@@ -46193,7 +44363,7 @@ fn step_300() -> Unit raise {
     ),
   )
   let t4543 = @meson.asm_meson_tac(
-    @list.List([algebraic_span_subset(), @sets.subset()]),
+    @list.List([thm_store.get("ALGEBRAIC_SPAN_SUBSET"), @sets.thm("SUBSET")]),
   )
   let t4544 = @list.List([
     @simp.asm_simp_tac(
@@ -46221,7 +44391,7 @@ fn step_300() -> Unit raise {
   let t4540 = @class.asm_cases_tac(
     @term_syntax.parse_term("IN((b : B), ring_carrier((l : Ring[B])))"),
   )
-  let t4539 = @simp.once_rewrite_tac(@list.List([algebraic_span_restrict()]))
+  let t4539 = @simp.once_rewrite_tac(@list.List([thm_store.get("ALGEBRAIC_SPAN_RESTRICT")]))
   let t4690 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -46375,41 +44545,35 @@ fn step_300() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAIC_SPAN_EXCHANGE`
-pub fn algebraic_span_exchange() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_SPAN_EXCHANGE")
-}
-
-///|
 /// ALGEBRAICALLY_SPANNING
 fn step_301() -> Unit raise {
-  let t4703 = @simp.asm_simp_tac(@list.List([field_subfield_generated()]))
+  let t4703 = @simp.asm_simp_tac(@list.List([thm_store.get("FIELD_SUBFIELD_GENERATED")]))
   let t4702 = @simp.rewrite_tac(
-    @list.List([subring_generated_by_subfield_generated()]),
+    @list.List([thm_store.get("SUBRING_GENERATED_BY_SUBFIELD_GENERATED")]),
   )
   let t4701 = @simp.rewrite_tac(
-    @list.List([@ringtheory.subring_generated_by_subring_generated()]),
+    @list.List([@ringtheory.thm("SUBRING_GENERATED_BY_SUBRING_GENERATED")]),
   )
   let t4700 = @simp.rewrite_tac(
-    @list.List([subfield_of(), @ringtheory.subring_subring_generated()]),
+    @list.List([thm_store.get("subfield_of"), @ringtheory.thm("SUBRING_SUBRING_GENERATED")]),
   )
   let t4699 = @simp.asm_rewrite_tac(
-    @list.List([field_extension_subring_generated()]),
+    @list.List([thm_store.get("FIELD_EXTENSION_SUBRING_GENERATED")]),
   )
   let t4698 = @simp.once_rewrite_tac(
-    @list.List([@equal.gsym(subring_generated_by_subfield_generated())]),
+    @list.List([@equal.gsym(thm_store.get("SUBRING_GENERATED_BY_SUBFIELD_GENERATED"))]),
   )
   let t4697 = @tactics.match_mp_tac(
     @class.taut(@term_syntax.parse_term("(q : Bool) → ((p : Bool) && (r : Bool)) == (p && q && r)")),
   )
   let t4696 = @simp.asm_simp_tac(
     @list.List([
-      algebraic_over_subfield_subring_generated(),
-      field_extension_refl(),
+      thm_store.get("ALGEBRAIC_OVER_SUBFIELD_SUBRING_GENERATED"),
+      thm_store.get("FIELD_EXTENSION_REFL"),
     ]),
   )
   let t4695 = @simp.rewrite_tac(
-    @list.List([algebraically_spanning(), algebraic_extension()]),
+    @list.List([thm_store.get("algebraically_spanning"), thm_store.get("algebraic_extension")]),
   )
   let t4692 = @simp.gen_rewrite_rule(
     fn(
@@ -46417,7 +44581,7 @@ fn step_301() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x4691
     },
-    @list.List([field_extension()]),
+    @list.List([thm_store.get("field_extension")]),
   )
   let t4694 = @tactics.first_assum(fn(
     x4693 : @kernel.Thm,
@@ -46482,12 +44646,6 @@ fn step_301() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAICALLY_SPANNING`
-pub fn algebraically_spanning_v1() -> @kernel.Thm {
-  thm_store.get("ALGEBRAICALLY_SPANNING")
-}
-
-///|
 /// algebraic_matroid
 fn step_302() -> Unit raise {
   thm_store.set("algebraic_matroid",
@@ -46498,32 +44656,26 @@ fn step_302() -> Unit raise {
 }
 
 ///|
-/// `algebraic_matroid`
-pub fn algebraic_matroid() -> @kernel.Thm {
-  thm_store.get("algebraic_matroid")
-}
-
-///|
 /// ALGEBRAIC_MATROID
 fn step_303() -> Unit raise {
   let t4708 = @simp.asm_simp_tac(
     @list.List([
-      algebraic_span_subset(),
-      algebraic_span_superset(),
-      algebraic_span_mono(),
-      algebraic_span_span(),
-      algebraic_span_finitary(),
-      algebraic_span_exchange(),
+      thm_store.get("ALGEBRAIC_SPAN_SUBSET"),
+      thm_store.get("ALGEBRAIC_SPAN_SUPERSET"),
+      thm_store.get("ALGEBRAIC_SPAN_MONO"),
+      thm_store.get("ALGEBRAIC_SPAN_SPAN"),
+      thm_store.get("ALGEBRAIC_SPAN_FINITARY"),
+      thm_store.get("ALGEBRAIC_SPAN_EXCHANGE"),
     ]),
   )
   let t4707 = @simp.rewrite_tac(
-    @list.List([@equal.gsym(@bool.conjunct2(@matroids.matroid_tybij()))]),
+    @list.List([@equal.gsym(@bool.conjunct2(@matroids.thm("matroid_tybij")))]),
   )
   let t4706 = @simp.rewrite_tac(
-    @list.List([@equal.gsym(@pair.pair_eq()), algebraic_matroid()]),
+    @list.List([@equal.gsym(@pair.thm("PAIR_EQ")), thm_store.get("algebraic_matroid")]),
   )
   let t4705 = @simp.once_rewrite_tac(
-    @list.List([@matroids.matroid_set(), @matroids.matroid_span()]),
+    @list.List([@matroids.thm("matroid_set"), @matroids.thm("matroid_span")]),
   )
   let t4709 = @tactics.then_tac(
     @tactics.then_tac(
@@ -46550,25 +44702,19 @@ fn step_303() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAIC_MATROID`
-pub fn algebraic_matroid_v1() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_MATROID")
-}
-
-///|
 /// ALGEBRAIC_MATROID_INDEPENDENT
 fn step_304() -> Unit raise {
   let t4711 = @meson.meson_tac(@list.List([]))
   let t4710 = @simp.simp_tac(
-    @list.List([algebraically_dependent_span(), algebraically_independent()]),
+    @list.List([thm_store.get("ALGEBRAICALLY_DEPENDENT_SPAN"), thm_store.get("algebraically_independent")]),
   )
   let t4712 = @tactics.then_tac(
     @tactics.then_tac(
       @simp.simp_tac(
         @list.List([
-          @class.fun_eq_thm(),
-          @matroids.matroid_independent(),
-          algebraic_matroid_v1(),
+          @class.thm("FUN_EQ_THM"),
+          @matroids.thm("matroid_independent"),
+          thm_store.get("ALGEBRAIC_MATROID"),
         ]),
       ),
       t4710,
@@ -46584,25 +44730,19 @@ fn step_304() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAIC_MATROID_INDEPENDENT`
-pub fn algebraic_matroid_independent() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_MATROID_INDEPENDENT")
-}
-
-///|
 /// ALGEBRAIC_MATROID_DEPENDENT
 fn step_305() -> Unit raise {
   let t4713 = @meson.meson_tac(
     @list.List([
-      @matroids.matroid_dependent(),
-      algebraically_independent(),
-      algebraic_matroid_independent(),
-      algebraic_matroid_v1(),
-      algebraically_dependent_imp_subset(),
+      @matroids.thm("matroid_dependent"),
+      thm_store.get("algebraically_independent"),
+      thm_store.get("ALGEBRAIC_MATROID_INDEPENDENT"),
+      thm_store.get("ALGEBRAIC_MATROID"),
+      thm_store.get("ALGEBRAICALLY_DEPENDENT_IMP_SUBSET"),
     ]),
   )
   let t4714 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([@class.fun_eq_thm()])),
+    @simp.rewrite_tac(@list.List([@class.thm("FUN_EQ_THM")])),
     t4713,
   )
   thm_store.set("ALGEBRAIC_MATROID_DEPENDENT",
@@ -46614,17 +44754,11 @@ fn step_305() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAIC_MATROID_DEPENDENT`
-pub fn algebraic_matroid_dependent() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_MATROID_DEPENDENT")
-}
-
-///|
 /// ALGEBRAIC_MATROID_SPANNING
 fn step_306() -> Unit raise {
   let t4722 = @sets.set_tac(@list.List([]))
   let t4721 = @simp.asm_simp_tac(
-    @list.List([algebraic_span_v1(), @ringtheory.field_imp_nontrivial_ring()]),
+    @list.List([thm_store.get("ALGEBRAIC_SPAN"), @ringtheory.thm("FIELD_IMP_NONTRIVIAL_RING")]),
   )
   let t4718 = @simp.gen_rewrite_rule(
     fn(
@@ -46632,7 +44766,7 @@ fn step_306() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x4717
     },
-    @list.List([field_extension()]),
+    @list.List([thm_store.get("field_extension")]),
   )
   let t4720 = @tactics.first_assum(fn(
     x4719 : @kernel.Thm,
@@ -46658,13 +44792,13 @@ fn step_306() -> Unit raise {
     @tactics.strip_assume_tac(t4718(x4719))
   })
   let t4716 = @simp.rewrite_tac(
-    @list.List([algebraically_spanning(), @sets.subset()]),
+    @list.List([thm_store.get("algebraically_spanning"), @sets.thm("SUBSET")]),
   )
   let t4715 = @simp.asm_simp_tac(
     @list.List([
-      @matroids.matroid_spanning_alt(),
-      algebraic_matroid_v1(),
-      @class.fun_eq_thm(),
+      @matroids.thm("MATROID_SPANNING_ALT"),
+      thm_store.get("ALGEBRAIC_MATROID"),
+      @class.thm("FUN_EQ_THM"),
     ]),
   )
   let t4723 = @tactics.then_tac(
@@ -46689,21 +44823,15 @@ fn step_306() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAIC_MATROID_SPANNING`
-pub fn algebraic_matroid_spanning() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_MATROID_SPANNING")
-}
-
-///|
 /// ALGEBRAIC_MATROID_BASIS
 fn step_307() -> Unit raise {
   let t4724 = @simp.simp_tac(
     @list.List([
-      @class.fun_eq_thm(),
-      @matroids.matroid_basis(),
-      transcendence_basis(),
-      algebraic_matroid_independent(),
-      algebraic_matroid_spanning(),
+      @class.thm("FUN_EQ_THM"),
+      @matroids.thm("matroid_basis"),
+      thm_store.get("transcendence_basis"),
+      thm_store.get("ALGEBRAIC_MATROID_INDEPENDENT"),
+      thm_store.get("ALGEBRAIC_MATROID_SPANNING"),
     ]),
   )
   thm_store.set("ALGEBRAIC_MATROID_BASIS",
@@ -46715,18 +44843,12 @@ fn step_307() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAIC_MATROID_BASIS`
-pub fn algebraic_matroid_basis() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_MATROID_BASIS")
-}
-
-///|
 /// TRANSCENDENCE_BASIS_EXISTS
 fn step_308() -> Unit raise {
   let t4725 = @simp.simp_tac(
     @list.List([
-      @equal.gsym(algebraic_matroid_basis()),
-      @matroids.matroid_basis_exists(),
+      @equal.gsym(thm_store.get("ALGEBRAIC_MATROID_BASIS")),
+      @matroids.thm("MATROID_BASIS_EXISTS"),
     ]),
   )
   thm_store.set("TRANSCENDENCE_BASIS_EXISTS",
@@ -46738,19 +44860,13 @@ fn step_308() -> Unit raise {
 }
 
 ///|
-/// `TRANSCENDENCE_BASIS_EXISTS`
-pub fn transcendence_basis_exists() -> @kernel.Thm {
-  thm_store.get("TRANSCENDENCE_BASIS_EXISTS")
-}
-
-///|
 /// ALGEBRAICALLY_SPANNING_CONTAINS_TRANSCENDENCE_BASIS
 fn step_309() -> Unit raise {
   let t4726 = @meson.meson_tac(
     @list.List([
-      @matroids.matroid_spanning_contains_basis(),
-      algebraic_matroid_spanning(),
-      algebraic_matroid_basis(),
+      @matroids.thm("MATROID_SPANNING_CONTAINS_BASIS"),
+      thm_store.get("ALGEBRAIC_MATROID_SPANNING"),
+      thm_store.get("ALGEBRAIC_MATROID_BASIS"),
     ]),
   )
   thm_store.set("ALGEBRAICALLY_SPANNING_CONTAINS_TRANSCENDENCE_BASIS",
@@ -46762,16 +44878,10 @@ fn step_309() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAICALLY_SPANNING_CONTAINS_TRANSCENDENCE_BASIS`
-pub fn algebraically_spanning_contains_transcendence_basis() -> @kernel.Thm {
-  thm_store.get("ALGEBRAICALLY_SPANNING_CONTAINS_TRANSCENDENCE_BASIS")
-}
-
-///|
 /// TRANSCENDENCE_BASES_CARD_EQ
 fn step_310() -> Unit raise {
   let t4727 = @meson.meson_tac(
-    @list.List([algebraic_matroid_basis(), @matroids.matroid_bases_card_eq()]),
+    @list.List([thm_store.get("ALGEBRAIC_MATROID_BASIS"), @matroids.thm("MATROID_BASES_CARD_EQ")]),
   )
   thm_store.set("TRANSCENDENCE_BASES_CARD_EQ",
     @tactics.prove(
@@ -46782,17 +44892,11 @@ fn step_310() -> Unit raise {
 }
 
 ///|
-/// `TRANSCENDENCE_BASES_CARD_EQ`
-pub fn transcendence_bases_card_eq() -> @kernel.Thm {
-  thm_store.get("TRANSCENDENCE_BASES_CARD_EQ")
-}
-
-///|
 /// ALGEBRAICALLY_DEPENDENT_MONOMORPHIC_IMAGE
 fn step_311() -> Unit raise {
   let t4851 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
   let t4850 = @tactics.exists_tac(@term_syntax.parse_term("IMAGE((g : (B) -> C), (s : (B) -> Bool))"))
-  let t4849 = @tactics.match_mp_tac(@ringtheory.poly_extend_eq())
+  let t4849 = @tactics.match_mp_tac(@ringtheory.thm("POLY_EXTEND_EQ"))
   let t4847 = @tactics.disch_then(fn(
     x4846 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -46864,8 +44968,8 @@ fn step_311() -> Unit raise {
   let t4848 = @list.List([
     @meson.asm_meson_tac(
       @list.List([
-        @ringtheory.ring_monomorphism(),
-        @ringtheory.ring_homomorphism(),
+        @ringtheory.thm("ring_monomorphism"),
+        @ringtheory.thm("ring_homomorphism"),
       ]),
     ),
     t4847,
@@ -46987,21 +45091,21 @@ fn step_311() -> Unit raise {
       }
     })(@equal.sym(x4837))
   })
-  let t4833 = @simp.rewrite_tac(@list.List([@class.eta_ax()]))
+  let t4833 = @simp.rewrite_tac(@list.List([@class.thm("ETA_AX")]))
   let t4832 = @list.List([
     @meson.asm_meson_tac(
       @list.List([
-        @ringtheory.ring_monomorphism_eq_0(),
-        @ringtheory.poly_extend_v1(),
+        @ringtheory.thm("RING_MONOMORPHISM_EQ_0"),
+        @ringtheory.thm("POLY_EXTEND"),
       ]),
     ),
     @tactics.all_tac,
   ])
   let t4831 = @simp.asm_simp_tac(
     @list.List([
-      @trivia.o_def(),
-      @sets.image_id(),
-      @ringtheory.ring_monomorphism_imp_homomorphism(),
+      @trivia.thm("o_DEF"),
+      @sets.thm("IMAGE_ID"),
+      @ringtheory.thm("RING_MONOMORPHISM_IMP_HOMOMORPHISM"),
     ]),
   )
   let t4823 = @term_syntax.parse_term("(q : ((B) -> Num) -> A)")
@@ -47023,7 +45127,7 @@ fn step_311() -> Unit raise {
         t4824,
         t4823,
       ]),
-      @ringtheory.poly_extend_homomorphic_image(),
+      @ringtheory.thm("POLY_EXTEND_HOMOMORPHIC_IMAGE"),
     ),
   )
   let t4822 = @tactics.disch_then(fn(
@@ -47075,7 +45179,7 @@ fn step_311() -> Unit raise {
             t4810,
             t4809,
           ]),
-          @ringtheory.poly_extend_reindex(),
+          @ringtheory.thm("POLY_EXTEND_REINDEX"),
         ),
       ),
       t4816,
@@ -47108,7 +45212,7 @@ fn step_311() -> Unit raise {
               t4801,
               t4800,
             ]),
-            @ringtheory.poly_extend_reindex(),
+            @ringtheory.thm("POLY_EXTEND_REINDEX"),
           ),
         ),
         t4807,
@@ -47123,7 +45227,7 @@ fn step_311() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x4796
     },
-    @list.List([@ringtheory.in_poly_ring_carrier()]),
+    @list.List([@ringtheory.thm("IN_POLY_RING_CARRIER")]),
   )
   let t4799 = @tactics.first_assum(fn(
     x4798 : @kernel.Thm,
@@ -47149,11 +45253,11 @@ fn step_311() -> Unit raise {
     @tactics.strip_assume_tac(t4797(x4798))
   })
   let t4793 = @meson.asm_meson_tac(
-    @list.List([@ringtheory.ring_monomorphism_eq_0()]),
+    @list.List([@ringtheory.thm("RING_MONOMORPHISM_EQ_0")]),
   )
   let t4792 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
-  let t4791 = @simp.rewrite_tac(@list.List([@ringtheory.ring_homomorphism()]))
-  let t4789 = @drule.match_mp(@ringtheory.ring_monomorphism_imp_homomorphism())
+  let t4791 = @simp.rewrite_tac(@list.List([@ringtheory.thm("ring_homomorphism")]))
+  let t4789 = @drule.match_mp(@ringtheory.thm("RING_MONOMORPHISM_IMP_HOMOMORPHISM"))
   let t4794 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(
@@ -47244,7 +45348,7 @@ fn step_311() -> Unit raise {
     ),
     t4794,
   )
-  let t4782 = @drule.match_mp(@ringtheory.ring_isomorphism_imp_monomorphism())
+  let t4782 = @drule.match_mp(@ringtheory.thm("RING_ISOMORPHISM_IMP_MONOMORPHISM"))
   let t4784 = @tactics.first_assum(fn(
     x4783 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -47508,7 +45612,7 @@ fn step_311() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x4760
     },
-    @list.List([@ringtheory.ring_isomorphisms_isomorphism()]),
+    @list.List([@ringtheory.thm("RING_ISOMORPHISMS_ISOMORPHISM")]),
   )
   let t4763 = @tactics.first_x_assum(fn(
     x4762 : @kernel.Thm,
@@ -47585,8 +45689,8 @@ fn step_311() -> Unit raise {
       @tactics.rule_assum_tac(
         @simp.rewrite_rule(
           @list.List([
-            @ringtheory.ring_monomorphism(),
-            @ringtheory.ring_homomorphism(),
+            @ringtheory.thm("ring_monomorphism"),
+            @ringtheory.thm("ring_homomorphism"),
           ]),
         ),
       ),
@@ -47605,8 +45709,8 @@ fn step_311() -> Unit raise {
       @tactics.rule_assum_tac(
         @simp.rewrite_rule(
           @list.List([
-            @ringtheory.ring_monomorphism(),
-            @ringtheory.ring_homomorphism(),
+            @ringtheory.thm("ring_monomorphism"),
+            @ringtheory.thm("ring_homomorphism"),
           ]),
         ),
       ),
@@ -47663,7 +45767,7 @@ fn step_311() -> Unit raise {
       }
     },
   )
-  let t4745 = @simp.rewrite_tac(@list.List([algebraically_dependent()]))
+  let t4745 = @simp.rewrite_tac(@list.List([thm_store.get("algebraically_dependent")]))
   let t4744 = @list.List([
     @tactics.asm_tac(@sets.set_tac)(@list.List([])),
     @tactics.all_tac,
@@ -47675,15 +45779,15 @@ fn step_311() -> Unit raise {
   let t4743 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(k : Ring[A])"), t4742, t4741, t4740, t4739]),
-      @ringtheory.ring_isomorphisms_poly_reindex(),
+      @ringtheory.thm("RING_ISOMORPHISMS_POLY_REINDEX"),
     ),
   )
   let t4736 = @term_syntax.parse_term("(h : (C) -> B)")
   let t4738 = @tactics.disch_then((x4737 : @kernel.Thm) => {
     @tactics.x_choose_tac(t4736, x4737)
   })
-  let t4735 = @simp.rewrite_tac(@list.List([@sets.injective_on_left_inverse()]))
-  let t4732 = @simp.rewrite_rule(@list.List([@ringtheory.ring_monomorphism()]))
+  let t4735 = @simp.rewrite_tac(@list.List([@sets.thm("INJECTIVE_ON_LEFT_INVERSE")]))
+  let t4732 = @simp.rewrite_rule(@list.List([@ringtheory.thm("ring_monomorphism")]))
   let t4734 = @tactics.first_assum(fn(
     x4733 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -47876,24 +45980,18 @@ fn step_311() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAICALLY_DEPENDENT_MONOMORPHIC_IMAGE`
-pub fn algebraically_dependent_monomorphic_image() -> @kernel.Thm {
-  thm_store.get("ALGEBRAICALLY_DEPENDENT_MONOMORPHIC_IMAGE")
-}
-
-///|
 /// ALGEBRAIC_OVER_MONOMORPHIC_IMAGE
 fn step_312() -> Unit raise {
   let t4854 = @meson.meson_tac(
     @list.List([
-      algebraically_dependent_monomorphic_image(),
-      @sets.image_clauses(),
+      thm_store.get("ALGEBRAICALLY_DEPENDENT_MONOMORPHIC_IMAGE"),
+      @sets.thm("IMAGE_CLAUSES"),
     ]),
   )
-  let t4853 = @equal.gsym(@sets.sing_subset())
+  let t4853 = @equal.gsym(@sets.thm("SING_SUBSET"))
   let t4855 = @tactics.then_tac(
     @simp.rewrite_tac(
-      @list.List([@equal.gsym(algebraically_dependent_sing()), t4853]),
+      @list.List([@equal.gsym(thm_store.get("ALGEBRAICALLY_DEPENDENT_SING")), t4853]),
     ),
     t4854,
   )
@@ -47906,19 +46004,13 @@ fn step_312() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAIC_OVER_MONOMORPHIC_IMAGE`
-pub fn algebraic_over_monomorphic_image() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_OVER_MONOMORPHIC_IMAGE")
-}
-
-///|
 /// ALGEBRAIC_SPAN_MONOMORPHIC_IMAGE
 fn step_313() -> Unit raise {
   let t4889 = @simp.rewrite_tac(
-    @list.List([@sets.image_o(), @sets.image_union()]),
+    @list.List([@sets.thm("IMAGE_o"), @sets.thm("IMAGE_UNION")]),
   )
   let t4888 = @simp.rewrite_tac(
-    @list.List([@ringtheory.subring_generated_by_subring_generated()]),
+    @list.List([@ringtheory.thm("SUBRING_GENERATED_BY_SUBRING_GENERATED")]),
   )
   let t4886 = @tactics.disch_then(fn(
     x4885 : @kernel.Thm,
@@ -47992,7 +46084,7 @@ fn step_313() -> Unit raise {
   let t4887 = @list.List([
     @tactics.then_tac(
       @tactics.rule_assum_tac(
-        @simp.rewrite_rule(@list.List([@ringtheory.ring_homomorphism()])),
+        @simp.rewrite_rule(@list.List([@ringtheory.thm("ring_homomorphism")])),
       ),
       t4881,
     ),
@@ -48000,8 +46092,8 @@ fn step_313() -> Unit raise {
   ])
   let t4880 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.ring_monomorphism_imp_homomorphism(),
-      @sets.union_subset(),
+      @ringtheory.thm("RING_MONOMORPHISM_IMP_HOMOMORPHISM"),
+      @sets.thm("UNION_SUBSET"),
     ]),
   )
   let t4876 = @term_syntax.parse_term("UNION(IMAGE((f : (A) -> B), ring_carrier((k : Ring[A]))), (s : (B) -> Bool))")
@@ -48010,13 +46102,13 @@ fn step_313() -> Unit raise {
   let t4879 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(l : Ring[B])"), t4878, t4877, t4876]),
-      @ringtheory.subring_generated_by_homomorphic_image(),
+      @ringtheory.thm("SUBRING_GENERATED_BY_HOMOMORPHIC_IMAGE"),
     ),
   )
   let t4875 = @simp.asm_simp_tac(
     @list.List([
-      algebraic_over_range(),
-      @ringtheory.ring_monomorphism_from_subring_generated(),
+      thm_store.get("ALGEBRAIC_OVER_RANGE"),
+      @ringtheory.thm("RING_MONOMORPHISM_FROM_SUBRING_GENERATED"),
     ]),
   )
   let t4874 = @tactics.disch_then(fn(
@@ -48087,11 +46179,11 @@ fn step_313() -> Unit raise {
       }
     })(@equal.sym(x4873))
   })
-  let t4869 = @simp.asm_rewrite_tac(@list.List([@trivia.i_o_id()]))
+  let t4869 = @simp.asm_rewrite_tac(@list.List([@trivia.thm("I_O_ID")]))
   let t4868 = @simp.asm_simp_tac(
     @list.List([
-      @simp.rewrite_rule(@list.List([@equal.gsym(@trivia.i_def())]))(
-        @ringtheory.ring_homomorphism_inclusion(),
+      @simp.rewrite_rule(@list.List([@equal.gsym(@trivia.thm("I_DEF"))]))(
+        @ringtheory.thm("RING_HOMOMORPHISM_INCLUSION"),
       ),
     ]),
   )
@@ -48110,19 +46202,19 @@ fn step_313() -> Unit raise {
         t4863,
         t4862,
       ]),
-      algebraic_over_monomorphic_image(),
+      thm_store.get("ALGEBRAIC_OVER_MONOMORPHIC_IMAGE"),
     ),
   )
   let t4861 = @list.List([
-    @meson.asm_meson_tac(@list.List([@ringtheory.ring_monomorphism_eq_0()])),
+    @meson.asm_meson_tac(@list.List([@ringtheory.thm("RING_MONOMORPHISM_EQ_0")])),
     @tactics.all_tac,
   ])
   let t4860 = @simp.rewrite_tac(
-    @list.List([@sets.in_insert(), @sets.in_elim_thm()]),
+    @list.List([@sets.thm("IN_INSERT"), @sets.thm("IN_ELIM_THM")]),
   )
-  let t4859 = @simp.rewrite_tac(@list.List([algebraic_span()]))
+  let t4859 = @simp.rewrite_tac(@list.List([thm_store.get("algebraic_span")]))
   let t4858 = @tactics.x_gen_tac(@term_syntax.parse_term("(z : B)"))
-  let t4857 = @simp.rewrite_tac(@list.List([algebraic_span_subset()]))
+  let t4857 = @simp.rewrite_tac(@list.List([thm_store.get("ALGEBRAIC_SPAN_SUBSET")]))
   let t4856 = @tactics.match_mp_tac(
     @sets.set_rule(
       @term_syntax.parse_term("(∀ x : _, IN(x, (u : (_) -> Bool)) → IN((g : (_) -> _)(x), (v : (_) -> Bool)) == IN(x, (s : (_) -> Bool))) && SUBSET(s, u) → IMAGE(g, s) == INTER(IMAGE(g, u), v)"),
@@ -48195,16 +46287,10 @@ fn step_313() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAIC_SPAN_MONOMORPHIC_IMAGE`
-pub fn algebraic_span_monomorphic_image() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_SPAN_MONOMORPHIC_IMAGE")
-}
-
-///|
 /// ALGEBRAICALLY_INDEPENDENT_TRANS
 fn step_314() -> Unit raise {
   let t4980 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
-  let t4977 = @drule.match_mp(field_extension_imp_subset())
+  let t4977 = @drule.match_mp(thm_store.get("FIELD_EXTENSION_IMP_SUBSET"))
   let t4979 = @tactics.repeat_tac(
     @tactics.first_x_assum(fn(
       x4978 : @kernel.Thm,
@@ -48275,16 +46361,16 @@ fn step_314() -> Unit raise {
       })(t4977(x4978))
     }),
   )
-  let t4973 = @simp.rewrite_tac(@list.List([@sets.image_o()]))
+  let t4973 = @simp.rewrite_tac(@list.List([@sets.thm("IMAGE_o")]))
   let t4972 = @tactics.match_mp_tac(
-    @simp.rewrite_rule(@list.List([@theorems.imp_conj_alt()]))(
-      algebraic_over_subring_generated_mono(),
+    @simp.rewrite_rule(@list.List([@theorems.thm("IMP_CONJ_ALT")]))(
+      thm_store.get("ALGEBRAIC_OVER_SUBRING_GENERATED_MONO"),
     ),
   )
   let t4971 = @simp.rewrite_tac(@list.List([]))
-  let t4970 = @tactics.match_mp_tac(@theorems.mono_or())
+  let t4970 = @tactics.match_mp_tac(@theorems.thm("MONO_OR"))
   let t4969 = @simp.rewrite_tac(
-    @list.List([algebraic_span(), @sets.in_insert(), @sets.in_elim_thm()]),
+    @list.List([thm_store.get("algebraic_span"), @sets.thm("IN_INSERT"), @sets.thm("IN_ELIM_THM")]),
   )
   let t4966 = @simp.gen_rewrite_rule(
     fn(
@@ -48293,7 +46379,7 @@ fn step_314() -> Unit raise {
       let s4964 = @equal.rand_conv(x4963)
       fn(x4965 : @kernel.Term) -> @kernel.Thm raise { s4964(x4965) }
     },
-    @list.List([algebraic_span()]),
+    @list.List([thm_store.get("algebraic_span")]),
   )
   let t4968 = @tactics.first_x_assum(fn(
     x4967 : @kernel.Thm,
@@ -48368,11 +46454,11 @@ fn step_314() -> Unit raise {
     @tactics.all_tac,
   ])
   let t4958 = @tactics.exists_tac(@term_syntax.parse_term("(c : C)"))
-  let t4957 = @simp.asm_simp_tac(@list.List([algebraically_dependent_span()]))
+  let t4957 = @simp.asm_simp_tac(@list.List([thm_store.get("ALGEBRAICALLY_DEPENDENT_SPAN")]))
   let t4956 = @tactics.undisch_tac(
     @term_syntax.parse_term("!algebraically_dependent(((l : Ring[B]), (m : Ring[C])), (g : (B) -> C), (t : (C) -> Bool))"),
   )
-  let t4955 = @simp.asm_simp_tac(@list.List([algebraic_matroid_v1()]))
+  let t4955 = @simp.asm_simp_tac(@list.List([thm_store.get("ALGEBRAIC_MATROID")]))
   let t4954 = @simp.asm_rewrite_tac(@list.List([]))
   let t4950 = @term_syntax.parse_term("(c : C)")
   let t4953 = @tactics.first_x_assum(fn(
@@ -48453,7 +46539,7 @@ fn step_314() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x4941
     },
-    @list.List([@equal.gsym(@sets.member_not_empty())]),
+    @list.List([@equal.gsym(@sets.thm("MEMBER_NOT_EMPTY"))]),
   )
   let t4981 = @tactics.then_tac(
     @tactics.then_tac(
@@ -48648,12 +46734,12 @@ fn step_314() -> Unit raise {
     t4980,
   )
   let t4937 = @meson.asm_meson_tac(
-    @list.List([@sets.image_subset(), algebraically_dependent_mono()]),
+    @list.List([@sets.thm("IMAGE_SUBSET"), thm_store.get("ALGEBRAICALLY_DEPENDENT_MONO")]),
   )
   let t4936 = @simp.asm_simp_tac(
     @list.List([
-      field_extension_imp_monomorphism(),
-      field_extension_imp_homomorphism(),
+      thm_store.get("FIELD_EXTENSION_IMP_MONOMORPHISM"),
+      thm_store.get("FIELD_EXTENSION_IMP_HOMOMORPHISM"),
     ]),
   )
   let t4931 = @term_syntax.parse_term("(s : (B) -> Bool)")
@@ -48674,7 +46760,7 @@ fn step_314() -> Unit raise {
               t4932,
               t4931,
             ]),
-            algebraically_dependent_monomorphic_image(),
+            thm_store.get("ALGEBRAICALLY_DEPENDENT_MONOMORPHIC_IMAGE"),
           ),
         ),
         t4936,
@@ -48685,16 +46771,16 @@ fn step_314() -> Unit raise {
   ])
   let t4930 = @simp.rewrite_tac(
     @list.List([
-      @sets.not_in_empty(),
-      @sets.empty_subset(),
-      @sets.finite_empty(),
+      @sets.thm("NOT_IN_EMPTY"),
+      @sets.thm("EMPTY_SUBSET"),
+      @sets.thm("FINITE_EMPTY"),
     ]),
   )
   let t4929 = @simp.asm_rewrite_tac(
     @list.List([
-      @sets.empty_union(),
-      @sets.image_eq_empty(),
-      @sets.union_empty(),
+      @sets.thm("EMPTY_UNION"),
+      @sets.thm("IMAGE_EQ_EMPTY"),
+      @sets.thm("UNION_EMPTY"),
     ]),
   )
   let t4928 = @class.asm_cases_tac(@term_syntax.parse_term("(t' : (C) -> Bool) == {}"))
@@ -48704,15 +46790,15 @@ fn step_314() -> Unit raise {
     @list.List([@term_syntax.parse_term("(s' : (B) -> Bool)"), t4926]),
   )
   let t4925 = @simp.rewrite_tac(
-    @list.List([@theorems.right_and_exists_thm(), @class.not_exists_thm()]),
+    @list.List([@theorems.thm("RIGHT_AND_EXISTS_THM"), @class.thm("NOT_EXISTS_THM")]),
   )
   let t4924 = @simp.rewrite_tac(
-    @list.List([@sets.forall_in_union(), @sets.forall_in_image()]),
+    @list.List([@sets.thm("FORALL_IN_UNION"), @sets.thm("FORALL_IN_IMAGE")]),
   )
   let t4923 = @simp.rewrite_tac(
     @list.List([
-      @theorems.right_exists_and_thm(),
-      @sets.exists_finite_subset_image(),
+      @theorems.thm("RIGHT_EXISTS_AND_THM"),
+      @sets.thm("EXISTS_FINITE_SUBSET_IMAGE"),
     ]),
   )
   let t4922 = @simp.once_rewrite_tac(
@@ -48723,15 +46809,15 @@ fn step_314() -> Unit raise {
     ]),
   )
   let t4921 = @simp.rewrite_tac(
-    @list.List([@sets.exists_subset_union(), @sets.finite_union()]),
+    @list.List([@sets.thm("EXISTS_SUBSET_UNION"), @sets.thm("FINITE_UNION")]),
   )
   let t4920 = @simp.once_rewrite_tac(
     @list.List([
       @class.taut(@term_syntax.parse_term("((p : Bool) && (q : Bool) && (r : Bool)) == (q && p && r)")),
     ]),
   )
-  let t4919 = @simp.asm_simp_tac(@list.List([algebraic_matroid_dependent()]))
-  let t4916 = @drule.match_mp(@matroids.matroid_minimally_dependent_subset())
+  let t4919 = @simp.asm_simp_tac(@list.List([thm_store.get("ALGEBRAIC_MATROID_DEPENDENT")]))
+  let t4916 = @drule.match_mp(@matroids.thm("MATROID_MINIMALLY_DEPENDENT_SUBSET"))
   let t4918 = @tactics.disch_then(fn(
     x4917 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -48801,7 +46887,7 @@ fn step_314() -> Unit raise {
     })(t4916(x4917))
   })
   let t4912 = @simp.asm_simp_tac(
-    @list.List([@equal.gsym(algebraic_matroid_dependent())]),
+    @list.List([@equal.gsym(thm_store.get("ALGEBRAIC_MATROID_DEPENDENT"))]),
   )
   let t4911 = @simp.asm_rewrite_tac(@list.List([]))
   let t4906 = @term_syntax.parse_term("(m : Ring[C])")
@@ -48811,11 +46897,11 @@ fn step_314() -> Unit raise {
   let t4910 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(f : (A) -> B)"), t4909, t4908, t4907, t4906]),
-      field_extension_trans(),
+      thm_store.get("FIELD_EXTENSION_TRANS"),
     ),
   )
   let t4904 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
-  let t4901 = @drule.match_mp(field_extension_imp_subset())
+  let t4901 = @drule.match_mp(thm_store.get("FIELD_EXTENSION_IMP_SUBSET"))
   let t4903 = @tactics.repeat_tac(
     @tactics.first_x_assum(fn(
       x4902 : @kernel.Thm,
@@ -48886,7 +46972,7 @@ fn step_314() -> Unit raise {
       })(t4901(x4902))
     }),
   )
-  let t4897 = @simp.asm_rewrite_tac(@list.List([algebraically_independent()]))
+  let t4897 = @simp.asm_rewrite_tac(@list.List([thm_store.get("algebraically_independent")]))
   let t4894 = @term_syntax.parse_term("(t : (C) -> Bool)")
   let t4895 = @term_syntax.parse_term("(m : Ring[C])")
   let t4896 = @term_syntax.parse_term("(l : Ring[B])")
@@ -48897,7 +46983,7 @@ fn step_314() -> Unit raise {
           @tactics.mp_tac(
             @bool.ispecl(
               @list.List([@term_syntax.parse_term("(g : (B) -> C)"), t4896, t4895, t4894]),
-              algebraically_independent_imp_disjoint(),
+              thm_store.get("ALGEBRAICALLY_INDEPENDENT_IMP_DISJOINT"),
             ),
           ),
           t4897,
@@ -48912,9 +46998,9 @@ fn step_314() -> Unit raise {
     @class.taut(@term_syntax.parse_term("(p : Bool) && (p → (q : Bool)) → p && q")),
   )
   let t4892 = @simp.asm_rewrite_tac(
-    @list.List([@sets.union_subset(), @theorems.conj_assoc()]),
+    @list.List([@sets.thm("UNION_SUBSET"), @theorems.thm("CONJ_ASSOC")]),
   )
-  let t4891 = @simp.rewrite_tac(@list.List([algebraically_independent()]))
+  let t4891 = @simp.rewrite_tac(@list.List([thm_store.get("algebraically_independent")]))
   let t4983 = @tactics.thenl(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -48999,20 +47085,14 @@ fn step_314() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAICALLY_INDEPENDENT_TRANS`
-pub fn algebraically_independent_trans() -> @kernel.Thm {
-  thm_store.get("ALGEBRAICALLY_INDEPENDENT_TRANS")
-}
-
-///|
 /// ALGEBRAICALLY_SPANNING_TRANS
 fn step_315() -> Unit raise {
   let t5051 = @simp.asm_simp_tac(
     @list.List([
-      algebraic_span_monomorphic_image(),
-      @sets.inter_subset(),
-      field_extension_imp_monomorphism(),
-      @ringtheory.ring_monomorphism_imp_homomorphism(),
+      thm_store.get("ALGEBRAIC_SPAN_MONOMORPHIC_IMAGE"),
+      @sets.thm("INTER_SUBSET"),
+      thm_store.get("FIELD_EXTENSION_IMP_MONOMORPHISM"),
+      @ringtheory.thm("RING_MONOMORPHISM_IMP_HOMOMORPHISM"),
     ]),
   )
   let t5050 = @tactics.match_mp_tac(
@@ -49021,12 +47101,12 @@ fn step_315() -> Unit raise {
     ),
   )
   let t5052 = @tactics.then_tac(
-    @tactics.then_tac(@tactics.match_mp_tac(algebraic_span_mono()), t5050),
+    @tactics.then_tac(@tactics.match_mp_tac(thm_store.get("ALGEBRAIC_SPAN_MONO")), t5050),
     t5051,
   )
   let t5049 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
-  let t5048 = @simp.rewrite_tac(@list.List([@sets.image_o()]))
-  let t5045 = @drule.match_mp(field_extension_imp_subset())
+  let t5048 = @simp.rewrite_tac(@list.List([@sets.thm("IMAGE_o")]))
+  let t5045 = @drule.match_mp(thm_store.get("FIELD_EXTENSION_IMP_SUBSET"))
   let t5047 = @tactics.repeat_tac(
     @tactics.first_x_assum(fn(
       x5046 : @kernel.Thm,
@@ -49098,17 +47178,17 @@ fn step_315() -> Unit raise {
     }),
   )
   let t5041 = @simp.rewrite_tac(
-    @list.List([@ringtheory.subring_generated_union_left()]),
+    @list.List([@ringtheory.thm("SUBRING_GENERATED_UNION_LEFT")]),
   )
   let t5040 = @tactics.x_gen_tac(@term_syntax.parse_term("(z : C)"))
   let t5039 = @simp.rewrite_tac(
-    @list.List([@sets.image_i(), @sets.extension(), @sets.in_elim_thm()]),
+    @list.List([@sets.thm("IMAGE_I"), @sets.thm("EXTENSION"), @sets.thm("IN_ELIM_THM")]),
   )
   let t5038 = @tactics.match_mp_tac(
     @sets.set_rule(@term_syntax.parse_term("(s : (_) -> Bool) == (t : (_) -> Bool) → SUBSET(INSERT((a : _), s), INSERT(a, t))")),
   )
-  let t5037 = @simp.rewrite_tac(@list.List([algebraic_span()]))
-  let t5036 = @simp.once_rewrite_tac(@list.List([algebraic_span_range()]))
+  let t5037 = @simp.rewrite_tac(@list.List([thm_store.get("algebraic_span")]))
+  let t5036 = @simp.once_rewrite_tac(@list.List([thm_store.get("ALGEBRAIC_SPAN_RANGE")]))
   let t5035 = @tactics.first_x_assum(fn(
     x5030 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -49194,7 +47274,7 @@ fn step_315() -> Unit raise {
     t5052,
   ])
   let t5028 = @term_syntax.parse_term("algebraic_span(((k : Ring[A]), (m : Ring[C])), o((g : (B) -> C), (f : (A) -> B)), UNION(IMAGE(g, algebraic_span((k, (l : Ring[B])), f, (s : (B) -> Bool))), (t : (C) -> Bool)))")
-  let t5029 = @tactics.trans_tac(@sets.subset_trans())(t5028)
+  let t5029 = @tactics.trans_tac(@sets.thm("SUBSET_TRANS"))(t5028)
   let t5025 = @tactics.disch_then(fn(
     x5022 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -49243,7 +47323,7 @@ fn step_315() -> Unit raise {
   })
   let t5026 = @tactics.then_tac(@simp.asm_rewrite_tac(@list.List([])), t5025)
   let t5021 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
-  let t5019 = @drule.match_mp(field_extension_imp_subset())
+  let t5019 = @drule.match_mp(thm_store.get("FIELD_EXTENSION_IMP_SUBSET"))
   let t5027 = @list.List([
     @tactics.then_tac(
       @tactics.repeat_tac(
@@ -49398,18 +47478,18 @@ fn step_315() -> Unit raise {
     )
   })
   let t5007 = @simp.asm_simp_tac(
-    @list.List([algebraic_matroid_v1(), @sets.union_subset()]),
+    @list.List([thm_store.get("ALGEBRAIC_MATROID"), @sets.thm("UNION_SUBSET")]),
   )
   let t5000 = @drule.part_match(
     fn(x4999 : @kernel.Term) -> @kernel.Term raise {
       @equal.lhand(@kernel.rand(x4999))
     },
-    @matroids.matroid_span_union_left(),
+    @matroids.thm("MATROID_SPAN_UNION_LEFT"),
   )
   let t4995 = @simp.asm_simp_tac(
     @list.List([
-      @equal.gsym(algebraic_matroid_spanning()),
-      @matroids.matroid_spanning(),
+      @equal.gsym(thm_store.get("ALGEBRAIC_MATROID_SPANNING")),
+      @matroids.thm("matroid_spanning"),
     ]),
   )
   let t4993 = @term_syntax.parse_term("algebraically_spanning(((k : Ring[A]), (l : Ring[B])), (f : (A) -> B), (s : (B) -> Bool))")
@@ -49467,12 +47547,12 @@ fn step_315() -> Unit raise {
   )
   let t4989 = @simp.asm_simp_tac(
     @list.List([
-      @equal.gsym(algebraic_matroid_spanning()),
-      @matroids.matroid_spanning_alt(),
+      @equal.gsym(thm_store.get("ALGEBRAIC_MATROID_SPANNING")),
+      @matroids.thm("MATROID_SPANNING_ALT"),
     ]),
   )
   let t4988 = @list.List([
-    @meson.asm_meson_tac(@list.List([field_extension_trans()])),
+    @meson.asm_meson_tac(@list.List([thm_store.get("FIELD_EXTENSION_TRANS")])),
     @tactics.all_tac,
   ])
   let t4987 = @tactics.subgoal_then(
@@ -49741,22 +47821,16 @@ fn step_315() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAICALLY_SPANNING_TRANS`
-pub fn algebraically_spanning_trans() -> @kernel.Thm {
-  thm_store.get("ALGEBRAICALLY_SPANNING_TRANS")
-}
-
-///|
 /// TRANSCENDENCE_BASIS_TRANS
 fn step_316() -> Unit raise {
   let t5055 = @meson.meson_tac(
     @list.List([
-      algebraically_independent_trans(),
-      algebraically_spanning_trans(),
+      thm_store.get("ALGEBRAICALLY_INDEPENDENT_TRANS"),
+      thm_store.get("ALGEBRAICALLY_SPANNING_TRANS"),
     ]),
   )
   let t5056 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([transcendence_basis()])),
+    @simp.rewrite_tac(@list.List([thm_store.get("transcendence_basis")])),
     t5055,
   )
   thm_store.set("TRANSCENDENCE_BASIS_TRANS",
@@ -49768,17 +47842,11 @@ fn step_316() -> Unit raise {
 }
 
 ///|
-/// `TRANSCENDENCE_BASIS_TRANS`
-pub fn transcendence_basis_trans() -> @kernel.Thm {
-  thm_store.get("TRANSCENDENCE_BASIS_TRANS")
-}
-
-///|
 /// TRANSCENDENCE_BASIS_TOWER_LAW
 fn step_317() -> Unit raise {
   let t5085 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
-  let t5084 = @simp.rewrite_tac(@list.List([@ringtheory.ring_monomorphism()]))
-  let t5081 = @drule.match_mp(field_extension_imp_monomorphism())
+  let t5084 = @simp.rewrite_tac(@list.List([@ringtheory.thm("ring_monomorphism")]))
+  let t5081 = @drule.match_mp(thm_store.get("FIELD_EXTENSION_IMP_MONOMORPHISM"))
   let t5083 = @tactics.repeat_tac(
     @tactics.first_x_assum(fn(
       x5082 : @kernel.Thm,
@@ -49849,7 +47917,7 @@ fn step_317() -> Unit raise {
       })(t5081(x5082))
     }),
   )
-  let t5075 = @drule.match_mp(transcendence_basis_imp_subset())
+  let t5075 = @drule.match_mp(thm_store.get("TRANSCENDENCE_BASIS_IMP_SUBSET"))
   let t5077 = @tactics.repeat_tac(
     @tactics.first_x_assum(fn(
       x5076 : @kernel.Thm,
@@ -49920,30 +47988,30 @@ fn step_317() -> Unit raise {
       })(t5075(x5076))
     }),
   )
-  let t5069 = @tactics.match_mp_tac(@card.card_eq_image())
-  let t5068 = @simp.rewrite_tac(@list.List([@card.card_eq_refl()]))
+  let t5069 = @tactics.match_mp_tac(@card.thm("CARD_EQ_IMAGE"))
+  let t5068 = @simp.rewrite_tac(@list.List([@card.thm("CARD_EQ_REFL")]))
   let t5070 = @tactics.then_tac(
-    @tactics.then_tac(@tactics.match_mp_tac(@card.card_add_cong()), t5068),
+    @tactics.then_tac(@tactics.match_mp_tac(@card.thm("CARD_ADD_CONG")), t5068),
     t5069,
   )
   let t5067 = @meson.asm_meson_tac(
-    @list.List([transcendence_basis_trans(), @sets.disjoint()]),
+    @list.List([thm_store.get("TRANSCENDENCE_BASIS_TRANS"), @sets.thm("DISJOINT")]),
   )
   let t5071 = @list.List([
-    @tactics.then_tac(@tactics.match_mp_tac(@card.card_disjoint_union()), t5067),
+    @tactics.then_tac(@tactics.match_mp_tac(@card.thm("CARD_DISJOINT_UNION")), t5067),
     t5070,
   ])
   let t5065 = @term_syntax.parse_term("op_plus_us_c(IMAGE((g : (B) -> C), (b : (B) -> Bool)), (c : (C) -> Bool))")
-  let t5066 = @tactics.trans_tac(@card.card_eq_trans())(t5065)
-  let t5064 = @simp.once_rewrite_tac(@list.List([@card.card_eq_sym()]))
+  let t5066 = @tactics.trans_tac(@card.thm("CARD_EQ_TRANS"))(t5065)
+  let t5064 = @simp.once_rewrite_tac(@list.List([@card.thm("CARD_EQ_SYM")]))
   let t5062 = @tactics.match_mp_tac(
-    @simp.rewrite_rule(@list.List([@theorems.imp_conj()]))(
-      @card.card_eq_trans(),
+    @simp.rewrite_rule(@list.List([@theorems.thm("IMP_CONJ")]))(
+      @card.thm("CARD_EQ_TRANS"),
     ),
   )
   let t5063 = @list.List([
     @meson.asm_meson_tac(
-      @list.List([field_extension_trans(), transcendence_basis_trans()]),
+      @list.List([thm_store.get("FIELD_EXTENSION_TRANS"), thm_store.get("TRANSCENDENCE_BASIS_TRANS")]),
     ),
     t5062,
   ])
@@ -49960,7 +48028,7 @@ fn step_317() -> Unit raise {
         t5058,
         t5057,
       ]),
-      transcendence_bases_card_eq(),
+      thm_store.get("TRANSCENDENCE_BASES_CARD_EQ"),
     ),
   )
   let t5086 = @tactics.then_tac(
@@ -50006,22 +48074,16 @@ fn step_317() -> Unit raise {
 }
 
 ///|
-/// `TRANSCENDENCE_BASIS_TOWER_LAW`
-pub fn transcendence_basis_tower_law() -> @kernel.Thm {
-  thm_store.get("TRANSCENDENCE_BASIS_TOWER_LAW")
-}
-
-///|
 /// TRANSCENDENCE_BASIS_CARD_LE_LEFT
 fn step_318() -> Unit raise {
   let t5087 = @meson.asm_meson_tac(
     @list.List([
-      transcendence_basis_exists(),
-      transcendence_basis_tower_law(),
-      @card.card_le_addr(),
-      @card.card_le_addl(),
-      @card.card_le_trans(),
-      @card.card_eq_imp_le(),
+      thm_store.get("TRANSCENDENCE_BASIS_EXISTS"),
+      thm_store.get("TRANSCENDENCE_BASIS_TOWER_LAW"),
+      @card.thm("CARD_LE_ADDR"),
+      @card.thm("CARD_LE_ADDL"),
+      @card.thm("CARD_LE_TRANS"),
+      @card.thm("CARD_EQ_IMP_LE"),
     ]),
   )
   thm_store.set("TRANSCENDENCE_BASIS_CARD_LE_LEFT",
@@ -50033,22 +48095,16 @@ fn step_318() -> Unit raise {
 }
 
 ///|
-/// `TRANSCENDENCE_BASIS_CARD_LE_LEFT`
-pub fn transcendence_basis_card_le_left() -> @kernel.Thm {
-  thm_store.get("TRANSCENDENCE_BASIS_CARD_LE_LEFT")
-}
-
-///|
 /// TRANSCENDENCE_BASIS_CARD_LE_RIGHT
 fn step_319() -> Unit raise {
   let t5088 = @meson.asm_meson_tac(
     @list.List([
-      transcendence_basis_exists(),
-      transcendence_basis_tower_law(),
-      @card.card_le_addr(),
-      @card.card_le_addl(),
-      @card.card_le_trans(),
-      @card.card_eq_imp_le(),
+      thm_store.get("TRANSCENDENCE_BASIS_EXISTS"),
+      thm_store.get("TRANSCENDENCE_BASIS_TOWER_LAW"),
+      @card.thm("CARD_LE_ADDR"),
+      @card.thm("CARD_LE_ADDL"),
+      @card.thm("CARD_LE_TRANS"),
+      @card.thm("CARD_EQ_IMP_LE"),
     ]),
   )
   thm_store.set("TRANSCENDENCE_BASIS_CARD_LE_RIGHT",
@@ -50060,27 +48116,21 @@ fn step_319() -> Unit raise {
 }
 
 ///|
-/// `TRANSCENDENCE_BASIS_CARD_LE_RIGHT`
-pub fn transcendence_basis_card_le_right() -> @kernel.Thm {
-  thm_store.get("TRANSCENDENCE_BASIS_CARD_LE_RIGHT")
-}
-
-///|
 /// ALGEBRAIC_EXTENSION_SUBFIELDS_GENERATED
 fn step_320() -> Unit raise {
   let t5186 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
   let t5185 = @tactics.rule_assum_tac(
     @simp.rewrite_rule(
       @list.List([
-        @ringtheory.ring_monomorphism(),
-        @ringtheory.ring_homomorphism(),
+        @ringtheory.thm("ring_monomorphism"),
+        @ringtheory.thm("ring_homomorphism"),
       ]),
     ),
   )
-  let t5184 = @simp.rewrite_tac(@list.List([@sets.image_o()]))
-  let t5183 = @tactics.match_mp_tac(subfield_generated_inc())
+  let t5184 = @simp.rewrite_tac(@list.List([@sets.thm("IMAGE_o")]))
+  let t5183 = @tactics.match_mp_tac(thm_store.get("SUBFIELD_GENERATED_INC"))
   let t5182 = @simp.asm_rewrite_tac(@list.List([]))
-  let t5181 = @tactics.match_mp_tac(algebraic_over_image())
+  let t5181 = @tactics.match_mp_tac(thm_store.get("ALGEBRAIC_OVER_IMAGE"))
   let t5180 = @simp.gen_rewrite_tac(
     fn(
       x5177 : (@kernel.Term) -> @kernel.Thm raise,
@@ -50088,7 +48138,7 @@ fn step_320() -> Unit raise {
       let s5178 = @equal.rand_conv(x5177)
       fn(x5179 : @kernel.Term) -> @kernel.Thm raise { s5178(x5179) }
     },
-    @list.List([@equal.gsym(@trivia.i_thm())]),
+    @list.List([@equal.gsym(@trivia.thm("I_THM"))]),
   )
   let t5176 = @tactics.repeat_tac(@tactics.strip_tac)
   let t5187 = @tactics.then_tac(
@@ -50100,7 +48150,7 @@ fn step_320() -> Unit raise {
               @tactics.then_tac(
                 @tactics.then_tac(
                   @simp.rewrite_tac(
-                    @list.List([@sets.subset(), @sets.in_elim_thm()]),
+                    @list.List([@sets.thm("SUBSET"), @sets.thm("IN_ELIM_THM")]),
                   ),
                   t5176,
                 ),
@@ -50119,14 +48169,14 @@ fn step_320() -> Unit raise {
     t5186,
   )
   let t5175 = @sets.set_tac(@list.List([]))
-  let t5174 = @simp.rewrite_tac(@list.List([@sets.image_o()]))
-  let t5173 = @tactics.match_mp_tac(@ringtheory.subring_generated_mono())
+  let t5174 = @simp.rewrite_tac(@list.List([@sets.thm("IMAGE_o")]))
+  let t5173 = @tactics.match_mp_tac(@ringtheory.thm("SUBRING_GENERATED_MONO"))
   let t5172 = @tactics.match_mp_tac(
-    @simp.rewrite_rule(@list.List([@theorems.imp_conj()]))(@sets.subset_trans()),
+    @simp.rewrite_rule(@list.List([@theorems.thm("IMP_CONJ")]))(@sets.thm("SUBSET_TRANS")),
   )
   let t5166 = @drule.part_match(
     @kernel.rand,
-    subring_subset_subfield_generated(),
+    thm_store.get("SUBRING_SUBSET_SUBFIELD_GENERATED"),
   )
   let t5161 = @tactics.disch_then(fn(
     x5160 : @kernel.Thm,
@@ -50200,8 +48250,8 @@ fn step_320() -> Unit raise {
   let t5155 = @tactics.rule_assum_tac(
     @simp.rewrite_rule(
       @list.List([
-        @ringtheory.ring_monomorphism(),
-        @ringtheory.ring_homomorphism(),
+        @ringtheory.thm("ring_monomorphism"),
+        @ringtheory.thm("ring_homomorphism"),
       ]),
     ),
   )
@@ -50209,7 +48259,7 @@ fn step_320() -> Unit raise {
     @tactics.then_tac(
       @tactics.then_tac(
         @simp.asm_simp_tac(
-          @list.List([@ringtheory.ring_monomorphism_imp_homomorphism()]),
+          @list.List([@ringtheory.thm("RING_MONOMORPHISM_IMP_HOMOMORPHISM")]),
         ),
         t5155,
       ),
@@ -50223,28 +48273,28 @@ fn step_320() -> Unit raise {
   let t5154 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(l : Ring[B])"), t5153, t5152, t5151]),
-      @ringtheory.subring_generated_by_homomorphic_image(),
+      @ringtheory.thm("SUBRING_GENERATED_BY_HOMOMORPHIC_IMAGE"),
     ),
   )
   let t5150 = @tactics.match_mp_tac(
-    @simp.rewrite_rule(@list.List([@theorems.imp_conj_alt()]))(
-      algebraic_over_subring_generated_mono(),
+    @simp.rewrite_rule(@list.List([@theorems.thm("IMP_CONJ_ALT")]))(
+      thm_store.get("ALGEBRAIC_OVER_SUBRING_GENERATED_MONO"),
     ),
   )
   let t5149 = @simp.once_rewrite_tac(
-    @list.List([@equal.gsym(subring_generated_by_subfield_generated())]),
+    @list.List([@equal.gsym(thm_store.get("SUBRING_GENERATED_BY_SUBFIELD_GENERATED"))]),
   )
   let t5148 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.ring_monomorphism_from_subring_generated(),
-      algebraic_over_range(),
-      @trivia.i_o_id(),
+      @ringtheory.thm("RING_MONOMORPHISM_FROM_SUBRING_GENERATED"),
+      thm_store.get("ALGEBRAIC_OVER_RANGE"),
+      @trivia.thm("I_O_ID"),
     ]),
   )
   let t5147 = @simp.asm_simp_tac(
     @list.List([
-      @simp.rewrite_rule(@list.List([@equal.gsym(@trivia.i_def())]))(
-        @ringtheory.ring_homomorphism_inclusion(),
+      @simp.rewrite_rule(@list.List([@equal.gsym(@trivia.thm("I_DEF"))]))(
+        @ringtheory.thm("RING_HOMOMORPHISM_INCLUSION"),
       ),
     ]),
   )
@@ -50263,10 +48313,10 @@ fn step_320() -> Unit raise {
         t5142,
         t5141,
       ]),
-      algebraic_over_monomorphic_image(),
+      thm_store.get("ALGEBRAIC_OVER_MONOMORPHIC_IMAGE"),
     ),
   )
-  let t5140 = @simp.asm_simp_tac(@list.List([algebraic_over_range()]))
+  let t5140 = @simp.asm_simp_tac(@list.List([thm_store.get("ALGEBRAIC_OVER_RANGE")]))
   let t5136 = @term_syntax.parse_term("(b : B)")
   let t5139 = @tactics.disch_then(fn(
     x5138 : @kernel.Thm,
@@ -50336,7 +48386,7 @@ fn step_320() -> Unit raise {
       }
     })(((x5137 : @kernel.Thm) => @bool.spec(t5136, x5137))(x5138))
   })
-  let t5130 = @simp.rewrite_rule(@list.List([algebraic_extension()]))
+  let t5130 = @simp.rewrite_rule(@list.List([thm_store.get("algebraic_extension")]))
   let t5132 = @tactics.first_assum(fn(
     x5131 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -50431,43 +48481,43 @@ fn step_320() -> Unit raise {
   let t5121 = @tactics.rule_assum_tac(
     @simp.rewrite_rule(
       @list.List([
-        @ringtheory.ring_monomorphism(),
-        @ringtheory.ring_homomorphism(),
+        @ringtheory.thm("ring_monomorphism"),
+        @ringtheory.thm("ring_homomorphism"),
       ]),
     ),
   )
   let t5123 = @tactics.then_tac(
-    @tactics.then_tac(@tactics.match_mp_tac(subfield_generated_inc()), t5121),
+    @tactics.then_tac(@tactics.match_mp_tac(thm_store.get("SUBFIELD_GENERATED_INC")), t5121),
     t5122,
   )
   let t5120 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
   let t5119 = @tactics.rule_assum_tac(
     @simp.rewrite_rule(
       @list.List([
-        @ringtheory.ring_monomorphism(),
-        @ringtheory.ring_homomorphism(),
+        @ringtheory.thm("ring_monomorphism"),
+        @ringtheory.thm("ring_homomorphism"),
       ]),
     ),
   )
-  let t5118 = @simp.rewrite_tac(@list.List([@sets.image_o()]))
+  let t5118 = @simp.rewrite_tac(@list.List([@sets.thm("IMAGE_o")]))
   let t5124 = @tactics.then_tac(
     @tactics.then_tac(
-      @tactics.then_tac(@tactics.match_mp_tac(subfield_generated_mono()), t5118),
+      @tactics.then_tac(@tactics.match_mp_tac(thm_store.get("SUBFIELD_GENERATED_MONO")), t5118),
       t5119,
     ),
     t5120,
   )
   let t5117 = @simp.rewrite_tac(
-    @list.List([@trivia.i_def(), @ringtheory.ring_monomorphism_inclusion()]),
+    @list.List([@trivia.thm("I_DEF"), @ringtheory.thm("RING_MONOMORPHISM_INCLUSION")]),
   )
   let t5116 = @simp.once_rewrite_tac(
-    @list.List([@equal.gsym(subring_generated_by_subfield_generated())]),
+    @list.List([@equal.gsym(thm_store.get("SUBRING_GENERATED_BY_SUBFIELD_GENERATED"))]),
   )
   let t5125 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(
         @simp.asm_simp_tac(
-          @list.List([field_extension(), field_subfield_generated()]),
+          @list.List([thm_store.get("field_extension"), thm_store.get("FIELD_SUBFIELD_GENERATED")]),
         ),
         t5116,
       ),
@@ -50479,11 +48529,11 @@ fn step_320() -> Unit raise {
   ])
   let t5115 = @tactics.repeat_tac(@tactics.conj_tac)
   let t5114 = @simp.rewrite_tac(
-    @list.List([subring_generated_by_subfield_generated(), @sets.image_i()]),
+    @list.List([thm_store.get("SUBRING_GENERATED_BY_SUBFIELD_GENERATED"), @sets.thm("IMAGE_I")]),
   )
-  let t5113 = @tactics.match_mp_tac(algebraic_over_subring_generated())
+  let t5113 = @tactics.match_mp_tac(thm_store.get("ALGEBRAIC_OVER_SUBRING_GENERATED"))
   let t5112 = @simp.once_rewrite_tac(
-    @list.List([@equal.gsym(subring_generated_by_subfield_generated())]),
+    @list.List([@equal.gsym(thm_store.get("SUBRING_GENERATED_BY_SUBFIELD_GENERATED"))]),
   )
   let t5111 = @tactics.x_gen_tac(@term_syntax.parse_term("(b : B)"))
   let t5188 = @list.List([
@@ -50513,9 +48563,9 @@ fn step_320() -> Unit raise {
                                                   @tactics.then_tac(
                                                     @simp.rewrite_tac(
                                                       @list.List([
-                                                        @sets.subset(),
-                                                        @sets.forall_in_image(),
-                                                        @sets.in_elim_thm(),
+                                                        @sets.thm("SUBSET"),
+                                                        @sets.thm("FORALL_IN_IMAGE"),
+                                                        @sets.thm("IN_ELIM_THM"),
                                                       ]),
                                                     ),
                                                     t5111,
@@ -50719,14 +48769,14 @@ fn step_320() -> Unit raise {
     t5187,
   ])
   let t5108 = @simp.asm_rewrite_tac(@list.List([]))
-  let t5107 = @tactics.match_mp_tac(subfield_of_algebraic_over())
+  let t5107 = @tactics.match_mp_tac(thm_store.get("SUBFIELD_OF_ALGEBRAIC_OVER"))
   let t5106 = @tactics.exists_tac(
     @term_syntax.parse_term("UNION(IMAGE((g : (B) -> C), ring_carrier((l : Ring[B]))), (s : (C) -> Bool))"),
   )
   let t5109 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
-        @tactics.match_mp_tac(subfield_of_subfield_generated_rev()),
+        @tactics.match_mp_tac(thm_store.get("SUBFIELD_OF_SUBFIELD_GENERATED_REV")),
         t5106,
       ),
       t5107,
@@ -50734,10 +48784,10 @@ fn step_320() -> Unit raise {
     t5108,
   )
   let t5110 = @list.List([
-    @simp.rewrite_tac(@list.List([@sets.union_subset()])),
+    @simp.rewrite_tac(@list.List([@sets.thm("UNION_SUBSET")])),
     t5109,
   ])
-  let t5105 = @tactics.match_mp_tac(subfield_generated_minimal())
+  let t5105 = @tactics.match_mp_tac(thm_store.get("SUBFIELD_GENERATED_MINIMAL"))
   let t5103 = @tactics.then_tac(
     @tactics.disch_tac,
     @simp.rewrite_tac(
@@ -50752,24 +48802,24 @@ fn step_320() -> Unit raise {
   let t5101 = @tactics.rule_assum_tac(
     @simp.rewrite_rule(
       @list.List([
-        @ringtheory.ring_monomorphism(),
-        @ringtheory.ring_homomorphism(),
+        @ringtheory.thm("ring_monomorphism"),
+        @ringtheory.thm("ring_homomorphism"),
       ]),
     ),
   )
-  let t5100 = @tactics.match_mp_tac(subfield_generated_mono())
+  let t5100 = @tactics.match_mp_tac(thm_store.get("SUBFIELD_GENERATED_MONO"))
   let t5099 = @simp.rewrite_tac(
     @list.List([
-      @sets.image_i(),
-      @ringtheory.ring_monomorphism_i(),
-      @sets.image_o(),
+      @sets.thm("IMAGE_I"),
+      @ringtheory.thm("RING_MONOMORPHISM_I"),
+      @sets.thm("IMAGE_o"),
     ]),
   )
   let t5098 = @tactics.match_mp_tac(
-    @ringtheory.ring_monomorphism_between_subrings(),
+    @ringtheory.thm("RING_MONOMORPHISM_BETWEEN_SUBRINGS"),
   )
   let t5097 = @simp.once_rewrite_tac(
-    @list.List([@equal.gsym(subring_generated_by_subfield_generated())]),
+    @list.List([@equal.gsym(thm_store.get("SUBRING_GENERATED_BY_SUBFIELD_GENERATED"))]),
   )
   let t5104 = @list.List([
     @tactics.then_tac(
@@ -50779,7 +48829,7 @@ fn step_320() -> Unit raise {
             @tactics.then_tac(
               @tactics.then_tac(
                 @simp.asm_simp_tac(
-                  @list.List([field_extension(), field_subfield_generated()]),
+                  @list.List([thm_store.get("field_extension"), thm_store.get("FIELD_SUBFIELD_GENERATED")]),
                 ),
                 t5097,
               ),
@@ -50798,9 +48848,9 @@ fn step_320() -> Unit raise {
   let t5096 = @tactics.match_mp_tac(
     @class.taut(@term_syntax.parse_term("(p : Bool) && (p → (q : Bool)) → p && q")),
   )
-  let t5095 = @simp.rewrite_tac(@list.List([algebraic_extension()]))
+  let t5095 = @simp.rewrite_tac(@list.List([thm_store.get("algebraic_extension")]))
   let t5094 = @list.List([
-    @meson.asm_meson_tac(@list.List([algebraic_extension(), field_extension()])),
+    @meson.asm_meson_tac(@list.List([thm_store.get("algebraic_extension"), thm_store.get("field_extension")])),
     @tactics.all_tac,
   ])
   let t5093 = @tactics.subgoal_then(
@@ -50813,7 +48863,7 @@ fn step_320() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x5089
     },
-    @list.List([field_extension()]),
+    @list.List([thm_store.get("field_extension")]),
   )
   let t5092 = @tactics.first_assum(fn(
     x5091 : @kernel.Thm,
@@ -50884,31 +48934,25 @@ fn step_320() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAIC_EXTENSION_SUBFIELDS_GENERATED`
-pub fn algebraic_extension_subfields_generated() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_EXTENSION_SUBFIELDS_GENERATED")
-}
-
-///|
 /// ALGEBRAIC_SPAN_OVER_ALGEBRAIC_EXTENSION
 fn step_321() -> Unit raise {
   let t5213 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.ring_monomorphism_from_subring_generated(),
-      @ringtheory.ring_monomorphism_i(),
+      @ringtheory.thm("RING_MONOMORPHISM_FROM_SUBRING_GENERATED"),
+      @ringtheory.thm("RING_MONOMORPHISM_I"),
     ]),
   )
   let t5212 = @simp.once_rewrite_tac(
-    @list.List([@equal.gsym(subring_generated_by_subfield_generated())]),
+    @list.List([@equal.gsym(thm_store.get("SUBRING_GENERATED_BY_SUBFIELD_GENERATED"))]),
   )
   let t5211 = @simp.asm_simp_tac(
-    @list.List([field_extension(), field_subfield_generated()]),
+    @list.List([thm_store.get("field_extension"), thm_store.get("FIELD_SUBFIELD_GENERATED")]),
   )
   let t5210 = @simp.asm_simp_tac(
-    @list.List([algebraic_extension_subfields_generated()]),
+    @list.List([thm_store.get("ALGEBRAIC_EXTENSION_SUBFIELDS_GENERATED")]),
   )
   let t5209 = @tactics.disch_then(@tactics.match_mp_tac)
-  let t5208 = @simp.rewrite_tac(@list.List([@trivia.i_o_id()]))
+  let t5208 = @simp.rewrite_tac(@list.List([@trivia.thm("I_O_ID")]))
   let t5202 = @term_syntax.parse_term("(z : C)")
   let t5203 = @term_syntax.parse_term("(m : Ring[C])")
   let t5204 = @term_syntax.parse_term("subfield_generated((m : Ring[C]), UNION(IMAGE((g : (B) -> C), ring_carrier((l : Ring[B]))), (s : (C) -> Bool)))")
@@ -50924,21 +48968,21 @@ fn step_321() -> Unit raise {
         t5203,
         t5202,
       ]),
-      algebraic_over_algebraic_extension(),
+      thm_store.get("ALGEBRAIC_OVER_ALGEBRAIC_EXTENSION"),
     ),
   )
   let t5201 = @tactics.x_gen_tac(@term_syntax.parse_term("(z : C)"))
   let t5200 = @simp.rewrite_tac(
-    @list.List([@sets.extension(), @sets.in_elim_thm()]),
+    @list.List([@sets.thm("EXTENSION"), @sets.thm("IN_ELIM_THM")]),
   )
-  let t5199 = @simp.asm_simp_tac(@list.List([algebraic_span_field()]))
+  let t5199 = @simp.asm_simp_tac(@list.List([thm_store.get("ALGEBRAIC_SPAN_FIELD")]))
   let t5196 = @simp.gen_rewrite_rule(
     fn(
       x5195 : (@kernel.Term) -> @kernel.Thm raise,
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x5195
     },
-    @list.List([field_extension()]),
+    @list.List([thm_store.get("field_extension")]),
   )
   let t5198 = @tactics.first_assum(fn(
     x5197 : @kernel.Thm,
@@ -50974,7 +49018,7 @@ fn step_321() -> Unit raise {
       @term_syntax.parse_term("SUBSET(INTER(ring_carrier((m : Ring[C])), (s : (C) -> Bool)), ring_carrier(m))"),
     ),
   )
-  let t5190 = @simp.once_rewrite_tac(@list.List([algebraic_span_restrict()]))
+  let t5190 = @simp.once_rewrite_tac(@list.List([thm_store.get("ALGEBRAIC_SPAN_RESTRICT")]))
   let t5214 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -51030,19 +49074,13 @@ fn step_321() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAIC_SPAN_OVER_ALGEBRAIC_EXTENSION`
-pub fn algebraic_span_over_algebraic_extension() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_SPAN_OVER_ALGEBRAIC_EXTENSION")
-}
-
-///|
 /// ALGEBRAICALLY_DEPENDENT_OVER_ALGEBRAIC_EXTENSION
 fn step_322() -> Unit raise {
   let t5220 = @simp.asm_simp_tac(
     @list.List([
-      algebraic_imp_field_extension(),
-      algebraically_dependent_span(),
-      algebraic_span_over_algebraic_extension(),
+      thm_store.get("ALGEBRAIC_IMP_FIELD_EXTENSION"),
+      thm_store.get("ALGEBRAICALLY_DEPENDENT_SPAN"),
+      thm_store.get("ALGEBRAIC_SPAN_OVER_ALGEBRAIC_EXTENSION"),
     ]),
   )
   let t5215 = @term_syntax.parse_term("(m : Ring[C])")
@@ -51052,7 +49090,7 @@ fn step_322() -> Unit raise {
   let t5219 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(f : (A) -> B)"), t5218, t5217, t5216, t5215]),
-      field_extension_trans(),
+      thm_store.get("FIELD_EXTENSION_TRANS"),
     ),
   )
   let t5221 = @tactics.then_tac(
@@ -51068,18 +49106,12 @@ fn step_322() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAICALLY_DEPENDENT_OVER_ALGEBRAIC_EXTENSION`
-pub fn algebraically_dependent_over_algebraic_extension() -> @kernel.Thm {
-  thm_store.get("ALGEBRAICALLY_DEPENDENT_OVER_ALGEBRAIC_EXTENSION")
-}
-
-///|
 /// ALGEBRAICALLY_INDEPENDENT_OVER_ALGEBRAIC_EXTENSION
 fn step_323() -> Unit raise {
   let t5222 = @simp.simp_tac(
     @list.List([
-      algebraically_independent(),
-      algebraically_dependent_over_algebraic_extension(),
+      thm_store.get("algebraically_independent"),
+      thm_store.get("ALGEBRAICALLY_DEPENDENT_OVER_ALGEBRAIC_EXTENSION"),
     ]),
   )
   thm_store.set("ALGEBRAICALLY_INDEPENDENT_OVER_ALGEBRAIC_EXTENSION",
@@ -51091,20 +49123,14 @@ fn step_323() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAICALLY_INDEPENDENT_OVER_ALGEBRAIC_EXTENSION`
-pub fn algebraically_independent_over_algebraic_extension() -> @kernel.Thm {
-  thm_store.get("ALGEBRAICALLY_INDEPENDENT_OVER_ALGEBRAIC_EXTENSION")
-}
-
-///|
 /// ALGEBRAICALLY_SPANNING_SPAN
 fn step_324() -> Unit raise {
   let t5225 = @sets.set_tac(@list.List([]))
   let t5224 = @simp.asm_simp_tac(
-    @list.List([algebraically_spanning(), algebraic_span_v1()]),
+    @list.List([thm_store.get("algebraically_spanning"), thm_store.get("ALGEBRAIC_SPAN")]),
   )
   let t5223 = @simp.rewrite_tac(
-    @list.List([@equal.gsym(@sets.subset_antisym_eq()), algebraic_span_subset()]),
+    @list.List([@equal.gsym(@sets.thm("SUBSET_ANTISYM_EQ")), thm_store.get("ALGEBRAIC_SPAN_SUBSET")]),
   )
   let t5226 = @tactics.then_tac(
     @tactics.then_tac(
@@ -51122,19 +49148,13 @@ fn step_324() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAICALLY_SPANNING_SPAN`
-pub fn algebraically_spanning_span() -> @kernel.Thm {
-  thm_store.get("ALGEBRAICALLY_SPANNING_SPAN")
-}
-
-///|
 /// ALGEBRAICALLY_SPANNING_OVER_ALGEBRAIC_EXTENSION
 fn step_325() -> Unit raise {
   let t5231 = @simp.asm_simp_tac(
     @list.List([
-      algebraically_spanning_span(),
-      @ringtheory.field_imp_nontrivial_ring(),
-      algebraic_span_over_algebraic_extension(),
+      thm_store.get("ALGEBRAICALLY_SPANNING_SPAN"),
+      @ringtheory.thm("FIELD_IMP_NONTRIVIAL_RING"),
+      thm_store.get("ALGEBRAIC_SPAN_OVER_ALGEBRAIC_EXTENSION"),
     ]),
   )
   let t5228 = @simp.gen_rewrite_rule(
@@ -51143,7 +49163,7 @@ fn step_325() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x5227
     },
-    @list.List([field_extension()]),
+    @list.List([thm_store.get("field_extension")]),
   )
   let t5230 = @tactics.first_assum(fn(
     x5229 : @kernel.Thm,
@@ -51181,19 +49201,13 @@ fn step_325() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAICALLY_SPANNING_OVER_ALGEBRAIC_EXTENSION`
-pub fn algebraically_spanning_over_algebraic_extension() -> @kernel.Thm {
-  thm_store.get("ALGEBRAICALLY_SPANNING_OVER_ALGEBRAIC_EXTENSION")
-}
-
-///|
 /// TRANSCENDENCE_BASIS_OVER_ALGEBRAIC_EXTENSION
 fn step_326() -> Unit raise {
   let t5233 = @simp.simp_tac(
     @list.List([
-      transcendence_basis(),
-      algebraically_independent_over_algebraic_extension(),
-      algebraically_spanning_over_algebraic_extension(),
+      thm_store.get("transcendence_basis"),
+      thm_store.get("ALGEBRAICALLY_INDEPENDENT_OVER_ALGEBRAIC_EXTENSION"),
+      thm_store.get("ALGEBRAICALLY_SPANNING_OVER_ALGEBRAIC_EXTENSION"),
     ]),
   )
   thm_store.set("TRANSCENDENCE_BASIS_OVER_ALGEBRAIC_EXTENSION",
@@ -51205,24 +49219,18 @@ fn step_326() -> Unit raise {
 }
 
 ///|
-/// `TRANSCENDENCE_BASIS_OVER_ALGEBRAIC_EXTENSION`
-pub fn transcendence_basis_over_algebraic_extension() -> @kernel.Thm {
-  thm_store.get("TRANSCENDENCE_BASIS_OVER_ALGEBRAIC_EXTENSION")
-}
-
-///|
 /// ALGEBRAICALLY_INDEPENDENT_CARD_LE_SPANNING
 fn step_327() -> Unit raise {
   let t5236 = @meson.meson_tac(
-    @list.List([@matroids.matroid_independent_card_le_spanning()]),
+    @list.List([@matroids.thm("MATROID_INDEPENDENT_CARD_LE_SPANNING")]),
   )
-  let t5234 = @equal.gsym(algebraic_matroid_spanning())
+  let t5234 = @equal.gsym(thm_store.get("ALGEBRAIC_MATROID_SPANNING"))
   let t5235 = @simp.simp_tac(
-    @list.List([@equal.gsym(algebraic_matroid_independent()), t5234]),
+    @list.List([@equal.gsym(thm_store.get("ALGEBRAIC_MATROID_INDEPENDENT")), t5234]),
   )
   let t5237 = @tactics.then_tac(
     @tactics.then_tac(
-      @simp.rewrite_tac(@list.List([@theorems.imp_conj()])),
+      @simp.rewrite_tac(@list.List([@theorems.thm("IMP_CONJ")])),
       t5235,
     ),
     t5236,
@@ -51236,21 +49244,15 @@ fn step_327() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAICALLY_INDEPENDENT_CARD_LE_SPANNING`
-pub fn algebraically_independent_card_le_spanning() -> @kernel.Thm {
-  thm_store.get("ALGEBRAICALLY_INDEPENDENT_CARD_LE_SPANNING")
-}
-
-///|
 /// FINITELY_GENERATED_ALGEBRAICALLY_INDEPENDENT_IMP_FINITE
 fn step_328() -> Unit raise {
-  let t5251 = @meson.asm_meson_tac(@list.List([field_extension()]))
+  let t5251 = @meson.asm_meson_tac(@list.List([thm_store.get("field_extension")]))
   let t5250 = @simp.asm_simp_tac(
-    @list.List([algebraically_spanning_v1(), algebraic_extension_refl()]),
+    @list.List([thm_store.get("ALGEBRAICALLY_SPANNING"), thm_store.get("ALGEBRAIC_EXTENSION_REFL")]),
   )
   let t5247 = @drule.match_mp(
-    @simp.once_rewrite_rule(@list.List([@theorems.imp_conj()]))(
-      algebraically_independent_card_le_spanning(),
+    @simp.once_rewrite_rule(@list.List([@theorems.thm("IMP_CONJ")]))(
+      thm_store.get("ALGEBRAICALLY_INDEPENDENT_CARD_LE_SPANNING"),
     ),
   )
   let t5249 = @tactics.first_assum(fn(
@@ -51277,8 +49279,8 @@ fn step_328() -> Unit raise {
     @tactics.match_mp_tac(t5247(x5248))
   })
   let t5244 = @drule.match_mp(
-    @simp.rewrite_rule(@list.List([@theorems.imp_conj()]))(
-      @card.card_le_finite(),
+    @simp.rewrite_rule(@list.List([@theorems.thm("IMP_CONJ")]))(
+      @card.thm("CARD_LE_FINITE"),
     ),
   )
   let t5246 = @tactics.first_x_assum(fn(
@@ -51357,7 +49359,7 @@ fn step_328() -> Unit raise {
       }
     }),
   )
-  let t5238 = @simp.rewrite_tac(@list.List([finitely_generated_extension()]))
+  let t5238 = @simp.rewrite_tac(@list.List([thm_store.get("finitely_generated_extension")]))
   let t5252 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -51386,15 +49388,9 @@ fn step_328() -> Unit raise {
 }
 
 ///|
-/// `FINITELY_GENERATED_ALGEBRAICALLY_INDEPENDENT_IMP_FINITE`
-pub fn finitely_generated_algebraically_independent_imp_finite() -> @kernel.Thm {
-  thm_store.get("FINITELY_GENERATED_ALGEBRAICALLY_INDEPENDENT_IMP_FINITE")
-}
-
-///|
 /// TRANSCENDENCE_BASIS_IMP_ALGEBRAICALLY_SPANNING
 fn step_329() -> Unit raise {
-  let t5253 = @simp.simp_tac(@list.List([transcendence_basis()]))
+  let t5253 = @simp.simp_tac(@list.List([thm_store.get("transcendence_basis")]))
   thm_store.set("TRANSCENDENCE_BASIS_IMP_ALGEBRAICALLY_SPANNING",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, transcendence_basis((k, l), h, s) → algebraically_spanning((k, l), h, s)"),
@@ -51404,15 +49400,9 @@ fn step_329() -> Unit raise {
 }
 
 ///|
-/// `TRANSCENDENCE_BASIS_IMP_ALGEBRAICALLY_SPANNING`
-pub fn transcendence_basis_imp_algebraically_spanning() -> @kernel.Thm {
-  thm_store.get("TRANSCENDENCE_BASIS_IMP_ALGEBRAICALLY_SPANNING")
-}
-
-///|
 /// TRANSCENDENCE_BASIS_IMP_ALGEBRAICALLY_INDEPENDENT
 fn step_330() -> Unit raise {
-  let t5254 = @simp.simp_tac(@list.List([transcendence_basis()]))
+  let t5254 = @simp.simp_tac(@list.List([thm_store.get("transcendence_basis")]))
   thm_store.set("TRANSCENDENCE_BASIS_IMP_ALGEBRAICALLY_INDEPENDENT",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, transcendence_basis((k, l), h, s) → algebraically_independent((k, l), h, s)"),
@@ -51422,20 +49412,14 @@ fn step_330() -> Unit raise {
 }
 
 ///|
-/// `TRANSCENDENCE_BASIS_IMP_ALGEBRAICALLY_INDEPENDENT`
-pub fn transcendence_basis_imp_algebraically_independent() -> @kernel.Thm {
-  thm_store.get("TRANSCENDENCE_BASIS_IMP_ALGEBRAICALLY_INDEPENDENT")
-}
-
-///|
 /// TOTALLY_TRANSCENDENTAL_EXTENSION
 fn step_331() -> Unit raise {
   let t5466 = @simp.asm_rewrite_tac(@list.List([]))
-  let t5465 = @tactics.match_mp_tac(in_subfield_inv())
+  let t5465 = @tactics.match_mp_tac(thm_store.get("IN_SUBFIELD_INV"))
   let t5464 = @simp.asm_rewrite_tac(@list.List([]))
   let t5467 = @tactics.then_tac(
     @tactics.then_tac(
-      @tactics.then_tac(@tactics.match_mp_tac(in_subfield_mul()), t5464),
+      @tactics.then_tac(@tactics.match_mp_tac(thm_store.get("IN_SUBFIELD_MUL")), t5464),
       t5465,
     ),
     t5466,
@@ -51547,20 +49531,20 @@ fn step_331() -> Unit raise {
   )
   let t5451 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
   let t5450 = @tactics.rule_assum_tac(
-    @simp.rewrite_rule(@list.List([@ringtheory.subring_of()])),
+    @simp.rewrite_rule(@list.List([@ringtheory.thm("subring_of")])),
   )
   let t5449 = @simp.asm_simp_tac(
-    @list.List([@ringtheory.carrier_subring_generated_subring()]),
+    @list.List([@ringtheory.thm("CARRIER_SUBRING_GENERATED_SUBRING")]),
   )
   let t5448 = @tactics.rule_assum_tac(
-    @simp.rewrite_rule(@list.List([subfield_of()])),
+    @simp.rewrite_rule(@list.List([thm_store.get("subfield_of")])),
   )
   let t5447 = @simp.rewrite_tac(
     @list.List([
-      @ringtheory.poly_ring_v1(),
-      @sets.in_elim_thm(),
-      @ringtheory.ring_polynomial(),
-      @ringtheory.ring_powerseries(),
+      @ringtheory.thm("POLY_RING"),
+      @sets.thm("IN_ELIM_THM"),
+      @ringtheory.thm("ring_polynomial"),
+      @ringtheory.thm("ring_powerseries"),
     ]),
   )
   let t5452 = @list.List([
@@ -51588,13 +49572,13 @@ fn step_331() -> Unit raise {
     @term_syntax.parse_term("IN((q : ((Unit) -> Num) -> A)((m : (Unit) -> Num)), (k : (A) -> Bool)) && IN(q(m), ring_carrier((l : Ring[A])))"),
     @tactics.strip_assume_tac,
   )
-  let t5445 = @simp.rewrite_tac(@list.List([@class.contrapos_thm()]))
+  let t5445 = @simp.rewrite_tac(@list.List([@class.thm("CONTRAPOS_THM")]))
   let t5444 = @tactics.undisch_tac(@term_syntax.parse_term("!IN((z : A), (k : (A) -> Bool))"))
   let t5443 = @simp.asm_simp_tac(
     @list.List([
-      @bool.conjunct2(@ringtheory.subring_generated_v1()),
-      @ringtheory.carrier_subring_generated_subring(),
-      subfield_imp_subring_of(),
+      @bool.conjunct2(@ringtheory.thm("SUBRING_GENERATED")),
+      @ringtheory.thm("CARRIER_SUBRING_GENERATED_SUBRING"),
+      thm_store.get("SUBFIELD_IMP_SUBRING_OF"),
     ]),
   )
   let t5441 = @tactics.disch_then(fn(
@@ -51647,18 +49631,18 @@ fn step_331() -> Unit raise {
   let t5437 = @tactics.then_tac(
     @tactics.rule_assum_tac(
       @simp.rewrite_rule(
-        @list.List([@ringtheory.poly_ring_v1(), @sets.in_elim_thm()]),
+        @list.List([@ringtheory.thm("POLY_RING"), @sets.thm("IN_ELIM_THM")]),
       ),
     ),
     t5436,
   )
-  let t5435 = @simp.asm_rewrite_tac(@list.List([@sets.in_insert()]))
+  let t5435 = @simp.asm_rewrite_tac(@list.List([@sets.thm("IN_INSERT")]))
   let t5442 = @list.List([
     @tactics.thenl(
       @tactics.conj_tac,
       @list.List([
         @tactics.then_tac(
-          @tactics.match_mp_tac(@ringtheory.subring_generated_inc_gen()),
+          @tactics.match_mp_tac(@ringtheory.thm("SUBRING_GENERATED_INC_GEN")),
           t5435,
         ),
         t5437,
@@ -51676,13 +49660,13 @@ fn step_331() -> Unit raise {
         t5432,
         t5431,
       ]),
-      @ringtheory.poly_mul_const(),
+      @ringtheory.thm("POLY_MUL_CONST"),
     ),
   )
   let t5430 = @tactics.x_gen_tac(@term_syntax.parse_term("(m : (Unit) -> Num)"))
-  let t5429 = @tactics.match_mp_tac(@theorems.mono_exists())
+  let t5429 = @tactics.match_mp_tac(@theorems.thm("MONO_EXISTS"))
   let t5428 = @simp.rewrite_tac(
-    @list.List([@ringtheory.poly_0_v1(), @class.not_forall_thm()]),
+    @list.List([@ringtheory.thm("POLY_0"), @class.thm("NOT_FORALL_THM")]),
   )
   let t5427 = @simp.gen_rewrite_tac(
     fn(
@@ -51702,7 +49686,7 @@ fn step_331() -> Unit raise {
         })(x5426),
       )
     },
-    @list.List([@class.fun_eq_thm()]),
+    @list.List([@class.thm("FUN_EQ_THM")]),
   )
   let t5419 = @simp.asm_rewrite_tac(@list.List([]))
   let t5416 = @tactics.pop_assum(fn(
@@ -51779,16 +49763,16 @@ fn step_331() -> Unit raise {
   )
   let t5411 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.ring_mul_rzero(),
-      @ringtheory.ring_inv_0(),
-      @ringtheory.poly_eval_v1(),
+      @ringtheory.thm("RING_MUL_RZERO"),
+      @ringtheory.thm("RING_INV_0"),
+      @ringtheory.thm("POLY_EVAL"),
     ]),
   )
-  let t5410 = @simp.asm_simp_tac(@list.List([@ringtheory.poly_eval_0()]))
+  let t5410 = @simp.asm_simp_tac(@list.List([@ringtheory.thm("POLY_EVAL_0")]))
   let t5418 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(
-        @simp.rewrite_tac(@list.List([@ringtheory.ring_div()])),
+        @simp.rewrite_tac(@list.List([@ringtheory.thm("ring_div")])),
         t5410,
       ),
       t5411,
@@ -51800,7 +49784,7 @@ fn step_331() -> Unit raise {
   )
   let t5407 = @simp.expand_tac("z")
   let t5408 = @list.List([
-    @meson.asm_meson_tac(@list.List([in_subfield_0()])),
+    @meson.asm_meson_tac(@list.List([thm_store.get("IN_SUBFIELD_0")])),
     t5407,
   ])
   let t5406 = @tactics.subgoal_then(@term_syntax.parse_term("!((z : A) == ring_0((l : Ring[A])))"), fn(
@@ -51898,8 +49882,8 @@ fn step_331() -> Unit raise {
   })
   let t5397 = @simp.rewrite_tac(
     @list.List([
-      @ringtheory.ring_powerseries(),
-      @equal.gsym(@theorems.conj_assoc()),
+      @ringtheory.thm("ring_powerseries"),
+      @equal.gsym(@theorems.thm("CONJ_ASSOC")),
     ]),
   )
   let t5394 = @simp.gen_rewrite_rule(
@@ -51908,7 +49892,7 @@ fn step_331() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x5393
     },
-    @list.List([@ringtheory.ring_polynomial()]),
+    @list.List([@ringtheory.thm("ring_polynomial")]),
   )
   let t5396 = @tactics.first_x_assum(fn(
     x5395 : @kernel.Thm,
@@ -51979,7 +49963,7 @@ fn step_331() -> Unit raise {
     })(t5394(x5395))
   })
   let t5389 = @simp.rewrite_tac(
-    @list.List([@ringtheory.poly_ring_v1(), @sets.in_elim_thm()]),
+    @list.List([@ringtheory.thm("POLY_RING"), @sets.thm("IN_ELIM_THM")]),
   )
   let t5388 = @simp.asm_rewrite_tac(@list.List([]))
   let t5384 = @term_syntax.parse_term("(p : ((Unit) -> Num) -> A) => IN(p, ring_carrier(poly_ring(subring_generated((l : Ring[A]), (k : (A) -> Bool)), UNIV)))")
@@ -52056,7 +50040,7 @@ fn step_331() -> Unit raise {
   let t5379 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(l : Ring[A])"), t5378, t5377]),
-      @ringtheory.poly_eval_v1(),
+      @ringtheory.thm("POLY_EVAL"),
     ),
   )
   let t5374 = @term_syntax.parse_term("(a : A)")
@@ -52064,7 +50048,7 @@ fn step_331() -> Unit raise {
   let t5376 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(l : Ring[A])"), t5375, t5374]),
-      @ringtheory.poly_eval_v1(),
+      @ringtheory.thm("POLY_EVAL"),
     ),
   )
   let t5373 = @tactics.undisch_tac(
@@ -52073,19 +50057,19 @@ fn step_331() -> Unit raise {
   let t5372 = @simp.expand_tac("z")
   let t5371 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.poly_const_subring_generated(),
-      @ringtheory.poly_eval_const(),
+      @ringtheory.thm("POLY_CONST_SUBRING_GENERATED"),
+      @ringtheory.thm("POLY_EVAL_CONST"),
     ]),
   )
   let t5370 = @simp.rewrite_tac(
-    @list.List([@ringtheory.poly_subring_generated_clauses()]),
+    @list.List([@ringtheory.thm("POLY_SUBRING_GENERATED_CLAUSES")]),
   )
-  let t5368 = @equal.gsym(@ringtheory.poly_eval())
+  let t5368 = @equal.gsym(@ringtheory.thm("poly_eval"))
   let t5369 = @simp.rewrite_tac(
-    @list.List([@equal.gsym(@ringtheory.poly_evaluate()), t5368]),
+    @list.List([@equal.gsym(@ringtheory.thm("poly_evaluate")), t5368]),
   )
   let t5367 = @simp.rewrite_tac(
-    @list.List([@ringtheory.poly_extend_from_subring_generated()]),
+    @list.List([@ringtheory.thm("POLY_EXTEND_FROM_SUBRING_GENERATED")]),
   )
   let t5366 = @tactics.first_assum(fn(
     x5364 : @kernel.Thm,
@@ -52110,7 +50094,7 @@ fn step_331() -> Unit raise {
   ) raise) raise {
     let th_2 = x5364
     @simp.asm_simp_tac(
-      @list.List([@drule.match_mp(@ringtheory.ring_homomorphism_mul())(th_2)]),
+      @list.List([@drule.match_mp(@ringtheory.thm("RING_HOMOMORPHISM_MUL"))(th_2)]),
     )
   })
   let t5363 = @tactics.first_assum(fn(
@@ -52137,15 +50121,15 @@ fn step_331() -> Unit raise {
     let th_1 = x5361
     @simp.asm_simp_tac(
       @list.List([
-        @drule.match_mp(@ringtheory.ring_homomorphism_sub())(th_1),
-        @ringtheory.ring_mul_v1(),
+        @drule.match_mp(@ringtheory.thm("RING_HOMOMORPHISM_SUB"))(th_1),
+        @ringtheory.thm("RING_MUL"),
       ]),
     )
   })
   let t5360 = @simp.asm_rewrite_tac(
     @list.List([
-      @simp.rewrite_rule(@list.List([@equal.gsym(@trivia.i_def())]))(
-        @ringtheory.ring_homomorphism_inclusion(),
+      @simp.rewrite_rule(@list.List([@equal.gsym(@trivia.thm("I_DEF"))]))(
+        @ringtheory.thm("RING_HOMOMORPHISM_INCLUSION"),
       ),
     ]),
   )
@@ -52177,7 +50161,7 @@ fn step_331() -> Unit raise {
                                     t5357,
                                     t5356,
                                   ]),
-                                  @ringtheory.ring_homomorphism_poly_extend(),
+                                  @ringtheory.thm("RING_HOMOMORPHISM_POLY_EXTEND"),
                                 ),
                               ),
                               t5360,
@@ -52207,7 +50191,7 @@ fn step_331() -> Unit raise {
       @ringtheory.field_tac,
     ),
   ])
-  let t5353 = @drule.match_mp(algebraic_over_in_carrier())
+  let t5353 = @drule.match_mp(thm_store.get("ALGEBRAIC_OVER_IN_CARRIER"))
   let t5355 = @tactics.first_assum(fn(
     x5354 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -52278,18 +50262,18 @@ fn step_331() -> Unit raise {
   })
   let t5349 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.ring_sub_v1(),
-      @ringtheory.ring_mul_v1(),
-      @ringtheory.ring_0_v1(),
-      @ringtheory.ring_sub_eq_0(),
+      @ringtheory.thm("RING_SUB"),
+      @ringtheory.thm("RING_MUL"),
+      @ringtheory.thm("RING_0"),
+      @ringtheory.thm("RING_SUB_EQ_0"),
     ]),
   )
   let t5347 = @tactics.asm_tac(@sets.set_tac)(
-    @list.List([ring_carrier_subfield_generated_subset()]),
+    @list.List([thm_store.get("RING_CARRIER_SUBFIELD_GENERATED_SUBSET")]),
   )
   let t5348 = @list.List([
     @tactics.then_tac(
-      @tactics.match_mp_tac(@ringtheory.subring_generated_inc_gen()),
+      @tactics.match_mp_tac(@ringtheory.thm("SUBRING_GENERATED_INC_GEN")),
       t5347,
     ),
     @tactics.disch_tac,
@@ -52397,7 +50381,7 @@ fn step_331() -> Unit raise {
         t5338,
         t5337,
       ]),
-      @ringtheory.poly_const_v1(),
+      @ringtheory.thm("POLY_CONST"),
     ),
   )
   let t5336 = @simp.asm_rewrite_tac(@list.List([]))
@@ -52438,7 +50422,7 @@ fn step_331() -> Unit raise {
       let s5328 = @equal.land_conv(x5327)
       fn(x5329 : @kernel.Term) -> @kernel.Thm raise { s5328(x5329) }
     },
-    @list.List([@sets.subset()]),
+    @list.List([@sets.thm("SUBSET")]),
   )
   let t5331 = @list.List([@sets.set_tac(@list.List([])), t5330])
   let t5323 = @term_syntax.parse_term("(UNIV : (Unit) -> Bool)")
@@ -52447,17 +50431,17 @@ fn step_331() -> Unit raise {
   let t5326 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(l : Ring[A])"), t5325, t5324, t5323]),
-      @ringtheory.ring_carrier_poly_subring_generated_mono(),
+      @ringtheory.thm("RING_CARRIER_POLY_SUBRING_GENERATED_MONO"),
     ),
   )
   let t5322 = @tactics.exists_tac(
     @term_syntax.parse_term("ring_sub(poly_ring(subring_generated((l : Ring[A]), INSERT((z : A), (k : (A) -> Bool))), UNIV), (p : ((Unit) -> Num) -> A), ring_mul(poly_ring(subring_generated(l, INSERT(z, k)), UNIV), poly_const(subring_generated(l, INSERT(z, k)), z), (q : ((Unit) -> Num) -> A)))"),
   )
-  let t5321 = @simp.asm_rewrite_tac(@list.List([algebraic_over()]))
+  let t5321 = @simp.asm_rewrite_tac(@list.List([thm_store.get("algebraic_over")]))
   let t5320 = @simp.asm_simp_tac(
     @list.List([
-      algebraic_over_subfield_subring_generated(),
-      field_extension_refl(),
+      thm_store.get("ALGEBRAIC_OVER_SUBFIELD_SUBRING_GENERATED"),
+      thm_store.get("FIELD_EXTENSION_REFL"),
     ]),
   )
   let t5316 = @tactics.disch_then(fn(
@@ -52490,7 +50474,7 @@ fn step_331() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x5311
     },
-    @list.List([transcendental_over()]),
+    @list.List([thm_store.get("transcendental_over")]),
   )
   let t5317 = @tactics.then_tac(
     @tactics.then_tac(
@@ -52568,17 +50552,17 @@ fn step_331() -> Unit raise {
   )
   let t5307 = @simp.asm_simp_tac(
     @list.List([
-      subring_generated_by_subfield_generated(),
-      subfield_subfield_generated(),
+      thm_store.get("SUBRING_GENERATED_BY_SUBFIELD_GENERATED"),
+      thm_store.get("SUBFIELD_SUBFIELD_GENERATED"),
     ]),
   )
   let t5306 = @simp.asm_rewrite_tac(
-    @list.List([field_extension_subring_generated()]),
+    @list.List([thm_store.get("FIELD_EXTENSION_SUBRING_GENERATED")]),
   )
   let t5318 = @tactics.then_tac(
     @tactics.then_tac(
       @simp.once_rewrite_tac(
-        @list.List([@equal.gsym(subring_generated_by_subfield_generated())]),
+        @list.List([@equal.gsym(thm_store.get("SUBRING_GENERATED_BY_SUBFIELD_GENERATED"))]),
       ),
       t5306,
     ),
@@ -52587,36 +50571,36 @@ fn step_331() -> Unit raise {
   let t5303 = @sets.set_tac(@list.List([]))
   let t5302 = @simp.asm_simp_tac(
     @list.List([
-      subring_generated_by_subfield_generated(),
-      carrier_subfield_generated_subfield(),
+      thm_store.get("SUBRING_GENERATED_BY_SUBFIELD_GENERATED"),
+      thm_store.get("CARRIER_SUBFIELD_GENERATED_SUBFIELD"),
     ]),
   )
   let t5301 = @simp.asm_rewrite_tac(
-    @list.List([field_extension_subring_generated()]),
+    @list.List([thm_store.get("FIELD_EXTENSION_SUBRING_GENERATED")]),
   )
   let t5300 = @simp.once_rewrite_tac(
-    @list.List([@equal.gsym(subring_generated_by_subfield_generated())]),
+    @list.List([@equal.gsym(thm_store.get("SUBRING_GENERATED_BY_SUBFIELD_GENERATED"))]),
   )
   let t5299 = @simp.asm_simp_tac(
-    @list.List([@sets.image_i(), carrier_subfield_generated_subfield()]),
+    @list.List([@sets.thm("IMAGE_I"), thm_store.get("CARRIER_SUBFIELD_GENERATED_SUBFIELD")]),
   )
-  let t5298 = @tactics.match_mp_tac(algebraic_over_subfield_generated())
+  let t5298 = @tactics.match_mp_tac(thm_store.get("ALGEBRAIC_OVER_SUBFIELD_GENERATED"))
   let t5297 = @tactics.disch_then(@tactics.match_mp_tac)
   let t5296 = @simp.rewrite_tac(
     @list.List([
       @sets.set_rule(@term_syntax.parse_term("UNION((s : (_) -> Bool), {(a : _)}) == INSERT(a, s)")),
-      subfield_generated_idempot(),
+      thm_store.get("SUBFIELD_GENERATED_IDEMPOT"),
     ]),
   )
   let t5295 = @simp.asm_simp_tac(
-    @list.List([carrier_subfield_generated_subfield()]),
+    @list.List([thm_store.get("CARRIER_SUBFIELD_GENERATED_SUBFIELD")]),
   )
   let t5294 = @simp.asm_rewrite_tac(
-    @list.List([@sets.forall_in_insert(), @sets.not_in_empty(), @sets.image_i()]),
+    @list.List([@sets.thm("FORALL_IN_INSERT"), @sets.thm("NOT_IN_EMPTY"), @sets.thm("IMAGE_I")]),
   )
   let t5292 = @drule.match_mp(
-    @simp.rewrite_rule(@list.List([@theorems.imp_conj()]))(
-      algebraic_over_subfield_generated_algebraic(),
+    @simp.rewrite_rule(@list.List([@theorems.thm("IMP_CONJ")]))(
+      thm_store.get("ALGEBRAIC_OVER_SUBFIELD_GENERATED_ALGEBRAIC"),
     ),
   )
   let t5289 = @term_syntax.parse_term("{(z : A)}")
@@ -52763,15 +50747,15 @@ fn step_331() -> Unit raise {
     t5303,
   )
   let t5285 = @sets.set_tac(@list.List([]))
-  let t5284 = @tactics.match_mp_tac(subfield_generated_mono())
+  let t5284 = @tactics.match_mp_tac(thm_store.get("SUBFIELD_GENERATED_MONO"))
   let t5283 = @simp.rewrite_tac(
-    @list.List([@sets.image_i(), @ringtheory.ring_monomorphism_i()]),
+    @list.List([@sets.thm("IMAGE_I"), @ringtheory.thm("RING_MONOMORPHISM_I")]),
   )
   let t5282 = @tactics.match_mp_tac(
-    @ringtheory.ring_monomorphism_between_subrings(),
+    @ringtheory.thm("RING_MONOMORPHISM_BETWEEN_SUBRINGS"),
   )
   let t5281 = @simp.once_rewrite_tac(
-    @list.List([@equal.gsym(subring_generated_by_subfield_generated())]),
+    @list.List([@equal.gsym(thm_store.get("SUBRING_GENERATED_BY_SUBFIELD_GENERATED"))]),
   )
   let t5305 = @list.List([
     @tactics.then_tac(
@@ -52780,7 +50764,7 @@ fn step_331() -> Unit raise {
           @tactics.then_tac(
             @tactics.then_tac(
               @simp.asm_simp_tac(
-                @list.List([field_extension(), field_subfield_generated()]),
+                @list.List([thm_store.get("field_extension"), thm_store.get("FIELD_SUBFIELD_GENERATED")]),
               ),
               t5281,
             ),
@@ -52801,7 +50785,7 @@ fn step_331() -> Unit raise {
     @tactics.thenl(
       @tactics.then_tac(
         @tactics.then_tac(
-          @simp.rewrite_tac(@list.List([algebraic_extension()])),
+          @simp.rewrite_tac(@list.List([thm_store.get("algebraic_extension")])),
           t5280,
         ),
         @tactics.conj_tac,
@@ -52813,7 +50797,7 @@ fn step_331() -> Unit raise {
   ])
   let t5279 = @tactics.repeat_tac(@tactics.conj_tac)
   let t5278 = @simp.rewrite_tac(
-    @list.List([@trivia.i_o_id(), @class.not_imp()]),
+    @list.List([@trivia.thm("I_O_ID"), @class.thm("NOT_IMP")]),
   )
   let t5272 = @term_syntax.parse_term("(a : A)")
   let t5273 = @term_syntax.parse_term("(l : Ring[A])")
@@ -52830,7 +50814,7 @@ fn step_331() -> Unit raise {
         t5273,
         t5272,
       ]),
-      algebraic_over_algebraic_extension(),
+      thm_store.get("ALGEBRAIC_OVER_ALGEBRAIC_EXTENSION"),
     ),
   )
   let t5271 = @simp.asm_rewrite_tac(@list.List([]))
@@ -52840,18 +50824,18 @@ fn step_331() -> Unit raise {
   let t5267 = @tactics.x_gen_tac(@term_syntax.parse_term("(p : ((Unit) -> Num) -> A)"))
   let t5266 = @simp.rewrite_tac(
     @list.List([
-      @theorems.imp_conj(),
-      @theorems.right_forall_imp_thm(),
-      @sets.forall_in_image(),
+      @theorems.thm("IMP_CONJ"),
+      @theorems.thm("RIGHT_FORALL_IMP_THM"),
+      @sets.thm("FORALL_IN_IMAGE"),
     ]),
   )
   let t5265 = @simp.asm_simp_tac(
     @list.List([
-      @equal.gsym(@ringtheory.image_poly_eval()),
-      subfield_imp_subring_of(),
+      @equal.gsym(@ringtheory.thm("IMAGE_POLY_EVAL")),
+      thm_store.get("SUBFIELD_IMP_SUBRING_OF"),
     ]),
   )
-  let t5262 = @drule.match_mp(transcendental_over_in_carrier())
+  let t5262 = @drule.match_mp(thm_store.get("TRANSCENDENTAL_OVER_IN_CARRIER"))
   let t5264 = @tactics.first_assum(fn(
     x5263 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -52921,14 +50905,14 @@ fn step_331() -> Unit raise {
     })(t5262(x5263))
   })
   let t5258 = @simp.asm_simp_tac(
-    @list.List([field_subfield_generated(), @theorems.left_imp_exists_thm()]),
+    @list.List([thm_store.get("FIELD_SUBFIELD_GENERATED"), @theorems.thm("LEFT_IMP_EXISTS_THM")]),
   )
   let t5255 = @term_syntax.parse_term("(z : A)")
   let t5256 = @term_syntax.parse_term("INSERT((a : A), (k : (A) -> Bool))")
   let t5257 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(l : Ring[A])"), t5256, t5255]),
-      subfield_generated_quotients(),
+      thm_store.get("SUBFIELD_GENERATED_QUOTIENTS"),
     ),
   )
   let t5469 = @tactics.thenl(
@@ -53134,7 +51118,7 @@ fn step_331() -> Unit raise {
       ),
     ]),
   )
-  let t5550 = @simp.rewrite_tac(@list.List([subfield_generated_union_right()]))
+  let t5550 = @simp.rewrite_tac(@list.List([thm_store.get("SUBFIELD_GENERATED_UNION_RIGHT")]))
   let t5552 = @tactics.then_tac(
     @tactics.then_tac(
       @simp.once_rewrite_tac(
@@ -53150,21 +51134,21 @@ fn step_331() -> Unit raise {
   let t5548 = @tactics.rule_assum_tac(
     @simp.rewrite_rule(
       @list.List([
-        @ringtheory.ring_monomorphism(),
-        @ringtheory.ring_homomorphism(),
+        @ringtheory.thm("ring_monomorphism"),
+        @ringtheory.thm("ring_homomorphism"),
       ]),
     ),
   )
-  let t5547 = @tactics.match_mp_tac(subfield_generated_inc_gen())
+  let t5547 = @tactics.match_mp_tac(thm_store.get("SUBFIELD_GENERATED_INC_GEN"))
   let t5546 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t5545 = @simp.rewrite_tac(@list.List([@sets.subset()]))
+  let t5545 = @simp.rewrite_tac(@list.List([@sets.thm("SUBSET")]))
   let t5544 = @simp.asm_simp_tac(
-    @list.List([@equal.gsym(algebraic_over_range())]),
+    @list.List([@equal.gsym(thm_store.get("ALGEBRAIC_OVER_RANGE"))]),
   )
   let t5543 = @tactics.exists_tac(
     @term_syntax.parse_term("IMAGE((f : (A) -> B), ring_carrier((k : Ring[A])))"),
   )
-  let t5542 = @tactics.match_mp_tac(algebraic_over_subring_generated_mono())
+  let t5542 = @tactics.match_mp_tac(thm_store.get("ALGEBRAIC_OVER_SUBRING_GENERATED_MONO"))
   let t5553 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -53175,7 +51159,7 @@ fn step_331() -> Unit raise {
                 @tactics.then_tac(
                   @simp.once_rewrite_tac(
                     @list.List([
-                      @equal.gsym(subring_generated_by_subfield_generated()),
+                      @equal.gsym(thm_store.get("SUBRING_GENERATED_BY_SUBFIELD_GENERATED")),
                     ]),
                   ),
                   t5542,
@@ -53196,10 +51180,10 @@ fn step_331() -> Unit raise {
   )
   let t5541 = @simp.asm_simp_tac(
     @list.List([
-      algebraic_span_field(),
-      transcendental_over(),
-      @sets.in_elim_thm(),
-      subfield_generated_by_subfield_generated(),
+      thm_store.get("ALGEBRAIC_SPAN_FIELD"),
+      thm_store.get("transcendental_over"),
+      @sets.thm("IN_ELIM_THM"),
+      thm_store.get("SUBFIELD_GENERATED_BY_SUBFIELD_GENERATED"),
     ]),
   )
   let t5554 = @tactics.then_tac(
@@ -53209,7 +51193,7 @@ fn step_331() -> Unit raise {
     t5541,
   )
   let t5555 = @list.List([
-    @simp.asm_simp_tac(@list.List([subfield_subfield_generated()])),
+    @simp.asm_simp_tac(@list.List([thm_store.get("SUBFIELD_SUBFIELD_GENERATED")])),
     t5554,
     t5553,
     t5552,
@@ -53217,7 +51201,7 @@ fn step_331() -> Unit raise {
   let t5540 = @tactics.repeat_tac(@tactics.conj_tac)
   let t5539 = @tactics.disch_then(@tactics.match_mp_tac)
   let t5538 = @simp.asm_rewrite_tac(
-    @list.List([subfield_generated_by_subfield_generated()]),
+    @list.List([thm_store.get("SUBFIELD_GENERATED_BY_SUBFIELD_GENERATED")]),
   )
   let t5534 = @term_syntax.parse_term("(y : B)")
   let t5535 = @term_syntax.parse_term("(a : B)")
@@ -53239,7 +51223,7 @@ fn step_331() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x5530
     },
-    @list.List([field_extension()]),
+    @list.List([thm_store.get("field_extension")]),
   )
   let t5533 = @tactics.first_assum(fn(
     x5532 : @kernel.Thm,
@@ -53268,7 +51252,7 @@ fn step_331() -> Unit raise {
   let t5528 = @tactics.exists_tac(@term_syntax.parse_term("(l : Ring[B])"))
   let t5527 = @tactics.first_x_assum(@tactics.match_mp_tac)
   let t5526 = @simp.asm_simp_tac(
-    @list.List([algebraically_independent_insert()]),
+    @list.List([thm_store.get("ALGEBRAICALLY_INDEPENDENT_INSERT")]),
   )
   let t5525 = @tactics.disch_then(
     @tactics.conjuncts_then2(
@@ -53430,11 +51414,11 @@ fn step_331() -> Unit raise {
     @list.List([@term_syntax.parse_term("(a : B)"), t5509]),
   )
   let t5507 = @meson.asm_meson_tac(
-    @list.List([carrier_subfield_of(), field_extension()]),
+    @list.List([thm_store.get("CARRIER_SUBFIELD_OF"), thm_store.get("field_extension")]),
   )
-  let t5506 = @tactics.match_mp_tac(subfield_of_monomorphic_image())
-  let t5505 = @tactics.match_mp_tac(carrier_subfield_generated_subfield())
-  let t5504 = @simp.rewrite_tac(@list.List([@sets.union_empty()]))
+  let t5506 = @tactics.match_mp_tac(thm_store.get("SUBFIELD_OF_MONOMORPHIC_IMAGE"))
+  let t5505 = @tactics.match_mp_tac(thm_store.get("CARRIER_SUBFIELD_GENERATED_SUBFIELD"))
+  let t5504 = @simp.rewrite_tac(@list.List([@sets.thm("UNION_EMPTY")]))
   let t5503 = @tactics.match_mp_tac(
     @sets.set_rule(@term_syntax.parse_term("(s : (_) -> Bool) == (t : (_) -> Bool) → IN((x : _), s) → IN(x, t)")),
   )
@@ -53555,9 +51539,9 @@ fn step_331() -> Unit raise {
     ),
     @tactics.all_tac,
   ])
-  let t5495 = @tactics.match_mp_tac(@sets.finite_induct_strong())
+  let t5495 = @tactics.match_mp_tac(@sets.thm("FINITE_INDUCT_STRONG"))
   let t5493 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
-  let t5492 = @tactics.match_mp_tac(subfield_generated_mono())
+  let t5492 = @tactics.match_mp_tac(thm_store.get("SUBFIELD_GENERATED_MONO"))
   let t5489 = @drule.match_mp(
     @sets.set_rule(@term_syntax.parse_term("IN((x : _), (s : (_) -> Bool)) → SUBSET(s, (t : (_) -> Bool)) → IN(x, t)")),
   )
@@ -53585,7 +51569,7 @@ fn step_331() -> Unit raise {
     @tactics.match_mp_tac(t5489(x5490))
   })
   let t5488 = @list.List([
-    @meson.asm_meson_tac(@list.List([algebraically_independent_mono()])),
+    @meson.asm_meson_tac(@list.List([thm_store.get("ALGEBRAICALLY_INDEPENDENT_MONO")])),
     @tactics.all_tac,
   ])
   let t5487 = @tactics.disch_then(@tactics.match_mp_tac)
@@ -53664,9 +51648,9 @@ fn step_331() -> Unit raise {
     @tactics.x_gen_tac,
     @list.List([@term_syntax.parse_term("(u : (B) -> Bool)"), t5477]),
   )
-  let t5476 = @simp.rewrite_tac(@list.List([@theorems.left_imp_exists_thm()]))
+  let t5476 = @simp.rewrite_tac(@list.List([@theorems.thm("LEFT_IMP_EXISTS_THM")]))
   let t5475 = @simp.rewrite_tac(
-    @list.List([@sets.exists_subset_union(), @sets.finite_union()]),
+    @list.List([@sets.thm("EXISTS_SUBSET_UNION"), @sets.thm("FINITE_UNION")]),
   )
   let t5473 = @simp.once_rewrite_tac(
     @list.List([
@@ -53675,7 +51659,7 @@ fn step_331() -> Unit raise {
   )
   let t5474 = @list.List([
     @meson.asm_meson_tac(
-      @list.List([field_extension(), field_subfield_generated()]),
+      @list.List([thm_store.get("field_extension"), thm_store.get("FIELD_SUBFIELD_GENERATED")]),
     ),
     t5473,
   ])
@@ -53684,7 +51668,7 @@ fn step_331() -> Unit raise {
   let t5472 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(l : Ring[B])"), t5471, t5470]),
-      in_subfield_generated_finitary(),
+      thm_store.get("IN_SUBFIELD_GENERATED_FINITARY"),
     ),
   )
   let t5494 = @list.List([
@@ -53814,15 +51798,9 @@ fn step_331() -> Unit raise {
 }
 
 ///|
-/// `TOTALLY_TRANSCENDENTAL_EXTENSION`
-pub fn totally_transcendental_extension() -> @kernel.Thm {
-  thm_store.get("TOTALLY_TRANSCENDENTAL_EXTENSION")
-}
-
-///|
 /// TOTALLY_TRANSCENDENTAL_EXTENSION_ALT
 fn step_332() -> Unit raise {
-  let t5569 = @meson.asm_meson_tac(@list.List([algebraic_over_in_carrier()]))
+  let t5569 = @meson.asm_meson_tac(@list.List([thm_store.get("ALGEBRAIC_OVER_IN_CARRIER")]))
   let t5568 = @simp.asm_rewrite_tac(@list.List([]))
   let t5566 = @term_syntax.parse_term("(b : (B) -> Bool)")
   let t5567 = @tactics.map_every(
@@ -53874,18 +51852,18 @@ fn step_332() -> Unit raise {
     },
     @list.List([@term_syntax.parse_term("(l : Ring[B])"), t5566]),
   )
-  let t5562 = @tactics.match_mp_tac(totally_transcendental_extension())
+  let t5562 = @tactics.match_mp_tac(thm_store.get("TOTALLY_TRANSCENDENTAL_EXTENSION"))
   let t5561 = @tactics.repeat_tac(@tactics.strip_tac)
   let t5560 = @list.List([
     @tactics.all_tac,
-    @meson.asm_meson_tac(@list.List([algebraic_over_image()])),
+    @meson.asm_meson_tac(@list.List([thm_store.get("ALGEBRAIC_OVER_IMAGE")])),
   ])
-  let t5559 = @simp.rewrite_tac(@list.List([@sets.in_elim_thm()]))
+  let t5559 = @simp.rewrite_tac(@list.List([@sets.thm("IN_ELIM_THM")]))
   let t5558 = @simp.rewrite_tac(
-    @list.List([@sets.subset(), @sets.forall_in_image()]),
+    @list.List([@sets.thm("SUBSET"), @sets.thm("FORALL_IN_IMAGE")]),
   )
   let t5557 = @simp.rewrite_tac(
-    @list.List([@equal.gsym(@sets.subset_antisym_eq())]),
+    @list.List([@equal.gsym(@sets.thm("SUBSET_ANTISYM_EQ"))]),
   )
   let t5570 = @tactics.then_tac(
     @tactics.then_tac(
@@ -53927,16 +51905,10 @@ fn step_332() -> Unit raise {
 }
 
 ///|
-/// `TOTALLY_TRANSCENDENTAL_EXTENSION_ALT`
-pub fn totally_transcendental_extension_alt() -> @kernel.Thm {
-  thm_store.get("TOTALLY_TRANSCENDENTAL_EXTENSION_ALT")
-}
-
-///|
 /// FINITELY_GENERATED_EXTENSION_TRANS_EQ
 fn step_333() -> Unit raise {
   let t5599 = @simp.asm_rewrite_tac(
-    @list.List([@equal.gsym(@sets.simple_image_gen())]),
+    @list.List([@equal.gsym(@sets.thm("SIMPLE_IMAGE_GEN"))]),
   )
   let t5598 = @tactics.disch_then(fn(
     x5597 : @kernel.Thm,
@@ -54008,14 +51980,14 @@ fn step_333() -> Unit raise {
   })
   let t5593 = @simp.asm_simp_tac(
     @list.List([
-      @sets.subset(),
-      @sets.forall_in_image(),
-      @sets.in_elim_thm(),
-      @sets.finite_image(),
-      @sets.finite_numseg_lt(),
+      @sets.thm("SUBSET"),
+      @sets.thm("FORALL_IN_IMAGE"),
+      @sets.thm("IN_ELIM_THM"),
+      @sets.thm("FINITE_IMAGE"),
+      @sets.thm("FINITE_NUMSEG_LT"),
     ]),
   )
-  let t5592 = @simp.once_rewrite_tac(@list.List([@sets.simple_image_gen()]))
+  let t5592 = @simp.once_rewrite_tac(@list.List([@sets.thm("SIMPLE_IMAGE_GEN")]))
   let t5588 = @term_syntax.parse_term("{(f : (Num) -> A)((i : Num)) | i < (n : Num)}")
   let t5591 = @tactics.first_x_assum(fn(
     x5590 : @kernel.Thm,
@@ -54086,7 +52058,7 @@ fn step_333() -> Unit raise {
     })(((x5589 : @kernel.Thm) => @bool.spec(t5588, x5589))(x5590))
   })
   let t5584 = @tactics.x_gen_tac(@term_syntax.parse_term("(n : Num)"))
-  let t5583 = @tactics.match_mp_tac(@arith.num_wf())
+  let t5583 = @tactics.match_mp_tac(@arith.thm("num_WF"))
   let t5582 = @tactics.disch_then(fn(
     x5581 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -54155,7 +52127,7 @@ fn step_333() -> Unit raise {
       }
     })(@equal.gsym(x5581))
   })
-  let t5577 = @simp.rewrite_tac(@list.List([@theorems.and_forall_thm()]))
+  let t5577 = @simp.rewrite_tac(@list.List([@theorems.thm("AND_FORALL_THM")]))
   let t5600 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -54167,7 +52139,7 @@ fn step_333() -> Unit raise {
                   @tactics.then_tac(
                     @tactics.then_tac(
                       @tactics.then_tac(
-                        @tactics.match_mp_tac(@theorems.mono_exists()),
+                        @tactics.match_mp_tac(@theorems.thm("MONO_EXISTS")),
                         t5577,
                       ),
                       @tactics.gen_tac,
@@ -54200,7 +52172,7 @@ fn step_333() -> Unit raise {
             @tactics.then_tac(
               @tactics.then_tac(
                 @tactics.match_mp_tac(
-                  @drule.match_mp(@wf.wf_rec())(@wf.wf_num()),
+                  @drule.match_mp(@wf.thm("WF_REC"))(@wf.thm("WF_num")),
                 ),
                 t5575,
               ),
@@ -54277,29 +52249,29 @@ fn step_333() -> Unit raise {
   let t5980 = @tactics.rule_assum_tac(
     @simp.rewrite_rule(
       @list.List([
-        field_extension(),
-        @ringtheory.ring_monomorphism(),
-        @ringtheory.ring_homomorphism(),
-        subfield_of(),
-        @ringtheory.subring_of(),
+        thm_store.get("field_extension"),
+        @ringtheory.thm("ring_monomorphism"),
+        @ringtheory.thm("ring_homomorphism"),
+        thm_store.get("subfield_of"),
+        @ringtheory.thm("subring_of"),
       ]),
     ),
   )
-  let t5979 = @tactics.match_mp_tac(subfield_generated_inc_gen())
+  let t5979 = @tactics.match_mp_tac(thm_store.get("SUBFIELD_GENERATED_INC_GEN"))
   let t5978 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t5977 = @simp.rewrite_tac(@list.List([@sets.subset(), @sets.image_i()]))
-  let t5976 = @simp.rewrite_tac(@list.List([@sets.subset(), @sets.image_o()]))
+  let t5977 = @simp.rewrite_tac(@list.List([@sets.thm("SUBSET"), @sets.thm("IMAGE_I")]))
+  let t5976 = @simp.rewrite_tac(@list.List([@sets.thm("SUBSET"), @sets.thm("IMAGE_o")]))
   let t5975 = @simp.expand_tac("B")
   let t5974 = @simp.asm_rewrite_tac(@list.List([]))
-  let t5973 = @tactics.match_mp_tac(subfield_generated_minimal())
+  let t5973 = @tactics.match_mp_tac(thm_store.get("SUBFIELD_GENERATED_MINIMAL"))
   let t5972 = @list.List([
     @tactics.all_tac,
     @tactics.asm_tac(@sets.set_tac)(@list.List([])),
   ])
-  let t5971 = @simp.rewrite_tac(@list.List([@sets.union_subset()]))
+  let t5971 = @simp.rewrite_tac(@list.List([@sets.thm("UNION_SUBSET")]))
   let t5970 = @simp.asm_rewrite_tac(@list.List([]))
-  let t5969 = @tactics.match_mp_tac(subfield_generated_minimal())
-  let t5968 = @simp.asm_rewrite_tac(@list.List([@arith.not_lt()]))
+  let t5969 = @tactics.match_mp_tac(thm_store.get("SUBFIELD_GENERATED_MINIMAL"))
+  let t5968 = @simp.asm_rewrite_tac(@list.List([@arith.thm("NOT_LT")]))
   let t5965 = @drule.match_mp(
     @sets.set_rule(@term_syntax.parse_term("IN((x : _), (s : (_) -> Bool)) → (∀ t : (_) -> Bool, SUBSET(s, t) → IN(x, t))")),
   )
@@ -54394,10 +52366,10 @@ fn step_333() -> Unit raise {
       })(((x5963 : @kernel.Thm) => @bool.spec(t5962, x5963))(x5964))
     })(t5965(x5966))
   })
-  let t5958 = @simp.rewrite_tac(@list.List([@sets.image_i()]))
+  let t5958 = @simp.rewrite_tac(@list.List([@sets.thm("IMAGE_I")]))
   let t5955 = @drule.match_mp(
-    @simp.rewrite_rule(@list.List([@sets.subset()]))(
-      ring_span_subset_subfield_generated(),
+    @simp.rewrite_rule(@list.List([@sets.thm("SUBSET")]))(
+      thm_store.get("RING_SPAN_SUBSET_SUBFIELD_GENERATED"),
     ),
   )
   let t5957 = @tactics.disch_then(fn(
@@ -54516,14 +52488,14 @@ fn step_333() -> Unit raise {
     }
   })
   let t5945 = @simp.asm_rewrite_tac(
-    @list.List([@sets.subset(), @sets.forall_in_image()]),
+    @list.List([@sets.thm("SUBSET"), @sets.thm("FORALL_IN_IMAGE")]),
   )
   let t5950 = @list.List([
     @tactics.then_tac(
       @simp.asm_simp_tac(
         @list.List([
-          field_subfield_generated(),
-          field_extension_imp_homomorphism(),
+          thm_store.get("FIELD_SUBFIELD_GENERATED"),
+          thm_store.get("FIELD_EXTENSION_IMP_HOMOMORPHISM"),
         ]),
       ),
       t5945,
@@ -54535,29 +52507,29 @@ fn step_333() -> Unit raise {
     fn(x5938 : @kernel.Term) -> @kernel.Term raise {
       @equal.lhand(@kernel.rand(x5938))
     },
-    ring_independent_insert(),
+    thm_store.get("RING_INDEPENDENT_INSERT"),
   )
   let t5934 = @tactics.x_gen_tac(@term_syntax.parse_term("(n : Num)"))
   let t5933 = @simp.rewrite_tac(
     @list.List([
-      @sets.numseg_clauses_lt(),
-      @sets.image_clauses(),
-      ring_independent_empty(),
+      @sets.thm("NUMSEG_CLAUSES_LT"),
+      @sets.thm("IMAGE_CLAUSES"),
+      thm_store.get("RING_INDEPENDENT_EMPTY"),
     ]),
   )
-  let t5932 = @tactics.match_mp_tac(@nums.num_induction())
+  let t5932 = @tactics.match_mp_tac(@nums.thm("num_INDUCTION"))
   let t5931 = @simp.asm_simp_tac(
     @list.List([
-      ring_matroid_independent(),
-      field_subfield_generated(),
-      field_extension_imp_homomorphism(),
+      thm_store.get("RING_MATROID_INDEPENDENT"),
+      thm_store.get("FIELD_SUBFIELD_GENERATED"),
+      thm_store.get("FIELD_EXTENSION_IMP_HOMOMORPHISM"),
     ]),
   )
   let t5928 = @simp.rewrite_tac(
-    @list.List([@iterate.in_numseg(), @sets.in_elim_thm(), @sets.subset()]),
+    @list.List([@iterate.thm("IN_NUMSEG"), @sets.thm("IN_ELIM_THM"), @sets.thm("SUBSET")]),
   )
   let t5925 = @drule.match_mp(
-    @simp.rewrite_rule(@list.List([@theorems.imp_conj()]))(@sets.subset_trans()),
+    @simp.rewrite_rule(@list.List([@theorems.thm("IMP_CONJ")]))(@sets.thm("SUBSET_TRANS")),
   )
   let t5927 = @tactics.first_x_assum(fn(
     x5926 : @kernel.Thm,
@@ -54584,7 +52556,7 @@ fn step_333() -> Unit raise {
   })
   let t5929 = @tactics.then_tac(
     @tactics.then_tac(
-      @tactics.then_tac(@tactics.match_mp_tac(@sets.image_subset()), t5927),
+      @tactics.then_tac(@tactics.match_mp_tac(@sets.thm("IMAGE_SUBSET")), t5927),
       t5928,
     ),
     @int.arith_tac,
@@ -54597,41 +52569,41 @@ fn step_333() -> Unit raise {
   let t5923 = @tactics.exists_tac(
     @term_syntax.parse_term("IMAGE((y : (Num) -> C), {(i : Num) | i < SUC((nn : Num))})"),
   )
-  let t5922 = @tactics.match_mp_tac(@matroids.matroid_independent_mono())
+  let t5922 = @tactics.match_mp_tac(@matroids.thm("MATROID_INDEPENDENT_MONO"))
   let t5919 = @term_syntax.parse_term("(nn : Num)")
   let t5921 = @tactics.disch_then((x5920 : @kernel.Thm) => {
     @tactics.x_choose_tac(t5919, x5920)
   })
-  let t5918 = @simp.rewrite_tac(@list.List([@iterate.finite_subset_numseg()]))
+  let t5918 = @simp.rewrite_tac(@list.List([@iterate.thm("FINITE_SUBSET_NUMSEG")]))
   let t5917 = @tactics.x_gen_tac(@term_syntax.parse_term("(d : (Num) -> Bool)"))
   let t5916 = @simp.asm_rewrite_tac(
-    @list.List([@sets.subset(), @sets.forall_in_image()]),
+    @list.List([@sets.thm("SUBSET"), @sets.thm("FORALL_IN_IMAGE")]),
   )
   let t5915 = @simp.rewrite_tac(
-    @list.List([@sets.forall_finite_subset_image(), @sets.subset_univ()]),
+    @list.List([@sets.thm("FORALL_FINITE_SUBSET_IMAGE"), @sets.thm("SUBSET_UNIV")]),
   )
   let t5914 = @simp.asm_simp_tac(
     @list.List([
-      ring_matroid_v1(),
-      field_subfield_generated(),
-      field_extension_imp_homomorphism(),
+      thm_store.get("RING_MATROID"),
+      thm_store.get("FIELD_SUBFIELD_GENERATED"),
+      thm_store.get("FIELD_EXTENSION_IMP_HOMOMORPHISM"),
     ]),
   )
   let t5913 = @simp.once_rewrite_tac(
-    @list.List([@matroids.matroid_independent_finitary()]),
+    @list.List([@matroids.thm("MATROID_INDEPENDENT_FINITARY")]),
   )
   let t5912 = @simp.asm_simp_tac(
-    @list.List([ring_matroid_independent(), field_subfield_generated()]),
+    @list.List([thm_store.get("RING_MATROID_INDEPENDENT"), thm_store.get("FIELD_SUBFIELD_GENERATED")]),
   )
   let t5911 = @simp.rewrite_tac(
     @list.List([
-      @simp.rewrite_rule(@list.List([@sets.infinite()]))(@sets.num_infinite()),
+      @simp.rewrite_rule(@list.List([@sets.thm("INFINITE")]))(@sets.thm("num_INFINITE")),
     ]),
   )
-  let t5910 = @simp.asm_simp_tac(@list.List([@sets.finite_image_inj_eq()]))
+  let t5910 = @simp.asm_simp_tac(@list.List([@sets.thm("FINITE_IMAGE_INJ_EQ")]))
   let t5907 = @drule.match_mp(
-    @simp.rewrite_rule(@list.List([@theorems.imp_conj()]))(
-      @matroids.matroid_dimension_ge_finite_card(),
+    @simp.rewrite_rule(@list.List([@theorems.thm("IMP_CONJ")]))(
+      @matroids.thm("MATROID_DIMENSION_GE_FINITE_CARD"),
     ),
   )
   let t5904 = @term_syntax.parse_term("IMAGE((y : (Num) -> C), UNIV)")
@@ -54727,7 +52699,7 @@ fn step_333() -> Unit raise {
   })
   let t5899 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
   let t5900 = @list.List([
-    @tactics.then_tac(@tactics.match_mp_tac(@arith.wlog_lt()), t5899),
+    @tactics.then_tac(@tactics.match_mp_tac(@arith.thm("WLOG_LT")), t5899),
     @tactics.all_tac,
   ])
   let t5898 = @tactics.subgoal_then(
@@ -54781,7 +52753,7 @@ fn step_333() -> Unit raise {
   )
   let t5894 = @list.List([
     @tactics.asm_tac(@sets.set_tac)(
-      @list.List([@arith.not_le(), @arith.le_suc_lt(), @arith.lt_cases()]),
+      @list.List([@arith.thm("NOT_LE"), @arith.thm("LE_SUC_LT"), @arith.thm("LT_CASES")]),
     ),
     @tactics.all_tac,
   ])
@@ -54841,13 +52813,13 @@ fn step_333() -> Unit raise {
   )
   let t5888 = @tactics.then_tac(
     @simp.rewrite_tac(
-      @list.List([@class.skolem_thm(), @theorems.forall_and_thm()]),
+      @list.List([@class.thm("SKOLEM_THM"), @theorems.thm("FORALL_AND_THM")]),
     ),
     t5887,
   )
   let t5886 = @meson.asm_meson_tac(
     @list.List([
-      @sets.subset(),
+      @sets.thm("SUBSET"),
       @int.arith_rule(@term_syntax.parse_term("(n : Num) < SUC(n)")),
     ]),
   )
@@ -54856,9 +52828,9 @@ fn step_333() -> Unit raise {
       @tactics.rule_assum_tac(
         @simp.rewrite_rule(
           @list.List([
-            subfield_of(),
-            @ringtheory.subring_of(),
-            @sets.psubset_alt(),
+            thm_store.get("subfield_of"),
+            @ringtheory.thm("subring_of"),
+            @sets.thm("PSUBSET_ALT"),
           ]),
         ),
       ),
@@ -54915,31 +52887,31 @@ fn step_333() -> Unit raise {
       }
     },
   )
-  let t5881 = @simp.rewrite_tac(@list.List([finite_extension_ring_matroid()]))
+  let t5881 = @simp.rewrite_tac(@list.List([thm_store.get("FINITE_EXTENSION_RING_MATROID")]))
   let t5879 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
   let t5878 = @tactics.rule_assum_tac(
     @simp.rewrite_rule(
       @list.List([
-        field_extension(),
-        @ringtheory.ring_monomorphism(),
-        @ringtheory.ring_homomorphism(),
-        subfield_of(),
-        @ringtheory.subring_of(),
+        thm_store.get("field_extension"),
+        @ringtheory.thm("ring_monomorphism"),
+        @ringtheory.thm("ring_homomorphism"),
+        thm_store.get("subfield_of"),
+        @ringtheory.thm("subring_of"),
       ]),
     ),
   )
-  let t5877 = @tactics.match_mp_tac(subfield_generated_inc_gen())
+  let t5877 = @tactics.match_mp_tac(thm_store.get("SUBFIELD_GENERATED_INC_GEN"))
   let t5876 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t5875 = @simp.rewrite_tac(@list.List([@sets.subset(), @sets.image_i()]))
+  let t5875 = @simp.rewrite_tac(@list.List([@sets.thm("SUBSET"), @sets.thm("IMAGE_I")]))
   let t5874 = @tactics.match_mp_tac(
     @sets.set_rule(
       @term_syntax.parse_term("SUBSET((s : (_) -> Bool), (s' : (_) -> Bool)) → SUBSET(UNION(s, (t : (_) -> Bool)), UNION(s', t))"),
     ),
   )
-  let t5873 = @simp.rewrite_tac(@list.List([@sets.image_o()]))
-  let t5872 = @tactics.match_mp_tac(subfield_generated_mono())
+  let t5873 = @simp.rewrite_tac(@list.List([@sets.thm("IMAGE_o")]))
+  let t5872 = @tactics.match_mp_tac(thm_store.get("SUBFIELD_GENERATED_MONO"))
   let t5869 = @drule.match_mp(
-    @simp.rewrite_rule(@list.List([@theorems.imp_conj()]))(@sets.subset_trans()),
+    @simp.rewrite_rule(@list.List([@theorems.thm("IMP_CONJ")]))(@sets.thm("SUBSET_TRANS")),
   )
   let t5871 = @tactics.first_x_assum(fn(
     x5870 : @kernel.Thm,
@@ -54966,14 +52938,14 @@ fn step_333() -> Unit raise {
   })
   let t5868 = @simp.asm_rewrite_tac(@list.List([]))
   let t5867 = @tactics.x_gen_tac(@term_syntax.parse_term("(c : (C) -> Bool)"))
-  let t5866 = @tactics.match_mp_tac(@theorems.mono_exists())
+  let t5866 = @tactics.match_mp_tac(@theorems.thm("MONO_EXISTS"))
   let t5863 = @simp.gen_rewrite_rule(
     fn(
       x5862 : (@kernel.Term) -> @kernel.Thm raise,
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x5862
     },
-    @list.List([finitely_generated_extension_v1()]),
+    @list.List([thm_store.get("FINITELY_GENERATED_EXTENSION")]),
   )
   let t5865 = @tactics.first_assum(fn(
     x5864 : @kernel.Thm,
@@ -55065,19 +53037,19 @@ fn step_333() -> Unit raise {
       })(@bool.conjunct2(x5861))
     })(t5863(x5864))
   })
-  let t5856 = @simp.asm_simp_tac(@list.List([subfield_subfield_generated()]))
+  let t5856 = @simp.asm_simp_tac(@list.List([thm_store.get("SUBFIELD_SUBFIELD_GENERATED")]))
   let t5855 = @simp.rewrite_tac(
-    @list.List([subring_generated_by_subfield_generated()]),
+    @list.List([thm_store.get("SUBRING_GENERATED_BY_SUBFIELD_GENERATED")]),
   )
   let t5854 = @simp.asm_rewrite_tac(
-    @list.List([field_extension_subring_generated()]),
+    @list.List([thm_store.get("FIELD_EXTENSION_SUBRING_GENERATED")]),
   )
   let t5857 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.then_tac(
           @simp.once_rewrite_tac(
-            @list.List([@equal.gsym(subring_generated_by_subfield_generated())]),
+            @list.List([@equal.gsym(thm_store.get("SUBRING_GENERATED_BY_SUBFIELD_GENERATED"))]),
           ),
           t5854,
         ),
@@ -55088,7 +53060,7 @@ fn step_333() -> Unit raise {
     @tactics.all_tac,
   ])
   let t5853 = @simp.asm_rewrite_tac(
-    @list.List([finitely_generated_extension_v1()]),
+    @list.List([thm_store.get("FINITELY_GENERATED_EXTENSION")]),
   )
   let t5852 = @tactics.disch_then(fn(
     _ : @kernel.Thm,
@@ -55115,11 +53087,11 @@ fn step_333() -> Unit raise {
   })
   let t5850 = @simp.asm_simp_tac(
     @list.List([
-      algebraically_spanning_v1(),
-      finitely_generated_imp_field_extension(),
+      thm_store.get("ALGEBRAICALLY_SPANNING"),
+      thm_store.get("FINITELY_GENERATED_IMP_FIELD_EXTENSION"),
     ]),
   )
-  let t5847 = @drule.match_mp(transcendence_basis_imp_algebraically_spanning())
+  let t5847 = @drule.match_mp(thm_store.get("TRANSCENDENCE_BASIS_IMP_ALGEBRAICALLY_SPANNING"))
   let t5849 = @tactics.first_assum(fn(
     x5848 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -55211,7 +53183,7 @@ fn step_333() -> Unit raise {
                                           @tactics.then_tac(
                                             @simp.rewrite_tac(
                                               @list.List([
-                                                finite_eq_finitely_generated_algebraic_extension(),
+                                                thm_store.get("FINITE_EQ_FINITELY_GENERATED_ALGEBRAIC_EXTENSION"),
                                               ]),
                                             ),
                                             t5849,
@@ -55306,9 +53278,9 @@ fn step_333() -> Unit raise {
     },
   )
   let t5834 = @simp.asm_simp_tac(
-    @list.List([carrier_subfield_generated_subfield()]),
+    @list.List([thm_store.get("CARRIER_SUBFIELD_GENERATED_SUBFIELD")]),
   )
-  let t5832 = @drule.match_mp(algebraic_over_in_carrier())
+  let t5832 = @drule.match_mp(thm_store.get("ALGEBRAIC_OVER_IN_CARRIER"))
   let t5835 = @tactics.then_tac(
     @tactics.first_x_assum(fn(
       x5833 : @kernel.Thm,
@@ -55384,23 +53356,23 @@ fn step_333() -> Unit raise {
   let t5825 = @tactics.rule_assum_tac(
     @simp.rewrite_rule(
       @list.List([
-        field_extension(),
-        @ringtheory.ring_monomorphism(),
-        @ringtheory.ring_homomorphism(),
-        subfield_of(),
-        @ringtheory.subring_of(),
+        thm_store.get("field_extension"),
+        @ringtheory.thm("ring_monomorphism"),
+        @ringtheory.thm("ring_homomorphism"),
+        thm_store.get("subfield_of"),
+        @ringtheory.thm("subring_of"),
       ]),
     ),
   )
-  let t5824 = @tactics.match_mp_tac(subfield_generated_inc_gen())
+  let t5824 = @tactics.match_mp_tac(thm_store.get("SUBFIELD_GENERATED_INC_GEN"))
   let t5823 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t5822 = @simp.rewrite_tac(@list.List([@sets.subset()]))
+  let t5822 = @simp.rewrite_tac(@list.List([@sets.thm("SUBSET")]))
   let t5821 = @simp.expand_tac("B")
   let t5820 = @simp.asm_simp_tac(
-    @list.List([carrier_subfield_generated_subfield()]),
+    @list.List([thm_store.get("CARRIER_SUBFIELD_GENERATED_SUBFIELD")]),
   )
   let t5819 = @simp.asm_simp_tac(
-    @list.List([field_extension_imp_homomorphism()]),
+    @list.List([thm_store.get("FIELD_EXTENSION_IMP_HOMOMORPHISM")]),
   )
   let t5827 = @tactics.then_tac(
     @tactics.then_tac(
@@ -55411,7 +53383,7 @@ fn step_333() -> Unit raise {
               @tactics.then_tac(
                 @tactics.then_tac(
                   @tactics.match_mp_tac(
-                    @ringtheory.ring_homomorphism_between_subrings(),
+                    @ringtheory.thm("RING_HOMOMORPHISM_BETWEEN_SUBRINGS"),
                   ),
                   t5819,
                 ),
@@ -55430,15 +53402,15 @@ fn step_333() -> Unit raise {
     t5826,
   )
   let t5818 = @simp.asm_simp_tac(
-    @list.List([carrier_subfield_generated_subfield()]),
+    @list.List([thm_store.get("CARRIER_SUBFIELD_GENERATED_SUBFIELD")]),
   )
   let t5817 = @simp.asm_simp_tac(
-    @list.List([field_extension_imp_monomorphism()]),
+    @list.List([thm_store.get("FIELD_EXTENSION_IMP_MONOMORPHISM")]),
   )
   let t5828 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(
-        @tactics.match_mp_tac(@ringtheory.ring_monomorphism_into_subring()),
+        @tactics.match_mp_tac(@ringtheory.thm("RING_MONOMORPHISM_INTO_SUBRING")),
         t5817,
       ),
       t5818,
@@ -55446,7 +53418,7 @@ fn step_333() -> Unit raise {
     t5827,
   ])
   let t5816 = @simp.once_rewrite_tac(
-    @list.List([@equal.gsym(subring_generated_by_subfield_generated())]),
+    @list.List([@equal.gsym(thm_store.get("SUBRING_GENERATED_BY_SUBFIELD_GENERATED"))]),
   )
   let t5815 = @simp.asm_rewrite_tac(@list.List([]))
   let t5814 = @tactics.disch_then(@tactics.match_mp_tac)
@@ -55457,45 +53429,45 @@ fn step_333() -> Unit raise {
   let t5813 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(f : (A) -> B)"), t5812, t5811, t5810, t5809]),
-      algebraic_over_from_monomorphic_image(),
+      thm_store.get("ALGEBRAIC_OVER_FROM_MONOMORPHIC_IMAGE"),
     ),
   )
   let t5807 = @simp.asm_simp_tac(
     @list.List([
-      subring_generated_by_subfield_generated(),
-      carrier_subfield_generated_subfield(),
+      thm_store.get("SUBRING_GENERATED_BY_SUBFIELD_GENERATED"),
+      thm_store.get("CARRIER_SUBFIELD_GENERATED_SUBFIELD"),
     ]),
   )
   let t5806 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
   let t5805 = @tactics.rule_assum_tac(
     @simp.rewrite_rule(
       @list.List([
-        field_extension(),
-        @ringtheory.ring_monomorphism(),
-        @ringtheory.ring_homomorphism(),
-        subfield_of(),
-        @ringtheory.subring_of(),
+        thm_store.get("field_extension"),
+        @ringtheory.thm("ring_monomorphism"),
+        @ringtheory.thm("ring_homomorphism"),
+        thm_store.get("subfield_of"),
+        @ringtheory.thm("subring_of"),
       ]),
     ),
   )
-  let t5804 = @tactics.match_mp_tac(subfield_generated_inc_gen())
+  let t5804 = @tactics.match_mp_tac(thm_store.get("SUBFIELD_GENERATED_INC_GEN"))
   let t5803 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t5802 = @simp.rewrite_tac(@list.List([@sets.subset()]))
+  let t5802 = @simp.rewrite_tac(@list.List([@sets.thm("SUBSET")]))
   let t5801 = @simp.expand_tac("B")
   let t5800 = @simp.asm_simp_tac(
-    @list.List([carrier_subfield_generated_subfield()]),
+    @list.List([thm_store.get("CARRIER_SUBFIELD_GENERATED_SUBFIELD")]),
   )
   let t5799 = @simp.asm_simp_tac(
-    @list.List([field_extension_imp_monomorphism()]),
+    @list.List([thm_store.get("FIELD_EXTENSION_IMP_MONOMORPHISM")]),
   )
   let t5798 = @tactics.match_mp_tac(
-    @ringtheory.ring_monomorphism_between_subrings(),
+    @ringtheory.thm("RING_MONOMORPHISM_BETWEEN_SUBRINGS"),
   )
   let t5797 = @simp.once_rewrite_tac(
-    @list.List([@equal.gsym(subring_generated_by_subfield_generated())]),
+    @list.List([@equal.gsym(thm_store.get("SUBRING_GENERATED_BY_SUBFIELD_GENERATED"))]),
   )
   let t5796 = @simp.asm_simp_tac(
-    @list.List([field_extension(), field_subfield_generated()]),
+    @list.List([thm_store.get("field_extension"), thm_store.get("FIELD_SUBFIELD_GENERATED")]),
   )
   let t5808 = @list.List([
     @tactics.then_tac(
@@ -55511,7 +53483,7 @@ fn step_333() -> Unit raise {
                         @tactics.then_tac(
                           @simp.rewrite_tac(
                             @list.List([
-                              subring_generated_by_subfield_generated(),
+                              thm_store.get("SUBRING_GENERATED_BY_SUBFIELD_GENERATED"),
                             ]),
                           ),
                           t5796,
@@ -55550,7 +53522,7 @@ fn step_333() -> Unit raise {
               @tactics.thenl(
                 @tactics.then_tac(
                   @tactics.then_tac(
-                    @tactics.match_mp_tac(algebraic_from_subring_generated()),
+                    @tactics.match_mp_tac(thm_store.get("ALGEBRAIC_FROM_SUBRING_GENERATED")),
                     t5795,
                   ),
                   @tactics.conj_tac,
@@ -55570,21 +53542,21 @@ fn step_333() -> Unit raise {
     t5828,
   )
   let t5794 = @simp.asm_rewrite_tac(
-    @list.List([@ringtheory.subring_generated_ring_carrier()]),
+    @list.List([@ringtheory.thm("SUBRING_GENERATED_RING_CARRIER")]),
   )
   let t5793 = @simp.asm_rewrite_tac(
-    @list.List([ring_carrier_subfield_generated_subset()]),
+    @list.List([thm_store.get("RING_CARRIER_SUBFIELD_GENERATED_SUBSET")]),
   )
   let t5792 = @tactics.exists_tac(@term_syntax.parse_term("ring_carrier((l : Ring[B]))"))
   let t5791 = @tactics.match_mp_tac(
-    algebraically_independent_over_subring_generated_mono(),
+    thm_store.get("ALGEBRAICALLY_INDEPENDENT_OVER_SUBRING_GENERATED_MONO"),
   )
   let t5837 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.then_tac(
           @simp.once_rewrite_tac(
-            @list.List([@equal.gsym(subring_generated_by_subfield_generated())]),
+            @list.List([@equal.gsym(thm_store.get("SUBRING_GENERATED_BY_SUBFIELD_GENERATED"))]),
           ),
           t5791,
         ),
@@ -55594,17 +53566,17 @@ fn step_333() -> Unit raise {
     ),
     t5794,
   )
-  let t5790 = @simp.asm_simp_tac(@list.List([field_subfield_generated()]))
+  let t5790 = @simp.asm_simp_tac(@list.List([thm_store.get("FIELD_SUBFIELD_GENERATED")]))
   let t5789 = @simp.asm_rewrite_tac(
-    @list.List([subring_generated_by_subfield_generated()]),
+    @list.List([thm_store.get("SUBRING_GENERATED_BY_SUBFIELD_GENERATED")]),
   )
-  let t5788 = @tactics.match_mp_tac(field_extension_from_subring_generated())
+  let t5788 = @tactics.match_mp_tac(thm_store.get("FIELD_EXTENSION_FROM_SUBRING_GENERATED"))
   let t5838 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.then_tac(
           @simp.once_rewrite_tac(
-            @list.List([@equal.gsym(subring_generated_by_subfield_generated())]),
+            @list.List([@equal.gsym(thm_store.get("SUBRING_GENERATED_BY_SUBFIELD_GENERATED"))]),
           ),
           t5788,
         ),
@@ -55647,7 +53619,7 @@ fn step_333() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x5780
     },
-    @list.List([@class.fun_eq_thm()]),
+    @list.List([@class.thm("FUN_EQ_THM")]),
   )
   let t5783 = @tactics.first_assum(fn(
     x5782 : @kernel.Thm,
@@ -55719,7 +53691,7 @@ fn step_333() -> Unit raise {
   })
   let t5776 = @tactics.disch_then(@tactics.match_mp_tac)
   let t5775 = @simp.asm_simp_tac(
-    @list.List([carrier_subfield_generated_subfield()]),
+    @list.List([thm_store.get("CARRIER_SUBFIELD_GENERATED_SUBFIELD")]),
   )
   let t5770 = @term_syntax.parse_term("(y : C)")
   let t5771 = @term_syntax.parse_term("(b : (C) -> Bool)")
@@ -55728,7 +53700,7 @@ fn step_333() -> Unit raise {
   let t5774 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(g : (B) -> C)"), t5773, t5772, t5771, t5770]),
-      totally_transcendental_extension(),
+      thm_store.get("TOTALLY_TRANSCENDENTAL_EXTENSION"),
     ),
   )
   let t5769 = @tactics.x_gen_tac(@term_syntax.parse_term("(y : C)"))
@@ -55736,27 +53708,27 @@ fn step_333() -> Unit raise {
   let t5766 = @tactics.rule_assum_tac(
     @simp.rewrite_rule(
       @list.List([
-        field_extension(),
-        @ringtheory.ring_monomorphism(),
-        @ringtheory.ring_homomorphism(),
-        subfield_of(),
-        @ringtheory.subring_of(),
+        thm_store.get("field_extension"),
+        @ringtheory.thm("ring_monomorphism"),
+        @ringtheory.thm("ring_homomorphism"),
+        thm_store.get("subfield_of"),
+        @ringtheory.thm("subring_of"),
       ]),
     ),
   )
-  let t5761 = @tactics.match_mp_tac(subfield_generated_inc_gen())
+  let t5761 = @tactics.match_mp_tac(thm_store.get("SUBFIELD_GENERATED_INC_GEN"))
   let t5760 = @simp.rewrite_tac(@list.List([]))
   let t5762 = @tactics.then_tac(
     @tactics.then_tac(@simp.expand_tac("B"), t5760),
     t5761,
   )
-  let t5758 = @meson.asm_meson_tac(@list.List([algebraic_extension()]))
+  let t5758 = @meson.asm_meson_tac(@list.List([thm_store.get("algebraic_extension")]))
   let t5757 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
   let t5759 = @list.List([
     @tactics.then_tac(
       @tactics.rule_assum_tac(
         @simp.rewrite_rule(
-          @list.List([subfield_of(), @ringtheory.subring_of()]),
+          @list.List([thm_store.get("subfield_of"), @ringtheory.thm("subring_of")]),
         ),
       ),
       t5757,
@@ -55814,8 +53786,8 @@ fn step_333() -> Unit raise {
   )
   let t5752 = @simp.asm_simp_tac(
     @list.List([
-      field_extension_imp_monomorphism(),
-      @ringtheory.ring_monomorphism_imp_homomorphism(),
+      thm_store.get("FIELD_EXTENSION_IMP_MONOMORPHISM"),
+      @ringtheory.thm("RING_MONOMORPHISM_IMP_HOMOMORPHISM"),
     ]),
   )
   let t5747 = @term_syntax.parse_term("(x : B)")
@@ -55836,7 +53808,7 @@ fn step_333() -> Unit raise {
               t5748,
               t5747,
             ]),
-            algebraic_over_monomorphic_image(),
+            thm_store.get("ALGEBRAIC_OVER_MONOMORPHIC_IMAGE"),
           ),
         ),
         t5752,
@@ -55845,7 +53817,7 @@ fn step_333() -> Unit raise {
     ),
     t5759,
   )
-  let t5746 = @tactics.match_mp_tac(subfield_generated_inc_gen())
+  let t5746 = @tactics.match_mp_tac(thm_store.get("SUBFIELD_GENERATED_INC_GEN"))
   let t5745 = @simp.rewrite_tac(@list.List([]))
   let t5744 = @simp.expand_tac("B")
   let t5743 = @tactics.repeat_tac(@tactics.strip_tac)
@@ -55855,9 +53827,9 @@ fn step_333() -> Unit raise {
         @tactics.then_tac(
           @simp.rewrite_tac(
             @list.List([
-              @sets.subset(),
-              @sets.forall_in_image(),
-              @trivia.o_thm(),
+              @sets.thm("SUBSET"),
+              @sets.thm("FORALL_IN_IMAGE"),
+              @trivia.thm("o_THM"),
             ]),
           ),
           t5743,
@@ -55869,18 +53841,18 @@ fn step_333() -> Unit raise {
     t5746,
   )
   let t5765 = @list.List([
-    @meson.asm_meson_tac(@list.List([field_extension_trans()])),
+    @meson.asm_meson_tac(@list.List([thm_store.get("FIELD_EXTENSION_TRANS")])),
     t5764,
     t5763,
     t5762,
   ])
   let t5742 = @tactics.repeat_tac(@tactics.conj_tac)
   let t5741 = @simp.asm_simp_tac(
-    @list.List([carrier_subfield_generated_subfield()]),
+    @list.List([thm_store.get("CARRIER_SUBFIELD_GENERATED_SUBFIELD")]),
   )
-  let t5740 = @tactics.match_mp_tac(algebraic_over_subring_generated())
+  let t5740 = @tactics.match_mp_tac(thm_store.get("ALGEBRAIC_OVER_SUBRING_GENERATED"))
   let t5739 = @simp.once_rewrite_tac(
-    @list.List([@equal.gsym(subring_generated_by_subfield_generated())]),
+    @list.List([@equal.gsym(thm_store.get("SUBRING_GENERATED_BY_SUBFIELD_GENERATED"))]),
   )
   let t5768 = @list.List([
     @tactics.all_tac,
@@ -55911,19 +53883,19 @@ fn step_333() -> Unit raise {
     ),
   ])
   let t5738 = @simp.rewrite_tac(
-    @list.List([@sets.subset(), @sets.forall_in_image(), @sets.in_elim_thm()]),
+    @list.List([@sets.thm("SUBSET"), @sets.thm("FORALL_IN_IMAGE"), @sets.thm("IN_ELIM_THM")]),
   )
-  let t5737 = @tactics.match_mp_tac(@sets.subset_antisym())
+  let t5737 = @tactics.match_mp_tac(@sets.thm("SUBSET_ANTISYM"))
   let t5736 = @tactics.x_gen_tac(@term_syntax.parse_term("(n : Num)"))
   let t5734 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
   let t5733 = @tactics.rule_assum_tac(
     @simp.rewrite_rule(
       @list.List([
-        field_extension(),
-        @ringtheory.ring_monomorphism(),
-        @ringtheory.ring_homomorphism(),
-        subfield_of(),
-        @ringtheory.subring_of(),
+        thm_store.get("field_extension"),
+        @ringtheory.thm("ring_monomorphism"),
+        @ringtheory.thm("ring_homomorphism"),
+        thm_store.get("subfield_of"),
+        @ringtheory.thm("subring_of"),
       ]),
     ),
   )
@@ -56002,9 +53974,9 @@ fn step_333() -> Unit raise {
       t5726,
     )
   })
-  let t5722 = @simp.rewrite_tac(@list.List([@class.contrapos_thm()]))
+  let t5722 = @simp.rewrite_tac(@list.List([@class.thm("CONTRAPOS_THM")]))
   let t5721 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
-  let t5720 = @tactics.match_mp_tac(subfield_generated_mono())
+  let t5720 = @tactics.match_mp_tac(thm_store.get("SUBFIELD_GENERATED_MONO"))
   let t5719 = @simp.rewrite_tac(@list.List([]))
   let t5723 = @list.List([
     @tactics.then_tac(
@@ -56019,8 +53991,8 @@ fn step_333() -> Unit raise {
     ),
     t5722,
   ])
-  let t5718 = @tactics.match_mp_tac(@theorems.mono_and())
-  let t5717 = @simp.asm_rewrite_tac(@list.List([@sets.psubset()]))
+  let t5718 = @tactics.match_mp_tac(@theorems.thm("MONO_AND"))
+  let t5717 = @simp.asm_rewrite_tac(@list.List([@sets.thm("PSUBSET")]))
   let t5712 = @term_syntax.parse_term("(j : Num)")
   let t5713 = @list.List([@term_syntax.parse_term("(i : Num)"), t5712])
   let t5716 = @tactics.first_x_assum(fn(
@@ -56324,7 +54296,7 @@ fn step_333() -> Unit raise {
       }
     },
   )
-  let t5699 = @simp.asm_simp_tac(@list.List([subfield_subfield_generated()]))
+  let t5699 = @simp.asm_simp_tac(@list.List([thm_store.get("SUBFIELD_SUBFIELD_GENERATED")]))
   let t5698 = @simp.rewrite_tac(@list.List([]))
   let t5700 = @list.List([
     @tactics.then_tac(@tactics.then_tac(@simp.expand_tac("B"), t5698), t5699),
@@ -56492,10 +54464,10 @@ fn step_333() -> Unit raise {
     @tactics.strip_tac,
   )
   let t5678 = @sets.set_tac(@list.List([]))
-  let t5677 = @simp.asm_rewrite_tac(@list.List([@arith.lt()]))
+  let t5677 = @simp.asm_rewrite_tac(@list.List([@arith.thm("LT")]))
   let t5675 = @simp.asm_rewrite_tac(@list.List([]))
   let t5676 = @list.List([
-    @tactics.match_mp_tac(subfield_generated_inc_gen()),
+    @tactics.match_mp_tac(thm_store.get("SUBFIELD_GENERATED_INC_GEN")),
     t5675,
   ])
   let t5679 = @tactics.then_tac(
@@ -56512,20 +54484,20 @@ fn step_333() -> Unit raise {
     t5678,
   )
   let t5674 = @sets.set_tac(@list.List([]))
-  let t5673 = @simp.rewrite_tac(@list.List([@arith.lt()]))
+  let t5673 = @simp.rewrite_tac(@list.List([@arith.thm("LT")]))
   let t5680 = @list.List([
     @tactics.then_tac(
-      @tactics.then_tac(@tactics.match_mp_tac(subfield_generated_mono()), t5673),
+      @tactics.then_tac(@tactics.match_mp_tac(thm_store.get("SUBFIELD_GENERATED_MONO")), t5673),
       t5674,
     ),
     t5679,
   ])
-  let t5672 = @simp.rewrite_tac(@list.List([@sets.psubset_alt()]))
+  let t5672 = @simp.rewrite_tac(@list.List([@sets.thm("PSUBSET_ALT")]))
   let t5671 = @tactics.x_gen_tac(@term_syntax.parse_term("(n : Num)"))
-  let t5670 = @simp.rewrite_tac(@list.List([@sets.psubset_trans()]))
-  let t5669 = @tactics.match_mp_tac(@arith.transitive_stepwise_lt())
+  let t5670 = @simp.rewrite_tac(@list.List([@sets.thm("PSUBSET_TRANS")]))
+  let t5669 = @tactics.match_mp_tac(@arith.thm("TRANSITIVE_STEPWISE_LT"))
   let t5667 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
-  let t5664 = @drule.match_mp(field_extension_imp_subset())
+  let t5664 = @drule.match_mp(thm_store.get("FIELD_EXTENSION_IMP_SUBSET"))
   let t5666 = @tactics.repeat_tac(
     @tactics.first_x_assum(fn(
       x5665 : @kernel.Thm,
@@ -56596,7 +54568,7 @@ fn step_333() -> Unit raise {
       })(t5664(x5665))
     }),
   )
-  let t5660 = @tactics.match_mp_tac(subfield_generated_inc_gen())
+  let t5660 = @tactics.match_mp_tac(thm_store.get("SUBFIELD_GENERATED_INC_GEN"))
   let t5659 = @tactics.repeat_tac(@tactics.strip_tac)
   let t5668 = @list.List([
     @tactics.then_tac(
@@ -56605,7 +54577,7 @@ fn step_333() -> Unit raise {
           @tactics.then_tac(
             @tactics.then_tac(
               @tactics.gen_tac,
-              @simp.rewrite_tac(@list.List([@sets.subset()])),
+              @simp.rewrite_tac(@list.List([@sets.thm("SUBSET")])),
             ),
             t5659,
           ),
@@ -56618,10 +54590,10 @@ fn step_333() -> Unit raise {
     @tactics.all_tac,
   ])
   let t5658 = @list.List([
-    @meson.asm_meson_tac(@list.List([field_subfield_generated()])),
+    @meson.asm_meson_tac(@list.List([thm_store.get("FIELD_SUBFIELD_GENERATED")])),
     @tactics.all_tac,
   ])
-  let t5657 = @simp.rewrite_tac(@list.List([subfield_subfield_generated_eq()]))
+  let t5657 = @simp.rewrite_tac(@list.List([thm_store.get("SUBFIELD_SUBFIELD_GENERATED_EQ")]))
   let t5683 = @list.List([
     @tactics.thenl(
       @tactics.then_tac(
@@ -56880,17 +54852,17 @@ fn step_333() -> Unit raise {
     ]),
   )
   let t5635 = @simp.asm_rewrite_tac(
-    @list.List([finitely_generated_extension_v1()]),
+    @list.List([thm_store.get("FINITELY_GENERATED_EXTENSION")]),
   )
   let t5634 = @list.List([
-    @meson.asm_meson_tac(@list.List([field_extension()])),
+    @meson.asm_meson_tac(@list.List([thm_store.get("field_extension")])),
     @tactics.all_tac,
   ])
   let t5633 = @tactics.subgoal_then(
     @term_syntax.parse_term("field((k : Ring[A])) && field((l : Ring[B])) && field((m : Ring[C]))"),
     @tactics.strip_assume_tac,
   )
-  let t5630 = @drule.match_mp(algebraic_imp_field_extension())
+  let t5630 = @drule.match_mp(thm_store.get("ALGEBRAIC_IMP_FIELD_EXTENSION"))
   let t5632 = @tactics.first_assum(fn(
     x5631 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -56960,7 +54932,7 @@ fn step_333() -> Unit raise {
     })(t5630(x5631))
   })
   let t5626 = @simp.asm_simp_tac(
-    @list.List([transcendence_basis_imp_algebraically_independent()]),
+    @list.List([thm_store.get("TRANSCENDENCE_BASIS_IMP_ALGEBRAICALLY_INDEPENDENT")]),
   )
   let t5620 = @term_syntax.parse_term("(b : (C) -> Bool)")
   let t5621 = @term_syntax.parse_term("(m : Ring[C])")
@@ -56977,10 +54949,10 @@ fn step_333() -> Unit raise {
         t5621,
         t5620,
       ]),
-      algebraically_independent_over_algebraic_extension(),
+      thm_store.get("ALGEBRAICALLY_INDEPENDENT_OVER_ALGEBRAIC_EXTENSION"),
     ),
   )
-  let t5617 = @drule.match_mp(transcendence_basis_imp_subset())
+  let t5617 = @drule.match_mp(thm_store.get("TRANSCENDENCE_BASIS_IMP_SUBSET"))
   let t5619 = @tactics.first_assum(fn(
     x5618 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -57053,8 +55025,8 @@ fn step_333() -> Unit raise {
   let t5613 = @tactics.disch_then((x5612 : @kernel.Thm) => {
     @tactics.x_choose_tac(t5611, x5612)
   })
-  let t5608 = @drule.match_mp(finitely_generated_imp_field_extension())
-  let t5606 = @drule.match_mp(transcendence_basis_exists())
+  let t5608 = @drule.match_mp(thm_store.get("FINITELY_GENERATED_IMP_FIELD_EXTENSION"))
+  let t5606 = @drule.match_mp(thm_store.get("TRANSCENDENCE_BASIS_EXISTS"))
   let t5610 = @tactics.first_assum(fn(
     x5609 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -57765,13 +55737,13 @@ fn step_333() -> Unit raise {
   let t6109 = @tactics.rule_assum_tac(
     @simp.rewrite_rule(
       @list.List([
-        field_extension(),
-        @ringtheory.ring_monomorphism(),
-        @ringtheory.ring_homomorphism(),
+        thm_store.get("field_extension"),
+        @ringtheory.thm("ring_monomorphism"),
+        @ringtheory.thm("ring_homomorphism"),
       ]),
     ),
   )
-  let t6106 = @drule.match_mp(transcendence_basis_imp_subset())
+  let t6106 = @drule.match_mp(thm_store.get("TRANSCENDENCE_BASIS_IMP_SUBSET"))
   let t6108 = @tactics.repeat_tac(
     @tactics.first_x_assum(fn(
       x6107 : @kernel.Thm,
@@ -57842,17 +55814,17 @@ fn step_333() -> Unit raise {
       })(t6106(x6107))
     }),
   )
-  let t6102 = @simp.asm_rewrite_tac(@list.List([@sets.in_union()]))
-  let t6101 = @tactics.match_mp_tac(subfield_generated_inc())
+  let t6102 = @simp.asm_rewrite_tac(@list.List([@sets.thm("IN_UNION")]))
+  let t6101 = @tactics.match_mp_tac(thm_store.get("SUBFIELD_GENERATED_INC"))
   let t6100 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t6099 = @simp.rewrite_tac(@list.List([@sets.subset()]))
+  let t6099 = @simp.rewrite_tac(@list.List([@sets.thm("SUBSET")]))
   let t6098 = @tactics.match_mp_tac(
     @sets.set_rule(
       @term_syntax.parse_term("SUBSET((s : (_) -> Bool), (t : (_) -> Bool)) → SUBSET(UNION(IMAGE((g : (_) -> _), s), (u : (_) -> Bool)), UNION(IMAGE(g, t), u))"),
     ),
   )
-  let t6097 = @simp.rewrite_tac(@list.List([@sets.image_o()]))
-  let t6096 = @tactics.match_mp_tac(subfield_generated_mono())
+  let t6097 = @simp.rewrite_tac(@list.List([@sets.thm("IMAGE_o")]))
+  let t6096 = @tactics.match_mp_tac(thm_store.get("SUBFIELD_GENERATED_MONO"))
   let t6095 = @tactics.first_x_assum(fn(
     x6086 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -57898,14 +55870,14 @@ fn step_333() -> Unit raise {
   })
   let t6085 = @simp.asm_rewrite_tac(@list.List([]))
   let t6084 = @tactics.x_gen_tac(@term_syntax.parse_term("(d : (C) -> Bool)"))
-  let t6083 = @tactics.match_mp_tac(@theorems.mono_exists())
+  let t6083 = @tactics.match_mp_tac(@theorems.thm("MONO_EXISTS"))
   let t6079 = @simp.gen_rewrite_rule(
     fn(
       x6078 : (@kernel.Term) -> @kernel.Thm raise,
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x6078
     },
-    @list.List([finitely_generated_extension()]),
+    @list.List([thm_store.get("finitely_generated_extension")]),
   )
   let t6081 = @tactics.first_assum(fn(
     x6080 : @kernel.Thm,
@@ -57998,18 +55970,18 @@ fn step_333() -> Unit raise {
     })(t6079(x6080))
   })
   let t6073 = @meson.asm_meson_tac(
-    @list.List([field_subfield_generated(), field_extension()]),
+    @list.List([thm_store.get("FIELD_SUBFIELD_GENERATED"), thm_store.get("field_extension")]),
   )
   let t6072 = @simp.asm_rewrite_tac(
-    @list.List([subring_generated_by_subfield_generated()]),
+    @list.List([thm_store.get("SUBRING_GENERATED_BY_SUBFIELD_GENERATED")]),
   )
-  let t6071 = @tactics.match_mp_tac(field_extension_from_subring_generated())
+  let t6071 = @tactics.match_mp_tac(thm_store.get("FIELD_EXTENSION_FROM_SUBRING_GENERATED"))
   let t6082 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.then_tac(
           @simp.once_rewrite_tac(
-            @list.List([@equal.gsym(subring_generated_by_subfield_generated())]),
+            @list.List([@equal.gsym(thm_store.get("SUBRING_GENERATED_BY_SUBFIELD_GENERATED"))]),
           ),
           t6071,
         ),
@@ -58019,15 +55991,15 @@ fn step_333() -> Unit raise {
     ),
     t6081,
   ])
-  let t6070 = @simp.rewrite_tac(@list.List([finitely_generated_extension_v1()]))
+  let t6070 = @simp.rewrite_tac(@list.List([thm_store.get("FINITELY_GENERATED_EXTENSION")]))
   let t6069 = @list.List([
     @meson.asm_meson_tac(
-      @list.List([algebraically_spanning_v1(), transcendence_basis()]),
+      @list.List([thm_store.get("ALGEBRAICALLY_SPANNING"), thm_store.get("transcendence_basis")]),
     ),
     @tactics.all_tac,
   ])
   let t6068 = @tactics.disch_then(@tactics.match_mp_tac)
-  let t6067 = @simp.asm_rewrite_tac(@list.List([@trivia.i_o_id()]))
+  let t6067 = @simp.asm_rewrite_tac(@list.List([@trivia.thm("I_O_ID")]))
   let t6062 = @term_syntax.parse_term("(m : Ring[C])")
   let t6063 = @term_syntax.parse_term("(l : Ring[B])")
   let t6064 = @term_syntax.parse_term("subfield_generated((l : Ring[B]), UNION(IMAGE((f : (A) -> B), ring_carrier((k : Ring[A]))), (b : (B) -> Bool)))")
@@ -58042,13 +56014,13 @@ fn step_333() -> Unit raise {
   let t6057 = @tactics.rule_assum_tac(
     @simp.rewrite_rule(
       @list.List([
-        field_extension(),
-        @ringtheory.ring_monomorphism(),
-        @ringtheory.ring_homomorphism(),
+        thm_store.get("field_extension"),
+        @ringtheory.thm("ring_monomorphism"),
+        @ringtheory.thm("ring_homomorphism"),
       ]),
     ),
   )
-  let t6054 = @drule.match_mp(transcendence_basis_imp_subset())
+  let t6054 = @drule.match_mp(thm_store.get("TRANSCENDENCE_BASIS_IMP_SUBSET"))
   let t6056 = @tactics.repeat_tac(
     @tactics.first_x_assum(fn(
       x6055 : @kernel.Thm,
@@ -58119,12 +56091,12 @@ fn step_333() -> Unit raise {
       })(t6054(x6055))
     }),
   )
-  let t6050 = @simp.asm_rewrite_tac(@list.List([@sets.in_union()]))
-  let t6049 = @tactics.match_mp_tac(subfield_generated_inc())
+  let t6050 = @simp.asm_rewrite_tac(@list.List([@sets.thm("IN_UNION")]))
+  let t6049 = @tactics.match_mp_tac(thm_store.get("SUBFIELD_GENERATED_INC"))
   let t6048 = @tactics.repeat_tac(@tactics.strip_tac)
-  let t6047 = @simp.rewrite_tac(@list.List([@sets.subset()]))
+  let t6047 = @simp.rewrite_tac(@list.List([@sets.thm("SUBSET")]))
   let t6046 = @simp.asm_rewrite_tac(
-    @list.List([subfield_generated_idempot(), @sets.subset_refl()]),
+    @list.List([thm_store.get("SUBFIELD_GENERATED_IDEMPOT"), @sets.thm("SUBSET_REFL")]),
   )
   let t6059 = @tactics.then_tac(
     @tactics.then_tac(
@@ -58152,7 +56124,7 @@ fn step_333() -> Unit raise {
     t6058,
   )
   let t6043 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
-  let t6040 = @drule.match_mp(field_extension_imp_subset())
+  let t6040 = @drule.match_mp(thm_store.get("FIELD_EXTENSION_IMP_SUBSET"))
   let t6042 = @tactics.repeat_tac(
     @tactics.first_x_assum(fn(
       x6041 : @kernel.Thm,
@@ -58223,7 +56195,7 @@ fn step_333() -> Unit raise {
       })(t6040(x6041))
     }),
   )
-  let t6036 = @tactics.match_mp_tac(subfield_generated_inc_gen())
+  let t6036 = @tactics.match_mp_tac(thm_store.get("SUBFIELD_GENERATED_INC_GEN"))
   let t6044 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t6036),
@@ -58233,14 +56205,14 @@ fn step_333() -> Unit raise {
   )
   let t6045 = @list.List([
     @meson.asm_meson_tac(
-      @list.List([subfield_subfield_generated(), field_extension()]),
+      @list.List([thm_store.get("SUBFIELD_SUBFIELD_GENERATED"), thm_store.get("field_extension")]),
     ),
     t6044,
   ])
   let t6035 = @simp.asm_rewrite_tac(
-    @list.List([@sets.subset(), @sets.forall_in_image()]),
+    @list.List([@sets.thm("SUBSET"), @sets.thm("FORALL_IN_IMAGE")]),
   )
-  let t6034 = @tactics.match_mp_tac(field_extension_into_subfield_generated())
+  let t6034 = @tactics.match_mp_tac(thm_store.get("FIELD_EXTENSION_INTO_SUBFIELD_GENERATED"))
   let t6060 = @list.List([
     @tactics.thenl(
       @tactics.then_tac(
@@ -58248,7 +56220,7 @@ fn step_333() -> Unit raise {
           @tactics.then_tac(
             @simp.once_rewrite_tac(
               @list.List([
-                @equal.gsym(subfield_generated_by_subfield_generated()),
+                @equal.gsym(thm_store.get("SUBFIELD_GENERATED_BY_SUBFIELD_GENERATED")),
               ]),
             ),
             t6034,
@@ -58264,7 +56236,7 @@ fn step_333() -> Unit raise {
   let t6061 = @list.List([
     @tactics.thenl(
       @tactics.then_tac(
-        @simp.rewrite_tac(@list.List([finitely_generated_extension_v1()])),
+        @simp.rewrite_tac(@list.List([thm_store.get("FINITELY_GENERATED_EXTENSION")])),
         @tactics.conj_tac,
       ),
       t6060,
@@ -58272,7 +56244,7 @@ fn step_333() -> Unit raise {
     @tactics.all_tac,
   ])
   let t6033 = @tactics.disch_then(@tactics.match_mp_tac)
-  let t6032 = @simp.rewrite_tac(@list.List([@trivia.i_o_id()]))
+  let t6032 = @simp.rewrite_tac(@list.List([@trivia.thm("I_O_ID")]))
   let t6027 = @term_syntax.parse_term("(l : Ring[B])")
   let t6028 = @term_syntax.parse_term("subfield_generated((l : Ring[B]), UNION(IMAGE((f : (A) -> B), ring_carrier((k : Ring[A]))), (b : (B) -> Bool)))")
   let t6029 = @term_syntax.parse_term("(k : Ring[A])")
@@ -58280,16 +56252,16 @@ fn step_333() -> Unit raise {
   let t6031 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(f : (A) -> B)"), t6030, t6029, t6028, t6027]),
-      finitely_generated_extension_trans(),
+      thm_store.get("FINITELY_GENERATED_EXTENSION_TRANS"),
     ),
   )
   let t6026 = @list.List([
     @meson.asm_meson_tac(
       @list.List([
-        finitely_generated_algebraically_independent_imp_finite(),
-        transcendence_basis_imp_algebraically_independent(),
-        transcendence_basis_card_le_left(),
-        @card.card_le_finite(),
+        thm_store.get("FINITELY_GENERATED_ALGEBRAICALLY_INDEPENDENT_IMP_FINITE"),
+        thm_store.get("TRANSCENDENCE_BASIS_IMP_ALGEBRAICALLY_INDEPENDENT"),
+        thm_store.get("TRANSCENDENCE_BASIS_CARD_LE_LEFT"),
+        @card.thm("CARD_LE_FINITE"),
       ]),
     ),
     @tactics.all_tac,
@@ -58345,19 +56317,19 @@ fn step_333() -> Unit raise {
     @tactics.x_choose_tac(t6019, x6020)
   })
   let t6018 = @list.List([
-    @meson.asm_meson_tac(@list.List([field_extension_trans()])),
+    @meson.asm_meson_tac(@list.List([thm_store.get("FIELD_EXTENSION_TRANS")])),
     @tactics.all_tac,
   ])
   let t6017 = @tactics.x_gen_tac(@term_syntax.parse_term("(b : (B) -> Bool)"))
   let t6016 = @simp.asm_rewrite_tac(
-    @list.List([@theorems.left_imp_exists_thm()]),
+    @list.List([@theorems.thm("LEFT_IMP_EXISTS_THM")]),
   )
   let t6013 = @term_syntax.parse_term("(l : Ring[B])")
   let t6014 = @term_syntax.parse_term("(k : Ring[A])")
   let t6015 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(f : (A) -> B)"), t6014, t6013]),
-      transcendence_basis_exists(),
+      thm_store.get("TRANSCENDENCE_BASIS_EXISTS"),
     ),
   )
   let t6010 = @term_syntax.parse_term("(m : Ring[C])")
@@ -58365,11 +56337,11 @@ fn step_333() -> Unit raise {
   let t6012 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("o((g : (B) -> C), (f : (A) -> B))"), t6011, t6010]),
-      transcendence_basis_exists(),
+      thm_store.get("TRANSCENDENCE_BASIS_EXISTS"),
     ),
   )
   let t6008 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
-  let t6005 = @drule.match_mp(field_extension_imp_subset())
+  let t6005 = @drule.match_mp(thm_store.get("FIELD_EXTENSION_IMP_SUBSET"))
   let t6007 = @tactics.repeat_tac(
     @tactics.first_x_assum(fn(
       x6006 : @kernel.Thm,
@@ -58440,10 +56412,10 @@ fn step_333() -> Unit raise {
       })(t6005(x6006))
     }),
   )
-  let t6001 = @simp.rewrite_tac(@list.List([@sets.image_o()]))
-  let t6000 = @tactics.match_mp_tac(subfield_generated_mono())
+  let t6001 = @simp.rewrite_tac(@list.List([@sets.thm("IMAGE_o")]))
+  let t6000 = @tactics.match_mp_tac(thm_store.get("SUBFIELD_GENERATED_MONO"))
   let t5997 = @drule.match_mp(
-    @simp.rewrite_rule(@list.List([@theorems.imp_conj()]))(@sets.subset_trans()),
+    @simp.rewrite_rule(@list.List([@theorems.thm("IMP_CONJ")]))(@sets.thm("SUBSET_TRANS")),
   )
   let t5999 = @tactics.first_x_assum(fn(
     x5998 : @kernel.Thm,
@@ -58470,7 +56442,7 @@ fn step_333() -> Unit raise {
   })
   let t5996 = @simp.asm_rewrite_tac(@list.List([]))
   let t5995 = @tactics.x_gen_tac(@term_syntax.parse_term("(c : (C) -> Bool)"))
-  let t5994 = @tactics.match_mp_tac(@theorems.mono_exists())
+  let t5994 = @tactics.match_mp_tac(@theorems.thm("MONO_EXISTS"))
   let t5993 = @tactics.disch_then(
     @tactics.conjuncts_then2(
       fn(
@@ -58580,7 +56552,7 @@ fn step_333() -> Unit raise {
                     @tactics.then_tac(
                       @tactics.then_tac(
                         @simp.asm_rewrite_tac(
-                          @list.List([finitely_generated_extension_v1()]),
+                          @list.List([thm_store.get("FINITELY_GENERATED_EXTENSION")]),
                         ),
                         t5993,
                       ),
@@ -58628,7 +56600,7 @@ fn step_333() -> Unit raise {
     @tactics.then_tac(@tactics.conj_tac, @tactics.mp_tac(th_2))
   })
   let t5983 = @simp.rewrite_tac(
-    @list.List([finitely_generated_extension_trans()]),
+    @list.List([thm_store.get("FINITELY_GENERATED_EXTENSION_TRANS")]),
   )
   let t6111 = @tactics.then_tac(
     @tactics.then_tac(
@@ -58768,12 +56740,6 @@ fn step_333() -> Unit raise {
 }
 
 ///|
-/// `FINITELY_GENERATED_EXTENSION_TRANS_EQ`
-pub fn finitely_generated_extension_trans_eq() -> @kernel.Thm {
-  thm_store.get("FINITELY_GENERATED_EXTENSION_TRANS_EQ")
-}
-
-///|
 /// algebraically_closed_field
 fn step_334() -> Unit raise {
   thm_store.set("algebraically_closed_field",
@@ -58784,27 +56750,15 @@ fn step_334() -> Unit raise {
 }
 
 ///|
-/// `algebraically_closed_field`
-pub fn algebraically_closed_field() -> @kernel.Thm {
-  thm_store.get("algebraically_closed_field")
-}
-
-///|
 /// ALGEBRAICALLY_CLOSED_FIELD_IMP_FIELD
 fn step_335() -> Unit raise {
-  let t6112 = @simp.simp_tac(@list.List([algebraically_closed_field()]))
+  let t6112 = @simp.simp_tac(@list.List([thm_store.get("algebraically_closed_field")]))
   thm_store.set("ALGEBRAICALLY_CLOSED_FIELD_IMP_FIELD",
     @tactics.prove(
       @term_syntax.parse_term("∀ k : Ring[A], algebraically_closed_field(k) → field(k)"),
       t6112,
     ),
   )
-}
-
-///|
-/// `ALGEBRAICALLY_CLOSED_FIELD_IMP_FIELD`
-pub fn algebraically_closed_field_imp_field() -> @kernel.Thm {
-  thm_store.get("ALGEBRAICALLY_CLOSED_FIELD_IMP_FIELD")
 }
 
 ///|
@@ -58832,11 +56786,11 @@ fn step_336() -> Unit raise {
     ) -> @kernel.Thm raise,
   ) raise) raise {
     let th = x6175
-    let t6177 = @drule.match_mp(@ringtheory.ring_isomorphism_imp_homomorphism())(
+    let t6177 = @drule.match_mp(@ringtheory.thm("RING_ISOMORPHISM_IMP_HOMOMORPHISM"))(
       th,
     )
     @simp.rewrite_tac(
-      @list.List([@drule.match_mp(@ringtheory.ring_homomorphism_0())(t6177)]),
+      @list.List([@drule.match_mp(@ringtheory.thm("RING_HOMOMORPHISM_0"))(t6177)]),
     )
   })
   let t6174 = @tactics.undisch_tac(
@@ -58913,7 +56867,7 @@ fn step_336() -> Unit raise {
   let t6168 = @simp.asm_rewrite_tac(@list.List([]))
   let t6166 = @simp.asm_rewrite_tac(@list.List([]))
   let t6165 = @tactics.try_tac(
-    @tactics.match_mp_tac(@ringtheory.ring_isomorphism_imp_homomorphism()),
+    @tactics.match_mp_tac(@ringtheory.thm("RING_ISOMORPHISM_IMP_HOMOMORPHISM")),
   )
   let t6167 = @list.List([
     @tactics.then_tac(
@@ -58929,17 +56883,17 @@ fn step_336() -> Unit raise {
   let t6164 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(k : Ring[A])"), t6163, t6162, t6161, t6160]),
-      @ringtheory.poly_eval_homomorphic_image(),
+      @ringtheory.thm("POLY_EVAL_HOMOMORPHIC_IMAGE"),
     ),
   )
   let t6158 = @meson.meson_tac(@list.List([]))
   let t6157 = @simp.rewrite_tac(
     @list.List([
-      @ringtheory.poly_ring_v1(),
-      @sets.in_elim_thm(),
-      @sets.subset_univ(),
-      @ringtheory.ring_polynomial(),
-      @ringtheory.ring_powerseries(),
+      @ringtheory.thm("POLY_RING"),
+      @sets.thm("IN_ELIM_THM"),
+      @sets.thm("SUBSET_UNIV"),
+      @ringtheory.thm("ring_polynomial"),
+      @ringtheory.thm("ring_powerseries"),
     ]),
   )
   let t6156 = @tactics.undisch_tac(
@@ -58954,7 +56908,7 @@ fn step_336() -> Unit raise {
           @tactics.then_tac(
             @tactics.then_tac(
               @simp.rewrite_tac(
-                @list.List([@class.fun_eq_thm(), @trivia.o_thm()]),
+                @list.List([@class.thm("FUN_EQ_THM"), @trivia.thm("o_THM")]),
               ),
               t6154,
             ),
@@ -59021,10 +56975,10 @@ fn step_336() -> Unit raise {
   let t6149 = @list.List([
     @meson.asm_meson_tac(
       @list.List([
-        @ringtheory.ring_isomorphism_imp_homomorphism(),
-        @ringtheory.ring_homomorphism(),
-        @sets.subset(),
-        @sets.fun_in_image(),
+        @ringtheory.thm("RING_ISOMORPHISM_IMP_HOMOMORPHISM"),
+        @ringtheory.thm("ring_homomorphism"),
+        @sets.thm("SUBSET"),
+        @sets.thm("FUN_IN_IMAGE"),
       ]),
     ),
     t6148,
@@ -59155,11 +57109,11 @@ fn step_336() -> Unit raise {
   let t6133 = @list.List([
     @meson.asm_meson_tac(
       @list.List([
-        @ringtheory.in_ring_polynomial_carrier_compose(),
-        @ringtheory.ring_isomorphism_imp_homomorphism(),
-        @ringtheory.poly_deg_monomorphic_image(),
-        @ringtheory.ring_polynomial_v1(),
-        @ringtheory.ring_isomorphism_imp_monomorphism(),
+        @ringtheory.thm("IN_RING_POLYNOMIAL_CARRIER_COMPOSE"),
+        @ringtheory.thm("RING_ISOMORPHISM_IMP_HOMOMORPHISM"),
+        @ringtheory.thm("POLY_DEG_MONOMORPHIC_IMAGE"),
+        @ringtheory.thm("RING_POLYNOMIAL"),
+        @ringtheory.thm("RING_ISOMORPHISM_IMP_MONOMORPHISM"),
       ]),
     ),
     @tactics.all_tac,
@@ -59172,15 +57126,15 @@ fn step_336() -> Unit raise {
   let t6130 = @list.List([
     @meson.asm_meson_tac(
       @list.List([
-        @ringtheory.isomorphic_ring_fieldness(),
-        @ringtheory.isomorphic_ring(),
+        @ringtheory.thm("ISOMORPHIC_RING_FIELDNESS"),
+        @ringtheory.thm("isomorphic_ring"),
       ]),
     ),
     @tactics.all_tac,
   ])
-  let t6129 = @simp.rewrite_tac(@list.List([algebraically_closed_field()]))
+  let t6129 = @simp.rewrite_tac(@list.List([thm_store.get("algebraically_closed_field")]))
   let t6128 = @simp.rewrite_tac(
-    @list.List([@ringtheory.ring_isomorphisms_isomorphism()]),
+    @list.List([@ringtheory.thm("RING_ISOMORPHISMS_ISOMORPHISM")]),
   )
   let t6124 = @simp.gen_rewrite_rule(
     fn(
@@ -59188,7 +57142,7 @@ fn step_336() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x6123
     },
-    @list.List([@ringtheory.ring_isomorphism()]),
+    @list.List([@ringtheory.thm("ring_isomorphism")]),
   )
   let t6125 = @tactics.x_choose_then(@term_syntax.parse_term("(g : (B) -> A)"))(fn(
     x6120 : @kernel.Thm,
@@ -59451,16 +57405,10 @@ fn step_336() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAICALLY_CLOSED_FIELD_ISOMORPHIC_IMAGE`
-pub fn algebraically_closed_field_isomorphic_image() -> @kernel.Thm {
-  thm_store.get("ALGEBRAICALLY_CLOSED_FIELD_ISOMORPHIC_IMAGE")
-}
-
-///|
 /// ISOMORPHIC_RING_ALGEBRAICALLY_CLOSED_FIELD
 fn step_337() -> Unit raise {
   let t6191 = @meson.asm_meson_tac(
-    @list.List([algebraically_closed_field_isomorphic_image()]),
+    @list.List([thm_store.get("ALGEBRAICALLY_CLOSED_FIELD_ISOMORPHIC_IMAGE")]),
   )
   let t6188 = @simp.gen_rewrite_rule(
     fn(
@@ -59468,7 +57416,7 @@ fn step_337() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x6187
     },
-    @list.List([@ringtheory.ring_isomorphisms_isomorphism()]),
+    @list.List([@ringtheory.thm("RING_ISOMORPHISMS_ISOMORPHISM")]),
   )
   let t6190 = @tactics.first_x_assum(fn(
     x6189 : @kernel.Thm,
@@ -59499,7 +57447,7 @@ fn step_337() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x6183
     },
-    @list.List([@ringtheory.ring_isomorphism()]),
+    @list.List([@ringtheory.thm("ring_isomorphism")]),
   )
   let t6181 = @term_syntax.parse_term("(g : (B) -> A)")
   let t6186 = @tactics.first_assum(fn(
@@ -59530,7 +57478,7 @@ fn step_337() -> Unit raise {
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.then_tac(
-          @simp.rewrite_tac(@list.List([@ringtheory.isomorphic_ring()])),
+          @simp.rewrite_tac(@list.List([@ringtheory.thm("isomorphic_ring")])),
           t6180,
         ),
         t6186,
@@ -59548,23 +57496,17 @@ fn step_337() -> Unit raise {
 }
 
 ///|
-/// `ISOMORPHIC_RING_ALGEBRAICALLY_CLOSED_FIELD`
-pub fn isomorphic_ring_algebraically_closed_field() -> @kernel.Thm {
-  thm_store.get("ISOMORPHIC_RING_ALGEBRAICALLY_CLOSED_FIELD")
-}
-
-///|
 /// ALGEBRAICALLY_CLOSED_FIELD_IMP_INFINITE
 fn step_338() -> Unit raise {
   let t6274 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.poly_eval_add(),
-      @ringtheory.ring_polynomial_v1(),
-      @ringtheory.ring_polynomial_1(),
-      @ringtheory.poly_eval_1(),
-      @ringtheory.ring_add_lzero(),
-      @ringtheory.ring_1_v1(),
-      @equal.gsym(@ringtheory.trivial_ring_10()),
+      @ringtheory.thm("POLY_EVAL_ADD"),
+      @ringtheory.thm("RING_POLYNOMIAL"),
+      @ringtheory.thm("RING_POLYNOMIAL_1"),
+      @ringtheory.thm("POLY_EVAL_1"),
+      @ringtheory.thm("RING_ADD_LZERO"),
+      @ringtheory.thm("RING_1"),
+      @equal.gsym(@ringtheory.thm("TRIVIAL_RING_10")),
     ]),
   )
   let t6273 = @tactics.disch_then(
@@ -59715,9 +57657,9 @@ fn step_338() -> Unit raise {
   })
   let t6261 = @simp.asm_rewrite_tac(
     @list.List([
-      @ringtheory.ring_polynomial_v1(),
-      @ringtheory.ring_polynomial_1(),
-      @ringtheory.poly_deg_1(),
+      @ringtheory.thm("RING_POLYNOMIAL"),
+      @ringtheory.thm("RING_POLYNOMIAL_1"),
+      @ringtheory.thm("POLY_DEG_1"),
     ]),
   )
   let t6259 = @term_syntax.parse_term("(poly_1 : (Ring[A], (Unit) -> Num) -> A)((k : Ring[A]))")
@@ -59728,7 +57670,7 @@ fn step_338() -> Unit raise {
         @tactics.mp_tac(
           @bool.ispecl(
             @list.List([@term_syntax.parse_term("(k : Ring[A])"), t6260, t6259]),
-            @ringtheory.poly_deg_add(),
+            @ringtheory.thm("POLY_DEG_ADD"),
           ),
         ),
         t6261,
@@ -59739,11 +57681,11 @@ fn step_338() -> Unit raise {
   )
   let t6258 = @simp.asm_rewrite_tac(
     @list.List([
-      @ringtheory.ring_polynomial_v1(),
-      @ringtheory.ring_polynomial_1(),
+      @ringtheory.thm("RING_POLYNOMIAL"),
+      @ringtheory.thm("RING_POLYNOMIAL_1"),
     ]),
   )
-  let t6257 = @tactics.match_mp_tac(@ringtheory.ring_polynomial_add())
+  let t6257 = @tactics.match_mp_tac(@ringtheory.thm("RING_POLYNOMIAL_ADD"))
   let t6276 = @list.List([
     @tactics.thenl(
       @tactics.conj_tac,
@@ -59751,7 +57693,7 @@ fn step_338() -> Unit raise {
         @tactics.then_tac(
           @tactics.then_tac(
             @simp.rewrite_tac(
-              @list.List([@equal.gsym(@ringtheory.ring_polynomial_v1())]),
+              @list.List([@equal.gsym(@ringtheory.thm("RING_POLYNOMIAL"))]),
             ),
             t6257,
           ),
@@ -59763,7 +57705,7 @@ fn step_338() -> Unit raise {
     t6275,
   ])
   let t6256 = @simp.rewrite_tac(
-    @list.List([@class.not_imp(), @class.not_exists_thm()]),
+    @list.List([@class.thm("NOT_IMP"), @class.thm("NOT_EXISTS_THM")]),
   )
   let t6252 = @term_syntax.parse_term("poly_add((k : Ring[A]), (P : ((Unit) -> Num) -> A), poly_1(k))")
   let t6255 = @tactics.first_x_assum(fn(
@@ -59835,10 +57777,10 @@ fn step_338() -> Unit raise {
     })(((x6253 : @kernel.Thm) => @bool.spec(t6252, x6253))(x6254))
   })
   let t6246 = @meson.asm_meson_tac(
-    @list.List([@ringtheory.poly_const_0(), @ringtheory.poly_ring_clauses()]),
+    @list.List([@ringtheory.thm("POLY_CONST_0"), @ringtheory.thm("POLY_RING_CLAUSES")]),
   )
-  let t6245 = @simp.asm_simp_tac(@list.List([@ringtheory.poly_eval_const()]))
-  let t6244 = @simp.rewrite_tac(@list.List([@ringtheory.ring_0_v1()]))
+  let t6245 = @simp.asm_simp_tac(@list.List([@ringtheory.thm("POLY_EVAL_CONST")]))
+  let t6244 = @simp.rewrite_tac(@list.List([@ringtheory.thm("RING_0")]))
   let t6241 = @term_syntax.parse_term("ring_0((k : Ring[A]))")
   let t6247 = @list.List([
     @tactics.then_tac(
@@ -59967,7 +57909,7 @@ fn step_338() -> Unit raise {
     @tactics.x_choose_then(@term_syntax.parse_term("(c : A)"))(@tactics.strip_assume_tac),
   )
   let t6232 = @simp.asm_rewrite_tac(
-    @list.List([@ringtheory.ring_polynomial_v1()]),
+    @list.List([@ringtheory.thm("RING_POLYNOMIAL")]),
   )
   let t6231 = @term_syntax.parse_term("(P : ((Unit) -> Num) -> A)")
   let t6248 = @list.List([
@@ -59980,7 +57922,7 @@ fn step_338() -> Unit raise {
               @tactics.mp_tac(
                 @bool.ispecl(
                   @list.List([@term_syntax.parse_term("(k : Ring[A])"), t6231]),
-                  @ringtheory.poly_deg_eq_0(),
+                  @ringtheory.thm("POLY_DEG_EQ_0"),
                 ),
               ),
             ),
@@ -60045,26 +57987,26 @@ fn step_338() -> Unit raise {
   )
   let t6225 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.poly_eval_sub(),
-      @ringtheory.ring_polynomial_var(),
-      @ringtheory.ring_polynomial_const(),
-      @ringtheory.poly_eval_var(),
-      @ringtheory.poly_eval_const(),
-      @ringtheory.ring_sub_refl(),
+      @ringtheory.thm("POLY_EVAL_SUB"),
+      @ringtheory.thm("RING_POLYNOMIAL_VAR"),
+      @ringtheory.thm("RING_POLYNOMIAL_CONST"),
+      @ringtheory.thm("POLY_EVAL_VAR"),
+      @ringtheory.thm("POLY_EVAL_CONST"),
+      @ringtheory.thm("RING_SUB_REFL"),
     ]),
   )
   let t6224 = @simp.asm_rewrite_tac(@list.List([]))
   let t6223 = @tactics.exists_tac(@term_syntax.parse_term("(x : A)"))
   let t6222 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.integral_domain_product_eq_0(),
-      @ringtheory.field_imp_integral_domain(),
+      @ringtheory.thm("INTEGRAL_DOMAIN_PRODUCT_EQ_0"),
+      @ringtheory.thm("FIELD_IMP_INTEGRAL_DOMAIN"),
     ]),
   )
   let t6221 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.poly_eval_ring_product(),
-      @ringtheory.poly_x_minus_a_in_carrier(),
+      @ringtheory.thm("POLY_EVAL_RING_PRODUCT"),
+      @ringtheory.thm("POLY_X_MINUS_A_IN_CARRIER"),
     ]),
   )
   let t6220 = @simp.expand_tac("P")
@@ -60146,21 +58088,21 @@ fn step_338() -> Unit raise {
     },
   )
   let t6214 = @simp.asm_simp_tac(
-    @list.List([@ringtheory.poly_x_minus_a_nonzero()]),
+    @list.List([@ringtheory.thm("POLY_X_MINUS_A_NONZERO")]),
   )
-  let t6213 = @simp.rewrite_tac(@list.List([@ringtheory.poly_ring_clauses()]))
+  let t6213 = @simp.rewrite_tac(@list.List([@ringtheory.thm("POLY_RING_CLAUSES")]))
   let t6212 = @tactics.x_gen_tac(@term_syntax.parse_term("(a : A)"))
   let t6211 = @simp.rewrite_tac(
     @list.List([
-      @class.not_exists_thm(),
+      @class.thm("NOT_EXISTS_THM"),
       @class.taut(@term_syntax.parse_term("!((p : Bool) && (q : Bool)) == (p → !q)")),
     ]),
   )
   let t6210 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.integral_domain_product_eq_0(),
-      @ringtheory.integral_domain_poly_ring(),
-      @ringtheory.field_imp_integral_domain(),
+      @ringtheory.thm("INTEGRAL_DOMAIN_PRODUCT_EQ_0"),
+      @ringtheory.thm("INTEGRAL_DOMAIN_POLY_RING"),
+      @ringtheory.thm("FIELD_IMP_INTEGRAL_DOMAIN"),
     ]),
   )
   let t6215 = @list.List([
@@ -60231,7 +58173,7 @@ fn step_338() -> Unit raise {
       }
     },
   )
-  let t6204 = @simp.rewrite_tac(@list.List([@ringtheory.ring_product_v1()]))
+  let t6204 = @simp.rewrite_tac(@list.List([@ringtheory.thm("RING_PRODUCT")]))
   let t6205 = @list.List([
     @tactics.then_tac(@simp.expand_tac("P"), t6204),
     @tactics.all_tac,
@@ -60289,7 +58231,7 @@ fn step_338() -> Unit raise {
     @term_syntax.parse_term("(P : ((Unit) -> Num) -> A) == ring_product(poly_ring((k : Ring[A]), UNIV), ring_carrier(k), (a : A) => poly_sub(k, poly_var(k, one), poly_const(k, a)))"),
   )
   let t6198 = @list.List([
-    @meson.asm_meson_tac(@list.List([@ringtheory.field_imp_nontrivial_ring()])),
+    @meson.asm_meson_tac(@list.List([@ringtheory.thm("FIELD_IMP_NONTRIVIAL_RING")])),
     @tactics.all_tac,
   ])
   let t6197 = @tactics.subgoal_then(
@@ -60341,7 +58283,7 @@ fn step_338() -> Unit raise {
       }
     },
   )
-  let t6193 = @simp.rewrite_tac(@list.List([@sets.infinite()]))
+  let t6193 = @simp.rewrite_tac(@list.List([@sets.thm("INFINITE")]))
   let t6277 = @tactics.thenl(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -60364,7 +58306,7 @@ fn step_338() -> Unit raise {
                                         @tactics.gen_tac,
                                         @simp.rewrite_tac(
                                           @list.List([
-                                            algebraically_closed_field(),
+                                            thm_store.get("algebraically_closed_field"),
                                           ]),
                                         ),
                                       ),
@@ -60410,12 +58352,6 @@ fn step_338() -> Unit raise {
       t6277,
     ),
   )
-}
-
-///|
-/// `ALGEBRAICALLY_CLOSED_FIELD_IMP_INFINITE`
-pub fn algebraically_closed_field_imp_infinite() -> @kernel.Thm {
-  thm_store.get("ALGEBRAICALLY_CLOSED_FIELD_IMP_INFINITE")
 }
 
 ///|
@@ -60582,7 +58518,7 @@ fn step_339() -> Unit raise {
               @tactics.then_tac(
                 @tactics.then_tac(
                   @tactics.disch_tac,
-                  @simp.rewrite_tac(@list.List([@sets.subset()])),
+                  @simp.rewrite_tac(@list.List([@sets.thm("SUBSET")])),
                 ),
                 t6453,
               ),
@@ -60599,7 +58535,7 @@ fn step_339() -> Unit raise {
     t6472,
   )
   let t6450 = @simp.asm_rewrite_tac(
-    @list.List([@ringtheory.poly_ring_clauses()]),
+    @list.List([@ringtheory.thm("POLY_RING_CLAUSES")]),
   )
   let t6445 = @term_syntax.parse_term("(q : ((Unit) -> Num) -> A)")
   let t6446 = @list.List([@term_syntax.parse_term("(x : B)"), t6445])
@@ -60750,14 +58686,14 @@ fn step_339() -> Unit raise {
     ),
     t6450,
   )
-  let t6434 = @meson.asm_meson_tac(@list.List([@ringtheory.ring_sub_eq_0()]))
+  let t6434 = @meson.asm_meson_tac(@list.List([@ringtheory.thm("RING_SUB_EQ_0")]))
   let t6433 = @simp.asm_rewrite_tac(@list.List([]))
   let t6432 = @tactics.exists_tac(@term_syntax.parse_term("(y : A)"))
   let t6452 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.then_tac(
-          @simp.rewrite_tac(@list.List([@sets.in_image()])),
+          @simp.rewrite_tac(@list.List([@sets.thm("IN_IMAGE")])),
           t6432,
         ),
         t6433,
@@ -60769,14 +58705,14 @@ fn step_339() -> Unit raise {
   let t6431 = @tactics.disch_then(@tactics.disj_cases_tac)
   let t6429 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.poly_eval_mul(),
-      @ringtheory.poly_eval_sub(),
-      @ringtheory.poly_eval_var(),
-      @ringtheory.poly_eval_const(),
-      @ringtheory.ring_polynomial_var(),
-      @ringtheory.ring_polynomial_const(),
-      @ringtheory.ring_polynomial_sub(),
-      @ringtheory.ring_polynomial_mul(),
+      @ringtheory.thm("POLY_EVAL_MUL"),
+      @ringtheory.thm("POLY_EVAL_SUB"),
+      @ringtheory.thm("POLY_EVAL_VAR"),
+      @ringtheory.thm("POLY_EVAL_CONST"),
+      @ringtheory.thm("RING_POLYNOMIAL_VAR"),
+      @ringtheory.thm("RING_POLYNOMIAL_CONST"),
+      @ringtheory.thm("RING_POLYNOMIAL_SUB"),
+      @ringtheory.thm("RING_POLYNOMIAL_MUL"),
     ]),
   )
   let t6428 = @simp.asm_rewrite_tac(@list.List([]))
@@ -60807,14 +58743,14 @@ fn step_339() -> Unit raise {
     let th_1 = x6424
     @simp.rewrite_tac(@list.List([@equal.gsym(th_1)]))
   })
-  let t6422 = @simp.rewrite_tac(@list.List([@ringtheory.poly_eval_v1()]))
+  let t6422 = @simp.rewrite_tac(@list.List([@ringtheory.thm("POLY_EVAL")]))
   let t6421 = @simp.asm_rewrite_tac(@list.List([]))
   let t6423 = @list.List([
     @tactics.thenl(
       @tactics.conj_tac,
       @list.List([
         @tactics.then_tac(
-          @tactics.match_mp_tac(@ringtheory.ring_sub_v1()),
+          @tactics.match_mp_tac(@ringtheory.thm("RING_SUB")),
           t6421,
         ),
         t6422,
@@ -60836,7 +58772,7 @@ fn step_339() -> Unit raise {
                   @tactics.mp_tac(
                     @bool.ispecl(
                       @list.List([@term_syntax.parse_term("(l : Ring[B])"), t6419, t6418]),
-                      @ringtheory.field_mul_eq_0(),
+                      @ringtheory.thm("FIELD_MUL_EQ_0"),
                     ),
                   ),
                   t6420,
@@ -60907,11 +58843,11 @@ fn step_339() -> Unit raise {
   let t6413 = @list.List([
     @meson.asm_meson_tac(
       @list.List([
-        @ringtheory.ring_homomorphism(),
-        @sets.subset(),
-        @sets.in_image(),
-        @ringtheory.ring_polynomial_v1(),
-        @ringtheory.in_ring_polynomial_carrier_compose(),
+        @ringtheory.thm("ring_homomorphism"),
+        @sets.thm("SUBSET"),
+        @sets.thm("IN_IMAGE"),
+        @ringtheory.thm("RING_POLYNOMIAL"),
+        @ringtheory.thm("IN_RING_POLYNOMIAL_CARRIER_COMPOSE"),
       ]),
     ),
     @tactics.all_tac,
@@ -60922,13 +58858,13 @@ fn step_339() -> Unit raise {
   )
   let t6408 = @simp.asm_rewrite_tac(@list.List([]))
   let t6409 = @tactics.then_tac(
-    @tactics.match_mp_tac(@ringtheory.poly_compose_homomorphism_const()),
+    @tactics.match_mp_tac(@ringtheory.thm("POLY_COMPOSE_HOMOMORPHISM_CONST")),
     t6408,
   )
   let t6407 = @simp.asm_rewrite_tac(@list.List([]))
   let t6410 = @list.List([
     @tactics.then_tac(
-      @tactics.match_mp_tac(@ringtheory.poly_compose_homomorphism_var()),
+      @tactics.match_mp_tac(@ringtheory.thm("POLY_COMPOSE_HOMOMORPHISM_VAR")),
       t6407,
     ),
     t6409,
@@ -61008,8 +58944,8 @@ fn step_339() -> Unit raise {
   })
   let t6399 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.ring_powerseries_var(),
-      @ringtheory.ring_powerseries_const(),
+      @ringtheory.thm("RING_POWERSERIES_VAR"),
+      @ringtheory.thm("RING_POWERSERIES_CONST"),
     ]),
   )
   let t6395 = @term_syntax.parse_term("(poly_const : (Ring[A], A, (Unit) -> Num) -> A)((k : Ring[A]), (y : A))")
@@ -61031,7 +58967,7 @@ fn step_339() -> Unit raise {
                     t6396,
                     t6395,
                   ]),
-                  @ringtheory.poly_compose_homomorphism_sub(),
+                  @ringtheory.thm("POLY_COMPOSE_HOMOMORPHISM_SUB"),
                 ),
               ),
               t6399,
@@ -61097,13 +59033,13 @@ fn step_339() -> Unit raise {
   )
   let t6389 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.ring_powerseries_sub(),
-      @ringtheory.ring_powerseries_var(),
-      @ringtheory.ring_powerseries_const(),
-      @ringtheory.ring_polynomial_imp_powerseries(),
+      @ringtheory.thm("RING_POWERSERIES_SUB"),
+      @ringtheory.thm("RING_POWERSERIES_VAR"),
+      @ringtheory.thm("RING_POWERSERIES_CONST"),
+      @ringtheory.thm("RING_POLYNOMIAL_IMP_POWERSERIES"),
     ]),
   )
-  let t6388 = @tactics.match_mp_tac(@ringtheory.poly_compose_homomorphism_mul())
+  let t6388 = @tactics.match_mp_tac(@ringtheory.thm("POLY_COMPOSE_HOMOMORPHISM_MUL"))
   let t6390 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(@simp.asm_rewrite_tac(@list.List([])), t6388),
@@ -61165,7 +59101,7 @@ fn step_339() -> Unit raise {
     @term_syntax.parse_term("poly_deg((k : Ring[A]), (p : ((Unit) -> Num) -> A)) == (n : Num)"),
   )
   let t6380 = @simp.asm_simp_tac(
-    @list.List([@ringtheory.field_imp_integral_domain()]),
+    @list.List([@ringtheory.thm("FIELD_IMP_INTEGRAL_DOMAIN")]),
   )
   let t6378 = @term_syntax.parse_term("(q : ((Unit) -> Num) -> A)")
   let t6379 = @term_syntax.parse_term("(y : A)")
@@ -61177,7 +59113,7 @@ fn step_339() -> Unit raise {
             @tactics.mp_tac(
               @bool.ispecl(
                 @list.List([@term_syntax.parse_term("(k : Ring[A])"), t6379, t6378]),
-                @ringtheory.poly_deg_mul_x_minus_a(),
+                @ringtheory.thm("POLY_DEG_MUL_X_MINUS_A"),
               ),
             ),
             t6380,
@@ -61241,26 +59177,26 @@ fn step_339() -> Unit raise {
   )
   let t6370 = @meson.asm_meson_tac(@list.List([]))
   let t6371 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([@ringtheory.poly_clauses()])),
+    @simp.rewrite_tac(@list.List([@ringtheory.thm("POLY_CLAUSES")])),
     t6370,
   )
   let t6369 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.ring_polynomial_var(),
-      @ringtheory.ring_polynomial_const(),
+      @ringtheory.thm("RING_POLYNOMIAL_VAR"),
+      @ringtheory.thm("RING_POLYNOMIAL_CONST"),
     ]),
   )
   let t6368 = @simp.rewrite_tac(
-    @list.List([@equal.gsym(@ringtheory.ring_polynomial_v1())]),
+    @list.List([@equal.gsym(@ringtheory.thm("RING_POLYNOMIAL"))]),
   )
-  let t6367 = @tactics.match_mp_tac(@ringtheory.ring_sub_v1())
-  let t6366 = @tactics.match_mp_tac(@ringtheory.ring_mul_rzero())
+  let t6367 = @tactics.match_mp_tac(@ringtheory.thm("RING_SUB"))
+  let t6366 = @tactics.match_mp_tac(@ringtheory.thm("RING_MUL_RZERO"))
   let t6372 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.then_tac(
           @tactics.then_tac(
-            @simp.asm_rewrite_tac(@list.List([@ringtheory.poly_clauses()])),
+            @simp.asm_rewrite_tac(@list.List([@ringtheory.thm("POLY_CLAUSES")])),
             t6366,
           ),
           t6367,
@@ -61380,14 +59316,14 @@ fn step_339() -> Unit raise {
   )
   let t6356 = @simp.asm_rewrite_tac(@list.List([]))
   let t6357 = @tactics.then_tac(
-    @tactics.match_mp_tac(@ringtheory.poly_x_minus_a_in_carrier()),
+    @tactics.match_mp_tac(@ringtheory.thm("POLY_X_MINUS_A_IN_CARRIER")),
     t6356,
   )
   let t6358 = @list.List([
     @tactics.thenl(
       @tactics.conj_tac,
       @list.List([
-        @meson.asm_meson_tac(@list.List([@ringtheory.ring_polynomial_v1()])),
+        @meson.asm_meson_tac(@list.List([@ringtheory.thm("RING_POLYNOMIAL")])),
         t6357,
       ]),
     ),
@@ -61400,10 +59336,10 @@ fn step_339() -> Unit raise {
   let t6353 = @meson.meson_tac(@list.List([]))
   let t6352 = @simp.rewrite_tac(
     @list.List([
-      @ringtheory.ring_divides(),
-      @ringtheory.poly_ring_clauses(),
-      @sets.in_elim_thm(),
-      @sets.subset_univ(),
+      @ringtheory.thm("ring_divides"),
+      @ringtheory.thm("POLY_RING_CLAUSES"),
+      @sets.thm("IN_ELIM_THM"),
+      @sets.thm("SUBSET_UNIV"),
     ]),
   )
   let t6351 = @simp.asm_rewrite_tac(@list.List([]))
@@ -61416,7 +59352,7 @@ fn step_339() -> Unit raise {
           @tactics.mp_tac(
             @bool.ispecl(
               @list.List([@term_syntax.parse_term("(k : Ring[A])"), t6350, t6349]),
-              @ringtheory.poly_divides_x_minus_root(),
+              @ringtheory.thm("POLY_DIVIDES_X_MINUS_ROOT"),
             ),
           ),
           t6351,
@@ -61518,14 +59454,14 @@ fn step_339() -> Unit raise {
   let t6334 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(k : Ring[A])"), t6333, t6332, t6331]),
-      @ringtheory.ring_monomorphism_eq_0(),
+      @ringtheory.thm("RING_MONOMORPHISM_EQ_0"),
     ),
   )
-  let t6329 = @simp.asm_simp_tac(@list.List([@ringtheory.poly_eval_const()]))
+  let t6329 = @simp.asm_simp_tac(@list.List([@ringtheory.thm("POLY_EVAL_CONST")]))
   let t6327 = @simp.asm_rewrite_tac(@list.List([]))
   let t6328 = @list.List([
     @tactics.then_tac(
-      @tactics.match_mp_tac(@ringtheory.poly_compose_homomorphism_const()),
+      @tactics.match_mp_tac(@ringtheory.thm("POLY_COMPOSE_HOMOMORPHISM_CONST")),
       t6327,
     ),
     @tactics.all_tac,
@@ -61582,9 +59518,9 @@ fn step_339() -> Unit raise {
   let t6322 = @list.List([
     @meson.asm_meson_tac(
       @list.List([
-        @ringtheory.ring_homomorphism(),
-        @sets.subset(),
-        @sets.in_image(),
+        @ringtheory.thm("ring_homomorphism"),
+        @sets.thm("SUBSET"),
+        @sets.thm("IN_IMAGE"),
       ]),
     ),
     @tactics.all_tac,
@@ -61710,7 +59646,7 @@ fn step_339() -> Unit raise {
   )
   let t6313 = @list.List([
     @meson.asm_meson_tac(
-      @list.List([@ringtheory.poly_const_0(), @ringtheory.poly_ring_clauses()]),
+      @list.List([@ringtheory.thm("POLY_CONST_0"), @ringtheory.thm("POLY_RING_CLAUSES")]),
     ),
     @tactics.all_tac,
   ])
@@ -61767,7 +59703,7 @@ fn step_339() -> Unit raise {
     @tactics.x_choose_then(@term_syntax.parse_term("(c : A)"))(@tactics.strip_assume_tac),
   )
   let t6307 = @simp.asm_rewrite_tac(@list.List([]))
-  let t6305 = @drule.match_mp(@ringtheory.poly_deg_eq_0())
+  let t6305 = @drule.match_mp(@ringtheory.thm("POLY_DEG_EQ_0"))
   let t6337 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(
@@ -61879,7 +59815,7 @@ fn step_339() -> Unit raise {
   ])
   let t6301 = @class.asm_cases_tac(@term_syntax.parse_term("(n : Num) == 0"))
   let t6300 = @list.List([
-    @simp.asm_rewrite_tac(@list.List([@ringtheory.ring_polynomial_v1()])),
+    @simp.asm_rewrite_tac(@list.List([@ringtheory.thm("RING_POLYNOMIAL")])),
     @tactics.all_tac,
   ])
   let t6299 = @tactics.subgoal_then(
@@ -61969,7 +59905,7 @@ fn step_339() -> Unit raise {
                                                             @tactics.then_tac(
                                                               @tactics.then_tac(
                                                                 @tactics.match_mp_tac(
-                                                                  @arith.num_wf(),
+                                                                  @arith.thm("num_WF"),
                                                                 ),
                                                                 t6293,
                                                               ),
@@ -62084,12 +60020,12 @@ fn step_339() -> Unit raise {
   )
   let t6288 = @simp.asm_rewrite_tac(@list.List([]))
   let t6287 = @simp.rewrite_tac(
-    @list.List([@ringtheory.ring_isomorphism_monomorphism_alt()]),
+    @list.List([@ringtheory.thm("RING_ISOMORPHISM_MONOMORPHISM_ALT")]),
   )
   let t6285 = @simp.asm_rewrite_tac(@list.List([]))
   let t6286 = @list.List([
     @tactics.then_tac(
-      @tactics.match_mp_tac(@ringtheory.ring_homomorphism_poly_rings()),
+      @tactics.match_mp_tac(@ringtheory.thm("RING_HOMOMORPHISM_POLY_RINGS")),
       t6285,
     ),
     @tactics.all_tac,
@@ -62146,8 +60082,8 @@ fn step_339() -> Unit raise {
   let t6280 = @list.List([
     @meson.asm_meson_tac(
       @list.List([
-        field_extension(),
-        @ringtheory.ring_monomorphism_imp_homomorphism(),
+        thm_store.get("field_extension"),
+        @ringtheory.thm("RING_MONOMORPHISM_IMP_HOMOMORPHISM"),
       ]),
     ),
     @tactics.all_tac,
@@ -62157,7 +60093,7 @@ fn step_339() -> Unit raise {
     @tactics.strip_assume_tac,
   )
   let t6278 = @simp.rewrite_tac(
-    @list.List([algebraically_closed_field(), algebraic_extension_alt()]),
+    @list.List([thm_store.get("algebraically_closed_field"), thm_store.get("ALGEBRAIC_EXTENSION_ALT")]),
   )
   let t6475 = @tactics.thenl(
     @tactics.then_tac(
@@ -62199,19 +60135,13 @@ fn step_339() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAICALLY_CLOSED_FIELD_NO_PROPER_ALGEBRAIC_EXTENSION`
-pub fn algebraically_closed_field_no_proper_algebraic_extension() -> @kernel.Thm {
-  thm_store.get("ALGEBRAICALLY_CLOSED_FIELD_NO_PROPER_ALGEBRAIC_EXTENSION")
-}
-
-///|
 /// ALGEBRAICALLY_CLOSED_FIELD_EQ_IRREDUCIBLES
 fn step_340() -> Unit raise {
   let t6594 = @simp.asm_rewrite_tac(
-    @list.List([@ringtheory.ring_divides_zero()]),
+    @list.List([@ringtheory.thm("RING_DIVIDES_ZERO")]),
   )
   let t6593 = @list.List([
-    @simp.asm_simp_tac(@list.List([@ringtheory.ring_homomorphism_poly_eval()])),
+    @simp.asm_simp_tac(@list.List([@ringtheory.thm("RING_HOMOMORPHISM_POLY_EVAL")])),
     @tactics.all_tac,
   ])
   let t6588 = @term_syntax.parse_term("(p : ((Unit) -> Num) -> A)")
@@ -62227,7 +60157,7 @@ fn step_340() -> Unit raise {
         t6589,
         t6588,
       ]),
-      @ringtheory.ring_divides_homomorphic_image(),
+      @ringtheory.thm("RING_DIVIDES_HOMOMORPHIC_IMAGE"),
     ),
   )
   let t6587 = @simp.asm_rewrite_tac(@list.List([]))
@@ -62238,10 +60168,10 @@ fn step_340() -> Unit raise {
   let t6584 = @list.List([
     @meson.asm_meson_tac(
       @list.List([
-        @ringtheory.ring_irreducible(),
-        @ringtheory.ring_polynomial_v1(),
-        @ringtheory.poly_ring_clauses(),
-        @sets.in_elim_thm(),
+        @ringtheory.thm("ring_irreducible"),
+        @ringtheory.thm("RING_POLYNOMIAL"),
+        @ringtheory.thm("POLY_RING_CLAUSES"),
+        @sets.thm("IN_ELIM_THM"),
       ]),
     ),
     @tactics.all_tac,
@@ -62250,7 +60180,7 @@ fn step_340() -> Unit raise {
   let t6583 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(k : Ring[A])"), t6582]),
-      @ringtheory.poly_deg_1_root(),
+      @ringtheory.thm("POLY_DEG_1_ROOT"),
     ),
   )
   let t6581 = @tactics.disch_then(
@@ -62258,8 +60188,8 @@ fn step_340() -> Unit raise {
       @tactics.strip_assume_tac,
     ),
   )
-  let t6579 = @simp.asm_simp_tac(@list.List([@ringtheory.pid_poly_ring()]))
-  let t6578 = @tactics.match_mp_tac(@ringtheory.pid_imp_ufd())
+  let t6579 = @simp.asm_simp_tac(@list.List([@ringtheory.thm("PID_POLY_RING")]))
+  let t6578 = @tactics.match_mp_tac(@ringtheory.thm("PID_IMP_UFD"))
   let t6580 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(
@@ -62274,16 +60204,16 @@ fn step_340() -> Unit raise {
     @tactics.all_tac,
   ])
   let t6577 = @simp.asm_simp_tac(
-    @list.List([@ringtheory.integral_domain_poly_ring()]),
+    @list.List([@ringtheory.thm("INTEGRAL_DOMAIN_POLY_RING")]),
   )
   let t6575 = @term_syntax.parse_term("(p : ((Unit) -> Num) -> A)")
   let t6576 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(poly_ring : (Ring[A], (Unit) -> Bool) -> Ring[((Unit) -> Num) -> A])((k : Ring[A]), (UNIV : (Unit) -> Bool))"), t6575]),
-      @ringtheory.noetherian_domain_irreducible_factor_exists(),
+      @ringtheory.thm("NOETHERIAN_DOMAIN_IRREDUCIBLE_FACTOR_EXISTS"),
     ),
   )
-  let t6573 = @simp.asm_rewrite_tac(@list.List([@ringtheory.poly_deg_const()]))
+  let t6573 = @simp.asm_rewrite_tac(@list.List([@ringtheory.thm("POLY_DEG_CONST")]))
   let t6572 = @tactics.undisch_tac(
     @term_syntax.parse_term("!(poly_deg((k : Ring[A]), (p : ((Unit) -> Num) -> A)) == 0)"),
   )
@@ -62291,7 +60221,7 @@ fn step_340() -> Unit raise {
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.then_tac(
-          @simp.asm_simp_tac(@list.List([@ringtheory.ring_unit_poly_domain()])),
+          @simp.asm_simp_tac(@list.List([@ringtheory.thm("RING_UNIT_POLY_DOMAIN")])),
           @tactics.strip_tac,
         ),
         t6572,
@@ -62350,14 +60280,14 @@ fn step_340() -> Unit raise {
     },
   )
   let t6566 = @meson.asm_meson_tac(
-    @list.List([@ringtheory.poly_deg_0(), @ringtheory.poly_ring_clauses()]),
+    @list.List([@ringtheory.thm("POLY_DEG_0"), @ringtheory.thm("POLY_RING_CLAUSES")]),
   )
   let t6567 = @list.List([
     @tactics.thenl(
       @tactics.conj_tac,
       @list.List([
         @simp.asm_simp_tac(
-          @list.List([@ringtheory.field_imp_integral_domain()]),
+          @list.List([@ringtheory.thm("FIELD_IMP_INTEGRAL_DOMAIN")]),
         ),
         t6566,
       ]),
@@ -62395,7 +60325,7 @@ fn step_340() -> Unit raise {
                                                 @tactics.strip_tac,
                                                 @simp.asm_rewrite_tac(
                                                   @list.List([
-                                                    algebraically_closed_field(),
+                                                    thm_store.get("algebraically_closed_field"),
                                                   ]),
                                                 ),
                                               ),
@@ -62444,26 +60374,26 @@ fn step_340() -> Unit raise {
     t6594,
   )
   let t6562 = @tactics.then_tac(
-    @simp.asm_rewrite_tac(@list.List([@ringtheory.poly_deg_const()])),
+    @simp.asm_rewrite_tac(@list.List([@ringtheory.thm("POLY_DEG_CONST")])),
     @int.arith_tac,
   )
   let t6560 = @meson.asm_meson_tac(
     @list.List([
-      @ringtheory.ring_unit_0(),
-      @ringtheory.integral_domain_imp_nontrivial_ring(),
+      @ringtheory.thm("RING_UNIT_0"),
+      @ringtheory.thm("INTEGRAL_DOMAIN_IMP_NONTRIVIAL_RING"),
     ]),
   )
   let t6561 = @tactics.then_tac(
     @simp.rewrite_tac(
       @list.List([
-        @equal.gsym(@ringtheory.poly_const_0()),
-        @ringtheory.poly_const_eq(),
+        @equal.gsym(@ringtheory.thm("POLY_CONST_0")),
+        @ringtheory.thm("POLY_CONST_EQ"),
       ]),
     ),
     t6560,
   )
   let t6559 = @simp.asm_simp_tac(
-    @list.List([@ringtheory.ring_polynomial_const()]),
+    @list.List([@ringtheory.thm("RING_POLYNOMIAL_CONST")]),
   )
   let t6563 = @list.List([
     @tactics.thenl(
@@ -62471,7 +60401,7 @@ fn step_340() -> Unit raise {
       @list.List([
         @tactics.then_tac(
           @simp.rewrite_tac(
-            @list.List([@equal.gsym(@ringtheory.ring_polynomial_v1())]),
+            @list.List([@equal.gsym(@ringtheory.thm("RING_POLYNOMIAL"))]),
           ),
           t6559,
         ),
@@ -62486,7 +60416,7 @@ fn step_340() -> Unit raise {
   let t6557 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(k : Ring[A])"), t6556, t6555]),
-      @ringtheory.poly_deg_mul_x_minus_a(),
+      @ringtheory.thm("POLY_DEG_MUL_X_MINUS_A"),
     ),
   )
   let t6554 = @simp.asm_rewrite_tac(@list.List([]))
@@ -62494,7 +60424,7 @@ fn step_340() -> Unit raise {
     @term_syntax.parse_term("(p : ((Unit) -> Num) -> A) == poly_mul((k : Ring[A]), poly_sub(k, poly_var(k, one), poly_const(k, (x : A))), (q : ((Unit) -> Num) -> A))"),
   )
   let t6552 = @list.List([
-    @meson.asm_meson_tac(@list.List([@ringtheory.ring_unit()])),
+    @meson.asm_meson_tac(@list.List([@ringtheory.thm("ring_unit")])),
     @tactics.all_tac,
   ])
   let t6551 = @tactics.subgoal_then(
@@ -62550,24 +60480,24 @@ fn step_340() -> Unit raise {
     @tactics.x_choose_then(@term_syntax.parse_term("(u : A)"))(@tactics.strip_assume_tac),
   )
   let t6546 = @simp.asm_simp_tac(
-    @list.List([@ringtheory.ring_unit_poly_domain()]),
+    @list.List([@ringtheory.thm("RING_UNIT_POLY_DOMAIN")]),
   )
   let t6545 = @tactics.undisch_tac(
     @term_syntax.parse_term("ring_unit(poly_ring((k : Ring[A]), UNIV), (q : ((Unit) -> Num) -> A))"),
   )
-  let t6543 = @simp.asm_rewrite_tac(@list.List([@ringtheory.poly_deg_const()]))
+  let t6543 = @simp.asm_rewrite_tac(@list.List([@ringtheory.thm("POLY_DEG_CONST")]))
   let t6541 = @term_syntax.parse_term("(x : A)")
   let t6542 = @tactics.mp_tac(
     @bool.specl(
       @list.List([@term_syntax.parse_term("(k : Ring[A])"), t6541]),
-      @ringtheory.poly_deg_x_minus_a(),
+      @ringtheory.thm("POLY_DEG_X_MINUS_A"),
     ),
   )
   let t6540 = @tactics.disch_then(
     @tactics.x_choose_then(@term_syntax.parse_term("(u : A)"))(@tactics.strip_assume_tac),
   )
   let t6539 = @simp.asm_simp_tac(
-    @list.List([@ringtheory.ring_unit_poly_domain()]),
+    @list.List([@ringtheory.thm("RING_UNIT_POLY_DOMAIN")]),
   )
   let t6544 = @list.List([
     @tactics.then_tac(
@@ -62594,17 +60524,17 @@ fn step_340() -> Unit raise {
   let t6537 = @simp.asm_rewrite_tac(@list.List([]))
   let t6536 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.ring_polynomial_sub(),
-      @ringtheory.ring_polynomial_var(),
-      @ringtheory.ring_polynomial_const(),
-      @ringtheory.poly_var_univ(),
+      @ringtheory.thm("RING_POLYNOMIAL_SUB"),
+      @ringtheory.thm("RING_POLYNOMIAL_VAR"),
+      @ringtheory.thm("RING_POLYNOMIAL_CONST"),
+      @ringtheory.thm("POLY_VAR_UNIV"),
     ]),
   )
   let t6535 = @simp.rewrite_tac(
     @list.List([
-      @ringtheory.poly_ring_clauses(),
-      @sets.in_elim_thm(),
-      @sets.subset_univ(),
+      @ringtheory.thm("POLY_RING_CLAUSES"),
+      @sets.thm("IN_ELIM_THM"),
+      @sets.thm("SUBSET_UNIV"),
     ]),
   )
   let t6530 = @term_syntax.parse_term("(q : ((Unit) -> Num) -> A)")
@@ -62783,16 +60713,16 @@ fn step_340() -> Unit raise {
   )
   let t6519 = @simp.rewrite_tac(
     @list.List([
-      @ringtheory.ring_divides(),
-      @ringtheory.poly_ring_clauses(),
-      @sets.in_elim_thm(),
+      @ringtheory.thm("ring_divides"),
+      @ringtheory.thm("POLY_RING_CLAUSES"),
+      @sets.thm("IN_ELIM_THM"),
     ]),
   )
   let t6518 = @simp.asm_rewrite_tac(
     @list.List([
-      @ringtheory.poly_ring_clauses(),
-      @sets.in_elim_thm(),
-      @sets.subset_univ(),
+      @ringtheory.thm("POLY_RING_CLAUSES"),
+      @sets.thm("IN_ELIM_THM"),
+      @sets.thm("SUBSET_UNIV"),
     ]),
   )
   let t6515 = @term_syntax.parse_term("(p : ((Unit) -> Num) -> A)")
@@ -62800,7 +60730,7 @@ fn step_340() -> Unit raise {
   let t6517 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(k : Ring[A])"), t6516, t6515]),
-      @ringtheory.poly_divides_x_minus_root(),
+      @ringtheory.thm("POLY_DIVIDES_X_MINUS_ROOT"),
     ),
   )
   let t6514 = @tactics.disch_then(
@@ -62808,9 +60738,9 @@ fn step_340() -> Unit raise {
   )
   let t6513 = @simp.asm_rewrite_tac(
     @list.List([
-      @ringtheory.poly_ring_clauses(),
-      @sets.in_elim_thm(),
-      @sets.subset_univ(),
+      @ringtheory.thm("POLY_RING_CLAUSES"),
+      @sets.thm("IN_ELIM_THM"),
+      @sets.thm("SUBSET_UNIV"),
     ]),
   )
   let t6509 = @term_syntax.parse_term("(p : ((Unit) -> Num) -> A)")
@@ -62938,7 +60868,7 @@ fn step_340() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x6499
     },
-    @list.List([algebraically_closed_field()]),
+    @list.List([thm_store.get("algebraically_closed_field")]),
   )
   let t6502 = @tactics.first_assum(fn(
     x6501 : @kernel.Thm,
@@ -63008,8 +60938,8 @@ fn step_340() -> Unit raise {
       }
     })(t6500(x6501))
   })
-  let t6494 = @meson.asm_meson_tac(@list.List([@ringtheory.poly_const_0()]))
-  let t6493 = @simp.asm_simp_tac(@list.List([@ringtheory.field_unit()]))
+  let t6494 = @meson.asm_meson_tac(@list.List([@ringtheory.thm("POLY_CONST_0")]))
+  let t6493 = @simp.asm_simp_tac(@list.List([@ringtheory.thm("FIELD_UNIT")]))
   let t6492 = @simp.asm_rewrite_tac(@list.List([]))
   let t6491 = @tactics.exists_tac(@term_syntax.parse_term("(a : A)"))
   let t6490 = @tactics.disch_then(
@@ -63020,11 +60950,11 @@ fn step_340() -> Unit raise {
   let t6488 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(k : Ring[A])"), t6487]),
-      @ringtheory.poly_deg_eq_0(),
+      @ringtheory.thm("POLY_DEG_EQ_0"),
     ),
   )
   let t6486 = @simp.asm_simp_tac(
-    @list.List([@ringtheory.ring_unit_poly_domain()]),
+    @list.List([@ringtheory.thm("RING_UNIT_POLY_DOMAIN")]),
   )
   let t6485 = @simp.rewrite_tac(@list.List([]))
   let t6495 = @list.List([
@@ -63115,9 +61045,9 @@ fn step_340() -> Unit raise {
   let t6480 = @list.List([
     @meson.asm_meson_tac(
       @list.List([
-        algebraically_closed_field_imp_field(),
-        @ringtheory.field_imp_integral_domain(),
-        @ringtheory.field_imp_nontrivial_ring(),
+        thm_store.get("ALGEBRAICALLY_CLOSED_FIELD_IMP_FIELD"),
+        @ringtheory.thm("FIELD_IMP_INTEGRAL_DOMAIN"),
+        @ringtheory.thm("FIELD_IMP_NONTRIVIAL_RING"),
       ]),
     ),
     @tactics.all_tac,
@@ -63128,14 +61058,14 @@ fn step_340() -> Unit raise {
   )
   let t6478 = @simp.rewrite_tac(
     @list.List([
-      @ringtheory.ring_irreducible(),
-      @ringtheory.poly_ring_clauses(),
-      @sets.in_elim_thm(),
+      @ringtheory.thm("ring_irreducible"),
+      @ringtheory.thm("POLY_RING_CLAUSES"),
+      @sets.thm("IN_ELIM_THM"),
     ]),
   )
   let t6477 = @tactics.x_gen_tac(@term_syntax.parse_term("(p : ((Unit) -> Num) -> A)"))
   let t6476 = @list.List([
-    @meson.asm_meson_tac(@list.List([algebraically_closed_field_imp_field()])),
+    @meson.asm_meson_tac(@list.List([thm_store.get("ALGEBRAICALLY_CLOSED_FIELD_IMP_FIELD")])),
     @tactics.all_tac,
   ])
   let t6596 = @list.List([
@@ -63260,19 +61190,13 @@ fn step_340() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAICALLY_CLOSED_FIELD_EQ_IRREDUCIBLES`
-pub fn algebraically_closed_field_eq_irreducibles() -> @kernel.Thm {
-  thm_store.get("ALGEBRAICALLY_CLOSED_FIELD_EQ_IRREDUCIBLES")
-}
-
-///|
 /// IRREDUCIBLE_ALGEBRAICALLY_CLOSED_FIELD
 fn step_341() -> Unit raise {
   let t6598 = @meson.meson_tac(
     @list.List([
-      @ringtheory.poly_deg_1_imp_irreducible(),
-      @ringtheory.ring_irreducible_in_carrier(),
-      algebraically_closed_field_eq_irreducibles(),
+      @ringtheory.thm("POLY_DEG_1_IMP_IRREDUCIBLE"),
+      @ringtheory.thm("RING_IRREDUCIBLE_IN_CARRIER"),
+      thm_store.get("ALGEBRAICALLY_CLOSED_FIELD_EQ_IRREDUCIBLES"),
     ]),
   )
   thm_store.set("IRREDUCIBLE_ALGEBRAICALLY_CLOSED_FIELD",
@@ -63284,20 +61208,14 @@ fn step_341() -> Unit raise {
 }
 
 ///|
-/// `IRREDUCIBLE_ALGEBRAICALLY_CLOSED_FIELD`
-pub fn irreducible_algebraically_closed_field() -> @kernel.Thm {
-  thm_store.get("IRREDUCIBLE_ALGEBRAICALLY_CLOSED_FIELD")
-}
-
-///|
 /// ALGEBRAICALLY_CLOSED_FIELD_DECOMPOSE
 fn step_342() -> Unit raise {
   let t6639 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.field_imp_integral_domain(),
-      @ringtheory.poly_ring_clauses(),
-      @sets.in_elim_thm(),
-      @sets.subset_univ(),
+      @ringtheory.thm("FIELD_IMP_INTEGRAL_DOMAIN"),
+      @ringtheory.thm("POLY_RING_CLAUSES"),
+      @sets.thm("IN_ELIM_THM"),
+      @sets.thm("SUBSET_UNIV"),
     ]),
   )
   let t6636 = @term_syntax.parse_term("(q : ((Unit) -> Num) -> A)")
@@ -63305,27 +61223,27 @@ fn step_342() -> Unit raise {
   let t6638 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(k : Ring[A])"), t6637, t6636]),
-      @ringtheory.poly_deg_mul_x_minus_a(),
+      @ringtheory.thm("POLY_DEG_MUL_X_MINUS_A"),
     ),
   )
-  let t6633 = @meson.asm_meson_tac(@list.List([@ringtheory.poly_deg_0()]))
+  let t6633 = @meson.asm_meson_tac(@list.List([@ringtheory.thm("POLY_DEG_0")]))
   let t6632 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.ring_polynomial_var(),
-      @ringtheory.ring_polynomial_const(),
+      @ringtheory.thm("RING_POLYNOMIAL_VAR"),
+      @ringtheory.thm("RING_POLYNOMIAL_CONST"),
     ]),
   )
   let t6631 = @simp.rewrite_tac(
-    @list.List([@equal.gsym(@ringtheory.ring_polynomial_v1())]),
+    @list.List([@equal.gsym(@ringtheory.thm("RING_POLYNOMIAL"))]),
   )
-  let t6630 = @tactics.match_mp_tac(@ringtheory.ring_sub_v1())
-  let t6629 = @tactics.match_mp_tac(@ringtheory.ring_mul_rzero())
+  let t6630 = @tactics.match_mp_tac(@ringtheory.thm("RING_SUB"))
+  let t6629 = @tactics.match_mp_tac(@ringtheory.thm("RING_MUL_RZERO"))
   let t6634 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.then_tac(
           @tactics.then_tac(
-            @simp.asm_rewrite_tac(@list.List([@ringtheory.poly_clauses()])),
+            @simp.asm_rewrite_tac(@list.List([@ringtheory.thm("POLY_CLAUSES")])),
             t6629,
           ),
           t6630,
@@ -63445,9 +61363,9 @@ fn step_342() -> Unit raise {
   )
   let t6621 = @simp.asm_rewrite_tac(
     @list.List([
-      @ringtheory.poly_ring_clauses(),
-      @sets.in_elim_thm(),
-      @sets.subset_univ(),
+      @ringtheory.thm("POLY_RING_CLAUSES"),
+      @sets.thm("IN_ELIM_THM"),
+      @sets.thm("SUBSET_UNIV"),
     ]),
   )
   let t6620 = @tactics.exists_tac(@term_syntax.parse_term("(q : ((Unit) -> Num) -> A)"))
@@ -63555,10 +61473,10 @@ fn step_342() -> Unit raise {
   )
   let t6611 = @simp.rewrite_tac(
     @list.List([
-      @ringtheory.ring_divides(),
-      @ringtheory.poly_ring_clauses(),
-      @sets.in_elim_thm(),
-      @sets.subset_univ(),
+      @ringtheory.thm("ring_divides"),
+      @ringtheory.thm("POLY_RING_CLAUSES"),
+      @sets.thm("IN_ELIM_THM"),
+      @sets.thm("SUBSET_UNIV"),
     ]),
   )
   let t6610 = @simp.asm_rewrite_tac(@list.List([]))
@@ -63567,11 +61485,11 @@ fn step_342() -> Unit raise {
   let t6609 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(k : Ring[A])"), t6608, t6607]),
-      @ringtheory.poly_divides_x_minus_root(),
+      @ringtheory.thm("POLY_DIVIDES_X_MINUS_ROOT"),
     ),
   )
   let t6606 = @list.List([
-    @meson.asm_meson_tac(@list.List([algebraically_closed_field()])),
+    @meson.asm_meson_tac(@list.List([thm_store.get("algebraically_closed_field")])),
     @tactics.all_tac,
   ])
   let t6605 = @tactics.subgoal_then(
@@ -63579,7 +61497,7 @@ fn step_342() -> Unit raise {
     @tactics.strip_assume_tac,
   )
   let t6604 = @list.List([
-    @meson.asm_meson_tac(@list.List([algebraically_closed_field_imp_field()])),
+    @meson.asm_meson_tac(@list.List([thm_store.get("ALGEBRAICALLY_CLOSED_FIELD_IMP_FIELD")])),
     @tactics.all_tac,
   ])
   let t6603 = @tactics.subgoal_then(@term_syntax.parse_term("field((k : Ring[A]))"), fn(
@@ -63695,27 +61613,21 @@ fn step_342() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAICALLY_CLOSED_FIELD_DECOMPOSE`
-pub fn algebraically_closed_field_decompose() -> @kernel.Thm {
-  thm_store.get("ALGEBRAICALLY_CLOSED_FIELD_DECOMPOSE")
-}
-
-///|
 /// ALGEBRAICALLY_CLOSED_FIELD_SPLITS
 fn step_343() -> Unit raise {
   let t6736 = @simp.asm_rewrite_tac(
-    @list.List([@ringtheory.poly_const_v1(), @ringtheory.ring_product_v1()]),
+    @list.List([@ringtheory.thm("POLY_CONST"), @ringtheory.thm("RING_PRODUCT")]),
   )
-  let t6735 = @tactics.match_mp_tac(@ringtheory.ring_mul_sym())
+  let t6735 = @tactics.match_mp_tac(@ringtheory.thm("RING_MUL_SYM"))
   let t6734 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.ring_mul_assoc(),
-      @ringtheory.poly_const_v1(),
-      @ringtheory.ring_product_v1(),
+      @ringtheory.thm("RING_MUL_ASSOC"),
+      @ringtheory.thm("POLY_CONST"),
+      @ringtheory.thm("RING_PRODUCT"),
     ]),
   )
   let t6733 = @list.List([
-    @simp.rewrite_tac(@list.List([@ringtheory.poly_ring_clauses()])),
+    @simp.rewrite_tac(@list.List([@ringtheory.thm("POLY_RING_CLAUSES")])),
     @tactics.all_tac,
   ])
   let t6732 = @tactics.subgoal_then(
@@ -63770,9 +61682,9 @@ fn step_343() -> Unit raise {
   let t6728 = @simp.asm_rewrite_tac(@list.List([]))
   let t6726 = @simp.asm_rewrite_tac(@list.List([]))
   let t6725 = @tactics.x_gen_tac(@term_syntax.parse_term("(j : Num)"))
-  let t6724 = @simp.rewrite_tac(@list.List([@iterate.in_numseg()]))
-  let t6723 = @tactics.match_mp_tac(@ringtheory.ring_product_eq())
-  let t6722 = @simp.rewrite_tac(@list.List([@ringtheory.poly_ring_clauses()]))
+  let t6724 = @simp.rewrite_tac(@list.List([@iterate.thm("IN_NUMSEG")]))
+  let t6723 = @tactics.match_mp_tac(@ringtheory.thm("RING_PRODUCT_EQ"))
+  let t6722 = @simp.rewrite_tac(@list.List([@ringtheory.thm("POLY_RING_CLAUSES")]))
   let t6721 = @simp.asm_rewrite_tac(
     @list.List([@int.arith_rule(@term_syntax.parse_term("!(SUC((n : Num)) <= n)"))]),
   )
@@ -63789,7 +61701,7 @@ fn step_343() -> Unit raise {
                       @tactics.then_tac(
                         @simp.rewrite_tac(
                           @list.List([
-                            @ringtheory.ring_product_clauses_numseg_alt(),
+                            @ringtheory.thm("RING_PRODUCT_CLAUSES_NUMSEG_ALT"),
                             @int.arith_rule(@term_syntax.parse_term("1 <= SUC((n : Num))")),
                           ]),
                         ),
@@ -63902,10 +61814,10 @@ fn step_343() -> Unit raise {
   let t6708 = @list.List([
     @meson.asm_meson_tac(
       @list.List([
-        @ringtheory.poly_mul_0(),
-        @ringtheory.ring_polynomial_sub(),
-        @ringtheory.ring_polynomial_const(),
-        @ringtheory.ring_polynomial_var(),
+        @ringtheory.thm("POLY_MUL_0"),
+        @ringtheory.thm("RING_POLYNOMIAL_SUB"),
+        @ringtheory.thm("RING_POLYNOMIAL_CONST"),
+        @ringtheory.thm("RING_POLYNOMIAL_VAR"),
       ]),
     ),
     @tactics.all_tac,
@@ -63983,7 +61895,7 @@ fn step_343() -> Unit raise {
   let t6698 = @simp.asm_rewrite_tac(@list.List([]))
   let t6699 = @list.List([
     @tactics.then_tac(
-      @tactics.match_mp_tac(@ringtheory.poly_x_minus_a_in_carrier()),
+      @tactics.match_mp_tac(@ringtheory.thm("POLY_X_MINUS_A_IN_CARRIER")),
       t6698,
     ),
     @tactics.all_tac,
@@ -64168,24 +62080,24 @@ fn step_343() -> Unit raise {
   let t6678 = @tactics.mp_tac(
     @bool.spec(
       @term_syntax.parse_term("(k : Ring[A])"),
-      algebraically_closed_field_decompose(),
+      thm_store.get("ALGEBRAICALLY_CLOSED_FIELD_DECOMPOSE"),
     ),
   )
-  let t6676 = @meson.asm_meson_tac(@list.List([@ringtheory.poly_const_eq_0()]))
+  let t6676 = @meson.asm_meson_tac(@list.List([@ringtheory.thm("POLY_CONST_EQ_0")]))
   let t6675 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.poly_mul_rid(),
-      @ringtheory.ring_powerseries_const(),
+      @ringtheory.thm("POLY_MUL_RID"),
+      @ringtheory.thm("RING_POWERSERIES_CONST"),
     ]),
   )
   let t6674 = @simp.rewrite_tac(
     @list.List([@int.arith_rule(@term_syntax.parse_term("!(1 <= (i : Num) && i <= 0)"))]),
   )
   let t6673 = @simp.asm_rewrite_tac(
-    @list.List([@ringtheory.poly_const_1(), @ringtheory.poly_ring_v1()]),
+    @list.List([@ringtheory.thm("POLY_CONST_1"), @ringtheory.thm("POLY_RING")]),
   )
   let t6672 = @simp.rewrite_tac(
-    @list.List([@ringtheory.ring_product_clauses_numseg(), @calc_num.arith_eq()]),
+    @list.List([@ringtheory.thm("RING_PRODUCT_CLAUSES_NUMSEG"), @calc_num.thm("ARITH_EQ")]),
   )
   let t6671 = @tactics.disch_then(
     @tactics.conjuncts_then2(
@@ -64284,9 +62196,9 @@ fn step_343() -> Unit raise {
     ),
   )
   let t6664 = @tactics.x_gen_tac(@term_syntax.parse_term("(c : A)"))
-  let t6663 = @tactics.match_mp_tac(@theorems.mono_exists())
+  let t6663 = @tactics.match_mp_tac(@theorems.thm("MONO_EXISTS"))
   let t6662 = @simp.asm_simp_tac(
-    @list.List([@ringtheory.poly_deg_eq_0(), @ringtheory.ring_polynomial_v1()]),
+    @list.List([@ringtheory.thm("POLY_DEG_EQ_0"), @ringtheory.thm("RING_POLYNOMIAL")]),
   )
   let t6677 = @list.List([
     @tactics.then_tac(
@@ -64350,9 +62262,9 @@ fn step_343() -> Unit raise {
     },
     @list.List([@term_syntax.parse_term("(p : ((Unit) -> Num) -> A)"), t6659]),
   )
-  let t6655 = @equal.gsym(@theorems.conj_assoc())
+  let t6655 = @equal.gsym(@theorems.thm("CONJ_ASSOC"))
   let t6656 = @simp.rewrite_tac(
-    @list.List([@equal.gsym(@theorems.imp_conj_alt()), t6655]),
+    @list.List([@equal.gsym(@theorems.thm("IMP_CONJ_ALT")), t6655]),
   )
   let t6654 = @tactics.pop_assum(fn(
     x6651 : @kernel.Thm,
@@ -64406,8 +62318,8 @@ fn step_343() -> Unit raise {
   let t6649 = @list.List([
     @meson.asm_meson_tac(
       @list.List([
-        algebraically_closed_field_imp_field(),
-        @ringtheory.field_imp_integral_domain(),
+        thm_store.get("ALGEBRAICALLY_CLOSED_FIELD_IMP_FIELD"),
+        @ringtheory.thm("FIELD_IMP_INTEGRAL_DOMAIN"),
       ]),
     ),
     @tactics.all_tac,
@@ -64646,19 +62558,13 @@ fn step_343() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAICALLY_CLOSED_FIELD_SPLITS`
-pub fn algebraically_closed_field_splits() -> @kernel.Thm {
-  thm_store.get("ALGEBRAICALLY_CLOSED_FIELD_SPLITS")
-}
-
-///|
 /// ALGEBRAICALLY_CLOSED_FIELD_EQ_SPLITS_ALT
 fn step_344() -> Unit raise {
-  let t6820 = @simp.asm_simp_tac(@list.List([@ringtheory.ring_mul_rzero()]))
+  let t6820 = @simp.asm_simp_tac(@list.List([@ringtheory.thm("RING_MUL_RZERO")]))
   let t6819 = @simp.asm_rewrite_tac(@list.List([]))
-  let t6818 = @simp.asm_simp_tac(@list.List([@ringtheory.ring_sub_refl()]))
+  let t6818 = @simp.asm_simp_tac(@list.List([@ringtheory.thm("RING_SUB_REFL")]))
   let t6817 = @simp.rewrite_tac(
-    @list.List([@iterate.in_numseg(), @arith.le_refl()]),
+    @list.List([@iterate.thm("IN_NUMSEG"), @arith.thm("LE_REFL")]),
   )
   let t6816 = @tactics.exists_tac(@term_syntax.parse_term("1"))
   let t6815 = @tactics.disch_then(fn(
@@ -64691,10 +62597,10 @@ fn step_344() -> Unit raise {
   let t6808 = @term_syntax.parse_term("op_dot_dot(1, poly_deg((k : Ring[A]), (p : ((Unit) -> Num) -> A)))")
   let t6809 = @bool.ispecl(
     @list.List([@term_syntax.parse_term("(k : Ring[A])"), t6808]),
-    @ringtheory.integral_domain_product_eq_0(),
+    @ringtheory.thm("INTEGRAL_DOMAIN_PRODUCT_EQ_0"),
   )
   let t6811 = @drule.match_mp(
-    @simp.rewrite_rule(@list.List([@iterate.finite_numseg()]))(t6809),
+    @simp.rewrite_rule(@list.List([@iterate.thm("FINITE_NUMSEG")]))(t6809),
   )(t6810)
   let t6812 = @tactics.mp_tac(
     @bool.spec(
@@ -64704,11 +62610,11 @@ fn step_344() -> Unit raise {
   )
   let t6806 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.poly_eval_sub(),
-      @ringtheory.ring_polynomial_var(),
-      @ringtheory.ring_polynomial_const(),
-      @ringtheory.poly_eval_var(),
-      @ringtheory.poly_eval_const(),
+      @ringtheory.thm("POLY_EVAL_SUB"),
+      @ringtheory.thm("RING_POLYNOMIAL_VAR"),
+      @ringtheory.thm("RING_POLYNOMIAL_CONST"),
+      @ringtheory.thm("POLY_EVAL_VAR"),
+      @ringtheory.thm("POLY_EVAL_CONST"),
     ]),
   )
   let t6804 = @simp.asm_rewrite_tac(@list.List([]))
@@ -64766,7 +62672,7 @@ fn step_344() -> Unit raise {
     },
   )
   let t6799 = @tactics.x_gen_tac(@term_syntax.parse_term("(j : Num)"))
-  let t6798 = @simp.rewrite_tac(@list.List([@iterate.in_numseg()]))
+  let t6798 = @simp.rewrite_tac(@list.List([@iterate.thm("IN_NUMSEG")]))
   let t6807 = @list.List([
     @tactics.then_tac(
       @tactics.thenl(
@@ -64775,7 +62681,7 @@ fn step_344() -> Unit raise {
             @tactics.then_tac(
               @tactics.then_tac(
                 @tactics.then_tac(
-                  @tactics.match_mp_tac(@ringtheory.ring_product_eq()),
+                  @tactics.match_mp_tac(@ringtheory.thm("RING_PRODUCT_EQ")),
                   t6798,
                 ),
                 t6799,
@@ -64843,10 +62749,10 @@ fn step_344() -> Unit raise {
   )
   let t6792 = @simp.asm_rewrite_tac(@list.List([]))
   let t6791 = @tactics.first_x_assum(@tactics.match_mp_tac)
-  let t6790 = @tactics.match_mp_tac(@ringtheory.poly_x_minus_a_in_carrier())
+  let t6790 = @tactics.match_mp_tac(@ringtheory.thm("POLY_X_MINUS_A_IN_CARRIER"))
   let t6789 = @tactics.repeat_tac(@tactics.strip_tac)
   let t6788 = @simp.asm_rewrite_tac(
-    @list.List([@iterate.finite_numseg(), @iterate.in_numseg()]),
+    @list.List([@iterate.thm("FINITE_NUMSEG"), @iterate.thm("IN_NUMSEG")]),
   )
   let t6793 = @list.List([
     @tactics.then_tac(
@@ -64854,7 +62760,7 @@ fn step_344() -> Unit raise {
         @tactics.then_tac(
           @tactics.then_tac(
             @tactics.then_tac(
-              @tactics.match_mp_tac(@ringtheory.poly_eval_ring_product()),
+              @tactics.match_mp_tac(@ringtheory.thm("POLY_EVAL_RING_PRODUCT")),
               t6788,
             ),
             t6789,
@@ -65001,13 +62907,13 @@ fn step_344() -> Unit raise {
   )
   let t6779 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.poly_eval_mul(),
-      @ringtheory.ring_polynomial_const(),
-      @ringtheory.poly_eval_const(),
+      @ringtheory.thm("POLY_EVAL_MUL"),
+      @ringtheory.thm("RING_POLYNOMIAL_CONST"),
+      @ringtheory.thm("POLY_EVAL_CONST"),
     ]),
   )
   let t6777 = @simp.rewrite_tac(
-    @list.List([@ringtheory.ring_polynomial_v1(), @ringtheory.ring_product_v1()]),
+    @list.List([@ringtheory.thm("RING_POLYNOMIAL"), @ringtheory.thm("RING_PRODUCT")]),
   )
   let t6778 = @list.List([
     @tactics.then_tac(@simp.expand_tac("Q"), t6777),
@@ -65067,7 +62973,7 @@ fn step_344() -> Unit raise {
   )
   let t6771 = @simp.asm_rewrite_tac(@list.List([]))
   let t6770 = @tactics.exists_tac(@term_syntax.parse_term("(a : (Num) -> A)(1)"))
-  let t6768 = @simp.asm_rewrite_tac(@list.List([@arith.le_refl()]))
+  let t6768 = @simp.asm_rewrite_tac(@list.List([@arith.thm("LE_REFL")]))
   let t6769 = @list.List([
     @tactics.then_tac(@tactics.first_x_assum(@tactics.match_mp_tac), t6768),
     @tactics.all_tac,
@@ -65171,7 +63077,7 @@ fn step_344() -> Unit raise {
     },
   )
   let t6759 = @list.List([
-    @simp.asm_simp_tac(@list.List([@ringtheory.field_imp_integral_domain()])),
+    @simp.asm_simp_tac(@list.List([@ringtheory.thm("FIELD_IMP_INTEGRAL_DOMAIN")])),
     @tactics.all_tac,
   ])
   let t6758 = @tactics.subgoal_then(
@@ -65300,12 +63206,12 @@ fn step_344() -> Unit raise {
     })(((x6749 : @kernel.Thm) => @bool.spec(t6748, x6749))(x6750))
   })
   let t6744 = @tactics.x_gen_tac(@term_syntax.parse_term("(p : ((Unit) -> Num) -> A)"))
-  let t6743 = @simp.asm_rewrite_tac(@list.List([algebraically_closed_field()]))
-  let t6741 = @meson.asm_meson_tac(@list.List([@ringtheory.poly_deg_0()]))
-  let t6740 = @tactics.match_mp_tac(algebraically_closed_field_splits())
+  let t6743 = @simp.asm_rewrite_tac(@list.List([thm_store.get("algebraically_closed_field")]))
+  let t6741 = @meson.asm_meson_tac(@list.List([@ringtheory.thm("POLY_DEG_0")]))
+  let t6740 = @tactics.match_mp_tac(thm_store.get("ALGEBRAICALLY_CLOSED_FIELD_SPLITS"))
   let t6739 = @tactics.repeat_tac(@tactics.strip_tac)
   let t6738 = @list.List([
-    @meson.asm_meson_tac(@list.List([algebraically_closed_field_imp_field()])),
+    @meson.asm_meson_tac(@list.List([thm_store.get("ALGEBRAICALLY_CLOSED_FIELD_IMP_FIELD")])),
     @tactics.all_tac,
   ])
   let t6742 = @list.List([
@@ -65402,15 +63308,9 @@ fn step_344() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAICALLY_CLOSED_FIELD_EQ_SPLITS_ALT`
-pub fn algebraically_closed_field_eq_splits_alt() -> @kernel.Thm {
-  thm_store.get("ALGEBRAICALLY_CLOSED_FIELD_EQ_SPLITS_ALT")
-}
-
-///|
 /// ALGEBRAICALLY_CLOSED_FIELD_EQ_SPLITS
 fn step_345() -> Unit raise {
-  let t6828 = @meson.asm_meson_tac(@list.List([@ringtheory.poly_deg_0()]))
+  let t6828 = @meson.asm_meson_tac(@list.List([@ringtheory.thm("POLY_DEG_0")]))
   let t6827 = @tactics.first_x_assum(@tactics.match_mp_tac)
   let t6826 = @simp.asm_rewrite_tac(@list.List([]))
   let t6825 = @tactics.repeat_tac(@tactics.strip_tac)
@@ -65419,7 +63319,7 @@ fn step_345() -> Unit raise {
       @tactics.then_tac(
         @tactics.then_tac(
           @simp.rewrite_tac(
-            @list.List([algebraically_closed_field_eq_splits_alt()]),
+            @list.List([thm_store.get("ALGEBRAICALLY_CLOSED_FIELD_EQ_SPLITS_ALT")]),
           ),
           t6825,
         ),
@@ -65430,10 +63330,10 @@ fn step_345() -> Unit raise {
     t6828,
   )
   let t6824 = @simp.asm_simp_tac(
-    @list.List([algebraically_closed_field_splits()]),
+    @list.List([thm_store.get("ALGEBRAICALLY_CLOSED_FIELD_SPLITS")]),
   )
   let t6823 = @list.List([
-    @meson.asm_meson_tac(@list.List([algebraically_closed_field_imp_field()])),
+    @meson.asm_meson_tac(@list.List([thm_store.get("ALGEBRAICALLY_CLOSED_FIELD_IMP_FIELD")])),
     @tactics.all_tac,
   ])
   let t6830 = @list.List([
@@ -65459,16 +63359,10 @@ fn step_345() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAICALLY_CLOSED_FIELD_EQ_SPLITS`
-pub fn algebraically_closed_field_eq_splits() -> @kernel.Thm {
-  thm_store.get("ALGEBRAICALLY_CLOSED_FIELD_EQ_SPLITS")
-}
-
-///|
 /// SIMPLE_ALGEBRAIC_EXTEND_HOMOMORPHISM
 fn step_346() -> Unit raise {
-  let t7003 = @simp.asm_simp_tac(@list.List([@ringtheory.poly_extend_const()]))
-  let t7002 = @simp.asm_rewrite_tac(@list.List([@ringtheory.poly_const_v1()]))
+  let t7003 = @simp.asm_simp_tac(@list.List([@ringtheory.thm("POLY_EXTEND_CONST")]))
+  let t7002 = @simp.asm_rewrite_tac(@list.List([@ringtheory.thm("POLY_CONST")]))
   let t6998 = @term_syntax.parse_term("(poly_const : (Ring[A], A, (Unit) -> Num) -> A)((k : Ring[A]), (x : A))")
   let t7001 = @tactics.first_x_assum(fn(
     x7000 : @kernel.Thm,
@@ -65560,13 +63454,13 @@ fn step_346() -> Unit raise {
         t6986,
         t6985,
       ]),
-      @ringtheory.ring_homomorphism_epimorphism_factor(),
+      @ringtheory.thm("RING_HOMOMORPHISM_EPIMORPHISM_FACTOR"),
     ),
   )
-  let t6983 = @simp.asm_rewrite_tac(@list.List([@sets.in_univ()]))
+  let t6983 = @simp.asm_rewrite_tac(@list.List([@sets.thm("IN_UNIV")]))
   let t6984 = @list.List([
     @tactics.then_tac(
-      @tactics.match_mp_tac(@ringtheory.ring_homomorphism_poly_extend()),
+      @tactics.match_mp_tac(@ringtheory.thm("RING_HOMOMORPHISM_POLY_EXTEND")),
       t6983,
     ),
     @tactics.all_tac,
@@ -65620,17 +63514,17 @@ fn step_346() -> Unit raise {
       }
     },
   )
-  let t6973 = @simp.asm_rewrite_tac(@list.List([@sets.in_univ()]))
-  let t6972 = @tactics.match_mp_tac(@ringtheory.ring_homomorphism_poly_extend())
+  let t6973 = @simp.asm_rewrite_tac(@list.List([@sets.thm("IN_UNIV")]))
+  let t6972 = @tactics.match_mp_tac(@ringtheory.thm("RING_HOMOMORPHISM_POLY_EXTEND"))
   let t6974 = @tactics.then_tac(
     @tactics.then_tac(
-      @tactics.match_mp_tac(@ringtheory.ring_ideal_ring_kernel()),
+      @tactics.match_mp_tac(@ringtheory.thm("RING_IDEAL_RING_KERNEL")),
       t6972,
     ),
     t6973,
   )
   let t6969 = @simp.asm_rewrite_tac(
-    @list.List([@equal.gsym(@ringtheory.poly_eval())]),
+    @list.List([@equal.gsym(@ringtheory.thm("poly_eval"))]),
   )
   let t6968 = @tactics.disch_then(fn(
     x6965 : @kernel.Thm,
@@ -65695,7 +63589,7 @@ fn step_346() -> Unit raise {
               t6961,
               t6960,
             ]),
-            @ringtheory.poly_extend_evaluate(),
+            @ringtheory.thm("POLY_EXTEND_EVALUATE"),
           ),
         ),
         t6964,
@@ -65706,7 +63600,7 @@ fn step_346() -> Unit raise {
   )
   let t6971 = @list.List([@simp.asm_rewrite_tac(@list.List([])), t6970])
   let t6959 = @simp.rewrite_tac(
-    @list.List([@ringtheory.ring_kernel(), @sets.in_elim_thm()]),
+    @list.List([@ringtheory.thm("ring_kernel"), @sets.thm("IN_ELIM_THM")]),
   )
   let t6975 = @list.List([
     @tactics.thenl(
@@ -65727,7 +63621,7 @@ fn step_346() -> Unit raise {
     ),
     t6974,
   ])
-  let t6958 = @tactics.match_mp_tac(@ringtheory.ideal_generated_minimal())
+  let t6958 = @tactics.match_mp_tac(@ringtheory.thm("IDEAL_GENERATED_MINIMAL"))
   let t6957 = @simp.asm_rewrite_tac(@list.List([]))
   let t6956 = @tactics.exists_tac(@term_syntax.parse_term("(a' : C)"))
   let t6955 = @tactics.disch_then(
@@ -65857,10 +63751,10 @@ fn step_346() -> Unit raise {
   )
   let t6943 = @simp.asm_rewrite_tac(@list.List([]))
   let t6942 = @tactics.mp_tac(
-    @bool.ispec(@term_syntax.parse_term("(l' : Ring[C])"), algebraically_closed_field()),
+    @bool.ispec(@term_syntax.parse_term("(l' : Ring[C])"), thm_store.get("algebraically_closed_field")),
   )
   let t6941 = @list.List([
-    @meson.asm_meson_tac(@list.List([@ringtheory.poly_deg_monomorphic_image()])),
+    @meson.asm_meson_tac(@list.List([@ringtheory.thm("POLY_DEG_MONOMORPHIC_IMAGE")])),
     @tactics.all_tac,
   ])
   let t6976 = @tactics.thenl(
@@ -65959,12 +63853,12 @@ fn step_346() -> Unit raise {
   )
   let t6935 = @meson.asm_meson_tac(
     @list.List([
-      @ringtheory.integral_domain_imp_nontrivial_ring(),
-      @ringtheory.trivial_ring_10(),
+      @ringtheory.thm("INTEGRAL_DOMAIN_IMP_NONTRIVIAL_RING"),
+      @ringtheory.thm("TRIVIAL_RING_10"),
     ]),
   )
   let t6932 = @simp.rewrite_tac(
-    @list.List([@ringtheory.subring_generated_v1()]),
+    @list.List([@ringtheory.thm("SUBRING_GENERATED")]),
   )
   let t6933 = @list.List([@meson.asm_meson_tac(@list.List([])), t6932])
   let t6934 = @list.List([
@@ -66071,10 +63965,10 @@ fn step_346() -> Unit raise {
       }
     },
   )
-  let t6923 = @meson.asm_meson_tac(@list.List([@ringtheory.ring_epimorphism()]))
+  let t6923 = @meson.asm_meson_tac(@list.List([@ringtheory.thm("ring_epimorphism")]))
   let t6924 = @list.List([
     @tactics.then_tac(
-      @tactics.match_mp_tac(@ringtheory.ring_homomorphism_1()),
+      @tactics.match_mp_tac(@ringtheory.thm("RING_HOMOMORPHISM_1")),
       t6923,
     ),
     @tactics.all_tac,
@@ -66130,10 +64024,10 @@ fn step_346() -> Unit raise {
   )
   let t6917 = @meson.meson_tac(@list.List([]))
   let t6916 = @simp.rewrite_tac(
-    @list.List([@ringtheory.ring_kernel(), @sets.in_elim_thm()]),
+    @list.List([@ringtheory.thm("ring_kernel"), @sets.thm("IN_ELIM_THM")]),
   )
   let t6915 = @list.List([
-    @simp.asm_rewrite_tac(@list.List([@ringtheory.ring_1_v1()])),
+    @simp.asm_rewrite_tac(@list.List([@ringtheory.thm("RING_1")])),
     @tactics.all_tac,
   ])
   let t6918 = @list.List([
@@ -66272,7 +64166,7 @@ fn step_346() -> Unit raise {
   })
   let t6904 = @list.List([
     @meson.asm_meson_tac(
-      @list.List([@ringtheory.ideal_generated_sing_eq_carrier()]),
+      @list.List([@ringtheory.thm("IDEAL_GENERATED_SING_EQ_CARRIER")]),
     ),
     @tactics.all_tac,
   ])
@@ -66327,16 +64221,16 @@ fn step_346() -> Unit raise {
   )
   let t6898 = @simp.asm_rewrite_tac(
     @list.List([
-      @ringtheory.poly_ring_clauses(),
-      @equal.gsym(@ringtheory.poly_const_0()),
+      @ringtheory.thm("POLY_RING_CLAUSES"),
+      @equal.gsym(@ringtheory.thm("POLY_CONST_0")),
     ]),
   )
   let t6897 = @tactics.undisch_tac(
     @term_syntax.parse_term("!((m : ((Unit) -> Num) -> A) == ring_0(poly_ring((k : Ring[A]), UNIV)))"),
   )
-  let t6896 = @simp.asm_simp_tac(@list.List([@ringtheory.field_unit()]))
+  let t6896 = @simp.asm_simp_tac(@list.List([@ringtheory.thm("FIELD_UNIT")]))
   let t6895 = @simp.asm_rewrite_tac(
-    @list.List([@ringtheory.ring_unit_poly_const()]),
+    @list.List([@ringtheory.thm("RING_UNIT_POLY_CONST")]),
   )
   let t6894 = @tactics.disch_then(
     @tactics.x_choose_then(@term_syntax.parse_term("(c : A)"))(@tactics.strip_assume_tac),
@@ -66354,7 +64248,7 @@ fn step_346() -> Unit raise {
                   @tactics.mp_tac(
                     @bool.ispecl(
                       @list.List([@term_syntax.parse_term("(k : Ring[A])"), t6892]),
-                      @ringtheory.poly_deg_eq_0(),
+                      @ringtheory.thm("POLY_DEG_EQ_0"),
                     ),
                   ),
                   t6893,
@@ -66468,32 +64362,32 @@ fn step_346() -> Unit raise {
     t6935,
   )
   let t6886 = @simp.asm_rewrite_tac(
-    @list.List([@sets.in_univ(), @ringtheory.ring_0_v1()]),
+    @list.List([@sets.thm("IN_UNIV"), @ringtheory.thm("RING_0")]),
   )
-  let t6885 = @tactics.match_mp_tac(@ringtheory.ring_homomorphism_poly_extend())
+  let t6885 = @tactics.match_mp_tac(@ringtheory.thm("RING_HOMOMORPHISM_POLY_EXTEND"))
   let t6887 = @tactics.then_tac(
     @tactics.then_tac(
-      @tactics.match_mp_tac(@ringtheory.ring_homomorphism_0()),
+      @tactics.match_mp_tac(@ringtheory.thm("RING_HOMOMORPHISM_0")),
       t6885,
     ),
     t6886,
   )
   let t6888 = @list.List([
-    @simp.rewrite_tac(@list.List([@ringtheory.ring_0_v1()])),
+    @simp.rewrite_tac(@list.List([@ringtheory.thm("RING_0")])),
     t6887,
   ])
   let t6884 = @simp.rewrite_tac(
     @list.List([
-      @sets.sing_subset(),
-      @ringtheory.ring_kernel(),
-      @sets.in_elim_thm(),
+      @sets.thm("SING_SUBSET"),
+      @ringtheory.thm("ring_kernel"),
+      @sets.thm("IN_ELIM_THM"),
     ]),
   )
   let t6883 = @simp.asm_rewrite_tac(
-    @list.List([@ringtheory.ideal_generated_0()]),
+    @list.List([@ringtheory.thm("IDEAL_GENERATED_0")]),
   )
   let t6882 = @list.List([
-    @simp.rewrite_tac(@list.List([@ringtheory.ring_0_v1()])),
+    @simp.rewrite_tac(@list.List([@ringtheory.thm("RING_0")])),
     @tactics.all_tac,
   ])
   let t6937 = @list.List([
@@ -66533,8 +64427,8 @@ fn step_346() -> Unit raise {
   let t6880 = @list.List([
     @meson.asm_meson_tac(
       @list.List([
-        @ringtheory.ring_polynomial_v1(),
-        @ringtheory.ring_polynomial_compose(),
+        @ringtheory.thm("RING_POLYNOMIAL"),
+        @ringtheory.thm("RING_POLYNOMIAL_COMPOSE"),
       ]),
     ),
     @tactics.all_tac,
@@ -66589,7 +64483,7 @@ fn step_346() -> Unit raise {
     },
   )
   let t6875 = @list.List([
-    @simp.asm_rewrite_tac(@list.List([@ringtheory.ring_polynomial_v1()])),
+    @simp.asm_rewrite_tac(@list.List([@ringtheory.thm("RING_POLYNOMIAL")])),
     @tactics.all_tac,
   ])
   let t6874 = @tactics.subgoal_then(
@@ -66760,7 +64654,7 @@ fn step_346() -> Unit raise {
   let t6870 = @tactics.disch_then(
     @tactics.x_choose_then(@term_syntax.parse_term("(m : ((Unit) -> Num) -> A)"))(t6869),
   )
-  let t6861 = @simp.rewrite_tac(@list.List([@ringtheory.principal_ideal()]))
+  let t6861 = @simp.rewrite_tac(@list.List([@ringtheory.thm("principal_ideal")]))
   let t6859 = @simp.asm_rewrite_tac(@list.List([]))
   let t6858 = @tactics.first_x_assum(@tactics.match_mp_tac)
   let t6856 = @simp.gen_rewrite_rule(
@@ -66769,7 +64663,7 @@ fn step_346() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x6855
     },
-    @list.List([@ringtheory.pid()]),
+    @list.List([@ringtheory.thm("PID")]),
   )
   let t6860 = @list.List([
     @tactics.then_tac(
@@ -66852,9 +64746,9 @@ fn step_346() -> Unit raise {
       }
     },
   )
-  let t6848 = @meson.asm_meson_tac(@list.List([@ringtheory.ring_epimorphism()]))
+  let t6848 = @meson.asm_meson_tac(@list.List([@ringtheory.thm("ring_epimorphism")]))
   let t6849 = @tactics.then_tac(
-    @tactics.match_mp_tac(@ringtheory.ring_ideal_ring_kernel()),
+    @tactics.match_mp_tac(@ringtheory.thm("RING_IDEAL_RING_KERNEL")),
     t6848,
   )
   let t6847 = @simp.asm_rewrite_tac(@list.List([]))
@@ -66863,7 +64757,7 @@ fn step_346() -> Unit raise {
       @tactics.conj_tac,
       @list.List([
         @tactics.then_tac(
-          @tactics.match_mp_tac(@ringtheory.pid_poly_ring()),
+          @tactics.match_mp_tac(@ringtheory.thm("PID_POLY_RING")),
           t6847,
         ),
         t6849,
@@ -66915,7 +64809,7 @@ fn step_346() -> Unit raise {
     @term_syntax.parse_term("∃ a' : C, IN(a', ring_carrier((l' : Ring[C]))) && SUBSET(ring_kernel((poly_ring((k : Ring[A]), UNIV), subring_generated((l : Ring[B]), INSERT((a : B), IMAGE((f : (A) -> B), ring_carrier(k))))), poly_extend((k, l), f, (v : Unit) => a)), ring_kernel((poly_ring(k, UNIV), l'), poly_extend((k, l'), (g : (A) -> C), (v : Unit) => a')))"),
     @tactics.strip_assume_tac,
   )
-  let t6844 = @simp.simp_tac(@list.List([@sets.subset_refl()]))
+  let t6844 = @simp.simp_tac(@list.List([@sets.thm("SUBSET_REFL")]))
   let t6843 = @simp.asm_rewrite_tac(@list.List([]))
   let t6839 = @term_syntax.parse_term("(a : B)")
   let t6840 = @term_syntax.parse_term("(l : Ring[B])")
@@ -66923,11 +64817,11 @@ fn step_346() -> Unit raise {
   let t6842 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(f : (A) -> B)"), t6841, t6840, t6839]),
-      @ringtheory.image_poly_extend_1(),
+      @ringtheory.thm("IMAGE_POLY_EXTEND_1"),
     ),
   )
   let t6838 = @simp.asm_simp_tac(
-    @list.List([@ringtheory.ring_homomorphism_poly_extend(), @sets.in_univ()]),
+    @list.List([@ringtheory.thm("RING_HOMOMORPHISM_POLY_EXTEND"), @sets.thm("IN_UNIV")]),
   )
   let t6845 = @list.List([
     @tactics.then_tac(
@@ -66936,8 +64830,8 @@ fn step_346() -> Unit raise {
           @tactics.then_tac(
             @simp.rewrite_tac(
               @list.List([
-                @ringtheory.ring_epimorphism(),
-                @ringtheory.ring_homomorphism_into_subring_eq_gen(),
+                @ringtheory.thm("ring_epimorphism"),
+                @ringtheory.thm("RING_HOMOMORPHISM_INTO_SUBRING_EQ_GEN"),
               ]),
             ),
             t6838,
@@ -67000,7 +64894,7 @@ fn step_346() -> Unit raise {
     },
   )
   let t6833 = @list.List([
-    @meson.asm_meson_tac(@list.List([@ringtheory.ring_monomorphism()])),
+    @meson.asm_meson_tac(@list.List([@ringtheory.thm("ring_monomorphism")])),
     @tactics.all_tac,
   ])
   let t6832 = @tactics.subgoal_then(
@@ -67068,12 +64962,6 @@ fn step_346() -> Unit raise {
       t7004,
     ),
   )
-}
-
-///|
-/// `SIMPLE_ALGEBRAIC_EXTEND_HOMOMORPHISM`
-pub fn simple_algebraic_extend_homomorphism() -> @kernel.Thm {
-  thm_store.get("SIMPLE_ALGEBRAIC_EXTEND_HOMOMORPHISM")
 }
 
 ///|
@@ -67283,7 +65171,7 @@ fn step_347() -> Unit raise {
       @list.List[@kernel.Thm],
     ) -> @kernel.Thm raise,
   ) raise = @tactics.then_tac(
-    @tactics.match_mp_tac(subfield_imp_subring_of()),
+    @tactics.match_mp_tac(thm_store.get("SUBFIELD_IMP_SUBRING_OF")),
     t7017,
   )
   let hom_const_tac : (@kernel.Thm) -> ((
@@ -67380,7 +65268,7 @@ fn step_347() -> Unit raise {
             let t7025 = @drule.match_mp(thm)(t7024)
             @tactics.mp_tac(
               @simp.rewrite_rule(
-                @list.List([@bool.conjunct2(@ringtheory.subring_generated_v1())]),
+                @list.List([@bool.conjunct2(@ringtheory.thm("SUBRING_GENERATED"))]),
               )(t7025),
             )
           })
@@ -67392,7 +65280,7 @@ fn step_347() -> Unit raise {
   }
   let t7037 = @list.List([
     @simp.asm_simp_tac(
-      @list.List([@ringtheory.carrier_subring_generated_subring()]),
+      @list.List([@ringtheory.thm("CARRIER_SUBRING_GENERATED_SUBRING")]),
     ),
     @tactics.all_tac,
   ])
@@ -67495,7 +65383,7 @@ fn step_347() -> Unit raise {
     },
   )
   let t7028 = @list.List([
-    @meson.asm_meson_tac(@list.List([@sets.in_image(), @sets.in_unions()])),
+    @meson.asm_meson_tac(@list.List([@sets.thm("IN_IMAGE"), @sets.thm("IN_UNIONS")])),
     @tactics.all_tac,
   ])
   let g0_x0_in_cc_tac : ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -67536,7 +65424,7 @@ fn step_347() -> Unit raise {
     t7037,
   )
   let t7572 = @meson.asm_meson_tac(
-    @list.List([@ringtheory.subring_generated_ring_carrier()]),
+    @list.List([@ringtheory.thm("SUBRING_GENERATED_RING_CARRIER")]),
   )
   let t7571 = @tactics.exists_tac(
     @term_syntax.parse_term("(x : B) => select((y : C) => IN((x, y), (G : ((B, C)) -> Bool)))"),
@@ -67590,10 +65478,10 @@ fn step_347() -> Unit raise {
   })
   let t7561 = @meson.asm_meson_tac(@list.List([]))
   let t7560 = @tactics.x_gen_tac(@term_syntax.parse_term("(z : C)"))
-  let t7559 = @tactics.match_mp_tac(@class.select_unique())
+  let t7559 = @tactics.match_mp_tac(@class.thm("SELECT_UNIQUE"))
   let t7558 = @tactics.conv_tac(@equal.sym_conv)
   let t7557 = @list.List([
-    @meson.asm_meson_tac(@list.List([@sets.in_image(), @pair.fst()])),
+    @meson.asm_meson_tac(@list.List([@sets.thm("IN_IMAGE"), @pair.thm("FST")])),
     @tactics.all_tac,
   ])
   let t7556 = @tactics.subgoal_then(
@@ -67649,7 +65537,7 @@ fn step_347() -> Unit raise {
   let t7551 = @tactics.exists_tac(@term_syntax.parse_term("(x0 : B)"))
   let t7550 = @list.List([
     @meson.asm_meson_tac(
-      @list.List([@sets.subset(), @sets.in_image(), @pair.fst()]),
+      @list.List([@sets.thm("SUBSET"), @sets.thm("IN_IMAGE"), @pair.thm("FST")]),
     ),
     @tactics.all_tac,
   ])
@@ -67721,10 +65609,10 @@ fn step_347() -> Unit raise {
                         @tactics.then_tac(
                           @simp.rewrite_tac(
                             @list.List([
-                              @sets.subset(),
-                              @pair.forall_pair_thm(),
-                              @sets.in_image(),
-                              @pair.pair_eq(),
+                              @sets.thm("SUBSET"),
+                              @pair.thm("FORALL_PAIR_THM"),
+                              @sets.thm("IN_IMAGE"),
+                              @pair.thm("PAIR_EQ"),
                             ]),
                           ),
                           t7545,
@@ -67805,7 +65693,7 @@ fn step_347() -> Unit raise {
   let t7532 = @list.List([
     @tactics.then_tac(
       @tactics.conj_tac,
-      @meson.asm_meson_tac(@list.List([@sets.subset(), @sets.in_image()])),
+      @meson.asm_meson_tac(@list.List([@sets.thm("SUBSET"), @sets.thm("IN_IMAGE")])),
     ),
     @tactics.all_tac,
   ])
@@ -67842,9 +65730,9 @@ fn step_347() -> Unit raise {
     @tactics.all_tac,
   ])
   let t7524 = @tactics.exists_tac(@term_syntax.parse_term("(h' : (B) -> C)"))
-  let t7523 = @tactics.match_mp_tac(@ringtheory.ring_homomorphism_eq())
+  let t7523 = @tactics.match_mp_tac(@ringtheory.thm("RING_HOMOMORPHISM_EQ"))
   let t7521 = @simp.rewrite_tac(
-    @list.List([@ringtheory.subring_generated_by_subring_generated()]),
+    @list.List([@ringtheory.thm("SUBRING_GENERATED_BY_SUBRING_GENERATED")]),
   )
   let t7520 = @tactics.disch_then(fn(
     x7519 : @kernel.Thm,
@@ -68014,22 +65902,22 @@ fn step_347() -> Unit raise {
     ),
     t7530,
   )
-  let t7541 = @meson.asm_meson_tac(@list.List([@sets.subset_trans()]))
+  let t7541 = @meson.asm_meson_tac(@list.List([@sets.thm("SUBSET_TRANS")]))
   let t7512 = @meson.meson_tac(@list.List([]))
   let t7542 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([@sets.in_image(), @pair.pair_eq()])),
+    @simp.rewrite_tac(@list.List([@sets.thm("IN_IMAGE"), @pair.thm("PAIR_EQ")])),
     t7512,
   )
   let t7511 = @meson.asm_meson_tac(
     @list.List([
-      @ringtheory.ring_homomorphism(),
-      @sets.subset(),
-      @sets.in_image(),
+      @ringtheory.thm("ring_homomorphism"),
+      @sets.thm("SUBSET"),
+      @sets.thm("IN_IMAGE"),
     ]),
   )
   let t7510 = @simp.expand_tac("S'")
   let t7509 = @list.List([
-    @meson.asm_meson_tac(@list.List([@sets.subset()])),
+    @meson.asm_meson_tac(@list.List([@sets.thm("SUBSET")])),
     @tactics.all_tac,
   ])
   let t7508 = @tactics.x_gen_tac(@term_syntax.parse_term("(b' : B)"))
@@ -68042,9 +65930,9 @@ fn step_347() -> Unit raise {
               @tactics.then_tac(
                 @simp.rewrite_tac(
                   @list.List([
-                    @sets.subset(),
-                    @sets.forall_in_image(),
-                    @sets.in_cross(),
+                    @sets.thm("SUBSET"),
+                    @sets.thm("FORALL_IN_IMAGE"),
+                    @sets.thm("IN_CROSS"),
                   ]),
                 ),
                 t7508,
@@ -68210,9 +66098,9 @@ fn step_347() -> Unit raise {
     },
   )
   let t7494 = @meson.asm_meson_tac(@list.List([]))
-  let t7493 = @simp.rewrite_tac(@list.List([@sets.in_image(), @pair.pair_eq()]))
+  let t7493 = @simp.rewrite_tac(@list.List([@sets.thm("IN_IMAGE"), @pair.thm("PAIR_EQ")]))
   let t7492 = @tactics.x_gen_tac(@term_syntax.parse_term("(c' : C)"))
-  let t7491 = @tactics.match_mp_tac(@class.select_unique())
+  let t7491 = @tactics.match_mp_tac(@class.thm("SELECT_UNIQUE"))
   let t7495 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(
@@ -68280,11 +66168,11 @@ fn step_347() -> Unit raise {
     @tactics.then_tac(
       @simp.rewrite_tac(
         @list.List([
-          @sets.extension(),
-          @sets.in_image(),
-          @pair.exists_pair_thm(),
-          @pair.fst(),
-          @pair.pair_eq(),
+          @sets.thm("EXTENSION"),
+          @sets.thm("IN_IMAGE"),
+          @pair.thm("EXISTS_PAIR_THM"),
+          @pair.thm("FST"),
+          @pair.thm("PAIR_EQ"),
         ]),
       ),
       t7485,
@@ -68349,14 +66237,14 @@ fn step_347() -> Unit raise {
     @tactics.strip_assume_tac,
   )
   let t7476 = @simp.rewrite_tac(
-    @list.List([@ringtheory.ring_carrier_subring_generated_subset()]),
+    @list.List([@ringtheory.thm("RING_CARRIER_SUBRING_GENERATED_SUBSET")]),
   )
   let t7475 = @meson.asm_meson_tac(
-    @list.List([subfield_of_imp_subset(), @sets.subset()]),
+    @list.List([thm_store.get("SUBFIELD_OF_IMP_SUBSET"), @sets.thm("SUBSET")]),
   )
-  let t7474 = @simp.rewrite_tac(@list.List([@sets.insert_subset()]))
+  let t7474 = @simp.rewrite_tac(@list.List([@sets.thm("INSERT_SUBSET")]))
   let t7473 = @tactics.match_mp_tac(
-    @ringtheory.subring_generated_subset_carrier_subset(),
+    @ringtheory.thm("SUBRING_GENERATED_SUBSET_CARRIER_SUBSET"),
   )
   let t7472 = @list.List([@sets.set_tac(@list.List([])), @tactics.all_tac])
   let t7471 = @tactics.exists_tac(
@@ -68369,7 +66257,7 @@ fn step_347() -> Unit raise {
           @tactics.thenl(
             @tactics.then_tac(
               @tactics.then_tac(
-                @tactics.match_mp_tac(@sets.subset_trans()),
+                @tactics.match_mp_tac(@sets.thm("SUBSET_TRANS")),
                 t7471,
               ),
               @tactics.conj_tac,
@@ -68395,17 +66283,17 @@ fn step_347() -> Unit raise {
     @term_syntax.parse_term("SUBSET(IMAGE(FST, (G : ((B, C)) -> Bool)), (S' : (B) -> Bool)) && SUBSET(S', ring_carrier((l : Ring[B])))"),
     @tactics.strip_assume_tac,
   )
-  let t7466 = @simp.asm_rewrite_tac(@list.List([@sets.in_insert()]))
+  let t7466 = @simp.asm_rewrite_tac(@list.List([@sets.thm("IN_INSERT")]))
   let t7467 = @tactics.then_tac(
-    @tactics.match_mp_tac(@ringtheory.subring_generated_inc_gen()),
+    @tactics.match_mp_tac(@ringtheory.thm("SUBRING_GENERATED_INC_GEN")),
     t7466,
   )
   let t7468 = @list.List([
     @simp.asm_rewrite_tac(
       @list.List([
-        subfield_of(),
-        @ringtheory.subring_subring_generated(),
-        @ringtheory.subring_generated_by_subring_generated(),
+        thm_store.get("subfield_of"),
+        @ringtheory.thm("SUBRING_SUBRING_GENERATED"),
+        @ringtheory.thm("SUBRING_GENERATED_BY_SUBRING_GENERATED"),
       ]),
     ),
     t7467,
@@ -68422,10 +66310,10 @@ fn step_347() -> Unit raise {
     @tactics.strip_assume_tac,
   )
   let t7463 = @meson.asm_meson_tac(
-    @list.List([@ringtheory.ring_monomorphism()]),
+    @list.List([@ringtheory.thm("ring_monomorphism")]),
   )
   let t7462 = @tactics.disch_then(@tactics.match_mp_tac)
-  let t7461 = @simp.asm_rewrite_tac(@list.List([@sets.image_i()]))
+  let t7461 = @simp.asm_rewrite_tac(@list.List([@sets.thm("IMAGE_I")]))
   let t7458 = @term_syntax.parse_term("(a : B)")
   let t7459 = @term_syntax.parse_term("(l : Ring[B])")
   let t7460 = @term_syntax.parse_term("subring_generated((l : Ring[B]), IMAGE(FST, (G : ((B, C)) -> Bool)))")
@@ -68436,7 +66324,7 @@ fn step_347() -> Unit raise {
           @tactics.mp_tac(
             @bool.ispecl(
               @list.List([@term_syntax.parse_term("(I : (B) -> B)"), t7460, t7459, t7458]),
-              field_simple_algebraic_extension_gen(),
+              thm_store.get("FIELD_SIMPLE_ALGEBRAIC_EXTENSION_GEN"),
             ),
           ),
           t7461,
@@ -68505,7 +66393,7 @@ fn step_347() -> Unit raise {
     ),
   )
   let t7451 = @simp.asm_rewrite_tac(
-    @list.List([@sets.image_i(), @trivia.i_def()]),
+    @list.List([@sets.thm("IMAGE_I"), @trivia.thm("I_DEF")]),
   )
   let t7450 = @list.List([
     @simp.asm_rewrite_tac(@list.List([])),
@@ -68526,18 +66414,18 @@ fn step_347() -> Unit raise {
         t7445,
         t7444,
       ]),
-      simple_algebraic_extend_homomorphism(),
+      thm_store.get("SIMPLE_ALGEBRAIC_EXTEND_HOMOMORPHISM"),
     ),
   )
   let t7442 = @meson.asm_meson_tac(
-    @list.List([@ringtheory.field_imp_nontrivial_ring()]),
+    @list.List([@ringtheory.thm("FIELD_IMP_NONTRIVIAL_RING")]),
   )
   let t7441 = @simp.asm_rewrite_tac(@list.List([]))
   let t7443 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.match_mp_tac(
-          @ringtheory.field_ring_homomorphism_monomorphism(),
+          @ringtheory.thm("FIELD_RING_HOMOMORPHISM_MONOMORPHISM"),
         ),
         t7441,
       ),
@@ -68595,7 +66483,7 @@ fn step_347() -> Unit raise {
     },
   )
   let t7434 = @meson.asm_meson_tac(@list.List([]))
-  let t7433 = @meson.asm_meson_tac(@list.List([algebraic_extension()]))
+  let t7433 = @meson.asm_meson_tac(@list.List([thm_store.get("algebraic_extension")]))
   let t7432 = @tactics.disch_then(fn(
     x7430 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -68631,7 +66519,7 @@ fn step_347() -> Unit raise {
           @tactics.mp_tac(
             @bool.ispecl(
               @list.List([@term_syntax.parse_term("(f : (A) -> B)"), t7428, t7427, t7426]),
-              algebraic_over_range(),
+              thm_store.get("ALGEBRAIC_OVER_RANGE"),
             ),
           ),
           t7429,
@@ -68649,7 +66537,7 @@ fn step_347() -> Unit raise {
     @tactics.thenl(
       @tactics.then_tac(
         @tactics.then_tac(
-          @tactics.match_mp_tac(algebraic_over_subring_generated_mono()),
+          @tactics.match_mp_tac(thm_store.get("ALGEBRAIC_OVER_SUBRING_GENERATED_MONO")),
           t7425,
         ),
         @tactics.conj_tac,
@@ -68709,7 +66597,7 @@ fn step_347() -> Unit raise {
   )
   let t7420 = @list.List([
     @simp.asm_simp_tac(
-      @list.List([@ringtheory.carrier_subring_generated_subring()]),
+      @list.List([@ringtheory.thm("CARRIER_SUBRING_GENERATED_SUBRING")]),
     ),
     @tactics.all_tac,
   ])
@@ -68763,11 +66651,11 @@ fn step_347() -> Unit raise {
     },
   )
   let t7412 = @simp.rewrite_tac(
-    @list.List([@trivia.i_def(), @ringtheory.ring_monomorphism_inclusion()]),
+    @list.List([@trivia.thm("I_DEF"), @ringtheory.thm("RING_MONOMORPHISM_INCLUSION")]),
   )
-  let t7413 = @meson.asm_meson_tac(@list.List([subfield_imp_subring_of()]))
+  let t7413 = @meson.asm_meson_tac(@list.List([thm_store.get("SUBFIELD_IMP_SUBRING_OF")]))
   let t7414 = @list.List([
-    @meson.asm_meson_tac(@list.List([subfield_of()])),
+    @meson.asm_meson_tac(@list.List([thm_store.get("subfield_of")])),
     t7413,
     t7412,
   ])
@@ -68787,9 +66675,9 @@ fn step_347() -> Unit raise {
     @term_syntax.parse_term("IN((a : B), IMAGE(FST, (G : ((B, C)) -> Bool)))"),
   )
   let t7408 = @tactics.x_gen_tac(@term_syntax.parse_term("(a : B)"))
-  let t7407 = @simp.rewrite_tac(@list.List([@sets.subset()]))
+  let t7407 = @simp.rewrite_tac(@list.List([@sets.thm("SUBSET")]))
   let t7406 = @list.List([
-    @meson.asm_meson_tac(@list.List([subfield_of_imp_subset()])),
+    @meson.asm_meson_tac(@list.List([thm_store.get("SUBFIELD_OF_IMP_SUBSET")])),
     @tactics.all_tac,
   ])
   let t7570 = @list.List([
@@ -68832,7 +66720,7 @@ fn step_347() -> Unit raise {
                                                                             @simp.rewrite_tac(
                                                                               @list.List([
                                                                                   @equal.gsym(
-                                                                                    @sets.subset_antisym_eq(),
+                                                                                    @sets.thm("SUBSET_ANTISYM_EQ"),
                                                                                   ),
                                                                                 ],
                                                                               ),
@@ -69077,7 +66965,7 @@ fn step_347() -> Unit raise {
   })
   let t7381 = @simp.asm_rewrite_tac(@list.List([]))
   let t7379 = @simp.rewrite_rule(
-    @list.List([@sets.subset(), @sets.forall_in_image()]),
+    @list.List([@sets.thm("SUBSET"), @sets.thm("FORALL_IN_IMAGE")]),
   )
   let t7382 = @list.List([
     @tactics.then_tac(
@@ -69349,7 +67237,7 @@ fn step_347() -> Unit raise {
             @bool.specl(@list.List([@term_syntax.parse_term("(x0 : B)"), t7361]), t7363),
           )(xyin)
           let t7365 = @simp.rewrite_rule(
-            @list.List([@bool.conjunct2(@ringtheory.subring_generated_v1())]),
+            @list.List([@bool.conjunct2(@ringtheory.thm("SUBRING_GENERATED"))]),
           )(t7364)
           @tactics.mp_tac(
             @equal.conv_rule(@equal.depth_conv(@equal.beta_conv), t7365),
@@ -69359,7 +67247,7 @@ fn step_347() -> Unit raise {
     })
     let t7354 = @list.List([
       @simp.asm_simp_tac(
-        @list.List([@ringtheory.carrier_subring_generated_subring()]),
+        @list.List([@ringtheory.thm("CARRIER_SUBRING_GENERATED_SUBRING")]),
       ),
       @tactics.all_tac,
     ])
@@ -69462,7 +67350,7 @@ fn step_347() -> Unit raise {
       },
     )
     let t7342 = @meson.asm_meson_tac(
-      @list.List([@sets.subset(), @sets.in_image()]),
+      @list.List([@sets.thm("SUBSET"), @sets.thm("IN_IMAGE")]),
     )
     let t7341 = @simp.asm_rewrite_tac(@list.List([]))
     let t7343 = @tactics.then_tac(
@@ -69473,7 +67361,7 @@ fn step_347() -> Unit raise {
       t7342,
     )
     let t7340 = @meson.asm_meson_tac(
-      @list.List([@sets.subset(), @sets.in_image()]),
+      @list.List([@sets.thm("SUBSET"), @sets.thm("IN_IMAGE")]),
     )
     let t7339 = @simp.asm_rewrite_tac(@list.List([]))
     let t7344 = @list.List([
@@ -69528,7 +67416,7 @@ fn step_347() -> Unit raise {
     let t7332 = @list.List([
       @tactics.then_tac(
         @tactics.conj_tac,
-        @meson.asm_meson_tac(@list.List([@sets.in_image(), @sets.in_unions()])),
+        @meson.asm_meson_tac(@list.List([@sets.thm("IN_IMAGE"), @sets.thm("IN_UNIONS")])),
       ),
       @tactics.all_tac,
     ])
@@ -69588,12 +67476,12 @@ fn step_347() -> Unit raise {
       t7367,
     )
   }
-  let t7368 = chain_binop_tac(@ringtheory.ring_homomorphism_mul())
+  let t7368 = chain_binop_tac(@ringtheory.thm("RING_HOMOMORPHISM_MUL"))
   let t7369 = @tactics.then_tac(
     @tactics.thenl(
       @tactics.conj_tac,
       @list.List([
-        chain_binop_tac(@ringtheory.ring_homomorphism_add()),
+        chain_binop_tac(@ringtheory.thm("RING_HOMOMORPHISM_ADD")),
         @tactics.all_tac,
       ]),
     ),
@@ -69667,12 +67555,12 @@ fn step_347() -> Unit raise {
       ) raise) raise {
         let xin_1 = x7318
         let t7320 = @drule.match_mp(hom_u_2)(gin_2)
-        let t7321 = @drule.match_mp(@ringtheory.ring_homomorphism_neg())(t7320)
+        let t7321 = @drule.match_mp(@ringtheory.thm("RING_HOMOMORPHISM_NEG"))(t7320)
         let t7322 = @drule.match_mp(
           @bool.spec(@term_syntax.parse_term("(x0 : B)"), t7321),
         )(xin_1)
         let t7323 = @simp.rewrite_rule(
-          @list.List([@bool.conjunct2(@ringtheory.subring_generated_v1())]),
+          @list.List([@bool.conjunct2(@ringtheory.thm("SUBRING_GENERATED"))]),
         )(t7322)
         @tactics.mp_tac(
           @equal.conv_rule(@equal.depth_conv(@equal.beta_conv), t7323),
@@ -69697,11 +67585,11 @@ fn step_347() -> Unit raise {
     @tactics.all_tac,
   ])
   let t7313 = @list.List([
-    hom_const_tac(@ringtheory.ring_homomorphism_1()),
+    hom_const_tac(@ringtheory.thm("RING_HOMOMORPHISM_1")),
     @tactics.all_tac,
   ])
   let t7312 = @list.List([
-    hom_const_tac(@ringtheory.ring_homomorphism_0()),
+    hom_const_tac(@ringtheory.thm("RING_HOMOMORPHISM_0")),
     @tactics.all_tac,
   ])
   let t7310 = @simp.simp_tac(@list.List([]))
@@ -69775,9 +67663,9 @@ fn step_347() -> Unit raise {
         let t7307 = @bool.conjunct1(
           @simp.rewrite_rule(
             @list.List([
-              @ringtheory.ring_homomorphism(),
-              @sets.subset(),
-              @sets.forall_in_image(),
+              @ringtheory.thm("ring_homomorphism"),
+              @sets.thm("SUBSET"),
+              @sets.thm("FORALL_IN_IMAGE"),
             ]),
           )(t7306),
         )
@@ -69893,7 +67781,7 @@ fn step_347() -> Unit raise {
       let s7288 = @equal.land_conv(x7287)
       fn(x7289 : @kernel.Term) -> @kernel.Thm raise { s7288(x7289) }
     },
-    @list.List([@sets.in_image()]),
+    @list.List([@sets.thm("IN_IMAGE")]),
   )
   let t7286 = @tactics.x_gen_tac(@term_syntax.parse_term("(c0 : C)"))
   let t7311 = @list.List([
@@ -69904,7 +67792,7 @@ fn step_347() -> Unit raise {
             @tactics.then_tac(
               @tactics.then_tac(
                 @tactics.then_tac(
-                  @simp.rewrite_tac(@list.List([@sets.subset()])),
+                  @simp.rewrite_tac(@list.List([@sets.thm("SUBSET")])),
                   t7286,
                 ),
                 t7290,
@@ -69945,14 +67833,14 @@ fn step_347() -> Unit raise {
     let sr = x7283
     @simp.rewrite_tac(
       @list.List([
-        @drule.match_mp(@ringtheory.carrier_subring_generated_subring())(sr),
+        @drule.match_mp(@ringtheory.thm("CARRIER_SUBRING_GENERATED_SUBRING"))(sr),
       ]),
     )
   })
   let t7282 = @simp.rewrite_tac(
     @list.List([
-      @ringtheory.ring_homomorphism(),
-      @bool.conjunct2(@ringtheory.subring_generated_v1()),
+      @ringtheory.thm("ring_homomorphism"),
+      @bool.conjunct2(@ringtheory.thm("SUBRING_GENERATED")),
     ]),
   )
   let t7278 = @simp.asm_rewrite_tac(@list.List([]))
@@ -70014,7 +67902,7 @@ fn step_347() -> Unit raise {
         @tactics.then_tac(
           @tactics.then_tac(
             @simp.asm_simp_tac(
-              @list.List([@ringtheory.carrier_subring_generated_subring()]),
+              @list.List([@ringtheory.thm("CARRIER_SUBRING_GENERATED_SUBRING")]),
             ),
             t7270,
           ),
@@ -70030,7 +67918,7 @@ fn step_347() -> Unit raise {
   let t7269 = @tactics.exists_tac(
     @term_syntax.parse_term("(x : B) => select((y : C) => IN((x, y), (G0 : ((B, C)) -> Bool)))"),
   )
-  let t7268 = @tactics.match_mp_tac(@ringtheory.ring_homomorphism_eq())
+  let t7268 = @tactics.match_mp_tac(@ringtheory.thm("RING_HOMOMORPHISM_EQ"))
   let t7267 = @tactics.subgoal_then(
     @term_syntax.parse_term("subring_of(IMAGE(FST, (G0 : ((B, C)) -> Bool)), (l : Ring[B]))"),
     fn(
@@ -70235,13 +68123,13 @@ fn step_347() -> Unit raise {
     let th_2 = x7257
     @meson.meson_tac(@list.List([th_2]))
   })
-  let t7256 = @simp.rewrite_tac(@list.List([@sets.subset(), @sets.in_unions()]))
-  let t7255 = @tactics.match_mp_tac(@sets.image_subset())
+  let t7256 = @simp.rewrite_tac(@list.List([@sets.thm("SUBSET"), @sets.thm("IN_UNIONS")]))
+  let t7255 = @tactics.match_mp_tac(@sets.thm("IMAGE_SUBSET"))
   let t7254 = @simp.asm_rewrite_tac(@list.List([]))
   let t7253 = @tactics.exists_tac(
     @term_syntax.parse_term("IMAGE(FST, (G_w : ((B, C)) -> Bool))"),
   )
-  let t7252 = @tactics.match_mp_tac(@sets.subset_trans())
+  let t7252 = @tactics.match_mp_tac(@sets.thm("SUBSET_TRANS"))
   let t7397 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -70311,16 +68199,16 @@ fn step_347() -> Unit raise {
     ),
     t7259,
   )
-  let t7244 = @simp.asm_simp_tac(@list.List([@ringtheory.field_mul_rinv()]))
+  let t7244 = @simp.asm_simp_tac(@list.List([@ringtheory.thm("FIELD_MUL_RINV")]))
   let t7245 = @list.List([
-    @meson.asm_meson_tac(@list.List([@sets.in_image(), @sets.in_unions()])),
+    @meson.asm_meson_tac(@list.List([@sets.thm("IN_IMAGE"), @sets.thm("IN_UNIONS")])),
     t7244,
   ])
   let t7243 = @tactics.exists_tac(
     @term_syntax.parse_term("ring_inv((l : Ring[B]), (x0 : B))"),
   )
   let t7242 = @list.List([
-    @meson.asm_meson_tac(@list.List([@ringtheory.subring_of(), @sets.subset()])),
+    @meson.asm_meson_tac(@list.List([@ringtheory.thm("subring_of"), @sets.thm("SUBSET")])),
     @tactics.all_tac,
   ])
   let t7241 = @tactics.subgoal_then(
@@ -70374,7 +68262,7 @@ fn step_347() -> Unit raise {
   )
   let t7236 = @simp.asm_rewrite_tac(@list.List([]))
   let t7237 = @list.List([
-    @tactics.then_tac(@tactics.match_mp_tac(in_subfield_inv()), t7236),
+    @tactics.then_tac(@tactics.match_mp_tac(thm_store.get("IN_SUBFIELD_INV")), t7236),
     @tactics.all_tac,
   ])
   let t7235 = @tactics.subgoal_then(
@@ -70477,7 +68365,7 @@ fn step_347() -> Unit raise {
     },
   )
   let t7226 = @list.List([
-    @meson.asm_meson_tac(@list.List([@sets.in_image(), @sets.in_unions()])),
+    @meson.asm_meson_tac(@list.List([@sets.thm("IN_IMAGE"), @sets.thm("IN_UNIONS")])),
     @tactics.all_tac,
   ])
   let t7225 = @tactics.subgoal_then(
@@ -70486,7 +68374,7 @@ fn step_347() -> Unit raise {
   )
   let t7224 = @tactics.x_gen_tac(@term_syntax.parse_term("(x0 : B)"))
   let t7223 = @list.List([
-    @meson.asm_meson_tac(@list.List([@ringtheory.field_nontrivial()])),
+    @meson.asm_meson_tac(@list.List([@ringtheory.thm("FIELD_NONTRIVIAL")])),
     @tactics.all_tac,
   ])
   let t7246 = @tactics.thenl(
@@ -70506,11 +68394,11 @@ fn step_347() -> Unit raise {
                               @tactics.then_tac(
                                 @simp.asm_simp_tac(
                                   @list.List([
-                                    @ringtheory.field(),
+                                    @ringtheory.thm("field"),
                                     @bool.conjunct2(
-                                      @ringtheory.subring_generated_v1(),
+                                      @ringtheory.thm("SUBRING_GENERATED"),
                                     ),
-                                    @ringtheory.carrier_subring_generated_subring(),
+                                    @ringtheory.thm("CARRIER_SUBRING_GENERATED_SUBRING"),
                                   ]),
                                 ),
                                 @tactics.conj_tac,
@@ -70594,7 +68482,7 @@ fn step_347() -> Unit raise {
   ])
   let t7398 = @tactics.thenl(
     @tactics.then_tac(
-      @simp.rewrite_tac(@list.List([subfield_of()])),
+      @simp.rewrite_tac(@list.List([thm_store.get("subfield_of")])),
       @tactics.conj_tac,
     ),
     t7247,
@@ -70648,7 +68536,7 @@ fn step_347() -> Unit raise {
   let t7216 = @meson.asm_meson_tac(@list.List([]))
   let t7400 = @list.List([
     @tactics.then_tac(
-      @simp.rewrite_tac(@list.List([@sets.unions_subset()])),
+      @simp.rewrite_tac(@list.List([@sets.thm("UNIONS_SUBSET")])),
       t7216,
     ),
     t7399,
@@ -70659,7 +68547,7 @@ fn step_347() -> Unit raise {
   ])
   let t7215 = @tactics.repeat_tac(@tactics.conj_tac)
   let t7210 = @simp.asm_rewrite_tac(@list.List([]))
-  let t7209 = @tactics.match_mp_tac(@sets.image_subset())
+  let t7209 = @tactics.match_mp_tac(@sets.thm("IMAGE_SUBSET"))
   let t7208 = @tactics.use_then("CH_ORD", fn(
     x7203 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -70815,7 +68703,7 @@ fn step_347() -> Unit raise {
             @tactics.then_tac(
               @tactics.then_tac(
                 @tactics.then_tac(
-                  @simp.rewrite_tac(@list.List([@sets.in_image()])),
+                  @simp.rewrite_tac(@list.List([@sets.thm("IN_IMAGE")])),
                   t7192,
                 ),
                 t7194,
@@ -70836,7 +68724,7 @@ fn step_347() -> Unit raise {
   let t7212 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
-        @simp.rewrite_tac(@list.List([@sets.forall_in_image()])),
+        @simp.rewrite_tac(@list.List([@sets.thm("FORALL_IN_IMAGE")])),
         t7190,
       ),
       @tactics.disch_tac,
@@ -70872,12 +68760,12 @@ fn step_347() -> Unit raise {
     )
   })
   let t7185 = @simp.rewrite_tac(
-    @list.List([@equal.gsym(@sets.member_not_empty())]),
+    @list.List([@equal.gsym(@sets.thm("MEMBER_NOT_EMPTY"))]),
   )
   let t7213 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(
-        @simp.rewrite_tac(@list.List([@sets.image_eq_empty()])),
+        @simp.rewrite_tac(@list.List([@sets.thm("IMAGE_EQ_EMPTY")])),
         t7185,
       ),
       t7189,
@@ -70886,12 +68774,12 @@ fn step_347() -> Unit raise {
     t7211,
   ])
   let t7184 = @tactics.repeat_tac(@tactics.conj_tac)
-  let t7183 = @tactics.match_mp_tac(@ringtheory.subring_of_unions())
+  let t7183 = @tactics.match_mp_tac(@ringtheory.thm("SUBRING_OF_UNIONS"))
   let t7214 = @list.List([
     @tactics.thenl(
       @tactics.then_tac(
         @tactics.then_tac(
-          @simp.rewrite_tac(@list.List([@sets.image_unions()])),
+          @simp.rewrite_tac(@list.List([@sets.thm("IMAGE_UNIONS")])),
           t7183,
         ),
         t7184,
@@ -70951,15 +68839,15 @@ fn step_347() -> Unit raise {
       }
     },
   )
-  let t7175 = @meson.asm_meson_tac(@list.List([@sets.in_unions()]))
-  let t7174 = @meson.asm_meson_tac(@list.List([@sets.in_unions()]))
+  let t7175 = @meson.asm_meson_tac(@list.List([@sets.thm("IN_UNIONS")]))
+  let t7174 = @meson.asm_meson_tac(@list.List([@sets.thm("IN_UNIONS")]))
   let t7172 = @meson.meson_tac(@list.List([]))
   let t7171 = @simp.rewrite_tac(
     @list.List([
-      @sets.in_image(),
-      @pair.exists_pair_thm(),
-      @pair.fst(),
-      @pair.pair_eq(),
+      @sets.thm("IN_IMAGE"),
+      @pair.thm("EXISTS_PAIR_THM"),
+      @pair.thm("FST"),
+      @pair.thm("PAIR_EQ"),
     ]),
   )
   let t7173 = @list.List([
@@ -71097,9 +68985,9 @@ fn step_347() -> Unit raise {
       }
     },
   )
-  let t7159 = @meson.asm_meson_tac(@list.List([@sets.subset()]))
+  let t7159 = @meson.asm_meson_tac(@list.List([@sets.thm("SUBSET")]))
   let t7160 = @list.List([
-    @tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.in_unions()])), t7159),
+    @tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.thm("IN_UNIONS")])), t7159),
     @tactics.all_tac,
   ])
   let t7158 = @tactics.subgoal_then(
@@ -71445,18 +69333,18 @@ fn step_347() -> Unit raise {
     },
   )
   let t7123 = @tactics.x_gen_tac(@term_syntax.parse_term("(a : A)"))
-  let t7122 = @simp.rewrite_tac(@list.List([@sets.forall_in_image()]))
+  let t7122 = @simp.rewrite_tac(@list.List([@sets.thm("FORALL_IN_IMAGE")]))
   let t7121 = @simp.asm_simp_tac(
-    @list.List([@ringtheory.carrier_subring_generated_subring()]),
+    @list.List([@ringtheory.thm("CARRIER_SUBRING_GENERATED_SUBRING")]),
   )
-  let t7119 = @simp.asm_simp_tac(@list.List([carrier_subfield_of()]))
+  let t7119 = @simp.asm_simp_tac(@list.List([thm_store.get("CARRIER_SUBFIELD_OF")]))
   let t7118 = @tactics.exists_tac(@term_syntax.parse_term("(k : Ring[A])"))
-  let t7117 = @tactics.match_mp_tac(subfield_of_monomorphic_image())
+  let t7117 = @tactics.match_mp_tac(thm_store.get("SUBFIELD_OF_MONOMORPHIC_IMAGE"))
   let t7120 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.then_tac(
-          @tactics.match_mp_tac(subfield_imp_subring_of()),
+          @tactics.match_mp_tac(thm_store.get("SUBFIELD_IMP_SUBRING_OF")),
           t7117,
         ),
         t7118,
@@ -71516,17 +69404,17 @@ fn step_347() -> Unit raise {
   )
   let t7112 = @simp.asm_rewrite_tac(@list.List([]))
   let t7111 = @tactics.exists_tac(@term_syntax.parse_term("(h' : (B) -> C)"))
-  let t7110 = @tactics.match_mp_tac(@ringtheory.ring_homomorphism_eq())
+  let t7110 = @tactics.match_mp_tac(@ringtheory.thm("RING_HOMOMORPHISM_EQ"))
   let t7109 = @tactics.disch_then(
     @tactics.x_choose_then(@term_syntax.parse_term("(h' : (B) -> C)"))(
       @tactics.strip_assume_tac,
     ),
   )
   let t7104 = @simp.asm_rewrite_tac(@list.List([]))
-  let t7103 = @tactics.match_mp_tac(@ringtheory.ring_kernel_0())
-  let t7102 = @simp.rewrite_tac(@list.List([@sets.sing_subset()]))
+  let t7103 = @tactics.match_mp_tac(@ringtheory.thm("RING_KERNEL_0"))
+  let t7102 = @simp.rewrite_tac(@list.List([@sets.thm("SING_SUBSET")]))
   let t7101 = @list.List([
-    @meson.asm_meson_tac(@list.List([@ringtheory.ring_monomorphism_v1()])),
+    @meson.asm_meson_tac(@list.List([@ringtheory.thm("RING_MONOMORPHISM")])),
     @tactics.all_tac,
   ])
   let t7100 = @tactics.subgoal_then(
@@ -71584,7 +69472,7 @@ fn step_347() -> Unit raise {
         @tactics.thenl(
           @tactics.then_tac(
             @simp.rewrite_tac(
-              @list.List([@ringtheory.ring_kernel_to_subring_generated()]),
+              @list.List([@ringtheory.thm("RING_KERNEL_TO_SUBRING_GENERATED")]),
             ),
             t7100,
           ),
@@ -71597,10 +69485,10 @@ fn step_347() -> Unit raise {
     t7104,
   )
   let t7106 = @simp.asm_rewrite_tac(@list.List([]))
-  let t7094 = @simp.asm_simp_tac(@list.List([carrier_subfield_of()]))
+  let t7094 = @simp.asm_simp_tac(@list.List([thm_store.get("CARRIER_SUBFIELD_OF")]))
   let t7093 = @tactics.exists_tac(@term_syntax.parse_term("(k : Ring[A])"))
-  let t7092 = @tactics.match_mp_tac(subfield_of_monomorphic_image())
-  let t7091 = @tactics.match_mp_tac(subfield_imp_subring_of())
+  let t7092 = @tactics.match_mp_tac(thm_store.get("SUBFIELD_OF_MONOMORPHIC_IMAGE"))
+  let t7091 = @tactics.match_mp_tac(thm_store.get("SUBFIELD_IMP_SUBRING_OF"))
   let t7095 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -71630,7 +69518,7 @@ fn step_347() -> Unit raise {
             ) raise) raise {
               let th = x7089
               @simp.simp_tac(
-                @list.List([th, @ringtheory.carrier_subring_generated_subring()]),
+                @list.List([th, @ringtheory.thm("CARRIER_SUBRING_GENERATED_SUBRING")]),
               )
             },
           ),
@@ -71642,10 +69530,10 @@ fn step_347() -> Unit raise {
     ),
     t7094,
   )
-  let t7088 = @simp.asm_rewrite_tac(@list.List([@sets.subset_refl()]))
+  let t7088 = @simp.asm_rewrite_tac(@list.List([@sets.thm("SUBSET_REFL")]))
   let t7096 = @list.List([
     @tactics.then_tac(
-      @tactics.match_mp_tac(@ringtheory.ring_homomorphism_into_subring()),
+      @tactics.match_mp_tac(@ringtheory.thm("RING_HOMOMORPHISM_INTO_SUBRING")),
       t7088,
     ),
     t7095,
@@ -71653,7 +69541,7 @@ fn step_347() -> Unit raise {
   let t7107 = @list.List([
     @tactics.thenl(
       @tactics.then_tac(
-        @simp.rewrite_tac(@list.List([@ringtheory.ring_epimorphism()])),
+        @simp.rewrite_tac(@list.List([@ringtheory.thm("ring_epimorphism")])),
         @tactics.conj_tac,
       ),
       t7096,
@@ -71693,7 +69581,7 @@ fn step_347() -> Unit raise {
                                       t7085,
                                       t7084,
                                     ]),
-                                    @ringtheory.ring_homomorphism_epimorphism_factor(),
+                                    @ringtheory.thm("RING_HOMOMORPHISM_EPIMORPHISM_FACTOR"),
                                   ),
                                 ),
                                 @tactics.ants_tac,
@@ -71727,18 +69615,18 @@ fn step_347() -> Unit raise {
     t7129,
   )
   let t7131 = @sets.set_tac(@list.List([]))
-  let t7083 = @simp.asm_simp_tac(@list.List([carrier_subfield_of()]))
+  let t7083 = @simp.asm_simp_tac(@list.List([thm_store.get("CARRIER_SUBFIELD_OF")]))
   let t7082 = @tactics.exists_tac(@term_syntax.parse_term("(k : Ring[A])"))
   let t7132 = @tactics.then_tac(
     @tactics.then_tac(
-      @tactics.match_mp_tac(subfield_of_monomorphic_image()),
+      @tactics.match_mp_tac(thm_store.get("SUBFIELD_OF_MONOMORPHIC_IMAGE")),
       t7082,
     ),
     t7083,
   )
   let t7081 = @meson.asm_meson_tac(@list.List([]))
   let t7080 = @simp.rewrite_tac(
-    @list.List([@sets.in_elim_thm(), @pair.pair_eq()]),
+    @list.List([@sets.thm("IN_ELIM_THM"), @pair.thm("PAIR_EQ")]),
   )
   let t7133 = @tactics.then_tac(
     @tactics.then_tac(@simp.expand_tac("G0"), t7080),
@@ -71751,10 +69639,10 @@ fn step_347() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x7075
     },
-    @list.List([@ringtheory.ring_homomorphism()]),
+    @list.List([@ringtheory.thm("ring_homomorphism")]),
   )
   let t7072 = @simp.rewrite_rule(
-    @list.List([@sets.subset(), @sets.forall_in_image()]),
+    @list.List([@sets.thm("SUBSET"), @sets.thm("FORALL_IN_IMAGE")]),
   )
   let t7078 = @tactics.first_assum(fn(
     x7077 : @kernel.Thm,
@@ -71824,7 +69712,7 @@ fn step_347() -> Unit raise {
     })(t7076(x7077))
   })
   let t7071 = @simp.asm_rewrite_tac(
-    @list.List([@pair.fst(), @pair.snd(), @sets.in_cross()]),
+    @list.List([@pair.thm("FST"), @pair.thm("SND"), @sets.thm("IN_CROSS")]),
   )
   let t7070 = @tactics.disch_then(
     @tactics.x_choose_then(@term_syntax.parse_term("(a0 : A)"))(
@@ -71833,7 +69721,7 @@ fn step_347() -> Unit raise {
   )
   let t7069 = @tactics.x_gen_tac(@term_syntax.parse_term("(p : (B, C))"))
   let t7068 = @simp.rewrite_tac(
-    @list.List([@sets.subset(), @sets.in_elim_thm(), @sets.in_cross()]),
+    @list.List([@sets.thm("SUBSET"), @sets.thm("IN_ELIM_THM"), @sets.thm("IN_CROSS")]),
   )
   let t7134 = @list.List([
     @tactics.then_tac(
@@ -71865,12 +69753,12 @@ fn step_347() -> Unit raise {
   let t7064 = @meson.meson_tac(@list.List([]))
   let t7063 = @simp.rewrite_tac(
     @list.List([
-      @sets.extension(),
-      @sets.in_image(),
-      @sets.in_elim_thm(),
-      @pair.exists_pair_thm(),
-      @pair.pair_eq(),
-      @pair.fst(),
+      @sets.thm("EXTENSION"),
+      @sets.thm("IN_IMAGE"),
+      @sets.thm("IN_ELIM_THM"),
+      @pair.thm("EXISTS_PAIR_THM"),
+      @pair.thm("PAIR_EQ"),
+      @pair.thm("FST"),
     ]),
   )
   let t7065 = @list.List([
@@ -71928,11 +69816,11 @@ fn step_347() -> Unit raise {
   )
   let t7057 = @meson.asm_meson_tac(@list.List([]))
   let t7056 = @simp.rewrite_tac(
-    @list.List([@sets.in_elim_thm(), @pair.pair_eq()]),
+    @list.List([@sets.thm("IN_ELIM_THM"), @pair.thm("PAIR_EQ")]),
   )
   let t7055 = @simp.expand_tac("G0")
   let t7054 = @tactics.x_gen_tac(@term_syntax.parse_term("(c : C)"))
-  let t7053 = @tactics.match_mp_tac(@class.select_unique())
+  let t7053 = @tactics.match_mp_tac(@class.thm("SELECT_UNIQUE"))
   let t7058 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(
@@ -72007,7 +69895,7 @@ fn step_347() -> Unit raise {
     },
   )
   let t7047 = @list.List([
-    @meson.asm_meson_tac(@list.List([@ringtheory.ring_monomorphism()])),
+    @meson.asm_meson_tac(@list.List([@ringtheory.thm("ring_monomorphism")])),
     @tactics.all_tac,
   ])
   let t7046 = @tactics.subgoal_then(
@@ -72107,19 +69995,19 @@ fn step_347() -> Unit raise {
   let t7040 = @tactics.mp_tac(
     @bool.ispec(
       @term_syntax.parse_term("(G : ((B, C)) -> Bool) => SUBSET(G, CROSS(ring_carrier((l : Ring[B])), ring_carrier((l' : Ring[C])))) && (∀ x : B, ∀ y1 : C, ∀ y2 : C, IN((x, y1), G) && IN((x, y2), G) → y1 == y2) && subfield_of(IMAGE(FST, G), l) && SUBSET(IMAGE((f : (A) -> B), ring_carrier((k : Ring[A]))), IMAGE(FST, G)) && ring_homomorphism((subring_generated(l, IMAGE(FST, G)), l'), (x : B) => select((y : C) => IN((x, y), G))) && (∀ x : A, IN(x, ring_carrier(k)) → select((y : C) => IN((f(x), y), G)) == (g : (A) -> C)(x))"),
-      @wo.zl_subsets_unions_nonempty(),
+      @wo.thm("ZL_SUBSETS_UNIONS_NONEMPTY"),
     ),
   )
   let t7039 = @list.List([
     @meson.asm_meson_tac(
       @list.List([
-        algebraic_extension(),
-        field_extension(),
-        algebraically_closed_field_imp_field(),
-        @ringtheory.field_imp_integral_domain(),
-        @ringtheory.field_ring_homomorphism_monomorphism(),
-        @ringtheory.field_imp_nontrivial_ring(),
-        @ringtheory.ring_monomorphism(),
+        thm_store.get("algebraic_extension"),
+        thm_store.get("field_extension"),
+        thm_store.get("ALGEBRAICALLY_CLOSED_FIELD_IMP_FIELD"),
+        @ringtheory.thm("FIELD_IMP_INTEGRAL_DOMAIN"),
+        @ringtheory.thm("FIELD_RING_HOMOMORPHISM_MONOMORPHISM"),
+        @ringtheory.thm("FIELD_IMP_NONTRIVIAL_RING"),
+        @ringtheory.thm("ring_monomorphism"),
       ]),
     ),
     @tactics.all_tac,
@@ -72150,53 +70038,47 @@ fn step_347() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAIC_CLOSURE_EXTEND_HOMOMORPHISM`
-pub fn algebraic_closure_extend_homomorphism() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_CLOSURE_EXTEND_HOMOMORPHISM")
-}
-
-///|
 /// POLY_SQUAREFREE_ROOT_COUNT_EXPLICIT
 fn step_348() -> Unit raise {
   let t7695 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.ring_sub_v1(),
-      @ringtheory.poly_const_v1(),
-      @ringtheory.poly_var_univ(),
+      @ringtheory.thm("RING_SUB"),
+      @ringtheory.thm("POLY_CONST"),
+      @ringtheory.thm("POLY_VAR_UNIV"),
     ]),
   )
   let t7694 = @simp.rewrite_tac(
-    @list.List([@ringtheory.ring_product_v1(), @ringtheory.ring_divides_refl()]),
+    @list.List([@ringtheory.thm("RING_PRODUCT"), @ringtheory.thm("RING_DIVIDES_REFL")]),
   )
-  let t7693 = @tactics.match_mp_tac(@ringtheory.ring_divides_rmul())
+  let t7693 = @tactics.match_mp_tac(@ringtheory.thm("RING_DIVIDES_RMUL"))
   let t7692 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.ring_sub_v1(),
-      @ringtheory.poly_const_v1(),
-      @ringtheory.poly_var_univ(),
+      @ringtheory.thm("RING_SUB"),
+      @ringtheory.thm("POLY_CONST"),
+      @ringtheory.thm("POLY_VAR_UNIV"),
     ]),
   )
-  let t7691 = @tactics.match_mp_tac(@ringtheory.ring_divides_lmul2())
-  let t7690 = @simp.asm_rewrite_tac(@list.List([@ringtheory.poly_const_v1()]))
-  let t7689 = @tactics.match_mp_tac(@ringtheory.ring_divides_lmul())
+  let t7691 = @tactics.match_mp_tac(@ringtheory.thm("RING_DIVIDES_LMUL2"))
+  let t7690 = @simp.asm_rewrite_tac(@list.List([@ringtheory.thm("POLY_CONST")]))
+  let t7689 = @tactics.match_mp_tac(@ringtheory.thm("RING_DIVIDES_LMUL"))
   let t7688 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.poly_clauses(),
-      @ringtheory.ring_sub_v1(),
-      @ringtheory.poly_const_v1(),
-      @ringtheory.poly_var_univ(),
-      @ringtheory.ring_pow_2(),
+      @ringtheory.thm("POLY_CLAUSES"),
+      @ringtheory.thm("RING_SUB"),
+      @ringtheory.thm("POLY_CONST"),
+      @ringtheory.thm("POLY_VAR_UNIV"),
+      @ringtheory.thm("RING_POW_2"),
     ]),
   )
   let t7687 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.ring_product_clauses(),
-      @iterate.finite_numseg(),
-      @sets.finite_diff(),
-      @sets.finite_insert(),
-      @sets.in_insert(),
-      @sets.in_diff(),
-      @sets.not_in_empty(),
+      @ringtheory.thm("RING_PRODUCT_CLAUSES"),
+      @iterate.thm("FINITE_NUMSEG"),
+      @sets.thm("FINITE_DIFF"),
+      @sets.thm("FINITE_INSERT"),
+      @sets.thm("IN_INSERT"),
+      @sets.thm("IN_DIFF"),
+      @sets.thm("NOT_IN_EMPTY"),
     ]),
   )
   let t7686 = @list.List([
@@ -72382,8 +70264,8 @@ fn step_348() -> Unit raise {
     @tactics.x_gen_tac,
     @list.List([@term_syntax.parse_term("(i : Num)"), t7662]),
   )
-  let t7661 = @simp.rewrite_tac(@list.List([@iterate.finite_numseg()]))
-  let t7660 = @tactics.match_mp_tac(@sets.card_image_inj())
+  let t7661 = @simp.rewrite_tac(@list.List([@iterate.thm("FINITE_NUMSEG")]))
+  let t7660 = @tactics.match_mp_tac(@sets.thm("CARD_IMAGE_INJ"))
   let t7659 = @simp.gen_rewrite_tac(
     fn(
       x7656 : (@kernel.Term) -> @kernel.Thm raise,
@@ -72391,20 +70273,20 @@ fn step_348() -> Unit raise {
       let s7657 = @equal.rand_conv(x7656)
       fn(x7658 : @kernel.Term) -> @kernel.Thm raise { s7657(x7658) }
     },
-    @list.List([@equal.gsym(@iterate.card_numseg_1())]),
+    @list.List([@equal.gsym(@iterate.thm("CARD_NUMSEG_1"))]),
   )
   let t7654 = @simp.asm_rewrite_tac(@list.List([]))
   let t7653 = @tactics.asm_tac(@sets.set_tac)(
-    @list.List([@ringtheory.ring_sub_eq_0()]),
+    @list.List([@ringtheory.thm("RING_SUB_EQ_0")]),
   )
   let t7652 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.integral_domain_mul_eq_0(),
-      @ringtheory.ring_product_v1(),
-      @iterate.finite_numseg(),
-      @ringtheory.integral_domain_product_eq_0(),
-      @ringtheory.field_imp_integral_domain(),
-      algebraically_closed_field_imp_field(),
+      @ringtheory.thm("INTEGRAL_DOMAIN_MUL_EQ_0"),
+      @ringtheory.thm("RING_PRODUCT"),
+      @iterate.thm("FINITE_NUMSEG"),
+      @ringtheory.thm("INTEGRAL_DOMAIN_PRODUCT_EQ_0"),
+      @ringtheory.thm("FIELD_IMP_INTEGRAL_DOMAIN"),
+      thm_store.get("ALGEBRAICALLY_CLOSED_FIELD_IMP_FIELD"),
     ]),
   )
   let t7651 = @tactics.disch_then(fn(
@@ -72455,26 +70337,26 @@ fn step_348() -> Unit raise {
   })
   let t7647 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.poly_eval_const(),
-      @ringtheory.poly_eval_sub(),
-      @ringtheory.poly_eval_var(),
-      @ringtheory.poly_eval_const(),
-      @ringtheory.ring_polynomial_const(),
-      @ringtheory.ring_polynomial_sub(),
-      @ringtheory.ring_polynomial_var(),
+      @ringtheory.thm("POLY_EVAL_CONST"),
+      @ringtheory.thm("POLY_EVAL_SUB"),
+      @ringtheory.thm("POLY_EVAL_VAR"),
+      @ringtheory.thm("POLY_EVAL_CONST"),
+      @ringtheory.thm("RING_POLYNOMIAL_CONST"),
+      @ringtheory.thm("RING_POLYNOMIAL_SUB"),
+      @ringtheory.thm("RING_POLYNOMIAL_VAR"),
     ]),
   )
   let t7646 = @simp.asm_rewrite_tac(
     @list.List([
-      @iterate.finite_numseg(),
-      @equal.gsym(@ringtheory.ring_polynomial_v1()),
+      @iterate.thm("FINITE_NUMSEG"),
+      @equal.gsym(@ringtheory.thm("RING_POLYNOMIAL")),
     ]),
   )
   let t7638 = @drule.part_match(
     fn(x7637 : @kernel.Term) -> @kernel.Term raise {
       @equal.lhand(@kernel.rand(x7637))
     },
-    @ringtheory.poly_eval_ring_product(),
+    @ringtheory.thm("POLY_EVAL_RING_PRODUCT"),
   )
   let t7633 = @tactics.disch_then(fn(
     x7632 : @kernel.Thm,
@@ -72591,16 +70473,16 @@ fn step_348() -> Unit raise {
     }
   })
   let t7624 = @simp.rewrite_tac(
-    @list.List([@ringtheory.ring_polynomial_v1(), @ringtheory.ring_product_v1()]),
+    @list.List([@ringtheory.thm("RING_POLYNOMIAL"), @ringtheory.thm("RING_PRODUCT")]),
   )
   let t7623 = @simp.asm_rewrite_tac(
-    @list.List([@ringtheory.ring_polynomial_const()]),
+    @list.List([@ringtheory.thm("RING_POLYNOMIAL_CONST")]),
   )
   let t7616 = @drule.part_match(
     fn(x7615 : @kernel.Term) -> @kernel.Term raise {
       @equal.lhand(@kernel.rand(x7615))
     },
-    @ringtheory.poly_eval_mul(),
+    @ringtheory.thm("POLY_EVAL_MUL"),
   )
   let t7611 = @simp.rewrite_tac(@list.List([]))
   let t7607 = @term_syntax.parse_term("(p : ((Unit) -> Num) -> A) => poly_eval((k : Ring[A]), p, (x : A))")
@@ -72697,8 +70579,8 @@ fn step_348() -> Unit raise {
                                   @tactics.then_tac(
                                     @simp.rewrite_tac(
                                       @list.List([
-                                        @sets.extension(),
-                                        @sets.in_elim_thm(),
+                                        @sets.thm("EXTENSION"),
+                                        @sets.thm("IN_ELIM_THM"),
                                       ]),
                                     ),
                                     t7600,
@@ -73432,19 +71314,19 @@ fn step_348() -> Unit raise {
     @tactics.x_gen_tac,
     @list.List([@term_syntax.parse_term("(c : A)"), t7581]),
   )
-  let t7579 = @simp.rewrite_tac(@list.List([@theorems.left_imp_exists_thm()]))
+  let t7579 = @simp.rewrite_tac(@list.List([@theorems.thm("LEFT_IMP_EXISTS_THM")]))
   let t7580 = @list.List([
-    @meson.asm_meson_tac(@list.List([@ringtheory.poly_ring_v1()])),
+    @meson.asm_meson_tac(@list.List([@ringtheory.thm("POLY_RING")])),
     t7579,
   ])
   let t7578 = @simp.asm_rewrite_tac(
-    @list.List([@equal.gsym(@iterate.in_numseg())]),
+    @list.List([@equal.gsym(@iterate.thm("IN_NUMSEG"))]),
   )
   let t7576 = @term_syntax.parse_term("(p : ((Unit) -> Num) -> A)")
   let t7577 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(k : Ring[A])"), t7576]),
-      algebraically_closed_field_splits(),
+      thm_store.get("ALGEBRAICALLY_CLOSED_FIELD_SPLITS"),
     ),
   )
   let t7696 = @tactics.then_tac(
@@ -73558,27 +71440,21 @@ fn step_348() -> Unit raise {
 }
 
 ///|
-/// `POLY_SQUAREFREE_ROOT_COUNT_EXPLICIT`
-pub fn poly_squarefree_root_count_explicit() -> @kernel.Thm {
-  thm_store.get("POLY_SQUAREFREE_ROOT_COUNT_EXPLICIT")
-}
-
-///|
 /// POLY_SQUAREFREE_ROOT_COUNT
 fn step_349() -> Unit raise {
   let t7721 = @simp.asm_simp_tac(
     @list.List([
-      algebraically_closed_field_imp_field(),
-      @ringtheory.field_imp_integral_domain(),
-      @ringtheory.field_imp_nontrivial_ring(),
-      @calc_num.arith_eq(),
-      @bool.conjunct2(@ringtheory.poly_ring_clauses()),
-      @ringtheory.poly_deg_x_minus_a(),
+      thm_store.get("ALGEBRAICALLY_CLOSED_FIELD_IMP_FIELD"),
+      @ringtheory.thm("FIELD_IMP_INTEGRAL_DOMAIN"),
+      @ringtheory.thm("FIELD_IMP_NONTRIVIAL_RING"),
+      @calc_num.thm("ARITH_EQ"),
+      @bool.conjunct2(@ringtheory.thm("POLY_RING_CLAUSES")),
+      @ringtheory.thm("POLY_DEG_X_MINUS_A"),
     ]),
   )
   let t7718 = @drule.match_mp(
-    @simp.rewrite_rule(@list.List([@theorems.imp_conj_alt()]))(
-      @ringtheory.poly_deg_unit(),
+    @simp.rewrite_rule(@list.List([@theorems.thm("IMP_CONJ_ALT")]))(
+      @ringtheory.thm("POLY_DEG_UNIT"),
     ),
   )
   let t7720 = @tactics.disch_then(fn(
@@ -73651,19 +71527,19 @@ fn step_349() -> Unit raise {
   })
   let t7714 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.poly_clauses(),
-      @ringtheory.ring_sub_v1(),
-      @ringtheory.poly_const_v1(),
-      @ringtheory.poly_var_univ(),
+      @ringtheory.thm("POLY_CLAUSES"),
+      @ringtheory.thm("RING_SUB"),
+      @ringtheory.thm("POLY_CONST"),
+      @ringtheory.thm("POLY_VAR_UNIV"),
     ]),
   )
   let t7713 = @simp.asm_rewrite_tac(
     @list.List([
-      @bool.conjunct2(@ringtheory.poly_ring_clauses()),
-      @class.not_imp(),
+      @bool.conjunct2(@ringtheory.thm("POLY_RING_CLAUSES")),
+      @class.thm("NOT_IMP"),
     ]),
   )
-  let t7709 = @simp.rewrite_rule(@list.List([@ringtheory.ring_squarefree()]))
+  let t7709 = @simp.rewrite_rule(@list.List([@ringtheory.thm("ring_squarefree")]))
   let t7706 = @term_syntax.parse_term("poly_sub((k : Ring[A]), poly_var(k, one), poly_const(k, (a : A)))")
   let t7710 = @tactics.conjuncts_then2(
     fn(
@@ -73807,14 +71683,14 @@ fn step_349() -> Unit raise {
   let t7699 = @tactics.x_gen_tac(@term_syntax.parse_term("(a : A)"))
   let t7698 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.ring_squarefree_in_carrier(),
-      @ringtheory.ring_squarefree_imp_nonzero(),
-      @ringtheory.field_imp_nontrivial_ring(),
-      algebraically_closed_field_imp_field(),
-      @ringtheory.trivial_poly_ring(),
+      @ringtheory.thm("RING_SQUAREFREE_IN_CARRIER"),
+      @ringtheory.thm("RING_SQUAREFREE_IMP_NONZERO"),
+      @ringtheory.thm("FIELD_IMP_NONTRIVIAL_RING"),
+      thm_store.get("ALGEBRAICALLY_CLOSED_FIELD_IMP_FIELD"),
+      @ringtheory.thm("TRIVIAL_POLY_RING"),
     ]),
   )
-  let t7697 = @tactics.match_mp_tac(poly_squarefree_root_count_explicit())
+  let t7697 = @tactics.match_mp_tac(thm_store.get("POLY_SQUAREFREE_ROOT_COUNT_EXPLICIT"))
   let t7722 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -73855,29 +71731,23 @@ fn step_349() -> Unit raise {
 }
 
 ///|
-/// `POLY_SQUAREFREE_ROOT_COUNT`
-pub fn poly_squarefree_root_count() -> @kernel.Thm {
-  thm_store.get("POLY_SQUAREFREE_ROOT_COUNT")
-}
-
-///|
 /// POLY_SQUAREFREE_ROOT_COUNT_EQ
 fn step_350() -> Unit raise {
   let t7723 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.poly_root_count_imp_squarefree(),
-      algebraically_closed_field_imp_field(),
+      @ringtheory.thm("POLY_ROOT_COUNT_IMP_SQUAREFREE"),
+      thm_store.get("ALGEBRAICALLY_CLOSED_FIELD_IMP_FIELD"),
     ]),
   )
   let t7724 = @list.List([
     @simp.asm_simp_tac(
       @list.List([
-        poly_squarefree_root_count(),
-        @ringtheory.ring_squarefree_in_carrier(),
-        @ringtheory.ring_squarefree_imp_nonzero(),
-        @ringtheory.field_imp_nontrivial_ring(),
-        algebraically_closed_field_imp_field(),
-        @ringtheory.trivial_poly_ring(),
+        thm_store.get("POLY_SQUAREFREE_ROOT_COUNT"),
+        @ringtheory.thm("RING_SQUAREFREE_IN_CARRIER"),
+        @ringtheory.thm("RING_SQUAREFREE_IMP_NONZERO"),
+        @ringtheory.thm("FIELD_IMP_NONTRIVIAL_RING"),
+        thm_store.get("ALGEBRAICALLY_CLOSED_FIELD_IMP_FIELD"),
+        @ringtheory.thm("TRIVIAL_POLY_RING"),
       ]),
     ),
     t7723,
@@ -73895,25 +71765,19 @@ fn step_350() -> Unit raise {
 }
 
 ///|
-/// `POLY_SQUAREFREE_ROOT_COUNT_EQ`
-pub fn poly_squarefree_root_count_eq() -> @kernel.Thm {
-  thm_store.get("POLY_SQUAREFREE_ROOT_COUNT_EQ")
-}
-
-///|
 /// POLY_SQUAREFREE_EXPLICIT_EQ
 fn step_351() -> Unit raise {
   let t7751 = @simp.asm_rewrite_tac(@list.List([]))
-  let t7750 = @tactics.match_mp_tac(poly_squarefree_root_count_explicit())
+  let t7750 = @tactics.match_mp_tac(thm_store.get("POLY_SQUAREFREE_ROOT_COUNT_EXPLICIT"))
   let t7749 = @simp.asm_simp_tac(
-    @list.List([algebraically_closed_field_imp_field()]),
+    @list.List([thm_store.get("ALGEBRAICALLY_CLOSED_FIELD_IMP_FIELD")]),
   )
   let t7752 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.then_tac(
           @tactics.strip_tac,
-          @tactics.match_mp_tac(@ringtheory.poly_root_count_imp_squarefree()),
+          @tactics.match_mp_tac(@ringtheory.thm("POLY_ROOT_COUNT_IMP_SQUAREFREE")),
         ),
         t7749,
       ),
@@ -73923,17 +71787,17 @@ fn step_351() -> Unit raise {
   )
   let t7748 = @simp.asm_simp_tac(
     @list.List([
-      algebraically_closed_field_imp_field(),
-      @ringtheory.poly_deg_x_minus_a(),
-      @ringtheory.field_imp_integral_domain(),
-      @ringtheory.field_imp_nontrivial_ring(),
-      @calc_num.arith_eq(),
-      @bool.conjunct2(@ringtheory.poly_ring_clauses()),
+      thm_store.get("ALGEBRAICALLY_CLOSED_FIELD_IMP_FIELD"),
+      @ringtheory.thm("POLY_DEG_X_MINUS_A"),
+      @ringtheory.thm("FIELD_IMP_INTEGRAL_DOMAIN"),
+      @ringtheory.thm("FIELD_IMP_NONTRIVIAL_RING"),
+      @calc_num.thm("ARITH_EQ"),
+      @bool.conjunct2(@ringtheory.thm("POLY_RING_CLAUSES")),
     ]),
   )
   let t7745 = @drule.match_mp(
-    @simp.rewrite_rule(@list.List([@theorems.imp_conj_alt()]))(
-      @ringtheory.poly_deg_unit(),
+    @simp.rewrite_rule(@list.List([@theorems.thm("IMP_CONJ_ALT")]))(
+      @ringtheory.thm("POLY_DEG_UNIT"),
     ),
   )
   let t7747 = @tactics.disch_then(fn(
@@ -74006,19 +71870,19 @@ fn step_351() -> Unit raise {
   })
   let t7741 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.poly_clauses(),
-      @ringtheory.ring_sub_v1(),
-      @ringtheory.poly_const_v1(),
-      @ringtheory.poly_var_univ(),
+      @ringtheory.thm("POLY_CLAUSES"),
+      @ringtheory.thm("RING_SUB"),
+      @ringtheory.thm("POLY_CONST"),
+      @ringtheory.thm("POLY_VAR_UNIV"),
     ]),
   )
   let t7740 = @simp.asm_rewrite_tac(
     @list.List([
-      @bool.conjunct2(@ringtheory.poly_ring_clauses()),
-      @class.not_imp(),
+      @bool.conjunct2(@ringtheory.thm("POLY_RING_CLAUSES")),
+      @class.thm("NOT_IMP"),
     ]),
   )
-  let t7736 = @simp.rewrite_rule(@list.List([@ringtheory.ring_squarefree()]))
+  let t7736 = @simp.rewrite_rule(@list.List([@ringtheory.thm("ring_squarefree")]))
   let t7733 = @term_syntax.parse_term("poly_sub((k : Ring[A]), poly_var(k, one), poly_const(k, (a : A)))")
   let t7737 = @tactics.conjuncts_then2(
     fn(
@@ -74173,11 +72037,11 @@ fn step_351() -> Unit raise {
                       @tactics.disch_tac,
                       @simp.asm_simp_tac(
                         @list.List([
-                          @ringtheory.ring_squarefree_in_carrier(),
-                          @ringtheory.ring_squarefree_imp_nonzero(),
-                          @ringtheory.field_imp_nontrivial_ring(),
-                          @ringtheory.trivial_poly_ring(),
-                          algebraically_closed_field_imp_field(),
+                          @ringtheory.thm("RING_SQUAREFREE_IN_CARRIER"),
+                          @ringtheory.thm("RING_SQUAREFREE_IMP_NONZERO"),
+                          @ringtheory.thm("FIELD_IMP_NONTRIVIAL_RING"),
+                          @ringtheory.thm("TRIVIAL_POLY_RING"),
+                          thm_store.get("ALGEBRAICALLY_CLOSED_FIELD_IMP_FIELD"),
                         ]),
                       ),
                     ),
@@ -74212,24 +72076,18 @@ fn step_351() -> Unit raise {
 }
 
 ///|
-/// `POLY_SQUAREFREE_EXPLICIT_EQ`
-pub fn poly_squarefree_explicit_eq() -> @kernel.Thm {
-  thm_store.get("POLY_SQUAREFREE_EXPLICIT_EQ")
-}
-
-///|
 /// ALGEBRAIC_CLOSURE_EXISTS_ID
 fn step_352() -> Unit raise {
   let t8080 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
   let t8079 = @tactics.rule_assum_tac(
     @simp.rewrite_rule(
       @list.List([
-        field_extension(),
-        finite_extension(),
-        @ringtheory.ring_isomorphism_v1(),
-        @ringtheory.ring_monomorphism(),
-        @sets.image_i(),
-        @ringtheory.ring_homomorphism(),
+        thm_store.get("field_extension"),
+        thm_store.get("finite_extension"),
+        @ringtheory.thm("RING_ISOMORPHISM"),
+        @ringtheory.thm("ring_monomorphism"),
+        @sets.thm("IMAGE_I"),
+        @ringtheory.thm("ring_homomorphism"),
       ]),
     ),
   )
@@ -74302,7 +72160,7 @@ fn step_352() -> Unit raise {
       }
     })(((x8076 : @kernel.Thm) => @bool.spec(t8075, x8076))(x8077))
   })
-  let t8071 = @simp.rewrite_tac(@list.List([@class.not_exists_thm()]))
+  let t8071 = @simp.rewrite_tac(@list.List([@class.thm("NOT_EXISTS_THM")]))
   let t8068 = @simp.gen_rewrite_rule(
     fn(
       x8065 : (@kernel.Term) -> @kernel.Thm raise,
@@ -74310,7 +72168,7 @@ fn step_352() -> Unit raise {
       let s8066 = @equal.rand_conv(x8065)
       fn(x8067 : @kernel.Term) -> @kernel.Thm raise { s8066(x8067) }
     },
-    @list.List([@sets.in_image()]),
+    @list.List([@sets.thm("IN_IMAGE")]),
   )
   let t8070 = @tactics.first_x_assum(fn(
     x8069 : @kernel.Thm,
@@ -74450,9 +72308,9 @@ fn step_352() -> Unit raise {
     })(((x8059 : @kernel.Thm) => @bool.spec(t8058, x8059))(x8060))
   })
   let t8054 = @simp.rewrite_tac(
-    @list.List([@sets.subset(), @sets.forall_in_image(), @trivia.i_thm()]),
+    @list.List([@sets.thm("SUBSET"), @sets.thm("FORALL_IN_IMAGE"), @trivia.thm("I_THM")]),
   )
-  let t8051 = @drule.match_mp(field_extension_imp_subset())
+  let t8051 = @drule.match_mp(thm_store.get("FIELD_EXTENSION_IMP_SUBSET"))
   let t8053 = @tactics.disch_then(fn(
     x8052 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -74523,22 +72381,22 @@ fn step_352() -> Unit raise {
   })
   let t8045 = @meson.asm_meson_tac(
     @list.List([
-      @trivia.i_o_id(),
-      algebraic_extension(),
-      algebraic_extension_trans(),
+      @trivia.thm("I_O_ID"),
+      thm_store.get("algebraic_extension"),
+      thm_store.get("ALGEBRAIC_EXTENSION_TRANS"),
     ]),
   )
   let t8044 = @simp.asm_simp_tac(
     @list.List([
-      finite_imp_algebraic_extension(),
-      algebraic_extension_isomorphism(),
+      thm_store.get("FINITE_IMP_ALGEBRAIC_EXTENSION"),
+      thm_store.get("ALGEBRAIC_EXTENSION_ISOMORPHISM"),
     ]),
   )
   let t8043 = @tactics.exists_tac(
     @term_syntax.parse_term("(m : Ring[(((Unit) -> Num) -> A) -> Bool])"),
   )
-  let t8042 = @tactics.match_mp_tac(algebraic_extension_trans())
-  let t8041 = @simp.asm_simp_tac(@list.List([@trivia.o_thm(), @trivia.i_thm()]))
+  let t8042 = @tactics.match_mp_tac(thm_store.get("ALGEBRAIC_EXTENSION_TRANS"))
+  let t8041 = @simp.asm_simp_tac(@list.List([@trivia.thm("o_THM"), @trivia.thm("I_THM")]))
   let t8040 = @tactics.exists_tac(
     @term_syntax.parse_term("o((h' : ((((Unit) -> Num) -> A) -> Bool) -> A), (h : (A, ((Unit) -> Num) -> A) -> Bool))"),
   )
@@ -74548,7 +72406,7 @@ fn step_352() -> Unit raise {
         @tactics.then_tac(
           @tactics.then_tac(
             @tactics.then_tac(
-              @tactics.match_mp_tac(algebraic_extension_eq()),
+              @tactics.match_mp_tac(thm_store.get("ALGEBRAIC_EXTENSION_EQ")),
               t8040,
             ),
             t8041,
@@ -74616,7 +72474,7 @@ fn step_352() -> Unit raise {
     ),
     @tactics.all_tac,
   ])
-  let t8036 = @simp.asm_rewrite_tac(@list.List([@class.not_imp()]))
+  let t8036 = @simp.asm_rewrite_tac(@list.List([@class.thm("NOT_IMP")]))
   let t8032 = @term_syntax.parse_term("(n : Ring[A])")
   let t8035 = @tactics.first_x_assum(fn(
     x8034 : @kernel.Thm,
@@ -74690,7 +72548,7 @@ fn step_352() -> Unit raise {
   let t8028 = @tactics.disch_then((x8027 : @kernel.Thm) => {
     @tactics.x_choose_tac(t8026, x8027)
   })
-  let t8022 = @drule.match_mp(@ringtheory.isomorphic_transport_of_ring())
+  let t8022 = @drule.match_mp(@ringtheory.thm("ISOMORPHIC_TRANSPORT_OF_RING"))
   let t8024 = @tactics.first_x_assum(fn(
     x8023 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -74761,7 +72619,7 @@ fn step_352() -> Unit raise {
   })
   let t8018 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
   let t8017 = @tactics.rule_assum_tac(
-    @simp.rewrite_rule(@list.List([@ringtheory.ring_homomorphism()])),
+    @simp.rewrite_rule(@list.List([@ringtheory.thm("ring_homomorphism")])),
   )
   let t8016 = @simp.simp_tac(@list.List([]))
   let t8015 = @tactics.try_tac(@tactics.eq_tac)
@@ -74774,14 +72632,14 @@ fn step_352() -> Unit raise {
   let t8011 = @tactics.disch_then((x8010 : @kernel.Thm) => {
     @tactics.x_choose_tac(t8009, x8010)
   })
-  let t8008 = @simp.rewrite_tac(@list.List([@sets.injective_on_left_inverse()]))
+  let t8008 = @simp.rewrite_tac(@list.List([@sets.thm("INJECTIVE_ON_LEFT_INVERSE")]))
   let t8005 = @simp.gen_rewrite_rule(
     fn(
       x8004 : (@kernel.Term) -> @kernel.Thm raise,
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x8004
     },
-    @list.List([@ringtheory.ring_monomorphism()]),
+    @list.List([@ringtheory.thm("ring_monomorphism")]),
   )
   let t8007 = @tactics.first_assum(fn(
     x8006 : @kernel.Thm,
@@ -74874,20 +72732,20 @@ fn step_352() -> Unit raise {
     })(t8005(x8006))
   })
   let t7999 = @simp.rewrite_tac(
-    @list.List([@sets.in_diff(), @sets.injective_on_alt()]),
+    @list.List([@sets.thm("IN_DIFF"), @sets.thm("INJECTIVE_ON_ALT")]),
   )
   let t7998 = @tactics.x_gen_tac(
     @term_syntax.parse_term("(h'' : ((((Unit) -> Num) -> A) -> Bool) -> A)"),
   )
   let t7996 = @simp.rewrite_tac(
-    @list.List([@sets.le_c(), @theorems.left_imp_exists_thm()]),
+    @list.List([@sets.thm("le_c"), @theorems.thm("LEFT_IMP_EXISTS_THM")]),
   )
   let t7995 = @meson.asm_meson_tac(
-    @list.List([finite_imp_algebraic_extension()]),
+    @list.List([thm_store.get("FINITE_IMP_ALGEBRAIC_EXTENSION")]),
   )
-  let t7994 = @tactics.match_mp_tac(algebraic_extension_trans())
+  let t7994 = @tactics.match_mp_tac(thm_store.get("ALGEBRAIC_EXTENSION_TRANS"))
   let t7993 = @simp.asm_simp_tac(
-    @list.List([@card.infinite_card_le(), @card.card_lt_imp_le()]),
+    @list.List([@card.thm("INFINITE_CARD_LE"), @card.thm("CARD_LT_IMP_LE")]),
   )
   let t7992 = @tactics.disch_then(@tactics.match_mp_tac)
   let t7988 = @term_syntax.parse_term("(UNIV : (A) -> Bool)")
@@ -74901,15 +72759,15 @@ fn step_352() -> Unit raise {
         t7989,
         t7988,
       ]),
-      card_le_algebraic_extension(),
+      thm_store.get("CARD_LE_ALGEBRAIC_EXTENSION"),
     ),
   )
   let t7987 = @tactics.match_mp_tac(
-    @simp.rewrite_rule(@list.List([@theorems.imp_conj()]))(
-      @card.card_le_trans(),
+    @simp.rewrite_rule(@list.List([@theorems.thm("IMP_CONJ")]))(
+      @card.thm("CARD_LE_TRANS"),
     ),
   )
-  let t7984 = @drule.match_mp(@card.card_eq_imp_le())
+  let t7984 = @drule.match_mp(@card.thm("CARD_EQ_IMP_LE"))
   let t7986 = @tactics.disch_then(fn(
     x7985 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -74985,16 +72843,16 @@ fn step_352() -> Unit raise {
       let s7978 = @equal.land_conv(x7977)
       fn(x7979 : @kernel.Term) -> @kernel.Thm raise { s7978(x7979) }
     },
-    @list.List([@card.card_eq_sym()]),
+    @list.List([@card.thm("CARD_EQ_SYM")]),
   )
   let t7976 = @simp.asm_simp_tac(
-    @list.List([@card.infinite_card_le(), @card.card_lt_imp_le()]),
+    @list.List([@card.thm("INFINITE_CARD_LE"), @card.thm("CARD_LT_IMP_LE")]),
   )
   let t7970 = @drule.part_match(
     fn(x7969 : @kernel.Term) -> @kernel.Term raise {
       @equal.lhand(@kernel.rand(x7969))
     },
-    @card.card_diff_absorb(),
+    @card.thm("CARD_DIFF_ABSORB"),
   )
   let t7997 = @list.List([
     @tactics.then_tac(
@@ -75347,12 +73205,12 @@ fn step_352() -> Unit raise {
     @tactics.strip_assume_tac,
   )
   let t7960 = @meson.asm_meson_tac(
-    @list.List([@ringtheory.poly_deg_0(), @ringtheory.poly_ring_v1()]),
+    @list.List([@ringtheory.thm("POLY_DEG_0"), @ringtheory.thm("POLY_RING")]),
   )
   let t7959 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.poly_extend_evaluate(),
-      @equal.gsym(@ringtheory.poly_eval()),
+      @ringtheory.thm("POLY_EXTEND_EVALUATE"),
+      @equal.gsym(@ringtheory.thm("poly_eval")),
     ]),
   )
   let t7958 = @tactics.exists_tac(@term_syntax.parse_term("(p : ((Unit) -> Num) -> A)"))
@@ -75360,7 +73218,7 @@ fn step_352() -> Unit raise {
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.then_tac(
-          @simp.asm_rewrite_tac(@list.List([algebraic_over()])),
+          @simp.asm_rewrite_tac(@list.List([thm_store.get("algebraic_over")])),
           t7958,
         ),
         t7959,
@@ -75369,7 +73227,7 @@ fn step_352() -> Unit raise {
     ),
     @tactics.disch_tac,
   ])
-  let t7957 = @simp.asm_rewrite_tac(@list.List([@class.not_imp()]))
+  let t7957 = @simp.asm_rewrite_tac(@list.List([@class.thm("NOT_IMP")]))
   let t7953 = @term_syntax.parse_term("(z : (((Unit) -> Num) -> A) -> Bool)")
   let t7954 = @term_syntax.parse_term("(m : Ring[(((Unit) -> Num) -> A) -> Bool])")
   let t7955 = @term_syntax.parse_term("(l : Ring[A])")
@@ -75381,10 +73239,10 @@ fn step_352() -> Unit raise {
         t7954,
         t7953,
       ]),
-      finite_simple_algebraic_extension(),
+      thm_store.get("FINITE_SIMPLE_ALGEBRAIC_EXTENSION"),
     ),
   )
-  let t7950 = @drule.match_mp(@ringtheory.ring_monomorphism_imp_homomorphism())
+  let t7950 = @drule.match_mp(@ringtheory.thm("RING_MONOMORPHISM_IMP_HOMOMORPHISM"))
   let t7952 = @tactics.first_assum(fn(
     x7951 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -75459,7 +73317,7 @@ fn step_352() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x7943
     },
-    @list.List([field_extension()]),
+    @list.List([thm_store.get("field_extension")]),
   )
   let t7946 = @tactics.first_assum(fn(
     x7945 : @kernel.Thm,
@@ -75490,16 +73348,16 @@ fn step_352() -> Unit raise {
     @tactics.x_gen_tac,
     @list.List([@term_syntax.parse_term("(m : Ring[(((Unit) -> Num) -> A) -> Bool])"), t7941, t7940]),
   )
-  let t7939 = @simp.rewrite_tac(@list.List([@theorems.left_imp_exists_thm()]))
+  let t7939 = @simp.rewrite_tac(@list.List([@theorems.thm("LEFT_IMP_EXISTS_THM")]))
   let t7938 = @list.List([
-    @meson.asm_meson_tac(@list.List([field_extension()])),
+    @meson.asm_meson_tac(@list.List([thm_store.get("field_extension")])),
     @tactics.all_tac,
   ])
   let t7936 = @term_syntax.parse_term("(p : ((Unit) -> Num) -> A)")
   let t7937 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(l : Ring[A])"), t7936]),
-      kronecker_simple_field_extension(),
+      thm_store.get("KRONECKER_SIMPLE_FIELD_EXTENSION"),
     ),
   )
   let t7935 = @tactics.match_mp_tac(
@@ -75507,20 +73365,20 @@ fn step_352() -> Unit raise {
   )
   let t7934 = @tactics.x_gen_tac(@term_syntax.parse_term("(p : ((Unit) -> Num) -> A)"))
   let t7930 = @simp.asm_simp_tac(
-    @list.List([@card.infinite_card_le(), @card.card_lt_imp_le()]),
+    @list.List([@card.thm("INFINITE_CARD_LE"), @card.thm("CARD_LT_IMP_LE")]),
   )
   let t7929 = @simp.asm_rewrite_tac(@list.List([]))
-  let t7928 = @tactics.match_mp_tac(@card.card_mul_lt_infinite())
+  let t7928 = @tactics.match_mp_tac(@card.thm("CARD_MUL_LT_INFINITE"))
   let t7927 = @simp.rewrite_tac(
-    @list.List([@sets.cross(), @equal.gsym(@card.mul_c())]),
+    @list.List([@sets.thm("CROSS"), @equal.gsym(@card.thm("mul_c"))]),
   )
   let t7931 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.then_tac(
           @tactics.match_mp_tac(
-            @simp.rewrite_rule(@list.List([@theorems.imp_conj_alt()]))(
-              @card.card_let_trans(),
+            @simp.rewrite_rule(@list.List([@theorems.thm("IMP_CONJ_ALT")]))(
+              @card.thm("CARD_LET_TRANS"),
             ),
           ),
           t7927,
@@ -75532,35 +73390,35 @@ fn step_352() -> Unit raise {
     t7930,
   )
   let t7924 = @simp.rewrite_tac(
-    @list.List([@card.card_le_univ(), @card.card_le_refl()]),
+    @list.List([@card.thm("CARD_LE_UNIV"), @card.thm("CARD_LE_REFL")]),
   )
-  let t7923 = @tactics.match_mp_tac(@card.card_le_mul())
+  let t7923 = @tactics.match_mp_tac(@card.thm("CARD_LE_MUL"))
   let t7925 = @tactics.then_tac(
     @tactics.then_tac(
-      @simp.rewrite_tac(@list.List([@sets.cross(), @equal.gsym(@card.mul_c())])),
+      @simp.rewrite_tac(@list.List([@sets.thm("CROSS"), @equal.gsym(@card.thm("mul_c"))])),
       t7923,
     ),
     t7924,
   )
   let t7922 = @meson.meson_tac(
-    @list.List([@card.card_eq_sym(), @card.card_mul_rid()]),
+    @list.List([@card.thm("CARD_EQ_SYM"), @card.thm("CARD_MUL_RID")]),
   )
   let t7926 = @list.List([
-    @tactics.then_tac(@tactics.match_mp_tac(@card.card_eq_imp_le()), t7922),
+    @tactics.then_tac(@tactics.match_mp_tac(@card.thm("CARD_EQ_IMP_LE")), t7922),
     t7925,
   ])
   let t7920 = @term_syntax.parse_term("op_star_us_c(ring_carrier((k : Ring[A])), {0})")
-  let t7921 = @tactics.trans_tac(@card.card_le_trans())(t7920)
+  let t7921 = @tactics.trans_tac(@card.thm("CARD_LE_TRANS"))(t7920)
   let t7932 = @list.List([
     @tactics.thenl(
       @tactics.then_tac(
         @tactics.then_tac(
           @simp.rewrite_tac(
             @list.List([
-              @simp.rewrite_rule(@list.List([@sets.infinite()]))(
-                @sets.num_infinite(),
+              @simp.rewrite_rule(@list.List([@sets.thm("INFINITE")]))(
+                @sets.thm("num_INFINITE"),
               ),
-              @ringtheory.ring_carrier_nonempty(),
+              @ringtheory.thm("RING_CARRIER_NONEMPTY"),
             ]),
           ),
           t7921,
@@ -75573,9 +73431,9 @@ fn step_352() -> Unit raise {
   ])
   let t7919 = @simp.asm_rewrite_tac(
     @list.List([
-      @sets.infinite(),
-      @sets.finite_cross_eq(),
-      @sets.univ_not_empty(),
+      @sets.thm("INFINITE"),
+      @sets.thm("FINITE_CROSS_EQ"),
+      @sets.thm("UNIV_NOT_EMPTY"),
     ]),
   )
   let t7916 = @term_syntax.parse_term("(CROSS : ((A) -> Bool, (Num) -> Bool, (A, Num)) -> Bool)((ring_carrier : (Ring[A], A) -> Bool)((k : Ring[A])), (UNIV : (Num) -> Bool))")
@@ -75588,7 +73446,7 @@ fn step_352() -> Unit raise {
           @tactics.mp_tac(
             @bool.ispecl(
               @list.List([@term_syntax.parse_term("(I : (A) -> A)"), t7918, t7917, t7916]),
-              card_le_algebraic_extension(),
+              thm_store.get("CARD_LE_ALGEBRAIC_EXTENSION"),
             ),
           ),
           t7919,
@@ -75650,18 +73508,18 @@ fn step_352() -> Unit raise {
   )
   let t7909 = @list.List([
     @meson.asm_meson_tac(
-      @list.List([algebraic_extension_v1(), field_extension()]),
+      @list.List([thm_store.get("ALGEBRAIC_EXTENSION"), thm_store.get("field_extension")]),
     ),
     @tactics.all_tac,
   ])
-  let t7908 = @simp.asm_rewrite_tac(@list.List([algebraically_closed_field()]))
+  let t7908 = @simp.asm_rewrite_tac(@list.List([thm_store.get("algebraically_closed_field")]))
   let t7907 = @tactics.x_gen_tac(@term_syntax.parse_term("(l : Ring[A])"))
   let t7910 = @tactics.thenl(
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.then_tac(
           @tactics.then_tac(
-            @tactics.match_mp_tac(@theorems.mono_exists()),
+            @tactics.match_mp_tac(@theorems.thm("MONO_EXISTS")),
             t7907,
           ),
           @tactics.strip_tac,
@@ -75676,13 +73534,13 @@ fn step_352() -> Unit raise {
   let t7905 = @tactics.rule_assum_tac(
     @simp.rewrite_rule(
       @list.List([
-        @ringtheory.ring_monomorphism(),
-        @ringtheory.ring_homomorphism(),
-        @trivia.i_thm(),
+        @ringtheory.thm("ring_monomorphism"),
+        @ringtheory.thm("ring_homomorphism"),
+        @trivia.thm("I_THM"),
       ]),
     ),
   )
-  let t7904 = @simp.rewrite_tac(@list.List([@trivia.i_thm()]))
+  let t7904 = @simp.rewrite_tac(@list.List([@trivia.thm("I_THM")]))
   let t7903 = @tactics.disch_then(fn(
     x7900 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -75729,7 +73587,7 @@ fn step_352() -> Unit raise {
       s7901(x7902)
     }
   })
-  let t7899 = @simp.rewrite_tac(@list.List([@trivia.i_o_id()]))
+  let t7899 = @simp.rewrite_tac(@list.List([@trivia.thm("I_O_ID")]))
   let t7898 = @tactics.disch_then(fn(
     x7895 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -75777,10 +73635,10 @@ fn step_352() -> Unit raise {
     }
   })
   let t7894 = @simp.asm_rewrite_tac(
-    @list.List([@sets.subset(), @sets.forall_in_image()]),
+    @list.List([@sets.thm("SUBSET"), @sets.thm("FORALL_IN_IMAGE")]),
   )
   let t7893 = @simp.asm_simp_tac(
-    @list.List([@ringtheory.ring_monomorphism_imp_homomorphism()]),
+    @list.List([@ringtheory.thm("RING_MONOMORPHISM_IMP_HOMOMORPHISM")]),
   )
   let t7885 = @term_syntax.parse_term("(p : ((Unit) -> Num) -> A)")
   let t7886 = @term_syntax.parse_term("(I : (A) -> A)")
@@ -75801,7 +73659,7 @@ fn step_352() -> Unit raise {
         t7886,
         t7885,
       ]),
-      @ringtheory.poly_extend_homomorphic_image(),
+      @ringtheory.thm("POLY_EXTEND_HOMOMORPHIC_IMAGE"),
     ),
   )
   let t7884 = @simp.asm_rewrite_tac(@list.List([]))
@@ -75875,7 +73733,7 @@ fn step_352() -> Unit raise {
     })(((x7881 : @kernel.Thm) => @equal.ap_term(t7880, x7881))(x7882))
   })
   let t7876 = @tactics.x_gen_tac(@term_syntax.parse_term("(p : ((Unit) -> Num) -> A)"))
-  let t7875 = @tactics.match_mp_tac(@theorems.mono_exists())
+  let t7875 = @tactics.match_mp_tac(@theorems.thm("MONO_EXISTS"))
   let t7874 = @simp.asm_rewrite_tac(@list.List([]))
   let t7870 = @term_syntax.parse_term("(z : A)")
   let t7873 = @tactics.disch_then(
@@ -76002,7 +73860,7 @@ fn step_352() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x7860
     },
-    @list.List([algebraic_extension_v1()]),
+    @list.List([thm_store.get("ALGEBRAIC_EXTENSION")]),
   )
   let t7863 = @tactics.first_x_assum(fn(
     x7862 : @kernel.Thm,
@@ -76152,12 +74010,12 @@ fn step_352() -> Unit raise {
   )
   let t7846 = @tactics.x_gen_tac(@term_syntax.parse_term("(z : A)"))
   let t7845 = @simp.rewrite_tac(
-    @list.List([@sets.unions_gspec(), @sets.forall_in_gspec()]),
+    @list.List([@sets.thm("UNIONS_GSPEC"), @sets.thm("FORALL_IN_GSPEC")]),
   )
-  let t7843 = @simp.asm_rewrite_tac(@list.List([algebraic_extension_v1()]))
+  let t7843 = @simp.asm_rewrite_tac(@list.List([thm_store.get("ALGEBRAIC_EXTENSION")]))
   let t7844 = @list.List([
     @meson.asm_meson_tac(
-      @list.List([algebraic_extension_v1(), field_extension()]),
+      @list.List([thm_store.get("ALGEBRAIC_EXTENSION"), thm_store.get("field_extension")]),
     ),
     t7843,
   ])
@@ -76176,7 +74034,7 @@ fn step_352() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x7832
     },
-    @list.List([@equal.gsym(@sets.member_not_empty())]),
+    @list.List([@equal.gsym(@sets.thm("MEMBER_NOT_EMPTY"))]),
   )
   let t7835 = @tactics.first_x_assum(fn(
     x7834 : @kernel.Thm,
@@ -76246,8 +74104,8 @@ fn step_352() -> Unit raise {
       }
     })(t7833(x7834))
   })
-  let t7828 = @simp.asm_rewrite_tac(@list.List([field_extension()]))
-  let t7827 = @tactics.match_mp_tac(field_extension_trans())
+  let t7828 = @simp.asm_rewrite_tac(@list.List([thm_store.get("field_extension")]))
+  let t7827 = @tactics.match_mp_tac(thm_store.get("FIELD_EXTENSION_TRANS"))
   let t7841 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(
@@ -76264,7 +74122,7 @@ fn step_352() -> Unit raise {
                       s7825(x7826)
                     }
                   },
-                  @list.List([@equal.gsym(@trivia.i_o_id())]),
+                  @list.List([@equal.gsym(@trivia.thm("I_O_ID"))]),
                 ),
                 t7827,
               ),
@@ -76422,7 +74280,7 @@ fn step_352() -> Unit raise {
       })(((x7813 : @kernel.Thm) => @bool.spec(t7812, x7813))(x7814))
     })(@bool.conjunct2(x7815))
   })
-  let t7808 = @simp.rewrite_tac(@list.List([@ringtheory.field()]))
+  let t7808 = @simp.rewrite_tac(@list.List([@ringtheory.thm("field")]))
   let t7807 = @tactics.disch_then(
     @tactics.conjuncts_then2(
       fn(
@@ -76476,9 +74334,9 @@ fn step_352() -> Unit raise {
   )
   let t7803 = @simp.asm_rewrite_tac(
     @list.List([
-      @ringtheory.ring_monomorphism(),
-      @ringtheory.ring_homomorphism(),
-      @trivia.i_thm(),
+      @ringtheory.thm("ring_monomorphism"),
+      @ringtheory.thm("ring_homomorphism"),
+      @trivia.thm("I_THM"),
     ]),
   )
   let t7799 = @term_syntax.parse_term("(f : Ring[A])")
@@ -76557,21 +74415,21 @@ fn step_352() -> Unit raise {
   let t7793 = @tactics.x_gen_tac(@term_syntax.parse_term("(f : Ring[A])"))
   let t7791 = @simp.asm_rewrite_tac(
     @list.List([
-      @theorems.imp_conj(),
-      @sets.forall_in_unions(),
-      @sets.exists_in_unions(),
-      @theorems.right_forall_imp_thm(),
-      @theorems.right_exists_and_thm(),
-      @sets.forall_in_gspec(),
-      @sets.exists_in_gspec(),
+      @theorems.thm("IMP_CONJ"),
+      @sets.thm("FORALL_IN_UNIONS"),
+      @sets.thm("EXISTS_IN_UNIONS"),
+      @theorems.thm("RIGHT_FORALL_IMP_THM"),
+      @theorems.thm("RIGHT_EXISTS_AND_THM"),
+      @sets.thm("FORALL_IN_GSPEC"),
+      @sets.thm("EXISTS_IN_GSPEC"),
     ]),
   )
   let t7792 = @list.List([
     @meson.asm_meson_tac(
       @list.List([
-        @sets.member_not_empty(),
-        @ringtheory.field_imp_nontrivial_ring(),
-        @ringtheory.trivial_ring_monomorphic_image_eq(),
+        @sets.thm("MEMBER_NOT_EMPTY"),
+        @ringtheory.thm("FIELD_IMP_NONTRIVIAL_RING"),
+        @ringtheory.thm("TRIVIAL_RING_MONOMORPHIC_IMAGE_EQ"),
       ]),
     ),
     t7791,
@@ -76592,8 +74450,8 @@ fn step_352() -> Unit raise {
                             @tactics.then_tac(
                               @simp.rewrite_tac(
                                 @list.List([
-                                  @ringtheory.field(),
-                                  @equal.gsym(@ringtheory.trivial_ring_10()),
+                                  @ringtheory.thm("field"),
+                                  @equal.gsym(@ringtheory.thm("TRIVIAL_RING_10")),
                                 ]),
                               ),
                               @tactics.conj_tac,
@@ -76719,7 +74577,7 @@ fn step_352() -> Unit raise {
   })
   let t7786 = @list.List([
     @meson.asm_meson_tac(
-      @list.List([algebraic_extension_v1(), field_extension()]),
+      @list.List([thm_store.get("ALGEBRAIC_EXTENSION"), thm_store.get("field_extension")]),
     ),
     t7785,
   ])
@@ -76772,19 +74630,19 @@ fn step_352() -> Unit raise {
       }
     },
   )
-  let t7775 = @simp.rewrite_tac(@list.List([field_extension_refl()]))
+  let t7775 = @simp.rewrite_tac(@list.List([thm_store.get("FIELD_EXTENSION_REFL")]))
   let t7772 = @tactics.x_gen_tac(@term_syntax.parse_term("(l : Ring[A])"))
   let t7773 = @tactics.then_tac(
-    @tactics.then_tac(@tactics.match_mp_tac(@theorems.mono_exists()), t7772),
+    @tactics.then_tac(@tactics.match_mp_tac(@theorems.thm("MONO_EXISTS")), t7772),
     @tactics.strip_tac,
   )
   let t7771 = @meson.asm_meson_tac(
-    @list.List([@ringtheory.ring_monomorphism_i()]),
+    @list.List([@ringtheory.thm("RING_MONOMORPHISM_I")]),
   )
   let t7774 = @list.List([
     @tactics.then_tac(
       @tactics.rule_assum_tac(
-        @simp.rewrite_rule(@list.List([field_extension()])),
+        @simp.rewrite_rule(@list.List([thm_store.get("field_extension")])),
       ),
       t7771,
     ),
@@ -76793,17 +74651,17 @@ fn step_352() -> Unit raise {
   let t7770 = @tactics.mp_tac(
     @bool.ispec(
       @term_syntax.parse_term("(c : (Ring[A]) -> Bool)"),
-      @ringtheory.ring_direct_limit(),
+      @ringtheory.thm("RING_DIRECT_LIMIT"),
     ),
   )
   let t7768 = @simp.asm_rewrite_tac(
-    @list.List([algebraic_extension_refl(), field_extension_refl()]),
+    @list.List([thm_store.get("ALGEBRAIC_EXTENSION_REFL"), thm_store.get("FIELD_EXTENSION_REFL")]),
   )
   let t7767 = @tactics.exists_tac(@term_syntax.parse_term("(k : Ring[A])"))
   let t7769 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(
-        @simp.asm_rewrite_tac(@list.List([@sets.not_in_empty()])),
+        @simp.asm_rewrite_tac(@list.List([@sets.thm("NOT_IN_EMPTY")])),
         t7767,
       ),
       t7768,
@@ -76932,9 +74790,9 @@ fn step_352() -> Unit raise {
     t7910,
   ])
   let t7765 = @simp.rewrite_tac(
-    @list.List([@wo.chain(), @equal.gsym(@theorems.conj_assoc())]),
+    @list.List([@wo.thm("chain"), @equal.gsym(@theorems.thm("CONJ_ASSOC"))]),
   )
-  let t7764 = @simp.rewrite_tac(@list.List([@theorems.conj_assoc()]))
+  let t7764 = @simp.rewrite_tac(@list.List([@theorems.thm("CONJ_ASSOC")]))
   let t7761 = @tactics.disch_then(fn(
     _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -76959,21 +74817,21 @@ fn step_352() -> Unit raise {
     @tactics.all_tac
   })
   let t7762 = @tactics.then_tac(
-    @simp.simp_tac(@list.List([@wo.qoset_fld(), @sets.in_elim_thm()])),
+    @simp.simp_tac(@list.List([@wo.thm("QOSET_FLD"), @sets.thm("IN_ELIM_THM")])),
     t7761,
   )
   let t7759 = @meson.meson_tac(
     @list.List([
-      field_extension_refl(),
-      field_extension(),
-      @trivia.i_o_id(),
-      field_extension_trans(),
+      thm_store.get("FIELD_EXTENSION_REFL"),
+      thm_store.get("field_extension"),
+      @trivia.thm("I_O_ID"),
+      thm_store.get("FIELD_EXTENSION_TRANS"),
     ]),
   )
-  let t7758 = @simp.rewrite_tac(@list.List([@wo.qoset(), @wo.in_fld()]))
+  let t7758 = @simp.rewrite_tac(@list.List([@wo.thm("qoset"), @wo.thm("IN_FLD")]))
   let t7763 = @list.List([
     @tactics.then_tac(
-      @tactics.then_tac(@tactics.match_mp_tac(@wo.qoset_restrict()), t7758),
+      @tactics.then_tac(@tactics.match_mp_tac(@wo.thm("QOSET_RESTRICT")), t7758),
       t7759,
     ),
     t7762,
@@ -76987,7 +74845,7 @@ fn step_352() -> Unit raise {
   let t7755 = @tactics.mp_tac(
     @bool.ispec(
       @term_syntax.parse_term("(l : Ring[A]) => (l' : Ring[A]) => algebraic_extension(((k : Ring[A]), l), I) && algebraic_extension((k, l'), I) && field_extension((l, l'), I)"),
-      @wo.zl_strong(),
+      @wo.thm("ZL_STRONG"),
     ),
   )
   let t8081 = @tactics.then_tac(
@@ -77128,27 +74986,21 @@ fn step_352() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAIC_CLOSURE_EXISTS_ID`
-pub fn algebraic_closure_exists_id() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_CLOSURE_EXISTS_ID")
-}
-
-///|
 /// ALGEBRAIC_CLOSURE_EXISTS
 fn step_353() -> Unit raise {
   let t8231 = @simp.asm_simp_tac(@list.List([]))
   let t8230 = @tactics.rule_assum_tac(
     @simp.rewrite_rule(
       @list.List([
-        @ringtheory.poly_ring_v1(),
-        @sets.in_elim_thm(),
-        @ringtheory.ring_polynomial(),
-        @ringtheory.ring_powerseries(),
+        @ringtheory.thm("POLY_RING"),
+        @sets.thm("IN_ELIM_THM"),
+        @ringtheory.thm("ring_polynomial"),
+        @ringtheory.thm("ring_powerseries"),
       ]),
     ),
   )
   let t8229 = @simp.rewrite_tac(
-    @list.List([@class.fun_eq_thm(), @trivia.o_thm()]),
+    @list.List([@class.thm("FUN_EQ_THM"), @trivia.thm("o_THM")]),
   )
   let t8228 = @tactics.disch_then(fn(
     x8225 : @kernel.Thm,
@@ -77220,7 +75072,7 @@ fn step_353() -> Unit raise {
     @tactics.all_tac
   })
   let t8222 = @simp.asm_simp_tac(
-    @list.List([@ringtheory.ring_isomorphism_imp_homomorphism()]),
+    @list.List([@ringtheory.thm("RING_ISOMORPHISM_IMP_HOMOMORPHISM")]),
   )
   let t8218 = @term_syntax.parse_term("(UNIV : (Unit) -> Bool)")
   let t8219 = @term_syntax.parse_term("(g' : (B, (A, Num)) -> Bool)")
@@ -77228,7 +75080,7 @@ fn step_353() -> Unit raise {
   let t8221 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(l : Ring[B])"), t8220, t8219, t8218]),
-      @ringtheory.in_ring_polynomial_carrier_compose(),
+      @ringtheory.thm("IN_RING_POLYNOMIAL_CARRIER_COMPOSE"),
     ),
   )
   let t8213 = @term_syntax.parse_term("o((g' : (B, (A, Num)) -> Bool), (p : ((Unit) -> Num) -> B))")
@@ -77244,19 +75096,19 @@ fn step_353() -> Unit raise {
         t8214,
         t8213,
       ]),
-      @ringtheory.poly_eval_homomorphic_image(),
+      @ringtheory.thm("POLY_EVAL_HOMOMORPHIC_IMAGE"),
     ),
   )
   let t8212 = @list.List([
     @tactics.all_tac,
     @meson.asm_meson_tac(
       @list.List([
-        @ringtheory.ring_isomorphism_v1(),
-        @ringtheory.ring_homomorphism_0(),
+        @ringtheory.thm("RING_ISOMORPHISM"),
+        @ringtheory.thm("RING_HOMOMORPHISM_0"),
       ]),
     ),
   ])
-  let t8211 = @tactics.match_mp_tac(@theorems.eq_imp())
+  let t8211 = @tactics.match_mp_tac(@theorems.thm("EQ_IMP"))
   let t8207 = @term_syntax.parse_term("(g : (((A, Num)) -> Bool) -> B)")
   let t8210 = @tactics.first_x_assum(fn(
     x8209 : @kernel.Thm,
@@ -77330,7 +75182,7 @@ fn step_353() -> Unit raise {
   let t8203 = @list.List([
     @tactics.then_tac(
       @tactics.rule_assum_tac(
-        @simp.rewrite_rule(@list.List([@ringtheory.ring_isomorphism_v1()])),
+        @simp.rewrite_rule(@list.List([@ringtheory.thm("RING_ISOMORPHISM")])),
       ),
       t8202,
     ),
@@ -77370,8 +75222,8 @@ fn step_353() -> Unit raise {
   })
   let t8196 = @simp.asm_simp_tac(
     @list.List([
-      @ringtheory.ring_isomorphism_imp_monomorphism(),
-      @ringtheory.ring_polynomial_v1(),
+      @ringtheory.thm("RING_ISOMORPHISM_IMP_MONOMORPHISM"),
+      @ringtheory.thm("RING_POLYNOMIAL"),
     ]),
   )
   let t8192 = @term_syntax.parse_term("(p : ((Unit) -> Num) -> B)")
@@ -77380,7 +75232,7 @@ fn step_353() -> Unit raise {
   let t8195 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(l : Ring[B])"), t8194, t8193, t8192]),
-      @ringtheory.poly_deg_monomorphic_image(),
+      @ringtheory.thm("POLY_DEG_MONOMORPHIC_IMAGE"),
     ),
   )
   let t8191 = @tactics.disch_then(fn(
@@ -77407,7 +75259,7 @@ fn step_353() -> Unit raise {
     @tactics.all_tac
   })
   let t8189 = @simp.asm_simp_tac(
-    @list.List([@ringtheory.ring_isomorphism_imp_homomorphism()]),
+    @list.List([@ringtheory.thm("RING_ISOMORPHISM_IMP_HOMOMORPHISM")]),
   )
   let t8185 = @term_syntax.parse_term("(UNIV : (Unit) -> Bool)")
   let t8186 = @term_syntax.parse_term("(g' : (B, (A, Num)) -> Bool)")
@@ -77415,7 +75267,7 @@ fn step_353() -> Unit raise {
   let t8188 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(l : Ring[B])"), t8187, t8186, t8185]),
-      @ringtheory.in_ring_polynomial_carrier_compose(),
+      @ringtheory.thm("IN_RING_POLYNOMIAL_CARRIER_COMPOSE"),
     ),
   )
   let t8181 = @term_syntax.parse_term("o((g' : (B, (A, Num)) -> Bool), (p : ((Unit) -> Num) -> B))")
@@ -77489,7 +75341,7 @@ fn step_353() -> Unit raise {
   })
   let t8177 = @tactics.x_gen_tac(@term_syntax.parse_term("(p : ((Unit) -> Num) -> B)"))
   let t8176 = @simp.rewrite_tac(
-    @list.List([@ringtheory.ring_isomorphisms_isomorphism()]),
+    @list.List([@ringtheory.thm("RING_ISOMORPHISMS_ISOMORPHISM")]),
   )
   let t8172 = @simp.gen_rewrite_rule(
     fn(
@@ -77497,7 +75349,7 @@ fn step_353() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x8171
     },
-    @list.List([@ringtheory.ring_isomorphism()]),
+    @list.List([@ringtheory.thm("ring_isomorphism")]),
   )
   let t8173 = @tactics.x_choose_then(@term_syntax.parse_term("(g' : (B, (A, Num)) -> Bool)"))(fn(
     x8168 : @kernel.Thm,
@@ -77601,7 +75453,7 @@ fn step_353() -> Unit raise {
                                                               @tactics.then_tac(
                                                                 @simp.asm_rewrite_tac(
                                                                   @list.List([
-                                                                    algebraically_closed_field(),
+                                                                    thm_store.get("algebraically_closed_field"),
                                                                   ]),
                                                                 ),
                                                                 t8175,
@@ -77667,10 +75519,10 @@ fn step_353() -> Unit raise {
     t8231,
   )
   let t8167 = @simp.asm_simp_tac(
-    @list.List([algebraic_extension_isomorphism()]),
+    @list.List([thm_store.get("ALGEBRAIC_EXTENSION_ISOMORPHISM")]),
   )
   let t8166 = @tactics.exists_tac(@term_syntax.parse_term("(k' : Ring[((A, Num)) -> Bool])"))
-  let t8165 = @tactics.match_mp_tac(algebraic_extension_trans())
+  let t8165 = @tactics.match_mp_tac(thm_store.get("ALGEBRAIC_EXTENSION_TRANS"))
   let t8164 = @simp.gen_rewrite_tac(
     fn(
       x8161 : (@kernel.Term) -> @kernel.Thm raise,
@@ -77678,10 +75530,10 @@ fn step_353() -> Unit raise {
       let s8162 = @equal.rand_conv(x8161)
       fn(x8163 : @kernel.Term) -> @kernel.Thm raise { s8162(x8163) }
     },
-    @list.List([@equal.sym(@bool.conjunct1(@bool.spec_all(@trivia.i_o_id())))]),
+    @list.List([@equal.sym(@bool.conjunct1(@bool.spec_all(@trivia.thm("I_O_ID"))))]),
   )
   let t8160 = @simp.asm_simp_tac(
-    @list.List([algebraic_extension_isomorphism()]),
+    @list.List([thm_store.get("ALGEBRAIC_EXTENSION_ISOMORPHISM")]),
   )
   let t8159 = @tactics.exists_tac(@term_syntax.parse_term("(l' : Ring[((A, Num)) -> Bool])"))
   let t8233 = @list.List([
@@ -77691,7 +75543,7 @@ fn step_353() -> Unit raise {
           @tactics.then_tac(
             @tactics.then_tac(
               @tactics.then_tac(
-                @tactics.match_mp_tac(algebraic_extension_trans()),
+                @tactics.match_mp_tac(thm_store.get("ALGEBRAIC_EXTENSION_TRANS")),
                 t8159,
               ),
               t8160,
@@ -77715,7 +75567,7 @@ fn step_353() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x8154
     },
-    @list.List([@ringtheory.isomorphic_ring()]),
+    @list.List([@ringtheory.thm("isomorphic_ring")]),
   )
   let t8152 = @term_syntax.parse_term("(g : (((A, Num)) -> Bool) -> B)")
   let t8157 = @tactics.first_assum(fn(
@@ -77747,7 +75599,7 @@ fn step_353() -> Unit raise {
     ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x8148
     },
-    @list.List([@ringtheory.isomorphic_ring()]),
+    @list.List([@ringtheory.thm("isomorphic_ring")]),
   )
   let t8146 = @term_syntax.parse_term("(f : (A, (A, Num)) -> Bool)")
   let t8151 = @tactics.first_assum(fn(
@@ -77776,9 +75628,9 @@ fn step_353() -> Unit raise {
   let t8145 = @list.List([
     @meson.asm_meson_tac(
       @list.List([
-        algebraic_extension_v1(),
-        field_extension(),
-        @ringtheory.isomorphic_ring_fieldness(),
+        thm_store.get("ALGEBRAIC_EXTENSION"),
+        thm_store.get("field_extension"),
+        @ringtheory.thm("ISOMORPHIC_RING_FIELDNESS"),
       ]),
     ),
     @tactics.all_tac,
@@ -77830,14 +75682,14 @@ fn step_353() -> Unit raise {
     }
   })
   let t8140 = @tactics.x_gen_tac(@term_syntax.parse_term("(l : Ring[B])"))
-  let t8138 = @tactics.match_mp_tac(@theorems.mono_exists())
+  let t8138 = @tactics.match_mp_tac(@theorems.thm("MONO_EXISTS"))
   let t8137 = @simp.asm_rewrite_tac(@list.List([]))
-  let t8136 = @tactics.match_mp_tac(@ringtheory.isomorphic_ring_card_eq())
-  let t8135 = @simp.once_rewrite_tac(@list.List([@card.card_eq_sym()]))
-  let t8134 = @tactics.match_mp_tac(@card.card_eq_imp_le())
+  let t8136 = @tactics.match_mp_tac(@ringtheory.thm("ISOMORPHIC_RING_CARD_EQ"))
+  let t8135 = @simp.once_rewrite_tac(@list.List([@card.thm("CARD_EQ_SYM")]))
+  let t8134 = @tactics.match_mp_tac(@card.thm("CARD_EQ_IMP_LE"))
   let t8133 = @simp.asm_rewrite_tac(@list.List([]))
   let t8131 = @term_syntax.parse_term("ring_carrier((k : Ring[A]))")
-  let t8132 = @tactics.trans_tac(@card.card_le_trans())(t8131)
+  let t8132 = @tactics.trans_tac(@card.thm("CARD_LE_TRANS"))(t8131)
   let t8130 = @tactics.disch_then(@tactics.match_mp_tac)
   let t8129 = @simp.asm_rewrite_tac(@list.List([]))
   let t8126 = @term_syntax.parse_term("(UNIV : (B) -> Bool)")
@@ -77860,7 +75712,7 @@ fn step_353() -> Unit raise {
                           t8127,
                           t8126,
                         ]),
-                        card_le_algebraic_extension(),
+                        thm_store.get("CARD_LE_ALGEBRAIC_EXTENSION"),
                       ),
                     ),
                     t8129,
@@ -77881,15 +75733,15 @@ fn step_353() -> Unit raise {
     ),
     t8138,
   ])
-  let t8125 = @simp.rewrite_tac(@list.List([@sets.subset_univ()]))
+  let t8125 = @simp.rewrite_tac(@list.List([@sets.thm("SUBSET_UNIV")]))
   let t8123 = @term_syntax.parse_term("(UNIV : (B) -> Bool)")
   let t8124 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(l' : Ring[((A, Num)) -> Bool])"), t8123]),
-      @ringtheory.isomorphic_subcopy_of_ring(),
+      @ringtheory.thm("ISOMORPHIC_SUBCOPY_OF_RING"),
     ),
   )
-  let t8119 = @simp.rewrite_rule(@list.List([algebraically_closed_field()]))
+  let t8119 = @simp.rewrite_rule(@list.List([thm_store.get("algebraically_closed_field")]))
   let t8121 = @tactics.disch_then(
     @tactics.x_choose_then(@term_syntax.parse_term("(l' : Ring[((A, Num)) -> Bool])"))(fn(
       x8120 : @kernel.Thm,
@@ -77916,14 +75768,14 @@ fn step_353() -> Unit raise {
     }),
   )
   let t8118 = @simp.asm_rewrite_tac(@list.List([]))
-  let t8117 = @tactics.match_mp_tac(@ringtheory.isomorphic_ring_card_eq())
-  let t8116 = @simp.once_rewrite_tac(@list.List([@card.card_eq_sym()]))
-  let t8115 = @tactics.match_mp_tac(@card.card_eq_imp_le())
+  let t8117 = @tactics.match_mp_tac(@ringtheory.thm("ISOMORPHIC_RING_CARD_EQ"))
+  let t8116 = @simp.once_rewrite_tac(@list.List([@card.thm("CARD_EQ_SYM")]))
+  let t8115 = @tactics.match_mp_tac(@card.thm("CARD_EQ_IMP_LE"))
   let t8114 = @simp.asm_simp_tac(
-    @list.List([@card.card_le_subset(), @sets.subset_univ()]),
+    @list.List([@card.thm("CARD_LE_SUBSET"), @sets.thm("SUBSET_UNIV")]),
   )
   let t8112 = @term_syntax.parse_term("ring_carrier((k : Ring[A]))")
-  let t8113 = @tactics.trans_tac(@card.card_le_trans())(t8112)
+  let t8113 = @tactics.trans_tac(@card.thm("CARD_LE_TRANS"))(t8112)
   let t8111 = @simp.asm_rewrite_tac(@list.List([]))
   let t8110 = @term_syntax.parse_term("(UNIV : (A) -> Bool)")
   let t8122 = @list.List([
@@ -77934,7 +75786,7 @@ fn step_353() -> Unit raise {
             @tactics.then_tac(
               @tactics.then_tac(
                 @tactics.then_tac(
-                  @tactics.trans_tac(@card.card_let_trans())(t8110),
+                  @tactics.trans_tac(@card.thm("CARD_LET_TRANS"))(t8110),
                   t8111,
                 ),
                 t8113,
@@ -77955,11 +75807,11 @@ fn step_353() -> Unit raise {
   let t8108 = @tactics.mp_tac(
     @bool.ispec(
       @term_syntax.parse_term("(k' : Ring[((A, Num)) -> Bool])"),
-      algebraic_closure_exists_id(),
+      thm_store.get("ALGEBRAIC_CLOSURE_EXISTS_ID"),
     ),
   )
   let t8107 = @simp.asm_rewrite_tac(@list.List([]))
-  let t8104 = @drule.match_mp(@ringtheory.isomorphic_ring_fieldness())
+  let t8104 = @drule.match_mp(@ringtheory.thm("ISOMORPHIC_RING_FIELDNESS"))
   let t8106 = @tactics.first_assum(fn(
     x8105 : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -78034,50 +75886,50 @@ fn step_353() -> Unit raise {
     ),
   )
   let t8099 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([@sets.subset_univ()])),
+    @simp.rewrite_tac(@list.List([@sets.thm("SUBSET_UNIV")])),
     t8098,
   )
   let t8097 = @simp.asm_simp_tac(
     @list.List([
-      @card.card_le_subset(),
-      @card.card_lt_imp_le(),
-      @sets.subset_univ(),
+      @card.thm("CARD_LE_SUBSET"),
+      @card.thm("CARD_LT_IMP_LE"),
+      @sets.thm("SUBSET_UNIV"),
     ]),
   )
   let t8096 = @term_syntax.parse_term("(UNIV : (A) -> Bool)")
   let t8100 = @list.List([
-    @tactics.then_tac(@tactics.trans_tac(@card.card_le_trans())(t8096), t8097),
+    @tactics.then_tac(@tactics.trans_tac(@card.thm("CARD_LE_TRANS"))(t8096), t8097),
     t8099,
   ])
   let t8094 = @term_syntax.parse_term("(UNIV : (((A, Num)) -> Bool) -> Bool)")
   let t8095 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(k : Ring[A])"), t8094]),
-      @ringtheory.isomorphic_subcopy_of_ring(),
+      @ringtheory.thm("ISOMORPHIC_SUBCOPY_OF_RING"),
     ),
   )
   let t8092 = @simp.rewrite_tac(
-    @list.List([@card.card_mul_lid(), @card.card_mul_rid()]),
+    @list.List([@card.thm("CARD_MUL_LID"), @card.thm("CARD_MUL_RID")]),
   )
-  let t8091 = @simp.once_rewrite_tac(@list.List([@card.card_eq_sym()]))
-  let t8090 = @tactics.match_mp_tac(@card.card_eq_imp_le())
+  let t8091 = @simp.once_rewrite_tac(@list.List([@card.thm("CARD_EQ_SYM")]))
+  let t8090 = @tactics.match_mp_tac(@card.thm("CARD_EQ_IMP_LE"))
   let t8089 = @simp.simp_tac(
     @list.List([
-      @equal.gsym(@card.mul_c_univ()),
-      @card.card_le_mul(),
-      @card.card_sing_le(),
-      @sets.univ_not_empty(),
-      @card.card_le_refl(),
+      @equal.gsym(@card.thm("MUL_C_UNIV")),
+      @card.thm("CARD_LE_MUL"),
+      @card.thm("CARD_SING_LE"),
+      @sets.thm("UNIV_NOT_EMPTY"),
+      @card.thm("CARD_LE_REFL"),
     ]),
   )
   let t8086 = @term_syntax.parse_term("(op_star_us_c : ((Unit) -> Bool, (Num) -> Bool, (Unit, Num)) -> Bool)({one}, (UNIV : (Num) -> Bool))")
-  let t8087 = @tactics.trans_tac(@card.card_le_trans())(t8086)
+  let t8087 = @tactics.trans_tac(@card.thm("CARD_LE_TRANS"))(t8086)
   let t8085 = @term_syntax.parse_term("(op_star_us_c : ((A) -> Bool, (Unit) -> Bool, (A, Unit)) -> Bool)((UNIV : (A) -> Bool), {one})")
   let t8088 = @list.List([
-    @tactics.trans_tac(@card.card_le_trans())(t8085),
+    @tactics.trans_tac(@card.thm("CARD_LE_TRANS"))(t8085),
     t8087,
   ])
-  let t8084 = @simp.rewrite_tac(@list.List([@card.cantor_thm_univ()]))
+  let t8084 = @simp.rewrite_tac(@list.List([@card.thm("CANTOR_THM_UNIV")]))
   let t8083 = @term_syntax.parse_term("(UNIV : ((A, Num)) -> Bool)")
   let t8093 = @list.List([
     @tactics.then_tac(
@@ -78088,7 +75940,7 @@ fn step_353() -> Unit raise {
               @tactics.then_tac(
                 @tactics.then_tac(
                   @tactics.conj_tac,
-                  @tactics.trans_tac(@card.card_let_trans())(t8083),
+                  @tactics.trans_tac(@card.thm("CARD_LET_TRANS"))(t8083),
                 ),
                 t8084,
               ),
@@ -78195,16 +76047,10 @@ fn step_353() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAIC_CLOSURE_EXISTS`
-pub fn algebraic_closure_exists() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_CLOSURE_EXISTS")
-}
-
-///|
 /// ALGEBRAIC_CLOSURE_UNIQUE_EXPLICIT
 fn step_354() -> Unit raise {
-  let t8280 = @meson.asm_meson_tac(@list.List([algebraic_extension()]))
-  let t8279 = @simp.asm_rewrite_tac(@list.List([@trivia.o_thm()]))
+  let t8280 = @meson.asm_meson_tac(@list.List([thm_store.get("algebraic_extension")]))
+  let t8279 = @simp.asm_rewrite_tac(@list.List([@trivia.thm("o_THM")]))
   let t8274 = @term_syntax.parse_term("o((h : (B) -> C), (f : (A) -> B))")
   let t8275 = @term_syntax.parse_term("(g : (A) -> C)")
   let t8276 = @term_syntax.parse_term("(x : C)")
@@ -78212,7 +76058,7 @@ fn step_354() -> Unit raise {
   let t8278 = @tactics.match_mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(k : Ring[A])"), t8277, t8276, t8275, t8274]),
-      algebraic_over_eq(),
+      thm_store.get("ALGEBRAIC_OVER_EQ"),
     ),
   )
   let t8273 = @tactics.disch_then(fn(
@@ -78299,16 +76145,16 @@ fn step_354() -> Unit raise {
         t8263,
         t8262,
       ]),
-      algebraic_over_algebraic_extension(),
+      thm_store.get("ALGEBRAIC_OVER_ALGEBRAIC_EXTENSION"),
     ),
   )
   let t8261 = @tactics.x_gen_tac(@term_syntax.parse_term("(x : C)"))
-  let t8260 = @simp.asm_rewrite_tac(@list.List([algebraic_extension()]))
+  let t8260 = @simp.asm_rewrite_tac(@list.List([thm_store.get("algebraic_extension")]))
   let t8259 = @tactics.match_mp_tac(
-    algebraically_closed_field_no_proper_algebraic_extension(),
+    thm_store.get("ALGEBRAICALLY_CLOSED_FIELD_NO_PROPER_ALGEBRAIC_EXTENSION"),
   )
   let t8258 = @list.List([
-    @simp.asm_rewrite_tac(@list.List([field_extension()])),
+    @simp.asm_rewrite_tac(@list.List([thm_store.get("field_extension")])),
     @tactics.all_tac,
   ])
   let t8257 = @tactics.subgoal_then(
@@ -78361,14 +76207,14 @@ fn step_354() -> Unit raise {
     },
   )
   let t8252 = @meson.asm_meson_tac(
-    @list.List([@ringtheory.field_imp_nontrivial_ring()]),
+    @list.List([@ringtheory.thm("FIELD_IMP_NONTRIVIAL_RING")]),
   )
   let t8251 = @simp.asm_rewrite_tac(@list.List([]))
   let t8253 = @list.List([
     @tactics.then_tac(
       @tactics.then_tac(
         @tactics.match_mp_tac(
-          @ringtheory.field_ring_homomorphism_monomorphism(),
+          @ringtheory.thm("FIELD_RING_HOMOMORPHISM_MONOMORPHISM"),
         ),
         t8251,
       ),
@@ -78443,15 +76289,15 @@ fn step_354() -> Unit raise {
   let t8242 = @tactics.mp_tac(
     @bool.ispecl(
       @list.List([@term_syntax.parse_term("(k : Ring[A])"), t8241, t8240, t8239, t8238]),
-      algebraic_closure_extend_homomorphism(),
+      thm_store.get("ALGEBRAIC_CLOSURE_EXTEND_HOMOMORPHISM"),
     ),
   )
   let t8236 = @meson.asm_meson_tac(
     @list.List([
-      algebraically_closed_field_imp_field(),
-      algebraic_extension(),
-      field_extension(),
-      @ringtheory.ring_monomorphism(),
+      thm_store.get("ALGEBRAICALLY_CLOSED_FIELD_IMP_FIELD"),
+      thm_store.get("algebraic_extension"),
+      thm_store.get("field_extension"),
+      @ringtheory.thm("ring_monomorphism"),
     ]),
   )
   let t8237 = @list.List([
@@ -78540,19 +76386,13 @@ fn step_354() -> Unit raise {
 }
 
 ///|
-/// `ALGEBRAIC_CLOSURE_UNIQUE_EXPLICIT`
-pub fn algebraic_closure_unique_explicit() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_CLOSURE_UNIQUE_EXPLICIT")
-}
-
-///|
 /// ALGEBRAIC_CLOSURE_UNIQUE
 fn step_355() -> Unit raise {
   let t8282 = @meson.meson_tac(
-    @list.List([algebraic_closure_unique_explicit()]),
+    @list.List([thm_store.get("ALGEBRAIC_CLOSURE_UNIQUE_EXPLICIT")]),
   )
   let t8283 = @tactics.then_tac(
-    @simp.rewrite_tac(@list.List([@ringtheory.isomorphic_ring()])),
+    @simp.rewrite_tac(@list.List([@ringtheory.thm("isomorphic_ring")])),
     t8282,
   )
   thm_store.set("ALGEBRAIC_CLOSURE_UNIQUE",
@@ -78561,12 +76401,6 @@ fn step_355() -> Unit raise {
       t8283,
     ),
   )
-}
-
-///|
-/// `ALGEBRAIC_CLOSURE_UNIQUE`
-pub fn algebraic_closure_unique() -> @kernel.Thm {
-  thm_store.get("ALGEBRAIC_CLOSURE_UNIQUE")
 }
 
 ///|

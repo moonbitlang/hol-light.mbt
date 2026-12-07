@@ -6,9 +6,9 @@ import {
 }
 
 // Values
-pub fn bondy() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
+
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

@@ -12,181 +12,13 @@ import {
 // Values
 pub fn add_word_sizes(@list.List[@hol_light_kernel.Thm]) -> Unit raise
 
-pub fn aligned() -> @hol_light_kernel.Thm
-
-pub fn aligned_iword() -> @hol_light_kernel.Thm
-
-pub fn aligned_v1() -> @hol_light_kernel.Thm
-
-pub fn aligned_word() -> @hol_light_kernel.Thm
-
-pub fn aligned_word_0() -> @hol_light_kernel.Thm
-
-pub fn aligned_word_add() -> @hol_light_kernel.Thm
-
-pub fn aligned_word_add_eq() -> @hol_light_kernel.Thm
-
-pub fn aligned_word_mul() -> @hol_light_kernel.Thm
-
-pub fn aligned_word_neg() -> @hol_light_kernel.Thm
-
-pub fn aligned_word_sub() -> @hol_light_kernel.Thm
-
-pub fn aligned_word_sub_eq() -> @hol_light_kernel.Thm
-
-pub fn binary_digitsum_bound() -> @hol_light_kernel.Thm
-
-pub fn binary_digitsum_div() -> @hol_light_kernel.Thm
-
-pub fn binary_digitsum_mod() -> @hol_light_kernel.Thm
-
-pub fn binary_digitsum_split() -> @hol_light_kernel.Thm
-
 pub fn bint_poly_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn bit() -> @hol_light_kernel.Thm
-
-pub fn bit_bitwise1() -> @hol_light_kernel.Thm
-
-pub fn bit_bitwise2() -> @hol_light_kernel.Thm
-
-pub fn bit_guard() -> @hol_light_kernel.Thm
-
-pub fn bit_ival() -> @hol_light_kernel.Thm
-
-pub fn bit_iword() -> @hol_light_kernel.Thm
-
-pub fn bit_lsb() -> @hol_light_kernel.Thm
-
-pub fn bit_lsb_iword() -> @hol_light_kernel.Thm
-
-pub fn bit_lsb_word() -> @hol_light_kernel.Thm
-
-pub fn bit_mask_word() -> @hol_light_kernel.Thm
 
 pub fn bit_pred(@hol_light_kernel.Term) -> (@hol_light_kernel.Term?, @hol_light_kernel.Thm) raise
 
-pub fn bit_reversefields_1() -> @hol_light_kernel.Thm
-
-pub fn bit_trivial() -> @hol_light_kernel.Thm
-
-pub fn bit_val() -> @hol_light_kernel.Thm
-
-pub fn bit_val_mod() -> @hol_light_kernel.Thm
-
-pub fn bit_word() -> @hol_light_kernel.Thm
-
-pub fn bit_word_0() -> @hol_light_kernel.Thm
-
-pub fn bit_word_1() -> @hol_light_kernel.Thm
-
-pub fn bit_word_add() -> @hol_light_kernel.Thm
-
-pub fn bit_word_add_1_cases() -> @hol_light_kernel.Thm
-
-pub fn bit_word_add_clauses() -> @hol_light_kernel.Thm
-
-pub fn bit_word_and() -> @hol_light_kernel.Thm
-
-pub fn bit_word_and_add_1() -> @hol_light_kernel.Thm
-
-pub fn bit_word_and_alt() -> @hol_light_kernel.Thm
-
-pub fn bit_word_and_neg() -> @hol_light_kernel.Thm
-
-pub fn bit_word_and_not_add_1() -> @hol_light_kernel.Thm
-
-pub fn bit_word_and_not_sub_1() -> @hol_light_kernel.Thm
-
-pub fn bit_word_and_sub_1() -> @hol_light_kernel.Thm
-
-pub fn bit_word_bitval() -> @hol_light_kernel.Thm
-
-pub fn bit_word_bytereverse() -> @hol_light_kernel.Thm
-
-pub fn bit_word_cand() -> @hol_light_kernel.Thm
-
 pub fn bit_word_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn bit_word_cor() -> @hol_light_kernel.Thm
-
-pub fn bit_word_duplicate() -> @hol_light_kernel.Thm
-
-pub fn bit_word_insert() -> @hol_light_kernel.Thm
-
-pub fn bit_word_int_min() -> @hol_light_kernel.Thm
-
-pub fn bit_word_ishr() -> @hol_light_kernel.Thm
-
-pub fn bit_word_join() -> @hol_light_kernel.Thm
-
-pub fn bit_word_join_gen() -> @hol_light_kernel.Thm
-
-pub fn bit_word_mask() -> @hol_light_kernel.Thm
-
-pub fn bit_word_neg() -> @hol_light_kernel.Thm
-
-pub fn bit_word_neg_cases() -> @hol_light_kernel.Thm
-
-pub fn bit_word_neg_clauses() -> @hol_light_kernel.Thm
-
-pub fn bit_word_not() -> @hol_light_kernel.Thm
-
-pub fn bit_word_of_bits() -> @hol_light_kernel.Thm
-
-pub fn bit_word_of_bits_sing() -> @hol_light_kernel.Thm
-
-pub fn bit_word_or() -> @hol_light_kernel.Thm
-
-pub fn bit_word_or_add_1() -> @hol_light_kernel.Thm
-
-pub fn bit_word_or_alt() -> @hol_light_kernel.Thm
-
-pub fn bit_word_or_neg() -> @hol_light_kernel.Thm
-
-pub fn bit_word_or_sub_1() -> @hol_light_kernel.Thm
-
-pub fn bit_word_pmul() -> @hol_light_kernel.Thm
-
-pub fn bit_word_pmul_alt() -> @hol_light_kernel.Thm
-
 pub fn bit_word_pmul_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn bit_word_pow2() -> @hol_light_kernel.Thm
-
-pub fn bit_word_reversefields() -> @hol_light_kernel.Thm
-
-pub fn bit_word_rol() -> @hol_light_kernel.Thm
-
-pub fn bit_word_ror() -> @hol_light_kernel.Thm
-
-pub fn bit_word_shl() -> @hol_light_kernel.Thm
-
-pub fn bit_word_sub() -> @hol_light_kernel.Thm
-
-pub fn bit_word_sub_1_cases() -> @hol_light_kernel.Thm
-
-pub fn bit_word_sub_clauses() -> @hol_light_kernel.Thm
-
-pub fn bit_word_subword() -> @hol_light_kernel.Thm
-
-pub fn bit_word_sx() -> @hol_light_kernel.Thm
-
-pub fn bit_word_sxfrom() -> @hol_light_kernel.Thm
-
-pub fn bit_word_ushr() -> @hol_light_kernel.Thm
-
-pub fn bit_word_xor() -> @hol_light_kernel.Thm
-
-pub fn bit_word_xor_add_1() -> @hol_light_kernel.Thm
-
-pub fn bit_word_xor_alt() -> @hol_light_kernel.Thm
-
-pub fn bit_word_xor_neg() -> @hol_light_kernel.Thm
-
-pub fn bit_word_xor_sub_1() -> @hol_light_kernel.Thm
-
-pub fn bit_word_zx() -> @hol_light_kernel.Thm
 
 pub fn bitblast_rule(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
@@ -194,381 +26,15 @@ pub fn bitblast_tac((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_ker
 
 pub fn bitblast_then((@list.List[@hol_light_kernel.Term]) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
 
-pub fn bits_of_num() -> @hol_light_kernel.Thm
-
-pub fn bits_of_num_0() -> @hol_light_kernel.Thm
-
-pub fn bits_of_num_1() -> @hol_light_kernel.Thm
-
-pub fn bits_of_num_add() -> @hol_light_kernel.Thm
-
-pub fn bits_of_num_disjoint_numseg_eq() -> @hol_light_kernel.Thm
-
-pub fn bits_of_num_div() -> @hol_light_kernel.Thm
-
-pub fn bits_of_num_eq() -> @hol_light_kernel.Thm
-
-pub fn bits_of_num_galois() -> @hol_light_kernel.Thm
-
-pub fn bits_of_num_mod() -> @hol_light_kernel.Thm
-
-pub fn bits_of_num_mul() -> @hol_light_kernel.Thm
-
-pub fn bits_of_num_mul_alt() -> @hol_light_kernel.Thm
-
-pub fn bits_of_num_nsum() -> @hol_light_kernel.Thm
-
-pub fn bits_of_num_pow2() -> @hol_light_kernel.Thm
-
-pub fn bits_of_num_subset_numseg_eq() -> @hol_light_kernel.Thm
-
-pub fn bits_of_num_subset_numseg_lt() -> @hol_light_kernel.Thm
-
-pub fn bits_of_num_val() -> @hol_light_kernel.Thm
-
-pub fn bits_of_word() -> @hol_light_kernel.Thm
-
-pub fn bits_of_word_0() -> @hol_light_kernel.Thm
-
-pub fn bits_of_word_1() -> @hol_light_kernel.Thm
-
-pub fn bits_of_word_and() -> @hol_light_kernel.Thm
-
-pub fn bits_of_word_eq() -> @hol_light_kernel.Thm
-
-pub fn bits_of_word_eq_empty() -> @hol_light_kernel.Thm
-
-pub fn bits_of_word_not() -> @hol_light_kernel.Thm
-
-pub fn bits_of_word_of_bits() -> @hol_light_kernel.Thm
-
-pub fn bits_of_word_or() -> @hol_light_kernel.Thm
-
-pub fn bits_of_word_subset() -> @hol_light_kernel.Thm
-
-pub fn bits_of_word_subset_alt() -> @hol_light_kernel.Thm
-
-pub fn bits_of_word_subset_numseg() -> @hol_light_kernel.Thm
-
-pub fn bits_of_word_word() -> @hol_light_kernel.Thm
-
-pub fn bitsum_bound() -> @hol_light_kernel.Thm
-
-pub fn bitsum_divides() -> @hol_light_kernel.Thm
-
-pub fn bitval() -> @hol_light_kernel.Thm
-
-pub fn bitval_and() -> @hol_light_kernel.Thm
-
-pub fn bitval_bit_word() -> @hol_light_kernel.Thm
-
-pub fn bitval_bit_word_pmul() -> @hol_light_kernel.Thm
-
-pub fn bitval_bound() -> @hol_light_kernel.Thm
-
-pub fn bitval_bound_alt() -> @hol_light_kernel.Thm
-
-pub fn bitval_clauses() -> @hol_light_kernel.Thm
-
-pub fn bitval_eq_0() -> @hol_light_kernel.Thm
-
-pub fn bitval_eq_1() -> @hol_light_kernel.Thm
-
-pub fn bitval_exp() -> @hol_light_kernel.Thm
-
-pub fn bitval_iff() -> @hol_light_kernel.Thm
-
-pub fn bitval_msb() -> @hol_light_kernel.Thm
-
-pub fn bitval_not() -> @hol_light_kernel.Thm
-
-pub fn bitval_odd() -> @hol_light_kernel.Thm
-
-pub fn bitval_or() -> @hol_light_kernel.Thm
-
-pub fn bitval_pos() -> @hol_light_kernel.Thm
-
-pub fn bitval_xor() -> @hol_light_kernel.Thm
-
-pub fn bitwise1() -> @hol_light_kernel.Thm
-
-pub fn bitwise2() -> @hol_light_kernel.Thm
-
-pub fn block_bits_zero() -> @hol_light_kernel.Thm
-
-pub fn block_bits_zero_alt() -> @hol_light_kernel.Thm
-
-pub fn cong_imodular() -> @hol_light_kernel.Thm
-
-pub fn cong_modular() -> @hol_light_kernel.Thm
-
-pub fn cong_word_add() -> @hol_light_kernel.Thm
-
-pub fn cong_word_mul() -> @hol_light_kernel.Thm
-
-pub fn cong_word_neg() -> @hol_light_kernel.Thm
-
-pub fn cong_word_shl() -> @hol_light_kernel.Thm
-
-pub fn cong_word_sub() -> @hol_light_kernel.Thm
-
 pub fn dest_word_ty(@hol_light_kernel.HolType) -> @num.Num raise
-
-pub fn digitsum_bound() -> @hol_light_kernel.Thm
-
-pub fn digitsum_div() -> @hol_light_kernel.Thm
-
-pub fn digitsum_div_mod() -> @hol_light_kernel.Thm
-
-pub fn digitsum_div_numseg() -> @hol_light_kernel.Thm
-
-pub fn digitsum_mod() -> @hol_light_kernel.Thm
-
-pub fn digitsum_mod_numseg() -> @hol_light_kernel.Thm
-
-pub fn digitsum_split() -> @hol_light_kernel.Thm
-
-pub fn digitsum_unique() -> @hol_light_kernel.Thm
-
-pub fn digitsum_works() -> @hol_light_kernel.Thm
-
-pub fn digitsum_works_gen() -> @hol_light_kernel.Thm
-
-pub fn dimindex_128() -> @hol_light_kernel.Thm
-
-pub fn dimindex_16() -> @hol_light_kernel.Thm
-
-pub fn dimindex_256() -> @hol_light_kernel.Thm
-
-pub fn dimindex_32() -> @hol_light_kernel.Thm
-
-pub fn dimindex_512() -> @hol_light_kernel.Thm
-
-pub fn dimindex_64() -> @hol_light_kernel.Thm
-
-pub fn dimindex_8() -> @hol_light_kernel.Thm
-
-pub fn disjoint_bits_clauses() -> @hol_light_kernel.Thm
-
-pub fn disjoint_bits_hilo() -> @hol_light_kernel.Thm
-
-pub fn div_mod_disjoint_bits() -> @hol_light_kernel.Thm
-
-pub fn divides_val_word() -> @hol_light_kernel.Thm
-
-pub fn divides_val_word_eq() -> @hol_light_kernel.Thm
 
 pub fn empower_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn eq_bitval() -> @hol_light_kernel.Thm
-
-pub fn even_bitval() -> @hol_light_kernel.Thm
-
-pub fn even_val_word() -> @hol_light_kernel.Thm
-
-pub fn even_val_word_add() -> @hol_light_kernel.Thm
-
-pub fn even_val_word_mul() -> @hol_light_kernel.Thm
-
-pub fn even_val_word_neg() -> @hol_light_kernel.Thm
-
-pub fn even_val_word_sub() -> @hol_light_kernel.Thm
-
-pub fn exists_iword() -> @hol_light_kernel.Thm
-
-pub fn exists_word() -> @hol_light_kernel.Thm
-
-pub fn exp_2_mod_lt() -> @hol_light_kernel.Thm
-
 pub fn expand_nsum_balance_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn finite_bits_of_num() -> @hol_light_kernel.Thm
-
-pub fn finite_bits_of_word() -> @hol_light_kernel.Thm
-
-pub fn forall_ival() -> @hol_light_kernel.Thm
-
-pub fn forall_ival_gen() -> @hol_light_kernel.Thm
-
-pub fn forall_iword() -> @hol_light_kernel.Thm
-
-pub fn forall_val() -> @hol_light_kernel.Thm
-
-pub fn forall_val_gen() -> @hol_light_kernel.Thm
-
-pub fn forall_word() -> @hol_light_kernel.Thm
-
-pub fn has_size_128() -> @hol_light_kernel.Thm
-
-pub fn has_size_16() -> @hol_light_kernel.Thm
-
-pub fn has_size_256() -> @hol_light_kernel.Thm
-
-pub fn has_size_32() -> @hol_light_kernel.Thm
-
-pub fn has_size_512() -> @hol_light_kernel.Thm
-
-pub fn has_size_64() -> @hol_light_kernel.Thm
-
-pub fn has_size_8() -> @hol_light_kernel.Thm
-
-pub fn has_size_bits_of_word_popcount() -> @hol_light_kernel.Thm
-
-pub fn icong_word_add() -> @hol_light_kernel.Thm
-
-pub fn icong_word_mul() -> @hol_light_kernel.Thm
-
-pub fn icong_word_neg() -> @hol_light_kernel.Thm
-
-pub fn icong_word_shl() -> @hol_light_kernel.Thm
-
-pub fn icong_word_sub() -> @hol_light_kernel.Thm
-
-pub fn imodular() -> @hol_light_kernel.Thm
-
-pub fn in_bits_of_num() -> @hol_light_kernel.Thm
-
-pub fn in_bits_of_word() -> @hol_light_kernel.Thm
-
-pub fn int_bitval_and() -> @hol_light_kernel.Thm
-
-pub fn int_bitval_iff() -> @hol_light_kernel.Thm
-
-pub fn int_bitval_imp() -> @hol_light_kernel.Thm
-
-pub fn int_bitval_not() -> @hol_light_kernel.Thm
-
-pub fn int_bitval_or() -> @hol_light_kernel.Thm
-
-pub fn int_bitval_pow() -> @hol_light_kernel.Thm
-
-pub fn int_cong_word_add() -> @hol_light_kernel.Thm
-
-pub fn int_cong_word_mul() -> @hol_light_kernel.Thm
-
-pub fn int_cong_word_neg() -> @hol_light_kernel.Thm
-
-pub fn int_cong_word_sub() -> @hol_light_kernel.Thm
-
-pub fn int_divides_ival_iword() -> @hol_light_kernel.Thm
-
-pub fn int_eq_bitval() -> @hol_light_kernel.Thm
-
-pub fn int_ival() -> @hol_light_kernel.Thm
-
-pub fn int_le_bitval() -> @hol_light_kernel.Thm
-
-pub fn int_rem_ival() -> @hol_light_kernel.Thm
-
-pub fn int_rem_ival_iword() -> @hol_light_kernel.Thm
-
-pub fn int_val_bound() -> @hol_light_kernel.Thm
-
-pub fn int_val_iword() -> @hol_light_kernel.Thm
-
-pub fn int_val_iword_eq() -> @hol_light_kernel.Thm
-
-pub fn int_val_word_add_cases() -> @hol_light_kernel.Thm
-
-pub fn int_val_word_int_min() -> @hol_light_kernel.Thm
-
-pub fn int_val_word_mask() -> @hol_light_kernel.Thm
-
-pub fn int_val_word_neg() -> @hol_light_kernel.Thm
-
-pub fn int_val_word_neg_cases() -> @hol_light_kernel.Thm
-
-pub fn int_val_word_not() -> @hol_light_kernel.Thm
-
-pub fn int_val_word_sub() -> @hol_light_kernel.Thm
-
-pub fn int_val_word_sub_cases() -> @hol_light_kernel.Thm
-
-pub fn irelational2() -> @hol_light_kernel.Thm
-
-pub fn ival() -> @hol_light_kernel.Thm
-
-pub fn ival_bound() -> @hol_light_kernel.Thm
-
-pub fn ival_bound_alt() -> @hol_light_kernel.Thm
-
-pub fn ival_cong() -> @hol_light_kernel.Thm
-
-pub fn ival_eq() -> @hol_light_kernel.Thm
-
-pub fn ival_eq_0() -> @hol_light_kernel.Thm
-
-pub fn ival_eq_1() -> @hol_light_kernel.Thm
-
-pub fn ival_eq_minus1() -> @hol_light_kernel.Thm
-
-pub fn ival_eq_val() -> @hol_light_kernel.Thm
-
-pub fn ival_iword() -> @hol_light_kernel.Thm
-
-pub fn ival_iword_cong() -> @hol_light_kernel.Thm
-
-pub fn ival_iword_galois() -> @hol_light_kernel.Thm
-
-pub fn ival_rem_2() -> @hol_light_kernel.Thm
-
-pub fn ival_topflip_val() -> @hol_light_kernel.Thm
-
-pub fn ival_val() -> @hol_light_kernel.Thm
-
-pub fn ival_val_cong() -> @hol_light_kernel.Thm
-
-pub fn ival_word_0() -> @hol_light_kernel.Thm
-
-pub fn ival_word_1() -> @hol_light_kernel.Thm
 
 pub fn ival_word_adjust_binop_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
 pub fn ival_word_adjust_conv(@num.Num) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
-
-pub fn ival_word_and_mask() -> @hol_light_kernel.Thm
-
-pub fn ival_word_cong() -> @hol_light_kernel.Thm
-
-pub fn ival_word_imax() -> @hol_light_kernel.Thm
-
-pub fn ival_word_imin() -> @hol_light_kernel.Thm
-
-pub fn ival_word_int_max() -> @hol_light_kernel.Thm
-
-pub fn ival_word_int_min() -> @hol_light_kernel.Thm
-
-pub fn ival_word_ishr() -> @hol_light_kernel.Thm
-
-pub fn ival_word_ishr_shl_unique() -> @hol_light_kernel.Thm
-
-pub fn ival_word_mask() -> @hol_light_kernel.Thm
-
-pub fn ival_word_neg_1() -> @hol_light_kernel.Thm
-
-pub fn ival_word_not() -> @hol_light_kernel.Thm
-
-pub fn ival_word_sx() -> @hol_light_kernel.Thm
-
-pub fn ival_word_sxfrom_unique() -> @hol_light_kernel.Thm
-
-pub fn iword() -> @hol_light_kernel.Thm
-
-pub fn iword_eq() -> @hol_light_kernel.Thm
-
-pub fn iword_int_add() -> @hol_light_kernel.Thm
-
-pub fn iword_int_mul() -> @hol_light_kernel.Thm
-
-pub fn iword_int_neg() -> @hol_light_kernel.Thm
-
-pub fn iword_int_sub() -> @hol_light_kernel.Thm
-
-pub fn iword_ival() -> @hol_light_kernel.Thm
-
-pub fn iword_rem_size() -> @hol_light_kernel.Thm
-
-pub fn iword_saturate() -> @hol_light_kernel.Thm
 
 pub fn iword_saturate_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
@@ -576,397 +42,29 @@ pub fn iwordify_atom_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
 pub fn iwordify_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn le_bitval() -> @hol_light_kernel.Thm
-
-pub fn le_val_mod_step() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
-pub fn lower_bits_zero() -> @hol_light_kernel.Thm
-
-pub fn lt_val_mod_step() -> @hol_light_kernel.Thm
-
-pub fn mask_word_sub() -> @hol_light_kernel.Thm
-
 pub fn mk_word_ty(@num.Num) -> @hol_light_kernel.HolType raise
-
-pub fn mod_val_word() -> @hol_light_kernel.Thm
-
-pub fn modular() -> @hol_light_kernel.Thm
-
-pub fn msb_int_val() -> @hol_light_kernel.Thm
-
-pub fn msb_ival() -> @hol_light_kernel.Thm
-
-pub fn msb_val() -> @hol_light_kernel.Thm
-
-pub fn not_word_evenparity() -> @hol_light_kernel.Thm
-
-pub fn not_word_oddparity() -> @hol_light_kernel.Thm
-
-pub fn nsum_bits_div() -> @hol_light_kernel.Thm
-
-pub fn nsum_bits_eq() -> @hol_light_kernel.Thm
-
-pub fn nsum_bits_mod() -> @hol_light_kernel.Thm
-
-pub fn nsum_bits_of_num() -> @hol_light_kernel.Thm
-
-pub fn num_as_bitval() -> @hol_light_kernel.Thm
-
-pub fn num_as_bitval_alt() -> @hol_light_kernel.Thm
-
-pub fn num_shift_add() -> @hol_light_kernel.Thm
-
-pub fn num_shift_add_0() -> @hol_light_kernel.Thm
 
 pub fn num_shift_add_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
 pub fn num_shift_add_core(@hol_light_kernel.Term) -> (@hol_light_kernel.Term) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
 
-pub fn num_shift_add_lt() -> @hol_light_kernel.Thm
-
-pub fn num_shift_add_mod() -> @hol_light_kernel.Thm
-
-pub fn num_shift_add_suc() -> @hol_light_kernel.Thm
-
-pub fn numbit() -> @hol_light_kernel.Thm
-
 pub fn numbit_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn numbit_val() -> @hol_light_kernel.Thm
-
-pub fn odd_bitval() -> @hol_light_kernel.Thm
-
-pub fn odd_mod_pow2() -> @hol_light_kernel.Thm
-
-pub fn odd_val_word() -> @hol_light_kernel.Thm
-
-pub fn odd_val_word_add() -> @hol_light_kernel.Thm
-
-pub fn odd_val_word_mul() -> @hol_light_kernel.Thm
-
-pub fn odd_val_word_neg() -> @hol_light_kernel.Thm
-
-pub fn odd_val_word_sub() -> @hol_light_kernel.Thm
-
-pub fn real_bitval_not() -> @hol_light_kernel.Thm
-
-pub fn real_eq_bitval() -> @hol_light_kernel.Thm
-
-pub fn real_le_bitval() -> @hol_light_kernel.Thm
-
-pub fn real_val_word_mask() -> @hol_light_kernel.Thm
-
-pub fn real_val_word_neg() -> @hol_light_kernel.Thm
-
-pub fn real_val_word_neg_cases() -> @hol_light_kernel.Thm
-
-pub fn real_val_word_not() -> @hol_light_kernel.Thm
-
-pub fn real_val_word_xor() -> @hol_light_kernel.Thm
-
-pub fn relational2() -> @hol_light_kernel.Thm
-
-pub fn simd16() -> @hol_light_kernel.Thm
-
-pub fn simd2() -> @hol_light_kernel.Thm
-
-pub fn simd2_v1() -> @hol_light_kernel.Thm
-
-pub fn simd4() -> @hol_light_kernel.Thm
-
-pub fn simd8() -> @hol_light_kernel.Thm
-
-pub fn twice_msb() -> @hol_light_kernel.Thm
-
-pub fn twos_complement() -> @hol_light_kernel.Thm
-
-pub fn twos_complement_gen() -> @hol_light_kernel.Thm
-
-pub fn upper_bits_zero() -> @hol_light_kernel.Thm
-
-pub fn upper_bits_zero_alt() -> @hol_light_kernel.Thm
-
-pub fn usimd16() -> @hol_light_kernel.Thm
-
-pub fn usimd2() -> @hol_light_kernel.Thm
-
-pub fn usimd2_v1() -> @hol_light_kernel.Thm
-
-pub fn usimd4() -> @hol_light_kernel.Thm
-
-pub fn usimd8() -> @hol_light_kernel.Thm
-
-pub fn val() -> @hol_light_kernel.Thm
-
-pub fn val_bound() -> @hol_light_kernel.Thm
-
-pub fn val_bound_alt() -> @hol_light_kernel.Thm
-
-pub fn val_bound_clz() -> @hol_light_kernel.Thm
-
-pub fn val_cong() -> @hol_light_kernel.Thm
-
-pub fn val_def() -> @hol_light_kernel.Thm
-
-pub fn val_div() -> @hol_light_kernel.Thm
-
-pub fn val_div_alt() -> @hol_light_kernel.Thm
-
-pub fn val_eq() -> @hol_light_kernel.Thm
-
-pub fn val_eq_0() -> @hol_light_kernel.Thm
-
-pub fn val_eq_1() -> @hol_light_kernel.Thm
-
-pub fn val_eq_bitval() -> @hol_light_kernel.Thm
-
-pub fn val_eq_max() -> @hol_light_kernel.Thm
-
-pub fn val_eq_max_alt() -> @hol_light_kernel.Thm
-
-pub fn val_eq_max_mask() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 pub fn val_expand_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn val_expand_subwords() -> @hol_light_kernel.Thm
-
-pub fn val_ival() -> @hol_light_kernel.Thm
-
-pub fn val_ival_rem() -> @hol_light_kernel.Thm
-
-pub fn val_iword_cong() -> @hol_light_kernel.Thm
-
-pub fn val_le_bits() -> @hol_light_kernel.Thm
-
-pub fn val_le_subset() -> @hol_light_kernel.Thm
-
-pub fn val_mod() -> @hol_light_kernel.Thm
-
-pub fn val_mod_2() -> @hol_light_kernel.Thm
-
 pub fn val_mod_or_div_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn val_mod_refl() -> @hol_light_kernel.Thm
-
-pub fn val_mod_step() -> @hol_light_kernel.Thm
-
-pub fn val_modular() -> @hol_light_kernel.Thm
-
-pub fn val_subwords_eq() -> @hol_light_kernel.Thm
-
-pub fn val_word() -> @hol_light_kernel.Thm
-
-pub fn val_word_0() -> @hol_light_kernel.Thm
-
-pub fn val_word_1() -> @hol_light_kernel.Thm
-
-pub fn val_word_adc_cases() -> @hol_light_kernel.Thm
-
-pub fn val_word_add() -> @hol_light_kernel.Thm
-
-pub fn val_word_add_and_or() -> @hol_light_kernel.Thm
-
-pub fn val_word_add_and_xor() -> @hol_light_kernel.Thm
-
-pub fn val_word_add_cases() -> @hol_light_kernel.Thm
 
 pub fn val_word_adjust_binop_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
 pub fn val_word_adjust_conv(@num.Num) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
 
-pub fn val_word_and_eq_max() -> @hol_light_kernel.Thm
-
-pub fn val_word_and_le() -> @hol_light_kernel.Thm
-
-pub fn val_word_and_le_min() -> @hol_light_kernel.Thm
-
-pub fn val_word_and_mask() -> @hol_light_kernel.Thm
-
-pub fn val_word_and_mask_word() -> @hol_light_kernel.Thm
-
-pub fn val_word_and_not_mask_word() -> @hol_light_kernel.Thm
-
-pub fn val_word_and_pow2() -> @hol_light_kernel.Thm
-
-pub fn val_word_and_pow2_bitval() -> @hol_light_kernel.Thm
-
-pub fn val_word_and_word_le() -> @hol_light_kernel.Thm
-
-pub fn val_word_bitval() -> @hol_light_kernel.Thm
-
-pub fn val_word_cand() -> @hol_light_kernel.Thm
-
-pub fn val_word_cong() -> @hol_light_kernel.Thm
-
-pub fn val_word_cor() -> @hol_light_kernel.Thm
-
-pub fn val_word_duplicate() -> @hol_light_kernel.Thm
-
-pub fn val_word_eq() -> @hol_light_kernel.Thm
-
-pub fn val_word_eq_eq() -> @hol_light_kernel.Thm
-
-pub fn val_word_galois() -> @hol_light_kernel.Thm
-
-pub fn val_word_int_min() -> @hol_light_kernel.Thm
-
-pub fn val_word_join() -> @hol_light_kernel.Thm
-
-pub fn val_word_join_simple() -> @hol_light_kernel.Thm
-
-pub fn val_word_le() -> @hol_light_kernel.Thm
-
-pub fn val_word_lt() -> @hol_light_kernel.Thm
-
-pub fn val_word_mask() -> @hol_light_kernel.Thm
-
-pub fn val_word_mul() -> @hol_light_kernel.Thm
-
-pub fn val_word_neg() -> @hol_light_kernel.Thm
-
-pub fn val_word_neg_1() -> @hol_light_kernel.Thm
-
-pub fn val_word_neg_cases() -> @hol_light_kernel.Thm
-
-pub fn val_word_neg_mod_dimindex() -> @hol_light_kernel.Thm
-
-pub fn val_word_not() -> @hol_light_kernel.Thm
-
-pub fn val_word_of_bits() -> @hol_light_kernel.Thm
-
-pub fn val_word_of_bits_sing() -> @hol_light_kernel.Thm
-
-pub fn val_word_or_and_xor() -> @hol_light_kernel.Thm
-
-pub fn val_word_or_disjoint() -> @hol_light_kernel.Thm
-
-pub fn val_word_or_eq_0() -> @hol_light_kernel.Thm
-
-pub fn val_word_or_le() -> @hol_light_kernel.Thm
-
-pub fn val_word_or_le_max() -> @hol_light_kernel.Thm
-
-pub fn val_word_rol() -> @hol_light_kernel.Thm
-
-pub fn val_word_ror() -> @hol_light_kernel.Thm
-
-pub fn val_word_shl() -> @hol_light_kernel.Thm
-
-pub fn val_word_sub() -> @hol_light_kernel.Thm
-
-pub fn val_word_sub_cases() -> @hol_light_kernel.Thm
-
-pub fn val_word_sub_eq_0() -> @hol_light_kernel.Thm
-
-pub fn val_word_subword() -> @hol_light_kernel.Thm
-
-pub fn val_word_subword_dimindex() -> @hol_light_kernel.Thm
-
-pub fn val_word_subword_join() -> @hol_light_kernel.Thm
-
-pub fn val_word_subword_join_full() -> @hol_light_kernel.Thm
-
-pub fn val_word_subword_simple() -> @hol_light_kernel.Thm
-
-pub fn val_word_udiv() -> @hol_light_kernel.Thm
-
-pub fn val_word_uint_max() -> @hol_light_kernel.Thm
-
-pub fn val_word_umax() -> @hol_light_kernel.Thm
-
-pub fn val_word_umin() -> @hol_light_kernel.Thm
-
-pub fn val_word_umod() -> @hol_light_kernel.Thm
-
-pub fn val_word_ushr() -> @hol_light_kernel.Thm
-
-pub fn val_word_zx() -> @hol_light_kernel.Thm
-
-pub fn val_word_zx_gen() -> @hol_light_kernel.Thm
-
-pub fn word() -> @hol_light_kernel.Thm
-
-pub fn word_adc_le_exact() -> @hol_light_kernel.Thm
-
-pub fn word_adc_le_inexact() -> @hol_light_kernel.Thm
-
-pub fn word_add() -> @hol_light_kernel.Thm
-
-pub fn word_add_0() -> @hol_light_kernel.Thm
-
-pub fn word_add_ac() -> @hol_light_kernel.Thm
-
-pub fn word_add_assoc() -> @hol_light_kernel.Thm
-
 pub fn word_add_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn word_add_imodular() -> @hol_light_kernel.Thm
-
-pub fn word_add_lt_exact() -> @hol_light_kernel.Thm
-
-pub fn word_add_lt_inexact() -> @hol_light_kernel.Thm
-
-pub fn word_add_or() -> @hol_light_kernel.Thm
-
-pub fn word_add_or_eq() -> @hol_light_kernel.Thm
-
-pub fn word_add_or_gen() -> @hol_light_kernel.Thm
-
-pub fn word_add_shl_ushr() -> @hol_light_kernel.Thm
-
-pub fn word_add_sym() -> @hol_light_kernel.Thm
-
-pub fn word_add_ushr_shl() -> @hol_light_kernel.Thm
-
-pub fn word_add_v1() -> @hol_light_kernel.Thm
-
-pub fn word_add_xor() -> @hol_light_kernel.Thm
-
-pub fn word_add_xor_gen() -> @hol_light_kernel.Thm
-
-pub fn word_and() -> @hol_light_kernel.Thm
-
-pub fn word_and_0() -> @hol_light_kernel.Thm
-
-pub fn word_and_1() -> @hol_light_kernel.Thm
-
-pub fn word_and_1_bitval() -> @hol_light_kernel.Thm
-
-pub fn word_and_assoc() -> @hol_light_kernel.Thm
-
-pub fn word_and_conditions() -> @hol_light_kernel.Thm
-
 pub fn word_and_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn word_and_eq_0() -> @hol_light_kernel.Thm
-
-pub fn word_and_mask() -> @hol_light_kernel.Thm
-
-pub fn word_and_mask_word() -> @hol_light_kernel.Thm
-
-pub fn word_and_mask_words() -> @hol_light_kernel.Thm
-
-pub fn word_and_masks() -> @hol_light_kernel.Thm
-
-pub fn word_and_neg_ctz() -> @hol_light_kernel.Thm
-
-pub fn word_and_not0() -> @hol_light_kernel.Thm
-
-pub fn word_and_not_mask_word() -> @hol_light_kernel.Thm
-
-pub fn word_and_not_sub_1_ctz() -> @hol_light_kernel.Thm
-
-pub fn word_and_pow2() -> @hol_light_kernel.Thm
-
-pub fn word_and_pow2_bitval() -> @hol_light_kernel.Thm
-
-pub fn word_and_refl() -> @hol_light_kernel.Thm
-
-pub fn word_and_sym() -> @hol_light_kernel.Thm
-
-pub fn word_and_word_of_bits_sing() -> @hol_light_kernel.Thm
 
 pub fn word_arith(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
@@ -976,17 +74,7 @@ pub fn word_arith_tac_v1((@list.List[(String, @hol_light_kernel.Thm)], @hol_ligh
 
 pub fn word_bit_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn word_bitmask() -> @hol_light_kernel.Thm
-
 pub fn word_bits_of_word_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn word_bitval() -> @hol_light_kernel.Thm
-
-pub fn word_bitval_eq_0() -> @hol_light_kernel.Thm
-
-pub fn word_bitval_eq_1() -> @hol_light_kernel.Thm
-
-pub fn word_bitval_not() -> @hol_light_kernel.Thm
 
 pub fn word_bitwise_rule(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
@@ -996,535 +84,83 @@ pub fn word_bitwise_tac_v1((@list.List[(String, @hol_light_kernel.Thm)], @hol_li
 
 pub fn word_blast(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn word_bytereverse() -> @hol_light_kernel.Thm
-
-pub fn word_bytereverse_bytereverse() -> @hol_light_kernel.Thm
-
 pub fn word_bytereverse_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn word_bytereverse_reversefields() -> @hol_light_kernel.Thm
-
-pub fn word_cand() -> @hol_light_kernel.Thm
 
 pub fn word_cand_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn word_cand_eq_0() -> @hol_light_kernel.Thm
-
-pub fn word_cand_ne_0() -> @hol_light_kernel.Thm
-
-pub fn word_cand_v1() -> @hol_light_kernel.Thm
-
-pub fn word_clz() -> @hol_light_kernel.Thm
-
-pub fn word_clz_0() -> @hol_light_kernel.Thm
-
-pub fn word_clz_bit() -> @hol_light_kernel.Thm
-
 pub fn word_clz_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn word_clz_decomp() -> @hol_light_kernel.Thm
-
-pub fn word_clz_eq_0() -> @hol_light_kernel.Thm
-
-pub fn word_clz_eq_dimindex() -> @hol_light_kernel.Thm
-
-pub fn word_clz_imp() -> @hol_light_kernel.Thm
-
-pub fn word_clz_lbound() -> @hol_light_kernel.Thm
-
-pub fn word_clz_lbound_alt() -> @hol_light_kernel.Thm
-
-pub fn word_clz_le() -> @hol_light_kernel.Thm
-
-pub fn word_clz_le_dimindex() -> @hol_light_kernel.Thm
-
-pub fn word_clz_lt_dimindex() -> @hol_light_kernel.Thm
-
-pub fn word_clz_mask_word() -> @hol_light_kernel.Thm
-
-pub fn word_clz_mono() -> @hol_light_kernel.Thm
-
-pub fn word_clz_or() -> @hol_light_kernel.Thm
-
-pub fn word_clz_reversefields() -> @hol_light_kernel.Thm
-
-pub fn word_clz_unique() -> @hol_light_kernel.Thm
-
-pub fn word_clz_unique_gen() -> @hol_light_kernel.Thm
-
-pub fn word_clz_unique_val() -> @hol_light_kernel.Thm
-
-pub fn word_clz_ushr() -> @hol_light_kernel.Thm
-
-pub fn word_clz_v1() -> @hol_light_kernel.Thm
-
-pub fn word_comparison_eq() -> @hol_light_kernel.Thm
-
-pub fn word_comparison_ile() -> @hol_light_kernel.Thm
-
-pub fn word_comparison_ilt() -> @hol_light_kernel.Thm
-
-pub fn word_comparison_ne() -> @hol_light_kernel.Thm
-
-pub fn word_comparison_ule() -> @hol_light_kernel.Thm
-
-pub fn word_comparison_ult() -> @hol_light_kernel.Thm
 
 pub fn word_compute_add_convs(@compute.Compset) -> Unit raise
 
 pub fn word_compute_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn word_cor() -> @hol_light_kernel.Thm
-
 pub fn word_cor_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn word_cor_eq_0() -> @hol_light_kernel.Thm
-
-pub fn word_cor_ne_0() -> @hol_light_kernel.Thm
-
-pub fn word_cor_v1() -> @hol_light_kernel.Thm
-
-pub fn word_ctz() -> @hol_light_kernel.Thm
-
-pub fn word_ctz_0() -> @hol_light_kernel.Thm
-
-pub fn word_ctz_bit() -> @hol_light_kernel.Thm
 
 pub fn word_ctz_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn word_ctz_emulation() -> @hol_light_kernel.Thm
-
-pub fn word_ctz_emulation_and_neg() -> @hol_light_kernel.Thm
-
-pub fn word_ctz_emulation_and_neg_rev() -> @hol_light_kernel.Thm
-
-pub fn word_ctz_emulation_popcount() -> @hol_light_kernel.Thm
-
-pub fn word_ctz_emulation_rev() -> @hol_light_kernel.Thm
-
-pub fn word_ctz_emulation_xor_sub_1() -> @hol_light_kernel.Thm
-
-pub fn word_ctz_emulation_xor_sub_1_rev() -> @hol_light_kernel.Thm
-
-pub fn word_ctz_eq_0() -> @hol_light_kernel.Thm
-
-pub fn word_ctz_eq_dimindex() -> @hol_light_kernel.Thm
-
-pub fn word_ctz_imp() -> @hol_light_kernel.Thm
-
-pub fn word_ctz_lbound() -> @hol_light_kernel.Thm
-
-pub fn word_ctz_le() -> @hol_light_kernel.Thm
-
-pub fn word_ctz_le_dimindex() -> @hol_light_kernel.Thm
-
-pub fn word_ctz_lt_dimindex() -> @hol_light_kernel.Thm
-
-pub fn word_ctz_mask_word() -> @hol_light_kernel.Thm
-
-pub fn word_ctz_or() -> @hol_light_kernel.Thm
-
-pub fn word_ctz_reversefields() -> @hol_light_kernel.Thm
-
-pub fn word_ctz_shl() -> @hol_light_kernel.Thm
-
-pub fn word_ctz_unique() -> @hol_light_kernel.Thm
-
-pub fn word_ctz_unique_gen() -> @hol_light_kernel.Thm
-
-pub fn word_ctz_unique_val() -> @hol_light_kernel.Thm
-
-pub fn word_duplicate() -> @hol_light_kernel.Thm
-
 pub fn word_duplicate_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn word_duplicate_double() -> @hol_light_kernel.Thm
-
-pub fn word_duplicate_refl() -> @hol_light_kernel.Thm
-
-pub fn word_duplicate_v1() -> @hol_light_kernel.Thm
-
-pub fn word_eq() -> @hol_light_kernel.Thm
-
-pub fn word_eq_0() -> @hol_light_kernel.Thm
-
-pub fn word_eq_bits() -> @hol_light_kernel.Thm
-
-pub fn word_eq_bits_alt() -> @hol_light_kernel.Thm
-
-pub fn word_eq_bitvector() -> @hol_light_kernel.Thm
 
 pub fn word_eq_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn word_eq_imp() -> @hol_light_kernel.Thm
-
-pub fn word_evenparity() -> @hol_light_kernel.Thm
-
-pub fn word_evenparity_0() -> @hol_light_kernel.Thm
-
-pub fn word_evenparity_1() -> @hol_light_kernel.Thm
-
 pub fn word_evenparity_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn word_evenparity_popcount() -> @hol_light_kernel.Thm
-
-pub fn word_ige() -> @hol_light_kernel.Thm
 
 pub fn word_ige_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn word_ige_topflip() -> @hol_light_kernel.Thm
-
-pub fn word_ige_v1() -> @hol_light_kernel.Thm
-
-pub fn word_igt() -> @hol_light_kernel.Thm
-
 pub fn word_igt_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn word_igt_topflip() -> @hol_light_kernel.Thm
-
-pub fn word_igt_v1() -> @hol_light_kernel.Thm
-
-pub fn word_ile() -> @hol_light_kernel.Thm
 
 pub fn word_ile_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn word_ile_topflip() -> @hol_light_kernel.Thm
-
-pub fn word_ile_v1() -> @hol_light_kernel.Thm
-
-pub fn word_ilt() -> @hol_light_kernel.Thm
-
 pub fn word_ilt_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn word_ilt_topflip() -> @hol_light_kernel.Thm
-
-pub fn word_ilt_v1() -> @hol_light_kernel.Thm
-
-pub fn word_imax() -> @hol_light_kernel.Thm
-
 pub fn word_imax_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn word_imin() -> @hol_light_kernel.Thm
 
 pub fn word_imin_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
 pub fn word_ineq_relation_expand_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn word_insert() -> @hol_light_kernel.Thm
-
 pub fn word_insert_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn word_int_max() -> @hol_light_kernel.Thm
-
-pub fn word_int_max_v1() -> @hol_light_kernel.Thm
-
-pub fn word_int_min() -> @hol_light_kernel.Thm
-
-pub fn word_int_min_alt() -> @hol_light_kernel.Thm
-
-pub fn word_int_min_v1() -> @hol_light_kernel.Thm
 
 pub fn word_ireduce_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn word_ishr() -> @hol_light_kernel.Thm
-
-pub fn word_ishr_0() -> @hol_light_kernel.Thm
-
-pub fn word_ishr_compose() -> @hol_light_kernel.Thm
-
 pub fn word_ishr_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn word_ishr_eq_0() -> @hol_light_kernel.Thm
-
-pub fn word_ishr_msb() -> @hol_light_kernel.Thm
-
-pub fn word_ishr_unique() -> @hol_light_kernel.Thm
-
-pub fn word_ishr_word_of_bits() -> @hol_light_kernel.Thm
-
-pub fn word_ishr_zero() -> @hol_light_kernel.Thm
 
 pub fn word_ival_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn word_iword() -> @hol_light_kernel.Thm
-
 pub fn word_iword_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn word_jdiv() -> @hol_light_kernel.Thm
 
 pub fn word_jdiv_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn word_join() -> @hol_light_kernel.Thm
-
 pub fn word_join_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn word_join_not() -> @hol_light_kernel.Thm
-
-pub fn word_jrem() -> @hol_light_kernel.Thm
 
 pub fn word_jrem_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn word_jrol() -> @hol_light_kernel.Thm
-
 pub fn word_jrol_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn word_jrol_jror() -> @hol_light_kernel.Thm
-
-pub fn word_jrol_v1() -> @hol_light_kernel.Thm
-
-pub fn word_jror() -> @hol_light_kernel.Thm
 
 pub fn word_jror_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn word_jror_jrol() -> @hol_light_kernel.Thm
-
-pub fn word_jror_v1() -> @hol_light_kernel.Thm
-
-pub fn word_jshl() -> @hol_light_kernel.Thm
-
 pub fn word_jshl_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn word_jshl_neg() -> @hol_light_kernel.Thm
-
-pub fn word_jshr() -> @hol_light_kernel.Thm
 
 pub fn word_jshr_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn word_jushr() -> @hol_light_kernel.Thm
-
 pub fn word_jushr_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn word_jushr_neg() -> @hol_light_kernel.Thm
-
-pub fn word_le_add_exact() -> @hol_light_kernel.Thm
-
-pub fn word_le_clz() -> @hol_light_kernel.Thm
-
-pub fn word_le_clz_val() -> @hol_light_kernel.Thm
-
-pub fn word_le_clz_val_div() -> @hol_light_kernel.Thm
-
-pub fn word_le_clz_val_mult() -> @hol_light_kernel.Thm
-
-pub fn word_le_ctz() -> @hol_light_kernel.Thm
-
-pub fn word_le_ctz_val() -> @hol_light_kernel.Thm
-
-pub fn word_le_ctz_val_mod() -> @hol_light_kernel.Thm
-
-pub fn word_lt_adc_exact() -> @hol_light_kernel.Thm
-
-pub fn word_mask() -> @hol_light_kernel.Thm
-
-pub fn word_mask_alt() -> @hol_light_kernel.Thm
-
-pub fn word_mod_size() -> @hol_light_kernel.Thm
-
-pub fn word_mul() -> @hol_light_kernel.Thm
-
-pub fn word_mul_0() -> @hol_light_kernel.Thm
-
-pub fn word_mul_ac() -> @hol_light_kernel.Thm
-
-pub fn word_mul_assoc() -> @hol_light_kernel.Thm
 
 pub fn word_mul_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn word_mul_expand() -> @hol_light_kernel.Thm
-
-pub fn word_mul_expand_alt() -> @hol_light_kernel.Thm
-
 pub fn word_mul_expand_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn word_mul_imodular() -> @hol_light_kernel.Thm
-
-pub fn word_mul_sym() -> @hol_light_kernel.Thm
-
-pub fn word_mul_v1() -> @hol_light_kernel.Thm
-
-pub fn word_ne_10() -> @hol_light_kernel.Thm
-
-pub fn word_neg() -> @hol_light_kernel.Thm
-
-pub fn word_neg_0() -> @hol_light_kernel.Thm
-
-pub fn word_neg_1() -> @hol_light_kernel.Thm
-
-pub fn word_neg_and_mask() -> @hol_light_kernel.Thm
-
-pub fn word_neg_as_add() -> @hol_light_kernel.Thm
 
 pub fn word_neg_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn word_neg_eq_0() -> @hol_light_kernel.Thm
-
-pub fn word_neg_neg() -> @hol_light_kernel.Thm
-
-pub fn word_neg_sub() -> @hol_light_kernel.Thm
-
-pub fn word_not() -> @hol_light_kernel.Thm
-
-pub fn word_not_add() -> @hol_light_kernel.Thm
-
-pub fn word_not_and() -> @hol_light_kernel.Thm
-
-pub fn word_not_as_sub() -> @hol_light_kernel.Thm
-
 pub fn word_not_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn word_not_mask() -> @hol_light_kernel.Thm
-
-pub fn word_not_neg() -> @hol_light_kernel.Thm
-
-pub fn word_not_not() -> @hol_light_kernel.Thm
-
-pub fn word_not_or() -> @hol_light_kernel.Thm
-
-pub fn word_not_sub() -> @hol_light_kernel.Thm
-
-pub fn word_oddparity() -> @hol_light_kernel.Thm
-
-pub fn word_oddparity_0() -> @hol_light_kernel.Thm
-
-pub fn word_oddparity_1() -> @hol_light_kernel.Thm
 
 pub fn word_oddparity_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn word_oddparity_popcount() -> @hol_light_kernel.Thm
-
-pub fn word_of_bits() -> @hol_light_kernel.Thm
-
-pub fn word_of_bits_alt() -> @hol_light_kernel.Thm
-
-pub fn word_of_bits_as_word() -> @hol_light_kernel.Thm
-
-pub fn word_of_bits_as_word_finite() -> @hol_light_kernel.Thm
-
-pub fn word_of_bits_diff() -> @hol_light_kernel.Thm
-
-pub fn word_of_bits_empty() -> @hol_light_kernel.Thm
-
-pub fn word_of_bits_eq() -> @hol_light_kernel.Thm
-
-pub fn word_of_bits_inter() -> @hol_light_kernel.Thm
-
-pub fn word_of_bits_mask() -> @hol_light_kernel.Thm
-
-pub fn word_of_bits_of_word() -> @hol_light_kernel.Thm
-
-pub fn word_of_bits_sing_and_word() -> @hol_light_kernel.Thm
-
-pub fn word_of_bits_sing_as_word() -> @hol_light_kernel.Thm
-
-pub fn word_of_bits_sing_as_word_1() -> @hol_light_kernel.Thm
-
-pub fn word_of_bits_union() -> @hol_light_kernel.Thm
-
-pub fn word_of_bits_v1() -> @hol_light_kernel.Thm
-
-pub fn word_or() -> @hol_light_kernel.Thm
-
-pub fn word_or_0() -> @hol_light_kernel.Thm
-
-pub fn word_or_assoc() -> @hol_light_kernel.Thm
-
-pub fn word_or_conditions() -> @hol_light_kernel.Thm
-
 pub fn word_or_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn word_or_eq_0() -> @hol_light_kernel.Thm
-
-pub fn word_or_mask() -> @hol_light_kernel.Thm
-
-pub fn word_or_mask_words() -> @hol_light_kernel.Thm
-
-pub fn word_or_masks() -> @hol_light_kernel.Thm
-
-pub fn word_or_not0() -> @hol_light_kernel.Thm
-
-pub fn word_or_refl() -> @hol_light_kernel.Thm
-
-pub fn word_or_shl_ushr() -> @hol_light_kernel.Thm
-
-pub fn word_or_sym() -> @hol_light_kernel.Thm
-
-pub fn word_or_ushr_shl() -> @hol_light_kernel.Thm
-
-pub fn word_or_xor() -> @hol_light_kernel.Thm
-
-pub fn word_or_xor_eq() -> @hol_light_kernel.Thm
-
-pub fn word_or_xor_gen() -> @hol_light_kernel.Thm
-
-pub fn word_pmul() -> @hol_light_kernel.Thm
-
-pub fn word_pmul_0() -> @hol_light_kernel.Thm
 
 pub fn word_pmul_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn word_pmul_pow2() -> @hol_light_kernel.Thm
-
-pub fn word_pmul_step() -> @hol_light_kernel.Thm
-
-pub fn word_pmul_sym() -> @hol_light_kernel.Thm
-
-pub fn word_pmul_xor() -> @hol_light_kernel.Thm
-
-pub fn word_pmul_zx() -> @hol_light_kernel.Thm
-
-pub fn word_popcount() -> @hol_light_kernel.Thm
-
-pub fn word_popcount_0() -> @hol_light_kernel.Thm
-
-pub fn word_popcount_1() -> @hol_light_kernel.Thm
-
-pub fn word_popcount_add() -> @hol_light_kernel.Thm
-
-pub fn word_popcount_add_disjoint() -> @hol_light_kernel.Thm
-
-pub fn word_popcount_add_or() -> @hol_light_kernel.Thm
-
-pub fn word_popcount_and() -> @hol_light_kernel.Thm
-
-pub fn word_popcount_bitval() -> @hol_light_kernel.Thm
-
-pub fn word_popcount_bound() -> @hol_light_kernel.Thm
-
-pub fn word_popcount_bound_size() -> @hol_light_kernel.Thm
-
 pub fn word_popcount_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn word_popcount_eq_0() -> @hol_light_kernel.Thm
-
 pub fn word_popcount_expand_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn word_popcount_le_bits() -> @hol_light_kernel.Thm
-
-pub fn word_popcount_mul() -> @hol_light_kernel.Thm
-
-pub fn word_popcount_not() -> @hol_light_kernel.Thm
-
-pub fn word_popcount_nsum() -> @hol_light_kernel.Thm
-
-pub fn word_popcount_or() -> @hol_light_kernel.Thm
-
-pub fn word_popcount_or_and() -> @hol_light_kernel.Thm
-
-pub fn word_popcount_or_disjoint() -> @hol_light_kernel.Thm
-
-pub fn word_popcount_shl() -> @hol_light_kernel.Thm
-
-pub fn word_popcount_ushr() -> @hol_light_kernel.Thm
-
-pub fn word_popcount_word_of_bits() -> @hol_light_kernel.Thm
-
-pub fn word_popcount_word_of_bits_gen() -> @hol_light_kernel.Thm
-
-pub fn word_popcount_xor() -> @hol_light_kernel.Thm
-
-pub fn word_popcount_xor_and() -> @hol_light_kernel.Thm
-
-pub fn word_popcount_xor_and2() -> @hol_light_kernel.Thm
 
 pub fn word_pow2size_conv() -> @ref.Ref[(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise]
 
@@ -1536,379 +172,63 @@ pub fn word_red_conv_list() -> @list.List[(@hol_light_kernel.Term, (@hol_light_k
 
 pub fn word_reduce_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn word_reversefields() -> @hol_light_kernel.Thm
-
 pub fn word_reversefields_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn word_reversefields_reversefields() -> @hol_light_kernel.Thm
-
-pub fn word_rol() -> @hol_light_kernel.Thm
-
-pub fn word_rol_compose() -> @hol_light_kernel.Thm
 
 pub fn word_rol_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn word_rol_eq_self() -> @hol_light_kernel.Thm
-
-pub fn word_rol_mod() -> @hol_light_kernel.Thm
-
-pub fn word_rol_periodic() -> @hol_light_kernel.Thm
-
-pub fn word_rol_ror() -> @hol_light_kernel.Thm
-
-pub fn word_rol_ror_gen() -> @hol_light_kernel.Thm
-
-pub fn word_rol_shifts() -> @hol_light_kernel.Thm
-
-pub fn word_rol_zero() -> @hol_light_kernel.Thm
-
-pub fn word_ror() -> @hol_light_kernel.Thm
-
-pub fn word_ror_compose() -> @hol_light_kernel.Thm
-
 pub fn word_ror_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn word_ror_eq_self() -> @hol_light_kernel.Thm
-
-pub fn word_ror_mod() -> @hol_light_kernel.Thm
-
-pub fn word_ror_periodic() -> @hol_light_kernel.Thm
-
-pub fn word_ror_rol() -> @hol_light_kernel.Thm
-
-pub fn word_ror_rol_gen() -> @hol_light_kernel.Thm
-
-pub fn word_ror_shifts() -> @hol_light_kernel.Thm
-
-pub fn word_ror_zero() -> @hol_light_kernel.Thm
 
 pub fn word_rule(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn word_saturate() -> @hol_light_kernel.Thm
-
 pub fn word_saturate_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn word_sgn() -> @hol_light_kernel.Thm
-
-pub fn word_shl() -> @hol_light_kernel.Thm
-
-pub fn word_shl_0() -> @hol_light_kernel.Thm
-
-pub fn word_shl_and() -> @hol_light_kernel.Thm
-
-pub fn word_shl_as_iword() -> @hol_light_kernel.Thm
-
-pub fn word_shl_as_ushr() -> @hol_light_kernel.Thm
-
-pub fn word_shl_compose() -> @hol_light_kernel.Thm
-
 pub fn word_shl_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn word_shl_iword() -> @hol_light_kernel.Thm
-
-pub fn word_shl_lsb() -> @hol_light_kernel.Thm
-
-pub fn word_shl_lsb_alt() -> @hol_light_kernel.Thm
-
-pub fn word_shl_or() -> @hol_light_kernel.Thm
-
-pub fn word_shl_subword() -> @hol_light_kernel.Thm
-
-pub fn word_shl_trivial() -> @hol_light_kernel.Thm
-
-pub fn word_shl_word() -> @hol_light_kernel.Thm
-
-pub fn word_shl_word_of_bits() -> @hol_light_kernel.Thm
-
-pub fn word_shl_xor() -> @hol_light_kernel.Thm
-
-pub fn word_shl_zero() -> @hol_light_kernel.Thm
 
 pub fn word_simple_subword_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
 pub fn word_size_conv() -> @ref.Ref[(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise]
 
-pub fn word_size_sub_clz() -> @hol_light_kernel.Thm
-
 pub fn word_sizes() -> @ref.Ref[@list.List[@hol_light_kernel.Thm]]
-
-pub fn word_sub() -> @hol_light_kernel.Thm
-
-pub fn word_sub_0() -> @hol_light_kernel.Thm
 
 pub fn word_sub_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn word_sub_eq_0() -> @hol_light_kernel.Thm
-
-pub fn word_sub_imodular() -> @hol_light_kernel.Thm
-
-pub fn word_sub_lzero() -> @hol_light_kernel.Thm
-
-pub fn word_sub_mask_word() -> @hol_light_kernel.Thm
-
-pub fn word_sub_refl() -> @hol_light_kernel.Thm
-
-pub fn word_sub_v1() -> @hol_light_kernel.Thm
-
-pub fn word_sub_xor() -> @hol_light_kernel.Thm
-
-pub fn word_subword() -> @hol_light_kernel.Thm
-
-pub fn word_subword_0() -> @hol_light_kernel.Thm
-
-pub fn word_subword_add() -> @hol_light_kernel.Thm
-
-pub fn word_subword_and() -> @hol_light_kernel.Thm
-
-pub fn word_subword_as_iword() -> @hol_light_kernel.Thm
-
-pub fn word_subword_as_ushr() -> @hol_light_kernel.Thm
-
-pub fn word_subword_as_ushr_shl() -> @hol_light_kernel.Thm
-
 pub fn word_subword_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn word_subword_dimindex() -> @hol_light_kernel.Thm
-
-pub fn word_subword_duplicate() -> @hol_light_kernel.Thm
-
-pub fn word_subword_duplicate_duplicate() -> @hol_light_kernel.Thm
-
-pub fn word_subword_insert_inner() -> @hol_light_kernel.Thm
-
-pub fn word_subword_insert_outer() -> @hol_light_kernel.Thm
-
-pub fn word_subword_iword() -> @hol_light_kernel.Thm
-
-pub fn word_subword_iword_v1() -> @hol_light_kernel.Thm
-
-pub fn word_subword_join_as_shl() -> @hol_light_kernel.Thm
-
-pub fn word_subword_join_as_ushr() -> @hol_light_kernel.Thm
-
-pub fn word_subword_join_lower() -> @hol_light_kernel.Thm
-
-pub fn word_subword_join_self() -> @hol_light_kernel.Thm
-
-pub fn word_subword_join_upper() -> @hol_light_kernel.Thm
-
-pub fn word_subword_not() -> @hol_light_kernel.Thm
-
-pub fn word_subword_or() -> @hol_light_kernel.Thm
-
-pub fn word_subword_subword() -> @hol_light_kernel.Thm
-
-pub fn word_subword_trivial() -> @hol_light_kernel.Thm
-
-pub fn word_subword_word() -> @hol_light_kernel.Thm
-
-pub fn word_subword_xor() -> @hol_light_kernel.Thm
-
-pub fn word_subword_zx() -> @hol_light_kernel.Thm
-
-pub fn word_subword_zx_trivial() -> @hol_light_kernel.Thm
-
-pub fn word_subwords_eq() -> @hol_light_kernel.Thm
-
-pub fn word_sx() -> @hol_light_kernel.Thm
-
-pub fn word_sx_0() -> @hol_light_kernel.Thm
 
 pub fn word_sx_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn word_sx_sx() -> @hol_light_kernel.Thm
-
-pub fn word_sx_trivial() -> @hol_light_kernel.Thm
-
-pub fn word_sx_zx() -> @hol_light_kernel.Thm
-
-pub fn word_sx_zx_gen() -> @hol_light_kernel.Thm
-
-pub fn word_sxfrom() -> @hol_light_kernel.Thm
-
 pub fn word_sxfrom_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn word_sxfrom_subword_as_ishr_shl() -> @hol_light_kernel.Thm
 
 pub fn word_to_iword_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn word_tybij() -> @hol_light_kernel.Thm
-
-pub fn word_udiv() -> @hol_light_kernel.Thm
-
 pub fn word_udiv_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn word_uge() -> @hol_light_kernel.Thm
 
 pub fn word_uge_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn word_uge_topflip() -> @hol_light_kernel.Thm
-
-pub fn word_uge_v1() -> @hol_light_kernel.Thm
-
-pub fn word_ugt() -> @hol_light_kernel.Thm
-
 pub fn word_ugt_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn word_ugt_topflip() -> @hol_light_kernel.Thm
-
-pub fn word_ugt_v1() -> @hol_light_kernel.Thm
-
-pub fn word_uint_max() -> @hol_light_kernel.Thm
-
-pub fn word_ule() -> @hol_light_kernel.Thm
 
 pub fn word_ule_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn word_ule_topflip() -> @hol_light_kernel.Thm
-
-pub fn word_ule_v1() -> @hol_light_kernel.Thm
-
-pub fn word_ult() -> @hol_light_kernel.Thm
-
 pub fn word_ult_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn word_ult_topflip() -> @hol_light_kernel.Thm
-
-pub fn word_ult_v1() -> @hol_light_kernel.Thm
-
-pub fn word_umax() -> @hol_light_kernel.Thm
-
-pub fn word_umax_assoc() -> @hol_light_kernel.Thm
 
 pub fn word_umax_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn word_umax_sym() -> @hol_light_kernel.Thm
-
-pub fn word_umax_v1() -> @hol_light_kernel.Thm
-
-pub fn word_umin() -> @hol_light_kernel.Thm
-
-pub fn word_umin_assoc() -> @hol_light_kernel.Thm
-
 pub fn word_umin_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn word_umin_sym() -> @hol_light_kernel.Thm
-
-pub fn word_umin_v1() -> @hol_light_kernel.Thm
-
-pub fn word_umod() -> @hol_light_kernel.Thm
 
 pub fn word_umod_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn word_ushr() -> @hol_light_kernel.Thm
-
-pub fn word_ushr_0() -> @hol_light_kernel.Thm
-
-pub fn word_ushr_and() -> @hol_light_kernel.Thm
-
-pub fn word_ushr_as_shl() -> @hol_light_kernel.Thm
-
-pub fn word_ushr_as_subword() -> @hol_light_kernel.Thm
-
-pub fn word_ushr_compose() -> @hol_light_kernel.Thm
-
 pub fn word_ushr_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn word_ushr_eq_0() -> @hol_light_kernel.Thm
-
-pub fn word_ushr_mask_word() -> @hol_light_kernel.Thm
-
-pub fn word_ushr_msb() -> @hol_light_kernel.Thm
-
-pub fn word_ushr_msb_alt() -> @hol_light_kernel.Thm
-
-pub fn word_ushr_msb_eq() -> @hol_light_kernel.Thm
-
-pub fn word_ushr_or() -> @hol_light_kernel.Thm
-
-pub fn word_ushr_word_of_bits() -> @hol_light_kernel.Thm
-
-pub fn word_ushr_xor() -> @hol_light_kernel.Thm
-
-pub fn word_ushr_zero() -> @hol_light_kernel.Thm
-
-pub fn word_val() -> @hol_light_kernel.Thm
 
 pub fn word_val_cong_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
 pub fn word_val_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn word_val_galois() -> @hol_light_kernel.Thm
-
 pub fn word_word_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
 pub fn word_word_operation_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn word_xor() -> @hol_light_kernel.Thm
-
-pub fn word_xor_0() -> @hol_light_kernel.Thm
-
-pub fn word_xor_assoc() -> @hol_light_kernel.Thm
-
-pub fn word_xor_conditions() -> @hol_light_kernel.Thm
-
 pub fn word_xor_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn word_xor_eq_0() -> @hol_light_kernel.Thm
-
-pub fn word_xor_int_min() -> @hol_light_kernel.Thm
-
-pub fn word_xor_mask() -> @hol_light_kernel.Thm
-
-pub fn word_xor_mask_word() -> @hol_light_kernel.Thm
-
-pub fn word_xor_masks() -> @hol_light_kernel.Thm
-
-pub fn word_xor_not() -> @hol_light_kernel.Thm
-
-pub fn word_xor_not0() -> @hol_light_kernel.Thm
-
-pub fn word_xor_refl() -> @hol_light_kernel.Thm
-
-pub fn word_xor_sub() -> @hol_light_kernel.Thm
-
-pub fn word_xor_sub_1_ctz() -> @hol_light_kernel.Thm
-
-pub fn word_xor_sym() -> @hol_light_kernel.Thm
-
-pub fn word_zx() -> @hol_light_kernel.Thm
-
-pub fn word_zx_0() -> @hol_light_kernel.Thm
-
-pub fn word_zx_1() -> @hol_light_kernel.Thm
-
-pub fn word_zx_add() -> @hol_light_kernel.Thm
-
-pub fn word_zx_and() -> @hol_light_kernel.Thm
-
-pub fn word_zx_bitval() -> @hol_light_kernel.Thm
-
 pub fn word_zx_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn word_zx_mul() -> @hol_light_kernel.Thm
-
-pub fn word_zx_neg() -> @hol_light_kernel.Thm
-
-pub fn word_zx_not() -> @hol_light_kernel.Thm
-
-pub fn word_zx_or() -> @hol_light_kernel.Thm
-
-pub fn word_zx_shl() -> @hol_light_kernel.Thm
-
-pub fn word_zx_sub() -> @hol_light_kernel.Thm
-
-pub fn word_zx_subword() -> @hol_light_kernel.Thm
-
-pub fn word_zx_trivial() -> @hol_light_kernel.Thm
-
-pub fn word_zx_word() -> @hol_light_kernel.Thm
-
-pub fn word_zx_word_simple() -> @hol_light_kernel.Thm
-
-pub fn word_zx_xor() -> @hol_light_kernel.Thm
-
-pub fn word_zx_zx() -> @hol_light_kernel.Thm
 
 pub fn wordify_atom_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 

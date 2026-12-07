@@ -14,75 +14,75 @@ test "Formal_ineqs/arith/num_exp_theory matches Formal_ineqs/arith/num_exp_theor
   log.show_theory_trace("Formal_ineqs/arith/num_exp_theory")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("Num_exp_theory.num_exp", () => sthm(@num_exp_theory.num_exp()))
+  log.attempt("Num_exp_theory.num_exp", () => sthm(@num_exp_theory.thm("num_exp")))
   log.attempt("Num_exp_theory.NUM_EXP_EXP", () => {
-    sthm(@num_exp_theory.num_exp_exp())
+    sthm(@num_exp_theory.thm("NUM_EXP_EXP"))
   })
   log.attempt("Num_exp_theory.NUM_EXP_SUM", () => {
-    sthm(@num_exp_theory.num_exp_sum())
+    sthm(@num_exp_theory.thm("NUM_EXP_SUM"))
   })
   log.attempt("Num_exp_theory.NUM_EXP_SUM1", () => {
-    sthm(@num_exp_theory.num_exp_sum1())
+    sthm(@num_exp_theory.thm("NUM_EXP_SUM1"))
   })
   log.attempt("Num_exp_theory.NUM_EXP_0", () => {
-    sthm(@num_exp_theory.num_exp_0())
+    sthm(@num_exp_theory.thm("NUM_EXP_0"))
   })
   log.attempt("Num_exp_theory.NUM_EXP_LE", () => {
-    sthm(@num_exp_theory.num_exp_le())
+    sthm(@num_exp_theory.thm("NUM_EXP_LE"))
   })
   log.attempt("Num_exp_theory.NUM_EXP_LT", () => {
-    sthm(@num_exp_theory.num_exp_lt())
+    sthm(@num_exp_theory.thm("NUM_EXP_LT"))
   })
   log.attempt("Num_exp_theory.NUM_EXP_EQ_0", () => {
-    sthm(@num_exp_theory.num_exp_eq_0())
+    sthm(@num_exp_theory.thm("NUM_EXP_EQ_0"))
   })
   log.attempt("Num_exp_theory.NUM_EXP_MUL", () => {
-    sthm(@num_exp_theory.num_exp_mul())
+    sthm(@num_exp_theory.thm("NUM_EXP_MUL"))
   })
   log.attempt("Num_exp_theory.NUM_EXP_ADD", () => {
-    sthm(@num_exp_theory.num_exp_add())
+    sthm(@num_exp_theory.thm("NUM_EXP_ADD"))
   })
   log.attempt("Num_exp_theory.NUM_EXP_SUB2", () => {
-    sthm(@num_exp_theory.num_exp_sub2())
+    sthm(@num_exp_theory.thm("NUM_EXP_SUB2"))
   })
   log.attempt("Num_exp_theory.NUM_EXP_SUB1", () => {
-    sthm(@num_exp_theory.num_exp_sub1())
+    sthm(@num_exp_theory.thm("NUM_EXP_SUB1"))
   })
   log.attempt("Num_exp_theory.NUM_EXP_LE1", () => {
-    sthm(@num_exp_theory.num_exp_le1())
+    sthm(@num_exp_theory.thm("NUM_EXP_LE1"))
   })
   log.attempt("Num_exp_theory.NUM_EXP_LE2", () => {
-    sthm(@num_exp_theory.num_exp_le2())
+    sthm(@num_exp_theory.thm("NUM_EXP_LE2"))
   })
   log.attempt("Num_exp_theory.NUM_EXP_LE1_EQ", () => {
-    sthm(@num_exp_theory.num_exp_le1_eq())
+    sthm(@num_exp_theory.thm("NUM_EXP_LE1_EQ"))
   })
   log.attempt("Num_exp_theory.NUM_EXP_LE2_EQ", () => {
-    sthm(@num_exp_theory.num_exp_le2_eq())
+    sthm(@num_exp_theory.thm("NUM_EXP_LE2_EQ"))
   })
   log.attempt("Num_exp_theory.NUM_EXP_LT1", () => {
-    sthm(@num_exp_theory.num_exp_lt1())
+    sthm(@num_exp_theory.thm("NUM_EXP_LT1"))
   })
   log.attempt("Num_exp_theory.NUM_EXP_LT2", () => {
-    sthm(@num_exp_theory.num_exp_lt2())
+    sthm(@num_exp_theory.thm("NUM_EXP_LT2"))
   })
   log.attempt("Num_exp_theory.NUM_EXP_LT1_EQ", () => {
-    sthm(@num_exp_theory.num_exp_lt1_eq())
+    sthm(@num_exp_theory.thm("NUM_EXP_LT1_EQ"))
   })
   log.attempt("Num_exp_theory.NUM_EXP_LT2_EQ", () => {
-    sthm(@num_exp_theory.num_exp_lt2_eq())
+    sthm(@num_exp_theory.thm("NUM_EXP_LT2_EQ"))
   })
   log.attempt("Num_exp_theory.NUM_EXP_DIV1", () => {
-    sthm(@num_exp_theory.num_exp_div1())
+    sthm(@num_exp_theory.thm("NUM_EXP_DIV1"))
   })
   log.attempt("Num_exp_theory.NUM_EXP_DIV2", () => {
-    sthm(@num_exp_theory.num_exp_div2())
+    sthm(@num_exp_theory.thm("NUM_EXP_DIV2"))
   })
   log.attempt("Num_exp_theory.EXP_INV_lemma", () => {
-    sthm(@num_exp_theory.exp_inv_lemma())
+    sthm(@num_exp_theory.thm("EXP_INV_lemma"))
   })
   log.attempt("Num_exp_theory.NUM_EXP_SUB_lemma", () => {
-    sthm(@num_exp_theory.num_exp_sub_lemma())
+    sthm(@num_exp_theory.thm("NUM_EXP_SUB_lemma"))
   })
   // END generated theorem list
   let _ = @term_syntax.parse_term

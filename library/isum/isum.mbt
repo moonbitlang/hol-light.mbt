@@ -4,10 +4,16 @@
 let thm_store : @theory.Store = @theory.store("Library/isum")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// ISUM_SUPPORT
 fn step_1() -> Unit raise {
   let t1 = @simp.rewrite_tac(
-    @list.List([@iterate.isum(), @iterate.iterate_support()]),
+    @list.List([@iterate.thm("isum"), @iterate.thm("ITERATE_SUPPORT")]),
   )
   thm_store.set("ISUM_SUPPORT",
     @tactics.prove(
@@ -18,30 +24,24 @@ fn step_1() -> Unit raise {
 }
 
 ///|
-/// `ISUM_SUPPORT`
-pub fn isum_support() -> @kernel.Thm {
-  thm_store.get("ISUM_SUPPORT")
-}
-
-///|
 /// int_isum
 fn step_2() -> Unit raise {
   let t20 = @simp.simp_tac(
     @list.List([
-      @iterate.neutral_int_add(),
-      @iterate.neutral_real_add(),
-      @int.int_of_num_th(),
-      @int.int_add_th(),
+      @iterate.thm("NEUTRAL_INT_ADD"),
+      @iterate.thm("NEUTRAL_REAL_ADD"),
+      @int.thm("int_of_num_th"),
+      @int.thm("int_add_th"),
     ]),
   )
   let t19 = @simp.simp_tac(
     @list.List([
-      @iterate.iterate_clauses(),
-      @iterate.monoidal_int_add(),
-      @iterate.monoidal_real_add(),
+      @iterate.thm("ITERATE_CLAUSES"),
+      @iterate.thm("MONOIDAL_INT_ADD"),
+      @iterate.thm("MONOIDAL_REAL_ADD"),
     ]),
   )
-  let t18 = @tactics.match_mp_tac(@sets.finite_induct_strong())
+  let t18 = @tactics.match_mp_tac(@sets.thm("FINITE_INDUCT_STRONG"))
   let t16 = @term_syntax.parse_term("(s : (A) -> Bool)")
   let t17 = @tactics.spec_tac(
     @term_syntax.parse_term("support(op_plus, (f : (A) -> Int), (s : (A) -> Bool))"),
@@ -95,22 +95,22 @@ fn step_2() -> Unit raise {
   })
   let t11 = @simp.asm_rewrite_tac(
     @list.List([
-      @iterate.neutral_real_add(),
-      @iterate.neutral_int_add(),
-      @int.int_of_num_th(),
+      @iterate.thm("NEUTRAL_REAL_ADD"),
+      @iterate.thm("NEUTRAL_INT_ADD"),
+      @int.thm("int_of_num_th"),
     ]),
   )
-  let t8 = @equal.gsym(@int.int_eq())
+  let t8 = @equal.gsym(@int.thm("int_eq"))
   let t9 = @simp.rewrite_tac(
-    @list.List([@equal.gsym(@int.int_of_num_th()), t8]),
+    @list.List([@equal.gsym(@int.thm("int_of_num_th")), t8]),
   )
   let t10 = @list.List([
     @tactics.then_tac(
       @simp.rewrite_tac(
         @list.List([
-          @iterate.support(),
-          @iterate.neutral_real_add(),
-          @iterate.neutral_int_add(),
+          @iterate.thm("support"),
+          @iterate.thm("NEUTRAL_REAL_ADD"),
+          @iterate.thm("NEUTRAL_INT_ADD"),
         ]),
       ),
       t9,
@@ -166,8 +166,8 @@ fn step_2() -> Unit raise {
       }
     },
   )
-  let t3 = @simp.once_rewrite_tac(@list.List([@iterate.iterate_expand_cases()]))
-  let t2 = @simp.rewrite_tac(@list.List([@iterate.sum(), @iterate.isum()]))
+  let t3 = @simp.once_rewrite_tac(@list.List([@iterate.thm("ITERATE_EXPAND_CASES")]))
+  let t2 = @simp.rewrite_tac(@list.List([@iterate.thm("sum"), @iterate.thm("isum")]))
   let t21 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
@@ -211,12 +211,6 @@ fn step_2() -> Unit raise {
 }
 
 ///|
-/// `int_isum`
-pub fn int_isum() -> @kernel.Thm {
-  thm_store.get("int_isum")
-}
-
-///|
 /// INT_OF_REAL_THM
 fn step_3() -> Unit raise {
   let dest = @term_syntax.parse_term("real_of_int")
@@ -230,31 +224,31 @@ fn step_3() -> Unit raise {
     @term_syntax.parse_term("real_of_int(if (b : Bool) { (x : Int) } else { (y : Int) }) == (if b { real_of_int(x) } else { real_of_int(y) })"),
     t22,
   )
-  let t23 = @simp.rewrite_tac(@list.List([@trivia.o_def()]))
+  let t23 = @simp.rewrite_tac(@list.List([@trivia.thm("o_DEF")]))
   let compose_th = @tactics.prove(
     @term_syntax.parse_term("((x : _) => real_of_int(o((f : (_) -> Int), (g : (_) -> _), x))) == o((x : _) => real_of_int(f(x)), g)"),
     t23,
   )
-  let t24 = @equal.gsym(@class.eta_ax())
+  let t24 = @equal.gsym(@class.thm("ETA_AX"))
   let thlist = @lib.map(
     @equal.gsym,
     @list.List([
-      @int.int_eq(),
-      @int.int_le(),
-      @int.int_lt(),
-      @int.int_ge(),
-      @int.int_gt(),
-      @int.int_of_num_th(),
-      @int.int_neg_th(),
-      @int.int_add_th(),
-      @int.int_mul_th(),
-      @int.int_sub_th(),
-      @int.int_abs_th(),
-      @int.int_max_th(),
-      @int.int_min_th(),
-      @int.int_pow_th(),
-      int_isum(),
-      @equal.gsym(@theorems.beta_thm()),
+      @int.thm("int_eq"),
+      @int.thm("int_le"),
+      @int.thm("int_lt"),
+      @int.thm("int_ge"),
+      @int.thm("int_gt"),
+      @int.thm("int_of_num_th"),
+      @int.thm("int_neg_th"),
+      @int.thm("int_add_th"),
+      @int.thm("int_mul_th"),
+      @int.thm("int_sub_th"),
+      @int.thm("int_abs_th"),
+      @int.thm("int_max_th"),
+      @int.thm("int_min_th"),
+      @int.thm("int_pow_th"),
+      thm_store.get("int_isum"),
+      @equal.gsym(@theorems.thm("BETA_THM")),
       t24,
       compose_th,
       cond_th,
@@ -375,998 +369,506 @@ pub fn int_of_real_thm(x : @kernel.Thm) -> @kernel.Thm raise {
 ///|
 /// CARD_EQ_ISUM
 fn step_4() -> Unit raise {
-  thm_store.set("CARD_EQ_ISUM", int_of_real_thm(@iterate.card_eq_sum()))
-}
-
-///|
-/// `CARD_EQ_ISUM`
-pub fn card_eq_isum() -> @kernel.Thm {
-  thm_store.get("CARD_EQ_ISUM")
+  thm_store.set("CARD_EQ_ISUM", int_of_real_thm(@iterate.thm("CARD_EQ_SUM")))
 }
 
 ///|
 /// INT_SUB_POW
 fn step_5() -> Unit raise {
-  thm_store.set("INT_SUB_POW", int_of_real_thm(@iterate.real_sub_pow()))
-}
-
-///|
-/// `INT_SUB_POW`
-pub fn int_sub_pow() -> @kernel.Thm {
-  thm_store.get("INT_SUB_POW")
+  thm_store.set("INT_SUB_POW", int_of_real_thm(@iterate.thm("REAL_SUB_POW")))
 }
 
 ///|
 /// ISUM_0
 fn step_6() -> Unit raise {
-  thm_store.set("ISUM_0", int_of_real_thm(@iterate.sum_0()))
-}
-
-///|
-/// `ISUM_0`
-pub fn isum_0() -> @kernel.Thm {
-  thm_store.get("ISUM_0")
+  thm_store.set("ISUM_0", int_of_real_thm(@iterate.thm("SUM_0")))
 }
 
 ///|
 /// ISUM_ABS
 fn step_7() -> Unit raise {
-  thm_store.set("ISUM_ABS", int_of_real_thm(@iterate.sum_abs()))
-}
-
-///|
-/// `ISUM_ABS`
-pub fn isum_abs() -> @kernel.Thm {
-  thm_store.get("ISUM_ABS")
+  thm_store.set("ISUM_ABS", int_of_real_thm(@iterate.thm("SUM_ABS")))
 }
 
 ///|
 /// ISUM_ABS_BOUND
 fn step_8() -> Unit raise {
-  thm_store.set("ISUM_ABS_BOUND", int_of_real_thm(@iterate.sum_abs_bound()))
-}
-
-///|
-/// `ISUM_ABS_BOUND`
-pub fn isum_abs_bound() -> @kernel.Thm {
-  thm_store.get("ISUM_ABS_BOUND")
+  thm_store.set("ISUM_ABS_BOUND", int_of_real_thm(@iterate.thm("SUM_ABS_BOUND")))
 }
 
 ///|
 /// ISUM_ABS_LE
 fn step_9() -> Unit raise {
-  thm_store.set("ISUM_ABS_LE", int_of_real_thm(@iterate.sum_abs_le()))
-}
-
-///|
-/// `ISUM_ABS_LE`
-pub fn isum_abs_le() -> @kernel.Thm {
-  thm_store.get("ISUM_ABS_LE")
+  thm_store.set("ISUM_ABS_LE", int_of_real_thm(@iterate.thm("SUM_ABS_LE")))
 }
 
 ///|
 /// ISUM_ABS_NUMSEG
 fn step_10() -> Unit raise {
-  thm_store.set("ISUM_ABS_NUMSEG", int_of_real_thm(@iterate.sum_abs_numseg()))
-}
-
-///|
-/// `ISUM_ABS_NUMSEG`
-pub fn isum_abs_numseg() -> @kernel.Thm {
-  thm_store.get("ISUM_ABS_NUMSEG")
+  thm_store.set("ISUM_ABS_NUMSEG", int_of_real_thm(@iterate.thm("SUM_ABS_NUMSEG")))
 }
 
 ///|
 /// ISUM_ADD
 fn step_11() -> Unit raise {
-  thm_store.set("ISUM_ADD", int_of_real_thm(@iterate.sum_add()))
-}
-
-///|
-/// `ISUM_ADD`
-pub fn isum_add() -> @kernel.Thm {
-  thm_store.get("ISUM_ADD")
+  thm_store.set("ISUM_ADD", int_of_real_thm(@iterate.thm("SUM_ADD")))
 }
 
 ///|
 /// ISUM_ADD_NUMSEG
 fn step_12() -> Unit raise {
-  thm_store.set("ISUM_ADD_NUMSEG", int_of_real_thm(@iterate.sum_add_numseg()))
-}
-
-///|
-/// `ISUM_ADD_NUMSEG`
-pub fn isum_add_numseg() -> @kernel.Thm {
-  thm_store.get("ISUM_ADD_NUMSEG")
+  thm_store.set("ISUM_ADD_NUMSEG", int_of_real_thm(@iterate.thm("SUM_ADD_NUMSEG")))
 }
 
 ///|
 /// ISUM_ADD_SPLIT
 fn step_13() -> Unit raise {
-  thm_store.set("ISUM_ADD_SPLIT", int_of_real_thm(@iterate.sum_add_split()))
-}
-
-///|
-/// `ISUM_ADD_SPLIT`
-pub fn isum_add_split() -> @kernel.Thm {
-  thm_store.get("ISUM_ADD_SPLIT")
+  thm_store.set("ISUM_ADD_SPLIT", int_of_real_thm(@iterate.thm("SUM_ADD_SPLIT")))
 }
 
 ///|
 /// ISUM_BIJECTION
 fn step_14() -> Unit raise {
-  thm_store.set("ISUM_BIJECTION", int_of_real_thm(@iterate.sum_bijection()))
-}
-
-///|
-/// `ISUM_BIJECTION`
-pub fn isum_bijection() -> @kernel.Thm {
-  thm_store.get("ISUM_BIJECTION")
+  thm_store.set("ISUM_BIJECTION", int_of_real_thm(@iterate.thm("SUM_BIJECTION")))
 }
 
 ///|
 /// ISUM_BOUND
 fn step_15() -> Unit raise {
-  thm_store.set("ISUM_BOUND", int_of_real_thm(@iterate.sum_bound()))
-}
-
-///|
-/// `ISUM_BOUND`
-pub fn isum_bound() -> @kernel.Thm {
-  thm_store.get("ISUM_BOUND")
+  thm_store.set("ISUM_BOUND", int_of_real_thm(@iterate.thm("SUM_BOUND")))
 }
 
 ///|
 /// ISUM_BOUND_LT
 fn step_16() -> Unit raise {
-  thm_store.set("ISUM_BOUND_LT", int_of_real_thm(@iterate.sum_bound_lt()))
-}
-
-///|
-/// `ISUM_BOUND_LT`
-pub fn isum_bound_lt() -> @kernel.Thm {
-  thm_store.get("ISUM_BOUND_LT")
+  thm_store.set("ISUM_BOUND_LT", int_of_real_thm(@iterate.thm("SUM_BOUND_LT")))
 }
 
 ///|
 /// ISUM_BOUND_LT_ALL
 fn step_17() -> Unit raise {
-  thm_store.set("ISUM_BOUND_LT_ALL", int_of_real_thm(@iterate.sum_bound_lt_all()))
-}
-
-///|
-/// `ISUM_BOUND_LT_ALL`
-pub fn isum_bound_lt_all() -> @kernel.Thm {
-  thm_store.get("ISUM_BOUND_LT_ALL")
+  thm_store.set("ISUM_BOUND_LT_ALL", int_of_real_thm(@iterate.thm("SUM_BOUND_LT_ALL")))
 }
 
 ///|
 /// ISUM_CASES
 fn step_18() -> Unit raise {
-  thm_store.set("ISUM_CASES", int_of_real_thm(@iterate.sum_cases()))
-}
-
-///|
-/// `ISUM_CASES`
-pub fn isum_cases() -> @kernel.Thm {
-  thm_store.get("ISUM_CASES")
+  thm_store.set("ISUM_CASES", int_of_real_thm(@iterate.thm("SUM_CASES")))
 }
 
 ///|
 /// ISUM_CLAUSES_LEFT
 fn step_19() -> Unit raise {
-  thm_store.set("ISUM_CLAUSES_LEFT", int_of_real_thm(@iterate.sum_clauses_left()))
-}
-
-///|
-/// `ISUM_CLAUSES_LEFT`
-pub fn isum_clauses_left() -> @kernel.Thm {
-  thm_store.get("ISUM_CLAUSES_LEFT")
+  thm_store.set("ISUM_CLAUSES_LEFT", int_of_real_thm(@iterate.thm("SUM_CLAUSES_LEFT")))
 }
 
 ///|
 /// ISUM_CLAUSES_NUMSEG
 fn step_20() -> Unit raise {
-  thm_store.set("ISUM_CLAUSES_NUMSEG", int_of_real_thm(@iterate.sum_clauses_numseg()))
-}
-
-///|
-/// `ISUM_CLAUSES_NUMSEG`
-pub fn isum_clauses_numseg() -> @kernel.Thm {
-  thm_store.get("ISUM_CLAUSES_NUMSEG")
+  thm_store.set("ISUM_CLAUSES_NUMSEG", int_of_real_thm(@iterate.thm("SUM_CLAUSES_NUMSEG")))
 }
 
 ///|
 /// ISUM_CLAUSES_RIGHT
 fn step_21() -> Unit raise {
-  thm_store.set("ISUM_CLAUSES_RIGHT", int_of_real_thm(@iterate.sum_clauses_right()))
-}
-
-///|
-/// `ISUM_CLAUSES_RIGHT`
-pub fn isum_clauses_right() -> @kernel.Thm {
-  thm_store.get("ISUM_CLAUSES_RIGHT")
+  thm_store.set("ISUM_CLAUSES_RIGHT", int_of_real_thm(@iterate.thm("SUM_CLAUSES_RIGHT")))
 }
 
 ///|
 /// ISUM_COMBINE_L
 fn step_22() -> Unit raise {
-  thm_store.set("ISUM_COMBINE_L", int_of_real_thm(@iterate.sum_combine_l()))
-}
-
-///|
-/// `ISUM_COMBINE_L`
-pub fn isum_combine_l() -> @kernel.Thm {
-  thm_store.get("ISUM_COMBINE_L")
+  thm_store.set("ISUM_COMBINE_L", int_of_real_thm(@iterate.thm("SUM_COMBINE_L")))
 }
 
 ///|
 /// ISUM_COMBINE_R
 fn step_23() -> Unit raise {
-  thm_store.set("ISUM_COMBINE_R", int_of_real_thm(@iterate.sum_combine_r()))
-}
-
-///|
-/// `ISUM_COMBINE_R`
-pub fn isum_combine_r() -> @kernel.Thm {
-  thm_store.get("ISUM_COMBINE_R")
+  thm_store.set("ISUM_COMBINE_R", int_of_real_thm(@iterate.thm("SUM_COMBINE_R")))
 }
 
 ///|
 /// ISUM_CONST
 fn step_24() -> Unit raise {
-  thm_store.set("ISUM_CONST", int_of_real_thm(@iterate.sum_const()))
-}
-
-///|
-/// `ISUM_CONST`
-pub fn isum_const() -> @kernel.Thm {
-  thm_store.get("ISUM_CONST")
+  thm_store.set("ISUM_CONST", int_of_real_thm(@iterate.thm("SUM_CONST")))
 }
 
 ///|
 /// ISUM_CONST_NUMSEG
 fn step_25() -> Unit raise {
-  thm_store.set("ISUM_CONST_NUMSEG", int_of_real_thm(@iterate.sum_const_numseg()))
-}
-
-///|
-/// `ISUM_CONST_NUMSEG`
-pub fn isum_const_numseg() -> @kernel.Thm {
-  thm_store.get("ISUM_CONST_NUMSEG")
+  thm_store.set("ISUM_CONST_NUMSEG", int_of_real_thm(@iterate.thm("SUM_CONST_NUMSEG")))
 }
 
 ///|
 /// ISUM_DELETE
 fn step_26() -> Unit raise {
-  thm_store.set("ISUM_DELETE", int_of_real_thm(@iterate.sum_delete()))
-}
-
-///|
-/// `ISUM_DELETE`
-pub fn isum_delete() -> @kernel.Thm {
-  thm_store.get("ISUM_DELETE")
+  thm_store.set("ISUM_DELETE", int_of_real_thm(@iterate.thm("SUM_DELETE")))
 }
 
 ///|
 /// ISUM_DELETE_CASES
 fn step_27() -> Unit raise {
-  thm_store.set("ISUM_DELETE_CASES", int_of_real_thm(@iterate.sum_delete_cases()))
-}
-
-///|
-/// `ISUM_DELETE_CASES`
-pub fn isum_delete_cases() -> @kernel.Thm {
-  thm_store.get("ISUM_DELETE_CASES")
+  thm_store.set("ISUM_DELETE_CASES", int_of_real_thm(@iterate.thm("SUM_DELETE_CASES")))
 }
 
 ///|
 /// ISUM_DELTA
 fn step_28() -> Unit raise {
-  thm_store.set("ISUM_DELTA", int_of_real_thm(@iterate.sum_delta()))
-}
-
-///|
-/// `ISUM_DELTA`
-pub fn isum_delta() -> @kernel.Thm {
-  thm_store.get("ISUM_DELTA")
+  thm_store.set("ISUM_DELTA", int_of_real_thm(@iterate.thm("SUM_DELTA")))
 }
 
 ///|
 /// ISUM_DIFF
 fn step_29() -> Unit raise {
-  thm_store.set("ISUM_DIFF", int_of_real_thm(@iterate.sum_diff()))
-}
-
-///|
-/// `ISUM_DIFF`
-pub fn isum_diff() -> @kernel.Thm {
-  thm_store.get("ISUM_DIFF")
+  thm_store.set("ISUM_DIFF", int_of_real_thm(@iterate.thm("SUM_DIFF")))
 }
 
 ///|
 /// ISUM_DIFFS
 fn step_30() -> Unit raise {
-  thm_store.set("ISUM_DIFFS", int_of_real_thm(@iterate.sum_diffs()))
-}
-
-///|
-/// `ISUM_DIFFS`
-pub fn isum_diffs() -> @kernel.Thm {
-  thm_store.get("ISUM_DIFFS")
+  thm_store.set("ISUM_DIFFS", int_of_real_thm(@iterate.thm("SUM_DIFFS")))
 }
 
 ///|
 /// ISUM_EQ
 fn step_31() -> Unit raise {
-  thm_store.set("ISUM_EQ", int_of_real_thm(@iterate.sum_eq()))
-}
-
-///|
-/// `ISUM_EQ`
-pub fn isum_eq() -> @kernel.Thm {
-  thm_store.get("ISUM_EQ")
+  thm_store.set("ISUM_EQ", int_of_real_thm(@iterate.thm("SUM_EQ")))
 }
 
 ///|
 /// ISUM_EQ_0
 fn step_32() -> Unit raise {
-  thm_store.set("ISUM_EQ_0", int_of_real_thm(@iterate.sum_eq_0()))
-}
-
-///|
-/// `ISUM_EQ_0`
-pub fn isum_eq_0() -> @kernel.Thm {
-  thm_store.get("ISUM_EQ_0")
+  thm_store.set("ISUM_EQ_0", int_of_real_thm(@iterate.thm("SUM_EQ_0")))
 }
 
 ///|
 /// ISUM_EQ_0_NUMSEG
 fn step_33() -> Unit raise {
-  thm_store.set("ISUM_EQ_0_NUMSEG", int_of_real_thm(@iterate.sum_eq_0_numseg()))
-}
-
-///|
-/// `ISUM_EQ_0_NUMSEG`
-pub fn isum_eq_0_numseg() -> @kernel.Thm {
-  thm_store.get("ISUM_EQ_0_NUMSEG")
+  thm_store.set("ISUM_EQ_0_NUMSEG", int_of_real_thm(@iterate.thm("SUM_EQ_0_NUMSEG")))
 }
 
 ///|
 /// ISUM_EQ_GENERAL
 fn step_34() -> Unit raise {
-  thm_store.set("ISUM_EQ_GENERAL", int_of_real_thm(@iterate.sum_eq_general()))
-}
-
-///|
-/// `ISUM_EQ_GENERAL`
-pub fn isum_eq_general() -> @kernel.Thm {
-  thm_store.get("ISUM_EQ_GENERAL")
+  thm_store.set("ISUM_EQ_GENERAL", int_of_real_thm(@iterate.thm("SUM_EQ_GENERAL")))
 }
 
 ///|
 /// ISUM_EQ_GENERAL_INVERSES
 fn step_35() -> Unit raise {
   thm_store.set("ISUM_EQ_GENERAL_INVERSES",
-    int_of_real_thm(@iterate.sum_eq_general_inverses()),
+    int_of_real_thm(@iterate.thm("SUM_EQ_GENERAL_INVERSES")),
   )
-}
-
-///|
-/// `ISUM_EQ_GENERAL_INVERSES`
-pub fn isum_eq_general_inverses() -> @kernel.Thm {
-  thm_store.get("ISUM_EQ_GENERAL_INVERSES")
 }
 
 ///|
 /// ISUM_EQ_NUMSEG
 fn step_36() -> Unit raise {
-  thm_store.set("ISUM_EQ_NUMSEG", int_of_real_thm(@iterate.sum_eq_numseg()))
-}
-
-///|
-/// `ISUM_EQ_NUMSEG`
-pub fn isum_eq_numseg() -> @kernel.Thm {
-  thm_store.get("ISUM_EQ_NUMSEG")
+  thm_store.set("ISUM_EQ_NUMSEG", int_of_real_thm(@iterate.thm("SUM_EQ_NUMSEG")))
 }
 
 ///|
 /// ISUM_EQ_SUPERSET
 fn step_37() -> Unit raise {
-  thm_store.set("ISUM_EQ_SUPERSET", int_of_real_thm(@iterate.sum_eq_superset()))
-}
-
-///|
-/// `ISUM_EQ_SUPERSET`
-pub fn isum_eq_superset() -> @kernel.Thm {
-  thm_store.get("ISUM_EQ_SUPERSET")
+  thm_store.set("ISUM_EQ_SUPERSET", int_of_real_thm(@iterate.thm("SUM_EQ_SUPERSET")))
 }
 
 ///|
 /// ISUM_GROUP
 fn step_38() -> Unit raise {
-  thm_store.set("ISUM_GROUP", int_of_real_thm(@iterate.sum_group()))
-}
-
-///|
-/// `ISUM_GROUP`
-pub fn isum_group() -> @kernel.Thm {
-  thm_store.get("ISUM_GROUP")
+  thm_store.set("ISUM_GROUP", int_of_real_thm(@iterate.thm("SUM_GROUP")))
 }
 
 ///|
 /// ISUM_IMAGE
 fn step_39() -> Unit raise {
-  thm_store.set("ISUM_IMAGE", int_of_real_thm(@iterate.sum_image()))
-}
-
-///|
-/// `ISUM_IMAGE`
-pub fn isum_image() -> @kernel.Thm {
-  thm_store.get("ISUM_IMAGE")
+  thm_store.set("ISUM_IMAGE", int_of_real_thm(@iterate.thm("SUM_IMAGE")))
 }
 
 ///|
 /// ISUM_IMAGE_GEN
 fn step_40() -> Unit raise {
-  thm_store.set("ISUM_IMAGE_GEN", int_of_real_thm(@iterate.sum_image_gen()))
-}
-
-///|
-/// `ISUM_IMAGE_GEN`
-pub fn isum_image_gen() -> @kernel.Thm {
-  thm_store.get("ISUM_IMAGE_GEN")
+  thm_store.set("ISUM_IMAGE_GEN", int_of_real_thm(@iterate.thm("SUM_IMAGE_GEN")))
 }
 
 ///|
 /// ISUM_IMAGE_LE
 fn step_41() -> Unit raise {
-  thm_store.set("ISUM_IMAGE_LE", int_of_real_thm(@iterate.sum_image_le()))
-}
-
-///|
-/// `ISUM_IMAGE_LE`
-pub fn isum_image_le() -> @kernel.Thm {
-  thm_store.get("ISUM_IMAGE_LE")
+  thm_store.set("ISUM_IMAGE_LE", int_of_real_thm(@iterate.thm("SUM_IMAGE_LE")))
 }
 
 ///|
 /// ISUM_IMAGE_NONZERO
 fn step_42() -> Unit raise {
-  thm_store.set("ISUM_IMAGE_NONZERO", int_of_real_thm(@iterate.sum_image_nonzero()))
-}
-
-///|
-/// `ISUM_IMAGE_NONZERO`
-pub fn isum_image_nonzero() -> @kernel.Thm {
-  thm_store.get("ISUM_IMAGE_NONZERO")
+  thm_store.set("ISUM_IMAGE_NONZERO", int_of_real_thm(@iterate.thm("SUM_IMAGE_NONZERO")))
 }
 
 ///|
 /// ISUM_INCL_EXCL
 fn step_43() -> Unit raise {
-  thm_store.set("ISUM_INCL_EXCL", int_of_real_thm(@iterate.sum_incl_excl()))
-}
-
-///|
-/// `ISUM_INCL_EXCL`
-pub fn isum_incl_excl() -> @kernel.Thm {
-  thm_store.get("ISUM_INCL_EXCL")
+  thm_store.set("ISUM_INCL_EXCL", int_of_real_thm(@iterate.thm("SUM_INCL_EXCL")))
 }
 
 ///|
 /// ISUM_INJECTION
 fn step_44() -> Unit raise {
-  thm_store.set("ISUM_INJECTION", int_of_real_thm(@iterate.sum_injection()))
-}
-
-///|
-/// `ISUM_INJECTION`
-pub fn isum_injection() -> @kernel.Thm {
-  thm_store.get("ISUM_INJECTION")
+  thm_store.set("ISUM_INJECTION", int_of_real_thm(@iterate.thm("SUM_INJECTION")))
 }
 
 ///|
 /// ISUM_LE
 fn step_45() -> Unit raise {
-  thm_store.set("ISUM_LE", int_of_real_thm(@iterate.sum_le()))
-}
-
-///|
-/// `ISUM_LE`
-pub fn isum_le() -> @kernel.Thm {
-  thm_store.get("ISUM_LE")
+  thm_store.set("ISUM_LE", int_of_real_thm(@iterate.thm("SUM_LE")))
 }
 
 ///|
 /// ISUM_LE_INCLUDED
 fn step_46() -> Unit raise {
-  thm_store.set("ISUM_LE_INCLUDED", int_of_real_thm(@iterate.sum_le_included()))
-}
-
-///|
-/// `ISUM_LE_INCLUDED`
-pub fn isum_le_included() -> @kernel.Thm {
-  thm_store.get("ISUM_LE_INCLUDED")
+  thm_store.set("ISUM_LE_INCLUDED", int_of_real_thm(@iterate.thm("SUM_LE_INCLUDED")))
 }
 
 ///|
 /// ISUM_LE_NUMSEG
 fn step_47() -> Unit raise {
-  thm_store.set("ISUM_LE_NUMSEG", int_of_real_thm(@iterate.sum_le_numseg()))
-}
-
-///|
-/// `ISUM_LE_NUMSEG`
-pub fn isum_le_numseg() -> @kernel.Thm {
-  thm_store.get("ISUM_LE_NUMSEG")
+  thm_store.set("ISUM_LE_NUMSEG", int_of_real_thm(@iterate.thm("SUM_LE_NUMSEG")))
 }
 
 ///|
 /// ISUM_LMUL
 fn step_48() -> Unit raise {
-  thm_store.set("ISUM_LMUL", int_of_real_thm(@iterate.sum_lmul()))
-}
-
-///|
-/// `ISUM_LMUL`
-pub fn isum_lmul() -> @kernel.Thm {
-  thm_store.get("ISUM_LMUL")
+  thm_store.set("ISUM_LMUL", int_of_real_thm(@iterate.thm("SUM_LMUL")))
 }
 
 ///|
 /// ISUM_LT
 fn step_49() -> Unit raise {
-  thm_store.set("ISUM_LT", int_of_real_thm(@iterate.sum_lt()))
-}
-
-///|
-/// `ISUM_LT`
-pub fn isum_lt() -> @kernel.Thm {
-  thm_store.get("ISUM_LT")
+  thm_store.set("ISUM_LT", int_of_real_thm(@iterate.thm("SUM_LT")))
 }
 
 ///|
 /// ISUM_LT_ALL
 fn step_50() -> Unit raise {
-  thm_store.set("ISUM_LT_ALL", int_of_real_thm(@iterate.sum_lt_all()))
-}
-
-///|
-/// `ISUM_LT_ALL`
-pub fn isum_lt_all() -> @kernel.Thm {
-  thm_store.get("ISUM_LT_ALL")
+  thm_store.set("ISUM_LT_ALL", int_of_real_thm(@iterate.thm("SUM_LT_ALL")))
 }
 
 ///|
 /// ISUM_MULTICOUNT
 fn step_51() -> Unit raise {
-  thm_store.set("ISUM_MULTICOUNT", int_of_real_thm(@iterate.sum_multicount()))
-}
-
-///|
-/// `ISUM_MULTICOUNT`
-pub fn isum_multicount() -> @kernel.Thm {
-  thm_store.get("ISUM_MULTICOUNT")
+  thm_store.set("ISUM_MULTICOUNT", int_of_real_thm(@iterate.thm("SUM_MULTICOUNT")))
 }
 
 ///|
 /// ISUM_MULTICOUNT_GEN
 fn step_52() -> Unit raise {
-  thm_store.set("ISUM_MULTICOUNT_GEN", int_of_real_thm(@iterate.sum_multicount_gen()))
-}
-
-///|
-/// `ISUM_MULTICOUNT_GEN`
-pub fn isum_multicount_gen() -> @kernel.Thm {
-  thm_store.get("ISUM_MULTICOUNT_GEN")
+  thm_store.set("ISUM_MULTICOUNT_GEN", int_of_real_thm(@iterate.thm("SUM_MULTICOUNT_GEN")))
 }
 
 ///|
 /// ISUM_NEG
 fn step_53() -> Unit raise {
-  thm_store.set("ISUM_NEG", int_of_real_thm(@iterate.sum_neg()))
-}
-
-///|
-/// `ISUM_NEG`
-pub fn isum_neg() -> @kernel.Thm {
-  thm_store.get("ISUM_NEG")
+  thm_store.set("ISUM_NEG", int_of_real_thm(@iterate.thm("SUM_NEG")))
 }
 
 ///|
 /// ISUM_OFFSET
 fn step_54() -> Unit raise {
-  thm_store.set("ISUM_OFFSET", int_of_real_thm(@iterate.sum_offset()))
-}
-
-///|
-/// `ISUM_OFFSET`
-pub fn isum_offset() -> @kernel.Thm {
-  thm_store.get("ISUM_OFFSET")
+  thm_store.set("ISUM_OFFSET", int_of_real_thm(@iterate.thm("SUM_OFFSET")))
 }
 
 ///|
 /// ISUM_OFFSET_0
 fn step_55() -> Unit raise {
-  thm_store.set("ISUM_OFFSET_0", int_of_real_thm(@iterate.sum_offset_0()))
-}
-
-///|
-/// `ISUM_OFFSET_0`
-pub fn isum_offset_0() -> @kernel.Thm {
-  thm_store.get("ISUM_OFFSET_0")
+  thm_store.set("ISUM_OFFSET_0", int_of_real_thm(@iterate.thm("SUM_OFFSET_0")))
 }
 
 ///|
 /// ISUM_PARTIAL_PRE
 fn step_56() -> Unit raise {
-  thm_store.set("ISUM_PARTIAL_PRE", int_of_real_thm(@iterate.sum_partial_pre()))
-}
-
-///|
-/// `ISUM_PARTIAL_PRE`
-pub fn isum_partial_pre() -> @kernel.Thm {
-  thm_store.get("ISUM_PARTIAL_PRE")
+  thm_store.set("ISUM_PARTIAL_PRE", int_of_real_thm(@iterate.thm("SUM_PARTIAL_PRE")))
 }
 
 ///|
 /// ISUM_PARTIAL_SUC
 fn step_57() -> Unit raise {
-  thm_store.set("ISUM_PARTIAL_SUC", int_of_real_thm(@iterate.sum_partial_suc()))
-}
-
-///|
-/// `ISUM_PARTIAL_SUC`
-pub fn isum_partial_suc() -> @kernel.Thm {
-  thm_store.get("ISUM_PARTIAL_SUC")
+  thm_store.set("ISUM_PARTIAL_SUC", int_of_real_thm(@iterate.thm("SUM_PARTIAL_SUC")))
 }
 
 ///|
 /// ISUM_POS_BOUND
 fn step_58() -> Unit raise {
-  thm_store.set("ISUM_POS_BOUND", int_of_real_thm(@iterate.sum_pos_bound()))
-}
-
-///|
-/// `ISUM_POS_BOUND`
-pub fn isum_pos_bound() -> @kernel.Thm {
-  thm_store.get("ISUM_POS_BOUND")
+  thm_store.set("ISUM_POS_BOUND", int_of_real_thm(@iterate.thm("SUM_POS_BOUND")))
 }
 
 ///|
 /// ISUM_POS_EQ_0
 fn step_59() -> Unit raise {
-  thm_store.set("ISUM_POS_EQ_0", int_of_real_thm(@iterate.sum_pos_eq_0()))
-}
-
-///|
-/// `ISUM_POS_EQ_0`
-pub fn isum_pos_eq_0() -> @kernel.Thm {
-  thm_store.get("ISUM_POS_EQ_0")
+  thm_store.set("ISUM_POS_EQ_0", int_of_real_thm(@iterate.thm("SUM_POS_EQ_0")))
 }
 
 ///|
 /// ISUM_POS_EQ_0_NUMSEG
 fn step_60() -> Unit raise {
-  thm_store.set("ISUM_POS_EQ_0_NUMSEG", int_of_real_thm(@iterate.sum_pos_eq_0_numseg()))
-}
-
-///|
-/// `ISUM_POS_EQ_0_NUMSEG`
-pub fn isum_pos_eq_0_numseg() -> @kernel.Thm {
-  thm_store.get("ISUM_POS_EQ_0_NUMSEG")
+  thm_store.set("ISUM_POS_EQ_0_NUMSEG", int_of_real_thm(@iterate.thm("SUM_POS_EQ_0_NUMSEG")))
 }
 
 ///|
 /// ISUM_POS_LE
 fn step_61() -> Unit raise {
-  thm_store.set("ISUM_POS_LE", int_of_real_thm(@iterate.sum_pos_le()))
-}
-
-///|
-/// `ISUM_POS_LE`
-pub fn isum_pos_le() -> @kernel.Thm {
-  thm_store.get("ISUM_POS_LE")
+  thm_store.set("ISUM_POS_LE", int_of_real_thm(@iterate.thm("SUM_POS_LE")))
 }
 
 ///|
 /// ISUM_POS_LE_NUMSEG
 fn step_62() -> Unit raise {
-  thm_store.set("ISUM_POS_LE_NUMSEG", int_of_real_thm(@iterate.sum_pos_le_numseg()))
-}
-
-///|
-/// `ISUM_POS_LE_NUMSEG`
-pub fn isum_pos_le_numseg() -> @kernel.Thm {
-  thm_store.get("ISUM_POS_LE_NUMSEG")
+  thm_store.set("ISUM_POS_LE_NUMSEG", int_of_real_thm(@iterate.thm("SUM_POS_LE_NUMSEG")))
 }
 
 ///|
 /// ISUM_RESTRICT
 fn step_63() -> Unit raise {
-  thm_store.set("ISUM_RESTRICT", int_of_real_thm(@iterate.sum_restrict()))
-}
-
-///|
-/// `ISUM_RESTRICT`
-pub fn isum_restrict() -> @kernel.Thm {
-  thm_store.get("ISUM_RESTRICT")
+  thm_store.set("ISUM_RESTRICT", int_of_real_thm(@iterate.thm("SUM_RESTRICT")))
 }
 
 ///|
 /// ISUM_RESTRICT_SET
 fn step_64() -> Unit raise {
-  thm_store.set("ISUM_RESTRICT_SET", int_of_real_thm(@iterate.sum_restrict_set()))
-}
-
-///|
-/// `ISUM_RESTRICT_SET`
-pub fn isum_restrict_set() -> @kernel.Thm {
-  thm_store.get("ISUM_RESTRICT_SET")
+  thm_store.set("ISUM_RESTRICT_SET", int_of_real_thm(@iterate.thm("SUM_RESTRICT_SET")))
 }
 
 ///|
 /// ISUM_RMUL
 fn step_65() -> Unit raise {
-  thm_store.set("ISUM_RMUL", int_of_real_thm(@iterate.sum_rmul()))
-}
-
-///|
-/// `ISUM_RMUL`
-pub fn isum_rmul() -> @kernel.Thm {
-  thm_store.get("ISUM_RMUL")
+  thm_store.set("ISUM_RMUL", int_of_real_thm(@iterate.thm("SUM_RMUL")))
 }
 
 ///|
 /// ISUM_SING
 fn step_66() -> Unit raise {
-  thm_store.set("ISUM_SING", int_of_real_thm(@iterate.sum_sing()))
-}
-
-///|
-/// `ISUM_SING`
-pub fn isum_sing() -> @kernel.Thm {
-  thm_store.get("ISUM_SING")
+  thm_store.set("ISUM_SING", int_of_real_thm(@iterate.thm("SUM_SING")))
 }
 
 ///|
 /// ISUM_SING_NUMSEG
 fn step_67() -> Unit raise {
-  thm_store.set("ISUM_SING_NUMSEG", int_of_real_thm(@iterate.sum_sing_numseg()))
-}
-
-///|
-/// `ISUM_SING_NUMSEG`
-pub fn isum_sing_numseg() -> @kernel.Thm {
-  thm_store.get("ISUM_SING_NUMSEG")
+  thm_store.set("ISUM_SING_NUMSEG", int_of_real_thm(@iterate.thm("SUM_SING_NUMSEG")))
 }
 
 ///|
 /// ISUM_SUB
 fn step_68() -> Unit raise {
-  thm_store.set("ISUM_SUB", int_of_real_thm(@iterate.sum_sub()))
-}
-
-///|
-/// `ISUM_SUB`
-pub fn isum_sub() -> @kernel.Thm {
-  thm_store.get("ISUM_SUB")
+  thm_store.set("ISUM_SUB", int_of_real_thm(@iterate.thm("SUM_SUB")))
 }
 
 ///|
 /// ISUM_SUBSET
 fn step_69() -> Unit raise {
-  thm_store.set("ISUM_SUBSET", int_of_real_thm(@iterate.sum_subset()))
-}
-
-///|
-/// `ISUM_SUBSET`
-pub fn isum_subset() -> @kernel.Thm {
-  thm_store.get("ISUM_SUBSET")
+  thm_store.set("ISUM_SUBSET", int_of_real_thm(@iterate.thm("SUM_SUBSET")))
 }
 
 ///|
 /// ISUM_SUBSET_SIMPLE
 fn step_70() -> Unit raise {
-  thm_store.set("ISUM_SUBSET_SIMPLE", int_of_real_thm(@iterate.sum_subset_simple()))
-}
-
-///|
-/// `ISUM_SUBSET_SIMPLE`
-pub fn isum_subset_simple() -> @kernel.Thm {
-  thm_store.get("ISUM_SUBSET_SIMPLE")
+  thm_store.set("ISUM_SUBSET_SIMPLE", int_of_real_thm(@iterate.thm("SUM_SUBSET_SIMPLE")))
 }
 
 ///|
 /// ISUM_SUB_NUMSEG
 fn step_71() -> Unit raise {
-  thm_store.set("ISUM_SUB_NUMSEG", int_of_real_thm(@iterate.sum_sub_numseg()))
-}
-
-///|
-/// `ISUM_SUB_NUMSEG`
-pub fn isum_sub_numseg() -> @kernel.Thm {
-  thm_store.get("ISUM_SUB_NUMSEG")
+  thm_store.set("ISUM_SUB_NUMSEG", int_of_real_thm(@iterate.thm("SUM_SUB_NUMSEG")))
 }
 
 ///|
 /// ISUM_ISUM_RESTRICT
 fn step_72() -> Unit raise {
-  thm_store.set("ISUM_ISUM_RESTRICT", int_of_real_thm(@iterate.sum_sum_restrict()))
-}
-
-///|
-/// `ISUM_ISUM_RESTRICT`
-pub fn isum_isum_restrict() -> @kernel.Thm {
-  thm_store.get("ISUM_ISUM_RESTRICT")
+  thm_store.set("ISUM_ISUM_RESTRICT", int_of_real_thm(@iterate.thm("SUM_SUM_RESTRICT")))
 }
 
 ///|
 /// ISUM_SUPERSET
 fn step_73() -> Unit raise {
-  thm_store.set("ISUM_SUPERSET", int_of_real_thm(@iterate.sum_superset()))
-}
-
-///|
-/// `ISUM_SUPERSET`
-pub fn isum_superset() -> @kernel.Thm {
-  thm_store.get("ISUM_SUPERSET")
+  thm_store.set("ISUM_SUPERSET", int_of_real_thm(@iterate.thm("SUM_SUPERSET")))
 }
 
 ///|
 /// ISUM_SWAP
 fn step_74() -> Unit raise {
-  thm_store.set("ISUM_SWAP", int_of_real_thm(@iterate.sum_swap()))
-}
-
-///|
-/// `ISUM_SWAP`
-pub fn isum_swap() -> @kernel.Thm {
-  thm_store.get("ISUM_SWAP")
+  thm_store.set("ISUM_SWAP", int_of_real_thm(@iterate.thm("SUM_SWAP")))
 }
 
 ///|
 /// ISUM_SWAP_NUMSEG
 fn step_75() -> Unit raise {
-  thm_store.set("ISUM_SWAP_NUMSEG", int_of_real_thm(@iterate.sum_swap_numseg()))
-}
-
-///|
-/// `ISUM_SWAP_NUMSEG`
-pub fn isum_swap_numseg() -> @kernel.Thm {
-  thm_store.get("ISUM_SWAP_NUMSEG")
+  thm_store.set("ISUM_SWAP_NUMSEG", int_of_real_thm(@iterate.thm("SUM_SWAP_NUMSEG")))
 }
 
 ///|
 /// ISUM_TRIV_NUMSEG
 fn step_76() -> Unit raise {
-  thm_store.set("ISUM_TRIV_NUMSEG", int_of_real_thm(@iterate.sum_triv_numseg()))
-}
-
-///|
-/// `ISUM_TRIV_NUMSEG`
-pub fn isum_triv_numseg() -> @kernel.Thm {
-  thm_store.get("ISUM_TRIV_NUMSEG")
+  thm_store.set("ISUM_TRIV_NUMSEG", int_of_real_thm(@iterate.thm("SUM_TRIV_NUMSEG")))
 }
 
 ///|
 /// ISUM_UNION
 fn step_77() -> Unit raise {
-  thm_store.set("ISUM_UNION", int_of_real_thm(@iterate.sum_union()))
-}
-
-///|
-/// `ISUM_UNION`
-pub fn isum_union() -> @kernel.Thm {
-  thm_store.get("ISUM_UNION")
+  thm_store.set("ISUM_UNION", int_of_real_thm(@iterate.thm("SUM_UNION")))
 }
 
 ///|
 /// ISUM_UNIONS_NONZERO
 fn step_78() -> Unit raise {
-  thm_store.set("ISUM_UNIONS_NONZERO", int_of_real_thm(@iterate.sum_unions_nonzero()))
-}
-
-///|
-/// `ISUM_UNIONS_NONZERO`
-pub fn isum_unions_nonzero() -> @kernel.Thm {
-  thm_store.get("ISUM_UNIONS_NONZERO")
+  thm_store.set("ISUM_UNIONS_NONZERO", int_of_real_thm(@iterate.thm("SUM_UNIONS_NONZERO")))
 }
 
 ///|
 /// ISUM_UNION_EQ
 fn step_79() -> Unit raise {
-  thm_store.set("ISUM_UNION_EQ", int_of_real_thm(@iterate.sum_union_eq()))
-}
-
-///|
-/// `ISUM_UNION_EQ`
-pub fn isum_union_eq() -> @kernel.Thm {
-  thm_store.get("ISUM_UNION_EQ")
+  thm_store.set("ISUM_UNION_EQ", int_of_real_thm(@iterate.thm("SUM_UNION_EQ")))
 }
 
 ///|
 /// ISUM_UNION_LZERO
 fn step_80() -> Unit raise {
-  thm_store.set("ISUM_UNION_LZERO", int_of_real_thm(@iterate.sum_union_lzero()))
-}
-
-///|
-/// `ISUM_UNION_LZERO`
-pub fn isum_union_lzero() -> @kernel.Thm {
-  thm_store.get("ISUM_UNION_LZERO")
+  thm_store.set("ISUM_UNION_LZERO", int_of_real_thm(@iterate.thm("SUM_UNION_LZERO")))
 }
 
 ///|
 /// ISUM_UNION_NONZERO
 fn step_81() -> Unit raise {
-  thm_store.set("ISUM_UNION_NONZERO", int_of_real_thm(@iterate.sum_union_nonzero()))
-}
-
-///|
-/// `ISUM_UNION_NONZERO`
-pub fn isum_union_nonzero() -> @kernel.Thm {
-  thm_store.get("ISUM_UNION_NONZERO")
+  thm_store.set("ISUM_UNION_NONZERO", int_of_real_thm(@iterate.thm("SUM_UNION_NONZERO")))
 }
 
 ///|
 /// ISUM_UNION_RZERO
 fn step_82() -> Unit raise {
-  thm_store.set("ISUM_UNION_RZERO", int_of_real_thm(@iterate.sum_union_rzero()))
-}
-
-///|
-/// `ISUM_UNION_RZERO`
-pub fn isum_union_rzero() -> @kernel.Thm {
-  thm_store.get("ISUM_UNION_RZERO")
+  thm_store.set("ISUM_UNION_RZERO", int_of_real_thm(@iterate.thm("SUM_UNION_RZERO")))
 }
 
 ///|
 /// ISUM_ZERO_EXISTS
 fn step_83() -> Unit raise {
-  thm_store.set("ISUM_ZERO_EXISTS", int_of_real_thm(@iterate.sum_zero_exists()))
-}
-
-///|
-/// `ISUM_ZERO_EXISTS`
-pub fn isum_zero_exists() -> @kernel.Thm {
-  thm_store.get("ISUM_ZERO_EXISTS")
+  thm_store.set("ISUM_ZERO_EXISTS", int_of_real_thm(@iterate.thm("SUM_ZERO_EXISTS")))
 }
 
 ///|
 /// REAL_OF_NUM_ISUM
 fn step_84() -> Unit raise {
-  thm_store.set("REAL_OF_NUM_ISUM", int_of_real_thm(@iterate.real_of_num_sum()))
-}
-
-///|
-/// `REAL_OF_NUM_ISUM`
-pub fn real_of_num_isum() -> @kernel.Thm {
-  thm_store.get("REAL_OF_NUM_ISUM")
+  thm_store.set("REAL_OF_NUM_ISUM", int_of_real_thm(@iterate.thm("REAL_OF_NUM_SUM")))
 }
 
 ///|
 /// REAL_OF_NUM_ISUM_NUMSEG
 fn step_85() -> Unit raise {
   thm_store.set("REAL_OF_NUM_ISUM_NUMSEG",
-    int_of_real_thm(@iterate.real_of_num_sum_numseg()),
+    int_of_real_thm(@iterate.thm("REAL_OF_NUM_SUM_NUMSEG")),
   )
-}
-
-///|
-/// `REAL_OF_NUM_ISUM_NUMSEG`
-pub fn real_of_num_isum_numseg() -> @kernel.Thm {
-  thm_store.get("REAL_OF_NUM_ISUM_NUMSEG")
 }
 
 ///|
 /// ISUM_ISUM_PRODUCT
 fn step_86() -> Unit raise {
-  let t38 = @simp.rewrite_tac(@list.List([@iterate.monoidal_int_add()]))
-  let t37 = @tactics.match_mp_tac(@iterate.iterate_iterate_product())
+  let t38 = @simp.rewrite_tac(@list.List([@iterate.thm("MONOIDAL_INT_ADD")]))
+  let t37 = @tactics.match_mp_tac(@iterate.thm("ITERATE_ITERATE_PRODUCT"))
   let t39 = @tactics.then_tac(
-    @tactics.then_tac(@simp.rewrite_tac(@list.List([@iterate.isum()])), t37),
+    @tactics.then_tac(@simp.rewrite_tac(@list.List([@iterate.thm("isum")])), t37),
     t38,
   )
   thm_store.set("ISUM_ISUM_PRODUCT",
@@ -1378,22 +880,16 @@ fn step_86() -> Unit raise {
 }
 
 ///|
-/// `ISUM_ISUM_PRODUCT`
-pub fn isum_isum_product() -> @kernel.Thm {
-  thm_store.get("ISUM_ISUM_PRODUCT")
-}
-
-///|
 /// ADMISSIBLE_ISUM
 fn step_87() -> Unit raise {
   let t42 = @meson.asm_meson_tac(@list.List([]))
-  let t41 = @tactics.match_mp_tac(isum_eq_numseg())
+  let t41 = @tactics.match_mp_tac(thm_store.get("ISUM_EQ_NUMSEG"))
   let t40 = @tactics.repeat_tac(@tactics.strip_tac)
   let t43 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.then_tac(
         @simp.rewrite_tac(
-          @list.List([@define.admissible(), @pair.forall_pair_thm()]),
+          @list.List([@define.thm("admissible"), @pair.thm("FORALL_PAIR_THM")]),
         ),
         t40,
       ),
@@ -1410,16 +906,10 @@ fn step_87() -> Unit raise {
 }
 
 ///|
-/// `ADMISSIBLE_ISUM`
-pub fn admissible_isum() -> @kernel.Thm {
-  thm_store.get("ADMISSIBLE_ISUM")
-}
-
-///|
 /// INT_SUB_POW_L1
 fn step_88() -> Unit raise {
   let t44 = @simp.simp_tac(
-    @list.List([int_of_real_thm(@iterate.real_sub_pow_l1()), @class.eta_ax()]),
+    @list.List([int_of_real_thm(@iterate.thm("REAL_SUB_POW_L1")), @class.thm("ETA_AX")]),
   )
   thm_store.set("INT_SUB_POW_L1",
     @tactics.prove(
@@ -1430,16 +920,10 @@ fn step_88() -> Unit raise {
 }
 
 ///|
-/// `INT_SUB_POW_L1`
-pub fn int_sub_pow_l1() -> @kernel.Thm {
-  thm_store.get("INT_SUB_POW_L1")
-}
-
-///|
 /// INT_SUB_POW_R1
 fn step_89() -> Unit raise {
   let t45 = @simp.simp_tac(
-    @list.List([int_of_real_thm(@iterate.real_sub_pow_r1()), @class.eta_ax()]),
+    @list.List([int_of_real_thm(@iterate.thm("REAL_SUB_POW_R1")), @class.thm("ETA_AX")]),
   )
   thm_store.set("INT_SUB_POW_R1",
     @tactics.prove(
@@ -1450,18 +934,12 @@ fn step_89() -> Unit raise {
 }
 
 ///|
-/// `INT_SUB_POW_R1`
-pub fn int_sub_pow_r1() -> @kernel.Thm {
-  thm_store.get("INT_SUB_POW_R1")
-}
-
-///|
 /// ISUM_UNIV
 fn step_90() -> Unit raise {
-  let t47 = @simp.rewrite_tac(@list.List([@iterate.monoidal_int_add()]))
-  let t46 = @tactics.match_mp_tac(@iterate.iterate_univ())
+  let t47 = @simp.rewrite_tac(@list.List([@iterate.thm("MONOIDAL_INT_ADD")]))
+  let t46 = @tactics.match_mp_tac(@iterate.thm("ITERATE_UNIV"))
   let t48 = @tactics.then_tac(
-    @tactics.then_tac(@simp.rewrite_tac(@list.List([@iterate.isum()])), t46),
+    @tactics.then_tac(@simp.rewrite_tac(@list.List([@iterate.thm("isum")])), t46),
     t47,
   )
   thm_store.set("ISUM_UNIV",
@@ -1473,16 +951,10 @@ fn step_90() -> Unit raise {
 }
 
 ///|
-/// `ISUM_UNIV`
-pub fn isum_univ() -> @kernel.Thm {
-  thm_store.get("ISUM_UNIV")
-}
-
-///|
 /// ISUM_CLOSED
 fn step_91() -> Unit raise {
   let t57 = @simp.asm_simp_tac(
-    @list.List([@iterate.neutral_int_add(), @equal.gsym(@iterate.isum())]),
+    @list.List([@iterate.thm("NEUTRAL_INT_ADD"), @equal.gsym(@iterate.thm("isum"))]),
   )
   let t53 = @term_syntax.parse_term("(P : (Int) -> Bool)")
   let t56 = @tactics.disch_then(fn(
@@ -1554,7 +1026,7 @@ fn step_91() -> Unit raise {
     })(((x54 : @kernel.Thm) => @bool.spec(t53, x54))(x55))
   })
   let t49 = @tactics.mp_tac(
-    @drule.match_mp(@iterate.iterate_closed())(@iterate.monoidal_int_add()),
+    @drule.match_mp(@iterate.thm("ITERATE_CLOSED"))(@iterate.thm("MONOIDAL_INT_ADD")),
   )
   let t58 = @tactics.then_tac(
     @tactics.then_tac(
@@ -1572,20 +1044,14 @@ fn step_91() -> Unit raise {
 }
 
 ///|
-/// `ISUM_CLOSED`
-pub fn isum_closed() -> @kernel.Thm {
-  thm_store.get("ISUM_CLOSED")
-}
-
-///|
 /// ISUM_RELATED
 fn step_92() -> Unit raise {
   let t63 = @meson.asm_meson_tac(@list.List([]))
   let t62 = @simp.asm_rewrite_tac(
-    @list.List([@equal.gsym(@iterate.isum()), @iterate.neutral_int_add()]),
+    @list.List([@equal.gsym(@iterate.thm("isum")), @iterate.thm("NEUTRAL_INT_ADD")]),
   )
-  let t60 = @drule.match_mp(@iterate.iterate_related())(
-    @iterate.monoidal_int_add(),
+  let t60 = @drule.match_mp(@iterate.thm("ITERATE_RELATED"))(
+    @iterate.thm("MONOIDAL_INT_ADD"),
   )
   let t61 = @tactics.mp_tac(
     @bool.ispec(@term_syntax.parse_term("(R : (Int, Int) -> Bool)"), t60),
@@ -1598,8 +1064,8 @@ fn step_92() -> Unit raise {
           @tactics.then_tac(
             @simp.rewrite_tac(
               @list.List([
-                @theorems.imp_conj(),
-                @theorems.right_forall_imp_thm(),
+                @theorems.thm("IMP_CONJ"),
+                @theorems.thm("RIGHT_FORALL_IMP_THM"),
               ]),
             ),
             @tactics.gen_tac,
@@ -1621,16 +1087,10 @@ fn step_92() -> Unit raise {
 }
 
 ///|
-/// `ISUM_RELATED`
-pub fn isum_related() -> @kernel.Thm {
-  thm_store.get("ISUM_RELATED")
-}
-
-///|
 /// ISUM_CLOSED_NONEMPTY
 fn step_93() -> Unit raise {
   let t73 = @simp.asm_simp_tac(
-    @list.List([@iterate.neutral_int_add(), @equal.gsym(@iterate.isum())]),
+    @list.List([@iterate.thm("NEUTRAL_INT_ADD"), @equal.gsym(@iterate.thm("isum"))]),
   )
   let t69 = @term_syntax.parse_term("(P : (Int) -> Bool)")
   let t72 = @tactics.disch_then(fn(
@@ -1702,8 +1162,8 @@ fn step_93() -> Unit raise {
     })(((x70 : @kernel.Thm) => @bool.spec(t69, x70))(x71))
   })
   let t65 = @tactics.mp_tac(
-    @drule.match_mp(@iterate.iterate_closed_nonempty())(
-      @iterate.monoidal_int_add(),
+    @drule.match_mp(@iterate.thm("ITERATE_CLOSED_NONEMPTY"))(
+      @iterate.thm("MONOIDAL_INT_ADD"),
     ),
   )
   let t74 = @tactics.then_tac(
@@ -1722,20 +1182,14 @@ fn step_93() -> Unit raise {
 }
 
 ///|
-/// `ISUM_CLOSED_NONEMPTY`
-pub fn isum_closed_nonempty() -> @kernel.Thm {
-  thm_store.get("ISUM_CLOSED_NONEMPTY")
-}
-
-///|
 /// ISUM_RELATED_NONEMPTY
 fn step_94() -> Unit raise {
   let t79 = @meson.asm_meson_tac(@list.List([]))
   let t78 = @simp.asm_rewrite_tac(
-    @list.List([@equal.gsym(@iterate.isum()), @iterate.neutral_int_add()]),
+    @list.List([@equal.gsym(@iterate.thm("isum")), @iterate.thm("NEUTRAL_INT_ADD")]),
   )
-  let t76 = @drule.match_mp(@iterate.iterate_related_nonempty())(
-    @iterate.monoidal_int_add(),
+  let t76 = @drule.match_mp(@iterate.thm("ITERATE_RELATED_NONEMPTY"))(
+    @iterate.thm("MONOIDAL_INT_ADD"),
   )
   let t77 = @tactics.mp_tac(
     @bool.ispec(@term_syntax.parse_term("(R : (Int, Int) -> Bool)"), t76),
@@ -1748,8 +1202,8 @@ fn step_94() -> Unit raise {
           @tactics.then_tac(
             @simp.rewrite_tac(
               @list.List([
-                @theorems.imp_conj(),
-                @theorems.right_forall_imp_thm(),
+                @theorems.thm("IMP_CONJ"),
+                @theorems.thm("RIGHT_FORALL_IMP_THM"),
               ]),
             ),
             @tactics.gen_tac,
@@ -1771,16 +1225,10 @@ fn step_94() -> Unit raise {
 }
 
 ///|
-/// `ISUM_RELATED_NONEMPTY`
-pub fn isum_related_nonempty() -> @kernel.Thm {
-  thm_store.get("ISUM_RELATED_NONEMPTY")
-}
-
-///|
 /// EXPAND_ISUM_CONV
 fn step_95() -> Unit raise {
   let t82 = @simp.rewrite_tac(
-    @list.List([isum_clauses_left(), isum_sing_numseg(), isum_triv_numseg()]),
+    @list.List([thm_store.get("ISUM_CLAUSES_LEFT"), thm_store.get("ISUM_SING_NUMSEG"), thm_store.get("ISUM_TRIV_NUMSEG")]),
   )
   let t83 = (
     @term_syntax.parse_term("((n : Num) < (m : Num) → isum(op_dot_dot(m, n), (f : (Num) -> Int)) == int_of_num(0)) && isum(op_dot_dot(m, m), f) == f(m) && (m <= n → isum(op_dot_dot(m, n), f) == f(m) + isum(op_dot_dot(m + 1, n), f))"),
@@ -1900,9 +1348,9 @@ pub fn expand_isum_conv(x : @kernel.Term) -> @kernel.Thm raise {
 /// Library/isum.ml:286
 fn step_96() -> Unit raise {
   let t88 = @simp.asm_simp_tac(
-    @list.List([@sets.in_elim_thm(), @iterate.in_numseg()]),
+    @list.List([@sets.thm("IN_ELIM_THM"), @iterate.thm("IN_NUMSEG")]),
   )
-  let t87 = @tactics.match_mp_tac(isum_eq())
+  let t87 = @tactics.match_mp_tac(thm_store.get("ISUM_EQ"))
   let t89 = @tactics.then_tac(
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t87),
     t88,

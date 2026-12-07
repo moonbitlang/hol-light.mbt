@@ -12,19 +12,7 @@ import {
 // Values
 pub fn basic_rectype_net() -> @ref.Ref[@nets.Net[@simp.GconvOf[(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise]]]
 
-pub fn bottom() -> @hol_light_kernel.Thm
-
 pub fn cases(String) -> @hol_light_kernel.Thm raise
-
-pub fn constr() -> @hol_light_kernel.Thm
-
-pub fn constr_bot() -> @hol_light_kernel.Thm
-
-pub fn constr_ind() -> @hol_light_kernel.Thm
-
-pub fn constr_inj() -> @hol_light_kernel.Thm
-
-pub fn constr_rec() -> @hol_light_kernel.Thm
 
 pub fn define_type(String) -> (@hol_light_kernel.Thm, @hol_light_kernel.Thm) raise
 
@@ -34,89 +22,19 @@ pub fn define_type_raw_v1(@list.List[(@hol_light_kernel.HolType, @list.List[(Str
 
 pub fn define_type_raw_v2(@list.List[(@hol_light_kernel.HolType, @list.List[(String, @list.List[@hol_light_kernel.HolType])])]) -> (@hol_light_kernel.Thm, @hol_light_kernel.Thm) raise
 
-pub fn dest_rec_inj() -> @hol_light_kernel.Thm
-
 pub fn distinctness(String) -> @hol_light_kernel.Thm raise
 
 pub fn distinctness_store() -> @ref.Ref[@list.List[(String, @hol_light_kernel.Thm)]]
 
-pub fn exists_option_thm() -> @hol_light_kernel.Thm
-
 pub fn[TA, TB] extend_rectype_net(String, (TA, TB, @hol_light_kernel.Thm)) -> Unit raise
 
-pub fn fcons() -> @hol_light_kernel.Thm
-
-pub fn fcons_undo() -> @hol_light_kernel.Thm
-
-pub fn fnil() -> @hol_light_kernel.Thm
-
-pub fn forall_option_thm() -> @hol_light_kernel.Thm
-
 pub fn forall_unwind_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn inj_inverse2() -> @hol_light_kernel.Thm
-
-pub fn inja() -> @hol_light_kernel.Thm
-
-pub fn inja_inj() -> @hol_light_kernel.Thm
 
 pub fn injectivity(String) -> @hol_light_kernel.Thm raise
 
 pub fn injectivity_store() -> @ref.Ref[@list.List[(String, @hol_light_kernel.Thm)]]
 
-pub fn injf() -> @hol_light_kernel.Thm
-
-pub fn injf_inj() -> @hol_light_kernel.Thm
-
-pub fn injn() -> @hol_light_kernel.Thm
-
-pub fn injn_inj() -> @hol_light_kernel.Thm
-
-pub fn injp() -> @hol_light_kernel.Thm
-
-pub fn injp_inj() -> @hol_light_kernel.Thm
-
-pub fn iso() -> @hol_light_kernel.Thm
-
-pub fn iso_fun() -> @hol_light_kernel.Thm
-
-pub fn iso_refl() -> @hol_light_kernel.Thm
-
-pub fn iso_usage() -> @hol_light_kernel.Thm
-
-pub fn list_induct() -> @hol_light_kernel.Thm
-
-pub fn list_recursion() -> @hol_light_kernel.Thm
-
 pub fn match_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn mk_rec_inj() -> @hol_light_kernel.Thm
-
-pub fn numpair() -> @hol_light_kernel.Thm
-
-pub fn numpair_dest() -> @hol_light_kernel.Thm
-
-pub fn numpair_inj() -> @hol_light_kernel.Thm
-
-pub fn numpair_inj_lemma() -> @hol_light_kernel.Thm
-
-pub fn numsum() -> @hol_light_kernel.Thm
-
-pub fn numsum_dest() -> @hol_light_kernel.Thm
-
-pub fn numsum_inj() -> @hol_light_kernel.Thm
-
-pub fn option_distinct() -> @hol_light_kernel.Thm
-
-pub fn option_induct() -> @hol_light_kernel.Thm
-
-pub fn option_inj() -> @hol_light_kernel.Thm
-
-pub fn option_recursion() -> @hol_light_kernel.Thm
-
-pub fn outl() -> @hol_light_kernel.Thm
-
-pub fn outr() -> @hol_light_kernel.Thm
 
 pub fn prove_cases_thm(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
@@ -126,25 +44,11 @@ pub fn prove_constructors_injective(@hol_light_kernel.Thm) -> @hol_light_kernel.
 
 pub fn recspace_tydef() -> (@hol_light_kernel.Thm, @hol_light_kernel.Thm)
 
-pub fn sum_induct() -> @hol_light_kernel.Thm
-
-pub fn sum_recursion() -> @hol_light_kernel.Thm
-
 pub fn the_inductive_types() -> @ref.Ref[@list.List[(String, (@hol_light_kernel.Thm, @hol_light_kernel.Thm))]]
 
+pub fn thm(String) -> @hol_light_kernel.Thm
+
 pub fn unwind_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn zbot() -> @hol_light_kernel.Thm
-
-pub fn zconstr() -> @hol_light_kernel.Thm
-
-pub fn zconstr_zbot() -> @hol_light_kernel.Thm
-
-pub fn zrecspace_cases() -> @hol_light_kernel.Thm
-
-pub fn zrecspace_induct() -> @hol_light_kernel.Thm
-
-pub fn zrecspace_rules() -> @hol_light_kernel.Thm
 
 // Errors
 

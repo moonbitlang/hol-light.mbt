@@ -6,39 +6,7 @@ import {
 }
 
 // Values
-pub fn eta_one() -> @hol_light_kernel.Thm
-
-pub fn exists_one_rep() -> @hol_light_kernel.Thm
-
-pub fn exists_one_thm() -> @hol_light_kernel.Thm
-
-pub fn forall_one_thm() -> @hol_light_kernel.Thm
-
-pub fn i_def() -> @hol_light_kernel.Thm
-
-pub fn i_o_id() -> @hol_light_kernel.Thm
-
-pub fn i_thm() -> @hol_light_kernel.Thm
-
-pub fn o_assoc() -> @hol_light_kernel.Thm
-
-pub fn o_def() -> @hol_light_kernel.Thm
-
-pub fn o_thm() -> @hol_light_kernel.Thm
-
-pub fn one() -> @hol_light_kernel.Thm
-
-pub fn one_axiom() -> @hol_light_kernel.Thm
-
-pub fn one_axiom_v1() -> @hol_light_kernel.Thm
-
-pub fn one_def() -> @hol_light_kernel.Thm
-
-pub fn one_induct() -> @hol_light_kernel.Thm
-
-pub fn one_recursion() -> @hol_light_kernel.Thm
-
-pub fn one_tydef() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

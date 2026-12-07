@@ -22,19 +22,19 @@ test "100/birthday matches 100/birthday.ml" {
   log.show_theory_trace("100/birthday")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("funspace", () => sthm(@birthday.funspace()))
-  log.attempt("FUNSPACE_EMPTY", () => sthm(@birthday.funspace_empty()))
-  log.attempt("HAS_SIZE_FUNSPACE", () => sthm(@birthday.has_size_funspace()))
-  log.attempt("FACT_DIVIDES", () => sthm(@birthday.fact_divides()))
-  log.attempt("FACT_DIV_MULT", () => sthm(@birthday.fact_div_mult()))
+  log.attempt("funspace", () => sthm(@birthday.thm("funspace")))
+  log.attempt("FUNSPACE_EMPTY", () => sthm(@birthday.thm("FUNSPACE_EMPTY")))
+  log.attempt("HAS_SIZE_FUNSPACE", () => sthm(@birthday.thm("HAS_SIZE_FUNSPACE")))
+  log.attempt("FACT_DIVIDES", () => sthm(@birthday.thm("FACT_DIVIDES")))
+  log.attempt("FACT_DIV_MULT", () => sthm(@birthday.thm("FACT_DIV_MULT")))
   log.attempt("HAS_SIZE_FUNSPACE_INJECTIVE", () => {
-    sthm(@birthday.has_size_funspace_injective())
+    sthm(@birthday.thm("HAS_SIZE_FUNSPACE_INJECTIVE"))
   })
-  log.attempt("HAS_SIZE_DIFF", () => sthm(@birthday.has_size_diff()))
-  log.attempt("BIRTHDAY_THM", () => sthm(@birthday.birthday_thm()))
-  log.attempt("FACT_DIV_SIMP", () => sthm(@birthday.fact_div_simp()))
+  log.attempt("HAS_SIZE_DIFF", () => sthm(@birthday.thm("HAS_SIZE_DIFF")))
+  log.attempt("BIRTHDAY_THM", () => sthm(@birthday.thm("BIRTHDAY_THM")))
+  log.attempt("FACT_DIV_SIMP", () => sthm(@birthday.thm("FACT_DIV_SIMP")))
   log.attempt("BIRTHDAY_THM_EXPLICIT", () => {
-    sthm(@birthday.birthday_thm_explicit())
+    sthm(@birthday.thm("BIRTHDAY_THM_EXPLICIT"))
   })
   // END generated theorem list
   let tm = @term_syntax.parse_term

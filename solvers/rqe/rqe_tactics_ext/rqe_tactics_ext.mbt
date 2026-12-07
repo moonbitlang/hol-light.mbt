@@ -4,6 +4,12 @@
 let thm_store : @theory.Store = @theory.store("Rqe/rqe_tactics_ext")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// labels_flag
 fn step_1() -> Unit {
   labels_flag_c.set(Ref::{ val: false })
@@ -343,12 +349,6 @@ fn step_4() -> Unit raise {
 }
 
 ///|
-/// `lem`
-pub fn lem() -> @kernel.Thm {
-  thm_store.get("lem")
-}
-
-///|
 /// `MATCH_EQ_MP`
 pub fn match_eq_mp(x59 : @kernel.Thm, x60 : @kernel.Thm) -> @kernel.Thm raise {
   let t1 = x59
@@ -357,7 +357,7 @@ pub fn match_eq_mp(x59 : @kernel.Thm, x60 : @kernel.Thm) -> @kernel.Thm raise {
     @kernel.eq_mp(t1, t2)
   } catch {
     Failure(_) => {
-      let k1 = @bool.spec_all(@simp.pure_rewrite_rule(@list.List([lem()]))(t1))
+      let k1 = @bool.spec_all(@simp.pure_rewrite_rule(@list.List([thm_store.get("lem")]))(t1))
       let t61 = @bool.conjunct2(k1)
       let (left, right) = (@bool.conjunct1(k1), t61)
       try {
@@ -425,7 +425,7 @@ pub fn disj_lcase(x72 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> @t
   let g = x72
   let (_, c) = dest_goal(g)
   let (l, _) = @basics.dest_disj(c)
-  let thm = @bool.ispec(l, @class.excluded_middle())
+  let thm = @bool.ispec(l, @class.thm("EXCLUDED_MIDDLE"))
   let t76 = @list.List([@tactics.then_tac(@tactics.disj1_tac, @tactics.first_assum(fn(x73 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s74 = @tactics.match_accept_tac(x73)
     fn(x75 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
@@ -441,7 +441,7 @@ pub fn disj_rcase(x77 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> @t
   let g = x77
   let (_, c) = dest_goal(g)
   let (_, r) = @basics.dest_disj(c)
-  let thm = @bool.ispec(r, @class.excluded_middle())
+  let thm = @bool.ispec(r, @class.thm("EXCLUDED_MIDDLE"))
   let t81 = @list.List([@tactics.then_tac(@tactics.disj2_tac, @tactics.first_assum(fn(x78 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s79 = @tactics.match_accept_tac(x78)
     fn(x80 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
@@ -471,9 +471,9 @@ pub fn cases_on_v1(x82 : @kernel.Term) -> @tactics.Tactic raise {
           s85(x86)
         }
       }), t91])
-      @tactics.thenl(@tactics.disj_cases_tac(@bool.spec(tm, @nums.num_cases())), t92)
+      @tactics.thenl(@tactics.disj_cases_tac(@bool.spec(tm, @nums.thm("num_CASES"))), t92)
     }
-    "bool" => @tactics.disj_cases_tac(@bool.spec(tm, @class.excluded_middle()))
+    "bool" => @tactics.disj_cases_tac(@bool.spec(tm, @class.thm("EXCLUDED_MIDDLE")))
     _ => raise Failure("not a case type")
   }
 }

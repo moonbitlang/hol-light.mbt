@@ -313,7 +313,7 @@ pub fn[TA, TB] heuristic_tac(x65 : @list.List[((@kernel.Term, Bool)) -> (@list.L
           @irrelevance.disj_disch(@kernel.rand(tm_1), th)
         } else {
           let t73 = @bool.disch(tm_1, th)
-          @equal.conv_rule(@simp.rewr_conv(@clausal_form.imp_disj_thm()), t73)
+          @equal.conv_rule(@simp.rewr_conv(@clausal_form.thm("IMP_DISJ_THM")), t73)
         }
       }
     }

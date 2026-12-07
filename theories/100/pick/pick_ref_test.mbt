@@ -31,112 +31,112 @@ test "100/pick matches 100/pick.ml" {
   log.capture_stdout()
   // BEGIN generated theorem list
   log.attempt("COLLINEAR_IMP_NEGLIGIBLE", () => {
-    sthm(@pick.collinear_imp_negligible())
+    sthm(@pick.thm("COLLINEAR_IMP_NEGLIGIBLE"))
   })
-  log.attempt("CONVEX_HULL_3_0", () => sthm(@pick.convex_hull_3_0()))
+  log.attempt("CONVEX_HULL_3_0", () => sthm(@pick.thm("CONVEX_HULL_3_0")))
   log.attempt("INTERIOR_CONVEX_HULL_3_0", () => {
-    sthm(@pick.interior_convex_hull_3_0())
+    sthm(@pick.thm("INTERIOR_CONVEX_HULL_3_0"))
   })
   log.attempt("MEASURE_CONVEX_HULL_2_TRIVIAL", () => {
-    sthm(@pick.measure_convex_hull_2_trivial())
+    sthm(@pick.thm("MEASURE_CONVEX_HULL_2_TRIVIAL"))
   })
-  log.attempt("NEGLIGIBLE_SEGMENT_2", () => sthm(@pick.negligible_segment_2()))
+  log.attempt("NEGLIGIBLE_SEGMENT_2", () => sthm(@pick.thm("NEGLIGIBLE_SEGMENT_2")))
   log.attempt("TRIANGLE_DECOMPOSITION", () => {
-    sthm(@pick.triangle_decomposition())
+    sthm(@pick.thm("TRIANGLE_DECOMPOSITION"))
   })
   log.attempt("TRIANGLE_ADDITIVE_DECOMPOSITION", () => {
-    sthm(@pick.triangle_additive_decomposition())
+    sthm(@pick.thm("TRIANGLE_ADDITIVE_DECOMPOSITION"))
   })
-  log.attempt("integral_vector", () => sthm(@pick.integral_vector()))
-  log.attempt("INTEGRAL_VECTOR_VEC", () => sthm(@pick.integral_vector_vec()))
+  log.attempt("integral_vector", () => sthm(@pick.thm("integral_vector")))
+  log.attempt("INTEGRAL_VECTOR_VEC", () => sthm(@pick.thm("INTEGRAL_VECTOR_VEC")))
   log.attempt("INTEGRAL_VECTOR_STDBASIS", () => {
-    sthm(@pick.integral_vector_stdbasis())
+    sthm(@pick.thm("INTEGRAL_VECTOR_STDBASIS"))
   })
-  log.attempt("INTEGRAL_VECTOR_ADD", () => sthm(@pick.integral_vector_add()))
-  log.attempt("INTEGRAL_VECTOR_SUB", () => sthm(@pick.integral_vector_sub()))
+  log.attempt("INTEGRAL_VECTOR_ADD", () => sthm(@pick.thm("INTEGRAL_VECTOR_ADD")))
+  log.attempt("INTEGRAL_VECTOR_SUB", () => sthm(@pick.thm("INTEGRAL_VECTOR_SUB")))
   log.attempt("INTEGRAL_VECTOR_ADD_LCANCEL", () => {
-    sthm(@pick.integral_vector_add_lcancel())
+    sthm(@pick.thm("INTEGRAL_VECTOR_ADD_LCANCEL"))
   })
   log.attempt("FINITE_BOUNDED_INTEGER_POINTS", () => {
-    sthm(@pick.finite_bounded_integer_points())
+    sthm(@pick.thm("FINITE_BOUNDED_INTEGER_POINTS"))
   })
   log.attempt("FINITE_TRIANGLE_INTEGER_POINTS", () => {
-    sthm(@pick.finite_triangle_integer_points())
+    sthm(@pick.thm("FINITE_TRIANGLE_INTEGER_POINTS"))
   })
   log.attempt("LINEAR_INTEGRAL_VECTOR", () => {
-    sthm(@pick.linear_integral_vector())
+    sthm(@pick.thm("LINEAR_INTEGRAL_VECTOR"))
   })
   log.attempt("INTEGRAL_BASIS_UNIMODULAR", () => {
-    sthm(@pick.integral_basis_unimodular())
+    sthm(@pick.thm("INTEGRAL_BASIS_UNIMODULAR"))
   })
   log.attempt("PICK_ELEMENTARY_TRIANGLE_0", () => {
-    sthm(@pick.pick_elementary_triangle_0())
+    sthm(@pick.thm("PICK_ELEMENTARY_TRIANGLE_0"))
   })
   log.attempt("PICK_ELEMENTARY_TRIANGLE", () => {
-    sthm(@pick.pick_elementary_triangle())
+    sthm(@pick.thm("PICK_ELEMENTARY_TRIANGLE"))
   })
-  log.attempt("PICK_TRIANGLE_FLAT", () => sthm(@pick.pick_triangle_flat()))
-  log.attempt("PICK_TRIANGLE_ALT", () => sthm(@pick.pick_triangle_alt()))
-  log.attempt("PICK_TRIANGLE", () => sthm(@pick.pick_triangle()))
-  log.attempt("PARITY_LEMMA", () => sthm(@pick.parity_lemma()))
-  log.attempt("polygonal_path", () => sthm(@pick.polygonal_path()))
+  log.attempt("PICK_TRIANGLE_FLAT", () => sthm(@pick.thm("PICK_TRIANGLE_FLAT")))
+  log.attempt("PICK_TRIANGLE_ALT", () => sthm(@pick.thm("PICK_TRIANGLE_ALT")))
+  log.attempt("PICK_TRIANGLE", () => sthm(@pick.thm("PICK_TRIANGLE")))
+  log.attempt("PARITY_LEMMA", () => sthm(@pick.thm("PARITY_LEMMA")))
+  log.attempt("polygonal_path", () => sthm(@pick.thm("polygonal_path")))
   log.attempt("POLYGONAL_PATH_CONS_CONS", () => {
-    sthm(@pick.polygonal_path_cons_cons())
+    sthm(@pick.thm("POLYGONAL_PATH_CONS_CONS"))
   })
   log.attempt("POLYGONAL_PATH_TRANSLATION", () => {
-    sthm(@pick.polygonal_path_translation())
+    sthm(@pick.thm("POLYGONAL_PATH_TRANSLATION"))
   })
   log.attempt("POLYGONAL_PATH_LINEAR_IMAGE", () => {
-    sthm(@pick.polygonal_path_linear_image())
+    sthm(@pick.thm("POLYGONAL_PATH_LINEAR_IMAGE"))
   })
   log.attempt("PATHSTART_POLYGONAL_PATH", () => {
-    sthm(@pick.pathstart_polygonal_path())
+    sthm(@pick.thm("PATHSTART_POLYGONAL_PATH"))
   })
   log.attempt("PATHFINISH_POLYGONAL_PATH", () => {
-    sthm(@pick.pathfinish_polygonal_path())
+    sthm(@pick.thm("PATHFINISH_POLYGONAL_PATH"))
   })
   log.attempt("VERTICES_IN_PATH_IMAGE_POLYGONAL_PATH", () => {
-    sthm(@pick.vertices_in_path_image_polygonal_path())
+    sthm(@pick.thm("VERTICES_IN_PATH_IMAGE_POLYGONAL_PATH"))
   })
   log.attempt("ARC_POLYGONAL_PATH_IMP_DISTINCT", () => {
-    sthm(@pick.arc_polygonal_path_imp_distinct())
+    sthm(@pick.thm("ARC_POLYGONAL_PATH_IMP_DISTINCT"))
   })
-  log.attempt("PATH_POLYGONAL_PATH", () => sthm(@pick.path_polygonal_path()))
+  log.attempt("PATH_POLYGONAL_PATH", () => sthm(@pick.thm("PATH_POLYGONAL_PATH")))
   log.attempt("PATH_IMAGE_POLYGONAL_PATH_SUBSET_CONVEX_HULL", () => {
-    sthm(@pick.path_image_polygonal_path_subset_convex_hull())
+    sthm(@pick.thm("PATH_IMAGE_POLYGONAL_PATH_SUBSET_CONVEX_HULL"))
   })
   log.attempt("PATH_IMAGE_POLYGONAL_PATH_SUBSET_SEGMENTS", () => {
-    sthm(@pick.path_image_polygonal_path_subset_segments())
+    sthm(@pick.thm("PATH_IMAGE_POLYGONAL_PATH_SUBSET_SEGMENTS"))
   })
   log.attempt("SET_OF_LIST_POLYGONAL_PATH_ROTATE", () => {
-    sthm(@pick.set_of_list_polygonal_path_rotate())
+    sthm(@pick.thm("SET_OF_LIST_POLYGONAL_PATH_ROTATE"))
   })
   log.attempt("PROPERTIES_POLYGONAL_PATH_SNOC", () => {
-    sthm(@pick.properties_polygonal_path_snoc())
+    sthm(@pick.thm("PROPERTIES_POLYGONAL_PATH_SNOC"))
   })
   log.attempt("PATH_IMAGE_POLYGONAL_PATH_ROTATE", () => {
-    sthm(@pick.path_image_polygonal_path_rotate())
+    sthm(@pick.thm("PATH_IMAGE_POLYGONAL_PATH_ROTATE"))
   })
   log.attempt("SIMPLE_PATH_POLYGONAL_PATH_ROTATE", () => {
-    sthm(@pick.simple_path_polygonal_path_rotate())
+    sthm(@pick.thm("SIMPLE_PATH_POLYGONAL_PATH_ROTATE"))
   })
   log.attempt("ROTATE_LIST_TO_FRONT_1", () => {
-    sthm(@pick.rotate_list_to_front_1())
+    sthm(@pick.thm("ROTATE_LIST_TO_FRONT_1"))
   })
   log.attempt("ROTATE_LIST_TO_FRONT_0", () => {
-    sthm(@pick.rotate_list_to_front_0())
+    sthm(@pick.thm("ROTATE_LIST_TO_FRONT_0"))
   })
   log.attempt("DISTINGUISHING_ROTATION_EXISTS_PAIR", () => {
-    sthm(@pick.distinguishing_rotation_exists_pair())
+    sthm(@pick.thm("DISTINGUISHING_ROTATION_EXISTS_PAIR"))
   })
   log.attempt("DISTINGUISHING_ROTATION_EXISTS", () => {
-    sthm(@pick.distinguishing_rotation_exists())
+    sthm(@pick.thm("DISTINGUISHING_ROTATION_EXISTS"))
   })
   log.attempt("DISTINGUISHING_ROTATION_EXISTS_POLYGON", () => {
-    sthm(@pick.distinguishing_rotation_exists_polygon())
+    sthm(@pick.thm("DISTINGUISHING_ROTATION_EXISTS_POLYGON"))
   })
-  log.attempt("POLYGON_CHOP_IN_TWO", () => sthm(@pick.polygon_chop_in_two()))
-  log.attempt("PICK", () => sthm(@pick.pick()))
+  log.attempt("POLYGON_CHOP_IN_TWO", () => sthm(@pick.thm("POLYGON_CHOP_IN_TWO")))
+  log.attempt("PICK", () => sthm(@pick.thm("PICK")))
   // END generated theorem list
   let tm = @term_syntax.parse_term
   log.attempt("types", () => {

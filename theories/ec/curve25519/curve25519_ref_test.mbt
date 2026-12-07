@@ -26,51 +26,51 @@ test "EC/curve25519 matches EC/curve25519.ml" {
   log.show_theory_trace("EC/curve25519")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("p_25519", () => sthm(@curve25519.p_25519()))
-  log.attempt("n_25519", () => sthm(@curve25519.n_25519()))
-  log.attempt("A_25519", () => sthm(@curve25519.a_25519()))
-  log.attempt("B_25519", () => sthm(@curve25519.b_25519()))
-  log.attempt("C_25519", () => sthm(@curve25519.c_25519()))
-  log.attempt("CC_25519", () => sthm(@curve25519.cc_25519()))
-  log.attempt("curve25519", () => sthm(@curve25519.curve25519()))
-  log.attempt("P_25519", () => sthm(@curve25519.p_25519_v1()))
-  log.attempt("N_25519", () => sthm(@curve25519.n_25519_v1()))
-  log.attempt("PRIME_P25519", () => sthm(@curve25519.prime_p25519()))
-  log.attempt("PRIME_N25519", () => sthm(@curve25519.prime_n25519()))
+  log.attempt("p_25519", () => sthm(@curve25519.thm("p_25519")))
+  log.attempt("n_25519", () => sthm(@curve25519.thm("n_25519")))
+  log.attempt("A_25519", () => sthm(@curve25519.thm("A_25519")))
+  log.attempt("B_25519", () => sthm(@curve25519.thm("B_25519")))
+  log.attempt("C_25519", () => sthm(@curve25519.thm("C_25519")))
+  log.attempt("CC_25519", () => sthm(@curve25519.thm("CC_25519")))
+  log.attempt("curve25519", () => sthm(@curve25519.thm("curve25519")))
+  log.attempt("P_25519", () => sthm(@curve25519.thm("P_25519")))
+  log.attempt("N_25519", () => sthm(@curve25519.thm("N_25519")))
+  log.attempt("PRIME_P25519", () => sthm(@curve25519.thm("PRIME_P25519")))
+  log.attempt("PRIME_N25519", () => sthm(@curve25519.thm("PRIME_N25519")))
   log.attempt("MONTGOMERY_STRONGLY_NONSINGULAR_CURVE25519", () => {
-    sthm(@curve25519.montgomery_strongly_nonsingular_curve25519())
+    sthm(@curve25519.thm("MONTGOMERY_STRONGLY_NONSINGULAR_CURVE25519"))
   })
   log.attempt("MONTGOMERY_NONSINGULAR_CURVE25519", () => {
-    sthm(@curve25519.montgomery_nonsingular_curve25519())
+    sthm(@curve25519.thm("MONTGOMERY_NONSINGULAR_CURVE25519"))
   })
-  log.attempt("curve25519_group", () => sthm(@curve25519.curve25519_group()))
-  log.attempt("CURVE25519_GROUP", () => sthm(@curve25519.curve25519_group_v1()))
+  log.attempt("curve25519_group", () => sthm(@curve25519.thm("curve25519_group")))
+  log.attempt("CURVE25519_GROUP", () => sthm(@curve25519.thm("CURVE25519_GROUP")))
   log.attempt("FINITE_GROUP_CARRIER_CURVE25519", () => {
-    sthm(@curve25519.finite_group_carrier_curve25519())
+    sthm(@curve25519.thm("FINITE_GROUP_CARRIER_CURVE25519"))
   })
   log.attempt("GENERATOR_IN_GROUP_CARRIER_CURVE25519", () => {
-    sthm(@curve25519.generator_in_group_carrier_curve25519())
+    sthm(@curve25519.thm("GENERATOR_IN_GROUP_CARRIER_CURVE25519"))
   })
   log.attempt("GROUP_ELEMENT_ORDER_CURVE25519_C25519", () => {
-    sthm(@curve25519.group_element_order_curve25519_c25519())
+    sthm(@curve25519.thm("GROUP_ELEMENT_ORDER_CURVE25519_C25519"))
   })
   log.attempt("FULLGENERATOR_IN_GROUP_CARRIER_CURVE25519", () => {
-    sthm(@curve25519.fullgenerator_in_group_carrier_curve25519())
+    sthm(@curve25519.thm("FULLGENERATOR_IN_GROUP_CARRIER_CURVE25519"))
   })
   log.attempt("GROUP_ELEMENT_ORDER_CURVE25519_CC25519", () => {
-    sthm(@curve25519.group_element_order_curve25519_cc25519())
+    sthm(@curve25519.thm("GROUP_ELEMENT_ORDER_CURVE25519_CC25519"))
   })
   log.attempt("SIZE_CURVE25519_GROUP", () => {
-    sthm(@curve25519.size_curve25519_group())
+    sthm(@curve25519.thm("SIZE_CURVE25519_GROUP"))
   })
   log.attempt("GENERATED_CURVE25519_GROUP", () => {
-    sthm(@curve25519.generated_curve25519_group())
+    sthm(@curve25519.thm("GENERATED_CURVE25519_GROUP"))
   })
   log.attempt("CYCLIC_CURVE25519_GROUP", () => {
-    sthm(@curve25519.cyclic_curve25519_group())
+    sthm(@curve25519.thm("CYCLIC_CURVE25519_GROUP"))
   })
   log.attempt("ABELIAN_CURVE25519_GROUP", () => {
-    sthm(@curve25519.abelian_curve25519_group())
+    sthm(@curve25519.thm("ABELIAN_CURVE25519_GROUP"))
   })
   // END generated theorem list
   let tm = @term_syntax.parse_term

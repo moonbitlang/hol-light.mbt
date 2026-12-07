@@ -4,6 +4,12 @@
 let thm_store : @theory.Store = @theory.store("RichterHilbertAxiomGeometry/HilbertAxiom_read")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// RichterHilbertAxiomGeometry/HilbertAxiom_read.ml:27
 fn step_1() -> Unit raise {
   @kernel.new_type("point", 0L)
@@ -82,12 +88,6 @@ fn step_13() -> Unit raise {
 }
 
 ///|
-/// `NOTIN`
-pub fn notin() -> @kernel.Thm {
-  thm_store.get("NOTIN")
-}
-
-///|
 /// INTER_TENSOR
 fn step_14() -> Unit raise {
   thm_store.set("INTER_TENSOR", @readable.prove(
@@ -97,21 +97,9 @@ fn step_14() -> Unit raise {
 }
 
 ///|
-/// `INTER_TENSOR`
-pub fn inter_tensor() -> @kernel.Thm {
-  thm_store.get("INTER_TENSOR")
-}
-
-///|
 /// Interval_DEF
 fn step_16() -> Unit raise {
   thm_store.set("Interval_DEF", @readable.newdefinition("∀ A : Point, ∀ B : Point, (Open : ((Point, Point), Point) -> Bool)((A, B)) == {(X : Point) | Between(A, X, B)}"))
-}
-
-///|
-/// `Interval_DEF`
-pub fn interval_def() -> @kernel.Thm {
-  thm_store.get("Interval_DEF")
 }
 
 ///|
@@ -121,21 +109,9 @@ fn step_17() -> Unit raise {
 }
 
 ///|
-/// `Collinear_DEF`
-pub fn collinear_def() -> @kernel.Thm {
-  thm_store.get("Collinear_DEF")
-}
-
-///|
 /// SameSide_DEF
 fn step_18() -> Unit raise {
   thm_store.set("SameSide_DEF", @readable.newdefinition("(same_side : ((Point, Point), (Point) -> Bool) -> Bool)(((A : Point), (B : Point)), (l : (Point) -> Bool)) == (Line(l) && !(∃ X : Point, IN(X, l) && IN(X, Open((A, B)))))"))
-}
-
-///|
-/// `SameSide_DEF`
-pub fn sameside_def() -> @kernel.Thm {
-  thm_store.get("SameSide_DEF")
 }
 
 ///|
@@ -145,21 +121,9 @@ fn step_19() -> Unit raise {
 }
 
 ///|
-/// `Ray_DEF`
-pub fn ray_def() -> @kernel.Thm {
-  thm_store.get("Ray_DEF")
-}
-
-///|
 /// Ordered_DEF
 fn step_20() -> Unit raise {
   thm_store.set("Ordered_DEF", @readable.newdefinition("(ordered : (Point, Point, Point, Point) -> Bool)((A : Point), (B : Point), (C : Point), (D : Point)) == (IN(B, Open((A, C))) && IN(B, Open((A, D))) && IN(C, Open((A, D))) && IN(C, Open((B, D))))"))
-}
-
-///|
-/// `Ordered_DEF`
-pub fn ordered_def() -> @kernel.Thm {
-  thm_store.get("Ordered_DEF")
 }
 
 ///|
@@ -169,21 +133,9 @@ fn step_21() -> Unit raise {
 }
 
 ///|
-/// `InteriorAngle_DEF`
-pub fn interiorangle_def() -> @kernel.Thm {
-  thm_store.get("InteriorAngle_DEF")
-}
-
-///|
 /// InteriorTriangle_DEF
 fn step_22() -> Unit raise {
   thm_store.set("InteriorTriangle_DEF", @readable.newdefinition("∀ A : Point, ∀ B : Point, ∀ C : Point, (int_triangle : (Point, Point, Point, Point) -> Bool)(A, B, C) == {(P : Point) | IN(P, int_angle(A, B, C)) && IN(P, int_angle(B, C, A)) && IN(P, int_angle(C, A, B))}"))
-}
-
-///|
-/// `InteriorTriangle_DEF`
-pub fn interiortriangle_def() -> @kernel.Thm {
-  thm_store.get("InteriorTriangle_DEF")
 }
 
 ///|
@@ -193,21 +145,9 @@ fn step_23() -> Unit raise {
 }
 
 ///|
-/// `Tetralateral_DEF`
-pub fn tetralateral_def() -> @kernel.Thm {
-  thm_store.get("Tetralateral_DEF")
-}
-
-///|
 /// Quadrilateral_DEF
 fn step_24() -> Unit raise {
   thm_store.set("Quadrilateral_DEF", @readable.newdefinition("(Quadrilateral : (Point, Point, Point, Point) -> Bool)((A : Point), (B : Point), (C : Point), (D : Point)) == (Tetralateral(A, B, C, D) && INTER(Open((A, B)), Open((C, D))) == {} && INTER(Open((B, C)), Open((D, A))) == {})"))
-}
-
-///|
-/// `Quadrilateral_DEF`
-pub fn quadrilateral_def() -> @kernel.Thm {
-  thm_store.get("Quadrilateral_DEF")
 }
 
 ///|
@@ -217,21 +157,9 @@ fn step_25() -> Unit raise {
 }
 
 ///|
-/// `ConvexQuad_DEF`
-pub fn convexquad_def() -> @kernel.Thm {
-  thm_store.get("ConvexQuad_DEF")
-}
-
-///|
 /// Segment_DEF
 fn step_26() -> Unit raise {
   thm_store.set("Segment_DEF", @readable.newdefinition("(seg : (Point, Point, Point) -> Bool)((A : Point), (B : Point)) == UNION({A, B}, Open((A, B)))"))
-}
-
-///|
-/// `Segment_DEF`
-pub fn segment_def() -> @kernel.Thm {
-  thm_store.get("Segment_DEF")
 }
 
 ///|
@@ -241,21 +169,9 @@ fn step_27() -> Unit raise {
 }
 
 ///|
-/// `SEGMENT`
-pub fn segment() -> @kernel.Thm {
-  thm_store.get("SEGMENT")
-}
-
-///|
 /// SegmentOrdering_DEF
 fn step_28() -> Unit raise {
   thm_store.set("SegmentOrdering_DEF", @readable.newdefinition("(op_lt_us_us : ((Point) -> Bool, (Point) -> Bool) -> Bool)((s : (Point) -> Bool), (t : (Point) -> Bool)) == (Segment(s) && (∃ C : Point, ∃ D : Point, ∃ X : Point, t == seg(C, D) && IN(X, Open((C, D))) && op_eq_eq_eq(s, seg(C, X))))"))
-}
-
-///|
-/// `SegmentOrdering_DEF`
-pub fn segmentordering_def() -> @kernel.Thm {
-  thm_store.get("SegmentOrdering_DEF")
 }
 
 ///|
@@ -265,21 +181,9 @@ fn step_29() -> Unit raise {
 }
 
 ///|
-/// `Angle_DEF`
-pub fn angle_def() -> @kernel.Thm {
-  thm_store.get("Angle_DEF")
-}
-
-///|
 /// ANGLE
 fn step_30() -> Unit raise {
   thm_store.set("ANGLE", @readable.newdefinition("(Angle : ((Point) -> Bool) -> Bool)((alpha : (Point) -> Bool)) == (∃ A : Point, ∃ O : Point, ∃ B : Point, alpha == angle(A, O, B) && !Collinear(A, O, B))"))
-}
-
-///|
-/// `ANGLE`
-pub fn angle() -> @kernel.Thm {
-  thm_store.get("ANGLE")
 }
 
 ///|
@@ -289,21 +193,9 @@ fn step_31() -> Unit raise {
 }
 
 ///|
-/// `AngleOrdering_DEF`
-pub fn angleordering_def() -> @kernel.Thm {
-  thm_store.get("AngleOrdering_DEF")
-}
-
-///|
 /// RAY
 fn step_32() -> Unit raise {
   thm_store.set("RAY", @readable.newdefinition("(Ray : ((Point) -> Bool) -> Bool)((r : (Point) -> Bool)) == (∃ O : Point, ∃ A : Point, !(O == A) && r == ray(O, A))"))
-}
-
-///|
-/// `RAY`
-pub fn ray() -> @kernel.Thm {
-  thm_store.get("RAY")
 }
 
 ///|
@@ -313,21 +205,9 @@ fn step_33() -> Unit raise {
 }
 
 ///|
-/// `TriangleCong_DEF`
-pub fn trianglecong_def() -> @kernel.Thm {
-  thm_store.get("TriangleCong_DEF")
-}
-
-///|
 /// SupplementaryAngles_DEF
 fn step_34() -> Unit raise {
   thm_store.set("SupplementaryAngles_DEF", @readable.newdefinition("∀ alpha : (Point) -> Bool, ∀ beta : (Point) -> Bool, (suppl : ((Point) -> Bool, (Point) -> Bool) -> Bool)(alpha, beta) == (∃ A : Point, ∃ O : Point, ∃ B : Point, ∃ A' : Point, !Collinear(A, O, B) && IN(O, Open((A, A'))) && alpha == angle(A, O, B) && beta == angle(B, O, A'))"))
-}
-
-///|
-/// `SupplementaryAngles_DEF`
-pub fn supplementaryangles_def() -> @kernel.Thm {
-  thm_store.get("SupplementaryAngles_DEF")
 }
 
 ///|
@@ -337,21 +217,9 @@ fn step_35() -> Unit raise {
 }
 
 ///|
-/// `RightAngle_DEF`
-pub fn rightangle_def() -> @kernel.Thm {
-  thm_store.get("RightAngle_DEF")
-}
-
-///|
 /// PlaneComplement_DEF
 fn step_36() -> Unit raise {
   thm_store.set("PlaneComplement_DEF", @readable.newdefinition("∀ alpha : (_) -> Bool, (complement : ((_) -> Bool, _) -> Bool)(alpha) == {(P : _) | NOTIN(P, alpha)}"))
-}
-
-///|
-/// `PlaneComplement_DEF`
-pub fn planecomplement_def() -> @kernel.Thm {
-  thm_store.get("PlaneComplement_DEF")
 }
 
 ///|
@@ -361,21 +229,9 @@ fn step_37() -> Unit raise {
 }
 
 ///|
-/// `CONVEX`
-pub fn convex() -> @kernel.Thm {
-  thm_store.get("CONVEX")
-}
-
-///|
 /// PARALLEL
 fn step_38() -> Unit raise {
   thm_store.set("PARALLEL", @readable.newdefinition("∀ l : (Point) -> Bool, ∀ k : (Point) -> Bool, (parallel : ((Point) -> Bool, (Point) -> Bool) -> Bool)(l, k) == (Line(l) && Line(k) && INTER(l, k) == {})"))
-}
-
-///|
-/// `PARALLEL`
-pub fn parallel() -> @kernel.Thm {
-  thm_store.get("PARALLEL")
 }
 
 ///|
@@ -385,21 +241,9 @@ fn step_39() -> Unit raise {
 }
 
 ///|
-/// `Parallelogram_DEF`
-pub fn parallelogram_def() -> @kernel.Thm {
-  thm_store.get("Parallelogram_DEF")
-}
-
-///|
 /// InteriorCircle_DEF
 fn step_40() -> Unit raise {
   thm_store.set("InteriorCircle_DEF", @readable.newdefinition("∀ O : Point, ∀ R : Point, (int_circle : (Point, Point, Point) -> Bool)(O, R) == {(P : Point) | !(O == R) && (P == O || op_lt_us_us(seg(O, P), seg(O, R)))}"))
-}
-
-///|
-/// `InteriorCircle_DEF`
-pub fn interiorcircle_def() -> @kernel.Thm {
-  thm_store.get("InteriorCircle_DEF")
 }
 
 ///|
@@ -409,21 +253,9 @@ fn step_41() -> Unit raise {
 }
 
 ///|
-/// `I1`
-pub fn i1() -> @kernel.Thm {
-  thm_store.get("I1")
-}
-
-///|
 /// I2
 fn step_42() -> Unit raise {
   thm_store.set("I2", @readable.newaxiom("∀ l : (Point) -> Bool, Line(l) → (∃ A : Point, ∃ B : Point, IN(A, l) && IN(B, l) && !(A == B))"))
-}
-
-///|
-/// `I2`
-pub fn i2() -> @kernel.Thm {
-  thm_store.get("I2")
 }
 
 ///|
@@ -433,21 +265,9 @@ fn step_43() -> Unit raise {
 }
 
 ///|
-/// `I3`
-pub fn i3() -> @kernel.Thm {
-  thm_store.get("I3")
-}
-
-///|
 /// B1
 fn step_44() -> Unit raise {
   thm_store.set("B1", @readable.newaxiom("∀ A : Point, ∀ B : Point, ∀ C : Point, Between(A, B, C) → !(A == B) && !(A == C) && !(B == C) && Between(C, B, A) && Collinear(A, B, C)"))
-}
-
-///|
-/// `B1`
-pub fn b1() -> @kernel.Thm {
-  thm_store.get("B1")
 }
 
 ///|
@@ -457,21 +277,9 @@ fn step_45() -> Unit raise {
 }
 
 ///|
-/// `B2`
-pub fn b2() -> @kernel.Thm {
-  thm_store.get("B2")
-}
-
-///|
 /// B3
 fn step_46() -> Unit raise {
   thm_store.set("B3", @readable.newaxiom("∀ A : Point, ∀ B : Point, ∀ C : Point, !(A == B) && !(A == C) && !(B == C) && Collinear(A, B, C) → (Between(A, B, C) || Between(B, C, A) || Between(C, A, B)) && !(Between(A, B, C) && Between(B, C, A)) && !(Between(A, B, C) && Between(C, A, B)) && !(Between(B, C, A) && Between(C, A, B))"))
-}
-
-///|
-/// `B3`
-pub fn b3() -> @kernel.Thm {
-  thm_store.get("B3")
 }
 
 ///|
@@ -481,21 +289,9 @@ fn step_47() -> Unit raise {
 }
 
 ///|
-/// `B4`
-pub fn b4() -> @kernel.Thm {
-  thm_store.get("B4")
-}
-
-///|
 /// C1
 fn step_48() -> Unit raise {
   thm_store.set("C1", @readable.newaxiom("∀ s : (Point) -> Bool, ∀ O : Point, ∀ Z : Point, Segment(s) && !(O == Z) → existsunique((P : Point) => IN(P, DIFF(ray(O, Z), {O})) && op_eq_eq_eq(seg(O, P), s))"))
-}
-
-///|
-/// `C1`
-pub fn c1() -> @kernel.Thm {
-  thm_store.get("C1")
 }
 
 ///|
@@ -505,21 +301,9 @@ fn step_49() -> Unit raise {
 }
 
 ///|
-/// `C2Reflexive`
-pub fn c2reflexive() -> @kernel.Thm {
-  thm_store.get("C2Reflexive")
-}
-
-///|
 /// C2Symmetric
 fn step_50() -> Unit raise {
   thm_store.set("C2Symmetric", @readable.newaxiom("Segment((s : (Point) -> Bool)) && Segment((t : (Point) -> Bool)) && op_eq_eq_eq(s, t) → op_eq_eq_eq(t, s)"))
-}
-
-///|
-/// `C2Symmetric`
-pub fn c2symmetric() -> @kernel.Thm {
-  thm_store.get("C2Symmetric")
 }
 
 ///|
@@ -529,21 +313,9 @@ fn step_51() -> Unit raise {
 }
 
 ///|
-/// `C2Transitive`
-pub fn c2transitive() -> @kernel.Thm {
-  thm_store.get("C2Transitive")
-}
-
-///|
 /// C3
 fn step_52() -> Unit raise {
   thm_store.set("C3", @readable.newaxiom("∀ A : Point, ∀ B : Point, ∀ C : Point, ∀ A' : Point, ∀ B' : Point, ∀ C' : Point, IN(B, Open((A, C))) && IN(B', Open((A', C'))) && op_eq_eq_eq(seg(A, B), seg(A', B')) && op_eq_eq_eq(seg(B, C), seg(B', C')) → op_eq_eq_eq(seg(A, C), seg(A', C'))"))
-}
-
-///|
-/// `C3`
-pub fn c3() -> @kernel.Thm {
-  thm_store.get("C3")
 }
 
 ///|
@@ -553,21 +325,9 @@ fn step_53() -> Unit raise {
 }
 
 ///|
-/// `C4`
-pub fn c4() -> @kernel.Thm {
-  thm_store.get("C4")
-}
-
-///|
 /// C5Reflexive
 fn step_54() -> Unit raise {
   thm_store.set("C5Reflexive", @readable.newaxiom("Angle((alpha : (Point) -> Bool)) → op_eq_eq_eq(alpha, alpha)"))
-}
-
-///|
-/// `C5Reflexive`
-pub fn c5reflexive() -> @kernel.Thm {
-  thm_store.get("C5Reflexive")
 }
 
 ///|
@@ -577,33 +337,15 @@ fn step_55() -> Unit raise {
 }
 
 ///|
-/// `C5Symmetric`
-pub fn c5symmetric() -> @kernel.Thm {
-  thm_store.get("C5Symmetric")
-}
-
-///|
 /// C5Transitive
 fn step_56() -> Unit raise {
   thm_store.set("C5Transitive", @readable.newaxiom("Angle((alpha : (Point) -> Bool)) && Angle((beta : (Point) -> Bool)) && Angle((gamma : (Point) -> Bool)) && op_eq_eq_eq(alpha, beta) && op_eq_eq_eq(beta, gamma) → op_eq_eq_eq(alpha, gamma)"))
 }
 
 ///|
-/// `C5Transitive`
-pub fn c5transitive() -> @kernel.Thm {
-  thm_store.get("C5Transitive")
-}
-
-///|
 /// C6
 fn step_57() -> Unit raise {
   thm_store.set("C6", @readable.newaxiom("∀ A : Point, ∀ B : Point, ∀ C : Point, ∀ A' : Point, ∀ B' : Point, ∀ C' : Point, !Collinear(A, B, C) && !Collinear(A', B', C') && op_eq_eq_eq(seg(B, A), seg(B', A')) && op_eq_eq_eq(seg(B, C), seg(B', C')) && op_eq_eq_eq(angle(A, B, C), angle(A', B', C')) → op_eq_eq_eq(angle(B, C, A), angle(B', C', A'))"))
-}
-
-///|
-/// `C6`
-pub fn c6() -> @kernel.Thm {
-  thm_store.get("C6")
 }
 
 ///|
@@ -614,17 +356,11 @@ fn step_58() -> Unit raise {
     @readable.by(
       @readable.rewrite,
       [
-        @readable.Thm("Interval_DEF", () => interval_def()),
-        @readable.Thm("IN_ELIM_THM", () => @sets.in_elim_thm()),
+        @readable.Thm("Interval_DEF", () => thm_store.get("Interval_DEF")),
+        @readable.Thm("IN_ELIM_THM", () => @sets.thm("IN_ELIM_THM")),
       ],
     ),
   ))
-}
-
-///|
-/// `IN_Interval`
-pub fn in_interval() -> @kernel.Thm {
-  thm_store.get("IN_Interval")
 }
 
 ///|
@@ -635,17 +371,11 @@ fn step_62() -> Unit raise {
     @readable.by(
       @readable.rewrite,
       [
-        @readable.Thm("Ray_DEF", () => ray_def()),
-        @readable.Thm("IN_ELIM_THM", () => @sets.in_elim_thm()),
+        @readable.Thm("Ray_DEF", () => thm_store.get("Ray_DEF")),
+        @readable.Thm("IN_ELIM_THM", () => @sets.thm("IN_ELIM_THM")),
       ],
     ),
   ))
-}
-
-///|
-/// `IN_Ray`
-pub fn in_ray() -> @kernel.Thm {
-  thm_store.get("IN_Ray")
 }
 
 ///|
@@ -656,17 +386,11 @@ fn step_64() -> Unit raise {
     @readable.by(
       @readable.rewrite,
       [
-        @readable.Thm("InteriorAngle_DEF", () => interiorangle_def()),
-        @readable.Thm("IN_ELIM_THM", () => @sets.in_elim_thm()),
+        @readable.Thm("InteriorAngle_DEF", () => thm_store.get("InteriorAngle_DEF")),
+        @readable.Thm("IN_ELIM_THM", () => @sets.thm("IN_ELIM_THM")),
       ],
     ),
   ))
-}
-
-///|
-/// `IN_InteriorAngle`
-pub fn in_interiorangle() -> @kernel.Thm {
-  thm_store.get("IN_InteriorAngle")
 }
 
 ///|
@@ -677,17 +401,11 @@ fn step_66() -> Unit raise {
     @readable.by(
       @readable.rewrite,
       [
-        @readable.Thm("InteriorTriangle_DEF", () => interiortriangle_def()),
-        @readable.Thm("IN_ELIM_THM", () => @sets.in_elim_thm()),
+        @readable.Thm("InteriorTriangle_DEF", () => thm_store.get("InteriorTriangle_DEF")),
+        @readable.Thm("IN_ELIM_THM", () => @sets.thm("IN_ELIM_THM")),
       ],
     ),
   ))
-}
-
-///|
-/// `IN_InteriorTriangle`
-pub fn in_interiortriangle() -> @kernel.Thm {
-  thm_store.get("IN_InteriorTriangle")
 }
 
 ///|
@@ -698,17 +416,11 @@ fn step_68() -> Unit raise {
     @readable.by(
       @readable.rewrite,
       [
-        @readable.Thm("PlaneComplement_DEF", () => planecomplement_def()),
-        @readable.Thm("IN_ELIM_THM", () => @sets.in_elim_thm()),
+        @readable.Thm("PlaneComplement_DEF", () => thm_store.get("PlaneComplement_DEF")),
+        @readable.Thm("IN_ELIM_THM", () => @sets.thm("IN_ELIM_THM")),
       ],
     ),
   ))
-}
-
-///|
-/// `IN_PlaneComplement`
-pub fn in_planecomplement() -> @kernel.Thm {
-  thm_store.get("IN_PlaneComplement")
 }
 
 ///|
@@ -719,17 +431,11 @@ fn step_70() -> Unit raise {
     @readable.by(
       @readable.rewrite,
       [
-        @readable.Thm("InteriorCircle_DEF", () => interiorcircle_def()),
-        @readable.Thm("IN_ELIM_THM", () => @sets.in_elim_thm()),
+        @readable.Thm("InteriorCircle_DEF", () => thm_store.get("InteriorCircle_DEF")),
+        @readable.Thm("IN_ELIM_THM", () => @sets.thm("IN_ELIM_THM")),
       ],
     ),
   ))
-}
-
-///|
-/// `IN_InteriorCircle`
-pub fn in_interiorcircle() -> @kernel.Thm {
-  thm_store.get("IN_InteriorCircle")
 }
 
 ///|
@@ -740,17 +446,11 @@ fn step_72() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("IN_Interval", () => in_interval()),
-        @readable.Thm("B1", () => b1()),
+        @readable.Thm("IN_Interval", () => thm_store.get("IN_Interval")),
+        @readable.Thm("B1", () => thm_store.get("B1")),
       ],
     ),
   ))
-}
-
-///|
-/// `B1'`
-pub fn b1_p() -> @kernel.Thm {
-  thm_store.get("B1'")
 }
 
 ///|
@@ -761,17 +461,11 @@ fn step_76() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("IN_Interval", () => in_interval()),
-        @readable.Thm("B2", () => b2()),
+        @readable.Thm("IN_Interval", () => thm_store.get("IN_Interval")),
+        @readable.Thm("B2", () => thm_store.get("B2")),
       ],
     ),
   ))
-}
-
-///|
-/// `B2'`
-pub fn b2_p() -> @kernel.Thm {
-  thm_store.get("B2'")
 }
 
 ///|
@@ -782,17 +476,11 @@ fn step_78() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("IN_Interval", () => in_interval()),
-        @readable.Thm("B3", () => b3()),
+        @readable.Thm("IN_Interval", () => thm_store.get("IN_Interval")),
+        @readable.Thm("B3", () => thm_store.get("B3")),
       ],
     ),
   ))
-}
-
-///|
-/// `B3'`
-pub fn b3_p() -> @kernel.Thm {
-  thm_store.get("B3'")
 }
 
 ///|
@@ -803,17 +491,11 @@ fn step_80() -> Unit raise {
     @readable.by(
       @readable.rewrite,
       [
-        @readable.Thm("IN_Interval", () => in_interval()),
-        @readable.Thm("B4", () => b4()),
+        @readable.Thm("IN_Interval", () => thm_store.get("IN_Interval")),
+        @readable.Thm("B4", () => thm_store.get("B4")),
       ],
     ),
   ))
-}
-
-///|
-/// `B4'`
-pub fn b4_p() -> @kernel.Thm {
-  thm_store.get("B4'")
 }
 
 ///|
@@ -825,18 +507,12 @@ fn step_82() -> Unit raise {
       [
         @readable.by(
           @readable.rewrite,
-          [@readable.Thm("SameSide_DEF", () => sameside_def())],
+          [@readable.Thm("SameSide_DEF", () => thm_store.get("SameSide_DEF"))],
         ),
-        @readable.by(@readable.fol, [@readable.Thm("B4'", () => b4_p())]),
+        @readable.by(@readable.fol, [@readable.Thm("B4'", () => thm_store.get("B4'"))]),
       ],
     ),
   ))
-}
-
-///|
-/// `B4''`
-pub fn b4_p_p() -> @kernel.Thm {
-  thm_store.get("B4''")
 }
 
 ///|
@@ -847,18 +523,12 @@ fn step_85() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("NOTIN", () => notin()),
-        @readable.Thm("IN_INTER", () => @sets.in_inter()),
-        @readable.Thm("MEMBER_NOT_EMPTY", () => @sets.member_not_empty()),
+        @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
+        @readable.Thm("IN_INTER", () => @sets.thm("IN_INTER")),
+        @readable.Thm("MEMBER_NOT_EMPTY", () => @sets.thm("MEMBER_NOT_EMPTY")),
       ],
     ),
   ))
-}
-
-///|
-/// `DisjointOneNotOther`
-pub fn disjointonenotother() -> @kernel.Thm {
-  thm_store.get("DisjointOneNotOther")
 }
 
 ///|
@@ -869,19 +539,13 @@ fn step_89() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("NOTIN", () => notin()),
-        @readable.Thm("IN_INTER", () => @sets.in_inter()),
-        @readable.Thm("IN_SING", () => @sets.in_sing()),
-        @readable.Thm("IN_DIFF", () => @sets.in_diff()),
+        @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
+        @readable.Thm("IN_INTER", () => @sets.thm("IN_INTER")),
+        @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
+        @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
       ],
     ),
   ))
-}
-
-///|
-/// `EquivIntersectionHelp`
-pub fn equivintersectionhelp() -> @kernel.Thm {
-  thm_store.get("EquivIntersectionHelp")
 }
 
 ///|
@@ -900,23 +564,17 @@ fn step_92() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("Collinear_DEF", () => collinear_def()),
+              @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
             ],
           ),
         ),
         @readable.by(
           @readable.fol,
-          [@readable.Prev, @readable.Thm("Collinear_DEF", () => collinear_def())],
+          [@readable.Prev, @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF"))],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `CollinearSymmetry`
-pub fn collinearsymmetry() -> @kernel.Thm {
-  thm_store.get("CollinearSymmetry")
 }
 
 ///|
@@ -933,19 +591,13 @@ fn step_94() -> Unit raise {
           "l_line",
           @readable.by(
             @readable.fol,
-            [@readable.Label("H1"), @readable.Thm("I2", () => i2())],
+            [@readable.Label("H1"), @readable.Thm("I2", () => thm_store.get("I2"))],
           ),
         ),
         @readable.by(@readable.fol, [@readable.Prev, @readable.Label("l_line")]),
       ],
     ),
   ))
-}
-
-///|
-/// `ExistsNewPointOnLine`
-pub fn existsnewpointonline() -> @kernel.Thm {
-  thm_store.get("ExistsNewPointOnLine")
 }
 
 ///|
@@ -960,12 +612,12 @@ fn step_96() -> Unit raise {
           "A B C",
           "∃ A : Point, ∃ B : Point, ∃ C : Point, !(A == B) && !(A == C) && !(B == C) && !Collinear(A, B, C)",
           "Distinct",
-          @readable.by(@readable.fol, [@readable.Thm("I3", () => i3())]),
+          @readable.by(@readable.fol, [@readable.Thm("I3", () => thm_store.get("I3"))]),
         ),
         @readable.assuming(
           "IN(A, l) && IN(B, l) && IN(C, l)",
           "all_on",
-          @readable.by(@readable.fol, [@readable.Thm("NOTIN", () => notin())]),
+          @readable.by(@readable.fol, [@readable.Thm("NOTIN", () => thm_store.get("NOTIN"))]),
         ),
         @readable.have(
           "Collinear(A, B, C)",
@@ -975,7 +627,7 @@ fn step_96() -> Unit raise {
             [
               @readable.Label("H1"),
               @readable.Prev,
-              @readable.Thm("Collinear_DEF", () => collinear_def()),
+              @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
             ],
           ),
         ),
@@ -983,12 +635,6 @@ fn step_96() -> Unit raise {
       ],
     ),
   ))
-}
-
-///|
-/// `ExistsPointOffLine`
-pub fn existspointoffline() -> @kernel.Thm {
-  thm_store.get("ExistsPointOffLine")
 }
 
 ///|
@@ -1004,7 +650,7 @@ fn step_98() -> Unit raise {
           "X1",
           @readable.by(
             @readable.fol,
-            [@readable.Label("H2"), @readable.Thm("B1'", () => b1_p())],
+            [@readable.Label("H2"), @readable.Thm("B1'", () => thm_store.get("B1'"))],
           ),
         ),
         @readable.consider(
@@ -1013,7 +659,7 @@ fn step_98() -> Unit raise {
           "X2",
           @readable.by(
             @readable.fol,
-            [@readable.Prev, @readable.Thm("Collinear_DEF", () => collinear_def())],
+            [@readable.Prev, @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF"))],
           ),
         ),
         @readable.have(
@@ -1028,7 +674,7 @@ fn step_98() -> Unit raise {
               @readable.Label("H1m"),
               @readable.Label("H1A"),
               @readable.Label("H1C"),
-              @readable.Thm("I1", () => i1()),
+              @readable.Thm("I1", () => thm_store.get("I1")),
             ],
           ),
         ),
@@ -1036,12 +682,6 @@ fn step_98() -> Unit raise {
       ],
     ),
   ))
-}
-
-///|
-/// `BetweenLinear`
-pub fn betweenlinear() -> @kernel.Thm {
-  thm_store.get("BetweenLinear")
 }
 
 ///|
@@ -1060,7 +700,7 @@ fn step_101() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H2"),
-              @readable.Thm("Collinear_DEF", () => collinear_def()),
+              @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
             ],
           ),
         ),
@@ -1075,7 +715,7 @@ fn step_101() -> Unit raise {
               @readable.Label("H1m"),
               @readable.Label("H1A"),
               @readable.Label("H1C"),
-              @readable.Thm("I1", () => i1()),
+              @readable.Thm("I1", () => thm_store.get("I1")),
             ],
           ),
         ),
@@ -1083,12 +723,6 @@ fn step_101() -> Unit raise {
       ],
     ),
   ))
-}
-
-///|
-/// `CollinearLinear`
-pub fn collinearlinear() -> @kernel.Thm {
-  thm_store.get("CollinearLinear")
 }
 
 ///|
@@ -1106,8 +740,8 @@ fn step_102() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("I1", () => i1()),
-              @readable.Thm("Collinear_DEF", () => collinear_def()),
+              @readable.Thm("I1", () => thm_store.get("I1")),
+              @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
             ],
           ),
         ),
@@ -1115,7 +749,7 @@ fn step_102() -> Unit raise {
           "Q",
           "∃ Q : Point, !(Q == A)",
           "notQA",
-          @readable.by(@readable.fol, [@readable.Thm("I3", () => i3())]),
+          @readable.by(@readable.fol, [@readable.Thm("I3", () => thm_store.get("I3"))]),
         ),
         @readable.by(
           @readable.fol,
@@ -1123,19 +757,13 @@ fn step_102() -> Unit raise {
             @readable.Prev,
             @readable.Label("equal"),
             @readable.Label("H1"),
-            @readable.Thm("I1", () => i1()),
-            @readable.Thm("Collinear_DEF", () => collinear_def()),
+            @readable.Thm("I1", () => thm_store.get("I1")),
+            @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `NonCollinearImpliesDistinct`
-pub fn noncollinearimpliesdistinct() -> @kernel.Thm {
-  thm_store.get("NonCollinearImpliesDistinct")
 }
 
 ///|
@@ -1153,7 +781,7 @@ fn step_103() -> Unit raise {
           "m_line",
           @readable.by(
             @readable.fol,
-            [@readable.Prev, @readable.Thm("Collinear_DEF", () => collinear_def())],
+            [@readable.Prev, @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF"))],
           ),
         ),
         @readable.have(
@@ -1165,7 +793,7 @@ fn step_103() -> Unit raise {
               @readable.Prev,
               @readable.Label("l_line"),
               @readable.Label("Distinct"),
-              @readable.Thm("I1", () => i1()),
+              @readable.Thm("I1", () => thm_store.get("I1")),
             ],
           ),
         ),
@@ -1179,18 +807,12 @@ fn step_103() -> Unit raise {
           [
             @readable.Prev,
             @readable.Label("notBl"),
-            @readable.Thm("NOTIN", () => notin()),
+            @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `NonCollinearRaa`
-pub fn noncollinearraa() -> @kernel.Thm {
-  thm_store.get("NonCollinearRaa")
 }
 
 ///|
@@ -1206,7 +828,7 @@ fn step_104() -> Unit raise {
           "l",
           "∃ l : (Point) -> Bool, Line(l) && IN(C, l) && IN(Y, l)",
           "l_line",
-          @readable.by(@readable.fol, [@readable.Prev, @readable.Thm("I1", () => i1())]),
+          @readable.by(@readable.fol, [@readable.Prev, @readable.Thm("I1", () => thm_store.get("I1"))]),
         ),
         @readable.have(
           "IN(B, l) && IN(A, l)",
@@ -1217,9 +839,9 @@ fn step_104() -> Unit raise {
               @readable.Prev,
               @readable.Label("BCYcol"),
               @readable.Label("ACYcol"),
-              @readable.Thm("Collinear_DEF", () => collinear_def()),
+              @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
               @readable.Label("notCY"),
-              @readable.Thm("I1", () => i1()),
+              @readable.Thm("I1", () => thm_store.get("I1")),
             ],
           ),
         ),
@@ -1228,19 +850,13 @@ fn step_104() -> Unit raise {
           [
             @readable.Prev,
             @readable.Label("l_line"),
-            @readable.Thm("Collinear_DEF", () => collinear_def()),
+            @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
             @readable.Label("ABCcol"),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `TwoSidesTriangle1Intersection`
-pub fn twosidestriangle1intersection() -> @kernel.Thm {
-  thm_store.get("TwoSidesTriangle1Intersection")
 }
 
 ///|
@@ -1256,7 +872,7 @@ fn step_105() -> Unit raise {
           "OOQ",
           @readable.by(
             @readable.fol,
-            [@readable.Thm("B1'", () => b1_p()), @readable.Thm("NOTIN", () => notin())],
+            [@readable.Thm("B1'", () => thm_store.get("B1'")), @readable.Thm("NOTIN", () => thm_store.get("NOTIN"))],
           ),
         ),
         @readable.have(
@@ -1266,8 +882,8 @@ fn step_105() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("I1", () => i1()),
-              @readable.Thm("Collinear_DEF", () => collinear_def()),
+              @readable.Thm("I1", () => thm_store.get("I1")),
+              @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
             ],
           ),
         ),
@@ -1277,18 +893,12 @@ fn step_105() -> Unit raise {
             @readable.Label("H1"),
             @readable.Prev,
             @readable.Label("OOQ"),
-            @readable.Thm("IN_Ray", () => in_ray()),
+            @readable.Thm("IN_Ray", () => thm_store.get("IN_Ray")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `OriginInRay`
-pub fn origininray() -> @kernel.Thm {
-  thm_store.get("OriginInRay")
 }
 
 ///|
@@ -1304,7 +914,7 @@ fn step_107() -> Unit raise {
           "notOQQ",
           @readable.by(
             @readable.fol,
-            [@readable.Thm("B1'", () => b1_p()), @readable.Thm("NOTIN", () => notin())],
+            [@readable.Thm("B1'", () => thm_store.get("B1'")), @readable.Thm("NOTIN", () => thm_store.get("NOTIN"))],
           ),
         ),
         @readable.have(
@@ -1314,8 +924,8 @@ fn step_107() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("I1", () => i1()),
-              @readable.Thm("Collinear_DEF", () => collinear_def()),
+              @readable.Thm("I1", () => thm_store.get("I1")),
+              @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
             ],
           ),
         ),
@@ -1325,18 +935,12 @@ fn step_107() -> Unit raise {
             @readable.Label("H1"),
             @readable.Prev,
             @readable.Label("notOQQ"),
-            @readable.Thm("IN_Ray", () => in_ray()),
+            @readable.Thm("IN_Ray", () => thm_store.get("IN_Ray")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `EndpointInRay`
-pub fn endpointinray() -> @kernel.Thm {
-  thm_store.get("EndpointInRay")
 }
 
 ///|
@@ -1357,10 +961,10 @@ fn step_108() -> Unit raise {
             [
               @readable.Label("H2l"),
               @readable.Label("H2m"),
-              @readable.Thm("IN_INTER", () => @sets.in_inter()),
+              @readable.Thm("IN_INTER", () => @sets.thm("IN_INTER")),
               @readable.Label("H3"),
-              @readable.Thm("EXTENSION", () => @sets.extension()),
-              @readable.Thm("IN_SING", () => @sets.in_sing()),
+              @readable.Thm("EXTENSION", () => @sets.thm("EXTENSION")),
+              @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
             ],
           ),
         ),
@@ -1371,21 +975,15 @@ fn step_108() -> Unit raise {
             @readable.Label("H0m"),
             @readable.Label("H2l"),
             @readable.Label("H2m"),
-            @readable.Thm("IN_INTER", () => @sets.in_inter()),
+            @readable.Thm("IN_INTER", () => @sets.thm("IN_INTER")),
             @readable.Label("X1"),
-            @readable.Thm("I1", () => i1()),
+            @readable.Thm("I1", () => thm_store.get("I1")),
             @readable.Label("H1"),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `I1Uniqueness`
-pub fn i1uniqueness() -> @kernel.Thm {
-  thm_store.get("I1Uniqueness")
 }
 
 ///|
@@ -1405,12 +1003,12 @@ fn step_110() -> Unit raise {
               @readable.Label("Am"),
               @readable.Label("Bm"),
               @readable.Label("m_line"),
-              @readable.Thm("BetweenLinear", () => betweenlinear()),
-              @readable.Thm("SUBSET", () => @sets.subset()),
+              @readable.Thm("BetweenLinear", () => thm_store.get("BetweenLinear")),
+              @readable.Thm("SUBSET", () => @sets.thm("SUBSET")),
               @readable.Label("lm0"),
-              @readable.Thm("SUBSET_REFL", () => @sets.subset_refl()),
-              @readable.Thm("INTER_TENSOR", () => inter_tensor()),
-              @readable.Thm("SUBSET_EMPTY", () => @sets.subset_empty()),
+              @readable.Thm("SUBSET_REFL", () => @sets.thm("SUBSET_REFL")),
+              @readable.Thm("INTER_TENSOR", () => thm_store.get("INTER_TENSOR")),
+              @readable.Thm("SUBSET_EMPTY", () => @sets.thm("SUBSET_EMPTY")),
             ],
           ),
         ),
@@ -1419,21 +1017,15 @@ fn step_110() -> Unit raise {
           [
             @readable.Label("l_line"),
             @readable.Prev,
-            @readable.Thm("SameSide_DEF", () => sameside_def()),
-            @readable.Thm("SUBSET", () => @sets.subset()),
-            @readable.Thm("IN_INTER", () => @sets.in_inter()),
-            @readable.Thm("MEMBER_NOT_EMPTY", () => @sets.member_not_empty()),
+            @readable.Thm("SameSide_DEF", () => thm_store.get("SameSide_DEF")),
+            @readable.Thm("SUBSET", () => @sets.thm("SUBSET")),
+            @readable.Thm("IN_INTER", () => @sets.thm("IN_INTER")),
+            @readable.Thm("MEMBER_NOT_EMPTY", () => @sets.thm("MEMBER_NOT_EMPTY")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `DisjointLinesImplySameSide`
-pub fn disjointlinesimplysameside() -> @kernel.Thm {
-  thm_store.get("DisjointLinesImplySameSide")
 }
 
 ///|
@@ -1452,13 +1044,13 @@ fn step_116() -> Unit raise {
             [
               @readable.Label("l_line"),
               @readable.Label("m_line"),
-              @readable.Thm("SUBSET_DIFF", () => @sets.subset_diff()),
-              @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-              @readable.Thm("IN_SING", () => @sets.in_sing()),
+              @readable.Thm("SUBSET_DIFF", () => @sets.thm("SUBSET_DIFF")),
+              @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+              @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
               @readable.Label("H2l"),
               @readable.Label("H2m"),
-              @readable.Thm("BetweenLinear", () => betweenlinear()),
-              @readable.Thm("SUBSET", () => @sets.subset()),
+              @readable.Thm("BetweenLinear", () => thm_store.get("BetweenLinear")),
+              @readable.Thm("SUBSET", () => @sets.thm("SUBSET")),
             ],
           ),
         ),
@@ -1470,8 +1062,8 @@ fn step_116() -> Unit raise {
             [
               @readable.Prev,
               @readable.Label("H1"),
-              @readable.Thm("SUBSET_REFL", () => @sets.subset_refl()),
-              @readable.Thm("INTER_TENSOR", () => inter_tensor()),
+              @readable.Thm("SUBSET_REFL", () => @sets.thm("SUBSET_REFL")),
+              @readable.Thm("INTER_TENSOR", () => thm_store.get("INTER_TENSOR")),
             ],
           ),
         ),
@@ -1482,11 +1074,11 @@ fn step_116() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("SUBSET", () => @sets.subset()),
-              @readable.Thm("IN_SING", () => @sets.in_sing()),
-              @readable.Thm("IN_INTER", () => @sets.in_inter()),
+              @readable.Thm("SUBSET", () => @sets.thm("SUBSET")),
+              @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
+              @readable.Thm("IN_INTER", () => @sets.thm("IN_INTER")),
               @readable.Label("H3"),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -1495,21 +1087,15 @@ fn step_116() -> Unit raise {
           [
             @readable.Label("l_line"),
             @readable.Prev,
-            @readable.Thm("SameSide_DEF", () => sameside_def()),
-            @readable.Thm("SUBSET", () => @sets.subset()),
-            @readable.Thm("IN_INTER", () => @sets.in_inter()),
-            @readable.Thm("NOT_IN_EMPTY", () => @sets.not_in_empty()),
+            @readable.Thm("SameSide_DEF", () => thm_store.get("SameSide_DEF")),
+            @readable.Thm("SUBSET", () => @sets.thm("SUBSET")),
+            @readable.Thm("IN_INTER", () => @sets.thm("IN_INTER")),
+            @readable.Thm("NOT_IN_EMPTY", () => @sets.thm("NOT_IN_EMPTY")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `EquivIntersection`
-pub fn equivintersection() -> @kernel.Thm {
-  thm_store.get("EquivIntersection")
 }
 
 ///|
@@ -1520,18 +1106,12 @@ fn step_119() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("IN_Ray", () => in_ray()),
-        @readable.Thm("CollinearLinear", () => collinearlinear()),
-        @readable.Thm("SUBSET", () => @sets.subset()),
+        @readable.Thm("IN_Ray", () => thm_store.get("IN_Ray")),
+        @readable.Thm("CollinearLinear", () => thm_store.get("CollinearLinear")),
+        @readable.Thm("SUBSET", () => @sets.thm("SUBSET")),
       ],
     ),
   ))
-}
-
-///|
-/// `RayLine`
-pub fn rayline() -> @kernel.Thm {
-  thm_store.get("RayLine")
 }
 
 ///|
@@ -1551,7 +1131,7 @@ fn step_121() -> Unit raise {
               @readable.Label("l_line"),
               @readable.Label("Ol"),
               @readable.Label("notAl"),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -1561,7 +1141,7 @@ fn step_121() -> Unit raise {
           "d_line",
           @readable.by(
             @readable.fol,
-            [@readable.Label("notOA"), @readable.Thm("I1", () => i1())],
+            [@readable.Label("notOA"), @readable.Thm("I1", () => thm_store.get("I1"))],
           ),
         ),
         @readable.have(
@@ -1572,7 +1152,7 @@ fn step_121() -> Unit raise {
             [
               @readable.Prev,
               @readable.Label("notAl"),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -1586,7 +1166,7 @@ fn step_121() -> Unit raise {
               @readable.Label("Ol"),
               @readable.Label("d_line"),
               @readable.Prev,
-              @readable.Thm("I1Uniqueness", () => i1uniqueness()),
+              @readable.Thm("I1Uniqueness", () => thm_store.get("I1Uniqueness")),
             ],
           ),
         ),
@@ -1598,8 +1178,8 @@ fn step_121() -> Unit raise {
             [
               @readable.Label("d_line"),
               @readable.Label("notOA"),
-              @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-              @readable.Thm("IN_SING", () => @sets.in_sing()),
+              @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+              @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
             ],
           ),
         ),
@@ -1608,7 +1188,7 @@ fn step_121() -> Unit raise {
           "",
           @readable.by(
             @readable.fol,
-            [@readable.Label("d_line"), @readable.Thm("RayLine", () => rayline())],
+            [@readable.Label("d_line"), @readable.Thm("RayLine", () => thm_store.get("RayLine"))],
           ),
         ),
         @readable.have(
@@ -1619,9 +1199,9 @@ fn step_121() -> Unit raise {
             [
               @readable.Label("PrOA"),
               @readable.Prev,
-              @readable.Thm("SUBSET", () => @sets.subset()),
-              @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-              @readable.Thm("IN_SING", () => @sets.in_sing()),
+              @readable.Thm("SUBSET", () => @sets.thm("SUBSET")),
+              @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+              @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
             ],
           ),
         ),
@@ -1633,7 +1213,7 @@ fn step_121() -> Unit raise {
             [
               @readable.Label("ldO"),
               @readable.Prev,
-              @readable.Thm("EquivIntersectionHelp", () => equivintersectionhelp()),
+              @readable.Thm("EquivIntersectionHelp", () => thm_store.get("EquivIntersectionHelp")),
             ],
           ),
         ),
@@ -1644,9 +1224,9 @@ fn step_121() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("PrOA"),
-              @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-              @readable.Thm("IN_SING", () => @sets.in_sing()),
-              @readable.Thm("IN_Ray", () => in_ray()),
+              @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+              @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
+              @readable.Thm("IN_Ray", () => thm_store.get("IN_Ray")),
             ],
           ),
         ),
@@ -1663,7 +1243,7 @@ fn step_121() -> Unit raise {
               @readable.Label("Ad_O"),
               @readable.Label("Pd_O"),
               @readable.Prev,
-              @readable.Thm("EquivIntersection", () => equivintersection()),
+              @readable.Thm("EquivIntersection", () => thm_store.get("EquivIntersection")),
             ],
           ),
         ),
@@ -1671,12 +1251,6 @@ fn step_121() -> Unit raise {
       ],
     ),
   ))
-}
-
-///|
-/// `RaySameSide`
-pub fn raysameside() -> @kernel.Thm {
-  thm_store.get("RaySameSide")
 }
 
 ///|
@@ -1692,7 +1266,7 @@ fn step_126() -> Unit raise {
           "ABC",
           @readable.by(
             @readable.fol,
-            [@readable.Label("H1"), @readable.Thm("B1'", () => b1_p())],
+            [@readable.Label("H1"), @readable.Thm("B1'", () => thm_store.get("B1'"))],
           ),
         ),
         @readable.have(
@@ -1703,9 +1277,9 @@ fn step_126() -> Unit raise {
             [
               @readable.Prev,
               @readable.Label("H1"),
-              @readable.Thm("B3'", () => b3_p()),
-              @readable.Thm("B1'", () => b1_p()),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("B3'", () => thm_store.get("B3'")),
+              @readable.Thm("B1'", () => thm_store.get("B1'")),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -1714,22 +1288,16 @@ fn step_126() -> Unit raise {
           [
             @readable.Label("ABC"),
             @readable.Prev,
-            @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
-            @readable.Thm("IN_Ray", () => in_ray()),
-            @readable.Thm("NOTIN", () => notin()),
-            @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-            @readable.Thm("IN_SING", () => @sets.in_sing()),
+            @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
+            @readable.Thm("IN_Ray", () => thm_store.get("IN_Ray")),
+            @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
+            @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+            @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `IntervalRayEZ`
-pub fn intervalrayez() -> @kernel.Thm {
-  thm_store.get("IntervalRayEZ")
 }
 
 ///|
@@ -1749,7 +1317,7 @@ fn step_129() -> Unit raise {
               @readable.Label("H1"),
               @readable.Thm(
                 "NonCollinearImpliesDistinct",
-                () => noncollinearimpliesdistinct(),
+                () => thm_store.get("NonCollinearImpliesDistinct"),
               ),
             ],
           ),
@@ -1760,7 +1328,7 @@ fn step_129() -> Unit raise {
           "b_line",
           @readable.by(
             @readable.fol,
-            [@readable.Label("Distinct"), @readable.Thm("I1", () => i1())],
+            [@readable.Label("Distinct"), @readable.Thm("I1", () => thm_store.get("I1"))],
           ),
         ),
         @readable.have(
@@ -1771,8 +1339,8 @@ fn step_129() -> Unit raise {
             [
               @readable.Label("b_line"),
               @readable.Label("H1"),
-              @readable.Thm("Collinear_DEF", () => collinear_def()),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -1785,8 +1353,8 @@ fn step_129() -> Unit raise {
               @readable.Label("H2"),
               @readable.Label("b_line"),
               @readable.Label("Distinct"),
-              @readable.Thm("I1", () => i1()),
-              @readable.Thm("Collinear_DEF", () => collinear_def()),
+              @readable.Thm("I1", () => thm_store.get("I1")),
+              @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
             ],
           ),
         ),
@@ -1797,20 +1365,14 @@ fn step_129() -> Unit raise {
             @readable.Prev,
             @readable.Label("H2"),
             @readable.Label("notAb"),
-            @readable.Thm("I1", () => i1()),
-            @readable.Thm("Collinear_DEF", () => collinear_def()),
-            @readable.Thm("NOTIN", () => notin()),
+            @readable.Thm("I1", () => thm_store.get("I1")),
+            @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
+            @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `NoncollinearityExtendsToLine`
-pub fn noncollinearityextendstoline() -> @kernel.Thm {
-  thm_store.get("NoncollinearityExtendsToLine")
 }
 
 ///|
@@ -1821,17 +1383,11 @@ fn step_131() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("B1'", () => b1_p()),
-        @readable.Thm("SameSide_DEF", () => sameside_def()),
+        @readable.Thm("B1'", () => thm_store.get("B1'")),
+        @readable.Thm("SameSide_DEF", () => thm_store.get("SameSide_DEF")),
       ],
     ),
   ))
-}
-
-///|
-/// `SameSideReflexive`
-pub fn samesidereflexive() -> @kernel.Thm {
-  thm_store.get("SameSideReflexive")
 }
 
 ///|
@@ -1842,17 +1398,11 @@ fn step_132() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("SameSide_DEF", () => sameside_def()),
-        @readable.Thm("B1'", () => b1_p()),
+        @readable.Thm("SameSide_DEF", () => thm_store.get("SameSide_DEF")),
+        @readable.Thm("B1'", () => thm_store.get("B1'")),
       ],
     ),
   ))
-}
-
-///|
-/// `SameSideSymmetric`
-pub fn samesidesymmetric() -> @kernel.Thm {
-  thm_store.get("SameSideSymmetric")
 }
 
 ///|
@@ -1873,8 +1423,8 @@ fn step_133() -> Unit raise {
               @readable.Label("notABCl"),
               @readable.Label("Asim_lB"),
               @readable.Label("Bsim_lC"),
-              @readable.Thm("B4''", () => b4_p_p()),
-              @readable.Thm("SameSideReflexive", () => samesidereflexive()),
+              @readable.Thm("B4''", () => thm_store.get("B4''")),
+              @readable.Thm("SameSideReflexive", () => thm_store.get("SameSideReflexive")),
             ],
           ),
         ),
@@ -1884,7 +1434,7 @@ fn step_133() -> Unit raise {
           "m_line",
           @readable.by(
             @readable.fol,
-            [@readable.Label("Distinct"), @readable.Thm("I1", () => i1())],
+            [@readable.Label("Distinct"), @readable.Thm("I1", () => thm_store.get("I1"))],
           ),
         ),
         @readable.have(
@@ -1895,7 +1445,7 @@ fn step_133() -> Unit raise {
             [
               @readable.Prev,
               @readable.Label("Distinct"),
-              @readable.Thm("CollinearLinear", () => collinearlinear()),
+              @readable.Thm("CollinearLinear", () => thm_store.get("CollinearLinear")),
             ],
           ),
         ),
@@ -1907,10 +1457,10 @@ fn step_133() -> Unit raise {
             [
               @readable.Label("m_line"),
               @readable.Label("l_line"),
-              @readable.Thm("BetweenLinear", () => betweenlinear()),
-              @readable.Thm("SameSide_DEF", () => sameside_def()),
-              @readable.Thm("IN_INTER", () => @sets.in_inter()),
-              @readable.Thm("NOT_IN_EMPTY", () => @sets.not_in_empty()),
+              @readable.Thm("BetweenLinear", () => thm_store.get("BetweenLinear")),
+              @readable.Thm("SameSide_DEF", () => thm_store.get("SameSide_DEF")),
+              @readable.Thm("IN_INTER", () => @sets.thm("IN_INTER")),
+              @readable.Thm("NOT_IN_EMPTY", () => @sets.thm("NOT_IN_EMPTY")),
             ],
           ),
         ),
@@ -1922,8 +1472,8 @@ fn step_133() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("MEMBER_NOT_EMPTY", () => @sets.member_not_empty()),
-              @readable.Thm("IN_INTER", () => @sets.in_inter()),
+              @readable.Thm("MEMBER_NOT_EMPTY", () => @sets.thm("MEMBER_NOT_EMPTY")),
+              @readable.Thm("IN_INTER", () => @sets.thm("IN_INTER")),
             ],
           ),
         ),
@@ -1936,7 +1486,7 @@ fn step_133() -> Unit raise {
               @readable.Label("m_line"),
               @readable.Label("Bm"),
               @readable.Prev,
-              @readable.Thm("Collinear_DEF", () => collinear_def()),
+              @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
             ],
           ),
         ),
@@ -1949,7 +1499,7 @@ fn step_133() -> Unit raise {
             [
               @readable.Label("l_line"),
               @readable.Label("Xlm"),
-              @readable.Thm("ExistsNewPointOnLine", () => existsnewpointonline()),
+              @readable.Thm("ExistsNewPointOnLine", () => thm_store.get("ExistsNewPointOnLine")),
             ],
           ),
         ),
@@ -1963,9 +1513,9 @@ fn step_133() -> Unit raise {
               @readable.Label("El_X"),
               @readable.Label("Xlm"),
               @readable.Label("notABCl"),
-              @readable.Thm("I1", () => i1()),
-              @readable.Thm("Collinear_DEF", () => collinear_def()),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("I1", () => thm_store.get("I1")),
+              @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -1978,8 +1528,8 @@ fn step_133() -> Unit raise {
             [
               @readable.Label("notABCl"),
               @readable.Label("El_X"),
-              @readable.Thm("NOTIN", () => notin()),
-              @readable.Thm("B2'", () => b2_p()),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
+              @readable.Thm("B2'", () => thm_store.get("B2'")),
             ],
           ),
         ),
@@ -1990,8 +1540,8 @@ fn step_133() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("B1'", () => b1_p()),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("B1'", () => thm_store.get("B1'")),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
             ],
           ),
         ),
@@ -2007,9 +1557,9 @@ fn step_133() -> Unit raise {
               @readable.Prev,
               @readable.Thm(
                 "NoncollinearityExtendsToLine",
-                () => noncollinearityextendstoline(),
+                () => thm_store.get("NoncollinearityExtendsToLine"),
               ),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
             ],
           ),
         ),
@@ -2024,9 +1574,9 @@ fn step_133() -> Unit raise {
               @readable.Label("Distinct"),
               @readable.Thm(
                 "NoncollinearityExtendsToLine",
-                () => noncollinearityextendstoline(),
+                () => thm_store.get("NoncollinearityExtendsToLine"),
               ),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
             ],
           ),
         ),
@@ -2037,7 +1587,7 @@ fn step_133() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("EBB'"),
-              @readable.Thm("IntervalRayEZ", () => intervalrayez()),
+              @readable.Thm("IntervalRayEZ", () => thm_store.get("IntervalRayEZ")),
             ],
           ),
         ),
@@ -2051,7 +1601,7 @@ fn step_133() -> Unit raise {
               @readable.Label("El_X"),
               @readable.Label("notABCl"),
               @readable.Prev,
-              @readable.Thm("RaySameSide", () => raysameside()),
+              @readable.Thm("RaySameSide", () => thm_store.get("RaySameSide")),
             ],
           ),
         ),
@@ -2069,7 +1619,7 @@ fn step_133() -> Unit raise {
               @readable.Prev,
               @readable.Label("AB'Cncol"),
               @readable.Label("Bsim_lC"),
-              @readable.Thm("B4''", () => b4_p_p()),
+              @readable.Thm("B4''", () => thm_store.get("B4''")),
             ],
           ),
         ),
@@ -2081,18 +1631,12 @@ fn step_133() -> Unit raise {
             @readable.Label("notABCl"),
             @readable.Label("notB'l"),
             @readable.Prev,
-            @readable.Thm("B4''", () => b4_p_p()),
+            @readable.Thm("B4''", () => thm_store.get("B4''")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `SameSideTransitive`
-pub fn samesidetransitive() -> @kernel.Thm {
-  thm_store.get("SameSideTransitive")
 }
 
 ///|
@@ -2112,7 +1656,7 @@ fn step_141() -> Unit raise {
               @readable.Label("H1"),
               @readable.Thm(
                 "NonCollinearImpliesDistinct",
-                () => noncollinearimpliesdistinct(),
+                () => thm_store.get("NonCollinearImpliesDistinct"),
               ),
             ],
           ),
@@ -2121,7 +1665,7 @@ fn step_141() -> Unit raise {
           "a",
           "∃ a : (Point) -> Bool, Line(a) && IN(O, a) && IN(A, a)",
           "a_line",
-          @readable.by(@readable.fol, [@readable.Prev, @readable.Thm("I1", () => i1())]),
+          @readable.by(@readable.fol, [@readable.Prev, @readable.Thm("I1", () => thm_store.get("I1"))]),
         ),
         @readable.consider(
           "b",
@@ -2129,7 +1673,7 @@ fn step_141() -> Unit raise {
           "b_line",
           @readable.by(
             @readable.fol,
-            [@readable.Label("Distinct"), @readable.Thm("I1", () => i1())],
+            [@readable.Label("Distinct"), @readable.Thm("I1", () => thm_store.get("I1"))],
           ),
         ),
         @readable.consider(
@@ -2138,7 +1682,7 @@ fn step_141() -> Unit raise {
           "l_line",
           @readable.by(
             @readable.fol,
-            [@readable.Label("Distinct"), @readable.Thm("I1", () => i1())],
+            [@readable.Label("Distinct"), @readable.Thm("I1", () => thm_store.get("I1"))],
           ),
         ),
         @readable.have(
@@ -2150,8 +1694,8 @@ fn step_141() -> Unit raise {
               @readable.Label("H1"),
               @readable.Label("a_line"),
               @readable.Label("b_line"),
-              @readable.Thm("Collinear_DEF", () => collinear_def()),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -2163,7 +1707,7 @@ fn step_141() -> Unit raise {
             [
               @readable.Prev,
               @readable.Label("l_line"),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -2177,7 +1721,7 @@ fn step_141() -> Unit raise {
               @readable.Label("a_line"),
               @readable.Label("l_line"),
               @readable.Label("b_line"),
-              @readable.Thm("I1Uniqueness", () => i1uniqueness()),
+              @readable.Thm("I1Uniqueness", () => thm_store.get("I1Uniqueness")),
             ],
           ),
         ),
@@ -2186,7 +1730,7 @@ fn step_141() -> Unit raise {
           "AGB",
           @readable.by(
             @readable.fol,
-            [@readable.Label("H2"), @readable.Thm("B1'", () => b1_p())],
+            [@readable.Label("H2"), @readable.Thm("B1'", () => thm_store.get("B1'"))],
           ),
         ),
         @readable.have(
@@ -2196,9 +1740,9 @@ fn step_141() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H2"),
-              @readable.Thm("B3'", () => b3_p()),
-              @readable.Thm("B1'", () => b1_p()),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("B3'", () => thm_store.get("B3'")),
+              @readable.Thm("B1'", () => thm_store.get("B1'")),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -2210,7 +1754,7 @@ fn step_141() -> Unit raise {
             [
               @readable.Label("l_line"),
               @readable.Label("H2"),
-              @readable.Thm("BetweenLinear", () => betweenlinear()),
+              @readable.Thm("BetweenLinear", () => thm_store.get("BetweenLinear")),
             ],
           ),
         ),
@@ -2223,9 +1767,9 @@ fn step_141() -> Unit raise {
               @readable.Label("alA"),
               @readable.Label("Gl"),
               @readable.Label("AGB"),
-              @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-              @readable.Thm("IN_SING", () => @sets.in_sing()),
-              @readable.Thm("EquivIntersectionHelp", () => equivintersectionhelp()),
+              @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+              @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
+              @readable.Thm("EquivIntersectionHelp", () => thm_store.get("EquivIntersectionHelp")),
             ],
           ),
         ),
@@ -2238,8 +1782,8 @@ fn step_141() -> Unit raise {
               @readable.Label("Gl"),
               @readable.Label("l_line"),
               @readable.Label("AGB"),
-              @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-              @readable.Thm("IN_SING", () => @sets.in_sing()),
+              @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+              @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
             ],
           ),
         ),
@@ -2255,7 +1799,7 @@ fn step_141() -> Unit raise {
               @readable.Prev,
               @readable.Label("notGAB"),
               @readable.Label("b_line"),
-              @readable.Thm("EquivIntersection", () => equivintersection()),
+              @readable.Thm("EquivIntersection", () => thm_store.get("EquivIntersection")),
             ],
           ),
         ),
@@ -2267,18 +1811,12 @@ fn step_141() -> Unit raise {
             @readable.Label("b_line"),
             @readable.Label("notGa"),
             @readable.Prev,
-            @readable.Thm("IN_InteriorAngle", () => in_interiorangle()),
+            @readable.Thm("IN_InteriorAngle", () => thm_store.get("IN_InteriorAngle")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `ConverseCrossbar`
-pub fn conversecrossbar() -> @kernel.Thm {
-  thm_store.get("ConverseCrossbar")
 }
 
 ///|
@@ -2297,7 +1835,7 @@ fn step_143() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("P_AOB"),
-              @readable.Thm("IN_InteriorAngle", () => in_interiorangle()),
+              @readable.Thm("IN_InteriorAngle", () => thm_store.get("IN_InteriorAngle")),
             ],
           ),
         ),
@@ -2310,7 +1848,7 @@ fn step_143() -> Unit raise {
               @readable.Prev,
               @readable.Thm(
                 "NonCollinearImpliesDistinct",
-                () => noncollinearimpliesdistinct(),
+                () => thm_store.get("NonCollinearImpliesDistinct"),
               ),
             ],
           ),
@@ -2324,7 +1862,7 @@ fn step_143() -> Unit raise {
               @readable.Prev,
               @readable.Label("aOAbOB"),
               @readable.Label("exists"),
-              @readable.Thm("I1", () => i1()),
+              @readable.Thm("I1", () => thm_store.get("I1")),
             ],
           ),
         ),
@@ -2332,12 +1870,6 @@ fn step_143() -> Unit raise {
       ],
     ),
   ))
-}
-
-///|
-/// `InteriorUse`
-pub fn interioruse() -> @kernel.Thm {
-  thm_store.get("InteriorUse")
 }
 
 ///|
@@ -2356,7 +1888,7 @@ fn step_144() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("P_AOB"),
-              @readable.Thm("IN_InteriorAngle", () => in_interiorangle()),
+              @readable.Thm("IN_InteriorAngle", () => thm_store.get("IN_InteriorAngle")),
             ],
           ),
         ),
@@ -2365,7 +1897,7 @@ fn step_144() -> Unit raise {
           "PnotAOB",
           @readable.by(
             @readable.fol,
-            [@readable.Prev, @readable.Thm("NOTIN", () => notin())],
+            [@readable.Prev, @readable.Thm("NOTIN", () => thm_store.get("NOTIN"))],
           ),
         ),
         @readable.have(
@@ -2377,7 +1909,7 @@ fn step_144() -> Unit raise {
               @readable.Label("def_int"),
               @readable.Thm(
                 "NonCollinearImpliesDistinct",
-                () => noncollinearimpliesdistinct(),
+                () => thm_store.get("NonCollinearImpliesDistinct"),
               ),
             ],
           ),
@@ -2390,8 +1922,8 @@ fn step_144() -> Unit raise {
             [
               @readable.Label("def_int"),
               @readable.Prev,
-              @readable.Thm("NonCollinearRaa", () => noncollinearraa()),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("NonCollinearRaa", () => thm_store.get("NonCollinearRaa")),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
             ],
           ),
         ),
@@ -2399,12 +1931,6 @@ fn step_144() -> Unit raise {
       ],
     ),
   ))
-}
-
-///|
-/// `InteriorEZHelp`
-pub fn interiorezhelp() -> @kernel.Thm {
-  thm_store.get("InteriorEZHelp")
 }
 
 ///|
@@ -2416,21 +1942,15 @@ fn step_146() -> Unit raise {
       [
         @readable.by(
           @readable.rewrite,
-          [@readable.Thm("IN_InteriorAngle", () => in_interiorangle())],
+          [@readable.Thm("IN_InteriorAngle", () => thm_store.get("IN_InteriorAngle"))],
         ),
         @readable.by(
           @readable.fol,
-          [@readable.Thm("CollinearSymmetry", () => collinearsymmetry())],
+          [@readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry"))],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `InteriorAngleSymmetry`
-pub fn interioranglesymmetry() -> @kernel.Thm {
-  thm_store.get("InteriorAngleSymmetry")
 }
 
 ///|
@@ -2449,7 +1969,7 @@ fn step_147() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("IN_InteriorAngle", () => in_interiorangle()),
+              @readable.Thm("IN_InteriorAngle", () => thm_store.get("IN_InteriorAngle")),
             ],
           ),
         ),
@@ -2460,9 +1980,9 @@ fn step_147() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H2"),
-              @readable.Thm("IN_Ray", () => in_ray()),
-              @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-              @readable.Thm("IN_SING", () => @sets.in_sing()),
+              @readable.Thm("IN_Ray", () => thm_store.get("IN_Ray")),
+              @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+              @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
             ],
           ),
         ),
@@ -2473,8 +1993,8 @@ fn step_147() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("def_int"),
-              @readable.Thm("Collinear_DEF", () => collinear_def()),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -2488,7 +2008,7 @@ fn step_147() -> Unit raise {
               @readable.Label("H2'"),
               @readable.Thm(
                 "NoncollinearityExtendsToLine",
-                () => noncollinearityextendstoline(),
+                () => thm_store.get("NoncollinearityExtendsToLine"),
               ),
             ],
           ),
@@ -2501,7 +2021,7 @@ fn step_147() -> Unit raise {
             [
               @readable.Label("def_int"),
               @readable.Label("H2'"),
-              @readable.Thm("CollinearLinear", () => collinearlinear()),
+              @readable.Thm("CollinearLinear", () => thm_store.get("CollinearLinear")),
             ],
           ),
         ),
@@ -2514,8 +2034,8 @@ fn step_147() -> Unit raise {
               @readable.Label("def_int"),
               @readable.Label("notBa"),
               @readable.Label("H2"),
-              @readable.Thm("RaySameSide", () => raysameside()),
-              @readable.Thm("SameSideSymmetric", () => samesidesymmetric()),
+              @readable.Thm("RaySameSide", () => thm_store.get("RaySameSide")),
+              @readable.Thm("SameSideSymmetric", () => thm_store.get("SameSideSymmetric")),
             ],
           ),
         ),
@@ -2528,7 +2048,7 @@ fn step_147() -> Unit raise {
               @readable.Label("def_int"),
               @readable.Prev,
               @readable.Label("notBa"),
-              @readable.Thm("SameSideTransitive", () => samesidetransitive()),
+              @readable.Thm("SameSideTransitive", () => thm_store.get("SameSideTransitive")),
             ],
           ),
         ),
@@ -2539,18 +2059,12 @@ fn step_147() -> Unit raise {
             @readable.Label("def_int"),
             @readable.Label("Xb"),
             @readable.Prev,
-            @readable.Thm("IN_InteriorAngle", () => in_interiorangle()),
+            @readable.Thm("IN_InteriorAngle", () => thm_store.get("IN_InteriorAngle")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `InteriorWellDefined`
-pub fn interiorwelldefined() -> @kernel.Thm {
-  thm_store.get("InteriorWellDefined")
 }
 
 ///|
@@ -2569,7 +2083,7 @@ fn step_150() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("XintAOB"),
-              @readable.Thm("IN_InteriorAngle", () => in_interiorangle()),
+              @readable.Thm("IN_InteriorAngle", () => thm_store.get("IN_InteriorAngle")),
             ],
           ),
         ),
@@ -2581,7 +2095,7 @@ fn step_150() -> Unit raise {
             [
               @readable.Label("def_int"),
               @readable.Label("PrOX"),
-              @readable.Thm("RaySameSide", () => raysameside()),
+              @readable.Thm("RaySameSide", () => thm_store.get("RaySameSide")),
             ],
           ),
         ),
@@ -2593,9 +2107,9 @@ fn step_150() -> Unit raise {
             [
               @readable.Prev,
               @readable.Label("def_int"),
-              @readable.Thm("Collinear_DEF", () => collinear_def()),
-              @readable.Thm("SameSideTransitive", () => samesidetransitive()),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
+              @readable.Thm("SameSideTransitive", () => thm_store.get("SameSideTransitive")),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -2605,18 +2119,12 @@ fn step_150() -> Unit raise {
             @readable.Label("def_int"),
             @readable.Label("Psim_abX"),
             @readable.Prev,
-            @readable.Thm("IN_InteriorAngle", () => in_interiorangle()),
+            @readable.Thm("IN_InteriorAngle", () => thm_store.get("IN_InteriorAngle")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `WholeRayInterior`
-pub fn wholerayinterior() -> @kernel.Thm {
-  thm_store.get("WholeRayInterior")
 }
 
 ///|
@@ -2636,7 +2144,7 @@ fn step_151() -> Unit raise {
               @readable.Label("H5"),
               @readable.Thm(
                 "NonCollinearImpliesDistinct",
-                () => noncollinearimpliesdistinct(),
+                () => thm_store.get("NonCollinearImpliesDistinct"),
               ),
             ],
           ),
@@ -2647,7 +2155,7 @@ fn step_151() -> Unit raise {
           "q_line",
           @readable.by(
             @readable.fol,
-            [@readable.Label("Distinct"), @readable.Thm("I1", () => i1())],
+            [@readable.Label("Distinct"), @readable.Thm("I1", () => thm_store.get("I1"))],
           ),
         ),
         @readable.have(
@@ -2658,8 +2166,8 @@ fn step_151() -> Unit raise {
             [
               @readable.Prev,
               @readable.Label("H5"),
-              @readable.Thm("Collinear_DEF", () => collinear_def()),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -2677,9 +2185,9 @@ fn step_151() -> Unit raise {
               @readable.Label("H1"),
               @readable.Label("H2"),
               @readable.Label("H3"),
-              @readable.Thm("I1", () => i1()),
-              @readable.Thm("Collinear_DEF", () => collinear_def()),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("I1", () => thm_store.get("I1")),
+              @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -2696,7 +2204,7 @@ fn step_151() -> Unit raise {
               @readable.Label("notPq"),
               @readable.Label("H4"),
               @readable.Label("notPintQOA"),
-              @readable.Thm("IN_InteriorAngle", () => in_interiorangle()),
+              @readable.Thm("IN_InteriorAngle", () => thm_store.get("IN_InteriorAngle")),
             ],
           ),
         ),
@@ -2709,7 +2217,7 @@ fn step_151() -> Unit raise {
             [
               @readable.Label("q_line"),
               @readable.Prev,
-              @readable.Thm("SameSide_DEF", () => sameside_def()),
+              @readable.Thm("SameSide_DEF", () => thm_store.get("SameSide_DEF")),
             ],
           ),
         ),
@@ -2721,7 +2229,7 @@ fn step_151() -> Unit raise {
             [
               @readable.Label("POAncol"),
               @readable.Label("existG"),
-              @readable.Thm("ConverseCrossbar", () => conversecrossbar()),
+              @readable.Thm("ConverseCrossbar", () => thm_store.get("ConverseCrossbar")),
             ],
           ),
         ),
@@ -2734,9 +2242,9 @@ fn step_151() -> Unit raise {
               @readable.Prev,
               @readable.Label("H1"),
               @readable.Label("H2"),
-              @readable.Thm("IN_InteriorAngle", () => in_interiorangle()),
-              @readable.Thm("I1", () => i1()),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("IN_InteriorAngle", () => thm_store.get("IN_InteriorAngle")),
+              @readable.Thm("I1", () => thm_store.get("I1")),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -2750,7 +2258,7 @@ fn step_151() -> Unit raise {
               @readable.Label("Gsim_aP"),
               @readable.Label("H3"),
               @readable.Label("H4"),
-              @readable.Thm("SameSideTransitive", () => samesidetransitive()),
+              @readable.Thm("SameSideTransitive", () => thm_store.get("SameSideTransitive")),
             ],
           ),
         ),
@@ -2762,9 +2270,9 @@ fn step_151() -> Unit raise {
             [
               @readable.Prev,
               @readable.Label("H2"),
-              @readable.Thm("SameSide_DEF", () => sameside_def()),
-              @readable.Thm("B1'", () => b1_p()),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("SameSide_DEF", () => thm_store.get("SameSide_DEF")),
+              @readable.Thm("B1'", () => thm_store.get("B1'")),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -2776,7 +2284,7 @@ fn step_151() -> Unit raise {
             [
               @readable.Label("q_line"),
               @readable.Label("existG"),
-              @readable.Thm("Collinear_DEF", () => collinear_def()),
+              @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
             ],
           ),
         ),
@@ -2790,9 +2298,9 @@ fn step_151() -> Unit raise {
               @readable.Prev,
               @readable.Label("notQOG"),
               @readable.Label("Distinct"),
-              @readable.Thm("IN_Ray", () => in_ray()),
-              @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-              @readable.Thm("IN_SING", () => @sets.in_sing()),
+              @readable.Thm("IN_Ray", () => thm_store.get("IN_Ray")),
+              @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+              @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
             ],
           ),
         ),
@@ -2801,18 +2309,12 @@ fn step_151() -> Unit raise {
           [
             @readable.Label("G_POA"),
             @readable.Prev,
-            @readable.Thm("WholeRayInterior", () => wholerayinterior()),
+            @readable.Thm("WholeRayInterior", () => thm_store.get("WholeRayInterior")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `AngleOrdering`
-pub fn angleordering() -> @kernel.Thm {
-  thm_store.get("AngleOrdering")
 }
 
 ///|
@@ -2838,7 +2340,7 @@ fn step_154() -> Unit raise {
                     @readable.Label("H1"),
                     @readable.Thm(
                       "NonCollinearImpliesDistinct",
-                      () => noncollinearimpliesdistinct(),
+                      () => thm_store.get("NonCollinearImpliesDistinct"),
                     ),
                   ],
                 ),
@@ -2852,8 +2354,8 @@ fn step_154() -> Unit raise {
                   [
                     @readable.Prev,
                     @readable.Label("H2"),
-                    @readable.Thm("I1", () => i1()),
-                    @readable.Thm("BetweenLinear", () => betweenlinear()),
+                    @readable.Thm("I1", () => thm_store.get("I1")),
+                    @readable.Thm("BetweenLinear", () => thm_store.get("BetweenLinear")),
                   ],
                 ),
               ),
@@ -2865,11 +2367,11 @@ fn step_154() -> Unit raise {
                   [
                     @readable.Label("H1"),
                     @readable.Label("H2"),
-                    @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
-                    @readable.Thm("B1'", () => b1_p()),
+                    @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
+                    @readable.Thm("B1'", () => thm_store.get("B1'")),
                     @readable.Thm(
                       "NoncollinearityExtendsToLine",
-                      () => noncollinearityextendstoline(),
+                      () => thm_store.get("NoncollinearityExtendsToLine"),
                     ),
                   ],
                 ),
@@ -2883,8 +2385,8 @@ fn step_154() -> Unit raise {
                     @readable.Label("ab_line"),
                     @readable.Label("H1"),
                     @readable.Prev,
-                    @readable.Thm("Collinear_DEF", () => collinear_def()),
-                    @readable.Thm("NOTIN", () => notin()),
+                    @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
+                    @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
                   ],
                 ),
               ),
@@ -2896,8 +2398,8 @@ fn step_154() -> Unit raise {
                   [
                     @readable.Label("ab_line"),
                     @readable.Label("H2"),
-                    @readable.Thm("B1'", () => b1_p()),
-                    @readable.Thm("SameSide_DEF", () => sameside_def()),
+                    @readable.Thm("B1'", () => thm_store.get("B1'")),
+                    @readable.Thm("SameSide_DEF", () => thm_store.get("SameSide_DEF")),
                   ],
                 ),
               ),
@@ -2909,7 +2411,7 @@ fn step_154() -> Unit raise {
                   [
                     @readable.Label("ab_line"),
                     @readable.Label("H3"),
-                    @readable.Thm("InteriorUse", () => interioruse()),
+                    @readable.Thm("InteriorUse", () => thm_store.get("InteriorUse")),
                   ],
                 ),
               ),
@@ -2923,8 +2425,8 @@ fn step_154() -> Unit raise {
                     @readable.Label("notAb"),
                     @readable.Label("DintAOB"),
                     @readable.Label("A'nsim_bA"),
-                    @readable.Thm("SameSideSymmetric", () => samesidesymmetric()),
-                    @readable.Thm("SameSideTransitive", () => samesidetransitive()),
+                    @readable.Thm("SameSideSymmetric", () => thm_store.get("SameSideSymmetric")),
+                    @readable.Thm("SameSideTransitive", () => thm_store.get("SameSideTransitive")),
                   ],
                 ),
               ),
@@ -2933,8 +2435,8 @@ fn step_154() -> Unit raise {
                 [
                   @readable.Label("ab_line"),
                   @readable.Prev,
-                  @readable.Thm("InteriorUse", () => interioruse()),
-                  @readable.Thm("NOTIN", () => notin()),
+                  @readable.Thm("InteriorUse", () => thm_store.get("InteriorUse")),
+                  @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
                 ],
               ),
             ],
@@ -2944,18 +2446,12 @@ fn step_154() -> Unit raise {
           @readable.fol,
           [
             @readable.Prev,
-            @readable.Thm("DisjointOneNotOther", () => disjointonenotother()),
+            @readable.Thm("DisjointOneNotOther", () => thm_store.get("DisjointOneNotOther")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `InteriorsDisjointSupplement`
-pub fn interiorsdisjointsupplement() -> @kernel.Thm {
-  thm_store.get("InteriorsDisjointSupplement")
 }
 
 ///|
@@ -2974,7 +2470,7 @@ fn step_157() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H2"),
-              @readable.Thm("IN_InteriorAngle", () => in_interiorangle()),
+              @readable.Thm("IN_InteriorAngle", () => thm_store.get("IN_InteriorAngle")),
             ],
           ),
         ),
@@ -2988,11 +2484,11 @@ fn step_157() -> Unit raise {
               @readable.Label("H1"),
               @readable.Thm(
                 "NonCollinearImpliesDistinct",
-                () => noncollinearimpliesdistinct(),
+                () => thm_store.get("NonCollinearImpliesDistinct"),
               ),
-              @readable.Thm("B1'", () => b1_p()),
-              @readable.Thm("Collinear_DEF", () => collinear_def()),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("B1'", () => thm_store.get("B1'")),
+              @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -3004,8 +2500,8 @@ fn step_157() -> Unit raise {
             [
               @readable.Label("DintAOB"),
               @readable.Prev,
-              @readable.Thm("NonCollinearRaa", () => noncollinearraa()),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("NonCollinearRaa", () => thm_store.get("NonCollinearRaa")),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
             ],
           ),
         ),
@@ -3017,7 +2513,7 @@ fn step_157() -> Unit raise {
             [
               @readable.Label("H1"),
               @readable.Label("DintAOB"),
-              @readable.Thm("BetweenLinear", () => betweenlinear()),
+              @readable.Thm("BetweenLinear", () => thm_store.get("BetweenLinear")),
             ],
           ),
         ),
@@ -3032,9 +2528,9 @@ fn step_157() -> Unit raise {
               @readable.Label("H2"),
               @readable.Thm(
                 "InteriorsDisjointSupplement",
-                () => interiorsdisjointsupplement(),
+                () => thm_store.get("InteriorsDisjointSupplement"),
               ),
-              @readable.Thm("DisjointOneNotOther", () => disjointonenotother()),
+              @readable.Thm("DisjointOneNotOther", () => thm_store.get("DisjointOneNotOther")),
             ],
           ),
         ),
@@ -3046,19 +2542,13 @@ fn step_157() -> Unit raise {
             @readable.Label("A'a"),
             @readable.Label("DOB_ncol"),
             @readable.Prev,
-            @readable.Thm("AngleOrdering", () => angleordering()),
-            @readable.Thm("NOTIN", () => notin()),
+            @readable.Thm("AngleOrdering", () => thm_store.get("AngleOrdering")),
+            @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `InteriorReflectionInterior`
-pub fn interiorreflectioninterior() -> @kernel.Thm {
-  thm_store.get("InteriorReflectionInterior")
 }
 
 ///|
@@ -3077,7 +2567,7 @@ fn step_160() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("IN_InteriorAngle", () => in_interiorangle()),
+              @readable.Thm("IN_InteriorAngle", () => thm_store.get("IN_InteriorAngle")),
             ],
           ),
         ),
@@ -3088,8 +2578,8 @@ fn step_160() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("DintAOB"),
-              @readable.Thm("Collinear_DEF", () => collinear_def()),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -3102,9 +2592,9 @@ fn step_160() -> Unit raise {
               @readable.Label("DintAOB"),
               @readable.Thm(
                 "NonCollinearImpliesDistinct",
-                () => noncollinearimpliesdistinct(),
+                () => thm_store.get("NonCollinearImpliesDistinct"),
               ),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -3112,7 +2602,7 @@ fn step_160() -> Unit raise {
           "l",
           "∃ l : (Point) -> Bool, Line(l) && IN(O, l) && IN(D, l)",
           "l_line",
-          @readable.by(@readable.fol, [@readable.Prev, @readable.Thm("I1", () => i1())]),
+          @readable.by(@readable.fol, [@readable.Prev, @readable.Thm("I1", () => thm_store.get("I1"))]),
         ),
         @readable.consider(
           "A'",
@@ -3120,7 +2610,7 @@ fn step_160() -> Unit raise {
           "AOA'",
           @readable.by(
             @readable.fol,
-            [@readable.Label("Distinct"), @readable.Thm("B2'", () => b2_p())],
+            [@readable.Label("Distinct"), @readable.Thm("B2'", () => thm_store.get("B2'"))],
           ),
         ),
         @readable.have(
@@ -3131,8 +2621,8 @@ fn step_160() -> Unit raise {
             [
               @readable.Label("DintAOB"),
               @readable.Prev,
-              @readable.Thm("BetweenLinear", () => betweenlinear()),
-              @readable.Thm("B1'", () => b1_p()),
+              @readable.Thm("BetweenLinear", () => thm_store.get("BetweenLinear")),
+              @readable.Thm("B1'", () => thm_store.get("B1'")),
             ],
           ),
         ),
@@ -3144,7 +2634,7 @@ fn step_160() -> Unit raise {
             [
               @readable.Label("l_line"),
               @readable.Label("AOA'"),
-              @readable.Thm("SameSide_DEF", () => sameside_def()),
+              @readable.Thm("SameSide_DEF", () => thm_store.get("SameSide_DEF")),
             ],
           ),
         ),
@@ -3158,7 +2648,7 @@ fn step_160() -> Unit raise {
               @readable.Label("AOA'"),
               @readable.Thm(
                 "InteriorReflectionInterior",
-                () => interiorreflectioninterior(),
+                () => thm_store.get("InteriorReflectionInterior"),
               ),
             ],
           ),
@@ -3173,7 +2663,7 @@ fn step_160() -> Unit raise {
               @readable.Label("DintAOB"),
               @readable.Label("A'a"),
               @readable.Prev,
-              @readable.Thm("InteriorUse", () => interioruse()),
+              @readable.Thm("InteriorUse", () => thm_store.get("InteriorUse")),
             ],
           ),
         ),
@@ -3184,8 +2674,8 @@ fn step_160() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("InteriorEZHelp", () => interiorezhelp()),
-              @readable.Thm("InteriorAngleSymmetry", () => interioranglesymmetry()),
+              @readable.Thm("InteriorEZHelp", () => thm_store.get("InteriorEZHelp")),
+              @readable.Thm("InteriorAngleSymmetry", () => thm_store.get("InteriorAngleSymmetry")),
             ],
           ),
         ),
@@ -3197,10 +2687,10 @@ fn step_160() -> Unit raise {
             [
               @readable.Prev,
               @readable.Label("A'a"),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
               @readable.Thm(
                 "NoncollinearityExtendsToLine",
-                () => noncollinearityextendstoline(),
+                () => thm_store.get("NoncollinearityExtendsToLine"),
               ),
             ],
           ),
@@ -3214,8 +2704,8 @@ fn step_160() -> Unit raise {
               @readable.Label("l_line"),
               @readable.Label("AODncol"),
               @readable.Prev,
-              @readable.Thm("Collinear_DEF", () => collinear_def()),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -3229,7 +2719,7 @@ fn step_160() -> Unit raise {
               @readable.Prev,
               @readable.Label("Bsim_lA'"),
               @readable.Label("Ansim_lA'"),
-              @readable.Thm("SameSideTransitive", () => samesidetransitive()),
+              @readable.Thm("SameSideTransitive", () => thm_store.get("SameSideTransitive")),
             ],
           ),
         ),
@@ -3242,7 +2732,7 @@ fn step_160() -> Unit raise {
             [
               @readable.Label("l_line"),
               @readable.Prev,
-              @readable.Thm("SameSide_DEF", () => sameside_def()),
+              @readable.Thm("SameSide_DEF", () => thm_store.get("SameSide_DEF")),
             ],
           ),
         ),
@@ -3254,7 +2744,7 @@ fn step_160() -> Unit raise {
             [
               @readable.Prev,
               @readable.Label("l_line"),
-              @readable.Thm("Collinear_DEF", () => collinear_def()),
+              @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
             ],
           ),
         ),
@@ -3266,7 +2756,7 @@ fn step_160() -> Unit raise {
             [
               @readable.Label("DintAOB"),
               @readable.Label("AGB"),
-              @readable.Thm("ConverseCrossbar", () => conversecrossbar()),
+              @readable.Thm("ConverseCrossbar", () => thm_store.get("ConverseCrossbar")),
             ],
           ),
         ),
@@ -3278,8 +2768,8 @@ fn step_160() -> Unit raise {
             [
               @readable.Label("DintAOB"),
               @readable.Prev,
-              @readable.Thm("InteriorUse", () => interioruse()),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("InteriorUse", () => thm_store.get("InteriorUse")),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -3291,7 +2781,7 @@ fn step_160() -> Unit raise {
             [
               @readable.Label("DintAOB"),
               @readable.Label("notBa"),
-              @readable.Thm("SameSideSymmetric", () => samesidesymmetric()),
+              @readable.Thm("SameSideSymmetric", () => thm_store.get("SameSideSymmetric")),
             ],
           ),
         ),
@@ -3305,7 +2795,7 @@ fn step_160() -> Unit raise {
               @readable.Label("Gsim_aB"),
               @readable.Label("notBa"),
               @readable.Prev,
-              @readable.Thm("SameSideTransitive", () => samesidetransitive()),
+              @readable.Thm("SameSideTransitive", () => thm_store.get("SameSideTransitive")),
             ],
           ),
         ),
@@ -3317,8 +2807,8 @@ fn step_160() -> Unit raise {
             [
               @readable.Label("DintAOB"),
               @readable.Prev,
-              @readable.Thm("SameSide_DEF", () => sameside_def()),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("SameSide_DEF", () => thm_store.get("SameSide_DEF")),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -3332,9 +2822,9 @@ fn step_160() -> Unit raise {
               @readable.Label("ODGcol"),
               @readable.Prev,
               @readable.Label("Gsim_aB"),
-              @readable.Thm("IN_Ray", () => in_ray()),
-              @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-              @readable.Thm("IN_SING", () => @sets.in_sing()),
+              @readable.Thm("IN_Ray", () => thm_store.get("IN_Ray")),
+              @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+              @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
             ],
           ),
         ),
@@ -3342,12 +2832,6 @@ fn step_160() -> Unit raise {
       ],
     ),
   ))
-}
-
-///|
-/// `Crossbar_THM`
-pub fn crossbar_thm() -> @kernel.Thm {
-  thm_store.get("Crossbar_THM")
 }
 
 ///|
@@ -3366,7 +2850,7 @@ fn step_164() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("IN_InteriorAngle", () => in_interiorangle()),
+              @readable.Thm("IN_InteriorAngle", () => thm_store.get("IN_InteriorAngle")),
             ],
           ),
         ),
@@ -3380,11 +2864,11 @@ fn step_164() -> Unit raise {
               @readable.Label("H1"),
               @readable.Thm(
                 "NonCollinearImpliesDistinct",
-                () => noncollinearimpliesdistinct(),
+                () => thm_store.get("NonCollinearImpliesDistinct"),
               ),
-              @readable.Thm("InteriorEZHelp", () => interiorezhelp()),
-              @readable.Thm("SameSide_DEF", () => sameside_def()),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("InteriorEZHelp", () => thm_store.get("InteriorEZHelp")),
+              @readable.Thm("SameSide_DEF", () => thm_store.get("SameSide_DEF")),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -3393,20 +2877,14 @@ fn step_164() -> Unit raise {
           [
             @readable.Prev,
             @readable.Label("H1"),
-            @readable.Thm("B1'", () => b1_p()),
-            @readable.Thm("B3'", () => b3_p()),
-            @readable.Thm("NOTIN", () => notin()),
+            @readable.Thm("B1'", () => thm_store.get("B1'")),
+            @readable.Thm("B3'", () => thm_store.get("B3'")),
+            @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `AlternateConverseCrossbar`
-pub fn alternateconversecrossbar() -> @kernel.Thm {
-  thm_store.get("AlternateConverseCrossbar")
 }
 
 ///|
@@ -3425,8 +2903,8 @@ fn step_165() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("PintAOB"),
-              @readable.Thm("Crossbar_THM", () => crossbar_thm()),
-              @readable.Thm("IN_DIFF", () => @sets.in_diff()),
+              @readable.Thm("Crossbar_THM", () => thm_store.get("Crossbar_THM")),
+              @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
             ],
           ),
         ),
@@ -3436,21 +2914,15 @@ fn step_165() -> Unit raise {
             @readable.Label("p_line"),
             @readable.Label("p_line"),
             @readable.Prev,
-            @readable.Thm("RayLine", () => rayline()),
-            @readable.Thm("SUBSET", () => @sets.subset()),
+            @readable.Thm("RayLine", () => thm_store.get("RayLine")),
+            @readable.Thm("SUBSET", () => @sets.thm("SUBSET")),
             @readable.Label("Gexists"),
-            @readable.Thm("SameSide_DEF", () => sameside_def()),
+            @readable.Thm("SameSide_DEF", () => thm_store.get("SameSide_DEF")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `InteriorOpposite`
-pub fn interioropposite() -> @kernel.Thm {
-  thm_store.get("InteriorOpposite")
 }
 
 ///|
@@ -3469,8 +2941,8 @@ fn step_167() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H0"),
-              @readable.Thm("ExistsPointOffLine", () => existspointoffline()),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("ExistsPointOffLine", () => thm_store.get("ExistsPointOffLine")),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -3478,7 +2950,7 @@ fn step_167() -> Unit raise {
           "l",
           "∃ l : (Point) -> Bool, Line(l) && IN(O, l) && IN(E, l)",
           "l_line",
-          @readable.by(@readable.fol, [@readable.Prev, @readable.Thm("I1", () => i1())]),
+          @readable.by(@readable.fol, [@readable.Prev, @readable.Thm("I1", () => thm_store.get("I1"))]),
         ),
         @readable.have(
           "!(m == l)",
@@ -3488,7 +2960,7 @@ fn step_167() -> Unit raise {
             [
               @readable.Label("notEm"),
               @readable.Prev,
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -3502,7 +2974,7 @@ fn step_167() -> Unit raise {
               @readable.Label("H0"),
               @readable.Prev,
               @readable.Label("l_line"),
-              @readable.Thm("I1Uniqueness", () => i1uniqueness()),
+              @readable.Thm("I1Uniqueness", () => thm_store.get("I1Uniqueness")),
             ],
           ),
         ),
@@ -3514,7 +2986,7 @@ fn step_167() -> Unit raise {
             [
               @readable.Prev,
               @readable.Label("H2"),
-              @readable.Thm("EquivIntersectionHelp", () => equivintersectionhelp()),
+              @readable.Thm("EquivIntersectionHelp", () => thm_store.get("EquivIntersectionHelp")),
             ],
           ),
         ),
@@ -3529,7 +3001,7 @@ fn step_167() -> Unit raise {
               @readable.Label("lmO"),
               @readable.Label("H2"),
               @readable.Label("H3"),
-              @readable.Thm("EquivIntersection", () => equivintersection()),
+              @readable.Thm("EquivIntersection", () => thm_store.get("EquivIntersection")),
             ],
           ),
         ),
@@ -3542,7 +3014,7 @@ fn step_167() -> Unit raise {
               @readable.Label("l_line"),
               @readable.Label("notPQRl"),
               @readable.Prev,
-              @readable.Thm("SameSideTransitive", () => samesidetransitive()),
+              @readable.Thm("SameSideTransitive", () => thm_store.get("SameSideTransitive")),
             ],
           ),
         ),
@@ -3551,19 +3023,13 @@ fn step_167() -> Unit raise {
           [
             @readable.Label("l_line"),
             @readable.Prev,
-            @readable.Thm("SameSide_DEF", () => sameside_def()),
-            @readable.Thm("NOTIN", () => notin()),
+            @readable.Thm("SameSide_DEF", () => thm_store.get("SameSide_DEF")),
+            @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `IntervalTransitivity`
-pub fn intervaltransitivity() -> @kernel.Thm {
-  thm_store.get("IntervalTransitivity")
 }
 
 ///|
@@ -3580,7 +3046,7 @@ fn step_169() -> Unit raise {
           "OQm",
           @readable.by(
             @readable.fol,
-            [@readable.Label("H1"), @readable.Thm("I1", () => i1())],
+            [@readable.Label("H1"), @readable.Thm("I1", () => thm_store.get("I1"))],
           ),
         ),
         @readable.have(
@@ -3590,9 +3056,9 @@ fn step_169() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H2"),
-              @readable.Thm("IN_Ray", () => in_ray()),
-              @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-              @readable.Thm("IN_SING", () => @sets.in_sing()),
+              @readable.Thm("IN_Ray", () => thm_store.get("IN_Ray")),
+              @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+              @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
             ],
           ),
         ),
@@ -3604,13 +3070,13 @@ fn step_169() -> Unit raise {
             [
               @readable.Label("OQm"),
               @readable.Label("H2'"),
-              @readable.Thm("RayLine", () => rayline()),
-              @readable.Thm("SUBSET", () => @sets.subset()),
+              @readable.Thm("RayLine", () => thm_store.get("RayLine")),
+              @readable.Thm("SUBSET", () => @sets.thm("SUBSET")),
               @readable.Label("H2'"),
               @readable.Label("OQm"),
               @readable.Label("H1"),
-              @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-              @readable.Thm("IN_SING", () => @sets.in_sing()),
+              @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+              @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
             ],
           ),
         ),
@@ -3619,10 +3085,10 @@ fn step_169() -> Unit raise {
           "notPOQ",
           @readable.by(
             @readable.fol,
-            [@readable.Label("H2'"), @readable.Thm("IN_Ray", () => in_ray())],
+            [@readable.Label("H2'"), @readable.Thm("IN_Ray", () => thm_store.get("IN_Ray"))],
           ),
         ),
-        @readable.by(@readable.rewrite, [@readable.Thm("SUBSET", () => @sets.subset())]),
+        @readable.by(@readable.rewrite, [@readable.Thm("SUBSET", () => @sets.thm("SUBSET"))]),
         @readable.intro_tac("forall [X], XrayOP"),
         @readable.have(
           "IN(X, m) && NOTIN(O, Open((X, P)))",
@@ -3631,12 +3097,12 @@ fn step_169() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("SUBSET", () => @sets.subset()),
+              @readable.Thm("SUBSET", () => @sets.thm("SUBSET")),
               @readable.Label("OQm"),
               @readable.Label("PQm_O"),
               @readable.Label("H2'"),
-              @readable.Thm("RayLine", () => rayline()),
-              @readable.Thm("IN_Ray", () => in_ray()),
+              @readable.Thm("RayLine", () => thm_store.get("RayLine")),
+              @readable.Thm("IN_Ray", () => thm_store.get("IN_Ray")),
             ],
           ),
         ),
@@ -3648,7 +3114,7 @@ fn step_169() -> Unit raise {
             [
               @readable.Label("OQm"),
               @readable.Prev,
-              @readable.Thm("Collinear_DEF", () => collinear_def()),
+              @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
             ],
           ),
         ),
@@ -3657,7 +3123,7 @@ fn step_169() -> Unit raise {
           "notXO",
           @readable.by(
             @readable.fol,
-            [@readable.Label("H1"), @readable.Thm("OriginInRay", () => origininray())],
+            [@readable.Label("H1"), @readable.Thm("OriginInRay", () => thm_store.get("OriginInRay"))],
           ),
         ),
         @readable.have(
@@ -3668,8 +3134,8 @@ fn step_169() -> Unit raise {
             [
               @readable.Label("XrOP"),
               @readable.Prev,
-              @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-              @readable.Thm("IN_SING", () => @sets.in_sing()),
+              @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+              @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
             ],
           ),
         ),
@@ -3684,7 +3150,7 @@ fn step_169() -> Unit raise {
               @readable.Label("PQm_O"),
               @readable.Label("XrOP"),
               @readable.Label("H2'"),
-              @readable.Thm("IntervalTransitivity", () => intervaltransitivity()),
+              @readable.Thm("IntervalTransitivity", () => thm_store.get("IntervalTransitivity")),
             ],
           ),
         ),
@@ -3694,18 +3160,12 @@ fn step_169() -> Unit raise {
             @readable.Label("H1"),
             @readable.Label("OQXcol"),
             @readable.Prev,
-            @readable.Thm("IN_Ray", () => in_ray()),
+            @readable.Thm("IN_Ray", () => thm_store.get("IN_Ray")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `RayWellDefinedHalfway`
-pub fn raywelldefinedhalfway() -> @kernel.Thm {
-  thm_store.get("RayWellDefinedHalfway")
 }
 
 ///|
@@ -3724,7 +3184,7 @@ fn step_172() -> Unit raise {
             [
               @readable.Label("H1"),
               @readable.Label("H2"),
-              @readable.Thm("RayWellDefinedHalfway", () => raywelldefinedhalfway()),
+              @readable.Thm("RayWellDefinedHalfway", () => thm_store.get("RayWellDefinedHalfway")),
             ],
           ),
         ),
@@ -3735,9 +3195,9 @@ fn step_172() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H2"),
-              @readable.Thm("IN_Ray", () => in_ray()),
-              @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-              @readable.Thm("IN_SING", () => @sets.in_sing()),
+              @readable.Thm("IN_Ray", () => thm_store.get("IN_Ray")),
+              @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+              @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
             ],
           ),
         ),
@@ -3748,13 +3208,13 @@ fn step_172() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H2'"),
-              @readable.Thm("B1'", () => b1_p()),
-              @readable.Thm("NOTIN", () => notin()),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
-              @readable.Thm("IN_Ray", () => in_ray()),
+              @readable.Thm("B1'", () => thm_store.get("B1'")),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
+              @readable.Thm("IN_Ray", () => thm_store.get("IN_Ray")),
               @readable.Label("H1"),
-              @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-              @readable.Thm("IN_SING", () => @sets.in_sing()),
+              @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+              @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
             ],
           ),
         ),
@@ -3766,7 +3226,7 @@ fn step_172() -> Unit raise {
             [
               @readable.Label("H2'"),
               @readable.Prev,
-              @readable.Thm("RayWellDefinedHalfway", () => raywelldefinedhalfway()),
+              @readable.Thm("RayWellDefinedHalfway", () => thm_store.get("RayWellDefinedHalfway")),
             ],
           ),
         ),
@@ -3775,18 +3235,12 @@ fn step_172() -> Unit raise {
           [
             @readable.Label("PsubsetQ"),
             @readable.Label("QsubsetP"),
-            @readable.Thm("SUBSET_ANTISYM", () => @sets.subset_antisym()),
+            @readable.Thm("SUBSET_ANTISYM", () => @sets.thm("SUBSET_ANTISYM")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `RayWellDefined`
-pub fn raywelldefined() -> @kernel.Thm {
-  thm_store.get("RayWellDefined")
 }
 
 ///|
@@ -3802,7 +3256,7 @@ fn step_175() -> Unit raise {
           "AOB",
           @readable.by(
             @readable.fol,
-            [@readable.Label("H1"), @readable.Thm("B1'", () => b1_p())],
+            [@readable.Label("H1"), @readable.Thm("B1'", () => thm_store.get("B1'"))],
           ),
         ),
         @readable.have(
@@ -3812,9 +3266,9 @@ fn step_175() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H2"),
-              @readable.Thm("IN_Ray", () => in_ray()),
-              @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-              @readable.Thm("IN_SING", () => @sets.in_sing()),
+              @readable.Thm("IN_Ray", () => thm_store.get("IN_Ray")),
+              @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+              @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
             ],
           ),
         ),
@@ -3824,7 +3278,7 @@ fn step_175() -> Unit raise {
           "m_line",
           @readable.by(
             @readable.fol,
-            [@readable.Label("AOB"), @readable.Thm("I1", () => i1())],
+            [@readable.Label("AOB"), @readable.Thm("I1", () => thm_store.get("I1"))],
           ),
         ),
         @readable.have(
@@ -3836,7 +3290,7 @@ fn step_175() -> Unit raise {
               @readable.Label("m_line"),
               @readable.Label("H2'"),
               @readable.Label("AOB"),
-              @readable.Thm("CollinearLinear", () => collinearlinear()),
+              @readable.Thm("CollinearLinear", () => thm_store.get("CollinearLinear")),
             ],
           ),
         ),
@@ -3850,8 +3304,8 @@ fn step_175() -> Unit raise {
               @readable.Prev,
               @readable.Label("H2'"),
               @readable.Label("AOB"),
-              @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-              @readable.Thm("IN_SING", () => @sets.in_sing()),
+              @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+              @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
             ],
           ),
         ),
@@ -3863,21 +3317,15 @@ fn step_175() -> Unit raise {
             @readable.Label("Om"),
             @readable.Prev,
             @readable.Label("H2'"),
-            @readable.Thm("IntervalTransitivity", () => intervaltransitivity()),
-            @readable.Thm("NOTIN", () => notin()),
-            @readable.Thm("B1'", () => b1_p()),
-            @readable.Thm("IN_Ray", () => in_ray()),
+            @readable.Thm("IntervalTransitivity", () => thm_store.get("IntervalTransitivity")),
+            @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
+            @readable.Thm("B1'", () => thm_store.get("B1'")),
+            @readable.Thm("IN_Ray", () => thm_store.get("IN_Ray")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `OppositeRaysIntersect1pointHelp`
-pub fn oppositeraysintersect1pointhelp() -> @kernel.Thm {
-  thm_store.get("OppositeRaysIntersect1pointHelp")
 }
 
 ///|
@@ -3893,7 +3341,7 @@ fn step_176() -> Unit raise {
           "",
           @readable.by(
             @readable.fol,
-            [@readable.Label("H1"), @readable.Thm("B1'", () => b1_p())],
+            [@readable.Label("H1"), @readable.Thm("B1'", () => thm_store.get("B1'"))],
           ),
         ),
         @readable.by(
@@ -3901,10 +3349,10 @@ fn step_176() -> Unit raise {
           [
             @readable.Rule(
               @equal.gsym,
-              @readable.Thm("SUBSET_ANTISYM_EQ", () => @sets.subset_antisym_eq()),
+              @readable.Thm("SUBSET_ANTISYM_EQ", () => @sets.thm("SUBSET_ANTISYM_EQ")),
             ),
-            @readable.Thm("SUBSET", () => @sets.subset()),
-            @readable.Thm("IN_INTER", () => @sets.in_inter()),
+            @readable.Thm("SUBSET", () => @sets.thm("SUBSET")),
+            @readable.Thm("IN_INTER", () => @sets.thm("IN_INTER")),
           ],
         ),
         @readable.conj_tac(
@@ -3913,8 +3361,8 @@ fn step_176() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("OriginInRay", () => origininray()),
-              @readable.Thm("IN_SING", () => @sets.in_sing()),
+              @readable.Thm("OriginInRay", () => thm_store.get("OriginInRay")),
+              @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
             ],
           ),
         ),
@@ -3924,22 +3372,16 @@ fn step_176() -> Unit raise {
             @readable.Label("H1"),
             @readable.Thm(
               "OppositeRaysIntersect1pointHelp",
-              () => oppositeraysintersect1pointhelp(),
+              () => thm_store.get("OppositeRaysIntersect1pointHelp"),
             ),
-            @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-            @readable.Thm("IN_SING", () => @sets.in_sing()),
-            @readable.Thm("NOTIN", () => notin()),
+            @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+            @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
+            @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `OppositeRaysIntersect1point`
-pub fn oppositeraysintersect1point() -> @kernel.Thm {
-  thm_store.get("OppositeRaysIntersect1point")
 }
 
 ///|
@@ -3950,18 +3392,12 @@ fn step_180() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("B1'", () => b1_p()),
-        @readable.Thm("IntervalRayEZ", () => intervalrayez()),
-        @readable.Thm("RayWellDefined", () => raywelldefined()),
+        @readable.Thm("B1'", () => thm_store.get("B1'")),
+        @readable.Thm("IntervalRayEZ", () => thm_store.get("IntervalRayEZ")),
+        @readable.Thm("RayWellDefined", () => thm_store.get("RayWellDefined")),
       ],
     ),
   ))
-}
-
-///|
-/// `IntervalRay`
-pub fn intervalray() -> @kernel.Thm {
-  thm_store.get("IntervalRay")
 }
 
 ///|
@@ -3973,18 +3409,12 @@ fn step_182() -> Unit raise {
       [
         @readable.by(
           @readable.rewrite,
-          [@readable.Thm("Ordered_DEF", () => ordered_def())],
+          [@readable.Thm("Ordered_DEF", () => thm_store.get("Ordered_DEF"))],
         ),
-        @readable.by(@readable.fol, [@readable.Thm("B1'", () => b1_p())]),
+        @readable.by(@readable.fol, [@readable.Thm("B1'", () => thm_store.get("B1'"))]),
       ],
     ),
   ))
-}
-
-///|
-/// `Reverse4Order`
-pub fn reverse4order() -> @kernel.Thm {
-  thm_store.get("Reverse4Order")
 }
 
 ///|
@@ -4002,7 +3432,7 @@ fn step_184() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("IntervalRayEZ", () => intervalrayez()),
+              @readable.Thm("IntervalRayEZ", () => thm_store.get("IntervalRayEZ")),
             ],
           ),
         ),
@@ -4013,20 +3443,14 @@ fn step_184() -> Unit raise {
             @readable.Prev,
             @readable.Thm(
               "OppositeRaysIntersect1pointHelp",
-              () => oppositeraysintersect1pointhelp(),
+              () => thm_store.get("OppositeRaysIntersect1pointHelp"),
             ),
-            @readable.Thm("B1'", () => b1_p()),
+            @readable.Thm("B1'", () => thm_store.get("B1'")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `TransitivityBetweennessHelp`
-pub fn transitivitybetweennesshelp() -> @kernel.Thm {
-  thm_store.get("TransitivityBetweennessHelp")
 }
 
 ///|
@@ -4046,7 +3470,7 @@ fn step_185() -> Unit raise {
               @readable.Label("H1"),
               @readable.Thm(
                 "TransitivityBetweennessHelp",
-                () => transitivitybetweennesshelp(),
+                () => thm_store.get("TransitivityBetweennessHelp"),
               ),
             ],
           ),
@@ -4056,7 +3480,7 @@ fn step_185() -> Unit raise {
           "",
           @readable.by(
             @readable.fol,
-            [@readable.Label("H1"), @readable.Thm("B1'", () => b1_p())],
+            [@readable.Label("H1"), @readable.Thm("B1'", () => thm_store.get("B1'"))],
           ),
         ),
         @readable.have(
@@ -4068,7 +3492,7 @@ fn step_185() -> Unit raise {
               @readable.Prev,
               @readable.Thm(
                 "TransitivityBetweennessHelp",
-                () => transitivitybetweennesshelp(),
+                () => thm_store.get("TransitivityBetweennessHelp"),
               ),
             ],
           ),
@@ -4079,19 +3503,13 @@ fn step_185() -> Unit raise {
             @readable.Label("H1"),
             @readable.Label("ABD"),
             @readable.Prev,
-            @readable.Thm("B1'", () => b1_p()),
-            @readable.Thm("Ordered_DEF", () => ordered_def()),
+            @readable.Thm("B1'", () => thm_store.get("B1'")),
+            @readable.Thm("Ordered_DEF", () => thm_store.get("Ordered_DEF")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `TransitivityBetweenness`
-pub fn transitivitybetweenness() -> @kernel.Thm {
-  thm_store.get("TransitivityBetweenness")
 }
 
 ///|
@@ -4115,8 +3533,8 @@ fn step_187() -> Unit raise {
                   @readable.fol,
                   [
                     @readable.Label("AXB"),
-                    @readable.Thm("B1'", () => b1_p()),
-                    @readable.Thm("IntervalRayEZ", () => intervalrayez()),
+                    @readable.Thm("B1'", () => thm_store.get("B1'")),
+                    @readable.Thm("IntervalRayEZ", () => thm_store.get("IntervalRayEZ")),
                   ],
                 ),
               ),
@@ -4127,11 +3545,11 @@ fn step_187() -> Unit raise {
                   @readable.fol,
                   [
                     @readable.Label("H1"),
-                    @readable.Thm("B1'", () => b1_p()),
+                    @readable.Thm("B1'", () => thm_store.get("B1'")),
                     @readable.Prev,
                     @readable.Thm(
                       "OppositeRaysIntersect1pointHelp",
-                      () => oppositeraysintersect1pointhelp(),
+                      () => thm_store.get("OppositeRaysIntersect1pointHelp"),
                     ),
                   ],
                 ),
@@ -4143,7 +3561,7 @@ fn step_187() -> Unit raise {
                   @readable.Prev,
                   @readable.Thm(
                     "TransitivityBetweennessHelp",
-                    () => transitivitybetweennesshelp(),
+                    () => thm_store.get("TransitivityBetweennessHelp"),
                   ),
                 ],
               ),
@@ -4152,17 +3570,11 @@ fn step_187() -> Unit raise {
         ),
         @readable.by(
           @readable.fol,
-          [@readable.Prev, @readable.Thm("SUBSET", () => @sets.subset())],
+          [@readable.Prev, @readable.Thm("SUBSET", () => @sets.thm("SUBSET"))],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `IntervalsAreConvex`
-pub fn intervalsareconvex() -> @kernel.Thm {
-  thm_store.get("IntervalsAreConvex")
 }
 
 ///|
@@ -4180,8 +3592,8 @@ fn step_188() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("B1'", () => b1_p()),
-              @readable.Thm("IntervalRayEZ", () => intervalrayez()),
+              @readable.Thm("B1'", () => thm_store.get("B1'")),
+              @readable.Thm("IntervalRayEZ", () => thm_store.get("IntervalRayEZ")),
             ],
           ),
         ),
@@ -4192,11 +3604,11 @@ fn step_188() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("B1'", () => b1_p()),
+              @readable.Thm("B1'", () => thm_store.get("B1'")),
               @readable.Prev,
               @readable.Thm(
                 "OppositeRaysIntersect1pointHelp",
-                () => oppositeraysintersect1pointhelp(),
+                () => thm_store.get("OppositeRaysIntersect1pointHelp"),
               ),
             ],
           ),
@@ -4206,18 +3618,12 @@ fn step_188() -> Unit raise {
           [
             @readable.Label("H1"),
             @readable.Prev,
-            @readable.Thm("TransitivityBetweenness", () => transitivitybetweenness()),
+            @readable.Thm("TransitivityBetweenness", () => thm_store.get("TransitivityBetweenness")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `TransitivityBetweennessVariant`
-pub fn transitivitybetweennessvariant() -> @kernel.Thm {
-  thm_store.get("TransitivityBetweennessVariant")
 }
 
 ///|
@@ -4240,11 +3646,11 @@ fn step_190() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
               @readable.Label("H1"),
               @readable.Thm(
                 "TransitivityBetweennessVariant",
-                () => transitivitybetweennessvariant(),
+                () => thm_store.get("TransitivityBetweennessVariant"),
               ),
             ],
           ),
@@ -4254,23 +3660,17 @@ fn step_190() -> Unit raise {
           [
             @readable.ThmsTermRule(
               ths => tm => @meson.meson(ths, tm),
-              [@readable.Prev, @readable.Thm("Ordered_DEF", () => ordered_def())],
+              [@readable.Prev, @readable.Thm("Ordered_DEF", () => thm_store.get("Ordered_DEF"))],
               "IN(B, Open((X, C)))",
             ),
-            @readable.Thm("B1'", () => b1_p()),
-            @readable.Thm("B3'", () => b3_p()),
-            @readable.Thm("NOTIN", () => notin()),
+            @readable.Thm("B1'", () => thm_store.get("B1'")),
+            @readable.Thm("B3'", () => thm_store.get("B3'")),
+            @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `Interval2sides2aLineHelp`
-pub fn interval2sides2alinehelp() -> @kernel.Thm {
-  thm_store.get("Interval2sides2aLineHelp")
 }
 
 ///|
@@ -4286,7 +3686,7 @@ fn step_193() -> Unit raise {
           "Distinct",
           @readable.by(
             @readable.fol,
-            [@readable.Thm("B1'", () => b1_p()), @readable.Thm("NOTIN", () => notin())],
+            [@readable.Thm("B1'", () => thm_store.get("B1'")), @readable.Thm("NOTIN", () => thm_store.get("NOTIN"))],
           ),
         ),
         @readable.have(
@@ -4294,27 +3694,21 @@ fn step_193() -> Unit raise {
           "",
           @readable.by(
             @readable.fol,
-            [@readable.Prev, @readable.Label("H1"), @readable.Thm("B3'", () => b3_p())],
+            [@readable.Prev, @readable.Label("H1"), @readable.Thm("B3'", () => thm_store.get("B3'"))],
           ),
         ),
         @readable.by(
           @readable.fol,
           [
             @readable.Prev,
-            @readable.Thm("Interval2sides2aLineHelp", () => interval2sides2alinehelp()),
-            @readable.Thm("B1'", () => b1_p()),
-            @readable.Thm("NOTIN", () => notin()),
+            @readable.Thm("Interval2sides2aLineHelp", () => thm_store.get("Interval2sides2aLineHelp")),
+            @readable.Thm("B1'", () => thm_store.get("B1'")),
+            @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `Interval2sides2aLine`
-pub fn interval2sides2aline() -> @kernel.Thm {
-  thm_store.get("Interval2sides2aLine")
 }
 
 ///|
@@ -4334,7 +3728,7 @@ fn step_195() -> Unit raise {
               @readable.Label("H1"),
               @readable.Thm(
                 "NonCollinearImpliesDistinct",
-                () => noncollinearimpliesdistinct(),
+                () => thm_store.get("NonCollinearImpliesDistinct"),
               ),
             ],
           ),
@@ -4343,7 +3737,7 @@ fn step_195() -> Unit raise {
           "m",
           "∃ m : (Point) -> Bool, Line(m) && IN(A, m) && IN(C, m)",
           "m_line",
-          @readable.by(@readable.fol, [@readable.Prev, @readable.Thm("I1", () => i1())]),
+          @readable.by(@readable.fol, [@readable.Prev, @readable.Thm("I1", () => thm_store.get("I1"))]),
         ),
         @readable.assuming(
           "!(INTER(l, m) == {})",
@@ -4355,7 +3749,7 @@ fn step_195() -> Unit raise {
               @readable.Label("m_line"),
               @readable.Thm(
                 "DisjointLinesImplySameSide",
-                () => disjointlinesimplysameside(),
+                () => thm_store.get("DisjointLinesImplySameSide"),
               ),
             ],
           ),
@@ -4368,8 +3762,8 @@ fn step_195() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("lmIntersect"),
-              @readable.Thm("MEMBER_NOT_EMPTY", () => @sets.member_not_empty()),
-              @readable.Thm("IN_INTER", () => @sets.in_inter()),
+              @readable.Thm("MEMBER_NOT_EMPTY", () => @sets.thm("MEMBER_NOT_EMPTY")),
+              @readable.Thm("IN_INTER", () => @sets.thm("IN_INTER")),
             ],
           ),
         ),
@@ -4382,8 +3776,8 @@ fn step_195() -> Unit raise {
             [
               @readable.Label("H1"),
               @readable.Label("H2"),
-              @readable.Thm("SameSide_DEF", () => sameside_def()),
-              @readable.Thm("B1'", () => b1_p()),
+              @readable.Thm("SameSide_DEF", () => thm_store.get("SameSide_DEF")),
+              @readable.Thm("B1'", () => thm_store.get("B1'")),
             ],
           ),
         ),
@@ -4396,14 +3790,14 @@ fn step_195() -> Unit raise {
               @readable.Label("H1"),
               @readable.Thm(
                 "NonCollinearImpliesDistinct",
-                () => noncollinearimpliesdistinct(),
+                () => thm_store.get("NonCollinearImpliesDistinct"),
               ),
               @readable.Label("Ylm"),
               @readable.Label("off_l"),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
               @readable.Label("m_line"),
-              @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-              @readable.Thm("IN_SING", () => @sets.in_sing()),
+              @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+              @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
             ],
           ),
         ),
@@ -4413,7 +3807,7 @@ fn step_195() -> Unit raise {
           "p_line",
           @readable.by(
             @readable.fol,
-            [@readable.Label("Distinct"), @readable.Thm("I1", () => i1())],
+            [@readable.Label("Distinct"), @readable.Thm("I1", () => thm_store.get("I1"))],
           ),
         ),
         @readable.consider(
@@ -4422,7 +3816,7 @@ fn step_195() -> Unit raise {
           "q_line",
           @readable.by(
             @readable.fol,
-            [@readable.Label("Distinct"), @readable.Thm("I1", () => i1())],
+            [@readable.Label("Distinct"), @readable.Thm("I1", () => thm_store.get("I1"))],
           ),
         ),
         @readable.have(
@@ -4433,7 +3827,7 @@ fn step_195() -> Unit raise {
             [
               @readable.Label("p_line"),
               @readable.Label("H2'"),
-              @readable.Thm("BetweenLinear", () => betweenlinear()),
+              @readable.Thm("BetweenLinear", () => thm_store.get("BetweenLinear")),
               @readable.Label("q_line"),
               @readable.Label("H2'"),
             ],
@@ -4449,8 +3843,8 @@ fn step_195() -> Unit raise {
               @readable.Label("m_line"),
               @readable.Label("p_line"),
               @readable.Label("H1"),
-              @readable.Thm("Collinear_DEF", () => collinear_def()),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -4464,9 +3858,9 @@ fn step_195() -> Unit raise {
               @readable.Label("p_line"),
               @readable.Prev,
               @readable.Label("H2'"),
-              @readable.Thm("B1'", () => b1_p()),
-              @readable.Thm("IntervalRayEZ", () => intervalrayez()),
-              @readable.Thm("RaySameSide", () => raysameside()),
+              @readable.Thm("B1'", () => thm_store.get("B1'")),
+              @readable.Thm("IntervalRayEZ", () => thm_store.get("IntervalRayEZ")),
+              @readable.Thm("RaySameSide", () => thm_store.get("RaySameSide")),
             ],
           ),
         ),
@@ -4478,7 +3872,7 @@ fn step_195() -> Unit raise {
             [
               @readable.Label("m_line"),
               @readable.Label("vertex_off_line"),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -4495,7 +3889,7 @@ fn step_195() -> Unit raise {
               @readable.Prev,
               @readable.Label("Xp"),
               @readable.Label("H2'"),
-              @readable.Thm("I1Uniqueness", () => i1uniqueness()),
+              @readable.Thm("I1Uniqueness", () => thm_store.get("I1Uniqueness")),
             ],
           ),
         ),
@@ -4507,7 +3901,7 @@ fn step_195() -> Unit raise {
             [
               @readable.Prev,
               @readable.Label("Distinct"),
-              @readable.Thm("EquivIntersectionHelp", () => equivintersectionhelp()),
+              @readable.Thm("EquivIntersectionHelp", () => thm_store.get("EquivIntersectionHelp")),
             ],
           ),
         ),
@@ -4518,9 +3912,9 @@ fn step_195() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H2'"),
-              @readable.Thm("IntervalRayEZ", () => intervalrayez()),
+              @readable.Thm("IntervalRayEZ", () => thm_store.get("IntervalRayEZ")),
               @readable.Label("H2'"),
-              @readable.Thm("B1'", () => b1_p()),
+              @readable.Thm("B1'", () => thm_store.get("B1'")),
             ],
           ),
         ),
@@ -4533,8 +3927,8 @@ fn step_195() -> Unit raise {
               @readable.Label("m_line"),
               @readable.Label("vertex_off_line"),
               @readable.Prev,
-              @readable.Thm("RaySameSide", () => raysameside()),
-              @readable.Thm("SameSideSymmetric", () => samesidesymmetric()),
+              @readable.Thm("RaySameSide", () => thm_store.get("RaySameSide")),
+              @readable.Thm("SameSideSymmetric", () => thm_store.get("SameSideSymmetric")),
             ],
           ),
         ),
@@ -4547,7 +3941,7 @@ fn step_195() -> Unit raise {
               @readable.Label("m_line"),
               @readable.Prev,
               @readable.Label("vertex_off_line"),
-              @readable.Thm("SameSideTransitive", () => samesidetransitive()),
+              @readable.Thm("SameSideTransitive", () => thm_store.get("SameSideTransitive")),
             ],
           ),
         ),
@@ -4560,14 +3954,14 @@ fn step_195() -> Unit raise {
               @readable.Label("H1"),
               @readable.Label("H2'"),
               @readable.Label("Ylm"),
-              @readable.Thm("Collinear_DEF", () => collinear_def()),
+              @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
               @readable.Label("m_line"),
               @readable.Prev,
-              @readable.Thm("SameSide_DEF", () => sameside_def()),
+              @readable.Thm("SameSide_DEF", () => thm_store.get("SameSide_DEF")),
               @readable.Label("notXZm"),
               @readable.Label("Xsim_qA"),
               @readable.Label("Xp"),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -4578,9 +3972,9 @@ fn step_195() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("B3'", () => b3_p()),
-              @readable.Thm("NOTIN", () => notin()),
-              @readable.Thm("B1'", () => b1_p()),
+              @readable.Thm("B3'", () => thm_store.get("B3'")),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
+              @readable.Thm("B1'", () => thm_store.get("B1'")),
             ],
           ),
         ),
@@ -4602,7 +3996,7 @@ fn step_195() -> Unit raise {
                       @readable.Label("p_line"),
                       @readable.Label("Xp"),
                       @readable.Prev,
-                      @readable.Thm("SameSide_DEF", () => sameside_def()),
+                      @readable.Thm("SameSide_DEF", () => thm_store.get("SameSide_DEF")),
                     ],
                   ),
                 ),
@@ -4617,7 +4011,7 @@ fn step_195() -> Unit raise {
                       @readable.Label("vertex_off_line"),
                       @readable.Label("notYpq"),
                       @readable.Prev,
-                      @readable.Thm("SameSideTransitive", () => samesidetransitive()),
+                      @readable.Thm("SameSideTransitive", () => thm_store.get("SameSideTransitive")),
                     ],
                   ),
                 ),
@@ -4632,8 +4026,8 @@ fn step_195() -> Unit raise {
                       @readable.Label("pmA"),
                       @readable.Label("Distinct"),
                       @readable.Prev,
-                      @readable.Thm("EquivIntersection", () => equivintersection()),
-                      @readable.Thm("NOTIN", () => notin()),
+                      @readable.Thm("EquivIntersection", () => thm_store.get("EquivIntersection")),
+                      @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
                     ],
                   ),
                 ),
@@ -4644,9 +4038,9 @@ fn step_195() -> Unit raise {
                     @readable.Label("Ylm"),
                     @readable.Label("off_l"),
                     @readable.Prev,
-                    @readable.Thm("B1'", () => b1_p()),
-                    @readable.Thm("IntervalRayEZ", () => intervalrayez()),
-                    @readable.Thm("RaySameSide", () => raysameside()),
+                    @readable.Thm("B1'", () => thm_store.get("B1'")),
+                    @readable.Thm("IntervalRayEZ", () => thm_store.get("IntervalRayEZ")),
+                    @readable.Thm("RaySameSide", () => thm_store.get("RaySameSide")),
                   ],
                 ),
               ],
@@ -4662,7 +4056,7 @@ fn step_195() -> Unit raise {
                       @readable.Label("q_line"),
                       @readable.Label("Xp"),
                       @readable.Prev,
-                      @readable.Thm("SameSide_DEF", () => sameside_def()),
+                      @readable.Thm("SameSide_DEF", () => thm_store.get("SameSide_DEF")),
                     ],
                   ),
                 ),
@@ -4677,7 +4071,7 @@ fn step_195() -> Unit raise {
                       @readable.Label("vertex_off_line"),
                       @readable.Label("notYpq"),
                       @readable.Prev,
-                      @readable.Thm("SameSideTransitive", () => samesidetransitive()),
+                      @readable.Thm("SameSideTransitive", () => thm_store.get("SameSideTransitive")),
                     ],
                   ),
                 ),
@@ -4692,9 +4086,9 @@ fn step_195() -> Unit raise {
                       @readable.Label("pmA"),
                       @readable.Label("Distinct"),
                       @readable.Prev,
-                      @readable.Thm("EquivIntersection", () => equivintersection()),
-                      @readable.Thm("NOTIN", () => notin()),
-                      @readable.Thm("B1'", () => b1_p()),
+                      @readable.Thm("EquivIntersection", () => thm_store.get("EquivIntersection")),
+                      @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
+                      @readable.Thm("B1'", () => thm_store.get("B1'")),
                     ],
                   ),
                 ),
@@ -4705,8 +4099,8 @@ fn step_195() -> Unit raise {
                     @readable.Label("Ylm"),
                     @readable.Label("off_l"),
                     @readable.Prev,
-                    @readable.Thm("IntervalRayEZ", () => intervalrayez()),
-                    @readable.Thm("RaySameSide", () => raysameside()),
+                    @readable.Thm("IntervalRayEZ", () => thm_store.get("IntervalRayEZ")),
+                    @readable.Thm("RaySameSide", () => thm_store.get("RaySameSide")),
                   ],
                 ),
               ],
@@ -4716,12 +4110,6 @@ fn step_195() -> Unit raise {
       ),
     ),
   ))
-}
-
-///|
-/// `TwosidesTriangle2aLine`
-pub fn twosidestriangle2aline() -> @kernel.Thm {
-  thm_store.get("TwosidesTriangle2aLine")
 }
 
 ///|
@@ -4739,9 +4127,9 @@ fn step_197() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H2"),
-              @readable.Thm("B1'", () => b1_p()),
+              @readable.Thm("B1'", () => thm_store.get("B1'")),
               @readable.Label("H1"),
-              @readable.Thm("BetweenLinear", () => betweenlinear()),
+              @readable.Thm("BetweenLinear", () => thm_store.get("BetweenLinear")),
             ],
           ),
         ),
@@ -4753,8 +4141,8 @@ fn step_197() -> Unit raise {
             [
               @readable.Label("H1"),
               @readable.Prev,
-              @readable.Thm("RayLine", () => rayline()),
-              @readable.Thm("UNION_SUBSET", () => @sets.union_subset()),
+              @readable.Thm("RayLine", () => thm_store.get("RayLine")),
+              @readable.Thm("UNION_SUBSET", () => @sets.thm("UNION_SUBSET")),
             ],
           ),
         ),
@@ -4778,7 +4166,7 @@ fn step_197() -> Unit raise {
                     @readable.Label("Distinct"),
                     @readable.Label("H1"),
                     @readable.Label("Xl"),
-                    @readable.Thm("Collinear_DEF", () => collinear_def()),
+                    @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
                   ],
                 ),
               ),
@@ -4791,8 +4179,8 @@ fn step_197() -> Unit raise {
                     @readable.Label("notXrOB"),
                     @readable.Label("Distinct"),
                     @readable.Prev,
-                    @readable.Thm("IN_Ray", () => in_ray()),
-                    @readable.Thm("NOTIN", () => notin()),
+                    @readable.Thm("IN_Ray", () => thm_store.get("IN_Ray")),
+                    @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
                   ],
                 ),
               ),
@@ -4802,12 +4190,12 @@ fn step_197() -> Unit raise {
                 @readable.by(
                   @readable.fol,
                   [
-                    @readable.Thm("NOTIN", () => notin()),
-                    @readable.Thm("B1'", () => b1_p()),
+                    @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
+                    @readable.Thm("B1'", () => thm_store.get("B1'")),
                     @readable.Label("XABcol"),
                     @readable.Prev,
                     @readable.Label("H2"),
-                    @readable.Thm("Interval2sides2aLine", () => interval2sides2aline()),
+                    @readable.Thm("Interval2sides2aLine", () => thm_store.get("Interval2sides2aLine")),
                   ],
                 ),
               ),
@@ -4817,7 +4205,7 @@ fn step_197() -> Unit raise {
                   @readable.Label("Distinct"),
                   @readable.Label("XABcol"),
                   @readable.Prev,
-                  @readable.Thm("IN_Ray", () => in_ray()),
+                  @readable.Thm("IN_Ray", () => thm_store.get("IN_Ray")),
                 ],
               ),
             ],
@@ -4830,8 +4218,8 @@ fn step_197() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("IN_UNION", () => @sets.in_union()),
-              @readable.Thm("SUBSET", () => @sets.subset()),
+              @readable.Thm("IN_UNION", () => @sets.thm("IN_UNION")),
+              @readable.Thm("SUBSET", () => @sets.thm("SUBSET")),
             ],
           ),
         ),
@@ -4840,18 +4228,12 @@ fn step_197() -> Unit raise {
           [
             @readable.Prev,
             @readable.Label("AOBsub_l"),
-            @readable.Thm("SUBSET_ANTISYM", () => @sets.subset_antisym()),
+            @readable.Thm("SUBSET_ANTISYM", () => @sets.thm("SUBSET_ANTISYM")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `LineUnionOf2Rays`
-pub fn lineunionof2rays() -> @kernel.Thm {
-  thm_store.get("LineUnionOf2Rays")
 }
 
 ///|
@@ -4870,7 +4252,7 @@ fn step_201() -> Unit raise {
             [
               @readable.Label("l_line"),
               @readable.Label("H2"),
-              @readable.Thm("SameSideReflexive", () => samesidereflexive()),
+              @readable.Thm("SameSideReflexive", () => thm_store.get("SameSideReflexive")),
             ],
           ),
         ),
@@ -4882,7 +4264,7 @@ fn step_201() -> Unit raise {
             [
               @readable.Label("l_line"),
               @readable.Label("H2"),
-              @readable.Thm("TwosidesTriangle2aLine", () => twosidestriangle2aline()),
+              @readable.Thm("TwosidesTriangle2aLine", () => thm_store.get("TwosidesTriangle2aLine")),
             ],
           ),
         ),
@@ -4895,8 +4277,8 @@ fn step_201() -> Unit raise {
             [
               @readable.Label("notAC"),
               @readable.Prev,
-              @readable.Thm("I1", () => i1()),
-              @readable.Thm("Collinear_DEF", () => collinear_def()),
+              @readable.Thm("I1", () => thm_store.get("I1")),
+              @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
             ],
           ),
         ),
@@ -4908,10 +4290,10 @@ fn step_201() -> Unit raise {
             [
               @readable.Label("m_line"),
               @readable.Label("l_line"),
-              @readable.Thm("BetweenLinear", () => betweenlinear()),
-              @readable.Thm("SameSide_DEF", () => sameside_def()),
-              @readable.Thm("IN_INTER", () => @sets.in_inter()),
-              @readable.Thm("NOT_IN_EMPTY", () => @sets.not_in_empty()),
+              @readable.Thm("BetweenLinear", () => thm_store.get("BetweenLinear")),
+              @readable.Thm("SameSide_DEF", () => thm_store.get("SameSide_DEF")),
+              @readable.Thm("IN_INTER", () => @sets.thm("IN_INTER")),
+              @readable.Thm("NOT_IN_EMPTY", () => @sets.thm("NOT_IN_EMPTY")),
             ],
           ),
         ),
@@ -4923,8 +4305,8 @@ fn step_201() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("IN_INTER", () => @sets.in_inter()),
-              @readable.Thm("MEMBER_NOT_EMPTY", () => @sets.member_not_empty()),
+              @readable.Thm("IN_INTER", () => @sets.thm("IN_INTER")),
+              @readable.Thm("MEMBER_NOT_EMPTY", () => @sets.thm("MEMBER_NOT_EMPTY")),
             ],
           ),
         ),
@@ -4937,9 +4319,9 @@ fn step_201() -> Unit raise {
               @readable.Label("m_line"),
               @readable.Prev,
               @readable.Label("H2"),
-              @readable.Thm("NOTIN", () => notin()),
-              @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-              @readable.Thm("IN_SING", () => @sets.in_sing()),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
+              @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+              @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
             ],
           ),
         ),
@@ -4950,7 +4332,7 @@ fn step_201() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("ABCcol"),
-              @readable.Thm("Interval2sides2aLine", () => interval2sides2aline()),
+              @readable.Thm("Interval2sides2aLine", () => thm_store.get("Interval2sides2aLine")),
             ],
           ),
         ),
@@ -4962,22 +4344,16 @@ fn step_201() -> Unit raise {
             @readable.Label("m_line"),
             @readable.Label("Xlm"),
             @readable.Label("H2"),
-            @readable.Thm("NOTIN", () => notin()),
-            @readable.Thm("I1Uniqueness", () => i1uniqueness()),
+            @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
+            @readable.Thm("I1Uniqueness", () => thm_store.get("I1Uniqueness")),
             @readable.Label("ABCm_X"),
             @readable.Prev,
-            @readable.Thm("EquivIntersection", () => equivintersection()),
+            @readable.Thm("EquivIntersection", () => thm_store.get("EquivIntersection")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `AtMost2Sides`
-pub fn atmost2sides() -> @kernel.Thm {
-  thm_store.get("AtMost2Sides")
 }
 
 ///|
@@ -4998,7 +4374,7 @@ fn step_203() -> Unit raise {
                 "ABCdistinct",
                 @readable.by(
                   @readable.fol,
-                  [@readable.Label("H3"), @readable.Thm("B1'", () => b1_p())],
+                  [@readable.Label("H3"), @readable.Thm("B1'", () => thm_store.get("B1'"))],
                 ),
               ),
               @readable.have(
@@ -5008,7 +4384,7 @@ fn step_203() -> Unit raise {
                   @readable.fol,
                   [
                     @readable.Label("H1"),
-                    @readable.Thm("Collinear_DEF", () => collinear_def()),
+                    @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
                   ],
                 ),
               ),
@@ -5021,8 +4397,8 @@ fn step_203() -> Unit raise {
                     @readable.Label("H2"),
                     @readable.Label("ABCdistinct"),
                     @readable.Prev,
-                    @readable.Thm("B3'", () => b3_p()),
-                    @readable.Thm("B1'", () => b1_p()),
+                    @readable.Thm("B3'", () => thm_store.get("B3'")),
+                    @readable.Thm("B1'", () => thm_store.get("B1'")),
                   ],
                 ),
               ),
@@ -5040,8 +4416,8 @@ fn step_203() -> Unit raise {
                     @readable.Label("ACXcol"),
                     @readable.Label("H3"),
                     @readable.Prev,
-                    @readable.Thm("Interval2sides2aLine", () => interval2sides2aline()),
-                    @readable.Thm("NOTIN", () => notin()),
+                    @readable.Thm("Interval2sides2aLine", () => thm_store.get("Interval2sides2aLine")),
+                    @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
                   ],
                 ),
               ),
@@ -5052,9 +4428,9 @@ fn step_203() -> Unit raise {
                   @readable.Label("ABCdistinct"),
                   @readable.Label("ACXcol"),
                   @readable.Prev,
-                  @readable.Thm("B3'", () => b3_p()),
-                  @readable.Thm("B1'", () => b1_p()),
-                  @readable.Thm("NOTIN", () => notin()),
+                  @readable.Thm("B3'", () => thm_store.get("B3'")),
+                  @readable.Thm("B1'", () => thm_store.get("B1'")),
+                  @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
                 ],
               ),
             ],
@@ -5065,24 +4441,18 @@ fn step_203() -> Unit raise {
           [
             @readable.Prev,
             @readable.Label("H3"),
-            @readable.Thm("B1'", () => b1_p()),
-            @readable.Thm("TransitivityBetweenness", () => transitivitybetweenness()),
+            @readable.Thm("B1'", () => thm_store.get("B1'")),
+            @readable.Thm("TransitivityBetweenness", () => thm_store.get("TransitivityBetweenness")),
             @readable.Thm(
               "TransitivityBetweennessVariant",
-              () => transitivitybetweennessvariant(),
+              () => thm_store.get("TransitivityBetweennessVariant"),
             ),
-            @readable.Thm("Reverse4Order", () => reverse4order()),
+            @readable.Thm("Reverse4Order", () => thm_store.get("Reverse4Order")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `FourPointsOrder`
-pub fn fourpointsorder() -> @kernel.Thm {
-  thm_store.get("FourPointsOrder")
 }
 
 ///|
@@ -5100,7 +4470,7 @@ fn step_205() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("Collinear_DEF", () => collinear_def()),
+              @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
             ],
           ),
         ),
@@ -5112,8 +4482,8 @@ fn step_205() -> Unit raise {
             [
               @readable.Label("H2"),
               @readable.Prev,
-              @readable.Thm("B3'", () => b3_p()),
-              @readable.Thm("B1'", () => b1_p()),
+              @readable.Thm("B3'", () => thm_store.get("B3'")),
+              @readable.Thm("B1'", () => thm_store.get("B1'")),
             ],
           ),
         ),
@@ -5123,18 +4493,12 @@ fn step_205() -> Unit raise {
             @readable.Prev,
             @readable.Label("H1"),
             @readable.Label("H2"),
-            @readable.Thm("FourPointsOrder", () => fourpointsorder()),
+            @readable.Thm("FourPointsOrder", () => thm_store.get("FourPointsOrder")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `HilbertAxiomRedundantByMoore`
-pub fn hilbertaxiomredundantbymoore() -> @kernel.Thm {
-  thm_store.get("HilbertAxiomRedundantByMoore")
 }
 
 ///|
@@ -5152,7 +4516,7 @@ fn step_207() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("GintAOB"),
-              @readable.Thm("IN_InteriorAngle", () => in_interiorangle()),
+              @readable.Thm("IN_InteriorAngle", () => thm_store.get("IN_InteriorAngle")),
             ],
           ),
         ),
@@ -5164,7 +4528,7 @@ fn step_207() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("GintAOB"),
-              @readable.Thm("Crossbar_THM", () => crossbar_thm()),
+              @readable.Thm("Crossbar_THM", () => thm_store.get("Crossbar_THM")),
             ],
           ),
         ),
@@ -5176,7 +4540,7 @@ fn step_207() -> Unit raise {
             [
               @readable.Label("MintAOG"),
               @readable.Prev,
-              @readable.Thm("InteriorWellDefined", () => interiorwelldefined()),
+              @readable.Thm("InteriorWellDefined", () => thm_store.get("InteriorWellDefined")),
             ],
           ),
         ),
@@ -5186,7 +4550,7 @@ fn step_207() -> Unit raise {
           "CrossM",
           @readable.by(
             @readable.fol,
-            [@readable.Prev, @readable.Thm("Crossbar_THM", () => crossbar_thm())],
+            [@readable.Prev, @readable.Thm("Crossbar_THM", () => thm_store.get("Crossbar_THM"))],
           ),
         ),
         @readable.have(
@@ -5196,9 +4560,9 @@ fn step_207() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("IN_Ray", () => in_ray()),
-              @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-              @readable.Thm("IN_SING", () => @sets.in_sing()),
+              @readable.Thm("IN_Ray", () => thm_store.get("IN_Ray")),
+              @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+              @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
             ],
           ),
         ),
@@ -5209,12 +4573,12 @@ fn step_207() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
-              @readable.Thm("B1'", () => b1_p()),
-              @readable.Thm("NOTIN", () => notin()),
-              @readable.Thm("IN_Ray", () => in_ray()),
-              @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-              @readable.Thm("IN_SING", () => @sets.in_sing()),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
+              @readable.Thm("B1'", () => thm_store.get("B1'")),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
+              @readable.Thm("IN_Ray", () => thm_store.get("IN_Ray")),
+              @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+              @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
             ],
           ),
         ),
@@ -5225,9 +4589,9 @@ fn step_207() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("CrossG"),
-              @readable.Thm("IntervalsAreConvex", () => intervalsareconvex()),
+              @readable.Thm("IntervalsAreConvex", () => thm_store.get("IntervalsAreConvex")),
               @readable.Label("CrossM"),
-              @readable.Thm("SUBSET", () => @sets.subset()),
+              @readable.Thm("SUBSET", () => @sets.thm("SUBSET")),
             ],
           ),
         ),
@@ -5239,7 +4603,7 @@ fn step_207() -> Unit raise {
             [
               @readable.Label("AOBncol"),
               @readable.Prev,
-              @readable.Thm("ConverseCrossbar", () => conversecrossbar()),
+              @readable.Thm("ConverseCrossbar", () => thm_store.get("ConverseCrossbar")),
             ],
           ),
         ),
@@ -5248,18 +4612,12 @@ fn step_207() -> Unit raise {
           [
             @readable.Prev,
             @readable.Label("MrOM'"),
-            @readable.Thm("WholeRayInterior", () => wholerayinterior()),
+            @readable.Thm("WholeRayInterior", () => thm_store.get("WholeRayInterior")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `InteriorTransitivity`
-pub fn interiortransitivity() -> @kernel.Thm {
-  thm_store.get("InteriorTransitivity")
 }
 
 ///|
@@ -5277,7 +4635,7 @@ fn step_210() -> Unit raise {
             @readable.simplify,
             [
               @readable.Label("HalfPlane"),
-              @readable.Thm("IN_ELIM_THM", () => @sets.in_elim_thm()),
+              @readable.Thm("IN_ELIM_THM", () => @sets.thm("IN_ELIM_THM")),
             ],
           ),
         ),
@@ -5288,8 +4646,8 @@ fn step_210() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("IN_PlaneComplement", () => in_planecomplement()),
-              @readable.Thm("SUBSET", () => @sets.subset()),
+              @readable.Thm("IN_PlaneComplement", () => thm_store.get("IN_PlaneComplement")),
+              @readable.Thm("SUBSET", () => @sets.thm("SUBSET")),
             ],
           ),
         ),
@@ -5300,7 +4658,7 @@ fn step_210() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("l_line"),
-              @readable.Thm("SameSideReflexive", () => samesidereflexive()),
+              @readable.Thm("SameSideReflexive", () => thm_store.get("SameSideReflexive")),
               @readable.Label("Hdef"),
             ],
           ),
@@ -5312,7 +4670,7 @@ fn step_210() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("MEMBER_NOT_EMPTY", () => @sets.member_not_empty()),
+              @readable.Thm("MEMBER_NOT_EMPTY", () => @sets.thm("MEMBER_NOT_EMPTY")),
             ],
           ),
         ),
@@ -5335,8 +4693,8 @@ fn step_210() -> Unit raise {
                   [
                     @readable.Label("l_line"),
                     @readable.Prev,
-                    @readable.Thm("SameSideSymmetric", () => samesidesymmetric()),
-                    @readable.Thm("SameSideTransitive", () => samesidetransitive()),
+                    @readable.Thm("SameSideSymmetric", () => thm_store.get("SameSideSymmetric")),
+                    @readable.Thm("SameSideTransitive", () => thm_store.get("SameSideTransitive")),
                   ],
                 ),
               ),
@@ -5348,8 +4706,8 @@ fn step_210() -> Unit raise {
                   [
                     @readable.Prev,
                     @readable.Label("PXQ"),
-                    @readable.Thm("SameSide_DEF", () => sameside_def()),
-                    @readable.Thm("NOTIN", () => notin()),
+                    @readable.Thm("SameSide_DEF", () => thm_store.get("SameSide_DEF")),
+                    @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
                   ],
                 ),
               ),
@@ -5360,9 +4718,9 @@ fn step_210() -> Unit raise {
                   @readable.fol,
                   [
                     @readable.Label("PXQ"),
-                    @readable.Thm("IntervalsAreConvex", () => intervalsareconvex()),
-                    @readable.Thm("B1'", () => b1_p()),
-                    @readable.Thm("SUBSET", () => @sets.subset()),
+                    @readable.Thm("IntervalsAreConvex", () => thm_store.get("IntervalsAreConvex")),
+                    @readable.Thm("B1'", () => thm_store.get("B1'")),
+                    @readable.Thm("SUBSET", () => @sets.thm("SUBSET")),
                   ],
                 ),
               ),
@@ -5374,9 +4732,9 @@ fn step_210() -> Unit raise {
                   [
                     @readable.Label("l_line"),
                     @readable.Prev,
-                    @readable.Thm("SUBSET", () => @sets.subset()),
+                    @readable.Thm("SUBSET", () => @sets.thm("SUBSET")),
                     @readable.Label("Psim_lQ"),
-                    @readable.Thm("SameSide_DEF", () => sameside_def()),
+                    @readable.Thm("SameSide_DEF", () => thm_store.get("SameSide_DEF")),
                   ],
                 ),
               ),
@@ -5392,7 +4750,7 @@ fn step_210() -> Unit raise {
                     @readable.Prev,
                     @readable.Label("Psim_lQ"),
                     @readable.Label("PQinH"),
-                    @readable.Thm("SameSideTransitive", () => samesidetransitive()),
+                    @readable.Thm("SameSideTransitive", () => thm_store.get("SameSideTransitive")),
                   ],
                 ),
               ),
@@ -5409,19 +4767,13 @@ fn step_210() -> Unit raise {
             @readable.Label("Hnonempty"),
             @readable.Label("Hsub"),
             @readable.Prev,
-            @readable.Thm("SUBSET", () => @sets.subset()),
-            @readable.Thm("CONVEX", () => convex()),
+            @readable.Thm("SUBSET", () => @sets.thm("SUBSET")),
+            @readable.Thm("CONVEX", () => thm_store.get("CONVEX")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `HalfPlaneConvexNonempty`
-pub fn halfplaneconvexnonempty() -> @kernel.Thm {
-  thm_store.get("HalfPlaneConvexNonempty")
 }
 
 ///|
@@ -5440,7 +4792,7 @@ fn step_214() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("l_line"),
-              @readable.Thm("ExistsPointOffLine", () => existspointoffline()),
+              @readable.Thm("ExistsPointOffLine", () => thm_store.get("ExistsPointOffLine")),
             ],
           ),
         ),
@@ -5452,9 +4804,9 @@ fn step_214() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("l_line"),
-              @readable.Thm("I2", () => i2()),
+              @readable.Thm("I2", () => thm_store.get("I2")),
               @readable.Prev,
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -5466,8 +4818,8 @@ fn step_214() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("B2'", () => b2_p()),
-              @readable.Thm("B1'", () => b1_p()),
+              @readable.Thm("B2'", () => thm_store.get("B2'")),
+              @readable.Thm("B1'", () => thm_store.get("B1'")),
             ],
           ),
         ),
@@ -5480,10 +4832,10 @@ fn step_214() -> Unit raise {
               @readable.Prev,
               @readable.Label("l_line"),
               @readable.Label("El"),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
               @readable.Label("notAl"),
-              @readable.Thm("NonCollinearRaa", () => noncollinearraa()),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("NonCollinearRaa", () => thm_store.get("NonCollinearRaa")),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
             ],
           ),
         ),
@@ -5496,7 +4848,7 @@ fn step_214() -> Unit raise {
               @readable.Label("l_line"),
               @readable.Label("El"),
               @readable.Label("AEB"),
-              @readable.Thm("SameSide_DEF", () => sameside_def()),
+              @readable.Thm("SameSide_DEF", () => thm_store.get("SameSide_DEF")),
             ],
           ),
         ),
@@ -5511,7 +4863,7 @@ fn step_214() -> Unit raise {
           "H12def",
           @readable.by(
             @readable.simplify,
-            [@readable.Thm("IN_ELIM_THM", () => @sets.in_elim_thm()), @readable.Prev],
+            [@readable.Thm("IN_ELIM_THM", () => @sets.thm("IN_ELIM_THM")), @readable.Prev],
           ),
         ),
         @readable.have(
@@ -5532,8 +4884,8 @@ fn step_214() -> Unit raise {
                   @readable.fol,
                   [
                     @readable.Prev,
-                    @readable.Thm("MEMBER_NOT_EMPTY", () => @sets.member_not_empty()),
-                    @readable.Thm("IN_INTER", () => @sets.in_inter()),
+                    @readable.Thm("MEMBER_NOT_EMPTY", () => @sets.thm("MEMBER_NOT_EMPTY")),
+                    @readable.Thm("IN_INTER", () => @sets.thm("IN_INTER")),
                   ],
                 ),
               ),
@@ -5552,8 +4904,8 @@ fn step_214() -> Unit raise {
                     @readable.Prev,
                     @readable.Label("notAl"),
                     @readable.Label("notBl"),
-                    @readable.Thm("SameSideSymmetric", () => samesidesymmetric()),
-                    @readable.Thm("SameSideTransitive", () => samesidetransitive()),
+                    @readable.Thm("SameSideSymmetric", () => thm_store.get("SameSideSymmetric")),
+                    @readable.Thm("SameSideTransitive", () => thm_store.get("SameSideTransitive")),
                   ],
                 ),
               ),
@@ -5571,7 +4923,7 @@ fn step_214() -> Unit raise {
               @readable.Label("notAl"),
               @readable.Label("notBl"),
               @readable.Label("H12sets"),
-              @readable.Thm("HalfPlaneConvexNonempty", () => halfplaneconvexnonempty()),
+              @readable.Thm("HalfPlaneConvexNonempty", () => thm_store.get("HalfPlaneConvexNonempty")),
             ],
           ),
         ),
@@ -5582,7 +4934,7 @@ fn step_214() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H12convex_nonempty"),
-              @readable.Thm("UNION_SUBSET", () => @sets.union_subset()),
+              @readable.Thm("UNION_SUBSET", () => @sets.thm("UNION_SUBSET")),
             ],
           ),
         ),
@@ -5599,7 +4951,7 @@ fn step_214() -> Unit raise {
                   @readable.fol,
                   [
                     @readable.Prev,
-                    @readable.Thm("IN_PlaneComplement", () => in_planecomplement()),
+                    @readable.Thm("IN_PlaneComplement", () => thm_store.get("IN_PlaneComplement")),
                   ],
                 ),
               ),
@@ -5614,7 +4966,7 @@ fn step_214() -> Unit raise {
                     @readable.Label("notBl"),
                     @readable.Prev,
                     @readable.Label("Ansim_lB"),
-                    @readable.Thm("AtMost2Sides", () => atmost2sides()),
+                    @readable.Thm("AtMost2Sides", () => thm_store.get("AtMost2Sides")),
                   ],
                 ),
               ),
@@ -5624,7 +4976,7 @@ fn step_214() -> Unit raise {
                   @readable.Label("notCl"),
                   @readable.Prev,
                   @readable.Label("H12def"),
-                  @readable.Thm("IN_UNION", () => @sets.in_union()),
+                  @readable.Thm("IN_UNION", () => @sets.thm("IN_UNION")),
                 ],
               ),
             ],
@@ -5635,7 +4987,7 @@ fn step_214() -> Unit raise {
           "",
           @readable.by(
             @readable.fol,
-            [@readable.Prev, @readable.Thm("SUBSET", () => @sets.subset())],
+            [@readable.Prev, @readable.Thm("SUBSET", () => @sets.thm("SUBSET"))],
           ),
         ),
         @readable.have(
@@ -5646,7 +4998,7 @@ fn step_214() -> Unit raise {
             [
               @readable.Label("H12sub"),
               @readable.Prev,
-              @readable.Thm("SUBSET_ANTISYM", () => @sets.subset_antisym()),
+              @readable.Thm("SUBSET_ANTISYM", () => @sets.thm("SUBSET_ANTISYM")),
             ],
           ),
         ),
@@ -5664,7 +5016,7 @@ fn step_214() -> Unit raise {
                   [
                     @readable.Prev,
                     @readable.Label("H12def"),
-                    @readable.Thm("IN", () => @sets.in_()),
+                    @readable.Thm("IN", () => @sets.thm("IN")),
                   ],
                 ),
               ),
@@ -5674,10 +5026,10 @@ fn step_214() -> Unit raise {
                   @readable.Label("l_line"),
                   @readable.Prev,
                   @readable.Label("notAl"),
-                  @readable.Thm("SameSideSymmetric", () => samesidesymmetric()),
+                  @readable.Thm("SameSideSymmetric", () => thm_store.get("SameSideSymmetric")),
                   @readable.Label("notBl"),
                   @readable.Label("Ansim_lB"),
-                  @readable.Thm("SameSideTransitive", () => samesidetransitive()),
+                  @readable.Thm("SameSideTransitive", () => thm_store.get("SameSideTransitive")),
                 ],
               ),
             ],
@@ -5698,12 +5050,6 @@ fn step_214() -> Unit raise {
 }
 
 ///|
-/// `PlaneSeparation`
-pub fn planeseparation() -> @kernel.Thm {
-  thm_store.get("PlaneSeparation")
-}
-
-///|
 /// TetralateralSymmetry
 fn step_218() -> Unit raise {
   thm_store.set("TetralateralSymmetry", @readable.prove(
@@ -5718,8 +5064,8 @@ fn step_218() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("Tetralateral_DEF", () => tetralateral_def()),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("Tetralateral_DEF", () => thm_store.get("Tetralateral_DEF")),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
             ],
           ),
         ),
@@ -5728,25 +5074,19 @@ fn step_218() -> Unit raise {
           [
             @readable.Label("H1"),
             @readable.Prev,
-            @readable.Thm("Tetralateral_DEF", () => tetralateral_def()),
+            @readable.Thm("Tetralateral_DEF", () => thm_store.get("Tetralateral_DEF")),
           ],
         ),
         @readable.by(
           @readable.fol,
           [
             @readable.Label("H1"),
-            @readable.Thm("Tetralateral_DEF", () => tetralateral_def()),
+            @readable.Thm("Tetralateral_DEF", () => thm_store.get("Tetralateral_DEF")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `TetralateralSymmetry`
-pub fn tetralateralsymmetry() -> @kernel.Thm {
-  thm_store.get("TetralateralSymmetry")
 }
 
 ///|
@@ -5770,9 +5110,9 @@ fn step_220() -> Unit raise {
                   @readable.fol,
                   [
                     @readable.Label("H1"),
-                    @readable.Thm("Tetralateral_DEF", () => tetralateral_def()),
+                    @readable.Thm("Tetralateral_DEF", () => thm_store.get("Tetralateral_DEF")),
                     @readable.Prev,
-                    @readable.Thm("B1'", () => b1_p()),
+                    @readable.Thm("B1'", () => thm_store.get("B1'")),
                   ],
                 ),
               ),
@@ -5783,11 +5123,11 @@ fn step_220() -> Unit raise {
                   @readable.fol,
                   [
                     @readable.Prev,
-                    @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
-                    @readable.Thm("B1'", () => b1_p()),
+                    @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
+                    @readable.Thm("B1'", () => thm_store.get("B1'")),
                     @readable.Thm(
                       "NoncollinearityExtendsToLine",
-                      () => noncollinearityextendstoline(),
+                      () => thm_store.get("NoncollinearityExtendsToLine"),
                     ),
                   ],
                 ),
@@ -5796,8 +5136,8 @@ fn step_220() -> Unit raise {
                 @readable.fol,
                 [
                   @readable.Prev,
-                  @readable.Thm("B1'", () => b1_p()),
-                  @readable.Thm("NOTIN", () => notin()),
+                  @readable.Thm("B1'", () => thm_store.get("B1'")),
+                  @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
                 ],
               ),
             ],
@@ -5807,18 +5147,12 @@ fn step_220() -> Unit raise {
           @readable.fol,
           [
             @readable.Prev,
-            @readable.Thm("DisjointOneNotOther", () => disjointonenotother()),
+            @readable.Thm("DisjointOneNotOther", () => thm_store.get("DisjointOneNotOther")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `EasyEmptyIntersectionsTetralateralHelp`
-pub fn easyemptyintersectionstetralateralhelp() -> @kernel.Thm {
-  thm_store.get("EasyEmptyIntersectionsTetralateralHelp")
 }
 
 ///|
@@ -5836,7 +5170,7 @@ fn step_221() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("TetralateralSymmetry", () => tetralateralsymmetry()),
+              @readable.Thm("TetralateralSymmetry", () => thm_store.get("TetralateralSymmetry")),
             ],
           ),
         ),
@@ -5847,19 +5181,13 @@ fn step_221() -> Unit raise {
             @readable.Prev,
             @readable.Thm(
               "EasyEmptyIntersectionsTetralateralHelp",
-              () => easyemptyintersectionstetralateralhelp(),
+              () => thm_store.get("EasyEmptyIntersectionsTetralateralHelp"),
             ),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `EasyEmptyIntersectionsTetralateral`
-pub fn easyemptyintersectionstetralateral() -> @kernel.Thm {
-  thm_store.get("EasyEmptyIntersectionsTetralateral")
 }
 
 ///|
@@ -5884,7 +5212,7 @@ fn step_224() -> Unit raise {
             [
               @readable.Prev,
               @readable.Label("a_line"),
-              @readable.Thm("SameSide_DEF", () => sameside_def()),
+              @readable.Thm("SameSide_DEF", () => thm_store.get("SameSide_DEF")),
             ],
           ),
         ),
@@ -5896,9 +5224,9 @@ fn step_224() -> Unit raise {
             [
               @readable.Label("c_line"),
               @readable.Prev,
-              @readable.Thm("BetweenLinear", () => betweenlinear()),
+              @readable.Thm("BetweenLinear", () => thm_store.get("BetweenLinear")),
               @readable.Label("a_line"),
-              @readable.Thm("Collinear_DEF", () => collinear_def()),
+              @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
             ],
           ),
         ),
@@ -5909,8 +5237,8 @@ fn step_224() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("Quadrilateral_DEF", () => quadrilateral_def()),
-              @readable.Thm("Tetralateral_DEF", () => tetralateral_def()),
+              @readable.Thm("Quadrilateral_DEF", () => thm_store.get("Quadrilateral_DEF")),
+              @readable.Thm("Tetralateral_DEF", () => thm_store.get("Tetralateral_DEF")),
             ],
           ),
         ),
@@ -5922,8 +5250,8 @@ fn step_224() -> Unit raise {
             [
               @readable.Prev,
               @readable.Label("c_line"),
-              @readable.Thm("Collinear_DEF", () => collinear_def()),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
               @readable.Label("Gc"),
             ],
           ),
@@ -5936,7 +5264,7 @@ fn step_224() -> Unit raise {
             [
               @readable.Label("quadABCD"),
               @readable.Label("CGD"),
-              @readable.Thm("DisjointOneNotOther", () => disjointonenotother()),
+              @readable.Thm("DisjointOneNotOther", () => thm_store.get("DisjointOneNotOther")),
             ],
           ),
         ),
@@ -5949,9 +5277,9 @@ fn step_224() -> Unit raise {
               @readable.Label("Distinct"),
               @readable.Label("Gc"),
               @readable.Prev,
-              @readable.Thm("IN_Ray", () => in_ray()),
-              @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-              @readable.Thm("IN_SING", () => @sets.in_sing()),
+              @readable.Thm("IN_Ray", () => thm_store.get("IN_Ray")),
+              @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+              @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
             ],
           ),
         ),
@@ -5962,18 +5290,12 @@ fn step_224() -> Unit raise {
             @readable.Label("Gc"),
             @readable.Label("Distinct"),
             @readable.Prev,
-            @readable.Thm("RaySameSide", () => raysameside()),
+            @readable.Thm("RaySameSide", () => thm_store.get("RaySameSide")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `SegmentSameSideOppositeLine`
-pub fn segmentsamesideoppositeline() -> @kernel.Thm {
-  thm_store.get("SegmentSameSideOppositeLine")
 }
 
 ///|
@@ -5991,7 +5313,7 @@ fn step_226() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("Tetralateral_DEF", () => tetralateral_def()),
+              @readable.Thm("Tetralateral_DEF", () => thm_store.get("Tetralateral_DEF")),
             ],
           ),
         ),
@@ -6001,7 +5323,7 @@ fn step_226() -> Unit raise {
           "a_line",
           @readable.by(
             @readable.fol,
-            [@readable.Label("TetraABCD"), @readable.Thm("I1", () => i1())],
+            [@readable.Label("TetraABCD"), @readable.Thm("I1", () => thm_store.get("I1"))],
           ),
         ),
         @readable.consider(
@@ -6010,7 +5332,7 @@ fn step_226() -> Unit raise {
           "b_line",
           @readable.by(
             @readable.fol,
-            [@readable.Label("TetraABCD"), @readable.Thm("I1", () => i1())],
+            [@readable.Label("TetraABCD"), @readable.Thm("I1", () => thm_store.get("I1"))],
           ),
         ),
         @readable.consider(
@@ -6019,7 +5341,7 @@ fn step_226() -> Unit raise {
           "d_line",
           @readable.by(
             @readable.fol,
-            [@readable.Label("TetraABCD"), @readable.Thm("I1", () => i1())],
+            [@readable.Label("TetraABCD"), @readable.Thm("I1", () => thm_store.get("I1"))],
           ),
         ),
         @readable.have(
@@ -6030,8 +5352,8 @@ fn step_226() -> Unit raise {
             [
               @readable.Label("b_line"),
               @readable.Label("a_line"),
-              @readable.Thm("BetweenLinear", () => betweenlinear()),
-              @readable.Thm("SUBSET", () => @sets.subset()),
+              @readable.Thm("BetweenLinear", () => thm_store.get("BetweenLinear")),
+              @readable.Thm("SUBSET", () => @sets.thm("SUBSET")),
             ],
           ),
         ),
@@ -6045,7 +5367,7 @@ fn step_226() -> Unit raise {
               @readable.Label("a_line"),
               @readable.Label("b_line"),
               @readable.Label("d_line"),
-              @readable.Thm("InteriorUse", () => interioruse()),
+              @readable.Thm("InteriorUse", () => thm_store.get("InteriorUse")),
             ],
           ),
         ),
@@ -6057,9 +5379,9 @@ fn step_226() -> Unit raise {
             [
               @readable.Prev,
               @readable.Label("b_line"),
-              @readable.Thm("SameSide_DEF", () => sameside_def()),
-              @readable.Thm("IN_INTER", () => @sets.in_inter()),
-              @readable.Thm("MEMBER_NOT_EMPTY", () => @sets.member_not_empty()),
+              @readable.Thm("SameSide_DEF", () => thm_store.get("SameSide_DEF")),
+              @readable.Thm("IN_INTER", () => @sets.thm("IN_INTER")),
+              @readable.Thm("MEMBER_NOT_EMPTY", () => @sets.thm("MEMBER_NOT_EMPTY")),
             ],
           ),
         ),
@@ -6069,21 +5391,15 @@ fn step_226() -> Unit raise {
             @readable.Label("H1"),
             @readable.Label("BCbABa"),
             @readable.Prev,
-            @readable.Thm("INTER_TENSOR", () => inter_tensor()),
-            @readable.Thm("SUBSET_REFL", () => @sets.subset_refl()),
-            @readable.Thm("SUBSET_EMPTY", () => @sets.subset_empty()),
-            @readable.Thm("Quadrilateral_DEF", () => quadrilateral_def()),
+            @readable.Thm("INTER_TENSOR", () => thm_store.get("INTER_TENSOR")),
+            @readable.Thm("SUBSET_REFL", () => @sets.thm("SUBSET_REFL")),
+            @readable.Thm("SUBSET_EMPTY", () => @sets.thm("SUBSET_EMPTY")),
+            @readable.Thm("Quadrilateral_DEF", () => thm_store.get("Quadrilateral_DEF")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `ConvexImpliesQuad`
-pub fn conveximpliesquad() -> @kernel.Thm {
-  thm_store.get("ConvexImpliesQuad")
 }
 
 ///|
@@ -6103,10 +5419,10 @@ fn step_227() -> Unit raise {
               @readable.Label("BCDncol"),
               @readable.Thm(
                 "NonCollinearImpliesDistinct",
-                () => noncollinearimpliesdistinct(),
+                () => thm_store.get("NonCollinearImpliesDistinct"),
               ),
               @readable.Label("DiagInt"),
-              @readable.Thm("B1'", () => b1_p()),
+              @readable.Thm("B1'", () => thm_store.get("B1'")),
             ],
           ),
         ),
@@ -6115,7 +5431,7 @@ fn step_227() -> Unit raise {
           "Gcols",
           @readable.by(
             @readable.fol,
-            [@readable.Label("DiagInt"), @readable.Thm("B1'", () => b1_p())],
+            [@readable.Label("DiagInt"), @readable.Thm("B1'", () => thm_store.get("B1'"))],
           ),
         ),
         @readable.have(
@@ -6125,12 +5441,12 @@ fn step_227() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("BCDncol"),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
               @readable.Label("Distinct"),
               @readable.Label("Gcols"),
               @readable.Thm(
                 "NoncollinearityExtendsToLine",
-                () => noncollinearityextendstoline(),
+                () => thm_store.get("NoncollinearityExtendsToLine"),
               ),
             ],
           ),
@@ -6142,12 +5458,12 @@ fn step_227() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
               @readable.Label("Distinct"),
               @readable.Label("Gcols"),
               @readable.Thm(
                 "NoncollinearityExtendsToLine",
-                () => noncollinearityextendstoline(),
+                () => thm_store.get("NoncollinearityExtendsToLine"),
               ),
             ],
           ),
@@ -6160,12 +5476,12 @@ fn step_227() -> Unit raise {
             [
               @readable.Label("Gncols"),
               @readable.Prev,
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
               @readable.Label("Distinct"),
               @readable.Label("Gcols"),
               @readable.Thm(
                 "NoncollinearityExtendsToLine",
-                () => noncollinearityextendstoline(),
+                () => thm_store.get("NoncollinearityExtendsToLine"),
               ),
             ],
           ),
@@ -6177,12 +5493,12 @@ fn step_227() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
               @readable.Label("Distinct"),
               @readable.Label("Gcols"),
               @readable.Thm(
                 "NoncollinearityExtendsToLine",
-                () => noncollinearityextendstoline(),
+                () => thm_store.get("NoncollinearityExtendsToLine"),
               ),
             ],
           ),
@@ -6196,7 +5512,7 @@ fn step_227() -> Unit raise {
               @readable.Label("DABncol"),
               @readable.Thm(
                 "NonCollinearImpliesDistinct",
-                () => noncollinearimpliesdistinct(),
+                () => thm_store.get("NonCollinearImpliesDistinct"),
               ),
             ],
           ),
@@ -6213,7 +5529,7 @@ fn step_227() -> Unit raise {
               @readable.Label("CDAncol"),
               @readable.Label("DABncol"),
               @readable.Label("ABCncol"),
-              @readable.Thm("Tetralateral_DEF", () => tetralateral_def()),
+              @readable.Thm("Tetralateral_DEF", () => thm_store.get("Tetralateral_DEF")),
             ],
           ),
         ),
@@ -6224,8 +5540,8 @@ fn step_227() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("DiagInt"),
-              @readable.Thm("B1'", () => b1_p()),
-              @readable.Thm("IntervalRayEZ", () => intervalrayez()),
+              @readable.Thm("B1'", () => thm_store.get("B1'")),
+              @readable.Thm("IntervalRayEZ", () => thm_store.get("IntervalRayEZ")),
             ],
           ),
         ),
@@ -6240,8 +5556,8 @@ fn step_227() -> Unit raise {
               @readable.Label("DABncol"),
               @readable.Label("ABCncol"),
               @readable.Label("DiagInt"),
-              @readable.Thm("B1'", () => b1_p()),
-              @readable.Thm("ConverseCrossbar", () => conversecrossbar()),
+              @readable.Thm("B1'", () => thm_store.get("B1'")),
+              @readable.Thm("ConverseCrossbar", () => thm_store.get("ConverseCrossbar")),
             ],
           ),
         ),
@@ -6253,7 +5569,7 @@ fn step_227() -> Unit raise {
             [
               @readable.Prev,
               @readable.Label("ArCG"),
-              @readable.Thm("WholeRayInterior", () => wholerayinterior()),
+              @readable.Thm("WholeRayInterior", () => thm_store.get("WholeRayInterior")),
             ],
           ),
         ),
@@ -6262,19 +5578,13 @@ fn step_227() -> Unit raise {
           [
             @readable.Label("TetraABCD"),
             @readable.Prev,
-            @readable.Thm("ConvexImpliesQuad", () => conveximpliesquad()),
-            @readable.Thm("ConvexQuad_DEF", () => convexquad_def()),
+            @readable.Thm("ConvexImpliesQuad", () => thm_store.get("ConvexImpliesQuad")),
+            @readable.Thm("ConvexQuad_DEF", () => thm_store.get("ConvexQuad_DEF")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `DiagonalsIntersectImpliesConvexQuad`
-pub fn diagonalsintersectimpliesconvexquad() -> @kernel.Thm {
-  thm_store.get("DiagonalsIntersectImpliesConvexQuad")
 }
 
 ///|
@@ -6292,7 +5602,7 @@ fn step_230() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("Tetralateral_DEF", () => tetralateral_def()),
+              @readable.Thm("Tetralateral_DEF", () => thm_store.get("Tetralateral_DEF")),
             ],
           ),
         ),
@@ -6305,7 +5615,7 @@ fn step_230() -> Unit raise {
             [
               @readable.Label("H3"),
               @readable.Label("m_line"),
-              @readable.Thm("SameSide_DEF", () => sameside_def()),
+              @readable.Thm("SameSide_DEF", () => thm_store.get("SameSide_DEF")),
             ],
           ),
         ),
@@ -6317,7 +5627,7 @@ fn step_230() -> Unit raise {
             [
               @readable.Label("l_line"),
               @readable.Prev,
-              @readable.Thm("BetweenLinear", () => betweenlinear()),
+              @readable.Thm("BetweenLinear", () => thm_store.get("BetweenLinear")),
             ],
           ),
         ),
@@ -6330,8 +5640,8 @@ fn step_230() -> Unit raise {
               @readable.Label("TetraABCD"),
               @readable.Label("m_line"),
               @readable.Label("l_line"),
-              @readable.Thm("Collinear_DEF", () => collinear_def()),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -6343,11 +5653,11 @@ fn step_230() -> Unit raise {
             [
               @readable.Prev,
               @readable.Label("l_line"),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
               @readable.Label("m_line"),
               @readable.Label("Gl"),
-              @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-              @readable.Thm("IN_SING", () => @sets.in_sing()),
+              @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+              @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
             ],
           ),
         ),
@@ -6362,7 +5672,7 @@ fn step_230() -> Unit raise {
               @readable.Prev,
               @readable.Label("Gl"),
               @readable.Label("AGC"),
-              @readable.Thm("I1Uniqueness", () => i1uniqueness()),
+              @readable.Thm("I1Uniqueness", () => thm_store.get("I1Uniqueness")),
             ],
           ),
         ),
@@ -6377,8 +5687,8 @@ fn step_230() -> Unit raise {
               @readable.Prev,
               @readable.Label("BDm_G"),
               @readable.Label("H2"),
-              @readable.Thm("EquivIntersection", () => equivintersection()),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("EquivIntersection", () => thm_store.get("EquivIntersection")),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -6387,23 +5697,17 @@ fn step_230() -> Unit raise {
           [
             @readable.Label("AGC"),
             @readable.Prev,
-            @readable.Thm("IN_INTER", () => @sets.in_inter()),
+            @readable.Thm("IN_INTER", () => @sets.thm("IN_INTER")),
             @readable.Label("TetraABCD"),
             @readable.Thm(
               "DiagonalsIntersectImpliesConvexQuad",
-              () => diagonalsintersectimpliesconvexquad(),
+              () => thm_store.get("DiagonalsIntersectImpliesConvexQuad"),
             ),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `DoubleNotSimImpliesDiagonalsIntersect`
-pub fn doublenotsimimpliesdiagonalsintersect() -> @kernel.Thm {
-  thm_store.get("DoubleNotSimImpliesDiagonalsIntersect")
 }
 
 ///|
@@ -6421,8 +5725,8 @@ fn step_232() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("ConvQuadABCD"),
-              @readable.Thm("ConvexQuad_DEF", () => convexquad_def()),
-              @readable.Thm("Quadrilateral_DEF", () => quadrilateral_def()),
+              @readable.Thm("ConvexQuad_DEF", () => thm_store.get("ConvexQuad_DEF")),
+              @readable.Thm("Quadrilateral_DEF", () => thm_store.get("Quadrilateral_DEF")),
             ],
           ),
         ),
@@ -6435,7 +5739,7 @@ fn step_232() -> Unit raise {
               @readable.Label("convquadABCD"),
               @readable.Label("l_line"),
               @readable.Label("m_line"),
-              @readable.Thm("InteriorOpposite", () => interioropposite()),
+              @readable.Thm("InteriorOpposite", () => thm_store.get("InteriorOpposite")),
             ],
           ),
         ),
@@ -6452,7 +5756,7 @@ fn step_232() -> Unit raise {
               @readable.Label("opp_sides"),
               @readable.Thm(
                 "DoubleNotSimImpliesDiagonalsIntersect",
-                () => doublenotsimimpliesdiagonalsintersect(),
+                () => thm_store.get("DoubleNotSimImpliesDiagonalsIntersect"),
               ),
             ],
           ),
@@ -6464,9 +5768,9 @@ fn step_232() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("IN_INTER", () => @sets.in_inter()),
-              @readable.Thm("B1'", () => b1_p()),
-              @readable.Thm("MEMBER_NOT_EMPTY", () => @sets.member_not_empty()),
+              @readable.Thm("IN_INTER", () => @sets.thm("IN_INTER")),
+              @readable.Thm("B1'", () => thm_store.get("B1'")),
+              @readable.Thm("MEMBER_NOT_EMPTY", () => @sets.thm("MEMBER_NOT_EMPTY")),
             ],
           ),
         ),
@@ -6477,7 +5781,7 @@ fn step_232() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("Quadrilateral_DEF", () => quadrilateral_def()),
+              @readable.Thm("Quadrilateral_DEF", () => thm_store.get("Quadrilateral_DEF")),
             ],
           ),
         ),
@@ -6488,12 +5792,6 @@ fn step_232() -> Unit raise {
       ],
     ),
   ))
-}
-
-///|
-/// `ConvexQuadImpliesDiagonalsIntersect`
-pub fn convexquadimpliesdiagonalsintersect() -> @kernel.Thm {
-  thm_store.get("ConvexQuadImpliesDiagonalsIntersect")
 }
 
 ///|
@@ -6511,7 +5809,7 @@ fn step_235() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("Tetralateral_DEF", () => tetralateral_def()),
+              @readable.Thm("Tetralateral_DEF", () => thm_store.get("Tetralateral_DEF")),
             ],
           ),
         ),
@@ -6521,7 +5819,7 @@ fn step_235() -> Unit raise {
           "ad_line",
           @readable.by(
             @readable.fol,
-            [@readable.Label("TetraABCD"), @readable.Thm("I1", () => i1())],
+            [@readable.Label("TetraABCD"), @readable.Thm("I1", () => thm_store.get("I1"))],
           ),
         ),
         @readable.consider(
@@ -6530,7 +5828,7 @@ fn step_235() -> Unit raise {
           "lm_line",
           @readable.by(
             @readable.fol,
-            [@readable.Label("TetraABCD"), @readable.Thm("I1", () => i1())],
+            [@readable.Label("TetraABCD"), @readable.Thm("I1", () => thm_store.get("I1"))],
           ),
         ),
         @readable.have(
@@ -6542,9 +5840,9 @@ fn step_235() -> Unit raise {
               @readable.Label("TetraABCD"),
               @readable.Label("ad_line"),
               @readable.Label("lm_line"),
-              @readable.Thm("Collinear_DEF", () => collinear_def()),
-              @readable.Thm("NOTIN", () => notin()),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
             ],
           ),
         ),
@@ -6556,9 +5854,9 @@ fn step_235() -> Unit raise {
             [
               @readable.Label("CintDAB"),
               @readable.Label("lm_line"),
-              @readable.Thm("InteriorOpposite", () => interioropposite()),
+              @readable.Thm("InteriorOpposite", () => thm_store.get("InteriorOpposite")),
               @readable.Prev,
-              @readable.Thm("SameSideSymmetric", () => samesidesymmetric()),
+              @readable.Thm("SameSideSymmetric", () => thm_store.get("SameSideSymmetric")),
             ],
           ),
         ),
@@ -6573,7 +5871,7 @@ fn step_235() -> Unit raise {
               @readable.Label("Bsim_lD"),
               @readable.Thm(
                 "DoubleNotSimImpliesDiagonalsIntersect",
-                () => doublenotsimimpliesdiagonalsintersect(),
+                () => thm_store.get("DoubleNotSimImpliesDiagonalsIntersect"),
               ),
             ],
           ),
@@ -6587,7 +5885,7 @@ fn step_235() -> Unit raise {
               @readable.Label("lm_line"),
               @readable.Prev,
               @readable.Label("tetra'"),
-              @readable.Thm("SameSideSymmetric", () => samesidesymmetric()),
+              @readable.Thm("SameSideSymmetric", () => thm_store.get("SameSideSymmetric")),
             ],
           ),
         ),
@@ -6599,7 +5897,7 @@ fn step_235() -> Unit raise {
             [
               @readable.Label("ad_line"),
               @readable.Label("CintDAB"),
-              @readable.Thm("InteriorUse", () => interioruse()),
+              @readable.Thm("InteriorUse", () => thm_store.get("InteriorUse")),
             ],
           ),
         ),
@@ -6614,7 +5912,7 @@ fn step_235() -> Unit raise {
               @readable.Label("lm_line"),
               @readable.Label("Csim_mA"),
               @readable.Prev,
-              @readable.Thm("IN_InteriorAngle", () => in_interiorangle()),
+              @readable.Thm("IN_InteriorAngle", () => thm_store.get("IN_InteriorAngle")),
             ],
           ),
         ),
@@ -6623,18 +5921,12 @@ fn step_235() -> Unit raise {
           [
             @readable.Label("CintDAB"),
             @readable.Prev,
-            @readable.Thm("IN_InteriorTriangle", () => in_interiortriangle()),
+            @readable.Thm("IN_InteriorTriangle", () => thm_store.get("IN_InteriorTriangle")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `FourChoicesTetralateralHelp`
-pub fn fourchoicestetralateralhelp_v1() -> @kernel.Thm {
-  thm_store.get("FourChoicesTetralateralHelp#v1")
 }
 
 ///|
@@ -6652,7 +5944,7 @@ fn step_237() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("Tetralateral_DEF", () => tetralateral_def()),
+              @readable.Thm("Tetralateral_DEF", () => thm_store.get("Tetralateral_DEF")),
             ],
           ),
         ),
@@ -6662,7 +5954,7 @@ fn step_237() -> Unit raise {
           "ad_line",
           @readable.by(
             @readable.fol,
-            [@readable.Label("TetraABCD"), @readable.Thm("I1", () => i1())],
+            [@readable.Label("TetraABCD"), @readable.Thm("I1", () => thm_store.get("I1"))],
           ),
         ),
         @readable.consider(
@@ -6671,7 +5963,7 @@ fn step_237() -> Unit raise {
           "lm_line",
           @readable.by(
             @readable.fol,
-            [@readable.Label("TetraABCD"), @readable.Thm("I1", () => i1())],
+            [@readable.Label("TetraABCD"), @readable.Thm("I1", () => thm_store.get("I1"))],
           ),
         ),
         @readable.have(
@@ -6683,9 +5975,9 @@ fn step_237() -> Unit raise {
               @readable.Label("TetraABCD"),
               @readable.Label("ad_line"),
               @readable.Label("lm_line"),
-              @readable.Thm("Collinear_DEF", () => collinear_def()),
-              @readable.Thm("NOTIN", () => notin()),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
             ],
           ),
         ),
@@ -6697,9 +5989,9 @@ fn step_237() -> Unit raise {
             [
               @readable.Label("CintDAB"),
               @readable.Label("lm_line"),
-              @readable.Thm("InteriorOpposite", () => interioropposite()),
+              @readable.Thm("InteriorOpposite", () => thm_store.get("InteriorOpposite")),
               @readable.Prev,
-              @readable.Thm("SameSideSymmetric", () => samesidesymmetric()),
+              @readable.Thm("SameSideSymmetric", () => thm_store.get("SameSideSymmetric")),
             ],
           ),
         ),
@@ -6714,7 +6006,7 @@ fn step_237() -> Unit raise {
               @readable.Label("Bsim_lD"),
               @readable.Thm(
                 "DoubleNotSimImpliesDiagonalsIntersect",
-                () => doublenotsimimpliesdiagonalsintersect(),
+                () => thm_store.get("DoubleNotSimImpliesDiagonalsIntersect"),
               ),
             ],
           ),
@@ -6728,7 +6020,7 @@ fn step_237() -> Unit raise {
               @readable.Label("lm_line"),
               @readable.Prev,
               @readable.Label("tetra'"),
-              @readable.Thm("SameSideSymmetric", () => samesidesymmetric()),
+              @readable.Thm("SameSideSymmetric", () => thm_store.get("SameSideSymmetric")),
             ],
           ),
         ),
@@ -6740,7 +6032,7 @@ fn step_237() -> Unit raise {
             [
               @readable.Label("ad_line"),
               @readable.Label("CintDAB"),
-              @readable.Thm("InteriorUse", () => interioruse()),
+              @readable.Thm("InteriorUse", () => thm_store.get("InteriorUse")),
             ],
           ),
         ),
@@ -6755,7 +6047,7 @@ fn step_237() -> Unit raise {
               @readable.Label("lm_line"),
               @readable.Label("Csim_mA"),
               @readable.Prev,
-              @readable.Thm("IN_InteriorAngle", () => in_interiorangle()),
+              @readable.Thm("IN_InteriorAngle", () => thm_store.get("IN_InteriorAngle")),
             ],
           ),
         ),
@@ -6764,18 +6056,12 @@ fn step_237() -> Unit raise {
           [
             @readable.Label("CintDAB"),
             @readable.Prev,
-            @readable.Thm("IN_InteriorTriangle", () => in_interiortriangle()),
+            @readable.Thm("IN_InteriorTriangle", () => thm_store.get("IN_InteriorTriangle")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `FourChoicesTetralateralHelp`
-pub fn fourchoicestetralateralhelp() -> @kernel.Thm {
-  thm_store.get("FourChoicesTetralateralHelp")
 }
 
 ///|
@@ -6785,15 +6071,9 @@ fn step_238() -> Unit raise {
     "∀ A : Point, ∀ B : Point, ∀ C : Point, ∀ P : Point, IN(P, int_triangle(A, B, C)) → IN(P, int_triangle(B, C, A))",
     @readable.by(
       @readable.fol,
-      [@readable.Thm("IN_InteriorTriangle", () => in_interiortriangle())],
+      [@readable.Thm("IN_InteriorTriangle", () => thm_store.get("IN_InteriorTriangle"))],
     ),
   ))
-}
-
-///|
-/// `InteriorTriangleSymmetry`
-pub fn interiortrianglesymmetry() -> @kernel.Thm {
-  thm_store.get("InteriorTriangleSymmetry")
 }
 
 ///|
@@ -6811,8 +6091,8 @@ fn step_239() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("Tetralateral_DEF", () => tetralateral_def()),
-              @readable.Thm("TetralateralSymmetry", () => tetralateralsymmetry()),
+              @readable.Thm("Tetralateral_DEF", () => thm_store.get("Tetralateral_DEF")),
+              @readable.Thm("TetralateralSymmetry", () => thm_store.get("TetralateralSymmetry")),
             ],
           ),
         ),
@@ -6823,10 +6103,10 @@ fn step_239() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("TetraABCD"),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
               @readable.Label("a_line"),
-              @readable.Thm("Collinear_DEF", () => collinear_def()),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -6840,7 +6120,7 @@ fn step_239() -> Unit raise {
               @readable.Label("a_line"),
               @readable.Prev,
               @readable.Label("Csim_aD"),
-              @readable.Thm("AngleOrdering", () => angleordering()),
+              @readable.Thm("AngleOrdering", () => thm_store.get("AngleOrdering")),
             ],
           ),
         ),
@@ -6863,7 +6143,7 @@ fn step_239() -> Unit raise {
                       @readable.Prev,
                       @readable.Thm(
                         "FourChoicesTetralateralHelp",
-                        () => fourchoicestetralateralhelp(),
+                        () => thm_store.get("FourChoicesTetralateralHelp"),
                       ),
                     ],
                   ),
@@ -6883,7 +6163,7 @@ fn step_239() -> Unit raise {
                       @readable.Prev,
                       @readable.Thm(
                         "FourChoicesTetralateralHelp",
-                        () => fourchoicestetralateralhelp(),
+                        () => thm_store.get("FourChoicesTetralateralHelp"),
                       ),
                     ],
                   ),
@@ -6894,7 +6174,7 @@ fn step_239() -> Unit raise {
                     @readable.Prev,
                     @readable.Thm(
                       "InteriorTriangleSymmetry",
-                      () => interiortrianglesymmetry(),
+                      () => thm_store.get("InteriorTriangleSymmetry"),
                     ),
                   ],
                 ),
@@ -6908,12 +6188,6 @@ fn step_239() -> Unit raise {
 }
 
 ///|
-/// `FourChoicesTetralateral`
-pub fn fourchoicestetralateral() -> @kernel.Thm {
-  thm_store.get("FourChoicesTetralateral")
-}
-
-///|
 /// QuadrilateralSymmetry
 fn step_242() -> Unit raise {
   thm_store.set("QuadrilateralSymmetry", @readable.prove(
@@ -6921,19 +6195,13 @@ fn step_242() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("Quadrilateral_DEF", () => quadrilateral_def()),
-        @readable.Thm("INTER_COMM", () => @sets.inter_comm()),
-        @readable.Thm("TetralateralSymmetry", () => tetralateralsymmetry()),
-        @readable.Thm("Quadrilateral_DEF", () => quadrilateral_def()),
+        @readable.Thm("Quadrilateral_DEF", () => thm_store.get("Quadrilateral_DEF")),
+        @readable.Thm("INTER_COMM", () => @sets.thm("INTER_COMM")),
+        @readable.Thm("TetralateralSymmetry", () => thm_store.get("TetralateralSymmetry")),
+        @readable.Thm("Quadrilateral_DEF", () => thm_store.get("Quadrilateral_DEF")),
       ],
     ),
   ))
-}
-
-///|
-/// `QuadrilateralSymmetry`
-pub fn quadrilateralsymmetry() -> @kernel.Thm {
-  thm_store.get("QuadrilateralSymmetry")
 }
 
 ///|
@@ -6951,7 +6219,7 @@ fn step_244() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("Quadrilateral_DEF", () => quadrilateral_def()),
+              @readable.Thm("Quadrilateral_DEF", () => thm_store.get("Quadrilateral_DEF")),
             ],
           ),
         ),
@@ -6962,7 +6230,7 @@ fn step_244() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1Tetra"),
-              @readable.Thm("Tetralateral_DEF", () => tetralateral_def()),
+              @readable.Thm("Tetralateral_DEF", () => thm_store.get("Tetralateral_DEF")),
             ],
           ),
         ),
@@ -6972,7 +6240,7 @@ fn step_244() -> Unit raise {
           "ac_line",
           @readable.by(
             @readable.fol,
-            [@readable.Label("Distinct"), @readable.Thm("I1", () => i1())],
+            [@readable.Label("Distinct"), @readable.Thm("I1", () => thm_store.get("I1"))],
           ),
         ),
         @readable.have(
@@ -6982,8 +6250,8 @@ fn step_244() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("QuadrilateralSymmetry", () => quadrilateralsymmetry()),
-              @readable.Thm("Quadrilateral_DEF", () => quadrilateral_def()),
+              @readable.Thm("QuadrilateralSymmetry", () => thm_store.get("QuadrilateralSymmetry")),
+              @readable.Thm("Quadrilateral_DEF", () => thm_store.get("Quadrilateral_DEF")),
             ],
           ),
         ),
@@ -6994,12 +6262,12 @@ fn step_244() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("Distinct"),
-              @readable.Thm("I1", () => i1()),
+              @readable.Thm("I1", () => thm_store.get("I1")),
               @readable.Label("H1"),
               @readable.Prev,
               @readable.Thm(
                 "ConvexQuadImpliesDiagonalsIntersect",
-                () => convexquadimpliesdiagonalsintersect(),
+                () => thm_store.get("ConvexQuadImpliesDiagonalsIntersect"),
               ),
             ],
           ),
@@ -7019,7 +6287,7 @@ fn step_244() -> Unit raise {
                     @readable.Label("ac_line"),
                     @readable.Thm(
                       "SegmentSameSideOppositeLine",
-                      () => segmentsamesideoppositeline(),
+                      () => thm_store.get("SegmentSameSideOppositeLine"),
                     ),
                   ],
                 ),
@@ -7036,7 +6304,7 @@ fn step_244() -> Unit raise {
                     @readable.Label("notconvquad"),
                     @readable.Thm(
                       "FourChoicesTetralateral",
-                      () => fourchoicestetralateral(),
+                      () => thm_store.get("FourChoicesTetralateral"),
                     ),
                   ],
                 ),
@@ -7053,7 +6321,7 @@ fn step_244() -> Unit raise {
                     @readable.Label("notconvquad"),
                     @readable.Thm(
                       "FourChoicesTetralateral",
-                      () => fourchoicestetralateral(),
+                      () => thm_store.get("FourChoicesTetralateral"),
                     ),
                   ],
                 ),
@@ -7062,8 +6330,8 @@ fn step_244() -> Unit raise {
                 @readable.fol,
                 [
                   @readable.Prev,
-                  @readable.Thm("QuadrilateralSymmetry", () => quadrilateralsymmetry()),
-                  @readable.Thm("ConvexQuad_DEF", () => convexquad_def()),
+                  @readable.Thm("QuadrilateralSymmetry", () => thm_store.get("QuadrilateralSymmetry")),
+                  @readable.Thm("ConvexQuad_DEF", () => thm_store.get("ConvexQuad_DEF")),
                 ],
               ),
             ],
@@ -7079,11 +6347,11 @@ fn step_244() -> Unit raise {
               @readable.Label("lm_line"),
               @readable.Thm(
                 "ConvexQuadImpliesDiagonalsIntersect",
-                () => convexquadimpliesdiagonalsintersect(),
+                () => thm_store.get("ConvexQuadImpliesDiagonalsIntersect"),
               ),
-              @readable.Thm("IN_InteriorTriangle", () => in_interiortriangle()),
-              @readable.Thm("InteriorAngleSymmetry", () => interioranglesymmetry()),
-              @readable.Thm("InteriorOpposite", () => interioropposite()),
+              @readable.Thm("IN_InteriorTriangle", () => thm_store.get("IN_InteriorTriangle")),
+              @readable.Thm("InteriorAngleSymmetry", () => thm_store.get("InteriorAngleSymmetry")),
+              @readable.Thm("InteriorOpposite", () => thm_store.get("InteriorOpposite")),
             ],
           ),
         ),
@@ -7094,12 +6362,6 @@ fn step_244() -> Unit raise {
 }
 
 ///|
-/// `FiveChoicesQuadrilateral`
-pub fn fivechoicesquadrilateral() -> @kernel.Thm {
-  thm_store.get("FiveChoicesQuadrilateral")
-}
-
-///|
 /// IntervalSymmetry
 fn step_249() -> Unit raise {
   thm_store.set("IntervalSymmetry", @readable.prove(
@@ -7107,17 +6369,11 @@ fn step_249() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("B1'", () => b1_p()),
-        @readable.Thm("EXTENSION", () => @sets.extension()),
+        @readable.Thm("B1'", () => thm_store.get("B1'")),
+        @readable.Thm("EXTENSION", () => @sets.thm("EXTENSION")),
       ],
     ),
   ))
-}
-
-///|
-/// `IntervalSymmetry`
-pub fn intervalsymmetry() -> @kernel.Thm {
-  thm_store.get("IntervalSymmetry")
 }
 
 ///|
@@ -7128,18 +6384,12 @@ fn step_250() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("Segment_DEF", () => segment_def()),
-        @readable.Thm("INSERT_COMM", () => @sets.insert_comm()),
-        @readable.Thm("IntervalSymmetry", () => intervalsymmetry()),
+        @readable.Thm("Segment_DEF", () => thm_store.get("Segment_DEF")),
+        @readable.Thm("INSERT_COMM", () => @sets.thm("INSERT_COMM")),
+        @readable.Thm("IntervalSymmetry", () => thm_store.get("IntervalSymmetry")),
       ],
     ),
   ))
-}
-
-///|
-/// `SegmentSymmetry`
-pub fn segmentsymmetry() -> @kernel.Thm {
-  thm_store.get("SegmentSymmetry")
 }
 
 ///|
@@ -7158,8 +6408,8 @@ fn step_254() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("B2'", () => b2_p()),
-              @readable.Thm("B1'", () => b1_p()),
+              @readable.Thm("B2'", () => thm_store.get("B2'")),
+              @readable.Thm("B1'", () => thm_store.get("B1'")),
             ],
           ),
         ),
@@ -7169,7 +6419,7 @@ fn step_254() -> Unit raise {
           "PQeq",
           @readable.by(
             @readable.fol,
-            [@readable.Label("H1"), @readable.Prev, @readable.Thm("C1", () => c1())],
+            [@readable.Label("H1"), @readable.Prev, @readable.Thm("C1", () => thm_store.get("C1"))],
           ),
         ),
         @readable.have(
@@ -7182,24 +6432,18 @@ fn step_254() -> Unit raise {
               @readable.Prev,
               @readable.Thm(
                 "OppositeRaysIntersect1pointHelp",
-                () => oppositeraysintersect1pointhelp(),
+                () => thm_store.get("OppositeRaysIntersect1pointHelp"),
               ),
             ],
           ),
         ),
         @readable.by(
           @readable.fol,
-          [@readable.Prev, @readable.Thm("B1'", () => b1_p()), @readable.Label("PQeq")],
+          [@readable.Prev, @readable.Thm("B1'", () => thm_store.get("B1'")), @readable.Label("PQeq")],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `C1OppositeRay`
-pub fn c1oppositeray() -> @kernel.Thm {
-  thm_store.get("C1OppositeRay")
 }
 
 ///|
@@ -7217,9 +6461,9 @@ fn step_256() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H3"),
-              @readable.Thm("B1'", () => b1_p()),
+              @readable.Thm("B1'", () => thm_store.get("B1'")),
               @readable.Label("H1"),
-              @readable.Thm("SEGMENT", () => segment()),
+              @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
             ],
           ),
         ),
@@ -7231,7 +6475,7 @@ fn step_256() -> Unit raise {
             [
               @readable.Prev,
               @readable.Label("H2"),
-              @readable.Thm("C2Symmetric", () => c2symmetric()),
+              @readable.Thm("C2Symmetric", () => thm_store.get("C2Symmetric")),
             ],
           ),
         ),
@@ -7244,7 +6488,7 @@ fn step_256() -> Unit raise {
             [
               @readable.Label("segs"),
               @readable.Label("H1"),
-              @readable.Thm("C1", () => c1()),
+              @readable.Thm("C1", () => thm_store.get("C1")),
             ],
           ),
         ),
@@ -7255,12 +6499,12 @@ fn step_256() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-              @readable.Thm("IN_SING", () => @sets.in_sing()),
-              @readable.Thm("IN_Ray", () => in_ray()),
-              @readable.Thm("B1'", () => b1_p()),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+              @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
+              @readable.Thm("IN_Ray", () => thm_store.get("IN_Ray")),
+              @readable.Thm("B1'", () => thm_store.get("B1'")),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -7273,7 +6517,7 @@ fn step_256() -> Unit raise {
             [
               @readable.Label("segs"),
               @readable.Prev,
-              @readable.Thm("C1OppositeRay", () => c1oppositeray()),
+              @readable.Thm("C1OppositeRay", () => thm_store.get("C1OppositeRay")),
             ],
           ),
         ),
@@ -7286,7 +6530,7 @@ fn step_256() -> Unit raise {
               @readable.Label("DEG'"),
               @readable.Label("H3"),
               @readable.Label("DEeqAB"),
-              @readable.Thm("C3", () => c3()),
+              @readable.Thm("C3", () => thm_store.get("C3")),
             ],
           ),
         ),
@@ -7297,8 +6541,8 @@ fn step_256() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("DEG'"),
-              @readable.Thm("B1'", () => b1_p()),
-              @readable.Thm("SEGMENT", () => segment()),
+              @readable.Thm("B1'", () => thm_store.get("B1'")),
+              @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
             ],
           ),
         ),
@@ -7311,7 +6555,7 @@ fn step_256() -> Unit raise {
               @readable.Label("segs"),
               @readable.Prev,
               @readable.Label("DG'eqAC"),
-              @readable.Thm("C2Symmetric", () => c2symmetric()),
+              @readable.Thm("C2Symmetric", () => thm_store.get("C2Symmetric")),
               @readable.Label("DEeqAB"),
             ],
           ),
@@ -7323,12 +6567,12 @@ fn step_256() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("DEG'"),
-              @readable.Thm("IntervalRayEZ", () => intervalrayez()),
+              @readable.Thm("IntervalRayEZ", () => thm_store.get("IntervalRayEZ")),
               @readable.Label("ErDG"),
-              @readable.Thm("IN_Ray", () => in_ray()),
+              @readable.Thm("IN_Ray", () => thm_store.get("IN_Ray")),
               @readable.Label("H1"),
-              @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-              @readable.Thm("IN_SING", () => @sets.in_sing()),
+              @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+              @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
             ],
           ),
         ),
@@ -7343,7 +6587,7 @@ fn step_256() -> Unit raise {
               @readable.Prev,
               @readable.Label("DG'eqAC"),
               @readable.Label("DGeqAC"),
-              @readable.Thm("C1", () => c1()),
+              @readable.Thm("C1", () => thm_store.get("C1")),
             ],
           ),
         ),
@@ -7354,12 +6598,6 @@ fn step_256() -> Unit raise {
       ],
     ),
   ))
-}
-
-///|
-/// `OrderedCongruentSegments`
-pub fn orderedcongruentsegments() -> @kernel.Thm {
-  thm_store.get("OrderedCongruentSegments")
 }
 
 ///|
@@ -7377,8 +6615,8 @@ fn step_261() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("B1'", () => b1_p()),
-              @readable.Thm("SEGMENT", () => segment()),
+              @readable.Thm("B1'", () => thm_store.get("B1'")),
+              @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
             ],
           ),
         ),
@@ -7388,7 +6626,7 @@ fn step_261() -> Unit raise {
           "defQ",
           @readable.by(
             @readable.fol,
-            [@readable.Prev, @readable.Thm("C1OppositeRay", () => c1oppositeray())],
+            [@readable.Prev, @readable.Thm("C1OppositeRay", () => thm_store.get("C1OppositeRay"))],
           ),
         ),
         @readable.have(
@@ -7400,7 +6638,7 @@ fn step_261() -> Unit raise {
               @readable.Label("H1"),
               @readable.Label("H2"),
               @readable.Prev,
-              @readable.Thm("C3", () => c3()),
+              @readable.Thm("C3", () => thm_store.get("C3")),
             ],
           ),
         ),
@@ -7413,17 +6651,17 @@ fn step_261() -> Unit raise {
                 @readable.simplify,
                 [
                   @readable.Label("defQ"),
-                  @readable.Thm("B1'", () => b1_p()),
-                  @readable.Thm("NOTIN", () => notin()),
+                  @readable.Thm("B1'", () => thm_store.get("B1'")),
+                  @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
                 ],
               ),
               @readable.by(
                 @readable.fol,
                 [
                   @readable.Label("defQ"),
-                  @readable.Thm("B1'", () => b1_p()),
+                  @readable.Thm("B1'", () => thm_store.get("B1'")),
                   @readable.Label("H1"),
-                  @readable.Thm("B3'", () => b3_p()),
+                  @readable.Thm("B3'", () => thm_store.get("B3'")),
                 ],
               ),
             ],
@@ -7437,9 +6675,9 @@ fn step_261() -> Unit raise {
             [
               @readable.Label("Distinct"),
               @readable.Prev,
-              @readable.Thm("IN_Ray", () => in_ray()),
-              @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-              @readable.Thm("IN_SING", () => @sets.in_sing()),
+              @readable.Thm("IN_Ray", () => thm_store.get("IN_Ray")),
+              @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+              @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
             ],
           ),
         ),
@@ -7451,18 +6689,12 @@ fn step_261() -> Unit raise {
             @readable.Prev,
             @readable.Label("AQ_A'C'"),
             @readable.Label("H3"),
-            @readable.Thm("C1", () => c1()),
+            @readable.Thm("C1", () => thm_store.get("C1")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `SegmentSubtraction`
-pub fn segmentsubtraction() -> @kernel.Thm {
-  thm_store.get("SegmentSubtraction")
 }
 
 ///|
@@ -7481,7 +6713,7 @@ fn step_262() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H2"),
-              @readable.Thm("SegmentOrdering_DEF", () => segmentordering_def()),
+              @readable.Thm("SegmentOrdering_DEF", () => thm_store.get("SegmentOrdering_DEF")),
             ],
           ),
         ),
@@ -7492,10 +6724,10 @@ fn step_262() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("B1'", () => b1_p()),
+              @readable.Thm("B1'", () => thm_store.get("B1'")),
               @readable.Label("H1"),
-              @readable.Thm("SEGMENT", () => segment()),
-              @readable.Thm("C2Reflexive", () => c2reflexive()),
+              @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
+              @readable.Thm("C2Reflexive", () => thm_store.get("C2Reflexive")),
             ],
           ),
         ),
@@ -7512,7 +6744,7 @@ fn step_262() -> Unit raise {
               @readable.Prev,
               @readable.Thm(
                 "OrderedCongruentSegments",
-                () => orderedcongruentsegments(),
+                () => thm_store.get("OrderedCongruentSegments"),
               ),
             ],
           ),
@@ -7526,10 +6758,10 @@ fn step_262() -> Unit raise {
               @readable.Label("H1"),
               @readable.Label("A'notB'G'"),
               @readable.Prev,
-              @readable.Thm("B1'", () => b1_p()),
-              @readable.Thm("SEGMENT", () => segment()),
+              @readable.Thm("B1'", () => thm_store.get("B1'")),
+              @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
               @readable.Label("H2'"),
-              @readable.Thm("C2Transitive", () => c2transitive()),
+              @readable.Thm("C2Transitive", () => thm_store.get("C2Transitive")),
             ],
           ),
         ),
@@ -7537,12 +6769,6 @@ fn step_262() -> Unit raise {
       ],
     ),
   ))
-}
-
-///|
-/// `SegmentOrderingUse`
-pub fn segmentorderinguse() -> @kernel.Thm {
-  thm_store.get("SegmentOrderingUse")
 }
 
 ///|
@@ -7561,7 +6787,7 @@ fn step_267() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("SegmentOrdering_DEF", () => segmentordering_def()),
+              @readable.Thm("SegmentOrdering_DEF", () => thm_store.get("SegmentOrdering_DEF")),
             ],
           ),
         ),
@@ -7570,7 +6796,7 @@ fn step_267() -> Unit raise {
           "Distinct",
           @readable.by(
             @readable.fol,
-            [@readable.Label("H1'"), @readable.Thm("B1'", () => b1_p())],
+            [@readable.Label("H1'"), @readable.Thm("B1'", () => thm_store.get("B1'"))],
           ),
         ),
         @readable.have(
@@ -7580,8 +6806,8 @@ fn step_267() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("SEGMENT", () => segment()),
-              @readable.Thm("C2Reflexive", () => c2reflexive()),
+              @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
+              @readable.Thm("C2Reflexive", () => thm_store.get("C2Reflexive")),
             ],
           ),
         ),
@@ -7592,11 +6818,11 @@ fn step_267() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1'"),
-              @readable.Thm("IntervalRay", () => intervalray()),
-              @readable.Thm("EndpointInRay", () => endpointinray()),
+              @readable.Thm("IntervalRay", () => thm_store.get("IntervalRay")),
+              @readable.Thm("EndpointInRay", () => thm_store.get("EndpointInRay")),
               @readable.Label("Distinct"),
-              @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-              @readable.Thm("IN_SING", () => @sets.in_sing()),
+              @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+              @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
             ],
           ),
         ),
@@ -7607,12 +6833,12 @@ fn step_267() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("Distinct"),
-              @readable.Thm("SEGMENT", () => segment()),
+              @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
               @readable.Prev,
               @readable.Label("ABrefl"),
-              @readable.Thm("C1", () => c1()),
+              @readable.Thm("C1", () => thm_store.get("C1")),
               @readable.Label("H1'"),
-              @readable.Thm("C2Symmetric", () => c2symmetric()),
+              @readable.Thm("C2Symmetric", () => thm_store.get("C2Symmetric")),
             ],
           ),
         ),
@@ -7621,20 +6847,14 @@ fn step_267() -> Unit raise {
           [
             @readable.Label("Distinct"),
             @readable.Label("H1'"),
-            @readable.Thm("SEGMENT", () => segment()),
+            @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
             @readable.Prev,
-            @readable.Thm("C2Transitive", () => c2transitive()),
+            @readable.Thm("C2Transitive", () => thm_store.get("C2Transitive")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `SegmentTrichotomy1`
-pub fn segmenttrichotomy1() -> @kernel.Thm {
-  thm_store.get("SegmentTrichotomy1")
 }
 
 ///|
@@ -7653,7 +6873,7 @@ fn step_270() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("SegmentOrdering_DEF", () => segmentordering_def()),
+              @readable.Thm("SegmentOrdering_DEF", () => thm_store.get("SegmentOrdering_DEF")),
             ],
           ),
         ),
@@ -7662,7 +6882,7 @@ fn step_270() -> Unit raise {
           "Distinct",
           @readable.by(
             @readable.fol,
-            [@readable.Prev, @readable.Thm("B1'", () => b1_p())],
+            [@readable.Prev, @readable.Thm("B1'", () => thm_store.get("B1'"))],
           ),
         ),
         @readable.consider(
@@ -7671,7 +6891,7 @@ fn step_270() -> Unit raise {
           "uXY",
           @readable.by(
             @readable.fol,
-            [@readable.Label("H2"), @readable.Thm("SEGMENT", () => segment())],
+            [@readable.Label("H2"), @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT"))],
           ),
         ),
         @readable.consider(
@@ -7687,7 +6907,7 @@ fn step_270() -> Unit raise {
               @readable.Label("H2"),
               @readable.Thm(
                 "OrderedCongruentSegments",
-                () => orderedcongruentsegments(),
+                () => thm_store.get("OrderedCongruentSegments"),
               ),
             ],
           ),
@@ -7699,12 +6919,12 @@ fn step_270() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("B1'", () => b1_p()),
+              @readable.Thm("B1'", () => thm_store.get("B1'")),
               @readable.Label("H1'"),
               @readable.Label("Distinct"),
-              @readable.Thm("SEGMENT", () => segment()),
+              @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
               @readable.Label("XQY"),
-              @readable.Thm("C2Transitive", () => c2transitive()),
+              @readable.Thm("C2Transitive", () => thm_store.get("C2Transitive")),
             ],
           ),
         ),
@@ -7715,18 +6935,12 @@ fn step_270() -> Unit raise {
             @readable.Label("uXY"),
             @readable.Label("XQY"),
             @readable.Prev,
-            @readable.Thm("SegmentOrdering_DEF", () => segmentordering_def()),
+            @readable.Thm("SegmentOrdering_DEF", () => thm_store.get("SegmentOrdering_DEF")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `SegmentTrichotomy2`
-pub fn segmenttrichotomy2() -> @kernel.Thm {
-  thm_store.get("SegmentTrichotomy2")
 }
 
 ///|
@@ -7745,7 +6959,7 @@ fn step_271() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("SegmentOrdering_DEF", () => segmentordering_def()),
+              @readable.Thm("SegmentOrdering_DEF", () => thm_store.get("SegmentOrdering_DEF")),
             ],
           ),
         ),
@@ -7756,9 +6970,9 @@ fn step_271() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1'"),
-              @readable.Thm("B1'", () => b1_p()),
+              @readable.Thm("B1'", () => thm_store.get("B1'")),
               @readable.Label("H1"),
-              @readable.Thm("SegmentOrdering_DEF", () => segmentordering_def()),
+              @readable.Thm("SegmentOrdering_DEF", () => thm_store.get("SegmentOrdering_DEF")),
             ],
           ),
         ),
@@ -7771,8 +6985,8 @@ fn step_271() -> Unit raise {
               @readable.Label("H1"),
               @readable.Label("H1'"),
               @readable.Label("Distinct"),
-              @readable.Thm("SEGMENT", () => segment()),
-              @readable.Thm("SegmentTrichotomy2", () => segmenttrichotomy2()),
+              @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
+              @readable.Thm("SegmentTrichotomy2", () => thm_store.get("SegmentTrichotomy2")),
             ],
           ),
         ),
@@ -7785,7 +6999,7 @@ fn step_271() -> Unit raise {
             [
               @readable.Label("Distinct"),
               @readable.Prev,
-              @readable.Thm("SegmentOrderingUse", () => segmentorderinguse()),
+              @readable.Thm("SegmentOrderingUse", () => thm_store.get("SegmentOrderingUse")),
             ],
           ),
         ),
@@ -7796,9 +7010,9 @@ fn step_271() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1'"),
-              @readable.Thm("IntervalsAreConvex", () => intervalsareconvex()),
+              @readable.Thm("IntervalsAreConvex", () => thm_store.get("IntervalsAreConvex")),
               @readable.Prev,
-              @readable.Thm("SUBSET", () => @sets.subset()),
+              @readable.Thm("SUBSET", () => @sets.thm("SUBSET")),
             ],
           ),
         ),
@@ -7809,18 +7023,12 @@ fn step_271() -> Unit raise {
             @readable.Label("H1'"),
             @readable.Prev,
             @readable.Label("AFG"),
-            @readable.Thm("SegmentOrdering_DEF", () => segmentordering_def()),
+            @readable.Thm("SegmentOrdering_DEF", () => thm_store.get("SegmentOrdering_DEF")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `SegmentOrderTransitivity`
-pub fn segmentordertransitivity() -> @kernel.Thm {
-  thm_store.get("SegmentOrderTransitivity")
 }
 
 ///|
@@ -7838,7 +7046,7 @@ fn step_274() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("SegmentTrichotomy1", () => segmenttrichotomy1()),
+              @readable.Thm("SegmentTrichotomy1", () => thm_store.get("SegmentTrichotomy1")),
             ],
           ),
         ),
@@ -7850,8 +7058,8 @@ fn step_274() -> Unit raise {
             [
               @readable.Label("H1"),
               @readable.Prev,
-              @readable.Thm("SegmentTrichotomy1", () => segmenttrichotomy1()),
-              @readable.Thm("C2Symmetric", () => c2symmetric()),
+              @readable.Thm("SegmentTrichotomy1", () => thm_store.get("SegmentTrichotomy1")),
+              @readable.Thm("C2Symmetric", () => thm_store.get("C2Symmetric")),
             ],
           ),
         ),
@@ -7865,11 +7073,11 @@ fn step_274() -> Unit raise {
               @readable.Prev,
               @readable.Thm(
                 "SegmentOrderTransitivity",
-                () => segmentordertransitivity(),
+                () => thm_store.get("SegmentOrderTransitivity"),
               ),
-              @readable.Thm("SegmentTrichotomy1", () => segmenttrichotomy1()),
+              @readable.Thm("SegmentTrichotomy1", () => thm_store.get("SegmentTrichotomy1")),
               @readable.Label("H1"),
-              @readable.Thm("C2Reflexive", () => c2reflexive()),
+              @readable.Thm("C2Reflexive", () => thm_store.get("C2Reflexive")),
             ],
           ),
         ),
@@ -7879,7 +7087,7 @@ fn step_274() -> Unit raise {
           "sOP",
           @readable.by(
             @readable.fol,
-            [@readable.Label("H1"), @readable.Thm("SEGMENT", () => segment())],
+            [@readable.Label("H1"), @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT"))],
           ),
         ),
         @readable.consider(
@@ -7888,7 +7096,7 @@ fn step_274() -> Unit raise {
           "QrOP",
           @readable.by(
             @readable.fol,
-            [@readable.Label("H1"), @readable.Prev, @readable.Thm("C1", () => c1())],
+            [@readable.Label("H1"), @readable.Prev, @readable.Thm("C1", () => thm_store.get("C1"))],
           ),
         ),
         @readable.have(
@@ -7898,9 +7106,9 @@ fn step_274() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-              @readable.Thm("IN_SING", () => @sets.in_sing()),
-              @readable.Thm("IN_Ray", () => in_ray()),
+              @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+              @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
+              @readable.Thm("IN_Ray", () => thm_store.get("IN_Ray")),
             ],
           ),
         ),
@@ -7913,10 +7121,10 @@ fn step_274() -> Unit raise {
               @readable.Label("H1"),
               @readable.Label("sOP"),
               @readable.Prev,
-              @readable.Thm("SEGMENT", () => segment()),
+              @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
               @readable.Label("QrOP"),
-              @readable.Thm("C2Reflexive", () => c2reflexive()),
-              @readable.Thm("C2Symmetric", () => c2symmetric()),
+              @readable.Thm("C2Reflexive", () => thm_store.get("C2Reflexive")),
+              @readable.Thm("C2Symmetric", () => thm_store.get("C2Symmetric")),
             ],
           ),
         ),
@@ -7944,9 +7152,9 @@ fn step_274() -> Unit raise {
               @readable.Label("sOP"),
               @readable.Prev,
               @readable.Label("notQOP"),
-              @readable.Thm("B3'", () => b3_p()),
-              @readable.Thm("B1'", () => b1_p()),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("B3'", () => thm_store.get("B3'")),
+              @readable.Thm("B1'", () => thm_store.get("B1'")),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -7959,7 +7167,7 @@ fn step_274() -> Unit raise {
               @readable.Label("H1"),
               @readable.Prev,
               @readable.Label("stOPQ"),
-              @readable.Thm("SegmentOrdering_DEF", () => segmentordering_def()),
+              @readable.Thm("SegmentOrdering_DEF", () => thm_store.get("SegmentOrdering_DEF")),
             ],
           ),
         ),
@@ -7972,7 +7180,7 @@ fn step_274() -> Unit raise {
               @readable.Prev,
               @readable.Label("H1"),
               @readable.Label("stOPQ"),
-              @readable.Thm("SegmentTrichotomy2", () => segmenttrichotomy2()),
+              @readable.Thm("SegmentTrichotomy2", () => thm_store.get("SegmentTrichotomy2")),
             ],
           ),
         ),
@@ -7991,12 +7199,6 @@ fn step_274() -> Unit raise {
 }
 
 ///|
-/// `SegmentTrichotomy`
-pub fn segmenttrichotomy() -> @kernel.Thm {
-  thm_store.get("SegmentTrichotomy")
-}
-
-///|
 /// C4Uniqueness
 fn step_277() -> Unit raise {
   thm_store.set("C4Uniqueness", @readable.prove(
@@ -8012,8 +7214,8 @@ fn step_277() -> Unit raise {
             [
               @readable.Label("H2"),
               @readable.Label("H1"),
-              @readable.Thm("NOTIN", () => notin()),
-              @readable.Thm("RAY", () => ray()),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
+              @readable.Thm("RAY", () => thm_store.get("RAY")),
             ],
           ),
         ),
@@ -8025,10 +7227,10 @@ fn step_277() -> Unit raise {
             [
               @readable.Label("H1"),
               @readable.Label("H2"),
-              @readable.Thm("I1", () => i1()),
-              @readable.Thm("Collinear_DEF", () => collinear_def()),
-              @readable.Thm("NOTIN", () => notin()),
-              @readable.Thm("SameSideReflexive", () => samesidereflexive()),
+              @readable.Thm("I1", () => thm_store.get("I1")),
+              @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
+              @readable.Thm("SameSideReflexive", () => thm_store.get("SameSideReflexive")),
             ],
           ),
         ),
@@ -8039,8 +7241,8 @@ fn step_277() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("ANGLE", () => angle()),
-              @readable.Thm("C5Reflexive", () => c5reflexive()),
+              @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
+              @readable.Thm("C5Reflexive", () => thm_store.get("C5Reflexive")),
             ],
           ),
         ),
@@ -8053,18 +7255,12 @@ fn step_277() -> Unit raise {
             @readable.Label("Distinct"),
             @readable.Label("Bsim_lB"),
             @readable.Label("H3"),
-            @readable.Thm("C4", () => c4()),
+            @readable.Thm("C4", () => thm_store.get("C4")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `C4Uniqueness`
-pub fn c4uniqueness() -> @kernel.Thm {
-  thm_store.get("C4Uniqueness")
 }
 
 ///|
@@ -8075,17 +7271,11 @@ fn step_282() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("Angle_DEF", () => angle_def()),
-        @readable.Thm("UNION_COMM", () => @sets.union_comm()),
+        @readable.Thm("Angle_DEF", () => thm_store.get("Angle_DEF")),
+        @readable.Thm("UNION_COMM", () => @sets.thm("UNION_COMM")),
       ],
     ),
   ))
-}
-
-///|
-/// `AngleSymmetry`
-pub fn anglesymmetry() -> @kernel.Thm {
-  thm_store.get("AngleSymmetry")
 }
 
 ///|
@@ -8103,7 +7293,7 @@ fn step_285() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("TriangleCong_DEF", () => trianglecong_def()),
+              @readable.Thm("TriangleCong_DEF", () => thm_store.get("TriangleCong_DEF")),
             ],
           ),
         ),
@@ -8114,7 +7304,7 @@ fn step_285() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1'"),
-              @readable.Thm("SegmentSymmetry", () => segmentsymmetry()),
+              @readable.Thm("SegmentSymmetry", () => thm_store.get("SegmentSymmetry")),
             ],
           ),
         ),
@@ -8125,29 +7315,23 @@ fn step_285() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1'"),
-              @readable.Thm("AngleSymmetry", () => anglesymmetry()),
+              @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
             ],
           ),
         ),
         @readable.by(
           @readable.fol,
           [
-            @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+            @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
             @readable.Label("H1'"),
             @readable.Label("segments"),
             @readable.Prev,
-            @readable.Thm("TriangleCong_DEF", () => trianglecong_def()),
+            @readable.Thm("TriangleCong_DEF", () => thm_store.get("TriangleCong_DEF")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `TriangleCongSymmetry`
-pub fn trianglecongsymmetry() -> @kernel.Thm {
-  thm_store.get("TriangleCongSymmetry")
 }
 
 ///|
@@ -8167,7 +7351,7 @@ fn step_289() -> Unit raise {
               @readable.Label("H1"),
               @readable.Thm(
                 "NonCollinearImpliesDistinct",
-                () => noncollinearimpliesdistinct(),
+                () => thm_store.get("NonCollinearImpliesDistinct"),
               ),
             ],
           ),
@@ -8178,7 +7362,7 @@ fn step_289() -> Unit raise {
           "c_line",
           @readable.by(
             @readable.fol,
-            [@readable.Label("Distinct"), @readable.Thm("I1", () => i1())],
+            [@readable.Label("Distinct"), @readable.Thm("I1", () => thm_store.get("I1"))],
           ),
         ),
         @readable.have(
@@ -8189,8 +7373,8 @@ fn step_289() -> Unit raise {
             [
               @readable.Label("H1"),
               @readable.Label("c_line"),
-              @readable.Thm("Collinear_DEF", () => collinear_def()),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -8203,7 +7387,7 @@ fn step_289() -> Unit raise {
               @readable.Label("H1"),
               @readable.Label("H2"),
               @readable.Label("H3"),
-              @readable.Thm("C6", () => c6()),
+              @readable.Thm("C6", () => thm_store.get("C6")),
             ],
           ),
         ),
@@ -8214,11 +7398,11 @@ fn step_289() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
               @readable.Label("H2"),
               @readable.Label("H3"),
-              @readable.Thm("AngleSymmetry", () => anglesymmetry()),
-              @readable.Thm("C6", () => c6()),
+              @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
+              @readable.Thm("C6", () => thm_store.get("C6")),
             ],
           ),
         ),
@@ -8230,8 +7414,8 @@ fn step_289() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("Distinct"),
-              @readable.Thm("SEGMENT", () => segment()),
-              @readable.Thm("C1", () => c1()),
+              @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
+              @readable.Thm("C1", () => thm_store.get("C1")),
             ],
           ),
         ),
@@ -8244,7 +7428,7 @@ fn step_289() -> Unit raise {
               @readable.Label("c_line"),
               @readable.Label("notCc"),
               @readable.Prev,
-              @readable.Thm("RaySameSide", () => raysameside()),
+              @readable.Thm("RaySameSide", () => thm_store.get("RaySameSide")),
             ],
           ),
         ),
@@ -8257,8 +7441,8 @@ fn step_289() -> Unit raise {
               @readable.Label("Distinct"),
               @readable.Label("c_line"),
               @readable.Prev,
-              @readable.Thm("NonCollinearRaa", () => noncollinearraa()),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("NonCollinearRaa", () => thm_store.get("NonCollinearRaa")),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
             ],
           ),
         ),
@@ -8270,8 +7454,8 @@ fn step_289() -> Unit raise {
             [
               @readable.Label("Distinct"),
               @readable.Label("YrAC"),
-              @readable.Thm("RayWellDefined", () => raywelldefined()),
-              @readable.Thm("Angle_DEF", () => angle_def()),
+              @readable.Thm("RayWellDefined", () => thm_store.get("RayWellDefined")),
+              @readable.Thm("Angle_DEF", () => thm_store.get("Angle_DEF")),
             ],
           ),
         ),
@@ -8283,7 +7467,7 @@ fn step_289() -> Unit raise {
             [
               @readable.Label("BACeq"),
               @readable.Prev,
-              @readable.Thm("AngleSymmetry", () => anglesymmetry()),
+              @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
             ],
           ),
         ),
@@ -8295,12 +7479,12 @@ fn step_289() -> Unit raise {
             [
               @readable.Label("YABncol"),
               @readable.Label("H1"),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
               @readable.Label("H2"),
-              @readable.Thm("SegmentSymmetry", () => segmentsymmetry()),
+              @readable.Thm("SegmentSymmetry", () => thm_store.get("SegmentSymmetry")),
               @readable.Label("YrAC"),
               @readable.Prev,
-              @readable.Thm("C6", () => c6()),
+              @readable.Thm("C6", () => thm_store.get("C6")),
             ],
           ),
         ),
@@ -8311,9 +7495,9 @@ fn step_289() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
               @readable.Label("YABncol"),
-              @readable.Thm("ANGLE", () => angle()),
+              @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
             ],
           ),
         ),
@@ -8327,8 +7511,8 @@ fn step_289() -> Unit raise {
               @readable.Label("ABYeq"),
               @readable.Prev,
               @readable.Label("H3"),
-              @readable.Thm("C5Symmetric", () => c5symmetric()),
-              @readable.Thm("C5Transitive", () => c5transitive()),
+              @readable.Thm("C5Symmetric", () => thm_store.get("C5Symmetric")),
+              @readable.Thm("C5Transitive", () => thm_store.get("C5Transitive")),
             ],
           ),
         ),
@@ -8343,10 +7527,10 @@ fn step_289() -> Unit raise {
               @readable.Label("notCc"),
               @readable.Label("Ysim_cC"),
               @readable.Label("ABYeqABC"),
-              @readable.Thm("C4Uniqueness", () => c4uniqueness()),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("C4Uniqueness", () => thm_store.get("C4Uniqueness")),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
               @readable.Prev,
-              @readable.Thm("EndpointInRay", () => endpointinray()),
+              @readable.Thm("EndpointInRay", () => thm_store.get("EndpointInRay")),
             ],
           ),
         ),
@@ -8358,9 +7542,9 @@ fn step_289() -> Unit raise {
             [
               @readable.Prev,
               @readable.Label("YrAC"),
-              @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-              @readable.Thm("IN_SING", () => @sets.in_sing()),
-              @readable.Thm("IN_Ray", () => in_ray()),
+              @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+              @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
+              @readable.Thm("IN_Ray", () => thm_store.get("IN_Ray")),
             ],
           ),
         ),
@@ -8374,7 +7558,7 @@ fn step_289() -> Unit raise {
               @readable.Label("ABCYcol"),
               @readable.Thm(
                 "TwoSidesTriangle1Intersection",
-                () => twosidestriangle1intersection(),
+                () => thm_store.get("TwoSidesTriangle1Intersection"),
               ),
             ],
           ),
@@ -8389,24 +7573,18 @@ fn step_289() -> Unit raise {
           [
             @readable.Label("H1"),
             @readable.Label("H2"),
-            @readable.Thm("SegmentSymmetry", () => segmentsymmetry()),
+            @readable.Thm("SegmentSymmetry", () => thm_store.get("SegmentSymmetry")),
             @readable.Prev,
             @readable.Label("H3"),
             @readable.Label("BCAeq"),
             @readable.Label("BACeq"),
-            @readable.Thm("AngleSymmetry", () => anglesymmetry()),
-            @readable.Thm("TriangleCong_DEF", () => trianglecong_def()),
+            @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
+            @readable.Thm("TriangleCong_DEF", () => thm_store.get("TriangleCong_DEF")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `SAS`
-pub fn sas() -> @kernel.Thm {
-  thm_store.get("SAS")
 }
 
 ///|
@@ -8426,9 +7604,9 @@ fn step_295() -> Unit raise {
               @readable.Label("H1"),
               @readable.Thm(
                 "NonCollinearImpliesDistinct",
-                () => noncollinearimpliesdistinct(),
+                () => thm_store.get("NonCollinearImpliesDistinct"),
               ),
-              @readable.Thm("SEGMENT", () => segment()),
+              @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
             ],
           ),
         ),
@@ -8440,9 +7618,9 @@ fn step_295() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("C1", () => c1()),
-              @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-              @readable.Thm("IN_SING", () => @sets.in_sing()),
+              @readable.Thm("C1", () => thm_store.get("C1")),
+              @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+              @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
             ],
           ),
         ),
@@ -8453,9 +7631,9 @@ fn step_295() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-              @readable.Thm("IN_SING", () => @sets.in_sing()),
-              @readable.Thm("IN_Ray", () => in_ray()),
+              @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+              @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
+              @readable.Thm("IN_Ray", () => thm_store.get("IN_Ray")),
             ],
           ),
         ),
@@ -8466,15 +7644,15 @@ fn step_295() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
               @readable.Prev,
               @readable.Label("DrCB"),
               @readable.Thm(
                 "NoncollinearityExtendsToLine",
-                () => noncollinearityextendstoline(),
+                () => thm_store.get("NoncollinearityExtendsToLine"),
               ),
               @readable.Label("H1"),
-              @readable.Thm("ANGLE", () => angle()),
+              @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
             ],
           ),
         ),
@@ -8484,7 +7662,7 @@ fn step_295() -> Unit raise {
           "b_line",
           @readable.by(
             @readable.fol,
-            [@readable.Label("Distinct"), @readable.Thm("I1", () => i1())],
+            [@readable.Label("Distinct"), @readable.Thm("I1", () => thm_store.get("I1"))],
           ),
         ),
         @readable.have(
@@ -8495,12 +7673,12 @@ fn step_295() -> Unit raise {
             [
               @readable.Label("H1"),
               @readable.Prev,
-              @readable.Thm("Collinear_DEF", () => collinear_def()),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
               @readable.Label("DCAncol"),
               @readable.Thm(
                 "NonCollinearImpliesDistinct",
-                () => noncollinearimpliesdistinct(),
+                () => thm_store.get("NonCollinearImpliesDistinct"),
               ),
             ],
           ),
@@ -8514,7 +7692,7 @@ fn step_295() -> Unit raise {
               @readable.Label("b_line"),
               @readable.Prev,
               @readable.Label("DrCB"),
-              @readable.Thm("RaySameSide", () => raysameside()),
+              @readable.Thm("RaySameSide", () => thm_store.get("RaySameSide")),
             ],
           ),
         ),
@@ -8526,7 +7704,7 @@ fn step_295() -> Unit raise {
             [
               @readable.Label("Distinct"),
               @readable.Label("DrCB"),
-              @readable.Thm("RayWellDefined", () => raywelldefined()),
+              @readable.Thm("RayWellDefined", () => thm_store.get("RayWellDefined")),
             ],
           ),
         ),
@@ -8538,7 +7716,7 @@ fn step_295() -> Unit raise {
             [
               @readable.Label("H3"),
               @readable.Prev,
-              @readable.Thm("Angle_DEF", () => angle_def()),
+              @readable.Thm("Angle_DEF", () => thm_store.get("Angle_DEF")),
             ],
           ),
         ),
@@ -8550,12 +7728,12 @@ fn step_295() -> Unit raise {
             [
               @readable.Label("DCAncol"),
               @readable.Label("H1"),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
               @readable.Label("DrCB"),
               @readable.Label("H2"),
-              @readable.Thm("SegmentSymmetry", () => segmentsymmetry()),
+              @readable.Thm("SegmentSymmetry", () => thm_store.get("SegmentSymmetry")),
               @readable.Prev,
-              @readable.Thm("SAS", () => sas()),
+              @readable.Thm("SAS", () => thm_store.get("SAS")),
             ],
           ),
         ),
@@ -8566,7 +7744,7 @@ fn step_295() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("TriangleCong_DEF", () => trianglecong_def()),
+              @readable.Thm("TriangleCong_DEF", () => thm_store.get("TriangleCong_DEF")),
             ],
           ),
         ),
@@ -8579,8 +7757,8 @@ fn step_295() -> Unit raise {
               @readable.Label("DCAncol"),
               @readable.Prev,
               @readable.Label("H3"),
-              @readable.Thm("C5Symmetric", () => c5symmetric()),
-              @readable.Thm("C5Transitive", () => c5transitive()),
+              @readable.Thm("C5Symmetric", () => thm_store.get("C5Symmetric")),
+              @readable.Thm("C5Transitive", () => thm_store.get("C5Transitive")),
             ],
           ),
         ),
@@ -8595,9 +7773,9 @@ fn step_295() -> Unit raise {
               @readable.Label("notBb"),
               @readable.Label("Dsim_bB"),
               @readable.Prev,
-              @readable.Thm("C4Uniqueness", () => c4uniqueness()),
+              @readable.Thm("C4Uniqueness", () => thm_store.get("C4Uniqueness")),
               @readable.Label("notBb"),
-              @readable.Thm("EndpointInRay", () => endpointinray()),
+              @readable.Thm("EndpointInRay", () => thm_store.get("EndpointInRay")),
             ],
           ),
         ),
@@ -8606,7 +7784,7 @@ fn step_295() -> Unit raise {
           "ABDcol",
           @readable.by(
             @readable.fol,
-            [@readable.Prev, @readable.Thm("IN_Ray", () => in_ray())],
+            [@readable.Prev, @readable.Thm("IN_Ray", () => thm_store.get("IN_Ray"))],
           ),
         ),
         @readable.have(
@@ -8618,10 +7796,10 @@ fn step_295() -> Unit raise {
               @readable.Label("H1"),
               @readable.Label("CBDcol"),
               @readable.Label("ABDcol"),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
               @readable.Thm(
                 "TwoSidesTriangle1Intersection",
-                () => twosidestriangle1intersection(),
+                () => thm_store.get("TwoSidesTriangle1Intersection"),
               ),
             ],
           ),
@@ -8638,12 +7816,12 @@ fn step_295() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
               @readable.Prev,
               @readable.Label("H2"),
-              @readable.Thm("SegmentSymmetry", () => segmentsymmetry()),
+              @readable.Thm("SegmentSymmetry", () => thm_store.get("SegmentSymmetry")),
               @readable.Label("H3"),
-              @readable.Thm("SAS", () => sas()),
+              @readable.Thm("SAS", () => thm_store.get("SAS")),
             ],
           ),
         ),
@@ -8651,18 +7829,12 @@ fn step_295() -> Unit raise {
           @readable.fol,
           [
             @readable.Prev,
-            @readable.Thm("TriangleCongSymmetry", () => trianglecongsymmetry()),
+            @readable.Thm("TriangleCongSymmetry", () => thm_store.get("TriangleCongSymmetry")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `ASA`
-pub fn asa() -> @kernel.Thm {
-  thm_store.get("ASA")
 }
 
 ///|
@@ -8680,7 +7852,7 @@ fn step_298() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("IN_InteriorAngle", () => in_interiorangle()),
+              @readable.Thm("IN_InteriorAngle", () => thm_store.get("IN_InteriorAngle")),
             ],
           ),
         ),
@@ -8693,11 +7865,11 @@ fn step_298() -> Unit raise {
               @readable.Prev,
               @readable.Thm(
                 "NonCollinearImpliesDistinct",
-                () => noncollinearimpliesdistinct(),
+                () => thm_store.get("NonCollinearImpliesDistinct"),
               ),
               @readable.Label("H1"),
-              @readable.Thm("InteriorEZHelp", () => interiorezhelp()),
-              @readable.Thm("SEGMENT", () => segment()),
+              @readable.Thm("InteriorEZHelp", () => thm_store.get("InteriorEZHelp")),
+              @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
             ],
           ),
         ),
@@ -8705,7 +7877,7 @@ fn step_298() -> Unit raise {
           "X Y",
           "∃ X : Point, ∃ Y : Point, IN(X, DIFF(ray(O, A), {O})) && op_eq_eq_eq(seg(O, X), seg(O', A')) && IN(Y, DIFF(ray(O, B), {O})) && op_eq_eq_eq(seg(O, Y), seg(O', B'))",
           "XYexists",
-          @readable.by(@readable.fol, [@readable.Prev, @readable.Thm("C1", () => c1())]),
+          @readable.by(@readable.fol, [@readable.Prev, @readable.Thm("C1", () => thm_store.get("C1"))]),
         ),
         @readable.have(
           "IN(G, int_angle(X, O, Y))",
@@ -8715,8 +7887,8 @@ fn step_298() -> Unit raise {
             [
               @readable.Label("H1"),
               @readable.Label("XYexists"),
-              @readable.Thm("InteriorWellDefined", () => interiorwelldefined()),
-              @readable.Thm("InteriorAngleSymmetry", () => interioranglesymmetry()),
+              @readable.Thm("InteriorWellDefined", () => thm_store.get("InteriorWellDefined")),
+              @readable.Thm("InteriorAngleSymmetry", () => thm_store.get("InteriorAngleSymmetry")),
             ],
           ),
         ),
@@ -8729,7 +7901,7 @@ fn step_298() -> Unit raise {
             [
               @readable.Prev,
               @readable.Label("H1"),
-              @readable.Thm("Crossbar_THM", () => crossbar_thm()),
+              @readable.Thm("Crossbar_THM", () => thm_store.get("Crossbar_THM")),
             ],
           ),
         ),
@@ -8742,7 +7914,7 @@ fn step_298() -> Unit raise {
               @readable.Label("GintXOY"),
               @readable.Label("H1"),
               @readable.Prev,
-              @readable.Thm("WholeRayInterior", () => wholerayinterior()),
+              @readable.Thm("WholeRayInterior", () => thm_store.get("WholeRayInterior")),
             ],
           ),
         ),
@@ -8755,7 +7927,7 @@ fn step_298() -> Unit raise {
               @readable.Label("Distinct"),
               @readable.Label("XYexists"),
               @readable.Label("Hexists"),
-              @readable.Thm("RayWellDefined", () => raywelldefined()),
+              @readable.Thm("RayWellDefined", () => thm_store.get("RayWellDefined")),
             ],
           ),
         ),
@@ -8767,7 +7939,7 @@ fn step_298() -> Unit raise {
             [
               @readable.Label("H2"),
               @readable.Prev,
-              @readable.Thm("Angle_DEF", () => angle_def()),
+              @readable.Thm("Angle_DEF", () => thm_store.get("Angle_DEF")),
             ],
           ),
         ),
@@ -8778,7 +7950,7 @@ fn step_298() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("GintXOY"),
-              @readable.Thm("IN_InteriorAngle", () => in_interiorangle()),
+              @readable.Thm("IN_InteriorAngle", () => thm_store.get("IN_InteriorAngle")),
             ],
           ),
         ),
@@ -8792,7 +7964,7 @@ fn step_298() -> Unit raise {
               @readable.Label("A'O'B'ncol"),
               @readable.Label("H2'"),
               @readable.Label("XYexists"),
-              @readable.Thm("SAS", () => sas()),
+              @readable.Thm("SAS", () => thm_store.get("SAS")),
             ],
           ),
         ),
@@ -8803,7 +7975,7 @@ fn step_298() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("TriangleCong_DEF", () => trianglecong_def()),
+              @readable.Thm("TriangleCong_DEF", () => thm_store.get("TriangleCong_DEF")),
             ],
           ),
         ),
@@ -8814,9 +7986,9 @@ fn step_298() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("HintXOY"),
-              @readable.Thm("InteriorEZHelp", () => interiorezhelp()),
-              @readable.Thm("InteriorAngleSymmetry", () => interioranglesymmetry()),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("InteriorEZHelp", () => thm_store.get("InteriorEZHelp")),
+              @readable.Thm("InteriorAngleSymmetry", () => thm_store.get("InteriorAngleSymmetry")),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
             ],
           ),
         ),
@@ -8827,8 +7999,8 @@ fn step_298() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("Hexists"),
-              @readable.Thm("B1'", () => b1_p()),
-              @readable.Thm("IntervalRay", () => intervalray()),
+              @readable.Thm("B1'", () => thm_store.get("B1'")),
+              @readable.Thm("IntervalRay", () => thm_store.get("IntervalRay")),
             ],
           ),
         ),
@@ -8840,7 +8012,7 @@ fn step_298() -> Unit raise {
             [
               @readable.Label("XOYcong"),
               @readable.Prev,
-              @readable.Thm("Angle_DEF", () => angle_def()),
+              @readable.Thm("Angle_DEF", () => thm_store.get("Angle_DEF")),
             ],
           ),
         ),
@@ -8854,7 +8026,7 @@ fn step_298() -> Unit raise {
               @readable.Label("XYexists"),
               @readable.Prev,
               @readable.Label("H2'"),
-              @readable.Thm("ASA", () => asa()),
+              @readable.Thm("ASA", () => thm_store.get("ASA")),
             ],
           ),
         ),
@@ -8865,8 +8037,8 @@ fn step_298() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("TriangleCong_DEF", () => trianglecong_def()),
-              @readable.Thm("SegmentSymmetry", () => segmentsymmetry()),
+              @readable.Thm("TriangleCong_DEF", () => thm_store.get("TriangleCong_DEF")),
+              @readable.Thm("SegmentSymmetry", () => thm_store.get("SegmentSymmetry")),
             ],
           ),
         ),
@@ -8879,7 +8051,7 @@ fn step_298() -> Unit raise {
               @readable.Label("Hexists"),
               @readable.Label("XOYcong"),
               @readable.Prev,
-              @readable.Thm("SegmentSubtraction", () => segmentsubtraction()),
+              @readable.Thm("SegmentSubtraction", () => thm_store.get("SegmentSubtraction")),
             ],
           ),
         ),
@@ -8891,7 +8063,7 @@ fn step_298() -> Unit raise {
             [
               @readable.Label("XYexists"),
               @readable.Prev,
-              @readable.Thm("SegmentSymmetry", () => segmentsymmetry()),
+              @readable.Thm("SegmentSymmetry", () => thm_store.get("SegmentSymmetry")),
             ],
           ),
         ),
@@ -8903,7 +8075,7 @@ fn step_298() -> Unit raise {
             [
               @readable.Label("XOYcong"),
               @readable.Label("Hrays"),
-              @readable.Thm("Angle_DEF", () => angle_def()),
+              @readable.Thm("Angle_DEF", () => thm_store.get("Angle_DEF")),
             ],
           ),
         ),
@@ -8916,7 +8088,7 @@ fn step_298() -> Unit raise {
               @readable.Label("OHXncol"),
               @readable.Label("YHeq"),
               @readable.Prev,
-              @readable.Thm("SAS", () => sas()),
+              @readable.Thm("SAS", () => thm_store.get("SAS")),
             ],
           ),
         ),
@@ -8927,7 +8099,7 @@ fn step_298() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("TriangleCong_DEF", () => trianglecong_def()),
+              @readable.Thm("TriangleCong_DEF", () => thm_store.get("TriangleCong_DEF")),
             ],
           ),
         ),
@@ -8936,18 +8108,12 @@ fn step_298() -> Unit raise {
           [
             @readable.Prev,
             @readable.Label("Orays"),
-            @readable.Thm("Angle_DEF", () => angle_def()),
+            @readable.Thm("Angle_DEF", () => thm_store.get("Angle_DEF")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `AngleSubtraction`
-pub fn anglesubtraction() -> @kernel.Thm {
-  thm_store.get("AngleSubtraction")
 }
 
 ///|
@@ -8965,7 +8131,7 @@ fn step_301() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H3"),
-              @readable.Thm("IN_InteriorAngle", () => in_interiorangle()),
+              @readable.Thm("IN_InteriorAngle", () => thm_store.get("IN_InteriorAngle")),
             ],
           ),
         ),
@@ -8979,11 +8145,11 @@ fn step_301() -> Unit raise {
               @readable.Label("H1"),
               @readable.Thm(
                 "NonCollinearImpliesDistinct",
-                () => noncollinearimpliesdistinct(),
+                () => thm_store.get("NonCollinearImpliesDistinct"),
               ),
               @readable.Label("H3"),
-              @readable.Thm("InteriorEZHelp", () => interiorezhelp()),
-              @readable.Thm("SEGMENT", () => segment()),
+              @readable.Thm("InteriorEZHelp", () => thm_store.get("InteriorEZHelp")),
+              @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
             ],
           ),
         ),
@@ -8991,7 +8157,7 @@ fn step_301() -> Unit raise {
           "X Y",
           "∃ X : Point, ∃ Y : Point, IN(X, DIFF(ray(O, A), {O})) && op_eq_eq_eq(seg(O, X), seg(O', A')) && IN(Y, DIFF(ray(O, B), {O})) && op_eq_eq_eq(seg(O, Y), seg(O', B'))",
           "defXY",
-          @readable.by(@readable.fol, [@readable.Prev, @readable.Thm("C1", () => c1())]),
+          @readable.by(@readable.fol, [@readable.Prev, @readable.Thm("C1", () => thm_store.get("C1"))]),
         ),
         @readable.have(
           "IN(G, int_angle(X, O, Y))",
@@ -9001,8 +8167,8 @@ fn step_301() -> Unit raise {
             [
               @readable.Label("H3"),
               @readable.Prev,
-              @readable.Thm("InteriorWellDefined", () => interiorwelldefined()),
-              @readable.Thm("InteriorAngleSymmetry", () => interioranglesymmetry()),
+              @readable.Thm("InteriorWellDefined", () => thm_store.get("InteriorWellDefined")),
+              @readable.Thm("InteriorAngleSymmetry", () => thm_store.get("InteriorAngleSymmetry")),
             ],
           ),
         ),
@@ -9013,10 +8179,10 @@ fn step_301() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("IN_InteriorAngle", () => in_interiorangle()),
+              @readable.Thm("IN_InteriorAngle", () => thm_store.get("IN_InteriorAngle")),
               @readable.Thm(
                 "NonCollinearImpliesDistinct",
-                () => noncollinearimpliesdistinct(),
+                () => thm_store.get("NonCollinearImpliesDistinct"),
               ),
             ],
           ),
@@ -9029,7 +8195,7 @@ fn step_301() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("GintXOY"),
-              @readable.Thm("Crossbar_THM", () => crossbar_thm()),
+              @readable.Thm("Crossbar_THM", () => thm_store.get("Crossbar_THM")),
             ],
           ),
         ),
@@ -9042,7 +8208,7 @@ fn step_301() -> Unit raise {
               @readable.Label("Distinct"),
               @readable.Label("defXY"),
               @readable.Prev,
-              @readable.Thm("RayWellDefined", () => raywelldefined()),
+              @readable.Thm("RayWellDefined", () => thm_store.get("RayWellDefined")),
             ],
           ),
         ),
@@ -9054,7 +8220,7 @@ fn step_301() -> Unit raise {
             [
               @readable.Label("H2"),
               @readable.Prev,
-              @readable.Thm("Angle_DEF", () => angle_def()),
+              @readable.Thm("Angle_DEF", () => thm_store.get("Angle_DEF")),
             ],
           ),
         ),
@@ -9068,7 +8234,7 @@ fn step_301() -> Unit raise {
               @readable.Label("H1"),
               @readable.Label("defXY"),
               @readable.Prev,
-              @readable.Thm("SAS", () => sas()),
+              @readable.Thm("SAS", () => thm_store.get("SAS")),
             ],
           ),
         ),
@@ -9079,8 +8245,8 @@ fn step_301() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("TriangleCong_DEF", () => trianglecong_def()),
-              @readable.Thm("AngleSymmetry", () => anglesymmetry()),
+              @readable.Thm("TriangleCong_DEF", () => thm_store.get("TriangleCong_DEF")),
+              @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
             ],
           ),
         ),
@@ -9097,7 +8263,7 @@ fn step_301() -> Unit raise {
               @readable.Label("defH"),
               @readable.Thm(
                 "OrderedCongruentSegments",
-                () => orderedcongruentsegments(),
+                () => thm_store.get("OrderedCongruentSegments"),
               ),
             ],
           ),
@@ -9110,7 +8276,7 @@ fn step_301() -> Unit raise {
             [
               @readable.Label("H1"),
               @readable.Prev,
-              @readable.Thm("ConverseCrossbar", () => conversecrossbar()),
+              @readable.Thm("ConverseCrossbar", () => thm_store.get("ConverseCrossbar")),
             ],
           ),
         ),
@@ -9122,7 +8288,7 @@ fn step_301() -> Unit raise {
             [
               @readable.Label("defH"),
               @readable.Label("A'G'B'"),
-              @readable.Thm("IntervalRay", () => intervalray()),
+              @readable.Thm("IntervalRay", () => thm_store.get("IntervalRay")),
             ],
           ),
         ),
@@ -9133,7 +8299,7 @@ fn step_301() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("Angle_DEF", () => angle_def()),
+              @readable.Thm("Angle_DEF", () => thm_store.get("Angle_DEF")),
               @readable.Label("YXOcong"),
             ],
           ),
@@ -9146,7 +8312,7 @@ fn step_301() -> Unit raise {
             [
               @readable.Label("GintXOY"),
               @readable.Label("defH"),
-              @readable.Thm("WholeRayInterior", () => wholerayinterior()),
+              @readable.Thm("WholeRayInterior", () => thm_store.get("WholeRayInterior")),
             ],
           ),
         ),
@@ -9158,8 +8324,8 @@ fn step_301() -> Unit raise {
             [
               @readable.Prev,
               @readable.Label("G'intA'O'B'"),
-              @readable.Thm("InteriorEZHelp", () => interiorezhelp()),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("InteriorEZHelp", () => thm_store.get("InteriorEZHelp")),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
             ],
           ),
         ),
@@ -9172,9 +8338,9 @@ fn step_301() -> Unit raise {
               @readable.Prev,
               @readable.Label("A'G'B'"),
               @readable.Label("defXY"),
-              @readable.Thm("SegmentSymmetry", () => segmentsymmetry()),
+              @readable.Thm("SegmentSymmetry", () => thm_store.get("SegmentSymmetry")),
               @readable.Label("HXOeq"),
-              @readable.Thm("SAS", () => sas()),
+              @readable.Thm("SAS", () => thm_store.get("SAS")),
             ],
           ),
         ),
@@ -9185,8 +8351,8 @@ fn step_301() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("TriangleCong_DEF", () => trianglecong_def()),
-              @readable.Thm("AngleSymmetry", () => anglesymmetry()),
+              @readable.Thm("TriangleCong_DEF", () => thm_store.get("TriangleCong_DEF")),
+              @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
             ],
           ),
         ),
@@ -9196,18 +8362,12 @@ fn step_301() -> Unit raise {
             @readable.Label("G'intA'O'B'"),
             @readable.Prev,
             @readable.Label("Orays"),
-            @readable.Thm("Angle_DEF", () => angle_def()),
+            @readable.Thm("Angle_DEF", () => thm_store.get("Angle_DEF")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `OrderedCongruentAngles`
-pub fn orderedcongruentangles() -> @kernel.Thm {
-  thm_store.get("OrderedCongruentAngles")
 }
 
 ///|
@@ -9225,7 +8385,7 @@ fn step_302() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("IN_InteriorAngle", () => in_interiorangle()),
+              @readable.Thm("IN_InteriorAngle", () => thm_store.get("IN_InteriorAngle")),
             ],
           ),
         ),
@@ -9238,10 +8398,10 @@ fn step_302() -> Unit raise {
               @readable.Prev,
               @readable.Thm(
                 "NonCollinearImpliesDistinct",
-                () => noncollinearimpliesdistinct(),
+                () => thm_store.get("NonCollinearImpliesDistinct"),
               ),
               @readable.Label("H1"),
-              @readable.Thm("InteriorEZHelp", () => interiorezhelp()),
+              @readable.Thm("InteriorEZHelp", () => thm_store.get("InteriorEZHelp")),
             ],
           ),
         ),
@@ -9251,7 +8411,7 @@ fn step_302() -> Unit raise {
           "a_line",
           @readable.by(
             @readable.fol,
-            [@readable.Label("Distinct"), @readable.Thm("I1", () => i1())],
+            [@readable.Label("Distinct"), @readable.Thm("I1", () => thm_store.get("I1"))],
           ),
         ),
         @readable.consider(
@@ -9260,7 +8420,7 @@ fn step_302() -> Unit raise {
           "g_line",
           @readable.by(
             @readable.fol,
-            [@readable.Label("Distinct"), @readable.Thm("I1", () => i1())],
+            [@readable.Label("Distinct"), @readable.Thm("I1", () => thm_store.get("I1"))],
           ),
         ),
         @readable.have(
@@ -9271,7 +8431,7 @@ fn step_302() -> Unit raise {
             [
               @readable.Label("a_line"),
               @readable.Label("H1"),
-              @readable.Thm("InteriorUse", () => interioruse()),
+              @readable.Thm("InteriorUse", () => thm_store.get("InteriorUse")),
             ],
           ),
         ),
@@ -9282,8 +8442,8 @@ fn step_302() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("InteriorEZHelp", () => interiorezhelp()),
-              @readable.Thm("IN_InteriorAngle", () => in_interiorangle()),
+              @readable.Thm("InteriorEZHelp", () => thm_store.get("InteriorEZHelp")),
+              @readable.Thm("IN_InteriorAngle", () => thm_store.get("IN_InteriorAngle")),
             ],
           ),
         ),
@@ -9295,7 +8455,7 @@ fn step_302() -> Unit raise {
             [
               @readable.Label("AOBncol"),
               @readable.Prev,
-              @readable.Thm("ANGLE", () => angle()),
+              @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
             ],
           ),
         ),
@@ -9305,7 +8465,7 @@ fn step_302() -> Unit raise {
           @readable.by(
             @readable.simplify,
             [
-              @readable.Thm("C4", () => c4()),
+              @readable.Thm("C4", () => thm_store.get("C4")),
               @readable.Prev,
               @readable.Label("angles"),
               @readable.Label("Distinct"),
@@ -9329,8 +8489,8 @@ fn step_302() -> Unit raise {
               @readable.Label("Distinct"),
               @readable.Label("a_line"),
               @readable.Label("Xexists"),
-              @readable.Thm("NonCollinearRaa", () => noncollinearraa()),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("NonCollinearRaa", () => thm_store.get("NonCollinearRaa")),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
             ],
           ),
         ),
@@ -9342,9 +8502,9 @@ fn step_302() -> Unit raise {
             [
               @readable.Prev,
               @readable.Label("AOBncol"),
-              @readable.Thm("ANGLE", () => angle()),
+              @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
               @readable.Label("Xexists"),
-              @readable.Thm("C5Symmetric", () => c5symmetric()),
+              @readable.Thm("C5Symmetric", () => thm_store.get("C5Symmetric")),
             ],
           ),
         ),
@@ -9358,7 +8518,7 @@ fn step_302() -> Unit raise {
               @readable.Label("AOXncol"),
               @readable.Prev,
               @readable.Label("H1"),
-              @readable.Thm("OrderedCongruentAngles", () => orderedcongruentangles()),
+              @readable.Thm("OrderedCongruentAngles", () => thm_store.get("OrderedCongruentAngles")),
             ],
           ),
         ),
@@ -9367,7 +8527,7 @@ fn step_302() -> Unit raise {
           "",
           @readable.by(
             @readable.fol,
-            [@readable.Prev, @readable.Thm("InteriorEZHelp", () => interiorezhelp())],
+            [@readable.Prev, @readable.Thm("InteriorEZHelp", () => thm_store.get("InteriorEZHelp"))],
           ),
         ),
         @readable.have(
@@ -9379,11 +8539,11 @@ fn step_302() -> Unit raise {
               @readable.Prev,
               @readable.Label("angles"),
               @readable.Prev,
-              @readable.Thm("ANGLE", () => angle()),
+              @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
               @readable.Label("YintAOX"),
               @readable.Label("H2"),
-              @readable.Thm("C5Transitive", () => c5transitive()),
-              @readable.Thm("C5Symmetric", () => c5symmetric()),
+              @readable.Thm("C5Transitive", () => thm_store.get("C5Transitive")),
+              @readable.Thm("C5Symmetric", () => thm_store.get("C5Symmetric")),
             ],
           ),
         ),
@@ -9393,7 +8553,7 @@ fn step_302() -> Unit raise {
           "x_line",
           @readable.by(
             @readable.fol,
-            [@readable.Label("Distinct"), @readable.Thm("I1", () => i1())],
+            [@readable.Label("Distinct"), @readable.Thm("I1", () => thm_store.get("I1"))],
           ),
         ),
         @readable.have(
@@ -9405,7 +8565,7 @@ fn step_302() -> Unit raise {
               @readable.Label("a_line"),
               @readable.Prev,
               @readable.Label("YintAOX"),
-              @readable.Thm("InteriorUse", () => interioruse()),
+              @readable.Thm("InteriorUse", () => thm_store.get("InteriorUse")),
             ],
           ),
         ),
@@ -9419,7 +8579,7 @@ fn step_302() -> Unit raise {
               @readable.Prev,
               @readable.Label("Xexists"),
               @readable.Label("H1'"),
-              @readable.Thm("SameSideTransitive", () => samesidetransitive()),
+              @readable.Thm("SameSideTransitive", () => thm_store.get("SameSideTransitive")),
             ],
           ),
         ),
@@ -9434,7 +8594,7 @@ fn step_302() -> Unit raise {
               @readable.Label("H1'"),
               @readable.Prev,
               @readable.Label("AOGeq"),
-              @readable.Thm("C4Uniqueness", () => c4uniqueness()),
+              @readable.Thm("C4Uniqueness", () => thm_store.get("C4Uniqueness")),
             ],
           ),
         ),
@@ -9446,9 +8606,9 @@ fn step_302() -> Unit raise {
             [
               @readable.Label("Distinct"),
               @readable.Prev,
-              @readable.Thm("EndpointInRay", () => endpointinray()),
-              @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-              @readable.Thm("IN_SING", () => @sets.in_sing()),
+              @readable.Thm("EndpointInRay", () => thm_store.get("EndpointInRay")),
+              @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+              @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
             ],
           ),
         ),
@@ -9460,7 +8620,7 @@ fn step_302() -> Unit raise {
             [
               @readable.Label("YintAOX"),
               @readable.Prev,
-              @readable.Thm("WholeRayInterior", () => wholerayinterior()),
+              @readable.Thm("WholeRayInterior", () => thm_store.get("WholeRayInterior")),
             ],
           ),
         ),
@@ -9474,7 +8634,7 @@ fn step_302() -> Unit raise {
               @readable.Label("H1"),
               @readable.Label("Xexists"),
               @readable.Label("H2"),
-              @readable.Thm("AngleSubtraction", () => anglesubtraction()),
+              @readable.Thm("AngleSubtraction", () => thm_store.get("AngleSubtraction")),
             ],
           ),
         ),
@@ -9486,9 +8646,9 @@ fn step_302() -> Unit raise {
             [
               @readable.Label("GintAOX"),
               @readable.Label("H1"),
-              @readable.Thm("InteriorAngleSymmetry", () => interioranglesymmetry()),
-              @readable.Thm("InteriorEZHelp", () => interiorezhelp()),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("InteriorAngleSymmetry", () => thm_store.get("InteriorAngleSymmetry")),
+              @readable.Thm("InteriorEZHelp", () => thm_store.get("InteriorEZHelp")),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
             ],
           ),
         ),
@@ -9497,7 +8657,7 @@ fn step_302() -> Unit raise {
           "",
           @readable.by(
             @readable.fol,
-            [@readable.Prev, @readable.Thm("ANGLE", () => angle())],
+            [@readable.Prev, @readable.Thm("ANGLE", () => thm_store.get("ANGLE"))],
           ),
         ),
         @readable.have(
@@ -9509,9 +8669,9 @@ fn step_302() -> Unit raise {
               @readable.Label("angles"),
               @readable.Prev,
               @readable.Label("GOXeq"),
-              @readable.Thm("C5Symmetric", () => c5symmetric()),
+              @readable.Thm("C5Symmetric", () => thm_store.get("C5Symmetric")),
               @readable.Label("H2"),
-              @readable.Thm("C5Transitive", () => c5transitive()),
+              @readable.Thm("C5Transitive", () => thm_store.get("C5Transitive")),
             ],
           ),
         ),
@@ -9524,7 +8684,7 @@ fn step_302() -> Unit raise {
               @readable.Label("g_line"),
               @readable.Label("GintAOX"),
               @readable.Label("H1"),
-              @readable.Thm("InteriorOpposite", () => interioropposite()),
+              @readable.Thm("InteriorOpposite", () => thm_store.get("InteriorOpposite")),
             ],
           ),
         ),
@@ -9538,9 +8698,9 @@ fn step_302() -> Unit raise {
               @readable.Label("AOGncol"),
               @readable.Label("GOXncol"),
               @readable.Label("Distinct"),
-              @readable.Thm("I1", () => i1()),
-              @readable.Thm("Collinear_DEF", () => collinear_def()),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("I1", () => thm_store.get("I1")),
+              @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -9553,7 +8713,7 @@ fn step_302() -> Unit raise {
               @readable.Label("g_line"),
               @readable.Prev,
               @readable.Label("Ansim_aXB"),
-              @readable.Thm("AtMost2Sides", () => atmost2sides()),
+              @readable.Thm("AtMost2Sides", () => thm_store.get("AtMost2Sides")),
             ],
           ),
         ),
@@ -9568,7 +8728,7 @@ fn step_302() -> Unit raise {
               @readable.Label("notABXg"),
               @readable.Prev,
               @readable.Label("G'O'Xeq"),
-              @readable.Thm("C4Uniqueness", () => c4uniqueness()),
+              @readable.Thm("C4Uniqueness", () => thm_store.get("C4Uniqueness")),
             ],
           ),
         ),
@@ -9577,18 +8737,12 @@ fn step_302() -> Unit raise {
           [
             @readable.Prev,
             @readable.Label("Xexists"),
-            @readable.Thm("Angle_DEF", () => angle_def()),
+            @readable.Thm("Angle_DEF", () => thm_store.get("Angle_DEF")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `AngleAddition`
-pub fn angleaddition() -> @kernel.Thm {
-  thm_store.get("AngleAddition")
 }
 
 ///|
@@ -9607,7 +8761,7 @@ fn step_305() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H3"),
-              @readable.Thm("AngleOrdering_DEF", () => angleordering_def()),
+              @readable.Thm("AngleOrdering_DEF", () => thm_store.get("AngleOrdering_DEF")),
             ],
           ),
         ),
@@ -9619,8 +8773,8 @@ fn step_305() -> Unit raise {
             [
               @readable.Label("H1"),
               @readable.Prev,
-              @readable.Thm("ANGLE", () => angle()),
-              @readable.Thm("InteriorEZHelp", () => interiorezhelp()),
+              @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
+              @readable.Thm("InteriorEZHelp", () => thm_store.get("InteriorEZHelp")),
             ],
           ),
         ),
@@ -9632,7 +8786,7 @@ fn step_305() -> Unit raise {
             [
               @readable.Prev,
               @readable.Label("H3'"),
-              @readable.Thm("C5Reflexive", () => c5reflexive()),
+              @readable.Thm("C5Reflexive", () => thm_store.get("C5Reflexive")),
             ],
           ),
         ),
@@ -9646,7 +8800,7 @@ fn step_305() -> Unit raise {
               @readable.Label("H1"),
               @readable.Label("H3'"),
               @readable.Prev,
-              @readable.Thm("OrderedCongruentAngles", () => orderedcongruentangles()),
+              @readable.Thm("OrderedCongruentAngles", () => thm_store.get("OrderedCongruentAngles")),
             ],
           ),
         ),
@@ -9659,11 +8813,11 @@ fn step_305() -> Unit raise {
               @readable.Label("H1"),
               @readable.Label("angles"),
               @readable.Prev,
-              @readable.Thm("InteriorEZHelp", () => interiorezhelp()),
-              @readable.Thm("ANGLE", () => angle()),
+              @readable.Thm("InteriorEZHelp", () => thm_store.get("InteriorEZHelp")),
+              @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
               @readable.Label("H3'"),
               @readable.Label("GintAOB"),
-              @readable.Thm("C5Transitive", () => c5transitive()),
+              @readable.Thm("C5Transitive", () => thm_store.get("C5Transitive")),
             ],
           ),
         ),
@@ -9671,12 +8825,6 @@ fn step_305() -> Unit raise {
       ],
     ),
   ))
-}
-
-///|
-/// `AngleOrderingUse`
-pub fn angleorderinguse() -> @kernel.Thm {
-  thm_store.get("AngleOrderingUse")
 }
 
 ///|
@@ -9696,7 +8844,7 @@ fn step_307() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("AngleOrdering_DEF", () => angleordering_def()),
+              @readable.Thm("AngleOrdering_DEF", () => thm_store.get("AngleOrdering_DEF")),
             ],
           ),
         ),
@@ -9709,9 +8857,9 @@ fn step_307() -> Unit raise {
               @readable.Label("H1'"),
               @readable.Thm(
                 "NonCollinearImpliesDistinct",
-                () => noncollinearimpliesdistinct(),
+                () => thm_store.get("NonCollinearImpliesDistinct"),
               ),
-              @readable.Thm("InteriorEZHelp", () => interiorezhelp()),
+              @readable.Thm("InteriorEZHelp", () => thm_store.get("InteriorEZHelp")),
             ],
           ),
         ),
@@ -9721,7 +8869,7 @@ fn step_307() -> Unit raise {
           "a_line",
           @readable.by(
             @readable.fol,
-            [@readable.Label("Distinct"), @readable.Thm("I1", () => i1())],
+            [@readable.Label("Distinct"), @readable.Thm("I1", () => thm_store.get("I1"))],
           ),
         ),
         @readable.consider(
@@ -9730,7 +8878,7 @@ fn step_307() -> Unit raise {
           "b_line",
           @readable.by(
             @readable.fol,
-            [@readable.Label("Distinct"), @readable.Thm("I1", () => i1())],
+            [@readable.Label("Distinct"), @readable.Thm("I1", () => thm_store.get("I1"))],
           ),
         ),
         @readable.have(
@@ -9741,8 +8889,8 @@ fn step_307() -> Unit raise {
             [
               @readable.Label("a_line"),
               @readable.Label("H1'"),
-              @readable.Thm("Collinear_DEF", () => collinear_def()),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -9755,7 +8903,7 @@ fn step_307() -> Unit raise {
               @readable.Label("a_line"),
               @readable.Label("b_line"),
               @readable.Label("H1'"),
-              @readable.Thm("InteriorUse", () => interioruse()),
+              @readable.Thm("InteriorUse", () => thm_store.get("InteriorUse")),
             ],
           ),
         ),
@@ -9767,8 +8915,8 @@ fn step_307() -> Unit raise {
             [
               @readable.Label("H1'"),
               @readable.Label("Distinct"),
-              @readable.Thm("ANGLE", () => angle()),
-              @readable.Thm("C5Symmetric", () => c5symmetric()),
+              @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
+              @readable.Thm("C5Symmetric", () => thm_store.get("C5Symmetric")),
             ],
           ),
         ),
@@ -9780,10 +8928,10 @@ fn step_307() -> Unit raise {
             [
               @readable.Label("H1'"),
               @readable.Label("Distinct"),
-              @readable.Thm("ANGLE", () => angle()),
+              @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
               @readable.Prev,
               @readable.Label("Con"),
-              @readable.Thm("C5Transitive", () => c5transitive()),
+              @readable.Thm("C5Transitive", () => thm_store.get("C5Transitive")),
             ],
           ),
         ),
@@ -9798,7 +8946,7 @@ fn step_307() -> Unit raise {
               @readable.Label("notBa"),
               @readable.Label("GintAOB"),
               @readable.Prev,
-              @readable.Thm("C4Uniqueness", () => c4uniqueness()),
+              @readable.Thm("C4Uniqueness", () => thm_store.get("C4Uniqueness")),
             ],
           ),
         ),
@@ -9810,10 +8958,10 @@ fn step_307() -> Unit raise {
             [
               @readable.Label("Distinct"),
               @readable.Prev,
-              @readable.Thm("EndpointInRay", () => endpointinray()),
+              @readable.Thm("EndpointInRay", () => thm_store.get("EndpointInRay")),
               @readable.Label("b_line"),
-              @readable.Thm("RayLine", () => rayline()),
-              @readable.Thm("SUBSET", () => @sets.subset()),
+              @readable.Thm("RayLine", () => thm_store.get("RayLine")),
+              @readable.Thm("SUBSET", () => @sets.thm("SUBSET")),
             ],
           ),
         ),
@@ -9822,18 +8970,12 @@ fn step_307() -> Unit raise {
           [
             @readable.Prev,
             @readable.Label("GintAOB"),
-            @readable.Thm("NOTIN", () => notin()),
+            @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `AngleTrichotomy1`
-pub fn angletrichotomy1() -> @kernel.Thm {
-  thm_store.get("AngleTrichotomy1")
 }
 
 ///|
@@ -9852,7 +8994,7 @@ fn step_308() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("AngleOrdering_DEF", () => angleordering_def()),
+              @readable.Thm("AngleOrdering_DEF", () => thm_store.get("AngleOrdering_DEF")),
             ],
           ),
         ),
@@ -9862,7 +9004,7 @@ fn step_308() -> Unit raise {
           "gammaA'O'B'",
           @readable.by(
             @readable.fol,
-            [@readable.Label("H2"), @readable.Thm("ANGLE", () => angle())],
+            [@readable.Label("H2"), @readable.Thm("ANGLE", () => thm_store.get("ANGLE"))],
           ),
         ),
         @readable.consider(
@@ -9875,7 +9017,7 @@ fn step_308() -> Unit raise {
               @readable.Label("gammaA'O'B'"),
               @readable.Label("H1'"),
               @readable.Label("H3"),
-              @readable.Thm("OrderedCongruentAngles", () => orderedcongruentangles()),
+              @readable.Thm("OrderedCongruentAngles", () => thm_store.get("OrderedCongruentAngles")),
             ],
           ),
         ),
@@ -9887,7 +9029,7 @@ fn step_308() -> Unit raise {
             [
               @readable.Label("H1'"),
               @readable.Prev,
-              @readable.Thm("InteriorEZHelp", () => interiorezhelp()),
+              @readable.Thm("InteriorEZHelp", () => thm_store.get("InteriorEZHelp")),
             ],
           ),
         ),
@@ -9898,10 +9040,10 @@ fn step_308() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1'"),
-              @readable.Thm("ANGLE", () => angle()),
+              @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
               @readable.Prev,
               @readable.Label("G'intA'O'B'"),
-              @readable.Thm("C5Transitive", () => c5transitive()),
+              @readable.Thm("C5Transitive", () => thm_store.get("C5Transitive")),
             ],
           ),
         ),
@@ -9914,18 +9056,12 @@ fn step_308() -> Unit raise {
             @readable.Label("gammaA'O'B'"),
             @readable.Label("G'intA'O'B'"),
             @readable.Prev,
-            @readable.Thm("AngleOrdering_DEF", () => angleordering_def()),
+            @readable.Thm("AngleOrdering_DEF", () => thm_store.get("AngleOrdering_DEF")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `AngleTrichotomy2`
-pub fn angletrichotomy2() -> @kernel.Thm {
-  thm_store.get("AngleTrichotomy2")
 }
 
 ///|
@@ -9944,7 +9080,7 @@ fn step_309() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H2"),
-              @readable.Thm("AngleOrdering_DEF", () => angleordering_def()),
+              @readable.Thm("AngleOrdering_DEF", () => thm_store.get("AngleOrdering_DEF")),
             ],
           ),
         ),
@@ -9955,7 +9091,7 @@ fn step_309() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H2'"),
-              @readable.Thm("InteriorEZHelp", () => interiorezhelp()),
+              @readable.Thm("InteriorEZHelp", () => thm_store.get("InteriorEZHelp")),
             ],
           ),
         ),
@@ -9966,10 +9102,10 @@ fn step_309() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("AngleOrdering_DEF", () => angleordering_def()),
+              @readable.Thm("AngleOrdering_DEF", () => thm_store.get("AngleOrdering_DEF")),
               @readable.Label("H2'"),
               @readable.Prev,
-              @readable.Thm("ANGLE", () => angle()),
+              @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
             ],
           ),
         ),
@@ -9982,7 +9118,7 @@ fn step_309() -> Unit raise {
               @readable.Label("H1"),
               @readable.Label("H2'"),
               @readable.Prev,
-              @readable.Thm("AngleTrichotomy2", () => angletrichotomy2()),
+              @readable.Thm("AngleTrichotomy2", () => thm_store.get("AngleTrichotomy2")),
             ],
           ),
         ),
@@ -9996,7 +9132,7 @@ fn step_309() -> Unit raise {
               @readable.Label("angles"),
               @readable.Label("AOGncol"),
               @readable.Prev,
-              @readable.Thm("AngleOrderingUse", () => angleorderinguse()),
+              @readable.Thm("AngleOrderingUse", () => thm_store.get("AngleOrderingUse")),
             ],
           ),
         ),
@@ -10008,7 +9144,7 @@ fn step_309() -> Unit raise {
             [
               @readable.Label("H2'"),
               @readable.Prev,
-              @readable.Thm("InteriorTransitivity", () => interiortransitivity()),
+              @readable.Thm("InteriorTransitivity", () => thm_store.get("InteriorTransitivity")),
             ],
           ),
         ),
@@ -10019,18 +9155,12 @@ fn step_309() -> Unit raise {
             @readable.Label("H2'"),
             @readable.Prev,
             @readable.Label("FintAOG"),
-            @readable.Thm("AngleOrdering_DEF", () => angleordering_def()),
+            @readable.Thm("AngleOrdering_DEF", () => thm_store.get("AngleOrdering_DEF")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `AngleOrderTransitivity`
-pub fn angleordertransitivity() -> @kernel.Thm {
-  thm_store.get("AngleOrderTransitivity")
 }
 
 ///|
@@ -10046,7 +9176,7 @@ fn step_313() -> Unit raise {
           "Not12",
           @readable.by(
             @readable.fol,
-            [@readable.Thm("AngleTrichotomy1", () => angletrichotomy1())],
+            [@readable.Thm("AngleTrichotomy1", () => thm_store.get("AngleTrichotomy1"))],
           ),
         ),
         @readable.have(
@@ -10056,8 +9186,8 @@ fn step_313() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("C5Symmetric", () => c5symmetric()),
-              @readable.Thm("AngleTrichotomy1", () => angletrichotomy1()),
+              @readable.Thm("C5Symmetric", () => thm_store.get("C5Symmetric")),
+              @readable.Thm("AngleTrichotomy1", () => thm_store.get("AngleTrichotomy1")),
             ],
           ),
         ),
@@ -10068,9 +9198,9 @@ fn step_313() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("AngleOrderTransitivity", () => angleordertransitivity()),
-              @readable.Thm("AngleTrichotomy1", () => angletrichotomy1()),
-              @readable.Thm("C5Reflexive", () => c5reflexive()),
+              @readable.Thm("AngleOrderTransitivity", () => thm_store.get("AngleOrderTransitivity")),
+              @readable.Thm("AngleTrichotomy1", () => thm_store.get("AngleTrichotomy1")),
+              @readable.Thm("C5Reflexive", () => thm_store.get("C5Reflexive")),
             ],
           ),
         ),
@@ -10080,7 +9210,7 @@ fn step_313() -> Unit raise {
           "POA",
           @readable.by(
             @readable.fol,
-            [@readable.Label("H1"), @readable.Thm("ANGLE", () => angle())],
+            [@readable.Label("H1"), @readable.Thm("ANGLE", () => thm_store.get("ANGLE"))],
           ),
         ),
         @readable.have(
@@ -10092,7 +9222,7 @@ fn step_313() -> Unit raise {
               @readable.Prev,
               @readable.Thm(
                 "NonCollinearImpliesDistinct",
-                () => noncollinearimpliesdistinct(),
+                () => thm_store.get("NonCollinearImpliesDistinct"),
               ),
             ],
           ),
@@ -10101,7 +9231,7 @@ fn step_313() -> Unit raise {
           "a",
           "∃ a : (Point) -> Bool, Line(a) && IN(O, a) && IN(A, a)",
           "a_line",
-          @readable.by(@readable.fol, [@readable.Prev, @readable.Thm("I1", () => i1())]),
+          @readable.by(@readable.fol, [@readable.Prev, @readable.Thm("I1", () => thm_store.get("I1"))]),
         ),
         @readable.have(
           "NOTIN(P, a)",
@@ -10111,10 +9241,10 @@ fn step_313() -> Unit raise {
             [
               @readable.Prev,
               @readable.Label("Distinct"),
-              @readable.Thm("I1", () => i1()),
+              @readable.Thm("I1", () => thm_store.get("I1")),
               @readable.Label("POA"),
-              @readable.Thm("Collinear_DEF", () => collinear_def()),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -10127,7 +9257,7 @@ fn step_313() -> Unit raise {
               @readable.Label("H1"),
               @readable.Label("Distinct"),
               @readable.Label("a_line"),
-              @readable.Thm("C4", () => c4()),
+              @readable.Thm("C4", () => thm_store.get("C4")),
               @readable.Prev,
             ],
           ),
@@ -10146,8 +9276,8 @@ fn step_313() -> Unit raise {
             [
               @readable.Label("a_line"),
               @readable.Label("Qexists"),
-              @readable.Thm("SameSide_DEF", () => sameside_def()),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("SameSide_DEF", () => thm_store.get("SameSide_DEF")),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -10158,7 +9288,7 @@ fn step_313() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("POA"),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
             ],
           ),
         ),
@@ -10170,10 +9300,10 @@ fn step_313() -> Unit raise {
             [
               @readable.Label("a_line"),
               @readable.Label("Distinct"),
-              @readable.Thm("I1", () => i1()),
-              @readable.Thm("Collinear_DEF", () => collinear_def()),
+              @readable.Thm("I1", () => thm_store.get("I1")),
+              @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
               @readable.Label("Qexists"),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -10185,7 +9315,7 @@ fn step_313() -> Unit raise {
             [
               @readable.Label("AOPncol"),
               @readable.Prev,
-              @readable.Thm("ANGLE", () => angle()),
+              @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
             ],
           ),
         ),
@@ -10198,10 +9328,10 @@ fn step_313() -> Unit raise {
               @readable.Label("H1"),
               @readable.Prev,
               @readable.Label("POA"),
-              @readable.Thm("AngleSymmetry", () => anglesymmetry()),
-              @readable.Thm("C5Reflexive", () => c5reflexive()),
+              @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
+              @readable.Thm("C5Reflexive", () => thm_store.get("C5Reflexive")),
               @readable.Label("Qexists"),
-              @readable.Thm("C5Symmetric", () => c5symmetric()),
+              @readable.Thm("C5Symmetric", () => thm_store.get("C5Symmetric")),
             ],
           ),
         ),
@@ -10221,7 +9351,7 @@ fn step_313() -> Unit raise {
                     @readable.fol,
                     [
                       @readable.Prev,
-                      @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+                      @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
                     ],
                   ),
                 ),
@@ -10234,10 +9364,10 @@ fn step_313() -> Unit raise {
                       @readable.Label("Distinct"),
                       @readable.Prev,
                       @readable.Label("notQOP"),
-                      @readable.Thm("IN_Ray", () => in_ray()),
+                      @readable.Thm("IN_Ray", () => thm_store.get("IN_Ray")),
                       @readable.Label("Qexists"),
-                      @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-                      @readable.Thm("IN_SING", () => @sets.in_sing()),
+                      @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+                      @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
                     ],
                   ),
                 ),
@@ -10249,7 +9379,7 @@ fn step_313() -> Unit raise {
                     [
                       @readable.Label("Distinct"),
                       @readable.Prev,
-                      @readable.Thm("RayWellDefined", () => raywelldefined()),
+                      @readable.Thm("RayWellDefined", () => thm_store.get("RayWellDefined")),
                     ],
                   ),
                 ),
@@ -10260,8 +9390,8 @@ fn step_313() -> Unit raise {
                     @readable.fol,
                     [
                       @readable.Prev,
-                      @readable.Thm("Angle_DEF", () => angle_def()),
-                      @readable.Thm("AngleSymmetry", () => anglesymmetry()),
+                      @readable.Thm("Angle_DEF", () => thm_store.get("Angle_DEF")),
+                      @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
                     ],
                   ),
                 ),
@@ -10291,7 +9421,7 @@ fn step_313() -> Unit raise {
                       @readable.Label("Qexists"),
                       @readable.Label("notPa"),
                       @readable.Prev,
-                      @readable.Thm("AngleOrdering", () => angleordering()),
+                      @readable.Thm("AngleOrdering", () => thm_store.get("AngleOrdering")),
                     ],
                   ),
                 ),
@@ -10304,7 +9434,7 @@ fn step_313() -> Unit raise {
                       @readable.Prev,
                       @readable.Thm(
                         "InteriorAngleSymmetry",
-                        () => interioranglesymmetry(),
+                        () => thm_store.get("InteriorAngleSymmetry"),
                       ),
                     ],
                   ),
@@ -10320,7 +9450,7 @@ fn step_313() -> Unit raise {
                       @readable.Label("AOPncol"),
                       @readable.Prev,
                       @readable.Label("flip"),
-                      @readable.Thm("AngleOrdering_DEF", () => angleordering_def()),
+                      @readable.Thm("AngleOrdering_DEF", () => thm_store.get("AngleOrdering_DEF")),
                     ],
                   ),
                 ),
@@ -10334,7 +9464,7 @@ fn step_313() -> Unit raise {
                       @readable.Prev,
                       @readable.Label("Qexists"),
                       @readable.Label("flip"),
-                      @readable.Thm("AngleTrichotomy2", () => angletrichotomy2()),
+                      @readable.Thm("AngleTrichotomy2", () => thm_store.get("AngleTrichotomy2")),
                     ],
                   ),
                 ),
@@ -10357,12 +9487,6 @@ fn step_313() -> Unit raise {
 }
 
 ///|
-/// `AngleTrichotomy`
-pub fn angletrichotomy() -> @kernel.Thm {
-  thm_store.get("AngleTrichotomy")
-}
-
-///|
 /// SupplementExists
 fn step_316() -> Unit raise {
   thm_store.set("SupplementExists", @readable.prove(
@@ -10378,10 +9502,10 @@ fn step_316() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("ANGLE", () => angle()),
+              @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
               @readable.Thm(
                 "NonCollinearImpliesDistinct",
-                () => noncollinearimpliesdistinct(),
+                () => thm_store.get("NonCollinearImpliesDistinct"),
               ),
             ],
           ),
@@ -10392,7 +9516,7 @@ fn step_316() -> Unit raise {
           "AOA'",
           @readable.by(
             @readable.fol,
-            [@readable.Prev, @readable.Thm("B2'", () => b2_p())],
+            [@readable.Prev, @readable.Thm("B2'", () => thm_store.get("B2'"))],
           ),
         ),
         @readable.have(
@@ -10403,8 +9527,8 @@ fn step_316() -> Unit raise {
             [
               @readable.Label("def_alpha"),
               @readable.Prev,
-              @readable.Thm("SupplementaryAngles_DEF", () => supplementaryangles_def()),
-              @readable.Thm("AngleSymmetry", () => anglesymmetry()),
+              @readable.Thm("SupplementaryAngles_DEF", () => thm_store.get("SupplementaryAngles_DEF")),
+              @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
             ],
           ),
         ),
@@ -10412,12 +9536,6 @@ fn step_316() -> Unit raise {
       ],
     ),
   ))
-}
-
-///|
-/// `SupplementExists`
-pub fn supplementexists() -> @kernel.Thm {
-  thm_store.get("SupplementExists")
 }
 
 ///|
@@ -10436,7 +9554,7 @@ fn step_318() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("SupplementaryAngles_DEF", () => supplementaryangles_def()),
+              @readable.Thm("SupplementaryAngles_DEF", () => thm_store.get("SupplementaryAngles_DEF")),
             ],
           ),
         ),
@@ -10449,9 +9567,9 @@ fn step_318() -> Unit raise {
               @readable.Prev,
               @readable.Thm(
                 "NonCollinearImpliesDistinct",
-                () => noncollinearimpliesdistinct(),
+                () => thm_store.get("NonCollinearImpliesDistinct"),
               ),
-              @readable.Thm("B1'", () => b1_p()),
+              @readable.Thm("B1'", () => thm_store.get("B1'")),
             ],
           ),
         ),
@@ -10462,11 +9580,11 @@ fn step_318() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1'"),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
               @readable.Prev,
               @readable.Thm(
                 "NoncollinearityExtendsToLine",
-                () => noncollinearityextendstoline(),
+                () => thm_store.get("NoncollinearityExtendsToLine"),
               ),
             ],
           ),
@@ -10476,18 +9594,12 @@ fn step_318() -> Unit raise {
           [
             @readable.Label("H1'"),
             @readable.Prev,
-            @readable.Thm("ANGLE", () => angle()),
+            @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `SupplementImpliesAngle`
-pub fn supplementimpliesangle() -> @kernel.Thm {
-  thm_store.get("SupplementImpliesAngle")
 }
 
 ///|
@@ -10498,17 +9610,11 @@ fn step_319() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("RightAngle_DEF", () => rightangle_def()),
-        @readable.Thm("SupplementImpliesAngle", () => supplementimpliesangle()),
+        @readable.Thm("RightAngle_DEF", () => thm_store.get("RightAngle_DEF")),
+        @readable.Thm("SupplementImpliesAngle", () => thm_store.get("SupplementImpliesAngle")),
       ],
     ),
   ))
-}
-
-///|
-/// `RightImpliesAngle`
-pub fn rightimpliesangle() -> @kernel.Thm {
-  thm_store.get("RightImpliesAngle")
 }
 
 ///|
@@ -10527,7 +9633,7 @@ fn step_322() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("SupplementaryAngles_DEF", () => supplementaryangles_def()),
+              @readable.Thm("SupplementaryAngles_DEF", () => thm_store.get("SupplementaryAngles_DEF")),
             ],
           ),
         ),
@@ -10540,9 +9646,9 @@ fn step_322() -> Unit raise {
               @readable.Prev,
               @readable.Thm(
                 "NonCollinearImpliesDistinct",
-                () => noncollinearimpliesdistinct(),
+                () => thm_store.get("NonCollinearImpliesDistinct"),
               ),
-              @readable.Thm("B1'", () => b1_p()),
+              @readable.Thm("B1'", () => thm_store.get("B1'")),
             ],
           ),
         ),
@@ -10553,11 +9659,11 @@ fn step_322() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1'"),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
               @readable.Prev,
               @readable.Thm(
                 "NoncollinearityExtendsToLine",
-                () => noncollinearityextendstoline(),
+                () => thm_store.get("NoncollinearityExtendsToLine"),
               ),
             ],
           ),
@@ -10569,8 +9675,8 @@ fn step_322() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1'"),
-              @readable.Thm("B1'", () => b1_p()),
-              @readable.Thm("AngleSymmetry", () => anglesymmetry()),
+              @readable.Thm("B1'", () => thm_store.get("B1'")),
+              @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
             ],
           ),
         ),
@@ -10579,18 +9685,12 @@ fn step_322() -> Unit raise {
           [
             @readable.Label("A'OBncol"),
             @readable.Prev,
-            @readable.Thm("SupplementaryAngles_DEF", () => supplementaryangles_def()),
+            @readable.Thm("SupplementaryAngles_DEF", () => thm_store.get("SupplementaryAngles_DEF")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `SupplementSymmetry`
-pub fn supplementsymmetry() -> @kernel.Thm {
-  thm_store.get("SupplementSymmetry")
 }
 
 ///|
@@ -10609,7 +9709,7 @@ fn step_323() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("SupplementaryAngles_DEF", () => supplementaryangles_def()),
+              @readable.Thm("SupplementaryAngles_DEF", () => thm_store.get("SupplementaryAngles_DEF")),
             ],
           ),
         ),
@@ -10622,9 +9722,9 @@ fn step_323() -> Unit raise {
               @readable.Prev,
               @readable.Thm(
                 "NonCollinearImpliesDistinct",
-                () => noncollinearimpliesdistinct(),
+                () => thm_store.get("NonCollinearImpliesDistinct"),
               ),
-              @readable.Thm("B1'", () => b1_p()),
+              @readable.Thm("B1'", () => thm_store.get("B1'")),
             ],
           ),
         ),
@@ -10635,11 +9735,11 @@ fn step_323() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("def_alpha"),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
               @readable.Prev,
               @readable.Thm(
                 "NoncollinearityExtendsToLine",
-                () => noncollinearityextendstoline(),
+                () => thm_store.get("NoncollinearityExtendsToLine"),
               ),
             ],
           ),
@@ -10651,7 +9751,7 @@ fn step_323() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("Distinctalpha"),
-              @readable.Thm("SEGMENT", () => segment()),
+              @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
             ],
           ),
         ),
@@ -10663,7 +9763,7 @@ fn step_323() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("SupplementaryAngles_DEF", () => supplementaryangles_def()),
+              @readable.Thm("SupplementaryAngles_DEF", () => thm_store.get("SupplementaryAngles_DEF")),
             ],
           ),
         ),
@@ -10676,9 +9776,9 @@ fn step_323() -> Unit raise {
               @readable.Label("def_beta"),
               @readable.Thm(
                 "NonCollinearImpliesDistinct",
-                () => noncollinearimpliesdistinct(),
+                () => thm_store.get("NonCollinearImpliesDistinct"),
               ),
-              @readable.Thm("B1'", () => b1_p()),
+              @readable.Thm("B1'", () => thm_store.get("B1'")),
             ],
           ),
         ),
@@ -10691,7 +9791,7 @@ fn step_323() -> Unit raise {
             [
               @readable.Label("Osegments"),
               @readable.Label("Distinctbeta"),
-              @readable.Thm("C1", () => c1()),
+              @readable.Thm("C1", () => thm_store.get("C1")),
             ],
           ),
         ),
@@ -10704,9 +9804,9 @@ fn step_323() -> Unit raise {
             [
               @readable.Label("Osegments"),
               @readable.Label("Distinctbeta"),
-              @readable.Thm("C1", () => c1()),
-              @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-              @readable.Thm("IN_SING", () => @sets.in_sing()),
+              @readable.Thm("C1", () => thm_store.get("C1")),
+              @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+              @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
             ],
           ),
         ),
@@ -10719,7 +9819,7 @@ fn step_323() -> Unit raise {
             [
               @readable.Label("Osegments"),
               @readable.Label("Distinctbeta"),
-              @readable.Thm("C1", () => c1()),
+              @readable.Thm("C1", () => thm_store.get("C1")),
             ],
           ),
         ),
@@ -10733,7 +9833,7 @@ fn step_323() -> Unit raise {
               @readable.Prev,
               @readable.Thm(
                 "OppositeRaysIntersect1pointHelp",
-                () => oppositeraysintersect1pointhelp(),
+                () => thm_store.get("OppositeRaysIntersect1pointHelp"),
               ),
               @readable.Label("defX"),
             ],
@@ -10747,12 +9847,12 @@ fn step_323() -> Unit raise {
             [
               @readable.Label("defX"),
               @readable.Label("defX'"),
-              @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-              @readable.Thm("IN_SING", () => @sets.in_sing()),
+              @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+              @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
               @readable.Prev,
-              @readable.Thm("B1'", () => b1_p()),
+              @readable.Thm("B1'", () => thm_store.get("B1'")),
               @readable.Label("def_alpha"),
-              @readable.Thm("IntervalRay", () => intervalray()),
+              @readable.Thm("IntervalRay", () => thm_store.get("IntervalRay")),
             ],
           ),
         ),
@@ -10764,9 +9864,9 @@ fn step_323() -> Unit raise {
             [
               @readable.Label("defY"),
               @readable.Label("defX"),
-              @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-              @readable.Thm("IN_SING", () => @sets.in_sing()),
-              @readable.Thm("IN_Ray", () => in_ray()),
+              @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+              @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
+              @readable.Thm("IN_Ray", () => thm_store.get("IN_Ray")),
             ],
           ),
         ),
@@ -10781,9 +9881,9 @@ fn step_323() -> Unit raise {
               @readable.Label("defY"),
               @readable.Thm(
                 "NoncollinearityExtendsToLine",
-                () => noncollinearityextendstoline(),
+                () => thm_store.get("NoncollinearityExtendsToLine"),
               ),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
               @readable.Label("XPX'line"),
             ],
           ),
@@ -10795,12 +9895,12 @@ fn step_323() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
               @readable.Label("XPX'"),
               @readable.Label("XPX'line"),
               @readable.Thm(
                 "NoncollinearityExtendsToLine",
-                () => noncollinearityextendstoline(),
+                () => thm_store.get("NoncollinearityExtendsToLine"),
               ),
             ],
           ),
@@ -10815,7 +9915,7 @@ fn step_323() -> Unit raise {
               @readable.Label("defX"),
               @readable.Label("defY"),
               @readable.Label("defX'"),
-              @readable.Thm("RayWellDefined", () => raywelldefined()),
+              @readable.Thm("RayWellDefined", () => thm_store.get("RayWellDefined")),
             ],
           ),
         ),
@@ -10827,7 +9927,7 @@ fn step_323() -> Unit raise {
             [
               @readable.Label("def_beta"),
               @readable.Prev,
-              @readable.Thm("Angle_DEF", () => angle_def()),
+              @readable.Thm("Angle_DEF", () => thm_store.get("Angle_DEF")),
               @readable.Label("H2"),
               @readable.Label("def_alpha"),
             ],
@@ -10841,12 +9941,12 @@ fn step_323() -> Unit raise {
             [
               @readable.Label("Osegments"),
               @readable.Label("XPX'line"),
-              @readable.Thm("SEGMENT", () => segment()),
+              @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
               @readable.Label("defX"),
               @readable.Label("defY"),
               @readable.Label("defX'"),
-              @readable.Thm("C2Symmetric", () => c2symmetric()),
-              @readable.Thm("SegmentSymmetry", () => segmentsymmetry()),
+              @readable.Thm("C2Symmetric", () => thm_store.get("C2Symmetric")),
+              @readable.Thm("SegmentSymmetry", () => thm_store.get("SegmentSymmetry")),
             ],
           ),
         ),
@@ -10860,8 +9960,8 @@ fn step_323() -> Unit raise {
               @readable.Label("XPX'line"),
               @readable.Label("XPX'"),
               @readable.Prev,
-              @readable.Thm("SegmentSymmetry", () => segmentsymmetry()),
-              @readable.Thm("C3", () => c3()),
+              @readable.Thm("SegmentSymmetry", () => thm_store.get("SegmentSymmetry")),
+              @readable.Thm("C3", () => thm_store.get("C3")),
             ],
           ),
         ),
@@ -10875,7 +9975,7 @@ fn step_323() -> Unit raise {
               @readable.Label("XPYncol"),
               @readable.Label("OAeq"),
               @readable.Label("AOBeqXPY"),
-              @readable.Thm("SAS", () => sas()),
+              @readable.Thm("SAS", () => thm_store.get("SAS")),
             ],
           ),
         ),
@@ -10886,8 +9986,8 @@ fn step_323() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("TriangleCong_DEF", () => trianglecong_def()),
-              @readable.Thm("AngleSymmetry", () => anglesymmetry()),
+              @readable.Thm("TriangleCong_DEF", () => thm_store.get("TriangleCong_DEF")),
+              @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
             ],
           ),
         ),
@@ -10899,9 +9999,9 @@ fn step_323() -> Unit raise {
             [
               @readable.Label("def_alpha"),
               @readable.Label("XPX'"),
-              @readable.Thm("IntervalRay", () => intervalray()),
+              @readable.Thm("IntervalRay", () => thm_store.get("IntervalRay")),
               @readable.Prev,
-              @readable.Thm("Angle_DEF", () => angle_def()),
+              @readable.Thm("Angle_DEF", () => thm_store.get("Angle_DEF")),
             ],
           ),
         ),
@@ -10917,7 +10017,7 @@ fn step_323() -> Unit raise {
               @readable.Prev,
               @readable.Label("AA'eq"),
               @readable.Prev,
-              @readable.Thm("SAS", () => sas()),
+              @readable.Thm("SAS", () => thm_store.get("SAS")),
             ],
           ),
         ),
@@ -10928,8 +10028,8 @@ fn step_323() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("TriangleCong_DEF", () => trianglecong_def()),
-              @readable.Thm("SegmentSymmetry", () => segmentsymmetry()),
+              @readable.Thm("TriangleCong_DEF", () => thm_store.get("TriangleCong_DEF")),
+              @readable.Thm("SegmentSymmetry", () => thm_store.get("SegmentSymmetry")),
             ],
           ),
         ),
@@ -10944,8 +10044,8 @@ fn step_323() -> Unit raise {
               @readable.Label("OAeq"),
               @readable.Prev,
               @readable.Label("XPX'line"),
-              @readable.Thm("Angle_DEF", () => angle_def()),
-              @readable.Thm("SAS", () => sas()),
+              @readable.Thm("Angle_DEF", () => thm_store.get("Angle_DEF")),
+              @readable.Thm("SAS", () => thm_store.get("SAS")),
             ],
           ),
         ),
@@ -10956,7 +10056,7 @@ fn step_323() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("TriangleCong_DEF", () => trianglecong_def()),
+              @readable.Thm("TriangleCong_DEF", () => thm_store.get("TriangleCong_DEF")),
             ],
           ),
         ),
@@ -10966,19 +10066,13 @@ fn step_323() -> Unit raise {
             @readable.Prev,
             @readable.Label("equalPrays"),
             @readable.Label("def_beta"),
-            @readable.Thm("Angle_DEF", () => angle_def()),
+            @readable.Thm("Angle_DEF", () => thm_store.get("Angle_DEF")),
             @readable.Label("def_alpha"),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `SupplementsCongAnglesCong`
-pub fn supplementsconganglescong() -> @kernel.Thm {
-  thm_store.get("SupplementsCongAnglesCong")
 }
 
 ///|
@@ -10989,19 +10083,13 @@ fn step_324() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("SupplementaryAngles_DEF", () => supplementaryangles_def()),
-        @readable.Thm("ANGLE", () => angle()),
-        @readable.Thm("C5Reflexive", () => c5reflexive()),
-        @readable.Thm("SupplementsCongAnglesCong", () => supplementsconganglescong()),
+        @readable.Thm("SupplementaryAngles_DEF", () => thm_store.get("SupplementaryAngles_DEF")),
+        @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
+        @readable.Thm("C5Reflexive", () => thm_store.get("C5Reflexive")),
+        @readable.Thm("SupplementsCongAnglesCong", () => thm_store.get("SupplementsCongAnglesCong")),
       ],
     ),
   ))
-}
-
-///|
-/// `SupplementUnique`
-pub fn supplementunique() -> @kernel.Thm {
-  thm_store.get("SupplementUnique")
 }
 
 ///|
@@ -11020,9 +10108,9 @@ fn step_326() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("SupplementExists", () => supplementexists()),
+              @readable.Thm("SupplementExists", () => thm_store.get("SupplementExists")),
               @readable.Label("H1"),
-              @readable.Thm("RightAngle_DEF", () => rightangle_def()),
+              @readable.Thm("RightAngle_DEF", () => thm_store.get("RightAngle_DEF")),
             ],
           ),
         ),
@@ -11036,7 +10124,7 @@ fn step_326() -> Unit raise {
               @readable.Label("H2"),
               @readable.Thm(
                 "SupplementsCongAnglesCong",
-                () => supplementsconganglescong(),
+                () => thm_store.get("SupplementsCongAnglesCong"),
               ),
             ],
           ),
@@ -11048,7 +10136,7 @@ fn step_326() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("suppl"),
-              @readable.Thm("SupplementImpliesAngle", () => supplementimpliesangle()),
+              @readable.Thm("SupplementImpliesAngle", () => thm_store.get("SupplementImpliesAngle")),
             ],
           ),
         ),
@@ -11063,8 +10151,8 @@ fn step_326() -> Unit raise {
               @readable.Label("H2"),
               @readable.Label("suppl"),
               @readable.Label("alpha'eqbeta'"),
-              @readable.Thm("C5Symmetric", () => c5symmetric()),
-              @readable.Thm("C5Transitive", () => c5transitive()),
+              @readable.Thm("C5Symmetric", () => thm_store.get("C5Symmetric")),
+              @readable.Thm("C5Transitive", () => thm_store.get("C5Transitive")),
             ],
           ),
         ),
@@ -11073,18 +10161,12 @@ fn step_326() -> Unit raise {
           [
             @readable.Label("suppl"),
             @readable.Prev,
-            @readable.Thm("RightAngle_DEF", () => rightangle_def()),
+            @readable.Thm("RightAngle_DEF", () => thm_store.get("RightAngle_DEF")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `CongRightImpliesRight`
-pub fn congrightimpliesright() -> @kernel.Thm {
-  thm_store.get("CongRightImpliesRight")
 }
 
 ///|
@@ -11105,7 +10187,7 @@ fn step_328() -> Unit raise {
           "PintAOB",
           @readable.by(
             @readable.fol,
-            [@readable.Prev, @readable.Thm("NOTIN", () => notin())],
+            [@readable.Prev, @readable.Thm("NOTIN", () => thm_store.get("NOTIN"))],
           ),
         ),
         @readable.have(
@@ -11118,9 +10200,9 @@ fn step_328() -> Unit raise {
               @readable.Prev,
               @readable.Thm(
                 "InteriorReflectionInterior",
-                () => interiorreflectioninterior(),
+                () => thm_store.get("InteriorReflectionInterior"),
               ),
-              @readable.Thm("InteriorAngleSymmetry", () => interioranglesymmetry()),
+              @readable.Thm("InteriorAngleSymmetry", () => thm_store.get("InteriorAngleSymmetry")),
             ],
           ),
         ),
@@ -11131,9 +10213,9 @@ fn step_328() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("PintAOB"),
-              @readable.Thm("InteriorEZHelp", () => interiorezhelp()),
+              @readable.Thm("InteriorEZHelp", () => thm_store.get("InteriorEZHelp")),
               @readable.Prev,
-              @readable.Thm("IN_InteriorAngle", () => in_interiorangle()),
+              @readable.Thm("IN_InteriorAngle", () => thm_store.get("IN_InteriorAngle")),
             ],
           ),
         ),
@@ -11145,7 +10227,7 @@ fn step_328() -> Unit raise {
             [
               @readable.Label("H1"),
               @readable.Prev,
-              @readable.Thm("SupplementaryAngles_DEF", () => supplementaryangles_def()),
+              @readable.Thm("SupplementaryAngles_DEF", () => thm_store.get("SupplementaryAngles_DEF")),
             ],
           ),
         ),
@@ -11157,7 +10239,7 @@ fn step_328() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H2"),
-              @readable.Thm("RightAngle_DEF", () => rightangle_def()),
+              @readable.Thm("RightAngle_DEF", () => thm_store.get("RightAngle_DEF")),
             ],
           ),
         ),
@@ -11169,7 +10251,7 @@ fn step_328() -> Unit raise {
             [
               @readable.Prev,
               @readable.Label("AOBsup"),
-              @readable.Thm("SupplementUnique", () => supplementunique()),
+              @readable.Thm("SupplementUnique", () => thm_store.get("SupplementUnique")),
             ],
           ),
         ),
@@ -11181,8 +10263,8 @@ fn step_328() -> Unit raise {
             [
               @readable.Label("AOBsup"),
               @readable.Label("supplalpha'"),
-              @readable.Thm("SupplementImpliesAngle", () => supplementimpliesangle()),
-              @readable.Thm("AngleSymmetry", () => anglesymmetry()),
+              @readable.Thm("SupplementImpliesAngle", () => thm_store.get("SupplementImpliesAngle")),
+              @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
             ],
           ),
         ),
@@ -11195,7 +10277,7 @@ fn step_328() -> Unit raise {
               @readable.Prev,
               @readable.Label("supplalpha'"),
               @readable.Label("alpha'eqA'OB"),
-              @readable.Thm("C5Transitive", () => c5transitive()),
+              @readable.Thm("C5Transitive", () => thm_store.get("C5Transitive")),
             ],
           ),
         ),
@@ -11206,7 +10288,7 @@ fn step_328() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("angles"),
-              @readable.Thm("C5Reflexive", () => c5reflexive()),
+              @readable.Thm("C5Reflexive", () => thm_store.get("C5Reflexive")),
             ],
           ),
         ),
@@ -11220,11 +10302,11 @@ fn step_328() -> Unit raise {
               @readable.Label("H1"),
               @readable.Label("PintAOB"),
               @readable.Prev,
-              @readable.Thm("AngleOrdering_DEF", () => angleordering_def()),
+              @readable.Thm("AngleOrdering_DEF", () => thm_store.get("AngleOrdering_DEF")),
               @readable.Label("AOPncol"),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
               @readable.Label("BintA'OP"),
-              @readable.Thm("AngleSymmetry", () => anglesymmetry()),
+              @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
             ],
           ),
         ),
@@ -11237,7 +10319,7 @@ fn step_328() -> Unit raise {
               @readable.Prev,
               @readable.Label("angles"),
               @readable.Label("H2'"),
-              @readable.Thm("AngleTrichotomy2", () => angletrichotomy2()),
+              @readable.Thm("AngleTrichotomy2", () => thm_store.get("AngleTrichotomy2")),
             ],
           ),
         ),
@@ -11249,7 +10331,7 @@ fn step_328() -> Unit raise {
             [
               @readable.Prev,
               @readable.Label("BOA'lessPOA'"),
-              @readable.Thm("AngleOrderTransitivity", () => angleordertransitivity()),
+              @readable.Thm("AngleOrderTransitivity", () => thm_store.get("AngleOrderTransitivity")),
             ],
           ),
         ),
@@ -11258,18 +10340,12 @@ fn step_328() -> Unit raise {
           [
             @readable.Prev,
             @readable.Label("H2'"),
-            @readable.Thm("AngleTrichotomy1", () => angletrichotomy1()),
+            @readable.Thm("AngleTrichotomy1", () => thm_store.get("AngleTrichotomy1")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `RightAnglesCongruentHelp`
-pub fn rightanglescongruenthelp() -> @kernel.Thm {
-  thm_store.get("RightAnglesCongruentHelp")
 }
 
 ///|
@@ -11288,7 +10364,7 @@ fn step_330() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("RightAngle_DEF", () => rightangle_def()),
+              @readable.Thm("RightAngle_DEF", () => thm_store.get("RightAngle_DEF")),
             ],
           ),
         ),
@@ -11300,7 +10376,7 @@ fn step_330() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("SupplementaryAngles_DEF", () => supplementaryangles_def()),
+              @readable.Thm("SupplementaryAngles_DEF", () => thm_store.get("SupplementaryAngles_DEF")),
             ],
           ),
         ),
@@ -11313,9 +10389,9 @@ fn step_330() -> Unit raise {
               @readable.Label("def_alpha"),
               @readable.Thm(
                 "NonCollinearImpliesDistinct",
-                () => noncollinearimpliesdistinct(),
+                () => thm_store.get("NonCollinearImpliesDistinct"),
               ),
-              @readable.Thm("B1'", () => b1_p()),
+              @readable.Thm("B1'", () => thm_store.get("B1'")),
             ],
           ),
         ),
@@ -11325,7 +10401,7 @@ fn step_330() -> Unit raise {
           "a_line",
           @readable.by(
             @readable.fol,
-            [@readable.Label("Distinct"), @readable.Thm("I1", () => i1())],
+            [@readable.Label("Distinct"), @readable.Thm("I1", () => thm_store.get("I1"))],
           ),
         ),
         @readable.have(
@@ -11336,8 +10412,8 @@ fn step_330() -> Unit raise {
             [
               @readable.Prev,
               @readable.Label("def_alpha"),
-              @readable.Thm("Collinear_DEF", () => collinear_def()),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -11348,7 +10424,7 @@ fn step_330() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("RightImpliesAngle", () => rightimpliesangle()),
+              @readable.Thm("RightImpliesAngle", () => thm_store.get("RightImpliesAngle")),
             ],
           ),
         ),
@@ -11358,7 +10434,7 @@ fn step_330() -> Unit raise {
           @readable.by(
             @readable.simplify,
             [
-              @readable.Thm("C4", () => c4()),
+              @readable.Thm("C4", () => thm_store.get("C4")),
               @readable.Prev,
               @readable.Label("Distinct"),
               @readable.Label("a_line"),
@@ -11380,8 +10456,8 @@ fn step_330() -> Unit raise {
             [
               @readable.Label("a_line"),
               @readable.Prev,
-              @readable.Thm("SameSide_DEF", () => sameside_def()),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("SameSide_DEF", () => thm_store.get("SameSide_DEF")),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -11394,8 +10470,8 @@ fn step_330() -> Unit raise {
               @readable.Label("a_line"),
               @readable.Label("Distinct"),
               @readable.Label("defP"),
-              @readable.Thm("NonCollinearRaa", () => noncollinearraa()),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("NonCollinearRaa", () => thm_store.get("NonCollinearRaa")),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
             ],
           ),
         ),
@@ -11406,10 +10482,10 @@ fn step_330() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("ANGLE", () => angle()),
+              @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
               @readable.Label("H1"),
               @readable.Label("defP"),
-              @readable.Thm("CongRightImpliesRight", () => congrightimpliesright()),
+              @readable.Thm("CongRightImpliesRight", () => thm_store.get("CongRightImpliesRight")),
             ],
           ),
         ),
@@ -11426,7 +10502,7 @@ fn step_330() -> Unit raise {
               @readable.Label("AOPright"),
               @readable.Thm(
                 "RightAnglesCongruentHelp",
-                () => rightanglescongruenthelp(),
+                () => thm_store.get("RightAnglesCongruentHelp"),
               ),
             ],
           ),
@@ -11442,9 +10518,9 @@ fn step_330() -> Unit raise {
               @readable.Label("defP"),
               @readable.Label("notBa"),
               @readable.Prev,
-              @readable.Thm("AngleOrdering", () => angleordering()),
-              @readable.Thm("InteriorAngleSymmetry", () => interioranglesymmetry()),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("AngleOrdering", () => thm_store.get("AngleOrdering")),
+              @readable.Thm("InteriorAngleSymmetry", () => thm_store.get("InteriorAngleSymmetry")),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -11456,12 +10532,12 @@ fn step_330() -> Unit raise {
             [
               @readable.Label("Distinct"),
               @readable.Prev,
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
               @readable.Label("notPOB"),
-              @readable.Thm("IN_Ray", () => in_ray()),
+              @readable.Thm("IN_Ray", () => thm_store.get("IN_Ray")),
               @readable.Label("defP"),
-              @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-              @readable.Thm("IN_SING", () => @sets.in_sing()),
+              @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+              @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
             ],
           ),
         ),
@@ -11473,8 +10549,8 @@ fn step_330() -> Unit raise {
             [
               @readable.Label("Distinct"),
               @readable.Prev,
-              @readable.Thm("RayWellDefined", () => raywelldefined()),
-              @readable.Thm("Angle_DEF", () => angle_def()),
+              @readable.Thm("RayWellDefined", () => thm_store.get("RayWellDefined")),
+              @readable.Thm("Angle_DEF", () => thm_store.get("Angle_DEF")),
             ],
           ),
         ),
@@ -11485,12 +10561,6 @@ fn step_330() -> Unit raise {
       ],
     ),
   ))
-}
-
-///|
-/// `RightAnglesCongruent`
-pub fn rightanglescongruent() -> @kernel.Thm {
-  thm_store.get("RightAnglesCongruent")
 }
 
 ///|
@@ -11510,7 +10580,7 @@ fn step_334() -> Unit raise {
               @readable.Label("H0"),
               @readable.Thm(
                 "NonCollinearImpliesDistinct",
-                () => noncollinearimpliesdistinct(),
+                () => thm_store.get("NonCollinearImpliesDistinct"),
               ),
             ],
           ),
@@ -11523,8 +10593,8 @@ fn step_334() -> Unit raise {
             [
               @readable.Label("H0"),
               @readable.Label("H2"),
-              @readable.Thm("Collinear_DEF", () => collinear_def()),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -11536,8 +10606,8 @@ fn step_334() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("Distinct"),
-              @readable.Thm("B2'", () => b2_p()),
-              @readable.Thm("B1'", () => b1_p()),
+              @readable.Thm("B2'", () => thm_store.get("B2'")),
+              @readable.Thm("B1'", () => thm_store.get("B1'")),
             ],
           ),
         ),
@@ -11549,7 +10619,7 @@ fn step_334() -> Unit raise {
             [
               @readable.Label("H0"),
               @readable.Prev,
-              @readable.Thm("SupplementaryAngles_DEF", () => supplementaryangles_def()),
+              @readable.Thm("SupplementaryAngles_DEF", () => thm_store.get("SupplementaryAngles_DEF")),
             ],
           ),
         ),
@@ -11560,9 +10630,9 @@ fn step_334() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H2"),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
               @readable.Label("AOE"),
-              @readable.Thm("BetweenLinear", () => betweenlinear()),
+              @readable.Thm("BetweenLinear", () => thm_store.get("BetweenLinear")),
               @readable.Label("notABh"),
             ],
           ),
@@ -11575,7 +10645,7 @@ fn step_334() -> Unit raise {
             [
               @readable.Label("H2"),
               @readable.Label("AOE"),
-              @readable.Thm("SameSide_DEF", () => sameside_def()),
+              @readable.Thm("SameSide_DEF", () => thm_store.get("SameSide_DEF")),
             ],
           ),
         ),
@@ -11590,7 +10660,7 @@ fn step_334() -> Unit raise {
               @readable.Label("notEh"),
               @readable.Prev,
               @readable.Label("H2"),
-              @readable.Thm("AtMost2Sides", () => atmost2sides()),
+              @readable.Thm("AtMost2Sides", () => thm_store.get("AtMost2Sides")),
             ],
           ),
         ),
@@ -11602,7 +10672,7 @@ fn step_334() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("RightAngle_DEF", () => rightangle_def()),
+              @readable.Thm("RightAngle_DEF", () => thm_store.get("RightAngle_DEF")),
             ],
           ),
         ),
@@ -11613,10 +10683,10 @@ fn step_334() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("RightImpliesAngle", () => rightimpliesangle()),
+              @readable.Thm("RightImpliesAngle", () => thm_store.get("RightImpliesAngle")),
               @readable.Prev,
               @readable.Label("AOHsupplHOE"),
-              @readable.Thm("SupplementImpliesAngle", () => supplementimpliesangle()),
+              @readable.Thm("SupplementImpliesAngle", () => thm_store.get("SupplementImpliesAngle")),
             ],
           ),
         ),
@@ -11627,10 +10697,10 @@ fn step_334() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("RightAnglesCongruent", () => rightanglescongruent()),
+              @readable.Thm("RightAnglesCongruent", () => thm_store.get("RightAnglesCongruent")),
               @readable.Label("AOHsupplalpha'"),
               @readable.Label("AOHsupplHOE"),
-              @readable.Thm("SupplementUnique", () => supplementunique()),
+              @readable.Thm("SupplementUnique", () => thm_store.get("SupplementUnique")),
             ],
           ),
         ),
@@ -11643,7 +10713,7 @@ fn step_334() -> Unit raise {
               @readable.Label("angalpha'"),
               @readable.Prev,
               @readable.Label("AOHsupplalpha'"),
-              @readable.Thm("C5Transitive", () => c5transitive()),
+              @readable.Thm("C5Transitive", () => thm_store.get("C5Transitive")),
             ],
           ),
         ),
@@ -11659,7 +10729,7 @@ fn step_334() -> Unit raise {
               @readable.Label("notEh"),
               @readable.Label("Bsim_hE"),
               @readable.Prev,
-              @readable.Thm("C4Uniqueness", () => c4uniqueness()),
+              @readable.Thm("C4Uniqueness", () => thm_store.get("C4Uniqueness")),
             ],
           ),
         ),
@@ -11670,10 +10740,10 @@ fn step_334() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("Distinct"),
-              @readable.Thm("EndpointInRay", () => endpointinray()),
+              @readable.Thm("EndpointInRay", () => thm_store.get("EndpointInRay")),
               @readable.Prev,
-              @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-              @readable.Thm("IN_SING", () => @sets.in_sing()),
+              @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+              @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
             ],
           ),
         ),
@@ -11684,20 +10754,14 @@ fn step_334() -> Unit raise {
             @readable.Prev,
             @readable.Thm(
               "OppositeRaysIntersect1pointHelp",
-              () => oppositeraysintersect1pointhelp(),
+              () => thm_store.get("OppositeRaysIntersect1pointHelp"),
             ),
-            @readable.Thm("B1'", () => b1_p()),
+            @readable.Thm("B1'", () => thm_store.get("B1'")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `OppositeRightAnglesLinear`
-pub fn oppositerightangleslinear() -> @kernel.Thm {
-  thm_store.get("OppositeRightAnglesLinear")
 }
 
 ///|
@@ -11716,8 +10780,8 @@ fn step_336() -> Unit raise {
             [
               @readable.Label("H1"),
               @readable.Label("H2"),
-              @readable.Thm("SupplementaryAngles_DEF", () => supplementaryangles_def()),
-              @readable.Thm("SupplementImpliesAngle", () => supplementimpliesangle()),
+              @readable.Thm("SupplementaryAngles_DEF", () => thm_store.get("SupplementaryAngles_DEF")),
+              @readable.Thm("SupplementImpliesAngle", () => thm_store.get("SupplementImpliesAngle")),
             ],
           ),
         ),
@@ -11729,7 +10793,7 @@ fn step_336() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H3"),
-              @readable.Thm("RightAngle_DEF", () => rightangle_def()),
+              @readable.Thm("RightAngle_DEF", () => thm_store.get("RightAngle_DEF")),
             ],
           ),
         ),
@@ -11740,8 +10804,8 @@ fn step_336() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("SupplementImpliesAngle", () => supplementimpliesangle()),
-              @readable.Thm("C5Symmetric", () => c5symmetric()),
+              @readable.Thm("SupplementImpliesAngle", () => thm_store.get("SupplementImpliesAngle")),
+              @readable.Thm("C5Symmetric", () => thm_store.get("C5Symmetric")),
             ],
           ),
         ),
@@ -11753,7 +10817,7 @@ fn step_336() -> Unit raise {
             [
               @readable.Label("AOBsuppl"),
               @readable.Label("betasuppl"),
-              @readable.Thm("SupplementUnique", () => supplementunique()),
+              @readable.Thm("SupplementUnique", () => thm_store.get("SupplementUnique")),
             ],
           ),
         ),
@@ -11767,7 +10831,7 @@ fn step_336() -> Unit raise {
               @readable.Label("angbeta"),
               @readable.Prev,
               @readable.Label("betasuppl"),
-              @readable.Thm("C5Transitive", () => c5transitive()),
+              @readable.Thm("C5Transitive", () => thm_store.get("C5Transitive")),
             ],
           ),
         ),
@@ -11777,18 +10841,12 @@ fn step_336() -> Unit raise {
             @readable.Label("AOBsuppl"),
             @readable.Label("H3"),
             @readable.Prev,
-            @readable.Thm("CongRightImpliesRight", () => congrightimpliesright()),
+            @readable.Thm("CongRightImpliesRight", () => thm_store.get("CongRightImpliesRight")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `RightImpliesSupplRight`
-pub fn rightimpliessupplright() -> @kernel.Thm {
-  thm_store.get("RightImpliesSupplRight")
 }
 
 ///|
@@ -11808,9 +10866,9 @@ fn step_337() -> Unit raise {
               @readable.Label("H1"),
               @readable.Thm(
                 "NonCollinearImpliesDistinct",
-                () => noncollinearimpliesdistinct(),
+                () => thm_store.get("NonCollinearImpliesDistinct"),
               ),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
             ],
           ),
         ),
@@ -11821,13 +10879,13 @@ fn step_337() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("SEGMENT", () => segment()),
+              @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
               @readable.Label("H2"),
-              @readable.Thm("C2Symmetric", () => c2symmetric()),
+              @readable.Thm("C2Symmetric", () => thm_store.get("C2Symmetric")),
               @readable.Label("H1"),
-              @readable.Thm("ANGLE", () => angle()),
-              @readable.Thm("AngleSymmetry", () => anglesymmetry()),
-              @readable.Thm("C5Reflexive", () => c5reflexive()),
+              @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
+              @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
+              @readable.Thm("C5Reflexive", () => thm_store.get("C5Reflexive")),
             ],
           ),
         ),
@@ -11838,19 +10896,13 @@ fn step_337() -> Unit raise {
             @readable.Label("CBAncol"),
             @readable.Label("H2"),
             @readable.Prev,
-            @readable.Thm("SAS", () => sas()),
-            @readable.Thm("TriangleCong_DEF", () => trianglecong_def()),
+            @readable.Thm("SAS", () => thm_store.get("SAS")),
+            @readable.Thm("TriangleCong_DEF", () => thm_store.get("TriangleCong_DEF")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `IsoscelesCongBaseAngles`
-pub fn isoscelescongbaseangles() -> @kernel.Thm {
-  thm_store.get("IsoscelesCongBaseAngles")
 }
 
 ///|
@@ -11867,7 +10919,7 @@ fn step_338() -> Unit raise {
           @readable.by(
             @readable.simplify,
             [
-              @readable.Thm("C4", () => c4()),
+              @readable.Thm("C4", () => thm_store.get("C4")),
               @readable.Label("H1"),
               @readable.Label("l_line"),
             ],
@@ -11888,8 +10940,8 @@ fn step_338() -> Unit raise {
             [
               @readable.Label("H1"),
               @readable.Prev,
-              @readable.Thm("SEGMENT", () => segment()),
-              @readable.Thm("C1", () => c1()),
+              @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
+              @readable.Thm("C1", () => thm_store.get("C1")),
             ],
           ),
         ),
@@ -11902,7 +10954,7 @@ fn step_338() -> Unit raise {
               @readable.Label("l_line"),
               @readable.Label("Bexists"),
               @readable.Label("Nexists"),
-              @readable.Thm("RaySameSide", () => raysameside()),
+              @readable.Thm("RaySameSide", () => thm_store.get("RaySameSide")),
             ],
           ),
         ),
@@ -11915,7 +10967,7 @@ fn step_338() -> Unit raise {
               @readable.Label("l_line"),
               @readable.Prev,
               @readable.Label("Bexists"),
-              @readable.Thm("SameSideTransitive", () => samesidetransitive()),
+              @readable.Thm("SameSideTransitive", () => thm_store.get("SameSideTransitive")),
             ],
           ),
         ),
@@ -11927,7 +10979,7 @@ fn step_338() -> Unit raise {
             [
               @readable.Label("Bexists"),
               @readable.Label("Nexists"),
-              @readable.Thm("RayWellDefined", () => raywelldefined()),
+              @readable.Thm("RayWellDefined", () => thm_store.get("RayWellDefined")),
             ],
           ),
         ),
@@ -11939,7 +10991,7 @@ fn step_338() -> Unit raise {
             [
               @readable.Prev,
               @readable.Label("Bexists"),
-              @readable.Thm("Angle_DEF", () => angle_def()),
+              @readable.Thm("Angle_DEF", () => thm_store.get("Angle_DEF")),
             ],
           ),
         ),
@@ -11947,8 +10999,8 @@ fn step_338() -> Unit raise {
           @readable.fol,
           [
             @readable.Label("Nexists"),
-            @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-            @readable.Thm("IN_SING", () => @sets.in_sing()),
+            @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+            @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
             @readable.Label("notNl"),
             @readable.Label("Nsim_lY"),
             @readable.Label("Nexists"),
@@ -11958,12 +11010,6 @@ fn step_338() -> Unit raise {
       ],
     ),
   ))
-}
-
-///|
-/// `C4withC1`
-pub fn c4withc1() -> @kernel.Thm {
-  thm_store.get("C4withC1")
 }
 
 ///|
@@ -11979,7 +11025,7 @@ fn step_339() -> Unit raise {
           "",
           @readable.by(
             @readable.fol,
-            [@readable.Label("l_line"), @readable.Thm("NOTIN", () => notin())],
+            [@readable.Label("l_line"), @readable.Thm("NOTIN", () => thm_store.get("NOTIN"))],
           ),
         ),
         @readable.consider(
@@ -11988,7 +11034,7 @@ fn step_339() -> Unit raise {
           "ZOY",
           @readable.by(
             @readable.fol,
-            [@readable.Prev, @readable.Thm("B2'", () => b2_p())],
+            [@readable.Prev, @readable.Thm("B2'", () => thm_store.get("B2'"))],
           ),
         ),
         @readable.have(
@@ -11998,8 +11044,8 @@ fn step_339() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("B1'", () => b1_p()),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("B1'", () => thm_store.get("B1'")),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
             ],
           ),
         ),
@@ -12011,8 +11057,8 @@ fn step_339() -> Unit raise {
             [
               @readable.Label("notOY"),
               @readable.Label("l_line"),
-              @readable.Thm("NonCollinearRaa", () => noncollinearraa()),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("NonCollinearRaa", () => thm_store.get("NonCollinearRaa")),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -12023,7 +11069,7 @@ fn step_339() -> Unit raise {
           @readable.by(
             @readable.simplify,
             [
-              @readable.Thm("C4withC1", () => c4withc1()),
+              @readable.Thm("C4withC1", () => thm_store.get("C4withC1")),
               @readable.Label("H1"),
               @readable.Label("l_line"),
               @readable.Prev,
@@ -12038,7 +11084,7 @@ fn step_339() -> Unit raise {
             [
               @readable.Label("l_line"),
               @readable.Label("ZOY"),
-              @readable.Thm("SameSide_DEF", () => sameside_def()),
+              @readable.Thm("SameSide_DEF", () => thm_store.get("SameSide_DEF")),
             ],
           ),
         ),
@@ -12052,7 +11098,7 @@ fn step_339() -> Unit raise {
               @readable.Label("Nexists"),
               @readable.Label("notYl"),
               @readable.Prev,
-              @readable.Thm("SameSideTransitive", () => samesidetransitive()),
+              @readable.Thm("SameSideTransitive", () => thm_store.get("SameSideTransitive")),
             ],
           ),
         ),
@@ -12060,12 +11106,6 @@ fn step_339() -> Unit raise {
       ],
     ),
   ))
-}
-
-///|
-/// `C4OppositeSide`
-pub fn c4oppositeside() -> @kernel.Thm {
-  thm_store.get("C4OppositeSide")
 }
 
 ///|
@@ -12085,7 +11125,7 @@ fn step_341() -> Unit raise {
               @readable.Label("H1"),
               @readable.Thm(
                 "NonCollinearImpliesDistinct",
-                () => noncollinearimpliesdistinct(),
+                () => thm_store.get("NonCollinearImpliesDistinct"),
               ),
             ],
           ),
@@ -12096,7 +11136,7 @@ fn step_341() -> Unit raise {
           "h_line",
           @readable.by(
             @readable.fol,
-            [@readable.Label("Distinct"), @readable.Thm("I1", () => i1())],
+            [@readable.Label("Distinct"), @readable.Thm("I1", () => thm_store.get("I1"))],
           ),
         ),
         @readable.have(
@@ -12107,8 +11147,8 @@ fn step_341() -> Unit raise {
             [
               @readable.Label("h_line"),
               @readable.Label("H1"),
-              @readable.Thm("NOTIN", () => notin()),
-              @readable.Thm("Collinear_DEF", () => collinear_def()),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
+              @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
             ],
           ),
         ),
@@ -12120,7 +11160,7 @@ fn step_341() -> Unit raise {
             [
               @readable.Label("Distinct"),
               @readable.Prev,
-              @readable.Thm("SEGMENT", () => segment()),
+              @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
             ],
           ),
         ),
@@ -12131,8 +11171,8 @@ fn step_341() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
-              @readable.Thm("ANGLE", () => angle()),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
+              @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
             ],
           ),
         ),
@@ -12143,7 +11183,7 @@ fn step_341() -> Unit raise {
           @readable.by(
             @readable.simplify,
             [
-              @readable.Thm("C4OppositeSide", () => c4oppositeside()),
+              @readable.Thm("C4OppositeSide", () => thm_store.get("C4OppositeSide")),
               @readable.Prev,
               @readable.Label("Distinct"),
               @readable.Label("h_line"),
@@ -12159,7 +11199,7 @@ fn step_341() -> Unit raise {
             [
               @readable.Label("h_line"),
               @readable.Label("Nexists"),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -12171,7 +11211,7 @@ fn step_341() -> Unit raise {
             [
               @readable.Label("Nexists"),
               @readable.Prev,
-              @readable.Thm("SEGMENT", () => segment()),
+              @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
             ],
           ),
         ),
@@ -12184,7 +11224,7 @@ fn step_341() -> Unit raise {
               @readable.Label("Distinct"),
               @readable.Label("h_line"),
               @readable.Label("Nexists"),
-              @readable.Thm("NonCollinearRaa", () => noncollinearraa()),
+              @readable.Thm("NonCollinearRaa", () => thm_store.get("NonCollinearRaa")),
             ],
           ),
         ),
@@ -12196,7 +11236,7 @@ fn step_341() -> Unit raise {
             [
               @readable.Label("H1"),
               @readable.Prev,
-              @readable.Thm("ANGLE", () => angle()),
+              @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
             ],
           ),
         ),
@@ -12210,8 +11250,8 @@ fn step_341() -> Unit raise {
               @readable.Label("segN"),
               @readable.Label("Nexists"),
               @readable.Label("H2"),
-              @readable.Thm("C2Symmetric", () => c2symmetric()),
-              @readable.Thm("C2Transitive", () => c2transitive()),
+              @readable.Thm("C2Symmetric", () => thm_store.get("C2Symmetric")),
+              @readable.Thm("C2Transitive", () => thm_store.get("C2Transitive")),
             ],
           ),
         ),
@@ -12223,10 +11263,10 @@ fn step_341() -> Unit raise {
             [
               @readable.Label("ANCncol"),
               @readable.Label("H1"),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
               @readable.Label("H2"),
               @readable.Label("Nexists"),
-              @readable.Thm("SAS", () => sas()),
+              @readable.Thm("SAS", () => thm_store.get("SAS")),
             ],
           ),
         ),
@@ -12237,7 +11277,7 @@ fn step_341() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("TriangleCong_DEF", () => trianglecong_def()),
+              @readable.Thm("TriangleCong_DEF", () => thm_store.get("TriangleCong_DEF")),
             ],
           ),
         ),
@@ -12251,9 +11291,9 @@ fn step_341() -> Unit raise {
               @readable.Label("segN"),
               @readable.Prev,
               @readable.Label("H2"),
-              @readable.Thm("SegmentSymmetry", () => segmentsymmetry()),
-              @readable.Thm("C2Symmetric", () => c2symmetric()),
-              @readable.Thm("C2Transitive", () => c2transitive()),
+              @readable.Thm("SegmentSymmetry", () => thm_store.get("SegmentSymmetry")),
+              @readable.Thm("C2Symmetric", () => thm_store.get("C2Symmetric")),
+              @readable.Thm("C2Transitive", () => thm_store.get("C2Transitive")),
             ],
           ),
         ),
@@ -12266,7 +11306,7 @@ fn step_341() -> Unit raise {
             [
               @readable.Label("Nexists"),
               @readable.Label("h_line"),
-              @readable.Thm("SameSide_DEF", () => sameside_def()),
+              @readable.Thm("SameSide_DEF", () => thm_store.get("SameSide_DEF")),
             ],
           ),
         ),
@@ -12275,7 +11315,7 @@ fn step_341() -> Unit raise {
           "notBN",
           @readable.by(
             @readable.fol,
-            [@readable.Prev, @readable.Thm("B1'", () => b1_p())],
+            [@readable.Prev, @readable.Thm("B1'", () => thm_store.get("B1'"))],
           ),
         ),
         @readable.have(
@@ -12285,8 +11325,8 @@ fn step_341() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("BGN"),
-              @readable.Thm("B1'", () => b1_p()),
-              @readable.Thm("IntervalRay", () => intervalray()),
+              @readable.Thm("B1'", () => thm_store.get("B1'")),
+              @readable.Thm("IntervalRay", () => thm_store.get("IntervalRay")),
             ],
           ),
         ),
@@ -12296,7 +11336,7 @@ fn step_341() -> Unit raise {
           "v_line",
           @readable.by(
             @readable.fol,
-            [@readable.Label("notBN"), @readable.Thm("I1", () => i1())],
+            [@readable.Label("notBN"), @readable.Thm("I1", () => thm_store.get("I1"))],
           ),
         ),
         @readable.have(
@@ -12307,9 +11347,9 @@ fn step_341() -> Unit raise {
             [
               @readable.Label("v_line"),
               @readable.Label("BGN"),
-              @readable.Thm("BetweenLinear", () => betweenlinear()),
+              @readable.Thm("BetweenLinear", () => thm_store.get("BetweenLinear")),
               @readable.Label("notBh"),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -12323,7 +11363,7 @@ fn step_341() -> Unit raise {
               @readable.Label("v_line"),
               @readable.Prev,
               @readable.Label("BGN"),
-              @readable.Thm("I1Uniqueness", () => i1uniqueness()),
+              @readable.Thm("I1Uniqueness", () => thm_store.get("I1Uniqueness")),
             ],
           ),
         ),
@@ -12344,10 +11384,10 @@ fn step_341() -> Unit raise {
                     @readable.Prev,
                     @readable.Thm(
                       "EquivIntersectionHelp",
-                      () => equivintersectionhelp(),
+                      () => thm_store.get("EquivIntersectionHelp"),
                     ),
-                    @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-                    @readable.Thm("IN_SING", () => @sets.in_sing()),
+                    @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+                    @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
                   ],
                 ),
               ),
@@ -12359,10 +11399,10 @@ fn step_341() -> Unit raise {
                   [
                     @readable.Label("v_line"),
                     @readable.Label("notBN"),
-                    @readable.Thm("I1", () => i1()),
-                    @readable.Thm("Collinear_DEF", () => collinear_def()),
+                    @readable.Thm("I1", () => thm_store.get("I1")),
+                    @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
                     @readable.Prev,
-                    @readable.Thm("NOTIN", () => notin()),
+                    @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
                   ],
                 ),
               ),
@@ -12376,7 +11416,7 @@ fn step_341() -> Unit raise {
                     @readable.Label("ABeqAN"),
                     @readable.Thm(
                       "IsoscelesCongBaseAngles",
-                      () => isoscelescongbaseangles(),
+                      () => thm_store.get("IsoscelesCongBaseAngles"),
                     ),
                   ],
                 ),
@@ -12389,14 +11429,14 @@ fn step_341() -> Unit raise {
                   [
                     @readable.Prev,
                     @readable.Label("Grays"),
-                    @readable.Thm("Angle_DEF", () => angle_def()),
+                    @readable.Thm("Angle_DEF", () => thm_store.get("Angle_DEF")),
                     @readable.Label("notGA"),
                   ],
                 ),
               ),
               @readable.by(
                 @readable.fol,
-                [@readable.Prev, @readable.Thm("AngleSymmetry", () => anglesymmetry())],
+                [@readable.Prev, @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry"))],
               ),
             ],
           ),
@@ -12418,10 +11458,10 @@ fn step_341() -> Unit raise {
                     @readable.Prev,
                     @readable.Thm(
                       "EquivIntersectionHelp",
-                      () => equivintersectionhelp(),
+                      () => thm_store.get("EquivIntersectionHelp"),
                     ),
-                    @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-                    @readable.Thm("IN_SING", () => @sets.in_sing()),
+                    @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+                    @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
                   ],
                 ),
               ),
@@ -12433,10 +11473,10 @@ fn step_341() -> Unit raise {
                   [
                     @readable.Label("v_line"),
                     @readable.Label("notBN"),
-                    @readable.Thm("I1", () => i1()),
-                    @readable.Thm("Collinear_DEF", () => collinear_def()),
+                    @readable.Thm("I1", () => thm_store.get("I1")),
+                    @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
                     @readable.Prev,
-                    @readable.Thm("NOTIN", () => notin()),
+                    @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
                   ],
                 ),
               ),
@@ -12450,9 +11490,9 @@ fn step_341() -> Unit raise {
                     @readable.Label("CBeqCN"),
                     @readable.Thm(
                       "IsoscelesCongBaseAngles",
-                      () => isoscelescongbaseangles(),
+                      () => thm_store.get("IsoscelesCongBaseAngles"),
                     ),
-                    @readable.Thm("AngleSymmetry", () => anglesymmetry()),
+                    @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
                   ],
                 ),
               ),
@@ -12461,7 +11501,7 @@ fn step_341() -> Unit raise {
                 [
                   @readable.Prev,
                   @readable.Label("Grays"),
-                  @readable.Thm("Angle_DEF", () => angle_def()),
+                  @readable.Thm("Angle_DEF", () => thm_store.get("Angle_DEF")),
                 ],
               ),
             ],
@@ -12507,7 +11547,7 @@ fn step_341() -> Unit raise {
                     @readable.Label("BGN"),
                     @readable.Label("notBh"),
                     @readable.Label("Nexists"),
-                    @readable.Thm("NonCollinearRaa", () => noncollinearraa()),
+                    @readable.Thm("NonCollinearRaa", () => thm_store.get("NonCollinearRaa")),
                   ],
                 ),
               ),
@@ -12519,7 +11559,7 @@ fn step_341() -> Unit raise {
                   [
                     @readable.Label("h_line"),
                     @readable.Label("BGN"),
-                    @readable.Thm("Collinear_DEF", () => collinear_def()),
+                    @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
                   ],
                 ),
               ),
@@ -12532,7 +11572,7 @@ fn step_341() -> Unit raise {
                     @readable.Label("Distinct"),
                     @readable.Label("AGCdistinct"),
                     @readable.Prev,
-                    @readable.Thm("B3'", () => b3_p()),
+                    @readable.Thm("B3'", () => thm_store.get("B3'")),
                   ],
                 ),
               ),
@@ -12554,7 +11594,7 @@ fn step_341() -> Unit raise {
                             @readable.Label("H1"),
                             @readable.Label("ANCncol"),
                             @readable.Prev,
-                            @readable.Thm("ConverseCrossbar", () => conversecrossbar()),
+                            @readable.Thm("ConverseCrossbar", () => thm_store.get("ConverseCrossbar")),
                           ],
                         ),
                       ),
@@ -12563,7 +11603,7 @@ fn step_341() -> Unit raise {
                         [
                           @readable.Prev,
                           @readable.Label("Gequivs"),
-                          @readable.Thm("AngleAddition", () => angleaddition()),
+                          @readable.Thm("AngleAddition", () => thm_store.get("AngleAddition")),
                         ],
                       ),
                     ],
@@ -12578,8 +11618,8 @@ fn step_341() -> Unit raise {
                           [
                             @readable.Label("Gncols"),
                             @readable.Prev,
-                            @readable.Thm("B1'", () => b1_p()),
-                            @readable.Thm("ConverseCrossbar", () => conversecrossbar()),
+                            @readable.Thm("B1'", () => thm_store.get("B1'")),
+                            @readable.Thm("ConverseCrossbar", () => thm_store.get("ConverseCrossbar")),
                           ],
                         ),
                       ),
@@ -12588,8 +11628,8 @@ fn step_341() -> Unit raise {
                         [
                           @readable.Prev,
                           @readable.Label("Gequivs"),
-                          @readable.Thm("AngleSubtraction", () => anglesubtraction()),
-                          @readable.Thm("AngleSymmetry", () => anglesymmetry()),
+                          @readable.Thm("AngleSubtraction", () => thm_store.get("AngleSubtraction")),
+                          @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
                         ],
                       ),
                     ],
@@ -12604,8 +11644,8 @@ fn step_341() -> Unit raise {
                           [
                             @readable.Label("Gncols"),
                             @readable.Prev,
-                            @readable.Thm("B1'", () => b1_p()),
-                            @readable.Thm("ConverseCrossbar", () => conversecrossbar()),
+                            @readable.Thm("B1'", () => thm_store.get("B1'")),
+                            @readable.Thm("ConverseCrossbar", () => thm_store.get("ConverseCrossbar")),
                           ],
                         ),
                       ),
@@ -12614,8 +11654,8 @@ fn step_341() -> Unit raise {
                         [
                           @readable.Prev,
                           @readable.Label("Gequivs"),
-                          @readable.Thm("AngleSymmetry", () => anglesymmetry()),
-                          @readable.Thm("AngleSubtraction", () => anglesubtraction()),
+                          @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
+                          @readable.Thm("AngleSubtraction", () => thm_store.get("AngleSubtraction")),
                         ],
                       ),
                     ],
@@ -12634,7 +11674,7 @@ fn step_341() -> Unit raise {
               @readable.Label("angles"),
               @readable.Prev,
               @readable.Label("ANCeq"),
-              @readable.Thm("C5Transitive", () => c5transitive()),
+              @readable.Thm("C5Transitive", () => thm_store.get("C5Transitive")),
             ],
           ),
         ),
@@ -12643,20 +11683,14 @@ fn step_341() -> Unit raise {
           [
             @readable.Label("H1"),
             @readable.Label("H2"),
-            @readable.Thm("SegmentSymmetry", () => segmentsymmetry()),
+            @readable.Thm("SegmentSymmetry", () => thm_store.get("SegmentSymmetry")),
             @readable.Prev,
-            @readable.Thm("SAS", () => sas()),
+            @readable.Thm("SAS", () => thm_store.get("SAS")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `SSS`
-pub fn sss() -> @kernel.Thm {
-  thm_store.get("SSS")
 }
 
 ///|
@@ -12676,7 +11710,7 @@ fn step_345() -> Unit raise {
               @readable.Label("H1"),
               @readable.Thm(
                 "NonCollinearImpliesDistinct",
-                () => noncollinearimpliesdistinct(),
+                () => thm_store.get("NonCollinearImpliesDistinct"),
               ),
             ],
           ),
@@ -12687,7 +11721,7 @@ fn step_345() -> Unit raise {
           "ABD",
           @readable.by(
             @readable.fol,
-            [@readable.Label("Distinct"), @readable.Thm("B2'", () => b2_p())],
+            [@readable.Label("Distinct"), @readable.Thm("B2'", () => thm_store.get("B2'"))],
           ),
         ),
         @readable.have(
@@ -12697,8 +11731,8 @@ fn step_345() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("B1'", () => b1_p()),
-              @readable.Thm("SEGMENT", () => segment()),
+              @readable.Thm("B1'", () => thm_store.get("B1'")),
+              @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
             ],
           ),
         ),
@@ -12711,10 +11745,10 @@ fn step_345() -> Unit raise {
             [
               @readable.Prev,
               @readable.Label("Distinct"),
-              @readable.Thm("C1", () => c1()),
-              @readable.Thm("IN_Ray", () => in_ray()),
-              @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-              @readable.Thm("IN_SING", () => @sets.in_sing()),
+              @readable.Thm("C1", () => thm_store.get("C1")),
+              @readable.Thm("IN_Ray", () => thm_store.get("IN_Ray")),
+              @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+              @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
             ],
           ),
         ),
@@ -12725,11 +11759,11 @@ fn step_345() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("IN_Ray", () => in_ray()),
+              @readable.Thm("IN_Ray", () => thm_store.get("IN_Ray")),
               @readable.Label("ABD"),
-              @readable.Thm("IntervalRayEZ", () => intervalrayez()),
-              @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-              @readable.Thm("IN_SING", () => @sets.in_sing()),
+              @readable.Thm("IntervalRayEZ", () => thm_store.get("IntervalRayEZ")),
+              @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+              @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
             ],
           ),
         ),
@@ -12742,7 +11776,7 @@ fn step_345() -> Unit raise {
               @readable.Label("Distinct"),
               @readable.Label("notAE"),
               @readable.Label("ErAC"),
-              @readable.Thm("RayWellDefined", () => raywelldefined()),
+              @readable.Thm("RayWellDefined", () => thm_store.get("RayWellDefined")),
             ],
           ),
         ),
@@ -12756,10 +11790,10 @@ fn step_345() -> Unit raise {
               @readable.Label("ABD'"),
               @readable.Label("notAE"),
               @readable.Label("ErAC"),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
               @readable.Thm(
                 "NoncollinearityExtendsToLine",
-                () => noncollinearityextendstoline(),
+                () => thm_store.get("NoncollinearityExtendsToLine"),
               ),
             ],
           ),
@@ -12772,7 +11806,7 @@ fn step_345() -> Unit raise {
             [
               @readable.Label("EADncol"),
               @readable.Label("ErAC"),
-              @readable.Thm("IsoscelesCongBaseAngles", () => isoscelescongbaseangles()),
+              @readable.Thm("IsoscelesCongBaseAngles", () => thm_store.get("IsoscelesCongBaseAngles")),
             ],
           ),
         ),
@@ -12783,8 +11817,8 @@ fn step_345() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("EADncol"),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
-              @readable.Thm("ANGLE", () => angle()),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
+              @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
             ],
           ),
         ),
@@ -12797,7 +11831,7 @@ fn step_345() -> Unit raise {
               @readable.Label("EADncol"),
               @readable.Thm(
                 "NonCollinearImpliesDistinct",
-                () => noncollinearimpliesdistinct(),
+                () => thm_store.get("NonCollinearImpliesDistinct"),
               ),
             ],
           ),
@@ -12806,7 +11840,7 @@ fn step_345() -> Unit raise {
           "h",
           "∃ h : (Point) -> Bool, Line(h) && IN(D, h) && IN(E, h)",
           "h_line",
-          @readable.by(@readable.fol, [@readable.Prev, @readable.Thm("I1", () => i1())]),
+          @readable.by(@readable.fol, [@readable.Prev, @readable.Thm("I1", () => thm_store.get("I1"))]),
         ),
         @readable.have(
           "NOTIN(A, h)",
@@ -12815,9 +11849,9 @@ fn step_345() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("Collinear_DEF", () => collinear_def()),
+              @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
               @readable.Label("EADncol"),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -12828,7 +11862,7 @@ fn step_345() -> Unit raise {
           @readable.by(
             @readable.simplify,
             [
-              @readable.Thm("C4OppositeSide", () => c4oppositeside()),
+              @readable.Thm("C4OppositeSide", () => thm_store.get("C4OppositeSide")),
               @readable.Label("angEDA"),
               @readable.Label("notDE"),
               @readable.Label("ABD'"),
@@ -12845,7 +11879,7 @@ fn step_345() -> Unit raise {
             [
               @readable.Label("h_line"),
               @readable.Prev,
-              @readable.Thm("SameSideReflexive", () => samesidereflexive()),
+              @readable.Thm("SameSideReflexive", () => thm_store.get("SameSideReflexive")),
             ],
           ),
         ),
@@ -12858,8 +11892,8 @@ fn step_345() -> Unit raise {
               @readable.Label("notDE"),
               @readable.Label("h_line"),
               @readable.Label("Mexists"),
-              @readable.Thm("NonCollinearRaa", () => noncollinearraa()),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("NonCollinearRaa", () => thm_store.get("NonCollinearRaa")),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
             ],
           ),
         ),
@@ -12871,8 +11905,8 @@ fn step_345() -> Unit raise {
             [
               @readable.Label("notDE"),
               @readable.Label("notAM"),
-              @readable.Thm("SEGMENT", () => segment()),
-              @readable.Thm("C2Reflexive", () => c2reflexive()),
+              @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
+              @readable.Thm("C2Reflexive", () => thm_store.get("C2Reflexive")),
             ],
           ),
         ),
@@ -12886,7 +11920,7 @@ fn step_345() -> Unit raise {
               @readable.Label("angEDA"),
               @readable.Prev,
               @readable.Label("Mexists"),
-              @readable.Thm("SAS", () => sas()),
+              @readable.Thm("SAS", () => thm_store.get("SAS")),
             ],
           ),
         ),
@@ -12897,9 +11931,9 @@ fn step_345() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("TriangleCong_DEF", () => trianglecong_def()),
-              @readable.Thm("SegmentSymmetry", () => segmentsymmetry()),
-              @readable.Thm("AngleSymmetry", () => anglesymmetry()),
+              @readable.Thm("TriangleCong_DEF", () => thm_store.get("TriangleCong_DEF")),
+              @readable.Thm("SegmentSymmetry", () => thm_store.get("SegmentSymmetry")),
+              @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
             ],
           ),
         ),
@@ -12910,12 +11944,12 @@ fn step_345() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("EDMncol"),
-              @readable.Thm("ANGLE", () => angle()),
+              @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
               @readable.Label("angEDA"),
               @readable.Label("Mexists"),
               @readable.Label("MEDcong"),
               @readable.Label("DEAeq"),
-              @readable.Thm("C5Symmetric", () => c5symmetric()),
+              @readable.Thm("C5Symmetric", () => thm_store.get("C5Symmetric")),
             ],
           ),
         ),
@@ -12928,7 +11962,7 @@ fn step_345() -> Unit raise {
             [
               @readable.Label("Mexists"),
               @readable.Label("h_line"),
-              @readable.Thm("SameSide_DEF", () => sameside_def()),
+              @readable.Thm("SameSide_DEF", () => thm_store.get("SameSide_DEF")),
             ],
           ),
         ),
@@ -12937,7 +11971,7 @@ fn step_345() -> Unit raise {
           "MrAG",
           @readable.by(
             @readable.fol,
-            [@readable.Prev, @readable.Thm("IntervalRayEZ", () => intervalrayez())],
+            [@readable.Prev, @readable.Thm("IntervalRayEZ", () => thm_store.get("IntervalRayEZ"))],
           ),
         ),
         @readable.consider(
@@ -12948,9 +11982,9 @@ fn step_345() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("notAM"),
-              @readable.Thm("I1", () => i1()),
+              @readable.Thm("I1", () => thm_store.get("I1")),
               @readable.Label("AGM"),
-              @readable.Thm("BetweenLinear", () => betweenlinear()),
+              @readable.Thm("BetweenLinear", () => thm_store.get("BetweenLinear")),
             ],
           ),
         ),
@@ -12962,10 +11996,10 @@ fn step_345() -> Unit raise {
             [
               @readable.Prev,
               @readable.Label("notAh"),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
               @readable.Label("h_line"),
               @readable.Label("AGM"),
-              @readable.Thm("I1Uniqueness", () => i1uniqueness()),
+              @readable.Thm("I1Uniqueness", () => thm_store.get("I1Uniqueness")),
             ],
           ),
         ),
@@ -12983,10 +12017,10 @@ fn step_345() -> Unit raise {
                   [
                     @readable.Label("h_line"),
                     @readable.Prev,
-                    @readable.Thm("NOTIN", () => notin()),
+                    @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
                     @readable.Label("vhG"),
-                    @readable.Thm("IN_INTER", () => @sets.in_inter()),
-                    @readable.Thm("IN_SING", () => @sets.in_sing()),
+                    @readable.Thm("IN_INTER", () => @sets.thm("IN_INTER")),
+                    @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
                   ],
                 ),
               ),
@@ -13008,9 +12042,9 @@ fn step_345() -> Unit raise {
                     @readable.Prev,
                     @readable.Thm(
                       "SupplementaryAngles_DEF",
-                      () => supplementaryangles_def(),
+                      () => thm_store.get("SupplementaryAngles_DEF"),
                     ),
-                    @readable.Thm("AngleSymmetry", () => anglesymmetry()),
+                    @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
                   ],
                 ),
               ),
@@ -13022,7 +12056,7 @@ fn step_345() -> Unit raise {
                   [
                     @readable.Label("EDAsuppl"),
                     @readable.Label("EDAeqEDM"),
-                    @readable.Thm("RightAngle_DEF", () => rightangle_def()),
+                    @readable.Thm("RightAngle_DEF", () => thm_store.get("RightAngle_DEF")),
                   ],
                 ),
               ),
@@ -13033,14 +12067,14 @@ fn step_345() -> Unit raise {
                   @readable.fol,
                   [
                     @readable.Label("angEDA"),
-                    @readable.Thm("ANGLE", () => angle()),
+                    @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
                     @readable.Prev,
                     @readable.Label("DEAeq"),
                     @readable.Thm(
                       "CongRightImpliesRight",
-                      () => congrightimpliesright(),
+                      () => thm_store.get("CongRightImpliesRight"),
                     ),
-                    @readable.Thm("AngleSymmetry", () => anglesymmetry()),
+                    @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
                   ],
                 ),
               ),
@@ -13051,14 +12085,14 @@ fn step_345() -> Unit raise {
                   @readable.fol,
                   [
                     @readable.Label("EDMncol"),
-                    @readable.Thm("ANGLE", () => angle()),
+                    @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
                     @readable.Prev,
                     @readable.Label("MEDcong"),
                     @readable.Thm(
                       "CongRightImpliesRight",
-                      () => congrightimpliesright(),
+                      () => thm_store.get("CongRightImpliesRight"),
                     ),
-                    @readable.Thm("AngleSymmetry", () => anglesymmetry()),
+                    @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
                   ],
                 ),
               ),
@@ -13076,7 +12110,7 @@ fn step_345() -> Unit raise {
                     @readable.Label("Mexists"),
                     @readable.Thm(
                       "OppositeRightAnglesLinear",
-                      () => oppositerightangleslinear(),
+                      () => thm_store.get("OppositeRightAnglesLinear"),
                     ),
                   ],
                 ),
@@ -13089,11 +12123,11 @@ fn step_345() -> Unit raise {
                   [
                     @readable.Label("v_line"),
                     @readable.Prev,
-                    @readable.Thm("BetweenLinear", () => betweenlinear()),
+                    @readable.Thm("BetweenLinear", () => thm_store.get("BetweenLinear")),
                     @readable.Label("h_line"),
                     @readable.Label("vhG"),
-                    @readable.Thm("IN_INTER", () => @sets.in_inter()),
-                    @readable.Thm("IN_SING", () => @sets.in_sing()),
+                    @readable.Thm("IN_INTER", () => @sets.thm("IN_INTER")),
+                    @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
                   ],
                 ),
               ),
@@ -13118,10 +12152,10 @@ fn step_345() -> Unit raise {
                   [
                     @readable.Label("h_line"),
                     @readable.Prev,
-                    @readable.Thm("NOTIN", () => notin()),
+                    @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
                     @readable.Label("vhG"),
-                    @readable.Thm("IN_INTER", () => @sets.in_inter()),
-                    @readable.Thm("IN_SING", () => @sets.in_sing()),
+                    @readable.Thm("IN_INTER", () => @sets.thm("IN_INTER")),
+                    @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
                   ],
                 ),
               ),
@@ -13140,9 +12174,9 @@ fn step_345() -> Unit raise {
                     @readable.Prev,
                     @readable.Thm(
                       "SupplementaryAngles_DEF",
-                      () => supplementaryangles_def(),
+                      () => thm_store.get("SupplementaryAngles_DEF"),
                     ),
-                    @readable.Thm("AngleSymmetry", () => anglesymmetry()),
+                    @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
                   ],
                 ),
               ),
@@ -13154,7 +12188,7 @@ fn step_345() -> Unit raise {
                   [
                     @readable.Label("DEAsuppl"),
                     @readable.Label("EDAeqEDM"),
-                    @readable.Thm("RightAngle_DEF", () => rightangle_def()),
+                    @readable.Thm("RightAngle_DEF", () => thm_store.get("RightAngle_DEF")),
                   ],
                 ),
               ),
@@ -13169,7 +12203,7 @@ fn step_345() -> Unit raise {
                     @readable.Label("EDAeqEDM"),
                     @readable.Thm(
                       "CongRightImpliesRight",
-                      () => congrightimpliesright(),
+                      () => thm_store.get("CongRightImpliesRight"),
                     ),
                   ],
                 ),
@@ -13181,12 +12215,12 @@ fn step_345() -> Unit raise {
                   @readable.fol,
                   [
                     @readable.Label("EDMncol"),
-                    @readable.Thm("ANGLE", () => angle()),
+                    @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
                     @readable.Label("RightEDA"),
                     @readable.Label("Mexists"),
                     @readable.Thm(
                       "CongRightImpliesRight",
-                      () => congrightimpliesright(),
+                      () => thm_store.get("CongRightImpliesRight"),
                     ),
                   ],
                 ),
@@ -13200,13 +12234,13 @@ fn step_345() -> Unit raise {
                     @readable.Label("angEDA"),
                     @readable.Label("EDMncol"),
                     @readable.Label("RightEDA"),
-                    @readable.Thm("AngleSymmetry", () => anglesymmetry()),
+                    @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
                     @readable.Prev,
                     @readable.Label("h_line"),
                     @readable.Label("Mexists"),
                     @readable.Thm(
                       "OppositeRightAnglesLinear",
-                      () => oppositerightangleslinear(),
+                      () => thm_store.get("OppositeRightAnglesLinear"),
                     ),
                   ],
                 ),
@@ -13219,11 +12253,11 @@ fn step_345() -> Unit raise {
                   [
                     @readable.Label("v_line"),
                     @readable.Prev,
-                    @readable.Thm("BetweenLinear", () => betweenlinear()),
+                    @readable.Thm("BetweenLinear", () => thm_store.get("BetweenLinear")),
                     @readable.Label("h_line"),
                     @readable.Label("vhG"),
-                    @readable.Thm("IN_INTER", () => @sets.in_inter()),
-                    @readable.Thm("IN_SING", () => @sets.in_sing()),
+                    @readable.Thm("IN_INTER", () => @sets.thm("IN_INTER")),
+                    @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
                   ],
                 ),
               ),
@@ -13244,11 +12278,11 @@ fn step_345() -> Unit raise {
               @readable.Label("v_line"),
               @readable.Label("notEv"),
               @readable.Label("notDv"),
-              @readable.Thm("NonCollinearRaa", () => noncollinearraa()),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("NonCollinearRaa", () => thm_store.get("NonCollinearRaa")),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
               @readable.Thm(
                 "NonCollinearImpliesDistinct",
-                () => noncollinearimpliesdistinct(),
+                () => thm_store.get("NonCollinearImpliesDistinct"),
               ),
             ],
           ),
@@ -13262,10 +12296,10 @@ fn step_345() -> Unit raise {
               @readable.Prev,
               @readable.Label("ErAC"),
               @readable.Label("ABD'"),
-              @readable.Thm("SEGMENT", () => segment()),
+              @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
               @readable.Label("MEDcong"),
               @readable.Label("ErAC"),
-              @readable.Thm("C2Transitive", () => c2transitive()),
+              @readable.Thm("C2Transitive", () => thm_store.get("C2Transitive")),
             ],
           ),
         ),
@@ -13275,11 +12309,11 @@ fn step_345() -> Unit raise {
           @readable.by(
             @readable.fol,
             [
-              @readable.Thm("SegmentSymmetry", () => segmentsymmetry()),
+              @readable.Thm("SegmentSymmetry", () => thm_store.get("SegmentSymmetry")),
               @readable.Label("ABD'"),
               @readable.Label("Mexists"),
-              @readable.Thm("SEGMENT", () => segment()),
-              @readable.Thm("C2Symmetric", () => c2symmetric()),
+              @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
+              @readable.Thm("C2Symmetric", () => thm_store.get("C2Symmetric")),
             ],
           ),
         ),
@@ -13292,10 +12326,10 @@ fn step_345() -> Unit raise {
               @readable.Label("MAEncol"),
               @readable.Label("ABD'"),
               @readable.Label("Mexists"),
-              @readable.Thm("SEGMENT", () => segment()),
+              @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
               @readable.Label("MEeqAD"),
               @readable.Prev,
-              @readable.Thm("C2Transitive", () => c2transitive()),
+              @readable.Thm("C2Transitive", () => thm_store.get("C2Transitive")),
             ],
           ),
         ),
@@ -13309,7 +12343,7 @@ fn step_345() -> Unit raise {
               @readable.Label("MArefl"),
               @readable.Prev,
               @readable.Label("ErAC"),
-              @readable.Thm("SSS", () => sss()),
+              @readable.Thm("SSS", () => thm_store.get("SSS")),
             ],
           ),
         ),
@@ -13320,7 +12354,7 @@ fn step_345() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("TriangleCong_DEF", () => trianglecong_def()),
+              @readable.Thm("TriangleCong_DEF", () => thm_store.get("TriangleCong_DEF")),
             ],
           ),
         ),
@@ -13331,10 +12365,10 @@ fn step_345() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("MAEncol"),
-              @readable.Thm("ANGLE", () => angle()),
+              @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
               @readable.Label("MAEeq"),
-              @readable.Thm("C5Symmetric", () => c5symmetric()),
-              @readable.Thm("AngleSymmetry", () => anglesymmetry()),
+              @readable.Thm("C5Symmetric", () => thm_store.get("C5Symmetric")),
+              @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
             ],
           ),
         ),
@@ -13346,7 +12380,7 @@ fn step_345() -> Unit raise {
             [
               @readable.Prev,
               @readable.Label("equalrays"),
-              @readable.Thm("Angle_DEF", () => angle_def()),
+              @readable.Thm("Angle_DEF", () => thm_store.get("Angle_DEF")),
             ],
           ),
         ),
@@ -13372,7 +12406,7 @@ fn step_345() -> Unit raise {
                     @readable.Label("notEv"),
                     @readable.Prev,
                     @readable.Label("MAEeq"),
-                    @readable.Thm("C4Uniqueness", () => c4uniqueness()),
+                    @readable.Thm("C4Uniqueness", () => thm_store.get("C4Uniqueness")),
                   ],
                 ),
               ),
@@ -13380,9 +12414,9 @@ fn step_345() -> Unit raise {
                 @readable.fol,
                 [
                   @readable.Label("ABD'"),
-                  @readable.Thm("EndpointInRay", () => endpointinray()),
+                  @readable.Thm("EndpointInRay", () => thm_store.get("EndpointInRay")),
                   @readable.Prev,
-                  @readable.Thm("IN_Ray", () => in_ray()),
+                  @readable.Thm("IN_Ray", () => thm_store.get("IN_Ray")),
                   @readable.Label("EADncol"),
                 ],
               ),
@@ -13398,7 +12432,7 @@ fn step_345() -> Unit raise {
             [
               @readable.Label("v_line"),
               @readable.Prev,
-              @readable.Thm("SameSide_DEF", () => sameside_def()),
+              @readable.Thm("SameSide_DEF", () => thm_store.get("SameSide_DEF")),
             ],
           ),
         ),
@@ -13410,10 +12444,10 @@ fn step_345() -> Unit raise {
             [
               @readable.Prev,
               @readable.Label("h_line"),
-              @readable.Thm("BetweenLinear", () => betweenlinear()),
-              @readable.Thm("IN_INTER", () => @sets.in_inter()),
+              @readable.Thm("BetweenLinear", () => thm_store.get("BetweenLinear")),
+              @readable.Thm("IN_INTER", () => @sets.thm("IN_INTER")),
               @readable.Label("vhG"),
-              @readable.Thm("IN_SING", () => @sets.in_sing()),
+              @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
             ],
           ),
         ),
@@ -13426,7 +12460,7 @@ fn step_345() -> Unit raise {
               @readable.Label("EADncol"),
               @readable.Prev,
               @readable.Label("EHD"),
-              @readable.Thm("ConverseCrossbar", () => conversecrossbar()),
+              @readable.Thm("ConverseCrossbar", () => thm_store.get("ConverseCrossbar")),
             ],
           ),
         ),
@@ -13438,7 +12472,7 @@ fn step_345() -> Unit raise {
             [
               @readable.Label("GintEAD"),
               @readable.Label("MrAG"),
-              @readable.Thm("WholeRayInterior", () => wholerayinterior()),
+              @readable.Thm("WholeRayInterior", () => thm_store.get("WholeRayInterior")),
             ],
           ),
         ),
@@ -13450,9 +12484,9 @@ fn step_345() -> Unit raise {
             [
               @readable.Label("equalrays"),
               @readable.Label("Distinct"),
-              @readable.Thm("EndpointInRay", () => endpointinray()),
-              @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-              @readable.Thm("IN_SING", () => @sets.in_sing()),
+              @readable.Thm("EndpointInRay", () => thm_store.get("EndpointInRay")),
+              @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+              @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
             ],
           ),
         ),
@@ -13464,8 +12498,8 @@ fn step_345() -> Unit raise {
             [
               @readable.Label("MintEAD"),
               @readable.Prev,
-              @readable.Thm("InteriorWellDefined", () => interiorwelldefined()),
-              @readable.Thm("InteriorAngleSymmetry", () => interioranglesymmetry()),
+              @readable.Thm("InteriorWellDefined", () => thm_store.get("InteriorWellDefined")),
+              @readable.Thm("InteriorAngleSymmetry", () => thm_store.get("InteriorAngleSymmetry")),
             ],
           ),
         ),
@@ -13473,12 +12507,6 @@ fn step_345() -> Unit raise {
       ],
     ),
   ))
-}
-
-///|
-/// `AngleBisector`
-pub fn anglebisector() -> @kernel.Thm {
-  thm_store.get("AngleBisector")
 }
 
 ///|
@@ -13498,7 +12526,7 @@ fn step_348() -> Unit raise {
               @readable.Label("H1"),
               @readable.Thm(
                 "NonCollinearImpliesDistinct",
-                () => noncollinearimpliesdistinct(),
+                () => thm_store.get("NonCollinearImpliesDistinct"),
               ),
             ],
           ),
@@ -13509,10 +12537,10 @@ fn step_348() -> Unit raise {
           @readable.by(
             @readable.fol,
             [
-              @readable.Thm("SegmentSymmetry", () => segmentsymmetry()),
+              @readable.Thm("SegmentSymmetry", () => thm_store.get("SegmentSymmetry")),
               @readable.Prev,
-              @readable.Thm("SEGMENT", () => segment()),
-              @readable.Thm("C2Reflexive", () => c2reflexive()),
+              @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
+              @readable.Thm("C2Reflexive", () => thm_store.get("C2Reflexive")),
             ],
           ),
         ),
@@ -13523,7 +12551,7 @@ fn step_348() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
             ],
           ),
         ),
@@ -13534,10 +12562,10 @@ fn step_348() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("ANGLE", () => angle()),
+              @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
               @readable.Label("H2"),
-              @readable.Thm("C5Symmetric", () => c5symmetric()),
-              @readable.Thm("AngleSymmetry", () => anglesymmetry()),
+              @readable.Thm("C5Symmetric", () => thm_store.get("C5Symmetric")),
+              @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
             ],
           ),
         ),
@@ -13552,23 +12580,17 @@ fn step_348() -> Unit raise {
               @readable.Label("CAeqAC"),
               @readable.Label("H2"),
               @readable.Prev,
-              @readable.Thm("ASA", () => asa()),
+              @readable.Thm("ASA", () => thm_store.get("ASA")),
             ],
           ),
         ),
         @readable.by(
           @readable.fol,
-          [@readable.Prev, @readable.Thm("TriangleCong_DEF", () => trianglecong_def())],
+          [@readable.Prev, @readable.Thm("TriangleCong_DEF", () => thm_store.get("TriangleCong_DEF"))],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `EuclidPropositionI_6`
-pub fn euclidpropositioni_6() -> @kernel.Thm {
-  thm_store.get("EuclidPropositionI_6")
 }
 
 ///|
@@ -13585,7 +12607,7 @@ fn step_349() -> Unit raise {
           "l_line",
           @readable.by(
             @readable.fol,
-            [@readable.Label("H1"), @readable.Thm("I1", () => i1())],
+            [@readable.Label("H1"), @readable.Thm("I1", () => thm_store.get("I1"))],
           ),
         ),
         @readable.consider(
@@ -13596,7 +12618,7 @@ fn step_349() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("ExistsPointOffLine", () => existspointoffline()),
+              @readable.Thm("ExistsPointOffLine", () => thm_store.get("ExistsPointOffLine")),
             ],
           ),
         ),
@@ -13608,10 +12630,10 @@ fn step_349() -> Unit raise {
             [
               @readable.Label("l_line"),
               @readable.Label("H1"),
-              @readable.Thm("I1", () => i1()),
-              @readable.Thm("Collinear_DEF", () => collinear_def()),
+              @readable.Thm("I1", () => thm_store.get("I1")),
+              @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
               @readable.Prev,
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -13622,8 +12644,8 @@ fn step_349() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("ANGLE", () => angle()),
-              @readable.Thm("AngleTrichotomy", () => angletrichotomy()),
+              @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
+              @readable.Thm("AngleTrichotomy", () => thm_store.get("AngleTrichotomy")),
             ],
           ),
         ),
@@ -13641,7 +12663,7 @@ fn step_349() -> Unit raise {
                   [
                     @readable.Prev,
                     @readable.Label("CABncol"),
-                    @readable.Thm("EuclidPropositionI_6", () => euclidpropositioni_6()),
+                    @readable.Thm("EuclidPropositionI_6", () => thm_store.get("EuclidPropositionI_6")),
                   ],
                 ),
               ],
@@ -13655,7 +12677,7 @@ fn step_349() -> Unit raise {
                     @readable.fol,
                     [
                       @readable.Prev,
-                      @readable.Thm("AngleSymmetry", () => anglesymmetry()),
+                      @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
                     ],
                   ),
                 ),
@@ -13667,9 +12689,9 @@ fn step_349() -> Unit raise {
                     @readable.fol,
                     [
                       @readable.Label("CABncol"),
-                      @readable.Thm("ANGLE", () => angle()),
+                      @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
                       @readable.Prev,
-                      @readable.Thm("AngleOrderingUse", () => angleorderinguse()),
+                      @readable.Thm("AngleOrderingUse", () => thm_store.get("AngleOrderingUse")),
                     ],
                   ),
                 ),
@@ -13680,7 +12702,7 @@ fn step_349() -> Unit raise {
                     @readable.fol,
                     [
                       @readable.Prev,
-                      @readable.Thm("InteriorEZHelp", () => interiorezhelp()),
+                      @readable.Thm("InteriorEZHelp", () => thm_store.get("InteriorEZHelp")),
                     ],
                   ),
                 ),
@@ -13692,7 +12714,7 @@ fn step_349() -> Unit raise {
                     @readable.fol,
                     [
                       @readable.Label("Eexists"),
-                      @readable.Thm("Crossbar_THM", () => crossbar_thm()),
+                      @readable.Thm("Crossbar_THM", () => thm_store.get("Crossbar_THM")),
                     ],
                   ),
                 ),
@@ -13704,7 +12726,7 @@ fn step_349() -> Unit raise {
                     [
                       @readable.Label("Eexists"),
                       @readable.Prev,
-                      @readable.Thm("WholeRayInterior", () => wholerayinterior()),
+                      @readable.Thm("WholeRayInterior", () => thm_store.get("WholeRayInterior")),
                     ],
                   ),
                 ),
@@ -13715,8 +12737,8 @@ fn step_349() -> Unit raise {
                     @readable.fol,
                     [
                       @readable.Prev,
-                      @readable.Thm("InteriorEZHelp", () => interiorezhelp()),
-                      @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+                      @readable.Thm("InteriorEZHelp", () => thm_store.get("InteriorEZHelp")),
+                      @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
                     ],
                   ),
                 ),
@@ -13728,8 +12750,8 @@ fn step_349() -> Unit raise {
                     [
                       @readable.Label("notBE"),
                       @readable.Label("Dexists"),
-                      @readable.Thm("RayWellDefined", () => raywelldefined()),
-                      @readable.Thm("IntervalRay", () => intervalray()),
+                      @readable.Thm("RayWellDefined", () => thm_store.get("RayWellDefined")),
+                      @readable.Thm("IntervalRay", () => thm_store.get("IntervalRay")),
                     ],
                   ),
                 ),
@@ -13741,7 +12763,7 @@ fn step_349() -> Unit raise {
                     [
                       @readable.Label("Eexists"),
                       @readable.Prev,
-                      @readable.Thm("Angle_DEF", () => angle_def()),
+                      @readable.Thm("Angle_DEF", () => thm_store.get("Angle_DEF")),
                     ],
                   ),
                 ),
@@ -13750,8 +12772,8 @@ fn step_349() -> Unit raise {
                   [
                     @readable.Label("ADBncol"),
                     @readable.Prev,
-                    @readable.Thm("AngleSymmetry", () => anglesymmetry()),
-                    @readable.Thm("EuclidPropositionI_6", () => euclidpropositioni_6()),
+                    @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
+                    @readable.Thm("EuclidPropositionI_6", () => thm_store.get("EuclidPropositionI_6")),
                   ],
                 ),
               ],
@@ -13765,7 +12787,7 @@ fn step_349() -> Unit raise {
                     @readable.fol,
                     [
                       @readable.Prev,
-                      @readable.Thm("AngleSymmetry", () => anglesymmetry()),
+                      @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
                     ],
                   ),
                 ),
@@ -13777,9 +12799,9 @@ fn step_349() -> Unit raise {
                     @readable.fol,
                     [
                       @readable.Label("CABncol"),
-                      @readable.Thm("ANGLE", () => angle()),
+                      @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
                       @readable.Prev,
-                      @readable.Thm("AngleOrderingUse", () => angleorderinguse()),
+                      @readable.Thm("AngleOrderingUse", () => thm_store.get("AngleOrderingUse")),
                     ],
                   ),
                 ),
@@ -13790,7 +12812,7 @@ fn step_349() -> Unit raise {
                     @readable.fol,
                     [
                       @readable.Prev,
-                      @readable.Thm("InteriorEZHelp", () => interiorezhelp()),
+                      @readable.Thm("InteriorEZHelp", () => thm_store.get("InteriorEZHelp")),
                     ],
                   ),
                 ),
@@ -13802,7 +12824,7 @@ fn step_349() -> Unit raise {
                     @readable.fol,
                     [
                       @readable.Label("Eexists"),
-                      @readable.Thm("Crossbar_THM", () => crossbar_thm()),
+                      @readable.Thm("Crossbar_THM", () => thm_store.get("Crossbar_THM")),
                     ],
                   ),
                 ),
@@ -13814,7 +12836,7 @@ fn step_349() -> Unit raise {
                     [
                       @readable.Label("Eexists"),
                       @readable.Prev,
-                      @readable.Thm("WholeRayInterior", () => wholerayinterior()),
+                      @readable.Thm("WholeRayInterior", () => thm_store.get("WholeRayInterior")),
                     ],
                   ),
                 ),
@@ -13825,8 +12847,8 @@ fn step_349() -> Unit raise {
                     @readable.fol,
                     [
                       @readable.Prev,
-                      @readable.Thm("InteriorEZHelp", () => interiorezhelp()),
-                      @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+                      @readable.Thm("InteriorEZHelp", () => thm_store.get("InteriorEZHelp")),
+                      @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
                     ],
                   ),
                 ),
@@ -13838,8 +12860,8 @@ fn step_349() -> Unit raise {
                     [
                       @readable.Label("notAE"),
                       @readable.Label("Dexists"),
-                      @readable.Thm("RayWellDefined", () => raywelldefined()),
-                      @readable.Thm("IntervalRay", () => intervalray()),
+                      @readable.Thm("RayWellDefined", () => thm_store.get("RayWellDefined")),
+                      @readable.Thm("IntervalRay", () => thm_store.get("IntervalRay")),
                     ],
                   ),
                 ),
@@ -13851,7 +12873,7 @@ fn step_349() -> Unit raise {
                     [
                       @readable.Label("Eexists"),
                       @readable.Prev,
-                      @readable.Thm("Angle_DEF", () => angle_def()),
+                      @readable.Thm("Angle_DEF", () => thm_store.get("Angle_DEF")),
                     ],
                   ),
                 ),
@@ -13861,11 +12883,11 @@ fn step_349() -> Unit raise {
                   @readable.by(
                     @readable.fol,
                     [
-                      @readable.Thm("AngleSymmetry", () => anglesymmetry()),
+                      @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
                       @readable.Label("ADBncol"),
-                      @readable.Thm("ANGLE", () => angle()),
+                      @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
                       @readable.Prev,
-                      @readable.Thm("C5Symmetric", () => c5symmetric()),
+                      @readable.Thm("C5Symmetric", () => thm_store.get("C5Symmetric")),
                     ],
                   ),
                 ),
@@ -13874,7 +12896,7 @@ fn step_349() -> Unit raise {
                   [
                     @readable.Label("ADBncol"),
                     @readable.Prev,
-                    @readable.Thm("EuclidPropositionI_6", () => euclidpropositioni_6()),
+                    @readable.Thm("EuclidPropositionI_6", () => thm_store.get("EuclidPropositionI_6")),
                   ],
                 ),
               ],
@@ -13884,12 +12906,6 @@ fn step_349() -> Unit raise {
       ),
     ),
   ))
-}
-
-///|
-/// `IsoscelesExists`
-pub fn isoscelesexists() -> @kernel.Thm {
-  thm_store.get("IsoscelesExists")
 }
 
 ///|
@@ -13908,7 +12924,7 @@ fn step_352() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("IsoscelesExists", () => isoscelesexists()),
+              @readable.Thm("IsoscelesExists", () => thm_store.get("IsoscelesExists")),
             ],
           ),
         ),
@@ -13918,7 +12934,7 @@ fn step_352() -> Unit raise {
           "Fexists",
           @readable.by(
             @readable.fol,
-            [@readable.Prev, @readable.Thm("AngleBisector", () => anglebisector())],
+            [@readable.Prev, @readable.Thm("AngleBisector", () => thm_store.get("AngleBisector"))],
           ),
         ),
         @readable.have(
@@ -13926,7 +12942,7 @@ fn step_352() -> Unit raise {
           "notDF",
           @readable.by(
             @readable.fol,
-            [@readable.Prev, @readable.Thm("InteriorEZHelp", () => interiorezhelp())],
+            [@readable.Prev, @readable.Thm("InteriorEZHelp", () => thm_store.get("InteriorEZHelp"))],
           ),
         ),
         @readable.consider(
@@ -13937,7 +12953,7 @@ fn step_352() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("Fexists"),
-              @readable.Thm("Crossbar_THM", () => crossbar_thm()),
+              @readable.Thm("Crossbar_THM", () => thm_store.get("Crossbar_THM")),
             ],
           ),
         ),
@@ -13949,7 +12965,7 @@ fn step_352() -> Unit raise {
             [
               @readable.Label("notDF"),
               @readable.Prev,
-              @readable.Thm("RayWellDefined", () => raywelldefined()),
+              @readable.Thm("RayWellDefined", () => thm_store.get("RayWellDefined")),
             ],
           ),
         ),
@@ -13961,7 +12977,7 @@ fn step_352() -> Unit raise {
             [
               @readable.Label("Fexists"),
               @readable.Prev,
-              @readable.Thm("Angle_DEF", () => angle_def()),
+              @readable.Thm("Angle_DEF", () => thm_store.get("Angle_DEF")),
             ],
           ),
         ),
@@ -13973,7 +12989,7 @@ fn step_352() -> Unit raise {
             [
               @readable.Label("Fexists"),
               @readable.Label("Mexists"),
-              @readable.Thm("WholeRayInterior", () => wholerayinterior()),
+              @readable.Thm("WholeRayInterior", () => thm_store.get("WholeRayInterior")),
             ],
           ),
         ),
@@ -13984,8 +13000,8 @@ fn step_352() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("InteriorEZHelp", () => interiorezhelp()),
-              @readable.Thm("InteriorAngleSymmetry", () => interioranglesymmetry()),
+              @readable.Thm("InteriorEZHelp", () => thm_store.get("InteriorEZHelp")),
+              @readable.Thm("InteriorAngleSymmetry", () => thm_store.get("InteriorAngleSymmetry")),
             ],
           ),
         ),
@@ -13996,8 +13012,8 @@ fn step_352() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("SEGMENT", () => segment()),
-              @readable.Thm("C2Reflexive", () => c2reflexive()),
+              @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
+              @readable.Thm("C2Reflexive", () => thm_store.get("C2Reflexive")),
             ],
           ),
         ),
@@ -14011,8 +13027,8 @@ fn step_352() -> Unit raise {
               @readable.Label("Dexists"),
               @readable.Prev,
               @readable.Label("ADMeqMDB"),
-              @readable.Thm("AngleSymmetry", () => anglesymmetry()),
-              @readable.Thm("SAS", () => sas()),
+              @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
+              @readable.Thm("SAS", () => thm_store.get("SAS")),
             ],
           ),
         ),
@@ -14021,19 +13037,13 @@ fn step_352() -> Unit raise {
           [
             @readable.Label("Mexists"),
             @readable.Prev,
-            @readable.Thm("TriangleCong_DEF", () => trianglecong_def()),
-            @readable.Thm("SegmentSymmetry", () => segmentsymmetry()),
+            @readable.Thm("TriangleCong_DEF", () => thm_store.get("TriangleCong_DEF")),
+            @readable.Thm("SegmentSymmetry", () => thm_store.get("SegmentSymmetry")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `MidpointExists`
-pub fn midpointexists() -> @kernel.Thm {
-  thm_store.get("MidpointExists")
 }
 
 ///|
@@ -14052,7 +13062,7 @@ fn step_355() -> Unit raise {
             [
               @readable.Label("a_line"),
               @readable.Label("Csim_aD"),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -14068,11 +13078,11 @@ fn step_355() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("SegmentSymmetry", () => segmentsymmetry()),
+              @readable.Thm("SegmentSymmetry", () => thm_store.get("SegmentSymmetry")),
               @readable.Label("a_line"),
               @readable.Label("AnotCD"),
-              @readable.Thm("SEGMENT", () => segment()),
-              @readable.Thm("C2Reflexive", () => c2reflexive()),
+              @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
+              @readable.Thm("C2Reflexive", () => thm_store.get("C2Reflexive")),
             ],
           ),
         ),
@@ -14083,10 +13093,10 @@ fn step_355() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("a_line"),
-              @readable.Thm("I1", () => i1()),
+              @readable.Thm("I1", () => thm_store.get("I1")),
               @readable.Label("Csim_aD"),
-              @readable.Thm("Collinear_DEF", () => collinear_def()),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -14099,7 +13109,7 @@ fn step_355() -> Unit raise {
               @readable.Prev,
               @readable.Label("ACeqAD"),
               @readable.Label("segeqs"),
-              @readable.Thm("SSS", () => sss()),
+              @readable.Thm("SSS", () => thm_store.get("SSS")),
             ],
           ),
         ),
@@ -14110,7 +13120,7 @@ fn step_355() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("TriangleCong_DEF", () => trianglecong_def()),
+              @readable.Thm("TriangleCong_DEF", () => thm_store.get("TriangleCong_DEF")),
             ],
           ),
         ),
@@ -14123,7 +13133,7 @@ fn step_355() -> Unit raise {
               @readable.Label("a_line"),
               @readable.Label("Csim_aD"),
               @readable.Prev,
-              @readable.Thm("C4Uniqueness", () => c4uniqueness()),
+              @readable.Thm("C4Uniqueness", () => thm_store.get("C4Uniqueness")),
             ],
           ),
         ),
@@ -14135,9 +13145,9 @@ fn step_355() -> Unit raise {
             [
               @readable.Label("AnotCD"),
               @readable.Prev,
-              @readable.Thm("EndpointInRay", () => endpointinray()),
-              @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-              @readable.Thm("IN_SING", () => @sets.in_sing()),
+              @readable.Thm("EndpointInRay", () => thm_store.get("EndpointInRay")),
+              @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+              @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
             ],
           ),
         ),
@@ -14148,11 +13158,11 @@ fn step_355() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("AnotCD"),
-              @readable.Thm("SEGMENT", () => segment()),
+              @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
               @readable.Prev,
               @readable.Label("ACeqAD"),
               @readable.Label("segeqs"),
-              @readable.Thm("C1", () => c1()),
+              @readable.Thm("C1", () => thm_store.get("C1")),
             ],
           ),
         ),
@@ -14160,12 +13170,6 @@ fn step_355() -> Unit raise {
       ],
     ),
   ))
-}
-
-///|
-/// `EuclidPropositionI_7short`
-pub fn euclidpropositioni_7short() -> @kernel.Thm {
-  thm_store.get("EuclidPropositionI_7short")
 }
 
 ///|
@@ -14186,8 +13190,8 @@ fn step_356() -> Unit raise {
             [
               @readable.Label("a_line"),
               @readable.Label("Csim_aD"),
-              @readable.Thm("NOTIN", () => notin()),
-              @readable.Thm("SameSide_DEF", () => sameside_def()),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
+              @readable.Thm("SameSide_DEF", () => thm_store.get("SameSide_DEF")),
             ],
           ),
         ),
@@ -14207,8 +13211,8 @@ fn step_356() -> Unit raise {
                     @readable.fol,
                     [
                       @readable.Prev,
-                      @readable.Thm("ConvexQuad_DEF", () => convexquad_def()),
-                      @readable.Thm("Quadrilateral_DEF", () => quadrilateral_def()),
+                      @readable.Thm("ConvexQuad_DEF", () => thm_store.get("ConvexQuad_DEF")),
+                      @readable.Thm("Quadrilateral_DEF", () => thm_store.get("Quadrilateral_DEF")),
                     ],
                   ),
                 ),
@@ -14219,9 +13223,9 @@ fn step_356() -> Unit raise {
                     @readable.fol,
                     [
                       @readable.Prev,
-                      @readable.Thm("Tetralateral_DEF", () => tetralateral_def()),
-                      @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
-                      @readable.Thm("ANGLE", () => angle()),
+                      @readable.Thm("Tetralateral_DEF", () => thm_store.get("Tetralateral_DEF")),
+                      @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
+                      @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
                     ],
                   ),
                 ),
@@ -14233,12 +13237,12 @@ fn step_356() -> Unit raise {
                     [
                       @readable.Label("angCDB"),
                       @readable.Label("Distinct"),
-                      @readable.Thm("SEGMENT", () => segment()),
+                      @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
                       @readable.Label("ACeqAD"),
-                      @readable.Thm("C2Symmetric", () => c2symmetric()),
+                      @readable.Thm("C2Symmetric", () => thm_store.get("C2Symmetric")),
                       @readable.Thm(
                         "IsoscelesCongBaseAngles",
-                        () => isoscelescongbaseangles(),
+                        () => thm_store.get("IsoscelesCongBaseAngles"),
                       ),
                     ],
                   ),
@@ -14252,11 +13256,11 @@ fn step_356() -> Unit raise {
                       @readable.Label("ABint"),
                       @readable.Thm(
                         "InteriorAngleSymmetry",
-                        () => interioranglesymmetry(),
+                        () => thm_store.get("InteriorAngleSymmetry"),
                       ),
                       @readable.Label("angCDB"),
-                      @readable.Thm("ANGLE", () => angle()),
-                      @readable.Thm("C5Reflexive", () => c5reflexive()),
+                      @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
+                      @readable.Thm("C5Reflexive", () => thm_store.get("C5Reflexive")),
                     ],
                   ),
                 ),
@@ -14269,7 +13273,7 @@ fn step_356() -> Unit raise {
                       @readable.Label("angCDB"),
                       @readable.Label("ABint"),
                       @readable.Prev,
-                      @readable.Thm("AngleOrdering_DEF", () => angleordering_def()),
+                      @readable.Thm("AngleOrdering_DEF", () => thm_store.get("AngleOrdering_DEF")),
                     ],
                   ),
                 ),
@@ -14282,10 +13286,10 @@ fn step_356() -> Unit raise {
                       @readable.Prev,
                       @readable.Label("angCDB"),
                       @readable.Label("CDAeqDCA"),
-                      @readable.Thm("AngleTrichotomy2", () => angletrichotomy2()),
+                      @readable.Thm("AngleTrichotomy2", () => thm_store.get("AngleTrichotomy2")),
                       @readable.Thm(
                         "AngleOrderTransitivity",
-                        () => angleordertransitivity(),
+                        () => thm_store.get("AngleOrderTransitivity"),
                       ),
                     ],
                   ),
@@ -14297,10 +13301,10 @@ fn step_356() -> Unit raise {
                     @readable.fol,
                     [
                       @readable.Prev,
-                      @readable.Thm("AngleTrichotomy1", () => angletrichotomy1()),
+                      @readable.Thm("AngleTrichotomy1", () => thm_store.get("AngleTrichotomy1")),
                       @readable.Label("angCDB"),
-                      @readable.Thm("ANGLE", () => angle()),
-                      @readable.Thm("C5Symmetric", () => c5symmetric()),
+                      @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
+                      @readable.Thm("C5Symmetric", () => thm_store.get("C5Symmetric")),
                     ],
                   ),
                 ),
@@ -14311,7 +13315,7 @@ fn step_356() -> Unit raise {
                     @readable.Prev,
                     @readable.Thm(
                       "IsoscelesCongBaseAngles",
-                      () => isoscelescongbaseangles(),
+                      () => thm_store.get("IsoscelesCongBaseAngles"),
                     ),
                   ],
                 ),
@@ -14326,10 +13330,10 @@ fn step_356() -> Unit raise {
                     @readable.fol,
                     [
                       @readable.Prev,
-                      @readable.Thm("IN_InteriorTriangle", () => in_interiortriangle()),
+                      @readable.Thm("IN_InteriorTriangle", () => thm_store.get("IN_InteriorTriangle")),
                       @readable.Thm(
                         "InteriorAngleSymmetry",
-                        () => interioranglesymmetry(),
+                        () => thm_store.get("InteriorAngleSymmetry"),
                       ),
                     ],
                   ),
@@ -14341,10 +13345,10 @@ fn step_356() -> Unit raise {
                     @readable.fol,
                     [
                       @readable.Label("CintADB"),
-                      @readable.Thm("InteriorEZHelp", () => interiorezhelp()),
+                      @readable.Thm("InteriorEZHelp", () => thm_store.get("InteriorEZHelp")),
                       @readable.Thm(
                         "InteriorAngleSymmetry",
-                        () => interioranglesymmetry(),
+                        () => thm_store.get("InteriorAngleSymmetry"),
                       ),
                     ],
                   ),
@@ -14356,7 +13360,7 @@ fn step_356() -> Unit raise {
                     @readable.fol,
                     [
                       @readable.Prev,
-                      @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+                      @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
                     ],
                   ),
                 ),
@@ -14368,8 +13372,8 @@ fn step_356() -> Unit raise {
                     [
                       @readable.Label("ADCncol"),
                       @readable.Prev,
-                      @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
-                      @readable.Thm("ANGLE", () => angle()),
+                      @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
+                      @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
                     ],
                   ),
                 ),
@@ -14382,12 +13386,12 @@ fn step_356() -> Unit raise {
                       @readable.Label("DACncol"),
                       @readable.Label("Distinct"),
                       @readable.Label("ADCncol"),
-                      @readable.Thm("SEGMENT", () => segment()),
+                      @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
                       @readable.Label("ACeqAD"),
-                      @readable.Thm("C2Symmetric", () => c2symmetric()),
+                      @readable.Thm("C2Symmetric", () => thm_store.get("C2Symmetric")),
                       @readable.Thm(
                         "IsoscelesCongBaseAngles",
-                        () => isoscelescongbaseangles(),
+                        () => thm_store.get("IsoscelesCongBaseAngles"),
                       ),
                     ],
                   ),
@@ -14400,8 +13404,8 @@ fn step_356() -> Unit raise {
                     @readable.fol,
                     [
                       @readable.Label("Distinct"),
-                      @readable.Thm("B2'", () => b2_p()),
-                      @readable.Thm("B1'", () => b1_p()),
+                      @readable.Thm("B2'", () => thm_store.get("B2'")),
+                      @readable.Thm("B1'", () => thm_store.get("B1'")),
                     ],
                   ),
                 ),
@@ -14415,9 +13419,9 @@ fn step_356() -> Unit raise {
                       @readable.Prev,
                       @readable.Thm(
                         "InteriorReflectionInterior",
-                        () => interiorreflectioninterior(),
+                        () => thm_store.get("InteriorReflectionInterior"),
                       ),
-                      @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+                      @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
                     ],
                   ),
                 ),
@@ -14432,7 +13436,7 @@ fn step_356() -> Unit raise {
                       @readable.Label("ADE"),
                       @readable.Thm(
                         "NoncollinearityExtendsToLine",
-                        () => noncollinearityextendstoline(),
+                        () => thm_store.get("NoncollinearityExtendsToLine"),
                       ),
                     ],
                   ),
@@ -14445,8 +13449,8 @@ fn step_356() -> Unit raise {
                     @readable.fol,
                     [
                       @readable.Label("CintADB"),
-                      @readable.Thm("Crossbar_THM", () => crossbar_thm()),
-                      @readable.Thm("B1'", () => b1_p()),
+                      @readable.Thm("Crossbar_THM", () => thm_store.get("Crossbar_THM")),
+                      @readable.Thm("B1'", () => thm_store.get("B1'")),
                     ],
                   ),
                 ),
@@ -14457,9 +13461,9 @@ fn step_356() -> Unit raise {
                     @readable.fol,
                     [
                       @readable.Label("ADCncol"),
-                      @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+                      @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
                       @readable.Prev,
-                      @readable.Thm("ConverseCrossbar", () => conversecrossbar()),
+                      @readable.Thm("ConverseCrossbar", () => thm_store.get("ConverseCrossbar")),
                     ],
                   ),
                 ),
@@ -14471,12 +13475,12 @@ fn step_356() -> Unit raise {
                     [
                       @readable.Label("Distinct"),
                       @readable.Label("ADCncol"),
-                      @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+                      @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
                       @readable.Label("Fexists"),
-                      @readable.Thm("B1'", () => b1_p()),
+                      @readable.Thm("B1'", () => thm_store.get("B1'")),
                       @readable.Thm(
                         "NoncollinearityExtendsToLine",
-                        () => noncollinearityextendstoline(),
+                        () => thm_store.get("NoncollinearityExtendsToLine"),
                       ),
                     ],
                   ),
@@ -14488,13 +13492,13 @@ fn step_356() -> Unit raise {
                     @readable.fol,
                     [
                       @readable.Label("Fexists"),
-                      @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-                      @readable.Thm("IN_SING", () => @sets.in_sing()),
-                      @readable.Thm("IN_Ray", () => in_ray()),
-                      @readable.Thm("B1'", () => b1_p()),
-                      @readable.Thm("IntervalRayEZ", () => intervalrayez()),
+                      @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+                      @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
+                      @readable.Thm("IN_Ray", () => thm_store.get("IN_Ray")),
+                      @readable.Thm("B1'", () => thm_store.get("B1'")),
+                      @readable.Thm("IntervalRayEZ", () => thm_store.get("IntervalRayEZ")),
                       @readable.Label("CintADB"),
-                      @readable.Thm("InteriorWellDefined", () => interiorwelldefined()),
+                      @readable.Thm("InteriorWellDefined", () => thm_store.get("InteriorWellDefined")),
                     ],
                   ),
                 ),
@@ -14507,7 +13511,7 @@ fn step_356() -> Unit raise {
                       @readable.Prev,
                       @readable.Thm(
                         "AlternateConverseCrossbar",
-                        () => alternateconversecrossbar(),
+                        () => thm_store.get("AlternateConverseCrossbar"),
                       ),
                     ],
                   ),
@@ -14523,7 +13527,7 @@ fn step_356() -> Unit raise {
                       @readable.Prev,
                       @readable.Thm(
                         "SupplementaryAngles_DEF",
-                        () => supplementaryangles_def(),
+                        () => thm_store.get("SupplementaryAngles_DEF"),
                       ),
                     ],
                   ),
@@ -14536,10 +13540,10 @@ fn step_356() -> Unit raise {
                     [
                       @readable.Prev,
                       @readable.Label("CDAeqDCA"),
-                      @readable.Thm("AngleSymmetry", () => anglesymmetry()),
+                      @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
                       @readable.Thm(
                         "SupplementsCongAnglesCong",
-                        () => supplementsconganglescong(),
+                        () => thm_store.get("SupplementsCongAnglesCong"),
                       ),
                     ],
                   ),
@@ -14553,8 +13557,8 @@ fn step_356() -> Unit raise {
                       @readable.Label("angCDB"),
                       @readable.Label("CDEncol"),
                       @readable.Label("BintCDE"),
-                      @readable.Thm("C5Reflexive", () => c5reflexive()),
-                      @readable.Thm("AngleOrdering_DEF", () => angleordering_def()),
+                      @readable.Thm("C5Reflexive", () => thm_store.get("C5Reflexive")),
+                      @readable.Thm("AngleOrdering_DEF", () => thm_store.get("AngleOrdering_DEF")),
                     ],
                   ),
                 ),
@@ -14566,9 +13570,9 @@ fn step_356() -> Unit raise {
                     [
                       @readable.Prev,
                       @readable.Label("DCFncol"),
-                      @readable.Thm("ANGLE", () => angle()),
+                      @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
                       @readable.Label("CDEeqDCF"),
-                      @readable.Thm("AngleTrichotomy2", () => angletrichotomy2()),
+                      @readable.Thm("AngleTrichotomy2", () => thm_store.get("AngleTrichotomy2")),
                     ],
                   ),
                 ),
@@ -14579,15 +13583,15 @@ fn step_356() -> Unit raise {
                     @readable.fol,
                     [
                       @readable.Label("DCFncol"),
-                      @readable.Thm("ANGLE", () => angle()),
+                      @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
                       @readable.Label("angCDB"),
                       @readable.Label("FintBCD"),
                       @readable.Thm(
                         "InteriorAngleSymmetry",
-                        () => interioranglesymmetry(),
+                        () => thm_store.get("InteriorAngleSymmetry"),
                       ),
-                      @readable.Thm("C5Reflexive", () => c5reflexive()),
-                      @readable.Thm("AngleOrdering_DEF", () => angleordering_def()),
+                      @readable.Thm("C5Reflexive", () => thm_store.get("C5Reflexive")),
+                      @readable.Thm("AngleOrdering_DEF", () => thm_store.get("AngleOrdering_DEF")),
                     ],
                   ),
                 ),
@@ -14601,7 +13605,7 @@ fn step_356() -> Unit raise {
                       @readable.Prev,
                       @readable.Thm(
                         "AngleOrderTransitivity",
-                        () => angleordertransitivity(),
+                        () => thm_store.get("AngleOrderTransitivity"),
                       ),
                     ],
                   ),
@@ -14613,11 +13617,11 @@ fn step_356() -> Unit raise {
                     @readable.fol,
                     [
                       @readable.Prev,
-                      @readable.Thm("AngleTrichotomy1", () => angletrichotomy1()),
+                      @readable.Thm("AngleTrichotomy1", () => thm_store.get("AngleTrichotomy1")),
                       @readable.Label("angCDB"),
-                      @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
-                      @readable.Thm("ANGLE", () => angle()),
-                      @readable.Thm("C5Symmetric", () => c5symmetric()),
+                      @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
+                      @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
+                      @readable.Thm("C5Symmetric", () => thm_store.get("C5Symmetric")),
                     ],
                   ),
                 ),
@@ -14626,11 +13630,11 @@ fn step_356() -> Unit raise {
                   [
                     @readable.Label("Distinct"),
                     @readable.Label("ADCncol"),
-                    @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+                    @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
                     @readable.Prev,
                     @readable.Thm(
                       "IsoscelesCongBaseAngles",
-                      () => isoscelescongbaseangles(),
+                      () => thm_store.get("IsoscelesCongBaseAngles"),
                     ),
                   ],
                 ),
@@ -14641,12 +13645,6 @@ fn step_356() -> Unit raise {
       ),
     ),
   ))
-}
-
-///|
-/// `EuclidPropositionI_7Help`
-pub fn euclidpropositioni_7help() -> @kernel.Thm {
-  thm_store.get("EuclidPropositionI_7Help")
 }
 
 ///|
@@ -14666,8 +13664,8 @@ fn step_358() -> Unit raise {
               @readable.Label("a_line"),
               @readable.Label("notAB"),
               @readable.Label("Csim_aD"),
-              @readable.Thm("NonCollinearRaa", () => noncollinearraa()),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("NonCollinearRaa", () => thm_store.get("NonCollinearRaa")),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
             ],
           ),
         ),
@@ -14679,8 +13677,8 @@ fn step_358() -> Unit raise {
             [
               @readable.Label("a_line"),
               @readable.Label("Csim_aD"),
-              @readable.Thm("NOTIN", () => notin()),
-              @readable.Thm("SameSide_DEF", () => sameside_def()),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
+              @readable.Thm("SameSide_DEF", () => thm_store.get("SameSide_DEF")),
             ],
           ),
         ),
@@ -14702,12 +13700,12 @@ fn step_358() -> Unit raise {
                   [
                     @readable.Label("Distinct"),
                     @readable.Prev,
-                    @readable.Thm("IN_Ray", () => in_ray()),
-                    @readable.Thm("EndpointInRay", () => endpointinray()),
-                    @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-                    @readable.Thm("IN_SING", () => @sets.in_sing()),
-                    @readable.Thm("SEGMENT", () => segment()),
-                    @readable.Thm("C2Reflexive", () => c2reflexive()),
+                    @readable.Thm("IN_Ray", () => thm_store.get("IN_Ray")),
+                    @readable.Thm("EndpointInRay", () => thm_store.get("EndpointInRay")),
+                    @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+                    @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
+                    @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
+                    @readable.Thm("C2Reflexive", () => thm_store.get("C2Reflexive")),
                   ],
                 ),
               ),
@@ -14715,10 +13713,10 @@ fn step_358() -> Unit raise {
                 @readable.fol,
                 [
                   @readable.Label("Distinct"),
-                  @readable.Thm("SEGMENT", () => segment()),
+                  @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
                   @readable.Prev,
                   @readable.Label("ACeqAD"),
-                  @readable.Thm("C1", () => c1()),
+                  @readable.Thm("C1", () => thm_store.get("C1")),
                   @readable.Label("Csim_aD"),
                 ],
               ),
@@ -14733,7 +13731,7 @@ fn step_358() -> Unit raise {
             [
               @readable.Label("a_line"),
               @readable.Label("Csim_aD"),
-              @readable.Thm("SameSideSymmetric", () => samesidesymmetric()),
+              @readable.Thm("SameSideSymmetric", () => thm_store.get("SameSideSymmetric")),
             ],
           ),
         ),
@@ -14744,10 +13742,10 @@ fn step_358() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("Distinct"),
-              @readable.Thm("SEGMENT", () => segment()),
+              @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
               @readable.Label("ACeqAD"),
-              @readable.Thm("C2Symmetric", () => c2symmetric()),
-              @readable.Thm("C2Reflexive", () => c2reflexive()),
+              @readable.Thm("C2Symmetric", () => thm_store.get("C2Symmetric")),
+              @readable.Thm("C2Reflexive", () => thm_store.get("C2Reflexive")),
             ],
           ),
         ),
@@ -14758,7 +13756,7 @@ fn step_358() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("ADCncol"),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
             ],
           ),
         ),
@@ -14769,8 +13767,8 @@ fn step_358() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("Distinct"),
-              @readable.Thm("SEGMENT", () => segment()),
-              @readable.Thm("C2Symmetric", () => c2symmetric()),
+              @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
+              @readable.Thm("C2Symmetric", () => thm_store.get("C2Symmetric")),
             ],
           ),
         ),
@@ -14791,15 +13789,15 @@ fn step_358() -> Unit raise {
                     [
                       @readable.Label("a_line"),
                       @readable.Label("Csim_aD"),
-                      @readable.Thm("SameSide_DEF", () => sameside_def()),
-                      @readable.Thm("NOTIN", () => notin()),
+                      @readable.Thm("SameSide_DEF", () => thm_store.get("SameSide_DEF")),
+                      @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
                       @readable.Label("Distinct"),
                       @readable.Prev,
-                      @readable.Thm("IN_Ray", () => in_ray()),
+                      @readable.Thm("IN_Ray", () => thm_store.get("IN_Ray")),
                       @readable.Label("Distinct"),
-                      @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-                      @readable.Thm("IN_SING", () => @sets.in_sing()),
-                      @readable.Thm("EndpointInRay", () => endpointinray()),
+                      @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+                      @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
+                      @readable.Thm("EndpointInRay", () => thm_store.get("EndpointInRay")),
                     ],
                   ),
                 ),
@@ -14807,11 +13805,11 @@ fn step_358() -> Unit raise {
                   @readable.fol,
                   [
                     @readable.Label("Distinct"),
-                    @readable.Thm("SEGMENT", () => segment()),
+                    @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
                     @readable.Prev,
                     @readable.Label("ACeqAD"),
                     @readable.Label("ADeqAC"),
-                    @readable.Thm("C1", () => c1()),
+                    @readable.Thm("C1", () => thm_store.get("C1")),
                     @readable.Label("Csim_aD"),
                   ],
                 ),
@@ -14830,9 +13828,9 @@ fn step_358() -> Unit raise {
                       @readable.Label("Csim_aD"),
                       @readable.Label("ABCncol"),
                       @readable.Prev,
-                      @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+                      @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
                       @readable.Label("DACncol"),
-                      @readable.Thm("Tetralateral_DEF", () => tetralateral_def()),
+                      @readable.Thm("Tetralateral_DEF", () => thm_store.get("Tetralateral_DEF")),
                     ],
                   ),
                 ),
@@ -14847,11 +13845,11 @@ fn step_358() -> Unit raise {
                       @readable.Label("Csim_aD"),
                       @readable.Thm(
                         "FourChoicesTetralateral",
-                        () => fourchoicestetralateral(),
+                        () => thm_store.get("FourChoicesTetralateral"),
                       ),
                       @readable.Thm(
                         "InteriorTriangleSymmetry",
-                        () => interiortrianglesymmetry(),
+                        () => thm_store.get("InteriorTriangleSymmetry"),
                       ),
                     ],
                   ),
@@ -14868,7 +13866,7 @@ fn step_358() -> Unit raise {
                     @readable.Prev,
                     @readable.Thm(
                       "EuclidPropositionI_7Help",
-                      () => euclidpropositioni_7help(),
+                      () => thm_store.get("EuclidPropositionI_7Help"),
                     ),
                     @readable.Label("BswitchDC"),
                   ],
@@ -14880,12 +13878,6 @@ fn step_358() -> Unit raise {
       ),
     ),
   ))
-}
-
-///|
-/// `EuclidPropositionI_7`
-pub fn euclidpropositioni_7() -> @kernel.Thm {
-  thm_store.get("EuclidPropositionI_7")
 }
 
 ///|
@@ -14904,8 +13896,8 @@ fn step_360() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("notAB"),
-              @readable.Thm("SEGMENT", () => segment()),
-              @readable.Thm("C1OppositeRay", () => c1oppositeray()),
+              @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
+              @readable.Thm("C1OppositeRay", () => thm_store.get("C1OppositeRay")),
             ],
           ),
         ),
@@ -14914,7 +13906,7 @@ fn step_360() -> Unit raise {
           "Distinct",
           @readable.by(
             @readable.fol,
-            [@readable.Label("ABC"), @readable.Thm("B1'", () => b1_p())],
+            [@readable.Label("ABC"), @readable.Thm("B1'", () => thm_store.get("B1'"))],
           ),
         ),
         @readable.have(
@@ -14924,9 +13916,9 @@ fn step_360() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("SEGMENT", () => segment()),
+              @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
               @readable.Label("ABC"),
-              @readable.Thm("C2Symmetric", () => c2symmetric()),
+              @readable.Thm("C2Symmetric", () => thm_store.get("C2Symmetric")),
             ],
           ),
         ),
@@ -14938,7 +13930,7 @@ fn step_360() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("Distinct"),
-              @readable.Thm("IsoscelesExists", () => isoscelesexists()),
+              @readable.Thm("IsoscelesExists", () => thm_store.get("IsoscelesExists")),
             ],
           ),
         ),
@@ -14949,11 +13941,11 @@ fn step_360() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
               @readable.Label("Distinct"),
               @readable.Thm(
                 "NoncollinearityExtendsToLine",
-                () => noncollinearityextendstoline(),
+                () => thm_store.get("NoncollinearityExtendsToLine"),
               ),
             ],
           ),
@@ -14965,8 +13957,8 @@ fn step_360() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("BFAncol"),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
-              @readable.Thm("ANGLE", () => angle()),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
+              @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
             ],
           ),
         ),
@@ -14978,7 +13970,7 @@ fn step_360() -> Unit raise {
             [
               @readable.Prev,
               @readable.Label("ABC"),
-              @readable.Thm("SupplementaryAngles_DEF", () => supplementaryangles_def()),
+              @readable.Thm("SupplementaryAngles_DEF", () => thm_store.get("SupplementaryAngles_DEF")),
             ],
           ),
         ),
@@ -14991,10 +13983,10 @@ fn step_360() -> Unit raise {
               @readable.Label("BFAncol"),
               @readable.Thm(
                 "NonCollinearImpliesDistinct",
-                () => noncollinearimpliesdistinct(),
+                () => thm_store.get("NonCollinearImpliesDistinct"),
               ),
-              @readable.Thm("SEGMENT", () => segment()),
-              @readable.Thm("C2Reflexive", () => c2reflexive()),
+              @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
+              @readable.Thm("C2Reflexive", () => thm_store.get("C2Reflexive")),
             ],
           ),
         ),
@@ -15008,7 +14000,7 @@ fn step_360() -> Unit raise {
               @readable.Prev,
               @readable.Label("BAeqBC"),
               @readable.Label("Fexists"),
-              @readable.Thm("SSS", () => sss()),
+              @readable.Thm("SSS", () => thm_store.get("SSS")),
             ],
           ),
         ),
@@ -15019,8 +14011,8 @@ fn step_360() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("TriangleCong_DEF", () => trianglecong_def()),
-              @readable.Thm("AngleSymmetry", () => anglesymmetry()),
+              @readable.Thm("TriangleCong_DEF", () => thm_store.get("TriangleCong_DEF")),
+              @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
             ],
           ),
         ),
@@ -15030,18 +14022,12 @@ fn step_360() -> Unit raise {
             @readable.Label("angABF"),
             @readable.Label("ABFsuppl"),
             @readable.Prev,
-            @readable.Thm("RightAngle_DEF", () => rightangle_def()),
+            @readable.Thm("RightAngle_DEF", () => thm_store.get("RightAngle_DEF")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `EuclidPropositionI_11`
-pub fn euclidpropositioni_11() -> @kernel.Thm {
-  thm_store.get("EuclidPropositionI_11")
 }
 
 ///|
@@ -15058,7 +14044,7 @@ fn step_361() -> Unit raise {
           "ABl",
           @readable.by(
             @readable.fol,
-            [@readable.Label("l_line"), @readable.Thm("I2", () => i2())],
+            [@readable.Label("l_line"), @readable.Thm("I2", () => thm_store.get("I2"))],
           ),
         ),
         @readable.have(
@@ -15069,9 +14055,9 @@ fn step_361() -> Unit raise {
             [
               @readable.Label("ABl"),
               @readable.Label("l_line"),
-              @readable.Thm("NonCollinearRaa", () => noncollinearraa()),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("NonCollinearRaa", () => thm_store.get("NonCollinearRaa")),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -15082,8 +14068,8 @@ fn step_361() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("ANGLE", () => angle()),
-              @readable.Thm("AngleSymmetry", () => anglesymmetry()),
+              @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
+              @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
             ],
           ),
         ),
@@ -15094,7 +14080,7 @@ fn step_361() -> Unit raise {
           @readable.by(
             @readable.simplify,
             [
-              @readable.Thm("C4OppositeSide", () => c4oppositeside()),
+              @readable.Thm("C4OppositeSide", () => thm_store.get("C4OppositeSide")),
               @readable.Prev,
               @readable.Label("ABl"),
               @readable.Label("BAPncol"),
@@ -15111,9 +14097,9 @@ fn step_361() -> Unit raise {
             [
               @readable.Label("l_line"),
               @readable.Prev,
-              @readable.Thm("SameSide_DEF", () => sameside_def()),
+              @readable.Thm("SameSide_DEF", () => thm_store.get("SameSide_DEF")),
               @readable.Label("ABl"),
-              @readable.Thm("Collinear_DEF", () => collinear_def()),
+              @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
             ],
           ),
         ),
@@ -15125,10 +14111,10 @@ fn step_361() -> Unit raise {
             [
               @readable.Label("l_line"),
               @readable.Label("ABl"),
-              @readable.Thm("I1", () => i1()),
-              @readable.Thm("Collinear_DEF", () => collinear_def()),
+              @readable.Thm("I1", () => thm_store.get("I1")),
+              @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
               @readable.Label("P'exists"),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -15139,10 +14125,10 @@ fn step_361() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("ANGLE", () => angle()),
+              @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
               @readable.Label("angBAP"),
               @readable.Label("P'exists"),
-              @readable.Thm("C5Symmetric", () => c5symmetric()),
+              @readable.Thm("C5Symmetric", () => thm_store.get("C5Symmetric")),
             ],
           ),
         ),
@@ -15160,7 +14146,7 @@ fn step_361() -> Unit raise {
                     @readable.Label("ABl"),
                     @readable.Label("BAPncol"),
                     @readable.Label("BAPeqBAP'"),
-                    @readable.Thm("AngleSymmetry", () => anglesymmetry()),
+                    @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
                   ],
                 ),
               ),
@@ -15171,11 +14157,11 @@ fn step_361() -> Unit raise {
                   @readable.fol,
                   [
                     @readable.Prev,
-                    @readable.Thm("SEGMENT", () => segment()),
-                    @readable.Thm("C2Reflexive", () => c2reflexive()),
+                    @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
+                    @readable.Thm("C2Reflexive", () => thm_store.get("C2Reflexive")),
                     @readable.Label("BAPncol"),
                     @readable.Label("P'exists"),
-                    @readable.Thm("C2Symmetric", () => c2symmetric()),
+                    @readable.Thm("C2Symmetric", () => thm_store.get("C2Symmetric")),
                   ],
                 ),
               ),
@@ -15190,8 +14176,8 @@ fn step_361() -> Unit raise {
                     @readable.Label("ABl"),
                     @readable.Label("Qexists"),
                     @readable.Label("P'exists"),
-                    @readable.Thm("NonCollinearRaa", () => noncollinearraa()),
-                    @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+                    @readable.Thm("NonCollinearRaa", () => thm_store.get("NonCollinearRaa")),
+                    @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
                   ],
                 ),
               ),
@@ -15202,7 +14188,7 @@ fn step_361() -> Unit raise {
                   "QAB | notQAB    ",
                   @readable.by(
                     @readable.fol,
-                    [@readable.Prev, @readable.Thm("NOTIN", () => notin())],
+                    [@readable.Prev, @readable.Thm("NOTIN", () => thm_store.get("NOTIN"))],
                   ),
                   @list.List(["IN(A, Open((Q, B)))", "NOTIN(A, Open((Q, B)))"]),
                   @list.List(
@@ -15218,10 +14204,10 @@ fn step_361() -> Unit raise {
                                 @readable.Label("BAPncol"),
                                 @readable.Label("BAP'ncol"),
                                 @readable.Prev,
-                                @readable.Thm("B1'", () => b1_p()),
+                                @readable.Thm("B1'", () => thm_store.get("B1'")),
                                 @readable.Thm(
                                   "SupplementaryAngles_DEF",
-                                  () => supplementaryangles_def(),
+                                  () => thm_store.get("SupplementaryAngles_DEF"),
                                 ),
                               ],
                             ),
@@ -15233,9 +14219,9 @@ fn step_361() -> Unit raise {
                               @readable.Label("BAPeqBAP'"),
                               @readable.Thm(
                                 "SupplementsCongAnglesCong",
-                                () => supplementsconganglescong(),
+                                () => thm_store.get("SupplementsCongAnglesCong"),
                               ),
-                              @readable.Thm("AngleSymmetry", () => anglesymmetry()),
+                              @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
                             ],
                           ),
                         ],
@@ -15251,10 +14237,10 @@ fn step_361() -> Unit raise {
                                 @readable.Label("ABl"),
                                 @readable.Label("Qexists"),
                                 @readable.Label("notQAB"),
-                                @readable.Thm("IN_Ray", () => in_ray()),
+                                @readable.Thm("IN_Ray", () => thm_store.get("IN_Ray")),
                                 @readable.Label("notAQ"),
-                                @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-                                @readable.Thm("IN_SING", () => @sets.in_sing()),
+                                @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+                                @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
                               ],
                             ),
                           ),
@@ -15266,7 +14252,7 @@ fn step_361() -> Unit raise {
                               [
                                 @readable.Prev,
                                 @readable.Label("ABl"),
-                                @readable.Thm("RayWellDefined", () => raywelldefined()),
+                                @readable.Thm("RayWellDefined", () => thm_store.get("RayWellDefined")),
                               ],
                             ),
                           ),
@@ -15277,7 +14263,7 @@ fn step_361() -> Unit raise {
                               @readable.Label("QrayAB_A"),
                               @readable.Prev,
                               @readable.Label("BAPeqBAP'"),
-                              @readable.Thm("Angle_DEF", () => angle_def()),
+                              @readable.Thm("Angle_DEF", () => thm_store.get("Angle_DEF")),
                             ],
                           ),
                         ],
@@ -15295,7 +14281,7 @@ fn step_361() -> Unit raise {
                     @readable.Label("QAP'ncol"),
                     @readable.Label("APeqAP'"),
                     @readable.Prev,
-                    @readable.Thm("SAS", () => sas()),
+                    @readable.Thm("SAS", () => thm_store.get("SAS")),
                   ],
                 ),
               ),
@@ -15303,11 +14289,11 @@ fn step_361() -> Unit raise {
                 @readable.fol,
                 [
                   @readable.Prev,
-                  @readable.Thm("TriangleCong_DEF", () => trianglecong_def()),
-                  @readable.Thm("AngleSymmetry", () => anglesymmetry()),
+                  @readable.Thm("TriangleCong_DEF", () => thm_store.get("TriangleCong_DEF")),
+                  @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
                   @readable.Label("ABl"),
                   @readable.Label("QAP'ncol"),
-                  @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+                  @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
                 ],
               ),
             ],
@@ -15327,8 +14313,8 @@ fn step_361() -> Unit raise {
             [
               @readable.Prev,
               @readable.Label("Qexists"),
-              @readable.Thm("SupplementaryAngles_DEF", () => supplementaryangles_def()),
-              @readable.Thm("RightAngle_DEF", () => rightangle_def()),
+              @readable.Thm("SupplementaryAngles_DEF", () => thm_store.get("SupplementaryAngles_DEF")),
+              @readable.Thm("RightAngle_DEF", () => thm_store.get("RightAngle_DEF")),
             ],
           ),
         ),
@@ -15339,12 +14325,6 @@ fn step_361() -> Unit raise {
       ],
     ),
   ))
-}
-
-///|
-/// `DropPerpendicularToLine`
-pub fn dropperpendiculartoline() -> @kernel.Thm {
-  thm_store.get("DropPerpendicularToLine")
 }
 
 ///|
@@ -15363,9 +14343,9 @@ fn step_362() -> Unit raise {
             [
               @readable.Label("l_line"),
               @readable.Label("Cnsim_lD"),
-              @readable.Thm("NOTIN", () => notin()),
-              @readable.Thm("I1", () => i1()),
-              @readable.Thm("Collinear_DEF", () => collinear_def()),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
+              @readable.Thm("I1", () => thm_store.get("I1")),
+              @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
             ],
           ),
         ),
@@ -15375,7 +14355,7 @@ fn step_362() -> Unit raise {
           "CBE",
           @readable.by(
             @readable.fol,
-            [@readable.Label("Distinct"), @readable.Thm("B2'", () => b2_p())],
+            [@readable.Label("Distinct"), @readable.Thm("B2'", () => thm_store.get("B2'"))],
           ),
         ),
         @readable.have(
@@ -15385,11 +14365,11 @@ fn step_362() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("l_line"),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
               @readable.Prev,
-              @readable.Thm("BetweenLinear", () => betweenlinear()),
+              @readable.Thm("BetweenLinear", () => thm_store.get("BetweenLinear")),
               @readable.Label("Cnsim_lD"),
-              @readable.Thm("SameSide_DEF", () => sameside_def()),
+              @readable.Thm("SameSide_DEF", () => thm_store.get("SameSide_DEF")),
             ],
           ),
         ),
@@ -15402,7 +14382,7 @@ fn step_362() -> Unit raise {
               @readable.Label("l_line"),
               @readable.Label("Cnsim_lD"),
               @readable.Prev,
-              @readable.Thm("AtMost2Sides", () => atmost2sides()),
+              @readable.Thm("AtMost2Sides", () => thm_store.get("AtMost2Sides")),
             ],
           ),
         ),
@@ -15414,7 +14394,7 @@ fn step_362() -> Unit raise {
             [
               @readable.Label("Distinct"),
               @readable.Label("CBE"),
-              @readable.Thm("SupplementaryAngles_DEF", () => supplementaryangles_def()),
+              @readable.Thm("SupplementaryAngles_DEF", () => thm_store.get("SupplementaryAngles_DEF")),
             ],
           ),
         ),
@@ -15426,7 +14406,7 @@ fn step_362() -> Unit raise {
             [
               @readable.Label("CBAsupplABD"),
               @readable.Prev,
-              @readable.Thm("SupplementUnique", () => supplementunique()),
+              @readable.Thm("SupplementUnique", () => thm_store.get("SupplementUnique")),
             ],
           ),
         ),
@@ -15441,7 +14421,7 @@ fn step_362() -> Unit raise {
               @readable.Label("Cnsim_lD"),
               @readable.Label("Dsim_lE"),
               @readable.Prev,
-              @readable.Thm("C4Uniqueness", () => c4uniqueness()),
+              @readable.Thm("C4Uniqueness", () => thm_store.get("C4Uniqueness")),
             ],
           ),
         ),
@@ -15453,9 +14433,9 @@ fn step_362() -> Unit raise {
             [
               @readable.Label("Distinct"),
               @readable.Prev,
-              @readable.Thm("EndpointInRay", () => endpointinray()),
-              @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-              @readable.Thm("IN_SING", () => @sets.in_sing()),
+              @readable.Thm("EndpointInRay", () => thm_store.get("EndpointInRay")),
+              @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+              @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
             ],
           ),
         ),
@@ -15466,20 +14446,14 @@ fn step_362() -> Unit raise {
             @readable.Prev,
             @readable.Thm(
               "OppositeRaysIntersect1pointHelp",
-              () => oppositeraysintersect1pointhelp(),
+              () => thm_store.get("OppositeRaysIntersect1pointHelp"),
             ),
-            @readable.Thm("B1'", () => b1_p()),
+            @readable.Thm("B1'", () => thm_store.get("B1'")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `EuclidPropositionI_14`
-pub fn euclidpropositioni_14() -> @kernel.Thm {
-  thm_store.get("EuclidPropositionI_14")
 }
 
 ///|
@@ -15498,7 +14472,7 @@ fn step_363() -> Unit raise {
             [
               @readable.Label("H1"),
               @readable.Label("H2"),
-              @readable.Thm("SupplementaryAngles_DEF", () => supplementaryangles_def()),
+              @readable.Thm("SupplementaryAngles_DEF", () => thm_store.get("SupplementaryAngles_DEF")),
             ],
           ),
         ),
@@ -15509,9 +14483,9 @@ fn step_363() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
               @readable.Label("H2"),
-              @readable.Thm("SupplementaryAngles_DEF", () => supplementaryangles_def()),
+              @readable.Thm("SupplementaryAngles_DEF", () => thm_store.get("SupplementaryAngles_DEF")),
             ],
           ),
         ),
@@ -15520,19 +14494,13 @@ fn step_363() -> Unit raise {
           [
             @readable.Label("AOBsupplBOA'"),
             @readable.Prev,
-            @readable.Thm("AngleSymmetry", () => anglesymmetry()),
-            @readable.Thm("SupplementUnique", () => supplementunique()),
+            @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
+            @readable.Thm("SupplementUnique", () => thm_store.get("SupplementUnique")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `VerticalAnglesCong`
-pub fn verticalanglescong() -> @kernel.Thm {
-  thm_store.get("VerticalAnglesCong")
 }
 
 ///|
@@ -15552,7 +14520,7 @@ fn step_364() -> Unit raise {
               @readable.Label("H1"),
               @readable.Thm(
                 "NonCollinearImpliesDistinct",
-                () => noncollinearimpliesdistinct(),
+                () => thm_store.get("NonCollinearImpliesDistinct"),
               ),
             ],
           ),
@@ -15563,7 +14531,7 @@ fn step_364() -> Unit raise {
           "l_line",
           @readable.by(
             @readable.fol,
-            [@readable.Label("Distinct"), @readable.Thm("I1", () => i1())],
+            [@readable.Label("Distinct"), @readable.Thm("I1", () => thm_store.get("I1"))],
           ),
         ),
         @readable.consider(
@@ -15572,7 +14540,7 @@ fn step_364() -> Unit raise {
           "m_line",
           @readable.by(
             @readable.fol,
-            [@readable.Label("Distinct"), @readable.Thm("I1", () => i1())],
+            [@readable.Label("Distinct"), @readable.Thm("I1", () => thm_store.get("I1"))],
           ),
         ),
         @readable.have(
@@ -15583,7 +14551,7 @@ fn step_364() -> Unit raise {
             [
               @readable.Label("m_line"),
               @readable.Label("H2"),
-              @readable.Thm("BetweenLinear", () => betweenlinear()),
+              @readable.Thm("BetweenLinear", () => thm_store.get("BetweenLinear")),
             ],
           ),
         ),
@@ -15595,7 +14563,7 @@ fn step_364() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("Distinct"),
-              @readable.Thm("MidpointExists", () => midpointexists()),
+              @readable.Thm("MidpointExists", () => thm_store.get("MidpointExists")),
             ],
           ),
         ),
@@ -15604,7 +14572,7 @@ fn step_364() -> Unit raise {
           "AECcol",
           @readable.by(
             @readable.fol,
-            [@readable.Prev, @readable.Thm("B1'", () => b1_p()), @readable.Label("H1")],
+            [@readable.Prev, @readable.Thm("B1'", () => thm_store.get("B1'")), @readable.Label("H1")],
           ),
         ),
         @readable.have(
@@ -15615,7 +14583,7 @@ fn step_364() -> Unit raise {
             [
               @readable.Label("l_line"),
               @readable.Label("AEC"),
-              @readable.Thm("BetweenLinear", () => betweenlinear()),
+              @readable.Thm("BetweenLinear", () => thm_store.get("BetweenLinear")),
             ],
           ),
         ),
@@ -15627,8 +14595,8 @@ fn step_364() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("AECcol"),
-              @readable.Thm("SEGMENT", () => segment()),
-              @readable.Thm("C1OppositeRay", () => c1oppositeray()),
+              @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
+              @readable.Thm("C1OppositeRay", () => thm_store.get("C1OppositeRay")),
             ],
           ),
         ),
@@ -15637,7 +14605,7 @@ fn step_364() -> Unit raise {
           "BEF'",
           @readable.by(
             @readable.fol,
-            [@readable.Label("BEF"), @readable.Thm("B1'", () => b1_p())],
+            [@readable.Label("BEF"), @readable.Thm("B1'", () => thm_store.get("B1'"))],
           ),
         ),
         @readable.have(
@@ -15648,10 +14616,10 @@ fn step_364() -> Unit raise {
             [
               @readable.Label("l_line"),
               @readable.Label("Distinct"),
-              @readable.Thm("I1", () => i1()),
-              @readable.Thm("Collinear_DEF", () => collinear_def()),
+              @readable.Thm("I1", () => thm_store.get("I1")),
+              @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
               @readable.Label("H1"),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -15665,8 +14633,8 @@ fn step_364() -> Unit raise {
               @readable.Label("l_line"),
               @readable.Label("El"),
               @readable.Label("notBl"),
-              @readable.Thm("NonCollinearRaa", () => noncollinearraa()),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("NonCollinearRaa", () => thm_store.get("NonCollinearRaa")),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
             ],
           ),
         ),
@@ -15677,8 +14645,8 @@ fn step_364() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
-              @readable.Thm("ANGLE", () => angle()),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
+              @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
             ],
           ),
         ),
@@ -15690,10 +14658,10 @@ fn step_364() -> Unit raise {
             [
               @readable.Label("AEBncol"),
               @readable.Label("BEF'"),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
               @readable.Thm(
                 "NoncollinearityExtendsToLine",
-                () => noncollinearityextendstoline(),
+                () => thm_store.get("NoncollinearityExtendsToLine"),
               ),
             ],
           ),
@@ -15706,9 +14674,9 @@ fn step_364() -> Unit raise {
             [
               @readable.Label("AEBncol"),
               @readable.Label("AEC"),
-              @readable.Thm("B1'", () => b1_p()),
+              @readable.Thm("B1'", () => thm_store.get("B1'")),
               @readable.Label("BEF"),
-              @readable.Thm("VerticalAnglesCong", () => verticalanglescong()),
+              @readable.Thm("VerticalAnglesCong", () => thm_store.get("VerticalAnglesCong")),
             ],
           ),
         ),
@@ -15719,12 +14687,12 @@ fn step_364() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("AEC"),
-              @readable.Thm("SegmentSymmetry", () => segmentsymmetry()),
+              @readable.Thm("SegmentSymmetry", () => thm_store.get("SegmentSymmetry")),
               @readable.Label("AECcol"),
               @readable.Label("BEF'"),
-              @readable.Thm("SEGMENT", () => segment()),
+              @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
               @readable.Label("BEF"),
-              @readable.Thm("C2Symmetric", () => c2symmetric()),
+              @readable.Thm("C2Symmetric", () => thm_store.get("C2Symmetric")),
             ],
           ),
         ),
@@ -15738,8 +14706,8 @@ fn step_364() -> Unit raise {
               @readable.Label("CEFncol"),
               @readable.Prev,
               @readable.Label("BEAeqFEC"),
-              @readable.Thm("AngleSymmetry", () => anglesymmetry()),
-              @readable.Thm("SAS", () => sas()),
+              @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
+              @readable.Thm("SAS", () => thm_store.get("SAS")),
             ],
           ),
         ),
@@ -15750,7 +14718,7 @@ fn step_364() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("TriangleCong_DEF", () => trianglecong_def()),
+              @readable.Thm("TriangleCong_DEF", () => thm_store.get("TriangleCong_DEF")),
             ],
           ),
         ),
@@ -15762,11 +14730,11 @@ fn step_364() -> Unit raise {
             [
               @readable.Label("AEBncol"),
               @readable.Label("H2"),
-              @readable.Thm("B1'", () => b1_p()),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("B1'", () => thm_store.get("B1'")),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
               @readable.Thm(
                 "NoncollinearityExtendsToLine",
-                () => noncollinearityextendstoline(),
+                () => thm_store.get("NoncollinearityExtendsToLine"),
               ),
             ],
           ),
@@ -15779,10 +14747,10 @@ fn step_364() -> Unit raise {
             [
               @readable.Label("l_line"),
               @readable.Label("El"),
-              @readable.Thm("Collinear_DEF", () => collinear_def()),
+              @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
               @readable.Label("CEFncol"),
               @readable.Prev,
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -15793,11 +14761,11 @@ fn step_364() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("BEF"),
-              @readable.Thm("IntervalRayEZ", () => intervalrayez()),
+              @readable.Thm("IntervalRayEZ", () => thm_store.get("IntervalRayEZ")),
               @readable.Label("m_line"),
-              @readable.Thm("Collinear_DEF", () => collinear_def()),
+              @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
               @readable.Label("AEBncol"),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -15809,7 +14777,7 @@ fn step_364() -> Unit raise {
             [
               @readable.Label("m_line"),
               @readable.Prev,
-              @readable.Thm("RaySameSide", () => raysameside()),
+              @readable.Thm("RaySameSide", () => thm_store.get("RaySameSide")),
             ],
           ),
         ),
@@ -15823,7 +14791,7 @@ fn step_364() -> Unit raise {
               @readable.Label("l_line"),
               @readable.Label("BEF"),
               @readable.Label("H2"),
-              @readable.Thm("SameSide_DEF", () => sameside_def()),
+              @readable.Thm("SameSide_DEF", () => thm_store.get("SameSide_DEF")),
             ],
           ),
         ),
@@ -15837,7 +14805,7 @@ fn step_364() -> Unit raise {
               @readable.Label("notBl"),
               @readable.Label("notFl"),
               @readable.Prev,
-              @readable.Thm("AtMost2Sides", () => atmost2sides()),
+              @readable.Thm("AtMost2Sides", () => thm_store.get("AtMost2Sides")),
             ],
           ),
         ),
@@ -15855,7 +14823,7 @@ fn step_364() -> Unit raise {
               @readable.Label("notFl"),
               @readable.Label("Fsim_mE"),
               @readable.Prev,
-              @readable.Thm("IN_InteriorAngle", () => in_interiorangle()),
+              @readable.Thm("IN_InteriorAngle", () => thm_store.get("IN_InteriorAngle")),
             ],
           ),
         ),
@@ -15869,8 +14837,8 @@ fn step_364() -> Unit raise {
               @readable.Label("ECDncol"),
               @readable.Prev,
               @readable.Label("BAEeqFCE"),
-              @readable.Thm("AngleSymmetry", () => anglesymmetry()),
-              @readable.Thm("AngleOrdering_DEF", () => angleordering_def()),
+              @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
+              @readable.Thm("AngleOrdering_DEF", () => thm_store.get("AngleOrdering_DEF")),
             ],
           ),
         ),
@@ -15881,8 +14849,8 @@ fn step_364() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("AEC"),
-              @readable.Thm("B1'", () => b1_p()),
-              @readable.Thm("IntervalRay", () => intervalray()),
+              @readable.Thm("B1'", () => thm_store.get("B1'")),
+              @readable.Thm("IntervalRay", () => thm_store.get("IntervalRay")),
             ],
           ),
         ),
@@ -15894,23 +14862,17 @@ fn step_364() -> Unit raise {
             [
               @readable.Label("BAElessECD"),
               @readable.Prev,
-              @readable.Thm("Angle_DEF", () => angle_def()),
+              @readable.Thm("Angle_DEF", () => thm_store.get("Angle_DEF")),
             ],
           ),
         ),
         @readable.by(
           @readable.fol,
-          [@readable.Prev, @readable.Thm("AngleSymmetry", () => anglesymmetry())],
+          [@readable.Prev, @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry"))],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `EuclidPropositionI_16`
-pub fn euclidpropositioni_16() -> @kernel.Thm {
-  thm_store.get("EuclidPropositionI_16")
 }
 
 ///|
@@ -15928,8 +14890,8 @@ fn step_367() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H2"),
-              @readable.Thm("BetweenLinear", () => betweenlinear()),
-              @readable.Thm("B1'", () => b1_p()),
+              @readable.Thm("BetweenLinear", () => thm_store.get("BetweenLinear")),
+              @readable.Thm("B1'", () => thm_store.get("B1'")),
             ],
           ),
         ),
@@ -15940,10 +14902,10 @@ fn step_367() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
               @readable.Thm(
                 "NonCollinearImpliesDistinct",
-                () => noncollinearimpliesdistinct(),
+                () => thm_store.get("NonCollinearImpliesDistinct"),
               ),
             ],
           ),
@@ -15954,7 +14916,7 @@ fn step_367() -> Unit raise {
           "ACE",
           @readable.by(
             @readable.fol,
-            [@readable.Prev, @readable.Thm("B2'", () => b2_p())],
+            [@readable.Prev, @readable.Thm("B2'", () => thm_store.get("B2'"))],
           ),
         ),
         @readable.have(
@@ -15962,7 +14924,7 @@ fn step_367() -> Unit raise {
           "ACE'",
           @readable.by(
             @readable.fol,
-            [@readable.Prev, @readable.Thm("B1'", () => b1_p())],
+            [@readable.Prev, @readable.Thm("B1'", () => thm_store.get("B1'"))],
           ),
         ),
         @readable.have(
@@ -15972,12 +14934,12 @@ fn step_367() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
               @readable.Label("H2'"),
               @readable.Prev,
               @readable.Thm(
                 "NoncollinearityExtendsToLine",
-                () => noncollinearityextendstoline(),
+                () => thm_store.get("NoncollinearityExtendsToLine"),
               ),
             ],
           ),
@@ -15990,7 +14952,7 @@ fn step_367() -> Unit raise {
             [
               @readable.Label("BACncol"),
               @readable.Label("ACE"),
-              @readable.Thm("EuclidPropositionI_16", () => euclidpropositioni_16()),
+              @readable.Thm("EuclidPropositionI_16", () => thm_store.get("EuclidPropositionI_16")),
             ],
           ),
         ),
@@ -16003,7 +14965,7 @@ fn step_367() -> Unit raise {
               @readable.Label("DCEncol"),
               @readable.Label("ACE'"),
               @readable.Label("H2'"),
-              @readable.Thm("VerticalAnglesCong", () => verticalanglescong()),
+              @readable.Thm("VerticalAnglesCong", () => thm_store.get("VerticalAnglesCong")),
             ],
           ),
         ),
@@ -16012,20 +14974,14 @@ fn step_367() -> Unit raise {
           [
             @readable.Label("ABClessECB"),
             @readable.Label("DCEncol"),
-            @readable.Thm("ANGLE", () => angle()),
+            @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
             @readable.Prev,
-            @readable.Thm("AngleTrichotomy2", () => angletrichotomy2()),
+            @readable.Thm("AngleTrichotomy2", () => thm_store.get("AngleTrichotomy2")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `ExteriorAngle`
-pub fn exteriorangle() -> @kernel.Thm {
-  thm_store.get("ExteriorAngle")
 }
 
 ///|
@@ -16043,7 +14999,7 @@ fn step_369() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H2"),
-              @readable.Thm("SupplementImpliesAngle", () => supplementimpliesangle()),
+              @readable.Thm("SupplementImpliesAngle", () => thm_store.get("SupplementImpliesAngle")),
             ],
           ),
         ),
@@ -16056,7 +15012,7 @@ fn step_369() -> Unit raise {
               @readable.Label("H1"),
               @readable.Thm(
                 "NonCollinearImpliesDistinct",
-                () => noncollinearimpliesdistinct(),
+                () => thm_store.get("NonCollinearImpliesDistinct"),
               ),
             ],
           ),
@@ -16068,7 +15024,7 @@ fn step_369() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
             ],
           ),
         ),
@@ -16078,7 +15034,7 @@ fn step_369() -> Unit raise {
           "ACD",
           @readable.by(
             @readable.fol,
-            [@readable.Label("Distinct"), @readable.Thm("B2'", () => b2_p())],
+            [@readable.Label("Distinct"), @readable.Thm("B2'", () => thm_store.get("B2'"))],
           ),
         ),
         @readable.have(
@@ -16089,7 +15045,7 @@ fn step_369() -> Unit raise {
             [
               @readable.Label("BACncol"),
               @readable.Label("ACD"),
-              @readable.Thm("EuclidPropositionI_16", () => euclidpropositioni_16()),
+              @readable.Thm("EuclidPropositionI_16", () => thm_store.get("EuclidPropositionI_16")),
             ],
           ),
         ),
@@ -16101,10 +15057,10 @@ fn step_369() -> Unit raise {
             [
               @readable.Prev,
               @readable.Label("H1"),
-              @readable.Thm("AngleSymmetry", () => anglesymmetry()),
+              @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
               @readable.Label("BACncol"),
               @readable.Label("ACD"),
-              @readable.Thm("SupplementaryAngles_DEF", () => supplementaryangles_def()),
+              @readable.Thm("SupplementaryAngles_DEF", () => thm_store.get("SupplementaryAngles_DEF")),
             ],
           ),
         ),
@@ -16116,7 +15072,7 @@ fn step_369() -> Unit raise {
             [
               @readable.Label("H2"),
               @readable.Prev,
-              @readable.Thm("SupplementUnique", () => supplementunique()),
+              @readable.Thm("SupplementUnique", () => thm_store.get("SupplementUnique")),
             ],
           ),
         ),
@@ -16125,21 +15081,15 @@ fn step_369() -> Unit raise {
           [
             @readable.Label("ABClessDCB"),
             @readable.Label("H1"),
-            @readable.Thm("AngleSymmetry", () => anglesymmetry()),
+            @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
             @readable.Label("anggamma"),
             @readable.Prev,
-            @readable.Thm("AngleTrichotomy2", () => angletrichotomy2()),
+            @readable.Thm("AngleTrichotomy2", () => thm_store.get("AngleTrichotomy2")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `EuclidPropositionI_17`
-pub fn euclidpropositioni_17() -> @kernel.Thm {
-  thm_store.get("EuclidPropositionI_17")
 }
 
 ///|
@@ -16159,7 +15109,7 @@ fn step_370() -> Unit raise {
               @readable.Label("H1"),
               @readable.Thm(
                 "NonCollinearImpliesDistinct",
-                () => noncollinearimpliesdistinct(),
+                () => thm_store.get("NonCollinearImpliesDistinct"),
               ),
             ],
           ),
@@ -16172,9 +15122,9 @@ fn step_370() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("Distinct"),
-              @readable.Thm("SEGMENT", () => segment()),
+              @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
               @readable.Label("H2"),
-              @readable.Thm("SegmentOrderingUse", () => segmentorderinguse()),
+              @readable.Thm("SegmentOrderingUse", () => thm_store.get("SegmentOrderingUse")),
             ],
           ),
         ),
@@ -16185,8 +15135,8 @@ fn step_370() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("B1'", () => b1_p()),
-              @readable.Thm("IntervalRay", () => intervalray()),
+              @readable.Thm("B1'", () => thm_store.get("B1'")),
+              @readable.Thm("IntervalRay", () => thm_store.get("IntervalRay")),
             ],
           ),
         ),
@@ -16197,9 +15147,9 @@ fn step_370() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
               @readable.Label("ADB"),
-              @readable.Thm("ConverseCrossbar", () => conversecrossbar()),
+              @readable.Thm("ConverseCrossbar", () => thm_store.get("ConverseCrossbar")),
             ],
           ),
         ),
@@ -16210,11 +15160,11 @@ fn step_370() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
               @readable.Label("ADB'"),
               @readable.Thm(
                 "NoncollinearityExtendsToLine",
-                () => noncollinearityextendstoline(),
+                () => thm_store.get("NoncollinearityExtendsToLine"),
               ),
             ],
           ),
@@ -16227,9 +15177,9 @@ fn step_370() -> Unit raise {
             [
               @readable.Label("ADB'"),
               @readable.Label("Distinct"),
-              @readable.Thm("SEGMENT", () => segment()),
+              @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
               @readable.Label("ADB"),
-              @readable.Thm("C2Symmetric", () => c2symmetric()),
+              @readable.Thm("C2Symmetric", () => thm_store.get("C2Symmetric")),
             ],
           ),
         ),
@@ -16241,8 +15191,8 @@ fn step_370() -> Unit raise {
             [
               @readable.Label("DACncol"),
               @readable.Prev,
-              @readable.Thm("IsoscelesCongBaseAngles", () => isoscelescongbaseangles()),
-              @readable.Thm("AngleSymmetry", () => anglesymmetry()),
+              @readable.Thm("IsoscelesCongBaseAngles", () => thm_store.get("IsoscelesCongBaseAngles")),
+              @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
             ],
           ),
         ),
@@ -16253,11 +15203,11 @@ fn step_370() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("DACncol"),
-              @readable.Thm("ANGLE", () => angle()),
+              @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
               @readable.Label("H1"),
               @readable.Label("DintACB"),
               @readable.Prev,
-              @readable.Thm("AngleOrdering_DEF", () => angleordering_def()),
+              @readable.Thm("AngleOrdering_DEF", () => thm_store.get("AngleOrdering_DEF")),
             ],
           ),
         ),
@@ -16268,9 +15218,9 @@ fn step_370() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("DACncol"),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
               @readable.Label("ADB'"),
-              @readable.Thm("SupplementaryAngles_DEF", () => supplementaryangles_def()),
+              @readable.Thm("SupplementaryAngles_DEF", () => thm_store.get("SupplementaryAngles_DEF")),
             ],
           ),
         ),
@@ -16282,7 +15232,7 @@ fn step_370() -> Unit raise {
             [
               @readable.Label("DACncol"),
               @readable.Prev,
-              @readable.Thm("EuclidPropositionI_17", () => euclidpropositioni_17()),
+              @readable.Thm("EuclidPropositionI_17", () => thm_store.get("EuclidPropositionI_17")),
             ],
           ),
         ),
@@ -16294,7 +15244,7 @@ fn step_370() -> Unit raise {
             [
               @readable.Prev,
               @readable.Label("CDAlessACB"),
-              @readable.Thm("AngleOrderTransitivity", () => angleordertransitivity()),
+              @readable.Thm("AngleOrderTransitivity", () => thm_store.get("AngleOrderTransitivity")),
             ],
           ),
         ),
@@ -16303,19 +15253,13 @@ fn step_370() -> Unit raise {
           [
             @readable.Prev,
             @readable.Label("ADB'"),
-            @readable.Thm("Angle_DEF", () => angle_def()),
-            @readable.Thm("AngleSymmetry", () => anglesymmetry()),
+            @readable.Thm("Angle_DEF", () => thm_store.get("Angle_DEF")),
+            @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `EuclidPropositionI_18`
-pub fn euclidpropositioni_18() -> @kernel.Thm {
-  thm_store.get("EuclidPropositionI_18")
 }
 
 ///|
@@ -16333,7 +15277,7 @@ fn step_372() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
             ],
           ),
         ),
@@ -16346,7 +15290,7 @@ fn step_372() -> Unit raise {
               @readable.Label("H1"),
               @readable.Thm(
                 "NonCollinearImpliesDistinct",
-                () => noncollinearimpliesdistinct(),
+                () => thm_store.get("NonCollinearImpliesDistinct"),
               ),
             ],
           ),
@@ -16363,9 +15307,9 @@ fn step_372() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("Distinct"),
-              @readable.Thm("SEGMENT", () => segment()),
+              @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
               @readable.Prev,
-              @readable.Thm("SegmentTrichotomy", () => segmenttrichotomy()),
+              @readable.Thm("SegmentTrichotomy", () => thm_store.get("SegmentTrichotomy")),
             ],
           ),
         ),
@@ -16388,7 +15332,7 @@ fn step_372() -> Unit raise {
                       @readable.Prev,
                       @readable.Thm(
                         "IsoscelesCongBaseAngles",
-                        () => isoscelescongbaseangles(),
+                        () => thm_store.get("IsoscelesCongBaseAngles"),
                       ),
                     ],
                   ),
@@ -16397,9 +15341,9 @@ fn step_372() -> Unit raise {
                   @readable.fol,
                   [
                     @readable.Prev,
-                    @readable.Thm("AngleSymmetry", () => anglesymmetry()),
+                    @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
                     @readable.Label("H2"),
-                    @readable.Thm("AngleTrichotomy1", () => angletrichotomy1()),
+                    @readable.Thm("AngleTrichotomy1", () => thm_store.get("AngleTrichotomy1")),
                   ],
                 ),
               ],
@@ -16416,7 +15360,7 @@ fn step_372() -> Unit raise {
                       @readable.Prev,
                       @readable.Thm(
                         "EuclidPropositionI_18",
-                        () => euclidpropositioni_18(),
+                        () => thm_store.get("EuclidPropositionI_18"),
                       ),
                     ],
                   ),
@@ -16426,11 +15370,11 @@ fn step_372() -> Unit raise {
                   [
                     @readable.Label("H1"),
                     @readable.Label("BACncol"),
-                    @readable.Thm("ANGLE", () => angle()),
+                    @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
                     @readable.Prev,
-                    @readable.Thm("AngleSymmetry", () => anglesymmetry()),
+                    @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
                     @readable.Label("H2"),
-                    @readable.Thm("AngleTrichotomy", () => angletrichotomy()),
+                    @readable.Thm("AngleTrichotomy", () => thm_store.get("AngleTrichotomy")),
                   ],
                 ),
               ],
@@ -16440,12 +15384,6 @@ fn step_372() -> Unit raise {
       ),
     ),
   ))
-}
-
-///|
-/// `EuclidPropositionI_19`
-pub fn euclidpropositioni_19() -> @kernel.Thm {
-  thm_store.get("EuclidPropositionI_19")
 }
 
 ///|
@@ -16463,8 +15401,8 @@ fn step_375() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H2"),
-              @readable.Thm("B1'", () => b1_p()),
-              @readable.Thm("IntervalRay", () => intervalray()),
+              @readable.Thm("B1'", () => thm_store.get("B1'")),
+              @readable.Thm("IntervalRay", () => thm_store.get("IntervalRay")),
             ],
           ),
         ),
@@ -16475,11 +15413,11 @@ fn step_375() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
               @readable.Label("BAD'"),
               @readable.Thm(
                 "NoncollinearityExtendsToLine",
-                () => noncollinearityextendstoline(),
+                () => thm_store.get("NoncollinearityExtendsToLine"),
               ),
             ],
           ),
@@ -16491,11 +15429,11 @@ fn step_375() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
               @readable.Label("BAD'"),
               @readable.Thm(
                 "NoncollinearityExtendsToLine",
-                () => noncollinearityextendstoline(),
+                () => thm_store.get("NoncollinearityExtendsToLine"),
               ),
             ],
           ),
@@ -16507,8 +15445,8 @@ fn step_375() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("CADncol"),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
-              @readable.Thm("ANGLE", () => angle()),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
+              @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
             ],
           ),
         ),
@@ -16519,9 +15457,9 @@ fn step_375() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("CADncol"),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
               @readable.Label("H2"),
-              @readable.Thm("IsoscelesCongBaseAngles", () => isoscelescongbaseangles()),
+              @readable.Thm("IsoscelesCongBaseAngles", () => thm_store.get("IsoscelesCongBaseAngles")),
             ],
           ),
         ),
@@ -16533,7 +15471,7 @@ fn step_375() -> Unit raise {
             [
               @readable.Label("DCBncol"),
               @readable.Label("BAD'"),
-              @readable.Thm("ConverseCrossbar", () => conversecrossbar()),
+              @readable.Thm("ConverseCrossbar", () => thm_store.get("ConverseCrossbar")),
             ],
           ),
         ),
@@ -16547,7 +15485,7 @@ fn step_375() -> Unit raise {
               @readable.Label("DCBncol"),
               @readable.Prev,
               @readable.Label("CDAeqDCA"),
-              @readable.Thm("AngleOrdering_DEF", () => angleordering_def()),
+              @readable.Thm("AngleOrdering_DEF", () => thm_store.get("AngleOrdering_DEF")),
             ],
           ),
         ),
@@ -16559,8 +15497,8 @@ fn step_375() -> Unit raise {
             [
               @readable.Prev,
               @readable.Label("BAD'"),
-              @readable.Thm("Angle_DEF", () => angle_def()),
-              @readable.Thm("AngleSymmetry", () => anglesymmetry()),
+              @readable.Thm("Angle_DEF", () => thm_store.get("Angle_DEF")),
+              @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
             ],
           ),
         ),
@@ -16569,18 +15507,12 @@ fn step_375() -> Unit raise {
           [
             @readable.Label("DCBncol"),
             @readable.Prev,
-            @readable.Thm("EuclidPropositionI_19", () => euclidpropositioni_19()),
+            @readable.Thm("EuclidPropositionI_19", () => thm_store.get("EuclidPropositionI_19")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `EuclidPropositionI_20`
-pub fn euclidpropositioni_20() -> @kernel.Thm {
-  thm_store.get("EuclidPropositionI_20")
 }
 
 ///|
@@ -16600,7 +15532,7 @@ fn step_377() -> Unit raise {
               @readable.Label("H1"),
               @readable.Thm(
                 "NonCollinearImpliesDistinct",
-                () => noncollinearimpliesdistinct(),
+                () => thm_store.get("NonCollinearImpliesDistinct"),
               ),
             ],
           ),
@@ -16612,8 +15544,8 @@ fn step_377() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H2"),
-              @readable.Thm("IN_InteriorTriangle", () => in_interiortriangle()),
-              @readable.Thm("InteriorAngleSymmetry", () => interioranglesymmetry()),
+              @readable.Thm("IN_InteriorTriangle", () => thm_store.get("IN_InteriorTriangle")),
+              @readable.Thm("InteriorAngleSymmetry", () => thm_store.get("InteriorAngleSymmetry")),
             ],
           ),
         ),
@@ -16623,7 +15555,7 @@ fn step_377() -> Unit raise {
           "BEC",
           @readable.by(
             @readable.fol,
-            [@readable.Prev, @readable.Thm("Crossbar_THM", () => crossbar_thm())],
+            [@readable.Prev, @readable.Thm("Crossbar_THM", () => thm_store.get("Crossbar_THM"))],
           ),
         ),
         @readable.have(
@@ -16633,10 +15565,10 @@ fn step_377() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("B1'", () => b1_p()),
-              @readable.Thm("IN_Ray", () => in_ray()),
-              @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-              @readable.Thm("IN_SING", () => @sets.in_sing()),
+              @readable.Thm("B1'", () => thm_store.get("B1'")),
+              @readable.Thm("IN_Ray", () => thm_store.get("IN_Ray")),
+              @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+              @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
             ],
           ),
         ),
@@ -16647,8 +15579,8 @@ fn step_377() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("BEC"),
-              @readable.Thm("IntervalRay", () => intervalray()),
-              @readable.Thm("IntervalRayEZ", () => intervalrayez()),
+              @readable.Thm("IntervalRay", () => thm_store.get("IntervalRay")),
+              @readable.Thm("IntervalRayEZ", () => thm_store.get("IntervalRayEZ")),
             ],
           ),
         ),
@@ -16660,8 +15592,8 @@ fn step_377() -> Unit raise {
             [
               @readable.Label("DintTri"),
               @readable.Prev,
-              @readable.Thm("InteriorAngleSymmetry", () => interioranglesymmetry()),
-              @readable.Thm("InteriorWellDefined", () => interiorwelldefined()),
+              @readable.Thm("InteriorAngleSymmetry", () => thm_store.get("InteriorAngleSymmetry")),
+              @readable.Thm("InteriorWellDefined", () => thm_store.get("InteriorWellDefined")),
             ],
           ),
         ),
@@ -16675,7 +15607,7 @@ fn step_377() -> Unit raise {
               @readable.Prev,
               @readable.Thm(
                 "AlternateConverseCrossbar",
-                () => alternateconversecrossbar(),
+                () => thm_store.get("AlternateConverseCrossbar"),
               ),
             ],
           ),
@@ -16687,8 +15619,8 @@ fn step_377() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("B1'", () => b1_p()),
-              @readable.Thm("IntervalRay", () => intervalray()),
+              @readable.Thm("B1'", () => thm_store.get("B1'")),
+              @readable.Thm("IntervalRay", () => thm_store.get("IntervalRay")),
             ],
           ),
         ),
@@ -16699,10 +15631,10 @@ fn step_377() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("DintABE"),
-              @readable.Thm("IN_InteriorAngle", () => in_interiorangle()),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("IN_InteriorAngle", () => thm_store.get("IN_InteriorAngle")),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
               @readable.Label("DintTri"),
-              @readable.Thm("InteriorEZHelp", () => interiorezhelp()),
+              @readable.Thm("InteriorEZHelp", () => thm_store.get("InteriorEZHelp")),
             ],
           ),
         ),
@@ -16713,11 +15645,11 @@ fn step_377() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
               @readable.Label("BEC'"),
               @readable.Thm(
                 "NoncollinearityExtendsToLine",
-                () => noncollinearityextendstoline(),
+                () => thm_store.get("NoncollinearityExtendsToLine"),
               ),
             ],
           ),
@@ -16730,8 +15662,8 @@ fn step_377() -> Unit raise {
             [
               @readable.Label("ABEncol"),
               @readable.Label("BEC"),
-              @readable.Thm("ExteriorAngle", () => exteriorangle()),
-              @readable.Thm("AngleSymmetry", () => anglesymmetry()),
+              @readable.Thm("ExteriorAngle", () => thm_store.get("ExteriorAngle")),
+              @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
             ],
           ),
         ),
@@ -16744,7 +15676,7 @@ fn step_377() -> Unit raise {
               @readable.Prev,
               @readable.Label("rBErBC"),
               @readable.Label("rEDrEA"),
-              @readable.Thm("Angle_DEF", () => angle_def()),
+              @readable.Thm("Angle_DEF", () => thm_store.get("Angle_DEF")),
             ],
           ),
         ),
@@ -16756,8 +15688,8 @@ fn step_377() -> Unit raise {
             [
               @readable.Label("EDCncol"),
               @readable.Label("ADE"),
-              @readable.Thm("B1'", () => b1_p()),
-              @readable.Thm("ExteriorAngle", () => exteriorangle()),
+              @readable.Thm("B1'", () => thm_store.get("B1'")),
+              @readable.Thm("ExteriorAngle", () => thm_store.get("ExteriorAngle")),
             ],
           ),
         ),
@@ -16766,18 +15698,12 @@ fn step_377() -> Unit raise {
           [
             @readable.Label("ABClessAEC"),
             @readable.Prev,
-            @readable.Thm("AngleOrderTransitivity", () => angleordertransitivity()),
+            @readable.Thm("AngleOrderTransitivity", () => thm_store.get("AngleOrderTransitivity")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `EuclidPropositionI_21`
-pub fn euclidpropositioni_21() -> @kernel.Thm {
-  thm_store.get("EuclidPropositionI_21")
 }
 
 ///|
@@ -16796,7 +15722,7 @@ fn step_379() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("AngleOrdering_DEF", () => angleordering_def()),
+              @readable.Thm("AngleOrdering_DEF", () => thm_store.get("AngleOrdering_DEF")),
             ],
           ),
         ),
@@ -16805,7 +15731,7 @@ fn step_379() -> Unit raise {
           "",
           @readable.by(
             @readable.fol,
-            [@readable.Prev, @readable.Thm("InteriorEZHelp", () => interiorezhelp())],
+            [@readable.Prev, @readable.Thm("InteriorEZHelp", () => thm_store.get("InteriorEZHelp"))],
           ),
         ),
         @readable.have(
@@ -16817,8 +15743,8 @@ fn step_379() -> Unit raise {
               @readable.Label("H1"),
               @readable.Label("H1'"),
               @readable.Prev,
-              @readable.Thm("ANGLE", () => angle()),
-              @readable.Thm("C5Transitive", () => c5transitive()),
+              @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
+              @readable.Thm("C5Transitive", () => thm_store.get("C5Transitive")),
             ],
           ),
         ),
@@ -16828,18 +15754,12 @@ fn step_379() -> Unit raise {
             @readable.Label("H1"),
             @readable.Label("H1'"),
             @readable.Prev,
-            @readable.Thm("AngleOrdering_DEF", () => angleordering_def()),
+            @readable.Thm("AngleOrdering_DEF", () => thm_store.get("AngleOrdering_DEF")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `AngleTrichotomy3`
-pub fn angletrichotomy3() -> @kernel.Thm {
-  thm_store.get("AngleTrichotomy3")
 }
 
 ///|
@@ -16857,10 +15777,10 @@ fn step_380() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
               @readable.Thm(
                 "NonCollinearImpliesDistinct",
-                () => noncollinearimpliesdistinct(),
+                () => thm_store.get("NonCollinearImpliesDistinct"),
               ),
             ],
           ),
@@ -16872,8 +15792,8 @@ fn step_380() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H2"),
-              @readable.Thm("IntervalRay", () => intervalray()),
-              @readable.Thm("B1'", () => b1_p()),
+              @readable.Thm("IntervalRay", () => thm_store.get("IntervalRay")),
+              @readable.Thm("B1'", () => thm_store.get("B1'")),
             ],
           ),
         ),
@@ -16892,7 +15812,7 @@ fn step_380() -> Unit raise {
                     @readable.Label("H1'"),
                     @readable.Thm(
                       "EuclidPropositionI_18",
-                      () => euclidpropositioni_18(),
+                      () => thm_store.get("EuclidPropositionI_18"),
                     ),
                   ],
                 ),
@@ -16904,9 +15824,9 @@ fn step_380() -> Unit raise {
                   @readable.fol,
                   [
                     @readable.Label("H1'"),
-                    @readable.Thm("SEGMENT", () => segment()),
+                    @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
                     @readable.Prev,
-                    @readable.Thm("C2Symmetric", () => c2symmetric()),
+                    @readable.Thm("C2Symmetric", () => thm_store.get("C2Symmetric")),
                   ],
                 ),
               ),
@@ -16917,9 +15837,9 @@ fn step_380() -> Unit raise {
                   @readable.Prev,
                   @readable.Thm(
                     "IsoscelesCongBaseAngles",
-                    () => isoscelescongbaseangles(),
+                    () => thm_store.get("IsoscelesCongBaseAngles"),
                   ),
-                  @readable.Thm("AngleSymmetry", () => anglesymmetry()),
+                  @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
                 ],
               ),
             ],
@@ -16933,7 +15853,7 @@ fn step_380() -> Unit raise {
             [
               @readable.Prev,
               @readable.Label("equal_rays"),
-              @readable.Thm("Angle_DEF", () => angle_def()),
+              @readable.Thm("Angle_DEF", () => thm_store.get("Angle_DEF")),
             ],
           ),
         ),
@@ -16942,7 +15862,7 @@ fn step_380() -> Unit raise {
           "BCOlessOAB",
           @readable.by(
             @readable.fol,
-            [@readable.Prev, @readable.Thm("AngleSymmetry", () => anglesymmetry())],
+            [@readable.Prev, @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry"))],
           ),
         ),
         @readable.have(
@@ -16952,12 +15872,12 @@ fn step_380() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
               @readable.Label("H2"),
-              @readable.Thm("B1'", () => b1_p()),
+              @readable.Thm("B1'", () => thm_store.get("B1'")),
               @readable.Thm(
                 "NoncollinearityExtendsToLine",
-                () => noncollinearityextendstoline(),
+                () => thm_store.get("NoncollinearityExtendsToLine"),
               ),
             ],
           ),
@@ -16970,7 +15890,7 @@ fn step_380() -> Unit raise {
             [
               @readable.Prev,
               @readable.Label("H2"),
-              @readable.Thm("ExteriorAngle", () => exteriorangle()),
+              @readable.Thm("ExteriorAngle", () => thm_store.get("ExteriorAngle")),
             ],
           ),
         ),
@@ -16982,11 +15902,11 @@ fn step_380() -> Unit raise {
             [
               @readable.Label("BCOlessOAB"),
               @readable.Prev,
-              @readable.Thm("AngleOrderTransitivity", () => angleordertransitivity()),
+              @readable.Thm("AngleOrderTransitivity", () => thm_store.get("AngleOrderTransitivity")),
               @readable.Label("OABncol"),
-              @readable.Thm("ANGLE", () => angle()),
+              @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
               @readable.Prev,
-              @readable.Thm("AngleTrichotomy3", () => angletrichotomy3()),
+              @readable.Thm("AngleTrichotomy3", () => thm_store.get("AngleTrichotomy3")),
             ],
           ),
         ),
@@ -16995,19 +15915,13 @@ fn step_380() -> Unit raise {
           [
             @readable.Label("OABncol"),
             @readable.Prev,
-            @readable.Thm("AngleSymmetry", () => anglesymmetry()),
-            @readable.Thm("EuclidPropositionI_19", () => euclidpropositioni_19()),
+            @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
+            @readable.Thm("EuclidPropositionI_19", () => thm_store.get("EuclidPropositionI_19")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `InteriorCircleConvexHelp`
-pub fn interiorcircleconvexhelp() -> @kernel.Thm {
-  thm_store.get("InteriorCircleConvexHelp")
 }
 
 ///|
@@ -17023,7 +15937,7 @@ fn step_382() -> Unit raise {
           "H2'",
           @readable.by(
             @readable.fol,
-            [@readable.Label("H2"), @readable.Thm("B1'", () => b1_p())],
+            [@readable.Label("H2"), @readable.Thm("B1'", () => thm_store.get("B1'"))],
           ),
         ),
         @readable.have(
@@ -17034,7 +15948,7 @@ fn step_382() -> Unit raise {
             [
               @readable.Label("H3"),
               @readable.Label("H1"),
-              @readable.Thm("IN_InteriorCircle", () => in_interiorcircle()),
+              @readable.Thm("IN_InteriorCircle", () => thm_store.get("IN_InteriorCircle")),
             ],
           ),
         ),
@@ -17055,7 +15969,7 @@ fn step_382() -> Unit raise {
                     [
                       @readable.Prev,
                       @readable.Label("H2"),
-                      @readable.Thm("B1'", () => b1_p()),
+                      @readable.Thm("B1'", () => thm_store.get("B1'")),
                     ],
                   ),
                 ),
@@ -17066,10 +15980,10 @@ fn step_382() -> Unit raise {
                     @readable.fol,
                     [
                       @readable.Prev,
-                      @readable.Thm("B1'", () => b1_p()),
-                      @readable.Thm("SEGMENT", () => segment()),
-                      @readable.Thm("C2Reflexive", () => c2reflexive()),
-                      @readable.Thm("SegmentOrdering_DEF", () => segmentordering_def()),
+                      @readable.Thm("B1'", () => thm_store.get("B1'")),
+                      @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
+                      @readable.Thm("C2Reflexive", () => thm_store.get("C2Reflexive")),
+                      @readable.Thm("SegmentOrdering_DEF", () => thm_store.get("SegmentOrdering_DEF")),
                     ],
                   ),
                 ),
@@ -17083,7 +15997,7 @@ fn step_382() -> Unit raise {
                       @readable.Label("ACintOR"),
                       @readable.Thm(
                         "SegmentOrderTransitivity",
-                        () => segmentordertransitivity(),
+                        () => thm_store.get("SegmentOrderTransitivity"),
                       ),
                     ],
                   ),
@@ -17093,7 +16007,7 @@ fn step_382() -> Unit raise {
                   [
                     @readable.Prev,
                     @readable.Label("H1"),
-                    @readable.Thm("IN_InteriorCircle", () => in_interiorcircle()),
+                    @readable.Thm("IN_InteriorCircle", () => thm_store.get("IN_InteriorCircle")),
                   ],
                 ),
               ],
@@ -17113,10 +16027,10 @@ fn step_382() -> Unit raise {
                           @readable.fol,
                           [
                             @readable.Label("OnotAC"),
-                            @readable.Thm("SEGMENT", () => segment()),
+                            @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
                             @readable.Thm(
                               "SegmentTrichotomy",
-                              () => segmenttrichotomy(),
+                              () => thm_store.get("SegmentTrichotomy"),
                             ),
                           ],
                         ),
@@ -17132,13 +16046,13 @@ fn step_382() -> Unit raise {
                             @readable.Prev,
                             @readable.Thm(
                               "InteriorCircleConvexHelp",
-                              () => interiorcircleconvexhelp(),
+                              () => thm_store.get("InteriorCircleConvexHelp"),
                             ),
                             @readable.Thm(
                               "CollinearSymmetry",
-                              () => collinearsymmetry(),
+                              () => thm_store.get("CollinearSymmetry"),
                             ),
-                            @readable.Thm("B1'", () => b1_p()),
+                            @readable.Thm("B1'", () => thm_store.get("B1'")),
                           ],
                         ),
                       ),
@@ -17150,10 +16064,10 @@ fn step_382() -> Unit raise {
                           @readable.Prev,
                           @readable.Thm(
                             "SegmentOrderTransitivity",
-                            () => segmentordertransitivity(),
+                            () => thm_store.get("SegmentOrderTransitivity"),
                           ),
                           @readable.Label("H1"),
-                          @readable.Thm("IN_InteriorCircle", () => in_interiorcircle()),
+                          @readable.Thm("IN_InteriorCircle", () => thm_store.get("IN_InteriorCircle")),
                         ],
                       ),
                     ],
@@ -17166,7 +16080,7 @@ fn step_382() -> Unit raise {
                         "l_line",
                         @readable.by(
                           @readable.fol,
-                          [@readable.Label("H2'"), @readable.Thm("I1", () => i1())],
+                          [@readable.Label("H2'"), @readable.Thm("I1", () => thm_store.get("I1"))],
                         ),
                       ),
                       @readable.have(
@@ -17177,11 +16091,11 @@ fn step_382() -> Unit raise {
                           [
                             @readable.Prev,
                             @readable.Label("H2"),
-                            @readable.Thm("BetweenLinear", () => betweenlinear()),
+                            @readable.Thm("BetweenLinear", () => thm_store.get("BetweenLinear")),
                             @readable.Label("H2'"),
                             @readable.Label("AOCcol"),
-                            @readable.Thm("CollinearLinear", () => collinearlinear()),
-                            @readable.Thm("Collinear_DEF", () => collinear_def()),
+                            @readable.Thm("CollinearLinear", () => thm_store.get("CollinearLinear")),
+                            @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
                           ],
                         ),
                       ),
@@ -17200,8 +16114,8 @@ fn step_382() -> Unit raise {
                                   @readable.Label("H2'"),
                                   @readable.Label("OABCcol"),
                                   @readable.Prev,
-                                  @readable.Thm("IN_Ray", () => in_ray()),
-                                  @readable.Thm("IN_INTER", () => @sets.in_inter()),
+                                  @readable.Thm("IN_Ray", () => thm_store.get("IN_Ray")),
+                                  @readable.Thm("IN_INTER", () => @sets.thm("IN_INTER")),
                                 ],
                               ),
                             ),
@@ -17212,9 +16126,9 @@ fn step_382() -> Unit raise {
                                 @readable.Label("H2"),
                                 @readable.Thm(
                                   "OppositeRaysIntersect1point",
-                                  () => oppositeraysintersect1point(),
+                                  () => thm_store.get("OppositeRaysIntersect1point"),
                                 ),
-                                @readable.Thm("IN_SING", () => @sets.in_sing()),
+                                @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
                               ],
                             ),
                           ],
@@ -17225,7 +16139,7 @@ fn step_382() -> Unit raise {
                         "",
                         @readable.by(
                           @readable.fol,
-                          [@readable.Prev, @readable.Thm("NOTIN", () => notin())],
+                          [@readable.Prev, @readable.Thm("NOTIN", () => thm_store.get("NOTIN"))],
                         ),
                       ),
                       @readable.have(
@@ -17235,12 +16149,12 @@ fn step_382() -> Unit raise {
                           @readable.fol,
                           [
                             @readable.Prev,
-                            @readable.Thm("B1'", () => b1_p()),
-                            @readable.Thm("SEGMENT", () => segment()),
-                            @readable.Thm("C2Reflexive", () => c2reflexive()),
+                            @readable.Thm("B1'", () => thm_store.get("B1'")),
+                            @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
+                            @readable.Thm("C2Reflexive", () => thm_store.get("C2Reflexive")),
                             @readable.Thm(
                               "SegmentOrdering_DEF",
-                              () => segmentordering_def(),
+                              () => thm_store.get("SegmentOrdering_DEF"),
                             ),
                           ],
                         ),
@@ -17256,7 +16170,7 @@ fn step_382() -> Unit raise {
                             @readable.Label("OnotAC"),
                             @readable.Thm(
                               "SegmentOrderTransitivity",
-                              () => segmentordertransitivity(),
+                              () => thm_store.get("SegmentOrderTransitivity"),
                             ),
                           ],
                         ),
@@ -17266,7 +16180,7 @@ fn step_382() -> Unit raise {
                         [
                           @readable.Prev,
                           @readable.Label("H1"),
-                          @readable.Thm("IN_InteriorCircle", () => in_interiorcircle()),
+                          @readable.Thm("IN_InteriorCircle", () => thm_store.get("IN_InteriorCircle")),
                         ],
                       ),
                     ],
@@ -17279,12 +16193,6 @@ fn step_382() -> Unit raise {
       ),
     ),
   ))
-}
-
-///|
-/// `InteriorCircleConvex`
-pub fn interiorcircleconvex() -> @kernel.Thm {
-  thm_store.get("InteriorCircleConvex")
 }
 
 ///|
@@ -17303,8 +16211,8 @@ fn step_386() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("SegmentOrdering_DEF", () => segmentordering_def()),
-              @readable.Thm("B1'", () => b1_p()),
+              @readable.Thm("SegmentOrdering_DEF", () => thm_store.get("SegmentOrdering_DEF")),
+              @readable.Thm("B1'", () => thm_store.get("B1'")),
             ],
           ),
         ),
@@ -17316,8 +16224,8 @@ fn step_386() -> Unit raise {
             [
               @readable.Label("H1"),
               @readable.Prev,
-              @readable.Thm("SEGMENT", () => segment()),
-              @readable.Thm("C2Transitive", () => c2transitive()),
+              @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
+              @readable.Thm("C2Transitive", () => thm_store.get("C2Transitive")),
             ],
           ),
         ),
@@ -17327,18 +16235,12 @@ fn step_386() -> Unit raise {
             @readable.Label("H1"),
             @readable.Label("H1'"),
             @readable.Prev,
-            @readable.Thm("SegmentOrdering_DEF", () => segmentordering_def()),
+            @readable.Thm("SegmentOrdering_DEF", () => thm_store.get("SegmentOrdering_DEF")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `SegmentTrichotomy3`
-pub fn segmenttrichotomy3() -> @kernel.Thm {
-  thm_store.get("SegmentTrichotomy3")
 }
 
 ///|
@@ -17357,9 +16259,9 @@ fn step_387() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("ANGLE", () => angle()),
+              @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
               @readable.Label("H3"),
-              @readable.Thm("AngleOrderingUse", () => angleorderinguse()),
+              @readable.Thm("AngleOrderingUse", () => thm_store.get("AngleOrderingUse")),
             ],
           ),
         ),
@@ -17372,10 +16274,10 @@ fn step_387() -> Unit raise {
               @readable.Label("H1"),
               @readable.Thm(
                 "NonCollinearImpliesDistinct",
-                () => noncollinearimpliesdistinct(),
+                () => thm_store.get("NonCollinearImpliesDistinct"),
               ),
               @readable.Prev,
-              @readable.Thm("InteriorEZHelp", () => interiorezhelp()),
+              @readable.Thm("InteriorEZHelp", () => thm_store.get("InteriorEZHelp")),
             ],
           ),
         ),
@@ -17387,9 +16289,9 @@ fn step_387() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("Distinct"),
-              @readable.Thm("SEGMENT", () => segment()),
+              @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
               @readable.Prev,
-              @readable.Thm("C1", () => c1()),
+              @readable.Thm("C1", () => thm_store.get("C1")),
             ],
           ),
         ),
@@ -17401,7 +16303,7 @@ fn step_387() -> Unit raise {
             [
               @readable.Label("Distinct"),
               @readable.Prev,
-              @readable.Thm("RayWellDefined", () => raywelldefined()),
+              @readable.Thm("RayWellDefined", () => thm_store.get("RayWellDefined")),
             ],
           ),
         ),
@@ -17413,7 +16315,7 @@ fn step_387() -> Unit raise {
             [
               @readable.Label("KintAOC"),
               @readable.Prev,
-              @readable.Thm("Angle_DEF", () => angle_def()),
+              @readable.Thm("Angle_DEF", () => thm_store.get("Angle_DEF")),
             ],
           ),
         ),
@@ -17425,7 +16327,7 @@ fn step_387() -> Unit raise {
             [
               @readable.Label("KintAOC"),
               @readable.Label("BrOK"),
-              @readable.Thm("WholeRayInterior", () => wholerayinterior()),
+              @readable.Thm("WholeRayInterior", () => thm_store.get("WholeRayInterior")),
             ],
           ),
         ),
@@ -17434,7 +16336,7 @@ fn step_387() -> Unit raise {
           "AOBncol",
           @readable.by(
             @readable.fol,
-            [@readable.Prev, @readable.Thm("InteriorEZHelp", () => interiorezhelp())],
+            [@readable.Prev, @readable.Thm("InteriorEZHelp", () => thm_store.get("InteriorEZHelp"))],
           ),
         ),
         @readable.have(
@@ -17445,9 +16347,9 @@ fn step_387() -> Unit raise {
             [
               @readable.Label("Distinct"),
               @readable.Prev,
-              @readable.Thm("SEGMENT", () => segment()),
+              @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
               @readable.Label("BrOK"),
-              @readable.Thm("C2Symmetric", () => c2symmetric()),
+              @readable.Thm("C2Symmetric", () => thm_store.get("C2Symmetric")),
             ],
           ),
         ),
@@ -17458,11 +16360,11 @@ fn step_387() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("Distinct"),
-              @readable.Thm("SEGMENT", () => segment()),
+              @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
               @readable.Label("AOBncol"),
               @readable.Label("H2"),
               @readable.Prev,
-              @readable.Thm("C2Transitive", () => c2transitive()),
+              @readable.Thm("C2Transitive", () => thm_store.get("C2Transitive")),
             ],
           ),
         ),
@@ -17477,7 +16379,7 @@ fn step_387() -> Unit raise {
               @readable.Label("H2"),
               @readable.Prev,
               @readable.Label("DO'MeqAOB"),
-              @readable.Thm("SAS", () => sas()),
+              @readable.Thm("SAS", () => thm_store.get("SAS")),
             ],
           ),
         ),
@@ -17488,7 +16390,7 @@ fn step_387() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("TriangleCong_DEF", () => trianglecong_def()),
+              @readable.Thm("TriangleCong_DEF", () => thm_store.get("TriangleCong_DEF")),
             ],
           ),
         ),
@@ -17500,10 +16402,10 @@ fn step_387() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("BintAOC"),
-              @readable.Thm("Crossbar_THM", () => crossbar_thm()),
-              @readable.Thm("B1'", () => b1_p()),
-              @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-              @readable.Thm("IN_SING", () => @sets.in_sing()),
+              @readable.Thm("Crossbar_THM", () => thm_store.get("Crossbar_THM")),
+              @readable.Thm("B1'", () => thm_store.get("B1'")),
+              @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+              @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
             ],
           ),
         ),
@@ -17514,10 +16416,10 @@ fn step_387() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("SEGMENT", () => segment()),
+              @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
               @readable.Label("BrOK"),
-              @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-              @readable.Thm("IN_SING", () => @sets.in_sing()),
+              @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+              @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
             ],
           ),
         ),
@@ -17532,7 +16434,7 @@ fn step_387() -> Unit raise {
               @readable.Label("H4"),
               @readable.Thm(
                 "InteriorCircleConvexHelp",
-                () => interiorcircleconvexhelp(),
+                () => thm_store.get("InteriorCircleConvexHelp"),
               ),
             ],
           ),
@@ -17546,10 +16448,10 @@ fn step_387() -> Unit raise {
               @readable.Prev,
               @readable.Label("OCeqOB"),
               @readable.Label("BrOK"),
-              @readable.Thm("SEGMENT", () => segment()),
-              @readable.Thm("SegmentTrichotomy2", () => segmenttrichotomy2()),
-              @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-              @readable.Thm("IN_SING", () => @sets.in_sing()),
+              @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
+              @readable.Thm("SegmentTrichotomy2", () => thm_store.get("SegmentTrichotomy2")),
+              @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+              @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
             ],
           ),
         ),
@@ -17562,7 +16464,7 @@ fn step_387() -> Unit raise {
             [
               @readable.Label("notOB"),
               @readable.Prev,
-              @readable.Thm("SegmentOrderingUse", () => segmentorderinguse()),
+              @readable.Thm("SegmentOrderingUse", () => thm_store.get("SegmentOrderingUse")),
             ],
           ),
         ),
@@ -17573,10 +16475,10 @@ fn step_387() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("B1'", () => b1_p()),
-              @readable.Thm("SEGMENT", () => segment()),
-              @readable.Thm("C2Reflexive", () => c2reflexive()),
-              @readable.Thm("SEGMENT", () => segment()),
+              @readable.Thm("B1'", () => thm_store.get("B1'")),
+              @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
+              @readable.Thm("C2Reflexive", () => thm_store.get("C2Reflexive")),
+              @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
             ],
           ),
         ),
@@ -17587,7 +16489,7 @@ fn step_387() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("OG'B"),
-              @readable.Thm("IntervalRayEZ", () => intervalrayez()),
+              @readable.Thm("IntervalRayEZ", () => thm_store.get("IntervalRayEZ")),
             ],
           ),
         ),
@@ -17602,8 +16504,8 @@ fn step_387() -> Unit raise {
               @readable.Prev,
               @readable.Label("AGC"),
               @readable.Label("OG'B"),
-              @readable.Thm("C1", () => c1()),
-              @readable.Thm("B1'", () => b1_p()),
+              @readable.Thm("C1", () => thm_store.get("C1")),
+              @readable.Thm("B1'", () => thm_store.get("B1'")),
             ],
           ),
         ),
@@ -17618,7 +16520,7 @@ fn step_387() -> Unit raise {
               @readable.Label("AGC"),
               @readable.Thm(
                 "DiagonalsIntersectImpliesConvexQuad",
-                () => diagonalsintersectimpliesconvexquad(),
+                () => thm_store.get("DiagonalsIntersectImpliesConvexQuad"),
               ),
             ],
           ),
@@ -17628,7 +16530,7 @@ fn step_387() -> Unit raise {
           "OintCBA",
           @readable.by(
             @readable.fol,
-            [@readable.Prev, @readable.Thm("ConvexQuad_DEF", () => convexquad_def())],
+            [@readable.Prev, @readable.Thm("ConvexQuad_DEF", () => thm_store.get("ConvexQuad_DEF"))],
           ),
         ),
         @readable.have(
@@ -17638,7 +16540,7 @@ fn step_387() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("InteriorAngleSymmetry", () => interioranglesymmetry()),
+              @readable.Thm("InteriorAngleSymmetry", () => thm_store.get("InteriorAngleSymmetry")),
             ],
           ),
         ),
@@ -17649,7 +16551,7 @@ fn step_387() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("OintCBA"),
-              @readable.Thm("Quadrilateral_DEF", () => quadrilateral_def()),
+              @readable.Thm("Quadrilateral_DEF", () => thm_store.get("Quadrilateral_DEF")),
             ],
           ),
         ),
@@ -17660,8 +16562,8 @@ fn step_387() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("Tetralateral_DEF", () => tetralateral_def()),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("Tetralateral_DEF", () => thm_store.get("Tetralateral_DEF")),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
             ],
           ),
         ),
@@ -17673,7 +16575,7 @@ fn step_387() -> Unit raise {
             [
               @readable.Prev,
               @readable.Label("OCeqOB"),
-              @readable.Thm("IsoscelesCongBaseAngles", () => isoscelescongbaseangles()),
+              @readable.Thm("IsoscelesCongBaseAngles", () => thm_store.get("IsoscelesCongBaseAngles")),
             ],
           ),
         ),
@@ -17684,8 +16586,8 @@ fn step_387() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("AintBCO"),
-              @readable.Thm("InteriorEZHelp", () => interiorezhelp()),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("InteriorEZHelp", () => thm_store.get("InteriorEZHelp")),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
             ],
           ),
         ),
@@ -17696,9 +16598,9 @@ fn step_387() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("ANGLE", () => angle()),
+              @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
               @readable.Label("BCOncol"),
-              @readable.Thm("C5Reflexive", () => c5reflexive()),
+              @readable.Thm("C5Reflexive", () => thm_store.get("C5Reflexive")),
             ],
           ),
         ),
@@ -17710,9 +16612,9 @@ fn step_387() -> Unit raise {
             [
               @readable.Prev,
               @readable.Label("BCOncol"),
-              @readable.Thm("ANGLE", () => angle()),
+              @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
               @readable.Label("AintBCO"),
-              @readable.Thm("AngleOrdering_DEF", () => angleordering_def()),
+              @readable.Thm("AngleOrdering_DEF", () => thm_store.get("AngleOrdering_DEF")),
             ],
           ),
         ),
@@ -17724,9 +16626,9 @@ fn step_387() -> Unit raise {
             [
               @readable.Prev,
               @readable.Label("BCOncol"),
-              @readable.Thm("ANGLE", () => angle()),
+              @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
               @readable.Label("BCOeqCBO"),
-              @readable.Thm("AngleTrichotomy2", () => angletrichotomy2()),
+              @readable.Thm("AngleTrichotomy2", () => thm_store.get("AngleTrichotomy2")),
             ],
           ),
         ),
@@ -17737,10 +16639,10 @@ fn step_387() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("BCOncol"),
-              @readable.Thm("ANGLE", () => angle()),
+              @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
               @readable.Label("OintCBA"),
               @readable.Label("CBOref"),
-              @readable.Thm("AngleOrdering_DEF", () => angleordering_def()),
+              @readable.Thm("AngleOrdering_DEF", () => thm_store.get("AngleOrdering_DEF")),
             ],
           ),
         ),
@@ -17752,8 +16654,8 @@ fn step_387() -> Unit raise {
             [
               @readable.Label("BCAlessCBO"),
               @readable.Prev,
-              @readable.Thm("AngleOrderTransitivity", () => angleordertransitivity()),
-              @readable.Thm("AngleSymmetry", () => anglesymmetry()),
+              @readable.Thm("AngleOrderTransitivity", () => thm_store.get("AngleOrderTransitivity")),
+              @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
             ],
           ),
         ),
@@ -17765,7 +16667,7 @@ fn step_387() -> Unit raise {
             [
               @readable.Label("ACBncol"),
               @readable.Prev,
-              @readable.Thm("EuclidPropositionI_19", () => euclidpropositioni_19()),
+              @readable.Thm("EuclidPropositionI_19", () => thm_store.get("EuclidPropositionI_19")),
             ],
           ),
         ),
@@ -17774,20 +16676,14 @@ fn step_387() -> Unit raise {
           [
             @readable.Prev,
             @readable.Label("Distinct"),
-            @readable.Thm("SEGMENT", () => segment()),
+            @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
             @readable.Label("DMeqAB"),
-            @readable.Thm("SegmentTrichotomy3", () => segmenttrichotomy3()),
+            @readable.Thm("SegmentTrichotomy3", () => thm_store.get("SegmentTrichotomy3")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `EuclidPropositionI_24Help`
-pub fn euclidpropositioni_24help() -> @kernel.Thm {
-  thm_store.get("EuclidPropositionI_24Help")
 }
 
 ///|
@@ -17807,9 +16703,9 @@ fn step_389() -> Unit raise {
               @readable.Label("H1"),
               @readable.Thm(
                 "NonCollinearImpliesDistinct",
-                () => noncollinearimpliesdistinct(),
+                () => thm_store.get("NonCollinearImpliesDistinct"),
               ),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
             ],
           ),
         ),
@@ -17820,8 +16716,8 @@ fn step_389() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("SEGMENT", () => segment()),
-              @readable.Thm("SegmentTrichotomy", () => segmenttrichotomy()),
+              @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
+              @readable.Thm("SegmentTrichotomy", () => thm_store.get("SegmentTrichotomy")),
             ],
           ),
         ),
@@ -17837,7 +16733,7 @@ fn step_389() -> Unit raise {
               @readable.Label("H3"),
               @readable.Thm(
                 "EuclidPropositionI_24Help",
-                () => euclidpropositioni_24help(),
+                () => thm_store.get("EuclidPropositionI_24Help"),
               ),
             ],
           ),
@@ -17849,7 +16745,7 @@ fn step_389() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H3"),
-              @readable.Thm("AngleSymmetry", () => anglesymmetry()),
+              @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
             ],
           ),
         ),
@@ -17858,25 +16754,19 @@ fn step_389() -> Unit raise {
           [
             @readable.Label("Distinct"),
             @readable.Label("H3"),
-            @readable.Thm("AngleSymmetry", () => anglesymmetry()),
+            @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
             @readable.Label("H2"),
             @readable.Label("H4"),
             @readable.Thm(
               "EuclidPropositionI_24Help",
-              () => euclidpropositioni_24help(),
+              () => thm_store.get("EuclidPropositionI_24Help"),
             ),
-            @readable.Thm("SegmentSymmetry", () => segmentsymmetry()),
+            @readable.Thm("SegmentSymmetry", () => thm_store.get("SegmentSymmetry")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `EuclidPropositionI_24`
-pub fn euclidpropositioni_24() -> @kernel.Thm {
-  thm_store.get("EuclidPropositionI_24")
 }
 
 ///|
@@ -17896,7 +16786,7 @@ fn step_391() -> Unit raise {
               @readable.Label("H1"),
               @readable.Thm(
                 "NonCollinearImpliesDistinct",
-                () => noncollinearimpliesdistinct(),
+                () => thm_store.get("NonCollinearImpliesDistinct"),
               ),
             ],
           ),
@@ -17913,9 +16803,9 @@ fn step_391() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("ANGLE", () => angle()),
+              @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
               @readable.Prev,
-              @readable.Thm("AngleTrichotomy", () => angletrichotomy()),
+              @readable.Thm("AngleTrichotomy", () => thm_store.get("AngleTrichotomy")),
             ],
           ),
         ),
@@ -17937,7 +16827,7 @@ fn step_391() -> Unit raise {
                       @readable.Label("H1"),
                       @readable.Label("H2"),
                       @readable.Prev,
-                      @readable.Thm("SAS", () => sas()),
+                      @readable.Thm("SAS", () => thm_store.get("SAS")),
                     ],
                   ),
                 ),
@@ -17948,7 +16838,7 @@ fn step_391() -> Unit raise {
                     @readable.fol,
                     [
                       @readable.Prev,
-                      @readable.Thm("TriangleCong_DEF", () => trianglecong_def()),
+                      @readable.Thm("TriangleCong_DEF", () => thm_store.get("TriangleCong_DEF")),
                     ],
                   ),
                 ),
@@ -17956,10 +16846,10 @@ fn step_391() -> Unit raise {
                   @readable.fol,
                   [
                     @readable.Label("Distinct"),
-                    @readable.Thm("SEGMENT", () => segment()),
+                    @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
                     @readable.Prev,
                     @readable.Label("H3"),
-                    @readable.Thm("SegmentTrichotomy", () => segmenttrichotomy()),
+                    @readable.Thm("SegmentTrichotomy", () => thm_store.get("SegmentTrichotomy")),
                   ],
                 ),
               ],
@@ -17973,9 +16863,9 @@ fn step_391() -> Unit raise {
                     @readable.fol,
                     [
                       @readable.Label("Distinct"),
-                      @readable.Thm("SEGMENT", () => segment()),
+                      @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
                       @readable.Label("H2"),
-                      @readable.Thm("C2Symmetric", () => c2symmetric()),
+                      @readable.Thm("C2Symmetric", () => thm_store.get("C2Symmetric")),
                     ],
                   ),
                 ),
@@ -17990,7 +16880,7 @@ fn step_391() -> Unit raise {
                       @readable.Label("Con"),
                       @readable.Thm(
                         "EuclidPropositionI_24",
-                        () => euclidpropositioni_24(),
+                        () => thm_store.get("EuclidPropositionI_24"),
                       ),
                     ],
                   ),
@@ -17999,10 +16889,10 @@ fn step_391() -> Unit raise {
                   @readable.fol,
                   [
                     @readable.Label("Distinct"),
-                    @readable.Thm("SEGMENT", () => segment()),
+                    @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
                     @readable.Prev,
                     @readable.Label("H3"),
-                    @readable.Thm("SegmentTrichotomy", () => segmenttrichotomy()),
+                    @readable.Thm("SegmentTrichotomy", () => thm_store.get("SegmentTrichotomy")),
                   ],
                 ),
               ],
@@ -18012,12 +16902,6 @@ fn step_391() -> Unit raise {
       ),
     ),
   ))
-}
-
-///|
-/// `EuclidPropositionI_25`
-pub fn euclidpropositioni_25() -> @kernel.Thm {
-  thm_store.get("EuclidPropositionI_25")
 }
 
 ///|
@@ -18037,7 +16921,7 @@ fn step_393() -> Unit raise {
               @readable.Label("H1"),
               @readable.Thm(
                 "NonCollinearImpliesDistinct",
-                () => noncollinearimpliesdistinct(),
+                () => thm_store.get("NonCollinearImpliesDistinct"),
               ),
             ],
           ),
@@ -18050,8 +16934,8 @@ fn step_393() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("Distinct"),
-              @readable.Thm("SEGMENT", () => segment()),
-              @readable.Thm("C1", () => c1()),
+              @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
+              @readable.Thm("C1", () => thm_store.get("C1")),
             ],
           ),
         ),
@@ -18062,10 +16946,10 @@ fn step_393() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("IN_Ray", () => in_ray()),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
-              @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-              @readable.Thm("IN_SING", () => @sets.in_sing()),
+              @readable.Thm("IN_Ray", () => thm_store.get("IN_Ray")),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
+              @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+              @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
             ],
           ),
         ),
@@ -18077,10 +16961,10 @@ fn step_393() -> Unit raise {
             [
               @readable.Label("H1"),
               @readable.Label("notGBC"),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
               @readable.Thm(
                 "NoncollinearityExtendsToLine",
-                () => noncollinearityextendstoline(),
+                () => thm_store.get("NoncollinearityExtendsToLine"),
               ),
             ],
           ),
@@ -18093,7 +16977,7 @@ fn step_393() -> Unit raise {
             [
               @readable.Label("Distinct"),
               @readable.Label("Gexists"),
-              @readable.Thm("RayWellDefined", () => raywelldefined()),
+              @readable.Thm("RayWellDefined", () => thm_store.get("RayWellDefined")),
             ],
           ),
         ),
@@ -18105,7 +16989,7 @@ fn step_393() -> Unit raise {
             [
               @readable.Label("Distinct"),
               @readable.Prev,
-              @readable.Thm("Angle_DEF", () => angle_def()),
+              @readable.Thm("Angle_DEF", () => thm_store.get("Angle_DEF")),
             ],
           ),
         ),
@@ -18118,11 +17002,11 @@ fn step_393() -> Unit raise {
               @readable.Label("H1"),
               @readable.Label("ABGncol"),
               @readable.Label("H3"),
-              @readable.Thm("SegmentSymmetry", () => segmentsymmetry()),
+              @readable.Thm("SegmentSymmetry", () => thm_store.get("SegmentSymmetry")),
               @readable.Label("H2"),
               @readable.Prev,
               @readable.Label("Gexists"),
-              @readable.Thm("SAS", () => sas()),
+              @readable.Thm("SAS", () => thm_store.get("SAS")),
             ],
           ),
         ),
@@ -18133,7 +17017,7 @@ fn step_393() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("TriangleCong_DEF", () => trianglecong_def()),
+              @readable.Thm("TriangleCong_DEF", () => thm_store.get("TriangleCong_DEF")),
             ],
           ),
         ),
@@ -18144,7 +17028,7 @@ fn step_393() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
             ],
           ),
         ),
@@ -18155,10 +17039,10 @@ fn step_393() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("ANGLE", () => angle()),
+              @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
               @readable.Label("H2"),
-              @readable.Thm("C5Symmetric", () => c5symmetric()),
-              @readable.Thm("C5Reflexive", () => c5reflexive()),
+              @readable.Thm("C5Symmetric", () => thm_store.get("C5Symmetric")),
+              @readable.Thm("C5Reflexive", () => thm_store.get("C5Reflexive")),
             ],
           ),
         ),
@@ -18170,10 +17054,10 @@ fn step_393() -> Unit raise {
             [
               @readable.Label("ABGncol"),
               @readable.Label("BCAncol"),
-              @readable.Thm("ANGLE", () => angle()),
+              @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
               @readable.Label("BGAeqB'C'A'"),
               @readable.Prev,
-              @readable.Thm("C5Transitive", () => c5transitive()),
+              @readable.Thm("C5Transitive", () => thm_store.get("C5Transitive")),
             ],
           ),
         ),
@@ -18194,10 +17078,10 @@ fn step_393() -> Unit raise {
               @readable.Label("H1"),
               @readable.Label("notGBC"),
               @readable.Prev,
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
               @readable.Thm(
                 "NoncollinearityExtendsToLine",
-                () => noncollinearityextendstoline(),
+                () => thm_store.get("NoncollinearityExtendsToLine"),
               ),
             ],
           ),
@@ -18211,8 +17095,8 @@ fn step_393() -> Unit raise {
               @readable.Label("notGBC"),
               @readable.Label("notGC"),
               @readable.Label("Distinct"),
-              @readable.Thm("B3'", () => b3_p()),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("B3'", () => thm_store.get("B3'")),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -18232,8 +17116,8 @@ fn step_393() -> Unit raise {
                     @readable.fol,
                     [
                       @readable.Prev,
-                      @readable.Thm("B1'", () => b1_p()),
-                      @readable.Thm("IntervalRay", () => intervalray()),
+                      @readable.Thm("B1'", () => thm_store.get("B1'")),
+                      @readable.Thm("IntervalRay", () => thm_store.get("IntervalRay")),
                     ],
                   ),
                 ),
@@ -18245,7 +17129,7 @@ fn step_393() -> Unit raise {
                     [
                       @readable.Label("ACGncol"),
                       @readable.Prev,
-                      @readable.Thm("ExteriorAngle", () => exteriorangle()),
+                      @readable.Thm("ExteriorAngle", () => thm_store.get("ExteriorAngle")),
                     ],
                   ),
                 ),
@@ -18257,9 +17141,9 @@ fn step_393() -> Unit raise {
                     [
                       @readable.Prev,
                       @readable.Label("rGCrBG"),
-                      @readable.Thm("Angle_DEF", () => angle_def()),
-                      @readable.Thm("AngleSymmetry", () => anglesymmetry()),
-                      @readable.Thm("AngleSymmetry", () => anglesymmetry()),
+                      @readable.Thm("Angle_DEF", () => thm_store.get("Angle_DEF")),
+                      @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
+                      @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
                     ],
                   ),
                 ),
@@ -18268,11 +17152,11 @@ fn step_393() -> Unit raise {
                   [
                     @readable.Label("ABGncol"),
                     @readable.Label("BCAncol"),
-                    @readable.Thm("ANGLE", () => angle()),
+                    @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
                     @readable.Prev,
-                    @readable.Thm("AngleSymmetry", () => anglesymmetry()),
+                    @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
                     @readable.Label("BGAeqBCA"),
-                    @readable.Thm("AngleTrichotomy", () => angletrichotomy()),
+                    @readable.Thm("AngleTrichotomy", () => thm_store.get("AngleTrichotomy")),
                   ],
                 ),
               ],
@@ -18286,9 +17170,9 @@ fn step_393() -> Unit raise {
                     @readable.fol,
                     [
                       @readable.Prev,
-                      @readable.Thm("IntervalRay", () => intervalray()),
+                      @readable.Thm("IntervalRay", () => thm_store.get("IntervalRay")),
                       @readable.Label("ACGncol"),
-                      @readable.Thm("ExteriorAngle", () => exteriorangle()),
+                      @readable.Thm("ExteriorAngle", () => thm_store.get("ExteriorAngle")),
                     ],
                   ),
                 ),
@@ -18299,8 +17183,8 @@ fn step_393() -> Unit raise {
                     @readable.fol,
                     [
                       @readable.Prev,
-                      @readable.Thm("Angle_DEF", () => angle_def()),
-                      @readable.Thm("AngleSymmetry", () => anglesymmetry()),
+                      @readable.Thm("Angle_DEF", () => thm_store.get("Angle_DEF")),
+                      @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
                     ],
                   ),
                 ),
@@ -18312,10 +17196,10 @@ fn step_393() -> Unit raise {
                     [
                       @readable.Prev,
                       @readable.Label("BCAncol"),
-                      @readable.Thm("ANGLE", () => angle()),
+                      @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
                       @readable.Label("BGAeqBCA"),
-                      @readable.Thm("AngleTrichotomy2", () => angletrichotomy2()),
-                      @readable.Thm("AngleSymmetry", () => anglesymmetry()),
+                      @readable.Thm("AngleTrichotomy2", () => thm_store.get("AngleTrichotomy2")),
+                      @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
                     ],
                   ),
                 ),
@@ -18324,7 +17208,7 @@ fn step_393() -> Unit raise {
                   [
                     @readable.Prev,
                     @readable.Label("BCArefl"),
-                    @readable.Thm("AngleTrichotomy1", () => angletrichotomy1()),
+                    @readable.Thm("AngleTrichotomy1", () => thm_store.get("AngleTrichotomy1")),
                   ],
                 ),
               ],
@@ -18337,12 +17221,6 @@ fn step_393() -> Unit raise {
 }
 
 ///|
-/// `AAS`
-pub fn aas() -> @kernel.Thm {
-  thm_store.get("AAS")
-}
-
-///|
 /// ParallelSymmetry
 fn step_394() -> Unit raise {
   thm_store.set("ParallelSymmetry", @readable.prove(
@@ -18350,17 +17228,11 @@ fn step_394() -> Unit raise {
     @readable.by(
       @readable.fol,
       [
-        @readable.Thm("PARALLEL", () => parallel()),
-        @readable.Thm("INTER_COMM", () => @sets.inter_comm()),
+        @readable.Thm("PARALLEL", () => thm_store.get("PARALLEL")),
+        @readable.Thm("INTER_COMM", () => @sets.thm("INTER_COMM")),
       ],
     ),
   ))
-}
-
-///|
-/// `ParallelSymmetry`
-pub fn parallelsymmetry() -> @kernel.Thm {
-  thm_store.get("ParallelSymmetry")
 }
 
 ///|
@@ -18381,8 +17253,8 @@ fn step_396() -> Unit raise {
             [
               @readable.Label("t_line"),
               @readable.Label("Distinct"),
-              @readable.Thm("NonCollinearRaa", () => noncollinearraa()),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("NonCollinearRaa", () => thm_store.get("NonCollinearRaa")),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
             ],
           ),
         ),
@@ -18394,9 +17266,9 @@ fn step_396() -> Unit raise {
             [
               @readable.Label("l_line"),
               @readable.Label("m_line"),
-              @readable.Thm("Collinear_DEF", () => collinear_def()),
+              @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
               @readable.Prev,
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -18410,7 +17282,7 @@ fn step_396() -> Unit raise {
               @readable.Prev,
               @readable.Label("l_line"),
               @readable.Label("m_line"),
-              @readable.Thm("PARALLEL", () => parallel()),
+              @readable.Thm("PARALLEL", () => thm_store.get("PARALLEL")),
             ],
           ),
         ),
@@ -18422,8 +17294,8 @@ fn step_396() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("MEMBER_NOT_EMPTY", () => @sets.member_not_empty()),
-              @readable.Thm("IN_INTER", () => @sets.in_inter()),
+              @readable.Thm("MEMBER_NOT_EMPTY", () => @sets.thm("MEMBER_NOT_EMPTY")),
+              @readable.Thm("IN_INTER", () => @sets.thm("IN_INTER")),
             ],
           ),
         ),
@@ -18435,10 +17307,10 @@ fn step_396() -> Unit raise {
             [
               @readable.Prev,
               @readable.Label("notAmBl"),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
               @readable.Label("m_line"),
               @readable.Label("l_line"),
-              @readable.Thm("Collinear_DEF", () => collinear_def()),
+              @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
             ],
           ),
         ),
@@ -18449,15 +17321,15 @@ fn step_396() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("EABncol"),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
               @readable.Prev,
               @readable.Thm(
                 "NoncollinearityExtendsToLine",
-                () => noncollinearityextendstoline(),
+                () => thm_store.get("NoncollinearityExtendsToLine"),
               ),
               @readable.Label("t_line"),
-              @readable.Thm("Collinear_DEF", () => collinear_def()),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -18471,7 +17343,7 @@ fn step_396() -> Unit raise {
               @readable.Prev,
               @readable.Label("Distinct"),
               @readable.Label("Cnsim_tE"),
-              @readable.Thm("SameSideSymmetric", () => samesidesymmetric()),
+              @readable.Thm("SameSideSymmetric", () => thm_store.get("SameSideSymmetric")),
             ],
           ),
         ),
@@ -18485,8 +17357,8 @@ fn step_396() -> Unit raise {
               @readable.Label("Glm"),
               @readable.Label("Distinct"),
               @readable.Label("GnotAB"),
-              @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-              @readable.Thm("IN_SING", () => @sets.in_sing()),
+              @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+              @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
             ],
           ),
         ),
@@ -18508,8 +17380,8 @@ fn step_396() -> Unit raise {
                   [
                     @readable.Label("t_line"),
                     @readable.Prev,
-                    @readable.Thm("SameSide_DEF", () => sameside_def()),
-                    @readable.Thm("NOTIN", () => notin()),
+                    @readable.Thm("SameSide_DEF", () => thm_store.get("SameSide_DEF")),
+                    @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
                   ],
                 ),
               ),
@@ -18522,10 +17394,10 @@ fn step_396() -> Unit raise {
                     @readable.Label("Distinct"),
                     @readable.Label("GnotAB"),
                     @readable.Label("notGAE"),
-                    @readable.Thm("IN_Ray", () => in_ray()),
+                    @readable.Thm("IN_Ray", () => thm_store.get("IN_Ray")),
                     @readable.Label("GnotAB"),
-                    @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-                    @readable.Thm("IN_SING", () => @sets.in_sing()),
+                    @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+                    @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
                   ],
                 ),
               ),
@@ -18537,7 +17409,7 @@ fn step_396() -> Unit raise {
                   [
                     @readable.Label("Distinct"),
                     @readable.Prev,
-                    @readable.Thm("RayWellDefined", () => raywelldefined()),
+                    @readable.Thm("RayWellDefined", () => thm_store.get("RayWellDefined")),
                   ],
                 ),
               ),
@@ -18552,7 +17424,7 @@ fn step_396() -> Unit raise {
                     @readable.Label("Distinct"),
                     @readable.Label("Gsim_tE"),
                     @readable.Label("Cnsim_tE"),
-                    @readable.Thm("SameSideTransitive", () => samesidetransitive()),
+                    @readable.Thm("SameSideTransitive", () => thm_store.get("SameSideTransitive")),
                   ],
                 ),
               ),
@@ -18563,15 +17435,15 @@ fn step_396() -> Unit raise {
                   @readable.fol,
                   [
                     @readable.Prev,
-                    @readable.Thm("IN_Ray", () => in_ray()),
+                    @readable.Thm("IN_Ray", () => thm_store.get("IN_Ray")),
                     @readable.Label("Distinct"),
                     @readable.Label("t_line"),
                     @readable.Label("AGBncol"),
-                    @readable.Thm("RaySameSide", () => raysameside()),
+                    @readable.Thm("RaySameSide", () => thm_store.get("RaySameSide")),
                     @readable.Label("Cnsim_tG"),
-                    @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-                    @readable.Thm("IN_SING", () => @sets.in_sing()),
-                    @readable.Thm("NOTIN", () => notin()),
+                    @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+                    @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
+                    @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
                   ],
                 ),
               ),
@@ -18583,8 +17455,8 @@ fn step_396() -> Unit raise {
                   [
                     @readable.Prev,
                     @readable.Label("GnotAB"),
-                    @readable.Thm("NOTIN", () => notin()),
-                    @readable.Thm("IN_Ray", () => in_ray()),
+                    @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
+                    @readable.Thm("IN_Ray", () => thm_store.get("IN_Ray")),
                   ],
                 ),
               ),
@@ -18597,10 +17469,10 @@ fn step_396() -> Unit raise {
                     @readable.Label("AGBncol"),
                     @readable.Label("notCrBG"),
                     @readable.Prev,
-                    @readable.Thm("B1'", () => b1_p()),
+                    @readable.Thm("B1'", () => thm_store.get("B1'")),
                     @readable.Thm(
                       "EuclidPropositionI_16",
-                      () => euclidpropositioni_16(),
+                      () => thm_store.get("EuclidPropositionI_16"),
                     ),
                   ],
                 ),
@@ -18613,7 +17485,7 @@ fn step_396() -> Unit raise {
                   [
                     @readable.Prev,
                     @readable.Label("rAGrAE"),
-                    @readable.Thm("Angle_DEF", () => angle_def()),
+                    @readable.Thm("Angle_DEF", () => thm_store.get("Angle_DEF")),
                   ],
                 ),
               ),
@@ -18621,10 +17493,10 @@ fn step_396() -> Unit raise {
                 @readable.fol,
                 [
                   @readable.Label("EABncol"),
-                  @readable.Thm("ANGLE", () => angle()),
+                  @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
                   @readable.Label("AltIntAngCong"),
                   @readable.Prev,
-                  @readable.Thm("AngleTrichotomy1", () => angletrichotomy1()),
+                  @readable.Thm("AngleTrichotomy1", () => thm_store.get("AngleTrichotomy1")),
                 ],
               ),
             ],
@@ -18641,7 +17513,7 @@ fn step_396() -> Unit raise {
               @readable.Label("Distinct"),
               @readable.Prev,
               @readable.Label("Cnsim_tE"),
-              @readable.Thm("AtMost2Sides", () => atmost2sides()),
+              @readable.Thm("AtMost2Sides", () => thm_store.get("AtMost2Sides")),
             ],
           ),
         ),
@@ -18653,8 +17525,8 @@ fn step_396() -> Unit raise {
             [
               @readable.Label("t_line"),
               @readable.Prev,
-              @readable.Thm("SameSide_DEF", () => sameside_def()),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("SameSide_DEF", () => thm_store.get("SameSide_DEF")),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -18667,10 +17539,10 @@ fn step_396() -> Unit raise {
               @readable.Label("Distinct"),
               @readable.Label("GnotAB"),
               @readable.Label("notGBC"),
-              @readable.Thm("IN_Ray", () => in_ray()),
+              @readable.Thm("IN_Ray", () => thm_store.get("IN_Ray")),
               @readable.Label("GnotAB"),
-              @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-              @readable.Thm("IN_SING", () => @sets.in_sing()),
+              @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+              @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
             ],
           ),
         ),
@@ -18682,7 +17554,7 @@ fn step_396() -> Unit raise {
             [
               @readable.Label("Distinct"),
               @readable.Prev,
-              @readable.Thm("RayWellDefined", () => raywelldefined()),
+              @readable.Thm("RayWellDefined", () => thm_store.get("RayWellDefined")),
             ],
           ),
         ),
@@ -18693,9 +17565,9 @@ fn step_396() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("EABncol"),
-              @readable.Thm("ANGLE", () => angle()),
+              @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
               @readable.Label("AltIntAngCong"),
-              @readable.Thm("C5Symmetric", () => c5symmetric()),
+              @readable.Thm("C5Symmetric", () => thm_store.get("C5Symmetric")),
             ],
           ),
         ),
@@ -18710,7 +17582,7 @@ fn step_396() -> Unit raise {
               @readable.Label("Distinct"),
               @readable.Label("Gsim_tC"),
               @readable.Label("Ensim_tC"),
-              @readable.Thm("SameSideTransitive", () => samesidetransitive()),
+              @readable.Thm("SameSideTransitive", () => thm_store.get("SameSideTransitive")),
             ],
           ),
         ),
@@ -18721,15 +17593,15 @@ fn step_396() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("IN_Ray", () => in_ray()),
+              @readable.Thm("IN_Ray", () => thm_store.get("IN_Ray")),
               @readable.Label("Distinct"),
               @readable.Label("t_line"),
               @readable.Label("AGBncol"),
-              @readable.Thm("RaySameSide", () => raysameside()),
+              @readable.Thm("RaySameSide", () => thm_store.get("RaySameSide")),
               @readable.Label("Ensim_tG"),
-              @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-              @readable.Thm("IN_SING", () => @sets.in_sing()),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+              @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -18741,8 +17613,8 @@ fn step_396() -> Unit raise {
             [
               @readable.Prev,
               @readable.Label("GnotAB"),
-              @readable.Thm("NOTIN", () => notin()),
-              @readable.Thm("IN_Ray", () => in_ray()),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
+              @readable.Thm("IN_Ray", () => thm_store.get("IN_Ray")),
             ],
           ),
         ),
@@ -18755,8 +17627,8 @@ fn step_396() -> Unit raise {
               @readable.Label("AGBncol"),
               @readable.Label("notErAG"),
               @readable.Prev,
-              @readable.Thm("B1'", () => b1_p()),
-              @readable.Thm("EuclidPropositionI_16", () => euclidpropositioni_16()),
+              @readable.Thm("B1'", () => thm_store.get("B1'")),
+              @readable.Thm("EuclidPropositionI_16", () => thm_store.get("EuclidPropositionI_16")),
             ],
           ),
         ),
@@ -18768,7 +17640,7 @@ fn step_396() -> Unit raise {
             [
               @readable.Prev,
               @readable.Label("rBGrBC"),
-              @readable.Thm("Angle_DEF", () => angle_def()),
+              @readable.Thm("Angle_DEF", () => thm_store.get("Angle_DEF")),
             ],
           ),
         ),
@@ -18776,21 +17648,15 @@ fn step_396() -> Unit raise {
           @readable.fol,
           [
             @readable.Label("EABncol"),
-            @readable.Thm("ANGLE", () => angle()),
+            @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
             @readable.Label("flipAltIntAngCong"),
             @readable.Prev,
-            @readable.Thm("AngleTrichotomy1", () => angletrichotomy1()),
+            @readable.Thm("AngleTrichotomy1", () => thm_store.get("AngleTrichotomy1")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `AlternateInteriorAngles`
-pub fn alternateinteriorangles() -> @kernel.Thm {
-  thm_store.get("AlternateInteriorAngles")
 }
 
 ///|
@@ -18811,7 +17677,7 @@ fn step_397() -> Unit raise {
             [
               @readable.Label("H1"),
               @readable.Label("H2"),
-              @readable.Thm("B1'", () => b1_p()),
+              @readable.Thm("B1'", () => thm_store.get("B1'")),
             ],
           ),
         ),
@@ -18825,11 +17691,11 @@ fn step_397() -> Unit raise {
               @readable.Label("l_line"),
               @readable.Label("m_line"),
               @readable.Label("notGmHl"),
-              @readable.Thm("NonCollinearRaa", () => noncollinearraa()),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
-              @readable.Thm("Collinear_DEF", () => collinear_def()),
+              @readable.Thm("NonCollinearRaa", () => thm_store.get("NonCollinearRaa")),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
+              @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
               @readable.Label("t_line"),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -18841,10 +17707,10 @@ fn step_397() -> Unit raise {
             [
               @readable.Prev,
               @readable.Label("Distinct"),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
               @readable.Thm(
                 "NoncollinearityExtendsToLine",
-                () => noncollinearityextendstoline(),
+                () => thm_store.get("NoncollinearityExtendsToLine"),
               ),
             ],
           ),
@@ -18871,10 +17737,10 @@ fn step_397() -> Unit raise {
                           @readable.Label("H2"),
                           @readable.Thm(
                             "VerticalAnglesCong",
-                            () => verticalanglescong(),
+                            () => thm_store.get("VerticalAnglesCong"),
                           ),
                           @readable.Label("HGAncol"),
-                          @readable.Thm("ANGLE", () => angle()),
+                          @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
                         ],
                       ),
                     ),
@@ -18885,7 +17751,7 @@ fn step_397() -> Unit raise {
                         @readable.fol,
                         [
                           @readable.Prev,
-                          @readable.Thm("C5Symmetric", () => c5symmetric()),
+                          @readable.Thm("C5Symmetric", () => thm_store.get("C5Symmetric")),
                         ],
                       ),
                     ),
@@ -18898,7 +17764,7 @@ fn step_397() -> Unit raise {
                           @readable.Label("boo"),
                           @readable.Prev,
                           @readable.Label("EGBeqGHD"),
-                          @readable.Thm("C5Transitive", () => c5transitive()),
+                          @readable.Thm("C5Transitive", () => thm_store.get("C5Transitive")),
                         ],
                       ),
                     ),
@@ -18906,7 +17772,7 @@ fn step_397() -> Unit raise {
                       @readable.fol,
                       [
                         @readable.Prev,
-                        @readable.Thm("AngleSymmetry", () => anglesymmetry()),
+                        @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
                       ],
                     ),
                   ],
@@ -18921,10 +17787,10 @@ fn step_397() -> Unit raise {
                         [
                           @readable.Label("BGHncol"),
                           @readable.Label("H1"),
-                          @readable.Thm("B1'", () => b1_p()),
+                          @readable.Thm("B1'", () => thm_store.get("B1'")),
                           @readable.Thm(
                             "SupplementaryAngles_DEF",
-                            () => supplementaryangles_def(),
+                            () => thm_store.get("SupplementaryAngles_DEF"),
                           ),
                         ],
                       ),
@@ -18934,9 +17800,9 @@ fn step_397() -> Unit raise {
                       [
                         @readable.Prev,
                         @readable.Label("BGHeqGHD"),
-                        @readable.Thm("AngleSymmetry", () => anglesymmetry()),
-                        @readable.Thm("SupplementUnique", () => supplementunique()),
-                        @readable.Thm("AngleSymmetry", () => anglesymmetry()),
+                        @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
+                        @readable.Thm("SupplementUnique", () => thm_store.get("SupplementUnique")),
+                        @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
                       ],
                     ),
                   ],
@@ -18955,18 +17821,12 @@ fn step_397() -> Unit raise {
             @readable.Label("HGAncol"),
             @readable.Label("H3"),
             @readable.Prev,
-            @readable.Thm("AlternateInteriorAngles", () => alternateinteriorangles()),
+            @readable.Thm("AlternateInteriorAngles", () => thm_store.get("AlternateInteriorAngles")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `EuclidPropositionI_28`
-pub fn euclidpropositioni_28() -> @kernel.Thm {
-  thm_store.get("EuclidPropositionI_28")
 }
 
 ///|
@@ -18984,8 +17844,8 @@ fn step_399() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("Quadrilateral_DEF", () => quadrilateral_def()),
-              @readable.Thm("Tetralateral_DEF", () => tetralateral_def()),
+              @readable.Thm("Quadrilateral_DEF", () => thm_store.get("Quadrilateral_DEF")),
+              @readable.Thm("Tetralateral_DEF", () => thm_store.get("Tetralateral_DEF")),
             ],
           ),
         ),
@@ -18995,7 +17855,7 @@ fn step_399() -> Unit raise {
           "ac_line",
           @readable.by(
             @readable.fol,
-            [@readable.Label("TetraABCD"), @readable.Thm("I1", () => i1())],
+            [@readable.Label("TetraABCD"), @readable.Thm("I1", () => thm_store.get("I1"))],
           ),
         ),
         @readable.consider(
@@ -19004,7 +17864,7 @@ fn step_399() -> Unit raise {
           "bd_line",
           @readable.by(
             @readable.fol,
-            [@readable.Label("TetraABCD"), @readable.Thm("I1", () => i1())],
+            [@readable.Label("TetraABCD"), @readable.Thm("I1", () => thm_store.get("I1"))],
           ),
         ),
         @readable.consider(
@@ -19013,7 +17873,7 @@ fn step_399() -> Unit raise {
           "l_line",
           @readable.by(
             @readable.fol,
-            [@readable.Label("TetraABCD"), @readable.Thm("I1", () => i1())],
+            [@readable.Label("TetraABCD"), @readable.Thm("I1", () => thm_store.get("I1"))],
           ),
         ),
         @readable.consider(
@@ -19022,7 +17882,7 @@ fn step_399() -> Unit raise {
           "m_line",
           @readable.by(
             @readable.fol,
-            [@readable.Label("TetraABCD"), @readable.Thm("I1", () => i1())],
+            [@readable.Label("TetraABCD"), @readable.Thm("I1", () => thm_store.get("I1"))],
           ),
         ),
         @readable.have(
@@ -19034,8 +17894,8 @@ fn step_399() -> Unit raise {
               @readable.Label("l_line"),
               @readable.Label("m_line"),
               @readable.Label("TetraABCD"),
-              @readable.Thm("Collinear_DEF", () => collinear_def()),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -19046,9 +17906,9 @@ fn step_399() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("TetraABCD"),
-              @readable.Thm("SEGMENT", () => segment()),
-              @readable.Thm("C2Reflexive", () => c2reflexive()),
-              @readable.Thm("SegmentSymmetry", () => segmentsymmetry()),
+              @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
+              @readable.Thm("C2Reflexive", () => thm_store.get("C2Reflexive")),
+              @readable.Thm("SegmentSymmetry", () => thm_store.get("SegmentSymmetry")),
             ],
           ),
         ),
@@ -19061,7 +17921,7 @@ fn step_399() -> Unit raise {
               @readable.Label("TetraABCD"),
               @readable.Label("H2"),
               @readable.Prev,
-              @readable.Thm("SSS", () => sss()),
+              @readable.Thm("SSS", () => thm_store.get("SSS")),
             ],
           ),
         ),
@@ -19072,7 +17932,7 @@ fn step_399() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("TriangleCong_DEF", () => trianglecong_def()),
+              @readable.Thm("TriangleCong_DEF", () => thm_store.get("TriangleCong_DEF")),
             ],
           ),
         ),
@@ -19083,9 +17943,9 @@ fn step_399() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("TetraABCD"),
-              @readable.Thm("SEGMENT", () => segment()),
+              @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
               @readable.Label("H2"),
-              @readable.Thm("C2Symmetric", () => c2symmetric()),
+              @readable.Thm("C2Symmetric", () => thm_store.get("C2Symmetric")),
             ],
           ),
         ),
@@ -19099,7 +17959,7 @@ fn step_399() -> Unit raise {
               @readable.Label("H2"),
               @readable.Prev,
               @readable.Label("seg_refl"),
-              @readable.Thm("SSS", () => sss()),
+              @readable.Thm("SSS", () => thm_store.get("SSS")),
             ],
           ),
         ),
@@ -19110,8 +17970,8 @@ fn step_399() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("TriangleCong_DEF", () => trianglecong_def()),
-              @readable.Thm("AngleSymmetry", () => anglesymmetry()),
+              @readable.Thm("TriangleCong_DEF", () => thm_store.get("TriangleCong_DEF")),
+              @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
             ],
           ),
         ),
@@ -19126,7 +17986,7 @@ fn step_399() -> Unit raise {
               @readable.Label("m_line"),
               @readable.Thm(
                 "FiveChoicesQuadrilateral",
-                () => fivechoicesquadrilateral(),
+                () => thm_store.get("FiveChoicesQuadrilateral"),
               ),
             ],
           ),
@@ -19149,7 +18009,7 @@ fn step_399() -> Unit raise {
                       @readable.Label("l_line"),
                       @readable.Label("notBDlACm"),
                       @readable.Prev,
-                      @readable.Thm("SameSideSymmetric", () => samesidesymmetric()),
+                      @readable.Thm("SameSideSymmetric", () => thm_store.get("SameSideSymmetric")),
                     ],
                   ),
                 ),
@@ -19165,10 +18025,10 @@ fn step_399() -> Unit raise {
                       @readable.Label("notBDlACm"),
                       @readable.Prev,
                       @readable.Label("BCAeqDAC"),
-                      @readable.Thm("AngleSymmetry", () => anglesymmetry()),
+                      @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
                       @readable.Thm(
                         "AlternateInteriorAngles",
-                        () => alternateinteriorangles(),
+                        () => thm_store.get("AlternateInteriorAngles"),
                       ),
                       @readable.Label("bd_line"),
                       @readable.Label("BCAeqDAC"),
@@ -19182,7 +18042,7 @@ fn step_399() -> Unit raise {
                     @readable.Label("ac_line"),
                     @readable.Label("bd_line"),
                     @readable.Prev,
-                    @readable.Thm("Parallelogram_DEF", () => parallelogram_def()),
+                    @readable.Thm("Parallelogram_DEF", () => thm_store.get("Parallelogram_DEF")),
                   ],
                 ),
               ],
@@ -19203,7 +18063,7 @@ fn step_399() -> Unit raise {
                       @readable.Label("CDBeqABD"),
                       @readable.Thm(
                         "AlternateInteriorAngles",
-                        () => alternateinteriorangles(),
+                        () => thm_store.get("AlternateInteriorAngles"),
                       ),
                     ],
                   ),
@@ -19222,7 +18082,7 @@ fn step_399() -> Unit raise {
                       @readable.Label("CDBeqABD"),
                       @readable.Thm(
                         "AlternateInteriorAngles",
-                        () => alternateinteriorangles(),
+                        () => thm_store.get("AlternateInteriorAngles"),
                       ),
                     ],
                   ),
@@ -19235,8 +18095,8 @@ fn step_399() -> Unit raise {
                     @readable.Label("bd_line"),
                     @readable.Label("bparalleld"),
                     @readable.Prev,
-                    @readable.Thm("ParallelSymmetry", () => parallelsymmetry()),
-                    @readable.Thm("Parallelogram_DEF", () => parallelogram_def()),
+                    @readable.Thm("ParallelSymmetry", () => thm_store.get("ParallelSymmetry")),
+                    @readable.Thm("Parallelogram_DEF", () => thm_store.get("Parallelogram_DEF")),
                   ],
                 ),
               ],
@@ -19246,12 +18106,6 @@ fn step_399() -> Unit raise {
       ),
     ),
   ))
-}
-
-///|
-/// `OppositeSidesCongImpliesParallelogram`
-pub fn oppositesidescongimpliesparallelogram() -> @kernel.Thm {
-  thm_store.get("OppositeSidesCongImpliesParallelogram")
 }
 
 ///|
@@ -19269,8 +18123,8 @@ fn step_403() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("Quadrilateral_DEF", () => quadrilateral_def()),
-              @readable.Thm("Tetralateral_DEF", () => tetralateral_def()),
+              @readable.Thm("Quadrilateral_DEF", () => thm_store.get("Quadrilateral_DEF")),
+              @readable.Thm("Tetralateral_DEF", () => thm_store.get("Tetralateral_DEF")),
             ],
           ),
         ),
@@ -19281,9 +18135,9 @@ fn step_403() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("TetraABCD"),
-              @readable.Thm("ANGLE", () => angle()),
+              @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
               @readable.Label("H2"),
-              @readable.Thm("C5Symmetric", () => c5symmetric()),
+              @readable.Thm("C5Symmetric", () => thm_store.get("C5Symmetric")),
             ],
           ),
         ),
@@ -19293,7 +18147,7 @@ fn step_403() -> Unit raise {
           "lm_line",
           @readable.by(
             @readable.fol,
-            [@readable.Label("TetraABCD"), @readable.Thm("I1", () => i1())],
+            [@readable.Label("TetraABCD"), @readable.Thm("I1", () => thm_store.get("I1"))],
           ),
         ),
         @readable.consider(
@@ -19302,7 +18156,7 @@ fn step_403() -> Unit raise {
           "bd_line",
           @readable.by(
             @readable.fol,
-            [@readable.Label("TetraABCD"), @readable.Thm("I1", () => i1())],
+            [@readable.Label("TetraABCD"), @readable.Thm("I1", () => thm_store.get("I1"))],
           ),
         ),
         @readable.have(
@@ -19313,9 +18167,9 @@ fn step_403() -> Unit raise {
             [
               @readable.Label("c_line"),
               @readable.Label("bd_line"),
-              @readable.Thm("Collinear_DEF", () => collinear_def()),
+              @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
               @readable.Label("TetraABCD"),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -19339,7 +18193,7 @@ fn step_403() -> Unit raise {
                     @readable.Prev,
                     @readable.Thm(
                       "EuclidPropositionI_21",
-                      () => euclidpropositioni_21(),
+                      () => thm_store.get("EuclidPropositionI_21"),
                     ),
                   ],
                 ),
@@ -19350,7 +18204,7 @@ fn step_403() -> Unit raise {
                   @readable.Prev,
                   @readable.Label("H2'"),
                   @readable.Label("H2"),
-                  @readable.Thm("AngleTrichotomy1", () => angletrichotomy1()),
+                  @readable.Thm("AngleTrichotomy1", () => thm_store.get("AngleTrichotomy1")),
                 ],
               ),
             ],
@@ -19367,7 +18221,7 @@ fn step_403() -> Unit raise {
               @readable.Prev,
               @readable.Thm(
                 "FiveChoicesQuadrilateral",
-                () => fivechoicesquadrilateral(),
+                () => thm_store.get("FiveChoicesQuadrilateral"),
               ),
             ],
           ),
@@ -19377,7 +18231,7 @@ fn step_403() -> Unit raise {
           "AintBCD",
           @readable.by(
             @readable.fol,
-            [@readable.Prev, @readable.Thm("ConvexQuad_DEF", () => convexquad_def())],
+            [@readable.Prev, @readable.Thm("ConvexQuad_DEF", () => thm_store.get("ConvexQuad_DEF"))],
           ),
         ),
         @readable.have(
@@ -19389,7 +18243,7 @@ fn step_403() -> Unit raise {
               @readable.Label("c_line"),
               @readable.Label("bd_line"),
               @readable.Prev,
-              @readable.Thm("InteriorUse", () => interioruse()),
+              @readable.Thm("InteriorUse", () => thm_store.get("InteriorUse")),
             ],
           ),
         ),
@@ -19402,7 +18256,7 @@ fn step_403() -> Unit raise {
               @readable.Label("bd_line"),
               @readable.Label("c_line"),
               @readable.Label("AintBCD"),
-              @readable.Thm("InteriorUse", () => interioruse()),
+              @readable.Thm("InteriorUse", () => thm_store.get("InteriorUse")),
             ],
           ),
         ),
@@ -19417,9 +18271,9 @@ fn step_403() -> Unit raise {
               @readable.Prev,
               @readable.Label("a_line"),
               @readable.Label("c_line"),
-              @readable.Thm("PARALLEL", () => parallel()),
-              @readable.Thm("MEMBER_NOT_EMPTY", () => @sets.member_not_empty()),
-              @readable.Thm("IN_INTER", () => @sets.in_inter()),
+              @readable.Thm("PARALLEL", () => thm_store.get("PARALLEL")),
+              @readable.Thm("MEMBER_NOT_EMPTY", () => @sets.thm("MEMBER_NOT_EMPTY")),
+              @readable.Thm("IN_INTER", () => @sets.thm("IN_INTER")),
             ],
           ),
         ),
@@ -19431,7 +18285,7 @@ fn step_403() -> Unit raise {
             [
               @readable.Label("a_line"),
               @readable.Prev,
-              @readable.Thm("Collinear_DEF", () => collinear_def()),
+              @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
               @readable.Label("c_line"),
             ],
           ),
@@ -19445,8 +18299,8 @@ fn step_403() -> Unit raise {
               @readable.Label("Gac"),
               @readable.Label("ABGcol"),
               @readable.Label("TetraABCD"),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
-              @readable.Thm("Collinear_DEF", () => collinear_def()),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
+              @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
             ],
           ),
         ),
@@ -19460,8 +18314,8 @@ fn step_403() -> Unit raise {
               @readable.Label("Gac"),
               @readable.Label("GnotABCD"),
               @readable.Label("point_off_line"),
-              @readable.Thm("NonCollinearRaa", () => noncollinearraa()),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("NonCollinearRaa", () => thm_store.get("NonCollinearRaa")),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
             ],
           ),
         ),
@@ -19472,7 +18326,7 @@ fn step_403() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
             ],
           ),
         ),
@@ -19483,9 +18337,9 @@ fn step_403() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("bd_line"),
-              @readable.Thm("Collinear_DEF", () => collinear_def()),
+              @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
               @readable.Label("BGCncol"),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -19497,8 +18351,8 @@ fn step_403() -> Unit raise {
             [
               @readable.Label("Bsim_cA"),
               @readable.Label("Gac"),
-              @readable.Thm("SameSide_DEF", () => sameside_def()),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("SameSide_DEF", () => thm_store.get("SameSide_DEF")),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -19517,7 +18371,7 @@ fn step_403() -> Unit raise {
                 "ABG",
                 @readable.by(
                   @readable.fol,
-                  [@readable.Prev, @readable.Thm("NOTIN", () => notin())],
+                  [@readable.Prev, @readable.Thm("NOTIN", () => thm_store.get("NOTIN"))],
                 ),
               ),
               @readable.have(
@@ -19525,7 +18379,7 @@ fn step_403() -> Unit raise {
                 "rABrAG",
                 @readable.by(
                   @readable.fol,
-                  [@readable.Prev, @readable.Thm("IntervalRay", () => intervalray())],
+                  [@readable.Prev, @readable.Thm("IntervalRay", () => thm_store.get("IntervalRay"))],
                 ),
               ),
               @readable.have(
@@ -19536,7 +18390,7 @@ fn step_403() -> Unit raise {
                   [
                     @readable.Label("bd_line"),
                     @readable.Label("ABG"),
-                    @readable.Thm("SameSide_DEF", () => sameside_def()),
+                    @readable.Thm("SameSide_DEF", () => thm_store.get("SameSide_DEF")),
                   ],
                 ),
               ),
@@ -19551,7 +18405,7 @@ fn step_403() -> Unit raise {
                     @readable.Label("notGb"),
                     @readable.Label("Asim_bD"),
                     @readable.Prev,
-                    @readable.Thm("SameSideTransitive", () => samesidetransitive()),
+                    @readable.Thm("SameSideTransitive", () => thm_store.get("SameSideTransitive")),
                   ],
                 ),
               ),
@@ -19564,11 +18418,11 @@ fn step_403() -> Unit raise {
                     @readable.Label("bd_line"),
                     @readable.Label("notGb"),
                     @readable.Prev,
-                    @readable.Thm("RaySameSide", () => raysameside()),
+                    @readable.Thm("RaySameSide", () => thm_store.get("RaySameSide")),
                     @readable.Label("TetraABCD"),
-                    @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-                    @readable.Thm("IN_SING", () => @sets.in_sing()),
-                    @readable.Thm("NOTIN", () => notin()),
+                    @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+                    @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
+                    @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
                   ],
                 ),
               ),
@@ -19581,8 +18435,8 @@ fn step_403() -> Unit raise {
                     @readable.Label("GnotABCD"),
                     @readable.Label("ABGcol"),
                     @readable.Prev,
-                    @readable.Thm("IN_Ray", () => in_ray()),
-                    @readable.Thm("NOTIN", () => notin()),
+                    @readable.Thm("IN_Ray", () => thm_store.get("IN_Ray")),
+                    @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
                   ],
                 ),
               ),
@@ -19592,7 +18446,7 @@ fn step_403() -> Unit raise {
                 "CDM",
                 @readable.by(
                   @readable.fol,
-                  [@readable.Label("TetraABCD"), @readable.Thm("B2'", () => b2_p())],
+                  [@readable.Label("TetraABCD"), @readable.Thm("B2'", () => thm_store.get("B2'"))],
                 ),
               ),
               @readable.have(
@@ -19602,11 +18456,11 @@ fn step_403() -> Unit raise {
                   @readable.fol,
                   [
                     @readable.Prev,
-                    @readable.Thm("B1'", () => b1_p()),
+                    @readable.Thm("B1'", () => thm_store.get("B1'")),
                     @readable.Label("DCG"),
                     @readable.Thm(
                       "TransitivityBetweennessHelp",
-                      () => transitivitybetweennesshelp(),
+                      () => thm_store.get("TransitivityBetweennessHelp"),
                     ),
                   ],
                 ),
@@ -19622,7 +18476,7 @@ fn step_403() -> Unit raise {
                     @readable.Label("ABG"),
                     @readable.Thm(
                       "SupplementaryAngles_DEF",
-                      () => supplementaryangles_def(),
+                      () => thm_store.get("SupplementaryAngles_DEF"),
                     ),
                   ],
                 ),
@@ -19637,9 +18491,9 @@ fn step_403() -> Unit raise {
                     @readable.Label("H2'"),
                     @readable.Thm(
                       "SupplementsCongAnglesCong",
-                      () => supplementsconganglescong(),
+                      () => thm_store.get("SupplementsCongAnglesCong"),
                     ),
-                    @readable.Thm("AngleSymmetry", () => anglesymmetry()),
+                    @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
                   ],
                 ),
               ),
@@ -19653,10 +18507,10 @@ fn step_403() -> Unit raise {
                     @readable.Label("BGCncol"),
                     @readable.Label("GDM"),
                     @readable.Label("DCG"),
-                    @readable.Thm("B1'", () => b1_p()),
+                    @readable.Thm("B1'", () => thm_store.get("B1'")),
                     @readable.Thm(
                       "EuclidPropositionI_16",
-                      () => euclidpropositioni_16(),
+                      () => thm_store.get("EuclidPropositionI_16"),
                     ),
                   ],
                 ),
@@ -19669,12 +18523,12 @@ fn step_403() -> Unit raise {
                   [
                     @readable.Prev,
                     @readable.Label("BCGncol"),
-                    @readable.Thm("ANGLE", () => angle()),
+                    @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
                     @readable.Label("MDAeqGBC"),
-                    @readable.Thm("AngleTrichotomy2", () => angletrichotomy2()),
+                    @readable.Thm("AngleTrichotomy2", () => thm_store.get("AngleTrichotomy2")),
                     @readable.Thm(
                       "AngleOrderTransitivity",
-                      () => angleordertransitivity(),
+                      () => thm_store.get("AngleOrderTransitivity"),
                     ),
                   ],
                 ),
@@ -19687,8 +18541,8 @@ fn step_403() -> Unit raise {
                   [
                     @readable.Prev,
                     @readable.Label("rABrAG"),
-                    @readable.Thm("Angle_DEF", () => angle_def()),
-                    @readable.Thm("AngleSymmetry", () => anglesymmetry()),
+                    @readable.Thm("Angle_DEF", () => thm_store.get("Angle_DEF")),
+                    @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
                   ],
                 ),
               ),
@@ -19697,7 +18551,7 @@ fn step_403() -> Unit raise {
                 [
                   @readable.Prev,
                   @readable.Label("H2"),
-                  @readable.Thm("AngleTrichotomy1", () => angletrichotomy1()),
+                  @readable.Thm("AngleTrichotomy1", () => thm_store.get("AngleTrichotomy1")),
                 ],
               ),
             ],
@@ -19720,8 +18574,8 @@ fn step_403() -> Unit raise {
                   @readable.fol,
                   [
                     @readable.Prev,
-                    @readable.Thm("B1'", () => b1_p()),
-                    @readable.Thm("NOTIN", () => notin()),
+                    @readable.Thm("B1'", () => thm_store.get("B1'")),
+                    @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
                   ],
                 ),
               ),
@@ -19730,7 +18584,7 @@ fn step_403() -> Unit raise {
                 "rBArBG",
                 @readable.by(
                   @readable.fol,
-                  [@readable.Prev, @readable.Thm("IntervalRay", () => intervalray())],
+                  [@readable.Prev, @readable.Thm("IntervalRay", () => thm_store.get("IntervalRay"))],
                 ),
               ),
               @readable.have(
@@ -19741,7 +18595,7 @@ fn step_403() -> Unit raise {
                   [
                     @readable.Label("bd_line"),
                     @readable.Label("BAG"),
-                    @readable.Thm("SameSide_DEF", () => sameside_def()),
+                    @readable.Thm("SameSide_DEF", () => thm_store.get("SameSide_DEF")),
                   ],
                 ),
               ),
@@ -19756,7 +18610,7 @@ fn step_403() -> Unit raise {
                     @readable.Label("notGb"),
                     @readable.Label("Bsim_cA"),
                     @readable.Prev,
-                    @readable.Thm("SameSideTransitive", () => samesidetransitive()),
+                    @readable.Thm("SameSideTransitive", () => thm_store.get("SameSideTransitive")),
                   ],
                 ),
               ),
@@ -19769,11 +18623,11 @@ fn step_403() -> Unit raise {
                     @readable.Label("bd_line"),
                     @readable.Label("notGb"),
                     @readable.Prev,
-                    @readable.Thm("RaySameSide", () => raysameside()),
+                    @readable.Thm("RaySameSide", () => thm_store.get("RaySameSide")),
                     @readable.Label("TetraABCD"),
-                    @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-                    @readable.Thm("IN_SING", () => @sets.in_sing()),
-                    @readable.Thm("NOTIN", () => notin()),
+                    @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+                    @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
+                    @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
                   ],
                 ),
               ),
@@ -19786,8 +18640,8 @@ fn step_403() -> Unit raise {
                     @readable.Label("GnotABCD"),
                     @readable.Label("ABGcol"),
                     @readable.Prev,
-                    @readable.Thm("IN_Ray", () => in_ray()),
-                    @readable.Thm("NOTIN", () => notin()),
+                    @readable.Thm("IN_Ray", () => thm_store.get("IN_Ray")),
+                    @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
                   ],
                 ),
               ),
@@ -19797,7 +18651,7 @@ fn step_403() -> Unit raise {
                 "DCM",
                 @readable.by(
                   @readable.fol,
-                  [@readable.Thm("B2'", () => b2_p()), @readable.Label("TetraABCD")],
+                  [@readable.Thm("B2'", () => thm_store.get("B2'")), @readable.Label("TetraABCD")],
                 ),
               ),
               @readable.have(
@@ -19807,11 +18661,11 @@ fn step_403() -> Unit raise {
                   @readable.fol,
                   [
                     @readable.Prev,
-                    @readable.Thm("B1'", () => b1_p()),
+                    @readable.Thm("B1'", () => thm_store.get("B1'")),
                     @readable.Label("CDG"),
                     @readable.Thm(
                       "TransitivityBetweennessHelp",
-                      () => transitivitybetweennesshelp(),
+                      () => thm_store.get("TransitivityBetweennessHelp"),
                     ),
                   ],
                 ),
@@ -19823,14 +18677,14 @@ fn step_403() -> Unit raise {
                   @readable.fol,
                   [
                     @readable.Label("TetraABCD"),
-                    @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+                    @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
                     @readable.Label("DCM"),
                     @readable.Label("BAG"),
                     @readable.Thm(
                       "SupplementaryAngles_DEF",
-                      () => supplementaryangles_def(),
+                      () => thm_store.get("SupplementaryAngles_DEF"),
                     ),
-                    @readable.Thm("AngleSymmetry", () => anglesymmetry()),
+                    @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
                   ],
                 ),
               ),
@@ -19844,7 +18698,7 @@ fn step_403() -> Unit raise {
                     @readable.Label("H2'"),
                     @readable.Thm(
                       "SupplementsCongAnglesCong",
-                      () => supplementsconganglescong(),
+                      () => thm_store.get("SupplementsCongAnglesCong"),
                     ),
                   ],
                 ),
@@ -19859,10 +18713,10 @@ fn step_403() -> Unit raise {
                     @readable.Label("GCM"),
                     @readable.Label("BCGncol"),
                     @readable.Label("CDG"),
-                    @readable.Thm("B1'", () => b1_p()),
+                    @readable.Thm("B1'", () => thm_store.get("B1'")),
                     @readable.Thm(
                       "EuclidPropositionI_16",
-                      () => euclidpropositioni_16(),
+                      () => thm_store.get("EuclidPropositionI_16"),
                     ),
                   ],
                 ),
@@ -19875,12 +18729,12 @@ fn step_403() -> Unit raise {
                   [
                     @readable.Prev,
                     @readable.Label("BCGncol"),
-                    @readable.Thm("ANGLE", () => angle()),
+                    @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
                     @readable.Label("GADeqMCB"),
-                    @readable.Thm("AngleTrichotomy2", () => angletrichotomy2()),
+                    @readable.Thm("AngleTrichotomy2", () => thm_store.get("AngleTrichotomy2")),
                     @readable.Thm(
                       "AngleOrderTransitivity",
-                      () => angleordertransitivity(),
+                      () => thm_store.get("AngleOrderTransitivity"),
                     ),
                   ],
                 ),
@@ -19893,7 +18747,7 @@ fn step_403() -> Unit raise {
                   [
                     @readable.Prev,
                     @readable.Label("rBArBG"),
-                    @readable.Thm("Angle_DEF", () => angle_def()),
+                    @readable.Thm("Angle_DEF", () => thm_store.get("Angle_DEF")),
                   ],
                 ),
               ),
@@ -19902,7 +18756,7 @@ fn step_403() -> Unit raise {
                 [
                   @readable.Prev,
                   @readable.Label("H2"),
-                  @readable.Thm("AngleTrichotomy1", () => angletrichotomy1()),
+                  @readable.Thm("AngleTrichotomy1", () => thm_store.get("AngleTrichotomy1")),
                 ],
               ),
             ],
@@ -19917,19 +18771,13 @@ fn step_403() -> Unit raise {
             @readable.Label("notABG"),
             @readable.Label("notBGA"),
             @readable.Prev,
-            @readable.Thm("B3'", () => b3_p()),
-            @readable.Thm("NOTIN", () => notin()),
+            @readable.Thm("B3'", () => thm_store.get("B3'")),
+            @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `OppositeAnglesCongImpliesParallelogramHelp`
-pub fn oppositeanglescongimpliesparallelogramhelp() -> @kernel.Thm {
-  thm_store.get("OppositeAnglesCongImpliesParallelogramHelp")
 }
 
 ///|
@@ -19947,7 +18795,7 @@ fn step_405() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("QuadrilateralSymmetry", () => quadrilateralsymmetry()),
+              @readable.Thm("QuadrilateralSymmetry", () => thm_store.get("QuadrilateralSymmetry")),
             ],
           ),
         ),
@@ -19958,8 +18806,8 @@ fn step_405() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("Quadrilateral_DEF", () => quadrilateral_def()),
-              @readable.Thm("Tetralateral_DEF", () => tetralateral_def()),
+              @readable.Thm("Quadrilateral_DEF", () => thm_store.get("Quadrilateral_DEF")),
+              @readable.Thm("Tetralateral_DEF", () => thm_store.get("Tetralateral_DEF")),
             ],
           ),
         ),
@@ -19970,9 +18818,9 @@ fn step_405() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("TetraABCD"),
-              @readable.Thm("ANGLE", () => angle()),
+              @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
               @readable.Label("H2"),
-              @readable.Thm("C5Symmetric", () => c5symmetric()),
+              @readable.Thm("C5Symmetric", () => thm_store.get("C5Symmetric")),
             ],
           ),
         ),
@@ -19982,7 +18830,7 @@ fn step_405() -> Unit raise {
           "a_line",
           @readable.by(
             @readable.fol,
-            [@readable.Label("TetraABCD"), @readable.Thm("I1", () => i1())],
+            [@readable.Label("TetraABCD"), @readable.Thm("I1", () => thm_store.get("I1"))],
           ),
         ),
         @readable.consider(
@@ -19991,7 +18839,7 @@ fn step_405() -> Unit raise {
           "b_line",
           @readable.by(
             @readable.fol,
-            [@readable.Label("TetraABCD"), @readable.Thm("I1", () => i1())],
+            [@readable.Label("TetraABCD"), @readable.Thm("I1", () => thm_store.get("I1"))],
           ),
         ),
         @readable.consider(
@@ -20000,7 +18848,7 @@ fn step_405() -> Unit raise {
           "c_line",
           @readable.by(
             @readable.fol,
-            [@readable.Label("TetraABCD"), @readable.Thm("I1", () => i1())],
+            [@readable.Label("TetraABCD"), @readable.Thm("I1", () => thm_store.get("I1"))],
           ),
         ),
         @readable.consider(
@@ -20009,7 +18857,7 @@ fn step_405() -> Unit raise {
           "d_line",
           @readable.by(
             @readable.fol,
-            [@readable.Label("TetraABCD"), @readable.Thm("I1", () => i1())],
+            [@readable.Label("TetraABCD"), @readable.Thm("I1", () => thm_store.get("I1"))],
           ),
         ),
         @readable.by(
@@ -20025,9 +18873,9 @@ fn step_405() -> Unit raise {
             @readable.Label("d_line"),
             @readable.Thm(
               "OppositeAnglesCongImpliesParallelogramHelp",
-              () => oppositeanglescongimpliesparallelogramhelp(),
+              () => thm_store.get("OppositeAnglesCongImpliesParallelogramHelp"),
             ),
-            @readable.Thm("Parallelogram_DEF", () => parallelogram_def()),
+            @readable.Thm("Parallelogram_DEF", () => thm_store.get("Parallelogram_DEF")),
           ],
         ),
       ],
@@ -20036,21 +18884,9 @@ fn step_405() -> Unit raise {
 }
 
 ///|
-/// `OppositeAnglesCongImpliesParallelogram`
-pub fn oppositeanglescongimpliesparallelogram() -> @kernel.Thm {
-  thm_store.get("OppositeAnglesCongImpliesParallelogram")
-}
-
-///|
 /// P
 fn step_407() -> Unit raise {
   thm_store.set("P", @readable.newaxiom("∀ P : Point, ∀ l : (Point) -> Bool, Line(l) && NOTIN(P, l) → existsunique((m : (Point) -> Bool) => Line(m) && IN(P, m) && parallel(m, l))"))
-}
-
-///|
-/// `P`
-pub fn p() -> @kernel.Thm {
-  thm_store.get("P")
 }
 
 ///|
@@ -20066,21 +18902,9 @@ fn step_409() -> Unit raise {
 }
 
 ///|
-/// `AMa`
-pub fn ama() -> @kernel.Thm {
-  thm_store.get("AMa")
-}
-
-///|
 /// AMb
 fn step_410() -> Unit raise {
   thm_store.set("AMb", @readable.newaxiom("∀ alpha : (Point) -> Bool, Right(alpha) → mu(alpha) == real_of_num(90)"))
-}
-
-///|
-/// `AMb`
-pub fn amb() -> @kernel.Thm {
-  thm_store.get("AMb")
 }
 
 ///|
@@ -20090,21 +18914,9 @@ fn step_411() -> Unit raise {
 }
 
 ///|
-/// `AMc`
-pub fn amc() -> @kernel.Thm {
-  thm_store.get("AMc")
-}
-
-///|
 /// AMd
 fn step_412() -> Unit raise {
   thm_store.set("AMd", @readable.newaxiom("∀ A : Point, ∀ O : Point, ∀ B : Point, ∀ P : Point, IN(P, int_angle(A, O, B)) → mu(angle(A, O, B)) == mu(angle(A, O, P)) + mu(angle(P, O, B))"))
-}
-
-///|
-/// `AMd`
-pub fn amd() -> @kernel.Thm {
-  thm_store.get("AMd")
 }
 
 ///|
@@ -20125,8 +18937,8 @@ fn step_413() -> Unit raise {
             [
               @readable.Label("Distinct"),
               @readable.Label("t_line"),
-              @readable.Thm("NonCollinearRaa", () => noncollinearraa()),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("NonCollinearRaa", () => thm_store.get("NonCollinearRaa")),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
             ],
           ),
         ),
@@ -20138,9 +18950,9 @@ fn step_413() -> Unit raise {
             [
               @readable.Label("m_line"),
               @readable.Prev,
-              @readable.Thm("Collinear_DEF", () => collinear_def()),
-              @readable.Thm("NOTIN", () => notin()),
-              @readable.Thm("ANGLE", () => angle()),
+              @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
+              @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
             ],
           ),
         ),
@@ -20151,7 +18963,7 @@ fn step_413() -> Unit raise {
           @readable.by(
             @readable.simplify,
             [
-              @readable.Thm("C4OppositeSide", () => c4oppositeside()),
+              @readable.Thm("C4OppositeSide", () => thm_store.get("C4OppositeSide")),
               @readable.Prev,
               @readable.Label("Distinct"),
               @readable.Label("t_line"),
@@ -20164,7 +18976,7 @@ fn step_413() -> Unit raise {
           "k_line",
           @readable.by(
             @readable.fol,
-            [@readable.Label("Distinct"), @readable.Thm("I1", () => i1())],
+            [@readable.Label("Distinct"), @readable.Thm("I1", () => thm_store.get("I1"))],
           ),
         ),
         @readable.have(
@@ -20178,8 +18990,8 @@ fn step_413() -> Unit raise {
               @readable.Label("t_line"),
               @readable.Label("Dexists"),
               @readable.Label("Distinct"),
-              @readable.Thm("AngleSymmetry", () => anglesymmetry()),
-              @readable.Thm("AlternateInteriorAngles", () => alternateinteriorangles()),
+              @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
+              @readable.Thm("AlternateInteriorAngles", () => thm_store.get("AlternateInteriorAngles")),
             ],
           ),
         ),
@@ -20195,7 +19007,7 @@ fn step_413() -> Unit raise {
               @readable.Label("k_line"),
               @readable.Prev,
               @readable.Label("para_lm"),
-              @readable.Thm("P", () => p()),
+              @readable.Thm("P", () => thm_store.get("P")),
             ],
           ),
         ),
@@ -20209,13 +19021,13 @@ fn step_413() -> Unit raise {
               @readable.Label("Distinct"),
               @readable.Label("Dexists"),
               @readable.Label("Cnsim_tE"),
-              @readable.Thm("AtMost2Sides", () => atmost2sides()),
-              @readable.Thm("SameSide_DEF", () => sameside_def()),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("AtMost2Sides", () => thm_store.get("AtMost2Sides")),
+              @readable.Thm("SameSide_DEF", () => thm_store.get("SameSide_DEF")),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
               @readable.Prev,
               @readable.Label("k_line"),
               @readable.Label("l_line"),
-              @readable.Thm("Collinear_DEF", () => collinear_def()),
+              @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
             ],
           ),
         ),
@@ -20227,11 +19039,11 @@ fn step_413() -> Unit raise {
             [
               @readable.Label("Distinct"),
               @readable.Prev,
-              @readable.Thm("IN_Ray", () => in_ray()),
+              @readable.Thm("IN_Ray", () => thm_store.get("IN_Ray")),
               @readable.Label("Dexists"),
-              @readable.Thm("RayWellDefined", () => raywelldefined()),
-              @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-              @readable.Thm("IN_SING", () => @sets.in_sing()),
+              @readable.Thm("RayWellDefined", () => thm_store.get("RayWellDefined")),
+              @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+              @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
             ],
           ),
         ),
@@ -20240,19 +19052,13 @@ fn step_413() -> Unit raise {
           [
             @readable.Prev,
             @readable.Label("Dexists"),
-            @readable.Thm("AngleSymmetry", () => anglesymmetry()),
-            @readable.Thm("Angle_DEF", () => angle_def()),
+            @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
+            @readable.Thm("Angle_DEF", () => thm_store.get("Angle_DEF")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `ConverseAlternateInteriorAngles`
-pub fn conversealternateinteriorangles() -> @kernel.Thm {
-  thm_store.get("ConverseAlternateInteriorAngles")
 }
 
 ///|
@@ -20272,9 +19078,9 @@ fn step_415() -> Unit raise {
               @readable.Label("ABCncol"),
               @readable.Thm(
                 "NonCollinearImpliesDistinct",
-                () => noncollinearimpliesdistinct(),
+                () => thm_store.get("NonCollinearImpliesDistinct"),
               ),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
             ],
           ),
         ),
@@ -20284,7 +19090,7 @@ fn step_415() -> Unit raise {
           "l_line",
           @readable.by(
             @readable.fol,
-            [@readable.Label("Distinct"), @readable.Thm("I1", () => i1())],
+            [@readable.Label("Distinct"), @readable.Thm("I1", () => thm_store.get("I1"))],
           ),
         ),
         @readable.consider(
@@ -20293,7 +19099,7 @@ fn step_415() -> Unit raise {
           "x_line",
           @readable.by(
             @readable.fol,
-            [@readable.Label("Distinct"), @readable.Thm("I1", () => i1())],
+            [@readable.Label("Distinct"), @readable.Thm("I1", () => thm_store.get("I1"))],
           ),
         ),
         @readable.consider(
@@ -20302,7 +19108,7 @@ fn step_415() -> Unit raise {
           "y_line",
           @readable.by(
             @readable.fol,
-            [@readable.Label("Distinct"), @readable.Thm("I1", () => i1())],
+            [@readable.Label("Distinct"), @readable.Thm("I1", () => thm_store.get("I1"))],
           ),
         ),
         @readable.have(
@@ -20313,8 +19119,8 @@ fn step_415() -> Unit raise {
             [
               @readable.Label("x_line"),
               @readable.Label("ABCncol"),
-              @readable.Thm("Collinear_DEF", () => collinear_def()),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -20325,8 +19131,8 @@ fn step_415() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("ABCncol"),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
-              @readable.Thm("ANGLE", () => angle()),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
+              @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
             ],
           ),
         ),
@@ -20337,7 +19143,7 @@ fn step_415() -> Unit raise {
           @readable.by(
             @readable.simplify,
             [
-              @readable.Thm("C4OppositeSide", () => c4oppositeside()),
+              @readable.Thm("C4OppositeSide", () => thm_store.get("C4OppositeSide")),
               @readable.Prev,
               @readable.Label("Distinct"),
               @readable.Label("x_line"),
@@ -20349,7 +19155,7 @@ fn step_415() -> Unit raise {
           "m",
           "∃ m : (Point) -> Bool, Line(m) && IN(B, m) && IN(E, m)",
           "m_line",
-          @readable.by(@readable.fol, [@readable.Prev, @readable.Thm("I1", () => i1())]),
+          @readable.by(@readable.fol, [@readable.Prev, @readable.Thm("I1", () => thm_store.get("I1"))]),
         ),
         @readable.have(
           "op_eq_eq_eq(angle(E, B, A), angle(C, A, B))",
@@ -20358,7 +19164,7 @@ fn step_415() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("Eexists"),
-              @readable.Thm("AngleSymmetry", () => anglesymmetry()),
+              @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
             ],
           ),
         ),
@@ -20375,7 +19181,7 @@ fn step_415() -> Unit raise {
               @readable.Label("Distinct"),
               @readable.Label("notCx"),
               @readable.Prev,
-              @readable.Thm("AlternateInteriorAngles", () => alternateinteriorangles()),
+              @readable.Thm("AlternateInteriorAngles", () => thm_store.get("AlternateInteriorAngles")),
             ],
           ),
         ),
@@ -20384,7 +19190,7 @@ fn step_415() -> Unit raise {
           "ml0",
           @readable.by(
             @readable.fol,
-            [@readable.Prev, @readable.Thm("PARALLEL", () => parallel())],
+            [@readable.Prev, @readable.Thm("PARALLEL", () => thm_store.get("PARALLEL"))],
           ),
         ),
         @readable.have(
@@ -20395,8 +19201,8 @@ fn step_415() -> Unit raise {
             [
               @readable.Prev,
               @readable.Label("l_line"),
-              @readable.Thm("INTER_COMM", () => @sets.inter_comm()),
-              @readable.Thm("DisjointOneNotOther", () => disjointonenotother()),
+              @readable.Thm("INTER_COMM", () => @sets.thm("INTER_COMM")),
+              @readable.Thm("DisjointOneNotOther", () => thm_store.get("DisjointOneNotOther")),
             ],
           ),
         ),
@@ -20406,7 +19212,7 @@ fn step_415() -> Unit raise {
           "EBF",
           @readable.by(
             @readable.fol,
-            [@readable.Label("Eexists"), @readable.Thm("B2'", () => b2_p())],
+            [@readable.Label("Eexists"), @readable.Thm("B2'", () => thm_store.get("B2'"))],
           ),
         ),
         @readable.have(
@@ -20416,9 +19222,9 @@ fn step_415() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("B1'", () => b1_p()),
+              @readable.Thm("B1'", () => thm_store.get("B1'")),
               @readable.Label("m_line"),
-              @readable.Thm("BetweenLinear", () => betweenlinear()),
+              @readable.Thm("BetweenLinear", () => thm_store.get("BetweenLinear")),
             ],
           ),
         ),
@@ -20431,11 +19237,11 @@ fn step_415() -> Unit raise {
               @readable.Label("EBF'"),
               @readable.Label("m_line"),
               @readable.Label("notACm"),
-              @readable.Thm("NonCollinearRaa", () => noncollinearraa()),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
-              @readable.Thm("Collinear_DEF", () => collinear_def()),
+              @readable.Thm("NonCollinearRaa", () => thm_store.get("NonCollinearRaa")),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
+              @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
               @readable.Label("x_line"),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -20448,7 +19254,7 @@ fn step_415() -> Unit raise {
               @readable.Label("EBF"),
               @readable.Label("x_line"),
               @readable.Label("y_line"),
-              @readable.Thm("SameSide_DEF", () => sameside_def()),
+              @readable.Thm("SameSide_DEF", () => thm_store.get("SameSide_DEF")),
             ],
           ),
         ),
@@ -20464,7 +19270,7 @@ fn step_415() -> Unit raise {
               @readable.Label("ABFncol"),
               @readable.Label("Eexists"),
               @readable.Prev,
-              @readable.Thm("AtMost2Sides", () => atmost2sides()),
+              @readable.Thm("AtMost2Sides", () => thm_store.get("AtMost2Sides")),
             ],
           ),
         ),
@@ -20479,7 +19285,7 @@ fn step_415() -> Unit raise {
               @readable.Label("ml0"),
               @readable.Thm(
                 "DisjointLinesImplySameSide",
-                () => disjointlinesimplysameside(),
+                () => thm_store.get("DisjointLinesImplySameSide"),
               ),
             ],
           ),
@@ -20498,7 +19304,7 @@ fn step_415() -> Unit raise {
               @readable.Label("notACm"),
               @readable.Label("Csim_xF"),
               @readable.Prev,
-              @readable.Thm("IN_InteriorAngle", () => in_interiorangle()),
+              @readable.Thm("IN_InteriorAngle", () => thm_store.get("IN_InteriorAngle")),
             ],
           ),
         ),
@@ -20509,12 +19315,12 @@ fn step_415() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("EBF"),
-              @readable.Thm("B1'", () => b1_p()),
+              @readable.Thm("B1'", () => thm_store.get("B1'")),
               @readable.Prev,
-              @readable.Thm("InteriorAngleSymmetry", () => interioranglesymmetry()),
+              @readable.Thm("InteriorAngleSymmetry", () => thm_store.get("InteriorAngleSymmetry")),
               @readable.Thm(
                 "InteriorReflectionInterior",
-                () => interiorreflectioninterior(),
+                () => thm_store.get("InteriorReflectionInterior"),
               ),
             ],
           ),
@@ -20528,7 +19334,7 @@ fn step_415() -> Unit raise {
               @readable.Label("y_line"),
               @readable.Label("m_line"),
               @readable.Prev,
-              @readable.Thm("InteriorUse", () => interioruse()),
+              @readable.Thm("InteriorUse", () => thm_store.get("InteriorUse")),
             ],
           ),
         ),
@@ -20543,10 +19349,10 @@ fn step_415() -> Unit raise {
               @readable.Label("EBF'"),
               @readable.Label("Eexists"),
               @readable.Label("EBF'"),
-              @readable.Thm("I1", () => i1()),
-              @readable.Thm("Collinear_DEF", () => collinear_def()),
+              @readable.Thm("I1", () => thm_store.get("I1")),
+              @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
               @readable.Label("notACm"),
-              @readable.Thm("NOTIN", () => notin()),
+              @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
             ],
           ),
         ),
@@ -20559,7 +19365,7 @@ fn step_415() -> Unit raise {
               @readable.Label("y_line"),
               @readable.Prev,
               @readable.Label("Asim_yE"),
-              @readable.Thm("SameSideSymmetric", () => samesidesymmetric()),
+              @readable.Thm("SameSideSymmetric", () => thm_store.get("SameSideSymmetric")),
             ],
           ),
         ),
@@ -20574,7 +19380,7 @@ fn step_415() -> Unit raise {
               @readable.Label("Asim_yE"),
               @readable.Prev,
               @readable.Label("Ensim_yF"),
-              @readable.Thm("SameSideTransitive", () => samesidetransitive()),
+              @readable.Thm("SameSideTransitive", () => thm_store.get("SameSideTransitive")),
             ],
           ),
         ),
@@ -20596,7 +19402,7 @@ fn step_415() -> Unit raise {
               @readable.Label("para_lm"),
               @readable.Thm(
                 "ConverseAlternateInteriorAngles",
-                () => conversealternateinteriorangles(),
+                () => thm_store.get("ConverseAlternateInteriorAngles"),
               ),
             ],
           ),
@@ -20608,18 +19414,12 @@ fn step_415() -> Unit raise {
             @readable.Label("CintABF"),
             @readable.Label("EBAeqCAB"),
             @readable.Prev,
-            @readable.Thm("AngleSymmetry", () => anglesymmetry()),
+            @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `HilbertTriangleSum`
-pub fn hilberttrianglesum() -> @kernel.Thm {
-  thm_store.get("HilbertTriangleSum")
 }
 
 ///|
@@ -20648,9 +19448,9 @@ fn step_417() -> Unit raise {
                       @readable.Prev,
                       @readable.Thm(
                         "RightImpliesSupplRight",
-                        () => rightimpliessupplright(),
+                        () => thm_store.get("RightImpliesSupplRight"),
                       ),
-                      @readable.Thm("AMb", () => amb()),
+                      @readable.Thm("AMb", () => thm_store.get("AMb")),
                     ],
                   ),
                 ),
@@ -20668,7 +19468,7 @@ fn step_417() -> Unit raise {
                       @readable.Label("H1"),
                       @readable.Thm(
                         "NonCollinearImpliesDistinct",
-                        () => noncollinearimpliesdistinct(),
+                        () => thm_store.get("NonCollinearImpliesDistinct"),
                       ),
                     ],
                   ),
@@ -20681,9 +19481,9 @@ fn step_417() -> Unit raise {
                     @readable.fol,
                     [
                       @readable.Prev,
-                      @readable.Thm("I1", () => i1()),
+                      @readable.Thm("I1", () => thm_store.get("I1")),
                       @readable.Label("H2"),
-                      @readable.Thm("BetweenLinear", () => betweenlinear()),
+                      @readable.Thm("BetweenLinear", () => thm_store.get("BetweenLinear")),
                     ],
                   ),
                 ),
@@ -20695,10 +19495,10 @@ fn step_417() -> Unit raise {
                     [
                       @readable.Prev,
                       @readable.Label("Distinct"),
-                      @readable.Thm("I1", () => i1()),
-                      @readable.Thm("Collinear_DEF", () => collinear_def()),
+                      @readable.Thm("I1", () => thm_store.get("I1")),
+                      @readable.Thm("Collinear_DEF", () => thm_store.get("Collinear_DEF")),
                       @readable.Label("H1"),
-                      @readable.Thm("NOTIN", () => notin()),
+                      @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
                     ],
                   ),
                 ),
@@ -20712,9 +19512,9 @@ fn step_417() -> Unit raise {
                       @readable.Label("Distinct"),
                       @readable.Thm(
                         "EuclidPropositionI_11",
-                        () => euclidpropositioni_11(),
+                        () => thm_store.get("EuclidPropositionI_11"),
                       ),
-                      @readable.Thm("RightImpliesAngle", () => rightimpliesangle()),
+                      @readable.Thm("RightImpliesAngle", () => thm_store.get("RightImpliesAngle")),
                     ],
                   ),
                 ),
@@ -20724,7 +19524,7 @@ fn step_417() -> Unit raise {
                   @readable.by(
                     @readable.simplify,
                     [
-                      @readable.Thm("C4", () => c4()),
+                      @readable.Thm("C4", () => thm_store.get("C4")),
                       @readable.Prev,
                       @readable.Label("Distinct"),
                       @readable.Label("l_line"),
@@ -20747,8 +19547,8 @@ fn step_417() -> Unit raise {
                       @readable.Label("Distinct"),
                       @readable.Label("l_line"),
                       @readable.Prev,
-                      @readable.Thm("NonCollinearRaa", () => noncollinearraa()),
-                      @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+                      @readable.Thm("NonCollinearRaa", () => thm_store.get("NonCollinearRaa")),
+                      @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
                     ],
                   ),
                 ),
@@ -20759,12 +19559,12 @@ fn step_417() -> Unit raise {
                     @readable.fol,
                     [
                       @readable.Prev,
-                      @readable.Thm("ANGLE", () => angle()),
+                      @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
                       @readable.Label("RightOAF"),
                       @readable.Label("Eexists"),
                       @readable.Thm(
                         "CongRightImpliesRight",
-                        () => congrightimpliesright(),
+                        () => thm_store.get("CongRightImpliesRight"),
                       ),
                     ],
                   ),
@@ -20780,9 +19580,9 @@ fn step_417() -> Unit raise {
                       @readable.Prev,
                       @readable.Thm(
                         "RightImpliesSupplRight",
-                        () => rightimpliessupplright(),
+                        () => thm_store.get("RightImpliesSupplRight"),
                       ),
-                      @readable.Thm("AMb", () => amb()),
+                      @readable.Thm("AMb", () => thm_store.get("AMb")),
                     ],
                   ),
                 ),
@@ -20794,11 +19594,11 @@ fn step_417() -> Unit raise {
                     [
                       @readable.Label("notRightAOB"),
                       @readable.Label("H1"),
-                      @readable.Thm("ANGLE", () => angle()),
+                      @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
                       @readable.Label("RightAOE"),
                       @readable.Thm(
                         "CongRightImpliesRight",
-                        () => congrightimpliesright(),
+                        () => thm_store.get("CongRightImpliesRight"),
                       ),
                     ],
                   ),
@@ -20811,9 +19611,9 @@ fn step_417() -> Unit raise {
                     [
                       @readable.Label("H1"),
                       @readable.Label("AOEncol"),
-                      @readable.Thm("ANGLE", () => angle()),
+                      @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
                       @readable.Prev,
-                      @readable.Thm("C5Reflexive", () => c5reflexive()),
+                      @readable.Thm("C5Reflexive", () => thm_store.get("C5Reflexive")),
                     ],
                   ),
                 ),
@@ -20822,7 +19622,7 @@ fn step_417() -> Unit raise {
                   "",
                   @readable.by(
                     @readable.fol,
-                    [@readable.Prev, @readable.Thm("Angle_DEF", () => angle_def())],
+                    [@readable.Prev, @readable.Thm("Angle_DEF", () => thm_store.get("Angle_DEF"))],
                   ),
                 ),
                 @readable.have(
@@ -20834,13 +19634,13 @@ fn step_417() -> Unit raise {
                       @readable.Label("Distinct"),
                       @readable.Prev,
                       @readable.Label("Eexists"),
-                      @readable.Thm("RayWellDefined", () => raywelldefined()),
-                      @readable.Thm("IN_DIFF", () => @sets.in_diff()),
-                      @readable.Thm("IN_SING", () => @sets.in_sing()),
-                      @readable.Thm("NOTIN", () => notin()),
+                      @readable.Thm("RayWellDefined", () => thm_store.get("RayWellDefined")),
+                      @readable.Thm("IN_DIFF", () => @sets.thm("IN_DIFF")),
+                      @readable.Thm("IN_SING", () => @sets.thm("IN_SING")),
+                      @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
                       @readable.Label("l_line"),
-                      @readable.Thm("B1'", () => b1_p()),
-                      @readable.Thm("SameSide_DEF", () => sameside_def()),
+                      @readable.Thm("B1'", () => thm_store.get("B1'")),
+                      @readable.Thm("SameSide_DEF", () => thm_store.get("SameSide_DEF")),
                     ],
                   ),
                 ),
@@ -20852,8 +19652,8 @@ fn step_417() -> Unit raise {
                     [
                       @readable.Prev,
                       @readable.Label("Eexists"),
-                      @readable.Thm("IN_Ray", () => in_ray()),
-                      @readable.Thm("NOTIN", () => notin()),
+                      @readable.Thm("IN_Ray", () => thm_store.get("IN_Ray")),
+                      @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
                     ],
                   ),
                 ),
@@ -20867,12 +19667,12 @@ fn step_417() -> Unit raise {
                       @readable.Label("l_line"),
                       @readable.Label("Eexists"),
                       @readable.Label("notBl"),
-                      @readable.Thm("AngleOrdering", () => angleordering()),
+                      @readable.Thm("AngleOrdering", () => thm_store.get("AngleOrdering")),
                       @readable.Prev,
-                      @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+                      @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
                       @readable.Thm(
                         "InteriorAngleSymmetry",
-                        () => interioranglesymmetry(),
+                        () => thm_store.get("InteriorAngleSymmetry"),
                       ),
                     ],
                   ),
@@ -20896,7 +19696,7 @@ fn step_417() -> Unit raise {
                               @readable.Prev,
                               @readable.Thm(
                                 "InteriorReflectionInterior",
-                                () => interiorreflectioninterior(),
+                                () => thm_store.get("InteriorReflectionInterior"),
                               ),
                             ],
                           ),
@@ -20909,7 +19709,7 @@ fn step_417() -> Unit raise {
                             [
                               @readable.Label("EintAOB"),
                               @readable.Prev,
-                              @readable.Thm("AMd", () => amd()),
+                              @readable.Thm("AMd", () => thm_store.get("AMd")),
                             ],
                           ),
                         ),
@@ -20931,7 +19731,7 @@ fn step_417() -> Unit raise {
                               @readable.Prev,
                               @readable.Thm(
                                 "InteriorReflectionInterior",
-                                () => interiorreflectioninterior(),
+                                () => thm_store.get("InteriorReflectionInterior"),
                               ),
                             ],
                           ),
@@ -20944,7 +19744,7 @@ fn step_417() -> Unit raise {
                             [
                               @readable.Label("BintAOE"),
                               @readable.Prev,
-                              @readable.Thm("AMd", () => amd()),
+                              @readable.Thm("AMd", () => thm_store.get("AMd")),
                             ],
                           ),
                         ),
@@ -20966,12 +19766,6 @@ fn step_417() -> Unit raise {
 }
 
 ///|
-/// `EuclidPropositionI_13`
-pub fn euclidpropositioni_13() -> @kernel.Thm {
-  thm_store.get("EuclidPropositionI_13")
-}
-
-///|
 /// TriangleSum
 fn step_423() -> Unit raise {
   thm_store.set("TriangleSum", @readable.prove(
@@ -20986,7 +19780,7 @@ fn step_423() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("ABCncol"),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
             ],
           ),
         ),
@@ -20998,7 +19792,7 @@ fn step_423() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("ABCncol"),
-              @readable.Thm("HilbertTriangleSum", () => hilberttrianglesum()),
+              @readable.Thm("HilbertTriangleSum", () => thm_store.get("HilbertTriangleSum")),
             ],
           ),
         ),
@@ -21009,11 +19803,11 @@ fn step_423() -> Unit raise {
             @readable.fol,
             [
               @readable.Prev,
-              @readable.Thm("InteriorAngleSymmetry", () => interioranglesymmetry()),
-              @readable.Thm("InteriorEZHelp", () => interiorezhelp()),
-              @readable.Thm("IN_InteriorAngle", () => in_interiorangle()),
-              @readable.Thm("B1'", () => b1_p()),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("InteriorAngleSymmetry", () => thm_store.get("InteriorAngleSymmetry")),
+              @readable.Thm("InteriorEZHelp", () => thm_store.get("InteriorEZHelp")),
+              @readable.Thm("IN_InteriorAngle", () => thm_store.get("IN_InteriorAngle")),
+              @readable.Thm("B1'", () => thm_store.get("B1'")),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
             ],
           ),
         ),
@@ -21023,11 +19817,11 @@ fn step_423() -> Unit raise {
           @readable.by(
             @readable.fol,
             [
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
               @readable.Prev,
               @readable.Thm(
                 "NoncollinearityExtendsToLine",
-                () => noncollinearityextendstoline(),
+                () => thm_store.get("NoncollinearityExtendsToLine"),
               ),
             ],
           ),
@@ -21037,7 +19831,7 @@ fn step_423() -> Unit raise {
           "muCintABF",
           @readable.by(
             @readable.fol,
-            [@readable.Label("EBF"), @readable.Thm("AMd", () => amd())],
+            [@readable.Label("EBF"), @readable.Thm("AMd", () => thm_store.get("AMd"))],
           ),
         ),
         @readable.have(
@@ -21048,7 +19842,7 @@ fn step_423() -> Unit raise {
             [
               @readable.Label("EBAncol"),
               @readable.Label("EBF"),
-              @readable.Thm("EuclidPropositionI_13", () => euclidpropositioni_13()),
+              @readable.Thm("EuclidPropositionI_13", () => thm_store.get("EuclidPropositionI_13")),
             ],
           ),
         ),
@@ -21061,9 +19855,9 @@ fn step_423() -> Unit raise {
               @readable.Label("CABncol"),
               @readable.Label("EBAncol"),
               @readable.Label("CBFncol"),
-              @readable.Thm("ANGLE", () => angle()),
+              @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
               @readable.Label("EBF"),
-              @readable.Thm("AMc", () => amc()),
+              @readable.Thm("AMc", () => thm_store.get("AMc")),
             ],
           ),
         ),
@@ -21074,12 +19868,6 @@ fn step_423() -> Unit raise {
       ],
     ),
   ))
-}
-
-///|
-/// `TriangleSum`
-pub fn trianglesum() -> @kernel.Thm {
-  thm_store.get("TriangleSum")
 }
 
 ///|
@@ -21097,10 +19885,10 @@ fn step_427() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H1"),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
               @readable.Thm(
                 "NonCollinearImpliesDistinct",
-                () => noncollinearimpliesdistinct(),
+                () => thm_store.get("NonCollinearImpliesDistinct"),
               ),
             ],
           ),
@@ -21112,8 +19900,8 @@ fn step_427() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("H2"),
-              @readable.Thm("B1'", () => b1_p()),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("B1'", () => thm_store.get("B1'")),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
             ],
           ),
         ),
@@ -21127,9 +19915,9 @@ fn step_427() -> Unit raise {
               @readable.Prev,
               @readable.Thm(
                 "NoncollinearityExtendsToLine",
-                () => noncollinearityextendstoline(),
+                () => thm_store.get("NoncollinearityExtendsToLine"),
               ),
-              @readable.Thm("CollinearSymmetry", () => collinearsymmetry()),
+              @readable.Thm("CollinearSymmetry", () => thm_store.get("CollinearSymmetry")),
             ],
           ),
         ),
@@ -21143,7 +19931,7 @@ fn step_427() -> Unit raise {
               @readable.Label("H2'"),
               @readable.Thm(
                 "NoncollinearityExtendsToLine",
-                () => noncollinearityextendstoline(),
+                () => thm_store.get("NoncollinearityExtendsToLine"),
               ),
             ],
           ),
@@ -21156,7 +19944,7 @@ fn step_427() -> Unit raise {
             [
               @readable.Label("OBCncol"),
               @readable.Label("H2'"),
-              @readable.Thm("ExteriorAngle", () => exteriorangle()),
+              @readable.Thm("ExteriorAngle", () => thm_store.get("ExteriorAngle")),
             ],
           ),
         ),
@@ -21168,7 +19956,7 @@ fn step_427() -> Unit raise {
             [
               @readable.Label("H1'"),
               @readable.Label("H2"),
-              @readable.Thm("ExteriorAngle", () => exteriorangle()),
+              @readable.Thm("ExteriorAngle", () => thm_store.get("ExteriorAngle")),
             ],
           ),
         ),
@@ -21187,7 +19975,7 @@ fn step_427() -> Unit raise {
                     @readable.Label("H1'"),
                     @readable.Thm(
                       "EuclidPropositionI_18",
-                      () => euclidpropositioni_18(),
+                      () => thm_store.get("EuclidPropositionI_18"),
                     ),
                   ],
                 ),
@@ -21199,9 +19987,9 @@ fn step_427() -> Unit raise {
                   @readable.fol,
                   [
                     @readable.Label("H1'"),
-                    @readable.Thm("SEGMENT", () => segment()),
+                    @readable.Thm("SEGMENT", () => thm_store.get("SEGMENT")),
                     @readable.Prev,
-                    @readable.Thm("C2Symmetric", () => c2symmetric()),
+                    @readable.Thm("C2Symmetric", () => thm_store.get("C2Symmetric")),
                   ],
                 ),
               ),
@@ -21212,9 +20000,9 @@ fn step_427() -> Unit raise {
                   @readable.Prev,
                   @readable.Thm(
                     "IsoscelesCongBaseAngles",
-                    () => isoscelescongbaseangles(),
+                    () => thm_store.get("IsoscelesCongBaseAngles"),
                   ),
-                  @readable.Thm("AngleSymmetry", () => anglesymmetry()),
+                  @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
                 ],
               ),
             ],
@@ -21225,7 +20013,7 @@ fn step_427() -> Unit raise {
           "OBAlessOAB",
           @readable.by(
             @readable.fol,
-            [@readable.Prev, @readable.Thm("AngleSymmetry", () => anglesymmetry())],
+            [@readable.Prev, @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry"))],
           ),
         ),
         @readable.have(
@@ -21241,10 +20029,10 @@ fn step_427() -> Unit raise {
               @readable.Label("H1'"),
               @readable.Label("OABncol"),
               @readable.Label("OBCncol"),
-              @readable.Thm("ANGLE", () => angle()),
+              @readable.Thm("ANGLE", () => thm_store.get("ANGLE")),
               @readable.Prev,
-              @readable.Thm("AngleOrderTransitivity", () => angleordertransitivity()),
-              @readable.Thm("AngleTrichotomy2", () => angletrichotomy2()),
+              @readable.Thm("AngleOrderTransitivity", () => thm_store.get("AngleOrderTransitivity")),
+              @readable.Thm("AngleTrichotomy2", () => thm_store.get("AngleTrichotomy2")),
             ],
           ),
         ),
@@ -21253,19 +20041,13 @@ fn step_427() -> Unit raise {
           [
             @readable.Label("OBCncol"),
             @readable.Prev,
-            @readable.Thm("AngleSymmetry", () => anglesymmetry()),
-            @readable.Thm("EuclidPropositionI_19", () => euclidpropositioni_19()),
+            @readable.Thm("AngleSymmetry", () => thm_store.get("AngleSymmetry")),
+            @readable.Thm("EuclidPropositionI_19", () => thm_store.get("EuclidPropositionI_19")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `CircleConvex2_THM`
-pub fn circleconvex2_thm() -> @kernel.Thm {
-  thm_store.get("CircleConvex2_THM")
 }
 
 ///|

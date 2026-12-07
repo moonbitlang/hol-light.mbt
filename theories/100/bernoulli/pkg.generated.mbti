@@ -7,29 +7,15 @@ import {
 }
 
 // Values
-pub fn bernoulli() -> @hol_light_kernel.Thm
-
 pub fn bernoulli_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn bernoulli_v1() -> @hol_light_kernel.Thm
-
 pub fn bernoullis(Int64) -> @list.List[@hol_light_kernel.Thm] raise
-
-pub fn bernpoly() -> @hol_light_kernel.Thm
 
 pub fn bernpoly_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
 pub fn binom_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn diff_bernpoly() -> @hol_light_kernel.Thm
-
-pub fn diff_sum() -> @hol_light_kernel.Thm
-
-pub fn integrals_eq() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
-
-pub fn recurrence_bernpoly() -> @hol_light_kernel.Thm
 
 pub fn sop_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
@@ -37,9 +23,7 @@ pub fn sop_num_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
 pub fn sum_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn sum_diffs() -> @hol_light_kernel.Thm
-
-pub fn sum_of_powers() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

@@ -23,14 +23,14 @@ test "100/triangular matches 100/triangular.ml" {
   log.show_theory_trace("100/triangular")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("triangle", () => sthm(@triangular.triangle()))
-  log.attempt("REAL_TRIANGLE", () => sthm(@triangular.real_triangle()))
+  log.attempt("triangle", () => sthm(@triangular.thm("triangle")))
+  log.attempt("REAL_TRIANGLE", () => sthm(@triangular.thm("REAL_TRIANGLE")))
   log.attempt("TRIANGLE_FINITE_SUM", () => {
-    sthm(@triangular.triangle_finite_sum())
+    sthm(@triangular.thm("TRIANGLE_FINITE_SUM"))
   })
-  log.attempt("TRIANGLE_CONVERGES", () => sthm(@triangular.triangle_converges()))
+  log.attempt("TRIANGLE_CONVERGES", () => sthm(@triangular.thm("TRIANGLE_CONVERGES")))
   log.attempt("TRIANGLE_CONVERGES'", () => {
-    sthm(@triangular.triangle_converges_p())
+    sthm(@triangular.thm("TRIANGLE_CONVERGES'"))
   })
   // END generated theorem list
   let tm = @term_syntax.parse_term

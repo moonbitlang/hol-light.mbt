@@ -4,6 +4,12 @@
 let thm_store : @theory.Store = @theory.store("Examples/dlo")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// Examples/dlo.ml:5
 fn step_1() -> Unit raise {
   @realax.prioritize_real(())
@@ -259,8 +265,8 @@ pub fn cases_conv(x : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// QE_SIMPLIFY_CONV
 fn step_13() -> Unit raise {
-  let t20 = @simp.rewrite_tac(@list.List([@class.not_forall_thm(), @class.not_imp(), @theorems.conj_assoc()]))
-  let t21 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@theorems.exists_unique_thm(), @class.de_morgan_thm(), @class.not_exists_thm()])), t20)
+  let t20 = @simp.rewrite_tac(@list.List([@class.thm("NOT_FORALL_THM"), @class.thm("NOT_IMP"), @theorems.thm("CONJ_ASSOC")]))
+  let t21 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@theorems.thm("EXISTS_UNIQUE_THM"), @class.thm("DE_MORGAN_THM"), @class.thm("NOT_EXISTS_THM")])), t20)
   let not_exists_unique_thm = @tactics.prove(@term_syntax.parse_term("!existsunique((x : _) => (P : (_) -> Bool)(x)) == ((∀ x : _, !P(x)) || (∃ x : _, ∃ x' : _, P(x) && P(x') && !(x == x')))"), t21)
   let t22 = @class.taut(@term_syntax.parse_term("!((p : Bool) && (q : Bool) || !p && (r : Bool)) == (p && !q || !p && !r)"))
   let t23 = @class.taut(@term_syntax.parse_term("((p : Bool) == (q : Bool)) == (p && q || !p && !q)"))
@@ -269,7 +275,7 @@ fn step_13() -> Unit raise {
   let t26 = @class.taut(@term_syntax.parse_term("!((p : Bool) → (q : Bool)) == (p && !q)"))
   let t27 = @class.taut(@term_syntax.parse_term("!((p : Bool) || (q : Bool)) == (!p && !q)"))
   let t28 = @class.taut(@term_syntax.parse_term("!((p : Bool) && (q : Bool)) == (!p || !q)"))
-  let tauts = @list.List([@class.taut(@term_syntax.parse_term("!!(p : Bool) == p")), t28, t27, t26, t25, @class.not_forall_thm(), @class.not_exists_thm(), @theorems.exists_unique_thm(), not_exists_unique_thm, t24, t23, t22])
+  let tauts = @list.List([@class.taut(@term_syntax.parse_term("!!(p : Bool) == p")), t28, t27, t26, t25, @class.thm("NOT_FORALL_THM"), @class.thm("NOT_EXISTS_THM"), @theorems.thm("EXISTS_UNIQUE_THM"), not_exists_unique_thm, t24, t23, t22])
   qe_simplify_conv_c.set(@simp.gen_rewrite_conv(fn(x29 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     let s30 = @equal.top_sweep_conv(x29)
     fn(x31 : @kernel.Term) -> @kernel.Thm raise {
@@ -405,90 +411,54 @@ pub fn cnnf_conv(x : (@kernel.Term) -> @kernel.Thm raise) -> @equal.Conv raise {
 /// MINL
 fn step_15() -> Unit raise {
   let t43 = @term_syntax.parse_term("(MINL : (List[Real], Real) -> Real)(NIL, (default : Real)) == default && MINL(CONS((h : Real), (t : List[Real])), default) == min(h, MINL(t, default))")
-  thm_store.set("MINL", @recursion.new_recursive_definition(@ind_types.list_recursion())(t43))
-}
-
-///|
-/// `MINL`
-pub fn minl() -> @kernel.Thm {
-  thm_store.get("MINL")
+  thm_store.set("MINL", @recursion.new_recursive_definition(@ind_types.thm("list_RECURSION"))(t43))
 }
 
 ///|
 /// MAXL
 fn step_16() -> Unit raise {
   let t44 = @term_syntax.parse_term("(MAXL : (List[Real], Real) -> Real)(NIL, (default : Real)) == default && MAXL(CONS((h : Real), (t : List[Real])), default) == max(h, MAXL(t, default))")
-  thm_store.set("MAXL", @recursion.new_recursive_definition(@ind_types.list_recursion())(t44))
-}
-
-///|
-/// `MAXL`
-pub fn maxl() -> @kernel.Thm {
-  thm_store.get("MAXL")
+  thm_store.set("MAXL", @recursion.new_recursive_definition(@ind_types.thm("list_RECURSION"))(t44))
 }
 
 ///|
 /// MAX_LT
 fn step_17() -> Unit raise {
-  let t45 = @meson.meson_tac(@list.List([@realarith.real_let_trans(), @realax.real_le_total()]))
-  let t46 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@realax.real_max()])), t45)
+  let t45 = @meson.meson_tac(@list.List([@realarith.thm("REAL_LET_TRANS"), @realax.thm("REAL_LE_TOTAL")]))
+  let t46 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@realax.thm("real_max")])), t45)
   thm_store.set("MAX_LT", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, ∀ z : Real, (max(x, y) < z) == (x < z && y < z)"), t46))
-}
-
-///|
-/// `MAX_LT`
-pub fn max_lt() -> @kernel.Thm {
-  thm_store.get("MAX_LT")
 }
 
 ///|
 /// MIN_GT
 fn step_18() -> Unit raise {
-  let t47 = @meson.meson_tac(@list.List([@realarith.real_lte_trans(), @realax.real_le_total()]))
-  let t48 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@realax.real_min()])), t47)
+  let t47 = @meson.meson_tac(@list.List([@realarith.thm("REAL_LTE_TRANS"), @realax.thm("REAL_LE_TOTAL")]))
+  let t48 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@realax.thm("real_min")])), t47)
   thm_store.set("MIN_GT", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, ∀ z : Real, (x < min(y, z)) == (x < y && x < z)"), t48))
-}
-
-///|
-/// `MIN_GT`
-pub fn min_gt() -> @kernel.Thm {
-  thm_store.get("MIN_GT")
 }
 
 ///|
 /// ALL_LT_LEMMA
 fn step_19() -> Unit raise {
-  let t53 = @meson.asm_meson_tac(@list.List([max_lt()]))
-  let t52 = @simp.rewrite_tac(@list.List([@lists.all(), maxl(), max_lt()]))
+  let t53 = @meson.asm_meson_tac(@list.List([thm_store.get("MAX_LT")]))
+  let t52 = @simp.rewrite_tac(@list.List([@lists.thm("ALL"), thm_store.get("MAXL"), thm_store.get("MAX_LT")]))
   let t50 = @term_syntax.parse_term("(t : List[Real])")
   let t51 = @tactics.spec_tac(@term_syntax.parse_term("(t : List[Real])"), t50)
-  let t49 = @simp.rewrite_tac(@list.List([maxl(), @lists.all()]))
+  let t49 = @simp.rewrite_tac(@list.List([thm_store.get("MAXL"), @lists.thm("ALL")]))
   let t54 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac), @lists.list_induct_tac), t49), t51), @lists.list_induct_tac), t52), t53)
   thm_store.set("ALL_LT_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ left : Real, ∀ x : Real, ∀ lefts : List[Real], ALL((l : Real) => l < x, CONS(left, lefts)) == (MAXL(lefts, left) < x)"), t54))
 }
 
 ///|
-/// `ALL_LT_LEMMA`
-pub fn all_lt_lemma() -> @kernel.Thm {
-  thm_store.get("ALL_LT_LEMMA")
-}
-
-///|
 /// ALL_GT_LEMMA
 fn step_20() -> Unit raise {
-  let t59 = @meson.asm_meson_tac(@list.List([min_gt()]))
-  let t58 = @simp.rewrite_tac(@list.List([@lists.all(), minl(), min_gt()]))
+  let t59 = @meson.asm_meson_tac(@list.List([thm_store.get("MIN_GT")]))
+  let t58 = @simp.rewrite_tac(@list.List([@lists.thm("ALL"), thm_store.get("MINL"), thm_store.get("MIN_GT")]))
   let t56 = @term_syntax.parse_term("(t : List[Real])")
   let t57 = @tactics.spec_tac(@term_syntax.parse_term("(t : List[Real])"), t56)
-  let t55 = @simp.rewrite_tac(@list.List([minl(), @lists.all()]))
+  let t55 = @simp.rewrite_tac(@list.List([thm_store.get("MINL"), @lists.thm("ALL")]))
   let t60 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac), @lists.list_induct_tac), t55), t57), @lists.list_induct_tac), t58), t59)
   thm_store.set("ALL_GT_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ right : Real, ∀ x : Real, ∀ rights : List[Real], ALL((r : Real) => x < r, CONS(right, rights)) == (x < MINL(rights, right))"), t60))
-}
-
-///|
-/// `ALL_GT_LEMMA`
-pub fn all_gt_lemma() -> @kernel.Thm {
-  thm_store.get("ALL_GT_LEMMA")
 }
 
 ///|
@@ -500,16 +470,10 @@ fn step_21() -> Unit raise {
       s64(x65)
     }
   })
-  let t62 = @simp.simp_tac(@list.List([@real.real_lt_ldiv_eq(), @real.real_lt_rdiv_eq(), @real.real_of_num_lt(), @calc_num.arith()]))
+  let t62 = @simp.simp_tac(@list.List([@real.thm("REAL_LT_LDIV_EQ"), @real.thm("REAL_LT_RDIV_EQ"), @real.thm("REAL_OF_NUM_LT"), @calc_num.thm("ARITH")]))
   let t61 = @tactics.exists_tac(@term_syntax.parse_term("((x : Real) + (y : Real)) / real_of_num(2)"))
   let t67 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t61), t62), t66), @calc_rat.real_arith_tac)
   thm_store.set("REAL_DENSE", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, x < y → (∃ z : Real, x < z && z < y)"), t67))
-}
-
-///|
-/// `REAL_DENSE`
-pub fn real_dense() -> @kernel.Thm {
-  thm_store.get("REAL_DENSE")
 }
 
 ///|
@@ -520,22 +484,10 @@ fn step_22() -> Unit raise {
 }
 
 ///|
-/// `REAL_LT_EXISTS`
-pub fn real_lt_exists() -> @kernel.Thm {
-  thm_store.get("REAL_LT_EXISTS")
-}
-
-///|
 /// REAL_GT_EXISTS
 fn step_23() -> Unit raise {
   let t69 = @tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.exists_tac(@term_syntax.parse_term("(x : Real) - real_of_num(1)"))), @calc_rat.real_arith_tac)
   thm_store.set("REAL_GT_EXISTS", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∃ y : Real, y < x"), t69))
-}
-
-///|
-/// `REAL_GT_EXISTS`
-pub fn real_gt_exists() -> @kernel.Thm {
-  thm_store.get("REAL_GT_EXISTS")
 }
 
 ///|
@@ -557,43 +509,25 @@ pub fn lfn_dlo_conv(x : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// PROFORMA_LEFT
 fn step_25() -> Unit raise {
-  let t71 = @meson.meson_tac(@list.List([real_lt_exists()]))
-  let t72 = @tactics.then_tac(@simp.rewrite_tac(@list.List([all_lt_lemma()])), t71)
+  let t71 = @meson.meson_tac(@list.List([thm_store.get("REAL_LT_EXISTS")]))
+  let t72 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("ALL_LT_LEMMA")])), t71)
   thm_store.set("PROFORMA_LEFT", @tactics.prove(@term_syntax.parse_term("∀ l : Real, ∀ ls : List[Real], (∃ x : Real, ALL((l : Real) => l < x, CONS(l, ls))) == true"), t72))
-}
-
-///|
-/// `PROFORMA_LEFT`
-pub fn proforma_left() -> @kernel.Thm {
-  thm_store.get("PROFORMA_LEFT")
 }
 
 ///|
 /// PROFORMA_RIGHT
 fn step_26() -> Unit raise {
-  let t73 = @meson.meson_tac(@list.List([real_gt_exists()]))
-  let t74 = @tactics.then_tac(@simp.rewrite_tac(@list.List([all_gt_lemma()])), t73)
+  let t73 = @meson.meson_tac(@list.List([thm_store.get("REAL_GT_EXISTS")]))
+  let t74 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("ALL_GT_LEMMA")])), t73)
   thm_store.set("PROFORMA_RIGHT", @tactics.prove(@term_syntax.parse_term("∀ r : Real, ∀ rs : List[Real], (∃ x : Real, ALL((r : Real) => x < r, CONS(r, rs))) == true"), t74))
-}
-
-///|
-/// `PROFORMA_RIGHT`
-pub fn proforma_right() -> @kernel.Thm {
-  thm_store.get("PROFORMA_RIGHT")
 }
 
 ///|
 /// PROFORMA_BOTH
 fn step_27() -> Unit raise {
-  let t75 = @meson.meson_tac(@list.List([real_dense(), @realarith.real_lt_trans()]))
-  let t76 = @tactics.then_tac(@simp.rewrite_tac(@list.List([all_lt_lemma(), all_gt_lemma()])), t75)
+  let t75 = @meson.meson_tac(@list.List([thm_store.get("REAL_DENSE"), @realarith.thm("REAL_LT_TRANS")]))
+  let t76 = @tactics.then_tac(@simp.rewrite_tac(@list.List([thm_store.get("ALL_LT_LEMMA"), thm_store.get("ALL_GT_LEMMA")])), t75)
   thm_store.set("PROFORMA_BOTH", @tactics.prove(@term_syntax.parse_term("∀ l : Real, ∀ ls : List[Real], ∀ r : Real, ∀ rs : List[Real], (∃ x : Real, ALL((l : Real) => l < x, CONS(l, ls)) && ALL((r : Real) => x < r, CONS(r, rs))) == ALL((l : Real) => ALL((r : Real) => l < r, CONS(r, rs)), CONS(l, ls))"), t76))
-}
-
-///|
-/// `PROFORMA_BOTH`
-pub fn proforma_both() -> @kernel.Thm {
-  thm_store.get("PROFORMA_BOTH")
 }
 
 ///|
@@ -619,7 +553,7 @@ pub fn mk_rlist(x : @list.List[@kernel.Term]) -> @kernel.Term raise {
 /// expand_all
 fn step_29() -> Unit raise {
   let t78 = @class.taut(@term_syntax.parse_term("((a : Bool) && true) == a"))
-  expand_all_c.set(@simp.pure_rewrite_rule(@list.List([@lists.all(), @theorems.beta_thm(), @equal.gsym(@theorems.conj_assoc()), t78])))
+  expand_all_c.set(@simp.pure_rewrite_rule(@list.List([@lists.thm("ALL"), @theorems.thm("BETA_THM"), @equal.gsym(@theorems.thm("CONJ_ASSOC")), t78])))
 }
 
 ///|
@@ -644,16 +578,16 @@ pub fn dlo_eq_conv(x79 : @kernel.Term) -> @kernel.Thm raise {
   let rights = @lib.map(@kernel.rand, xr)
   let th1 = if @list.List::is_empty(lefts) {
     let t81 = mk_rlist(@lib.tl(rights))
-    @bool.specl(@list.List([@lib.hd(rights), t81]), proforma_right())
+    @bool.specl(@list.List([@lib.hd(rights), t81]), thm_store.get("PROFORMA_RIGHT"))
   } else {
     if @list.List::is_empty(rights) {
       let t82 = mk_rlist(@lib.tl(lefts))
-      @bool.specl(@list.List([@lib.hd(lefts), t82]), proforma_left())
+      @bool.specl(@list.List([@lib.hd(lefts), t82]), thm_store.get("PROFORMA_LEFT"))
     } else {
       let t83 = mk_rlist(@lib.tl(rights))
       let t84 = @lib.hd(rights)
       let t85 = mk_rlist(@lib.tl(lefts))
-      @bool.specl(@list.List([@lib.hd(lefts), t85, t84, t83]), proforma_both())
+      @bool.specl(@list.List([@lib.hd(lefts), t85, t84, t83]), thm_store.get("PROFORMA_BOTH"))
     }
   }
   let t86 = expand_all(th1)
@@ -709,7 +643,7 @@ fn step_32() -> Unit raise {
     fn(x93 : @kernel.Term) -> @kernel.Thm raise {
       s92(x93)
     }
-  }, @list.List([@realarith.real_lt_refl(), @theorems.and_clauses(), @theorems.exists_simp()])))
+  }, @list.List([@realarith.thm("REAL_LT_REFL"), @theorems.thm("AND_CLAUSES"), @theorems.thm("EXISTS_SIMP")])))
 }
 
 ///|
@@ -793,15 +727,9 @@ fn step_33() -> Unit raise {
 }
 
 ///|
-/// `forall_thm`
-pub fn forall_thm() -> @kernel.Thm {
-  thm_store.get("forall_thm")
-}
-
-///|
 /// or_exists_conv
 fn step_34() -> Unit raise {
-  or_exists_conv_c.set(@simp.pure_rewrite_conv(@list.List([@theorems.or_exists_thm()])))
+  or_exists_conv_c.set(@simp.pure_rewrite_conv(@list.List([@theorems.thm("OR_EXISTS_THM")])))
 }
 
 ///|
@@ -816,7 +744,7 @@ pub fn or_exists_conv(x : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// triv_exists_conv
 fn step_35() -> Unit raise {
-  triv_exists_conv_c.set(@simp.rewr_conv(@theorems.exists_simp()))
+  triv_exists_conv_c.set(@simp.rewr_conv(@theorems.thm("EXISTS_SIMP")))
 }
 
 ///|
@@ -831,7 +759,7 @@ pub fn triv_exists_conv(x : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// push_exists_conv
 fn step_36() -> Unit raise {
-  push_exists_conv_c.set(@simp.rewr_conv(@theorems.right_exists_and_thm()))
+  push_exists_conv_c.set(@simp.rewr_conv(@theorems.thm("RIGHT_EXISTS_AND_THM")))
 }
 
 ///|
@@ -939,7 +867,7 @@ fn qelift_conv_l(nfn_conv : (@kernel.Term) -> @kernel.Thm raise, afn_conv : (@li
       } else {
         if @basics.is_forall(fm) {
           let (x, p_1) = @basics.dest_forall(fm)
-          let nex_thm = @equal.beta_rule(@bool.ispec(@kernel.mk_abs(x, p_1), forall_thm()))
+          let nex_thm = @equal.beta_rule(@bool.ispec(@kernel.mk_abs(x, p_1), thm_store.get("forall_thm")))
           let elim_thm = qelift_conv(vars, @bool.mk_exists(x, @bool.mk_neg(p_1)))
           @kernel.trans(nex_thm, @kernel.mk_comb_rule(@kernel.refl(not_tm()), elim_thm))
         } else {

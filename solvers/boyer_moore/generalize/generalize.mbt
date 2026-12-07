@@ -203,7 +203,7 @@ pub fn generalize_heuristic(x43 : @kernel.Term, x44 : Bool) -> ((@list.List[(@ke
           if @basics.is_neg(tm_1) {
             @bool.eqf_intro(th)
           } else {
-            @bool.eqf_intro(@equal.conv_rule(@simp.rewr_conv(@equal.sym(@bool.spec_all(@lib.hd(@bool.conjuncts_rule(@class.not_clauses()))))), th))
+            @bool.eqf_intro(@equal.conv_rule(@simp.rewr_conv(@equal.sym(@bool.spec_all(@lib.hd(@bool.conjuncts_rule(@class.thm("NOT_CLAUSES")))))), th))
           }
         }
         _ => raise @lib.MatchFailure("tscript.ml:232")
@@ -215,7 +215,7 @@ pub fn generalize_heuristic(x43 : @kernel.Term, x44 : Bool) -> ((@list.List[(@ke
         let th_1 = x47
         let rest = @basics.dest_disj(@kernel.concl(th_1)).1
         let t48 = @equal.ap_thm(@equal.ap_term(@term_syntax.parse_term("op_bslash_slash"), lemma), rest)
-        @kernel.eq_mp(@equal.conv_rule(@equal.rand_conv(@simp.rewr_conv(@rewrite_rules.f_or())), t48), th_1)
+        @kernel.eq_mp(@equal.conv_rule(@equal.rand_conv(@simp.rewr_conv(@rewrite_rules.thm("F_OR"))), t48), th_1)
       }
     }
     let gen_terms = @lib.check(fn(x49 : @list.List[@kernel.Term]) -> Bool {
@@ -1168,7 +1168,7 @@ pub fn generalize_heuristic_aderhold(x239 : @kernel.Term, x240 : Bool) -> ((@lis
           let th = x242
           let rest = @basics.dest_disj(@kernel.concl(th)).1
           let t243 = @equal.ap_thm(@equal.ap_term(@term_syntax.parse_term("op_bslash_slash"), lemma), rest)
-          @kernel.eq_mp(@equal.conv_rule(@equal.rand_conv(@simp.rewr_conv(@rewrite_rules.f_or())), t243), th)
+          @kernel.eq_mp(@equal.conv_rule(@equal.rand_conv(@simp.rewr_conv(@rewrite_rules.thm("F_OR"))), t243), th)
         }
       }
       let (tm_p, subs) = try {
@@ -1244,7 +1244,7 @@ pub fn generalize_heuristic_ext(x256 : @kernel.Term, x257 : Bool) -> ((@list.Lis
           let th = x259
           let rest = @basics.dest_disj(@kernel.concl(th)).1
           let t260 = @equal.ap_thm(@equal.ap_term(@term_syntax.parse_term("op_bslash_slash"), lemma), rest)
-          @kernel.eq_mp(@equal.conv_rule(@equal.rand_conv(@simp.rewr_conv(@rewrite_rules.f_or())), t260), th)
+          @kernel.eq_mp(@equal.conv_rule(@equal.rand_conv(@simp.rewr_conv(@rewrite_rules.thm("F_OR"))), t260), th)
         }
       }
       let lemmas = @list.List([])

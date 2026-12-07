@@ -4,6 +4,12 @@
 let thm_store : @theory.Store = @theory.store("Boyer_Moore/equalities")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// `is_explicit_value_template`
 pub fn is_explicit_value_template(x1 : @kernel.Term) -> Bool raise {
   let tm = x1
@@ -83,12 +89,6 @@ fn step_1() -> Unit raise {
 }
 
 ///|
-/// `EQ_EQ_IMP_DISJ_EQ`
-pub fn eq_eq_imp_disj_eq() -> @kernel.Thm {
-  thm_store.get("EQ_EQ_IMP_DISJ_EQ")
-}
-
-///|
 /// `DISJ_EQ`
 pub fn disj_eq(x16 : @kernel.Thm, x17 : @kernel.Thm) -> @kernel.Thm raise {
   let th1 = x16
@@ -97,7 +97,7 @@ pub fn disj_eq(x16 : @kernel.Thm, x17 : @kernel.Thm) -> @kernel.Thm raise {
     let (x, x_p) = @kernel.dest_eq(@kernel.concl(th1))
     let (y, y_p) = @kernel.dest_eq(@kernel.concl(th2))
     let t18 = @bool.conj(th1, th2)
-    @bool.mp(@bool.specl(@list.List([x, x_p, y, y_p]), eq_eq_imp_disj_eq()), t18)
+    @bool.mp(@bool.specl(@list.List([x, x_p, y, y_p]), thm_store.get("EQ_EQ_IMP_DISJ_EQ")), t18)
   } catch {
     Failure(_) => raise Failure("DISJ_EQ")
     e => raise e
@@ -168,7 +168,7 @@ pub fn use_equality_heuristic(x19 : @kernel.Term, x20 : Bool) -> ((@list.List[(@
         let subsfun : (@kernel.Term) -> @kernel.Thm raise = (x42 : @kernel.Term) => use_equality_subst(right, cross_fert, ass2, x42)
         let overths = @lib.map(subsfun, overs)
         let neqth = if delete {
-          let t44 = @bool.ispec(s_p, @terms_and_clauses.not_eq_f())
+          let t44 = @bool.ispec(s_p, @terms_and_clauses.thm("NOT_EQ_F"))
           @kernel.trans(@equal.rand_conv(@equal.rand_conv((x43 : @kernel.Term) => subst_conv(ass2, x43)))(neq), t44)
         } else {
           @bool.add_assum(sym_eq, @kernel.refl(neq))
@@ -182,7 +182,7 @@ pub fn use_equality_heuristic(x19 : @kernel.Term, x20 : Bool) -> ((@list.List[(@
           e => raise e
         })
         let th2 = @lib.itlist(disj_eq, overths, @lib.end_itlist(disj_eq, underths.prepend(neqth_p)))
-        let th3 = @bool.spec(sym_eq, @class.excluded_middle())
+        let th3 = @bool.spec(sym_eq, @class.thm("EXCLUDED_MIDDLE"))
         let tm_p = @equal.rhs(@kernel.concl(th2))
         let proof : (@kernel.Thm) -> @kernel.Thm raise = fn(x45 : @kernel.Thm) -> @kernel.Thm raise {
           let th = x45

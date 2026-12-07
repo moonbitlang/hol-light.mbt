@@ -25,59 +25,59 @@ test "EC/weierstrass matches EC/weierstrass.ml" {
   log.show_theory_trace("EC/weierstrass")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("weierstrass_point", () => sthm(@weierstrass.weierstrass_point()))
-  log.attempt("weierstrass_curve", () => sthm(@weierstrass.weierstrass_curve()))
-  log.attempt("weierstrass_neg", () => sthm(@weierstrass.weierstrass_neg()))
-  log.attempt("weierstrass_add", () => sthm(@weierstrass.weierstrass_add()))
+  log.attempt("weierstrass_point", () => sthm(@weierstrass.thm("weierstrass_point")))
+  log.attempt("weierstrass_curve", () => sthm(@weierstrass.thm("weierstrass_curve")))
+  log.attempt("weierstrass_neg", () => sthm(@weierstrass.thm("weierstrass_neg")))
+  log.attempt("weierstrass_add", () => sthm(@weierstrass.thm("weierstrass_add")))
   log.attempt("weierstrass_nonsingular", () => {
-    sthm(@weierstrass.weierstrass_nonsingular())
+    sthm(@weierstrass.thm("weierstrass_nonsingular"))
   })
-  log.attempt("weierstrass_group", () => sthm(@weierstrass.weierstrass_group()))
+  log.attempt("weierstrass_group", () => sthm(@weierstrass.thm("weierstrass_group")))
   log.attempt("FINITE_WEIERSTRASS_CURVE", () => {
-    sthm(@weierstrass.finite_weierstrass_curve())
+    sthm(@weierstrass.thm("FINITE_WEIERSTRASS_CURVE"))
   })
   log.attempt("CARD_BOUND_WEIERSTRASS_CURVE", () => {
-    sthm(@weierstrass.card_bound_weierstrass_curve())
+    sthm(@weierstrass.thm("CARD_BOUND_WEIERSTRASS_CURVE"))
   })
   log.attempt("WEIERSTRASS_CURVE_IMP_POINT", () => {
-    sthm(@weierstrass.weierstrass_curve_imp_point())
+    sthm(@weierstrass.thm("WEIERSTRASS_CURVE_IMP_POINT"))
   })
   log.attempt("WEIERSTRASS_POINT_NEG", () => {
-    sthm(@weierstrass.weierstrass_point_neg())
+    sthm(@weierstrass.thm("WEIERSTRASS_POINT_NEG"))
   })
   log.attempt("WEIERSTRASS_POINT_ADD", () => {
-    sthm(@weierstrass.weierstrass_point_add())
+    sthm(@weierstrass.thm("WEIERSTRASS_POINT_ADD"))
   })
   log.attempt("WEIERSTRASS_CURVE_0", () => {
-    sthm(@weierstrass.weierstrass_curve_0())
+    sthm(@weierstrass.thm("WEIERSTRASS_CURVE_0"))
   })
   log.attempt("WEIERSTRASS_CURVE_NEG", () => {
-    sthm(@weierstrass.weierstrass_curve_neg())
+    sthm(@weierstrass.thm("WEIERSTRASS_CURVE_NEG"))
   })
   log.attempt("WEIERSTRASS_CURVE_ADD", () => {
-    sthm(@weierstrass.weierstrass_curve_add())
+    sthm(@weierstrass.thm("WEIERSTRASS_CURVE_ADD"))
   })
   log.attempt("WEIERSTRASS_ADD_LNEG", () => {
-    sthm(@weierstrass.weierstrass_add_lneg())
+    sthm(@weierstrass.thm("WEIERSTRASS_ADD_LNEG"))
   })
   log.attempt("WEIERSTRASS_ADD_SYM", () => {
-    sthm(@weierstrass.weierstrass_add_sym())
+    sthm(@weierstrass.thm("WEIERSTRASS_ADD_SYM"))
   })
   log.attempt("WEIERSTRASS_ADD_ASSOC", () => {
-    sthm(@weierstrass.weierstrass_add_assoc())
+    sthm(@weierstrass.thm("WEIERSTRASS_ADD_ASSOC"))
   })
   log.attempt("WEIERSTRASS_GROUP", () => {
-    sthm(@weierstrass.weierstrass_group_v1())
+    sthm(@weierstrass.thm("WEIERSTRASS_GROUP"))
   })
   log.attempt("weierstrass_triplex", () => {
-    sthm(@weierstrass.weierstrass_triplex())
+    sthm(@weierstrass.thm("weierstrass_triplex"))
   })
   log.attempt("GROUP_ENDOMORPHISM_TRIPLEX", () => {
-    sthm(@weierstrass.group_endomorphism_triplex())
+    sthm(@weierstrass.thm("GROUP_ENDOMORPHISM_TRIPLEX"))
   })
-  log.attempt("weierstrass_quady", () => sthm(@weierstrass.weierstrass_quady()))
+  log.attempt("weierstrass_quady", () => sthm(@weierstrass.thm("weierstrass_quady")))
   log.attempt("GROUP_ENDOMORPHISM_QUADY", () => {
-    sthm(@weierstrass.group_endomorphism_quady())
+    sthm(@weierstrass.thm("GROUP_ENDOMORPHISM_QUADY"))
   })
   // END generated theorem list
   let tm = @term_syntax.parse_term

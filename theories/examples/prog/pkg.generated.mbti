@@ -7,181 +7,25 @@ import {
 }
 
 // Values
-pub fn abort_() -> @hol_light_kernel.Thm
-
-pub fn ado() -> @hol_light_kernel.Thm
-
-pub fn and_() -> @hol_light_kernel.Thm
-
-pub fn ands() -> @hol_light_kernel.Thm
-
-pub fn assert_() -> @hol_light_kernel.Thm
-
-pub fn awhile() -> @hol_light_kernel.Thm
-
-pub fn command_distinct() -> @hol_light_kernel.Thm
-
-pub fn command_induction() -> @hol_light_kernel.Thm
-
-pub fn command_injective() -> @hol_light_kernel.Thm
-
-pub fn command_recursion() -> @hol_light_kernel.Thm
-
-pub fn correct() -> @hol_light_kernel.Thm
-
-pub fn correct_abort() -> @hol_light_kernel.Thm
-
-pub fn correct_assert() -> @hol_light_kernel.Thm
-
-pub fn correct_assign() -> @hol_light_kernel.Thm
-
-pub fn correct_do() -> @hol_light_kernel.Thm
-
-pub fn correct_if() -> @hol_light_kernel.Thm
-
-pub fn correct_ite() -> @hol_light_kernel.Thm
-
-pub fn correct_postweak() -> @hol_light_kernel.Thm
-
-pub fn correct_prestrength() -> @hol_light_kernel.Thm
-
-pub fn correct_seq() -> @hol_light_kernel.Thm
-
-pub fn correct_skip() -> @hol_light_kernel.Thm
-
-pub fn correct_while() -> @hol_light_kernel.Thm
-
-pub fn determinism() -> @hol_light_kernel.Thm
-
-pub fn deterministic() -> @hol_light_kernel.Thm
-
-pub fn do_() -> @hol_light_kernel.Thm
-
-pub fn example_factorial() -> @hol_light_kernel.Thm
-
-pub fn false_() -> @hol_light_kernel.Thm
-
 pub fn find_pwp(@hol_light_kernel.Term) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Term raise) raise
-
-pub fn if_() -> @hol_light_kernel.Thm
-
-pub fn imp() -> @hol_light_kernel.Thm
-
-pub fn implies() -> @hol_light_kernel.Thm
-
-pub fn implies_trans() -> @hol_light_kernel.Thm
 
 pub fn load() -> Unit
 
-pub fn not_() -> @hol_light_kernel.Thm
-
-pub fn or() -> @hol_light_kernel.Thm
-
-pub fn ors() -> @hol_light_kernel.Thm
-
 pub fn pred_taut(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
-
-pub fn sem_abort() -> @hol_light_kernel.Thm
-
-pub fn sem_assert() -> @hol_light_kernel.Thm
-
-pub fn sem_assign() -> @hol_light_kernel.Thm
-
-pub fn sem_cases() -> @hol_light_kernel.Thm
-
-pub fn sem_do() -> @hol_light_kernel.Thm
-
-pub fn sem_if() -> @hol_light_kernel.Thm
-
-pub fn sem_induct() -> @hol_light_kernel.Thm
-
-pub fn sem_ite() -> @hol_light_kernel.Thm
-
-pub fn sem_rules() -> @hol_light_kernel.Thm
-
-pub fn sem_seq() -> @hol_light_kernel.Thm
-
-pub fn sem_skip() -> @hol_light_kernel.Thm
-
-pub fn sem_while() -> @hol_light_kernel.Thm
-
-pub fn skip() -> @hol_light_kernel.Thm
 
 pub fn state_gen_tac((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
 
 pub fn state_gen_tac_p((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
 
-pub fn terminates() -> @hol_light_kernel.Thm
-
-pub fn true_() -> @hol_light_kernel.Thm
-
-pub fn vc_abort() -> @hol_light_kernel.Thm
-
-pub fn vc_ado_measure() -> @hol_light_kernel.Thm
-
-pub fn vc_ado_variant() -> @hol_light_kernel.Thm
-
-pub fn vc_assert() -> @hol_light_kernel.Thm
-
-pub fn vc_assign() -> @hol_light_kernel.Thm
-
-pub fn vc_awhile_measure() -> @hol_light_kernel.Thm
-
-pub fn vc_awhile_variant() -> @hol_light_kernel.Thm
-
-pub fn vc_if() -> @hol_light_kernel.Thm
-
-pub fn vc_ite() -> @hol_light_kernel.Thm
-
-pub fn vc_seq_assert_left() -> @hol_light_kernel.Thm
-
-pub fn vc_seq_assert_middle() -> @hol_light_kernel.Thm
-
-pub fn vc_seq_assert_right() -> @hol_light_kernel.Thm
-
-pub fn vc_seq_assign_left() -> @hol_light_kernel.Thm
-
-pub fn vc_seq_assign_right() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 pub fn vc_seq_tac((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
-
-pub fn vc_skip() -> @hol_light_kernel.Thm
 
 pub fn vc_step_tac((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
 
 pub fn vc_tac((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
 
 pub fn vc_unpack_tac((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
-
-pub fn wlp() -> @hol_light_kernel.Thm
-
-pub fn wp() -> @hol_light_kernel.Thm
-
-pub fn wp_abort() -> @hol_light_kernel.Thm
-
-pub fn wp_assert() -> @hol_light_kernel.Thm
-
-pub fn wp_assign() -> @hol_light_kernel.Thm
-
-pub fn wp_conjunctive() -> @hol_light_kernel.Thm
-
-pub fn wp_disjunctive() -> @hol_light_kernel.Thm
-
-pub fn wp_do() -> @hol_light_kernel.Thm
-
-pub fn wp_if() -> @hol_light_kernel.Thm
-
-pub fn wp_ite() -> @hol_light_kernel.Thm
-
-pub fn wp_monotonic() -> @hol_light_kernel.Thm
-
-pub fn wp_seq() -> @hol_light_kernel.Thm
-
-pub fn wp_skip() -> @hol_light_kernel.Thm
-
-pub fn wp_total() -> @hol_light_kernel.Thm
-
-pub fn wp_while() -> @hol_light_kernel.Thm
 
 // Errors
 

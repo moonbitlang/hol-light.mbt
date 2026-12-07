@@ -30,52 +30,52 @@ test "Examples/digit_serial_methods matches Examples/digit_serial_methods.ml" {
   log.show_theory_trace("Examples/digit_serial_methods")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("THEOREM_V_1", () => sthm(@digit_serial_methods.theorem_v_1()))
-  log.attempt("posynomial", () => sthm(@digit_serial_methods.posynomial()))
-  log.attempt("POSYNOMIAL_0", () => sthm(@digit_serial_methods.posynomial_0()))
-  log.attempt("POSYNOMIAL_1", () => sthm(@digit_serial_methods.posynomial_1()))
+  log.attempt("THEOREM_V_1", () => sthm(@digit_serial_methods.thm("THEOREM_V_1")))
+  log.attempt("posynomial", () => sthm(@digit_serial_methods.thm("posynomial")))
+  log.attempt("POSYNOMIAL_0", () => sthm(@digit_serial_methods.thm("POSYNOMIAL_0")))
+  log.attempt("POSYNOMIAL_1", () => sthm(@digit_serial_methods.thm("POSYNOMIAL_1")))
   log.attempt("POSYNOMIAL_CMUL", () => {
-    sthm(@digit_serial_methods.posynomial_cmul())
+    sthm(@digit_serial_methods.thm("POSYNOMIAL_CMUL"))
   })
   log.attempt("POSYNOMIAL_CONST", () => {
-    sthm(@digit_serial_methods.posynomial_const())
+    sthm(@digit_serial_methods.thm("POSYNOMIAL_CONST"))
   })
   log.attempt("POSYNOMIAL_VPOWMUL", () => {
-    sthm(@digit_serial_methods.posynomial_vpowmul())
+    sthm(@digit_serial_methods.thm("POSYNOMIAL_VPOWMUL"))
   })
   log.attempt("POSYNOMIAL_VMUL", () => {
-    sthm(@digit_serial_methods.posynomial_vmul())
+    sthm(@digit_serial_methods.thm("POSYNOMIAL_VMUL"))
   })
   log.attempt("POSYNOMIAL_VDIV", () => {
-    sthm(@digit_serial_methods.posynomial_vdiv())
+    sthm(@digit_serial_methods.thm("POSYNOMIAL_VDIV"))
   })
-  log.attempt("POSYNOMIAL_V", () => sthm(@digit_serial_methods.posynomial_v()))
+  log.attempt("POSYNOMIAL_V", () => sthm(@digit_serial_methods.thm("POSYNOMIAL_V")))
   log.attempt("POSYNOMIAL_ADD", () => {
-    sthm(@digit_serial_methods.posynomial_add())
+    sthm(@digit_serial_methods.thm("POSYNOMIAL_ADD"))
   })
   log.attempt("POSYNOMIAL_SUM", () => {
-    sthm(@digit_serial_methods.posynomial_sum())
+    sthm(@digit_serial_methods.thm("POSYNOMIAL_SUM"))
   })
   log.attempt("POSYNOMIAL_MUL", () => {
-    sthm(@digit_serial_methods.posynomial_mul())
+    sthm(@digit_serial_methods.thm("POSYNOMIAL_MUL"))
   })
   log.attempt("REAL_CONVEX_ON_POSYNOMIAL", () => {
-    sthm(@digit_serial_methods.real_convex_on_posynomial())
+    sthm(@digit_serial_methods.thm("REAL_CONVEX_ON_POSYNOMIAL"))
   })
-  log.attempt("COROLLARY_V_3", () => sthm(@digit_serial_methods.corollary_v_3()))
+  log.attempt("COROLLARY_V_3", () => sthm(@digit_serial_methods.thm("COROLLARY_V_3")))
   log.attempt("FULL_COROLLARY", () => {
-    sthm(@digit_serial_methods.full_corollary())
+    sthm(@digit_serial_methods.thm("FULL_COROLLARY"))
   })
   log.attempt("BOUND_THEOREM_DIV", () => {
-    sthm(@digit_serial_methods.bound_theorem_div())
+    sthm(@digit_serial_methods.thm("BOUND_THEOREM_DIV"))
   })
   log.attempt("BOUND_THEOREM_SQRT", () => {
-    sthm(@digit_serial_methods.bound_theorem_sqrt())
+    sthm(@digit_serial_methods.thm("BOUND_THEOREM_SQRT"))
   })
-  log.attempt("TABLE_PART_1", () => sthm(@digit_serial_methods.table_part_1()))
-  log.attempt("TABLE_PART_2", () => sthm(@digit_serial_methods.table_part_2()))
-  log.attempt("TABLE_PART_3", () => sthm(@digit_serial_methods.table_part_3()))
-  log.attempt("TABLE_PART_4", () => sthm(@digit_serial_methods.table_part_4()))
+  log.attempt("TABLE_PART_1", () => sthm(@digit_serial_methods.thm("TABLE_PART_1")))
+  log.attempt("TABLE_PART_2", () => sthm(@digit_serial_methods.thm("TABLE_PART_2")))
+  log.attempt("TABLE_PART_3", () => sthm(@digit_serial_methods.thm("TABLE_PART_3")))
+  log.attempt("TABLE_PART_4", () => sthm(@digit_serial_methods.thm("TABLE_PART_4")))
   // END generated theorem list
   let tm = @term_syntax.parse_term
   log.attempt("types", () => {

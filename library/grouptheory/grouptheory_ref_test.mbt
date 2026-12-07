@@ -22,3353 +22,3353 @@ test "Library/grouptheory matches Library/grouptheory.ml" {
   log.show_theory_trace("Library/grouptheory")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("group_tybij", () => sthm(@grouptheory.group_tybij()))
-  log.attempt("group_carrier", () => sthm(@grouptheory.group_carrier()))
-  log.attempt("group_id", () => sthm(@grouptheory.group_id()))
-  log.attempt("group_inv", () => sthm(@grouptheory.group_inv()))
-  log.attempt("group_mul", () => sthm(@grouptheory.group_mul()))
-  log.attempt("GROUP_ID", () => sthm(@grouptheory.group_id_v1()))
-  log.attempt("GROUP_INV", () => sthm(@grouptheory.group_inv_v1()))
-  log.attempt("GROUP_MUL", () => sthm(@grouptheory.group_mul_v1()))
-  log.attempt("GROUP_MUL_ASSOC", () => sthm(@grouptheory.group_mul_assoc()))
-  log.attempt("GROUP_MUL_LID", () => sthm(@grouptheory.group_mul_lid()))
-  log.attempt("GROUP_MUL_RID", () => sthm(@grouptheory.group_mul_rid()))
-  log.attempt("GROUP_MUL_LINV", () => sthm(@grouptheory.group_mul_linv()))
-  log.attempt("GROUP_MUL_RINV", () => sthm(@grouptheory.group_mul_rinv()))
-  log.attempt("GROUPS_EQ", () => sthm(@grouptheory.groups_eq()))
+  log.attempt("group_tybij", () => sthm(@grouptheory.thm("group_tybij")))
+  log.attempt("group_carrier", () => sthm(@grouptheory.thm("group_carrier")))
+  log.attempt("group_id", () => sthm(@grouptheory.thm("group_id")))
+  log.attempt("group_inv", () => sthm(@grouptheory.thm("group_inv")))
+  log.attempt("group_mul", () => sthm(@grouptheory.thm("group_mul")))
+  log.attempt("GROUP_ID", () => sthm(@grouptheory.thm("GROUP_ID")))
+  log.attempt("GROUP_INV", () => sthm(@grouptheory.thm("GROUP_INV")))
+  log.attempt("GROUP_MUL", () => sthm(@grouptheory.thm("GROUP_MUL")))
+  log.attempt("GROUP_MUL_ASSOC", () => sthm(@grouptheory.thm("GROUP_MUL_ASSOC")))
+  log.attempt("GROUP_MUL_LID", () => sthm(@grouptheory.thm("GROUP_MUL_LID")))
+  log.attempt("GROUP_MUL_RID", () => sthm(@grouptheory.thm("GROUP_MUL_RID")))
+  log.attempt("GROUP_MUL_LINV", () => sthm(@grouptheory.thm("GROUP_MUL_LINV")))
+  log.attempt("GROUP_MUL_RINV", () => sthm(@grouptheory.thm("GROUP_MUL_RINV")))
+  log.attempt("GROUPS_EQ", () => sthm(@grouptheory.thm("GROUPS_EQ")))
   log.attempt("GROUP_CARRIER_NONEMPTY", () => {
-    sthm(@grouptheory.group_carrier_nonempty())
+    sthm(@grouptheory.thm("GROUP_CARRIER_NONEMPTY"))
   })
-  log.attempt("singleton_group", () => sthm(@grouptheory.singleton_group()))
-  log.attempt("SINGLETON_GROUP", () => sthm(@grouptheory.singleton_group_v1()))
-  log.attempt("trivial_group", () => sthm(@grouptheory.trivial_group()))
+  log.attempt("singleton_group", () => sthm(@grouptheory.thm("singleton_group")))
+  log.attempt("SINGLETON_GROUP", () => sthm(@grouptheory.thm("SINGLETON_GROUP")))
+  log.attempt("trivial_group", () => sthm(@grouptheory.thm("trivial_group")))
   log.attempt("TRIVIAL_IMP_FINITE_GROUP", () => {
-    sthm(@grouptheory.trivial_imp_finite_group())
+    sthm(@grouptheory.thm("TRIVIAL_IMP_FINITE_GROUP"))
   })
   log.attempt("TRIVIAL_GROUP_SINGLETON_GROUP", () => {
-    sthm(@grouptheory.trivial_group_singleton_group())
+    sthm(@grouptheory.thm("TRIVIAL_GROUP_SINGLETON_GROUP"))
   })
   log.attempt("FINITE_SINGLETON_GROUP", () => {
-    sthm(@grouptheory.finite_singleton_group())
+    sthm(@grouptheory.thm("FINITE_SINGLETON_GROUP"))
   })
   log.attempt("TRIVIAL_GROUP_SUBSET", () => {
-    sthm(@grouptheory.trivial_group_subset())
+    sthm(@grouptheory.thm("TRIVIAL_GROUP_SUBSET"))
   })
-  log.attempt("TRIVIAL_GROUP", () => sthm(@grouptheory.trivial_group_v1()))
-  log.attempt("TRIVIAL_GROUP_ALT", () => sthm(@grouptheory.trivial_group_alt()))
+  log.attempt("TRIVIAL_GROUP", () => sthm(@grouptheory.thm("TRIVIAL_GROUP")))
+  log.attempt("TRIVIAL_GROUP_ALT", () => sthm(@grouptheory.thm("TRIVIAL_GROUP_ALT")))
   log.attempt("TRIVIAL_GROUP_HAS_SIZE_1", () => {
-    sthm(@grouptheory.trivial_group_has_size_1())
+    sthm(@grouptheory.thm("TRIVIAL_GROUP_HAS_SIZE_1"))
   })
   log.attempt("GROUP_CARRIER_HAS_SIZE_1", () => {
-    sthm(@grouptheory.group_carrier_has_size_1())
+    sthm(@grouptheory.thm("GROUP_CARRIER_HAS_SIZE_1"))
   })
-  log.attempt("opposite_group", () => sthm(@grouptheory.opposite_group()))
-  log.attempt("OPPOSITE_GROUP", () => sthm(@grouptheory.opposite_group_v1()))
+  log.attempt("opposite_group", () => sthm(@grouptheory.thm("opposite_group")))
+  log.attempt("OPPOSITE_GROUP", () => sthm(@grouptheory.thm("OPPOSITE_GROUP")))
   log.attempt("OPPOSITE_OPPOSITE_GROUP", () => {
-    sthm(@grouptheory.opposite_opposite_group())
+    sthm(@grouptheory.thm("OPPOSITE_OPPOSITE_GROUP"))
   })
   log.attempt("OPPOSITE_GROUP_INV", () => {
-    sthm(@grouptheory.opposite_group_inv())
+    sthm(@grouptheory.thm("OPPOSITE_GROUP_INV"))
   })
   log.attempt("OPPOSITE_GROUP_MUL", () => {
-    sthm(@grouptheory.opposite_group_mul())
+    sthm(@grouptheory.thm("OPPOSITE_GROUP_MUL"))
   })
   log.attempt("OPPOSITE_SINGLETON_GROUP", () => {
-    sthm(@grouptheory.opposite_singleton_group())
+    sthm(@grouptheory.thm("OPPOSITE_SINGLETON_GROUP"))
   })
   log.attempt("TRIVIAL_OPPOSITE_GROUP", () => {
-    sthm(@grouptheory.trivial_opposite_group())
+    sthm(@grouptheory.thm("TRIVIAL_OPPOSITE_GROUP"))
   })
   log.attempt("FINITE_OPPOSITE_GROUP", () => {
-    sthm(@grouptheory.finite_opposite_group())
+    sthm(@grouptheory.thm("FINITE_OPPOSITE_GROUP"))
   })
-  log.attempt("group_div", () => sthm(@grouptheory.group_div()))
-  log.attempt("GROUP_DIV", () => sthm(@grouptheory.group_div_v1()))
-  log.attempt("GROUP_MUL_LCANCEL", () => sthm(@grouptheory.group_mul_lcancel()))
+  log.attempt("group_div", () => sthm(@grouptheory.thm("group_div")))
+  log.attempt("GROUP_DIV", () => sthm(@grouptheory.thm("GROUP_DIV")))
+  log.attempt("GROUP_MUL_LCANCEL", () => sthm(@grouptheory.thm("GROUP_MUL_LCANCEL")))
   log.attempt("GROUP_MUL_LCANCEL_IMP", () => {
-    sthm(@grouptheory.group_mul_lcancel_imp())
+    sthm(@grouptheory.thm("GROUP_MUL_LCANCEL_IMP"))
   })
-  log.attempt("GROUP_MUL_RCANCEL", () => sthm(@grouptheory.group_mul_rcancel()))
+  log.attempt("GROUP_MUL_RCANCEL", () => sthm(@grouptheory.thm("GROUP_MUL_RCANCEL")))
   log.attempt("GROUP_MUL_RCANCEL_IMP", () => {
-    sthm(@grouptheory.group_mul_rcancel_imp())
+    sthm(@grouptheory.thm("GROUP_MUL_RCANCEL_IMP"))
   })
-  log.attempt("GROUP_LID_UNIQUE", () => sthm(@grouptheory.group_lid_unique()))
-  log.attempt("GROUP_RID_UNIQUE", () => sthm(@grouptheory.group_rid_unique()))
-  log.attempt("GROUP_LID_EQ", () => sthm(@grouptheory.group_lid_eq()))
-  log.attempt("GROUP_RID_EQ", () => sthm(@grouptheory.group_rid_eq()))
-  log.attempt("GROUP_LINV_UNIQUE", () => sthm(@grouptheory.group_linv_unique()))
-  log.attempt("GROUP_RINV_UNIQUE", () => sthm(@grouptheory.group_rinv_unique()))
-  log.attempt("GROUP_LINV_EQ", () => sthm(@grouptheory.group_linv_eq()))
-  log.attempt("GROUP_RINV_EQ", () => sthm(@grouptheory.group_rinv_eq()))
-  log.attempt("GROUP_MUL_EQ_ID", () => sthm(@grouptheory.group_mul_eq_id()))
-  log.attempt("GROUP_INV_INV", () => sthm(@grouptheory.group_inv_inv()))
-  log.attempt("GROUP_INV_ID", () => sthm(@grouptheory.group_inv_id()))
-  log.attempt("GROUP_INV_EQ_ID", () => sthm(@grouptheory.group_inv_eq_id()))
-  log.attempt("GROUP_INV_MUL", () => sthm(@grouptheory.group_inv_mul()))
-  log.attempt("GROUP_INV_EQ", () => sthm(@grouptheory.group_inv_eq()))
-  log.attempt("GROUP_DIV_REFL", () => sthm(@grouptheory.group_div_refl()))
-  log.attempt("GROUP_DIV_EQ_ID", () => sthm(@grouptheory.group_div_eq_id()))
+  log.attempt("GROUP_LID_UNIQUE", () => sthm(@grouptheory.thm("GROUP_LID_UNIQUE")))
+  log.attempt("GROUP_RID_UNIQUE", () => sthm(@grouptheory.thm("GROUP_RID_UNIQUE")))
+  log.attempt("GROUP_LID_EQ", () => sthm(@grouptheory.thm("GROUP_LID_EQ")))
+  log.attempt("GROUP_RID_EQ", () => sthm(@grouptheory.thm("GROUP_RID_EQ")))
+  log.attempt("GROUP_LINV_UNIQUE", () => sthm(@grouptheory.thm("GROUP_LINV_UNIQUE")))
+  log.attempt("GROUP_RINV_UNIQUE", () => sthm(@grouptheory.thm("GROUP_RINV_UNIQUE")))
+  log.attempt("GROUP_LINV_EQ", () => sthm(@grouptheory.thm("GROUP_LINV_EQ")))
+  log.attempt("GROUP_RINV_EQ", () => sthm(@grouptheory.thm("GROUP_RINV_EQ")))
+  log.attempt("GROUP_MUL_EQ_ID", () => sthm(@grouptheory.thm("GROUP_MUL_EQ_ID")))
+  log.attempt("GROUP_INV_INV", () => sthm(@grouptheory.thm("GROUP_INV_INV")))
+  log.attempt("GROUP_INV_ID", () => sthm(@grouptheory.thm("GROUP_INV_ID")))
+  log.attempt("GROUP_INV_EQ_ID", () => sthm(@grouptheory.thm("GROUP_INV_EQ_ID")))
+  log.attempt("GROUP_INV_MUL", () => sthm(@grouptheory.thm("GROUP_INV_MUL")))
+  log.attempt("GROUP_INV_EQ", () => sthm(@grouptheory.thm("GROUP_INV_EQ")))
+  log.attempt("GROUP_DIV_REFL", () => sthm(@grouptheory.thm("GROUP_DIV_REFL")))
+  log.attempt("GROUP_DIV_EQ_ID", () => sthm(@grouptheory.thm("GROUP_DIV_EQ_ID")))
   log.attempt("GROUP_COMMUTES_INV", () => {
-    sthm(@grouptheory.group_commutes_inv())
+    sthm(@grouptheory.thm("GROUP_COMMUTES_INV"))
   })
   log.attempt("GROUP_COMMUTES_INV_EQ", () => {
-    sthm(@grouptheory.group_commutes_inv_eq())
+    sthm(@grouptheory.thm("GROUP_COMMUTES_INV_EQ"))
   })
   log.attempt("GROUP_COMMUTES_MUL", () => {
-    sthm(@grouptheory.group_commutes_mul())
+    sthm(@grouptheory.thm("GROUP_COMMUTES_MUL"))
   })
   log.attempt("FORALL_IN_GROUP_CARRIER_INV", () => {
-    sthm(@grouptheory.forall_in_group_carrier_inv())
+    sthm(@grouptheory.thm("FORALL_IN_GROUP_CARRIER_INV"))
   })
   log.attempt("EXISTS_IN_GROUP_CARRIER_INV", () => {
-    sthm(@grouptheory.exists_in_group_carrier_inv())
+    sthm(@grouptheory.thm("EXISTS_IN_GROUP_CARRIER_INV"))
   })
-  log.attempt("group_pow", () => sthm(@grouptheory.group_pow()))
-  log.attempt("GROUP_POW", () => sthm(@grouptheory.group_pow_v1()))
-  log.attempt("GROUP_POW_0", () => sthm(@grouptheory.group_pow_0()))
-  log.attempt("GROUP_POW_1", () => sthm(@grouptheory.group_pow_1()))
-  log.attempt("GROUP_POW_2", () => sthm(@grouptheory.group_pow_2()))
-  log.attempt("GROUP_POW_ID", () => sthm(@grouptheory.group_pow_id()))
-  log.attempt("GROUP_POW_ADD", () => sthm(@grouptheory.group_pow_add()))
-  log.attempt("GROUP_POW_SUB", () => sthm(@grouptheory.group_pow_sub()))
-  log.attempt("GROUP_POW_SUB_ALT", () => sthm(@grouptheory.group_pow_sub_alt()))
-  log.attempt("GROUP_INV_POW", () => sthm(@grouptheory.group_inv_pow()))
-  log.attempt("GROUP_POW_MUL", () => sthm(@grouptheory.group_pow_mul()))
-  log.attempt("GROUP_POW_POW", () => sthm(@grouptheory.group_pow_pow()))
+  log.attempt("group_pow", () => sthm(@grouptheory.thm("group_pow")))
+  log.attempt("GROUP_POW", () => sthm(@grouptheory.thm("GROUP_POW")))
+  log.attempt("GROUP_POW_0", () => sthm(@grouptheory.thm("GROUP_POW_0")))
+  log.attempt("GROUP_POW_1", () => sthm(@grouptheory.thm("GROUP_POW_1")))
+  log.attempt("GROUP_POW_2", () => sthm(@grouptheory.thm("GROUP_POW_2")))
+  log.attempt("GROUP_POW_ID", () => sthm(@grouptheory.thm("GROUP_POW_ID")))
+  log.attempt("GROUP_POW_ADD", () => sthm(@grouptheory.thm("GROUP_POW_ADD")))
+  log.attempt("GROUP_POW_SUB", () => sthm(@grouptheory.thm("GROUP_POW_SUB")))
+  log.attempt("GROUP_POW_SUB_ALT", () => sthm(@grouptheory.thm("GROUP_POW_SUB_ALT")))
+  log.attempt("GROUP_INV_POW", () => sthm(@grouptheory.thm("GROUP_INV_POW")))
+  log.attempt("GROUP_POW_MUL", () => sthm(@grouptheory.thm("GROUP_POW_MUL")))
+  log.attempt("GROUP_POW_POW", () => sthm(@grouptheory.thm("GROUP_POW_POW")))
   log.attempt("GROUP_COMMUTES_POW", () => {
-    sthm(@grouptheory.group_commutes_pow())
+    sthm(@grouptheory.thm("GROUP_COMMUTES_POW"))
   })
-  log.attempt("GROUP_MUL_POW", () => sthm(@grouptheory.group_mul_pow()))
-  log.attempt("group_zpow", () => sthm(@grouptheory.group_zpow()))
-  log.attempt("GROUP_ZPOW", () => sthm(@grouptheory.group_zpow_v1()))
-  log.attempt("GROUP_NPOW", () => sthm(@grouptheory.group_npow()))
-  log.attempt("GROUP_ZPOW_0", () => sthm(@grouptheory.group_zpow_0()))
-  log.attempt("GROUP_ZPOW_1", () => sthm(@grouptheory.group_zpow_1()))
-  log.attempt("GROUP_ZPOW_2", () => sthm(@grouptheory.group_zpow_2()))
-  log.attempt("GROUP_ZPOW_ID", () => sthm(@grouptheory.group_zpow_id()))
-  log.attempt("GROUP_ZPOW_NEG", () => sthm(@grouptheory.group_zpow_neg()))
-  log.attempt("GROUP_ZPOW_MINUS1", () => sthm(@grouptheory.group_zpow_minus1()))
-  log.attempt("GROUP_ZPOW_POW", () => sthm(@grouptheory.group_zpow_pow()))
+  log.attempt("GROUP_MUL_POW", () => sthm(@grouptheory.thm("GROUP_MUL_POW")))
+  log.attempt("group_zpow", () => sthm(@grouptheory.thm("group_zpow")))
+  log.attempt("GROUP_ZPOW", () => sthm(@grouptheory.thm("GROUP_ZPOW")))
+  log.attempt("GROUP_NPOW", () => sthm(@grouptheory.thm("GROUP_NPOW")))
+  log.attempt("GROUP_ZPOW_0", () => sthm(@grouptheory.thm("GROUP_ZPOW_0")))
+  log.attempt("GROUP_ZPOW_1", () => sthm(@grouptheory.thm("GROUP_ZPOW_1")))
+  log.attempt("GROUP_ZPOW_2", () => sthm(@grouptheory.thm("GROUP_ZPOW_2")))
+  log.attempt("GROUP_ZPOW_ID", () => sthm(@grouptheory.thm("GROUP_ZPOW_ID")))
+  log.attempt("GROUP_ZPOW_NEG", () => sthm(@grouptheory.thm("GROUP_ZPOW_NEG")))
+  log.attempt("GROUP_ZPOW_MINUS1", () => sthm(@grouptheory.thm("GROUP_ZPOW_MINUS1")))
+  log.attempt("GROUP_ZPOW_POW", () => sthm(@grouptheory.thm("GROUP_ZPOW_POW")))
   log.attempt("GROUP_ZPOW_ABS_EQ_ID", () => {
-    sthm(@grouptheory.group_zpow_abs_eq_id())
+    sthm(@grouptheory.thm("GROUP_ZPOW_ABS_EQ_ID"))
   })
-  log.attempt("GROUP_ZPOW_ADD", () => sthm(@grouptheory.group_zpow_add()))
-  log.attempt("GROUP_ZPOW_SUB", () => sthm(@grouptheory.group_zpow_sub()))
+  log.attempt("GROUP_ZPOW_ADD", () => sthm(@grouptheory.thm("GROUP_ZPOW_ADD")))
+  log.attempt("GROUP_ZPOW_SUB", () => sthm(@grouptheory.thm("GROUP_ZPOW_SUB")))
   log.attempt("GROUP_ZPOW_SUB_ALT", () => {
-    sthm(@grouptheory.group_zpow_sub_alt())
+    sthm(@grouptheory.thm("GROUP_ZPOW_SUB_ALT"))
   })
-  log.attempt("GROUP_INV_ZPOW", () => sthm(@grouptheory.group_inv_zpow()))
-  log.attempt("GROUP_ZPOW_INV", () => sthm(@grouptheory.group_zpow_inv()))
-  log.attempt("GROUP_ZPOW_MUL", () => sthm(@grouptheory.group_zpow_mul()))
+  log.attempt("GROUP_INV_ZPOW", () => sthm(@grouptheory.thm("GROUP_INV_ZPOW")))
+  log.attempt("GROUP_ZPOW_INV", () => sthm(@grouptheory.thm("GROUP_ZPOW_INV")))
+  log.attempt("GROUP_ZPOW_MUL", () => sthm(@grouptheory.thm("GROUP_ZPOW_MUL")))
   log.attempt("GROUP_COMMUTES_ZPOW", () => {
-    sthm(@grouptheory.group_commutes_zpow())
+    sthm(@grouptheory.thm("GROUP_COMMUTES_ZPOW"))
   })
-  log.attempt("GROUP_MUL_ZPOW", () => sthm(@grouptheory.group_mul_zpow()))
-  log.attempt("abelian_group", () => sthm(@grouptheory.abelian_group()))
+  log.attempt("GROUP_MUL_ZPOW", () => sthm(@grouptheory.thm("GROUP_MUL_ZPOW")))
+  log.attempt("abelian_group", () => sthm(@grouptheory.thm("abelian_group")))
   log.attempt("TRIVIAL_IMP_ABELIAN_GROUP", () => {
-    sthm(@grouptheory.trivial_imp_abelian_group())
+    sthm(@grouptheory.thm("TRIVIAL_IMP_ABELIAN_GROUP"))
   })
   log.attempt("ABELIAN_SINGLETON_GROUP", () => {
-    sthm(@grouptheory.abelian_singleton_group())
+    sthm(@grouptheory.thm("ABELIAN_SINGLETON_GROUP"))
   })
   log.attempt("ABELIAN_OPPOSITE_GROUP", () => {
-    sthm(@grouptheory.abelian_opposite_group())
+    sthm(@grouptheory.thm("ABELIAN_OPPOSITE_GROUP"))
   })
   log.attempt("ABELIAN_GROUP_MUL_POW", () => {
-    sthm(@grouptheory.abelian_group_mul_pow())
+    sthm(@grouptheory.thm("ABELIAN_GROUP_MUL_POW"))
   })
   log.attempt("ABELIAN_GROUP_MUL_ZPOW", () => {
-    sthm(@grouptheory.abelian_group_mul_zpow())
+    sthm(@grouptheory.thm("ABELIAN_GROUP_MUL_ZPOW"))
   })
   log.attempt("ABELIAN_GROUP_DIV_ZPOW", () => {
-    sthm(@grouptheory.abelian_group_div_zpow())
+    sthm(@grouptheory.thm("ABELIAN_GROUP_DIV_ZPOW"))
   })
   log.attempt("ABELIAN_GROUP_MUL_AC", () => {
-    sthm(@grouptheory.abelian_group_mul_ac())
+    sthm(@grouptheory.thm("ABELIAN_GROUP_MUL_AC"))
   })
-  log.attempt("group_neg", () => sthm(@grouptheory.group_neg()))
-  log.attempt("group_add", () => sthm(@grouptheory.group_add()))
-  log.attempt("group_nmul", () => sthm(@grouptheory.group_nmul()))
-  log.attempt("GROUP_NEG", () => sthm(@grouptheory.group_neg_v1()))
-  log.attempt("GROUP_ADD", () => sthm(@grouptheory.group_add_v1()))
-  log.attempt("GROUP_NEG_EQ_INV", () => sthm(@grouptheory.group_neg_eq_inv()))
-  log.attempt("GROUP_ADD_EQ_MUL", () => sthm(@grouptheory.group_add_eq_mul()))
-  log.attempt("GROUP_ADD_LID", () => sthm(@grouptheory.group_add_lid()))
-  log.attempt("GROUP_ADD_RID", () => sthm(@grouptheory.group_add_rid()))
-  log.attempt("GROUP_ADD_ASSOC", () => sthm(@grouptheory.group_add_assoc()))
-  log.attempt("GROUP_NEG_ADD", () => sthm(@grouptheory.group_neg_add()))
-  log.attempt("GROUP_NEG_NEG", () => sthm(@grouptheory.group_neg_neg()))
-  log.attempt("GROUP_NEG_ID", () => sthm(@grouptheory.group_neg_id()))
-  log.attempt("GROUP_ADD_EQ_ID", () => sthm(@grouptheory.group_add_eq_id()))
-  log.attempt("GROUP_NEG_EQ_ID", () => sthm(@grouptheory.group_neg_eq_id()))
-  log.attempt("GROUP_NMUL_EQ_POW", () => sthm(@grouptheory.group_nmul_eq_pow()))
-  log.attempt("GROUP_NMUL_ADD", () => sthm(@grouptheory.group_nmul_add()))
-  log.attempt("GROUP_NMUL_MUL", () => sthm(@grouptheory.group_nmul_mul()))
-  log.attempt("GROUP_NMUL_1", () => sthm(@grouptheory.group_nmul_1()))
-  log.attempt("GROUP_NEG_NMUL", () => sthm(@grouptheory.group_neg_nmul()))
-  log.attempt("GROUP_ADD_SYM", () => sthm(@grouptheory.group_add_sym()))
-  log.attempt("GROUP_ADD_SYM_EQ", () => sthm(@grouptheory.group_add_sym_eq()))
-  log.attempt("GROUP_ADD_NMUL", () => sthm(@grouptheory.group_add_nmul()))
-  log.attempt("NEUTRAL_GROUP_ADD", () => sthm(@grouptheory.neutral_group_add()))
+  log.attempt("group_neg", () => sthm(@grouptheory.thm("group_neg")))
+  log.attempt("group_add", () => sthm(@grouptheory.thm("group_add")))
+  log.attempt("group_nmul", () => sthm(@grouptheory.thm("group_nmul")))
+  log.attempt("GROUP_NEG", () => sthm(@grouptheory.thm("GROUP_NEG")))
+  log.attempt("GROUP_ADD", () => sthm(@grouptheory.thm("GROUP_ADD")))
+  log.attempt("GROUP_NEG_EQ_INV", () => sthm(@grouptheory.thm("GROUP_NEG_EQ_INV")))
+  log.attempt("GROUP_ADD_EQ_MUL", () => sthm(@grouptheory.thm("GROUP_ADD_EQ_MUL")))
+  log.attempt("GROUP_ADD_LID", () => sthm(@grouptheory.thm("GROUP_ADD_LID")))
+  log.attempt("GROUP_ADD_RID", () => sthm(@grouptheory.thm("GROUP_ADD_RID")))
+  log.attempt("GROUP_ADD_ASSOC", () => sthm(@grouptheory.thm("GROUP_ADD_ASSOC")))
+  log.attempt("GROUP_NEG_ADD", () => sthm(@grouptheory.thm("GROUP_NEG_ADD")))
+  log.attempt("GROUP_NEG_NEG", () => sthm(@grouptheory.thm("GROUP_NEG_NEG")))
+  log.attempt("GROUP_NEG_ID", () => sthm(@grouptheory.thm("GROUP_NEG_ID")))
+  log.attempt("GROUP_ADD_EQ_ID", () => sthm(@grouptheory.thm("GROUP_ADD_EQ_ID")))
+  log.attempt("GROUP_NEG_EQ_ID", () => sthm(@grouptheory.thm("GROUP_NEG_EQ_ID")))
+  log.attempt("GROUP_NMUL_EQ_POW", () => sthm(@grouptheory.thm("GROUP_NMUL_EQ_POW")))
+  log.attempt("GROUP_NMUL_ADD", () => sthm(@grouptheory.thm("GROUP_NMUL_ADD")))
+  log.attempt("GROUP_NMUL_MUL", () => sthm(@grouptheory.thm("GROUP_NMUL_MUL")))
+  log.attempt("GROUP_NMUL_1", () => sthm(@grouptheory.thm("GROUP_NMUL_1")))
+  log.attempt("GROUP_NEG_NMUL", () => sthm(@grouptheory.thm("GROUP_NEG_NMUL")))
+  log.attempt("GROUP_ADD_SYM", () => sthm(@grouptheory.thm("GROUP_ADD_SYM")))
+  log.attempt("GROUP_ADD_SYM_EQ", () => sthm(@grouptheory.thm("GROUP_ADD_SYM_EQ")))
+  log.attempt("GROUP_ADD_NMUL", () => sthm(@grouptheory.thm("GROUP_ADD_NMUL")))
+  log.attempt("NEUTRAL_GROUP_ADD", () => sthm(@grouptheory.thm("NEUTRAL_GROUP_ADD")))
   log.attempt("MONOIDAL_GROUP_ADD", () => {
-    sthm(@grouptheory.monoidal_group_add())
+    sthm(@grouptheory.thm("MONOIDAL_GROUP_ADD"))
   })
-  log.attempt("group_product", () => sthm(@grouptheory.group_product()))
-  log.attempt("group_sum", () => sthm(@grouptheory.group_sum()))
-  log.attempt("GROUP_PRODUCT_EQ", () => sthm(@grouptheory.group_product_eq()))
-  log.attempt("GROUP_SUM_EQ", () => sthm(@grouptheory.group_sum_eq()))
+  log.attempt("group_product", () => sthm(@grouptheory.thm("group_product")))
+  log.attempt("group_sum", () => sthm(@grouptheory.thm("group_sum")))
+  log.attempt("GROUP_PRODUCT_EQ", () => sthm(@grouptheory.thm("GROUP_PRODUCT_EQ")))
+  log.attempt("GROUP_SUM_EQ", () => sthm(@grouptheory.thm("GROUP_SUM_EQ")))
   log.attempt("GROUP_PRODUCT_CLOSED", () => {
-    sthm(@grouptheory.group_product_closed())
+    sthm(@grouptheory.thm("GROUP_PRODUCT_CLOSED"))
   })
-  log.attempt("GROUP_SUM_CLOSED", () => sthm(@grouptheory.group_sum_closed()))
-  log.attempt("GROUP_PRODUCT", () => sthm(@grouptheory.group_product_v1()))
-  log.attempt("GROUP_SUM", () => sthm(@grouptheory.group_sum_v1()))
+  log.attempt("GROUP_SUM_CLOSED", () => sthm(@grouptheory.thm("GROUP_SUM_CLOSED")))
+  log.attempt("GROUP_PRODUCT", () => sthm(@grouptheory.thm("GROUP_PRODUCT")))
+  log.attempt("GROUP_SUM", () => sthm(@grouptheory.thm("GROUP_SUM")))
   log.attempt("GROUP_PRODUCT_SUPPORT", () => {
-    sthm(@grouptheory.group_product_support())
+    sthm(@grouptheory.thm("GROUP_PRODUCT_SUPPORT"))
   })
-  log.attempt("GROUP_SUM_SUPPORT", () => sthm(@grouptheory.group_sum_support()))
+  log.attempt("GROUP_SUM_SUPPORT", () => sthm(@grouptheory.thm("GROUP_SUM_SUPPORT")))
   log.attempt("GROUP_PRODUCT_RESTRICT", () => {
-    sthm(@grouptheory.group_product_restrict())
+    sthm(@grouptheory.thm("GROUP_PRODUCT_RESTRICT"))
   })
   log.attempt("GROUP_SUM_RESTRICT", () => {
-    sthm(@grouptheory.group_sum_restrict())
+    sthm(@grouptheory.thm("GROUP_SUM_RESTRICT"))
   })
   log.attempt("GROUP_PRODUCT_EXPAND_CASES", () => {
-    sthm(@grouptheory.group_product_expand_cases())
+    sthm(@grouptheory.thm("GROUP_PRODUCT_EXPAND_CASES"))
   })
   log.attempt("GROUP_SUM_EXPAND_CASES", () => {
-    sthm(@grouptheory.group_sum_expand_cases())
+    sthm(@grouptheory.thm("GROUP_SUM_EXPAND_CASES"))
   })
   log.attempt("GROUP_PRODUCT_RESTRICT_SET", () => {
-    sthm(@grouptheory.group_product_restrict_set())
+    sthm(@grouptheory.thm("GROUP_PRODUCT_RESTRICT_SET"))
   })
   log.attempt("GROUP_SUM_RESTRICT_SET", () => {
-    sthm(@grouptheory.group_sum_restrict_set())
+    sthm(@grouptheory.thm("GROUP_SUM_RESTRICT_SET"))
   })
   log.attempt("GROUP_PRODUCT_SUPERSET", () => {
-    sthm(@grouptheory.group_product_superset())
+    sthm(@grouptheory.thm("GROUP_PRODUCT_SUPERSET"))
   })
   log.attempt("GROUP_SUM_SUPERSET", () => {
-    sthm(@grouptheory.group_sum_superset())
+    sthm(@grouptheory.thm("GROUP_SUM_SUPERSET"))
   })
   log.attempt("GROUP_PRODUCT_CLAUSES", () => {
-    sthm(@grouptheory.group_product_clauses())
+    sthm(@grouptheory.thm("GROUP_PRODUCT_CLAUSES"))
   })
   log.attempt("GROUP_PRODUCT_CLAUSES_EXISTS", () => {
-    sthm(@grouptheory.group_product_clauses_exists())
+    sthm(@grouptheory.thm("GROUP_PRODUCT_CLAUSES_EXISTS"))
   })
   log.attempt("GROUP_SUM_CLAUSES_EXISTS", () => {
-    sthm(@grouptheory.group_sum_clauses_exists())
+    sthm(@grouptheory.thm("GROUP_SUM_CLAUSES_EXISTS"))
   })
   log.attempt("GROUP_PRODUCT_EQ_ID", () => {
-    sthm(@grouptheory.group_product_eq_id())
+    sthm(@grouptheory.thm("GROUP_PRODUCT_EQ_ID"))
   })
-  log.attempt("GROUP_SUM_EQ_ID", () => sthm(@grouptheory.group_sum_eq_id()))
-  log.attempt("GROUP_PRODUCT_ID", () => sthm(@grouptheory.group_product_id()))
-  log.attempt("GROUP_SUM_ID", () => sthm(@grouptheory.group_sum_id()))
+  log.attempt("GROUP_SUM_EQ_ID", () => sthm(@grouptheory.thm("GROUP_SUM_EQ_ID")))
+  log.attempt("GROUP_PRODUCT_ID", () => sthm(@grouptheory.thm("GROUP_PRODUCT_ID")))
+  log.attempt("GROUP_SUM_ID", () => sthm(@grouptheory.thm("GROUP_SUM_ID")))
   log.attempt("GROUP_COMMUTES_PRODUCT", () => {
-    sthm(@grouptheory.group_commutes_product())
+    sthm(@grouptheory.thm("GROUP_COMMUTES_PRODUCT"))
   })
   log.attempt("GROUP_COMMUTES_SUM", () => {
-    sthm(@grouptheory.group_commutes_sum())
+    sthm(@grouptheory.thm("GROUP_COMMUTES_SUM"))
   })
   log.attempt("GROUP_PRODUCT_SING", () => {
-    sthm(@grouptheory.group_product_sing())
+    sthm(@grouptheory.thm("GROUP_PRODUCT_SING"))
   })
-  log.attempt("GROUP_SUM_SING", () => sthm(@grouptheory.group_sum_sing()))
+  log.attempt("GROUP_SUM_SING", () => sthm(@grouptheory.thm("GROUP_SUM_SING")))
   log.attempt("GROUP_PRODUCT_UNION", () => {
-    sthm(@grouptheory.group_product_union())
+    sthm(@grouptheory.thm("GROUP_PRODUCT_UNION"))
   })
   log.attempt("GROUP_PRODUCT_CLAUSES_LEFT", () => {
-    sthm(@grouptheory.group_product_clauses_left())
+    sthm(@grouptheory.thm("GROUP_PRODUCT_CLAUSES_LEFT"))
   })
   log.attempt("GROUP_PRODUCT_CLAUSES_RIGHT", () => {
-    sthm(@grouptheory.group_product_clauses_right())
+    sthm(@grouptheory.thm("GROUP_PRODUCT_CLAUSES_RIGHT"))
   })
   log.attempt("GROUP_PRODUCT_CLAUSES_NUMSEG", () => {
-    sthm(@grouptheory.group_product_clauses_numseg())
+    sthm(@grouptheory.thm("GROUP_PRODUCT_CLAUSES_NUMSEG"))
   })
   log.attempt("GROUP_PRODUCT_CLAUSES_COMMUTING", () => {
-    sthm(@grouptheory.group_product_clauses_commuting())
+    sthm(@grouptheory.thm("GROUP_PRODUCT_CLAUSES_COMMUTING"))
   })
   log.attempt("ABELIAN_GROUP_PRODUCT_CLAUSES", () => {
-    sthm(@grouptheory.abelian_group_product_clauses())
+    sthm(@grouptheory.thm("ABELIAN_GROUP_PRODUCT_CLAUSES"))
   })
   log.attempt("GROUP_SUM_CLAUSES_COMMUTING", () => {
-    sthm(@grouptheory.group_sum_clauses_commuting())
+    sthm(@grouptheory.thm("GROUP_SUM_CLAUSES_COMMUTING"))
   })
   log.attempt("ABELIAN_GROUP_SUM_CLAUSES", () => {
-    sthm(@grouptheory.abelian_group_sum_clauses())
+    sthm(@grouptheory.thm("ABELIAN_GROUP_SUM_CLAUSES"))
   })
-  log.attempt("GROUP_PRODUCT_MUL", () => sthm(@grouptheory.group_product_mul()))
-  log.attempt("GROUP_SUM_MUL", () => sthm(@grouptheory.group_sum_mul()))
+  log.attempt("GROUP_PRODUCT_MUL", () => sthm(@grouptheory.thm("GROUP_PRODUCT_MUL")))
+  log.attempt("GROUP_SUM_MUL", () => sthm(@grouptheory.thm("GROUP_SUM_MUL")))
   log.attempt("ABELIAN_GROUP_SUM_MUL", () => {
-    sthm(@grouptheory.abelian_group_sum_mul())
+    sthm(@grouptheory.thm("ABELIAN_GROUP_SUM_MUL"))
   })
-  log.attempt("GROUP_SUM_INV", () => sthm(@grouptheory.group_sum_inv()))
+  log.attempt("GROUP_SUM_INV", () => sthm(@grouptheory.thm("GROUP_SUM_INV")))
   log.attempt("ABELIAN_GROUP_SUM_INV", () => {
-    sthm(@grouptheory.abelian_group_sum_inv())
+    sthm(@grouptheory.thm("ABELIAN_GROUP_SUM_INV"))
   })
-  log.attempt("GROUP_SUM_POW", () => sthm(@grouptheory.group_sum_pow()))
+  log.attempt("GROUP_SUM_POW", () => sthm(@grouptheory.thm("GROUP_SUM_POW")))
   log.attempt("ABELIAN_GROUP_SUM_POW", () => {
-    sthm(@grouptheory.abelian_group_sum_pow())
+    sthm(@grouptheory.thm("ABELIAN_GROUP_SUM_POW"))
   })
-  log.attempt("GROUP_SUM_ZPOW", () => sthm(@grouptheory.group_sum_zpow()))
+  log.attempt("GROUP_SUM_ZPOW", () => sthm(@grouptheory.thm("GROUP_SUM_ZPOW")))
   log.attempt("ABELIAN_GROUP_SUM_ZPOW", () => {
-    sthm(@grouptheory.abelian_group_sum_zpow())
+    sthm(@grouptheory.thm("ABELIAN_GROUP_SUM_ZPOW"))
   })
-  log.attempt("GROUP_SUM_IMAGE", () => sthm(@grouptheory.group_sum_image()))
+  log.attempt("GROUP_SUM_IMAGE", () => sthm(@grouptheory.thm("GROUP_SUM_IMAGE")))
   log.attempt("ABELIAN_GROUP_PRODUCT_ITERATE", () => {
-    sthm(@grouptheory.abelian_group_product_iterate())
+    sthm(@grouptheory.thm("ABELIAN_GROUP_PRODUCT_ITERATE"))
   })
   log.attempt("ABELIAN_GROUP_SUM_ITERATE", () => {
-    sthm(@grouptheory.abelian_group_sum_iterate())
+    sthm(@grouptheory.thm("ABELIAN_GROUP_SUM_ITERATE"))
   })
   log.attempt("ABELIAN_GROUP_ITERATE", () => {
-    sthm(@grouptheory.abelian_group_iterate())
+    sthm(@grouptheory.thm("ABELIAN_GROUP_ITERATE"))
   })
-  log.attempt("group_conjugation", () => sthm(@grouptheory.group_conjugation()))
+  log.attempt("group_conjugation", () => sthm(@grouptheory.thm("group_conjugation")))
   log.attempt("GROUP_CONJUGATION", () => {
-    sthm(@grouptheory.group_conjugation_v1())
+    sthm(@grouptheory.thm("GROUP_CONJUGATION"))
   })
   log.attempt("GROUP_CONJUGATION_CONJUGATION", () => {
-    sthm(@grouptheory.group_conjugation_conjugation())
+    sthm(@grouptheory.thm("GROUP_CONJUGATION_CONJUGATION"))
   })
   log.attempt("GROUP_CONJUGATION_EQ", () => {
-    sthm(@grouptheory.group_conjugation_eq())
+    sthm(@grouptheory.thm("GROUP_CONJUGATION_EQ"))
   })
   log.attempt("GROUP_CONJUGATION_EQ_SELF", () => {
-    sthm(@grouptheory.group_conjugation_eq_self())
+    sthm(@grouptheory.thm("GROUP_CONJUGATION_EQ_SELF"))
   })
   log.attempt("GROUP_CONJUGATION_EQ_ID", () => {
-    sthm(@grouptheory.group_conjugation_eq_id())
+    sthm(@grouptheory.thm("GROUP_CONJUGATION_EQ_ID"))
   })
   log.attempt("GROUP_CONJUGATION_BY_ID", () => {
-    sthm(@grouptheory.group_conjugation_by_id())
+    sthm(@grouptheory.thm("GROUP_CONJUGATION_BY_ID"))
   })
   log.attempt("GROUP_CONJUGATION_LINV", () => {
-    sthm(@grouptheory.group_conjugation_linv())
+    sthm(@grouptheory.thm("GROUP_CONJUGATION_LINV"))
   })
   log.attempt("GROUP_CONJUGATION_RINV", () => {
-    sthm(@grouptheory.group_conjugation_rinv())
+    sthm(@grouptheory.thm("GROUP_CONJUGATION_RINV"))
   })
   log.attempt("IN_IMAGE_GROUP_CONJUGATION", () => {
-    sthm(@grouptheory.in_image_group_conjugation())
+    sthm(@grouptheory.thm("IN_IMAGE_GROUP_CONJUGATION"))
   })
   log.attempt("IMAGE_GROUP_CONJUGATION_SUBSET", () => {
-    sthm(@grouptheory.image_group_conjugation_subset())
+    sthm(@grouptheory.thm("IMAGE_GROUP_CONJUGATION_SUBSET"))
   })
   log.attempt("IMAGE_GROUP_CONJUGATION_BY_ID", () => {
-    sthm(@grouptheory.image_group_conjugation_by_id())
+    sthm(@grouptheory.thm("IMAGE_GROUP_CONJUGATION_BY_ID"))
   })
   log.attempt("IMAGE_GROUP_CONJUGATION_BY_MUL", () => {
-    sthm(@grouptheory.image_group_conjugation_by_mul())
+    sthm(@grouptheory.thm("IMAGE_GROUP_CONJUGATION_BY_MUL"))
   })
   log.attempt("IMAGE_GROUP_CONJUGATION_BY_INV", () => {
-    sthm(@grouptheory.image_group_conjugation_by_inv())
+    sthm(@grouptheory.thm("IMAGE_GROUP_CONJUGATION_BY_INV"))
   })
   log.attempt("IMAGE_GROUP_CONJUGATION_EQ_SWAP", () => {
-    sthm(@grouptheory.image_group_conjugation_eq_swap())
+    sthm(@grouptheory.thm("IMAGE_GROUP_CONJUGATION_EQ_SWAP"))
   })
   log.attempt("IMAGE_GROUP_CONJUGATION_EQ_PREIMAGE", () => {
-    sthm(@grouptheory.image_group_conjugation_eq_preimage())
+    sthm(@grouptheory.thm("IMAGE_GROUP_CONJUGATION_EQ_PREIMAGE"))
   })
-  log.attempt("subgroup_of", () => sthm(@grouptheory.subgroup_of()))
-  log.attempt("IN_SUBGROUP_ID", () => sthm(@grouptheory.in_subgroup_id()))
-  log.attempt("IN_SUBGROUP_INV", () => sthm(@grouptheory.in_subgroup_inv()))
-  log.attempt("IN_SUBGROUP_MUL", () => sthm(@grouptheory.in_subgroup_mul()))
-  log.attempt("IN_SUBGROUP_DIV", () => sthm(@grouptheory.in_subgroup_div()))
-  log.attempt("IN_SUBGROUP_POW", () => sthm(@grouptheory.in_subgroup_pow()))
-  log.attempt("IN_SUBGROUP_ZPOW", () => sthm(@grouptheory.in_subgroup_zpow()))
+  log.attempt("subgroup_of", () => sthm(@grouptheory.thm("subgroup_of")))
+  log.attempt("IN_SUBGROUP_ID", () => sthm(@grouptheory.thm("IN_SUBGROUP_ID")))
+  log.attempt("IN_SUBGROUP_INV", () => sthm(@grouptheory.thm("IN_SUBGROUP_INV")))
+  log.attempt("IN_SUBGROUP_MUL", () => sthm(@grouptheory.thm("IN_SUBGROUP_MUL")))
+  log.attempt("IN_SUBGROUP_DIV", () => sthm(@grouptheory.thm("IN_SUBGROUP_DIV")))
+  log.attempt("IN_SUBGROUP_POW", () => sthm(@grouptheory.thm("IN_SUBGROUP_POW")))
+  log.attempt("IN_SUBGROUP_ZPOW", () => sthm(@grouptheory.thm("IN_SUBGROUP_ZPOW")))
   log.attempt("IN_SUBGROUP_CONJUGATION", () => {
-    sthm(@grouptheory.in_subgroup_conjugation())
+    sthm(@grouptheory.thm("IN_SUBGROUP_CONJUGATION"))
   })
   log.attempt("IN_SUBGROUP_PRODUCT", () => {
-    sthm(@grouptheory.in_subgroup_product())
+    sthm(@grouptheory.thm("IN_SUBGROUP_PRODUCT"))
   })
-  log.attempt("IN_SUBGROUP_SUM", () => sthm(@grouptheory.in_subgroup_sum()))
+  log.attempt("IN_SUBGROUP_SUM", () => sthm(@grouptheory.thm("IN_SUBGROUP_SUM")))
   log.attempt("IMAGE_GROUP_CONJUGATION_SUBGROUP", () => {
-    sthm(@grouptheory.image_group_conjugation_subgroup())
+    sthm(@grouptheory.thm("IMAGE_GROUP_CONJUGATION_SUBGROUP"))
   })
   log.attempt("SUBGROUP_OF_INTERS", () => {
-    sthm(@grouptheory.subgroup_of_inters())
+    sthm(@grouptheory.thm("SUBGROUP_OF_INTERS"))
   })
-  log.attempt("SUBGROUP_OF_INTER", () => sthm(@grouptheory.subgroup_of_inter()))
+  log.attempt("SUBGROUP_OF_INTER", () => sthm(@grouptheory.thm("SUBGROUP_OF_INTER")))
   log.attempt("SUBGROUP_OF_UNIONS", () => {
-    sthm(@grouptheory.subgroup_of_unions())
+    sthm(@grouptheory.thm("SUBGROUP_OF_UNIONS"))
   })
   log.attempt("SUBGROUP_OF_OPPOSITE_GROUP", () => {
-    sthm(@grouptheory.subgroup_of_opposite_group())
+    sthm(@grouptheory.thm("SUBGROUP_OF_OPPOSITE_GROUP"))
   })
   log.attempt("SUBGROUP_OF_IMP_SUBSET", () => {
-    sthm(@grouptheory.subgroup_of_imp_subset())
+    sthm(@grouptheory.thm("SUBGROUP_OF_IMP_SUBSET"))
   })
   log.attempt("SUBGROUP_OF_IMP_NONEMPTY", () => {
-    sthm(@grouptheory.subgroup_of_imp_nonempty())
+    sthm(@grouptheory.thm("SUBGROUP_OF_IMP_NONEMPTY"))
   })
   log.attempt("TRIVIAL_SUBGROUP_OF", () => {
-    sthm(@grouptheory.trivial_subgroup_of())
+    sthm(@grouptheory.thm("TRIVIAL_SUBGROUP_OF"))
   })
   log.attempt("CARRIER_SUBGROUP_OF", () => {
-    sthm(@grouptheory.carrier_subgroup_of())
+    sthm(@grouptheory.thm("CARRIER_SUBGROUP_OF"))
   })
-  log.attempt("FINITE_SUBGROUPS", () => sthm(@grouptheory.finite_subgroups()))
+  log.attempt("FINITE_SUBGROUPS", () => sthm(@grouptheory.thm("FINITE_SUBGROUPS")))
   log.attempt("FINITE_RESTRICTED_SUBGROUPS", () => {
-    sthm(@grouptheory.finite_restricted_subgroups())
+    sthm(@grouptheory.thm("FINITE_RESTRICTED_SUBGROUPS"))
   })
   log.attempt("subgroup_generated", () => {
-    sthm(@grouptheory.subgroup_generated())
+    sthm(@grouptheory.thm("subgroup_generated"))
   })
   log.attempt("SUBGROUP_GENERATED", () => {
-    sthm(@grouptheory.subgroup_generated_v1())
+    sthm(@grouptheory.thm("SUBGROUP_GENERATED"))
   })
   log.attempt("SUBGROUP_GENERATED_EQ", () => {
-    sthm(@grouptheory.subgroup_generated_eq())
+    sthm(@grouptheory.thm("SUBGROUP_GENERATED_EQ"))
   })
-  log.attempt("GROUP_ID_SUBGROUP", () => sthm(@grouptheory.group_id_subgroup()))
+  log.attempt("GROUP_ID_SUBGROUP", () => sthm(@grouptheory.thm("GROUP_ID_SUBGROUP")))
   log.attempt("GROUP_INV_SUBGROUP", () => {
-    sthm(@grouptheory.group_inv_subgroup())
+    sthm(@grouptheory.thm("GROUP_INV_SUBGROUP"))
   })
   log.attempt("GROUP_MUL_SUBGROUP", () => {
-    sthm(@grouptheory.group_mul_subgroup())
+    sthm(@grouptheory.thm("GROUP_MUL_SUBGROUP"))
   })
   log.attempt("ABELIAN_SUBGROUP_GENERATED", () => {
-    sthm(@grouptheory.abelian_subgroup_generated())
+    sthm(@grouptheory.thm("ABELIAN_SUBGROUP_GENERATED"))
   })
   log.attempt("GROUP_DIV_SUBGROUP_GENERATED", () => {
-    sthm(@grouptheory.group_div_subgroup_generated())
+    sthm(@grouptheory.thm("GROUP_DIV_SUBGROUP_GENERATED"))
   })
   log.attempt("GROUP_POW_SUBGROUP_GENERATED", () => {
-    sthm(@grouptheory.group_pow_subgroup_generated())
+    sthm(@grouptheory.thm("GROUP_POW_SUBGROUP_GENERATED"))
   })
   log.attempt("GROUP_ZPOW_SUBGROUP_GENERATED", () => {
-    sthm(@grouptheory.group_zpow_subgroup_generated())
+    sthm(@grouptheory.thm("GROUP_ZPOW_SUBGROUP_GENERATED"))
   })
   log.attempt("GROUP_CONJUGATION_SUBGROUP_GENERATED", () => {
-    sthm(@grouptheory.group_conjugation_subgroup_generated())
+    sthm(@grouptheory.thm("GROUP_CONJUGATION_SUBGROUP_GENERATED"))
   })
   log.attempt("SUBGROUP_GENERATED_RESTRICT", () => {
-    sthm(@grouptheory.subgroup_generated_restrict())
+    sthm(@grouptheory.thm("SUBGROUP_GENERATED_RESTRICT"))
   })
   log.attempt("SUBGROUP_SUBGROUP_GENERATED", () => {
-    sthm(@grouptheory.subgroup_subgroup_generated())
+    sthm(@grouptheory.thm("SUBGROUP_SUBGROUP_GENERATED"))
   })
   log.attempt("SUBGROUP_GENERATED_MONO", () => {
-    sthm(@grouptheory.subgroup_generated_mono())
+    sthm(@grouptheory.thm("SUBGROUP_GENERATED_MONO"))
   })
   log.attempt("SUBGROUP_GENERATED_MINIMAL", () => {
-    sthm(@grouptheory.subgroup_generated_minimal())
+    sthm(@grouptheory.thm("SUBGROUP_GENERATED_MINIMAL"))
   })
   log.attempt("SUBGROUPS_GENERATED_EQ", () => {
-    sthm(@grouptheory.subgroups_generated_eq())
+    sthm(@grouptheory.thm("SUBGROUPS_GENERATED_EQ"))
   })
   log.attempt("SUBGROUP_GENERATED_INDUCT", () => {
-    sthm(@grouptheory.subgroup_generated_induct())
+    sthm(@grouptheory.thm("SUBGROUP_GENERATED_INDUCT"))
   })
   log.attempt("GROUP_CARRIER_SUBGROUP_GENERATED_SUBSET", () => {
-    sthm(@grouptheory.group_carrier_subgroup_generated_subset())
+    sthm(@grouptheory.thm("GROUP_CARRIER_SUBGROUP_GENERATED_SUBSET"))
   })
   log.attempt("SUBGROUP_GENERATED_SUPERSET", () => {
-    sthm(@grouptheory.subgroup_generated_superset())
+    sthm(@grouptheory.thm("SUBGROUP_GENERATED_SUPERSET"))
   })
   log.attempt("SUBGROUP_OF_SUBGROUP_GENERATED_EQ", () => {
-    sthm(@grouptheory.subgroup_of_subgroup_generated_eq())
+    sthm(@grouptheory.thm("SUBGROUP_OF_SUBGROUP_GENERATED_EQ"))
   })
   log.attempt("SUBGROUP_GENERATED_INDUCT_STRONG", () => {
-    sthm(@grouptheory.subgroup_generated_induct_strong())
+    sthm(@grouptheory.thm("SUBGROUP_GENERATED_INDUCT_STRONG"))
   })
   log.attempt("SUBGROUP_GENERATED_INDUCT_ALT", () => {
-    sthm(@grouptheory.subgroup_generated_induct_alt())
+    sthm(@grouptheory.thm("SUBGROUP_GENERATED_INDUCT_ALT"))
   })
   log.attempt("SUBGROUP_GENERATED_INDUCT_LEFT", () => {
-    sthm(@grouptheory.subgroup_generated_induct_left())
+    sthm(@grouptheory.thm("SUBGROUP_GENERATED_INDUCT_LEFT"))
   })
   log.attempt("FINITE_SUBGROUP_GENERATED", () => {
-    sthm(@grouptheory.finite_subgroup_generated())
+    sthm(@grouptheory.thm("FINITE_SUBGROUP_GENERATED"))
   })
   log.attempt("CARD_LE_SUBGROUP_GENERATED", () => {
-    sthm(@grouptheory.card_le_subgroup_generated())
+    sthm(@grouptheory.thm("CARD_LE_SUBGROUP_GENERATED"))
   })
   log.attempt("COUNTABLE_SUBGROUP_GENERATED", () => {
-    sthm(@grouptheory.countable_subgroup_generated())
+    sthm(@grouptheory.thm("COUNTABLE_SUBGROUP_GENERATED"))
   })
   log.attempt("SUBGROUP_GENERATED_SUBSET_CARRIER", () => {
-    sthm(@grouptheory.subgroup_generated_subset_carrier())
+    sthm(@grouptheory.thm("SUBGROUP_GENERATED_SUBSET_CARRIER"))
   })
   log.attempt("SUBSET_CARRIER_SUBGROUP_GENERATED", () => {
-    sthm(@grouptheory.subset_carrier_subgroup_generated())
+    sthm(@grouptheory.thm("SUBSET_CARRIER_SUBGROUP_GENERATED"))
   })
   log.attempt("SUBGROUP_GENERATED_MINIMAL_EQ", () => {
-    sthm(@grouptheory.subgroup_generated_minimal_eq())
+    sthm(@grouptheory.thm("SUBGROUP_GENERATED_MINIMAL_EQ"))
   })
   log.attempt("CARRIER_SUBGROUP_GENERATED_SUBGROUP", () => {
-    sthm(@grouptheory.carrier_subgroup_generated_subgroup())
+    sthm(@grouptheory.thm("CARRIER_SUBGROUP_GENERATED_SUBGROUP"))
   })
   log.attempt("SUBGROUP_OF_SUBGROUP_GENERATED_SUBGROUP_EQ", () => {
-    sthm(@grouptheory.subgroup_of_subgroup_generated_subgroup_eq())
+    sthm(@grouptheory.thm("SUBGROUP_OF_SUBGROUP_GENERATED_SUBGROUP_EQ"))
   })
   log.attempt("SUBGROUP_GENERATED_GROUP_CARRIER", () => {
-    sthm(@grouptheory.subgroup_generated_group_carrier())
+    sthm(@grouptheory.thm("SUBGROUP_GENERATED_GROUP_CARRIER"))
   })
   log.attempt("SUBGROUP_OF_SUBGROUP_GENERATED", () => {
-    sthm(@grouptheory.subgroup_of_subgroup_generated())
+    sthm(@grouptheory.thm("SUBGROUP_OF_SUBGROUP_GENERATED"))
   })
   log.attempt("SUBGROUP_GENERATED_SUBSET_CARRIER_SUBSET", () => {
-    sthm(@grouptheory.subgroup_generated_subset_carrier_subset())
+    sthm(@grouptheory.thm("SUBGROUP_GENERATED_SUBSET_CARRIER_SUBSET"))
   })
   log.attempt("SUBGROUP_GENERATED_REFL", () => {
-    sthm(@grouptheory.subgroup_generated_refl())
+    sthm(@grouptheory.thm("SUBGROUP_GENERATED_REFL"))
   })
   log.attempt("SUBGROUP_GENERATED_INC", () => {
-    sthm(@grouptheory.subgroup_generated_inc())
+    sthm(@grouptheory.thm("SUBGROUP_GENERATED_INC"))
   })
   log.attempt("SUBGROUP_GENERATED_INC_GEN", () => {
-    sthm(@grouptheory.subgroup_generated_inc_gen())
+    sthm(@grouptheory.thm("SUBGROUP_GENERATED_INC_GEN"))
   })
   log.attempt("SUBGROUP_OF_SUBGROUP_GENERATED_REV", () => {
-    sthm(@grouptheory.subgroup_of_subgroup_generated_rev())
+    sthm(@grouptheory.thm("SUBGROUP_OF_SUBGROUP_GENERATED_REV"))
   })
   log.attempt("TRIVIAL_GROUP_SUBGROUP_GENERATED", () => {
-    sthm(@grouptheory.trivial_group_subgroup_generated())
+    sthm(@grouptheory.thm("TRIVIAL_GROUP_SUBGROUP_GENERATED"))
   })
   log.attempt("TRIVIAL_GROUP_SUBGROUP_GENERATED_TRIVIAL", () => {
-    sthm(@grouptheory.trivial_group_subgroup_generated_trivial())
+    sthm(@grouptheory.thm("TRIVIAL_GROUP_SUBGROUP_GENERATED_TRIVIAL"))
   })
   log.attempt("TRIVIAL_GROUP_SUBGROUP_GENERATED_EQ", () => {
-    sthm(@grouptheory.trivial_group_subgroup_generated_eq())
+    sthm(@grouptheory.thm("TRIVIAL_GROUP_SUBGROUP_GENERATED_EQ"))
   })
   log.attempt("TRIVIAL_GROUP_GENERATED_BY_ANYTHING", () => {
-    sthm(@grouptheory.trivial_group_generated_by_anything())
+    sthm(@grouptheory.thm("TRIVIAL_GROUP_GENERATED_BY_ANYTHING"))
   })
   log.attempt("SUBGROUP_GENERATED_BY_SUBGROUP_GENERATED", () => {
-    sthm(@grouptheory.subgroup_generated_by_subgroup_generated())
+    sthm(@grouptheory.thm("SUBGROUP_GENERATED_BY_SUBGROUP_GENERATED"))
   })
   log.attempt("SUBGROUP_GENERATED_INSERT_ID", () => {
-    sthm(@grouptheory.subgroup_generated_insert_id())
+    sthm(@grouptheory.thm("SUBGROUP_GENERATED_INSERT_ID"))
   })
   log.attempt("GROUP_CARRIER_SUBGROUP_GENERATED_MONO", () => {
-    sthm(@grouptheory.group_carrier_subgroup_generated_mono())
+    sthm(@grouptheory.thm("GROUP_CARRIER_SUBGROUP_GENERATED_MONO"))
   })
   log.attempt("SUBGROUP_GENERATED_IDEMPOT_GEN", () => {
-    sthm(@grouptheory.subgroup_generated_idempot_gen())
+    sthm(@grouptheory.thm("SUBGROUP_GENERATED_IDEMPOT_GEN"))
   })
   log.attempt("SUBGROUP_GENERATED_IDEMPOT", () => {
-    sthm(@grouptheory.subgroup_generated_idempot())
+    sthm(@grouptheory.thm("SUBGROUP_GENERATED_IDEMPOT"))
   })
   log.attempt("SUBGROUP_GENERATED_BY_SUBGROUP_GENERATED_IDEMPOT", () => {
-    sthm(@grouptheory.subgroup_generated_by_subgroup_generated_idempot())
+    sthm(@grouptheory.thm("SUBGROUP_GENERATED_BY_SUBGROUP_GENERATED_IDEMPOT"))
   })
   log.attempt("SUBGROUP_GENERATED_UNION_LEFT", () => {
-    sthm(@grouptheory.subgroup_generated_union_left())
+    sthm(@grouptheory.thm("SUBGROUP_GENERATED_UNION_LEFT"))
   })
   log.attempt("SUBGROUP_GENERATED_UNION_RIGHT", () => {
-    sthm(@grouptheory.subgroup_generated_union_right())
+    sthm(@grouptheory.thm("SUBGROUP_GENERATED_UNION_RIGHT"))
   })
   log.attempt("SUBGROUP_GENERATED_UNION", () => {
-    sthm(@grouptheory.subgroup_generated_union())
+    sthm(@grouptheory.thm("SUBGROUP_GENERATED_UNION"))
   })
   log.attempt("TRIVIAL_GROUP_SUBGROUP_GENERATED_EMPTY", () => {
-    sthm(@grouptheory.trivial_group_subgroup_generated_empty())
+    sthm(@grouptheory.thm("TRIVIAL_GROUP_SUBGROUP_GENERATED_EMPTY"))
   })
   log.attempt("SUBGROUP_OF_COMMUTING_ELEMENTS", () => {
-    sthm(@grouptheory.subgroup_of_commuting_elements())
+    sthm(@grouptheory.thm("SUBGROUP_OF_COMMUTING_ELEMENTS"))
   })
   log.attempt("GROUP_COMMUTES_SUBGROUP_GENERATED_EQ", () => {
-    sthm(@grouptheory.group_commutes_subgroup_generated_eq())
+    sthm(@grouptheory.thm("GROUP_COMMUTES_SUBGROUP_GENERATED_EQ"))
   })
   log.attempt("GROUP_COMMUTES_SUBGROUP_GENERATED", () => {
-    sthm(@grouptheory.group_commutes_subgroup_generated())
+    sthm(@grouptheory.thm("GROUP_COMMUTES_SUBGROUP_GENERATED"))
   })
   log.attempt("GROUP_COMMUTES_SUBGROUPS_GENERATED_EQ", () => {
-    sthm(@grouptheory.group_commutes_subgroups_generated_eq())
+    sthm(@grouptheory.thm("GROUP_COMMUTES_SUBGROUPS_GENERATED_EQ"))
   })
   log.attempt("ABELIAN_GROUP_SUBGROUP_GENERATED_GEN", () => {
-    sthm(@grouptheory.abelian_group_subgroup_generated_gen())
+    sthm(@grouptheory.thm("ABELIAN_GROUP_SUBGROUP_GENERATED_GEN"))
   })
-  log.attempt("prod_group", () => sthm(@grouptheory.prod_group()))
-  log.attempt("PROD_GROUP", () => sthm(@grouptheory.prod_group_v1()))
+  log.attempt("prod_group", () => sthm(@grouptheory.thm("prod_group")))
+  log.attempt("PROD_GROUP", () => sthm(@grouptheory.thm("PROD_GROUP")))
   log.attempt("GROUP_POW_PROD_GROUP", () => {
-    sthm(@grouptheory.group_pow_prod_group())
+    sthm(@grouptheory.thm("GROUP_POW_PROD_GROUP"))
   })
   log.attempt("GROUP_ZPOW_PROD_GROUP", () => {
-    sthm(@grouptheory.group_zpow_prod_group())
+    sthm(@grouptheory.thm("GROUP_ZPOW_PROD_GROUP"))
   })
   log.attempt("OPPOSITE_PROD_GROUP", () => {
-    sthm(@grouptheory.opposite_prod_group())
+    sthm(@grouptheory.thm("OPPOSITE_PROD_GROUP"))
   })
   log.attempt("TRIVIAL_PROD_GROUP", () => {
-    sthm(@grouptheory.trivial_prod_group())
+    sthm(@grouptheory.thm("TRIVIAL_PROD_GROUP"))
   })
-  log.attempt("FINITE_PROD_GROUP", () => sthm(@grouptheory.finite_prod_group()))
+  log.attempt("FINITE_PROD_GROUP", () => sthm(@grouptheory.thm("FINITE_PROD_GROUP")))
   log.attempt("ABELIAN_PROD_GROUP", () => {
-    sthm(@grouptheory.abelian_prod_group())
+    sthm(@grouptheory.thm("ABELIAN_PROD_GROUP"))
   })
   log.attempt("CROSS_SUBGROUP_OF_PROD_GROUP", () => {
-    sthm(@grouptheory.cross_subgroup_of_prod_group())
+    sthm(@grouptheory.thm("CROSS_SUBGROUP_OF_PROD_GROUP"))
   })
   log.attempt("PROD_GROUP_SUBGROUP_GENERATED", () => {
-    sthm(@grouptheory.prod_group_subgroup_generated())
+    sthm(@grouptheory.thm("PROD_GROUP_SUBGROUP_GENERATED"))
   })
-  log.attempt("product_group", () => sthm(@grouptheory.product_group()))
-  log.attempt("PRODUCT_GROUP", () => sthm(@grouptheory.product_group_v1()))
+  log.attempt("product_group", () => sthm(@grouptheory.thm("product_group")))
+  log.attempt("PRODUCT_GROUP", () => sthm(@grouptheory.thm("PRODUCT_GROUP")))
   log.attempt("GROUP_POW_PRODUCT_GROUP", () => {
-    sthm(@grouptheory.group_pow_product_group())
+    sthm(@grouptheory.thm("GROUP_POW_PRODUCT_GROUP"))
   })
   log.attempt("GROUP_ZPOW_PRODUCT_GROUP", () => {
-    sthm(@grouptheory.group_zpow_product_group())
+    sthm(@grouptheory.thm("GROUP_ZPOW_PRODUCT_GROUP"))
   })
   log.attempt("OPPOSITE_PRODUCT_GROUP", () => {
-    sthm(@grouptheory.opposite_product_group())
+    sthm(@grouptheory.thm("OPPOSITE_PRODUCT_GROUP"))
   })
   log.attempt("GROUP_PRODUCT_INJECTION", () => {
-    sthm(@grouptheory.group_product_injection())
+    sthm(@grouptheory.thm("GROUP_PRODUCT_INJECTION"))
   })
   log.attempt("TRIVIAL_PRODUCT_GROUP", () => {
-    sthm(@grouptheory.trivial_product_group())
+    sthm(@grouptheory.thm("TRIVIAL_PRODUCT_GROUP"))
   })
   log.attempt("CARTESIAN_PRODUCT_SUBGROUP_OF_PRODUCT_GROUP", () => {
-    sthm(@grouptheory.cartesian_product_subgroup_of_product_group())
+    sthm(@grouptheory.thm("CARTESIAN_PRODUCT_SUBGROUP_OF_PRODUCT_GROUP"))
   })
   log.attempt("PRODUCT_GROUP_SUBGROUP_GENERATED", () => {
-    sthm(@grouptheory.product_group_subgroup_generated())
+    sthm(@grouptheory.thm("PRODUCT_GROUP_SUBGROUP_GENERATED"))
   })
   log.attempt("FINITE_PRODUCT_GROUP", () => {
-    sthm(@grouptheory.finite_product_group())
+    sthm(@grouptheory.thm("FINITE_PRODUCT_GROUP"))
   })
   log.attempt("ABELIAN_PRODUCT_GROUP", () => {
-    sthm(@grouptheory.abelian_product_group())
+    sthm(@grouptheory.thm("ABELIAN_PRODUCT_GROUP"))
   })
-  log.attempt("sum_group", () => sthm(@grouptheory.sum_group()))
-  log.attempt("SUM_GROUP_ALT", () => sthm(@grouptheory.sum_group_alt()))
+  log.attempt("sum_group", () => sthm(@grouptheory.thm("sum_group")))
+  log.attempt("SUM_GROUP_ALT", () => sthm(@grouptheory.thm("SUM_GROUP_ALT")))
   log.attempt("SUM_GROUP_EQ_PRODUCT_GROUP", () => {
-    sthm(@grouptheory.sum_group_eq_product_group())
+    sthm(@grouptheory.thm("SUM_GROUP_EQ_PRODUCT_GROUP"))
   })
   log.attempt("SUBGROUP_SUM_GROUP", () => {
-    sthm(@grouptheory.subgroup_sum_group())
+    sthm(@grouptheory.thm("SUBGROUP_SUM_GROUP"))
   })
-  log.attempt("SUM_GROUP_CLAUSES", () => sthm(@grouptheory.sum_group_clauses()))
+  log.attempt("SUM_GROUP_CLAUSES", () => sthm(@grouptheory.thm("SUM_GROUP_CLAUSES")))
   log.attempt("GROUP_POW_SUM_GROUP", () => {
-    sthm(@grouptheory.group_pow_sum_group())
+    sthm(@grouptheory.thm("GROUP_POW_SUM_GROUP"))
   })
   log.attempt("GROUP_ZPOW_SUM_GROUP", () => {
-    sthm(@grouptheory.group_zpow_sum_group())
+    sthm(@grouptheory.thm("GROUP_ZPOW_SUM_GROUP"))
   })
   log.attempt("GROUP_SUM_INJECTION", () => {
-    sthm(@grouptheory.group_sum_injection())
+    sthm(@grouptheory.thm("GROUP_SUM_INJECTION"))
   })
-  log.attempt("TRIVIAL_SUM_GROUP", () => sthm(@grouptheory.trivial_sum_group()))
+  log.attempt("TRIVIAL_SUM_GROUP", () => sthm(@grouptheory.thm("TRIVIAL_SUM_GROUP")))
   log.attempt("CARTESIAN_PRODUCT_SUBGROUP_OF_SUM_GROUP", () => {
-    sthm(@grouptheory.cartesian_product_subgroup_of_sum_group())
+    sthm(@grouptheory.thm("CARTESIAN_PRODUCT_SUBGROUP_OF_SUM_GROUP"))
   })
   log.attempt("SUM_GROUP_SUBGROUP_GENERATED", () => {
-    sthm(@grouptheory.sum_group_subgroup_generated())
+    sthm(@grouptheory.thm("SUM_GROUP_SUBGROUP_GENERATED"))
   })
-  log.attempt("ABELIAN_SUM_GROUP", () => sthm(@grouptheory.abelian_sum_group()))
+  log.attempt("ABELIAN_SUM_GROUP", () => sthm(@grouptheory.thm("ABELIAN_SUM_GROUP")))
   log.attempt("group_homomorphism", () => {
-    sthm(@grouptheory.group_homomorphism())
+    sthm(@grouptheory.thm("group_homomorphism"))
   })
   log.attempt("group_monomorphism", () => {
-    sthm(@grouptheory.group_monomorphism())
+    sthm(@grouptheory.thm("group_monomorphism"))
   })
-  log.attempt("group_epimorphism", () => sthm(@grouptheory.group_epimorphism()))
+  log.attempt("group_epimorphism", () => sthm(@grouptheory.thm("group_epimorphism")))
   log.attempt("group_endomorphism", () => {
-    sthm(@grouptheory.group_endomorphism())
+    sthm(@grouptheory.thm("group_endomorphism"))
   })
   log.attempt("group_isomorphisms", () => {
-    sthm(@grouptheory.group_isomorphisms())
+    sthm(@grouptheory.thm("group_isomorphisms"))
   })
-  log.attempt("group_isomorphism", () => sthm(@grouptheory.group_isomorphism()))
+  log.attempt("group_isomorphism", () => sthm(@grouptheory.thm("group_isomorphism")))
   log.attempt("group_automorphism", () => {
-    sthm(@grouptheory.group_automorphism())
+    sthm(@grouptheory.thm("group_automorphism"))
   })
   log.attempt("GROUP_HOMOMORPHISM_EQ", () => {
-    sthm(@grouptheory.group_homomorphism_eq())
+    sthm(@grouptheory.thm("GROUP_HOMOMORPHISM_EQ"))
   })
   log.attempt("GROUP_MONOMORPHISM_EQ", () => {
-    sthm(@grouptheory.group_monomorphism_eq())
+    sthm(@grouptheory.thm("GROUP_MONOMORPHISM_EQ"))
   })
   log.attempt("GROUP_EPIMORPHISM_EQ", () => {
-    sthm(@grouptheory.group_epimorphism_eq())
+    sthm(@grouptheory.thm("GROUP_EPIMORPHISM_EQ"))
   })
   log.attempt("GROUP_ENDOMORPHISM_EQ", () => {
-    sthm(@grouptheory.group_endomorphism_eq())
+    sthm(@grouptheory.thm("GROUP_ENDOMORPHISM_EQ"))
   })
   log.attempt("GROUP_ISOMORPHISMS_EQ", () => {
-    sthm(@grouptheory.group_isomorphisms_eq())
+    sthm(@grouptheory.thm("GROUP_ISOMORPHISMS_EQ"))
   })
   log.attempt("GROUP_ISOMORPHISM_EQ", () => {
-    sthm(@grouptheory.group_isomorphism_eq())
+    sthm(@grouptheory.thm("GROUP_ISOMORPHISM_EQ"))
   })
   log.attempt("GROUP_AUTOMORPHISM_EQ", () => {
-    sthm(@grouptheory.group_automorphism_eq())
+    sthm(@grouptheory.thm("GROUP_AUTOMORPHISM_EQ"))
   })
   log.attempt("GROUP_HOMOMORPHISMS_EQ_ON_GENERATORS", () => {
-    sthm(@grouptheory.group_homomorphisms_eq_on_generators())
+    sthm(@grouptheory.thm("GROUP_HOMOMORPHISMS_EQ_ON_GENERATORS"))
   })
   log.attempt("GROUP_ISOMORPHISMS_SYM", () => {
-    sthm(@grouptheory.group_isomorphisms_sym())
+    sthm(@grouptheory.thm("GROUP_ISOMORPHISMS_SYM"))
   })
   log.attempt("GROUP_ISOMORPHISMS_IMP_ISOMORPHISM", () => {
-    sthm(@grouptheory.group_isomorphisms_imp_isomorphism())
+    sthm(@grouptheory.thm("GROUP_ISOMORPHISMS_IMP_ISOMORPHISM"))
   })
   log.attempt("GROUP_ISOMORPHISMS_IMP_ISOMORPHISM_ALT", () => {
-    sthm(@grouptheory.group_isomorphisms_imp_isomorphism_alt())
+    sthm(@grouptheory.thm("GROUP_ISOMORPHISMS_IMP_ISOMORPHISM_ALT"))
   })
   log.attempt("GROUP_HOMOMORPHISM", () => {
-    sthm(@grouptheory.group_homomorphism_v1())
+    sthm(@grouptheory.thm("GROUP_HOMOMORPHISM"))
   })
   log.attempt("GROUP_EPIMORPHISM_SUBSET", () => {
-    sthm(@grouptheory.group_epimorphism_subset())
+    sthm(@grouptheory.thm("GROUP_EPIMORPHISM_SUBSET"))
   })
   log.attempt("GROUP_ISOMORPHISMS", () => {
-    sthm(@grouptheory.group_isomorphisms_v1())
+    sthm(@grouptheory.thm("GROUP_ISOMORPHISMS"))
   })
   log.attempt("GROUP_HOMOMORPHISM_OF_ID", () => {
-    sthm(@grouptheory.group_homomorphism_of_id())
+    sthm(@grouptheory.thm("GROUP_HOMOMORPHISM_OF_ID"))
   })
   log.attempt("GROUP_HOMOMORPHISM_INV", () => {
-    sthm(@grouptheory.group_homomorphism_inv())
+    sthm(@grouptheory.thm("GROUP_HOMOMORPHISM_INV"))
   })
   log.attempt("GROUP_HOMOMORPHISM_MUL", () => {
-    sthm(@grouptheory.group_homomorphism_mul())
+    sthm(@grouptheory.thm("GROUP_HOMOMORPHISM_MUL"))
   })
   log.attempt("GROUP_HOMOMORPHISM_DIV", () => {
-    sthm(@grouptheory.group_homomorphism_div())
+    sthm(@grouptheory.thm("GROUP_HOMOMORPHISM_DIV"))
   })
   log.attempt("GROUP_HOMOMORPHISM_POW", () => {
-    sthm(@grouptheory.group_homomorphism_pow())
+    sthm(@grouptheory.thm("GROUP_HOMOMORPHISM_POW"))
   })
   log.attempt("GROUP_HOMOMORPHISM_ZPOW", () => {
-    sthm(@grouptheory.group_homomorphism_zpow())
+    sthm(@grouptheory.thm("GROUP_HOMOMORPHISM_ZPOW"))
   })
   log.attempt("GROUP_HOMOMORPHISM_TRIVIAL", () => {
-    sthm(@grouptheory.group_homomorphism_trivial())
+    sthm(@grouptheory.thm("GROUP_HOMOMORPHISM_TRIVIAL"))
   })
   log.attempt("GROUP_HOMOMORPHISM_ID", () => {
-    sthm(@grouptheory.group_homomorphism_id())
+    sthm(@grouptheory.thm("GROUP_HOMOMORPHISM_ID"))
   })
   log.attempt("GROUP_MONOMORPHISM_ID", () => {
-    sthm(@grouptheory.group_monomorphism_id())
+    sthm(@grouptheory.thm("GROUP_MONOMORPHISM_ID"))
   })
   log.attempt("GROUP_EPIMORPHISM_ID", () => {
-    sthm(@grouptheory.group_epimorphism_id())
+    sthm(@grouptheory.thm("GROUP_EPIMORPHISM_ID"))
   })
   log.attempt("GROUP_ISOMORPHISMS_ID", () => {
-    sthm(@grouptheory.group_isomorphisms_id())
+    sthm(@grouptheory.thm("GROUP_ISOMORPHISMS_ID"))
   })
   log.attempt("GROUP_ISOMORPHISM_ID", () => {
-    sthm(@grouptheory.group_isomorphism_id())
+    sthm(@grouptheory.thm("GROUP_ISOMORPHISM_ID"))
   })
   log.attempt("GROUP_HOMOMORPHISM_COMPOSE", () => {
-    sthm(@grouptheory.group_homomorphism_compose())
+    sthm(@grouptheory.thm("GROUP_HOMOMORPHISM_COMPOSE"))
   })
   log.attempt("GROUP_MONOMORPHISM_COMPOSE", () => {
-    sthm(@grouptheory.group_monomorphism_compose())
+    sthm(@grouptheory.thm("GROUP_MONOMORPHISM_COMPOSE"))
   })
   log.attempt("GROUP_MONOMORPHISM_COMPOSE_REV", () => {
-    sthm(@grouptheory.group_monomorphism_compose_rev())
+    sthm(@grouptheory.thm("GROUP_MONOMORPHISM_COMPOSE_REV"))
   })
   log.attempt("GROUP_EPIMORPHISM_COMPOSE", () => {
-    sthm(@grouptheory.group_epimorphism_compose())
+    sthm(@grouptheory.thm("GROUP_EPIMORPHISM_COMPOSE"))
   })
   log.attempt("GROUP_EPIMORPHISM_COMPOSE_REV", () => {
-    sthm(@grouptheory.group_epimorphism_compose_rev())
+    sthm(@grouptheory.thm("GROUP_EPIMORPHISM_COMPOSE_REV"))
   })
   log.attempt("GROUP_MONOMORPHISM_LEFT_INVERTIBLE", () => {
-    sthm(@grouptheory.group_monomorphism_left_invertible())
+    sthm(@grouptheory.thm("GROUP_MONOMORPHISM_LEFT_INVERTIBLE"))
   })
   log.attempt("GROUP_EPIMORPHISM_RIGHT_INVERTIBLE", () => {
-    sthm(@grouptheory.group_epimorphism_right_invertible())
+    sthm(@grouptheory.thm("GROUP_EPIMORPHISM_RIGHT_INVERTIBLE"))
   })
   log.attempt("GROUP_HOMOMORPHISM_INTO_SUBGROUP", () => {
-    sthm(@grouptheory.group_homomorphism_into_subgroup())
+    sthm(@grouptheory.thm("GROUP_HOMOMORPHISM_INTO_SUBGROUP"))
   })
   log.attempt("GROUP_HOMOMORPHISM_INTO_SUBGROUP_EQ_GEN", () => {
-    sthm(@grouptheory.group_homomorphism_into_subgroup_eq_gen())
+    sthm(@grouptheory.thm("GROUP_HOMOMORPHISM_INTO_SUBGROUP_EQ_GEN"))
   })
   log.attempt("GROUP_HOMOMORPHISM_INTO_SUBGROUP_EQ", () => {
-    sthm(@grouptheory.group_homomorphism_into_subgroup_eq())
+    sthm(@grouptheory.thm("GROUP_HOMOMORPHISM_INTO_SUBGROUP_EQ"))
   })
   log.attempt("GROUP_HOMOMORPHISM_FROM_SUBGROUP_GENERATED", () => {
-    sthm(@grouptheory.group_homomorphism_from_subgroup_generated())
+    sthm(@grouptheory.thm("GROUP_HOMOMORPHISM_FROM_SUBGROUP_GENERATED"))
   })
   log.attempt("GROUP_HOMOMORPHISM_BETWEEN_SUBGROUPS", () => {
-    sthm(@grouptheory.group_homomorphism_between_subgroups())
+    sthm(@grouptheory.thm("GROUP_HOMOMORPHISM_BETWEEN_SUBGROUPS"))
   })
   log.attempt("GROUP_HOMOMORPHISM_BETWEEN_SUBGROUPS_ALT", () => {
-    sthm(@grouptheory.group_homomorphism_between_subgroups_alt())
+    sthm(@grouptheory.thm("GROUP_HOMOMORPHISM_BETWEEN_SUBGROUPS_ALT"))
   })
   log.attempt("GROUP_MONOMORPHISM_FROM_SUBGROUP_GENERATED", () => {
-    sthm(@grouptheory.group_monomorphism_from_subgroup_generated())
+    sthm(@grouptheory.thm("GROUP_MONOMORPHISM_FROM_SUBGROUP_GENERATED"))
   })
   log.attempt("GROUP_MONOMORPHISM_BETWEEN_SUBGROUPS", () => {
-    sthm(@grouptheory.group_monomorphism_between_subgroups())
+    sthm(@grouptheory.thm("GROUP_MONOMORPHISM_BETWEEN_SUBGROUPS"))
   })
   log.attempt("GROUP_MONOMORPHISM_INTO_SUPERGROUP", () => {
-    sthm(@grouptheory.group_monomorphism_into_supergroup())
+    sthm(@grouptheory.thm("GROUP_MONOMORPHISM_INTO_SUPERGROUP"))
   })
   log.attempt("GROUP_HOMOMORPHISM_INCLUSION", () => {
-    sthm(@grouptheory.group_homomorphism_inclusion())
+    sthm(@grouptheory.thm("GROUP_HOMOMORPHISM_INCLUSION"))
   })
   log.attempt("GROUP_MONOMORPHISM_INCLUSION", () => {
-    sthm(@grouptheory.group_monomorphism_inclusion())
+    sthm(@grouptheory.thm("GROUP_MONOMORPHISM_INCLUSION"))
   })
   log.attempt("SUBGROUP_GENERATED_BY_HOMOMORPHIC_IMAGE", () => {
-    sthm(@grouptheory.subgroup_generated_by_homomorphic_image())
+    sthm(@grouptheory.thm("SUBGROUP_GENERATED_BY_HOMOMORPHIC_IMAGE"))
   })
   log.attempt("SUBGROUP_GENERATED_BY_HOMOMORPHIC_IMAGE_EQ", () => {
-    sthm(@grouptheory.subgroup_generated_by_homomorphic_image_eq())
+    sthm(@grouptheory.thm("SUBGROUP_GENERATED_BY_HOMOMORPHIC_IMAGE_EQ"))
   })
   log.attempt("SUBGROUP_GENERATED_BY_EPIMORPHIC_IMAGE", () => {
-    sthm(@grouptheory.subgroup_generated_by_epimorphic_image())
+    sthm(@grouptheory.thm("SUBGROUP_GENERATED_BY_EPIMORPHIC_IMAGE"))
   })
   log.attempt("GROUP_EPIMORPHISM_BETWEEN_SUBGROUPS", () => {
-    sthm(@grouptheory.group_epimorphism_between_subgroups())
+    sthm(@grouptheory.thm("GROUP_EPIMORPHISM_BETWEEN_SUBGROUPS"))
   })
   log.attempt("GROUP_EPIMORPHISM_INTO_SUBGROUP_EQ_GEN", () => {
-    sthm(@grouptheory.group_epimorphism_into_subgroup_eq_gen())
+    sthm(@grouptheory.thm("GROUP_EPIMORPHISM_INTO_SUBGROUP_EQ_GEN"))
   })
   log.attempt("GROUP_EPIMORPHISM_INTO_SUBGROUP_EQ", () => {
-    sthm(@grouptheory.group_epimorphism_into_subgroup_eq())
+    sthm(@grouptheory.thm("GROUP_EPIMORPHISM_INTO_SUBGROUP_EQ"))
   })
   log.attempt("GROUP_ISOMORPHISM", () => {
-    sthm(@grouptheory.group_isomorphism_v1())
+    sthm(@grouptheory.thm("GROUP_ISOMORPHISM"))
   })
   log.attempt("GROUP_ISOMORPHISM_SUBSET", () => {
-    sthm(@grouptheory.group_isomorphism_subset())
+    sthm(@grouptheory.thm("GROUP_ISOMORPHISM_SUBSET"))
   })
   log.attempt("SUBGROUP_OF_HOMOMORPHIC_IMAGE", () => {
-    sthm(@grouptheory.subgroup_of_homomorphic_image())
+    sthm(@grouptheory.thm("SUBGROUP_OF_HOMOMORPHIC_IMAGE"))
   })
   log.attempt("SUBGROUP_OF_HOMOMORPHIC_PREIMAGE", () => {
-    sthm(@grouptheory.subgroup_of_homomorphic_preimage())
+    sthm(@grouptheory.thm("SUBGROUP_OF_HOMOMORPHIC_PREIMAGE"))
   })
   log.attempt("SUBGROUP_OF_EPIMORPHIC_PREIMAGE", () => {
-    sthm(@grouptheory.subgroup_of_epimorphic_preimage())
+    sthm(@grouptheory.thm("SUBGROUP_OF_EPIMORPHIC_PREIMAGE"))
   })
   log.attempt("GROUP_MONOMORPHISM_EPIMORPHISM", () => {
-    sthm(@grouptheory.group_monomorphism_epimorphism())
+    sthm(@grouptheory.thm("GROUP_MONOMORPHISM_EPIMORPHISM"))
   })
   log.attempt("GROUP_ISOMORPHISM_EPIMORPHISM", () => {
-    sthm(@grouptheory.group_isomorphism_epimorphism())
+    sthm(@grouptheory.thm("GROUP_ISOMORPHISM_EPIMORPHISM"))
   })
   log.attempt("SUBGROUP_MONOMORPHISM_EPIMORPHISM", () => {
-    sthm(@grouptheory.subgroup_monomorphism_epimorphism())
+    sthm(@grouptheory.thm("SUBGROUP_MONOMORPHISM_EPIMORPHISM"))
   })
   log.attempt("GROUP_ISOMORPHISM_IMP_MONOMORPHISM", () => {
-    sthm(@grouptheory.group_isomorphism_imp_monomorphism())
+    sthm(@grouptheory.thm("GROUP_ISOMORPHISM_IMP_MONOMORPHISM"))
   })
   log.attempt("GROUP_ISOMORPHISM_IMP_EPIMORPHISM", () => {
-    sthm(@grouptheory.group_isomorphism_imp_epimorphism())
+    sthm(@grouptheory.thm("GROUP_ISOMORPHISM_IMP_EPIMORPHISM"))
   })
   log.attempt("GROUP_MONOMORPHISM_IMP_HOMOMORPHISM", () => {
-    sthm(@grouptheory.group_monomorphism_imp_homomorphism())
+    sthm(@grouptheory.thm("GROUP_MONOMORPHISM_IMP_HOMOMORPHISM"))
   })
   log.attempt("GROUP_EPIMORPHISM_IMP_HOMOMORPHISM", () => {
-    sthm(@grouptheory.group_epimorphism_imp_homomorphism())
+    sthm(@grouptheory.thm("GROUP_EPIMORPHISM_IMP_HOMOMORPHISM"))
   })
   log.attempt("GROUP_ISOMORPHISM_IMP_HOMOMORPHISM", () => {
-    sthm(@grouptheory.group_isomorphism_imp_homomorphism())
+    sthm(@grouptheory.thm("GROUP_ISOMORPHISM_IMP_HOMOMORPHISM"))
   })
   log.attempt("GROUP_AUTOMORPHISM_IMP_ENDOMORPHISM", () => {
-    sthm(@grouptheory.group_automorphism_imp_endomorphism())
+    sthm(@grouptheory.thm("GROUP_AUTOMORPHISM_IMP_ENDOMORPHISM"))
   })
   log.attempt("GROUP_ISOMORPHISM_EQ_MONOMORPHISM_FINITE", () => {
-    sthm(@grouptheory.group_isomorphism_eq_monomorphism_finite())
+    sthm(@grouptheory.thm("GROUP_ISOMORPHISM_EQ_MONOMORPHISM_FINITE"))
   })
   log.attempt("GROUP_ISOMORPHISM_EQ_EPIMORPHISM_FINITE", () => {
-    sthm(@grouptheory.group_isomorphism_eq_epimorphism_finite())
+    sthm(@grouptheory.thm("GROUP_ISOMORPHISM_EQ_EPIMORPHISM_FINITE"))
   })
   log.attempt("GROUP_ISOMORPHISMS_CONJUGATION", () => {
-    sthm(@grouptheory.group_isomorphisms_conjugation())
+    sthm(@grouptheory.thm("GROUP_ISOMORPHISMS_CONJUGATION"))
   })
   log.attempt("GROUP_AUTOMORPHISM_CONJUGATION", () => {
-    sthm(@grouptheory.group_automorphism_conjugation())
+    sthm(@grouptheory.thm("GROUP_AUTOMORPHISM_CONJUGATION"))
   })
   log.attempt("GROUP_ISOMORPHISM_CONJUGATION", () => {
-    sthm(@grouptheory.group_isomorphism_conjugation())
+    sthm(@grouptheory.thm("GROUP_ISOMORPHISM_CONJUGATION"))
   })
   log.attempt("GROUP_HOMOMORPHISM_CONJUGATION", () => {
-    sthm(@grouptheory.group_homomorphism_conjugation())
+    sthm(@grouptheory.thm("GROUP_HOMOMORPHISM_CONJUGATION"))
   })
   log.attempt("CARD_LE_GROUP_MONOMORPHIC_IMAGE", () => {
-    sthm(@grouptheory.card_le_group_monomorphic_image())
+    sthm(@grouptheory.thm("CARD_LE_GROUP_MONOMORPHIC_IMAGE"))
   })
   log.attempt("CARD_LE_GROUP_EPIMORPHIC_IMAGE", () => {
-    sthm(@grouptheory.card_le_group_epimorphic_image())
+    sthm(@grouptheory.thm("CARD_LE_GROUP_EPIMORPHIC_IMAGE"))
   })
   log.attempt("CARD_EQ_GROUP_ISOMORPHIC_IMAGE", () => {
-    sthm(@grouptheory.card_eq_group_isomorphic_image())
+    sthm(@grouptheory.thm("CARD_EQ_GROUP_ISOMORPHIC_IMAGE"))
   })
   log.attempt("FINITE_GROUP_MONOMORPHIC_PREIMAGE", () => {
-    sthm(@grouptheory.finite_group_monomorphic_preimage())
+    sthm(@grouptheory.thm("FINITE_GROUP_MONOMORPHIC_PREIMAGE"))
   })
   log.attempt("FINITE_GROUP_EPIMORPHIC_IMAGE", () => {
-    sthm(@grouptheory.finite_group_epimorphic_image())
+    sthm(@grouptheory.thm("FINITE_GROUP_EPIMORPHIC_IMAGE"))
   })
   log.attempt("CARD_EQ_GROUP_MONOMORPHIC_IMAGE", () => {
-    sthm(@grouptheory.card_eq_group_monomorphic_image())
+    sthm(@grouptheory.thm("CARD_EQ_GROUP_MONOMORPHIC_IMAGE"))
   })
   log.attempt("GROUP_ISOMORPHISMS_BETWEEN_SUBGROUPS", () => {
-    sthm(@grouptheory.group_isomorphisms_between_subgroups())
+    sthm(@grouptheory.thm("GROUP_ISOMORPHISMS_BETWEEN_SUBGROUPS"))
   })
   log.attempt("GROUP_ISOMORPHISMS_BETWEEN_SUBGROUPS_ALT", () => {
-    sthm(@grouptheory.group_isomorphisms_between_subgroups_alt())
+    sthm(@grouptheory.thm("GROUP_ISOMORPHISMS_BETWEEN_SUBGROUPS_ALT"))
   })
   log.attempt("GROUP_ISOMORPHISM_BETWEEN_SUBGROUPS", () => {
-    sthm(@grouptheory.group_isomorphism_between_subgroups())
+    sthm(@grouptheory.thm("GROUP_ISOMORPHISM_BETWEEN_SUBGROUPS"))
   })
   log.attempt("GROUP_ISOMORPHISMS_COMPOSE", () => {
-    sthm(@grouptheory.group_isomorphisms_compose())
+    sthm(@grouptheory.thm("GROUP_ISOMORPHISMS_COMPOSE"))
   })
   log.attempt("GROUP_ISOMORPHISM_COMPOSE", () => {
-    sthm(@grouptheory.group_isomorphism_compose())
+    sthm(@grouptheory.thm("GROUP_ISOMORPHISM_COMPOSE"))
   })
   log.attempt("GROUP_ISOMORPHISM_COMPOSE_REV", () => {
-    sthm(@grouptheory.group_isomorphism_compose_rev())
+    sthm(@grouptheory.thm("GROUP_ISOMORPHISM_COMPOSE_REV"))
   })
   log.attempt("GROUP_EPIMORPHISM_ISOMORPHISM_COMPOSE_REV", () => {
-    sthm(@grouptheory.group_epimorphism_isomorphism_compose_rev())
+    sthm(@grouptheory.thm("GROUP_EPIMORPHISM_ISOMORPHISM_COMPOSE_REV"))
   })
   log.attempt("GROUP_MONOMORPHISM_ISOMORPHISM_COMPOSE_REV", () => {
-    sthm(@grouptheory.group_monomorphism_isomorphism_compose_rev())
+    sthm(@grouptheory.thm("GROUP_MONOMORPHISM_ISOMORPHISM_COMPOSE_REV"))
   })
   log.attempt("GROUP_ISOMORPHISM_INVERSE", () => {
-    sthm(@grouptheory.group_isomorphism_inverse())
+    sthm(@grouptheory.thm("GROUP_ISOMORPHISM_INVERSE"))
   })
   log.attempt("GROUP_ISOMORPHISMS_OPPOSITE_GROUP", () => {
-    sthm(@grouptheory.group_isomorphisms_opposite_group())
+    sthm(@grouptheory.thm("GROUP_ISOMORPHISMS_OPPOSITE_GROUP"))
   })
   log.attempt("GROUP_ISOMORPHISM_OPPOSITE_GROUP", () => {
-    sthm(@grouptheory.group_isomorphism_opposite_group())
+    sthm(@grouptheory.thm("GROUP_ISOMORPHISM_OPPOSITE_GROUP"))
   })
   log.attempt("GROUP_HOMOMORPHISM_FROM_TRIVIAL_GROUP", () => {
-    sthm(@grouptheory.group_homomorphism_from_trivial_group())
+    sthm(@grouptheory.thm("GROUP_HOMOMORPHISM_FROM_TRIVIAL_GROUP"))
   })
   log.attempt("GROUP_MONOMORPHISM_FROM_TRIVIAL_GROUP", () => {
-    sthm(@grouptheory.group_monomorphism_from_trivial_group())
+    sthm(@grouptheory.thm("GROUP_MONOMORPHISM_FROM_TRIVIAL_GROUP"))
   })
   log.attempt("GROUP_MONOMORPHISM_TO_TRIVIAL_GROUP", () => {
-    sthm(@grouptheory.group_monomorphism_to_trivial_group())
+    sthm(@grouptheory.thm("GROUP_MONOMORPHISM_TO_TRIVIAL_GROUP"))
   })
   log.attempt("GROUP_EPIMORPHISM_FROM_TRIVIAL_GROUP", () => {
-    sthm(@grouptheory.group_epimorphism_from_trivial_group())
+    sthm(@grouptheory.thm("GROUP_EPIMORPHISM_FROM_TRIVIAL_GROUP"))
   })
   log.attempt("GROUP_EPIMORPHISM_TO_TRIVIAL_GROUP", () => {
-    sthm(@grouptheory.group_epimorphism_to_trivial_group())
+    sthm(@grouptheory.thm("GROUP_EPIMORPHISM_TO_TRIVIAL_GROUP"))
   })
   log.attempt("GROUP_HOMOMORPHISM_PAIRWISE", () => {
-    sthm(@grouptheory.group_homomorphism_pairwise())
+    sthm(@grouptheory.thm("GROUP_HOMOMORPHISM_PAIRWISE"))
   })
   log.attempt("GROUP_HOMOMORPHISM_PAIRED", () => {
-    sthm(@grouptheory.group_homomorphism_paired())
+    sthm(@grouptheory.thm("GROUP_HOMOMORPHISM_PAIRED"))
   })
   log.attempt("GROUP_HOMOMORPHISM_PAIRED2", () => {
-    sthm(@grouptheory.group_homomorphism_paired2())
+    sthm(@grouptheory.thm("GROUP_HOMOMORPHISM_PAIRED2"))
   })
   log.attempt("GROUP_ISOMORPHISMS_PAIRED2", () => {
-    sthm(@grouptheory.group_isomorphisms_paired2())
+    sthm(@grouptheory.thm("GROUP_ISOMORPHISMS_PAIRED2"))
   })
   log.attempt("GROUP_ISOMORPHISM_PAIRED2", () => {
-    sthm(@grouptheory.group_isomorphism_paired2())
+    sthm(@grouptheory.thm("GROUP_ISOMORPHISM_PAIRED2"))
   })
   log.attempt("GROUP_HOMOMORPHISM_OF_FST", () => {
-    sthm(@grouptheory.group_homomorphism_of_fst())
+    sthm(@grouptheory.thm("GROUP_HOMOMORPHISM_OF_FST"))
   })
   log.attempt("GROUP_HOMOMORPHISM_OF_SND", () => {
-    sthm(@grouptheory.group_homomorphism_of_snd())
+    sthm(@grouptheory.thm("GROUP_HOMOMORPHISM_OF_SND"))
   })
   log.attempt("GROUP_EPIMORPHISM_OF_FST", () => {
-    sthm(@grouptheory.group_epimorphism_of_fst())
+    sthm(@grouptheory.thm("GROUP_EPIMORPHISM_OF_FST"))
   })
   log.attempt("GROUP_EPIMORPHISM_OF_SND", () => {
-    sthm(@grouptheory.group_epimorphism_of_snd())
+    sthm(@grouptheory.thm("GROUP_EPIMORPHISM_OF_SND"))
   })
   log.attempt("GROUP_HOMOMORPHISM_FST", () => {
-    sthm(@grouptheory.group_homomorphism_fst())
+    sthm(@grouptheory.thm("GROUP_HOMOMORPHISM_FST"))
   })
   log.attempt("GROUP_HOMOMORPHISM_SND", () => {
-    sthm(@grouptheory.group_homomorphism_snd())
+    sthm(@grouptheory.thm("GROUP_HOMOMORPHISM_SND"))
   })
   log.attempt("GROUP_EPIMORPHISM_FST", () => {
-    sthm(@grouptheory.group_epimorphism_fst())
+    sthm(@grouptheory.thm("GROUP_EPIMORPHISM_FST"))
   })
   log.attempt("GROUP_EPIMORPHISM_SND", () => {
-    sthm(@grouptheory.group_epimorphism_snd())
+    sthm(@grouptheory.thm("GROUP_EPIMORPHISM_SND"))
   })
   log.attempt("GROUP_ISOMORPHISM_FST", () => {
-    sthm(@grouptheory.group_isomorphism_fst())
+    sthm(@grouptheory.thm("GROUP_ISOMORPHISM_FST"))
   })
   log.attempt("GROUP_ISOMORPHISM_SND", () => {
-    sthm(@grouptheory.group_isomorphism_snd())
+    sthm(@grouptheory.thm("GROUP_ISOMORPHISM_SND"))
   })
   log.attempt("GROUP_ISOMORPHISMS_PROD_GROUP_SWAP", () => {
-    sthm(@grouptheory.group_isomorphisms_prod_group_swap())
+    sthm(@grouptheory.thm("GROUP_ISOMORPHISMS_PROD_GROUP_SWAP"))
   })
   log.attempt("GROUP_HOMOMORPHISM_COMPONENTWISE", () => {
-    sthm(@grouptheory.group_homomorphism_componentwise())
+    sthm(@grouptheory.thm("GROUP_HOMOMORPHISM_COMPONENTWISE"))
   })
   log.attempt("GROUP_HOMOMORPHISM_COMPONENTWISE_UNIV", () => {
-    sthm(@grouptheory.group_homomorphism_componentwise_univ())
+    sthm(@grouptheory.thm("GROUP_HOMOMORPHISM_COMPONENTWISE_UNIV"))
   })
   log.attempt("GROUP_HOMOMORPHISM_PRODUCT_PROJECTION", () => {
-    sthm(@grouptheory.group_homomorphism_product_projection())
+    sthm(@grouptheory.thm("GROUP_HOMOMORPHISM_PRODUCT_PROJECTION"))
   })
   log.attempt("GROUP_HOMOMORPHISM_SUM_PROJECTION", () => {
-    sthm(@grouptheory.group_homomorphism_sum_projection())
+    sthm(@grouptheory.thm("GROUP_HOMOMORPHISM_SUM_PROJECTION"))
   })
   log.attempt("GROUP_HOMOMORPHISM_PRODUCT_INJECTION", () => {
-    sthm(@grouptheory.group_homomorphism_product_injection())
+    sthm(@grouptheory.thm("GROUP_HOMOMORPHISM_PRODUCT_INJECTION"))
   })
   log.attempt("GROUP_HOMOMORPHISM_SUM_INJECTION", () => {
-    sthm(@grouptheory.group_homomorphism_sum_injection())
+    sthm(@grouptheory.thm("GROUP_HOMOMORPHISM_SUM_INJECTION"))
   })
   log.attempt("GROUP_HOMOMORPHISM_PRODUCT", () => {
-    sthm(@grouptheory.group_homomorphism_product())
+    sthm(@grouptheory.thm("GROUP_HOMOMORPHISM_PRODUCT"))
   })
   log.attempt("GROUP_HOMOMORPHISM_SUM", () => {
-    sthm(@grouptheory.group_homomorphism_sum())
+    sthm(@grouptheory.thm("GROUP_HOMOMORPHISM_SUM"))
   })
   log.attempt("GROUP_EPIMORPHISM_PRODUCT_PROJECTION", () => {
-    sthm(@grouptheory.group_epimorphism_product_projection())
+    sthm(@grouptheory.thm("GROUP_EPIMORPHISM_PRODUCT_PROJECTION"))
   })
   log.attempt("GROUP_ISOMORPHISM_PRODUCT_PROJECTION", () => {
-    sthm(@grouptheory.group_isomorphism_product_projection())
+    sthm(@grouptheory.thm("GROUP_ISOMORPHISM_PRODUCT_PROJECTION"))
   })
   log.attempt("GROUP_EPIMORPHISM_SUM_PROJECTION", () => {
-    sthm(@grouptheory.group_epimorphism_sum_projection())
+    sthm(@grouptheory.thm("GROUP_EPIMORPHISM_SUM_PROJECTION"))
   })
   log.attempt("GROUP_ISOMORPHISM_SUM_PROJECTION", () => {
-    sthm(@grouptheory.group_isomorphism_sum_projection())
+    sthm(@grouptheory.thm("GROUP_ISOMORPHISM_SUM_PROJECTION"))
   })
   log.attempt("ABELIAN_GROUP_EPIMORPHIC_IMAGE", () => {
-    sthm(@grouptheory.abelian_group_epimorphic_image())
+    sthm(@grouptheory.thm("ABELIAN_GROUP_EPIMORPHIC_IMAGE"))
   })
   log.attempt("ABELIAN_GROUP_HOMOMORPHISM_GROUP_MUL", () => {
-    sthm(@grouptheory.abelian_group_homomorphism_group_mul())
+    sthm(@grouptheory.thm("ABELIAN_GROUP_HOMOMORPHISM_GROUP_MUL"))
   })
   log.attempt("ABELIAN_GROUP_HOMOMORPHISM_INVERSION", () => {
-    sthm(@grouptheory.abelian_group_homomorphism_inversion())
+    sthm(@grouptheory.thm("ABELIAN_GROUP_HOMOMORPHISM_INVERSION"))
   })
   log.attempt("ABELIAN_GROUP_ISOMORPHISMS_INVERSION", () => {
-    sthm(@grouptheory.abelian_group_isomorphisms_inversion())
+    sthm(@grouptheory.thm("ABELIAN_GROUP_ISOMORPHISMS_INVERSION"))
   })
   log.attempt("ABELIAN_GROUP_ISOMORPHISM_INVERSION", () => {
-    sthm(@grouptheory.abelian_group_isomorphism_inversion())
+    sthm(@grouptheory.thm("ABELIAN_GROUP_ISOMORPHISM_INVERSION"))
   })
   log.attempt("ABELIAN_GROUP_MONOMORPHISM_INVERSION", () => {
-    sthm(@grouptheory.abelian_group_monomorphism_inversion())
+    sthm(@grouptheory.thm("ABELIAN_GROUP_MONOMORPHISM_INVERSION"))
   })
   log.attempt("ABELIAN_GROUP_EPIMORPHISM_INVERSION", () => {
-    sthm(@grouptheory.abelian_group_epimorphism_inversion())
+    sthm(@grouptheory.thm("ABELIAN_GROUP_EPIMORPHISM_INVERSION"))
   })
   log.attempt("ABELIAN_GROUP_HOMOMORPHISM_POWERING", () => {
-    sthm(@grouptheory.abelian_group_homomorphism_powering())
+    sthm(@grouptheory.thm("ABELIAN_GROUP_HOMOMORPHISM_POWERING"))
   })
   log.attempt("ABELIAN_GROUP_HOMOMORPHISM_ZPOWERING", () => {
-    sthm(@grouptheory.abelian_group_homomorphism_zpowering())
+    sthm(@grouptheory.thm("ABELIAN_GROUP_HOMOMORPHISM_ZPOWERING"))
   })
-  log.attempt("isomorphic_group", () => sthm(@grouptheory.isomorphic_group()))
+  log.attempt("isomorphic_group", () => sthm(@grouptheory.thm("isomorphic_group")))
   log.attempt("GROUP_ISOMORPHISM_IMP_ISOMORPHIC", () => {
-    sthm(@grouptheory.group_isomorphism_imp_isomorphic())
+    sthm(@grouptheory.thm("GROUP_ISOMORPHISM_IMP_ISOMORPHIC"))
   })
   log.attempt("ISOMORPHIC_PRODUCT_GROUP_SING", () => {
-    sthm(@grouptheory.isomorphic_product_group_sing())
+    sthm(@grouptheory.thm("ISOMORPHIC_PRODUCT_GROUP_SING"))
   })
   log.attempt("ISOMORPHIC_SUM_GROUP_SING", () => {
-    sthm(@grouptheory.isomorphic_sum_group_sing())
+    sthm(@grouptheory.thm("ISOMORPHIC_SUM_GROUP_SING"))
   })
   log.attempt("ISOMORPHIC_GROUP_REFL", () => {
-    sthm(@grouptheory.isomorphic_group_refl())
+    sthm(@grouptheory.thm("ISOMORPHIC_GROUP_REFL"))
   })
   log.attempt("ISOMORPHIC_GROUP_SYM", () => {
-    sthm(@grouptheory.isomorphic_group_sym())
+    sthm(@grouptheory.thm("ISOMORPHIC_GROUP_SYM"))
   })
   log.attempt("ISOMORPHIC_GROUP_TRANS", () => {
-    sthm(@grouptheory.isomorphic_group_trans())
+    sthm(@grouptheory.thm("ISOMORPHIC_GROUP_TRANS"))
   })
   log.attempt("ISOMORPHIC_GROUP_OPPOSITE_GROUP", () => {
-    sthm(@grouptheory.isomorphic_group_opposite_group())
+    sthm(@grouptheory.thm("ISOMORPHIC_GROUP_OPPOSITE_GROUP"))
   })
   log.attempt("ISOMORPHIC_GROUP_TRIVIALITY", () => {
-    sthm(@grouptheory.isomorphic_group_triviality())
+    sthm(@grouptheory.thm("ISOMORPHIC_GROUP_TRIVIALITY"))
   })
   log.attempt("ISOMORPHIC_TO_TRIVIAL_GROUP", () => {
-    sthm(@grouptheory.isomorphic_to_trivial_group())
+    sthm(@grouptheory.thm("ISOMORPHIC_TO_TRIVIAL_GROUP"))
   })
   log.attempt("ISOMORPHIC_TRIVIAL_GROUPS", () => {
-    sthm(@grouptheory.isomorphic_trivial_groups())
+    sthm(@grouptheory.thm("ISOMORPHIC_TRIVIAL_GROUPS"))
   })
   log.attempt("ISOMORPHIC_GROUP_SINGLETON_GROUP", () => {
-    sthm(@grouptheory.isomorphic_group_singleton_group())
+    sthm(@grouptheory.thm("ISOMORPHIC_GROUP_SINGLETON_GROUP"))
   })
   log.attempt("ISOMORPHIC_GROUP_PROD_GROUPS", () => {
-    sthm(@grouptheory.isomorphic_group_prod_groups())
+    sthm(@grouptheory.thm("ISOMORPHIC_GROUP_PROD_GROUPS"))
   })
   log.attempt("ISOMORPHIC_GROUP_PROD_GROUP_SYM", () => {
-    sthm(@grouptheory.isomorphic_group_prod_group_sym())
+    sthm(@grouptheory.thm("ISOMORPHIC_GROUP_PROD_GROUP_SYM"))
   })
   log.attempt("ISOMORPHIC_GROUP_PROD_GROUP_SWAP_LEFT", () => {
-    sthm(@grouptheory.isomorphic_group_prod_group_swap_left())
+    sthm(@grouptheory.thm("ISOMORPHIC_GROUP_PROD_GROUP_SWAP_LEFT"))
   })
   log.attempt("ISOMORPHIC_GROUP_PROD_GROUP_SWAP_RIGHT", () => {
-    sthm(@grouptheory.isomorphic_group_prod_group_swap_right())
+    sthm(@grouptheory.thm("ISOMORPHIC_GROUP_PROD_GROUP_SWAP_RIGHT"))
   })
   log.attempt("ISOMORPHIC_PROD_TRIVIAL_GROUP", () => {
-    sthm(@grouptheory.isomorphic_prod_trivial_group())
+    sthm(@grouptheory.thm("ISOMORPHIC_PROD_TRIVIAL_GROUP"))
   })
   log.attempt("ISOMORPHIC_PRODUCT_GROUP_SUPPORT", () => {
-    sthm(@grouptheory.isomorphic_product_group_support())
+    sthm(@grouptheory.thm("ISOMORPHIC_PRODUCT_GROUP_SUPPORT"))
   })
   log.attempt("ISOMORPHIC_PRODUCT_GROUP_SYMDIFF", () => {
-    sthm(@grouptheory.isomorphic_product_group_symdiff())
+    sthm(@grouptheory.thm("ISOMORPHIC_PRODUCT_GROUP_SYMDIFF"))
   })
   log.attempt("ISOMORPHIC_SUM_GROUP_SUPPORT", () => {
-    sthm(@grouptheory.isomorphic_sum_group_support())
+    sthm(@grouptheory.thm("ISOMORPHIC_SUM_GROUP_SUPPORT"))
   })
   log.attempt("ISOMORPHIC_SUM_GROUP_SYMDIFF", () => {
-    sthm(@grouptheory.isomorphic_sum_group_symdiff())
+    sthm(@grouptheory.thm("ISOMORPHIC_SUM_GROUP_SYMDIFF"))
   })
   log.attempt("ISOMORPHIC_PRODUCT_GROUP_BIJECTIONS", () => {
-    sthm(@grouptheory.isomorphic_product_group_bijections())
+    sthm(@grouptheory.thm("ISOMORPHIC_PRODUCT_GROUP_BIJECTIONS"))
   })
   log.attempt("ISOMORPHIC_SUM_GROUP_BIJECTIONS", () => {
-    sthm(@grouptheory.isomorphic_sum_group_bijections())
+    sthm(@grouptheory.thm("ISOMORPHIC_SUM_GROUP_BIJECTIONS"))
   })
   log.attempt("ISOMORPHIC_GROUP_PRODUCT_GROUP", () => {
-    sthm(@grouptheory.isomorphic_group_product_group())
+    sthm(@grouptheory.thm("ISOMORPHIC_GROUP_PRODUCT_GROUP"))
   })
   log.attempt("ISOMORPHIC_GROUP_SUM_GROUP", () => {
-    sthm(@grouptheory.isomorphic_group_sum_group())
+    sthm(@grouptheory.thm("ISOMORPHIC_GROUP_SUM_GROUP"))
   })
   log.attempt("GROUP_ISOMORPHISMS_PRODUCT_GROUP_DISJOINT_UNION", () => {
-    sthm(@grouptheory.group_isomorphisms_product_group_disjoint_union())
+    sthm(@grouptheory.thm("GROUP_ISOMORPHISMS_PRODUCT_GROUP_DISJOINT_UNION"))
   })
   log.attempt("GROUP_ISOMORPHISMS_SUM_GROUP_DISJOINT_UNION", () => {
-    sthm(@grouptheory.group_isomorphisms_sum_group_disjoint_union())
+    sthm(@grouptheory.thm("GROUP_ISOMORPHISMS_SUM_GROUP_DISJOINT_UNION"))
   })
   log.attempt("GROUP_ISOMORPHISM_PRODUCT_GROUP_DISJOINT_UNION", () => {
-    sthm(@grouptheory.group_isomorphism_product_group_disjoint_union())
+    sthm(@grouptheory.thm("GROUP_ISOMORPHISM_PRODUCT_GROUP_DISJOINT_UNION"))
   })
   log.attempt("GROUP_ISOMORPHISM_SUM_GROUP_DISJOINT_UNION", () => {
-    sthm(@grouptheory.group_isomorphism_sum_group_disjoint_union())
+    sthm(@grouptheory.thm("GROUP_ISOMORPHISM_SUM_GROUP_DISJOINT_UNION"))
   })
   log.attempt("ISOMORPHIC_PRODUCT_GROUP_DISJOINT_UNION", () => {
-    sthm(@grouptheory.isomorphic_product_group_disjoint_union())
+    sthm(@grouptheory.thm("ISOMORPHIC_PRODUCT_GROUP_DISJOINT_UNION"))
   })
   log.attempt("ISOMORPHIC_SUM_GROUP_DISJOINT_UNION", () => {
-    sthm(@grouptheory.isomorphic_sum_group_disjoint_union())
+    sthm(@grouptheory.thm("ISOMORPHIC_SUM_GROUP_DISJOINT_UNION"))
   })
   log.attempt("ISOMORPHIC_PRODUCT_GROUP_INSERT", () => {
-    sthm(@grouptheory.isomorphic_product_group_insert())
+    sthm(@grouptheory.thm("ISOMORPHIC_PRODUCT_GROUP_INSERT"))
   })
   log.attempt("ISOMORPHIC_SUM_GROUP_INSERT", () => {
-    sthm(@grouptheory.isomorphic_sum_group_insert())
+    sthm(@grouptheory.thm("ISOMORPHIC_SUM_GROUP_INSERT"))
   })
   log.attempt("ISOMORPHIC_GROUP_CARD_EQ", () => {
-    sthm(@grouptheory.isomorphic_group_card_eq())
+    sthm(@grouptheory.thm("ISOMORPHIC_GROUP_CARD_EQ"))
   })
   log.attempt("ISOMORPHIC_GROUP_FINITENESS", () => {
-    sthm(@grouptheory.isomorphic_group_finiteness())
+    sthm(@grouptheory.thm("ISOMORPHIC_GROUP_FINITENESS"))
   })
   log.attempt("ISOMORPHIC_GROUP_INFINITENESS", () => {
-    sthm(@grouptheory.isomorphic_group_infiniteness())
+    sthm(@grouptheory.thm("ISOMORPHIC_GROUP_INFINITENESS"))
   })
   log.attempt("ISOMORPHIC_GROUP_HAS_ORDER", () => {
-    sthm(@grouptheory.isomorphic_group_has_order())
+    sthm(@grouptheory.thm("ISOMORPHIC_GROUP_HAS_ORDER"))
   })
   log.attempt("ISOMORPHIC_GROUP_ORDER", () => {
-    sthm(@grouptheory.isomorphic_group_order())
+    sthm(@grouptheory.thm("ISOMORPHIC_GROUP_ORDER"))
   })
   log.attempt("ISOMORPHIC_GROUP_ABELIANNESS", () => {
-    sthm(@grouptheory.isomorphic_group_abelianness())
+    sthm(@grouptheory.thm("ISOMORPHIC_GROUP_ABELIANNESS"))
   })
   log.attempt("CREATE_ISOMORPHIC_COPY_OF_GROUP", () => {
-    sthm(@grouptheory.create_isomorphic_copy_of_group())
+    sthm(@grouptheory.thm("CREATE_ISOMORPHIC_COPY_OF_GROUP"))
   })
   log.attempt("ISOMORPHIC_COPY_OF_GROUP", () => {
-    sthm(@grouptheory.isomorphic_copy_of_group())
+    sthm(@grouptheory.thm("ISOMORPHIC_COPY_OF_GROUP"))
   })
   log.attempt("GROUP_DIRECT_LIMIT", () => {
-    sthm(@grouptheory.group_direct_limit())
+    sthm(@grouptheory.thm("GROUP_DIRECT_LIMIT"))
   })
-  log.attempt("group_setinv", () => sthm(@grouptheory.group_setinv()))
-  log.attempt("group_setmul", () => sthm(@grouptheory.group_setmul()))
+  log.attempt("group_setinv", () => sthm(@grouptheory.thm("group_setinv")))
+  log.attempt("group_setmul", () => sthm(@grouptheory.thm("group_setmul")))
   log.attempt("GROUP_SETINV_AS_IMAGE", () => {
-    sthm(@grouptheory.group_setinv_as_image())
+    sthm(@grouptheory.thm("GROUP_SETINV_AS_IMAGE"))
   })
   log.attempt("SUBGROUP_OF_SETWISE", () => {
-    sthm(@grouptheory.subgroup_of_setwise())
+    sthm(@grouptheory.thm("SUBGROUP_OF_SETWISE"))
   })
   log.attempt("FINITE_SUBGROUP_OF_SETWISE", () => {
-    sthm(@grouptheory.finite_subgroup_of_setwise())
+    sthm(@grouptheory.thm("FINITE_SUBGROUP_OF_SETWISE"))
   })
   log.attempt("OPPOSITE_GROUP_SETINV", () => {
-    sthm(@grouptheory.opposite_group_setinv())
+    sthm(@grouptheory.thm("OPPOSITE_GROUP_SETINV"))
   })
   log.attempt("OPPOSITE_GROUP_SETMUL", () => {
-    sthm(@grouptheory.opposite_group_setmul())
+    sthm(@grouptheory.thm("OPPOSITE_GROUP_SETMUL"))
   })
   log.attempt("GROUP_SETINV_EQ_EMPTY", () => {
-    sthm(@grouptheory.group_setinv_eq_empty())
+    sthm(@grouptheory.thm("GROUP_SETINV_EQ_EMPTY"))
   })
   log.attempt("GROUP_SETMUL_EQ_EMPTY", () => {
-    sthm(@grouptheory.group_setmul_eq_empty())
+    sthm(@grouptheory.thm("GROUP_SETMUL_EQ_EMPTY"))
   })
   log.attempt("GROUP_SETMUL_EMPTY", () => {
-    sthm(@grouptheory.group_setmul_empty())
+    sthm(@grouptheory.thm("GROUP_SETMUL_EMPTY"))
   })
-  log.attempt("GROUP_SETINV_MONO", () => sthm(@grouptheory.group_setinv_mono()))
-  log.attempt("GROUP_SETMUL_MONO", () => sthm(@grouptheory.group_setmul_mono()))
+  log.attempt("GROUP_SETINV_MONO", () => sthm(@grouptheory.thm("GROUP_SETINV_MONO")))
+  log.attempt("GROUP_SETMUL_MONO", () => sthm(@grouptheory.thm("GROUP_SETMUL_MONO")))
   log.attempt("GROUP_SETMUL_INC_GEN", () => {
-    sthm(@grouptheory.group_setmul_inc_gen())
+    sthm(@grouptheory.thm("GROUP_SETMUL_INC_GEN"))
   })
-  log.attempt("GROUP_SETMUL_INC", () => sthm(@grouptheory.group_setmul_inc()))
+  log.attempt("GROUP_SETMUL_INC", () => sthm(@grouptheory.thm("GROUP_SETMUL_INC")))
   log.attempt("FINITE_GROUP_SETMUL", () => {
-    sthm(@grouptheory.finite_group_setmul())
+    sthm(@grouptheory.thm("FINITE_GROUP_SETMUL"))
   })
   log.attempt("GROUP_SETMUL_SYM_ELEMENTWISE", () => {
-    sthm(@grouptheory.group_setmul_sym_elementwise())
+    sthm(@grouptheory.thm("GROUP_SETMUL_SYM_ELEMENTWISE"))
   })
-  log.attempt("GROUP_SETINV_SING", () => sthm(@grouptheory.group_setinv_sing()))
-  log.attempt("GROUP_SETMUL_SING", () => sthm(@grouptheory.group_setmul_sing()))
-  log.attempt("GROUP_SETINV", () => sthm(@grouptheory.group_setinv_v1()))
-  log.attempt("GROUP_SETMUL", () => sthm(@grouptheory.group_setmul_v1()))
-  log.attempt("GROUP_SETMUL_LID", () => sthm(@grouptheory.group_setmul_lid()))
-  log.attempt("GROUP_SETMUL_RID", () => sthm(@grouptheory.group_setmul_rid()))
+  log.attempt("GROUP_SETINV_SING", () => sthm(@grouptheory.thm("GROUP_SETINV_SING")))
+  log.attempt("GROUP_SETMUL_SING", () => sthm(@grouptheory.thm("GROUP_SETMUL_SING")))
+  log.attempt("GROUP_SETINV", () => sthm(@grouptheory.thm("GROUP_SETINV")))
+  log.attempt("GROUP_SETMUL", () => sthm(@grouptheory.thm("GROUP_SETMUL")))
+  log.attempt("GROUP_SETMUL_LID", () => sthm(@grouptheory.thm("GROUP_SETMUL_LID")))
+  log.attempt("GROUP_SETMUL_RID", () => sthm(@grouptheory.thm("GROUP_SETMUL_RID")))
   log.attempt("GROUP_SETMUL_ASSOC", () => {
-    sthm(@grouptheory.group_setmul_assoc())
+    sthm(@grouptheory.thm("GROUP_SETMUL_ASSOC"))
   })
-  log.attempt("GROUP_SETMUL_SYM", () => sthm(@grouptheory.group_setmul_sym()))
+  log.attempt("GROUP_SETMUL_SYM", () => sthm(@grouptheory.thm("GROUP_SETMUL_SYM")))
   log.attempt("GROUP_SETINV_SUBGROUP", () => {
-    sthm(@grouptheory.group_setinv_subgroup())
+    sthm(@grouptheory.thm("GROUP_SETINV_SUBGROUP"))
   })
   log.attempt("GROUP_SETMUL_LSUBSET", () => {
-    sthm(@grouptheory.group_setmul_lsubset())
+    sthm(@grouptheory.thm("GROUP_SETMUL_LSUBSET"))
   })
   log.attempt("GROUP_SETMUL_RSUBSET", () => {
-    sthm(@grouptheory.group_setmul_rsubset())
+    sthm(@grouptheory.thm("GROUP_SETMUL_RSUBSET"))
   })
   log.attempt("GROUP_SETMUL_LSUBSET_EQ", () => {
-    sthm(@grouptheory.group_setmul_lsubset_eq())
+    sthm(@grouptheory.thm("GROUP_SETMUL_LSUBSET_EQ"))
   })
   log.attempt("GROUP_SETMUL_RSUBSET_EQ", () => {
-    sthm(@grouptheory.group_setmul_rsubset_eq())
+    sthm(@grouptheory.thm("GROUP_SETMUL_RSUBSET_EQ"))
   })
   log.attempt("IMAGE_GROUP_CONJUGATION", () => {
-    sthm(@grouptheory.image_group_conjugation())
+    sthm(@grouptheory.thm("IMAGE_GROUP_CONJUGATION"))
   })
   log.attempt("IMAGE_GROUP_CONJUGATION_EQ", () => {
-    sthm(@grouptheory.image_group_conjugation_eq())
+    sthm(@grouptheory.thm("IMAGE_GROUP_CONJUGATION_EQ"))
   })
   log.attempt("GROUP_SETMUL_SUBGROUP", () => {
-    sthm(@grouptheory.group_setmul_subgroup())
+    sthm(@grouptheory.thm("GROUP_SETMUL_SUBGROUP"))
   })
   log.attempt("GROUP_SETMUL_LCANCEL", () => {
-    sthm(@grouptheory.group_setmul_lcancel())
+    sthm(@grouptheory.thm("GROUP_SETMUL_LCANCEL"))
   })
   log.attempt("GROUP_SETMUL_RCANCEL", () => {
-    sthm(@grouptheory.group_setmul_rcancel())
+    sthm(@grouptheory.thm("GROUP_SETMUL_RCANCEL"))
   })
   log.attempt("GROUP_SETMUL_LCANCEL_SET", () => {
-    sthm(@grouptheory.group_setmul_lcancel_set())
+    sthm(@grouptheory.thm("GROUP_SETMUL_LCANCEL_SET"))
   })
   log.attempt("GROUP_SETMUL_RCANCEL_SET", () => {
-    sthm(@grouptheory.group_setmul_rcancel_set())
+    sthm(@grouptheory.thm("GROUP_SETMUL_RCANCEL_SET"))
   })
   log.attempt("SUBGROUP_SETMUL_EQ", () => {
-    sthm(@grouptheory.subgroup_setmul_eq())
+    sthm(@grouptheory.thm("SUBGROUP_SETMUL_EQ"))
   })
-  log.attempt("SUBGROUP_SETMUL", () => sthm(@grouptheory.subgroup_setmul()))
+  log.attempt("SUBGROUP_SETMUL", () => sthm(@grouptheory.thm("SUBGROUP_SETMUL")))
   log.attempt("SUBGROUP_GENERATED_SETMUL", () => {
-    sthm(@grouptheory.subgroup_generated_setmul())
+    sthm(@grouptheory.thm("SUBGROUP_GENERATED_SETMUL"))
   })
   log.attempt("CARRIER_SUBGROUP_GENERATED_UNION", () => {
-    sthm(@grouptheory.carrier_subgroup_generated_union())
+    sthm(@grouptheory.thm("CARRIER_SUBGROUP_GENERATED_UNION"))
   })
-  log.attempt("group_action", () => sthm(@grouptheory.group_action()))
-  log.attempt("GROUP_ACTION_ALT", () => sthm(@grouptheory.group_action_alt()))
-  log.attempt("GROUP_ACTION_MUL", () => sthm(@grouptheory.group_action_mul()))
-  log.attempt("GROUP_ACTION_LINV", () => sthm(@grouptheory.group_action_linv()))
-  log.attempt("GROUP_ACTION_RINV", () => sthm(@grouptheory.group_action_rinv()))
+  log.attempt("group_action", () => sthm(@grouptheory.thm("group_action")))
+  log.attempt("GROUP_ACTION_ALT", () => sthm(@grouptheory.thm("GROUP_ACTION_ALT")))
+  log.attempt("GROUP_ACTION_MUL", () => sthm(@grouptheory.thm("GROUP_ACTION_MUL")))
+  log.attempt("GROUP_ACTION_LINV", () => sthm(@grouptheory.thm("GROUP_ACTION_LINV")))
+  log.attempt("GROUP_ACTION_RINV", () => sthm(@grouptheory.thm("GROUP_ACTION_RINV")))
   log.attempt("GROUP_ACTION_BIJECTIVE", () => {
-    sthm(@grouptheory.group_action_bijective())
+    sthm(@grouptheory.thm("GROUP_ACTION_BIJECTIVE"))
   })
   log.attempt("GROUP_ACTION_SURJECTIVE", () => {
-    sthm(@grouptheory.group_action_surjective())
+    sthm(@grouptheory.thm("GROUP_ACTION_SURJECTIVE"))
   })
   log.attempt("GROUP_ACTION_INJECTIVE", () => {
-    sthm(@grouptheory.group_action_injective())
+    sthm(@grouptheory.thm("GROUP_ACTION_INJECTIVE"))
   })
   log.attempt("GROUP_ACTION_ON_SUBSET", () => {
-    sthm(@grouptheory.group_action_on_subset())
+    sthm(@grouptheory.thm("GROUP_ACTION_ON_SUBSET"))
   })
   log.attempt("GROUP_ACTION_FROM_SUBGROUP", () => {
-    sthm(@grouptheory.group_action_from_subgroup())
+    sthm(@grouptheory.thm("GROUP_ACTION_FROM_SUBGROUP"))
   })
   log.attempt("GROUP_ACTIONS_EQ_ON_GENERATORS", () => {
-    sthm(@grouptheory.group_actions_eq_on_generators())
+    sthm(@grouptheory.thm("GROUP_ACTIONS_EQ_ON_GENERATORS"))
   })
   log.attempt("GROUP_ACTION_IMAGE", () => {
-    sthm(@grouptheory.group_action_image())
+    sthm(@grouptheory.thm("GROUP_ACTION_IMAGE"))
   })
   log.attempt("GROUP_ACTION_IMAGE_SIZED", () => {
-    sthm(@grouptheory.group_action_image_sized())
+    sthm(@grouptheory.thm("GROUP_ACTION_IMAGE_SIZED"))
   })
-  log.attempt("group_stabilizer", () => sthm(@grouptheory.group_stabilizer()))
+  log.attempt("group_stabilizer", () => sthm(@grouptheory.thm("group_stabilizer")))
   log.attempt("GROUP_STABILIZER_SUBSET_CARRIER", () => {
-    sthm(@grouptheory.group_stabilizer_subset_carrier())
+    sthm(@grouptheory.thm("GROUP_STABILIZER_SUBSET_CARRIER"))
   })
   log.attempt("FINITE_GROUP_STABILIZER", () => {
-    sthm(@grouptheory.finite_group_stabilizer())
+    sthm(@grouptheory.thm("FINITE_GROUP_STABILIZER"))
   })
   log.attempt("SUBGROUP_OF_GROUP_STABILIZER", () => {
-    sthm(@grouptheory.subgroup_of_group_stabilizer())
+    sthm(@grouptheory.thm("SUBGROUP_OF_GROUP_STABILIZER"))
   })
   log.attempt("GROUP_STABILIZER_NONEMPTY", () => {
-    sthm(@grouptheory.group_stabilizer_nonempty())
+    sthm(@grouptheory.thm("GROUP_STABILIZER_NONEMPTY"))
   })
   log.attempt("GROUP_STABILIZER_SUBGROUP_GENERATED", () => {
-    sthm(@grouptheory.group_stabilizer_subgroup_generated())
+    sthm(@grouptheory.thm("GROUP_STABILIZER_SUBGROUP_GENERATED"))
   })
   log.attempt("GROUP_STABILIZER_ON_SUBGROUP", () => {
-    sthm(@grouptheory.group_stabilizer_on_subgroup())
+    sthm(@grouptheory.thm("GROUP_STABILIZER_ON_SUBGROUP"))
   })
   log.attempt("GROUP_ACTION_KERNEL_POINTWISE", () => {
-    sthm(@grouptheory.group_action_kernel_pointwise())
+    sthm(@grouptheory.thm("GROUP_ACTION_KERNEL_POINTWISE"))
   })
-  log.attempt("GROUP_ACTION_EQ", () => sthm(@grouptheory.group_action_eq()))
+  log.attempt("GROUP_ACTION_EQ", () => sthm(@grouptheory.thm("GROUP_ACTION_EQ")))
   log.attempt("GROUP_ACTION_FIBRES", () => {
-    sthm(@grouptheory.group_action_fibres())
+    sthm(@grouptheory.thm("GROUP_ACTION_FIBRES"))
   })
-  log.attempt("group_orbit", () => sthm(@grouptheory.group_orbit()))
+  log.attempt("group_orbit", () => sthm(@grouptheory.thm("group_orbit")))
   log.attempt("GROUP_ORBIT_IN_SET", () => {
-    sthm(@grouptheory.group_orbit_in_set())
+    sthm(@grouptheory.thm("GROUP_ORBIT_IN_SET"))
   })
-  log.attempt("IN_GROUP_ORBIT", () => sthm(@grouptheory.in_group_orbit()))
-  log.attempt("GROUP_ORBIT", () => sthm(@grouptheory.group_orbit_v1()))
+  log.attempt("IN_GROUP_ORBIT", () => sthm(@grouptheory.thm("IN_GROUP_ORBIT")))
+  log.attempt("GROUP_ORBIT", () => sthm(@grouptheory.thm("GROUP_ORBIT")))
   log.attempt("GROUP_ORBIT_SUBSET", () => {
-    sthm(@grouptheory.group_orbit_subset())
+    sthm(@grouptheory.thm("GROUP_ORBIT_SUBSET"))
   })
   log.attempt("GROUP_ORBIT_ON_SUBSET", () => {
-    sthm(@grouptheory.group_orbit_on_subset())
+    sthm(@grouptheory.thm("GROUP_ORBIT_ON_SUBSET"))
   })
   log.attempt("FINITE_GROUP_ORBIT", () => {
-    sthm(@grouptheory.finite_group_orbit())
+    sthm(@grouptheory.thm("FINITE_GROUP_ORBIT"))
   })
   log.attempt("GROUP_ORBIT_REFL_EQ", () => {
-    sthm(@grouptheory.group_orbit_refl_eq())
+    sthm(@grouptheory.thm("GROUP_ORBIT_REFL_EQ"))
   })
-  log.attempt("GROUP_ORBIT_REFL", () => sthm(@grouptheory.group_orbit_refl()))
+  log.attempt("GROUP_ORBIT_REFL", () => sthm(@grouptheory.thm("GROUP_ORBIT_REFL")))
   log.attempt("IN_GROUP_ORBIT_SELF", () => {
-    sthm(@grouptheory.in_group_orbit_self())
+    sthm(@grouptheory.thm("IN_GROUP_ORBIT_SELF"))
   })
-  log.attempt("GROUP_ORBIT_EMPTY", () => sthm(@grouptheory.group_orbit_empty()))
+  log.attempt("GROUP_ORBIT_EMPTY", () => sthm(@grouptheory.thm("GROUP_ORBIT_EMPTY")))
   log.attempt("GROUP_ORBIT_EQ_EMPTY", () => {
-    sthm(@grouptheory.group_orbit_eq_empty())
+    sthm(@grouptheory.thm("GROUP_ORBIT_EQ_EMPTY"))
   })
   log.attempt("GROUP_ORBIT_SYM_EQ", () => {
-    sthm(@grouptheory.group_orbit_sym_eq())
+    sthm(@grouptheory.thm("GROUP_ORBIT_SYM_EQ"))
   })
-  log.attempt("GROUP_ORBIT_SYM", () => sthm(@grouptheory.group_orbit_sym()))
-  log.attempt("GROUP_ORBIT_TRANS", () => sthm(@grouptheory.group_orbit_trans()))
-  log.attempt("GROUP_ORBIT_EQ", () => sthm(@grouptheory.group_orbit_eq()))
+  log.attempt("GROUP_ORBIT_SYM", () => sthm(@grouptheory.thm("GROUP_ORBIT_SYM")))
+  log.attempt("GROUP_ORBIT_TRANS", () => sthm(@grouptheory.thm("GROUP_ORBIT_TRANS")))
+  log.attempt("GROUP_ORBIT_EQ", () => sthm(@grouptheory.thm("GROUP_ORBIT_EQ")))
   log.attempt("CLOSED_GROUP_ORBIT", () => {
-    sthm(@grouptheory.closed_group_orbit())
+    sthm(@grouptheory.thm("CLOSED_GROUP_ORBIT"))
   })
   log.attempt("GROUP_ORBIT_EQ_SING", () => {
-    sthm(@grouptheory.group_orbit_eq_sing())
+    sthm(@grouptheory.thm("GROUP_ORBIT_EQ_SING"))
   })
   log.attempt("GROUP_ORBIT_EQ_SING_SELF", () => {
-    sthm(@grouptheory.group_orbit_eq_sing_self())
+    sthm(@grouptheory.thm("GROUP_ORBIT_EQ_SING_SELF"))
   })
   log.attempt("GROUP_ORBIT_HAS_SIZE_1", () => {
-    sthm(@grouptheory.group_orbit_has_size_1())
+    sthm(@grouptheory.thm("GROUP_ORBIT_HAS_SIZE_1"))
   })
   log.attempt("GROUP_ACTION_INVARIANT_SUBSET", () => {
-    sthm(@grouptheory.group_action_invariant_subset())
+    sthm(@grouptheory.thm("GROUP_ACTION_INVARIANT_SUBSET"))
   })
   log.attempt("GROUP_ACTION_CLOSED", () => {
-    sthm(@grouptheory.group_action_closed())
+    sthm(@grouptheory.thm("GROUP_ACTION_CLOSED"))
   })
   log.attempt("GROUP_ACTION_INVARIANT", () => {
-    sthm(@grouptheory.group_action_invariant())
+    sthm(@grouptheory.thm("GROUP_ACTION_INVARIANT"))
   })
   log.attempt("INVARIANT_GROUP_ORBIT", () => {
-    sthm(@grouptheory.invariant_group_orbit())
+    sthm(@grouptheory.thm("INVARIANT_GROUP_ORBIT"))
   })
   log.attempt("SUBSET_GROUP_ORBIT_CLOSED", () => {
-    sthm(@grouptheory.subset_group_orbit_closed())
+    sthm(@grouptheory.thm("SUBSET_GROUP_ORBIT_CLOSED"))
   })
   log.attempt("SUBSET_GROUP_ORBIT_INVARIANT", () => {
-    sthm(@grouptheory.subset_group_orbit_invariant())
+    sthm(@grouptheory.thm("SUBSET_GROUP_ORBIT_INVARIANT"))
   })
-  log.attempt("GROUP_ORBITS_EQ", () => sthm(@grouptheory.group_orbits_eq()))
+  log.attempt("GROUP_ORBITS_EQ", () => sthm(@grouptheory.thm("GROUP_ORBITS_EQ")))
   log.attempt("DISJOINT_GROUP_ORBITS", () => {
-    sthm(@grouptheory.disjoint_group_orbits())
+    sthm(@grouptheory.thm("DISJOINT_GROUP_ORBITS"))
   })
   log.attempt("PAIRWISE_DISJOINT_GROUP_ORBITS", () => {
-    sthm(@grouptheory.pairwise_disjoint_group_orbits())
+    sthm(@grouptheory.thm("PAIRWISE_DISJOINT_GROUP_ORBITS"))
   })
   log.attempt("UNIONS_GROUP_ORBITS_CLOSED", () => {
-    sthm(@grouptheory.unions_group_orbits_closed())
+    sthm(@grouptheory.thm("UNIONS_GROUP_ORBITS_CLOSED"))
   })
   log.attempt("UNIONS_GROUP_ORBITS_INVARIANT", () => {
-    sthm(@grouptheory.unions_group_orbits_invariant())
+    sthm(@grouptheory.thm("UNIONS_GROUP_ORBITS_INVARIANT"))
   })
   log.attempt("UNIONS_GROUP_ORBITS", () => {
-    sthm(@grouptheory.unions_group_orbits())
+    sthm(@grouptheory.thm("UNIONS_GROUP_ORBITS"))
   })
   log.attempt("NSUM_CARD_GROUP_ORBITS", () => {
-    sthm(@grouptheory.nsum_card_group_orbits())
+    sthm(@grouptheory.thm("NSUM_CARD_GROUP_ORBITS"))
   })
   log.attempt("ORBIT_STABILIZER_MUL_GEN", () => {
-    sthm(@grouptheory.orbit_stabilizer_mul_gen())
+    sthm(@grouptheory.thm("ORBIT_STABILIZER_MUL_GEN"))
   })
   log.attempt("ORBIT_STABILIZER_MUL", () => {
-    sthm(@grouptheory.orbit_stabilizer_mul())
+    sthm(@grouptheory.thm("ORBIT_STABILIZER_MUL"))
   })
   log.attempt("CARD_GROUP_ORBIT_DIVIDES", () => {
-    sthm(@grouptheory.card_group_orbit_divides())
+    sthm(@grouptheory.thm("CARD_GROUP_ORBIT_DIVIDES"))
   })
   log.attempt("CARD_GROUP_STABILIZER_DIVIDES", () => {
-    sthm(@grouptheory.card_group_stabilizer_divides())
+    sthm(@grouptheory.thm("CARD_GROUP_STABILIZER_DIVIDES"))
   })
   log.attempt("GROUP_STABILIZER_OF_ACTION", () => {
-    sthm(@grouptheory.group_stabilizer_of_action())
+    sthm(@grouptheory.thm("GROUP_STABILIZER_OF_ACTION"))
   })
   log.attempt("GROUP_ACTION_SUBGROUP_TRANSLATION", () => {
-    sthm(@grouptheory.group_action_subgroup_translation())
+    sthm(@grouptheory.thm("GROUP_ACTION_SUBGROUP_TRANSLATION"))
   })
   log.attempt("GROUP_STABILIZER_SUBGROUP_TRANSLATION", () => {
-    sthm(@grouptheory.group_stabilizer_subgroup_translation())
+    sthm(@grouptheory.thm("GROUP_STABILIZER_SUBGROUP_TRANSLATION"))
   })
   log.attempt("GROUP_ACTION_GROUP_TRANSLATION", () => {
-    sthm(@grouptheory.group_action_group_translation())
+    sthm(@grouptheory.thm("GROUP_ACTION_GROUP_TRANSLATION"))
   })
   log.attempt("GROUP_STABILIZER_GROUP_TRANSLATION", () => {
-    sthm(@grouptheory.group_stabilizer_group_translation())
+    sthm(@grouptheory.thm("GROUP_STABILIZER_GROUP_TRANSLATION"))
   })
   log.attempt("GROUP_ACTION_SUBSET_TRANSLATION", () => {
-    sthm(@grouptheory.group_action_subset_translation())
+    sthm(@grouptheory.thm("GROUP_ACTION_SUBSET_TRANSLATION"))
   })
   log.attempt("GROUP_ACTION_CONJUGATION", () => {
-    sthm(@grouptheory.group_action_conjugation())
+    sthm(@grouptheory.thm("GROUP_ACTION_CONJUGATION"))
   })
   log.attempt("CARD_GROUP_SETMUL_GEN", () => {
-    sthm(@grouptheory.card_group_setmul_gen())
+    sthm(@grouptheory.thm("CARD_GROUP_SETMUL_GEN"))
   })
   log.attempt("CARD_GROUP_SETMUL_MUL", () => {
-    sthm(@grouptheory.card_group_setmul_mul())
+    sthm(@grouptheory.thm("CARD_GROUP_SETMUL_MUL"))
   })
-  log.attempt("CARD_GROUP_SETMUL", () => sthm(@grouptheory.card_group_setmul()))
+  log.attempt("CARD_GROUP_SETMUL", () => sthm(@grouptheory.thm("CARD_GROUP_SETMUL")))
   log.attempt("CARD_GROUP_SETMUL_DIVIDES", () => {
-    sthm(@grouptheory.card_group_setmul_divides())
+    sthm(@grouptheory.thm("CARD_GROUP_SETMUL_DIVIDES"))
   })
   log.attempt("GROUP_ORBIT_COMMON_DIVISOR", () => {
-    sthm(@grouptheory.group_orbit_common_divisor())
+    sthm(@grouptheory.thm("GROUP_ORBIT_COMMON_DIVISOR"))
   })
   log.attempt("GROUP_ORBIT_COMMON_INDEX", () => {
-    sthm(@grouptheory.group_orbit_common_index())
+    sthm(@grouptheory.thm("GROUP_ORBIT_COMMON_INDEX"))
   })
-  log.attempt("right_coset", () => sthm(@grouptheory.right_coset()))
-  log.attempt("left_coset", () => sthm(@grouptheory.left_coset()))
+  log.attempt("right_coset", () => sthm(@grouptheory.thm("right_coset")))
+  log.attempt("left_coset", () => sthm(@grouptheory.thm("left_coset")))
   log.attempt("LEFT_COSET_AS_IMAGE", () => {
-    sthm(@grouptheory.left_coset_as_image())
+    sthm(@grouptheory.thm("LEFT_COSET_AS_IMAGE"))
   })
-  log.attempt("RIGHT_COSET", () => sthm(@grouptheory.right_coset_v1()))
-  log.attempt("LEFT_COSET", () => sthm(@grouptheory.left_coset_v1()))
-  log.attempt("IN_RIGHT_COSET", () => sthm(@grouptheory.in_right_coset()))
-  log.attempt("IN_LEFT_COSET", () => sthm(@grouptheory.in_left_coset()))
+  log.attempt("RIGHT_COSET", () => sthm(@grouptheory.thm("RIGHT_COSET")))
+  log.attempt("LEFT_COSET", () => sthm(@grouptheory.thm("LEFT_COSET")))
+  log.attempt("IN_RIGHT_COSET", () => sthm(@grouptheory.thm("IN_RIGHT_COSET")))
+  log.attempt("IN_LEFT_COSET", () => sthm(@grouptheory.thm("IN_LEFT_COSET")))
   log.attempt("IN_RIGHT_COSET_INV", () => {
-    sthm(@grouptheory.in_right_coset_inv())
+    sthm(@grouptheory.thm("IN_RIGHT_COSET_INV"))
   })
-  log.attempt("IN_LEFT_COSET_INV", () => sthm(@grouptheory.in_left_coset_inv()))
+  log.attempt("IN_LEFT_COSET_INV", () => sthm(@grouptheory.thm("IN_LEFT_COSET_INV")))
   log.attempt("GROUP_SETINV_LEFT_COSET_GEN", () => {
-    sthm(@grouptheory.group_setinv_left_coset_gen())
+    sthm(@grouptheory.thm("GROUP_SETINV_LEFT_COSET_GEN"))
   })
   log.attempt("GROUP_SETINV_RIGHT_COSET_GEN", () => {
-    sthm(@grouptheory.group_setinv_right_coset_gen())
+    sthm(@grouptheory.thm("GROUP_SETINV_RIGHT_COSET_GEN"))
   })
   log.attempt("RIGHT_COSET_OPPOSITE_GROUP", () => {
-    sthm(@grouptheory.right_coset_opposite_group())
+    sthm(@grouptheory.thm("RIGHT_COSET_OPPOSITE_GROUP"))
   })
   log.attempt("LEFT_COSET_OPPOSITE_GROUP", () => {
-    sthm(@grouptheory.left_coset_opposite_group())
+    sthm(@grouptheory.thm("LEFT_COSET_OPPOSITE_GROUP"))
   })
   log.attempt("GROUP_CONJUGATION_RIGHT_COSET", () => {
-    sthm(@grouptheory.group_conjugation_right_coset())
+    sthm(@grouptheory.thm("GROUP_CONJUGATION_RIGHT_COSET"))
   })
   log.attempt("RIGHT_COSET_GROUP_CONJUGATION", () => {
-    sthm(@grouptheory.right_coset_group_conjugation())
+    sthm(@grouptheory.thm("RIGHT_COSET_GROUP_CONJUGATION"))
   })
   log.attempt("LEFT_COSET_LEFT_COSET", () => {
-    sthm(@grouptheory.left_coset_left_coset())
+    sthm(@grouptheory.thm("LEFT_COSET_LEFT_COSET"))
   })
   log.attempt("RIGHT_COSET_RIGHT_COSET", () => {
-    sthm(@grouptheory.right_coset_right_coset())
+    sthm(@grouptheory.thm("RIGHT_COSET_RIGHT_COSET"))
   })
-  log.attempt("RIGHT_COSET_ID", () => sthm(@grouptheory.right_coset_id()))
-  log.attempt("LEFT_COSET_ID", () => sthm(@grouptheory.left_coset_id()))
+  log.attempt("RIGHT_COSET_ID", () => sthm(@grouptheory.thm("RIGHT_COSET_ID")))
+  log.attempt("LEFT_COSET_ID", () => sthm(@grouptheory.thm("LEFT_COSET_ID")))
   log.attempt("LEFT_COSET_TRIVIAL", () => {
-    sthm(@grouptheory.left_coset_trivial())
+    sthm(@grouptheory.thm("LEFT_COSET_TRIVIAL"))
   })
   log.attempt("RIGHT_COSET_TRIVIAL", () => {
-    sthm(@grouptheory.right_coset_trivial())
+    sthm(@grouptheory.thm("RIGHT_COSET_TRIVIAL"))
   })
   log.attempt("LEFT_COSET_CARRIER", () => {
-    sthm(@grouptheory.left_coset_carrier())
+    sthm(@grouptheory.thm("LEFT_COSET_CARRIER"))
   })
   log.attempt("RIGHT_COSET_CARRIER", () => {
-    sthm(@grouptheory.right_coset_carrier())
+    sthm(@grouptheory.thm("RIGHT_COSET_CARRIER"))
   })
-  log.attempt("RIGHT_COSET_EQ", () => sthm(@grouptheory.right_coset_eq()))
-  log.attempt("LEFT_COSET_EQ", () => sthm(@grouptheory.left_coset_eq()))
+  log.attempt("RIGHT_COSET_EQ", () => sthm(@grouptheory.thm("RIGHT_COSET_EQ")))
+  log.attempt("LEFT_COSET_EQ", () => sthm(@grouptheory.thm("LEFT_COSET_EQ")))
   log.attempt("RIGHT_COSET_EQ_SUBGROUP", () => {
-    sthm(@grouptheory.right_coset_eq_subgroup())
+    sthm(@grouptheory.thm("RIGHT_COSET_EQ_SUBGROUP"))
   })
   log.attempt("LEFT_COSET_EQ_SUBGROUP", () => {
-    sthm(@grouptheory.left_coset_eq_subgroup())
+    sthm(@grouptheory.thm("LEFT_COSET_EQ_SUBGROUP"))
   })
   log.attempt("RIGHT_COSET_EQ_EMPTY", () => {
-    sthm(@grouptheory.right_coset_eq_empty())
+    sthm(@grouptheory.thm("RIGHT_COSET_EQ_EMPTY"))
   })
   log.attempt("LEFT_COSET_EQ_EMPTY", () => {
-    sthm(@grouptheory.left_coset_eq_empty())
+    sthm(@grouptheory.thm("LEFT_COSET_EQ_EMPTY"))
   })
   log.attempt("RIGHT_COSET_NONEMPTY", () => {
-    sthm(@grouptheory.right_coset_nonempty())
+    sthm(@grouptheory.thm("RIGHT_COSET_NONEMPTY"))
   })
   log.attempt("LEFT_COSET_NONEMPTY", () => {
-    sthm(@grouptheory.left_coset_nonempty())
+    sthm(@grouptheory.thm("LEFT_COSET_NONEMPTY"))
   })
   log.attempt("IN_RIGHT_COSET_SELF", () => {
-    sthm(@grouptheory.in_right_coset_self())
+    sthm(@grouptheory.thm("IN_RIGHT_COSET_SELF"))
   })
   log.attempt("IN_LEFT_COSET_SELF", () => {
-    sthm(@grouptheory.in_left_coset_self())
+    sthm(@grouptheory.thm("IN_LEFT_COSET_SELF"))
   })
   log.attempt("UNIONS_RIGHT_COSETS", () => {
-    sthm(@grouptheory.unions_right_cosets())
+    sthm(@grouptheory.thm("UNIONS_RIGHT_COSETS"))
   })
   log.attempt("UNIONS_LEFT_COSETS", () => {
-    sthm(@grouptheory.unions_left_cosets())
+    sthm(@grouptheory.thm("UNIONS_LEFT_COSETS"))
   })
-  log.attempt("RIGHT_COSETS_EQ", () => sthm(@grouptheory.right_cosets_eq()))
-  log.attempt("LEFT_COSETS_EQ", () => sthm(@grouptheory.left_cosets_eq()))
+  log.attempt("RIGHT_COSETS_EQ", () => sthm(@grouptheory.thm("RIGHT_COSETS_EQ")))
+  log.attempt("LEFT_COSETS_EQ", () => sthm(@grouptheory.thm("LEFT_COSETS_EQ")))
   log.attempt("DISJOINT_RIGHT_COSETS", () => {
-    sthm(@grouptheory.disjoint_right_cosets())
+    sthm(@grouptheory.thm("DISJOINT_RIGHT_COSETS"))
   })
   log.attempt("DISJOINT_LEFT_COSETS", () => {
-    sthm(@grouptheory.disjoint_left_cosets())
+    sthm(@grouptheory.thm("DISJOINT_LEFT_COSETS"))
   })
   log.attempt("PAIRWISE_DISJOINT_RIGHT_COSETS", () => {
-    sthm(@grouptheory.pairwise_disjoint_right_cosets())
+    sthm(@grouptheory.thm("PAIRWISE_DISJOINT_RIGHT_COSETS"))
   })
   log.attempt("PAIRWISE_DISJOINT_LEFT_COSETS", () => {
-    sthm(@grouptheory.pairwise_disjoint_left_cosets())
+    sthm(@grouptheory.thm("PAIRWISE_DISJOINT_LEFT_COSETS"))
   })
   log.attempt("IMAGE_RIGHT_COSET_SWITCH", () => {
-    sthm(@grouptheory.image_right_coset_switch())
+    sthm(@grouptheory.thm("IMAGE_RIGHT_COSET_SWITCH"))
   })
   log.attempt("IMAGE_LEFT_COSET_SWITCH", () => {
-    sthm(@grouptheory.image_left_coset_switch())
+    sthm(@grouptheory.thm("IMAGE_LEFT_COSET_SWITCH"))
   })
   log.attempt("CARD_EQ_LEFT_RIGHT_COSETS", () => {
-    sthm(@grouptheory.card_eq_left_right_cosets())
+    sthm(@grouptheory.thm("CARD_EQ_LEFT_RIGHT_COSETS"))
   })
   log.attempt("HAS_SIZE_LEFT_RIGHT_COSETS", () => {
-    sthm(@grouptheory.has_size_left_right_cosets())
+    sthm(@grouptheory.thm("HAS_SIZE_LEFT_RIGHT_COSETS"))
   })
   log.attempt("CARD_EQ_RIGHT_COSETS", () => {
-    sthm(@grouptheory.card_eq_right_cosets())
+    sthm(@grouptheory.thm("CARD_EQ_RIGHT_COSETS"))
   })
   log.attempt("GROUP_ID_IN_LEFT_COSET_GEN", () => {
-    sthm(@grouptheory.group_id_in_left_coset_gen())
+    sthm(@grouptheory.thm("GROUP_ID_IN_LEFT_COSET_GEN"))
   })
   log.attempt("GROUP_ID_IN_LEFT_COSET", () => {
-    sthm(@grouptheory.group_id_in_left_coset())
+    sthm(@grouptheory.thm("GROUP_ID_IN_LEFT_COSET"))
   })
   log.attempt("SUBGROUP_OF_LEFT_COSET", () => {
-    sthm(@grouptheory.subgroup_of_left_coset())
+    sthm(@grouptheory.thm("SUBGROUP_OF_LEFT_COSET"))
   })
   log.attempt("GROUP_ID_IN_RIGHT_COSET_GEN", () => {
-    sthm(@grouptheory.group_id_in_right_coset_gen())
+    sthm(@grouptheory.thm("GROUP_ID_IN_RIGHT_COSET_GEN"))
   })
   log.attempt("GROUP_ID_IN_RIGHT_COSET", () => {
-    sthm(@grouptheory.group_id_in_right_coset())
+    sthm(@grouptheory.thm("GROUP_ID_IN_RIGHT_COSET"))
   })
   log.attempt("SUBGROUP_OF_RIGHT_COSET", () => {
-    sthm(@grouptheory.subgroup_of_right_coset())
+    sthm(@grouptheory.thm("SUBGROUP_OF_RIGHT_COSET"))
   })
   log.attempt("CARD_EQ_LEFT_COSETS", () => {
-    sthm(@grouptheory.card_eq_left_cosets())
+    sthm(@grouptheory.thm("CARD_EQ_LEFT_COSETS"))
   })
   log.attempt("CARD_EQ_RIGHT_COSET_SUBGROUP", () => {
-    sthm(@grouptheory.card_eq_right_coset_subgroup())
+    sthm(@grouptheory.thm("CARD_EQ_RIGHT_COSET_SUBGROUP"))
   })
   log.attempt("CARD_EQ_LEFT_COSET_SUBGROUP", () => {
-    sthm(@grouptheory.card_eq_left_coset_subgroup())
+    sthm(@grouptheory.thm("CARD_EQ_LEFT_COSET_SUBGROUP"))
   })
   log.attempt("GROUP_ORBIT_SUBGROUP_TRANSLATION", () => {
-    sthm(@grouptheory.group_orbit_subgroup_translation())
+    sthm(@grouptheory.thm("GROUP_ORBIT_SUBGROUP_TRANSLATION"))
   })
   log.attempt("GROUP_ORBIT_GROUP_TRANSLATION", () => {
-    sthm(@grouptheory.group_orbit_group_translation())
+    sthm(@grouptheory.thm("GROUP_ORBIT_GROUP_TRANSLATION"))
   })
   log.attempt("ORBIT_STABILIZER_GEN", () => {
-    sthm(@grouptheory.orbit_stabilizer_gen())
+    sthm(@grouptheory.thm("ORBIT_STABILIZER_GEN"))
   })
-  log.attempt("ORBIT_STABILIZER", () => sthm(@grouptheory.orbit_stabilizer()))
+  log.attempt("ORBIT_STABILIZER", () => sthm(@grouptheory.thm("ORBIT_STABILIZER")))
   log.attempt("GROUP_ACTION_LEFT_COSET_MULTIPLICATION", () => {
-    sthm(@grouptheory.group_action_left_coset_multiplication())
+    sthm(@grouptheory.thm("GROUP_ACTION_LEFT_COSET_MULTIPLICATION"))
   })
   log.attempt("GROUP_ORBIT_LEFT_COSET_MULTIPLICATION", () => {
-    sthm(@grouptheory.group_orbit_left_coset_multiplication())
+    sthm(@grouptheory.thm("GROUP_ORBIT_LEFT_COSET_MULTIPLICATION"))
   })
   log.attempt("GROUP_STABILIZER_LEFT_COSET_MULTIPLICATION", () => {
-    sthm(@grouptheory.group_stabilizer_left_coset_multiplication())
+    sthm(@grouptheory.thm("GROUP_STABILIZER_LEFT_COSET_MULTIPLICATION"))
   })
   log.attempt("GROUP_ORBIT_LEFT_COSET_MULTIPLICATION_ID", () => {
-    sthm(@grouptheory.group_orbit_left_coset_multiplication_id())
+    sthm(@grouptheory.thm("GROUP_ORBIT_LEFT_COSET_MULTIPLICATION_ID"))
   })
   log.attempt("GROUP_STABILIZER_LEFT_COSET_MULTIPLICATION_ID", () => {
-    sthm(@grouptheory.group_stabilizer_left_coset_multiplication_id())
+    sthm(@grouptheory.thm("GROUP_STABILIZER_LEFT_COSET_MULTIPLICATION_ID"))
   })
   log.attempt("LAGRANGE_THEOREM_LEFT_GEN", () => {
-    sthm(@grouptheory.lagrange_theorem_left_gen())
+    sthm(@grouptheory.thm("LAGRANGE_THEOREM_LEFT_GEN"))
   })
   log.attempt("LAGRANGE_THEOREM_RIGHT_GEN", () => {
-    sthm(@grouptheory.lagrange_theorem_right_gen())
+    sthm(@grouptheory.thm("LAGRANGE_THEOREM_RIGHT_GEN"))
   })
   log.attempt("LAGRANGE_THEOREM_LEFT", () => {
-    sthm(@grouptheory.lagrange_theorem_left())
+    sthm(@grouptheory.thm("LAGRANGE_THEOREM_LEFT"))
   })
   log.attempt("LAGRANGE_THEOREM_RIGHT", () => {
-    sthm(@grouptheory.lagrange_theorem_right())
+    sthm(@grouptheory.thm("LAGRANGE_THEOREM_RIGHT"))
   })
-  log.attempt("LAGRANGE_THEOREM", () => sthm(@grouptheory.lagrange_theorem()))
+  log.attempt("LAGRANGE_THEOREM", () => sthm(@grouptheory.thm("LAGRANGE_THEOREM")))
   log.attempt("CARD_LEFT_COSETS_DIVIDES", () => {
-    sthm(@grouptheory.card_left_cosets_divides())
+    sthm(@grouptheory.thm("CARD_LEFT_COSETS_DIVIDES"))
   })
   log.attempt("CARD_RIGHT_COSETS_DIVIDES", () => {
-    sthm(@grouptheory.card_right_cosets_divides())
+    sthm(@grouptheory.thm("CARD_RIGHT_COSETS_DIVIDES"))
   })
   log.attempt("LAGRANGE_THEOREM_LEFT_DIV", () => {
-    sthm(@grouptheory.lagrange_theorem_left_div())
+    sthm(@grouptheory.thm("LAGRANGE_THEOREM_LEFT_DIV"))
   })
   log.attempt("LAGRANGE_THEOREM_RIGHT_DIV", () => {
-    sthm(@grouptheory.lagrange_theorem_right_div())
+    sthm(@grouptheory.thm("LAGRANGE_THEOREM_RIGHT_DIV"))
   })
   log.attempt("GROUP_SETMUL_PROD_GROUP", () => {
-    sthm(@grouptheory.group_setmul_prod_group())
+    sthm(@grouptheory.thm("GROUP_SETMUL_PROD_GROUP"))
   })
   log.attempt("RIGHT_COSET_PROD_GROUP", () => {
-    sthm(@grouptheory.right_coset_prod_group())
+    sthm(@grouptheory.thm("RIGHT_COSET_PROD_GROUP"))
   })
   log.attempt("LEFT_COSET_PROD_GROUP", () => {
-    sthm(@grouptheory.left_coset_prod_group())
+    sthm(@grouptheory.thm("LEFT_COSET_PROD_GROUP"))
   })
   log.attempt("GROUP_SETMUL_PRODUCT_GROUP", () => {
-    sthm(@grouptheory.group_setmul_product_group())
+    sthm(@grouptheory.thm("GROUP_SETMUL_PRODUCT_GROUP"))
   })
   log.attempt("RIGHT_COSET_PRODUCT_GROUP", () => {
-    sthm(@grouptheory.right_coset_product_group())
+    sthm(@grouptheory.thm("RIGHT_COSET_PRODUCT_GROUP"))
   })
   log.attempt("LEFT_COSET_PRODUCT_GROUP", () => {
-    sthm(@grouptheory.left_coset_product_group())
+    sthm(@grouptheory.thm("LEFT_COSET_PRODUCT_GROUP"))
   })
   log.attempt("GROUP_SETINV_SUBGROUP_GENERATED", () => {
-    sthm(@grouptheory.group_setinv_subgroup_generated())
+    sthm(@grouptheory.thm("GROUP_SETINV_SUBGROUP_GENERATED"))
   })
   log.attempt("GROUP_SETMUL_SUBGROUP_GENERATED", () => {
-    sthm(@grouptheory.group_setmul_subgroup_generated())
+    sthm(@grouptheory.thm("GROUP_SETMUL_SUBGROUP_GENERATED"))
   })
   log.attempt("RIGHT_COSET_SUBGROUP_GENERATED", () => {
-    sthm(@grouptheory.right_coset_subgroup_generated())
+    sthm(@grouptheory.thm("RIGHT_COSET_SUBGROUP_GENERATED"))
   })
   log.attempt("LEFT_COSET_SUBGROUP_GENERATED", () => {
-    sthm(@grouptheory.left_coset_subgroup_generated())
+    sthm(@grouptheory.thm("LEFT_COSET_SUBGROUP_GENERATED"))
   })
   log.attempt("SCHREIER_TRANSVERSAL_LEMMA", () => {
-    sthm(@grouptheory.schreier_transversal_lemma())
+    sthm(@grouptheory.thm("SCHREIER_TRANSVERSAL_LEMMA"))
   })
   log.attempt("normal_subgroup_of", () => {
-    sthm(@grouptheory.normal_subgroup_of())
+    sthm(@grouptheory.thm("normal_subgroup_of"))
   })
   log.attempt("NORMAL_SUBGROUP_IMP_SUBGROUP", () => {
-    sthm(@grouptheory.normal_subgroup_imp_subgroup())
+    sthm(@grouptheory.thm("NORMAL_SUBGROUP_IMP_SUBGROUP"))
   })
   log.attempt("NORMAL_SUBGROUP_OF_IMP_SUBSET", () => {
-    sthm(@grouptheory.normal_subgroup_of_imp_subset())
+    sthm(@grouptheory.thm("NORMAL_SUBGROUP_OF_IMP_SUBSET"))
   })
   log.attempt("NORMAL_SUBGROUP_OF_OPPOSITE_GROUP", () => {
-    sthm(@grouptheory.normal_subgroup_of_opposite_group())
+    sthm(@grouptheory.thm("NORMAL_SUBGROUP_OF_OPPOSITE_GROUP"))
   })
   log.attempt("ABELIAN_GROUP_NORMAL_SUBGROUP", () => {
-    sthm(@grouptheory.abelian_group_normal_subgroup())
+    sthm(@grouptheory.thm("ABELIAN_GROUP_NORMAL_SUBGROUP"))
   })
   log.attempt("NORMAL_SUBGROUP_CONJUGATE_ALT", () => {
-    sthm(@grouptheory.normal_subgroup_conjugate_alt())
+    sthm(@grouptheory.thm("NORMAL_SUBGROUP_CONJUGATE_ALT"))
   })
   log.attempt("NORMAL_SUBGROUP_CONJUGATE_INV", () => {
-    sthm(@grouptheory.normal_subgroup_conjugate_inv())
+    sthm(@grouptheory.thm("NORMAL_SUBGROUP_CONJUGATE_INV"))
   })
   log.attempt("NORMAL_SUBGROUP_CONJUGATION_EQ", () => {
-    sthm(@grouptheory.normal_subgroup_conjugation_eq())
+    sthm(@grouptheory.thm("NORMAL_SUBGROUP_CONJUGATION_EQ"))
   })
   log.attempt("NORMAL_SUBGROUP_CONJUGATION", () => {
-    sthm(@grouptheory.normal_subgroup_conjugation())
+    sthm(@grouptheory.thm("NORMAL_SUBGROUP_CONJUGATION"))
   })
   log.attempt("NORMAL_SUBGROUP_CONJUGATION_SUPERSET", () => {
-    sthm(@grouptheory.normal_subgroup_conjugation_superset())
+    sthm(@grouptheory.thm("NORMAL_SUBGROUP_CONJUGATION_SUPERSET"))
   })
   log.attempt("ABELIAN_GROUP_CONJUGATION", () => {
-    sthm(@grouptheory.abelian_group_conjugation())
+    sthm(@grouptheory.thm("ABELIAN_GROUP_CONJUGATION"))
   })
   log.attempt("NORMAL_SUBGROUP_OF_INTERS", () => {
-    sthm(@grouptheory.normal_subgroup_of_inters())
+    sthm(@grouptheory.thm("NORMAL_SUBGROUP_OF_INTERS"))
   })
   log.attempt("NORMAL_SUBGROUP_OF_INTER", () => {
-    sthm(@grouptheory.normal_subgroup_of_inter())
+    sthm(@grouptheory.thm("NORMAL_SUBGROUP_OF_INTER"))
   })
   log.attempt("NORMAL_SUBGROUP_OF_UNIONS", () => {
-    sthm(@grouptheory.normal_subgroup_of_unions())
+    sthm(@grouptheory.thm("NORMAL_SUBGROUP_OF_UNIONS"))
   })
   log.attempt("NORMAL_SUBGROUP_ACTION_KERNEL", () => {
-    sthm(@grouptheory.normal_subgroup_action_kernel())
+    sthm(@grouptheory.thm("NORMAL_SUBGROUP_ACTION_KERNEL"))
   })
   log.attempt("NORMAL_SUBGROUP_LEFT_EQ_RIGHT_COSETS", () => {
-    sthm(@grouptheory.normal_subgroup_left_eq_right_cosets())
+    sthm(@grouptheory.thm("NORMAL_SUBGROUP_LEFT_EQ_RIGHT_COSETS"))
   })
   log.attempt("NORMAL_SUBGROUP_LEFT_SUBSET_RIGHT_COSETS", () => {
-    sthm(@grouptheory.normal_subgroup_left_subset_right_cosets())
+    sthm(@grouptheory.thm("NORMAL_SUBGROUP_LEFT_SUBSET_RIGHT_COSETS"))
   })
   log.attempt("NORMAL_SUBGROUP_RIGHT_SUBSET_LEFT_COSETS", () => {
-    sthm(@grouptheory.normal_subgroup_right_subset_left_cosets())
+    sthm(@grouptheory.thm("NORMAL_SUBGROUP_RIGHT_SUBSET_LEFT_COSETS"))
   })
   log.attempt("NORMAL_SUBGROUP_MUL_SYM", () => {
-    sthm(@grouptheory.normal_subgroup_mul_sym())
+    sthm(@grouptheory.thm("NORMAL_SUBGROUP_MUL_SYM"))
   })
   log.attempt("TRIVIAL_NORMAL_SUBGROUP_OF", () => {
-    sthm(@grouptheory.trivial_normal_subgroup_of())
+    sthm(@grouptheory.thm("TRIVIAL_NORMAL_SUBGROUP_OF"))
   })
   log.attempt("CARRIER_NORMAL_SUBGROUP_OF", () => {
-    sthm(@grouptheory.carrier_normal_subgroup_of())
+    sthm(@grouptheory.thm("CARRIER_NORMAL_SUBGROUP_OF"))
   })
   log.attempt("GROUP_SETINV_RIGHT_COSET", () => {
-    sthm(@grouptheory.group_setinv_right_coset())
+    sthm(@grouptheory.thm("GROUP_SETINV_RIGHT_COSET"))
   })
   log.attempt("GROUP_SETINV_LEFT_COSET", () => {
-    sthm(@grouptheory.group_setinv_left_coset())
+    sthm(@grouptheory.thm("GROUP_SETINV_LEFT_COSET"))
   })
   log.attempt("GROUP_SETMUL_RIGHT_COSET", () => {
-    sthm(@grouptheory.group_setmul_right_coset())
+    sthm(@grouptheory.thm("GROUP_SETMUL_RIGHT_COSET"))
   })
   log.attempt("GROUP_SETMUL_LEFT_COSET", () => {
-    sthm(@grouptheory.group_setmul_left_coset())
+    sthm(@grouptheory.thm("GROUP_SETMUL_LEFT_COSET"))
   })
   log.attempt("CROSS_NORMAL_SUBGROUP_OF_PROD_GROUP", () => {
-    sthm(@grouptheory.cross_normal_subgroup_of_prod_group())
+    sthm(@grouptheory.thm("CROSS_NORMAL_SUBGROUP_OF_PROD_GROUP"))
   })
   log.attempt("NORMAL_SUBGROUP_OF_SUBGROUP_GENERATED_GEN", () => {
-    sthm(@grouptheory.normal_subgroup_of_subgroup_generated_gen())
+    sthm(@grouptheory.thm("NORMAL_SUBGROUP_OF_SUBGROUP_GENERATED_GEN"))
   })
   log.attempt("NORMAL_SUBGROUP_OF_SUBGROUP_GENERATED", () => {
-    sthm(@grouptheory.normal_subgroup_of_subgroup_generated())
+    sthm(@grouptheory.thm("NORMAL_SUBGROUP_OF_SUBGROUP_GENERATED"))
   })
   log.attempt("GROUP_SETMUL_NORMAL_SUBGROUP_LEFT", () => {
-    sthm(@grouptheory.group_setmul_normal_subgroup_left())
+    sthm(@grouptheory.thm("GROUP_SETMUL_NORMAL_SUBGROUP_LEFT"))
   })
   log.attempt("GROUP_SETMUL_NORMAL_SUBGROUP_RIGHT", () => {
-    sthm(@grouptheory.group_setmul_normal_subgroup_right())
+    sthm(@grouptheory.thm("GROUP_SETMUL_NORMAL_SUBGROUP_RIGHT"))
   })
   log.attempt("GROUP_SETMUL_NORMAL_SUBGROUP", () => {
-    sthm(@grouptheory.group_setmul_normal_subgroup())
+    sthm(@grouptheory.thm("GROUP_SETMUL_NORMAL_SUBGROUP"))
   })
   log.attempt("CARRIER_SUBGROUP_GENERATED_UNION_LEFT", () => {
-    sthm(@grouptheory.carrier_subgroup_generated_union_left())
+    sthm(@grouptheory.thm("CARRIER_SUBGROUP_GENERATED_UNION_LEFT"))
   })
   log.attempt("CARRIER_SUBGROUP_GENERATED_UNION_RIGHT", () => {
-    sthm(@grouptheory.carrier_subgroup_generated_union_right())
+    sthm(@grouptheory.thm("CARRIER_SUBGROUP_GENERATED_UNION_RIGHT"))
   })
-  log.attempt("group_conjugate", () => sthm(@grouptheory.group_conjugate()))
+  log.attempt("group_conjugate", () => sthm(@grouptheory.thm("group_conjugate")))
   log.attempt("GROUP_CONJUGATE_REFL", () => {
-    sthm(@grouptheory.group_conjugate_refl())
+    sthm(@grouptheory.thm("GROUP_CONJUGATE_REFL"))
   })
   log.attempt("GROUP_CONJUGATE_SYM", () => {
-    sthm(@grouptheory.group_conjugate_sym())
+    sthm(@grouptheory.thm("GROUP_CONJUGATE_SYM"))
   })
   log.attempt("GROUP_CONJUGATE_TRANS", () => {
-    sthm(@grouptheory.group_conjugate_trans())
+    sthm(@grouptheory.thm("GROUP_CONJUGATE_TRANS"))
   })
   log.attempt("GROUP_CONJUGATE_SUBGROUPS_GENERATED", () => {
-    sthm(@grouptheory.group_conjugate_subgroups_generated())
+    sthm(@grouptheory.thm("GROUP_CONJUGATE_SUBGROUPS_GENERATED"))
   })
   log.attempt("GROUP_CONJUGATE_IMP_ISOMORPHIC", () => {
-    sthm(@grouptheory.group_conjugate_imp_isomorphic())
+    sthm(@grouptheory.thm("GROUP_CONJUGATE_IMP_ISOMORPHIC"))
   })
   log.attempt("GROUP_CONJUGATE_IMP_CARD_EQ", () => {
-    sthm(@grouptheory.group_conjugate_imp_card_eq())
+    sthm(@grouptheory.thm("GROUP_CONJUGATE_IMP_CARD_EQ"))
   })
   log.attempt("GROUP_ORBIT_CONJUGATE_STABILIZERS", () => {
-    sthm(@grouptheory.group_orbit_conjugate_stabilizers())
+    sthm(@grouptheory.thm("GROUP_ORBIT_CONJUGATE_STABILIZERS"))
   })
   log.attempt("CARD_EQ_GROUP_ORBIT_STABILIZERS", () => {
-    sthm(@grouptheory.card_eq_group_orbit_stabilizers())
+    sthm(@grouptheory.thm("CARD_EQ_GROUP_ORBIT_STABILIZERS"))
   })
-  log.attempt("group_centralizer", () => sthm(@grouptheory.group_centralizer()))
-  log.attempt("group_normalizer", () => sthm(@grouptheory.group_normalizer()))
+  log.attempt("group_centralizer", () => sthm(@grouptheory.thm("group_centralizer")))
+  log.attempt("group_normalizer", () => sthm(@grouptheory.thm("group_normalizer")))
   log.attempt("GROUP_CENTRALIZER", () => {
-    sthm(@grouptheory.group_centralizer_v1())
+    sthm(@grouptheory.thm("GROUP_CENTRALIZER"))
   })
-  log.attempt("GROUP_NORMALIZER", () => sthm(@grouptheory.group_normalizer_v1()))
+  log.attempt("GROUP_NORMALIZER", () => sthm(@grouptheory.thm("GROUP_NORMALIZER")))
   log.attempt("GROUP_NORMALIZER_CONJUGATION_EQ", () => {
-    sthm(@grouptheory.group_normalizer_conjugation_eq())
+    sthm(@grouptheory.thm("GROUP_NORMALIZER_CONJUGATION_EQ"))
   })
   log.attempt("GROUP_NORMALIZER_CONJUGATION", () => {
-    sthm(@grouptheory.group_normalizer_conjugation())
+    sthm(@grouptheory.thm("GROUP_NORMALIZER_CONJUGATION"))
   })
   log.attempt("GROUP_NORMALIZER_FINITE", () => {
-    sthm(@grouptheory.group_normalizer_finite())
+    sthm(@grouptheory.thm("GROUP_NORMALIZER_FINITE"))
   })
   log.attempt("GROUP_CENTRALIZER_RESTRICT", () => {
-    sthm(@grouptheory.group_centralizer_restrict())
+    sthm(@grouptheory.thm("GROUP_CENTRALIZER_RESTRICT"))
   })
   log.attempt("GROUP_NORMALIZER_RESTRICT", () => {
-    sthm(@grouptheory.group_normalizer_restrict())
+    sthm(@grouptheory.thm("GROUP_NORMALIZER_RESTRICT"))
   })
   log.attempt("GROUP_CENTRALIZER_SUBSET_CARRIER", () => {
-    sthm(@grouptheory.group_centralizer_subset_carrier())
+    sthm(@grouptheory.thm("GROUP_CENTRALIZER_SUBSET_CARRIER"))
   })
   log.attempt("GROUP_NORMALIZER_SUBSET_CARRIER", () => {
-    sthm(@grouptheory.group_normalizer_subset_carrier())
+    sthm(@grouptheory.thm("GROUP_NORMALIZER_SUBSET_CARRIER"))
   })
   log.attempt("FINITE_GROUP_CENTRALIZER", () => {
-    sthm(@grouptheory.finite_group_centralizer())
+    sthm(@grouptheory.thm("FINITE_GROUP_CENTRALIZER"))
   })
   log.attempt("FINITE_GROUP_NORMALIZER", () => {
-    sthm(@grouptheory.finite_group_normalizer())
+    sthm(@grouptheory.thm("FINITE_GROUP_NORMALIZER"))
   })
   log.attempt("GROUP_CENTRALIZER_SUBSET_NORMALIZER", () => {
-    sthm(@grouptheory.group_centralizer_subset_normalizer())
+    sthm(@grouptheory.thm("GROUP_CENTRALIZER_SUBSET_NORMALIZER"))
   })
   log.attempt("SUBGROUP_GROUP_CENTRALIZER", () => {
-    sthm(@grouptheory.subgroup_group_centralizer())
+    sthm(@grouptheory.thm("SUBGROUP_GROUP_CENTRALIZER"))
   })
   log.attempt("SUBGROUP_GROUP_NORMALIZER", () => {
-    sthm(@grouptheory.subgroup_group_normalizer())
+    sthm(@grouptheory.thm("SUBGROUP_GROUP_NORMALIZER"))
   })
   log.attempt("GROUP_CENTRALIZER_SUBGROUP_GENERATED", () => {
-    sthm(@grouptheory.group_centralizer_subgroup_generated())
+    sthm(@grouptheory.thm("GROUP_CENTRALIZER_SUBGROUP_GENERATED"))
   })
   log.attempt("GROUP_NORMALIZER_SUBGROUP_GENERATED", () => {
-    sthm(@grouptheory.group_normalizer_subgroup_generated())
+    sthm(@grouptheory.thm("GROUP_NORMALIZER_SUBGROUP_GENERATED"))
   })
   log.attempt("IN_GROUP_CENTRALIZER_ID", () => {
-    sthm(@grouptheory.in_group_centralizer_id())
+    sthm(@grouptheory.thm("IN_GROUP_CENTRALIZER_ID"))
   })
   log.attempt("IN_GROUP_NORMALIZER_ID", () => {
-    sthm(@grouptheory.in_group_normalizer_id())
+    sthm(@grouptheory.thm("IN_GROUP_NORMALIZER_ID"))
   })
   log.attempt("GROUP_CENTRALIZER_NONEMPTY", () => {
-    sthm(@grouptheory.group_centralizer_nonempty())
+    sthm(@grouptheory.thm("GROUP_CENTRALIZER_NONEMPTY"))
   })
   log.attempt("GROUP_NORMALIZER_NONEMPTY", () => {
-    sthm(@grouptheory.group_normalizer_nonempty())
+    sthm(@grouptheory.thm("GROUP_NORMALIZER_NONEMPTY"))
   })
   log.attempt("GROUP_CENTRALIZER_SUBSET", () => {
-    sthm(@grouptheory.group_centralizer_subset())
+    sthm(@grouptheory.thm("GROUP_CENTRALIZER_SUBSET"))
   })
   log.attempt("GROUP_CENTRALIZER_SUBSET_EQ", () => {
-    sthm(@grouptheory.group_centralizer_subset_eq())
+    sthm(@grouptheory.thm("GROUP_CENTRALIZER_SUBSET_EQ"))
   })
   log.attempt("GROUP_CENTRE_EQ_CARRIER", () => {
-    sthm(@grouptheory.group_centre_eq_carrier())
+    sthm(@grouptheory.thm("GROUP_CENTRE_EQ_CARRIER"))
   })
   log.attempt("GROUP_CENTRALIZER_CENTRALIZER_SUBSET", () => {
-    sthm(@grouptheory.group_centralizer_centralizer_subset())
+    sthm(@grouptheory.thm("GROUP_CENTRALIZER_CENTRALIZER_SUBSET"))
   })
   log.attempt("GROUP_NORMALIZER_MAXIMAL_GEN", () => {
-    sthm(@grouptheory.group_normalizer_maximal_gen())
+    sthm(@grouptheory.thm("GROUP_NORMALIZER_MAXIMAL_GEN"))
   })
   log.attempt("GROUP_NORMALIZER_MAXIMAL", () => {
-    sthm(@grouptheory.group_normalizer_maximal())
+    sthm(@grouptheory.thm("GROUP_NORMALIZER_MAXIMAL"))
   })
   log.attempt("NORMAL_SUBGROUP_NORMALIZER_CONTAINS_CARRIER", () => {
-    sthm(@grouptheory.normal_subgroup_normalizer_contains_carrier())
+    sthm(@grouptheory.thm("NORMAL_SUBGROUP_NORMALIZER_CONTAINS_CARRIER"))
   })
   log.attempt("NORMAL_SUBGROUP_NORMALIZER_EQ_CARRIER", () => {
-    sthm(@grouptheory.normal_subgroup_normalizer_eq_carrier())
+    sthm(@grouptheory.thm("NORMAL_SUBGROUP_NORMALIZER_EQ_CARRIER"))
   })
   log.attempt("GROUP_NORMALIZER_SUBSET", () => {
-    sthm(@grouptheory.group_normalizer_subset())
+    sthm(@grouptheory.thm("GROUP_NORMALIZER_SUBSET"))
   })
   log.attempt("NORMAL_SUBGROUP_OF_NORMALIZER", () => {
-    sthm(@grouptheory.normal_subgroup_of_normalizer())
+    sthm(@grouptheory.thm("NORMAL_SUBGROUP_OF_NORMALIZER"))
   })
   log.attempt("GROUP_CENTRALIZER_POINTWISE", () => {
-    sthm(@grouptheory.group_centralizer_pointwise())
+    sthm(@grouptheory.thm("GROUP_CENTRALIZER_POINTWISE"))
   })
   log.attempt("GROUP_CENTRALIZER_ALT", () => {
-    sthm(@grouptheory.group_centralizer_alt())
+    sthm(@grouptheory.thm("GROUP_CENTRALIZER_ALT"))
   })
   log.attempt("NORMAL_SUBGROUP_CENTRALIZER_NORMALIZER", () => {
-    sthm(@grouptheory.normal_subgroup_centralizer_normalizer())
+    sthm(@grouptheory.thm("NORMAL_SUBGROUP_CENTRALIZER_NORMALIZER"))
   })
   log.attempt("NORMAL_SUBGROUP_CENTRALIZER", () => {
-    sthm(@grouptheory.normal_subgroup_centralizer())
+    sthm(@grouptheory.thm("NORMAL_SUBGROUP_CENTRALIZER"))
   })
   log.attempt("GROUP_NORMALIZER_SING", () => {
-    sthm(@grouptheory.group_normalizer_sing())
+    sthm(@grouptheory.thm("GROUP_NORMALIZER_SING"))
   })
   log.attempt("GROUP_CENTRALIZER_GALOIS_EQ", () => {
-    sthm(@grouptheory.group_centralizer_galois_eq())
+    sthm(@grouptheory.thm("GROUP_CENTRALIZER_GALOIS_EQ"))
   })
   log.attempt("GROUP_CENTRALIZER_GALOIS", () => {
-    sthm(@grouptheory.group_centralizer_galois())
+    sthm(@grouptheory.thm("GROUP_CENTRALIZER_GALOIS"))
   })
   log.attempt("GROUP_CENTRALIZER_MONO", () => {
-    sthm(@grouptheory.group_centralizer_mono())
+    sthm(@grouptheory.thm("GROUP_CENTRALIZER_MONO"))
   })
   log.attempt("GROUP_ACTION_CONJUGATION_NORMAL_SUBGROUP", () => {
-    sthm(@grouptheory.group_action_conjugation_normal_subgroup())
+    sthm(@grouptheory.thm("GROUP_ACTION_CONJUGATION_NORMAL_SUBGROUP"))
   })
   log.attempt("GROUP_STABILIZER_CONJUGATION", () => {
-    sthm(@grouptheory.group_stabilizer_conjugation())
+    sthm(@grouptheory.thm("GROUP_STABILIZER_CONJUGATION"))
   })
   log.attempt("GROUP_ORBIT_CONJUGATION_GEN", () => {
-    sthm(@grouptheory.group_orbit_conjugation_gen())
+    sthm(@grouptheory.thm("GROUP_ORBIT_CONJUGATION_GEN"))
   })
   log.attempt("GROUP_ORBIT_CONJUGATION", () => {
-    sthm(@grouptheory.group_orbit_conjugation())
+    sthm(@grouptheory.thm("GROUP_ORBIT_CONJUGATION"))
   })
   log.attempt("GROUP_ACTION_IMAGE_CONJUGATION", () => {
-    sthm(@grouptheory.group_action_image_conjugation())
+    sthm(@grouptheory.thm("GROUP_ACTION_IMAGE_CONJUGATION"))
   })
   log.attempt("GROUP_STABILIZER_IMAGE_CONJUGATION", () => {
-    sthm(@grouptheory.group_stabilizer_image_conjugation())
+    sthm(@grouptheory.thm("GROUP_STABILIZER_IMAGE_CONJUGATION"))
   })
   log.attempt("GROUP_ACTION_IMAGE_CONJUGATION_CARRIER", () => {
-    sthm(@grouptheory.group_action_image_conjugation_carrier())
+    sthm(@grouptheory.thm("GROUP_ACTION_IMAGE_CONJUGATION_CARRIER"))
   })
   log.attempt("GROUP_ACTION_IMAGE_CONJUGATION_SUBGROUPS", () => {
-    sthm(@grouptheory.group_action_image_conjugation_subgroups())
+    sthm(@grouptheory.thm("GROUP_ACTION_IMAGE_CONJUGATION_SUBGROUPS"))
   })
   log.attempt("GROUP_ORBIT_IMAGE_CONJUGATION", () => {
-    sthm(@grouptheory.group_orbit_image_conjugation())
+    sthm(@grouptheory.thm("GROUP_ORBIT_IMAGE_CONJUGATION"))
   })
   log.attempt("GROUP_ORBIT_IMAGE_CONJUGATION_GEN", () => {
-    sthm(@grouptheory.group_orbit_image_conjugation_gen())
+    sthm(@grouptheory.thm("GROUP_ORBIT_IMAGE_CONJUGATION_GEN"))
   })
   log.attempt("CARD_CONJUGATE_SUBSETS_MUL_GEN", () => {
-    sthm(@grouptheory.card_conjugate_subsets_mul_gen())
+    sthm(@grouptheory.thm("CARD_CONJUGATE_SUBSETS_MUL_GEN"))
   })
   log.attempt("CARD_CONJUGATE_SUBSETS_MUL", () => {
-    sthm(@grouptheory.card_conjugate_subsets_mul())
+    sthm(@grouptheory.thm("CARD_CONJUGATE_SUBSETS_MUL"))
   })
   log.attempt("CARD_CONJUGATE_SUBSETS", () => {
-    sthm(@grouptheory.card_conjugate_subsets())
+    sthm(@grouptheory.thm("CARD_CONJUGATE_SUBSETS"))
   })
-  log.attempt("quotient_group", () => sthm(@grouptheory.quotient_group()))
-  log.attempt("QUOTIENT_GROUP", () => sthm(@grouptheory.quotient_group_v1()))
+  log.attempt("quotient_group", () => sthm(@grouptheory.thm("quotient_group")))
+  log.attempt("QUOTIENT_GROUP", () => sthm(@grouptheory.thm("QUOTIENT_GROUP")))
   log.attempt("ABELIAN_QUOTIENT_GROUP", () => {
-    sthm(@grouptheory.abelian_quotient_group())
+    sthm(@grouptheory.thm("ABELIAN_QUOTIENT_GROUP"))
   })
   log.attempt("FINITE_QUOTIENT_GROUP", () => {
-    sthm(@grouptheory.finite_quotient_group())
+    sthm(@grouptheory.thm("FINITE_QUOTIENT_GROUP"))
   })
   log.attempt("TRIVIAL_QUOTIENT_GROUP", () => {
-    sthm(@grouptheory.trivial_quotient_group())
+    sthm(@grouptheory.thm("TRIVIAL_QUOTIENT_GROUP"))
   })
-  log.attempt("QUOTIENT_GROUP_ID", () => sthm(@grouptheory.quotient_group_id()))
+  log.attempt("QUOTIENT_GROUP_ID", () => sthm(@grouptheory.thm("QUOTIENT_GROUP_ID")))
   log.attempt("QUOTIENT_GROUP_INV", () => {
-    sthm(@grouptheory.quotient_group_inv())
+    sthm(@grouptheory.thm("QUOTIENT_GROUP_INV"))
   })
   log.attempt("QUOTIENT_GROUP_MUL", () => {
-    sthm(@grouptheory.quotient_group_mul())
+    sthm(@grouptheory.thm("QUOTIENT_GROUP_MUL"))
   })
   log.attempt("QUOTIENT_GROUP_DIV", () => {
-    sthm(@grouptheory.quotient_group_div())
+    sthm(@grouptheory.thm("QUOTIENT_GROUP_DIV"))
   })
   log.attempt("QUOTIENT_GROUP_POW", () => {
-    sthm(@grouptheory.quotient_group_pow())
+    sthm(@grouptheory.thm("QUOTIENT_GROUP_POW"))
   })
   log.attempt("QUOTIENT_GROUP_ZPOW", () => {
-    sthm(@grouptheory.quotient_group_zpow())
+    sthm(@grouptheory.thm("QUOTIENT_GROUP_ZPOW"))
   })
   log.attempt("GROUP_HOMOMORPHISM_RIGHT_COSET", () => {
-    sthm(@grouptheory.group_homomorphism_right_coset())
+    sthm(@grouptheory.thm("GROUP_HOMOMORPHISM_RIGHT_COSET"))
   })
   log.attempt("GROUP_EPIMORPHISM_RIGHT_COSET", () => {
-    sthm(@grouptheory.group_epimorphism_right_coset())
+    sthm(@grouptheory.thm("GROUP_EPIMORPHISM_RIGHT_COSET"))
   })
   log.attempt("CARD_LE_QUOTIENT_GROUP", () => {
-    sthm(@grouptheory.card_le_quotient_group())
+    sthm(@grouptheory.thm("CARD_LE_QUOTIENT_GROUP"))
   })
   log.attempt("CARD_QUOTIENT_GROUP_DIVIDES", () => {
-    sthm(@grouptheory.card_quotient_group_divides())
+    sthm(@grouptheory.thm("CARD_QUOTIENT_GROUP_DIVIDES"))
   })
   log.attempt("TRIVIAL_QUOTIENT_GROUP_EQ", () => {
-    sthm(@grouptheory.trivial_quotient_group_eq())
+    sthm(@grouptheory.thm("TRIVIAL_QUOTIENT_GROUP_EQ"))
   })
   log.attempt("TRIVIAL_QUOTIENT_GROUP_SELF", () => {
-    sthm(@grouptheory.trivial_quotient_group_self())
+    sthm(@grouptheory.thm("TRIVIAL_QUOTIENT_GROUP_SELF"))
   })
   log.attempt("QUOTIENT_GROUP_TRIVIAL", () => {
-    sthm(@grouptheory.quotient_group_trivial())
+    sthm(@grouptheory.thm("QUOTIENT_GROUP_TRIVIAL"))
   })
   log.attempt("GROUP_ISOMORPHISM_PROD_QUOTIENT_GROUP", () => {
-    sthm(@grouptheory.group_isomorphism_prod_quotient_group())
+    sthm(@grouptheory.thm("GROUP_ISOMORPHISM_PROD_QUOTIENT_GROUP"))
   })
   log.attempt("ISOMORPHIC_QUOTIENT_PROD_GROUP", () => {
-    sthm(@grouptheory.isomorphic_quotient_prod_group())
+    sthm(@grouptheory.thm("ISOMORPHIC_QUOTIENT_PROD_GROUP"))
   })
   log.attempt("CARTESIAN_PRODUCT_NORMAL_SUBGROUP_OF_PRODUCT_GROUP", () => {
-    sthm(@grouptheory.cartesian_product_normal_subgroup_of_product_group())
+    sthm(@grouptheory.thm("CARTESIAN_PRODUCT_NORMAL_SUBGROUP_OF_PRODUCT_GROUP"))
   })
   log.attempt("GROUP_ISOMORPHISM_PRODUCT_QUOTIENT_GROUP", () => {
-    sthm(@grouptheory.group_isomorphism_product_quotient_group())
+    sthm(@grouptheory.thm("GROUP_ISOMORPHISM_PRODUCT_QUOTIENT_GROUP"))
   })
   log.attempt("ISOMORPHIC_QUOTIENT_PRODUCT_GROUP", () => {
-    sthm(@grouptheory.isomorphic_quotient_product_group())
+    sthm(@grouptheory.thm("ISOMORPHIC_QUOTIENT_PRODUCT_GROUP"))
   })
   log.attempt("SUBGROUP_OF_QUOTIENT_GROUP", () => {
-    sthm(@grouptheory.subgroup_of_quotient_group())
+    sthm(@grouptheory.thm("SUBGROUP_OF_QUOTIENT_GROUP"))
   })
   log.attempt("SUBGROUP_OF_QUOTIENT_GROUP_ALT", () => {
-    sthm(@grouptheory.subgroup_of_quotient_group_alt())
+    sthm(@grouptheory.thm("SUBGROUP_OF_QUOTIENT_GROUP_ALT"))
   })
   log.attempt("SUBGROUP_OF_QUOTIENT_GROUP_GENERATED_BY", () => {
-    sthm(@grouptheory.subgroup_of_quotient_group_generated_by())
+    sthm(@grouptheory.thm("SUBGROUP_OF_QUOTIENT_GROUP_GENERATED_BY"))
   })
   log.attempt("QUOTIENT_GROUP_SUBGROUP_GENERATED", () => {
-    sthm(@grouptheory.quotient_group_subgroup_generated())
+    sthm(@grouptheory.thm("QUOTIENT_GROUP_SUBGROUP_GENERATED"))
   })
-  log.attempt("group_kernel", () => sthm(@grouptheory.group_kernel()))
-  log.attempt("group_image", () => sthm(@grouptheory.group_image()))
-  log.attempt("GROUP_KERNEL_ID", () => sthm(@grouptheory.group_kernel_id()))
+  log.attempt("group_kernel", () => sthm(@grouptheory.thm("group_kernel")))
+  log.attempt("group_image", () => sthm(@grouptheory.thm("group_image")))
+  log.attempt("GROUP_KERNEL_ID", () => sthm(@grouptheory.thm("GROUP_KERNEL_ID")))
   log.attempt("GROUP_KERNEL_NONEMPTY", () => {
-    sthm(@grouptheory.group_kernel_nonempty())
+    sthm(@grouptheory.thm("GROUP_KERNEL_NONEMPTY"))
   })
   log.attempt("GROUP_KERNEL_SUBSET_CARRIER", () => {
-    sthm(@grouptheory.group_kernel_subset_carrier())
+    sthm(@grouptheory.thm("GROUP_KERNEL_SUBSET_CARRIER"))
   })
   log.attempt("GROUP_MONOMORPHISM", () => {
-    sthm(@grouptheory.group_monomorphism_v1())
+    sthm(@grouptheory.thm("GROUP_MONOMORPHISM"))
   })
   log.attempt("GROUP_MONOMORPHISM_ALT", () => {
-    sthm(@grouptheory.group_monomorphism_alt())
+    sthm(@grouptheory.thm("GROUP_MONOMORPHISM_ALT"))
   })
   log.attempt("GROUP_MONOMORPHISM_ALT_EQ", () => {
-    sthm(@grouptheory.group_monomorphism_alt_eq())
+    sthm(@grouptheory.thm("GROUP_MONOMORPHISM_ALT_EQ"))
   })
   log.attempt("GROUP_EPIMORPHISM", () => {
-    sthm(@grouptheory.group_epimorphism_v1())
+    sthm(@grouptheory.thm("GROUP_EPIMORPHISM"))
   })
   log.attempt("GROUP_EPIMORPHISM_ALT", () => {
-    sthm(@grouptheory.group_epimorphism_alt())
+    sthm(@grouptheory.thm("GROUP_EPIMORPHISM_ALT"))
   })
   log.attempt("GROUP_ISOMORPHISM_EPIMORPHISM_ALT", () => {
-    sthm(@grouptheory.group_isomorphism_epimorphism_alt())
+    sthm(@grouptheory.thm("GROUP_ISOMORPHISM_EPIMORPHISM_ALT"))
   })
   log.attempt("GROUP_ISOMORPHISM_GROUP_KERNEL_GROUP_IMAGE", () => {
-    sthm(@grouptheory.group_isomorphism_group_kernel_group_image())
+    sthm(@grouptheory.thm("GROUP_ISOMORPHISM_GROUP_KERNEL_GROUP_IMAGE"))
   })
   log.attempt("GROUP_ISOMORPHISM_ALT", () => {
-    sthm(@grouptheory.group_isomorphism_alt())
+    sthm(@grouptheory.thm("GROUP_ISOMORPHISM_ALT"))
   })
   log.attempt("SUBGROUP_GROUP_KERNEL", () => {
-    sthm(@grouptheory.subgroup_group_kernel())
+    sthm(@grouptheory.thm("SUBGROUP_GROUP_KERNEL"))
   })
   log.attempt("SUBGROUP_GROUP_IMAGE", () => {
-    sthm(@grouptheory.subgroup_group_image())
+    sthm(@grouptheory.thm("SUBGROUP_GROUP_IMAGE"))
   })
   log.attempt("GROUP_KERNEL_TO_SUBGROUP_GENERATED", () => {
-    sthm(@grouptheory.group_kernel_to_subgroup_generated())
+    sthm(@grouptheory.thm("GROUP_KERNEL_TO_SUBGROUP_GENERATED"))
   })
   log.attempt("GROUP_IMAGE_TO_SUBGROUP_GENERATED", () => {
-    sthm(@grouptheory.group_image_to_subgroup_generated())
+    sthm(@grouptheory.thm("GROUP_IMAGE_TO_SUBGROUP_GENERATED"))
   })
   log.attempt("GROUP_KERNEL_FROM_SUBGROUP_GENERATED", () => {
-    sthm(@grouptheory.group_kernel_from_subgroup_generated())
+    sthm(@grouptheory.thm("GROUP_KERNEL_FROM_SUBGROUP_GENERATED"))
   })
   log.attempt("GROUP_IMAGE_FROM_SUBGROUP_GENERATED", () => {
-    sthm(@grouptheory.group_image_from_subgroup_generated())
+    sthm(@grouptheory.thm("GROUP_IMAGE_FROM_SUBGROUP_GENERATED"))
   })
   log.attempt("GROUP_ISOMORPHISM_ONTO_IMAGE", () => {
-    sthm(@grouptheory.group_isomorphism_onto_image())
+    sthm(@grouptheory.thm("GROUP_ISOMORPHISM_ONTO_IMAGE"))
   })
   log.attempt("NORMAL_SUBGROUP_GROUP_KERNEL", () => {
-    sthm(@grouptheory.normal_subgroup_group_kernel())
+    sthm(@grouptheory.thm("NORMAL_SUBGROUP_GROUP_KERNEL"))
   })
   log.attempt("GROUP_KERNEL_RIGHT_COSET", () => {
-    sthm(@grouptheory.group_kernel_right_coset())
+    sthm(@grouptheory.thm("GROUP_KERNEL_RIGHT_COSET"))
   })
   log.attempt("CARD_EQ_GROUP_IMAGE_KERNEL", () => {
-    sthm(@grouptheory.card_eq_group_image_kernel())
+    sthm(@grouptheory.thm("CARD_EQ_GROUP_IMAGE_KERNEL"))
   })
   log.attempt("CARD_DIVIDES_GROUP_MONOMORPHIC_IMAGE", () => {
-    sthm(@grouptheory.card_divides_group_monomorphic_image())
+    sthm(@grouptheory.thm("CARD_DIVIDES_GROUP_MONOMORPHIC_IMAGE"))
   })
   log.attempt("CARD_DIVIDES_GROUP_EPIMORPHIC_IMAGE", () => {
-    sthm(@grouptheory.card_divides_group_epimorphic_image())
+    sthm(@grouptheory.thm("CARD_DIVIDES_GROUP_EPIMORPHIC_IMAGE"))
   })
   log.attempt("QUOTIENT_GROUP_UNIVERSAL_EXPLICIT", () => {
-    sthm(@grouptheory.quotient_group_universal_explicit())
+    sthm(@grouptheory.thm("QUOTIENT_GROUP_UNIVERSAL_EXPLICIT"))
   })
   log.attempt("QUOTIENT_GROUP_UNIVERSAL", () => {
-    sthm(@grouptheory.quotient_group_universal())
+    sthm(@grouptheory.thm("QUOTIENT_GROUP_UNIVERSAL"))
   })
   log.attempt("QUOTIENT_GROUP_UNIVERSAL_EPIMORPHISM", () => {
-    sthm(@grouptheory.quotient_group_universal_epimorphism())
+    sthm(@grouptheory.thm("QUOTIENT_GROUP_UNIVERSAL_EPIMORPHISM"))
   })
   log.attempt("GROUP_KERNEL_FROM_TRIVIAL_GROUP", () => {
-    sthm(@grouptheory.group_kernel_from_trivial_group())
+    sthm(@grouptheory.thm("GROUP_KERNEL_FROM_TRIVIAL_GROUP"))
   })
   log.attempt("GROUP_IMAGE_FROM_TRIVIAL_GROUP", () => {
-    sthm(@grouptheory.group_image_from_trivial_group())
+    sthm(@grouptheory.thm("GROUP_IMAGE_FROM_TRIVIAL_GROUP"))
   })
   log.attempt("GROUP_KERNEL_TO_TRIVIAL_GROUP", () => {
-    sthm(@grouptheory.group_kernel_to_trivial_group())
+    sthm(@grouptheory.thm("GROUP_KERNEL_TO_TRIVIAL_GROUP"))
   })
   log.attempt("GROUP_IMAGE_TO_TRIVIAL_GROUP", () => {
-    sthm(@grouptheory.group_image_to_trivial_group())
+    sthm(@grouptheory.thm("GROUP_IMAGE_TO_TRIVIAL_GROUP"))
   })
   log.attempt("FIRST_GROUP_ISOMORPHISM_THEOREM", () => {
-    sthm(@grouptheory.first_group_isomorphism_theorem())
+    sthm(@grouptheory.thm("FIRST_GROUP_ISOMORPHISM_THEOREM"))
   })
   log.attempt("FIRST_GROUP_EPIMORPHISM_THEOREM", () => {
-    sthm(@grouptheory.first_group_epimorphism_theorem())
+    sthm(@grouptheory.thm("FIRST_GROUP_EPIMORPHISM_THEOREM"))
   })
   log.attempt("GROUP_HOMOMORPHISM_PREIMAGE_IMAGE_RIGHT", () => {
-    sthm(@grouptheory.group_homomorphism_preimage_image_right())
+    sthm(@grouptheory.thm("GROUP_HOMOMORPHISM_PREIMAGE_IMAGE_RIGHT"))
   })
   log.attempt("GROUP_HOMOMORPHISM_PREIMAGE_IMAGE_LEFT", () => {
-    sthm(@grouptheory.group_homomorphism_preimage_image_left())
+    sthm(@grouptheory.thm("GROUP_HOMOMORPHISM_PREIMAGE_IMAGE_LEFT"))
   })
   log.attempt("GROUP_HOMOMORPHISM_IMAGE_PREIMAGE", () => {
-    sthm(@grouptheory.group_homomorphism_image_preimage())
+    sthm(@grouptheory.thm("GROUP_HOMOMORPHISM_IMAGE_PREIMAGE"))
   })
   log.attempt("GROUP_HOMOMORPHISM_PREIMAGE_IMAGE", () => {
-    sthm(@grouptheory.group_homomorphism_preimage_image())
+    sthm(@grouptheory.thm("GROUP_HOMOMORPHISM_PREIMAGE_IMAGE"))
   })
   log.attempt("GROUP_HOMOMORPHISM_IMAGE_PREIMAGE_EQ", () => {
-    sthm(@grouptheory.group_homomorphism_image_preimage_eq())
+    sthm(@grouptheory.thm("GROUP_HOMOMORPHISM_IMAGE_PREIMAGE_EQ"))
   })
   log.attempt("GROUP_EPIMORPHISM_SUBGROUP_CORRESPONDENCE", () => {
-    sthm(@grouptheory.group_epimorphism_subgroup_correspondence())
+    sthm(@grouptheory.thm("GROUP_EPIMORPHISM_SUBGROUP_CORRESPONDENCE"))
   })
   log.attempt("GROUP_EPIMORPHISM_SUBGROUP_CORRESPONDENCE_ALT", () => {
-    sthm(@grouptheory.group_epimorphism_subgroup_correspondence_alt())
+    sthm(@grouptheory.thm("GROUP_EPIMORPHISM_SUBGROUP_CORRESPONDENCE_ALT"))
   })
   log.attempt("NORMAL_SUBGROUP_OF_HOMOMORPHIC_PREIMAGE", () => {
-    sthm(@grouptheory.normal_subgroup_of_homomorphic_preimage())
+    sthm(@grouptheory.thm("NORMAL_SUBGROUP_OF_HOMOMORPHIC_PREIMAGE"))
   })
   log.attempt("NORMAL_SUBGROUP_OF_EPIMORPHIC_IMAGE", () => {
-    sthm(@grouptheory.normal_subgroup_of_epimorphic_image())
+    sthm(@grouptheory.thm("NORMAL_SUBGROUP_OF_EPIMORPHIC_IMAGE"))
   })
   log.attempt("NORMAL_SUBGROUP_OF_EPIMORPHIC_PREIMAGE_EQ", () => {
-    sthm(@grouptheory.normal_subgroup_of_epimorphic_preimage_eq())
+    sthm(@grouptheory.thm("NORMAL_SUBGROUP_OF_EPIMORPHIC_PREIMAGE_EQ"))
   })
   log.attempt("GROUP_EPIMORPHISM_NORMAL_SUBGROUP_CORRESPONDENCE", () => {
-    sthm(@grouptheory.group_epimorphism_normal_subgroup_correspondence())
+    sthm(@grouptheory.thm("GROUP_EPIMORPHISM_NORMAL_SUBGROUP_CORRESPONDENCE"))
   })
   log.attempt("GROUP_EPIMORPHISM_NORMAL_SUBGROUP_CORRESPONDENCE_ALT", () => {
-    sthm(@grouptheory.group_epimorphism_normal_subgroup_correspondence_alt())
+    sthm(@grouptheory.thm("GROUP_EPIMORPHISM_NORMAL_SUBGROUP_CORRESPONDENCE_ALT"))
   })
   log.attempt("SUBGROUP_OF_ISOMORPHIC_IMAGE_EQ", () => {
-    sthm(@grouptheory.subgroup_of_isomorphic_image_eq())
+    sthm(@grouptheory.thm("SUBGROUP_OF_ISOMORPHIC_IMAGE_EQ"))
   })
   log.attempt("NORMAL_SUBGROUP_OF_ISOMORPHIC_IMAGE_EQ", () => {
-    sthm(@grouptheory.normal_subgroup_of_isomorphic_image_eq())
+    sthm(@grouptheory.thm("NORMAL_SUBGROUP_OF_ISOMORPHIC_IMAGE_EQ"))
   })
   log.attempt("GROUP_CONJUGATE_SUBGROUP_OF", () => {
-    sthm(@grouptheory.group_conjugate_subgroup_of())
+    sthm(@grouptheory.thm("GROUP_CONJUGATE_SUBGROUP_OF"))
   })
   log.attempt("GROUP_CONJUGATE_NORMAL_SUBGROUP_OF", () => {
-    sthm(@grouptheory.group_conjugate_normal_subgroup_of())
+    sthm(@grouptheory.thm("GROUP_CONJUGATE_NORMAL_SUBGROUP_OF"))
   })
   log.attempt("NORMAL_SUBGROUP_CONJUGATE", () => {
-    sthm(@grouptheory.normal_subgroup_conjugate())
+    sthm(@grouptheory.thm("NORMAL_SUBGROUP_CONJUGATE"))
   })
   log.attempt("NORMAL_SUBGROUP_CONJUGATE_EQ", () => {
-    sthm(@grouptheory.normal_subgroup_conjugate_eq())
+    sthm(@grouptheory.thm("NORMAL_SUBGROUP_CONJUGATE_EQ"))
   })
   log.attempt("QUOTIENT_SUBGROUP_CORRESPONDENCE", () => {
-    sthm(@grouptheory.quotient_subgroup_correspondence())
+    sthm(@grouptheory.thm("QUOTIENT_SUBGROUP_CORRESPONDENCE"))
   })
   log.attempt("QUOTIENT_NORMAL_SUBGROUP_CORRESPONDENCE", () => {
-    sthm(@grouptheory.quotient_normal_subgroup_correspondence())
+    sthm(@grouptheory.thm("QUOTIENT_NORMAL_SUBGROUP_CORRESPONDENCE"))
   })
   log.attempt("FIRST_GROUP_ISOMORPHISM_THEOREM_GEN", () => {
-    sthm(@grouptheory.first_group_isomorphism_theorem_gen())
+    sthm(@grouptheory.thm("FIRST_GROUP_ISOMORPHISM_THEOREM_GEN"))
   })
   log.attempt("FIRST_GROUP_ISOMORPHISM_THEOREM_GEN_ALT", () => {
-    sthm(@grouptheory.first_group_isomorphism_theorem_gen_alt())
+    sthm(@grouptheory.thm("FIRST_GROUP_ISOMORPHISM_THEOREM_GEN_ALT"))
   })
   log.attempt("SIMPLE_GROUP_EPIMORPHIC_IMAGE_EQ", () => {
-    sthm(@grouptheory.simple_group_epimorphic_image_eq())
+    sthm(@grouptheory.thm("SIMPLE_GROUP_EPIMORPHIC_IMAGE_EQ"))
   })
   log.attempt("NO_PROPER_SUBGROUP_EPIMORPHIC_IMAGE_EQ", () => {
-    sthm(@grouptheory.no_proper_subgroup_epimorphic_image_eq())
+    sthm(@grouptheory.thm("NO_PROPER_SUBGROUP_EPIMORPHIC_IMAGE_EQ"))
   })
-  log.attempt("MAXIMAL_SUBGROUP", () => sthm(@grouptheory.maximal_subgroup()))
+  log.attempt("MAXIMAL_SUBGROUP", () => sthm(@grouptheory.thm("MAXIMAL_SUBGROUP")))
   log.attempt("MAXIMAL_NORMAL_SUBGROUP", () => {
-    sthm(@grouptheory.maximal_normal_subgroup())
+    sthm(@grouptheory.thm("MAXIMAL_NORMAL_SUBGROUP"))
   })
   log.attempt("trivial_homomorphism", () => {
-    sthm(@grouptheory.trivial_homomorphism())
+    sthm(@grouptheory.thm("trivial_homomorphism"))
   })
   log.attempt("GROUP_KERNEL_IMAGE_TRIVIAL", () => {
-    sthm(@grouptheory.group_kernel_image_trivial())
+    sthm(@grouptheory.thm("GROUP_KERNEL_IMAGE_TRIVIAL"))
   })
   log.attempt("TRIVIAL_HOMOMORPHISM_GROUP_KERNEL", () => {
-    sthm(@grouptheory.trivial_homomorphism_group_kernel())
+    sthm(@grouptheory.thm("TRIVIAL_HOMOMORPHISM_GROUP_KERNEL"))
   })
   log.attempt("TRIVIAL_HOMOMORPHISM_GROUP_IMAGE", () => {
-    sthm(@grouptheory.trivial_homomorphism_group_image())
+    sthm(@grouptheory.thm("TRIVIAL_HOMOMORPHISM_GROUP_IMAGE"))
   })
   log.attempt("TRIVIAL_HOMOMORPHISM_TRIVIAL", () => {
-    sthm(@grouptheory.trivial_homomorphism_trivial())
+    sthm(@grouptheory.thm("TRIVIAL_HOMOMORPHISM_TRIVIAL"))
   })
   log.attempt("GROUP_MONOMORPHISM_TRIVIAL", () => {
-    sthm(@grouptheory.group_monomorphism_trivial())
+    sthm(@grouptheory.thm("GROUP_MONOMORPHISM_TRIVIAL"))
   })
   log.attempt("GROUP_EPIMORPHISM_TRIVIAL", () => {
-    sthm(@grouptheory.group_epimorphism_trivial())
+    sthm(@grouptheory.thm("GROUP_EPIMORPHISM_TRIVIAL"))
   })
   log.attempt("GROUP_ISOMORPHISM_TRIVIAL", () => {
-    sthm(@grouptheory.group_isomorphism_trivial())
+    sthm(@grouptheory.thm("GROUP_ISOMORPHISM_TRIVIAL"))
   })
   log.attempt("group_element_order", () => {
-    sthm(@grouptheory.group_element_order())
+    sthm(@grouptheory.thm("group_element_order"))
   })
-  log.attempt("GROUP_POW_EQ_ID", () => sthm(@grouptheory.group_pow_eq_id()))
+  log.attempt("GROUP_POW_EQ_ID", () => sthm(@grouptheory.thm("GROUP_POW_EQ_ID")))
   log.attempt("GROUP_POW_EQ_ID_DIVISOR", () => {
-    sthm(@grouptheory.group_pow_eq_id_divisor())
+    sthm(@grouptheory.thm("GROUP_POW_EQ_ID_DIVISOR"))
   })
   log.attempt("GROUP_POW_ELEMENT_ORDER", () => {
-    sthm(@grouptheory.group_pow_element_order())
+    sthm(@grouptheory.thm("GROUP_POW_ELEMENT_ORDER"))
   })
-  log.attempt("GROUP_ZPOW_EQ_ID", () => sthm(@grouptheory.group_zpow_eq_id()))
+  log.attempt("GROUP_ZPOW_EQ_ID", () => sthm(@grouptheory.thm("GROUP_ZPOW_EQ_ID")))
   log.attempt("GROUP_ZPOW_EQ_ID_DIVISOR", () => {
-    sthm(@grouptheory.group_zpow_eq_id_divisor())
+    sthm(@grouptheory.thm("GROUP_ZPOW_EQ_ID_DIVISOR"))
   })
-  log.attempt("GROUP_ZPOW_EQ_ALT", () => sthm(@grouptheory.group_zpow_eq_alt()))
-  log.attempt("GROUP_ZPOW_EQ", () => sthm(@grouptheory.group_zpow_eq()))
-  log.attempt("GROUP_POW_EQ", () => sthm(@grouptheory.group_pow_eq()))
+  log.attempt("GROUP_ZPOW_EQ_ALT", () => sthm(@grouptheory.thm("GROUP_ZPOW_EQ_ALT")))
+  log.attempt("GROUP_ZPOW_EQ", () => sthm(@grouptheory.thm("GROUP_ZPOW_EQ")))
+  log.attempt("GROUP_POW_EQ", () => sthm(@grouptheory.thm("GROUP_POW_EQ")))
   log.attempt("GROUP_ZPOW_REM_ELEMENT_ORDER", () => {
-    sthm(@grouptheory.group_zpow_rem_element_order())
+    sthm(@grouptheory.thm("GROUP_ZPOW_REM_ELEMENT_ORDER"))
   })
   log.attempt("GROUP_POW_MOD_ELEMENT_ORDER", () => {
-    sthm(@grouptheory.group_pow_mod_element_order())
+    sthm(@grouptheory.thm("GROUP_POW_MOD_ELEMENT_ORDER"))
   })
   log.attempt("GROUP_ELEMENT_ORDER_EQ_0", () => {
-    sthm(@grouptheory.group_element_order_eq_0())
+    sthm(@grouptheory.thm("GROUP_ELEMENT_ORDER_EQ_0"))
   })
   log.attempt("GROUP_ELEMENT_ORDER_UNIQUE", () => {
-    sthm(@grouptheory.group_element_order_unique())
+    sthm(@grouptheory.thm("GROUP_ELEMENT_ORDER_UNIQUE"))
   })
   log.attempt("GROUP_ELEMENT_ORDER_EQ_1", () => {
-    sthm(@grouptheory.group_element_order_eq_1())
+    sthm(@grouptheory.thm("GROUP_ELEMENT_ORDER_EQ_1"))
   })
   log.attempt("GROUP_ELEMENT_ORDER_UNIQUE_PRIME", () => {
-    sthm(@grouptheory.group_element_order_unique_prime())
+    sthm(@grouptheory.thm("GROUP_ELEMENT_ORDER_UNIQUE_PRIME"))
   })
   log.attempt("GROUP_ELEMENT_ORDER_ID", () => {
-    sthm(@grouptheory.group_element_order_id())
+    sthm(@grouptheory.thm("GROUP_ELEMENT_ORDER_ID"))
   })
   log.attempt("GROUP_ELEMENT_ORDER_INV", () => {
-    sthm(@grouptheory.group_element_order_inv())
+    sthm(@grouptheory.thm("GROUP_ELEMENT_ORDER_INV"))
   })
   log.attempt("GROUP_POW_GCD_EQ_ID", () => {
-    sthm(@grouptheory.group_pow_gcd_eq_id())
+    sthm(@grouptheory.thm("GROUP_POW_GCD_EQ_ID"))
   })
   log.attempt("GROUP_POW_COPRIME_EQ_ID", () => {
-    sthm(@grouptheory.group_pow_coprime_eq_id())
+    sthm(@grouptheory.thm("GROUP_POW_COPRIME_EQ_ID"))
   })
   log.attempt("FINITE_GROUP_ELEMENT_ORDER_NONZERO", () => {
-    sthm(@grouptheory.finite_group_element_order_nonzero())
+    sthm(@grouptheory.thm("FINITE_GROUP_ELEMENT_ORDER_NONZERO"))
   })
   log.attempt("GROUP_ELEMENT_ORDER_POW", () => {
-    sthm(@grouptheory.group_element_order_pow())
+    sthm(@grouptheory.thm("GROUP_ELEMENT_ORDER_POW"))
   })
   log.attempt("GROUP_ELEMENT_ORDER_POW_GEN", () => {
-    sthm(@grouptheory.group_element_order_pow_gen())
+    sthm(@grouptheory.thm("GROUP_ELEMENT_ORDER_POW_GEN"))
   })
   log.attempt("GROUP_ELEMENT_ORDER_MUL_DIVIDES_GEN", () => {
-    sthm(@grouptheory.group_element_order_mul_divides_gen())
+    sthm(@grouptheory.thm("GROUP_ELEMENT_ORDER_MUL_DIVIDES_GEN"))
   })
   log.attempt("ABELIAN_GROUP_ELEMENT_ORDER_MUL_DIVIDES_GEN", () => {
-    sthm(@grouptheory.abelian_group_element_order_mul_divides_gen())
+    sthm(@grouptheory.thm("ABELIAN_GROUP_ELEMENT_ORDER_MUL_DIVIDES_GEN"))
   })
   log.attempt("GROUP_ELEMENT_ORDER_MUL_DIVIDES_LCM", () => {
-    sthm(@grouptheory.group_element_order_mul_divides_lcm())
+    sthm(@grouptheory.thm("GROUP_ELEMENT_ORDER_MUL_DIVIDES_LCM"))
   })
   log.attempt("ABELIAN_GROUP_ELEMENT_ORDER_MUL_DIVIDES_LCM", () => {
-    sthm(@grouptheory.abelian_group_element_order_mul_divides_lcm())
+    sthm(@grouptheory.thm("ABELIAN_GROUP_ELEMENT_ORDER_MUL_DIVIDES_LCM"))
   })
   log.attempt("GROUP_ELEMENT_ORDER_HOMOMORPHIC_IMAGE", () => {
-    sthm(@grouptheory.group_element_order_homomorphic_image())
+    sthm(@grouptheory.thm("GROUP_ELEMENT_ORDER_HOMOMORPHIC_IMAGE"))
   })
   log.attempt("GROUP_ELEMENT_ORDER_MONOMORPHIC_IMAGE", () => {
-    sthm(@grouptheory.group_element_order_monomorphic_image())
+    sthm(@grouptheory.thm("GROUP_ELEMENT_ORDER_MONOMORPHIC_IMAGE"))
   })
   log.attempt("ISOMORPHIC_GROUP_TORSION", () => {
-    sthm(@grouptheory.isomorphic_group_torsion())
+    sthm(@grouptheory.thm("ISOMORPHIC_GROUP_TORSION"))
   })
   log.attempt("GROUP_ELEMENT_ORDER_CONJUGATION", () => {
-    sthm(@grouptheory.group_element_order_conjugation())
+    sthm(@grouptheory.thm("GROUP_ELEMENT_ORDER_CONJUGATION"))
   })
   log.attempt("GROUP_ELEMENT_ORDER_MUL_DIVIDES", () => {
-    sthm(@grouptheory.group_element_order_mul_divides())
+    sthm(@grouptheory.thm("GROUP_ELEMENT_ORDER_MUL_DIVIDES"))
   })
   log.attempt("ABELIAN_GROUP_ELEMENT_ORDER_MUL_DIVIDES", () => {
-    sthm(@grouptheory.abelian_group_element_order_mul_divides())
+    sthm(@grouptheory.thm("ABELIAN_GROUP_ELEMENT_ORDER_MUL_DIVIDES"))
   })
   log.attempt("GROUP_POW_MUL_EQ_ID_SYM", () => {
-    sthm(@grouptheory.group_pow_mul_eq_id_sym())
+    sthm(@grouptheory.thm("GROUP_POW_MUL_EQ_ID_SYM"))
   })
   log.attempt("GROUP_ELEMENT_ORDER_MUL_SYM", () => {
-    sthm(@grouptheory.group_element_order_mul_sym())
+    sthm(@grouptheory.thm("GROUP_ELEMENT_ORDER_MUL_SYM"))
   })
   log.attempt("GROUP_ELEMENT_ORDER_UNIQUE_ALT", () => {
-    sthm(@grouptheory.group_element_order_unique_alt())
+    sthm(@grouptheory.thm("GROUP_ELEMENT_ORDER_UNIQUE_ALT"))
   })
   log.attempt("GROUP_ELEMENT_ORDER_EQ_2", () => {
-    sthm(@grouptheory.group_element_order_eq_2())
+    sthm(@grouptheory.thm("GROUP_ELEMENT_ORDER_EQ_2"))
   })
   log.attempt("GROUP_ELEMENT_ORDER_EQ_2_ALT", () => {
-    sthm(@grouptheory.group_element_order_eq_2_alt())
+    sthm(@grouptheory.thm("GROUP_ELEMENT_ORDER_EQ_2_ALT"))
   })
   log.attempt("GROUP_ELEMENT_ORDER_POW_DIVIDES", () => {
-    sthm(@grouptheory.group_element_order_pow_divides())
+    sthm(@grouptheory.thm("GROUP_ELEMENT_ORDER_POW_DIVIDES"))
   })
   log.attempt("GROUP_ELEMENT_ORDER_MUL_EQ", () => {
-    sthm(@grouptheory.group_element_order_mul_eq())
+    sthm(@grouptheory.thm("GROUP_ELEMENT_ORDER_MUL_EQ"))
   })
   log.attempt("GROUP_ELEMENT_ORDER_EQ_MUL_GEN", () => {
-    sthm(@grouptheory.group_element_order_eq_mul_gen())
+    sthm(@grouptheory.thm("GROUP_ELEMENT_ORDER_EQ_MUL_GEN"))
   })
   log.attempt("GROUP_ELEMENT_ORDER_EQ_MUL", () => {
-    sthm(@grouptheory.group_element_order_eq_mul())
+    sthm(@grouptheory.thm("GROUP_ELEMENT_ORDER_EQ_MUL"))
   })
   log.attempt("ABELIAN_GROUP_ELEMENT_ORDER_MUL_EQ", () => {
-    sthm(@grouptheory.abelian_group_element_order_mul_eq())
+    sthm(@grouptheory.thm("ABELIAN_GROUP_ELEMENT_ORDER_MUL_EQ"))
   })
   log.attempt("GROUP_ELEMENT_ORDER_LCM_EXISTS", () => {
-    sthm(@grouptheory.group_element_order_lcm_exists())
+    sthm(@grouptheory.thm("GROUP_ELEMENT_ORDER_LCM_EXISTS"))
   })
   log.attempt("ABELIAN_GROUP_ELEMENT_ORDER_LCM_EXISTS", () => {
-    sthm(@grouptheory.abelian_group_element_order_lcm_exists())
+    sthm(@grouptheory.thm("ABELIAN_GROUP_ELEMENT_ORDER_LCM_EXISTS"))
   })
   log.attempt("ABELIAN_GROUP_ORDER_DIVIDES_MAXIMAL", () => {
-    sthm(@grouptheory.abelian_group_order_divides_maximal())
+    sthm(@grouptheory.thm("ABELIAN_GROUP_ORDER_DIVIDES_MAXIMAL"))
   })
   log.attempt("ABELIAN_GROUP_ELEMENT_ORDER_DIVIDES_MAXIMAL_ALT", () => {
-    sthm(@grouptheory.abelian_group_element_order_divides_maximal_alt())
+    sthm(@grouptheory.thm("ABELIAN_GROUP_ELEMENT_ORDER_DIVIDES_MAXIMAL_ALT"))
   })
   log.attempt("GROUP_ELEMENT_ORDER_SUBGROUP_GENERATED", () => {
-    sthm(@grouptheory.group_element_order_subgroup_generated())
+    sthm(@grouptheory.thm("GROUP_ELEMENT_ORDER_SUBGROUP_GENERATED"))
   })
   log.attempt("GROUP_ELEMENT_ORDER_PROD_GROUP", () => {
-    sthm(@grouptheory.group_element_order_prod_group())
+    sthm(@grouptheory.thm("GROUP_ELEMENT_ORDER_PROD_GROUP"))
   })
   log.attempt("GROUP_ELEMENT_ORDER_PROD_GROUP_ALT", () => {
-    sthm(@grouptheory.group_element_order_prod_group_alt())
+    sthm(@grouptheory.thm("GROUP_ELEMENT_ORDER_PROD_GROUP_ALT"))
   })
   log.attempt("GROUP_ELEMENT_ORDER_SUM_GROUP", () => {
-    sthm(@grouptheory.group_element_order_sum_group())
+    sthm(@grouptheory.thm("GROUP_ELEMENT_ORDER_SUM_GROUP"))
   })
   log.attempt("GROUP_ELEMENT_ORDER_SUM_GROUP_EQ_0", () => {
-    sthm(@grouptheory.group_element_order_sum_group_eq_0())
+    sthm(@grouptheory.thm("GROUP_ELEMENT_ORDER_SUM_GROUP_EQ_0"))
   })
   log.attempt("GROUP_ELEMENT_ORDER_COPRIME_DECOMP_EXPLICIT", () => {
-    sthm(@grouptheory.group_element_order_coprime_decomp_explicit())
+    sthm(@grouptheory.thm("GROUP_ELEMENT_ORDER_COPRIME_DECOMP_EXPLICIT"))
   })
   log.attempt("GROUP_ELEMENT_ORDER_COPRIME_DECOMP_UNIQUE", () => {
-    sthm(@grouptheory.group_element_order_coprime_decomp_unique())
+    sthm(@grouptheory.thm("GROUP_ELEMENT_ORDER_COPRIME_DECOMP_UNIQUE"))
   })
   log.attempt("GROUP_ELEMENT_ORDER_COPRIME_DECOMP", () => {
-    sthm(@grouptheory.group_element_order_coprime_decomp())
+    sthm(@grouptheory.thm("GROUP_ELEMENT_ORDER_COPRIME_DECOMP"))
   })
   log.attempt("GROUP_ELEMENT_ORDER_COPRIME_DECOMP_DIVIDES", () => {
-    sthm(@grouptheory.group_element_order_coprime_decomp_divides())
+    sthm(@grouptheory.thm("GROUP_ELEMENT_ORDER_COPRIME_DECOMP_DIVIDES"))
   })
   log.attempt("GROUP_POW_EQ_ID_DECOMP", () => {
-    sthm(@grouptheory.group_pow_eq_id_decomp())
+    sthm(@grouptheory.thm("GROUP_POW_EQ_ID_DECOMP"))
   })
   log.attempt("GROUP_ELEMENT_ORDER_PRIMEPOW_DECOMP", () => {
-    sthm(@grouptheory.group_element_order_primepow_decomp())
+    sthm(@grouptheory.thm("GROUP_ELEMENT_ORDER_PRIMEPOW_DECOMP"))
   })
   log.attempt("SUBGROUP_OF_TORSION_GENERAL", () => {
-    sthm(@grouptheory.subgroup_of_torsion_general())
+    sthm(@grouptheory.thm("SUBGROUP_OF_TORSION_GENERAL"))
   })
   log.attempt("SUBGROUP_OF_TORSION_GEN", () => {
-    sthm(@grouptheory.subgroup_of_torsion_gen())
+    sthm(@grouptheory.thm("SUBGROUP_OF_TORSION_GEN"))
   })
   log.attempt("SUBGROUP_OF_TORSION", () => {
-    sthm(@grouptheory.subgroup_of_torsion())
+    sthm(@grouptheory.thm("SUBGROUP_OF_TORSION"))
   })
   log.attempt("SUBGROUP_OF_PRIMES_TORSION", () => {
-    sthm(@grouptheory.subgroup_of_primes_torsion())
+    sthm(@grouptheory.thm("SUBGROUP_OF_PRIMES_TORSION"))
   })
   log.attempt("SUBGROUP_OF_PRIME_TORSION", () => {
-    sthm(@grouptheory.subgroup_of_prime_torsion())
+    sthm(@grouptheory.thm("SUBGROUP_OF_PRIME_TORSION"))
   })
   log.attempt("SUBGROUP_OF_LOWER_ORDER", () => {
-    sthm(@grouptheory.subgroup_of_lower_order())
+    sthm(@grouptheory.thm("SUBGROUP_OF_LOWER_ORDER"))
   })
   log.attempt("SUBGROUP_OF_LOWER_ORDER_ALT", () => {
-    sthm(@grouptheory.subgroup_of_lower_order_alt())
+    sthm(@grouptheory.thm("SUBGROUP_OF_LOWER_ORDER_ALT"))
   })
   log.attempt("SUBGROUP_OF_NONDIVISIBLE_ORDER", () => {
-    sthm(@grouptheory.subgroup_of_nondivisible_order())
+    sthm(@grouptheory.thm("SUBGROUP_OF_NONDIVISIBLE_ORDER"))
   })
   log.attempt("SUBGROUP_OF_COPRIME_ORDER", () => {
-    sthm(@grouptheory.subgroup_of_coprime_order())
+    sthm(@grouptheory.thm("SUBGROUP_OF_COPRIME_ORDER"))
   })
   log.attempt("TORSION_FREE_GROUP", () => {
-    sthm(@grouptheory.torsion_free_group())
+    sthm(@grouptheory.thm("TORSION_FREE_GROUP"))
   })
   log.attempt("TORSION_FREE_GROUP_ALT", () => {
-    sthm(@grouptheory.torsion_free_group_alt())
+    sthm(@grouptheory.thm("TORSION_FREE_GROUP_ALT"))
   })
   log.attempt("QUOTIENT_GROUP_POW_EQ_ID", () => {
-    sthm(@grouptheory.quotient_group_pow_eq_id())
+    sthm(@grouptheory.thm("QUOTIENT_GROUP_POW_EQ_ID"))
   })
   log.attempt("TORSION_FREE_QUOTIENT_GROUP", () => {
-    sthm(@grouptheory.torsion_free_quotient_group())
+    sthm(@grouptheory.thm("TORSION_FREE_QUOTIENT_GROUP"))
   })
   log.attempt("IMAGE_GROUP_CONJUGATION_TORSION_GEN", () => {
-    sthm(@grouptheory.image_group_conjugation_torsion_gen())
+    sthm(@grouptheory.thm("IMAGE_GROUP_CONJUGATION_TORSION_GEN"))
   })
   log.attempt("NORMAL_SUBGROUP_OF_TORSION_GEN", () => {
-    sthm(@grouptheory.normal_subgroup_of_torsion_gen())
+    sthm(@grouptheory.thm("NORMAL_SUBGROUP_OF_TORSION_GEN"))
   })
   log.attempt("NORMAL_SUBGROUP_OF_TORSION", () => {
-    sthm(@grouptheory.normal_subgroup_of_torsion())
+    sthm(@grouptheory.thm("NORMAL_SUBGROUP_OF_TORSION"))
   })
   log.attempt("SUBGROUP_OF_POWERS", () => {
-    sthm(@grouptheory.subgroup_of_powers())
+    sthm(@grouptheory.thm("SUBGROUP_OF_POWERS"))
   })
   log.attempt("CARRIER_SUBGROUP_GENERATED_BY_SING", () => {
-    sthm(@grouptheory.carrier_subgroup_generated_by_sing())
+    sthm(@grouptheory.thm("CARRIER_SUBGROUP_GENERATED_BY_SING"))
   })
-  log.attempt("cyclic_group", () => sthm(@grouptheory.cyclic_group()))
-  log.attempt("CYCLIC_GROUP", () => sthm(@grouptheory.cyclic_group_v1()))
+  log.attempt("cyclic_group", () => sthm(@grouptheory.thm("cyclic_group")))
+  log.attempt("CYCLIC_GROUP", () => sthm(@grouptheory.thm("CYCLIC_GROUP")))
   log.attempt("CYCLIC_IMP_ABELIAN_GROUP", () => {
-    sthm(@grouptheory.cyclic_imp_abelian_group())
+    sthm(@grouptheory.thm("CYCLIC_IMP_ABELIAN_GROUP"))
   })
   log.attempt("TRIVIAL_IMP_CYCLIC_GROUP", () => {
-    sthm(@grouptheory.trivial_imp_cyclic_group())
+    sthm(@grouptheory.thm("TRIVIAL_IMP_CYCLIC_GROUP"))
   })
-  log.attempt("CYCLIC_GROUP_ALT", () => sthm(@grouptheory.cyclic_group_alt()))
+  log.attempt("CYCLIC_GROUP_ALT", () => sthm(@grouptheory.thm("CYCLIC_GROUP_ALT")))
   log.attempt("CYCLIC_GROUP_GENERATED", () => {
-    sthm(@grouptheory.cyclic_group_generated())
+    sthm(@grouptheory.thm("CYCLIC_GROUP_GENERATED"))
   })
   log.attempt("CYCLIC_GROUP_EPIMORPHIC_IMAGE", () => {
-    sthm(@grouptheory.cyclic_group_epimorphic_image())
+    sthm(@grouptheory.thm("CYCLIC_GROUP_EPIMORPHIC_IMAGE"))
   })
   log.attempt("ISOMORPHIC_GROUP_CYCLICITY", () => {
-    sthm(@grouptheory.isomorphic_group_cyclicity())
+    sthm(@grouptheory.thm("ISOMORPHIC_GROUP_CYCLICITY"))
   })
   log.attempt("SUBGROUP_OF_CYCLIC_GROUP_EXPLICIT", () => {
-    sthm(@grouptheory.subgroup_of_cyclic_group_explicit())
+    sthm(@grouptheory.thm("SUBGROUP_OF_CYCLIC_GROUP_EXPLICIT"))
   })
   log.attempt("SUBGROUP_OF_CYCLIC_GROUP", () => {
-    sthm(@grouptheory.subgroup_of_cyclic_group())
+    sthm(@grouptheory.thm("SUBGROUP_OF_CYCLIC_GROUP"))
   })
   log.attempt("CYCLIC_GROUP_QUOTIENT_GROUP", () => {
-    sthm(@grouptheory.cyclic_group_quotient_group())
+    sthm(@grouptheory.thm("CYCLIC_GROUP_QUOTIENT_GROUP"))
   })
   log.attempt("NO_PROPER_SUBGROUPS_IMP_CYCLIC", () => {
-    sthm(@grouptheory.no_proper_subgroups_imp_cyclic())
+    sthm(@grouptheory.thm("NO_PROPER_SUBGROUPS_IMP_CYCLIC"))
   })
   log.attempt("FINITE_CYCLIC_SUBGROUP", () => {
-    sthm(@grouptheory.finite_cyclic_subgroup())
+    sthm(@grouptheory.thm("FINITE_CYCLIC_SUBGROUP"))
   })
   log.attempt("INFINITE_CYCLIC_SUBGROUP", () => {
-    sthm(@grouptheory.infinite_cyclic_subgroup())
+    sthm(@grouptheory.thm("INFINITE_CYCLIC_SUBGROUP"))
   })
   log.attempt("FINITE_CYCLIC_SUBGROUP_ALT", () => {
-    sthm(@grouptheory.finite_cyclic_subgroup_alt())
+    sthm(@grouptheory.thm("FINITE_CYCLIC_SUBGROUP_ALT"))
   })
   log.attempt("INFINITE_CYCLIC_SUBGROUP_ALT", () => {
-    sthm(@grouptheory.infinite_cyclic_subgroup_alt())
+    sthm(@grouptheory.thm("INFINITE_CYCLIC_SUBGROUP_ALT"))
   })
   log.attempt("FINITE_CYCLIC_SUBGROUP_ORDER", () => {
-    sthm(@grouptheory.finite_cyclic_subgroup_order())
+    sthm(@grouptheory.thm("FINITE_CYCLIC_SUBGROUP_ORDER"))
   })
   log.attempt("INFINITE_CYCLIC_SUBGROUP_ORDER", () => {
-    sthm(@grouptheory.infinite_cyclic_subgroup_order())
+    sthm(@grouptheory.thm("INFINITE_CYCLIC_SUBGROUP_ORDER"))
   })
   log.attempt("FINITE_CYCLIC_SUBGROUP_EXPLICIT", () => {
-    sthm(@grouptheory.finite_cyclic_subgroup_explicit())
+    sthm(@grouptheory.thm("FINITE_CYCLIC_SUBGROUP_EXPLICIT"))
   })
   log.attempt("FINITE_SUBGROUPS_EQ", () => {
-    sthm(@grouptheory.finite_subgroups_eq())
+    sthm(@grouptheory.thm("FINITE_SUBGROUPS_EQ"))
   })
   log.attempt("CARD_CYCLIC_SUBGROUP_ORDER", () => {
-    sthm(@grouptheory.card_cyclic_subgroup_order())
+    sthm(@grouptheory.thm("CARD_CYCLIC_SUBGROUP_ORDER"))
   })
   log.attempt("PRIME_ORDER_IMP_NO_PROPER_SUBGROUPS", () => {
-    sthm(@grouptheory.prime_order_imp_no_proper_subgroups())
+    sthm(@grouptheory.thm("PRIME_ORDER_IMP_NO_PROPER_SUBGROUPS"))
   })
   log.attempt("PRIME_ORDER_EQ_NO_PROPER_SUBGROUPS", () => {
-    sthm(@grouptheory.prime_order_eq_no_proper_subgroups())
+    sthm(@grouptheory.thm("PRIME_ORDER_EQ_NO_PROPER_SUBGROUPS"))
   })
   log.attempt("NO_PROPER_SUBGROUPS_EQ_CYCLIC_PRIME_ORDER", () => {
-    sthm(@grouptheory.no_proper_subgroups_eq_cyclic_prime_order())
+    sthm(@grouptheory.thm("NO_PROPER_SUBGROUPS_EQ_CYCLIC_PRIME_ORDER"))
   })
   log.attempt("ABELIAN_SIMPLE_GROUP", () => {
-    sthm(@grouptheory.abelian_simple_group())
+    sthm(@grouptheory.thm("ABELIAN_SIMPLE_GROUP"))
   })
   log.attempt("PRIME_ORDER_IMP_CYCLIC_GROUP", () => {
-    sthm(@grouptheory.prime_order_imp_cyclic_group())
+    sthm(@grouptheory.thm("PRIME_ORDER_IMP_CYCLIC_GROUP"))
   })
   log.attempt("GROUP_ELEMENT_ORDER_DIVIDES_GROUP_ORDER", () => {
-    sthm(@grouptheory.group_element_order_divides_group_order())
+    sthm(@grouptheory.thm("GROUP_ELEMENT_ORDER_DIVIDES_GROUP_ORDER"))
   })
   log.attempt("GROUP_POW_GROUP_ORDER", () => {
-    sthm(@grouptheory.group_pow_group_order())
+    sthm(@grouptheory.thm("GROUP_POW_GROUP_ORDER"))
   })
   log.attempt("GROUP_ZPOW_REM_ORDER", () => {
-    sthm(@grouptheory.group_zpow_rem_order())
+    sthm(@grouptheory.thm("GROUP_ZPOW_REM_ORDER"))
   })
   log.attempt("GROUP_POW_MOD_ORDER", () => {
-    sthm(@grouptheory.group_pow_mod_order())
+    sthm(@grouptheory.thm("GROUP_POW_MOD_ORDER"))
   })
   log.attempt("SUBGROUP_OF_FINITE_CYCLIC_GROUP", () => {
-    sthm(@grouptheory.subgroup_of_finite_cyclic_group())
+    sthm(@grouptheory.thm("SUBGROUP_OF_FINITE_CYCLIC_GROUP"))
   })
   log.attempt("COUNT_FINITE_CYCLIC_GROUP_SUBGROUPS", () => {
-    sthm(@grouptheory.count_finite_cyclic_group_subgroups())
+    sthm(@grouptheory.thm("COUNT_FINITE_CYCLIC_GROUP_SUBGROUPS"))
   })
   log.attempt("COUNT_FINITE_CYCLIC_GROUP_SUBGROUPS_ALL", () => {
-    sthm(@grouptheory.count_finite_cyclic_group_subgroups_all())
+    sthm(@grouptheory.thm("COUNT_FINITE_CYCLIC_GROUP_SUBGROUPS_ALL"))
   })
   log.attempt("MAXIMAL_SUBGROUP_PRIME_INDEX", () => {
-    sthm(@grouptheory.maximal_subgroup_prime_index())
+    sthm(@grouptheory.thm("MAXIMAL_SUBGROUP_PRIME_INDEX"))
   })
   log.attempt("PRIME_INDEX_MAXIMAL_PROPER_SUBGROUP", () => {
-    sthm(@grouptheory.prime_index_maximal_proper_subgroup())
+    sthm(@grouptheory.thm("PRIME_INDEX_MAXIMAL_PROPER_SUBGROUP"))
   })
   log.attempt("MAXIMAL_PROPER_SUBGROUP_PRIME_INDEX", () => {
-    sthm(@grouptheory.maximal_proper_subgroup_prime_index())
+    sthm(@grouptheory.thm("MAXIMAL_PROPER_SUBGROUP_PRIME_INDEX"))
   })
-  log.attempt("GROUP_ZPOW_CANCEL", () => sthm(@grouptheory.group_zpow_cancel()))
-  log.attempt("GROUP_POW_CANCEL", () => sthm(@grouptheory.group_pow_cancel()))
+  log.attempt("GROUP_ZPOW_CANCEL", () => sthm(@grouptheory.thm("GROUP_ZPOW_CANCEL")))
+  log.attempt("GROUP_POW_CANCEL", () => sthm(@grouptheory.thm("GROUP_POW_CANCEL")))
   log.attempt("finitely_generated_group", () => {
-    sthm(@grouptheory.finitely_generated_group())
+    sthm(@grouptheory.thm("finitely_generated_group"))
   })
   log.attempt("FINITELY_GENERATED_GROUP", () => {
-    sthm(@grouptheory.finitely_generated_group_v1())
+    sthm(@grouptheory.thm("FINITELY_GENERATED_GROUP"))
   })
   log.attempt("CYCLIC_IMP_FINITELY_GENERATED_GROUP", () => {
-    sthm(@grouptheory.cyclic_imp_finitely_generated_group())
+    sthm(@grouptheory.thm("CYCLIC_IMP_FINITELY_GENERATED_GROUP"))
   })
   log.attempt("FINITE_IMP_FINITELY_GENERATED_GROUP", () => {
-    sthm(@grouptheory.finite_imp_finitely_generated_group())
+    sthm(@grouptheory.thm("FINITE_IMP_FINITELY_GENERATED_GROUP"))
   })
   log.attempt("TRIVIAL_IMP_FINITELY_GENERATED_GROUP", () => {
-    sthm(@grouptheory.trivial_imp_finitely_generated_group())
+    sthm(@grouptheory.thm("TRIVIAL_IMP_FINITELY_GENERATED_GROUP"))
   })
   log.attempt("FINITELY_GENERATED_GROUP_EPIMORPHIC_IMAGE", () => {
-    sthm(@grouptheory.finitely_generated_group_epimorphic_image())
+    sthm(@grouptheory.thm("FINITELY_GENERATED_GROUP_EPIMORPHIC_IMAGE"))
   })
   log.attempt("ISOMORPHIC_GROUP_FINITE_GENERATION", () => {
-    sthm(@grouptheory.isomorphic_group_finite_generation())
+    sthm(@grouptheory.thm("ISOMORPHIC_GROUP_FINITE_GENERATION"))
   })
   log.attempt("FINITELY_GENERATED_GROUP_QUOTIENT_GROUP", () => {
-    sthm(@grouptheory.finitely_generated_group_quotient_group())
+    sthm(@grouptheory.thm("FINITELY_GENERATED_GROUP_QUOTIENT_GROUP"))
   })
   log.attempt("FINITELY_GENERATED_IMP_COUNTABLE_GROUP", () => {
-    sthm(@grouptheory.finitely_generated_imp_countable_group())
+    sthm(@grouptheory.thm("FINITELY_GENERATED_IMP_COUNTABLE_GROUP"))
   })
   log.attempt("FINITELY_GENERATED_PROD_GROUP", () => {
-    sthm(@grouptheory.finitely_generated_prod_group())
+    sthm(@grouptheory.thm("FINITELY_GENERATED_PROD_GROUP"))
   })
   log.attempt("FINITELY_GENERATED_PRODUCT_GROUP", () => {
-    sthm(@grouptheory.finitely_generated_product_group())
+    sthm(@grouptheory.thm("FINITELY_GENERATED_PRODUCT_GROUP"))
   })
   log.attempt("FINITELY_GENERATED_SUM_GROUP", () => {
-    sthm(@grouptheory.finitely_generated_sum_group())
+    sthm(@grouptheory.thm("FINITELY_GENERATED_SUM_GROUP"))
   })
   log.attempt("FINITE_GROUP_ACTIONS", () => {
-    sthm(@grouptheory.finite_group_actions())
+    sthm(@grouptheory.thm("FINITE_GROUP_ACTIONS"))
   })
   log.attempt("FINITELY_GENERATED_FIXED_INDEX_SUBGROUPS", () => {
-    sthm(@grouptheory.finitely_generated_fixed_index_subgroups())
+    sthm(@grouptheory.thm("FINITELY_GENERATED_FIXED_INDEX_SUBGROUPS"))
   })
   log.attempt("FINITELY_GENERATED_FINITE_INDEX_SUBGROUP", () => {
-    sthm(@grouptheory.finitely_generated_finite_index_subgroup())
+    sthm(@grouptheory.thm("FINITELY_GENERATED_FINITE_INDEX_SUBGROUP"))
   })
   log.attempt("FINITELY_GENERATED_ABELIAN_SUBGROUP_EXPLICIT", () => {
-    sthm(@grouptheory.finitely_generated_abelian_subgroup_explicit())
+    sthm(@grouptheory.thm("FINITELY_GENERATED_ABELIAN_SUBGROUP_EXPLICIT"))
   })
   log.attempt("FINITELY_GENERATED_ABELIAN_SUBGROUP", () => {
-    sthm(@grouptheory.finitely_generated_abelian_subgroup())
+    sthm(@grouptheory.thm("FINITELY_GENERATED_ABELIAN_SUBGROUP"))
   })
   log.attempt("MAXIMAL_SUBGROUP_EXISTS", () => {
-    sthm(@grouptheory.maximal_subgroup_exists())
+    sthm(@grouptheory.thm("MAXIMAL_SUBGROUP_EXISTS"))
   })
   log.attempt("MAXIMAL_NORMAL_SUBGROUP_EXISTS", () => {
-    sthm(@grouptheory.maximal_normal_subgroup_exists())
+    sthm(@grouptheory.thm("MAXIMAL_NORMAL_SUBGROUP_EXISTS"))
   })
-  log.attempt("integer_group", () => sthm(@grouptheory.integer_group()))
-  log.attempt("INTEGER_GROUP", () => sthm(@grouptheory.integer_group_v1()))
+  log.attempt("integer_group", () => sthm(@grouptheory.thm("integer_group")))
+  log.attempt("INTEGER_GROUP", () => sthm(@grouptheory.thm("INTEGER_GROUP")))
   log.attempt("ABELIAN_INTEGER_GROUP", () => {
-    sthm(@grouptheory.abelian_integer_group())
+    sthm(@grouptheory.thm("ABELIAN_INTEGER_GROUP"))
   })
   log.attempt("INFINITE_INTEGER_GROUP", () => {
-    sthm(@grouptheory.infinite_integer_group())
+    sthm(@grouptheory.thm("INFINITE_INTEGER_GROUP"))
   })
   log.attempt("GROUP_POW_INTEGER_GROUP", () => {
-    sthm(@grouptheory.group_pow_integer_group())
+    sthm(@grouptheory.thm("GROUP_POW_INTEGER_GROUP"))
   })
   log.attempt("GROUP_ZPOW_INTEGER_GROUP", () => {
-    sthm(@grouptheory.group_zpow_integer_group())
+    sthm(@grouptheory.thm("GROUP_ZPOW_INTEGER_GROUP"))
   })
   log.attempt("GROUP_ELEMENT_ORDER_INTEGER_GROUP", () => {
-    sthm(@grouptheory.group_element_order_integer_group())
+    sthm(@grouptheory.thm("GROUP_ELEMENT_ORDER_INTEGER_GROUP"))
   })
   log.attempt("GROUP_ENDOMORPHISM_INTEGER_GROUP_MUL", () => {
-    sthm(@grouptheory.group_endomorphism_integer_group_mul())
+    sthm(@grouptheory.thm("GROUP_ENDOMORPHISM_INTEGER_GROUP_MUL"))
   })
   log.attempt("GROUP_ENDOMORPHISM_INTEGER_GROUP_EXPLICIT", () => {
-    sthm(@grouptheory.group_endomorphism_integer_group_explicit())
+    sthm(@grouptheory.thm("GROUP_ENDOMORPHISM_INTEGER_GROUP_EXPLICIT"))
   })
   log.attempt("GROUP_ENDOMORPHISM_INTEGER_GROUP_EQ", () => {
-    sthm(@grouptheory.group_endomorphism_integer_group_eq())
+    sthm(@grouptheory.thm("GROUP_ENDOMORPHISM_INTEGER_GROUP_EQ"))
   })
   log.attempt("GROUP_ENDOMORPHISM_INTEGER_GROUP_EQ_ALT", () => {
-    sthm(@grouptheory.group_endomorphism_integer_group_eq_alt())
+    sthm(@grouptheory.thm("GROUP_ENDOMORPHISM_INTEGER_GROUP_EQ_ALT"))
   })
   log.attempt("GROUP_HOMOMORPHISM_GROUP_ZPOW", () => {
-    sthm(@grouptheory.group_homomorphism_group_zpow())
+    sthm(@grouptheory.thm("GROUP_HOMOMORPHISM_GROUP_ZPOW"))
   })
   log.attempt("GROUP_EPIMORPHISM_GROUP_ZPOW", () => {
-    sthm(@grouptheory.group_epimorphism_group_zpow())
+    sthm(@grouptheory.thm("GROUP_EPIMORPHISM_GROUP_ZPOW"))
   })
   log.attempt("GROUP_ISOMORPHISM_GROUP_ZPOW", () => {
-    sthm(@grouptheory.group_isomorphism_group_zpow())
+    sthm(@grouptheory.thm("GROUP_ISOMORPHISM_GROUP_ZPOW"))
   })
   log.attempt("ISOMORPHIC_GROUP_INFINITE_CYCLIC_INTEGER", () => {
-    sthm(@grouptheory.isomorphic_group_infinite_cyclic_integer())
+    sthm(@grouptheory.thm("ISOMORPHIC_GROUP_INFINITE_CYCLIC_INTEGER"))
   })
   log.attempt("ISOMORPHIC_INFINITE_CYCLIC_GROUPS", () => {
-    sthm(@grouptheory.isomorphic_infinite_cyclic_groups())
+    sthm(@grouptheory.thm("ISOMORPHIC_INFINITE_CYCLIC_GROUPS"))
   })
-  log.attempt("integer_mod_group", () => sthm(@grouptheory.integer_mod_group()))
+  log.attempt("integer_mod_group", () => sthm(@grouptheory.thm("integer_mod_group")))
   log.attempt("INTEGER_MOD_GROUP", () => {
-    sthm(@grouptheory.integer_mod_group_v1())
+    sthm(@grouptheory.thm("INTEGER_MOD_GROUP"))
   })
   log.attempt("INTEGER_MOD_GROUP_TRIVIAL", () => {
-    sthm(@grouptheory.integer_mod_group_trivial())
+    sthm(@grouptheory.thm("INTEGER_MOD_GROUP_TRIVIAL"))
   })
   log.attempt("GROUP_CARRIER_INTEGER_MOD_GROUP", () => {
-    sthm(@grouptheory.group_carrier_integer_mod_group())
+    sthm(@grouptheory.thm("GROUP_CARRIER_INTEGER_MOD_GROUP"))
   })
   log.attempt("GROUP_POW_INTEGER_MOD_GROUP", () => {
-    sthm(@grouptheory.group_pow_integer_mod_group())
+    sthm(@grouptheory.thm("GROUP_POW_INTEGER_MOD_GROUP"))
   })
   log.attempt("GROUP_ZPOW_INTEGER_MOD_GROUP", () => {
-    sthm(@grouptheory.group_zpow_integer_mod_group())
+    sthm(@grouptheory.thm("GROUP_ZPOW_INTEGER_MOD_GROUP"))
   })
   log.attempt("ABELIAN_INTEGER_MOD_GROUP", () => {
-    sthm(@grouptheory.abelian_integer_mod_group())
+    sthm(@grouptheory.thm("ABELIAN_INTEGER_MOD_GROUP"))
   })
   log.attempt("INTEGER_MOD_GROUP_0", () => {
-    sthm(@grouptheory.integer_mod_group_0())
+    sthm(@grouptheory.thm("INTEGER_MOD_GROUP_0"))
   })
   log.attempt("INTEGER_MOD_GROUP_1R", () => {
-    sthm(@grouptheory.integer_mod_group_1r())
+    sthm(@grouptheory.thm("INTEGER_MOD_GROUP_1R"))
   })
   log.attempt("INTEGER_MOD_GROUP_1", () => {
-    sthm(@grouptheory.integer_mod_group_1())
+    sthm(@grouptheory.thm("INTEGER_MOD_GROUP_1"))
   })
   log.attempt("GROUP_HOMOMORPHISM_PROD_INTEGER_MOD_GROUP", () => {
-    sthm(@grouptheory.group_homomorphism_prod_integer_mod_group())
+    sthm(@grouptheory.thm("GROUP_HOMOMORPHISM_PROD_INTEGER_MOD_GROUP"))
   })
   log.attempt("TRIVIAL_INTEGER_MOD_GROUP", () => {
-    sthm(@grouptheory.trivial_integer_mod_group())
+    sthm(@grouptheory.thm("TRIVIAL_INTEGER_MOD_GROUP"))
   })
   log.attempt("NON_TRIVIAL_INTEGER_GROUP", () => {
-    sthm(@grouptheory.non_trivial_integer_group())
+    sthm(@grouptheory.thm("NON_TRIVIAL_INTEGER_GROUP"))
   })
   log.attempt("GROUP_ELEMENT_ORDER_INTEGER_MOD_GROUP_1", () => {
-    sthm(@grouptheory.group_element_order_integer_mod_group_1())
+    sthm(@grouptheory.thm("GROUP_ELEMENT_ORDER_INTEGER_MOD_GROUP_1"))
   })
   log.attempt("GROUP_ELEMENT_ORDER_INTEGER_MOD_GROUP_1R", () => {
-    sthm(@grouptheory.group_element_order_integer_mod_group_1r())
+    sthm(@grouptheory.thm("GROUP_ELEMENT_ORDER_INTEGER_MOD_GROUP_1R"))
   })
   log.attempt("GROUP_ELEMENT_ORDER_INTEGER_MOD_GROUP", () => {
-    sthm(@grouptheory.group_element_order_integer_mod_group())
+    sthm(@grouptheory.thm("GROUP_ELEMENT_ORDER_INTEGER_MOD_GROUP"))
   })
   log.attempt("INTEGER_MOD_SUBGROUP_GENERATED_BY_1R", () => {
-    sthm(@grouptheory.integer_mod_subgroup_generated_by_1r())
+    sthm(@grouptheory.thm("INTEGER_MOD_SUBGROUP_GENERATED_BY_1R"))
   })
   log.attempt("INTEGER_MOD_SUBGROUP_GENERATED_BY_1", () => {
-    sthm(@grouptheory.integer_mod_subgroup_generated_by_1())
+    sthm(@grouptheory.thm("INTEGER_MOD_SUBGROUP_GENERATED_BY_1"))
   })
   log.attempt("CYCLIC_GROUP_INTEGER_MOD_GROUP", () => {
-    sthm(@grouptheory.cyclic_group_integer_mod_group())
+    sthm(@grouptheory.thm("CYCLIC_GROUP_INTEGER_MOD_GROUP"))
   })
   log.attempt("CYCLIC_INTEGER_GROUP", () => {
-    sthm(@grouptheory.cyclic_integer_group())
+    sthm(@grouptheory.thm("CYCLIC_INTEGER_GROUP"))
   })
   log.attempt("FINITE_INTEGER_MOD_GROUP", () => {
-    sthm(@grouptheory.finite_integer_mod_group())
+    sthm(@grouptheory.thm("FINITE_INTEGER_MOD_GROUP"))
   })
   log.attempt("GROUP_EPIMORPHISM_INTEGER_MOD_GROUP_ZPOW", () => {
-    sthm(@grouptheory.group_epimorphism_integer_mod_group_zpow())
+    sthm(@grouptheory.thm("GROUP_EPIMORPHISM_INTEGER_MOD_GROUP_ZPOW"))
   })
   log.attempt("GROUP_ISOMORPHISM_GROUP_ZPOW_GEN", () => {
-    sthm(@grouptheory.group_isomorphism_group_zpow_gen())
+    sthm(@grouptheory.thm("GROUP_ISOMORPHISM_GROUP_ZPOW_GEN"))
   })
   log.attempt("ISOMORPHIC_GROUP_CYCLIC_INTEGER", () => {
-    sthm(@grouptheory.isomorphic_group_cyclic_integer())
+    sthm(@grouptheory.thm("ISOMORPHIC_GROUP_CYCLIC_INTEGER"))
   })
   log.attempt("ORDER_INTEGER_MOD_GROUP", () => {
-    sthm(@grouptheory.order_integer_mod_group())
+    sthm(@grouptheory.thm("ORDER_INTEGER_MOD_GROUP"))
   })
   log.attempt("ISOMORPHIC_FINITE_CYCLIC_INTEGER_MOD_GROUP", () => {
-    sthm(@grouptheory.isomorphic_finite_cyclic_integer_mod_group())
+    sthm(@grouptheory.thm("ISOMORPHIC_FINITE_CYCLIC_INTEGER_MOD_GROUP"))
   })
   log.attempt("ISOMORPHIC_GROUP_INTEGER_MOD_GROUP", () => {
-    sthm(@grouptheory.isomorphic_group_integer_mod_group())
+    sthm(@grouptheory.thm("ISOMORPHIC_GROUP_INTEGER_MOD_GROUP"))
   })
   log.attempt("ISOMORPHIC_INTEGER_MOD_GROUPS", () => {
-    sthm(@grouptheory.isomorphic_integer_mod_groups())
+    sthm(@grouptheory.thm("ISOMORPHIC_INTEGER_MOD_GROUPS"))
   })
   log.attempt("ISOMORPHIC_FINITE_CYCLIC_GROUPS", () => {
-    sthm(@grouptheory.isomorphic_finite_cyclic_groups())
+    sthm(@grouptheory.thm("ISOMORPHIC_FINITE_CYCLIC_GROUPS"))
   })
   log.attempt("CYCLIC_IMP_COUNTABLE_GROUP", () => {
-    sthm(@grouptheory.cyclic_imp_countable_group())
+    sthm(@grouptheory.thm("CYCLIC_IMP_COUNTABLE_GROUP"))
   })
   log.attempt("SUBGROUP_GENERATED_ELEMENT_ORDER", () => {
-    sthm(@grouptheory.subgroup_generated_element_order())
+    sthm(@grouptheory.thm("SUBGROUP_GENERATED_ELEMENT_ORDER"))
   })
   log.attempt("CYCLIC_GROUP_ELEMENT_ORDER", () => {
-    sthm(@grouptheory.cyclic_group_element_order())
+    sthm(@grouptheory.thm("CYCLIC_GROUP_ELEMENT_ORDER"))
   })
   log.attempt("CYCLIC_PROD_INTEGER_MOD_GROUP", () => {
-    sthm(@grouptheory.cyclic_prod_integer_mod_group())
+    sthm(@grouptheory.thm("CYCLIC_PROD_INTEGER_MOD_GROUP"))
   })
   log.attempt("ISOMORPHIC_PROD_INTEGER_MOD_GROUP", () => {
-    sthm(@grouptheory.isomorphic_prod_integer_mod_group())
+    sthm(@grouptheory.thm("ISOMORPHIC_PROD_INTEGER_MOD_GROUP"))
   })
   log.attempt("GROUP_ISOMORPHISM_PROD_INTEGER_MOD_GROUP", () => {
-    sthm(@grouptheory.group_isomorphism_prod_integer_mod_group())
+    sthm(@grouptheory.thm("GROUP_ISOMORPHISM_PROD_INTEGER_MOD_GROUP"))
   })
-  log.attempt("CYCLIC_PROD_GROUP", () => sthm(@grouptheory.cyclic_prod_group()))
+  log.attempt("CYCLIC_PROD_GROUP", () => sthm(@grouptheory.thm("CYCLIC_PROD_GROUP")))
   log.attempt("CYCLIC_PRIME_ORDER_GROUP", () => {
-    sthm(@grouptheory.cyclic_prime_order_group())
+    sthm(@grouptheory.thm("CYCLIC_PRIME_ORDER_GROUP"))
   })
   log.attempt("GROUP_ELEMENT_ORDER_PRIME", () => {
-    sthm(@grouptheory.group_element_order_prime())
+    sthm(@grouptheory.thm("GROUP_ELEMENT_ORDER_PRIME"))
   })
   log.attempt("GENERATOR_INTEGER_MOD_GROUP", () => {
-    sthm(@grouptheory.generator_integer_mod_group())
+    sthm(@grouptheory.thm("GENERATOR_INTEGER_MOD_GROUP"))
   })
   log.attempt("CYCLIC_GROUP_PRIME_ORDER_EQ", () => {
-    sthm(@grouptheory.cyclic_group_prime_order_eq())
+    sthm(@grouptheory.thm("CYCLIC_GROUP_PRIME_ORDER_EQ"))
   })
-  log.attempt("pgroup", () => sthm(@grouptheory.pgroup()))
+  log.attempt("pgroup", () => sthm(@grouptheory.thm("pgroup")))
   log.attempt("PGROUP_MONOMORPHIC_PREIMAGE", () => {
-    sthm(@grouptheory.pgroup_monomorphic_preimage())
+    sthm(@grouptheory.thm("PGROUP_MONOMORPHIC_PREIMAGE"))
   })
   log.attempt("PGROUP_EPIMORPHIC_IMAGE", () => {
-    sthm(@grouptheory.pgroup_epimorphic_image())
+    sthm(@grouptheory.thm("PGROUP_EPIMORPHIC_IMAGE"))
   })
   log.attempt("PGROUP_QUOTIENT_GROUP", () => {
-    sthm(@grouptheory.pgroup_quotient_group())
+    sthm(@grouptheory.thm("PGROUP_QUOTIENT_GROUP"))
   })
   log.attempt("PGROUP_SUBGROUP_GENERATED", () => {
-    sthm(@grouptheory.pgroup_subgroup_generated())
+    sthm(@grouptheory.thm("PGROUP_SUBGROUP_GENERATED"))
   })
-  log.attempt("PGROUP_PROD_GROUP", () => sthm(@grouptheory.pgroup_prod_group()))
-  log.attempt("PGROUP_EMPTY", () => sthm(@grouptheory.pgroup_empty()))
-  log.attempt("PGROUP_MONO", () => sthm(@grouptheory.pgroup_mono()))
-  log.attempt("PGROUP_SUM_GROUP", () => sthm(@grouptheory.pgroup_sum_group()))
-  log.attempt("PGROUP_SING", () => sthm(@grouptheory.pgroup_sing()))
+  log.attempt("PGROUP_PROD_GROUP", () => sthm(@grouptheory.thm("PGROUP_PROD_GROUP")))
+  log.attempt("PGROUP_EMPTY", () => sthm(@grouptheory.thm("PGROUP_EMPTY")))
+  log.attempt("PGROUP_MONO", () => sthm(@grouptheory.thm("PGROUP_MONO")))
+  log.attempt("PGROUP_SUM_GROUP", () => sthm(@grouptheory.thm("PGROUP_SUM_GROUP")))
+  log.attempt("PGROUP_SING", () => sthm(@grouptheory.thm("PGROUP_SING")))
   log.attempt("SYLOW_THEOREM_COUNT_MOD", () => {
-    sthm(@grouptheory.sylow_theorem_count_mod())
+    sthm(@grouptheory.thm("SYLOW_THEOREM_COUNT_MOD"))
   })
-  log.attempt("SYLOW_THEOREM", () => sthm(@grouptheory.sylow_theorem()))
+  log.attempt("SYLOW_THEOREM", () => sthm(@grouptheory.thm("SYLOW_THEOREM")))
   log.attempt("CAUCHY_GROUP_THEOREM", () => {
-    sthm(@grouptheory.cauchy_group_theorem())
+    sthm(@grouptheory.thm("CAUCHY_GROUP_THEOREM"))
   })
   log.attempt("PRIME_DIVIDES_GROUP_ORDER", () => {
-    sthm(@grouptheory.prime_divides_group_order())
+    sthm(@grouptheory.thm("PRIME_DIVIDES_GROUP_ORDER"))
   })
   log.attempt("COPRIME_GROUP_ORDER", () => {
-    sthm(@grouptheory.coprime_group_order())
+    sthm(@grouptheory.thm("COPRIME_GROUP_ORDER"))
   })
-  log.attempt("FINITE_PGROUP", () => sthm(@grouptheory.finite_pgroup()))
+  log.attempt("FINITE_PGROUP", () => sthm(@grouptheory.thm("FINITE_PGROUP")))
   log.attempt("FINITE_PGROUP_SING", () => {
-    sthm(@grouptheory.finite_pgroup_sing())
+    sthm(@grouptheory.thm("FINITE_PGROUP_SING"))
   })
   log.attempt("FINITE_AND_PGROUP_SING", () => {
-    sthm(@grouptheory.finite_and_pgroup_sing())
+    sthm(@grouptheory.thm("FINITE_AND_PGROUP_SING"))
   })
   log.attempt("FINITE_GROUP_POW_INJECTIVE_EQ", () => {
-    sthm(@grouptheory.finite_group_pow_injective_eq())
+    sthm(@grouptheory.thm("FINITE_GROUP_POW_INJECTIVE_EQ"))
   })
   log.attempt("FINITE_GROUP_ZPOW_INJECTIVE_EQ", () => {
-    sthm(@grouptheory.finite_group_zpow_injective_eq())
+    sthm(@grouptheory.thm("FINITE_GROUP_ZPOW_INJECTIVE_EQ"))
   })
   log.attempt("FINITE_GROUP_POW_SURJECTIVE_EQ", () => {
-    sthm(@grouptheory.finite_group_pow_surjective_eq())
+    sthm(@grouptheory.thm("FINITE_GROUP_POW_SURJECTIVE_EQ"))
   })
   log.attempt("FINITE_GROUP_ZPOW_SURJECTIVE_EQ", () => {
-    sthm(@grouptheory.finite_group_zpow_surjective_eq())
+    sthm(@grouptheory.thm("FINITE_GROUP_ZPOW_SURJECTIVE_EQ"))
   })
   log.attempt("FINITE_GROUP_ZROOT_EXISTS", () => {
-    sthm(@grouptheory.finite_group_zroot_exists())
+    sthm(@grouptheory.thm("FINITE_GROUP_ZROOT_EXISTS"))
   })
   log.attempt("FINITE_GROUP_ROOT_EXISTS", () => {
-    sthm(@grouptheory.finite_group_root_exists())
+    sthm(@grouptheory.thm("FINITE_GROUP_ROOT_EXISTS"))
   })
   log.attempt("ABELIAN_GROUP_MONOMORPHISM_POWERING_EQ", () => {
-    sthm(@grouptheory.abelian_group_monomorphism_powering_eq())
+    sthm(@grouptheory.thm("ABELIAN_GROUP_MONOMORPHISM_POWERING_EQ"))
   })
   log.attempt("ABELIAN_GROUP_MONOMORPHISM_POWERING", () => {
-    sthm(@grouptheory.abelian_group_monomorphism_powering())
+    sthm(@grouptheory.thm("ABELIAN_GROUP_MONOMORPHISM_POWERING"))
   })
   log.attempt("ABELIAN_GROUP_ISOMORPHISM_POWERING_EQ", () => {
-    sthm(@grouptheory.abelian_group_isomorphism_powering_eq())
+    sthm(@grouptheory.thm("ABELIAN_GROUP_ISOMORPHISM_POWERING_EQ"))
   })
   log.attempt("ABELIAN_GROUP_ISOMORPHISM_POWERING", () => {
-    sthm(@grouptheory.abelian_group_isomorphism_powering())
+    sthm(@grouptheory.thm("ABELIAN_GROUP_ISOMORPHISM_POWERING"))
   })
   log.attempt("ABELIAN_GROUP_EPIMORPHISM_POWERING_EQ", () => {
-    sthm(@grouptheory.abelian_group_epimorphism_powering_eq())
+    sthm(@grouptheory.thm("ABELIAN_GROUP_EPIMORPHISM_POWERING_EQ"))
   })
   log.attempt("ABELIAN_GROUP_EPIMORPHISM_POWERING", () => {
-    sthm(@grouptheory.abelian_group_epimorphism_powering())
+    sthm(@grouptheory.thm("ABELIAN_GROUP_EPIMORPHISM_POWERING"))
   })
   log.attempt("PGROUP_ACTION_FIXPOINTS", () => {
-    sthm(@grouptheory.pgroup_action_fixpoints())
+    sthm(@grouptheory.thm("PGROUP_ACTION_FIXPOINTS"))
   })
   log.attempt("PGROUP_ACTION_FIXPOINT", () => {
-    sthm(@grouptheory.pgroup_action_fixpoint())
+    sthm(@grouptheory.thm("PGROUP_ACTION_FIXPOINT"))
   })
   log.attempt("SYLOW_THEOREM_CONJUGATE_GEN", () => {
-    sthm(@grouptheory.sylow_theorem_conjugate_gen())
+    sthm(@grouptheory.thm("SYLOW_THEOREM_CONJUGATE_GEN"))
   })
   log.attempt("SYLOW_THEOREM_CONJUGATE_SUBSET", () => {
-    sthm(@grouptheory.sylow_theorem_conjugate_subset())
+    sthm(@grouptheory.thm("SYLOW_THEOREM_CONJUGATE_SUBSET"))
   })
   log.attempt("SYLOW_THEOREM_CONJUGATE_ALT", () => {
-    sthm(@grouptheory.sylow_theorem_conjugate_alt())
+    sthm(@grouptheory.thm("SYLOW_THEOREM_CONJUGATE_ALT"))
   })
   log.attempt("SYLOW_THEOREM_CONJUGATE", () => {
-    sthm(@grouptheory.sylow_theorem_conjugate())
+    sthm(@grouptheory.thm("SYLOW_THEOREM_CONJUGATE"))
   })
   log.attempt("SYLOW_THEOREM_CONJUGATE_EQ", () => {
-    sthm(@grouptheory.sylow_theorem_conjugate_eq())
+    sthm(@grouptheory.thm("SYLOW_THEOREM_CONJUGATE_EQ"))
   })
   log.attempt("SYLOW_THEOREM_PGROUP_SUPERSET", () => {
-    sthm(@grouptheory.sylow_theorem_pgroup_superset())
+    sthm(@grouptheory.thm("SYLOW_THEOREM_PGROUP_SUPERSET"))
   })
   log.attempt("SYLOW_THEOREM_NORMAL_UNIQUE", () => {
-    sthm(@grouptheory.sylow_theorem_normal_unique())
+    sthm(@grouptheory.thm("SYLOW_THEOREM_NORMAL_UNIQUE"))
   })
   log.attempt("SYLOW_THEOREM_COUNT_NORMALIZER", () => {
-    sthm(@grouptheory.sylow_theorem_count_normalizer())
+    sthm(@grouptheory.thm("SYLOW_THEOREM_COUNT_NORMALIZER"))
   })
   log.attempt("SYLOW_THEOREM_COUNT_NORMALIZER_MUL", () => {
-    sthm(@grouptheory.sylow_theorem_count_normalizer_mul())
+    sthm(@grouptheory.thm("SYLOW_THEOREM_COUNT_NORMALIZER_MUL"))
   })
   log.attempt("SYLOW_THEOREM_NORMAL_UNIQUE_EQ", () => {
-    sthm(@grouptheory.sylow_theorem_normal_unique_eq())
+    sthm(@grouptheory.thm("SYLOW_THEOREM_NORMAL_UNIQUE_EQ"))
   })
   log.attempt("SYLOW_THEOREM_UNIQUE", () => {
-    sthm(@grouptheory.sylow_theorem_unique())
+    sthm(@grouptheory.thm("SYLOW_THEOREM_UNIQUE"))
   })
   log.attempt("SYLOW_THEOREM_COUNT_DIVISOR", () => {
-    sthm(@grouptheory.sylow_theorem_count_divisor())
+    sthm(@grouptheory.thm("SYLOW_THEOREM_COUNT_DIVISOR"))
   })
   log.attempt("PGROUP_NONTRIVIAL_CENTRE_GEN", () => {
-    sthm(@grouptheory.pgroup_nontrivial_centre_gen())
+    sthm(@grouptheory.thm("PGROUP_NONTRIVIAL_CENTRE_GEN"))
   })
   log.attempt("PGROUP_NONTRIVIAL_CENTRE", () => {
-    sthm(@grouptheory.pgroup_nontrivial_centre())
+    sthm(@grouptheory.thm("PGROUP_NONTRIVIAL_CENTRE"))
   })
   log.attempt("PGROUP_DIVIDES_NORMALIZER_QUOTIENT", () => {
-    sthm(@grouptheory.pgroup_divides_normalizer_quotient())
+    sthm(@grouptheory.thm("PGROUP_DIVIDES_NORMALIZER_QUOTIENT"))
   })
   log.attempt("PGROUP_SUBGROUP_PSUBSET_NORMALIZER", () => {
-    sthm(@grouptheory.pgroup_subgroup_psubset_normalizer())
+    sthm(@grouptheory.thm("PGROUP_SUBGROUP_PSUBSET_NORMALIZER"))
   })
   log.attempt("PGROUP_MAXIMAL_NORMAL_SUBGROUP_OF", () => {
-    sthm(@grouptheory.pgroup_maximal_normal_subgroup_of())
+    sthm(@grouptheory.thm("PGROUP_MAXIMAL_NORMAL_SUBGROUP_OF"))
   })
-  log.attempt("PGROUP_FRATTINI", () => sthm(@grouptheory.pgroup_frattini()))
+  log.attempt("PGROUP_FRATTINI", () => sthm(@grouptheory.thm("PGROUP_FRATTINI")))
   log.attempt("PGROUP_SELF_NORMALIZER", () => {
-    sthm(@grouptheory.pgroup_self_normalizer())
+    sthm(@grouptheory.thm("PGROUP_SELF_NORMALIZER"))
   })
   log.attempt("PGROUP_NORMALIZER_NORMALIZER", () => {
-    sthm(@grouptheory.pgroup_normalizer_normalizer())
+    sthm(@grouptheory.thm("PGROUP_NORMALIZER_NORMALIZER"))
   })
   log.attempt("GROUP_DISJOINT_SUM_ALT", () => {
-    sthm(@grouptheory.group_disjoint_sum_alt())
+    sthm(@grouptheory.thm("GROUP_DISJOINT_SUM_ALT"))
   })
   log.attempt("GROUP_DISJOINT_SUM_ID", () => {
-    sthm(@grouptheory.group_disjoint_sum_id())
+    sthm(@grouptheory.thm("GROUP_DISJOINT_SUM_ID"))
   })
   log.attempt("GROUP_DISJOINT_SUM_CANCEL", () => {
-    sthm(@grouptheory.group_disjoint_sum_cancel())
+    sthm(@grouptheory.thm("GROUP_DISJOINT_SUM_CANCEL"))
   })
   log.attempt("GROUP_SUM_COMMUTING_IMP_NORMAL", () => {
-    sthm(@grouptheory.group_sum_commuting_imp_normal())
+    sthm(@grouptheory.thm("GROUP_SUM_COMMUTING_IMP_NORMAL"))
   })
   log.attempt("GROUP_SUM_NORMAL_IMP_COMMUTING", () => {
-    sthm(@grouptheory.group_sum_normal_imp_commuting())
+    sthm(@grouptheory.thm("GROUP_SUM_NORMAL_IMP_COMMUTING"))
   })
   log.attempt("GROUP_SUM_NORMAL_EQ_COMMUTING", () => {
-    sthm(@grouptheory.group_sum_normal_eq_commuting())
+    sthm(@grouptheory.thm("GROUP_SUM_NORMAL_EQ_COMMUTING"))
   })
   log.attempt("GROUP_HOMOMORPHISM_GROUP_MUL_GEN", () => {
-    sthm(@grouptheory.group_homomorphism_group_mul_gen())
+    sthm(@grouptheory.thm("GROUP_HOMOMORPHISM_GROUP_MUL_GEN"))
   })
   log.attempt("GROUP_HOMOMORPHISM_GROUP_MUL_EQ", () => {
-    sthm(@grouptheory.group_homomorphism_group_mul_eq())
+    sthm(@grouptheory.thm("GROUP_HOMOMORPHISM_GROUP_MUL_EQ"))
   })
   log.attempt("GROUP_HOMOMORPHISM_GROUP_MUL", () => {
-    sthm(@grouptheory.group_homomorphism_group_mul())
+    sthm(@grouptheory.thm("GROUP_HOMOMORPHISM_GROUP_MUL"))
   })
   log.attempt("GROUP_EPIMORPHISM_GROUP_MUL_EQ", () => {
-    sthm(@grouptheory.group_epimorphism_group_mul_eq())
+    sthm(@grouptheory.thm("GROUP_EPIMORPHISM_GROUP_MUL_EQ"))
   })
   log.attempt("GROUP_MONOMORPHISM_GROUP_MUL_EQ", () => {
-    sthm(@grouptheory.group_monomorphism_group_mul_eq())
+    sthm(@grouptheory.thm("GROUP_MONOMORPHISM_GROUP_MUL_EQ"))
   })
   log.attempt("GROUP_ISOMORPHISM_GROUP_MUL_ALT", () => {
-    sthm(@grouptheory.group_isomorphism_group_mul_alt())
+    sthm(@grouptheory.thm("GROUP_ISOMORPHISM_GROUP_MUL_ALT"))
   })
   log.attempt("GROUP_ISOMORPHISM_GROUP_MUL_EQ", () => {
-    sthm(@grouptheory.group_isomorphism_group_mul_eq())
+    sthm(@grouptheory.thm("GROUP_ISOMORPHISM_GROUP_MUL_EQ"))
   })
   log.attempt("GROUP_ISOMORPHISM_GROUP_MUL_GEN", () => {
-    sthm(@grouptheory.group_isomorphism_group_mul_gen())
+    sthm(@grouptheory.thm("GROUP_ISOMORPHISM_GROUP_MUL_GEN"))
   })
   log.attempt("GROUP_ISOMORPHISM_GROUP_MUL", () => {
-    sthm(@grouptheory.group_isomorphism_group_mul())
+    sthm(@grouptheory.thm("GROUP_ISOMORPHISM_GROUP_MUL"))
   })
   log.attempt("ISOMORPHIC_PROD_GROUP_SUBGROUP_GENERATED", () => {
-    sthm(@grouptheory.isomorphic_prod_group_subgroup_generated())
+    sthm(@grouptheory.thm("ISOMORPHIC_PROD_GROUP_SUBGROUP_GENERATED"))
   })
   log.attempt("GROUP_INTER_IM_KER", () => {
-    sthm(@grouptheory.group_inter_im_ker())
+    sthm(@grouptheory.thm("GROUP_INTER_IM_KER"))
   })
-  log.attempt("GROUP_SUM_IM_KER", () => sthm(@grouptheory.group_sum_im_ker()))
-  log.attempt("GROUP_SUM_KER_IM", () => sthm(@grouptheory.group_sum_ker_im()))
+  log.attempt("GROUP_SUM_IM_KER", () => sthm(@grouptheory.thm("GROUP_SUM_IM_KER")))
+  log.attempt("GROUP_SUM_KER_IM", () => sthm(@grouptheory.thm("GROUP_SUM_KER_IM")))
   log.attempt("GROUP_SEMIDIRECT_SUM_IM_KER", () => {
-    sthm(@grouptheory.group_semidirect_sum_im_ker())
+    sthm(@grouptheory.thm("GROUP_SEMIDIRECT_SUM_IM_KER"))
   })
   log.attempt("GROUP_SEMIDIRECT_SUM_KER_IM", () => {
-    sthm(@grouptheory.group_semidirect_sum_ker_im())
+    sthm(@grouptheory.thm("GROUP_SEMIDIRECT_SUM_KER_IM"))
   })
   log.attempt("GROUP_ISOMORPHISM_GROUP_MUL_IM_KER", () => {
-    sthm(@grouptheory.group_isomorphism_group_mul_im_ker())
+    sthm(@grouptheory.thm("GROUP_ISOMORPHISM_GROUP_MUL_IM_KER"))
   })
   log.attempt("GROUP_ISOMORPHISM_GROUP_MUL_KER_IM", () => {
-    sthm(@grouptheory.group_isomorphism_group_mul_ker_im())
+    sthm(@grouptheory.thm("GROUP_ISOMORPHISM_GROUP_MUL_KER_IM"))
   })
   log.attempt("GROUP_HOMOMORPHISM_GROUP_SUM_GEN", () => {
-    sthm(@grouptheory.group_homomorphism_group_sum_gen())
+    sthm(@grouptheory.thm("GROUP_HOMOMORPHISM_GROUP_SUM_GEN"))
   })
   log.attempt("GROUP_HOMOMORPHISM_GROUP_SUM_EQ", () => {
-    sthm(@grouptheory.group_homomorphism_group_sum_eq())
+    sthm(@grouptheory.thm("GROUP_HOMOMORPHISM_GROUP_SUM_EQ"))
   })
   log.attempt("GROUP_HOMOMORPHISM_GROUP_SUM", () => {
-    sthm(@grouptheory.group_homomorphism_group_sum())
+    sthm(@grouptheory.thm("GROUP_HOMOMORPHISM_GROUP_SUM"))
   })
   log.attempt("GROUP_HOMOMORPHISM_ABELIAN_GROUP_SUM", () => {
-    sthm(@grouptheory.group_homomorphism_abelian_group_sum())
+    sthm(@grouptheory.thm("GROUP_HOMOMORPHISM_ABELIAN_GROUP_SUM"))
   })
   log.attempt("ABELIAN_GROUP_HOMOMORPHISM_GROUP_SUM", () => {
-    sthm(@grouptheory.abelian_group_homomorphism_group_sum())
+    sthm(@grouptheory.thm("ABELIAN_GROUP_HOMOMORPHISM_GROUP_SUM"))
   })
   log.attempt("SUBGROUP_EPIMORPHISM_GROUP_SUM_GEN", () => {
-    sthm(@grouptheory.subgroup_epimorphism_group_sum_gen())
+    sthm(@grouptheory.thm("SUBGROUP_EPIMORPHISM_GROUP_SUM_GEN"))
   })
   log.attempt("SUBGROUP_EPIMORPHISM_GROUP_SUM_EQ", () => {
-    sthm(@grouptheory.subgroup_epimorphism_group_sum_eq())
+    sthm(@grouptheory.thm("SUBGROUP_EPIMORPHISM_GROUP_SUM_EQ"))
   })
   log.attempt("SUBGROUP_EPIMORPHISM_GROUP_SUM", () => {
-    sthm(@grouptheory.subgroup_epimorphism_group_sum())
+    sthm(@grouptheory.thm("SUBGROUP_EPIMORPHISM_GROUP_SUM"))
   })
   log.attempt("SUBGROUP_EPIMORPHISM_ABELIAN_GROUP_SUM", () => {
-    sthm(@grouptheory.subgroup_epimorphism_abelian_group_sum())
+    sthm(@grouptheory.thm("SUBGROUP_EPIMORPHISM_ABELIAN_GROUP_SUM"))
   })
   log.attempt("GROUP_EPIMORPHISM_GROUP_SUM_GEN", () => {
-    sthm(@grouptheory.group_epimorphism_group_sum_gen())
+    sthm(@grouptheory.thm("GROUP_EPIMORPHISM_GROUP_SUM_GEN"))
   })
   log.attempt("GROUP_EPIMORPHISM_GROUP_SUM_EQ", () => {
-    sthm(@grouptheory.group_epimorphism_group_sum_eq())
+    sthm(@grouptheory.thm("GROUP_EPIMORPHISM_GROUP_SUM_EQ"))
   })
   log.attempt("GROUP_EPIMORPHISM_GROUP_SUM", () => {
-    sthm(@grouptheory.group_epimorphism_group_sum())
+    sthm(@grouptheory.thm("GROUP_EPIMORPHISM_GROUP_SUM"))
   })
   log.attempt("GROUP_EPIMORPHISM_ABELIAN_GROUP_SUM", () => {
-    sthm(@grouptheory.group_epimorphism_abelian_group_sum())
+    sthm(@grouptheory.thm("GROUP_EPIMORPHISM_ABELIAN_GROUP_SUM"))
   })
   log.attempt("GROUP_MONOMORPHISM_GROUP_SUM_GEN", () => {
-    sthm(@grouptheory.group_monomorphism_group_sum_gen())
+    sthm(@grouptheory.thm("GROUP_MONOMORPHISM_GROUP_SUM_GEN"))
   })
   log.attempt("GROUP_MONOMORPHISM_GROUP_SUM_EQ", () => {
-    sthm(@grouptheory.group_monomorphism_group_sum_eq())
+    sthm(@grouptheory.thm("GROUP_MONOMORPHISM_GROUP_SUM_EQ"))
   })
   log.attempt("GROUP_MONOMORPHISM_GROUP_SUM", () => {
-    sthm(@grouptheory.group_monomorphism_group_sum())
+    sthm(@grouptheory.thm("GROUP_MONOMORPHISM_GROUP_SUM"))
   })
   log.attempt("GROUP_MONOMORPHISM_ABELIAN_GROUP_SUM", () => {
-    sthm(@grouptheory.group_monomorphism_abelian_group_sum())
+    sthm(@grouptheory.thm("GROUP_MONOMORPHISM_ABELIAN_GROUP_SUM"))
   })
   log.attempt("SUBGROUP_ISOMORPHISM_GROUP_SUM_GEN", () => {
-    sthm(@grouptheory.subgroup_isomorphism_group_sum_gen())
+    sthm(@grouptheory.thm("SUBGROUP_ISOMORPHISM_GROUP_SUM_GEN"))
   })
   log.attempt("SUBGROUP_ISOMORPHISM_GROUP_SUM_EQ", () => {
-    sthm(@grouptheory.subgroup_isomorphism_group_sum_eq())
+    sthm(@grouptheory.thm("SUBGROUP_ISOMORPHISM_GROUP_SUM_EQ"))
   })
   log.attempt("SUBGROUP_ISOMORPHISM_GROUP_SUM", () => {
-    sthm(@grouptheory.subgroup_isomorphism_group_sum())
+    sthm(@grouptheory.thm("SUBGROUP_ISOMORPHISM_GROUP_SUM"))
   })
   log.attempt("SUBGROUP_ISOMORPHISM_ABELIAN_GROUP_SUM", () => {
-    sthm(@grouptheory.subgroup_isomorphism_abelian_group_sum())
+    sthm(@grouptheory.thm("SUBGROUP_ISOMORPHISM_ABELIAN_GROUP_SUM"))
   })
   log.attempt("GROUP_ISOMORPHISM_GROUP_SUM_GEN", () => {
-    sthm(@grouptheory.group_isomorphism_group_sum_gen())
+    sthm(@grouptheory.thm("GROUP_ISOMORPHISM_GROUP_SUM_GEN"))
   })
   log.attempt("GROUP_ISOMORPHISM_GROUP_SUM_EQ", () => {
-    sthm(@grouptheory.group_isomorphism_group_sum_eq())
+    sthm(@grouptheory.thm("GROUP_ISOMORPHISM_GROUP_SUM_EQ"))
   })
   log.attempt("GROUP_ISOMORPHISM_GROUP_SUM", () => {
-    sthm(@grouptheory.group_isomorphism_group_sum())
+    sthm(@grouptheory.thm("GROUP_ISOMORPHISM_GROUP_SUM"))
   })
   log.attempt("GROUP_ISOMORPHISM_ABELIAN_GROUP_SUM", () => {
-    sthm(@grouptheory.group_isomorphism_abelian_group_sum())
+    sthm(@grouptheory.thm("GROUP_ISOMORPHISM_ABELIAN_GROUP_SUM"))
   })
   log.attempt("ISOMORPHIC_SUM_GROUP_GEN", () => {
-    sthm(@grouptheory.isomorphic_sum_group_gen())
+    sthm(@grouptheory.thm("ISOMORPHIC_SUM_GROUP_GEN"))
   })
   log.attempt("ISOMORPHIC_SUM_GROUP", () => {
-    sthm(@grouptheory.isomorphic_sum_group())
+    sthm(@grouptheory.thm("ISOMORPHIC_SUM_GROUP"))
   })
   log.attempt("ISOMORPHIC_ABELIAN_SUM_GROUP", () => {
-    sthm(@grouptheory.isomorphic_abelian_sum_group())
+    sthm(@grouptheory.thm("ISOMORPHIC_ABELIAN_SUM_GROUP"))
   })
   log.attempt("ISOMORPHIC_NORMAL_SUM_GROUP", () => {
-    sthm(@grouptheory.isomorphic_normal_sum_group())
+    sthm(@grouptheory.thm("ISOMORPHIC_NORMAL_SUM_GROUP"))
   })
   log.attempt("CARRIER_SUBGROUP_GENERATED_UNIONS", () => {
-    sthm(@grouptheory.carrier_subgroup_generated_unions())
+    sthm(@grouptheory.thm("CARRIER_SUBGROUP_GENERATED_UNIONS"))
   })
   log.attempt("CARRIER_SUBGROUP_GENERATED_UNIONS_ALT", () => {
-    sthm(@grouptheory.carrier_subgroup_generated_unions_alt())
+    sthm(@grouptheory.thm("CARRIER_SUBGROUP_GENERATED_UNIONS_ALT"))
   })
   log.attempt("CARRIER_SUBGROUP_GENERATED_UNIONS_FINITE", () => {
-    sthm(@grouptheory.carrier_subgroup_generated_unions_finite())
+    sthm(@grouptheory.thm("CARRIER_SUBGROUP_GENERATED_UNIONS_FINITE"))
   })
   log.attempt("CARRIER_SUBGROUP_GENERATED_UNIONS_EXPLICIT", () => {
-    sthm(@grouptheory.carrier_subgroup_generated_unions_explicit())
+    sthm(@grouptheory.thm("CARRIER_SUBGROUP_GENERATED_UNIONS_EXPLICIT"))
   })
   log.attempt("CARRIER_SUBGROUP_GENERATED_ALT", () => {
-    sthm(@grouptheory.carrier_subgroup_generated_alt())
+    sthm(@grouptheory.thm("CARRIER_SUBGROUP_GENERATED_ALT"))
   })
   log.attempt("CARRIER_SUBGROUP_GENERATED_FINITE", () => {
-    sthm(@grouptheory.carrier_subgroup_generated_finite())
+    sthm(@grouptheory.thm("CARRIER_SUBGROUP_GENERATED_FINITE"))
   })
   log.attempt("CARRIER_SUBGROUP_GENERATED_EXPLICIT", () => {
-    sthm(@grouptheory.carrier_subgroup_generated_explicit())
+    sthm(@grouptheory.thm("CARRIER_SUBGROUP_GENERATED_EXPLICIT"))
   })
   log.attempt("SUBGROUP_GENERATED_UNIONS_PRIME_TORSION_FINITE", () => {
-    sthm(@grouptheory.subgroup_generated_unions_prime_torsion_finite())
+    sthm(@grouptheory.thm("SUBGROUP_GENERATED_UNIONS_PRIME_TORSION_FINITE"))
   })
   log.attempt("SUBGROUP_GENERATED_UNIONS_PRIME_TORSION", () => {
-    sthm(@grouptheory.subgroup_generated_unions_prime_torsion())
+    sthm(@grouptheory.thm("SUBGROUP_GENERATED_UNIONS_PRIME_TORSION"))
   })
   log.attempt("SUBGROUP_GENERATED_UNIONS_PRIME_TORSION_FULL", () => {
-    sthm(@grouptheory.subgroup_generated_unions_prime_torsion_full())
+    sthm(@grouptheory.thm("SUBGROUP_GENERATED_UNIONS_PRIME_TORSION_FULL"))
   })
   log.attempt("PGROUP_PRIME_TORSION", () => {
-    sthm(@grouptheory.pgroup_prime_torsion())
+    sthm(@grouptheory.thm("PGROUP_PRIME_TORSION"))
   })
   log.attempt("PGROUP_SUBSET_PRIME_TORSION", () => {
-    sthm(@grouptheory.pgroup_subset_prime_torsion())
+    sthm(@grouptheory.thm("PGROUP_SUBSET_PRIME_TORSION"))
   })
   log.attempt("ABELIAN_GROUP_TORSION_ISOMORPHISM", () => {
-    sthm(@grouptheory.abelian_group_torsion_isomorphism())
+    sthm(@grouptheory.thm("ABELIAN_GROUP_TORSION_ISOMORPHISM"))
   })
   log.attempt("ABELIAN_GROUP_TORSION_STRUCTURE", () => {
-    sthm(@grouptheory.abelian_group_torsion_structure())
+    sthm(@grouptheory.thm("ABELIAN_GROUP_TORSION_STRUCTURE"))
   })
   log.attempt("TORSION_ABELIAN_GROUP_ISOMORPHISM", () => {
-    sthm(@grouptheory.torsion_abelian_group_isomorphism())
+    sthm(@grouptheory.thm("TORSION_ABELIAN_GROUP_ISOMORPHISM"))
   })
   log.attempt("TORSION_ABELIAN_GROUP_STRUCTURE", () => {
-    sthm(@grouptheory.torsion_abelian_group_structure())
+    sthm(@grouptheory.thm("TORSION_ABELIAN_GROUP_STRUCTURE"))
   })
   log.attempt("FINITE_ABELIAN_GROUP_STRUCTURE", () => {
-    sthm(@grouptheory.finite_abelian_group_structure())
+    sthm(@grouptheory.thm("FINITE_ABELIAN_GROUP_STRUCTURE"))
   })
   log.attempt("FINITE_ABELIAN_GROUP_STRUCTURE_ALT", () => {
-    sthm(@grouptheory.finite_abelian_group_structure_alt())
+    sthm(@grouptheory.thm("FINITE_ABELIAN_GROUP_STRUCTURE_ALT"))
   })
   log.attempt("TORSION_ABELIAN_GROUP_AS_SUM_OF_PGROUPS", () => {
-    sthm(@grouptheory.torsion_abelian_group_as_sum_of_pgroups())
+    sthm(@grouptheory.thm("TORSION_ABELIAN_GROUP_AS_SUM_OF_PGROUPS"))
   })
   log.attempt("FINITELY_GENERATED_ABELIAN_SUBGROUP_STRUCTURE_ISOMORPHISM", () => {
     sthm(
-      @grouptheory.finitely_generated_abelian_subgroup_structure_isomorphism(),
+      @grouptheory.thm("FINITELY_GENERATED_ABELIAN_SUBGROUP_STRUCTURE_ISOMORPHISM"),
     )
   })
   log.attempt("FINITELY_GENERATED_ABELIAN_SUBGROUP_STRUCTURE_ISOMORPHISM_ALT", () => {
     sthm(
-      @grouptheory.finitely_generated_abelian_subgroup_structure_isomorphism_alt(),
+      @grouptheory.thm("FINITELY_GENERATED_ABELIAN_SUBGROUP_STRUCTURE_ISOMORPHISM_ALT"),
     )
   })
   log.attempt("FINITELY_GENERATED_ABELIAN_SUBGROUP_STRUCTURE_EXPLICIT", () => {
-    sthm(@grouptheory.finitely_generated_abelian_subgroup_structure_explicit())
+    sthm(@grouptheory.thm("FINITELY_GENERATED_ABELIAN_SUBGROUP_STRUCTURE_EXPLICIT"))
   })
   log.attempt("FINITELY_GENERATED_ABELIAN_SUBGROUP_STRUCTURE_EXPLICIT_ALT", () => {
     sthm(
-      @grouptheory.finitely_generated_abelian_subgroup_structure_explicit_alt(),
+      @grouptheory.thm("FINITELY_GENERATED_ABELIAN_SUBGROUP_STRUCTURE_EXPLICIT_ALT"),
     )
   })
   log.attempt("FINITELY_GENERATED_ABELIAN_GROUP_STRUCTURE_EXPLICIT", () => {
-    sthm(@grouptheory.finitely_generated_abelian_group_structure_explicit())
+    sthm(@grouptheory.thm("FINITELY_GENERATED_ABELIAN_GROUP_STRUCTURE_EXPLICIT"))
   })
   log.attempt("FINITELY_GENERATED_ABELIAN_GROUP_STRUCTURE_EXPLICIT_ALT", () => {
-    sthm(@grouptheory.finitely_generated_abelian_group_structure_explicit_alt())
+    sthm(@grouptheory.thm("FINITELY_GENERATED_ABELIAN_GROUP_STRUCTURE_EXPLICIT_ALT"))
   })
   log.attempt("FINITELY_GENERATED_ABELIAN_GROUP_AS_SUM_OF_CYCLIC_GROUPS", () => {
     sthm(
-      @grouptheory.finitely_generated_abelian_group_as_sum_of_cyclic_groups(),
+      @grouptheory.thm("FINITELY_GENERATED_ABELIAN_GROUP_AS_SUM_OF_CYCLIC_GROUPS"),
     )
   })
   log.attempt("FINITELY_GENERATED_ABELIAN_GROUP_AS_PRODUCT_OF_CYCLIC_GROUPS", () => {
     sthm(
-      @grouptheory.finitely_generated_abelian_group_as_product_of_cyclic_groups(),
+      @grouptheory.thm("FINITELY_GENERATED_ABELIAN_GROUP_AS_PRODUCT_OF_CYCLIC_GROUPS"),
     )
   })
   log.attempt("FINITELY_GENERATED_ABELIAN_GROUP_AS_SUM_OF_INTEGER_MOD_GROUPS", () => {
     sthm(
-      @grouptheory.finitely_generated_abelian_group_as_sum_of_integer_mod_groups(),
+      @grouptheory.thm("FINITELY_GENERATED_ABELIAN_GROUP_AS_SUM_OF_INTEGER_MOD_GROUPS"),
     )
   })
   log.attempt(
     "FINITELY_GENERATED_ABELIAN_GROUP_AS_PRODUCT_OF_INTEGER_MOD_GROUPS",
     () => {
       sthm(
-        @grouptheory.finitely_generated_abelian_group_as_product_of_integer_mod_groups(),
+        @grouptheory.thm("FINITELY_GENERATED_ABELIAN_GROUP_AS_PRODUCT_OF_INTEGER_MOD_GROUPS"),
       )
     },
   )
   log.attempt("FINITELY_GENERATED_ABELIAN_GROUP_AS_SUM_OF_INTEGER_GROUPS", () => {
     sthm(
-      @grouptheory.finitely_generated_abelian_group_as_sum_of_integer_groups(),
+      @grouptheory.thm("FINITELY_GENERATED_ABELIAN_GROUP_AS_SUM_OF_INTEGER_GROUPS"),
     )
   })
   log.attempt("FINITELY_GENERATED_ABELIAN_GROUP_AS_PRODUCT_OF_INTEGER_GROUPS", () => {
     sthm(
-      @grouptheory.finitely_generated_abelian_group_as_product_of_integer_groups(),
+      @grouptheory.thm("FINITELY_GENERATED_ABELIAN_GROUP_AS_PRODUCT_OF_INTEGER_GROUPS"),
     )
   })
   log.attempt("free_abelian_group", () => {
-    sthm(@grouptheory.free_abelian_group())
+    sthm(@grouptheory.thm("free_abelian_group"))
   })
   log.attempt("FREE_ABELIAN_GROUP", () => {
-    sthm(@grouptheory.free_abelian_group_v1())
+    sthm(@grouptheory.thm("FREE_ABELIAN_GROUP"))
   })
   log.attempt("ABELIAN_FREE_ABELIAN_GROUP", () => {
-    sthm(@grouptheory.abelian_free_abelian_group())
+    sthm(@grouptheory.thm("ABELIAN_FREE_ABELIAN_GROUP"))
   })
   log.attempt("FREE_ABELIAN_GROUP_POW", () => {
-    sthm(@grouptheory.free_abelian_group_pow())
+    sthm(@grouptheory.thm("FREE_ABELIAN_GROUP_POW"))
   })
   log.attempt("FREE_ABELIAN_GROUP_ZPOW", () => {
-    sthm(@grouptheory.free_abelian_group_zpow())
+    sthm(@grouptheory.thm("FREE_ABELIAN_GROUP_ZPOW"))
   })
   log.attempt("FRAG_OF_IN_FREE_ABELIAN_GROUP", () => {
-    sthm(@grouptheory.frag_of_in_free_abelian_group())
+    sthm(@grouptheory.thm("FRAG_OF_IN_FREE_ABELIAN_GROUP"))
   })
   log.attempt("FREE_ABELIAN_GROUP_INDUCT", () => {
-    sthm(@grouptheory.free_abelian_group_induct())
+    sthm(@grouptheory.thm("FREE_ABELIAN_GROUP_INDUCT"))
   })
   log.attempt("FREE_ABELIAN_GROUP_UNIVERSAL", () => {
-    sthm(@grouptheory.free_abelian_group_universal())
+    sthm(@grouptheory.thm("FREE_ABELIAN_GROUP_UNIVERSAL"))
   })
   log.attempt("ISOMORPHIC_GROUP_INTEGER_FREE_ABELIAN_GROUP_SING", () => {
-    sthm(@grouptheory.isomorphic_group_integer_free_abelian_group_sing())
+    sthm(@grouptheory.thm("ISOMORPHIC_GROUP_INTEGER_FREE_ABELIAN_GROUP_SING"))
   })
   log.attempt("GROUP_HOMOMORPHISM_FREE_ABELIAN_GROUPS_ID", () => {
-    sthm(@grouptheory.group_homomorphism_free_abelian_groups_id())
+    sthm(@grouptheory.thm("GROUP_HOMOMORPHISM_FREE_ABELIAN_GROUPS_ID"))
   })
   log.attempt("GROUP_ISOMORPHISM_FREE_ABELIAN_GROUP_SUM", () => {
-    sthm(@grouptheory.group_isomorphism_free_abelian_group_sum())
+    sthm(@grouptheory.thm("GROUP_ISOMORPHISM_FREE_ABELIAN_GROUP_SUM"))
   })
   log.attempt("ISOMORPHIC_FREE_ABELIAN_GROUP_UNIONS", () => {
-    sthm(@grouptheory.isomorphic_free_abelian_group_unions())
+    sthm(@grouptheory.thm("ISOMORPHIC_FREE_ABELIAN_GROUP_UNIONS"))
   })
   log.attempt("ISOMORPHIC_SUM_INTEGER_GROUP", () => {
-    sthm(@grouptheory.isomorphic_sum_integer_group())
+    sthm(@grouptheory.thm("ISOMORPHIC_SUM_INTEGER_GROUP"))
   })
   log.attempt("CARD_EQ_FREE_ABELIAN_GROUP_INFINITE", () => {
-    sthm(@grouptheory.card_eq_free_abelian_group_infinite())
+    sthm(@grouptheory.thm("CARD_EQ_FREE_ABELIAN_GROUP_INFINITE"))
   })
   log.attempt("CARD_EQ_HOMOMORPHISMS_FROM_FREE_ABELIAN_GROUP", () => {
-    sthm(@grouptheory.card_eq_homomorphisms_from_free_abelian_group())
+    sthm(@grouptheory.thm("CARD_EQ_HOMOMORPHISMS_FROM_FREE_ABELIAN_GROUP"))
   })
   log.attempt("ISOMORPHIC_FREE_ABELIAN_GROUPS", () => {
-    sthm(@grouptheory.isomorphic_free_abelian_groups())
+    sthm(@grouptheory.thm("ISOMORPHIC_FREE_ABELIAN_GROUPS"))
   })
-  log.attempt("solvable_group", () => sthm(@grouptheory.solvable_group()))
+  log.attempt("solvable_group", () => sthm(@grouptheory.thm("solvable_group")))
   log.attempt("SOLVABLE_GROUP_ALT", () => {
-    sthm(@grouptheory.solvable_group_alt())
+    sthm(@grouptheory.thm("SOLVABLE_GROUP_ALT"))
   })
   log.attempt("ABELIAN_QUOTIENT_COMMUTATOR", () => {
-    sthm(@grouptheory.abelian_quotient_commutator())
+    sthm(@grouptheory.thm("ABELIAN_QUOTIENT_COMMUTATOR"))
   })
   log.attempt("TRIVIAL_IMP_SOLVABLE_GROUP", () => {
-    sthm(@grouptheory.trivial_imp_solvable_group())
+    sthm(@grouptheory.thm("TRIVIAL_IMP_SOLVABLE_GROUP"))
   })
   log.attempt("ABELIAN_IMP_SOLVABLE_GROUP", () => {
-    sthm(@grouptheory.abelian_imp_solvable_group())
+    sthm(@grouptheory.thm("ABELIAN_IMP_SOLVABLE_GROUP"))
   })
   log.attempt("SOLVABLE_GROUP_NORMAL_EXTENSION", () => {
-    sthm(@grouptheory.solvable_group_normal_extension())
+    sthm(@grouptheory.thm("SOLVABLE_GROUP_NORMAL_EXTENSION"))
   })
   log.attempt("ABELIAN_QUOTIENT_EPIMORPHIC_IMAGE", () => {
-    sthm(@grouptheory.abelian_quotient_epimorphic_image())
+    sthm(@grouptheory.thm("ABELIAN_QUOTIENT_EPIMORPHIC_IMAGE"))
   })
   log.attempt("SOLVABLE_GROUP_EPIMORPHIC_IMAGE", () => {
-    sthm(@grouptheory.solvable_group_epimorphic_image())
+    sthm(@grouptheory.thm("SOLVABLE_GROUP_EPIMORPHIC_IMAGE"))
   })
   log.attempt("SOLVABLE_GROUP_QUOTIENT", () => {
-    sthm(@grouptheory.solvable_group_quotient())
+    sthm(@grouptheory.thm("SOLVABLE_GROUP_QUOTIENT"))
   })
   log.attempt("ISOMORPHIC_GROUP_SOLVABILITY", () => {
-    sthm(@grouptheory.isomorphic_group_solvability())
+    sthm(@grouptheory.thm("ISOMORPHIC_GROUP_SOLVABILITY"))
   })
   log.attempt("COMMUTATOR_IMP_ABELIAN_QUOTIENT", () => {
-    sthm(@grouptheory.commutator_imp_abelian_quotient())
+    sthm(@grouptheory.thm("COMMUTATOR_IMP_ABELIAN_QUOTIENT"))
   })
   log.attempt("ABELIAN_QUOTIENT_GROUP_DIV", () => {
-    sthm(@grouptheory.abelian_quotient_group_div())
+    sthm(@grouptheory.thm("ABELIAN_QUOTIENT_GROUP_DIV"))
   })
   log.attempt("SOLVABLE_GROUP_SUBGROUP", () => {
-    sthm(@grouptheory.solvable_group_subgroup())
+    sthm(@grouptheory.thm("SOLVABLE_GROUP_SUBGROUP"))
   })
   log.attempt("SOLVABLE_GROUP_MONOMORPHIC_PREIMAGE", () => {
-    sthm(@grouptheory.solvable_group_monomorphic_preimage())
+    sthm(@grouptheory.thm("SOLVABLE_GROUP_MONOMORPHIC_PREIMAGE"))
   })
   log.attempt("SOLVABLE_GROUP_SOLVABLE_QUOTIENT", () => {
-    sthm(@grouptheory.solvable_group_solvable_quotient())
+    sthm(@grouptheory.thm("SOLVABLE_GROUP_SOLVABLE_QUOTIENT"))
   })
-  log.attempt("group_exactness", () => sthm(@grouptheory.group_exactness()))
+  log.attempt("group_exactness", () => sthm(@grouptheory.thm("group_exactness")))
   log.attempt("short_exact_sequence", () => {
-    sthm(@grouptheory.short_exact_sequence())
+    sthm(@grouptheory.thm("short_exact_sequence"))
   })
   log.attempt("SHORT_EXACT_SEQUENCE", () => {
-    sthm(@grouptheory.short_exact_sequence_v1())
+    sthm(@grouptheory.thm("SHORT_EXACT_SEQUENCE"))
   })
   log.attempt("GROUP_EXACTNESS_MONOMORPHISM", () => {
-    sthm(@grouptheory.group_exactness_monomorphism())
+    sthm(@grouptheory.thm("GROUP_EXACTNESS_MONOMORPHISM"))
   })
   log.attempt("GROUP_EXACTNESS_EPIMORPHISM", () => {
-    sthm(@grouptheory.group_exactness_epimorphism())
+    sthm(@grouptheory.thm("GROUP_EXACTNESS_EPIMORPHISM"))
   })
   log.attempt("EXTREMELY_SHORT_EXACT_SEQUENCE", () => {
-    sthm(@grouptheory.extremely_short_exact_sequence())
+    sthm(@grouptheory.thm("EXTREMELY_SHORT_EXACT_SEQUENCE"))
   })
   log.attempt("GROUP_EXACTNESS_EPIMORPHISM_EQ_TRIVIALITY", () => {
-    sthm(@grouptheory.group_exactness_epimorphism_eq_triviality())
+    sthm(@grouptheory.thm("GROUP_EXACTNESS_EPIMORPHISM_EQ_TRIVIALITY"))
   })
   log.attempt("GROUP_EXACTNESS_MONOMORPHISM_EQ_TRIVIALITY", () => {
-    sthm(@grouptheory.group_exactness_monomorphism_eq_triviality())
+    sthm(@grouptheory.thm("GROUP_EXACTNESS_MONOMORPHISM_EQ_TRIVIALITY"))
   })
   log.attempt("VERY_SHORT_EXACT_SEQUENCE", () => {
-    sthm(@grouptheory.very_short_exact_sequence())
+    sthm(@grouptheory.thm("VERY_SHORT_EXACT_SEQUENCE"))
   })
   log.attempt("GROUP_EXACTNESS_EQ_TRIVIALITY", () => {
-    sthm(@grouptheory.group_exactness_eq_triviality())
+    sthm(@grouptheory.thm("GROUP_EXACTNESS_EQ_TRIVIALITY"))
   })
   log.attempt("GROUP_EXACTNESS_IMP_TRIVIALITY", () => {
-    sthm(@grouptheory.group_exactness_imp_triviality())
+    sthm(@grouptheory.thm("GROUP_EXACTNESS_IMP_TRIVIALITY"))
   })
   log.attempt("GROUP_EXACTNESS_ISOMORPHISM_EQ_TRIVIALITY", () => {
-    sthm(@grouptheory.group_exactness_isomorphism_eq_triviality())
+    sthm(@grouptheory.thm("GROUP_EXACTNESS_ISOMORPHISM_EQ_TRIVIALITY"))
   })
   log.attempt("GROUP_EXACTNESS_ISOMORPHISM_EQ_MONO_EPI", () => {
-    sthm(@grouptheory.group_exactness_isomorphism_eq_mono_epi())
+    sthm(@grouptheory.thm("GROUP_EXACTNESS_ISOMORPHISM_EQ_MONO_EPI"))
   })
   log.attempt("SHORT_EXACT_SEQUENCE_NORMAL_SUBGROUP", () => {
-    sthm(@grouptheory.short_exact_sequence_normal_subgroup())
+    sthm(@grouptheory.thm("SHORT_EXACT_SEQUENCE_NORMAL_SUBGROUP"))
   })
   log.attempt("SHORT_EXACT_SEQUENCE_PROD_GROUP", () => {
-    sthm(@grouptheory.short_exact_sequence_prod_group())
+    sthm(@grouptheory.thm("SHORT_EXACT_SEQUENCE_PROD_GROUP"))
   })
   log.attempt("SHORT_EXACT_SEQUENCE_PROD_GROUP_ALT", () => {
-    sthm(@grouptheory.short_exact_sequence_prod_group_alt())
+    sthm(@grouptheory.thm("SHORT_EXACT_SEQUENCE_PROD_GROUP_ALT"))
   })
   log.attempt("EXACT_SEQUENCE_SUM_LEMMA", () => {
-    sthm(@grouptheory.exact_sequence_sum_lemma())
+    sthm(@grouptheory.thm("EXACT_SEQUENCE_SUM_LEMMA"))
   })
   log.attempt("SHORT_EXACT_SEQUENCE_QUOTIENT", () => {
-    sthm(@grouptheory.short_exact_sequence_quotient())
+    sthm(@grouptheory.thm("SHORT_EXACT_SEQUENCE_QUOTIENT"))
   })
   log.attempt("TRIVIAL_GROUPS_IMP_SHORT_EXACT_SEQUENCE", () => {
-    sthm(@grouptheory.trivial_groups_imp_short_exact_sequence())
+    sthm(@grouptheory.thm("TRIVIAL_GROUPS_IMP_SHORT_EXACT_SEQUENCE"))
   })
   log.attempt("SHORT_EXACT_SEQUENCE_TRIVIAL_GROUPS", () => {
-    sthm(@grouptheory.short_exact_sequence_trivial_groups())
+    sthm(@grouptheory.thm("SHORT_EXACT_SEQUENCE_TRIVIAL_GROUPS"))
   })
   log.attempt("SPLITTING_SUBLEMMA_GEN", () => {
-    sthm(@grouptheory.splitting_sublemma_gen())
+    sthm(@grouptheory.thm("SPLITTING_SUBLEMMA_GEN"))
   })
   log.attempt("SPLITTING_SUBLEMMA", () => {
-    sthm(@grouptheory.splitting_sublemma())
+    sthm(@grouptheory.thm("SPLITTING_SUBLEMMA"))
   })
   log.attempt("SPLITTING_LEMMA_LEFT_GEN", () => {
-    sthm(@grouptheory.splitting_lemma_left_gen())
+    sthm(@grouptheory.thm("SPLITTING_LEMMA_LEFT_GEN"))
   })
   log.attempt("SPLITTING_LEMMA_LEFT", () => {
-    sthm(@grouptheory.splitting_lemma_left())
+    sthm(@grouptheory.thm("SPLITTING_LEMMA_LEFT"))
   })
   log.attempt("SPLITTING_LEMMA_LEFT_PROD_GROUP", () => {
-    sthm(@grouptheory.splitting_lemma_left_prod_group())
+    sthm(@grouptheory.thm("SPLITTING_LEMMA_LEFT_PROD_GROUP"))
   })
   log.attempt("SPLITTING_LEMMA_RIGHT_GEN", () => {
-    sthm(@grouptheory.splitting_lemma_right_gen())
+    sthm(@grouptheory.thm("SPLITTING_LEMMA_RIGHT_GEN"))
   })
   log.attempt("SPLITTING_LEMMA_RIGHT", () => {
-    sthm(@grouptheory.splitting_lemma_right())
+    sthm(@grouptheory.thm("SPLITTING_LEMMA_RIGHT"))
   })
   log.attempt("SPLITTING_LEMMA_RIGHT_PROD_GROUP", () => {
-    sthm(@grouptheory.splitting_lemma_right_prod_group())
+    sthm(@grouptheory.thm("SPLITTING_LEMMA_RIGHT_PROD_GROUP"))
   })
   log.attempt("SPLITTING_LEMMA_FREE_ABELIAN_GROUP", () => {
-    sthm(@grouptheory.splitting_lemma_free_abelian_group())
+    sthm(@grouptheory.thm("SPLITTING_LEMMA_FREE_ABELIAN_GROUP"))
   })
-  log.attempt("FOUR_LEMMA_MONO", () => sthm(@grouptheory.four_lemma_mono()))
-  log.attempt("FOUR_LEMMA_EPI", () => sthm(@grouptheory.four_lemma_epi()))
-  log.attempt("FIVE_LEMMA", () => sthm(@grouptheory.five_lemma()))
+  log.attempt("FOUR_LEMMA_MONO", () => sthm(@grouptheory.thm("FOUR_LEMMA_MONO")))
+  log.attempt("FOUR_LEMMA_EPI", () => sthm(@grouptheory.thm("FOUR_LEMMA_EPI")))
+  log.attempt("FIVE_LEMMA", () => sthm(@grouptheory.thm("FIVE_LEMMA")))
   log.attempt("SHORT_FIVE_LEMMA_MONO", () => {
-    sthm(@grouptheory.short_five_lemma_mono())
+    sthm(@grouptheory.thm("SHORT_FIVE_LEMMA_MONO"))
   })
   log.attempt("SHORT_FIVE_LEMMA_EPI", () => {
-    sthm(@grouptheory.short_five_lemma_epi())
+    sthm(@grouptheory.thm("SHORT_FIVE_LEMMA_EPI"))
   })
-  log.attempt("SHORT_FIVE_LEMMA", () => sthm(@grouptheory.short_five_lemma()))
+  log.attempt("SHORT_FIVE_LEMMA", () => sthm(@grouptheory.thm("SHORT_FIVE_LEMMA")))
   log.attempt("EXACT_SEQUENCE_HEXAGON_LEMMA", () => {
-    sthm(@grouptheory.exact_sequence_hexagon_lemma())
+    sthm(@grouptheory.thm("EXACT_SEQUENCE_HEXAGON_LEMMA"))
   })
   // END generated theorem list
   let tm = @term_syntax.parse_term

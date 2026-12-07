@@ -15,38 +15,38 @@ test "Formal_ineqs/trig/exp_log matches Formal_ineqs/trig/exp_log.ml" {
   log.capture_stdout()
   // BEGIN generated theorem list
   log.attempt("Exp_log.exp_pos_poly_lower_bound", () => {
-    sthm(@exp_log.exp_pos_poly_lower_bound())
+    sthm(@exp_log.thm("exp_pos_poly_lower_bound"))
   })
-  log.attempt("Exp_log.exp_ge1", () => sthm(@exp_log.exp_ge1()))
-  log.attempt("Exp_log.neg_exp_le1", () => sthm(@exp_log.neg_exp_le1()))
-  log.attempt("Exp_log.neg_exp_series", () => sthm(@exp_log.neg_exp_series()))
-  log.attempt("Exp_log.neg_exp_infsum", () => sthm(@exp_log.neg_exp_infsum()))
-  log.attempt("Exp_log.n_le_fact", () => sthm(@exp_log.n_le_fact()))
+  log.attempt("Exp_log.exp_ge1", () => sthm(@exp_log.thm("exp_ge1")))
+  log.attempt("Exp_log.neg_exp_le1", () => sthm(@exp_log.thm("neg_exp_le1")))
+  log.attempt("Exp_log.neg_exp_series", () => sthm(@exp_log.thm("neg_exp_series")))
+  log.attempt("Exp_log.neg_exp_infsum", () => sthm(@exp_log.thm("neg_exp_infsum")))
+  log.attempt("Exp_log.n_le_fact", () => sthm(@exp_log.thm("n_le_fact")))
   log.attempt("Exp_log.exp_alt_sign_lemma", () => {
-    sthm(@exp_log.exp_alt_sign_lemma())
+    sthm(@exp_log.thm("exp_alt_sign_lemma"))
   })
   log.attempt("Exp_log.exp_neg_poly_upper_bound", () => {
-    sthm(@exp_log.exp_neg_poly_upper_bound())
+    sthm(@exp_log.thm("exp_neg_poly_upper_bound"))
   })
   log.attempt("Exp_log.exp_neg_poly_lower_bound", () => {
-    sthm(@exp_log.exp_neg_poly_lower_bound())
+    sthm(@exp_log.thm("exp_neg_poly_lower_bound"))
   })
-  log.attempt("Exp_log.exp_reduce", () => sthm(@exp_log.exp_reduce()))
-  log.attempt("Exp_log.exp_full_reduce", () => sthm(@exp_log.exp_full_reduce()))
+  log.attempt("Exp_log.exp_reduce", () => sthm(@exp_log.thm("exp_reduce")))
+  log.attempt("Exp_log.exp_full_reduce", () => sthm(@exp_log.thm("exp_full_reduce")))
   log.attempt("Exp_log.log_alt_sign_lemma", () => {
-    sthm(@exp_log.log_alt_sign_lemma())
+    sthm(@exp_log.thm("log_alt_sign_lemma"))
   })
   log.attempt("Exp_log.log_poly_upper_bound", () => {
-    sthm(@exp_log.log_poly_upper_bound())
+    sthm(@exp_log.thm("log_poly_upper_bound"))
   })
   log.attempt("Exp_log.log_poly_lower_bound", () => {
-    sthm(@exp_log.log_poly_lower_bound())
+    sthm(@exp_log.thm("log_poly_lower_bound"))
   })
   log.attempt("Exp_log.log_reduce_pos_pow", () => {
-    sthm(@exp_log.log_reduce_pos_pow())
+    sthm(@exp_log.thm("log_reduce_pos_pow"))
   })
   log.attempt("Exp_log.log_reduce_neg_pow", () => {
-    sthm(@exp_log.log_reduce_neg_pow())
+    sthm(@exp_log.thm("log_reduce_neg_pow"))
   })
   // END generated theorem list
   log.attempt("types", () => {

@@ -22,109 +22,109 @@ test "RichterHilbertAxiomGeometry/TarskiAxiomGeometry_read matches RichterHilber
   log.show_theory_trace("RichterHilbertAxiomGeometry/TarskiAxiomGeometry_read")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("cong_DEF", () => sthm(@TarskiAxiomGeometry_read.cong_def()))
+  log.attempt("cong_DEF", () => sthm(@TarskiAxiomGeometry_read.thm("cong_DEF")))
   log.attempt("is_ordered_DEF", () => {
-    sthm(@TarskiAxiomGeometry_read.is_ordered_def())
+    sthm(@TarskiAxiomGeometry_read.thm("is_ordered_DEF"))
   })
-  log.attempt("Line_DEF", () => sthm(@TarskiAxiomGeometry_read.line_def()))
-  log.attempt("LineEq_DEF", () => sthm(@TarskiAxiomGeometry_read.lineeq_def()))
-  log.attempt("A1", () => sthm(@TarskiAxiomGeometry_read.a1()))
-  log.attempt("A2", () => sthm(@TarskiAxiomGeometry_read.a2()))
-  log.attempt("A3", () => sthm(@TarskiAxiomGeometry_read.a3()))
-  log.attempt("A4", () => sthm(@TarskiAxiomGeometry_read.a4()))
-  log.attempt("A5", () => sthm(@TarskiAxiomGeometry_read.a5()))
-  log.attempt("A6", () => sthm(@TarskiAxiomGeometry_read.a6()))
-  log.attempt("A7", () => sthm(@TarskiAxiomGeometry_read.a7()))
+  log.attempt("Line_DEF", () => sthm(@TarskiAxiomGeometry_read.thm("Line_DEF")))
+  log.attempt("LineEq_DEF", () => sthm(@TarskiAxiomGeometry_read.thm("LineEq_DEF")))
+  log.attempt("A1", () => sthm(@TarskiAxiomGeometry_read.thm("A1")))
+  log.attempt("A2", () => sthm(@TarskiAxiomGeometry_read.thm("A2")))
+  log.attempt("A3", () => sthm(@TarskiAxiomGeometry_read.thm("A3")))
+  log.attempt("A4", () => sthm(@TarskiAxiomGeometry_read.thm("A4")))
+  log.attempt("A5", () => sthm(@TarskiAxiomGeometry_read.thm("A5")))
+  log.attempt("A6", () => sthm(@TarskiAxiomGeometry_read.thm("A6")))
+  log.attempt("A7", () => sthm(@TarskiAxiomGeometry_read.thm("A7")))
   log.attempt("EquivReflexive", () => {
-    sthm(@TarskiAxiomGeometry_read.equivreflexive())
+    sthm(@TarskiAxiomGeometry_read.thm("EquivReflexive"))
   })
   log.attempt("EquivSymmetric", () => {
-    sthm(@TarskiAxiomGeometry_read.equivsymmetric())
+    sthm(@TarskiAxiomGeometry_read.thm("EquivSymmetric"))
   })
   log.attempt("EquivTransitive", () => {
-    sthm(@TarskiAxiomGeometry_read.equivtransitive())
+    sthm(@TarskiAxiomGeometry_read.thm("EquivTransitive"))
   })
-  log.attempt("Baaa_THM", () => sthm(@TarskiAxiomGeometry_read.baaa_thm()))
-  log.attempt("Bqaa_THM", () => sthm(@TarskiAxiomGeometry_read.bqaa_thm()))
-  log.attempt("C1_THM", () => sthm(@TarskiAxiomGeometry_read.c1_thm()))
+  log.attempt("Baaa_THM", () => sthm(@TarskiAxiomGeometry_read.thm("Baaa_THM")))
+  log.attempt("Bqaa_THM", () => sthm(@TarskiAxiomGeometry_read.thm("Bqaa_THM")))
+  log.attempt("C1_THM", () => sthm(@TarskiAxiomGeometry_read.thm("C1_THM")))
   log.attempt("Bsymmetry_THM", () => {
-    sthm(@TarskiAxiomGeometry_read.bsymmetry_thm())
+    sthm(@TarskiAxiomGeometry_read.thm("Bsymmetry_THM"))
   })
-  log.attempt("Baaq_THM", () => sthm(@TarskiAxiomGeometry_read.baaq_thm()))
+  log.attempt("Baaq_THM", () => sthm(@TarskiAxiomGeometry_read.thm("Baaq_THM")))
   log.attempt("BEquality_THM", () => {
-    sthm(@TarskiAxiomGeometry_read.bequality_thm())
+    sthm(@TarskiAxiomGeometry_read.thm("BEquality_THM"))
   })
   log.attempt("B124and234then123_THM", () => {
-    sthm(@TarskiAxiomGeometry_read.b124and234then123_thm())
+    sthm(@TarskiAxiomGeometry_read.thm("B124and234then123_THM"))
   })
   log.attempt("BTransitivity_THM", () => {
-    sthm(@TarskiAxiomGeometry_read.btransitivity_thm())
+    sthm(@TarskiAxiomGeometry_read.thm("BTransitivity_THM"))
   })
   log.attempt("BTransitivityOrdered_THM", () => {
-    sthm(@TarskiAxiomGeometry_read.btransitivityordered_thm())
+    sthm(@TarskiAxiomGeometry_read.thm("BTransitivityOrdered_THM"))
   })
   log.attempt("B124and234Ordered_THM", () => {
-    sthm(@TarskiAxiomGeometry_read.b124and234ordered_thm())
+    sthm(@TarskiAxiomGeometry_read.thm("B124and234Ordered_THM"))
   })
   log.attempt("SegmentAddition_THM", () => {
-    sthm(@TarskiAxiomGeometry_read.segmentaddition_thm())
+    sthm(@TarskiAxiomGeometry_read.thm("SegmentAddition_THM"))
   })
   log.attempt("CongruenceDoubleSymmetry_THM", () => {
-    sthm(@TarskiAxiomGeometry_read.congruencedoublesymmetry_thm())
+    sthm(@TarskiAxiomGeometry_read.thm("CongruenceDoubleSymmetry_THM"))
   })
-  log.attempt("C1prime_THM", () => sthm(@TarskiAxiomGeometry_read.c1prime_thm()))
+  log.attempt("C1prime_THM", () => sthm(@TarskiAxiomGeometry_read.thm("C1prime_THM")))
   log.attempt("SegmentSubtraction_THM", () => {
-    sthm(@TarskiAxiomGeometry_read.segmentsubtraction_thm())
+    sthm(@TarskiAxiomGeometry_read.thm("SegmentSubtraction_THM"))
   })
   log.attempt("EasyAngleTransport_THM", () => {
-    sthm(@TarskiAxiomGeometry_read.easyangletransport_thm())
+    sthm(@TarskiAxiomGeometry_read.thm("EasyAngleTransport_THM"))
   })
   log.attempt("B123and134Ordered_THM", () => {
-    sthm(@TarskiAxiomGeometry_read.b123and134ordered_thm())
+    sthm(@TarskiAxiomGeometry_read.thm("B123and134Ordered_THM"))
   })
   log.attempt("BextendToLine_THM", () => {
-    sthm(@TarskiAxiomGeometry_read.bextendtoline_thm())
+    sthm(@TarskiAxiomGeometry_read.thm("BextendToLine_THM"))
   })
   log.attempt("GuptaEasy_THM", () => {
-    sthm(@TarskiAxiomGeometry_read.guptaeasy_thm())
+    sthm(@TarskiAxiomGeometry_read.thm("GuptaEasy_THM"))
   })
   log.attempt("Inner5Segments_THM", () => {
-    sthm(@TarskiAxiomGeometry_read.inner5segments_thm())
+    sthm(@TarskiAxiomGeometry_read.thm("Inner5Segments_THM"))
   })
   log.attempt("RhombusDiagBisect_THM", () => {
-    sthm(@TarskiAxiomGeometry_read.rhombusdiagbisect_thm())
+    sthm(@TarskiAxiomGeometry_read.thm("RhombusDiagBisect_THM"))
   })
   log.attempt("FlatNormal_THM", () => {
-    sthm(@TarskiAxiomGeometry_read.flatnormal_thm())
+    sthm(@TarskiAxiomGeometry_read.thm("FlatNormal_THM"))
   })
   log.attempt("EqDist2PointsBetween_THM", () => {
-    sthm(@TarskiAxiomGeometry_read.eqdist2pointsbetween_thm())
+    sthm(@TarskiAxiomGeometry_read.thm("EqDist2PointsBetween_THM"))
   })
   log.attempt("EqDist2PointsInnerBetween_THM", () => {
-    sthm(@TarskiAxiomGeometry_read.eqdist2pointsinnerbetween_thm())
+    sthm(@TarskiAxiomGeometry_read.thm("EqDist2PointsInnerBetween_THM"))
   })
-  log.attempt("Gupta_THM", () => sthm(@TarskiAxiomGeometry_read.gupta_thm()))
-  log.attempt("I1part1_THM", () => sthm(@TarskiAxiomGeometry_read.i1part1_thm()))
-  log.attempt("I1part2_THM", () => sthm(@TarskiAxiomGeometry_read.i1part2_thm()))
+  log.attempt("Gupta_THM", () => sthm(@TarskiAxiomGeometry_read.thm("Gupta_THM")))
+  log.attempt("I1part1_THM", () => sthm(@TarskiAxiomGeometry_read.thm("I1part1_THM")))
+  log.attempt("I1part2_THM", () => sthm(@TarskiAxiomGeometry_read.thm("I1part2_THM")))
   log.attempt("LineEqRefl_THM", () => {
-    sthm(@TarskiAxiomGeometry_read.lineeqrefl_thm())
+    sthm(@TarskiAxiomGeometry_read.thm("LineEqRefl_THM"))
   })
   log.attempt("LineEqA1_THM", () => {
-    sthm(@TarskiAxiomGeometry_read.lineeqa1_thm())
+    sthm(@TarskiAxiomGeometry_read.thm("LineEqA1_THM"))
   })
   log.attempt("LineEqSymmetric_THM", () => {
-    sthm(@TarskiAxiomGeometry_read.lineeqsymmetric_thm())
+    sthm(@TarskiAxiomGeometry_read.thm("LineEqSymmetric_THM"))
   })
   log.attempt("LineEqTrans_THM", () => {
-    sthm(@TarskiAxiomGeometry_read.lineeqtrans_thm())
+    sthm(@TarskiAxiomGeometry_read.thm("LineEqTrans_THM"))
   })
   log.attempt("onlineEq_THM", () => {
-    sthm(@TarskiAxiomGeometry_read.onlineeq_thm())
+    sthm(@TarskiAxiomGeometry_read.thm("onlineEq_THM"))
   })
   log.attempt("I1part2Reverse_THM", () => {
-    sthm(@TarskiAxiomGeometry_read.i1part2reverse_thm())
+    sthm(@TarskiAxiomGeometry_read.thm("I1part2Reverse_THM"))
   })
-  log.attempt("I1_THM", () => sthm(@TarskiAxiomGeometry_read.i1_thm()))
+  log.attempt("I1_THM", () => sthm(@TarskiAxiomGeometry_read.thm("I1_THM")))
   // END generated theorem list
   let tm = @term_syntax.parse_term
   log.attempt("types", () => {

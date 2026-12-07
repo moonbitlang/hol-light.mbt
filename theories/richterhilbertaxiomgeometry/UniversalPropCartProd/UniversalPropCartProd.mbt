@@ -4,6 +4,12 @@
 let thm_store : @theory.Store = @theory.store("RichterHilbertAxiomGeometry/UniversalPropCartProd")
 
 ///|
+/// Look up a proved theorem in this theory by name.
+pub fn thm(name : String) -> @kernel.Thm {
+  thm_store.get(name)
+}
+
+///|
 /// RichterHilbertAxiomGeometry/UniversalPropCartProd.ml:11
 fn step_1() -> Unit raise {
   @readable.parseasinfix("∉", (11L, "right"))
@@ -34,21 +40,9 @@ fn step_5() -> Unit raise {
 }
 
 ///|
-/// `NOTIN`
-pub fn notin() -> @kernel.Thm {
-  thm_store.get("NOTIN")
-}
-
-///|
 /// CartesianProduct
 fn step_6() -> Unit raise {
   thm_store.set("CartesianProduct", @readable.newdefinition("∀ X : (_) -> Bool, ∀ Y : (_) -> Bool, (prod : ((_) -> Bool, (_) -> Bool, (_, _)) -> Bool)(X, Y) == {((x : _), (y : _)) | IN(x, X) && IN(y, Y)}"))
-}
-
-///|
-/// `CartesianProduct`
-pub fn cartesianproduct() -> @kernel.Thm {
-  thm_store.get("CartesianProduct")
 }
 
 ///|
@@ -58,21 +52,9 @@ fn step_7() -> Unit raise {
 }
 
 ///|
-/// `FUNCTION`
-pub fn function() -> @kernel.Thm {
-  thm_store.get("FUNCTION")
-}
-
-///|
 /// SOURCE
 fn step_8() -> Unit raise {
   thm_store.set("SOURCE", @readable.newdefinition("(SOURCE : ((_, _, _)) -> _)((alpha : (_, _, _))) == SND(SND(alpha))"))
-}
-
-///|
-/// `SOURCE`
-pub fn source() -> @kernel.Thm {
-  thm_store.get("SOURCE")
 }
 
 ///|
@@ -82,21 +64,9 @@ fn step_9() -> Unit raise {
 }
 
 ///|
-/// `FUN`
-pub fn fun() -> @kernel.Thm {
-  thm_store.get("FUN")
-}
-
-///|
 /// TARGET
 fn step_10() -> Unit raise {
   thm_store.set("TARGET", @readable.newdefinition("(TARGET : ((_, _)) -> _)((alpha : (_, _))) == FST(alpha)"))
-}
-
-///|
-/// `TARGET`
-pub fn target() -> @kernel.Thm {
-  thm_store.get("TARGET")
 }
 
 ///|
@@ -106,21 +76,9 @@ fn step_11() -> Unit raise {
 }
 
 ///|
-/// `FunctionSpace`
-pub fn functionspace() -> @kernel.Thm {
-  thm_store.get("FunctionSpace")
-}
-
-///|
 /// makeFunction
 fn step_12() -> Unit raise {
   thm_store.set("makeFunction", @readable.newdefinition("∀ t : _, ∀ f : (_) -> _, ∀ s : (_) -> Bool, (makeFunction : (_, (_) -> _, (_) -> Bool) -> (_, (_) -> _, (_) -> Bool))(t, f, s) == (t, (x : _) => if IN(x, s) { f(x) } else { select((y : _) => true) }, s)"))
-}
-
-///|
-/// `makeFunction`
-pub fn makefunction() -> @kernel.Thm {
-  thm_store.get("makeFunction")
 }
 
 ///|
@@ -130,33 +88,15 @@ fn step_13() -> Unit raise {
 }
 
 ///|
-/// `Projection1Function`
-pub fn projection1function() -> @kernel.Thm {
-  thm_store.get("Projection1Function")
-}
-
-///|
 /// Projection2Function
 fn step_14() -> Unit raise {
   thm_store.set("Projection2Function", @readable.newdefinition("(Pi2 : ((_) -> Bool, (_) -> Bool) -> ((_) -> Bool, ((_, _)) -> _, ((_, _)) -> Bool))((X : (_) -> Bool), (Y : (_) -> Bool)) == makeFunction(Y, SND, prod(X, Y))"))
 }
 
 ///|
-/// `Projection2Function`
-pub fn projection2function() -> @kernel.Thm {
-  thm_store.get("Projection2Function")
-}
-
-///|
 /// FunctionComposition
 fn step_15() -> Unit raise {
   thm_store.set("FunctionComposition", @readable.newdefinition("∀ alpha : (_, (_) -> _, _), ∀ beta : (_, (_) -> _, (_) -> Bool), (_o_ : ((_, (_) -> _, _), (_, (_) -> _, (_) -> Bool)) -> (_, (_) -> _, (_) -> Bool))(alpha, beta) == makeFunction(TARGET(alpha), o(FUN(alpha), FUN(beta)), SOURCE(beta))"))
-}
-
-///|
-/// `FunctionComposition`
-pub fn functioncomposition() -> @kernel.Thm {
-  thm_store.get("FunctionComposition")
 }
 
 ///|
@@ -169,20 +109,14 @@ fn step_16() -> Unit raise {
         @readable.by(
           @readable.rewrite,
           [
-            @readable.Thm("IN_ELIM_THM", () => @sets.in_elim_thm()),
-            @readable.Thm("CartesianProduct", () => cartesianproduct()),
+            @readable.Thm("IN_ELIM_THM", () => @sets.thm("IN_ELIM_THM")),
+            @readable.Thm("CartesianProduct", () => thm_store.get("CartesianProduct")),
           ],
         ),
-        @readable.by(@readable.fol, [@readable.Thm("PAIR_EQ", () => @pair.pair_eq())]),
+        @readable.by(@readable.fol, [@readable.Thm("PAIR_EQ", () => @pair.thm("PAIR_EQ"))]),
       ],
     ),
   ))
-}
-
-///|
-/// `IN_CartesianProduct`
-pub fn in_cartesianproduct_v1() -> @kernel.Thm {
-  thm_store.get("IN_CartesianProduct#v1")
 }
 
 ///|
@@ -195,20 +129,14 @@ fn step_22() -> Unit raise {
         @readable.by(
           @readable.rewrite,
           [
-            @readable.Thm("IN_ELIM_THM", () => @sets.in_elim_thm()),
-            @readable.Thm("CartesianProduct", () => cartesianproduct()),
+            @readable.Thm("IN_ELIM_THM", () => @sets.thm("IN_ELIM_THM")),
+            @readable.Thm("CartesianProduct", () => thm_store.get("CartesianProduct")),
           ],
         ),
-        @readable.by(@readable.fol, [@readable.Thm("PAIR_EQ", () => @pair.pair_eq())]),
+        @readable.by(@readable.fol, [@readable.Thm("PAIR_EQ", () => @pair.thm("PAIR_EQ"))]),
       ],
     ),
   ))
-}
-
-///|
-/// `IN_CartesianProduct`
-pub fn in_cartesianproduct() -> @kernel.Thm {
-  thm_store.get("IN_CartesianProduct")
 }
 
 ///|
@@ -219,18 +147,12 @@ fn step_23() -> Unit raise {
     @readable.by(
       @readable.rewrite,
       [
-        @readable.Thm("FORALL_PAIR_THM", () => @pair.forall_pair_thm()),
-        @readable.Thm("PAIR_EQ", () => @pair.pair_eq()),
-        @readable.Thm("IN_CartesianProduct", () => in_cartesianproduct()),
+        @readable.Thm("FORALL_PAIR_THM", () => @pair.thm("FORALL_PAIR_THM")),
+        @readable.Thm("PAIR_EQ", () => @pair.thm("PAIR_EQ")),
+        @readable.Thm("IN_CartesianProduct", () => thm_store.get("IN_CartesianProduct")),
       ],
     ),
   ))
-}
-
-///|
-/// `CartesianFstSnd`
-pub fn cartesianfstsnd() -> @kernel.Thm {
-  thm_store.get("CartesianFstSnd")
 }
 
 ///|
@@ -241,21 +163,15 @@ fn step_26() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("FORALL_PAIR_THM", () => @pair.forall_pair_thm()),
-        @readable.Thm("FUNCTION", () => function()),
-        @readable.Thm("SOURCE", () => source()),
-        @readable.Thm("TARGET", () => target()),
-        @readable.Thm("FUN", () => fun()),
-        @readable.Thm("PAIR_EQ", () => @pair.pair_eq()),
+        @readable.Thm("FORALL_PAIR_THM", () => @pair.thm("FORALL_PAIR_THM")),
+        @readable.Thm("FUNCTION", () => thm_store.get("FUNCTION")),
+        @readable.Thm("SOURCE", () => thm_store.get("SOURCE")),
+        @readable.Thm("TARGET", () => thm_store.get("TARGET")),
+        @readable.Thm("FUN", () => thm_store.get("FUN")),
+        @readable.Thm("PAIR_EQ", () => @pair.thm("PAIR_EQ")),
       ],
     ),
   ))
-}
-
-///|
-/// `FUNCTION_EQ`
-pub fn function_eq() -> @kernel.Thm {
-  thm_store.get("FUNCTION_EQ")
 }
 
 ///|
@@ -266,17 +182,11 @@ fn step_32() -> Unit raise {
     @readable.by(
       @readable.rewrite,
       [
-        @readable.Thm("IN_ELIM_THM", () => @sets.in_elim_thm()),
-        @readable.Thm("FunctionSpace", () => functionspace()),
+        @readable.Thm("IN_ELIM_THM", () => @sets.thm("IN_ELIM_THM")),
+        @readable.Thm("FunctionSpace", () => thm_store.get("FunctionSpace")),
       ],
     ),
   ))
-}
-
-///|
-/// `IN_FunctionSpace`
-pub fn in_functionspace() -> @kernel.Thm {
-  thm_store.get("IN_FunctionSpace")
 }
 
 ///|
@@ -287,18 +197,12 @@ fn step_34() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("makeFunction", () => makefunction()),
-        @readable.Thm("NOTIN", () => notin()),
-        @readable.Thm("FUN_EQ_THM", () => @class.fun_eq_thm()),
+        @readable.Thm("makeFunction", () => thm_store.get("makeFunction")),
+        @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
+        @readable.Thm("FUN_EQ_THM", () => @class.thm("FUN_EQ_THM")),
       ],
     ),
   ))
-}
-
-///|
-/// `makeFunction_EQ`
-pub fn makefunction_eq() -> @kernel.Thm {
-  thm_store.get("makeFunction_EQ")
 }
 
 ///|
@@ -309,19 +213,13 @@ fn step_38() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("makeFunction", () => makefunction()),
-        @readable.Thm("FORALL_PAIR_THM", () => @pair.forall_pair_thm()),
-        @readable.Thm("FUN", () => fun()),
-        @readable.Thm("PAIR_EQ", () => @pair.pair_eq()),
+        @readable.Thm("makeFunction", () => thm_store.get("makeFunction")),
+        @readable.Thm("FORALL_PAIR_THM", () => @pair.thm("FORALL_PAIR_THM")),
+        @readable.Thm("FUN", () => thm_store.get("FUN")),
+        @readable.Thm("PAIR_EQ", () => @pair.thm("PAIR_EQ")),
       ],
     ),
   ))
-}
-
-///|
-/// `makeFunctionyieldsFUN`
-pub fn makefunctionyieldsfun() -> @kernel.Thm {
-  thm_store.get("makeFunctionyieldsFUN")
 }
 
 ///|
@@ -332,18 +230,12 @@ fn step_39() -> Unit raise {
     @readable.by(
       @readable.simplify,
       [
-        @readable.Thm("FORALL_PAIR_THM", () => @pair.forall_pair_thm()),
-        @readable.Thm("makeFunction", () => makefunction()),
-        @readable.Thm("PAIR_EQ", () => @pair.pair_eq()),
+        @readable.Thm("FORALL_PAIR_THM", () => @pair.thm("FORALL_PAIR_THM")),
+        @readable.Thm("makeFunction", () => thm_store.get("makeFunction")),
+        @readable.Thm("PAIR_EQ", () => @pair.thm("PAIR_EQ")),
       ],
     ),
   ))
-}
-
-///|
-/// `makeFunctionEq`
-pub fn makefunctioneq() -> @kernel.Thm {
-  thm_store.get("makeFunctionEq")
 }
 
 ///|
@@ -356,25 +248,19 @@ fn step_40() -> Unit raise {
         @readable.by(
           @readable.rewrite,
           [
-            @readable.Thm("FORALL_PAIR_THM", () => @pair.forall_pair_thm()),
-            @readable.Thm("IN_FunctionSpace", () => in_functionspace()),
-            @readable.Thm("FUNCTION", () => function()),
-            @readable.Thm("SOURCE", () => source()),
-            @readable.Thm("TARGET", () => target()),
-            @readable.Thm("PAIR_EQ", () => @pair.pair_eq()),
-            @readable.Thm("FUN", () => fun()),
+            @readable.Thm("FORALL_PAIR_THM", () => @pair.thm("FORALL_PAIR_THM")),
+            @readable.Thm("IN_FunctionSpace", () => thm_store.get("IN_FunctionSpace")),
+            @readable.Thm("FUNCTION", () => thm_store.get("FUNCTION")),
+            @readable.Thm("SOURCE", () => thm_store.get("SOURCE")),
+            @readable.Thm("TARGET", () => thm_store.get("TARGET")),
+            @readable.Thm("PAIR_EQ", () => @pair.thm("PAIR_EQ")),
+            @readable.Thm("FUN", () => thm_store.get("FUN")),
           ],
         ),
         @readable.by(@readable.fol, []),
       ],
     ),
   ))
-}
-
-///|
-/// `FunctionSpaceOnSource`
-pub fn functionspaceonsource() -> @kernel.Thm {
-  thm_store.get("FunctionSpaceOnSource")
 }
 
 ///|
@@ -387,25 +273,19 @@ fn step_42() -> Unit raise {
         @readable.by(
           @readable.rewrite,
           [
-            @readable.Thm("FORALL_PAIR_THM", () => @pair.forall_pair_thm()),
-            @readable.Thm("IN_FunctionSpace", () => in_functionspace()),
-            @readable.Thm("FUNCTION", () => function()),
-            @readable.Thm("SOURCE", () => source()),
-            @readable.Thm("TARGET", () => target()),
-            @readable.Thm("PAIR_EQ", () => @pair.pair_eq()),
-            @readable.Thm("FUN", () => fun()),
+            @readable.Thm("FORALL_PAIR_THM", () => @pair.thm("FORALL_PAIR_THM")),
+            @readable.Thm("IN_FunctionSpace", () => thm_store.get("IN_FunctionSpace")),
+            @readable.Thm("FUNCTION", () => thm_store.get("FUNCTION")),
+            @readable.Thm("SOURCE", () => thm_store.get("SOURCE")),
+            @readable.Thm("TARGET", () => thm_store.get("TARGET")),
+            @readable.Thm("PAIR_EQ", () => @pair.thm("PAIR_EQ")),
+            @readable.Thm("FUN", () => thm_store.get("FUN")),
           ],
         ),
         @readable.by(@readable.fol, []),
       ],
     ),
   ))
-}
-
-///|
-/// `FunctionSpaceOnOffSource`
-pub fn functionspaceonoffsource() -> @kernel.Thm {
-  thm_store.get("FunctionSpaceOnOffSource")
 }
 
 ///|
@@ -418,26 +298,20 @@ fn step_43() -> Unit raise {
         @readable.by(
           @readable.rewrite,
           [
-            @readable.Thm("FORALL_PAIR_THM", () => @pair.forall_pair_thm()),
-            @readable.Thm("IN_FunctionSpace", () => in_functionspace()),
-            @readable.Thm("makeFunction", () => makefunction()),
-            @readable.Thm("FUNCTION", () => function()),
-            @readable.Thm("SOURCE", () => source()),
-            @readable.Thm("TARGET", () => target()),
-            @readable.Thm("NOTIN", () => notin()),
-            @readable.Thm("PAIR_EQ", () => @pair.pair_eq()),
+            @readable.Thm("FORALL_PAIR_THM", () => @pair.thm("FORALL_PAIR_THM")),
+            @readable.Thm("IN_FunctionSpace", () => thm_store.get("IN_FunctionSpace")),
+            @readable.Thm("makeFunction", () => thm_store.get("makeFunction")),
+            @readable.Thm("FUNCTION", () => thm_store.get("FUNCTION")),
+            @readable.Thm("SOURCE", () => thm_store.get("SOURCE")),
+            @readable.Thm("TARGET", () => thm_store.get("TARGET")),
+            @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
+            @readable.Thm("PAIR_EQ", () => @pair.thm("PAIR_EQ")),
           ],
         ),
         @readable.by(@readable.fol, []),
       ],
     ),
   ))
-}
-
-///|
-/// `ImpliesTruncatedFunctionSpace`
-pub fn impliestruncatedfunctionspace() -> @kernel.Thm {
-  thm_store.get("ImpliesTruncatedFunctionSpace")
 }
 
 ///|
@@ -450,30 +324,24 @@ fn step_44() -> Unit raise {
         @readable.by(
           @readable.rewrite,
           [
-            @readable.Thm("FORALL_PAIR_THM", () => @pair.forall_pair_thm()),
-            @readable.Thm("IN_FunctionSpace", () => in_functionspace()),
-            @readable.Thm("makeFunction", () => makefunction()),
-            @readable.Thm("FUNCTION", () => function()),
-            @readable.Thm("SOURCE", () => source()),
-            @readable.Thm("TARGET", () => target()),
-            @readable.Thm("FUN", () => fun()),
-            @readable.Thm("NOTIN", () => notin()),
-            @readable.Thm("PAIR_EQ", () => @pair.pair_eq()),
+            @readable.Thm("FORALL_PAIR_THM", () => @pair.thm("FORALL_PAIR_THM")),
+            @readable.Thm("IN_FunctionSpace", () => thm_store.get("IN_FunctionSpace")),
+            @readable.Thm("makeFunction", () => thm_store.get("makeFunction")),
+            @readable.Thm("FUNCTION", () => thm_store.get("FUNCTION")),
+            @readable.Thm("SOURCE", () => thm_store.get("SOURCE")),
+            @readable.Thm("TARGET", () => thm_store.get("TARGET")),
+            @readable.Thm("FUN", () => thm_store.get("FUN")),
+            @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
+            @readable.Thm("PAIR_EQ", () => @pair.thm("PAIR_EQ")),
           ],
         ),
         @readable.by(
           @readable.fol,
-          [@readable.Thm("FUN_EQ_THM", () => @class.fun_eq_thm())],
+          [@readable.Thm("FUN_EQ_THM", () => @class.thm("FUN_EQ_THM"))],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `FunFunctionSpaceImplyFunction`
-pub fn funfunctionspaceimplyfunction() -> @kernel.Thm {
-  thm_store.get("FunFunctionSpaceImplyFunction")
 }
 
 ///|
@@ -486,20 +354,20 @@ fn step_45() -> Unit raise {
         @readable.by(
           @readable.rewrite,
           [
-            @readable.Thm("FORALL_PAIR_THM", () => @pair.forall_pair_thm()),
-            @readable.Thm("makeFunction", () => makefunction()),
-            @readable.Thm("FunctionComposition", () => functioncomposition()),
-            @readable.Thm("SOURCE", () => source()),
-            @readable.Thm("TARGET", () => target()),
-            @readable.Thm("FUN", () => fun()),
-            @readable.Thm("BETA_THM", () => @theorems.beta_thm()),
-            @readable.Thm("o_THM", () => @trivia.o_thm()),
-            @readable.Thm("IN_FunctionSpace", () => in_functionspace()),
-            @readable.Thm("FUNCTION", () => function()),
-            @readable.Thm("SOURCE", () => source()),
-            @readable.Thm("TARGET", () => target()),
-            @readable.Thm("NOTIN", () => notin()),
-            @readable.Thm("PAIR_EQ", () => @pair.pair_eq()),
+            @readable.Thm("FORALL_PAIR_THM", () => @pair.thm("FORALL_PAIR_THM")),
+            @readable.Thm("makeFunction", () => thm_store.get("makeFunction")),
+            @readable.Thm("FunctionComposition", () => thm_store.get("FunctionComposition")),
+            @readable.Thm("SOURCE", () => thm_store.get("SOURCE")),
+            @readable.Thm("TARGET", () => thm_store.get("TARGET")),
+            @readable.Thm("FUN", () => thm_store.get("FUN")),
+            @readable.Thm("BETA_THM", () => @theorems.thm("BETA_THM")),
+            @readable.Thm("o_THM", () => @trivia.thm("o_THM")),
+            @readable.Thm("IN_FunctionSpace", () => thm_store.get("IN_FunctionSpace")),
+            @readable.Thm("FUNCTION", () => thm_store.get("FUNCTION")),
+            @readable.Thm("SOURCE", () => thm_store.get("SOURCE")),
+            @readable.Thm("TARGET", () => thm_store.get("TARGET")),
+            @readable.Thm("NOTIN", () => thm_store.get("NOTIN")),
+            @readable.Thm("PAIR_EQ", () => @pair.thm("PAIR_EQ")),
           ],
         ),
         @readable.intro_tac(
@@ -528,12 +396,6 @@ fn step_45() -> Unit raise {
 }
 
 ///|
-/// `UseFunctionComposition`
-pub fn usefunctioncomposition() -> @kernel.Thm {
-  thm_store.get("UseFunctionComposition")
-}
-
-///|
 /// PairProjectionFunctions
 fn step_50() -> Unit raise {
   thm_store.set("PairProjectionFunctions", @readable.prove(
@@ -546,30 +408,24 @@ fn step_50() -> Unit raise {
           "",
           @readable.by(
             @readable.fol,
-            [@readable.Thm("CartesianFstSnd", () => cartesianfstsnd())],
+            [@readable.Thm("CartesianFstSnd", () => thm_store.get("CartesianFstSnd"))],
           ),
         ),
         @readable.by(
           @readable.fol,
           [
-            @readable.Thm("Projection1Function", () => projection1function()),
-            @readable.Thm("Projection2Function", () => projection2function()),
+            @readable.Thm("Projection1Function", () => thm_store.get("Projection1Function")),
+            @readable.Thm("Projection2Function", () => thm_store.get("Projection2Function")),
             @readable.Prev,
             @readable.Thm(
               "ImpliesTruncatedFunctionSpace",
-              () => impliestruncatedfunctionspace(),
+              () => thm_store.get("ImpliesTruncatedFunctionSpace"),
             ),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `PairProjectionFunctions`
-pub fn pairprojectionfunctions() -> @kernel.Thm {
-  thm_store.get("PairProjectionFunctions")
 }
 
 ///|
@@ -599,10 +455,10 @@ fn step_55() -> Unit raise {
             @readable.fol,
             [
               @readable.Label("hExists"),
-              @readable.Thm("IN_CartesianProduct", () => in_cartesianproduct()),
+              @readable.Thm("IN_CartesianProduct", () => thm_store.get("IN_CartesianProduct")),
               @readable.Label("H1"),
               @readable.Label("fgExist"),
-              @readable.Thm("FunctionSpaceOnSource", () => functionspaceonsource()),
+              @readable.Thm("FunctionSpaceOnSource", () => thm_store.get("FunctionSpaceOnSource")),
             ],
           ),
         ),
@@ -622,7 +478,7 @@ fn step_55() -> Unit raise {
               @readable.Label("hProd"),
               @readable.Thm(
                 "ImpliesTruncatedFunctionSpace",
-                () => impliestruncatedfunctionspace(),
+                () => thm_store.get("ImpliesTruncatedFunctionSpace"),
               ),
             ],
           ),
@@ -634,8 +490,8 @@ fn step_55() -> Unit raise {
             @readable.simplify,
             [
               @readable.Label("hExists"),
-              @readable.Thm("PAIR", () => @pair.pair()),
-              @readable.Thm("o_THM", () => @trivia.o_thm()),
+              @readable.Thm("PAIR", () => @pair.thm("PAIR")),
+              @readable.Thm("o_THM", () => @trivia.thm("o_THM")),
             ],
           ),
         ),
@@ -645,11 +501,11 @@ fn step_55() -> Unit raise {
           @readable.by(
             @readable.fol,
             [
-              @readable.Thm("Projection1Function", () => projection1function()),
-              @readable.Thm("Projection2Function", () => projection2function()),
+              @readable.Thm("Projection1Function", () => thm_store.get("Projection1Function")),
+              @readable.Thm("Projection2Function", () => thm_store.get("Projection2Function")),
               @readable.Label("gammaExists"),
               @readable.Label("gammaFunSpace"),
-              @readable.Thm("UseFunctionComposition", () => usefunctioncomposition()),
+              @readable.Thm("UseFunctionComposition", () => thm_store.get("UseFunctionComposition")),
             ],
           ),
         ),
@@ -661,12 +517,12 @@ fn step_55() -> Unit raise {
             [
               @readable.Prev,
               @readable.Label("h_fg"),
-              @readable.Thm("makeFunction_EQ", () => makefunction_eq()),
+              @readable.Thm("makeFunction_EQ", () => thm_store.get("makeFunction_EQ")),
               @readable.Label("H1"),
               @readable.Label("fgExist"),
               @readable.Thm(
                 "FunFunctionSpaceImplyFunction",
-                () => funfunctionspaceimplyfunction(),
+                () => thm_store.get("FunFunctionSpaceImplyFunction"),
               ),
             ],
           ),
@@ -693,7 +549,7 @@ fn step_55() -> Unit raise {
                     @readable.Prev,
                     @readable.Thm(
                       "FunFunctionSpaceImplyFunction",
-                      () => funfunctionspaceimplyfunction(),
+                      () => thm_store.get("FunFunctionSpaceImplyFunction"),
                     ),
                   ],
                 ),
@@ -704,13 +560,13 @@ fn step_55() -> Unit raise {
                 @readable.by(
                   @readable.fol,
                   [
-                    @readable.Thm("Projection1Function", () => projection1function()),
-                    @readable.Thm("Projection2Function", () => projection2function()),
+                    @readable.Thm("Projection1Function", () => thm_store.get("Projection1Function")),
+                    @readable.Thm("Projection2Function", () => thm_store.get("Projection2Function")),
                     @readable.Label("thetaFUNk"),
                     @readable.Label("thetaWorks"),
                     @readable.Thm(
                       "UseFunctionComposition",
-                      () => usefunctioncomposition(),
+                      () => thm_store.get("UseFunctionComposition"),
                     ),
                   ],
                 ),
@@ -726,7 +582,7 @@ fn step_55() -> Unit raise {
                       ["alpha", "f", "A", "o(FST, k)", "M"],
                       @readable.Thm(
                         "makeFunctionyieldsFUN",
-                        () => makefunctionyieldsfun(),
+                        () => thm_store.get("makeFunctionyieldsFUN"),
                       ),
                     ),
                     @readable.TermsRule(
@@ -734,7 +590,7 @@ fn step_55() -> Unit raise {
                       ["beta", "g", "B", "o(SND, k)", "M"],
                       @readable.Thm(
                         "makeFunctionyieldsFUN",
-                        () => makefunctionyieldsfun(),
+                        () => thm_store.get("makeFunctionyieldsFUN"),
                       ),
                     ),
                     @readable.Prev,
@@ -748,8 +604,8 @@ fn step_55() -> Unit raise {
                 @readable.by(
                   @readable.fol,
                   [
-                    @readable.Thm("PAIR", () => @pair.pair()),
-                    @readable.Thm("o_THM", () => @trivia.o_thm()),
+                    @readable.Thm("PAIR", () => @pair.thm("PAIR")),
+                    @readable.Thm("o_THM", () => @trivia.thm("o_THM")),
                   ],
                 ),
               ),
@@ -761,7 +617,7 @@ fn step_55() -> Unit raise {
                   [
                     @readable.Prev,
                     @readable.Label("fg_k"),
-                    @readable.Thm("PAIR_EQ", () => @pair.pair_eq()),
+                    @readable.Thm("PAIR_EQ", () => @pair.thm("PAIR_EQ")),
                   ],
                 ),
               ),
@@ -772,7 +628,7 @@ fn step_55() -> Unit raise {
                   @readable.Label("thetaFUNk"),
                   @readable.Label("gammaExists"),
                   @readable.Prev,
-                  @readable.Thm("makeFunctionEq", () => makefunctioneq()),
+                  @readable.Thm("makeFunctionEq", () => thm_store.get("makeFunctionEq")),
                 ],
               ),
             ],
@@ -784,18 +640,12 @@ fn step_55() -> Unit raise {
             @readable.Label("gammaFunSpace"),
             @readable.Label("gammaWorks"),
             @readable.Prev,
-            @readable.Thm("EXISTS_UNIQUE_THM", () => @theorems.exists_unique_thm()),
+            @readable.Thm("EXISTS_UNIQUE_THM", () => @theorems.thm("EXISTS_UNIQUE_THM")),
           ],
         ),
       ],
     ),
   ))
-}
-
-///|
-/// `UniversalPropertyProduct`
-pub fn universalpropertyproduct() -> @kernel.Thm {
-  thm_store.get("UniversalPropertyProduct")
 }
 
 ///|

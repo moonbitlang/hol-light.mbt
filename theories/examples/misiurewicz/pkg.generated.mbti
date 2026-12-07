@@ -6,41 +6,9 @@ import {
 }
 
 // Values
-pub fn complex_derivative_cexp_compose() -> @hol_light_kernel.Thm
-
-pub fn complex_differentiable_cexp_compose() -> @hol_light_kernel.Thm
-
-pub fn complex_differentiable_iter_cexp() -> @hol_light_kernel.Thm
-
-pub fn continuous_iter_cexp() -> @hol_light_kernel.Thm
-
-pub fn continuous_on_iter_cexp() -> @hol_light_kernel.Thm
-
-pub fn corollary() -> @hol_light_kernel.Thm
-
-pub fn has_complex_derivative_cexp_compose() -> @hol_light_kernel.Thm
-
-pub fn holomorphic_on_iter_cexp() -> @hol_light_kernel.Thm
-
-pub fn lemma_1() -> @hol_light_kernel.Thm
-
-pub fn lemma_2a() -> @hol_light_kernel.Thm
-
-pub fn lemma_2b() -> @hol_light_kernel.Thm
-
-pub fn lemma_3() -> @hol_light_kernel.Thm
-
-pub fn lemma_4() -> @hol_light_kernel.Thm
-
-pub fn lemma_5() -> @hol_light_kernel.Thm
-
-pub fn lemma_6() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
-pub fn strong() -> @hol_light_kernel.Thm
-
-pub fn theorem() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 

@@ -33,12 +33,12 @@ pub fn inferpsign_row(x4 : @list.List[@kernel.Term], x5 : @list.List[@kernel.Thm
   let q_thm = x7
   let div_thms = x8
   let t11 = @defs.interpsigns_thms2(p_thm)
-  let t9 = @simp.pure_rewrite_rule(@list.List([@defs.interpsigns()]))
+  let t9 = @simp.pure_rewrite_rule(@list.List([@defs.thm("interpsigns")]))
   let pthms = @lib.map(fn(x10 : @kernel.Thm) -> @kernel.Thm raise {
     @equal.beta_rule(t9(x10))
   }, t11)
   let t14 = @defs.interpsigns_thms2(q_thm)
-  let t12 = @simp.pure_rewrite_rule(@list.List([@defs.interpsigns()]))
+  let t12 = @simp.pure_rewrite_rule(@list.List([@defs.thm("interpsigns")]))
   let qthms = @lib.map(fn(x13 : @kernel.Thm) -> @kernel.Thm raise {
     @equal.beta_rule(t12(x13))
   }, t14)
@@ -60,10 +60,10 @@ pub fn inferpsign_row(x4 : @list.List[@kernel.Term], x5 : @list.List[@kernel.Thm
     let (op, _, _) = @rqe_lib.get_binop(@kernel.concl(sign_thm))
     if evenp {
       let nz_thm = if (op == @rqe_real.rlt()) {
-        @drule.match_mp(@inferpsign_thms.ips_lt_nz_thm())(sign_thm)
+        @drule.match_mp(@inferpsign_thms.thm("ips_lt_nz_thm"))(sign_thm)
       } else {
         if (op == @rqe_real.rgt()) {
-          @drule.match_mp(@inferpsign_thms.ips_gt_nz_thm())(sign_thm)
+          @drule.match_mp(@inferpsign_thms.thm("ips_gt_nz_thm"))(sign_thm)
         } else {
           if (op == @rqe_real.rneq()) {
             sign_thm
@@ -72,7 +72,7 @@ pub fn inferpsign_row(x4 : @list.List[@kernel.Term], x5 : @list.List[@kernel.Thm
           }
         }
       }
-      let imp_thms = @bool.conjuncts_rule(@bool.ispec(set, @rqe_tactics_ext.match_mpl(@list.List([@inferpsign_thms.even_div_lem(), div_thm_p, nz_thm, parity_thm]))))
+      let imp_thms = @bool.conjuncts_rule(@bool.ispec(set, @rqe_tactics_ext.match_mpl(@list.List([@inferpsign_thms.thm("EVEN_DIV_LEM"), div_thm_p, nz_thm, parity_thm]))))
       let (_, _, qsign) = @defs.dest_interpsign(qthm)
       let mp_thm = if (qsign == @defs.sneg_tm()) {
         @rqe_lib.ith(0L, imp_thms)
@@ -91,7 +91,7 @@ pub fn inferpsign_row(x4 : @list.List[@kernel.Term], x5 : @list.List[@kernel.Thm
       @defs.mk_interpsigns(pthms.prepend(final_thm))
     } else {
       if (op == @rqe_real.rgt()) {
-        let imp_thms_1 = @bool.conjuncts_rule(@bool.ispec(set, @rqe_tactics_ext.match_mpl(@list.List([@inferpsign_thms.gt_div_lem(), div_thm_p, sign_thm]))))
+        let imp_thms_1 = @bool.conjuncts_rule(@bool.ispec(set, @rqe_tactics_ext.match_mpl(@list.List([@inferpsign_thms.thm("GT_DIV_LEM"), div_thm_p, sign_thm]))))
         let (_, _, qsign_1) = @defs.dest_interpsign(qthm)
         let mp_thm_1 = if (qsign_1 == @defs.sneg_tm()) {
           @rqe_lib.ith(0L, imp_thms_1)
@@ -115,7 +115,7 @@ pub fn inferpsign_row(x4 : @list.List[@kernel.Term], x5 : @list.List[@kernel.Thm
   } else {
     let p_1 = @rqe_real.dest_mult(@equal.lhs(@kernel.concl(@lib.hd(div_thms)))).1
     let p1 = @kernel.mk_abs(@lib.hd(vars), p_1)
-    let pthm_1 = @bool.ispecl(@list.List([set, p1]), @inferpsign_thms.unknown_thm())
+    let pthm_1 = @bool.ispecl(@list.List([set, p1]), @inferpsign_thms.thm("unknown_thm"))
     @defs.mk_interpsigns(pthms.prepend(pthm_1))
   }
 }
@@ -142,7 +142,7 @@ pub fn inferpsign_v1(x18 : @list.List[@kernel.Term], x19 : @list.List[@kernel.Th
   let _ = @lib.div_int64(Int::to_int64(@lib.length(@basics.dest_list(pols))), 2L)
   let (rol_thm, sgn_thm) = @defs.interpmat_thms(mat_thm)
   let part_thm = @defs.partition_line_conv(@kernel.dest_comb(@kernel.concl(rol_thm)).1)
-  let conj_thms = @bool.conjuncts_rule(@simp.rewrite_rule(@list.List([@lists.all2(), part_thm]))(sgn_thm))
+  let conj_thms = @bool.conjuncts_rule(@simp.rewrite_rule(@list.List([@lists.thm("ALL2"), part_thm]))(sgn_thm))
   let split_thms = @lib.map(split_interpsigns, conj_thms)
   let conj_thms_p = @lib.map(fn(x22 : (@kernel.Thm, @kernel.Thm)) -> @kernel.Thm raise {
     let (x, y) = x22
@@ -166,10 +166,10 @@ fn step_1() -> Unit raise {
     let num = @basics.mk_binop(@rqe_num.np(), @basics.mk_binop(@rqe_num.nm(), two, @kernel.mk_comb(len_tm, pts)), one)
     let len = Int::to_int64(@lib.length(@basics.dest_list(pts)))
     let num2 = @matinsert.mk_suc_v1(((2L * len) + 1L))
-    let lthm = @num_calc_simp.arith_simp_conv(@list.List([@lists.length()]))(num)
+    let lthm = @num_calc_simp.arith_simp_conv(@list.List([@lists.thm("LENGTH")]))(num)
     let lthm2 = @kernel.trans(lthm, num2)
     let lthm3 = @equal.ap_thm(@equal.ap_term(rep_tm, lthm2), unknown)
-    @simp.rewrite_rule(@list.List([@lists.replicate()]))(lthm3)
+    @simp.rewrite_rule(@list.List([@lists.thm("REPLICATE")]))(lthm3)
   })
 }
 
@@ -189,8 +189,8 @@ pub fn insert_unknown_col(x24 : @kernel.Thm, x25 : @kernel.Term) -> @kernel.Thm 
   let p = x25
   let (pts, _, _) = @defs.dest_interpmat(@kernel.concl(mat_thm))
   let rep_thm = mk_rep(pts)
-  let mat_thm_p = @drule.match_mp(@work_thms.inferpsign_matinsert_thm())(mat_thm)
-  let mat_thm_p_p = @simp.pure_rewrite_rule(@list.List([@lists.map2(), rep_thm]))(mat_thm_p)
+  let mat_thm_p = @drule.match_mp(@work_thms.thm("INFERPSIGN_MATINSERT_THM"))(mat_thm)
+  let mat_thm_p_p = @simp.pure_rewrite_rule(@list.List([@lists.thm("MAP2"), rep_thm]))(mat_thm_p)
   @bool.ispec(p, mat_thm_p_p)
 }
 
@@ -203,9 +203,9 @@ pub fn remove_qs(x26 : @kernel.Thm) -> @kernel.Thm raise {
   if !((@lib.mod_int64(len, 2L) == 1L)) {
     raise Failure("odd pols?")
   } else {
-    let t27 = @drule.match_mp(@work_thms.remove_last())
+    let t27 = @drule.match_mp(@work_thms.thm("REMOVE_LAST"))
     let mat_thm_p = @lib.funpow(@lib.int64_to_int(@lib.div_int64(len, 2L)), t27, mat_thm)
-    @simp.rewrite_rule(@list.List([@lists.map(), @lists.butlast(), @lists.not_cons_nil(), @lists.tl(), @lists.hd()]))(mat_thm_p)
+    @simp.rewrite_rule(@list.List([@lists.thm("MAP"), @lists.thm("BUTLAST"), @lists.thm("NOT_CONS_NIL"), @lists.thm("TL"), @lists.thm("HD")]))(mat_thm_p)
   }
 }
 
@@ -221,7 +221,7 @@ pub fn split_list(x28 : Int64, x29 : @kernel.Term, x30 : @kernel.HolType) -> @ke
   let (l1, l2) = (@lists.mk_list(l1_p, ty), t31)
   let app_tm = @kernel.mk_const("APPEND", @list.List([(ty, @kernel.aty)]))
   let l3 = @kernel.mk_comb(@kernel.mk_comb(app_tm, l1), l2)
-  @equal.sym(@simp.rewrite_conv(@list.List([@lists.append()]))(l3))
+  @equal.sym(@simp.rewrite_conv(@list.List([@lists.thm("APPEND")]))(l3))
 }
 
 ///|
@@ -230,10 +230,10 @@ pub fn prove_nonzero(x32 : @kernel.Thm) -> @kernel.Thm raise {
   let thm = x32
   let (op, _, _) = @rqe_lib.get_binop(@kernel.concl(thm))
   if (op == @rqe_real.rgt()) {
-    @drule.match_mp(@inferpsign_thms.ips_gt_nz_thm())(thm)
+    @drule.match_mp(@inferpsign_thms.thm("ips_gt_nz_thm"))(thm)
   } else {
     if (op == @rqe_real.rlt()) {
-      @drule.match_mp(@inferpsign_thms.ips_lt_nz_thm())(thm)
+      @drule.match_mp(@inferpsign_thms.thm("ips_lt_nz_thm"))(thm)
     } else {
       if (op == @rqe_real.rneq()) {
         thm
@@ -293,13 +293,13 @@ fn step_2() -> Unit raise {
               let par = @kernel.dest_comb(@kernel.concl(par_thm)).0
               let mp_thm = if (par == even_tm) {
                 if (psgn == pos) {
-                  @work_thms.inferpsign_pos_even()
+                  @work_thms.thm("INFERPSIGN_POS_EVEN")
                 } else {
                   if (psgn == neg) {
-                    @work_thms.inferpsign_neg_even()
+                    @work_thms.thm("INFERPSIGN_NEG_EVEN")
                   } else {
                     if (psgn == zero) {
-                      @work_thms.inferpsign_zero_even()
+                      @work_thms.thm("INFERPSIGN_ZERO_EVEN")
                     } else {
                       raise Failure("INFERPT: bad sign")
                     }
@@ -307,13 +307,13 @@ fn step_2() -> Unit raise {
                 }
               } else {
                 if (psgn == pos) {
-                  @work_thms.inferpsign_pos_odd_pos()
+                  @work_thms.thm("INFERPSIGN_POS_ODD_POS")
                 } else {
                   if (psgn == neg) {
-                    @work_thms.inferpsign_neg_odd_pos()
+                    @work_thms.thm("INFERPSIGN_NEG_ODD_POS")
                   } else {
                     if (psgn == zero) {
-                      @work_thms.inferpsign_zero_odd_pos()
+                      @work_thms.thm("INFERPSIGN_ZERO_ODD_POS")
                     } else {
                       raise Failure("INFERPT: bad sign")
                     }
@@ -341,25 +341,25 @@ fn step_2() -> Unit raise {
               let mat_thm3 = @kernel.eq_mp(mat_thm2, mat_thm)
               let ps = @lists.mk_list(@lib.tl(@basics.dest_list(@kernel.dest_comb(s1).1)), rr_ty)
               let t38 = @kernel.mk_comb(rr_length, ps)
-              let ps_len = @simp.rewrite_conv(@list.List([@lists.length()]))(t38)
+              let ps_len = @simp.rewrite_conv(@list.List([@lists.thm("LENGTH")]))(t38)
               let ss = @lists.mk_list(@lib.tl(@basics.dest_list(@kernel.dest_comb(s2).1)), s_ty)
               let t39 = @kernel.mk_comb(s_length, ss)
-              let ss_len = @simp.rewrite_conv(@list.List([@lists.length()]))(t39)
+              let ss_len = @simp.rewrite_conv(@list.List([@lists.thm("LENGTH")]))(t39)
               let ps_s1_thm = @kernel.trans(ps_len, @equal.sym(ss_len))
               let t40 = @basics.dest_list(t1)
               let k1 = @lib.tl(@lib.chop_list(@lib.int64_to_int(pols_len2), t40).0)
               let qs = @lists.mk_list(k1, rr_ty)
               let t41 = @kernel.mk_comb(rr_length, qs)
-              let qs_len = @simp.rewrite_conv(@list.List([@lists.length()]))(t41)
+              let qs_len = @simp.rewrite_conv(@list.List([@lists.thm("LENGTH")]))(t41)
               let t42 = @basics.dest_list(t2)
               let k2 = @lib.tl(@lib.chop_list(@lib.int64_to_int(pols_len2), t42).0)
               let s2s = @lists.mk_list(k2, s_ty)
               let t43 = @kernel.mk_comb(s_length, s2s)
-              let s2s_len = @simp.rewrite_conv(@list.List([@lists.length()]))(t43)
+              let s2s_len = @simp.rewrite_conv(@list.List([@lists.thm("LENGTH")]))(t43)
               let qs_s2_thm = @kernel.trans(qs_len, @equal.sym(s2s_len))
               let (_, hdsgns) = @kernel.dest_comb(r1)
               let t44 = @kernel.mk_comb(odd_tm, @kernel.mk_comb(sl_length, hdsgns))
-              let odd_thm = @bool.eqt_elim(@simp.rewrite_conv(@list.List([@lists.length(), @arith.odd(), @arith.even(), @arith.not_odd(), @arith.not_even()]))(t44))
+              let odd_thm = @bool.eqt_elim(@simp.rewrite_conv(@list.List([@lists.thm("LENGTH"), @arith.thm("ODD"), @arith.thm("EVEN"), @arith.thm("NOT_ODD"), @arith.thm("NOT_EVEN")]))(t44))
               let a_thm = if (par == even_tm) {
                 prove_nonzero(asign)
               } else {
@@ -372,7 +372,7 @@ fn step_2() -> Unit raise {
               } else {
                 @rqe_tactics_ext.match_mpl(@list.List([thm1, div_thm_p, a_thm]))
               }
-              @simp.rewrite_rule(@list.List([@lists.append()]))(thm2)
+              @simp.rewrite_rule(@list.List([@lists.thm("APPEND")]))(thm2)
             }
           }
         }
@@ -447,7 +447,7 @@ pub fn itdivs() -> Ref[@list.List[@kernel.Thm]] {
 /// itvars, itsgns, itmat, itdivs
 fn step_3() -> Unit {
   let t51 = Ref::{ val: @list.List([]) }
-  let t52 = Ref::{ val: @bool.truth() }
+  let t52 = Ref::{ val: @bool.thm("TRUTH") }
   let t53 = Ref::{ val: @list.List([]) }
   let (itvars, itsgns, itmat, itdivs) = (Ref::{ val: @list.List([]) }, t53, t52, t51)
   itvars_c.set(itvars)

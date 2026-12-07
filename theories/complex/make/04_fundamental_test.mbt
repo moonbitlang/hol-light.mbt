@@ -22,49 +22,49 @@ test "Complex/fundamental matches Complex/fundamental.ml" {
   log.show_theory_trace("Complex/fundamental")
   log.capture_stdout()
   // BEGIN generated theorem list
-  log.attempt("SQRT_SOS_LT_1", () => sthm(@fundamental.sqrt_sos_lt_1()))
-  log.attempt("SQRT_SOS_EQ_1", () => sthm(@fundamental.sqrt_sos_eq_1()))
+  log.attempt("SQRT_SOS_LT_1", () => sthm(@fundamental.thm("SQRT_SOS_LT_1")))
+  log.attempt("SQRT_SOS_EQ_1", () => sthm(@fundamental.thm("SQRT_SOS_EQ_1")))
   log.attempt("UNIMODULAR_REDUCE_NORM", () => {
-    sthm(@fundamental.unimodular_reduce_norm())
+    sthm(@fundamental.thm("UNIMODULAR_REDUCE_NORM"))
   })
   log.attempt("REDUCE_POLY_SIMPLE", () => {
-    sthm(@fundamental.reduce_poly_simple())
+    sthm(@fundamental.thm("REDUCE_POLY_SIMPLE"))
   })
-  log.attempt("POLY_CMUL_MAP", () => sthm(@fundamental.poly_cmul_map()))
-  log.attempt("POLY_0", () => sthm(@fundamental.poly_0()))
-  log.attempt("POLY_BOUND_EXISTS", () => sthm(@fundamental.poly_bound_exists()))
-  log.attempt("POLY_OFFSET_LEMMA", () => sthm(@fundamental.poly_offset_lemma()))
-  log.attempt("POLY_OFFSET", () => sthm(@fundamental.poly_offset()))
+  log.attempt("POLY_CMUL_MAP", () => sthm(@fundamental.thm("POLY_CMUL_MAP")))
+  log.attempt("POLY_0", () => sthm(@fundamental.thm("POLY_0")))
+  log.attempt("POLY_BOUND_EXISTS", () => sthm(@fundamental.thm("POLY_BOUND_EXISTS")))
+  log.attempt("POLY_OFFSET_LEMMA", () => sthm(@fundamental.thm("POLY_OFFSET_LEMMA")))
+  log.attempt("POLY_OFFSET", () => sthm(@fundamental.thm("POLY_OFFSET")))
   log.attempt("METRIC_BOUND_LEMMA", () => {
-    sthm(@fundamental.metric_bound_lemma())
+    sthm(@fundamental.thm("METRIC_BOUND_LEMMA"))
   })
   log.attempt("BOLZANO_WEIERSTRASS_COMPLEX_DISC", () => {
-    sthm(@fundamental.bolzano_weierstrass_complex_disc())
+    sthm(@fundamental.thm("BOLZANO_WEIERSTRASS_COMPLEX_DISC"))
   })
-  log.attempt("POLY_CONT", () => sthm(@fundamental.poly_cont()))
+  log.attempt("POLY_CONT", () => sthm(@fundamental.thm("POLY_CONT")))
   log.attempt("POLY_MINIMUM_MODULUS_DISC", () => {
-    sthm(@fundamental.poly_minimum_modulus_disc())
+    sthm(@fundamental.thm("POLY_MINIMUM_MODULUS_DISC"))
   })
-  log.attempt("POLY_INFINITY", () => sthm(@fundamental.poly_infinity()))
+  log.attempt("POLY_INFINITY", () => sthm(@fundamental.thm("POLY_INFINITY")))
   log.attempt("POLY_MINIMUM_MODULUS", () => {
-    sthm(@fundamental.poly_minimum_modulus())
+    sthm(@fundamental.thm("POLY_MINIMUM_MODULUS"))
   })
-  log.attempt("constant", () => sthm(@fundamental.constant()))
+  log.attempt("constant", () => sthm(@fundamental.thm("constant")))
   log.attempt("NONCONSTANT_LENGTH", () => {
-    sthm(@fundamental.nonconstant_length())
+    sthm(@fundamental.thm("NONCONSTANT_LENGTH"))
   })
   log.attempt("POLY_DECOMPOSE_LEMMA", () => {
-    sthm(@fundamental.poly_decompose_lemma())
+    sthm(@fundamental.thm("POLY_DECOMPOSE_LEMMA"))
   })
-  log.attempt("POLY_DECOMPOSE", () => sthm(@fundamental.poly_decompose()))
+  log.attempt("POLY_DECOMPOSE", () => sthm(@fundamental.thm("POLY_DECOMPOSE")))
   log.attempt("POLY_REPLICATE_APPEND", () => {
-    sthm(@fundamental.poly_replicate_append())
+    sthm(@fundamental.thm("POLY_REPLICATE_APPEND"))
   })
   log.attempt("FUNDAMENTAL_THEOREM_OF_ALGEBRA", () => {
-    sthm(@fundamental.fundamental_theorem_of_algebra())
+    sthm(@fundamental.thm("FUNDAMENTAL_THEOREM_OF_ALGEBRA"))
   })
   log.attempt("FUNDAMENTAL_THEOREM_OF_ALGEBRA_ALT", () => {
-    sthm(@fundamental.fundamental_theorem_of_algebra_alt())
+    sthm(@fundamental.thm("FUNDAMENTAL_THEOREM_OF_ALGEBRA_ALT"))
   })
   // END generated theorem list
   let _ = @term_syntax.parse_term

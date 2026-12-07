@@ -9,15 +9,7 @@ import {
 // Values
 pub fn[TA : Compare + Hash, TB] add_to_hash(Map[TA, TB], Int64, TA, TB) -> Unit
 
-pub fn all2_all_zip() -> @hol_light_kernel.Thm
-
-pub fn all_n_all2() -> @hol_light_kernel.Thm
-
-pub fn all_n_el() -> @hol_light_kernel.Thm
-
 pub fn comp_thms_array() -> FixedArray[FixedArray[@hol_light_kernel.Thm]]
-
-pub fn const_interval_p() -> @hol_light_kernel.Thm
 
 pub fn dd_vars_array() -> FixedArray[FixedArray[@hol_light_kernel.Term]]
 
@@ -33,17 +25,11 @@ pub fn dest_vector(@hol_light_kernel.Term) -> @list.List[@hol_light_kernel.Term]
 
 pub fn df_vars_array() -> FixedArray[@hol_light_kernel.Term]
 
-pub fn diff2c_domain_pow() -> @hol_light_kernel.Thm
-
 pub fn diff2c_domain_tm() -> @hol_light_kernel.Term
-
-pub fn diff2c_pow() -> @hol_light_kernel.Thm
 
 pub fn dimindex_array() -> FixedArray[@hol_light_kernel.Thm]
 
 pub fn el_thms_array() -> FixedArray[FixedArray[@hol_light_kernel.Thm]]
-
-pub fn el_zip() -> @hol_light_kernel.Thm
 
 pub fn eval_diff2_poly(@hol_light_kernel.Thm, @hol_light_kernel.Term, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
@@ -123,51 +109,23 @@ pub fn in_tm() -> @hol_light_kernel.Term
 
 pub fn inst_first_type_var(@hol_light_kernel.HolType, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
-pub fn interval0() -> @hol_light_kernel.Thm
-
-pub fn interval_arith_abs_le() -> @hol_light_kernel.Thm
-
-pub fn itlist2_eq_sum() -> @hol_light_kernel.Thm
-
-pub fn length_zip() -> @hol_light_kernel.Thm
-
 pub fn load() -> Unit
 
 pub fn load_alone() -> Unit
 
 pub fn m_taylor_bound_array() -> FixedArray[@hol_light_kernel.Thm]
 
-pub fn m_taylor_bound_p() -> @hol_light_kernel.Thm
-
-pub fn m_taylor_error_itlist2() -> @hol_light_kernel.Thm
-
-pub fn m_taylor_error_itlist2_alt() -> @hol_light_kernel.Thm
-
-pub fn m_taylor_interval_p() -> @hol_light_kernel.Thm
-
 pub fn m_taylor_lower_array() -> FixedArray[@hol_light_kernel.Thm]
-
-pub fn m_taylor_lower_bound_p() -> @hol_light_kernel.Thm
 
 pub fn m_taylor_partial_bound_array() -> FixedArray[FixedArray[@hol_light_kernel.Thm]]
 
-pub fn m_taylor_partial_bound_p() -> @hol_light_kernel.Thm
-
 pub fn m_taylor_partial_lower_array() -> FixedArray[FixedArray[@hol_light_kernel.Thm]]
-
-pub fn m_taylor_partial_lower_p() -> @hol_light_kernel.Thm
 
 pub fn m_taylor_partial_upper_array() -> FixedArray[FixedArray[@hol_light_kernel.Thm]]
 
-pub fn m_taylor_partial_upper_p() -> @hol_light_kernel.Thm
-
 pub fn m_taylor_upper_array() -> FixedArray[@hol_light_kernel.Thm]
 
-pub fn m_taylor_upper_bound_p() -> @hol_light_kernel.Thm
-
 pub fn max_dim() -> Int64
-
-pub fn mk_cell_domain() -> @hol_light_kernel.Thm
 
 pub fn mk_eval_function(Int64, @hol_light_kernel.Term) -> ((Int64) -> ((@hol_light_kernel.Term) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise) raise) raise
 
@@ -176,8 +134,6 @@ pub fn mk_eval_function_eq(Int64, @hol_light_kernel.Thm) -> ((Int64) -> ((@hol_l
 pub fn mk_m_center_domain(Int64, Int64, @hol_light_kernel.Term, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
 pub fn mk_m_domain_array() -> FixedArray[@hol_light_kernel.Thm]
-
-pub fn mk_m_taylor_interval_p() -> @hol_light_kernel.Thm
 
 pub fn mk_vector(@hol_light_kernel.Term) -> @hol_light_kernel.Term raise
 
@@ -193,15 +149,7 @@ pub fn n_type_array() -> FixedArray[@hol_light_kernel.HolType]
 
 pub fn n_vector_type_array() -> FixedArray[@hol_light_kernel.HolType]
 
-pub fn nth_diff2_pow() -> @hol_light_kernel.Thm
-
-pub fn partial_pow() -> @hol_light_kernel.Thm
-
-pub fn test_domain_xi() -> @hol_light_kernel.Thm
-
-pub fn test_domain_xi_p() -> @hol_light_kernel.Thm
-
-pub fn vector_component() -> @hol_light_kernel.Thm
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 pub fn w_var_names() -> FixedArray[String]
 

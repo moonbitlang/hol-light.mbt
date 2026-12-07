@@ -10,8 +10,6 @@ import {
 // Values
 pub fn bm_steps() -> @ref.Ref[(Int64, Int64)]
 
-pub fn conj_imp_imp_imp() -> @hol_light_kernel.Thm
-
 pub fn conj_list(Int64, @hol_light_kernel.Thm) -> @list.List[@hol_light_kernel.Thm] raise
 
 pub fn conj_undisch(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
@@ -49,6 +47,8 @@ pub fn system_defs() -> @ref.Ref[@list.List[(String, (Int64, @list.List[(String,
 pub fn system_gen_lemmas() -> @ref.Ref[@list.List[@hol_light_kernel.Thm]]
 
 pub fn system_rewrites() -> @ref.Ref[@list.List[(@hol_light_kernel.Thm, @hol_light_kernel.Thm)]]
+
+pub fn thm(String) -> @hol_light_kernel.Thm
 
 // Errors
 
